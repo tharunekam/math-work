@@ -7,8 +7,8 @@
   "full_root_proved": false,
   "official_root_checker_run": false,
   "upstream_submission": null,
-  "modern_claim": "4dc5e160ba0401874593b79bb28e5b4ad24ab066",
-  "generation": 5,
+  "modern_claim": "d8093a9b559957db107ec9c48e881852b4d17316",
+  "generation": 6,
   "run_id": "w163-erdos161-triple-constraints",
   "previous_worker": "e74594051bad132c077575bc3afb0889a58db6ee",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Two-pencil quotient fibers (16 rank-two blocks, three parallel classes) incur a strict loss (1-85698/1048576) relative to independent row completion counts. All conditional edge bit marginals are >=127/448, confirmed independently by inclusion-exclusion. Universal normalized entropy deficit >=0.1577336113. Next: exploit full coupled 4x4 fiber or all three parallel classes, not multiply column probabilities as if independent. Follow pending Lean jobs; root remains open.",
+  "next_work": "New 4-crossing theorem: for each fixed quotient-edge slice, conditioning on actual previous columns preserves row independence. Exact positive bit minima for 0,1,2 prior slice coordinates are 127/448,4/33,2/23; after 3 some outcomes forced. Four-column safe factor <= product(1-2*a_j^2*(1-a_j)^2) - 288/484^4 = 0.8853597297706364. Uniform asymptotic deficit >=0.158830649514146. Next: couple distinct quotient-edge slices without unjustified independence, or seek structural obstruction to low-entropy constructions. The prior offline three-graph symmetry and quadratic syndrome-density lower bound are now integrated; their cross-fiber factors are not multiplied into this estimate. Root remains open.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -300,10 +300,10 @@
           "conclusion": null
         }
       ],
-      "status": "candidate repair, pending pinned replay"
+      "status": "Hosted repair run 47620180796 observed completed success; artifact metadata in latest_verification_observation."
     }
   },
-  "public_observation": "2026-12-06 UTC: public exact root open; Brave context unavailable. W72 receipts 36121/36124 and solved-elsewhere API inaccessible in public read; no duplicate delivery, no changes to historical exclusions or W120.",
+  "public_observation": "2026-12-06: public exact root remains open; Brave context unavailable. W72 receipts 36121/36124 and solved-elsewhere API inaccessible in public read. No duplicate delivery or change to W99 exclusions or W120. Git transport DNS and local Lean unavailable.",
   "anchor_suppression": {
     "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/ANCHOR_SUPPRESSION.md",
     "result": "For any H, deterministic lift makes every affine plane meeting H but not contained in H nonconstant in graph triangle parity. For compatible H every mixed split has r_s≤2 on H and sum of common-fiber products ≤2|H|; arbitrary H has single-fiber overlap rigidity.",
@@ -591,7 +591,7 @@
       "positiveRobustChecks": 5,
       "variableSignCases": 32
     },
-    "lean_status": "Six local Boolean helper candidates, hosted verification pending; geometric/cube-counting argument analytic only; no stock root checker.",
+    "lean_status": "Hosted run 47616970077 completed success; helper scope only, artifact metadata in latest_verification_observation.",
     "prior_method": "Standard Gowers cube-density argument and symplectic alternating form factorization; no external novelty claim."
   },
   "suppression_entropy": {
@@ -611,7 +611,7 @@
       "incompatibleCount": 321618,
       "coverageChecks": 14
     },
-    "lean_status": "Six candidate declarations (parity identities and signed-histogram arithmetic only); full enumeration and entropy theorem analytic/executable, not kernel-formalized; pinned CI queued.",
+    "lean_status": "Hosted run 47620121019 completed success; helper scope only, artifact metadata in latest_verification_observation.",
     "prior_method": "Shearer's counting inequality; DOI 10.1109/TIT.2010.2046253"
   },
   "pencil_entropy": {
@@ -664,5 +664,48 @@
     "lean_status": "Seven candidates; queued pinned verification; full analytic/computational theorem not kernel formalized; no official root checker.",
     "prior_method": "Standard AM-GM and entropy subadditivity; prior exact local counts; no external originality claim."
   },
-  "latest_verification_observation": "Original independent run 47511497103 completed success; additionally 47610208391, 47610096837, 47610779238 completed success, checked all 21 declaration axiom lines and artifact metadata. 47627440513, 47620180796, 47620121019, 47616970077 queued at observation."
+  "latest_verification_observation": "2026-12-06: independently observed original run 47511497103 success (job 145647556588). Corrective collision-grid run 47620180796 success (job 145989266718, artifact 15982561991, sha256:cb11e5f63766b77504033c22b70e6f4fed99794a6c9c7c83dc101a1fe4332e33); suppression entropy run 47620121019 success (job 145989077718, artifact 15982420169, sha256:94b299817159d2d303ab01a77559b9d74b41d57fcce365b1b23e398ea25667d8); partition rank run 47616970077 success (job 145979209611, artifact 15980293255, sha256:bf74134a59620d168907042405604e2e31279c1097907b4111ed831b9e06f831). Only hosted job conclusion and artifact metadata independently inspected this turn, not declaration log. Runs 47630127120,47627440513,47639797018 queued at observation.",
+  "four_crossing": {
+    "proof": "research/math-fleet/workers/w163/affine/four-crossing/FOUR_CROSSING.md",
+    "proof_commit": "66d206b7726c21487b8f1a3070575b472cb8bb07",
+    "audit_commit": "71c7364862127e83c9f42a37ad8538c93e28593c",
+    "receipt_commit": "cf38193a04520c21e39855bbdae891acbe15b8ce",
+    "lean_candidate_commit": "ba60d38217133e03925fb8ff26acef20d5b9b739",
+    "workflow_commit": "68e3aa052da67c824f2af426a45df48606ab8c57",
+    "hosted_run": 47639797018,
+    "hosted_status": "queued",
+    "result": "New 4-crossing theorem: for each fixed quotient-edge slice, conditioning on actual previous columns preserves row independence. Exact positive bit minima for 0,1,2 prior slice coordinates are 127/448,4/33,2/23; after 3 some outcomes forced. Four-column safe factor <= product(1-2*a_j^2*(1-a_j)^2) - 288/484^4 = 0.8853597297706364. Uniform asymptotic deficit >=0.158830649514146. Next: couple distinct quotient-edge slices without unjustified independence, or seek structural obstruction to low-entropy constructions. The prior offline three-graph symmetry and quadratic syndrome-density lower bound are now integrated; their cross-fiber factors are not multiplied into this estimate. Root remains open.",
+    "audit": {
+      "graphs": 2097152,
+      "conditionalTests": [
+        24696,
+        148176,
+        296352,
+        197568
+      ],
+      "zeroOutcomes": [
+        0,
+        0,
+        0,
+        24720
+      ],
+      "ieConsistentKeys": 591536,
+      "ieEntries": 73728,
+      "minState": [
+        2,
+        968
+      ],
+      "zeroHist": {
+        "2": 3081,
+        "3": 6
+      },
+      "minHalf": 6
+    },
+    "lean_status": "Seven local candidate declarations; new analytic counting theorem not fully kernel verified; no root checker."
+  },
+  "ternary_cross_fiber": {
+    "proof_commit": "33898931393f00dbf285ea9b16e4e7c8d76dd467",
+    "audit_commit": "1276ed823bb42a49e6c6bf6dd786656db812e258",
+    "result": "Reconciled offline work: S3 symmetry of three switching classes in arbitrary dimension; nine exact conditional cross-matrix counts for |H|=4, maximum 14118 requires zero syndrome and homogeneous internal signs. Nonzero syndrome density >14/(9(k-2)^2) under no compatible k-set and ambient size assumption. Independent direct and IE audit 589824 matrices, 36864 systems. Conditional tensor not multiplied into four-crossing bound. No kernel proof or external claim."
+  }
 }
