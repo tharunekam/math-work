@@ -314,3 +314,12 @@ The original Lean draft still contains one placeholder at the cofinal sparse-wit
 The complete Q5 dense catalogue at 032b8ea9849983d76a736b67347f1b28e8fd9289 and its facet and matching replay give 122 isometry classes of 132-edge Q6 graphs, representing 3,375,360 labelled graphs. The maximum falls to 131 when one prescribed coordinate square must be empty. A 131-edge graph with exactly one empty face can require twelve deletions and thirteen insertions to reach any maximizer. The counts and the independent distance audit are at f05a88eb010e6215461d8de17df9cda32c30c7dd.
 
 The 180 released seven-cube seeds and single vertex-star or template changes give 544 distinct cube-isometry classes of 304-edge graphs. *q7_extended_catalog.md* gives the full list, a direct isometry check and replay instructions. All 544 meet every face. The ordered prefix/suffix profile bound is now one half plus 10/sqrt(n)+8/n. The unrestricted asymptotic Erdős problem remains open. The staged Lean and CI jobs listed in *receipts/20261205T1416Z-pending.json* were still queued at this observation.
+
+
+## 2026-12-06 00:32 UTC · Native Windows pinned checker
+
+The current 24 modules are staged at `033710c2d389a74d97268056e7fe2e162a2a722b` on `verify/w58-portable-kernel-20261206`. Run [47588222413](https://github.com/tharunekam/math-work/actions/runs/47588222413) is queued. This supplies one native Windows execution route after the Linux queue reached 687 jobs. The existing Linux runs continue.
+
+The checker preserves Git blob bytes, verifies the exact formal-conjectures and Mathlib revisions, compiles worker modules with warnings as errors, records every command and exit status incrementally, and checks each printed axiom list against the approved three-axiom set. Native CPython 3.12.16 compiled the checker and validated all 24 source pins, all 82 axiom-print requests and the placeholder lexer tests. Actual Lean compilation remains pending. The root has one `sorry` and remains unverified.
+
+The complete staging and native-preflight receipt is `receipts/20261206T0032Z-portable-kernel.json`. Official generation 6 remains live through 02:00:59 UTC under heartbeat `4e741c045eaba5ded67ea61e87f04d74c63bbe3f`.
