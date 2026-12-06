@@ -1,0 +1,21 @@
+{
+  "as_of": "2026-12-06 08:46:39 UTC",
+  "owner_repository": "tharunekam/math-work",
+  "main": "669b6cff31965967330ea4de32cee0b106735e7a",
+  "publisher": "tools/oma_publish.py",
+  "docs": [
+    "FLEET_SETUP.md#automatic-publication",
+    "verification/oma-recovery-20261203/README.md",
+    "ORCHESTRATION.md"
+  ],
+  "known_personal_publisher": "The installed macOS LaunchAgent checks ready proof handoffs every 30 minutes and submits signed files or creates new upstream PRs. Existing filing state is reconciled by exact head. The installed script is copied locally during --install.",
+  "supported_existing_pr_metadata_operations": [],
+  "source_findings": [
+    "The only upstream pull-request mutation in the standard publisher is the creation POST in create_pr (lines 888–893). No PATCH or editPullRequest/updatePullRequest command is present.",
+    "The verified_fork input requires a batch/<...> branch and the absence of an existing PR (lines 419–428, 494–506).",
+    "Historical PR followthrough is documented as a personal GitHub CLI operation in verification/oma-recovery-20261203/README.md, lines 28–39.",
+    "The historical MathOverflow #177886 repair replaced the original fork head. It does not establish a metadata-edit dispatcher.",
+    "The shared agent operations track accepts explicit cleanup work for a CLI-capable worker. It does not execute a retitle itself."
+  ],
+  "non_mutating": true
+}
