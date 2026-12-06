@@ -112,8 +112,15 @@ theorem finite_equations {X : Set (HSpace n)} (alg : ProjAlg n X) :
   refine ⟨S, fun A => ?_⟩
   let K := RingHom.ker (MvPolynomial.eval (doubled A))
   have eqn (T : Set (AmbientPoly n)) :
-      (∀ q ∈ T, MvPolynomial.eval (doubled A) q = 0) ↔ Ideal.span T ≤ K :=
-    Ideal.span_le.symm
+      (∀ q ∈ T, MvPolynomial.eval (doubled A) q = 0) ↔ Ideal.span T ≤ K := by
+    constructor
+    · intro vanishes
+      apply Ideal.span_le.mpr
+      intro q hq
+      exact (RingHom.mem_ker (f := MvPolynomial.eval (doubled A)) (r := q)).mpr (vanishes q hq)
+    · intro bounded q hq
+      exact (RingHom.mem_ker (f := MvPolynomial.eval (doubled A)) (r := q)).mp
+        (bounded (Ideal.subset_span hq))
   calc
     A ∈ X ↔ ∀ q ∈ U, MvPolynomial.eval (doubled A) q = 0 := affine_presentation P hom locus A
     _ ↔ Ideal.span U ≤ K := eqn U
