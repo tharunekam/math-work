@@ -20,6 +20,10 @@ Word reduce(const std::string& value,Word m){
     for(char c:value)x=(10*x+unsigned(c-'0'))%m;
     return x;
 }
+Word mul(Word x,Word y,Word m){
+    if(m < (Word(1)<<31))return x*y%m;
+    return Word((__uint128_t(x)*y)%m);
+}
 Word inverse(Word x,Word m){
     std::int64_t r=m,s=x,a=0,b=1;
     while(s){auto q=r/s;auto t=r-q*s;r=s;s=t;t=a-q*b;a=b;b=t;}
@@ -40,14 +44,14 @@ std::vector<Record> products(const std::vector<std::pair<int,Word>>& unit,int st
     for(int i=start;i<end;i++){
         const Word v=invert?inverse(unit[i].second,modulus):unit[i].second;
         const auto size=entries.size();
-        for(size_t j=0;j<size;j++)entries.emplace_back(entries[j].first*v%modulus,entries[j].second|(Word(1)<<unit[i].first));
+        for(size_t j=0;j<size;j++)entries.emplace_back(mul(entries[j].first,v,modulus),entries[j].second|(Word(1)<<unit[i].first));
     }
     return entries;
 }
 void finish(Word chosen,int start,Word modulus){
     const int n=order.size();subsets+=Word(1)<<(n-start);
     Word fixed=2;
-    for(Word bits=chosen;bits;bits&=bits-1)fixed=fixed*reduce(decimal_prime[__builtin_ctzll(bits)],modulus)%modulus;
+    for(Word bits=chosen;bits;bits&=bits-1)fixed=mul(fixed,reduce(decimal_prime[__builtin_ctzll(bits)],modulus),modulus);
     if(std::gcd(fixed,modulus)!=1)return;
     std::vector<std::pair<int,Word>> unit;
     for(int i=start;i<n;i++){
@@ -72,7 +76,12 @@ void finish(Word chosen,int start,Word modulus){
     }
 }
 void enumerate(Word chosen,int start,int depth,Word modulus){
-    if(depth==3){finish(chosen,start,modulus);return;}
+    // An extra pivot avoids enormous equal-residue buckets when several
+    // of the largest primes have the same order. The partition remains exact.
+    const int remaining=order.size()-start;
+    if(depth>=3 && (remaining<=20 || modulus >= (Word(1)<<(remaining-17)))){
+        finish(chosen,start,modulus);return;
+    }
     subsets++;verify(chosen);
     for(int i=start;i<(int)order.size();i++)enumerate(chosen|(Word(1)<<i),i+1,depth+1,std::lcm(modulus,Word(order[i])));
 }

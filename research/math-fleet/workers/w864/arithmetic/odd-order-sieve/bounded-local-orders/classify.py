@@ -38,7 +38,7 @@ def main():
     a=parser.parse_args(); here=Path(__file__).resolve().parent
     rows=eligible(a.bound,here)
     # Alternating the order of primes changes every meet-in-the-middle partition.
-    if a.alternate:rows.sort(key=lambda r:(r[0]//20,-(r[1]%1009),r[0]),reverse=True)
+    if a.alternate:rows.sort(key=lambda r:(r[0]//23,r[1]%10007,r[0]),reverse=True)
     else:rows.sort(reverse=True)
     result=enumerate_all(rows,a.bound,a.solver)
     print(json.dumps({"maxLocalOrder":a.bound,"eligiblePrimes":len(rows),"allSubsets":str(2**len(rows)),"passingModuli":[str(v) for v,k,b in result],"floorFourthRoots":[str(k) for v,k,b in result],"fourthPowerWitnesses":[str(k) for v,k,b in result if b],"originalRootVerdict":None},indent=2))
