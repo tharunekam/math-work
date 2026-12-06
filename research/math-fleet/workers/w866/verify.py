@@ -9,7 +9,7 @@ from pathlib import Path
 
 worker, formal, original, dest = map(lambda p: Path(p).resolve(), sys.argv[1:5])
 scope = sys.argv[5] if len(sys.argv) > 5 else 'harmonic'
-assert scope in {'harmonic', 'rulers'}
+assert scope in {'harmonic', 'rulers', 'bands'}
 dest.mkdir(parents=True, exist_ok=True)
 out = dest / "oleans"
 out.mkdir(exist_ok=True)
@@ -61,6 +61,16 @@ if scope == "rulers":
     for name, contents in rendered.items():
         assert (worker / (name + ".lean")).read_text() == contents, name
     subprocess.run(["node", str(worker / "replay-rulers.mjs"), str(worker / "explicit-rulers.json")], check=True)
+if scope == "bands":
+    worker = worker / "bands"
+    guard = "SidonPositiveMeasure"
+    audit_prefix = "W866.PrimeBands."
+    audit_names = ["band_surplus", "one_band_mass", "finite_mass", "not_summable_below_five_fourths",
+                   "sidon_surplus_reciprocals", "sidon_finite_band_mass"]
+    source_order = ["UpstreamSinger707","Singer707Ruler","SingerCyclicLags","WindowOscillation","SingerBoundary","WindowApplication","EmptyArcLift","CyclicBoundary","BoseChowlaField","CyclicWindowLower","PrimePowerIntervals","CyclicGapCropCore","CanonicalLindstrom","SingerElementaryInterval"]
+    roots = ["PrimeBands", *source_order, guard]
+    worker_modules = {"PrimeBands", guard}
+    subprocess.run([sys.executable, str(worker / "replay_bands.py")], check=True)
 for mod in roots:
     path = (worker if mod in worker_modules else inputs) / (mod + ".lean")
     cmd = [lean, "-j1", "-M6144", "--root=" + str(path.parent), "-o", str(out / (mod + ".olean")), str(path)]
