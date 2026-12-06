@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T07:36:30.930Z",
+  "updated_at": "2026-12-06T07:43:28.401Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -166,6 +166,14 @@
       "identityUnique": true,
       "certificate": "arithmetic/jensen-16-certificate.json",
       "independent_verification": "arithmetic/jensen-16-verification.json"
+    },
+    {
+      "n": 17,
+      "legalBandOrders": "20922789888000",
+      "natural": "945776134421421651222708224",
+      "identityUnique": true,
+      "certificate": "arithmetic/jensen-17-certificate.json",
+      "independent_verification": "arithmetic/jensen-17-verification.json"
     }
   ],
   "capacity_results": {
@@ -186,7 +194,8 @@
       "sha256": "6bad9180129de51051918fea4b53e56c5b27e8ce9689d168b741fd925bad0f0c",
       "independent_goal": "AdjacentBandAverageExpected.lean",
       "declaration": "MathFleet.W853.adjacent_band_average",
-      "status": "candidate_awaiting_kernel"
+      "status": "candidate_awaiting_kernel",
+      "run": 47623708466
     }
   },
   "outer_five": {
@@ -223,5 +232,10 @@
       "3": 30,
       "4": 23
     }
+  },
+  "reflection_cut_condition": {
+    "proof": "proofs/mixed-band-reflection.md",
+    "conclusion": "Strict minimum whenever, at every threshold, the distances moving up can be paired with those moving down with pairwise distance sum at least n. In particular every transposition involving the last band is covered.",
+    "scope": "All n, paper proof"
   }
 }
