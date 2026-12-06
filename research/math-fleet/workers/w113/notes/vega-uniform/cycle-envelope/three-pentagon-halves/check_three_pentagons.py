@@ -124,7 +124,9 @@ def main():
     assert native.sha(Path(integration.__file__)) == '125a4ff753a89f49087c1fa50262edbce35f639986269f57b659abc3b5f904fc'
     assert integration.FORMAL_REV == spec['formal'] and integration.MATHLIB == spec['mathlib']
     native.OUT = OUT
-    env = native.restore_runtime(integration)
+    helper = rt.SOURCE / 'checks/native-runtime-preservation/restore_verified_runtime.py'
+    assert native.sha(helper) == 'ada8b001dcb0a9ec00e4f39b109b3f9818fc7506b121ee7da47334d5b6ad87de'
+    env = rt.module('original_preserved_runtime', helper).restore_verified_runtime(native, integration)
     runtime = read(OUT/'runtime.json')
     assert runtime['zip'] == spec['original_runtime']['artifact_id']
     assert runtime['sha256'] == spec['original_runtime']['zip_sha256']
