@@ -30,8 +30,8 @@ private theorem read_mod (width row : Nat) (z : Int) (hz : z < (width:Int)) :
     read (row % 2^width) z = read row z := by
   by_cases h : 0 ≤ z
   · have i : z.toNat < width := by omega
-    simp [read, h, Nat.testBit_mod_two_pow, i]
-  · simp [read,h]
+    simp [Rule30Packed.read, h, Nat.testBit_mod_two_pow, i]
+  · simp [Rule30Packed.read,h]
 
 theorem exact_prefix (width seed t : Nat) (z : Int) (hz : z < (width:Int)) :
     read (run width seed t) z = read (full seed t) z := by
@@ -44,12 +44,12 @@ theorem exact_prefix (width seed t : Nat) (z : Int) (hz : z < (width:Int)) :
 theorem bit_correct (w s t j : Nat) (hj : j<w) :
     (run w s t).testBit j = physical s t ((j:Int)-(t:Int)) := by
   have e := exact_prefix w s t (j:Int) (by omega)
-  simpa [read, physical] using e
+  simpa [Rule30Packed.read, physical] using e
 
 theorem run_add (w s n m : Nat) : run w s (n+m) = run w (run w s n) m := by
   induction m with
   | zero => rfl
-  | succ m ih => simp only [Nat.add_succ, run, ih]
+  | succ m ih => exact congrArg (fun z => next z % 2^w) ih
 
 theorem from_return (w s p : Nat) (h : run w s p = s) (n : Nat) :
     run w s (n % p) = run w s n := by
@@ -92,7 +92,8 @@ theorem least_period_of_trace (f : Nat → Bool) (start p v : Nat) (hp : 0<p)
     obtain ⟨a, rfl⟩ := Nat.exists_eq_add_of_le hn
     rw [Nat.add_assoc, trace, trace, Nat.add_mod_right]
   · intro q hq hperiod
-    by_contra hsmall
+    apply Classical.byContradiction
+    intro hsmall
     have small : q<p := by omega
     obtain ⟨threshold,hh⟩ := hperiod
     obtain ⟨i,hi⟩ := primitive ⟨q,small⟩ hq

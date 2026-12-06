@@ -28,7 +28,8 @@ theorem dyadic_after (G : Nat → Int)
   have lo : D*l≤q := by omega
   have hi : q≤D*l+D := by omega
   have idx : L≤l := by
-    by_contra low
+    apply Classical.byContradiction
+    intro low
     have bad : D*(l+1)≤D*L := Nat.mul_le_mul_left D (by omega)
     rw [Nat.mul_succ] at bad
     omega
@@ -58,7 +59,8 @@ theorem dyadic_after (G : Nat → Int)
   have endI : (14*((k:Int)+1)^2)*((a:Int)*(q:Int)*(n:Int))≤
       (14*((k:Int)+1)^2)*((b:Int)*G n) := by
     nlinarith only [highScale,highCore,last,budget,factor]
-  by_contra wrong
+  apply Classical.byContradiction
+  intro wrong
   have rev:=mul_lt_mul_of_pos_left (lt_of_not_ge wrong) (show (0:Int)<14*((k:Int)+1)^2 by positivity)
   omega
 

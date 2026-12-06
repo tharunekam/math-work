@@ -79,7 +79,8 @@ private theorem phase_unique (p q : Nat) (h : ∀i : Fin 5, ether (p+i.val)=ethe
 private theorem ether_step (n : Nat) : ether (n+3)=FourStrip.rule (ether n) (ether (n+1)) (ether (n+2)) := by
   have finiteStep : ∀i : Fin 5, ether (i.val+3)=FourStrip.rule (ether (i.val+0)) (ether (i.val+1)) (ether (i.val+2)) := by decide
   have h:=finiteStep ⟨n%5,Nat.mod_lt _ (by decide)⟩
-  simpa only [reduce,Nat.add_zero] using h
+  have hn : ether (n%5)=ether n := by simp [ether]
+  simpa only [reduce,Nat.add_zero,hn] using h
 
 theorem moving_patch (u : Nat → Nat → Bool)
     (law : ∀ t j, u (t+1) (j+2)=FourStrip.rule (u t j) (u t (j+1)) (u t (j+2)))
@@ -107,11 +108,14 @@ theorem defect_band (u : Nat → Nat → Bool)
     (repeatLeft : ∀i : Fin 7, u (a+h) (R+i.val)=u a (R+i.val)) :
     ∃ i, i≤2*h ∧ (defect (u a) (R+i)≠0 ∨ defect (u (a+h)) (R+i)≠0) := by
   classical
-  by_contra badBand
+  apply Classical.byContradiction
+  intro badBand
   have clean (i : Nat) (le : i≤2*h) : defect (u a) (R+i)=0 ∧ defect (u (a+h)) (R+i)=0 := by
     constructor
-    · by_contra no; exact badBand ⟨i,le,Or.inl no⟩
-    · by_contra no; exact badBand ⟨i,le,Or.inr no⟩
+    · apply Classical.byContradiction
+      intro no; exact badBand ⟨i,le,Or.inl no⟩
+    · apply Classical.byContradiction
+      intro no; exact badBand ⟨i,le,Or.inr no⟩
   obtain ⟨p,hp,first⟩:=band_phase (u a) R (2*h) (fun i hi=>(clean i hi).1)
   obtain ⟨q,hq,second⟩:=band_phase (u (a+h)) R (2*h) (fun i hi=>(clean i hi).2)
   have same:=phase_unique p q (by

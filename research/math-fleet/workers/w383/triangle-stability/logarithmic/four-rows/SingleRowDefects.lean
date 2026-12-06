@@ -21,9 +21,11 @@ theorem single_row_band (u : Nat → Nat → Bool)
     (endRepeat : ∀i : Fin 5, u (t+p) (R+2*p+i.val)=u t (R+2*p+i.val)) :
     ∃j,j≤2*p ∧ defect (u t) (R+j)≠0 := by
   classical
-  by_contra missing
+  apply Classical.byContradiction
+  intro missing
   have clean (i : Nat) (h : i≤2*p) : defect (u t) (R+i)=0 := by
-    by_contra no
+    apply Classical.byContradiction
+    intro no
     exact missing ⟨i,h,no⟩
   obtain ⟨q,_,origin⟩:=band_phase (u t) R (2*p) clean
   obtain ⟨i,diff⟩:=shift_separates (q+2*p) p nz

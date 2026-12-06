@@ -10,9 +10,11 @@ theorem four_peak (x : Nat → Int → Bool)
     ∃d : Nat,d<4 ∧ 6*(s:Int)-100≤14*rowExcess x (t+d) := by
   have localCharge:=four_row_excess x law t
   have enough : 3*(s:Int)≤(badRow x t:Int) := by exact_mod_cast (row_defect_log x law left s t old)
-  by_contra missing
+  apply Classical.byContradiction
+  intro missing
   have below (d : Nat) (hd : d<4) : 14*rowExcess x (t+d)<6*(s:Int)-100 := by
-    by_contra high
+    apply Classical.byContradiction
+    intro high
     exact missing ⟨d,hd,by omega⟩
   have a:=below 0 (by decide)
   have b:=below 1 (by decide)

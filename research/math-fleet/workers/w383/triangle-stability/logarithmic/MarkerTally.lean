@@ -41,7 +41,8 @@ theorem three_per_marker (f : Nat → Nat) (H : Nat) (S : Finset Nat)
     have hl:=Finset.mem_range.mp bl
     change i+k=j+l at eq
     have ij : i=j := by
-      by_contra ne
+      apply Classical.byContradiction
+      intro ne
       rcases Nat.lt_or_gt_of_ne ne with l|g
       · have z:=spacing i ai j bj l; omega
       · have z:=spacing j bj i ai g; omega
