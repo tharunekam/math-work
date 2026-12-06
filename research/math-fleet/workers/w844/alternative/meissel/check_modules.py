@@ -18,6 +18,10 @@ TARGETS = {
                            "endpoint1_of_rough", "endpoint2_of_rough")],
     "WeightedBlock": ["W844.WeightedBlock." + name for name in
                       ("transposePrefixes", "onePlane", "score_exact", "segmentScore", "Endpoint1.read_matches", "Endpoint1.signed_block", "Endpoint2.read_matches", "Endpoint2.signed_block")],
+    "RowEvents": ["W844.RowEvents." + name for name in
+                  ("sweep_correct", "from_zero", "two_factors_below_cut", "endpoint1_singles",
+                   "endpoint1_products", "endpoint2_singles", "endpoint2_products")],
+    "HardRows": ["W844.HardRows.endpoint1_row", "W844.HardRows.endpoint2_row"],
     "SegmentDonor": [],
     "SegmentedRank": ["W844.SegmentedRank." + name for name in
                       ("roughRank", "endpoint1_bounded_leaf", "endpoint2_bounded_leaf")],
