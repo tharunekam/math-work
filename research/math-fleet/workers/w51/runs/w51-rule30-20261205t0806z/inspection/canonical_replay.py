@@ -26,7 +26,7 @@ def canonical(entry,zipped,folder):
     new=target/"w51-rule30-20261205t0202z"/"lean"
     current=target/"w51-rule30-20261205t0806z"
     rows={}
-    for line in git("ls-tree","-r",sha,str(old),str(new),str(current)).decode().splitlines():
+    for line in git("ls-tree","-r",sha,old.as_posix(),new.as_posix(),current.as_posix()).decode().splitlines():
         meta,name=line.split("\t")
         p=Path(name)
         if ((p.parent in {old,new} and p.suffix in {".lean",".json"}) or
@@ -93,7 +93,7 @@ def canonical(entry,zipped,folder):
             for name,info in receipt["files"].items():
                 path=(new if name in manifest else old)/(name+".lean")
                 raw=z.read(name+".lean")
-                expected=rows[str(path)]
+                expected=rows[path.as_posix()]
                 assert returned[name]==oid(raw)==expected and (mirror/path).read_bytes()==raw
                 if info["passed"]: assert z.read(name+".stderr")==b""
                 marked=[l.removeprefix("#print axioms _root_.") for l in z.read(name+".audit.lean")[len(raw)+1:].decode().splitlines()]
@@ -102,7 +102,7 @@ def canonical(entry,zipped,folder):
                     namespace,names=base[name]
                     expected_names=[namespace+'.'+d for d in names.split()]
                 assert marked==expected_names
-                modules[name]={"matched_git_source":expected,"path":str(path),"passed":info["passed"],"declarations":len(info["axioms"]),"exit":info["exit"]}
+                modules[name]={"matched_git_source":expected,"path":path.as_posix(),"passed":info["passed"],"declarations":len(info["axioms"]),"exit":info["exit"]}
                 if not info["passed"]:
                     msgs=[json.loads(line) for line in z.read(name+".stdout").splitlines()]
                     issues=[m for m in msgs if m.get("severity") in {"warning","error"}]
