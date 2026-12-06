@@ -10,10 +10,16 @@ theorem single_prime_window (Q a H j : Nat) (pos : 0 < Q) (inside : j ≤ H)
       ∀ d ≤ H, (y+d).Prime ↔ d=j := by
   let drop := (List.range (H+1)).filter (fun d => decide (d ≠ j))
   have memdrop (d : Nat) : d ∈ drop ↔ d ≤ H ∧ d ≠ j := by
-    simp [drop,Nat.lt_succ_iff]
+    simp [drop]
   have prepared := isolate Q a H pos [j]
-    (by intro u hu; have eqn : u=j := by simpa using hu; subst u; exact inside)
-    (by intro u hu; have eqn : u=j := by simpa using hu; subst u; exact unit) drop
+    (by
+      intro u hu
+      have eqn : u=j := by simpa using hu
+      exact eqn.symm ▸ inside)
+    (by
+      intro u hu
+      have eqn : u=j := by simpa using hu
+      exact eqn.symm ▸ unit) drop
     (by
       intro d hd
       obtain ⟨lim,ne⟩ := (memdrop d).mp hd
