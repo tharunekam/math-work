@@ -56,6 +56,7 @@ theorem multiply {f g : Nat→Bool} {A B : Nat} (hf : Span A f) (hg : Span B g) 
   | @add f h _ _ ih₁ ih₂ =>
     apply (Span.add ih₁ ih₂).change
     intro t
+    change ((f t && g t) ^^ (h t && g t)) = ((f t ^^ h t) && g t)
     cases f t <;> cases h t <;> cases g t <;> rfl
 
 theorem disjoin {f g : Nat→Bool} {A B : Nat} (hf : Span A f) (hg : Span B g) :

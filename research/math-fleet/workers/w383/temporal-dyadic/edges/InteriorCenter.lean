@@ -25,7 +25,7 @@ theorem endpoints (x : Orbit) (seed : Seed x) (law : Law x) (t : Nat) :
 theorem inner_edges (x : Orbit) (seed : Seed x) (law : Law x) (t : Nat) :
     x t (-(t:Int)+1)=decide (0<t) ∧ x t ((t:Int)-1)=decide (t%2=1) := by
   induction t with
-  | zero => simp [seed]
+  | zero => exact ⟨by simpa using seed 1,by simpa using seed (-1)⟩
   | succ t ih =>
     constructor
     · rw [show -((t+1:Nat):Int)+1= -(t:Int) by omega,law,
@@ -50,11 +50,11 @@ theorem source_decomposition (x : Orbit) (seed : Seed x) (law : Law x)
   · by_cases l : i= -(t:Int)
     · subst i
       have notr : ¬( -(t:Int)=(t:Int)-1 ∧ t%2=1) := by omega
-      simp [pairs,inside,interior,leftSource,rightSource,notr,edge.1,near.1]
+      simp [pairs,inside,leftSource,rightSource,notr,edge.1,near.1]
     · by_cases r : i=(t:Int)-1
       · subst i
         have plus : (t:Int)-1+1=(t:Int) := by omega
-        simp [pairs,inside,interior,leftSource,rightSource,l,plus,edge.2,near.2]
+        simp [pairs,inside,leftSource,rightSource,l,plus,edge.2,near.2]
       · have out : i< -(t:Int) ∨ (t:Int)<i+1 := by omega
         rcases out with lo|hi
         · simp [pairs,inside,interior,leftSource,rightSource,l,r,
