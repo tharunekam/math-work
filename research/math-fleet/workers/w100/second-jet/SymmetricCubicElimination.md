@@ -64,8 +64,23 @@ Hence \(c(x,Ax)=d(x,x)\), and
 \]
 It follows that \(d(x,x)=0\) for every \(x\). Polarization gives \(d=0\).
 
+## A coupled cubic identity
+
+The same conclusion follows from
+\[
+c(x,d(x,x))-2d(x,c(x,x))=0
+\qquad\text{for every }x.
+\]
+Pairing with \(x\) gives
+\(\langle c(x,x),d(x,x)\rangle=0\).
+Differentiating this scalar identity in every direction and using cubic symmetry gives
+\[
+c(x,d(x,x))+d(x,c(x,x))=0.
+\]
+Together the two vector equations imply \(c(x,d(x,x))=0\), so the theorem applies. This is the remaining coupled equation when the normal linear map vanishes.
+
 ## Formalization and provenance
 
 SymmetricCubicElimination.lean implements this argument using the native Cubic and K definitions and the diagonal-determination theorem imported from LinearFieldCore.lean. The latter retains the attribution and MIT license for JD Jones’s underlying Euclidean midpoint implementation. The pair-exchange, quotient-factorization, and squared-norm argument were developed in the W100 research work. [Native source provenance](https://github.com/tharunekam/math-work/blob/6afcb794ad60ddfc4263878ee6dc3dd5aeac0abc/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean)
 
-The Lean source has 7,097 UTF-8 bytes and SHA-256 9e3a6b627f2e36d412bec05b3640c87782e9f66bdaf5c836fd90cd3db2d218e8. Algebraic and source reviews are complete. Kernel verification is pending.
+The Lean source has 10,173 UTF-8 bytes and SHA-256 ff94e5d7b11cb9c3acf564a4e363d2b217f770842c176aa80f235cce0eb050ef. Algebraic and source reviews are complete. Kernel verification is pending.

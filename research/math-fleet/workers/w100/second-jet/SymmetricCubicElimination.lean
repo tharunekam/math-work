@@ -180,5 +180,68 @@ theorem cubic_eq_zero_of_composed_square_eq_zero
   intro x
   rw [squareZero x, inner_zero_left]
 
+
+/-- With zero normal linear map, the coupled cubic identity determines its remaining
+symmetric cubic tensor whenever the active cubic has zero radical. -/
+theorem cubic_eq_zero_of_normal_residual_eq_zero
+    (C D : Cubic d)
+    (full : ∀ v : Space d, (∀ u : Space d, K C u v = 0) → v = 0)
+    (residual : ∀ x : Space d,
+      K C x (K D x x) - (2 : ℝ) • K D x (K C x x) = 0) :
+    D = 0 := by
+  have pairing (x : Space d) : ⟪K C x x, K D x x⟫_ℝ = 0 := by
+    have equation := congrArg (fun z : Space d ↦ ⟪z, x⟫_ℝ) (residual x)
+    simp only [inner_sub_left, real_inner_smul_left, inner_zero_left,
+      K_selfAdjoint C x (K D x x) x, K_selfAdjoint D x (K C x x) x,
+      real_inner_comm (K D x x) (K C x x)] at equation
+    linarith only [equation]
+  have differentiated (x : Space d) :
+      K C x (K D x x) + K D x (K C x x) = 0 := by
+    apply ext_inner_right ℝ
+    intro w
+    let γ : ℝ → Space d := fun t ↦ x + t • w
+    have atZero : γ 0 = x := by simp [γ]
+    have pathDerivative : HasDerivAt γ w 0 := by
+      simpa only [one_smul, id_eq] using
+        ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add x
+    have zeroProduct (u v : Space d) : K (0 : Cubic d) u v = 0 := rfl
+    have firstDerivative :
+        HasDerivAt (fun t : ℝ ↦ K C (γ t) (γ t))
+          (K C w x + K C x w) 0 := by
+      simpa only [atZero, zeroProduct, zero_add] using
+        hasDerivAt_K (hasDerivAt_const (0 : ℝ) C) pathDerivative pathDerivative
+    have secondDerivative :
+        HasDerivAt (fun t : ℝ ↦ K D (γ t) (γ t))
+          (K D w x + K D x w) 0 := by
+      simpa only [atZero, zeroProduct, zero_add] using
+        hasDerivAt_K (hasDerivAt_const (0 : ℝ) D) pathDerivative pathDerivative
+    have constantDerivative :
+        HasDerivAt (fun t : ℝ ↦ ⟪K C (γ t) (γ t), K D (γ t) (γ t)⟫_ℝ)
+          0 0 :=
+      (hasDerivAt_const (0 : ℝ) (0 : ℝ)).congr_of_eventuallyEq
+        (Filter.Eventually.of_forall fun t ↦ pairing (γ t))
+    have equation := (firstDerivative.inner ℝ secondDerivative).unique constantDerivative
+    simp only [atZero, K_symm C w x, K_symm D w x,
+      inner_add_left, inner_add_right] at equation
+    have firstPairing :
+        ⟪K C x w, K D x x⟫_ℝ = ⟪K C x (K D x x), w⟫_ℝ :=
+      (K_selfAdjoint C x w (K D x x)).trans (real_inner_comm _ _)
+    have secondPairing :
+        ⟪K C x x, K D x w⟫_ℝ = ⟪K D x (K C x x), w⟫_ℝ :=
+      (K_selfAdjoint D x (K C x x) w).symm
+    simp only [firstPairing, secondPairing] at equation
+    simp only [inner_add_left, inner_zero_left]
+    linarith only [equation]
+  apply cubic_eq_zero_of_composed_square_eq_zero C D full
+  intro x
+  apply ext_inner_right ℝ
+  intro w
+  have first := congrArg (fun z : Space d ↦ ⟪z, w⟫_ℝ) (residual x)
+  have second := congrArg (fun z : Space d ↦ ⟪z, w⟫_ℝ) (differentiated x)
+  simp only [inner_sub_left, real_inner_smul_left, inner_zero_left] at first
+  simp only [inner_add_left, inner_zero_left] at second
+  rw [inner_zero_left]
+  linarith only [first, second]
+
 end EuclideanMidpointRigidity.SymmetricCubicElimination
 end
