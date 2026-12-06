@@ -29,4 +29,30 @@ theorem residue_window_excludes (q X lo hi : Nat)
         Nat.mod_eq_of_lt (by omega : u % q + v % q - q < q)] at em
     omega
 
+/-- Ordinary coordinates after shifting a cyclic group of order v to start at t. -/
+def afterCut (v t y : Nat) : Nat := if t ≤ y then y - t else y + v - t
+
+theorem residue_after_cut {q v t y : Nat} (ht : t ≤ v) (hv : v % q = 1 % q) :
+    (afterCut v t y + t) % q = y % q ∨
+      (afterCut v t y + t) % q = (y + 1) % q := by
+  by_cases hty : t ≤ y
+  · left
+    simp only [afterCut, if_pos hty]
+    rw [Nat.sub_add_cancel hty]
+  · right
+    simp only [afterCut, if_neg hty]
+    rw [Nat.sub_add_cancel (by omega : t ≤ y + v)]
+    rw [Nat.add_mod y v q, Nat.add_mod y 1 q, hv]
+
+/-- Shifting the cut of v representatives enlarges their common arc modulo q
+by at most one site, after compensating for the translation by t. -/
+theorem arc_after_cut {q v t y start width : Nat} (ht : t ≤ v) (hv : v % q = 1 % q)
+    (hy : ∃ k < width, y % q = (start + k) % q) :
+    ∃ k < width + 1, (afterCut v t y + t) % q = (start + k) % q := by
+  obtain ⟨k, hk, hy⟩ := hy
+  rcases residue_after_cut (y := y) ht hv with h | h
+  · exact ⟨k, by omega, h.trans hy⟩
+  · refine ⟨k + 1, by omega, h.trans ?_⟩
+    rw [← Nat.add_assoc, Nat.add_mod y 1 q, Nat.add_mod (start + k) 1 q, hy]
+
 end SidonGluing
