@@ -1,7 +1,7 @@
 {
   "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "source_commit": "d923a0e4568a7072a64918fd78300564893d0e31",
+  "source_commit": "cbdd11f4b3c531c0f45eddaad3c7cb9e4766f8f6",
   "modules": [
     {
       "module": "WellFoundedColoring",
@@ -99,7 +99,62 @@
         "OrdinalRay.independent_of_projected_slots": [],
         "OrdinalRay.row_injective_of_slots": []
       }
+    },
+    {
+      "module": "SingularMappingBounds",
+      "command": [
+        "/workspace/scratch/67dd7de704d1/five-colour-local/toolchain/bin/lean",
+        "-j1",
+        "--memory=450",
+        "-DwarningAsError=true",
+        "-o",
+        "SingularMappingBounds.olean",
+        "SingularMappingBounds.lean"
+      ],
+      "exit": 0,
+      "source_sha256": "c9c06203e5430ba93f76b819bbd83d6051a1fb86947a1e87f7e4c5e2621f7bad",
+      "stdout_sha256": "701dd4f9e152e6847d75bbfba641eb341f200c72a3a78a1a969ede00e4717998",
+      "audits": {
+        "OrdinalRay.bound_countably_many_labels": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OrdinalRay.previous_hit_label_unique": [],
+        "OrdinalRay.bound_hits_in_previous_rows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "SingularMappingDiagonal",
+      "command": [
+        "/workspace/scratch/67dd7de704d1/five-colour-local/toolchain/bin/lean",
+        "-j1",
+        "--memory=450",
+        "-DwarningAsError=true",
+        "-o",
+        "SingularMappingDiagonal.olean",
+        "SingularMappingDiagonal.lean"
+      ],
+      "exit": 0,
+      "source_sha256": "6007903ea257eee7a36915c3e19e10787eb6825ca71bf092e3f81cfed953cd7c",
+      "stdout_sha256": "26cec531eee796763cf70070a161fa282f3fde03fa7214ec33c10752118ee3c8",
+      "audits": {
+        "OrdinalRay.separate_previous_rows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "OrdinalRay.diagonal_free_rows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
     }
   ],
-  "audited_declarations": 9
+  "audited_declarations": 14
 }
