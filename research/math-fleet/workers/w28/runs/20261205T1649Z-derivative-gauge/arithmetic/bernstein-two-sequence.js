@@ -95,7 +95,7 @@ function directRegression(){
   }
  }
 }
-function run(){
+function run(oddPartProbe=false){
  directRegression();
  const P=50000,primes=primesUpTo(32*P),tail=tailBound(primes,P),records=[];
  const format=(lo,hi)=>[floorSigned(lo*outputUnit,unit).toString(),ceilSigned(hi*outputUnit,unit).toString()];
@@ -104,8 +104,16 @@ function run(){
   if(root*root!==BigInt(n))throw Error('integer square root');
   const {current:B,missing:M}=prefix(n,primes,P),[dA,dB]=derivativeBounds(n,k,root);
   const a=factor*B[k],b=factor*root*(B[k+1]-B[k]);
+  if(oddPartProbe){
+   let odd=Number(root)/2;
+   while(odd%2===0)odd/=2;
+   const target=k+odd,[bound]=derivativeBounds(n,target,root);
+   const value=factor*B[target];
+   records.push({m:Number(root)/2,n,k:target,oddPart:odd,A:format(value-bound*tail,value+factor*M+bound*tail),derivativeBound:String(bound)});
+   continue;
+  }
   records.push({n,k,A:format(a-dA*tail,a+factor*M+dA*tail),B:format(b-factor*root*M-dB*tail,b+factor*root*M+dB*tail),derivativeBounds:[String(dA),String(dB)],missingPrefixNumerator:String(M)});
  }
  return {center:'3/4',prefixCutoff:P,tailSummedThrough:32*P,internalDenominator:String(unit),outputDenominator:String(outputUnit),tailLossUpperNumerator:String(tail),independentFiniteRegressionRows:[4,8],records,rootVerdict:null};
 }
-module.exports={run};if(require.main===module)console.log(JSON.stringify(run(),null,2));
+module.exports={run};if(require.main===module)console.log(JSON.stringify(run(process.argv.includes('--odd-part')),null,2));
