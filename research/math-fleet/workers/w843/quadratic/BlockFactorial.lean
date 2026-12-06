@@ -47,7 +47,10 @@ theorem factorial_rankMass {ι : Type*} (P : Finset ι) (v : ι → ℝ) (nonneg
   | empty =>
     cases k with
     | zero => simp [rankMass]
-    | succ k => simp [rankMass]
+    | succ k =>
+      have no_sets : Finset.powersetCard (k+1) (∅ : Finset ι) = ∅ :=
+        Finset.powersetCard_eq_empty.mpr (by simp)
+      simp [rankMass, no_sets]
   | @insert p P outside ih =>
     cases k with
     | zero => simp [rankMass]
@@ -82,7 +85,7 @@ theorem odd_block_density {ι : Type*} (P : Finset ι) (v : ι → ℝ)
       _ ≤ Real.exp (∑ i ∈ P, (3/2)*v i) :=
         Real.prod_one_add_le_exp_sum P (fun i => mul_nonneg (by norm_num) (nonneg i))
       _ ≤ Real.exp 3 := Real.exp_le_exp.mpr (by rw [← mul_sum]; linarith)
-      _ = (Real.exp 1)^3 := by simpa using Real.exp_nat_mul 1 3
+      _ = (Real.exp 1)^3 := by simp
       _ ≤ (3 : ℝ)^3 := pow_le_pow_left₀ (Real.exp_nonneg _) Real.exp_one_lt_three.le 3
       _ = 27 := by norm_num
   have pos : 0 ≤ density := prod_nonneg fun i hi => sub_nonneg.mpr ((small i hi).trans (by norm_num))
@@ -90,7 +93,7 @@ theorem odd_block_density {ι : Type*} (P : Finset ι) (v : ι → ℝ)
     calc
       1 = ∏ _i ∈ P, (1 : ℝ) := by simp
       _ ≤ ∏ i ∈ P, (1-v i)*(1+(3/2)*v i) := by
-        apply prod_le_prod₀ (fun _ _ => zero_le_one)
+        apply Finset.prod_le_prod (fun _ _ => zero_le_one)
         intro i hi
         have posTerm := mul_nonneg (nonneg i) (show 0 ≤ 1-3*v i by linarith [small i hi])
         nlinarith
@@ -141,7 +144,10 @@ theorem factorial_relative_budget (m : ℕ) (u l : ℕ → ℝ)
           (div_le_div_of_nonneg_left (by positivity) (by norm_num) (base j hj))
       _ = (27*2^s)/(s.factorial : ℝ) := by ring
       _ ≤ 24/(35*(18 : ℝ)^j) := (div_le_div_iff₀ fp (by positivity)).mpr (by linarith only [num])
-      _ = _ := by rw [div_pow, one_pow]; simp only [div_eq_mul_inv, mul_inv_rev] <;> ring
+      _ = _ := by
+        rw [div_pow, one_pow]
+        simp only [div_eq_mul_inv, mul_inv_rev]
+        ring
   have series (n : ℕ) :
       (∑ j ∈ range n, (1/18 : ℝ)^j) + (18/17)*(1/18 : ℝ)^n = 18/17 := by
     induction n with

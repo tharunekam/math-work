@@ -78,12 +78,15 @@ theorem familySum_indicators {ι : Type*} [DecidableEq ι] (F : Finset (Finset �
       _ = ∏ _i ∈ T, (-1 : ℝ) := by
         apply prod_congr rfl
         intro i hi
+        change -(if i ∈ hits then (1 : ℝ) else 0) = -1
         rw [if_pos (inside hi)]
       _ = _ := by simp
   · rw [if_neg inside]
     have missing : ∃ i ∈ T, i ∉ hits := by
       by_contra! all
-      exact inside (fun hi => all _ hi)
+      apply inside
+      intro i hi
+      exact all i hi
     obtain ⟨i, hi, out⟩ := missing
     exact Finset.prod_eq_zero hi (by simp [out])
 

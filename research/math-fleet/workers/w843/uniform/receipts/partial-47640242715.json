@@ -1,0 +1,64 @@
+{
+  "run": 47640242715,
+  "job": 146052735505,
+  "source_commit": "b11dfe43f14593aeabc05ffaee8ed20cffcf7ae5",
+  "archive": {
+    "id": 15989062940,
+    "bytes": 471835,
+    "digest": "sha256:c2bb2bf4706f9aa339b0668152e514791140634444a9a1d4f4c55861a0e7bbec"
+  },
+  "platform": [
+    "ubuntu-24.04-arm"
+  ],
+  "started_at": "2026-12-06T13:12:41Z",
+  "completed_at": "2026-12-06T13:16:55Z",
+  "workflow": ".github/workflows/w843-uniform-polynomial.yml",
+  "original_stdout_sha256": "e8a98dcfeef1518a9117a52a8ea68dc2d4ff010f33e8b131dbcb7f015d4ebefe",
+  "real_exit": 1,
+  "accepted_modules": [
+    "QuadraticResidual",
+    "Bonferroni",
+    "IntersectionCounts",
+    "BlockProduct",
+    "BlockEnvelope"
+  ],
+  "failed_modules": [
+    "AffineCapacity",
+    "EulerBounds",
+    "BlockMoments",
+    "BlockSupport",
+    "BlockConvolution",
+    "BlockFactorial"
+  ],
+  "diagnostics": [
+    "AffineCapacity 1 /home/runner/work/math-work/math-work/results/uniform/sources/AffineCapacity.lean:117:4: error: Tactic `apply` failed: could not unify the conclusion of `@add_le_add_right`",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/AffineCapacity.lean:128:8: error: Type mismatch",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/AffineCapacity.lean:131:4: error: mod_cast has type",
+    "EulerBounds 1 /home/runner/work/math-work/math-work/results/uniform/sources/EulerBounds.lean:86:15: error: unsolved goals",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/EulerBounds.lean:86:24: error: This simp argument is unused:",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/EulerBounds.lean:133:89: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+    "BlockMoments 1 /home/runner/work/math-work/math-work/results/uniform/sources/BlockMoments.lean:26:31: error: try 'simp' instead of 'simpa'",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/BlockMoments.lean:35:14: error(lean.unknownIdentifier): Unknown constant `Finset.prod_le_prod₀`",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/BlockMoments.lean:36:14: error: No goals to be solved",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/BlockMoments.lean:79:42: error(lean.unknownIdentifier): Unknown constant `Finset.prod_le_prod₀`",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/BlockMoments.lean:107:30: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+    "BlockSupport 1 /home/runner/work/math-work/math-work/results/uniform/sources/BlockSupport.lean:18:91: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+    "BlockConvolution 1 /home/runner/work/math-work/math-work/results/uniform/sources/BlockConvolution.lean:81:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/BlockConvolution.lean:86:36: error: Application type mismatch: The argument",
+    "BlockFactorial 1 /home/runner/work/math-work/math-work/results/uniform/sources/BlockFactorial.lean:50:13: error: unsolved goals",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/BlockFactorial.lean:85:31: error: try 'simp' instead of 'simpa'",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/BlockFactorial.lean:93:14: error(lean.unknownIdentifier): Unknown identifier `prod_le_prod₀`",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/BlockFactorial.lean:94:14: error: No goals to be solved",
+    "/home/runner/work/math-work/math-work/results/uniform/sources/BlockFactorial.lean:144:81: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+  ],
+  "repairs": {
+    "AffineCapacity": "Immutable earlier correction now included in the manifest.",
+    "EulerBounds": "Signed product normalization and strict tactic sequencing repaired in 323620b7.",
+    "BlockMoments": "Use the exact Finset.prod_le_prod from the pinned GroupWithZero file and remove strict tactic lints.",
+    "BlockSupport": "Separate the remaining simplification from the rewrite.",
+    "BlockConvolution": "Expose the indicator application explicitly and introduce both variables in the failed subset implication.",
+    "BlockFactorial": "Use powersetCard_eq_empty at strictly positive rank, the pinned ordered product API and strict tactic steps."
+  },
+  "review": "Independent examination by W402 of the two convolution goals, factorial empty-set branch and pinned product monotonicity interface.",
+  "scope": "Accepted individual modules are recorded separately. The 31-module global predicate and polynomial theorem remain pending."
+}

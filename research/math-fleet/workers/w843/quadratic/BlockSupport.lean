@@ -15,7 +15,8 @@ theorem recover_prime_subset (T : Finset ℕ) (primes : ∀ p ∈ T, p.Prime) :
     have hp := primes p (mem_insert_self _ _)
     have rest : ∀ q ∈ T, Nat.Prime q := fun q h => primes q (mem_insert_of_mem h)
     have nz : (∏ q ∈ T, q) ≠ 0 := (Finset.prod_pos fun q h => (rest q h).pos).ne'
-    rw [prod_insert outside, Nat.primeFactors_mul hp.ne_zero nz, hp.primeFactors, ih rest] <;> simp
+    rw [prod_insert outside, Nat.primeFactors_mul hp.ne_zero nz, hp.primeFactors, ih rest]
+    simp
 
 /-- If every subset consists of distinct primes and its product is at most D,
 the whole family contains at most D distinct subsets. -/

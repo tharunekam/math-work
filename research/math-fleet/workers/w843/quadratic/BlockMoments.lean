@@ -23,7 +23,7 @@ theorem block_weight_bounds {ι : Type*} (P : Finset ι) (v : ι → ℝ)
     calc
       _ ≤ Real.exp (∑ i ∈ P, 2*v i) := Real.prod_one_add_le_exp_sum P (fun i => mul_nonneg (by norm_num) (nonneg i))
       _ ≤ Real.exp 4 := Real.exp_le_exp.mpr (by rw [← Finset.mul_sum]; linarith)
-      _ = (Real.exp 1)^4 := by simpa using Real.exp_nat_mul 1 4
+      _ = (Real.exp 1)^4 := by simp
       _ ≤ (3 : ℝ)^4 := pow_le_pow_left₀ (Real.exp_nonneg _) Real.exp_one_lt_three.le 4
       _ = _ := by norm_num
   have prod_nonnegative : 0 ≤ density :=
@@ -32,7 +32,7 @@ theorem block_weight_bounds {ι : Type*} (P : Finset ι) (v : ι → ℝ)
     calc
       1 = ∏ _i ∈ P, (1 : ℝ) := by simp
       _ ≤ ∏ i ∈ P, ((1 - v i)*(1 + 2*v i)) := by
-        apply Finset.prod_le_prod₀ (fun _ _ => zero_le_one)
+        apply Finset.prod_le_prod (fun _ _ => zero_le_one)
         intro i hi
         have positive := mul_nonneg (nonneg i) (show 0 ≤ 1-2*v i by linarith [small i hi])
         nlinarith
@@ -76,7 +76,7 @@ theorem retain_half {ι : Type*} [DecidableEq ι] (S : Finset ι)
     field_simp [(positive i hi).ne'] <;> ring
   rw [sum_id]
   have error := mul_le_mul_of_nonneg_right budget u_nonneg
-  have mono : (∏ i ∈ S, density i) ≤ U := Finset.prod_le_prod₀ nonneg upper
+  have mono : (∏ i ∈ S, density i) ≤ U := Finset.prod_le_prod nonneg upper
   linarith
 
 /-- Orders 14+2j leave enough room for every block, independently of the
@@ -104,7 +104,8 @@ theorem geometric_error_budget (m : ℕ) (u l : ℕ → ℝ)
       _ ≤ (81/(32768*4^j))/(1/81) := cost
       _ = (6561/32768) * (1/4 : ℝ)^j := by
         rw [div_pow, one_pow]
-        field_simp [four.ne'] <;> ring
+        field_simp [four.ne']
+        ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
   have series (n : ℕ) : (∑ j ∈ range n, (1/4 : ℝ)^j) + (4/3)*(1/4 : ℝ)^n = 4/3 := by
     induction n with
