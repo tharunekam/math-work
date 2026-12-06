@@ -76,9 +76,14 @@ theorem tiles : Tiles labels :=
   Oblongs314229.tiles_of_packing (s := 274) (by decide) labels _ _ _
     packing.bounds packing.sep packing.area
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 8000000 in
+private theorem labels_subset : labels ⊆ Finset.Icc 1 100 := by
+  decide +kernel
+
 theorem finish (other : Packing (Finset.Icc 1 100 \ labels) 518 518) :
     OMA.R_mo_314229_R1.H2 :=
-  W101Side28.combine (a := 136) (b := 258) labels (by decide) packing other
+  W101Side28.combine (N := 100) (a := 136) (b := 258) labels labels_subset packing other
 
 end W101.Side274
 
