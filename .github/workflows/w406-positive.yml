@@ -628,19 +628,34 @@ jobs:
   prime47:
     permissions:
       contents: write
+      actions: write
     if: contains(github.event.head_commit.message, '[prime47]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     concurrency:
-      group: math-fleet-w406-prime47
-      cancel-in-progress: true
+      group: ${{ contains(github.event.head_commit.message, '[compact-tail]') && 'math-fleet-w406-prime47-compact-tail' || 'math-fleet-w406-prime47' }}
+      cancel-in-progress: false
     runs-on: ubuntu-26.04
     timeout-minutes: 150
     env:
+      SHORT_CHILDREN: ${{ contains(github.event.head_commit.message, '[compact-tail]') && 'yes' || 'no' }}
       BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       WORKER: research/math-fleet/workers/w406/positive/prime47
       PROOF: reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean
     steps:
+      - name: Retire only the unallocated predecessor for the same continuation
+        if: env.SHORT_CHILDREN == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          old="repos/$GITHUB_REPOSITORY/actions/runs/47651408452"
+          gh api "$old" --jq '.head_sha+" "+.head_branch' | grep -Fx '53fc5d84d25426fc605d403fc362fe98e4552819 research/math-fleet/w406'
+          gh api "$old/jobs?per_page=100" > old-continuation-jobs.json
+          if jq -e '([.jobs[] | select(.id==146088080762 and .name=="prime47" and .status=="queued" and (.runner_id // 0)==0)]|length)==1 and ([.jobs[]|select(.status=="in_progress" or (.runner_id // 0)!=0)]|length)==0' old-continuation-jobs.json >/dev/null; then
+            gh api --method POST "$old/cancel" --silent
+          fi
       - name: Read the claimed worker source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
