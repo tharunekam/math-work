@@ -1,0 +1,17 @@
+{
+  "source": "f18a73deda3d79449b1a0800eb358252b00859b7",
+  "run": 47585609965,
+  "job": 145879785352,
+  "started_at": "2026-12-06T01:54:22Z",
+  "finished_at": "2026-12-06T01:55:21Z",
+  "conclusion": "failure",
+  "diagnostics": "RuntimeError: NormalizeOrigin: exit 1\r\n2026-12-06T01:55:16.4300429Z NormalizeOrigin.lean:48:5: error: unknown tactic\r\n2026-12-06T01:55:16.4300761Z NormalizeOrigin.lean:47:49: error: unsolved goals\r\n2026-12-06T01:55:16.4301204Z selection : Nat → Bool\r\n2026-12-06T01:55:16.4301381Z free : Free selection 90\r\n2026-12-06T01:55:16.4301567Z first start step : Nat\r\n2026-12-06T01:55:16.4301723Z positive : 0 < step\r\n2026-12-06T01:55:16.4302201Z a✝ : start + 3 * step < 90\r\n2026-12-06T01:55:16.4302403Z p0 : shifted selection first start = true\r\n2026-12-06T01:55:16.4302640Z p1 : shifted selection first (start + step) = true\r\n2026-12-06T01:55:16.4302886Z p2 : shifted selection first (start + 2 * step) = true\r\n2026-12-06T01:55:16.4303130Z p3 : shifted selection first (start + 3 * step) = true\r\n2026-12-06T01:55:16.4303417Z ⊢ first + (start + 3 * step) < 90\r\n2026-12-06T01:55:16.4303634Z NormalizeOrigin.lean:45:41: error: unsolved goals\r\n2026-12-06T01:55:16.4303886Z selection : Nat → Bool\r\n2026-12-06T01:55:16.4304051Z free : Free selection 90\r\n2026-12-06T01:55:16.4304219Z first start step : Nat\r\n2026-12-06T01:55:16.4304376Z positive : 0 < step\r\n2026-12-06T01:55:16.4304560Z a✝ : start + 3 * step < 90\r\n2026-12-06T01:55:16.4304743Z p0 : shifted selection first start = true\r\n2026-12-06T01:55:16.4304968Z p1 : shifted selection first (start + step) = true\r\n2026-12-06T01:55:16.4305448Z p2 : shifted selection first (start + 2 * step) = true\r\n2026-12-06T01:55:16.4305701Z p3 : shifted selection first (start + 3 * step) = true\r\n2026-12-06T01:55:16.4305946Z lastWithin : first + (start + 3 * step) < 90\r\n2026-12-06T01:55:16.4306175Z ⊢ False",
+  "artifact": {
+    "id": 15964448306,
+    "name": "native-origin-normalization-f18a73deda3d79449b1a0800eb358252b00859b7",
+    "sha": "sha256:b4f44b16efd03ff1814c0048b2373669aa7b1b2483f07a36e982f5af629ff559",
+    "size": 8423
+  },
+  "repair": "In shifted_free, use core by_cases to extract the final translated point's interval bound directly from its selected bit.",
+  "ordinary_kernel_verified": false
+}

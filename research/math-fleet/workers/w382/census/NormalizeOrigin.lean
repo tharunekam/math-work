@@ -45,8 +45,9 @@ theorem shifted_free {selection : Nat → Bool} (free : Free selection 90) (firs
     Free (shifted selection first) 90 := by
   intro start step positive _ p0 p1 p2 p3
   have lastWithin : first+(start+3*step) < 90 := by
-    by_contra outside
-    simp [shifted, outside] at p3
+    by_cases inside : first+(start+3*step) < 90
+    · exact inside
+    · simp [shifted, inside] at p3
   apply free (first+start) step positive (by omega)
   · simpa only [shifted, if_pos (by omega : first+start<90)] using p0
   · simpa only [shifted, if_pos (by omega : first+(start+step)<90), Nat.add_assoc] using p1

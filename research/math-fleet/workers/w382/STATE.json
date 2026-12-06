@@ -5,7 +5,7 @@
   "worker_branch": "research/math-fleet/w382",
   "run_id": "w382-erdos142-interval90",
   "status": "IN_PROGRESS",
-  "timestamp": "2026-12-06T01:46:16Z",
+  "timestamp": "2026-12-06T01:58:07Z",
   "scope": "∀ T : Finset ℕ, T ⊆ Icc 1 90 →\n    (T : Set ℕ).IsAPOfLengthFree 4 → T.card ≤ 40",
   "target_path": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.lean",
   "prerequisite_path": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
@@ -538,6 +538,15 @@
       "formal_kernel": false,
       "receipt": "stability/exchange-radius10.json",
       "audit": "stability/exchange-radius10-audit.json"
+    },
+    "kernel_nearest_three": {
+      "run": 47567659958,
+      "job": 145822994969,
+      "source": "d81085ab63aa630ba294087a8de95d75723d1452",
+      "receipt": "checker/nearest-three.json",
+      "formal_verification": true,
+      "exact_deletions": 3,
+      "exact_insertions": 3
     }
   },
   "complementary_search": {
@@ -577,9 +586,9 @@
     }
   },
   "current_upstream_check": {
-    "head": "3a7a69cd64e6d898daf54c3367685d2fb618add8",
+    "head": "1871a40c2ecdf3bdc00094320a40288510e1e483",
     "canonical_target_commits": 0,
-    "checked_at": "2026-12-06 00:55:42 UTC"
+    "checked_at": "2026-12-06 01:56:27 UTC"
   },
   "independent_complete_native_proof": {
     "source": "9bd8355bc9c68d4f957da533658ad211f16e1467",
@@ -716,7 +725,12 @@
         ],
         "ordinary_kernel_verified": false,
         "native_plans_verified": true
-      }
+      },
+      "source": "cbd6b6c88f91dd24a9b6a294ac8aa3f5026aeef0",
+      "runs": [
+        47595586772,
+        47595586744
+      ]
     },
     "kernel_completed_widths": 41,
     "partial_receipt": "checker/masked-caps-partial.json",
@@ -726,7 +740,7 @@
     "source": "f18a73deda3d79449b1a0800eb358252b00859b7",
     "lean": "census/NormalizeOrigin.lean",
     "canonical_composition": "joins/OriginCases.lean",
-    "status": "native kernel run pending",
+    "status": "First native run failed in shifted_free on a tactic outside the core imports. The identifier has been replaced with a proved case split; recheck pending.",
     "kernel_verified": false,
     "exact_implication": "Translation moves the first selected point to0, preserves the total count, and increases the first45 count. The remaining dense cases can therefore require selection0=true.",
     "native_prefix_counts": [
@@ -743,11 +757,25 @@
     ],
     "native_receipt": "census/origin-prefix-counts.json",
     "kernel_run": 47585609965,
-    "linux_workflow": ".github/workflows/w382-linux-core.yml"
+    "linux_workflow": ".github/workflows/w382-linux-core.yml",
+    "first_failure": "checker/origin-normalization-first.json"
   },
   "native_recovery": {
     "receipt": "checker/native-linux-bootstrap.json",
     "compiler_verified": true,
     "theorem_kernel_result": "unconfirmed after executor disconnect"
+  },
+  "catalogue_completeness": {
+    "source": "cbd6b6c88f91dd24a9b6a294ac8aa3f5026aeef0",
+    "core": "census/ForwardCatalogue.lean",
+    "pilots": "census/catalogue-pilots.json",
+    "run": 47595586835,
+    "checked_integer_pilots": [
+      12,
+      18,
+      24
+    ],
+    "ordinary_kernel_verified": false,
+    "full45_verified": false
   }
 }
