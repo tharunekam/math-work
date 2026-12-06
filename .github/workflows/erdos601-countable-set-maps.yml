@@ -1,0 +1,43 @@
+name: Verify countable set mappings and independent product selections
+on:
+  pull_request:
+    paths:
+      - 'research/lefttosolve/erdos-601/countable-set-maps/**'
+      - '.github/workflows/erdos601-countable-set-maps.yml'
+  push:
+    branches: ['research/erdos601-countable-set-maps']
+    paths:
+      - 'research/lefttosolve/erdos-601/countable-set-maps/**'
+      - '.github/workflows/erdos601-countable-set-maps.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/erdos-601/countable-set-maps/
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Rebuild the four sources and check every named declaration
+        working-directory: research/lefttosolve/erdos-601/countable-set-maps
+        run: python3 -I -u check.py --output "$RUNNER_TEMP/ordinal-coloring-check"
+      - name: Preserve raw compiler transcripts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos601-countable-set-maps-${{ github.sha }}
+          path: ${{ runner.temp }}/ordinal-coloring-check/
+          retention-days: 30
