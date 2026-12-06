@@ -49,6 +49,26 @@ function audit(raw,c5,f3,cyclic){
    result.maximal_by_factor_sizes[key]=(result.maximal_by_factor_sizes[key]||0)+1;
  }
  need(result.c5===7638&&result.f3_only===434&&result.outside===120&&result.induced===324,'scope mismatch');
+ const bySupport=new Map(cyclic.cert.map(x=>[x.support,x]));
+ const neighbors=new Map(maximal.map(m=>[m,[]]));
+ const dimensions={};
+ let empty=0;
+ for(const [i,a] of maximal.entries())for(const b of maximal.slice(i+1)){
+   const common=a&b, ca=bySupport.get(a).classes.map(x=>x&common), cb=bySupport.get(b).classes.map(x=>x&common);
+   need(ca.every(x=>x!==0)===cb.every(x=>x!==0)&&ca.every(x=>x!==0)===bySupport.has(common),"wrong intersection");
+   if(!bySupport.has(common)){empty++;continue}
+   need(ca.sort((a,b)=>a-b).every((x,t)=>x===cb.sort((a,b)=>a-b)[t]),"different fiber partitions on common face");
+   const d=bits(common,13).length-5;dimensions[d]=(dimensions[d]||0)+1;
+   neighbors.get(a).push(b);neighbors.get(b).push(a);
+ }
+ const visited=new Set(),sizes=[];
+ for(const m of maximal)if(!visited.has(m)){
+   const stack=[m];visited.add(m);let n=0;
+   while(stack.length){n++;const p=stack.pop();for(const q of neighbors.get(p))if(!visited.has(q)){visited.add(q);stack.push(q)}}
+   sizes.push(n);
+ }
+ result.maximal_intersections={empty,dimensions,components:sizes};
+ result.euler_characteristic=Object.entries(result.positive_supports_by_size).reduce((sum,[k,v])=>sum+((-1)**(Number(k)-5))*v,0);
  return result;
 }
 const sha=s=>createHash("sha256").update(s).digest("hex");
