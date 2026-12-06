@@ -52,8 +52,41 @@ have j->i, an independent set containing y_i excludes v and every
 intact x_j, hence uses at most one vertex per intact slot plus y_i.
 A set omitting y_i is in the smaller fan and respects the cap. The
 case deleting v only is the reversed statement (x_i remains and i->j
-for every intact j). These assertions do not classify the optimum
-punctures that delete both endpoints.
+for every intact j). These assertions extend to a complete classification of the optimum
+punctures deleting both endpoints, as follows.
+
+Assume 1<=g<=r, both endpoints deleted, and cost exactly 3g. Then
+|T|+|X|+|Y|=3g-2, and the matching inequalities force all three
+cardinalities >=g-1. Thus precisely one is g and the other two g-1.
+
+* If X has size g, then T=Y subset X has size g-1. There are g-1
+  full deleted slots and a partial slot i retaining t_i,y_i. This
+  reaches the rank cap iff g=r: if any other slot k is intact,
+  x_k,y_k together with the t vertices of all other surviving slots
+  exceed the cap; if no slot is intact the remaining edge has rank one.
+  The case Y of size g is symmetric (retained edge t_i,x_i).
+* If T has size g, then X,Y subset T, each missing one element of T.
+  If these missing elements coincide, the partial slot retains its
+  independent pair x_i,y_i, which together with all intact t vertices
+  exceeds the cap.
+* Otherwise let i be the element of T minus X, j the element of T
+  minus Y, so i!=j. There are g-2 full deleted slots, partial slots
+  retaining only x_i and y_j, and K consisting of the r-g intact
+  slots. The cap holds iff i->j, i->k and k->j for every k in K.
+  The first arc is necessary because otherwise x_i,y_j and all
+  intact t vertices exceed the cap. For any k in K, if i->k is
+  absent then x_i and the full pair x_k,y_k and all other intact t
+  vertices exceed the cap; similarly if k->j is absent. Conversely
+  these arcs force the two partial vertices to be adjacent, and
+  each partial vertex blocks a full double pair in every intact slot.
+  A selection omitting both partial vertices has size at most
+  |K|+1 by semicompleteness; a selection containing one can use at
+  most one vertex per intact slot, hence again has size <=|K|+1.
+
+Together with the no-endpoint and one-endpoint cases this is an exact
+classification of every minimum g-rank puncture of every semicomplete
+fan, including arbitrary bidirectional arcs. For g=r+1 the unique
+optimum is deleting every vertex; for g=0 the unique minimum is empty.
 
 ## Exact exterior gain formula and forced neighbor budget
 
