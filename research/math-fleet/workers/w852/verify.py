@@ -17,7 +17,7 @@ allowed = {"propext", "Classical.choice", "Quot.sound"}
 groups = {
     "core": ["Ray", "FiniteNeighbors", "TransfiniteSelection", "IndependentSchedule"],
     "ordinal": ["InitialOrdinal"],
-    "reservoir": ["RayReservoir", "ReservoirChoice", "PlaneStep", "PlaneRound", "PlaneLimit", "RankTree", "RankedRequests", "RankedSweep", "RankedLimit", "TreeRequests"],
+    "reservoir": ["RayReservoir", "ReservoirChoice", "PlaneStep", "PlaneRound", "PlaneLimit", "RankTree", "RankedRequests", "RankedSweep", "RankedLimit", "TreeRequests", "FinitePowers"],
     "square": ["OmegaSquared"],
     "finite": ["HomogeneousPairs", "LexColumns", "FiniteRayColumns", "FiniteOmegaOrdinal"],
     "blocks": ["LocallyFiniteColumns", "OrdinalBlocks", "ThinGoodColumns"],
