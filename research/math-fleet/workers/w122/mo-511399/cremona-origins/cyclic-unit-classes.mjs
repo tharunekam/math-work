@@ -31,14 +31,10 @@ function root(n) {
   for(;;) {const y=(x+n/x)/2n;if(y>=x)return x;x=y;}
 }
 
-export function verifyCyclicUnitClasses(field,twist,certificate,negative) {
-  const {D,k,slope,intercept,coefficients}=field, tests=certificate.tests;
-  if(!Array.isArray(tests) || !tests.length || new Set(tests).size!==tests.length ||
-      tests.some(p=>!Number.isInteger(p)||p<3||p>100000||factors(p)[0]!==p||
-        (2n*D*k*slope)%BigInt(p)===0n)) throw Error('Invalid unit-image primes');
+function unitResidues(D,steps,tests){
   const modulus=tests.reduce((m,p)=>m*BigInt(p),1n), h=root(D);
   const groups=new Map(), residues=tests.map(()=>[1,0]);
-  for(const term of certificate.steps) {
+  for(const term of steps) {
     const divisor=term.length===2?1n:BigInt(term[0]);
     if(!groups.has(divisor))groups.set(divisor,new Map());
     groups.get(divisor).set(term[term.length-2],BigInt(term[term.length-1]));
@@ -63,6 +59,10 @@ export function verifyCyclicUnitClasses(field,twist,certificate,negative) {
       }
     }
   }
+  return residues;
+}
+
+function squareImage(D,tests,residues) {
   let M=1,ambient=1;
   const rows=tests.map((p,i)=>{
     const z=BigInt(p),d=Number(D%z),eta=residues[i],square=mul(eta,eta,d,p);
@@ -76,6 +76,20 @@ export function verifyCyclicUnitClasses(field,twist,certificate,negative) {
     return {p,z,d,eta,square,order};
   });
   if(M!==ambient)throw Error('Unit powers can occupy a larger group');
+  return {M,rows};
+}
+
+function testPrimes(field,certificate) {
+  const {D,k,slope}=field, tests=certificate.tests;
+  if(!Array.isArray(tests) || !tests.length || new Set(tests).size!==tests.length ||
+      tests.some(p=>!Number.isInteger(p)||p<3||p>100000||factors(p)[0]!==p||
+        (2n*D*k*slope)%BigInt(p)===0n)) throw Error('Invalid unit-image primes');
+  return tests;
+}
+
+export function verifyCyclicUnitClasses(field,twist,certificate,negative) {
+  const {D,k,slope,intercept,coefficients}=field, tests=testPrimes(field,certificate);
+  const {M,rows}=squareImage(D,tests,unitResidues(D,certificate.steps,tests));
   const live=new Uint8Array(M).fill(1);
   for(const {p,z,d,eta,square,order} of rows) {
     const good=new Uint8Array(order), inv=power(Number(slope%z),p-2,p);
@@ -92,4 +106,42 @@ export function verifyCyclicUnitClasses(field,twist,certificate,negative) {
   }
   if(live.some(Boolean))throw Error('Unit images admit a residue class');
   return M;
+}
+
+export function verifySplitDenominatorClasses(field,twist,certificate,m,parity,negative) {
+  const {D,k,slope,intercept,coefficients}=field, tests=testPrimes(field,certificate);
+  const {M,rows}=squareImage(D,tests,unitResidues(D,certificate.steps,tests));
+  const beta=unitResidues(D,certificate.splitDenominator.steps,tests);
+  const live=[new Uint8Array(M).fill(1),new Uint8Array(M).fill(1)];
+  for (const [i,{p,z,d,eta,square,order}] of rows.entries()) {
+    const inv=power(Number(slope%z),p-2,p), allowed=new Uint8Array(p);
+    const N=p-(power(d,(p-1)/2,p)===1?1:-1);
+    function testImage(u) {
+      const x=(Number(k%z)*u[0]%p-Number(intercept%z)+p)%p*inv%p;
+      if (coefficients.every((c,i)=>power((Number(c%z)*x+1)%p*Number(twist[i]%z)%p,(p-1)/2,p)!==p-1))
+        allowed[unitPower(u,m%BigInt(N),d,p)[0]]=1;
+    }
+    // Parametrize A²-dB²=1 by the lines through (-1,0).
+    testImage([p-1,0]);
+    let count=1;
+    for(let t=0;t<p;t++) {
+      const w=d*t%p*t%p, denom=(1-w+p)%p;
+      if(!denom)continue;
+      const inverse=power(denom,p-2,p);
+      testImage([(1+w)*inverse%p,2*t*inverse%p]);
+      count++;
+    }
+    if(count!==N)throw Error('Incomplete norm-one torus');
+    for (let sign=0;sign<2;sign++) {
+      let u=beta[i].slice();
+      if(sign)u[1]=(p-u[1])%p;
+      if(parity)u=mul(u,eta,d,p);
+      if(negative)u=u.map(x=>(p-x)%p);
+      const good=new Uint8Array(order);
+      for(let j=0;j<order;j++){good[j]=allowed[u[0]];u=mul(u,square,d,p);}
+      for(let j=0;j<M;j++)if(!good[j%order])live[sign][j]=0;
+    }
+  }
+  if(live.some(v=>v.some(Boolean)))throw Error('A denominator orientation admits a common exponent');
+  return {squareImageOrder:M,denominatorValuation:String(m)};
 }
