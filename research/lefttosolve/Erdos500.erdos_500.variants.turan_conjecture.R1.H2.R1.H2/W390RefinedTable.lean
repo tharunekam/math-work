@@ -65,6 +65,7 @@ theorem tableError_le_tripleError (G : Finset (Finset V)) (c : V → I) (T : I �
       simp only [LabelTriple, Fintype.sum_prod_type, loss, absolute_error_as_bit,
         tripleError, Nat.cast_sum]
 
+omit [Fintype I] [DecidableEq I] in
 /-- Even if the new labels merge all exceptional vertices into one block, the
 error penalty is at most three times their mass. -/
 theorem refined_error (G : Finset (Finset V)) (c : V → I) (f : V → J) (old : J → I)

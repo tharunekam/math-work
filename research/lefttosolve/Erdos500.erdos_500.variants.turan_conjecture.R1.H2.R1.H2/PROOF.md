@@ -18,6 +18,8 @@ At `9a1e13c`, the pinned Windows run passed 20 registered modules cleanly. Two m
 
 The Linux recheck of `f099887` passed 25 of the 32 registered modules cleanly. It reported one style warning in `W390PivotCount` and one typeclass mismatch in `W390Quartets`, leaving five downstream modules blocked. The same run checked the research theorem `W390Packing.approximate_link_covers_sharp`, including its four-column obstruction and explicit cubic row bound. [Linux run receipt](receipts/47569132844/result.json)
 
+The first complete Windows stock run at `f5c0db9` passed the submission linter, then found two Lean errors in `W390Bounded` and two warnings. Its exit code was 1. The revised row-color proof now extracts the witness from `Finset.mem_filter` at the actual vertex. The scalar bound uses an explicit equality of the two reciprocal expressions. The refined error lemma omits its unused index instances. The revised 32-module assembly has SHA-256 `e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120` and awaits a new stock verdict. [Stock receipt](receipts/47599025454/stock-verdict.json)
+
 ## Initial approaches
 
 The first decomposition used one-sided testability of the hereditary property that every four-set contains zero, two or three triples. Double-counting the four-subsets of a uniformly sampled vertex set gives the sampling bound. The general testability theorem gives a separate mathematical route to H2. [Sampling lemmas](W390Sampling.lean) · [Testability interface](W390Tester.lean) · [Rödl and Schacht](https://www.math.uni-hamburg.de/home/schacht/abstracts/07stoc.pdf) · [Austin and Tao](https://arxiv.org/abs/0801.2179)

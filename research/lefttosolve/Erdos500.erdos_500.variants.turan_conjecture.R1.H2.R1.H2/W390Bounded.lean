@@ -58,8 +58,22 @@ private theorem color_swap {n : ℕ} (G : Finset (Finset (Fin n))) (a b c : Fin 
 private theorem row_color {n : ℕ} (G : Finset (Finset (Fin n))) (p a b : Fin n) :
     decide (b ∈ W390Packing.pivotRows G p a) = W390Quartets.color G a b p := by
   have eq : ({p,a,b} : Finset (Fin n)) = {a,b,p} := by ext x; simp [or_comm, or_left_comm]
-  by_cases h : ({a,b,p} : Finset (Fin n)) ∈ G <;>
-    simp [W390Packing.pivotRows, W390LinkVC.link, W390FaceLaw.bit, W390Quartets.color, eq, h]
+  have reorder : W390Quartets.color G p a b = W390Quartets.color G a b p := by
+    simp only [W390Quartets.color, eq]
+  have link_color : W390LinkVC.link (W390FaceLaw.bit G) p a b = W390Quartets.color G a b p := by
+    unfold W390LinkVC.link
+    rw [← W390Quartets.color_bit G p a b, reorder]
+    cases W390Quartets.color G a b p <;> rfl
+  have membership : b ∈ W390Packing.pivotRows G p a ↔ W390Quartets.color G a b p = true := by
+    rw [← link_color]
+    exact ⟨fun h => (Finset.mem_filter.mp h).2,
+      fun h => Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩⟩
+  by_cases hb : b ∈ W390Packing.pivotRows G p a
+  · simp [hb, membership.mp hb]
+  · have absent : W390Quartets.color G a b p ≠ true := fun h => hb (membership.mpr h)
+    cases hc : W390Quartets.color G a b p with
+    | false => simp [hb]
+    | true => exact (absent hc).elim
 
 /-- Once scalar parameters put the total expected error and the exceptional
 anchor set below their budgets, one common bounded labeling suffices. -/
@@ -140,7 +154,7 @@ theorem bounded_approximation : BoundedApproximation := by
   have rare : 2*(k+l)*P.card ≤ n := by
     have hden : 0 < 8*((k : ℝ)+(l : ℝ)+1) := by positivity
     have hquot : (P.card : ℝ) ≤ (n : ℝ)/(8*((k : ℝ)+(l : ℝ)+1)) := by
-      simpa only [one_div, div_eq_mul_inv, mul_comm] using hP
+      exact hP.trans_eq (by rw [one_div, div_eq_mul_inv, mul_comm])
     have hp := (le_div_iff₀ hden).mp hquot
     have hmul : 2*((k : ℝ)+(l : ℝ))*(P.card : ℝ) ≤ (n : ℝ) := by
       apply le_trans _ hp

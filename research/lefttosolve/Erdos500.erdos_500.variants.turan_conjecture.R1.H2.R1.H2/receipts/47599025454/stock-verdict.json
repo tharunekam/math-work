@@ -1,0 +1,63 @@
+{
+  "proof_path": "proofs\\Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean",
+  "proof_sha256": "97a38de746d229b7655731b7d0bc72c99f3dd3f3293de47e68efd4bc04a22054",
+  "proof_git_blob": "1995c6e398d6d9eae8b46fc91e8b2aa496cbb603",
+  "proof_bytes": 195041,
+  "canonical_base": "260fbde34199a7986dcd064a35a76cee9e7cf80b",
+  "checked_commit": "8daf09900b8aa6fb8678db60e06c69c67dc24244",
+  "worker_commit": "f5c0db93095e725f3a449e7d1fae1f2172b88900",
+  "checker_blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+  "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "platform": {
+    "system": "Windows",
+    "version": "10.0.20348",
+    "machine": "AMD64"
+  },
+  "python": "3.12.10",
+  "python_adapter_sha256": "dd850da7c8f3f5da7355c4ee3038c4a99a6b48d6779f71c4b3725f832f9a6dcd",
+  "python_adapter_tests": {
+    "adapter_bytes": 1655,
+    "adapter_sha256": "dd850da7c8f3f5da7355c4ee3038c4a99a6b48d6779f71c4b3725f832f9a6dcd",
+    "passed": [
+      "isolated_utf8",
+      "unicode_lf",
+      "binary_untouched",
+      "binary_stdin",
+      "text_stdin_lf_policy",
+      "command_argv",
+      "exit_status",
+      "script_mode"
+    ],
+    "platform": "win32",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "memory_scope": "Default native Windows hosted runner limits",
+  "command": [
+    "bash",
+    "tools/check.sh",
+    "proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean",
+    "D:/a/math-work/math-work/results/verdict.json"
+  ],
+  "exit_code": 1,
+  "verdict": {
+    "file": "proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean",
+    "type": "step",
+    "problem": "Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_Erdos500_erdos_500_variants_turan_conjecture_R1_H2_R1",
+    "errors": [],
+    "target": "OMA.R_Erdos500_erdos_500_variants_turan_conjecture_R1_H2_R1.H2",
+    "prerequisite": "reductions/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.lean",
+    "needsReduction": "Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1",
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "log": "OMASubmission_173.lean:2710:77: error: unsolved goals\ncase pos\nn : ℕ\nG : Finset (Finset (Fin n))\np a b : Fin n\neq : {p, a, b} = {a, b, p}\nh : {a, b, p} ∈ G\n⊢ decide (b ∈ {b | decide (↑(if {p, a, b} ∈ G then 1 else 0) = 1) = true}) = true\n\ncase neg\nn : ℕ\nG : Finset (Finset (Fin n))\np a b : Fin n\neq : {p, a, b} = {a, b, p}\nh : {a, b, p} ∉ G\n⊢ decide (b ∈ {b | decide (↑(if {p, a, b} ∈ G then 1 else 0) = 1) = true}) = false\nOMASubmission_173.lean:2713:87: warning: This simp argument is unused:\n  eq\n\nHint: Omit it from the simp argument list.\n  [apply] simp [W390Packing.pivotRows, W390LinkVC.link, W390FaceLaw.bit, W390Quartets.color, h]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_173.lean:2794:6: error: Type mismatch: After simplification, term\n  hP\n has type\n  ↑P.card ≤ ↑n * (1 * ((↑k + ↑l + 1) * 8)⁻¹)\nbut is expected to have type\n  ↑P.card ≤ ↑n * ((↑k + ↑l + 1) * 8)⁻¹\nOMASubmission_173.lean:4042:0: warning: automatically included section variable(s) unused in theorem `W390RefinedTable.refined_error`:\n  [Fintype I]\n  [DecidableEq I]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] [DecidableEq I] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMA_AUDIT_f0c39dee0334a1a49db0ed20bc88ccd9\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  },
+  "run": "https://github.com/tharunekam/math-work/actions/runs/47599025454"
+}
