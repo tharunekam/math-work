@@ -471,3 +471,7 @@ The canonical replacement and pair-padding repairs are in run 47605609307 from i
 ## Radius-two obstruction with exceptions on both spheres
 
 At every root of degree at least (2/3−10⁻⁵)n, the weighted degree deficit is substantial on the first or the second sphere, even when some neighbors are already low. At least one sphere contains more than 5·10⁻⁷ of its vertices below (2/3−1.05·10⁻⁵)n. The existing local proof now tracks separate first- and second-sphere error terms. Every inequality was replayed for all Q3 graphs at 52,568 root/threshold choices, and the seven new numerical comparisons were checked over rational numbers. This strengthens the local obstruction; it is not the unrestricted Turán conjecture.
+
+## A small geometric certificate for disjoint empty faces
+
+Under the zero/one/three square and at-most-two incident empty-face hypotheses, the Q4 exclusion now has a hand proof by dual signed coordinates. In Q5 each marked layer has just 45 possible dual cycles, produced independently by walks and by subsets. The 2,025 ordered pairs all fail a side-facet or parity constraint. A second execution matched the receipt exactly. This gives a geometrically interpretable alternative to the large Q5 RUP proof; it does not certify the unrestricted conjecture or preempt the pending modular Q4 Lean run.
