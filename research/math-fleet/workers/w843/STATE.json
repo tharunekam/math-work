@@ -21,22 +21,14 @@
     "method": "Generation-5 owner and predecessor-byte guards. Original Python replay verified the first twelve transactions. The thirteenth has a recorded preexisting key-order difference with identical decoded state. Further transactions are independently checked and queued for original Python replay.",
     "receipt": "operations/heartbeat-replay-1224.json",
     "original_planner_replay": {
-      "run": 47581144682,
-      "job": 145865625280,
-      "completed_at": "2026-12-06T00:13:34Z",
-      "checked_transactions": 4,
-      "byte_identical": true,
-      "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
-      "receipt": "operations/original-planner-47581144682.json",
-      "later_transactions": "Transaction thirteen has a historical key-order difference with equal decoded state. The remaining archived transactions require original byte-equal Python replay.",
-      "seven_transaction_run": 47595454178,
-      "latest_completed": {
-        "run": 47614391836,
-        "job": 145971101459,
-        "checked_transactions": 12,
-        "byte_identical": true,
-        "receipt": "operations/original-planner-47614391836.json"
-      }
+      "run": 47634967924,
+      "job": 146035874350,
+      "completed_at": "2026-12-06T12:38:52Z",
+      "checked_transactions": 16,
+      "byte_equal": 15,
+      "decoded_equal": 16,
+      "receipt": "operations/original-planner-47634967924.json",
+      "later_transactions": "Seventeenth through nineteenth transactions are recorded and await their independent original Python replay."
     },
     "last_official_heartbeat": {
       "run": 47561225063,
@@ -140,7 +132,14 @@
         "finite_obstructions": "Both the Joker73 and Shape73 no-cover statements and four Tail73 theorems passed the strict Lean kernel. The combined ForcedPair73 theorems failed to parse by_contra; replaced all three instances with Classical.byContradiction.",
         "original_receipt": "verification/forced-pair73-47596747821.json",
         "correction": "2867be81505f597b5d53a7ec5f12492e03f18588",
-        "corrected_run": 47618675336
+        "corrected_run": 47618675336,
+        "final_kernel": {
+          "run": 47634967940,
+          "job": 146035874433,
+          "modules": 213,
+          "axiom_reports": 27,
+          "receipt": "verification/47634967940.json"
+        }
       }
     },
     {
@@ -266,7 +265,7 @@
       "leaves": 38999,
       "strict_minimum_margin": 1,
       "combined_certificate_sha256": "6765614629742e97178fc95f6df51215b559a38ca18e38ba1e83954bfd84eac5",
-      "kernel": "PENDING",
+      "kernel": "ACCEPTED",
       "receipt": "finite109/verified109-bigint.json",
       "run": 47613456574,
       "job": 145968148822,
@@ -283,7 +282,21 @@
         "expanded_certificate_sha256": "29394189e81e449e4a7a7e713f40cc91288e2f29d41b50e54d0a3aea9316ab73",
         "checked_residue_equations": 26390,
         "receipt": "finite109/compact/aligned-bigint.json",
-        "kernel": "PENDING"
+        "kernel": "ACCEPTED",
+        "original": {
+          "run": 47622105501,
+          "job": 145995280775,
+          "modules": 1539,
+          "axiom_reports": 26,
+          "receipt": "finite109/receipts/47622105501.json"
+        }
+      },
+      "independent_other_kernel": {
+        "run": 47622105451,
+        "job": 145995280414,
+        "modules": 885,
+        "reports": 462,
+        "commit": "4a27594be4278829d59330e6b762ce53ae78a0bb"
       }
     },
     {
@@ -320,13 +333,20 @@
       "explicit_numeric_leaves": 6018,
       "residue_checks": 32054,
       "receipt": "finite127/compact/aligned-bigint.json",
-      "kernel": "PENDING",
+      "kernel": "ACCEPTED",
       "independent_integer_runner": {
         "run": 47617243884,
         "job": 145980074517,
         "sha256": "98783b3beac37f0da9621e799d3ef1baf4ec07dd0cefc588115a0630f015759f",
         "leaves": 55415,
         "original": "verification/original-kernel-47617243884.json"
+      },
+      "original_kernel": {
+        "run": 47622105427,
+        "job": 145995280505,
+        "modules": 1513,
+        "axiom_reports": 26,
+        "receipt": "finite127/receipts/47622105427.json"
       }
     },
     {
@@ -393,7 +413,12 @@
       "expanded_sha256": "162216b67d7035f9cc5c5fd4eb57adb9c05ac753888856327eaa3985527c488f",
       "expanded_bytes": 146423312,
       "integer_receipt": "finite137/verified137-bigint.json",
-      "python_integer_replay": "PENDING",
+      "python_integer_replay": {
+        "status": "VERIFIED",
+        "run": 47630648638,
+        "job": 146022185290,
+        "receipt": "finite137/receipts/47630648638.json"
+      },
       "compact": {
         "status": "Complete all-row integer replay, canonical Lean replay queued",
         "commit": "7467ee73da942d7baa437b1fc8343b3ceaeab10b",
@@ -411,6 +436,21 @@
           "receipt": "finite137/compact/odd-weight-replay.json"
         }
       }
+    },
+    {
+      "cutoff": 139,
+      "through": 148,
+      "Y": 413,
+      "integer_certificate": "VERIFIED_ALL_15_PROFILES",
+      "explicit_weighted_leaves": 16502,
+      "expanded_weighted_leaves": 72555,
+      "expanded_source_bytes": 42326791,
+      "expanded_sha256": "4c5d47f73d18390c8155e3b2ef6760fb4d7f89dbfcd68cf1465540aca42c9ef9",
+      "sharply_uncoverable_length": 414,
+      "kernel": "PENDING",
+      "run": 47650744205,
+      "job": 146085966641,
+      "receipt": "finite139/receipts/complete-expanded-139.json"
     }
   ],
   "admissible_tuple_bounds": {
