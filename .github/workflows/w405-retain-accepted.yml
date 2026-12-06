@@ -1,0 +1,49 @@
+{
+  "name": "Retain original W405 stock acceptance, native receipts and priority observations",
+  "on": {
+    "push": {
+      "branches": [
+        "verification/w405-original-native-47588185415"
+      ],
+      "paths": [
+        ".github/workflows/w405-retain-accepted.yml",
+        "research/math-fleet/receipt-tools/w405-original-native-47588185415/**"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "jobs": {
+    "originals": {
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 12,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/receipt-tools/w405-original-native-47588185415"
+          }
+        },
+        {
+          "name": "Audit original ZIPs and observe live public priority",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 -I research/math-fleet/receipt-tools/w405-original-native-47588185415/audit.py"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "w405-authentic-originals-${{ github.sha }}",
+            "path": "originals",
+            "if-no-files-found": "error"
+          }
+        }
+      ]
+    }
+  }
+}
