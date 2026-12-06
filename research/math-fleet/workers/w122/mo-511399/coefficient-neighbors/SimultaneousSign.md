@@ -4,7 +4,7 @@ Fix distinct positive integers \(a<b\) and \(u<v\). Set \(d_h=\operatorname{sf}(
 
 **Theorem.** Let \((x,y)\) be a section of \(y^2=F_z(x)\) over \(K\) with nonconstant \(x\). If \(z,x\) are both integers at infinitely many rational points of the conic with positive \(z\), the section is fixed by \((t_u,t_v)\mapsto(-t_u,-t_v)\). In particular \(x,y\in\mathbb Q(z,t_ut_v)\).
 
-**Corollary.** Allow a rational input formula \(f(t_h)\) involving the square root from just one of the two fixed heights. For the larger height \(h=v\), every such formula giving a positive integer square input at infinitely many admissible positive integral coefficients is \(u\), \(v\), or \((z-a-b)/(ab)\). For \(h=u\), the same conclusion holds whenever \((v-u)/(v d_u)\) is not a rational square. It also holds for a formula of even positive polynomial degree in \(t_u\) without that extra condition. The corollary allows the ordinate to be given only at the integral specializations.
+**Corollary.** Allow a rational input formula \(f(t_h)\) involving the square root from just one of the two fixed heights. For either height \(h\), every such formula giving a positive integer square input at infinitely many admissible positive integral coefficients is \(u\), \(v\), or \((z-a-b)/(ab)\). The corollary allows the ordinate to be given only at the integral specializations.
 
 ## The marked section has infinite-order reduction
 
@@ -38,6 +38,28 @@ up to a nonzero rational scalar.
 
 If \(f\) has even degree, \(F_{z(t)}(f(t))\) has even degree for nonconstant \(f\). Both infinities are unramified in any further quadratic extension by its square root. A geometrically connected further cover then has four points at infinity and only finitely many integral specializations. A nontrivial constant extension has no generic rational specialization. Thus the square root belongs to \(K\). The theorem makes \(f(t)=f(-t)\), so \(f\) is rational in \(z\). The [rational-formula classification](AllRationalMovingMarks.md) now gives the list. A constant positive formula also follows from that classification.
 
-If \(f\) has odd degree, the degree of \(F_{z(t)}(f(t))\) is odd. Its odd-multiplicity finite roots outside the roots of \(g\) lift to finite branch points over the conic, since the map to the \(t\)-line is unramified there. The two infinities are also branch points: \(t\) has a simple pole at each. By Riemann–Hurwitz any additional branch point gives a curve of positive genus, on which Siegel excludes infinitely many integral specializations. Thus every finite odd root would have to be a root of \(g\). If \(g\) is irreducible over \(\mathbb Q\), these two conjugate roots contribute an even number, inconsistent with odd degree. For \(h=v\) its roots have square \((u-v)/(u d_v)<0\); for \(h=u\) their square is \((v-u)/(v d_u)\). This proves the corollary.
+If \(f\) has odd degree, the degree of \(F_{z(t)}(f(t))\) is odd. Its odd-multiplicity finite roots outside the roots of \(g\) lift to finite branch points over the conic, since the map to the \(t\)-line is unramified there. The two infinities are also branch points: \(t\) has a simple pole at each. By Riemann–Hurwitz any additional branch point gives a curve of positive genus, on which Siegel excludes infinitely many integral specializations. Thus every finite odd root would have to be a root of \(g\). If \(g\) is irreducible over \(\mathbb Q\), these two conjugate roots contribute an even number, inconsistent with odd degree. For \(h=v\) its roots have square \((u-v)/(u d_v)<0\); for \(h=u\) their square is \((v-u)/(v d_u)\). The latter number may be square.
 
-When the smaller-height exception is a rational square, this last odd-degree argument leaves a potential double cover branched at the two geometric infinities. The simultaneous-sign conclusion for actual sections over \(K\) still applies.
+## The two rational branch roots
+
+It remains to exclude odd-degree \(f\) when \(h=u\) and the roots of \(g\) are rational. Put \(d=d_h,\ e=1/\sqrt d\) and define
+\[
+\alpha^2=(1+ah)/d,\qquad \beta^2=(1+bh)/d.
+\]
+Take their positive real roots. The preceding branch count forces exactly one finite odd-multiplicity root \(t_0\) of \(F_{z(t)}(f(t))\), among the two roots of \(g\). Then \(|t_0|<e<\alpha<\beta\). The possible roots are unchanged as a set if we reverse the parameter \(t\), so we may arrange that \(f\) has positive leading coefficient.
+
+Write \(A=1+af,\ B=1+bf,\ H=1+z(t)f\). Each has odd degree and positive leading coefficient. The factors \(A,B\) are coprime. A common root of \(A,H\) must be among \(\pm\alpha\), where \(z=a\); the corresponding possibilities for \(B,H\) are \(\pm\beta\). At \(t_0\) exactly one factor vanishes, since \(z(t_0)=-1/v<0\). Its multiplicity is odd.
+
+If \(H(t_0)=0\), then \(f(t_0)=v>0\). The only possible odd roots of \(A\) are \(\pm\alpha\), so it has exactly one of them. Since \(A(t_0)>0\), it must be \(-\alpha\). In the same way the unique odd root of \(B\) is \(-\beta\). The odd roots of \(H\) are now exactly \(-\alpha,-\beta,t_0\). Its positive leading coefficient gives \(H(-e)\le0\), inconsistent with \(z(-e)=0\).
+
+Otherwise suppose that \(A\) vanishes at \(t_0\). The odd roots of \(B\) consist of a single \(R\in\{\beta,-\beta\}\). Because \(B\in\mathbb Q[t]\) and \(R^2\in\mathbb Q\), this unique odd root is rational. Besides \(t_0\), the odd roots of \(A\) are either both \(\pm\alpha\), or neither. Thus for some \(j=0\) or 1, some positive rational \(L\), and \(S\in\mathbb Q[t]\),
+\[
+H=L(t-R)(t^2-\alpha^2)^j S(t)^2 .
+\]
+At \(t=\pm e\) one has \(H=1\), with the common even factor nonzero. Write \(S(\pm e)=m\pm ne\) by separating even and odd powers, with \(m,n\in\mathbb Q\). Equality of the two values gives
+\[
+m^2+e^2n^2-2Rmn=0 .
+\]
+Thus \(m,n\) are both nonzero and \((m/n-R)^2=R^2-e^2=bh/d\). But \(R^2=(1+bh)/d\) is also a rational square. Their quotient would make \((1+bh)/(bh)\) a rational square, whereas \(bh(bh+1)\) lies strictly between consecutive integer squares. Interchanging \(a,b\) gives the identical contradiction when \(B(t_0)=0\). This finishes the proof for both marked square roots and every degree.
+
+Consequently any further input that persists at infinitely many integral coefficients by one rational formula must use more than either individual marked square root. For actual sections on the full two-height conic, all such nonconstant coordinates lie in its product subfield as in the theorem.
