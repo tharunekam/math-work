@@ -27,7 +27,7 @@ for k,ids in groups.items():
     lines+=['end Green17BoolProof']
     emit(f'BoolSource{k:03}',lines)
 last=spec['pages'][-1]['page']
-lines=['import BoolFacts'+f'{last:04}']+[f'import BoolSource{k:03}' for k in groups]+['namespace '+namespace,
+lines=['import '+instance,'import BoolFacts'+f'{last:04}']+[f'import BoolSource{k:03}' for k in groups]+['namespace '+namespace,
     'open Green17BoolProof','set_option maxRecDepth 100000','set_option maxHeartbeats 0',
     'theorem checked : input.Unsat := by','  intro v','  cases h : input.eval v with','  | false => rfl',
     '  | true => exact False.elim (no_model v ⟨'+','.join(f'fromSource{k} v h' for k in groups)+'⟩)',

@@ -27,11 +27,6 @@ jobs:
             reductions/Green14.W_3_17.R1.H1.R1.lean
           sparse-checkout-cone-mode: false
       - run: mkdir results
-      - name: Authenticate the previously signed canonical and partial ordinary archives
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 -I "source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/recover-signed-small.py"
       - name: Install the catalogue's Lean and Mathlib pins
         shell: bash
         run: |

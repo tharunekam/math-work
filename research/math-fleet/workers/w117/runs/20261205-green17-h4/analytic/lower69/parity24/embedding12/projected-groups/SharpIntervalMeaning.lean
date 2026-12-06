@@ -16,7 +16,7 @@ theorem lower (n k : Nat) (fit : n≤139) (level : k≤13) (closed : (source n k
     rcases hc with rfl|rfl|rfl <;> simp [meets,pos,neg,read_count g fit level,bot,top,no]
   have all : ∀c∈formula n k,meets g c := by
     intro c hc
-    simp only [formula,List.mem_append] at hc
+    simp only [formula,List.mem_append,or_assoc] at hc
     rcases hc with hr|hb|ht|he
     · exact geometricAt_meets fit (by simpa using red) hr
     · exact geometricAt_meets fit (by simpa using blue) hb
@@ -56,28 +56,28 @@ set_option maxHeartbeats 0 in
 theorem achieved84 : FreeAt 83 thin84 2 true ∧ FreeAt 83 thin84 16 false ∧ population thin84 83=5 :=
   ⟨scan_free (by decide) (by decide +kernel),scan_free (by decide) (by decide +kernel),by decide⟩
 theorem threshold84 (closed : (source 84 6).Unsat) (w : Nat) : Forces 6 w ↔ 84≤w :=
-  exact_threshold 84 6 (by decide) (by decide) closed thin84 achieved84.1 achieved84.2.1 (by have h:=achieved84.2.2;omega) w
+  exact_threshold 84 6 (by decide) (by decide) closed thin84 achieved84.1 achieved84.2.1 (by change population thin84 83<6;rw [achieved84.2.2] <;> decide) w
 
 def thin93 (i : Nat) : Bool := ([16,24,33,47,58,75] : List Nat).contains i
 set_option maxHeartbeats 0 in
 theorem achieved93 : FreeAt 92 thin93 2 true ∧ FreeAt 92 thin93 16 false ∧ population thin93 92=6 :=
   ⟨scan_free (by decide) (by decide +kernel),scan_free (by decide) (by decide +kernel),by decide⟩
 theorem threshold93 (closed : (source 93 7).Unsat) (w : Nat) : Forces 7 w ↔ 93≤w :=
-  exact_threshold 93 7 (by decide) (by decide) closed thin93 achieved93.1 achieved93.2.1 (by have h:=achieved93.2.2;omega) w
+  exact_threshold 93 7 (by decide) (by decide) closed thin93 achieved93.1 achieved93.2.1 (by change population thin93 92<7;rw [achieved93.2.2] <;> decide) w
 
 def thin115 (i : Nat) : Bool := ([14,31,36,53,60,77,82,99] : List Nat).contains i
 set_option maxHeartbeats 0 in
 theorem achieved115 : FreeAt 114 thin115 2 true ∧ FreeAt 114 thin115 16 false ∧ population thin115 114=8 :=
   ⟨scan_free (by decide) (by decide +kernel),scan_free (by decide) (by decide +kernel),by decide⟩
 theorem threshold115 (closed : (source 115 9).Unsat) (w : Nat) : Forces 9 w ↔ 115≤w :=
-  exact_threshold 115 9 (by decide) (by decide) closed thin115 achieved115.1 achieved115.2.1 (by have h:=achieved115.2.2;omega) w
+  exact_threshold 115 9 (by decide) (by decide) closed thin115 achieved115.1 achieved115.2.1 (by change population thin115 114<9;rw [achieved115.2.2] <;> decide) w
 
 def thin124 (i : Nat) : Bool := ([16,33,38,55,56,67,84,89,106] : List Nat).contains i
 set_option maxHeartbeats 0 in
 theorem achieved124 : FreeAt 123 thin124 2 true ∧ FreeAt 123 thin124 16 false ∧ population thin124 123=9 :=
   ⟨scan_free (by decide) (by decide +kernel),scan_free (by decide) (by decide +kernel),by decide⟩
 theorem threshold124 (closed : (source 124 10).Unsat) (w : Nat) : Forces 10 w ↔ 124≤w :=
-  exact_threshold 124 10 (by decide) (by decide) closed thin124 achieved124.1 achieved124.2.1 (by have h:=achieved124.2.2;omega) w
+  exact_threshold 124 10 (by decide) (by decide) closed thin124 achieved124.1 achieved124.2.1 (by change population thin124 123<10;rw [achieved124.2.2] <;> decide) w
 
 #print axioms threshold84
 #print axioms threshold93

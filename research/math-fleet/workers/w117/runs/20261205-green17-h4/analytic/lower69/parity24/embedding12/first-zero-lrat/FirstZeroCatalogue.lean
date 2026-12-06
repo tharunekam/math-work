@@ -141,7 +141,7 @@ theorem catalogue_red_sets (numeric : ∀j : Nat,1≤j → j≤17 → (source j 
       omega
   have good := realize g second true (by
     intro c hc
-    simp [symbolic,or_assoc] at hc
+    simp [symbolic] at hc
     rcases hc with hr|hb|hs|hw|he
     · exact geometry_meets (by simpa using free_red loc) hr
     · exact geometry_meets (by simpa using free_blue loc) hb
