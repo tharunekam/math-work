@@ -133,7 +133,7 @@ private theorem unsigned_mod_two (e : ℕ → ℕ → ℤ)
       PowerSeries.map f (signedFactor 1 (fun _ => 1) * eight (fun _ _ => 1)) := by
     simp only [eight,map_mul,map_prod,hf]
   apply (ZMod.intCast_eq_intCast_iff _ _ 2).mp
-  simpa only [PowerSeries.coeff_map,f] using
+  simpa only [PowerSeries.coeff_map, f, Int.coe_castRingHom] using
     congrArg (fun s : PowerSeries (ZMod 2) => coeff n s) he
 
 /-- For any choice of the eight signed rows and any normalized integer target
