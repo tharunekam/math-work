@@ -225,14 +225,14 @@
     "request_path": "research/math-fleet/workers/w67/atomic/request.json",
     "upstream_cutoff": "2026-12-05T11:30:02Z"
   },
-  "expires_at": "2026-12-06T22:22:42Z",
+  "expires_at": "2026-12-07T00:23:20.000Z",
   "generation": 7,
   "last_request_commit": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
   "problem_id": "Erdos712.erdos_712",
   "run_id": "w67-712-r47483022840",
   "status": "IN_PROGRESS",
   "timestamp": "2026-12-05T12:09:53.872769Z",
-  "updated_at": "2026-12-06T20:52:42Z",
+  "updated_at": "2026-12-06T23:01:00Z",
   "url": "https://www.lefttosolve.com/p/Erdos712.erdos_712",
   "worker": "w67",
   "worker_branch": "research/math-fleet/w67",
@@ -248,13 +248,13 @@
     "final_ordinary_220_tree": "cd2e3863dbaaadd968f67032225cb932be7b015f",
     "ordinary_275_tree": "25e7cd4913893b3858d072c2c0aebe2640206d1c"
   },
-  "registry_commit": "45e510acee892bc393be0714b3c20f7474ce5b20",
+  "registry_commit": "af40fdf8f31b1795b26951c4ff1221b500f0e7b4",
   "independent_pg_defect_research": {
     "n": 14,
     "r": 3,
     "k": 5,
     "ordinary_lower": 294,
-    "scope": "Conditional native exclusion at total <=69 retaining at least 42 of 52 PG triples. Eleven-defect extra budget now <=16 by native joint-cap searches; complete eleven-defect exclusion outstanding. Geometric kernel registration, unrestricted bound, exact density and root remain unresolved.",
+    "scope": "Conditional native exclusion at total <=69 retaining at least 41 of 52 PG triples. Complete eleven-defect native case; geometric kernel registration, unrestricted bound, exact density and root remain unresolved.",
     "one_defect": {
       "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-defect-one.md",
       "commit": "60aad716646744393caa8e37784524cee455ca2a",
@@ -755,8 +755,13 @@
         "source_commit": "fa8b9659cdbe28e8664dee93aa5e0fc59cac6787",
         "request": "cd8b1cedcc1650dcedfe06e261d9f476fbdbcab6",
         "run": 47690052979,
-        "status": "queued",
-        "scope": "Weighted cover lemma and one concrete 32-row seed pilot, not geometric table completeness or root."
+        "status": "failed elaboration; repaired retry queued",
+        "scope": "Weighted cover lemma and one concrete 32-row seed pilot, not geometric table completeness or root.",
+        "failure_run": 47690052979,
+        "repair_commit": "52fb73fc0be570bb3800b048d6b6a84de46695",
+        "retry_request": "a9ac70383c7c39712db2ab92dcb45895f9d8cfd0",
+        "retry_run": 47712315092,
+        "fixed_blob": "6e111f3873e021777de2891901d248833334a22b"
       }
     },
     "ten_defect": {
@@ -818,8 +823,13 @@
           "blob": "610c98f70be85bd610c97b18f7693d003d5c44d5",
           "request": "edfe82c32f13c83497e6e33228a4285ce129c18d",
           "run": 47694775406,
-          "status": "queued",
-          "scope": "All 14 weighted table checks and conditional cover contradiction; geometry and prefix roster completeness remain premises."
+          "status": "failed nested array syntax; repaired retry queued",
+          "scope": "All 14 weighted table checks and conditional cover contradiction; geometry and prefix roster completeness remain premises.",
+          "failure_run": 47694775406,
+          "repair_commit": "c0f26d5eed4252bcb801b9860f92cd67e7782a93",
+          "retry_request": "61a44f066143e0c79e2abd7139192a82a1b642b6",
+          "retry_run": 47713554139,
+          "fixed_blob": "7645f67f88c98f13bb1c471b186b2260dbf8d53b"
         }
       }
     },
@@ -868,8 +878,74 @@
         "source_commit": "38c0c67fcb1c9073747445e7c337e0f085f26869",
         "blob": "30af9715508f7ed1bc8eefcc3471ee082c7e7308",
         "request": "192ca728238dbdc3cffef1b48af54c25eebdd607",
-        "run": null,
-        "status": "request committed; workflow run not yet visible"
+        "run": 47700321608,
+        "status": "queued"
+      }
+    },
+    "budget16_hereditary": {
+      "eight": {
+        "hereditary_commit": "a4dd5227583256c928cf3dc33b071d2b9547cbe0",
+        "dual_commit": "08f998d953ce629e3083eda335706e28125a973e",
+        "remaining_classes": 9547,
+        "remaining_labelled": 50026353
+      },
+      "nine": {
+        "commit": "3bcba4d0e3899f4139d1e2798487f06aac6e4b3a",
+        "remaining_classes": 2360,
+        "remaining_labelled": 11886316
+      },
+      "ten": {
+        "commit": "530653616987ad8ffe1070f8b3067ea30a192c4b",
+        "remaining_classes": 275,
+        "remaining_labelled": 1163344
+      },
+      "eleven": {
+        "commit": "530653616987ad8ffe1070f8b3067ea30a192c4b",
+        "remaining_classes": 64,
+        "remaining_labelled": 205764
+      },
+      "scope": "Conservative orbit extension with exact integer checks of all accepted dual certificates; unknowns preserved. Large raw streams archived locally, committed summaries and hashes."
+    },
+    "eleven_defect": {
+      "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-defect-eleven-complete.md",
+      "commit": "42475293b12dfa19a8f20fda374bbf0c23e4ca25",
+      "scope": "Conditional native complete exclusion at eleven defects; not full kernel registration or root.",
+      "old_row_screen": {
+        "commit": "9f0dabef12b1f881d0ea7b78de1556b9564c5177",
+        "excluded": 61,
+        "remaining_classes": 3,
+        "remaining_labelled": 2964,
+        "representatives": [
+          2900343,
+          19677303,
+          1112669228045
+        ],
+        "compile_exit": 0,
+        "execution_exit": 0
+      },
+      "prefix": {
+        "source_blob": "fad5e5cdce2592a637319b852c5e6dc2f68fd0eb",
+        "stdout_blob": "b8bc8086a892417c9fde0ed56f9cb4c03456e6f8",
+        "compile_exit": 0,
+        "execution_exit": 0,
+        "stabilizers": [
+          4,
+          4,
+          36
+        ],
+        "nodes": 11252,
+        "duplicates": 682,
+        "oracle_nodes": 1294705,
+        "unknown": 0,
+        "terminal_classes": 23,
+        "link_nodes": 25751,
+        "link_solutions": 0,
+        "resource_stops": 0
+      },
+      "local_archive": {
+        "name": "w67-budget16-through-eleven-receipts.tar.gz",
+        "sha256": "f33058a77476192b6e688a2880ee7affd12e39b9bf093d583dd1a63e28456744",
+        "uploaded_to_github": false
       }
     }
   }
