@@ -24,7 +24,7 @@ from assemble import render as assemble
 from packed import atoms
 from render import geometry
 from check_domains import load_original, render_group
-from compress_catalogue import MANIFEST
+from compress_catalogue import MANIFEST, build_range
 from publication import publish_verified
 from replay_duals import verify
 
@@ -43,7 +43,7 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
-def artifact(run, name, source):
+def artifact(run, name, source, *, wait=True):
     repository = os.environ["GITHUB_REPOSITORY"]
     deadline = time.monotonic() + 6 * 60 * 60
     while time.monotonic() < deadline:
@@ -62,8 +62,11 @@ def artifact(run, name, source):
             raw = subprocess.check_output([
                 "gh", "api", f"repos/{repository}/actions/artifacts/{selected['id']}/zip",
             ])
+            assert len(raw) == selected["size_in_bytes"]
             assert selected["digest"] == "sha256:" + hashlib.sha256(raw).hexdigest()
             return raw, selected
+        if not wait:
+            return None
         if run_info["status"] == "completed":
             raise RuntimeError(f"Run {run} finished without the required artifact {name}")
         print(json.dumps({"waiting_for": name, "run": run}), flush=True)
@@ -71,36 +74,47 @@ def artifact(run, name, source):
     raise TimeoutError(f"Artifact {name} did not become available")
 
 
-def await_input_ranges():
-    """A failed ref publication may still leave all independently checked range artifacts."""
-    repository = os.environ["GITHUB_REPOSITORY"]
-    expected = {f"compressed22-part-{index}" for index in range(24)}
-    deadline = time.monotonic() + 4 * 60 * 60
-    while time.monotonic() < deadline:
-        run = json.loads(subprocess.check_output([
-            "gh", "api", f"repos/{repository}/actions/runs/{COMPRESSION_RUN}",
-        ]))
-        assert run["head_sha"] == COMPRESSION_SOURCE and run["head_branch"] == "research/math-fleet/w382"
-        listing = json.loads(subprocess.check_output([
-            "gh", "api", f"repos/{repository}/actions/runs/{COMPRESSION_RUN}/artifacts?per_page=100",
-        ]))
-        present = {row["name"] for row in listing["artifacts"] if not row["expired"]}
-        missing = expected - present
-        if not missing:
-            print(json.dumps({"source": COMPRESSION_SOURCE, "available_input_ranges": len(expected)}))
-            return
-        if run["status"] == "completed":
-            raise RuntimeError(f"Missing original ranges in run {COMPRESSION_RUN}: {sorted(missing)}")
-        print(json.dumps({"waiting_for_original_ranges": len(missing)}), flush=True)
-        time.sleep(60)
-    raise TimeoutError("Original compressed ranges did not become available")
-
-
 def zip_entry(raw, name):
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         matches = [entry for entry in archive.namelist() if PurePosixPath(entry).name == name]
         assert len(matches) == 1
         return archive.read(matches[0])
+
+
+def validate_range(index, receipt, compressed, worker, run):
+    subdivisions = MANIFEST["parts_per_archive"]
+    lane, slot = divmod(index, subdivisions)
+    original = MANIFEST["records"][lane]
+    size = original["stop"] - original["first"]
+    assert receipt["worker"] == worker and receipt["run"] == str(run)
+    assert receipt["population"] == 22 and receipt["index"] == index
+    assert receipt["parts"] == len(MANIFEST["records"]) * subdivisions
+    assert receipt["first"] == original["first"] + size * slot // subdivisions
+    assert receipt["stop"] == original["first"] + size * (slot + 1) // subdivisions
+    assert receipt["original_source"] == MANIFEST["source"]
+    assert receipt["original_artifact"] == original["artifact"]
+    assert receipt["original_archive_sha256"] == original["archive_sha256"]
+    assert receipt["original_trace_sha256"] == original["proof_sha256"]
+    assert len(compressed) == receipt["compressed_archive_bytes"]
+    assert hashlib.sha256(compressed).hexdigest() == receipt["compressed_archive_sha256"]
+    proof = gzip.decompress(compressed)
+    assert hashlib.sha256(proof).hexdigest() == receipt["compressed_sha256"]
+    return proof
+
+
+def range_input(output, index):
+    old = artifact(COMPRESSION_RUN, f"compressed22-part-{index}", COMPRESSION_SOURCE, wait=False)
+    if old is not None:
+        raw, metadata = old
+        receipt = json.loads(zip_entry(raw, f"receipt-{index:02}.json"))
+        compressed = zip_entry(raw, f"certificate-{index:02}.jsonl.gz")
+        proof = validate_range(index, receipt, compressed, COMPRESSION_SOURCE, COMPRESSION_RUN)
+        return receipt, proof, metadata["id"]
+    archive_path, receipt_path = build_range(output / "compression", index)
+    receipt = read_json(receipt_path)
+    proof = validate_range(index, receipt, archive_path.read_bytes(),
+                           os.environ["GITHUB_SHA"], os.environ["GITHUB_RUN_ID"])
+    return receipt, proof, None
 
 
 def unpack(data, output):
@@ -224,14 +238,7 @@ def part(output, index, checker, version):
     assert 0 <= index < 24
     build, base, base_artifact = load_base(output, version)
     prior_names = {path.name for path in build.iterdir()}
-    raw, source = artifact(COMPRESSION_RUN, f"compressed22-part-{index}", COMPRESSION_SOURCE)
-    receipt = json.loads(zip_entry(raw, f"receipt-{index:02}.json"))
-    compressed = zip_entry(raw, f"certificate-{index:02}.jsonl.gz")
-    assert receipt["worker"] == COMPRESSION_SOURCE and receipt["run"] == str(COMPRESSION_RUN)
-    assert receipt["index"] == index and receipt["parts"] == 24 and receipt["population"] == 22
-    assert hashlib.sha256(compressed).hexdigest() == receipt["compressed_archive_sha256"]
-    proof = gzip.decompress(compressed)
-    assert hashlib.sha256(proof).hexdigest() == receipt["compressed_sha256"]
+    receipt, proof, compression_artifact = range_input(output, index)
     records = [json.loads(line) for line in proof.splitlines()]
     masks = [mask for mask, _ in records]
     assert len(set(masks)) == len(masks) == receipt["stop"] - receipt["first"]
@@ -268,8 +275,10 @@ def part(output, index, checker, version):
     result = {
         "worker": os.environ["GITHUB_SHA"], "compiler": version,
         "index": index, "parts": 24, "first": receipt["first"], "stop": receipt["stop"],
-        "compression_run": COMPRESSION_RUN, "compression_source": COMPRESSION_SOURCE,
-        "compression_artifact": source["id"], "base_artifact": base_artifact["id"],
+        "compression_run": receipt["run"], "compression_source": receipt["worker"],
+        "original_artifact": receipt["original_artifact"],
+        "original_trace_sha256": receipt["original_trace_sha256"],
+        "compression_artifact": compression_artifact, "base_artifact": base_artifact["id"],
         "compressed_sha256": receipt["compressed_sha256"],
         "words_sha256": digest(words), "root": root, "groups": groups,
         "numeric": numeric, "axioms": exports, "exit_status": 0,

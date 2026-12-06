@@ -5,7 +5,11 @@ on:
     paths:
       - '.github/workflows/w382-full22-kernel.yml'
       - 'research/math-fleet/workers/w382/forest/check_full22.py'
+      - 'research/math-fleet/workers/w382/forest/recover_ranges.py'
       - 'research/math-fleet/workers/w382/forest/publication.py'
+      - 'research/math-fleet/workers/w382/forest/compress_catalogue.py'
+      - 'research/math-fleet/workers/w382/forest/compress_catalogue.mjs'
+      - 'research/math-fleet/workers/w382/forest/full22-original.json'
 permissions:
   contents: write
   actions: read
@@ -13,6 +17,28 @@ env:
   GH_TOKEN: ${{ github.token }}
   PYTHONUTF8: '1'
 jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/unit
+      - name: Recheck the original range archives and identify their Git objects
+        run: python3 research/math-fleet/workers/w382/forest/recover_ranges.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: recovered-original-range-objects
+          path: recovered-ranges.json
+          if-no-files-found: error
+          retention-days: 30
   prepare:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
@@ -49,9 +75,6 @@ jobs:
             result/kernel22-base.tar.gz
             result/publication-*.json
           retention-days: 30
-      - name: Locate all 24 input archives for independent kernel replay
-        working-directory: research/math-fleet/workers/w382/forest
-        run: python3 -c 'from check_full22 import await_input_ranges; await_input_ranges()'
       - name: Preserve original diagnostics
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -103,6 +126,8 @@ jobs:
         with:
           name: full22-kernel-part-${{ matrix.index }}
           path: |
+            result/compression/certificate-*.jsonl.gz
+            result/compression/receipt-*.json
             result/kernel22-part-*.tar.gz
             result/publication-*.json
           retention-days: 30

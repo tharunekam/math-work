@@ -34,7 +34,7 @@ def api(path, payload=None):
     return json.loads(subprocess.check_output(command, **arguments))
 
 
-def part(output, index):
+def build_range(output, index):
     output.mkdir(parents=True, exist_ok=True)
     subdivisions = MANIFEST["parts_per_archive"]
     assert 0 <= index < len(MANIFEST["records"]) * subdivisions
@@ -127,8 +127,17 @@ def part(output, index):
     }
     receipt_path = output / f"receipt-{index:02}.json"
     receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
-    commit = persist([archive_path, receipt_path],
-                     f"W382: compress and independently replay population22 range {first}..{stop}; 0 sorry")
+    return archive_path, receipt_path
+
+
+def part(output, index):
+    from publication import publish_verified
+
+    archive_path, receipt_path = build_range(output, index)
+    receipt = json.loads(receipt_path.read_bytes())
+    message = (f"W382: independently replay population22 range "
+               f"{receipt['first']}..{receipt['stop']}; 0 sorry")
+    commit = publish_verified([archive_path, receipt_path], message, output)
     print(json.dumps(receipt | {"durable_commit": commit}, indent=2), flush=True)
 
 
@@ -248,7 +257,8 @@ def join(output):
     path = output / "complete.json"
     path.write_text(json.dumps(result, indent=2) + "\n")
     files = [path] + sorted(output.glob("receipt-*.json")) + sorted(output.glob("certificate-*.jsonl.gz"))
-    commit = persist(files, "W382: preserve all265779 compressed22 certificates and independent replay; 0 sorry")
+    from publication import publish_verified
+    commit = publish_verified(files, "W382: preserve all265779 compressed22 certificates and independent replay; 0 sorry", output)
     print(json.dumps(result | {"durable_commit": commit}, indent=2), flush=True)
 
 
