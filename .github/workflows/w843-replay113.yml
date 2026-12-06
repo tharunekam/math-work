@@ -1,0 +1,50 @@
+name: W843 independently reconstruct the complete cutoff-113 proof
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-replay113.yml'
+      - 'research/math-fleet/workers/w843/finite113/manifest.json'
+      - 'research/math-fleet/workers/w843/finite113/verified113-bigint.json'
+      - 'research/math-fleet/workers/w843/finite-next/assemble-transport.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-slim
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/finite113
+            research/math-fleet/workers/w843/finite-next
+      - name: Reconstruct every residue tree and verify both integer checkers against the 329-site CRT witness
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w843/finite-next
+          data=research/math-fleet/workers/w843/finite113
+          mkdir -p results
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I "$src/assemble-transport.py" "$data/manifest.json" "$data/alignment.json" results/expanded.json > results/digest.txt
+          node "$src/replay-pair.mjs" results/expanded.json "$data/witness113.json" > results/bigint.json
+          cmp results/bigint.json "$data/verified113-bigint.json"
+          python3 -I "$src/replay-pair.py" results/expanded.json "$data/witness113.json" > results/integers.json
+          python3 - results/bigint.json results/integers.json "$data/manifest.json" <<'PY'
+          import json, pathlib, sys
+          a,b,m=(json.loads(pathlib.Path(p).read_bytes()) for p in sys.argv[1:])
+          a["primorial"]=int(a["primorial"])
+          a["consecutive_units"]=list(map(int,a["consecutive_units"]))
+          assert b.pop("certificate_sha256")==m["expanded_sha256"] and a==b
+          assert a["proof"]["leaves"]==62205 and a["uncoverable_length"]==330 and a["Y"]==329
+          print("COMPLETE_INTEGER_REPLAY", a["Y"], a["proof"])
+          PY
+          rm results/expanded.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-integer-113-${{ github.sha }}
+          path: results/
