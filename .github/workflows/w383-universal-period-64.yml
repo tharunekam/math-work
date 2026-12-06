@@ -1,0 +1,50 @@
+name: W383 all white-left seeds through the first period-64 branch
+on:
+  push:
+    branches: [research/math-fleet/w383]
+    paths:
+      - research/math-fleet/workers/w383/left-edge/rowland-realization/universal32.cpp
+      - .github/workflows/w383-universal-period-64.yml
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w383/left-edge/rowland-realization
+      - name: Compile and independently reconstruct all sixteen starting classes
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          g++ --version > results/compiler-version.txt
+          cp research/math-fleet/workers/w383/left-edge/rowland-realization/universal32.cpp results/
+          sha256sum results/universal32.cpp > results/source.sha256
+          printf '%s\n' "$GITHUB_SHA" > results/head
+          g++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror results/universal32.cpp -o "$RUNNER_TEMP/universal32"
+          time "$RUNNER_TEMP/universal32" 60000000 | tee results/all-60m.txt
+          grep -F 'no64_through 60000000' results/all-60m.txt
+          test "$(grep -c '^endpoint ' results/all-60m.txt)" = 16
+      - name: Retain the previously completed positive horizon first
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w383-fifth-doubling-60m-${{ github.sha }}
+          path: results/
+          retention-days: 30
+      - name: Search every remaining branch until the first sixth doubling
+        run: |
+          set -euo pipefail
+          time stdbuf -oL "$RUNNER_TEMP/universal32" 2107985256 first64 | tee results/earliest-64.txt
+          grep -E '^earliest64 [1-9][0-9]* [01]+' results/earliest-64.txt
+          printf '0\n' > results/exit-status
+      - name: Preserve all endpoint words and branch choices
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w383-earliest-sixth-doubling-${{ github.sha }}
+          path: results/
+          retention-days: 30
