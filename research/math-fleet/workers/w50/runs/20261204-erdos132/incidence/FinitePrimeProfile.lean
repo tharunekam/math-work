@@ -50,29 +50,27 @@ def residueCode (θ : ℝ) (m : ℕ) (p : ℤ[X]) :
     Fin (minpoly ℤ θ).natDegree → ZMod m :=
   fun k => (code θ p k : ZMod m)
 
-/-- Every finite list of polynomial labels has a common prime modulus
-preserving all equalities and disequalities of their evaluations.
-The modulus is chosen AFTER the finite family; this is not a fixed-prime
-or fixed-degree restriction on arbitrary planar sets. -/
-theorem finite_prime_profile {I : Type*} [Fintype I]
-    (θ : ℝ) (hθ : IsIntegral ℤ θ) (P : I → ℤ[X]) (lower : ℕ) :
-    ∃ m : ℕ, lower ≤ m ∧ Nat.Prime m ∧
+/-- Every finite family of polynomial labels has an explicit threshold above
+which ALL natural moduli preserve evaluation equality. Primality is not
+required for this separation statement. -/
+theorem eventual_residue_profile {I : Type*} [Fintype I]
+    (θ : ℝ) (hθ : IsIntegral ℤ θ) (P : I → ℤ[X]) :
+    ∃ threshold : ℕ, ∀ m : ℕ, threshold ≤ m →
       ∀ i j : I, residueCode θ m (P i) = residueCode θ m (P j) ↔
         aeval θ (P i) = aeval θ (P j) := by
   classical
-  let B : ℕ := ∑ u : I × I × Fin (minpoly ℤ θ).natDegree,
+  let F : I × I × Fin (minpoly ℤ θ).natDegree → ℕ := fun u =>
     (code θ (P u.2.1) u.2.2 - code θ (P u.1) u.2.2).natAbs
-  obtain ⟨m, hm, hmprime⟩ := Nat.exists_infinite_primes (max lower (B + 1))
-  have hmB : B + 1 ≤ m := (le_max_right lower (B + 1)).trans hm
-  refine ⟨m, (le_max_left lower (B + 1)).trans hm, hmprime, ?_⟩
-  intro i j
+  let B : ℕ := ∑ u, F u
+  refine ⟨B + 1, ?_⟩
+  intro m hmB i j
   rw [← code_eq_iff θ hθ (P i) (P j)]
   constructor
   · intro h
     funext k
     have hk : (code θ (P j) k - code θ (P i) k).natAbs ≤ B := by
-      dsimp only [B]
-      exact Finset.single_le_sum (fun _ _ => Nat.zero_le _)
+      change F (i,j,k) ≤ ∑ u, F u
+      exact Finset.single_le_sum (f := F) (fun _ _ => Nat.zero_le _)
         (Finset.mem_univ (i,j,k))
     have hd : (m : ℤ) ∣ code θ (P j) k - code θ (P i) k :=
       (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ m).mp (congrFun h k)
@@ -82,6 +80,19 @@ theorem finite_prime_profile {I : Type*} [Fintype I]
   · intro h
     funext k
     exact congrArg (fun a : ℤ => (a : ZMod m)) (congrFun h k)
+
+/-- In particular one can choose an arbitrarily large prime modulus. The
+threshold depends on the finite family, so this does not bound the modulus
+uniformly in the number of sites. -/
+theorem finite_prime_profile {I : Type*} [Fintype I]
+    (θ : ℝ) (hθ : IsIntegral ℤ θ) (P : I → ℤ[X]) (lower : ℕ) :
+    ∃ m : ℕ, lower ≤ m ∧ Nat.Prime m ∧
+      ∀ i j : I, residueCode θ m (P i) = residueCode θ m (P j) ↔
+        aeval θ (P i) = aeval θ (P j) := by
+  obtain ⟨B, hB⟩ := eventual_residue_profile θ hθ P
+  obtain ⟨m, hm, hmprime⟩ := Nat.exists_infinite_primes (max lower B)
+  exact ⟨m, (le_max_left lower B).trans hm, hmprime,
+    hB m ((le_max_right lower B).trans hm)⟩
 
 def squaredLabel {V : Type*} (N : V → Fin 2 → ℤ[X]) (e : V × V) : ℤ[X] :=
   (N e.1 0 - N e.2 0)^2 + (N e.1 1 - N e.2 1)^2
@@ -109,5 +120,6 @@ end Erdos132.FinitePrimeProfile
 
 #print axioms Erdos132.FinitePrimeProfile.remainder_eq_iff
 #print axioms Erdos132.FinitePrimeProfile.code_eq_iff
+#print axioms Erdos132.FinitePrimeProfile.eventual_residue_profile
 #print axioms Erdos132.FinitePrimeProfile.finite_prime_profile
 #print axioms Erdos132.FinitePrimeProfile.finite_prime_squared_profile

@@ -9,7 +9,7 @@ function replay(){
  const eq=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
  const abs=a=>a<0n?-a:a;
  function prime(n){if(n<2n)return false;for(let q=2n;q*q<=n;q++)if(n%q===0n)return false;return true}
- let configs=0,comparisons=0,arithmeticChecks=0,shiftChecks=0,collisionControls=0;
+ let configs=0,comparisons=0,arithmeticChecks=0,shiftChecks=0,collisionControls=0,compositeComparisons=0,thresholdChecks=0;
  for(let d=2;d<=6;d++)for(const s of [2n,3n,5n,7n])for(let seed=0;seed<12;seed++){
    // X^d-s is Eisenstein at s. Reduced integer vectors distinguish real evaluations.
    const f=zero(d+1);f[0]=-s;f[d]=1n;
@@ -35,10 +35,20 @@ function replay(){
    for(let i=0;i<6;i++)for(let k=0;k<2;k++){
       const a=points[i][k];assert(eq(rem(a,d,s).map(v=>mod(v,p)),rem(a.map(v=>mod(v,p)),d,mod(s,p)).map(v=>mod(v,p))),'coefficient map');arithmeticChecks++;
    }
+   // Replay the formal sum threshold with three explicitly composite moduli.
+   let B=0n;
+   for(const a of labels)for(const b of labels)for(let k=0;k<d;k++)B+=abs(a[k]-b[k]);
+   for(const m of [2n*(B+1n),3n*(B+1n),4n*(B+1n)]){
+      assert(m>B,'sum threshold');thresholdChecks++;
+      const encoded=labels.map(a=>a.map(v=>mod(v,m)));
+      for(let i=0;i<labels.length;i++)for(let j=0;j<labels.length;j++){
+         assert(eq(labels[i],labels[j])===eq(encoded[i],encoded[j]),'composite separation');compositeComparisons++;
+      }
+   }
    const a=zero(d),b=zero(d);b[0]=2n;
    assert(!eq(a,b)&&eq(a.map(v=>mod(v,2n)),b.map(v=>mod(v,2n))),'bad modulus collision');collisionControls++;
    configs++;
  }
- return {configs,comparisons,arithmeticChecks,shiftChecks,collisionControls,failures:0,method:'exact BigInt integer polynomial remainders, Eisenstein X^d-s, independent modular checks'};
+ return {configs,comparisons,arithmeticChecks,shiftChecks,collisionControls,compositeComparisons,thresholdChecks,failures:0,method:'exact BigInt integer polynomial remainders, Eisenstein X^d-s, independent modular checks'};
 }
 console.log(JSON.stringify(replay(),null,2));

@@ -59,7 +59,7 @@ jobs:
             actual=$(grep -Ec "depends on axioms:|does not depend on any axioms" "../results/$m.log" || true)
             test "$expected" = "$actual"
           done
-          printf '%s\n' 'import FinitePrimeProfile' '#check Erdos132.FinitePrimeProfile.finite_prime_squared_profile' '#print axioms Erdos132.FinitePrimeProfile.finite_prime_squared_profile' '#check Erdos132.FinitePrimeProfile.finite_prime_profile' '#print axioms Erdos132.FinitePrimeProfile.finite_prime_profile' > MonogenicReimport.lean
+          printf '%s\n' 'import FinitePrimeProfile' '#check Erdos132.FinitePrimeProfile.finite_prime_squared_profile' '#print axioms Erdos132.FinitePrimeProfile.finite_prime_squared_profile' '#check Erdos132.FinitePrimeProfile.eventual_residue_profile' '#print axioms Erdos132.FinitePrimeProfile.eventual_residue_profile' '#check Erdos132.FinitePrimeProfile.finite_prime_profile' '#print axioms Erdos132.FinitePrimeProfile.finite_prime_profile' > MonogenicReimport.lean
           lean -j1 MonogenicReimport.lean 2>&1 | tee ../results/reimport.log
           python "$packet/checks/audit_lean_log.py" FinitePrimeProfile.lean ../results/reimport.log
       - if: always()
