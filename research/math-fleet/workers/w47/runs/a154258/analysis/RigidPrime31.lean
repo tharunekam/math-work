@@ -78,7 +78,7 @@ theorem only_31 (p t : Nat) (hp : p.Prime) :
     have rem : p%83886=residue r := by unfold residue; omega
     have dp : factor r ∣ p := by
       rw [← Nat.mod_add_div p 83886]
-      exact dvd_add (rem.symm ▸ dr) (dvd_mul_of_dvd_left dm _)
+      exact Nat.dvd_add (rem.symm ▸ dr) (Nat.dvd_mul_right_of_dvd dm _)
     have eq : factor r=p := (Nat.dvd_prime hp).mp dp |>.resolve_left (by omega)
     have same : residue r=factor r := by
       have pm : p%83886=p := Nat.mod_eq_of_lt (by omega)
