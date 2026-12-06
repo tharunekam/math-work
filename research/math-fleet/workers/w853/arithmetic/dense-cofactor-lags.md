@@ -1,0 +1,5 @@
+# Dense exact first-minor sweep
+
+Use `node dense-cofactor-lags.js 110 110` to compute all 12100 first cofactors and their signed lag enclosures. The recurrence in all-first-minors.md uses the translated coordinates i−floor(n/2). The translation preserves each finished edge's difference. A layer with r open rows and c open columns has (r+1)(c+1) entries, indexed by the two color counts. Balanced suffixes are invariant under transposing the partial matching, so a triangular array suffices. A temporary odd suffix is discarded after folding it into the previous even suffix. At the cut after the deleted column, the forward state contracts against each pair of symmetric suffix coordinates together.
+
+All 9455 first minors at orders 1–30 agreed with the separate dictionary transfer, as did every permanent. At order 110 the independent prefix permanent matches exactly and the transfer verifies the Laplace identity in every row. The signed lag calculation reuses the outward interval verifier and the independent multiplicative 1.000001 scale enclosure. The original all-order A085807 verdict remains open.

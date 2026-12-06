@@ -12,9 +12,9 @@ function approximate(n){
 }
 
 
-function verify(n) {
+function verify(n,minorFunction=allFirstMinors) {
  const N=BigInt(n),unit=100000000000n,scale=1000000000n,up=1000001n,down=1000000n;
- const {C,P}=allFirstMinors(n),A=approximate(n);
+ const {C,P}=minorFunction(n),A=approximate(n);
  const floor=(p,q)=>p>=0n?p/q:-((-p+q-1n)/q),ceil=(p,q)=>-floor(-p,q);
  const abs=x=>x<0n?-x:x,max=(a,b)=>a>b?a:b;
  function root(x){if(x<=0n)return 0n;let a=1n<<BigInt(Math.ceil(x.toString(2).length/2));for(;;){let b=(a+x/a)/2n;if(b>=a)break;a=b;}return a*a===x?a:a+1n;}
