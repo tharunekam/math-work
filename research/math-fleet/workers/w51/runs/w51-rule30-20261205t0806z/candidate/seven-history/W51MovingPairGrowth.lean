@@ -91,7 +91,7 @@ theorem permanent_pair (certificate : FiniteLaw) (s : Nat → Int → Bool)
     (late : A+(26*(n+1)+4)/3≤t) :
     s t (c+2*(n : Int)+1)=false ∧ s t (c+2*(n : Int)+2)=true := by
   exact settled s update A c black n t
-    ((deadline certificate s update A c black (n+1)).trans late)
+    (Nat.le_trans (deadline certificate s update A c black (n+1)) late)
 
 #print axioms arrival
 #print axioms boundary

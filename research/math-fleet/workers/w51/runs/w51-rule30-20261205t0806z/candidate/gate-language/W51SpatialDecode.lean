@@ -203,7 +203,13 @@ theorem least_clock_every_width (s : Nat → Int → Bool) (start : ∀ i, s 0 i
   have size : p+d=n+1 := by dsimp [d]; omega
   have width : p-2+1+d=n := by dsimp [d]; omega
   have h := every_width s start update N p (p-2) d (by omega) clock (least_clock _ N p hp clock least) extent
-  simpa only [spatial,size,width] using h
+  obtain ⟨f,inject,seen⟩ := h
+  let index (i : Fin (n+1)) : Fin (p+d) := ⟨i.val,by rw [size]; exact i.isLt⟩
+  refine ⟨fun i => f (index i),?_,?_⟩
+  · intro i j equal
+    exact Fin.ext (congrArg Fin.val (inject (index i) (index j) equal))
+  · intro i
+    simpa only [spatial,width] using seen (index i)
 
 #print axioms every_width
 #print axioms least_clock_every_width

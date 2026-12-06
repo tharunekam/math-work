@@ -47,7 +47,7 @@ theorem ten_of_certificate (rank : Nat → Nat)
       congr 1
       · by_cases z : j=0
         · subst j
-          simp only [if_pos rfl]
+          change true=s (A+t) (c+(((0+1 : Nat) : Int))-1)
           rw [show c+(((0+1 : Nat) : Int))-1=c by omega,black t (by omega)]
         · rw [if_neg z,ih (by omega) (j-1) (by omega)]
           congr 1 <;> omega
@@ -55,8 +55,8 @@ theorem ten_of_certificate (rank : Nat → Nat)
         congr 1
         by_cases z : j=17
         · subst j
-          simp only [if_pos rfl,far]
-          congr 1 <;> omega
+          change s (A+t) (c+19)=s (A+t) (c+(((17+1 : Nat) : Int))+1)
+          exact congrArg (s (A+t)) (by omega)
         · rw [if_neg z,ih (by omega) (j+1) (by omega)]
           congr 1 <;> omega
   have bound : w<2^18 := packed_bound start 18 0

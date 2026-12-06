@@ -18,9 +18,7 @@ theorem physical (b : Bool) : Evolves (diagram b) :=
   (prescribed_driver word (initial b)).1
 
 theorem common_center (t : Nat) : diagram false t 0=diagram true t 0 := by
-  change full (half word 0) t 0=full (half word 64755) t 0
-  rw [east_value,east_value]
-  rfl
+  exact ((prescribed_driver word 0).2.1 t).trans ((prescribed_driver word 64755).2.1 t).symm
 
 theorem center_prefix : ∀ t : Fin 35, word.testBit t.val=true := by decide +kernel
 
@@ -39,15 +37,17 @@ private theorem packed_agreement : ∀ j : Fin 16,
 private theorem packed_difference :
     (east word 0 51).testBit 0=false ∧ (east word 64755 51).testBit 0=true := by decide +kernel
 
+private theorem at_one (b : Bool) (t : Nat) :
+    diagram b t 1=(east word (initial b) t).testBit 0 :=
+  (prescribed_driver word (initial b)).2.2 t 0
+
 theorem eastern_agreement (j : Fin 16) :
     diagram false (35+j.val) 1=diagram true (35+j.val) 1 := by
-  change full (half word 0) (35+j.val) 1=full (half word 64755) (35+j.val) 1
-  rw [east_value,east_value]
+  rw [at_one,at_one]
   exact packed_agreement j
 
 theorem eastern_difference : diagram false 51 1≠diagram true 51 1 := by
-  change full (half word 0) 51 1≠full (half word 64755) 51 1
-  rw [east_value,east_value]
+  rw [at_one,at_one]
   change (east word 0 51).testBit 0≠(east word 64755 51).testBit 0
   rw [packed_difference.1,packed_difference.2]
   decide
