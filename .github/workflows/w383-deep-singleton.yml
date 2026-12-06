@@ -1,0 +1,86 @@
+name: Verify the 53,451-diagonal Rule 30 singleton boundary
+on:
+  push:
+    branches: [research/math-fleet/w383]
+    paths:
+      - '.github/workflows/w383-deep-singleton.yml'
+      - 'research/math-fleet/workers/w383/temporal-dyadic/edges/DeepRun.lean'
+      - 'research/math-fleet/workers/w383/temporal-dyadic/edges/ActualSilentLeft.lean'
+      - 'research/math-fleet/workers/w383/temporal-dyadic/edges/SeedFluxLeft.lean'
+      - 'research/math-fleet/workers/w383/temporal-dyadic/edges/generate_deep_cut.py'
+      - 'research/math-fleet/workers/w383/temporal-dyadic/edges/check_deep_cut.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      WORKER: research/math-fleet/workers/w383
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w383/temporal-dyadic/edges
+            research/math-fleet/workers/w383/left-edge/rowland-realization
+            research/math-fleet/workers/w383/white-run
+      - name: Install and check the canonical Lean release
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version | tee results/lean-version
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version
+      - name: Restore the physical prefix theorem and generate every directed checkpoint
+        run: |
+          set -euo pipefail
+          cp "$WORKER/temporal-dyadic/edges/DeepRun.lean" "$WORKER/white-run/PackedOrbit.lean" "$WORKER/left-edge/rowland-realization/LeftSeed.lean" results/
+          for i in PairFlux FluxCore Flux16 BoundedPairFlux ConcreteStrips ParityDegree SeedFluxLeft ActualSilentLeft; do
+            cp "$WORKER/temporal-dyadic/edges/$i.lean" results/
+          done
+          printenv GITHUB_SHA > results/worker-commit
+          python -I "$WORKER/temporal-dyadic/edges/generate_deep_cut.py" results --chunk 512 > results/steps.json
+          cd results
+          export LEAN_PATH="$PWD"
+          for i in DeepRun PackedOrbit LeftSeed PairFlux FluxCore Flux16 BoundedPairFlux ConcreteStrips ParityDegree; do
+            lean -j1 -DwarningAsError=true -o "$i.olean" "$i.lean" 2>&1 | tee "$i.log"
+          done
+      - name: Kernel-replay 71,609 singleton updates, exact return and all relative-to-absolute samples
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$PWD/results"
+          python -I "$WORKER/temporal-dyadic/edges/check_deep_cut.py" results results/steps.json
+          (cd results && lean -j1 -DwarningAsError=true -o SeedFluxLeft.olean SeedFluxLeft.lean) 2>&1 | tee results/SeedFluxLeft.log
+          (cd results && lean -j1 -DwarningAsError=true -o ActualSilentLeft.olean ActualSilentLeft.lean) 2>&1 | tee results/ActualSilentLeft.log
+          grep -F Rule30SeedFlux.actual_left results/ActualSilentLeft.log
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=Path("results")
+          stems=json.loads((d/"steps.json").read_text())
+          rows=[json.loads((d/(s+".receipt.json")).read_text()) for s in stems]
+          assert all(row["exit"]==0 for row in rows)
+          report=rows[-1]["stdout"]
+          assert "'Rule30DeepCut.true_53450'" in report and "'Rule30DeepCut.true_53451'" in report
+          assert all(x not in report for x in ["sorryAx","native_decide","warning:","error:"])
+          PY
+      - name: Preserve every exact source, kernel exit and diagnostic
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w383-singleton-deep-cut-${{ github.sha }}
+          path: |
+            results/*.lean
+            results/*.json
+            results/*.log
+            results/lean-version
+            results/worker-commit
+          if-no-files-found: warn
+          retention-days: 30
