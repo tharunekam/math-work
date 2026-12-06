@@ -8,7 +8,7 @@ open Ordinal SimpleGraph
 
 /-- Every graph on omega times a finite ordinal contains a simple ray or an
 independent subset of its full inherited order type. Vertex degrees are unrestricted. -/
-theorem at_omega_times_nat (k : ℕ) : Erdos601.HasPathOrIndepSetOfType (ω * k) := by
+theorem at_omega_times_nat (k : ℕ) : Erdos601.HasPathOrIndepSetOfType.{0} (ω * k) := by
   classical
   intro G
   let L := Prod.Lex (fun i j : Fin k => i < j) (fun n m : ℕ => n < m)

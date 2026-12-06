@@ -1,4 +1,4 @@
-name: Verify the ordinal classification at cardinals and locally finite graphs at all limit orders
+name: Verify Erdős 601 independent sets at omega squared, cardinals and arbitrary local graphs
 on:
   push:
     branches: [research/math-fleet/w852]
@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -66,15 +66,19 @@ jobs:
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
           (cd formal && lake env printenv LEAN_PATH) >result/lean-path.txt
           (cd formal && elan which lean) >result/lean-exe.txt
-          cp evidence/"$WORKER"/*.lean evidence/"$WORKER"/blocks/*.lean evidence/"$WORKER"/blocks/refinements/*.lean stage/
+          cp evidence/"$WORKER"/*.lean evidence/"$WORKER"/blocks/*.lean evidence/"$WORKER"/blocks/refinements/*.lean evidence/"$WORKER"/reservoirs/*.lean stage/
       - name: Compile graph lemmas and audit their exact declarations
         run: python3 -I -u evidence/"$WORKER"/verify.py core
+      - name: Verify the rank ideals, finite rounds and infinite plane construction
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: python3 -I -u evidence/"$WORKER"/verify.py reservoir
       - name: Build the canonical statement and check the initial ordinal theorem
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
           (cd formal && lake build FormalConjectures.ErdosProblems.601) >result/formal-import.log 2>&1 || { tail -80 result/formal-import.log; exit 1; }
           status=0
+          python3 -I -u evidence/"$WORKER"/verify.py square || status=1
           python3 -I -u evidence/"$WORKER"/verify.py finite || status=1
           python3 -I -u evidence/"$WORKER"/verify.py ordinal || status=1
           python3 -I -u evidence/"$WORKER"/verify.py blocks || status=1

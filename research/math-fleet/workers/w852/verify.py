@@ -17,6 +17,8 @@ allowed = {"propext", "Classical.choice", "Quot.sound"}
 groups = {
     "core": ["Ray", "FiniteNeighbors", "TransfiniteSelection", "IndependentSchedule"],
     "ordinal": ["InitialOrdinal"],
+    "reservoir": ["RayReservoir", "ReservoirChoice", "PlaneStep", "PlaneRound", "PlaneLimit", "RankTree"],
+    "square": ["OmegaSquared"],
     "finite": ["HomogeneousPairs", "LexColumns", "FiniteRayColumns", "FiniteOmegaOrdinal"],
     "blocks": ["LocallyFiniteColumns", "OrdinalBlocks", "ThinGoodColumns"],
 }
@@ -36,7 +38,7 @@ for mod in groups[sys.argv[1]]:
         if m or none:
             verified[decl] = [a.strip() for a in m.group(1).split(",") if a.strip()] if m else []
     diagnostic = bool(re.search(r"(?m)^.*?:\d+:\d+: (error|warning):", stdout))
-    accepted = (bool(audits) or mod == "Ray") and proc.returncode == 0 and len(verified) == len(audits) and not diagnostic and all(set(v) <= allowed for v in verified.values())
+    accepted = bool(audits) and proc.returncode == 0 and len(verified) == len(audits) and not diagnostic and all(set(v) <= allowed for v in verified.values())
     record = {"source_commit": os.environ["GITHUB_SHA"], "canonical_base": os.environ["CANONICAL"],
               "formal_conjectures": os.environ["FORMAL"], "mathlib": os.environ["MATHLIB"],
               "lean": (out / "lean-version.txt").read_text().strip(), "command": command,
