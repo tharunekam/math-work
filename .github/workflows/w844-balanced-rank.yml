@@ -7,12 +7,12 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: windows-2022
+    runs-on: windows-2025
     timeout-minutes: 100
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
-      SOURCE_COMMIT: 8d6092cd74415ec9f42b6c3768f50a82596c2f75
+      SOURCE_COMMIT: 0e38f4d7bd5c95d9e5feb8b03b7bd17586cb738b
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_ARCHIVE_SHA: c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
@@ -51,12 +51,12 @@ jobs:
           $compiler[0].Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           Remove-Item $archive
           $src = "work/research/math-fleet/workers/w844/alternative/meissel"
-          $pins = @{RoughRank="0734f5620c67c8bf262c80047d7ec5934f29b397"; BalancedRank="5860dee295544a241463c5b44c40cda7f2e4448f"}
+          $pins = @{RoughRank="25f05f63e589cf842a31c94f6bdf933ab9028f65"; BalancedRank="26379bc841d5cf8f84250fbc6f1ac3171a0b7639"}
           foreach ($m in $pins.Keys) {
             Copy-Item "$src/$m.lean" "formal/$m.lean"
             if ((git hash-object "formal/$m.lean") -ne $pins[$m]) { throw "Lean source differs for $m" }
           }
-          if ((git hash-object "$src/check_modules.py") -ne "d5da5e3f31875bf976cf32ea9c3ee0820df0a351") { throw "Checker source differs" }
+          if ((git hash-object "$src/check_modules.py") -ne "267cff8c8fe77ee3f8df25d1b6697e1e6dbfd939") { throw "Checker source differs" }
           if ((Get-Content -Raw formal/lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Lean pin mismatch" }
           $mpin = ((Get-Content -Raw formal/lake-manifest.json | ConvertFrom-Json).packages | Where-Object name -eq mathlib).rev
           if ($mpin -ne $env:MATHPIN) { throw "Mathlib pin mismatch" }
