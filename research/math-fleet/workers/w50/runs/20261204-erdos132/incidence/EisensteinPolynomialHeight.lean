@@ -3,7 +3,7 @@ import CongruenceDiameter
 import EisensteinTernary
 import EisensteinInert
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 namespace Erdos132.EisensteinPolynomialHeight
 
@@ -23,7 +23,7 @@ theorem witness (A : Finset Plane) (site : Plane → Site) (label : ℝ → ℤ)
     ∃ d∈rareDistances A, (p:ℤ)^(2*e) ∣ label d := by
   classical
   let m := p^e
-  letI : NeZero m := ⟨pow_ne_zero _ hp.ne_zero⟩
+  let _ : NeZero m := ⟨pow_ne_zero _ hp.ne_zero⟩
   let tag (x : Plane) : ZMod m × ZMod m := ((site x).1,(site x).2)
   have fewer : (univ : Finset (ZMod m × ZMod m)).card < A.card := by
     simpa only [card_univ,Fintype.card_prod,ZMod.card,pow_two,m] using size
