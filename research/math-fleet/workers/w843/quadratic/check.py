@@ -49,6 +49,9 @@ def main():
         "BlockProduct": ("Fleet687.Bonferroni", ["product_lower_of_factor_bounds"]),
         "BlockSupport": ("Fleet687.Bonferroni", ["recover_prime_subset", "prime_support_card_le", "block_exponent_sum", "block_product_size"]),
         "BlockRounding": ("Fleet687.Bonferroni", ["intersection_discrepancy", "signed_support_rounding", "Y_lt_of_signed_support"]),
+        "BlockEnvelope": ("Fleet687.Bonferroni", ["block_trunc_envelopes", "block_trunc_gap"]),
+        "BlockConvolution": ("Fleet687.Bonferroni", ["recover_join_factors", "familySum_join", "familySum_indicators"]),
+        "BlockExtension": ("Fleet687.Bonferroni", ["mem_joinFamilies_iff", "extend_block_family"]),
         "BlockMoments": ("Fleet687.Bonferroni", ["block_weight_bounds", "retain_half", "geometric_error_budget"]),
         "BlockShell": ("Fleet687.Bonferroni", ["dyadic_block_estimates"]),
         "PrimeCountBridge": ("Fleet687.PrimeCount", [
