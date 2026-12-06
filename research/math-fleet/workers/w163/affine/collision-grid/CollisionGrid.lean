@@ -67,6 +67,12 @@ theorem sameContrast (a b c d : Bool)
     (h : (a ^^ b) = (c ^^ d)) : (a ^^ c) = (b ^^ d) := by
   cases a <;> cases b <;> cases c <;> cases d <;> simp_all
 
+set_option maxHeartbeats 4000000 in
+theorem switchLabelIdentity (p q g l a b : Bool)
+    (h : (g ^^ l) = (p ^^ q)) :
+    (((g ^^ a) ^^ b) ^^ l) = ((p ^^ a) ^^ (q ^^ b)) := by
+  cases p <;> cases q <;> cases g <;> cases l <;> cases a <;> cases b <;> simp_all
+
 -- Difference between two solutions descends to the image vertex set.
 theorem solutionDifferenceDescends {P S : Type} (sigma : P → S)
     (p q : P → Bool)
@@ -89,14 +95,8 @@ theorem switchingPreserves {P S E : Type} (sigma : P → S)
     ((((g (sigma (src e)) (sigma (tgt e)) ^^ f (sigma (src e))) ^^
         f (sigma (tgt e))) ^^ label e)) =
       ((p (src e) ^^ f (sigma (src e))) ^^ (p (tgt e) ^^ f (sigma (tgt e)))) := by
-  have h₁ := switchIdentity (p (src e)) (p (tgt e))
-    (f (sigma (src e))) (f (sigma (tgt e)))
-    (g (sigma (src e)) (sigma (tgt e)) ^^ label e) (h e)
-  generalize g (sigma (src e)) (sigma (tgt e)) = v at *
-  generalize label e = l at *
-  generalize f (sigma (src e)) = a at *
-  generalize f (sigma (tgt e)) = b at *
-  cases v <;> cases l <;> cases a <;> cases b <;> simpa using h₁
+  apply switchLabelIdentity
+  exact h e
 
 #print axioms forceContrast
 #print axioms triangleContrast
