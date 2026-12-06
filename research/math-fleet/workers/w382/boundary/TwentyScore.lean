@@ -48,6 +48,6 @@ theorem Encoding.verify_append (e : Encoding) (left right : List Nat) (i : Nat) 
 theorem Encoding.verify_join (e : Encoding) {left right : List Nat} {i j : Nat}
     (first : e.verify i left = true) (length : i + left.length = j)
     (second : e.verify j right = true) : e.verify i (left ++ right) = true := by
-  simp only [Encoding.verify_append,first,length,second]
+  simp only [Encoding.verify_append,first,length,second,Bool.true_and]
 
 end Erdos142Interval90.CrossingMatrix
