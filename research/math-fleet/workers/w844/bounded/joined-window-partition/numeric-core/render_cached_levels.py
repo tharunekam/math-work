@@ -17,7 +17,7 @@ open H2Seg H2Pop H1P2E
 
 def sumClasses (value strideMask : Nat) : Nat → Nat
   | 0 => 0
-  | r + 1 => sumClasses value strideMask r + ((value &&& (strideMask <<< r)) >>> r)
+  | r + 1 => Nat.add (sumClasses value strideMask r) (Nat.shiftRight (Nat.land value (Nat.shiftLeft strideMask r)) r)
 
 theorem sumClasses_eq (value g w r : Nat) :
     sumClasses value (periodic g w) r = classSum value g w r := by
@@ -37,7 +37,7 @@ set_option maxRecDepth 10000 in
 private noncomputable def masksCertificate : PLift ((levels.take 8).map prepare = fixed) :=
   ⟨by decide +kernel⟩
 
-def fold (u l : Nat) : List Entry → Nat → Nat
+noncomputable def fold (u l : Nat) : List Entry → Nat → Nat
   | [], remainder => remainder
   | e :: rest, remainder => Bool.rec (fold u l rest remainder)
       (sumClasses u e.2.2.1 e.2.1 % e.2.2.2) (Nat.ble l e.1)
@@ -58,14 +58,14 @@ theorem count_eq_ecnt (u l : Nat) : count u l = ecnt u l := by
   rw [← masksCertificate.down, fold_eq, List.take_append_drop]
 
 noncomputable def chunk (u l : Nat) : Nat :=
-  Bool.rec (count (u % 2^l) l) 0 (Nat.beq l 0)
+  Bool.rec (count (Nat.mod u (Nat.pow 2 l)) l) 0 (Nat.beq l 0)
 
 theorem chunk_eq : chunk = W844MiddleExact.chunkExact := by
   funext u l
   simp only [chunk, W844MiddleExact.chunkExact, count_eq_ecnt]
 
 noncomputable def cutCount (u a b : Nat) : Nat :=
-  count ((u >>> a) % 2^(b-a)) (b-a)
+  count (Nat.mod (Nat.shiftRight u a) (Nat.pow 2 (Nat.sub b a))) (Nat.sub b a)
 
 theorem cutCount_eq : cutCount = W844MiddleExact.cutCountE := by
   funext u a b

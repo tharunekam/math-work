@@ -1,0 +1,21 @@
+{
+  "start": "2026-12-06T23:39:45.447125+00:00",
+  "end": "2026-12-06T23:42:33.748105+00:00",
+  "command": [
+    "/workspace/scratch/6a9c5f33a3f9/native-lean/toolchains/lean-4.33.1-linux/bin/lean",
+    "-j",
+    "1",
+    "-M",
+    "750",
+    "-o",
+    "CachedLevels.olean",
+    "CachedLevels.lean"
+  ],
+  "seconds": 168.301,
+  "exit": 1,
+  "maximum_rss_kib": 124252,
+  "source_sha256": "ce4858e2f95f46d57bf4228732a634e60667838700684e08078e82949c6819c2",
+  "stdout": "CachedLevels.lean:17:14: error: unsolved goals\ncase succ\nvalue g w r : Nat\nih : sumClasses value (periodic g w) r = classSum value g w r\n\u22a2 classSum value g w r + (value &&& periodic g w <<< r) >>> r =\n    (classSum value g w r).add ((value.land ((periodic g w).shiftLeft r)).shiftRight r)\nCachedLevels.lean:38:4: error: code generator does not support recursor `Bool.rec` yet, consider using 'match ... with' and/or structural recursion\nCachedLevels.lean:61:57: error: unsolved goals\nu l : Nat\n\u22a2 Bool.rec (ecnt (u % 2 ^ l) l) 0 (l.beq 0) = Bool.rec (ecnt (u.mod (Nat.pow 2 l)) l) 0 (l.beq 0)\nCachedLevels.lean:68:62: error: unsolved goals\nu a b : Nat\n\u22a2 ecnt (u >>> a % 2 ^ (b - a)) (b - a) = ecnt ((u.shiftRight a).mod (Nat.pow 2 (b.sub a))) (b.sub a)\n'W844MiddleSlice4_1.CachedLevels.count_eq_ecnt' depends on axioms: [propext, sorryAx]\n'W844MiddleSlice4_1.CachedLevels.chunk_eq' depends on axioms: [propext, sorryAx, Quot.sound]\n'W844MiddleSlice4_1.CachedLevels.cutCount_eq' depends on axioms: [propext, sorryAx, Quot.sound]\n",
+  "stderr": "",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}
