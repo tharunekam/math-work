@@ -30,14 +30,17 @@ theorem clock_or_signals {n H p : Nat} (positive : 0<p) (E : Nat → Nat → Pro
       vertex := fun i => if i=0 then a.val else b.val
       first := rfl
       last := rfl
-      step := fun i hi => by obtain rfl : i=0 := by omega; exact ab }
+      step := fun i hi => by
+        have zero : i=0 := by omega
+        subst i
+        exact ab }
     let rest : Walk E b.val (route b j) j := {
       vertex := route b, first := start b, last := rfl, step := fun i _ => moves b i }
     let joined := append one rest
     let w : Walk E a.val (route b j) (j+1) := {
       vertex := joined.vertex
       first := joined.first
-      last := by rw [show j+1=1+j by omega]; exact joined.last
+      last := (congrArg joined.vertex (Nat.add_comm j 1)).trans joined.last
       step := fun i hi => joined.step i (by omega) }
     obtain ⟨d,hd,⟨ret⟩⟩ := back _ _ (stay a (j+1)) a.isLt
     obtain ⟨e,he,⟨ret'⟩⟩ := back _ _ (stay b j) a.isLt

@@ -124,6 +124,8 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
         for target in ('W51FiniteClock','W51StrongClock','W51RoutedClock','W51ReturningFork','W51SparseContinuation','W51BoundedClockSharp','W51BoundedClock','W51PackedCone','W51StripProductCalibration','W51StripProductLayers','W51SparsePhaseModel','W51FiveStripSharpness','W51SparseRankObstruction','W51StripProduct','W51WideStrip','W51StripWarmup','W51SparseStripSharpness','W51SparseGapRules','W51SparseWindows','W51StripTemplates','W51FourteenStrip','W51LongerResetBlocks','W51SparseWhiteExtremal','W51SparseWhiteBounds','W51SmallBlockWave','W51CrossPrefix','W51BooleanPrefixModel','W51ResetDeficit','W51NineMasks','W51ResetLanguage','W51ExtremalWave','W51ResetSmallMaxima','W51RefinedPairCycle','W51RefinedPairArithmetic','W51RefinedPairTransfer','W51ResetExtremalCost','W51ResetCycleMean','W51ObservationGrowth','W51DelayObservation','W51SecondDelayDecode','W51ResetPathWitness','W51ResetPathExact','W51AdaptivePairPotential','W51AdaptivePairArithmetic','W51AdaptivePairCycle','W51AdaptivePairTransfer','W51WeightedPrefix','W51StrictScoreBounds','W51StrictPrefix','W51StrictPairPotential','W51StrictPairArithmetic','W51StrictPairTransfer','W51SharpPairCycle','W51SharpPairPotential','W51SharpPairArithmetic','W51SharpPairTransfer','W51SharpForbidden','W51SharpFinite','W51SharpScoreBounds'):
             if target in seven:
                 targets.append(target)
+        if seven & {'W51ReturningFork','W51RoutedClock'}:
+            targets.append('W51StrongClock')
         if seven & {'W51Triangle','W51ForbiddenRelay'}:
             targets.append('W51ForbiddenRelay')
         if seven & {'W51ResetLocality','W51SharpPrefix','W51SharpPrefixCalibration','W51SharpSplitCalibration'}:
