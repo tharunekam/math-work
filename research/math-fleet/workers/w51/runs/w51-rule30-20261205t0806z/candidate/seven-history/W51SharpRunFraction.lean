@@ -1,4 +1,5 @@
 import W51WaveSharpResult
+import W51ShieldArithmetic
 
 /-! An integer black-run bound with no free relay parameter. The
 physical shield and all its finite ranks are those of W51WaveSharpResult.
@@ -23,9 +24,8 @@ theorem exact_rounding (P r : Nat) :
     exact ⟨(P-r+3)/4,by omega,h⟩
 
 theorem sufficient (P r : Nat) (proper : r<P) (slope : 17*P+70≤27*r) :
-    7*pairs P r-pairs P r/5+2≤r := by
-  unfold pairs
-  omega
+    7*pairs P r-pairs P r/5+2≤r :=
+  W51.ShieldArithmetic.sufficient P r proper slope
 
 /-- Reducing 70 to 69 fails for the numerical relay criterion.
 This tests the arithmetic implication only. -/
