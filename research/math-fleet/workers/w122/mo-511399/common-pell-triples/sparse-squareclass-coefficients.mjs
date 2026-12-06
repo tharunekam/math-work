@@ -30,9 +30,10 @@ export function sparseCoefficientPairs(a,limit,classLimit,squarePartLimit) {
     return p;
   }
   const gcd=(x,y)=>{while(y)[x,y]=[y,x%y];return x;};
-  const hits=new Map,three=new Map,radix=inputs.length+1,counts=[];
+  const filterBits=2**28,filterMask=filterBits-1,filter=new Uint32Array(filterBits/32),twice=new Set,promoted=new Set,counts=[];
+  function hash(x){x^=x>>>16;x=Math.imul(x,0x85ebca6b);x^=x>>>13;x=Math.imul(x,0xc2b2ae35);return (x^(x>>>16))>>>0;}
   for(let index=0;index<inputs.length;index++){
-    const {x,d}=inputs[index],bound=1+x*limit,token=index+1;
+    const {x,d}=inputs[index],bound=1+x*limit;
     heads.fill(0);kernel.fill(1);
     for(let b=a+1;b<=limit;b++)remaining[b]=1+x*b;
     for(const p of primes) {
@@ -55,26 +56,25 @@ export function sparseCoefficientPairs(a,limit,classLimit,squarePartLimit) {
       const h=gcd(d,kernel[b]),want=(d/h)*(kernel[b]/h);if(want>bound)continue;
       for(let c=heads[slot(want)];c>b;c=next[c]){
         count++;
-        const key=b*(limit+1)+c,old=hits.get(key);
-        if(old===undefined)hits.set(key,token);
-        else if(old>0)hits.set(key,-(old*radix+token));
-        else if(old<0){
-          const code=-old;
-          three.set(key,[inputs[Math.floor(code/radix)-1].x,inputs[code%radix-1].x,x]);hits.set(key,0);
-        }else three.get(key).push(x);
+        const key=b*(limit+1)+c,low=key>>>0,high=Math.floor(key/4294967296);
+        const h1=hash(low^Math.imul(high,0x9e3779b9)),h2=hash((low^0x7f4a7c15)^Math.imul(high,0x27d4eb2d))|1;
+        let prior=true;
+        for(let j=0;j<3;j++){const bit=(h1+j*h2)&filterMask,word=bit>>>5,flag=1<<(bit&31);if(!(filter[word]&flag))prior=false;filter[word]|=flag;}
+        if(prior){if(twice.has(key))promoted.add(key);else twice.add(key);}
       }
     }
     counts.push(count);
   }
   const strong=[];
-  for(const [key,marks] of three) {
-    const abc=[a,Math.floor(key/(limit+1)),key%(limit+1)];
-    for(const x of marks){
-      const n=abc.reduce((t,z)=>t*(1n+BigInt(x)*BigInt(z)),1n);
-      if(integerSquareRoot(n)**2n!==n)throw Error('Sparse incidence failed');
+  for(const key of promoted){
+    const abc=[a,Math.floor(key/(limit+1)),key%(limit+1)],marks=[];
+    for(const {x} of inputs){
+      const n=abc.reduce((p,v)=>p*(1n+BigInt(x)*BigInt(v)),1n);
+      if(integerSquareRoot(n)**2n===n)marks.push(x);
     }
-    strong.push({abc,marks});
+    if(marks.length>=3)strong.push({abc,marks});
   }
+  strong.sort((p,q)=>p.abc[1]-q.abc[1]||p.abc[2]-q.abc[2]);
   return {a,limit,classLimit,squarePartLimit,inputs,counts,strong};
 }
 
