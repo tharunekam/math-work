@@ -6,6 +6,16 @@ namespace W390UnequalFallback
 open W390AnchoredWitness W390WeightedBoundary W390UnequalAttainment
 open W390WeightedBlowup W390UnequalWeights W390Representatives W390Clone
 
+private theorem unchanged_mem {A : Type*} [DecidableEq A] (G H : Finset A) (t : A)
+    (h : t ∉ edits G H) : t ∈ H ↔ t ∈ G := by
+  constructor
+  · intro ht
+    by_contra hg
+    exact h (Finset.mem_union.mpr (.inr (Finset.mem_sdiff.mpr ⟨ht, hg⟩)))
+  · intro ht
+    by_contra hh
+    exact h (Finset.mem_union.mpr (.inl (Finset.mem_sdiff.mpr ⟨ht, hh⟩)))
+
 private theorem inconsistent :
     ∀ a b c d : Fin 2, (a : ℕ) + b + c + d ≠ 1 →
       (a : ℕ) + 0 + 0 + 1 ≠ 1 → (b : ℕ) + 1 + 1 + 1 ≠ 4 →
@@ -23,9 +33,8 @@ theorem secondary_floor (H : Graph) (hH : H ⊆ Finset.univ.powersetCard 3)
       intro ht
       have mem : triple a b c ∈ layerEdits H 1 := Finset.mem_filter.mpr ⟨ht, one⟩
       exact short (large.trans (Finset.single_le_sum (f := boundaryWeight) (fun _ _ => Nat.zero_le _) mem))
-    have agree : triple a b c ∈ H ↔ triple a b c ∈ witness := by
-      simp only [edits, Finset.mem_union, Finset.mem_sdiff, not_or] at absent
-      tauto
+    have agree : triple a b c ∈ H ↔ triple a b c ∈ witness :=
+      unchanged_mem witness H _ absent
     change (if triple a b c ∈ H then (1 : Fin 2) else 0).val =
       (if triple a b c ∈ witness then (1 : Fin 2) else 0).val
     simp only [agree]
@@ -104,8 +113,7 @@ theorem base_lower (q M : ℕ) (scale : 235*q ≤ M) (H : Graph)
   · have fixed : HeavyFixed H := by
       intro t _ sub
       have absent : t ∉ edits witness H := fun ht => changed ⟨t, ht, sub⟩
-      simp only [edits, Finset.mem_union, Finset.mem_sdiff] at absent
-      tauto
+      exact unchanged_mem witness H t absent
     rcases boundary_cost_gap H hH hc fixed with ha | ha
     · change layerCost H 2 = 122974560 at ha
       have hb := secondary_minimum H hH hc fixed ha
