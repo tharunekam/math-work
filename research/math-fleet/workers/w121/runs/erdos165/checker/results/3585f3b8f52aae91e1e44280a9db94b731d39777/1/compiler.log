@@ -1,0 +1,21 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (613ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (642ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (696ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (883ms)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyMultiplicitySwitching.olean RamseyMultiplicitySwitching.lean
+RamseyMultiplicitySwitching.lean:26:0: warning: automatically included section variable(s) unused in theorem `Erdos165.MultiplicitySwitching.clone_triangleFree`:
+  [DecidableEq V]
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos165.MultiplicitySwitching.clone_triangleFree' does not depend on any axioms
+'Erdos165.MultiplicitySwitching.multiplicity_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.MultiplicitySwitching.weighted_rank_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.MultiplicitySwitching.duplicate_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.MultiplicitySwitching.rank_one_duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
