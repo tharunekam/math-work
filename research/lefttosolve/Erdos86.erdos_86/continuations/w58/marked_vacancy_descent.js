@@ -147,4 +147,42 @@ for (const m of [8,12]) {
   }
   examine(m,(x,i)=>Number(i>=1 && (i>1 || !(x&1)) && parity(x&((1<<i)-1))===0),'gated prefix',true);
 }
+receipt.roundedMarginalTests=0; receipt.roundedPairTests=0;
+for (const denominator of [2,3,4]) for(let n=2;n<=5;n++) {
+  const D=BigInt(denominator), B=840n;
+  for(let code=0;code<(denominator+1)**n;code++) {
+    let raw=code;const input=Array.from({length:n},()=>{const x=raw%(denominator+1);raw=Math.floor(raw/(denominator+1));return x;});
+    const total=input.reduce((x,y)=>x+y,0);if(total%denominator)continue;
+    const count=Array.from({length:n},()=>Array(n).fill(0n));let mass=0n;
+    function visit(s,depth,p) {
+      const a=s.findIndex(x=>x>0&&x<denominator);
+      if(a<0){
+        const w=p*B**BigInt(n-depth);mass+=w;
+        check(s.reduce((x,y)=>x+y,0)===total,'fixed rounded size');
+        for(let i=0;i<n;i++)if(s[i])for(let j=0;j<n;j++)if(s[j])count[i][j]+=w;
+        return;
+      }
+      const b=s.findIndex((x,i)=>i>a&&x>0&&x<denominator);check(b>=0,'integer sum');
+      const up=Math.min(denominator-s[a],s[b]),dn=Math.min(s[a],denominator-s[b]);
+      const unitWeight=B/BigInt(up+dn);check(unitWeight*BigInt(up+dn)===B,'exact transition');
+      for(const [delta,w] of [[up,dn],[-dn,up]]){
+        const t=s.slice();t[a]+=delta;t[b]-=delta;visit(t,depth+1,p*unitWeight*BigInt(w));
+      }
+    }
+    visit(input,0,1n);check(mass===B**BigInt(n),'rounding mass');
+    for(let i=0;i<n;i++){check(D*count[i][i]===BigInt(input[i])*mass,'rounded marginal');
+      receipt.roundedMarginalTests++;
+      for(let j=0;j<i;j++){check(D*D*count[i][j]<=BigInt(input[i]*input[j])*mass,'negative inclusion covariance');receipt.roundedPairTests++;}}
+  }
+}
+receipt.positiveKernelCliqueControls=0;
+for(let n=2;n<=4;n++)for(let code=0;code<3**n;code++){
+  let v=code;const z=Array.from({length:n},()=>{const q=(v%3)-1;v=Math.floor(v/3);return q;});
+  if(z.reduce((a,b)=>a+b,0)!==0)continue;
+  const W=z.map(x=>z.map(y=>BigInt(2+x*y)));
+  const C=[1n,BigInt(n)];
+  function cl(s,k,weight){if(s.length===k)return weight;let z=0n;
+    for(let i=0;i<n;i++){let f=1n;for(const a of s)f*=W[a][i];z+=cl([...s,i],k,weight*f);}return z;}
+  for(let r=2;r<=6;r++){C[r]=cl([],r,1n);if(r>=3){check(C[r]*C[r-2]>=2n*C[r-1]**2n,'clique recursion');receipt.positiveKernelCliqueControls++;}}
+}
 console.log(JSON.stringify(receipt,null,2));
