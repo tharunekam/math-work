@@ -162,13 +162,19 @@ function coverBand(sets, low, high, totals) {
   }
 }
 
-export function verifyEnvelope(csv) {
+export function verifyEnvelope(csv, options = {}) {
+  const selectedRatios = options.ratios ?? ratios;
+  const previousAllTargetThreshold = options.previousAllTargetThreshold ?? top + 1;
+  requireTrue(Number.isSafeInteger(previousAllTargetThreshold) && previousAllTargetThreshold > 2, "upper threshold");
+  requireTrue(Array.isArray(selectedRatios) && selectedRatios.length > 0 &&
+    selectedRatios.every((value, i) => Number.isSafeInteger(value) && value > 1 &&
+      (i === 0 || value < selectedRatios[i - 1])), "descending integer ratios");
   const lines=csv.trimEnd().split("\n");
   requireTrue(lines.shift()==="ratio,upper,field,lastWitness,method,parameter","CSV header");
   const certificate=lines.map(line=>line.split(","));
-  let higherLower=top+1, rowIndex=0;
+  let higherLower=previousAllTargetThreshold, rowIndex=0;
   const reports=[];
-  for (const ratio of ratios) {
+  for (const ratio of selectedRatios) {
     const totals={ratio,rows:0,roughRows:0,divisorRows:0,productBands:0,crtBands:0,
       directBands:0,testedGaps:0};
     let expected;
@@ -178,7 +184,7 @@ export function verifyEnvelope(csv) {
       requireTrue([end,q,z,parameter].every(Number.isSafeInteger),"integer row");
       if (!totals.rows) {
         totals.upper=end;
-        requireTrue(end<=top && end+1>=higherLower,"overlap with preceding ratio");
+        requireTrue(end<previousAllTargetThreshold && end+1>=higherLower,"overlap with preceding ratio");
       } else requireTrue(end===expected,"nonconsecutive intervals within a ratio");
       requireTrue(0<z && z+2<=end && parameter>0 && parameter<=2000,"row bounds");
       const high=(ratio-1)*end;
@@ -205,7 +211,7 @@ export function verifyEnvelope(csv) {
     reports.push(totals);
   }
   requireTrue(rowIndex===certificate.length,"trailing unidentified rows");
-  return {previousAllTargetThreshold:top+1,endpointSHA256:createHash("sha256").update(csv).digest("hex"),reports};
+  return {previousAllTargetThreshold,endpointSHA256:createHash("sha256").update(csv).digest("hex"),reports};
 }
 
 if (typeof process!=="undefined" && process.argv[1] &&
