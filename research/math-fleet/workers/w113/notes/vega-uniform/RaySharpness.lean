@@ -10,7 +10,7 @@ noncomputable def originalRay (e : ℝ) (z : Vertex) : ℝ := ray e (FlatVega.fl
 private theorem graph_eq : ∀ i j : V, registered i j ↔ FlatVega.graph i j := by decide
 
 theorem original_cost_lower (e : ℝ) (he : 0≤e) (s : Vertex → ℝ)
-    (hs : ∀ i, 0≤s i ∧ s i≤originalRay e i) (hm : (∑ i,s i)=1/2) :
+    (hs : ∀ i, 0 ≤ s i ∧ s i≤originalRay e i) (hm : (∑ i,s i)=1/2) :
     1/50-(4/13)*e ≤ AffineSelectors.energy Adj s / 2 := by
   let f := FlatVega.weights s
   have cap (i : V) : 0≤f i ∧ f i≤ray e i := by
@@ -32,7 +32,7 @@ theorem original_cost_lower (e : ℝ) (he : 0≤e) (s : Vertex → ℝ)
 
 /-- Every positive point on the ray has a strict witness on the original graph. -/
 theorem original_ray_strict (e : ℝ) (h0 : 0<e) (h1 : e≤1) :
-    ∃ s : Vertex → ℝ, (∀ v, 0≤s v ∧ s v≤originalRay e v) ∧
+    ∃ s : Vertex → ℝ, (∀ v, 0 ≤ s v ∧ s v≤originalRay e v) ∧
       (∑ v,s v)=1/2 ∧ AffineSelectors.energy Adj s / 2 < 1/50 := by
   obtain ⟨s,hs,hm,he⟩ := VegaRayUpper.original_ray_attains e h0.le h1
   refine ⟨s,hs,hm,?_⟩
@@ -48,7 +48,7 @@ theorem original_ray_strict (e : ℝ) (h0 : 0<e) (h1 : e≤1) :
 theorem sharp_under_strict_guards (δ : ℝ) (hδ : 0<δ) :
     ∃ w : Vertex → ℝ, Admissible w ∧ InStrongCell (OuterForms.bits 0) w ∧
       (∀ z, 0<w z) ∧ (∀ i, pairMass w i < 11/50) ∧ SparseHalf w ∧
-      ∀ s : Vertex → ℝ, (∀ i, 0≤s i ∧ s i≤w i) → (∑ i,s i)=1/2 →
+      ∀ s : Vertex → ℝ, (∀ i, 0 ≤ s i ∧ s i≤w i) → (∑ i,s i)=1/2 →
         1/50-δ < AffineSelectors.energy Adj s / 2 := by
   let e : ℝ := min 1 δ
   have h0 : 0<e := lt_min (by norm_num) hδ
