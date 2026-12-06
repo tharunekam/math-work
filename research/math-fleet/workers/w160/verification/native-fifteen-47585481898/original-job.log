@@ -1,0 +1,874 @@
+﻿2026-12-06T02:15:24.1970351Z Current runner version: '2.338.2'
+2026-12-06T02:15:24.1998318Z ##[group]Runner Image Provisioner
+2026-12-06T02:15:24.1999367Z Hosted Compute Agent
+2026-12-06T02:15:24.1999942Z Version: 20261111.635
+2026-12-06T02:15:24.2000717Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T02:15:24.2001578Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T02:15:24.2002281Z Worker ID: {7436249b-17fc-481b-88d2-3c98c2cc015f}
+2026-12-06T02:15:24.2003320Z Region: southcentralus
+2026-12-06T02:15:24.2003891Z Cloud: Azure
+2026-12-06T02:15:24.2004453Z ##[endgroup]
+2026-12-06T02:15:24.2006392Z ##[group]Operating System
+2026-12-06T02:15:24.2007107Z Ubuntu
+2026-12-06T02:15:24.2008124Z 26.04.1
+2026-12-06T02:15:24.2008704Z LTS
+2026-12-06T02:15:24.2009309Z ##[endgroup]
+2026-12-06T02:15:24.2010035Z ##[group]Runner Image
+2026-12-06T02:15:24.2010657Z Image: ubuntu-26.04
+2026-12-06T02:15:24.2011257Z Version: 20261129.15.1
+2026-12-06T02:15:24.2012892Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T02:15:24.2014569Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T02:15:24.2015699Z ##[endgroup]
+2026-12-06T02:15:24.2016982Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T02:15:24.2019512Z Actions: read
+2026-12-06T02:15:24.2020145Z Contents: read
+2026-12-06T02:15:24.2020742Z Metadata: read
+2026-12-06T02:15:24.2021274Z ##[endgroup]
+2026-12-06T02:15:24.2023736Z Secret source: Actions
+2026-12-06T02:15:24.2024773Z Cache mode: write
+2026-12-06T02:15:24.2025600Z Prepare workflow directory
+2026-12-06T02:15:24.2386686Z Prepare all required actions
+2026-12-06T02:15:24.2460222Z Getting action download info
+2026-12-06T02:15:24.5283246Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T02:15:24.6200828Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-06T02:15:25.1101683Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T02:15:25.3430141Z Complete job name: verify
+2026-12-06T02:15:25.4360290Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:15:25.4361596Z with:
+2026-12-06T02:15:25.4362250Z   path: evidence
+2026-12-06T02:15:25.4363313Z   persist-credentials: false
+2026-12-06T02:15:25.4364262Z   sparse-checkout: research/math-fleet/workers/w160/vega16
+2026-12-06T02:15:25.4365165Z   repository: tharunekam/math-work
+2026-12-06T02:15:25.4369984Z   token: ***
+2026-12-06T02:15:25.4370674Z   ssh-strict: true
+2026-12-06T02:15:25.4371383Z   ssh-user: git
+2026-12-06T02:15:25.4371986Z   clean: true
+2026-12-06T02:15:25.4372985Z   sparse-checkout-cone-mode: true
+2026-12-06T02:15:25.4373864Z   fetch-depth: 1
+2026-12-06T02:15:25.4374535Z   fetch-tags: false
+2026-12-06T02:15:25.4375222Z   show-progress: true
+2026-12-06T02:15:25.4376065Z   lfs: false
+2026-12-06T02:15:25.4376652Z   submodules: false
+2026-12-06T02:15:25.4377354Z   set-safe-directory: true
+2026-12-06T02:15:25.4378058Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:15:25.4379344Z ##[endgroup]
+2026-12-06T02:15:25.7262022Z Syncing repository: tharunekam/math-work
+2026-12-06T02:15:25.7266323Z ##[group]Getting Git version info
+2026-12-06T02:15:25.7268498Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-06T02:15:25.7271294Z [command]/usr/bin/git version
+2026-12-06T02:15:25.7272710Z git version 2.56.1
+2026-12-06T02:15:25.7276649Z ##[endgroup]
+2026-12-06T02:15:25.7285346Z Temporarily overriding HOME='/home/runner/work/_temp/49bb19dd-124f-4a6f-b663-c5ec7c56b090' before making global git config changes
+2026-12-06T02:15:25.7289131Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:15:25.7294349Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T02:15:25.7344154Z ##[group]Initializing the repository
+2026-12-06T02:15:25.7348782Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-06T02:15:25.7453131Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T02:15:25.7456063Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T02:15:25.7458704Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T02:15:25.7460842Z hint: call:
+2026-12-06T02:15:25.7462205Z hint:
+2026-12-06T02:15:25.7464510Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T02:15:25.7467086Z hint:
+2026-12-06T02:15:25.7469397Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T02:15:25.7473458Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T02:15:25.7476837Z hint:
+2026-12-06T02:15:25.7478698Z hint: 	git branch -m <name>
+2026-12-06T02:15:25.7480769Z hint:
+2026-12-06T02:15:25.7483770Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T02:15:25.7487193Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-06T02:15:25.7493889Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T02:15:25.7534890Z ##[endgroup]
+2026-12-06T02:15:25.7538194Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:15:25.7541038Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T02:15:25.7571665Z ##[endgroup]
+2026-12-06T02:15:25.7574699Z ##[group]Setting up auth
+2026-12-06T02:15:25.7578555Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:15:25.7611844Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:15:25.8023021Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:15:25.8054806Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:15:25.8286798Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:15:25.8318768Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:15:25.8559012Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T02:15:25.8601784Z ##[endgroup]
+2026-12-06T02:15:25.8604455Z ##[group]Fetching the repository
+2026-12-06T02:15:25.8616005Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +33334d0964312d7150f69a3bd18124ceb5e2d5ef:refs/remotes/origin/verification/w160-fifteen-symmetry-repair
+2026-12-06T02:15:26.2980467Z From https://github.com/tharunekam/math-work
+2026-12-06T02:15:26.2983939Z  * [new ref]         33334d0964312d7150f69a3bd18124ceb5e2d5ef -> origin/verification/w160-fifteen-symmetry-repair
+2026-12-06T02:15:26.2989047Z ##[endgroup]
+2026-12-06T02:15:26.2990970Z ##[group]Determining the checkout info
+2026-12-06T02:15:26.2993877Z ##[endgroup]
+2026-12-06T02:15:26.2995661Z ##[group]Setting up sparse checkout
+2026-12-06T02:15:26.2997589Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w160/vega16
+2026-12-06T02:15:26.3051118Z ##[endgroup]
+2026-12-06T02:15:26.3053125Z ##[group]Checking out the ref
+2026-12-06T02:15:26.3056444Z [command]/usr/bin/git checkout --progress --force -B verification/w160-fifteen-symmetry-repair refs/remotes/origin/verification/w160-fifteen-symmetry-repair
+2026-12-06T02:15:27.0718598Z Switched to a new branch 'verification/w160-fifteen-symmetry-repair'
+2026-12-06T02:15:27.0724664Z branch 'verification/w160-fifteen-symmetry-repair' set up to track 'origin/verification/w160-fifteen-symmetry-repair'.
+2026-12-06T02:15:27.0731071Z ##[endgroup]
+2026-12-06T02:15:27.0787383Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T02:15:27.0810834Z 33334d0964312d7150f69a3bd18124ceb5e2d5ef
+2026-12-06T02:15:27.0819942Z ##[group]Removing auth
+2026-12-06T02:15:27.0824134Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:15:27.0850645Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:15:27.1094931Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:15:27.1116408Z http.https://github.com/.extraheader
+2026-12-06T02:15:27.1124079Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:15:27.1154669Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:15:27.1391352Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:15:27.1417420Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:15:27.1651329Z ##[endgroup]
+2026-12-06T02:15:27.1968802Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:15:27.1969503Z with:
+2026-12-06T02:15:27.1970007Z   ref: 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+2026-12-06T02:15:27.1970540Z   path: runtime
+2026-12-06T02:15:27.1971119Z   persist-credentials: false
+2026-12-06T02:15:27.1971662Z   sparse-checkout-cone-mode: false
+2026-12-06T02:15:27.1972266Z   sparse-checkout: /.github/actions/w113-modular-lean/
+2026-12-06T02:15:27.1973310Z   repository: tharunekam/math-work
+2026-12-06T02:15:27.1976242Z   token: ***
+2026-12-06T02:15:27.1976766Z   ssh-strict: true
+2026-12-06T02:15:27.1977235Z   ssh-user: git
+2026-12-06T02:15:27.1977734Z   clean: true
+2026-12-06T02:15:27.1978198Z   fetch-depth: 1
+2026-12-06T02:15:27.1978704Z   fetch-tags: false
+2026-12-06T02:15:27.1979270Z   show-progress: true
+2026-12-06T02:15:27.1979727Z   lfs: false
+2026-12-06T02:15:27.1980199Z   submodules: false
+2026-12-06T02:15:27.1980680Z   set-safe-directory: true
+2026-12-06T02:15:27.1981330Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:15:27.1981847Z ##[endgroup]
+2026-12-06T02:15:27.2866434Z Syncing repository: tharunekam/math-work
+2026-12-06T02:15:27.2871444Z ##[group]Getting Git version info
+2026-12-06T02:15:27.2872384Z Working directory is '/home/runner/work/math-work/math-work/runtime'
+2026-12-06T02:15:27.2903559Z [command]/usr/bin/git version
+2026-12-06T02:15:27.2940931Z git version 2.56.1
+2026-12-06T02:15:27.2958063Z ##[endgroup]
+2026-12-06T02:15:27.2970576Z Temporarily overriding HOME='/home/runner/work/_temp/4c595682-ea8d-43c4-8cd4-3994b570026f' before making global git config changes
+2026-12-06T02:15:27.2972133Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:15:27.2975335Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/runtime
+2026-12-06T02:15:27.3011378Z ##[group]Initializing the repository
+2026-12-06T02:15:27.3016297Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/runtime
+2026-12-06T02:15:27.3059536Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T02:15:27.3060366Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T02:15:27.3061497Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T02:15:27.3062247Z hint: call:
+2026-12-06T02:15:27.3063023Z hint:
+2026-12-06T02:15:27.3064129Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T02:15:27.3065090Z hint:
+2026-12-06T02:15:27.3065832Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T02:15:27.3066734Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T02:15:27.3067461Z hint:
+2026-12-06T02:15:27.3068160Z hint: 	git branch -m <name>
+2026-12-06T02:15:27.3069032Z hint:
+2026-12-06T02:15:27.3069985Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T02:15:27.3071074Z Initialized empty Git repository in /home/runner/work/math-work/math-work/runtime/.git/
+2026-12-06T02:15:27.3073517Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T02:15:27.3108827Z ##[endgroup]
+2026-12-06T02:15:27.3109643Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:15:27.3113607Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T02:15:27.3146140Z ##[endgroup]
+2026-12-06T02:15:27.3147120Z ##[group]Setting up auth
+2026-12-06T02:15:27.3153280Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:15:27.3182622Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:15:27.3419094Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:15:27.3447999Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:15:27.3696677Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:15:27.3727160Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:15:27.3979877Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T02:15:27.4026616Z ##[endgroup]
+2026-12-06T02:15:27.4028141Z ##[group]Fetching the repository
+2026-12-06T02:15:27.4036866Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+2026-12-06T02:15:27.7358386Z From https://github.com/tharunekam/math-work
+2026-12-06T02:15:27.7360248Z  * branch            4f7aa61500306d3e59f561a2d277ad9c34fc962e -> FETCH_HEAD
+2026-12-06T02:15:27.7363937Z ##[endgroup]
+2026-12-06T02:15:27.7365230Z ##[group]Determining the checkout info
+2026-12-06T02:15:27.7366524Z ##[endgroup]
+2026-12-06T02:15:27.7367694Z ##[group]Setting up sparse checkout
+2026-12-06T02:15:27.7372960Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-06T02:15:27.7415033Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-06T02:15:27.7440163Z .git/info/sparse-checkout
+2026-12-06T02:15:27.7448053Z ##[endgroup]
+2026-12-06T02:15:27.7449452Z ##[group]Checking out the ref
+2026-12-06T02:15:27.7462208Z [command]/usr/bin/git checkout --progress --force 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+2026-12-06T02:15:28.0016439Z Note: switching to '4f7aa61500306d3e59f561a2d277ad9c34fc962e'.
+2026-12-06T02:15:28.0017341Z 
+2026-12-06T02:15:28.0017976Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T02:15:28.0019227Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T02:15:28.0020241Z state without impacting any branches by switching back to a branch.
+2026-12-06T02:15:28.0020998Z 
+2026-12-06T02:15:28.0021437Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T02:15:28.0022692Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T02:15:28.0023534Z 
+2026-12-06T02:15:28.0024253Z   git switch -c <new-branch-name>
+2026-12-06T02:15:28.0024814Z 
+2026-12-06T02:15:28.0025039Z Or undo this operation with:
+2026-12-06T02:15:28.0025719Z 
+2026-12-06T02:15:28.0025990Z   git switch -
+2026-12-06T02:15:28.0026292Z 
+2026-12-06T02:15:28.0026711Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T02:15:28.0027186Z 
+2026-12-06T02:15:28.0027826Z HEAD is now at 4f7aa61 Erdos128 H1: resume verified batches on compatible current main with exact prerequisite and filing checks
+2026-12-06T02:15:28.0030169Z ##[endgroup]
+2026-12-06T02:15:28.0065706Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T02:15:28.0089218Z 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+2026-12-06T02:15:28.0099023Z ##[group]Removing auth
+2026-12-06T02:15:28.0102687Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:15:28.0132581Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:15:28.0385952Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:15:28.0408195Z http.https://github.com/.extraheader
+2026-12-06T02:15:28.0418955Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:15:28.0455320Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:15:28.0708383Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:15:28.0741817Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:15:28.0986763Z ##[endgroup]
+2026-12-06T02:15:28.1192780Z Prepare all required actions
+2026-12-06T02:15:28.1193712Z Getting action download info
+2026-12-06T02:15:28.2178007Z Download action repository 'actions/cache@5a3ec84eff668545956fd18022155c47e93e2684' (SHA:5a3ec84eff668545956fd18022155c47e93e2684)
+2026-12-06T02:15:28.4237839Z ##[group]Run ./runtime/.github/actions/w113-modular-lean
+2026-12-06T02:15:28.4238264Z ##[endgroup]
+2026-12-06T02:15:28.4305024Z ##[start-action display=Run actions/cache@5a3ec84eff668545956fd18022155c47e93e2684;id=__self.__actions_cache]
+2026-12-06T02:15:28.4399179Z ##[group]Run actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+2026-12-06T02:15:28.4399677Z with:
+2026-12-06T02:15:28.4400031Z   path: /home/runner/work/_temp/w113-lean-archive
+2026-12-06T02:15:28.4400493Z   key: w113-linux-x86_64-lean-4.33.1-890afd185370f856
+2026-12-06T02:15:28.4400917Z   enableCrossOsArchive: false
+2026-12-06T02:15:28.4401316Z   fail-on-cache-miss: false
+2026-12-06T02:15:28.4401735Z   lookup-only: false
+2026-12-06T02:15:28.4402166Z   save-always: false
+2026-12-06T02:15:28.4402592Z ##[endgroup]
+2026-12-06T02:15:28.5570023Z (node:2694) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:15:28.5570826Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:15:28.7255338Z Cache not found for input keys: w113-linux-x86_64-lean-4.33.1-890afd185370f856
+2026-12-06T02:15:28.7328415Z ##[end-action id=__self.__actions_cache;outcome=success;conclusion=success;duration_ms=302]
+2026-12-06T02:15:28.7331927Z ##[start-action display=Run set -euo pipefail;id=__self.__run]
+2026-12-06T02:15:28.7371132Z ##[group]Run set -euo pipefail
+2026-12-06T02:15:28.7371678Z [36;1mset -euo pipefail[0m
+2026-12-06T02:15:28.7372124Z [36;1mbase="$RUNNER_TEMP/w113-lean-archive"[0m
+2026-12-06T02:15:28.7372876Z [36;1mmkdir -p "$base" "$RUNNER_TEMP/w113-lean"[0m
+2026-12-06T02:15:28.7373320Z [36;1mif ! test -f "$base/lean.tar.zst"; then[0m
+2026-12-06T02:15:28.7374120Z [36;1m  curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$base/lean.tar.zst"[0m
+2026-12-06T02:15:28.7374836Z [36;1mfi[0m
+2026-12-06T02:15:28.7375480Z [36;1mecho "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $base/lean.tar.zst" | sha256sum --check -[0m
+2026-12-06T02:15:28.7376474Z [36;1mtar --zstd -xf "$base/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/w113-lean"[0m
+2026-12-06T02:15:28.7377036Z [36;1mecho "$RUNNER_TEMP/w113-lean/bin" >> "$GITHUB_PATH"[0m
+2026-12-06T02:15:28.7407834Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T02:15:28.7408278Z ##[endgroup]
+2026-12-06T02:15:31.8231063Z /home/runner/work/_temp/w113-lean-archive/lean.tar.zst: OK
+2026-12-06T02:15:40.0285117Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=11295]
+2026-12-06T02:15:40.0395358Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:15:40.0395897Z with:
+2026-12-06T02:15:40.0396202Z   name: w113-kernel-shared
+2026-12-06T02:15:40.0396597Z   path: common
+2026-12-06T02:15:40.0396932Z   run-id: 47496871673
+2026-12-06T02:15:40.0399472Z   github-token: ***
+2026-12-06T02:15:40.0399860Z   merge-multiple: false
+2026-12-06T02:15:40.0400212Z   repository: tharunekam/math-work
+2026-12-06T02:15:40.0400685Z ##[endgroup]
+2026-12-06T02:15:40.1961622Z Downloading single artifact
+2026-12-06T02:15:40.2135843Z (node:2719) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:15:40.2137316Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:15:40.2333919Z (node:2719) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:15:40.6388705Z Preparing to download the following artifacts:
+2026-12-06T02:15:40.6389853Z - w113-kernel-shared (ID: 15924300442, Size: 1857228150, Expected Digest: sha256:a0b39c34d946941228e8cb02623c885a825eaa2c1f314230045e56b83a81f2bc)
+2026-12-06T02:15:40.6526196Z Downloading artifact '15924300442' from 'tharunekam/math-work'
+2026-12-06T02:15:41.0496527Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/663314f2-683a-8bfa-9de2-058094e33a10/workflow-job-run-40fababc-ac43-51d8-98aa-80d627af7360/artifacts/79187850886bc39d13eb17b30fc2ede87063806d20a28c326536c9cff20dd38d.zip
+2026-12-06T02:15:41.0498025Z Starting download of artifact to: /home/runner/work/math-work/math-work/common
+2026-12-06T02:15:41.4102139Z (node:2719) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:16:35.3821603Z SHA256 digest of downloaded artifact is a0b39c34d946941228e8cb02623c885a825eaa2c1f314230045e56b83a81f2bc
+2026-12-06T02:16:35.3822767Z Artifact download completed successfully.
+2026-12-06T02:16:35.3823567Z Total of 1 artifact(s) downloaded
+2026-12-06T02:16:35.3830658Z Download artifact has finished successfully
+2026-12-06T02:16:35.4095912Z ##[group]Run tar --zstd -xf common/kernel-shared.tar.zst
+2026-12-06T02:16:35.4096522Z [36;1mtar --zstd -xf common/kernel-shared.tar.zst[0m
+2026-12-06T02:16:35.4120936Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:16:35.4121395Z ##[endgroup]
+2026-12-06T02:17:05.7173923Z ##[group]Run python evidence/research/math-fleet/workers/w160/vega16/ten/symmetry-real/check.py
+2026-12-06T02:17:05.7174701Z [36;1mpython evidence/research/math-fleet/workers/w160/vega16/ten/symmetry-real/check.py[0m
+2026-12-06T02:17:05.7197368Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:17:05.7197742Z ##[endgroup]
+2026-12-06T02:17:05.9364565Z {"previous": 348, "new": 15, "total": 363, "containment_leaves": 22, "source_cells_replayed": 18}
+2026-12-06T02:17:11.9950639Z Interpolation 0 
+2026-12-06T02:17:16.5815250Z Midpoint 0 
+2026-12-06T02:17:20.4650266Z TenPacket 0 
+2026-12-06T02:17:25.4474910Z TenMeaning 0 TenMeaning.lean:15:0: warning: automatically included section variable(s) unused in theorem `W160TenMeaning.rel_symm`:
+2026-12-06T02:17:25.4476795Z   [Catalogue]
+2026-12-06T02:17:25.4477593Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:17:25.4478423Z   omit [Catalogue] in theorem ...
+2026-12-06T02:17:25.4478910Z 
+2026-12-06T02:17:25.4479254Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:17:25.4480319Z TenMeaning.lean:20:0: warning: automatically included section variable(s) unused in theorem `W160TenMeaning.at10_sum`:
+2026-12-06T02:17:25.4481287Z   [Catalogue]
+2026-12-06T02:17:25.4482062Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:17:25.4483152Z   omit [Catalogue] in theorem ...
+2026-12-06T02:17:25.4483554Z 
+2026-12-06T02:17:25.4483890Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:17:25.4485013Z TenMeaning.lean:85:0: warning: automatically included section variable(s) unused in theorem `W160TenMeaning.fold_sum`:
+2026-12-06T02:17:25.4486037Z   [Catalogue]
+2026-12-06T02:17:25.4486799Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:17:25.4487689Z   omit [Catalogue] in theorem ...
+2026-12-06T02:17:25.4488079Z 
+2026-12-06T02:17:25.4488507Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:17:25.4489031Z 
+2026-12-06T02:17:29.7887406Z TenCover 0 TenCover.lean:28:0: warning: automatically included section variable(s) unused in theorem `W160TenCover.mid_eq`:
+2026-12-06T02:17:29.7888227Z   [Catalogue]
+2026-12-06T02:17:29.7888977Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:17:29.7889891Z   omit [Catalogue] in theorem ...
+2026-12-06T02:17:29.7890145Z 
+2026-12-06T02:17:29.7890419Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:17:29.7890963Z 
+2026-12-06T02:17:34.2827913Z TenSymmetry 0 TenSymmetry.lean:23:34: warning: this tactic is never executed
+2026-12-06T02:17:34.2828672Z 
+2026-12-06T02:17:34.2829162Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-06T02:17:34.2829869Z TenSymmetry.lean:23:34: warning: Unused tactic linter: `ring` does nothing
+2026-12-06T02:17:34.2830285Z 
+2026-12-06T02:17:34.2830602Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-06T02:17:34.2831051Z 
+2026-12-06T02:17:41.3858352Z Root2 0 'W160TenRoot2.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:17:41.3858787Z 
+2026-12-06T02:17:49.4233244Z Root3 0 'W160TenRoot3.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:17:49.4233876Z 
+2026-12-06T02:17:57.0003376Z Root4 0 'W160TenRoot4.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:17:57.0003841Z 
+2026-12-06T02:18:05.4475428Z Root5 0 'W160TenRoot5.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:18:05.4475945Z 
+2026-12-06T02:18:16.0215838Z Root6 0 'W160TenRoot6.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:18:16.0216397Z 
+2026-12-06T02:18:24.6043757Z Root16 0 'W160TenRoot16.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:18:24.6044233Z 
+2026-12-06T02:18:32.3355221Z Root17 0 'W160TenRoot17.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:18:32.3355984Z 
+2026-12-06T02:18:42.6088085Z Root18 0 'W160TenRoot18.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:18:42.6088578Z 
+2026-12-06T02:18:52.3830542Z Root19 0 'W160TenRoot19.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:18:52.3831050Z 
+2026-12-06T02:19:01.2078971Z Root63 0 'W160TenRoot63.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:19:01.2079775Z 
+2026-12-06T02:19:08.7064742Z Root64 0 'W160TenRoot64.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:19:08.7065217Z 
+2026-12-06T02:19:17.5043031Z Root68 0 'W160TenRoot68.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:19:17.5043524Z 
+2026-12-06T02:19:26.4720660Z Root69 0 'W160TenRoot69.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:19:26.4721438Z 
+2026-12-06T02:19:35.3516225Z Root71 0 'W160TenRoot71.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:19:35.3516720Z 
+2026-12-06T02:19:42.2601149Z Root667 0 'W160TenRoot667.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:19:42.2601603Z 
+2026-12-06T02:19:48.2772931Z Root675 0 'W160TenRoot675.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:19:48.2773584Z 
+2026-12-06T02:19:54.4318758Z Root676 0 'W160TenRoot676.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:19:54.4319555Z 
+2026-12-06T02:20:00.3623308Z Root842 0 'W160TenRoot842.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:00.3623834Z 
+2026-12-06T02:20:05.0930797Z Root262 0 'W160TenRoot262.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:05.0931310Z 
+2026-12-06T02:20:09.4132402Z Root276 0 'W160TenRoot276.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:09.4133534Z 
+2026-12-06T02:20:14.1172995Z Root277 0 'W160TenRoot277.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:14.1174154Z 
+2026-12-06T02:20:18.3305309Z Root278 0 'W160TenRoot278.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:18.3305862Z 
+2026-12-06T02:20:22.4836868Z Root279 0 'W160TenRoot279.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:22.4837515Z 
+2026-12-06T02:20:26.9945646Z Root280 0 'W160TenRoot280.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:26.9946180Z 
+2026-12-06T02:20:31.3455060Z Root498 0 'W160TenRoot498.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:31.3455545Z 
+2026-12-06T02:20:35.5281922Z Root499 0 'W160TenRoot499.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:35.5282397Z 
+2026-12-06T02:20:40.5739753Z Root500 0 'W160TenRoot500.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:40.5740243Z 
+2026-12-06T02:20:45.6326630Z Root501 0 'W160TenRoot501.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:45.6327212Z 
+2026-12-06T02:20:49.8118714Z Root502 0 'W160TenRoot502.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:49.8119629Z 
+2026-12-06T02:20:53.9689396Z Root673 0 'W160TenRoot673.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:53.9690092Z 
+2026-12-06T02:20:58.1456596Z Root840 0 'W160TenRoot840.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:20:58.1457510Z 
+2026-12-06T02:21:02.5111034Z Root845 0 'W160TenRoot845.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:02.5111531Z 
+2026-12-06T02:21:06.8211782Z Root846 0 'W160TenRoot846.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8212254Z 
+2026-12-06T02:21:06.8347125Z ##[group]Run python3 - <<'PY'
+2026-12-06T02:21:06.8347556Z [36;1mpython3 - <<'PY'[0m
+2026-12-06T02:21:06.8347896Z [36;1mimport json[0m
+2026-12-06T02:21:06.8348279Z [36;1mfrom pathlib import Path[0m
+2026-12-06T02:21:06.8348638Z [36;1mroot = Path("result")[0m
+2026-12-06T02:21:06.8348978Z [36;1mroot.mkdir(exist_ok=True)[0m
+2026-12-06T02:21:06.8349441Z [36;1mfor path in sorted(root.rglob("*")):[0m
+2026-12-06T02:21:06.8350218Z [36;1m    if path.is_file() and (path.suffix in (".txt", ".log", ".stdout", ".stderr") or path.name in ("verification.json", "verdict.json", "checks.json", "kernel.json", "symmetry.json")):[0m
+2026-12-06T02:21:06.8351204Z [36;1m        print("BEGIN RAW NATIVE FILE " + str(path), flush=True)[0m
+2026-12-06T02:21:06.8351702Z [36;1m        print(path.read_text(errors="replace"), flush=True)[0m
+2026-12-06T02:21:06.8352166Z [36;1m        print("END RAW NATIVE FILE " + str(path), flush=True)[0m
+2026-12-06T02:21:06.8353179Z [36;1mrecovery = Path("evidence/research/math-fleet/workers/w160/vega16/ten/symmetry-real/runner-recovery.json")[0m
+2026-12-06T02:21:06.8353879Z [36;1m(root / "runner-recovery.json").write_bytes(recovery.read_bytes())[0m
+2026-12-06T02:21:06.8354403Z [36;1mPY[0m
+2026-12-06T02:21:06.8375749Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:21:06.8376113Z ##[endgroup]
+2026-12-06T02:21:06.8623203Z BEGIN RAW NATIVE FILE result/Interpolation.log
+2026-12-06T02:21:06.8623840Z 
+2026-12-06T02:21:06.8624050Z END RAW NATIVE FILE result/Interpolation.log
+2026-12-06T02:21:06.8624524Z BEGIN RAW NATIVE FILE result/Midpoint.log
+2026-12-06T02:21:06.8624745Z 
+2026-12-06T02:21:06.8624940Z END RAW NATIVE FILE result/Midpoint.log
+2026-12-06T02:21:06.8625345Z BEGIN RAW NATIVE FILE result/Root16.log
+2026-12-06T02:21:06.8625914Z 'W160TenRoot16.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8626328Z 
+2026-12-06T02:21:06.8626483Z END RAW NATIVE FILE result/Root16.log
+2026-12-06T02:21:06.8626857Z BEGIN RAW NATIVE FILE result/Root17.log
+2026-12-06T02:21:06.8627337Z 'W160TenRoot17.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8627749Z 
+2026-12-06T02:21:06.8627957Z END RAW NATIVE FILE result/Root17.log
+2026-12-06T02:21:06.8628389Z BEGIN RAW NATIVE FILE result/Root18.log
+2026-12-06T02:21:06.8628894Z 'W160TenRoot18.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8629228Z 
+2026-12-06T02:21:06.8629406Z END RAW NATIVE FILE result/Root18.log
+2026-12-06T02:21:06.8633617Z BEGIN RAW NATIVE FILE result/Root19.log
+2026-12-06T02:21:06.8634342Z 'W160TenRoot19.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8634973Z 
+2026-12-06T02:21:06.8635204Z END RAW NATIVE FILE result/Root19.log
+2026-12-06T02:21:06.8635783Z BEGIN RAW NATIVE FILE result/Root2.log
+2026-12-06T02:21:06.8636441Z 'W160TenRoot2.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8636939Z 
+2026-12-06T02:21:06.8637183Z END RAW NATIVE FILE result/Root2.log
+2026-12-06T02:21:06.8637697Z BEGIN RAW NATIVE FILE result/Root262.log
+2026-12-06T02:21:06.8638510Z 'W160TenRoot262.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8639080Z 
+2026-12-06T02:21:06.8639299Z END RAW NATIVE FILE result/Root262.log
+2026-12-06T02:21:06.8639828Z BEGIN RAW NATIVE FILE result/Root276.log
+2026-12-06T02:21:06.8640387Z 'W160TenRoot276.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8640737Z 
+2026-12-06T02:21:06.8640914Z END RAW NATIVE FILE result/Root276.log
+2026-12-06T02:21:06.8641300Z BEGIN RAW NATIVE FILE result/Root277.log
+2026-12-06T02:21:06.8641808Z 'W160TenRoot277.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8642227Z 
+2026-12-06T02:21:06.8642348Z END RAW NATIVE FILE result/Root277.log
+2026-12-06T02:21:06.8642949Z BEGIN RAW NATIVE FILE result/Root278.log
+2026-12-06T02:21:06.8643715Z 'W160TenRoot278.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8644088Z 
+2026-12-06T02:21:06.8644292Z END RAW NATIVE FILE result/Root278.log
+2026-12-06T02:21:06.8644709Z BEGIN RAW NATIVE FILE result/Root279.log
+2026-12-06T02:21:06.8645183Z 'W160TenRoot279.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8645552Z 
+2026-12-06T02:21:06.8645734Z END RAW NATIVE FILE result/Root279.log
+2026-12-06T02:21:06.8646218Z BEGIN RAW NATIVE FILE result/Root280.log
+2026-12-06T02:21:06.8646694Z 'W160TenRoot280.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8647129Z 
+2026-12-06T02:21:06.8647267Z END RAW NATIVE FILE result/Root280.log
+2026-12-06T02:21:06.8647635Z BEGIN RAW NATIVE FILE result/Root3.log
+2026-12-06T02:21:06.8648200Z 'W160TenRoot3.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8648729Z 
+2026-12-06T02:21:06.8648910Z END RAW NATIVE FILE result/Root3.log
+2026-12-06T02:21:06.8649390Z BEGIN RAW NATIVE FILE result/Root4.log
+2026-12-06T02:21:06.8649892Z 'W160TenRoot4.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8650349Z 
+2026-12-06T02:21:06.8650479Z END RAW NATIVE FILE result/Root4.log
+2026-12-06T02:21:06.8650906Z BEGIN RAW NATIVE FILE result/Root498.log
+2026-12-06T02:21:06.8651469Z 'W160TenRoot498.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8651874Z 
+2026-12-06T02:21:06.8652105Z END RAW NATIVE FILE result/Root498.log
+2026-12-06T02:21:06.8652621Z BEGIN RAW NATIVE FILE result/Root499.log
+2026-12-06T02:21:06.8653104Z 'W160TenRoot499.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8653666Z 
+2026-12-06T02:21:06.8653838Z END RAW NATIVE FILE result/Root499.log
+2026-12-06T02:21:06.8654235Z BEGIN RAW NATIVE FILE result/Root5.log
+2026-12-06T02:21:06.8654873Z 'W160TenRoot5.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8655211Z 
+2026-12-06T02:21:06.8655384Z END RAW NATIVE FILE result/Root5.log
+2026-12-06T02:21:06.8655747Z BEGIN RAW NATIVE FILE result/Root500.log
+2026-12-06T02:21:06.8656297Z 'W160TenRoot500.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8656756Z 
+2026-12-06T02:21:06.8656891Z END RAW NATIVE FILE result/Root500.log
+2026-12-06T02:21:06.8657279Z BEGIN RAW NATIVE FILE result/Root501.log
+2026-12-06T02:21:06.8657756Z 'W160TenRoot501.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8658122Z 
+2026-12-06T02:21:06.8658270Z END RAW NATIVE FILE result/Root501.log
+2026-12-06T02:21:06.8658648Z BEGIN RAW NATIVE FILE result/Root502.log
+2026-12-06T02:21:06.8659108Z 'W160TenRoot502.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8659635Z 
+2026-12-06T02:21:06.8659820Z END RAW NATIVE FILE result/Root502.log
+2026-12-06T02:21:06.8660195Z BEGIN RAW NATIVE FILE result/Root6.log
+2026-12-06T02:21:06.8660672Z 'W160TenRoot6.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8661071Z 
+2026-12-06T02:21:06.8661243Z END RAW NATIVE FILE result/Root6.log
+2026-12-06T02:21:06.8661611Z BEGIN RAW NATIVE FILE result/Root63.log
+2026-12-06T02:21:06.8662154Z 'W160TenRoot63.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8662652Z 
+2026-12-06T02:21:06.8662835Z END RAW NATIVE FILE result/Root63.log
+2026-12-06T02:21:06.8663218Z BEGIN RAW NATIVE FILE result/Root64.log
+2026-12-06T02:21:06.8663743Z 'W160TenRoot64.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8664135Z 
+2026-12-06T02:21:06.8664272Z END RAW NATIVE FILE result/Root64.log
+2026-12-06T02:21:06.8664657Z BEGIN RAW NATIVE FILE result/Root667.log
+2026-12-06T02:21:06.8665173Z 'W160TenRoot667.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8665532Z 
+2026-12-06T02:21:06.8665959Z END RAW NATIVE FILE result/Root667.log
+2026-12-06T02:21:06.8666412Z BEGIN RAW NATIVE FILE result/Root673.log
+2026-12-06T02:21:06.8666983Z 'W160TenRoot673.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8667381Z 
+2026-12-06T02:21:06.8667543Z END RAW NATIVE FILE result/Root673.log
+2026-12-06T02:21:06.8667992Z BEGIN RAW NATIVE FILE result/Root675.log
+2026-12-06T02:21:06.8668479Z 'W160TenRoot675.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8668952Z 
+2026-12-06T02:21:06.8669106Z END RAW NATIVE FILE result/Root675.log
+2026-12-06T02:21:06.8670008Z BEGIN RAW NATIVE FILE result/Root676.log
+2026-12-06T02:21:06.8670524Z 'W160TenRoot676.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8671113Z 
+2026-12-06T02:21:06.8671357Z END RAW NATIVE FILE result/Root676.log
+2026-12-06T02:21:06.8671766Z BEGIN RAW NATIVE FILE result/Root68.log
+2026-12-06T02:21:06.8672385Z 'W160TenRoot68.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8673004Z 
+2026-12-06T02:21:06.8673165Z END RAW NATIVE FILE result/Root68.log
+2026-12-06T02:21:06.8673620Z BEGIN RAW NATIVE FILE result/Root69.log
+2026-12-06T02:21:06.8674323Z 'W160TenRoot69.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8674951Z 
+2026-12-06T02:21:06.8675175Z END RAW NATIVE FILE result/Root69.log
+2026-12-06T02:21:06.8675653Z BEGIN RAW NATIVE FILE result/Root71.log
+2026-12-06T02:21:06.8676292Z 'W160TenRoot71.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8676735Z 
+2026-12-06T02:21:06.8676936Z END RAW NATIVE FILE result/Root71.log
+2026-12-06T02:21:06.8677612Z BEGIN RAW NATIVE FILE result/Root840.log
+2026-12-06T02:21:06.8678372Z 'W160TenRoot840.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8678943Z 
+2026-12-06T02:21:06.8679109Z END RAW NATIVE FILE result/Root840.log
+2026-12-06T02:21:06.8679693Z BEGIN RAW NATIVE FILE result/Root842.log
+2026-12-06T02:21:06.8680332Z 'W160TenRoot842.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8680782Z 
+2026-12-06T02:21:06.8680991Z END RAW NATIVE FILE result/Root842.log
+2026-12-06T02:21:06.8681455Z BEGIN RAW NATIVE FILE result/Root845.log
+2026-12-06T02:21:06.8682107Z 'W160TenRoot845.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8682798Z 
+2026-12-06T02:21:06.8682984Z END RAW NATIVE FILE result/Root845.log
+2026-12-06T02:21:06.8683490Z BEGIN RAW NATIVE FILE result/Root846.log
+2026-12-06T02:21:06.8684161Z 'W160TenRoot846.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:21:06.8684696Z 
+2026-12-06T02:21:06.8684882Z END RAW NATIVE FILE result/Root846.log
+2026-12-06T02:21:06.8685691Z BEGIN RAW NATIVE FILE result/TenCover.log
+2026-12-06T02:21:06.8686585Z TenCover.lean:28:0: warning: automatically included section variable(s) unused in theorem `W160TenCover.mid_eq`:
+2026-12-06T02:21:06.8687448Z   [Catalogue]
+2026-12-06T02:21:06.8688262Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:21:06.8689173Z   omit [Catalogue] in theorem ...
+2026-12-06T02:21:06.8689566Z 
+2026-12-06T02:21:06.8690017Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:21:06.8690552Z 
+2026-12-06T02:21:06.8690795Z END RAW NATIVE FILE result/TenCover.log
+2026-12-06T02:21:06.8691367Z BEGIN RAW NATIVE FILE result/TenMeaning.log
+2026-12-06T02:21:06.8692296Z TenMeaning.lean:15:0: warning: automatically included section variable(s) unused in theorem `W160TenMeaning.rel_symm`:
+2026-12-06T02:21:06.8693386Z   [Catalogue]
+2026-12-06T02:21:06.8694333Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:21:06.8695256Z   omit [Catalogue] in theorem ...
+2026-12-06T02:21:06.8695603Z 
+2026-12-06T02:21:06.8696203Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:21:06.8697171Z TenMeaning.lean:20:0: warning: automatically included section variable(s) unused in theorem `W160TenMeaning.at10_sum`:
+2026-12-06T02:21:06.8697782Z   [Catalogue]
+2026-12-06T02:21:06.8698340Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:21:06.8698925Z   omit [Catalogue] in theorem ...
+2026-12-06T02:21:06.8699252Z 
+2026-12-06T02:21:06.8699474Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:21:06.8700249Z TenMeaning.lean:85:0: warning: automatically included section variable(s) unused in theorem `W160TenMeaning.fold_sum`:
+2026-12-06T02:21:06.8700856Z   [Catalogue]
+2026-12-06T02:21:06.8701484Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T02:21:06.8702125Z   omit [Catalogue] in theorem ...
+2026-12-06T02:21:06.8702318Z 
+2026-12-06T02:21:06.8702836Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T02:21:06.8703238Z 
+2026-12-06T02:21:06.8703385Z END RAW NATIVE FILE result/TenMeaning.log
+2026-12-06T02:21:06.8703832Z BEGIN RAW NATIVE FILE result/TenPacket.log
+2026-12-06T02:21:06.8704069Z 
+2026-12-06T02:21:06.8704232Z END RAW NATIVE FILE result/TenPacket.log
+2026-12-06T02:21:06.8704633Z BEGIN RAW NATIVE FILE result/TenSymmetry.log
+2026-12-06T02:21:06.8705110Z TenSymmetry.lean:23:34: warning: this tactic is never executed
+2026-12-06T02:21:06.8705403Z 
+2026-12-06T02:21:06.8705685Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-06T02:21:06.8706270Z TenSymmetry.lean:23:34: warning: Unused tactic linter: `ring` does nothing
+2026-12-06T02:21:06.8706645Z 
+2026-12-06T02:21:06.8706917Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-06T02:21:06.8707262Z 
+2026-12-06T02:21:06.8707439Z END RAW NATIVE FILE result/TenSymmetry.log
+2026-12-06T02:21:06.8707863Z BEGIN RAW NATIVE FILE result/symmetry.json
+2026-12-06T02:21:06.8708309Z {
+2026-12-06T02:21:06.8708680Z   "2": {
+2026-12-06T02:21:06.8709002Z     "simplex": 2,
+2026-12-06T02:21:06.8709318Z     "halves": 54,
+2026-12-06T02:21:06.8709614Z     "leaves": 2,
+2026-12-06T02:21:06.8709940Z     "internal": 1,
+2026-12-06T02:21:06.8710422Z     "source_sha256": "bd8e3f835f89aa5117a18a9df1e1e425059058d1d92f7bc702012c682048d265"
+2026-12-06T02:21:06.8710942Z   },
+2026-12-06T02:21:06.8711262Z   "3": {
+2026-12-06T02:21:06.8711542Z     "simplex": 3,
+2026-12-06T02:21:06.8711893Z     "halves": 74,
+2026-12-06T02:21:06.8712231Z     "leaves": 2,
+2026-12-06T02:21:06.8712883Z     "internal": 1,
+2026-12-06T02:21:06.8713376Z     "source_sha256": "7eb5552f6b91bbb7e0698fab64ef80e7fc1eb04288807ce38376fa126444cfde"
+2026-12-06T02:21:06.8713862Z   },
+2026-12-06T02:21:06.8714146Z   "4": {
+2026-12-06T02:21:06.8714535Z     "simplex": 4,
+2026-12-06T02:21:06.8714894Z     "halves": 76,
+2026-12-06T02:21:06.8715216Z     "leaves": 2,
+2026-12-06T02:21:06.8715514Z     "internal": 1,
+2026-12-06T02:21:06.8715927Z     "source_sha256": "a96eb92d821097e2b28934360d04913ec3d9a9fbb3c269e6892880ca8398e951"
+2026-12-06T02:21:06.8716456Z   },
+2026-12-06T02:21:06.8716815Z   "5": {
+2026-12-06T02:21:06.8717696Z     "simplex": 5,
+2026-12-06T02:21:06.8717986Z     "halves": 76,
+2026-12-06T02:21:06.8718263Z     "leaves": 2,
+2026-12-06T02:21:06.8718626Z     "internal": 1,
+2026-12-06T02:21:06.8719091Z     "source_sha256": "ebe7fd58337f85b1983c3898606c9eba7ff361a2a48f5b133796b361662cebba"
+2026-12-06T02:21:06.8719571Z   },
+2026-12-06T02:21:06.8719848Z   "6": {
+2026-12-06T02:21:06.8720124Z     "simplex": 6,
+2026-12-06T02:21:06.8720454Z     "halves": 95,
+2026-12-06T02:21:06.8720781Z     "leaves": 2,
+2026-12-06T02:21:06.8721077Z     "internal": 1,
+2026-12-06T02:21:06.8721506Z     "source_sha256": "247f82a6458904cdf5b33cd5d59f621bd052e5f201cf8d60766e05b283fe5ec8"
+2026-12-06T02:21:06.8721972Z   },
+2026-12-06T02:21:06.8722654Z   "16": {
+2026-12-06T02:21:06.8722984Z     "simplex": 16,
+2026-12-06T02:21:06.8723276Z     "halves": 91,
+2026-12-06T02:21:06.8723607Z     "leaves": 2,
+2026-12-06T02:21:06.8724013Z     "internal": 1,
+2026-12-06T02:21:06.8724513Z     "source_sha256": "1f89dc6c9deff02121962617b35a504be0a5122d15b7a40bdd5d948dcf649159"
+2026-12-06T02:21:06.8724986Z   },
+2026-12-06T02:21:06.8725241Z   "17": {
+2026-12-06T02:21:06.8725618Z     "simplex": 17,
+2026-12-06T02:21:06.8726086Z     "halves": 76,
+2026-12-06T02:21:06.8726422Z     "leaves": 1,
+2026-12-06T02:21:06.8726818Z     "internal": 0,
+2026-12-06T02:21:06.8727359Z     "source_sha256": "f4c9eeaf2461e30f815c0f27d90b6cbc58906c4ffd0c6b8c509a1046ef0796a6"
+2026-12-06T02:21:06.8727910Z   },
+2026-12-06T02:21:06.8728204Z   "18": {
+2026-12-06T02:21:06.8728484Z     "simplex": 18,
+2026-12-06T02:21:06.8728790Z     "halves": 98,
+2026-12-06T02:21:06.8729081Z     "leaves": 2,
+2026-12-06T02:21:06.8729385Z     "internal": 1,
+2026-12-06T02:21:06.8729814Z     "source_sha256": "36de2dff12112ae6b17cf8189461af1ede815a8d616788926702e488e676c3ea"
+2026-12-06T02:21:06.8730297Z   },
+2026-12-06T02:21:06.8730635Z   "19": {
+2026-12-06T02:21:06.8730918Z     "simplex": 19,
+2026-12-06T02:21:06.8731222Z     "halves": 88,
+2026-12-06T02:21:06.8731604Z     "leaves": 2,
+2026-12-06T02:21:06.8731877Z     "internal": 1,
+2026-12-06T02:21:06.8732327Z     "source_sha256": "69279ec798334d679003420eef1c484cc88b4af2fe3c6cd01fb02e801c2170c4"
+2026-12-06T02:21:06.8733055Z   },
+2026-12-06T02:21:06.8733345Z   "63": {
+2026-12-06T02:21:06.8733634Z     "simplex": 63,
+2026-12-06T02:21:06.8734007Z     "halves": 84,
+2026-12-06T02:21:06.8734357Z     "leaves": 2,
+2026-12-06T02:21:06.8734643Z     "internal": 1,
+2026-12-06T02:21:06.8735080Z     "source_sha256": "1ef59586c815a302afe2cd81b7fccb55c88f6ef9ebbf722f3701e195ddb1d49f"
+2026-12-06T02:21:06.8735595Z   },
+2026-12-06T02:21:06.8735884Z   "64": {
+2026-12-06T02:21:06.8736287Z     "simplex": 64,
+2026-12-06T02:21:06.8736607Z     "halves": 68,
+2026-12-06T02:21:06.8736887Z     "leaves": 2,
+2026-12-06T02:21:06.8737201Z     "internal": 1,
+2026-12-06T02:21:06.8737682Z     "source_sha256": "7e43d8835e8dbe4076eb90f73907e7fd56f2d6f8253e9a62beb35c1f551c7dc5"
+2026-12-06T02:21:06.8738206Z   },
+2026-12-06T02:21:06.8738490Z   "68": {
+2026-12-06T02:21:06.8738772Z     "simplex": 68,
+2026-12-06T02:21:06.8739134Z     "halves": 83,
+2026-12-06T02:21:06.8739428Z     "leaves": 2,
+2026-12-06T02:21:06.8739726Z     "internal": 1,
+2026-12-06T02:21:06.8740249Z     "source_sha256": "9679f7f1a6c16057babe20c69e8ab1fccb50d796657d85d2b276b6743510e76b"
+2026-12-06T02:21:06.8740843Z   },
+2026-12-06T02:21:06.8741131Z   "69": {
+2026-12-06T02:21:06.8741478Z     "simplex": 69,
+2026-12-06T02:21:06.8741867Z     "halves": 84,
+2026-12-06T02:21:06.8742172Z     "leaves": 2,
+2026-12-06T02:21:06.8742659Z     "internal": 1,
+2026-12-06T02:21:06.8743169Z     "source_sha256": "660415fc826ba77a16f1639a471f9b74eb9eea031dabef28c60c593a65bd36b5"
+2026-12-06T02:21:06.8743646Z   },
+2026-12-06T02:21:06.8743905Z   "71": {
+2026-12-06T02:21:06.8744240Z     "simplex": 71,
+2026-12-06T02:21:06.8744535Z     "halves": 84,
+2026-12-06T02:21:06.8744823Z     "leaves": 2,
+2026-12-06T02:21:06.8745159Z     "internal": 1,
+2026-12-06T02:21:06.8745614Z     "source_sha256": "1ec5687c3e7583e8ecf4089ac61d476e2444f9e746622bd38e60615b414bab22"
+2026-12-06T02:21:06.8746110Z   },
+2026-12-06T02:21:06.8746378Z   "667": {
+2026-12-06T02:21:06.8746663Z     "simplex": 667,
+2026-12-06T02:21:06.8747036Z     "halves": 65,
+2026-12-06T02:21:06.8747415Z     "leaves": 1,
+2026-12-06T02:21:06.8747782Z     "internal": 0,
+2026-12-06T02:21:06.8748207Z     "source_sha256": "392772c0310005e08b4199621e0b4bfcde4f1d836f3d51a42682b90870ab92d8"
+2026-12-06T02:21:06.8748654Z   },
+2026-12-06T02:21:06.8749216Z   "675": {
+2026-12-06T02:21:06.8749545Z     "simplex": 675,
+2026-12-06T02:21:06.8749908Z     "halves": 55,
+2026-12-06T02:21:06.8750240Z     "leaves": 1,
+2026-12-06T02:21:06.8750522Z     "internal": 0,
+2026-12-06T02:21:06.8751202Z     "source_sha256": "d5eb3f6729360a7bcde688afd2bb92bff346e0e0418149ec0f045ad07531b25f"
+2026-12-06T02:21:06.8751722Z   },
+2026-12-06T02:21:06.8752094Z   "676": {
+2026-12-06T02:21:06.8752396Z     "simplex": 676,
+2026-12-06T02:21:06.8752962Z     "halves": 50,
+2026-12-06T02:21:06.8753319Z     "leaves": 1,
+2026-12-06T02:21:06.8753656Z     "internal": 0,
+2026-12-06T02:21:06.8754145Z     "source_sha256": "db906a8d8991e0710c868d896658063db6c03da5de915a77b7706299ab6c0c53"
+2026-12-06T02:21:06.8754692Z   },
+2026-12-06T02:21:06.8755099Z   "842": {
+2026-12-06T02:21:06.8755417Z     "simplex": 842,
+2026-12-06T02:21:06.8755712Z     "halves": 53,
+2026-12-06T02:21:06.8756018Z     "leaves": 1,
+2026-12-06T02:21:06.8756346Z     "internal": 0,
+2026-12-06T02:21:06.8756909Z     "source_sha256": "4ba5f7ea3be0caad35a053f512e3d063b52422dfac48b3f9d919f8db588e68d5"
+2026-12-06T02:21:06.8757437Z   },
+2026-12-06T02:21:06.8757757Z   "262": {
+2026-12-06T02:21:06.8758213Z     "source_sha256": "c2d4a661e6080de13fc0886ab884ab6c5009b3afa361335b9d5d013540f05ac2",
+2026-12-06T02:21:06.8758769Z     "donors": [
+2026-12-06T02:21:06.8759089Z       2,
+2026-12-06T02:21:06.8759458Z       3
+2026-12-06T02:21:06.8759780Z     ]
+2026-12-06T02:21:06.8760091Z   },
+2026-12-06T02:21:06.8760386Z   "276": {
+2026-12-06T02:21:06.8760833Z     "source_sha256": "0d687a619f991baa2882135586e15c854eeb635c485247f203ae2b26146080fc",
+2026-12-06T02:21:06.8761299Z     "donors": [
+2026-12-06T02:21:06.8761675Z       4
+2026-12-06T02:21:06.8761952Z     ]
+2026-12-06T02:21:06.8762233Z   },
+2026-12-06T02:21:06.8762694Z   "277": {
+2026-12-06T02:21:06.8763141Z     "source_sha256": "059af16b88ddfbdfcc5516f544414d3702c9597cefc23b476e13d734dc1beca0",
+2026-12-06T02:21:06.8763676Z     "donors": [
+2026-12-06T02:21:06.8764005Z       5,
+2026-12-06T02:21:06.8764296Z       6
+2026-12-06T02:21:06.8764646Z     ]
+2026-12-06T02:21:06.8764930Z   },
+2026-12-06T02:21:06.8765219Z   "278": {
+2026-12-06T02:21:06.8765741Z     "source_sha256": "29ff55439f2648823de0f2ae95dc9da61ac6d7b63ab179153f35942682cf4dc9",
+2026-12-06T02:21:06.8766264Z     "donors": [
+2026-12-06T02:21:06.8766598Z       16
+2026-12-06T02:21:06.8766902Z     ]
+2026-12-06T02:21:06.8767191Z   },
+2026-12-06T02:21:06.8767498Z   "279": {
+2026-12-06T02:21:06.8767917Z     "source_sha256": "b1bd84c5fe9ea015c8981064cac9deecda653731746a357a579de9e7f8febdf1",
+2026-12-06T02:21:06.8768493Z     "donors": [
+2026-12-06T02:21:06.8768782Z       17
+2026-12-06T02:21:06.8769059Z     ]
+2026-12-06T02:21:06.8769526Z   },
+2026-12-06T02:21:06.8769839Z   "280": {
+2026-12-06T02:21:06.8770357Z     "source_sha256": "f97e1bb126d25dc037954587f65f1dff29e75690284d6e6072ed19cc2644810c",
+2026-12-06T02:21:06.8770885Z     "donors": [
+2026-12-06T02:21:06.8771181Z       18,
+2026-12-06T02:21:06.8771472Z       19
+2026-12-06T02:21:06.8771756Z     ]
+2026-12-06T02:21:06.8772081Z   },
+2026-12-06T02:21:06.8772559Z   "498": {
+2026-12-06T02:21:06.8773100Z     "source_sha256": "dc0e1ddd396afab2c83c997dc9fd3e066f17898180b9fa45dd750b6d1854b296",
+2026-12-06T02:21:06.8773713Z     "donors": [
+2026-12-06T02:21:06.8774073Z       63
+2026-12-06T02:21:06.8774479Z     ]
+2026-12-06T02:21:06.8774749Z   },
+2026-12-06T02:21:06.8775005Z   "499": {
+2026-12-06T02:21:06.8775463Z     "source_sha256": "8d41a860ad14f49b2b50dfd9092a3cd7f15918a72cfff22f565a2f76cd8538cf",
+2026-12-06T02:21:06.8776075Z     "donors": [
+2026-12-06T02:21:06.8776386Z       64
+2026-12-06T02:21:06.8776664Z     ]
+2026-12-06T02:21:06.8776927Z   },
+2026-12-06T02:21:06.8777217Z   "500": {
+2026-12-06T02:21:06.8777668Z     "source_sha256": "5ff31af1cd5ff279acc24aa903bf755754314919afd5de7a54072a93443c168b",
+2026-12-06T02:21:06.8778186Z     "donors": [
+2026-12-06T02:21:06.8778499Z       68,
+2026-12-06T02:21:06.8778772Z       69
+2026-12-06T02:21:06.8779058Z     ]
+2026-12-06T02:21:06.8780202Z   },
+2026-12-06T02:21:06.8780478Z   "501": {
+2026-12-06T02:21:06.8780938Z     "source_sha256": "1c566eb3b52042b2b5f4a495ae8f8918316cb1f2c41cb3c6eaa247011ac9555b",
+2026-12-06T02:21:06.8781413Z     "donors": [
+2026-12-06T02:21:06.8781731Z       68,
+2026-12-06T02:21:06.8782064Z       69
+2026-12-06T02:21:06.8782377Z     ]
+2026-12-06T02:21:06.8783136Z   },
+2026-12-06T02:21:06.8783420Z   "502": {
+2026-12-06T02:21:06.8783864Z     "source_sha256": "55ccfe357128df7abf3e8df4b839d2b3fd8cb59dc2cbcd5b5ad461daed3e1262",
+2026-12-06T02:21:06.8784409Z     "donors": [
+2026-12-06T02:21:06.8784725Z       71
+2026-12-06T02:21:06.8785017Z     ]
+2026-12-06T02:21:06.8785378Z   },
+2026-12-06T02:21:06.8785747Z   "673": {
+2026-12-06T02:21:06.8786190Z     "source_sha256": "646d06a4c4c77c5ac86d18a118c2a919a24a874699c02d84710304f8409efbb9",
+2026-12-06T02:21:06.8786957Z     "donors": [
+2026-12-06T02:21:06.8787276Z       842
+2026-12-06T02:21:06.8787546Z     ]
+2026-12-06T02:21:06.8787793Z   },
+2026-12-06T02:21:06.8788111Z   "840": {
+2026-12-06T02:21:06.8788536Z     "source_sha256": "99bfbd6ef7d8196902d1ca628985872a084db039854de1f75c8c4ed79f61341a",
+2026-12-06T02:21:06.8789037Z     "donors": [
+2026-12-06T02:21:06.8789373Z       667
+2026-12-06T02:21:06.8789759Z     ]
+2026-12-06T02:21:06.8790084Z   },
+2026-12-06T02:21:06.8790346Z   "845": {
+2026-12-06T02:21:06.8790809Z     "source_sha256": "96b250b11fc34c631f3bd30e245382a5ac6a983224c349d58dc61bb1a47ef211",
+2026-12-06T02:21:06.8791309Z     "donors": [
+2026-12-06T02:21:06.8791691Z       675
+2026-12-06T02:21:06.8792024Z     ]
+2026-12-06T02:21:06.8792288Z   },
+2026-12-06T02:21:06.8792720Z   "846": {
+2026-12-06T02:21:06.8793319Z     "source_sha256": "ae35785b158d671d9550c04ed361bf8943a092780d3ec93f3f0c6d7712c2d211",
+2026-12-06T02:21:06.8793835Z     "donors": [
+2026-12-06T02:21:06.8794134Z       676
+2026-12-06T02:21:06.8794445Z     ]
+2026-12-06T02:21:06.8794747Z   }
+2026-12-06T02:21:06.8795058Z }
+2026-12-06T02:21:06.8795193Z 
+2026-12-06T02:21:06.8795367Z END RAW NATIVE FILE result/symmetry.json
+2026-12-06T02:21:06.8854918Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T02:21:06.8855506Z with:
+2026-12-06T02:21:06.8855862Z   name: w160-fifteen-symmetry-repair
+2026-12-06T02:21:06.8856279Z   path: result
+2026-12-06T02:21:06.8856639Z   if-no-files-found: error
+2026-12-06T02:21:06.8857037Z   compression-level: 6
+2026-12-06T02:21:06.8857388Z   overwrite: false
+2026-12-06T02:21:06.8857720Z   include-hidden-files: false
+2026-12-06T02:21:06.8858251Z ##[endgroup]
+2026-12-06T02:21:07.0564160Z (node:3309) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:21:07.0565013Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:21:07.0681454Z With the provided path, there will be 60 files uploaded
+2026-12-06T02:21:07.0693457Z Artifact name is valid!
+2026-12-06T02:21:07.0694438Z Root directory input is valid!
+2026-12-06T02:21:07.3741408Z Beginning upload of artifact content to blob storage
+2026-12-06T02:21:07.4546865Z (node:3309) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:21:07.6836295Z Uploaded bytes 89653
+2026-12-06T02:21:07.7255369Z Finished uploading artifact content to blob storage!
+2026-12-06T02:21:07.7256715Z SHA256 digest of uploaded artifact zip is cc0cded8c5ef3891973021e7fc243629d76083b942ae477ec93a8305bb1436b9
+2026-12-06T02:21:07.7257845Z Finalizing artifact upload
+2026-12-06T02:21:08.0618101Z Artifact w160-fifteen-symmetry-repair.zip successfully finalized. Artifact ID 15965925587
+2026-12-06T02:21:08.0619379Z Artifact w160-fifteen-symmetry-repair has been successfully uploaded! Final size is 89653 bytes. Artifact ID is 15965925587
+2026-12-06T02:21:08.0624898Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47585481898/artifacts/15965925587
+2026-12-06T02:21:08.0788745Z Post job cleanup.
+2026-12-06T02:21:08.0794638Z ##[start-action display=Run actions/cache@5a3ec84eff668545956fd18022155c47e93e2684;id=__14581eb3-f528-4cad-857f-a388016a02d8.__actions_cache]
+2026-12-06T02:21:08.0844407Z Post job cleanup.
+2026-12-06T02:21:08.2073260Z (node:3321) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:21:08.2074241Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:21:08.2239331Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/math-work/math-work --files-from manifest.txt --use-compress-program zstdmt
+2026-12-06T02:21:09.0150649Z (node:3321) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:21:10.0002291Z Sent 0 of 570358428 (0.0%), 0.0 MBs/sec
+2026-12-06T02:21:10.7123724Z Sent 570358428 of 570358428 (100.0%), 317.3 MBs/sec
+2026-12-06T02:21:10.8682957Z Cache saved with key: w113-linux-x86_64-lean-4.33.1-890afd185370f856
+2026-12-06T02:21:10.8760905Z ##[end-action id=__14581eb3-f528-4cad-857f-a388016a02d8.__actions_cache;outcome=success;conclusion=success;duration_ms=2796]
+2026-12-06T02:21:10.8836583Z Post job cleanup.
+2026-12-06T02:21:10.9731619Z [command]/usr/bin/git version
+2026-12-06T02:21:10.9770659Z git version 2.56.1
+2026-12-06T02:21:10.9805651Z Temporarily overriding HOME='/home/runner/work/_temp/77245900-56f3-4090-a500-c7b2cd877ffd' before making global git config changes
+2026-12-06T02:21:10.9806794Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:21:10.9811513Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/runtime
+2026-12-06T02:21:10.9849687Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:21:10.9880392Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:21:11.0129745Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:21:11.0160722Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:21:11.0402163Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:21:11.0433027Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:21:11.0832162Z Post job cleanup.
+2026-12-06T02:21:11.1730142Z [command]/usr/bin/git version
+2026-12-06T02:21:11.1767821Z git version 2.56.1
+2026-12-06T02:21:11.1804340Z Temporarily overriding HOME='/home/runner/work/_temp/70ae7c56-6fc5-4a44-952f-02391a5b8b85' before making global git config changes
+2026-12-06T02:21:11.1805490Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:21:11.1810361Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T02:21:11.1850614Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:21:11.1884836Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:21:11.2139832Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:21:11.2170749Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:21:11.2420486Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:21:11.2451401Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:21:11.2838094Z Cleaning up orphan processes
+2026-12-06T02:21:11.3125081Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
