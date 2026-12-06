@@ -55,7 +55,7 @@ theorem even_difference (s h : ℕ) :
   rw [sign, one_mul] at d
   have z : f (s+4*h) = f s + f (2*h) * (lucas (s+2*h) : ℤ) := by
     calc
-      _ = f ((s+2*h)+(2*h)) := by congr 1 <;> omega
+      _ = f ((s+2*h)+(2*h)) := by congr 1; omega
       _ = _ := addition (s+2*h) (2*h)
       _ = _ := by rw [cast_lucas, ← d]; ring
   unfold f at z

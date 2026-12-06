@@ -16,7 +16,7 @@ namespace A154258.Decimal
 private theorem translated_five_power (k a z u : Nat) (hu : u%5≠0) :
     ∃ j, (a+j*u)%(5^k)=z%(5^k) := by
   induction k with
-  | zero => exact ⟨0,by simp⟩
+  | zero => exact ⟨0,by simp [Nat.mod_one]⟩
   | succ k ih =>
     obtain ⟨i,hi⟩ := ih
     let d := 5^k
@@ -116,15 +116,15 @@ private theorem representative_in_interval (L target start : Nat) (hL : 0<L) :
   have ht := Nat.mod_lt target hL
   have hs := Nat.mod_lt start hL
   have hd := Nat.mod_add_div start L
-  by_cases h : start%L≤target%L
-  · refine ⟨target%L+L*(start/L),by omega,by omega,?_⟩
-    simp only [Nat.add_mul_mod_self_left,Nat.mod_mod]
+  rcases Nat.lt_or_ge (target%L) (start%L) with h | h
   · refine ⟨target%L+L*(start/L+1),?_,?_,?_⟩
     · rw [Nat.mul_succ]
       omega
     · rw [Nat.mul_succ]
       omega
     · simp only [Nat.add_mul_mod_self_left,Nat.mod_mod]
+  · refine ⟨target%L+L*(start/L),by omega,by omega,?_⟩
+    simp only [Nat.add_mul_mod_self_left,Nat.mod_mod]
 
 theorem binary_residue_in_window (a v start : Nat) (hv : v%2=1) :
     ∃ n, start≤n ∧ n<start+6*2^a ∧ (fibPair n).1%(4*2^a)=v%(4*2^a) := by
