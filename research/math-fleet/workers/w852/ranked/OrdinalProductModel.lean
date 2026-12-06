@@ -10,8 +10,8 @@ open Ordinal
 noncomputable def omegaModel : OrdinalModel ω := by
   classical
   let r := fun i j : ℕ => i < j
-  obtain ⟨e⟩ := Ordinal.type_eq.mp
-    ((Ordinal.type_nat_lt : Ordinal.type r = ω).trans (Ordinal.type_toType ω).symm)
+  let e := (Ordinal.type_eq.mp
+    ((Ordinal.type_nat_lt : Ordinal.type r = ω).trans (Ordinal.type_toType ω).symm)).some
   refine { tree := .leaf, label := e, proper := e.injective, full := ?_ }
   intro S pos
   let f := Nat.nth (fun n : ℕ => e n ∈ S)
@@ -34,8 +34,9 @@ sum of those copies in increasing column order has type α times omega. -/
 noncomputable def timesOmega {α : Ordinal.{0}} (P : OrdinalModel α) : OrdinalModel (α*ω) := by
   classical
   have value : Ordinal.type (blockOrder α) = α*ω := by
-    rw [blockOrder, Ordinal.type_prod_lex, Ordinal.type_nat_lt, Ordinal.type_toType]
-  obtain ⟨e⟩ := Ordinal.type_eq.mp (value.trans (Ordinal.type_toType (α*ω)).symm)
+    change Ordinal.type (Prod.Lex (fun i j : ℕ => i < j) (fun x y : α.ToType => x < y)) = _
+    rw [Ordinal.type_prod_lex, Ordinal.type_nat_lt, Ordinal.type_toType]
+  let e := (Ordinal.type_eq.mp (value.trans (Ordinal.type_toType (α*ω)).symm)).some
   let colEmb (n : ℕ) : α.ToType ↪ (α*ω).ToType :=
     { toFun := fun x => e (n,x)
       inj' := fun _ _ h => congrArg Prod.snd (e.injective h) }

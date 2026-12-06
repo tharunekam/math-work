@@ -34,7 +34,7 @@ noncomputable def singleton {α : Ordinal.{0}} (P : OrdinalModel α) : OrdinalPl
   let p : RankTree.Mapped α.ToType := ⟨P.tree, P.label, P.proper, []⟩
   exact ⟨{p}, fun S all => P.full S (all p (Finset.mem_singleton_self p))⟩
 
-def zero : OrdinalPlan 0 := ⟨∅, fun _ _ => zero_le _⟩
+def zero : OrdinalPlan 0 := ⟨∅, fun _ _ => bot_le⟩
 
 private abbrev ltOf (α : Ordinal.{0}) := fun x y : α.ToType => x < y
 
@@ -42,8 +42,9 @@ noncomputable def add {α β : Ordinal.{0}} (P : OrdinalPlan α) (Q : OrdinalPla
     OrdinalPlan (α+β) := by
   classical
   have value : Ordinal.type (Sum.Lex (ltOf α) (ltOf β)) = α+β := by
-    rw [Ordinal.type_sum_lex, ltOf, Ordinal.type_toType, Ordinal.type_toType]
-  obtain ⟨e⟩ := Ordinal.type_eq.mp (value.trans (Ordinal.type_toType (α+β)).symm)
+    change Ordinal.type (Sum.Lex (fun x y : α.ToType => x < y) (fun x y : β.ToType => x < y)) = _
+    rw [Ordinal.type_sum_lex, Ordinal.type_toType, Ordinal.type_toType]
+  let e := (Ordinal.type_eq.mp (value.trans (Ordinal.type_toType (α+β)).symm)).some
   let left := (RelEmbedding.sumLexInl (ltOf α) (ltOf β)).trans e.toRelEmbedding
   let right := (RelEmbedding.sumLexInr (ltOf α) (ltOf β)).trans e.toRelEmbedding
   let L := pushTask left.toEmbedding
@@ -81,7 +82,7 @@ theorem nat_multiple {α : Ordinal.{0}} (P : OrdinalPlan α) (n : ℕ) :
   | zero => simpa using (show Nonempty (OrdinalPlan 0) from ⟨zero⟩)
   | succ n ih =>
     obtain ⟨Q⟩ := ih
-    simpa only [Nat.cast_add_one, Ordinal.mul_add_one] using
+    simpa only [Nat.cast_succ, mul_add, mul_one] using
       (show Nonempty (OrdinalPlan (α * (n : Ordinal) + α)) from ⟨Q.add P⟩)
 
 end OrdinalPlan

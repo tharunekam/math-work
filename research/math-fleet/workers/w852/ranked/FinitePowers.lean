@@ -23,8 +23,8 @@ def pack : (n : ℕ) → (shape n).Point ≃ board n
       invFun := fun x => ⟨x.1, (pack n).symm x.2⟩
       left_inv := by
         rintro ⟨i,x⟩
-        change (⟨i, (pack n).symm (pack n x)⟩ : (shape (n+1)).Point) = _
-        rw [Equiv.symm_apply_apply]
+        exact congrArg (fun y : (shape n).Point => @Sigma.mk ℕ (fun _ => (shape n).Point) i y)
+          ((pack n).symm_apply_apply x)
       right_inv := by
         rintro ⟨i,x⟩
         change (i, pack n ((pack n).symm x)) = _
