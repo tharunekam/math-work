@@ -1,4 +1,4 @@
-"""Kernel-check 32 explicit square dissections and two compositional packing theorems."""
+"""Kernel-check 32 explicit square dissections and three compositional packing theorems."""
 import hashlib
 import json
 import os
@@ -39,8 +39,9 @@ TABLES = [
 ]
 CROSS = "research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/"
 COMBINATORS = [
-    ("CrossSquares", CROSS + "CrossSquares.lean", "caabc3c6ad648343f73dccd277b1338b8c50194f"),
-    ("Refinements", CROSS + "Refinements.lean", "71a6fb41c85fbf12f5f0e0739152176dbb6db8ef"),
+    ("CrossSquares", CROSS + "CrossSquares.lean", "4f27133a3f1446ad683f8c202c025afcb226ede6"),
+    ("Refinements", CROSS + "Refinements.lean", "f94b739d0c13d38c1205210c193a31bb4ba6a853"),
+    ("WindmillSquares", CROSS + "adjacent-windmill/WindmillSquares.lean", "31415995254aee6a41a36b4067eaa0079ab71d9e"),
     ("SevenPanels", "research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/SevenPanels.lean", "11c811d108de0ee9b22198650729d826bb8472af"),
 ]
 
@@ -66,6 +67,7 @@ def check(name, source, env, expected=()):
     report = {"command":cmd, "exit":proc.returncode, "seconds":time.monotonic()-start}
     (RESULTS / (tag + ".command.json")).write_text(json.dumps(report, indent=2))
     if proc.returncode:
+        print(proc.stdout.decode("utf8", errors="replace"), flush=True)
         raise RuntimeError(f"{name}: exit {proc.returncode}\n{proc.stdout[-3000:].decode(errors='replace')}")
     if expected:
         output = proc.stdout.decode("utf8")
@@ -107,8 +109,14 @@ def main():
             failures.append(str(exc))
     try:
         for name,path,blob in COMBINATORS:
-            wanted = ["W101.CrossSquares.sevenSpiral","W101.CrossSquares.sevenStagger"] if name == "SevenPanels" else []
-            check(name,pinned(WORK/path,blob),env,wanted)
+            wanted = {
+                "WindmillSquares": ["W101.CrossSquares.windmill_tiles"],
+                "SevenPanels": ["W101.CrossSquares.sevenSpiral", "W101.CrossSquares.sevenStagger"],
+            }.get(name, [])
+            source = pinned(WORK/path,blob)
+            if name == "WindmillSquares" and b"#print axioms W101.CrossSquares.windmill_tiles" not in source:
+                source += b"\n#print axioms W101.CrossSquares.windmill_tiles\n"
+            check(name,source,env,wanted)
     except Exception as exc:
         failures.append(str(exc))
     (RESULTS/"failures.json").write_text(json.dumps(failures,indent=2))
