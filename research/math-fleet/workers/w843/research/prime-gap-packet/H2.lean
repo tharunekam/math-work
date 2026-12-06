@@ -9732,7 +9732,7 @@ end
 
 namespace Fleet687.Analytic
 open Filter Topology
-open scoped FourierTransform NNReal
+open scoped ContDiff FourierTransform NNReal
 
 /-- Reflection for growth exponents of smooth dyadic exponential sums.
 The phase is asymptotic, to every fixed derivative order and along every

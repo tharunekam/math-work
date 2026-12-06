@@ -3,10 +3,10 @@ import {execFileSync} from 'node:child_process';
 import {writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 
-function stockConventions(s){const seen=[];s=s.replace(/^#print axioms [^\n]*\n/gm,'').replace(/^scoped\[Expdb\] infix:50 [^\n]+\n/gm,'').replace(/^@\[fun_prop\]\n/gm,'').replace('  unfold expSumSq\n  fun_prop','  exact (expSum_continuous a ξ).norm.pow 2').replace(/^open scoped ([^\n]+)$/gm,(line,ss)=>{const vals=ss.split(/\s+/).filter(t=>t!=='Expdb');return vals.length?'open scoped '+vals.join(' '):''});const stop=",:∧∨↔→";function transform(l){let found=0;while(true){const m=/ (≤o|=o) /.exec(l);if(!m)break;if(++found>6)throw Error(l);let at=m.index,b=at-1,k=0;for(;b>=0;b--){let c=l[b];if(')]}⟩'.includes(c))k++;else if('([{⟨'.includes(c)){if(!k)break;k--}if(!k&&stop.includes(c))break}let e=at+m[0].length,k2=0;for(;e<l.length;e++){let c=l[e];if('([{⟨'.includes(c))k2++;else if(')]}⟩'.includes(c)){if(!k2)break;k2--}if(!k2&&stop.includes(c))break}const a=l.slice(b+1,at).trim(),r=l.slice(at+m[0].length,e).trim();if(!a||!r)throw Error('bad operands '+l);seen.push([m[1],a,r]);const before=l.slice(0,b+1),padding=l.slice(b+1,at).match(/^\s*/)[0],last=l.slice(at+m[0].length,e).match(/\s*$/)[0];l=before+padding+(m[1]==='=o'?'Expdb.IsEqUpToInfinitesimal':'Expdb.IsLEUpToInfinitesimal')+' ('+a+') ('+r+')'+last+l.slice(e)}return l}return{source:s.split('\n').map(transform).join('\n'),uses:seen}}
+function stockConventions(s){const seen=[];s=s.replace("namespace Fleet687.Analytic\nopen Filter Topology\nopen scoped FourierTransform NNReal","namespace Fleet687.Analytic\nopen Filter Topology\nopen scoped ContDiff FourierTransform NNReal");s=s.replace(/^#print axioms [^\n]*\n/gm,'').replace(/^scoped\[Expdb\] infix:50 [^\n]+\n/gm,'').replace(/^@\[fun_prop\]\n/gm,'').replace('  unfold expSumSq\n  fun_prop','  exact (expSum_continuous a ξ).norm.pow 2').replace(/^open scoped ([^\n]+)$/gm,(line,ss)=>{const vals=ss.split(/\s+/).filter(t=>t!=='Expdb');return vals.length?'open scoped '+vals.join(' '):''});const stop=",:∧∨↔→";function transform(l){let found=0;while(true){const m=/ (≤o|=o) /.exec(l);if(!m)break;if(++found>6)throw Error(l);let at=m.index,b=at-1,k=0;for(;b>=0;b--){let c=l[b];if(')]}⟩'.includes(c))k++;else if('([{⟨'.includes(c)){if(!k)break;k--}if(!k&&stop.includes(c))break}let e=at+m[0].length,k2=0;for(;e<l.length;e++){let c=l[e];if('([{⟨'.includes(c))k2++;else if(')]}⟩'.includes(c)){if(!k2)break;k2--}if(!k2&&stop.includes(c))break}const a=l.slice(b+1,at).trim(),r=l.slice(at+m[0].length,e).trim();if(!a||!r)throw Error('bad operands '+l);seen.push([m[1],a,r]);const before=l.slice(0,b+1),padding=l.slice(b+1,at).match(/^\s*/)[0],last=l.slice(at+m[0].length,e).match(/\s*$/)[0];l=before+padding+(m[1]==='=o'?'Expdb.IsEqUpToInfinitesimal':'Expdb.IsLEUpToInfinitesimal')+' ('+a+') ('+r+')'+last+l.slice(e)}return l}return{source:s.split('\n').map(transform).join('\n'),uses:seen}}
 
 function packetFiles(split,remainder,strip,density,zero,shape,b,critical){function once(text,a,z){let i=text.indexOf(a);if(i<0||i!==text.lastIndexOf(a))throw Error('unique '+a);return text.replace(a,z)}const parent='OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2',im='import OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2\n',dH=shape.slice(shape.indexOf('  let interval'),shape.indexOf('\n\nend Fleet687.Analytic'));const hypothesis=/def H2 : Prop :=\n([\s\S]*?)\n\nlemma /.exec(split)[1];const criticalProp=`∃ K : ℝ, 1 ≤ K ∧ ∀ t : ℝ,\n    ‖riemannZeta ((1/2:ℂ)+(t:ℂ)*Complex.I)‖ ≤ K*(|t|+3)^((33:ℝ)/200)`;const hypothesis2=`/-- The van der Corput B-process, transferring a smooth sum to the dual scale. -/\ndef H2 : Prop :=\n${dH}\n\n/-- The B-process and Weyl differencing give the fixed critical-line exponent. -/\ndef H3 : Prop :=\n  (\n${dH.split('\n').map(l=>'  '+l).join('\n')}) →\n  ${criticalProp}\n\n/-- Ingham's density argument and the zero-free strip bound the zero variation. -/\ndef H4 : Prop :=\n  (${criticalProp}) →\n${hypothesis}\n\n`;
-let reduction=split.slice(0,split.indexOf('/-- The variation of the sum over nontrivial zeros'))+hypothesis2+split.slice(split.indexOf('lemma exists_prime_of_theta_lt'));reduction=once(reduction,'open Filter Chebyshev','open Filter Chebyshev Topology\nopen scoped FourierTransform NNReal');reduction=once(reduction,'theorem main : H1 → H2 → ','theorem main : H1 → H2 → H3 → H4 → ');reduction=once(reduction,'  intro remainder zeros','  intro remainder reflect criticalOfReflection zerosOfCritical\n  have zeros := zerosOfCritical (criticalOfReflection reflect)');reduction=once(reduction,'This reduction bounds those two errors separately.','The first bound comes from Perron truncation and the prime powers. For the second,\nvan der Corput reflection yields the complementary exponential pairs and the\ncritical-line bound. Ingham density then controls the sum over zeros.');
+let reduction=split.slice(0,split.indexOf('/-- The variation of the sum over nontrivial zeros'))+hypothesis2+split.slice(split.indexOf('lemma exists_prime_of_theta_lt'));reduction=once(reduction,'open Filter Chebyshev','open Filter Chebyshev Topology\nopen scoped ContDiff FourierTransform NNReal');reduction=once(reduction,'theorem main : H1 → H2 → ','theorem main : H1 → H2 → H3 → H4 → ');reduction=once(reduction,'  intro remainder zeros','  intro remainder reflect criticalOfReflection zerosOfCritical\n  have zeros := zerosOfCritical (criticalOfReflection reflect)');reduction=once(reduction,'This reduction bounds those two errors separately.','The first bound comes from Perron truncation and the prime powers. For the second,\nvan der Corput reflection yields the complementary exponential pairs and the\ncritical-line bound. Ingham density then controls the sum over zeros.');
 const proof2=im+b.replace('import Mathlib\n','import Mathlib\n\n-- Credit: @tharunekam\n')+'\ntheorem OMA.solution : '+parent+'.H2 := Fleet687.Analytic.fourier_b_process\n';const proof3=im+critical.replace('import Mathlib\n','import Mathlib\n\n-- Credit: @tharunekam\n')+'\ntheorem OMA.solution : '+parent+'.H3 := Fleet687.Analytic.criticalLineOfBProcess\n';
 const namespaces={strip:'Fleet687.ZeroFreeRegion',den:'Fleet687.Ingham',sum:'Fleet687.SummedZeros'};
 const stripSrc=strip.slice(strip.indexOf('open AnalyticOnNhd renaming'),strip.indexOf('theorem OMA.solution'));const d=density.slice(density.indexOf('open AnalyticOnNhd renaming')).replace(/^#print axioms [^\n]*\n/gm,'');let zz=zero.slice(zero.indexOf('open Complex Real Filter Finset'),zero.lastIndexOf('\nend OMA.'));zz=once(zz,'theorem main : H1 → H2 → '+parent+'.H2 := by','theorem variation : H1 → H2 → ShortWindow := by');let idx=zz.indexOf('/-- A Vinogradov-type zero-free strip');zz=zz.slice(0,idx)+'def ShortWindow : Prop :=\n'+hypothesis+'\n\n'+zz.slice(idx);
@@ -61,8 +61,8 @@ const shape="namespace Fleet687.Analytic\nopen Filter Topology\nopen scoped Four
 const packet=packetFiles(sources.reduction,sources.remainder,sources.strip,sources.density,sources.zero,shape,stockConventions(sources.b).source,stockConventions(sources.critical).source);
 const expected={
   "Reduction": {
-    "bytes": 7657,
-    "sha256": "424cb228f7f8317abca17030adb3bc2fc6d85f638bc65613f71346acb01d17e5",
+    "bytes": 7666,
+    "sha256": "4f159ff811cd819867b4402db7b1130f7c7e6c3cbfa1a152fd404c1e826b4112",
     "path": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean"
   },
   "H1": {
@@ -71,13 +71,13 @@ const expected={
     "path": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean"
   },
   "H2": {
-    "bytes": 486693,
-    "sha256": "16b2c16b11b442592494f0485d3b2db1cc28e9b871d41907fa6bf5dbbf1dd09e",
+    "bytes": 486702,
+    "sha256": "88d5cc71347dffd5e28eec7cbb719c93fad51c85f1268fddfdecf06f39c5a86b",
     "path": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean"
   },
   "H3": {
-    "bytes": 492184,
-    "sha256": "d8342791b011dad632139c7213e18498a09cf962e0d70445bd9486048c2765e1",
+    "bytes": 492193,
+    "sha256": "0b145c846038c1f71b80d637193fdab7b6ad2ceca571a1f67512bd83c73a5098",
     "path": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean"
   },
   "H4": {

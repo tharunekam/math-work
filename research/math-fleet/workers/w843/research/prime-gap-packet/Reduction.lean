@@ -20,7 +20,7 @@ The elementary theta-to-prime lemma is from @The-Little-Bee's adjacent reduction
 namespace OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2
 
 open Filter Chebyshev Topology
-open scoped FourierTransform NNReal
+open scoped ContDiff FourierTransform NNReal
 
 /-- The combined truncation and prime-power errors at the two endpoints. -/
 def H1 : Prop :=
