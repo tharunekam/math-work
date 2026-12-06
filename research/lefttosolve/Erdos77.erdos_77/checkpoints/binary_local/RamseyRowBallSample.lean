@@ -28,7 +28,7 @@ theorem separating_sample (G : SimpleGraph V) (S : Finset V) (D q : ℕ)
   let Bad := fun p : V×V => Finset.univ.filter (fun t : Fin q → V => ∀i,t i∈A p)
   have size (p : V×V) : (A p).card+ordinaryDistance G p.1 p.2=Fintype.card V := by
     dsimp only [A,ordinaryDistance]
-    simp only [bit,Finset.sum_boole,Nat.cast_id,Finset.card_filter_add_card_filter_not,Finset.card_univ]
+    rw [sum_bit_card,Finset.card_filter_add_card_filter_not,Finset.card_univ]
   have cap (p : V×V) (hp : p∈I) : (Bad p).card≤(Fintype.card V-D)^q := by
     have good:=Finset.mem_filter.mp hp
     obtain ⟨u,v⟩:=Finset.mem_product.mp good.1
