@@ -45,7 +45,7 @@ if PART is not None:
         proof = "201af1593f049dcf51fe69fd87f87854ac555b3d"
         PROOF_FOLDER = "bounded/serial"
     if (ENDPOINT, PART) == (4, 2) and os.environ.get("W844_STRUCTURAL_ORDER") == "1":
-        proof = "696768bc8dcd25a9e36d520ab84133b67042f592"
+        proof = "5a9be4a7338949634fa91086d1d41900663af7eb"
         PROOF_FOLDER = "bounded/structural"
     if ENDPOINT == 4 and os.environ.get("W844_INDIVIDUAL_BLOCKS") == "1":
         proof = {1: "e59536c7d5a98aa118e6f3c8ba19321cc9198838", 2: "52a995c12676b8720962df01a3b0f78fb148f41e"}[PART]
