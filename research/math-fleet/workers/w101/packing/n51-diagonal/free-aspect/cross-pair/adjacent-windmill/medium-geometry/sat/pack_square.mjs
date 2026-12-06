@@ -1,0 +1,102 @@
+// Build a bounded integer rectangle packing using the order encoding.
+// The MiniSat instance uses one-based signed literals in its public JS API.
+export function packSquare(S, labels, fixed, library, options = {}) {
+  const begin = Date.now();
+  const solver = new library.MinisatSolver();
+  const variable = () => solver.new_var() + 1;
+  const one = variable();
+  solver.add_clause([one]);
+  let clauses = 1;
+  function clause(...ls) {
+    if (ls.includes(one)) return;
+    const a = [...new Set(ls.filter(x => x !== -one))];
+    if (a.some(x => a.includes(-x))) return;
+    solver.add_clause(a);
+    clauses++;
+  }
+  function constant(value) { return value ? one : -one; }
+  function chain(lo, hi) {
+    const xs = Array.from({length: Math.max(0, hi-lo)}, variable);
+    for (let i=1; i<xs.length; i++) clause(-xs[i],xs[i-1]);
+    return t => t <= lo ? one : t > hi ? -one : xs[t-lo-1];
+  }
+  function axis(min, max, k, extra) {
+    const start = chain(min,max);
+    const end = chain(min+k,Math.min(S,max+k+1));
+    for (let t=min+k+1;t<=max+k+1;t++) {
+      // end >= t iff start >= t-k or (extra and start >= t-k-1).
+      const y=end(t), a=start(t-k), b=start(t-k-1);
+      clause(-a,y); clause(-extra,-b,y);
+      clause(-y,a,extra); clause(-y,a,b);
+    }
+    return {start,end};
+  }
+  if (!Number.isInteger(S) || S<1 || labels.some(k=>!Number.isInteger(k)||k<1||k>=S) ||
+      new Set(labels).size!==labels.length || new Set(fixed.map(p=>p[0])).size!==fixed.length ||
+      fixed.some(p=>!labels.includes(p[0]))) throw Error('invalid inventory');
+  const byK = new Map(fixed.map(p=>[p[0],p]));
+  const shapes = labels.map(k => {
+    const f = byK.get(k);
+    if (f) {
+      const [,x,y,w,h]=f;
+      if (!((w===k&&h===k+1)||(w===k+1&&h===k)) || x<0 || y<0 || x+w>S || y+h>S)
+        throw Error('invalid fixed rectangle');
+      const exact=(a,b)=>({start:t=>constant(a>=t),end:t=>constant(b>=t)});
+      return {k,wide:constant(w>h),x:exact(x,x+w),y:exact(y,y+h),fixed:f};
+    }
+    const wide=variable(), b=options.bounds?.[k]??[0,S-k,0,S-k];
+    return {k,wide,x:axis(b[0],b[1],k,wide),y:axis(b[2],b[3],k,-wide)};
+  });
+  function before(a,b) {
+    const required=[];
+    for(let t=1;t<=S;t++) {
+      const e=a.end(t),s=b.start(t);
+      if(e===-one || s===one || e===s)continue;
+      if(e===one && s===-one)return -one;
+      required.push([e,s]);
+    }
+    if(!required.length)return one;
+    const lit=variable();
+    for(const [e,s] of required)clause(-lit,-e,s);
+    return lit;
+  }
+  for(let i=0;i<shapes.length;i++)for(let j=0;j<i;j++) {
+    const a=shapes[i], b=shapes[j];
+    if (a.fixed || b.fixed) {
+      const f = a.fixed ? a.fixed : b.fixed, p = a.fixed ? b : a;
+      const [,x,y,w,h]=f;
+      clause(-p.x.end(x+1),p.x.start(x+w),-p.y.end(y+1),p.y.start(y+h));
+    } else {
+      clause(before(a.x,b.x),before(b.x,a.x),before(a.y,b.y),before(b.y,a.y));
+    }
+  }
+  const vars=solver.nvars(),encodedMs=Date.now()-begin;
+  const result={side:S,labels,fixed,vars,clauses,encodedMs};
+  try{
+    options.beforeSolve?.();
+    const sat=solver.solve();
+    result.status=sat?'SAT':'UNSAT';
+    if(sat) {
+      const model=solver.get_model(), value=l=>(model[Math.abs(l)-1]===1)===(l>0);
+      const pos=a=>{let t=0;while(t<S&&value(a.start(t+1)))t++;return t;};
+      result.tiles=shapes.map(p=>[p.k,pos(p.x),pos(p.y),p.k+Number(value(p.wide)),p.k+Number(!value(p.wide))]);
+    }
+  }catch(e) {
+    if(e?.message!=='solver time limit')throw e;
+    result.status='UNKNOWN';
+  }finally{options.afterSolve?.();solver.delete();}
+  result.elapsedMs=Date.now()-begin;
+  return result;
+}
+
+export function checkPacking(S,labels,tiles) {
+  if (new Set(labels).size!==labels.length || tiles.length!==labels.length) return false;
+  const seen=new Set(), rows=Array(S).fill(0n);
+  for(const [k,x,y,w,h] of tiles) {
+    if(!labels.includes(k)||seen.has(k)||![k,x,y,w,h].every(Number.isInteger)||k<=0||
+       !((w===k&&h===k+1)||(w===k+1&&h===k))||x<0||y<0||x+w>S||y+h>S)return false;
+    seen.add(k);const v=((1n<<BigInt(w))-1n)<<BigInt(x);
+    for(let r=y;r<y+h;r++){if(rows[r]&v)return false;rows[r]|=v;}
+  }
+  return rows.every(r=>r===(1n<<BigInt(S))-1n);
+}
