@@ -1,3 +1,7 @@
+### Canonical finite algebra candidate
+
+`VacancySymmetricBudget.lean` adds the symmetric zero-diagonal least-energy projection with explicit row potentials, and the physical covariance and Cauchy inequality for the actual cube `edge` and `face` definitions. Its kernel verdict is pending. The asymptotic spectral argument is still a written proof, not covered by this finite candidate.
+
 ## 2026-12-06 22:50 UTC recovery — symmetric Walsh vacancy budget
 
 The [symmetric spectral budget](vacancy_symmetric_walsh_budget.md) gives the exact least-energy zero-diagonal pair table at each Walsh support, a symmetric dual bound using both opposite-pair occupancy and vertex degree variance, a cubic quantitative constraint on rooted vacancy variance, and an explicit joint edge/vacancy covariance band required at positive extremal vacancy. The [integer replay](vacancy_symmetric_walsh_budget.json) exhausts all labelled masks through Q3 and includes the known 55-edge Q5 witness. This is written mathematics with exact finite replay, not a new pinned Lean certificate. The three outstanding verifier jobs were still compiling/queued at the last read. The unrestricted root remains open.
