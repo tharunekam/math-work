@@ -146,6 +146,44 @@ function oppositePairReplay() {
     }
     return f;
   }
+  let repeatedChecks = 0, repeatState = 0x4fd28b1;
+  function nextLabel() {
+    repeatState = (Math.imul(1664525,repeatState)+1013904223)>>>0;
+    return repeatState>>>29;
+  }
+  function repeatedLabels(f,G,mass) {
+    const labelSets = [Array(n).fill(0),[0,0,0,0,1,1,1,1],[0,0,1,1,2,2,3,3],
+      [0,0,0,0,1,2,3,4], [0,1,2,3,4,5,6,7]];
+    for (let k=0; k<12; ++k) labelSets.push(Array.from({length:n},nextLabel));
+    for (const ell of labelSets) {
+      const sy = Array(size).fill(0);
+      for (let x=0; x<size; ++x) for (let i=0; i<n-1; ++i)
+        if (x & (1<<i)) sy[x] ^= ell[i]^ell[n-1];
+      const values = [...new Set(sy)], q = values.length, len = size/q;
+      const groups = [...new Set(ell)].map(c => ell.map((a,i) => a===c?i:-1).filter(i=>i>=0));
+      const count = row => {
+        const a = Array(n).fill(0);
+        for (let x=0; x<size; ++x) a[sy[x]]+=row[x];
+        return a;
+      };
+      const A = G.map(row=>row.map(count)), h = f.map(count);
+      let same = 0;
+      for (const J of groups) for (const i of J) for (const j of J) if(i!==j)
+        for (const u of values) {
+          check(A[i][j][u] >= 2*h[i][u]-len, "same-label overlap");
+          same += (840/J.length)*q*A[i][j][u]*A[j][i][u];
+        }
+      for (const cut of [size/2,9*size/16,5*size/8,3*size/4]) {
+        const good = ell.map((_,i)=>i).filter(i=>mass[i]>=cut);
+        const represented = new Set(good.map(i=>ell[i])).size;
+        let biasSum = 0;
+        for (const i of good) for (const u of values) biasSum+=Math.max(0,2*h[i][u]-len);
+        check(n*same >= 840*(biasSum**2-represented*n*size**2), "repeated-label class budget");
+        repeatedChecks++;
+      }
+    }
+  }
+
   const cases = 18;
   let checks = 0, highRectangles = 0, positiveResiduals = 0;
   for (let seed = 0; seed < cases; ++seed) {
@@ -154,6 +192,7 @@ function oppositePairReplay() {
       row.map((b,x) => b * row[x ^ hostMask[i] ^ hostMask[j]])));
     const W = G.map(row => row.map(transform));
     const mass = f.map(row => row.reduce((s,b) => s+b,0));
+    repeatedLabels(f,G,mass);
     const b = mass.map(m => Math.max(0, 2*m-size));
     let base = 0;
     for (let i=0; i<n; ++i) for (let j=0; j<n; ++j) if(i!==j) {
@@ -209,7 +248,7 @@ function oppositePairReplay() {
   }
   check(positiveResiduals > 0 && highRectangles > 0,"nonvacuous witnesses");
   return {dimension:n,graphs:cases,labellingsPerGraph:40320,distinctAnnihilators:codes.size,
-    orderedPairIdentities:checks,highRectangles,positiveResiduals};
+    orderedPairIdentities:checks,highRectangles,positiveResiduals,repeatedChecks};
 }
 
 const oppositePairs = oppositePairReplay();

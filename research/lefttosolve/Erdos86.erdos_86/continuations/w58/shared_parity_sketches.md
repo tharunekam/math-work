@@ -88,3 +88,28 @@ Indeed the \(n-1\) nontrivial syndrome characters are balanced coordinate masks.
 Indeed \(e=\mathbb E\|a_{ij}\|^2\le1/4\), \(\mathbb E\|\bar a_i\|^2\le e\), and the sum-of-vectors identity gives \(\mathbb E_{i\ne j}\langle\bar a_i,\bar a_j\rangle\ge-e/(n-1)\). The difference between this last inner product average and \(\mathbb E\langle a_{ij},a_{ji}\rangle=-R\) has magnitude at most \(2\sqrt{eD}\) by inserting \(\bar a_i,\bar a_j\) one at a time and applying Cauchy–Schwarz. It follows that for any fixed excess and every labelling, a common profile depending on \(i\) alone has a positive mean-square error in predicting the residual \(a_{ij}\). For comparison, dropping the projection gives the explicit upper bound \(D\le\mathbb E_{i,x} f_i(x)h_i'(x)(1-h_i'(x))\), where \(h_i'(x)=\mathbb E_{j\ne i}f_i(x+e_i+e_j)\). This is the variance of a binary random variable conditional on \(i,x\).
 
 The replay checks the covariance, difference-energy, partner-variation and random-labelling bounds on 18 graphs of dimension eight. It enumerates all 40,320 labellings per graph, groups equal annihilators, and verifies 30,240 ordered-pair identities. There are 3,032 high rectangles at threshold \(9/16\) among the tested ordered triples.
+
+## Arbitrary dimensions and common linear measurements
+
+Let \(n\ge2\) be arbitrary and \(\sigma:E\to V\) any surjective linear map, with \(q=|V|\le Cn\) for a fixed \(C\). Pick a reference axis \(i_0\) and put \(a_i=\sigma(e_i+e_{i_0})\). Two axes \(i,j\) in the same label class \(J\) have \(\sigma(e_i+e_j)=0\). In addition to the uniform-pair average \(R\), set
+\[
+ R_{\mathrm{same}}=\frac1n\sum_J\frac1{|J|}
+    \sum_{\substack{i,j\in J\\i\ne j}}\mathbb E_u A_{ij}(u)A_{ji}(u).
+\]
+This samples an axis uniformly and a second axis uniformly in its label class, with zero contribution on a repeated axis. Both \(R\) and \(R_{\mathrm{same}}\) are nonnegative.
+
+For each fixed \(\varepsilon>0\) with \(p\ge1/2+\varepsilon\), one has
+\[
+ \max(R,R_{\mathrm{same}})\ge c(\varepsilon,C)>0
+\]
+in all sufficiently large dimensions, for **every** such \(\sigma\). To see this, take \(H=\{i:p_i\ge1/2+\varepsilon/2\}\), so \(|H|\ge\varepsilon n\), and write \(l\) for the number of its distinct labels. Let \(b_i(u)=(2h_i(u)-1)_+\). In a single label class, translation by \(e_i+e_j\) preserves each fiber, so \(A_{ij}(u)\ge b_i(u)\). Retain only pairs in \(H\), expand their sum inside each class and use \(b_i^2\le1\). The diagonal cost divided by \(|J|\) is at most one per represented class. Weighted Cauchy–Schwarz, using \(\sum_J|J|\le n\), then gives
+\[
+ R_{\mathrm{same}}\ge
+ \left(\frac1n\sum_{i\in H}\mathbb E_u b_i(u)\right)^2-\frac{l}{n}
+ \ge\varepsilon^4-\frac{l}{n}.
+\]
+If \(l<\varepsilon^4n/2\), this proves the claim. Otherwise take one high representative for each of the \(l\) labels. Form a table on \(V^2\) by using its representative at displacement \(u+v\), leaving other displacements empty. For each selected row, a fraction at least \(\varepsilon/2\) of its conditional means exceed \(1/2+\varepsilon/4\). Hence the table has density \(\delta\ge l\varepsilon/(2q)\ge\varepsilon^5/(4C)\). The translated common-injection argument above applies with \(\theta=\varepsilon/4\). Each counted triple in the full table gives a distinct \((i,j,u)\) of the original graph. There are \(q^2(q-1)\) possible table triples and \(qn(n-1)\) possible original triples, so its lower bound for \(R\) acquires the factor \(q(q-1)/(n(n-1))\). This factor stays bounded below since \(q\ge l\ge\varepsilon^4n/2\). Take \(s\) with \(\beta_s<\varepsilon^5/(8C)\); for large \(n\) the required injection exists. This proves the uniform claim.
+
+Consequently the half-density bound holds if all the opposite-pair flags can be predicted with vanishing maximum pair error by arbitrary functions of a shared linear measurement with at most \(Cn\) output values. It also suffices that their mean errors vanish under both sampling laws above. Indeed, writing \(a_{ij}=g_{ij}-A_{ij}\circ\sigma\), one has \(\mathbb E_u A_{ij}A_{ji}=-\langle a_{ij},a_{ji}\rangle\le(\|a_{ij}\|_2^2+\|a_{ji}\|_2^2)/2\). The conditional mean minimizes squared error against every function of \(\sigma\). Both ordered-pair measures are symmetric, and for a binary predictor its squared error equals the probability of a wrong answer. This statement concerns direct predictions of two parallel edges simultaneously. It imposes no condition on how the individual edge rows are computed.
+
+The replay also tests 1,224 class-weighted inequalities, including constant, distinct, repeated and unbalanced labels.
