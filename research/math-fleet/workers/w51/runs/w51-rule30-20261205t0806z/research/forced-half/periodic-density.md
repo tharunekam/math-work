@@ -1,0 +1,5 @@
+# Quantitative density of finite R2 exceptions
+
+For each fixed black-containing periodic driver of period p, there are exactly 2^W legal width-K rows through time K−1, where W is the number of white phases in that window. If K = qp + r and the period contains Wp white phases, then W = qWp + Wr, where Wr counts the first r phases. Thus the proportion that survives is exactly 2^(W−K) and is bounded by 2^(−floor(K/p)). Any finite western row that violates the proposed universal R2 assertion must lie within this set at every width containing its support.
+
+Consequently, for each fixed nonwhite periodic driver, almost every finite initial western row in dyadic integer ranges breaks the black-time law. The fraction bound tends to zero for the hypothetical exceptions. It applies to both H1 and H2. The unrestricted conjectures quantify over every row, including any exceptional rows. The generic exact coding, exponent bound, and injection into short numeric codes are staged for ordinary-kernel verification.
