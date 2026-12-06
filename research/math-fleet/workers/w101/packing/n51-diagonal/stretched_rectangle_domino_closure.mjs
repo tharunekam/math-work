@@ -3,7 +3,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export function macroDominoCatalogue(M,sourceRectangles,prior,rounds=1,cap=120000,options={}){
- const {inventory = null, donors = [], dimensionBound = Infinity} = options;
+ const {inventory = null, donors = [], dimensionBound = Infinity, retainPartial = false} = options;
+ const stateBudget = new Error("state budget");
+ let loadingSeeds = true, seedBudgetReached = false;
  const fullMask = inventory === null ? (1n << BigInt(M)) - 1n
    : BigInt("0x" + String(inventory).replace(/^0x/i, ""));
  let availableArea = 0;
@@ -14,7 +16,10 @@ export function macroDominoCatalogue(M,sourceRectangles,prior,rounds=1,cap=12000
  const nodes=[],lookup=new Map(),edge=new Map(),squareRows=[];
  let cursor=0;const bit=k=>1n<<BigInt(k-1),old=new Set(prior.map(o=>BigInt(o.mask).toString(16)));
  function add(w,h,mask,base,parts){if(mask & ~fullMask)return false;let t=w>h;if(t)[w,h]=[h,w];if(w>bound||h>bound)return false;
-  const key=w+"/"+h+"/"+mask.toString(16);if(lookup.has(key))return false;if(nodes.length>=cap)throw Error("state budget");
+  const key=w+"/"+h+"/"+mask.toString(16);if(lookup.has(key))return false;if(nodes.length>=cap){
+   if (retainPartial && loadingSeeds) { seedBudgetReached = true; return false; }
+   throw stateBudget;
+  }
   lookup.set(key,nodes.length);nodes.push({w,h,mask,t,base,parts});if(w===h)squareRows.push(nodes.length-1);return true;
  }
  for(let k=1;k<=M;k++)add(k,2*k,bit(k),[[k,0,0,k,2*k]],null);
@@ -78,8 +83,16 @@ export function macroDominoCatalogue(M,sourceRectangles,prior,rounds=1,cap=12000
    }
   }
  }
- const counts=[];guillotine();counts.push([nodes.length,squareRows.length]);
- for(let i=0;i<rounds;i++){let b=nodes.length;windmill();guillotine();counts.push([nodes.length,squareRows.length]);if(nodes.length===b)break;}
+ const counts=[];let partial=false;
+ loadingSeeds=false;
+ try {
+  if(seedBudgetReached)throw stateBudget;
+  guillotine();counts.push([nodes.length,squareRows.length]);
+  for(let i=0;i<rounds;i++){let start=nodes.length;windmill();guillotine();counts.push([nodes.length,squareRows.length]);if(nodes.length===start)break;}
+ } catch(error) {
+  if(error!==stateBudget||!retainPartial)throw error;
+  partial=true;counts.push([nodes.length,squareRows.length]);
+ }
  function geometry(i){const row=nodes[i];
   if(row.base)return row.t?row.base.map(([k,x,y,w,h])=>[k,y,x,h,w]):row.base;
   const out=[];for(const [j,target,x,y] of row.parts)for(let [k,u,v,w,h] of geometry(j)){
@@ -94,7 +107,7 @@ export function macroDominoCatalogue(M,sourceRectangles,prior,rounds=1,cap=12000
    for(let j=0;j<i;j++){const [,a,b,c,d]=tiles[j];if(x<a+c&&a<x+w&&y<b+d&&b<y+h)throw Error("overlap");}}
   boards.push({side,mask:"0x"+key,tiles});
  }
- return {M,bound,additions,counts,oldRecovered:squareRows.length-boards.length,boards};
+ return {M,bound,additions,counts,oldRecovered:squareRows.length-boards.length,boards,...(partial?{partial:true}:{})};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
