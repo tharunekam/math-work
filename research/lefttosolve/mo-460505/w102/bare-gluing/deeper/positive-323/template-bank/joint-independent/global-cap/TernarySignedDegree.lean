@@ -2,6 +2,9 @@ import Init
 
 namespace W102.TernarySignedDegree
 
+set_option maxRecDepth 16384
+set_option maxHeartbeats 4000000
+
 abbrev T := Fin 3
 abbrev V (ι : Type) := ι → T
 
@@ -76,12 +79,10 @@ private theorem monomialFiber {ι : Type} (m : Term ι) (x e : V ι) :
   cases m with
   | constant a => exact constFiber a
   | linear a i =>
-    simp only [symFiber, sym, termValue, neg, plus, minus, quadraticTerm, linCancel]
-    rfl
+    simp only [symFiber, sym, termValue, neg, plus, minus, quadraticTerm, linCancel] <;> rfl
   | quadratic a i j => exact quadFiber a (x i) (x j) (e i) (e j)
   | cubic a i j k =>
-    simp only [symFiber, sym, termValue, neg, plus, minus, quadraticTerm, cubicCancel]
-    rfl
+    simp only [symFiber, sym, termValue, neg, plus, minus, quadraticTerm, cubicCancel] <;> rfl
 
 private theorem monomialSym {ι : Type} (m : Term ι) (x : V ι) :
     sym (termValue m) x=(constantTerm m+quadraticTerm m x)+(constantTerm m+quadraticTerm m x) := by
