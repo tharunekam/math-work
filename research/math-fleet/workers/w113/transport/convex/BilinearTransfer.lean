@@ -28,6 +28,9 @@ theorem bilinear_mix (B : (V → ℝ) →ₗ[ℝ] (V → ℝ) →ₗ[ℝ] ℝ)
   classical
   simp only [mix, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply,
     smul_eq_mul, Finset.mul_sum, mul_assoc]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
+    mul_left_comm (p b) (p a) _
 
 /-- One actual row of a common mixture realizes the average ordered-pair bound. -/
 theorem exists_mixed_row [Nonempty R]
