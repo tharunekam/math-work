@@ -110,7 +110,7 @@ export function auditLean(source, supplied = {}) {
   function verifyCopy(host,labels,child,limit,identity) {
     required(nat(child,0,limit),"reference must decrease");
     const target=rows[child];
-    if (limit < total) supplied.onReference?.(limit,child,host.length);
+    if (limit < total) supplied.onReference?.(limit,child,host.length,host);
     if(identity) required(host.length===target.order,"identity order");
     required(labels.length===target.order&&labels[0]===0&&labels[1]===1,"marked image");
     required(new Set(labels).size===labels.length&&labels.every(v=>nat(v,0,host.length)),"injective image");
@@ -280,6 +280,7 @@ export function auditLean(source, supplied = {}) {
       const host=old.slice();
       if(j===n) host.push(0);
       host[p]|=1<<j;host[j]|=1<<p;
+      supplied.onExtension?.(i,host);
       const np=sequence(host[p],host.length),nj=sequence(host[j],host.length);
       let forced=false;
       for(const [center,neighbors] of [[p,np],[j,nj]]) if(center<2&&neighbors.length>=3) {
