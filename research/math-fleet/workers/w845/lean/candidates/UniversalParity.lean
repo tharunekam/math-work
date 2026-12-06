@@ -41,7 +41,7 @@ private theorem coeff_mod_two (e : ℕ → ℕ → ℤ) (hs : ∀ k j, e k j = 1
   have hseries : PowerSeries.map (Int.castRingHom (ZMod 2)) (signedNine e) =
       PowerSeries.map (Int.castRingHom (ZMod 2)) ordinaryNine := by
     simp only [ordinaryNine, signedNine, map_mul, map_prod, hf]
-  simpa only [PowerSeries.coeff_map] using
+  simpa only [PowerSeries.coeff_map, Int.coe_castRingHom] using
     (congrArg (fun q : PowerSeries (ZMod 2) => PowerSeries.coeff m q) hseries)
 
 private theorem classify_of_flat {a b : ℤ} (hab : (a : ZMod 2) = (b : ZMod 2))
