@@ -34,10 +34,13 @@ def deadline (f : Nat → Nat) : Nat → Nat
 
 theorem monotone {w} (c : Counts w) (n a b : Nat) (le : a≤b) : w n a≤w n b := by
   induction b with
-  | zero => obtain rfl : a=0 := by omega; exact Nat.le_refl _
+  | zero =>
+    have eq : a=0 := by omega
+    subst a
+    exact Nat.le_refl _
   | succ b ih =>
     by_cases top : a=b+1
-    · rw [top]
+    · exact top ▸ Nat.le_refl _
     · have less := ih (by omega)
       rw [c.succ]
       omega
@@ -52,10 +55,12 @@ private theorem positive_digit {w} (c : Counts w) (n a b j : Nat) (lo : a≤j)
 
 private theorem count_le_width {w} (c : Counts w) (n H : Nat) : w n H≤H := by
   induction H with
-  | zero => rw [c.zero]
+  | zero => rw [c.zero]; exact Nat.le_refl _
   | succ h ih =>
     rw [c.succ]
-    cases n.testBit h <;> simp only [Bool.toNat] <;> omega
+    cases n.testBit h with
+    | false => change w n h+0≤h+1; omega
+    | true => change w n h+1≤h+1; omega
 
 theorem count_le_seed {w} (c : Counts w) (n H : Nat) : w n H≤n := by
   induction H with
@@ -127,7 +132,7 @@ theorem horizon_of_no_seed {P w} (c : Counts w) (closed : Closed P) (locality : 
   apply Classical.byContradiction
   intro tooLate
   let a := w n (2*m)
-  have early : deadline f a≤m := by omega
+  have early : deadline f a≤m := by dsimp only [a]; omega
   have strict := uniform c closed locality f fails a n (closed n _ m early pass)
   have upper := monotone c n (2*deadline f a) (2*m) (by omega)
   change w n (2*m)<w n (2*deadline f a) at strict

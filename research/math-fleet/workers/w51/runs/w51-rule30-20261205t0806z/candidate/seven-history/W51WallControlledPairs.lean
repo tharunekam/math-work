@@ -23,12 +23,12 @@ theorem children (x : Nat) (white : x.testBit 0=false) : Adjacent (nextWhite x) 
   constructor
   · unfold nextWhite
     cases h : x.testBit 1 with
-    | false => change (tick false x).testBit 0=false; rw [edge,h,white]
-    | true => change (tick true x).testBit 0=false; rw [edge,h,white]
+    | false => change (tick false x).testBit 0=false; rw [edge,h,white] <;> rfl
+    | true => change (tick true x).testBit 0=false; rw [edge,h,white] <;> rfl
   · unfold nextBlack
     cases h : x.testBit 1 with
-    | false => change (tick true x).testBit 0=true; rw [edge,h,white]
-    | true => change (tick false x).testBit 0=true; rw [edge,h,white]
+    | false => change (tick true x).testBit 0=true; rw [edge,h,white] <;> rfl
+    | true => change (tick false x).testBit 0=true; rw [edge,h,white] <;> rfl
   · intro j
     cases h : x.testBit 1 <;> simp [nextWhite,nextBlack,h,higher]
 
