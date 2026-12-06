@@ -1,4 +1,4 @@
-name: Kernel-check three large adaptive prime-43 boundary trees with the original reflected checker
+name: Kernel-check the remaining 110 reflected prime-43 boundary proofs
 on:
   push:
     branches: [research/math-fleet/w406]
@@ -8,11 +8,37 @@ permissions:
 jobs:
   reflect:
     runs-on: ubuntu-26.04
-    timeout-minutes: 95
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        include:
+          - id: prime61_113
+            roots: '4922'
+          - id: group00
+            roots: '4927'
+          - id: group01
+            roots: '4923'
+          - id: group02
+            roots: '4289'
+          - id: group03
+            roots: '30,325,335,416,971,1168,3746,3800,4359,4401,4653,4737,4854,4895'
+          - id: group04
+            roots: '5,972,1166,1265,1335,2224,2401,2428,3045,3785,3897,4260,4290,4622,4637,4644,4811,4841,4855,4883,4925'
+          - id: group05
+            roots: '0,10,819,1761,2314,2528,3034,3046,3105,3739,3935,4406,4491,4494,4607,4670,4812,4834,4843,4896,4897,4913,4924'
+          - id: group06
+            roots: '11,210,218,236,868,871,1147,1264,1539,2337,2670,2850,3701,4261,4355,4397,4620,4638,4671,4832,4833,4853,4856,4858'
+          - id: group07
+            roots: '22,192,207,1170,1537,1752,2526,2852,3099,3106,3501,3721,3745,4263,4396,4402,4404,4493,4652,4667,4668,4669,4852,4859'
+    env:
+      GROUP_ID: ${{ matrix.id }}
+      ROOT_IDS: ${{ matrix.roots }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 4bd7b34689cbbd956fa6ef7d408059c70ad18445
+          ref: 23307f8a60e05ceb8b28e91917fa3fc503b493ca
           path: work
           sparse-checkout: |
             research/math-fleet/workers/w406/zero
@@ -24,7 +50,7 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Generate 1064 states at three outstanding boundary roots
+      - name: Generate the assigned independent boundary proofs
         run: |
           set -euo pipefail
           mkdir results
@@ -32,8 +58,17 @@ jobs:
           src=work/research/math-fleet/workers/w406/zero/frontier
           original=work/research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/ZeroThree.lean
           python3 "$src/reflection/make_checker.py" "$original" native/MathFleet/W114/ZeroThree.lean
-          node "$src/render_reflected.cjs" work native 3107,1167,4492 64 > results/trees.json
-          jq -e 'length == 3 and (map(.nodes)|add) == 1064 and (map(.modules)|add) == 22' results/trees.json
+          node "$src/render_reflected.cjs" work native "$ROOT_IDS" 128 8 > results/trees.json
+          python3 - "$src/reflection/remaining-groups.json" results/trees.json "$GROUP_ID" <<'PY'
+          import json, sys
+          plan = json.load(open(sys.argv[1]))
+          observed = json.load(open(sys.argv[2]))
+          group = next(item for item in plan["groups"] if item["id"] == sys.argv[3])
+          assert sorted(item["index"] for item in observed) == group["roots"]
+          assert sum(item["nodes"] for item in observed) == group["states"]
+          assert sum(item["modules"] for item in observed) == group["modules"]
+          print(json.dumps({"group": group, "observed": observed}, indent=2))
+          PY
           find native -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > results/files.sha256
       - name: Check the complete reflected proofs in pinned Lean and Mathlib
         run: |
@@ -51,22 +86,51 @@ jobs:
           top="$GITHUB_WORKSPACE"
           native="$top/native"
           export LEAN_PATH="$native:$(lake env printenv LEAN_PATH)"
-          exec > >(tee "$top/results/lean.log") 2>&1
+          mkdir -p "$top/results/logs"
           compile() {
             local source="$1"
-            echo "lean -j1 -M 5200 -DwarningAsError=true --root=$native -o ${source%.lean}.olean $source"
-            lean -j1 -M 5200 -DwarningAsError=true --root="$native" -o "${source%.lean}.olean" "$source"
+            local label
+            label="$(basename "$source" .lean)"
+            local log="$top/results/logs/$label"
+            printf 'lean -j1 -M 5200 -DwarningAsError=true --root="%s" -o "%s" "%s"\n' "$native" "${source%.lean}.olean" "$source" > "$log.command"
+            cat "$log.command"
+            set +e
+            lean -j1 -M 5200 -DwarningAsError=true --root="$native" -o "${source%.lean}.olean" "$source" > "$log.stdout" 2> "$log.stderr"
+            local status=$?
+            set -e
+            printf '%s\n' "$status" > "$log.exit"
+            cat "$log.stdout"
+            cat "$log.stderr" >&2
+            test "$status" = 0
           }
           compile "$native/MathFleet/W114/ZeroThree.lean"
           dir="$native/MathFleet/W406/Certified"
-          for id in 3107 1167 4492; do
-            for module in "$dir/Boundary${id}Chunk"*.lean; do compile "$module"; done
-            compile "$dir/Boundary${id}.lean"
+          IFS=, read -r -a roots <<< "$ROOT_IDS"
+          for id in "${roots[@]}"; do
+            printf -v padded '%04d' "$id"
+            for module in "$dir/Boundary${padded}Block"*.lean; do compile "$module"; done
+            compile "$dir/Boundary${padded}.lean"
           done
+          python3 - "$top/results" "$ROOT_IDS" <<'PY'
+          import json, pathlib, re, sys
+          results = pathlib.Path(sys.argv[1])
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          verified = []
+          for index in map(int, sys.argv[2].split(",")):
+              name = f"MathFleet.W406.Certified.Boundary{index:04d}"
+              path = results / "logs" / f"Boundary{index:04d}.stdout"
+              text = path.read_text()
+              match = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", text)
+              assert match, (index, "missing axiom report")
+              axioms = {item.strip() for item in match[1].split(",") if item.strip()}
+              assert axioms <= allowed, (index, axioms)
+              verified.append({"root": index, "theorem": name, "axioms": sorted(axioms), "exit": 0})
+          (results / "verified-roots.json").write_text(json.dumps(verified, indent=2) + "\n")
+          PY
           tar -C "$native" -czf "$top/results/verified-modules.tar.gz" MathFleet
           echo 0 > "$top/results/exit"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: reflected-1064-states
+          name: reflected-boundaries-${{ matrix.id }}
           path: results/
