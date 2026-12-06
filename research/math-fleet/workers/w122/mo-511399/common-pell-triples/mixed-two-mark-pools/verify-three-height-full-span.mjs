@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
 import * as three from '../../projective-grids/complete-three-fibers.mjs';
 import * as fields from '../../projective-grids/nine-unrestricted-fibers.mjs';
 import * as single from '../../projective-grids/single-orbit-exponent-sieve.mjs';
@@ -73,6 +74,8 @@ function joinCoefficientClasses(groups,records,extra,root){
  return {groups:groups.length,classes:cls,localExclusions:rejected,survivingNative:nativeCount,survivingNew:extra.length,coefficientTriples:poolChoices,accepted,winners,rows:res};
 }
 
+export {solveCharacterClass};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
 const read=async p=>JSON.parse(await readFile(new URL(p,import.meta.url),'utf8'));
 const source=(await read('../all-five-twist-pools/twist-inputs.json')).shapes;
 const native=await read('../prescribed-height-factors/three-of-five-classes.json'),receipt=await read('./three-height-full-span.json');
@@ -84,3 +87,4 @@ assert.deepEqual(extra,receipt.extra);
 const out=joinCoefficientClasses(groups,native,extra,three.root);
 assert.deepEqual(out,receipt.verified);
 console.log(JSON.stringify({heightSets:out.groups,classes:out.classes,localExclusions:out.localExclusions,unboundedAdditionalClasses:extra.length,alternatives:out.winners}));
+}
