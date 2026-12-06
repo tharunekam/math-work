@@ -18,4 +18,5 @@ function analyzePencils(K,N,D) {
  for(let a=1;a<=K;a++){const f=n*n-d*d*a*a,u=(f<0?-1:1)*sf[Math.abs(f)];v[a]=u;if(!u)continue;if(!ids.has(u))ids.set(u,[]);ids.get(u).push(a);}
  for(let a=1;a<K;a++){if(!v[a])continue;for(let b=a+1;b<K;b++){if(!v[b])continue;const g=gcd(v[a],v[b]),j=v[a]/g*(v[b]/g);for(const c of(ids.get(j)||[]))if(c>b){const W=[a,b,c].reduce((r,s)=>r*BigInt(n*n-d*d*s*s),1n),y=sqrt(W);if(y<0n)throw Error('kernel');consider(a,b,c,n,d,y);}}}}
  return{K,N,D,layers,points,checked,degenerate,split,neigh};}
-console.log(JSON.stringify(analyzePencils(48,1200,18),null,2));
+const [K=48,N=1200,D=18]=process.argv.slice(2).map(Number);
+console.log(JSON.stringify(analyzePencils(K,N,D),null,2));
