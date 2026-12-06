@@ -74,8 +74,7 @@ theorem run_eq (S n A : ℕ) : run S n A = runL S n A := by
   | succ n ih =>
     change evaluate 31110 A S (rows 30110134441897 31110 S PLm NLm MLm RLm) (2 ^ S - 1) +
       run S n (A + S) = blockL A S + runL S n (A + S)
-    rw [evaluate_eq, ih]
-    rfl
+    rw [evaluate_eq, ih] <;> rfl
 
 end W844MiddlePartitions4.Prepared
 
