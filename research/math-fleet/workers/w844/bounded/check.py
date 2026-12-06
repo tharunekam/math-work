@@ -14,7 +14,7 @@ FIRST = ROOT_ID + ".R1"
 selection = os.environ["MODE"].removeprefix("exact-middle-").split("-H")
 ENDPOINT = int(selection[0])
 PART = int(selection[1]) if len(selection) == 2 else None
-if PART is not None and (ENDPOINT, PART) != (3, 1):
+if PART is not None and (ENDPOINT, PART) not in {(3, 1), (4, 2)}:
     raise ValueError("unknown bounded interval")
 if ENDPOINT not in (3, 4):
     raise ValueError("unknown bounded check mode")
@@ -32,8 +32,12 @@ EXPECTED_BLOBS = {
     }[ENDPOINT],
 }
 if PART is not None:
-    EXPECTED_BLOBS["reductions/" + SECOND + ".H3.R1.lean"] = "9783c7f920508377af265119ab185438868ffa79"
-    EXPECTED_BLOBS["proofs/" + SECOND + ".H3.R1.H1.lean"] = "54ea07e2545f8ebc9077897b7e20d2e944647327"
+    interval, proof = {
+        (3, 1): ("9783c7f920508377af265119ab185438868ffa79", "54ea07e2545f8ebc9077897b7e20d2e944647327"),
+        (4, 2): ("dd91ffe3e8c7310ffdad032d5ad957592ac75e78", "94e053771925b0e0a451c297a9dfc8d58640070f"),
+    }[(ENDPOINT, PART)]
+    EXPECTED_BLOBS["reductions/" + SECOND + ".H3.R1.lean"] = interval
+    EXPECTED_BLOBS["proofs/" + SECOND + f".H3.R1.H{PART}.lean"] = proof
 
 
 def git(repo, *args):
@@ -57,7 +61,7 @@ def selected_sources(workspace):
         return prerequisites + [(work, "components-exact", "proofs/" + SECOND + ".H3.lean")]
     return prerequisites + [
         (work, "components-partitioned", "reductions/" + SECOND + ".H3.R1.lean"),
-        (work, "components-partitioned", "proofs/" + SECOND + ".H3.R1.H1.lean"),
+        (work, "components-partitioned", "proofs/" + SECOND + f".H3.R1.H{PART}.lean"),
     ]
 
 
@@ -194,12 +198,10 @@ def check(workspace):
         if (batch / name).exists():
             (results / name).write_bytes((batch / name).read_bytes())
     verdict_path = results / "verdict.json"
-    if not verdict_path.exists():
-        write_json(verdict_path, {
-            "verdict": "fault",
-            "reason": "canonical batch process returned without a verdict",
-        })
-    verdict = json.loads(verdict_path.read_text())
+    verdict = json.loads(verdict_path.read_text()) if verdict_path.exists() else {
+        "verdict": "fault", "reason": "canonical batch process returned without a verdict",
+        "origin": "worker observation; the stock verdict file is absent",
+    }
     accepted = process.returncode == 0 and verdict.get("verdict") == "accepted"
     write_json(results / "outcomes.json", [{
         "file": prepared["target"], "exit": process.returncode,
@@ -212,7 +214,7 @@ def check(workspace):
     raise SystemExit(0 if accepted else 1)
 
 
-def save(workspace):
+def save(workspace, phase="finished"):
     results = workspace / "results"
     files = {
         path.name: path.read_text()
@@ -226,11 +228,12 @@ def save(workspace):
         "base": os.environ["BASE"], "formal_conjectures": os.environ["FCPIN"],
         "mathlib": os.environ["MATHPIN"], "target": os.environ["PROOF"],
         "workflow_run": os.environ["GITHUB_RUN_ID"],
-        "workflow_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "files": files,
+        "workflow_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "phase": phase, "files": files,
     }
     data = (json.dumps(receipt, ensure_ascii=False, indent=2) + "\n").encode()
     path = (SOURCE_ROOT + "/bounded/verification/" + os.environ["GITHUB_RUN_ID"] +
-            "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-" + mode + ".json")
+            "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-" + mode +
+            ("" if phase == "finished" else "-" + phase) + ".json")
     endpoint = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/" + path
     body = {
         "branch": "research/math-fleet/w844",
@@ -260,4 +263,5 @@ def save(workspace):
 
 if __name__ == "__main__":
     action, workspace = sys.argv[1:]
-    {"stage": stage, "check": check, "save": save}[action](Path(workspace).resolve())
+    {"stage": stage, "check": check, "save": save,
+     "precheck": lambda path: save(path, "precheck")}[action](Path(workspace).resolve())
