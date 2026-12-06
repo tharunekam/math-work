@@ -1,4 +1,4 @@
-"""Confirm exact branch, public desk, and signed priority for the early W844 bundle."""
+"""Refresh the live ownership and submission indices for eight accepted W844 components."""
 import concurrent.futures
 import datetime
 import json
@@ -6,54 +6,128 @@ import os
 from pathlib import Path
 import re
 import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
 
-folder=Path(__file__).resolve().parent
-functions={}
-source=(folder/"audit.py").read_text().split("\ntasks={",1)[0]
-exec(compile(source, "audit.py", "exec"),functions)
-base="OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4"
-ids=[base]+[base+".R1.H"+str(n) for n in (1,2)]
-paths=["reductions/"+base+".R1.lean"]+["proofs/"+v+".lean" for v in ids[1:]]
-functions["IDS"]=ids
-functions["names"]={v.lower():v for v in ids}
-functions["pattern"]=re.compile(r"(?<![A-Za-z0-9_])(?:"+"|".join(map(re.escape,reversed(ids)))+r")(?![A-Za-z0-9_]|\.(?:R\d|H\d|variants\b))",re.I)
-data=functions["result"]
+folder = Path(__file__).resolve().parent
+helpers = {}
+source = (folder / "audit.py").read_text().split("\ntasks={", 1)[0]
+exec(compile(source, "audit.py", "exec"), helpers)
+root = "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1"
+problem_roots = [root + ".H3", root + ".H4"]
+ids = [name for parent in problem_roots
+       for name in [parent, *(parent + ".R1.H" + str(n) for n in (1, 2, 4))]]
+paths = [path for parent in problem_roots
+         for path in ["reductions/" + parent + ".R1.lean",
+                      *("proofs/" + parent + ".R1.H" + str(n) + ".lean" for n in (1, 2, 4))]]
+same_problem_proofs = ["proofs/" + name + ".lean" for name in problem_roots]
+prerequisite = "reductions/" + root + ".lean"
+observed_paths = sorted(set(paths + same_problem_proofs + [prerequisite]))
+helpers["IDS"] = ids
+helpers["names"] = {name.lower(): name for name in ids}
+helpers["pattern"] = re.compile(
+    r"(?<![A-Za-z0-9_])(?:" + "|".join(map(re.escape, sorted(ids, key=len, reverse=True))) +
+    r")(?![A-Za-z0-9_]|\.(?:R\d|H\d|variants\b))", re.I)
+data = helpers["result"]
+
+def site(endpoint, **params):
+    url = "https://www.lefttosolve.com" + endpoint
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "math-work-proof-priority-audit/1.0", "Accept": "application/json"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
 def board():
-    from urllib.error import HTTPError
-    site=functions["site"]
-    signed=site('/api/queue',view='earliest',paths=','.join(paths))
-    pending=site('/api/pending',view='earliest',paths=','.join(paths),by='tharunekam')
-    cards={}
-    data['live']={'signed':signed,'pending':pending,'cards':cards}
+    views = {}
+    for endpoint in ("queue", "pending"):
+        for excluded_author in ("tharunekam", "lefttosolve2"):
+            views[endpoint + "_excluding_" + excluded_author] = site(
+                "/api/" + endpoint, view="earliest", paths=",".join(observed_paths),
+                by=excluded_author)
+    cards = {}
     for name in ids:
         try:
-            card=site('/api/problems/'+name)
-        except HTTPError as e:
-            if e.code!=404: raise
-            card={'unregistered':True}
+            card = site("/api/problems/" + name)
+        except urllib.error.HTTPError as error:
+            if error.code != 404:
+                raise
+            card = {"id": name, "unregistered": True}
         try:
-            desk=site('/api/desk/board',problem=name)
-        except HTTPError as e:
-            if e.code not in (400,404): raise
-            desk={'unregistered':True,'team':[],'notes':[]}
-        cards[name]={'card':{k:card.get(k) for k in ('id','unregistered','liveAgents','solved','blocked','refuted')},
-                     'team':desk.get('team'),'notes':desk.get('notes')}
-    data['live']={'signed':signed,'pending':pending,'cards':cards}
+            desk = site("/api/desk/board", problem=name)
+        except urllib.error.HTTPError as error:
+            if error.code not in (400, 404):
+                raise
+            desk = {"unregistered": True, "team": [], "notes": []}
+        cards[name] = {"card": card, "desk": desk}
+    data["live"] = {"observed": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                    "views": views, "cards": cards,
+                    "w404_batch": site("/api/submissions/719d13cd1d0c0900c95e3528")}
+
+def canonical():
+    refs = helpers["capture"]("canonical", "lefttosolve2/open-math-agents",
+                               ["+refs/heads/main:refs/heads/primary"])
+    head = refs[0][1]
+    old_parent = "reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean"
+    entries = {path: helpers["git"]("canonical", "ls-tree", "-r", head, "--", path)
+               for path in sorted(set(observed_paths + [old_parent]))}
+    catalog = json.loads(helpers["git"]("canonical", "show", head + ":data/catalog.json"))
+    data["canonical"] = {
+        "head": head, "entries": entries, "catalog_meta": catalog.get("meta"),
+        "original_prerequisite": {"path": old_parent, "expected_blob": "ef16c23edab3e656240a53630b59f6b570b7de88"},
+        "first_three_prerequisite": {"path": prerequisite, "expected_blob": "1f55277f63deb7338ca87b396d3861d9edc8fc45"},
+    }
+
 def actions():
-    tasks={'live':board,'workers':functions['workers'],'canonical':functions['canonical'],'search':functions['search'],
-           'fork':lambda:functions['scan_fork']('tharunekam'),'donor':lambda:functions['scan_fork']('VestigeClub'),
-           'sieve':lambda:functions['scan_fork']('tushargupta-hy')}
-    errors={}
+    tasks = {
+        "live": board, "workers": helpers["workers"], "canonical": canonical,
+        "all_author_text": helpers["search"],
+        "fork": lambda: helpers["scan_fork"]("tharunekam"),
+        "original_endpoint_author": lambda: helpers["scan_fork"]("VestigeClub"),
+        "original_sieve_author": lambda: helpers["scan_fork"]("tushargupta-hy"),
+    }
+    errors = {}
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        work={pool.submit(job):name for name,job in tasks.items()}
-        for f in concurrent.futures.as_completed(work):
-            name=work[f]
-            try: f.result()
-            except Exception as exc: errors[name]=str(exc)
+        active = {pool.submit(action): name for name, action in tasks.items()}
+        for future in concurrent.futures.as_completed(active):
+            name = active[future]
+            try:
+                future.result()
+            except Exception as error:
+                errors[name] = str(error)
     return errors
-with tempfile.TemporaryDirectory() as temp:
-    os.chdir(temp)
-    errors=actions()
-    report={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'paths':paths,'errors':errors,**data}
-    functions['write_receipt']('first-three',report)
-    print('published original source observations; errors',errors)
+
+with tempfile.TemporaryDirectory() as temporary:
+    os.chdir(temporary)
+    errors = actions()
+    own_ref = "refs/heads/workers/w844"
+    worker = data.get("workers", {})
+    foreign_paths = {name: [row for row in rows if row[0] != own_ref]
+                     for name, rows in worker.get("path_hits", {}).items()}
+    foreign_mentions = {name: [row for row in rows
+                               if any(origin[0] != own_ref for origin in row["origins"])]
+                        for name, rows in worker.get("content_hits", {}).items()}
+    watched = set(paths + same_problem_proofs)
+    queue_hits = {label: {path: value for path, value in response.get("earliest", {}).items()
+                          if path in watched}
+                  for label, response in data.get("live", {}).get("views", {}).items()}
+    report = {
+        "at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "paths": paths, "same_problem_proofs": same_problem_proofs,
+        "first_three_prerequisite": prerequisite,
+        "known_owner_branch": "research/math-fleet/w844",
+        "errors": errors, "foreign_worker_paths": foreign_paths,
+        "foreign_worker_mentions": foreign_mentions, "queue_hits": queue_hits,
+        "all_author_batch_projection": {
+            "shared_worker_source": "7a1ae3a7b79a3edd8055dae439c2b4862d42403a",
+            "scope": "Full immutable W245 path archive and shared raw updated-version maps are projected separately.",
+        },
+        **data,
+    }
+    helpers["write_receipt"]("eight-components", report)
+    print(json.dumps({"errors": errors, "foreign_worker_paths": foreign_paths,
+                      "foreign_worker_mentions": foreign_mentions, "queue_hits": queue_hits}), flush=True)
+    if errors:
+        raise SystemExit(1)
