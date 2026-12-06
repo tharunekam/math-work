@@ -44,7 +44,17 @@ def main():
         raise ValueError("worker proof sources or upstream ancestors differ")
     manifest["base"] = CONTRACT["base"]
     (built / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
-    check([sys.executable, "-X", "utf8", "-I", WORK / "prime-gap-packet/prepare.py", built, ROOT / "canonical", RESULT])
+    original_stage = WORK / "prime-gap-packet/prepare.py"
+    raw = original_stage.read_bytes()
+    if sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest() != "aab2a7cd490ce77c421f42c7003bc45e04c9cf58":
+        raise ValueError("original clean-tree staging program differs")
+    old = b'[sys.executable,"-I","tools/lint.py"'
+    new = b'[sys.executable,"-X","utf8","-I","tools/lint.py"'
+    if raw.count(old) != 1:
+        raise ValueError("expected one native Python invocation of canonical lint")
+    windows_stage = RESULT / "stage-with-utf8-lint.py"
+    windows_stage.write_bytes(raw.replace(old, new))
+    check([sys.executable, "-X", "utf8", "-I", windows_stage, built, ROOT / "canonical", RESULT])
     loader_file = ROOT / "native-loader" / LOADER
     raw = loader_file.read_bytes()
     if sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest() != "8c0b8fb00eb8392100d37c716d3695d96b1bbb6f":
