@@ -66,20 +66,25 @@ private theorem telescope (f : ℕ→ℝ) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [sum_range_succ,ih]; ring
 
+theorem horizontal_boundary (F : ℕ→ℕ→ℝ) (n : ℕ) :
+    (∑q∈square n,dx F q)=∑j∈range n,(F n j-F 0 j) := by
+  unfold square dx
+  rw [sum_product,sum_comm]
+  exact sum_congr rfl fun j _ => telescope (fun i => F i j) n
+
+theorem vertical_boundary (F : ℕ→ℕ→ℝ) (n : ℕ) :
+    (∑q∈square n,dy F q)=∑i∈range n,(F i n-F i 0) := by
+  unfold square dy
+  rw [sum_product]
+  exact sum_congr rfl fun i _ => telescope (F i) n
+
 theorem boundary (F : ℕ→ℕ→ℝ) (n : ℕ) :
     (∑q∈square n,signed F q)=
       (∑j∈range n,(F n j-F 0 j))+(∑i∈range n,(F i n-F i 0)) := by
   unfold signed
-  rw [sum_add_distrib]
-  congr 1
-  · unfold square dx
-    rw [sum_product,sum_comm]
-    exact sum_congr rfl fun j _ => telescope (fun i => F i j) n
-  · unfold square dy
-    rw [sum_product]
-    exact sum_congr rfl fun i _ => telescope (F i) n
+  rw [sum_add_distrib,horizontal_boundary,vertical_boundary]
 
-private theorem line_bound (C : ℝ) (n : ℕ) (g : ℕ→ℝ) (cap : ∀j,-C≤g j ∧ g j≤C) :
+theorem line_bound (C : ℝ) (n : ℕ) (g : ℕ→ℝ) (cap : ∀j,-C≤g j ∧ g j≤C) :
     -(n:ℝ)*C≤∑j∈range n,g j ∧ (∑j∈range n,g j)≤(n:ℝ)*C := by
   have lo := sum_le_sum (s:=range n) (f:=fun _ => -C) (g:=g) (fun j _ => (cap j).1)
   have hi := sum_le_sum (s:=range n) (f:=g) (g:=fun _ => C) (fun j _ => (cap j).2)

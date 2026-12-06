@@ -8,7 +8,7 @@ namespace Erdos41.DirectedGrid
 open Finset DriftGrid
 open scoped BigOperators
 
-private theorem walk (f : ℕ→ℝ) (δ : ℝ) (a h : ℕ)
+theorem walk (f : ℕ→ℝ) (δ : ℝ) (a h : ℕ)
     (step : ∀k<h,f (a+k+1)-f (a+k)≤δ) : f (a+h)≤f a+(h:ℝ)*δ := by
   induction h with
   | zero => simp
