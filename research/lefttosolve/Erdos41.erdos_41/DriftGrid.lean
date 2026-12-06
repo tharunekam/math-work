@@ -1,7 +1,9 @@
 module
 
 prelude
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Finset.Prod
 public import Mathlib.Tactic
 

@@ -21,12 +21,12 @@ private theorem vertex_add (v i j a b : ℕ) :
   rw [pow_add,pow_add]
   ring
 
-private theorem xmove (v i j : ℕ) : vertex v (i+1) j=2*vertex v i j := by
+theorem xmove (v i j : ℕ) : vertex v (i+1) j=2*vertex v i j := by
   unfold vertex
   rw [pow_succ]
   ring
 
-private theorem ymove (v i j : ℕ) : vertex v i (j+1)=3*vertex v i j := by
+theorem ymove (v i j : ℕ) : vertex v i (j+1)=3*vertex v i j := by
   unfold vertex
   rw [pow_succ]
   ring

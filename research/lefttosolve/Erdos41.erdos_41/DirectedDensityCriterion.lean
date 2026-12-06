@@ -13,7 +13,7 @@ noncomputable def rate (E : ℕ→Prop) (N : ℕ) : ℝ := ((occurrences E N).ca
 
 def LowerZero (E : ℕ→Prop) := ∀ε : ℝ,0<ε → ∀n : ℕ,∃N : ℕ,n≤N ∧ rate E N<ε
 
-private theorem monotone_count (E : ℕ→Prop) {n N : ℕ} (h : n≤N) :
+theorem monotone_count (E : ℕ→Prop) {n N : ℕ} (h : n≤N) :
     (occurrences E n).card≤(occurrences E N).card := by
   classical
   apply Finset.card_le_card
@@ -22,9 +22,14 @@ private theorem monotone_count (E : ℕ→Prop) {n N : ℕ} (h : n≤N) :
   obtain ⟨lo,hi⟩ := Finset.mem_Icc.mp bounds
   exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨lo,hi.trans h⟩,marked⟩
 
-private theorem eventually_low (C : ℕ→ℕ) (E : ℕ→Prop) (P K T B : ℕ) (kp : 0<K) (tp : 0<T)
-    (transfer : ∀v : ℕ,B≤v → v≤P*C v → v≤K*(occurrences E (T*v)).card)
-    (thin : Tendsto (rate E) atTop (𝓝 0)) : ∀ᶠ v : ℕ in atTop,P*C v<v := by
+noncomputable def fraction (marks : ℕ→ℕ) (N : ℕ) : ℝ := (marks N:ℝ)/(N:ℝ)
+
+def LowerZeroCount (marks : ℕ→ℕ) := ∀ε : ℝ,0<ε → ∀n : ℕ,
+  ∃N : ℕ,n≤N ∧ fraction marks N<ε
+
+theorem eventually_low_count (C marks : ℕ→ℕ) (P K T B : ℕ) (kp : 0<K) (tp : 0<T)
+    (transfer : ∀v : ℕ,B≤v → v≤P*C v → v≤K*marks (T*v))
+    (thin : Tendsto (fraction marks) atTop (𝓝 0)) : ∀ᶠ v : ℕ in atTop,P*C v<v := by
   have cof : Tendsto (fun v : ℕ => T*v) atTop atTop := by
     apply tendsto_atTop.2
     intro b
@@ -35,7 +40,7 @@ private theorem eventually_low (C : ℕ→ℕ) (E : ℕ→Prop) (P K T B : ℕ) 
   have sm := (thin.comp cof).eventually (Iio_mem_nhds (show 0<(1:ℝ)/((K:ℝ)*T) by positivity))
   filter_upwards [sm,eventually_ge_atTop (max B 1)] with v less late
   by_contra! dense
-  let q := (occurrences E (T*v)).card
+  let q := marks (T*v)
   have low := transfer v ((le_max_left _ _).trans late) dense
   have lr : (v:ℝ)≤(K:ℝ)*(q:ℝ) := by exact_mod_cast low
   have vr : (0:ℝ)<v := by exact_mod_cast (show 0<v by have := le_max_right B 1; omega)
@@ -45,9 +50,9 @@ private theorem eventually_low (C : ℕ→ℕ) (E : ℕ→Prop) (P K T B : ℕ) 
   have p := mul_le_mul_of_nonneg_left lr tr.le
   nlinarith only [h,p]
 
-private theorem cofinal_low (C : ℕ→ℕ) (E : ℕ→Prop) (P K T B : ℕ) (kp : 0<K) (tp : 0<T)
-    (transfer : ∀v : ℕ,B≤v → v≤P*C v → v≤K*(occurrences E (T*v)).card)
-    (thin : LowerZero E) (n : ℕ) : ∃v : ℕ,n<v ∧ P*C v<v := by
+theorem cofinal_low_count (C marks : ℕ→ℕ) (mono : Monotone marks) (P K T B : ℕ) (kp : 0<K) (tp : 0<T)
+    (transfer : ∀v : ℕ,B≤v → v≤P*C v → v≤K*marks (T*v))
+    (thin : LowerZeroCount marks) (n : ℕ) : ∃v : ℕ,n<v ∧ P*C v<v := by
   have kr : (0:ℝ)<K := by exact_mod_cast kp
   have tr : (0:ℝ)<T := by exact_mod_cast tp
   obtain ⟨N,big,rare⟩ := thin (1/(2*(K:ℝ)*T)) (by positivity) ((n+B+1)*T)
@@ -59,8 +64,8 @@ private theorem cofinal_low (C : ℕ→ℕ) (E : ℕ→Prop) (P K T B : ℕ) (kp
   by_contra! dense
   have base := transfer v (by omega) dense
   have below : T*v≤N := by simpa only [Nat.mul_comm] using Nat.div_mul_le_self N T
-  have h := Nat.mul_le_mul_left K (monotone_count E below)
-  let q := (occurrences E N).card
+  have h := Nat.mul_le_mul_left K (mono below)
+  let q := marks N
   have low : v≤K*q := base.trans h
   have stop : N<(v+1)*T := by
     simpa only [Nat.mul_comm] using Nat.lt_mul_of_div_lt (show N/T<v+1 by omega) tp
@@ -71,6 +76,17 @@ private theorem cofinal_low (C : ℕ→ℕ) (E : ℕ→Prop) (P K T B : ℕ) (kp
   have observed := (div_lt_div_iff₀ nr (by positivity)).mp rare
   have cert : (N:ℝ)<2*((K:ℝ)*q)*T := by exact_mod_cast strict
   linarith
+
+private theorem eventually_low (C : ℕ→ℕ) (E : ℕ→Prop) (P K T B : ℕ) (kp : 0<K) (tp : 0<T)
+    (transfer : ∀v : ℕ,B≤v → v≤P*C v → v≤K*(occurrences E (T*v)).card)
+    (thin : Tendsto (rate E) atTop (𝓝 0)) : ∀ᶠ v : ℕ in atTop,P*C v<v :=
+  eventually_low_count C (fun N => (occurrences E N).card) P K T B kp tp transfer thin
+
+private theorem cofinal_low (C : ℕ→ℕ) (E : ℕ→Prop) (P K T B : ℕ) (kp : 0<K) (tp : 0<T)
+    (transfer : ∀v : ℕ,B≤v → v≤P*C v → v≤K*(occurrences E (T*v)).card)
+    (thin : LowerZero E) (n : ℕ) : ∃v : ℕ,n<v ∧ P*C v<v :=
+  cofinal_low_count C (fun N => (occurrences E N).card) (fun _ _ h => monotone_count E h)
+    P K T B kp tp transfer thin n
 
 /-- For each tolerance, either large rises or large falls may be rare.
 The choice may depend on the tolerance. This suffices for full convergence. -/
