@@ -36,6 +36,7 @@ function midpointFlags() {
     const counts = {'1111122': 0, '0111222': 0, '1111113': 0};
     const twoCenterScores = {crossing: {}, disjoint: {}};
     const threeCenterScores = {};
+    const heavyPartnerCapacity = [0, 0, 0, 0];
     function addScore(histogram, score) {
       histogram[score] = (histogram[score] || 0) + 1;
     }
@@ -55,6 +56,19 @@ function midpointFlags() {
         const crossing = first.includes(third) || second.includes(third);
         addScore(crossing ? twoCenterScores.crossing : twoCenterScores.disjoint,
           buckets[z] + buckets[w]);
+      }
+      for (let mask = 0; mask < 1 << external.length; mask++) {
+        const heavy = external.filter((_, i) => mask & (1 << i));
+        let feasible = true;
+        for (let i = 0; i < heavy.length; i++) for (let j = 0; j < i; j++) {
+          const third = product[heavy[i]][heavy[j]];
+          if (!external.includes(third) || heavy.includes(third)) feasible = false;
+        }
+        if (!feasible) continue;
+        for (const z of heavy) {
+          const saturated = heavy.filter(w => w !== z && buckets[z] + buckets[w] === 4).length;
+          heavyPartnerCapacity[buckets[z]] = Math.max(heavyPartnerCapacity[buckets[z]], saturated);
+        }
       }
       for (const thirdLine of blocks) {
         if (thirdLine.every(x => external.includes(x))) {
@@ -91,7 +105,29 @@ function midpointFlags() {
       assert(packings.every(a => a.some(i => hittingSet.includes(i))), 'four-line hitting set');
       packingCertificate = {packings: 8, hittingSet: hittingSet.map(i => blocks[i]), edgeUpper: 94};
     }
-    return {counts, twoCenterScores, threeCenterScores, minimumLines, packingCertificate};
+    assert(heavyPartnerCapacity.every((v, h) => v <= [0, 1, 2, 1][h]), 'heavy two-center capacities');
+    const choices = [];
+    for (let mask = 0; mask < 1 << packings.length; mask++) {
+      const uses = new Uint8Array(26);
+      let size = 0;
+      for (let i = 0; i < packings.length; i++) if (mask & (1 << i)) {
+        size++;
+        for (const lineIndex of packings[i]) uses[lineIndex]++;
+      }
+      choices.push({size, uses});
+    }
+    choices.sort((a, b) => b.size - a.size);
+    const saturationHistogram = {};
+    for (let mask = 0; mask < 1 << 13; mask++) {
+      const included = x => (mask & (1 << x)) !== 0;
+      if (Array.from({length: 13}, (_, x) => x).filter(included).length !== 9) continue;
+      const capacity = blocks.map(line => [0, 1, 2, 1][line.filter(included).length]);
+      const feasible = choices.find(choice => capacity.every((n, i) => choice.uses[i] <= n));
+      addScore(saturationHistogram, feasible.size);
+    }
+    assert(Math.max(...Object.keys(saturationHistogram).map(Number)) === 7, 'eight-point partner bound');
+    return {counts, twoCenterScores, threeCenterScores, minimumLines, packingCertificate,
+      heavyPartnerCapacity, saturationHistogram};
   }
 
   const models = [census(cyclic), census(changed)];
@@ -154,7 +190,25 @@ function midpointFlags() {
   const refinedPairUpper = Math.max(...refinedMaxima.map(v => v.triangles));
   const refinedUnorderedLower = Math.ceil(evenLower / (2 * refinedPairUpper));
   assert(refinedPairUpper === 528 && refinedUnorderedLower === 2491, 'two-budget bound');
+  const largestNineLimits = [];
+  const dpNine = Array.from({length: 161}, () => new Int16Array(250).fill(-1));
+  dpNine[0].fill(0);
+  for (let n = 1; n <= 160; n++) for (let k = 1; k <= Math.min(n, 7); k++) {
+    const cost = k * (k - 1) / 2;
+    for (let b = cost; b < 250; b++) {
+      if (dpNine[n - k][b - cost] >= 0) {
+        dpNine[n][b] = Math.max(dpNine[n][b], dpNine[n - k][b - cost] + triangleCap[k]);
+      }
+    }
+  }
+  for (let e = 0; e <= 7; e++) {
+    largestNineLimits.push(triangleCap[9] + e * triangleCap[8] + dpNine[160 - 8 * e][249 - 28 * e]);
+  }
+  const saturatedPairUpper = Math.max(...largestNineLimits, ...refinedMaxima.filter(x => x.t !== 9).map(x => x.triangles));
+  const saturatedUnorderedLower = Math.ceil(evenLower / (2 * saturatedPairUpper));
+  assert(saturatedPairUpper === 521 && saturatedUnorderedLower === 2524, 'saturated bound');
   return {models, planes, disjointPerPlane, exteriorLines, sumDegree, sumSquares,
+    largestNineLimits, saturatedPairUpper, saturatedUnorderedLower,
     maximumEdges, momentBudget, refinedMaxima, refinedPairUpper, refinedUnorderedLower,
     triangleCap, maximaByLargest, fixedPairUpper, unorderedPairLower,
     lowerEdgesPerPlane, disjointExtensionsPerSide: [low, high],
