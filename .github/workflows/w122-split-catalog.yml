@@ -1,0 +1,28 @@
+name: W122 complete split rank-one and rank-two catalog
+on:
+  push:
+    branches: [verify/w122-split-catalog-20261206]
+    paths:
+      - '.github/workflows/w122-split-catalog.yml'
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/origin-catalog/catalog-host.mjs'
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: windows-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Replay 51 complete rich-origin records
+        run: node research/math-fleet/workers/w122/mo-511399/common-pell-triples/origin-catalog/run.mjs verify-rich research/math-fleet/workers/w122/mo-511399/common-pell-triples/origin-catalog/rich-rank-two.json
+      - name: Classify at-least-five charts on every split curve of rank one or two
+        run: node research/math-fleet/workers/w122/mo-511399/common-pell-triples/origin-catalog/catalog-host.mjs
+      - name: Preserve per-curve coordinates and public data digests
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w122-split-catalog
+          path: catalog-output
+          if-no-files-found: warn
