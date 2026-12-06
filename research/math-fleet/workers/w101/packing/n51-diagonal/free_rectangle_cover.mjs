@@ -79,7 +79,7 @@ export function coverRectangle(target, targetWidth, targetHeight, donors,
   const witnessRecipe = witness !== null && returnRecipes ? recipe(witness) : undefined;
   if (tiles && targetWidth > targetHeight) tiles = tiles.map(([k,x,y,w,h])=>[k,y,x,h,w]);
   const squares = collectSquares ? nodes.flatMap((node,id) => node.w === node.h ?
-    [{side:node.w,mask:node.mask.toString(16),...(returnRecipes ? {recipe:recipe(id)} : {tiles:reconstruct(id)})}] : []) : undefined;
+    [{side:node.w,mask:node.mask.toString(16),...(collectSquares === "inventory" ? {} : returnRecipes ? {recipe:recipe(id)} : {tiles:reconstruct(id)})}] : []) : undefined;
   return {squares,witnessRecipe, status:witness !== null ? "witness" : capped ? "partial" : "exhausted-family",
     states:nodes.length,processed,pairs,donorCount,tiles,...(pinwheel ? {pinwheelAttempts:pinwheel.attempts} : {})};
 }
