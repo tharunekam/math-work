@@ -20,10 +20,19 @@ theorem denominator_divides : ∀ x : Polynomial (ZMod 2), (∏ k ∈ Finset.Icc
     simpa only [one_pow, ← pow_mul] using
       (sub_pow_char_pow (p := 2) (1 : Polynomial (ZMod 2)) (x ^ d) k)
   have h2 : (1 - x) ^ 2 = 1 - x ^ 2 := by simpa only [pow_one] using frobenius 1 1
-  have h4 : (1 - x) ^ 4 = 1 - x ^ 4 := by simpa only [pow_one] using frobenius 1 2
-  have h8 : (1 - x) ^ 8 = 1 - x ^ 8 := by simpa only [pow_one] using frobenius 1 3
+  have h4 : (1 - x) ^ 4 = 1 - x ^ 4 := by
+    have h := frobenius 1 2
+    rw [show (2 : ℕ) ^ 2 = 4 by decide, Nat.one_mul, pow_one] at h
+    exact h
+  have h8 : (1 - x) ^ 8 = 1 - x ^ 8 := by
+    have h := frobenius 1 3
+    rw [show (2 : ℕ) ^ 3 = 8 by decide, Nat.one_mul, pow_one] at h
+    exact h
   have h6 : (1 - x ^ 3) ^ 2 = 1 - x ^ 6 := by exact frobenius 3 1
-  have hfinal : S ^ 32 = 1 - x ^ 10080 := frobenius 315 5
+  have hfinal : S ^ 32 = 1 - x ^ 10080 := by
+    have h := frobenius 315 5
+    rw [show (2 : ℕ) ^ 5 = 32 by decide, show (315 : ℕ) * 32 = 10080 by decide] at h
+    exact h
   have grouped : (∏ k ∈ Finset.Icc 1 9, (1 - x ^ k)) =
       (1-x)^15 * (1-x^3)^3 * (1-x^5) * (1-x^7) * (1-x^9) := by
     rw [show Finset.Icc 1 9 = ({1,2,3,4,5,6,7,8,9} : Finset ℕ) by decide]
