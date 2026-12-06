@@ -54,3 +54,12 @@ On a dyadic annulus \(s<|x-p|<2s\), integration over the cap of the radial first
 Consequently \(j\le K_n c_n'W/(|\Gamma|\log 2)\). In particular an infinitely flat zero cannot be on the boundary of the nonzero set. For the smooth paired midpoint equations the W100 proof in *ZeroValueFlatness.md* shows that every zero is infinitely flat. Under local weak \(L^n\) control the zero set is therefore both open and closed on the connected domain, giving the result. In one dimension constant-field rigidity already follows from the real rank-one theorem.
 
 [Real symbol theorem](RankOneSymbol.md) · [Paired-jet flatness at zeros](../ZeroValueFlatness.md)
+
+## Definable normalized fields
+
+The dyadic proof uses only the bound
+\(\int_{B_s(p)}H\,dx\le M s^{n-1}\) for small \(s\). In particular it applies when the normalized field \(A\) on \(\{C\ne0\}\) is locally definable in any o-minimal expansion of the ordered real field. Each scalar component of \(A\) has absolute value at most one. Restrict a component to a line parallel to a coordinate axis. The positive and negative signs of its directional derivative on \(\{C\ne0\}\) form definable families of subsets of these lines. By cell decomposition each fiber has uniformly boundedly many interval components, including across different parallel lines. On each sign interval the integral of the absolute derivative over any subinterval is at most two, by monotonicity and boundedness. The derivative is zero at its remaining zero-sign points, so the total integral along a line intersected with a ball is uniformly bounded. Fubini over the transverse \((n-1)\)-ball then gives the displayed \(M s^{n-1}\) estimate after summing over the finitely many components and coordinate directions.
+
+Consequently a \(C^1\) quartic field of locally definable normalized direction can have only finite contact order at a zero on the boundary of its nonzero set. A smooth field satisfying the paired fourth and sixth equations and these local definability hypotheses is globally zero on its connected domain as soon as it takes the zero value. No restriction to polynomially bounded structures is needed. The amplitude itself need not be definable.
+
+The uniform component bound follows from cell decomposition, as in van den Dries, *Tame Topology and O-minimal Structures*, chapter 3.
