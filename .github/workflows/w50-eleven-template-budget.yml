@@ -1,0 +1,50 @@
+name: Check the eleven-point deletion arithmetic for nineteen ten-site models
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-eleven-template-budget.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenTemplateBudget.lean
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install canonical Lean
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify all original words and all feasible incident counts
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p verified
+          git rev-parse HEAD | tee verified/commit.txt
+          lean --version | tee verified/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 verified/version.txt
+          cp research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenTemplateBudget.lean verified/
+          cd verified
+          sha256sum ElevenTemplateBudget.lean
+          set -x
+          lean -j1 -s 65536 -o ElevenTemplateBudget.olean ElevenTemplateBudget.lean 2>&1 | tee kernel.log
+          python3 ../research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py ElevenTemplateBudget.lean kernel.log
+          grep -F "'Erdos132.ElevenTemplateBudget.two_rare'" kernel.log
+          echo "Lean exit 0"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-eleven-template-budget
+          path: verified/
