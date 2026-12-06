@@ -1,0 +1,92 @@
+{
+  "paper": "e0cba884d24209c6e5550288d751f652f7297276",
+  "files": {
+    "boundary-minors.js": "e019027357ab2a0842a969ded5eca785f4deb401",
+    "corner-vertices.js": "6b40abc49f278c97bb9c87e651101efe2d7ae8ee",
+    "verify-corner.js": "5738a6f3c73164d4533e049925f93b6f4ce1afb3",
+    "verify-outer-five.js": "17d8564def950e54e5f572bd07ef423664c469fc"
+  },
+  "transcript": "6f6fa2213243ea63405bd119cfd13cc4563a9a59",
+  "verified": {
+    "three": {
+      "k": 3,
+      "nonidentity": 5,
+      "vertexPolynomials": 700,
+      "NewtonCoefficients": 8120,
+      "zeroNewtonCoefficients": 4460,
+      "negativeNewtonCoefficients": 0,
+      "crossCheckedValues": 9100,
+      "minimumBoundaryConstant": "28656",
+      "directSmallStrict": true
+    },
+    "four": {
+      "k": 4,
+      "nonidentity": 23,
+      "vertexPolynomials": 6555,
+      "NewtonCoefficients": 99015,
+      "zeroNewtonCoefficients": 47863,
+      "negativeNewtonCoefficients": 0,
+      "crossCheckedValues": 111435,
+      "minimumBoundaryConstant": "25850676",
+      "directSmallStrict": true
+    },
+    "five": [
+      {
+        "k": 5,
+        "part": 0,
+        "parts": 4,
+        "nonidentity": 30,
+        "polynomials": 15180,
+        "coefficients": 282480,
+        "zeros": 123480,
+        "negative": 0,
+        "directSmallStrict": true,
+        "independentVertexValues": 15180
+      },
+      {
+        "k": 5,
+        "part": 1,
+        "parts": 4,
+        "nonidentity": 30,
+        "polynomials": 15180,
+        "coefficients": 282480,
+        "zeros": 123480,
+        "negative": 0,
+        "directSmallStrict": true,
+        "independentVertexValues": 15180
+      },
+      {
+        "k": 5,
+        "part": 2,
+        "parts": 4,
+        "nonidentity": 30,
+        "polynomials": 15180,
+        "coefficients": 282480,
+        "zeros": 123480,
+        "negative": 0,
+        "directSmallStrict": true,
+        "independentVertexValues": 15180
+      },
+      {
+        "k": 5,
+        "part": 3,
+        "parts": 4,
+        "nonidentity": 29,
+        "polynomials": 14674,
+        "coefficients": 273064,
+        "zeros": 119364,
+        "negative": 0,
+        "directSmallStrict": true,
+        "independentVertexValues": 14674
+      }
+    ]
+  },
+  "commands": [
+    "node verify-corner.js",
+    "node verify-outer-five.js 5 0 4",
+    "node verify-outer-five.js 5 1 4",
+    "node verify-outer-five.js 5 2 4",
+    "node verify-outer-five.js 5 3 4"
+  ],
+  "scope": "Every nonidentity permutation of K=3,4,5 outer distance labels strictly increases the natural permanent at every n>=K+1. For K5 the second algorithm evaluates every Newton coefficient and agrees with the first boundary-minor algorithm at every vertex for one sample T per permutation."
+}
