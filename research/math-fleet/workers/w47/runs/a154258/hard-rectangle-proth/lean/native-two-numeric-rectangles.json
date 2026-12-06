@@ -1,0 +1,40 @@
+{
+  "source_commit": "8287fa1170929b8992d61e0aec0e520be78966b5",
+  "toolchain": "Lean 4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "core": {
+    "module": "RectangleArithmetic",
+    "sha256": "e2a18d658e426f4eb41965fa77e7b268f1d4a776f444deed1f842b814d573cbf",
+    "command": "lean -j1 -M 550 -o RectangleArithmetic.olean RectangleArithmetic.lean",
+    "stdout": "",
+    "exit": 0
+  },
+  "C0": {
+    "mode": "original monolithic source",
+    "sha256": "8df7b6b77a3f5bc1d6bdc9a2001d37536fe19871daacb0d729c0a050543e4bf6",
+    "command": "lean -j1 -M 610 -o C0.olean C0.lean",
+    "exit": 0
+  },
+  "C1": {
+    "mode": "eight-row deterministic partitions from split_rows.py, exposing tested row theorems across modules",
+    "commands": [
+      "python split_rows.py compact shards",
+      "lean -j1 -DautoImplicit=false -o <module>.olean <module>.lean"
+    ],
+    "checked": [
+      "C1Data",
+      "C1Rows0",
+      "C1Rows8",
+      "C1Rows16",
+      "C1Rows24",
+      "C1Rows32",
+      "C1Rows40",
+      "C1"
+    ],
+    "exit": 0
+  },
+  "stdout_by_module": [
+    "'SunA154258.HardRectangle.C0.repeated_squaring' does not depend on any axioms\n'SunA154258.HardRectangle.C0.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "'SunA154258.HardRectangle.C1.repeated_squaring' does not depend on any axioms\n'SunA154258.HardRectangle.C1.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  ],
+  "scope": "Two weighted numeric cover certificates of 47×47 ordered pairs, their winning shifts and repeated squaring. The general primality lemma, the combined prime assertions and the two 71×71 rectangles are being checked separately."
+}
