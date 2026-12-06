@@ -577,3 +577,7 @@ Five modular sums with bounded Vandermonde coefficients give a square-free reali
 ### Windows proof audit and star correction
 
 Run 47610838151 compiled and audited 23 of 24 modules. The complete 152-member receipt records a single `omega` failure at StarComplement line 57. The repair gives the exact identity by associativity and commutativity of natural-number addition, then uses the two explicit endpoint tests. The three dependent declarations from this failed module require a fresh compiler run.
+
+### Growing labelled faces and the half-rank boundary
+
+For every fixed \(a<1/3\) and \(\epsilon>0\), the entire labelled face law can be matched simultaneously up to \(a\log_2 n\) directions on all affine flats of codimension at most \((1/2-\epsilon)n\). The new replay verifies 4,543,838 exact weighted Fourier bounds and the construction-specific crossing obstruction on a flat of codimension \(n/2+o(n)\). Pinned run 47621437286 separately checks the corrected 24-module graph batch and recovers the original acyclic-cube receipt archive.

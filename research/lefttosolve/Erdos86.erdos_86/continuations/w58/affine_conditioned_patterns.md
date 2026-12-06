@@ -112,3 +112,38 @@ The same argument allows every test in a prescribed finite family \(\mathcal T_n
 There is also a fixed-error exponential statement. Given \(\varepsilon>0\), take a fixed odd block size \(b\) sufficiently large that the single-edge crossing probability \(c_{b-1}\) is at most \(\varepsilon/16\), and take \(L=\lfloor n/b\rfloor\). Let \(0<c<1/(2b)\). Uniformly for all ordered single axes \(i\), all tests \(T\) computed by circuits of size at most \(2^{cn}\), and the all-one test, the ideal retained-edge correlation differs from \(p(H)\mathbb ET\) by \(o(1)\). Indeed the logarithmic number of tests is \(O(n2^{cn})=o(2^L)\). The crossing probability is exactly \(c_{b-1}\) on each used axis, since the other bits in its block must tie, and zero on unused axes. Thus \(p(G)\ge p(H)-\varepsilon\), and each row \(f_i\) of \(G\) has covariance with every such test of magnitude at most \(2c_{b-1}+o(1)\). A Boolean prediction \(T\) has success probability \(1-p_i+(2p_i-1)\mathbb ET+2\operatorname{Cov}(f_i,T)\), where \(p_i=\mathbb E f_i\). Its success is at most \(\max(p_i,1-p_i)+\varepsilon\) for large \(n\). With an exactly maximizing source, \(1/2\le p(H)\le3/4\) by the parity construction and the square-free face bound. Hence uniformly small fixed tolerances yield near-optimal graphs each of whose rows stays a positive Hamming distance from every circuit of size \(2^{cn}\). The exponent depends on the chosen tolerance.
 
 The companion finite replay checks affine marginals for an explicit cell partition, the binomial boundary bounds, the variances of independently assigned ideal cell copies, and the resulting square-free gluing directly. It also checks the finite penalized-maximizer inequalities, absence of small improving exchanges and the residual edit bound against every square-free three-cube graph.
+
+### Logarithmically growing tagged faces on all allowed affine fibers
+
+Fix \(0<\varepsilon<1/2\) and \(0<a<1/3\). For every square-free \(H_n\subseteq Q_n\), there is a square-free \(G_n\subseteq Q_n\) such that, simultaneously for all \(1\le k\le\lfloor a\log_2 n\rfloor\), all ordered \(k\)-tuples \(I\), and all nonempty affine flats of codimension at most \((1/2-\varepsilon)n\), the total-variation distance from the full labelled \(k\)-face law of \(H_n\) tends to zero. The source law averages over the vertex and ordered directions. The conclusion takes the supremum over the named flats and tuples. It preserves the source edge density up to \(o(1)\).
+
+Choose real exponents
+\[
+ a<\alpha<\gamma<\beta,\qquad \alpha+2\beta<1.
+\]
+Such a choice is possible because \(3a<1\). Let \(\ell=\lfloor n^\alpha\rfloor\), and fix an odd prime \(q>2/\varepsilon\). Choose columns \(c_i\in\mathbb F_q^\ell\), \(1\le i\le n\), such that the first entry in every column is one and for every nonzero \(u\in\mathbb F_q^\ell\),
+\[
+       \#\{i:u\cdot c_i=0\}\le\varepsilon n.
+\]
+To see existence choose the other entries independently uniformly. If only the first component of \(u\) is nonzero the count is zero. For every other nonzero \(u\), the zero count has law \(\mathrm{Bin}(n,1/q)\). Its probability of exceeding \(\varepsilon n\) is at most \(\exp(-2n(\varepsilon-1/q)^2)\). There are \(q^\ell=\exp(o(n))\) vectors to test. Fix such columns and lift their entries to the integers \(0,\ldots,q-1\).
+
+Take \(M=q^{\lfloor\beta\log_q n\rfloor}\), \(w=\lfloor n^\gamma\rfloor\). The address at a vertex \(x\) first records the vector of residues \(\sum_i x_i c_i\bmod M\). Divide each cyclic coordinate into consecutive bins of size at most \(w\), taking \(\lceil M/w\rceil\) bins with a possibly shorter last bin. The cell is the resulting tuple of \(\ell\) bins.
+
+For any nonzero frequency of \((\mathbb Z/M)^\ell\), divide its integer representative vector by its largest common power of \(q\) dividing \(M\). The reduction modulo \(q\) is nonzero. Wherever its dot product with \(c_i\) is nonzero modulo \(q\), the original frequency on that bit is nonzero modulo \(M\). Thus there are at most \(\varepsilon n\) zero-frequency coordinates. On a flat of codimension \(d\le(1/2-\varepsilon)n\), writing \(n-d\) free bits in systematic form and removing the at most \(d\) further information coordinates of the determined-bit phase leaves at least \(\varepsilon n\) nonzero frequencies. The systematic Parseval estimate therefore bounds every nontrivial characteristic function by
+\[
+     \cos(\pi/(2M))^{\varepsilon n}
+       \le \exp(-c_\varepsilon n/M^2).
+\]
+This applies to every allowed affine offset. Fourier inversion on the finite abelian group gives pointwise relative error at most \(M^\ell\exp(-c_\varepsilon n/M^2)=o(1)\) from the uniform residue law. Indeed \(\ell\log M=O(n^\alpha\log n)\), whereas \(n/M^2\ge n^{1-2\beta}\).
+
+It follows that the conditional mass of each cell on each flat is at most
+\[
+       (1+o(1))(w/M)^\ell=\exp(-\Omega(n^\alpha\log n)).
+\]
+Changing up to \(k\) bits changes each integer address by at most \(k(q-1)\) in cyclic distance. To cross a bin boundary, at least one of the \(\ell\) residues must lie within this distance of a boundary. The fraction of residues at risk in one coordinate is at most \(\lceil M/w\rceil(2k(q-1)+1)/M\). Hence for \(k\le a\log_2 n\) the chance that the face meets a cell boundary is \(O_q(\ell k/w)=o(1)\), uniformly on every allowed flat. This estimate treats all \(2^k\) corners at once.
+
+Place independent uniform isometric copies of \(H_n\) inside the cells as before. The logarithm of the number of test events for a \(k\)-face is \((\log 2)\,2^{k2^{k-1}}=\exp(O_a(n^a\log n))\). The logarithm for all flat and axis choices adds only \(O(n^2+k\log n)\), and there are \(O(\log n)\) values of \(k\). For each test Hoeffding's exponent at tolerance \(1/n\) is at least \(2n^{-2}\exp(\Omega(n^\alpha\log n))\). Since \(a<\alpha\), the union bound gives one choice meeting all ideal tests. Adding the uniform crossing error proves the assertion. All exponents and the code alphabet are fixed before constructing the graph. The cube map repeats the local law of a prescribed source; it supplies no unrestricted extremal-density upper bound.
+
+### An obstruction at half the ambient rank for this partition
+
+The first address coordinate in both modular constructions is \(|x|\bmod M\). Fix a marked axis \(j\) and reserve it plus \(M\) other coordinates; reserve at most one further coordinate to leave the remaining count even. Impose one affine equation on each remaining disjoint pair making its bits complementary. Fix \(x_j=0\) and the extra bit, if any. The pairs contribute a fixed integer to \(|x|\). By fixing the \(M\) other reserved coordinates to a suitable Hamming weight from \(0\) to \(M-1\), arrange that the total weight is the last residue of a bin. There are at least two bins for large \(n\). All \(j\)-edges from this affine flat cross the first-coordinate boundary and are deleted, regardless of the isometric copies. Its codimension is \(n/2+O(M)=n/2+o(n)\). For any source of positive limiting density its single-edge event therefore fails the claimed worst-flat uniformity on this flat. This construction-specific obstruction explains the half-rank scale and leaves other partitions open.
