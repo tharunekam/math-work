@@ -581,3 +581,5 @@ Run 47610838151 compiled and audited 23 of 24 modules. The complete 152-member r
 ### Growing labelled faces and the half-rank boundary
 
 For every fixed \(a<1/3\) and \(\epsilon>0\), the entire labelled face law can be matched simultaneously up to \(a\log_2 n\) directions on all affine flats of codimension at most \((1/2-\epsilon)n\). The new replay verifies 4,543,838 exact weighted Fourier bounds and the construction-specific crossing obstruction on a flat of codimension \(n/2+o(n)\). Pinned run 47621437286 separately checks the corrected 24-module graph batch and recovers the original acyclic-cube receipt archive.
+
+Run 47611845601 compiled CubeSatAxes and NoTwoIncidenceCNF with six approved axiom reports. Its two direct failures used the original dimension-alignment and prism sources. The reserved `omit` identifier and noncomputable definition are already corrected in pending run 47617526293. All 58 printed receipt members have verified lengths and SHA-256 values.
