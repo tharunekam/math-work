@@ -1,0 +1,45 @@
+name: W102 completed six-flat geometric audit
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/sixflat-work/audit-requests/*.json'
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work' && startsWith(github.event.head_commit.message, '[w102-sixflat-kernel]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the pinned checker and geometric snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          root = pathlib.Path('research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39')
+          sha = os.environ['GITHUB_SHA']
+          paths = subprocess.check_output(['git','diff-tree','--no-commit-id','--diff-filter=A','--name-only','-r',sha+'^',sha],text=True).splitlines()
+          names = [pathlib.Path(p) for p in paths if pathlib.Path(p).parent == root/'sixflat-work/audit-requests']
+          assert len(names) == 1
+          q = json.loads(names[0].read_text())
+          assert q['source_commit'] == names[0].stem and q['existing_search_runs'] == [47588548329,47626888699]
+          assert hashlib.sha256((root/'sixflat-work/verify-finished-geometry.mjs').read_bytes()).hexdigest() == q['checker_sha256']
+          assert q['rank_six_initial_options'] == 80 and q['last_search_nodes'] == 16722
+          PY
+      - name: Reconstruct signed branch lists and validate every recorded contradiction
+        run: node research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/sixflat-work/verify-finished-geometry.mjs research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39 ${{ matrix.lane }} 4 receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sixflat-verified-${{ matrix.lane }}-${{ github.run_id }}
+          path: receipt.json
+          if-no-files-found: error
