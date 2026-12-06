@@ -13,6 +13,11 @@ private theorem has_cube (N : ℕ) : ∃u : ℕ,N≤u^3 := ⟨N,Nat.le_self_pow 
 
 noncomputable def ceiling (N : ℕ) := Nat.find (has_cube N)
 
+theorem ceiling_spec (N : ℕ) : N≤(ceiling N)^3 := Nat.find_spec (has_cube N)
+
+theorem ceiling_previous (N : ℕ) (h : 0<ceiling N) : (ceiling N-1)^3<N :=
+  Nat.lt_of_not_ge (Nat.find_min (has_cube N) (show ceiling N-1<ceiling N by omega))
+
 theorem ceiling_cofinal : Tendsto ceiling atTop atTop := by
   apply tendsto_atTop.2
   intro b
