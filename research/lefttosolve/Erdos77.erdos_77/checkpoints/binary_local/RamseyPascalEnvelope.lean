@@ -42,6 +42,29 @@ theorem sharp_pascal_envelope (F : ℕ → ℕ → ℕ) (n D : ℕ)
       have split := step a b
       omega
 
+/-- This coefficient realizes equality in the abstract recurrence and
+in both boundary conditions. Any stricter pointwise improvement must
+use further information about the actual Ramsey array. -/
+def envelope (n a b : ℕ) : ℕ :=
+  (n+a+b).choose a + (n+a+b).choose b - (a+b).choose a
+
+private theorem envelope_add (n a b : ℕ) :
+    envelope n a b + (a+b).choose a = boundaryWeight n a b := by
+  apply Nat.sub_add_cancel
+  exact (Nat.choose_le_choose a (by omega : a+b ≤ n+a+b)).trans (Nat.le_add_right _ _)
+
+theorem envelope_axes (n a : ℕ) :
+    envelope n a 0 = (n+a).choose a ∧ envelope n 0 a = (n+a).choose a := by
+  constructor <;> simp [envelope, Nat.add_comm]
+
+theorem envelope_pascal (n a b : ℕ) :
+    envelope n (a+1) (b+1) = envelope n a (b+1) + envelope n (a+1) b := by
+  have whole := envelope_add n (a+1) (b+1)
+  rw [central_succ, boundary_succ] at whole
+  have left := envelope_add n a (b+1)
+  have right := envelope_add n (a+1) b
+  omega
+
 /-- A bivariate bound for the true Ramsey numbers, relative to a single
 diagonal value. Off-diagonal entries on either boundary receive their
 own strip coefficient. -/
@@ -74,3 +97,5 @@ end Erdos77Mesoscopic
 #print axioms Erdos77Mesoscopic.sharp_pascal_envelope
 #print axioms Erdos77Mesoscopic.ramsey_pascal_envelope
 #print axioms Erdos77Mesoscopic.diagonal_sharp_envelope
+#print axioms Erdos77Mesoscopic.envelope_axes
+#print axioms Erdos77Mesoscopic.envelope_pascal
