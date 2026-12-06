@@ -1,0 +1,1803 @@
+﻿2026-12-06T08:21:37.9709226Z Current runner version: '2.338.2'
+2026-12-06T08:21:37.9726005Z ##[group]Runner Image Provisioner
+2026-12-06T08:21:37.9726520Z Hosted Compute Agent
+2026-12-06T08:21:37.9726913Z Version: 20261111.635
+2026-12-06T08:21:37.9727304Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T08:21:37.9727729Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T08:21:37.9728155Z Worker ID: {95874dab-c867-45c2-9667-b583e6c658ff}
+2026-12-06T08:21:37.9728531Z Region: westus3
+2026-12-06T08:21:37.9728850Z Cloud: Azure
+2026-12-06T08:21:37.9729138Z ##[endgroup]
+2026-12-06T08:21:37.9729832Z ##[group]Operating System
+2026-12-06T08:21:37.9730230Z Microsoft Windows Server 2022
+2026-12-06T08:21:37.9730558Z 10.0.20348
+2026-12-06T08:21:37.9730839Z Datacenter
+2026-12-06T08:21:37.9731147Z ##[endgroup]
+2026-12-06T08:21:37.9731430Z ##[group]Runner Image
+2026-12-06T08:21:37.9731754Z Image: windows-2022
+2026-12-06T08:21:37.9732056Z Version: 20261129.381.1
+2026-12-06T08:21:37.9732906Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-06T08:21:37.9733738Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-06T08:21:37.9734284Z ##[endgroup]
+2026-12-06T08:21:37.9734876Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T08:21:37.9735985Z Contents: read
+2026-12-06T08:21:37.9736292Z Metadata: read
+2026-12-06T08:21:37.9736587Z ##[endgroup]
+2026-12-06T08:21:37.9737828Z Secret source: Actions
+2026-12-06T08:21:37.9738333Z Cache mode: write
+2026-12-06T08:21:37.9738732Z Prepare workflow directory
+2026-12-06T08:21:37.9980966Z Prepare all required actions
+2026-12-06T08:21:38.0029728Z Getting action download info
+2026-12-06T08:21:38.3679243Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T08:21:38.4455546Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T08:21:38.6678415Z Complete job name: prove (fingerprints)
+2026-12-06T08:21:38.7916255Z ##[group]Run git config --global core.autocrlf false
+2026-12-06T08:21:38.7916771Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-06T08:21:38.7917131Z [36;1mgit config --global core.longpaths true[0m
+2026-12-06T08:21:38.8044792Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T08:21:38.8045288Z env:
+2026-12-06T08:21:38.8045500Z   PYTHONUTF8: 1
+2026-12-06T08:21:38.8045719Z ##[endgroup]
+2026-12-06T08:21:39.3697371Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T08:21:39.3697811Z with:
+2026-12-06T08:21:39.3698018Z   path: evidence
+2026-12-06T08:21:39.3698252Z   persist-credentials: false
+2026-12-06T08:21:39.3698608Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+2026-12-06T08:21:39.3699000Z   repository: tharunekam/math-work
+2026-12-06T08:21:39.3701176Z   token: ***
+2026-12-06T08:21:39.3701408Z   ssh-strict: true
+2026-12-06T08:21:39.3701622Z   ssh-user: git
+2026-12-06T08:21:39.3701827Z   clean: true
+2026-12-06T08:21:39.3702044Z   sparse-checkout-cone-mode: true
+2026-12-06T08:21:39.3702304Z   fetch-depth: 1
+2026-12-06T08:21:39.3702514Z   fetch-tags: false
+2026-12-06T08:21:39.3702733Z   show-progress: true
+2026-12-06T08:21:39.3702952Z   lfs: false
+2026-12-06T08:21:39.3703149Z   submodules: false
+2026-12-06T08:21:39.3703371Z   set-safe-directory: true
+2026-12-06T08:21:39.3703623Z   allow-unsafe-pr-checkout: false
+2026-12-06T08:21:39.3703896Z env:
+2026-12-06T08:21:39.3704088Z   PYTHONUTF8: 1
+2026-12-06T08:21:39.3704296Z ##[endgroup]
+2026-12-06T08:21:39.4623482Z Syncing repository: tharunekam/math-work
+2026-12-06T08:21:39.4624498Z ##[group]Getting Git version info
+2026-12-06T08:21:39.4624851Z Working directory is 'D:\a\math-work\math-work\evidence'
+2026-12-06T08:21:39.5020843Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T08:21:39.5224445Z git version 2.56.1.windows.1
+2026-12-06T08:21:39.5249849Z ##[endgroup]
+2026-12-06T08:21:39.5257836Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\d4e02d3b-fada-4f9f-9359-63d0b6dfd2a6\.gitconfig'
+2026-12-06T08:21:39.5271424Z Temporarily overriding HOME='D:\a\_temp\d4e02d3b-fada-4f9f-9359-63d0b6dfd2a6' before making global git config changes
+2026-12-06T08:21:39.5272424Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T08:21:39.5278440Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-06T08:21:39.5484916Z ##[group]Initializing the repository
+2026-12-06T08:21:39.5490431Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\evidence
+2026-12-06T08:21:39.6045128Z Initialized empty Git repository in D:/a/math-work/math-work/evidence/.git/
+2026-12-06T08:21:39.6072164Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T08:21:39.6520778Z ##[endgroup]
+2026-12-06T08:21:39.6521225Z ##[group]Disabling automatic garbage collection
+2026-12-06T08:21:39.6527569Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T08:21:39.6731845Z ##[endgroup]
+2026-12-06T08:21:39.6788630Z ##[group]Setting up auth
+2026-12-06T08:21:39.6789597Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T08:21:39.6972802Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T08:21:40.7092674Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T08:21:40.7316908Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T08:21:41.0932599Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T08:21:41.1148161Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T08:21:41.4995144Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T08:21:41.5223144Z ##[endgroup]
+2026-12-06T08:21:41.5223652Z ##[group]Fetching the repository
+2026-12-06T08:21:41.5232797Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +1218f4d8684dcbcd6d071aaff0622033ff6ffcb4:refs/remotes/origin/evidence/erdos-132-w50-extreme-layer-count
+2026-12-06T08:21:42.5829352Z From https://github.com/tharunekam/math-work
+2026-12-06T08:21:42.5830336Z  * [new ref]         1218f4d8684dcbcd6d071aaff0622033ff6ffcb4 -> origin/evidence/erdos-132-w50-extreme-layer-count
+2026-12-06T08:21:42.5851718Z ##[endgroup]
+2026-12-06T08:21:42.5852196Z ##[group]Determining the checkout info
+2026-12-06T08:21:42.5854118Z ##[endgroup]
+2026-12-06T08:21:42.5854557Z ##[group]Setting up sparse checkout
+2026-12-06T08:21:42.5860887Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132
+2026-12-06T08:21:42.6190255Z ##[endgroup]
+2026-12-06T08:21:42.6190595Z ##[group]Checking out the ref
+2026-12-06T08:21:42.6197912Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B evidence/erdos-132-w50-extreme-layer-count refs/remotes/origin/evidence/erdos-132-w50-extreme-layer-count
+2026-12-06T08:21:43.9450857Z Updating files:   0% (1/839)
+2026-12-06T08:21:43.9460616Z Updating files:   1% (9/839)
+2026-12-06T08:21:43.9481601Z Updating files:   2% (17/839)
+2026-12-06T08:21:43.9488691Z Updating files:   3% (26/839)
+2026-12-06T08:21:43.9500322Z Updating files:   4% (34/839)
+2026-12-06T08:21:43.9510685Z Updating files:   5% (42/839)
+2026-12-06T08:21:43.9519559Z Updating files:   6% (51/839)
+2026-12-06T08:21:43.9603593Z Updating files:   7% (59/839)
+2026-12-06T08:21:43.9611488Z Updating files:   8% (68/839)
+2026-12-06T08:21:43.9622244Z Updating files:   9% (76/839)
+2026-12-06T08:21:43.9636747Z Updating files:  10% (84/839)
+2026-12-06T08:21:43.9653269Z Updating files:  11% (93/839)
+2026-12-06T08:21:43.9677090Z Updating files:  12% (101/839)
+2026-12-06T08:21:43.9690218Z Updating files:  13% (110/839)
+2026-12-06T08:21:43.9704167Z Updating files:  14% (118/839)
+2026-12-06T08:21:43.9727307Z Updating files:  15% (126/839)
+2026-12-06T08:21:43.9737105Z Updating files:  16% (135/839)
+2026-12-06T08:21:43.9746102Z Updating files:  17% (143/839)
+2026-12-06T08:21:43.9756311Z Updating files:  18% (152/839)
+2026-12-06T08:21:43.9769030Z Updating files:  19% (160/839)
+2026-12-06T08:21:43.9781479Z Updating files:  20% (168/839)
+2026-12-06T08:21:43.9789417Z Updating files:  21% (177/839)
+2026-12-06T08:21:43.9797978Z Updating files:  22% (185/839)
+2026-12-06T08:21:43.9808885Z Updating files:  23% (193/839)
+2026-12-06T08:21:43.9818326Z Updating files:  24% (202/839)
+2026-12-06T08:21:43.9827504Z Updating files:  25% (210/839)
+2026-12-06T08:21:43.9835368Z Updating files:  26% (219/839)
+2026-12-06T08:21:43.9842981Z Updating files:  27% (227/839)
+2026-12-06T08:21:43.9853249Z Updating files:  28% (235/839)
+2026-12-06T08:21:43.9860816Z Updating files:  29% (244/839)
+2026-12-06T08:21:43.9872832Z Updating files:  30% (252/839)
+2026-12-06T08:21:43.9880161Z Updating files:  31% (261/839)
+2026-12-06T08:21:43.9892137Z Updating files:  32% (269/839)
+2026-12-06T08:21:43.9901958Z Updating files:  33% (277/839)
+2026-12-06T08:21:43.9911384Z Updating files:  34% (286/839)
+2026-12-06T08:21:43.9927040Z Updating files:  35% (294/839)
+2026-12-06T08:21:43.9937219Z Updating files:  36% (303/839)
+2026-12-06T08:21:43.9947192Z Updating files:  37% (311/839)
+2026-12-06T08:21:43.9956553Z Updating files:  38% (319/839)
+2026-12-06T08:21:43.9964884Z Updating files:  39% (328/839)
+2026-12-06T08:21:43.9973541Z Updating files:  40% (336/839)
+2026-12-06T08:21:43.9982897Z Updating files:  41% (344/839)
+2026-12-06T08:21:43.9991635Z Updating files:  42% (353/839)
+2026-12-06T08:21:44.0000263Z Updating files:  43% (361/839)
+2026-12-06T08:21:44.0008785Z Updating files:  44% (370/839)
+2026-12-06T08:21:44.0018826Z Updating files:  45% (378/839)
+2026-12-06T08:21:44.0026095Z Updating files:  46% (386/839)
+2026-12-06T08:21:44.0036082Z Updating files:  47% (395/839)
+2026-12-06T08:21:44.0044092Z Updating files:  48% (403/839)
+2026-12-06T08:21:44.0052718Z Updating files:  49% (412/839)
+2026-12-06T08:21:44.0060061Z Updating files:  50% (420/839)
+2026-12-06T08:21:44.0069217Z Updating files:  51% (428/839)
+2026-12-06T08:21:44.0076421Z Updating files:  52% (437/839)
+2026-12-06T08:21:44.0086341Z Updating files:  53% (445/839)
+2026-12-06T08:21:44.0094671Z Updating files:  54% (454/839)
+2026-12-06T08:21:44.0102287Z Updating files:  55% (462/839)
+2026-12-06T08:21:44.0111084Z Updating files:  56% (470/839)
+2026-12-06T08:21:44.0118948Z Updating files:  57% (479/839)
+2026-12-06T08:21:44.0129018Z Updating files:  58% (487/839)
+2026-12-06T08:21:44.0136963Z Updating files:  59% (496/839)
+2026-12-06T08:21:44.0149647Z Updating files:  60% (504/839)
+2026-12-06T08:21:44.0172227Z Updating files:  61% (512/839)
+2026-12-06T08:21:44.0187205Z Updating files:  62% (521/839)
+2026-12-06T08:21:44.0208280Z Updating files:  63% (529/839)
+2026-12-06T08:21:44.0220118Z Updating files:  64% (537/839)
+2026-12-06T08:21:44.0232913Z Updating files:  65% (546/839)
+2026-12-06T08:21:44.0240846Z Updating files:  66% (554/839)
+2026-12-06T08:21:44.0253472Z Updating files:  67% (563/839)
+2026-12-06T08:21:44.0271858Z Updating files:  68% (571/839)
+2026-12-06T08:21:44.0281762Z Updating files:  69% (579/839)
+2026-12-06T08:21:44.0292938Z Updating files:  70% (588/839)
+2026-12-06T08:21:44.0308478Z Updating files:  71% (596/839)
+2026-12-06T08:21:44.0318292Z Updating files:  72% (605/839)
+2026-12-06T08:21:44.0325748Z Updating files:  73% (613/839)
+2026-12-06T08:21:44.0341813Z Updating files:  74% (621/839)
+2026-12-06T08:21:44.0350219Z Updating files:  75% (630/839)
+2026-12-06T08:21:44.0360275Z Updating files:  76% (638/839)
+2026-12-06T08:21:44.0375186Z Updating files:  77% (647/839)
+2026-12-06T08:21:44.0390028Z Updating files:  78% (655/839)
+2026-12-06T08:21:44.0410151Z Updating files:  79% (663/839)
+2026-12-06T08:21:44.0424886Z Updating files:  80% (672/839)
+2026-12-06T08:21:44.0432386Z Updating files:  81% (680/839)
+2026-12-06T08:21:44.0445292Z Updating files:  82% (688/839)
+2026-12-06T08:21:44.0454205Z Updating files:  83% (697/839)
+2026-12-06T08:21:44.0462694Z Updating files:  84% (705/839)
+2026-12-06T08:21:44.0470555Z Updating files:  85% (714/839)
+2026-12-06T08:21:44.0479317Z Updating files:  86% (722/839)
+2026-12-06T08:21:44.0487995Z Updating files:  87% (730/839)
+2026-12-06T08:21:44.0498531Z Updating files:  88% (739/839)
+2026-12-06T08:21:44.0511462Z Updating files:  89% (747/839)
+2026-12-06T08:21:44.0519218Z Updating files:  90% (756/839)
+2026-12-06T08:21:44.0527233Z Updating files:  91% (764/839)
+2026-12-06T08:21:44.0535953Z Updating files:  92% (772/839)
+2026-12-06T08:21:44.0543730Z Updating files:  93% (781/839)
+2026-12-06T08:21:44.0553185Z Updating files:  94% (789/839)
+2026-12-06T08:21:44.0570794Z Updating files:  95% (798/839)
+2026-12-06T08:21:44.0579789Z Updating files:  96% (806/839)
+2026-12-06T08:21:44.0588518Z Updating files:  97% (814/839)
+2026-12-06T08:21:44.0596453Z Updating files:  98% (823/839)
+2026-12-06T08:21:44.0606737Z Updating files:  99% (831/839)
+2026-12-06T08:21:44.0606888Z Updating files: 100% (839/839)
+2026-12-06T08:21:44.0607036Z Updating files: 100% (839/839), done.
+2026-12-06T08:21:44.0720666Z Switched to a new branch 'evidence/erdos-132-w50-extreme-layer-count'
+2026-12-06T08:21:44.0797944Z branch 'evidence/erdos-132-w50-extreme-layer-count' set up to track 'origin/evidence/erdos-132-w50-extreme-layer-count'.
+2026-12-06T08:21:44.1132265Z ##[endgroup]
+2026-12-06T08:21:44.1137550Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T08:21:44.1348195Z 1218f4d8684dcbcd6d071aaff0622033ff6ffcb4
+2026-12-06T08:21:44.1372749Z ##[group]Removing auth
+2026-12-06T08:21:44.1378589Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T08:21:44.1583730Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T08:21:44.5212642Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T08:21:44.5393560Z http.https://github.com/.extraheader
+2026-12-06T08:21:44.5417795Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T08:21:44.5617920Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T08:21:44.9472529Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T08:21:44.9702063Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T08:21:45.3377486Z ##[endgroup]
+2026-12-06T08:21:45.3612873Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T08:21:45.3613127Z with:
+2026-12-06T08:21:45.3613242Z   path: fleet
+2026-12-06T08:21:45.3613370Z   ref: b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-06T08:21:45.3613691Z   persist-credentials: false
+2026-12-06T08:21:45.3613884Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+2026-12-06T08:21:45.3614093Z   repository: tharunekam/math-work
+2026-12-06T08:21:45.3615543Z   token: ***
+2026-12-06T08:21:45.3615647Z   ssh-strict: true
+2026-12-06T08:21:45.3615750Z   ssh-user: git
+2026-12-06T08:21:45.3615850Z   clean: true
+2026-12-06T08:21:45.3615967Z   sparse-checkout-cone-mode: true
+2026-12-06T08:21:45.3616101Z   fetch-depth: 1
+2026-12-06T08:21:45.3616210Z   fetch-tags: false
+2026-12-06T08:21:45.3616327Z   show-progress: true
+2026-12-06T08:21:45.3616438Z   lfs: false
+2026-12-06T08:21:45.3616535Z   submodules: false
+2026-12-06T08:21:45.3616669Z   set-safe-directory: true
+2026-12-06T08:21:45.3616823Z   allow-unsafe-pr-checkout: false
+2026-12-06T08:21:45.3616987Z env:
+2026-12-06T08:21:45.3617085Z   PYTHONUTF8: 1
+2026-12-06T08:21:45.3617190Z ##[endgroup]
+2026-12-06T08:21:45.4352725Z Syncing repository: tharunekam/math-work
+2026-12-06T08:21:45.4356754Z ##[group]Getting Git version info
+2026-12-06T08:21:45.4356973Z Working directory is 'D:\a\math-work\math-work\fleet'
+2026-12-06T08:21:45.4734163Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T08:21:45.4939683Z git version 2.56.1.windows.1
+2026-12-06T08:21:45.4964155Z ##[endgroup]
+2026-12-06T08:21:45.4971634Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\5c0798c9-eab3-47b8-893f-54d33351afb7\.gitconfig'
+2026-12-06T08:21:45.4985078Z Temporarily overriding HOME='D:\a\_temp\5c0798c9-eab3-47b8-893f-54d33351afb7' before making global git config changes
+2026-12-06T08:21:45.4985497Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T08:21:45.4992087Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\fleet
+2026-12-06T08:21:45.5197077Z ##[group]Initializing the repository
+2026-12-06T08:21:45.5203017Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\fleet
+2026-12-06T08:21:45.5425884Z Initialized empty Git repository in D:/a/math-work/math-work/fleet/.git/
+2026-12-06T08:21:45.5451342Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T08:21:45.5662296Z ##[endgroup]
+2026-12-06T08:21:45.5662624Z ##[group]Disabling automatic garbage collection
+2026-12-06T08:21:45.5669562Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T08:21:45.5894710Z ##[endgroup]
+2026-12-06T08:21:45.5894923Z ##[group]Setting up auth
+2026-12-06T08:21:45.5906984Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T08:21:45.6125518Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T08:21:45.9647857Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T08:21:45.9852398Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T08:21:46.3437599Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T08:21:46.3638417Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T08:21:46.7264055Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T08:21:46.7468666Z ##[endgroup]
+2026-12-06T08:21:46.7468897Z ##[group]Fetching the repository
+2026-12-06T08:21:46.7476426Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-06T08:21:47.3602018Z From https://github.com/tharunekam/math-work
+2026-12-06T08:21:47.3602397Z  * branch            b66cc279849f9b44be4df6cabb5a93cee97e99e9 -> FETCH_HEAD
+2026-12-06T08:21:47.3622175Z ##[endgroup]
+2026-12-06T08:21:47.3622492Z ##[group]Determining the checkout info
+2026-12-06T08:21:47.3624410Z ##[endgroup]
+2026-12-06T08:21:47.3624691Z ##[group]Setting up sparse checkout
+2026-12-06T08:21:47.3631620Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132
+2026-12-06T08:21:47.3849772Z ##[endgroup]
+2026-12-06T08:21:47.3849993Z ##[group]Checking out the ref
+2026-12-06T08:21:47.3856155Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-06T08:21:49.0159607Z Updating files:   0% (1/1206)
+2026-12-06T08:21:49.0181712Z Updating files:   1% (13/1206)
+2026-12-06T08:21:49.0203215Z Updating files:   2% (25/1206)
+2026-12-06T08:21:49.0218329Z Updating files:   3% (37/1206)
+2026-12-06T08:21:49.0231541Z Updating files:   4% (49/1206)
+2026-12-06T08:21:49.0242923Z Updating files:   5% (61/1206)
+2026-12-06T08:21:49.0513122Z Updating files:   6% (73/1206)
+2026-12-06T08:21:49.0605087Z Updating files:   7% (85/1206)
+2026-12-06T08:21:49.0623065Z Updating files:   8% (97/1206)
+2026-12-06T08:21:49.0636408Z Updating files:   9% (109/1206)
+2026-12-06T08:21:49.0658999Z Updating files:  10% (121/1206)
+2026-12-06T08:21:49.0681099Z Updating files:  11% (133/1206)
+2026-12-06T08:21:49.0695306Z Updating files:  12% (145/1206)
+2026-12-06T08:21:49.0711846Z Updating files:  13% (157/1206)
+2026-12-06T08:21:49.0726512Z Updating files:  14% (169/1206)
+2026-12-06T08:21:49.0776341Z Updating files:  15% (181/1206)
+2026-12-06T08:21:49.0821487Z Updating files:  16% (193/1206)
+2026-12-06T08:21:49.0847059Z Updating files:  17% (206/1206)
+2026-12-06T08:21:49.0868665Z Updating files:  18% (218/1206)
+2026-12-06T08:21:49.0899262Z Updating files:  19% (230/1206)
+2026-12-06T08:21:49.0914250Z Updating files:  20% (242/1206)
+2026-12-06T08:21:49.0928289Z Updating files:  21% (254/1206)
+2026-12-06T08:21:49.0952980Z Updating files:  22% (266/1206)
+2026-12-06T08:21:49.0966905Z Updating files:  23% (278/1206)
+2026-12-06T08:21:49.0979597Z Updating files:  24% (290/1206)
+2026-12-06T08:21:49.0991366Z Updating files:  25% (302/1206)
+2026-12-06T08:21:49.1004630Z Updating files:  26% (314/1206)
+2026-12-06T08:21:49.1018008Z Updating files:  27% (326/1206)
+2026-12-06T08:21:49.1035425Z Updating files:  28% (338/1206)
+2026-12-06T08:21:49.1054802Z Updating files:  29% (350/1206)
+2026-12-06T08:21:49.1070007Z Updating files:  30% (362/1206)
+2026-12-06T08:21:49.1083456Z Updating files:  31% (374/1206)
+2026-12-06T08:21:49.1096336Z Updating files:  32% (386/1206)
+2026-12-06T08:21:49.1110179Z Updating files:  33% (398/1206)
+2026-12-06T08:21:49.1121201Z Updating files:  34% (411/1206)
+2026-12-06T08:21:49.1133717Z Updating files:  35% (423/1206)
+2026-12-06T08:21:49.1144307Z Updating files:  36% (435/1206)
+2026-12-06T08:21:49.1156036Z Updating files:  37% (447/1206)
+2026-12-06T08:21:49.1168673Z Updating files:  38% (459/1206)
+2026-12-06T08:21:49.1181131Z Updating files:  39% (471/1206)
+2026-12-06T08:21:49.1191368Z Updating files:  40% (483/1206)
+2026-12-06T08:21:49.1203719Z Updating files:  41% (495/1206)
+2026-12-06T08:21:49.1214002Z Updating files:  42% (507/1206)
+2026-12-06T08:21:49.1226399Z Updating files:  43% (519/1206)
+2026-12-06T08:21:49.1238388Z Updating files:  44% (531/1206)
+2026-12-06T08:21:49.1249879Z Updating files:  45% (543/1206)
+2026-12-06T08:21:49.1263154Z Updating files:  46% (555/1206)
+2026-12-06T08:21:49.1274032Z Updating files:  47% (567/1206)
+2026-12-06T08:21:49.1285689Z Updating files:  48% (579/1206)
+2026-12-06T08:21:49.1301130Z Updating files:  49% (591/1206)
+2026-12-06T08:21:49.1313202Z Updating files:  50% (603/1206)
+2026-12-06T08:21:49.1328444Z Updating files:  51% (616/1206)
+2026-12-06T08:21:49.1341542Z Updating files:  52% (628/1206)
+2026-12-06T08:21:49.1352837Z Updating files:  53% (640/1206)
+2026-12-06T08:21:49.1364337Z Updating files:  54% (652/1206)
+2026-12-06T08:21:49.1375211Z Updating files:  55% (664/1206)
+2026-12-06T08:21:49.1388320Z Updating files:  56% (676/1206)
+2026-12-06T08:21:49.1400612Z Updating files:  57% (688/1206)
+2026-12-06T08:21:49.1412021Z Updating files:  58% (700/1206)
+2026-12-06T08:21:49.1425806Z Updating files:  59% (712/1206)
+2026-12-06T08:21:49.1437085Z Updating files:  60% (724/1206)
+2026-12-06T08:21:49.1449717Z Updating files:  61% (736/1206)
+2026-12-06T08:21:49.1462163Z Updating files:  62% (748/1206)
+2026-12-06T08:21:49.1489683Z Updating files:  63% (760/1206)
+2026-12-06T08:21:49.1520780Z Updating files:  64% (772/1206)
+2026-12-06T08:21:49.1554574Z Updating files:  65% (784/1206)
+2026-12-06T08:21:49.1574926Z Updating files:  66% (796/1206)
+2026-12-06T08:21:49.1591477Z Updating files:  67% (809/1206)
+2026-12-06T08:21:49.1603599Z Updating files:  68% (821/1206)
+2026-12-06T08:21:49.1627084Z Updating files:  69% (833/1206)
+2026-12-06T08:21:49.1651519Z Updating files:  70% (845/1206)
+2026-12-06T08:21:49.1668039Z Updating files:  71% (857/1206)
+2026-12-06T08:21:49.1685341Z Updating files:  72% (869/1206)
+2026-12-06T08:21:49.1697118Z Updating files:  73% (881/1206)
+2026-12-06T08:21:49.1713458Z Updating files:  74% (893/1206)
+2026-12-06T08:21:49.1726880Z Updating files:  75% (905/1206)
+2026-12-06T08:21:49.1744350Z Updating files:  76% (917/1206)
+2026-12-06T08:21:49.1756548Z Updating files:  77% (929/1206)
+2026-12-06T08:21:49.1768805Z Updating files:  78% (941/1206)
+2026-12-06T08:21:49.1781893Z Updating files:  79% (953/1206)
+2026-12-06T08:21:49.1796348Z Updating files:  80% (965/1206)
+2026-12-06T08:21:49.1818552Z Updating files:  81% (977/1206)
+2026-12-06T08:21:49.1863885Z Updating files:  82% (989/1206)
+2026-12-06T08:21:49.1877376Z Updating files:  83% (1001/1206)
+2026-12-06T08:21:49.1891131Z Updating files:  84% (1014/1206)
+2026-12-06T08:21:49.1903795Z Updating files:  85% (1026/1206)
+2026-12-06T08:21:49.1914181Z Updating files:  86% (1038/1206)
+2026-12-06T08:21:49.1926120Z Updating files:  87% (1050/1206)
+2026-12-06T08:21:49.1938428Z Updating files:  88% (1062/1206)
+2026-12-06T08:21:49.1949736Z Updating files:  89% (1074/1206)
+2026-12-06T08:21:49.1964374Z Updating files:  90% (1086/1206)
+2026-12-06T08:21:49.1978481Z Updating files:  91% (1098/1206)
+2026-12-06T08:21:49.1990483Z Updating files:  92% (1110/1206)
+2026-12-06T08:21:49.2001286Z Updating files:  93% (1122/1206)
+2026-12-06T08:21:49.2013301Z Updating files:  94% (1134/1206)
+2026-12-06T08:21:49.2025763Z Updating files:  95% (1146/1206)
+2026-12-06T08:21:49.2046170Z Updating files:  96% (1158/1206)
+2026-12-06T08:21:49.2059409Z Updating files:  97% (1170/1206)
+2026-12-06T08:21:49.2070629Z Updating files:  98% (1182/1206)
+2026-12-06T08:21:49.2083916Z Updating files:  99% (1194/1206)
+2026-12-06T08:21:49.2084116Z Updating files: 100% (1206/1206)
+2026-12-06T08:21:49.2084356Z Updating files: 100% (1206/1206), done.
+2026-12-06T08:21:49.2177817Z Note: switching to 'b66cc279849f9b44be4df6cabb5a93cee97e99e9'.
+2026-12-06T08:21:49.2178060Z 
+2026-12-06T08:21:49.2178227Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T08:21:49.2178520Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T08:21:49.2178766Z state without impacting any branches by switching back to a branch.
+2026-12-06T08:21:49.2178915Z 
+2026-12-06T08:21:49.2179011Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T08:21:49.2179448Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T08:21:49.2179582Z 
+2026-12-06T08:21:49.2179706Z   git switch -c <new-branch-name>
+2026-12-06T08:21:49.2179799Z 
+2026-12-06T08:21:49.2179855Z Or undo this operation with:
+2026-12-06T08:21:49.2179937Z 
+2026-12-06T08:21:49.2179983Z   git switch -
+2026-12-06T08:21:49.2180188Z 
+2026-12-06T08:21:49.2180301Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T08:21:49.2180468Z 
+2026-12-06T08:21:49.2181259Z HEAD is now at b66cc27 Erdős 132: turn the nonzero incidence count into the positivity required by Lean (0 sorry)
+2026-12-06T08:21:49.2241779Z ##[endgroup]
+2026-12-06T08:21:49.2460934Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T08:21:49.2644134Z b66cc279849f9b44be4df6cabb5a93cee97e99e9
+2026-12-06T08:21:49.2666411Z ##[group]Removing auth
+2026-12-06T08:21:49.2671646Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T08:21:49.2869737Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T08:21:49.6595219Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T08:21:49.6780165Z http.https://github.com/.extraheader
+2026-12-06T08:21:49.6802649Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T08:21:49.7004878Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T08:21:50.0513178Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T08:21:50.0723112Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T08:21:50.4260658Z ##[endgroup]
+2026-12-06T08:21:50.4540721Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T08:21:50.4540979Z with:
+2026-12-06T08:21:50.4541130Z   repository: google-deepmind/formal-conjectures
+2026-12-06T08:21:50.4541288Z   path: formal
+2026-12-06T08:21:50.4541408Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T08:21:50.4541566Z   persist-credentials: false
+2026-12-06T08:21:50.4543142Z   token: ***
+2026-12-06T08:21:50.4543247Z   ssh-strict: true
+2026-12-06T08:21:50.4543356Z   ssh-user: git
+2026-12-06T08:21:50.4543457Z   clean: true
+2026-12-06T08:21:50.4543571Z   sparse-checkout-cone-mode: true
+2026-12-06T08:21:50.4543705Z   fetch-depth: 1
+2026-12-06T08:21:50.4543809Z   fetch-tags: false
+2026-12-06T08:21:50.4543919Z   show-progress: true
+2026-12-06T08:21:50.4544032Z   lfs: false
+2026-12-06T08:21:50.4544131Z   submodules: false
+2026-12-06T08:21:50.4544240Z   set-safe-directory: true
+2026-12-06T08:21:50.4544372Z   allow-unsafe-pr-checkout: false
+2026-12-06T08:21:50.4544536Z env:
+2026-12-06T08:21:50.4544634Z   PYTHONUTF8: 1
+2026-12-06T08:21:50.4544741Z ##[endgroup]
+2026-12-06T08:21:50.5297212Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-06T08:21:50.5301142Z ##[group]Getting Git version info
+2026-12-06T08:21:50.5301376Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-06T08:21:50.5665406Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T08:21:50.5873039Z git version 2.56.1.windows.1
+2026-12-06T08:21:50.5901377Z ##[endgroup]
+2026-12-06T08:21:50.5909376Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\c5c65f18-4bcf-48d2-85e5-2d84698895fb\.gitconfig'
+2026-12-06T08:21:50.5924965Z Temporarily overriding HOME='D:\a\_temp\c5c65f18-4bcf-48d2-85e5-2d84698895fb' before making global git config changes
+2026-12-06T08:21:50.5925421Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T08:21:50.5932786Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-06T08:21:50.6167102Z ##[group]Initializing the repository
+2026-12-06T08:21:50.6174377Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-06T08:21:50.6412176Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-06T08:21:50.6451805Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-06T08:21:50.6684809Z ##[endgroup]
+2026-12-06T08:21:50.6685143Z ##[group]Disabling automatic garbage collection
+2026-12-06T08:21:50.6692803Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T08:21:50.6993460Z ##[endgroup]
+2026-12-06T08:21:50.6993679Z ##[group]Setting up auth
+2026-12-06T08:21:50.7006049Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T08:21:50.7244576Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T08:21:51.0860672Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T08:21:51.1070490Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T08:21:51.4613248Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T08:21:51.4816686Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T08:21:51.8217956Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T08:21:51.8432484Z ##[endgroup]
+2026-12-06T08:21:51.8432724Z ##[group]Fetching the repository
+2026-12-06T08:21:51.8440816Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T08:21:52.7677897Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-06T08:21:52.7678440Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-06T08:21:52.7699186Z ##[endgroup]
+2026-12-06T08:21:52.7699437Z ##[group]Determining the checkout info
+2026-12-06T08:21:52.7700909Z ##[endgroup]
+2026-12-06T08:21:52.7707701Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T08:21:52.7924953Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T08:21:52.8122303Z ##[group]Checking out the ref
+2026-12-06T08:21:52.8128254Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T08:21:53.0499725Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-06T08:21:53.0500047Z 
+2026-12-06T08:21:53.0500221Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T08:21:53.0500622Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T08:21:53.0501033Z state without impacting any branches by switching back to a branch.
+2026-12-06T08:21:53.0501281Z 
+2026-12-06T08:21:53.0501452Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T08:21:53.0501815Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T08:21:53.0502026Z 
+2026-12-06T08:21:53.0502120Z   git switch -c <new-branch-name>
+2026-12-06T08:21:53.0502262Z 
+2026-12-06T08:21:53.0502344Z Or undo this operation with:
+2026-12-06T08:21:53.0502484Z 
+2026-12-06T08:21:53.0502553Z   git switch -
+2026-12-06T08:21:53.0502671Z 
+2026-12-06T08:21:53.0502852Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T08:21:53.0503887Z 
+2026-12-06T08:21:53.0504173Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-06T08:21:53.0540711Z ##[endgroup]
+2026-12-06T08:21:53.0762773Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T08:21:53.0943885Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T08:21:53.0966385Z ##[group]Removing auth
+2026-12-06T08:21:53.0971890Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T08:21:53.1171474Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T08:21:53.4946048Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T08:21:53.5125075Z http.https://github.com/.extraheader
+2026-12-06T08:21:53.5145611Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T08:21:53.5342298Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T08:21:53.8859222Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T08:21:53.9064252Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T08:21:54.2445082Z ##[endgroup]
+2026-12-06T08:21:54.2634042Z ##[group]Run $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+2026-12-06T08:21:54.2634422Z [36;1m$archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"[0m
+2026-12-06T08:21:54.2634896Z [36;1mcurl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive[0m
+2026-12-06T08:21:54.2635314Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T08:21:54.2635540Z [36;1m$actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()[0m
+2026-12-06T08:21:54.2635911Z [36;1mif ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }[0m
+2026-12-06T08:21:54.2636253Z [36;1mWrite-Host "Verified release SHA256 $actual"[0m
+2026-12-06T08:21:54.2636467Z [36;1m7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6[0m
+2026-12-06T08:21:54.2636709Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T08:21:54.2636879Z [36;1mRemove-Item $archive[0m
+2026-12-06T08:21:54.2637061Z [36;1m$native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"[0m
+2026-12-06T08:21:54.2637311Z [36;1m$native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append[0m
+2026-12-06T08:21:54.2637529Z [36;1m& "$native\lean.exe" --version[0m
+2026-12-06T08:21:54.2637696Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T08:21:54.2661032Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T08:21:54.2661221Z env:
+2026-12-06T08:21:54.2661328Z   PYTHONUTF8: 1
+2026-12-06T08:21:54.2661436Z ##[endgroup]
+2026-12-06T08:21:57.9025106Z Verified release SHA256 c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
+2026-12-06T08:22:17.9235741Z Everything is Ok
+2026-12-06T08:22:17.9235989Z 
+2026-12-06T08:22:17.9236930Z Folders: 624
+2026-12-06T08:22:17.9237757Z Files: 17502
+2026-12-06T08:22:17.9238238Z Size:       3214049530
+2026-12-06T08:22:17.9238815Z Compressed: 842456015
+2026-12-06T08:22:18.0315352Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T08:22:18.0655222Z ##[group]Run if ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Wrong toolchain" }
+2026-12-06T08:22:18.0655843Z [36;1mif ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Wrong toolchain" }[0m
+2026-12-06T08:22:18.0656330Z [36;1mpython "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-thirteen-fingerprint.py" fingerprints cache[0m
+2026-12-06T08:22:18.0656707Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T08:22:18.0682368Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T08:22:18.0682560Z env:
+2026-12-06T08:22:18.0682666Z   PYTHONUTF8: 1
+2026-12-06T08:22:18.0682780Z ##[endgroup]
+2026-12-06T08:22:19.1540966Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-06T08:22:40.9261935Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-06T08:22:43.7984965Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-06T08:22:44.4623116Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-06T08:22:44.4914831Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-06T08:22:45.1314417Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-06T08:22:45.1593415Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-06T08:22:45.8883002Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-06T08:22:45.9287995Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-06T08:22:46.9642954Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-06T08:22:47.4276232Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-06T08:22:48.5123750Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-06T08:22:48.5489992Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-06T08:22:49.2231285Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-06T08:22:49.2514578Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-06T08:22:52.7199330Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-06T08:22:52.7910480Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-06T08:22:53.4556364Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-06T08:22:54.8165823Z ✔ [5/27] Built Cache.Cli (866ms)
+2026-12-06T08:22:54.9484166Z ✔ [6/27] Built Cache.Lean (892ms)
+2026-12-06T08:22:55.0574471Z ✔ [7/27] Built Cache.Cli:c.o (162ms)
+2026-12-06T08:22:55.0574746Z ✔ [8/27] Built Cache.Lean:c.o (158ms)
+2026-12-06T08:22:55.4955319Z ✔ [9/27] Built Batteries.Tactic.OpenPrivate (1.3s)
+2026-12-06T08:22:55.4956159Z ✔ [10/27] Built Cache.Infra (1.3s)
+2026-12-06T08:22:55.7148270Z ✔ [11/27] Built Cache.Infra:c.o (164ms)
+2026-12-06T08:22:57.0292774Z ✔ [12/27] Built Cache.IO (1.5s)
+2026-12-06T08:22:57.0293222Z ✔ [13/27] Built Batteries.Tactic.OpenPrivate:c.o (1.5s)
+2026-12-06T08:22:58.2351209Z ✔ [14/27] Built Cache.Hashing (1.2s)
+2026-12-06T08:22:58.2351604Z ✔ [15/27] Built Cache.IO:c.o (1.1s)
+2026-12-06T08:23:00.1016438Z ✔ [16/27] Built Cache.Requests (1.9s)
+2026-12-06T08:23:00.1016877Z ✔ [17/27] Built Cache.Hashing:c.o (1.9s)
+2026-12-06T08:23:01.1924015Z ✔ [18/27] Built Cache.Marker (1.0s)
+2026-12-06T08:23:02.0677716Z ✔ [19/27] Built Cache.Requests:c.o (1.0s)
+2026-12-06T08:23:02.2865835Z ✔ [20/27] Built Cache.Query (1.1s)
+2026-12-06T08:23:02.2866251Z ✔ [21/27] Built Cache.Marker:c.o (1.1s)
+2026-12-06T08:23:03.2711404Z ✔ [22/27] Built Cache.Warning (986ms)
+2026-12-06T08:23:04.5848470Z ✔ [23/27] Built Cache.Query:c.o (953ms)
+2026-12-06T08:23:04.5848741Z ✔ [24/27] Built Cache.Main (1.3s)
+2026-12-06T08:23:04.5850635Z ✔ [25/27] Built Cache.Warning:c.o (1.3s)
+2026-12-06T08:23:05.2421530Z ✔ [26/27] Built Cache.Main:c.o (594ms)
+2026-12-06T08:23:06.5575375Z ✔ [27/27] Built cache:exe (1.3s)
+2026-12-06T08:23:14.8153923Z Current branch: HEAD
+2026-12-06T08:23:14.8154185Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-06T08:23:14.8154647Z Attempting to download 906 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-06T08:23:15.2386948Z 
+2026-12-06T08:23:15.3388087Z Downloaded: 1 file(s) [attempted 1/906 = 0%, 147 KB/s], Decompressed: 0
+2026-12-06T08:23:15.4526149Z Downloaded: 41 file(s) [attempted 41/906 = 4%, 205 KB/s], Decompressed: 15
+2026-12-06T08:23:15.5561932Z Downloaded: 113 file(s) [attempted 113/906 = 12%, 1444 KB/s], Decompressed: 46
+2026-12-06T08:23:15.6944298Z Downloaded: 206 file(s) [attempted 206/906 = 22%, 545 KB/s], Decompressed: 76
+2026-12-06T08:23:15.7991056Z Downloaded: 263 file(s) [attempted 263/906 = 29%, 9531 KB/s], Decompressed: 145
+2026-12-06T08:23:15.9471719Z Downloaded: 352 file(s) [attempted 352/906 = 38%, 3647 KB/s], Decompressed: 145
+2026-12-06T08:23:16.0544067Z Downloaded: 403 file(s) [attempted 403/906 = 44%, 5975 KB/s], Decompressed: 145
+2026-12-06T08:23:16.1550575Z Downloaded: 475 file(s) [attempted 475/906 = 52%, 3009 KB/s], Decompressed: 263
+2026-12-06T08:23:16.2664432Z Downloaded: 549 file(s) [attempted 549/906 = 60%, 4198 KB/s], Decompressed: 263
+2026-12-06T08:23:16.3970315Z Downloaded: 615 file(s) [attempted 615/906 = 67%, 490 KB/s], Decompressed: 263
+2026-12-06T08:23:16.4879479Z Downloaded: 685 file(s) [attempted 685/906 = 75%, 276 KB/s], Decompressed: 263
+2026-12-06T08:23:16.6079022Z Downloaded: 764 file(s) [attempted 764/906 = 84%, 197 KB/s], Decompressed: 263
+2026-12-06T08:23:16.7052222Z Downloaded: 796 file(s) [attempted 796/906 = 87%, 136 KB/s], Decompressed: 263
+2026-12-06T08:23:16.9512088Z Downloaded: 833 file(s) [attempted 833/906 = 91%, 3178 KB/s], Decompressed: 475
+2026-12-06T08:23:16.9824887Z Downloaded: 875 file(s) [attempted 875/906 = 96%, 186 KB/s], Decompressed: 475
+2026-12-06T08:23:16.9825691Z Downloaded: 906 file(s) [attempted 906/906 = 100%, 186 KB/s], Decompressed: 475
+2026-12-06T08:23:18.0506916Z Decompressed 906 file(s)
+2026-12-06T08:23:18.0507144Z Already decompressed 906 file(s)
+2026-12-06T08:23:18.4227540Z ##[group]Run lake.exe env python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-thirteen-fingerprint.py" fingerprints check
+2026-12-06T08:23:18.4228224Z [36;1mlake.exe env python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-native-thirteen-fingerprint.py" fingerprints check[0m
+2026-12-06T08:23:18.4228625Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T08:23:18.4252942Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T08:23:18.4253123Z env:
+2026-12-06T08:23:18.4253225Z   PYTHONUTF8: 1
+2026-12-06T08:23:18.4253341Z ##[endgroup]
+2026-12-06T08:23:19.8768470Z ##[group]ThirteenWordOrbitCore
+2026-12-06T08:23:19.8768796Z + lean -j1 -o ThirteenWordOrbitCore.olean ThirteenWordOrbitCore.lean
+2026-12-06T08:23:19.8769130Z 7d2316a07361f2003ad4fe0e9d8c89f1c8edabdcd5cc6575d342322d87dbfff4  ThirteenWordOrbitCore.lean
+2026-12-06T08:23:20.4234276Z 'Erdos132.ThirteenWordOrbit.site_law' depends on axioms: [propext, Quot.sound]
+2026-12-06T08:23:20.4234671Z 'Erdos132.ThirteenWordOrbit.palette_law' depends on axioms: [propext, Quot.sound]
+2026-12-06T08:23:20.4235076Z 'Erdos132.ThirteenWordOrbit.edge_law' depends on axioms: [propext, Quot.sound]
+2026-12-06T08:23:20.4454931Z Axiom audit passed for ThirteenWordOrbitCore.lean
+2026-12-06T08:23:20.4487317Z Lean exit 0
+2026-12-06T08:23:20.4487901Z ##[endgroup]
+2026-12-06T08:23:20.4492412Z ##[group]ThirteenOrbitRepresentatives
+2026-12-06T08:23:20.4492824Z + lean -j1 -o ThirteenOrbitRepresentatives.olean ThirteenOrbitRepresentatives.lean
+2026-12-06T08:23:20.4493201Z 9ec8ba84abcd90f51627a03a5d0297a045f3821a1b21bb6eeff7b89e1a20c4c3  ThirteenOrbitRepresentatives.lean
+2026-12-06T08:23:22.7072583Z 'Erdos132.ThirteenWordOrbit.lookup324' depends on axioms: [propext]
+2026-12-06T08:23:22.7303091Z Axiom audit passed for ThirteenOrbitRepresentatives.lean
+2026-12-06T08:23:22.7337415Z Lean exit 0
+2026-12-06T08:23:22.7337896Z ##[endgroup]
+2026-12-06T08:23:22.7341816Z ##[group]ThirteenDegreeMoments
+2026-12-06T08:23:22.7342136Z + lean -j1 -o ThirteenDegreeMoments.olean ThirteenDegreeMoments.lean
+2026-12-06T08:23:22.7342624Z e6dbdb96955fa0a81de6ac81aa6120086b102e6707b79fbd844b2235c6078144  ThirteenDegreeMoments.lean
+2026-12-06T08:23:25.0093634Z 
+2026-12-06T08:23:25.0320470Z Axiom audit passed for ThirteenDegreeMoments.lean
+2026-12-06T08:23:25.0361942Z Lean exit 0
+2026-12-06T08:23:25.0362344Z ##[endgroup]
+2026-12-06T08:23:25.0367475Z ##[group]ThirteenFingerprint
+2026-12-06T08:23:25.0367728Z + lean -j1 -o ThirteenFingerprint.olean ThirteenFingerprint.lean
+2026-12-06T08:23:25.0368036Z bbeda2212cc502c570464231dae2f3e9f6037c24672d568eb6c77a0d1c54c5e1  ThirteenFingerprint.lean
+2026-12-06T08:23:27.5731281Z 'Erdos132.ThirteenFingerprint.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T08:23:27.5958399Z Axiom audit passed for ThirteenFingerprint.lean
+2026-12-06T08:23:27.5995642Z Lean exit 0
+2026-12-06T08:23:27.5996052Z ##[endgroup]
+2026-12-06T08:23:27.5999966Z ##[group]ThirteenFingerprint00
+2026-12-06T08:23:27.6000255Z + lean -j1 -o ThirteenFingerprint00.olean ThirteenFingerprint00.lean
+2026-12-06T08:23:27.6000565Z 7ebd14976d172d9e972fa11ee62323dc7e38231741689c0d84a45da6088be445  ThirteenFingerprint00.lean
+2026-12-06T08:23:38.1639690Z ThirteenFingerprint00.lean:10:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1640075Z 
+2026-12-06T08:23:38.1640267Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1640755Z ThirteenFingerprint00.lean:13:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1641073Z 
+2026-12-06T08:23:38.1641257Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1641717Z ThirteenFingerprint00.lean:16:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1641996Z 
+2026-12-06T08:23:38.1643916Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1644499Z ThirteenFingerprint00.lean:19:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1644812Z 
+2026-12-06T08:23:38.1645001Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1645483Z ThirteenFingerprint00.lean:22:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1645780Z 
+2026-12-06T08:23:38.1645975Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1646455Z ThirteenFingerprint00.lean:25:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1646766Z 
+2026-12-06T08:23:38.1646948Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1647432Z ThirteenFingerprint00.lean:28:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1647741Z 
+2026-12-06T08:23:38.1647914Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1648416Z ThirteenFingerprint00.lean:31:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1648702Z 
+2026-12-06T08:23:38.1648884Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1649370Z ThirteenFingerprint00.lean:34:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1649701Z 
+2026-12-06T08:23:38.1649893Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1650533Z ThirteenFingerprint00.lean:37:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1650865Z 
+2026-12-06T08:23:38.1651020Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1651349Z ThirteenFingerprint00.lean:40:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1651539Z 
+2026-12-06T08:23:38.1651666Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1651981Z ThirteenFingerprint00.lean:43:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1652202Z 
+2026-12-06T08:23:38.1652322Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1652633Z ThirteenFingerprint00.lean:46:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1652826Z 
+2026-12-06T08:23:38.1652951Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1653263Z ThirteenFingerprint00.lean:49:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1653451Z 
+2026-12-06T08:23:38.1653581Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1653886Z ThirteenFingerprint00.lean:52:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1654080Z 
+2026-12-06T08:23:38.1654197Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1654504Z ThirteenFingerprint00.lean:55:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1654703Z 
+2026-12-06T08:23:38.1654826Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1655133Z ThirteenFingerprint00.lean:58:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1655412Z 
+2026-12-06T08:23:38.1655591Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1656059Z ThirteenFingerprint00.lean:61:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1657021Z 
+2026-12-06T08:23:38.1657210Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1657685Z ThirteenFingerprint00.lean:64:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1657978Z 
+2026-12-06T08:23:38.1658156Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1658657Z ThirteenFingerprint00.lean:67:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1658968Z 
+2026-12-06T08:23:38.1659160Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1659672Z ThirteenFingerprint00.lean:70:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1660000Z 
+2026-12-06T08:23:38.1660191Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1660686Z ThirteenFingerprint00.lean:73:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1660985Z 
+2026-12-06T08:23:38.1661158Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1661645Z ThirteenFingerprint00.lean:76:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1661954Z 
+2026-12-06T08:23:38.1662144Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1662643Z ThirteenFingerprint00.lean:79:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1662954Z 
+2026-12-06T08:23:38.1663147Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1663733Z ThirteenFingerprint00.lean:82:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:38.1664067Z 
+2026-12-06T08:23:38.1664263Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:38.1664815Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint00.certified' depends on axioms: [propext,
+2026-12-06T08:23:38.1665250Z  Classical.choice,
+2026-12-06T08:23:38.1665426Z  Quot.sound]
+2026-12-06T08:23:38.1870714Z Axiom audit passed for ThirteenFingerprint00.lean
+2026-12-06T08:23:38.1910044Z Lean exit 0
+2026-12-06T08:23:38.1910497Z ##[endgroup]
+2026-12-06T08:23:38.1914636Z ##[group]ThirteenFingerprint01
+2026-12-06T08:23:38.1914872Z + lean -j1 -o ThirteenFingerprint01.olean ThirteenFingerprint01.lean
+2026-12-06T08:23:38.1915201Z 9acb378e4e9f1e88b2efa226b0e7e0b99e8154f41ee992df256d552a542d52d5  ThirteenFingerprint01.lean
+2026-12-06T08:23:48.6431552Z ThirteenFingerprint01.lean:10:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6431948Z 
+2026-12-06T08:23:48.6432154Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6432666Z ThirteenFingerprint01.lean:13:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6432963Z 
+2026-12-06T08:23:48.6433146Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6433600Z ThirteenFingerprint01.lean:16:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6433931Z 
+2026-12-06T08:23:48.6434106Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6434717Z ThirteenFingerprint01.lean:19:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6435011Z 
+2026-12-06T08:23:48.6435194Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6435512Z ThirteenFingerprint01.lean:22:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6435707Z 
+2026-12-06T08:23:48.6436056Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6436372Z ThirteenFingerprint01.lean:25:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6436569Z 
+2026-12-06T08:23:48.6436688Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6437009Z ThirteenFingerprint01.lean:28:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6437200Z 
+2026-12-06T08:23:48.6437326Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6437639Z ThirteenFingerprint01.lean:31:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6437836Z 
+2026-12-06T08:23:48.6437958Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6438269Z ThirteenFingerprint01.lean:34:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6438463Z 
+2026-12-06T08:23:48.6438584Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6438904Z ThirteenFingerprint01.lean:37:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6439094Z 
+2026-12-06T08:23:48.6439222Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6439536Z ThirteenFingerprint01.lean:40:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6439726Z 
+2026-12-06T08:23:48.6439851Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6440167Z ThirteenFingerprint01.lean:43:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6440533Z 
+2026-12-06T08:23:48.6440668Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6440984Z ThirteenFingerprint01.lean:46:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6441181Z 
+2026-12-06T08:23:48.6441307Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6441625Z ThirteenFingerprint01.lean:49:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6441814Z 
+2026-12-06T08:23:48.6441939Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6442249Z ThirteenFingerprint01.lean:52:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6442444Z 
+2026-12-06T08:23:48.6442561Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6442874Z ThirteenFingerprint01.lean:55:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6443135Z 
+2026-12-06T08:23:48.6443335Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6443649Z ThirteenFingerprint01.lean:58:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6443841Z 
+2026-12-06T08:23:48.6443968Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6444276Z ThirteenFingerprint01.lean:61:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6444469Z 
+2026-12-06T08:23:48.6444586Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6444902Z ThirteenFingerprint01.lean:64:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6445097Z 
+2026-12-06T08:23:48.6445225Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6445540Z ThirteenFingerprint01.lean:67:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6445729Z 
+2026-12-06T08:23:48.6445914Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6446227Z ThirteenFingerprint01.lean:70:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6446420Z 
+2026-12-06T08:23:48.6446537Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6446851Z ThirteenFingerprint01.lean:73:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6447045Z 
+2026-12-06T08:23:48.6447166Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6447657Z ThirteenFingerprint01.lean:76:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6447953Z 
+2026-12-06T08:23:48.6448138Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6448623Z ThirteenFingerprint01.lean:79:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6448931Z 
+2026-12-06T08:23:48.6449118Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6449597Z ThirteenFingerprint01.lean:82:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:48.6449901Z 
+2026-12-06T08:23:48.6450072Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:48.6450616Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint01.certified' depends on axioms: [propext,
+2026-12-06T08:23:48.6451039Z  Classical.choice,
+2026-12-06T08:23:48.6451214Z  Quot.sound]
+2026-12-06T08:23:48.6664370Z Axiom audit passed for ThirteenFingerprint01.lean
+2026-12-06T08:23:48.6705167Z Lean exit 0
+2026-12-06T08:23:48.6705787Z ##[endgroup]
+2026-12-06T08:23:48.6709703Z ##[group]ThirteenFingerprint02
+2026-12-06T08:23:48.6710015Z + lean -j1 -o ThirteenFingerprint02.olean ThirteenFingerprint02.lean
+2026-12-06T08:23:48.6710399Z 1eb0cb5b7a2eeb9172c905e98674dcb5a14e2a2c5e0b625f02115ac1536b4f45  ThirteenFingerprint02.lean
+2026-12-06T08:23:59.4890413Z ThirteenFingerprint02.lean:10:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4890840Z 
+2026-12-06T08:23:59.4891061Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4891624Z ThirteenFingerprint02.lean:13:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4891969Z 
+2026-12-06T08:23:59.4892184Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4892727Z ThirteenFingerprint02.lean:16:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4893065Z 
+2026-12-06T08:23:59.4893306Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4893845Z ThirteenFingerprint02.lean:19:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4894188Z 
+2026-12-06T08:23:59.4894401Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4894933Z ThirteenFingerprint02.lean:22:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4895258Z 
+2026-12-06T08:23:59.4895447Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4895975Z ThirteenFingerprint02.lean:25:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4896298Z 
+2026-12-06T08:23:59.4896501Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4897022Z ThirteenFingerprint02.lean:28:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4897350Z 
+2026-12-06T08:23:59.4897543Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4899012Z ThirteenFingerprint02.lean:31:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4899368Z 
+2026-12-06T08:23:59.4899573Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4900105Z ThirteenFingerprint02.lean:34:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4900421Z 
+2026-12-06T08:23:59.4900628Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4901168Z ThirteenFingerprint02.lean:37:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4901509Z 
+2026-12-06T08:23:59.4901717Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4902272Z ThirteenFingerprint02.lean:40:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4902618Z 
+2026-12-06T08:23:59.4902818Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4903365Z ThirteenFingerprint02.lean:43:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4903710Z 
+2026-12-06T08:23:59.4903916Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4904455Z ThirteenFingerprint02.lean:46:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4904791Z 
+2026-12-06T08:23:59.4904996Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4905540Z ThirteenFingerprint02.lean:49:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4905888Z 
+2026-12-06T08:23:59.4906091Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4907213Z ThirteenFingerprint02.lean:52:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4907560Z 
+2026-12-06T08:23:59.4907772Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4908293Z ThirteenFingerprint02.lean:55:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4908624Z 
+2026-12-06T08:23:59.4908825Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4909375Z ThirteenFingerprint02.lean:58:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4909709Z 
+2026-12-06T08:23:59.4909907Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4910442Z ThirteenFingerprint02.lean:61:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4910790Z 
+2026-12-06T08:23:59.4910993Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4911533Z ThirteenFingerprint02.lean:64:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4911862Z 
+2026-12-06T08:23:59.4912068Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4912591Z ThirteenFingerprint02.lean:67:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4912921Z 
+2026-12-06T08:23:59.4913116Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4913643Z ThirteenFingerprint02.lean:70:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4913974Z 
+2026-12-06T08:23:59.4914167Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4914700Z ThirteenFingerprint02.lean:73:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4915025Z 
+2026-12-06T08:23:59.4915229Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4915875Z ThirteenFingerprint02.lean:76:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4916169Z 
+2026-12-06T08:23:59.4916349Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4916861Z ThirteenFingerprint02.lean:79:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4917192Z 
+2026-12-06T08:23:59.4917391Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4917954Z ThirteenFingerprint02.lean:82:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:23:59.4918295Z 
+2026-12-06T08:23:59.4918507Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:23:59.4919103Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint02.certified' depends on axioms: [propext,
+2026-12-06T08:23:59.4919562Z  Classical.choice,
+2026-12-06T08:23:59.4919746Z  Quot.sound]
+2026-12-06T08:23:59.5134999Z Axiom audit passed for ThirteenFingerprint02.lean
+2026-12-06T08:23:59.5178719Z Lean exit 0
+2026-12-06T08:23:59.5179256Z ##[endgroup]
+2026-12-06T08:23:59.5184093Z ##[group]ThirteenFingerprint03
+2026-12-06T08:23:59.5184488Z + lean -j1 -o ThirteenFingerprint03.olean ThirteenFingerprint03.lean
+2026-12-06T08:23:59.5184895Z 57895ad22ec9110368947c540c208d3cc72daaf9d07fc7226f1f006f74b65a97  ThirteenFingerprint03.lean
+2026-12-06T08:24:11.1858393Z ThirteenFingerprint03.lean:10:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1858773Z 
+2026-12-06T08:24:11.1858986Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1859505Z ThirteenFingerprint03.lean:13:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1860081Z 
+2026-12-06T08:24:11.1860281Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1860801Z ThirteenFingerprint03.lean:16:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1861118Z 
+2026-12-06T08:24:11.1861310Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1861844Z ThirteenFingerprint03.lean:19:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1862153Z 
+2026-12-06T08:24:11.1862351Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1862851Z ThirteenFingerprint03.lean:22:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1863167Z 
+2026-12-06T08:24:11.1863355Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1863862Z ThirteenFingerprint03.lean:25:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1864183Z 
+2026-12-06T08:24:11.1864380Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1864882Z ThirteenFingerprint03.lean:28:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1865195Z 
+2026-12-06T08:24:11.1865390Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1865901Z ThirteenFingerprint03.lean:31:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1866214Z 
+2026-12-06T08:24:11.1866399Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1866898Z ThirteenFingerprint03.lean:34:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1867197Z 
+2026-12-06T08:24:11.1867376Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1867933Z ThirteenFingerprint03.lean:37:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1868194Z 
+2026-12-06T08:24:11.1868495Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1868879Z ThirteenFingerprint03.lean:40:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1869075Z 
+2026-12-06T08:24:11.1869193Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1869505Z ThirteenFingerprint03.lean:43:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1869698Z 
+2026-12-06T08:24:11.1869817Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1870140Z ThirteenFingerprint03.lean:46:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1870332Z 
+2026-12-06T08:24:11.1870455Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1870764Z ThirteenFingerprint03.lean:49:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1870951Z 
+2026-12-06T08:24:11.1871074Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1871385Z ThirteenFingerprint03.lean:52:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1871581Z 
+2026-12-06T08:24:11.1871696Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1872009Z ThirteenFingerprint03.lean:55:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1872197Z 
+2026-12-06T08:24:11.1872318Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1872777Z ThirteenFingerprint03.lean:58:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1873139Z 
+2026-12-06T08:24:11.1873318Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1873791Z ThirteenFingerprint03.lean:61:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1874087Z 
+2026-12-06T08:24:11.1874264Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1874731Z ThirteenFingerprint03.lean:64:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1875025Z 
+2026-12-06T08:24:11.1875207Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1875691Z ThirteenFingerprint03.lean:67:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1875984Z 
+2026-12-06T08:24:11.1876179Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1876676Z ThirteenFingerprint03.lean:70:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1876996Z 
+2026-12-06T08:24:11.1877185Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1877689Z ThirteenFingerprint03.lean:73:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1877986Z 
+2026-12-06T08:24:11.1878172Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1878630Z ThirteenFingerprint03.lean:76:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1878933Z 
+2026-12-06T08:24:11.1879121Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1879604Z ThirteenFingerprint03.lean:79:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1879909Z 
+2026-12-06T08:24:11.1880097Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1880581Z ThirteenFingerprint03.lean:82:16: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:11.1880872Z 
+2026-12-06T08:24:11.1881151Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:11.1881694Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint03.certified' depends on axioms: [propext,
+2026-12-06T08:24:11.1882119Z  Classical.choice,
+2026-12-06T08:24:11.1882291Z  Quot.sound]
+2026-12-06T08:24:11.2083509Z Axiom audit passed for ThirteenFingerprint03.lean
+2026-12-06T08:24:11.2121986Z Lean exit 0
+2026-12-06T08:24:11.2122658Z ##[endgroup]
+2026-12-06T08:24:11.2127197Z ##[group]ThirteenFingerprint04
+2026-12-06T08:24:11.2127644Z + lean -j1 -o ThirteenFingerprint04.olean ThirteenFingerprint04.lean
+2026-12-06T08:24:11.2128186Z c3cfc91fbad8e77a99961dbfaee05c1ffb49219b0cc9617d7b4434123d5a0744  ThirteenFingerprint04.lean
+2026-12-06T08:24:21.9872122Z ThirteenFingerprint04.lean:10:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9872402Z 
+2026-12-06T08:24:21.9872640Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9873114Z ThirteenFingerprint04.lean:13:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9873405Z 
+2026-12-06T08:24:21.9873577Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9874016Z ThirteenFingerprint04.lean:16:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9874294Z 
+2026-12-06T08:24:21.9874454Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9874924Z ThirteenFingerprint04.lean:19:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9875116Z 
+2026-12-06T08:24:21.9875502Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9875809Z ThirteenFingerprint04.lean:22:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9875995Z 
+2026-12-06T08:24:21.9876124Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9876432Z ThirteenFingerprint04.lean:25:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9876625Z 
+2026-12-06T08:24:21.9876741Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9877046Z ThirteenFingerprint04.lean:28:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9877238Z 
+2026-12-06T08:24:21.9877361Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9877668Z ThirteenFingerprint04.lean:31:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9877855Z 
+2026-12-06T08:24:21.9877978Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9878289Z ThirteenFingerprint04.lean:34:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9878485Z 
+2026-12-06T08:24:21.9878600Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9878906Z ThirteenFingerprint04.lean:37:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9879096Z 
+2026-12-06T08:24:21.9879211Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9879526Z ThirteenFingerprint04.lean:40:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9879712Z 
+2026-12-06T08:24:21.9879837Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9880149Z ThirteenFingerprint04.lean:43:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9880341Z 
+2026-12-06T08:24:21.9880457Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9881604Z ThirteenFingerprint04.lean:46:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9881805Z 
+2026-12-06T08:24:21.9881921Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9882233Z ThirteenFingerprint04.lean:49:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9882419Z 
+2026-12-06T08:24:21.9882563Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9882867Z ThirteenFingerprint04.lean:52:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9883057Z 
+2026-12-06T08:24:21.9883171Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9883516Z ThirteenFingerprint04.lean:55:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9883797Z 
+2026-12-06T08:24:21.9883920Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9884222Z ThirteenFingerprint04.lean:58:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9884404Z 
+2026-12-06T08:24:21.9884525Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9884825Z ThirteenFingerprint04.lean:61:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9885014Z 
+2026-12-06T08:24:21.9885130Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9885431Z ThirteenFingerprint04.lean:64:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9885710Z 
+2026-12-06T08:24:21.9885824Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9886130Z ThirteenFingerprint04.lean:67:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9886315Z 
+2026-12-06T08:24:21.9886460Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9886766Z ThirteenFingerprint04.lean:70:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9886956Z 
+2026-12-06T08:24:21.9887070Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9887371Z ThirteenFingerprint04.lean:73:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9887581Z 
+2026-12-06T08:24:21.9887758Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9888227Z ThirteenFingerprint04.lean:76:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9888516Z 
+2026-12-06T08:24:21.9888695Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9889163Z ThirteenFingerprint04.lean:79:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9889455Z 
+2026-12-06T08:24:21.9889638Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9890104Z ThirteenFingerprint04.lean:82:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:21.9890396Z 
+2026-12-06T08:24:21.9890576Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:21.9891104Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint04.certified' depends on axioms: [propext,
+2026-12-06T08:24:21.9891537Z  Classical.choice,
+2026-12-06T08:24:21.9891710Z  Quot.sound]
+2026-12-06T08:24:22.0098750Z Axiom audit passed for ThirteenFingerprint04.lean
+2026-12-06T08:24:22.0135991Z Lean exit 0
+2026-12-06T08:24:22.0136467Z ##[endgroup]
+2026-12-06T08:24:22.0140586Z ##[group]ThirteenFingerprint05
+2026-12-06T08:24:22.0140814Z + lean -j1 -o ThirteenFingerprint05.olean ThirteenFingerprint05.lean
+2026-12-06T08:24:22.0141305Z 4425a1c2062c6526c4b826518215bca1ccfe96ab2a5614026fd0bf2ed9372193  ThirteenFingerprint05.lean
+2026-12-06T08:24:32.9116483Z ThirteenFingerprint05.lean:10:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9116748Z 
+2026-12-06T08:24:32.9116962Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9117294Z ThirteenFingerprint05.lean:13:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9117496Z 
+2026-12-06T08:24:32.9117621Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9117944Z ThirteenFingerprint05.lean:16:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9118158Z 
+2026-12-06T08:24:32.9118286Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9118609Z ThirteenFingerprint05.lean:19:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9118805Z 
+2026-12-06T08:24:32.9118922Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9119228Z ThirteenFingerprint05.lean:22:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9119420Z 
+2026-12-06T08:24:32.9119539Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9119850Z ThirteenFingerprint05.lean:25:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9120037Z 
+2026-12-06T08:24:32.9120156Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9120700Z ThirteenFingerprint05.lean:28:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9120885Z 
+2026-12-06T08:24:32.9121009Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9121318Z ThirteenFingerprint05.lean:31:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9121509Z 
+2026-12-06T08:24:32.9121625Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9121930Z ThirteenFingerprint05.lean:34:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9122122Z 
+2026-12-06T08:24:32.9122243Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9122550Z ThirteenFingerprint05.lean:37:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9122734Z 
+2026-12-06T08:24:32.9122856Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9123162Z ThirteenFingerprint05.lean:40:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9123366Z 
+2026-12-06T08:24:32.9123490Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9123797Z ThirteenFingerprint05.lean:43:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9123994Z 
+2026-12-06T08:24:32.9124116Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9124425Z ThirteenFingerprint05.lean:46:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9124612Z 
+2026-12-06T08:24:32.9124736Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9125042Z ThirteenFingerprint05.lean:49:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9125239Z 
+2026-12-06T08:24:32.9125367Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9125699Z ThirteenFingerprint05.lean:52:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9126044Z 
+2026-12-06T08:24:32.9126191Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9126514Z ThirteenFingerprint05.lean:55:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9126708Z 
+2026-12-06T08:24:32.9126832Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9127137Z ThirteenFingerprint05.lean:58:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9127328Z 
+2026-12-06T08:24:32.9127444Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9127747Z ThirteenFingerprint05.lean:61:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9128066Z 
+2026-12-06T08:24:32.9128191Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9128496Z ThirteenFingerprint05.lean:64:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9128681Z 
+2026-12-06T08:24:32.9128803Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9129112Z ThirteenFingerprint05.lean:67:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9129306Z 
+2026-12-06T08:24:32.9129422Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9129758Z ThirteenFingerprint05.lean:70:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9129973Z 
+2026-12-06T08:24:32.9130094Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9130462Z ThirteenFingerprint05.lean:73:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9130647Z 
+2026-12-06T08:24:32.9130769Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9131076Z ThirteenFingerprint05.lean:76:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9131266Z 
+2026-12-06T08:24:32.9131383Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9131691Z ThirteenFingerprint05.lean:79:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9131884Z 
+2026-12-06T08:24:32.9131999Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9132384Z ThirteenFingerprint05.lean:82:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:32.9132664Z 
+2026-12-06T08:24:32.9132848Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:32.9133361Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint05.certified' depends on axioms: [propext,
+2026-12-06T08:24:32.9133764Z  Classical.choice,
+2026-12-06T08:24:32.9133932Z  Quot.sound]
+2026-12-06T08:24:32.9359320Z Axiom audit passed for ThirteenFingerprint05.lean
+2026-12-06T08:24:32.9409832Z Lean exit 0
+2026-12-06T08:24:32.9410757Z ##[endgroup]
+2026-12-06T08:24:32.9415153Z ##[group]ThirteenFingerprint06
+2026-12-06T08:24:32.9415494Z + lean -j1 -o ThirteenFingerprint06.olean ThirteenFingerprint06.lean
+2026-12-06T08:24:32.9416037Z 3f1ad5c38bbf1c06bb0056b0bf01f27e890cf2f4a7f56fcd91637c144a90d577  ThirteenFingerprint06.lean
+2026-12-06T08:24:43.1630674Z ThirteenFingerprint06.lean:10:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1630966Z 
+2026-12-06T08:24:43.1631131Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1631529Z ThirteenFingerprint06.lean:13:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1631737Z 
+2026-12-06T08:24:43.1632161Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1632515Z ThirteenFingerprint06.lean:16:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1632732Z 
+2026-12-06T08:24:43.1632869Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1633217Z ThirteenFingerprint06.lean:19:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1633434Z 
+2026-12-06T08:24:43.1633580Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1633928Z ThirteenFingerprint06.lean:22:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1634125Z 
+2026-12-06T08:24:43.1634276Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1634621Z ThirteenFingerprint06.lean:25:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1634839Z 
+2026-12-06T08:24:43.1634971Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1635306Z ThirteenFingerprint06.lean:28:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1635534Z 
+2026-12-06T08:24:43.1635684Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1636024Z ThirteenFingerprint06.lean:31:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1636214Z 
+2026-12-06T08:24:43.1636374Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1636733Z ThirteenFingerprint06.lean:34:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1637078Z 
+2026-12-06T08:24:43.1637198Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1637570Z ThirteenFingerprint06.lean:37:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1637765Z 
+2026-12-06T08:24:43.1637913Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1638279Z ThirteenFingerprint06.lean:40:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1638497Z 
+2026-12-06T08:24:43.1638625Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1638962Z ThirteenFingerprint06.lean:43:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1639187Z 
+2026-12-06T08:24:43.1639315Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1639675Z ThirteenFingerprint06.lean:46:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1639866Z 
+2026-12-06T08:24:43.1640021Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1640372Z ThirteenFingerprint06.lean:49:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1640589Z 
+2026-12-06T08:24:43.1640712Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1641184Z ThirteenFingerprint06.lean:52:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1641402Z 
+2026-12-06T08:24:43.1641530Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1641896Z ThirteenFingerprint06.lean:55:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1642094Z 
+2026-12-06T08:24:43.1642240Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1642579Z ThirteenFingerprint06.lean:58:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1642805Z 
+2026-12-06T08:24:43.1643015Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1643362Z ThirteenFingerprint06.lean:61:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1643573Z 
+2026-12-06T08:24:43.1643706Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1644076Z ThirteenFingerprint06.lean:64:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1644273Z 
+2026-12-06T08:24:43.1644412Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1644766Z ThirteenFingerprint06.lean:67:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1644981Z 
+2026-12-06T08:24:43.1645111Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1645483Z ThirteenFingerprint06.lean:70:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1645811Z 
+2026-12-06T08:24:43.1646002Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1646522Z ThirteenFingerprint06.lean:73:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1646841Z 
+2026-12-06T08:24:43.1647064Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1647584Z ThirteenFingerprint06.lean:76:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1647899Z 
+2026-12-06T08:24:43.1648097Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1648631Z ThirteenFingerprint06.lean:79:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1649092Z 
+2026-12-06T08:24:43.1649294Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1649883Z ThirteenFingerprint06.lean:82:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:43.1650213Z 
+2026-12-06T08:24:43.1650440Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:43.1651003Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint06.certified' depends on axioms: [propext,
+2026-12-06T08:24:43.1651437Z  Classical.choice,
+2026-12-06T08:24:43.1651643Z  Quot.sound]
+2026-12-06T08:24:43.1856712Z Axiom audit passed for ThirteenFingerprint06.lean
+2026-12-06T08:24:43.1892705Z Lean exit 0
+2026-12-06T08:24:43.1893332Z ##[endgroup]
+2026-12-06T08:24:43.1897046Z ##[group]ThirteenFingerprint07
+2026-12-06T08:24:43.1897499Z + lean -j1 -o ThirteenFingerprint07.olean ThirteenFingerprint07.lean
+2026-12-06T08:24:43.1898005Z 0068167222415111b153512e71680843d32f9ca09628f465d9f3f2f26a722568  ThirteenFingerprint07.lean
+2026-12-06T08:24:53.6433569Z ThirteenFingerprint07.lean:10:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6433887Z 
+2026-12-06T08:24:53.6434067Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6434487Z ThirteenFingerprint07.lean:13:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6434700Z 
+2026-12-06T08:24:53.6434856Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6435210Z ThirteenFingerprint07.lean:16:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6435461Z 
+2026-12-06T08:24:53.6435598Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6435970Z ThirteenFingerprint07.lean:19:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6436197Z 
+2026-12-06T08:24:53.6436344Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6436937Z ThirteenFingerprint07.lean:22:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6437137Z 
+2026-12-06T08:24:53.6437285Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6437642Z ThirteenFingerprint07.lean:25:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6437862Z 
+2026-12-06T08:24:53.6437993Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6438330Z ThirteenFingerprint07.lean:28:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6438560Z 
+2026-12-06T08:24:53.6438713Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6439062Z ThirteenFingerprint07.lean:31:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6439254Z 
+2026-12-06T08:24:53.6439413Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6439797Z ThirteenFingerprint07.lean:34:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6440020Z 
+2026-12-06T08:24:53.6440143Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6440536Z ThirteenFingerprint07.lean:37:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6440803Z 
+2026-12-06T08:24:53.6440956Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6441306Z ThirteenFingerprint07.lean:40:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6441505Z 
+2026-12-06T08:24:53.6441653Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6442116Z ThirteenFingerprint07.lean:43:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6442365Z 
+2026-12-06T08:24:53.6442500Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6442846Z ThirteenFingerprint07.lean:46:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6443077Z 
+2026-12-06T08:24:53.6443255Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6443617Z ThirteenFingerprint07.lean:49:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6443815Z 
+2026-12-06T08:24:53.6443957Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6444314Z ThirteenFingerprint07.lean:52:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6444671Z 
+2026-12-06T08:24:53.6444800Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6445144Z ThirteenFingerprint07.lean:55:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6445372Z 
+2026-12-06T08:24:53.6445523Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6445859Z ThirteenFingerprint07.lean:58:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6446068Z 
+2026-12-06T08:24:53.6446229Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6446575Z ThirteenFingerprint07.lean:61:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6446802Z 
+2026-12-06T08:24:53.6446935Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6447289Z ThirteenFingerprint07.lean:64:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6447532Z 
+2026-12-06T08:24:53.6447676Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6448124Z ThirteenFingerprint07.lean:67:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6448354Z 
+2026-12-06T08:24:53.6448587Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6449093Z ThirteenFingerprint07.lean:70:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6449422Z 
+2026-12-06T08:24:53.6449615Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6450137Z ThirteenFingerprint07.lean:73:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6450465Z 
+2026-12-06T08:24:53.6450704Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6451248Z ThirteenFingerprint07.lean:76:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6451571Z 
+2026-12-06T08:24:53.6451790Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6452396Z ThirteenFingerprint07.lean:79:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6452746Z 
+2026-12-06T08:24:53.6452952Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6453529Z ThirteenFingerprint07.lean:82:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:24:53.6453835Z 
+2026-12-06T08:24:53.6454074Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:24:53.6454646Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint07.certified' depends on axioms: [propext,
+2026-12-06T08:24:53.6455129Z  Classical.choice,
+2026-12-06T08:24:53.6455471Z  Quot.sound]
+2026-12-06T08:24:53.6656756Z Axiom audit passed for ThirteenFingerprint07.lean
+2026-12-06T08:24:53.6691399Z Lean exit 0
+2026-12-06T08:24:53.6691893Z ##[endgroup]
+2026-12-06T08:24:53.6695624Z ##[group]ThirteenFingerprint08
+2026-12-06T08:24:53.6695986Z + lean -j1 -o ThirteenFingerprint08.olean ThirteenFingerprint08.lean
+2026-12-06T08:24:53.6696339Z 4c145c05fc670caebd0ce2684a17a4bdc374ef7830666745f7ea1326b0cb18ab  ThirteenFingerprint08.lean
+2026-12-06T08:25:03.9128675Z ThirteenFingerprint08.lean:10:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9129062Z 
+2026-12-06T08:25:03.9129293Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9129832Z ThirteenFingerprint08.lean:13:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9130128Z 
+2026-12-06T08:25:03.9130335Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9131148Z ThirteenFingerprint08.lean:16:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9131499Z 
+2026-12-06T08:25:03.9131703Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9132296Z ThirteenFingerprint08.lean:19:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9132616Z 
+2026-12-06T08:25:03.9132833Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9133364Z ThirteenFingerprint08.lean:22:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9133704Z 
+2026-12-06T08:25:03.9133934Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9134474Z ThirteenFingerprint08.lean:25:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9134787Z 
+2026-12-06T08:25:03.9134979Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9135547Z ThirteenFingerprint08.lean:28:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9135845Z 
+2026-12-06T08:25:03.9136266Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9136785Z ThirteenFingerprint08.lean:31:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9137091Z 
+2026-12-06T08:25:03.9137307Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9137840Z ThirteenFingerprint08.lean:34:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9138170Z 
+2026-12-06T08:25:03.9138367Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9138900Z ThirteenFingerprint08.lean:37:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9154975Z 
+2026-12-06T08:25:03.9155196Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9155734Z ThirteenFingerprint08.lean:40:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9155953Z 
+2026-12-06T08:25:03.9156148Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9156626Z ThirteenFingerprint08.lean:43:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9156920Z 
+2026-12-06T08:25:03.9157094Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9157560Z ThirteenFingerprint08.lean:46:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9157892Z 
+2026-12-06T08:25:03.9158008Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9158314Z ThirteenFingerprint08.lean:49:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9158687Z 
+2026-12-06T08:25:03.9158802Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9159114Z ThirteenFingerprint08.lean:52:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9159299Z 
+2026-12-06T08:25:03.9159421Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9159724Z ThirteenFingerprint08.lean:55:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9159908Z 
+2026-12-06T08:25:03.9160031Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9160332Z ThirteenFingerprint08.lean:58:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9160526Z 
+2026-12-06T08:25:03.9160643Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9160944Z ThirteenFingerprint08.lean:61:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9161135Z 
+2026-12-06T08:25:03.9161285Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9161589Z ThirteenFingerprint08.lean:64:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9161773Z 
+2026-12-06T08:25:03.9161894Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9162195Z ThirteenFingerprint08.lean:67:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9162495Z 
+2026-12-06T08:25:03.9162667Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9163136Z ThirteenFingerprint08.lean:70:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9163436Z 
+2026-12-06T08:25:03.9163626Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9164110Z ThirteenFingerprint08.lean:73:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9164420Z 
+2026-12-06T08:25:03.9165308Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9165614Z ThirteenFingerprint08.lean:76:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9165803Z 
+2026-12-06T08:25:03.9165918Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9166221Z ThirteenFingerprint08.lean:79:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9166410Z 
+2026-12-06T08:25:03.9166534Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9166836Z ThirteenFingerprint08.lean:82:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:03.9167024Z 
+2026-12-06T08:25:03.9167142Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:03.9167476Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint08.certified' depends on axioms: [propext,
+2026-12-06T08:25:03.9167783Z  Classical.choice,
+2026-12-06T08:25:03.9167941Z  Quot.sound]
+2026-12-06T08:25:03.9367951Z Axiom audit passed for ThirteenFingerprint08.lean
+2026-12-06T08:25:03.9413535Z Lean exit 0
+2026-12-06T08:25:03.9414013Z ##[endgroup]
+2026-12-06T08:25:03.9418595Z ##[group]ThirteenFingerprint09
+2026-12-06T08:25:03.9418900Z + lean -j1 -o ThirteenFingerprint09.olean ThirteenFingerprint09.lean
+2026-12-06T08:25:03.9419417Z 5653876ba3f5817788f3aa5c9addea97418b652ffde90e08c01fdb74b26fdfce  ThirteenFingerprint09.lean
+2026-12-06T08:25:14.3328837Z ThirteenFingerprint09.lean:10:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3329205Z 
+2026-12-06T08:25:14.3329788Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3330251Z ThirteenFingerprint09.lean:13:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3330537Z 
+2026-12-06T08:25:14.3330720Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3331188Z ThirteenFingerprint09.lean:16:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3331479Z 
+2026-12-06T08:25:14.3331888Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3332347Z ThirteenFingerprint09.lean:19:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3332649Z 
+2026-12-06T08:25:14.3332831Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3333314Z ThirteenFingerprint09.lean:22:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3333627Z 
+2026-12-06T08:25:14.3333815Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3334305Z ThirteenFingerprint09.lean:25:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3334621Z 
+2026-12-06T08:25:14.3334795Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3335260Z ThirteenFingerprint09.lean:28:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3335564Z 
+2026-12-06T08:25:14.3335740Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3336185Z ThirteenFingerprint09.lean:31:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3336495Z 
+2026-12-06T08:25:14.3336659Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3337111Z ThirteenFingerprint09.lean:34:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3337402Z 
+2026-12-06T08:25:14.3337575Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3338241Z ThirteenFingerprint09.lean:37:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3338528Z 
+2026-12-06T08:25:14.3338710Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3339187Z ThirteenFingerprint09.lean:40:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3339460Z 
+2026-12-06T08:25:14.3339681Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3340129Z ThirteenFingerprint09.lean:43:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3340411Z 
+2026-12-06T08:25:14.3340590Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3341064Z ThirteenFingerprint09.lean:46:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3341344Z 
+2026-12-06T08:25:14.3341531Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3341988Z ThirteenFingerprint09.lean:49:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3342274Z 
+2026-12-06T08:25:14.3342445Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3342930Z ThirteenFingerprint09.lean:52:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3343221Z 
+2026-12-06T08:25:14.3343399Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3343869Z ThirteenFingerprint09.lean:55:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3344234Z 
+2026-12-06T08:25:14.3344425Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3344893Z ThirteenFingerprint09.lean:58:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3345189Z 
+2026-12-06T08:25:14.3345358Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3345814Z ThirteenFingerprint09.lean:61:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3346102Z 
+2026-12-06T08:25:14.3346288Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3346613Z ThirteenFingerprint09.lean:64:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3346795Z 
+2026-12-06T08:25:14.3346916Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3347220Z ThirteenFingerprint09.lean:67:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3347404Z 
+2026-12-06T08:25:14.3347528Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3347830Z ThirteenFingerprint09.lean:70:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3348021Z 
+2026-12-06T08:25:14.3348138Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3348442Z ThirteenFingerprint09.lean:73:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3348629Z 
+2026-12-06T08:25:14.3348752Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3349052Z ThirteenFingerprint09.lean:76:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3349233Z 
+2026-12-06T08:25:14.3349355Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3349656Z ThirteenFingerprint09.lean:79:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3349842Z 
+2026-12-06T08:25:14.3349957Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3350332Z ThirteenFingerprint09.lean:82:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:14.3350524Z 
+2026-12-06T08:25:14.3350647Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:14.3350972Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint09.certified' depends on axioms: [propext,
+2026-12-06T08:25:14.3351226Z  Classical.choice,
+2026-12-06T08:25:14.3351340Z  Quot.sound]
+2026-12-06T08:25:14.3556894Z Axiom audit passed for ThirteenFingerprint09.lean
+2026-12-06T08:25:14.3595876Z Lean exit 0
+2026-12-06T08:25:14.3596321Z ##[endgroup]
+2026-12-06T08:25:14.3600511Z ##[group]ThirteenFingerprint10
+2026-12-06T08:25:14.3600772Z + lean -j1 -o ThirteenFingerprint10.olean ThirteenFingerprint10.lean
+2026-12-06T08:25:14.3601101Z af7f99aafe5b6b8942883d6329bf44eff29de278274c41fafc9e36842177fc4d  ThirteenFingerprint10.lean
+2026-12-06T08:25:24.7914467Z ThirteenFingerprint10.lean:10:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7914733Z 
+2026-12-06T08:25:24.7914870Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7915191Z ThirteenFingerprint10.lean:13:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7915380Z 
+2026-12-06T08:25:24.7915504Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7915813Z ThirteenFingerprint10.lean:16:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7916007Z 
+2026-12-06T08:25:24.7916123Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7916711Z ThirteenFingerprint10.lean:19:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7916898Z 
+2026-12-06T08:25:24.7917011Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7917325Z ThirteenFingerprint10.lean:22:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7917510Z 
+2026-12-06T08:25:24.7917636Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7917940Z ThirteenFingerprint10.lean:25:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7918131Z 
+2026-12-06T08:25:24.7918246Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7918549Z ThirteenFingerprint10.lean:28:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7918743Z 
+2026-12-06T08:25:24.7918860Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7919178Z ThirteenFingerprint10.lean:31:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7919363Z 
+2026-12-06T08:25:24.7919491Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7919795Z ThirteenFingerprint10.lean:34:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7919986Z 
+2026-12-06T08:25:24.7920105Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7920415Z ThirteenFingerprint10.lean:37:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7920631Z 
+2026-12-06T08:25:24.7920756Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7921064Z ThirteenFingerprint10.lean:40:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7921260Z 
+2026-12-06T08:25:24.7921384Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7921689Z ThirteenFingerprint10.lean:43:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7922000Z 
+2026-12-06T08:25:24.7922115Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7922413Z ThirteenFingerprint10.lean:46:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7922599Z 
+2026-12-06T08:25:24.7922718Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7923016Z ThirteenFingerprint10.lean:49:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7923198Z 
+2026-12-06T08:25:24.7923317Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7923618Z ThirteenFingerprint10.lean:52:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7923808Z 
+2026-12-06T08:25:24.7923924Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7924225Z ThirteenFingerprint10.lean:55:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7924411Z 
+2026-12-06T08:25:24.7924527Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7924895Z ThirteenFingerprint10.lean:58:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7925126Z 
+2026-12-06T08:25:24.7925243Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7925544Z ThirteenFingerprint10.lean:61:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7925730Z 
+2026-12-06T08:25:24.7925846Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7926199Z ThirteenFingerprint10.lean:64:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7926389Z 
+2026-12-06T08:25:24.7926504Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7926809Z ThirteenFingerprint10.lean:67:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7926992Z 
+2026-12-06T08:25:24.7927113Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7927414Z ThirteenFingerprint10.lean:70:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7927594Z 
+2026-12-06T08:25:24.7927711Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7928013Z ThirteenFingerprint10.lean:73:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7928201Z 
+2026-12-06T08:25:24.7928318Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7928621Z ThirteenFingerprint10.lean:76:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7928813Z 
+2026-12-06T08:25:24.7928938Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7929247Z ThirteenFingerprint10.lean:79:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7929430Z 
+2026-12-06T08:25:24.7929551Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7929855Z ThirteenFingerprint10.lean:82:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:24.7930045Z 
+2026-12-06T08:25:24.7930159Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:24.7930493Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint10.certified' depends on axioms: [propext,
+2026-12-06T08:25:24.7930764Z  Classical.choice,
+2026-12-06T08:25:24.7930885Z  Quot.sound]
+2026-12-06T08:25:24.8139485Z Axiom audit passed for ThirteenFingerprint10.lean
+2026-12-06T08:25:24.8176094Z Lean exit 0
+2026-12-06T08:25:24.8176656Z ##[endgroup]
+2026-12-06T08:25:24.8180769Z ##[group]ThirteenFingerprint11
+2026-12-06T08:25:24.8181125Z + lean -j1 -o ThirteenFingerprint11.olean ThirteenFingerprint11.lean
+2026-12-06T08:25:24.8181470Z 9f23050eac0b4b945037030531d32013eb853165593a73ffeab1d1de5674ad64  ThirteenFingerprint11.lean
+2026-12-06T08:25:35.9876485Z ThirteenFingerprint11.lean:10:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9876744Z 
+2026-12-06T08:25:35.9876891Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9877222Z ThirteenFingerprint11.lean:13:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9877411Z 
+2026-12-06T08:25:35.9877566Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9877883Z ThirteenFingerprint11.lean:16:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9878079Z 
+2026-12-06T08:25:35.9878207Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9878515Z ThirteenFingerprint11.lean:19:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9878707Z 
+2026-12-06T08:25:35.9878822Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9879134Z ThirteenFingerprint11.lean:22:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9879322Z 
+2026-12-06T08:25:35.9879443Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9879741Z ThirteenFingerprint11.lean:25:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9880827Z 
+2026-12-06T08:25:35.9880941Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9881244Z ThirteenFingerprint11.lean:28:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9881436Z 
+2026-12-06T08:25:35.9881552Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9881863Z ThirteenFingerprint11.lean:31:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9882048Z 
+2026-12-06T08:25:35.9882166Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9882470Z ThirteenFingerprint11.lean:34:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9882653Z 
+2026-12-06T08:25:35.9882776Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9883078Z ThirteenFingerprint11.lean:37:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9883271Z 
+2026-12-06T08:25:35.9883385Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9883692Z ThirteenFingerprint11.lean:40:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9883882Z 
+2026-12-06T08:25:35.9884005Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9884306Z ThirteenFingerprint11.lean:43:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9884495Z 
+2026-12-06T08:25:35.9884617Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9884918Z ThirteenFingerprint11.lean:46:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9885108Z 
+2026-12-06T08:25:35.9885224Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9885527Z ThirteenFingerprint11.lean:49:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9885717Z 
+2026-12-06T08:25:35.9885966Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9886286Z ThirteenFingerprint11.lean:52:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9886477Z 
+2026-12-06T08:25:35.9886592Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9886896Z ThirteenFingerprint11.lean:55:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9887212Z 
+2026-12-06T08:25:35.9887333Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9887647Z ThirteenFingerprint11.lean:58:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9887833Z 
+2026-12-06T08:25:35.9887959Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9888265Z ThirteenFingerprint11.lean:61:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9888450Z 
+2026-12-06T08:25:35.9888577Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9888880Z ThirteenFingerprint11.lean:64:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9889074Z 
+2026-12-06T08:25:35.9889189Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9889497Z ThirteenFingerprint11.lean:67:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9889692Z 
+2026-12-06T08:25:35.9889813Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9890120Z ThirteenFingerprint11.lean:70:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9890387Z 
+2026-12-06T08:25:35.9890511Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9890858Z ThirteenFingerprint11.lean:73:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9891149Z 
+2026-12-06T08:25:35.9891322Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9891785Z ThirteenFingerprint11.lean:76:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9892190Z 
+2026-12-06T08:25:35.9892374Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9892847Z ThirteenFingerprint11.lean:79:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9893137Z 
+2026-12-06T08:25:35.9893313Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9893788Z ThirteenFingerprint11.lean:82:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:35.9894103Z 
+2026-12-06T08:25:35.9894279Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:35.9894811Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint11.certified' depends on axioms: [propext,
+2026-12-06T08:25:35.9895240Z  Classical.choice,
+2026-12-06T08:25:35.9895420Z  Quot.sound]
+2026-12-06T08:25:36.0096987Z Axiom audit passed for ThirteenFingerprint11.lean
+2026-12-06T08:25:36.0131820Z Lean exit 0
+2026-12-06T08:25:36.0132257Z ##[endgroup]
+2026-12-06T08:25:36.0139378Z ##[group]ThirteenFingerprint12
+2026-12-06T08:25:36.0139601Z + lean -j1 -o ThirteenFingerprint12.olean ThirteenFingerprint12.lean
+2026-12-06T08:25:36.0139939Z e128363652d4fb0501beedefb2b726d2a3cb30061277664401a678dc53398e99  ThirteenFingerprint12.lean
+2026-12-06T08:25:46.5839477Z ThirteenFingerprint12.lean:10:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5839978Z 
+2026-12-06T08:25:46.5840119Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5840702Z ThirteenFingerprint12.lean:13:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5840891Z 
+2026-12-06T08:25:46.5841016Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5841318Z ThirteenFingerprint12.lean:16:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5841503Z 
+2026-12-06T08:25:46.5841615Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5841917Z ThirteenFingerprint12.lean:19:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5842110Z 
+2026-12-06T08:25:46.5842224Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5842535Z ThirteenFingerprint12.lean:22:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5842715Z 
+2026-12-06T08:25:46.5842835Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5843134Z ThirteenFingerprint12.lean:25:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5843324Z 
+2026-12-06T08:25:46.5843437Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5843733Z ThirteenFingerprint12.lean:28:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5843922Z 
+2026-12-06T08:25:46.5844034Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5844341Z ThirteenFingerprint12.lean:31:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5844523Z 
+2026-12-06T08:25:46.5844644Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5845062Z ThirteenFingerprint12.lean:34:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5845242Z 
+2026-12-06T08:25:46.5845366Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5845664Z ThirteenFingerprint12.lean:37:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5845855Z 
+2026-12-06T08:25:46.5845967Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5846267Z ThirteenFingerprint12.lean:40:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5846457Z 
+2026-12-06T08:25:46.5846576Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5846874Z ThirteenFingerprint12.lean:43:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5847059Z 
+2026-12-06T08:25:46.5847180Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5847478Z ThirteenFingerprint12.lean:46:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5847669Z 
+2026-12-06T08:25:46.5847784Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5848086Z ThirteenFingerprint12.lean:49:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5848275Z 
+2026-12-06T08:25:46.5848394Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5848693Z ThirteenFingerprint12.lean:52:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5848874Z 
+2026-12-06T08:25:46.5848993Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5849297Z ThirteenFingerprint12.lean:55:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5849488Z 
+2026-12-06T08:25:46.5849603Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5849951Z ThirteenFingerprint12.lean:58:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5850255Z 
+2026-12-06T08:25:46.5850385Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5850680Z ThirteenFingerprint12.lean:61:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5850860Z 
+2026-12-06T08:25:46.5850981Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5851280Z ThirteenFingerprint12.lean:64:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5851464Z 
+2026-12-06T08:25:46.5851575Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5851883Z ThirteenFingerprint12.lean:67:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5852064Z 
+2026-12-06T08:25:46.5852186Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5852485Z ThirteenFingerprint12.lean:70:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5852673Z 
+2026-12-06T08:25:46.5852788Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5853084Z ThirteenFingerprint12.lean:73:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5853273Z 
+2026-12-06T08:25:46.5853396Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5853699Z ThirteenFingerprint12.lean:76:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5853879Z 
+2026-12-06T08:25:46.5854057Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5854477Z ThirteenFingerprint12.lean:79:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5854755Z 
+2026-12-06T08:25:46.5854923Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5855376Z ThirteenFingerprint12.lean:82:17: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T08:25:46.5855667Z 
+2026-12-06T08:25:46.5855841Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T08:25:46.5856348Z 'Erdos132.ThirteenFingerprint.ThirteenFingerprint12.certified' depends on axioms: [propext,
+2026-12-06T08:25:46.5856726Z  Classical.choice,
+2026-12-06T08:25:46.5856889Z  Quot.sound]
+2026-12-06T08:25:46.6066494Z Axiom audit passed for ThirteenFingerprint12.lean
+2026-12-06T08:25:46.6110443Z Lean exit 0
+2026-12-06T08:25:46.6110938Z ##[endgroup]
+2026-12-06T08:25:46.6115256Z ##[group]ThirteenFingerprintSeparation
+2026-12-06T08:25:46.6115615Z + lean -j1 -o ThirteenFingerprintSeparation.olean ThirteenFingerprintSeparation.lean
+2026-12-06T08:25:46.6115993Z ca0c47e9ca1571f2a59fe1a57d3b60e293d88960c215345575a59a0539f6b4c8  ThirteenFingerprintSeparation.lean
+2026-12-06T08:25:55.8827601Z 'Erdos132.ThirteenFingerprint.recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T08:25:55.8828044Z 'Erdos132.ThirteenFingerprint.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T08:25:55.9092882Z ThirteenFingerprintSeparation.lean: forbidden proof command in research source
+2026-12-06T08:25:55.9133937Z Lean exit 0
+2026-12-06T08:25:55.9134358Z ##[endgroup]
+2026-12-06T08:25:55.9134629Z Failed imports and direct errors: ["ThirteenFingerprintSeparation"]
+2026-12-06T08:25:55.9965569Z ##[error]Process completed with exit code 1.
+2026-12-06T08:25:56.0089824Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T08:25:56.0090149Z with:
+2026-12-06T08:25:56.0090341Z   name: native-thirteen-fingerprint-fingerprints
+2026-12-06T08:25:56.0090551Z   path: results/
+2026-12-06T08:25:56.0090715Z   if-no-files-found: warn
+2026-12-06T08:25:56.0090886Z   compression-level: 6
+2026-12-06T08:25:56.0091047Z   overwrite: false
+2026-12-06T08:25:56.0091209Z   include-hidden-files: false
+2026-12-06T08:25:56.0091382Z env:
+2026-12-06T08:25:56.0091549Z   PYTHONUTF8: 1
+2026-12-06T08:25:56.0091701Z ##[endgroup]
+2026-12-06T08:25:56.1344894Z (node:2516) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T08:25:56.1345335Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T08:25:56.1416181Z With the provided path, there will be 19 files uploaded
+2026-12-06T08:25:56.1419625Z Artifact name is valid!
+2026-12-06T08:25:56.1420756Z Root directory input is valid!
+2026-12-06T08:25:56.5203365Z Beginning upload of artifact content to blob storage
+2026-12-06T08:25:56.5497375Z (node:2516) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T08:25:56.7932303Z Uploaded bytes 8608
+2026-12-06T08:25:56.8605893Z Finished uploading artifact content to blob storage!
+2026-12-06T08:25:56.8607174Z SHA256 digest of uploaded artifact zip is 5578bdc93aa76d6d385d58ed02440ecb3eef1fdce56a5024da2e52dbbc4ec552
+2026-12-06T08:25:56.8608762Z Finalizing artifact upload
+2026-12-06T08:25:57.2175801Z Artifact native-thirteen-fingerprint-fingerprints.zip successfully finalized. Artifact ID 15978392583
+2026-12-06T08:25:57.2176580Z Artifact native-thirteen-fingerprint-fingerprints has been successfully uploaded! Final size is 8608 bytes. Artifact ID is 15978392583
+2026-12-06T08:25:57.2183942Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47607320013/artifacts/15978392583
+2026-12-06T08:25:57.2429583Z Post job cleanup.
+2026-12-06T08:25:57.3441393Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T08:25:57.3638589Z git version 2.56.1.windows.1
+2026-12-06T08:25:57.3671973Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\b7afa6c2-f010-4b8b-98c9-0dc7e0e6cbea\.gitconfig'
+2026-12-06T08:25:57.3685534Z Temporarily overriding HOME='D:\a\_temp\b7afa6c2-f010-4b8b-98c9-0dc7e0e6cbea' before making global git config changes
+2026-12-06T08:25:57.3686066Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T08:25:57.3693144Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-06T08:25:57.3945521Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T08:25:57.4198931Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T08:25:57.7721569Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T08:25:57.7933091Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T08:25:58.1598633Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T08:25:58.1813639Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T08:25:58.5545609Z Post job cleanup.
+2026-12-06T08:25:58.6679306Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T08:25:58.6890864Z git version 2.56.1.windows.1
+2026-12-06T08:25:58.6929815Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\ba284742-4d89-4559-95d3-d2702b162c58\.gitconfig'
+2026-12-06T08:25:58.6943499Z Temporarily overriding HOME='D:\a\_temp\ba284742-4d89-4559-95d3-d2702b162c58' before making global git config changes
+2026-12-06T08:25:58.6944009Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T08:25:58.6951113Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\fleet
+2026-12-06T08:25:58.7166611Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T08:25:58.7376235Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T08:25:59.0822158Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T08:25:59.1028055Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T08:25:59.4572472Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T08:25:59.4776177Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T08:25:59.8374503Z Post job cleanup.
+2026-12-06T08:25:59.9423146Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T08:25:59.9627574Z git version 2.56.1.windows.1
+2026-12-06T08:25:59.9666897Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\fa1f5ad9-24af-40cc-991c-a63892a9d6c1\.gitconfig'
+2026-12-06T08:25:59.9682016Z Temporarily overriding HOME='D:\a\_temp\fa1f5ad9-24af-40cc-991c-a63892a9d6c1' before making global git config changes
+2026-12-06T08:25:59.9682783Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T08:25:59.9691299Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-06T08:25:59.9907000Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T08:26:00.0110230Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T08:26:00.3652485Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T08:26:00.3862378Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T08:26:00.7883598Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T08:26:00.8110297Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T08:26:01.2098992Z Cleaning up orphan processes
+2026-12-06T08:26:01.2393596Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
