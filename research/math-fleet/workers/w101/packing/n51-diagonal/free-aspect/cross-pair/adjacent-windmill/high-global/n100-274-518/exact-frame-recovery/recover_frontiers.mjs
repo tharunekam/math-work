@@ -16,10 +16,11 @@ function recoverFrontiers(side,seed,settings,ops) {
     edgeFilter:(edge,ps)=>{
       const row=canonical(edge,ps).sort((a,b)=>a[1]-b[1]),key=row.map(p=>p[0]+'x'+p[3]).join('/');
       if(cache.has(key))return cache.get(key);
-      if(cache.size>=settings.maxEdgeChecks){stats.postponed++;return true;}
+      if(cache.size>=settings.maxEdgeChecks){stats.postponed++;return !settings.requireExtension;}
       const r=ops.edgeExtension(side,row,labels,settings.depth,{limit:settings.edgeBudget,hints:canonical(edge,seed)});
       if(r.status==='excluded')stats.edgeProofs++;else if(r.status==='partial')stats.edgesOpen++;else stats.edgesExtended++;
-      cache.set(key,r.status!=='excluded');return r.status!=='excluded';
+      const accept=settings.requireExtension?r.status==='extension':r.status!=='excluded';
+      cache.set(key,accept);return accept;
     },
     frameFilter:(ps)=>{
       const k=JSON.stringify(ps.slice().sort((a,b)=>a[0]-b[0]));if(frameHashes.has(k))return false;frameHashes.add(k);
