@@ -5,7 +5,7 @@
   "worker_branch": "research/math-fleet/w382",
   "run_id": "w382-erdos142-interval90",
   "status": "IN_PROGRESS",
-  "timestamp": "2026-12-06T08:47:31Z",
+  "timestamp": "2026-12-06T09:03:17Z",
   "scope": "∀ T : Finset ℕ, T ⊆ Icc 1 90 →\n    (T : Set ℕ).IsAPOfLengthFree 4 → T.card ≤ 40",
   "target_path": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.lean",
   "prerequisite_path": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
@@ -48,8 +48,8 @@
     "lease_received": false
   },
   "research_checkpoint": {
-    "timestamp": "2026-12-06T05:02:58Z",
-    "scope": "Full original interval upper 40 remains in progress. The complete numerical projection through all twelve extremal tails covers 2,340,842 of 8,281,508 population-21 halves and 87,606 of 265,779 population-22 halves. Independent direct certificates and formal kernels remain tracked separately."
+    "timestamp": "2026-12-06T09:03:17Z",
+    "scope": "Canonical one-based Finset lower 40 and upper 44 passed original Lean run 47609214320. Both exact residuals have independent full crossing replays. Upper 40 remains in progress."
   },
   "verified_parity_core": {
     "compiler": "4.33.1",
@@ -644,11 +644,13 @@
     }
   },
   "current_upstream_check": {
-    "base": "a29a86d89409a104c514231a2bba6c90b8058719",
-    "observed_utc": "2026-12-06T06:34:59Z",
-    "target_absent": true,
-    "prerequisite_path": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
-    "prerequisite_blob": "ffe387a2847c98ca4565cea7325f28a89b393824"
+    "base": "d6f03651bd795383ed5eb6669b52fef1220ece0d",
+    "at": "2026-12-06 09:02:51 UTC",
+    "target": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.lean",
+    "prerequisite": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
+    "blob": "ffe387a2847c98ca4565cea7325f28a89b393824",
+    "target_status": 404,
+    "prerequisite_same": true
   },
   "independent_complete_native_proof": {
     "source": "9bd8355bc9c68d4f957da533658ad211f16e1467",
@@ -1060,6 +1062,19 @@
           "Slice.append conjunction proof"
         ]
       }
+    },
+    "two_block_reconstruction": {
+      "source": "a2c45357c3aef473b0e6cd2909a44aed034730b7",
+      "population21": {
+        "states": 1504502,
+        "profiles": 8281508
+      },
+      "population22": {
+        "states": 642314,
+        "profiles": 265779
+      },
+      "meaning": "Each nonempty 22-site front has exactly its original 23-site suffixes. Both physical catalogues were reconstructed independently.",
+      "ordinary_lean_complete": false
     }
   },
   "canonical_verified_bounds": {
@@ -1539,6 +1554,17 @@
         "sparse_original": 47627575389,
         "all_local_capacities": 47628870308
       }
+    },
+    "all_maximal_central_tails": {
+      "source": "c3db5cc696fdef4ab15730bfb04bf9de591f9f2d",
+      "maximal_tail_population": 14,
+      "actual_patterns": 12,
+      "maximum_opposite": 18,
+      "attaining_patterns": 4,
+      "exact_matrix_states": 239208,
+      "source_words21": 3563,
+      "source_words22": 643,
+      "ordinary_lean_complete": false
     }
   }
 }
