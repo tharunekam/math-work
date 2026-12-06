@@ -74,7 +74,7 @@ def distance : List PPair → List PPair → Nat
   | (l,c)::ss,(r,d)::ts => (l ^^^ r) ||| ((c ^^^ d) ||| distance ss ts)
   | _,_ => 0
 
-private theorem zero_of_equal (i : Nat) (s t : List PPair) (e : project i s=project i t) :
+theorem zero_of_equal (i : Nat) (s t : List PPair) (e : project i s=project i t) :
     (distance s t).testBit i=false := by
   induction s generalizing t with
   | nil => simp [distance]
@@ -106,8 +106,29 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem all_lanes : packet witnesses=mask 18 := by decide +kernel
 
-private theorem initial_length (x : Nat) : (initial x).length=5 := by
+theorem initial_length (x : Nat) : (initial x).length=5 := by
   simp only [initial,List.length_reverse,stack,List.length_cons,List.length_nil]
+
+def encoding (xs : List Bool) := W51.SevenHistory.pack (fun j => xs.getD j false) 18 0
+
+theorem encoding_bound (xs : List Bool) : encoding xs<2^18 := W51.SevenHistory.packed_bound _ _ _
+
+theorem encoding_bit (xs : List Bool) (j : Nat) (hj : j<18) :
+    (encoding xs).testBit j=xs.getD j false := by
+  simpa only [Nat.zero_add] using W51.SevenHistory.packed_value (fun h => xs.getD h false) 18 0 j hj
+
+theorem final_input (xs : List Bool) (size : xs.length=18) (b : Bool) (z : Nat) :
+    project (encoding xs) (pDispatch (images z) (liftBit b))=run (xs++[b]) (initial z) := by
+  let i := encoding xs
+  have hi := encoding_bound xs
+  have eq (j : Nat) (hj : j<xs.length) : i.testBit (0+j)=xs.getD j false := by
+    rw [Nat.zero_add]
+    exact encoding_bit xs j (by omega)
+  have bits := read_word i 0 hi xs eq
+  rw [size] at bits
+  change project i (pDispatch (images z) (liftBit b))=_
+  rw [one_step,images,many_steps,bits,project_lift i hi,append_run]
+  cases b <;> simp [liftBit,mask_value 18 i hi,run]
 
 private theorem no_diff (i : Nat) (zs : List Nat) (h : ∀ x, project i (images 0)=project i (images x)) :
     (packet zs).testBit i=false := by
@@ -150,6 +171,7 @@ theorem attained : ∃ xs : List Bool, xs.length=19 ∧ Resets xs := by
   exact closes 1
 
 #print axioms all_lanes
+#print axioms final_input
 #print axioms excludes_eighteen
 #print axioms shortest
 #print axioms attained
