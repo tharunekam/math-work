@@ -1,0 +1,77 @@
+2026-12-06T02:14:51.8037116Z ##[group]Run set -euo pipefail
+2026-12-06T02:14:51.8037344Z [36;1mset -euo pipefail[0m
+2026-12-06T02:14:51.8037524Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-06T02:14:51.8037746Z [36;1msrc="$PWD/evidence/$SOURCES"[0m
+2026-12-06T02:14:51.8037935Z [36;1mreport="$PWD/results"[0m
+2026-12-06T02:14:51.8038107Z [36;1mgen="$RUNNER_TEMP/exact71"[0m
+2026-12-06T02:14:51.8038299Z [36;1mobj="$RUNNER_TEMP/exact71-objects"[0m
+2026-12-06T02:14:51.8038539Z [36;1mcd formal[0m
+2026-12-06T02:14:51.8038909Z [36;1mpython3 -I "$src/replay.py" "$src/certificate71.json" "$src/71-upper.txt" "$src/71-lower.txt" > "$report/finite-integers.json"[0m
+2026-12-06T02:14:51.8039573Z [36;1mtest "$(jq -r .certificate_sha256 "$report/finite-integers.json")" = 3c92d3eebffe489bbe4afadf83acd35e4d9eac8cb20536287ca60508ac51ed90[0m
+2026-12-06T02:14:51.8040105Z [36;1mtest "$(jq -r .proof.leaves "$report/finite-integers.json")" = 133[0m
+2026-12-06T02:14:51.8040526Z [36;1mpython3 -I "$src/export.py" "$src/certificate71.json" "$report/finite-integers.json" "$gen"[0m
+2026-12-06T02:14:51.8040996Z [36;1mpython3 -I "$src/export.py" "$src/certificate71.json" "$report/finite-integers.json" "$gen-repeat"[0m
+2026-12-06T02:14:51.8041344Z [36;1mdiff -qr "$gen" "$gen-repeat"[0m
+2026-12-06T02:14:51.8041631Z [36;1m(cd "$gen" && LC_ALL=C sha256sum *.lean modules.txt) > "$report/generated71.sha256"[0m
+2026-12-06T02:14:51.8041973Z [36;1mcp -a "$gen" "$report/sources"[0m
+2026-12-06T02:14:51.8042218Z [36;1mlake env python3 -I "$src/check.py" "$gen" "$obj" "$report"[0m
+2026-12-06T02:14:51.8057709Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:14:51.8057868Z env:
+2026-12-06T02:14:51.8058038Z   SOURCES: research/math-fleet/workers/w843/finite-next
+2026-12-06T02:14:51.8058317Z   INSTALLER: research/lefttosolve/oeis-a353709/checker/elan-init.sh
+2026-12-06T02:14:51.8059328Z   FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:14:51.8059526Z ##[endgroup]
+2026-12-06T02:14:52.8151271Z WeightedCover 0 'Fleet687.Weighted.leafOK_of_bucketOK' depends on axioms: [propext]
+2026-12-06T02:14:52.8151777Z 'Fleet687.Weighted.blockedFromPrimes_of_leaf' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:14:52.8152214Z 'Fleet687.Weighted.blockedFromPrimes_of_all_residues' depends on axioms: [propext]
+2026-12-06T02:14:52.8152792Z 
+2026-12-06T02:14:52.8996419Z Spec71 0 
+2026-12-06T02:14:53.3810662Z Reflection71 0 'Fleet687.Exact71.coversFromPrimes_flip' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:14:53.3811181Z 'Fleet687.Exact71.no_cover_of_even_profile' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:14:53.3811428Z 
+2026-12-06T02:14:53.6093338Z Witness71 0 'Fleet687.Exact71.integer_cover' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:14:53.6093766Z 'Fleet687.Exact71.translated_residues' does not depend on any axioms
+2026-12-06T02:14:53.6094107Z 'Fleet687.Exact71.period_eq_prime_product' does not depend on any axioms
+2026-12-06T02:14:53.6094509Z 'Fleet687.Exact71.consecutive_units' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:14:53.6094741Z 
+2026-12-06T02:14:55.5054668Z Leaves71_00 0 
+2026-12-06T02:14:57.2605230Z Leaves71_01 0 
+2026-12-06T02:14:58.7054750Z Leaves71_02 0 
+2026-12-06T02:14:59.9625981Z Leaves71_03 0 
+2026-12-06T02:15:00.9644648Z Leaves71_04 0 
+2026-12-06T02:15:01.9924509Z Leaves71_05 0 
+2026-12-06T02:15:03.0986198Z Leaves71_06 0 
+2026-12-06T02:15:04.1242767Z Leaves71_07 0 
+2026-12-06T02:15:05.3673297Z Leaves71_08 0 
+2026-12-06T02:15:06.6110959Z Leaves71_09 0 
+2026-12-06T02:15:08.1488435Z Leaves71_10 0 
+2026-12-06T02:15:09.6405756Z Leaves71_11 0 
+2026-12-06T02:15:11.3022266Z Leaves71_12 0 
+2026-12-06T02:15:12.7965301Z Leaves71_13 0 
+2026-12-06T02:15:14.0717383Z Leaves71_14 0 
+2026-12-06T02:15:15.0686203Z Leaves71_15 0 
+2026-12-06T02:15:16.0676530Z Leaves71_16 0 
+2026-12-06T02:15:17.1404731Z Leaves71_17 0 
+2026-12-06T02:15:18.2280319Z Leaves71_18 0 
+2026-12-06T02:15:19.4309080Z Leaves71_19 0 
+2026-12-06T02:15:20.6462101Z Leaves71_20 0 
+2026-12-06T02:15:21.9035173Z Leaves71_21 0 
+2026-12-06T02:15:23.5401099Z Leaves71_22 0 
+2026-12-06T02:15:25.2615739Z Leaves71_23 0 
+2026-12-06T02:15:27.1097456Z Leaves71_24 0 
+2026-12-06T02:15:28.7928757Z Leaves71_25 0 
+2026-12-06T02:15:30.4902699Z Leaves71_26 0 
+2026-12-06T02:15:32.1763582Z Leaves71_27 0 
+2026-12-06T02:15:34.2039803Z Leaves71_28 0 
+2026-12-06T02:15:36.2197480Z Leaves71_29 0 
+2026-12-06T02:15:37.8836412Z Leaves71_30 0 
+2026-12-06T02:15:39.5985092Z Leaves71_31 0 
+2026-12-06T02:15:41.2613053Z Leaves71_32 0 
+2026-12-06T02:15:41.7466188Z Leaves71_33 0 
+2026-12-06T02:15:41.9778816Z Cases71 0 'Fleet687.Exact71.no_cover_from_primes' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:15:41.9779128Z 
+2026-12-06T02:15:45.4586209Z Exact71 0 'Fleet687.Exact71.cover_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:15:45.4586733Z 'Fleet687.Exact71.not_cover_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:15:45.4587203Z 'Fleet687.Exact71.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:15:45.4587632Z 'Fleet687.Exact71.exact_on_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:15:45.4587900Z 
