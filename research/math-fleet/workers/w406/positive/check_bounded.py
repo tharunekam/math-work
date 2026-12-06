@@ -15,7 +15,9 @@ FIRST = ROOT_ID + ".R1"
 SECOND = FIRST + ".H1.R1"
 THIRD = SECOND + ".H1.R1"
 PRIME127 = THIRD + ".H3.R1"
+PRIME103 = THIRD + ".H1.R1"
 REDUCTION_BLOBS = {
+    "reductions/" + PRIME103 + ".lean": "6566716161425630603e5ebdc503c64c0fae24d2",
     "reductions/" + FIRST + ".lean": "a85f570615805b4f734d39b1c2969d3d8f81d114",
     "reductions/" + SECOND + ".lean": "1ce2e027d15076584ddcfa6f388426afd6daffd3",
     "reductions/" + THIRD + ".lean": "d7c48970484c78e99cf8bd3caf66fddbaaeb9721",
@@ -64,6 +66,10 @@ def selected_sources(workspace, mode):
     ]
     if mode == "tail103":
         return [*chain[:2], (workspace / "work", "prime47/isolated", "proofs/" + SECOND + ".H2.lean")]
+    if mode in {"prime103-h3", "prime103-h4"}:
+        child = "H" + mode[-1]
+        return [*chain, (workspace / "work", "prime61/next-frontiers", "reductions/" + PRIME103 + ".lean"),
+                (workspace / "work", "prime61/prime103-children", "proofs/" + PRIME103 + "." + child + ".lean")]
     if mode in {"prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4"}:
         child = "H" + mode[-1]
         return [*chain, (workspace / "work", "prime61/next-frontiers", "reductions/" + PRIME127 + ".lean"),
@@ -85,7 +91,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "outer61-deferred", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", *ARM_BLOBS}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "outer61-deferred", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime103-h3", "prime103-h4", *ARM_BLOBS}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -139,7 +145,7 @@ def stage(workspace):
             "node", str(generator / "render.mjs"),
             str(prices), str(generated)
         ], check=True)
-    if mode in ARM_BLOBS or mode in {"prime383", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4"}:
+    if mode in ARM_BLOBS or mode in {"prime103-h3", "prime103-h4", "prime383", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4"}:
         parent_receipt = generator / "verification/original-47654748999" / (THIRD + ".json")
         original_verdict = parent_receipt.read_bytes()
         if hashlib.sha256(original_verdict).hexdigest() != "bcbfffb758b304dcebc3d719fce68cd52d818d733c2e8e350816f0edb4f8f04c":
@@ -173,6 +179,12 @@ def stage(workspace):
         if mode == "outer61-deferred" and name.startswith("proofs/"):
             if (blob, len(data)) != ("f76ac681edb162f3fbe580484b9351ffe41dd475", 163282):
                 raise ValueError("The registered prime-61 witness differs from its corrected source")
+        if mode == "prime103-h3" and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != ("4a73a658df628620aaaba201ce181d2ffdf3906b", "a10dcf352100196652d5a25a4876594607300ec1e269361dc4cf34eba78100c0", 220333):
+                raise ValueError("The complete prime103-to-113 witness differs")
+        if mode == "prime103-h4" and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != ("2a5977226a63a46c3f4114490a1268ae75007c00", "8930ccdbcaf493dae35afd529e06dd012358dbb2a97911c90fd38832c40e8e0b", 142973):
+                raise ValueError("The complete prime103-to-191 witness differs")
         if mode == "prime127-h1" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != ("98325822d81fde905f3e518f45c094b579e08970", "fe0e4c2a63e532bf1ebe47ad9e3aeeb88f6ee643fd91dee481cd52bd0a23f819", 523536):
                 raise ValueError("The 2651 bounded prime383 groups differ from their source")
@@ -403,32 +415,33 @@ def check(workspace, results=None, work_name="target"):
     raise SystemExit(0 if accepted else 1)
 
 
-def check_prime383(workspace):
+def check_reduction_then_leaf(workspace):
     """Preserve an independent stock verdict for the reduction before checking its first child."""
     results = workspace / "results"
     canonical = workspace / "canonical"
     inventory = json.loads((results / "source-blobs.json").read_text())
     leaf = json.loads((results / "prepared.json").read_text())
     parent = inventory[-2]
-    if parent["path"] != "reductions/" + PRIME127 + ".lean" or parent["candidate_commit"] != leaf["candidate_parent"]:
-        raise ValueError("the first child does not follow its exact prime127 prerequisite")
-    parent_results = results / "prime127"
+    name, reduction = ("prime103", PRIME103) if os.environ.get("MODE") == "prime103-h3" else ("prime127", PRIME127)
+    if parent["path"] != "reductions/" + reduction + ".lean" or parent["candidate_commit"] != leaf["candidate_parent"]:
+        raise ValueError("the candidate does not follow its exact reduction prerequisite")
+    parent_results = results / name
     parent_results.mkdir(exist_ok=True)
-    prepared = dict(leaf, mode="prime127", target=parent["path"],
+    prepared = dict(leaf, mode=name, target=parent["path"],
                     candidate_commit=parent["candidate_commit"], candidate_parent=parent["candidate_parent"],
                     candidate_tree=git(canonical, "rev-parse", parent["candidate_commit"] + "^{tree}"),
                     parent_tree=git(canonical, "rev-parse", parent["candidate_parent"] + "^{tree}"),
-                    private_prerequisites=inventory[:-2], context_label="w406-private-prime127")
+                    private_prerequisites=inventory[:-2], context_label="w406-private-" + name)
     write_json(parent_results / "prepared.json", prepared)
     git(canonical, "checkout", "--quiet", "--detach", parent["candidate_parent"])
     try:
-        check(workspace, parent_results, "target-prime127")
+        check(workspace, parent_results, "target-" + name)
     except SystemExit as outcome:
         parent_exit = outcome.code
     finally:
         git(canonical, "checkout", "--quiet", "--detach", leaf["candidate_parent"])
     # The top-level receipt publisher preserves this subcheck even if the child fails later.
-    write_json(results / "prime127-stock.json", {
+    write_json(results / (name + "-stock.json"), {
         path.name: path.read_text(encoding="utf-8") for path in parent_results.iterdir() if path.is_file()
     })
     parent_outcomes = json.loads((parent_results / "outcomes.json").read_text())
@@ -517,5 +530,5 @@ def save(workspace):
 
 if __name__ == "__main__":
     action, workspace = sys.argv[1:]
-    stock_check = check_prime383 if os.environ.get("MODE") == "prime383" else check
+    stock_check = check_reduction_then_leaf if os.environ.get("MODE") in {"prime383", "prime103-h3"} else check
     {"stage": stage, "check": stock_check, "save": save, "windows-receipt": windows_receipt}[action](Path(workspace).resolve())
