@@ -7,6 +7,7 @@ out=$(mktemp -d)
 cp "$catalog"/*.lean "$out/"
 python3 -I "$catalog/generate-residue-instances.py" "$catalog/descending-residue-trees.json" "$out"
 python3 -I "$catalog/generate-core-coprime.py" "$catalog/descending-residue-trees.json" "$out"
+python3 -I "$catalog/split-direct-rows.py" "$k" "$out" "$out"
 python3 -I "$catalog/split-core-sharp.py" "$catalog/CoreSharp$k.lean" "$out"
 cd "$out"
 export LEAN_PATH="$out:${LEAN_PATH:-}"
