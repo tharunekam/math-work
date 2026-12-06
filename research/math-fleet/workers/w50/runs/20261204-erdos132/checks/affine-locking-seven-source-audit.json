@@ -1,0 +1,549 @@
+{
+  "kind": "source-closure verification",
+  "manifest_commit": "610136e53d488bc696df18788544447f666d12fa",
+  "manifest_path": "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/affine-locking-seven-manifest.json",
+  "module_count": 46,
+  "immutable_sources_fetched": 46,
+  "named_axiom_prints": 125,
+  "detected_problems": [],
+  "modules": [
+    {
+      "module": "BinaryGramAxes",
+      "git_blob": "141c97af4b3d410c8d2092e9108350658099f690",
+      "named_audits": [
+        "Erdos132.BinaryGramAxes.injective",
+        "Erdos132.BinaryGramAxes.subtract",
+        "Erdos132.BinaryGramAxes.diagonalize"
+      ],
+      "direct_imports": []
+    },
+    {
+      "module": "FiniteRealDifferences",
+      "git_blob": "d699e789301e27c79a64c8117140734186704f95",
+      "named_audits": [
+        "Erdos132.FiniteRealDifferences.separating",
+        "Erdos132.FiniteRealDifferences.model",
+        "Erdos132.FiniteRealDifferences.squared_model"
+      ],
+      "direct_imports": []
+    },
+    {
+      "module": "LatticeDirections",
+      "git_blob": "e0a30627fdbaf4b42d3bb11ce951e6c00efaa57f",
+      "named_audits": [],
+      "direct_imports": []
+    },
+    {
+      "module": "FoldedVector",
+      "git_blob": "bd17dd3d81dc891e10d63cde724f7a23167101c6",
+      "named_audits": [
+        "Erdos132.FoldedVector.same_or_opposite",
+        "Erdos132.FoldedVector.same_fold",
+        "Erdos132.FoldedVector.double_fold",
+        "Erdos132.FoldedVector.eq_of_forward"
+      ],
+      "direct_imports": [
+        "LatticeDirections"
+      ]
+    },
+    {
+      "module": "DirectionIncidence",
+      "git_blob": "46ad9aeb98d16d8cbfdb22505d31e888d22f8aee",
+      "named_audits": [
+        "Erdos132.DirectionIncidence.Directions.inject_into_direction_pairs"
+      ],
+      "direct_imports": []
+    },
+    {
+      "module": "DirectionCardinality",
+      "git_blob": "c3ee42932ded3eaac07486999516dc1f94504757",
+      "named_audits": [
+        "Erdos132.DirectionIncidence.Directions.card_le_directions"
+      ],
+      "direct_imports": [
+        "DirectionIncidence"
+      ]
+    },
+    {
+      "module": "LatticeDirectionFold",
+      "git_blob": "b32282e024c68daeba5fc5cb397d6b0ceb2ed698",
+      "named_audits": [
+        "Erdos132.LatticeDirections.card_le_twice_fold",
+        "Erdos132.LatticeDirections.dirs_le_twice_folded"
+      ],
+      "direct_imports": [
+        "LatticeDirections"
+      ]
+    },
+    {
+      "module": "LatticeDirectionCardinality",
+      "git_blob": "f135eff3d61a143a29fe5ba55697aed16dfedce4",
+      "named_audits": [
+        "Erdos132.LatticeDirections.intercept_slope",
+        "Erdos132.LatticeDirections.eq_slope_of_intercept",
+        "Erdos132.LatticeDirections.card_le_directions"
+      ],
+      "direct_imports": [
+        "LatticeDirections",
+        "DirectionCardinality"
+      ]
+    },
+    {
+      "module": "LatticeDirectionOccupancy",
+      "git_blob": "73d5754f3dacd39154e48b0461aac85aac2cff1b",
+      "named_audits": [
+        "Erdos132.LatticeDirections.bounded_lines_through_site",
+        "Erdos132.LatticeDirections.bounded_lines_folded",
+        "Erdos132.LatticeDirections.no_three_at_site",
+        "Erdos132.LatticeDirections.occupied_line_lt_dirs",
+        "Erdos132.LatticeDirections.occupied_line_lt_twice_folded"
+      ],
+      "direct_imports": [
+        "LatticeDirectionCardinality",
+        "LatticeDirectionFold"
+      ]
+    },
+    {
+      "module": "CollinearRare",
+      "git_blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "named_audits": [
+        "Erdos132.CollinearRare.line_coordinate",
+        "Erdos132.CollinearRare.ordered_edges_le_twice_pred",
+        "Erdos132.CollinearRare.multiplicity_le_pred",
+        "Erdos132.CollinearRare.rare_eq_realized",
+        "Erdos132.CollinearRare.pred_card_le_rare"
+      ],
+      "direct_imports": []
+    },
+    {
+      "module": "LongestFoldedSlope",
+      "git_blob": "eaadae336e124d3167b61016dee8019f0c812123",
+      "named_audits": [
+        "Erdos132.LongestFoldedSlope.maximal_rare",
+        "Erdos132.LongestFoldedSlope.folded_le_rare"
+      ],
+      "direct_imports": [
+        "FoldedVector",
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "ReflectedDirectionBound",
+      "git_blob": "687ad0cb527e8cc315237c19668c53ec5c4c919b",
+      "named_audits": [
+        "Erdos132.ReflectedDirectionBound.one_direction_rare",
+        "Erdos132.ReflectedDirectionBound.one_direction_count",
+        "Erdos132.ReflectedDirectionBound.alternative"
+      ],
+      "direct_imports": [
+        "LongestFoldedSlope",
+        "LatticeDirectionFold",
+        "LatticeDirectionCardinality"
+      ]
+    },
+    {
+      "module": "PlanarGram",
+      "git_blob": "c325bd25c4885c1a89353f405b9630ff71045c8f",
+      "named_audits": [
+        "Erdos132.PlanarGram.sqDist_pos",
+        "Erdos132.PlanarGram.sqDist_coords",
+        "Erdos132.PlanarGram.gram_eq_zero"
+      ],
+      "direct_imports": []
+    },
+    {
+      "module": "GaussianDyadic",
+      "git_blob": "508965ec7c5bc2317f85734f11ac69c5ebfbe80c",
+      "named_audits": [
+        "Erdos132.GaussianDyadic.grade_iff"
+      ],
+      "direct_imports": []
+    },
+    {
+      "module": "IrrationalAspect",
+      "git_blob": "3cf7062194caaf9f4fc46081e9497383c3ac22a4",
+      "named_audits": [
+        "Erdos132.IrrationalAspect.integer_coefficients",
+        "Erdos132.IrrationalAspect.equal_norm"
+      ],
+      "direct_imports": [
+        "GaussianDyadic"
+      ]
+    },
+    {
+      "module": "AffineGramTransfer",
+      "git_blob": "a0356c171937ddf447d0d2d8b409cefdd83eb6e2",
+      "named_audits": [
+        "Erdos132.AffineGramTransfer.scale_and_ratio"
+      ],
+      "direct_imports": [
+        "IrrationalAspect"
+      ]
+    },
+    {
+      "module": "ProjectionSweepMass",
+      "git_blob": "b2703ecb7731ad49f0da0e4017848ec7c0c96fea",
+      "named_audits": [
+        "Erdos132.ProjectionSweep.changes_triangle",
+        "Erdos132.ProjectionSweep.all_changed",
+        "Erdos132.ProjectionSweep.reversal_mass"
+      ],
+      "direct_imports": []
+    },
+    {
+      "module": "ProjectionSweepSchedule",
+      "git_blob": "58830b354c2456fe310705003aebbcd5116dcbe4",
+      "named_audits": [
+        "Erdos132.ProjectionSweepSchedule.exists_schedule",
+        "Erdos132.ProjectionSweepSchedule.Schedule.sample_regular",
+        "Erdos132.ProjectionSweepSchedule.Schedule.boundary_gaps"
+      ],
+      "direct_imports": []
+    },
+    {
+      "module": "ProjectionSweepCut",
+      "git_blob": "d6551319f5e1b618a96f3f9d0ab9fff7168f3dba",
+      "named_audits": [
+        "Erdos132.ProjectionSweepCut.balanced",
+        "Erdos132.ProjectionSweepCut.changed_card",
+        "Erdos132.ProjectionSweepCut.crossing_pair",
+        "Erdos132.ProjectionSweepCut.common_key",
+        "Erdos132.ProjectionSweepCut.protected_center_on_both_sides"
+      ],
+      "direct_imports": []
+    },
+    {
+      "module": "ProjectionSweepRanks",
+      "git_blob": "0a48c6927cca8f3b1f26f1f53ed16aafc0c3dd7c",
+      "named_audits": [
+        "Erdos132.ProjectionSweepRanks.equal_ranked_keys",
+        "Erdos132.ProjectionSweepRanks.moved_ties_neighbor"
+      ],
+      "direct_imports": []
+    },
+    {
+      "module": "ProjectionSweepPacking",
+      "git_blob": "71bd4ec34b9112930bd70ce2b21a9be0443760c3",
+      "named_audits": [
+        "Erdos132.ProjectionSweep.mass_le_event_count"
+      ],
+      "direct_imports": [
+        "ProjectionSweepMass"
+      ]
+    },
+    {
+      "module": "ProjectionCyclicPacking",
+      "git_blob": "57b383b8c5ab4f00cad53a6c7e50d87761c6ba97",
+      "named_audits": [
+        "Erdos132.ProjectionSweep.cyclic_packing"
+      ],
+      "direct_imports": [
+        "ProjectionSweepMass"
+      ]
+    },
+    {
+      "module": "ProjectionLevelTurn",
+      "git_blob": "de2e78d4e1fd9dad21dc1917ea35970814417f72",
+      "named_audits": [
+        "Erdos132.ProjectionSweepCut.double_depth_witness"
+      ],
+      "direct_imports": [
+        "ProjectionSweepCut"
+      ]
+    },
+    {
+      "module": "ProjectionSweepTraceMass",
+      "git_blob": "5a8a627939c5fa8c093de46fa39096b7215e9955",
+      "named_audits": [
+        "Erdos132.ProjectionSweepCut.exits_triangle",
+        "Erdos132.ProjectionSweepCut.cut_mass",
+        "Erdos132.ProjectionSweepCut.half_le_events"
+      ],
+      "direct_imports": [
+        "ProjectionSweepCut",
+        "ProjectionSweepPacking"
+      ]
+    },
+    {
+      "module": "ProjectionRankBarrier",
+      "git_blob": "b6f6b446fb9f2d596ab0a45ec6777ef8195e1937",
+      "named_audits": [
+        "Erdos132.ProjectionRankBarrier.shrink",
+        "Erdos132.ProjectionRankBarrier.advance",
+        "Erdos132.ProjectionRankBarrier.incompatible"
+      ],
+      "direct_imports": [
+        "ProjectionSweepRanks"
+      ]
+    },
+    {
+      "module": "ProjectionCutGaps",
+      "git_blob": "188f677d24f3519d03f4d4f11a23da21bb4d4c30",
+      "named_audits": [
+        "Erdos132.ProjectionCutGaps.separation"
+      ],
+      "direct_imports": [
+        "ProjectionRankBarrier",
+        "ProjectionSweepTraceMass"
+      ]
+    },
+    {
+      "module": "ProjectionSweepCoordinates",
+      "git_blob": "a5370a023571b51a96b8689913af15c02c7c625a",
+      "named_audits": [
+        "Erdos132.ProjectionSweepCoordinates.separating_abscissa",
+        "Erdos132.ProjectionSweepCoordinates.height_difference",
+        "Erdos132.ProjectionSweepCoordinates.time_eq_iff",
+        "Erdos132.ProjectionSweepCoordinates.intersection_unique",
+        "Erdos132.ProjectionSweepCoordinates.originalDirection_injective",
+        "Erdos132.ProjectionSweepCoordinates.actual_direction",
+        "Erdos132.ProjectionSweepCoordinates.events_le_dirs"
+      ],
+      "direct_imports": [
+        "LatticeDirectionCardinality"
+      ]
+    },
+    {
+      "module": "ProjectionSweepOrder",
+      "git_blob": "8624b4f16cec861f4a37ba568dea82620a0ff742",
+      "named_audits": [
+        "Erdos132.ProjectionSweepOrder.separate_in_chamber",
+        "Erdos132.ProjectionSweepOrder.exists_rank_order",
+        "Erdos132.ProjectionSweepOrder.monotone_at_boundary",
+        "Erdos132.ProjectionSweepOrder.opposite_end_orders"
+      ],
+      "direct_imports": [
+        "ProjectionSweepCoordinates"
+      ]
+    },
+    {
+      "module": "ProjectionSweepLines",
+      "git_blob": "abb6d2d4d64eecc1b546fb500b7ec41a414d2b51",
+      "named_audits": [
+        "Erdos132.ProjectionSweepCoordinates.events_card",
+        "Erdos132.ProjectionSweepCoordinates.at_original_level",
+        "Erdos132.ProjectionSweepCoordinates.off_each_level",
+        "Erdos132.ProjectionSweepCoordinates.sampled_level_le_dirs"
+      ],
+      "direct_imports": [
+        "ProjectionSweepCoordinates",
+        "LatticeDirectionOccupancy"
+      ]
+    },
+    {
+      "module": "ProjectionSweepTrace",
+      "git_blob": "5c654635770459fdc0fd5098857d11ce394e4019",
+      "named_audits": [
+        "Erdos132.ProjectionSweepSchedule.ranked_trace_oriented",
+        "Erdos132.ProjectionSweepSchedule.ranked_trace",
+        "Erdos132.ProjectionSweepSchedule.neighboring_orders"
+      ],
+      "direct_imports": [
+        "ProjectionSweepOrder",
+        "ProjectionSweepSchedule",
+        "ProjectionSweepCut"
+      ]
+    },
+    {
+      "module": "ProjectionPeriodicTrace",
+      "git_blob": "1bc3221ae97ffbb5306c8035c0558b61cd895cef",
+      "named_audits": [
+        "Erdos132.ProjectionPeriodicTrace.reverse_exits",
+        "Erdos132.ProjectionPeriodicTrace.return_gap"
+      ],
+      "direct_imports": [
+        "ProjectionCutGaps",
+        "ProjectionSweepTrace"
+      ]
+    },
+    {
+      "module": "ProjectionUngar",
+      "git_blob": "ccd0d8a133d26c4935df85f4a78505d4dfe7bbca",
+      "named_audits": [
+        "Erdos132.LatticeDirections.even_card_le_signed_directions",
+        "Erdos132.LatticeDirections.twice_half_card_le_signed_directions"
+      ],
+      "direct_imports": [
+        "ProjectionSweepLines",
+        "ProjectionPeriodicTrace",
+        "ProjectionCyclicPacking",
+        "ProjectionLevelTurn"
+      ]
+    },
+    {
+      "module": "AffineDirectionRigidity",
+      "git_blob": "9d0955539792d8cc4b0539fe7cafc0917cb0064d",
+      "named_audits": [
+        "Erdos132.AffineDirectionRigidity.irrational_rectangular",
+        "Erdos132.AffineDirectionRigidity.incommensurate"
+      ],
+      "direct_imports": [
+        "LongestFoldedSlope",
+        "AffineGramTransfer",
+        "PlanarGram"
+      ]
+    },
+    {
+      "module": "AffineDirectionCount",
+      "git_blob": "8aaa10a6a1796fe7a10989d7fc8d53dc0748439c",
+      "named_audits": [
+        "Erdos132.AffineDirectionCount.irrational_rectangular",
+        "Erdos132.AffineDirectionCount.incommensurate"
+      ],
+      "direct_imports": [
+        "ReflectedDirectionBound",
+        "AffineDirectionRigidity"
+      ]
+    },
+    {
+      "module": "AffineRareHalf",
+      "git_blob": "3475bb4d0a81056681e0170fa0afb672b8f16908",
+      "named_audits": [
+        "Erdos132.AffineRareHalf.of_rigidity",
+        "Erdos132.AffineRareHalf.irrational_rectangular",
+        "Erdos132.AffineRareHalf.incommensurate"
+      ],
+      "direct_imports": [
+        "ProjectionUngar",
+        "ReflectedDirectionBound",
+        "AffineDirectionRigidity"
+      ]
+    },
+    {
+      "module": "RealReflectionRarity",
+      "git_blob": "4e07624e063191cc68f0c23672d5eae45389ad76",
+      "named_audits": [
+        "Erdos132.RealReflectionRarity.integer_chart",
+        "Erdos132.RealReflectionRarity.half_card",
+        "Erdos132.RealReflectionRarity.cartesian"
+      ],
+      "direct_imports": [
+        "FiniteRealDifferences",
+        "AffineRareHalf"
+      ]
+    },
+    {
+      "module": "AffineEqualityRigidity",
+      "git_blob": "1ccf969b9239152f1dc3c112efb31f4568be2104",
+      "named_audits": [
+        "Erdos132.AffineEqualityRigidity.half_of_gram",
+        "Erdos132.AffineEqualityRigidity.half_of_affine",
+        "Erdos132.AffineEqualityRigidity.conformal_columns",
+        "Erdos132.AffineEqualityRigidity.similarity_of_few"
+      ],
+      "direct_imports": [
+        "BinaryGramAxes",
+        "RealReflectionRarity"
+      ]
+    },
+    {
+      "module": "AffineLockingWitness",
+      "git_blob": "8125cbecc90fb9caa3b3f39cae6ff0d7a717c195",
+      "named_audits": [
+        "Erdos132.AffineLockingWitness.two_collisions",
+        "Erdos132.AffineLockingWitness.gram_from_two",
+        "Erdos132.AffineLockingWitness.eight_sites"
+      ],
+      "direct_imports": [
+        "AffineEqualityRigidity"
+      ]
+    },
+    {
+      "module": "IncidenceBudget",
+      "git_blob": "7bc9ab232884c377c9ae323bddb19ab2aafeef4e",
+      "named_audits": [
+        "Erdos132.IncidenceBudget.sum_card_le_union_add",
+        "Erdos132.IncidenceBudget.sum_card_le_ambient_add_twice_choose"
+      ],
+      "direct_imports": []
+    },
+    {
+      "module": "CircleIncidence",
+      "git_blob": "dc7192b9f625e667e8a32f78e6011f9ab496ca78",
+      "named_audits": [
+        "Erdos132.CircleIncidence.overlap_le_two",
+        "Erdos132.CircleIncidence.total_incidence_le",
+        "Erdos132.CircleIncidence.total_indexed_incidence_le"
+      ],
+      "direct_imports": [
+        "IncidenceBudget"
+      ]
+    },
+    {
+      "module": "SeparatedCircles",
+      "git_blob": "3b8aa33ecfaef59be2b8797dd0e1567b5ab7b84a",
+      "named_audits": [
+        "Erdos132.SeparatedCircles.partners",
+        "Erdos132.SeparatedCircles.short_rare",
+        "Erdos132.SeparatedCircles.cluster"
+      ],
+      "direct_imports": [
+        "CircleIncidence",
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "TwoRingGeometry",
+      "git_blob": "95c7bd6b4a7af76af9e59c3c36c6a575a447cce3",
+      "named_audits": [
+        "Erdos132.TwoRingGeometry.cross_mass",
+        "Erdos132.TwoRingGeometry.multiplicity_le_outer_add_cross",
+        "Erdos132.TwoRingGeometry.multiplicity_on_circle",
+        "Erdos132.TwoRingGeometry.cross_rare",
+        "Erdos132.TwoRingGeometry.cross_spectrum_bound",
+        "Erdos132.TwoRingGeometry.cross_mass_bound"
+      ],
+      "direct_imports": [
+        "SeparatedCircles"
+      ]
+    },
+    {
+      "module": "PinnedIncidences",
+      "git_blob": "f5e37bd366c18679632112af1aa3df113b4ae1a8",
+      "named_audits": [
+        "Erdos132.PinnedIncidences.row",
+        "Erdos132.PinnedIncidences.column",
+        "Erdos132.PinnedIncidences.twice_multiplicity"
+      ],
+      "direct_imports": [
+        "TwoRingGeometry"
+      ]
+    },
+    {
+      "module": "PopularPinnedDistance",
+      "git_blob": "f698acbb967124c1b6b58f20f368702aa2f5fbe2",
+      "named_audits": [
+        "Erdos132.PopularPinnedDistance.three_neighbors"
+      ],
+      "direct_imports": [
+        "PinnedIncidences",
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "ShearPolynomials",
+      "git_blob": "f7d76d7119cb87537e8923878302e69fd75dc297",
+      "named_audits": [
+        "Erdos132.ShearPolynomials.injective",
+        "Erdos132.ShearPolynomials.measured",
+        "Erdos132.ShearPolynomials.law_identifies",
+        "Erdos132.ShearPolynomials.class_at"
+      ],
+      "direct_imports": []
+    },
+    {
+      "module": "AffineLockingSeven",
+      "git_blob": "a8cb250d1b42f3b25e0b743ace10d72d0a416bb2",
+      "named_audits": [
+        "Erdos132.AffineLockingSeven.pinned_row",
+        "Erdos132.AffineLockingSeven.seven_sites"
+      ],
+      "direct_imports": [
+        "AffineLockingWitness",
+        "PopularPinnedDistance",
+        "ShearPolynomials"
+      ]
+    }
+  ],
+  "qualification": "Every immutable source blob and its direct internal imports was checked. Stock Lean acceptance is recorded separately."
+}
