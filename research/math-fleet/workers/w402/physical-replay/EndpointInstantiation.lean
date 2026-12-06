@@ -60,20 +60,32 @@ private theorem required_le {g : Board} {minimal : Bool} (w : World G a b minima
       have := p.injective x.val 1 x.isLt (by omega) (eq.trans p.second.symm)
       omega
 
+private theorem mark_degree {g : Board} {minimal : Bool} (w : World G a b minimal)
+    (p : Placement G.Adj a b g) (m : Fin g.size) (lo : m.val < 2) : G.degree (names p m) ≤ 2 := by
+  rcases mark_choice p m lo with ha | hb
+  · rw [ha]; exact w.atA
+  · rw [hb]; exact w.atB
+
+private theorem neighbor_degree {g : Board} {minimal : Bool} (w : World G a b minimal)
+    (p : Placement G.Adj a b g) (m v : Fin g.size) (lo : m.val < 2)
+    (edge : G.Adj (names p m) (names p v)) : G.degree (names p v) ≤ 3 := by
+  apply w.near
+  rcases mark_choice p m lo with ha | hb
+  · exact Or.inl (ha ▸ edge)
+  · exact Or.inr (hb ▸ edge)
+
+theorem saturation_covers {g : Board} {minimal : Bool} (w : World G a b minimal)
+    (p : Placement G.Adj a b g) (x : Fin g.size)
+    (sat : saturatedAt g.size (matrixRow g) minimal x.val = true) (y : Fin g.size)
+    (edge : G.Adj (p.name x.val) (p.name y.val)) : (matrixRow g x.val).testBit y.val = true :=
+  saturatedAt_sound G (names p) (matrixRow g) minimal (known_sound p)
+    (mark_degree w p) (neighbor_degree w p) (fun enabled i j => w.independent enabled _ _) x sat y edge
+
 private theorem allow_covers {g : Board} {minimal : Bool} (w : World G a b minimal)
     (p : Placement G.Adj a b g) (x y : Fin g.size) (edge : G.Adj (names p x) (names p y)) :
-    allowed minimal g x.val y.val = true := by
-  apply permitted_sound G (names p) (matrixRow g) minimal x (known_sound p) _ _ _ w.free y edge
-  · intro m lo
-    rcases mark_choice p m lo with ha | hb
-    · rw [ha]; exact w.atA
-    · rw [hb]; exact w.atB
-  · intro m v lo adj
-    apply w.near
-    rcases mark_choice p m lo with ha | hb
-    · exact Or.inl (ha ▸ adj)
-    · exact Or.inr (hb ▸ adj)
-  · exact fun enabled i j => w.independent enabled _ _
+    allowed minimal g x.val y.val = true :=
+  permitted_sound G (names p) (matrixRow g) minimal x (known_sound p)
+    (mark_degree w p) (neighbor_degree w p) (fun enabled i j => w.independent enabled _ _) w.free y edge
 
 private theorem known_degree {g : Board} (p : Placement G.Adj a b g) (x : Fin g.size) :
     count (adjacent g x.val) g.size ≤ G.degree (names p x) := by
@@ -93,17 +105,20 @@ private theorem realize_fresh {g : Board} {minimal : Bool} (w : World G a b mini
   have room := lt_of_lt_of_le smaller w.cap
   exact ⟨room, ⟨p.fresh (fun _ _ h => h.symm) x.isLt room v (fun i hi => unused ⟨i,hi⟩) edge⟩⟩
 
-private theorem realize_named {g : Board} {minimal : Bool} (w : World G a b minimal)
+private theorem realize_named {g : Board} (allow : Allow)
     (p : Placement G.Adj a b g) (x : Fin g.size)
+    (covers : ∀ y : Fin g.size, G.Adj (names p x) (names p y) → allow g x.val y.val = true)
     (found : ∃ y : Fin g.size, G.Adj (names p x) (names p y) ∧ adjacent g x.val y.val = false) :
-    ∃ y, y < g.size ∧ allowed minimal g x.val y = true ∧ adjacent g x.val y = false ∧
+    ∃ y, y < g.size ∧ allow g x.val y = true ∧ adjacent g x.val y = false ∧
       Nonempty (Placement G.Adj a b (addEdge g x.val y)) := by
   obtain ⟨y, edge, unknown⟩ := found
-  exact ⟨y.val, y.isLt, allow_covers w p x y edge, unknown,
+  exact ⟨y.val, y.isLt, covers y edge, unknown,
     ⟨p.named (fun _ _ h => h.symm) x.isLt y.isLt edge⟩⟩
 
-theorem world_rules {minimal : Bool} (w : World G a b minimal) :
-    RealizationRules 21 minimal (allowed minimal) (fun g => Nonempty (Placement G.Adj a b g)) := by
+theorem world_rules_for {minimal : Bool} (w : World G a b minimal) (allow : Allow)
+    (covers : ∀ {g : Board} (p : Placement G.Adj a b g) (x y : Fin g.size),
+      G.Adj (p.name x.val) (p.name y.val) → allow g x.val y.val = true) :
+    RealizationRules 21 minimal allow (fun g => Nonempty (Placement G.Adj a b g)) := by
   have cap := w.cap
   constructor
   · rintro g x y ⟨p⟩ enabled hx hy bit fourX fourY
@@ -114,7 +129,7 @@ theorem world_rules {minimal : Bool} (w : World G a b minimal) :
   · rintro g x ⟨p⟩ hx few
     let i : Fin g.size := ⟨x,hx⟩
     have lower := required_le w p i
-    have upper := degree_le_flags G (names p) i (allowed minimal g x) (allow_covers w p i)
+    have upper := degree_le_flags G (names p) i (allow g x) (covers p i)
     change required x ≤ G.degree (names p i) at lower
     rw [count_eq] at few
     omega
@@ -124,15 +139,15 @@ theorem world_rules {minimal : Bool} (w : World G a b minimal) :
     have lower := required_le w p i
     change required x ≤ G.degree (names p i) at lower
     rw [count_eq] at few
-    have edge := forced_of_erased_flags G (names p) i j (allowed minimal g x) (allow_covers w p i) (by
-      change flagCount (fun z => allowed minimal g x z && decide (z ≠ y)) g.size +
+    have edge := forced_of_erased_flags G (names p) i j (allow g x) (covers p i) (by
+      change flagCount (fun z => allow g x z && decide (z ≠ y)) g.size +
         (Fintype.card V - g.size) < G.degree (names p i)
       omega)
     exact ⟨p.named (fun _ _ h => h.symm) hx hy edge⟩
   · rintro g x ⟨p⟩ hx few
     let i : Fin g.size := ⟨x,hx⟩
     rw [count_eq] at few
-    have hit := fresh_of_flags G (names p) i (allowed minimal g x) (allow_covers w p i)
+    have hit := fresh_of_flags G (names p) i (allow g x) (covers p i)
       (lt_of_lt_of_le few (required_le w p i))
     exact (realize_fresh w p i hit).2
   · rintro g x ⟨p⟩ hx few
@@ -140,15 +155,19 @@ theorem world_rules {minimal : Bool} (w : World G a b minimal) :
     have lower := required_le w p i
     change required x ≤ G.degree (names p i) at lower
     rw [count_eq] at few
-    apply realize_named w p i
+    apply realize_named allow p i (covers p i)
     exact missing_named_of_flags G (names p) i (adjacent g x) (by omega)
   · rintro g x ⟨p⟩ hx few
     let i : Fin g.size := ⟨x,hx⟩
     rw [count_eq] at few
     rcases missing_named_or_fresh G (names p) i (adjacent g x)
         (lt_of_lt_of_le few (required_le w p i)) with found | newSite
-    · exact Or.inl (realize_named w p i found)
+    · exact Or.inl (realize_named allow p i (covers p i) found)
     · exact Or.inr (realize_fresh w p i newSite)
+
+theorem world_rules {minimal : Bool} (w : World G a b minimal) :
+    RealizationRules 21 minimal (allowed minimal) (fun g => Nonempty (Placement G.Adj a b g)) :=
+  world_rules_for w (allowed minimal) (fun p x y edge => allow_covers w p x y edge)
 
 theorem checked_board_impossible {minimal : Bool} (w : World G a b minimal)
     (program : Nat → Instruction) (fuel : Nat) (g : Board) (pc : Nat)
@@ -158,5 +177,6 @@ theorem checked_board_impossible {minimal : Bool} (w : World G a b minimal)
 
 end W402.GrowthProgram
 
+#print axioms W402.GrowthProgram.world_rules_for
 #print axioms W402.GrowthProgram.world_rules
 #print axioms W402.GrowthProgram.checked_board_impossible

@@ -22,6 +22,22 @@ def allowedAt (known : Nat → Nat) (saturated : Nat → Bool) (x forbidden y : 
   decide (y ≠ x) && ((known x).testBit y || (known y).testBit x ||
     (!saturated y && !forbidden.testBit y))
 
+theorem allowedAt_of_open {V : Type*} {n : Nat} (G : SimpleGraph V)
+    (names : Fin n ↪ V) (known : Nat → Nat) (saturated : Nat → Bool) (x y : Fin n)
+    (full : ∀ z : Fin n, saturated y.val = true → G.Adj (names y) (names z) →
+      (known y.val).testBit z.val = true)
+    (forbidden : Nat) (openEnd : forbidden.testBit y.val = false)
+    (adjacent : G.Adj (names x) (names y)) :
+    allowedAt known saturated x.val forbidden y.val = true := by
+  have different : y.val ≠ x.val := by
+    intro same
+    exact adjacent.ne (congrArg names (Fin.ext same).symm)
+  cases sy : saturated y.val with
+  | false => simp [allowedAt, different, sy, openEnd]
+  | true =>
+    have knownEdge := full x sy adjacent.symm
+    simp [allowedAt, different, knownEdge]
+
 theorem all_neighbors_allowed {V : Type*} {n : Nat} (G : SimpleGraph V)
     (names : Fin n ↪ V) (known : Nat → Nat) (saturated : Nat → Bool) (x : Fin n)
     (sound : ∀ u v : Fin n, (known u.val).testBit v.val = true → G.Adj (names u) (names v))
@@ -40,9 +56,6 @@ theorem all_neighbors_allowed {V : Type*} {n : Nat} (G : SimpleGraph V)
     obtain ⟨hu,hv,bit⟩ := neighbor_member.mp h
     simpa [label, hu, hv] using sound ⟨u,hu⟩ ⟨v,hv⟩ bit
   intro y adjacent
-  have different : y.val ≠ x.val := by
-    intro same
-    exact adjacent.ne (congrArg names (Fin.ext same).symm)
   have openEnd : (forbiddenEndpoints (namedNeighbors n known) x.val).testBit y.val = false := by
     cases h : (forbiddenEndpoints (namedNeighbors n known) x.val).testBit y.val with
     | false => rfl
@@ -52,11 +65,8 @@ theorem all_neighbors_allowed {V : Type*} {n : Nat} (G : SimpleGraph V)
       have reverse : G.Adj (label y.val) (label x.val) := by
         simpa [label, y.isLt, x.isLt] using adjacent.symm
       exact (blocked reverse).elim
-  cases sy : saturated y.val with
-  | false => simp [allowedAt, different, sy, openEnd]
-  | true =>
-    have knownEdge := full y sy x adjacent.symm
-    simp [allowedAt, different, knownEdge]
+  exact allowedAt_of_open G names known saturated x y
+    (fun z sy => full y sy z) _ openEnd adjacent
 
 theorem endpoint_degree_bound {V : Type*} [Fintype V] {n : Nat} (G : SimpleGraph V)
     [DecidableRel G.Adj] (names : Fin n ↪ V) (known : Nat → Nat) (saturated : Nat → Bool) (x : Fin n)
@@ -70,5 +80,6 @@ theorem endpoint_degree_bound {V : Type*} [Fintype V] {n : Nat} (G : SimpleGraph
 
 end W402.EndpointCapacity
 
+#print axioms W402.EndpointCapacity.allowedAt_of_open
 #print axioms W402.EndpointCapacity.all_neighbors_allowed
 #print axioms W402.EndpointCapacity.endpoint_degree_bound

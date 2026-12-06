@@ -1,7 +1,6 @@
-import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Data.Finset.Card
-import Mathlib.Tactic
+import Mathlib.Tactic.ByContra
 
 /-! Count admissible neighbors on natural-number labels before constructing a graph extension. -/
 
@@ -33,20 +32,28 @@ def flagCount (allowed : Nat → Bool) : Nat → Nat
   | 0 => 0
   | n+1 => flagCount allowed n + if allowed n then 1 else 0
 
-private theorem flagCount_sum (allowed : Nat → Bool) (n : Nat) :
-    flagCount allowed n = ∑ i : Fin n, if allowed i.val then 1 else 0 := by
+private theorem flagCount_range (allowed : Nat → Bool) (n : Nat) :
+    flagCount allowed n = ((Finset.range n).filter fun i => allowed i).card := by
   induction n with
   | zero => simp [flagCount]
   | succ n ih =>
-    rw [Fin.sum_univ_castSucc]
-    change flagCount allowed n + (if allowed n then 1 else 0) =
-      (∑ i : Fin n, if allowed i.val then 1 else 0) + (if allowed n then 1 else 0)
-    rw [ih]
+    cases h : allowed n <;> simp [flagCount, ih, Finset.range_add_one, Finset.filter_insert, h]
 
 theorem flagCount_eq_card (allowed : Nat → Bool) (n : Nat) :
     flagCount allowed n = ((Finset.univ : Finset (Fin n)).filter (fun i => allowed i.val)).card := by
-  rw [Finset.card_eq_sum_ones, Finset.sum_filter]
-  exact flagCount_sum allowed n
+  let embed : Fin n ↪ Nat := ⟨Fin.val, fun _ _ h => Fin.ext h⟩
+  have exactSet : ((Finset.univ : Finset (Fin n)).filter (fun i => allowed i.val)).map embed =
+      (Finset.range n).filter (fun i => allowed i) := by
+    ext k
+    constructor
+    · intro member
+      obtain ⟨i, selected, rfl⟩ := Finset.mem_map.mp member
+      exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr i.isLt, (Finset.mem_filter.mp selected).2⟩
+    · intro member
+      obtain ⟨bounded, selected⟩ := Finset.mem_filter.mp member
+      let i : Fin n := ⟨k, Finset.mem_range.mp bounded⟩
+      exact Finset.mem_map.mpr ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, selected⟩, rfl⟩
+  rw [flagCount_range, ← exactSet, Finset.card_map]
 
 theorem degree_le_flags {V : Type*} [Fintype V] {n : Nat} (G : SimpleGraph V)
     [DecidableRel G.Adj] (names : Fin n ↪ V) (x : Fin n) (allowed : Nat → Bool)

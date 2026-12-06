@@ -1,23 +1,8 @@
 {
-  "EndpointCapacity": {
-    "source": "physical-replay/EndpointCapacity.lean",
-    "sha256": "47bf2eb36204d962e86991d2dcbb57fed1da9591ace6ba86cea0d58669249e53",
+  "EndpointMasks": {
+    "source": "physical-replay/EndpointMasks.lean",
+    "sha256": "9bbfdc2e67decb789adbc975fdd2f579f8b73c9838d992b22f1484c0909cae34",
     "imports": [],
-    "exports": 8
-  },
-  "EndpointCycles": {
-    "source": "physical-replay/EndpointCycles.lean",
-    "sha256": "f5c92f8f9f88995d84e57fa5f7e88505c5ca6998017f33443fb7e70bde7079a4",
-    "imports": [],
-    "exports": 2
-  },
-  "EndpointRows": {
-    "source": "physical-replay/EndpointRows.lean",
-    "sha256": "f6389ceb18efc0b7c5e2bccad55950987297d9f49c948795fad327ac22d76036",
-    "imports": [
-      "EndpointCycles",
-      "EndpointCapacity"
-    ],
     "exports": 2
   },
   "EndpointProgram": {
@@ -34,6 +19,45 @@
     ],
     "exports": 3
   },
+  "PathDictionary": {
+    "source": "physical-replay/PathDictionary.lean",
+    "sha256": "1054eeec945814de9bb47cc56a65c00c3999bfcc075747f795fd97d41ee6d2d8",
+    "imports": [
+      "EndpointMasks"
+    ],
+    "exports": 2
+  },
+  "PathHints": {
+    "source": "physical-replay/PathHints.lean",
+    "sha256": "b53a4c1617ab8210ce6f029e02552177498a6f8739c7f76e0e728880b057f7b6",
+    "imports": [
+      "PathDictionary"
+    ],
+    "exports": 1
+  },
+  "EndpointCapacity": {
+    "source": "physical-replay/EndpointCapacity.lean",
+    "sha256": "87a7ee01bf947b1b3757e5fcf72c0720e809257c9f69d30b41be5eba72ec9c0b",
+    "imports": [],
+    "exports": 8
+  },
+  "EndpointCycles": {
+    "source": "physical-replay/EndpointCycles.lean",
+    "sha256": "71019c5af849f0f485d29b15b188917eeb2d334ed1c2918152f0bd49924f6add",
+    "imports": [
+      "EndpointMasks"
+    ],
+    "exports": 2
+  },
+  "EndpointRows": {
+    "source": "physical-replay/EndpointRows.lean",
+    "sha256": "0c90ca6fd9cd5e2a61214fe7da86bac8c40390df19371f1a26c12593401a3abb",
+    "imports": [
+      "EndpointCycles",
+      "EndpointCapacity"
+    ],
+    "exports": 3
+  },
   "EndpointSaturation": {
     "source": "physical-replay/EndpointSaturation.lean",
     "sha256": "ec726474eb14e6129289b1dfffc7cb6d575a6ad850c9f608cb4bbb18b517b2f0",
@@ -44,10 +68,37 @@
   },
   "EndpointInstantiation": {
     "source": "physical-replay/EndpointInstantiation.lean",
-    "sha256": "7f4188ba7fc5166006aff75098207bce02819c0e144729a4edc08dba23ec33d7",
+    "sha256": "965e5e15f4100076f676d9ec504ba409f93d817e096a0d4e216c87855a2ebafd",
     "imports": [
       "EndpointPlacement",
       "EndpointSaturation"
+    ],
+    "exports": 3
+  },
+  "EndpointHints": {
+    "source": "physical-replay/EndpointHints.lean",
+    "sha256": "7f72e5aa30b5823599e8ccc4dcb8b16fc0091abaa6f2ab50fb8d8bfe0eff4fad",
+    "imports": [
+      "EndpointPlacement",
+      "EndpointCycles",
+      "PathHints"
+    ],
+    "exports": 1
+  },
+  "HintedProgram": {
+    "source": "physical-replay/HintedProgram.lean",
+    "sha256": "54ba5cfd8a299ba38c2197445c67e1275a27b1cb4b81c5327d2dd26850534abd",
+    "imports": [
+      "EndpointInstantiation",
+      "EndpointHints"
+    ],
+    "exports": 2
+  },
+  "ConcreteStem": {
+    "source": "physical-replay/bench/ConcreteStem.lean",
+    "sha256": "f45a34bbbd11d2c381465f26e24c2002ed77f356543b5c74d3d5ecc9ca58e831",
+    "imports": [
+      "HintedProgram"
     ],
     "exports": 2
   }
