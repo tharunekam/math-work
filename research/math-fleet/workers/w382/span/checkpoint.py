@@ -47,10 +47,22 @@ def blob(raw):
 def main():
     assert os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REF"] == "refs/heads/research/math-fleet/w382"
     cfg = json.loads(Path(__file__).with_name("checkpoint-plan.json").read_text())
-    loc = {"commit": cfg["commit"], "path": WORKER + "STATE.json"}
-    orig = api("contents/" + loc["path"] + "?ref=" + loc["commit"])
-    archived = json.loads(base64.b64decode(orig["content"]))
+    worker_head = head("research/math-fleet/w382")
+    state_path = WORKER + "STATE.json"
+    commits = api("commits?sha=" + worker_head + "&path=" + state_path + "&per_page=1")
+    assert len(commits) == 1
+    loc = {"commit": commits[0]["sha"], "path": state_path}
+    orig = api("contents/" + state_path + "?ref=" + loc["commit"])
+    raw_state = base64.b64decode(orig["content"])
+    assert blob(raw_state) == orig["sha"]
+    archived = json.loads(raw_state)
     assert archived["run_id"] == RUN and archived["problem_id"] == TASK
+    if archived["status"] != "IN_PROGRESS":
+        print("The worker state has already advanced to", archived["status"])
+        return
+    if cfg["commit"] != loc["commit"]:
+        ancestry = api("compare/" + cfg["commit"] + "..." + loc["commit"] + "?per_page=1")
+        assert ancestry["status"] == "ahead", "checkpoint is outside the planned worker history"
     planner = ROOT / "tools/agent_claims.py"
     assert blob(planner.read_bytes()) == "542477b7681c3b2c082689038e4fd6d59bc5a66b"
     key = "lefttosolve:" + TASK
@@ -69,6 +81,12 @@ def main():
         if expires > now + timedelta(minutes=65):
             print("The verified worker already holds a fresh lease.", record["expires_at"])
             return
+        last = record.get("checkpoint") or {}
+        if last.get("path") == state_path and last.get("commit") != loc["commit"]:
+            ancestry = api("compare/" + last["commit"] + "..." + loc["commit"] + "?per_page=1")
+            if ancestry["status"] != "ahead":
+                print("The guarded registry already points to a later or different worker state.")
+                return
         action = dict(track="lefttosolve", task=TASK, run_id=RUN, generation=record["generation"],
                       op="heartbeat", now=now.isoformat(), checkpoint=loc)
         with TemporaryDirectory() as temp:
