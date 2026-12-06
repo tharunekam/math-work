@@ -32,11 +32,18 @@ A^2=nI+2B,\qquad AB=BA.
 \]
 Write \(t=A\mathbf1=2d_H-n\) and \(b=B\mathbf1\). On the support \(S=\{b>0\}\), ordinary saturation gives \(d_H\ge2\). If an empty corner had a single retained direction, the missing edges of its two square directions would need detours through that same direction. These require at least three transverse rungs. The six missing link directions also give \(d_H\le n-6\) on \(S\). Consequently existence of an empty face requires \(n\ge8\), and \(|t|\le n-4\) on \(S\).
 
-Commutation gives \(Ab=Bt\), hence \(|Ab|\le(n-4)b\). Suppose \(B\ne0\), and let \(\rho\) be its spectral radius. Apply \((I+B)^k\) to this entrywise bound, commute with \(A\), and normalize by \((1+\rho)^k\). The nonnegative vectors \((I+B)^k b/(1+\rho)^k\) converge to a nonzero vector \(w\) in the top eigenspace of \(B\). Indeed \(b\) has positive inner product with a nonnegative top eigenvector, and every other distinct eigenvalue has strictly smaller shifted modulus. We obtain \(\|Aw\|_2\le(n-4)\|w\|_2\), so
+Commutation gives \(Ab=Bt\), hence \(|Ab|\le(n-4)b\) coordinatewise. Every edge \(uv\) of \(B\) has \(b_u,b_v\ge9\), so
 \[
-(n-4)^2\ge n+2\rho.
+2b_u b_v\ge9(b_u+b_v).
 \]
-The Rayleigh quotient of \(\mathbf1_S\) is the average of \(b(x)\) on \(S\), which is at least nine. Therefore \((n-4)^2\ge n+18\). This fails for \(n=8,9\), and smaller dimensions were excluded by the degree bounds. Ordinary saturation thus forces coverage through \(Q_9\).
+Summing over the unordered edges of \(B\) gives \(b^\mathsf{T}Bb\ge9\sum_x b_x^2\), since \(b_x\) is the degree of \(x\) in \(B\). Therefore
+\[
+(n-4)^2\|b\|_2^2
+ \ge \|Ab\|_2^2
+ = n\|b\|_2^2+2b^\mathsf{T}Bb
+ \ge (n+18)\|b\|_2^2.
+\]
+An empty face makes \(b\) nonzero. This would imply \((n-4)^2\ge n+18\), which fails for \(n=8,9\); smaller dimensions were excluded by the degree bounds. Ordinary saturation thus forces coverage through \(Q_9\). This proof uses only cube identities and finite sums.
 
 The argument is analytic and uses no finite enumeration. The companion **saturated_empty_links.js** separately checks the necessary neighborhood-orientation condition on every labelled simple graph through six positive direction vertices. The only passing six-vertex graphs are the ten labelled \(K_{3,3}\) graphs. The independent **q8_saturated_no_two.md** gives an alternative equality and factor analysis for \(Q_8\), supported by its complete four-cube cycle/matching replay. Pinned Lean checking of these higher-dimensional arguments remains pending. Their hypotheses include both saturation and the 0/1/3 square condition.
 

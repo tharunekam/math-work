@@ -386,3 +386,12 @@ Every empty-incident vertex in a saturated 0/1/3 graph belongs to at least nine 
 An independent route for Q8, `q8_saturated_no_two.md`, derives equality and a product of two induced cycles, then checks four-dimensional factor and matching types. Independent enumeration agreed on all 72 cycles and four matching profiles. The full spectral-example replay preserved all previous fields and checked two concrete boundaries of the incidence-two theorem. The complete receipt is `receipts/20261206T0205Z-saturated-links-q9.json`. The analytic proof and alternate factor argument await Lean formalization. The exact root still has one sorry.
 
 Focused finite-certificate run47593689322/job145905671454 is queued. Official generation6 heartbeat `390cd49c4d693580e5a7a58e015f7d6294b29c33` is valid through 2026-12-06T03:26:32Z.
+
+
+## 2026-12-06 02:22 UTC · Complete written Lean chain for the nine-cube bound
+
+The eight-module verifier now includes the actual cube-to-link detour orientation, the nine-edge link theorem, direction-count readback, the signed square identity on Boolean-cube functions, self-adjointness, commutation, and finite energy. The final `no_empty_through_nine` and `odd_faces_through_nine` statements take an actual cube subgraph, ordinary three-edge detours, the 0/1/3 face condition and n≤9. The proof uses no finite search premise. All eight exact source hashes and 28 axiom audit requests were checked before staging.
+
+Pinned stage `6f7b3306230f218e0ee73d0c0db2836568c02656` is on `verify/w58-saturation-q9-20261206`. Run [47597780233](https://github.com/tharunekam/math-work/actions/runs/47597780233) is queued. Its full staging receipt is `receipts/20261206T0222Z-saturated-kernel-stage.json`. Actual Lean verdicts remain pending. The analytic proof now uses only finite sums, directly bounding bᵀBb by nine times the squared norm.
+
+The new `q10_saturated_link_transport.md` proves necessary conditions in the unresolved next dimension using signed boundary cancellation. A ten-dimensional example would require both K3,3 links and links with at least twelve edges. At least one fifth of the empty support has a K3,3 link, and at least one such vertex has four retained directions. The unrestricted root remains unverified with one sorry.
