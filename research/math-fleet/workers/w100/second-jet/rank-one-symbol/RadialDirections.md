@@ -46,6 +46,31 @@ The quartic at input \(h\) becomes \(3\lambda(\partial_h\lambda-\lambda)h=0\). T
 
 The vector \(C(a)(v,v)\) is therefore radial for every \(v\). On the connected unit sphere the scalar cubic \(\langle C(a)(v,v),v\rangle\) has zero tangential derivative. It is constant and odd, hence zero. Polarization gives \(C(a)=0\), and all the radial vector values of \(C\) vanish. The radial zero theorem finishes the argument. The dimension qualification matters here since every nonzero constant scalar connection in dimension one satisfies the fourth equation and has unparameterized straight geodesics.
 
+## Scalar radial data and a sharp estimate
+
+There is a weaker hypothesis on a star-shaped domain, valid in every dimension. If just the scalar function
+\[
+ \phi(x)=\langle C(x)(x-a,x-a),x-a\rangle
+\]
+vanishes throughout the domain, then \(C=0\). For real rational \(C\) this implication holds on an arbitrary nonempty regular open set and does not require that \(a\) lie in it.
+
+Write \(F=C(h,h)\), \(G=J_h(h,h)\), and define \(A\) by \(\langle A,w\rangle=J_w(h,h,h)\). Cubic symmetry gives \(\nabla\phi=A+3F\). Pairing the quartic at \(h\) with \(h\) gives \(2\langle F,G\rangle=5\langle A,F\rangle\). For a fixed unit \(u\), set \(h=tu\) and \(R(t)=C(a+tu)(u,u)\). After division by \(t^4\), these identities give
+\[
+ t\frac{d}{dt}\|R(t)\|^2+15\|R(t)\|^2
+ =5\left\langle t^{-2}\nabla\phi(a+tu),R(t)\right\rangle .
+\]
+If \(\phi=0\), the squared norm is \(c(u)t^{-15}\). Continuity of \(C\) at the center implies \(c=0\). On any regular positive interval of a generic line for a real rational field, the same equation gives that \(t^{15}\|R(t)\|^2\) is a constant rational function of \(t\). Positive and negative regular values of \(t\) then force the constant to vanish. Rational identity and the radial zero theorem finish this version.
+
+When \(\phi\) is arbitrary, the same transport equation gives the sharp estimate
+\[
+ \|C(a+ru)(u,u)\|
+ \le \frac52 r^{-15/2}\int_0^r t^{9/2}
+       \|\nabla\phi(a+tu)\|\,dt .
+\]
+Indeed \(\|R(t)\|\) is locally Lipschitz. Where nonzero, divide by \(2\|R(t)\|\) and use Cauchy–Schwarz. At differentiability points where the norm is zero its derivative is zero, so the same inequality holds almost everywhere. Multiply by the radial integrating factor and integrate, using boundedness at the center. Every constant cubic field attains equality along each ray, since its gradient is \(3t^2 C(u,u)\).
+
+The zero-data argument also holds on a punctured ball with \(C\) locally integrable to power \(p\) at the center if \(p\ge 2d/15\) and \(p>0\), where \(d\) is the ambient dimension. A nonzero \(R\) at any one direction is bounded away from zero on an open cap at a fixed radius. The exact \(t^{-15/2}\) norm on that cap makes \(\int \|C\|^p\) diverge for these exponents. Thus the affine-radial argument applies on the punctured ball itself.
+
 ## Lower-degree and pole consequences
 
 The argument applies on any open cone to homogeneous rational fields of arbitrary real homogeneity degree wherever their real representatives are regular. In particular it removes the negative-degree exceptions left by the two homogeneous coefficients \(-4(k+6)\) and \(-2(k+5)\) in the earlier diagonal proof.
