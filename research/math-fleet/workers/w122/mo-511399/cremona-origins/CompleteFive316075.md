@@ -5,7 +5,7 @@ For every positive integer \(x\),
  (x+1)(11x+1)(316075x+1)\text{ is a square}
  \quad\Longleftrightarrow\quad x\in\{3,15,29,28733,237629\}.
 \]
-This is the known five-input triple of Vinko Petričević. We prove completeness over every input height. The same triple is the first specialization in [the varying coefficient family](../b18-unit/ChangingFamily.md). [Original problem and earlier five-input examples](https://mathoverflow.net/questions/511399)
+This is the known five-input triple of Vinko Petričević. The [earlier project proof](../sadowski-special-fibers/PublishedExamples.md) already determined these five inputs at every height using a rank-five Mordell–Weil computation and a certified exponent of 876. That work and its companion computations cover all twelve numerical five-input examples listed on MathOverflow. The certificate here gives an independent proof using square classes and generalized Pell sequences, without a Mordell–Weil basis. The same triple is the first specialization in [the varying coefficient family](../b18-unit/ChangingFamily.md). [Original problem and earlier five-input examples](https://mathoverflow.net/questions/511399)
 
 ## Fourteen square classes
 
