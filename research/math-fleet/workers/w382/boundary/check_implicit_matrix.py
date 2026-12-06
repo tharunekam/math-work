@@ -1,10 +1,11 @@
 """Kernel-check actual batches of dense right halves against all left selections."""
 from concurrent.futures import ThreadPoolExecutor
+import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
-import struct
+import subprocess
 import sys
 
 from check_three_sites import HERE,CENSUS,balanced
@@ -13,8 +14,14 @@ from native_project import configure
 
 
 def run(build, prior, exe, right):
-    assert right in (21,22)
-    records=json.loads((HERE/"matrix/ordinary-score-examples.json").read_bytes())
+    assert right in (14,21,22)
+    if right==14:
+        tails=sorted(map(int,json.loads((CENSUS/"tail14-full-fibres.json").read_bytes())))
+        report=json.loads((HERE/"matrix/extremal14-twelve.json").read_bytes())
+        records=[dict(right=14,words=tails,demand=19,report=report)]
+        subprocess.run([sys.executable,str(CENSUS/"check_mask_capacity.py"),str(build),str(prior),str(exe),"12"],check=True)
+    else:
+        records=json.loads((HERE/"matrix/ordinary-score-examples.json").read_bytes())
     stock,version,restore=configure(build,prior,exe)
     folders=[HERE,CENSUS]+[HERE.parent/k for k in ("lean","forest","unit","extrema","affine","joins","halves")]
     copied=set()
@@ -27,8 +34,22 @@ def run(build, prior, exe, right):
         shutil.copyfile(origin,build/name)
         for child in stock.imports(origin):
             copy(child)
-    copy("ImplicitMatrix")
-    restore("ImplicitMatrix")
+    dependency="PrefixMatrix" if right==14 else "ImplicitMatrix"
+    copy(dependency)
+    restore(dependency)
+    if right==14:
+        shutil.copyfile(HERE/"TwelveScore.lean",build/"TwelveScore.lean")
+        stock.kernel(build,"TwelveScore")
+        small=bytearray(4096)
+        for m in range(4096):
+            if not any(m & (m>>d) & (m>>(2*d)) & (m>>(3*d)) for d in (1,2,3)):
+                small[m]=m.bit_count()
+        for j in range(12):
+            for m in range(4096):
+                if (m>>j)&1:
+                    small[m]=max(small[m],small[m^(1<<j)])
+        assert hashlib.sha256(small).hexdigest()=="b3c0ddf1cc8a35fbc32ecef13a9f91d365fde3b0910be4dcb3f533c864da9ce1"
+
     def kernel(name,deps,space,lines):
         text=["import "+d for d in deps]+["","namespace "+space,
             "open FourTermInterval FourTermInterval.Extrema Erdos142Interval90.CrossingMatrix",
@@ -37,12 +58,12 @@ def run(build, prior, exe, right):
         stock.kernel(build,name)
         return name
     results=[]
-    for size in (1,8,32,128):
+    for size in ([12] if right==14 else [1,8,32,128]):
         example=next(v for v in records if v["right"]==right and len(v["words"])==size)
         words=example["words"]
         assert all(w<2**45 and w.bit_count()==right and
                    not any(w & (w>>d) & (w>>(2*d)) & (w>>(3*d)) for d in range(1,15)) for w in words)
-        target=41-right
+        target=19 if right==14 else 41-right
         assert target==example["demand"]
         stem=f"PhysicalR{right}N{size}"
         space="Erdos142Interval90.CrossingMatrix."+stem
@@ -86,7 +107,12 @@ def run(build, prior, exe, right):
                 else:
                     labels.append("[]")
             lines.append(f"def {name} (p : Nat) : List ({typ}) := if p < 45 then "+lookup("p",labels)+" else []")
-        base=kernel(stem+"Base",["ImplicitMatrix"],space,lines)
+        if right==14:
+            lines += ["theorem completeTail : Erdos142Interval90.TruthColumns.validMasks 23 14 = "
+                      "Erdos142Interval90.TwoBlockCensus.listed originalWords := by decide +kernel"]
+        deps=[dependency]+(["TwelveScore"] if right==14 else [])
+        base=kernel(stem+"Base",deps,space,lines)
+        score="Erdos142Interval90.TwelveScore.weight" if right==14 else "availableCount"
         visited=0
         def visit(state):
             nonlocal visited
@@ -95,7 +121,9 @@ def run(build, prior, exe, right):
             if candidates==0:
                 return 1,None
             assert need>0
-            if (((1<<n)-1) & ~banned).bit_count()<need:
+            available=((1<<n)-1) & ~banned
+            room=(sum(small[(available>>j)&4095] for j in range(0,n,12)) if right==14 else available.bit_count())
+            if room<need:
                 return 1,None
             j=n-1
             children=[(j,prior,banned,need,candidates)]
@@ -124,7 +152,7 @@ def run(build, prior, exe, right):
         joins=[]
         def prop(state):
             n,p,b,k,c=state
-            return f"possible availableCount rev enc cross {n} {p} {b} {k} {hex(c)} = false"
+            return f"possible {score} rev enc cross {n} {p} {b} {k} {hex(c)} = false"
         def emit(state,children):
             if children is None:
                 label=f"ground{len(leaves)}"
@@ -132,7 +160,7 @@ def run(build, prior, exe, right):
                 return label
             tags=[emit(child,sub) for child,sub in children]
             n,p,b,k,c=state
-            args=(f"(score := availableCount) (internal := rev) (e := enc) (rows := cross) "
+            args=(f"(score := {score}) (internal := rev) (e := enc) (rows := cross) "
                   f"(n := {n-1}) (prior := {p}) (banned := {b}) (k := {k-1}) (candidates := {hex(c)})")
             term=(f"no_blocked {args} (by decide +kernel) {tags[0]}" if len(tags)==1
                   else f"no_split {args} {tags[0]} {tags[1]}")
@@ -144,15 +172,29 @@ def run(build, prior, exe, right):
             return kernel(stem+"Ground"+str(i//16),[base],space,leaves[i:i+16])
         with ThreadPoolExecutor(max_workers=2) as pool:
             pieces=list(pool.map(ground,range(0,len(leaves),16)))
-        end=kernel(stem+"Complete",pieces,space,joins+[
+        if right==14:
+            endpoint=[
+                "theorem upper {s : Nat → Bool} (free : Free s 90) (extreme : count s 45 23 = 14) : count s 0 45 ≤ 18 := by",
+                "  have member := prefix_membership free extreme originalWords completeTail",
+                "  have covered := enc.of_verified originalWords 0 verified member",
+                f"  have result := upper_of_prefix free {score} Erdos142Interval90.TwelveScore.valid rev enc cross covered 19 {final}",
+                "  omega", "",
+                "theorem whole {s : Nat → Bool} (free : Free s 90) (extreme : count s 45 23 = 14)",
+                "    (right : count s 45 45 ≤ 22) : count s 0 90 ≤ 40 := by",
+                "  have left := upper free extreme",
+                "  have size : count s 0 90 = count s 0 45 + count s 45 45 := count_append s 0 45 45",
+                "  omega"]
+        else:
+            endpoint=[
             "theorem upper {s : Nat → Bool} (free : Free s 90) (member : mask s 45 45 ∈ originalWords) : count s 0 90 ≤ 40 := by",
             "  have represented := Encoding.represents (enc.of_verified originalWords 0 verified member)",
             f"  have left := upper_of_matrix free availableCount availableCount_valid rev enc cross represented {target} {final}",
             "  have size := of_decide_eq_true (List.all_eq_true.mp populations _ member)",
             "  rw [← right_population s] at size",
             "  have whole : count s 0 90 = count s 0 45 + count s 45 45 := count_append s 0 45 45",
-            "  omega"])
-        ax=stock.audit(build,stem+"Audit",[(end,space+".upper"),("ImplicitMatrix","Erdos142Interval90.CrossingMatrix.upper_of_matrix")])
+            "  omega"]
+        end=kernel(stem+"Complete",pieces,space,joins+endpoint)
+        ax=stock.audit(build,stem+"Audit",[(end,space+".upper"),("ImplicitMatrix","Erdos142Interval90.CrossingMatrix.upper_of_matrix")]+([(end,space+".whole")] if right==14 else []))
         result=dict(right=right,count=size,states=nodes,ground=len(leaves),branches=len(joins),axioms=ax,
                     first=words[0],last=words[-1],source=os.environ["GITHUB_SHA"],compiler=version,exit_status=0)
         results.append(result)
