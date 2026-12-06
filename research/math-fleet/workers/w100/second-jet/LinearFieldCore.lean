@@ -254,9 +254,13 @@ theorem quartic_diagonal_hasDerivAt (J : Space d →L[ℝ] Cubic d)
   have dγ : HasDerivAt γ w 0 := affine_direction_derivative v w
   have derivative :=
     (hasDerivAt_K (J.hasFDerivAt.comp_hasDerivAt 0 dγ) dγ dγ).inner ℝ dγ
-  convert derivative using 1 <;>
-    simp [γ, Function.comp_apply, K_symm (J v) w v,
-      inner_add_left, mixed_inner] <;> ring
+  convert derivative using 1
+  all_goals
+    first
+    | rfl
+    | (funext t; rfl)
+    | (try simp [γ, Function.comp_apply, K_symm (J v) w v,
+         inner_add_left, mixed_inner]) <;> ring
 
 /-- The vanishing quartic diagonal and the radial quartic obstruction determine
 the entire linear cubic field. -/
@@ -315,10 +319,13 @@ theorem symmetric_skew_family_eq_zero (D : E → E → E)
   have first := skew x y z
   have second := skew y z x
   have third := skew z x y
-  rw [real_inner_comm y (D x z), symmetric x z] at first
-  rw [real_inner_comm z (D y x), symmetric y x] at second
-  rw [real_inner_comm x (D z y), symmetric z y] at third
-  linarith only [first, second, third]
+  rw [symmetric x z] at first
+  rw [symmetric y x] at second
+  rw [symmetric z y] at third
+  have flipFirst := real_inner_comm y (D z x)
+  have flipSecond := real_inner_comm z (D x y)
+  have flipThird := real_inner_comm x (D y z)
+  linarith only [first, second, third, flipFirst, flipSecond, flipThird]
 
 /-- A skew operator whose square is skew vanishes. -/
 theorem skew_map_eq_zero_of_skew_square (D : E →L[ℝ] E)
@@ -393,7 +400,8 @@ theorem universal_quartic_pairings_eq_zero
   have dG : HasDerivAt (F ∘ γ) ((6 : ℝ) • T) 0 := by
     have derivative :=
       hasDerivAt_K (J.hasFDerivAt.comp_hasDerivAt 0 dγ) dγ dγ
-    simpa only [F, Function.comp_apply, atZero, balance] using derivative
+    change HasDerivAt (fun t ↦ K (J (γ t)) (γ t) (γ t)) ((6 : ℝ) • T) 0
+    simpa only [Function.comp_apply, atZero, balance] using derivative
   let H : ℝ → Space d := fun t ↦ K (J (F (γ t))) (γ t) (γ t)
   have dH : HasDerivAt H
       ((6 : ℝ) • K (J T) v v + K (J G) G v + K (J G) v G) 0 := by
@@ -432,8 +440,8 @@ theorem universal_quartic_pairings_eq_zero
     have equation := contract_obstruction (J G) J v
     rw [quartic G v, inner_zero_left] at equation
     change 0 = 5 * ⟪K (J T) v v, v⟫_ℝ - 2 * ⟪T, G⟫_ℝ at equation
-    rw [real_inner_comm T G] at equation
-    linarith only [equation]
+    have symmetry := real_inner_comm T G
+    linarith only [equation, symmetry]
   exact pairings_eq_zero _ _ first second
 
 end EuclideanMidpointRigidity.LinearField
@@ -477,8 +485,8 @@ theorem diagonal_eq_zero_of_weighted_stationarity
     have equation := contract_obstruction (J v) J v
     rw [quartic v v, inner_zero_left, real_inner_self_eq_norm_sq] at equation
     change 0 = 5 * ⟪T, v⟫_ℝ - 2 * ‖G‖ ^ 2 at equation
-    rw [real_inner_comm T v] at equation
-    linarith only [equation]
+    have symmetry := real_inner_comm T v
+    linarith only [equation, symmetry]
   have product : p * ‖G‖ ^ 2 = 0 := by
     have multiplied := congrArg (fun t : ℝ ↦ p * t) radial
     nlinarith only [multiplied, zeroProduct]
@@ -590,12 +598,20 @@ theorem linear_field_eq_zero
     have dΨ : HasDerivAt (Ψ ∘ γ) δ 0 := by
       have derivative :=
         ((hasDerivAt_const 0 (R ^ 2)).sub (dγ.inner ℝ dγ)).mul dφ
-      convert derivative using 1 <;>
-        simp only [Ψ, δ, Function.comp_apply, atZero, real_inner_comm w v] <;> ring
+      convert derivative using 1
+      all_goals
+        first
+        | rfl
+        | (funext t; rfl)
+        | (try simp only [Ψ, δ, Function.comp_apply, atZero, real_inner_comm w v]) <;> ring
     have dSquared : HasDerivAt (fun t : ℝ ↦ Ψ (γ t) ^ 2)
         (2 * Ψ v * δ) 0 := by
-      convert dΨ.mul dΨ using 1 <;>
-        simp [Function.comp_apply, atZero, pow_two] <;> ring
+      convert dΨ.mul dΨ using 1
+      all_goals
+        first
+        | rfl
+        | (funext t; simp [Function.comp_apply, pow_two])
+        | (try simp [Function.comp_apply, atZero, pow_two]) <;> ring
     have derivativeZero : δ = 0 :=
       (mul_eq_zero.mp (localMaximum.hasDerivAt_eq_zero dSquared)).resolve_left
         (mul_ne_zero (by norm_num) nonzeroAtV)

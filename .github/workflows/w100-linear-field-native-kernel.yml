@@ -6,7 +6,6 @@ on:
       - '.github/workflows/w100-linear-field-native-kernel.yml'
 permissions:
   contents: read
-  actions: write
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
@@ -22,110 +21,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Coordinate exact-source predecessor runs
-        id: predecessor
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          python3 -X utf8 -I - <<'PY'
-          import json, os, pathlib, time, urllib.request
-          from datetime import datetime, timezone
-          
-          repository = "tharunekam/math-work"
-          workflow_path = ".github/workflows/w100-linear-field-native-kernel.yml"
-          branch = "research/math-fleet/w100"
-          predecessors = [
-              (47594080139, "5c84689638097ceaa17d36f169f5a9c5dbf6a708", 145906901074),
-              (47592125947, "6afcb794ad60ddfc4263878ee6dc3dd5aeac0abc", 145900684534),
-          ]
-          results = pathlib.Path("results")
-          results.mkdir(exist_ok=True)
-          headers = {
-              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
-              "Accept": "application/vnd.github+json",
-              "X-GitHub-Api-Version": "2022-11-28",
-          }
-          
-          def request(path, method="GET"):
-              url = "https://api.github.com/repos/" + repository + "/" + path
-              body = b"" if method == "POST" else None
-              req = urllib.request.Request(url, data=body, headers=headers, method=method)
-              with urllib.request.urlopen(req, timeout=30) as response:
-                  data = response.read()
-              return json.loads(data) if data else None
-          
-          def observe(specification):
-              run_id, commit, job_id = specification
-              run = request("actions/runs/" + str(run_id))
-              assert run["id"] == run_id and run["head_sha"] == commit
-              assert run["head_branch"] == branch and run["path"] == workflow_path
-              assert run["repository"]["full_name"] == repository
-              assert run["run_attempt"] == 1
-              jobs = request("actions/runs/" + str(run_id) + "/jobs?per_page=100")
-              assert jobs["total_count"] == 1 and jobs["jobs"][0]["id"] == job_id
-              return run, jobs["jobs"][0]
-          
-          assert os.environ["GITHUB_REPOSITORY"] == repository
-          snapshots = [observe(specification) for specification in predecessors]
-          events = []
-          proceed = all(
-              run["status"] == "queued"
-              or (run["status"] == "completed" and run["conclusion"] == "cancelled")
-              for run, job in snapshots
-          )
-          if proceed:
-              for specification in predecessors:
-                  run, job = observe(specification)
-                  if run["status"] == "completed" and run["conclusion"] == "cancelled":
-                      events.append({"run": run["id"], "decision": "already_cancelled"})
-                      continue
-                  waiting = (
-                      run["status"] == "queued"
-                      and job["status"] == "queued"
-                      and not job.get("runner_name")
-                      and job["conclusion"] is None
-                  )
-                  if not waiting:
-                      events.append({"run": run["id"], "decision": "deferred_to_existing_run"})
-                      proceed = False
-                      break
-                  request("actions/runs/" + str(run["id"]) + "/cancel", method="POST")
-                  confirmed = False
-                  for attempt in range(30):
-                      final, final_job = observe(specification)
-                      if final["status"] == "completed":
-                          confirmed = final["conclusion"] == "cancelled"
-                          break
-                      time.sleep(1)
-                  events.append({
-                      "run": run["id"],
-                      "decision": "queued_cancellation_confirmed" if confirmed else "cancellation_unconfirmed",
-                  })
-                  if not confirmed:
-                      proceed = False
-                      break
-          record = {
-              "checked_at": datetime.now(timezone.utc).isoformat(),
-              "proceed": proceed,
-              "decision": "check_exact_source" if proceed else "deferred_to_existing_run",
-              "events": events,
-              "observed": [
-                  {"run": run["id"], "status": run["status"], "conclusion": run["conclusion"]}
-                  for run, job in snapshots
-              ],
-              "source_commit": os.environ["GITHUB_SHA"],
-              "workflow_run": os.environ["GITHUB_RUN_ID"],
-              "linear_source_sha256": "926b9a8258bfb3a61bc9f1e88ed470d744b3c5622727ad463b245de377b65f98",
-              "zero_derivative_source_sha256": "20ee25a1d05e9c2de1c4fe1d7639cda60d33e27e42086675c228545f8fc747d8",
-          }
-          (results / "predecessor-guard.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("proceed=" + str(proceed).lower() + "\n")
-          print(json.dumps(record))
-          PY
       - name: Read the exact native proof
-        if: steps.predecessor.outputs.proceed == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
@@ -136,14 +32,12 @@ jobs:
             /research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean
             /research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        if: steps.predecessor.outputs.proceed == 'true'
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        if: steps.predecessor.outputs.proceed == 'true'
         with:
           repository: lefttosolve2/open-math-agents
           ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
@@ -153,11 +47,10 @@ jobs:
           sparse-checkout: |
             /statements/arxiv-2609.07551.lean
       - name: Verify and stage the proof and its exact catalog import
-        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           mkdir -p results formal/OMAStatements
-          echo "926b9a8258bfb3a61bc9f1e88ed470d744b3c5622727ad463b245de377b65f98  work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" | sha256sum -c -
+          echo "543d12cbbab45ec496c1590d7c5fa39084579435e9da1eaf0271fe26b73992f3  work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" | sha256sum -c -
           echo "20ee25a1d05e9c2de1c4fe1d7639cda60d33e27e42086675c228545f8fc747d8  work/research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean" | sha256sum -c -
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  canonical/statements/arxiv-2609.07551.lean" | sha256sum -c -
           cp "work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" formal/LinearFieldCore.lean
@@ -167,7 +60,6 @@ jobs:
           cp formal/ZeroValueDerivative.lean results/ZeroValueDerivative.lean
           for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
       - name: Install the previously verified native Windows compiler
-        if: steps.predecessor.outputs.proceed == 'true'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -188,7 +80,6 @@ jobs:
           $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
           Remove-Item lean.zip
       - name: Install the catalog Mathlib cache
-        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           cd formal
@@ -199,7 +90,6 @@ jobs:
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
       - name: Compile the exact catalog statement and native theorem
-        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           cd formal
@@ -207,7 +97,6 @@ jobs:
           lake env lean -o .lake/build/lib/lean/OMAStatements/S_arxiv_2609_07551.olean OMAStatements/S_arxiv_2609_07551.lean 2>&1 | tee ../results/catalog-import.log
           lake env lean -o .lake/build/lib/lean/LinearFieldCore.olean LinearFieldCore.lean 2>&1 | tee ../results/native-compile.log
       - name: Reimport the compiled theorem and verify every reported axiom
-        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           cd formal
@@ -224,8 +113,8 @@ jobs:
           from datetime import datetime, timezone
           results = pathlib.Path("../results")
           source = pathlib.Path("LinearFieldCore.lean").read_bytes()
-          assert len(source) == 25495
-          assert hashlib.sha256(source).hexdigest() == "926b9a8258bfb3a61bc9f1e88ed470d744b3c5622727ad463b245de377b65f98"
+          assert len(source) == 25926
+          assert hashlib.sha256(source).hexdigest() == "543d12cbbab45ec496c1590d7c5fa39084579435e9da1eaf0271fe26b73992f3"
           log = (results / "kernel-reimport.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           checked = {}
@@ -257,7 +146,6 @@ jobs:
           print(json.dumps(receipt))
           PY
       - name: Compile and audit the zero-value derivative corollaries
-        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           cd formal
@@ -304,7 +192,7 @@ jobs:
               "source_path": "research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean",
               "source_bytes": len(source),
               "source_sha256": hashlib.sha256(source).hexdigest(),
-              "linear_field_source_sha256": "926b9a8258bfb3a61bc9f1e88ed470d744b3c5622727ad463b245de377b65f98",
+              "linear_field_source_sha256": "543d12cbbab45ec496c1590d7c5fa39084579435e9da1eaf0271fe26b73992f3",
               "catalog_statement_sha256": "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a",
               "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
               "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
