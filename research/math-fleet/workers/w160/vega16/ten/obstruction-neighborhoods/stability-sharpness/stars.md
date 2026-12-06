@@ -1,0 +1,9 @@
+# Nine cones from original vertices to strict sparse-half centers
+
+Each row of stars.json gives ten explicit halves in a nine-dimensional simplex. Its corners are the nine original vertices other than the indicated excluded index, in their original order, followed by the recorded strict center. The integer selector uses the historical saturated-coordinate mask and single partial pivot convention. The chosen center selector may differ from the earlier witness minimizing its cost.
+
+The checker reconstructs the capacity and the selected half at each of these ten corners. For every pair i,j it checks that the ordered edge cost hᵢᵀAhⱼ is at most 1/25. Arbitrary nonnegative barycentric weights λ summing to one then give a feasible half Σλᵢhᵢ at capacity Σλᵢwᵢ, with energy bounded by (Σλᵢ)²/25. This certifies the entire closed cone from the center to the corresponding original facet.
+
+The ten possible cones at a single center have disjoint interiors and tile the original simplex. The cone opposite index i occupies the original positive barycentric coefficient βᵢ of the center. In particular the verified cone in root 154 occupies 182/6345 of that original nine-dimensional simplex. The two proved cones in root 294 together occupy 93/316. The remaining rows provide the exact volumes and indices. These measurements describe certified regions and can overlap other researchers' previously proved coverage. A whole root counts only after its entire original simplex has a separate verification.
+
+Run `node verify-stars.mjs` in this directory. All nine cones were replayed over exact integers, with all 495 paired energy inequalities and all 90 capacity/mass tests. We use the original W160 graph, triangulation and center data. The mixed interpolation argument is the existing W160 finite graph method.
