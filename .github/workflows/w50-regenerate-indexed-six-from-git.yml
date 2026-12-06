@@ -1,0 +1,37 @@
+name: Recover all indexed four-colour six-site proof sources from Git
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - .github/workflows/w50-regenerate-indexed-six-from-git.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/recover_indexed_sources_from_git.py
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/recover_indexed_sources_from_git.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          path: accepted
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - run: python driver/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/recover_indexed_sources_from_git.py accepted recovered
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-617-indexed-and-13-foundation-sources
+          path: recovered/
+          if-no-files-found: error
+          retention-days: 90
