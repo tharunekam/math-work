@@ -1,0 +1,100 @@
+name: W843 check all rational prime-gap and primorial-obstruction exponents above 451 over 701
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - 'research/math-fleet/workers/w843/prime-residual/Threshold.lean'
+      - 'research/math-fleet/workers/w843/prime-residual/check-threshold.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    concurrency:
+      group: w843-rational-prime-window
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 190
+    env:
+      WORKER: research/math-fleet/workers/w843
+      INSTALLER: research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      CANONICAL: 61e934b0741523526a9391dd513c9c6f645735f1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/density-precision/
+            /research/math-fleet/workers/w843/prime-residual/
+            /research/math-fleet/workers/w843/finite-next/check.py
+            /research/math-fleet/workers/w843/prime-windows/PrimeWindows.lean
+            /research/math-fleet/workers/w843/density-windows/build.mjs
+            /research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos687.erdos_687.parts.iii.R3.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R4.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R4.H1.lean
+      - name: Restore the pinned Lean and Mathlib environment
+        run: |
+          set -euo pipefail
+          mkdir results
+          git -C evidence rev-parse HEAD | tee results/evidence-commit.txt
+          test "$(cat results/evidence-commit.txt)" = "$GITHUB_SHA"
+          git -C formal rev-parse HEAD | tee results/formal-commit.txt
+          test "$(cat results/formal-commit.txt)" = "$FC"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../results/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee ../results/import-build.log
+          test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/687.olean
+
+      - name: Check the unconditional window and the critical-line reduction
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          src="$PWD/evidence/$WORKER/density-precision"
+          canonical="$PWD/canonical"
+          report="$PWD/results"
+          cd formal
+          lake env python3 -I "$src/check.py" "$canonical" "$src" "$report"
+          lake env python3 -I "$src/../prime-residual/check-threshold.py" "$src/.." "$report"
+      - name: Archive exact kernel records and all source bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w843-all-rational-prime-windows-${{ github.sha }}
+          path: |
+            results/*.txt
+            results/*.json
+            results/*.log
+            results/packages.tsv
+            results/sources/
+            results/threshold/
