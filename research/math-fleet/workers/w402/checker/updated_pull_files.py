@@ -39,8 +39,11 @@ def audit(guard, result):
     cutoff=pending.get("asOf") or pending.get("as_of")
     if not cutoff or not isinstance(signed.get("earliest"),dict) or not isinstance(pending.get("earliest"),dict):
         raise ValueError("missing original filing maps or public mirror snapshot time")
-    if signed.get("live") is False or pending.get("live") is False:
+    if signed.get("enabled") is not True or signed.get("live") is not True or pending.get("live") is False:
         raise ValueError("the provider identifies the snapshot as stale")
+    listed_from=pending.get("listedFrom") or cutoff
+    if instant(listed_from)>instant(cutoff):
+        raise ValueError("the source mirror enumeration began after publication")
     signing_time=signed.get("asOf") or signed.get("as_of") or result["as_of"]
     if instant(signing_time)<instant("2026-12-06T14:35:00Z"):
         raise ValueError("the signed map predates enrollment of the final four files")
@@ -49,9 +52,9 @@ def audit(guard, result):
     candidates={}
     for batch in pages("pulls",{"state":"open","base":"main","sort":"updated","direction":"desc"}):
         for pr in batch:
-            if instant(pr["updated_at"])>=instant(cutoff):
+            if instant(pr["updated_at"])>=instant(listed_from):
                 candidates[pr["number"]]=pr
-        if not batch or instant(batch[-1]["updated_at"])<instant(cutoff):
+        if not batch or instant(batch[-1]["updated_at"])<instant(listed_from):
             break
     def file_matches(pr):
         touches=[]
@@ -66,7 +69,7 @@ def audit(guard, result):
                 "files_checked":count,"touches":touches}
     with ThreadPoolExecutor(max_workers=6) as pool:
         updated=list(pool.map(file_matches,candidates.values()))
-    return {"site_observed_at":result["as_of"],"mirror_as_of":cutoff,"site_matches":original,
+    return {"site_observed_at":result["as_of"],"mirror_as_of":cutoff,"mirror_listed_from":listed_from,"site_matches":original,
             "github_observed_at":datetime.now(timezone.utc).isoformat(),"pulls":updated,
             "overlap":any(original.values()) or any(pr["touches"] for pr in updated)}
 
