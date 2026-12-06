@@ -188,12 +188,24 @@ jobs:
           changed = set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],
               cwd=root / 'evidence',text=True).splitlines())
           changed_extra = {Path(p).stem for p in changed if p.startswith('research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/rowland/') and p.endswith('.lean')}
+          replay_request = companion / 'replay-targets.json'
+          replay_source = replay_request.relative_to(root / 'evidence').as_posix()
+          replay_bindings = {}
+          if replay_source in changed:
+              replay = json.loads(replay_request.read_text(encoding='utf-8'))
+              assert replay['roots'] and set(replay['roots']) <= set(extra)
+              changed_extra.update(replay['roots'])
+              replay_bindings = replay['canonical_closure_sha256']
           if changed_extra and not any(p.startswith(env['NEW_SOURCES']+'/') or p.startswith(env['SOURCES']+'/') for p in changed):
               selected = set(changed_extra)
               while True:
                   expanded = selected.union(*(imports[n] for n in selected))
                   if expanded == selected: break
                   selected = expanded
+              if replay_bindings:
+                  assert set(replay_bindings)==selected, 'requested native dependency closure changed'
+                  for n, digest in replay_bindings.items():
+                      assert hashlib.sha256(source_path(n).read_bytes()).hexdigest()==digest, n
               files = {n:v for n,v in files.items() if n in selected}
               imports = {n:v for n,v in imports.items() if n in selected}
               receipt['scope'] = 'changed companion modules and their complete canonical dependency closure'
