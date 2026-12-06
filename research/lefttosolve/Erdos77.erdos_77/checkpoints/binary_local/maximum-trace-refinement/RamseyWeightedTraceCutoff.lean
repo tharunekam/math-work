@@ -4,6 +4,8 @@ import Init.Data.Nat.Lemmas
 
 namespace Erdos77WeightedTraces
 
+set_option exponentiation.threshold 13000 in
+set_option maxRecDepth 24000 in
 /-- Exact endpoint for the Bernoulli-weighted trace estimate. Writing
 s=floor(k/24), the hypothesis is the weighted cover at q=23. The
 unweighted mask count at this width has entropy above the threshold. -/
