@@ -139,6 +139,37 @@ theorem exact_count (x bound : ℕ) (ps wheel : List ℕ) (unique : (ps ++ wheel
   rw [collect_correct, differences_sift ps wheel unique primes]
   simp [value, sift]
 
+/-- Cache each complete signed special-leaf sum. Its contract fixes the remaining
+prime suffix and the entire current weighted list, including multiplicities. -/
+def cached (x bound : ℕ) (base : ℕ → ℤ) (row : List ℕ → List Term → ℤ) :
+    List ℕ → List Term → ℤ
+  | [], terms => value x base terms
+  | p :: ps, terms =>
+    row ps (leaves x bound p terms) + cached x bound base row ps (terms ++ large x bound p terms)
+
+theorem cached_correct (x bound : ℕ) (base : ℕ → ℤ) (row : List ℕ → List Term → ℤ)
+    (certified : ∀ ps terms, row ps terms = value x (differences base ps) terms)
+    (ps : List ℕ) (terms : List Term) :
+    cached x bound base row ps terms = value x (differences base ps) terms := by
+  have eq : cached x bound base row ps terms = collect x bound base ps terms := by
+    induction ps generalizing terms with
+    | nil => rfl
+    | cons p ps ih => rw [cached, collect, certified, ih]
+  exact eq.trans (collect_correct x bound base ps terms)
+
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 0 in
+theorem concrete512 : collect 512 30 (sift [13,11,7,5,3,2]) [23,19,17] [(1,1)] = 89 := by
+  decide +kernel
+
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 0 in
+theorem concrete4096 : collect 4096 64 (sift [13,11,7,5,3,2]) [31,29,23,19,17] [(1,1)] = 616 := by
+  decide +kernel
+
+#print axioms cached_correct
+#print axioms concrete512
+#print axioms concrete4096
 #print axioms sift_step
 #print axioms expand
 #print axioms collect_correct
