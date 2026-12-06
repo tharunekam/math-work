@@ -16,6 +16,9 @@ export function geometricDescendantBounds(rules,allowed) {
   for(const [k,h] of rules){
     const m=BigInt("0x"+h);
     if(!m||m>=bits[k])throw Error("Expected nonempty strictly descending rectangle rule");
+    let cells=0;
+    for(let t=m;t;){const bit=t&-t;t^=bit;const j=indices.get(bit);cells+=j*(j+1);}
+    if(cells!==k*(k+1))throw Error("Rectangle replacement changes its area");
     forms[k].push([h,m]);
   }
   const lower=Array(maximum+1),retained=[];
