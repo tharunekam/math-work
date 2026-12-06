@@ -782,6 +782,33 @@ jobs:
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
+      - name: Read the exact original checker and typed cut bridge
+        if: env.MODE == 'prime61-h2'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: root-source
+          ref: 23307f8a60e05ceb8b28e91917fa3fc503b493ca
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+            research/math-fleet/workers/w406/zero/frontier/reflection
+      - name: Reconstruct the target from the successful 677-state native artifact
+        if: env.MODE == 'prime61-h2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          folder="$RUNNER_TEMP/w406-matrix-root4922"
+          mkdir -p "$folder/receipt" "$folder/native" "$folder/assembly" results
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15967311843/zip" > "$folder/artifact.zip"
+          echo "f0977d8e0006849742d8c52669500572cb321c5a4471ae519ed858f3e61f024b  $folder/artifact.zip" | sha256sum -c
+          unzip -q "$folder/artifact.zip" -d "$folder/receipt"
+          tar -xzf "$folder/receipt/verified-modules.tar.gz" -C "$folder/native"
+          source=work/research/math-fleet/workers/w406/positive/prime61
+          python3 "$source/prepare_root4922.py" root-source "$folder/native" "$folder/receipt" "$folder/assembly"
+          cmp "$source/$PROOF" "$folder/assembly/$PROOF"
+          cp "$folder/assembly/root4922-assembly.json" results/
       - name: Construct exact single-file commits and return the worktree to the target parent
         run: python3 work/research/math-fleet/workers/w406/positive/check_bounded.py stage "$GITHUB_WORKSPACE"
       - name: Reuse the canonical bubblewrap setup
@@ -836,6 +863,7 @@ jobs:
 
   bounded_prime61:
     permissions:
+      actions: read
       contents: write
     if: contains(github.event.head_commit.message, '[bounded]') && (contains(github.event.head_commit.message, '[prime61]') || contains(github.event.head_commit.message, '[prime61-h2]')) && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     concurrency:
@@ -927,12 +955,26 @@ jobs:
     timeout-minutes: 105
     permissions:
       contents: write
+      actions: write
     env:
       SRC: research/math-fleet/workers/w406/positive
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
     steps:
+      - name: Preserve running work and retire the superseded copy-based transport
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          old="repos/$GITHUB_REPOSITORY/actions/runs/47596334144"
+          gh api "$old" > "$RUNNER_TEMP/w406-previous-join.json"
+          plan="$RUNNER_TEMP/w406-previous-join.json"
+          jq -e '.head_sha == "b6aec049776041aef12ac3b2da287bc0a1513c20" and .head_branch == "research/math-fleet/w406"' "$plan" >/dev/null
+          if jq -e '.status == "queued"' "$plan" >/dev/null; then
+            gh api --method POST "$old/cancel" --silent
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
