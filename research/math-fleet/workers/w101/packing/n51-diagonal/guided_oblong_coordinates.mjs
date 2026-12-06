@@ -5,7 +5,7 @@ export function improveBoard(side,K,initial,opt){
   const tileKind = opt.tileKind ?? "oblong";
   if (!["oblong", "domino"].includes(tileKind)) throw Error("unknown rectangle family");
   const longer = k => tileKind === "domino" ? 2*k : k+1;
-  if(side>1024||K.length>60)throw Error("board bounds");
+  if(side>1024||K.length>126)throw Error("board bounds");
   const n=K.length, st=side+1, G=new Int32Array(st*st), I=new Int32Array(st*st);
   let state=opt.seed>>>0;function rnd(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;}
   const pos=Array(n).fill(null), weights=Array.from({length:n},()=>new Float32Array(n).fill(1)), kind=K.map(k=>[k,longer(k)]),
@@ -109,22 +109,30 @@ export function improveBoard(side,K,initial,opt){
 }
 
 export function separateRectangles(side,K,input,opt){
-  const n=K.length,T=input.map(t=>t.slice()).sort((a,b)=>a[0]-b[0]);if(n>=31||T.some((t,j)=>t[0]!==K[j]))throw Error("bad inventory");
+  const n=K.length,T=input.map(t=>t.slice()).sort((a,b)=>a[0]-b[0]);
+  const tileKind=opt.tileKind ?? "oblong";
+  if(!["oblong","domino"].includes(tileKind))throw Error("unknown rectangle family");
+  const longer=k=>tileKind==="domino"?2*k:k+1;
+  if(n>126||T.length!==n||T.some((t,j)=>t[0]!==K[j]))throw Error("bad inventory");
+  const wide=n>=31, one=wide?1n:1;
+  const bits=K.map((_,j)=>wide?1n<<BigInt(j):1<<j);
+  const bitNumbers=wide?new Map(bits.map((b,j)=>[b,j])):null;
+  const row=()=>wide?Array(n).fill(0n):new Int32Array(n);
   let rndState=opt.seed>>>0;const rnd=()=>{rndState=(Math.imul(rndState,1664525)+1013904223)>>>0;return rndState/4294967296;};
   const margin=K.map(k=>opt.pairAway&&k<=2?1:0);let bestGap=Infinity,best=null,exact=null;
   const stats={trials:0,exhausted:0,limited:0,nodes:0,forced:0,failedAtRoot:0};
-  const bitIndex=b=>31-Math.clz32(b);
+  const bitIndex=b=>wide?bitNumbers.get(b):31-Math.clz32(b);
   for(let tr=0;tr<opt.trials;tr++){stats.trials++;
     let A=T.map(t=>t.slice()),jitter=opt.jitter||0;
     if(tr||opt.perturbFirst){for(let j=0;j<n;j++){const a=A[j];
-      if(j+1<n&&rnd()<(opt.rotationProb??0)){[a[3],a[4]]=[a[4],a[3]];}
+      if((opt.rotateLargest||j+1<n)&&rnd()<(opt.rotationProb??0)){[a[3],a[4]]=[a[4],a[3]];}
       a[1]=Math.max(margin[j],Math.min(side-a[3]-margin[j],a[1]+Math.round((2*rnd()-1)*jitter)));
       a[2]=Math.max(margin[j],Math.min(side-a[4]-margin[j],a[2]+Math.round((2*rnd()-1)*jitter)));
     }}
     const topo=[0,1].map(d=>Array.from({length:n},(_,i)=>i).sort((a,b)=>2*(A[a][d+1]-A[b][d+1])+A[a][d+3]-A[b][d+3]||a-b)),
       rank=topo.map(t=>{let r=new Int8Array(n);t.forEach((j,i)=>r[j]=i);return r;}),
-      sizes=[A.map(t=>t[3]),A.map(t=>t[4])], edges=[new Int32Array(n),new Int32Array(n)];
-    function link(E,d,i,j){if(rank[d][i]>rank[d][j])[i,j]=[j,i];E[d][i]|=1<<j;}
+      sizes=[A.map(t=>t[3]),A.map(t=>t[4])], edges=[row(),row()];
+    function link(E,d,i,j){if(rank[d][i]>rank[d][j])[i,j]=[j,i];E[d][i]|=bits[j];}
     for(let i=0;i<n;i++)for(let j=0;j<i;j++){
       const a=A[i],b=A[j],gap=[0,1].map(d=>Math.max(a[d+1]-b[d+1]-b[d+3],b[d+1]-a[d+1]-a[d+3]));
       if(Math.max(...gap)<0||rnd()<(opt.release??0))continue;
@@ -134,11 +142,11 @@ export function separateRectangles(side,K,input,opt){
     function propagate(E){
       const C=[null,null];
       for(let d=0;d<2;d++){
-        const low=new Int16Array(margin),tail=Int16Array.from(K,(_,i)=>sizes[d][i]+margin[i]),reach=new Int32Array(n),coord=new Int16Array(n),sz=sizes[d],ord=topo[d],e=E[d];
-        for(let ii=0;ii<n;ii++){const i=ord[ii];for(let q=e[i];q;q&=q-1){const j=bitIndex(q&-q);low[j]=Math.max(low[j],low[i]+sz[i]);}}
-        for(let ii=n-1;ii>=0;ii--){const i=ord[ii];let z=e[i];for(let q=e[i];q;q&=q-1){const j=bitIndex(q&-q);tail[i]=Math.max(tail[i],sz[i]+tail[j]);z|=reach[j];}reach[i]=z;if(low[i]+tail[i]>side)return null;}
+        const low=new Int16Array(margin),tail=Int16Array.from(K,(_,i)=>sizes[d][i]+margin[i]),reach=row(),coord=new Int16Array(n),sz=sizes[d],ord=topo[d],e=E[d];
+        for(let ii=0;ii<n;ii++){const i=ord[ii];for(let q=e[i];q;q&=q-one){const j=bitIndex(q&-q);low[j]=Math.max(low[j],low[i]+sz[i]);}}
+        for(let ii=n-1;ii>=0;ii--){const i=ord[ii];let z=e[i];for(let q=e[i];q;q&=q-one){const j=bitIndex(q&-q);tail[i]=Math.max(tail[i],sz[i]+tail[j]);z|=reach[j];}reach[i]=z;if(low[i]+tail[i]>side)return null;}
         coord.set(low);
-        for(let ii=0;ii<n;ii++){const i=ord[ii];coord[i]=Math.max(coord[i],Math.min(A[i][d+1],side-tail[i]));for(let q=e[i];q;q&=q-1){const j=bitIndex(q&-q);coord[j]=Math.max(coord[j],coord[i]+sz[i]);}}
+        for(let ii=0;ii<n;ii++){const i=ord[ii];coord[i]=Math.max(coord[i],Math.min(A[i][d+1],side-tail[i]));for(let q=e[i];q;q&=q-one){const j=bitIndex(q&-q);coord[j]=Math.max(coord[j],coord[i]+sz[i]);}}
         C[d]={low,tail,reach,coord};
       }return C;
     }
@@ -147,7 +155,7 @@ export function separateRectangles(side,K,input,opt){
       const C=propagate(E);if(!C)return false;let forced=0,branch=null,smallest=Infinity,overlapSum=0;
       for(let i=0;i<n;i++)for(let j=0;j<i;j++){
         const u=[0,1].map(d=>rank[d][i]<rank[d][j]?i:j),v=[0,1].map(d=>u[d]===i?j:i);
-        if((C[0].reach[u[0]]&(1<<v[0]))||(C[1].reach[u[1]]&(1<<v[1])))continue;
+        if((C[0].reach[u[0]]&bits[v[0]])||(C[1].reach[u[1]]&bits[v[1]]))continue;
         const slack=[0,1].map(d=>side-C[d].low[u[d]]-sizes[d][u[d]]-C[d].tail[v[d]]);
         if(slack[0]<0&&slack[1]<0)return false;
         if(slack[0]<0||slack[1]<0){link(E,slack[0]<0?1:0,i,j);forced++;continue;}
@@ -167,7 +175,7 @@ export function separateRectangles(side,K,input,opt){
     if(nodes===1)stats.failedAtRoot++;if(cut)stats.limited++;else stats.exhausted++;
   }
   let witness=null;if(exact){const cells=new Uint8Array(side*side);
-    for(let [k,x,y,w,h] of exact){if(x<0||y<0||x+w>side||y+h>side||!(w===k&&h===k+1||w===k+1&&h===k))throw Error("bad witness");
+    for(let [k,x,y,w,h] of exact){if(x<0||y<0||x+w>side||y+h>side||!(w===k&&h===longer(k)||w===longer(k)&&h===k))throw Error("bad witness");
       for(let i=y;i<y+h;i++)for(let j=x;j<x+w;j++){if(cells[i*side+j])throw Error("overlap");cells[i*side+j]=1;}}
     if(cells.includes(0))throw Error("gap");witness=exact;
   }
