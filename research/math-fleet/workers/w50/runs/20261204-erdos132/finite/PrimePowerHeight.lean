@@ -48,7 +48,8 @@ theorem witness_product {α : Type*} (S : Finset α) (label : α → ℤ)
   have dvd : (∏ p∈P,(weight p n:ℤ)) ∣ ∏ a∈S,label a := by
     apply Finset.prod_dvd_of_coprime
     · intro p hp q hq different
-      rw [expression,expression]
+      change IsCoprime (weight p n:ℤ) (weight q n:ℤ)
+      rw [expression p,expression q]
       exact ((Nat.coprime_primes (primes p hp) (primes q hq)).mpr different).isCoprime.pow_left.pow_right
     · intro p hp
       obtain ⟨a,ha,h⟩ := witness p hp
