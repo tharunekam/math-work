@@ -20,20 +20,25 @@ function distribution(q) {
     0, 0, 0, 0, 0, 0, 0, 1].map(BigInt);
 }
 
-function harmonicEnergies(q) {
-  const counts = distribution(q);
+function harmonicEnergies(v, k, moments) {
   const energy = [];
-  for (let j = 0; j <= 13; j++) {
-    const moment = counts.reduce((sum, a, s) => sum + a * choose(s, j), 0n);
-    let [num, den] = fraction(moment);
+  for (let j = 0; j <= k; j++) {
+    let [num, den] = fraction(moments[j]);
     for (let l = 0; l < j; l++) {
-      const factor = choose(13 - l, j - l) * choose(66 - j - l, 13 - j);
+      const factor = choose(k - l, j - l) * choose(v - j - l, k - j);
       const [x, y] = energy[l];
       [num, den] = fraction(num*y - factor*den*x, den*y);
     }
-    energy.push(fraction(num, den * choose(66 - 2*j, 13 - j)));
+    energy.push(fraction(num, den * choose(v - 2*j, k - j)));
   }
   return energy;
+}
+
+function ordinaryEnergies(q) {
+  const counts = distribution(q);
+  const moments = Array.from({length: 14}, (_, j) =>
+    counts.reduce((sum, a, s) => sum + a*choose(s,j), 0n));
+  return harmonicEnergies(66, 13, moments);
 }
 
 function localDoubles() {
@@ -53,14 +58,79 @@ function localDoubles() {
       const triples = new Map();
       for (const line of model.filter(line => !line.includes(root))) {
         const key = line.map(x => dirs.findIndex(d => d.includes(x))).sort().join(',');
-        triples.set(key, (triples.get(key) || 0) + 1);
+        if (!triples.has(key)) triples.set(key, []);
+        triples.get(key).push(line);
       }
-      if ([...triples.values()].some(n => n > 2)) throw new Error('Local multiplicity above two');
-      const doubles = [...triples.values()].filter(n => n === 2).length;
-      counts[doubles] = (counts[doubles] || 0) + 1;
+      const fibers = [...triples.values()];
+      if (fibers.some(lines => lines.length > 2)) throw new Error('Local multiplicity above two');
+      const doubles = fibers.filter(lines => lines.length === 2);
+      const hits = doubles.filter(([x,y]) => x.some(v => y.includes(v)));
+      const signature = [doubles.length,hits.length].join(',');
+      counts[signature] = (counts[signature] || 0) + 1;
     }
     return counts;
   });
+}
+
+// Both D and P are whole-root counts. Multiplying the table by 55 keeps it integral.
+function signedTable(doubled, intersecting) {
+  const scale = 55n;
+  const d = BigInt(doubled);
+  const p = BigInt(intersecting);
+  const rows = [
+    [0, [122n*scale, 60n*scale, 32n*scale, 0n, 0n]],
+    [1, [279n*scale-6n*d, 216n*scale+12n*d, 96n*scale-6n*p,
+      228n*scale-12n*d+12n*p, 6n*(d-p)]],
+    [3, [0n, 0n, 26n*scale+6n*p, 260n*scale-12n*p, 6n*p]]
+  ];
+  const table = rows.flatMap(([h, row]) => row.map((count, i) => ({s:i+1,h,count})));
+  if (table.some(c => c.count < 0n)) throw new Error('Negative physical count');
+  const moment = f => table.reduce((v, x) => v + x.count*f(x.s,x.h), 0n);
+  const tests = [
+    [moment((s,h) => BigInt(h)*choose(s-1,2)), 3198n*scale+12n*p],
+    [moment((s,h) => choose(h,2)*BigInt(s-2)), 1638n*scale],
+    [moment((s,h) => BigInt(h*(s-1))), 3588n*scale],
+    [moment((s,h) => choose(s,3)), 2106n*scale+12n*d]
+  ];
+  for (const [h, count, sum] of [[0,214,338], [1,819,1911], [3,286,1118]]) {
+    tests.push([moment((s,x) => BigInt(x === h)), BigInt(count)*scale],
+      [moment((s,x) => BigInt(x === h ? s : 0)), BigInt(sum)*scale]);
+  }
+  if (tests.some(([actual, want]) => actual !== want)) throw new Error('Mixed physical marginal failed');
+  return table.filter(x => x.count > 0n).concat([{s:13,h:13,count:scale}]);
+}
+
+function signCharacter(a,s,h) {
+  let value = 0n;
+  for (let opposite = 0; opposite <= a; opposite++) {
+    const term = choose(s-h,opposite) * choose(h,a-opposite);
+    value += opposite % 2 ? -term : term;
+  }
+  return value;
+}
+
+function checkSignedCorner(d,p) {
+  const table = signedTable(143*d,143*p);
+  const zeros = [];
+  const energies = [];
+  for (let a = 0; a <= 13; a++) {
+    const k = 13-a;
+    const moments = Array.from({length:k+1}, (_, j) =>
+      table.reduce((v,x) => x.s < a ? v :
+        v + x.count*signCharacter(a,x.s,x.h)*choose(x.s-a,j), 0n));
+    const row = harmonicEnergies(66-a,k,moments);
+    for (const [j,[num,den]] of row.entries()) {
+      if (num < 0n) throw new Error('Negative signed energy');
+      if (num === 0n) zeros.push([a,j]);
+      energies.push(num.toString() + '/' + den.toString());
+    }
+  }
+  if (energies.length !== 105 || JSON.stringify(zeros) !== '[[0,1],[0,2],[1,0],[1,1],[2,0]]') {
+    throw new Error('Unexpected signed harmonic decomposition');
+  }
+  return {localDoubled:d,localIntersecting:p,nonnegativeEnergies:energies.length,
+    zeroLevels:zeros,exactFractionsSha256:require('node:crypto').createHash('sha256')
+      .update(energies.join('\n')+'\n').digest('hex')};
 }
 
 for (let q = 0; q <= 26; q++) {
@@ -69,17 +139,20 @@ for (let q = 0; q <= 26; q++) {
     const actual = counts.slice(0,13).reduce((sum, a, s) => sum + a*choose(s,j), 0n);
     if (actual !== BigInt(want)) throw new Error('Incorrect per-plane binomial moment');
   }
-  const energies = harmonicEnergies(q);
+  const energies = ordinaryEnergies(q);
   if (energies.some(([num], j) => j === 1 || j === 2 ? num !== 0n : num <= 0n)) {
     throw new Error('Johnson positivity failure');
   }
 }
+const cornerKeys = new Set(localDoubles().flatMap(counts => Object.keys(counts)));
+if (String([...cornerKeys].sort()) !== '4,3,4,4,6,4,6,6') throw new Error('Local corner set changed');
 const endpointEnergies = Object.fromEntries([0,26].map(q =>
-  [q, harmonicEnergies(q).map(([num,den]) => num.toString() + '/' + den.toString())]));
+  [q, ordinaryEnergies(q).map(([num,den]) => num.toString() + '/' + den.toString())]));
 console.log(JSON.stringify({
   testedIntegralSecondLiftCounts: 27,
   supportMultiplicityUpperBound: 2,
   nineNeighborDegreeUpperBound: 17,
-  localRootCountsByDoubledDirectionTriples: localDoubles(),
-  endpointEnergies
+  localRootCountsByDoubledAndIntersectingDirectionTriples: localDoubles(),
+  endpointEnergies,
+  signedTwoPointCorners: [[6,6], [4,4], [4,3], [6,4]].map(([d,p]) => checkSignedCorner(d,p))
 }, null, 2));
