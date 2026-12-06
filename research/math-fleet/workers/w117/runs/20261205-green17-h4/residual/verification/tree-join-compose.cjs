@@ -1,0 +1,55 @@
+// Bottom-up composition of existing original-CNF RUP blockers; no new solver or branching.
+function joinCover(cnf,lean,tape,previous,archive) {
+ const assert=(x,m="invalid")=>{if(!x)throw Error(m)};
+ const db=cnf.trim().split("\n").slice(1).map(s=>s.trim().split(/\s+/).map(Number).slice(0,-1));
+ const base=db.length;assert(base===21602);
+ const occ=Array.from({length:557},()=>[]),units=[],keys=new Map(),out=[];
+ const key=c=>c.slice().sort((a,b)=>a-b).join(",");
+ function idx(i){for(const l of db[i])occ[l+278].push(i);if(db[i].length===1)units.push([db[i][0],i]);keys.set(key(db[i]),i+1);}
+ for(let i=0;i<db.length;i++)idx(i);
+ function replay(c,h){const a=new Set(c.map(l=>-l));assert(a.size===c.length&&!c.some(l=>a.has(l)));for(let j=0;j<h.length;j++){const d=db[h[j]-1];assert(d&&!d.some(l=>a.has(l)),"satisfied hint");const f=d.filter(l=>!a.has(-l));if(!f.length){assert(j===h.length-1);return;}assert(f.length===1,"nonunit hint");a.add(f[0]);}throw Error("missing conflict");}
+ for(const [c,h] of tape){replay(c,h);db.push(c);idx(db.length-1);}
+ const seed=db.length;
+ function append(c,h){replay(c,h);if(keys.has(key(c)))return keys.get(key(c));out.push([c,h]);db.push(c);idx(db.length-1);return db.length;}
+ const trees={};for(const m of lean.matchAll(/(?:private )?def (part[0-9]+|historicalTree) : CaseTree :=\s*\n\s*([^\n]+)/g)){const toks=m[2].match(/\(|\)|\.split|\.leaf|part\d+|\d+/g);assert(toks.join("")===m[2].replace(/\s/g,""));let pos=0;function parse(){let t=toks[pos++];if(t===".leaf")return null;if(t in trees)return trees[t];assert(t==="("&&toks[pos++]===".split");let v=Number(toks[pos++])+1,y=parse(),n=parse();assert(toks[pos++]===")");return [v,y,n];}trees[m[1]]=parse();assert(pos===toks.length);}
+ const guards=[];function walk(t,g){if(t===null){guards.push(g);return;}walk(t[1],[...g,t[0]]);walk(t[2],[...g,-t[0]]);}walk(trees.historicalTree,[]);assert(guards.length===2191&&new Set(guards.map(g=>g.join(","))).size===2191);
+ function prop(g,limit){
+  const a=new Int8Array(279),why=new Int32Array(279).fill(-2),q=[];let conflict=-1,head=0;
+  function put(l,i){const v=Math.abs(l),s=l>0?1:-1;if(a[v]===s)return;if(a[v]===-s){conflict=i;return;}a[v]=s;why[v]=i;q.push(l);}
+  for(const l of g){assert(!a[Math.abs(l)]);put(l,-1);}
+  for(const [l,i] of units){if(i>=limit)break;put(l,i);if(conflict>=0)break;}
+  while(conflict<0&&head<q.length){const l=q[head++];for(const i of occ[-l+278]){if(i>=limit)break;let free=0,last=0,sat=false;for(const x of db[i]){const v=a[Math.abs(x)]*(x>0?1:-1);if(v===1){sat=true;break;}if(v===0){free++;last=x;}}if(sat||free>1)continue;if(!free){conflict=i;break;}put(last,i);if(conflict>=0)break;}}
+  if(conflict<0)return null;
+  const used=new Set(),seen=new Set(),h=[];
+  function trace(i,implied=0){if(seen.has(i))return;seen.add(i);for(const x of db[i])if(x!==implied){const v=Math.abs(x);assert(a[v]*(x>0?1:-1)===-1,"reason not false");const r=why[v];if(r===-1)used.add(-x);else{assert(r>=0);trace(r,-x);}}h.push(i+1);}
+  trace(conflict);const c=[...used].map(x=>-x).sort((a,b)=>a-b);replay(c,h);return [c,h];
+ }
+ const baseline=[],proofs=new Map();for(let i=0;i<guards.length;i++){let p=prop(guards[i],seed);if(p){baseline.push(i);proofs.set(i,p);}}
+ const joins=[],closed=[],rounds=[];const initial=new Set(baseline);
+ // Bottom-up prefix proof composition, not failed-literal search:
+ // use concrete RUP derivations for both existing children, then resolve their blockers.
+ let counter=0,knownPrefixes=new Map();
+ function join(t,g){
+   if(t===null){let i=counter++,p=proofs.get(i);return p?append(...p):null;}
+   const v=t[0],l=join(t[1],[...g,v]),r=join(t[2],[...g,-v]);
+   if(l!==null&&db[l-1].every(x=>g.includes(-x)))return l;
+   if(r!==null&&db[r-1].every(x=>g.includes(-x)))return r;
+   if(l===null||r===null)return null;
+   const a=db[l-1],b=db[r-1];assert(a.includes(-v)&&b.includes(v));
+   const c=[...new Set([...a.filter(x=>x!==-v),...b.filter(x=>x!==v)])].sort((x,y)=>x-y);
+   assert(c.every(x=>g.includes(-x)));
+   const old=db.length,n=append(c,[l,r]);if(db.length>old)joins.push({prefix:g,clause:c,hints:[l,r],id:n});
+   return n;
+ }
+ for(let round=0;round<8;round++){
+   const start=db.length,jstart=joins.length;counter=0;const root=join(trees.historicalTree,[]);assert(counter===2191);
+   let fresh=0;for(let i=0;i<guards.length;i++)if(!proofs.has(i)){let p=prop(guards[i],db.length);if(p){proofs.set(i,p);closed.push({id:i,guard:guards[i],proof:p});fresh++;}}
+   rounds.push({round,joined:joins.length-jstart,newCovered:fresh,added:db.length-start,root:root!==null});
+   if(!fresh)break;
+ }
+ const saved=db.slice();db.length=base;for(const [c,h] of [...tape,...out]){replay(c,h);db.push(c);}assert(saved.length===db.length);
+ for(const r of closed){assert(r.proof[0].every(l=>r.guard.includes(-l)));replay(...r.proof);}
+ const known=new Set([...previous,...archive]);
+ return {base,seed:seed-base,baseline:baseline.length,rounds,joinedParents:joins.length,derived:out.length,newCovered:closed.map(r=>r.id),outsideKnown:closed.filter(r=>!known.has(r.id)).map(r=>r.id),joins,closed,steps:out};
+}
+const fs=require('node:fs'),path=require('node:path');const base=path.resolve(__dirname,'..');const read=f=>JSON.parse(fs.readFileSync(path.join(base,f),'utf8'));const archive=read('verification/archive-guard-lift.json');const tape=['learned-cover-replay','lookahead-cover','multichoice-lookahead','twolevel-lookahead','archive-guard-lift'].flatMap(f=>read('verification/'+f+'.json').steps);console.log(JSON.stringify(joinCover(fs.readFileSync(path.join(base,'inputs/formula.cnf'),'utf8'),fs.readFileSync(path.join(base,'frontier/historical-cover/HistoricalCover.lean'),'utf8'),tape,read('verification/composition/accepted-union-v2.json').distinct_certified_terminal_ids,archive.archive_bound_terminal_ids)));
