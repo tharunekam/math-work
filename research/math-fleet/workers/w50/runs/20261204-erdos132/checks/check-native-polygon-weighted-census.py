@@ -50,8 +50,7 @@ groups = {
       "finite",
       [
         "RingPhase",
-        "CyclotomicRadiusWitness",
-        "PolygonResiduePairs"
+        "CyclotomicRadiusWitness"
       ]
     ],
     [
@@ -124,6 +123,13 @@ groups = {
       "certificates/polygon",
       [
         "RegularRootInjectivity"
+      ]
+    ],
+    [
+      "coefficient",
+      "finite",
+      [
+        "PolygonResiduePairs"
       ]
     ]
   ]
