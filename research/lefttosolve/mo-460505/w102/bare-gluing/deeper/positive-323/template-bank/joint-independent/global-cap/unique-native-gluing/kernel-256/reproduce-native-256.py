@@ -57,10 +57,10 @@ with tempfile.TemporaryDirectory(prefix="w102-native-256-") as temp:
             assert digest(data)==expected,module
             (cwd/(module+".olean")).write_bytes(data)
         receipt["imported_precompiled_dependencies"]=PREBUILT
-    modules=[*([] if args.checked_oleans else HASHES.keys()),*["NativeSigned256Part"+str(i) for i in range(15)],"NativeSigned256Modular"]
-    (cwd/"Audit.lean").write_text("import NativeSigned256Modular\n#print axioms "+DECLARATION+"\n")
+    modules=[*([] if args.checked_oleans else HASHES.keys()),*["NativeSigned256Part"+str(i) for i in range(15)],"NativeSigned256NoChoice"]
+    (cwd/"NativeSigned256Audit.lean").write_text("import NativeSigned256NoChoice\n#print axioms "+DECLARATION+"\n")
     env={**os.environ,"LEAN_PATH":str(cwd),"LEAN_NUM_THREADS":"1","MALLOC_ARENA_MAX":"1","MIMALLOC_PURGE_DELAY":"0"}
-    for module in [*modules,"Audit"]:
+    for module in [*modules,"NativeSigned256Audit"]:
         filename=module+".lean"
         data=(cwd/filename).read_bytes()
         if module.startswith("NativeSigned256"):
@@ -68,14 +68,14 @@ with tempfile.TemporaryDirectory(prefix="w102-native-256-") as temp:
             assert not re.search(rb"\b(sorry|admit|sorryAx)\b|^\s*(private\s+)?axiom\s+",data,re.M)
         receipt["files"][filename]=digest(data)
         params=["-DElab.async=false","-j1","-M","850","-R","."]
-        if module!="Audit":params+=["-o",module+".olean"]
+        if module!="NativeSigned256Audit":params+=["-o",module+".olean"]
         params+=[filename]
         run=subprocess.run([exe,*params],env=env,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         log=run.stdout.decode()
         receipt["commands"].append({"command":["lean",*params],"exit":run.returncode,"stdout":log})
         if run.returncode:print(module,run.returncode,log,file=sys.stderr);raise SystemExit(1)
         if module!="Audit":receipt["files"][module+".olean"]=digest((cwd/(module+".olean")).read_bytes())
-        if module in ("NativeSigned256Modular","Audit"):assert log.strip()==EXPECTED,log
+        if module in ("NativeSigned256NoChoice","NativeSigned256Audit"):assert log.strip()==EXPECTED,log
         print(module+" checked",flush=True)
 receipt["axioms"]=["propext","Quot.sound"]
 args.output.write_text(json.dumps(receipt,indent=2)+"\n")
