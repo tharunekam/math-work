@@ -37,25 +37,25 @@ theorem shattered_fiber_card (G : SimpleGraph V) [DecidableRel G.Adj]
       constructor
       · intro both
         obtain ⟨he,hn⟩:=Finset.mem_inter.mp both
-        obtain ok|outside:=(test x (eT he)).mp (SimpleGraph.mem_neighborFinset.mp hn)
+        obtain ok|outside:=(test x (eT he)).mp ((SimpleGraph.mem_neighborFinset _ _ _).mp hn)
         · exact ok
         · exact ((Finset.mem_sdiff.mp (subset outside)).2 he).elim
       · intro hit
         have he:=pE hit
-        exact Finset.mem_inter.mpr ⟨he,SimpleGraph.mem_neighborFinset.mpr ((test x (eT he)).mpr (Or.inl hit))⟩
+        exact Finset.mem_inter.mpr ⟨he,(SimpleGraph.mem_neighborFinset _ _ _).mpr ((test x (eT he)).mpr (Or.inl hit))⟩
     refine Finset.mem_image.mpr ⟨v,fiber,?_⟩
     ext x
     constructor
     · intro both
       obtain ⟨hu,hn⟩:=Finset.mem_inter.mp both
       obtain ⟨ht,ne⟩:=Finset.mem_sdiff.mp hu
-      obtain inside|ok:=(test x ht).mp (SimpleGraph.mem_neighborFinset.mp hn)
+      obtain inside|ok:=(test x ht).mp ((SimpleGraph.mem_neighborFinset _ _ _).mp hn)
       · exact (ne (pE inside)).elim
       · exact ok
     · intro hit
       have hu:=subset hit
       have ht:=(Finset.mem_sdiff.mp hu).1
-      exact Finset.mem_inter.mpr ⟨hu,SimpleGraph.mem_neighborFinset.mpr ((test x ht).mpr (Or.inr hit))⟩
+      exact Finset.mem_inter.mpr ⟨hu,(SimpleGraph.mem_neighborFinset _ _ _).mpr ((test x ht).mpr (Or.inr hit))⟩
   have cnt:=(Finset.card_le_card cover).trans Finset.card_image_le
   simpa only [Finset.card_powerset,U,Finset.card_sdiff_of_subset eT] using cnt
 
@@ -75,7 +75,7 @@ theorem red_clique_shattered_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     apply (mem_commonFinset G E v).mpr
     intro x hx
     have z : x∈E∩G.neighborFinset v:=eqn ▸ hx
-    exact (SimpleGraph.mem_neighborFinset.mp (Finset.mem_inter.mp z).2).symm
+    exact ((SimpleGraph.mem_neighborFinset _ _ _).mp (Finset.mem_inter.mp z).2).symm
   apply (Finset.card_le_card sub).trans
   exact clique_common_bound G hsk red blue E
     ((mem_cliquesIn G Finset.univ E s).mpr ⟨Finset.subset_univ _,cl⟩)
@@ -99,7 +99,7 @@ theorem blue_clique_shattered_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     refine ⟨fun eq=>inside (eq ▸ hx),?_⟩
     intro edge
     have inter : x∈E∩G.neighborFinset v :=
-      Finset.mem_inter.mpr ⟨hx,SimpleGraph.mem_neighborFinset.mpr edge.symm⟩
+      Finset.mem_inter.mpr ⟨hx,(SimpleGraph.mem_neighborFinset _ _ _).mpr edge.symm⟩
     rw [(Finset.mem_filter.mp hv).2] at inter
     exact Finset.notMem_empty _ inter
   have cap:=clique_common_bound Gᶜ hsk blue (by simpa only [compl_compl] using red) E

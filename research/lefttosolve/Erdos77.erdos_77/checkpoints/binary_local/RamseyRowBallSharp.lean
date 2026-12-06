@@ -99,7 +99,7 @@ theorem center_externalDistance {m D : ℕ} (i : Fin m) (j : Fin (D+1)) :
       simp only [bit,point]
     _ = S.card := by simp
     _ = D := by
-      simp [S,Finset.card_erase_of_mem (Finset.mem_univ j)]
+      simp [S]
 
 /-- The linear coefficient m and additive term m in the punctured ball volume
 are attained simultaneously by actual two-color clique avoiders at every

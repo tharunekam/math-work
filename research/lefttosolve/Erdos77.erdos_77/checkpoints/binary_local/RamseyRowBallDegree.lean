@@ -18,6 +18,16 @@ noncomputable def missingNeighbors (G : SimpleGraph V) (v u : V) : Finset V := b
   classical
   exact Finset.univ.filter (fun x => G.Adj v x ∧ ¬G.Adj u x)
 
+private theorem nearNeighbors_mem (G : SimpleGraph V) (v w : V) (D : ℕ) :
+    w∈nearNeighbors G v D ↔ G.Adj v w ∧ externalDistance G v w≤D := by
+  classical
+  simp [nearNeighbors]
+
+private theorem missingNeighbors_mem (G : SimpleGraph V) (v w x : V) :
+    x∈missingNeighbors G v w ↔ G.Adj v x ∧ ¬G.Adj w x := by
+  classical
+  simp [missingNeighbors]
+
 theorem missingNeighbors_card (G : SimpleGraph V) (v u : V) :
     (missingNeighbors G v u).card ≤ externalDistance G v u+1 := by
   classical
@@ -30,7 +40,7 @@ theorem missingNeighbors_card (G : SimpleGraph V) (v u : V) :
     · exact Finset.mem_insert.mpr (Or.inr (Finset.mem_filter.mpr
         ⟨Finset.mem_univ _,vx.ne.symm,xu,fun h => ux (h.mpr vx)⟩))
   have num : externalDistance G v u=F.card := by
-    simp only [externalDistance,bit,Finset.sum_boole,Nat.cast_id,F]
+    exact sum_bit_card Finset.univ (fun x => x≠v ∧ x≠u ∧ ¬(G.Adj u x ↔ G.Adj v x))
   rw [num]
   exact (Finset.card_le_card sub).trans (Finset.card_insert_le _ _)
 
@@ -81,7 +91,7 @@ theorem degree_bound_of_near_clique (G : SimpleGraph V) [DecidableRel G.Adj] (v 
   let K := insert v T
   let U := commonFinset G K
   have triangle : G.IsNClique (s+1) K :=
-    hit.insert (fun w hw => (Finset.mem_filter.mp (near hw)).2.1)
+    hit.insert (fun w hw => ((nearNeighbors_mem G v w D).mp (near hw)).1)
   have residual : U.card ≤ SimpleGraph.classicalRamsey (k-(s+1)) l-1 := by
     apply common_card_le_of_ramsey_bound (a:=s+1) (b:=k-(s+1)) (k:=l) (s:=K)
       (by simpa only [Nat.add_sub_of_le scale] using red) blue triangle
@@ -92,7 +102,7 @@ theorem degree_bound_of_near_clique (G : SimpleGraph V) [DecidableRel G.Adj] (v 
   have cost : E.card≤s*(D+1) := by
     rw [←hit.card_eq]
     exact Finset.card_biUnion_le_card_mul T _ _ (fun w hw =>
-      (missingNeighbors_card G v w).trans (Nat.add_le_add_right ((Finset.mem_filter.mp (near hw)).2.2) 1))
+      (missingNeighbors_card G v w).trans (Nat.add_le_add_right ((nearNeighbors_mem G v w D).mp (near hw)).2 1))
   have cover : G.neighborFinset v ⊆ E ∪ U := by
     intro x hx
     have vx := (G.mem_neighborFinset v x).mp hx
@@ -105,7 +115,7 @@ theorem degree_bound_of_near_clique (G : SimpleGraph V) [DecidableRel G.Adj] (v 
       · subst w
         exact vx
       · by_contra missed
-        exact bad (Finset.mem_biUnion.mpr ⟨w,t,Finset.mem_filter.mpr ⟨Finset.mem_univ _,vx,missed⟩⟩)
+        exact bad (Finset.mem_biUnion.mpr ⟨w,t,(missingNeighbors_mem G v w x).mpr ⟨vx,missed⟩⟩)
   rw [←G.card_neighborFinset_eq_degree]
   exact (Finset.card_le_card cover).trans ((Finset.card_union_le _ _).trans (Nat.add_le_add cost residual))
 

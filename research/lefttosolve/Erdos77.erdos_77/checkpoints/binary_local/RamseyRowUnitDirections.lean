@@ -65,7 +65,8 @@ theorem unit_directions_card (R : Finset (Finset V)) (rows : R.Nonempty) (T : Fi
   | empty =>
     have ne : (restrictions R ∅).Nonempty:=rows.image _
     have pos:=Finset.card_pos.mpr ne
-    simpa only [Finset.card_empty,Nat.zero_add] using pos
+    rw [Finset.card_empty]
+    omega
   | @insert a E new ih =>
     have old (x : V) (hx : x∈E) : UnitPair R E x := by
       obtain ⟨p,hp,q,hq,xp,xq,agree⟩:=all x (Finset.mem_insert_of_mem hx)

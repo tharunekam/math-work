@@ -11,7 +11,9 @@ theorem externalDistance_comm {X : Type*} [Fintype X] (A : SimpleGraph X) (v w :
   constructor <;> rintro ⟨vne,wne,rel⟩ <;> exact ⟨wne,vne,fun eqn=>rel eqn.symm⟩
 
 @[simp] theorem externalDistance_self {X : Type*} [Fintype X] (A : SimpleGraph X) (v : X) :
-    externalDistance A v v=0:=by classical;simp [externalDistance,bit]
+    externalDistance A v v=0:=by
+  classical
+  simp [externalDistance,bit]
 
 def farRows {X : Type*} [Fintype X] (A : SimpleGraph X) (D : ℕ) : SimpleGraph X where
   Adj v w:=D<externalDistance A v w

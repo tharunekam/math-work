@@ -29,11 +29,11 @@ theorem disjoint_shattering (G : SimpleGraph V) [DecidableRel G.Adj]
     constructor
     · intro xx
       obtain ⟨xe,xa⟩:=Finset.mem_inter.mp xx
-      obtain ok|bad:=(test x (eT xe)).mp (SimpleGraph.mem_neighborFinset.mp xa)
+      obtain ok|bad:=(test x (eT xe)).mp ((SimpleGraph.mem_neighborFinset _ _ _).mp xa)
       · exact ok
       · exact ((Finset.mem_sdiff.mp (hQ bad)).2 xe).elim
     · intro xp
-      exact Finset.mem_inter.mpr ⟨pE xp,SimpleGraph.mem_neighborFinset.mpr
+      exact Finset.mem_inter.mpr ⟨pE xp,(SimpleGraph.mem_neighborFinset _ _ _).mpr
         ((test x (eT (pE xp))).mpr (Or.inl xp))⟩
   have out : v∉T:=fun vx=>absent (Finset.mem_image.mpr ⟨v,vx,pv⟩)
   refine ⟨G.neighborFinset v,Finset.mem_image.mpr ⟨v,Finset.mem_sdiff.mpr ⟨hv,out⟩,rfl⟩,?_⟩
@@ -42,12 +42,12 @@ theorem disjoint_shattering (G : SimpleGraph V) [DecidableRel G.Adj]
   · intro xx
     obtain ⟨xt,xa⟩:=Finset.mem_inter.mp xx
     obtain ⟨ht,he⟩:=Finset.mem_sdiff.mp xt
-    obtain bad|ok:=(test x ht).mp (SimpleGraph.mem_neighborFinset.mp xa)
+    obtain bad|ok:=(test x ht).mp ((SimpleGraph.mem_neighborFinset _ _ _).mp xa)
     · exact (he (pE bad)).elim
     · exact ok
   · intro xq
     have xm:=hQ xq
-    exact Finset.mem_inter.mpr ⟨xm,SimpleGraph.mem_neighborFinset.mpr
+    exact Finset.mem_inter.mpr ⟨xm,(SimpleGraph.mem_neighborFinset _ _ _).mpr
       ((test x (Finset.mem_sdiff.mp xm).1).mpr (Or.inr xq))⟩
 
 /-- Coordinate reservation removes the additive s correction for either
