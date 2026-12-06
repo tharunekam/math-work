@@ -3,7 +3,12 @@ name: W51 stock checker for finite ether gate classification and exact populatio
   push:
     branches: [research/math-fleet/w51]
     paths:
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ether-population/**
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ether-population/candidate/**
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ether-population/check.py
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ether-population/ether_three_cells.py
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ether-population/verify_ether_cones.py
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ether-population/gates-1280.json
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ether-population/verification/ether-cones-198918.json
       - .github/workflows/w51-ether-population.yml
 permissions:
   contents: read
@@ -46,6 +51,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           python -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ether-population/ether_three_cells.py sponsor/lean/Ruliology/CellularAutomata/Rule30Ether.lean > cone-receipt/independent-gates.json
           cmp cone-receipt/independent-gates.json research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ether-population/gates-1280.json
+          python -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ether-population/verify_ether_cones.py sponsor/lean/Ruliology/CellularAutomata/Rule30Ether.lean > cone-receipt/physical-cones.json
+          cmp cone-receipt/physical-cones.json research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ether-population/verification/ether-cones-198918.json
           cd sponsor/lean
           lake build +Ruliology.CellularAutomata.Rule30PeriodTwoExclusions +Ruliology.CellularAutomata.Rule30EtherFamilies 2>&1 | tee ../../cone-receipt/sponsor-build.log
       - name: Check finite gate classification and population proofs
