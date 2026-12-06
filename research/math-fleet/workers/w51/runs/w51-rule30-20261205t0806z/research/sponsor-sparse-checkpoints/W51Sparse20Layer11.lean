@@ -1,0 +1,18 @@
+import W51Sparse20Layer10
+
+namespace W51.SparseBlocks20
+
+set_option maxRecDepth 16384
+set_option maxHeartbeats 0
+
+private theorem b11_0 : W51.SponsorSparseChunks.children 20 10
+    [409878,94486,880918,819542,1016150,180566,966998,665174]=[409878,3555606,3240214,2978070,2916694,2064726,1229142,4112726,3810902] := by decide +kernel
+
+private theorem b11_1 : W51.SponsorSparseChunks.children 20 10
+    [595494,857638,206374,574246,508710,37670,627494]=[2692646,857638,4003366,206374,1622822,3654438,37670,1086246,627494,1676070] := by decide +kernel
+
+theorem level11 : W51.SponsorSparseFast.frontier 20 11=[409878,3555606,3240214,2978070,2916694,2064726,1229142,4112726,3810902,2692646,857638,4003366,206374,1622822,3654438,37670,1086246,627494,1676070] :=
+  W51.SponsorSparseChunks.advance 20 10 level10 (W51.SponsorSparseChunks.glue b11_0 b11_1)
+
+#print axioms level11
+end W51.SparseBlocks20
