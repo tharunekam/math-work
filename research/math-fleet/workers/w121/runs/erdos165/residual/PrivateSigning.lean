@@ -120,11 +120,12 @@ theorem pair_span_containment
   let T := Submodule.span (ZMod 2) (Set.range v)
   let U := T ⊔ Submodule.span (ZMod 2) ({x} : Set M)
   change P ⊔ Q ≤ U
+  have hTU : T ≤ U := le_sup_left
+  have hxspanU : Submodule.span (ZMod 2) ({x} : Set M) ≤ U := le_sup_right
   have hv : ∀ i, v i ∈ U := fun i =>
-    le_sup_left (show v i ∈ T from Submodule.subset_span ⟨i,rfl⟩)
+    hTU (show v i ∈ T from Submodule.subset_span ⟨i,rfl⟩)
   have hxU : x ∈ U :=
-    le_sup_right (show x ∈ Submodule.span (ZMod 2) ({x} : Set M) from
-      Submodule.subset_span (by simp))
+    hxspanU (Submodule.subset_span (by simp))
   have hU : ∀ k : M →ₗ[ZMod 2] ZMod 2, U ≤ LinearMap.ker k →
       Vanishes P k ∧ Vanishes Q k := by
     intro k hk
@@ -152,7 +153,9 @@ theorem pair_nonzero_quotient
   have hd : Submodule.span (ZMod 2) (Set.range v) ≤ LinearMap.ker (f-g) := by
     apply Submodule.span_le.mpr
     rintro _ ⟨i,rfl⟩
-    rw [LinearMap.mem_ker, LinearMap.sub_apply, hfv i, hgv i, sub_self]
+    change v i ∈ LinearMap.ker (f-g)
+    apply LinearMap.mem_ker.mpr
+    rw [LinearMap.sub_apply, hfv i, hgv i, sub_self]
   refine ⟨?_, ?_, ?_⟩
   · intro h
     have hz := LinearMap.mem_ker.mp (hd h)
