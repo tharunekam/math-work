@@ -100,7 +100,7 @@ function newReduction(canonicalPath, originalDistance, patterns) {
     leaves:supp.map((_,j)=>"proofs/"+p+".R1.H"+(j+1)+".lean")};
 }
 
-function newLeaf(original, clip, reduced, distance, index, item, patterns, intervals, kernel) {
+function newLeaf(original, clip, reduced, distance, index, item, patterns, intervals, kernel, target = reduced.ns+".H"+(index+1)) {
   const old = "Erdos64BoundedCycles.LocalDistance"+distance;
   const ns = old+"Region"+(index+1);
   const sourceStart = clip.indexOf("namespace "+old+"\n");
@@ -165,13 +165,16 @@ function newLeaf(original, clip, reduced, distance, index, item, patterns, inter
   s=s.replaceAll(old,ns);
   const last=s.indexOf("theorem OMA.solution :");
   const names=excluded.map((_,j)=>"no"+j).concat(positive?["yes"]:[]);
-  s=s.slice(0,last)+"theorem OMA.solution : "+reduced.ns+".H"+(index+1)+" := by\n"+
+  s=s.slice(0,last)+"theorem OMA.solution : "+target+" := by\n"+
     "  intro V _ G _ a b conn distance cap floor ordinary atA atB near "+names.join(" ")+"\n"+
     "  exact "+ns+".complete G conn distance cap floor ordinary atA atB near "+names.join(" ")+"\n";
   if(s.includes("#print axioms")||s.includes("import ExplicitGraphCore")||s.includes("\nsorry"))throw Error("research-only instruction reached submission");
   return s;
 }
 
+export {clipBlocks, markedPattern, newLeaf};
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
 const worker = fileURLToPath(new URL("../", import.meta.url));
 const destination = process.argv[2];
 if (!destination) throw Error("expected output repository directory");
@@ -210,3 +213,4 @@ for(let distance=2;distance<=5;distance++){
 }
 if(paths.size!==16||paths.size!==exact.files.length)throw Error("incomplete packet");
 console.log(JSON.stringify({files:paths.size,active_rows:exact.regions.reduce((n,r)=>n+r.active,0),untouched_far_rows:7471}));
+}
