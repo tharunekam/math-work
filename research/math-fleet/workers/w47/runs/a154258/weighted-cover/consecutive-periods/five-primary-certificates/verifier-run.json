@@ -1,0 +1,40 @@
+{
+  "source_base": "8f4144f6d27fc3411f6a18e93ef7b4f8e9c2ab0f",
+  "input_blobs": {
+    "two-exceptions-five.json": "05033c571a518628e95a8734c4c8414655ac6afa",
+    "check_five_ecpp.py": "2c5bf32f4950729e8badb2b902ca249bba6bf9b7"
+  },
+  "GP_sha256": "96db9f9c75bcf665232278476bb752777086f6a86d1f645cb03a966987b96140",
+  "GP_version": "                  GP/PARI CALCULATOR Version 2.17.2 (released)\n          amd64 running linux (x86-64/GMP-6.3.0 kernel) 64-bit version\n          compiled: Mar  7 2025, gcc version 14.2.0 (Debian 14.2.0-17)\n                           threading engine: pthread\n                (readline v8.2 disabled, extended help enabled)\n",
+  "commands": [
+    "gp -fq (input recorded separately per certificate)",
+    "python3 check.py",
+    "node five-full625.mjs fields.json",
+    "c++ -O3 -std=c++17 -Wall -Wextra -Werror five-high-3125.cpp -o /tmp/a154258-five-high",
+    "/tmp/a154258-five-high < prime3125.txt",
+    "python3 account.py"
+  ],
+  "PARI": [
+    {
+      "certificate": "cert-3750-0.gp",
+      "stdin": "c=read(\"cert-3750-0.gp\"); if(c[1][1]!=24849776783272608801132193876834156412093786385145992893073751 || !primecertisvalid(c),quit(11)); print(\"ROOT_AND_CERT_VALID\"); quit(0)",
+      "exit": 0,
+      "stdout": "ROOT_AND_CERT_VALID\n",
+      "stderr": ""
+    },
+    {
+      "certificate": "cert-7500-0.gp",
+      "stdin": "c=read(\"cert-7500-0.gp\"); if(c[1][1]!=89893550778247225763646698191122132942248850001 || !primecertisvalid(c),quit(11)); print(\"ROOT_AND_CERT_VALID\"); quit(0)",
+      "exit": 0,
+      "stdout": "ROOT_AND_CERT_VALID\n",
+      "stderr": ""
+    },
+    {
+      "certificate": "cert-7500-1.gp",
+      "stdin": "c=read(\"cert-7500-1.gp\"); if(c[1][1]!=163450493054099601859341656516391197647216487137631038951911737253502905689001789077267099439397387039077834536187175534717501 || !primecertisvalid(c),quit(11)); print(\"ROOT_AND_CERT_VALID\"); quit(0)",
+      "exit": 0,
+      "stdout": "ROOT_AND_CERT_VALID\n",
+      "stderr": ""
+    }
+  ]
+}
