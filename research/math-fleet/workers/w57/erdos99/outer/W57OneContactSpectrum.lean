@@ -200,7 +200,7 @@ theorem contract_oneEdge {A : Finset E} {p q : E} (hA : oneEdge A p q) (hN : 3 �
       have hxa : x=p ∨ x=q := hanchors.elim (fun h => Or.inl h.1) (fun h => Or.inr h.1)
       have hya : y=p ∨ y=q := hanchors.elim (fun h => Or.inr h.2) (fun h => Or.inl h.2)
       exact Filter.Eventually.of_forall fun s _ => by rw [fixed s hxa,fixed s hya,hunit]
-    · have hstrict := lt_of_le_of_ne (hsep x hx y hy hxy) hunit.symm
+    · have hstrict := lt_of_le_of_ne (hsep x hx y hy hxy) (fun h => hunit h.symm)
       have hc : Continuous (fun s : ℝ => dist (move p q s x) (move p q s y)) := by
         unfold move
         fun_prop
