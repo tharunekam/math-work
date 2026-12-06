@@ -5,7 +5,7 @@
   "worker_branch": "research/math-fleet/w382",
   "run_id": "w382-erdos142-interval90",
   "status": "IN_PROGRESS",
-  "timestamp": "2026-12-06T13:21:01Z",
+  "timestamp": "2026-12-06T13:45:41Z",
   "scope": "∀ T : Finset ℕ, T ⊆ Icc 1 90 →\n    (T : Set ℕ).IsAPOfLengthFree 4 → T.card ≤ 40",
   "target_path": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.lean",
   "prerequisite_path": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
@@ -48,52 +48,84 @@
     "lease_received": false
   },
   "research_checkpoint": {
-    "timestamp": "2026-12-06T11:56:09Z",
-    "scope": "The original kernel proves 40 through width 80 and the canonical bounds 40 through 44 at width 90. Width 82 has 19,193 independently checked integer certificates, all with one leaf, and a complete independent 41-site census. The one-based 90-site upper bound of 40 remains open in Lean.",
-    "small_weights_90": {
-      "population": 21,
-      "profiles": 5247,
-      "new_over_previous_two_banks": 286,
-      "integer_commit": "eacd06882dfc0acb8f9eca4acbbf7dc5af332dfc",
-      "kernel_run": 47641835365,
-      "kernel_verified": false
+    "timestamp": "2026-12-06T13:45:41Z",
+    "canonical_verified_bounds": {
+      "lower": 40,
+      "upper": 44,
+      "canonical_run": "47609214320",
+      "stock_version": "4.33.1",
+      "receipt": "checker/canonical44.json",
+      "source": "166192e023bbec7702fabad4c932b04988e8f11a",
+      "status": "VERIFIED",
+      "target_upper_40_verified": false
     },
-    "crossing_kernels": {
-      "width82": 47639928505,
-      "sparse_rank22": 47643682419,
-      "residual_crossings": 47644581339,
-      "stock_complete": false
-    },
-    "physical_two_sided": {
-      "equal_21_ordered": 8768,
-      "mixed_22_21": 8,
-      "mixed_22_20": 3338,
-      "all_witnessed_by_two_selected_points_in_each_half": true,
-      "paths": [
-        "boundary/crossing-residuals.json",
-        "boundary/paired-22-20.json"
+    "verified_90_subfamilies": [
+      {
+        "source": "037c67e0b06fbe7a178c3c9655086c46e69acb26",
+        "run": 47639138878,
+        "profiles": 10015,
+        "receipt": "checker/stock-10015-dual-prefixes.json"
+      },
+      {
+        "source": "eacd06882dfc0acb8f9eca4acbbf7dc5af332dfc",
+        "run": 47641835365,
+        "profiles": 5247,
+        "receipt": "checker/small-coefficient-5247-stock.json"
+      }
+    ],
+    "sharp_fringe": {
+      "run": 47641387438,
+      "opposite_19_pairs": 550,
+      "opposite_20_pairs": 1,
+      "upper_bounds": [
+        5,
+        3
       ],
-      "source_census": "census/population22.u64le"
+      "receipt": "checker/stock-thirteen-fringe.json"
     },
-    "verified_complete_classes": {
-      "run": 47614011973,
-      "classes": 460,
-      "words": 468,
-      "states": 1109149,
-      "receipt": "checker/known21-original.json"
+    "physical_central_classes": {
+      "width": 16,
+      "legal": 22601,
+      "compatible": 22246,
+      "minimal_obstructions": 212,
+      "maximal_compatible": 1007,
+      "excluded_profiles": 1460924,
+      "source": "017b68e8490b1bfd11f99458b066463911a5547d",
+      "scope": "Independent finite computation; full stock proof pending"
     },
-    "direct_22_19": {
-      "complete_prefixes": 8,
-      "total_prefixes": 64,
-      "prefixes": 8,
-      "ordered_pairs": 273875,
-      "nodes": 79439104,
-      "ordinary_kernel_verified": false
+    "full_21_20": {
+      "enumerated_classes": 2118,
+      "nonempty_right_halves": 8281508,
+      "nodes": 299996290,
+      "source": "b9f871f5e72059cfcf64b5878a3e17ac0bfa8c59",
+      "kernel_complete": false
     },
-    "canonical_check": {
-      "base": "b83b5f498f329683a1f5af2e18de1694052d1fcb",
-      "target_status": 404,
-      "prerequisite_blob": "ffe387a2847c98ca4565cea7325f28a89b393824"
+    "full_22_recovery": {
+      "source": "bcf8c3876b044bd828766b943f7c28f85637269a",
+      "checked_row_geometry": 1510,
+      "original_compressed_cases": 265779,
+      "live_stock_run": 47640793698
+    },
+    "partial_ordinary_runs": {
+      "complete_sparse_catalogue": 47652593463,
+      "sparse_core_bounds": 47654204516,
+      "central_twelve_witnesses": 47656239743,
+      "complete_suffix": 47656421641,
+      "boundary_22": 47656421721
+    },
+    "canonical": {
+      "base": "80ee5408fe7d3cfc00cd9bc4aac6c7a8c1b8eb95",
+      "objects": [
+        {
+          "path": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.lean",
+          "status": 404
+        },
+        {
+          "path": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
+          "status": 200,
+          "sha": "ffe387a2847c98ca4565cea7325f28a89b393824"
+        }
+      ]
     }
   },
   "verified_parity_core": {
@@ -737,9 +769,9 @@
     }
   },
   "current_upstream_check": {
-    "at": "2026-12-06T12:32:49Z",
-    "head": "c8ff8ad008ce21ed3ba4d6ef03170257e60b4aa7",
-    "target_exists": false,
+    "checked_at": "2026-12-06T13:45:41Z",
+    "base": "80ee5408fe7d3cfc00cd9bc4aac6c7a8c1b8eb95",
+    "target_status": 404,
     "prerequisite_blob": "ffe387a2847c98ca4565cea7325f28a89b393824"
   },
   "independent_complete_native_proof": {
