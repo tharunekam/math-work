@@ -42,14 +42,34 @@ function verifyFixedAssignments(leaves, primary, remainingPrimes) {
     check(trie, 0);
 }
 
+const vectorBanks = new Map();
+
 function archivedWeights(parity, conductor, receipt) {
-    const where = path.join(directory,"weighted-witness-vectors",parity+"-"+conductor+"-"+receipt.hash+".json");
-    if (!fs.existsSync(where)) return null;
-    const saved=JSON.parse(fs.readFileSync(where,"utf8")), bytes=Buffer.from(saved.weights,"base64");
+    const folder = path.join(directory, "weighted-witness-vectors");
+    const filename = parity+"-"+conductor+"-"+receipt.hash+".json";
+    const individual = path.join(folder,filename);
+    let saved;
+    if (fs.existsSync(individual)) {
+        saved=JSON.parse(fs.readFileSync(individual,"utf8"));
+    } else {
+        const {3:a,5:b,7:c}=receipt.fixed;
+        const index=Math.floor((35*a+7*b+c)/10);
+        const bankName=path.join(folder,"banks",parity+"-"+conductor+"-"+index+".json");
+        if (!vectorBanks.has(bankName)) {
+            const bank=fs.existsSync(bankName)?JSON.parse(fs.readFileSync(bankName,"utf8")):{};
+            vectorBanks.set(bankName,bank);
+        }
+        saved=vectorBanks.get(bankName)[receipt.hash];
+        if (!saved) return null;
+    }
+    const bytes=Buffer.from(saved.weights,"base64");
     if (saved.format!=="u16le" || saved.hash!==receipt.hash || saved.count!==receipt.N
-        || saved.p!==parity || saved.M!==conductor || bytes.length!==2*receipt.N) throw Error("bad saved integer certificate");
+        || saved.p!==parity || saved.M!==conductor || bytes.length!==2*receipt.N) {
+        throw Error("bad saved integer certificate");
+    }
     return Uint32Array.from({length:receipt.N},(_,i)=>bytes.readUInt16LE(2*i));
 }
+
 function replayLeaf(model, receipt) {
     const matrix = restrict(model, receipt.fixed);
     if (receipt.free !== matrix.w || receipt.N !== matrix.N || receipt.columns !== matrix.C.length) {
@@ -57,8 +77,20 @@ function replayLeaf(model, receipt) {
     }
     const params = receipt.search ?? {rounds:18,groupLimit:12000};
     const fixedWeights=archivedWeights(p,m,receipt);
-    const candidate = fixedWeights ? {H:fixedWeights} : optimizer(matrix, {...params,noavg:true});
-    const audit = certifiedCapacity(matrix, candidate.H, params.groupLimit);
+    let candidate = fixedWeights ? {H:fixedWeights} : optimizer(matrix, {...params,noavg:true});
+    let audit = certifiedCapacity(matrix, candidate.H, params.groupLimit);
+    if (!fixedWeights && audit.capacity >= audit.total) {
+        for (const [eta,tau] of [[0.18,0.004],[0.22,0.003],[0.15,0.002],[0.24,0.006],[0.12,0.009]]) {
+            const rounds=Math.max(96,(params.rounds??18)*2);
+            const trial=optimizer(matrix,{...params,rounds,eta,tau,noavg:true});
+            const checked=certifiedCapacity(matrix,trial.H,params.groupLimit);
+            if (checked.capacity < checked.total) {
+                candidate=trial;
+                audit=checked;
+                break;
+            }
+        }
+    }
     let hash = 2166136261;
     let largest = 0;
     for (const weight of candidate.H) {
