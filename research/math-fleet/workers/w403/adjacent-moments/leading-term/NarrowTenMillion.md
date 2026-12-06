@@ -6,6 +6,8 @@ Let $S,T$ be finite sets of positive weight exponents and let $W_d(A)$ denote th
 
 **Companion theorem for arbitrary shapes.** Both supports may have any span if their least exponent is at least 48, their cardinalities are odd, $1\le |S|\le13{,}333{,}335$, and $3\le |T|\le13{,}333{,}333$. Under these hypotheses the same inequality holds.
 
+The [order-dependent refinement](WeightedSeparation.md) lowers the minimum exponent in the arbitrary-shape companion theorem from 48 to 27.
+
 ## Bounding ordinary cardinality from the binary prefix
 
 Write $t_1<\cdots<t_n$ and $a_1<\cdots<a_c$ for the respective exceptional and ordinary exponents. We may use $R=\min T$ whenever $T$ fits in a narrow window. Under equality the least ordinary exponent equals $R$. The least nonconstant binary digit in either moment is precisely the least exponent. Its singleton coefficient is odd and every other contributing term has higher valuation.

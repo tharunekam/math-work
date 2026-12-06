@@ -1,10 +1,9 @@
 'use strict';
 
-// Multiplication and directed division enclose each factorial using 112 fraction
-// bits. The final sorting keys are unsigned 62-bit integers. No floating-point
-// logarithms or floating-point factorial approximations enter the comparison.
-function separateFactorials(upperOrder) {
-  if (!Number.isSafeInteger(upperOrder) || upperOrder < 5 || upperOrder > 15000001) {
+// Outward-rounded positive mantissas keep every factorial inside an exact
+// interval, up to a common dyadic shift at each step.
+function walkOddFactorials(upperOrder, visit) {
+  if (!Number.isSafeInteger(upperOrder) || upperOrder < 3 || upperOrder > 15000001) {
     throw Error('Invalid final factorial order');
   }
   const bits = 112;
@@ -13,8 +12,6 @@ function separateFactorials(upperOrder) {
   const coarseUnit = 1n << drop;
   let low = one;
   let high = one;
-  const keys = new BigUint64Array(Math.floor((upperOrder - 1) / 2));
-  let used = 0;
   for (let order = 1; order <= upperOrder; ++order) {
     low *= BigInt(order);
     high *= BigInt(order);
@@ -27,10 +24,25 @@ function separateFactorials(upperOrder) {
     if (low < one || low >= 2n * one || high > (key + 2n) * coarseUnit) {
       throw Error('Invalid outward enclosure at factorial ' + order);
     }
-    keys[used++] = key;
+    visit(order, key);
   }
+}
+
+function sortedKeys(upperOrder) {
+  const keys = new BigUint64Array(Math.floor((upperOrder - 1) / 2));
+  let used = 0;
+  walkOddFactorials(upperOrder, (_, key) => { keys[used++] = key; });
   if (used !== keys.length) throw Error('Factorial count');
   keys.sort();
+  return keys;
+}
+
+function separateFactorials(upperOrder) {
+  if (upperOrder < 5) throw Error('At least two factorials are required');
+  const keys = sortedKeys(upperOrder);
+  const used = keys.length;
+  const bits = 112;
+  const one = 1n << BigInt(bits);
   let innerGap = 2n * one;
   for (let i = 1; i < keys.length; ++i) {
     const gap = keys[i] - keys[i-1];
@@ -43,7 +55,7 @@ function separateFactorials(upperOrder) {
     largest_key:String(keys[used-1]), minimum_adjacent_gap:String(innerGap), wrap_gap:String(wrapGap)};
 }
 
-module.exports = {separateFactorials};
+module.exports = {walkOddFactorials, sortedKeys, separateFactorials};
 
 if (require.main === module) {
   console.log(JSON.stringify(separateFactorials(Number(process.argv[2] || 13333335))));
