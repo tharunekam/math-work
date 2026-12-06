@@ -43,12 +43,6 @@ theorem prime_of_window (p depth : ℕ) (hp : 2 ≤ p)
   exact window_sound p depth 2 ok d hd (lt_of_le_of_lt small cover)
     (Nat.mod_eq_zero_of_dvd divides)
 
-theorem prime1148387 : Nat.Prime 1148387 := by
-  apply prime_of_window 1148387 11 <;> decide +kernel
-
-theorem prime15790321 : Nat.Prime 15790321 := by
-  apply prime_of_window 15790321 12 <;> decide +kernel
-
 theorem prime83623937 : Nat.Prime 83623937 := by
   apply prime_of_window 83623937 14 <;> decide +kernel
 
@@ -97,21 +91,21 @@ private def factors : Bool → Bool → Bool → Bool → List ℕ
   | true, true, true, false => List.replicate 16 2
   | true, true, true, true => List.replicate 32 2
 
-/-- The two large factors have a short-depth kernel certificate. Testing their
-    names first leaves the ordinary primality decision to the small factors. -/
-private def certifiedPrime (p : ℕ) : Prop := p = 1148387 ∨ p = 15790321 ∨ p.Prime
+/-- Small primes use the ordinary decision. Larger candidates use a balanced
+    block whose coverage is itself checked before it is used. -/
+private def certifiedPrime (p : ℕ) : Prop :=
+  (p < 8 ∧ p.Prime) ∨
+    (2 ≤ p ∧ Nat.sqrt p < 2 + 2^((Nat.sqrt p).log2 + 1) ∧
+      PrimeWindows.window p ((Nat.sqrt p).log2 + 1) 2 = true)
 
 private instance (p : ℕ) : Decidable (certifiedPrime p) := by
   unfold certifiedPrime
   infer_instance
 
 private theorem certifiedPrime_sound {p : ℕ} (h : certifiedPrime p) : p.Prime := by
-  rcases h with h | h | h
-  · subst p
-    exact PrimeWindows.prime1148387
-  · subst p
-    exact PrimeWindows.prime15790321
-  · exact h
+  rcases h with small | ⟨hp, cover, checks⟩
+  · exact small.2
+  · exact PrimeWindows.prime_of_window p _ hp cover checks
 
 private def checkFactors (D H : ℕ) : List ℕ → Bool
   | [] => true
