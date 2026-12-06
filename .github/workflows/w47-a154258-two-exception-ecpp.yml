@@ -10,17 +10,18 @@ permissions:
   contents: write
 jobs:
   certificates:
-    runs-on: macos-15
+    runs-on: ubuntu-26.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ github.sha }}
       - name: Install PARI GP
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: '1'
         run: |
-          command -v gp || brew install pari
+          if ! command -v gp >/dev/null; then
+            sudo apt-get -o Acquire::Retries=3 update -qq
+            sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends pari-gp
+          fi
           gp --version
       - name: Generate and verify all pinned prime certificates
         run: python3 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods/primecert/verify.py'
