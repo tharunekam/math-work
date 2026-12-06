@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g33-port-cover-20261206t1739z",
-  "generation": 33,
+  "run_id": "w121-erdos165-g34-edgecritical-20261206t1842z",
+  "generation": 34,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Continue twin-completion duality: determine restrictions on false-twin multiplicities in rank-extremal triangle-free graphs or force a cheap independent-boundary block. Exact C(p,p-1)=M(p)-1 and C(p,s)<=M(p)-(p-s); explicit C(p,3), C(p,4) classifications. Check pinned 47681264360 and generation-32 47669118618 (queued); do not treat auxiliary finite theorems as a prize solution. H2/H3 existing signed receipts preserved; pinned blobs match, overlapping PRs open/unmerged; live receipt API unavailable.",
-  "checkpointed_at": "2026-12-06T17:47:38Z",
+  "next_action": "Continue deletion-critical edge-minimal representatives: use critical-edge exterior Hall witnesses and their independent representative pools; seek a genuine global counting obstruction beyond local twin-incidence thinning. Check pinned 47687705596 plus queued 47681264360 and 47669118618; no root solution. H2/H3 existing signed receipts preserved, canonical proof files absent at fresh main reads, overlapping PRs unmerged; live earliest and submission endpoints inaccessible.",
+  "checkpointed_at": "2026-12-06T18:52:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -2447,16 +2447,82 @@
       ],
       "pr_status": "both open, unmerged; root site open; comprehensive fork census not completed",
       "no_duplicate_filing": true
+    },
+    "edge_critical_exterior": {
+      "proof_note": "daab73ce24ab7b78418904c4d7ae40a450a08218",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/EdgeCriticalExterior.md",
+      "lean_source": "ecc77b16c0803881269fdee6e7a05b1678f702ed",
+      "lean_blob": "83124e3664e9b34c73b55e2c04466605c8745b34",
+      "lean_sha256": "2847c3bdaae73e067166dbac1023166363863805f7091a87a3381ed05df1cb84",
+      "audit_source": "1ee74ca59d80be6d9d2bb86a9792e387df606a37",
+      "audit_result": "585475e897e6073f03c347742fb1c34f9fc784c7",
+      "audit": {
+        "labelled_triangle_free_graphs": 6229,
+        "edges": 31343,
+        "critical_edges": 7215,
+        "critical_witnesses": 8969,
+        "hall_subset_checks": 30150,
+        "two_side_pool_checks": 20413,
+        "biclique_checks": 18687,
+        "edge_minimal_graphs": 205,
+        "incidence_blocks": 4394,
+        "pointwise_incidence_checks": 8944,
+        "strict_example": {
+          "graph": "K4,4 minus perfect matching",
+          "rank": 4,
+          "edge_count": 12,
+          "critical_edges": 0,
+          "opposite_neighbor_subset": 2,
+          "difference_pool": 1
+        },
+        "sharp_example": {
+          "graph": "K4 with opposite edges subdivided twice",
+          "rank": 3,
+          "biclique_order": 4,
+          "critical_cross_edges": 4,
+          "total_critical_edges": 10
+        },
+        "passed": true
+      },
+      "checker_request": "6e697e26e012508772100742ab124e481fb7b09c",
+      "checker_run": "https://github.com/tharunekam/math-work/actions/runs/47687705596",
+      "lean_status": "queued; no kernel acceptance claimed",
+      "scope": "Critical edge exterior independent pools with separate Hall and joint nonedge-matching rank bound. Sharp K2,2 example and strict crown obstruction beyond pairwise neighborhood inclusion. Forced thinning for independent twin blocks: e(d+t)<=td(d+1), delta(d+t)<=d(d+1). Known elementary edge-critical neighborhood inclusion lemma credited; no literature priority or Ramsey root claim."
+    },
+    "publication_readback_generation34": {
+      "observed_at": "2026-12-06T18:52:00Z",
+      "h2_sequence": 36646,
+      "h3_sequence": 36280,
+      "h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+      "h3_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+      "canonical": "both fresh main proof reads returned 404; no merge claimed",
+      "fork_and_archive": "both actual pinned fork and main archive proof blobs matched signed W127 manifest and intake entries; authors w115/w95 unchanged",
+      "signed_manifest": "https://github.com/tharunekam/math-work/blob/78ee86ef83c9cbd42a373b850abd737ee5668fdc/research/math-fleet/workers/w127/signed/three-checked-signed-submissions.json",
+      "live_receipts": "both submission URLs, both sequence receipt-chain queries and both exact all-author earliest path queries independently inaccessible",
+      "checker_runs": [
+        47494355926,
+        47495571912,
+        47490321343,
+        47489315635,
+        47492965060
+      ],
+      "checker_status": "all five verify jobs completed success; both archived verdicts accepted, only propext, Classical.choice, Quot.sound",
+      "upstream_prs": [
+        208229,
+        207605
+      ],
+      "pr_status": "both open unmerged; title search returned no results, known overlap explicitly preserved; root site open, comprehensive fork census incomplete",
+      "no_duplicate_filing": true
     }
   },
   "lease_claim": {
-    "generation": 31,
-    "run_id": "w121-erdos165-g31-fiber-rank-20261206t1439z",
-    "operations_claim": "30b3d5480946c71faf0d8e2ea00f5a6dd1810124",
-    "revision": 3338,
-    "legacy_revision": 1759,
-    "legacy_blob": "7d01a7e6c31c801e53c9837a62620ca4b029cf51",
-    "method": "Inspected planner claim logic, exact registry-blob compare-and-swap; Python planner not executed in connector-only environment."
+    "generation": 34,
+    "run_id": "w121-erdos165-g34-edgecritical-20261206t1842z",
+    "operations_claim": "b6bc54860e2a413240ee3104b556f5330ca5bf85",
+    "revision": 3479,
+    "legacy_revision": 1765,
+    "legacy_blob": "0e8d9adb294e710fd3a55ae8ee1b87e27949de6a",
+    "method": "Inspected planner claim/release logic, checked both registry heads, exact blob compare-and-swap using GitHub contents API; Python planner not executed."
   },
-  "checkpoint_time_note": "UTC timestamp recorded from the runtime at checkpoint; current central lease read back before write."
+  "checkpoint_time_note": "Generation 34 source and strict research request committed before checkpoint; timestamp is approximate UTC end-of-work."
 }
