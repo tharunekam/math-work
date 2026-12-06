@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {gram, verificationConstants, isogenyChecks, checkGenerators} from './curve.mjs';
+import {descent, modSaturation, globalClasses} from './descent.mjs';
+import {searchFive, allCharts} from './positive-charts.mjs';
+
+const expected = JSON.parse(readFileSync(new URL('classification.json',import.meta.url),'utf8'));
+const logs = JSON.parse(readFileSync(new URL('real-logarithms.json',import.meta.url),'utf8'));
+const denomin = 10n ** BigInt(logs.logarithms.precision-12);
+const signedFloors = logs.logarithms.absoluteDoubledAngles.map(([lo,hi],i)=>{
+  const sign = -BigInt(logs.logarithms.signs[i]);
+  const floor = value => value >= 0n ? value/denomin : -((-value+denomin-1n)/denomin);
+  const a = floor(sign*BigInt(lo)), b = floor(sign*BigInt(hi));
+  assert.equal(a,b);
+  return Number(a);
+});
+assert.deepEqual(signedFloors,[-231325003580,-208661069188,-141865465784,-40008447592,286498015901]);
+assert.deepEqual(checkGenerators(),expected.seedHalves);
+assert.deepEqual(isogenyChecks(),expected.isogeny);
+const local = descent();
+assert.deepEqual(local.sources,expected.localImages);
+const selmer = local.pairs.map(([a,b])=>a|(b<<12)).sort((a,b)=>a-b);
+assert.equal(selmer.length,128);
+assert.deepEqual(selmer,globalClasses().span);
+const bounds = gram();
+assert.deepEqual(bounds,expected.gram);
+assert.deepEqual(verificationConstants(bounds),expected.gramChecks);
+const reductions = modSaturation(79,4000);
+for (const rows of Object.values(reductions)) assert.equal(rows.length,5);
+assert.deepEqual(reductions,expected.saturation);
+const points = searchFive(25,bounds);
+for (const [key,value] of Object.entries(expected.search)) assert.deepEqual(points[key],value);
+const charts = allCharts(points);
+assert.deepEqual(charts,expected.charts);
+console.log(JSON.stringify({rank:5,selmerClasses:selmer.length,points:points.eligible.length,charts},null,2));
