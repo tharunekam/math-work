@@ -88,3 +88,5 @@ The complete exported verification function was executed from the exact saved so
 The affine audit checks 1,610 normalized critical configurations over F5, F7 and F11. Every section has exact maximum fourteen cells. A second implementation enumerates actual endpoint masks for all 102 F5 configurations and agrees exactly. The hand proof, capacity boundary and disjoint-component argument also received an independent review.
 
 The accompanying all-c-targets-2129.json records the deduplicated research target list. The verified-report.json file binds the programs, their dependencies and the exact computation results.
+
+Stacey and Weidl developed the locally sparse four-set method. Ranđelović's Lemma 8 and proof of Theorem 3 describe the random four-set construction, the paired opposite-edge colors and the parity exclusion. The finite certificates here use the specified incidence systems and the homogeneous constructions credited in this repository. [Stacey and Weidl, 1999](https://www.sciencedirect.com/science/article/pii/S009589569891855X) · [Ranđelović, Section 3](https://arxiv.org/html/2512.04233v1#S3).

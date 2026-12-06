@@ -77,3 +77,5 @@ The combined replay checks 16,292,069 finite edges and 4,688,717 class-prefix pa
 | --- | --- |
 | `verify.mjs` | `142965323b086b74e50cb7be31cc2cd24f348cace1b17c547d72252f2867d773` |
 | `witnesses.csv` | `df98f63c0dc944200bd54727268810d442919f115cb8ddd3db7fdd4be784b305` |
+
+Stacey and Weidl developed the locally sparse four-set method. Ranđelović's Lemma 8 and proof of Theorem 3 describe the random four-set construction, the paired opposite-edge colors and the parity exclusion. The finite certificates here use the specified incidence systems and the homogeneous constructions credited in this repository. [Stacey and Weidl, 1999](https://www.sciencedirect.com/science/article/pii/S009589569891855X) · [Ranđelović, Section 3](https://arxiv.org/html/2512.04233v1#S3).

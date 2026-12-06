@@ -28,3 +28,5 @@ node verify-ranges.mjs collision40-50-certificates.json collision40-50-report.js
 ```
 
 The exact exported functions passed in V8. The research sources credit @ordinarybob for the paired and homogeneous constructions and @Air-crypto for the canonical transfer. The foundational large-parameter theorems and congruence methods are due to Stacey and Weidl and to Ranđelović. The companion [target 731](731-research.md) uses all four affine roles and a different tail coloring.
+
+Stacey and Weidl developed the locally sparse four-set method. Ranđelović's Lemma 8 and proof of Theorem 3 describe the random four-set construction, the paired opposite-edge colors and the parity exclusion. The finite certificates here use the specified incidence systems and the homogeneous constructions credited in this repository. [Stacey and Weidl, 1999](https://www.sciencedirect.com/science/article/pii/S009589569891855X) · [Ranđelović, Section 3](https://arxiv.org/html/2512.04233v1#S3).

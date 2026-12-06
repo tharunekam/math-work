@@ -91,3 +91,5 @@ node matching36-50.mjs
 ~~~
 
 It reads the explicit marker certificates, regenerates the two-class witnesses, verifies all coloring and capacity requirements, and compares the complete result with the saved execution report. The mathematical argument and JavaScript checks cover every larger palette size for the 113 targets. Native Lean formalization is pending.
+
+Stacey and Weidl developed the locally sparse four-set method. Ranđelović's Lemma 8 and proof of Theorem 3 describe the random four-set construction, the paired opposite-edge colors and the parity exclusion. The finite certificates here use the specified incidence systems and the homogeneous constructions credited in this repository. [Stacey and Weidl, 1999](https://www.sciencedirect.com/science/article/pii/S009589569891855X) · [Ranđelović, Section 3](https://arxiv.org/html/2512.04233v1#S3).

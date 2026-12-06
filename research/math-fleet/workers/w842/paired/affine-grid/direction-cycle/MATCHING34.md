@@ -279,3 +279,4 @@ The executable uses standard Node modules and the recorded local dependencies. I
 
 The exact exported verifyMatching34 function was run in the available V8 runtime with the unchanged dependency sources and compatible Node assert and SHA256 interfaces. The run completed in 513.742 seconds. It reproduced every target's expected witness digest and all 35,344 required cases. Native Lean verification is pending.
 
+Stacey and Weidl developed the locally sparse four-set method. Ranđelović's Lemma 8 and proof of Theorem 3 describe the random four-set construction, the paired opposite-edge colors and the parity exclusion. The finite certificates here use the specified incidence systems and the homogeneous constructions credited in this repository. [Stacey and Weidl, 1999](https://www.sciencedirect.com/science/article/pii/S009589569891855X) · [Ranđelović, Section 3](https://arxiv.org/html/2512.04233v1#S3).
