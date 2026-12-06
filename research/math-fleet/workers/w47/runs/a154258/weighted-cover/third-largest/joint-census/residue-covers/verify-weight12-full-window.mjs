@@ -44,7 +44,7 @@ export function confirm(V,model,limit,cache){
   try{return coverColumns(V.length,columns,budget,{rounds:16,smallcap:2,pivot:"peak",maxNodes:limit});}
   catch(e){if(!String(e).includes("bound="))throw e;return {feasible:null};}
 }
-if(process.argv[2]){
+if(process.argv[1] && new URL(import.meta.url).pathname===process.argv[1] && process.argv[2]){
  const input=JSON.parse(readFileSync(process.argv[2],"utf8"));
  const {V,models}=loadWindow(input.p,input.S,input.T),cache=new Map();
  let negative=0;for(const row of input.rows){const result=confirm(V,models[row.M],input.limit,cache);
