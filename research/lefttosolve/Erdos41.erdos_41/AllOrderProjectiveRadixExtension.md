@@ -4,7 +4,7 @@ For every fixed integer h≥2, every finite ordinary B_h set F of nonnegative in
 ```
 limsup A(X)/X^(1/h) = c,    liminf A(X)/X^(1/h) = 0.
 ```
-At h=3 the endpoint is 7^(−1/3) and the preceding SevenRadixSingerExtension.md gives a direct proof by perfect differences. For arbitrary order, the projective chart is equidistributed after a compatible unit dilation. This obtains an endpoint strictly larger than h^(−2/h), the prescribed-prefix endpoint in the revised Wang–Yang preprint, arXiv:2611.01871v2. These examples have large gaps, so the positive-liminf existence question remains open.
+At h=3 the endpoint is 7^(−1/3) and the preceding SevenRadixSingerExtension.md gives a direct proof by perfect differences. For arbitrary order, the projective chart is equidistributed after a compatible unit dilation. For h≥3 this endpoint is strictly larger than h^(−2/h), the prescribed-prefix endpoint stated in the revised Wang–Yang preprint, arXiv:2611.01871v2. The order-two statement here is independent of that comparison. These examples have large gaps, so the positive-liminf existence question remains open.
 
 ## Compatible affine and projective uniqueness
 
