@@ -6,6 +6,7 @@ on:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/SparseNineTerminalCore.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/emit_sparse_nine_terminals.py'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/terminal-witnesses.jsonl.gz.hex'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/SparseAllNineTerminals.lean'
       - '.github/workflows/w50-sparse-nine-terminal-audit.yml'
 permissions:
   contents: read
@@ -57,6 +58,57 @@ jobs:
         if: always()
         with:
           name: sparse-nine-terminal-${{ matrix.first }}
-          path: ${{ runner.temp }}/witnesses/grade.log
+          path: |
+            ${{ runner.temp }}/witnesses/grade.log
+            ${{ runner.temp }}/witnesses/*.olean*
+            ${{ runner.temp }}/witnesses/*.ir*
+            ${{ runner.temp }}/witnesses/*.lean
           if-no-files-found: ignore
           retention-days: 25
+  aggregate:
+    needs: witnesses
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/
+      - name: Install stock Lean 4.33.1
+        shell: bash
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: sparse-nine-terminal-*
+          path: providers
+      - name: Combine 131 independently checked proof pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir combined
+          cp providers/sparse-nine-terminal-0/SparseNineTerminalCore.* combined/
+          for page in providers/sparse-nine-terminal-*/SparseTerminalPage*; do cp "$page" combined/; done
+          cp "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/SparseAllNineTerminals.lean" combined/
+          cd combined
+          export LEAN_PATH="$PWD"
+          test "$(find . -name 'SparseTerminalPage*.olean' | wc -l)" -eq 131
+          sha256sum *.lean > sources.sha256
+          lean --version | tee aggregate.log
+          lean -j1 -o SparseAllNineTerminals.olean SparseAllNineTerminals.lean 2>&1 | tee -a aggregate.log
+          grep -F 'Erdos132.SparseNineTerminals.All.count' aggregate.log
+          grep -F 'Erdos132.SparseNineTerminals.All.all_obstructed' aggregate.log
+          if grep -Ei 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler|declaration uses .sorry.|error:' aggregate.log; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sparse-nine-all-4176-terminals
+          path: combined/
+          if-no-files-found: ignore
+          retention-days: 40
