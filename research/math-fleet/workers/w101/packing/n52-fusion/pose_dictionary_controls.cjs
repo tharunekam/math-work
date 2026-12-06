@@ -27,7 +27,7 @@ function reference(labels,poses) {
   }return next(0);
 }
 function test(boards) {
-  let physical=0,controls=0,yes=0,no=0,visited=0,checkedCells=0;
+  let dihedral=0,physical=0,controls=0,yes=0,no=0,visited=0,checkedCells=0;
   for(const [i,{side,tiles}] of boards.entries()){
     const b=tiles.map(([k,x,y,width,height])=>({k,x,y,width,height})),labels=b.map(p=>p.k);
     for(let mode=0;mode<8;mode++) {
@@ -35,6 +35,10 @@ function test(boards) {
       if(res.status!=="witness")throw Error("rejects an available physical board");
       validate(side,labels,res.witness);physical++;checkedCells+=side*side;
     }
+    const orbit=Array.from({length:8},(_,m)=>symmetry(side,b,m)).flat();
+    const canon=solveDictionary(side,labels,orbit,Infinity,true);
+    if(canon.status!=="witness")throw Error("rejects a complete orbit");
+    validate(side,labels,canon.witness);dihedral++;
     for(let testId=0;testId<4;testId++){
       const options=[];
       for(const [j,p] of b.entries()){
@@ -50,7 +54,7 @@ function test(boards) {
       visited+=actual.stats.nodes;controls++;
     }
   }
-  return {boards:boards.length,physical,checkedCells,controls,yes,no,visited};
+  return {boards:boards.length,dihedral,physical,checkedCells,controls,yes,no,visited};
 }
 module.exports={test};
 if(require.main===module){

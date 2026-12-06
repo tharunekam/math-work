@@ -16,7 +16,7 @@ function run(radius,budget) {
   return {radius,rows:all.map((v,i)=>{
     const p=poseDictionary(198,v.board,sources,radius,slotBoard,symmetry);
     return {mask:v.mask,original_overlap:fused[i].begin,fused_overlap:fused[i].energy,
-      ...solveDictionary(198,v.board.map(t=>t.k),p,budget)};
+      ...solveDictionary(198,v.board.map(t=>t.k),p,budget,true)};
   })};
 }
 if(require.main===module) console.log(JSON.stringify(run(Number(process.argv[2]||0),

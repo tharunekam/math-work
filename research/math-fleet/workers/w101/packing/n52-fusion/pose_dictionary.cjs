@@ -2,8 +2,8 @@
 
 // Search a finite dictionary of integer positions for a square tiling.
 // The caller supplies every admitted pose. No rounding occurs during search.
-function solveDictionary(side, labels, poses, limit = Infinity) {
-  if (!Number.isSafeInteger(side) || side < 1 || new Set(labels).size !== labels.length)
+function solveDictionary(side, labels, poses, limit = Infinity, useSymmetry = false) {
+  if (!Number.isSafeInteger(side) || side < 1 || side > 65535 || labels.some(k=>!Number.isSafeInteger(k)||k<1) || new Set(labels).size !== labels.length)
     throw Error("invalid dimensions or repeated label");
   if (labels.reduce((s,k)=>s+k*(k+1),0) !== side*side) throw Error("inventory area mismatch");
   const index = new Map(labels.map((k,i)=>[k,i])), starts = new Map(), ends = new Map();
@@ -24,8 +24,18 @@ function solveDictionary(side, labels, poses, limit = Infinity) {
     insertion(starts,y*(side+1)+x,p);
     insertion(ends,y*(side+1)+x+w,p);
   }
+  if (useSymmetry) for(const list of starts.values())for(const p of list) {
+    // A diagonal reflection and horizontal reflection generate all eight isometries.
+    for(const [x,y,w] of [[p.y,p.x,p.height],[side-p.width-p.x,p.y,p.width]])
+      if(!unique.has([p.id,x,y,w].join(","))) throw Error("dictionary is not dihedrally closed");
+  }
+  const bits = labels.map((_,i)=>labels.length<=32?(1<<i):0);
+  let cornerLabel=0;
+  const allowed=(p)=>!used[p.id] && (!useSymmetry || (
+    (p.x!==0 || p.y!==0 || p.width<=p.height) &&
+    (p.k>=cornerLabel || !((p.x===0 || p.x+p.width===side) && (p.y===0 || p.y+p.height===side)))));
   const heights = new Uint16Array(side), used = new Uint8Array(labels.length), stack=[];
-  const stats={nodes:0,deadRuns:0,forced:0,maxDepth:0,poses:unique.size},empty=[];
+  const stats={nodes:0,deadRuns:0,reusedMust:0,conflictingValleys:0,forced:0,maxDepth:0,poses:unique.size},empty=[];
   let exhausted=true, witness=null;
   function visit() {
     if (stats.nodes>=limit) {exhausted=false;return;}
@@ -34,7 +44,8 @@ function solveDictionary(side, labels, poses, limit = Infinity) {
       if (!heights.every(y=>y===side)) throw Error("area or skyline mismatch");
       witness=stack.map(({id,...p})=>p);return;
     }
-    let best;
+    let best,allRequired=0;
+    const choices=[];
     for(let a=0;a<side;) {
       const h=heights[a];let b=a+1;
       while(b<side && heights[b]===h)b++;
@@ -43,31 +54,55 @@ function solveDictionary(side, labels, poses, limit = Infinity) {
         // A path between the two vertical walls remains necessary even after
         // allowing label reuse. Both endpoints then supply exact branch sets.
         const left=new Uint8Array(b-a+1),right=new Uint8Array(b-a+1),row=h*(side+1);
+        const mustLeft=new Int32Array(b-a+1),mustRight=new Int32Array(b-a+1);
         left[0]=1; right[b-a]=1;
         for (let x=a;x<b;x++) if(left[x-a]) {
           for (const p of starts.get(row+x)||empty)
-            if (!used[p.id] && x+p.width<=b) left[x+p.width-a]=1;
+            if (allowed(p) && x+p.width<=b) {
+              const u=x-a,v=u+p.width,bit=bits[p.id];
+              if(mustLeft[u]&bit){stats.reusedMust++;continue;}
+              const required=mustLeft[u]|bit;
+              mustLeft[v]=left[v]?(mustLeft[v]&required):required;left[v]=1;
+            }
         }
         if (!left[b-a]) {stats.deadRuns++;return;}
         for (let x=b;x>a;x--) if(right[x-a]) {
           for (const p of ends.get(row+x)||empty)
-            if (!used[p.id] && x-p.width>=a) right[x-p.width-a]=1;
+            if (allowed(p) && x-p.width>=a) {
+              const u=x-a,v=u-p.width,bit=bits[p.id];
+              if(mustRight[u]&bit)continue;
+              const required=mustRight[u]|bit;
+              mustRight[v]=right[v]?(mustRight[v]&required):required;right[v]=1;
+            }
         }
-        const l=(starts.get(row+a)||empty).filter(p=>!used[p.id]&&p.width<=b-a&&right[p.width]);
-        const r=(ends.get(row+b)||empty).filter(p=>!used[p.id]&&p.width<=b-a&&left[b-a-p.width]);
-        for (const v of [l,r]) if (!best || v.length<best.length) best=v;
+        if(!right[0]){stats.deadRuns++;return;}
+        const required=mustLeft[b-a]|mustRight[0];
+        if(required & allRequired){stats.conflictingValleys++;return;}
+        allRequired|=required;
+        const l=(starts.get(row+a)||empty).filter(p=>allowed(p)&&p.width<=b-a&&right[p.width]&&!(mustRight[p.width]&bits[p.id]));
+        const r=(ends.get(row+b)||empty).filter(p=>allowed(p)&&p.width<=b-a&&left[b-a-p.width]&&!(mustLeft[b-a-p.width]&bits[p.id]));
+        choices.push([l,required],[r,required]);
       }
       a=b;
+    }
+    for(const [opts,here] of choices){
+      const other=allRequired & ~here;
+      const valid=other?opts.filter(p=>!(bits[p.id]&other)):opts;
+      if(!best||valid.length<best.length)best=valid;
     }
     if (!best || !best.length) {stats.deadRuns++;return;}
     if (best.length===1) stats.forced++;
     for (const p of best) {
+      if (useSymmetry && p.x===0 && p.y===0 && stack.some(q=>q.k<p.k &&
+          (q.x===0 || q.x+q.width===side) && (q.y===0 || q.y+q.height===side)))continue;
       const end=p.x+p.width;
       for(let x=p.x;x<end;x++) heights[x]+=p.height;
+      const oldCorner=cornerLabel;
+      if (useSymmetry && p.x===0 && p.y===0)cornerLabel=p.k;
       used[p.id]=1;stack.push(p);
       visit();
       for(let x=p.x;x<end;x++) heights[x]-=p.height;
-      stack.pop();used[p.id]=0;
+      stack.pop();used[p.id]=0;cornerLabel=oldCorner;
       if (witness||!exhausted) return;
     }
   }
