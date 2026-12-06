@@ -13,6 +13,7 @@ MODULES = {
     "ErdosFirstMomentFinite": 3,
     "ErdosFirstMomentAnalytic": 3,
     "ErdosFirstMomentEndpoint": 2,
+    "ErdosFirstMomentOverlap": 3,
     "ErdosFirstMomentLinear": 4,
     "ErdosFirstMomentSharp": 5,
     "ErdosFirstMomentCluster": 3,
