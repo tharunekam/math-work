@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 34665e34c2407adcaca4ddf5c2d85d277e76c9f6
+          ref: 11974536016c8c3cc7c090ca1d2694c1af140c35
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
@@ -27,7 +27,7 @@ jobs:
       - name: Stage the period omission and polynomial index curve proofs
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = 34665e34c2407adcaca4ddf5c2d85d277e76c9f6
+          test "$(git -C research-checkout rev-parse HEAD)" = 11974536016c8c3cc7c090ca1d2694c1af140c35
           mkdir -p packet results
           cp research-checkout/research/math-fleet/workers/w47/runs/a154258/analysis/{PatternReduction,RigidPrime31}.lean packet/
           cp research-checkout/research/math-fleet/workers/w47/runs/a154258/shift-difference/NearDifference.lean packet/
