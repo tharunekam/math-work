@@ -72,6 +72,16 @@ def stage(workspace):
     if len(ancestors) != 10:
         raise ValueError("wrong canonical prerequisite inventory")
     write_json(results / "ancestor-blobs.json", ancestors)
+    boundary_plan = workspace / "work" / SOURCE_ROOT / "integration/final-assembly-input.json"
+    if mode == "compact" and boundary_plan.is_file():
+        data = boundary_plan.read_bytes()
+        verified = json.loads(data)
+        write_json(results / "registered-boundary-context.json", {
+            "scope": "Independent native zero-boundary provenance. The stock checker still reads just the unchanged candidate.",
+            "assembly_plan_git_blob": hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest(),
+            "matrix_source": verified["matrix_source"], "matrix_receipts": verified["matrix_receipts"],
+            "total_original_boundaries": verified["total_original_boundaries"],
+        })
     scripts = {}
     for name in ("batch_check.sh", "check.sh", "lint.py", "proof_checkout.py"):
         path = "tools/" + name
