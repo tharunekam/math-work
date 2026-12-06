@@ -1,0 +1,75 @@
+name: Check the exact original 25-red reduction using the 561 boundary signatures
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/front-signatures/check-selection.json']
+permissions:
+  contents: read
+jobs:
+  direct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/front-signatures/
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/BoundaryParities.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/CornerTree.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/Embed12Rules.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/Embed12Tree.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/Catalogue26.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/signatures/ordinary-23-modules
+      - name: Set up Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify the original corner theorem, all 561 signed entries, and the unrestricted geometric implication
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          region="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          cd work
+          cat "$root"/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/signatures/ordinary-23-modules/part-* > "$RUNNER_TEMP/masks.tar.xz"
+          printf '%s  %s\n' e07d219f6973b2c3b9be98ffe58419ec707e9cb7aac4f8afbf13482ca1ea9974 "$RUNNER_TEMP/masks.tar.xz" | sha256sum -c -
+          python3 -I - "$RUNNER_TEMP/masks.tar.xz" <<'PY'
+          from pathlib import Path
+          import sys,tarfile
+          with tarfile.open(sys.argv[1]) as t:
+              for m in t:
+                  n=Path(m.name).name
+                  if m.isfile() and n.startswith('Mask15') and n.endswith('.olean'):
+                      Path(n).write_bytes(t.extractfile(m).read())
+          assert Path('Mask15Final.olean').is_file()
+          PY
+          cp "$region"/../{Embed12Tree,Embed12Rules,Catalogue26}.lean .
+          cp "$region"/{CornerTree,BoundaryParities}.lean .
+          cp "$region"/front-signatures/*.lean .
+          export LEAN_PATH="$PWD"
+          function check() {
+            local m="$1"
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -DmaxHeartbeats=0 -DmaxRecDepth=100000 -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log";return 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log";then return 1;fi
+            sha256sum "$m.lean" "$m.olean" > "$root/results/$m.sha256"
+          }
+          for m in Embed12Rules Embed12Tree Catalogue26 CornerTree BoundaryParities FrontSignatureBase FrontSignatureJoin FrontSignature00;do check "$m";done
+          export -f check
+          export root
+          seq -w 1 35 | xargs -P 2 -I '{}' bash -c 'check "FrontSignature$1"' _ '{}'
+          check FrontSignatureResults
+          cat "$root/results/FrontSignatureResults.log"
+          tar -c -I 'xz -2 -T2' -f "$root/results/front-signatures-complete.tar.xz" *.olean *.lean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-561-boundary-signatures
+          path: results

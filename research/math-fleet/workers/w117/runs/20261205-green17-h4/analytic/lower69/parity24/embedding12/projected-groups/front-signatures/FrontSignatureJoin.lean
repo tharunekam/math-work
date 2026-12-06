@@ -50,7 +50,7 @@ theorem refute_pair {xs : List Entry} (known : ∀x∈xs,Valid x) (cls : Classif
     have bit:=shape i fit
     rw [eqn] at bit
     exact bit.trans (corner_mirror ⟨i,fit⟩)
-  obtain paths:=opposite_boundary_parities f model noE noO
+  have paths:=opposite_boundary_parities f model noE noO
   have each : (Front (half f 0) ∨ Back (half f 0)) ∧ (Front (half f 1) ∨ Back (half f 1)) := by
     rcases paths with ⟨first,_,_,last⟩|⟨first,_,_,last⟩
     · exact ⟨Or.inl (first_hit f first),Or.inr (last_hit f (by decide) last)⟩

@@ -67,7 +67,7 @@ private theorem reverse_count (g : Nat → Bool) (n : Nat) :
     calc
       _ = population (fun i=>g (n+1-1-(i+1))) n+(if g (n+1-1-0) then 1 else 0) :=
         (tail_count (fun i=>g (n+1-1-i)) n).symm
-      _ = _ := by rw [same,ih];rfl
+      _ = _ := by rw [same,ih] <;> rfl
 
 private theorem covered (g : Nat → Bool) (p : List Nat) {e m : Nat}
     (shape : Identifies g p) (ok : supports p e m=true) : ∃m∈family e,Below g e m := by
