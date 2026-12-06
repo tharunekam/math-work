@@ -1,0 +1,37 @@
+name: Search physical square pairs under arbitrary-depth oblong substitution
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - .github/workflows/w101-nested-physical-squares.yml
+permissions:
+  contents: read
+jobs:
+  nested-squares:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7a678ed574504978a2eb96e891fbc6c0266a6cde
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/free-rectangle/three-panel-prefix/load_corpus.py
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/free-rectangle/three-panel-prefix/prepare_nested_oblongs.py
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/free-rectangle/three-panel-prefix/nested_square_complements.mjs
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/free-rectangle/three-panel-prefix/refine_square_inventories.mjs
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/free-rectangle/three-panel-prefix/corpus-1445768.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/free-rectangle/three-panel-prefix/two-square-1452589.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/free-rectangle/three-panel-prefix/independent-oblong-refinements-280.json
+      - name: Validate and reconstruct the original inventories
+        run: python3 research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/free-rectangle/three-panel-prefix/prepare_nested_oblongs.py "$RUNNER_TEMP/physical-inventories.json"
+      - name: Exhaust the eighteen admissible pairs through prefix 52
+        run: |
+          mkdir -p results
+          node --max-old-space-size=4096 research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/free-rectangle/three-panel-prefix/nested_square_complements.mjs "$RUNNER_TEMP/physical-inventories.json" results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nested-physical-squares-${{ github.run_id }}
+          path: results/
+          if-no-files-found: ignore
