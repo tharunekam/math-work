@@ -1,0 +1,58 @@
+import PublishedLower
+
+/-! A primorial gap from Alben Weeks, *Computing Jacobsthal's Function on
+Primorials: Exact Values and Constructive Bounds*, Hexagon 2610.00660v1,
+$reference. The arithmetic below verifies the published starting integer. -/
+
+namespace Fleet687.PublishedLower.Weeks$cutoff
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 4000000
+
+private def divisors : Array ℕ := #[$divisors]
+
+private def divisor (n : ℕ) : ℕ := divisors[n]?.getD 0
+
+private abbrev Good (n : ℕ) : Prop :=
+  divisor n ≤ $cutoff ∧ (divisor n).Prime ∧ n ≡ $shift [MOD divisor n] ∧
+  divisor n ∣ $first + n ∧ divisor n ∣ $period
+
+$chunks
+
+private theorem checked {n : ℕ} (lo : 1 ≤ n) (hi : n ≤ $length) : Good n := by
+  have fromChunk {a k : ℕ} (ha : a < n) (hk : n ≤ a + k)
+      (cert : ∀ i ∈ List.range k, Good (a + i + 1)) : Good n := by
+    have inRange : n - a - 1 < k := by omega
+    have position : a + (n - a - 1) + 1 = n := by omega
+    simpa only [position] using cert (n - a - 1) (List.mem_range.mpr inRange)
+$cases
+
+theorem cover : Green46.IsCoveredByResidues $cutoff $length := by
+  refine ⟨fun _ => $shift, fun n hn => ?_⟩
+  obtain ⟨lo, hi⟩ := Finset.mem_Icc.mp hn
+  obtain ⟨bound, prime, hit, _, _⟩ := checked lo hi
+  exact ⟨divisor n, bound, prime, hit⟩
+
+theorem lower {x : ℕ} (hx : $cutoff ≤ x) : $length ≤ Erdos687.Y x :=
+  lower_of_cover hx cover
+
+theorem period_eq_primorial : $period = primorial $cutoff := by decide +kernel
+
+theorem consecutive_units :
+    Nat.gcd $first $period = 1 ∧ Nat.gcd ($first + $gap) $period = 1 ∧
+    ∀ n : ℕ, $first < n → n < $first + $gap → 1 < Nat.gcd n $period := by
+  refine ⟨by decide +kernel, by decide +kernel, ?_⟩
+  intro n lo hi
+  obtain ⟨_, prime, _, divisorAt, divisorPeriod⟩ :=
+    checked (n := n - $first) (by omega) (by omega)
+  have position : $first + (n - $first) = n := by omega
+  rw [position] at divisorAt
+  exact prime.one_lt.trans_le
+    (Nat.le_of_dvd (Nat.gcd_pos_of_pos_right n (by decide)) (Nat.dvd_gcd divisorAt divisorPeriod))
+
+#print axioms cover
+#print axioms lower
+#print axioms period_eq_primorial
+#print axioms consecutive_units
+
+end Fleet687.PublishedLower.Weeks$cutoff

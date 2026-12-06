@@ -1,0 +1,112 @@
+name: W843 ten new canonical lower witnesses from primes 313 through 1223
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-weeks-witnesses.yml'
+      - 'research/math-fleet/workers/w843/finite-weeks/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {scope: table, runner: ubuntu-24.04, modules: 8, theorems: 29}
+          - {scope: section, runner: ubuntu-24.04-arm, modules: 4, theorems: 13}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    env:
+      WORKER: research/math-fleet/workers/w843
+      INSTALLER: research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/finite-published/
+            /research/math-fleet/workers/w843/finite-weeks/
+            /research/math-fleet/workers/w843/finite-next/check.py
+            /research/lefttosolve/oeis-a353709/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean and Mathlib environment
+        run: |
+          set -euo pipefail
+          mkdir results
+          git -C evidence rev-parse HEAD | tee results/evidence-commit.txt
+          test "$(cat results/evidence-commit.txt)" = "$GITHUB_SHA"
+          git -C formal rev-parse HEAD | tee results/formal-commit.txt
+          test "$(cat results/formal-commit.txt)" = "$FC"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "evidence/$INSTALLER" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "evidence/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../results/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee ../results/import-build.log
+          test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/687.olean
+
+      - name: Replay every integer witness and compile all canonical declarations
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          src="$PWD/evidence/$WORKER"
+          out="$PWD/results"
+          python3 -I "$src/finite-weeks/replay.py" "$out/sources" --kernel-group "${{ matrix.scope }}"
+          python3 -I "$src/finite-weeks/replay.py" "$out/repeated" --kernel-group "${{ matrix.scope }}"
+          diff -r "$out/sources" "$out/repeated"
+          rm -r "$out/repeated"
+          cd formal
+          lake env python3 -I "$src/finite-next/check.py" "$out/sources" "$out/objects" "$out/kernel" "$out/sources/audit.json"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["exit"]==0 and r["modules"]==${{ matrix.modules }} and r["theorems"]==${{ matrix.theorems }}' "$out/kernel/success.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-weeks-witness-${{ matrix.scope }}-${{ github.sha }}
+          path: results/
+          retention-days: 30
+  source:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/finite-weeks
+            research/math-fleet/workers/w843/finite-published
+      - name: Compare every numeral with the immutable paper and replay all integer certificates
+        run: |
+          set -euo pipefail
+          mkdir provenance
+          curl --fail --location --retry 2 --output provenance/source.tex 'https://hexagonmath.org/api/v1/works/2610.00660v1/source?path=main.tex'
+          sha256sum provenance/source.tex | tee provenance/source.sha256
+          python3 -I research/math-fleet/workers/w843/finite-weeks/replay.py provenance/replay --tex provenance/source.tex
+          python3 -c 'import json; a=json.load(open("provenance/replay/integer-replay.json")); assert len(a)==10 and sum(row["covered"] for row in a)==19296'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-weeks-original-paper-integer-replay-${{ github.sha }}
+          path: |
+            provenance/source.sha256
+            provenance/replay/integer-replay.json
+            provenance/replay/audit.json
