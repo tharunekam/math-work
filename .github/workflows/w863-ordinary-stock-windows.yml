@@ -1,0 +1,313 @@
+name: Check the pinned ordinary Hodge support candidate on native Windows
+'on':
+  workflow_dispatch: {}
+  push:
+    branches: ['research/math-fleet/w863']
+    paths: ['.github/workflows/w863-ordinary-stock-windows.yml']
+permissions:
+  contents: read
+concurrency:
+  group: w863-ordinary-stock-windows
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: windows-2022
+    timeout-minutes: 125
+    defaults:
+      run:
+        shell: bash
+    env:
+      WORKER: b0a65f439574fdd94fa2252cdf259a147e0bc874
+      BASE: 1181076fe6f46b5e3ded087f4527b7d5d620acd8
+      EXPECTED_BLOB: f4ccffc169ad0bc83ac38c7a871afb4eb29ed272
+      EXPECTED_SHA256: 0bf72c31dcc4a1c0ee8cd02c69a6862b12c2f42a4de8268207aa4dcc217126c9
+      EXPECTED_BYTES: '450117'
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      ITEM: proofs/wp-hodge-conjecture.R2.H2.lean
+      SOURCE: research/lefttosolve/wp-hodge-conjecture
+      ADAPTER_BASE: 4c950a69d779dafc0d7a34347406f1b5d30a9223
+      ADAPTER_PATH: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification
+    steps:
+      - name: Preserve exact source bytes and long paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ env.WORKER }}
+          path: worker
+          sparse-checkout: research/lefttosolve/wp-hodge-conjecture
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          persist-credentials: false
+          path: checker
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/wp-hodge-conjecture.R1.lean
+            /reductions/wp-hodge-conjecture.R2.lean
+            /statements/wp-hodge-conjecture.lean
+            /proofs/wp-hodge-conjecture.R2.H2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.ADAPTER_BASE }}
+          path: adapter-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /${{ env.ADAPTER_PATH }}/stock_python_adapter.py
+            /${{ env.ADAPTER_PATH }}/check_stock_python_adapter.py
+      - name: Verify the isolated Python adapter and native path mapping
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $native = (Get-Command python).Source.Replace('\', '/')
+          $source = Join-Path $env:GITHUB_WORKSPACE "adapter-source/$env:ADAPTER_PATH"
+          if ((git -C adapter-source rev-parse HEAD).Trim() -ne $env:ADAPTER_BASE) { throw "Wrong adapter revision" }
+          $adapter = (Join-Path $source 'stock_python_adapter.py').Replace('\', '/')
+          $tests = (Join-Path $source 'check_stock_python_adapter.py').Replace('\', '/')
+          if ((git hash-object --no-filters -- $adapter).Trim() -ne "64de25ff013aac0b6665f8aed66f55c28ecd25f1") { throw "Wrong Python adapter" }
+          if ((git hash-object --no-filters -- $tests).Trim() -ne "9b47128c57cb0edbbdf6d3388f5d8e044ee12d43") { throw "Wrong adapter tests" }
+          $directory = Join-Path $env:GITHUB_WORKSPACE 'stock-platform'
+          $bin = Join-Path $directory 'bin'
+          New-Item -ItemType Directory -Force $bin | Out-Null
+          & $native -I -X utf8 $tests $adapter | Tee-Object -FilePath "$directory/adapter-tests.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $drive = [System.IO.Path]::GetPathRoot($env:GITHUB_WORKSPACE)
+          if ($drive -notmatch '^[A-Za-z]:\\$') { throw 'Expected a native drive workspace' }
+          $letter = $drive.Substring(0, 1).ToLower()
+          $junction = Join-Path $drive $letter
+          if (!(Test-Path -LiteralPath $junction)) {
+            New-Item -ItemType Junction -Path $junction -Target $drive | Out-Null
+          }
+          & $native -I -X utf8 -c "import os,sys; assert os.path.samefile(sys.argv[1],sys.argv[2])" $junction $drive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $shim = @'
+          #!/usr/bin/env bash
+          exec "$W390_STOCK_NATIVE_PYTHON" -I -X utf8 "$W390_STOCK_PYTHON_ADAPTER" "$@"
+          '@
+          $utf8 = New-Object System.Text.UTF8Encoding($false)
+          $shim = $shim.Replace([Environment]::NewLine, [string][char]10)
+          [System.IO.File]::WriteAllText((Join-Path $bin 'python3'), $shim + [char]10, $utf8)
+          "W390_STOCK_NATIVE_PYTHON=$native" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "W390_STOCK_PYTHON_ADAPTER=$adapter" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "W390_STOCK_BIN=$($bin.Replace('\', '/'))" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "W390_STOCK_DRIVE=$($drive.Replace('\', '/'))" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Assemble and lint the exact registered candidate
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          mkdir ../results
+          export PATH="$(cygpath -u "$W390_STOCK_BIN"):/usr/bin:$PATH"
+          cp ../stock-platform/adapter-tests.json ../results/
+          test "$(git -C ../worker rev-parse HEAD)" = "$WORKER"
+          test "$(git rev-parse HEAD)" = "$BASE"
+          test -z "$(git ls-tree "$BASE" -- "$ITEM")"
+          while read -r sha path; do
+            test "$(git rev-parse "$BASE:$path")" = "$sha"
+            test "$(git hash-object --no-filters -- "$path")" = "$sha"
+          done <<'INPUTS'
+          6098833f653126b3398d5827a352e3c171291b22 tools/check.sh
+          6b81caa744f8df65222a8262aace22bb90e7dd09 tools/large_proofs.txt
+          1de1860775096b64aa201a05483e73a5b8309d61 tools/lint.py
+          9015b86e89b0de2725b18088f46a3bdc330b3a7b tools/oma_audit.lean
+          e0e6064c6c70e6e184a9186571a4a4131bfc128b tools/oma_stage.lean
+          a13369755aaf056681e56e446673c55d7fbd145d tools/proof_checkout.py
+          9c9b1d20803851094031450fef9edfa7c1ff393a data/catalog.json
+          59b2553869490d189666e27e2829ef474745ade8 data/extra.json
+          f1023327246b38c6ee483d1b18d4270071dc0b2d data/extra2.json
+          7668ef6da2e272c866a4a99fba4a81da7de9c635 data/extra3.json.gz
+          c7e3a90b0b2fa2534c58799709dbd2416c98ab3a data/placeholders.json
+          cb32d038145b3bdac3941eebfd41887b6c2a8c2d reductions/wp-hodge-conjecture.R1.lean
+          7b0280e074290122934c65030e3b17cc2b8d0f0d reductions/wp-hodge-conjecture.R2.lean
+          3a83d9fa72d8630839eee225f00391912cac7dac statements/wp-hodge-conjecture.lean
+          INPUTS
+          python3 -I "../worker/$SOURCE/verification/assemble_hodge_r2h2.py" ../worker "$WORKER" . "$BASE" "$ITEM" --receipt ../results/assembly.json
+          python3 -I tools/lint.py "$ITEM" data/catalog.json > ../results/stock-lint.json
+          python3 -I -c '
+          import json, os, sys
+          from pathlib import Path
+          a=json.loads(Path("../results/assembly.json").read_bytes())
+          lint=json.loads(Path("../results/stock-lint.json").read_bytes())
+          assert (a["target"],a["destination"],a["worker"],a["upstream"]) == ("wp-hodge-conjecture.R2.H2",os.environ["ITEM"],os.environ["WORKER"],os.environ["BASE"])
+          assert len(a["modules"]) == len(set(a["modules"])) == 81
+          assert (a["git_blob"],a["sha256"],a["bytes"]) == (os.environ["EXPECTED_BLOB"],os.environ["EXPECTED_SHA256"],int(os.environ["EXPECTED_BYTES"]))
+          assert lint["ok"] is True and lint["errors"] == [] and lint["theorem"] == "OMA.solution" and lint["target"] == "OMA.R_wp_hodge_conjecture_R2.H2"
+          '
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$ITEM" | sha256sum --check
+          test "$(wc -c < "$ITEM")" -eq "$EXPECTED_BYTES"
+          test "$(git hash-object --no-filters -- "$ITEM")" = "$EXPECTED_BLOB"
+          git add --sparse -- "$ITEM"
+          git -c user.name="Math fleet verifier" -c user.email="verifier@users.noreply.github.com" commit -qm "Check the W863 ordinary support proof"
+          test "$(git show -s --format=%P HEAD)" = "$BASE"
+          test "$(git rev-parse "HEAD:$ITEM")" = "$EXPECTED_BLOB"
+          git diff --no-renames --name-status "$BASE" HEAD > ../results/source-diff.tsv
+          printf 'A\t%s\n' "$ITEM" | cmp - ../results/source-diff.tsv
+          git diff --check "$BASE" HEAD
+          test "$(python3 -I -c 'import json;print(json.load(open("data/catalog.json",encoding="utf-8"))["meta"]["upstreamCommit"])')" = "$FORMAL"
+          git rev-parse HEAD > ../results/checked-commit.txt
+          git rev-parse 'HEAD^{tree}' > ../results/checked-tree.txt
+          git cat-file commit HEAD > ../results/checked-commit.raw
+      - name: Verify and install the official native Lean release
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Unexpected release hash" }
+          Write-Host "Verified release SHA256 $actual"
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item $archive
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native\lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore and authenticate the pinned Mathlib dependencies
+        shell: pwsh
+        working-directory: formal
+        run: |
+          if ((git -C ../worker rev-parse HEAD).Trim() -ne $env:WORKER) { throw "Wrong evidence revision" }
+          if ((git rev-parse HEAD).Trim() -ne $env:FORMAL) { throw "Wrong formal-conjectures revision" }
+          if ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Wrong Lean release" }
+          $manifestHash = (Get-FileHash -Algorithm SHA256 lake-manifest.json).Hash.ToLower()
+          if ($manifestHash -ne "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9") { throw "Wrong package manifest" }
+          New-Item -ItemType Directory -Force ../results | Out-Null
+          lean.exe --version | Tee-Object -FilePath ../results/lean-version.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Select-String -Path ../results/lean-version.txt -SimpleMatch "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" -Quiet)) { throw "Wrong Lean commit" }
+          python -c "import sys; assert sys.version_info >= (3, 10)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          lake.exe exe cache get *> ../results/cache.log
+          if ($LASTEXITCODE -ne 0) {
+            Get-Content ../results/cache.log -Tail 160
+            exit $LASTEXITCODE
+          }
+          if ((git -C .lake/packages/mathlib rev-parse HEAD).Trim() -ne $env:MATHLIB) { throw "Wrong Mathlib revision" }
+          $manifest = Get-Content lake-manifest.json -Raw | ConvertFrom-Json
+          foreach ($package in $manifest.packages) {
+            $revision = (git -C ".lake/packages/$($package.name)" rev-parse HEAD).Trim()
+            if ($LASTEXITCODE -ne 0 -or $revision -ne $package.rev) { throw "Wrong dependency revision" }
+            "$($package.name)`t$revision" | Out-File -FilePath ../results/packages.tsv -Encoding utf8 -Append
+          }
+      - name: Verify the exact target and axioms with the unchanged stock checker
+        id: stock
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          export PATH="$(cygpath -u "$W390_STOCK_BIN"):/usr/bin:$PATH"
+          unset LEAN_PATH MSYS_NO_PATHCONV MSYS2_ARG_CONV_EXCL MSYS2_ENV_CONV_EXCL
+          export OMA_FC="$(cygpath -m "$GITHUB_WORKSPACE/formal")"
+          results="$(cygpath -m "$GITHUB_WORKSPACE/results")"
+          root="$(pwd)"
+          test "$(python3 -I -c 'print("OMA_FIELD")')" = OMA_FIELD
+          timeout --version > "$results/timeout-version.txt"
+          grep -F 'GNU coreutils' "$results/timeout-version.txt" >/dev/null
+          echo 'cb82443b9a20dfebfecd6531b60c9875d8f7c4771c48aca58f7329604c2f1cad  tools/check.sh' | sha256sum --check
+          test "$(python3 -I -c 'import json;print(json.load(open("'"$root"'/data/catalog.json"))["meta"]["upstreamCommit"])')" = "$FORMAL"
+          (
+            cd "$OMA_FC"
+            printf '%s\0' "$root/data/catalog.json" |
+              python3 -I -c 'import json,sys; p=sys.stdin.buffer.read().split(b"\0"); assert len(p)==2 and p[1]==b""; assert json.load(open(p[0]))["meta"]["upstreamCommit"]==sys.argv[1]' "$FORMAL"
+          )
+          set +e
+          LEAN_NUM_THREADS=2 bash tools/check.sh "$ITEM" "$results/verdict.json" > "$results/check.stdout" 2> "$results/check.stderr"
+          status=$?
+          set -e
+          printf '%s\n' "$status" > "$results/exit-code.txt"
+          cat "$results/check.stdout"
+          cat "$results/check.stderr" >&2
+          git diff --exit-code HEAD --
+          printf '%s  tools/check.sh\n' cb82443b9a20dfebfecd6531b60c9875d8f7c4771c48aca58f7329604c2f1cad | sha256sum --check
+          python3 -I -c '
+          import hashlib, json, os, platform, re, subprocess
+          from pathlib import Path
+          e = os.environ
+          out = Path("../results")
+          def raw(name):
+              return (out / name).read_bytes()
+          def j(name):
+              return json.loads(raw(name))
+          def git(*args):
+              return subprocess.check_output(["git", *args]).decode("ascii").strip()
+          def hash_bytes(data):
+              return hashlib.sha256(data).hexdigest()
+          def git_oid(kind, data):
+              return hashlib.sha1(kind.encode() + b" " + str(len(data)).encode() + b"\0" + data).hexdigest()
+          candidate = Path(e["ITEM"]).read_bytes()
+          stdout, stderr = raw("check.stdout"), raw("check.stderr")
+          verdict_bytes = raw("verdict.json") if (out / "verdict.json").is_file() else b""
+          checked = git("rev-parse", "HEAD")
+          tree = git("rev-parse", "HEAD^{tree}")
+          assembly = j("assembly.json")
+          build = (out / "lean-version.txt").read_text(encoding="utf-8-sig").strip()
+          verdict = json.loads(verdict_bytes) if verdict_bytes else None
+          adapter = j("adapter-tests.json")
+          packages = raw("packages.tsv").decode("utf-8-sig").splitlines()
+          archive_sha = "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d"
+          record = {
+              "event_commit": e["GITHUB_SHA"], "worker_commit": e["WORKER"], "upstream_base": e["BASE"],
+              "proof_path": e["ITEM"], "proof_git_blob": git_oid("blob", candidate), "proof_bytes": len(candidate),
+              "proof_sha256": hash_bytes(candidate), "checked_commit": checked, "checked_tree": tree,
+              "formal_conjectures": e["FORMAL"], "mathlib": e["MATHLIB"], "package_revisions": packages,
+              "lean": build, "lean_archive_sha256": archive_sha, "platform": [platform.system(),platform.machine(),platform.version()],
+              "checker_blob": git("rev-parse","HEAD:tools/check.sh"), "checker_sha256": hash_bytes(Path("tools/check.sh").read_bytes()),
+              "adapter_source": e["ADAPTER_BASE"], "adapter_tests": adapter,
+              "command": ["bash","tools/check.sh",e["ITEM"],e["GITHUB_WORKSPACE"].replace(chr(92),"/")+"/results/verdict.json"],
+              "exit_code": int(raw("exit-code.txt")), "stdout": stdout.decode("utf-8"), "stderr": stderr.decode("utf-8"),
+              "stdout_sha256": hash_bytes(stdout), "stderr_sha256": hash_bytes(stderr), "verdict_sha256": hash_bytes(verdict_bytes),
+              "verdict": verdict, "run": e["GITHUB_RUN_ID"], "attempt": e["GITHUB_RUN_ATTEMPT"],
+          }
+          (out/"receipt.json").write_bytes((json.dumps(record,ensure_ascii=False,indent=2)+"\n").encode("utf-8"))
+          print("W863_WINDOWS_STOCK " + json.dumps(record,ensure_ascii=True,separators=(",",":")))
+          assert checked == git_oid("commit",raw("checked-commit.raw")) and git("show","-s","--format=%P",checked) == e["BASE"]
+          assert tree == raw("checked-tree.txt").decode("ascii").strip() and checked == raw("checked-commit.txt").decode("ascii").strip()
+          assert record["proof_git_blob"] == git("rev-parse","HEAD:"+e["ITEM"]) == e["EXPECTED_BLOB"] == assembly["git_blob"]
+          assert record["proof_sha256"] == e["EXPECTED_SHA256"] == assembly["sha256"] and len(candidate) == int(e["EXPECTED_BYTES"])
+          assert record["checker_blob"] == "6098833f653126b3398d5827a352e3c171291b22"
+          assert record["platform"][:2] == ["Windows","AMD64"] and "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in build
+          assert adapter["platform"] == "win32" and adapter["adapter_sha256"] == "dd850da7c8f3f5da7355c4ee3038c4a99a6b48d6779f71c4b3725f832f9a6dcd"
+          assert adapter["passed"] == ["isolated_utf8","unicode_lf","binary_untouched","binary_stdin","text_stdin_lf_policy","command_argv","exit_status","script_mode"]
+          assert record["exit_code"] == 0 and verdict and verdict["ok"] is True and verdict["verdict"] == "accepted" and verdict["errors"] == []
+          assert verdict["target"] == "OMA.R_wp_hodge_conjecture_R2.H2" and verdict["theorem"] == "OMA.solution"
+          matches = re.findall(r"\x27OMA\.solution\x27 depends on axioms: \[([^\]]*)\]",verdict["log"])
+          assert len(matches) == 1 and {v.strip() for v in matches[0].split(",")} <= {"propext","Classical.choice","Quot.sound"}
+          assert "warning:" not in (record["stdout"] + record["stderr"] + verdict["log"]).lower()
+          '
+      - name: Preserve the full elaborator output on a rejection
+        if: failure() && steps.stock.outcome == 'failure'
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          export PATH="$(cygpath -u "$W390_STOCK_BIN"):/usr/bin:$PATH"
+          if [[ -f ../results/verdict.json ]] && python3 -I -c 'import json,sys;sys.exit(json.load(open("../results/verdict.json",encoding="utf-8")).get("verdict") != "rejected")'; then
+            set +e
+            LEAN_NUM_THREADS=2 timeout 1800 lake env lean --json "../checker/$ITEM" > ../results/diagnostics.jsonl 2> ../results/diagnostics.stderr
+            status=$?
+            set -e
+            printf '%s\n' "$status" > ../results/diagnostics-exit.txt
+            sha256sum ../results/diagnostics.jsonl ../results/diagnostics.stderr
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w863-ordinary-stock-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
