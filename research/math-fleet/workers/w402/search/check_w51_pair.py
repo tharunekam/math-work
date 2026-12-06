@@ -10,11 +10,11 @@ import urllib.request
 
 MODULES = {
     "potential": {
-        "commit": "3e56088465548c57965fb8dce6f7bc8bc28730bf",
+        "commit": "458c8885898ff539ad7e88bd6744e9971ecf4bb5",
         "file": "W51PairPotential.lean",
-        "sha256": "68493b9cf8166454d994ff018b2b8e3b818a463ed0cc86372c3bc8ffd400dfcd",
-        "git_blob": "6b625cd1f2ae7d0fae7b103bf1ddf4aa0aa0222f",
-        "bytes": 8253,
+        "sha256": "b0492d77d1071d77f5c4d99456e9048baea7e37c94452aca016a38f7e895dac4",
+        "git_blob": "06e387ea16b7ddacbec2ec55db01c104ed05ac40",
+        "bytes": 8262,
         "namespace": "W51.PairPotential",
         "declarations": ["potential", "potential_bound", "potential_mod", "elapsed", "elapsed_bound"],
         "timeout": 300,

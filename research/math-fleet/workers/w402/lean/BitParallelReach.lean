@@ -32,4 +32,38 @@ def layers (packed pivot depth : Nat) : Nat :=
 def layer (table depth : Nat) : Nat :=
   (table >>> (21 * depth)) &&& 2097151
 
+/-- Visit selected vertices in increasing order, returning the first witness. -/
+private def firstVertex (visit : Nat → Option (List Nat)) : Nat → Nat → Option (List Nat)
+  | 0, _ => none
+  | fuel+1, candidates =>
+    if candidates = 0 then none
+    else
+      let rest := candidates &&& (candidates-1)
+      let vertex := (candidates-rest).log2
+      match visit vertex with
+      | some answer => some answer
+      | none => firstVertex visit fuel rest
+
+structure Cache where
+  rows : Nat
+  reach : Nat
+
+def prepare (old : Array (List Nat)) (pivot depth : Nat) : Cache :=
+  let rows := matrix old
+  ⟨rows, layers rows pivot depth⟩
+
+/-- Search through admissible unvisited neighbors in increasing order. The list in
+the accumulator is already oriented from the latest vertex toward the start. -/
+def seek (cache : Cache) (pivot : Nat) : Nat → Nat → Nat → List Nat → Option (List Nat)
+  | 0, u, _, reversed =>
+    if ((cache.rows >>> (22*u)) &&& 2097151).testBit pivot then some (pivot::reversed) else none
+  | remaining+1, u, used, reversed =>
+    let neighbors := (cache.rows >>> (22*u)) &&& 2097151
+    let candidates := neighbors &&& layer cache.reach (remaining+1) &&& (2097151 ^^^ used)
+    firstVertex (fun v => seek cache pivot remaining v (used ||| (1 <<< v)) (v::reversed))
+      21 candidates
+
+def search (cache : Cache) (pivot neighbor steps : Nat) : Option (List Nat) :=
+  seek cache pivot steps neighbor (1 <<< neighbor) [neighbor]
+
 end W402.BitParallelReach

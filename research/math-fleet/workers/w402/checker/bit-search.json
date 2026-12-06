@@ -1,0 +1,109 @@
+{
+  "scope": "Ordinary native graph search kernel with packed adjacency, reachability layers and visited sets",
+  "accepted_original_run": 47581557271,
+  "original_core_sha256": "4e79b843fcba4e124c8a119e81a60872302dfc210c32306537c839f38f7d4342",
+  "original_packed_nine_sha256": "5ce26bb68c31cce635ae2bbabb9d6c1205297097b31d5b3b48a0be267603aee9",
+  "modules": {
+    "BitParallelReach": {
+      "bytes": 3177,
+      "sha256": "0bd26cea50a052329a79db3004029ce2feb601889e6d8c4b0c2e3c6a2efc1610"
+    },
+    "BitReachSmoke": {
+      "bytes": 938,
+      "sha256": "268c5ba9f7c8a0065e7921a792f86b767fe2781265936e2e1c92d89d32a89c79"
+    },
+    "BitReachCore": {
+      "bytes": 60241,
+      "sha256": "69ab2c20e6af5c1fcfc8ac7e3a8be436b3106ccc2274f6a502c85b6ff6d2be0c"
+    },
+    "BitReachNine": {
+      "bytes": 16589,
+      "sha256": "3782b29be24cc288fd922bafbb2a323fd073a4099776224a203e7e03dd475141"
+    }
+  },
+  "theorem": "Erdos64BoundedCycles.LocalDistance9.complete",
+  "kernel_verified": false,
+  "numerical_replay": {
+    "scope": "Each existing nonneighbor, excluding the pivot, at every available cycle length. Checks the first simple path returned or identical failure.",
+    "cases": [
+      {
+        "distance": 2,
+        "start": 0,
+        "stop": 14091,
+        "graphs": 14091,
+        "queries": 469808,
+        "found8": 165979,
+        "found16": 41695
+      },
+      {
+        "distance": 3,
+        "start": 0,
+        "stop": 14735,
+        "graphs": 14735,
+        "queries": 496182,
+        "found8": 168136,
+        "found16": 47871
+      },
+      {
+        "distance": 4,
+        "start": 0,
+        "stop": 18937,
+        "graphs": 18937,
+        "queries": 648069,
+        "found8": 222518,
+        "found16": 64345
+      },
+      {
+        "distance": 5,
+        "start": 0,
+        "stop": 15900,
+        "graphs": 15900,
+        "queries": 546936,
+        "found8": 184888,
+        "found16": 51942
+      },
+      {
+        "distance": 6,
+        "start": 0,
+        "stop": 5142,
+        "graphs": 5142,
+        "queries": 177487,
+        "found8": 56634,
+        "found16": 14338
+      },
+      {
+        "distance": 7,
+        "start": 0,
+        "stop": 1425,
+        "graphs": 1425,
+        "queries": 48855,
+        "found8": 13609,
+        "found16": 3125
+      },
+      {
+        "distance": 8,
+        "start": 0,
+        "stop": 653,
+        "graphs": 653,
+        "queries": 22671,
+        "found8": 4941,
+        "found16": 654
+      },
+      {
+        "distance": 9,
+        "start": 0,
+        "stop": 251,
+        "graphs": 251,
+        "queries": 8375,
+        "found8": 1386,
+        "found16": 88
+      }
+    ],
+    "totals": {
+      "graphs": 71134,
+      "queries": 2418383,
+      "found8": 818091,
+      "found16": 224058
+    }
+  }
+}
