@@ -60,11 +60,11 @@ function deriveTree(n,poly,tri,tree,search,check,limit,iters,seed) {
  let [i,j]=t.edge,mid=p[i].map((x,a)=>(x+p[j][a])/2);if(!mid.every(Number.isSafeInteger)){stats.unresolved++;stats.scaleLimit++;return {pending:true,edge:[i,j],scaleLimit:true};}let a=p.slice(),b=p.slice();a[j]=mid;b[i]=mid;let prior=old&&!!t.children;return {edge:[i,j],children:[run(a,t.children?.[0],path+"0",prior?left:left-1,prior),run(b,t.children?.[1],path+"1",prior?left:left-1,prior)]};}
  const out=run(points,tree,"",limit,true);return {tree:out,stats};}
 
-const [id,out,depthRaw="3",itersRaw="50",seedRaw]=process.argv.slice(2);
-if(!id||!out)throw Error("usage: node search.mjs ROOT OUTPUT [DEPTH ITERATIONS SEED]");
+const [id,out,depthRaw="3",itersRaw="50",seedRaw,startingFile]=process.argv.slice(2);
+if(!id||!out)throw Error("usage: node search.mjs ROOT OUTPUT [DEPTH ITERATIONS SEED STARTING_PACKET]");
 const n=Number(id), base=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const get=p=>JSON.parse(fs.readFileSync(path.join(base,p),"utf8"));
-const tree=JSON.parse(fs.readFileSync(path.join(base,"hosted-regions","root-"+n+".json"),"utf8").replace(/(\[\s*)([0-9]+)(\s*,\s*\[)/g,'$1"$2"$3'))[n];
+const tree=JSON.parse(fs.readFileSync(startingFile || path.join(base,"hosted-regions","root-"+n+".json"),"utf8").replace(/(\[\s*)([0-9]+)(\s*,\s*\[)/g,'$1"$2"$3'))[n];
 const result=deriveTree(n,get("polytope.json"),get("triangulation.json"),tree,policySearch,checkLeaf,Number(depthRaw),Number(itersRaw),seedRaw?Number(seedRaw):n+84);
 fs.writeFileSync(out,JSON.stringify({[id]:result.tree})+"\n");
 console.log(JSON.stringify({root:n,...result.stats}));
