@@ -45,7 +45,7 @@ def Row.cut (r : Row) (e : Encoding) (required blocked : Nat)
     apply Bool.eq_false_iff.mpr
     intro hit
     have kept := r.preserves (domain := e.domain) free original retained hit
-    simp [Row.reduce,covers,joined,Nat.testBit_xor,Nat.testBit_and,hit] at kept
+    simp [Row.reduce, covers, joined] at kept
 
 def Cut.run {e : Encoding} (c : Cut e) (left candidates : Nat) :=
   if left &&& c.required = c.required then candidates ^^^ (candidates &&& c.blocked) else candidates
