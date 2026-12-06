@@ -1,0 +1,24 @@
+name: Check the Erdős 107 anchored witness receipts
+on:
+  pull_request:
+    paths:
+      - 'research/lefttosolve/erdos-107/anchored-seventeen/**'
+      - '.github/workflows/erdos107-anchored-seventeen.yml'
+  push:
+    branches: [research/erdos107-anchored-seventeen]
+    paths:
+      - 'research/lefttosolve/erdos-107/anchored-seventeen/**'
+      - '.github/workflows/erdos107-anchored-seventeen.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/erdos-107/anchored-seventeen
+      - name: Match 30 original source files and check 57 Lean axiom reports
+        run: python3 research/lefttosolve/erdos-107/anchored-seventeen/verify.py
