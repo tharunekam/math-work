@@ -1,0 +1,1274 @@
+{
+  "scope": "Source inventory and registered dependency checks; native kernel acceptance is recorded separately.",
+  "commit": "d711e2cc33b0ffbcc4cbf8d3c44b1a096b8b7130",
+  "tree": "2595da2f1202b89f64c0c88f6703a47ad7b23b9f",
+  "manifest": "2ea9dcc19f96355183cb5e99d675bb76d4b1ae78",
+  "checker": "7a2d2317d54497ea3bf489b31e211292e1b2b408",
+  "full_workflow": "15b20f062330608887848202a5f16961893b5918",
+  "stokes_workflow": "bdae067fd755513ee566dcb697440a82f87a9879",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "module_count": 98,
+  "public_declarations": 781,
+  "private_declarations": 29,
+  "external_imports": [
+    "Mathlib.Algebra.Algebra.Rat",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.Category.ModuleCat.Abelian",
+    "Mathlib.Algebra.Category.ModuleCat.Colimits",
+    "Mathlib.Algebra.Homology.ShortComplex.ModuleCat",
+    "Mathlib.Algebra.Module.Projective",
+    "Mathlib.Algebra.Module.Submodule.Ker",
+    "Mathlib.Algebra.MvPolynomial.Degrees",
+    "Mathlib.Algebra.MvPolynomial.Eval",
+    "Mathlib.Algebra.MvPolynomial.Funext",
+    "Mathlib.Algebra.MvPolynomial.Rename",
+    "Mathlib.Algebra.MvPolynomial.SchwartzZippel",
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic",
+    "Mathlib.AlgebraicTopology.SimplicialSet.TopAdj",
+    "Mathlib.AlgebraicTopology.SingularHomology.Basic",
+    "Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance",
+    "Mathlib.Analysis.Calculus.ContDiff.Comp",
+    "Mathlib.Analysis.Calculus.ContDiff.Defs",
+    "Mathlib.Analysis.Calculus.ContDiff.FiniteDimension",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.Deriv.Comp",
+    "Mathlib.Analysis.Calculus.Deriv.Linear",
+    "Mathlib.Analysis.Calculus.Deriv.Prod",
+    "Mathlib.Analysis.Calculus.FDeriv.Add",
+    "Mathlib.Analysis.Calculus.FDeriv.Comp",
+    "Mathlib.Analysis.Calculus.FDeriv.Congr",
+    "Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap",
+    "Mathlib.Analysis.Calculus.FDeriv.Linear",
+    "Mathlib.Analysis.Calculus.FDeriv.Mul",
+    "Mathlib.Analysis.Calculus.FDeriv.OfCompLeft",
+    "Mathlib.Analysis.Calculus.FDeriv.Prod",
+    "Mathlib.Analysis.Calculus.FDeriv.RestrictScalars",
+    "Mathlib.Analysis.Calculus.FDeriv.Star",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff",
+    "Mathlib.Analysis.Calculus.ParametricIntervalIntegral",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.Complex.CauchyIntegral",
+    "Mathlib.Analysis.Complex.Polynomial.Basic",
+    "Mathlib.Analysis.Complex.RealDeriv",
+    "Mathlib.Analysis.Convex.Measure",
+    "Mathlib.Analysis.Normed.Group.Bounded",
+    "Mathlib.Analysis.Normed.Group.Constructions",
+    "Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin",
+    "Mathlib.Analysis.Normed.Module.Connected",
+    "Mathlib.Analysis.Normed.Module.ContinuousInverse",
+    "Mathlib.Analysis.Normed.Module.Multilinear.Curry",
+    "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+    "Mathlib.Data.Fin.Tuple.Basic",
+    "Mathlib.Data.Finset.Lattice.Fold",
+    "Mathlib.Data.Finset.Max",
+    "Mathlib.Data.Finsupp.Multiset",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Sym.Card",
+    "Mathlib.Geometry.Manifold.IsManifold.Basic",
+    "Mathlib.Geometry.Manifold.PartitionOfUnity",
+    "Mathlib.GroupTheory.OrderOfElement",
+    "Mathlib.LinearAlgebra.Basis.VectorSpace",
+    "Mathlib.LinearAlgebra.Complex.FiniteDimensional",
+    "Mathlib.LinearAlgebra.Determinant",
+    "Mathlib.LinearAlgebra.Dimension.Constructions",
+    "Mathlib.LinearAlgebra.Dual.Lemmas",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+    "Mathlib.LinearAlgebra.Finsupp.LSum",
+    "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+    "Mathlib.LinearAlgebra.Finsupp.Pi",
+    "Mathlib.LinearAlgebra.Finsupp.Supported",
+    "Mathlib.LinearAlgebra.Isomorphisms",
+    "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+    "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+    "Mathlib.LinearAlgebra.Matrix.ToLin",
+    "Mathlib.LinearAlgebra.Projectivization.Basic",
+    "Mathlib.LinearAlgebra.Quotient.Basic",
+    "Mathlib.LinearAlgebra.Quotient.Defs",
+    "Mathlib.Logic.Equiv.Fin.Basic",
+    "Mathlib.MeasureTheory.Constructions.Pi",
+    "Mathlib.MeasureTheory.Function.LocallyIntegrable",
+    "Mathlib.MeasureTheory.Group.Measure",
+    "Mathlib.MeasureTheory.Integral.Bochner.Set",
+    "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+    "Mathlib.RingTheory.Finiteness.Basic",
+    "Mathlib.RingTheory.Finiteness.Ideal",
+    "Mathlib.RingTheory.Ideal.Operations",
+    "Mathlib.RingTheory.MvPolynomial.Homogeneous",
+    "Mathlib.RingTheory.MvPolynomial.Ideal",
+    "Mathlib.RingTheory.Nullstellensatz",
+    "Mathlib.Tactic",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd",
+    "Mathlib.Topology.Constructions",
+    "Mathlib.Topology.ContinuousMap.Basic",
+    "Mathlib.Topology.Homotopy.Basic",
+    "Mathlib.Topology.Instances.Matrix",
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "Mathlib.Topology.LocallyConstant.Basic",
+    "Mathlib.Topology.MetricSpace.HausdorffDimension",
+    "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+    "Mathlib.Topology.Order.Lattice",
+    "Mathlib.Topology.Separation.Hausdorff",
+    "OMAReductions.R_wp_hodge_conjecture_R1",
+    "OMAStatements.S_wp_hodge_conjecture"
+  ],
+  "endpoints": {
+    "W863StandardSegre": {
+      "modules": 35,
+      "declarations": 352,
+      "dependencies": [
+        "W863LinearPlanes",
+        "W863SegreCalculus",
+        "W863SegreProduct",
+        "W863SegreFactors",
+        "W863SegreEquations",
+        "W863PlanePresentation",
+        "W863PlaneTopology",
+        "W863ProjectorFamily",
+        "W863FlagGeometry",
+        "W863IncidenceRows",
+        "W863SmoothAvoidance",
+        "W863FlagData",
+        "W863JointFlags",
+        "W863ChainFlags",
+        "W863FrameAction",
+        "W863ProductCutoff",
+        "W863ProductDeformation",
+        "W863FramedCutoff",
+        "W863SegreAvoidance",
+        "W863SegreAntidiagonal",
+        "W863SingularSimplex",
+        "W863SingularChains",
+        "W863SingularHomology",
+        "W863SubtypeChains",
+        "W863SupportClasses",
+        "W863IntrinsicSupport",
+        "W863SingularInclusion",
+        "W863ModuleClasses",
+        "W863SingularClasses",
+        "W863HomologyImage",
+        "W863DeformedSupport",
+        "W863ProductTransport",
+        "W863SegreCycles",
+        "W863FramePaths",
+        "W863StandardSegre"
+      ]
+    },
+    "W863RegisteredStokes": {
+      "modules": 14,
+      "declarations": 88,
+      "dependencies": [
+        "W863SimplexSlice",
+        "W863CoordinateExterior",
+        "W863SimplexFTC",
+        "W863SimplexInterior",
+        "W863SimplexFaces",
+        "W863SimplexReindex",
+        "W863FacetOrientation",
+        "W863FacetDerivative",
+        "W863FacetEvaluation",
+        "W863AffineStokes",
+        "W863SmoothFacePeriod",
+        "W863PullbackRegularity",
+        "W863Periods",
+        "W863RegisteredStokes"
+      ]
+    },
+    "W863TangentPeriods": {
+      "modules": 16,
+      "declarations": 99,
+      "dependencies": [
+        "W863SimplexSlice",
+        "W863CoordinateExterior",
+        "W863SimplexFTC",
+        "W863SimplexInterior",
+        "W863SimplexFaces",
+        "W863SimplexReindex",
+        "W863FacetOrientation",
+        "W863FacetDerivative",
+        "W863FacetEvaluation",
+        "W863AffineStokes",
+        "W863SmoothFacePeriod",
+        "W863PullbackRegularity",
+        "W863Periods",
+        "W863RegisteredStokes",
+        "W863TangentFactorization",
+        "W863TangentPeriods"
+      ]
+    },
+    "W863ComplexAtlas": {
+      "modules": 7,
+      "declarations": 46,
+      "dependencies": [
+        "W863SmoothChartLift",
+        "W863CoordinateCauchy",
+        "W863HolomorphicC1",
+        "W863HolomorphicDerivative",
+        "W863HolomorphicCharts",
+        "W863ProjectiveAtlas",
+        "W863ComplexAtlas"
+      ]
+    },
+    "W863LocalAugmentation": {
+      "modules": 44,
+      "declarations": 335,
+      "dependencies": [
+        "W863SingularSimplex",
+        "W863SingularChains",
+        "W863SingularHomology",
+        "W863SubtypeChains",
+        "W863SupportClasses",
+        "W863IntrinsicSupport",
+        "W863SingularInclusion",
+        "W863ModuleClasses",
+        "W863SingularClasses",
+        "W863HomologyImage",
+        "W863SimplexSlice",
+        "W863CoordinateExterior",
+        "W863SimplexInterior",
+        "W863SimplexFaces",
+        "W863FacetOrientation",
+        "W863FacetDerivative",
+        "W863SmoothFacePeriod",
+        "W863Periods",
+        "W863Avoidance",
+        "W863SpanningDeterminant",
+        "W863PowerAvoidance",
+        "W863Macaulay",
+        "W863MacaulayDeterminant",
+        "W863CertifiedSupports",
+        "W863AlgebraicClasses",
+        "W863HodgeClassImage",
+        "W863SmoothSupport",
+        "W863SmoothComparison",
+        "W863SmoothChartLift",
+        "W863ConeCoordinates",
+        "W863SmoothCone",
+        "W863ConeChains",
+        "W863ConvexFilling",
+        "W863CoordinateCauchy",
+        "W863HolomorphicC1",
+        "W863HolomorphicDerivative",
+        "W863HolomorphicCharts",
+        "W863LocalExtension",
+        "W863ChartTransport",
+        "W863ChartBall",
+        "W863ChartInverse",
+        "W863LocalFilling",
+        "W863AugmentedCone",
+        "W863LocalAugmentation"
+      ]
+    },
+    "W863DegreeZero": {
+      "modules": 46,
+      "declarations": 355,
+      "dependencies": [
+        "W863SingularSimplex",
+        "W863SingularChains",
+        "W863SingularHomology",
+        "W863SubtypeChains",
+        "W863SupportClasses",
+        "W863IntrinsicSupport",
+        "W863SingularInclusion",
+        "W863ModuleClasses",
+        "W863SingularClasses",
+        "W863HomologyImage",
+        "W863SimplexSlice",
+        "W863CoordinateExterior",
+        "W863SimplexInterior",
+        "W863SimplexFaces",
+        "W863FacetOrientation",
+        "W863FacetDerivative",
+        "W863SmoothFacePeriod",
+        "W863Periods",
+        "W863Avoidance",
+        "W863SpanningDeterminant",
+        "W863PowerAvoidance",
+        "W863Macaulay",
+        "W863MacaulayDeterminant",
+        "W863CertifiedSupports",
+        "W863AlgebraicClasses",
+        "W863HodgeClassImage",
+        "W863SmoothSupport",
+        "W863SmoothComparison",
+        "W863SmoothChartLift",
+        "W863ConeCoordinates",
+        "W863SmoothCone",
+        "W863ConeChains",
+        "W863ConvexFilling",
+        "W863CoordinateCauchy",
+        "W863HolomorphicC1",
+        "W863HolomorphicDerivative",
+        "W863HolomorphicCharts",
+        "W863LocalExtension",
+        "W863ChartTransport",
+        "W863ChartBall",
+        "W863ChartInverse",
+        "W863LocalFilling",
+        "W863AugmentedCone",
+        "W863LocalAugmentation",
+        "W863ConnectedVertices",
+        "W863DegreeZero"
+      ]
+    },
+    "W863SegreCase": {
+      "modules": 39,
+      "declarations": 368,
+      "dependencies": [
+        "W863LinearPlanes",
+        "W863SegreCalculus",
+        "W863SegreProduct",
+        "W863SegreFactors",
+        "W863SegreEquations",
+        "W863SegreAffine",
+        "W863PlanePresentation",
+        "W863PlaneTopology",
+        "W863ProjectorFamily",
+        "W863FlagGeometry",
+        "W863SegreChartCover",
+        "W863SegreDifferential",
+        "W863SegreConnected",
+        "W863SegreSmooth",
+        "W863IncidenceRows",
+        "W863SmoothAvoidance",
+        "W863FlagData",
+        "W863JointFlags",
+        "W863ChainFlags",
+        "W863FrameAction",
+        "W863ProductCutoff",
+        "W863ProductDeformation",
+        "W863FramedCutoff",
+        "W863SegreAvoidance",
+        "W863SegreAntidiagonal",
+        "W863SingularSimplex",
+        "W863SingularChains",
+        "W863SingularHomology",
+        "W863SubtypeChains",
+        "W863SupportClasses",
+        "W863IntrinsicSupport",
+        "W863SingularInclusion",
+        "W863ModuleClasses",
+        "W863SingularClasses",
+        "W863HomologyImage",
+        "W863DeformedSupport",
+        "W863ProductTransport",
+        "W863SegreCycles",
+        "W863SegreCase"
+      ]
+    }
+  },
+  "files": {
+    "W863LinearPlanes": {
+      "blob": "a89875c822b3dd6a586eb0b0efec631ce6f6a536",
+      "sha256": "57474789b207fd42465089a41e8565a50810427cb333ce78e9f308051760e372",
+      "public": 11,
+      "private": 1,
+      "imports": []
+    },
+    "W863SegreCalculus": {
+      "blob": "a60dfb33b128e07dc7e7de68eed6217272bddd69",
+      "sha256": "e4fab3f0ff5b44cfa048708555e35e405ebc112604337f473f66095f8185037e",
+      "public": 16,
+      "private": 0,
+      "imports": [
+        "W863LinearPlanes"
+      ]
+    },
+    "W863SegreProduct": {
+      "blob": "a7a29e09174ac487d61d8913db82a506b677fdb0",
+      "sha256": "a0f1541b6198304a5cdac6bcce6ba6f0c6d26c1b964fec48602510bffa39e745",
+      "public": 8,
+      "private": 0,
+      "imports": [
+        "W863SegreCalculus"
+      ]
+    },
+    "W863SegreFactors": {
+      "blob": "3b90a6a801a5a8e923fa93cf592d66fdc8243d1d",
+      "sha256": "eb5636b6ca29a4c351c69b7988bbf4ac4e4a4f806040c3498fe239069ca9f947",
+      "public": 9,
+      "private": 0,
+      "imports": [
+        "W863SegreProduct"
+      ]
+    },
+    "W863SegreEquations": {
+      "blob": "7b717a7599357ca1d2507e1a0303e6c38d09664b",
+      "sha256": "f486b3baafa179ef886ba8735fcf37166552318340f94251f57c842f2cbba5cd",
+      "public": 13,
+      "private": 0,
+      "imports": [
+        "W863SegreFactors"
+      ]
+    },
+    "W863SegreAffine": {
+      "blob": "edeccb33c12a7ebfccc38df978ece3759a6f440a",
+      "sha256": "2bb16d5b351d48409d823bc79c6e859d6795c812bc9c2cd75c1e1934c2fd62a5",
+      "public": 14,
+      "private": 0,
+      "imports": [
+        "W863SegreEquations"
+      ]
+    },
+    "W863PlanePresentation": {
+      "blob": "7e7507d62659bb5797d8ea1a2ce49ba6082f1d7f",
+      "sha256": "d80e4780a99a9b3bcfd6c9fc98de990b8434450754c082d59f0a5cc68cb350e4",
+      "public": 16,
+      "private": 0,
+      "imports": [
+        "W863LinearPlanes"
+      ]
+    },
+    "W863PlaneTopology": {
+      "blob": "5d84fb8316b9d289c8a9386e8c8e180d592ab917",
+      "sha256": "3b3896430171268e91839e0ac7ce16ef6e5fff05806fe9d859ff9587641dbcbb",
+      "public": 10,
+      "private": 0,
+      "imports": [
+        "W863PlanePresentation"
+      ]
+    },
+    "W863ProjectorFamily": {
+      "blob": "b9bb159001b9d176df5988f7d3fb5a1a0b53ccc1",
+      "sha256": "1bd1e5184c3402a284ea96894e5e439f9c04611f6296664dd4d506d83c96aede",
+      "public": 7,
+      "private": 0,
+      "imports": [
+        "W863PlaneTopology"
+      ]
+    },
+    "W863FlagGeometry": {
+      "blob": "cc742c756d0b401136d6586689b9ef9070eaba41",
+      "sha256": "04362d8b600f51183c55d9c2d5c145a7afdc06cc645eecada81b0e1c8a55f8a7",
+      "public": 19,
+      "private": 0,
+      "imports": [
+        "W863ProjectorFamily"
+      ]
+    },
+    "W863SegreChartCover": {
+      "blob": "db0470c2c167b29fe5afd62a7a4f0abd48900efa",
+      "sha256": "882473e634d7df0ba74cc96249139850f184860b3a5255c4bdf365950a00e95a",
+      "public": 7,
+      "private": 0,
+      "imports": [
+        "W863SegreAffine",
+        "W863FlagGeometry"
+      ]
+    },
+    "W863SegreDifferential": {
+      "blob": "b81c335e8cf6bc20ec7ab7d2bc03329f88af91c6",
+      "sha256": "42cbca6fceebce20364c35a86730f7ca26b5ee91bd08f865e336ad038d228d52",
+      "public": 5,
+      "private": 1,
+      "imports": [
+        "W863SegreChartCover"
+      ]
+    },
+    "W863SegreConnected": {
+      "blob": "f4b1ab7b0b51183ef9ad204a6078b412b61ed5c3",
+      "sha256": "8b4044b3ecc5469dffbc9a299d1e5b9b03ac8c7573641a79efa0c4f49049d324",
+      "public": 5,
+      "private": 0,
+      "imports": [
+        "W863FlagGeometry",
+        "W863SegreProduct"
+      ]
+    },
+    "W863SegreSmooth": {
+      "blob": "4307e1bb8b257494333b5bdf6cc103183d6ad89c",
+      "sha256": "71b7742c6ad370531ea4eff12c22143eff836e7376a8d774477fcd8d36d94fd6",
+      "public": 1,
+      "private": 0,
+      "imports": [
+        "W863SegreDifferential",
+        "W863SegreConnected"
+      ]
+    },
+    "W863IncidenceRows": {
+      "blob": "1a479d5ece6056960b767a6f72abda8e75cb4739",
+      "sha256": "e074353990ebe82b6af505e2f66ff950709d5d68b8415bd0600e43cf711a2420",
+      "public": 20,
+      "private": 0,
+      "imports": []
+    },
+    "W863SmoothAvoidance": {
+      "blob": "ea507e1a53ea07d9da04056aa5c380da1c95e093",
+      "sha256": "7aac9aeefd58d0cfea0fe5e63e4e12f5d34c67756346fa2af865c02ba3409e6d",
+      "public": 4,
+      "private": 0,
+      "imports": []
+    },
+    "W863FlagData": {
+      "blob": "75b7623a7627aa8e85d2d5633e187353793cbdbf",
+      "sha256": "4309b5b36f5dc7bb6b38336a07c7ac145301151d0b327ce213f9b68c4fde90a8",
+      "public": 12,
+      "private": 0,
+      "imports": [
+        "W863SegreProduct",
+        "W863PlanePresentation",
+        "W863SmoothAvoidance"
+      ]
+    },
+    "W863JointFlags": {
+      "blob": "849cbb33503c76c9dea97512c05cda0ca3377da8",
+      "sha256": "bd1d8eeef1896495fc0bf42e3949e9cadef32cf2704ad125d7cb4a2b4a0050f2",
+      "public": 10,
+      "private": 0,
+      "imports": [
+        "W863IncidenceRows",
+        "W863FlagData"
+      ]
+    },
+    "W863ChainFlags": {
+      "blob": "ea8bb5a145e727e603d66a3d5136b079d3ded018",
+      "sha256": "e079e70baa8217166b9eaa8dc90a93b5fa116774d26b8413fc7f5991f9145d50",
+      "public": 4,
+      "private": 0,
+      "imports": [
+        "W863JointFlags",
+        "W863FlagGeometry"
+      ]
+    },
+    "W863FrameAction": {
+      "blob": "d949b794df26b7931b43e9cc5d1510bc56ef8be7",
+      "sha256": "089796e39981b96a981ee104e59bb8cc0ba206d2a094adad1bdfe086732fdd3a",
+      "public": 17,
+      "private": 1,
+      "imports": [
+        "W863FlagData",
+        "W863FlagGeometry"
+      ]
+    },
+    "W863ProductCutoff": {
+      "blob": "6c0cdd9d805dc2ef8aa5cbcca21d6cf81398dc5c",
+      "sha256": "49bdd06c14c6cbea4e4f68f345fb05f273af5e388e19d77ee0f44229b2cab96b",
+      "public": 8,
+      "private": 0,
+      "imports": []
+    },
+    "W863ProductDeformation": {
+      "blob": "5f16540b54a667027b070a6dbd2d029c89b393e0",
+      "sha256": "c7b5d4440a5778f56d4697df509463cb91161827254b6dbe34f93554ab41fbec",
+      "public": 8,
+      "private": 0,
+      "imports": [
+        "W863FlagGeometry",
+        "W863ProductCutoff"
+      ]
+    },
+    "W863FramedCutoff": {
+      "blob": "34dbe72c250dfa66fdffea10822f0a6031bdbc43",
+      "sha256": "322022da647edad07d7446a7f29603fb0d77fa1d5e2dc067b530074cc1ed5adc",
+      "public": 2,
+      "private": 0,
+      "imports": [
+        "W863FrameAction",
+        "W863ProductDeformation"
+      ]
+    },
+    "W863SegreAvoidance": {
+      "blob": "a660612250b9a583c0d8e29e3deebc1fb1640ffd",
+      "sha256": "f2dd3712a7580765df82bd82e920d7dd48cf2ada6ef0f06c5637f40d191190e6",
+      "public": 10,
+      "private": 0,
+      "imports": [
+        "W863SegreEquations"
+      ]
+    },
+    "W863SegreAntidiagonal": {
+      "blob": "c148d59686d9c988df2c23831898516930a71f92",
+      "sha256": "f0ee862e8dc1beb0e4b7e99a275949318a9458127af3f4dd391ea7361d8f3740",
+      "public": 14,
+      "private": 2,
+      "imports": [
+        "W863SegreAvoidance",
+        "W863FrameAction",
+        "W863ProductCutoff"
+      ]
+    },
+    "W863SingularSimplex": {
+      "blob": "fde784c5db361bd798332a669116e0358260b2a4",
+      "sha256": "4886680abbc20b530b1bb36d417b48d826f9a37d4633cd4945941a224c58bfa8",
+      "public": 11,
+      "private": 0,
+      "imports": []
+    },
+    "W863SingularChains": {
+      "blob": "4f01471c1f3c0abdccb38b840ff69450f4fa8746",
+      "sha256": "ace76635f196ada58544a9d1a0dc7624412a1a7dced0bdd0735651bd4879c3cd",
+      "public": 11,
+      "private": 0,
+      "imports": [
+        "W863SingularSimplex"
+      ]
+    },
+    "W863SingularHomology": {
+      "blob": "a342da6618017fe127e82e0251a21b5a972684b5",
+      "sha256": "7f9dddbb8c8e2b05c9face480ab4e559b1eb9d67df3f120e7d1593e99b8d84c7",
+      "public": 8,
+      "private": 0,
+      "imports": [
+        "W863SingularChains"
+      ]
+    },
+    "W863SubtypeChains": {
+      "blob": "237f962d172657a4bf4ca9c8d8dd0e7bf4380d9f",
+      "sha256": "083fbaf4337b9e73ed8b854c709968cf101337507d110f86a1daa2b4da9d0e42",
+      "public": 17,
+      "private": 0,
+      "imports": []
+    },
+    "W863SupportClasses": {
+      "blob": "470d94491fd24e20c09b341bb2f704a7655b273d",
+      "sha256": "1cbd25b14b40e95ff177a57093bc2e4a7f0bde5ccd65a0e40c49917931c2e3f1",
+      "public": 11,
+      "private": 0,
+      "imports": []
+    },
+    "W863IntrinsicSupport": {
+      "blob": "30538a6d955debd6cc7e201fddd63b2e7bd5304b",
+      "sha256": "abe5987776deff00bafca8fd906ca8e9c26b9c1b7d8be746f82edb9cfe179d7e",
+      "public": 6,
+      "private": 1,
+      "imports": [
+        "W863SubtypeChains",
+        "W863SupportClasses"
+      ]
+    },
+    "W863SingularInclusion": {
+      "blob": "645674394f40e2b9fdfb784518f58507c7b117fe",
+      "sha256": "2221e0fd4a03598a99f9f2af365059b6d6328af6ec93883deb8c5aa45452fc7b",
+      "public": 10,
+      "private": 0,
+      "imports": [
+        "W863SingularHomology",
+        "W863IntrinsicSupport"
+      ]
+    },
+    "W863ModuleClasses": {
+      "blob": "00d3912c3a608da040a00577d5b628ae598e1795",
+      "sha256": "5416e9443bfe83f8b92cb0890e45a5f2bc087d2c8093d3cf0481e14eb1e94207",
+      "public": 5,
+      "private": 0,
+      "imports": []
+    },
+    "W863SingularClasses": {
+      "blob": "ed7f620f0c49c7908cce473244119a9f5af3c8fa",
+      "sha256": "fd065279185b33343faff06d33b7a70b6d3d10e3a5538bdf9fec05725edd4d55",
+      "public": 12,
+      "private": 0,
+      "imports": [
+        "W863SingularInclusion",
+        "W863ModuleClasses"
+      ]
+    },
+    "W863HomologyImage": {
+      "blob": "faa6b7dc10e64d5213a1e0aed224acdc169ad1c7",
+      "sha256": "31d5d6c106ad85da9dd5f5e38364a36731c59135f4ccd0e7a65c1892c94fae1b",
+      "public": 7,
+      "private": 0,
+      "imports": [
+        "W863SingularClasses"
+      ]
+    },
+    "W863DeformedSupport": {
+      "blob": "ab5e35bd744f01597e0385758b49aa79a88ae4a6",
+      "sha256": "d63bf05404b0ed3506821e8823032e68a6e164024552b90c22c4f50d5f3c5cb8",
+      "public": 6,
+      "private": 1,
+      "imports": [
+        "W863HomologyImage",
+        "W863LinearPlanes"
+      ]
+    },
+    "W863ProductTransport": {
+      "blob": "79d686e51173e4cfb18fc4ae0fa06c581cdd5a3b",
+      "sha256": "2c61c95161c6aad29403841b0cba8b28919671cbc5534ddc0d4385ed4e583dba",
+      "public": 8,
+      "private": 0,
+      "imports": [
+        "W863ProductDeformation",
+        "W863DeformedSupport"
+      ]
+    },
+    "W863SegreCycles": {
+      "blob": "20f6ec16935f9aa4bc07e7796178dbe1a40f8b5f",
+      "sha256": "4ce4fba350c4fd308c69b22ebc4cc0e55ca563a92ef6bee5b94d89bca941aaa1",
+      "public": 5,
+      "private": 0,
+      "imports": [
+        "W863ChainFlags",
+        "W863FramedCutoff",
+        "W863SegreAntidiagonal",
+        "W863ProductTransport"
+      ]
+    },
+    "W863SegreCase": {
+      "blob": "02b34e63457a0725bacd81d01dcecfb2892ca862",
+      "sha256": "3cfa22e08169ed4b3c8d46ee5afacadc3c6343bd40400cb955cb897a9cf0b19f",
+      "public": 1,
+      "private": 0,
+      "imports": [
+        "W863SegreCycles",
+        "W863SegreSmooth"
+      ]
+    },
+    "W863FramePaths": {
+      "blob": "f353d19306f2a8718d6a9d0a34de8e85374c2319",
+      "sha256": "f828fb5b84a3d39a9900aff6cd293c9183b76a01e9ad3521a438e04d82a4541c",
+      "public": 9,
+      "private": 0,
+      "imports": [
+        "W863FrameAction"
+      ]
+    },
+    "W863StandardSegre": {
+      "blob": "f76234f728da2376a5d430714a40f02cdd131345",
+      "sha256": "b2d1ef24c578b0f971200c23a6127979b4857a752aa30f33b4cc7923bc2d807a",
+      "public": 8,
+      "private": 2,
+      "imports": [
+        "W863FramePaths",
+        "W863SegreAntidiagonal",
+        "W863SegreCycles"
+      ]
+    },
+    "W863SimplexSlice": {
+      "blob": "de1f4a5655a6c8db7250aec4a52c28e6ca00c4c1",
+      "sha256": "2fcbfa8f3cb2c15e1f229ac9ee7ffb6b9b959c0eb3d88c23d06dfe43ad39a33e",
+      "public": 6,
+      "private": 0,
+      "imports": []
+    },
+    "W863CoordinateExterior": {
+      "blob": "c8f501dfe0f9c4640f0b468698974168355921f4",
+      "sha256": "c348cfe2885029eb3bb45c347e0b9f827ed0b037b36883e5d3ecb8304369a0e8",
+      "public": 9,
+      "private": 0,
+      "imports": []
+    },
+    "W863SimplexFTC": {
+      "blob": "f3f8160ab15552e36ce1215dccd2ff6b455cee31",
+      "sha256": "72cc34047637054925e7465cc7937be2f34916c47821ce3fa0453b448c108843",
+      "public": 3,
+      "private": 0,
+      "imports": [
+        "W863SimplexSlice",
+        "W863CoordinateExterior"
+      ]
+    },
+    "W863SimplexInterior": {
+      "blob": "c9c8dad99102ad15f1da7586a91cf8c3c122bd7f",
+      "sha256": "8bb6cb97f83fd6615168f2f654b71624ac3750f9081f2b8b7dfc9af4b4544599",
+      "public": 8,
+      "private": 0,
+      "imports": []
+    },
+    "W863SimplexFaces": {
+      "blob": "a40ec20530f984aa5d0174378261fff6d057edd2",
+      "sha256": "bb7c0fd6357dfbbb7fd33cd196f8c22f85bb2166053caef7015409fbf992efd4",
+      "public": 7,
+      "private": 0,
+      "imports": [
+        "W863SimplexInterior"
+      ]
+    },
+    "W863SimplexReindex": {
+      "blob": "ac164f94892ebfb04c30cd9035283617c413c494",
+      "sha256": "79626aa2203b1dc79e18df88f89c88c866981ce57345b719516af30dce39e18c",
+      "public": 21,
+      "private": 0,
+      "imports": [
+        "W863SimplexFaces"
+      ]
+    },
+    "W863FacetOrientation": {
+      "blob": "b8d8ed6b588479ccb8d66a0852d21fc811d07f9e",
+      "sha256": "cf0c012af9fd7edbe2c984042c5a67982cb9c33d5c94306ce23d89e9e6dd022b",
+      "public": 3,
+      "private": 3,
+      "imports": [
+        "W863SimplexFaces"
+      ]
+    },
+    "W863FacetDerivative": {
+      "blob": "ba4876dd7deb145092091369e275286fe76a7bb0",
+      "sha256": "27b9ea2bc0e71d290c2f6994111242f7d473467fe7d00b7f27668a891dc55eb5",
+      "public": 8,
+      "private": 0,
+      "imports": [
+        "W863FacetOrientation"
+      ]
+    },
+    "W863FacetEvaluation": {
+      "blob": "18e332eb1f45c389ca62690fadfdfb04766dc5a7",
+      "sha256": "19d16fcb1eadad759b26676b5a2c5f608c3e7de86dfdd2ffc86ab38550f12d50",
+      "public": 2,
+      "private": 7,
+      "imports": [
+        "W863CoordinateExterior",
+        "W863FacetDerivative"
+      ]
+    },
+    "W863AffineStokes": {
+      "blob": "e22509e3814c4cebafc8f0c2a21aea7946a29006",
+      "sha256": "c4995a1e838664aed13af21d5ae49a09146ee38d71f94f8e2659f2812669f2f1",
+      "public": 3,
+      "private": 6,
+      "imports": [
+        "W863SimplexFTC",
+        "W863SimplexReindex",
+        "W863FacetEvaluation"
+      ]
+    },
+    "W863SmoothFacePeriod": {
+      "blob": "d40190da317ae54c2d20a423c5d4b9116be692ee",
+      "sha256": "e0065599e0cc939980d57e90c542abf4f3286b43f94390370739a8e6f8230965",
+      "public": 5,
+      "private": 0,
+      "imports": [
+        "W863SimplexFaces",
+        "W863FacetDerivative",
+        "W863SimplexSlice",
+        "W863CoordinateExterior"
+      ]
+    },
+    "W863PullbackRegularity": {
+      "blob": "c4fcf9c915a3586884129ecaf600ea633d7f310f",
+      "sha256": "4367c17abfc8340485dc2209ca929352ce1b40489712a9e41d37f3986e1ac54e",
+      "public": 5,
+      "private": 0,
+      "imports": [
+        "W863CoordinateExterior"
+      ]
+    },
+    "W863Periods": {
+      "blob": "4aa43c4bb6d1f6f42fb7bc9262b5161779c5d4bd",
+      "sha256": "dda82d1cf691412eadcaee4c83584b35b77bd7762780953fbafd36f84b082c35",
+      "public": 4,
+      "private": 0,
+      "imports": []
+    },
+    "W863RegisteredStokes": {
+      "blob": "9d936d6d3ff15f7571141ed86bdbafcfa70a9cfa",
+      "sha256": "20732009d03bcfbc5153db850beec43b88da74b0169c6807bd066aab16e40538",
+      "public": 4,
+      "private": 0,
+      "imports": [
+        "W863AffineStokes",
+        "W863SmoothFacePeriod",
+        "W863PullbackRegularity",
+        "W863Periods"
+      ]
+    },
+    "W863FinitePeriods": {
+      "blob": "bc99007c5cc759f552eb7ef3a1875a5007f543b9",
+      "sha256": "e0a0573eb30466bd744225b39dd762c86071ab365183c01abba897cea647a092",
+      "public": 2,
+      "private": 0,
+      "imports": [
+        "W863Periods"
+      ]
+    },
+    "W863SupportSeparation": {
+      "blob": "a7df124c15f509a394635cdf32f4ed9ba985bd1e",
+      "sha256": "af3e8ebec3802bdc591c64e06f9b399be61952d45c7c5413c552b302d65238d9",
+      "public": 4,
+      "private": 0,
+      "imports": [
+        "W863SupportClasses"
+      ]
+    },
+    "W863Avoidance": {
+      "blob": "c29b72bdfefe1d90bab402fbc5d622a6e391a075",
+      "sha256": "d76851068a1a1ef3c86bf390683d98590a2a6e2d423ff7f59bf464393e38015a",
+      "public": 7,
+      "private": 0,
+      "imports": []
+    },
+    "W863FiniteGrid": {
+      "blob": "8b26fac79ed1b58fe6c92cb0012a84e3ebf5fea1",
+      "sha256": "9ee40458f62dc561a8e960fbe36558a8de6e36c052e695692de69c983b33e458",
+      "public": 4,
+      "private": 0,
+      "imports": [
+        "W863Avoidance"
+      ]
+    },
+    "W863SpanningDeterminant": {
+      "blob": "1d4ad6cfbef8ec0be15feb059158ca1a8fc25fdd",
+      "sha256": "c06750053f762a3a5e122246467b0f64d935fad96857c5209b9b56c661c01c68",
+      "public": 9,
+      "private": 0,
+      "imports": []
+    },
+    "W863PowerAvoidance": {
+      "blob": "f5e59377e63b7c20b3b18afa0fba35168d09c208",
+      "sha256": "62997f41543154b66bb0438bfca6eaed99efce6dda48b5c04282dcccd2300432",
+      "public": 4,
+      "private": 0,
+      "imports": [
+        "W863Avoidance"
+      ]
+    },
+    "W863Macaulay": {
+      "blob": "62bf73b6c3ecb5ef6862128efde0dc4570fdd5d4",
+      "sha256": "e88528c685bee475831f9947acd7d13bf54d73abf3fc0ec28142905dc48371c2",
+      "public": 15,
+      "private": 0,
+      "imports": []
+    },
+    "W863MacaulayDeterminant": {
+      "blob": "30af0c78d930e0c21ba95dc223b04de51d627458",
+      "sha256": "ebb62f02659534b9d19200956b6dd4af92d325828fdf90463c753bbcd68fc958",
+      "public": 7,
+      "private": 1,
+      "imports": [
+        "W863Macaulay",
+        "W863SpanningDeterminant"
+      ]
+    },
+    "W863CertifiedSupports": {
+      "blob": "479a16b1596141bbec1c6cbbae983702ba37b8f8",
+      "sha256": "51eb13d3775e802ac62eb450a4c820f4fbb9d9f0f7af232b26172380464026b8",
+      "public": 5,
+      "private": 0,
+      "imports": [
+        "W863PowerAvoidance",
+        "W863MacaulayDeterminant"
+      ]
+    },
+    "W863AlgebraicClasses": {
+      "blob": "cb542c33429271fce13204f2a19e18a25089ae0b",
+      "sha256": "7e49232e8b88985696128d8c3decbca8668c221eb8b19a3c4fae2f76382972ac",
+      "public": 8,
+      "private": 1,
+      "imports": [
+        "W863SupportClasses",
+        "W863CertifiedSupports"
+      ]
+    },
+    "W863HodgeClassImage": {
+      "blob": "cf732956d74a04ace448a6729a75a1ec43dc9423",
+      "sha256": "1be1a2d901bbdc852dbe0ce623639b8df5e875d6ae2610a134265285d95f0812",
+      "public": 7,
+      "private": 0,
+      "imports": [
+        "W863AlgebraicClasses",
+        "W863Periods"
+      ]
+    },
+    "W863UniformSupport": {
+      "blob": "a29e161dd24dde56b5086d122e46ad16ac4b3ccf",
+      "sha256": "5e0b8ecb30956fda187f5a310782de5f26de98b64f31f4f01d2e2f5244472d58",
+      "public": 3,
+      "private": 0,
+      "imports": [
+        "W863HodgeClassImage"
+      ]
+    },
+    "W863HomologySeparation": {
+      "blob": "73198ec8007f70204f9cd6139d15cfe3e3173672",
+      "sha256": "3d1a96dd5e782ea46fc01bf72352fe2ebd6630eac762029ce883a2e463b0723b",
+      "public": 5,
+      "private": 0,
+      "imports": [
+        "W863AlgebraicClasses",
+        "W863HomologyImage"
+      ]
+    },
+    "W863CertificateDegree": {
+      "blob": "96367df49f475a49f7dada8180a921ee5b23e80f",
+      "sha256": "c3aa5f45cec3d62408d3d611fe9f7ff89b1fad32e7c3f15870f16edd83321d37",
+      "public": 6,
+      "private": 0,
+      "imports": [
+        "W863MacaulayDeterminant"
+      ]
+    },
+    "W863LinearRetraction": {
+      "blob": "768490dad12d5ba29e4336018d0902bcad9c82c8",
+      "sha256": "cbf6ef6fbcc471dfebb030815a07de9155bd7cb4b073786ea237031d025ff0a7",
+      "public": 1,
+      "private": 0,
+      "imports": [
+        "W863LinearPlanes"
+      ]
+    },
+    "W863ProjectionMotion": {
+      "blob": "d0cd16e96cc7fbfc59ebfbf2f6ccbf13970fd219",
+      "sha256": "b4cba84fc191ae8a4d7f7e1b0f6a4da88dbeb414b3442cb106851df0673b5824",
+      "public": 14,
+      "private": 0,
+      "imports": [
+        "W863ProjectorFamily",
+        "W863DeformedSupport"
+      ]
+    },
+    "W863SegreSkeleton": {
+      "blob": "6cd88fad9eee888cd33dc6b816116a7e969969fc",
+      "sha256": "72df1048c1c5dfa7648b7410bca14bc0e0c44eff0b650e60543ce2653be52288",
+      "public": 9,
+      "private": 1,
+      "imports": [
+        "W863SegreAntidiagonal",
+        "W863CertifiedSupports",
+        "W863ProductCutoff",
+        "W863FrameAction"
+      ]
+    },
+    "W863SegreClosed": {
+      "blob": "2e1d077563cf475e3f913262e8ec581952eb60f8",
+      "sha256": "4b6a66355baca273a351ef5e95b0265db6895eca50fb4915171e5503138fa70a",
+      "public": 8,
+      "private": 0,
+      "imports": [
+        "W863SegreAvoidance"
+      ]
+    },
+    "W863TangentFactorization": {
+      "blob": "c7c8fdd1cefc9a0b3117dc15833e489f1fa29344",
+      "sha256": "c595df95b535bba54bbfda5955af374e759b0b08be7e7b046c66908473ea458d",
+      "public": 6,
+      "private": 0,
+      "imports": [
+        "W863SimplexInterior"
+      ]
+    },
+    "W863TangentPeriods": {
+      "blob": "c7b909020531cf2d55d9eb5517d7d1ffb5566d87",
+      "sha256": "55284f3e83c74132bd24a26326667b1d7899e19105303371ed71478f62ecb06d",
+      "public": 5,
+      "private": 0,
+      "imports": [
+        "W863RegisteredStokes",
+        "W863TangentFactorization"
+      ]
+    },
+    "W863SmoothSupport": {
+      "blob": "92c5e99e81a6a032ccaf1bf51deb1a03ecf32db7",
+      "sha256": "edb70bc62c64bf256161cd0e67bf7741e5c16df9fb711f18b4d8037bd3b373ed",
+      "public": 13,
+      "private": 0,
+      "imports": [
+        "W863HodgeClassImage",
+        "W863SmoothFacePeriod",
+        "W863SingularHomology"
+      ]
+    },
+    "W863SmoothComparison": {
+      "blob": "72f60fbf501cc4aa3d858005d5652834260576a9",
+      "sha256": "6378922a675e6cbc52d68a1962105d617b892fc9784777405ab1d86da9c92f14",
+      "public": 13,
+      "private": 0,
+      "imports": [
+        "W863SmoothSupport",
+        "W863HomologyImage"
+      ]
+    },
+    "W863SmoothChartLift": {
+      "blob": "fe64095002e1c2b19a863c214328233d5034460f",
+      "sha256": "c982e9212031a9a81a36cfca0983348b9d02b72a6634ef40c09741961b5c3761",
+      "public": 6,
+      "private": 0,
+      "imports": []
+    },
+    "W863ConeCoordinates": {
+      "blob": "dbdf2a282ddb9fdd09354ce156b768125c7a8b28",
+      "sha256": "919c4d8e641b0c0bd0b583f1cba805882cd23d375ce46f0048a8621cf5b23f94",
+      "public": 22,
+      "private": 0,
+      "imports": [
+        "W863SimplexFaces"
+      ]
+    },
+    "W863SmoothCone": {
+      "blob": "1651edb58cafee16be2b258dbf312cb4214c9b5d",
+      "sha256": "baef63a3b07be8c53096dfe1c756a21d3bc6f9b511c5684733d729ab1fbea0bd",
+      "public": 11,
+      "private": 0,
+      "imports": [
+        "W863ConeCoordinates",
+        "W863SmoothFacePeriod"
+      ]
+    },
+    "W863ConeChains": {
+      "blob": "bba905ab0ebd31df517c9cd7afe20e4d8c5cb02f",
+      "sha256": "953ece6a8459016bd0be4952f4884f11ed422745c21c2827bd8cf8b5b0ca1dd6",
+      "public": 6,
+      "private": 0,
+      "imports": []
+    },
+    "W863ConvexFilling": {
+      "blob": "381435f6194f60d32493838242a144e550b3b34c",
+      "sha256": "04278ada6950f255b7b46578568eb70b863c63127c9d7926e7d27ad2ab120218",
+      "public": 3,
+      "private": 0,
+      "imports": [
+        "W863SmoothCone",
+        "W863ConeChains",
+        "W863SmoothComparison"
+      ]
+    },
+    "W863SmoothPeriods": {
+      "blob": "286d178d5931b03a9dde68a9aa55489d32a96336",
+      "sha256": "29b15cb8efc5b3d4ac579bc3810b8f04ed1fb07eb699546afba69b6b177484ce",
+      "public": 9,
+      "private": 0,
+      "imports": [
+        "W863SmoothComparison",
+        "W863TangentPeriods"
+      ]
+    },
+    "W863CoordinateCauchy": {
+      "blob": "8e0ee601782b66400e4feb3dc22fef1e488a387f",
+      "sha256": "e3dbf0c35480f9f6101596195e02d2ea5171f7900f596b72628ab0d4bb611b7c",
+      "public": 4,
+      "private": 1,
+      "imports": []
+    },
+    "W863HolomorphicC1": {
+      "blob": "a4cc0664c33c885f4d166ba07c2d321d703c6e6a",
+      "sha256": "b0dd63c5e5cfeff74750e7fa2fce64088c70f8f9e757a48d337c75c39046efec",
+      "public": 5,
+      "private": 0,
+      "imports": [
+        "W863CoordinateCauchy"
+      ]
+    },
+    "W863HolomorphicDerivative": {
+      "blob": "c3e80f1609aa0e3f0df4920065a92a583cf10589",
+      "sha256": "5b68aaaed593893638c3b20033f811edca1064649ef498156e99b55aba38ca2d",
+      "public": 2,
+      "private": 0,
+      "imports": [
+        "W863HolomorphicC1"
+      ]
+    },
+    "W863HolomorphicCharts": {
+      "blob": "5ec8550013be59f24d4cfd5d1d42bce17f9abfcb",
+      "sha256": "1f58bbd9eff364f4b01d8702104e166dd99b54743ae59d19ba247c6cffb9a3c0",
+      "public": 4,
+      "private": 0,
+      "imports": [
+        "W863HolomorphicDerivative",
+        "W863SmoothChartLift"
+      ]
+    },
+    "W863LocalExtension": {
+      "blob": "f0f1cc0e91846da16699724605d154264d1b5d42",
+      "sha256": "28fb27f1ea6ec3a4e03933b8697abf2b8c236cea83983a2870f0f05c77b71632",
+      "public": 3,
+      "private": 0,
+      "imports": [
+        "W863SimplexInterior",
+        "W863SimplexSlice"
+      ]
+    },
+    "W863ChartTransport": {
+      "blob": "3a6f5ff1283fdc1cf263e44d9e6b1776c79cc19f",
+      "sha256": "010f55b3fe2eba60442eafe06219c010ade0a0cba5cb9bd904251149832f9f3e",
+      "public": 10,
+      "private": 0,
+      "imports": [
+        "W863SubtypeChains",
+        "W863ConvexFilling"
+      ]
+    },
+    "W863ChartBall": {
+      "blob": "601d9373ede431ab4bde041d7ea7f2597423b3a3",
+      "sha256": "f00368152f202676ed457fbacb38352e09c3806e2662b65c871d7f25c1772afa",
+      "public": 2,
+      "private": 0,
+      "imports": []
+    },
+    "W863ProjectiveAtlas": {
+      "blob": "0a8439a4783e09cadfa94c2e8682d8bd6ad667fe",
+      "sha256": "279e56442492a9a21b63f4a3c7edb0d31ea473464655f3321fc27da36b2a5e4c",
+      "public": 15,
+      "private": 0,
+      "imports": [
+        "W863HolomorphicCharts"
+      ]
+    },
+    "W863ChartInverse": {
+      "blob": "c1227842293d338e0167407d7d6a7fbd534ad416",
+      "sha256": "1f983cab8e1c0af21912823a62b16ee3a7afcff36e7e633dab395fb85de85cc2",
+      "public": 3,
+      "private": 0,
+      "imports": [
+        "W863SmoothChartLift",
+        "W863LocalExtension"
+      ]
+    },
+    "W863LocalFilling": {
+      "blob": "fd8c663a6c4f1e4e985795e008091f9632019d12",
+      "sha256": "414a97736b42c5a8d2c89ddef68f0f4dc0e8aadec8afcac10bce62a506ae6f89",
+      "public": 3,
+      "private": 0,
+      "imports": [
+        "W863ChartBall",
+        "W863ChartTransport",
+        "W863HolomorphicCharts",
+        "W863ChartInverse"
+      ]
+    },
+    "W863ComplexAtlas": {
+      "blob": "6fc9c4f12a023f4449b8815e2744411af5965e0e",
+      "sha256": "886b7190f18777c10ba3a9052851ab260bcc7e97d5107f9f95eb2b020a1f9041",
+      "public": 10,
+      "private": 0,
+      "imports": [
+        "W863ProjectiveAtlas"
+      ]
+    },
+    "W863AugmentedCone": {
+      "blob": "50f0045ee3b1bc0852e0ba6997412f7f3da3f581",
+      "sha256": "4812f426def7a3ed14041a788112bb37154de553ee8613042398d82ce0040ce5",
+      "public": 9,
+      "private": 0,
+      "imports": [
+        "W863ConvexFilling"
+      ]
+    },
+    "W863LocalAugmentation": {
+      "blob": "0d5fdc82b65fb76ab8675dbe50dca876344b74c4",
+      "sha256": "1b5c60a4b589ae086a52b04ce3a8c06fa4539e0ce348451267d82e0af1f83442",
+      "public": 6,
+      "private": 0,
+      "imports": [
+        "W863AugmentedCone",
+        "W863LocalFilling"
+      ]
+    },
+    "W863ConnectedVertices": {
+      "blob": "0d36a2fed082e88c54ae0cd22b6f1c09d65667d0",
+      "sha256": "079aa41022ea4a38d54b735097108220133911bfb6d0b731d95051cfa6bad942",
+      "public": 8,
+      "private": 0,
+      "imports": [
+        "W863LocalAugmentation"
+      ]
+    },
+    "W863DegreeZero": {
+      "blob": "0435240f39c99cb5daa10fff8f7a4536abfa8043",
+      "sha256": "9c0a8b210239e7ba785c1c200809997a7f81285a572b242dd244489ffb074919",
+      "public": 12,
+      "private": 0,
+      "imports": [
+        "W863ConnectedVertices"
+      ]
+    }
+  },
+  "root_type_only": [
+    "W863HodgeClassImage",
+    "W863UniformSupport"
+  ]
+}
