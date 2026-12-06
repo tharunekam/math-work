@@ -1,11 +1,13 @@
 // Geometric fixed-inventory square tiling with exact variable-size scan feasibility.
-function fixedValleys(side, inventory, budget, seed=0, onlyCorner=0) {
+function fixedValleys(side, inventory, budget, seed=0, onlyCorner=0, tileKind="oblong") {
+ if(tileKind!=="oblong"&&tileKind!=="domino")throw Error("Unknown rectangle family");
+ const longSide=k=>tileKind==="domino"?2*k:k+1;
  const ks=[...inventory].sort((a,b)=>a-b),n=ks.length,all=2**n-1;
- if(n>31||ks.reduce((a,k)=>a+k*(k+1),0)!==side*side)throw Error('bad inventory');
+ if(n>31||ks.reduce((a,k)=>a+k*longSide(k),0)!==side*side)throw Error('bad inventory');
  const up=(1n<<BigInt(side+1))-1n,mid=n>>1,loMask=(1<<mid)-1;
  function tables(kk,rev){let d=Array(1<<kk.length);d[0]=rev?1n<<BigInt(side):1n;
-  for(let m=1;m<d.length;m++){let bit=m&-m,k=BigInt(kk[31-Math.clz32(bit)]),v=d[m^bit];
-   d[m]=rev?(v|v>>k|v>>(k+1n)):(v|v<<k|v<<(k+1n))&up;}return d;}
+  for(let m=1;m<d.length;m++){let bit=m&-m,label=kk[31-Math.clz32(bit)],k=BigInt(label),long=BigInt(longSide(label)),v=d[m^bit];
+   d[m]=rev?(v|v>>k|v>>long):(v|v<<k|v<<long)&up;}return d;}
  const L=tables(ks.slice(0,mid),false),R=tables(ks.slice(mid),true),shift=Array.from({length:side+1},(_,i)=>BigInt(side-i));
  function reachable(m,z){return !!(L[m&loMask]&(R[m>>>mid]>>shift[z]));}
  const trail=[],memo=new Set;let visits=0,cut=false,solution=null,prune=0;
@@ -19,7 +21,7 @@ function fixedValleys(side, inventory, budget, seed=0, onlyCorner=0) {
   let chosen=null,ci,xx,y;const edges=[];
   for(let i=0;i<sky.length;i+=2){const yy=sky[i+1],gap=sky[i],x0=xc[i>>1],cap=side-yy;if(!cap||i&&sky[i-1]<yy||i+2<sky.length&&sky[i+3]<yy)continue;
    let options=[],possible=0;
-   for(let av=rem;av;av&=av-1){let b=av&-av,j=31-Math.clz32(b),k=ks[j];for(let v=0;v<2;v++){let w=k+v,h=k+1-v;
+   for(let av=rem;av;av&=av-1){let b=av&-av,j=31-Math.clz32(b),k=ks[j];for(let v=0;v<2;v++){let w=v?longSide(k):k,h=v?k:longSide(k);
     if(w>gap||h>cap||!trail.length&&(v!==0||onlyCorner&&k!==onlyCorner))continue;
     if(trail.length&&k<=corner&&(x0===0||x0+w===side)&&(yy===0||yy+h===side))continue;
     if(!reachable(rem^b,gap-w)||!reachable(rem^b,cap-h))continue;
