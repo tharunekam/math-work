@@ -1,0 +1,123 @@
+name: Check the complete indexed Meissel and forward rank proof
+on:
+  push:
+    branches: [research/math-fleet/w854]
+    paths:
+      - .github/workflows/w854-indexed-hybrid.yml
+      - research/math-fleet/workers/w854/rank/meissel/check_indexed_hybrid.py
+      - research/math-fleet/workers/w854/rank/meissel/hybrid-source-map.json
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 335
+    env:
+      WORKER: research/math-fleet/workers/w854
+      BASE: 359908443bf8aeb489dc1f69e8a779ed199a09f5
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w854/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/OeisA247824.conjecture_2.R2.lean
+            /reductions/OeisA247824.conjecture_2.R2.H2.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Record canonical inputs and the physical Erdos1052 path inventory
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          python3 -I - <<'PY'
+          import gzip, hashlib, json, os, pathlib, subprocess
+          out = pathlib.Path("results")
+          prefix = "Erdos1052.erdos_1052"
+          result = {"base": os.environ["BASE"], "root": prefix, "directories": {}}
+          for d in ("proofs", "reductions"):
+              tree = subprocess.check_output(["git","-C","canonical","rev-parse","HEAD:"+d],text=True).strip()
+              names = subprocess.check_output(["git","-C","canonical","ls-tree","-z",tree]).split(b"\0")
+              selected = {}
+              for item in names:
+                  if not item: continue
+                  meta, name = item.split(b"\t", 1)
+                  name = name.decode("utf-8")
+                  if name == prefix+".lean" or name.startswith(prefix+"."):
+                      selected[name[len(prefix):]] = meta.split()[2].decode("ascii")
+              result["directories"][d] = {"tree":tree,"physical_count":len(names)-1,"entries":selected}
+          (out/"erdos1052-tree.json.gz").write_bytes(gzip.compress(json.dumps(result,separators=(",",":")).encode(),mtime=0))
+          print([(d,v["physical_count"],len(v["entries"])) for d,v in result["directories"].items()])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-canonical-trees-${{ github.run_id }}
+          path: results/erdos1052-tree.json.gz
+      - name: Install the pinned compiler and Mathlib build
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name == "mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Build the two unmodified canonical imports
+        run: python3 "work/$WORKER/tools/prewarm.py"
+      - name: Compile and audit the 21 linked modules, including the exact registered solution
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I "work/$WORKER/rank/meissel/check_indexed_hybrid.py"
+      - name: Run the unmodified stock checker on the assembled proof
+        run: |
+          set -euo pipefail
+          mkdir -p canonical/proofs
+          cp "work/$WORKER/rank/meissel/$(basename "$PROOF")" "canonical/$PROOF"
+          cd canonical
+          sha256sum "$PROOF" | tee ../results/source.sha256
+          echo "194c48607491e5b63dcde5d1861103639b329d1d1f4c25a186dd8b94151d6e86  $PROOF" | sha256sum --check
+          git add --sparse -- "$PROOF"
+          git diff --cached --check
+          test "$(git diff --cached --name-only)" = "$PROOF"
+          git -c user.name='math-fleet Lean checker' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Check all 64 absolute prime counts and the four-slope theorem'
+          git rev-parse HEAD > ../results/clean-commit.txt
+          git cat-file commit HEAD > ../results/clean.commit
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          printf 'OMA_FC=%q bash tools/check.sh %q ../results/verdict.json\n' "$OMA_FC" "$PROOF" > ../results/command.txt
+          rc=0
+          bash tools/check.sh "$PROOF" ../results/verdict.json > ../results/check.stdout 2> ../results/check.stderr || rc=$?
+          echo "$rc" > ../results/check.exit
+          test "$rc" = 0
+          jq -e '.verdict == "accepted" and .ok == true' ../results/verdict.json
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w854-indexed-hybrid-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
