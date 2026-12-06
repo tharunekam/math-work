@@ -1,0 +1,32 @@
+name: W102 conditional ambient D41=1170 plane extension
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-no21/requests/*.json'
+permissions: {}
+jobs:
+  extend:
+    if: github.repository == 'tharunekam/math-work' && startsWith(github.event.head_commit.message, '[w102-no21-1170]')
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    concurrency:
+      group: w102-ambient-d41-1170-lane-${{ matrix.lane }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Regenerate the frozen 638103-cell physical constraint input
+        run: |
+          mkdir -p "$RUNNER_TEMP/ambient-plane"
+          node 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/global-vector-hosts/signed-638103/export.mjs' "$RUNNER_TEMP/ambient-plane"
+      - name: Resume the first unprocessed checkpoint in this lane
+        run: |
+          python3 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-no21/advance.py' '${{ matrix.lane }}' "$RUNNER_TEMP/ambient-plane"
