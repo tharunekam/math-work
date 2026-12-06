@@ -39,7 +39,7 @@ theorem prefix_merge (P : ℕ → ℤ) (fuel : ℕ) (xs ys : List Event) :
         rcases y with ⟨r,d⟩
         by_cases h : q ≤ r
         · simp [mergeEvents, h, prefixSum, ih, add_assoc]
-        · simp [mergeEvents, h, prefixSum, ih] <;> ring
+        · simp [mergeEvents, h, prefixSum, ih]; ring
 
 theorem constant_events (P : ℕ → ℤ) (c : ℤ) (xs : List ℕ) :
     prefixSum P (xs.map (fun x => (x,c))) = c * (xs.map P).sum := by
@@ -109,7 +109,7 @@ theorem joined_correct (mask width : ℕ) (whole : ℤ) (positive negative : Lis
   rw [from_zero P p0]
   unfold signedEvents
   rw [prefix_append, prefix_merge, constant_events, constant_events]
-  simp [prefixSum,P] <;> ring
+  simp [prefixSum,P]; ring
 
 
 theorem cast_sum (f : ℕ → ℕ) (xs : List ℕ) :
@@ -124,8 +124,8 @@ theorem reversed_sum (mask : ℕ) (project : ℕ → ℕ) (xs : List ℕ) :
   simp only [List.map_reverse, List.sum_reverse, List.map_map]
   exact cast_sum (fun n => chunk mask (project n)) xs
 
-/-- Replace the two calls of the donor's weighted rank sweep, for any input ordering. -/
 include spec in
+/-- Replace the two calls of the donor's weighted rank sweep, for any input ordering. -/
 theorem joined_weighted (mask width positiveCount negativeCount : ℕ)
     (project : ℕ → ℕ) (positive negative : List ℕ) (zero : chunk mask 0 = 0) :
     joined chunk limit mask width ((positiveCount : ℤ) - negativeCount)

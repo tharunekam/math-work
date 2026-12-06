@@ -1,0 +1,48 @@
+{
+  "low_bits": {
+    "run": 47620897821,
+    "job": 145991500537,
+    "retained": [
+      "error: OMAReductions/W844LowBitChunk.lean:21:4: code generator does not support recursor `Bool.rec` yet, consider using 'match ... with' and/or structural recursion",
+      "error: OMAReductions/W844LowBitChunk.lean:26:28: unsolved goals",
+      "⊢ Bool.rec (count (mask % 2 ^ length) length) 0 (length.beq 0) =",
+      "error: OMAReductions/W844LowBitChunk.lean:21:4: code generator does not support recursor `Bool.rec` yet, consider using 'match ... with' and/or structural recursion",
+      "error: OMAReductions/W844LowBitChunk.lean:26:28: unsolved goals",
+      "⊢ Bool.rec (count (mask % 2 ^ length) length) 0 (length.beq 0) =",
+      "info: OMAReductions/W844LowBitChunk.lean:32:0: 'W844.LowBitChunk.clip_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "info: OMAReductions/W844LowBitChunk.lean:33:0: 'W844.LowBitChunk.evaluate_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "{\"caption\":\"\",\"data\":\"'W844PublicBridge.PublicPrefix.rough_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":1499},\"fileName\":\"W844PublicBridge.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":1499},\"severity\":\"information\"}",
+      "{\"caption\":\"\",\"data\":\"'W844PublicBridge.PublicPrefix.sign_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":1500},\"fileName\":\"W844PublicBridge.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":1500},\"severity\":\"information\"}",
+      "{\"caption\":\"\",\"data\":\"'W844PublicBridge.PublicPrefix.part_eq_state' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":1501},\"fileName\":\"W844PublicBridge.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":1501},\"severity\":\"information\"}"
+    ],
+    "repair": "Use executable Bool pattern matching and two explicit reflexive cases once clip_eq is rewritten."
+  },
+  "joined": {
+    "run": 47621848831,
+    "job": 145994481019,
+    "retained": [
+      "'W844.PrefixSlices.weighted_correct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W844.RowEvents.sweep_correct' depends on axioms: [propext, Quot.sound]",
+      "'W844.RowEvents.from_zero' depends on axioms: [propext, Quot.sound]",
+      "'W844.RowEvents.two_factors_below_cut' depends on axioms: [propext]",
+      "'W844.RowEvents.endpoint1_singles' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W844.RowEvents.endpoint1_products' depends on axioms: [propext]",
+      "'W844.RowEvents.endpoint2_singles' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W844.RowEvents.endpoint2_products' depends on axioms: [propext]",
+      "JoinedSlices.lean:42:47: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "JoinedSlices.lean:112:21: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+      "JoinedSlices.lean:127:88: error: unexpected token 'include'; expected 'lemma'",
+      "'W844.JoinedSlices.mixed_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W844.JoinedSlices.unsorted_window' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W844.JoinedSlices.joined_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W844.JoinedSlices.prefix_merge' depends on axioms: [propext]",
+      "'W844.JoinedSlices.difference_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W844.JoinedSlices.integrate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'W844.JoinedSlices.joined_correct' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "repair": [
+      "Move the joined_weighted docstring directly before its declaration inside include spec in.",
+      "Use sequential simp and ring on the two single-goal proofs. All seven joined theorem axiom checks in the diagnostic run had only standard axioms."
+    ]
+  }
+}

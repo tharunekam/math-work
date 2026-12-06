@@ -19,13 +19,16 @@ theorem clip_eq (mask length : Nat) : clip mask length = mask % 2 ^ length :=
 
 /-- Use the donor's counting function and its zero-width convention. -/
 def evaluate (count : Nat → Nat → Nat) (mask length : Nat) : Nat :=
-  Bool.rec (count (clip mask length) length) 0 (Nat.beq length 0)
+  match Nat.beq length 0 with
+  | false => count (clip mask length) length
+  | true => 0
 
 theorem evaluate_eq (count : Nat → Nat → Nat) (mask length : Nat) :
     evaluate count mask length = Bool.rec (count (Nat.mod mask (Nat.pow 2 length)) length) 0
       (Nat.beq length 0) := by
   unfold evaluate
   rw [clip_eq]
+  cases Nat.beq length 0 <;> rfl
 
 end W844.LowBitChunk
 
