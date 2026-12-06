@@ -36,7 +36,7 @@ theorem edge_sq {i j : ℕ} (ij : i≠j) (a b : ℂ) {u : ℂ} (unit : ‖u‖=1
   · rw [edgeRow,if_pos fwd]
     exact physical_row unit fwd a b
   · rw [edgeRow,if_neg fwd,norm_sub_rev]
-    exact physical_row unit (by omega : j<i) b a
+    exact physical_row unit (show j < i by omega) b a
 
 /-- Constant internal squared distances, all lengths to the pivot, and
 zero can be added to one finite static forbidden set. -/
@@ -49,7 +49,7 @@ theorem avoid_static (T : Finset Row) (D : Finset ℝ) (valid : ∀ h∈T,0<h.1 
     apply (finite_coincidences hk hc 0 p.val.1.2.1 p.val.2).subset
     intro u hu
     refine ⟨hu.1,?_⟩
-    simpa only [lengthSquare,mul_zero,Complex.zero_re,sub_zero] using hu.2
+    simpa only [rowValue,lengthSquare,mul_zero,Complex.zero_re,sub_zero] using hu.2
   let E := (T ×ˢ D).attach.biUnion (fun p => (finite p).toFinset)
   refine ⟨E,?_⟩
   intro u unit outside
