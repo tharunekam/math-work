@@ -26,30 +26,40 @@ def member(archive, name):
     return archive.read(candidates[0])
 
 
-def build(worker, package, artifact, metadata, run_file, job_file, output):
+def build(worker, package, artifact, metadata, run_file, job_file, output, indices=None):
     registration = json.loads((worker/"publication/stock-intakes.json").read_bytes())[package]
     spec = json.loads((worker/registration["manifest"]).read_bytes())
+    required = registration["indices"]
+    selected = required if indices is None else indices
+    if not selected or len(set(selected)) != len(selected) or not set(selected) <= set(required):
+        raise ValueError("choose distinct indices from the registered packet")
+    selected = [i for i in required if i in selected]
+    # A finished aggregate check may have rejected a sibling. Its verified members
+    # retain their own complete upstream checker verdicts, commands and exit codes.
+    partial = selected != required
+    allowed = ("success", "failure") if partial else ("success",)
     run = json.loads(run_file.read_bytes())
     jobs = json.loads(job_file.read_bytes())["jobs"]
     if (run["id"] != registration["run"] or run["path"] != registration["path"]
             or run["repository"]["full_name"] != "tharunekam/math-work" or run["head_sha"] != registration["worker"]
-            or run["head_branch"] != "research/math-fleet/w402" or run["conclusion"] != "success"
+            or run["head_branch"] != "research/math-fleet/w402" or run["conclusion"] not in allowed
             or run["status"] != "completed" or len(jobs) != 1 or jobs[0]["id"] != registration["job"]
-            or jobs[0]["run_id"] != run["id"] or jobs[0]["conclusion"] != "success"):
-        raise ValueError("the original clean stock run has not accepted the registered packet")
+            or jobs[0]["run_id"] != run["id"] or jobs[0]["conclusion"] != run["conclusion"]
+            or jobs[0]["status"] != "completed"):
+        raise ValueError("the registered clean stock run has no complete applicable verdict")
     zip_info = json.loads(metadata.read_bytes())
-    if (zip_info["workflow_run"]["id"] != run["id"] or zip_info["workflow_run"]["head_sha"] != run["head_sha"]
+    expected_name = ("w402-two-reductions-" if package == "pair" else "w402-far-steps-")+str(run["id"])
+    if (zip_info["name"] != expected_name or zip_info["workflow_run"]["id"] != run["id"] or zip_info["workflow_run"]["head_sha"] != run["head_sha"]
             or zip_info["digest"] != "sha256:"+digest(artifact.read_bytes())
             or artifact.stat().st_size != zip_info["size_in_bytes"]):
         raise ValueError("artifact identity or original archive bytes changed")
     sources = spec["files"]
-    indices = registration["indices"]
     if package == "pair":
         parent = spec["prerequisite"]
         prerequisites = {0:(parent["path"], parent["sha"]), 1:(sources[0]["path"], sources[0]["blob"])}
-        selection = [sources[i]["path"] for i in indices]
+        selection = [sources[i]["path"] for i in required]
     else:
-        prerequisites = {i:(sources[1 if i == 2 else 2]["path"],sources[1 if i == 2 else 2]["blob"]) for i in indices}
+        prerequisites = {i:(sources[1 if i == 2 else 2]["path"],sources[1 if i == 2 else 2]["blob"]) for i in required}
         selection = [sources[i]["path"] for i in [2,5,4,3]]
     rows, payload = [], {}
     with zipfile.ZipFile(artifact) as archive:
@@ -59,7 +69,7 @@ def build(worker, package, artifact, metadata, run_file, job_file, output):
                 or member(archive,"source-sha256.txt").decode().splitlines() !=
                 [f["sha256"]+"  "+f["path"] for f in sources]):
             raise ValueError("checker selection, source list, pinned revision or compiler changed")
-        for i in indices:
+        for i in selected:
             f = sources[i]
             path = f["path"]
             stem = PurePosixPath(path).stem
@@ -71,6 +81,7 @@ def build(worker, package, artifact, metadata, run_file, job_file, output):
             verdict = json.loads(receipt)
             pre, pre_blob = prerequisites[i]
             if (verdict.get("verdict") != "accepted" or verdict.get("ok") is not True or verdict.get("errors") != []
+                    or verdict.get("type") != ("reduction" if path.startswith("reductions/") else "step")
                     or verdict.get("file") != path or verdict.get("prerequisite") != pre
                     or member(archive, stem+"-checker.exit").strip() != b"0"
                     or member(archive, stem+"-command.txt").decode().strip() !=
@@ -97,6 +108,7 @@ def build(worker, package, artifact, metadata, run_file, job_file, output):
             raise ValueError("existing archive output conflicts at "+name)
         dest.write_bytes(data)
     manifest={"files":rows,"ordered_paths":[f["path"] for f in rows],"archive":zip_info["id"],
+              "registered_indices":required,"verified_indices":selected,"original_run_conclusion":run["conclusion"],
               "archive_sha256":zip_info["digest"],"upstream":"lefttosolve2/open-math-agents"}
     (output/"verified-intake.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
     return manifest
@@ -107,4 +119,6 @@ if __name__ == "__main__":
     parser.add_argument("package",choices=["pair","far"])
     for arg in ["worker","artifact","metadata","run_file","job_file","output"]:
         parser.add_argument(arg,type=Path)
+    parser.add_argument("--indices", type=int, nargs="+",
+                        help="archive these individual accepted members of the original completed clean run")
     build(**vars(parser.parse_args()))
