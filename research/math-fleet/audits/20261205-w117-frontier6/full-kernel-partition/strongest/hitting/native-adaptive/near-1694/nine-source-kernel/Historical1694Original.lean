@@ -1,0 +1,27 @@
+import CanonicalCase1694Choice210Original
+import CanonicalCase1694Choice162Original
+import CanonicalCase1694Choice186Original
+import CanonicalCase1694Choice234Original
+import CanonicalCase1694Choice154Original
+import CanonicalCase1694Choice218Original
+import CanonicalCase1694Choice178Original
+import CanonicalCase1694Choice146Original
+import CanonicalCase1694Choice170Original
+import Historical1694Cover
+
+namespace Green17Bridge.Checked1694
+
+theorem original : ExcludesCube counterexampleCNF originalGuard :=
+  join
+    GreenHitting.CanonicalCase1694Choice210.signedOriginal
+    GreenHitting.CanonicalCase1694Choice162.signedOriginal
+    GreenHitting.CanonicalCase1694Choice186.signedOriginal
+    GreenHitting.CanonicalCase1694Choice234.signedOriginal
+    GreenHitting.CanonicalCase1694Choice154.signedOriginal
+    GreenHitting.CanonicalCase1694Choice218.signedOriginal
+    GreenHitting.CanonicalCase1694Choice178.signedOriginal
+    GreenHitting.CanonicalCase1694Choice146.signedOriginal
+    GreenHitting.CanonicalCase1694Choice170.signedOriginal
+
+end Green17Bridge.Checked1694
+#print axioms Green17Bridge.Checked1694.original
