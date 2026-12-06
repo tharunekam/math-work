@@ -1,4 +1,4 @@
-name: W100 verify the registered common-vector proof subtree
+name: W100 check the repaired common-vector proof subtree
 on:
   push:
     branches: [research/math-fleet/w100]
@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w100-midpoint-common-vector-stock.yml'
 permissions:
   contents: read
+  actions: write
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
@@ -15,7 +16,8 @@ jobs:
       PROBLEM: arxiv-2609.07551
       PACK: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Read the exact midpoint sources and immutable verification manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           path: work
@@ -25,8 +27,17 @@ jobs:
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.*.lean
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/common-vector-package.json
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/registered-proof-tree.json
-            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/retire_superseded_checks.py
+      - name: Select current sources and retire exact superseded queued checks
+        id: supersede
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "work/$PACK/retire_superseded_checks.py" "work/$PACK/common-vector-package.json"
+      - if: steps.supersede.outputs.replay == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
           ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
@@ -41,13 +52,15 @@ jobs:
             /data/extra3.json.gz
             /data/placeholders.json
             /statements/arxiv-2609.07551.lean
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - if: steps.supersede.outputs.replay == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Stage and verify the research prerequisites and each separate candidate
+      - if: steps.supersede.outputs.replay == 'true'
+        name: Stage and verify the research prerequisites and each separate candidate
         run: |
           set -euo pipefail
           mkdir -p results canonical/{proofs,reductions}
@@ -71,12 +84,13 @@ jobs:
                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=canonical)
               (results / (pathlib.Path(rel).name + "-lint.json")).write_bytes(check.stdout)
               print(check.stdout.decode())
-          (results / "targets.txt").write_text("".join(f'{row["path"]}\n' for row in package["targets"]))
+          (results / "targets.txt").write_bytes((results / "selected-targets.txt").read_bytes())
           PY
           cd canonical
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | shasum -a 256 -c -
           test -z "$(git diff --name-only -- tools)"
-      - name: Record the canonical linter verdict for every registered midpoint source
+      - if: steps.supersede.outputs.replay == 'true'
+        name: Record the canonical linter verdict for every registered midpoint source
         run: |
           set -euo pipefail
           python3 -I - <<'PY'
@@ -114,7 +128,8 @@ jobs:
           failures = [e["path"] for e in entries if e["returncode"] or not e["verdict"].get("ok")]
           assert not failures, failures
           PY
-      - name: Restore the pinned arm64 compiler and Mathlib
+      - if: steps.supersede.outputs.replay == 'true'
+        name: Restore the pinned arm64 compiler and Mathlib
         shell: bash
         run: |
           set -euo pipefail
@@ -142,7 +157,8 @@ jobs:
           while IFS=$'\t' read -r name rev; do
             test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
           done < results/packages.tsv
-      - name: Check the corrected registered reductions and proof files
+      - if: steps.supersede.outputs.replay == 'true'
+        name: Check each selected registered reduction and proof file
         run: |
           set -euo pipefail
           export OMA_FC="$PWD/formal"
@@ -155,15 +171,24 @@ jobs:
             for failed in ${failed_reductions[@]+"${failed_reductions[@]}"}; do
               if [[ "$kind" == "$failed".H* ]]; then skip=true; break; fi
             done
-            if "$skip"; then continue; fi
+            if "$skip"; then
+              printf '%s\n' "$rel" >> ../results/blocked-by-failed-reduction.txt
+              continue
+            fi
             set +e
             bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
             rc=$?
             set -e
-            cat "../results/$kind-verdict.json"
+            printf '%s\n' "$rc" > "../results/$kind-check.exit"
+            if test -f "../results/$kind-verdict.json"; then
+              cat "../results/$kind-verdict.json"
+            else
+              tail -40 "../results/$kind-check.log"
+              rc=2
+            fi
             if [ "$rc" -ne 0 ]; then
-              head -80 "../results/$kind-check.log"
-              tail -80 "../results/$kind-check.log"
+              sed -n '1,180p' "../results/$kind-check.log"
+              tail -100 "../results/$kind-check.log"
               errors=$((errors + 1))
               if [[ "$rel" == reductions/* ]]; then failed_reductions+=("${kind%.lean}"); fi
             else

@@ -32,6 +32,7 @@ results.mkdir(exist_ok=True)
 manifest_bytes = (source / "registered-proof-tree.json").read_bytes()
 assert hashlib.sha256(manifest_bytes).hexdigest() == package["registered_manifest_sha256"]
 manifest = json.loads(manifest_bytes)
+assert package["source_commit"] == manifest["registered_source_commit"]
 expected = {entry["path"]: entry for entry in manifest["files"]}
 assert len(expected) == 22
 assert {p.name for p in source.glob("arxiv-2609.07551.*.lean")} == {
@@ -48,7 +49,6 @@ for entry in package["targets"] + package["prerequisites"]:
 targets = [entry["path"] for entry in package["targets"]]
 assert targets and len(set(targets)) == len(targets)
 assert os.environ["GITHUB_REPOSITORY"] == package["repository"] == "tharunekam/math-work"
-previous_sha256 = package["previous_sha256"]
 headers = {
     "Authorization": "Bearer " + os.environ["GH_TOKEN"],
     "Accept": "application/vnd.github+json",
@@ -66,11 +66,15 @@ def read_json(url):
     return json.loads(read_bytes(url))
 
 
-def same_closure(path):
-    if package["previous_statement_sha256"] != manifest["catalog_sha256"]:
+def same_closure(path, specification):
+    previous_hashes = specification.get("previous_sha256", package["previous_sha256"])
+    previous_statement = specification.get(
+        "previous_statement_sha256", package["previous_statement_sha256"]
+    )
+    if previous_statement != manifest["catalog_sha256"]:
         return False
     while path in expected:
-        if previous_sha256.get(path) != expected[path]["sha256"]:
+        if previous_hashes.get(path) != expected[path]["sha256"]:
             return False
         path = expected[path]["parent"]
     return path == manifest["catalog"]
@@ -120,9 +124,7 @@ def accepted_targets(url, specification, record):
             path = verdict.get("file")
             if path not in specification["targets"]:
                 continue
-            if previous_sha256.get(path) != expected[path]["sha256"]:
-                continue
-            if package["previous_statement_sha256"] != manifest["catalog_sha256"]:
+            if not same_closure(path, specification):
                 continue
             if (
                 verdict.get("ok") is True
@@ -169,14 +171,14 @@ try:
             print(json.dumps(record), flush=True)
             continue
         if record["status"] != "completed":
-            same_inputs = [path for path in specification["targets"] if same_closure(path)]
+            same_inputs = [path for path in specification["targets"] if same_closure(path, specification)]
             held.update(same_inputs)
             record["held_same_closure_targets"] = same_inputs
         elif record["conclusion"] not in ("cancelled", "skipped", "startup_failure"):
             try:
                 checked = accepted_targets(record["url"], specification, record)
             except (OSError, TimeoutError, ValueError) as error:
-                same_inputs = [path for path in specification["targets"] if same_closure(path)]
+                same_inputs = [path for path in specification["targets"] if same_closure(path, specification)]
                 held.update(same_inputs)
                 record["unreadable_prior_logs"] = str(error)
                 record["held_same_closure_targets"] = same_inputs
