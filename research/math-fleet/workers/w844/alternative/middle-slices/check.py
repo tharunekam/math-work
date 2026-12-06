@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -62,6 +63,15 @@ def stage():
         shutil.copyfile(path, destination)
         rows.append({"problem": problem, "source_path": relative, "git_blob": blob,
                      "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+    for endpoint in (3, 4):
+        path = SOURCE / "prepared" / f"Prepared{endpoint}.lean"
+        destination = library / f"W844Prepared{endpoint}.lean"
+        relative = path.relative_to(ROOT / "work").as_posix()
+        blob = git(ROOT / "work", "hash-object", path)
+        assert blob == git(ROOT / "work", "rev-parse", "HEAD:" + relative)
+        shutil.copyfile(path, destination)
+        rows.append({"module": f"OMAReductions.W844Prepared{endpoint}", "source_path": relative,
+                     "git_blob": blob, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
     record("source.json", {"base": os.environ["BASE"], "formal": os.environ["FCPIN"],
                           "mathlib": os.environ["MATHPIN"], "worker": os.environ["GITHUB_SHA"],
                           "files": rows})
@@ -70,11 +80,26 @@ def stage():
 def command(label, arguments, timeout):
     record(label + ".command.json", arguments)
     start = time.monotonic()
+    timed_out = False
     with (RESULTS / (label + ".stdout")).open("wb") as out, (RESULTS / (label + ".stderr")).open("wb") as err:
-        result = subprocess.run(arguments, cwd=FORMAL, stdout=out, stderr=err, timeout=timeout)
+        process = subprocess.Popen(arguments, cwd=FORMAL, stdout=out, stderr=err, start_new_session=os.name != "nt")
+        try:
+            code = process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+            if os.name == "nt":
+                subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"], capture_output=True)
+            else:
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            process.wait()
+            code = 124
     elapsed = round(time.monotonic() - start, 3)
-    record(label + ".result.json", {"exit": result.returncode, "elapsed_seconds": elapsed})
-    if result.returncode:
+    record(label + ".result.json", {"exit": code, "elapsed_seconds": elapsed, "timed_out": timed_out,
+                                   "limit_seconds": timeout, "native_exit": process.returncode})
+    if code:
         for ext in (".stdout", ".stderr"):
             data = (RESULTS / (label + ext)).read_bytes()
             blocks = diagnostic_blocks(data.decode("utf-8", errors="replace"))
@@ -84,7 +109,7 @@ def command(label, arguments, timeout):
                 print(block)
         for ext in (".stdout", ".stderr"):
             print((RESULTS / (label + ext)).read_text(encoding="utf-8", errors="replace")[-6500:])
-    return result.returncode
+    return code
 
 
 def benchmark(endpoint, mode, problem):
@@ -94,7 +119,8 @@ def benchmark(endpoint, mode, problem):
         x, width, blocks, start, delta = 30110134441897, 131072, 8, 26214400, -10560245609
     name = f"SlicesBenchmark{endpoint}{mode}"
     namespace = f"W844MiddlePartitions{endpoint}"
-    source = f"""import OMAReductions.{module(problem)}
+    dependency = f"W844Prepared{endpoint}" if mode == "Prepared" else module(problem)
+    source = f"""import OMAReductions.{dependency}
 
 namespace {name}
 open {namespace} {namespace}.W844Large{endpoint}
@@ -108,8 +134,9 @@ noncomputable def originalRun (S n A : ℕ) : ℤ :=
   Nat.rec (motive := fun _ => ℕ → ℤ) (fun _ => 0)
     (fun _ ih a => Int.add (originalBlock a S) (ih (Nat.add a S))) n A
 """
-    oracle = "originalRun" if mode == "Original" else "runL"
+    oracle = {"Original": "originalRun", "Sliced": "runL", "Prepared": f"{namespace}.Prepared.run"}[mode]
     source += f"""
+/-- The kernel evaluates this complete checkpoint, including every aligned prime in the sieve. -/
 set_option maxRecDepth 200000 in
 theorem checkpoint : {oracle} {width} {blocks} {start} = ({delta} : ℤ) := by decide +kernel
 
@@ -118,8 +145,23 @@ end {name}
 """
     (FORMAL / (name + ".lean")).write_text(source, encoding="utf-8")
     (RESULTS / (name + ".lean")).write_text(source, encoding="utf-8")
-    return command(name, ["lake", "env", "lean", "-j1", "-M", "5200", "-DwarningAsError=true",
+    code = command(name, ["lake", "env", "lean", "-j1", "-M", "5200", "-DwarningAsError=true",
                           name + ".lean"], 1500)
+    if code:
+        return code
+    message = (RESULTS / (name + ".stdout")).read_text(encoding="utf-8", errors="replace")
+    theorem = name + ".checkpoint"
+    found = re.search(re.escape("'" + theorem + "'") + r" depends on axioms:\s*\[([^]]*)\]", message)
+    if found:
+        axioms = {entry.strip() for entry in found[1].split(",") if entry.strip()}
+    else:
+        assert "'" + theorem + "' does not depend on any axioms" in message, theorem
+        axioms = set()
+    assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, (theorem, axioms)
+    record(name + ".audit.json", {"theorem": theorem, "axioms": sorted(axioms), "endpoint": endpoint,
+                                  "mode": mode, "start": start, "width": width, "blocks": blocks,
+                                  "exact_delta": delta})
+    return 0
 
 
 def check():
@@ -174,11 +216,20 @@ def check():
             built.append((endpoint, problem))
     if len(built) != 2:
         raise SystemExit(1)
+    prepared = []
+    for endpoint, problem in built:
+        label = f"OMAReductions.W844Prepared{endpoint}"
+        if command(f"build-prepared-{endpoint}", ["lake", "build", label], 360) == 0:
+            prepared.append(endpoint)
     audit = "\n".join("import OMAReductions." + module(problem) for _, problem in built)
+    audit += "".join(f"\nimport OMAReductions.W844Prepared{endpoint}" for endpoint in prepared)
     theorem_names = []
     for endpoint, problem in built:
         ns = f"W844MiddlePartitions{endpoint}.W844MiddleExact"
         theorem_names += [ns + ".chunk_rank", ns + ".fastSweepSlices_eq", "OMA." + module(problem) + ".main"]
+    for endpoint in prepared:
+        ns = f"W844MiddlePartitions{endpoint}.Prepared"
+        theorem_names += [ns + ".evaluate_eq", ns + ".run_eq"]
     audit += "\n\n" + "\n".join("#print axioms " + name for name in theorem_names) + "\n"
     (FORMAL / "SlicesAudit.lean").write_text(audit, encoding="utf-8")
     if command("axiom-audit", ["lake", "env", "lean", "SlicesAudit.lean"], 300):
@@ -192,11 +243,15 @@ def check():
         assert match, name
         axioms = {a.strip() for a in match[1].split(",")}
         assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, (name, axioms)
-    failures = []
+    save("evaluator-theorems")
+    failures = [(endpoint, "Prepared build") for endpoint, _ in built if endpoint not in prepared]
     for endpoint, problem in built:
-        for mode in ("Sliced", "Original"):
-            if benchmark(endpoint, mode, problem):
+        modes = ("Prepared", "Sliced", "Original") if endpoint in prepared else ("Sliced", "Original")
+        for mode in modes:
+            code = benchmark(endpoint, mode, problem)
+            if code:
                 failures.append((endpoint, mode))
+            save(f"checkpoint-{endpoint}-{mode.lower()}")
     if failures:
         raise SystemExit(str(failures))
 
