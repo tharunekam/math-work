@@ -148,6 +148,53 @@ function spectralGapChecks() {
   return {vectors,equalityOnThree};
 }
 
+function slotStatistics() {
+  let slots=0,faceTypes=0,vertexDegrees=0;
+  for(let n=3;n<=8;n++){
+    const C=cube(n),choices=200;
+    let state=127+13*n;
+    const sample=k=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return Math.floor(k*state/2**32);};
+    for(let h=0;h<choices;h++){
+      const partner=C.edges.slice(0,n).map((e,i)=>h===0?(i+1)%n:sample(n)),
+        signs=partner.map(()=>sample(2)?1:-1);
+      let mutual=0, oneWay=0;
+      for(let i=0;i<n;i++){
+        const j=partner[i];
+        if(i===j)continue;
+        if(partner[j]===i){if(i<j){signs[j]=-signs[i];mutual++;}}
+        else oneWay++;
+      }
+      const signed=(x,i)=>signs[i]*character(x,(C.vertices-1)^(1<<i)^(partner[i]===i?0:(1<<partner[i])));
+      const H=C.edges.map(e=>(1+signed(e.x,e.i))/2);
+      const patterns=[0,0,0,0,0,0];
+      for(const f of C.faces) {
+        const w=total(f,H);
+        const index=w===2?(H[f[0]]===H[f[1]]?2:3):w===3?4:w===4?5:w;
+        patterns[index]++;faceTypes++;
+      }
+      check(patterns[0]+patterns[5]===0,"slot complete and empty avoidance");
+      check(patterns[2]===mutual*C.vertices/4 && patterns[1]===oneWay*C.vertices/8 &&
+        patterns[4]===patterns[1],"slot square-type classification");
+      let sum=0, sq=0, third=0;
+      for(let x=0;x<C.vertices;x++){
+        let D=0,T=0;
+        for(let i=0;i<n;i++){
+          D+=signed(x,i);
+          const j=partner[i];
+          if(j===i)T+=signs[i]*character(x,1<<i);
+          else if(partner[j]!==i)T+=signs[i]*character(x,(1<<i)|(1<<j));
+        }
+        check(character(x,C.vertices-1)*D===T,"degree polynomial");
+        sum+=D;sq+=D**2;third+=D**3;vertexDegrees++;
+      }
+      check(sum===0 && sq===C.vertices*(n-2*mutual),"exact degree variance");
+      if(n>6)check(third===0,"odd moment cancellation");
+      slots++;
+    }
+  }
+  return {slots,faceTypes,vertexDegrees};
+}
+
 const simple=census(3,1), pairs=new Set();
 for (const H of simple.binary) for (const J of simple.binary) pairs.add(encode(H.map((a,e)=>a+J[e]),3));
 const reports=Array.from({length:6},(_,j)=>census(2,j+1).report);
@@ -162,4 +209,4 @@ for(const {x,i} of C.edges) {
 const example=P.map((p,e)=>p+Q[e]);
 verify(C,2,example);check(!pairs.has(encode(example,3)),"triangle needs an odd face");
 console.log(JSON.stringify({census:reports,triangle:{n:3,k:2,loads:example},
-  constructed:largeChecks(),spectralGap:spectralGapChecks()},null,2));
+  constructed:largeChecks(),spectralGap:spectralGapChecks(),slotStatistics:slotStatistics()},null,2));

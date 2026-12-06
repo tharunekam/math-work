@@ -55,3 +55,19 @@ There is a sharp estimate for real physical arrays, before the integrality and c
 Indeed at a character with \(m\) outside directions the contribution of its coordinate vector \(a\) to the unnormalized sum of squared pair residuals is
 \(4\sum_{i<j}(a_i+a_j)^2=4[(m-2)\sum_i a_i^2+(\sum_i a_i)^2]\).
 For \(m=1\) everything lies in the kernel. When \(m=2\) the squared norm orthogonal to the skew line is \((a_1+a_2)^2/2\). For \(m\ge3\) the parenthesis bounds the squared norm of every coefficient vector. Summing Parseval and inserting the two normalization factors gives (5). For \(n\ge3\) any nonzero sum-zero vector on the three outside coordinates of one character attains equality. Estimate (5) controls distance to the real solution space. The integer construction above uses an array satisfying (1) exactly.
+
+## Counts of the square types and degree tails in each output
+
+For \(n\ge3\), draw an arrow \(i\to j\) for each row choosing a partner in a given output slot. Let \(m\) be its number of mutual pairs and \(u\) its number of one-way arrows. On the \(m\) mutual direction pairs every square has two parallel retained edges. On the \(u\) one-way pairs every square has odd size, with sizes one and three equally frequent, since the constant pair's sign is a nonconstant character on the remaining \(n-2\) directions. On every other pair each direction contributes one edge, so the two retained edges are adjacent. Thus every output has fraction at least \(1-2/(n-1)\) of its squares of the adjacent-two type.
+
+Write \(D(x)\) for retained degree in this output, and \(N=n-2m\). Multiplying \(2D(x)-n\) by the full parity character leaves a sum \(T\) of signed \(\chi_i(x)\) for unpartnered rows and signed \(\chi_i(x)\chi_j(x)\) for one-way arrows. Mutual contributions cancel. These \(N\) monomials are distinct and orthogonal, and signed degree has mean zero, whence \(\operatorname{Var}(D)=N/4\).
+
+Under a uniform vertex, the \(N\) signs in \(T\) are independent fair signs except for a single product relation on each directed cycle of length at least three. Indeed, after dropping mutual edges each weak component is a tree or a unicyclic graph. In a tree the edge products are jointly uniform, as a root bit and all edge products determine every bit uniquely. If a root has an unpartnered row, its vertex bit provides exactly the additional independent sign. There cannot be two such roots in one component. A unicyclic component has no unpartnered vertex and has just the product constraint on the cycle. Different components use disjoint independent vertex bits.
+
+For any real \(t\) a length-\(l\) cycle contributes \(\cosh(t)^l(1\pm\tanh(t)^l)\) to the moment generating function. Its absolute upper bound is \(\cosh(2t)^{l/2}\le\exp(lt^2)\), using \(1+|u|^l\le(1+u^2)^{l/2}\) for \(l\ge2\). The independent signs also meet this bound. Thus if \(N>0\),
+\[
+       \Pr_x(|D(x)-n/2|\ge s)\le 2\exp(-s^2/N).
+\]
+When \(N=0\), every degree is exactly \(n/2\).
+
+There is also a limiting degree law. Whenever \(N\to\infty\), the empirical distribution of \((2D-n)/\sqrt N\) converges to the standard normal. First take \(T/\sqrt N\). Its characteristic function is that of \(N\) independent signs times the factors \(1\pm(i\tan(t/\sqrt N))^l\) for the cycles. At fixed \(t\) these have combined deviation \(o(1)\) from one, because there are at most \(N/3\) cycles and every \(l\ge3\). So \(T/\sqrt N\) has the normal limit. Its even moments converge by the uniform exponential tail just proved and are also the even moments of the normalized signed degree. Every fixed odd moment of the latter is eventually zero: the odd power of the full parity prefactor contributes \(\chi_{[n]}\), orthogonal to every product of that fixed number \(r\) of monomials of degree at most two as soon as \(n>2r\). Convergence of all moments to those of the moment-determinate normal distribution proves the assertion.
