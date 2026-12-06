@@ -25,17 +25,22 @@ const {verifyForcedTree}=require("./verify.cjs");
 const packet=fs.readFileSync(path.join(source,"47-degree-v2.lean"),"utf8");
 if(blob(packet)!=="55cc2f51e4ea2e0e7de456c96ecf1d8aac56a8b6")throw Error("Original packet changed");
 const meta=JSON.parse(fs.readFileSync(path.join(source,"47-degree-v2-cursors.json"),"utf8"));
-const reader=new DegreeReader(packet,meta), verify=verifyForcedTree(), digest=crypto.createHash("sha256");
-const out=process.argv[3]?fs.openSync(process.argv[3],"w"):null;
+const large=process.argv.includes("--large"),cap=large?(1n<<90n)-1n:2147483647;
+const certs=large?JSON.parse(fs.readFileSync(path.join(__dirname,"lucas-90.json"),"utf8")):[];
+const archive=large?require("./verify-primes.cjs").verifyPrimeArchive(certs):null;
+const chooser=large?require("./lucas.cjs").certifiedPrimes():null;
+const reader=new DegreeReader(packet,meta), verify=verifyForcedTree(cap,archive?.prime), digest=crypto.createHash("sha256");
+const outFile=process.argv.slice(3).find(s=>s!=="--large");
+const out=outFile?fs.openSync(outFile,"w"):null;
 try {
-  const reference=lowerForest(reader,math,2147483647,rec=>{
+  const reference=lowerForest(reader,math,cap,rec=>{
     const t=rec.threshold;
     const row=t?[t.q,t.mersenne,t.charges.map(a=>a.q),rec.children.map(a=>String(a.b))]:null;
     const line=JSON.stringify(row)+"\n";
     digest.update(line);
     if(out!==null)fs.writeSync(out,line);
     verify.consume(row);
-  });
+  },chooser?.prime);
   const independent=verify.finish();
   if(reference.reachable!==independent.states||reference.forced_edges!==independent.edges||
     reference.priced!==independent.priced||reference.terminal!==independent.terminal||

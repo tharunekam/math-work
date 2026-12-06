@@ -2,7 +2,7 @@
 
 // Rebuild the necessary witness from proposed cutoff and prime lists only.
 // This module does not import or inspect W114's decoder, accepted prices or cutoffs.
-function verifyForcedTree(primeLimit = 2147483647) {
+function verifyForcedTree(primeLimit = 2147483647, external = null) {
   const primeCache = new Map();
   const distinct = new Set();
   const S = 1n << 100n;
@@ -11,6 +11,7 @@ function verifyForcedTree(primeLimit = 2147483647) {
   const demand = (v, s) => { if (!v) throw Error(s); };
   function isPrime(q) {
     demand(2n <= q && q <= BigInt(primeLimit), "Prime outside deterministic bound");
+    if (external) {if (!primeCache.has(q)) primeCache.set(q,external(q));return primeCache.get(q);}
     const n=Number(q);
     if (primeCache.has(n)) return primeCache.get(n);
     let yes=(n===2||n%2!==0);
@@ -57,7 +58,7 @@ function verifyForcedTree(primeLimit = 2147483647) {
     }
     let den=1n, num=0n;
     if(exponent!==null) {
-      demand(Number.isInteger(exponent)&&2<=exponent&&exponent<=31,"Exponent obstruction out of range");
+      demand(Number.isInteger(exponent)&&2<=exponent&&exponent<=89,"Exponent obstruction out of range");
       const m=(1n<<BigInt(exponent))-1n;
       demand(q<=m && isPrime(m) && ![23n,137n,547n].includes(m),"Invalid Mersenne obstruction");
       den=3n*((1n<<BigInt(exponent))-2n);num=8n;
