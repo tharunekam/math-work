@@ -1532,11 +1532,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          repo="repos/$GITHUB_REPOSITORY/actions/runs/47647978404"
+          repo="repos/$GITHUB_REPOSITORY/actions/runs/47655824563"
           gh api "$repo" > previous-run.json
           gh api "$repo/jobs?per_page=100" > previous-jobs.json
-          if jq -e '.head_sha=="e07d3bd03d0a2e2193d81fc223b58ce8f164c9ac" and .status=="queued"' previous-run.json >/dev/null &&
-             jq -e '([.jobs[]|select(.id==146077240096 and .name=="optimal_cutoffs" and .status=="queued" and (.runner_id//0)==0)]|length)==1 and ([.jobs[]|select(.status=="in_progress" or (.runner_id//0)!=0)]|length)==0' previous-jobs.json >/dev/null; then
+          if jq -e '.head_sha=="1e0cf0f8bec125810e5f0f321349f0497172b3cd" and .status=="queued"' previous-run.json >/dev/null &&
+             jq -e '([.jobs[]|select(.id==146101865302 and .name=="optimal_cutoffs" and .status=="queued" and (.runner_id//0)==0)]|length)==1 and ([.jobs[]|select(.status=="in_progress" or (.runner_id//0)!=0)]|length)==0' previous-jobs.json >/dev/null; then
             gh api --method POST "$repo/cancel" || true
           fi
       - name: Preserve original byte hashes and enable long paths
@@ -1639,12 +1639,16 @@ jobs:
           module="$(cat ../results/last-canonical-import.txt)"
           lake build "$module" > ../results/imports.log 2>&1 || { tail -80 ../results/imports.log; exit 1; }
           tail -15 ../results/imports.log
+      - name: Check the attained sharp price horizon and both closed prime-383 branches
+        run: python3 work/research/math-fleet/workers/w406/positive/prime61/prime383/check.py "$GITHUB_WORKSPACE"
       - name: Compile and reimport the original-target implications and four-child equivalence
+        if: always() && hashFiles('results/last-canonical-import.txt') != ''
         run: python3 work/research/math-fleet/workers/w406/positive/prime61/check_forced383.py "$GITHUB_WORKSPACE"
       - name: Check the two exact minimum-cardinality theorems and inspect their kernel axioms
+        if: always() && hashFiles('results/forced383-native.json') != ''
         run: python3 work/research/math-fleet/workers/w406/positive/prime61/check_outer_minimum.py "$GITHUB_WORKSPACE"
       - name: Persist per-module commands, diagnostics and kernel axiom reports
-        if: always() && hashFiles('results/forced383-native.json') != ''
+        if: always() && (hashFiles('results/forced383-native.json') != '' || hashFiles('results/prime383-native.json') != '')
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1655,7 +1659,7 @@ jobs:
           import base64,json,os,pathlib,subprocess,sys
           results=pathlib.Path("results")
           files={name:(results/name).read_text(encoding="utf-8-sig") for name in
-                 ("forced383-native.json","minimum-outer-native.json","nine-optima.log","lean-version.txt","source-hashes.json","mathlib.sha")
+                 ("prime383-native.json","forced383-native.json","minimum-outer-native.json","nine-optima.log","lean-version.txt","source-hashes.json","mathlib.sha")
                  if (results/name).is_file()}
           receipt={"source":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"files":files}
           data=(json.dumps(receipt,indent=2,ensure_ascii=False)+"\n").encode()
