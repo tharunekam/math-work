@@ -19,7 +19,7 @@ SPEC.loader.exec_module(CHECKER)
 CHECKER.PINNED = {
     "research/math-fleet/workers/w58/certificates/q5/CubeSatAxes.lean": "8279ea481b5c9816b6e7742ff9576cfcddf8fbbf",
     "research/math-fleet/workers/w58/certificates/q5/CubeSatRup.lean": "e74b07cbf89f1222393d0e32aecd11fcaaa3fd7a",
-    "research/math-fleet/workers/w58/certificates/no_two_disjoint/NoTwoIncidenceCNF.lean": "edf12eceb59a092699ce1c0c8441b0cfe98f2b37",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/NoTwoIncidenceCNF.lean": "bc929cdd0939c4a149d31e5d13a674046002f00b",
     "research/math-fleet/workers/w58/certificates/no_two_disjoint/LocalRup.lean": "012cca2929c0e9196ac566630fac310e40795322",
     "research/math-fleet/workers/w58/certificates/no_two_disjoint/NoTwoIncidenceQ4.lean": "f1833fd8f77c3d354694c6caae2d9e15bfdf316f",
     "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean": "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",

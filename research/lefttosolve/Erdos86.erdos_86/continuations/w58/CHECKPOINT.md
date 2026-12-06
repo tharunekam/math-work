@@ -507,3 +507,7 @@ Exclusive worker and verifier writes are released for the already designated act
 ## Uniform rooted edge and empty-square prices
 
 For every increasing radius the rooted local objective converges to the unrestricted limiting edge-density-minus-vacancy objective uniformly in all real prices. For every fixed radius and fixed nonnegative price, the balanced block construction still yields a strictly superhalf local price throughout a ball. The finite coupling bound, its price-uniform tails, and the distinction between compatible and arbitrary direction weights are in [rooted_price_transfer.md](rooted_price_transfer.md). The exact replay passed all 185,728 Q3 marked cases, 21 signed price comparisons and every Q8–Q12 lifted local-square check. A proof that one fixed price caps the unrestricted limit at one half remains open.
+
+## 2026-12-06 04:40 UTC — graph-to-CNF repair and five-cube finite table
+
+Pinned run 47605539602 verified six Lean modules and 21 permitted axiom reports, including KernelRup.sound and five neighbor-degree results. NoTwoIncidenceCNF stopped at lines 108 and 306. The repaired source unfolds the decidable face-total predicate and makes the edge-to-numbered-endpoints map explicit. The Q4 graph theorem awaits the rerun. The five-cube table now has independent coverage of 8,192 relative encodings and 2,025 incompatible layer pairs. Its Lean reduction and the graph-to-encoding transfer remain open. The upstream Erdős 86 root still has one placeholder.
