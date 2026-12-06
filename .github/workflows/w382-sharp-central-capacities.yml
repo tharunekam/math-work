@@ -1,0 +1,68 @@
+name: Verify three sharp 45-site capacities conditioned on physical central supports
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-sharp-central-capacities.yml'
+      - 'research/math-fleet/workers/w382/boundary/CentralCapacity.lean'
+      - 'research/math-fleet/workers/w382/boundary/check_sharp_central_capacities.py'
+      - 'research/math-fleet/workers/w382/boundary/matrix/central-compatibility/sharp-capacities/**'
+permissions:
+  contents: read
+jobs:
+  cases:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        core: [7, 551, 263719]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/segments
+            research/math-fleet/workers/w382/search
+            research/math-fleet/workers/w382/pages
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the exact native Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641
+          python3 -m py_compile current/research/math-fleet/workers/w382/boundary/check_sharp_central_capacities.py
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          rm lean.tar.zst
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Verify all resolution pivots and their physical interpretation
+        run: python3 current/research/math-fleet/workers/w382/boundary/check_sharp_central_capacities.py build prior/research/math-fleet/workers/w128 "$W382_LEAN" ${{ matrix.core }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sharp-central-capacity-${{ matrix.core }}
+          path: |
+            build/CentralCapacity*
+            build/SharpCore*
+            build/CentralRef*
+            build/CentralFibre*
+            build/Fibre*
+            build/*.command
+            build/*.log
+            build/*.jsonl
+          retention-days: 30

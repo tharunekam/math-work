@@ -14,7 +14,7 @@ DATA = HERE / "matrix/central-compatibility/fibre-resolution"
 MANIFEST = json.loads((DATA / "manifest.json").read_bytes())
 
 
-def prepare(build, prior, executable):
+def prepare(build, prior, executable, module="CentralFibre"):
     stock, version, restore = configure(build, prior, executable)
     staged = set()
 
@@ -28,15 +28,15 @@ def prepare(build, prior, executable):
         for dependency in stock.imports(origin):
             copy(dependency)
 
-    copy("CentralFibre")
-    restore("CentralFibre")
+    copy(module)
+    restore(module)
     return stock, version
 
 
-def check_case(build, stock, identifier):
-    record = json.loads((DATA / (identifier+".json")).read_bytes())
+def check_case(build, stock, identifier, data=DATA):
+    record = json.loads((data / (identifier+".json")).read_bytes())
     core, demand, candidates = record["core"], record["demand"], record["completions"]
-    assert 0 <= core < 2**45 and demand in (20, 21)
+    assert 0 <= core < 2**45 and demand in (20, 21, 22)
     tags, rows = formula(45, demand, [])
     edges = {}
     for edge in record["edges"]:
@@ -55,7 +55,7 @@ def check_case(build, stock, identifier):
     rows.extend((("excluded", m), [-j-1 for j in range(45) if m >> j & 1]) for m in masks)
     formula_digest = hashlib.sha256(dimacs(tags, rows)).hexdigest()
     assert formula_digest == record["dimacs_sha256"] and len(rows) == record["inputs"]
-    raw = (DATA/(identifier+".varints")).read_bytes()
+    raw = (data/(identifier+".varints")).read_bytes()
     assert len(raw) == record["bytes"] and hashlib.sha256(raw).hexdigest() == record["sha256"]
     chains = list(decode(raw))
     assert len(chains) == record["derived"]
