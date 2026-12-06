@@ -20,7 +20,14 @@ theorem piece_eq (mask positive negative w a b A S : ℕ) :
   unfold piece pieceSlices
   have spec (m n : ℕ) (bound : n ≤ 524286) :
       chunkExact m n = W844.PrefixSlices.rank m n := chunk_rank m n bound
-  exact W844.JoinedSlices.joined_weighted chunkExact 524286 spec _ _ _ _ _ _ _ (chunkExact_zero _)
+  let u := cut w a b (A+S)
+  let v := cut w a b A
+  have transported := W844.JoinedSlices.joined_weighted chunkExact 524286 spec mask S
+    (cutCountE positive a u) (cutCountE negative a u) (fun n => target w n - A)
+    (ivalA positive u v) (ivalA negative u v) (chunkExact_zero mask)
+  simp only [W844.PrefixSlices.weighted_correct chunkExact 524286 spec] at transported
+  simp only [W844MiddlePartitions3.Slices.weighted_correct chunkExact 524286 chunk_rank]
+  exact transported
 
 noncomputable def evaluate (y A S : ℕ) : List PrimeRow → ℕ → ℤ
   | [], _ => 0
