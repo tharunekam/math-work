@@ -18,8 +18,10 @@ def main(workspace):
     modules.append((worker / "HorizonFreePrice.lean", "MathFleet/W406/HorizonFreePrice"))
     modules.extend((forced / (name + ".lean"), "MathFleet/W406/" + name)
                    for name in ("NecessaryCutoff", "PrimeCertificates", "PathPrimes", "Depth42"))
+    modules.extend((forced / "optimal-width" / (name + ".lean"), "MathFleet/W406/" + name)
+                   for name in ("FirstSix", "RegisteredFuel"))
     commands = []
-    report = {"scope": "Forty-three necessary levels for every witness at the original prime-47 state",
+    report = {"scope": "Forty-three necessary levels at the prime-47 state and forty-four at the registered prime-43 state, with six forced immediate successors",
               "source_commit": os.environ["GITHUB_SHA"], "run": os.environ["GITHUB_RUN_ID"],
               "donor_commit": "65636a5254d440b7e5af90fe02a3531c0cb5b653", "commands": commands}
 
@@ -43,8 +45,10 @@ def main(workspace):
                 "MathFleet.W406.ForcedForest.mersennePrice",
                 "MathFleet.W406.ForcedForest.cutoffFromBudget",
                 "MathFleet.W406.PrimeCertificates.certify",
-                "MathFleet.W406.UnavoidableDepth.minimumFuel"]
-    audit = "import MathFleet.W406.Depth42\n" + "".join("#print axioms " + n + "\n" for n in theorems)
+                "MathFleet.W406.UnavoidableDepth.minimumFuel",
+                "MathFleet.W406.UnavoidableFirstRow.necessarySix",
+                "MathFleet.W406.RegisteredFuel.necessaryFuel"]
+    audit = "import MathFleet.W406.RegisteredFuel\n" + "".join("#print axioms " + n + "\n" for n in theorems)
     (formal / "AuditW406Depth42.lean").write_text(audit, encoding="utf-8")
     stdout = run(["lake", "env", "lean", "-DwarningAsError=true", "AuditW406Depth42.lean"])
     checked = {}
