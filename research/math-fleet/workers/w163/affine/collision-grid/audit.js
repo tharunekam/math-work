@@ -33,6 +33,12 @@ function audit() {
     }
     for(const [a,c] of pairs(A))for(const b of B)add(a,b,c,b,alpha(a,c));
     for(const a of A)for(const [b,d] of pairs(B))add(a,b,a,d,beta(b,d));
+    check(2*E.size>=S.size*(A.length+B.length-1)-P.length,"degree lower bound");
+    const degrees=new Map([...S.keys()].map(s=>[s,0]));
+    for(const k of E.keys()){const [u,v]=k.split(",").map(Number);degrees.set(u,degrees.get(u)+1);degrees.set(v,degrees.get(v)+1)}
+    const count=new Map([...S.keys()].map(s=>[s,0]));
+    for(const [a,b] of P)count.set(a^b,count.get(a^b)+1);
+    for(const [s,d] of degrees)check(d>=A.length+B.length-count.get(s)-1,"pointwise degree bound");
     const nv=P.length+E.size,piv=new Map();let consistent=true;
     for(const [i,j,g,k] of rows){
       let x=(1n<<BigInt(i))^(1n<<BigInt(j))^(1n<<BigInt(P.length+g)),rhs=k;

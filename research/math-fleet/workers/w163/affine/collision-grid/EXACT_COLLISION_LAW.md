@@ -61,7 +61,11 @@ Every such edge is counted at both endpoints and only once by direction. Consequ
 
 E = (1/2) Σ_{δ≠0}|U_δ|.
 
-There is no hidden rank parameter left. The injective formula and periodic factorization follow immediately by counting D and S. Also for every s∈S and representation s=a+b, its image neighbors include (A+b)∪(a+B) minus s. In particular the minimum degree is at least max(|A|,|B|)−1 and E≥n(max(|A|,|B|)−1)/2. A sharper growth estimate must exploit the distribution of these sumset neighborhoods and the number of internally compatible pairs, or deliberately select graph switches outside all forbidden orbits. Merely inducing repeated-sum inconsistency within an actual shared template cannot work.
+There is no hidden rank parameter left. The injective formula and periodic factorization follow immediately by counting D and S. Also for every s∈S and representation s=a+b, its image neighbors include (A+b)∪(a+B) minus s. In fact, if r_s is the number of representations of s as a+b, then the intersection (A+b)∩(a+B) has cardinality exactly r_s: the intersection points are in bijection with pairs (a',b') with a'+b'=s, by (a',b')↦a'+b=a+b'. Thus each represented neighborhood has size |A|+|B|−r_s−1 (the center s is excluded). The union over all representations has at least this size. Summing degrees and using Σ_s r_s=|A||B| gives the sharp bound
+
+    2E ≥ n(|A|+|B|−1)−|A||B|.
+
+Equality holds iff the union (A+b)∪(a+B) depends only on s=a+b. In particular it holds for injective sum maps, common full-period pairs with injective quotient sum maps, and A contained in a translate of a subspace B. Writing Δ_s for the excess of the actual degree over |A|+|B|−r_s−1, we obtain the exact slack identity 2E=n(|A|+|B|−1)−|A||B|+Σ_s Δ_s. Consequently the unbiased mixed compatibility exponent E−n+1 is at least (n(|A|+|B|−3)−|A||B|+2)/2 (and also nonnegative). The lower bound uses no compatibility hypothesis; it is an exact count of the image graph's neighborhoods. A sharper growth estimate must exploit the distribution of these sumset neighborhoods and the number of internally compatible pairs, or deliberately select graph switches outside all forbidden orbits. Merely inducing repeated-sum inconsistency within an actual shared template cannot work.
 
 ## 5. Verification status
 
