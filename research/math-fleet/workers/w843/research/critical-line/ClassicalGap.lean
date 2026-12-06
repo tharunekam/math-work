@@ -1,5 +1,6 @@
 import OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1
 import DensityTail
+import IntegerWindow
 
 namespace Fleet687.ClassicalGap
 
@@ -32,6 +33,10 @@ theorem registered_gap : OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1.H1 := by
   refine ⟨p, prime, above, ?_⟩
   simpa only [one_pow, one_mul] using natural_power_bound (a := 5) (b := 8) (by decide) short
 
+theorem registered_mass : OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R1.H1 :=
+  registered_mass_of_real_window (positive_mass_and_prime.mono fun _ hm => hm.1)
+
+#print axioms registered_mass
 #print axioms positive_mass_and_prime
 #print axioms registered_gap
 

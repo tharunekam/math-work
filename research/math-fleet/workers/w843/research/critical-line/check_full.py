@@ -117,6 +117,7 @@ def main():
     for key, tag in [
         ("Erdos687.erdos_687.parts.iii.R3", "registered_grandparent"),
         ("Erdos687.erdos_687.parts.iii.R3.H1.R1", "registered_parent"),
+        ("Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R1", "registered_mass_parent"),
     ]:
         inp = canonical / "reductions" / (key + ".lean")
         data = inp.read_bytes()
@@ -139,7 +140,7 @@ def main():
     subprocess.run([sys.executable, "-I", str(critical / "build_phases.py"), str(original),
                     str(critical / "LargeScales.lean.inc"), str(generated / "CanonicalPhases.lean")], check=True)
     subprocess.run(["node", str(critical / "build_complete.mjs"), str(original), str(generated)], check=True)
-    for name in ("ExponentPairs", "Normalized", "AllScales", "ClassicalGap"):
+    for name in ("ExponentPairs", "Normalized", "AllScales", "IntegerWindow", "ClassicalGap"):
         (generated / (name+".lean")).write_bytes((critical / (name+".lean")).read_bytes())
     for name, entry in plan["modules"].items():
         path = generated / (name+".lean")
@@ -152,7 +153,7 @@ def main():
             continue
         if re.search(r"\b(sorry|admit|axiom|native_decide|implemented_by|unsafe)\b", remove_comments(path.read_text())):
             raise ValueError("unexpected proof directive in " + name)
-        strict = name in {"ExponentPairs", "Normalized", "AllScales", "ClassicalGap"}
+        strict = name in {"ExponentPairs", "Normalized", "AllScales", "IntegerWindow", "ClassicalGap"}
         log = compile_source(name, path, generated, strict)
         if name in ok:
             inspect_axioms(name, log, entry["proofs"])
@@ -162,6 +163,19 @@ def main():
     save()
     if ledger["exit"]:
         raise RuntimeError("registered five-eighths gap has not been accepted")
+    audit = subprocess.run(["lean", "-j1", str(critical / "SourceClosure.lean")], env=env, capture_output=True)
+    raw = audit.stdout + audit.stderr
+    (results / "source-closure.log").write_bytes(raw)
+    rows = [json.loads(line[len(b"W843-CLOSURE "):]) for line in raw.splitlines() if line.startswith(b"W843-CLOSURE ")]
+    roots = {"Fleet687.ClassicalGap.registered_gap", "Fleet687.ClassicalGap.registered_mass"}
+    summary = {"exit": audit.returncode, "sha256": sha256(raw).hexdigest(), "constants": len(rows),
+               "all_roots": roots <= {row["name"] for row in rows},
+               "missing_ranges": sum(row["span"] is None for row in rows),
+               "opaque_or_theorem_without_value": [row["name"] for row in rows
+                   if row["kind"] in ("axiom", "opaque", "theorem") and not row["hasValue"]],
+               "scope": "Build audit only. Source ranges alone do not account for parsing or tactic prerequisites."}
+    (results / "source-closure-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print("Independent source-closure audit", summary["exit"], summary["constants"], flush=True)
 
 
 if __name__ == "__main__":

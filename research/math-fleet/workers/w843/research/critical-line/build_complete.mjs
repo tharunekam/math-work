@@ -54,6 +54,8 @@ function criticalAssembler(source) {
    have : (2:ℝ)*τ^10 = 2*t^2 := by rw [← j]; ring
    rw [this]; linarith
   simpa only [j] using w843_dirichlet Kpos estimate F lim`);
+  zeta=one(zeta,' have K:t ≤ å N:=by',' have base_le_root:t ≤ å N:=by');
+  zeta=one(zeta,'   exact Ἴ q K\n','   exact Ἴ q base_le_root\n');
   let tail=piece('lemma agn {t:ℝ}','\nend É',dn);
   tail=tail.replace('lemma agn {t:ℝ}','lemma w843_zeta_log_bound {K t:ℝ} (Kpos : 1 ≤ K) (estimate : W843DyadicBound K)');
   tail=tail.replace('200*t^((5:ℕ)⁻¹:ℝ)','(4*K+6)*t^((1351:ℝ)/8200)').replace('have h:=ade D','have h:=w843_truncated_zeta Kpos estimate D');
@@ -136,7 +138,7 @@ const baseline = readFileSync(baselinePath,'utf8');
 const critical = criticalAssembler(source).replace('\nend É\nend\n',
   '\n'+globalCritical(source)+'\n\n#print axioms w843_dyadic_exists\n#print axioms w843_dirichlet\n#print axioms w843_truncated_zeta\n#print axioms w843_zeta_log_bound\n#print axioms w843_critical_33_200\n\nend É\nend\n');
 const tail = densityTail(baseline);
-const expected = {'CriticalLine.lean':'4254b53a342badb9bd1bb2d3e077c8308ad9d1fa4d728fe6b7d3d8901982c796',
+const expected = {'CriticalLine.lean':'45f59da4032eb2c4fc8786f7d39d75b64aa8d46295a2bbcedbc5f6f669030ecd',
                   'DensityTail.lean':'4c2f3c26e60d8d37ca2e2111fde28a0c686d3687b0db3d0ec34b1bb9205e4a6f'};
 for (const [name, contents] of Object.entries({'CriticalLine.lean':critical,'DensityTail.lean':tail})) {
   if (hash(contents) !== expected[name]) throw Error('source digest mismatch '+name);
