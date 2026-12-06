@@ -31,7 +31,8 @@ theorem gap_shorten (t g q : Nat) (qg : q≤g) (deep : Gap t g) : Gap t q := by
   exact ⟨x,law,on,fun i lo hi=>off i (by omega) hi,dead⟩
 
 theorem gap_lt (t g : Nat) (deep : Gap t g) : g<2*t := by
-  by_contra wide
+  apply Classical.byContradiction
+  intro wide
   have moved := (gap_iff_pulse t (2*t) 0 (by omega)).mp (gap_shorten t g (2*t) (by omega) deep)
   obtain ⟨x,law,seed,blank⟩:=moved
   have on:=(left_edge x seed law t).1

@@ -17,7 +17,8 @@ theorem beyond_clock (x : Nat→Int→Bool) (seed : leftSeed x) (law : RuleLaw x
   have old : 8*P*(H+2)≤a := age
   have bs:=base x seed law
   have chain:=site_chain x law
-  by_contra missing
+  apply Classical.byContradiction
+  intro missing
   have blank (j : Nat) (large : K≤j) : f j=false := by
     cases bit : f j with
     | false => rfl
@@ -95,7 +96,9 @@ theorem beyond_log (x : Nat→Int→Bool) (seed : leftSeed x) (law : RuleLaw x)
     8*P*(5*s+8*P+8) ≤ (8*M)*(15*M) := Nat.mul_le_mul p1 p2
     _ = (8*15)*(M*M) := by ac_rfl
     _ ≤ 128*(M*M) := Nat.mul_le_mul_right (M*M) (by decide)
-  exact beyond_clock x seed law a (5*s) (by omega)
+  apply beyond_clock x seed law a (5*s)
+  change 8*P*(5*s+8*P+8)≤a
+  exact product.trans (eq ▸ age)
 
 end Rule30VacuumGap
 #print axioms Rule30VacuumGap.beyond_clock

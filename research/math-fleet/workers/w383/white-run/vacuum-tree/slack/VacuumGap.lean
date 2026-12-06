@@ -47,7 +47,8 @@ theorem vacuum_gap (x : Nat→Int→Bool) (law : RuleLaw x) (t s g : Nat) (pin :
       apply gap <;> omega
     · rfl
   obtain ⟨j,lo,on⟩:=beyond_log y seed yl t s hs age
-  by_contra weak
+  apply Classical.byContradiction
+  intro weak
   have equal:=right_cone y translated yl shifted (-(g:Int)) initial t ((j:Int)-(t:Int)) (by omega)
   have off : translated t ((j:Int)-(t:Int))=false := dead _
   rw [on,off] at equal
