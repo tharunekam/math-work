@@ -27,11 +27,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git -C receipts fetch --depth=1 origin 9497914794616955de9c3f681ff2efd0b877f506
+          git -C receipts fetch --depth=1 origin 11974536016c8c3cc7c090ca1d2694c1af140c35
           src="receipts/research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep"
-          git -C receipts show "9497914794616955de9c3f681ff2efd0b877f506:research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/generate-lucas-44.py" > "$src/generate-lucas-44.py"
+          git -C receipts show "11974536016c8c3cc7c090ca1d2694c1af140c35:research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/generate-lucas-44.py" > "$src/generate-lucas-44.py"
+          git -C receipts show "11974536016c8c3cc7c090ca1d2694c1af140c35:research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/LowerOrdinary44.lean" > "$src/LowerOrdinary44.lean"
           for file in generate-lucas-44.py least44-earlier.json LowerOrdinary44.lean; do
-            want=$(git -C receipts rev-parse "9497914794616955de9c3f681ff2efd0b877f506:research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/$file")
+            want=$(git -C receipts rev-parse "11974536016c8c3cc7c090ca1d2694c1af140c35:research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/$file")
             test "$(git hash-object "$src/$file")" = "$want"
           done
           sudo apt-get update -qq
