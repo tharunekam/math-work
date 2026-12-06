@@ -76,7 +76,7 @@ def run(build,prior,exe):
         "  intro i inside on", "  have h := List.all_eq_true.mp table i (List.mem_range.mpr inside)",
         "  simp [on] at h","  rcases h with h | h | h","  · simpa only [h] using p",
         "  · simpa only [h] using q","  · simpa only [h] using r",
-        f"theorem section {{e : Encoding}} {{ws : List Nat}} (layout : e.verify 0 ws = true)",
+        f"theorem rejectsPage {{e : Encoding}} {{ws : List Nat}} (layout : e.verify 0 ws = true)",
         f"    (clear : filter e.domain e.column {MASK} e.domain rows = 0) : Rejects ws := by",
         "  intro s free p q r member", "  exact excluded free e.domain e.column",
         f"    (Encoding.represents (e.of_verified ws 0 layout member)) {MASK} (retained p q r) rows clear",
@@ -94,7 +94,7 @@ def run(build,prior,exe):
         cols=[sum(((w>>j)&1)<<i for i,w in enumerate(chunk)) for j in range(45)]
         return [f"def words{index} : List Nat := "+str(chunk),
                 f"def enc{index} : Encoding := ⟨{k},{hex(2**k-1)},fun j => "+lookup("j",[hex(c) for c in cols])+"⟩",
-                f"theorem checked{index} : Rejects words{index} := section (e := enc{index}) "
+                f"theorem checked{index} : Rejects words{index} := rejectsPage (e := enc{index}) "
                 "(by decide +kernel) (by decide +kernel)"]
     count=(len(words)+PAGE-1)//PAGE
     def group(start):
