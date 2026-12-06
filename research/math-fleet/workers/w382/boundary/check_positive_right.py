@@ -89,7 +89,7 @@ def run(build, prior, executable, fixture):
         f"    (score_valid (refined_oracle interval {depth})) rows closed", "", "end "+space, ""]
     (build/(module+".lean")).write_text("\n".join(lines),encoding="utf-8",newline="\n")
     stock.kernel(build,module)
-    names=[("SuffixSearch","Erdos142Interval90.SuffixSearch.population_bound"),
+    names=[("PhysicalSuffixSearch","Erdos142Interval90.SuffixSearch.population_bound"),
            ("SuffixCapacity","Erdos142Interval90.SuffixSearch.refined_oracle"),
            ("SuffixBoundTree","Erdos142Interval90.SuffixSearch.BoundTree.oracle"),
            ("PositiveRight","Erdos142Interval90.SuffixSearch.upper_of_contained"),

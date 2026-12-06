@@ -59,7 +59,12 @@ theorem monotone {table n : Nat} (closed : Closed table n) (f g : Nat → Bool)
     table.testBit (mask g 0 n) = true := by
   have grow (k : Nat) (hk : k ≤ n) : table.testBit (mask (splice f g k) 0 n) = true := by
     induction k with
-    | zero => simpa [splice] using seed
+    | zero =>
+      have initial : splice f g 0 = f := by
+        funext i
+        simp [splice]
+      rw [initial]
+      exact seed
     | succ k ih =>
       have prev := ih (by omega)
       have bit : k < n := by omega

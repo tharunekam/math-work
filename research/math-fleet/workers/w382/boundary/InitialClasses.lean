@@ -4,8 +4,8 @@ import PrefixCatalogue
 namespace Erdos142Interval90.Boundary.InitialClasses
 open FourTermInterval FourTermInterval.Capped FourTermInterval.Extrema
 
-def Domain (depth prefix : Nat) : Prop := ∀ s : Nat → Bool, Free s 90 →
-  mask s 0 depth = prefix → count s 0 45 = 21 → count s 0 90 ≤ 40
+def Domain (depth initialWord : Nat) : Prop := ∀ s : Nat → Bool, Free s 90 →
+  mask s 0 depth = initialWord → count s 0 45 = 21 → count s 0 90 ≤ 40
 
 def Certified (classes : List (Nat × Nat)) : Prop := ∀ k ∈ classes, Domain k.1 k.2
 

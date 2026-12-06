@@ -50,11 +50,12 @@ theorem partition_valid {width : Nat} {cs : List Nat} (known : CapsValid cs)
       (bound cs) (fun i => !(m.testBit i)) j (parts n)) := by
   intro s free j n m inside empty
   have total := size n (by omega)
-  have supported (i : Nat) (on : s i = true) : !(m.testBit i) = true := by
+  have supported (i : Nat) (on : s i = true) : Bool.not (m.testBit i) = true := by
     cases h : m.testBit i with
     | false => rfl
     | true => exact False.elim (Bool.noConfusion (on.symm.trans (empty i h)))
-  have result := Erdos142Interval90.Boundary.partition_upper known free supported (parts n) j (by omega)
+  have result := Erdos142Interval90.Boundary.partition_upper
+    (available := fun i => Bool.not (m.testBit i)) known free supported (parts n) j (by omega)
   simpa only [total] using result
 
 def classify (score : Nat → Nat → Nat → Nat) (accept : Nat → Bool)

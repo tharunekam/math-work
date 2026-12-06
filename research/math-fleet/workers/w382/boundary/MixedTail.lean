@@ -18,7 +18,9 @@ theorem progression {tail m b a d : Nat} (positive : 0 < d) (room : a+3*d < 45)
     (s0 : Reason tail m b a) (s1 : Reason tail m b (a+d))
     (s2 : Reason tail m b (a+2*d)) (s3 : Reason tail m b (a+3*d)) : Bounded tail m b := by
   intro u free origin included
-  by_contra many
+  by_cases many : count u 0 22 ≤ b
+  · exact many
+  apply False.elim
   have chosen (i : Nat) (hi : i < 45) (why : Reason tail m b i) : u i = true := by
     by_cases before : i < 22
     · have child : Bounded tail (m ^^^ 2^i) b := by simpa only [Reason,if_pos before] using why

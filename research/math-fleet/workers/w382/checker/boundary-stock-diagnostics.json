@@ -1,0 +1,177 @@
+{
+  "runs": [
+    {
+      "run": 47636268329,
+      "source": "97eb489f6ddfc7616c7dc2d82e79da329332c8c9",
+      "path": ".github/workflows/w382-root-twelve.yml",
+      "job": 146040047702,
+      "compiler": "Lean 4.33.1",
+      "error_excerpt": "AvailabilityCatalogue.lean:58:2: error: Type mismatch: After simplification, term\n  result\n has type\n  count s j n ≤ Erdos142Interval90.Boundary.budget (bound cs) (fun i => !decide (m.testBit i = true)) j (parts n)\nbut is expected to have type\n  count s j n ≤ Erdos142Interval90.Boundary.budget (bound cs) (fun i => !m.testBit i) j (parts n)",
+      "artifacts": [
+        {
+          "name": "root-twelve-22-97eb489f6ddfc7616c7dc2d82e79da329332c8c9",
+          "id": 15984795254,
+          "digest": "sha256:a4859ba1e1e704ca947c723882dff10efba2ba3d6496623d42c2333c401ce174",
+          "bytes": 1464068
+        },
+        {
+          "name": "root-twelve-21-97eb489f6ddfc7616c7dc2d82e79da329332c8c9",
+          "id": 15984780082,
+          "digest": "sha256:7ef69f203c77ded5f8a73275159b2e95078b3f4a54514de1c2eb552b7fb9d986",
+          "bytes": 1727324
+        }
+      ]
+    },
+    {
+      "run": 47625211993,
+      "source": "5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+      "path": ".github/workflows/w382-boundary-22.yml",
+      "job": 146005021437,
+      "compiler": "Lean 4.33.1",
+      "error_excerpt": "BoundaryGeometry.lean:62:14: error: Type mismatch: After simplification, term\n  seed\n has type\n  @Eq Bool (table.testBit (mask f 0 n)) true\nbut is expected to have type\n  @Eq Bool (table.testBit (mask (splice f g 0) 0 n)) true",
+      "artifacts": [
+        {
+          "name": "boundary22-pilot-5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+          "id": 15984018237,
+          "digest": "sha256:475ef317ea3d33ff1a05d751966fce6fbcfbd7e4d0d8e3c880ba29839d8107ff",
+          "bytes": 616355
+        }
+      ]
+    },
+    {
+      "run": 47625212047,
+      "source": "5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+      "path": ".github/workflows/w382-partition21.yml",
+      "job": 146005021884,
+      "compiler": "Lean 4.33.1",
+      "error_excerpt": "Partition21Core.lean:83:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f ≥ 20\n  e ≥ 0\n  e - f ≥ 0\n  d ≥ 0\n  d - f ≥ 0\n  0 ≤ c ≤ 19\n  b ≥ 0\nwhere\n b := ↑a\n c := ↑(budget (bound capacities) (sites (a, i).fst) 0 (parts (a, i).snd))\n d := ↑(budget (bound capacities) (sites a) 0 (parts i))\n e := ↑(count s 0 90)\n f := ↑(count s 45 45)",
+      "artifacts": [
+        {
+          "name": "partition21-pilot-5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+          "id": 15984850620,
+          "digest": "sha256:79d4fce05785e57c35aec1c69b822e11d68cd3551a4b33a0839a20cc101b6d26",
+          "bytes": 5507196
+        }
+      ]
+    },
+    {
+      "run": 47625211982,
+      "source": "5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+      "path": ".github/workflows/w382-projected-bounds.yml",
+      "job": 146005018875,
+      "compiler": "Lean 4.33.1",
+      "error_excerpt": "ProjectedBound.lean:20:2: error: unsolved goals\ncase pos\nu : Nat → Bool\na : Nat\nsupported : ∀ (i : Nat), i < 22 → u i = true → a.testBit i = true\ni : Nat\nchosen : u i = true\nearly : i < 22\npermitted : a.testBit i = true\nbit : ¬Nat.testBit 4194303 i = (a % 4194304).testBit i\n⊢ False\nProjectedBound.lean:23:2: error: unsolved goals\ncase neg\nu : Nat → Bool\na : Nat\nsupported : ∀ (i : Nat), i < 22 → u i = true → a.testBit i = true\ni : Nat\nchosen : u i = true\nearly : ¬i < 22\nbit : ¬Nat.testBit 4194303 i = (a % 4194304).testBit i\n⊢ False\nProjectedBound.lean:21:35: warning: This simp argument is unused:\n  Nat.testBit_two_pow_sub_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp [excluded, Nat.testBit_xor, Nat.testBit_mod_two_pow, early, permitted] at bit\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nProjectedBound.lean:21:63: warning: This simp argument is unused:\n  Nat.testBit_mod_two_pow\n\nHint: Omit it from the simp argument list.\n  [apply] simp [excluded, Nat.testBit_xor, Nat.testBit_two_pow_sub_one, early, permitted] at bit\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nProjectedBound.lean:22:6: warning: This simp argument is unused:\n  early\n\nHint: Omit it from the simp argument list.\n  [apply] simp [excluded, Nat.testBit_xor, Nat.testBit_two_pow_sub_one, Nat.testBit_mod_two_pow, permitted] at bit\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nProjectedBound.lean:22:12: warning: This simp argument is unused:\n  permitted\n\nHint: Omit it from the simp argument list.\n  [apply] simp [excluded, Nat.testBit_xor, Nat.testBit_two_pow_sub_one, Nat.testBit_mod_two_pow, early] at bit\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nProjectedBound.lean:23:35: warning: This simp argument is unused:\n  Nat.testBit_two_pow_sub_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp [excluded, Nat.testBit_xor, Nat.testBit_mod_two_pow, early] at bit\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nProjectedBound.lean:23:63: warning: This simp argument is unused:\n  Nat.testBit_mod_two_pow\n\nHint: Omit it from the simp argument list.",
+      "artifacts": [
+        {
+          "name": "projected-bounds-5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+          "id": 15983634281,
+          "digest": "sha256:dcc4e7496724a83519623f928f5f2afe6828c3582c960ca42394aeb0e9ff5a52",
+          "bytes": 5321506
+        }
+      ]
+    },
+    {
+      "run": 47625212026,
+      "source": "5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+      "path": ".github/workflows/w382-dense-tails.yml",
+      "job": 146005019105,
+      "compiler": "Lean 4.33.1",
+      "error_excerpt": "MixedTail.lean:21:3: error: unknown tactic\nMixedTail.lean:19:88: error: unsolved goals\ntail m b a d : Nat\npositive : 0 < d\nroom : a + 3 * d < 45\ns0 : Reason tail m b a\ns1 : Reason tail m b (a + d)\ns2 : Reason tail m b (a + 2 * d)\ns3 : Reason tail m b (a + 3 * d)\nu : Nat → Bool\nfree : Free u 45\norigin : mask (fun i => u (22 + i)) 0 23 = tail\nincluded : ∀ (i : Nat), i < 22 → u i = true → m.testBit i = true\n⊢ count u 0 22 ≤ b",
+      "artifacts": [
+        {
+          "name": "dense-tails-5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+          "id": 15983649631,
+          "digest": "sha256:e16414716874418057d6f431de5aa1d0f31b9860ab0d6e1980db10d4dc394c25",
+          "bytes": 5849472
+        }
+      ]
+    },
+    {
+      "run": 47625211974,
+      "source": "5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+      "path": ".github/workflows/w382-positive-right.yml",
+      "job": 146005022320,
+      "compiler": "Lean 4.33.1",
+      "error_excerpt": "SuffixCapacity.lean:4:22: error: unknown namespace `FourTermInterval.GroupedMask`\nSuffixCapacity.lean:19:15: error(lean.unknownIdentifier): Unknown identifier `simpleCap`\nSuffixCapacity.lean:22:14: error(lean.unknownIdentifier): Unknown identifier `simpleCap`\nSuffixCapacity.lean:25:13: error(lean.unknownIdentifier): Unknown identifier `simpleCap`\nSuffixCapacity.lean:28:11: error(lean.unknownIdentifier): Unknown identifier `simpleCap`\nSuffixCapacity.lean:30:52: error: Function expected at\n  Free\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  s\n\nHint: The identifier `Free` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nSuffixCapacity.lean:30:64: error: Function expected at\n  count\nbut this term has type\n  ?m.2\n\nNote: Expected a function because this term is being applied to the argument\n  s\n\nHint: The identifier `count` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nSuffixCapacity.lean:31:24: error: Function expected at\n  Local\nbut this term has type\n  ?m.3\n\nNote: Expected a function because this term is being applied to the argument\n  23\n\nHint: The identifier `Local` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nSuffixCapacity.lean:32:26: error: Function expected at\n  Local\nbut this term has type\n  x✝\n\nNote: Expected a function because this term is being applied to the argument\n  23\nSuffixCapacity.lean:33:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nx✝² : Sort u_1\nFree : x✝²\nx✝¹ : Sort u_2\ncount : x✝¹\nx✝ : Sort u_3\nLocal : x✝\ninterval : ∀ (s : Nat → Bool) (a : sorry), sorry ≤ 14\nfuel word m : Nat\n⊢ sorry\nSuffixCapacity.lean:36:42: error: Function expected at\n  Local\nbut this term has type\n  x✝\n\nNote: Expected a function because this term is being applied to the argument\n  23\nSuffixCapacity.lean:36:71: error: Function expected at\n  Local\nbut this term has type",
+      "artifacts": [
+        {
+          "name": "positive-right-1-5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+          "id": 15984565251,
+          "digest": "sha256:a4bf7fe3acb3a0bf20d9532027aadd2d49114cc13d14cd414e55ebc488c80b17",
+          "bytes": 1282605
+        },
+        {
+          "name": "positive-right-0-5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+          "id": 15984167456,
+          "digest": "sha256:46414db753c3daf8b8ed2909e496ec3bdb55065ae4aa486c4f2d7877414b6150",
+          "bytes": 1282605
+        }
+      ]
+    },
+    {
+      "run": 47625211984,
+      "source": "5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+      "path": ".github/workflows/w382-partition22.yml",
+      "job": 146005022201,
+      "compiler": "Lean 4.33.1",
+      "error_excerpt": "Partition22Core.lean:52:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f ≥ 19\n  e ≥ 0\n  e - f ≥ 0\n  d ≥ 0\n  d - f ≥ 0\n  0 ≤ c ≤ 18\n  b ≥ 0\nwhere\n b := ↑a\n c := ↑(budget (bound capacities) (sites (a, i).fst) 0 (parts (a, i).snd))\n d := ↑(budget (bound capacities) (sites a) 0 (parts i))\n e := ↑(count s 0 90)\n f := ↑(count s 45 45)",
+      "artifacts": [
+        {
+          "name": "partition22-pilot-5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+          "id": 15984077765,
+          "digest": "sha256:9842650f85404a8b8acddccce8c42283f7e39be50bb5616136d882fa44ee1f12",
+          "bytes": 5808195
+        }
+      ]
+    },
+    {
+      "run": 47625212085,
+      "source": "5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+      "path": ".github/workflows/w382-initial-classes.yml",
+      "job": 146005019225,
+      "compiler": "Lean 4.33.1",
+      "error_excerpt": "InitialClasses.lean:7:17: error: unexpected token 'prefix'; expected ')'\nInitialClasses.lean:7:26: error: unexpected identifier; expected prec\nInitialClasses.lean:8:25: error: unexpected token '→'; expected ':'\nInitialClasses.lean:10:68: error(lean.unknownIdentifier): Unknown identifier `Domain`\nInitialClasses.lean:12:8: warning: declaration uses `sorry`\nInitialClasses.lean:19:34: error: Function expected at\n  Domain\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  d\n\nHint: The identifier `Domain` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nInitialClasses.lean:25:8: warning: declaration uses `sorry`\nInitialClasses.lean:25:69: warning: Variable name `family` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _family\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nInitialClasses.lean:26:5: warning: Variable name `free` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _free\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nInitialClasses.lean:26:24: warning: Variable name `density` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _density\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+      "artifacts": [
+        {
+          "name": "initial-classes-base-diagnostics",
+          "id": 15984133333,
+          "digest": "sha256:80f91b61a285975d084e10260893ad15b88bf4cf916cf5267cdc0f8849dd6e51",
+          "bytes": 7203
+        }
+      ]
+    },
+    {
+      "run": 47625211945,
+      "source": "5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+      "path": ".github/workflows/w382-complete-suffix.yml",
+      "job": 146005020861,
+      "compiler": "Lean 4.33.1",
+      "error_excerpt": "SuffixCapacity.lean:4:22: error: unknown namespace `FourTermInterval.GroupedMask`\nSuffixCapacity.lean:19:15: error(lean.unknownIdentifier): Unknown identifier `simpleCap`\nSuffixCapacity.lean:22:14: error(lean.unknownIdentifier): Unknown identifier `simpleCap`\nSuffixCapacity.lean:25:13: error(lean.unknownIdentifier): Unknown identifier `simpleCap`\nSuffixCapacity.lean:28:11: error(lean.unknownIdentifier): Unknown identifier `simpleCap`\nSuffixCapacity.lean:30:52: error: Function expected at\n  Free\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  s\n\nHint: The identifier `Free` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nSuffixCapacity.lean:30:64: error: Function expected at\n  count\nbut this term has type\n  ?m.2\n\nNote: Expected a function because this term is being applied to the argument\n  s\n\nHint: The identifier `count` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nSuffixCapacity.lean:31:24: error: Function expected at\n  Local\nbut this term has type\n  ?m.3\n\nNote: Expected a function because this term is being applied to the argument\n  23\n\nHint: The identifier `Local` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nSuffixCapacity.lean:32:26: error: Function expected at\n  Local\nbut this term has type\n  x✝\n\nNote: Expected a function because this term is being applied to the argument\n  23\nSuffixCapacity.lean:33:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nx✝² : Sort u_1\nFree : x✝²\nx✝¹ : Sort u_2\ncount : x✝¹\nx✝ : Sort u_3\nLocal : x✝\ninterval : ∀ (s : Nat → Bool) (a : sorry), sorry ≤ 14\nfuel word m : Nat\n⊢ sorry\nSuffixCapacity.lean:36:42: error: Function expected at\n  Local\nbut this term has type\n  x✝\n\nNote: Expected a function because this term is being applied to the argument\n  23\nSuffixCapacity.lean:36:71: error: Function expected at\n  Local\nbut this term has type",
+      "artifacts": [
+        {
+          "name": "complete-90-site-prefix-0-5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+          "id": 15984287411,
+          "digest": "sha256:f3594e9ed7867e1a92473ca307d00294fbdc5e78ae41c89eaa92f13453df1524",
+          "bytes": 4995522
+        }
+      ]
+    },
+    {
+      "run": 47625211976,
+      "source": "5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+      "path": ".github/workflows/w382-mixed-examples.yml",
+      "job": 146005021010,
+      "compiler": "Lean 4.33.1",
+      "error_excerpt": "MixedTail.lean:21:3: error: unknown tactic\nMixedTail.lean:19:88: error: unsolved goals\ntail m b a d : Nat\npositive : 0 < d\nroom : a + 3 * d < 45\ns0 : Reason tail m b a\ns1 : Reason tail m b (a + d)\ns2 : Reason tail m b (a + 2 * d)\ns3 : Reason tail m b (a + 3 * d)\nu : Nat → Bool\nfree : Free u 45\norigin : mask (fun i => u (22 + i)) 0 23 = tail\nincluded : ∀ (i : Nat), i < 22 → u i = true → m.testBit i = true\n⊢ count u 0 22 ≤ b",
+      "artifacts": [
+        {
+          "name": "mixed-examples-5d8c599b0c2decfe12f9d7bc7c880f2183f5004b",
+          "id": 15984248879,
+          "digest": "sha256:5d7975c3fdc8c94906b2c131cbe7141b4b242581bfe1c18c92be10a79317ae1f",
+          "bytes": 5849472
+        }
+      ]
+    }
+  ],
+  "status": "Original failures recorded before source repair. Corrected kernel results are tracked separately."
+}

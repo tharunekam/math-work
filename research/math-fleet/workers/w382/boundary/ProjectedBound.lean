@@ -16,12 +16,14 @@ theorem excluded_absent {u : Nat → Bool} {a : Nat}
   intro i bit
   apply Bool.eq_false_iff.mpr
   intro chosen
+  simp only [excluded, Nat.testBit_xor, Nat.testBit_two_pow_sub_one,
+    Nat.testBit_mod_two_pow] at bit
   by_cases early : i < 22
   · have permitted := supported i early chosen
-    simp [excluded,Nat.testBit_xor,Nat.testBit_two_pow_sub_one,Nat.testBit_mod_two_pow,
-      early,permitted] at bit
-  · simp [excluded,Nat.testBit_xor,Nat.testBit_two_pow_sub_one,Nat.testBit_mod_two_pow,early] at bit
+    simp [early, permitted] at bit
+  · simp [early] at bit
 
+set_option maxHeartbeats 2000000 in
 theorem from_rejection {cs : List Nat} {a b : Nat} (known : CapsValid cs)
     (table : Nat → List (ForwardCapped.Rule 45))
     (rejected : ForwardCapped.search (bound cs) table 45 0 0 (excluded a) (b+1) = false) :
@@ -31,8 +33,7 @@ theorem from_rejection {cs : List Nat} {a b : Nat} (known : CapsValid cs)
   intro many
   have found := ForwardCapped.complete table free (bound_sound known free)
     45 0 0 (excluded a) (b+1) (by decide) (by simp) (excluded_absent supported) (by omega)
-  rw [rejected] at found
-  contradiction
+  exact Bool.noConfusion (rejected.symm.trans found)
 
 theorem transfer {s : Nat → Bool} {a b : Nat} (free : Free s 90) (upper : Upper a b)
     (included : allowed (mask s 0 45) &&& a = allowed (mask s 0 45)) :

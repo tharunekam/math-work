@@ -1,4 +1,4 @@
-import SuffixSearch
+import PhysicalSuffixSearch
 
 namespace Erdos142Interval90.SuffixSearch
 open FourTermInterval FourTermInterval.Extrema FourTermInterval.GroupedMask
