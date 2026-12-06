@@ -1,0 +1,20 @@
+name: Audit all worker and submission refs for the exact two-center signed path
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths: [.github/workflows/w50-exact-two-center-ref-inventory.yml]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 84c9a3e4851b1775ec7f0b47b46a698261be452a
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+          persist-credentials: false
+      - name: Read every fleet claim and every fork proof path
+        run: python3 evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/read_two_center_claims.py
