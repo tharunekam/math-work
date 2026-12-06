@@ -27,19 +27,19 @@ private theorem orbit271 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (3:ℝ)*v 0=(3:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 0=((3:ℕ):ℝ)*v 0
     rfl
-  · change (3:ℝ)*v 1=(9:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 1=((9:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h0
-  · change (3:ℝ)*v 2=(4:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 2=((4:ℕ):ℝ)*v 0
     linear_combination (-2:ℝ)*h3 + (1:ℝ)*h5
-  · change (3:ℝ)*v 3=(7:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 3=((7:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h2 + (-2:ℝ)*h3 + (1:ℝ)*h5
-  · change (3:ℝ)*v 4=(1:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 4=((1:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h3 + (1:ℝ)*h5
-  · change (3:ℝ)*v 5=(13:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 5=((13:ℕ):ℝ)*v 0
     linear_combination (-6:ℝ)*h2 + (-5:ℝ)*h3 + (3:ℝ)*h4 + (1:ℝ)*h5
-  · change (3:ℝ)*v 6=(12:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 6=((12:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h0 + (-3:ℝ)*h1
 
 private theorem orbit272 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
@@ -62,19 +62,19 @@ private theorem orbit272 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (13:ℝ)*v 0=(13:ℝ)*v 0
+  · change ((13:ℕ):ℝ)*v 0=((13:ℕ):ℝ)*v 0
     rfl
-  · change (13:ℝ)*v 1=(3:ℝ)*v 0
+  · change ((13:ℕ):ℝ)*v 1=((3:ℕ):ℝ)*v 0
     linear_combination (3:ℝ)*h0 + (3:ℝ)*h2 + (1:ℝ)*h3 + (-3:ℝ)*h4 + (-1:ℝ)*h5
-  · change (13:ℝ)*v 2=(7:ℝ)*v 0
+  · change ((13:ℕ):ℝ)*v 2=((7:ℕ):ℝ)*v 0
     linear_combination (7:ℝ)*h0 + (-13:ℝ)*h1 + (7:ℝ)*h2 + (11:ℝ)*h3 + (-7:ℝ)*h4 + (2:ℝ)*h5
-  · change (13:ℝ)*v 3=(9:ℝ)*v 0
+  · change ((13:ℕ):ℝ)*v 3=((9:ℕ):ℝ)*v 0
     linear_combination (-4:ℝ)*h0 + (9:ℝ)*h2 + (3:ℝ)*h3 + (-9:ℝ)*h4 + (-3:ℝ)*h5
-  · change (13:ℝ)*v 4=(4:ℝ)*v 0
+  · change ((13:ℕ):ℝ)*v 4=((4:ℕ):ℝ)*v 0
     linear_combination (4:ℝ)*h0 + (4:ℝ)*h2 + (10:ℝ)*h3 + (-4:ℝ)*h4 + (3:ℝ)*h5
-  · change (13:ℝ)*v 5=(12:ℝ)*v 0
+  · change ((13:ℕ):ℝ)*v 5=((12:ℕ):ℝ)*v 0
     linear_combination (-1:ℝ)*h0 + (12:ℝ)*h2 + (4:ℝ)*h3 + (1:ℝ)*h4 + (-4:ℝ)*h5
-  · change (13:ℝ)*v 6=(1:ℝ)*v 0
+  · change ((13:ℕ):ℝ)*v 6=((1:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h0 + (1:ℝ)*h2 + (-4:ℝ)*h3 + (-1:ℝ)*h4 + (4:ℝ)*h5
 
 private theorem orbit273 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
@@ -97,19 +97,19 @@ private theorem orbit273 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (3:ℝ)*v 0=(3:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 0=((3:ℕ):ℝ)*v 0
     rfl
-  · change (3:ℝ)*v 1=(13:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 1=((13:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h0 + (-1:ℝ)*h1 + (-6:ℝ)*h2 + (-3:ℝ)*h3 + (-1:ℝ)*h4 + (-3:ℝ)*h5
-  · change (3:ℝ)*v 2=(7:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 2=((7:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h0 + (-1:ℝ)*h1 + (-3:ℝ)*h2 + (-1:ℝ)*h4
-  · change (3:ℝ)*v 3=(4:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 3=((4:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h0 + (-1:ℝ)*h1 + (-1:ℝ)*h4
-  · change (3:ℝ)*v 4=(9:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 4=((9:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h1
-  · change (3:ℝ)*v 5=(1:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 5=((1:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h0 + (-1:ℝ)*h1 + (3:ℝ)*h3 + (-1:ℝ)*h4
-  · change (3:ℝ)*v 6=(12:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 6=((12:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h1 + (-3:ℝ)*h4
 
 private theorem orbit274 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
@@ -132,19 +132,19 @@ private theorem orbit274 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (7:ℝ)*v 0=(7:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 0=((7:ℕ):ℝ)*v 0
     rfl
-  · change (7:ℝ)*v 1=(13:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 1=((13:ℕ):ℝ)*v 0
     linear_combination (-2:ℝ)*h0 + (-7:ℝ)*h1 + (13:ℝ)*h2 + (-7:ℝ)*h3 + (-7:ℝ)*h4 + (13:ℝ)*h5
-  · change (7:ℝ)*v 2=(3:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 2=((3:ℕ):ℝ)*v 0
     linear_combination (-1:ℝ)*h0 + (3:ℝ)*h2 + (3:ℝ)*h5
-  · change (7:ℝ)*v 3=(1:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 3=((1:ℕ):ℝ)*v 0
     linear_combination (2:ℝ)*h0 + (1:ℝ)*h2 + (1:ℝ)*h5
-  · change (7:ℝ)*v 4=(9:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 4=((9:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h0 + (-7:ℝ)*h1 + (9:ℝ)*h2 + (9:ℝ)*h5
-  · change (7:ℝ)*v 5=(4:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 5=((4:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h0 + (-3:ℝ)*h2 + (4:ℝ)*h5
-  · change (7:ℝ)*v 6=(12:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 6=((12:ℕ):ℝ)*v 0
     linear_combination (-4:ℝ)*h0 + (-7:ℝ)*h1 + (12:ℝ)*h2 + (-7:ℝ)*h3 + (12:ℝ)*h5
 
 private theorem orbit275 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
@@ -167,19 +167,19 @@ private theorem orbit275 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (3:ℝ)*v 0=(3:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 0=((3:ℕ):ℝ)*v 0
     rfl
-  · change (3:ℝ)*v 1=(12:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 1=((12:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h0 + (3:ℝ)*h1 + (-9:ℝ)*h3
-  · change (3:ℝ)*v 2=(4:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 2=((4:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1 + (-3:ℝ)*h3
-  · change (3:ℝ)*v 3=(1:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 3=((1:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1
-  · change (3:ℝ)*v 4=(7:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 4=((7:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1 + (-3:ℝ)*h3 + (-3:ℝ)*h4
-  · change (3:ℝ)*v 5=(13:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 5=((13:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h0 + (4:ℝ)*h1 + (-9:ℝ)*h3 + (3:ℝ)*h5
-  · change (3:ℝ)*v 6=(9:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 6=((9:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h2
 
 private theorem orbit276 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
@@ -202,19 +202,19 @@ private theorem orbit276 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (3:ℝ)*v 0=(3:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 0=((3:ℕ):ℝ)*v 0
     rfl
-  · change (3:ℝ)*v 1=(9:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 1=((9:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h0
-  · change (3:ℝ)*v 2=(7:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 2=((7:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1 + (-3:ℝ)*h2 + (-3:ℝ)*h4
-  · change (3:ℝ)*v 3=(4:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 3=((4:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1 + (-3:ℝ)*h2
-  · change (3:ℝ)*v 4=(1:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 4=((1:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1
-  · change (3:ℝ)*v 5=(13:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 5=((13:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h0 + (1:ℝ)*h1 + (-3:ℝ)*h2 + (-3:ℝ)*h3 + (-3:ℝ)*h5
-  · change (3:ℝ)*v 6=(12:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 6=((12:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h0 + (-3:ℝ)*h3
 
 private theorem orbit277 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
@@ -237,19 +237,19 @@ private theorem orbit277 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (3:ℝ)*v 0=(3:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 0=((3:ℕ):ℝ)*v 0
     rfl
-  · change (3:ℝ)*v 1=(9:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 1=((9:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h0
-  · change (3:ℝ)*v 2=(7:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 2=((7:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1 + (-3:ℝ)*h3 + (-3:ℝ)*h4
-  · change (3:ℝ)*v 3=(4:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 3=((4:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1 + (-3:ℝ)*h3
-  · change (3:ℝ)*v 4=(1:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 4=((1:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1
-  · change (3:ℝ)*v 5=(12:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 5=((12:ℕ):ℝ)*v 0
     linear_combination (3:ℝ)*h1 + (-3:ℝ)*h2 + (-9:ℝ)*h3
-  · change (3:ℝ)*v 6=(13:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 6=((13:ℕ):ℝ)*v 0
     linear_combination (4:ℝ)*h1 + (-3:ℝ)*h2 + (-12:ℝ)*h3 + (-3:ℝ)*h5
 
 private theorem orbit278 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
@@ -272,19 +272,19 @@ private theorem orbit278 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (3:ℝ)*v 0=(3:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 0=((3:ℕ):ℝ)*v 0
     rfl
-  · change (3:ℝ)*v 1=(9:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 1=((9:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h0
-  · change (3:ℝ)*v 2=(7:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 2=((7:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1 + (-3:ℝ)*h3 + (-3:ℝ)*h4
-  · change (3:ℝ)*v 3=(4:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 3=((4:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1 + (-3:ℝ)*h3
-  · change (3:ℝ)*v 4=(1:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 4=((1:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1
-  · change (3:ℝ)*v 5=(12:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 5=((12:ℕ):ℝ)*v 0
     linear_combination (3:ℝ)*h1 + (-3:ℝ)*h2 + (-9:ℝ)*h3
-  · change (3:ℝ)*v 6=(13:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 6=((13:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h1 + (-6:ℝ)*h3 + (-6:ℝ)*h4 + (-3:ℝ)*h5
 
 private theorem orbit279 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
@@ -307,19 +307,19 @@ private theorem orbit279 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (7:ℝ)*v 0=(7:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 0=((7:ℕ):ℝ)*v 0
     rfl
-  · change (7:ℝ)*v 1=(9:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 1=((9:ℕ):ℝ)*v 0
     linear_combination (1/2:ℝ)*h0 + (-3/2:ℝ)*h2 + (-3/2:ℝ)*h3 + (7/2:ℝ)*h5
-  · change (7:ℝ)*v 2=(4:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 2=((4:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h0 + (-3:ℝ)*h2 + (4:ℝ)*h3
-  · change (7:ℝ)*v 3=(1:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 3=((1:ℕ):ℝ)*v 0
     linear_combination (2:ℝ)*h0 + (1:ℝ)*h2 + (1:ℝ)*h3
-  · change (7:ℝ)*v 4=(3:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 4=((3:ℕ):ℝ)*v 0
     linear_combination (-1:ℝ)*h0 + (3:ℝ)*h2 + (3:ℝ)*h3
-  · change (7:ℝ)*v 5=(12:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 5=((12:ℕ):ℝ)*v 0
     linear_combination (3:ℝ)*h0 + (-7:ℝ)*h1 + (-9:ℝ)*h2 + (12:ℝ)*h3
-  · change (7:ℝ)*v 6=(13:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 6=((13:ℕ):ℝ)*v 0
     linear_combination (-2:ℝ)*h0 + (-1:ℝ)*h2 + (-1:ℝ)*h3 + (-7:ℝ)*h4
 
 private theorem orbit280 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
@@ -342,19 +342,19 @@ private theorem orbit280 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (7:ℝ)*v 0=(7:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 0=((7:ℕ):ℝ)*v 0
     rfl
-  · change (7:ℝ)*v 1=(9:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 1=((9:ℕ):ℝ)*v 0
     linear_combination (1/2:ℝ)*h0 + (-3/2:ℝ)*h1 + (-3/2:ℝ)*h2 + (7/2:ℝ)*h4
-  · change (7:ℝ)*v 2=(4:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 2=((4:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h0 + (-3:ℝ)*h1 + (4:ℝ)*h2
-  · change (7:ℝ)*v 3=(1:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 3=((1:ℕ):ℝ)*v 0
     linear_combination (2:ℝ)*h0 + (1:ℝ)*h1 + (1:ℝ)*h2
-  · change (7:ℝ)*v 4=(3:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 4=((3:ℕ):ℝ)*v 0
     linear_combination (-1:ℝ)*h0 + (3:ℝ)*h1 + (3:ℝ)*h2
-  · change (7:ℝ)*v 5=(12:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 5=((12:ℕ):ℝ)*v 0
     linear_combination (-1/2:ℝ)*h0 + (-11/2:ℝ)*h1 + (3/2:ℝ)*h2 + (7/2:ℝ)*h4 + (7:ℝ)*h5
-  · change (7:ℝ)*v 6=(13:ℝ)*v 0
+  · change ((7:ℕ):ℝ)*v 6=((13:ℕ):ℝ)*v 0
     linear_combination (-2:ℝ)*h0 + (-1:ℝ)*h1 + (-1:ℝ)*h2 + (-7:ℝ)*h3
 
 def profiles : List (ℕ × List ℕ) := [

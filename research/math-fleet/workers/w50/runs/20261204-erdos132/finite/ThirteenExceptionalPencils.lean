@@ -52,19 +52,19 @@ theorem orbit124 (f : Vertex ↪ Plane) (v : ℕ→ℝ) (real : Realizes word124
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (3:ℝ)*v 0=(3:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 0=((3:ℕ):ℝ)*v 0
     linarith only [ratio,p1,p2,p4,p5,p6]
-  · change (3:ℝ)*v 1=(1:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 1=((1:ℕ):ℝ)*v 0
     linarith only [ratio,p1,p2,p4,p5,p6]
-  · change (3:ℝ)*v 2=(4:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 2=((4:ℕ):ℝ)*v 0
     linarith only [ratio,p1,p2,p4,p5,p6]
-  · change (3:ℝ)*v 3=(7:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 3=((7:ℕ):ℝ)*v 0
     linarith only [ratio,p1,p2,p4,p5,p6]
-  · change (3:ℝ)*v 4=(9:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 4=((9:ℕ):ℝ)*v 0
     linarith only [ratio,p1,p2,p4,p5,p6]
-  · change (3:ℝ)*v 5=(12:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 5=((12:ℕ):ℝ)*v 0
     linarith only [ratio,p1,p2,p4,p5,p6]
-  · change (3:ℝ)*v 6=(13:ℝ)*v 0
+  · change ((3:ℕ):ℝ)*v 6=((13:ℕ):ℝ)*v 0
     linarith only [ratio,p1,p2,p4,p5,p6]
 
 def word151 : ℕ := 30768374290079373291504606938789421191324857571732865452409839526464
