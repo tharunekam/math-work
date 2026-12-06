@@ -11,11 +11,12 @@ defaults:
     shell: bash
 env:
   PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
   FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/inspection
 jobs:
   audit:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
-    runs-on: windows-2022
+    runs-on: windows-latest
     timeout-minutes: 35
     permissions:
       actions: read
@@ -38,7 +39,7 @@ jobs:
   objects:
     if: always() && needs.audit.result != 'cancelled' && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
     needs: audit
-    runs-on: windows-2022
+    runs-on: windows-latest
     timeout-minutes: 35
     permissions:
       actions: read

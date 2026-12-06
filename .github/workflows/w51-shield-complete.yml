@@ -18,7 +18,7 @@ env:
 jobs:
   calibration:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
-    runs-on: windows-2022
+    runs-on: windows-latest
     timeout-minutes: 20
     steps:
       - name: Preserve exact source bytes
@@ -63,7 +63,7 @@ jobs:
   complete:
     needs: calibration
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
-    runs-on: windows-2022
+    runs-on: windows-latest
     timeout-minutes: 90
     steps:
       - name: Preserve exact source bytes
