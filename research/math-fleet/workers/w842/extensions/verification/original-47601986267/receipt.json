@@ -1,0 +1,93 @@
+{
+  "run": 47601986267,
+  "job": 145932049874,
+  "head": "3925df29775b2641e4dcfb317bdeaf6fae22ecf7",
+  "artifact": {
+    "id": 15972807609,
+    "name": "erickson-21-palette extensions-3925df29775b2641e4dcfb317bdeaf6fae22ecf7-1",
+    "size_in_bytes": 54175,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15972807609",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15972807609/zip",
+    "expired": false,
+    "created_at": "2026-12-06T05:45:26Z",
+    "expires_at": "2027-01-05T05:45:25Z",
+    "updated_at": "2026-12-06T05:45:26Z",
+    "digest": "sha256:388c4abf69bec95198be019a4cb6c7c0a3ea020805fc583e1b622964050cdfc1",
+    "workflow_run": {
+      "id": 47601986267,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "verification/w842-21-canonical-import-repair",
+      "head_sha": "3925df29775b2641e4dcfb317bdeaf6fae22ecf7"
+    }
+  },
+  "outcome": {
+    "passed": 12,
+    "failed": 2,
+    "blocked": 8
+  },
+  "authentic_console_sha256": "36fc9df73c695b46ad775256e65bdab2c8c067474fd6aa50d9dfd54a70015010",
+  "extracted_and_matched_original_manifest": {
+    "ancestor-build.log": "d25c13fbf7a3a253d0b7839171492bd3e59f5899abbbc6bfdeacd2fdf807efcc",
+    "canonical-objects.json": "d4250d9be3b01ef23a37a2f007bfe0c21dbc7a927f1d42ae3dc0b588e2670551",
+    "input.json": "4e4f6f67e3631f983a289940cd302fc0d084bcab4360de77858dacb7d03883f0",
+    "job-state.txt": "ec7f201fd20e7bf6820ff7f59ceef35ad1a49f7998e93c2977dd71972aeba06b",
+    "lean-version.txt": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+    "module-results.json": "b5e04d69b8158862d66003278e399d7c67a500166743fcaadd4b7cddd538ebfa",
+    "modules/AffineThreeFiveSix.jsonl": "98bc57ebc6c37f33d64720f2068fe4676a5f4343cb234952c6a6c5b6eb43868a",
+    "modules/AnchorStock.jsonl": "3d06327f4f7ddf860ebc28cdedfce9e7a62bef26bdf15cd9fc6ccc2615ec873f",
+    "modules/HomogeneousAvoid.jsonl": "4ef6b447200f1c5bd58f12d4a4e67940f4069fb238e81bd15ee70472397ea4f4",
+    "modules/MonoThreeFour.jsonl": "c912f6c79cc7175f9607ebe784dea59408346564698207c9afe2fba7c55ae74b",
+    "run-url.txt": "7b304a9ed2249f069661fdf52d140f1c5b38082b76be18fd3d4ac82b1da4e6b4"
+  },
+  "changed_modules": [
+    {
+      "name": "HomogeneousAvoid",
+      "before": {
+        "name": "HomogeneousAvoid",
+        "dependencies": [
+          "ThreeStandalone",
+          "SevenFiniteCore"
+        ],
+        "origin": "extensions",
+        "bytes": 1513,
+        "sha256": "84190e9b08797317f433b61284a4cc72badeda0af4399357651e22f4cb439758",
+        "blob": "e0afa05692afb4627ca6220441ec4dcdc2132c19"
+      },
+      "after": {
+        "name": "HomogeneousAvoid",
+        "dependencies": [
+          "ThreeStandalone",
+          "SevenFiniteCore"
+        ],
+        "origin": "extensions",
+        "bytes": 1468,
+        "sha256": "d0f512f3eb724e7327f01ee2b471503220e19f62a6c58353b4ca38b9c8aef55d",
+        "blob": "f156c1eb5f30b81385825174e690c92f895e93f2"
+      }
+    },
+    {
+      "name": "AnchorStock",
+      "before": {
+        "name": "AnchorStock",
+        "dependencies": [],
+        "origin": "palettes432",
+        "bytes": 5647,
+        "sha256": "fc6b2544315b9960065d0d8cb940a460c04a7de5a908ab3e91511414e2e954c6",
+        "blob": "d6ab1b45e61cff69417380342a511ace2b7e847b"
+      },
+      "after": {
+        "name": "AnchorStock",
+        "dependencies": [],
+        "origin": "palettes432",
+        "bytes": 6201,
+        "sha256": "232f42216cf14ffb7d0d70c8360d714e1872d63b4404843659cbc71ba12b0263",
+        "blob": "6f0f90fa2f129cb9e66b1e7b2a6b270ae0b712c1"
+      }
+    }
+  ],
+  "explanation": {
+    "HomogeneousAvoid": "Lean rejected a redundant simp argument at 25:24. The succ branch now uses the linter's exact suggestion `simp`.",
+    "AnchorStock": "The original theorem timed out at the default 200,000 heartbeats in the membership simplifier. Reuse the independently reviewed explicit membership equivalence and local 2,000,000-heartbeat allowance from the 432 source at 01b7b64c9f6167835458c375db132adb824dabd2."
+  }
+}

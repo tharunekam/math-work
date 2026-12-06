@@ -1,0 +1,268 @@
+{
+  "XorArithmetic": {
+    "status": "passed",
+    "exit": 0,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "XorArithmetic.olean",
+      "XorArithmetic.lean"
+    ],
+    "source_sha256": "23d7121c0dd356b248e84f26d3cd91cad989f653496516e273e5bc479ab099da",
+    "object_sha256": "f2e091d894a49977f087a05ee0c7dbbcc795e6dfb3e6c17ec8d8db865346d3ca"
+  },
+  "SevenFiniteCore": {
+    "status": "passed",
+    "exit": 0,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "SevenFiniteCore.olean",
+      "SevenFiniteCore.lean"
+    ],
+    "source_sha256": "f30974cc9463bc52fe7bc260edd9ceb2002a8755c3ae335bc10ceeb238105e91",
+    "object_sha256": "a33dd7ac1fd74ca0e30c903414896549cf644ea331360fe0ca677326d4079896"
+  },
+  "CertificatePieces": {
+    "status": "passed",
+    "exit": 0,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "CertificatePieces.olean",
+      "CertificatePieces.lean"
+    ],
+    "source_sha256": "b4801edbc98d028a452e49e33cc3bd19fd387cdf718e6f7d6d060b10c39bc297",
+    "object_sha256": "5bbece6f66b37dbab50877ea37307370cd9f90d16464f2855a98e3c7fad3517a"
+  },
+  "ThreeStandalone": {
+    "status": "passed",
+    "exit": 0,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "ThreeStandalone.olean",
+      "ThreeStandalone.lean"
+    ],
+    "source_sha256": "6e20a9c1df2a7f3e4d26a6787fdd4d46a83355f151e727128e9f74c2bbf08100",
+    "object_sha256": "3cefe93daa0994416ba9010c08b86f09e76b4888c101f5338bc2223c14c024c9"
+  },
+  "HomogeneousAvoid": {
+    "status": "failed",
+    "exit": 1,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "HomogeneousAvoid.olean",
+      "HomogeneousAvoid.lean"
+    ],
+    "source_sha256": "84190e9b08797317f433b61284a4cc72badeda0af4399357651e22f4cb439758"
+  },
+  "FamilySpec": {
+    "status": "passed",
+    "exit": 0,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "FamilySpec.olean",
+      "FamilySpec.lean"
+    ],
+    "source_sha256": "05b14ffd368a468f3ad9def2019629c7f579b3f4124c5afc427279b84cf58249",
+    "object_sha256": "e281c194e458511dd109fac031d1cde75ca3283d413ad16ba28afbd2bcff9c34"
+  },
+  "Pattern": {
+    "status": "passed",
+    "exit": 0,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "Pattern.olean",
+      "Pattern.lean"
+    ],
+    "source_sha256": "1822bbc43466e1e60af5b392ef94b8f15bc759d0b3b4126f7cbe0552f27a143f",
+    "object_sha256": "2270b1d6f537424c96ab9122d1cf2fe8542ed5ddac9e06a8dc50b5af42d37897"
+  },
+  "IndexedModel": {
+    "status": "passed",
+    "exit": 0,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "IndexedModel.olean",
+      "IndexedModel.lean"
+    ],
+    "source_sha256": "148e8c54c3eb0e5a0f5830707066f92eed9c6114a1c72d924274aca1920e937d",
+    "object_sha256": "67201a34a00c4477d74c67ddd89be86872decc472ba120f0beb3ed3baf8fe5c9"
+  },
+  "IndexedJoin": {
+    "status": "passed",
+    "exit": 0,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "IndexedJoin.olean",
+      "IndexedJoin.lean"
+    ],
+    "source_sha256": "420db9bc0180e7adbc6c5cb8b4d294b8d671398d56bdf1df5da3021a9aa25beb",
+    "object_sha256": "e4983745906c5227f5ffe88f759b57581919cf56df3208eede25e7e33996d68d"
+  },
+  "AnchorStock": {
+    "status": "failed",
+    "exit": 1,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "AnchorStock.olean",
+      "AnchorStock.lean"
+    ],
+    "source_sha256": "fc6b2544315b9960065d0d8cb940a460c04a7de5a908ab3e91511414e2e954c6"
+  },
+  "IndexedTransport": {
+    "status": "blocked",
+    "dependencies": [
+      "IndexedModel",
+      "AnchorStock"
+    ]
+  },
+  "IndexedRealized": {
+    "status": "blocked",
+    "dependencies": [
+      "IndexedJoin",
+      "IndexedTransport"
+    ]
+  },
+  "Compose": {
+    "status": "passed",
+    "exit": 0,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "Compose.olean",
+      "Compose.lean"
+    ],
+    "source_sha256": "12ad5a1de89bba67e8afb953ba407181cf7bbdbbb0e52dbcde4b7f0911ce07ae",
+    "object_sha256": "ce609c0cfb23c33459e81af95c70443c974ef520f0b7edf36fca4585ec645da5"
+  },
+  "LayoutCompose": {
+    "status": "passed",
+    "exit": 0,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "LayoutCompose.olean",
+      "LayoutCompose.lean"
+    ],
+    "source_sha256": "8bc6ba36a3c4f0dfa9ef155f58906e2bd3b6fa5940d5a856d073f2bbf1eeb216",
+    "object_sha256": "7868c0a878babbc1ad90257754f70ccdab4bbac9dd044834061e5efef6959b74"
+  },
+  "MonoThreeFour": {
+    "status": "passed",
+    "exit": 0,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "MonoThreeFour.olean",
+      "MonoThreeFour.lean"
+    ],
+    "source_sha256": "74dbdcf83d29ae0b2a15440c2ca1c08194b5dd2c22cc3462ddef7ecb32f01fa8",
+    "object_sha256": "5314386bf20e1309d9e3ae51b8d3198371723ceeff3c0bda9f3e239b30d3b452"
+  },
+  "AffineThreeFiveSix": {
+    "status": "passed",
+    "exit": 0,
+    "command": [
+      "lean",
+      "-j1",
+      "--json",
+      "-DwarningAsError=true",
+      "-o",
+      "AffineThreeFiveSix.olean",
+      "AffineThreeFiveSix.lean"
+    ],
+    "source_sha256": "b39fca4bebd82348c00792c617efe339ed8490857fae837dee6aa9e10610776a",
+    "object_sha256": "51bd002a3494d4d73d0fa02db203d6bcd303a7adbce2dfa4aebf9d5c5d19ef5c"
+  },
+  "SmallBlocks": {
+    "status": "blocked",
+    "dependencies": [
+      "IndexedRealized",
+      "LayoutCompose",
+      "MonoThreeFour",
+      "AffineThreeFiveSix"
+    ]
+  },
+  "MonoThreeFourGraph": {
+    "status": "blocked",
+    "dependencies": [
+      "SmallBlocks"
+    ]
+  },
+  "MonoThreeFourFinite": {
+    "status": "blocked",
+    "dependencies": [
+      "CertificatePieces",
+      "HomogeneousAvoid",
+      "MonoThreeFourGraph"
+    ]
+  },
+  "AffineThreeFiveSixGraph": {
+    "status": "blocked",
+    "dependencies": [
+      "SmallBlocks"
+    ]
+  },
+  "AffineThreeFiveSixFinite": {
+    "status": "blocked",
+    "dependencies": [
+      "CertificatePieces",
+      "HomogeneousAvoid",
+      "AffineThreeFiveSixGraph"
+    ]
+  },
+  "ExtensionTargets": {
+    "status": "blocked",
+    "dependencies": [
+      "MonoThreeFourFinite",
+      "AffineThreeFiveSixFinite"
+    ]
+  }
+}
