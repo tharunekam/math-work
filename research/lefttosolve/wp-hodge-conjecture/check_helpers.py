@@ -1,0 +1,81 @@
+"""Compile the pinned registration and audit every declared research lemma."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def run(command):
+    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
+    return {"command": command, "exit_code": result.returncode,
+            "stdout": result.stdout, "stderr": result.stderr}
+
+
+def verify():
+    source, registration, output, worker = sys.argv[1:]
+    source, registration, output = (Path(p).resolve() for p in (source, registration, output))
+    output.mkdir(parents=True, exist_ok=True)
+    if digest(registration) != "6954a057e3d9887865477bcf824615de844795b7ee87f69b761aa3e11f847ced":
+        raise ValueError("Registered statement differs from the claimed source")
+    modules = json.loads((source / "modules.json").read_text(encoding="utf-8"))
+    if not modules or set(modules) != {p.stem for p in source.glob("W863*.lean")}:
+        raise ValueError("The manifest must cover every worker Lean module")
+    for name, decls in modules.items():
+        if (not re.fullmatch(r"W863[A-Za-z0-9]+", name) or not decls
+                or len(set(decls)) != len(decls)
+                or any(not re.fullmatch(re.escape(name) + r"\.[A-Za-z0-9_']+", d) for d in decls)):
+            raise ValueError(f"Invalid audit manifest for {name}")
+
+    target = Path("OMAStatements/S_wp_hodge_conjecture.lean")
+    target.parent.mkdir(exist_ok=True)
+    shutil.copyfile(registration, target)
+    lib = Path(".lake/build/lib/lean")
+    (lib / "OMAStatements").mkdir(parents=True, exist_ok=True)
+    result = {"scope": "research helpers for wp-hodge-conjecture", "worker": worker,
+              "upstream": os.environ["UPSTREAM"], "formal": os.environ["FORMAL"],
+              "mathlib": os.environ["MATHLIB"], "lean": run(["lean", "--version"]),
+              "statement_sha256": digest(target), "modules": {}}
+    result["registration"] = run(["lake", "env", "lean", "-o",
+                                  str(lib / target.with_suffix(".olean")), str(target)])
+    good = result["lean"]["exit_code"] == 0 and result["registration"]["exit_code"] == 0
+    if good:
+        for name, decls in modules.items():
+            module = Path(name + ".lean")
+            shutil.copyfile(source / module, module)
+            compiled = run(["lake", "env", "lean", "-o", str(lib / (name + ".olean")), str(module)])
+            row = {"sha256": digest(module), "compile": compiled, "declarations": decls,
+                   "axioms": {}, "passed": False}
+            result["modules"][name] = row
+            if compiled["exit_code"] != 0 or "warning:" in compiled["stdout"] + compiled["stderr"]:
+                good = False
+                continue
+            audit = Path("W863Audit.lean")
+            audit.write_text("import " + name + "\n" + "".join("#print axioms " + d + "\n" for d in decls),
+                             encoding="utf-8")
+            reply = run(["lake", "env", "lean", str(audit)])
+            row["audit"] = reply
+            for line in reply["stdout"].splitlines():
+                match = re.fullmatch(r"'(.+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line.strip())
+                if match:
+                    row["axioms"][match[1]] = [a.strip() for a in (match[2] or "").split(",") if a.strip()]
+            allowed = {"propext", "Classical.choice", "Quot.sound"}
+            row["passed"] = (reply["exit_code"] == 0 and set(row["axioms"]) == set(decls)
+                             and all(set(a) <= allowed for a in row["axioms"].values()))
+            good &= row["passed"]
+    result["passed"] = good and len(result["modules"]) == len(modules)
+    (output / "receipt.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n",
+                                         encoding="utf-8")
+    print("W863_RECEIPT " + json.dumps(result, ensure_ascii=True, separators=(",", ":")))
+    return result["passed"]
+
+
+if __name__ == "__main__":
+    raise SystemExit(0 if verify() else 1)
