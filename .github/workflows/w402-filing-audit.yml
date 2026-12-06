@@ -12,13 +12,16 @@ permissions:
 jobs:
   audit:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w402
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w402/checker/audit_graph_filing.py
+            /research/math-fleet/workers/w402/publication/filing-audit-request.json
       - name: Read both enrolled groups, the eleven exact paths, and the original public signer queue
         env:
           GH_TOKEN: ${{ github.token }}

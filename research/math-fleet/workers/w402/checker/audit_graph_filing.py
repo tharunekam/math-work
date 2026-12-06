@@ -105,6 +105,27 @@ def main(spec, directory):
     if not isinstance(queue.get("earliest"),dict):
         raise ValueError("invalid original signed-queue response")
     result["signed_queue"] = queue
+    batch = plan.get("github_batch")
+    if batch:
+        fork = "tharunekam/open-math-agents"
+        fork_head = api(fork,"git/ref/heads/"+batch["branch"])[1]["object"]["sha"]
+        if fork_head != batch["head"]:
+            raise ValueError("the verified six-file fork branch changed before publication")
+        change = api(fork,"commits/"+fork_head+"?per_page=100")[1]
+        files = {entry["filename"]:entry["sha"] for entry in change["files"] if entry["status"] == "added"}
+        expected = {row["path"]:row["blob"] for row in plan["files"] if row["path"] in batch["files"]}
+        if (files != expected or len(files) != len(change["files"]) or len(files) != 6
+                or [r["sha"] for r in change["parents"]] != [batch["base"]] or change["commit"]["tree"]["sha"] != batch["tree"]):
+            raise ValueError("the proposed PR differs from the six accepted original files")
+        query = urllib.parse.urlencode({"state":"all","base":"main","head":"tharunekam:"+batch["branch"],"per_page":100})
+        previous = api(upstream,"pulls?"+query)[1]
+        unsigned_query = urllib.parse.urlencode({"view":"earliest","paths":",".join(batch["files"])})
+        unsigned = request("https://www.lefttosolve.com/api/pending?"+unsigned_query)[1]
+        if not isinstance(unsigned.get("earliest"),dict):
+            raise ValueError("invalid unfiltered PR filing-order response")
+        result["github_batch"]={"head":fork_head,"branch":batch["branch"],"base":batch["base"],"tree":batch["tree"],
+                                "open_or_closed_prs":[{"number":p["number"],"state":p["state"],"head":p["head"]["sha"]} for p in previous],
+                                "checked_files":files,"published_pr_order":unsigned}
     query = urllib.parse.urlencode({"view":"earliest","paths":",".join(paths),"by":"tharunekam"})
     _, order = request("https://www.lefttosolve.com/api/pending?"+query)
     if not isinstance(order.get("earliest"), dict):
