@@ -3,6 +3,9 @@ import { fileURLToPath } from "node:url";
 export function recoverCoordinates(width, height, schedule) {
   const columns = new Uint32Array(width);
   const placements = [];
+  const wide = schedule.length > 52;
+  const bits = schedule.map((_,i) => wide ? (1n << BigInt(i)) : 2 ** i);
+  const member = wide ? (m,b) => !!(m & b) : (m,b) => Math.floor(m/b) % 2 !== 0;
   const failed = new Set();
   let nodes = 0;
 
@@ -23,8 +26,8 @@ export function recoverCoordinates(width, height, schedule) {
     if (failed.has(key)) return false;
 
     for (let index = 0; index < schedule.length; index++) {
-      const bit = 2 ** index;
-      if (!(Math.floor(remaining / bit) % 2)) continue;
+      const bit = bits[index];
+      if (!member(remaining,bit)) continue;
       const [label, start, tileWidth, tileHeight] = schedule[index];
       if (start !== y || x + tileWidth > right) continue;
       for (let column = x; column < x + tileWidth; column++) columns[column] += tileHeight;
@@ -37,7 +40,8 @@ export function recoverCoordinates(width, height, schedule) {
     return false;
   }
 
-  const found = search(2 ** schedule.length - 1);
+  const initial = wide ? (1n << BigInt(schedule.length))-1n : 2 ** schedule.length - 1;
+  const found = search(initial);
   return [found ? placements : null, nodes];
 }
 
@@ -72,7 +76,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   for (let label = 1; inventory; label++, inventory >>= 1n) {
     if (inventory & 1n) labels.push(label);
   }
-  if (labels.length > (acceptSubset ? 52 : 40)) throw new Error("Unsupported inventory size for the subset tables");
+  if (labels.length > (acceptSubset ? 96 : 40)) throw new Error("Unsupported inventory size for the subset tables");
   const area = labels.reduce((total, label) => total + label * longSide(label), 0);
   if (!Number.isSafeInteger(area) || (acceptSubset ? area < width * height : area !== width * height)) throw new Error("Area mismatch");
   if (labels.some(k=>k>Math.min(width,height)||longSide(k)>Math.max(width,height)||
@@ -80,10 +84,16 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   labels.reverse();
   const count = labels.length;
   const gate=gateFactory?gateFactory(width,height,labels):null;let gateRejected=0;
-  const all = 2 ** count - 1;
+  const wide = count > 52;
+  const bits = labels.map((_,i) => wide ? (1n << BigInt(i)) : 2 ** i);
+  const member = wide ? (m,b) => !!(m & b) : (m,b) => Math.floor(m/b) % 2 !== 0;
+  const suffix = wide ? (m,i) => m & ~((1n << BigInt(i))-1n) : (m,i) => m - m % 2**i;
+  const all = wide ? (1n << BigInt(count))-1n : 2 ** count - 1;
   const half = count >> 1;
   const lowerRadix = 2 ** half;
   const lowerMask = lowerRadix - 1;
+  const halfBits = BigInt(half);
+  const lowerBits = (1n << halfBits)-1n;
   const widthMask = (1n << BigInt(width + 1)) - 1n;
   const shifts = Array.from({ length: width + 1 }, (_, gap) => BigInt(width - gap));
   const ends = new Int32Array(height + 1);
@@ -141,9 +151,10 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
     function get(subset) {
       const old = memo.get(subset);
       if (old !== undefined) return old;
-      const bit = subset & -subset;
-      const k = scales[31-Math.clz32(bit)];
-      const previous = get(subset ^ bit);
+      const lo = subset >>> 0, hi = Math.floor(subset / 4294967296);
+      const index = lo ? 31-Math.clz32(lo & -lo) : 63-Math.clz32(hi & -hi);
+      const k = scales[index];
+      const previous = get(subset - 2**index);
       const short = BigInt(k), long = BigInt(longSide(k));
       const result = reverse ? previous | (previous >> short) | (previous >> long)
         : (previous | (previous << short) | (previous << long)) & widthMask;
@@ -157,8 +168,8 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   const getLow = lazyWidths ? sparseTable(labels.slice(0,half), false) : i => denseTables.low[i];
   const getHigh = lazyWidths ? sparseTable(labels.slice(half), true) : i => denseTables.high[i];
   function canFillWidth(remaining, gap) {
-    const low = remaining & lowerMask;
-    const high = Math.floor(remaining / lowerRadix);
+    const low = wide ? Number(remaining & lowerBits) : remaining & lowerMask;
+    const high = wide ? Number(remaining >> halfBits) : Math.floor(remaining / lowerRadix);
     return !!(getLow(low) & (getHigh(high) >> shifts[gap]));
   }
 
@@ -235,13 +246,13 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
         return false;
       }
     }
-    const allowed = remaining - remaining % 2 ** start;
+    const allowed = suffix(remaining,start);
     if (start >= count || !canFillWidth(allowed, gap)) return false;
 
     let totalWidth = 0;
     let smallest = 0;
     for (let index = start; index < count; index++) {
-      const present = Math.floor(remaining / 2 ** index) % 2;
+      const present = member(remaining,bits[index]);
       const label = labels[index];
       if (present && label <= gap && label <= height - y) {
         totalWidth += longSide(label);
@@ -251,8 +262,8 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
     if (totalWidth < gap || !smallest || smallest > gap) return false;
 
     for (let index = start; index < count; index++) {
-      const bit = 2 ** index;
-      if (!(Math.floor(remaining / bit) % 2)) continue;
+      const bit = bits[index];
+      if (!member(remaining,bit)) continue;
       const label = labels[index];
       const longer = longSide(label);
       const orientations = wideFirst ? [longer, label] : [label, longer];
@@ -306,12 +317,10 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
       firstBoardFeasible++;
     }
     if (!remaining) return false;
-    const low = remaining >>> 0;
-    const high = Math.floor(remaining / 4294967296);
-    const first = low ? 31 - Math.clz32(low & -low) : 63 - Math.clz32(high & -high);
-    if (!acceptSubset && labels[first] > height - next) {
-      pruned++;
-      return false;
+    if (!acceptSubset) {
+      const low = remaining >>> 0, high = Math.floor(remaining / 4294967296);
+      const first = low ? 31-Math.clz32(low & -low) : 63-Math.clz32(high & -high);
+      if (labels[first] > height-next) { pruned++; return false; }
     }
     let released = 0;
     for (let level = next; level < height; level++) {
