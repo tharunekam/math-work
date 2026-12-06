@@ -1,6 +1,6 @@
 # A finite uniform certificate for every signed base
 
-For every admissible c congruent to 3 or 5 modulo 8, and every integer |c| ≤ n ≤ 1438178373423652204458681565185, the least positive discriminating modulus is prime. The extra base-three assertion also holds throughout 2 ≤ n ≤ 1438178373423652204458681565185. These are finite portions of OEIS A392775. The assertion about the limit remains open.
+For every admissible c congruent to 3 or 5 modulo 8, and every integer |c| ≤ n ≤ 10719085165955180062117769285640969763059319812838465701501139644536665854535588151786994771804815361, the least positive discriminating modulus is prime. The extra base-three assertion also holds throughout 2 ≤ n ≤ 10719085165955180062117769285640969763059319812838465701501139644536665854535588151786994771804815361. These are finite portions of OEIS A392775. The assertion about the limit remains open.
 
 Use the composite and nonunit estimates in safe-and-fermat-prime-equivalence.md. At n ≥ 1024, a least modulus m < 6n−6 must be prime. Indeed, odd prime powers have capacity at most (3/2)m^(2/3) ≤ m/6 for m≥1024. For odd moduli with multiple prime factors the bound is m/6+1 unless the same prefix is distinguished by a smaller prime factor. Even moduli either reduce to a smaller odd modulus or have capacity at most m/8. A least modulus always satisfies m≥n, and nonunits were excluded at n≥1024 independently of c.
 
