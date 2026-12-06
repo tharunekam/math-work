@@ -60,6 +60,20 @@ private theorem finite_model (w : Nat → Bool) (n : Nat) : FiniteRow (cells w n
   exact Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le (Nat.lt_two_pow_self (n:=n))
     (Nat.pow_le_pow_of_le (by decide) high))
 
+/-- The packed finite row realizes every later cell of an evolution
+whose physical time-zero bits agree with the supplied natural seed. -/
+theorem from_initial (w : Nat → Bool) (X : Nat → Nat → Bool) (n : Nat)
+    (ex : Evolves w X) (initial : ∀ j, X 0 j=n.testBit j) : ∀ t j, X t j=cells w n t j := by
+  have ey := physical w n
+  intro t
+  induction t with
+  | zero => exact initial
+  | succ t ih =>
+    intro j
+    cases j with
+    | zero => rw [ex.1,ey.1,ih 0,ih 1]
+    | succ j => rw [ex.2,ey.2,ih j,ih (j+1),ih (j+2)]
+
 /-- The binary encoding represents every finite western row under
 an arbitrary driver, including every later cell. -/
 theorem represents (w : Nat → Bool) (X : Nat → Nat → Bool) (finite : FiniteRow X)
@@ -74,16 +88,7 @@ theorem represents (w : Nat → Bool) (X : Nat → Nat → Bool) (finite : Finit
     · rw [endAt j (by omega)]
       exact (Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le size
         (Nat.pow_le_pow_of_le (by decide) (by omega)))).symm
-  have ey := physical w n
-  refine ⟨n,?_⟩
-  intro t
-  induction t with
-  | zero => exact initial
-  | succ t ih =>
-    intro j
-    cases j with
-    | zero => rw [ex.1,ey.1,ih 0,ih 1]
-    | succ j => rw [ex.2,ey.2,ih j,ih (j+1),ih (j+2)]
+  exact ⟨n,from_initial w X n ex initial⟩
 
 /-- A single existential discrepancy between two computable integer
 sequences covers both driver classes in the original reduction. -/
@@ -125,6 +130,7 @@ theorem both_iff_arithmetic : H1 ∧ H2 ↔ Arithmetic := by
     · intro w X p pos per black _ finite boundary interior
       exact all w X p pos per black finite ⟨boundary,interior⟩
 
+#print axioms from_initial
 #print axioms encoded_nonwhite
 #print axioms represents
 #print axioms both_iff_arithmetic
