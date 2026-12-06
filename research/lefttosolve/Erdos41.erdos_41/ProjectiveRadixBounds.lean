@@ -68,4 +68,56 @@ theorem separate {h q m r s i j u v : Nat}
   exact ⟨rfl, Nat.mul_left_cancel (by omega : 0 < radix h q m) (by omega), e⟩
 
 #print axioms separate
+
+/-- Twice the widths of the two sides must fit between a center residue and
+each of the adjacent multiples of the radix. -/
+def clears (base center totalWidth : Nat) : Prop :=
+  totalWidth ≤ 2 * center ∧ totalWidth ≤ 2 * (base - center)
+
+private theorem add_residue {base a b : Nat} (ha : a < base) (hb : b < base) :
+    (a + b) % base = a + b ∨ (a + b) % base + base = a + b := by
+  by_cases inside : a + b < base
+  · exact Or.inl (Nat.mod_eq_of_lt inside)
+  · right
+    have ge : base ≤ a + b := by omega
+    have small : a + b - base < base := by omega
+    rw [Nat.mod_eq_sub_mod ge, Nat.mod_eq_of_lt small]
+    omega
+
+/-- The three pairwise circle distances in a chain bound the total width
+of its five high vertices and both padding anchors. -/
+theorem band_chain {base a b x y z u v anchor₁ anchor₂ : Nat}
+    (ha : a < base) (hb : b < base)
+    (first : clears base a (x + y + u + 2 * anchor₁))
+    (second : clears base b (u + z + v + 2 * anchor₂))
+    (endpoints : clears base ((a + b) % base) (x + y + z + v)) :
+    x + y + z + u + v + anchor₁ + anchor₂ ≤ base := by
+  obtain ⟨a₁,a₂⟩ := first
+  obtain ⟨b₁,b₂⟩ := second
+  obtain ⟨c₁,c₂⟩ := endpoints
+  have hc : (a + b) % base < base := Nat.mod_lt _ (by omega)
+  rcases add_residue ha hb with h | h <;> omega
+
+/-- Arbitrary center tags in a full-width mixed cubic chain force radix
+at least seven times the common digit width. -/
+theorem seven_necessary {base a b w : Nat} (ha : a < base) (hb : b < base)
+    (first : clears base a (5 * w)) (second : clears base b (5 * w))
+    (endpoints : clears base ((a + b) % base) (4 * w)) : 7 * w ≤ base := by
+  have f : clears base a (w + w + w + 2 * w) := by
+    have eqn : w + w + w + 2 * w = 5 * w := by omega
+    rw [eqn]
+    exact first
+  have s : clears base b (w + w + w + 2 * w) := by
+    have eqn : w + w + w + 2 * w = 5 * w := by omega
+    rw [eqn]
+    exact second
+  have e : clears base ((a + b) % base) (w + w + w + w) := by
+    have eqn : w + w + w + w = 4 * w := by omega
+    rw [eqn]
+    exact endpoints
+  have result := band_chain ha hb f s e
+  omega
+
+#print axioms band_chain
+#print axioms seven_necessary
 end Erdos41.ProjectiveRadix
