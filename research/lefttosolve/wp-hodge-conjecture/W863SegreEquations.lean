@@ -30,11 +30,11 @@ theorem minor_homogeneous (i i' : Fin (a + 1)) (j j' : Fin (b + 1)) :
 
 theorem col_homogeneous (f : Module.Dual ℂ (Coordinates a)) (j : Fin (b + 1)) :
     (colPoly f j).IsHomogeneous 1 :=
-  MvPolynomial.IsHomogeneous.sum _ _ _ fun i _ => MvPolynomial.isHomogeneous_C_mul_X _ _
+  MvPolynomial.IsHomogeneous.sum _ _ _ fun _ _ => MvPolynomial.isHomogeneous_C_mul_X _ _
 
 theorem row_homogeneous (f : Module.Dual ℂ (Coordinates b)) (i : Fin (a + 1)) :
     (rowPoly f i).IsHomogeneous 1 :=
-  MvPolynomial.IsHomogeneous.sum _ _ _ fun j _ => MvPolynomial.isHomogeneous_C_mul_X _ _
+  MvPolynomial.IsHomogeneous.sum _ _ _ fun _ _ => MvPolynomial.isHomogeneous_C_mul_X _ _
 
 theorem eval_minor (u : Coordinates (dim a b)) (i i' : Fin (a + 1)) (j j' : Fin (b + 1)) :
     MvPolynomial.eval u (minorPoly i i' j j') =

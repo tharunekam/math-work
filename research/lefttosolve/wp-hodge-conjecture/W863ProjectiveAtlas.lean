@@ -78,7 +78,6 @@ noncomputable def chart (c : Data d X) : OpenPartialHomeomorph X (HChartSpace d)
     obtain ⟨hp,he⟩ := c.section_on ⟨x.property,hx⟩
     exact Subtype.ext ((c.param_val hp).trans he)
   right_inv' := fun {p} hp => by
-    change c.coord (c.param p).val = p
     rw [c.param_val hp]
     exact c.left p hp
   open_source := c.openV.preimage continuous_subtype_val
@@ -119,7 +118,7 @@ theorem chosen_center (hX : SmoothProj n d X) (x : X) : (chosen hX x).base = x :
   Classical.choose_spec (exists_center hX x)
 
 /-- A concrete charted space on the original topology of X. -/
-noncomputable def charted (hX : SmoothProj n d X) : ChartedSpace (HChartSpace d) X where
+noncomputable abbrev charted (hX : SmoothProj n d X) : ChartedSpace (HChartSpace d) X where
   atlas := range (Data.chart (d := d) (X := X))
   chartAt x := (chosen hX x).chart
   mem_chart_source x := by
@@ -140,7 +139,7 @@ theorem manifold (hX : SmoothProj n d X) :
   obtain ⟨c,rfl⟩ := hc
   obtain ⟨b,rfl⟩ := hb
   simpa only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, Function.id_comp,
-    Function.comp_id, preimage_id_eq, Set.range_id, inter_univ] using c.transition b
+    Function.comp_id, preimage_id_eq, Set.range_id, inter_univ, id_eq] using c.transition b
 
 theorem model_finrank (d : ℕ) : Module.finrank ℝ (HChartSpace d) = d * 2 := by
   change Module.finrank ℝ (Fin d → ℂ) = _

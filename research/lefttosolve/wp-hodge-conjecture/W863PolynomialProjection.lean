@@ -105,14 +105,15 @@ theorem exists_coordinate {A : (Option σ → ℝ) → Prop} (hA : Presented A) 
       eval (fun j => j.elim y x) (P i) := eval_fiberTerm P i x y
   simp only [h]
 
+private theorem complement {B : (σ → ℝ) → Prop} (hB : Presented B) :
+    Presented (fun x => ¬ B x) := by
+  obtain ⟨l, P, accept, h⟩ := hB
+  exact ⟨l, P, fun z => ¬ accept z, fun x => not_congr (h x)⟩
+
 /-- Universal real quantification over the same coordinate. -/
 theorem forall_coordinate {A : (Option σ → ℝ) → Prop} (hA : Presented A) :
     Presented (fun x : σ → ℝ => ∀ y : ℝ, A (fun j => j.elim y x)) := by
   classical
-  have complement {τ : Type*} {B : (τ → ℝ) → Prop} (hB : Presented B) :
-      Presented (fun x => ¬ B x) := by
-    obtain ⟨l, P, accept, h⟩ := hB
-    exact ⟨l, P, fun z => ¬ accept z, fun x => not_congr (h x)⟩
   apply (complement (exists_coordinate (complement hA))).congr
   intro x
   simp only [not_exists, not_not]

@@ -49,7 +49,7 @@ theorem differentiableAt_circle {U : Set A} (ho : IsOpen U) {f : A → F}
     have trans : HasFDerivAt (fun w : A => w + z t • v) (ContinuousLinearMap.id ℂ A) y :=
       (hasFDerivAt_id y).add_const _
     have df := (hf.differentiableAt (ho.mem_nhds (inz y hy t))).hasFDerivAt
-    simpa [F₀, F₁, Function.comp_def] using (df.comp y trans).const_smul (k t)
+    simpa [F₀, F₁, Function.comp_def, Pi.smul_def] using (df.comp y trans).const_smul (k t)
   have smaller : ball x (R/2) ⊆ ball x R :=
     ball_subset_ball (half_le_self hR.le)
   have H : HasFDerivAt (fun y => ∫ t : ℝ in 0..2*π, F₀ y t)
@@ -78,7 +78,7 @@ theorem coordinate {d : ℕ} {U : Set (Fin d → ℂ)} (ho : IsOpen U)
   have hD := (W863HolomorphicC1.contDiffOn_one ho hf).continuousOn_fderiv_of_isOpen ho le_rfl
   intro x hx
   obtain ⟨R, hR, h⟩ := W863CoordinateCauchy.coordinates ho hf hx
-  let v := Pi.single i (1 : ℂ)
+  let v : Fin d → ℂ := Pi.single i 1
   have disks (y : Fin d → ℂ) (hy : y ∈ ball x R) := (h y hy i).1
   have dc := differentiableAt_circle ho hf hD x v hR disks
   have H := dc.const_smul ((2 * π * I)⁻¹)

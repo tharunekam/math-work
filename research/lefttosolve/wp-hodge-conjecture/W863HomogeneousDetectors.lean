@@ -98,7 +98,7 @@ theorem smallSupport_iff_height {P : Set (Poly n)} {Y : Set (HSpace n)}
   · rintro ⟨_,L,avoids⟩
     apply height_of_detectors pres nonempty (fun i => linearForm (L i))
     · intro i
-      simp [eval_linearForm]
+      exact (eval_linearForm (L i) (0 : Coordinates n)).trans (by simp)
     · intro z nz hy
       obtain ⟨i,hi⟩ := avoids z nz hy
       exact ⟨i, by simpa only [eval_linearForm] using hi⟩

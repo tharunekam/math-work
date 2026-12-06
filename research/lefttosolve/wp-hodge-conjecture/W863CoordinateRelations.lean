@@ -30,7 +30,9 @@ theorem independent_mod_prime {A ι : Type*} [CommRing A] [Algebra ℂ A]
   have comp : aeval (π ∘ x) = π.comp (aeval x) := by ext; simp [Function.comp_def]
   change aeval (π ∘ x) p = 0 at hp
   rw [comp] at hp
-  have hm : p ∈ P.comap f := (Ideal.Quotient.eq_zero_iff_mem).mp hp
+  have hm : p ∈ P.comap f := by
+    change f p ∈ P
+    exact (Ideal.Quotient.eq_zero_iff_mem (I := P)).mp hp
   rw [hzero] at hm
   exact Ideal.mem_bot.mp hm
 

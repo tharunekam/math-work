@@ -50,7 +50,9 @@ noncomputable def originMap (I : Ideal (Poly n))
 theorem vertex_eq_ker (I : Ideal (Poly n))
     (origin : ∀ f ∈ I, MvPolynomial.eval (0 : Fin (n+1) → ℂ) f = 0) :
     vertex I = RingHom.ker (originMap I origin) := by
-  rw [vertex, idealOfVars_eq_ker, originMap, Ideal.ker_quotient_lift]
+  rw [vertex, idealOfVars_eq_ker, originMap]
+  exact (Ideal.ker_quotient_lift (I := I) (MvPolynomial.eval (0 : Fin (n+1) → ℂ))
+    (fun {_} hf => origin _ hf)).symm
 
 theorem vertex_mk_mem_iff (I : Ideal (Poly n))
     (origin : ∀ f ∈ I, MvPolynomial.eval (0 : Fin (n+1) → ℂ) f = 0) (f : Poly n) :

@@ -62,6 +62,6 @@ theorem qf_pullback (v : ℕ → MvPolynomial σ ℝ) (φ : Formula) (hφ : φ.I
 
 theorem pullback (v : ℕ → MvPolynomial σ ℝ) (φ : Formula) :
     Presented (fun x => φ.Holds (fun i => eval x (v i))) :=
-  (qf_pullback v (qe φ) (isQF_qe φ)).congr fun x => holds_qe φ _
+  (qf_pullback v (qe φ) (isQF_qe φ)).congr fun x => holds_qe φ (fun i => eval x (v i))
 
 end W863PolynomialPullback

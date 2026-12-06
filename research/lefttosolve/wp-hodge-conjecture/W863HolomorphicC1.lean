@@ -14,6 +14,7 @@ open scoped Real ContDiff Topology BigOperators
 variable {A F : Type*} [NormedAddCommGroup A] [NormedSpace ℂ A]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
+omit [CompleteSpace F] in
 /-- Joint continuity under the angular integral for the actual Cauchy kernel. -/
 theorem continuous_circle {U B : Set A} {f : A → F} (hf : ContinuousOn f U)
     (v : A) {R : ℝ} (hR : 0 < R)
@@ -53,6 +54,7 @@ theorem continuousAt_direction {U : Set A} (ho : IsOpen U) {f : A → F}
       W863CoordinateCauchy.normalized ho hf y v hR (disks y hy)
   exact hcont.continuousAt (ball_mem_nhds _ hR)
 
+omit [CompleteSpace F] in
 /-- Expand an arbitrary direction in the standard basis of the finite product. -/
 theorem expand {d : ℕ} (T : (Fin d → ℂ) →L[ℂ] F) (v : Fin d → ℂ) :
     T v = ∑ i, v i • T (Pi.single i (1 : ℂ)) := by

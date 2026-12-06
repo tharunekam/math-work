@@ -29,6 +29,7 @@ theorem realSamples_injective (ι : Type*) : Function.Injective (realSamples ι)
   apply Polynomial.eq_of_infinite_eval_eq
   apply (Set.infinite_range_of_injective Complex.ofReal_injective).mono
   rintro _ ⟨x,rfl⟩
+  change Polynomial.eval (x : ℂ) (f i) = Polynomial.eval (x : ℂ) (g i)
   simpa only [realSamples_apply] using congrFun same (i,x)
 
 noncomputable def splitCoordinate (z : ι → Coordinates n) (a : Bool × Fin (n+1)) (u : ι × ℝ) : ℂ :=

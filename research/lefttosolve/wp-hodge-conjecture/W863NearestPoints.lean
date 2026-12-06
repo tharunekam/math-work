@@ -11,7 +11,7 @@ two-Lipschitz estimate for nearest points sufficiently close to the set. -/
 namespace W863NearestPoints
 
 open Set Filter Metric
-open scoped Topology RealInnerProductSpace
+open scoped Topology InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {X : Set E}
 
@@ -19,6 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {X : Set E
 def Nearest (X : Set E) (u x : E) : Prop :=
   x ∈ X ∧ ∀ y ∈ X, dist u x ≤ dist u y
 
+omit [InnerProductSpace ℝ E] in
 theorem exists_nearest (compact : IsCompact X) (nonempty : X.Nonempty) (u : E) :
     ∃ x, Nearest X u x := by
   obtain ⟨x, hx, distance⟩ := compact.exists_infDist_eq_dist nonempty u

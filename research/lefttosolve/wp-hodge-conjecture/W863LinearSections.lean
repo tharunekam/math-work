@@ -19,7 +19,7 @@ theorem height_after_sections (F : V →ₗ[K] R) (m : Ideal R)
       (∀ i, F (v i) ∈ p) → (r : ℕ∞) ≤ p.height := by
   classical
   induction r with
-  | zero => exact ⟨Fin.elim0, fun _ _ _ _ => zero_le _⟩
+  | zero => exact ⟨Fin.elim0, fun _ _ _ _ => zero_le⟩
   | succ r ih =>
     obtain ⟨v, previous⟩ := ih
     let J : Ideal R := Ideal.span (Set.range fun i => F (v i))

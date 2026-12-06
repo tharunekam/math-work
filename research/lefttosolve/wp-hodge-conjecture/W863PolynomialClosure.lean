@@ -56,7 +56,10 @@ theorem equal (p q : MvPolynomial σ ℝ) :
 theorem le (p q : MvPolynomial σ ℝ) :
     Presented (fun x => eval x p ≤ eval x q) := by
   refine ⟨1, fun _ => q - p, fun z => z 0 ≠ -1, fun x => ?_⟩
-  simp only [sign_eq_neg_one_iff, map_sub, sub_neg, not_lt]
+  simp only [map_sub]
+  have hs : SignType.sign (eval x q - eval x p) = -1 ↔ eval x q < eval x p := by
+    rw [sign_eq_neg_one_iff, sub_neg]
+  exact not_lt.symm.trans (not_congr hs).symm
 
 /-- Vary the coordinates in a finite set while fixing the others. -/
 theorem exists_updates (s : Finset σ) {A : (σ → ℝ) → Prop} (hA : Presented A) :

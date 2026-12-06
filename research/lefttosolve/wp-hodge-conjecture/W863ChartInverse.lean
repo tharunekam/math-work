@@ -80,6 +80,7 @@ theorem relative_inverse {U : Set P} {f : P → E} {h : E → P} (ho : IsOpen U)
   have atH : ∀ᶠ a in 𝓝 (h (f p)), H (f a) = a := by rwa [left p hp]
   filter_upwards [(hh (f p) hm).tendsto atH, self_mem_nhdsWithin] with y hy hY
   obtain ⟨a, ha, rfl⟩ := hY
+  change H (f (h (f a))) = h (f a) at hy
   simpa only [left a ha] using hy
 
 /-- Passing a supported smooth simplex through chart coordinates preserves the

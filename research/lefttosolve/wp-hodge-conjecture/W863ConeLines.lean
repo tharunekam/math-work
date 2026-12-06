@@ -25,6 +25,7 @@ theorem eval_line (z : Coordinates n) (t : ℂ) (f : Poly n) :
   have values : (fun i : Fin (n+1) => Polynomial.aeval t (Polynomial.X * Polynomial.C (z i))) = t • z := by
     funext i
     simp [Pi.smul_apply, smul_eq_mul]
+    exact mul_comm _ _
   rw [MvPolynomial.comp_aeval_apply, values]
 
 theorem line_zero_of_homogeneous {f : Poly n} {d : ℕ} (hf : f.IsHomogeneous d)
@@ -43,7 +44,7 @@ theorem span_on_line (P : Set (Poly n)) (hom : ∀ f ∈ P, ∃ d, f.IsHomogeneo
 
 noncomputable def linePrime (I : Ideal (Poly n)) (z : Coordinates n)
     (along : I ≤ RingHom.ker (restrictLine z)) : Ideal (Poly n ⧸ I) :=
-  RingHom.ker (Ideal.Quotient.lift I (restrictLine z).toRingHom (fun f hf => along hf))
+  RingHom.ker (Ideal.Quotient.lift I (restrictLine z).toRingHom (fun _ hf => along hf))
 
 theorem linePrime_isPrime (I : Ideal (Poly n)) (z : Coordinates n)
     (along : I ≤ RingHom.ker (restrictLine z)) : (linePrime I z along).IsPrime :=

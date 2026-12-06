@@ -92,7 +92,7 @@ theorem span_eq_kernel (z : ι → Coordinates n) :
 
 noncomputable def coordinateEquiv (z : ι → Coordinates n) :
     (Poly n ⧸ Ideal.span (forms z)) ≃ₐ[ℂ] (lineFamily z).range :=
-  (Ideal.quotientEquivAlgOfEq ℂ (span_eq_kernel z)).trans (lineFamily z).quotientKerEquivRange
+  (Ideal.quotientEquivAlgOfEq ℂ (span_eq_kernel z)).trans (Ideal.quotientKerEquivRange (lineFamily z))
 
 /-- It suffices to bound the actual scaled coordinate algebra. The result
 produces the smallest algebraic support and its registered detecting rows. -/

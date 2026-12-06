@@ -35,7 +35,7 @@ theorem unit_image {X : Set (HSpace n)} (S : Set (MvPolynomial (Fin (n+1)) ℂ))
   constructor
   · rintro ⟨z, ⟨hs, hz⟩, rfl⟩
     have norm_one : ‖z‖ = 1 := by simpa only [mem_sphere, dist_zero_right] using hs
-    exact (describes _).mpr ⟨z, fun he => by simpa [he] using norm_one, rfl, hz⟩
+    exact (describes _).mpr ⟨z, fun he => by simp [he] at norm_one, rfl, hz⟩
   · intro hx
     obtain ⟨z, hz, hproj, hzero⟩ := (describes x).mp hx
     let a : ℂ := (‖z‖ : ℂ)⁻¹
@@ -59,7 +59,7 @@ theorem projAlg_compact {X : Set (HSpace n)} (h : ProjAlg n X) : IsCompact X := 
   apply ((isCompact_sphere (0 : Fin (n+1) → ℂ) 1).inter_right (closed_zeroLocus S)).image_of_continuousOn
   intro z hz
   have norm_one : ‖z‖ = 1 := by simpa only [mem_sphere, dist_zero_right] using hz.1
-  have nz : z ≠ 0 := fun he => by simpa [he] using norm_one
+  have nz : z ≠ 0 := fun he => by simp [he] at norm_one
   exact (W863SmoothChartLift.contDiffAt_projPt nz 1).continuousAt.continuousWithinAt
 
 theorem smoothProj_compact {d : ℕ} {X : Set (HSpace n)} (h : SmoothProj n d X) : IsCompact X :=
