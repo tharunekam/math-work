@@ -73,7 +73,27 @@ theorem sublinear_log_growth (n d : ℕ → ℕ)
   dsimp only [K] at hi
   linarith only [upper, coeff, hi]
 
+/-- Sublinear changes of index preserve the normalized logarithm of the
+actual diagonal Ramsey number, with no convergence assumption at the base indices. -/
+theorem nearby_normalizedLog (n d : ℕ → ℕ)
+    (hd : Tendsto (fun i => (d i:ℝ)/((n i:ℝ)+1)) atTop (𝓝 0)) :
+    Tendsto (fun i => normalizedLog (n i+1+d i)-normalizedLog (n i+1)) atTop (𝓝 0) := by
+  have small : Tendsto (fun i => normalizedLog (n i+1+d i) * ((d i:ℝ)/((n i:ℝ)+1))) atTop (𝓝 0) := by
+    apply squeeze_zero (fun i => mul_nonneg (normalizedLog_nonneg _) (by positivity))
+      (fun i => mul_le_mul_of_nonneg_right (normalizedLog_le_log_four _) (by positivity))
+    simpa only [mul_zero] using hd.const_mul (Real.log 4)
+  have combined := (sublinear_log_growth n d hd).sub small
+  rw [sub_zero] at combined
+  apply (tendsto_congr' ?_).1 combined
+  filter_upwards [] with i
+  have x : (n i:ℝ)+1 ≠ 0 := by positivity
+  have y : (n i:ℝ)+1+(d i:ℝ) ≠ 0 := by positivity
+  simp only [normalizedLog, Nat.cast_add, Nat.cast_one]
+  field_simp [x, y]
+  ring
+
 end Erdos77Mesoscopic
 
 #print axioms Erdos77Mesoscopic.log_growth_per_index
 #print axioms Erdos77Mesoscopic.sublinear_log_growth
+#print axioms Erdos77Mesoscopic.nearby_normalizedLog
