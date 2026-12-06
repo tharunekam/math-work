@@ -15,7 +15,8 @@ export function precedencePacking(side,inventory,library,options={}) {
     if(a.some(x=>a.includes(-x)))return;solver.add_clause(a);clauses++;
   }
   const wide=inventory.map(([,a,b])=>a===b?-one:variable());
-  if(options.breakSymmetry!==false)clause(-wide[0]);
+  const symmetry=options.breakSymmetry??!options.seedOrder;
+  if(symmetry)clause(-wide[0]);
   const rel=Array.from({length:2},()=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?-one:variable())));
   const comparable=Array.from({length:2},()=>Array.from({length:n},()=>Array(n).fill(-one)));
   for(let i=0;i<n;i++)for(let j=0;j<i;j++){
@@ -26,7 +27,7 @@ export function precedencePacking(side,inventory,library,options={}) {
     clause(rel[0][i][j],rel[0][j][i],rel[1][i][j],rel[1][j][i]);
     for(const a of rel)clause(-a[i][j],-a[j][i]);
   }
-  if(n>1&&options.breakSymmetry!==false){clause(-rel[0][1][0]);clause(-rel[1][1][0]);}
+  if(n>1&&symmetry){clause(-rel[0][1][0]);clause(-rel[1][1][0]);}
   for(const a of rel)for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(j!==i)
     for(let k=0;k<n;k++)if(k!==i&&k!==j)clause(-a[i][j],-a[j][k],a[i][k]);
   if(options.intervalOrders!==false){
@@ -41,6 +42,34 @@ export function precedencePacking(side,inventory,library,options={}) {
     }
   }
   const through=options.throughAnchors??[],lineWork=[];
+  let seeded=null;
+  if(options.seedOrder){
+    const {tiles,margin=0,mode='any',fixOrientations=false}=options.seedOrder;
+    if(!Number.isInteger(margin)||margin<0||!['all','any'].includes(mode))throw Error('invalid seed relation mode');
+    const byId=new Map(tiles.map(p=>[p[0],p]));
+    if(tiles.length!==n||byId.size!==n)throw Error('seed inventory mismatch');
+    const poses=inventory.map(([id,a,b])=>{
+      const p=byId.get(id);
+      if(!p||Math.min(p[3],p[4])!==a||Math.max(p[3],p[4])!==b||
+        p.slice(1).some(v=>!Number.isInteger(v))||p[1]<0||p[2]<0||p[1]+p[3]>side||p[2]+p[4]>side)throw Error('invalid seed pose');
+      return p;
+    });
+    let directed=0,pairClauses=0;
+    for(let i=0;i<n;i++){
+      if(fixOrientations)clause(poses[i][3]===inventory[i][1]?-wide[i]:wide[i]);
+      for(let j=0;j<i;j++){
+        const candidates=[];
+        for(let a=0;a<2;a++){
+          const start=a+1,dim=a+3,p=poses[i],q=poses[j];
+          if(q[start]-p[start]-p[dim]>=margin)candidates.push(rel[a][i][j]);
+          if(p[start]-q[start]-q[dim]>=margin)candidates.push(rel[a][j][i]);
+        }
+        if(!candidates.length)continue;directed+=candidates.length;pairClauses++;
+        if(mode==='all')for(const lit of candidates)clause(lit);else clause(...candidates);
+      }
+    }
+    seeded={margin,mode,fixOrientations,directed,pairClauses};
+  }
   if(through.length){
     if(inventory.reduce((s,p)=>s+p[1]*p[2],0)!==side*side)throw Error('through-lines require exact area');
     if(!options.lineEncoder)throw Error('missing exact-sum encoder');
@@ -134,5 +163,5 @@ export function precedencePacking(side,inventory,library,options={}) {
     }
   } catch(e) {if(e?.message!=='solver time limit')throw e;}
   finally{options.afterSolve?.();solver.delete();}
-  return {status,tiles,models,learned,preloaded,clauses,...(lineWork.length?{lineWork}:{}),elapsedMs:Date.now()-begin};
+  return {status,tiles,models,learned,preloaded,clauses,...(seeded?{seeded}:{}),...(lineWork.length?{lineWork}:{}),elapsedMs:Date.now()-begin};
 }
