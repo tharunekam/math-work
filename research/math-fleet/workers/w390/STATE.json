@@ -50,13 +50,45 @@
     "Accept the exact assembled OMA.solution with the stock checker, verify the clean submission branch, and publish."
   ],
   "direct_argument": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/DIRECT-REMOVAL.md",
-  "last_research_checkpoint_utc": "2026-12-06T03:51:32Z",
+  "last_research_checkpoint_utc": "2026-12-06T06:22:00Z",
   "candidate_assembly_sha256": "e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120",
   "reachable_modules": 32,
   "static_lint": "pending for this revision",
   "kernel_receipt": null,
   "finite_cross_checks": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/pivot-landmark-binding.json",
-  "registered_kernel_run": null,
+  "registered_kernel_run": {
+    "worker_commit": "4c950a69d779dafc0d7a34347406f1b5d30a9223",
+    "assembled_bytes": 195797,
+    "sha256": "e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120",
+    "scope": "The registered single-file H2 submission",
+    "last_observed_at": "2026-12-06T06:22:00Z",
+    "runs": [
+      {
+        "run": 47605393300,
+        "job": 145942712400,
+        "platform": "windows-2022",
+        "name": "check",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "run": 47605393288,
+        "job": 145942714262,
+        "platform": "ubuntu-24.04-arm",
+        "name": "check",
+        "status": "queued",
+        "conclusion": null
+      },
+      {
+        "run": 47605393332,
+        "job": 145942714756,
+        "platform": "macOS arm64",
+        "name": "diagnose",
+        "status": "queued",
+        "conclusion": null
+      }
+    ]
+  },
   "verification_fixtures": {
     "stock_adapter": {
       "platform": "Linux",
@@ -107,8 +139,8 @@
       "W390LandmarkDecay.lean"
     ],
     "remaining": [
-      "Confirm a warning-free sharp pivot-count helper on the revised source.",
-      "Integrate the explicit landmark and balanced-repair parameters."
+      "Obtain native receipts for the parameterized bounded approximation, explicit removal candidate and downstream density results.",
+      "Resolve any checker diagnostics on the affected research modules."
     ],
     "verified_helpers": {
       "run_id": 47569132844,
@@ -152,6 +184,30 @@
       "status": "source_reviewed_native_check_pending",
       "registered_assembly_sha256": "e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120",
       "tolerance_scope": "Every real η > 0 and every finite host order"
+    },
+    "density_gap": {
+      "phase": "source_complete_native_pending",
+      "source": "quantitative/W390DensityGap.lean",
+      "uses": "Accepted restricted H1 and all-orders quantitative removal"
+    },
+    "defect_density": {
+      "phase": "source_complete_native_pending",
+      "latest_reviewed_source": "fdd8cd1a721b9fa78dfa761dd9be7329c62d9bba",
+      "seven_vertex_labeled_hosts": 6328684392,
+      "seven_vertex_signatures": 1185,
+      "registered_H3_range": "Every delta >= 28/135, including equality; the full positive-delta case remains open.",
+      "sources": [
+        "W390Supersaturation.lean",
+        "W390SevenDensity.lean",
+        "W390UnorderedThreshold.lean",
+        "W390DefectWindow.lean"
+      ],
+      "note": "FLAG_PENALTY.md"
+    },
+    "clean_repair_lower": {
+      "phase": "source_complete_native_pending",
+      "source": "W390SharpEditLower.lean",
+      "description": "Sharp inequality |singleFour G| <= (n-3) editCost(G,H) for a uniform repair H with no one-edge quartets; a singleton edge attains equality."
     }
   },
   "verification_history": {
@@ -175,5 +231,10 @@
       "warnings": 2,
       "receipt": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47599025454/stock-verdict.json"
     }
+  },
+  "research_audit_manifest": {
+    "modules": 160,
+    "declarations": 828,
+    "scope": "All ordinary registered and research modules in helpers.json. The registered submission uses only its bound dependency closure."
   }
 }
