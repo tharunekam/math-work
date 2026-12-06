@@ -39,7 +39,7 @@ private theorem checked : ∀ p q r : Bool,
     u 0≠v 0 ∧ diagonal 3 (layout (w3 p q r) u 3)=diagonal 3 (layout (w3 p q r) v 3) := by
   decide +kernel
 
-private theorem shape (w b y : Nat → Bool) (k : Nat) :
+theorem lift_boundary (w b y : Nat → Bool) (k : Nat) :
     tower w (simulate w (lift w b k y)) 0 0 k=layout w b k := by
   rw [boundary_stack]
   exact layout_congr _ _ _ _ k (fun _ _ => rfl) (lift_spec w b k y).2
@@ -71,7 +71,7 @@ theorem universal (w : Nat → Bool) :
     rw [first,second]
     exact edge
   · apply same_rays (simulate_evolves w u) (simulate_evolves w v) 3 (a.1.trans d.1.symm)
-    rw [shape,shape]
+    rw [lift_boundary,lift_boundary]
     exact classes
 
 /-- Sharpness of the universal time-depth three threshold. There is

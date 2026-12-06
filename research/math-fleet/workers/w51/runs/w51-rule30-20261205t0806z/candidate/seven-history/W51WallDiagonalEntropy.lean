@@ -158,7 +158,7 @@ private theorem grow_mass (xs : List Pair) : mass (grow xs)=localMass (xs.take 8
   unfold mass grow localMass
   rw [List.map_map]
   apply congrArg List.sum
-  apply List.map_congr_left.mpr
+  apply List.map_congr_left
   intro p _
   exact congrArg weight (context p xs)
 
