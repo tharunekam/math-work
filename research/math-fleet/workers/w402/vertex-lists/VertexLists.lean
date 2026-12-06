@@ -13,7 +13,7 @@ def boundedFresh (limit : Nat) : Nat → List Nat → Bool
 
 private theorem free_insert (seen x y : Nat) :
     (seen ||| 2^x).testBit y = false ↔ seen.testBit y = false ∧ x ≠ y := by
-  by_cases h : x = y <;> simp [Nat.testBit_two_pow, h]
+  by_cases h : x = y <;> simp [h]
 
 theorem boundedFresh_spec (limit seen : Nat) (xs : List Nat) :
     boundedFresh limit seen xs = true ↔
