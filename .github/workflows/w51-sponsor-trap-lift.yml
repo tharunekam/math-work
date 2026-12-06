@@ -1,0 +1,62 @@
+name: W51 strict physical refinement of the sponsor gate trap
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-trap-lift/**
+      - .github/workflows/w51-sponsor-trap-lift.yml
+permissions:
+  contents: read
+concurrency:
+  group: w51-sponsor-trap-lift
+  cancel-in-progress: false
+jobs:
+  stock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: WolframInstitute/Rule30PrizeKit
+          ref: 86e18fa1a764f0b208cb6de174422dfcc345dfdd
+          path: sponsor
+          persist-credentials: false
+          sparse-checkout: lean
+      - name: Install the sponsor's exact stock Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p trap-lift-receipt
+          archive="$RUNNER_TEMP/lean-4.35.0-linux.tar.zst"
+          curl --fail --location --retry 3 --silent --show-error https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d "$archive" | sha256sum --check --strict | tee trap-lift-receipt/release.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean-4.35.0-linux/bin/lean" --version | tee trap-lift-receipt/version.txt
+      - name: Compile the original sampled strip and gap-word libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C sponsor rev-parse HEAD)" = 86e18fa1a764f0b208cb6de174422dfcc345dfdd
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cd sponsor/lean
+          lake build +Ruliology.CellularAutomata.Rule30SidewaysLocks +Ruliology.CellularAutomata.Rule30GateTrapWords 2>&1 | tee ../../trap-lift-receipt/sponsor-build.log
+      - name: Verify the exact trap lift, strictness witness and empty-right theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-trap-lift/generate.mjs sponsor/lean/Ruliology/CellularAutomata/Rule30GateTrap.lean generated research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-trap-lift/manifest.json
+          python -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-trap-lift/check.py
+      - name: Preserve original sources, diagnostics, commands and axiom reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-sponsor-trap-lift-${{ github.sha }}-${{ github.run_attempt }}
+          path: trap-lift-receipt/
+          retention-days: 30
+          if-no-files-found: error
