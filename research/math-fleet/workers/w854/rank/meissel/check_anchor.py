@@ -106,10 +106,10 @@ def main():
     assert git(canon, "rev-parse", "HEAD") == os.environ["BASE"]
     source_ref = git(repo, "rev-parse", "HEAD")
     modules = {
-        "TerminalIntervals": [],
         "SmallWheel": [],
         "W854ShortPeriod": ["SmallWheel"],
         "W854MeisselBridge": ["W854ShortPeriod"],
+        "TerminalIntervals": [],
         "W854AnchorPilot": ["W854MeisselBridge"],
     }
     passed = {}
