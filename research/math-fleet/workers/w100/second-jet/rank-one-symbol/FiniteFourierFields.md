@@ -2,7 +2,7 @@
 
 Let \(E\) be a finite-dimensional real Euclidean space and \(C(x)=\sum_{k\in S}e^{i k\cdot x}B_k\) a finite real Fourier sum of symmetric cubic tensors, with \(B_{-k}=\overline{B_k}\). The frequencies may be arbitrary real covectors. Suppose that JD Jones's fourth midpoint equation \(Q_C(DC)=0\) holds on a nonempty open set.
 
-**Theorem.** For \(\dim E\le3\), the field is constant. In dimensions four through seven there are strong restrictions on any potential example. Every exposed coefficient has totally isotropic complex image orthogonal to the entire real frequency span. In dimension four, a nonconstant example would require exactly two independent frequency directions, and each extreme tensor would be a pure null cube in their common normal plane.
+**Theorem.** For \(\dim E\le3\), the field is constant. The dimension-four case is also constant by the [binary normal classification](FiniteFourierDimensionFour.md) below. In dimensions five through seven there are strong restrictions on any potential example. Every exposed coefficient has totally isotropic complex image orthogonal to the entire real frequency span. The necessary conditions derived here in dimension four supply the two-plane reduction used in that classification.
 
 The coefficient argument is a W100 addition. The W403 worker independently reviewed the mixed coefficients, the cubic symmetry step and the selection of adjacent occupied frequencies. No sixth-order identity is needed here.
 
