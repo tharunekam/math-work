@@ -116,7 +116,7 @@ theorem canonical_residual_iff_many (M k : ℕ) (hM : 1 ≤ M) :
   constructor
   · intro original ε hε
     filter_upwards [original ε hε] with x hx
-    intro b hb hprim _
+    intro _length b hb hprim _
     exact hx b hb hprim
   · intro restricted ε hε
     filter_upwards [restricted ε hε, exceptional_count_of_gap M k hM (ε/2) (half_pos hε)]

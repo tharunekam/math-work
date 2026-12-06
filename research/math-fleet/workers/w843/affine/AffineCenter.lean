@@ -181,7 +181,7 @@ theorem residual_iff_costly :
     refine ⟨M, hM, ?_⟩
     intro W hW ε hε
     filter_upwards [residual W hW ε hε] with x hx
-    intro b hb hprim costly
+    intro _length b hb hprim costly
     apply hx b hb hprim
     intro c room
     by_contra! aligned
@@ -198,7 +198,7 @@ theorem residual_iff_costly :
     refine ⟨M, hM, ?_⟩
     intro W _hW ε hε
     filter_upwards [residual C hC ε hε, eventually_ge_atTop X] with x hx hX
-    intro b hb hprim _incoherent
+    intro _length b hb hprim _incoherent
     by_contra none
     apply none
     apply hx b hb hprim
