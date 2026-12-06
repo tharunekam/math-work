@@ -83,7 +83,7 @@ All 5,508 required pairs are covered exactly once. The sorted row digest is 8f9d
 
 Run node verify.mjs from this directory. It regenerates every witness, checks the capacity bounds, runs both affine-geometry algorithms, and replays all 39,602,727 finite edges and 12,094,526 prefix palettes.
 
-The complete exported verification function was executed from the exact saved source in the available JavaScript runtime, with imports resolved to the same adjacent programs and standard assertion/hash semantics. Native Node execution and Lean verification remain pending.
+The complete exported verification function was executed from the exact saved source in the available JavaScript runtime, with imports resolved to the same adjacent programs and standard assertion/hash semantics. The normal command-line entrypoint also passed under Node v24.22.3, with identical witness hashes and counts. Lean verification remains pending.
 
 The affine audit checks 1,610 normalized critical configurations over F5, F7 and F11. Every section has exact maximum fourteen cells. A second implementation enumerates actual endpoint masks for all 102 F5 configurations and agrees exactly. The hand proof, capacity boundary and disjoint-component argument also received an independent review.
 

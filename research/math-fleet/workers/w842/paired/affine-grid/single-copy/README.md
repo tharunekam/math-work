@@ -92,4 +92,4 @@ Run node verify.mjs to regenerate all witnesses, repeat the finite geometry and 
 
 The generated row digest is 075e7afef042208f51da7e96405cf0c9909bfd7d542d453b7369c4bddf167ccc.
 
-The complete program was executed from its exact source in the available JavaScript runtime. Native Node invocation and Lean formalization remain pending.
+The complete program was executed from its exact source in the available JavaScript runtime. The normal command-line entrypoint also passed under Node v24.22.3, with identical witness hashes and counts. Lean formalization remains pending.
