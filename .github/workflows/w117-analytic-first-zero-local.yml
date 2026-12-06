@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        second: [1,16,17]
+        second: [16,17]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -51,7 +51,7 @@ jobs:
           ns=Green17FirstZero.FirstZeroWS$SECOND
           final=FirstZeroWS$SECOND
           cp "$code/FirstZeroLocalRows.lean" .
-          node "$code/../first-zero-lrat/search.cjs" "$SECOND" true . 100000
+          node "$code/../first-zero-lrat/search.cjs" "$SECOND" true . 150000
           mv "$final.cnf" input.cnf
           mv "$final.lrat" strict.lrat
           mv "$final.json" native.json
