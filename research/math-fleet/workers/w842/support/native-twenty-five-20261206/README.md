@@ -1,0 +1,3 @@
+# Independent native twenty-five replay
+
+Original verifier and its complete runtime inputs are reproduced without changes from 7d688ed4ee3f3f79419cf59482df95cc25cf0e03, each checked against its Git blob before execution. `python verify.py` runs the original Node entrypoint. The actual stdout is byte-identical to the expected JSON, with zero exit and empty stderr, in 3.57415529 seconds. This is computational support for the already established near band, not a new Lean acceptance or an upstream proof. Original proof/construction authorship is retained, including the prior contributions of Stacey–Weidl, Ranđelović, @ordinarybob, @Air-crypto, @i-qedaudit and other original authors in the worker notes. No worker or publisher ownership changed.
