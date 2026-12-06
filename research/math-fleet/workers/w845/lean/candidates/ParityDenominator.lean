@@ -27,14 +27,14 @@ theorem denominator_divides : ∀ x : Polynomial (ZMod 2), (∏ k ∈ Finset.Icc
   have grouped : (∏ k ∈ Finset.Icc 1 9, (1 - x ^ k)) =
       (1-x)^15 * (1-x^3)^3 * (1-x^5) * (1-x^7) * (1-x^9) := by
     rw [show Finset.Icc 1 9 = ({1,2,3,4,5,6,7,8,9} : Finset ℕ) by decide]
-    rw [Finset.prod_insert (by decide)]
-    rw [Finset.prod_insert (by decide)]
-    rw [Finset.prod_insert (by decide)]
-    rw [Finset.prod_insert (by decide)]
-    rw [Finset.prod_insert (by decide)]
-    rw [Finset.prod_insert (by decide)]
-    rw [Finset.prod_insert (by decide)]
-    rw [Finset.prod_insert (by decide)]
+    rw [Finset.prod_insert (by decide : (1 : ℕ) ∉ ({2, 3, 4, 5, 6, 7, 8, 9} : Finset ℕ))]
+    rw [Finset.prod_insert (by decide : (2 : ℕ) ∉ ({3, 4, 5, 6, 7, 8, 9} : Finset ℕ))]
+    rw [Finset.prod_insert (by decide : (3 : ℕ) ∉ ({4, 5, 6, 7, 8, 9} : Finset ℕ))]
+    rw [Finset.prod_insert (by decide : (4 : ℕ) ∉ ({5, 6, 7, 8, 9} : Finset ℕ))]
+    rw [Finset.prod_insert (by decide : (5 : ℕ) ∉ ({6, 7, 8, 9} : Finset ℕ))]
+    rw [Finset.prod_insert (by decide : (6 : ℕ) ∉ ({7, 8, 9} : Finset ℕ))]
+    rw [Finset.prod_insert (by decide : (7 : ℕ) ∉ ({8, 9} : Finset ℕ))]
+    rw [Finset.prod_insert (by decide : (8 : ℕ) ∉ ({9} : Finset ℕ))]
     rw [Finset.prod_singleton]
     simp only [pow_one, ← h2, ← h4, ← h6, ← h8]
     ring
@@ -43,8 +43,8 @@ theorem denominator_divides : ∀ x : Polynomial (ZMod 2), (∏ k ∈ Finset.Icc
   have h₅ := oddFactor 5 (by decide)
   have h₇ := oddFactor 7 (by decide)
   have h₉ := oddFactor 9 (by decide)
-  have product := dvd_mul_dvd_mul (dvd_mul_dvd_mul (dvd_mul_dvd_mul
-    (dvd_mul_dvd_mul (pow_dvd_pow_of_dvd h₁ 15) (pow_dvd_pow_of_dvd h₃ 3)) h₅) h₇) h₉
+  have product := mul_dvd_mul (mul_dvd_mul (mul_dvd_mul
+    (mul_dvd_mul (pow_dvd_pow_of_dvd h₁ 15) (pow_dvd_pow_of_dvd h₃ 3)) h₅) h₇) h₉
   have combine : S ^ 15 * S ^ 3 * S * S * S = S ^ 21 := by ring
   rw [combine] at product
   rw [grouped, ← hfinal]
