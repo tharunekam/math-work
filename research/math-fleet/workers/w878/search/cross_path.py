@@ -31,6 +31,24 @@ def leaf_path(rows,k):
     raise ValueError('no qualifying point-oriented cross path')
 
 
+def counted_walks(rows,k):
+    """Total endpoint flips are involutions; fixed points terminate a walk."""
+    edges=[(x,y) for x in range(16) for y in range(16) if rows[x]>>y&1]
+    group=[[[] for _ in range(16)] for _ in range(2)]
+    for x,y in edges:
+        group[0][x].append((x,y));group[1][y].append((x,y))
+    maps=[{},{}]
+    for side in range(2):
+        for incidences in group[side]:
+            assert len(incidences)<=2
+            for i,e in enumerate(incidences):maps[side][e]=incidences[-1-i]
+    promised={(x,y) for x,y in edges}
+    for level in range(1,k):
+        f=maps[level%2]
+        promised={f[e] for e in promised if f[e]!=e}
+    return len(promised)
+
+
 def heap_iso(constraints):
     """Return the target->input permutation of all 31 rooted heap nodes."""
     perm=list(range(31))
@@ -89,16 +107,20 @@ def main():
     st=trees(D.parent/'checker/ClassifierSym.lean')
     cases=json.loads((D/'sym-enumeration.json').read_text())['cases']
     stats={};h=hashlib.sha256()
+    lower_bounds={}
     for c in cases:
-        m=c['mask'];cnt=Counter()
+        m=c['mask'];cnt=Counter();walks=[]
         for line in (D/f'sym-{m}.models').read_text().splitlines():
-            w=normalize(list(map(int,line.split())),m,st)
+            rows=list(map(int,line.split()));w=normalize(rows,m,st)
+            actual=counted_walks(rows,w['edges']);theory=20+m.bit_count()-(w['edges']-1)*(12-m.bit_count())
+            assert actual>=theory>0;walks.append(actual)
             h.update((json.dumps(w,sort_keys=True,separators=(',',':'))+'\n').encode())
             cnt[w['edges']]+=1
         if sum(cnt.values())!=c['models']:raise ValueError('incomplete sample')
         stats[m]=dict(cnt)
+        if walks:lower_bounds[m]={'mathematical_minimum':theory,'observed_minimum':min(walks),'observed_maximum':max(walks)}
     out={'status':'EXPLICIT_NORMALIZER_VALIDATED_ON_632_DIRECT_POSITIVE_TABLES','models':sum(sum(v.values()) for v in stats.values()),
-         'by_mask_and_path_edges':stats,'all_normalizer_outputs_sha256':h.hexdigest(),
+         'by_mask_and_path_edges':stats,'counted_oriented_walks':lower_bounds,'all_normalizer_outputs_sha256':h.hexdigest(),
          'test_command':'python cross_path.py','script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     a.out.write_text(json.dumps(out,indent=2)+'\n')
     print(out['models'],h.hexdigest())
