@@ -4,7 +4,7 @@
  * rectangle inside the target bounds. Counting dimensions and inventory
  * suffices because all possible later joins depend only on these values.
  */
-export function rectangleClosure(side, target, leaves, limit=1000000) {
+export function rectangleClosure(side, target, leaves, limit=1000000, collect=false) {
   if(!Number.isSafeInteger(side)||side<1||target<=0n)throw Error("Invalid target");
   const sizes=Array.from({length:target.toString(2).length},(_,i)=>(i+1)*(i+2));
   const areas=new Map();
@@ -53,5 +53,7 @@ export function rectangleClosure(side, target, leaves, limit=1000000) {
       left:recipe(p.left),right:recipe(p.right)};
   }
   return {status:win>=0?"witness":limited?"partial":"excluded",terminals,
-    states:states.length,comparisons,successfulJoins,...(win>=0?{recipe:recipe(win)}:{})};
+    states:states.length,comparisons,successfulJoins,
+    ...(collect?{rectangles:states.map((s,i)=>[s.u,s.v,s.m.toString(16),recipe(i)])}:{}),
+    ...(win>=0?{recipe:recipe(win)}:{})};
 }
