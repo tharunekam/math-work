@@ -57,3 +57,7 @@ Restricting residues to thirds gives compatible blocks through scale 116. A pari
 ## Cyclic construction through scale 119
 
 A cyclic Sidon ruler and an independent-set estimate extend the existence certificate to 120 scales. The blocks contain 198,303,818,030,881 marks in total. A bounded label code combines them into one finite Sidon set of that size. This proof chooses suitable cyclic intervals by averaging. The companion Python replay verifies all 48 window inequalities and primality. Its smallest margin is 410,456 marks at scale 72. The Lean finite-assembly statements in this branch cover scales through 113. [Construction and certificate](cyclic-horizon.md)
+
+## Lean 4.33.1 core proofs
+
+The pinned kernel checks the predecessor-window bound for sparse anchors, uniqueness of the alternating dyadic labels, and a capacity bound for disjoint binary branching levels. The binary theorem already rules out the modeled 29-scale configuration. The infinite construction remains open. [Sparse anchors](SparseAnchor.lean) · [Signed labels](SignedDyadicTags.lean) · [Binary capacity proof and verification](valuation-kernel.json)
