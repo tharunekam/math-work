@@ -59,6 +59,14 @@ Markov shows that the Gaussian density of directions in P_B with e(H)<N/(q 2^(rd
 
 The lifted witness uses lower H and upper s+H; its image sums are in that clean coset. Matching t to tau_f cancels 3+1 tetrahedra; opposite grid edges cancel 2+2 tetrahedra, as in CAYLEY_RESILIENCE.md. This proof allows arbitrary adaptive edit positions, but not an arbitrary graph at a large distance from the feature class.
 
+### Nondegenerate single-form improvement
+
+For r=1 and nondegenerate alternating B, the common isotropic family P_B is invariant under the symplectic group, which acts transitively on nonzero vectors (extend any nonzero vector to a symplectic basis). Hence conditional on H in P_B, each nonzero vector belongs to H with probability exactly (q-1)/(N-1), by double counting. Also W_H has exactly dimension m-d. For any fixed 0<epsilon<1, replace (4) by
+
+    sum_v w_v <= (1-epsilon) N(N-1)/(q^2(q-1)).
+
+Then the fraction of H in P_B with a clean eligible coset is at least epsilon, and the exponent in (5) can be replaced by -epsilon*rho0*M/(8L^2). This removes the exponentially small rho0 factor from the edit budget, though the extra factor q remains from requiring an orthogonal shift. It uses transitivity only for the single nondegenerate form and makes no such claim for arbitrary tuples of forms.
+
 ## 4. The class contains graphs a constant distance from every switched Cayley graph
 
 For even m take a nondegenerate alternating form B, and a direction function a:V nonzero->F2. Set g(x,y)=a(x+y) B(x,y), an instance of r=1. For independent u,v and anchor x, its graph triangle parity is
