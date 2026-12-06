@@ -23,9 +23,10 @@ theorem readBlock {k start size base : ℕ} {primes : List ℕ}
     (checked : validRows size (segTab start size primes) base queries = true)
     (q : ℕ × ℕ) (present : q ∈ queries) : Fc k (start + q.1) = q.2 := by
   have both := List.all_eq_true.mp checked q present
-  have within : q.1 ≤ size := of_decide_eq_true (Bool.and_eq_true.mp both).1
-  have value : base + ecnt (segTab start size primes &&& (2 ^ q.1 - 1)) q.1 = q.2 :=
-    of_decide_eq_true (Bool.and_eq_true.mp both).2
+  change (decide (q.1 ≤ size) &&
+    decide (base + ecnt (segTab start size primes &&& (2 ^ q.1 - 1)) q.1 = q.2)) = true at both
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at both
+  obtain ⟨within, value⟩ := both
   rw [Nat.and_two_pow_sub_one_eq_mod,
       ecnt_spec (N := size) (Nat.mod_lt _ (Nat.two_pow_pos _)) (within.trans small) within] at value
   rw [Fc_exact (A := start) (S := size) (t := q.1) (Y := k) valid hk (Or.inl rfl) within, anchor]
