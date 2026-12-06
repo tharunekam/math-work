@@ -1,0 +1,48 @@
+name: W113 independent equality replay on original Vega13 weights
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/light-strictness/equality-replay-request.json
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: [0, 4, 8]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/light-strictness/
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/verify_strict_regional_products.py
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/six-positive-templates.json
+            /research/math-fleet/workers/w113/search/compile_hosted_cell.py
+            /research/math-fleet/workers/w113/checks/C04-hosted-lowering.json
+            /research/math-fleet/workers/w113/checks/C08-hosted-lowering.json
+            /research/math-fleet/workers/w113/cells/
+      - name: Fetch the original certificate trees
+        run: |
+          git fetch --no-tags --depth=1 --filter=blob:none origin 05bd98fb1aea37d8b88a1d98b19e7c7428d79f2c f9aa95a797138db85a0e20497de798a937b1bc70 8ae395a2aa86b535ea8e4a539f4b4f64b07d6d66
+      - name: Verify all 144 physical interpolants by independent rational extreme-ray enumeration
+        if: matrix.cell == 4
+        run: python3 -I research/math-fleet/workers/w113/notes/light-strictness/verify_physical_interpolants.py
+      - name: Verify the original C09 and C13 strict certificates
+        if: matrix.cell == 8
+        run: python3 -I research/math-fleet/workers/w113/notes/light-strictness/verify_small_completion.py
+      - name: Replay an entire original source and its nineteen mandatory-positive cores
+        env:
+          CELL: ${{ matrix.cell }}
+        run: |
+          python3 -I research/math-fleet/workers/w113/notes/light-strictness/verify_broad_source_projection.py --repo . --cell "$CELL" --prove-cores > "verified-cell-$CELL.json"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); print({k:r[k] for k in ("cell","leaves","mandatoryCoreTests","directExactTests","exactCandidateCount","projectionSHA256")})' "verified-cell-$CELL.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-vega13-equality-replay-C${{ matrix.cell }}-${{ github.sha }}
+          path: verified-cell-*.json
+          retention-days: 30
