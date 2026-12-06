@@ -39,7 +39,7 @@ theorem upper (F : X → Y) (s : X → ℝ) (w : Y → ℝ)
 theorem fiberMass_of_bijective (F : X → Y) (hF : Function.Bijective F)
     (s : X → ℝ) (x : X) : fiberMass F s (F x) = s x := by
   classical
-  have eqx (z : X) : (F z = F x) ↔ z = x := ⟨hF.1, congrArg F⟩
+  have eqx (z : X) : (F z = F x) ↔ z = x := ⟨fun h => hF.1 h, congrArg F⟩
   simp [fiberMass, eqx]
 
 theorem unit_bound_of_bijective (F : X → Y) (hF : Function.Bijective F)
