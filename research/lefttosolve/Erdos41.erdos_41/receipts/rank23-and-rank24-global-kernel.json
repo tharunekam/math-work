@@ -5,7 +5,7 @@
   ],
   "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "base_commit": "67923b1cbd9aa024b23ff9a00ffef0e5f6a3666e",
-  "replay": "Copy each source with the listed SHA-256 into a common temporary directory and run the recorded commands in order. The package is the official Linux Lean release.",
+  "replay": "Read each source from source_commit, using source_overrides when listed. Compare every SHA-256, copy the files into one directory, and run the listed commands in order. All 28 source hashes were independently checked against those Git blobs. The older SortedTripleMask differs from the later file only by the later addition of the unused nodup_of_run lemma.",
   "source_commit": "4df3bf30debaa03a90102bec220f3956355e4fa9",
   "modules": [
     {
@@ -232,5 +232,8 @@
       "exit_status": 0,
       "stdout_and_stderr": "'Erdos41.TwentyFour15836Upper.attained' depends on axioms: [propext, Quot.sound]\n'Erdos41.TwentyFour15836Upper.global_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
     }
-  ]
+  ],
+  "source_overrides": {
+    "SortedTripleMask.lean": "67923b1cbd9aa024b23ff9a00ffef0e5f6a3666e"
+  }
 }
