@@ -1,0 +1,140 @@
+name: Check registered simplex Stokes on native Linux ARM64
+'on':
+  push:
+    branches: ['research/math-fleet/w863']
+    paths:
+      - '.github/workflows/w863-stokes.yml'
+      - 'research/lefttosolve/wp-hodge-conjecture/check_helpers.py'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863RegisteredStokes.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863SmoothFacePeriod.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863PullbackRegularity.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863AffineStokes.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863FacetEvaluation.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863FacetDerivative.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863FacetOrientation.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863SimplexFTC.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863CoordinateExterior.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863SimplexSlice.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863SimplexReindex.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863SimplexFaces.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863SimplexInterior.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863Periods.lean'
+permissions:
+  contents: write
+concurrency:
+  group: w863-registered-simplex-stokes
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    env:
+      SOURCE: research/lefttosolve/wp-hodge-conjecture
+      UPSTREAM: 1ad9f72985a34a31eeafcfe81c668e81f76f6c14
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/wp-hodge-conjecture
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM }}
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/wp-hodge-conjecture.lean
+            /reductions/wp-hodge-conjecture.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the registration used by the kernel
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream rev-parse HEAD)" = "$UPSTREAM"
+          test "$(git -C upstream rev-parse HEAD:statements/wp-hodge-conjecture.lean)" = 3a83d9fa72d8630839eee225f00391912cac7dac
+      - name: Restore pinned Lean and Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git -C ../worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          archive="$RUNNER_TEMP/lean-4.33.1-linux_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          mkdir ../results
+          lean --version | tee ../results/lean-version.txt
+          test "$(uname -m)" = aarch64
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name revision; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
+          done < ../results/packages.tsv
+      - name: Select the registered Stokes theorem and its complete source dependencies
+        run: |
+          python3 -I - <<'PY'
+          import json, os, re, shutil
+          from pathlib import Path
+          source = Path("worker") / os.environ["SOURCE"]
+          manifest = json.loads((source / "modules.json").read_text())
+          pending = ["W863RegisteredStokes"]
+          selected = set()
+          while pending:
+              name = pending.pop()
+              if name in selected:
+                  continue
+              if name not in manifest:
+                  raise ValueError(f"Unlisted dependency {name}")
+              selected.add(name)
+              content = (source / (name + ".lean")).read_text()
+              pending.extend(re.findall(r"^import (W863[A-Za-z0-9]+)\s*$", content, re.MULTILINE))
+          scope = Path("stokes-sources")
+          scope.mkdir()
+          subset = {name: rows for name, rows in manifest.items() if name in selected}
+          for name in subset:
+              shutil.copyfile(source / (name + ".lean"), scope / (name + ".lean"))
+          (scope / "modules.json").write_text(json.dumps(subset, indent=2)+"\n")
+          (Path("results") / "scope.json").write_text(json.dumps({
+              "event_commit": os.environ["GITHUB_SHA"], "endpoint": "W863RegisteredStokes",
+              "modules": list(subset), "declarations": sum(map(len, subset.values()))
+          }, indent=2)+"\n")
+          PY
+      - name: Compile the Stokes dependency closure and audit every exported declaration
+        working-directory: formal
+        run: |
+          python3 -I "../worker/$SOURCE/check_helpers.py" ../stokes-sources \
+            ../upstream/statements/wp-hodge-conjecture.lean ../results "$GITHUB_SHA"
+      - name: Preserve the completed receipt by its Git content hash
+        id: bind
+        if: always() && hashFiles('results/receipt.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          expected=$(git hash-object results/receipt.json)
+          jq -Rs '{content: ., encoding: "utf-8"}' results/receipt.json > "$RUNNER_TEMP/w863-stokes-receipt.json"
+          observed=$(gh api -X POST "repos/$GITHUB_REPOSITORY/git/blobs" --input "$RUNNER_TEMP/w863-stokes-receipt.json" --jq '.sha')
+          test "$expected" = "$observed"
+          echo "oid=$observed" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w863-stokes-${{ github.run_id }}-${{ steps.bind.outputs.oid }}
+          path: results/
+          retention-days: 14

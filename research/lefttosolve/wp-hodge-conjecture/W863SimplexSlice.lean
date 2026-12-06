@@ -55,7 +55,7 @@ theorem integral_slice {n : ℕ} (i : Fin (n + 1)) (f : Param (n + 1) → ℂ)
   classical
   let e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) i
   have hp : MeasurePreserving e.symm (volume : Measure (ℝ × Param n)) volume :=
-    (volume_preserving_piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) i).symm
+    MeasurePreserving.symm e (volume_preserving_piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) i)
   let g := (Δᵃ (n + 1)).indicator f
   have hg : Integrable g := (integrable_indicator_iff (closed_domain _).measurableSet).mpr hf
   let inner := fun u : Param n => ∫ t in Icc 0 (height u), f (i.insertNth t u)
