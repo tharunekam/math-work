@@ -1,0 +1,135 @@
+"""Run the unchanged H2 stock checker from an already pinned Linux Lean checkout.
+
+The worker supplies the registered source. Upstream supplies the checker and
+prerequisites. The formal-conjectures worktree and its build outputs are private
+to this run; only the previously downloaded package dependencies are shared.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import sys
+import tempfile
+
+UPSTREAM = "https://github.com/lefttosolve2/open-math-agents.git"
+BASE = "57007abd6621ae8eddf9e04ab1a387d3f6420bc1"
+FORMAL = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
+LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+PINS = {
+    "tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+    "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+    "tools/proof_checkout.py": "a13369755aaf056681e56e446673c55d7fbd145d",
+    "data/placeholders.json": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+    "reductions/Erdos500.erdos_500.variants.turan_conjecture.R1.lean": "ede40253cb2f972756e56689348b271482ae927d",
+    "reductions/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.lean": "150353c688c29e9b982a757a21896730c6c98c3d",
+    "data/catalog.json": "9c9b1d20803851094031450fef9edfa7c1ff393a"
+}
+
+
+def run(args, cwd=None):
+    return subprocess.check_output(args, cwd=cwd, text=True, encoding="utf-8").strip()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("formal", type=Path)
+    parser.add_argument("revision")
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    source, warm, out = args.source.resolve(), args.formal.resolve(), args.output.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    binding = json.loads((source / "candidate-binding.json").read_bytes())
+    version = run(["lean", "--version"])
+    if run(["git", "rev-parse", "HEAD"], source) != args.revision:
+        raise ValueError("worker revision mismatch")
+    if run(["git", "rev-parse", "HEAD"], warm) != FORMAL or LEAN not in version:
+        raise ValueError("formal-conjectures or Lean revision mismatch")
+    if run(["git", "rev-parse", "HEAD"], warm / ".lake/packages/mathlib") != MATHLIB:
+        raise ValueError("Mathlib revision mismatch")
+    package_pins = json.loads((warm / "lake-manifest.json").read_bytes())["packages"]
+    for package in package_pins:
+        path = warm / ".lake/packages" / package["name"]
+        if run(["git", "rev-parse", "HEAD"], path) != package["rev"]:
+            raise ValueError("package revision mismatch: " + package["name"])
+
+    with tempfile.TemporaryDirectory(prefix="w390-stock-") as scratch:
+        scratch = Path(scratch)
+        checker, project = scratch / "checker", scratch / "formal"
+        run(["git", "init", "--quiet", str(checker)])
+        run(["git", "remote", "add", "origin", UPSTREAM], checker)
+        run(["git", "config", "remote.origin.promisor", "true"], checker)
+        run(["git", "config", "remote.origin.partialclonefilter", "blob:none"], checker)
+        run(["git", "-c", "protocol.version=2", "fetch", "--quiet", "--filter=blob:none",
+             "--no-tags", "--depth=1", "origin", BASE], checker)
+        run(["git", "sparse-checkout", "set", "--no-cone", "/tools/", "/data/catalog.json",
+             "/data/placeholders.json", "/data/extra.json", "/data/extra2.json",
+             "/data/extra3.json.gz", *["/" + p for p in PINS if p.startswith("reductions/")]], checker)
+        run(["git", "checkout", "--quiet", "--detach", "FETCH_HEAD"], checker)
+        if run(["git", "rev-parse", "HEAD"], checker) != BASE:
+            raise ValueError("upstream base mismatch")
+        for path, blob in PINS.items():
+            if run(["git", "hash-object", path], checker) != blob:
+                raise ValueError("unexpected upstream source: " + path)
+        if json.loads((checker / "data/catalog.json").read_bytes())["meta"]["upstreamCommit"] != FORMAL:
+            raise ValueError("upstream catalog formal-conjectures mismatch")
+        assembled = run([sys.executable, "-I", str(source / "assemble.py"), "--source", str(source),
+                         "--destination", str(checker)])
+        if json.loads(assembled) != binding:
+            raise ValueError("registration binding mismatch")
+        proof = checker / binding["proof"]
+        data = proof.read_bytes()
+        if hashlib.sha256(data).hexdigest() != binding["sha256"] or len(data) != binding["bytes"]:
+            raise ValueError("assembled submission bytes do not match binding")
+        run(["git", "add", "--sparse", "--", binding["proof"]], checker)
+        staged = run(["git", "diff", "--cached", "--name-status"], checker)
+        if staged != "A\t" + binding["proof"]:
+            raise ValueError("unexpected submission diff: " + staged)
+        run(["git", "-c", "user.name=W390 verification", "-c", "user.email=w390@users.noreply.github.com",
+             "commit", "--quiet", "-m", "Verify registered H2 proof"], checker)
+        checked_commit = run(["git", "rev-parse", "HEAD"], checker)
+        if run(["git", "rev-parse", "HEAD^"], checker) != BASE:
+            raise ValueError("unexpected submission parent")
+        run(["git", "worktree", "add", "--quiet", "--detach", str(project), FORMAL], warm)
+        try:
+            private_lake = project / ".lake"
+            private_lake.mkdir(exist_ok=True)
+            (private_lake / "packages").symlink_to(warm / ".lake/packages", target_is_directory=True)
+            build = warm / ".lake/build"
+            if build.exists() and not any(build.rglob("W390*.olean")) and not any(build.rglob("OMA*.olean")):
+                run(["cp", "-a", "--reflink=auto", str(build), str(private_lake / "build")])
+            env = dict(os.environ)
+            for name in ("LEAN_PATH", "LEAN_SRC_PATH", "BASH_ENV", "OMA_FC_TEMPLATE",
+                         "OMA_FC_SHARED_SOURCES", "OMA_CHECK_GIT_SOURCE"):
+                env.pop(name, None)
+            env.update(OMA_FC=str(project), LEAN_NUM_THREADS="2")
+            command = ["bash", "tools/check.sh", binding["proof"], str(out / "verdict.json")]
+            capture = subprocess.run(command, cwd=checker, env=env, stdout=subprocess.PIPE,
+                                     stderr=subprocess.PIPE, encoding="utf-8", timeout=3300)
+            (out / "stdout.log").write_text(capture.stdout, encoding="utf-8")
+            (out / "stderr.log").write_text(capture.stderr, encoding="utf-8")
+            verdict = json.loads((out / "verdict.json").read_bytes())
+            record = dict(worker_commit=args.revision, checked_commit=checked_commit, canonical_base=BASE,
+                          proof_path=binding["proof"], proof_sha256=binding["sha256"], proof_bytes=len(data),
+                          proof_git_blob=run(["git", "hash-object", str(proof)]), checker_blob=PINS["tools/check.sh"],
+                          formal_conjectures=FORMAL, mathlib=MATHLIB, lean=version, platform=platform.platform(),
+                          command=command, exit_code=capture.returncode, stdout=capture.stdout, stderr=capture.stderr,
+                          verdict=verdict, run="https://github.com/" + os.environ["GITHUB_REPOSITORY"]
+                          + "/actions/runs/" + os.environ["GITHUB_RUN_ID"])
+            (out / "stock-receipt.json").write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n",
+                                                   encoding="utf-8")
+            print("BEGIN W390 WARM STOCK RECEIPT", flush=True)
+            print(json.dumps(record, ensure_ascii=False), flush=True)
+            print("END W390 WARM STOCK RECEIPT", flush=True)
+        finally:
+            run(["git", "worktree", "remove", "--force", str(project)], warm)
+
+
+if __name__ == "__main__":
+    main()

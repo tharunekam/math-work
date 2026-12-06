@@ -45,6 +45,23 @@ def main():
                         help="Check the exact module set bound to the registered theorem.")
     args = parser.parse_args()
     args.result.mkdir(parents=True, exist_ok=True)
+    # A rolling Linux repair already owns the pinned toolchain. Keep its official
+    # one-file verdict inside the same uploaded artifact as the module reports.
+    stock = None
+    if (os.environ.get("GITHUB_REPOSITORY") == "tharunekam/math-work"
+            and os.environ.get("GITHUB_ACTIONS") == "true" and platform.system() == "Linux"
+            and args.result.name.startswith("repair-") and not args.registered_only):
+        stock_dir = args.result / "stock"
+        stock_script = args.source / "verification" / "warm_stock.py"
+        status = subprocess.run([sys.executable, "-I", str(stock_script), str(args.source),
+                                 str(Path.cwd()), args.revision, str(stock_dir)]).returncode
+        record = stock_dir / "stock-receipt.json"
+        stock = (json.loads(record.read_bytes()) if status == 0 and record.is_file()
+                 else {"status": "infrastructure_error", "script_exit": status})
+        partial = {"commit": args.revision, "scope": "all_partial", "passed": False,
+                   "files": {}, "stock_check": stock}
+        (args.result / "helper-receipt.json").write_text(
+            json.dumps(partial, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     objects = Path("W390Objects").resolve()
     objects.mkdir(exist_ok=True)
     audits = Path("W390Audits").resolve()
@@ -143,6 +160,8 @@ raise SystemExit(subprocess.call(["lean", *sys.argv[1:]]))
               "platform": {"system": platform.system(), "machine": platform.machine()},
               "formal_conjectures": os.environ["FORMAL"], "mathlib": os.environ["MATHLIB"],
               "files": {f: records[f] for f in manifest}, "passed": all(v["passed"] for v in records.values())}
+    if stock is not None:
+        report["stock_check"] = stock
     (args.result / "helper-receipt.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("Verified" if report["passed"] else "Corrections required", args.revision, flush=True)
 
