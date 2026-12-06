@@ -48,7 +48,7 @@ private theorem adj_fresh (H : Rail → SimpleGraph (Cube n)) (v : Cube (n+2)) (
     · exact (PairPadding.partner_ne _ _ h.1.symm).elim
     · exact (PairPadding.phase_of_partner _ h.2).symm
   · intro h
-    exact Or.inr ⟨rfl, by simpa only [h]⟩
+    exact Or.inr ⟨rfl, by simp only [h]⟩
 
 /-- All four parallel-constant edge patterns read back on pairs of old axes. -/
 theorem flag_old (H : Rail → SimpleGraph (Cube n)) (v : Cube (n+2))
@@ -115,7 +115,17 @@ theorem rootVacancies_graph (H : Rail → SimpleGraph (Cube n)) (v : Cube (n+2))
     (entry_comm G v i _).trans (l₁ i)
   have old (i j : Fin n) : entry G v i.succ.succ j.succ.succ =
       entry (H (view v).2) (view v).1 i j := by
-    simp only [entry, G, Fin.succ_inj, flag_old]
+    have hn : i.succ.succ ≠ j.succ.succ ↔ i ≠ j := by
+      constructor
+      · intro h e
+        exact h (congrArg (fun z : Fin n => z.succ.succ) e)
+      · intro h e
+        apply h
+        apply Fin.ext
+        have he := congrArg Fin.val e
+        change i.val + 1 + 1 = j.val + 1 + 1 at he
+        omega
+    simp only [entry, G, flag_old, hn]
   change (∑ i, ∑ j, entry G v i j) = _
   simp only [rootVacancies, Fin.sum_univ_succ, l₀, l₁, r₀, r₁, old,
     Finset.sum_const_zero, zero_add]
@@ -149,7 +159,7 @@ theorem graph_vacancy_repeat (hn : 0 < n) (H : SimpleGraph (Cube n)) :
       ((n : ℝ) / ((n : ℝ) + 2))^2 * VacancyPrice.vacancy H := by
   have cardRail : Fintype.card Rail = 4 := by decide
   have hs : (∑ _y : Rail, EmptySquare.emptyCount H) = 4 * EmptySquare.emptyCount H := by
-    simp [cardRail, nsmul_eq_mul]
+    simp [cardRail]
   have hnR : 0 < (n : ℝ) := by exact_mod_cast hn
   have hplus : (n : ℝ) + 2 ≠ 0 := by positivity
   have hpow : (2 : ℝ)^n ≠ 0 := by positivity
