@@ -27,7 +27,657 @@ private instance (n : Nat) : Decidable (Good n) := by
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
-private theorem table : ∀ n : Fin 8376, Good n.val := by decide +kernel
+private theorem combine {s l r : Nat}
+    (left : ∀ i : Fin l, Good (s+i.val))
+    (right : ∀ i : Fin r, Good ((s+l)+i.val)) :
+    ∀ i : Fin (l+r), Good (s+i.val) := by
+  intro i
+  by_cases low : i.val<l
+  · exact left ⟨i.val,low⟩
+  · let j : Fin r := ⟨i.val-l,by have := i.isLt; omega⟩
+    have atPosition : (s+l)+j.val=s+i.val := by dsimp only [j]; omega
+    rw [←atPosition]
+    exact right j
+
+private theorem part0 : ∀ j : Fin 65, Good (0+j.val) := by decide +kernel
+
+private theorem part1 : ∀ j : Fin 65, Good (65+j.val) := by decide +kernel
+
+private theorem merged0 : ∀ j : Fin 130, Good (0+j.val) :=
+  combine (s := 0) (l := 65) (r := 65) part0 part1
+
+private theorem part2 : ∀ j : Fin 65, Good (130+j.val) := by decide +kernel
+
+private theorem part3 : ∀ j : Fin 66, Good (195+j.val) := by decide +kernel
+
+private theorem merged1 : ∀ j : Fin 131, Good (130+j.val) :=
+  combine (s := 130) (l := 65) (r := 66) part2 part3
+
+private theorem merged2 : ∀ j : Fin 261, Good (0+j.val) :=
+  combine (s := 0) (l := 130) (r := 131) merged0 merged1
+
+private theorem part4 : ∀ j : Fin 65, Good (261+j.val) := by decide +kernel
+
+private theorem part5 : ∀ j : Fin 66, Good (326+j.val) := by decide +kernel
+
+private theorem merged3 : ∀ j : Fin 131, Good (261+j.val) :=
+  combine (s := 261) (l := 65) (r := 66) part4 part5
+
+private theorem part6 : ∀ j : Fin 65, Good (392+j.val) := by decide +kernel
+
+private theorem part7 : ∀ j : Fin 66, Good (457+j.val) := by decide +kernel
+
+private theorem merged4 : ∀ j : Fin 131, Good (392+j.val) :=
+  combine (s := 392) (l := 65) (r := 66) part6 part7
+
+private theorem merged5 : ∀ j : Fin 262, Good (261+j.val) :=
+  combine (s := 261) (l := 131) (r := 131) merged3 merged4
+
+private theorem merged6 : ∀ j : Fin 523, Good (0+j.val) :=
+  combine (s := 0) (l := 261) (r := 262) merged2 merged5
+
+private theorem part8 : ∀ j : Fin 65, Good (523+j.val) := by decide +kernel
+
+private theorem part9 : ∀ j : Fin 66, Good (588+j.val) := by decide +kernel
+
+private theorem merged7 : ∀ j : Fin 131, Good (523+j.val) :=
+  combine (s := 523) (l := 65) (r := 66) part8 part9
+
+private theorem part10 : ∀ j : Fin 65, Good (654+j.val) := by decide +kernel
+
+private theorem part11 : ∀ j : Fin 66, Good (719+j.val) := by decide +kernel
+
+private theorem merged8 : ∀ j : Fin 131, Good (654+j.val) :=
+  combine (s := 654) (l := 65) (r := 66) part10 part11
+
+private theorem merged9 : ∀ j : Fin 262, Good (523+j.val) :=
+  combine (s := 523) (l := 131) (r := 131) merged7 merged8
+
+private theorem part12 : ∀ j : Fin 65, Good (785+j.val) := by decide +kernel
+
+private theorem part13 : ∀ j : Fin 66, Good (850+j.val) := by decide +kernel
+
+private theorem merged10 : ∀ j : Fin 131, Good (785+j.val) :=
+  combine (s := 785) (l := 65) (r := 66) part12 part13
+
+private theorem part14 : ∀ j : Fin 65, Good (916+j.val) := by decide +kernel
+
+private theorem part15 : ∀ j : Fin 66, Good (981+j.val) := by decide +kernel
+
+private theorem merged11 : ∀ j : Fin 131, Good (916+j.val) :=
+  combine (s := 916) (l := 65) (r := 66) part14 part15
+
+private theorem merged12 : ∀ j : Fin 262, Good (785+j.val) :=
+  combine (s := 785) (l := 131) (r := 131) merged10 merged11
+
+private theorem merged13 : ∀ j : Fin 524, Good (523+j.val) :=
+  combine (s := 523) (l := 262) (r := 262) merged9 merged12
+
+private theorem merged14 : ∀ j : Fin 1047, Good (0+j.val) :=
+  combine (s := 0) (l := 523) (r := 524) merged6 merged13
+
+private theorem part16 : ∀ j : Fin 65, Good (1047+j.val) := by decide +kernel
+
+private theorem part17 : ∀ j : Fin 65, Good (1112+j.val) := by decide +kernel
+
+private theorem merged15 : ∀ j : Fin 130, Good (1047+j.val) :=
+  combine (s := 1047) (l := 65) (r := 65) part16 part17
+
+private theorem part18 : ∀ j : Fin 65, Good (1177+j.val) := by decide +kernel
+
+private theorem part19 : ∀ j : Fin 66, Good (1242+j.val) := by decide +kernel
+
+private theorem merged16 : ∀ j : Fin 131, Good (1177+j.val) :=
+  combine (s := 1177) (l := 65) (r := 66) part18 part19
+
+private theorem merged17 : ∀ j : Fin 261, Good (1047+j.val) :=
+  combine (s := 1047) (l := 130) (r := 131) merged15 merged16
+
+private theorem part20 : ∀ j : Fin 65, Good (1308+j.val) := by decide +kernel
+
+private theorem part21 : ∀ j : Fin 66, Good (1373+j.val) := by decide +kernel
+
+private theorem merged18 : ∀ j : Fin 131, Good (1308+j.val) :=
+  combine (s := 1308) (l := 65) (r := 66) part20 part21
+
+private theorem part22 : ∀ j : Fin 65, Good (1439+j.val) := by decide +kernel
+
+private theorem part23 : ∀ j : Fin 66, Good (1504+j.val) := by decide +kernel
+
+private theorem merged19 : ∀ j : Fin 131, Good (1439+j.val) :=
+  combine (s := 1439) (l := 65) (r := 66) part22 part23
+
+private theorem merged20 : ∀ j : Fin 262, Good (1308+j.val) :=
+  combine (s := 1308) (l := 131) (r := 131) merged18 merged19
+
+private theorem merged21 : ∀ j : Fin 523, Good (1047+j.val) :=
+  combine (s := 1047) (l := 261) (r := 262) merged17 merged20
+
+private theorem part24 : ∀ j : Fin 65, Good (1570+j.val) := by decide +kernel
+
+private theorem part25 : ∀ j : Fin 66, Good (1635+j.val) := by decide +kernel
+
+private theorem merged22 : ∀ j : Fin 131, Good (1570+j.val) :=
+  combine (s := 1570) (l := 65) (r := 66) part24 part25
+
+private theorem part26 : ∀ j : Fin 65, Good (1701+j.val) := by decide +kernel
+
+private theorem part27 : ∀ j : Fin 66, Good (1766+j.val) := by decide +kernel
+
+private theorem merged23 : ∀ j : Fin 131, Good (1701+j.val) :=
+  combine (s := 1701) (l := 65) (r := 66) part26 part27
+
+private theorem merged24 : ∀ j : Fin 262, Good (1570+j.val) :=
+  combine (s := 1570) (l := 131) (r := 131) merged22 merged23
+
+private theorem part28 : ∀ j : Fin 65, Good (1832+j.val) := by decide +kernel
+
+private theorem part29 : ∀ j : Fin 66, Good (1897+j.val) := by decide +kernel
+
+private theorem merged25 : ∀ j : Fin 131, Good (1832+j.val) :=
+  combine (s := 1832) (l := 65) (r := 66) part28 part29
+
+private theorem part30 : ∀ j : Fin 65, Good (1963+j.val) := by decide +kernel
+
+private theorem part31 : ∀ j : Fin 66, Good (2028+j.val) := by decide +kernel
+
+private theorem merged26 : ∀ j : Fin 131, Good (1963+j.val) :=
+  combine (s := 1963) (l := 65) (r := 66) part30 part31
+
+private theorem merged27 : ∀ j : Fin 262, Good (1832+j.val) :=
+  combine (s := 1832) (l := 131) (r := 131) merged25 merged26
+
+private theorem merged28 : ∀ j : Fin 524, Good (1570+j.val) :=
+  combine (s := 1570) (l := 262) (r := 262) merged24 merged27
+
+private theorem merged29 : ∀ j : Fin 1047, Good (1047+j.val) :=
+  combine (s := 1047) (l := 523) (r := 524) merged21 merged28
+
+private theorem merged30 : ∀ j : Fin 2094, Good (0+j.val) :=
+  combine (s := 0) (l := 1047) (r := 1047) merged14 merged29
+
+private theorem part32 : ∀ j : Fin 65, Good (2094+j.val) := by decide +kernel
+
+private theorem part33 : ∀ j : Fin 65, Good (2159+j.val) := by decide +kernel
+
+private theorem merged31 : ∀ j : Fin 130, Good (2094+j.val) :=
+  combine (s := 2094) (l := 65) (r := 65) part32 part33
+
+private theorem part34 : ∀ j : Fin 65, Good (2224+j.val) := by decide +kernel
+
+private theorem part35 : ∀ j : Fin 66, Good (2289+j.val) := by decide +kernel
+
+private theorem merged32 : ∀ j : Fin 131, Good (2224+j.val) :=
+  combine (s := 2224) (l := 65) (r := 66) part34 part35
+
+private theorem merged33 : ∀ j : Fin 261, Good (2094+j.val) :=
+  combine (s := 2094) (l := 130) (r := 131) merged31 merged32
+
+private theorem part36 : ∀ j : Fin 65, Good (2355+j.val) := by decide +kernel
+
+private theorem part37 : ∀ j : Fin 66, Good (2420+j.val) := by decide +kernel
+
+private theorem merged34 : ∀ j : Fin 131, Good (2355+j.val) :=
+  combine (s := 2355) (l := 65) (r := 66) part36 part37
+
+private theorem part38 : ∀ j : Fin 65, Good (2486+j.val) := by decide +kernel
+
+private theorem part39 : ∀ j : Fin 66, Good (2551+j.val) := by decide +kernel
+
+private theorem merged35 : ∀ j : Fin 131, Good (2486+j.val) :=
+  combine (s := 2486) (l := 65) (r := 66) part38 part39
+
+private theorem merged36 : ∀ j : Fin 262, Good (2355+j.val) :=
+  combine (s := 2355) (l := 131) (r := 131) merged34 merged35
+
+private theorem merged37 : ∀ j : Fin 523, Good (2094+j.val) :=
+  combine (s := 2094) (l := 261) (r := 262) merged33 merged36
+
+private theorem part40 : ∀ j : Fin 65, Good (2617+j.val) := by decide +kernel
+
+private theorem part41 : ∀ j : Fin 66, Good (2682+j.val) := by decide +kernel
+
+private theorem merged38 : ∀ j : Fin 131, Good (2617+j.val) :=
+  combine (s := 2617) (l := 65) (r := 66) part40 part41
+
+private theorem part42 : ∀ j : Fin 65, Good (2748+j.val) := by decide +kernel
+
+private theorem part43 : ∀ j : Fin 66, Good (2813+j.val) := by decide +kernel
+
+private theorem merged39 : ∀ j : Fin 131, Good (2748+j.val) :=
+  combine (s := 2748) (l := 65) (r := 66) part42 part43
+
+private theorem merged40 : ∀ j : Fin 262, Good (2617+j.val) :=
+  combine (s := 2617) (l := 131) (r := 131) merged38 merged39
+
+private theorem part44 : ∀ j : Fin 65, Good (2879+j.val) := by decide +kernel
+
+private theorem part45 : ∀ j : Fin 66, Good (2944+j.val) := by decide +kernel
+
+private theorem merged41 : ∀ j : Fin 131, Good (2879+j.val) :=
+  combine (s := 2879) (l := 65) (r := 66) part44 part45
+
+private theorem part46 : ∀ j : Fin 65, Good (3010+j.val) := by decide +kernel
+
+private theorem part47 : ∀ j : Fin 66, Good (3075+j.val) := by decide +kernel
+
+private theorem merged42 : ∀ j : Fin 131, Good (3010+j.val) :=
+  combine (s := 3010) (l := 65) (r := 66) part46 part47
+
+private theorem merged43 : ∀ j : Fin 262, Good (2879+j.val) :=
+  combine (s := 2879) (l := 131) (r := 131) merged41 merged42
+
+private theorem merged44 : ∀ j : Fin 524, Good (2617+j.val) :=
+  combine (s := 2617) (l := 262) (r := 262) merged40 merged43
+
+private theorem merged45 : ∀ j : Fin 1047, Good (2094+j.val) :=
+  combine (s := 2094) (l := 523) (r := 524) merged37 merged44
+
+private theorem part48 : ∀ j : Fin 65, Good (3141+j.val) := by decide +kernel
+
+private theorem part49 : ∀ j : Fin 65, Good (3206+j.val) := by decide +kernel
+
+private theorem merged46 : ∀ j : Fin 130, Good (3141+j.val) :=
+  combine (s := 3141) (l := 65) (r := 65) part48 part49
+
+private theorem part50 : ∀ j : Fin 65, Good (3271+j.val) := by decide +kernel
+
+private theorem part51 : ∀ j : Fin 66, Good (3336+j.val) := by decide +kernel
+
+private theorem merged47 : ∀ j : Fin 131, Good (3271+j.val) :=
+  combine (s := 3271) (l := 65) (r := 66) part50 part51
+
+private theorem merged48 : ∀ j : Fin 261, Good (3141+j.val) :=
+  combine (s := 3141) (l := 130) (r := 131) merged46 merged47
+
+private theorem part52 : ∀ j : Fin 65, Good (3402+j.val) := by decide +kernel
+
+private theorem part53 : ∀ j : Fin 66, Good (3467+j.val) := by decide +kernel
+
+private theorem merged49 : ∀ j : Fin 131, Good (3402+j.val) :=
+  combine (s := 3402) (l := 65) (r := 66) part52 part53
+
+private theorem part54 : ∀ j : Fin 65, Good (3533+j.val) := by decide +kernel
+
+private theorem part55 : ∀ j : Fin 66, Good (3598+j.val) := by decide +kernel
+
+private theorem merged50 : ∀ j : Fin 131, Good (3533+j.val) :=
+  combine (s := 3533) (l := 65) (r := 66) part54 part55
+
+private theorem merged51 : ∀ j : Fin 262, Good (3402+j.val) :=
+  combine (s := 3402) (l := 131) (r := 131) merged49 merged50
+
+private theorem merged52 : ∀ j : Fin 523, Good (3141+j.val) :=
+  combine (s := 3141) (l := 261) (r := 262) merged48 merged51
+
+private theorem part56 : ∀ j : Fin 65, Good (3664+j.val) := by decide +kernel
+
+private theorem part57 : ∀ j : Fin 66, Good (3729+j.val) := by decide +kernel
+
+private theorem merged53 : ∀ j : Fin 131, Good (3664+j.val) :=
+  combine (s := 3664) (l := 65) (r := 66) part56 part57
+
+private theorem part58 : ∀ j : Fin 65, Good (3795+j.val) := by decide +kernel
+
+private theorem part59 : ∀ j : Fin 66, Good (3860+j.val) := by decide +kernel
+
+private theorem merged54 : ∀ j : Fin 131, Good (3795+j.val) :=
+  combine (s := 3795) (l := 65) (r := 66) part58 part59
+
+private theorem merged55 : ∀ j : Fin 262, Good (3664+j.val) :=
+  combine (s := 3664) (l := 131) (r := 131) merged53 merged54
+
+private theorem part60 : ∀ j : Fin 65, Good (3926+j.val) := by decide +kernel
+
+private theorem part61 : ∀ j : Fin 66, Good (3991+j.val) := by decide +kernel
+
+private theorem merged56 : ∀ j : Fin 131, Good (3926+j.val) :=
+  combine (s := 3926) (l := 65) (r := 66) part60 part61
+
+private theorem part62 : ∀ j : Fin 65, Good (4057+j.val) := by decide +kernel
+
+private theorem part63 : ∀ j : Fin 66, Good (4122+j.val) := by decide +kernel
+
+private theorem merged57 : ∀ j : Fin 131, Good (4057+j.val) :=
+  combine (s := 4057) (l := 65) (r := 66) part62 part63
+
+private theorem merged58 : ∀ j : Fin 262, Good (3926+j.val) :=
+  combine (s := 3926) (l := 131) (r := 131) merged56 merged57
+
+private theorem merged59 : ∀ j : Fin 524, Good (3664+j.val) :=
+  combine (s := 3664) (l := 262) (r := 262) merged55 merged58
+
+private theorem merged60 : ∀ j : Fin 1047, Good (3141+j.val) :=
+  combine (s := 3141) (l := 523) (r := 524) merged52 merged59
+
+private theorem merged61 : ∀ j : Fin 2094, Good (2094+j.val) :=
+  combine (s := 2094) (l := 1047) (r := 1047) merged45 merged60
+
+private theorem merged62 : ∀ j : Fin 4188, Good (0+j.val) :=
+  combine (s := 0) (l := 2094) (r := 2094) merged30 merged61
+
+private theorem part64 : ∀ j : Fin 65, Good (4188+j.val) := by decide +kernel
+
+private theorem part65 : ∀ j : Fin 65, Good (4253+j.val) := by decide +kernel
+
+private theorem merged63 : ∀ j : Fin 130, Good (4188+j.val) :=
+  combine (s := 4188) (l := 65) (r := 65) part64 part65
+
+private theorem part66 : ∀ j : Fin 65, Good (4318+j.val) := by decide +kernel
+
+private theorem part67 : ∀ j : Fin 66, Good (4383+j.val) := by decide +kernel
+
+private theorem merged64 : ∀ j : Fin 131, Good (4318+j.val) :=
+  combine (s := 4318) (l := 65) (r := 66) part66 part67
+
+private theorem merged65 : ∀ j : Fin 261, Good (4188+j.val) :=
+  combine (s := 4188) (l := 130) (r := 131) merged63 merged64
+
+private theorem part68 : ∀ j : Fin 65, Good (4449+j.val) := by decide +kernel
+
+private theorem part69 : ∀ j : Fin 66, Good (4514+j.val) := by decide +kernel
+
+private theorem merged66 : ∀ j : Fin 131, Good (4449+j.val) :=
+  combine (s := 4449) (l := 65) (r := 66) part68 part69
+
+private theorem part70 : ∀ j : Fin 65, Good (4580+j.val) := by decide +kernel
+
+private theorem part71 : ∀ j : Fin 66, Good (4645+j.val) := by decide +kernel
+
+private theorem merged67 : ∀ j : Fin 131, Good (4580+j.val) :=
+  combine (s := 4580) (l := 65) (r := 66) part70 part71
+
+private theorem merged68 : ∀ j : Fin 262, Good (4449+j.val) :=
+  combine (s := 4449) (l := 131) (r := 131) merged66 merged67
+
+private theorem merged69 : ∀ j : Fin 523, Good (4188+j.val) :=
+  combine (s := 4188) (l := 261) (r := 262) merged65 merged68
+
+private theorem part72 : ∀ j : Fin 65, Good (4711+j.val) := by decide +kernel
+
+private theorem part73 : ∀ j : Fin 66, Good (4776+j.val) := by decide +kernel
+
+private theorem merged70 : ∀ j : Fin 131, Good (4711+j.val) :=
+  combine (s := 4711) (l := 65) (r := 66) part72 part73
+
+private theorem part74 : ∀ j : Fin 65, Good (4842+j.val) := by decide +kernel
+
+private theorem part75 : ∀ j : Fin 66, Good (4907+j.val) := by decide +kernel
+
+private theorem merged71 : ∀ j : Fin 131, Good (4842+j.val) :=
+  combine (s := 4842) (l := 65) (r := 66) part74 part75
+
+private theorem merged72 : ∀ j : Fin 262, Good (4711+j.val) :=
+  combine (s := 4711) (l := 131) (r := 131) merged70 merged71
+
+private theorem part76 : ∀ j : Fin 65, Good (4973+j.val) := by decide +kernel
+
+private theorem part77 : ∀ j : Fin 66, Good (5038+j.val) := by decide +kernel
+
+private theorem merged73 : ∀ j : Fin 131, Good (4973+j.val) :=
+  combine (s := 4973) (l := 65) (r := 66) part76 part77
+
+private theorem part78 : ∀ j : Fin 65, Good (5104+j.val) := by decide +kernel
+
+private theorem part79 : ∀ j : Fin 66, Good (5169+j.val) := by decide +kernel
+
+private theorem merged74 : ∀ j : Fin 131, Good (5104+j.val) :=
+  combine (s := 5104) (l := 65) (r := 66) part78 part79
+
+private theorem merged75 : ∀ j : Fin 262, Good (4973+j.val) :=
+  combine (s := 4973) (l := 131) (r := 131) merged73 merged74
+
+private theorem merged76 : ∀ j : Fin 524, Good (4711+j.val) :=
+  combine (s := 4711) (l := 262) (r := 262) merged72 merged75
+
+private theorem merged77 : ∀ j : Fin 1047, Good (4188+j.val) :=
+  combine (s := 4188) (l := 523) (r := 524) merged69 merged76
+
+private theorem part80 : ∀ j : Fin 65, Good (5235+j.val) := by decide +kernel
+
+private theorem part81 : ∀ j : Fin 65, Good (5300+j.val) := by decide +kernel
+
+private theorem merged78 : ∀ j : Fin 130, Good (5235+j.val) :=
+  combine (s := 5235) (l := 65) (r := 65) part80 part81
+
+private theorem part82 : ∀ j : Fin 65, Good (5365+j.val) := by decide +kernel
+
+private theorem part83 : ∀ j : Fin 66, Good (5430+j.val) := by decide +kernel
+
+private theorem merged79 : ∀ j : Fin 131, Good (5365+j.val) :=
+  combine (s := 5365) (l := 65) (r := 66) part82 part83
+
+private theorem merged80 : ∀ j : Fin 261, Good (5235+j.val) :=
+  combine (s := 5235) (l := 130) (r := 131) merged78 merged79
+
+private theorem part84 : ∀ j : Fin 65, Good (5496+j.val) := by decide +kernel
+
+private theorem part85 : ∀ j : Fin 66, Good (5561+j.val) := by decide +kernel
+
+private theorem merged81 : ∀ j : Fin 131, Good (5496+j.val) :=
+  combine (s := 5496) (l := 65) (r := 66) part84 part85
+
+private theorem part86 : ∀ j : Fin 65, Good (5627+j.val) := by decide +kernel
+
+private theorem part87 : ∀ j : Fin 66, Good (5692+j.val) := by decide +kernel
+
+private theorem merged82 : ∀ j : Fin 131, Good (5627+j.val) :=
+  combine (s := 5627) (l := 65) (r := 66) part86 part87
+
+private theorem merged83 : ∀ j : Fin 262, Good (5496+j.val) :=
+  combine (s := 5496) (l := 131) (r := 131) merged81 merged82
+
+private theorem merged84 : ∀ j : Fin 523, Good (5235+j.val) :=
+  combine (s := 5235) (l := 261) (r := 262) merged80 merged83
+
+private theorem part88 : ∀ j : Fin 65, Good (5758+j.val) := by decide +kernel
+
+private theorem part89 : ∀ j : Fin 66, Good (5823+j.val) := by decide +kernel
+
+private theorem merged85 : ∀ j : Fin 131, Good (5758+j.val) :=
+  combine (s := 5758) (l := 65) (r := 66) part88 part89
+
+private theorem part90 : ∀ j : Fin 65, Good (5889+j.val) := by decide +kernel
+
+private theorem part91 : ∀ j : Fin 66, Good (5954+j.val) := by decide +kernel
+
+private theorem merged86 : ∀ j : Fin 131, Good (5889+j.val) :=
+  combine (s := 5889) (l := 65) (r := 66) part90 part91
+
+private theorem merged87 : ∀ j : Fin 262, Good (5758+j.val) :=
+  combine (s := 5758) (l := 131) (r := 131) merged85 merged86
+
+private theorem part92 : ∀ j : Fin 65, Good (6020+j.val) := by decide +kernel
+
+private theorem part93 : ∀ j : Fin 66, Good (6085+j.val) := by decide +kernel
+
+private theorem merged88 : ∀ j : Fin 131, Good (6020+j.val) :=
+  combine (s := 6020) (l := 65) (r := 66) part92 part93
+
+private theorem part94 : ∀ j : Fin 65, Good (6151+j.val) := by decide +kernel
+
+private theorem part95 : ∀ j : Fin 66, Good (6216+j.val) := by decide +kernel
+
+private theorem merged89 : ∀ j : Fin 131, Good (6151+j.val) :=
+  combine (s := 6151) (l := 65) (r := 66) part94 part95
+
+private theorem merged90 : ∀ j : Fin 262, Good (6020+j.val) :=
+  combine (s := 6020) (l := 131) (r := 131) merged88 merged89
+
+private theorem merged91 : ∀ j : Fin 524, Good (5758+j.val) :=
+  combine (s := 5758) (l := 262) (r := 262) merged87 merged90
+
+private theorem merged92 : ∀ j : Fin 1047, Good (5235+j.val) :=
+  combine (s := 5235) (l := 523) (r := 524) merged84 merged91
+
+private theorem merged93 : ∀ j : Fin 2094, Good (4188+j.val) :=
+  combine (s := 4188) (l := 1047) (r := 1047) merged77 merged92
+
+private theorem part96 : ∀ j : Fin 65, Good (6282+j.val) := by decide +kernel
+
+private theorem part97 : ∀ j : Fin 65, Good (6347+j.val) := by decide +kernel
+
+private theorem merged94 : ∀ j : Fin 130, Good (6282+j.val) :=
+  combine (s := 6282) (l := 65) (r := 65) part96 part97
+
+private theorem part98 : ∀ j : Fin 65, Good (6412+j.val) := by decide +kernel
+
+private theorem part99 : ∀ j : Fin 66, Good (6477+j.val) := by decide +kernel
+
+private theorem merged95 : ∀ j : Fin 131, Good (6412+j.val) :=
+  combine (s := 6412) (l := 65) (r := 66) part98 part99
+
+private theorem merged96 : ∀ j : Fin 261, Good (6282+j.val) :=
+  combine (s := 6282) (l := 130) (r := 131) merged94 merged95
+
+private theorem part100 : ∀ j : Fin 65, Good (6543+j.val) := by decide +kernel
+
+private theorem part101 : ∀ j : Fin 66, Good (6608+j.val) := by decide +kernel
+
+private theorem merged97 : ∀ j : Fin 131, Good (6543+j.val) :=
+  combine (s := 6543) (l := 65) (r := 66) part100 part101
+
+private theorem part102 : ∀ j : Fin 65, Good (6674+j.val) := by decide +kernel
+
+private theorem part103 : ∀ j : Fin 66, Good (6739+j.val) := by decide +kernel
+
+private theorem merged98 : ∀ j : Fin 131, Good (6674+j.val) :=
+  combine (s := 6674) (l := 65) (r := 66) part102 part103
+
+private theorem merged99 : ∀ j : Fin 262, Good (6543+j.val) :=
+  combine (s := 6543) (l := 131) (r := 131) merged97 merged98
+
+private theorem merged100 : ∀ j : Fin 523, Good (6282+j.val) :=
+  combine (s := 6282) (l := 261) (r := 262) merged96 merged99
+
+private theorem part104 : ∀ j : Fin 65, Good (6805+j.val) := by decide +kernel
+
+private theorem part105 : ∀ j : Fin 66, Good (6870+j.val) := by decide +kernel
+
+private theorem merged101 : ∀ j : Fin 131, Good (6805+j.val) :=
+  combine (s := 6805) (l := 65) (r := 66) part104 part105
+
+private theorem part106 : ∀ j : Fin 65, Good (6936+j.val) := by decide +kernel
+
+private theorem part107 : ∀ j : Fin 66, Good (7001+j.val) := by decide +kernel
+
+private theorem merged102 : ∀ j : Fin 131, Good (6936+j.val) :=
+  combine (s := 6936) (l := 65) (r := 66) part106 part107
+
+private theorem merged103 : ∀ j : Fin 262, Good (6805+j.val) :=
+  combine (s := 6805) (l := 131) (r := 131) merged101 merged102
+
+private theorem part108 : ∀ j : Fin 65, Good (7067+j.val) := by decide +kernel
+
+private theorem part109 : ∀ j : Fin 66, Good (7132+j.val) := by decide +kernel
+
+private theorem merged104 : ∀ j : Fin 131, Good (7067+j.val) :=
+  combine (s := 7067) (l := 65) (r := 66) part108 part109
+
+private theorem part110 : ∀ j : Fin 65, Good (7198+j.val) := by decide +kernel
+
+private theorem part111 : ∀ j : Fin 66, Good (7263+j.val) := by decide +kernel
+
+private theorem merged105 : ∀ j : Fin 131, Good (7198+j.val) :=
+  combine (s := 7198) (l := 65) (r := 66) part110 part111
+
+private theorem merged106 : ∀ j : Fin 262, Good (7067+j.val) :=
+  combine (s := 7067) (l := 131) (r := 131) merged104 merged105
+
+private theorem merged107 : ∀ j : Fin 524, Good (6805+j.val) :=
+  combine (s := 6805) (l := 262) (r := 262) merged103 merged106
+
+private theorem merged108 : ∀ j : Fin 1047, Good (6282+j.val) :=
+  combine (s := 6282) (l := 523) (r := 524) merged100 merged107
+
+private theorem part112 : ∀ j : Fin 65, Good (7329+j.val) := by decide +kernel
+
+private theorem part113 : ∀ j : Fin 65, Good (7394+j.val) := by decide +kernel
+
+private theorem merged109 : ∀ j : Fin 130, Good (7329+j.val) :=
+  combine (s := 7329) (l := 65) (r := 65) part112 part113
+
+private theorem part114 : ∀ j : Fin 65, Good (7459+j.val) := by decide +kernel
+
+private theorem part115 : ∀ j : Fin 66, Good (7524+j.val) := by decide +kernel
+
+private theorem merged110 : ∀ j : Fin 131, Good (7459+j.val) :=
+  combine (s := 7459) (l := 65) (r := 66) part114 part115
+
+private theorem merged111 : ∀ j : Fin 261, Good (7329+j.val) :=
+  combine (s := 7329) (l := 130) (r := 131) merged109 merged110
+
+private theorem part116 : ∀ j : Fin 65, Good (7590+j.val) := by decide +kernel
+
+private theorem part117 : ∀ j : Fin 66, Good (7655+j.val) := by decide +kernel
+
+private theorem merged112 : ∀ j : Fin 131, Good (7590+j.val) :=
+  combine (s := 7590) (l := 65) (r := 66) part116 part117
+
+private theorem part118 : ∀ j : Fin 65, Good (7721+j.val) := by decide +kernel
+
+private theorem part119 : ∀ j : Fin 66, Good (7786+j.val) := by decide +kernel
+
+private theorem merged113 : ∀ j : Fin 131, Good (7721+j.val) :=
+  combine (s := 7721) (l := 65) (r := 66) part118 part119
+
+private theorem merged114 : ∀ j : Fin 262, Good (7590+j.val) :=
+  combine (s := 7590) (l := 131) (r := 131) merged112 merged113
+
+private theorem merged115 : ∀ j : Fin 523, Good (7329+j.val) :=
+  combine (s := 7329) (l := 261) (r := 262) merged111 merged114
+
+private theorem part120 : ∀ j : Fin 65, Good (7852+j.val) := by decide +kernel
+
+private theorem part121 : ∀ j : Fin 66, Good (7917+j.val) := by decide +kernel
+
+private theorem merged116 : ∀ j : Fin 131, Good (7852+j.val) :=
+  combine (s := 7852) (l := 65) (r := 66) part120 part121
+
+private theorem part122 : ∀ j : Fin 65, Good (7983+j.val) := by decide +kernel
+
+private theorem part123 : ∀ j : Fin 66, Good (8048+j.val) := by decide +kernel
+
+private theorem merged117 : ∀ j : Fin 131, Good (7983+j.val) :=
+  combine (s := 7983) (l := 65) (r := 66) part122 part123
+
+private theorem merged118 : ∀ j : Fin 262, Good (7852+j.val) :=
+  combine (s := 7852) (l := 131) (r := 131) merged116 merged117
+
+private theorem part124 : ∀ j : Fin 65, Good (8114+j.val) := by decide +kernel
+
+private theorem part125 : ∀ j : Fin 66, Good (8179+j.val) := by decide +kernel
+
+private theorem merged119 : ∀ j : Fin 131, Good (8114+j.val) :=
+  combine (s := 8114) (l := 65) (r := 66) part124 part125
+
+private theorem part126 : ∀ j : Fin 65, Good (8245+j.val) := by decide +kernel
+
+private theorem part127 : ∀ j : Fin 66, Good (8310+j.val) := by decide +kernel
+
+private theorem merged120 : ∀ j : Fin 131, Good (8245+j.val) :=
+  combine (s := 8245) (l := 65) (r := 66) part126 part127
+
+private theorem merged121 : ∀ j : Fin 262, Good (8114+j.val) :=
+  combine (s := 8114) (l := 131) (r := 131) merged119 merged120
+
+private theorem merged122 : ∀ j : Fin 524, Good (7852+j.val) :=
+  combine (s := 7852) (l := 262) (r := 262) merged118 merged121
+
+private theorem merged123 : ∀ j : Fin 1047, Good (7329+j.val) :=
+  combine (s := 7329) (l := 523) (r := 524) merged115 merged122
+
+private theorem merged124 : ∀ j : Fin 2094, Good (6282+j.val) :=
+  combine (s := 6282) (l := 1047) (r := 1047) merged108 merged123
+
+private theorem merged125 : ∀ j : Fin 4188, Good (4188+j.val) :=
+  combine (s := 4188) (l := 2094) (r := 2094) merged93 merged124
+
+private theorem merged126 : ∀ j : Fin 8376, Good (0+j.val) :=
+  combine (s := 0) (l := 4188) (r := 4188) merged62 merged125
+
+private theorem table (n : Fin 8376) : Good n.val := by
+  simpa only [Nat.zero_add] using merged126 n
 
 private def child (n : Nat) (b : Bool) : Nat := if b then high n else low n
 
