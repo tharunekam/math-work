@@ -40,7 +40,7 @@ private theorem short_subspans {a b c width : Nat} (ab : a<b) (bc : b<c)
     (span : c-a<width) : b-a<width ∧ c-b<width := by
   constructor <;> omega
 
-private theorem adjacent_jumps {a b c q : Nat} (positive : 0<q) (span : c-a<6*q)
+private theorem adjacent_jumps {a b c q : Nat} (_positive : 0<q) (span : c-a<6*q)
     (first : b=a+2*q ∨ b=a+4*q) (second : c=b+2*q ∨ c=b+4*q) :
     b=a+2*q ∧ c=a+4*q := by
   rcases first with rfl | rfl <;> rcases second with rfl | rfl <;> constructor <;> omega
