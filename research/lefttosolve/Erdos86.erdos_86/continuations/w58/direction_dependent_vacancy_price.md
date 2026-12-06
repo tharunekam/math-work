@@ -2,7 +2,7 @@
 
 Fix any order on the $n$ axes and any base vertex, identified with zero. In direction $i$, let the edge indicator be $g_i(a,b)$, where $a$ and $b$ count the ones strictly before and strictly after $i$. The tables $g_i$ can be unrelated. Let $p,v,f$ be normalized edge density, empty-square density and full-square density, respectively.
 
-If $f=0$, then $2p+v\le 1+O(n^{-1/3})$, with an absolute constant uniform over all the tables. Every point $2p+v=1$ with $0\le p\le1/2$ is attained in the limit by the common-table examples in `ordered_vacancy_price.md`. The proof below works on each central exterior Hamming layer. In particular any square-free sequence of these profiles with asymptotic density $1/2$ has vanishing vacancy.
+If $f=0$, then $2p+v\le 1+O(n^{-1/2})$, with an absolute constant uniform over all the tables. Every point $2p+v=1$ with $0\le p\le1/2$ is attained in the limit by the common-table examples in `ordered_vacancy_price.md`. The weighted cut below proves the square-root rate on every central exterior Hamming layer. In particular any square-free sequence of these profiles with asymptotic density $1/2$ has vanishing vacancy.
 
 ## Layer estimate
 
@@ -52,6 +52,52 @@ $$
 $$
 In particular $f\to0$ is enough for the sharp limiting price along growing dimensions. For a square-free graph differing on a fraction $\eta$ of host edges from such profiles, apply (3) to the approximants with $f\le4\eta$ and add $6\eta$ for the two density terms. Taking $b\to\infty$ slowly gives $2p+v\le1+o(1)$ whenever $\eta\to0$.
 
+## A weighted cut gives a square-root rate
+
+In fact the error in (1) is $O(n^{-1/2})$, uniformly on all the central exterior layers. Consequently the global price satisfies $2p+v\le1+O(n^{-1/2})$. The proof keeps track of discarded probability mass at the cut and averages the count-shift costs at their actual interval lengths.
+
+Keep the internal rows $2,\ldots,n-1$. Let $Z_i^s$ be the hypergeometric number of ones in a block of size $i-1-s$ in a population of $M=n-2$ bits with $t$ ones. Both orientations exist on these rows. Write
+$$
+o_i^s=\Pr[u_i(Z_i^s) w_i(Z_i^s+s)=1],\qquad
+\phi(h)=\min\{1,16n/\max(1,h)^2\}\quad(h\ge0).
+$$
+For $i<j$ the two possible conflicting orientations satisfy
+$$
+\min(o_i^0,o_j^1)\le\phi(j-i-1).                                    \tag{2}
+$$
+Indeed put $B=j-i-1$. If both events have probability greater than $\phi(B)$, each has a witness within $B/8$ of its own marginal mean by Chebyshev. The chosen witnesses $k,l$ themselves already establish feasibility in the first and last intervals: $0\le k\le i-1$ and $0\le t-l\le n-j$. For the middle interval $|(l-k)-\theta B|\le B/4$ implies $0\le l-k\le B$. Thus all three counts are feasible and give a full square. For small $B$ the bound is automatic.
+
+For any cut $c$ let $L(c)=\sum_{i\le c}o_i^0$ and $R(c)=\sum_{j>c}o_j^1$, over the internal rows. If some left $i$ has $o_i^0>\phi(c-i)$, every right $j$ then has $o_j^1\le\phi(j-c-1)$ by (2) and monotonicity of $\phi$. Otherwise every left $i$ obeys its threshold. Therefore $\min(L(c),R(c))\le\sum_{h=0}^{n-1}\phi(h)=O(\sqrt n)$, the last estimate following by summing ones up to $4\sqrt n$ and the reciprocal-square tail beyond it. Choose the first cut where $L(c)\ge R(c)$, allowing an empty left segment. The difference at this cut is at most two because crossing one row changes it by at most two. Assign orientation $0$ to the left and $1$ to the right. Then
+$$
+\sum_i o_i^{s_i}=O(\sqrt n).                                         \tag{3}
+$$
+
+Here are the error estimates when using these assigned orientations on a real pair. Write $l(q)=1/\sqrt{\max(1,q)}$. The two-designated-bit conditioning proof above gives joint shift cost $O(l(B)+l(C))$ when shifting $Z_j$ alone, and $O(l(A)+l(B))$ when shifting $Z_i$ alone. The proof uses the two separate interval standard deviations; the central-frequency denominator is bounded below. If an interval is empty the trivial unit bound suffices.
+
+Also $\|\mathrm{Hyp}(M,a+1,t)-\mathrm{Hyp}(M,a,t)\|_{\mathrm{TV}}=O(l(a)+l(M-a-1))$. Start with a uniform $t$-subset and designate the next bit after the $a$-set. Conditional on this bit being zero the two counts agree. Conditional on one, the two laws differ by shifting $\mathrm{Hyp}(M-1,a,t-1)$ by one. For $n\ge10$, the proportion $(t-1)/(M-1)$ on central layers is bounded away from zero and one. Apply the same two-bit swap proof inside the remaining $a$ positions and their complement, using the trivial bound if either block is empty. Bounded $n$ is absorbed by the absolute constant.
+
+It follows that on each real pair involving internal $i$, its assigned zero-pair probability is at most
+$$
+1-p_{i,t}-p_{i,t+1}+o_i^{s_i}+O(l(i-1)+l(n-i)).
+$$
+Indeed for the assigned orientation used with its own reference count this follows by the two one-bit conditioning estimates from the proof of (1), applied with the actual block size. Changing from the reference-count distribution to that of the actual pair changes the expectation of the zero-pair indicator by the preceding adjacent-block estimate. Shifting a positive block size down by one in these estimates changes its $l$ bound by at most a fixed factor.
+
+For every ordered internal pair at least one of the actual orientations agrees with its assigned orientation. Apply the same pointwise zero-pair inequality and joint shift as in (1). The average of $o_i^{s_i}+o_j^{s_j}$ is $O(n^{-1/2})$ by (3). The average errors from any of $l(A),l(B),l(C)$ or from an endpoint rank are likewise $O(n^{-1/2})$: each possible interval size occurs in at most $n$ pairs, and $\sum_{h\le n} l(h)=O(\sqrt n)$. Two endpoint axes affect only $O(1/n)$ of the pairs. Thus
+$$
+p_t+p_{t+1}+v_t\le1+O(n^{-1/2})
+$$
+on every central layer, as asserted. This gives the same improvement on a central window with just the additional endpoint error $1/w$.
+
+## Diffuse directional weights for hereditary prices
+
+Let $\pi_i\ge0$ sum to one, $p_\pi=\sum_i\pi_i p_i$, $\pi_*=\max_i\pi_i$ and $v_\pi=\sum_{i\ne j}\pi_i\pi_jv_{ij}$, with zero contribution on the diagonal. For any hereditary cube graph class with $2p+v\le1+e(m)$ in dimension $m$,
+$$
+2p_\pi+v_\pi\le1+e(m)+1/m,\qquad 2\le m\le1/\pi_*.                 \tag{4}
+$$
+To prove this put $s_i=m\pi_i$. Round to indicators $Y_i$ with sum $m$, means $s_i$ and $\mathbb E Y_iY_j\le s_i s_j$ for $i\ne j$. While two coordinates are strictly fractional, move them in opposite directions by a random signed amount, choosing the two boundary-reaching endpoints with probabilities preserving the conditional means. Their own product decreases in expectation by the variance of the step. Every other pair product is unchanged in conditional expectation. At least one more coordinate becomes integral at each step and a lone fractional coordinate is impossible because the sum is integral.
+
+The chosen axes and uniformly frozen outside bits give an $m$-face whose mean edge density is $p_\pi$. Its expected vacancy is the sum of $\mathbb E Y_iY_j\,v_{ij}/(m(m-1))$ over ordered distinct pairs. The nonnegative deficits $s_i s_j-\mathbb E Y_iY_j$ sum to $m-\sum_i s_i^2\le m$. Thus $v_\pi$ is at most the expected face vacancy plus $1/m$. Taking expectations proves (4). In the present ordered class this gives $2p_\pi+v_\pi\le1+O(\sqrt{\pi_*})$ by taking $m=\lfloor1/\pi_*\rfloor$. This transfer also applies to any price $ap+bv$ with $b\ge0$, adding $b/m$ to its uniform $m$-face bound.
+
 The result uses the same ordering for every row. No density-preserving restriction to this class is known for unrestricted square-free graphs.
 
-Run `node direction_dependent_vacancy_price.js` and compare stdout with `direction_dependent_vacancy_price.json`. The replay checks the two conditioning bijections on 1,487 three-interval laws and enumerates all direction-dependent count tables through the four-cube. The finite census permits nonzero finite-size error in the asymptotic price.
+Run `node direction_dependent_vacancy_price.js` and compare stdout with `direction_dependent_vacancy_price.json`. The replay checks the two conditioning bijections on 1,487 three-interval laws and enumerates all direction-dependent count tables through the four-cube. The finite census permits nonzero finite-size error in the asymptotic price. The replay also checks 348,176 compatible finite cut tables, 25,192 adjacent-block count identities, and 57,544 pairwise rounding inequalities.

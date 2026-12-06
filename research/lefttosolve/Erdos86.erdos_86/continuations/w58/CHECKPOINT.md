@@ -661,3 +661,7 @@ In any square-free cube graph, the number of directions with signed bias at leas
 ### Verified generation-six handoff, 07:38 UTC
 
 The W58 worker and verifier are released to the designated successor. The successor receipt preserves two successful kernel checks, the exact coverage and repairs for four other checks, all six pending jobs, and the new cofinal rigidity and private-parity reductions. Generation six is active through 08:33:15 UTC. The original theorem still has one proof obligation.
+
+## 2026-12-06 10:23 UTC — edge-density and vacancy region
+
+For every fixed private parity rank at least one, and for common or direction-dependent ordered count tables, the attainable limiting pairs are exactly $0\le p\le 1/2$ and $(1-2p)^2\le v\le1-2p$. Rank-one rows attain the whole region and their exact finite optimal uniform price is $1+1/n$. A weighted cut improves the finite upper price for ordered rows to $1+O(n^{-1/2})$, or $1+O(\sqrt{\max_i\pi_i})$ for diffuse direction weights. The finite fiber estimate gives a vanishing upper tail for actual normalized degrees of fixed-private-rank rows, independent of the global price. See [rank_one_vacancy_region.md](rank_one_vacancy_region.md), [private_rank_degree_tails.md](private_rank_degree_tails.md), and [direction_dependent_vacancy_price.md](direction_dependent_vacancy_price.md). All three replay outputs were regenerated and matched. The unrestricted cofinal near-extremal vacancy witness remains open.

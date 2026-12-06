@@ -88,4 +88,63 @@ for(let n=2;n<=4;n++){
   result.census.push({n,independentCells:cells,tables:2**cells,squareFree:free,
     maxPriceNumerator:max,maxPriceDenominator:2*squares.length,attaining});
 }
+// Exact finite analogues of the monotone separation and threshold cut argument.
+result.weightedCutTables=0;
+result.weightedCuts=0;
+for(let n=1;n<=5;n++){
+  const cap=h=>Math.max(0,3-h);
+  for(let code=0;code<4**(2*n);code++){
+    const a=[],b=[];let bits=code;
+    for(let j=0;j<n;j++){a.push(bits%4);bits=Math.floor(bits/4);b.push(bits%4);bits=Math.floor(bits/4);}
+    let valid=true;
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)
+      if(Math.min(a[i],b[j])>cap(j-i-1))valid=false;
+    if(!valid)continue;
+    const K=Array.from({length:n},(_,i)=>cap(i)).reduce((s,v)=>s+v,0);
+    let crossing=false;
+    for(let c=0;c<=n;c++){
+      const left=a.slice(0,c).reduce((s,v)=>s+v,0),right=b.slice(c).reduce((s,v)=>s+v,0);
+      assert.ok(Math.min(left,right)<=K);
+      if(!crossing&&left>=right){assert.ok(left-right<=6);assert.ok(left+right<=2*K+6);crossing=true;}
+      result.weightedCuts++;
+    }
+    assert.ok(crossing);result.weightedCutTables++;
+  }
+}
+// Hypergeometric adjacent-block identity. Conditioning on the transferred
+// bit cancels the common zero-bit term, leaving an exact first difference.
+result.adjacentBlockCountIdentities=0;
+for(let M=2;M<=17;M++)for(let a=0;a<M;a++)for(let t=1;t<=M;t++)for(let k=0;k<=M;k++){
+  const layer=(b,j)=>choose(b,j)*choose(M-b,t-j);
+  const marked=j=>choose(a,j)*choose(M-1-a,t-1-j);
+  assert.equal(layer(a+1,k)-layer(a,k),marked(k-1)-marked(k));
+  result.adjacentBlockCountIdentities++;
+}
+// Pairwise dependent rounding on the half-integral grid: every leaf has
+// the specified exact cardinality; first moments, pair domination and the
+// exact total ordered-pair deficit are verified against leaf counts.
+result.roundedMarginalVectors=0;result.roundedPairProducts=0;
+for(let n=2;n<=7;n++)for(let code=0;code<3**n;code++){
+  const start=[];let z=code,tot=0;
+  for(let i=0;i<n;i++){start.push(z%3);tot+=z%3;z=Math.floor(z/3);}
+  if(tot%2||tot<4)continue;
+  const rows=[];
+  function leaves(y){
+    const i=y.indexOf(1);
+    if(i<0){assert.equal(y.reduce((s,v)=>s+v,0),tot);rows.push(y);return;}
+    const j=y.indexOf(1,i+1);assert.ok(j>i);
+    for(const v of [0,2]){const a=y.slice();a[i]=v;a[j]=2-v;leaves(a);}
+  }
+  leaves(start);
+  let deficit=0;
+  for(let i=0;i<n;i++){
+    assert.equal(rows.reduce((s,y)=>s+y[i],0),start[i]*rows.length);
+    for(let j=0;j<n;j++)if(j!==i){
+      const d=rows.length*start[i]*start[j]-rows.reduce((s,y)=>s+y[i]*y[j],0);
+      assert.ok(d>=0);deficit+=d;result.roundedPairProducts++;
+    }
+  }
+  assert.equal(deficit,rows.length*(2*tot-start.reduce((s,v)=>s+v*v,0)));
+  result.roundedMarginalVectors++;
+}
 process.stdout.write(JSON.stringify(result,null,2)+"\n");
