@@ -33,12 +33,14 @@ theorem centered_packet {k b c : ℕ} (kb : k+1 < b) (bc : b < c) (t : ℕ) (sho
   by_cases rightOne : t=m
   · refine ⟨b, by simp [centerPrimes], ?_⟩
     change t % b = centerResidue k b c b % b
-    simpa only [centerResidue, if_pos rfl] using congrArg (fun v => v % b) rightOne
+    have center : centerResidue k b c b = k/2 := by simp [centerResidue]
+    rw [center, rightOne]
   by_cases leftOne : t+1=m
   · have value : t=k/2-1 := by dsimp [m] at leftOne; omega
     refine ⟨c, by simp [centerPrimes], ?_⟩
     change t % c = centerResidue k b c c % c
-    simpa only [centerResidue, if_neg (ne_of_gt bc), if_pos rfl] using congrArg (fun v => v % c) value
+    have center : centerResidue k b c c = k/2-1 := by simp [centerResidue, ne_of_gt bc]
+    rw [center, value]
   have obtainPrime : ∃ q ∈ centerSmall k, 2*t+1 ≡ 2*m [MOD q] := by
     by_cases high : m ≤ t
     · let d := 2*(t-m)+1
