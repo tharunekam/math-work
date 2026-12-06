@@ -1,0 +1,99 @@
+name: Erdős 107 pinned four-case integration
+on:
+  push:
+    branches: [research/math-fleet/w867]
+    paths: ['.github/workflows/w867-erdos107-integration.yml']
+permissions:
+  contents: read
+concurrency:
+  group: w867-erdos107-four-case-integration
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w867/integration
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Reproduce the canonical parent and all four proof blobs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git -C evidence rev-parse HEAD > results/worker-head
+          git -C formal rev-parse HEAD > results/formal-head
+          test "$(cat results/formal-head)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          script=evidence/research/math-fleet/workers/w867/integration/assemble.py
+          echo "039bc4205c9ed94d4db4473fc555bfc58df286150f826a444ebc5fd816567648  $script" | sha256sum -c -
+          python3 -I "$script" --from-remote --out-dir results
+          cp results/integration.lean formal/Integration.lean
+      - name: Install the release required by the pinned catalog
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version
+          lake exe cache get > ../results/cache.stdout 2> ../results/cache.stderr
+      - name: Compile the complete parent and audit its theorem name and axioms
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -F 'version 4.33.1,' ../results/lean-version
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version
+          echo 'lake env lean -o Integration.olean Integration.lean' > ../results/command
+          status=0
+          lake env lean -o Integration.olean Integration.lean > ../results/check.stdout 2> ../results/check.stderr || status=$?
+          echo "$status" > ../results/exit-status
+          cat ../results/check.stdout
+          cat ../results/check.stderr >&2
+          test "$status" = 0
+          test -s Integration.olean
+          sha256sum Integration.olean > ../results/compiled-sha256
+          python3 -I - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          out = Path("../results")
+          theorem = "OMA.Integration.parentSolution"
+          sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          text = (out/"check.stdout").read_text() + chr(10) + (out/"check.stderr").read_text()
+          matches = re.findall("'" + re.escape(theorem) + r"' depends on axioms:\s*\[([^\]]*)\]", text)
+          none = re.findall("'" + re.escape(theorem) + "' does not depend on any axioms", text)
+          assert len(matches) + len(none) == 1, "missing or ambiguous parent axiom report"
+          axioms = sorted(v.strip() for v in matches[0].split(",") if v.strip()) if matches else []
+          assert set(axioms) <= {"propext", "Classical.choice", "Quot.sound"}, axioms
+          p = json.loads((out/"provenance.json").read_text())
+          assert p["theorem"] == theorem and p["sha256"] == sha(Path("Integration.lean"))
+          r = {"theorem":theorem,"type":p["target"],"axioms":axioms,"exit":0,
+               "formal_commit":(out/"formal-head").read_text().strip(),
+               "worker_commit":(out/"worker-head").read_text().strip(),
+               "lean_version":(out/"lean-version").read_text().strip(),
+               "source_sha256":p["sha256"],"olean_sha256":sha(Path("Integration.olean")),
+               "command":(out/"command").read_text().strip(),
+               "actions_run":os.environ["GITHUB_RUN_ID"],"attempt":os.environ["GITHUB_RUN_ATTEMPT"]}
+          (out/"receipt.json").write_text(json.dumps(r,indent=2)+chr(10))
+          PY
+      - name: Preserve the complete internal compilation record
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos107-four-case-integration-a${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
