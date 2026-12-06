@@ -65,9 +65,12 @@ struct Search {
             int d = std::countr_zero(rest) + 1;
             int count = d / std::gcd<Residue>(period, d);
             int viable = 0;
-            for (int t = 0; t < count; ++t) {
-                const auto phase = (offset + t * period) % d;
+            const int stride = period % d;
+            int phase = offset % d;
+            for (int t = 0; t < count && viable < fewest; ++t) {
                 if ((neighbors | positions[d][phase]).size() < needed) ++viable;
+                phase += stride;
+                if (phase >= d) phase -= d;
             }
             if (viable == 0) return false;
             if (viable < fewest) {
@@ -93,6 +96,27 @@ struct Search {
         if (d > n) {
             if (!rows) return false;
             ++families;
+            // A single small divisor or the path of consecutive max_d-slot
+            // blocks can certify the entire row set before enumerating phases.
+            int size = std::popcount(rows);
+            int min_d = std::countr_zero(generators) + 1;
+            int max_d = 64 - std::countl_zero(rows);
+            if (width / min_d >= size) return false;
+            int blocks = width / max_d;
+            if (blocks >= 2) {
+                // The smallest feasible alternating block sum is
+                // min_x ceil(blocks/2)*x + floor(blocks/2)*ceil(size/x).
+                // See block-bound-and-n30.md for the path averaging proof.
+                bool possible = false;
+                for (int x = 1; x <= size; ++x) {
+                    int y = (size + x - 1) / x;
+                    if (((blocks + 1) / 2) * x + (blocks / 2) * y < size) {
+                        possible = true;
+                        break;
+                    }
+                }
+                if (!possible) return false;
+            }
             return check_phases(generators, rows, {}, 0, 1);
         }
         if (enumerate(d + 1, generators, rows)) return true;
