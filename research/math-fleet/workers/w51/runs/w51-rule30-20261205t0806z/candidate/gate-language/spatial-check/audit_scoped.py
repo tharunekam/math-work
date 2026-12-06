@@ -40,7 +40,8 @@ with zipfile.ZipFile(args.archive) as z:
     r=json.loads(z.read('receipt.json'))
     assert r['source_commit']==args.commit and str(r['run'])==args.run and not r['root_proved']
     platforms={'890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235':'x86_64-unknown-linux-gnu',
-               '88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d':'aarch64-apple-darwin'}
+               '88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d':'aarch64-apple-darwin',
+               'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d':'x86_64-w64-windows-gnu'}
     assert r['release_sha256'] in platforms and platforms[r['release_sha256']] in r['lean']
     assert '4.33.1' in r['lean'] and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in r['lean']
     results={}
@@ -118,6 +119,20 @@ with zipfile.ZipFile(args.archive) as z:
             fresh=json.loads(subprocess.check_output([sys.executable,folder/script,*(['--verify-banks',folder] if script=='all_columns.py' else [] if script=='check_last_driver.py' else ['--verify',folder/argument if argument else folder])]))
             assert fresh==numerical
             independent[filename]=fresh
+    if 'pair-delay.json' in z.namelist():
+        with tempfile.TemporaryDirectory() as temporary:
+            folder=Path(temporary)
+            for name in ('check_pair_delay.py','W51BlackPairDelay.lean'):
+                path=scope+'/seven-history/'+name
+                raw=git('show',args.commit+':'+path)
+                assert oid(raw)==git('rev-parse',args.commit+':'+path).decode().strip()
+                if name.endswith('.lean'):
+                    assert raw==z.read('W51BlackPairDelay.source.lean')
+                (folder/name).write_bytes(raw)
+            fresh=json.loads(subprocess.check_output([sys.executable,folder/'check_pair_delay.py',
+                                                     folder/'W51BlackPairDelay.lean']))
+            assert fresh==json.loads(z.read('pair-delay.json'))
+            independent['pair-delay.json']=fresh
     if 'black-wave.json' in z.namelist():
         with tempfile.TemporaryDirectory() as temporary:
             script=Path(temporary)/'check_wave.py'

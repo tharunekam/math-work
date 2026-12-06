@@ -6,12 +6,16 @@ name: W51 independently replay original kernel artifacts
       - .github/workflows/w51-rule30-originals.yml
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/inspection/request.json
 permissions: {}
+defaults:
+  run:
+    shell: bash
 env:
+  PYTHONUTF8: '1'
   FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/inspection
 jobs:
   audit:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
-    runs-on: macos-15
+    runs-on: windows-2022
     timeout-minutes: 35
     permissions:
       actions: read
@@ -23,7 +27,7 @@ jobs:
       - name: Compare original archives, source blobs, audit commands, diagnostics and axioms
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 "$FOLDER/replay.py"
+        run: python "$FOLDER/replay.py"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -34,7 +38,7 @@ jobs:
   objects:
     if: always() && needs.audit.result != 'cancelled' && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
     needs: audit
-    runs-on: macos-15
+    runs-on: windows-2022
     timeout-minutes: 35
     permissions:
       actions: read
@@ -47,4 +51,4 @@ jobs:
       - name: Store verified bytes as immutable Git objects
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 "$FOLDER/store_blobs.py"
+        run: python "$FOLDER/store_blobs.py"
