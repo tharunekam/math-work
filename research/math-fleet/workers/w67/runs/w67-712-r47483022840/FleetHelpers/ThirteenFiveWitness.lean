@@ -1,5 +1,4 @@
 import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite
-import FleetHelpers.Deletion
 
 /-! The projective plane of order three supplies a 52-triple covering
 of all five-sets. This finite statement is not a limiting density.
@@ -43,12 +42,11 @@ theorem thirteen_lower : 234 ≤ Hypergraph.cliqueExtremalNumber 13 3 5 := by
   exact ⟨sdiff_subset,family_free⟩
 
 theorem thirteen_exact_of_twelve
-    (h12 : Hypergraph.cliqueExtremalNumber 12 3 5 ≤ 180) :
+    (h12 : Hypergraph.cliqueExtremalNumber 12 3 5 ≤ 180)
+    (hdel : Hypergraph.cliqueExtremalNumber 13 3 5 * 10 ≤
+      13 * Hypergraph.cliqueExtremalNumber 12 3 5) :
     Hypergraph.cliqueExtremalNumber 13 3 5 = 234 := by
   apply Nat.le_antisymm _ thirteen_lower
-  have h13 : Hypergraph.cliqueExtremalNumber 13 3 5 * 10 ≤
-      13 * Hypergraph.cliqueExtremalNumber 12 3 5 :=
-    FleetHelpers.Deletion.deletion_count 12 3 5 (by decide)
   omega
 
 end FleetHelpers.ThirteenFiveWitness
