@@ -42,4 +42,15 @@ theorem six_coface_saturation (a b c : ℕ)
     (a = 3 ∧ b = 3 ∧ c = 0) := by
   interval_cases a <;> interval_cases b <;> interval_cases c <;> simp_all <;> omega
 
+theorem two_label_overlap {α : Type*} [DecidableEq α]
+    (S T E : Finset α) (hs : S ⊆ E) (ht : T ⊆ E)
+    (hs2 : 2 ≤ S.card) (ht2 : 2 ≤ T.card) (he : E.card ≤ 3) :
+    ∃ x, x ∈ S ∧ x ∈ T := by
+  have hu : (S ∪ T).card ≤ E.card :=
+    Finset.card_le_card (Finset.union_subset hs ht)
+  have hc := Finset.card_union_add_card_inter S T
+  have hi : 0 < (S ∩ T).card := by omega
+  obtain ⟨x, hx⟩ := Finset.card_pos.mp hi
+  exact ⟨x, Finset.mem_inter.mp hx⟩
+
 end MO364725.Resume.SeventeenLowCoverage
