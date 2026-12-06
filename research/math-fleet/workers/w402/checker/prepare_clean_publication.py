@@ -27,7 +27,8 @@ def sha(raw):
 def validate_receipts(worker, manifest, receipts, run_id, run, jobs, output):
     source = run["head_sha"]
     if (str(run["id"]) != str(run_id) or run["head_branch"] != "research/math-fleet/w402"
-            or run["path"] != ".github/workflows/w402-verified-stock.yml"
+            or run["path"] not in {".github/workflows/w402-verified-stock.yml",
+                                   ".github/workflows/w402-verified-stock-ubuntu22.yml"}
             or run["status"] != "completed" or run["conclusion"] != "success"
             or run["repository"]["full_name"] != "tharunekam/math-work"):
         raise ValueError("first stock run identity or conclusion differs")
