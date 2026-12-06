@@ -1,0 +1,92 @@
+name: W843 resumable complete public PR changed-file census for the two registered prime-gap targets
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-global-pr-file-index.yml'
+      - 'research/math-fleet/workers/w843/research/global-pr-index/index.py'
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+env:
+  SOURCE: research/math-fleet/workers/w843/research/global-pr-index/index.py
+jobs:
+  population:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/research/global-pr-index
+      - name: Restore the exact 68,897-PR checkpoint and replay changed heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I "$SOURCE" inventory
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-public-population
+          path: results/
+          retention-days: 30
+  files:
+    needs: population
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {part: 0, runner: ubuntu-24.04}
+          - {part: 1, runner: ubuntu-24.04-arm}
+          - {part: 2, runner: macos-15}
+          - {part: 3, runner: windows-2025}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 320
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/research/global-pr-index
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w843-public-population
+          path: input
+      - name: Read every changed path and resolve exceptional heads directly
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: 1
+        shell: bash
+        run: python -I "$SOURCE" shard "${{ matrix.part }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-public-files-${{ matrix.part }}
+          path: results/
+          retention-days: 30
+  combine:
+    needs: files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/research/global-pr-index
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w843-public-*
+          path: input
+          merge-multiple: true
+      - name: Recheck all changed PRs and compare the final count against the provider
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I "$SOURCE" close
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-complete-public-path-index-${{ github.sha }}
+          path: results/
+          retention-days: 30

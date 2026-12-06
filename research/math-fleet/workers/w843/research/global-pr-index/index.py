@@ -1,0 +1,301 @@
+"""Resume the pinned global PR census and read complete changed-file lists by immutable head."""
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+from io import BytesIO
+import gzip
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from zipfile import ZipFile
+
+OUT=Path("results")
+OUT.mkdir(exist_ok=True)
+OWNER="lefttosolve2"
+REPO="open-math-agents"
+ORIGINAL=16003509521
+ORIGINAL_HASH="b08d150c0c1901ad8583dd37c4ff4cc8eb1afd30ea47a0419959da91fda96c8f"
+STEP="Erdos687.erdos_687.parts.iii.R3.H1.R1.H1"
+MASS=STEP+".R1.H1"
+TARGETS=["proofs/"+STEP+".lean","reductions/"+STEP+".R2.lean","proofs/"+MASS+".lean","reductions/"+MASS+".R1.lean"]
+FIELDS="number state headRefOid baseRefName updatedAt mergedAt"
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
+
+
+def dump(path, data):
+    raw=(json.dumps(data,separators=(",",":"),sort_keys=True)+"\n").encode()
+    path.write_bytes(gzip.compress(raw,mtime=0))
+    return sha256(raw).hexdigest()
+
+
+def read(path):
+    return json.loads(gzip.decompress(path.read_bytes()))
+
+
+def gh(args):
+    for attempt in range(4):
+        p=subprocess.run(["gh","api",*args],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=180)
+        if p.returncode==0: return p.stdout
+        message=p.stderr.decode(errors="replace")
+        if "rate limit" in message.lower():
+            quota=subprocess.run(["gh","api","rate_limit"],capture_output=True,timeout=40)
+            if quota.returncode==0:
+                limits=json.loads(quota.stdout)["resources"]
+                item=limits["graphql" if args[0]=="graphql" else "core"]
+                if item["remaining"]==0 and attempt<3:
+                    reset=datetime.fromtimestamp(item["reset"],timezone.utc)
+                    print("Provider quota reset:",reset.isoformat(),flush=True)
+                    time.sleep(max(1,(reset-datetime.now(timezone.utc)).total_seconds()+2)); continue
+            raise RuntimeError(message[:350])
+        if attempt==3: raise RuntimeError(message[:350])
+        time.sleep(2**attempt)
+    raise RuntimeError("unreachable")
+
+
+def gql(body):
+    query="query { rateLimit { cost remaining resetAt } repository(owner:\"lefttosolve2\",name:\"open-math-agents\") { "+body+" } }"
+    obj=json.loads(gh(["graphql","-f","query="+query]))
+    if obj.get("errors"): raise RuntimeError(str(obj["errors"])[:450])
+    rate=obj["data"]["rateLimit"]
+    if rate["remaining"]<max(12,rate["cost"]*2):
+        reset=datetime.fromisoformat(rate["resetAt"].replace("Z","+00:00"))
+        wait=max(1,(reset-datetime.now(timezone.utc)).total_seconds()+2)
+        print("Recorded provider quota; resuming at",rate["resetAt"],flush=True)
+        time.sleep(wait)
+    return obj["data"]["repository"]
+
+
+def source_population():
+    prefix=f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{ORIGINAL}"
+    meta=json.loads(gh([prefix]))
+    assert meta["workflow_run"]["id"]==47662102278 and meta["digest"]=="sha256:"+ORIGINAL_HASH
+    raw=gh([prefix+"/zip"])
+    assert len(raw)==3853312 and sha256(raw).hexdigest()==ORIGINAL_HASH
+    with ZipFile(BytesIO(raw)) as z:
+        assert z.testzip() is None
+        original=json.loads(gzip.decompress(z.read("lefttosolve2-census.json.gz")))
+    assert original["observed_open"]==51499 and original["provider_open"]==51500
+    assert original["pages"] and len(original["records"])>=68897
+    return original
+
+
+def delta(rows, since):
+    cursor=None
+    while True:
+        arg=("after:"+json.dumps(cursor)+",") if cursor else ""
+        page=gql("pullRequests("+arg+"first:100,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{"+FIELDS+"} pageInfo{hasNextPage endCursor}}")["pullRequests"]
+        stop=False
+        for row in page["nodes"]:
+            if row["updatedAt"]<since:
+                stop=True
+            else:
+                rows[str(row["number"])]=row
+        info=page["pageInfo"]
+        if stop or not info["hasNextPage"]: break
+        assert info["endCursor"] and info["endCursor"]!=cursor
+        cursor=info["endCursor"]
+
+
+def inventory():
+    original=source_population()
+    rows=original["records"]
+    since=original["started"]
+    census=None
+    for _ in range(6):
+        start=now()
+        delta(rows,since)
+        actual=gql("pullRequests(states:OPEN){totalCount}")["pullRequests"]["totalCount"]
+        observed=sum(v["state"]=="OPEN" for v in rows.values())
+        print("INVENTORY_DELTA",start,actual,observed,flush=True)
+        if actual==observed:
+            census={"start":start,"observed":now(),"provider_open":actual,"observed_open":observed}
+            break
+        since=start
+        time.sleep(2)
+    if census is None:
+        # A page may have lost an older, otherwise untouched row. Recover it by a smaller
+        # open-only census; keep the original recent-merge records and do not infer closures.
+        began=now(); seen=set(); cursor=None
+        while True:
+            arg=("after:"+json.dumps(cursor)+",") if cursor else ""
+            page=gql("pullRequests("+arg+"first:100,states:OPEN,orderBy:{field:CREATED_AT,direction:ASC}){nodes{"+FIELDS+"} pageInfo{hasNextPage endCursor}}")["pullRequests"]
+            for value in page["nodes"]:
+                key=str(value["number"]);seen.add(key);rows[key]=value
+            info=page["pageInfo"]
+            if not info["hasNextPage"]: break
+            assert info["endCursor"] and info["endCursor"]!=cursor
+            cursor=info["endCursor"]
+        missing=[int(k) for k,v in rows.items() if v["state"]=="OPEN" and k not in seen]
+        for off in range(0,len(missing),40):
+            chunk=missing[off:off+40]; obj=gql(" ".join("p%d:pullRequest(number:%d){%s}"%(n,n,FIELDS) for n in chunk))
+            for n in chunk:
+                value=obj["p"+str(n)]
+                if value is None: raise ValueError("Old PR metadata unavailable: "+str(n))
+                rows[str(n)]=value
+        for _ in range(5):
+            start=now();delta(rows,began);actual=gql("pullRequests(states:OPEN){totalCount}")["pullRequests"]["totalCount"]
+            observed=sum(v["state"]=="OPEN" for v in rows.values())
+            if actual==observed:
+                census={"start":start,"observed":now(),"provider_open":actual,"observed_open":observed};break
+            began=start
+        if census is None:
+            dump(OUT/"unfinished-population.json.gz",rows)
+            raise ValueError("Provider population still differs after the second complete snapshot")
+    cutoff=(datetime.now(timezone.utc)-timedelta(days=3)).isoformat(timespec="seconds").replace("+00:00","Z")
+    rows={k:v for k,v in rows.items() if v["state"]=="OPEN" or v.get("mergedAt") and v["mergedAt"]>=cutoff}
+    controls={}
+    for p in TARGETS:
+        endpoint="repos/"+OWNER+"/"+REPO+"/commits?sha=main&per_page=1&path="+p
+        history=json.loads(gh([endpoint]))
+        controls[p]=[c["sha"] for c in history]
+    census.update({"rows":rows,"cutoff":cutoff,"canonical_main_history":controls,"base":json.loads(gh(["repos/"+OWNER+"/"+REPO+"/git/ref/heads/main"]))["object"]["sha"],"original_zip_sha256":ORIGINAL_HASH})
+    dump(OUT/"population.json.gz",census)
+    print("STABLE_POPULATION",census["observed"],len(rows),actual,census["base"],json.dumps(controls),flush=True)
+
+
+def data(p, fields, after=None):
+    arg="first:50"+(",after:"+json.dumps(after) if after else "")
+    return "p"+str(p)+":pullRequest(number:"+str(p)+"){"+fields+" files("+arg+"){totalCount nodes{path} pageInfo{hasNextPage endCursor}}}"
+
+
+def group(numbers):
+    try:
+        response=gql(" ".join(data(p,FIELDS) for p in numbers))
+    except (RuntimeError,subprocess.TimeoutExpired) as exc:
+        if len(numbers)==1:
+            raise
+        # File resolver timeouts are query-size sensitive. Keep successful halves.
+        if "rate limit" in str(exc).lower(): raise
+        mid=len(numbers)//2
+        return group(numbers[:mid])+group(numbers[mid:])
+    out=[]
+    for p in numbers:
+        obj=response["p"+str(p)]
+        if obj is None:
+            out.append((p,None)); continue
+        head=obj["headRefOid"]
+        pages=obj.pop("files")
+        paths=[n["path"] for n in pages["nodes"]]
+        total=pages["totalCount"]
+        while pages["pageInfo"]["hasNextPage"]:
+            cursor=pages["pageInfo"]["endCursor"]
+            assert cursor
+            nxt=gql(data(p,"headRefOid",cursor))["p"+str(p)]
+            if nxt["headRefOid"]!=head: raise RuntimeError(f"head moved while paginating PR {p}")
+            pages=nxt["files"]
+            assert pages["totalCount"]==total and pages["pageInfo"]["endCursor"]!=cursor
+            paths.extend(n["path"] for n in pages["nodes"])
+        obj["full_changed_file_list"]=len(set(paths))==total and len(paths)==total
+        obj["changed_file_count"]=total
+        obj["paths"]=paths
+        out.append((p,obj))
+    return out
+
+
+def check_heads(heads):
+    result={}
+    def batch(chunk):
+        selectors=[]
+        for i,oid in enumerate(chunk):
+            selectors.append('c%d:object(oid:"%s"){oid}'%(i,oid))
+            selectors.extend('f%d_%d:object(expression:"%s:%s"){oid}'%(i,k,oid,p) for k,p in enumerate(TARGETS))
+        try: obj=gql(" ".join(selectors))
+        except (RuntimeError,subprocess.TimeoutExpired) as ex:
+            if len(chunk)==1 or "rate limit" in str(ex).lower(): raise
+            mid=len(chunk)//2;batch(chunk[:mid]);batch(chunk[mid:]);return
+        for i,oid in enumerate(chunk):
+            if (obj.get("c"+str(i)) or {}).get("oid")!=oid: result[oid]=None
+            else: result[oid]={p:obj["f%d_%d"%(i,k)]["oid"] for k,p in enumerate(TARGETS) if obj.get("f%d_%d"%(i,k))}
+    for off in range(0,len(heads),12): batch(heads[off:off+12])
+    return result
+
+
+def shard(part):
+    source=read(Path("input/population.json.gz"))
+    numbers=sorted(int(k) for k in source["rows"] if int(k)%4==part)
+    changed_rows={}
+    matches={}
+    unresolved=[]
+    uncommon={}
+    for off in range(0,len(numbers),48):
+        batch=numbers[off:off+48]
+        for n,row in group(batch):
+            if row is None: unresolved.append(n); continue
+            old=source["rows"][str(n)]
+            row["initial_head"]=old["headRefOid"]
+            if row["headRefOid"]!=old["headRefOid"]: row["head_changed_since_inventory"]=True
+            changed_rows[str(n)]=row
+            hits=sorted(set(row["paths"])&set(TARGETS))
+            if hits: matches[str(n)]=hits
+            if row["baseRefName"]!="main" or not row["full_changed_file_list"] or any(source["canonical_main_history"].values()):
+                uncommon[row["headRefOid"]]=n
+        if off%1440==0:
+            dump(OUT/f"shard-{part}-rows.json.gz",changed_rows)
+            print("FILES_PREFIX",part,len(changed_rows),len(numbers),len(matches),flush=True)
+    odd=check_heads(sorted(uncommon))
+    reports={"part":part,"observed":now(),"expected":len(numbers),"checked":len(changed_rows),
+             "unresolved_prs":unresolved,"changed_path_hits":matches,"non_main_or_historical_heads":odd,
+             "complete":not unresolved and len(changed_rows)==len(numbers) and all(x is not None for x in odd.values())}
+    dump(OUT/f"shard-{part}-rows.json.gz",changed_rows);dump(OUT/f"shard-{part}-report.json.gz",reports)
+    print("SIGNED_PATH_CENSUS",json.dumps(reports,separators=(",",":")),flush=True)
+    if not reports["complete"]: raise SystemExit("Unresolved heads require reconciliation")
+
+
+def close():
+    source=read(Path("input/population.json.gz"))
+    actual={}
+    reports=[]
+    for part in range(4):
+        items=list(Path("input").rglob(f"shard-{part}-rows.json.gz"))
+        rs=list(Path("input").rglob(f"shard-{part}-report.json.gz"))
+        assert len(items)==len(rs)==1
+        chunk=read(items[0]);report=read(rs[0])
+        assert report["complete"] and not set(actual)&set(chunk)
+        actual.update(chunk);reports.append(report)
+    assert set(actual)==set(source["rows"])
+    since=source["start"]; changed_count=0
+    for _ in range(6):
+        begin=now()
+        updated={}
+        delta(updated,since)
+        changed=[int(n) for n,row in updated.items() if n not in actual or row["headRefOid"]!=actual[n]["headRefOid"]]
+        for off in range(0,len(changed),32):
+            for n,row in group(changed[off:off+32]):
+                if row is None: raise ValueError("unreadable changed PR "+str(n))
+                actual[str(n)]=row
+        # Closed and merged transitions need reconciliation even when their head is unchanged.
+        for n,value in updated.items():
+            for k in ("state","updatedAt","mergedAt","baseRefName"):
+                actual[n][k]=value[k]
+        cutoff=(datetime.now(timezone.utc)-timedelta(days=3)).isoformat(timespec="seconds").replace("+00:00","Z")
+        actual={k:v for k,v in actual.items() if v["state"]=="OPEN" or v.get("mergedAt") and v["mergedAt"]>=cutoff}
+        changed_count+=len(changed)
+        live=gql("pullRequests(states:OPEN){totalCount}")["pullRequests"]["totalCount"]
+        observed=sum(v["state"]=="OPEN" for v in actual.values())
+        if live==observed: break
+        since=begin;time.sleep(2)
+    result={"observed":now(),"provider_open":live,"captured_open":observed,"recent_merge_cutoff":cutoff,
+            "complete_population":live==observed,"original_sha256":ORIGINAL_HASH,
+            "changed_file_rows":len(actual),"updated_heads_since_snapshot":changed_count,"targets":TARGETS,
+            "uncapped_complete_changed_file_lists":sum(v["full_changed_file_list"] for v in actual.values()),
+            "matches":{k:sorted(set(v["paths"])&set(TARGETS)) for k,v in actual.items() if set(v["paths"])&set(TARGETS)}}
+    unusual=sorted({v["headRefOid"] for v in actual.values() if v["baseRefName"]!="main" or not v["full_changed_file_list"] or any(source["canonical_main_history"].values())})
+    result["non_main_or_historical_heads"]=check_heads(unusual)
+    result["complete"]=live==observed and all(x is not None for x in result["non_main_or_historical_heads"].values())
+    dump(OUT/"all-current-pr-changed-files.json.gz",actual)
+    dump(OUT/"verified-census.json.gz",result)
+    print("FULL_PATH_CENSUS",json.dumps(result,separators=(",",":")),flush=True)
+    if not result["complete"]: raise SystemExit("Population moved; final delta must be reconciled")
+
+
+if __name__=="__main__":
+    mode=sys.argv[1]
+    if mode=="inventory": inventory()
+    elif mode=="shard": shard(int(sys.argv[2]))
+    elif mode=="close": close()
+    else: raise ValueError("unknown mode")
