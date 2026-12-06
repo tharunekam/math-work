@@ -126,5 +126,5 @@ function census(limit, allPrices = false) {
           formalStatus:"The 127-to-383 parent implication has separate Lean source; this descendant census is an exact integer computation."};
 }
 
-module.exports = {census};
+module.exports = {census,primality};
 if (require.main === module) console.log(JSON.stringify(census(Number(process.argv[2] || 1000000000), process.argv[3] === "all-prices"), null, 2));
