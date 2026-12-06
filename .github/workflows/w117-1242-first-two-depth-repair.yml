@@ -1,0 +1,120 @@
+name: Finish first two historical 1242 thirds with the repaired bounded-depth checker
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242/rank-independent/kernel-first-two/depth-repair.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pieces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/kernel-receipts/historical6-rTTTTT-47501172084.zip
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/historical-six/CaseTree.lean
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/historical-six/HistoricalCover.lean
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/historical-six/shared-25-prefix/signed-ap-kernel/SignedOfCut.lean
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/six-direct/case3/lean-sources.zip
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/direct-1200-1800/kernel_case.py
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/direct-1200-1800/emit_signed.py
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/direct-1200-1800/Canonical.lean.in
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs/formula.cnf
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/sparse/SparseCore.lean
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242/rank-independent/kernel-first-two/
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242/rank-independent/third-1-17-31/
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242/rank-independent/third-1-18-32/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../lean-version.txt
+          grep -F '4.33.1' ../lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Compile each original signed proof and bind it against its genuine source guard
+        run: python3 evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242/rank-independent/kernel-first-two/depth-repair.py evidence/research/math-fleet/audits/20261205-w117-frontier6 leaf ${{ matrix.lane }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-rank-independent-kernel-part-${{ matrix.lane }}
+          path: receipts
+          if-no-files-found: error
+
+  join:
+    needs: pieces
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/kernel-receipts/historical6-rTTTTT-47501172084.zip
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/historical-six/CaseTree.lean
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/historical-six/HistoricalCover.lean
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/historical-six/shared-25-prefix/signed-ap-kernel/SignedOfCut.lean
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/six-direct/case3/lean-sources.zip
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/direct-1200-1800/kernel_case.py
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/direct-1200-1800/emit_signed.py
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/direct-1200-1800/Canonical.lean.in
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs/formula.cnf
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/sparse/SparseCore.lean
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242/rank-independent/kernel-first-two/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../lean-version.txt
+          grep -F '4.33.1' ../lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Authenticate all 114 numeric proofs and compile both exact original conclusions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1242/rank-independent/kernel-first-two/depth-repair.py evidence/research/math-fleet/audits/20261205-w117-frontier6 join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-rank-independent-two-unconditional-original-roots
+          path: receipts
+          if-no-files-found: error
+
