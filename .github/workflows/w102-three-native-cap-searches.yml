@@ -1,0 +1,69 @@
+name: W102 three conditional native cap searches
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/native-27-10-P1-aperiodic/residual-68/clause-crosswalk/cap-search/shape-arc/hosted-requests/*.json'
+permissions:
+  contents: write
+jobs:
+  cap-search:
+    if: github.repository == 'tharunekam/math-work' && startsWith(github.event.head_commit.message, 'MO-460505 W102 advance three native cap searches ')
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        case: [1104, 2291, 4115]
+    concurrency:
+      group: w102-native-shape-three-${{ matrix.case }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    env:
+      WORKER_BRANCH: research/math-fleet/w102
+      CASE_ID: ${{ matrix.case }}
+      CAP_DIR: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/native-27-10-P1-aperiodic/residual-68/clause-crosswalk/cap-search
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Resume the requested signed native case
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t requests < <(git diff-tree --root --no-commit-id --name-only -r "$GITHUB_SHA" -- "$CAP_DIR/shape-arc/hosted-requests/*.json")
+          test "${#requests[@]}" -eq 1
+          request="${requests[0]}"
+          git show "$GITHUB_SHA:$request" > "$RUNNER_TEMP/immutable-request.json"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          printf '%s\n' 'if (!Uint8Array.fromBase64) Uint8Array.fromBase64 = s => Uint8Array.from(Buffer.from(s,"base64"));' > "$RUNNER_TEMP/w102-b64.cjs"
+          for wave in $(seq 1 8); do
+            git fetch --quiet origin "refs/heads/$WORKER_BRANCH"
+            git merge --ff-only --quiet FETCH_HEAD
+            (
+              cd "$CAP_DIR"
+              sha256sum --check <<'PINNED'
+          82a7de9cbd709167473d6dcd60e43d81b84eab70e72cad4ebc12320f5fde4c3c  native-shape-arc.mjs
+          f41d5dd5ad76ad4123058fe49bf6801eb7c731c4eb94e407e9a7efbfee7df62f  replay-native-shape-arc.mjs
+          c1ac85732573e6ecc8b42cfb1c993e2acb041bcd05d44474c6b3fbf76c6d6d59  continue-three-native-cases.mjs
+          PINNED
+            )
+            mkdir -p "$CAP_DIR/shape-arc/hosted-results"
+            receipt_path="$RUNNER_TEMP/current-$CASE_ID-$wave.txt"
+            node --require "$RUNNER_TEMP/w102-b64.cjs" "$CAP_DIR/continue-three-native-cases.mjs" "$CASE_ID" "$RUNNER_TEMP/immutable-request.json" "$receipt_path"
+            test -s "$receipt_path" || break
+            receipt="$(cat "$receipt_path")"
+            case "$receipt" in "$CAP_DIR/shape-arc/hosted-results/$CASE_ID-round-"[0-9][0-9][0-9].json) ;; *) exit 36 ;; esac
+            git add -- "$receipt"
+            git commit -m "MO-460505 W102 certify native cap search case $CASE_ID round $(jq -r .round "$receipt")"
+            delivered=0
+            for retry in $(seq 1 20); do
+              if git push --quiet origin "HEAD:refs/heads/$WORKER_BRANCH"; then delivered=1; break; fi
+              git fetch --quiet origin "refs/heads/$WORKER_BRANCH"
+              git rebase FETCH_HEAD
+              sleep 2
+            done
+            test "$delivered" -eq 1
+            if jq -e '.exhausted or (.positive != null)' "$receipt" > /dev/null; then break; fi
+          done
