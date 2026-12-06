@@ -1,5 +1,7 @@
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -16,11 +18,11 @@ theorem incidence (H : Finset (Finset V)) (k m : ℕ) (km : k≤m) (uniform : �
   classical
   let U := (univ : Finset V).powersetCard m
   have row (S : Finset V) : (inside H S).card=∑ e∈H,if e⊆S then 1 else 0 := by
-    rw [inside,← sum_filter (s:=H) (f:=fun _=>(1:ℕ))]; simp
+    simp [inside]
   have col (e : Finset V) (he : e∈H) : (∑ S∈U,if e⊆S then 1 else 0)=
       (Fintype.card V-k).choose (m-k) := by
     rw [← sum_filter]
-    simp only [sum_const,one_nsmul,nsmul_eq_mul,mul_one]
+    simp only [sum_const,nsmul_eq_mul,mul_one]
     dsimp [U]
     rw [card_filter_powersetCard_subset e univ m (subset_univ e) (by simpa only [uniform e he] using km),
       card_univ,uniform e he]
@@ -31,6 +33,7 @@ theorem incidence (H : Finset (Finset V)) (k m : ℕ) (km : k≤m) (uniform : �
     _ = ∑ _ ∈ H,(Fintype.card V-k).choose (m-k) := sum_congr rfl col
     _ = _ := by simp [Nat.mul_comm]
 
+omit [Fintype V] in
 theorem local_cap (H : Finset (Finset V)) (k : ℕ) (uniform : ∀ e∈H,e.card=k) (S : Finset V) :
     (inside H S).card≤S.card.choose k := by
   rw [← card_powersetCard]
@@ -87,7 +90,6 @@ theorem normalize (n m e b cap : ℕ) (hm : 4≤m) (hn : m≤n)
     _ ≤ _ := h
     _ = _ := by
       have z := congrArg (fun x : ℝ=>(m.choose 3:ℝ)*b*x) p4
-      dsimp only at z
       field_simp [v.ne',u.ne']
       linarith only [z]
 

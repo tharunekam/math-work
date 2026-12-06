@@ -55,7 +55,9 @@ private theorem merge {u v M d D : ℝ} (un : 0≤u) (vn : 0≤v) (mp : 0<M)
   have rel : 4*M^2*(u+v)^3≤(M+2)^2*(4*u^3+M^2*v^3) := by
     linarith only [expanded]
   have m2 : 0<4*M^2 := by nlinarith only [sq_pos_of_pos mp]
-  apply (mul_le_mul_left m2).mp
+  by_contra! bad
+  have strict := mul_lt_mul_of_pos_left bad m2
+  apply (not_lt_of_ge ?_) strict
   calc
     4*M^2*(u+v)^3 ≤ (M+2)^2*(4*u^3+M^2*v^3) := rel
     _ ≤ (M+2)^2*(4*(M^2*d)+M^2*v^3) :=
@@ -73,7 +75,7 @@ theorem sharp_upper (s : Walk) (ok : valid s) :
   | cons p s ih =>
     rcases p with ⟨c,w⟩
     cases s with
-    | nil => cases c <;> simp [total,defect,score,left,right]
+    | nil => cases c <;> norm_num [total,defect,score,left,right]
     | cons q qs =>
       let t := q::qs
       have oks : valid t := fun p hp=>ok p (List.mem_cons_of_mem _ hp)
@@ -106,7 +108,7 @@ theorem flip_parts (s : Walk) :
   | cons p s ih =>
     rcases p with ⟨c,w⟩
     obtain ⟨a,b,d⟩ := ih
-    cases c <;> simp [flip,left,right,score] at a b d ⊢ <;> rw [a,b,d] <;> ring
+    cases c <;> simp [flip,left,right,score] at a b d ⊢ <;> rw [a,b,d] <;> exact ⟨rfl, rfl, by ring⟩
 
 theorem total_flip (s : Walk) : total (flip s)=total s := by
   obtain ⟨a,b,_⟩ := flip_parts s
@@ -140,7 +142,8 @@ theorem extremizer_values (n : ℕ) :
         difference (flip (extremizer n))+2 := by simp [difference,left,right]; ring
     simp only [extremizer,total_cons,total_flip,step_defect,rise,difference_flip,
       defect_flip,m,s,d,if_true,Nat.cast_add_one]
-    norm_num <;> ring
+    norm_num
+    ring
 
 theorem extremizer_score (n : ℕ) :
     2*score (extremizer n)=(2*(n:ℝ)+1)^3-(2*(n:ℝ)+1) := by
