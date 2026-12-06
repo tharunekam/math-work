@@ -55,6 +55,10 @@ The number of uncovered sites is at least $H/(2x)-2B^{34}$. At $H=4xB^{34}+1$ th
 
 Using the tilt $\prod(1+3/p)\le e^6<729$ gives $3^s e_s\le729$. With even order $r_j=10+2j$ and $q_j\ge1/81$, the relative loss is at most $(1/3)(1/9)^j$. Its sum is at most $3/8$. The modulus exponent becomes $\sum (11+2j)/2^j=26$, giving $Y(x)\le 2^{54}x^{53}$. `BlockImproved.lean` now composes this bound from the original canonical covering length, the common sparse support and three-weight moments. Both complete Lean sources await their end-to-end kernel runs. The secondary integer replay uses the exact formal dyadic cutoff choice, checks all 1,003 finite inputs and tests the stronger $3/8$ relative error budget.
 
+## Capping the largest block
+
+In the block with index zero the support contains at most eleven primes, and each prime is at most the actual cutoff $x$. Its modulus contribution is therefore at most $x^{11}$. The other blocks use only $26-11=15$ powers of $B$. The count of all possible squarefree moduli is at most $2x^{11}B^{15}$. Since $B\le (2x)^2$, the canonical sieve bound becomes $Y(x)\le 2^{32}x^{42}$. The file `BlockCapped.lean` includes the full composition for every integer $x\ge2$. Its ordinary Lean kernel verdict is pending.
+
 ## Arithmetic checks
 
 The accompanying exact-integer replay reconstructs each block's Euler polynomial over its prime-product denominator. It tests the even and odd envelopes, the factorial estimate, the final density, the number and maximum product of possible monomials, and the rounding budget. It covers every cutoff 1–1000 plus 2003, 5003 and 10000. It also tests 2,744 triples of block hit counts, including counts beyond each truncation order.
