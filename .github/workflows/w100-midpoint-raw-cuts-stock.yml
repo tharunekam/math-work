@@ -1,4 +1,4 @@
-name: W100 check the repaired raw tensor and scalar proofs
+name: W100 check four repaired raw tensor proof leaves
 on:
   push:
     branches: [research/math-fleet/w100]
@@ -6,7 +6,6 @@ on:
       - '.github/workflows/w100-midpoint-raw-cuts-stock.yml'
 permissions:
   contents: read
-  actions: write
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
@@ -27,17 +26,7 @@ jobs:
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.*.lean
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/raw-cuts-stock-package.json
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/registered-proof-tree.json
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/retire_superseded_checks.py
-      - name: Select current sources and retire exact superseded queued checks
-        id: supersede
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -I "work/$PACK/retire_superseded_checks.py" "work/$PACK/raw-cuts-stock-package.json"
-      - if: steps.supersede.outputs.replay == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
           ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
@@ -52,15 +41,13 @@ jobs:
             /data/extra3.json.gz
             /data/placeholders.json
             /statements/arxiv-2609.07551.lean
-      - if: steps.supersede.outputs.replay == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - if: steps.supersede.outputs.replay == 'true'
-        name: Stage and verify the research prerequisites and each separate candidate
+      - name: Stage and verify the research prerequisites and each separate candidate
         run: |
           set -euo pipefail
           mkdir -p results canonical/{proofs,reductions}
@@ -70,6 +57,9 @@ jobs:
           source = pathlib.Path("work") / os.environ["PACK"]
           canonical, results = pathlib.Path("canonical"), pathlib.Path("results")
           package = json.loads((source / "raw-cuts-stock-package.json").read_text())
+          snapshot = (source / "registered-proof-tree.json").read_bytes()
+          assert hashlib.sha256(snapshot).hexdigest() == package["registered_manifest_sha256"]
+          assert json.loads(snapshot)["registered_source_commit"] == package["source_commit"]
           for entry in package["prerequisites"] + package["targets"]:
               rel = pathlib.Path(entry["path"])
               data = (source / rel.name).read_bytes()
@@ -84,13 +74,13 @@ jobs:
                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=canonical)
               (results / (pathlib.Path(rel).name + "-lint.json")).write_bytes(check.stdout)
               print(check.stdout.decode())
-          (results / "targets.txt").write_bytes((results / "selected-targets.txt").read_bytes())
+          assert len(package["targets"]) == 4
+          (results / "targets.txt").write_text("\n".join(e["path"] for e in package["targets"]) + "\n")
           PY
           cd canonical
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | shasum -a 256 -c -
           test -z "$(git diff --name-only -- tools)"
-      - if: steps.supersede.outputs.replay == 'true'
-        name: Record the canonical linter verdict for every registered midpoint source
+      - name: Record the canonical linter verdict for every registered midpoint source
         run: |
           set -euo pipefail
           python3 -I - <<'PY'
@@ -128,8 +118,7 @@ jobs:
           failures = [e["path"] for e in entries if e["returncode"] or not e["verdict"].get("ok")]
           assert not failures, failures
           PY
-      - if: steps.supersede.outputs.replay == 'true'
-        name: Restore the pinned arm64 compiler and Mathlib
+      - name: Restore the pinned arm64 compiler and Mathlib
         shell: bash
         run: |
           set -euo pipefail
@@ -157,8 +146,7 @@ jobs:
           while IFS=$'\t' read -r name rev; do
             test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
           done < results/packages.tsv
-      - if: steps.supersede.outputs.replay == 'true'
-        name: Check each selected registered reduction and proof file
+      - name: Check each selected registered reduction and proof file
         run: |
           set -euo pipefail
           export OMA_FC="$PWD/formal"
