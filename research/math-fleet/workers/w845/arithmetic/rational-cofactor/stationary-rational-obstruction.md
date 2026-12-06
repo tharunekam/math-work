@@ -1,0 +1,13 @@
+# Rational flat targets and base-b digit products
+
+Let C be the unshifted product of the nine sign rows. Its reduction modulo 2 is 1/D₀, where D₀ = ∏_{k=1}^9 (1−X^k). If C is flat and rational, the numerator of its reduced fraction cannot be constant. In particular a signing in which all nine rows are formed from stationary independent digits in one common integer base cannot yield a rational flat product, in any base.
+
+To see the first assertion, write the reduced rational function with denominator having constant term 1. A bounded integer sequence satisfying a fixed linear recurrence takes only finitely many states, so is ultimately periodic. Clearing one eventual period shows that the denominator divides 1−X^T for some T. The denominator is therefore an integer product of distinct cyclotomic polynomials, each normalized at zero. If the numerator is constant it is 1, since C(0)=1. Reduction modulo 2 now forces the denominator to equal D₀ modulo 2.
+
+For odd m, the reductions of Φ_m for different m are pairwise coprime. Their roots have exact order m in an algebraic closure of the field of two elements. Φ_m and Φ_(2m) each contribute one copy of the reduction of Φ_m, and Φ_(2^a m) contributes 2^(a−1) copies for a≥2. Factoring D₀ by odd order yields multiplicities 21, 4, 1, 1, 1 for m=1,3,5,7,9 respectively, and zero elsewhere. In particular 21 chooses orders 8 and 32 and exactly one of orders 1 and 2. For m=3 one chooses either order 24 alone or all of 3,6,12. Each of the other three multiplicities chooses m or 2m. This gives exactly 32 choices.
+
+For each product D, compute c₀=1 and cₙ=−Σ_{j=1}^n Dⱼcₙ₋ⱼ until |cₙ|>1. Each choice fails by n=12. The JSON receipt contains each factor list, the first failing degree and the exact initial coefficients. The program also checks D divides 1−X^10080 and compares the full period to the geometric expansion.
+
+For the digit consequence, fix an arbitrary b≥2 and sign polynomials E_k of degree b−1, constant 1, with coefficients ±1. In each row let the sign at a multiplicity be the product of its digit signs using this same E_k at every digit position. If A(X)=∏E_k(X^k), the full product satisfies C(X)=A(X) C(X^b). For a reduced rational C=P/D, clearing denominators implies P(X^b) divides P(X)D(X^b). Substitution into a Bézout identity shows P(X^b) and D(X^b) are coprime. Hence P(X^b) divides P(X). Degrees force P to be constant, which the calculation excludes. This argument allows all b, including bases larger than any finite experimental horizon. A nonrational flat product or a general multistate digit rule is still possible.
+
+The original question and Newman's four-row calibration are at https://mathoverflow.net/questions/151173 .
