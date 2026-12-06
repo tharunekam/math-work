@@ -1,0 +1,55 @@
+name: Replay the first W251 native path archive
+
+'on':
+  push:
+    branches: ['research/math-fleet/w251']
+    paths:
+      - '.github/workflows/w251-first-path-replay.yml'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/verify_first_continuation.py'
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: w251-verify-first-path-archive
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '/research/math-fleet/workers/w251/open-pr-inventory/verify_first_continuation.py'
+      - name: Verify both archive digests and replay all frozen rows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFIER: research/math-fleet/workers/w251/open-pr-inventory/verify_first_continuation.py
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse "HEAD:$VERIFIER")" = "2d6a3ce3606eff4f41f239d9333f7ac4917cb1eb"
+          test "$(git hash-object "$VERIFIER")" = "2d6a3ce3606eff4f41f239d9333f7ac4917cb1eb"
+          mkdir evidence
+          printf '%s\n' "$GITHUB_SHA" > evidence/validator-worker.txt
+          sha256sum "$VERIFIER" > evidence/validator.sha256
+          python3 --version > evidence/python-version.txt
+          route='repos/tharunekam/math-work/actions/artifacts/15968810616'
+          gh api "$route" > evidence/result-artifact.json
+          jq -e '.id == 15968810616 and .expired == false and .size_in_bytes == 204232518 and .digest == "sha256:092652ac1ecad754f386f27499cee7c6e1720b39a32c54b9e9ab2d749bd28898" and .workflow_run.id == 47583802151 and .workflow_run.head_sha == "250a124a1ca9dc727cea2aebf8f4bc1328c39f30"' evidence/result-artifact.json > /dev/null
+          gh api "$route/zip" > first-continuation.zip
+          python3 -X utf8 -IB "$VERIFIER" previous-source.zip first-continuation.zip \
+            evidence/result-artifact.json --download-source --output evidence/replay.json
+      - name: Retain the compact replay evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w251-first-path-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 30
