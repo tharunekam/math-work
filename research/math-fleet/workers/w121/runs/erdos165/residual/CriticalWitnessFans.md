@@ -138,3 +138,47 @@ universal rank budget. This is a precise obstruction to repeating
 a Ramsey bound directly on the gain-one conflict graph. The new
 inequalities concern auxiliary rank and do not determine the original
 asymptotic equivalent.
+
+## Exact residual after deleting the unused witness neighborhood
+
+There is a stronger ambient conclusion that does not follow from merely
+counting cross edges. Let D be all double slots in the exterior witness T
+of the critical edge uv, and put S=T minus D. Write F for the induced fan
+on u,v and the 3r double-slot vertices. Then
+
+    G - N[S] = F.
+
+The fan is anticomplete to S, by the support and exterior definitions.
+For the other inclusion, suppose z is outside F and S and anticomplete
+to S. Since uv is an edge, z is nonadjacent to at least one endpoint.
+If that endpoint is u, choose u and, in every double slot i, choose
+one of t_i,y_i nonadjacent to z: these two vertices are adjacent, so
+triangle-freeness prevents z from being adjacent to both. These
+choices are independent across slots because all y_i share v, the
+t_i are mutually nonadjacent, and y_i has no T-neighbor except t_i.
+They are also anticomplete to S. Together with S and z this is an
+independent set of size |S|+r+2=a+1, a contradiction. If the endpoint
+is v, use t_i,x_i instead. Thus every outside vertex has a neighbor
+in S, as claimed.
+
+In particular a full double-slot fan (S empty) must be the entire
+ambient graph, and cannot admit even one extra vertex in a triangle-free
+rank-preserving extension. For an edge-minimal graph this additionally
+forces its conflict digraph to be a tournament. In all cases
+
+    n <= 3r+2 + (a-1-r)(a+1),
+
+because G is the disjoint union of F and N[S], each closed
+neighborhood has at most a+1 vertices. More precisely the remaining
+rank after deleting N[S] is exactly r+1, and the residual has precisely
+3r+2 vertices. For a Ramsey-scale family with n>=c a^2/log(a), the
+number a-1-r of unused witness vertices is at least
+(n-3a+1)/(a-2) for a>2, hence at least (c-o(1)) a/log(a).
+These are constraints on all exterior witnesses of every critical
+edge. The residual fan conclusion is exact, not a coefficient
+improvement. It does not force a large double-slot count.
+
+The second independent audit found no rank-preserving extensions of a
+full fan with an added exterior vertex nonadjacent to both endpoints.
+The proof above explains that observation and strengthens it to all
+triangle-free extensions, including those adjacent to an endpoint.
