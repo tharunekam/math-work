@@ -104,7 +104,7 @@ theorem small_of_rank_le {n k : ℕ} (W : Submodule ℂ (Coordinates n))
     LinearEquiv.ofFinrankEq _ _ (by rw [Module.finrank_fin_fun])
   let localRow (i : Fin r) : Module.Dual ℂ W := (LinearMap.proj i).comp e.toLinearMap
   let row (j : Fin (k + 1)) : Module.Dual ℂ (Coordinates n) :=
-    if h : j.val < r then W.dualLift (localRow ⟨j.val, h⟩) else 0
+    if h : j.val < r then Subspace.dualLift W (localRow ⟨j.val, h⟩) else 0
   refine ⟨projAlg_projectivize W, fun j i => row j (Pi.single i 1), ?_⟩
   intro z hz hzP
   let w : W := ⟨z, (projPt_mem_iff W z hz).mp hzP⟩
@@ -118,9 +118,9 @@ theorem small_of_rank_le {n k : ℕ} (W : Submodule ℂ (Coordinates n))
   let j : Fin (k + 1) := ⟨i.val, lt_of_lt_of_le i.isLt hr⟩
   refine ⟨j, ?_⟩
   rw [linear_expansion (row j) z]
-  have erow : row j = W.dualLift (localRow i) := dif_pos i.isLt
+  have erow : row j = Subspace.dualLift W (localRow i) := dif_pos i.isLt
   rw [erow]
-  change W.dualLift (localRow i) (w : Coordinates n) ≠ 0
+  change Subspace.dualLift W (localRow i) (w : Coordinates n) ≠ 0
   rw [Subspace.dualLift_of_subtype]
   exact hi
 
