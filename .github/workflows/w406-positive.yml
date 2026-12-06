@@ -1601,7 +1601,7 @@ jobs:
     permissions:
       actions: write
       contents: write
-    runs-on: windows-2025
+    runs-on: ubuntu-24.04
     timeout-minutes: 160
     concurrency:
       group: ${{ contains(github.event.head_commit.message, '[verified-parent]') && 'math-fleet-w406-accepted-parent-siblings' || contains(github.event.head_commit.message, '[warm-imports]') && 'math-fleet-w406-prebuilt-merged-successor-rule' || contains(github.event.head_commit.message, '[merged-rule]') && 'math-fleet-w406-merged-successor-rule' || 'math-fleet-w406-early-stock-native-path' }}
@@ -1692,9 +1692,9 @@ jobs:
             in_progress|completed) echo "Original finite-43 job is $state"; echo 'proceed=false' >> "$GITHUB_OUTPUT" ;;
             *) echo "Unrecognized original job state $state"; exit 1 ;;
           esac
-      - name: Preserve exact source newlines on Windows
+      - name: Preserve exact source newlines
         if: steps.priority.outputs.proceed == 'true'
-        shell: pwsh
+        shell: bash
         run: |
           git config --global core.autocrlf false
           git config --global core.longpaths true
@@ -1747,27 +1747,22 @@ jobs:
         if: steps.priority.outputs.proceed == 'true'
         shell: bash
         run: python3 "work/$WORKER/per_file_stock.py" stage "$GITHUB_WORKSPACE"
-      - name: Install the previously verified native Windows compiler
+      - name: Install the pinned native Linux Lean compiler
         if: steps.priority.outputs.proceed == 'true'
-        shell: pwsh
+        shell: bash
         run: |
-          $ErrorActionPreference = 'Stop'
-          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
-          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
-          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
-          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
-          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
-          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
-          if (-not $compiler) { throw 'missing native compiler' }
-          $compilerDirectory = Split-Path $compiler
-          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
-          $version = (& $compiler --version | Out-String)
-          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
-          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
-          $version | Set-Content results/lean-version.txt -Encoding utf8
-          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
-          Remove-Item lean.zip
+          set -euo pipefail
+          release="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          digest=890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+          curl -fsSL --retry 3 -o "$release" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$digest" "$release" | sha256sum --strict --check
+          tar --zstd -xf "$release" -C "$RUNNER_TEMP"
+          rm -- "$release"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          printf '%s\n' "$digest" > results/lean-archive.sha256
       - name: Install the catalog Mathlib cache
         if: steps.priority.outputs.proceed == 'true'
         shell: bash
@@ -1791,7 +1786,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          export GIT_BASH="$(cygpath -aw "$(command -v bash)")"
           python3 "work/$WORKER/per_file_stock.py" check "$GITHUB_WORKSPACE"
       - name: Retain the full native checker output
         if: always() && steps.priority.outputs.proceed == 'true'
