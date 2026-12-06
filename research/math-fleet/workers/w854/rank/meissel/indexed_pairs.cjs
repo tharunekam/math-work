@@ -14,7 +14,7 @@ function buildIndexedProof(inputs, chunk = 1024) {
     ranks[p] = ranks[p-1] + flags[p];
     if (p < maxN && flags[p]) blocks[Math.floor(p/chunk)].push([p, ranks[p-1]]);
   }
-  const cap = "set_option maxRecDepth 100000\nset_option maxHeartbeats 6000000\n";
+  const cap = "";
   const header = "open CompactRank10425Wheel W854.IndexedPairs\n\nprivate abbrev table := WheelTableA10425.fast\nprivate abbrev test := WheelTableA10425.prime\n";
   let cache = "import IndexedPairs\n\nnamespace W854.IndexedTable\n"+header+cap+"\n";
   const cachePrefix = i => "prefix"+(i+1);
@@ -69,6 +69,10 @@ function buildIndexedProof(inputs, chunk = 1024) {
   }
   join += "private theorem allRows : Good semiprimeRows :=\n  "+leaves+"\n\ntheorem allPairs : SemiprimeAnchors := by\n  intro x y z s h\n  exact allRows (x,y,z,s) h\n\ntheorem exactAnchors : W854.Hybrid.AnchorCounts := all64 allPairs\nend W854.IndexedAssembly\n\n#print axioms W854.IndexedAssembly.exactAnchors\n";
   files["IndexedAssembly.lean"] = join;
+  for (const name of Object.keys(files)) {
+    files[name] = files[name].replace(/^(?=(?:private )?(?:theorem|def) )/gm,
+        "set_option maxRecDepth 100000 in\nset_option maxHeartbeats 6000000 in\n");
+  }
   return {files,evidence:{bound,block_width:chunk,max_exclusive:maxN,prime_rows:blocks.reduce((n,b)=>n+b.length,0),dense_integer_positions:inputs.reduce((n,r)=>n+r[2]+1,0),prime_terms:evidence.reduce((n,r)=>n+r.terms,0),unique_quotients:seen.size,total_pairs:evidence.reduce((n,r)=>n+r.pairs,0),anchors:evidence}};
 }
 
