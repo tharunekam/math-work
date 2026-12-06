@@ -1,0 +1,80 @@
+name: Resume three existing 70-million-word regional proof frontiers
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/retained-region/resume-70m/scope.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        id: [1233,1248,1513]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/retained-region/resume-70m/scope.json
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/retained-region/solve.cjs
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/retained-region/resume-70m/checkpoint.py
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/retained-region/archive.py
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1713/initial-420000/
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs/formula.cnf
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f65ee377e182175e391cc5ba20241d8388245a4d
+          path: producer
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1508/native-driver/engine.cjs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: publisher
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            .github/workflows/w117-retained-regional-completion.yml
+      - name: Isolate the verified original search and independent AP ordinal checker
+        run: |
+          set -euo pipefail
+          test "$(git -C producer rev-parse HEAD)" = "f65ee377e182175e391cc5ba20241d8388245a4d"
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path('producer/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1508/native-driver/engine.cjs').read_text()
+          pos=src.index('const search = ')
+          stop=src.index('\nfunction sha(',pos)
+          code=src[pos:stop]
+          assert 'function searchOriginal(' in code and 'function audit(' in code and 'process.argv' not in code
+          Path('geometry.cjs').write_text("'use strict';\n"+code+'\nmodule.exports={search,audit};\n')
+          PY
+          node --check geometry.cjs
+          node --check evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/retained-region/solve.cjs
+      - name: Extend exact proof prefixes, commit source milestones, and re-read the resulting certificate
+        run: |
+          set -euo pipefail
+          d=evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/retained-region
+          python3 "$d/resume-70m/checkpoint.py" publisher "$d/solve.cjs" geometry.cjs \
+            evidence/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs/formula.cnf \
+            evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json "$d/resume-70m/scope.json" \
+            evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/near-1713/initial-420000 ${{ matrix.id }} work
+          python3 "$d/archive.py" pack work deliver
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        id: upload
+        with:
+          name: W117-retained-original-${{ matrix.id }}-attempt-${{ github.run_attempt }}
+          path: deliver
+          if-no-files-found: error
+      - name: Bind the official archived proof bytes and publish the exact source result on the auxiliary branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET_ID: ${{ steps.upload.outputs.artifact-id }}
+          ASSET_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: python3 evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/native-adaptive/retained-region/archive.py publish publisher deliver
