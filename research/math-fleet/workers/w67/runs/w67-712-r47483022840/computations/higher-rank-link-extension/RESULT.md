@@ -16,4 +16,13 @@ Each edge of H contributes tʳ sets. For each repeated colour, choose its two cl
 
 In particular the lower limit of (d(k,r)nʳ−r! ex(n,r,k))/nʳ⁻¹ is at least choose(r,2)d(k−2,r−2). For r=4 and k=5, the graph link is triangle-free. Mantel's exact extremal count gives d(5,4)n⁴ ≥ 24 ex(n,4,5) + 12n floor((n−1)²/4). This corrects the ordinary blow-up lower bound by a cubic term.
 
-The Lean source defines the permitted family and proves clique freeness for arbitrary maps and lower-rank links. The count and limiting consequences above are mathematical proofs; the separate checker records the status of each Lean declaration. The construction gives a lower bound at finite order and leaves the requested limiting values open.
+The candidate Lean modules construct the permitted family, count its paired edges, transport optimal links, and derive the finite and limiting inequalities for n≥2. The native multiplicity checker covers all 19,649 equality types across 4≤r<k≤8 and checks 48,344 potential cliques in nine labelled test families. The individual checker receipts record kernel status. The construction gives a lower bound at finite order and leaves the requested limiting values open.
+
+## Finite convergence estimate
+
+The lower-rank edge proportion at n−1 is at least its limiting density d′=d(k−2,r−2). Use this in the correction and write (n)ⱼ for the falling factorial. For n≥r,
+
+    0 ≤ ex(n,r,k)/choose(n,r) − d(k,r)
+      ≤ [d(k,r)(nʳ−(n)ᵣ) − choose(r,2)d′(n)ᵣ₋₁] / (n)ᵣ.
+
+The first-order coefficient in this upper estimate is choose(r,2)(d(k,r)−d′). This follows by expanding the two falling factorials at fixed r. The Lean module LinkExtensionError expresses the finite inequality with denominators cleared.
