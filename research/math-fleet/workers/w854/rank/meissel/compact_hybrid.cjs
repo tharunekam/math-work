@@ -98,7 +98,9 @@ end W854.Hybrid`;
   add("hybrid windows",h.slice(0,cutoff).replace(/\bwideSeal\b/g,"ForwardRanks854.Table.certifyBlock")+conversion);
   add("rough counts",source.RoughAnchors);
   add("anchor counts",source.AnchorAssembly);
-  add("semiprime assembly",source.IndexedAssembly);
+  // The assembly contains references to checked constants only.
+  const assembly = source.IndexedAssembly.replaceAll("set_option maxRecDepth 100000 in\nset_option maxHeartbeats 6000000 in\n", "");
+  add("semiprime assembly", assembly);
   const numDeclarations=[...h.matchAll(/^theorem (q(?:16|17|18|19)_\d+) \(anchors : AnchorCounts\) : Nat\.primeCounting' (\d+) = (\d+) :=\n  read \(n := \d+\) \((?:(b\d+) anchors \((\d+),(\d+)\) \(by decide\)|(a\d+) anchors)\) \(by decide\)$/gm)];
   if(numDeclarations.length!==817)throw Error("Missing hybrid rank declarations: "+numDeclarations.length);
   const terms=new Map(numDeclarations.map(([,q,n,rank,b,o,c,a])=>[q,b?
