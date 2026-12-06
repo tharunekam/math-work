@@ -26,6 +26,27 @@ theorem deterministic_observation (E : Nat → Nat → Prop) (read : Nat → Boo
 
 def mark (n t : Nat) : Bool := decide (t%n=0)
 
+/-- The full set of eventually admissible clocks for this unary marker
+is exactly the set of multiples of the directed cycle length. -/
+theorem eventual_period_iff_dvd (n p : Nat) (positive : 0<n) :
+    (∃ T, ∀ t, T≤t → mark n (t+p)=mark n t) ↔ n∣p := by
+  constructor
+  · rintro ⟨T,clock⟩
+    let t := n*(T+1)
+    have late : T≤t := by
+      have le := Nat.le_mul_of_pos_left (T+1) positive
+      dsimp only [t]
+      omega
+    have first : mark n t=true := by simp [mark,t]
+    have on := (clock t late).trans first
+    have residue : (t+p)%n=0 := of_decide_eq_true on
+    rw [show t+p=n*(T+1)+p from rfl,Nat.mul_add_mod_self_left] at residue
+    exact Nat.dvd_of_mod_eq_zero residue
+  · rintro ⟨k,rfl⟩
+    refine ⟨0,fun t _ => ?_⟩
+    unfold mark
+    rw [Nat.add_comm t,Nat.mul_add_mod_self_left]
+
 theorem cycle_clock (n : Nat) (positive : 0<n) :
     (∀ t, t%n<n) ∧ (∀ t, ((t%n)+1)%n=(t+1)%n) ∧
     (∀ t, mark n (t+n)=mark n t) ∧
@@ -38,17 +59,15 @@ theorem cycle_clock (n : Nat) (positive : 0<n) :
   · intro t
     simp only [mark,Nat.add_mod_right]
   · intro T p hp short
-    let t := n*(T+1)
-    have late : T≤t := by
-      have le := Nat.le_mul_of_pos_left (T+1) positive
-      dsimp only [t]
-      omega
-    have initial : t%n=0 := by simp [t]
-    have shifted : (t+p)%n=p := by
-      dsimp only [t]
-      rw [Nat.mul_add_mod_self_left,Nat.mod_eq_of_lt short]
-    refine ⟨t,late,?_⟩
-    simp only [mark,initial,shifted,decide_eq_false (show ¬ p=0 by omega),decide_true] <;> decide
+    classical
+    apply Classical.byContradiction
+    intro no
+    have clock (t : Nat) (late : T≤t) : mark n (t+p)=mark n t :=
+      Classical.byContradiction (fun bad => no ⟨t,late,bad⟩)
+    have divides := (eventual_period_iff_dvd n p positive).mp ⟨T,clock⟩
+    exact (Nat.not_le_of_lt short) (Nat.le_of_dvd hp divides)
+
+#print axioms eventual_period_iff_dvd
 
 #print axioms deterministic_observation
 #print axioms cycle_clock
