@@ -26,12 +26,13 @@ echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $install
 bash "$installer" -y --no-modify-path --default-toolchain none
 export PATH="$HOME/.elan/bin:$PATH"
 cd "$formal"
-lean --version
+lean_version="$(lean --version)"
+printf '%s\n' "$lean_version"
 lake exe cache get
 test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_PIN"
 
 # Replay JaviSoto's accepted finite construction at its immutable upstream base.
-# Only its final, differently typed submission declaration is omitted.
+# Replace the problem import and omit the differently typed final declaration.
 accepted_path=proofs/Erdos596.erdos_596.variants.K4_K3_finite_ramsey.lean
 git -C "$canonical" show "$UPSTREAM_BASE:$accepted_path" > "$receipts/folkman-upstream.lean"
 echo "6bf8490e98e6edca31c17a25b3ff7fb24bc65916daa620771cb867ff58be4a33  $receipts/folkman-upstream.lean" | sha256sum -c
@@ -59,6 +60,74 @@ if (( ${#drafts[@]} + ${#proposals[@]} == 0 )); then
   exit 1
 fi
 
+start_receipt() {
+  local file="$1" metadata="$2"
+  {
+    printf 'evidence=%s\ncanonical=%s\nformal=%s\nmathlib=%s\nlean=%s\n' \
+      "$GITHUB_SHA" "$UPSTREAM_BASE" "$FORMAL_PIN" "$MATHLIB_PIN" "$lean_version"
+    sha256sum "$file"
+  } > "$metadata"
+}
+
+record_command() {
+  local metadata="$1" output="$2"
+  shift 2
+  {
+    printf 'cwd=%q\noutput=%q\ncommand=' "$PWD" "${output##*/}"
+    printf ' %q' "$@"
+    printf '\n'
+  } | tee -a "$metadata" || return $?
+  local -a status
+  if "$@" 2>&1 | tee "$output"; then
+    status=(0 0)
+  else
+    status=("${PIPESTATUS[@]}")
+  fi
+  printf 'command_exit=%s\nlog_exit=%s\n' "${status[@]}" >> "$metadata" || return $?
+  if (( status[0] != 0 )); then return "${status[0]}"; fi
+  return "${status[1]}"
+}
+
+audit_axioms() {
+  python3 - "$@" <<'PYTHON'
+from collections import Counter
+from pathlib import Path
+import re
+import sys
+
+source, log = map(Path, sys.argv[1:])
+expected = Counter()
+for line in source.read_text().splitlines():
+    command = line.split("--", 1)[0].split()
+    if command[:2] == ["#print", "axioms"]:
+        if len(command) != 3:
+            sys.exit(f"Unsupported #print axioms command in {source.name}: {line}")
+        expected[command[2]] += 1
+if not expected:
+    sys.exit(f"No #print axioms commands in {source.name}")
+if source.name == "FolkmanExact.lean" and not expected["W868.folkman_finite_from_accepted"]:
+    sys.exit("Missing axiom check for the exact finite Folkman theorem")
+
+output = log.read_text()
+if re.search(r"\bsorryAx\b", output):
+    sys.exit("Lean reported a dependency on sorryAx")
+allowed = {"propext", "Classical.choice", "Quot.sound"}
+reports = Counter()
+for report in re.finditer(
+    r"'([^'\n]+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",
+    output,
+):
+    name, body = report.groups()
+    axioms = {item.strip() for item in (body or "").split(",") if item.strip()}
+    if unexpected := axioms - allowed:
+        sys.exit(f"{name} uses unapproved axioms: {sorted(unexpected)}")
+    reports[name] += 1
+    print(f"{name}: {', '.join(sorted(axioms)) or 'axiom-free'}")
+if reports != expected:
+    sys.exit(f"Axiom reports differ: missing {dict(expected - reports)}, extra {dict(reports - expected)}")
+PYTHON
+}
+
 # Check all proposed files together, recording their exact content. A batch is
 # accepted only when each file subsequently passes the stock checker.
 for src in "${proposals[@]}"; do
@@ -66,14 +135,22 @@ for src in "${proposals[@]}"; do
   mkdir -p "$canonical/${target%/*}"
   cp "$src" "$canonical/$target"
 done
+failed=0
 for src in "${proposals[@]}"; do
   target="${src#"$worker"/}"
   slug="${target/\//_}"
-  (cd "$canonical" && sha256sum "$target")
-  printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$formal" "$target" "$receipts/$slug.json"
-  (cd "$canonical" && OMA_FC="$formal" bash tools/check.sh "$target" "$receipts/$slug.json")
-  cat "$receipts/$slug.json"
-  jq -e '.verdict == "accepted"' "$receipts/$slug.json" >/dev/null
+  metadata="$receipts/$slug.receipt.txt"
+  cd "$canonical"
+  start_receipt "$target" "$metadata"
+  result=0
+  record_command "$metadata" "$receipts/$slug.log" env OMA_FC="$formal" \
+    bash tools/check.sh "$target" "$receipts/$slug.json" || result=$?
+  if (( result == 0 )); then
+    record_command "$metadata" "$receipts/$slug.verdict.log" \
+      jq -e '.verdict == "accepted"' "$receipts/$slug.json" || result=$?
+  fi
+  printf 'result_exit=%s\n' "$result" >> "$metadata"
+  if (( result != 0 && failed == 0 )); then failed=$result; fi
 done
 
 if (( ${#drafts[@]} )); then
@@ -101,27 +178,25 @@ TOML
     module="$(basename "$src" .lean)"
     cp "$src" "OMAReductions/R_${module//./_}.lean"
   done
-  failed=0
   for src in "${drafts[@]}"; do
     label="$(basename "$src")"
-    sha256sum "$src"
+    metadata="$receipts/$label.receipt.txt"
+    start_receipt "$src" "$metadata"
+    result=0
     mapfile -t imports < <(awk '$1 == "import" {for(i=2;i<=NF && $i !~ /^--/;i++) print $i}' "$src" | sort -u)
     if (( ${#imports[@]} )); then
-      if ! lake build "${imports[@]}"; then
-        echo "Dependency build failed for $label"
-        failed=1
-        continue
-      fi
+      record_command "$metadata" "$receipts/$label.build.log" lake build "${imports[@]}" || result=$?
     fi
-    printf 'lake env lean -DwarningAsError=true -DautoImplicit=false %q\n' "$src"
-    if ! lake env lean -DwarningAsError=true -DautoImplicit=false "$src" 2>&1 | tee "$receipts/$label.log"; then
-      failed=1
-      continue
+    if (( result == 0 )); then
+      record_command "$metadata" "$receipts/$label.log" lake env lean \
+        -DwarningAsError=true -DautoImplicit=false "$src" || result=$?
     fi
-    if grep -wq sorryAx "$receipts/$label.log"; then
-      echo "Dependency on sorryAx in $label" >&2
-      failed=1
+    if (( result == 0 )); then
+      record_command "$metadata" "$receipts/$label.axioms.log" \
+        audit_axioms "$src" "$receipts/$label.log" || result=$?
     fi
+    printf 'result_exit=%s\n' "$result" >> "$metadata"
+    if (( result != 0 && failed == 0 )); then failed=$result; fi
   done
-  exit "$failed"
 fi
+exit "$failed"
