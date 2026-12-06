@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+base="$(git rev-parse --show-toplevel)/research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer"
+out="$1"
+mkdir -p "$out/prior"
+cp "$base/rank-six/"{rank6.py,verify_mixed_pair_cert_min.py,mixed_pair_cert_min.json,screen_rank_6.txt} "$out/"
+cp "$base/fifteen-refinement/"{rank15.py,rank_inputs.py,rank_inputs.json} "$out/prior/"
+cp "$base/fifteen-refinement/complete_pair_certs.json" "$out/"
+cp "$base/coupled-latest/raw/"{triple_caps.json,pair20_caps.json,screen_rank_4_5.txt} "$out/"
+cp "$base/coupled-orientation/orientation-counts.txt" "$out/"
+cp "$out/screen_rank_6.txt" "$out/screen_rank_6_independent.txt"
+cp "$base/hybrid-incidence/partial_incidence.json" "$out/"
+cp "$base/final-pair-ecm/final_pair_ecm.py" "$out/"
+cp "$base/pair-factor-refinement/"{exact_pair_verify.py,compact.json} "$out/"
+cp "$base/next-level-hybrid/"{hybrid_next_raw.py,verify_archive_next_raw_sorted.py,archive_next_raw_replay.py,verify_order_bounds.py,partial-order-caps.json,rough-order-caps.json,archive-next-census.json,archive-next-hybrid-positive.json} "$out/"
+echo "Staged current census; run python3 archive_next_raw_replay.py in $out"
