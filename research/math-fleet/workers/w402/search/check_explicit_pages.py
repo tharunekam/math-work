@@ -154,7 +154,16 @@ def main(worker, work, mathlib, lean_bin, distance):
             return 1
     with ThreadPoolExecutor(max_workers=min(3, os.cpu_count() or 1)) as pool:
         passed = list(pool.map(compile_one, pages))
-    return 0 if all(passed) and compile_one(prefix + "Join") else 1
+    if not all(passed) or not compile_one(prefix + "Join"):
+        return 1
+    object_files = {}
+    for name in ["BitParallelReach", "BitTriangle", "ExplicitGraphCore", *modules]:
+        for suffix in (".olean", ".olean.private", ".olean.server", ".ir", ".ilean"):
+            item = work / (name + suffix)
+            if item.is_file():
+                object_files[item.name] = digest(item.read_bytes())
+    write_json(receipts / "object-files.json", object_files)
+    return 0
 
 
 if __name__ == "__main__":

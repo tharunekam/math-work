@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/w402-explicit-pages.yml'
       - 'research/math-fleet/workers/w402/search/check_explicit_pages.py'
+      - 'research/math-fleet/workers/w402/search/finish_explicit.py'
+      - 'research/math-fleet/workers/w402/explicit-final/**'
+      - 'research/math-fleet/workers/w402/checker/explicit-final.json'
 permissions:
   contents: read
   actions: read
@@ -75,4 +78,81 @@ jobs:
           path: |
             replay/receipts
             replay/*.lean
+            replay/*.olean*
+            replay/*.ir
+            replay/*.ilean
+          retention-days: 30
+
+  finish:
+    needs: kernel
+    runs-on: windows-latest
+    timeout-minutes: 160
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact UTF-8 checkout bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Read the exact worker source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Verify and unpack the pinned native Windows compiler
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "w402-lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --output $archive https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip
+          if ($LASTEXITCODE -ne 0) { throw "Lean archive download failed" }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($digest -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") {
+            throw "Native toolchain archive digest mismatch"
+          }
+          New-Item -ItemType Directory -Force "replay/receipts" | Out-Null
+          @{sha256=$digest; filename="lean-4.33.1-windows.zip"} | ConvertTo-Json | Set-Content -Encoding utf8 "replay/receipts/toolchain-archive.json"
+          $nativeRoot = Join-Path $env:RUNNER_TEMP "w402-pinned-lean"
+          New-Item -ItemType Directory -Force $nativeRoot | Out-Null
+          tar -xf $archive -C $nativeRoot
+          if ($LASTEXITCODE -ne 0) { throw "Native toolchain extraction failed" }
+          $compilers = @(Get-ChildItem -Path $nativeRoot -Filter lean.exe -File -Recurse)
+          if ($compilers.Count -ne 1) { throw "Native Lean compiler location is ambiguous" }
+          $leanBin = $compilers[0].Directory.FullName
+          "W402_LEAN_BIN=$leanBin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $leanBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Remove-Item $archive
+      - name: Read the pinned upstream Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Read the registered graph statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: e98e2cebef237e8c15e25dcb7941d65ce0a4a9ac
+          path: canonical
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean
+          persist-credentials: false
+      - name: Download all five immutable distance-object packets
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w402-complete-distance-*-${{ github.run_id }}
+          path: distance-packets
+      - name: Check the exact bounded graph conclusion and all imported objects
+        run: |
+          python research/math-fleet/workers/w402/search/finish_explicit.py research/math-fleet/workers/w402 canonical mathlib distance-packets finished "$env:W402_LEAN_BIN"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Retain the complete graph receipts and original structural inputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-final-bounded-graph-${{ github.run_id }}
+          path: |
+            finished/receipts
+            finished/*.lean
+            finished/W402Final.olean*
           retention-days: 30
