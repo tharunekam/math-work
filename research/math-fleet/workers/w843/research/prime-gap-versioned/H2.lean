@@ -1741,7 +1741,7 @@ lemma bumpShift_orthonormal {ι : Type*} [Finite ι]
     (hsep : IsSeparatedFamily (1 / N) ξ) :
     Orthonormal ℂ (fun r => (bumpShift (N * ξ r)).toLp 2) := by
   classical
-  letI := Fintype.ofFinite ι
+  let := Fintype.ofFinite ι
   rw [orthonormal_iff_ite]
   intro r s
   rw [SchwartzMap.inner_toL2_toL2_eq
@@ -5786,7 +5786,7 @@ theorem exists_norm_sum_Icc_le_log_mul_twist {q A B a b : ℕ}
     ∃ r : ℝ, 0 ≤ r ∧ r ≤ 1 ∧
       ‖∑ n ∈ Finset.Icc a b, f n‖ ≤ (3 + 2 * Real.log q) *
         ‖∑ n ∈ Finset.Icc A B, f n * (𝐞 (-(r * n)) : ℂ)‖ := by
-  letI : NeZero q := ⟨hq.ne'⟩
+  let : NeZero q := ⟨hq.ne'⟩
   let S (j : ℕ) : ℝ := ‖∑ n ∈ Finset.Icc A B, f n * (𝐞 (-((j : ℝ) * n / q)) : ℂ)‖
   obtain ⟨j, hj, hmax⟩ := Finset.exists_max_image (Finset.range q) S (by simp; omega)
   refine ⟨(j : ℝ) / q, (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)), ?_, ?_⟩
@@ -6538,7 +6538,7 @@ theorem exists_amplitude_bound (hH : ∀ i, ContDiff ℝ ∞ (H i)) (hc : 0 < c)
   · exact ⟨0, Eventually.of_forall fun i v hv ↦ absurd ((abs_nonneg v).trans hv) hM⟩
   set M' : ℝ := max M (max |p - 1| |q + 1|) with hM'
   let P := {v : ℝ // |v| ≤ M} × ℝ
-  haveI : Nonempty P := ⟨(⟨0, by simpa using hM⟩, 0)⟩
+  have : Nonempty P := ⟨(⟨0, by simpa using hM⟩, 0)⟩
   let g : ℕ → P → ℝ := fun i r ↦ iteratedDeriv k
     (fun t ↦ w (quadInverse (H i) r.1 t) * deriv (quadInverse (H i) r.1) t) r.2
   suffices hsuff : ∃ B, ∀ᶠ i in atTop, ∀ r, ‖g i r‖ ≤ B by

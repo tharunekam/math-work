@@ -1,4 +1,4 @@
-"""Rebuild the minimal pair of exponent-pair files from the four pinned proof repairs."""
+"""Rebuild the minimal pair of exponent-pair files from the pinned target-library adaptations."""
 from hashlib import sha256
 import json
 from pathlib import Path

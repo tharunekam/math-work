@@ -187,8 +187,15 @@ def main():
                "opaque_or_theorem_without_value": [row["name"] for row in rows
                    if row["kind"] in ("axiom", "opaque", "theorem") and not row["hasValue"]],
                "scope": "Build audit only. Source ranges alone do not account for parsing or tactic prerequisites."}
+    summary["unique_names"] = len({row["name"] for row in rows}) == len(rows)
+    summary["complete"] = (summary["exit"] == 0 and summary["all_roots"] and summary["unique_names"]
+                           and not summary["opaque_or_theorem_without_value"])
     (results / "source-closure-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    ledger["source_closure"] = summary
+    save()
     print("Independent source-closure audit", summary["exit"], summary["constants"], flush=True)
+    if not summary["complete"]:
+        print("The root kernel proofs compiled. The optional source-range audit is incomplete.", flush=True)
 
 
 if __name__ == "__main__":

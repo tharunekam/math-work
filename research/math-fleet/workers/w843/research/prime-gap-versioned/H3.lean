@@ -3096,7 +3096,7 @@ lemma bumpShift_orthonormal {ι : Type*} [Finite ι]
     (hsep : IsSeparatedFamily (1 / N) ξ) :
     Orthonormal ℂ (fun r => (bumpShift (N * ξ r)).toLp 2) := by
   classical
-  letI := Fintype.ofFinite ι
+  let := Fintype.ofFinite ι
   rw [orthonormal_iff_ite]
   intro r s
   rw [SchwartzMap.inner_toL2_toL2_eq
