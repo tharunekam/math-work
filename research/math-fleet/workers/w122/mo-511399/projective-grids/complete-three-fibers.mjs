@@ -64,7 +64,7 @@ for(let n=0;n<=K;n++){let z=u-a-b,den=2n*a*b;if(z>0n&&z%den===0n){let x=z/den;if
 if(String(found.sort())!==String([...row.sol].sort()))throw Error('witness');hits.push(...found)}
 return {abc,classes:rows.length,pairs:cnt,marks:hits.map(Number).sort((x,y)=>x-y),max_index:Math.max(...rows.map(r=>r.K||0))}}
 
-export { support, solve, checkAll, orbit, powmod, exact, root, mod, inv, factor, modroots };
+export { support, solve, checkAll, orbit, powmod, exact, root, mod, inv, factor, modroots, unit };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const args=process.argv.slice(2);
