@@ -202,12 +202,8 @@ theorem whole_slot_upper (arc : ι → ι → Prop)
     · omega
     · have hpos : 0 < u ∨ 0 < v := by omega
       rcases hpos with hu | hv
-      · rw [hux hu]
-        simp
-        omega
-      · rw [hvy hv]
-        simp
-        omega
+      · simpa [hux hu] using h1
+      · simpa [hvy hv] using h1
   have hdis : Disjoint T (X ∪ Y) := by
     rw [Finset.disjoint_left]
     intro i hi hj
