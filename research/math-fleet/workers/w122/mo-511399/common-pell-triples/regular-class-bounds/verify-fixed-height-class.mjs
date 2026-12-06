@@ -1,3 +1,5 @@
+import {pathToFileURL} from "node:url";
+
 function auxPell() {
   const min=(a,b)=>a<b?a:b;
   const mod=(a,m)=>(a%m+m)%m;
@@ -33,33 +35,37 @@ function auxPell() {
   return {bounded,factor,root,pow};
 }
 
-function auxFilter(){
+function auxFilter(adaptive = false){
   const table=new Int32Array(65002),primes=[];
   for(let p=2;p<table.length;p++){if(table[p])continue;table[p]=p;if(p<=65000)primes.push(p);for(let j=p*p;j<table.length;j+=p)if(!table[j])table[j]=p;}
   function divide(n){let f=[];while(n>1){let p=table[n],e=0;while(n%p===0){e++;n/=p}f.push([p,e]);}return f}
   function pow(x,n,p){let y=1;while(n){if(n&1)y=y*x%p;x=x*x%p;n>>=1}return y}
-  function make(p,unit,D,heights,mul){const b=BigInt(p),d=Number(D%b),[a,e,c]=heights.map(n=>Number(n%b)),s=Number(mul%b);if(!d||!s)return null;
+  function make(p,unit,D,heights,mul,forced=0,marker=0){const b=BigInt(p),d=Number(D%b),[a,e,c]=heights.map(n=>Number(n%b)),s=Number(mul%b);if(!d||!s)return null;
     function product(x,y){return [(x[0]*y[0]+(x[1]*y[1]%p)*d)%p,(x[0]*y[1]+x[1]*y[0])%p]}
     const u=[Number(unit.P%b),Number(unit.Q%b)],ps=[u];for(let j=2;j<=p+1;j*=2)ps.push(product(ps.at(-1),ps.at(-1)));
     function get(n){let x=[1,0];for(let i=0;n;i++,n>>=1)if(n&1)x=product(x,ps[i]);return x}
-    let order=p-(pow(d,(p-1)/2,p)===1?1:-1);for(const [l,e] of divide(order)){for(let j=0;j<e;j++){const [x,y]=get(order/l);if(x!==1||y!==0)break;order/=l}}
-    const stage=Math.max(1,...divide(order).map(([p,e])=>p**e)),den=2*a*e%p,inv=pow(den,p-2,p),o=(a+e)%p;
+    let order=p-(pow(d,(p-1)/2,p)===1?1:-1);if(forced&&forced!==order)return null;for(const [l,e] of (forced?[]:divide(order))){for(let j=0;j<e;j++){const [x,y]=get(order/l);if(x!==1||y!==0)break;order/=l}}
+    const stage=marker||Math.max(1,...divide(order).map(([p,e])=>p**e)),den=2*a*e%p,inv=pow(den,p-2,p),o=(a+e)%p;
     function passes(h){if(!den)return h===o;let x=(h-o+p)*inv%p;return [1+a*x,(1+e*x)%p*s,(1+c*x)%p*s].every(v=>pow(v%p,(p-1)/2,p)!==p-1)}
     function sieve(rows){const map=new Map;for(const row of rows){const u=Number(row.u%b),v=Number(row.v%b);
       row.ns=row.ns.filter(n=>{const ni=Number(n%BigInt(order));if(!map.has(ni))map.set(ni,get(ni));const g=map.get(ni);return passes((u*g[0]+(d*v%p)*g[1])%p)});}}
-    return {stage,sieve};
+    return {p,stage,sieve};
   }
+  function prime(n){if(n<2||n%2===0)return n===2;for(const p of primes){if(p*p>n)return true;if(n%p===0)return false}return true}
   function run(h,T,math){const H=BigInt(h*h),B=(H-1n)/2n,G=2n*BigInt(h)*B,A=(BigInt(T)**2n-1n)/H,E=(B*B*A-1n)/H;
     const j=-(h+1)/2,a=G*A,b=G*E,N=1n+2n*H*E;let P=1n,Q=1n;for(let s=0;s>j;s--)[P,Q]=[N*P-a*Q,N*Q-b*P];
     const u=(P*P-1n)/a,w=N*u+P*Q,C=(a+b+2n*(N+1n)*w)/G;
     const kernel=n=>math.factor(Number(n)).reduce((r,[p,e])=>e%2?r*BigInt(p):r,1n),D=kernel(E),ds=kernel(A);
-    const first=math.bounded(D,E-A),bound=10n**24n*C*C*BigInt(4*C.toString().length+10)**4n;
-    const stages=Array.from({length:651},()=>[]), atEnd=[];for(const p of primes){if(p===2)continue;const t=make(p,first,D,[A,E,C],ds);if(!t)continue;if(t.stage<651)stages[t.stage].push(t);atEnd.push(t);}
+    const first=math.bounded(D,E-A),bound=10n**24n*C*(adaptive?1n:C)*BigInt(4*C.toString().length+10)**4n;
+    const stageCap=adaptive?4000:650;
+    const stagedExtra=new Map; const stages=Array.from({length:stageCap+1},()=>[]), atEnd=[];for(const p of primes){if(p===2)continue;const t=make(p,first,D,[A,E,C],ds);if(!t)continue;if(t.stage<=stageCap)stages[t.stage].push(t);atEnd.push(t);}
     let rows=first.rs.map(([u,v],idx)=>({u,v,idx,ns:[0n]})),modulus=1n,at=0;
-    for(let i=1;i<=650&&rows.length&&modulus<bound;i++){at=i;
+    for(let i=1;i<=stageCap&&rows.length&&modulus<bound;i++){at=i;
       if(i>1&&divide(i).length===1){const l=table[i],old=modulus;modulus*=BigInt(l);
-        for(const r of rows){const pp=[];if(r.ns.length*l>200000)throw Error('capacity');for(const n of r.ns)for(let j=0;j<l;j++){let v=n+old*BigInt(j);if(v<bound)pp.push(v)}r.ns=pp;}}
-      for(const t of stages[i]){t.sieve(rows);rows=rows.filter(r=>r.ns.length);if(!rows.length)break}}
+        for(const r of rows){const pp=[];let chunk=[];const use=stages[i];if(adaptive&&i>=250&&(!stagedExtra.has(i))){let count=0;for(let q=1;q<=16000&&count<20;q++){if(old%BigInt(q)!==0n || q*l>50000000)continue;for(const sg of [-1,1]){const p=q*l+sg;if(p<=65000||!prime(p)||use.some(t=>t.p===p))continue;const t=make(p,first,D,[A,E,C],ds,q*l,i);if(t){use.push(t);atEnd.push(t);count++;}}}stagedExtra.set(i,count);}
+        function flush(){if(!chunk.length)return;const rr={u:r.u,v:r.v,ns:chunk};for(const t of use){t.sieve([rr]);if(!rr.ns.length)break;}pp.push(...rr.ns);chunk=[];if(pp.length>200000)throw Error('live capacity '+i);}
+        for(const n of r.ns)for(let j=0;j<l;j++){let v=n+old*BigInt(j);if(v<bound)chunk.push(v);if(chunk.length===2048)flush()}flush();r.ns=pp;}}
+      if(i<=1||divide(i).length!==1)for(const t of stages[i]){t.sieve(rows);rows=rows.filter(r=>r.ns.length);if(!rows.length)break}rows=rows.filter(r=>r.ns.length);}
     if(rows.length&&modulus<bound)throw Error('bound');
     const result=[];for(const r of rows)for(const n of r.ns){if(n>5000n){let one=[{...r,ns:[n]}];for(const t of atEnd){t.sieve(one);if(!one[0].ns.length)break}if(one[0].ns.length)throw Error('large point');continue}
       let u=r.u,v=r.v;for(let k=0n;k<n;k++)[u,v]=[first.P*u+D*first.Q*v,first.Q*u+first.P*v];
@@ -70,14 +76,18 @@ function auxFilter(){
   return run;
 }
 
-const math=auxPell(), test=auxFilter(), rows=[];
-for(const h of [5,7]) {
-  const H=h*h;
-  for(let T=2;T<=50000;T++) {
-    if((T*T-1-4*H)%(H*H)!==0) continue;
-    const row=test(h,T,math);
-    if(row.result.length!==1 || row.result[0][0]!==String(H)) throw Error('Additional fixed-class input');
-    rows.push(row);
+export {auxPell,auxFilter};
+
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+  const math=auxPell(), test=auxFilter(), rows=[];
+  for(const h of [5,7]) {
+    const H=h*h;
+    for(let T=2;T<=50000;T++) {
+      if((T*T-1-4*H)%(H*H)!==0) continue;
+      const row=test(h,T,math);
+      if(row.result.length!==1 || row.result[0][0]!==String(H)) throw Error('Additional fixed-class input');
+      rows.push(row);
+    }
   }
+  console.log(JSON.stringify(rows,null,2));
 }
-console.log(JSON.stringify(rows,null,2));
