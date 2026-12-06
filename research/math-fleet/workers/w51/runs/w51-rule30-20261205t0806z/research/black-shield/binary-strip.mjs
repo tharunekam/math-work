@@ -101,6 +101,7 @@ export function symbolicStrip(width) {
 
   return {
     all, step, values, fromRows,
+    child: (id, bit) => bit ? right[id] : left[id],
     count: id => cardinality[id],
     first: id => left[id] === 0 ? 1 : right[id] === 0 ? 0 : -1,
     nodes: () => left.length,
