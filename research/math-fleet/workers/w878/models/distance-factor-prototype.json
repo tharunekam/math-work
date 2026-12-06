@@ -1,0 +1,484 @@
+{
+  "status": "RESEARCH_ONLY_UNPROVEN",
+  "scope": "A necessary domain relaxation for a 70-vertex cubic, girth-at-least-ten incidence geometry under the all-perfect-root assumption. No full case accepted.",
+  "method": "Track symmetric lower and upper bounds on both 4-regular distance graphs using the known and possible point-line incidence graphs. Enforce independent four-neighbor sets, and optionally Boolean consistency of Dp B = B Dl. A failed branch rules out only the all-perfect-root condition, subject to formalizing these bounds.",
+  "benchmarks": [
+    {
+      "opt": "excess",
+      "env": {
+        "CAGE_TRACE_PREFIX": "YYYYYYYNYNNYN"
+      },
+      "time": 0.069,
+      "mask": 4680,
+      "nodes": 6,
+      "dead": 0,
+      "models": 0,
+      "sym_splits": 4,
+      "depth": 5,
+      "reroots": 1,
+      "complete": true
+    },
+    {
+      "opt": "",
+      "env": {
+        "CAGE_FACTOR_ROUNDS": "3"
+      },
+      "time": 42.864,
+      "mask": 4680,
+      "nodes": 2000000,
+      "dead": 609090,
+      "models": 0,
+      "sym_splits": 257592,
+      "depth": 78,
+      "reroots": 390901,
+      "complete": false
+    }
+  ],
+  "source_files_utf8": {
+    "propagation.part": "    // Test a necessary domain relaxation of the binary pair of distance relations.\n    // \"must\" is a lower bound and \"may\" an upper bound in both colors.\n    bool distanceFactor(const array<Rows,2>& options,int rounds,bool inter) const {\n        constexpr Word universe=(Word(1)<<35)-1;\n        array<Rows,2> over{},near{},may{},must{};\n        for(int s=0;s<2;s++)for(int i=0;i<35;i++)\n            over[s][i]=adj[s][i]|options[s][i];\n        for(int s=0;s<2;s++){\n            Rows nearUpper{};\n            for(int i=0;i<35;i++){\n                near[s][i]=hop(adj[s][i],adj[1-s])&~bit(i);\n                nearUpper[i]=hop(over[s][i],over[1-s])&~bit(i);\n            }\n            for(int i=0;i<35;i++){\n                may[s][i]=universe&~(bit(i)|near[s][i]|hop(near[s][i],near[s]));\n                must[s][i]=universe&~(bit(i)|nearUpper[i]|hop(nearUpper[i],nearUpper));\n            }\n        }\n        auto refine=[&](int s,int i,Word allowed,Word required,bool& changed){\n            Word add=required&~must[s][i],drop=may[s][i]&~allowed;\n            if((must[s][i]|required)&~(may[s][i]&allowed))return false;\n            if(add||drop)changed=true;\n            may[s][i]&=allowed;must[s][i]|=required;\n            while(add){int j=take(add);must[s][j]|=bit(i);}\n            while(drop){int j=take(drop);may[s][j]&=~bit(i);}\n            return true;\n        };\n        for(int pass=0;pass<rounds;pass++){\n            bool changed=false;\n            for(int s=0;s<2;s++)for(int i=0;i<35;i++){\n                Word fixed=must[s][i],domain=may[s][i],bad=hop(fixed,near[s]);\n                if((fixed&bad)||(fixed&~domain)||pop(fixed)>4)return false;\n                domain&=~bad;\n                if(pop(domain)<4)return false;\n                if(pop(fixed)==4)domain=fixed;\n                if(pop(domain)==4)fixed=domain;\n                if(!refine(s,i,domain,fixed,changed))return false;\n            }\n            if(inter){\n                for(int x=0;x<35;x++)for(int z=0;z<35;z++){\n                    Word pLower=must[0][x]&adj[1][z],lLower=must[1][z]&adj[0][x];\n                    Word pUpper=may[0][x]&over[1][z],lUpper=may[1][z]&over[0][x];\n                    if(pop(pLower)>1||pop(lLower)>1)return false;\n                    if((pLower||lLower)&&(!pUpper||!lUpper))return false;\n                    if(!pUpper && lUpper && !refine(1,z,universe&~adj[0][x],0,changed))return false;\n                    if(!lUpper && pUpper && !refine(0,x,universe&~adj[1][z],0,changed))return false;\n                    if(pLower && lUpper && !(lUpper&(lUpper-1)) && !refine(1,z,universe,lUpper,changed))return false;\n                    if(lLower && pUpper && !(pUpper&(pUpper-1)) && !refine(0,x,universe,pUpper,changed))return false;\n                }\n            }\n            if(!changed)break;\n        }\n        return true;\n    }\n",
+    "build.py": "from pathlib import Path\np=Path(__file__).resolve().parent\nsrc=(p/'search-base.cpp').read_text()\nsrc=src.replace('    int checkBlock(int', (p/'propagation.part').read_text()+'\\n    int checkBlock(int',1)\nsrc=src.replace('    uint64_t redirected=0;','    int factorRounds=0;bool inter=false;\\n    uint64_t redirected=0;')\nsrc=src.replace('        if(partial){','        if(factorRounds && !graph.distanceFactor(choices,factorRounds,inter)){redirected++;return;}\\n        if(partial){')\nsrc=src.replace('    s.solve(0);','    if(const char* v=std::getenv(\"CAGE_FACTOR_ROUNDS\"))s.factorRounds=std::atoi(v);\\n    s.inter=bool(std::getenv(\"CAGE_FACTOR_INTER\"));\\n    if(s.factorRounds && mask!=4680)return 2;\\n    s.solve(0);')\n(p/'factor-search.cpp').write_text(src)\n",
+    "search-base.cpp": "// Emit a preorder decision tree using the W878 Classifier's split, symSplit,\n// deadPoint, deadLine and model constructors. Every pruning assertion is also\n// tested by the independent Lean replay. See sym_render.py for wire format.\n#include <algorithm>\n#include <array>\n#include <cstdint>\n#include <cstdio>\n#include <cstdlib>\n#include <fstream>\n#include <iostream>\n#include <limits>\n#include <string>\n#include <tuple>\nusing std::array;\nusing Word = uint64_t;\nconstexpr Word leftHalf = 255, rightHalf = 65280, leaves = 65535;\nconstexpr Word extras = Word(15) << 31, active = leaves | extras;\nconstexpr Word bit(int i) { return Word(1) << i; }\nint pop(Word w) {return __builtin_popcountll(w);}\nint first(Word w) {return __builtin_ctzll(w);}\nint take(Word& w) {int i=first(w);w&=w-1;return i;}\nusing Rows = array<Word,35>;\nstruct State {\n    array<Rows,2> adj{}, forb{};\n    array<Word,2> room{active,active};\n    void update(int p,int l,bool yes,bool add) {\n        auto &m=yes?adj:forb;\n        m[0][p]^=bit(l);m[1][l]^=bit(p);\n        if(yes){\n            if(pop(m[0][p])==(add?3:2))room[0]^=bit(p);\n            if(pop(m[1][l])==(add?3:2))room[1]^=bit(l);\n        }\n    }\n    void initialize(int mask) {\n        auto edge=[&](int p,int l){update(p,l,true,true);};\n        edge(20,26);\n        for(int i=0;i<2;i++){edge(20,24+i);edge(21+i,26);}\n        for(int i=0;i<4;i++){edge(16+i,24+i/2);edge(21+i/2,27+i);}\n        for(int i=0;i<8;i++){edge(16+i/2,16+i);edge(23+i,27+i/2);}\n        for(int i=0;i<16;i++){edge(i,16+i/2);edge(23+i/2,i);}\n        for(int i=0;i<4;i++)for(int j=0;j<4;j++)\n            update(31+i,31+j,bool(mask&(1<<(4*i+j))),true);\n        room[0]&=active;room[1]&=active;\n    }\n    static Word hop(Word seen,const Rows &rows) {\n        Word result=0;while(seen)result|=rows[take(seen)];return result;\n    }\n    Word forbidden(int side,int v) const {\n        const auto &a=adj[side],&b=adj[1-side];\n        Word s1=a[v],v0=bit(v),s2=hop(s1,b)&~v0,s3=hop(s2,a)&~s1;\n        Word s4=hop(s3,b)&~(s2|v0),s5=hop(s4,a)&~(s3|s1);\n        Word s6=hop(s5,b)&~(s4|s2|v0),s7=hop(s6,a);\n        return s1|s3|s5|s7;\n    }\n    // A full binary edge ball has 31 points and 31 lines. The two\n    // endpoints may be selected only when no known degree-deficient vertex\n    // lies within three steps. A new 4x4 residual degree >=2 rules out the\n    // perfect-matching residual class after rerooting at the returned edge.\n    std::pair<int,int> nonmatchingRoot() const {\n        constexpr Word universe=(Word(1)<<35)-1;\n        Word badP=room[0], badL=room[1];\n        for(int t=0;t<3;t++){\n            Word newP=badP|hop(badL,adj[1]);\n            badL|=hop(badP,adj[0]);badP=newP;\n        }\n        for(Word ps=universe&~badP;ps;){\n            int p=take(ps);\n            for(Word ls=adj[0][p]&~badL;ls;){\n                int l=take(ls);\n                if(p==20 && l==26)continue;\n                Word withinP=bit(p),withinL=bit(l);\n                for(int t=0;t<4;t++){\n                    Word nextP=withinP|hop(withinL,adj[1]);\n                    withinL|=hop(withinP,adj[0]);withinP=nextP;\n                }\n                if(pop(withinP)!=31 || pop(withinL)!=31)continue;\n                Word outsideP=universe&~withinP, outsideL=universe&~withinL;\n                for(Word rows=outsideP;rows;){\n                    Word ns=adj[0][take(rows)]&outsideL;\n                    if(ns&(ns-1))return {p,l};\n                }\n                for(Word cols=outsideL;cols;){\n                    Word ns=adj[1][take(cols)]&outsideP;\n                    if(ns&(ns-1))return {p,l};\n                }\n            }\n        }\n        return {-1,-1};\n    }\n    // By E_P B = B E_L, two excess points of the same center\n    // sharing any known line force some rooted nonperfect residual block.\n    // An index >=35 denotes a line center and uses transposed incidence.\n    std::pair<int,int> excessCollision(int threshold) const {\n        constexpr Word universe=(Word(1)<<35)-1;\n        Word bad[2]={room[0],room[1]};\n        for(int t=0;t<3;t++){\n            Word x=bad[0]|hop(bad[1],adj[1]);\n            bad[1]|=hop(bad[0],adj[0]);bad[0]=x;\n        }\n        for(int s=0;s<2;s++) for(Word centers=universe&~bad[s];centers;){\n            int v=take(centers);\n            Word ball=bit(v);\n            for(int t=0;t<2;t++)ball|=hop(hop(ball,adj[s]),adj[1-s]);\n            if(pop(ball)!=31)continue;\n            Word seen=0,twice=0;\n            int pairs=0;\n            for(Word tail=universe&~ball;tail;){\n                Word row=adj[s][take(tail)];\n                Word repeated=row&seen;\n                pairs+=pop(repeated)+pop(row&twice);\n                if(pairs>=threshold)return {35*s+v,first(repeated)};\n                twice|=repeated;seen|=row;\n            }\n        }\n        return {-1,-1};\n    }\n    // Returns false if a threshold collision is already known. Otherwise\n    // erase candidate edges that would immediately force that threshold in a\n    // center whose 31 non-excess points are fixed. The genuine completion\n    // matching the remaining maximal class cannot use any erased candidate.\n    bool boundOptions(array<Rows,2> &options,int threshold) const {\n        constexpr Word universe=(Word(1)<<35)-1;\n        Word bad[2]={room[0],room[1]};\n        for(int t=0;t<3;t++){\n            Word x=bad[0]|hop(bad[1],adj[1]);\n            bad[1]|=hop(bad[0],adj[0]);bad[0]=x;\n        }\n        for(int s=0;s<2;s++)for(Word centers=universe&~bad[s];centers;){\n            int v=take(centers);\n            Word ball=bit(v);\n            for(int t=0;t<2;t++)ball|=hop(hop(ball,adj[s]),adj[1-s]);\n            if(pop(ball)!=31)continue;\n            Word tail=universe&~ball,once=0,twice=0,three=0;int pairs=0;\n            for(Word ts=tail;ts;){\n                Word row=adj[s][take(ts)];\n                pairs+=pop(row&once)+pop(row&twice);\n                three|=row&twice;twice|=row&once;once|=row;\n            }\n            if(pairs>=threshold)return false;\n            int gap=threshold-pairs;\n            Word ban=gap==1?once:gap==2?twice:gap==3?three:0;\n            if(!ban)continue;\n            for(Word ts=tail;ts;){\n                int u=take(ts);Word cut=ban&options[s][u];\n                options[s][u]&=~cut;\n                while(cut)options[1-s][take(cut)]&=~bit(u);\n            }\n        }\n        return true;\n    }\n    // Actual same-side radius-four balls have exactly 31 vertices. The\n    // overgraph is the union of marked edges and the current bidirectional\n    // candidates. It includes every edge of every completion in scope.\n    bool possibleBalls(array<Rows,2>& opt,bool useTail,bool useHall,int threshold,int& code) const {\n        constexpr Word universe=(Word(1)<<35)-1;\n        array<Rows,2> over{};\n        for(int s=0;s<2;s++)for(int v=0;v<35;v++)over[s][v]=adj[s][v]|opt[s][v];\n        for(int s=0;s<2;s++){\n            Rows two{};\n            for(int v=0;v<35;v++)two[v]=hop(over[s][v],over[1-s])|bit(v);\n            for(int v=0;v<35;v++){\n                Word tail=universe&~hop(two[v],two);\n                if(pop(tail)>4){code=28500+35*s+v;return false;}\n                if(useHall){\n                    Word layer=hop(adj[s][v],adj[1-s])&~bit(v);\n                    if(pop(layer)==6){\n                        Word first7=layer|bit(v);\n                        std::array<Word,6> front{};\n                        int at=0;for(Word xs=layer;xs;)front[at++]=two[take(xs)]&~first7;\n                        // In any completion each of the six known children\n                        // contributes four distinct second-generation points.\n                        std::array<Word,64> un{};\n                        for(unsigned subset=1;subset<64;subset++){\n                            unsigned firstBit=subset&-subset;\n                            un[subset]=un[subset^firstBit]|front[first(firstBit)];\n                            if(pop(un[subset])<4*pop(subset)){\n                                code=30000+35*s+v;return false;\n                            }\n                        }\n                    }\n                }\n                if(!useTail||pop(tail)<2)continue;\n                Word once=0,twice=0,three=0;int pairs=0;\n                for(Word ts=tail;ts;){\n                    Word row=adj[s][take(ts)];\n                    pairs+=pop(row&once)+pop(row&twice);\n                    three|=row&twice;twice|=row&once;once|=row;\n                }\n                if(pairs>=threshold){code=29000+35*s+v;return false;}\n                int gap=threshold-pairs;\n                Word ban=gap==1?once:gap==2?twice:gap==3?three:0;\n                if(!ban)continue;\n                for(Word ts=tail;ts;){\n                    int u=take(ts);Word cut=ban&opt[s][u];opt[s][u]&=~cut;\n                    while(cut)opt[1-s][take(cut)]&=~bit(u);\n                }\n            }\n        }\n        return true;\n    }\n    // For the all-perfect residual case, a marked leaf's unique opposite-\n    // tree neighbor fixes which of the two near-root point balls it misses.\n    // Four missed leaves in the same set have pairwise disjoint neighborhoods.\n    bool markOptions(array<Rows,2>& opt) const {\n      for(int s=0;s<2;s++){\n        unsigned marked=0;\n        for(int i=0;i<16;i++)if(adj[s][i]&extras)marked|=1u<<i;\n        if(pop(marked)>8)return false;\n        std::array<int,16> par,comp,fixed{};\n        par.fill(-1);comp.fill(-1);fixed.fill(-1);\n        int count=0;\n        for(unsigned rest=marked;rest;){\n          int v=first(rest);\n          int num=count++;par[v]=0;comp[v]=num;\n          unsigned pending=1u<<v;\n          while(pending){\n            int x=first(pending);pending&=pending-1;rest&=~(1u<<x);\n            Word cross=adj[s][x]&leaves;\n            if(cross){\n              if(pop(cross)!=1)return false;\n              int color=int(bool(cross&rightHalf))^par[x];\n              if(fixed[num]>=0 && fixed[num]!=color)return false;\n              fixed[num]=color;\n            }\n            for(unsigned w=marked&~(1u<<x);w;w&=w-1){\n              int z=first(w);\n              if(!(adj[s][x]&adj[s][z]))continue;\n              if(par[z]>=0){\n                if(comp[z]!=num || par[z]==par[x])return false;\n              }else{\n                par[z]=1-par[x];comp[z]=num;pending|=1u<<z;\n              }\n            }\n          }\n        }\n        std::array<int,16> allowed{};\n        bool some=false;\n        for(unsigned c=0;c<(1u<<count);c++){\n          bool ok=true;for(int j=0;j<count;j++)\n            if(fixed[j]>=0 && int(c>>j&1)!=fixed[j]){ok=false;break;}\n          if(!ok)continue;\n          unsigned color=0;\n          for(unsigned w=marked;w;w&=w-1){\n            int x=first(w);if(par[x]^int(c>>comp[x]&1))color|=1u<<x;\n          }\n          if(pop(color)>4||pop(marked^color)>4)continue;\n          some=true;\n          for(unsigned w=marked;w;w&=w-1){int x=first(w);allowed[x]|=1<<int(color>>x&1);}\n        }\n        if(!some)return false;\n        Word claimed=0;\n        for(unsigned w=marked;w;w&=w-1)claimed|=adj[s][first(w)]&leaves;\n        for(unsigned w=marked;w;w&=w-1){\n          int x=first(w);\n          Word forbid=claimed;\n          if(!(allowed[x]&1))forbid|=leftHalf;\n          if(!(allowed[x]&2))forbid|=rightHalf;\n          Word cut=opt[s][x]&forbid;opt[s][x]&=~cut;\n          while(cut)opt[1-s][take(cut)]&=~bit(x);\n        }\n      }\n      return true;\n    }\n    static bool admitsFour(Word candidates,const Rows &near,int threshold) {\n        for(Word aa=candidates;aa;){\n            int a=take(aa);\n            for(Word bb=aa;bb;){\n                int b=take(bb),ab=bool(near[a]&bit(b));\n                if(ab>=threshold)continue;\n                Word cc=bb;\n                if(ab+1==threshold)cc&=~(near[a]|near[b]);\n                while(cc){\n                    int c=take(cc);\n                    int cost=ab+bool(near[a]&bit(c))+bool(near[b]&bit(c));\n                    if(cost>=threshold)continue;\n                    // Vertices excluded from c's lower-cost domain might\n                    // still be admissible for d; preserve the full order.\n                    Word dd=bb&~(bit(c+1)-1);\n                    if(cost+1==threshold){\n                        if(dd&~(near[a]|near[b]|near[c]))return true;\n                    } else while(dd){\n                        int d=take(dd);\n                        if(cost+bool(near[a]&bit(d))+bool(near[b]&bit(d))+bool(near[c]&bit(d))<threshold)\n                            return true;\n                    }\n                }\n            }\n        }\n        return false;\n    }\n    std::pair<int,int> forcedCollision(int threshold) const {\n        constexpr Word universe=(Word(1)<<35)-1;\n        for(int s=0;s<2;s++){\n            Rows near{};\n            for(int v=0;v<35;v++)near[v]=hop(adj[s][v],adj[1-s])&~bit(v);\n            for(int v=0;v<35;v++){\n                Word candidates=universe&~(bit(v)|near[v]|hop(near[v],near));\n                // An independent four-set always exists in a graph of maximum\n                // degree 6 on 22 or more vertices (greedy independent set).\n                if(pop(candidates)>=22)continue;\n                if(!admitsFour(candidates,near,threshold))return {35*s+v,0};\n            }\n        }\n        return {-1,-1};\n    }\n    int checkBlock(int side,int v) const {\n        if(v>=16)return 0;\n        Word f=forb[side][v];\n        int level=0;\n        for(int s=1;s<=4;s++){\n            int n=1<<s,start=(v>>s)<<s;\n            for(int i=start;i<start+n;i++)\n                if(adj[side][i]!=bit((side==0?16:23)+i/2)||forb[side][i]!=f)\n                    return level;\n            level=s;\n        }\n        return level;\n    }\n    int bestSym(int p,int l) const {\n        int a=checkBlock(0,p),b=checkBlock(1,l);\n        return a>b?4+a:b;\n    }\n    void orbitUpdate(int p,int l,int sym,bool add) {\n        if(!sym){update(p,l,false,add);return;}\n        int size=1<<((sym-1)%4+1),v=sym<=4?l:p;\n        int base=(v/size)*size;\n        for(int i=base;i<base+size;i++)\n            if(sym<=4)update(p,i,false,add);else update(i,l,false,add);\n    }\n};\nstruct Solver {\n    State graph;\n    uint64_t limit=0,nodes=0,models=0, dead=0, sym=0;\n    int depth=0,threshold=1;\n    std::string prefix;\n    bool truncated=false,preferExtra=true,reroot=false,excess=false,partial=false,propagate=false,colored=false,over=false,overTail=false,hall=false;\n    uint64_t redirected=0;\n    std::ofstream trace, positives;\n    void emit(unsigned token) {\n        if(trace){trace.put(char(token&255));trace.put(char(token>>8));}\n    }\n    void solve(int level) {\n        if(truncated)return;\n        if(limit && nodes>=limit){truncated=true;return;}\n        nodes++;depth=std::max(depth,level);\n        array<Rows,2> choices{};\n        for(Word wr=graph.room[0];wr;){\n            int r=take(wr);\n            Word cs=graph.room[1]&~(graph.forb[0][r]|graph.forbidden(0,r));\n            choices[0][r]=cs;\n            while(cs)choices[1][take(cs)]|=bit(r);\n        }\n        if(colored && !graph.markOptions(choices)){emit(28000);redirected++;return;}\n        if(propagate && !graph.boundOptions(choices,threshold)){emit(27000);redirected++;return;}\n        int reason=0;\n        if(over && !graph.possibleBalls(choices,overTail,hall,threshold,reason)){emit(reason);redirected++;return;}\n        int bp=-1,bl=-1;\n        auto best=std::make_tuple(2,100,2,100);\n        for(int s=0;s<2;s++)for(Word vs=graph.room[s];vs;){\n            int v=take(vs);Word cand=choices[s][v];\n            int deficit=3-pop(graph.adj[s][v]);\n            int slots=bool(cand&leftHalf)+bool(cand&rightHalf)+std::min(3,pop(cand&extras));\n            if(slots<deficit){emit(35*s+v);dead++;return;}\n            Word domain=cand;\n            if(slots==deficit) {\n                for(Word half:{leftHalf,rightHalf}){\n                    Word cs=cand&half;\n                    if(cs && pop(cs)<pop(domain))domain=cs;\n                }\n                if(cand&extras)domain=bit(first(cand&extras));\n            }\n            auto rate=std::make_tuple(int(preferExtra && v<31),pop(domain),int(v<31),v);\n            if(rate<best){\n                int z=first(domain);bp=s==0?v:z;bl=s==0?z:v;best=rate;\n            }\n        }\n        if(partial){\n            auto [x,y]=graph.forcedCollision(threshold);\n            if(x>=0){emit(24000+x);redirected++;return;}\n        }\n        if(excess){\n            auto [x,y]=graph.excessCollision(threshold);\n            if(x>=0){emit(20000+35*x+y);redirected++;return;}\n        }\n        if(reroot){\n            auto [x,y]=graph.nonmatchingRoot();\n            if(x>=0){emit(16384+35*x+y);redirected++;return;}\n        }\n        if(bp<0){\n            if(graph.room[0]||graph.room[1])std::abort();\n            emit(65535);models++;\n            if(positives){\n                for(int i=0;i<35;i++)positives<<graph.adj[0][i]<<(i==34?'\\n':' ');\n            }\n            return;\n        }\n        int symmetry=graph.bestSym(bp,bl);\n        emit(70+(symmetry*35+bp)*35+bl);sym+=symmetry!=0;\n        if(level>=int(prefix.size()) || prefix[level]=='Y'){\n            graph.update(bp,bl,true,true);solve(level+1);graph.update(bp,bl,true,false);\n        }\n        if(truncated)return;\n        if(level>=int(prefix.size()) || prefix[level]=='N'){\n            graph.orbitUpdate(bp,bl,symmetry,true);solve(level+1);graph.orbitUpdate(bp,bl,symmetry,false);\n        }\n    }\n};\nint main(int argc,char**argv){\n    if(argc<2||argc>6)return 1;\n    int mask=std::stoi(argv[1]);\n    Solver s;\n    if(argc>2)s.limit=std::stoull(argv[2]);\n    if(argc>3 && std::string(argv[3])!=\"-\"){\n        s.trace.open(std::string(argv[3])+\".tokens\", std::ios::binary);\n        s.positives.open(std::string(argv[3])+\".models\");\n        if(!s.trace||!s.positives)return 2;\n    }\n    if(argc>4)s.preferExtra=std::string(argv[4])==\"extras\";\n    if(argc>5){\n        std::string mode=argv[5];if(mode!=\"reroot\" && mode!=\"excess\" && mode!=\"partial\" && mode!=\"propagate\" && mode!=\"colored\" && mode!=\"over\" && mode!=\"overtail\" && mode!=\"hall\")return 2;\n        if(mode==\"reroot\" && mask!=4680)return 2;\n        switch(pop(mask)){case 4:s.threshold=1;break;case 5:s.threshold=2;break;case 6:s.threshold=4;break;case 7:if(mode!=\"over\" && mode!=\"hall\")return 2;break;default:return 2;}\n        s.reroot=mode==\"reroot\";s.excess=mode==\"excess\";s.partial=mode==\"partial\";s.propagate=mode==\"propagate\" || mode==\"colored\";s.colored=mode==\"colored\";\n        s.hall=mode==\"hall\";s.over=mode==\"over\" || mode==\"overtail\" || s.hall;s.overTail=mode==\"overtail\";\n        if(s.colored && mask!=4680)return 2;\n    }\n    if(const char* prefix=std::getenv(\"CAGE_TRACE_PREFIX\")){\n        s.prefix=prefix;if(s.trace.is_open()||s.prefix.find_first_not_of(\"YN\")!=std::string::npos)return 2;\n    }\n    s.graph.initialize(mask);\n    if(const char* cross=std::getenv(\"CAGE_CROSS_SEED\")){\n        std::string crossMode=cross;if(crossMode!=\"path3\" && crossMode!=\"longest\")return 2;\n        s.graph.update(0,0,true,true);\n        s.graph.update(0,8,true,true);\n        s.graph.update(8,0,true,true);\n        if(crossMode==\"longest\"){\n            int e=pop(mask);if(e>=5)s.graph.update(12,8,true,true);\n            if(e>=6)s.graph.update(12,4,true,true);\n            if(e>=7)s.graph.update(4,4,true,true);\n        }\n    }\n    s.solve(0);\n    std::cout<<\"{\\\"mask\\\":\"<<mask<<\",\\\"nodes\\\":\"<<s.nodes<<\",\\\"dead\\\":\"<<s.dead\n             <<\",\\\"models\\\":\"<<s.models<<\",\\\"sym_splits\\\":\"<<s.sym<<\",\\\"depth\\\":\"<<s.depth\n             <<\",\\\"reroots\\\":\"<<s.redirected<<\",\\\"complete\\\":\"<<(s.truncated?\"false\":\"true\")<<\"}\\n\";\n}\n"
+  },
+  "source_hash": "8730408b8fe1e71689d2f2d4787aef0bafff4123925b899e49249afb75b49483",
+  "completed_prefixes": [
+    {
+      "prefix": "YYYYNYYNYYNNYNNYNNYNNYNNYNNYNNYYNNN",
+      "base": {
+        "mask": 4680,
+        "nodes": 180,
+        "dead": 73,
+        "models": 0,
+        "sym_splits": 34,
+        "depth": 47,
+        "reroots": 0,
+        "complete": true,
+        "seconds": 0.0239
+      },
+      "simple": {
+        "mask": 4680,
+        "nodes": 26,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 10,
+        "depth": 25,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0031
+      },
+      "inter": {
+        "mask": 4680,
+        "nodes": 26,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 10,
+        "depth": 25,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0031
+      }
+    },
+    {
+      "prefix": "YYYYNYYNYYNNYNYNNYNNYNNYNYNNYNYYYNY",
+      "base": {
+        "mask": 4680,
+        "nodes": 50,
+        "dead": 8,
+        "models": 0,
+        "sym_splits": 16,
+        "depth": 42,
+        "reroots": 0,
+        "complete": true,
+        "seconds": 0.0217
+      },
+      "simple": {
+        "mask": 4680,
+        "nodes": 30,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 11,
+        "depth": 29,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0097
+      },
+      "inter": {
+        "mask": 4680,
+        "nodes": 25,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 9,
+        "depth": 24,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0252
+      }
+    },
+    {
+      "prefix": "YYYYNYYNYYNNYYNNYNYNNYNNYNNYNNNNYNY",
+      "base": {
+        "mask": 4680,
+        "nodes": 62,
+        "dead": 14,
+        "models": 0,
+        "sym_splits": 14,
+        "depth": 42,
+        "reroots": 0,
+        "complete": true,
+        "seconds": 0.0266
+      },
+      "simple": {
+        "mask": 4680,
+        "nodes": 26,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 11,
+        "depth": 25,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0089
+      },
+      "inter": {
+        "mask": 4680,
+        "nodes": 26,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 11,
+        "depth": 25,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0197
+      }
+    },
+    {
+      "prefix": "YYYYNYYNYYNNYNNYNNYNYNNYNNNYNNNNYNY",
+      "base": {
+        "mask": 4680,
+        "nodes": 54,
+        "dead": 10,
+        "models": 0,
+        "sym_splits": 17,
+        "depth": 41,
+        "reroots": 0,
+        "complete": true,
+        "seconds": 0.0191
+      },
+      "simple": {
+        "mask": 4680,
+        "nodes": 42,
+        "dead": 2,
+        "models": 0,
+        "sym_splits": 15,
+        "depth": 38,
+        "reroots": 2,
+        "complete": true,
+        "seconds": 0.0024
+      },
+      "inter": {
+        "mask": 4680,
+        "nodes": 36,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 13,
+        "depth": 35,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0024
+      }
+    },
+    {
+      "prefix": "YYYYNYYNYYNNYNNYNNYNNYNNYNNYNNYNYYN",
+      "base": {
+        "mask": 4680,
+        "nodes": 92,
+        "dead": 29,
+        "models": 0,
+        "sym_splits": 20,
+        "depth": 44,
+        "reroots": 0,
+        "complete": true,
+        "seconds": 0.0134
+      },
+      "simple": {
+        "mask": 4680,
+        "nodes": 26,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 10,
+        "depth": 25,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0213
+      },
+      "inter": {
+        "mask": 4680,
+        "nodes": 26,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 10,
+        "depth": 25,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0314
+      }
+    },
+    {
+      "prefix": "YYYYNYYNYYNNYNNYNNYNYNNYNNYNNNNYNYN",
+      "base": {
+        "mask": 4680,
+        "nodes": 112,
+        "dead": 39,
+        "models": 0,
+        "sym_splits": 31,
+        "depth": 44,
+        "reroots": 0,
+        "complete": true,
+        "seconds": 0.0155
+      },
+      "simple": {
+        "mask": 4680,
+        "nodes": 35,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 12,
+        "depth": 34,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0133
+      },
+      "inter": {
+        "mask": 4680,
+        "nodes": 28,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 10,
+        "depth": 27,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0178
+      }
+    },
+    {
+      "prefix": "YYYYNYYNYYNNYNYNYNNYNNYNYNNNYNNNYYY",
+      "base": {
+        "mask": 4680,
+        "nodes": 50,
+        "dead": 8,
+        "models": 0,
+        "sym_splits": 13,
+        "depth": 41,
+        "reroots": 0,
+        "complete": true,
+        "seconds": 0.0234
+      },
+      "simple": {
+        "mask": 4680,
+        "nodes": 24,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 9,
+        "depth": 23,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0179
+      },
+      "inter": {
+        "mask": 4680,
+        "nodes": 24,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 9,
+        "depth": 23,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0246
+      }
+    },
+    {
+      "prefix": "YYYYNYYNYYNNYNNYNNYNYNNYNNNYNNYNNYN",
+      "base": {
+        "mask": 4680,
+        "nodes": 56,
+        "dead": 11,
+        "models": 0,
+        "sym_splits": 15,
+        "depth": 43,
+        "reroots": 0,
+        "complete": true,
+        "seconds": 0.0231
+      },
+      "simple": {
+        "mask": 4680,
+        "nodes": 32,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 12,
+        "depth": 31,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0149
+      },
+      "inter": {
+        "mask": 4680,
+        "nodes": 32,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 12,
+        "depth": 31,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0199
+      }
+    },
+    {
+      "prefix": "YYYYNYYNYYNNYNNYNNYNYNYNNYNNYYNNYNY",
+      "base": {
+        "mask": 4680,
+        "nodes": 78,
+        "dead": 22,
+        "models": 0,
+        "sym_splits": 21,
+        "depth": 42,
+        "reroots": 0,
+        "complete": true,
+        "seconds": 0.0102
+      },
+      "simple": {
+        "mask": 4680,
+        "nodes": 24,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 9,
+        "depth": 23,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0216
+      },
+      "inter": {
+        "mask": 4680,
+        "nodes": 24,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 9,
+        "depth": 23,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0458
+      }
+    },
+    {
+      "prefix": "YYYYNYYNYYNNYNNYNNYYNYNYNNYNYNNYNNY",
+      "base": {
+        "mask": 4680,
+        "nodes": 70,
+        "dead": 18,
+        "models": 0,
+        "sym_splits": 18,
+        "depth": 42,
+        "reroots": 0,
+        "complete": true,
+        "seconds": 0.0286
+      },
+      "simple": {
+        "mask": 4680,
+        "nodes": 23,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 9,
+        "depth": 22,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0574
+      },
+      "inter": {
+        "mask": 4680,
+        "nodes": 23,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 9,
+        "depth": 22,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0228
+      }
+    },
+    {
+      "prefix": "YYYYNYYNYYNNYNNYNNYYNNYNNNYNNYNYNYY",
+      "base": {
+        "mask": 4680,
+        "nodes": 86,
+        "dead": 26,
+        "models": 0,
+        "sym_splits": 28,
+        "depth": 44,
+        "reroots": 0,
+        "complete": true,
+        "seconds": 0.0279
+      },
+      "simple": {
+        "mask": 4680,
+        "nodes": 33,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 11,
+        "depth": 32,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0253
+      },
+      "inter": {
+        "mask": 4680,
+        "nodes": 31,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 11,
+        "depth": 30,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.0081
+      }
+    },
+    {
+      "prefix": "YYYYNYYNYYNNYNNYNNYNNYNNYNYNNNYNYYY",
+      "base": {
+        "mask": 4680,
+        "nodes": 54,
+        "dead": 10,
+        "models": 0,
+        "sym_splits": 13,
+        "depth": 41,
+        "reroots": 0,
+        "complete": true,
+        "seconds": 0.0262
+      },
+      "simple": {
+        "mask": 4680,
+        "nodes": 26,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 10,
+        "depth": 25,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.054
+      },
+      "inter": {
+        "mask": 4680,
+        "nodes": 26,
+        "dead": 0,
+        "models": 0,
+        "sym_splits": 10,
+        "depth": 25,
+        "reroots": 1,
+        "complete": true,
+        "seconds": 0.03
+      }
+    }
+  ],
+  "selection": "12 prefix controls at depth 35 from the first 6,000 baseline DFS nodes with a baseline case size of >=50. These correlated samples do not estimate total normalized root count.",
+  "replay": "Compile generated C++: python build.py; g++ -O3 -std=c++17 factor-search.cpp -o factor-search. For each prefix P, baseline: CAGE_TRACE_PREFIX=P ./factor-search 4680 0 - extras excess; degree relaxation: CAGE_TRACE_PREFIX=P CAGE_FACTOR_ROUNDS=4 ./factor-search 4680 0 - extras; intertwinement: set CAGE_FACTOR_INTER=1 as well.",
+  "total_sample_nodes": {
+    "base": 944,
+    "simple": 347,
+    "inter": 327
+  }
+}
