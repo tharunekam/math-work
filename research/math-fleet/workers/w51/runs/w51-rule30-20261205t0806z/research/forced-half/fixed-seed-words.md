@@ -1,0 +1,7 @@
+# Fixed finite seeds against every driving word of bounded period
+
+For seed 0 and each period 1 through 25, and for seeds 1 through 7 and each period 1 through 16, the independent search located and counted the first physical witness for every nonzero forcing word. These 137 parameter pairs account for 68,026,215 encoded words across seeds. The largest age for seed 0 is 65, attained at period 25 by 0x1c1800c. For seeds 0 through 7 and periods at most 16, the largest age is 116, attained by seed 1 and period-14 word 0x10. Bit zero of a word is its age-zero driving color. A witness at age t means w(t) is black and the first western cell equals w(t+1).
+
+The compressed search enumerates each next forcing bit until a branch has produced a witness. At a black phase exactly one choice of that next bit can continue without a witness. Once the entire period word is known, the verifier evolves its original packed finite row under that periodic word. The branch multiplicities give complete first-hit histograms. A separate direct enumeration through period 12 reproduced 96 histograms over 65,424 words; every recorded extremizer was independently evolved.
+
+The generic Lean verifier and its conditional soundness and sharpness statements are staged here. The ground tables and their hosted ordinary-kernel replay are separate milestones. The numerical result does not close either universal upstream R2 hypothesis.
