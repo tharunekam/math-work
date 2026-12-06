@@ -1,3 +1,7 @@
+## Sharp vacancy price on ordered count profiles, 09:33 UTC
+
+The [ordered-profile price theorem](ordered_vacancy_price.md) proves the sharp limiting inequality 2p+v ≤ 1 for this class. Here p is the retained edge fraction and v is the empty-square fraction. Every point with equality is attained, and the finite estimate is stable under edge edits. Ramsey restrictions supply arbitrarily large ordered profiles; retaining density near the ambient extremal value remains the open step. The [replay](ordered_vacancy_price.json) includes all 32,768 five-dimensional ordered profiles.
+
 ## Exact four-bit common-sketch class and parallel-edge defects, 09:30 UTC
 
 The [common-sketch theorem](rank_three_common_four.md) proves that three private probes inside a common four-bit sketch permit at most 5/4 total positive surplus. The bound is attained. In Q10 the exact maximum under these two constraints is 3,200 edges. The [exact solver](rank_three_common_four.json) exhausted 35 mixed orbits and both pure label-set orbits.
