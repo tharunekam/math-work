@@ -20,16 +20,18 @@ function replayLargePair(p,q,R,heads,H) {
   function insert(st,e,k) {
     const sh=BigInt(e),positive=st.positive.slice(),reciprocal=st.reciprocal.slice();
     let low=st.low,total=st.total;
-    for(let j=Math.min(st.n+1,lowDegree);j>=1;--j) {
+    for(let j=Math.min(positive.length,lowDegree);j>=1;--j) {
       const change=(positive[j-1]<<sh)&mask;
       positive[j]=((positive[j]||0n)+change)&mask;
       low=(low+k.coefficients[j]*change)&mask;
     }
-    for(let j=Math.min(st.n+1,k.J);j>=1;--j) {
+    for(let j=Math.min(reciprocal.length,k.J);j>=1;--j) {
       const change=(reciprocal[j-1]>>sh)/BigInt(k.order-j+1);
       reciprocal[j]=(reciprocal[j]||0n)+change;
       total+=change;
     }
+    while(positive.length>1&&positive.at(-1)===0n)positive.pop();
+    while(reciprocal.length>1&&reciprocal.at(-1)===0n)reciprocal.pop();
     return {n:st.n+1,positive,reciprocal,low,total};
   }
   function high(st,k,width) {
