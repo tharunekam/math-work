@@ -22,6 +22,7 @@ private theorem elementary_eq (i j : V) (t : ℝ) :
   funext k
   by_cases h : k = i <;> by_cases h' : k = j <;>
     norm_num [VegaTube.mix, scaled, initial, finalCapacity, elementary, h, h'] <;> ring
+  all_goals by_cases equal : i = j <;> simp [equal, eq_comm] <;> ring
 
 private theorem scaled_box {c x : V → Int} (h : BoxAndMass c x) (k : V) :
     0 ≤ scaled x k ∧ scaled x k ≤ scaled c k := by
@@ -53,7 +54,10 @@ private theorem scaled_cost {x y : V → Int} (h : cost x y ≤ 24) :
   simp_rw [term, ← Finset.sum_div]
   linarith
 
-private theorem adjacency_symmetric : Symmetric adj := by decide
+private theorem adjacency_symmetric : Symmetric adj := by
+  have symmetric_table : ∀ i j : V, adj i j ↔ adj j i := by decide
+  intro i j edge
+  exact (symmetric_table i j).mp edge
 private theorem original_edges : ∀ i j : V, adj i j ↔ FlatVega.graph i j := by decide
 
 private theorem bernstein_le (t a b c : ℝ) (ht : 0 ≤ t) (ht' : t ≤ 1)
