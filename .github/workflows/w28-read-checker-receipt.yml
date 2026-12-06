@@ -11,14 +11,14 @@ jobs:
     runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
-      - name: Recover the immutable OrderedEuler receipt and Lean logs
+      - name: Recover the immutable prime-ratio injectivity receipt and Lean logs
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          archive="$RUNNER_TEMP/ordered-euler-checker.zip"
-          gh api repos/tharunekam/math-work/actions/artifacts/15970897964/zip > "$archive"
+          archive="$RUNNER_TEMP/prime-ratio-injectivity.zip"
+          gh api repos/tharunekam/math-work/actions/artifacts/15987168074/zip > "$archive"
           python3 -I - "$archive" <<'PY'
           import hashlib
           import json
@@ -27,8 +27,8 @@ jobs:
           from pathlib import Path, PurePosixPath
 
           archive = Path(sys.argv[1])
-          assert archive.stat().st_size == 12534
-          assert hashlib.sha256(archive.read_bytes()).hexdigest() == "56627df7351c9172a0096321ef1069c48321e5125a8d373dd483113a0c0fe520"
+          assert archive.stat().st_size == 11863
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == "6169e1156deaca09efdfca9a8988be3d395494ff671a2b9940c575de04a7b10b"
           with zipfile.ZipFile(archive) as saved:
               names = saved.namelist()
               receipts = [name for name in names if PurePosixPath(name).name == "receipt.json"]
@@ -38,7 +38,7 @@ jobs:
               assert all(saved.getinfo(name).file_size < 200000 for name in items)
               evidence = {name: saved.read(name).decode("utf-8") for name in items}
               receipt = json.loads(evidence[receipts[0]])
-              assert receipt["request"]["declaration"] == "MathFleet.W28.OrderedEuler.prefix_product_euler_comparison"
-              assert receipt["source"]["sha256"] == "cf48077ca4fd3fd05272ca1ad6132a865fc5677ac3f866af33ff6be1db8ff305"
+              assert receipt["request"]["declaration"] == "MathFleet.W28.PrimeRatios.squarefree_euler_ratios_injective"
+              assert receipt["source"]["sha256"] == "c2a2e2c9aadb1a2a8ffd65f842011abea1c380b6c9dec8b38ea0edabce7da2b1"
               print("W28_ARCHIVED_CHECKER_JSON " + json.dumps(evidence, ensure_ascii=True, separators=(",", ":")))
           PY
