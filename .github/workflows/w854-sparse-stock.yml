@@ -1,0 +1,123 @@
+name: Stock-check all four A247824 slopes using exact anchors and relative sieves
+on:
+  push:
+    branches: [research/math-fleet/w854]
+    paths:
+      - .github/workflows/w854-sparse-stock.yml
+      - research/math-fleet/workers/w854/rank/sparse/compact/size-and-scope.json
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    env:
+      WORKER: research/math-fleet/workers/w854
+      BASE: caaef4e8831211b81cea054661b2386e7f60fc0d
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w854/tools/prewarm.py
+            /research/math-fleet/workers/w854/tools/erdos1052_tree_nonclosure.py
+            /research/math-fleet/workers/w854/rank/sparse/compact/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
+            /research/math-fleet/workers/w854/rank/sparse/compact/size-and-scope.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/OeisA247824.conjecture_2.R2.lean
+            /reductions/OeisA247824.conjecture_2.R2.H2.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Stage the bounded-size indexed certificate on its clean canonical base
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C formal rev-parse HEAD)" = "$FCPIN"
+          test "$(git -C canonical rev-parse "HEAD:tools/check.sh")" = 6098833f653126b3398d5827a352e3c171291b22
+          test "$(git -C canonical rev-parse "HEAD:reductions/OeisA247824.conjecture_2.R2.lean")" = 418b6fa8d7e9c5d3b3bd24b492648f37a52de711
+          test "$(git -C canonical rev-parse "HEAD:reductions/OeisA247824.conjecture_2.R2.H2.R1.lean")" = 3587af24ceed961c4b95d19f214bbf089f3fa1bb
+          if git -C canonical cat-file -e "HEAD:$PROOF" 2>/dev/null; then exit 1; fi
+          cp "work/$WORKER/rank/sparse/compact/$(basename "$PROOF")" "canonical/$PROOF"
+          cd canonical
+          sha256sum "$PROOF" | tee ../results/source.sha256
+          manifest="../work/$WORKER/rank/sparse/compact/size-and-scope.json"
+          expected=$(jq -er '.source_sha256' "$manifest")
+          test "$(jq -er '.target' "$manifest")" = "$PROOF"
+          test "$(wc -c < "$PROOF")" -eq "$(jq -er '.utf8_bytes' "$manifest")"
+          test "$(wc -c < "$PROOF")" -le 524288
+          echo "$expected  $PROOF" | sha256sum --check
+          git add --sparse -- "$PROOF"
+          git diff --cached --check
+          test "$(git diff --cached --name-only)" = "$PROOF"
+          git -c user.name='math-fleet Lean checker' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Check the full four-slope forward trap'
+          git rev-parse HEAD > ../results/clean-commit.txt
+          git cat-file commit HEAD > ../results/clean.commit
+          python3 -I tools/lint.py "$PROOF" data/catalog.json > ../results/lint.json
+      - name: Install the pinned compiler and Mathlib build
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name == "mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Build the two unmodified canonical imports
+        run: python3 "work/$WORKER/tools/prewarm.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sparse-four-slope-precheck-${{ github.run_id }}
+          path: results/
+          if-no-files-found: error
+      - name: Check the registered theorem with the unmodified upstream checker
+        run: |
+          set -euo pipefail
+          cd canonical
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          printf 'OMA_FC=%q bash tools/check.sh %q ../results/verdict.json\n' "$OMA_FC" "$PROOF" > ../results/command.txt
+          # Log only compiler resource use so runner shutdowns leave an observable last phase.
+          (while sleep 30; do
+            date -u +%FT%TZ
+            ps -eo comm,rss,etimes --sort=-rss | awk 'NR == 1 || $1 == "lean" || $1 == "lake"' | head -12
+          done) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          rc=0
+          bash tools/check.sh "$PROOF" ../results/verdict.json > ../results/check.stdout 2> ../results/check.stderr || rc=$?
+          echo "$rc" > ../results/check.exit
+          cat ../results/check.stderr >&2
+          test "$rc" = 0
+          jq -e '.verdict == "accepted" and .ok == true' ../results/verdict.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sparse-four-slope-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
