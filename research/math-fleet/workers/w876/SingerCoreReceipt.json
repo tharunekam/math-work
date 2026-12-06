@@ -1,0 +1,56 @@
+{
+  "verification_scope": "The displayed list of 64 natural numbers is duplicate-free, and equality of two sums of members forces equality of the unordered pairs, including repetitions.",
+  "source": "SingerCore.lean",
+  "source_sha256": "6d6cd0d02160845e764d1a52b1f85af83e7f93f6ce5bd52abfb588e9323b68c5",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "distribution": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "distribution_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "command": {
+    "argv": [
+      "pinned/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "core-check/SingerCore.olean",
+      "SingerCore.lean"
+    ],
+    "started_utc": "2026-12-06T22:59:44.738852+00:00",
+    "finished_utc": "2026-12-06T23:01:04.989815+00:00",
+    "exit_status": 0,
+    "stdout": "'SidonSingerCore.length_coordinates' does not depend on any axioms\n'SidonSingerCore.distinct_coordinates' does not depend on any axioms\n'SidonSingerCore.unique_unordered_sums' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "olean_sha256": "f301297d8fd28e8969c478eed908ec9e967585870e8b768cb6e316d985708dc8",
+  "axioms": {
+    "SidonSingerCore.length_coordinates": [],
+    "SidonSingerCore.distinct_coordinates": [],
+    "SidonSingerCore.unique_unordered_sums": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "coordinate_provenance": {
+    "source": "SingerPacking.py",
+    "symbol": "WITNESS",
+    "block_indices": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "block_sizes": [
+      3,
+      5,
+      5,
+      10,
+      16,
+      25
+    ]
+  },
+  "certificate": "For each sum s the first key is s modulo 127. Its bucket contains a modulus k and a packed natural number whose base-32768 digit at index (s / 127) modulo k is the smaller coordinate. Lean kernel reduction checks that digit for all 64 \u00d7 64 ordered pairs in 64 independent row lemmas. The final theorem uses recovery and equality of the two sums.",
+  "worker_commit": "bc6839e7bc323c39db279d33782d48a2d61c6b38",
+  "worker_directory": "research/math-fleet/workers/w876"
+}

@@ -8,6 +8,7 @@ on:
       - research/math-fleet/workers/w876/ValuationSeparation.lean
       - research/math-fleet/workers/w876/PositiveDensity.lean
       - research/math-fleet/workers/w876/SingerWitness.lean
+      - research/math-fleet/workers/w876/SingerCore.lean
       - research/math-fleet/workers/w876/SingerIncidence.lean
 
 permissions:
@@ -40,7 +41,11 @@ jobs:
               SidonDensity.implies_erdos39
           - module: SingerWitness
             formal_targets: FormalConjectures.ErdosProblems.«1191»
+            dependency: SingerCore
             theorems: |
+              SidonSingerCore.length_coordinates
+              SidonSingerCore.distinct_coordinates
+              SidonSingerCore.unique_unordered_sums
               SidonSingerWitness.card_marks
               SidonSingerWitness.isSidon_marks
           - module: SingerIncidence
@@ -54,6 +59,7 @@ jobs:
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
       MODULE: ${{ matrix.module }}
+      DEPENDENCY: ${{ matrix.dependency }}
       FORMAL_TARGETS: ${{ matrix.formal_targets }}
       SOURCE: research/math-fleet/workers/w876/${{ matrix.module }}.lean
       THEOREMS: ${{ matrix.theorems }}
@@ -97,6 +103,11 @@ jobs:
           test "$(jq -er '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
           test "$(git -C evidence hash-object "$SOURCE")" = "$(git -C evidence rev-parse "HEAD:$SOURCE")"
           cp "evidence/$SOURCE" "results/$MODULE.lean"
+          if [[ -n "$DEPENDENCY" ]]; then
+            dep="${SOURCE%/*}/$DEPENDENCY.lean"
+            test "$(git -C evidence hash-object "$dep")" = "$(git -C evidence rev-parse "HEAD:$dep")"
+            cp "evidence/$dep" "results/$DEPENDENCY.lean"
+          fi
           test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
           test "$(jq -er '.packages[] | select(.name == "mathlib") | .rev' formal/lake-manifest.json)" = "$MATHLIB"
           echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | sha256sum --check
@@ -158,6 +169,7 @@ jobs:
               "lean_version": (out / "lean-version.txt").read_text().strip(),
               "source": env["SOURCE"],
               "source_sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+              "dependencies": [],
               "run_id": env["GITHUB_RUN_ID"],
               "run_attempt": env["GITHUB_RUN_ATTEMPT"],
               "commands": [],
@@ -178,6 +190,14 @@ jobs:
               return result.stdout.decode() + result.stderr.decode()
 
           try:
+              if dependency := env.get("DEPENDENCY"):
+                  dep = work / f"{dependency}.lean"
+                  dep.write_bytes((out / dep.name).read_bytes())
+                  receipt["dependencies"].append({
+                      "source": str(Path(env["SOURCE"]).with_name(dep.name)),
+                      "sha256": hashlib.sha256(dep.read_bytes()).hexdigest(),
+                  })
+                  run_lean("compile-" + dependency, "-o", dep.with_suffix(".olean"), dep)
               run_lean("compile", "-o", work / f"{module}.olean", src)
               output = run_lean("axioms", review)
               reports = re.split(r"(?m)(?=^'[^'\n]+' (?:depends on axioms:|does not depend on any axioms))", output)
