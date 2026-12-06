@@ -20,6 +20,22 @@ function censusChunk(W,K,n,c){
  return{chunk:c,death:upper,extremals};
 }
 
+function diagonalCheck(W,K,n,c){
+ const width=1n<<BigInt(n),full=(1n<<width)-1n,patterns=[];
+ for(let i=0;i<n;i++){let a=1n<<BigInt(i),b=((1n<<a)-1n)<<a;for(let k=2n*a;k<width;k*=2n)b=b|(b<<k);patterns.push(b);}
+ let previous=[],older=[],mask=full;
+ for(let k=0;k<K;k++){
+   const free=k%2===1&&k<W;
+   let start=(k%2===0?full:free?((k>>1)<n?patterns[k>>1]:((c>>((k>>1)-n))&1)?full:0n):0n);
+   let v=start;const line=[start];
+   for(let j=0;j<previous.length;j++){v^=previous[j]|(j===0?0n:older[j-1]);line.push(v);}
+   if(k>=W){if(k%2===0){mask&=full^v;if(mask===0n)return k;}
+     else{for(let j=0;j<line.length;j++)line[j]^=v;}}
+   older=previous;previous=line;
+ }
+ throw Error("Incomplete interval");
+}
+
 function scalar(width) {
   let max=0;
   for(let n=0;n<2**width;n++){
@@ -42,5 +58,6 @@ const start=Number(process.argv[2]??0);
 const count=Number(process.argv[3]??4096);
 assert.ok(Number.isInteger(start)&&Number.isInteger(count)&&start>=0&&count>0&&start+count<=4096);
 const groups=Array.from({length:count},(_,i)=>censusChunk(60,135,18,start+i));
+for(const g of groups)assert.equal(diagonalCheck(60,115,18,g.chunk),g.death);
 const max=Math.max(...groups.map(x=>x.death));
 console.log(JSON.stringify({pilots:pilot,start,count,choices:count*2**18,max,groups},null,2));
