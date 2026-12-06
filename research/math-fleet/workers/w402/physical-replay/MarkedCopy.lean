@@ -15,7 +15,7 @@ def Placement.ofCopy {V : Type u} {edge : V → V → Prop} {a b : V} {small lar
     (p : Placement edge a b large) (image : Nat → Nat) (ok : validCopy small large image = true) :
     Placement edge a b small := by
   obtain ⟨two,order,first,second,inside,injective,edges⟩ := of_decide_eq_true ok
-  have cap := order.trans p.small
+  have cap := Nat.le_trans order p.small
   refine ⟨fun i => p.name (image i),?_,?_,?_,two,cap,?_⟩
   · intro i j hi hj h
     let ii : Fin 22 := ⟨i,by omega⟩
