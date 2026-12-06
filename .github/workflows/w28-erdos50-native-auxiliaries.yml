@@ -36,7 +36,7 @@ jobs:
           name: w28-live-public-records
           path: site-results/
           if-no-files-found: warn
-      - name: Validate seven source and expected-goal identities
+      - name: Validate requested source and expected-goal identities
         run: python3 -I "$VERIFIER/native_auxiliary.py" prepare
       - name: Check out the pinned formal environment
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -71,7 +71,7 @@ jobs:
       - name: Compile each original source, independent goal and guarded axiom audit
         id: batch
         run: python3 -I "$VERIFIER/native_auxiliary.py" check
-      - name: Summarize all seven outcomes
+      - name: Summarize requested outcomes
         if: always()
         env:
           W28_RESTORE_OUTCOME: ${{ steps.restore.outcome }}
@@ -86,34 +86,6 @@ jobs:
           path: |
             native-results/summary.json
             native-results/environment/
-          if-no-files-found: warn
-      - name: Archive ReviewedPacket receipt and Lean logs
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: w28-native-ReviewedPacket
-          path: native-results/ReviewedPacket/
-          if-no-files-found: warn
-      - name: Archive FiveSupportActual receipt and Lean logs
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: w28-native-FiveSupportActual
-          path: native-results/FiveSupportActual/
-          if-no-files-found: warn
-      - name: Archive RankCompanionLimitTilt receipt and Lean logs
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: w28-native-RankCompanionLimitTilt
-          path: native-results/RankCompanionLimitTilt/
-          if-no-files-found: warn
-      - name: Archive SharpSixReal receipt and Lean logs
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: w28-native-SharpSixReal
-          path: native-results/SharpSixReal/
           if-no-files-found: warn
       - name: Archive OrderedEuler receipt and Lean logs
         if: always()

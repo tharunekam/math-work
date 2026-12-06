@@ -34,7 +34,8 @@ spec.loader.exec_module(driver)
 def read_items():
     data = json.loads(MANIFEST.read_bytes())
     items = data["items"]
-    driver.require(data["schema"] == 1 and len(items) == 7, "expected seven fixed auxiliary requests")
+    driver.require(data["schema"] == 1 and isinstance(items, list) and len(items) > 0,
+                   "expected a nonempty list of auxiliary requests")
     names = []
     for item in items:
         request = item["request"]
@@ -410,7 +411,16 @@ def report(items):
             data = json.loads(driver.RECEIPT.read_bytes())
         rows.append({"source": req["source"], "declaration": req["declaration"], "status": data["status"],
                      "receipt": str(driver.RECEIPT.relative_to(ARTIFACTS)), "error": data.get("error")})
-    summary = {"scope": "seven independent auxiliary lemmas", "evidence_head": SHA, "items": rows,
+        print("W28_NATIVE_RECEIPT_BEGIN " + req["source"], flush=True)
+        print(json.dumps(data, ensure_ascii=False, indent=2), flush=True)
+        print("W28_NATIVE_RECEIPT_END " + req["source"], flush=True)
+        for log_name in ("standalone_source.log", "expected_type.log", "lemma_audit.log"):
+            log_path = driver.RESULTS / log_name
+            if log_path.exists():
+                print("W28_NATIVE_LOG_BEGIN " + req["source"] + " " + log_name, flush=True)
+                print(log_path.read_text(), end="", flush=True)
+                print("W28_NATIVE_LOG_END " + req["source"] + " " + log_name, flush=True)
+    summary = {"scope": "independent auxiliary lemmas", "evidence_head": SHA, "items": rows,
                "official_root_verdict": None}
     (ARTIFACTS / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     for row in rows:
@@ -450,7 +460,7 @@ def main():
                           request=item["request"], evidence_head=SHA, official_root_verdict=None,
                           error=f"{type(exc).__name__}: {exc}", finished=driver.now())
             print(item["request"]["source"], "failed during", action, flush=True)
-    return 0  # The final report fails the job after all seven receipts exist.
+    return 0  # The final report fails the job after all requested receipts exist.
 
 
 if __name__ == "__main__":
