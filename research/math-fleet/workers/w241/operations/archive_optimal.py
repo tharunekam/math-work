@@ -4,15 +4,37 @@ from hashlib import sha1, sha256
 from io import BytesIO
 import json
 import subprocess
+import sys
 from zipfile import ZipFile
 
 REPO = "tharunekam/math-work"
 BRANCH = "research/math-fleet/w241"
-SOURCE = "ee2682068b1ca2d58aab5efe5dcf52d1cf75af2f"
-ARTIFACT = 15961812926
-RUN = 47582699179
-DIGEST = "797b2a60075af434178ba8d323887394b06509f768ac320502a0cae7886827d0"
-ARCHIVE_PATH = "research/math-fleet/workers/w241/verification/strict-optimal-original.zip"
+PACKETS = {
+    "original": {
+        "source": "ee2682068b1ca2d58aab5efe5dcf52d1cf75af2f",
+        "artifact": 15961812926,
+        "run": 47582699179,
+        "bytes": 230477,
+        "sha256": "797b2a60075af434178ba8d323887394b06509f768ac320502a0cae7886827d0",
+        "path": "research/math-fleet/workers/w241/verification/strict-optimal-original.zip",
+        "includes_sources_and_objects": False,
+    },
+    "complete": {
+        "source": "f0c628ba2a87b245b01bb32012dedd39b5be25b0",
+        "artifact": 15964735712,
+        "run": 47584688773,
+        "bytes": 1426848,
+        "sha256": "d6ab3c06d48d37fe8eadc04895c1f6528833bd6544d5ee842826036e48c72313",
+        "path": "research/math-fleet/workers/w241/verification/strict-optimal-complete-original.zip",
+        "includes_sources_and_objects": True,
+    },
+}
+PACKET = PACKETS[sys.argv[1] if len(sys.argv) > 1 else "original"]
+SOURCE = PACKET["source"]
+ARTIFACT = PACKET["artifact"]
+RUN = PACKET["run"]
+DIGEST = PACKET["sha256"]
+ARCHIVE_PATH = PACKET["path"]
 SOURCE_ROOT = "research/math-fleet/workers/w241/sharpness/"
 KERNEL = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
@@ -76,6 +98,7 @@ def validate(packet):
             if set(axioms) - ALLOWED:
                 raise ValueError("unexpected axiom in " + theorem)
         reviewed = []
+        expected_objects = set()
         for module in MODULES:
             row = report["modules"][module]
             if row["exit"] != 0 or row["stderr"] or "sorryAx" in row["stdout"]:
@@ -85,8 +108,29 @@ def validate(packet):
             data = source_bytes(module)
             if sha256(data).hexdigest() != row["source"]:
                 raise ValueError("compiled source digest differs for " + module)
+            if PACKET["includes_sources_and_objects"]:
+                if archive.read("geometric-sources/" + module + ".lean") != data:
+                    raise ValueError("archived source bytes differ for " + module)
+                objects = row["objects"]
+                if objects.get(module + ".olean") != row["artifact"]:
+                    raise ValueError("missing main compiled object for " + module)
+                for name, checksum in objects.items():
+                    if "/" in name or "\\" in name or not name.startswith(module + ".olean"):
+                        raise ValueError("unexpected object filename for " + module)
+                    path = "geometric-objects/" + name
+                    if sha256(archive.read(path)).hexdigest() != checksum:
+                        raise ValueError("archived compiled object differs for " + module)
+                    expected_objects.add(path)
             reviewed.append({"module": module, "source_sha256": row["source"], "exit": row["exit"],
                              "seconds": row["seconds"], "command": row["command"]})
+        if PACKET["includes_sources_and_objects"]:
+            files = {name for name in archive.namelist() if not name.endswith("/")}
+            actual_sources = {name for name in files if name.startswith("geometric-sources/")}
+            if actual_sources != {"geometric-sources/" + name + ".lean" for name in MODULES}:
+                raise ValueError("incomplete exact geometric source archive")
+            actual_objects = {name for name in files if name.startswith("geometric-objects/")}
+            if actual_objects != expected_objects:
+                raise ValueError("incomplete exact compiled object archive")
         return reviewed
 
 
@@ -141,7 +185,7 @@ def main():
     packet = subprocess.check_output(
         ["gh", "api", "repos/" + REPO + "/actions/artifacts/" + str(ARTIFACT) + "/zip"]
     )
-    if len(packet) != 230477 or sha256(packet).hexdigest() != DIGEST:
+    if len(packet) != PACKET["bytes"] or sha256(packet).hexdigest() != DIGEST:
         raise ValueError("original ZIP bytes differ")
     reviewed = validate(packet)
     print(json.dumps(archive_original(packet, reviewed), sort_keys=True))
