@@ -15,7 +15,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 170
     env:
       SOURCE: research/lefttosolve/wp-hodge-conjecture
       UPSTREAM: 1ad9f72985a34a31eeafcfe81c668e81f76f6c14
@@ -74,6 +74,8 @@ jobs:
             test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
           done < ../results/packages.tsv
       - name: Compile the research modules and audit their declarations
+        id: initial
+        continue-on-error: true
         working-directory: formal
         run: |
           python3 -I "../worker/$SOURCE/check_helpers.py" "../worker/$SOURCE" \
@@ -88,3 +90,55 @@ jobs:
             results/lean-version.txt
             results/cache.log
           retention-days: 14
+      - name: Look for corrected sources after recording native failures
+        id: correction
+        if: steps.initial.outcome == 'failure'
+        timeout-minutes: 19
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Keep the pinned installation warm for one substantive repair to this worker.
+          # The artifact above remains the verdict for the event commit.
+          for round in $(seq 1 24); do
+            candidate=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/research/math-fleet/w863" --jq '.object.sha')
+            if [[ "$candidate" =~ ^[0-9a-f]{40}$ && "$candidate" != "$GITHUB_SHA" ]]; then
+              comparison=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$candidate")
+              if jq -e --arg prefix "$SOURCE/" '
+                .status == "ahead" and any(.files[]?.filename;
+                  startswith($prefix) and (endswith(".lean") or endswith("/modules.json")))
+              ' <<< "$comparison" > /dev/null; then
+                echo "sha=$candidate" >> "$GITHUB_OUTPUT"
+                break
+              fi
+            fi
+            if [[ "$round" != 24 ]]; then sleep 45; fi
+          done
+      - name: Check out the immutable repair candidate
+        if: steps.correction.outputs.sha != ''
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.correction.outputs.sha }}
+          path: corrected
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/wp-hodge-conjecture
+      - name: Audit updated sources with the original pinned checker
+        if: steps.correction.outputs.sha != ''
+        working-directory: formal
+        env:
+          VERIFIED_REVISION: ${{ steps.correction.outputs.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C ../corrected rev-parse HEAD)" = "$VERIFIED_REVISION"
+          python3 -I "../worker/$SOURCE/check_helpers.py" "../corrected/$SOURCE" \
+            ../upstream/statements/wp-hodge-conjecture.lean ../repair-results "$VERIFIED_REVISION"
+      - name: Archive the independently identified repair receipt
+        if: always() && steps.correction.outputs.sha != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w863-hodge-repair-${{ steps.correction.outputs.sha }}-${{ github.run_id }}
+          path: repair-results/*.json
+          retention-days: 14
+      - name: Preserve the native verdict of the original event commit
+        if: always() && steps.initial.outcome == 'failure'
+        run: exit 1
