@@ -1,12 +1,13 @@
 import {readFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
+import {frontierGroups, componentCharges, frontierKey} from "./frontier_groups.mjs";
 import {prefixEnergy} from "./prefix_energy.mjs";
 import {stripeMasks} from "./stripe_masks.mjs";
 import {realizeAxis} from "../n51-diagonal/two_fixed_boundary_projections.mjs";
 
 // Enumerate all first-axis interval schedules whose starts lie in the given
 // windows. A separate skyline reconstruction leaves the other axis free.
-export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels=[],stripes=true,hintOrder=false,orderSeed=1,energy=true,cacheLimit=60000}={}) {
+export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels=[],stripes=true,components=true,hintOrder=false,orderSeed=1,energy=true,cacheLimit=60000}={}) {
   if(!Number.isSafeInteger(side)||side<1||!Number.isSafeInteger(radius)||radius<0||
       !["x","y"].includes(axis)||!Number.isSafeInteger(budget)||budget<1) throw Error("Invalid bounds");
   const sorted=tiles.slice().sort((a,b)=>b[0]-a[0]);
@@ -47,7 +48,7 @@ export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels
   const compatible=stripeMasks(labels);
   const areaPossible=prefixEnergy(side,labels,lo,hi);
   let energyCuts=0;
-  let stripeCuts=0;
+  let stripeCuts=0, componentCuts=0;
   const profiles=new Map([[0n,{sums:1n,small:0,count:0}]]);
   function profile(mask) {
     const cached=profiles.get(mask);
@@ -90,7 +91,17 @@ export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels
   }
   function event(y,remaining,fixedX,fixedY) {
     nodes++;
-    if(stripes&&!compatible(remaining,fixedX,fixedY)){stripeCuts++;return false;}
+    let groups;
+    if(stripes){
+      const frontier = components ? (allowed,offset) => {
+        groups=frontierGroups(y,trace);
+        return componentCharges(groups,y,offset,allowed);
+      } : undefined;
+      if(!compatible(remaining,fixedX,fixedY,frontier)){
+        if(groups) componentCuts++; else stripeCuts++;
+        return false;
+      }
+    }
     let next=y+1;
     while(next<side && releases[next]===0)next++;
     if(next===side){
@@ -118,7 +129,7 @@ export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels
         if(can(optional,rest-extra)){feasible=true;break;}
       if(!feasible)return false;
     }
-    const key=remaining.toString(36)+"/"+next+"/"+String.fromCharCode(...releases.slice(next))+(stripes?"/"+fixedX.toString(36)+"/"+fixedY:"");
+    const key=remaining.toString(36)+"/"+next+"/"+String.fromCharCode(...releases.slice(next))+(stripes?"/"+fixedX.toString(36)+"/"+fixedY:"")+(groups?"/"+frontierKey(groups):"");
     if(dead.has(key))return false;
     const previous=schedules, found=fill(next,releases[next],remaining,remaining,fixedX,fixedY);
     if(!found&&!limited&&previous===schedules&&dead.size<cacheLimit)dead.add(key);
@@ -126,7 +137,7 @@ export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels
   }
   fill(0,side,all,all,0n,0);
   return {status:witness?"witness":limited?"partial":"excluded",axis,radius,budget,
-          nodes,fillNodes,schedules,geometryNodes,stripeCuts,energyCuts,subsetProfiles:profiles.size,witness};
+          nodes,fillNodes,schedules,geometryNodes,stripeCuts,componentCuts,energyCuts,subsetProfiles:profiles.size,witness};
 }
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
   const [path,axis,radius,budget]=process.argv.slice(2),record=JSON.parse(readFileSync(path,"utf8"));
