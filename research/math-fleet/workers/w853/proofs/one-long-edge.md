@@ -1,0 +1,7 @@
+# Exactly one long edge at every order
+
+In the notation of the positive-fraction note (fbd2131d88874ac7f86a15dcd75867dc97bd725d), \(W_{n,1}(D')\ge W_{n,1}(D)\) at every order. Equality occurs for \(n=0,1,2,3,5\). The note covers \(n\ge4000\). The supplied exact transfer closes all smaller orders.
+
+By transposition it suffices to count the cases in which the unique long edge goes from row \(r\) to column \(c\ge r+3\), then double the answer. In the four-column short-edge transfer use phase "before" until a row \(r\) is skipped. In phase "waiting" all other rows are matched normally until column \(c\) first enters the window at row \(s=c-2\); block that column and match row \(s\) normally. Finish the remaining rows with the ordinary transfer. The waiting state also stores the total current distance weight \(i-r+2\) at the beginning of row \(i\). This starts at 3 on entering the waiting state after the skipped row, increases by 1 at every ordinary waiting step and is used as the weight when the target is blocked. This produces exactly \(c-r\). The transition that blocks the target is only available from an earlier waiting state, enforcing \(c-r\ge3\). The fixed initial and terminal mask 3 and final "done" phase give exactly the desired upper-oriented count.
+
+A single run of the finite nonnegative integer recurrence returns the counts at every order through 4000. The source asserts the exact equality list and strictness elsewhere, and checks both orientations' total counts independently by subset permanent expansion at \(0\le n\le13\).
