@@ -186,7 +186,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if(requested!==null)assert(Number.isInteger(requested) && plan.blocks.some(v=>v.block===requested));
   for(const block of plan.blocks){
     if(requested!==null && requested!==block.block)continue;
-    const expected = read('tail21/'+block.file);
+    const expected = block.file === null ? Buffer.alloc(0) : read('tail21/'+block.file);
     assert.equal(expected.length, block.bytes);
     assert.equal(createHash('sha256').update(expected).digest('hex'),block.sha256);
     const lines = expected.toString('utf8').trim().split('\n').filter(Boolean);
