@@ -1,0 +1,112 @@
+{
+  "worker": "ba43e578caa4285898191756f4f04e465b9201bb",
+  "source_ref": "71f28e787f43ca2adb1e341c0f0e0774425194ba",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "seconds": 0.047,
+    "exit": 0,
+    "stdout": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": ""
+  },
+  "files": [
+    {
+      "source": "PackedCount.lean",
+      "module": "W844PackedCount",
+      "deps": [],
+      "declarations": [
+        "W844.PackedCount.count_eq"
+      ],
+      "git_blob": "71ad72eb6045b55b8ad36e44e672764e1dac083b",
+      "sha256": "464b3b71a8f7c24e1342b4d3bf18b2a701567836af97b9ebbf7dbe838269a7ab",
+      "accepted": false,
+      "compile": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "-o",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedCount.olean",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedCount.lean"
+        ],
+        "seconds": 15.954,
+        "exit": 1,
+        "stdout": "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedCount.lean:65:42: error: Application type mismatch: The argument\n  hw\nhas type\n  0 < w\nbut is expected to have type\n  w ≠ 0\nin the application\n  Nat.one_lt_two_pow hw\nD:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedCount.lean:105:28: warning: Variable name `hw` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hw\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n",
+        "stderr": ""
+      }
+    },
+    {
+      "source": "Shared.lean",
+      "module": "W844PackedShared",
+      "deps": [
+        "PackedCount.lean"
+      ],
+      "declarations": [
+        "W844.PackedCount.shared_eq",
+        "W844.PackedCount.shared_count"
+      ],
+      "git_blob": "cbefff2df61d95fa70e654db14a92d3648637df1",
+      "sha256": "6a27b4db1747be53ee940cd705fdfd605bbc7c893d25c071ca765088811b60d0",
+      "accepted": false,
+      "skipped_after": [
+        "PackedCount.lean"
+      ]
+    },
+    {
+      "source": "Adaptive.lean",
+      "module": "W844PackedAdaptive",
+      "deps": [
+        "Shared.lean"
+      ],
+      "declarations": [
+        "W844.PackedCount.adaptive_eq"
+      ],
+      "git_blob": "4f386ed4cdcc70e570a7688aa034255e3e6dae6b",
+      "sha256": "5aa39f28c7b7b00c43f77b0f9d58ff18152e5517c28827a91c0aac484c49e94c",
+      "accepted": false,
+      "skipped_after": [
+        "Shared.lean"
+      ]
+    },
+    {
+      "source": "RankWord.lean",
+      "module": "W844PackedRankWord",
+      "deps": [
+        "PackedCount.lean"
+      ],
+      "declarations": [
+        "W844.PackedCount.RankWord.quotient_suffix"
+      ],
+      "git_blob": "c165872c7301bd4f419179596c1203c91f385558",
+      "sha256": "cf73c0fe9cb46e07568c0df6bf0f70397af227766e2f8b4a7709217f6142a307",
+      "accepted": false,
+      "skipped_after": [
+        "PackedCount.lean"
+      ]
+    },
+    {
+      "source": "RankIndex.lean",
+      "module": "W844PackedRankIndex",
+      "deps": [
+        "RankWord.lean",
+        "Shared.lean"
+      ],
+      "declarations": [
+        "W844.PackedCount.RankWord.complete_eq",
+        "W844.PackedCount.RankWord.rank_eq"
+      ],
+      "git_blob": "4b49787d7cc3f29059db67503476d2b92fbfd3a2",
+      "sha256": "ac9579e16fbb7b02ad312197eef4245b3802c9755cc2a8449a44b9d127182797",
+      "accepted": false,
+      "skipped_after": [
+        "RankWord.lean",
+        "Shared.lean"
+      ]
+    }
+  ]
+}
