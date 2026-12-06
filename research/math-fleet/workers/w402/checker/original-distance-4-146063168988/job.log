@@ -1,0 +1,573 @@
+﻿2026-12-06T13:39:49.3578824Z Current runner version: '2.338.2'
+2026-12-06T13:39:49.3607404Z ##[group]Runner Image Provisioner
+2026-12-06T13:39:49.3608400Z Hosted Compute Agent
+2026-12-06T13:39:49.3609027Z Version: 20261111.635
+2026-12-06T13:39:49.3609755Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T13:39:49.3610586Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T13:39:49.3611315Z Worker ID: {a98942c1-7b59-4f4c-b5a6-bc6dcfd5e775}
+2026-12-06T13:39:49.3612142Z Region: eastus
+2026-12-06T13:39:49.3612702Z Cloud: Azure
+2026-12-06T13:39:49.3613264Z ##[endgroup]
+2026-12-06T13:39:49.3614766Z ##[group]Operating System
+2026-12-06T13:39:49.3615475Z Microsoft Windows Server 2025
+2026-12-06T13:39:49.3616291Z 10.0.26100
+2026-12-06T13:39:49.3616907Z Datacenter
+2026-12-06T13:39:49.3617476Z ##[endgroup]
+2026-12-06T13:39:49.3618075Z ##[group]Runner Image
+2026-12-06T13:39:49.3618726Z Image: windows-2025-vs2026
+2026-12-06T13:39:49.3619480Z Version: 20261129.326.1
+2026-12-06T13:39:49.3621419Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-06T13:39:49.3623543Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-06T13:39:49.3624781Z ##[endgroup]
+2026-12-06T13:39:49.3626111Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T13:39:49.3628516Z Actions: read
+2026-12-06T13:39:49.3629140Z Contents: read
+2026-12-06T13:39:49.3629770Z Metadata: read
+2026-12-06T13:39:49.3630333Z ##[endgroup]
+2026-12-06T13:39:49.3632665Z Secret source: Actions
+2026-12-06T13:39:49.3633612Z Cache mode: write
+2026-12-06T13:39:49.3634314Z Prepare workflow directory
+2026-12-06T13:39:49.3952591Z Prepare all required actions
+2026-12-06T13:39:49.4009722Z Getting action download info
+2026-12-06T13:39:49.5601397Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T13:39:49.6695391Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T13:39:49.9541663Z Complete job name: kernel (4)
+2026-12-06T13:39:50.0847361Z ##[group]Run git config --global core.autocrlf false
+2026-12-06T13:39:50.0848516Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-06T13:39:50.0849100Z [36;1mgit config --global core.longpaths true[0m
+2026-12-06T13:39:50.1470625Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T13:39:50.1471438Z env:
+2026-12-06T13:39:50.1471782Z   PYTHONUTF8: 1
+2026-12-06T13:39:50.1472160Z   PYTHONIOENCODING: utf-8
+2026-12-06T13:39:50.1472562Z ##[endgroup]
+2026-12-06T13:39:50.9707882Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T13:39:50.9709059Z with:
+2026-12-06T13:39:50.9709709Z   persist-credentials: false
+2026-12-06T13:39:50.9710557Z   sparse-checkout: research/math-fleet/workers/w402
+2026-12-06T13:39:50.9711512Z   repository: tharunekam/math-work
+2026-12-06T13:39:50.9717907Z   token: ***
+2026-12-06T13:39:50.9718549Z   ssh-strict: true
+2026-12-06T13:39:50.9719169Z   ssh-user: git
+2026-12-06T13:39:50.9719763Z   clean: true
+2026-12-06T13:39:50.9720406Z   sparse-checkout-cone-mode: true
+2026-12-06T13:39:50.9721154Z   fetch-depth: 1
+2026-12-06T13:39:50.9721780Z   fetch-tags: false
+2026-12-06T13:39:50.9722416Z   show-progress: true
+2026-12-06T13:39:50.9723059Z   lfs: false
+2026-12-06T13:39:50.9723649Z   submodules: false
+2026-12-06T13:39:50.9724297Z   set-safe-directory: true
+2026-12-06T13:39:50.9725018Z   allow-unsafe-pr-checkout: false
+2026-12-06T13:39:50.9725761Z env:
+2026-12-06T13:39:50.9726353Z   PYTHONUTF8: 1
+2026-12-06T13:39:50.9727264Z   PYTHONIOENCODING: utf-8
+2026-12-06T13:39:50.9727959Z ##[endgroup]
+2026-12-06T13:39:51.0846835Z Syncing repository: tharunekam/math-work
+2026-12-06T13:39:51.0849184Z ##[group]Getting Git version info
+2026-12-06T13:39:51.0850140Z Working directory is 'D:\a\math-work\math-work'
+2026-12-06T13:39:51.1347033Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T13:39:51.1628806Z git version 2.56.1.windows.1
+2026-12-06T13:39:51.1666472Z ##[endgroup]
+2026-12-06T13:39:51.1677670Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\504f6b87-b74f-4196-9d20-2ae2f62cc6b7\.gitconfig'
+2026-12-06T13:39:51.1693736Z Temporarily overriding HOME='D:\a\_temp\504f6b87-b74f-4196-9d20-2ae2f62cc6b7' before making global git config changes
+2026-12-06T13:39:51.1695678Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T13:39:51.1701266Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work
+2026-12-06T13:39:51.2002920Z Deleting the contents of 'D:\a\math-work\math-work'
+2026-12-06T13:39:51.2008628Z ##[group]Initializing the repository
+2026-12-06T13:39:51.2015659Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work
+2026-12-06T13:39:51.2796914Z Initialized empty Git repository in D:/a/math-work/math-work/.git/
+2026-12-06T13:39:51.2835461Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T13:39:51.3634697Z ##[endgroup]
+2026-12-06T13:39:51.3636204Z ##[group]Disabling automatic garbage collection
+2026-12-06T13:39:51.3641551Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T13:39:51.3954574Z ##[endgroup]
+2026-12-06T13:39:51.3955983Z ##[group]Setting up auth
+2026-12-06T13:39:51.3965551Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T13:39:51.4328974Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T13:39:52.7754660Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T13:39:52.8046556Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T13:39:53.2480697Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T13:39:53.2775774Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T13:39:53.7414448Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T13:39:53.7758996Z ##[endgroup]
+2026-12-06T13:39:53.7769254Z ##[group]Fetching the repository
+2026-12-06T13:39:53.7770664Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +f9a0fd62ca5c629e3a09154cf145feeaefa37110:refs/remotes/origin/research/math-fleet/w402
+2026-12-06T13:39:54.6584795Z From https://github.com/tharunekam/math-work
+2026-12-06T13:39:54.6585474Z  * [new ref]         f9a0fd62ca5c629e3a09154cf145feeaefa37110 -> origin/research/math-fleet/w402
+2026-12-06T13:39:54.6620118Z ##[endgroup]
+2026-12-06T13:39:54.6620762Z ##[group]Determining the checkout info
+2026-12-06T13:39:54.6622633Z ##[endgroup]
+2026-12-06T13:39:54.6623121Z ##[group]Setting up sparse checkout
+2026-12-06T13:39:54.6631511Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w402
+2026-12-06T13:39:54.7052193Z ##[endgroup]
+2026-12-06T13:39:54.7052721Z ##[group]Checking out the ref
+2026-12-06T13:39:54.7060525Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B research/math-fleet/w402 refs/remotes/origin/research/math-fleet/w402
+2026-12-06T13:39:55.7772333Z Updating files:  48% (377/780)
+2026-12-06T13:39:55.7787115Z Updating files:  49% (383/780)
+2026-12-06T13:39:55.7830003Z Updating files:  50% (390/780)
+2026-12-06T13:39:55.7849214Z Updating files:  51% (398/780)
+2026-12-06T13:39:55.7870260Z Updating files:  52% (406/780)
+2026-12-06T13:39:55.7901480Z Updating files:  53% (414/780)
+2026-12-06T13:39:55.7954346Z Updating files:  54% (422/780)
+2026-12-06T13:39:55.7970958Z Updating files:  55% (429/780)
+2026-12-06T13:39:55.7988833Z Updating files:  56% (437/780)
+2026-12-06T13:39:55.8005976Z Updating files:  57% (445/780)
+2026-12-06T13:39:55.8021104Z Updating files:  58% (453/780)
+2026-12-06T13:39:55.8040109Z Updating files:  59% (461/780)
+2026-12-06T13:39:55.8099016Z Updating files:  60% (468/780)
+2026-12-06T13:39:55.8195237Z Updating files:  61% (476/780)
+2026-12-06T13:39:55.8224403Z Updating files:  62% (484/780)
+2026-12-06T13:39:55.8249459Z Updating files:  63% (492/780)
+2026-12-06T13:39:55.8273974Z Updating files:  64% (500/780)
+2026-12-06T13:39:55.8348976Z Updating files:  65% (507/780)
+2026-12-06T13:39:55.8540784Z Updating files:  66% (515/780)
+2026-12-06T13:39:55.8644367Z Updating files:  67% (523/780)
+2026-12-06T13:39:55.8744167Z Updating files:  68% (531/780)
+2026-12-06T13:39:55.8744647Z Updating files:  69% (539/780)
+2026-12-06T13:39:55.8745382Z Updating files:  70% (546/780)
+2026-12-06T13:39:55.8818852Z Updating files:  71% (554/780)
+2026-12-06T13:39:55.8878049Z Updating files:  72% (562/780)
+2026-12-06T13:39:55.8899355Z Updating files:  73% (570/780)
+2026-12-06T13:39:55.8917124Z Updating files:  74% (578/780)
+2026-12-06T13:39:55.8937090Z Updating files:  75% (585/780)
+2026-12-06T13:39:55.8969144Z Updating files:  76% (593/780)
+2026-12-06T13:39:55.9044795Z Updating files:  77% (601/780)
+2026-12-06T13:39:55.9110842Z Updating files:  78% (609/780)
+2026-12-06T13:39:55.9201205Z Updating files:  79% (617/780)
+2026-12-06T13:39:55.9218139Z Updating files:  80% (624/780)
+2026-12-06T13:39:55.9234422Z Updating files:  81% (632/780)
+2026-12-06T13:39:55.9250631Z Updating files:  82% (640/780)
+2026-12-06T13:39:55.9264210Z Updating files:  83% (648/780)
+2026-12-06T13:39:55.9276682Z Updating files:  84% (656/780)
+2026-12-06T13:39:55.9294338Z Updating files:  85% (663/780)
+2026-12-06T13:39:55.9308684Z Updating files:  86% (671/780)
+2026-12-06T13:39:55.9325121Z Updating files:  87% (679/780)
+2026-12-06T13:39:55.9340945Z Updating files:  88% (687/780)
+2026-12-06T13:39:55.9356027Z Updating files:  89% (695/780)
+2026-12-06T13:39:55.9371668Z Updating files:  90% (702/780)
+2026-12-06T13:39:55.9383117Z Updating files:  91% (710/780)
+2026-12-06T13:39:55.9394567Z Updating files:  92% (718/780)
+2026-12-06T13:39:55.9413073Z Updating files:  93% (726/780)
+2026-12-06T13:39:55.9427211Z Updating files:  94% (734/780)
+2026-12-06T13:39:55.9442466Z Updating files:  95% (741/780)
+2026-12-06T13:39:55.9459207Z Updating files:  96% (749/780)
+2026-12-06T13:39:55.9503886Z Updating files:  97% (757/780)
+2026-12-06T13:39:55.9606079Z Updating files:  98% (765/780)
+2026-12-06T13:39:55.9650978Z Updating files:  99% (773/780)
+2026-12-06T13:39:55.9652186Z Updating files: 100% (780/780)
+2026-12-06T13:39:55.9652698Z Updating files: 100% (780/780), done.
+2026-12-06T13:39:55.9813854Z Switched to a new branch 'research/math-fleet/w402'
+2026-12-06T13:39:55.9831844Z branch 'research/math-fleet/w402' set up to track 'origin/research/math-fleet/w402'.
+2026-12-06T13:39:55.9898795Z ##[endgroup]
+2026-12-06T13:39:56.0257775Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T13:39:56.0530330Z f9a0fd62ca5c629e3a09154cf145feeaefa37110
+2026-12-06T13:39:56.0563698Z ##[group]Removing auth
+2026-12-06T13:39:56.0569959Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T13:39:56.0859190Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T13:39:56.5551813Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T13:39:56.5835927Z http.https://github.com/.extraheader
+2026-12-06T13:39:56.5871550Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T13:39:56.6185397Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T13:39:57.0751231Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T13:39:57.1045405Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T13:39:57.5803831Z ##[endgroup]
+2026-12-06T13:39:57.6042562Z ##[group]Run $archive = Join-Path $env:RUNNER_TEMP "w402-lean-4.33.1-windows.zip"
+2026-12-06T13:39:57.6043193Z [36;1m$archive = Join-Path $env:RUNNER_TEMP "w402-lean-4.33.1-windows.zip"[0m
+2026-12-06T13:39:57.6043941Z [36;1mcurl.exe --fail --location --retry 3 --output $archive https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip[0m
+2026-12-06T13:39:57.6044661Z [36;1mif ($LASTEXITCODE -ne 0) { throw "Lean archive download failed" }[0m
+2026-12-06T13:39:57.6045133Z [36;1m$digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()[0m
+2026-12-06T13:39:57.6045669Z [36;1mif ($digest -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") {[0m
+2026-12-06T13:39:57.6046131Z [36;1m  throw "Native toolchain archive digest mismatch"[0m
+2026-12-06T13:39:57.6046400Z [36;1m}[0m
+2026-12-06T13:39:57.6046666Z [36;1mNew-Item -ItemType Directory -Force "replay/receipts" | Out-Null[0m
+2026-12-06T13:39:57.6047410Z [36;1m@{sha256=$digest; filename="lean-4.33.1-windows.zip"} | ConvertTo-Json | Set-Content -Encoding utf8 "replay/receipts/toolchain-archive.json"[0m
+2026-12-06T13:39:57.6048082Z [36;1m$nativeRoot = Join-Path $env:RUNNER_TEMP "w402-pinned-lean"[0m
+2026-12-06T13:39:57.6048477Z [36;1mNew-Item -ItemType Directory -Force $nativeRoot | Out-Null[0m
+2026-12-06T13:39:57.6048802Z [36;1mtar -xf $archive -C $nativeRoot[0m
+2026-12-06T13:39:57.6049148Z [36;1mif ($LASTEXITCODE -ne 0) { throw "Native toolchain extraction failed" }[0m
+2026-12-06T13:39:57.6049668Z [36;1m$compilers = @(Get-ChildItem -Path $nativeRoot -Filter lean.exe -File -Recurse)[0m
+2026-12-06T13:39:57.6050207Z [36;1mif ($compilers.Count -ne 1) { throw "Native Lean compiler location is ambiguous" }[0m
+2026-12-06T13:39:57.6050638Z [36;1m$leanBin = $compilers[0].Directory.FullName[0m
+2026-12-06T13:39:57.6051049Z [36;1m"W402_LEAN_BIN=$leanBin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append[0m
+2026-12-06T13:39:57.6051544Z [36;1m$leanBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append[0m
+2026-12-06T13:39:57.6051888Z [36;1mRemove-Item $archive[0m
+2026-12-06T13:39:57.6105081Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T13:39:57.6105397Z env:
+2026-12-06T13:39:57.6105546Z   PYTHONUTF8: 1
+2026-12-06T13:39:57.6105719Z   PYTHONIOENCODING: utf-8
+2026-12-06T13:39:57.6105911Z ##[endgroup]
+2026-12-06T13:39:57.9892113Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-06T13:39:57.9892717Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-06T13:39:57.9893029Z 
+2026-12-06T13:39:58.0901664Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T13:39:58.0902103Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T13:39:58.0902931Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T13:39:58.2072345Z 
+2026-12-06T13:39:59.2249495Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T13:40:00.2239890Z  27 803.4M  27 220.0M   0      0 171.3M      0   00:04   00:01   00:03 216.2M
+2026-12-06T13:40:01.2229912Z  59 803.4M  59 475.0M   0      0 208.0M      0   00:03   00:02   00:01 235.5M
+2026-12-06T13:40:01.7821748Z  86 803.4M  86 695.4M   0      0 211.8M      0   00:03   00:03         230.5M
+2026-12-06T13:40:01.7822295Z 100 803.4M 100 803.4M   0      0 209.1M      0   00:03   00:03         230.5M
+2026-12-06T13:40:01.7822914Z 100 803.4M 100 803.4M   0      0 209.1M      0   00:03   00:03         230.5M
+2026-12-06T13:40:01.7823644Z 100 803.4M 100 803.4M   0      0 209.1M      0   00:03   00:03         230.5M
+2026-12-06T13:40:20.3795821Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T13:40:20.3796175Z with:
+2026-12-06T13:40:20.3796372Z   repository: leanprover-community/mathlib4
+2026-12-06T13:40:20.3796626Z   ref: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T13:40:20.3796849Z   path: mathlib
+2026-12-06T13:40:20.3797007Z   persist-credentials: false
+2026-12-06T13:40:20.3799101Z   token: ***
+2026-12-06T13:40:20.3799261Z   ssh-strict: true
+2026-12-06T13:40:20.3799417Z   ssh-user: git
+2026-12-06T13:40:20.3799574Z   clean: true
+2026-12-06T13:40:20.3799735Z   sparse-checkout-cone-mode: true
+2026-12-06T13:40:20.3799926Z   fetch-depth: 1
+2026-12-06T13:40:20.3800073Z   fetch-tags: false
+2026-12-06T13:40:20.3800226Z   show-progress: true
+2026-12-06T13:40:20.3800380Z   lfs: false
+2026-12-06T13:40:20.3800517Z   submodules: false
+2026-12-06T13:40:20.3800669Z   set-safe-directory: true
+2026-12-06T13:40:20.3801158Z   allow-unsafe-pr-checkout: false
+2026-12-06T13:40:20.3801381Z env:
+2026-12-06T13:40:20.3801514Z   PYTHONUTF8: 1
+2026-12-06T13:40:20.3801666Z   PYTHONIOENCODING: utf-8
+2026-12-06T13:40:20.3801908Z   W402_LEAN_BIN: D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin
+2026-12-06T13:40:20.3802174Z ##[endgroup]
+2026-12-06T13:40:20.4676709Z Syncing repository: leanprover-community/mathlib4
+2026-12-06T13:40:20.4681617Z ##[group]Getting Git version info
+2026-12-06T13:40:20.4682355Z Working directory is 'D:\a\math-work\math-work\mathlib'
+2026-12-06T13:40:20.5134183Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T13:40:20.5409825Z git version 2.56.1.windows.1
+2026-12-06T13:40:20.5446976Z ##[endgroup]
+2026-12-06T13:40:20.5455985Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\b70dee3b-0056-4fed-bd65-e1929c27d234\.gitconfig'
+2026-12-06T13:40:20.5471638Z Temporarily overriding HOME='D:\a\_temp\b70dee3b-0056-4fed-bd65-e1929c27d234' before making global git config changes
+2026-12-06T13:40:20.5472680Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T13:40:20.5479610Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\mathlib
+2026-12-06T13:40:20.5789456Z ##[group]Initializing the repository
+2026-12-06T13:40:20.5800553Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\mathlib
+2026-12-06T13:40:20.6157505Z Initialized empty Git repository in D:/a/math-work/math-work/mathlib/.git/
+2026-12-06T13:40:20.6202417Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/leanprover-community/mathlib4
+2026-12-06T13:40:20.6531272Z ##[endgroup]
+2026-12-06T13:40:20.6532077Z ##[group]Disabling automatic garbage collection
+2026-12-06T13:40:20.6540716Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T13:40:20.6867029Z ##[endgroup]
+2026-12-06T13:40:20.6867750Z ##[group]Setting up auth
+2026-12-06T13:40:20.6879218Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T13:40:20.7206596Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T13:40:21.2131264Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T13:40:21.2504695Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T13:40:21.7047645Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T13:40:21.7359500Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T13:40:22.2282991Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T13:40:22.2604680Z ##[endgroup]
+2026-12-06T13:40:22.2605140Z ##[group]Fetching the repository
+2026-12-06T13:40:22.2619645Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T13:40:29.6131028Z From https://github.com/leanprover-community/mathlib4
+2026-12-06T13:40:29.6131488Z  * branch            0df444a360eaa60ab8c11dca51a86af692955474 -> FETCH_HEAD
+2026-12-06T13:40:29.6166373Z ##[endgroup]
+2026-12-06T13:40:29.6166804Z ##[group]Determining the checkout info
+2026-12-06T13:40:29.6168714Z ##[endgroup]
+2026-12-06T13:40:29.6176788Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T13:40:29.6494208Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T13:40:29.6777621Z ##[group]Checking out the ref
+2026-12-06T13:40:29.6784783Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T13:40:30.7233798Z Updating files:  40% (3669/9032)
+2026-12-06T13:40:30.7439174Z Updating files:  41% (3704/9032)
+2026-12-06T13:40:30.7647584Z Updating files:  42% (3794/9032)
+2026-12-06T13:40:30.7849907Z Updating files:  43% (3884/9032)
+2026-12-06T13:40:30.8039963Z Updating files:  44% (3975/9032)
+2026-12-06T13:40:30.8235538Z Updating files:  45% (4065/9032)
+2026-12-06T13:40:30.8424654Z Updating files:  46% (4155/9032)
+2026-12-06T13:40:30.8596440Z Updating files:  47% (4246/9032)
+2026-12-06T13:40:30.8773764Z Updating files:  48% (4336/9032)
+2026-12-06T13:40:30.8968464Z Updating files:  49% (4426/9032)
+2026-12-06T13:40:30.9163582Z Updating files:  50% (4516/9032)
+2026-12-06T13:40:30.9364090Z Updating files:  51% (4607/9032)
+2026-12-06T13:40:30.9563312Z Updating files:  52% (4697/9032)
+2026-12-06T13:40:30.9782661Z Updating files:  53% (4787/9032)
+2026-12-06T13:40:31.0012198Z Updating files:  54% (4878/9032)
+2026-12-06T13:40:31.0216381Z Updating files:  55% (4968/9032)
+2026-12-06T13:40:31.0426417Z Updating files:  56% (5058/9032)
+2026-12-06T13:40:31.0624036Z Updating files:  57% (5149/9032)
+2026-12-06T13:40:31.1920535Z Updating files:  58% (5239/9032)
+2026-12-06T13:40:31.2121220Z Updating files:  59% (5329/9032)
+2026-12-06T13:40:31.2323314Z Updating files:  60% (5420/9032)
+2026-12-06T13:40:31.2527169Z Updating files:  61% (5510/9032)
+2026-12-06T13:40:31.2741841Z Updating files:  62% (5600/9032)
+2026-12-06T13:40:31.2962995Z Updating files:  63% (5691/9032)
+2026-12-06T13:40:31.3184913Z Updating files:  64% (5781/9032)
+2026-12-06T13:40:31.3396357Z Updating files:  65% (5871/9032)
+2026-12-06T13:40:31.3626823Z Updating files:  66% (5962/9032)
+2026-12-06T13:40:31.3832405Z Updating files:  67% (6052/9032)
+2026-12-06T13:40:31.4052862Z Updating files:  68% (6142/9032)
+2026-12-06T13:40:31.4248362Z Updating files:  69% (6233/9032)
+2026-12-06T13:40:31.4441086Z Updating files:  70% (6323/9032)
+2026-12-06T13:40:31.4645682Z Updating files:  71% (6413/9032)
+2026-12-06T13:40:31.4848554Z Updating files:  72% (6504/9032)
+2026-12-06T13:40:31.5066861Z Updating files:  73% (6594/9032)
+2026-12-06T13:40:31.5262381Z Updating files:  74% (6684/9032)
+2026-12-06T13:40:31.5469831Z Updating files:  75% (6774/9032)
+2026-12-06T13:40:31.5667787Z Updating files:  76% (6865/9032)
+2026-12-06T13:40:31.5866484Z Updating files:  77% (6955/9032)
+2026-12-06T13:40:31.6077030Z Updating files:  78% (7045/9032)
+2026-12-06T13:40:31.6277805Z Updating files:  79% (7136/9032)
+2026-12-06T13:40:31.6462949Z Updating files:  80% (7226/9032)
+2026-12-06T13:40:31.6660560Z Updating files:  81% (7316/9032)
+2026-12-06T13:40:31.6854598Z Updating files:  82% (7407/9032)
+2026-12-06T13:40:31.7048100Z Updating files:  83% (7497/9032)
+2026-12-06T13:40:31.7158444Z Updating files:  84% (7587/9032)
+2026-12-06T13:40:31.7243734Z Updating files:  84% (7639/9032)
+2026-12-06T13:40:31.7427217Z Updating files:  85% (7678/9032)
+2026-12-06T13:40:31.7627187Z Updating files:  86% (7768/9032)
+2026-12-06T13:40:31.7824365Z Updating files:  87% (7858/9032)
+2026-12-06T13:40:31.8018732Z Updating files:  88% (7949/9032)
+2026-12-06T13:40:31.8220946Z Updating files:  89% (8039/9032)
+2026-12-06T13:40:31.8427233Z Updating files:  90% (8129/9032)
+2026-12-06T13:40:31.8634843Z Updating files:  91% (8220/9032)
+2026-12-06T13:40:31.8834532Z Updating files:  92% (8310/9032)
+2026-12-06T13:40:32.0284240Z Updating files:  93% (8400/9032)
+2026-12-06T13:40:32.0466019Z Updating files:  94% (8491/9032)
+2026-12-06T13:40:32.0632510Z Updating files:  95% (8581/9032)
+2026-12-06T13:40:32.0796880Z Updating files:  96% (8671/9032)
+2026-12-06T13:40:32.0963388Z Updating files:  97% (8762/9032)
+2026-12-06T13:40:32.1125370Z Updating files:  98% (8852/9032)
+2026-12-06T13:40:32.1330263Z Updating files:  99% (8942/9032)
+2026-12-06T13:40:32.1330627Z Updating files: 100% (9032/9032)
+2026-12-06T13:40:32.1330902Z Updating files: 100% (9032/9032), done.
+2026-12-06T13:40:32.1490920Z Note: switching to '0df444a360eaa60ab8c11dca51a86af692955474'.
+2026-12-06T13:40:32.1491446Z 
+2026-12-06T13:40:32.1491738Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T13:40:32.1492353Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T13:40:32.1492964Z state without impacting any branches by switching back to a branch.
+2026-12-06T13:40:32.1493321Z 
+2026-12-06T13:40:32.1493540Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T13:40:32.1494085Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T13:40:32.1494420Z 
+2026-12-06T13:40:32.1494589Z   git switch -c <new-branch-name>
+2026-12-06T13:40:32.1494796Z 
+2026-12-06T13:40:32.1494913Z Or undo this operation with:
+2026-12-06T13:40:32.1495096Z 
+2026-12-06T13:40:32.1495196Z   git switch -
+2026-12-06T13:40:32.1495344Z 
+2026-12-06T13:40:32.1495609Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T13:40:32.1496020Z 
+2026-12-06T13:40:32.1496188Z HEAD is now at 0df444a chore: bump toolchain to v4.33.1
+2026-12-06T13:40:32.1576015Z ##[endgroup]
+2026-12-06T13:40:32.1893265Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T13:40:32.2160378Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T13:40:32.2195617Z ##[group]Removing auth
+2026-12-06T13:40:32.2203165Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T13:40:32.2490531Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T13:40:32.7160681Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T13:40:32.7421786Z http.https://github.com/.extraheader
+2026-12-06T13:40:32.7456153Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T13:40:32.7748366Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T13:40:33.2389707Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T13:40:33.2682714Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T13:40:33.7117255Z ##[endgroup]
+2026-12-06T13:40:33.7382726Z ##[group]Run python research/math-fleet/workers/w402/search/check_explicit_pages.py research/math-fleet/workers/w402 replay mathlib "$env:W402_LEAN_BIN" 4 --clustered
+2026-12-06T13:40:33.7383691Z [36;1mpython research/math-fleet/workers/w402/search/check_explicit_pages.py research/math-fleet/workers/w402 replay mathlib "$env:W402_LEAN_BIN" 4 --clustered[0m
+2026-12-06T13:40:33.7384259Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T13:40:33.7438100Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T13:40:33.7438383Z env:
+2026-12-06T13:40:33.7438527Z   PYTHONUTF8: 1
+2026-12-06T13:40:33.7438689Z   PYTHONIOENCODING: utf-8
+2026-12-06T13:40:33.7438934Z   W402_LEAN_BIN: D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin
+2026-12-06T13:40:33.7439185Z ##[endgroup]
+2026-12-06T13:40:39.1805416Z {"distance":4,"rows":18937,"changes":75763,"oldRankBits":475401,"directBits":606104,"oldScanSteps":1732747,"restored_original":true}
+2026-12-06T13:40:41.8429955Z W402_PAGE_CONTEXT {"mathlib": "0df444a360eaa60ab8c11dca51a86af692955474", "pages": ["ExplicitD4Page0", "ExplicitD4Page1", "ExplicitD4Page2", "ExplicitD4Page3", "ExplicitD4Page4", "ExplicitD4Page5", "ExplicitD4Page6", "ExplicitD4Page7", "ExplicitD4Page8", "ExplicitD4Page9", "ExplicitD4Page10", "ExplicitD4Page11", "ExplicitD4Page12", "ExplicitD4Page13", "ExplicitD4Page14", "ExplicitD4Page15", "ExplicitD4Page16", "ExplicitD4Page17", "ExplicitD4Page18"], "source": {"bytes": 509706, "distance": 4, "full_target": "Erdos64BoundedCycles.LocalDistance4.complete", "lookup": {"blocks": 1184, "checked_blocks": 1184, "largest_original_literal_bits": 1622941, "largest_row_page_bits": 24717, "row_pages": 148, "rows": 18937, "uniform": [{"name": "base", "pages": 37, "stride": 16, "values": 592, "width": 202}]}, "original_sha256": "a46942c8186c7a518334a0f9ff18d7fbd67bd0315bc6c131061318f49363043d", "rows": 18937, "sha256": "676b19e150a898e21060ef1ac8c55a994c46a711a4d319bfda6d00663f0930fd"}, "version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "worker": "f9a0fd62ca5c629e3a09154cf145feeaefa37110"}
+2026-12-06T13:40:41.8436238Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lake.exe exe cache get Mathlib.Data.Nat.Choose.Basic Mathlib.Combinatorics.SimpleGraph.Copy Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Combinatorics.SimpleGraph.Metric Mathlib.Data.Finset.Card Mathlib.Data.List.Chain Mathlib.Data.List.Nodup Mathlib.Data.List.OfFn Mathlib.Tactic.Push
+2026-12-06T13:41:20.6098701Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-06T13:41:20.6099419Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-06T13:41:20.6100128Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-06T13:41:20.6100870Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-06T13:41:20.6101512Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-06T13:41:20.6102185Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-06T13:41:20.6103074Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-06T13:41:20.6103732Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-06T13:41:20.6104340Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-06T13:41:20.6105197Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-06T13:41:20.6105745Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-06T13:41:20.6106253Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-06T13:41:20.6106787Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-06T13:41:20.6109352Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-06T13:41:20.6110033Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-06T13:41:20.6110574Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-06T13:41:20.6111406Z ✔ [1/5] Built Cache.Cli (948ms)
+2026-12-06T13:41:20.6111727Z ✔ [2/5] Built Cache.Lean (966ms)
+2026-12-06T13:41:20.6112113Z ✔ [6/26] Built Cache.Lean:c.o (242ms)
+2026-12-06T13:41:20.6112435Z ✔ [7/26] Built Cache.Infra (1.5s)
+2026-12-06T13:41:20.6112742Z ✔ [8/26] Built Cache.Cli:c.o (1.5s)
+2026-12-06T13:41:20.6113183Z ✔ [9/26] Built Batteries.Tactic.OpenPrivate (1.5s)
+2026-12-06T13:41:20.6113915Z ✔ [10/26] Built Cache.Infra:c.o (226ms)
+2026-12-06T13:41:20.6114303Z ✔ [11/26] Built Cache.IO (2.0s)
+2026-12-06T13:41:20.6114735Z ✔ [12/26] Built Batteries.Tactic.OpenPrivate:c.o (2.0s)
+2026-12-06T13:41:20.6115189Z ✔ [13/26] Built Cache.Hashing (1.6s)
+2026-12-06T13:41:20.6115520Z ✔ [14/26] Built Cache.IO:c.o (1.5s)
+2026-12-06T13:41:20.6115867Z ✔ [15/26] Built Cache.Hashing:c.o (2.5s)
+2026-12-06T13:41:20.6116208Z ✔ [16/26] Built Cache.Requests (2.5s)
+2026-12-06T13:41:20.6116551Z ✔ [17/26] Built Cache.Marker (1.3s)
+2026-12-06T13:41:20.6116881Z ✔ [18/26] Built Cache.Requests:c.o (2.4s)
+2026-12-06T13:41:20.6117257Z ✔ [19/26] Built Cache.Marker:c.o (1.4s)
+2026-12-06T13:41:20.6117756Z ✔ [20/26] Built Cache.Query (1.5s)
+2026-12-06T13:41:20.6118083Z ✔ [21/26] Built Cache.Warning (1.4s)
+2026-12-06T13:41:20.6118405Z ✔ [22/26] Built Cache.Query:c.o (1.4s)
+2026-12-06T13:41:20.6118763Z ✔ [23/26] Built Cache.Main (1.9s)
+2026-12-06T13:41:20.6119097Z ✔ [24/26] Built Cache.Warning:c.o (1.8s)
+2026-12-06T13:41:20.6119456Z ✔ [25/26] Built Cache.Main:c.o (811ms)
+2026-12-06T13:41:20.6119799Z ✔ [26/26] Built cache:exe (1.5s)
+2026-12-06T13:41:20.6120094Z Current branch: HEAD
+2026-12-06T13:41:20.6120444Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-06T13:41:20.6121365Z Attempting to download 997 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-06T13:41:20.6122035Z 
+2026-12-06T13:41:20.6122275Z Downloaded: 1 file(s) [attempted 1/997 = 0%, 213 KB/s], Decompressed: 0
+2026-12-06T13:41:20.6122928Z Downloaded: 49 file(s) [attempted 49/997 = 4%, 555 KB/s], Decompressed: 14
+2026-12-06T13:41:20.6123300Z Downloaded: 124 file(s) [attempted 124/997 = 12%, 1038 KB/s], Decompressed: 35
+2026-12-06T13:41:20.6123644Z Downloaded: 193 file(s) [attempted 193/997 = 19%, 4073 KB/s], Decompressed: 35
+2026-12-06T13:41:20.6124000Z Downloaded: 265 file(s) [attempted 265/997 = 26%, 908 KB/s], Decompressed: 35
+2026-12-06T13:41:20.6124341Z Downloaded: 358 file(s) [attempted 358/997 = 35%, 7043 KB/s], Decompressed: 93
+2026-12-06T13:41:20.6124669Z Downloaded: 442 file(s) [attempted 442/997 = 44%, 2122 KB/s], Decompressed: 93
+2026-12-06T13:41:20.6125004Z Downloaded: 534 file(s) [attempted 534/997 = 53%, 682 KB/s], Decompressed: 93
+2026-12-06T13:41:20.6125331Z Downloaded: 630 file(s) [attempted 630/997 = 63%, 337 KB/s], Decompressed: 93
+2026-12-06T13:41:20.6125655Z Downloaded: 724 file(s) [attempted 724/997 = 72%, 855 KB/s], Decompressed: 93
+2026-12-06T13:41:20.6126004Z Downloaded: 740 file(s) [attempted 740/997 = 74%, 8150 KB/s], Decompressed: 93
+2026-12-06T13:41:20.6126341Z Downloaded: 793 file(s) [attempted 793/997 = 79%, 420 KB/s], Decompressed: 93
+2026-12-06T13:41:20.6126663Z Downloaded: 866 file(s) [attempted 866/997 = 86%, 187 KB/s], Decompressed: 93
+2026-12-06T13:41:20.6126982Z Downloaded: 965 file(s) [attempted 965/997 = 96%, 229 KB/s], Decompressed: 93
+2026-12-06T13:41:20.6128217Z Downloaded: 997 file(s) [attempted 997/997 = 100%, 229 KB/s], Decompressed: 93
+2026-12-06T13:41:20.6128517Z Decompressed 997 file(s)
+2026-12-06T13:41:20.6128693Z Already decompressed 997 file(s)
+2026-12-06T13:41:20.6128812Z 
+2026-12-06T13:41:22.1881750Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o BitParallelReach.olean BitParallelReach.lean
+2026-12-06T13:41:22.9925931Z 
+2026-12-06T13:41:22.9935759Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "BitParallelReach.olean", "BitParallelReach.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 0.8130000000000166}, "exit": 0, "module": "BitParallelReach", "olean_sha256": "fb06e6a587512bc8ef250f4ddd4e29b80adf324b935f65243f6d3e9569be736f", "source_sha256": "0bd26cea50a052329a79db3004029ce2feb601889e6d8c4b0c2e3c6a2efc1610"}
+2026-12-06T13:41:22.9938097Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o BitTriangle.olean BitTriangle.lean
+2026-12-06T13:41:23.7024625Z 
+2026-12-06T13:41:23.7033329Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "BitTriangle.olean", "BitTriangle.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 0.703000000000003}, "exit": 0, "module": "BitTriangle", "olean_sha256": "b448cff60fc47f33fcfe0c65bd98a09c2885b111a9497dd37981e89972ab24e4", "source_sha256": "9a9ae683bd0c021a64f64a535ab44fa0fd799e8b21fb80f64fc3d505d286d1b2"}
+2026-12-06T13:41:23.7035178Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitGraphCore.olean ExplicitGraphCore.lean
+2026-12-06T13:41:33.9346965Z 
+2026-12-06T13:41:33.9383057Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitGraphCore.olean", "ExplicitGraphCore.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 10.23399999999998}, "exit": 0, "module": "ExplicitGraphCore", "olean_sha256": "3e9dfb0d6e141ce2f70dc6b9332ea4446d3381329dad74f8fa1047bc075c2465", "source_sha256": "f396bffbe2f55ba080016f6e58c685f7a64712e13850310f65b40df26762ae36"}
+2026-12-06T13:41:33.9386113Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Data.olean ExplicitD4Data.lean
+2026-12-06T13:41:41.6691115Z 
+2026-12-06T13:41:41.6711397Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Data.olean", "ExplicitD4Data.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 7.718999999999994}, "exit": 0, "module": "ExplicitD4Data", "olean_sha256": "3e9a08b792d338bb244eb7214defb3eaf49aca5201ef8e46b26906a815c73f91", "source_sha256": "c8e387fc513b4de8942a72d43dcf0398c58a8256aa951f2fa8629f9595048c50"}
+2026-12-06T13:41:41.6761958Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page0.olean ExplicitD4Page0.lean
+2026-12-06T13:41:41.6763918Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page1.olean ExplicitD4Page1.lean
+2026-12-06T13:41:41.6766679Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page2.olean ExplicitD4Page2.lean
+2026-12-06T13:49:07.5105536Z 
+2026-12-06T13:49:07.5123967Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page0.olean", "ExplicitD4Page0.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 445.828}, "exit": 0, "module": "ExplicitD4Page0", "olean_sha256": "6cbe6a3a63a16d11fd12a643e28fa6c4cb6e69c4c70f418438373621aeeb6c0b", "source_sha256": "8d3ed1afed2bec58bdfeb1904cbb9cbae8564bcad706cdeafc3c3fd933791667"}
+2026-12-06T13:49:07.5128248Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page3.olean ExplicitD4Page3.lean
+2026-12-06T13:49:49.3316751Z 
+2026-12-06T13:49:49.3328835Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page2.olean", "ExplicitD4Page2.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 487.65600000000006}, "exit": 0, "module": "ExplicitD4Page2", "olean_sha256": "5c774bf2a1cdc1f496b9ed90d128c2e3e8aca5ef683710c285302971e30d47be", "source_sha256": "fa404d770d6396cb9e194ba9b8ed4de937ab575645ae0d83d72acdc460e57891"}
+2026-12-06T13:49:49.3332193Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page4.olean ExplicitD4Page4.lean
+2026-12-06T13:50:03.9895571Z 
+2026-12-06T13:50:03.9905769Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page1.olean", "ExplicitD4Page1.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 502.313}, "exit": 0, "module": "ExplicitD4Page1", "olean_sha256": "38da16b581ed9304aa2a2df5d99da0d16996870ca6337e5db430bc5a3dd1bdc2", "source_sha256": "d6585a894f7062e35b52fd43b6dd830d197061524a7d552aedae88bed2ebcc12"}
+2026-12-06T13:50:03.9909052Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page5.olean ExplicitD4Page5.lean
+2026-12-06T13:57:46.1596611Z 
+2026-12-06T13:57:46.1607239Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page3.olean", "ExplicitD4Page3.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 518.657}, "exit": 0, "module": "ExplicitD4Page3", "olean_sha256": "702dcbbfd5aa7565f21ab83f4a0147e3584c14e7a8835aaf07e13dc4416087b4", "source_sha256": "480d4b407200e468921a40477f0a557362acfcf070d02736f2ea2d5a5d4fb088"}
+2026-12-06T13:57:46.1610509Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page6.olean ExplicitD4Page6.lean
+2026-12-06T13:58:10.7545607Z 
+2026-12-06T13:58:10.7556857Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page4.olean", "ExplicitD4Page4.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 501.422}, "exit": 0, "module": "ExplicitD4Page4", "olean_sha256": "e0f246805e0106783e3e91f3930984b0ffd4baa522ed7bf4e3adaf98cc48ad12", "source_sha256": "6319bc2ea487c3fd8ad5abfe6f7b1bbb2ae6a48261037af11827bcf2a30bcf45"}
+2026-12-06T13:58:10.7561348Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page7.olean ExplicitD4Page7.lean
+2026-12-06T13:58:17.7650880Z 
+2026-12-06T13:58:17.7664600Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page5.olean", "ExplicitD4Page5.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 493.78099999999995}, "exit": 0, "module": "ExplicitD4Page5", "olean_sha256": "d9ed7662d2454d0db91690971a33e16cbf27540fb515d0dcece5a66e20df7e79", "source_sha256": "4010c220172e1a0ba08ec42a01bcf11c025f924db2a796581bfb68252b045d1c"}
+2026-12-06T13:58:17.7667996Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page8.olean ExplicitD4Page8.lean
+2026-12-06T14:05:57.5281435Z 
+2026-12-06T14:05:57.5291786Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page6.olean", "ExplicitD4Page6.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 491.375}, "exit": 0, "module": "ExplicitD4Page6", "olean_sha256": "ab596a62f2e1ff681499b3052590cb723c5ff8b34c5c89d1d9f1acb06c92fa5c", "source_sha256": "1f3a2a68e7bb4d1385e548e4eb2d9c29eb863af7aa0214768d372daa8215e27c"}
+2026-12-06T14:05:57.5295236Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page9.olean ExplicitD4Page9.lean
+2026-12-06T14:06:13.6523851Z 
+2026-12-06T14:06:13.6535927Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page8.olean", "ExplicitD4Page8.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 475.8910000000001}, "exit": 0, "module": "ExplicitD4Page8", "olean_sha256": "df5658888e2e3ad4a1f30129e1e0bf8fab9873f7b824eec0850893d71e13bf91", "source_sha256": "d54359e97b1c160bea046f8a0d22f45f0261ba3563f15bbf601b04f673d1ddad"}
+2026-12-06T14:06:13.6539140Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page10.olean ExplicitD4Page10.lean
+2026-12-06T14:06:31.4270257Z 
+2026-12-06T14:06:31.4281322Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page7.olean", "ExplicitD4Page7.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 500.672}, "exit": 0, "module": "ExplicitD4Page7", "olean_sha256": "7cf3b0b4fc2b7232d45d2db06cb9e50f665652e94f0d89af4ab9f56e13aeadf7", "source_sha256": "78d97b1f852a9fbe077a3be817cdd012851faa2c8061ad72d827cdebc2b8b492"}
+2026-12-06T14:06:31.4284463Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page11.olean ExplicitD4Page11.lean
+2026-12-06T14:13:18.0609798Z 
+2026-12-06T14:13:18.0613135Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page10.olean", "ExplicitD4Page10.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 424.40599999999995}, "exit": 0, "module": "ExplicitD4Page10", "olean_sha256": "570d85fa45d7fbfa3d7b08c8277e37fe1294cdac1c35fac5c3db8287f2e6c02c", "source_sha256": "f0bf1b5a7dbc1e25c4374fcf10462cd9a6f0e3a70ce281b47103f980af923a90"}
+2026-12-06T14:13:18.0616611Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page12.olean ExplicitD4Page12.lean
+2026-12-06T14:14:28.1409872Z 
+2026-12-06T14:14:28.1422269Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page9.olean", "ExplicitD4Page9.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 510.625}, "exit": 0, "module": "ExplicitD4Page9", "olean_sha256": "68263670f0c38c598463e572077903b60fc6ca0074b95c05cc9bff2787fa543d", "source_sha256": "d958e11aa2a6bb22ca7b903e86d22c9e9b71905e5cc6e3f0024ce0c42cd5adf8"}
+2026-12-06T14:14:28.1426342Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page13.olean ExplicitD4Page13.lean
+2026-12-06T14:14:28.8105848Z 
+2026-12-06T14:14:28.8118241Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page11.olean", "ExplicitD4Page11.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 477.3899999999999}, "exit": 0, "module": "ExplicitD4Page11", "olean_sha256": "b3f3d943a9acc23214a6581c74175c13e78532a97729aef9888737228baa8402", "source_sha256": "ae56b1882ecb429610d673ff7f98781a190afcda9a7e01caf3816da22384d712"}
+2026-12-06T14:14:28.8121576Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page14.olean ExplicitD4Page14.lean
+2026-12-06T14:21:36.3765602Z 
+2026-12-06T14:21:36.3777190Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page12.olean", "ExplicitD4Page12.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 498.3130000000001}, "exit": 0, "module": "ExplicitD4Page12", "olean_sha256": "9d01c57e6891e0d45602101ebcceb590d5e00d3fbac083eb651b0967964416cd", "source_sha256": "c08012c6097b0a4587d9af311a7e3e14f23bf4f22d6d3e01a0fc9842e54f09a1"}
+2026-12-06T14:21:36.3780443Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page15.olean ExplicitD4Page15.lean
+2026-12-06T14:22:34.3195504Z 
+2026-12-06T14:22:34.3205448Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page14.olean", "ExplicitD4Page14.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 485.5}, "exit": 0, "module": "ExplicitD4Page14", "olean_sha256": "8e0becdd9b80940eb63c1c5e9d864044ba39e833fab675c3986c37c370ab3399", "source_sha256": "9583c0247ec3f7d95f707ab30e551730fa91a756aab69a2c02ff30e3b29ca9d9"}
+2026-12-06T14:22:34.3209176Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page16.olean ExplicitD4Page16.lean
+2026-12-06T14:22:35.2473712Z 
+2026-12-06T14:22:35.2484627Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page13.olean", "ExplicitD4Page13.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 487.1089999999999}, "exit": 0, "module": "ExplicitD4Page13", "olean_sha256": "4520d9ada7bfca0cb177dba09201c93b74ba50bddd57e343937454db403a4ff3", "source_sha256": "fef8c285f51dff70a07aada67d1decabed605df5a94675ad5c0bb2f37f386f36"}
+2026-12-06T14:22:35.2488734Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page17.olean ExplicitD4Page17.lean
+2026-12-06T14:29:51.9826039Z 
+2026-12-06T14:29:51.9838184Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page15.olean", "ExplicitD4Page15.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 495.6089999999999}, "exit": 0, "module": "ExplicitD4Page15", "olean_sha256": "ca71b220be8a4560e60bbfc9e2958c04a0d48cfb1ead06f16d5d1fe79aaa575c", "source_sha256": "570ff9252a537af64570c75150c874542f18636e415cba8bb851f45dac976380"}
+2026-12-06T14:29:51.9841813Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Page18.olean ExplicitD4Page18.lean
+2026-12-06T14:30:32.8477014Z 
+2026-12-06T14:30:32.8488923Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page16.olean", "ExplicitD4Page16.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 478.53200000000015}, "exit": 0, "module": "ExplicitD4Page16", "olean_sha256": "9478f32530678d28d0db050d725966a9635dfeba925e410ba337c895350777b3", "source_sha256": "1b93458edab4c30a28602e12906ff46f140151f9a431790d14d7b918af3d0a3c"}
+2026-12-06T14:31:23.3121726Z 
+2026-12-06T14:31:23.3130960Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page17.olean", "ExplicitD4Page17.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 528.0619999999999}, "exit": 0, "module": "ExplicitD4Page17", "olean_sha256": "40af46e05278edf9f1044f27562ace497ba03faee4f67166ef1c7d470a6a20f9", "source_sha256": "9fd68ff53ed0c4ea62cacf17353d1f1641c9c069671fd6329074d0814ff1fbc6"}
+2026-12-06T14:34:07.1959916Z 
+2026-12-06T14:34:07.1969968Z W402_PAGE_RESULT {"accepted": true, "axioms": {}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Page18.olean", "ExplicitD4Page18.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "seconds": 255.21900000000005}, "exit": 0, "module": "ExplicitD4Page18", "olean_sha256": "367b6c1b3a5ac755b8027671cd4b4dc1e0545badb836685f894e26b971a08300", "source_sha256": "5872cdefcda214d1ba06f916540c1e3bb778deca0f3711abf9a51d2b47ab3d1e"}
+2026-12-06T14:34:07.1973457Z D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin\lean.exe -j1 -o ExplicitD4Join.olean ExplicitD4Join.lean
+2026-12-06T14:34:13.3087692Z 'Erdos64BoundedCycles.LocalDistance4.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T14:34:13.3088139Z 
+2026-12-06T14:34:13.3098665Z W402_PAGE_RESULT {"accepted": true, "axioms": {"Erdos64BoundedCycles.LocalDistance4.complete": ["propext", "Classical.choice", "Quot.sound"]}, "command": {"arguments": ["D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe", "-j1", "-o", "ExplicitD4Join.olean", "ExplicitD4Join.lean"], "cwd": "D:\\a\\math-work\\math-work\\replay", "exit": 0, "raw_output_sha256": "a90620b24c42ff64ed0c5569e76da88d07a05d40d103df774e52aafc009a724f", "seconds": 6.108999999999924}, "exit": 0, "module": "ExplicitD4Join", "olean_sha256": "462e1518f69cf6832f3e1f2a2c76e08e7fe90cd6cd67ecd712ab09ddafbc3aed", "source_sha256": "7e2976d5410742f9af81cfc3d2f5a7df636064844c754c88849cee3189de0c25"}
+2026-12-06T14:34:13.7545926Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T14:34:13.7546465Z with:
+2026-12-06T14:34:13.7546717Z   name: w402-complete-distance-4-47643556569
+2026-12-06T14:34:13.7547345Z   path: replay/receipts
+replay/*.lean
+replay/*.olean*
+replay/*.ir
+replay/*.ilean
+
+2026-12-06T14:34:13.7547728Z   retention-days: 30
+2026-12-06T14:34:13.7547996Z   if-no-files-found: warn
+2026-12-06T14:34:13.7548249Z   compression-level: 6
+2026-12-06T14:34:13.7548474Z   overwrite: false
+2026-12-06T14:34:13.7548703Z   include-hidden-files: false
+2026-12-06T14:34:13.7548939Z env:
+2026-12-06T14:34:13.7549140Z   PYTHONUTF8: 1
+2026-12-06T14:34:13.7549361Z   PYTHONIOENCODING: utf-8
+2026-12-06T14:34:13.7549673Z   W402_LEAN_BIN: D:\a\_temp\w402-pinned-lean\lean-4.33.1-windows\bin
+2026-12-06T14:34:13.7550198Z ##[endgroup]
+2026-12-06T14:34:14.1870007Z (node:6900) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T14:34:14.1870639Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T14:34:14.2366272Z With the provided path, there will be 153 files uploaded
+2026-12-06T14:34:14.2370651Z Artifact name is valid!
+2026-12-06T14:34:14.2371684Z Root directory input is valid!
+2026-12-06T14:34:14.4940931Z Beginning upload of artifact content to blob storage
+2026-12-06T14:34:14.8423195Z (node:6900) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T14:34:14.9921270Z Uploaded bytes 2630914
+2026-12-06T14:34:15.0122812Z Finished uploading artifact content to blob storage!
+2026-12-06T14:34:15.0124049Z SHA256 digest of uploaded artifact zip is 77bb6edcbeb6e63a1ec7df1ff71ca029949d8edb060c233ee717d20bc5b2fa39
+2026-12-06T14:34:15.0125693Z Finalizing artifact upload
+2026-12-06T14:34:15.3454112Z Artifact w402-complete-distance-4-47643556569.zip successfully finalized. Artifact ID 15993081184
+2026-12-06T14:34:15.3455095Z Artifact w402-complete-distance-4-47643556569 has been successfully uploaded! Final size is 2630914 bytes. Artifact ID is 15993081184
+2026-12-06T14:34:15.3468324Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47643556569/artifacts/15993081184
+2026-12-06T14:34:15.3827553Z Post job cleanup.
+2026-12-06T14:34:15.5185250Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T14:34:15.6102821Z git version 2.56.1.windows.1
+2026-12-06T14:34:15.6153152Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\4bc263f4-e30f-4bcf-8b8e-374b1d350cb2\.gitconfig'
+2026-12-06T14:34:15.6172305Z Temporarily overriding HOME='D:\a\_temp\4bc263f4-e30f-4bcf-8b8e-374b1d350cb2' before making global git config changes
+2026-12-06T14:34:15.6173328Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T14:34:15.6181637Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\mathlib
+2026-12-06T14:34:15.6509880Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T14:34:15.6810211Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T14:34:16.1708402Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T14:34:16.2015635Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T14:34:16.6728260Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T14:34:16.7027191Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T14:34:17.2084651Z Post job cleanup.
+2026-12-06T14:34:17.3402972Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T14:34:17.3679086Z git version 2.56.1.windows.1
+2026-12-06T14:34:17.3727220Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\a4a1e96d-7426-48eb-bfb2-c155c8e2c509\.gitconfig'
+2026-12-06T14:34:17.3743470Z Temporarily overriding HOME='D:\a\_temp\a4a1e96d-7426-48eb-bfb2-c155c8e2c509' before making global git config changes
+2026-12-06T14:34:17.3744269Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T14:34:17.3753101Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work
+2026-12-06T14:34:17.4059788Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T14:34:17.4355289Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T14:34:17.9105604Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T14:34:17.9411280Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T14:34:18.4002209Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T14:34:18.4296555Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T14:34:18.9175717Z Cleaning up orphan processes
+2026-12-06T14:34:18.9671561Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
