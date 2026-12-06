@@ -111,6 +111,36 @@ theorem joined_correct (mask width : ℕ) (whole : ℤ) (positive negative : Lis
   rw [prefix_append, prefix_merge, constant_events, constant_events]
   simp [prefixSum,P] <;> ring
 
+
+theorem cast_sum (f : ℕ → ℕ) (xs : List ℕ) :
+    (xs.map (fun n => (f n : ℤ))).sum = ((xs.map f).sum : ℤ) := by
+  induction xs with
+  | nil => simp
+  | cons n xs ih => simp [ih]
+
+theorem reversed_sum (mask : ℕ) (project : ℕ → ℕ) (xs : List ℕ) :
+    ((xs.reverse.map project).map (fun q => (chunk mask q : ℤ))).sum =
+      ((xs.map (fun n => chunk mask (project n))).sum : ℤ) := by
+  simp only [List.map_reverse, List.sum_reverse, List.map_map]
+  exact cast_sum (fun n => chunk mask (project n)) xs
+
+/-- Replace the two calls of the donor's weighted rank sweep, for any input ordering. -/
+include spec in
+theorem joined_weighted (mask width positiveCount negativeCount : ℕ)
+    (project : ℕ → ℕ) (positive negative : List ℕ) (zero : chunk mask 0 = 0) :
+    joined chunk limit mask width ((positiveCount : ℤ) - negativeCount)
+      (positive.reverse.map project) (negative.reverse.map project) =
+      (weighted chunk limit mask width positiveCount project positive : ℤ) -
+        weighted chunk limit mask width negativeCount project negative := by
+  rw [joined_correct chunk limit spec _ _ _ _ _ zero,
+      weighted_correct chunk limit spec mask width positiveCount project positive,
+      weighted_correct chunk limit spec mask width negativeCount project negative,
+      reversed_sum chunk, reversed_sum chunk]
+  push_cast
+  ring
+
+#print axioms joined_weighted
+
 #print axioms prefix_merge
 #print axioms difference_eq
 #print axioms integrate_eq
