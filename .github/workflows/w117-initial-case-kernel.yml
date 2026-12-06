@@ -1,0 +1,177 @@
+name: W117 independently check six original historical initial cases
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-initial-case-kernel.yml']
+permissions:
+  contents: write
+concurrency:
+  group: w117-initial-case-kernel
+  cancel-in-progress: false
+env:
+  MATH_DIR: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      source_commit: ${{ steps.persist.outputs.source_commit }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - name: Confirm existing canonical lane and replay six exact initial cases
+        run: |
+          set -euo pipefail
+          git fetch --quiet --no-tags --depth=1 origin agent-operations
+          git show FETCH_HEAD:research/agent-operations/CONTROL.json > "$RUNNER_TEMP/w117-initial-small-control.json"
+          python3 - "$RUNNER_TEMP/w117-initial-small-control.json" <<'PY'
+          import json,pathlib,sys
+          task=json.loads(pathlib.Path(sys.argv[1]).read_text())["tasks"]["lefttosolve:Green14.W_3_17.R1.H1.R1.H4"]
+          assert task["run_id"]=="green17-h4-cont-3a5d" and task["phase"]=="work"
+          PY
+          python3 "$MATH_DIR/verification/initial-case-kernels/verify.py" --emit
+      - name: Publish immutable numerically replayed sources and manifest
+        id: persist
+        run: |
+          set -euo pipefail
+          dest="$MATH_DIR/verification/initial-case-kernels"
+          branch=refs/heads/research/math-fleet/w117
+          export GIT_INDEX_FILE="$RUNNER_TEMP/w117-initial-small-source-index"
+          for attempt in {1..12}; do
+            git fetch --quiet --no-tags --depth=1 origin "$branch"
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+            for f in "$dest/"InitialCase*.lean "$dest/replay-manifest.json"; do
+              blob=$(git hash-object -w "$f")
+              if old=$(git rev-parse --verify "$parent:$f" 2>/dev/null); then
+                test "$old" = "$blob"
+              else
+                git update-index --add --cacheinfo "100644,$blob,$f"
+              fi
+            done
+            tree=$(git write-tree)
+            if [[ "$tree" == "$(git show -s --format=%T "$parent")" ]]; then
+              echo "source_commit=$parent" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            commit=$(git -c user.name='Math Fleet W117' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$parent" -m 'W117: preserve independently replayed six independently replayed initial case sources')
+            if git push --quiet origin "$commit:$branch"; then
+              echo "source_commit=$commit" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
+  prove:
+    needs: generate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.generate.outputs.source_commit }}
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake exe cache get Mathlib.Tactic
+      - name: Check assigned independent modules and record actual axioms
+        env:
+          SHARD: ${{ matrix.shard }}
+          SOURCE_COMMIT: ${{ needs.generate.outputs.source_commit }}
+        run: |
+          set -euo pipefail
+          math="$PWD/evidence/$MATH_DIR"
+          dest="$math/verification/initial-case-kernels"
+          out="$RUNNER_TEMP/w117-initial-small-receipts"
+          mkdir -p "$out"
+          python3 - "$dest" "$SHARD" > "$RUNNER_TEMP/w117-initial-small-module-list" <<'PY'
+          import hashlib,json,pathlib,sys
+          d=pathlib.Path(sys.argv[1]); s=int(sys.argv[2])
+          m=json.loads((d/"replay-manifest.json").read_text())
+          for i,row in enumerate(m["modules"]):
+              p=d/row["name"]
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==row["sha256"]
+              if i%6==s: print(p.stem)
+          PY
+          cp "$math/"{KernelBridge,ResidualCases}.lean "$math/coverage/CaseTree.lean" "$math/sparse/SparseCore.lean" formal/
+          cp "$math/frontier/historical-cover/HistoricalMultiCore.lean" formal/
+          cp "$dest/"InitialCase*.lean formal/
+          cd formal
+          for module in KernelBridge ResidualCases CaseTree SparseCore HistoricalMultiCore; do
+            lake env bash -c 'export LEAN_PATH="$PWD:${LEAN_PATH:-}"; lean -DwarningAsError=true -o "$1.olean" "$1.lean"' _ "$module"
+          done
+          while read -r module; do
+            report="$out/$module.receipt"
+            echo "worker=$SOURCE_COMMIT dependency=9097e2f90e66d2f6244209cb1c07f7120d17ec53 run=$GITHUB_RUN_ID shard=$SHARD" > "$report"
+            lean --version >> "$report"
+            printf '%s\n' "lake env bash -c 'export LEAN_PATH=\$PWD:\${LEAN_PATH:-}; lean -DwarningAsError=true -o $module.olean $module.lean'" >> "$report"
+            lake env bash -c 'export LEAN_PATH="$PWD:${LEAN_PATH:-}"; lean -DwarningAsError=true -o "$1.olean" "$1.lean"' _ "$module" 2>&1 | tee -a "$report"
+            python3 "$math/sparse/check_axioms.py" "$report" excludes
+            sha256sum "$module.lean" "$module.olean" >> "$report"
+            echo exit_status=0 >> "$report"
+          done < "$RUNNER_TEMP/w117-initial-small-module-list"
+      - name: Preserve only actual accepted receipts without force
+        if: always()
+        env:
+          SOURCE_COMMIT: ${{ needs.generate.outputs.source_commit }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          cd evidence
+          out="$RUNNER_TEMP/w117-initial-small-receipts"
+          test -d "$out" || exit 0
+          dest="$MATH_DIR/verification/initial-case-kernels"
+          branch=refs/heads/research/math-fleet/w117
+          export GIT_INDEX_FILE="$RUNNER_TEMP/w117-initial-small-receipt-index"
+          shopt -s nullglob
+          for attempt in {1..12}; do
+            git fetch --quiet --no-tags --depth=1 origin "$branch"
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+            for f in "$out/"*.receipt; do
+              grep -qx exit_status=0 "$f" || continue
+              name=$(basename "$f")
+              src="${name%.receipt}.lean"
+              test "$(git rev-parse "$parent:$dest/$src")" = "$(git rev-parse "$SOURCE_COMMIT:$dest/$src")"
+              blob=$(git hash-object -w "$f")
+              if old=$(git rev-parse --verify "$parent:$dest/$name" 2>/dev/null); then
+                test "$old" = "$blob"
+              else
+                git update-index --add --cacheinfo "100644,$blob,$dest/$name"
+              fi
+            done
+            tree=$(git write-tree)
+            if [[ "$tree" == "$(git show -s --format=%T "$parent")" ]]; then exit 0; fi
+            commit=$(git -c user.name='Math Fleet W117' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$parent" -m "W117: preserve actual initial-small shard $SHARD ordinary Lean receipts")
+            if git push --quiet origin "$commit:$branch"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-initial-small-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/w117-initial-small-receipts/
+          retention-days: 30
