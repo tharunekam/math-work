@@ -1,6 +1,8 @@
 import FormalConjectures.Other.Rule30
 import FourPareto
 
+/-! Weighted four-column estimates for the registered singleton orbit under a center balance hypothesis. -/
+
 namespace Rule30
 
 theorem fourColumn_of_center_balance (n E : Nat)

@@ -76,7 +76,7 @@ theorem small_iff_blocks (S : Nat → Int) (A : Nat → Nat → Int)
         change Q*|S b|≤E+(b:Int) at ih
         change Q*|A (k₀+l) b|≤(b:Int) at bound
         change Q*|S b+A (k₀+l) b|≤E+((b+b:Nat):Int)
-        rw [Int.ofNat_add]
+        push_cast
         nlinarith
     refine ⟨max (2^k₀) E.toNat,?_⟩
     intro n hn

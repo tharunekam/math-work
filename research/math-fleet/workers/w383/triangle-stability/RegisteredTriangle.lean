@@ -1,6 +1,8 @@
 import FormalConjectures.Other.Rule30
 import UniformTriangle
 
+/-! Uniform moving-triangle defect and white-count estimates specialized to the registered singleton orbit. -/
+
 namespace Rule30
 
 theorem triangle_defects_diverge (m : Nat) :

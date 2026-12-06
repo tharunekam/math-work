@@ -1,6 +1,8 @@
 import W383Registered
 import CubeDegree
 
+/-! An unsigned cube-boundary degree estimate implies the registered center-density discrepancy bound. -/
+
 namespace Rule30Cube
 
 private theorem sign_equals (b : Bool) : Rule30DyadicAnd.sign b =

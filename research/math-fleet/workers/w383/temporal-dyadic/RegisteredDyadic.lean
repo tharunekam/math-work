@@ -1,6 +1,8 @@
 import W383Registered
 import DyadicBlocks
 
+/-! The registered center-density discrepancy is equivalent to cancellation on dyadic nonlinear blocks. -/
+
 namespace Rule30DyadicAnd
 
 private theorem actual_sum (n : Nat) :
