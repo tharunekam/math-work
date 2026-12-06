@@ -36,7 +36,7 @@ theorem shorten_through_eighteen
     simpa only [Fintype.card_fin] using Fintype.card_le_of_injective f f.injective
   obtain ⟨a,b,distinct,degrees⟩ := mark_two G M (by omega) few ordinary
   obtain ⟨d,positive,bounded,nine,ten,u,v,pair,xs,placed⟩ := place_bounded_ring G distinct cap ring
-  apply tables (Fintype.card V) lower cap d positive bounded nine ten V G u v xs rfl floor _ placed
+  refine tables (Fintype.card V) lower cap d positive bounded nine ten V G u v xs rfl floor ?_ placed
   intro w first second
   rcases pair with h | h
   · exact degrees w (h.1 ▸ first) (h.2 ▸ second)
