@@ -9,6 +9,9 @@ The input is the published list at commit 6fedd3ab463a70e52061ebc0b04832ad19fd2e
 | Published inputs with two-torsion translates | 579,054 | 36,275 | 1,109 | 87 | 10 | 1 | 0 |
 | Including doubles, sums and differences | 985,110 | 43,615 | 1,127 | 87 | 10 | 1 | 0 |
 
+
+The earlier W10 census searched the listed integral abscissas. The W122 generator searches treated finite Mordell–Weil group balls and used the rational-gcd bound for pairs, including an independent recovery of the five inputs on \((1,5,26)\). The present census uses the full 101,772-curve split population, augments the integral-point lists by every signed pair and double, and applies the common-origin gcd bound to entire subsets through size six. [Earlier generator census](../cremona-generators/Cremona.md) · [Earlier two-point gcd sieve](../cremona-upper-rank-two/README.md)
+
 ## A common origin for several coordinates
 
 Use the abscissa on a monic real cubic and normalize its rational branch roots to \(0<p<q\), with the first root at zero. In an increasing chart the origin is a rational \(u>q\). A positive target coordinate \(x\) corresponds to \(T>u\), and the three ratios \((T-e)/(u-e)\), \(e=0,p,q\), must be the integers \(1+a_ix\). In a decreasing affine chart all positive target points would lie below the least source root, where the monic cubic is negative. A different branch point at infinity is covered by translation by a rational point of order two. The pools are closed under all those translations.
