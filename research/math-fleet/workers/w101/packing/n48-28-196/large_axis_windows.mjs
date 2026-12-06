@@ -1,11 +1,12 @@
 import {readFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
+import {prefixEnergy} from "./prefix_energy.mjs";
 import {stripeMasks} from "./stripe_masks.mjs";
 import {realizeAxis} from "../n51-diagonal/two_fixed_boundary_projections.mjs";
 
 // Enumerate all first-axis interval schedules whose starts lie in the given
 // windows. A separate skyline reconstruction leaves the other axis free.
-export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels=[],stripes=true,hintOrder=false,orderSeed=1}={}) {
+export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels=[],stripes=true,hintOrder=false,orderSeed=1,energy=true,cacheLimit=60000}={}) {
   if(!Number.isSafeInteger(side)||side<1||!Number.isSafeInteger(radius)||radius<0||
       !["x","y"].includes(axis)||!Number.isSafeInteger(budget)||budget<1) throw Error("Invalid bounds");
   const sorted=tiles.slice().sort((a,b)=>b[0]-a[0]);
@@ -44,6 +45,8 @@ export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels
   }):[];
   const widthAt=sorted.map(t=>axis==="x"?t[4]:t[3]);
   const compatible=stripeMasks(labels);
+  const areaPossible=prefixEnergy(side,labels,lo,hi);
+  let energyCuts=0;
   let stripeCuts=0;
   const profiles=new Map([[0n,{sums:1n,small:0,count:0}]]);
   function profile(mask) {
@@ -52,7 +55,7 @@ export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels
     const bit=mask&-mask,k=labels[id.get(bit)], prior=profile(mask^bit);
     const result={sums:(prior.sums|(prior.sums<<BigInt(k))|(prior.sums<<BigInt(k+1)))&cap,
                   small:prior.small+k,count:prior.count+1};
-    if(profiles.size<300000)profiles.set(mask,result);
+    if(profiles.size<cacheLimit)profiles.set(mask,result);
     return result;
   }
   const can=(mask,gap)=>gap>=0&&gap<=side&&!!((profile(mask).sums>>BigInt(gap))&1n);
@@ -102,9 +105,11 @@ export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels
       return false;
     }
     if(!remaining||(remaining&expired[next]))return false;
-    let available=0;
+    let available=0, area=0;
     for(let i=next;i<side;i++){
       available+=releases[i];
+      area+=available;
+      if(energy&&(i+1)%8===0&&!areaPossible(remaining,next,i+1,area)){energyCuts++;return false;}
       const forced=remaining&guaranteed[next][i];
       const optional=remaining&eligibleAcross[i]&~forced,p=profile(forced);
       const rest=available-p.small;
@@ -116,12 +121,12 @@ export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels
     const key=remaining.toString(36)+"/"+next+"/"+String.fromCharCode(...releases.slice(next))+(stripes?"/"+fixedX.toString(36)+"/"+fixedY:"");
     if(dead.has(key))return false;
     const previous=schedules, found=fill(next,releases[next],remaining,remaining,fixedX,fixedY);
-    if(!found&&!limited&&previous===schedules&&dead.size<180000)dead.add(key);
+    if(!found&&!limited&&previous===schedules&&dead.size<cacheLimit)dead.add(key);
     return found;
   }
   fill(0,side,all,all,0n,0);
   return {status:witness?"witness":limited?"partial":"excluded",axis,radius,budget,
-          nodes,fillNodes,schedules,geometryNodes,stripeCuts,subsetProfiles:profiles.size,witness};
+          nodes,fillNodes,schedules,geometryNodes,stripeCuts,energyCuts,subsetProfiles:profiles.size,witness};
 }
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
   const [path,axis,radius,budget]=process.argv.slice(2),record=JSON.parse(readFileSync(path,"utf8"));
