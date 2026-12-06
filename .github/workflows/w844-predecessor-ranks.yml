@@ -1,0 +1,81 @@
+name: Verify the predecessor sums and both Meissel prime-count implications
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths: [.github/workflows/w844-predecessor-ranks.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 100
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      SOURCE_COMMIT: d2a6dfa54da4f09a81a0e44687212ff8704a8a35
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_ARCHIVE_SHA: c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
+    steps:
+      - name: Preserve the canonical source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+          path: work
+          sparse-checkout: research/math-fleet/workers/w844/alternative/meissel
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Verify the native compiler and stage the exact Lean sources
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force results | Out-Null
+          $archive = Join-Path $env:RUNNER_TEMP lean-4.33.1-windows.zip
+          curl.exe --fail --location --retry 3 --output $archive https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip
+          if ($LASTEXITCODE -ne 0) { throw "Lean download failed" }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($digest -ne $env:LEAN_ARCHIVE_SHA) { throw "Lean archive digest mismatch" }
+          $native = Join-Path $env:RUNNER_TEMP w844-lean
+          New-Item -ItemType Directory -Force $native | Out-Null
+          tar -xf $archive -C $native
+          if ($LASTEXITCODE -ne 0) { throw "Lean archive extraction failed" }
+          $compiler = @(Get-ChildItem $native -Filter lean.exe -File -Recurse)
+          if ($compiler.Count -ne 1) { throw "Ambiguous Lean executable" }
+          $compiler[0].Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Remove-Item $archive
+          $src = "work/research/math-fleet/workers/w844/alternative/meissel"
+          $pins = @{BoundedMeissel="ed4280135947cdb25384d020540e53a1191a0530"; SegmentDonor="255197c291a2cf35b79f49c485943a0d67151e51"; PredecessorRanks="122235627bb27fc9afc93a2674ec91c6e177a3ec"}
+          foreach ($m in $pins.Keys) {
+            Copy-Item "$src/$m.lean" "formal/$m.lean"
+            if ((git hash-object "formal/$m.lean") -ne $pins[$m]) { throw "Lean source differs for $m" }
+          }
+          if ((git hash-object "$src/check_modules.py") -ne "a8ccfcc801eac75703733b378811cb88b2f6f957") { throw "Checker source differs" }
+          if ((Get-Content -Raw formal/lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Lean pin mismatch" }
+          $mpin = ((Get-Content -Raw formal/lake-manifest.json | ConvertFrom-Json).packages | Where-Object name -eq mathlib).rev
+          if ($mpin -ne $env:MATHPIN) { throw "Mathlib pin mismatch" }
+      - name: Fetch the exact Mathlib cache and check the rank sums and both endpoint implications
+        working-directory: formal
+        run: |
+          $ErrorActionPreference = 'Stop'
+          lean --version
+          lake exe cache get *> ../results/cache.log
+          if ($LASTEXITCODE -ne 0) { Get-Content ../results/cache.log -Tail 90; throw "Cache resolution failed" }
+          if ((git -C .lake/packages/mathlib rev-parse HEAD) -ne $env:MATHPIN) { throw "Actual Mathlib checkout differs" }
+          lake env python ../work/research/math-fleet/workers/w844/alternative/meissel/check_modules.py ../results BoundedMeissel SegmentDonor PredecessorRanks
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w844-predecessor-ranks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            formal/BoundedMeissel.lean
+            formal/SegmentDonor.lean
+            formal/PredecessorRanks.lean
+            results/
