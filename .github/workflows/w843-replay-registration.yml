@@ -1,10 +1,10 @@
-name: Audit twenty-one W843 ownership transactions and the historical key-order difference
+name: Audit twenty-four W843 ownership transactions and the historical key-order difference
 on:
   push:
     branches: [research/math-fleet/w843]
     paths:
       - '.github/workflows/w843-replay-registration.yml'
-      - 'research/math-fleet/workers/w843/operations/heartbeat-replay-1415.json'
+      - 'research/math-fleet/workers/w843/operations/heartbeat-replay-1649.json'
       - 'research/math-fleet/workers/w843/operations/replay_original.py'
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 -I research/math-fleet/workers/w843/operations/replay_original.py heartbeat-replay-1415.json | tee replay.json
+          python3 -I research/math-fleet/workers/w843/operations/replay_original.py heartbeat-replay-1649.json | tee replay.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w843-verified-registry-replay-${{ github.sha }}
