@@ -48,13 +48,13 @@ theorem four_corners {n : ℕ} (H : SimpleGraph (Vertex n)) (x : Vertex n)
     (edge_le_one H (flip x i) j) (edge_le_one H (flip x j) i)
 
 private lemma sum_flip {n : ℕ} (f : Vertex n → ℤ) (i : Fin n) :
-    (∑ x, f (flip x i)) = ∑ x, f x := by
+    (∑ x, f (NoTwoDegree.flip x i)) = ∑ x, f x := by
   let e : Equiv.Perm (Vertex n) :=
-    { toFun := fun x => flip x i
-      invFun := fun x => flip x i
+    { toFun := fun x => NoTwoDegree.flip x i
+      invFun := fun x => NoTwoDegree.flip x i
       left_inv := fun x => flip_twice x i
       right_inv := fun x => flip_twice x i }
-  exact e.sum_comp f
+  exact Equiv.sum_comp e f
 
 theorem pair_sum {n : ℕ} (H : SimpleGraph (Vertex n)) {i j : Fin n}
     (hne : i ≠ j) :

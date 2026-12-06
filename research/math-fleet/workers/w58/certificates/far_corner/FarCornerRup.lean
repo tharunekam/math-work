@@ -52,6 +52,35 @@ private theorem face_rule (v : Nat → Bool) (a b c d : Nat) (s t u z : Bool)
 private theorem unit_rule (v : Nat → Bool) (a : Nat) (b : Bool)
     (h : v a = b) : Holds v [(a,b)] := ⟨(a,b), by simp, h⟩
 
+
+private theorem face_at (v : Nat → Bool) (ha : around (slot v))
+    (x : Fin 32) (i j : Fin 5) (a b c d : Nat)
+    (legal : i < j ∧ x.val.testBit i.val = false ∧ x.val.testBit j.val = false)
+    (indices : CubeSat.edge 5 i.val x.val = a ∧ CubeSat.edge 5 j.val x.val = b ∧
+      CubeSat.edge 5 j.val (x.val + 2^i.val) = c ∧
+      CubeSat.edge 5 i.val (x.val + 2^j.val) = d) :
+    good (v a) (v b) (v c) (v d) = true := by
+  obtain ⟨ha₁, ha₂, ha₃, ha₄⟩ := indices
+  have hg := ha x i j legal.1 legal.2.1 legal.2.2
+  simpa only [slot, ha₁, ha₂, ha₃, ha₄] using hg
+
+private theorem root_at (v : Nat → Bool) (hr : rootType (slot v))
+    (i : Fin 5) (a : Nat) (b : Bool)
+    (layout : CubeSat.edge 5 i.val 0 = a ∧ decide (i.val < 3) = b) :
+    v a = b := by
+  obtain ⟨h₁, h₂⟩ := layout
+  have hg := hr i
+  simpa only [slot, h₁, h₂] using hg
+
+private theorem cross_at (v : Nat → Bool) (hf : cross (slot v))
+    (i : Fin 3) (u : Fin 2) (a b : Nat)
+    (indices : CubeSat.edge 5 (u.val+3) (2^i.val) = a ∧
+      CubeSat.edge 5 i.val (2^(u.val+3)) = b) :
+    v a = true ∧ v b = true := by
+  obtain ⟨h₁, h₂⟩ := indices
+  have hg := hf i u
+  simpa only [slot, h₁, h₂] using hg
+
 private def c2 : Cl := [(0, false), (16, false), (17, true), (1, true)]
 private def c8 : Cl := [(0, false), (16, false), (17, false), (1, false)]
 private def c20 : Cl := [(4, false), (20, false), (21, true), (5, true)]
@@ -275,452 +304,452 @@ theorem impossible (v : Nat → Bool) (ha : around (slot v))
     (hr : rootType (slot v)) (hf : cross (slot v)) : False := by
   have h2 : Holds v c2 :=
     face_rule v 0 16 17 1 true true false false
-      (ha ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ 0 16 17 1 (by decide +kernel) (by decide +kernel)) (by decide)
   have h8 : Holds v c8 :=
     face_rule v 0 16 17 1 true true true true
-      (ha ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ 0 16 17 1 (by decide +kernel) (by decide +kernel)) (by decide)
   have h20 : Holds v c20 :=
     face_rule v 4 20 21 5 true true false false
-      (ha ⟨8, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨8, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ 4 20 21 5 (by decide +kernel) (by decide +kernel)) (by decide)
   have h26 : Holds v c26 :=
     face_rule v 4 20 21 5 true true true true
-      (ha ⟨8, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨8, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ 4 20 21 5 (by decide +kernel) (by decide +kernel)) (by decide)
   have h38 : Holds v c38 :=
     face_rule v 8 24 25 9 true true false false
-      (ha ⟨16, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨16, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ 8 24 25 9 (by decide +kernel) (by decide +kernel)) (by decide)
   have h44 : Holds v c44 :=
     face_rule v 8 24 25 9 true true true true
-      (ha ⟨16, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨16, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ 8 24 25 9 (by decide +kernel) (by decide +kernel)) (by decide)
   have h54 : Holds v c54 :=
     face_rule v 12 28 29 13 true false false false
-      (ha ⟨24, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨24, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ 12 28 29 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h56 : Holds v c56 :=
     face_rule v 12 28 29 13 true true false false
-      (ha ⟨24, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨24, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ 12 28 29 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h62 : Holds v c62 :=
     face_rule v 12 28 29 13 true true true true
-      (ha ⟨24, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨24, by decide⟩ ⟨0, by decide⟩ ⟨1, by decide⟩ 12 28 29 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h74 : Holds v c74 :=
     face_rule v 0 32 33 2 true true false false
-      (ha ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ 0 32 33 2 (by decide +kernel) (by decide +kernel)) (by decide)
   have h80 : Holds v c80 :=
     face_rule v 0 32 33 2 true true true true
-      (ha ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨0, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ 0 32 33 2 (by decide +kernel) (by decide +kernel)) (by decide)
   have h92 : Holds v c92 :=
     face_rule v 4 36 37 6 true true false false
-      (ha ⟨8, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨8, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ 4 36 37 6 (by decide +kernel) (by decide +kernel)) (by decide)
   have h98 : Holds v c98 :=
     face_rule v 4 36 37 6 true true true true
-      (ha ⟨8, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨8, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ 4 36 37 6 (by decide +kernel) (by decide +kernel)) (by decide)
   have h110 : Holds v c110 :=
     face_rule v 8 40 41 10 true true false false
-      (ha ⟨16, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨16, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ 8 40 41 10 (by decide +kernel) (by decide +kernel)) (by decide)
   have h116 : Holds v c116 :=
     face_rule v 8 40 41 10 true true true true
-      (ha ⟨16, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨16, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ 8 40 41 10 (by decide +kernel) (by decide +kernel)) (by decide)
   have h128 : Holds v c128 :=
     face_rule v 12 44 45 14 true true false false
-      (ha ⟨24, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨24, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ 12 44 45 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h134 : Holds v c134 :=
     face_rule v 12 44 45 14 true true true true
-      (ha ⟨24, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨24, by decide⟩ ⟨0, by decide⟩ ⟨2, by decide⟩ 12 44 45 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h154 : Holds v c154 :=
     face_rule v 1 50 51 5 false true false false
-      (ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 1 50 51 5 (by decide +kernel) (by decide +kernel)) (by decide)
   have h155 : Holds v c155 :=
     face_rule v 1 50 51 5 true true false false
-      (ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 1 50 51 5 (by decide +kernel) (by decide +kernel)) (by decide)
   have h159 : Holds v c159 :=
     face_rule v 1 50 51 5 false true false true
-      (ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 1 50 51 5 (by decide +kernel) (by decide +kernel)) (by decide)
   have h161 : Holds v c161 :=
     face_rule v 1 50 51 5 true true true true
-      (ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 1 50 51 5 (by decide +kernel) (by decide +kernel)) (by decide)
   have h163 : Holds v c163 :=
     face_rule v 2 52 53 6 false true false false
-      (ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 2 52 53 6 (by decide +kernel) (by decide +kernel)) (by decide)
   have h164 : Holds v c164 :=
     face_rule v 2 52 53 6 true true false false
-      (ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 2 52 53 6 (by decide +kernel) (by decide +kernel)) (by decide)
   have h168 : Holds v c168 :=
     face_rule v 2 52 53 6 false true false true
-      (ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 2 52 53 6 (by decide +kernel) (by decide +kernel)) (by decide)
   have h170 : Holds v c170 :=
     face_rule v 2 52 53 6 true true true true
-      (ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 2 52 53 6 (by decide +kernel) (by decide +kernel)) (by decide)
   have h180 : Holds v c180 :=
     face_rule v 8 56 57 12 true false false false
-      (ha ⟨16, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨16, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 8 56 57 12 (by decide +kernel) (by decide +kernel)) (by decide)
   have h184 : Holds v c184 :=
     face_rule v 8 56 57 12 true false true false
-      (ha ⟨16, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨16, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 8 56 57 12 (by decide +kernel) (by decide +kernel)) (by decide)
   have h190 : Holds v c190 :=
     face_rule v 9 58 59 13 false true false false
-      (ha ⟨18, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨18, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 9 58 59 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h192 : Holds v c192 :=
     face_rule v 9 58 59 13 false false true false
-      (ha ⟨18, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨18, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 9 58 59 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h193 : Holds v c193 :=
     face_rule v 9 58 59 13 true false true false
-      (ha ⟨18, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨18, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 9 58 59 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h194 : Holds v c194 :=
     face_rule v 9 58 59 13 false false false true
-      (ha ⟨18, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨18, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 9 58 59 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h196 : Holds v c196 :=
     face_rule v 9 58 59 13 false false true true
-      (ha ⟨18, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨18, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 9 58 59 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h197 : Holds v c197 :=
     face_rule v 9 58 59 13 true true true true
-      (ha ⟨18, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨18, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 9 58 59 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h198 : Holds v c198 :=
     face_rule v 10 60 61 14 true false false false
-      (ha ⟨20, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨20, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 10 60 61 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h199 : Holds v c199 :=
     face_rule v 10 60 61 14 false true false false
-      (ha ⟨20, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨20, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 10 60 61 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h203 : Holds v c203 :=
     face_rule v 10 60 61 14 false false false true
-      (ha ⟨20, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨20, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 10 60 61 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h206 : Holds v c206 :=
     face_rule v 10 60 61 14 true true true true
-      (ha ⟨20, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨20, by decide⟩ ⟨0, by decide⟩ ⟨3, by decide⟩ 10 60 61 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h226 : Holds v c226 :=
     face_rule v 1 66 67 9 false true false false
-      (ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 1 66 67 9 (by decide +kernel) (by decide +kernel)) (by decide)
   have h227 : Holds v c227 :=
     face_rule v 1 66 67 9 true true false false
-      (ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 1 66 67 9 (by decide +kernel) (by decide +kernel)) (by decide)
   have h231 : Holds v c231 :=
     face_rule v 1 66 67 9 false true false true
-      (ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 1 66 67 9 (by decide +kernel) (by decide +kernel)) (by decide)
   have h233 : Holds v c233 :=
     face_rule v 1 66 67 9 true true true true
-      (ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 1 66 67 9 (by decide +kernel) (by decide +kernel)) (by decide)
   have h235 : Holds v c235 :=
     face_rule v 2 68 69 10 false true false false
-      (ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 2 68 69 10 (by decide +kernel) (by decide +kernel)) (by decide)
   have h236 : Holds v c236 :=
     face_rule v 2 68 69 10 true true false false
-      (ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 2 68 69 10 (by decide +kernel) (by decide +kernel)) (by decide)
   have h240 : Holds v c240 :=
     face_rule v 2 68 69 10 false true false true
-      (ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 2 68 69 10 (by decide +kernel) (by decide +kernel)) (by decide)
   have h242 : Holds v c242 :=
     face_rule v 2 68 69 10 true true true true
-      (ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 2 68 69 10 (by decide +kernel) (by decide +kernel)) (by decide)
   have h261 : Holds v c261 :=
     face_rule v 5 74 75 13 true false false false
-      (ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 5 74 75 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h262 : Holds v c262 :=
     face_rule v 5 74 75 13 false true false false
-      (ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 5 74 75 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h263 : Holds v c263 :=
     face_rule v 5 74 75 13 true true false false
-      (ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 5 74 75 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h264 : Holds v c264 :=
     face_rule v 5 74 75 13 false false true false
-      (ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 5 74 75 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h265 : Holds v c265 :=
     face_rule v 5 74 75 13 true false true false
-      (ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 5 74 75 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h266 : Holds v c266 :=
     face_rule v 5 74 75 13 false false false true
-      (ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 5 74 75 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h268 : Holds v c268 :=
     face_rule v 5 74 75 13 false false true true
-      (ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 5 74 75 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h269 : Holds v c269 :=
     face_rule v 5 74 75 13 true true true true
-      (ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨10, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 5 74 75 13 (by decide +kernel) (by decide +kernel)) (by decide)
   have h270 : Holds v c270 :=
     face_rule v 6 76 77 14 true false false false
-      (ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 6 76 77 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h271 : Holds v c271 :=
     face_rule v 6 76 77 14 false true false false
-      (ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 6 76 77 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h272 : Holds v c272 :=
     face_rule v 6 76 77 14 true true false false
-      (ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 6 76 77 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h274 : Holds v c274 :=
     face_rule v 6 76 77 14 true false true false
-      (ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 6 76 77 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h275 : Holds v c275 :=
     face_rule v 6 76 77 14 false false false true
-      (ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 6 76 77 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h276 : Holds v c276 :=
     face_rule v 6 76 77 14 false true false true
-      (ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 6 76 77 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h277 : Holds v c277 :=
     face_rule v 6 76 77 14 false false true true
-      (ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 6 76 77 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h278 : Holds v c278 :=
     face_rule v 6 76 77 14 true true true true
-      (ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨0, by decide⟩ ⟨4, by decide⟩ 6 76 77 14 (by decide +kernel) (by decide +kernel)) (by decide)
   have h290 : Holds v c290 :=
     face_rule v 16 32 34 18 true true false false
-      (ha ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ 16 32 34 18 (by decide +kernel) (by decide +kernel)) (by decide)
   have h296 : Holds v c296 :=
     face_rule v 16 32 34 18 true true true true
-      (ha ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨0, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ 16 32 34 18 (by decide +kernel) (by decide +kernel)) (by decide)
   have h308 : Holds v c308 :=
     face_rule v 20 36 38 22 true true false false
-      (ha ⟨8, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨8, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ 20 36 38 22 (by decide +kernel) (by decide +kernel)) (by decide)
   have h314 : Holds v c314 :=
     face_rule v 20 36 38 22 true true true true
-      (ha ⟨8, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨8, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ 20 36 38 22 (by decide +kernel) (by decide +kernel)) (by decide)
   have h326 : Holds v c326 :=
     face_rule v 24 40 42 26 true true false false
-      (ha ⟨16, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨16, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ 24 40 42 26 (by decide +kernel) (by decide +kernel)) (by decide)
   have h332 : Holds v c332 :=
     face_rule v 24 40 42 26 true true true true
-      (ha ⟨16, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨16, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ 24 40 42 26 (by decide +kernel) (by decide +kernel)) (by decide)
   have h342 : Holds v c342 :=
     face_rule v 28 44 46 30 true false false false
-      (ha ⟨24, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨24, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ 28 44 46 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h344 : Holds v c344 :=
     face_rule v 28 44 46 30 true true false false
-      (ha ⟨24, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨24, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ 28 44 46 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h346 : Holds v c346 :=
     face_rule v 28 44 46 30 true false true false
-      (ha ⟨24, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨24, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ 28 44 46 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h350 : Holds v c350 :=
     face_rule v 28 44 46 30 true true true true
-      (ha ⟨24, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨24, by decide⟩ ⟨1, by decide⟩ ⟨2, by decide⟩ 28 44 46 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h370 : Holds v c370 :=
     face_rule v 17 49 51 21 false true false false
-      (ha ⟨1, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨1, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 17 49 51 21 (by decide +kernel) (by decide +kernel)) (by decide)
   have h377 : Holds v c377 :=
     face_rule v 17 49 51 21 true true true true
-      (ha ⟨1, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨1, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 17 49 51 21 (by decide +kernel) (by decide +kernel)) (by decide)
   have h379 : Holds v c379 :=
     face_rule v 18 52 54 22 false true false false
-      (ha ⟨4, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 18 52 54 22 (by decide +kernel) (by decide +kernel)) (by decide)
   have h386 : Holds v c386 :=
     face_rule v 18 52 54 22 true true true true
-      (ha ⟨4, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 18 52 54 22 (by decide +kernel) (by decide +kernel)) (by decide)
   have h396 : Holds v c396 :=
     face_rule v 24 56 58 28 true false false false
-      (ha ⟨16, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨16, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 24 56 58 28 (by decide +kernel) (by decide +kernel)) (by decide)
   have h400 : Holds v c400 :=
     face_rule v 24 56 58 28 true false true false
-      (ha ⟨16, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨16, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 24 56 58 28 (by decide +kernel) (by decide +kernel)) (by decide)
   have h406 : Holds v c406 :=
     face_rule v 25 57 59 29 false true false false
-      (ha ⟨17, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨17, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 25 57 59 29 (by decide +kernel) (by decide +kernel)) (by decide)
   have h408 : Holds v c408 :=
     face_rule v 25 57 59 29 false false true false
-      (ha ⟨17, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨17, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 25 57 59 29 (by decide +kernel) (by decide +kernel)) (by decide)
   have h410 : Holds v c410 :=
     face_rule v 25 57 59 29 false false false true
-      (ha ⟨17, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨17, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 25 57 59 29 (by decide +kernel) (by decide +kernel)) (by decide)
   have h411 : Holds v c411 :=
     face_rule v 25 57 59 29 false true false true
-      (ha ⟨17, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨17, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 25 57 59 29 (by decide +kernel) (by decide +kernel)) (by decide)
   have h412 : Holds v c412 :=
     face_rule v 25 57 59 29 false false true true
-      (ha ⟨17, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨17, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 25 57 59 29 (by decide +kernel) (by decide +kernel)) (by decide)
   have h413 : Holds v c413 :=
     face_rule v 25 57 59 29 true true true true
-      (ha ⟨17, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨17, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 25 57 59 29 (by decide +kernel) (by decide +kernel)) (by decide)
   have h414 : Holds v c414 :=
     face_rule v 26 60 62 30 true false false false
-      (ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 26 60 62 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h415 : Holds v c415 :=
     face_rule v 26 60 62 30 false true false false
-      (ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 26 60 62 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h417 : Holds v c417 :=
     face_rule v 26 60 62 30 false false true false
-      (ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 26 60 62 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h418 : Holds v c418 :=
     face_rule v 26 60 62 30 true false true false
-      (ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 26 60 62 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h419 : Holds v c419 :=
     face_rule v 26 60 62 30 false false false true
-      (ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 26 60 62 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h420 : Holds v c420 :=
     face_rule v 26 60 62 30 false true false true
-      (ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 26 60 62 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h421 : Holds v c421 :=
     face_rule v 26 60 62 30 false false true true
-      (ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 26 60 62 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h422 : Holds v c422 :=
     face_rule v 26 60 62 30 true true true true
-      (ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨20, by decide⟩ ⟨1, by decide⟩ ⟨3, by decide⟩ 26 60 62 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h442 : Holds v c442 :=
     face_rule v 17 65 67 25 false true false false
-      (ha ⟨1, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨1, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 17 65 67 25 (by decide +kernel) (by decide +kernel)) (by decide)
   have h449 : Holds v c449 :=
     face_rule v 17 65 67 25 true true true true
-      (ha ⟨1, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨1, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 17 65 67 25 (by decide +kernel) (by decide +kernel)) (by decide)
   have h451 : Holds v c451 :=
     face_rule v 18 68 70 26 false true false false
-      (ha ⟨4, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 18 68 70 26 (by decide +kernel) (by decide +kernel)) (by decide)
   have h452 : Holds v c452 :=
     face_rule v 18 68 70 26 true true false false
-      (ha ⟨4, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 18 68 70 26 (by decide +kernel) (by decide +kernel)) (by decide)
   have h458 : Holds v c458 :=
     face_rule v 18 68 70 26 true true true true
-      (ha ⟨4, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 18 68 70 26 (by decide +kernel) (by decide +kernel)) (by decide)
   have h478 : Holds v c478 :=
     face_rule v 21 73 75 29 false true false false
-      (ha ⟨9, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨9, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 21 73 75 29 (by decide +kernel) (by decide +kernel)) (by decide)
   have h479 : Holds v c479 :=
     face_rule v 21 73 75 29 true true false false
-      (ha ⟨9, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨9, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 21 73 75 29 (by decide +kernel) (by decide +kernel)) (by decide)
   have h480 : Holds v c480 :=
     face_rule v 21 73 75 29 false false true false
-      (ha ⟨9, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨9, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 21 73 75 29 (by decide +kernel) (by decide +kernel)) (by decide)
   have h482 : Holds v c482 :=
     face_rule v 21 73 75 29 false false false true
-      (ha ⟨9, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨9, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 21 73 75 29 (by decide +kernel) (by decide +kernel)) (by decide)
   have h485 : Holds v c485 :=
     face_rule v 21 73 75 29 true true true true
-      (ha ⟨9, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨9, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 21 73 75 29 (by decide +kernel) (by decide +kernel)) (by decide)
   have h486 : Holds v c486 :=
     face_rule v 22 76 78 30 true false false false
-      (ha ⟨12, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 22 76 78 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h487 : Holds v c487 :=
     face_rule v 22 76 78 30 false true false false
-      (ha ⟨12, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 22 76 78 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h490 : Holds v c490 :=
     face_rule v 22 76 78 30 true false true false
-      (ha ⟨12, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 22 76 78 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h491 : Holds v c491 :=
     face_rule v 22 76 78 30 false false false true
-      (ha ⟨12, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 22 76 78 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h493 : Holds v c493 :=
     face_rule v 22 76 78 30 false false true true
-      (ha ⟨12, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 22 76 78 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h494 : Holds v c494 :=
     face_rule v 22 76 78 30 true true true true
-      (ha ⟨12, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨12, by decide⟩ ⟨1, by decide⟩ ⟨4, by decide⟩ 22 76 78 30 (by decide +kernel) (by decide +kernel)) (by decide)
   have h514 : Holds v c514 :=
     face_rule v 33 49 53 37 false true false false
-      (ha ⟨1, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨1, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ 33 49 53 37 (by decide +kernel) (by decide +kernel)) (by decide)
   have h521 : Holds v c521 :=
     face_rule v 33 49 53 37 true true true true
-      (ha ⟨1, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨1, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ 33 49 53 37 (by decide +kernel) (by decide +kernel)) (by decide)
   have h523 : Holds v c523 :=
     face_rule v 34 50 54 38 false true false false
-      (ha ⟨2, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ 34 50 54 38 (by decide +kernel) (by decide +kernel)) (by decide)
   have h528 : Holds v c528 :=
     face_rule v 34 50 54 38 false true false true
-      (ha ⟨2, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ 34 50 54 38 (by decide +kernel) (by decide +kernel)) (by decide)
   have h530 : Holds v c530 :=
     face_rule v 34 50 54 38 true true true true
-      (ha ⟨2, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ 34 50 54 38 (by decide +kernel) (by decide +kernel)) (by decide)
   have h540 : Holds v c540 :=
     face_rule v 40 56 60 44 true false false false
-      (ha ⟨16, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨16, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ 40 56 60 44 (by decide +kernel) (by decide +kernel)) (by decide)
   have h544 : Holds v c544 :=
     face_rule v 40 56 60 44 true false true false
-      (ha ⟨16, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨16, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ 40 56 60 44 (by decide +kernel) (by decide +kernel)) (by decide)
   have h550 : Holds v c550 :=
     face_rule v 41 57 61 45 false true false false
-      (ha ⟨17, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨17, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ 41 57 61 45 (by decide +kernel) (by decide +kernel)) (by decide)
   have h557 : Holds v c557 :=
     face_rule v 41 57 61 45 true true true true
-      (ha ⟨17, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨17, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ 41 57 61 45 (by decide +kernel) (by decide +kernel)) (by decide)
   have h559 : Holds v c559 :=
     face_rule v 42 58 62 46 false true false false
-      (ha ⟨18, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨18, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ 42 58 62 46 (by decide +kernel) (by decide +kernel)) (by decide)
   have h566 : Holds v c566 :=
     face_rule v 42 58 62 46 true true true true
-      (ha ⟨18, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨18, by decide⟩ ⟨2, by decide⟩ ⟨3, by decide⟩ 42 58 62 46 (by decide +kernel) (by decide +kernel)) (by decide)
   have h586 : Holds v c586 :=
     face_rule v 33 65 69 41 false true false false
-      (ha ⟨1, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨1, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ 33 65 69 41 (by decide +kernel) (by decide +kernel)) (by decide)
   have h593 : Holds v c593 :=
     face_rule v 33 65 69 41 true true true true
-      (ha ⟨1, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨1, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ 33 65 69 41 (by decide +kernel) (by decide +kernel)) (by decide)
   have h595 : Holds v c595 :=
     face_rule v 34 66 70 42 false true false false
-      (ha ⟨2, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ 34 66 70 42 (by decide +kernel) (by decide +kernel)) (by decide)
   have h602 : Holds v c602 :=
     face_rule v 34 66 70 42 true true true true
-      (ha ⟨2, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ 34 66 70 42 (by decide +kernel) (by decide +kernel)) (by decide)
   have h622 : Holds v c622 :=
     face_rule v 37 73 77 45 false true false false
-      (ha ⟨9, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨9, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ 37 73 77 45 (by decide +kernel) (by decide +kernel)) (by decide)
   have h629 : Holds v c629 :=
     face_rule v 37 73 77 45 true true true true
-      (ha ⟨9, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨9, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ 37 73 77 45 (by decide +kernel) (by decide +kernel)) (by decide)
   have h631 : Holds v c631 :=
     face_rule v 38 74 78 46 false true false false
-      (ha ⟨10, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨10, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ 38 74 78 46 (by decide +kernel) (by decide +kernel)) (by decide)
   have h638 : Holds v c638 :=
     face_rule v 38 74 78 46 true true true true
-      (ha ⟨10, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨10, by decide⟩ ⟨2, by decide⟩ ⟨4, by decide⟩ 38 74 78 46 (by decide +kernel) (by decide +kernel)) (by decide)
   have h653 : Holds v c653 :=
     face_rule v 48 64 72 56 false false false true
-      (ha ⟨0, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨0, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ 48 64 72 56 (by decide +kernel) (by decide +kernel)) (by decide)
   have h655 : Holds v c655 :=
     face_rule v 48 64 72 56 false false true true
-      (ha ⟨0, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨0, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ 48 64 72 56 (by decide +kernel) (by decide +kernel)) (by decide)
   have h659 : Holds v c659 :=
     face_rule v 49 65 73 57 true true false false
-      (ha ⟨1, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨1, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ 49 65 73 57 (by decide +kernel) (by decide +kernel)) (by decide)
   have h665 : Holds v c665 :=
     face_rule v 49 65 73 57 true true true true
-      (ha ⟨1, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨1, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ 49 65 73 57 (by decide +kernel) (by decide +kernel)) (by decide)
   have h668 : Holds v c668 :=
     face_rule v 50 66 74 58 true true false false
-      (ha ⟨2, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ 50 66 74 58 (by decide +kernel) (by decide +kernel)) (by decide)
   have h674 : Holds v c674 :=
     face_rule v 50 66 74 58 true true true true
-      (ha ⟨2, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨2, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ 50 66 74 58 (by decide +kernel) (by decide +kernel)) (by decide)
   have h677 : Holds v c677 :=
     face_rule v 51 67 75 59 true true false false
-      (ha ⟨3, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨3, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ 51 67 75 59 (by decide +kernel) (by decide +kernel)) (by decide)
   have h686 : Holds v c686 :=
     face_rule v 52 68 76 60 true true false false
-      (ha ⟨4, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ 52 68 76 60 (by decide +kernel) (by decide +kernel)) (by decide)
   have h692 : Holds v c692 :=
     face_rule v 52 68 76 60 true true true true
-      (ha ⟨4, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨4, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ 52 68 76 60 (by decide +kernel) (by decide +kernel)) (by decide)
   have h701 : Holds v c701 :=
     face_rule v 53 69 77 61 true true true true
-      (ha ⟨5, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨5, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ 53 69 77 61 (by decide +kernel) (by decide +kernel)) (by decide)
   have h704 : Holds v c704 :=
     face_rule v 54 70 78 62 true true false false
-      (ha ⟨6, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨6, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ 54 70 78 62 (by decide +kernel) (by decide +kernel)) (by decide)
   have h710 : Holds v c710 :=
     face_rule v 54 70 78 62 true true true true
-      (ha ⟨6, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ (by decide) (by decide) (by decide)) (by decide)
+      (face_at v ha ⟨6, by decide⟩ ⟨3, by decide⟩ ⟨4, by decide⟩ 54 70 78 62 (by decide +kernel) (by decide +kernel)) (by decide)
   have h720 : Holds v c720 :=
-    unit_rule v 0 true (hr ⟨0, by decide⟩)
+    unit_rule v 0 true (root_at v hr ⟨0, by decide⟩ 0 true (by decide +kernel))
   have h721 : Holds v c721 :=
-    unit_rule v 16 true (hr ⟨1, by decide⟩)
+    unit_rule v 16 true (root_at v hr ⟨1, by decide⟩ 16 true (by decide +kernel))
   have h722 : Holds v c722 :=
-    unit_rule v 32 true (hr ⟨2, by decide⟩)
+    unit_rule v 32 true (root_at v hr ⟨2, by decide⟩ 32 true (by decide +kernel))
   have h723 : Holds v c723 :=
-    unit_rule v 48 false (hr ⟨3, by decide⟩)
+    unit_rule v 48 false (root_at v hr ⟨3, by decide⟩ 48 false (by decide +kernel))
   have h724 : Holds v c724 :=
-    unit_rule v 64 false (hr ⟨4, by decide⟩)
+    unit_rule v 64 false (root_at v hr ⟨4, by decide⟩ 64 false (by decide +kernel))
   have h725 : Holds v c725 :=
-    unit_rule v 49 true (hf ⟨0, by decide⟩ ⟨0, by decide⟩).1
+    unit_rule v 49 true (cross_at v hf ⟨0, by decide⟩ ⟨0, by decide⟩ 49 4 (by decide +kernel)).1
   have h726 : Holds v c726 :=
-    unit_rule v 4 true (hf ⟨0, by decide⟩ ⟨0, by decide⟩).2
+    unit_rule v 4 true (cross_at v hf ⟨0, by decide⟩ ⟨0, by decide⟩ 49 4 (by decide +kernel)).2
   have h727 : Holds v c727 :=
-    unit_rule v 65 true (hf ⟨0, by decide⟩ ⟨1, by decide⟩).1
+    unit_rule v 65 true (cross_at v hf ⟨0, by decide⟩ ⟨1, by decide⟩ 65 8 (by decide +kernel)).1
   have h728 : Holds v c728 :=
-    unit_rule v 8 true (hf ⟨0, by decide⟩ ⟨1, by decide⟩).2
+    unit_rule v 8 true (cross_at v hf ⟨0, by decide⟩ ⟨1, by decide⟩ 65 8 (by decide +kernel)).2
   have h729 : Holds v c729 :=
-    unit_rule v 50 true (hf ⟨1, by decide⟩ ⟨0, by decide⟩).1
+    unit_rule v 50 true (cross_at v hf ⟨1, by decide⟩ ⟨0, by decide⟩ 50 20 (by decide +kernel)).1
   have h730 : Holds v c730 :=
-    unit_rule v 20 true (hf ⟨1, by decide⟩ ⟨0, by decide⟩).2
+    unit_rule v 20 true (cross_at v hf ⟨1, by decide⟩ ⟨0, by decide⟩ 50 20 (by decide +kernel)).2
   have h731 : Holds v c731 :=
-    unit_rule v 66 true (hf ⟨1, by decide⟩ ⟨1, by decide⟩).1
+    unit_rule v 66 true (cross_at v hf ⟨1, by decide⟩ ⟨1, by decide⟩ 66 24 (by decide +kernel)).1
   have h732 : Holds v c732 :=
-    unit_rule v 24 true (hf ⟨1, by decide⟩ ⟨1, by decide⟩).2
+    unit_rule v 24 true (cross_at v hf ⟨1, by decide⟩ ⟨1, by decide⟩ 66 24 (by decide +kernel)).2
   have h733 : Holds v c733 :=
-    unit_rule v 52 true (hf ⟨2, by decide⟩ ⟨0, by decide⟩).1
+    unit_rule v 52 true (cross_at v hf ⟨2, by decide⟩ ⟨0, by decide⟩ 52 36 (by decide +kernel)).1
   have h734 : Holds v c734 :=
-    unit_rule v 36 true (hf ⟨2, by decide⟩ ⟨0, by decide⟩).2
+    unit_rule v 36 true (cross_at v hf ⟨2, by decide⟩ ⟨0, by decide⟩ 52 36 (by decide +kernel)).2
   have h735 : Holds v c735 :=
-    unit_rule v 68 true (hf ⟨2, by decide⟩ ⟨1, by decide⟩).1
+    unit_rule v 68 true (cross_at v hf ⟨2, by decide⟩ ⟨1, by decide⟩ 68 40 (by decide +kernel)).1
   have h736 : Holds v c736 :=
-    unit_rule v 40 true (hf ⟨2, by decide⟩ ⟨1, by decide⟩).2
+    unit_rule v 40 true (cross_at v hf ⟨2, by decide⟩ ⟨1, by decide⟩ 68 40 (by decide +kernel)).2
   have h737 : Holds v c737 :=
     entails v c737 [c180, c184] (by decide +kernel)
       ⟨h180, h184, trivial⟩

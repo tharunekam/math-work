@@ -42,13 +42,13 @@ theorem face_count {n : ℕ} (H : SimpleGraph (Fin n → Bool))
     (edge_le_one H (flip x i) j) (edge_le_one H (flip x j) i)
 
 private lemma sum_flip {n : ℕ} (f : (Fin n → Bool) → ℕ) (i : Fin n) :
-    (∑ x, f (flip x i)) = ∑ x, f x := by
+    (∑ x, f (NoTwoDegree.flip x i)) = ∑ x, f x := by
   let e : Equiv.Perm (Fin n → Bool) :=
-    { toFun := fun x => flip x i
-      invFun := fun x => flip x i
+    { toFun := fun x => NoTwoDegree.flip x i
+      invFun := fun x => NoTwoDegree.flip x i
       left_inv := fun x => flip_twice x i
       right_inv := fun x => flip_twice x i }
-  exact e.sum_comp f
+  exact Equiv.sum_comp e f
 
 /-- The unnormalized derivative prediction identity, before imposing square-freeness. -/
 theorem pair_sum {n : ℕ} (H : SimpleGraph (Fin n → Bool)) {i j : Fin n} (hij : i ≠ j) :
