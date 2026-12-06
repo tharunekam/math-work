@@ -1,0 +1,32 @@
+{
+  "status": "All normalized upper certificates and the lower residue witness passed the independent exact integer verifier. Canonical Lean run pending.",
+  "upper": {
+    "generator": "node ../finite-next/make-dual-tree.mjs 103 282",
+    "normalized_profiles": 15,
+    "bytes": 1628322,
+    "sha256": "a1c21f5c9b905654942ef9a8462d84fc23524a547442711306250cf4c1b03a0e",
+    "complete_profile_check": {
+      "splits": 294,
+      "leaves": 3931,
+      "arms": 4210,
+      "total_mass": 6382999,
+      "least_margin": 1,
+      "max_weight": 35154,
+      "deepest_split": 8
+    }
+  },
+  "lower": {
+    "interiors": 281,
+    "unit_endpoints": [
+      "3862495992048531879419170990527795990361",
+      "3862495992048531879419170990527795990643"
+    ],
+    "prime_index": 27,
+    "source_line": 986
+  },
+  "replay": [
+    "python3 -I ../finite-next/assemble-profiles.py . /tmp/certificate103.json",
+    "node ../finite-next/replay-pair.mjs /tmp/certificate103.json witness103.json",
+    "python3 -I ../finite-next/replay-pair.py /tmp/certificate103.json witness103.json"
+  ]
+}
