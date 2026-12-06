@@ -1,6 +1,8 @@
 "use strict";
-function assemblePrepared(prerequisite,oldProof,prepared){
-  const local="W844MiddleSlice4_3",original="W844MiddlePartitions4";
+function assemblePrepared(prerequisite,oldProof,prepared, window=3){
+  if (![1,3].includes(window)) throw Error("Expected the first or third exact interval");
+  const local=`W844MiddleSlice4_${window}`,original="W844MiddlePartitions4";
+  const bounds=window===1 ? "0 through 4,718,592" : "26,214,400 through 226,492,416";
   const rebound=s=>s.replaceAll(original,local);
   const strip=s=>s.split("\n").filter(l=>!l.startsWith("import ")&&!l.startsWith("#print axioms ")).join("\n").trim();
   const imports=oldProof.split("\n").filter(l=>l.startsWith("import ")).join("\n");
@@ -11,14 +13,16 @@ function assemblePrepared(prerequisite,oldProof,prepared){
   const okEnd=oldProof.indexOf("\nend "+local+"\n",okStart);
   if(okStart<0||okEnd<okStart)throw Error("Missing verified clipped-sum bridge");
   const localCore=strip(rebound(prerequisite.slice(0,cut)))+"\n\n"+oldProof.slice(okStart,okEnd)+"\nend "+local;
-  let tail=oldProof.slice(oldProof.indexOf("namespace W844Interval4_3\n"));
+  let tail=oldProof.slice(oldProof.indexOf(`namespace W844Interval4_${window}\n`));
   let count=0;
-  tail=tail.replace(/(private theorem delta\d+ : W844MiddleSlice4_3\.W844Large4\.runL (\d+) (\d+) (\d+) = \(-?\d+ : ℤ\) := by)\n  set_option/g,
+  tail=tail.replace(/(private theorem delta\d+ : W844MiddleSlice4_[13]\.W844Large4\.runL (\d+) (\d+) (\d+) = \(-?\d+ : ℤ\) := by)\n  set_option/g,
     (_,initial,w,n,a)=>{count++;return initial+`\n  rw [← ${local}.Prepared.run_eq ${w} ${n} ${a}]\n  set_option`});
   if(count!==30||!tail.includes("theorem OMA.solution"))throw Error("Missing individual numeric checks");
   const artifacts=[localCore,strip(rebound(prepared)),strip(tail)];
-  return {source:imports+"\nimport Mathlib\n\n/-!\n# Exact middle interval from 26,214,400 through 226,492,416\n\nThe two signed prefix sums use disjoint bit intervals and reuse the periodic sieve data for all segments of each width. The original prime sieve is due to @tushargupta-hy. @tharunekam specialized the signed intervals for @VestigeClub’s reduction of Khai-Hoan Nguyen-Dang’s counterexample.\n-/\n\n"+artifacts.map(x=>"section\n"+x+"\nend").join("\n\n")+"\n",count};
+  return {source:imports+"\nimport Mathlib\n\n/-!\n# Exact middle interval from "+bounds+"\n\nThe two signed prefix sums use disjoint bit intervals and reuse the periodic sieve data for all segments of each width. The original prime sieve is due to @tushargupta-hy. @tharunekam specialized the signed intervals for @VestigeClub’s reduction of Khai-Hoan Nguyen-Dang’s counterexample.\n-/\n\n"+artifacts.map(x=>"section\n"+x+"\nend").join("\n\n")+"\n",count};
 }
+
+module.exports = { assemblePrepared };
 
 if (require.main === module) {
   const fs = require('node:fs'), path = require('node:path');
