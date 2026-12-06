@@ -1,4 +1,4 @@
-"""Renew the existing W843 generation-2 claim using the current official planner."""
+"""Renew the existing W843 generation-5 claim using the current official planner."""
 import base64
 import datetime as dt
 import hashlib
