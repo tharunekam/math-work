@@ -32,6 +32,18 @@ If \(j+3\) has an odd prime divisor \(\ell\), then \(W_{j+3}(B)\equiv1\bmod\ell\
 
 In particular, if all exceptional velocities evaluate positively and \(n+3\) has an odd prime divisor, then all ordinary velocities evaluate positively as well (otherwise the minimum on the ordinary side would be negative). It follows that \(3r-2\le m\le n+2\), or \(r\le\lfloor(n+4)/3\rfloor\). The numerator improves to \(n+2\) under \(W_2(C)\not\equiv0\bmod3\). For a mixed chamber in which both \(j+3\) and \(n-j+3\) have odd prime divisors, \(m\le n+4\). These chamber statements do not assume that every profile admits a covector with all positive values.
 
+### Uniformly growing remote supports in a dyadic interval
+
+Fix any finite low exceptional base \(B\). Put \(s\) distinct additional marks in the integer interval \([H,2H]\). Even when \(s\) grows, the proportion admitting a collision with **any** finite ordinary support is at most
+\[
+ H^{-s+\lfloor(2s+2)/3\rfloor}\exp\!\bigl(O_B(s4^s+s\log(s+2))\bigr),
+\]
+provided \(H\) is sufficiently large compared with \(O_B(s\log(s+2))\). If a high adjacent pair is designated, replace the ambient exponent \(s\) immediately following the minus sign by \(s-1\). In particular the extra factor is \(H^{o(1)}\) uniformly for \(s\le(1/2-\epsilon)\log_2\log H\) with any fixed \(\epsilon>0\).
+
+Indeed, bounding every rising factorial by \((|B|+s+2)!/2\) gives \(\log_2 W_3\le 2sH+O_B(s\log(s+2))\) after summing products. Each high ordinary mark has exponent at least \(H\); thus there are at most \(2s\). For the given \(B,H\) the low ordinary prefix is unique, since adding its mark at exponent \(i\) changes \(W_1\) by \(2^i W_2\) with \(W_2\) odd. Use the full valuation-merger profiles of the preceding paper. They apply for **either sign** of the low discrepancy: every positive high ordinary singleton belongs to a minimal zero block with a negative term. If that term is an exceptional subset, the ordinary exponent is its subset-exponent plus a fixed offset. If it is the negative constant discrepancy, the ordinary exponent is fixed. Thus all ordinary exponents are affine integer functions on each consistent profile, and every direction in the rational kernel preserves the Laurent identity. At an actual point, fold any zero-velocity marks into the fixed bases before applying the Newton polytope bound. The dimension is at most \(\lfloor(2s+2)/3\rfloor\). Choosing free coordinates via a nonsingular minor bounds that profile's integer points by \((H+1)^{\lfloor(2s+2)/3\rfloor}\).
+
+The number of minimal-block partitions and within-block merger orders is \(\exp(O(s4^s))\) since the full identity has \(O(4^s)\) terms. Dividing by \(\binom{H+1}{s}\), or by the corresponding \((H/(Cs))^{s-1}\) lower bound from disjoint position intervals for adjacent supports, gives the assertions. This applies equally when the fixed base itself already contains a required adjacent pair. It is a counting bound, allowing isolated equalities.
+
 ### A half-power saving for the registered odd supports
 
 For fixed odd \(n\ge5\), let \(E_n^{\mathrm{odd}}(X)\) count adjacent exceptional supports of cardinality \(n\), all exponents at most \(X\), that can equal an ordinary moment on some **odd** finite support with arbitrarily large exponents. One has
