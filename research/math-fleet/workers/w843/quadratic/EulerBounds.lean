@@ -1,6 +1,8 @@
 import IntersectionCounts
 import Mathlib
 
+/-! Uniform bounds for the reciprocal Euler product and its omitted subset weights. -/
+
 namespace Fleet687.Bonferroni
 
 open Finset Nat

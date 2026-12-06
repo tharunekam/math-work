@@ -1,6 +1,8 @@
 import AffineCapacity
 import Mathlib.Data.Nat.Choose.Bounds
 
+/-! Dyadic prime counts and reciprocal budgets for the canonical covering length. -/
+
 namespace Fleet687.DyadicWheel
 
 open Finset Nat Fleet687.AffineCapacity

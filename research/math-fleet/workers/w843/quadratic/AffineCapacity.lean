@@ -1,6 +1,8 @@
 import QuadraticResidual
 import Mathlib
 
+/-! Counting residue classes in one wheel progression gives uniform upper bounds for maximal covers. -/
+
 namespace Fleet687.AffineCapacity
 
 open Finset Nat

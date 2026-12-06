@@ -1,5 +1,7 @@
 import EulerBounds
 
+/-! An unconditional quasipolynomial bound for the maximal interval covered by prime residues. -/
+
 namespace Fleet687.Bonferroni
 
 open Finset Nat

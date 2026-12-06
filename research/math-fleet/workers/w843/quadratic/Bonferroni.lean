@@ -1,6 +1,8 @@
 import QuadraticResidual
 import Mathlib.Data.Nat.Choose.Sum
 
+/-! Odd inclusion-exclusion truncations and their errors for prime residue covers. -/
+
 namespace Fleet687.Bonferroni
 
 open Finset Nat

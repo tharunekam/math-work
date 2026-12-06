@@ -1,5 +1,7 @@
 import DyadicWheel
 
+/-! A real-valued subexponential upper bound for the canonical covering length. -/
+
 namespace Fleet687.DyadicWheel
 
 /-- A uniform real-valued form of the wheel bound, with explicit constants. -/

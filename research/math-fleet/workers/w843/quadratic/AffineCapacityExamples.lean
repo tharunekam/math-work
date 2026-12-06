@@ -1,5 +1,7 @@
 import AffineCapacity
 
+/-! Explicit upper bounds for the canonical covering length from checked wheel budgets. -/
+
 namespace Fleet687.AffineCapacity
 
 set_option maxRecDepth 100000

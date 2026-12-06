@@ -1,6 +1,8 @@
 import Mathlib.NumberTheory.Primorial
 import Mathlib.Tactic
 
+/-! Representation of coprime residues by steps from nearby centers in twice an odd period. -/
+
 namespace Fleet687.ReducedCenters
 
 open Nat

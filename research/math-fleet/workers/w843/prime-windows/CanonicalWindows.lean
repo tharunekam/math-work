@@ -2,6 +2,8 @@ import PrimeWindows
 import OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1
 import OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H2_R1
 
+/-! The exact canonical primorial window and prime-gap propositions under a uniform short-window hypothesis. -/
+
 namespace Fleet687.PrimeWindows
 
 /-- Specialization to the exact canonical 21/40 gap proposition. -/

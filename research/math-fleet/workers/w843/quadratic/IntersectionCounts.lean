@@ -1,6 +1,8 @@
 import Bonferroni
 import Mathlib
 
+/-! Simultaneous prime residue classes and uniform integer bounds for their intersection counts. -/
+
 namespace Fleet687.Bonferroni
 
 open Finset Nat

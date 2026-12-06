@@ -2,6 +2,8 @@ import Mathlib.Data.Nat.ModEq
 import Mathlib.Data.Nat.GCD.Basic
 import Mathlib.Tactic
 
+/-! Reflection of coprime gaps in a wheel period and consequences for their centers. -/
+
 namespace Fleet687.WheelReflection
 
 /-- Successive integers coprime to the modulus, including the two endpoints. -/
