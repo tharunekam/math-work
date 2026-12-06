@@ -51,14 +51,21 @@ private lemma edge_identity {n : ℕ} (H : SimpleGraph (Cube n))
     unfold NoTwoDegree.edge
     rw [changed]
     by_cases ho : H.Adj x (flip x i) <;> simp [ho]
+  have centerCount : NoTwoDegree.edge (graph H x) x i + 2 * NoTwoDegree.edge H x i =
+      NoTwoDegree.edge H x i + 1 := by
+    calc
+      _ = (NoTwoDegree.edge (graph H x) x i + NoTwoDegree.edge H x i) +
+            NoTwoDegree.edge H x i := by rw [two_mul, Nat.add_assoc]
+      _ = 1 + NoTwoDegree.edge H x i :=
+        congrArg (fun a : ℕ => a + NoTwoDegree.edge H x i) center
+      _ = _ := Nat.add_comm _ _
   by_cases hv : v = x
   · subst v
-    have hn : x ≠ flip x i := hne.symm
-    split_ifs <;> omega
+    simpa only [if_pos (rfl : x = x), if_neg hne.symm, Nat.add_zero] using centerCount
   · by_cases hv' : v = flip x i
     · subst v
-      simp only [edge_flip]
-      split_ifs <;> omega
+      simpa only [edge_flip, if_neg hne, if_pos (rfl : flip x i = flip x i),
+        Nat.add_zero] using centerCount
     · have hf : flip v i ≠ x := by
         intro he
         apply hv'

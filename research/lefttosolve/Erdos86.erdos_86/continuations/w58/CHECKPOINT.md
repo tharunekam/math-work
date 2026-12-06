@@ -573,3 +573,7 @@ The original pinned planner renewed the same generation-six assignment at 07:03 
 ### Uniformity at linear codimension
 
 Five modular sums with bounded Vandermonde coefficients give a square-free realization whose tagged face laws approximate those of an arbitrary square-free source on every individual affine flat of codimension at most \((1/2-\epsilon)n\), for each fixed positive \(\epsilon\). The argument uses Fourier inversion of the five residue sums and exact weighted one-coordinate Walsh energies. It preserves density up to a vanishing error. The replay checked all 16,806 nonzero coefficient polynomials over seven elements, 116,520 exact affine characteristic bounds, and 1,200,000 tagged cyclic-bin crossing events. The unrestricted extremal-density proof remains open.
+
+### Windows proof audit and star correction
+
+Run 47610838151 compiled and audited 23 of 24 modules. The complete 152-member receipt records a single `omega` failure at StarComplement line 57. The repair gives the exact identity by associativity and commutativity of natural-number addition, then uses the two explicit endpoint tests. The three dependent declarations from this failed module require a fresh compiler run.
