@@ -52,3 +52,36 @@ On directions with \(p_i\ge p_0\), the matrix with off-diagonal \(\Delta_{ij}\) 
 If the bank also has \(2p_i-1\ge\gamma>0\), first use the signed directional Gram proof to obtain a polynomial-size subset with \(v_{ij}-o_{ij}>\theta\), for any fixed \(0\le\theta<\gamma^2\). Here \(v_{ij}\) and \(o_{ij}\) are the empty and parallel-two frequencies. Applying the preceding bound within this subset retains polynomial size, with both pair conditions holding throughout. Moreover \(f_{3,ij}-f_{1,ij}=2p_i+2p_j-2+2v_{ij}\) implies every such pair also has \(f_{3,ij}>2\gamma+2\theta\). Each statement concerns frequencies on a specified pair of directions, averaged across its parallel geometric squares.
 
 The exact replay uses every square-free three-cube and a reproducible four-cube sample. It checks the weighted four-side identity, the collision-corrected far-corner equality, the weighted finite floor, and the query coupling with exterior bits free and row-specific adaptive transcripts. The five-axis theorem used in (1) has an independent exact replay in the preceding far-corner note.
+
+## Counting probes on missing and retained directions separately
+
+The unmasked query consequence also has an elementary retained-wedge argument. The far-corner result gives additional information about the **status of each queried direction at the input vertex**. The algorithm's oracle still returns just the coordinate bit \(x_i\). Edge status is used to account for the cost after the run.
+
+For \(c\in\{0,1\}\), put \(T_c=\mathbb E_{x,i,j}1[f_i(x)=c]D_i f_j(x)\), with iid \(\pi\)-axes. Then
+\[
+ T_0=\delta/2,\qquad
+ 2T_1\ge\mathbb E s_x^2-\sum_i\pi_i^2p_i\ge p^2-S .
+\]
+For the second inequality, whenever \(i\ne j\) are retained at \(x\), square-freeness forces at least one of \(D_i f_j,D_j f_i\) to be one. Thus even the unweighted total influence and its bank Fourier consequence admit \(p_0^2\) in place of \(p_0^9/32768\) using just the retained directions.
+
+Let \(Q_c\) be the probability, over the same sample and the private randomness of row \(j\)'s algorithm, that \(f_i(x)=c\) and the algorithm queries \(i\) at least once. If \(e_j(x)\) is the error probability on that input, then
+\[
+  T_c\le Q_c +2\mathbb E_{x,j}\big[e_j(x)\sum_i\pi_i1[f_i(x)=c]\big] .
+\]
+This follows from coupling the runs at \(x,x+e_i\); \(f_i\) has the same value at these two points. For uniform weights on \(m\) axes, at average error \(e\) the expected number of distinct queries with **missing** incident edges is at least \(((p^9/32768-4e)m-1)/2\), and the analogous **retained** count is at least \(((p^2-4e)m-1)/2\). Both charges apply to the same algorithm. Free knowledge of all exterior bits is allowed in both.
+
+### Quantum coordinate queries
+
+The same two charges remain linear under bounded-error quantum queries. At each query, let \(P_i\) project onto the query register addressing coordinate \(i\), and let \(\psi_{j,x}^t\) be the normalized purified state before this query. The total query mass charged to status \(c\), in the normalization of the directional law, is
+\[
+ C_c=\mathbb E_{x,j}\sum_{t,i}\pi_i1[f_i(x)=c]\|P_i\psi_{j,x}^t\|^2 .
+\]
+Allow gates depending on the exterior of the bank, and a dummy address for idle steps. For worst-case prediction error \(e<1/2\),
+\[
+         2C_c\ \ge\ (1-2\sqrt{e(1-e)})T_c .                     \tag{5}
+\]
+For average error \(\bar e\), the right side can instead be \(T_c-2\sqrt{T_c\bar e}\). With uniform weights, \(mC_c\) is the expected total amount of querying the coordinates of status \(c\). Thus a single bounded-error readout scheme must spend linear query mass on both statuses whenever \(p\) is bounded below. In particular the worst-case-error statement applies directly to the standard \(1/3\) threshold.
+
+To prove (5), average the real inner product of the algorithm states at \(x,x+e_i\), weighted by \(1[f_i(x)=c]D_i f_j(x)\) and by the two axis probabilities. The initial potential is \(T_c\), since exterior advice agrees. Input-independent unitaries preserve every inner product. The two bit oracles differ only on address \(i\), by an operator of norm at most two. The change in each summand is bounded by \(2\|P_i\psi_{j,x}^t\|\|P_i\psi_{j,x+e_i}^t\|\). Arithmetic-geometric mean, invariance of the edge weight under \(x\mapsto x+e_i\), and dropping \(D_i f_j\le1\) bound the total absolute change by \(2C_c\). Finally two inputs with opposite correct outputs and individual errors at most \(e\) have final absolute overlap at most \(2\sqrt{e(1-e)}\), by Cauchy on the two measurement subspaces. In the average-error case the overlap is at most \(\sqrt{e_j(x)}+\sqrt{e_j(x+e_i)}\); symmetry and weighted Cauchy give total at most \(2\sqrt{T_c\bar e}\). The argument also applies to mixed algorithms by purification. More generally, squaring query amplitudes gives the usual unmasked polynomial-method formulation, since \(T\) queries yield acceptance probability of multilinear degree at most \(2T\) on each exterior fiber. [Beals, Buhrman, Cleve, Mosca and de Wolf, *Quantum Lower Bounds by Polynomials*](https://arxiv.org/abs/quant-ph/9802049).
+
+The replay additionally uses two genuine phase queries, real four-address Walsh unitaries and two-outcome measurements on three- and four-cubes. It checks both color-specific progress changes, the final average-error overlap inequality, both classical weighted charges, and the retained-wedge count with integer arithmetic.

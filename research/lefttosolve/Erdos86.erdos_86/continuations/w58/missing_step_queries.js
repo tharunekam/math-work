@@ -18,7 +18,8 @@ function incidence(n) {
 }
 
 const totals = {q3:0, q4:0, q4Masks:4096, weightedLaws:0, pairTests:0,
-  adaptiveBanks:0, coupledInputPairs:0, finiteFloors:0};
+  adaptiveBanks:0, coupledInputPairs:0, finiteFloors:0, retainedWedges:0, maskedCouplings:0,
+  quantumProgressChecks:0, quantumOverlapChecks:0};
 const ids3 = incidence(3), ids4 = incidence(4);
 function audit(mask, ids) {
   const N = ids.length, n = ids[0].length;
@@ -39,6 +40,37 @@ function audit(mask, ids) {
     missingFlip[i][j]+=(1-a)*+(b!==c);
   }
   totals[n===3?"q3":"q4"]++;
+  const parity = v => {v^=v>>2;v^=v>>1;return v&1;};
+  const hadamard = a => a.map((_,y)=>a.reduce((s,v,i)=>s+(parity(i&y)?-v:v),0)/2);
+  for(let j=0;j<n;++j){
+    const states=[], error=[];
+    for(let x=0;x<N;++x){
+      // All states have norm 8, so inner products, query mass and error
+      // probabilities below have the same integer scaling by 64.
+      const start=Array.from({length:4},(_,i)=>parity((j+1)&i)?-4:4);
+      const oracle=a=>a.map((v,i)=>i<n && ((x>>i)&1)?-v:v);
+      const mid=hadamard(oracle(start)),end=hadamard(oracle(mid));
+      states[x]=[start,mid,end];
+      verify(end.every(Number.isInteger)&&end.reduce((a,z)=>a+z*z,0)===64,"normalized circuit");
+      error[x]=end.reduce((v,z,i)=>v+(parity(i&(j%3+1))!==bit[x][j]?z*z:0),0);
+    }
+    for(const c of [0,1]){
+      const score=[0,0,0],charge=[0,0];let transitions=0,weightedErr=0;
+      for(let x=0;x<N;++x)for(let i=0;i<n;++i)if(bit[x][i]===c){
+        const y=x^(1<<i);
+        for(let t=0;t<2;++t)charge[t]+=states[x][t][i]**2;
+        if(bit[x][j]===bit[y][j])continue;
+        transitions++;weightedErr+=error[x];
+        for(let t=0;t<3;++t)for(let a=0;a<4;++a)score[t]+=states[x][t][a]*states[y][t][a];
+      }
+      for(let t=0;t<2;++t){
+        verify(Math.abs(score[t]-score[t+1])<=2*charge[t],"masked query progress");
+        totals.quantumProgressChecks++;
+      }
+      verify(score[2]**2<=4*64*transitions*weightedErr,"masked final overlap");
+      totals.quantumOverlapChecks++;
+    }
+  }
   for(let i=0;i<n;++i)for(let j=0;j<n;++j) {
     verify(bad[i][j]===missingFlip[i][j]+missingFlip[j][i],"four-side change");
     totals.pairTests++;
@@ -57,6 +89,11 @@ function audit(mask, ids) {
       power += r*r-w.reduce((a,b,i)=>a+b*b*row[i],0);
     }
     verify(8*T===4*power-A,"weighted far-pair identity");
+    let occupiedChanges=0;
+    for(let i=0;i<n;++i)for(let j=0;j<n;++j)
+      occupiedChanges+=w[i]*w[j]*(flip[i][j]-missingFlip[i][j]);
+    verify(2*occupiedChanges>=power,"retained wedge count");
+    totals.retainedWedges++;
     verify(32768n*BigInt(D+N*S)*BigInt(N)**8n*BigInt(W)**7n>=BigInt(pNum)**9n,"weighted floor");
     totals.weightedLaws++;totals.finiteFloors++;
   }
@@ -94,6 +131,16 @@ function audit(mask, ids) {
           totals.coupledInputPairs++;
         }
         verify(flip[i][j]<=visits+2*rowErr,"individual query coupling");
+        for(const c of [0,1]){
+          let visitsC=0, errorsC=0, switchesC=0;
+          for(let x=0;x<N;++x)if(bit[x][i]===c){
+            visitsC+=(queries[x]>>i)&1;
+            errorsC+=+(prediction[x]!==bit[x][j]);
+            switchesC+=+(bit[x][j]!==bit[x^(1<<i)][j]);
+          }
+          verify(switchesC<=visitsC+2*errorsC,"masked adaptive cost");
+          totals.maskedCouplings++;
+        }
         cost+=visits;variation+=missingFlip[i][j];
       }
     }
