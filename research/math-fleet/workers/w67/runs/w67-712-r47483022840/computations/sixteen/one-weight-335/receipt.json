@@ -1,0 +1,47 @@
+{
+  "scope": "All 958 ordinary 335-edge tetrahedron-free families on 16 vertices, all legal directions, one real exceptional weight s>=0, fifteen unit weights",
+  "orientation_search": "families 958 vertex_intervals 245248 nodes 1223108 max_per_family 8502",
+  "independent_polynomial_check": {
+    "distinct_terminal_cubics": 1821,
+    "largest_subdivision_depth": 2,
+    "strictly_positive_for_positive_weights": true
+  },
+  "independent_arc_maximum": {
+    "families": 958,
+    "yesNodes": 40393,
+    "noNodes": 77792,
+    "maximum_arcs_on_each": 85
+  },
+  "independent_c_arc_thresholds": {
+    "85": "parents=958 feasible=958 calls=51642",
+    "86": "parents=958 feasible=0 calls=107560",
+    "87": "parents=958 feasible=0 calls=6670",
+    "88": "parents=958 feasible=0 calls=1662"
+  },
+  "sha256": {
+    "cubics.txt": "b941528e077cc15b052a57e11c207163f568963e2726f77bdc5861d5b614c557",
+    "rows.txt": "0af6922c6a0375bb0b9ad154be7368ed6032c29934788b09dd4e69caa0ddbcc5",
+    "arc-witnesses.jsonl": "1ae23cbe3407ccd701e170d05d1fec090802d2e1252cd10420edba4cf92db0a3"
+  },
+  "commands": [
+    {
+      "argv": "c++ -O3 -std=c++20 -Wall -Wextra -Werror one_weight.cpp -o check",
+      "exit": 0
+    },
+    {
+      "argv": "./check 16 cubics.txt < ordinary335.txt > rows.txt",
+      "exit": 0
+    },
+    {
+      "argv": "python3 bernstein.py cubics.txt",
+      "exit": 0
+    },
+    {
+      "argv": "node arc_witness.cjs /absolute/path/to/ordinary336-exclusion/source.cjs ordinary335.txt arc-witnesses.jsonl",
+      "exit": 0
+    }
+  ],
+  "python": "3.12.16",
+  "cxx": "c++ (Debian 14.2.0-19) 14.2.0",
+  "node": "v24.22.3"
+}

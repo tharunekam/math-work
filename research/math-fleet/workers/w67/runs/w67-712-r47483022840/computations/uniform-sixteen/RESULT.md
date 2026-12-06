@@ -1,4 +1,14 @@
-# Sixteen-colour upper threshold
+# Uniform sixteen-colour templates
+
+Every tetrahedron-free uniform sixteen-colour template has score **B ≤ 758** and ordered edge density at most **1137/2048 < 5/9**. The cycle with part sizes 5,5,6 gives B = 755. The exact maximum remains in [755,758].
+
+The [standalone eleven-hole census](eleven-hole-exclusion/README.md) establishes that a 13-colour subtemplate with at most eleven nonfork missing triples has at most 171 ordinary triples. The missing-triple restriction survives vertex deletion. Double counting successive one-point deletions gives the upper bounds 217, 271 and 333 at orders 14, 15 and 16 under this restriction. At 334 ordinary triples and 91 directions the fork count forces at most eleven such holes, excluding the last candidate with score at least 759. The census starts from all five-point bitsets and its clean native replay exited zero. See [execution receipt](../../verification/dec6/eleven-hole-exclusion.json).
+
+At 335 ordinary triples, the [complete ordinary classification](../sixteen/ordinary335-classes/RESULT.md) recovers precisely 958 classes. Every class admits exactly 85 directions at maximum, giving score 755. With one positive real colour weight varying and the other fifteen equal, the density stays strictly below 5/9 on all these classes. See [the continuum calculation](../sixteen/one-weight-335/RESULT.md).
+
+These finite bounds concern templates with sixteen equally likely colours, except for the stated one-weight extension. The limiting density of unrestricted tetrahedron-free hypergraphs remains open.
+
+## Earlier reductions
 
 The fourteen-to-fifteen transfer in the adjacent directory gives a sharp ordered density 5/9 on fifteen colours. For sixteen colours, exceeding 5/9 requires B=2E+A≥759. For E≤332 the convex fork count E+Σ binom(dᵢ,2)≤560 rules this out. Indeed at E=332 one would need 95 arcs, whose minimum fork cost is 235, exceeding 560−332; reducing E by one adds two required arcs and increases the deficit. The historical ordinary catalogue has maximum 335 at this order. The 958 supplied optimum ordinary skeletons at E=335 were each independently tetrahedron-tested and tested for A≥89, with zero successes in 4670 recursive nodes.
 

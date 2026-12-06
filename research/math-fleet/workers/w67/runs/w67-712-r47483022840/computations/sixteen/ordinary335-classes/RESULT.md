@@ -1,16 +1,16 @@
-# Ordinary sixteen-vertex extremizers with a dense deletion
+# All ordinary tetrahedron-free extremizers on sixteen vertices
 
-The maximum-deletion census at 335 triples has three cases. Deleting the minimum-degree vertex maximizes the surviving edge count. Its value is at least ceil(13 × 335 / 16) = 273, and the fifteen-vertex maximum is 275. Each augmentation enumerated here requires the restored point to have minimum degree.
+There are exactly 958 isomorphism classes with 335 ordinary triples. The adjacent ordinary336-exclusion computation establishes 335 as the maximum. This enumeration starts from the complete fourteen- and fifteen-vertex predecessor rosters and recovers the historical Markström catalogue.
 
-* From the complete 280 representatives at 274, the search found 2,364 labelled children, which map to 504 ordinary isomorphism classes.
-* From the complete eight representatives at 275, it found 2,523 labelled children, which map to 106 classes.
+Deleting a vertex of minimum degree maximizes the number of surviving triples. On sixteen vertices with 335 triples, the average deletion has 13 × 335 / 16 triples, so a maximum deletion has 273, 274 or 275. A 273-edge fifteen-set has a maximum deletion of size 219 or 220. In every extension the search requires the restored vertex to have minimum degree. This includes at least one labelling of every eligible family at each step.
 
-Together these cover 610 distinct sixteen-vertex isomorphism classes. For each generated child the matcher constructs an explicit permutation and checks all 560 triple indicators. The reference roster is also checked for duplicate classes. The reference catalogue supplies names for the outputs. Exhaustiveness for these two cases follows from the parent rosters and the augmentations.
+| Fifteen-vertex parents | Parent classes | Labelled 335-edge children | Sixteen-vertex classes |
+|---|---:|---:|---:|
+| 275 edges | 8 | 2,523 | 106 |
+| 274 edges | 280 | 2,364 | 504 |
+| 273 edges with a 220-edge maximum deletion | 16,360 | 2,939 | 348 |
+| 273 edges with a 219-edge maximum deletion | 7,352 | 69 | 29 |
 
-Run `python3 verify_high.py` to reproduce the counts and permutation digests. The C enumerator and parent inputs are in the adjacent ordinary336-exclusion directory. Neither high-parent run assumes that 958 is the complete final roster. The 273-parent case is still pending. Its maximum fourteen-vertex deletion has 219 or 220 triples because ceil(12 × 273 / 15) = 219.
+The first three sets of sixteen-vertex classes are disjoint. The 29 classes of the last stratum also occur in the 348-class stratum because a single sixteen-set may have several maximum fifteen-vertex deletions. All 7,895 generated children have explicit isomorphisms to historical representatives. For each child the checker tests the permutation against all 560 triple indicators. It also verifies that the 958 representatives are pairwise nonisomorphic and that every representative has a generated preimage.
 
-## Maximum fifteen-deletion 273 with a 220-edge predecessor
-
-Starting from all 286 ordinary fourteen-vertex extremizers gives 87,864 labelled children at 273 edges. Quotienting these by explicit vertex permutations gives 16,360 classes. Their 335-edge extensions yield 2,939 labelled children, mapping to 348 sixteen-vertex classes. The generated classes are disjoint from the high-parent sets. All 958 historical representatives now have explicit construction preimages across these three strata.
-
-Run `python3 verify_via220.py` to reproduce both extension stages, the complete intermediate quotient and the permutation audit. A candidate outside the historical list would have to occur via a 273-edge fifteen-vertex parent whose own maximum deletion is 219. That exclusion is still needed for an independent completeness proof of the sixteen-vertex roster.
+Run `python3 verify_high.py`, `python3 verify_via220.py` and `python3 verify_final.py`. The first two record the high-parent runs and the 87,864 labelled lifts at 273 from the 286 fourteen-vertex maximizers. The last tests the remaining 7,352 parents in 196,198,973 search nodes. Their data come from ordinary273-generation, whose source reconstruction covers all 34,458 size-219 and 286 size-220 fourteen-vertex parents. These receipts use native exhaustive search.
