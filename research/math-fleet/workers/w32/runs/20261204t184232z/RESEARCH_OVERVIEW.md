@@ -399,3 +399,7 @@ The anchored shell equivalence, translation lemma and finite witness are staged 
 ## Clean 450-declaration receipt
 
 [Run 47562996794](checks/run-47562996794/README.md) completed success, 450 audited research declarations, zero Lean errors or warnings. Not a root checker verdict.
+
+## Generation 25: close-pair common-neighbor divisor cover and physical search
+
+[Proof and exact construction tests](research/continuations/lts-w32-20261206t014728z/COMMON-NEIGHBOR-COVER.md) bounds the actual common neighborhood for d,e by at most 2^omega(lcm(d,e)) Gaussian ideal cosets of index de/gcd(d,e,N(a-a')). For complete coverage at balanced n>=4, closest-pair packing gives n <= |L|^2 2^W (1+8 R_A R_B/(d_min sqrt(n)))^2. If d_min>=c R_A R_B/sqrt(n) and polynomial divisor height, |L|>=n^(1/2-o(1)). Twelve balanced two-block physical disk scopes include 65,280 actual cross pairs and 483 exhaustive local residue-displacement counts. A separate BigInt/split-coordinate recount scans 17,580 physical candidates, proving no full cover for the fixed A in any of the 12 disks. Best observed coverage 3147/16384; all palettes primitive and worse than grid references. Neither analytic cover criterion nor actual finite experiments prove the root. The 450-declaration clean receipt has been archived; the new 468-declaration candidate integrates all 18 standalone algebraic extensions, source SHA-256 6b47acffef914d66d1582ebe6c2836d750dd201b2fe08285a2ba78c23e596c58. No official checker verdict or publication.

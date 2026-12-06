@@ -8098,3 +8098,202 @@ theorem small_nat_dvd_eq_zero (m n : ℕ) (h : m ∣ n) (hlt : n < m) :
   exact (not_le_of_gt hlt) (Nat.le_of_dvd (Nat.pos_of_ne_zero hn) h)
 
 end Fleet661
+
+
+namespace Fleet661
+
+/-- A primitive cubic-root difference has constant sixth power.
+The assumption is polynomial, so this also holds in finite fields. -/
+theorem cube_root_difference_pow_six {R : Type*} [CommRing R]
+    (w : R) (h : w ^ 2 + w + 1 = 0) :
+    (1 - w) ^ 6 = -27 := by
+  have h2 : (1 - w) ^ 2 = -3 * w := by linear_combination h
+  have h3 : w ^ 3 = 1 := by linear_combination (w - 1) * h
+  calc
+    (1 - w) ^ 6 = ((1 - w) ^ 2) ^ 3 := by ring
+    _ = (-3 * w) ^ 3 := by rw [h2]
+    _ = -27 * w ^ 3 := by ring
+    _ = -27 := by rw [h3, mul_one]
+
+/-- Equal products and equal nonzero sixth powers in one factor
+force equality of the sixth powers in the complementary factor. -/
+theorem complementary_pow_six_eq {K : Type*} [Field K]
+    (a b c d : K) (h : a * b = c * d)
+    (hpow : a ^ 6 = c ^ 6) (ha : a ≠ 0) :
+    b ^ 6 = d ^ 6 := by
+  have hp : a ^ 6 * b ^ 6 = a ^ 6 * d ^ 6 := by
+    calc
+      a ^ 6 * b ^ 6 = (a * b) ^ 6 := by ring
+      _ = (c * d) ^ 6 := by rw [h]
+      _ = c ^ 6 * d ^ 6 := by ring
+      _ = a ^ 6 * d ^ 6 := by rw [hpow]
+  exact mul_left_cancel₀ (pow_ne_zero 6 ha) hp
+
+end Fleet661
+
+
+namespace Fleet661
+
+theorem common_gcd_reduced_norm_bound (t T g Q D C : ℕ)
+    (ht : t = T * g) (hQ : Q = C * D) (hg : C ≤ g) :
+    T * Q ≤ t * D := by
+  rw [ht, hQ]
+  calc
+    T * (C * D) = (T * C) * D := by ring
+    _ ≤ (T * g) * D := Nat.mul_le_mul_right D (Nat.mul_le_mul_left T hg)
+
+theorem reduced_norm_cubed_collision (P Q U T t D : ℕ)
+    (hU : U ≤ Q)
+    (hP : P ≤ 2 * T ^ 3 * U) (hT : T * Q ≤ t * D) :
+    P * Q ^ 2 ≤ 2 * t ^ 3 * D ^ 3 := by
+  have hpow : (T * Q) ^ 3 ≤ (t * D) ^ 3 := by gcongr
+  have h1 : P * Q ^ 2 ≤ (2 * T ^ 3 * U) * Q ^ 2 := Nat.mul_le_mul_right _ hP
+  have h2 : (2 * T ^ 3 * U) * Q ^ 2 ≤ (2 * T ^ 3 * Q) * Q ^ 2 := by gcongr
+  calc
+    P * Q ^ 2 ≤ (2 * T ^ 3 * U) * Q ^ 2 := h1
+    _ ≤ (2 * T ^ 3 * Q) * Q ^ 2 := h2
+    _ = 2 * (T * Q) ^ 3 := by ring
+    _ ≤ 2 * (t * D) ^ 3 := Nat.mul_le_mul_left 2 hpow
+    _ = 2 * t ^ 3 * D ^ 3 := by ring
+
+end Fleet661
+
+
+namespace Fleet661
+
+theorem dot_det_square_identity (a b c d : ℤ) :
+    (a*c+b*d)^2 + (a*d-b*c)^2 = (a^2+b^2)*(c^2+d^2) := by ring
+
+theorem phase_gap_sum_bound (T u s r k l : ℤ)
+    (hs : 1 ≤ k) (hr : 1 ≤ l)
+    (h1 : T-u = s^2*k) (h2 : T+u = r^2*l) :
+    s^2+r^2 ≤ 2*T := by
+  have h3 : s^2 ≤ s^2*k := by nlinarith [mul_nonneg (sq_nonneg s) (sub_nonneg.mpr hs)]
+  have h4 : r^2 ≤ r^2*l := by nlinarith [mul_nonneg (sq_nonneg r) (sub_nonneg.mpr hr)]
+  linarith
+
+end Fleet661
+
+
+namespace Fleet661
+
+-- Polynomial core of real inversion, independent of division and nonzero hypotheses.
+theorem inversion_difference_numerator_norm (x y u v : ℝ) :
+    ((u^2 + v^2)*x - (x^2 + y^2)*u)^2 +
+      ((u^2 + v^2)*y - (x^2 + y^2)*v)^2 =
+    (x^2 + y^2)*(u^2 + v^2)*((x-u)^2 + (y-v)^2) := by
+  ring
+
+-- The reciprocal-center bisector after clearing both positive radial denominators.
+theorem reciprocal_center_bisector_polynomial (x y u v X Y : ℝ) :
+    (x^2+y^2)*(u^2+v^2) *
+      ((X^2+Y^2) - (X^2+Y^2)) +
+      (u^2+v^2) * (1-2*(X*x+Y*y)) -
+      (x^2+y^2) * (1-2*(X*u+Y*v)) =
+    (u^2+v^2)-(x^2+y^2) -
+      2*(X*(x*(u^2+v^2)-u*(x^2+y^2)) +
+         Y*(y*(u^2+v^2)-v*(x^2+y^2))) := by
+  ring
+
+-- Cramer's rule numerator identity used in exact candidate enumeration.
+theorem mobius_cramer_first (a b c d e f : ℝ) :
+    a*(e*d-b*f)+b*(a*f-e*c) = e*(a*d-b*c) := by
+  ring
+
+theorem mobius_cramer_second (a b c d e f : ℝ) :
+    c*(e*d-b*f)+d*(a*f-e*c) = f*(a*d-b*c) := by
+  ring
+
+end Fleet661
+
+
+namespace Fleet661
+open scoped BigOperators
+
+-- The homogeneous radical-line elimination used in the exact search.
+theorem apollonius_radical_line (a b c d e f g h x y : ℝ)
+    (ha : a*(x^2+y^2)+b*x+c*y+d=0)
+    (he : e*(x^2+y^2)+f*x+g*y+h=0) :
+    (e*b-a*f)*x+(e*c-a*g)*y+(e*d-a*h)=0 := by
+  linear_combination e * ha - a * he
+
+-- Coordinates from the center/projection formula are on the radical line.
+theorem apollonius_project_line (q b c l m k z : ℝ) :
+    let S := l^2+m^2
+    let E := 2*q*k-l*b-m*c
+    l*(-b*S-l*E+m*z)+m*(-c*S-m*E-l*z)+k*(2*q*S)=0 := by
+  dsimp
+  ring
+
+-- The discriminant identity verifies the exact quadratic intersection formula.
+theorem apollonius_project_circle (q b c d l m k z : ℝ) :
+    let S := l^2+m^2
+    let E := 2*q*k-l*b-m*c
+    let X := -b*S-l*E+m*z
+    let Y := -c*S-m*E-l*z
+    let H := 2*q*S
+    q*(X^2+Y^2)+b*X*H+c*Y*H+d*H^2 =
+      q*S*(z^2-((b^2+c^2-4*q*d)*S-E^2)) := by
+  dsimp
+  ring
+
+-- Twice the unordered collision count is at least twice occupancy minus two.
+theorem apollonius_bin_count (m : ℕ) :
+    2*m ≤ 2 + m*(m-1) := by
+  cases m with
+  | zero => simp
+  | succ m =>
+    cases m with
+    | zero => decide
+    | succ m =>
+      simp only [Nat.succ_sub_one, Nat.succ_eq_add_one]
+      nlinarith [Nat.zero_le m, Nat.zero_le (m*m)]
+
+theorem apollonius_bin_sum {α : Type*} (s : Finset α) (f : α → ℕ) :
+    2*(∑ i ∈ s, f i) ≤ 2*s.card + ∑ i ∈ s, f i*(f i-1) := by
+  classical
+  calc
+    2*(∑ i ∈ s, f i) = ∑ i ∈ s, 2*f i := by rw [Finset.mul_sum]
+    _ ≤ ∑ i ∈ s, (2+f i*(f i-1)) :=
+      Finset.sum_le_sum fun i _ => apollonius_bin_count (f i)
+    _ = _ := by simp [Finset.sum_add_distrib, Nat.mul_comm]
+
+end Fleet661
+
+
+namespace Fleet661
+
+/-- Local split-coordinate intersection when neither coordinate agrees. -/
+theorem split_common_neighbor_two_points {F : Type*} (x y u v s t : F)
+    (hx : x ≠ u) (hy : y ≠ v) :
+    ((s = x ∨ t = y) ∧ (s = u ∨ t = v)) ↔
+      ((s = x ∧ t = v) ∨ (s = u ∧ t = y)) := by
+  constructor
+  · rintro ⟨hs | ht, hu | hv⟩
+    · exact False.elim (hx (hs.symm.trans hu))
+    · exact Or.inl ⟨hs, hv⟩
+    · exact Or.inr ⟨hu, ht⟩
+    · exact False.elim (hy (ht.symm.trans hv))
+  · rintro (⟨hs, hv⟩ | ⟨hu, ht⟩)
+    · exact ⟨Or.inl hs, Or.inr hv⟩
+    · exact ⟨Or.inr ht, Or.inl hu⟩
+
+/-- When exactly one split coordinate agrees, the intersection is its line. -/
+theorem split_common_neighbor_shared_line {F : Type*} (x y v s t : F)
+    (hy : y ≠ v) :
+    ((s = x ∨ t = y) ∧ (s = x ∨ t = v)) ↔ s = x := by
+  constructor
+  · rintro ⟨hs | ht, hu | hv⟩
+    · exact hs
+    · exact hs
+    · exact hu
+    · exact False.elim (hy (ht.symm.trans hv))
+  · intro hs
+    exact ⟨Or.inl hs, Or.inl hs⟩
+
+/-- Elementary squared packing simplification used in the common-neighbor estimate. -/
+theorem wedge_packing_square_bound (R q : ℝ) :
+    (1 + 2*R*q)^2 ≤ 2 + 8*R^2*q^2 := by
+  nlinarith only [sq_nonneg (1-2*R*q)]
+
+end Fleet661
