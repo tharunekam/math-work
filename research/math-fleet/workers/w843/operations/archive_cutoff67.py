@@ -1,14 +1,13 @@
 """Archive the accepted 67-cutoff ZIP after checking its bytes, kernel records and source tree."""
-from hashlib import sha1, sha256
+from hashlib import sha256
 from io import BytesIO
-import base64
 import json
 from pathlib import Path
+from runpy import run_path
 import subprocess
 from zipfile import ZipFile
 
 REPO="tharunekam/math-work"
-BRANCH="research/math-fleet/w843"
 BASE="research/math-fleet/workers/w843/verification/"
 RUN=47556582543
 ARTIFACT=15951110015
@@ -43,30 +42,10 @@ def main():
             for vals in row["axioms"].values():
                 if not set(vals)<={"propext","Classical.choice","Quot.sound"}:raise ValueError(mod)
         if "Fleet687.Exact67.exact_on_interval" not in data[-1]["axioms"]:raise ValueError("wrong conclusion")
-    blob=gh("git/blobs",{"content":base64.b64encode(packet).decode(),"encoding":"base64"})["sha"]
-    if blob!=sha1(b"blob "+str(len(packet)).encode()+b"\0"+packet).hexdigest():raise ValueError("wrong archived blob")
-    path=BASE+"canonical-67-original.zip"
-    for _ in range(4):
-        head=gh("git/ref/heads/"+BRANCH)["object"]["sha"]
-        found=subprocess.run(["gh","api",f"repos/{REPO}/contents/{path}?ref={head}"],capture_output=True)
-        if found.returncode==0:
-            if json.loads(found.stdout)["sha"]!=blob:raise ValueError("existing receipt differs")
-            print(json.dumps({"original":ARTIFACT,"git_blob":blob,"head":head,"status":"already archived"}))
-            return
-        if "404" not in found.stderr.decode():raise RuntimeError("cannot establish that the path is unused")
-        tree=gh("git/commits/"+head)["tree"]["sha"]
-        tree=gh("git/trees",{"base_tree":tree,"tree":[{"path":path,"type":"blob","mode":"100644","sha":blob}]})["sha"]
-        new=gh("git/commits",{"parents":[head],"tree":tree,"message":"Archive the byte-exact 43-module cutoff-67 kernel receipt; 0 sorry"})["sha"]
-        payload=json.dumps({"sha":new,"force":False}).encode()
-        changed=subprocess.run(["gh","api","--method","PATCH",f"repos/{REPO}/git/refs/heads/{BRANCH}","--input","-"],input=payload,capture_output=True)
-        if changed.returncode:
-            if gh("git/ref/heads/"+BRANCH)["object"]["sha"]!=head:continue
-            raise RuntimeError("guarded non-force update failed")
-        actual=gh("git/ref/heads/"+BRANCH)["object"]["sha"]
-        if gh("contents/"+path+"?ref="+actual)["sha"]!=blob:raise ValueError("archive readback differs")
-        print(json.dumps({"original":ARTIFACT,"git_blob":blob,"head":actual,"commit":new,"status":"archived"}))
-        return
-    raise RuntimeError("concurrent worker updates prevented the exact archive")
+    writer = run_path(str(Path(__file__).with_name("archive_worker_receipt.py")))["preserve"]
+    print(json.dumps(writer(packet, ARTIFACT, BASE + "canonical-67-original.zip",
+                            "Archive the byte-exact 43-module cutoff-67 kernel receipt; 0 sorry")))
+
 
 
 if __name__=="__main__":
