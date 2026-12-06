@@ -87,7 +87,7 @@ theorem centered_remainder (w z : I → ℝ) (V : I → I → ℝ) (L : ℝ)
   have right :
       pair w (fun i j => L * ((z i)^2 * 1 + 1 * (z j)^2 + 2 * (z i * z j))) =
         L * (a + a) := by
-    rw [pair_scale, pair_add, pair_add, pair_scale]
+    rw [pair_scale w L, pair_add, pair_add, pair_scale w 2]
     rw [pair_separate w (fun i => (z i)^2) (fun _ => 1),
       pair_separate w (fun _ => 1) (fun i => (z i)^2), pair_separate w z z,
       mean_const w hn, hz]
