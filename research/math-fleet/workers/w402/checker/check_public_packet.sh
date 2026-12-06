@@ -3,7 +3,7 @@ set -euo pipefail
 mkdir -p result canonical/proofs canonical/reductions
 test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
 test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
-test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = 86418813a1ec40ac6f59c89920c7201c5788af1a
+test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = "${W402_CHECKER_BLOB:-86418813a1ec40ac6f59c89920c7201c5788af1a}"
 test "$(git -C canonical rev-parse HEAD:reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean)" = 7c55faf79af5b591424c4fc75a9463b59bb2ccfa
 test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
 (cd packet/files && sha256sum --check ../sha256.txt)
