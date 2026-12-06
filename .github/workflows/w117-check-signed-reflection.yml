@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 0994125961dc98b38037984d52ce2507e1b49311
+          ref: e900bfe14bbc8dd5e2742bd21a33e6d93a3bbe3c
           path: source
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -64,7 +64,7 @@ jobs:
           path: |
             verified/*.zip
             verified/EndpointGuards.*
-      - name: Preserve authenticated prior original objects in the worker repository
+      - name: Stage authenticated prior original Git objects
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
@@ -72,16 +72,16 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/exact87"
           python3 - <<'PY'
-          from github_checkpoint import publish
+          from github_checkpoint import blob
           from pathlib import Path
-          import hashlib
+          import hashlib, json
           root=Path("verified")
-          files={}
+          refs={}
           for name,expected in [
               ("global-five.zip","38b136f04c0dea6a982ef6b15395bc30aa66c74b952ea00f5fd2a134be6bb2cf"),
               ("endpoint-exact.zip","4392984470671900c59f99ea604b5eb6e795e485edc394aa4c4832f04480cb8f")]:
               data=(root/name).read_bytes()
               assert hashlib.sha256(data).hexdigest()==expected
-              files[name]=data
-          print("W117 genuine original objects",publish("research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/boundary-reflection/checked","real-objects",files,"W117 archive the original unconditional five-red and endpoint reversal kernel sources and objects"),flush=True)
+              refs[name]={"blob":blob(data),"sha256":expected,"bytes":len(data)}
+          print("W117_AUTHENTICATED_ORIGINAL_BLOBS",json.dumps(refs),flush=True)
           PY
