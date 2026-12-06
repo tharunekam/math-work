@@ -14,6 +14,8 @@ on:
       - 'research/math-fleet/workers/w843/quadratic/wheel-bounds.*'
       - 'research/math-fleet/workers/w843/quadratic/Dyadic*.lean'
       - 'research/math-fleet/workers/w843/quadratic/Bonferroni.lean'
+      - 'research/math-fleet/workers/w843/quadratic/IntersectionCounts.lean'
+      - 'research/math-fleet/workers/w843/quadratic/intersections.*'
       - 'research/math-fleet/workers/w843/quadratic/bonferroni.*'
       - 'research/math-fleet/workers/w843/quadratic/dyadic-check.*'
       - 'research/math-fleet/workers/w843/quadratic/PrimeGrowth.lean'
@@ -169,6 +171,9 @@ jobs:
           test -s "$results/QuadraticResidual.olean"
           cd formal
           lake env python3 -I "$src/check.py" "$src/Bonferroni.lean" "$results"
+          node "$src/intersections.mjs" > "$results/intersections.json"
+          cmp "$src/intersections.json" "$results/intersections.json"
+          lake env python3 -I "$src/check.py" "$src/IntersectionCounts.lean" "$results"
       - name: Archive compiler output and source digests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
