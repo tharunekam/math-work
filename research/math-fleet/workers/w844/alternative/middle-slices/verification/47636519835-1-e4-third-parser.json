@@ -1,0 +1,51 @@
+{
+  "run": 47636519835,
+  "job": 146040860911,
+  "verdict": "rejected",
+  "reason": "does not compile",
+  "errors": [
+    "OMASubmission_1391.lean:289:88: error: unexpected token 'include'; expected 'lemma'"
+  ],
+  "complete_nonce_axiom_report": [
+    "OMA_AUDIT_0e4da2f52636c7e7d4e98d23dee73563",
+    "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "worker": "c1f41fa1af8278215c4d2577c14512f8b88094bc",
+  "source_path": "research/math-fleet/workers/w844/alternative/middle-slices/stock/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H3.lean",
+  "source_blob": "809d70a69ca593f2a50db4eff77cb1436b0d80cd",
+  "exact_parent": "dd91ffe3e8c7310ffdad032d5ad957592ac75e78",
+  "full_verdict_source": "research/math-fleet/workers/w844/components-partitioned/verification/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H3-47636519835-1.json",
+  "current_correction": {
+    "run": 47638265782,
+    "job": 146046417049,
+    "source_blob": "27455e66b9d809c700ea328a241a0e3ee686b30a",
+    "source_commit": "779e7227de5388bf50a1c00f04d1a1f8cb3a238a",
+    "all_changed_lines": [
+      {
+        "source_line": 204,
+        "before": "        · simp [mergeEvents, h, prefixSum, ih] <;> ring",
+        "after": "        · simp [mergeEvents, h, prefixSum, ih]; ring"
+      },
+      {
+        "source_line": 274,
+        "before": "  simp [prefixSum,P] <;> ring",
+        "after": "  simp [prefixSum,P]; ring"
+      },
+      {
+        "source_line": 289,
+        "before": "/-- Replace the two calls of the donor's weighted rank sweep, for any input ordering. -/",
+        "after": "include spec in"
+      },
+      {
+        "source_line": 290,
+        "before": "include spec in",
+        "after": "/-- Replace the two calls of the donor's weighted rank sweep, for any input ordering. -/"
+      }
+    ],
+    "native_joined_kernel": {
+      "run": 47638310876,
+      "accepted_commit": "9168e7d9d5082bd8a5c68cca22c5655d8474df3c"
+    }
+  },
+  "scope": "The rejected original emitted no diagnostic for any of 30 numerical checkpoint theorems. A separate official acceptance is still required before submitting the corrected bytes."
+}
