@@ -173,7 +173,7 @@ theorem arc_iff_height (x y : Cube) :
     unfold height
     rw [encode_toggle]
     exact ⟨fun hxy => ⟨hxy.1, hr.mp hxy.2⟩, fun hxy => ⟨hxy.1, hr.mpr hxy.2⟩⟩
-  · simp [h]
+  · exact ⟨fun hxy => (h hxy.1).elim, fun hxy => (h hxy.1).elim⟩
 
 theorem reachable_lt {x y : Cube} (h : Relation.TransGen Arc x y) :
     height x < height y := by

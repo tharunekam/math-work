@@ -1,0 +1,37 @@
+{
+  "observed_at": "2026-12-06T02:31:00Z",
+  "failed_run": 47560988957,
+  "failed_job": 145801969023,
+  "stage": "603a4a3944b04d9771083407a564114c679f1711",
+  "worker_before": "0369e12604eb3da4efb7aba25cd833f159f9dcb9",
+  "source": "research/math-fleet/workers/w58/acyclic_witness/Q6AcyclicWitness.lean",
+  "actual_command": [
+    "  run_check \"$name\" lake env lean -DwarningAsError=true -o \".lake/build/lib/lean/$name.olean\" \"$name.lean\" || failed=1"
+  ],
+  "raw_job_log_sha256": "ba8a7d59d66eb2f2e614448969ca5985d080f4e7c0791e8adaf0e4ded8a67c0b",
+  "artifact": {
+    "id": 15960913798,
+    "bytes": 10513,
+    "sha256": "fe6c35ca764f86b3931d8a98f8df9da4b8563dd09297ce9d953aa43f45525606"
+  },
+  "compiler_diagnostics": [
+    "Q6AcyclicWitness.lean:176:2: error: unsolved goals",
+    "case neg",
+    "h : ¬(hypercube 6).Adj x y",
+    "⊢ #{x_1 | ¬x x_1 = y x_1} = 1 → ((graph.Adj x y ↔ EvenVertex x) ↔ height x < height y)",
+    "Q6AcyclicWitness.lean:176:10: error: This simp argument is unused:",
+    "'MathFleet.W58.Q6AcyclicWitness.exact_witness' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  ],
+  "repair": "In the nonadjacency case of arc_iff_height, both implications start with cube adjacency. Apply h directly to their first conjunct and eliminate False. The old broad simp unfolded adjacency before using h.",
+  "new_source": "ea41e67964da455ba0908ea459b2eb8d70cb8487",
+  "recheck": {
+    "run": 47598709846,
+    "commit": "d57d0a8297ac0e69662be9df9bc94a945b92910d",
+    "branch": "verify/w58-acyclic-q6-20261205",
+    "status": "queued"
+  },
+  "exit_status": 1,
+  "lean_verified": false,
+  "root_verified": false,
+  "root_sorry_count": 1
+}

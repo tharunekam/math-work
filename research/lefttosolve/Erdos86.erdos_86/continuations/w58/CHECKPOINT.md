@@ -395,3 +395,7 @@ The eight-module verifier now includes the actual cube-to-link detour orientatio
 Pinned stage `6f7b3306230f218e0ee73d0c0db2836568c02656` is on `verify/w58-saturation-q9-20261206`. Run [47597780233](https://github.com/tharunekam/math-work/actions/runs/47597780233) is queued. Its full staging receipt is `receipts/20261206T0222Z-saturated-kernel-stage.json`. Actual Lean verdicts remain pending. The analytic proof now uses only finite sums, directly bounding bᵀBb by nine times the squared norm.
 
 The new `q10_saturated_link_transport.md` proves necessary conditions in the unresolved next dimension using signed boundary cancellation. A ten-dimensional example would require both K3,3 links and links with at least twelve edges. At least one fifth of the empty support has a K3,3 link, and at least one such vertex has four retained directions. The unrestricted root remains unverified with one sorry.
+
+## Acyclic six-cube certificate repair, 2026-12-06T02:31Z
+
+Pinned run 47560988957 rejected the nonadjacent case of `arc_iff_height` at line 176. The repair eliminates the contradictory adjacency in both directions of the equivalence. All theorem statements and graph data are identical. Exact diagnostics and the source hash are in `receipts/47560988957-diagnostics.json`; the unchanged axiom requirements apply on recheck 47598709846 at d57d0a8297ac0e69662be9df9bc94a945b92910d. The earlier failed result does not verify the 113-edge graph in Lean.
