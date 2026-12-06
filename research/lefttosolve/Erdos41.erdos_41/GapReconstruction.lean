@@ -1,6 +1,7 @@
 module
 prelude
 public import PositiveGapGeometry
+public import Init.ByCases
 
 @[expose] public section
 namespace Erdos41.GapReconstruction
