@@ -1,0 +1,43 @@
+name: W47 extended native weight-twelve Fibonacci difference supports
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-weight12-extended-support.yml
+      - research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-discriminant.cpp
+      - research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/prepare-weight12-residual.py
+permissions:
+  contents: read
+jobs:
+  support:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        parity: [0,1]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: research
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers
+      - name: Rebuild the exact prime support and multiply every assigned pair difference
+        shell: bash
+        env:
+          PARITY: ${{ matrix.parity }}
+          SHARD: ${{ matrix.shard }}
+          DIRECTORY: research/research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers
+        run: |
+          set -euo pipefail
+          g++ -std=c++17 -O3 "$DIRECTORY/weight12-discriminant.cpp" -lgmpxx -lgmp -o weight12-discriminant
+          python3 -I "$DIRECTORY/prepare-weight12-residual.py" joint-decimal.txt
+          mkdir results
+          ./weight12-discriminant joint-decimal.txt "$PARITY" 480 244 "$SHARD" 16 results/residue.txt | tee results/gcd.json
+          (cd results && sha256sum residue.txt gcd.json > SHA256SUMS)
+          printf '%s\n' "$GITHUB_SHA" > results/source-commit.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w12-discriminant-480-244-${{ matrix.parity }}-${{ matrix.shard }}
+          path: results/
