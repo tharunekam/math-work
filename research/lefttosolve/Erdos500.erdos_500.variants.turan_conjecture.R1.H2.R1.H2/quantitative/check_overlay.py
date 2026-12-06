@@ -16,7 +16,8 @@ LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 BASE = "7a88319f04364e0fb7c045c2177fa82cd7b84a62a22bf8c6c58901c21db1363b"
 PATCHED = "0b2c40b573a30c5913bca63e245a0a1198061397c0def41743baea82f4ba58f9"
 BOUNDED = "W390Bounded.lean"
-ROOT = "W390ExplicitRemoval.lean"
+ROOT = "W390DensityGap.lean"
+ACCEPTED_H1 = "W390AcceptedRestricted.lean"
 
 
 def require(condition, message):
@@ -90,6 +91,18 @@ def stage(source, variant, stage_dir):
     git(stage_dir, "apply", "--check", patch)
     git(stage_dir, "apply", patch)
     require(sha(bounded) == PATCHED, "overlay patch did not reconstruct the reviewed source")
+    # Reverse the import substitution and restore H1's registered export.
+    # The resulting bytes must be the independently accepted submission.
+    sibling = (source / ACCEPTED_H1).read_bytes()
+    first = b"import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite\n"
+    require(sibling.startswith(first), "unexpected H1 reuse header")
+    parent = b"R_Erdos500_erdos_500_variants_turan_conjecture_R1_H2_R1"
+    original = (b"import OMAReductions." + parent + b"\n" + sibling[len(first):]
+                + b"\ntheorem OMA.solution : OMA." + parent + b".H1 :=\n"
+                + b"  W251Canonical.restricted_tetrahedron\n")
+    require(hashlib.sha256(original).hexdigest() ==
+            "07459738c04cb71f2500af139f7ef940f3f1ec6acf4c69d26845725ab31da9f0",
+            "H1 mathematical source differs from its stock-accepted sibling")
     found = {}
     def visit(file):
         if file in found:
