@@ -146,10 +146,43 @@ function dyadicStep(q){
  return {period:q,actualDegree:trueDegree(q,table),oneCells:r.ones,emptyTriples:r.emptyWords};
 }
 
+
+function jointGapChecks(){
+ const cases=[];
+ for(const [q,r] of [[2,4],[4,3],[8,2]]){
+  const t=Uint8Array.from({length:q*q},(_,i)=>Number(((i*73+Math.floor(i/5)*17)%23)<11));
+  const vectors=Array.from({length:q**(r+1)},(_,u)=>Array.from({length:r+1},(_,k)=>Math.floor(u/q**k)%q));
+  const evaluate=(g,w,independent)=>{
+   let mask=0,idx=0;
+   for(let i=0;i<r;i++)for(let x=0;x<(1<<r);x++)if(!(x&(1<<i))){
+    let pre=pop(x&((1<<i)-1)),post=pop(x>>(i+1));
+    if(independent){
+     for(let k=0;k<=i;k++)pre+=g[k];for(let k=i+1;k<=r;k++)post+=g[k];
+     const leftFixed=w.slice(0,i+1).reduce((a,b)=>a+b,0),rightFixed=w.slice(i+1).reduce((a,b)=>a+b,0);
+     pre+=leftFixed;post+=rightFixed;
+    }else for(let k=0;k<=r;k++){if(k<=i)pre+=g[k]+w[k];else post+=g[k]+w[k];}
+    if(t[(pre&(q-1))*q+(post&(q-1))])mask|=1<<idx;
+    idx++;
+   }
+   return mask>>>0;
+  };
+  const zero=Array(r+1).fill(0),base=new Map();
+  for(const v of vectors){let k=evaluate(v,zero,false);base.set(k,(base.get(k)||0)+1);}
+  let states=0;
+  for(const w of vectors){let hist=new Map();
+   for(const v of vectors){const a=evaluate(v,w,true);assert(a===evaluate(v,w,false),'full frozen readout');
+    hist.set(a,(hist.get(a)||0)+1);states++;}
+   assert(hist.size===base.size&&[...hist].every(([k,n])=>base.get(k)===n),'full joint residue law');
+  }
+  cases.push({q,r,fullPatternComparisons:states,distinctPatterns:base.size});
+ }
+ return cases;
+}
+
 function main(){
  const direct=[1,2,3,4].map(census), fast=[1,2,3,4,5].map(fastCensus);
  for(let d=1;d<=4;d++)for(const key of ['tables','squareFree','covered','maximalVacantCells','maximizingTables'])
   assert(direct[d-1][key]===fast[d-1][key],'independent count');
- return {format:'bounded-degree-covered-faces-v1',direct,fastFive:fast[4],sharp:sharpChecks(direct,fast[4]),upperBand:[8,16,32,64].map(dyadicStep)};
+ return {format:'bounded-degree-covered-faces-v1',direct,fastFive:fast[4],sharp:sharpChecks(direct,fast[4]),upperBand:[8,16,32,64].map(dyadicStep),jointGapLaws:jointGapChecks()};
 }
 console.log(JSON.stringify(main(),null,2));

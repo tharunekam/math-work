@@ -93,7 +93,7 @@ theorem Frame.used {J I : Type*} [Fintype J] [Fintype I] [DecidableEq J] [Decida
     apply Finset.mem_map.mpr
     refine ⟨(w,j),(mem_used (p.graph H) f w j).mpr ⟨(p.through f w).mp (hw.symm ▸ hv),
       (p.cell_axis f j).symm.trans hi,hb,?_⟩,Prod.ext hw rfl⟩
-    change H.Adj (p.point w) (p.point (flip w j))
+    change H.Adj (p.point w) (p.point (MathFleet.W58.CoordinateFaceGraph.flip w j))
     rwa [p.flip,hw]
 
 def AllowedCount (k : Nat) : Prop := k = 0 ∨ k = 1 ∨ k = 3
@@ -105,7 +105,7 @@ theorem Frame.allowed {J I : Type*} [Fintype J] [Fintype I] [DecidableEq J] [Dec
     (p : Frame J I) (H : SimpleGraph (Vertex I)) (ha : AllowedSquares H) :
     AllowedSquares (p.graph H) := by
   intro f hf
-  have hm : (moving (p.cell f)).card = 2 := by rwa [←p.moving,Finset.card_map]
+  have hm : (MathFleet.W58.FaceLocalization.moving (p.cell f)).card = 2 := by rwa [←p.moving,Finset.card_map]
   have h := ha (p.cell f) hm
   rwa [←p.used,Finset.card_map] at h
 

@@ -82,4 +82,55 @@ for(let test=0;test<384;test++){
     const y=x^(1<<i),z=x^(1<<j),w=y^(1<<j);check(!(H[x].has(y)&&H[x].has(z)&&H[w].has(y)&&H[w].has(z)),'full actual square');}
   receipt.seedGraphChecks++;
 }
+function adjacentGadget(n,k,l) {
+  const [i,j]=Array.from({length:n},(_,a)=>a).filter(a=>a!==k&&a!==l);
+  const x=1<<i,y=1<<j,K=1<<k,L=1<<l, bases=[0,...Array.from({length:n},(_,r)=>r).filter(r=>![i,j,k,l].includes(r)).map(r=>1<<r)];
+  const edges=[],vertices=[];
+  for(const z of bases) {
+    for(const a of [0,x,y,x^y]){for(const shift of [0,K,L])vertices.push(z^a^shift);
+      edges.push([z^a,k],[z^a,l]);}
+    edges.push([z^K,i],[z^K^y,i],[z^L,j],[z^L^x,j]);
+  }
+  return {i,j,k,l,bases,vertices,edges};
+}
+function adjacentChecks(n,all) {
+  const used=new Set(),edges=new Set(),gadgets=[];let seed=8491,tries=0;
+  function eid(x,i){return (x&~(1<<i))*n+i;}
+  for(let k=0;k<n;k++)for(let l=0;l<k;l++){
+    if(!all&&gadgets.length)continue;
+    const g=adjacentGadget(n,k,l);let shift;
+    do {seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+      shift=all?seed&((1<<n)-1):0;tries++;}
+    while(g.vertices.some(x=>used.has(x^shift)));
+    check(g.vertices.length===12*(n-3)&&new Set(g.vertices).size===g.vertices.length,'gadget support');
+    for(const x of g.vertices)used.add(x^shift);
+    for(const [x,i]of g.edges)edges.add(eid(x^shift,i));
+    gadgets.push({...g,shift});
+  }
+  const has=(x,i)=>edges.has(eid(x,i));
+  function fullIfAdded(x,i){
+    for(let j=0;j<n;j++)if(i!==j&&has(x,j)&&has(x^(1<<i),j)&&has(x^(1<<j),i))return true;
+    return false;
+  }
+  let completions=0;
+  if(!all){for(let x=0;x<1<<n;x++)for(let i=0;i<n;i++)if(!(x&(1<<i))&&!has(x,i)&&!fullIfAdded(x,i)){edges.add(eid(x,i));completions++;}
+    for(let x=0;x<1<<n;x++)for(let i=0;i<n;i++)if(!(x&(1<<i)))check(has(x,i)!==fullIfAdded(x,i),'actual saturated completion');
+  }else{
+    for(const key of edges){const i=key%n,x=(key-i)/n;check(!fullIfAdded(x,i),'actual large implanted graph is square-free');}
+  }
+  let locked=0;
+  for(const {i,j,k,l,shift}of gadgets){
+    const found=[];
+    for(let r=0;r<n;r++){
+      const root=shift^(1<<r),side=[[root,i],[root,j],[root^(1<<i),j],[root^(1<<j),i]];
+      if(side.some(([x,d])=>has(x,d)))found.push(r);
+      else for(const [x,d]of side){check(fullIfAdded(x,d),'permanently empty nearby face');locked++;}
+    }
+    check(found.length===2&&found.includes(k)&&found.includes(l),'exact two covering translations');
+  }
+  return {n,gadgets:gadgets.length,sites:used.size,initialOrCompletedEdges:edges.size,
+    consideredTranslations:tries,permanentSideWitnesses:locked,greedyAdditions:completions};
+}
+receipt.onePairSaturated=[4,5,6,7,8].map(n=>adjacentChecks(n,false));
+receipt.simultaneous25=adjacentChecks(25,true);
 console.log(JSON.stringify(receipt,null,2));

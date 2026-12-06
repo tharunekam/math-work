@@ -48,7 +48,9 @@ $$
 $$
 All monomials with the same pair of cardinalities have the same coefficient by symmetry and uniqueness of the multilinear representation. These residue values exhaust $g$. Conversely every table of this form gives actual row degree at most $d$ on every dimension. The number $L_d$ is exactly the largest $\mu(g)$ among these finite tables that satisfy the square-free transition test and have at least one empty residue triple $(a,b,c)$. The zero table ensures this set is nonempty. The density-preserving extraction gives the upper threshold.
 
-To prove sharpness, use a maximizing table on all axes of increasingly large cubes. On any coordinate restriction, let $B$ be the total number of fixed outside ones modulo $q$ and $c_i$ the number fixed before each active marker. The table at that marker is $(u,v)\mapsto g(u+c_i,v+B-c_i)$. For two markers with equal $c_i$, their three outside intervals have common residue shifts $(c_i,0,B-c_i)$. Under uniform exterior bits this gives the original positive vacancy $v_g$ up to $o(1)$ whenever all three active interval lengths tend to infinity. All but $o(1)$ of pairs have these three lengths tending uniformly to infinity, by excluding the first and last $\lfloor\sqrt m\rfloor$ positions and gaps that short. At least a $1/q-o(1)$ fraction of the pairs have equal $c_i$ by Cauchy–Schwarz. Hence every $m$-dimensional coordinate face has vacancy at least $v_g/q-o(1)$, uniformly in all fixed bits and chosen axes.
+To prove sharpness, use a maximizing table on all axes of increasingly large cubes. Its vacancy converges to its strictly positive vacancy $v_g$ in the uniform three-residue test. In fact **every** growing coordinate restriction has vacancy $v_g+O_q(1/m)$ uniformly over the moving axes and the exterior assignments. For a pair of markers the three gap counts from fixed exterior one-bits add fixed offsets to the active prefix, middle and suffix weights. The complete four-side test is precisely the original table evaluated after these three residue translations. Independent uniform residues are unchanged by all three translations.
+
+More generally every fixed ordered pattern on $r$ marked directions has its original uniform-residue law on every $m$-dimensional restriction, up to $O_{q,r}(1/m)$. The positions of a uniformly selected ordered $r$-set split the remaining $m-r$ axes into a uniformly distributed weak composition with $r+1$ parts. For each gap length $L$, $\Pr(L=\ell)\le r/m$, by counting compositions (the largest probability is at zero). Conditional on the positions, the free wall-to-wall gap counts are independent binomials, shifted by the fixed exterior ones in those gaps. Their joint variation distance from independent uniform residues is at most the sum of the $r+1$ modular mixing errors. Averaging each geometric series proves the asserted rate, also for an entire finite marked pattern law. This sharp law of the lower example requires no favorable choice of exterior bits.
 
 For approximating rows, first choose a slowly growing $m$ and restrict to an $m$-face where the approximants are exact. If the global mean Hamming error is $\eta$, discard axes having error larger than $\sqrt\eta$. Their fraction vanishes. Select $m$ of the rest with average original density at least $p(H)-o(1)$, and choose the outside assignment uniformly. The expected number of erroneous edges in the face is at most $m2^{m-1}\sqrt\eta$. Choose $m\to\infty$ sufficiently slowly to make this vanish. With probability tending to one the entire face is error-free. On some error-free face the density is at least $p(H)-o(1)$ by boundedness and the unconditional average. On it the exact theorem applies. Thus the eventual growing covered faces are exact even under vanishing approximation error.
 
@@ -78,6 +80,20 @@ $$
  E=\prod_{j=1}^{\log_2q-2}(1+u_j+h_{j+1}),\qquad E_0=E|_{u=0}.
 $$
 The sum of the indicators is $u_0 E+(1+h_0)(1+h_1)(E+E_0)$. Here $\deg E\le q-4$, and every term in $E+E_0$ takes at least one $u_j$ in place of a possible $h_{j+1}$, saving at least two units of weighted degree. Thus both terms have degree at most $q-3$. The direct replay checks the four periods from 8 to 64, including their actual multilinear degrees.
+
+The finite extraction bound permits a slowly increasing algebraic degree. Write $\log_2^* n$ for the number of iterated base-two logarithms required to reach at most one. If
+$
+ \limsup_{n\to\infty}\frac{d_n}{\sqrt{\log_2^* n}}<1,\qquad
+ q_n=\min\{2^k:2^k>d_n\},\qquad
+ p(H_n)\ge\tfrac12-1/q_n^2 ,
+$
+then there are covered coordinate faces of growing dimension and density tending to one half. Here the strict ratio bound is sufficient and no optimal growth rate is claimed.
+
+For an explicit estimate choose $\beta=1/[2(d+2)q^2]$ and choose the desired face size $m$ at least $(\log_2^* n+2)^3$. The total density loss is at most $1/(2q^2)$, smaller than the gap to a vacant table, which is at least $2/q^2$. The mixing error $C_q/m$ on the extracted cube tends to zero. It suffices to check the growth of $T_d$. For $R=R_{t-1}(c,N)$, the usual successive-point proof fixes the colors of every new $(t-1)$-tuple toward a future reservoir. At most $\binom{R+1}{t-1}$ refinements are made before $R$ stabilized points and a final point are selected. Thus $(R+2)c^{(R+2)^{t-1}}$ input points suffice. For $c\le2^{d+1},t\le d+1$ and $R\ge2^{2(d+1)+4}$ this is at most $2^{2^R}$, since $(t-1)\log_2(R+2)+\log_2\log_2 c+2\le R$. Enlarge $T_0$ to this lower bound. The base $R_1(c,N)\le cN$ adds at most one iterated logarithm and multiplication by $1/\beta$, with rounding, adds at most one more in each outer stage. Therefore
+$
+       \log_2^* T_d\le \log_2^*T_0+d(d+1)+2d .
+$
+With $m=\lceil(\log_2^*n+2)^3\rceil$ (enlarged by $3q$ if necessary), $\log_2^*T_0=o(\log_2^*n)$. The strict ratio assumption makes $T_d\le n$ for all sufficiently large $n$. The argument also applies when $d_n$ is bounded.
 
 ## A finite optimization principle for edge colors
 
