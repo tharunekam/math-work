@@ -6,6 +6,7 @@ import json
 import os
 import pathlib
 import re
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -16,12 +17,15 @@ results = pathlib.Path("results", "verified-children-priority")
 results.mkdir(parents=True, exist_ok=True)
 manifest = json.loads((root / "registered-proof-tree.json").read_bytes())
 registered = {entry["path"]: entry for entry in manifest["files"]}
-paths = [
+default_paths = [
     "reductions/arxiv-2609.07551.R1.lean",
     "reductions/arxiv-2609.07551.R1.H1.R1.lean",
     "proofs/arxiv-2609.07551.R1.H3.lean",
     "reductions/arxiv-2609.07551.R1.H2.R1.lean",
 ]
+paths = sys.argv[1:] or default_paths
+if not paths or len(paths) > 8 or len(set(paths)) != len(paths):
+    raise ValueError("Expected one to eight distinct registered paths")
 handle = "tharunekam"
 base = "https://lefttosolve.com/api/queue?"
 query = {"view": "earliest", "paths": ",".join(paths)}
@@ -88,11 +92,13 @@ for path in paths:
     assert hashlib.sha256(data).hexdigest() == registered[path]["sha256"]
 responses = run_batch([
     ("all", base + urllib.parse.urlencode(query)),
-    ("signed-with-by-filter", base + urllib.parse.urlencode({**query, "by": handle})),
+    ("own", base + urllib.parse.urlencode({**query, "by": handle})),
     ("open-pr-all", "https://lefttosolve.com/api/pending?" + urllib.parse.urlencode(query)),
     ("open-pr-others", "https://lefttosolve.com/api/pending?" + urllib.parse.urlencode({**query, "by": handle})),
     ("original-receipt", "https://www.lefttosolve.com/r/44532"),
     ("canonical-head", "https://api.github.com/repos/" + repo + "/git/ref/heads/main"),
+    ("competing-pr", "https://api.github.com/repos/" + repo + "/pulls/202481"),
+    ("competing-pr-files", "https://api.github.com/repos/" + repo + "/pulls/202481/files?per_page=100"),
 ])
 head_response = viewed_json(responses["canonical-head"]) or {}
 head = head_response.get("object", {}).get("sha", "")
@@ -109,20 +115,26 @@ for i, path in enumerate(paths):
     status = record.get("status")
     rows[path] = {
         "local_sha256": source["sha256"], "bytes": source["utf8_bytes"], "parent": source["parent"],
-        "signed_all": priority(responses["all"], path),
-        "signed_with_by_filter": priority(responses["signed-with-by-filter"], path),
-        "by_handle": handle,
+        "signed_all": priority(responses["all"], path), "signed_own": priority(responses["own"], path),
         "open_pull_requests": open_pr(responses["open-pr-all"], path),
-        "other_open_pull_requests": open_pr(responses["open-pr-others"], path),
+        "open_pull_requests_with_by_handle": open_pr(responses["open-pr-others"], path),
         "canonical": "absent" if status == 404 else "present" if status == 200 else "unreadable",
         "canonical_sha256": record.get("sha256") if status == 200 else None,
     }
+pr = viewed_json(responses["competing-pr"])
+files = viewed_json(responses["competing-pr-files"])
+pr_info = {"state": "unreadable"}
+if (isinstance(pr, dict) and pr.get("number") == 202481 and isinstance(files, list)
+        and len(files) == pr.get("changed_files") and all(isinstance(f, dict) and "filename" in f for f in files)):
+    pr_info = {"state": pr.get("state"), "opened_at": pr.get("created_at"), "merged_at": pr.get("merged_at"),
+               "head": pr.get("head", {}).get("sha"), "author": pr.get("user", {}).get("login"),
+               "filenames": [f["filename"] for f in files]}
 statement = responses.get("statement", (None, {}))[1]
 report = {
     "observed_at": now(), "worker_commit": os.environ.get("GITHUB_SHA"),
     "canonical_head": head, "statement_matches": statement.get("status") == 200
         and statement.get("sha256") == manifest["catalog_sha256"],
-    "entries": rows, "responses": {key: record for key, (_, record) in responses.items()},
+    "entries": rows, "competing_pr_202481": pr_info, "responses": {key: record for key, (_, record) in responses.items()},
 }
 (results / "priority.json").write_bytes((json.dumps(report, indent=2) + "\n").encode())
 print(json.dumps(report, indent=2), flush=True)

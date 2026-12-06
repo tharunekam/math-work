@@ -8526,9 +8526,10 @@ theorem inactive_triple {p : (Space d)} (hp : p ∈ S.domain) (xs : List (Space 
   have hframe (i j k) : (P (F.basis i)).jet (F.basis j) (F.basis k)=0 := by
     apply cubic_zero_of_frame F.basis
     intro m n t
-    rw [entryFunctional_eq]
-    exact FixedAxis.third_frozen_zero F (S.idempotent_square hp) P he (F.eigen i) (F.eigen j)
-      (F.eigen k) (F.eigen m) (F.eigen n) (F.eigen t)
+    exact (entryFunctional_eq (F.basis m) (F.basis n) (F.basis t)
+      ((P (F.basis i)).jet (F.basis j) (F.basis k))).trans
+        (FixedAxis.third_frozen_zero F (S.idempotent_square hp) P he (F.eigen i) (F.eigen j)
+          (F.eigen k) (F.eigen m) (F.eigen n) (F.eigen t))
   have extend (x y : (Space d)) (hh : ∀ i, (P x).jet y (F.basis i)=0) (z : (Space d)) : (P x).jet y z=0 := by
     have h : ((P x).jet y).toLinearMap=0 := F.basis.toBasis.ext hh
     exact DFunLike.congr_fun h z
@@ -8809,8 +8810,7 @@ theorem cubic_readout {n d : ℕ} {Ω : Set (Space n)} {C : Space n → Cubic d}
 
 
 
-open EuclideanMidpointRigidity EuclideanMidpointRigidity.LiftedSection
-
+open EuclideanMidpointRigidity EuclideanMidpointRigidity.LiftedSection in
 private theorem axial_inactive_two_iff_raw {d : ℕ} (S : EuclideanMidpointRigidity.LiftedSection d) :
     HorizontalPatch.InactiveThrough S 2 ↔
       (∀ q ∈ S.domain, fderiv ℝ S.field q (S.axis q) = 0) ∧
@@ -8821,11 +8821,11 @@ private theorem axial_inactive_two_iff_raw {d : ℕ} (S : EuclideanMidpointRigid
   · intro h
     refine ⟨?_, ?_, ?_⟩
     · intro q hq
-      exact h [] (by decide) q hq
+      exact h [] (by change 0 ≤ 2; decide) q hq
     · intro v q hq
-      exact h [v] (by decide) q hq
+      exact h [v] (by change 1 ≤ 2; decide) q hq
     · intro w v q hq
-      exact h [w,v] (by decide) q hq
+      exact h [w,v] (by change 2 ≤ 2; decide) q hq
   · rintro ⟨h0, h1, h2⟩ xs hx q hq
     cases xs with
     | nil => exact h0 q hq
@@ -8886,11 +8886,13 @@ theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H3 := by
       openΩ smoothC canonical (subV hq),
     horizontal := by
       intro q hq l
+      have ten (z : OMA.S_arxiv_2609_07551.Space d) : (10 : ℝ) • z = (10 : ℕ) • z := by
+        simpa only [Nat.cast_ofNat] using (Nat.cast_smul_eq_nsmul ℝ 10 z)
       change fderiv ℝ e q (EuclideanMidpointRigidity.Horizontal.transport (C q) (e q) (sectionValue C e q) l) = 0
       simpa only [EuclideanMidpointRigidity.Horizontal.transport, EuclideanMidpointRigidity.Horizontal.tenShift,
-        EuclideanMidpointRigidity.Horizontal.doubleShift, val q hq, K, agree q (subV hq)]
+        EuclideanMidpointRigidity.Horizontal.doubleShift, val q hq, K, agree q (subV hq), ten]
         using (axis q hq).2.2.2.2 l }
-  have initial : HorizontalPatch.InactiveThrough S 2 :=
+  have initial : EuclideanMidpointRigidity.HorizontalPatch.InactiveThrough S 2 :=
     (axial_inactive_two_iff_raw S).2 ⟨fun q hq ↦ (zero_iff q hq _).2 (low q hq),
       fun v q hq ↦ (zero_iff q hq _).2 (one v q hq),
       fun w v q hq ↦ (zero_iff q hq _).2 (two w v q hq)⟩

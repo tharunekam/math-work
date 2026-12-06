@@ -10402,6 +10402,50 @@ theorem native_catalog_node_eq
       congrArg (fun c : W ↦ readW c u v)
         (MidpointCatalogJets.symmetricJet_map L smooth ds).symm
 
+private def checkedNativeNode (F : Space d → Cubic d) (p : Space d) :
+    List (Space d) → Space d → Space d → Space d :=
+  fun ds u v ↦ K (listForm (fieldDerivatives F p) ds) u v
+
+private def checkedCatalogNode
+    (G : Space d → OMA.S_arxiv_2609_07551.ConnectionTensor d) (p : Space d) :
+    List (Space d) → Space d → Space d → Space d :=
+  fun ds u v ↦ MidpointCatalogJets.symmetricJet G p ds u v
+
+set_option maxHeartbeats 1600000 in
+private theorem checkedNativeNode_map
+    (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (evaluate : ∀ c u v, L c u v = K c u v)
+    (F : Space d → Cubic d) (p : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
+    checkedNativeNode F p = checkedCatalogNode (L ∘ F) p := by
+  unfold checkedNativeNode checkedCatalogNode
+  exact native_catalog_node_eq (E := Space d) (V := Cubic d)
+    (W := OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (fun (c : Cubic d) (u v : Space d) ↦ K c u v)
+    (fun (c : OMA.S_arxiv_2609_07551.ConnectionTensor d) (u v : Space d) ↦ c u v)
+    L evaluate F p smooth
+    (fun ds : List (Space d) ↦ listForm (fieldDerivatives F p) ds)
+    (listForm_eq_symmetricJet F p)
+
+private theorem checkedNativeEndpoint (F : Space d → Cubic d) (p h : Space d) :
+    value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
+      value higherSixth (Tree.realize (fieldDerivatives F p) h) 0 =
+        MidpointCatalogJets.sixthValue (checkedNativeNode F p) h := by
+  unfold checkedNativeNode
+  exact sixth_value_as_tensor_table (fieldDerivatives F p) h
+
+private theorem checkedSixthEndpoint
+    (G : Space d → OMA.S_arxiv_2609_07551.ConnectionTensor d) (p h : Space d) :
+    MidpointCatalogJets.sixthValue (checkedCatalogNode G p) h =
+      MidpointCatalogJets.sixthTensor G p h := by
+  unfold MidpointCatalogJets.sixthTensor checkedCatalogNode
+  rfl
+
+private theorem transportSixthNode {A N : Type*} (x y : A) (f : N → A) (n m : N)
+    (hx : x = f n) (hn : n = m) (hy : f m = y) : x = y :=
+  hx.trans ((congrArg f hn).trans hy)
+
+section
+
 set_option maxHeartbeats 1600000 in
 theorem sixth_value_as_catalog_tensor
     (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
@@ -10410,14 +10454,16 @@ theorem sixth_value_as_catalog_tensor
     value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
       value higherSixth (Tree.realize (fieldDerivatives F p) h) 0 =
         MidpointCatalogJets.sixthTensor (L ∘ F) p h :=
-  (sixth_value_as_tensor_table (fieldDerivatives F p) h).trans
-    (congrArg (fun node : List (Space d) → Space d → Space d → Space d ↦
-      MidpointCatalogJets.sixthValue node h) (native_catalog_node_eq
-        (fun (c : Cubic d) (u v : Space d) ↦ K c u v)
-        (fun (c : OMA.S_arxiv_2609_07551.ConnectionTensor d) (u v : Space d) ↦ c u v)
-        L evaluate F p smooth
-        (fun ds : List (Space d) ↦ listForm (fieldDerivatives F p) ds)
-        (listForm_eq_symmetricJet F p)))
+  transportSixthNode (A := Space d) (N := List (Space d) → Space d → Space d → Space d)
+    (value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
+      value higherSixth (Tree.realize (fieldDerivatives F p) h) 0)
+    (MidpointCatalogJets.sixthTensor (L ∘ F) p h)
+    (fun op ↦ MidpointCatalogJets.sixthValue op h)
+    (checkedNativeNode F p) (checkedCatalogNode (L ∘ F) p)
+    (checkedNativeEndpoint F p h)
+    (checkedNativeNode_map L evaluate F p smooth)
+    (checkedSixthEndpoint (L ∘ F) p h)
+end
 
 end EuclideanMidpointRigidity.Jet
 end
@@ -10441,6 +10487,32 @@ open OMA.S_arxiv_2609_07551 (Space ConnectionTensor CubicSymmetric)
 open EuclideanMidpointRigidity (Cubic K MidpointJetEquations amplitude directionProfile_apply
   JetScalarAmplitudeLaw cubicNormedAddCommGroup cubicNormedSpace)
 namespace MidpointCatalogJets
+
+private def commonRegisteredRows {d : ℕ} (X : List (Space d) → ConnectionTensor d)
+    (h : Space d) : Space d :=
+    let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]
+    let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h
+    let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h
+    let sum (r:List (ℚ × Space d)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum
+    ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),
+      (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),
+      (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),
+      (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +
+    sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),
+      (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]
+
+private theorem commonRegisteredRows_eq {d : ℕ} (X : List (Space d) → ConnectionTensor d)
+    (h : Space d) : commonRegisteredRows X h = sixthValue (fun ds u v ↦ X ds u v) h := rfl
+
+private def commonRegisteredSixth {d : ℕ} (B : Space d → ConnectionTensor d)
+    (p h : Space d) : Space d :=
+    let X (s:List (Space d)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •
+      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)
+    commonRegisteredRows X h
+
+private theorem commonRegisteredSixth_eq {d : ℕ} (B : Space d → ConnectionTensor d)
+    (p h : Space d) : commonRegisteredSixth B p h = sixthTensor B p h :=
+  commonRegisteredRows_eq (fun ds ↦ symmetricJet B p ds) h
 
 /-- The universal scalar amplitude law stated with the catalog's unbundled tensors. -/
 def RawScalarJetAmplitudeLaw : Prop :=
@@ -10530,7 +10602,12 @@ noncomputable section
 
 theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H1 := by
   intro d Ω B regular connected jets
-  exact MidpointCatalogJets.raw_scalar_amplitude_of_midpoint_jets d Ω B regular.1 connected
-    regular.2.1 regular.2.2 (fun p hp h ↦ (jets p hp h).1) (fun p hp h ↦ (jets p hp h).2)
+  apply MidpointCatalogJets.raw_scalar_amplitude_of_midpoint_jets d Ω B regular.1 connected
+    regular.2.1 regular.2.2
+  · intro p hp h
+    exact (jets p hp h).1
+  · intro p hp h
+    have stated : MidpointCatalogJets.commonRegisteredSixth B p h = 0 := (jets p hp h).2
+    exact (MidpointCatalogJets.commonRegisteredSixth_eq B p h).symm.trans stated
 
 end
