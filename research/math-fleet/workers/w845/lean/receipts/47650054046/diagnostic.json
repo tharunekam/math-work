@@ -1,0 +1,18 @@
+{
+  "run": 47650054046,
+  "job": 146083790100,
+  "source": "PeriodicRow",
+  "conclusion": "failure",
+  "log_sha256": "041b4bd8e1e91095d5b812cdaae8e41c79145703730ecc4c3bacbee82aad600e",
+  "native_diagnostic": " standalone_source diagnostic tail \"W28Candidate.lean:14:8: error: Tactic `rewrite` failed: motive is not type correct:\\n  fun _a => (if _a then u ((m + k * r) / k % r) else 0) = if k \\u2223 m then u (m / k % r) else 0\\nError: Application type mismatch: The argument\\n  k.decidable_dvd (m + k * r)\\nhas type\\n  Decidable ((fun x1 x2 => x1 \\u2223 x2) k (m + k * r))\\nbut is expected to have type\\n  Decidable _a\\nin the application\\n  @ite \\u2124 _a (k.decidable_dvd (m + k * r))\\n\\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\\n\\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\\n\\nk r : \\u2115\\nhk : 0 < k\\nu : \\u2115 \\u2192 \\u2124\\nhr : 0 < r\\nF : \\u2124\\u27e6X\\u27e7 := signedFactor k fun j => u (j % r)\\nm : \\u2115\\n\\u22a2 (if k \\u2223 m + k * r then u ((m + k * r) / k % r) else 0) = if k \\u2223 m then u (m / k % r) else 0\\n\"",
+  "repair_request": {
+    "mode": "lemma",
+    "target": "mo-151173",
+    "source": "PeriodicRow.lean",
+    "sha256": "d62dde51937e7ddcb1a33369bbaf5f4daff8795b3533ae1d318e44507a0cfd73",
+    "goal": "PeriodicRowExpected.lean",
+    "goal_sha256": "e8bfaba4a28c33f6e1a88db827f32cad52efb65f6a3006c157ce84895a16b18f",
+    "declaration": "MathFleet.W845.Periodic.periodic_row",
+    "universe_count": 0
+  }
+}

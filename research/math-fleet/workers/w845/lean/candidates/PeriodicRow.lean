@@ -11,8 +11,10 @@ theorem periodic_row (k r : ℕ) (hk : 0 < k) (u : ℕ → ℤ) (hr : 0 < r) :
   let F := signedFactor k (fun j => u (j % r))
   have periodic (m : ℕ) : coeff (m + k * r) F = coeff m F := by
     simp only [F, signedFactor, coeff_mk]
-    rw [← Nat.dvd_add_iff_left (Nat.dvd_mul_right k r),
-      Nat.add_mul_div_left m r hk, Nat.add_mod_right]
+    have hd : k ∣ m ↔ k ∣ m + k*r := Nat.dvd_add_iff_left (Nat.dvd_mul_right k r)
+    by_cases hm : k ∣ m
+    · simp only [if_pos hm, if_pos (hd.mp hm), Nat.add_mul_div_left m r hk, Nat.add_mod_right]
+    · simp only [if_neg hm, if_neg (mt hd.mpr hm)]
   apply PowerSeries.ext
   intro m
   change coeff m (F * (1 - X ^ (k * r))) = _
