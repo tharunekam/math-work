@@ -55,7 +55,10 @@ theorem child_wellFormed (c : Cell) (i j r : Nat) (h : WellFormed c) :
   change ∀ v, orbitMass (atIndex (tabulate (fun k => tabulate (fun t =>
     if k = r then atIndex (atIndex c.vertices i) t + atIndex (atIndex c.vertices j) t
     else 2 * atIndex (atIndex c.vertices k) t))) v) = 2*c.den
-  apply all_tabulated
+  refine all_tabulated (P := fun v : Mass => orbitMass v = 2*c.den)
+    (fun k => tabulate (fun t =>
+      if k = r then atIndex (atIndex c.vertices i) t + atIndex (atIndex c.vertices j) t
+      else 2 * atIndex (atIndex c.vertices k) t)) ?_
   intro k
   by_cases hk : k = r
   · simp only [if_pos hk, mass_add, h.2 i, h.2 j] <;> omega
@@ -192,7 +195,7 @@ theorem root_contains (w : Fin 4 → ℝ) (pos : ∀ k, 0 ≤ w k)
   refine ⟨4*w 0, 4*w 1, w 2, 4*w 3, by linarith [pos 0], by linarith [pos 1],
     pos 2, by linarith [pos 3], norm, ?_⟩
   intro k
-  fin_cases k <;> norm_num [root,entry,atIndex] <;> ring
+  fin_cases k <;> norm_num [root,entry,atIndex] <;> ring_nf <;> rfl
 
 end
 end VegaInvariantSubdivision.Real

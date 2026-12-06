@@ -97,7 +97,13 @@ def restore_partial(it, native, req, sources, deps, claims):
             source = z.read(name + '.lean')
             obj = z.read(name + '.olean')
             log = z.read(name + '.log')
-            assert source == sources[name].read_bytes() and digest(source) == row['source_sha256']
+            if source != sources[name].read_bytes():
+                evaluation = json.loads(z.read(name + '-evaluation.json'))
+                checked = {k: evaluation[k] for k in ('generated_sha256', 'actual_sha256')}
+                close_literal_shard(name, sources[name], checked)
+                assert (rt.FORMAL / (name + '.lean')).read_bytes() == source, name
+                assert read(OUT / (name + '-evaluation.json')) == evaluation, name
+            assert digest(source) == row['source_sha256'], name
             assert digest(obj) == row['olean_sha256'] and digest(log) == row['stdout_sha256']
             (rt.FORMAL / (name + '.olean')).write_bytes(obj)
             for ext in ('lean', 'olean', 'json', 'log'):
