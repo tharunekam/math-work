@@ -219,15 +219,92 @@ def self_test():
     return {"exhaustive_by_label_count": counts, "examples": result}
 
 
+def has_odd_link(n, triples):
+    for center in range(n):
+        neighbors = [set() for _ in range(n)]
+        for t in triples:
+            if center in t:
+                x, y = [v for v in t if v != center]
+                neighbors[x].add(y)
+                neighbors[y].add(x)
+        colors = {}
+        for start in range(n):
+            if start in colors:
+                continue
+            colors[start] = False
+            pending = [start]
+            while pending:
+                v = pending.pop()
+                for w in neighbors[v]:
+                    if w not in colors:
+                        colors[w] = not colors[v]
+                        pending.append(w)
+                    elif colors[v] == colors[w]:
+                        return True
+    return False
+
+
+def classify_six():
+    n = 6
+    possible = list(itertools.combinations(range(n), 3))
+    index = {t: i for i, t in enumerate(possible)}
+    # Each relabeling permutes the twenty bit positions of a labeled system.
+    transforms = [[1 << index[tuple(sorted(p[x] for x in t))] for t in possible]
+                  for p in itertools.permutations(range(n))]
+    seen = bytearray(1 << len(possible))
+    categories = {}
+    exceptions = []
+    all_positives_fit_triangle = True
+    for mask in range(len(seen)):
+        if seen[mask]:
+            continue
+        inds = [i for i in range(len(possible)) if mask & (1 << i)]
+        orbit = {sum(transform[i] for i in inds) for transform in transforms}
+        assert not any(seen[m] for m in orbit)
+        for image in orbit:
+            seen[image] = 1
+        ts = [possible[i] for i in inds]
+        quotient = solve(n, ts)
+        positive = quotient["realizable"]
+        assert positive == direct_oracle(n, ts), ts
+        shadow_edges = {e for t in ts for e in itertools.combinations(t, 2)}
+        if contains_four(shadow_edges):
+            category = "four-clique shadow"
+            assert not positive
+        elif has_odd_link(n, ts):
+            category = "odd link without four-clique shadow"
+            assert not positive
+            exceptions.append(ts)
+        elif positive:
+            category = "realizable"
+            assert verify(n, ts, quotient)
+            fits = any(all(len({c[i] for i in t}) == 3 for t in ts)
+                       for c in itertools.product(range(3), repeat=n))
+            all_positives_fit_triangle &= fits
+        else:
+            category = "other obstruction"
+        counts = categories.setdefault(category, {"classes": 0, "labeled": 0})
+        counts["classes"] += 1
+        counts["labeled"] += len(orbit)
+    assert sum(seen) == 2 ** 20
+    return {"categories": categories,
+            "all_positive_classes_realize_in_a_single_triangle": all_positives_fit_triangle,
+            "odd_link_representatives_without_four_clique_shadow": exceptions}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("instance", nargs="?")
     parser.add_argument("--verify", metavar="CERT")
     parser.add_argument("--oracle", action="store_true")
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--classify-six", action="store_true",
+                        help="classify every six-label system up to relabeling with both solvers")
     args = parser.parse_args()
     if args.self_test:
         result = self_test()
+    elif args.classify_six:
+        result = classify_six()
     else:
         instance = json.loads(Path(args.instance).read_text() if args.instance else sys.stdin.read())
         n, ts = instance["n"], instance["triples"]
