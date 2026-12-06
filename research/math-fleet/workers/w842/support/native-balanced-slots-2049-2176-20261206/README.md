@@ -1,0 +1,5 @@
+# Native occupancy replay: 2049–2176
+
+Continuation of 3284739fa4624d4e9fe9dd93218c426f034eaaa2. The original balanced-slots-512.mjs is byte-identical to blob f526f37ba8d95aebf36e93d655fdc78100956fad, at worker commit 9774c87a05b1dda36b491f89a84f861afc1aa2d3. Original construction and proof attribution remain with the original authors (including Stacey–Weidl and Ranđelović); this is independent support evidence, not a new filing or Lean acceptance.
+
+Run `node replay.mjs` in this directory. The wrapper exports unchanged arithmetic functions in memory, checks the original tail assertions, compares the exact two integer recurrence coefficients at each of 128 new S values, and hashes the decimal coefficient stream. Actual native Node v22.16.0 elapsed 14.55902399799993 seconds, exit 0, empty stderr. All bounds are at most one millionth. The cumulative bounded native replay covers S=58..2176 (2119 distinct cases), with exact coefficient comparison on the later segments. No new threshold is claimed.
