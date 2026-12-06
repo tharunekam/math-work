@@ -103,10 +103,14 @@ private theorem baseBand : Band 2 0 [] := by
 
 private theorem appendBand (a b m n : ℕ) {tail block : List ℕ}
     (prior : Band a m tail)
-    (checked : 1 ≤ a ∧ a ≤ b ∧ block = bandPrimes a (b-a) ∧ block.Nodup ∧
+    (checked : 1 ≤ a ∧ a ≤ b ∧ block = bandPrimes a (b-a) ∧
       block.length + m = n) : Band b n (block ++ tail) := by
   rcases prior with ⟨prev, length⟩
-  rcases checked with ⟨ha, hab, eqn, unique, size⟩
+  rcases checked with ⟨ha, hab, eqn, size⟩
+  have unique : block.Nodup := by
+    rw [eqn, bandPrimes]
+    simpa using (List.nodup_range' : (List.range' a (b-a)).Nodup).filter
+      (fun p : ℕ => decide p.Prime)
   have mem (p : ℕ) : p ∈ block ↔ p.Prime ∧ a ≤ p ∧ p < b := by
     rw [eqn, band_mem, show a+(b-a) = b by omega]
   refine ⟨⟨List.nodup_append.mpr ⟨unique, prev.nodup, ?_⟩, ?_⟩, ?_⟩
