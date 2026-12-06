@@ -1,0 +1,59 @@
+{
+  "prior_run": 47595977482,
+  "prior_job": 145912931139,
+  "prior_head": "a1890def39cac3e3195704d8494aff86c50aa717",
+  "prior_artifact": 15968705713,
+  "prior_archive_sha256": "66b8ea56ae0d200dd06699b27dc2c9fd23803498277cac1d14dac7c3eaa1ad1f",
+  "prior_original_compile_command": {
+    "argv": [
+      "lean",
+      "--root=/home/runner/work/math-work/math-work/result/sources",
+      "--json",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "-o",
+      "/home/runner/work/math-work/math-work/result/objects/RefinedCellBound.olean",
+      "/home/runner/work/math-work/math-work/result/sources/RefinedCellBound.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "exit_code": 1,
+    "finished_at": "2026-12-06T03:40:54+00:00",
+    "label": "compile",
+    "started_at": "2026-12-06T03:40:48+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "a6435065a8df5ba1341892656a7302a67309e8d4b33f7b759ba39c91d3234bfc"
+  },
+  "failure": "The pinned Lean parser bound the preceding sum only across the first addend. The trailing variable in right i or right j was then free at each of four sites.",
+  "compile_errors": [
+    {
+      "pos": {
+        "column": 62,
+        "line": 102
+      },
+      "data": "Unknown identifier `i`\n\nNote: It is not possible to treat `i` as an implicitly bound variable here because the `autoImplicit` option is set to `false`."
+    },
+    {
+      "pos": {
+        "column": 44,
+        "line": 132
+      },
+      "data": "Unknown identifier `i`"
+    },
+    {
+      "pos": {
+        "column": 53,
+        "line": 151
+      },
+      "data": "Unknown identifier `i`"
+    },
+    {
+      "pos": {
+        "column": 68,
+        "line": 154
+      },
+      "data": "Unknown identifier `j`"
+    }
+  ],
+  "change": "Parenthesize the complete left-plus-right summand at lines 102,132,151,154. Each former free-variable token is now under its declared Finset summation binder. No tactic, threshold, dependency or checker command changed.",
+  "effect": "Eight ASCII parentheses added. Both independent palette declarations printed only standard axioms in the rejected module; the fourteen-cell theorem reported sorryAx after the four errors. The module and all three declarations remain pending full successful compilation and a fresh import."
+}

@@ -99,7 +99,7 @@ theorem cell_count_le_fourteen {ι : Type*} (layers : Finset ι)
     (labels : ℕ) (left right cells : ι → ℕ)
     (labelBound : ∀ i ∈ layers, cells i ≤ labels)
     (edgeBound : ∀ i ∈ layers, cells i ≤ left i * right i)
-    (anchorBound : 2 * labels + (∑ i ∈ layers, left i + right i) ≤ 24)
+    (anchorBound : 2 * labels + (∑ i ∈ layers, (left i + right i)) ≤ 24)
     (rectangleBound : labels = 4 →
       (layers.filter (fun i => left i = 2 ∧ right i = 2 ∧ cells i = 4)).card ≤ 2) :
     (∑ i ∈ layers, cells i) ≤ 14 := by
@@ -129,7 +129,7 @@ theorem cell_count_le_fourteen {ι : Type*} (layers : Finset ι)
       (Finset.card_filter _ _).symm
     have totalBound :
         5 * (∑ i ∈ layers, cells i) ≤
-          4 * (∑ i ∈ layers, left i + right i) +
+          4 * (∑ i ∈ layers, (left i + right i)) +
           4 * (layers.filter (fun i => left i = 2 ∧ right i = 2 ∧ cells i = 4)).card := by
       simpa only [Finset.sum_add_distrib, ← Finset.mul_sum, indicators] using layerBounds
     have rectangles := rectangleBound four
@@ -148,10 +148,10 @@ theorem cell_count_le_fourteen {ι : Type*} (layers : Finset ι)
   · have bound := sum_ratio layers 2 3 cells (fun i => left i + right i)
       (fun i hi => ratio_nine ((labelBound i hi).trans nine) (edgeBound i hi))
     omega
-  have endpointTotal : (∑ i ∈ layers, left i + right i) ≤ 4 := by omega
+  have endpointTotal : (∑ i ∈ layers, (left i + right i)) ≤ 4 := by omega
   have pointwise : ∀ i ∈ layers, cells i ≤ left i + right i := by
     intro i hi
-    have inTotal : left i + right i ≤ (∑ j ∈ layers, left j + right j) :=
+    have inTotal : left i + right i ≤ (∑ j ∈ layers, (left j + right j)) :=
       Finset.single_le_sum (fun j _ => Nat.zero_le (left j + right j)) hi
     exact (edgeBound i hi).trans (small_endpoint_product (by omega))
   have bound := Finset.sum_le_sum pointwise
