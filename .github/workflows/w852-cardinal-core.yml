@@ -6,6 +6,7 @@ on:
       - research/math-fleet/workers/w852/ranked/RegularCliqueSelection.lean
       - research/math-fleet/workers/w852/ranked/SingularCardinalLayers.lean
       - research/math-fleet/workers/w852/ranked/CofinalPowers.lean
+      - research/math-fleet/workers/w852/ranked/SingularIndependentPiece.lean
       - .github/workflows/w852-cardinal-core.yml
 permissions:
   contents: read
@@ -66,7 +67,7 @@ jobs:
           (cd formal && lake env printenv LEAN_PATH) >result/lean-path.txt
           (cd formal && elan which lean) >result/lean-exe.txt
           cp evidence/"$WORKER"/*.lean evidence/"$WORKER"/blocks/*.lean evidence/"$WORKER"/blocks/refinements/*.lean evidence/"$WORKER"/reservoirs/*.lean evidence/"$WORKER"/ranked/*.lean stage/
-      - name: Compile the four sources and audit every named declaration
+      - name: Compile the cardinal and cofinality sources and audit every named declaration
         run: python3 -I -u evidence/"$WORKER"/verify.py cardinal_core
       - name: Archive source, compiler outputs and reusable checked objects
         if: always()
@@ -79,5 +80,6 @@ jobs:
             stage/Ray.lean
             stage/RegularCliqueSelection.lean
             stage/SingularCardinalLayers.lean
+            stage/SingularIndependentPiece.lean
             stage/CofinalPowers.lean
           retention-days: 30
