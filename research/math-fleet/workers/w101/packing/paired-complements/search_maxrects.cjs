@@ -18,9 +18,11 @@ function splitDominoes(pieces) {
 }
 
 function checkCase(selected, result) {
-  const first = selected.first.tiles.map(([k, x, y, width, height]) => ({k, x, y, width, height}));
-  const firstLabels = first.map(p => p.k);
-  const allocation = [...firstLabels, ...selected.residual].sort((a, b) => a - b);
+  const boards = selected.firstBoards || [selected.first];
+  const fixed = boards.map(board => board.tiles.map(([k, x, y, width, height]) =>
+    ({k, x, y, width, height})));
+  const fixedLabels = fixed.map(tiles => tiles.map(p => p.k));
+  const allocation = [...fixedLabels.flat(), ...selected.residual].sort((a, b) => a - b);
   if (allocation.length !== selected.prefix || allocation.some((k, i) => k !== i + 1)) {
     throw Error("Fixed and residual inventories do not partition the domino prefix");
   }
@@ -29,12 +31,16 @@ function checkCase(selected, result) {
     throw Error("Result inventories or board differ from the expected case");
   }
   const complete = result.status === "WITNESS";
-  const firstCells = verify(firstLabels, selected.first.side, first, true, "domino");
+  const rawLabels = labels => labels.flatMap(k => [2 * k - 1, 2 * k]);
+  const rawFixed = fixed.map(splitDominoes);
+  let firstCells = 0, rawFirstCells = 0;
+  for (let i = 0; i < boards.length; i++) {
+    firstCells += verify(fixedLabels[i], boards[i].side, fixed[i], true, "domino");
+    rawFirstCells += verify(rawLabels(fixedLabels[i]), 2 * boards[i].side, rawFixed[i], true);
+  }
   const secondCells = verify(selected.residual, selected.side, result.pieces, complete, "domino");
   if (secondCells !== result.area) throw Error("Reported area differs from rectangle coordinates");
-  const rawFirst = splitDominoes(first), rawSecond = splitDominoes(result.pieces);
-  const rawLabels = labels => labels.flatMap(k => [2 * k - 1, 2 * k]);
-  const rawFirstCells = verify(rawLabels(firstLabels), 2 * selected.first.side, rawFirst, true);
+  const rawSecond = splitDominoes(result.pieces);
   const rawSecondCells = verify(rawLabels(selected.residual), 2 * selected.side, rawSecond, complete);
   if (rawFirstCells + rawSecondCells !== 4 * (firstCells + secondCells)) {
     throw Error("Splitting the doubled dominoes changed total area");
@@ -45,8 +51,8 @@ function checkCase(selected, result) {
   }
   return {first_cells: firstCells, second_cells: secondCells, raw_cells: rawFirstCells + rawSecondCells,
     raw_prefix: 2 * selected.prefix, raw_missing: rawLabels(missing),
-    raw_sides: [2 * selected.first.side, 2 * selected.side],
-    ...(complete ? {complete_oblong_placements: [rawFirst, rawSecond]} : {})};
+    raw_sides: [...boards.map(board => 2 * board.side), 2 * selected.side],
+    ...(complete ? {complete_oblong_placements: [...rawFixed, rawSecond]} : {})};
 }
 
 module.exports = {checkCase, splitDominoes};
@@ -54,7 +60,7 @@ module.exports = {checkCase, splitDominoes};
 if (require.main === module) {
   const [caseName, iterationsText, seedText, output, initialPath] = process.argv.slice(2);
   const iterations = Number(iterationsText), seed = Number(seedText);
-  const cases = ["cases.json", "additional-cases.json"].flatMap(filename =>
+  const cases = ["cases.json", "additional-cases.json", "multi-board-cases.json"].flatMap(filename =>
     JSON.parse(fs.readFileSync(path.join(__dirname, filename), "utf8")).cases);
   const selected = cases.find(item => item.name === caseName);
   if (!selected || !Number.isInteger(iterations) || iterations < 1 || !Number.isInteger(seed) || !output) {
