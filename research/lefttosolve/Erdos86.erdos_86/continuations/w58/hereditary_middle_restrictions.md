@@ -38,3 +38,10 @@ Even without a hypothesis on \(\delta\), a positive fraction \(c_K\) of all squa
 Given fixed positive weights \(w_i\) summing to one, the same extraction applies with \(L_w=\sum_i w_i|H_i\cap F|\), middle value two, and \(\delta_w=\Pr[L_w<2]\). The finite positive excess gap \(\min\{\sum_i w_i u_i-2:u_i\in\{0,1,2,3\},\ \sum_i w_i u_i>2\}\) and \(\min_i w_i\) replace the integer gaps on a jointly ordered face. The weighted mean density on a clean face equals one half; its \(i\)th density deficit is at most \((1-w_i)/(2w_i\sqrt k)\). These conclusions address actual subcubes. The number of copies is fixed before taking the cofinal limit; the uniform Ramsey bound does not give a dimension-uniform conclusion for arbitrary diverging copy counts.
 
 The replay checks the summed price and the integer exceptional-square bound for 247,590 pairs of ordered square-free templates in dimensions two through five. All pairs through dimension four are included. It also checks the uniform restriction composition for all fifteen pairs of dimensions \(2\le k\le m\le6\). The finite computations do not estimate the Ramsey threshold.
+
+For \(K\le3\) there is a dimension-explicit alternative to the Ramsey lower bound on \(\delta_0=\Pr[L\le2K]\). If any fixed constituent is empty, then \(L\le3(K-1)\le2K\), so \(v_i\le\delta_0\). Its signed-row Gram identity bounds \((2p_i-1)^2\le1/n+(1-1/n)v_i\): around a face the average signed incident-product is \(+1\) on an empty square, \(-1\) on an opposite-two square, and zero on the other possible square-free faces. Nonnegativity of \(L\) and integrality on the complementary event give \(\mathbb E L\ge(2K+1)(1-\delta_0)\). Hence
+\[
+       \frac{[1-(2K+1)\delta_0]_+^2}{4K^2}
+                    \le\frac1n+\left(1-\frac1n\right)\delta_0.
+\]
+It follows that \(\liminf\delta_0\ge(2K+1)^{-2}\), including \(1/49\) for three copies. No restrictions on relative isometries are used.

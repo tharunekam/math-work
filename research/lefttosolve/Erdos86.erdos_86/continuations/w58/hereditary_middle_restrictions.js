@@ -60,6 +60,24 @@ function restriction(m,k) {
   return {m,k,cubes,squares:f.length,timesEach:counts[0]};
 }
 
+function smallMoment(){
+  const f=geometry(3),N=8,edges=new Map();
+  for(let i=0;i<3;i++)for(let x=0;x<N;x++)if(!(x&(1<<i)))edges.set(i+":"+x,edges.size);
+  const arr=[];for(let mask=0;mask<4096;mask++){
+    const edge=(x,i)=>(mask>>edges.get(i+":"+(x&~(1<<i))))&1;
+    const z=f.map(({x,i,j})=>edge(x,i)+edge(x^(1<<j),i)+edge(x,j)+edge(x^(1<<i),j));
+    if(!z.includes(4))arr.push(z);
+  }
+  let state=9871235,tests=0;
+  const next=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return arr[state%arr.length];};
+  for(let k=1;k<=3;k++)for(let t=0;t<20000;t++){
+    const rows=Array.from({length:k},next),bad=f.filter((_,j)=>rows.reduce((s,z)=>s+z[j],0)<=2*k).length;
+    const g=Math.max(0,f.length-(2*k+1)*bad);
+    check(3*g*g<=4*k*k*f.length*(f.length+2*bad),"small K physical moment");tests++;
+  }return tests;
+}
+
+const smallKMoments=smallMoment();
 const ordered=[2,3,4,5].map(auditOrdered), restrictions=[];
 for(let m=2;m<=6;m++)for(let k=2;k<=m;k++)restrictions.push(restriction(m,k));
-console.log(JSON.stringify({ordered,restrictions},null,2));
+console.log(JSON.stringify({ordered,restrictions,smallKMoments},null,2));
