@@ -95,6 +95,34 @@ For each uniformly marked row \(i\), sample a frequency \(T\subseteq[n]\) with p
 
 Indeed the disagreement under a particular plane is precisely the Fourier probability of \(|T\cap P|\) odd. For fixed \(T\), let \(g(j)=(-1)^{1_T(j)}\) and let \(\delta\) be the probability of a negative product at \(x,x+h,x+k,x+h+k\), with the three variables independently uniform on the label group. Expanding in normalized Walsh characters gives \(1-2\delta=\sum_\xi\widehat g(\xi)^4\). The nearest affine distance is \(d=(1-\max_\xi|\widehat g(\xi)|)/2\). Parseval gives \(d\le\delta\); a union bound against a nearest affine sign gives \(\delta\le4d\). Degenerate ordered quadruples have probability at most \(3/2^r\), and a nondegenerate uniform plane contains \(i\) with probability \(4/2^r\). Conditioning on a transverse plane changes the negative-product probability by at most \(7/2^r\). Average these estimates over the spectral sample. The criterion permits positive Fourier mass at large ordinary support sizes, including supports close to an affine hyperplane.
 
+## A shared parity dictionary with arbitrary column labels
+
+The affine-plane test also applies when the axis labels need not cover their label space. Give the \(n\) axes arbitrary labels \(a_j\in V=\mathbb F_2^r\), with \(q=2^r\). For each row \(i\) and each sampled Walsh frequency \(T\) of that row, choose an affine Boolean function \(\ell_{i,T}\) on \(V\). Define
+\[
+ e_{ij}=\Pr_T\bigl(1_T(j)\ne\ell_{i,T}(a_j)\bigr),\qquad
+ e=n^{-2}\sum_{i,j}e_{ij}.
+\]
+These data allow a different choice of affine function for every frequency of every row. For \(\eta>0\) let \(I=\{i:p_i\ge1/2+\eta\}\), \(A=\{a_i:i\in I\}\) and \(h=|A|\). Given \(3\le s\le r\), put
+\[
+ \gamma=(h/q)^{2^s}-(2^s-1)/q .
+\]
+Whenever \(\gamma>0\),
+\[
+ \eta\le\beta_s/2+4L_s\,n^2 e/(q^2\gamma).             \tag{1}
+\]
+In particular, if \(q=O(n)\) and \(e=o(1)\), the number of distinct labels on directions of density at least \(1/2+\eta\) is \(o(n)\). A uniformly bounded column multiplicity then implies \(\limsup p\le1/2\).
+
+To prove (1), fix one high direction for each label in \(A\). Choose a uniform affine map \(f:\mathbb F_2^s\to V\), meaning that its translation and its \(s\) increments are independent uniforms. Its range lies in \(A\) with probability at least \((h/q)^{2^s}\). Indeed for a subset of density \(\alpha\), the corresponding probability for \(s+1\) is the average \(s\)-dimensional probability for \(A\cap(A+t)\). Induction, Jensen and the mean intersection density \(\alpha^2\) prove the claim, starting with \(s=0\). The chance of a noninjective linear part is at most \((2^s-1)/q\) by a union bound over its possible nonzero kernel vectors.
+
+Condition on injectivity and range in \(A\). Any two distinct positions have independent uniform images before conditioning, so any specified image pair has conditional probability at most \(1/(q^2\gamma)\). Use the high representative axes of these images and freeze the remaining host bits at random. A predicted affine function sums to zero modulo two on each image plane. A true row's plane test can therefore fail only when at least one of its four target bits disagrees with its prediction. The marked row is outside that plane. The above two-position bound gives expected transverse disagreement at most \(4n^2 e/(q^2\gamma)\), using the original Walsh distribution and averaging over the frozen bits. The sampled graph has expected density at least \(1/2+\eta\). Applying the finite plane test in dimension \(2^s\) proves (1). If \(h\ge c n\) and \(q\le Cn\), fix \(s\) with \(\beta_s/2<\eta\). Then \(q\to\infty\), \(\gamma\) is bounded below, and (1) precludes \(e\to0\).
+
+There is a complementary necessary condition on the repeated labels. Write \(I_v=\{i\in I:a_i=v\}\). When \(|I_v|\ge2^s\), inject \(2^s\) randomly labelled axes into \(I_v\). All predicted functions are constant on this set. The same four-error argument, now with uniform distinct positions in \(I_v\), gives
+\[
+ (\eta-\beta_s/2)|I_v|(|I_v|-1)
+ \ \le\ 4L_s\sum_{\substack{i,j\in I_v\\i\ne j}} e_{ij}.      \tag{2}
+\]
+For fixed \(s\) with \(\beta_s/2<\eta\), (2) implies \(\sum_v |I_v|^2=o(n^2)\) whenever \(e=o(1)\); classes of size below \(2^s\) contribute only \(O_s(n)\). Therefore, if the high axes have positive density while the rank and prediction conditions hold, they must be spread over a diverging but sublinear number of occupied column labels, with no individual label carrying a positive fraction of all axes.
+
 ## Exact finite replay
 
 Run `node translation_quotients.js` and compare stdout with `translation_quotients.json`. The replay enumerates every equal-increment-square-free table through \(r=2\), all square-free graphs through \(Q_3\), and every even-translation subgroup in those cubes. It tests thresholding, counts the lost mass in integers, checks every representative choice and its exact average, verifies the weighted Cauchy inequality above, and compares invariant graphs with their occupied quotient cells. The \(4\times4\) maximum is twelve occupied cells, attained by eight labelled tables. The asymptotic step uses the cited density theorem.
