@@ -1,5 +1,8 @@
 import Mathlib
 
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 8192
+
 namespace MathFleet.W28.FermatGap
 
 /-- An omitted sixth Fermat number rules out the cofinite equality at three quarters. -/

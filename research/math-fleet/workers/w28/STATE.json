@@ -3,7 +3,7 @@
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
   "run_id": "w28-interactive-20261205t1605z",
-  "updated_at": "2026-12-06T15:15:05.649Z",
+  "updated_at": "2026-12-06T15:23:06.975Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -1598,7 +1598,7 @@
         "universe_count": 0
       },
       "scope": "Exact arithmetic inverse at 3/4, valid even without restricting u to squarefree values. Tested prime membership and asymptotic mass are separate questions.",
-      "status": "candidate awaiting kernel",
+      "status": "standalone_lemma_checked",
       "root_verdict": null,
       "run": 47628875886,
       "native_run": {
@@ -1618,7 +1618,15 @@
           "declaration": "MathFleet.W28.PrimeInverse.recover_prime_at_three_quarters",
           "universe_count": 0
         },
-        "raw_receipt_pending": true
+        "raw_receipt_pending": false
+      },
+      "decoded_native": {
+        "run": 47628875886,
+        "recovery_run": 47651547288,
+        "receipt": "runs/47628875886/receipt.json",
+        "status": "standalone_lemma_checked",
+        "kernel_checked": true,
+        "original_prize_verdict": null
       }
     },
     "individual_smooth_prime_bins": {
@@ -1887,8 +1895,17 @@
       "artifact": 15987168074,
       "archive_sha256": "6169e1156deaca09efdfca9a8988be3d395494ff671a2b9940c575de04a7b10b",
       "bytes": 11863,
-      "decoded_receipt_pending": true,
-      "original_prize_verdict": null
+      "decoded_receipt_pending": false,
+      "original_prize_verdict": null,
+      "decoded_native": {
+        "run": 47626662051,
+        "recovery_run": 47649606550,
+        "receipt": "runs/47626662051/receipt.json",
+        "status": "standalone_lemma_checked",
+        "kernel_checked": true,
+        "original_prize_verdict": null
+      },
+      "status": "standalone_lemma_checked"
     },
     "small_odd_numerator": {
       "paper": "runs/20261205T1649Z-derivative-gauge/arithmetic/full-rational-odd-numerator.md",
@@ -2001,6 +2018,20 @@
       "strict_power_threshold": "1/5",
       "arithmetic_replay": "runs/20261205T1649Z-derivative-gauge/arithmetic/rational-window-exact-peeling.json",
       "original_derivative": "unresolved"
+    },
+    "cofinite_native_repair": {
+      "failed": 47650437063,
+      "request": {
+        "mode": "lemma",
+        "target": "Erdos50.erdos_50",
+        "source": "FermatCofiniteObstruction.lean",
+        "sha256": "0e9e6bcdb2d175749075353ba62e10ae1e06f6963e18cbd6ea3f79a9ecf4e14d",
+        "goal": "FermatCofiniteObstructionExpected.lean",
+        "goal_sha256": "5e686c3bdaec2dcf5fb6ef60fa798f6ffdb607be135fa528d148d1cbd157fe34",
+        "declaration": "MathFleet.W28.FermatGap.cofinite_obstruction",
+        "universe_count": 0
+      },
+      "status": "recheck requested"
     }
   }
 }
