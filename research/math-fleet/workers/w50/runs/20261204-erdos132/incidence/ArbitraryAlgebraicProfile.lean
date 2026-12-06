@@ -28,8 +28,7 @@ theorem coefficient_field {s : Set ℝ}
   have hK (r : R) : ((algebraMap R K r : K) : ℝ) =
       MvPolynomial.aeval ((↑) : s → ℝ) r := by
     change K.val (MvPolynomial.aeval gen r) = _
-    rw [MvPolynomial.comp_aeval_apply]
-    rfl
+    exact MvPolynomial.comp_aeval_apply (f := gen) K.val r
   have hinj : Function.Injective (algebraMap R K) := by
     intro p q hp
     apply hind
@@ -42,11 +41,8 @@ theorem coefficient_field {s : Set ℝ}
     obtain ⟨r,t,hr⟩ := (IntermediateField.mem_adjoin_iff ℚ (z : ℝ)).mp z.property
     refine ⟨r,t,?_⟩
     apply K.val.injective
-    change (z : ℝ) = K.val (algebraMap R K r / algebraMap R K t)
-    rw [map_div]
-    change (z : ℝ) = ((algebraMap R K r : K) : ℝ) /
-      ((algebraMap R K t : K) : ℝ)
-    rw [hK r,hK t]
+    change (z : ℝ) = ((algebraMap R K r / algebraMap R K t : K) : ℝ)
+    rw [IntermediateField.coe_div, hK r, hK t]
     exact hr
   exact ⟨inferInstance,hf,hK⟩
 
