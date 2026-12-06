@@ -79,13 +79,7 @@ jobs:
         working-directory: formal
         run: |
           if ((Get-Content -Raw lean-toolchain).Trim() -ne 'leanprover/lean4:v4.33.1') { throw 'Formal-conjectures toolchain mismatch' }
-          if ('${{ matrix.group }}' -eq 'arithmetic') {
-            lake.exe exe cache get Mathlib/Combinatorics/SimpleGraph/Extremal/Turan.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/Data/Nat/Sqrt.lean
-          } elseif ('${{ matrix.group }}' -eq 'templates') {
-            lake.exe exe cache get Mathlib/Geometry/Euclidean/Sphere/Basic.lean Mathlib/Analysis/InnerProductSpace/PiL2.lean Mathlib/Topology/MetricSpace/Bounded.lean Mathlib/Algebra/Order/BigOperators/Group/Finset.lean Mathlib/Data/Nat/Choose/Basic.lean Mathlib/Data/Finset/Powerset.lean
-          } else {
-            lake.exe exe cache get Mathlib
-          }
+          lake.exe exe cache get Mathlib
           exit $LASTEXITCODE
       - name: Compile and audit exact formal sources
         shell: pwsh
