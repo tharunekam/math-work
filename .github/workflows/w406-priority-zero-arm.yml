@@ -1,0 +1,104 @@
+name: Verify the priority original boundary and Valid transport on ARM
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths: [.github/workflows/w406-priority-zero-arm.yml]
+permissions:
+  contents: write
+  actions: write
+jobs:
+  priority_zero:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    env:
+      SOURCE_COMMIT: 3017655a31ba18052e4e68d38e5fd7b7d788c149
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+          path: work
+          sparse-checkout: |
+            research/math-fleet/workers/w406/positive/integration
+            research/math-fleet/workers/w406/zero
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+      - name: Retire the superseded transport pilot only while queued
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.error, urllib.request
+          url = "https://api.github.com/repos/tharunekam/math-work/actions/runs/47594419346"
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+          result = {"run": 47594419346}
+          try:
+              request = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  current = json.load(response)
+              result["observed_status"] = current["status"]
+              if (current["head_branch"] == "research/math-fleet/w406" and
+                  current["head_sha"] == "b98912bb0d3f1f9afe89589f5ac1aff7f1af1f93" and
+                  current["status"] == "queued"):
+                  request = urllib.request.Request(url + "/cancel", headers=headers, method="POST")
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      result["cancellation_http"] = response.status
+          except (urllib.error.URLError, TimeoutError) as error:
+              result["error"] = str(error)
+          print(json.dumps(result))
+          PY
+      - name: Generate the pinned original boundary and transport sources
+        run: |
+          set -euo pipefail
+          src=work/research/math-fleet/workers/w406
+          native="$RUNNER_TEMP/w406-priority-zero-native"
+          results="$RUNNER_TEMP/w406-priority-zero-results"
+          mkdir -p "$results"
+          git -C work rev-parse HEAD > "$results/source-commit"
+          python3 "$src/positive/integration/make_zero_transport.py" work "$native" --pilot
+          node "$src/zero/frontier/render_reflected.cjs" work "$native" 4922 128 8 > "$results/trees.json"
+      - name: Install the exact ARM Lean kernel
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/w406-priority-lean.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst \
+            -o "$archive"
+          printf '%s  %s\n' f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+      - name: Check all six modules and four explicit axiom reports
+        run: |
+          set -euo pipefail
+          native="$RUNNER_TEMP/w406-priority-zero-native"
+          results="$RUNNER_TEMP/w406-priority-zero-results"
+          python3 work/research/math-fleet/workers/w406/positive/integration/check_priority_zero.py \
+            "$native" "$results" "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean" "$results/trees.json"
+          tar -C "$native" -czf "$results/verified-modules.tar.gz" MathFleet
+      - name: Preserve the native receipt on the worker branch
+        if: always()
+        working-directory: work
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/w406-priority-zero-results/receipt.json"
+          test -f "$receipt" || exit 0
+          dest="research/math-fleet/workers/w406/positive/integration/receipts/priority-zero-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json"
+          git config user.name 'math-fleet Lean priority check'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w406
+            git checkout --quiet --detach FETCH_HEAD
+            if test -f "$dest"; then cmp "$receipt" "$dest"; exit 0; fi
+            mkdir -p "$(dirname "$dest")"
+            cp "$receipt" "$dest"
+            git add -- "$dest"
+            git commit -m "Erdos1052 preserve priority zero and transport verdict $GITHUB_RUN_ID"
+            if git push origin HEAD:refs/heads/research/math-fleet/w406; then exit 0; fi
+          done
+          exit 1
+      - name: Preserve every compiler command and generated source
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-priority-zero-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w406-priority-zero-results/
+          if-no-files-found: warn
