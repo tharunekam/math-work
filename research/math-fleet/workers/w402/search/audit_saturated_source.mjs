@@ -89,6 +89,8 @@ export function auditLean(source, supplied = {}) {
   const listVisits={indexed:0,sequential:0};
   let hostMask=0n;
   const maskWork={identity:0,embeddings:0,selected_image_edges:0,original_image_log_halvings:0,low_edges:0,path_choices:0,path_log_halvings:0};
+  const vertexWork = {rings: 0, ring_vertices: 0, pairwise_comparisons: 0, embedding_labels: 0,
+    label_lookups: 0, linked_list_visits: 0};
   const table = Array(211).fill(0);
   for (let i = 0, residue = 1; i < 210; i++, residue = 2 * residue % 211) table[residue] = i;
   const coordinates=[];
@@ -117,12 +119,31 @@ export function auditLean(source, supplied = {}) {
         required((target.graphMask & hostMask) === target.graphMask, "identity edge subset");
         maskWork.identity++;
       } else {
+        let packedNames = 0n;
+        if (supplied.checkVertexLists) {
+          let seenNames = 0n;
+          for (let ix = labels.length-1; ix >= 0; ix--) {
+            const value = BigInt(labels[ix]);
+            required(value < 32n && !(seenNames & (1n << value)), "bounded distinct embedding");
+            seenNames |= 1n << value;
+            packedNames = (packedNames << 5n) | value;
+          }
+          vertexWork.embedding_labels += labels.length;
+        }
         let lowBits=target.graphMask;
         while(lowBits) {
           const remainder=lowBits & (lowBits-1n);
           const position=table[Number((lowBits-remainder)%211n)];
           required((remainder | (1n << BigInt(position)))===lowBits,"low-edge reconstruction");
           const [v,u]=coordinates[position];
+          if (supplied.checkVertexLists) {
+            const imageV = Number((packedNames >> (5n*BigInt(v))) & 31n);
+            const imageU = Number((packedNames >> (5n*BigInt(u))) & 31n);
+            required(imageV === labels[v] && imageU === labels[u] && ((host[imageV] >> imageU) & 1),
+              "packed image lookup");
+            vertexWork.label_lookups += 2;
+            vertexWork.linked_list_visits += u+v+2;
+          }
           required((host[labels[v]] >> labels[u]) & 1,"low-bit sparse image edge");
           maskWork.low_edges++;
           lowBits=remainder;
@@ -302,6 +323,16 @@ export function auditLean(source, supplied = {}) {
         }
       }
       required(ring && [4,8,16].includes(ring.length)&&new Set(ring).size===ring.length,"simple dyadic cycle");
+      if (supplied.checkVertexLists) {
+        let seen = 0;
+        for (const point of ring) {
+          required(point >= 0 && point < host.length && !(seen & (1 << point)), "bounded fresh cycle");
+          seen |= 1 << point;
+        }
+        vertexWork.rings++;
+        vertexWork.ring_vertices += ring.length;
+        vertexWork.pairwise_comparisons += ring.length * (ring.length-1) / 2;
+      }
       required(ring[0]===p&&ring.at(-1)===j&&validWalk(host,[...ring,p]),"cycle edges");
       add("cycle_"+ring.length);
     }
@@ -317,7 +348,7 @@ export function auditLean(source, supplied = {}) {
     for(let i=0;i<=d;i++){if(i===0||!(ear&(1<<(i-1)))){label++;start.push(0);}connect(path[i],label);}
   }
   measure=null;verifyCopy(start,rootNames,root,total,false);
-  return {distance:d,ear_mask:ear,rows:total,root,listVisits,...(supplied.checkMaskActions?{maskWork}:{}),...(supplied.countEdgeComparisons?{checkedPairs,comparisons}:{}),effort,branch_witnesses:Object.values(tally).reduce((a,b)=>a+b,0)-1,witnesses:tally};
+  return {distance:d,ear_mask:ear,rows:total,root,listVisits,...(supplied.checkVertexLists?{vertexWork}:{}),...(supplied.checkMaskActions?{maskWork}:{}),...(supplied.countEdgeComparisons?{checkedPairs,comparisons}:{}),effort,branch_witnesses:Object.values(tally).reduce((a,b)=>a+b,0)-1,witnesses:tally};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
