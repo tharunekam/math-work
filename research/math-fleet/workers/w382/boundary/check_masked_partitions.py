@@ -10,7 +10,7 @@ from masked_partition_project import HERE, fold, prepare
 
 SPACE = "Erdos142Interval90.MaskedPartition.Table"
 build,prior,lean = (Path(a).resolve() for a in sys.argv[1:])
-stock,version,caps,small,emit = prepare(build,prior,lean,"MaskedPartition",SPACE)
+stock,version,caps,small,emit = prepare(build,prior,lean,"MaskedTemplate",SPACE)
 folder = HERE/"matrix/central-compatibility"
 manifest = json.loads((folder/"masked-partitions.json").read_bytes())
 raw = (folder/"masked-partitions.tsv").read_bytes()
@@ -66,15 +66,22 @@ with ThreadPoolExecutor(max_workers=2) as pool:
 
 
 root = base+"Complete"
-emit(root,[r[0] for r in groups],[
+emit(root,["MaskedTemplate"] + [r[0] for r in groups],[
     "def rows : List (Nat × Nat) := "+fold([r[1] for r in groups],lambda a,b:f"({a} ++ {b})"),
     "theorem checked : Certified rows := "+fold([r[2] for r in groups],lambda a,b:f"(join {a} {b})"),
     "theorem bound {s : Nat → Bool} {a i : Nat} (free : Free s 90) (density : count s 0 45 ≤ 21)",
     "    (listed : (a,i) ∈ rows) (origin : allowed (mask s 0 45) = a) : count s 0 90 ≤ 40 :=",
-    "  Erdos142Interval90.MaskedPartition.upper40 free origin density (checked (a,i) listed)"])
+    "  Erdos142Interval90.MaskedPartition.upper40 free origin density (checked (a,i) listed)",
+    "theorem bound_of_submask {s : Nat → Bool} (free : Free s 90) (density : count s 0 45 ≤ 21)",
+    "    (hit : Erdos142Interval90.MaskedTemplate.accepts rows (allowed (mask s 0 45)) = true) :",
+    "    count s 0 90 ≤ 40 := by",
+    "  have cert : Erdos142Interval90.MaskedTemplate.Certified 19 rows :=",
+    "    fun row member => Erdos142Interval90.MaskedTemplate.projected (checked row member)",
+    "  have upper := Erdos142Interval90.MaskedTemplate.transfer_table cert free hit",
+    "  omega"])
 exports = stock.audit(build,"AuditPhysicalMaskedPartition",
     [("MaskedPartition","Erdos142Interval90.MaskedPartition."+n) for n in ("supported","suffix","upper40")]
-    + [(root,SPACE+"."+n) for n in ("checked","bound")])
+    + [(root,SPACE+"."+n) for n in ("checked","bound","bound_of_submask")])
 receipt = dict(worker=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],compiler=version,
                command=sys.argv,patterns=len(rows),templates=len(templates),modules=2+len(groups),
                enumerated_population21=sum(r[3] for r in rows),table_sha256=manifest["assignment_sha256"],

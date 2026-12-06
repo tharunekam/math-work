@@ -8,6 +8,10 @@ on:
       - 'research/math-fleet/workers/w382/boundary/check_masked_partitions.py'
       - 'research/math-fleet/workers/w382/boundary/masked_partition_project.py'
       - 'research/math-fleet/workers/w382/boundary/MaskedPartition.lean'
+      - 'research/math-fleet/workers/w382/boundary/MaskedTemplate.lean'
+      - 'research/math-fleet/workers/w382/boundary/ProjectedBound.lean'
+      - 'research/math-fleet/workers/w382/boundary/replay_masked_submasks.mjs'
+      - 'research/math-fleet/workers/w382/boundary/matrix/central-compatibility/masked-submask-counts.json'
       - 'research/math-fleet/workers/w382/boundary/matrix/central-compatibility/masked-partitions.*'
 concurrency:
   group: w382-masked-partitions
@@ -62,6 +66,8 @@ jobs:
           "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           & $compiler --version
           if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+      - name: Recount the physical population below the checked table
+        run: node current/research/math-fleet/workers/w382/boundary/replay_masked_submasks.mjs
       - name: Verify each geometric partition and the population-21 implication
         shell: pwsh
         env:
@@ -77,6 +83,7 @@ jobs:
           path: |
             build/PhysicalMaskedPartition*
             build/MaskedPartition*
+            build/MaskedTemplate*
             build/masked-partition-receipt.json
             build/*.command
             build/*.log
