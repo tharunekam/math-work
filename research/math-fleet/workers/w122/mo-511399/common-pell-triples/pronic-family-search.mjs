@@ -117,3 +117,4 @@ export function halfShiftScan(start,end,periods,radius) {
  }
  return {start,end,periods,radius,stats,extras};
 }
+export { root, parameters, exactData, moduli };
