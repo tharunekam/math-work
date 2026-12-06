@@ -1,4 +1,4 @@
-/** Enumerate oriented boundary stacks on demand. Six unsigned words retain all 50 identities and orientations, the maximum width and the exact area. */
+/** Enumerate oriented boundary stacks on demand. Six unsigned words retain all 50 identities and orientations, the maximum width and the exact area. Large feasibility queries use the equivalent exact multiple-choice subset sum over the unused labels. */
 export function searchBands(width,height,labels,recover,cap=500000,start=0,end=Infinity) {
  const n=labels.length, usable=new Set();
  const mask=(1n<<BigInt(height+1))-1n;
@@ -21,7 +21,7 @@ export function searchBands(width,height,labels,recover,cap=500000,start=0,end=I
  const exclusions={area:0,frame:0,future:0};const bands=new Map(),partial=[],trace=[],released=new Int16Array(width+1);
  let nodes=0,geometric=0,profiles=0,firstCount=0,ceiling=0,foundAt=0,limited=false,cache=new Set();const totalStarts=suffix[0][height];
  if(area<height*width)return {height,status:'area-excluded',totalStarts,eligibleArea:area,nodes,profiles,bands:[]};
- function allowed(gap,lo,hi,space){const v=retrieve(gap);for(let z=0;z<v.length;z+=6)if(!(v[z]&lo)&&!(v[z+1]&hi)&&v[z+4]<=space)return true;return false;}
+ function allowed(gap,lo,hi,space){if(suffix[0][gap]>3000){let ways=1n;const end=1n<<BigInt(gap),cap=end*2n-1n;for(let i=0;i<n;i++){if(i<30?(lo&(1<<i)):(hi&(1<<(i-30))))continue;const k=labels[i];if(k>gap)break;const a=usable.has(2*i)&&k+1<=space?ways<<BigInt(k):0n,b=usable.has(2*i+1)&&k<=space?ways<<BigInt(k+1):0n;ways=(ways|a|b)&cap;if(ways&end)return true;}return false;}const v=retrieve(gap);for(let z=0;z<v.length;z+=6)if(!(v[z]&lo)&&!(v[z+1]&hi)&&v[z+4]<=space)return true;return false;}
  function visit(x,lo,hi,consumed,leftMin){
  if(++nodes>ceiling){limited=true;return false;}
  let t=x+1;while(t<width&&!released[t])t++;
