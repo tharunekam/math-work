@@ -1,4 +1,4 @@
-name: W101 primitive order-ten 70-square certificate
+name: W101 sixteen N55 anchor squares and the N98 scale-49 raw square
 on:
   push:
     branches: [research/math-fleet/w101]
@@ -13,13 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 1732e9ff3eb1d610f4070b5dc73d7935b7689733
+          ref: c7824e7ebb12b9a3b8e10c8ae351de6e94d443be
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w101/packing/certificate/Bridge.lean
-            /research/math-fleet/workers/w101/packing/n51-diagonal/NetworkDomino70.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/high-anchors/nearby-n55/N55Anchors.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/physical-macros/target49/Scale49Square.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -29,7 +30,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
+          ref: 8828456d7b93b32ab7a277bc46a7f58009acc619
           path: upstream
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -38,16 +39,16 @@ jobs:
             /statements/mo-314229.lean
             /reductions/mo-314229.R1.lean
             /proofs/mo-314229.R1.H1.lean
-      - name: Check the order-ten square against the registered tiling predicate
+      - name: Check seventeen positive squares against the registered tiling predicate
         run: |
           set -euo pipefail
           src="$PWD/work/research/math-fleet/workers/w101/packing/certificate"
           top="$PWD"
           mkdir results
           git -C work rev-parse HEAD | tee results/work.sha
-          test "$(git -C work rev-parse HEAD)" = 1732e9ff3eb1d610f4070b5dc73d7935b7689733
-          sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/NetworkDomino70.lean" "$top/upstream/proofs/mo-314229.R1.H1.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
-          test "$(git -C upstream rev-parse HEAD)" = 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
+          test "$(git -C work rev-parse HEAD)" = c7824e7ebb12b9a3b8e10c8ae351de6e94d443be
+          sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/free-aspect/high-anchors/nearby-n55/N55Anchors.lean" "$src/../n51-diagonal/free-aspect/physical-macros/target49/Scale49Square.lean" "$top/upstream/proofs/mo-314229.R1.H1.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
+          test "$(git -C upstream rev-parse HEAD)" = 8828456d7b93b32ab7a277bc46a7f58009acc619
           test "$(jq -r '.meta.upstreamCommit' upstream/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
@@ -70,7 +71,7 @@ jobs:
           for p in OMAStatements/S_mo_314229 OMAReductions/R_mo_314229_R1 OMARegistered/PriorH1; do
             lean --root="$mods" -o "$mods/$p.olean" "$mods/$p.lean" >> ../results/official-dependencies.log
           done
-          { printf '%s\n' 'import OMARegistered.PriorH1'; cat "$src/Bridge.lean" "$src/../n51-diagonal/NetworkDomino70.lean"; } > "$mods/VerifyPositive.lean"
+          { printf '%s\n' 'import OMARegistered.PriorH1'; cat "$src/Bridge.lean" "$src/../n51-diagonal/free-aspect/high-anchors/nearby-n55/N55Anchors.lean" "$src/../n51-diagonal/free-aspect/physical-macros/target49/Scale49Square.lean"; } > "$mods/VerifyPositive.lean"
           cp "$mods/VerifyPositive.lean" ../results/input.lean
           printf 'lean --root=%s %s/VerifyPositive.lean\n' "$mods" "$mods" | tee ../results/command.txt
           rc=0
@@ -80,14 +81,15 @@ jobs:
           test "$rc" = 0
           python3 - <<'PY'
           from pathlib import Path
-          expected = {"'W101Network70.tiles' depends on axioms: [propext, Classical.choice, Quot.sound]"}
+          names = ["W101N55Anchors.I40001c000d1060.tiles","W101N55Anchors.I3c33021100c911.tiles","W101N55Anchors.I3c4b021100c90b.tiles","W101N55Anchors.I59c88083041215.tiles","W101N55Anchors.I20003010c04c40.tiles","W101N55Anchors.I20003020a04c20.tiles","W101N55Anchors.I59d08043041113.tiles","W101N55Anchors.I5a91880442304e.tiles","W101N55Anchors.I71618209009902.tiles","W101N55Anchors.I8006010a12420.tiles","W101N55Anchors.I71918209009901.tiles","W101N55Anchors.I7ae00102848523.tiles","W101N55Anchors.I101858d4.tiles","W101N55Anchors.I7ae001030444a3.tiles","W101N55Anchors.I4509910.tiles","W101N55Anchors.I8189958.tiles","W101Scale49Square.tiles"]
+          expected = {f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in names}
           output = Path("../results/stdout").read_text().splitlines()
-          assert len(output) == 1 and set(output) == expected, output
+          assert len(output) == len(expected) == 17 and set(output) == expected, output
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w101-order-ten-square-${{ github.sha }}
+          name: w101-n55-and-n98-positive-squares-${{ github.sha }}
           path: results/
           if-no-files-found: error
           retention-days: 30
