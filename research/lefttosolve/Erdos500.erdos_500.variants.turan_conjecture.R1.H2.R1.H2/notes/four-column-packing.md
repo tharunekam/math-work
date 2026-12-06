@@ -125,3 +125,109 @@ At the landmark approximation stage this yields
 \]
 
 Integration requires checker receipts for the four-column modules and a packing bridge using threshold four. The exact cubic Sauer choice also requires its explicit arithmetic parameter lemma.
+
+
+## Full removal modulus
+
+Assume the four-column obstruction and the exact cubic Sauer choice above are integrated into the link-cover argument. For \(0<\eta\le1\), use the preceding explicit parameters at \(\varepsilon=\eta/32\), and put \(\Lambda=\log(2/\varepsilon)\). The full removal argument then admits absolute-constant bounds
+\[
+\delta(\eta)\ge
+\exp\!\left[-C\eta^{-7}\log^7(2/\eta)\right],
+\qquad
+N(\eta)\le
+\exp\!\left[C\eta^{-7}\log^7(2/\eta)\right].
+\]
+For every integer \(n\ge N(\eta)\), a tetrahedron-free uniform three-graph with at most \(\delta(\eta)\binom n4\) one-edge four-sets consequently has a repair with at most \(\eta\binom n3\) edge changes, containing neither a tetrahedron nor a one-edge four-set.
+
+### The number of labels
+
+The current definitions give exactly
+\[
+K=\bigl((m+1)2^m\bigr)^{k+l}2^{kl}.
+\]
+Indeed, a row label consists of an optional center index and \(m\) Boolean entries. An anchor label contains \(k+l\) row labels and \(kl\) further Boolean entries.
+
+Since \(m\ge1\), the elementary inequality \(m+1\le2^m\) gives
+\[
+\log K
+=(k+l)\bigl[\log(m+1)+m\log2\bigr]+kl\log2
+\le \bigl[2m(k+l)+kl\bigr]\log2.
+\]
+The explicit choices above satisfy
+\[
+k=O(\varepsilon^{-1}\Lambda),\quad l=O(\varepsilon^{-1}),\quad
+\rho^{-1}=\Theta(\varepsilon^{-2}\Lambda),\quad
+q=O(\varepsilon^{-2}\Lambda^2),\quad
+m\le q^3=O(\varepsilon^{-6}\Lambda^6).
+\]
+Thus \(\log K=O(\varepsilon^{-7}\Lambda^7)\). The \(kl\) term contributes only \(O(\varepsilon^{-2}\Lambda)\).
+
+### Explicit repair parameters
+
+Choose
+\[
+A=\left\lfloor\frac{8(9K+3)}{\eta}\right\rfloor+1,\qquad
+D=A+K+1,\qquad
+\delta_{\mathrm{bal}}=\frac1{128D^4},
+\]
+and retain all three density restrictions
+\[
+\delta(\eta)=
+\min\left(
+\delta_{\mathrm{cover}},
+\frac{\varepsilon}{8192(k+1)},
+\delta_{\mathrm{bal}}
+\right).
+\]
+They are positive and independent of the host size. The floor choice gives the strict inequality used by the balanced refinement,
+\[
+9K+3<\frac{\eta D}{8},\qquad K<D.
+\]
+Because \(K\ge1\) and \(0<\eta\le1\), it also gives
+\[
+\frac{72K}{\eta}<D\le\frac{99K}{\eta},
+\qquad
+\delta_{\mathrm{bal}}\ge\frac{\eta^4}{128\cdot99^4K^4}.
+\]
+The density cap from balanced repair therefore has
+\[
+\log(1/\delta_{\mathrm{bal}})
+=\log128+4\log D
+=O(\varepsilon^{-7}\Lambda^7).
+\]
+The cover cap has logarithm \(O(\varepsilon^{-6}\Lambda^7)\), and the scalar cap has logarithm \(O(\Lambda)\). Since the reciprocal logarithm of their minimum is the maximum of these three logarithms, the claimed lower bound on \(\delta(\eta)\) follows. Finally, \(\varepsilon=\eta/32\) and
+\(\log(2/\varepsilon)=\log(2/\eta)+\log32\le6\log(2/\eta)\).
+
+### Host-size threshold and rounding
+
+An explicit threshold is
+\[
+N_{\mathrm{land}}
+=\left\lfloor\max(1/\gamma,1/\rho)\right\rfloor+1,
+\qquad
+N(\eta)=\max(N_{\mathrm{land}},\,2D,\,6).
+\]
+For \(n\ge N_{\mathrm{land}}\), set \(r=\lceil\gamma n\rceil\) and \(d=\lceil\rho n\rceil\). Then
+\[
+0< n,\quad r,d\le n,\quad
+\gamma\le r/n\le2\gamma,\quad d\le2\rho n.
+\]
+The four normalized landmark-error terms are bounded by
+\(\varepsilon/32,\varepsilon/32,\varepsilon/32,\varepsilon/64\), with the reciprocal term strict. Their sum is less than \(7\varepsilon/64<\varepsilon/4\). The block-coupling coefficient satisfies
+\[
+(3k+l)\,2d
+\le4(3k+l)\rho n
+<\frac{\varepsilon n}{8}
+<\frac{\varepsilon n}{2}.
+\]
+The cover argument applies to every positive \(n\). Its finite sampling condition is \(4\le m+q+1\), which follows from \(q\ge64\).
+
+For \(n\ge2D\), the block size \(s=\lfloor n/D\rfloor\) obeys
+\[
+s>0,\quad Ks<n,\quad sD\le n\le2Ds.
+\]
+The balanced density cap gives \(b\le s^4/8\) for the number \(b\) of one-edge four-sets, hence the strict selection condition \(4b<s^4\). The existing repair theorem uses \(n\ge6\) for its unordered-triple normalization. These are exactly the lower-size requirements of the source-level endgame.
+
+Here \(N_{\mathrm{land}}=O(\varepsilon^{-2}\Lambda)\), while \(D\le99K/\eta\). It follows that \(\log N(\eta)=O(\eta^{-7}\log^7(2/\eta))\), establishing the displayed bound on the threshold as well.
+
+This is a mathematical derivation from the finite interfaces at worker commit `52bd863137f183044088cc769dbf9b293e50181e`. The four-column proof path, exact cubic packing specialization, and resulting quantitative statement await Lean kernel verification. The label type, normalized cover estimate, rounding conditions, and balanced repair parameters are recorded in the corresponding source modules. [W390AnchorBlocks.lean](https://github.com/tharunekam/math-work/blob/52bd863137f183044088cc769dbf9b293e50181e/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/W390AnchorBlocks.lean) · [W390ApproximateLinks.lean](https://github.com/tharunekam/math-work/blob/52bd863137f183044088cc769dbf9b293e50181e/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/W390ApproximateLinks.lean) · [W390LandmarkParameters.lean](https://github.com/tharunekam/math-work/blob/52bd863137f183044088cc769dbf9b293e50181e/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/W390LandmarkParameters.lean) · [W390RemovalProof.lean](https://github.com/tharunekam/math-work/blob/52bd863137f183044088cc769dbf9b293e50181e/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/W390RemovalProof.lean)
