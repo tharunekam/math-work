@@ -6,6 +6,6 @@ export function directFixedNativeHull(g,caseInfo,budget=500000){
  function sortedTriple(a,b){if(a===b||!a||!b)return -1;const one=(x,y)=>Math.min(x,y)*N+Math.max(x,y);return Math.min(one(a,b),one(g.opp[a],g.sub(b,a)),one(g.opp[b],g.sub(a,b)));}
  for(const d of primitive)for(let p=1;p<N;p++){const key=sortedTriple(d,p);if(key<0||seeds.has(key)||g.sub(D[d],d)===p)continue;seeds.add(key);if(cnt++>=budget)return{examined:cnt-1,budget_exhausted:true,maxSize};const id=++stamp,S=[0,d,p],joins=[];for(const z of S)membership[z]=id;let knownAll=true;
   for(let j=1;j<S.length&&S.length<28;j++)for(let i=0;i<j&&S.length<28;i++){const a=S[i],b=S[j],dx=g.sub(a,b),t=D[dx];if(t<0){knownAll=false;continue;}const z=g.sub(t,g.add(a,b));if(z===a||z===b)throw Error('impossible point repeated on known line');if(membership[z]===id)continue;membership[z]=id;S.push(z);joins.push([a,b,g.rep[dx],t,z]);}
-  maxSize=Math.max(maxSize,S.length);if(S.length>=28||knownAll){return{examined:cnt,budget_exhausted:false,found:S.length>=28?'28-point triangle hull':'closed proper noncollinear subsystem',seed:[0,d,p],noncollinear_witness:[d,D[d],g.sub(D[d],d)],points:S,joins,maxSize};}
+  maxSize=Math.max(maxSize,S.length);if(S.length>=28||(knownAll&&S.length<27)){return{examined:cnt,budget_exhausted:false,found:S.length>=28?'28-point triangle hull':'closed proper noncollinear subsystem',seed:[0,d,p],noncollinear_witness:[d,D[d],g.sub(D[d],d)],points:S,joins,maxSize};}
  }return{examined:cnt,maxSize,budget_exhausted:false,found:null};
 }
