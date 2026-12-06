@@ -42,3 +42,13 @@ Let \(X_i(x)\) be the sign of the incident \(i\)-edge. The average of \(X_i X_j\
 \]
 The summands are squares of positive integers. A surplus of two would therefore require precisely sixteen positive directions, all with density \(5/8\). On restriction to those sixteen directions the average of the facet surpluses is two. Each facet is independently subject to the same inequality. Equality in every facet therefore gives sixteen \(5/8\) rows there as well. We can work in one such \(Q_{16}\). Equality in both second-moment steps forces \(\sum_i X_i=4\) at every vertex and \(\mathbb E X_iX_j=0\) for each pair. Thus the graph is 10-regular and has no square with just two parallel edges.
 
+
+## Approximation in mean Hamming distance
+
+For any fixed \(r\ge1\), let \(a_i\) be the uniform Hamming distance of an arbitrary square-free graph's row to its best Boolean function of \(r\) private linear parities. Then
+\[
+  \sum_i(p_i-1/2)_+ \le C_r+2^{2r-1}\sum_i a_i .
+\]
+Here the exact bound \(C_r\) also bounds the sum of positive surpluses in any dimension: restrict to the selected positive axes and average over the fixed outside bits, then use parity padding to any larger dimension.
+
+Choose minimizing approximants. At any point of an occupied parallel pair in an approximant of density greater than one half, its pair flag contains an affine flat of codimension at most \(r-1\) through this point. Indeed if the marked translation acts nontrivially in the row's minimal quotient, its two-element orbit is such a line in that quotient. If it acts trivially, any second occupied point in the quotient spans a suitable line with the first. The constant full row can use the entire space. Consequently two high approximants with a common full-square witness have joint occupied-pair probability at least \(2^{-2(r-1)}\): the intersection of their two flats is nonempty and has at most the sum of their codimensions. On the other hand, this probability is at most \(2(a_i+a_j)\), by comparison of the four edges with the original square-free graph. Thus all high approximants with \(a_i<2^{-2r}\) form an exactly square-free collection. Their total true positive surplus is at most \(C_r\) plus their individual errors. Rows with approximant density at most \(1/2\) contribute at most their individual errors. Every other row contributes at most \(1/2\le2^{2r-1}a_i\). This proves the estimate. In particular \(p\le 1/2+15/(8n)+32\,n^{-1}\sum_i a_i\) in the three-probe case, using the strict endpoint bound in the companion proof.

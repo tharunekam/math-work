@@ -30,3 +30,18 @@ For nonadjacent \(j,k\), the shift \(e_j+e_k\) exchanges row \(j\)'s plane halve
 \[
  \boxed{\,5/4\ \le C_3\ \le 15/8\,}.
 \]
+
+## Further necessary conditions at fifteen eighths
+
+If the surplus is \(15/8\), the integer-square budget and \(\sum k_i^2\ge\sum k_i+2\) whenever some \(k_i=8(p_i-1/2)\ge2\) force fifteen positive rows of density \(5/8\). In a larger graph restrict to these fifteen axes. The mean of their face surpluses is \(15/8\) and the proven upper bound is \(15/8\) on every face. Hence every such face has precisely this same high-row profile. Work in one copy of \(Q_{15}\).
+
+Let \(T=\sum_i X_i\). Its mean is \(15/4\) and its second moment is at most 15. It is odd, so \((T-3)(T-5)\ge0\) pointwise, whereas its expectation is at most zero. Hence \(T\in\{3,5\}\), with \(\Pr(T=5)=3/8\), and every signed row-pair correlation is zero. The argument excluding parallel-two faces, trivial quotient shifts and reciprocal plane-preserving shifts still applies.
+
+Put \(d_i=|S_i|-1\) as in the sixteen-axis proof. The actual degree is \(9+g\), where \(g=1_{\{T=5\}}\) has mean \(3/8\). The full-cube character with support \([15]\setminus S_i\) has Fourier coefficient of \(g\) equal up to sign to \((3-d_i)/8\), by the same signed coefficient transfer. These characters are nonzero because \(\ell_i\) is nonzero on the even shore, and are distinct because two equal blocks would give reciprocal inclusions. Parseval gives
+\[
+ \sum_{i=1}^{15}(3-d_i)^2\le 64\operatorname{Var}g=15,\qquad
+ 0\le d_i\le6 .
+\]
+The individual upper bound also follows from \(|\widehat g|\le\mathbb E g=3/8\).
+
+The joint span of the fifteen row sketches must have rank at least five. Otherwise represent every row using a common four-bit linear sketch of the even shore (enlarging the span if necessary), and label the axes by its values on the pair shifts from a fixed reference axis. No two labels coincide, since any such pair would act trivially on a row quotient. Translate the fifteen distinct labels in \(\mathbb F_2^4\) so that the missing point is zero. For each \(i\) the map to its rank-three row quotient has a one-dimensional kernel. The unique other point with \(i\)'s quotient value cannot be a label of another axis; it is therefore zero. Thus the distinguished linear character vanishes at \(i\)'s label. Its zero set has seven present labels, giving \(d_i=6\) for every \(i\). This contradicts the displayed variance budget. These are necessary conditions; they do not settle the fifteen-eighths endpoint.
