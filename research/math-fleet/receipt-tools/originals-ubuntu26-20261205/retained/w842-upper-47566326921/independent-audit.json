@@ -1,0 +1,86 @@
+{
+  "artifact": 15963794459,
+  "bytes": 169577,
+  "canonical": "8c7e0247fc1d343d3dbe799d2db1d8a9ac080af2",
+  "file": "w842-original-upper.zip",
+  "manifest_entries": 21,
+  "members": 22,
+  "run": 47566326921,
+  "sha256": "d3927bdf4cb1f373c17d2311ce4fde741c03bb06a1a4aac07ece4a684fbf99a1",
+  "source_bindings": {
+    "proofs/opg-exact-colorings-of-graphs.R2.H2.R1.H1.lean": {
+      "bytes": 432633,
+      "git_blob": "f3f6b707c7aedccb214e93d42d6af63bf2aae2db",
+      "sha256": "dd6ea868c66accb29b9dae2dac8af935c3abe9fe3d033bbe74c4c179e6575846"
+    },
+    "proofs/opg-exact-colorings-of-graphs.R2.H2.R1.H2.lean": {
+      "bytes": 516021,
+      "git_blob": "d02a0ae421c02dfcaeabafb0b2f4c11eef2c7101",
+      "sha256": "0f12cd8b1afc2673dc95584c885b8bbe82b9d1805e2f1dac74094a1c51da049a"
+    },
+    "reductions/opg-exact-colorings-of-graphs.R2.H2.R1.lean": {
+      "bytes": 1866,
+      "git_blob": "f20ef2744d06a3af748881a6cbb56f35feb3bab3",
+      "sha256": "437378a010b84e9d6577f9f62624f0c959562412b522a8e90f17d9bbb1b1bb2c"
+    }
+  },
+  "verdicts": [
+    {
+      "blob": "e440b047c1988329cf3f9d32a5416ad2d316ec2b",
+      "bytes": 1281,
+      "errors_in_log": [],
+      "log_sha256": "2a119dafe428db7a052399caeed6c08c57aaee5694ca6d4d2d0376089deb0fb8",
+      "name": "parent-verdict.json",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "sha256": "4fde97951ed115bafcc1fbbb7c4c1ae6a76282c6332252a1f1314794b577c41f",
+      "target": "OMA.R_opg_exact_colorings_of_graphs_R2.H2",
+      "verdict": "accepted"
+    },
+    {
+      "blob": "83b6b7f116a2f400b264080bcb7ef5f49a750719",
+      "bytes": 1307,
+      "errors_in_log": [
+        "OMASubmission_186.lean:7609:68: error: unexpected token ')'; expected term",
+        "OMASubmission_186.lean:7669:9: error: Unknown identifier `dispatch`",
+        "OMASubmission_186.lean:7670:4: error: Tactic `rcases` failed: `x✝ : ?m.198` is not an inductive datatype"
+      ],
+      "log_sha256": "9d13a69874baf1345c425be0b1b829d8694bc7fcf568b0fd204cd313b9fc7bc4",
+      "name": "adjacent-verdict.json",
+      "reason": "does not compile",
+      "sha256": "890efdbbd71231d0d867ea64556da68da915684e40273fcaf9e12fb31f835643",
+      "target": "OMA.R_opg_exact_colorings_of_graphs_R2_H2_R1.H1",
+      "verdict": "rejected"
+    },
+    {
+      "blob": "99fda6341e59f33a85705b0b54c57562773b3bc0",
+      "bytes": 6593,
+      "errors_in_log": [],
+      "log_sha256": "35810cf5dcc8c85144bc6d658d08d9a367d209359b597c1970df8aa1269ea02e",
+      "name": "uniform-verdict.json",
+      "reason": "does not compile",
+      "sha256": "974410faeaca842c61fb27613c6a12ffd4b3d9b06cf27145e4cbfeb8b2e658da",
+      "target": "OMA.R_opg_exact_colorings_of_graphs_R2_H2_R1.H2",
+      "verdict": "rejected"
+    }
+  ],
+  "worker": "e6487b58c222ba07e032317fe67f24cf0ae1f38e",
+  "original_native_audit_commit": "d30230aa0fd78616a5fdf712752b16dffdd0ba09",
+  "canonical_readback": {
+    "head": "eda89cc77af9947ac29d92c90bea2a95eb3a31bc",
+    "paths": {
+      "reductions/opg-exact-colorings-of-graphs.R2.H2.R1.lean": 404,
+      "proofs/opg-exact-colorings-of-graphs.R2.H2.lean": 404,
+      "reductions/opg-exact-colorings-of-graphs.R2.lean": "1bf66b78285f78b885bfdd463d060cb6af5470ea",
+      "reductions/opg-exact-colorings-of-graphs.R2.H2.R2.lean": 404,
+      "reductions/opg-exact-colorings-of-graphs.R2.H2.R3.lean": 404
+    }
+  },
+  "registered_parent_target": "OMA.R_opg_exact_colorings_of_graphs_R2.H2",
+  "three_residual_steps": [
+    "∀ c m : Nat, 10 < c → 3 ≤ m → 2*m < c → 2*c ≤ 5*m → ¬ P c m",
+    "∀ c m : Nat, 10 < c → 3 ≤ m → 5*m < 2*c → (∃ k : Nat, (m = k+1 ∨ m = k+2) ∧ ¬ ∃ n a b : Nat, 4*a+6*b ≤ n ∧ k+3*a+8*b = n*(n-1)/2) → ¬ P c m",
+    "∀ c m : Nat, 10 < c → 3 ≤ m → 5*m < 2*c → ¬ (∃ k : Nat, (m = k+1 ∨ m = k+2) ∧ ¬ ∃ n a b : Nat, 4*a+6*b ≤ n ∧ k+3*a+8*b = n*(n-1)/2) → ¬ P c m"
+  ],
+  "accepted_source_credit": "The source credits @Air-crypto's marked-pattern equivalence, @i-qedaudit's two-sided test and @ordinarybob's homogeneous templates.",
+  "publication_state": "Accepted research reduction; authoritative filing-priority and desk observations remain to be obtained. H1 and H2 rejected in the same original run; H3 remains open."
+}
