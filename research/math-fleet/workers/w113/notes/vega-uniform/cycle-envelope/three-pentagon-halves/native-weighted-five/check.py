@@ -140,7 +140,10 @@ def keep_object(reuse,z,row,entry,archive_id):
     n=row['name']
     assert z.read(n+'.lean')==(SUPPORT/row['source']).read_bytes()
     good=reuse.check_object(z,n,entry,row['sha256'],row['theorems'],False)
-    assert good['object_sha256']==sha((OBJECTS/(n+'.olean')).read_bytes())
+    assert good['object_sha256']==row['object_sha256']==sha((OBJECTS/(n+'.olean')).read_bytes())
+    for ext in ('.olean.private','.olean.server','.ir'):
+        if n+ext in z.namelist():
+            (OBJECTS/(n+ext)).write_bytes(z.read(n+ext))
     for ext in ('.json','.log'):
         (OBJECTS/(n+ext)).write_bytes(z.read(n+ext))
     return dict(good,archive=archive_id)
@@ -186,7 +189,12 @@ def gate():
     if fallback:
         extra=marker['box_fallback']
         assert extra['run']==dep['fallback']['run'] and extra['head']==dep['fallback']['head']
-        op=authenticated_archive(it,extra,dep['fallback'],'w113-original-ray-minimum-',plan['allowed_branch'],'original-box')
+        op=ROOT/'box-origin'/WORKER/'checks/original-ray-minimum/47545933837/15951125555.zip'
+        assert git_head(ROOT/'box-origin')=='be851f75a6055a854f811f3684c124a72118204a'
+        assert extra['job']==145754426398 and extra['artifact']==15951125555
+        assert sha(op.read_bytes())==extra['sha256']=='e52f251e1429d2fba3d698a09a5e4731a8e07b176de3af453b86524a12c6158a'
+        assert op.stat().st_size==extra['bytes']==7214908
+        save(INPUT/'original-box-provenance.json',dict(extra,retained_commit=git_head(ROOT/'box-origin')))
         with zipfile.ZipFile(op) as z:
             accepts=json.loads(z.read('modules.json'))['accepted']
             for row in plan['prerequisites']:
@@ -242,7 +250,9 @@ def compile_all():
     pinned_file(front,plan['runtime_tools']['frontier'])
     native=load('w113_c5_frontier',front)
     native.OUT=OUT
-    env=native.restore_runtime(it)
+    runtime=ROOT/'mirror'/WORKER/'checks/native-runtime-preservation/restore_verified_runtime.py'
+    pinned_file(runtime,plan['runtime_tools']['mirror'])
+    env=load('w113_weighted_five_runtime',runtime).restore_verified_runtime(native,it)
     rt=meta(OUT/'runtime.json'); common=plan['common']
     assert (rt['zip'],rt['sha256'],rt['runtime']['formal'],rt['runtime']['mathlib'])==(
         common['artifact_id'],common['zip_sha256'],common['formal'],common['mathlib'])
@@ -255,6 +265,9 @@ def compile_all():
             source=OBJECTS/(n+ext)
             pinned_file(source,meta_[key])
             shutil.copyfile(source,FORMAL/source.name)
+        for ext in ('.olean.private','.olean.server','.ir'):
+            source=OBJECTS/(n+ext)
+            if source.is_file(): shutil.copyfile(source,FORMAL/source.name)
     imports={i for row in plan['compile']+plan['prerequisites'] for i in row['imports']}
     supplements=fill_cache(env,imports,common['mathlib'])
     accepted,failed={},{}

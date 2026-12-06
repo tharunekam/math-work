@@ -76,7 +76,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: producer-source
-          ref: f3ed6e357a33547620a50d68093c7f37de7292b8
+          ref: 511e4eec23d59f9c93a8be731f3b66e06bfed0d3
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -102,6 +102,20 @@ jobs:
             /.github/actions/w113-modular-lean/
             /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
             /research/math-fleet/workers/w113/release/final/integrated.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: box-origin
+          ref: be851f75a6055a854f811f3684c124a72118204a
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/checks/original-ray-minimum/47545933837/15951125555.zip
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: mirror
+          ref: 4a6c698411f8262fcab64ee1010ab12a24c1266e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/checks/native-runtime-preservation/restore_verified_runtime.py
       - name: Authenticate both mathematical inputs and replay the exact integer data
         env:
           GH_TOKEN: ${{ github.token }}

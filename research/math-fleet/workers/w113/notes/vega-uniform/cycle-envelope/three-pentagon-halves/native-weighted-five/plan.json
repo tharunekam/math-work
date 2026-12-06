@@ -8,21 +8,25 @@
   "physical_source_commit": "b610acdbfb0cffbb285e2686a964a3e569c928ce",
   "allowed_branch": "research/math-fleet/w113",
   "common": {
-    "artifact_id": 15926585423,
-    "zip_sha256": "a8185a81ed322a4a8caa49a85d3d61da4bcc42261ca11f7107141d2f328b1105",
+    "artifact_id": 15933753073,
+    "zip_sha256": "d2bb5834413013e29001e69429c475f711c2324305cb26e04ce55ed968d21b11",
     "lean_revision": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
     "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "registered_bridge_source_sha256": "779ef99bcc022f339b1dd5bc6d901f0b261ee99d01c5e7ddc65dfcdd4fbad4c3",
-    "registered_bridge_object_sha256": "096b1d21e5e7c0601d6cfd7fba5edbc6f1dbf21c96bf431143051a6938cde9e5"
+    "registered_bridge_object_sha256": "096b1d21e5e7c0601d6cfd7fba5edbc6f1dbf21c96bf431143051a6938cde9e5",
+    "previous_compatible_c08_zip": {
+      "artifact": 15926585423,
+      "sha256": "a8185a81ed322a4a8caa49a85d3d61da4bcc42261ca11f7107141d2f328b1105"
+    }
   },
   "producer": {
-    "recipe_commit": "f3ed6e357a33547620a50d68093c7f37de7292b8",
+    "recipe_commit": "511e4eec23d59f9c93a8be731f3b66e06bfed0d3",
     "path": ".github/workflows/w113-original-regular-cyclic-minima.yml",
     "name": "W113 check the regular Vega13 and balanced cyclic original half minima",
     "artifact_prefix": "w113-original-regular-and-cyclic-minima-",
     "cyclic_target": "VegaCyclicFibres.Physical.original_balanced_minimum",
-    "source_plan_sha256": "943ed2afd915ba413c0e956318bf579db395a0aefc4238a0076faff6206db948",
+    "source_plan_sha256": "32c55d1eb7f5ac732f2ff355bce0416cf005099b03ebdf8dc9fa94713cdfa2fd",
     "fallback": {
       "run": 47545933837,
       "head": "cfd1d1090335bebf8d912cffa04c62f58c99aeb6",
@@ -35,7 +39,8 @@
     "frontier": "86e318cf3b68423049761639fd984395d155c67ac899b70332f19de24b28cb1c",
     "integrated": "125a4ff753a89f49087c1fa50262edbce35f639986269f57b659abc3b5f904fc",
     "cache": "16d019b2de583f880ab789b0ce88dbfbd08832ebe1671a311e2c236e537fed95",
-    "producer_helper": "5f9b80e0b0da18eb237a3a95704c5a0a0041ba5cdf97b935e814f213a17c00f5"
+    "producer_helper": "18890930e171b7888da5856ee093371777635572a3ab5624fc7750fcd9d6f791",
+    "mirror": "ada8b001dcb0a9ec00e4f39b109b3f9818fc7506b121ee7da47334d5b6ad87de"
   },
   "prerequisites": [
     {
@@ -49,7 +54,8 @@
       "theorems": [
         "VegaBox.exists_endpoint",
         "VegaBox.lower_bound_of_endpoints"
-      ]
+      ],
+      "object_sha256": "bacba480301201a44a731a2f30504790d122b89360f7b1eb8d5b631b38de8a9b"
     },
     {
       "group": "regular",
@@ -62,7 +68,8 @@
       "theorems": [
         "VegaBox.endpoint_realization",
         "VegaBox.exists_policy_no_larger"
-      ]
+      ],
+      "object_sha256": "d6be638b2181dfd0a510aacd4f96d9a70cb97ebce79447339a290ba00943662f"
     },
     {
       "group": "cyclic",
@@ -77,13 +84,14 @@
       "theorems": [
         "VegaCyclicFibres.all_verified",
         "VegaCyclicFibres.edge_agreement"
-      ]
+      ],
+      "object_sha256": "b8657bd6bb41c54fc291ada06041fa74aa20df18e66c32cca6b7b5587a7fc9b0"
     },
     {
       "group": "cyclic",
       "name": "BalancedFiveCollapse",
       "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/BalancedFiveCollapse.lean",
-      "sha256": "b86a09f95311a7a3d9c214fb2bb9ef07e9b60fd6a5f28eef4723c80dc22e1884",
+      "sha256": "31389c52587c263e6ecc438f3c2ba5cfe3ce36c989c5923998ce572bdea4af08",
       "imports": [
         "Transport",
         "C5Polynomial",
@@ -96,7 +104,8 @@
         "VegaBalancedCollapse.lift_half",
         "VegaBalancedCollapse.half_attained",
         "VegaBalancedCollapse.minimum_unordered"
-      ]
+      ],
+      "object_sha256": "6452b153e270a60f8a8a8e5ea7d727383f81c5a990ea55d5116108b110f124eb"
     },
     {
       "group": "cyclic",
@@ -111,7 +120,8 @@
       ],
       "theorems": [
         "VegaCyclicFibres.Physical.original_balanced_minimum"
-      ]
+      ],
+      "object_sha256": "1736fd4f6596a0a218a4f74bf1dd7948a51de56d958f7eeed5ad4b916f4f527a"
     }
   ],
   "compile": [
@@ -313,6 +323,6 @@
     "VegaCyclicFibres.Physical.original_arbitrary_cycle_minimum",
     "VegaCyclicFibres.Physical.original_one_fiftieth_iff"
   ],
-  "runner_sha256": "4032309eea1734f70cef76aba5b1dedc584a5804eb16174555acfdf41a06514a",
-  "workflow_sha256": "a189f71c7b5d7687703e2c092889e296c1c8f5ffe6a652515b220804eeb026ab"
+  "runner_sha256": "9c9b96dc819c48311823c8d3c947e1db25702f7da6debd9e4baf2e67f784d5e9",
+  "workflow_sha256": "0826ccdfce819343c4ef917287bb9433422341ea116ccce7145ac2715461cece"
 }

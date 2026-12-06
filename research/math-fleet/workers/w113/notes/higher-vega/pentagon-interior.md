@@ -1,0 +1,9 @@
+# Higher Vega complementary halves with two pentagon centres
+
+Write U for uniform capacity on the sixteen original vertices and C,D for uniform capacity on any two distinct induced pentagons. For any nonnegative u,a,b with u+a+b=1 and any normalized nonnegative z within L1 distance 1/50 of U, the capacity u z+a C+b D has a half of unordered original edge cost at most 1/50.
+
+The normalized ball is the convex hull of U+(e_i−e_j)/100 over ordered vertex pairs. Transfer positive and negative deviations by their product coupling, and put the unused mass on a diagonal pair. For each uniform cut, send the source vertex's colour with this mass, which preserves both half totals. For each pentagon use the two complementary halves encoded in base three over denominator ten. All 256 uniform atom pairs and all cycle-to-atom terms are checked on the literal adjacency rows. The table orders the 158 pentagons by increasing original mask. Its triangular pair (i,j) index is i(i−1)/2+j for 0≤j<i. A policy index is u+34a+340b, where a and b are the first and second cycle's witness indices and u selects the uniform cut.
+
+For each pair a positive integer average of at most five policies bounds all four mixed Bernstein coefficients of the sum of the two complementary unordered edge costs by 1/25. The two pure cycle coefficients equal 1/25. Each nonnegative barycentric mixture has combined cost at most 1/25 for one of these policies. Its cheaper half therefore costs at most 1/50. The checker computes the *ordered* polarization of the two half costs and bounds it by 2/25, accounting for the two orientations of an undirected edge. The conclusion is uniform over all mass redistributions inside the stated ball.
+
+The original enumerations and masks are pinned to c972da29bc0416ea6d8e2a5af60d391313061302. Run `node verify_pentagon_interior_tubes.mjs` from any directory. The arithmetic is integer and the weighted certificate inequalities are checked using BigInt.
