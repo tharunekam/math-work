@@ -1,0 +1,672 @@
+{
+  "status": "Worker research. Lean source is staged for ordinary-kernel checking.",
+  "root_proved": false,
+  "coordinate": "Distances start at 1 strictly east of the observed site. The Lean index j is distance minus 1.",
+  "formal_scope": {
+    "four": "Four black driver ticks forbid first eastern black at distance 4. Applies also to the last four ticks of any longer stretch.",
+    "six": "Six black ticks force a first eastern black with D∈{1,2,5,6,7,8,9,10,11}. All nine distances are attained by finite full trajectories both after six and after seven ticks.",
+    "eight": "Eight black ticks force D∈{1,2}. Both distances are attained by finite full trajectories with center white immediately after the eight ticks."
+  },
+  "numerical_extension": "The exact reachable-set cycle also gives all positive distances after 1, 2 and 3 ticks and all except 4 after 4 or 5. These unrestricted-distance existence statements are numerical automaton results here.",
+  "methods": [
+    "Exact reachable sets of 2r-bit sliding windows; repeated sets checked by exact sorted integer sequence equality",
+    "Full finite enumeration using packed black-wall update, verified independently by bit-sliced simultaneous Boolean evaluation",
+    "Direct local XOR/OR evolution of every finite witness, from a shared western row for each r and zero exteriors"
+  ],
+  "assignments": 397056,
+  "sponsor": {
+    "repository": "WolframInstitute/Rule30PrizeKit",
+    "revision": "7523eff8b196afe2895f45ec5182b4565d6db7f0",
+    "reference": "Rule30BlackRuns.nine_black and eight_black_not_enough; SevenBlackWall.right_of_evol assumes a seven-black wall history. EasternRuns generalizes the white strip and the nine-black shield to arbitrary initial rows.",
+    "comparisons": {
+      "Rule30SevenBlackWall": "d9349ee1d39e1d72923ae9416bde4304236bdbfa",
+      "Rule30InverseSixBlack": "9c0659761bcec49e2a93bb380ca1efd587cd421e",
+      "Rule30EasternRuns": "806de1651b19458e78fb0d263c233e29b3f15d29",
+      "Rule30BlackRunsLe8": "c7f063adeb8ff9c9213099c64a0d228073dcf9b0"
+    }
+  },
+  "lean_blob": "ceee4f98d4d4d40ef901731ef747caa20b198ed2",
+  "direct": [
+    {
+      "r": 4,
+      "n": 2,
+      "horizon": 4,
+      "assignments": 256,
+      "counts": [
+        72,
+        156,
+        12,
+        0,
+        16
+      ],
+      "representatives": {
+        "1": 3,
+        "2": 0,
+        "3": 28
+      }
+    },
+    {
+      "r": 5,
+      "n": 26,
+      "horizon": 4,
+      "assignments": 512,
+      "counts": [
+        56,
+        380,
+        28,
+        0,
+        48
+      ],
+      "representatives": {
+        "1": 8,
+        "2": 0,
+        "3": 19
+      }
+    },
+    {
+      "r": 6,
+      "n": 10,
+      "horizon": 11,
+      "assignments": 131072,
+      "counts": [
+        19456,
+        105472,
+        0,
+        0,
+        3840,
+        384,
+        1024,
+        824,
+        24,
+        34,
+        14,
+        0
+      ],
+      "representatives": {
+        "1": 7,
+        "2": 0,
+        "5": 28,
+        "6": 252,
+        "7": 60,
+        "8": 316,
+        "9": 4092,
+        "10": 2044,
+        "11": 10236
+      }
+    },
+    {
+      "r": 7,
+      "n": 106,
+      "horizon": 11,
+      "assignments": 262144,
+      "counts": [
+        12288,
+        235520,
+        0,
+        0,
+        7424,
+        640,
+        3392,
+        2720,
+        80,
+        56,
+        24,
+        0
+      ],
+      "representatives": {
+        "1": 28,
+        "2": 0,
+        "5": 37,
+        "6": 549,
+        "7": 19,
+        "8": 229,
+        "9": 1171,
+        "10": 4389,
+        "11": 7315
+      }
+    },
+    {
+      "r": 8,
+      "n": 42,
+      "horizon": 2,
+      "assignments": 1024,
+      "counts": [
+        56,
+        968,
+        0
+      ],
+      "representatives": {
+        "1": 19,
+        "2": 0
+      }
+    },
+    {
+      "r": 9,
+      "n": 426,
+      "horizon": 2,
+      "assignments": 2048,
+      "counts": [
+        0,
+        2048,
+        0
+      ],
+      "representatives": {
+        "2": 0
+      }
+    }
+  ],
+  "automata": [
+    {
+      "r": 1,
+      "n": 1,
+      "cycle": [
+        2,
+        3
+      ],
+      "layer": [
+        [
+          1,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          3,
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "r": 2,
+      "n": 0,
+      "cycle": [
+        1,
+        4
+      ],
+      "layer": [
+        [
+          1,
+          4,
+          3,
+          5
+        ],
+        [
+          2,
+          5,
+          7,
+          3
+        ],
+        [
+          3,
+          3,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "r": 3,
+      "n": 6,
+      "cycle": [
+        6,
+        9
+      ],
+      "layer": [
+        [
+          1,
+          8,
+          3,
+          13
+        ],
+        [
+          2,
+          13,
+          17,
+          9
+        ],
+        [
+          3,
+          9,
+          6,
+          12
+        ],
+        [
+          4,
+          12,
+          7,
+          17
+        ],
+        [
+          5,
+          17,
+          22,
+          12
+        ],
+        [
+          6,
+          12,
+          8,
+          16
+        ],
+        [
+          7,
+          16,
+          12,
+          20
+        ],
+        [
+          8,
+          20,
+          28,
+          12
+        ]
+      ]
+    },
+    {
+      "r": 4,
+      "n": 2,
+      "cycle": [
+        9,
+        15
+      ],
+      "layer": [
+        [
+          1,
+          16,
+          9,
+          23
+        ],
+        [
+          2,
+          23,
+          39,
+          7
+        ],
+        [
+          3,
+          7,
+          6,
+          8
+        ],
+        [
+          4,
+          8,
+          0,
+          16
+        ],
+        [
+          5,
+          16,
+          16,
+          16
+        ],
+        [
+          6,
+          16,
+          4,
+          28
+        ],
+        [
+          7,
+          28,
+          16,
+          40
+        ],
+        [
+          8,
+          40,
+          57,
+          23
+        ],
+        [
+          9,
+          23,
+          22,
+          24
+        ],
+        [
+          10,
+          24,
+          15,
+          33
+        ],
+        [
+          11,
+          33,
+          41,
+          25
+        ],
+        [
+          12,
+          25,
+          10,
+          40
+        ],
+        [
+          13,
+          40,
+          33,
+          47
+        ],
+        [
+          14,
+          47,
+          71,
+          23
+        ]
+      ]
+    },
+    {
+      "r": 5,
+      "n": 26,
+      "cycle": [
+        15,
+        21
+      ],
+      "layer": [
+        [
+          1,
+          32,
+          7,
+          57
+        ],
+        [
+          2,
+          57,
+          95,
+          19
+        ],
+        [
+          3,
+          19,
+          14,
+          24
+        ],
+        [
+          4,
+          24,
+          0,
+          48
+        ],
+        [
+          5,
+          48,
+          44,
+          52
+        ],
+        [
+          6,
+          52,
+          16,
+          88
+        ],
+        [
+          7,
+          88,
+          55,
+          121
+        ],
+        [
+          8,
+          121,
+          186,
+          56
+        ],
+        [
+          9,
+          56,
+          44,
+          68
+        ],
+        [
+          10,
+          68,
+          40,
+          96
+        ],
+        [
+          11,
+          96,
+          115,
+          77
+        ],
+        [
+          12,
+          77,
+          30,
+          124
+        ],
+        [
+          13,
+          124,
+          76,
+          172
+        ],
+        [
+          14,
+          172,
+          252,
+          92
+        ],
+        [
+          15,
+          92,
+          88,
+          96
+        ],
+        [
+          16,
+          96,
+          60,
+          132
+        ],
+        [
+          17,
+          132,
+          164,
+          100
+        ],
+        [
+          18,
+          100,
+          40,
+          160
+        ],
+        [
+          19,
+          160,
+          132,
+          188
+        ],
+        [
+          20,
+          188,
+          284,
+          92
+        ]
+      ]
+    },
+    {
+      "r": 6,
+      "n": 10,
+      "layer": [
+        [
+          1,
+          64,
+          19,
+          109
+        ],
+        [
+          2,
+          109,
+          206,
+          12
+        ],
+        [
+          3,
+          12,
+          0,
+          24
+        ],
+        [
+          4,
+          24,
+          0,
+          48
+        ],
+        [
+          5,
+          48,
+          60,
+          36
+        ],
+        [
+          6,
+          36,
+          12,
+          60
+        ],
+        [
+          7,
+          60,
+          64,
+          56
+        ],
+        [
+          8,
+          56,
+          103,
+          9
+        ],
+        [
+          9,
+          9,
+          6,
+          12
+        ],
+        [
+          10,
+          12,
+          17,
+          7
+        ],
+        [
+          11,
+          7,
+          14,
+          0
+        ]
+      ]
+    },
+    {
+      "r": 7,
+      "n": 106,
+      "layer": [
+        [
+          1,
+          128,
+          12,
+          244
+        ],
+        [
+          2,
+          244,
+          460,
+          28
+        ],
+        [
+          3,
+          28,
+          0,
+          56
+        ],
+        [
+          4,
+          56,
+          0,
+          112
+        ],
+        [
+          5,
+          112,
+          116,
+          108
+        ],
+        [
+          6,
+          108,
+          20,
+          196
+        ],
+        [
+          7,
+          196,
+          212,
+          180
+        ],
+        [
+          8,
+          180,
+          340,
+          20
+        ],
+        [
+          9,
+          20,
+          20,
+          20
+        ],
+        [
+          10,
+          20,
+          28,
+          12
+        ],
+        [
+          11,
+          12,
+          24,
+          0
+        ]
+      ]
+    },
+    {
+      "r": 8,
+      "n": 42,
+      "layer": [
+        [
+          1,
+          256,
+          28,
+          484
+        ],
+        [
+          2,
+          484,
+          968,
+          0
+        ]
+      ]
+    },
+    {
+      "r": 9,
+      "n": 426,
+      "layer": [
+        [
+          1,
+          512,
+          0,
+          1024
+        ],
+        [
+          2,
+          1024,
+          2048,
+          0
+        ]
+      ]
+    }
+  ]
+}
