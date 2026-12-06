@@ -1,0 +1,105 @@
+{
+  "task": "lefttosolve:Rule30.centerColumn_not_eventually_periodic",
+  "status": "IN_PROGRESS",
+  "root_proved": false,
+  "as_of": "2026-12-06T16:00:33Z",
+  "observation": "The sets overlap. Module and export counts are per run and are never added.",
+  "evidence": [
+    {
+      "run": 47627080076,
+      "commit": "4ea86f7548ad5b8f1ffe0f39fd98448c87954494",
+      "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47627080076/complete.json",
+      "modules": 142,
+      "exports": 437,
+      "scope": "Complete canonical companion suite and 16 computational sidecars."
+    },
+    {
+      "run": 47641934634,
+      "commit": "ddb7eadda9f95028c120f69c7f3d83ea547f854f",
+      "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47641934634/receipt.json",
+      "modules": 56,
+      "exports": 149,
+      "scope": "Complete 29-cell bound and singleton long-black-run exclusion."
+    },
+    {
+      "run": 47643205330,
+      "commit": "1920be1f3491f93b1c57c9295d14a57490800424",
+      "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47643205330/receipt.json",
+      "modules": 25,
+      "exports": 94,
+      "scope": "Critical-component 24-cell obstruction and sharp witness."
+    },
+    {
+      "run": 47641652508,
+      "source": "6841f234db416d19aef4a3eac35cb0fb4ab79d5e",
+      "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47641652508/receipt.json",
+      "original_git_blob": "4e946c23c0c6ef274e121c20b0544413ae2538a8",
+      "modules": 11,
+      "exports": 62,
+      "scope": "Canonical ancestor closure with five Rowland/OEIS declarations, including A094603(n)=A094604(v2(n)) and strict dyadic records."
+    }
+  ],
+  "previous_checkpoint": {
+    "commit": "1e66d5641ff00a126568b52e6c7bb033bc3a48f0",
+    "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/verified-checkpoint-20261206t1401z.json"
+  },
+  "additional_verified": {
+    "hosted_original_r2": {
+      "run": 47652115373,
+      "job": 146090310763,
+      "source": "db7fa64fc77fb47c57b0d2cfaa970a9b3ceda656",
+      "job_conclusion": "failure",
+      "successful_modules": [
+        {
+          "name": "W51ForcedHalf",
+          "returned": 6,
+          "expected": 6,
+          "exit": 0,
+          "passed": true
+        },
+        {
+          "name": "W51SevenHistory",
+          "returned": 6,
+          "expected": 6,
+          "exit": 0,
+          "passed": true
+        },
+        {
+          "name": "W51DriverExtension",
+          "returned": 5,
+          "expected": 5,
+          "exit": 0,
+          "passed": true
+        }
+      ],
+      "scope": "The original workflow failed on older ForcedPacked, ForcedTail and ForcedPrefixes. The three entries here individually passed. The current replacement is 5a1745e0, awaiting hosted verification.",
+      "artifact": {
+        "id": 15993169677,
+        "bytes": 428599,
+        "sha256": "5c3a71f529e30f9553b1928e93a0161ef2fcaad1e19ba3f8e284c5f2ddaf7501"
+      }
+    },
+    "official_registry_replay": {
+      "run": 47651013205,
+      "job": 146086839432,
+      "result": {
+        "commit": "ce379d830faf93b6c6cbbb2958209e749d9f4037",
+        "exact_bytes": true,
+        "expires_at": "2026-12-06T14:14:42Z",
+        "legacy_head": "f9c78f6b63f4aad22466721e1158c7d0a9a70088",
+        "modern_parent": "7b2f435243e7da69e41b170d3d2aaba5923d91ee",
+        "new_blob": "37de77feea8bee49474e639b8fad99ad9556da09",
+        "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+        "revision": 3269,
+        "status": "official Python replay passed"
+      }
+    },
+    "numeric": {
+      "w60": "Two complete independent traversals of 2^30 prefixes; maximum 114 and exactly four maximizers.",
+      "w61": "Two complete independent traversals of 2^30 prefixes; identical maximum and maximizers.",
+      "bound60_kernel": "pending run 47666344323",
+      "general_inverse_proofs": "pending",
+      "new_root_or_upstream_merge": false
+    }
+  }
+}
