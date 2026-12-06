@@ -13,7 +13,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 SITE = "https://lefttosolve.com"
-TARGETS = ("mo-151173", "oeis-a065026", "mo-259626", "Erdos50.erdos_50", "oeis-a085807", "oeis-a392775", "mo-207565", "oeis-a234308", "oeis-a237016", "oeis-a253176", "mo-376777")
+TARGETS = ("mo-151173", "oeis-a065026", "mo-259626", "Erdos50.erdos_50", "oeis-a085807", "oeis-a392775", "mo-207565", "oeis-a234308", "oeis-a237016", "oeis-a253176", "mo-376777", "arxiv-2208.02623", "mo-111827", "mo-319167", "mse-3336724", "oeis-a124161", "oeis-a151413")
 PATHS = tuple(f"proofs/{target}.lean" for target in TARGETS)
 VISIBLE = {
     "id", "number", "path", "problem", "problemId", "handle", "by", "pr", "status",
