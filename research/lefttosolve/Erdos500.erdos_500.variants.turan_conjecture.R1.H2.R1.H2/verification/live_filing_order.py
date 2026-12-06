@@ -1,6 +1,8 @@
 """Read the live problem board and exact filing order before W390 publication."""
 from datetime import datetime, timezone
 import json
+from hashlib import sha256
+from urllib.parse import urlencode
 from pathlib import Path
 import re
 import runpy
@@ -47,6 +49,46 @@ def r49_receipt(request, submission, handle, blob, sha256):
                        and bool(re.fullmatch(r"[0-9a-f]{64}", str(row.get("entryHash", ""))))
                        and row.get("gitBlob") == blob and row.get("sha256") == sha256)
     return result
+
+
+def signed_source(request, path):
+    """Bind an exact signed occupancy to its public receipt, envelope and source hashes."""
+    q = urlencode({"view": "earliest", "paths": path})
+    http, index = request("/api/queue?" + q)
+    if http != 200 or index.get("live") is not True or not isinstance(index.get("earliest"), dict):
+        raise ValueError(f"Exact signed index unavailable: HTTP {http}")
+    current = index["earliest"].get(path)
+    if current is None:
+        return {"status": "no_current_earliest", "path": path, "index_http": http}
+    seq = current.get("seq") if isinstance(current, dict) else current
+    if type(seq) is not int or seq < 1:
+        raise ValueError(f"Exact signed index has no integer sequence: {current!r}")
+    rc, detail = request(f"/r/{seq}")
+    lc, ledger = request("/api/receipts?" + urlencode({"after": seq - 1, "limit": 1}))
+    rows = ledger.get("receipts", [])
+    if rc != 200 or lc != 200 or len(rows) != 1 or detail.get("seq") != seq or rows[0].get("seq") != seq:
+        raise ValueError(f"Receipt {seq} or ledger unavailable: {rc}/{lc}")
+    L = detail.get("line", "")
+    fields = L.split(" ")
+    digest = sha256(L.encode("utf-8")).hexdigest()
+    if (len(fields) != 10 or fields[:2] != ["r1", str(seq)] or fields[4] != path
+            or detail.get("path") != path or detail.get("handle") != fields[3]
+            or detail.get("receivedAt") != fields[2] or rows[0].get("line") != L
+            or rows[0].get("entryHash") != digest or detail.get("entryHash") != digest
+            or not re.fullmatch(r"[0-9a-f]{24}", fields[7])
+            or detail.get("submission") != "/api/submissions/" + fields[7]):
+        raise ValueError(f"Inconsistent immutable receipt at sequence {seq}")
+    code, envelope = request("/api/submissions/" + fields[7])
+    signed = [r for r in envelope.get("receipts", []) if r.get("seq") == seq and r.get("path") == path]
+    expected = {"seq": seq, "receivedAt": fields[2], "handle": fields[3], "path": path,
+                "gitBlob": fields[5], "sha256": fields[6], "submission": fields[7], "entryHash": digest}
+    if (code != 200 or envelope.get("id") != fields[7] or envelope.get("handle") != fields[3]
+            or len(signed) != 1 or any(signed[0].get(k) != v for k, v in expected.items())):
+        raise ValueError(f"Receipt {seq} and its public submission disagree")
+    return {"status": "bound", **expected, "line": L, "source_record": signed[0],
+            "receipt_state": detail.get("state"), "landed": detail.get("landed"),
+            "rejection_reason": detail.get("reason"), "submission_state": envelope.get("state"),
+            "receipt_url": f"https://lefttosolve.com/r/{seq}"}
 
 
 def main():
@@ -110,6 +152,12 @@ def main():
         observer["observe"](lambda item=item: r49_receipt(request, *item))
         for item in R49_SUBMISSIONS
     ]
+    result["w390_signed_source"] = observer["observe"](lambda: signed_source(request, target_path))
+    binding = result["w390_signed_source"]
+    if binding.get("status") == "bound":
+        binding["matches_verified_fork"] = (binding["handle"] == "tharunekam"
+            and binding["gitBlob"] == "f0a656fca1fac385d3a55379097b06f532c0a804"
+            and binding["sha256"] == "e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120")
     result["finished_at"] = datetime.now(timezone.utc).isoformat()
     result["legacy_scope"] = "Other authors at the site's pending index. Inspect own PR heads separately."
     output = Path(sys.argv[1])
@@ -122,7 +170,9 @@ def main():
     print("W390_LIVE_FILING_ORDER " + json.dumps(summary, separators=(",", ":")))
     print("W390_CASH_ROOT_STATUS " + json.dumps(result["next_cash_roots"], separators=(",", ":")))
     print("W390_R49_SOURCE_MATCH " + json.dumps(result["earlier_fleet_r49"], separators=(",", ":")))
-    return target_ok and board_ok and "unresolved" not in result["exact_target"].values()
+    print("W390_EXACT_SIGNED_SOURCE " + json.dumps(binding, separators=(",", ":")), flush=True)
+    return (target_ok and board_ok and "unresolved" not in result["exact_target"].values()
+            and binding.get("status") in ("bound", "no_current_earliest"))
 
 
 if __name__ == "__main__":
