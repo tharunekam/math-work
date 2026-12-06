@@ -14,12 +14,13 @@ const digest = object => createHash("sha256").update(JSON.stringify(object)).dig
 export function verifyAlterationTargets(certificate) {
   auditSmallBalanced();
   const {profiles, markers} = certificate;
-  const jobs = profiles.map(([target, h, r, S]) => {
+  const jobs = profiles.map(([target, h, r, S, q0 = 100]) => {
+    assert.ok(Number.isSafeInteger(q0) && q0 >= 1);
     const internal = target-h;
     assert.ok(partialSafe(target, h));
     assert.ok(triangle(S-2) < internal && internal < triangle(S)-2*(r-1));
     assert.notEqual(triangle(S-1)%2, internal%2);
-    const totals = requiredTotals(balancedModel(r,S),target,h);
+    const totals = requiredTotals(balancedModel(r,S,q0),target,h);
     return {target, h, r, S, totals};
   });
   const base = homogeneousMany(jobs, 0, 512);
