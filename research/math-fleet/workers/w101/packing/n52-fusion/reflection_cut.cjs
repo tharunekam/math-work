@@ -105,4 +105,4 @@ function optimizeReflection(side,board,g,options={}) {
   return {complete:true,old,best,board:boardOut,changed:valid.filter((v,j)=>bits[j]).map(i=>board[i].k),
     cover:cover.length,cuts,eligible:n};
 }
-module.exports={mirror,cost,optimizeReflection};
+module.exports={mirror,cost,overlap,leastCut,optimizeReflection};
