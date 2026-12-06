@@ -60,7 +60,7 @@ theorem irrelevant_power {n k : ℕ} (P : Set (Poly n)) (Y : Set (HSpace n))
     rw [← MvPolynomial.vanishingIdeal_zeroLocus_eq_radical (K := ℂ) I]
     intro z hz
     have eq : z = 0 := Set.mem_singleton_iff.mp (origin hz)
-    simpa only [MvPolynomial.aeval_X] using (congrFun eq i : z i = 0)
+    exact (MvPolynomial.aeval_X z i).trans (by simpa only [Pi.zero_apply] using congrFun eq i)
   exact Ideal.exists_pow_le_of_le_radical_of_fg radical (MvPolynomial.idealOfVars_fg _ _)
 
 /-- A column records its fixed homogeneous multiplier and its total degree. The multiplier

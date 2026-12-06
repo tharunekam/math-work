@@ -1,3 +1,4 @@
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Topology.MetricSpace.Pseudo.Basic
 import Mathlib.Tactic.FunProp
@@ -45,7 +46,7 @@ theorem centers_nonempty_iff : P.centers.Nonempty ↔ X.Nonempty := by
 noncomputable def tent (δ : ℝ) (x a : E) : ℝ := max 0 (δ - dist x a)
 
 theorem tent_pos_iff (δ : ℝ) (x a : E) : 0 < tent δ x a ↔ dist x a < δ := by
-  simp [tent, lt_max_iff]
+  simp [tent]
 
 noncomputable def mass (x : X) : ℝ := ∑ i : ↥P.centers, tent δ x.val i.val
 

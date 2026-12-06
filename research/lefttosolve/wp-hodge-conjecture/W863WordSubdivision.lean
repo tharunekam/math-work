@@ -70,6 +70,7 @@ noncomputable def wordObject (V : Type*) : SimplicialObject (ModuleCat ℚ) wher
     change Finsupp.mapDomain _ (Finsupp.single v a) =
       Finsupp.mapDomain _ (Finsupp.mapDomain _ (Finsupp.single v a))
     simp only [Finsupp.mapDomain_single]
+    exact congrArg (fun w : Word _ V => Finsupp.single w a) (funext fun _ => rfl)
 
 noncomputable def boundary {V : Type*} (j : ℕ) : Words (j + 1) V →ₗ[ℚ] Words j V :=
   (AlgebraicTopology.AlternatingFaceMapComplex.objD (wordObject V) j).hom
@@ -86,8 +87,16 @@ private theorem delta_single {V : Type*} {j : ℕ} (i : Fin (j + 2)) (v : Word (
 theorem boundary_single {V : Type*} {j : ℕ} (v : Word (j + 1) V) (a : ℚ) :
     boundary j (Finsupp.single v a) =
       ∑ i : Fin (j + 2), (-1 : ℤ) ^ i.val • Finsupp.single (drop v i) a := by
-  simp only [boundary, AlgebraicTopology.AlternatingFaceMapComplex.objD, ModuleCat.hom_sum,
-    ModuleCat.hom_zsmul, LinearMap.sum_apply, LinearMap.smul_apply, delta_single]
+  let ev : (Words (j + 1) V →ₗ[ℚ] Words j V) →+ Words j V :=
+    { toFun := fun g => g (Finsupp.single v a)
+      map_zero' := rfl
+      map_add' := fun _ _ => rfl }
+  change ev (AlgebraicTopology.AlternatingFaceMapComplex.objD (wordObject V) j).hom = _
+  rw [AlgebraicTopology.AlternatingFaceMapComplex.objD, ModuleCat.hom_sum, map_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [ModuleCat.hom_zsmul, map_zsmul]
+  exact congrArg (fun c : Words j V => (-1 : ℤ) ^ i.val • c) (delta_single i v a)
 
 noncomputable def augmentation {V : Type*} : Words 0 V →ₗ[ℚ] ℚ :=
   Finsupp.linearCombination ℚ (fun _ => (1 : ℚ))
@@ -115,7 +124,9 @@ theorem boundary_cone_zero {V : Type*} (a : V) (c : Words 0 V) :
     intro v
     have last : drop (prepend a v) (1 : Fin 2) = (fun _ => a) := by
       funext i
-      exact congrArg (drop (prepend a v) (1 : Fin 2)) (Subsingleton.elim i 0)
+      have hi : i = 0 := Fin.ext (by have upper := i.isLt; omega)
+      subst i
+      rfl
     change boundary 0 (cone a 0 (Finsupp.single v 1)) =
       Finsupp.single v 1 - Finsupp.single (fun _ => a) (augmentation (Finsupp.single v 1))
     rw [cone_single, boundary_single, Fin.sum_univ_two, drop_zero, last, augmentation_single]
@@ -162,7 +173,8 @@ theorem map_boundary {V W : Type*} (f : V → W) (j : ℕ) (c : Words (j + 1) V)
     rw [boundary_single, map_sum, mapVertices_single, boundary_single]
     apply Finset.sum_congr rfl
     intro i _
-    rw [map_zsmul, mapVertices_single]
+    have faces : f ∘ drop v i = drop (f ∘ v) i := funext fun _ => rfl
+    rw [map_zsmul, mapVertices_single, faces]
   exact DFunLike.congr_fun h c
 
 end W863WordSubdivision

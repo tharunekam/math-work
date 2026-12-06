@@ -48,7 +48,8 @@ theorem positive_iff {n m : ℕ} (k : ℕ) (e : Fin (n+2) → ℝ) (f : Fin (m+2
   constructor
   · intro pos
     obtain ⟨p, eq⟩ := attaining k e f
-    exact ⟨p, lt_min_iff.mp (eq ▸ pos)⟩
+    rw [eq] at pos
+    exact ⟨p, lt_min_iff.mp pos⟩
   · rintro ⟨p, he, hf⟩
     have pos : 0 < score e f p := lt_min_iff.mpr ⟨he, hf⟩
     exact pos.trans_le (Finset.le_sup' (score e f) (Finset.mem_univ p))

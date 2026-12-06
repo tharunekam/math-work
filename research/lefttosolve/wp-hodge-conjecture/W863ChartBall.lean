@@ -50,8 +50,9 @@ theorem choose_ball [PseudoMetricSpace P] {X V : Set E} {U : Set P} {f : P → E
   have hxi : x ∈ f '' U := image_eq.symm ▸ hx
   obtain ⟨p, hp, hpx⟩ := hxi
   have cfp := (cf p hp).continuousAt (openU.mem_nhds hp)
-  have near : ∀ᶠ u in 𝓝 p, f u ∈ X :=
-    (openU.mem_nhds hp).mono fun u hu => (image_eq ▸ (show f u ∈ f '' U from ⟨u, hu, rfl⟩)).1
+  have near : ∀ᶠ u in 𝓝 p, f u ∈ X := by
+    filter_upwards [openU.mem_nhds hp] with u hu
+    exact (image_eq ▸ (show f u ∈ f '' U from ⟨u, hu, rfl⟩)).1
   have maps : Tendsto f (𝓝 p) (𝓝[X] x) := by
     rw [← hpx]
     exact tendsto_nhdsWithin_iff.mpr ⟨cfp, near⟩
@@ -69,6 +70,7 @@ theorem choose_ball [PseudoMetricSpace P] {X V : Set E} {U : Set P} {f : P → E
     have hyi : y ∈ f '' U := image_eq.symm ▸ hy
     obtain ⟨u, hu, huy⟩ := hyi
     refine ⟨u, ?_, huy⟩
+    change h y ∈ ball p r at hby
     rwa [← huy, left u hu] at hby
   · rintro _ ⟨u, hu, rfl⟩
     have hy : f u ∈ f '' U := ⟨u, sub hu, rfl⟩

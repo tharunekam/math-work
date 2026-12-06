@@ -16,8 +16,10 @@ variable {A F : Type*} [NormedAddCommGroup A] [NormedSpace ℂ A]
 
 private theorem line_derivative (y v : A) (t : ℂ) :
     HasDerivAt (fun w : ℂ => y + w • v) v t := by
-  simpa using (hasDerivAt_const t y).add
-    (ContinuousLinearMap.toSpanSingleton ℂ v).hasDerivAt
+  have linear : HasDerivAt (fun w : ℂ => w • v) v t := by
+    simpa only [ContinuousLinearMap.toSpanSingleton_apply, one_smul] using
+      (ContinuousLinearMap.toSpanSingleton ℂ v).hasDerivAt (x := t)
+  exact linear.const_add y
 
 /-- One-variable Cauchy applied to a complex line in an open domain. -/
 theorem directional {U : Set A} (ho : IsOpen U) {f : A → F}

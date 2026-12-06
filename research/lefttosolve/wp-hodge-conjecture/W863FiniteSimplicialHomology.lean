@@ -37,20 +37,20 @@ theorem short_finite (S : ShortComplex (ModuleCat.{u} ℚ)) [middle : FiniteDime
 
 theorem homology_of_degree (K : SSet.{u}) (V : Type u) [AddCommGroup V] [Module ℚ V]
     [FiniteDimensional ℚ V] (j : ℕ) [Finite (K.obj (op ⦋j⦌))] :
-    FiniteDimensional ℚ (K.homology (ModuleCat.of ℚ V) j) :=
+    FiniteDimensional ℚ (K.homology (C := ModuleCat.{u} ℚ) (ModuleCat.of ℚ V) j) :=
   short_finite ((K.chainComplex (ModuleCat.of ℚ V)).sc j) (middle := degree_finite K V j)
 
 /-- Rational simplicial homology of a finite simplicial set, with arbitrary
 finite-dimensional rational coefficients in the simplicial set's universe. -/
 theorem finite_simplicial (K : SSet.{u}) [K.Finite] (V : Type u) [AddCommGroup V]
     [Module ℚ V] [FiniteDimensional ℚ V] (j : ℕ) :
-    FiniteDimensional ℚ (K.homology (ModuleCat.of ℚ V) j) :=
+    FiniteDimensional ℚ (K.homology (C := ModuleCat.{u} ℚ) (ModuleCat.of ℚ V) j) :=
   homology_of_degree K V j
 
 /-- The scalar-coefficient homology object in the universe of the registered
 rational singular chain comparison. -/
 theorem rational (K : SSet.{0}) [K.Finite] (j : ℕ) :
-    FiniteDimensional ℚ (K.homology (ModuleCat.of ℚ ℚ) j) :=
+    FiniteDimensional ℚ (K.homology (C := ModuleCat.{0} ℚ) (ModuleCat.of ℚ ℚ) j) :=
   finite_simplicial K ℚ j
 
 end W863FiniteSimplicialHomology

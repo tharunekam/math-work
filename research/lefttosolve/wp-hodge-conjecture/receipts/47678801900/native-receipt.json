@@ -1,0 +1,3823 @@
+{
+  "scope": "research helpers for wp-hodge-conjecture",
+  "worker": "0e7d1ca81ecce0a23e3ae470efdcb76853c16926",
+  "upstream": "1ad9f72985a34a31eeafcfe81c668e81f76f6c14",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": ""
+  },
+  "statement_sha256": "6954a057e3d9887865477bcf824615de844795b7ee87f69b761aa3e11f847ced",
+  "modules": {
+    "W863LinearPlanes": {
+      "sha256": "57474789b207fd42465089a41e8565a50810427cb333ce78e9f308051760e372",
+      "declarations": [
+        "W863LinearPlanes.Coordinates",
+        "W863LinearPlanes.projectivize",
+        "W863LinearPlanes.projPt_mem_iff",
+        "W863LinearPlanes.linear_expansion",
+        "W863LinearPlanes.equation",
+        "W863LinearPlanes.equation_homogeneous",
+        "W863LinearPlanes.eval_equation",
+        "W863LinearPlanes.projAlg_projectivize",
+        "W863LinearPlanes.rank_le_of_small",
+        "W863LinearPlanes.small_of_rank_le",
+        "W863LinearPlanes.smallSupport_iff_finrank"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863LinearPlanes.olean",
+          "W863LinearPlanes.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863LinearPlanes.lean:107:28: error(lean.invalidField): Invalid field `dualLift`: The environment does not contain `Submodule.dualLift`, so it is not possible to project the field `dualLift` from an expression\n  W\nof type `Submodule ℂ (Coordinates n)`\nW863LinearPlanes.lean:121:24: error(lean.invalidField): Invalid field `dualLift`: The environment does not contain `Submodule.dualLift`, so it is not possible to project the field `dualLift` from an expression\n  W\nof type `Submodule ℂ (Coordinates n)`\nW863LinearPlanes.lean:123:11: error(lean.invalidField): Invalid field `dualLift`: The environment does not contain `Submodule.dualLift`, so it is not possible to project the field `dualLift` from an expression\n  W\nof type `Submodule ℂ (Coordinates n)`\n",
+        "stderr": ""
+      }
+    },
+    "W863SegreCalculus": {
+      "sha256": "e4fab3f0ff5b44cfa048708555e35e405ebc112604337f473f66095f8185037e",
+      "declarations": [
+        "W863SegreCalculus.dim",
+        "W863SegreCalculus.dim_succ",
+        "W863SegreCalculus.index",
+        "W863SegreCalculus.tensor",
+        "W863SegreCalculus.tensor_apply",
+        "W863SegreCalculus.tensor_ne_zero",
+        "W863SegreCalculus.matrixTensor",
+        "W863SegreCalculus.tensor_norm",
+        "W863SegreCalculus.projPt_tensor",
+        "W863SegreCalculus.trace",
+        "W863SegreCalculus.trace_projPt",
+        "W863SegreCalculus.leftTrace",
+        "W863SegreCalculus.rightTrace",
+        "W863SegreCalculus.leftTrace_matrixTensor",
+        "W863SegreCalculus.rightTrace_matrixTensor",
+        "W863SegreCalculus.trace_projectivize"
+      ],
+      "imports": [
+        "W863LinearPlanes"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863LinearPlanes"
+      ]
+    },
+    "W863SegreProduct": {
+      "sha256": "a0f1541b6198304a5cdac6bcce6ba6f0c6d26c1b964fec48602510bffa39e745",
+      "declarations": [
+        "W863SegreProduct.image",
+        "W863SegreProduct.image_mono",
+        "W863SegreProduct.continuous_matrixTensor",
+        "W863SegreProduct.continuous_leftTrace",
+        "W863SegreProduct.continuous_rightTrace",
+        "W863SegreProduct.traces_of_mem",
+        "W863SegreProduct.homeomorph",
+        "W863SegreProduct.projectiveHomeomorph"
+      ],
+      "imports": [
+        "W863SegreCalculus"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreCalculus"
+      ]
+    },
+    "W863SegreFactors": {
+      "sha256": "eb5636b6ca29a4c351c69b7988bbf4ac4e4a4f806040c3498fe239069ca9f947",
+      "declarations": [
+        "W863SegreFactors.entry",
+        "W863SegreFactors.col",
+        "W863SegreFactors.row",
+        "W863SegreFactors.rankOneEquations",
+        "W863SegreFactors.tensor_minor",
+        "W863SegreFactors.tensor_col",
+        "W863SegreFactors.tensor_row",
+        "W863SegreFactors.exists_pivot",
+        "W863SegreFactors.factors_iff"
+      ],
+      "imports": [
+        "W863SegreProduct"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreProduct"
+      ]
+    },
+    "W863SegreEquations": {
+      "sha256": "f486b3baafa179ef886ba8735fcf37166552318340f94251f57c842f2cbba5cd",
+      "declarations": [
+        "W863SegreEquations.PolynomialRing",
+        "W863SegreEquations.minorPoly",
+        "W863SegreEquations.colPoly",
+        "W863SegreEquations.rowPoly",
+        "W863SegreEquations.minor_homogeneous",
+        "W863SegreEquations.col_homogeneous",
+        "W863SegreEquations.row_homogeneous",
+        "W863SegreEquations.eval_minor",
+        "W863SegreEquations.eval_col",
+        "W863SegreEquations.eval_row",
+        "W863SegreEquations.equations",
+        "W863SegreEquations.eval_all_iff",
+        "W863SegreEquations.projAlg_image"
+      ],
+      "imports": [
+        "W863SegreFactors"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreFactors"
+      ]
+    },
+    "W863SegreAffine": {
+      "sha256": "2bb16d5b351d48409d823bc79c6e859d6795c812bc9c2cd75c1e1934c2fd62a5",
+      "declarations": [
+        "W863SegreAffine.fill",
+        "W863SegreAffine.fill_same",
+        "W863SegreAffine.fill_other",
+        "W863SegreAffine.fill_ne_zero",
+        "W863SegreAffine.coords",
+        "W863SegreAffine.fill_coords",
+        "W863SegreAffine.projPt_fill_coords",
+        "W863SegreAffine.lift",
+        "W863SegreAffine.lift_pivot",
+        "W863SegreAffine.lift_ne_zero",
+        "W863SegreAffine.normalized_ratio",
+        "W863SegreAffine.read",
+        "W863SegreAffine.read_lift",
+        "W863SegreAffine.image_point"
+      ],
+      "imports": [
+        "W863SegreEquations"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreEquations"
+      ]
+    },
+    "W863PlanePresentation": {
+      "sha256": "d80e4780a99a9b3bcfd6c9fc98de990b8434450754c082d59f0a5cc68cb350e4",
+      "declarations": [
+        "W863PlanePresentation.NonzeroVectors",
+        "W863PlanePresentation.coe_ne_zero",
+        "W863PlanePresentation.vectorProjector",
+        "W863PlanePresentation.vectorProjector_scale",
+        "W863PlanePresentation.toProjector",
+        "W863PlanePresentation.toProjector_mk",
+        "W863PlanePresentation.toProjector_bijective",
+        "W863PlanePresentation.projectorEquiv",
+        "W863PlanePresentation.column",
+        "W863PlanePresentation.column_projPt",
+        "W863PlanePresentation.column_mem",
+        "W863PlanePresentation.exists_chart",
+        "W863PlanePresentation.column_ne_zero",
+        "W863PlanePresentation.projPt_column",
+        "W863PlanePresentation.chartRepresentative",
+        "W863PlanePresentation.vectorProjector_chart"
+      ],
+      "imports": [
+        "W863LinearPlanes"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863LinearPlanes"
+      ]
+    },
+    "W863PlaneTopology": {
+      "sha256": "3b3896430171268e91839e0ac7ce16ef6e5fff05806fe9d859ff9587641dbcbb",
+      "declarations": [
+        "W863PlaneTopology.quotientTopology",
+        "W863PlaneTopology.continuous_vectorProjector",
+        "W863PlaneTopology.continuous_toProjector",
+        "W863PlaneTopology.chart",
+        "W863PlaneTopology.isOpen_chart",
+        "W863PlaneTopology.continuous_chartRepresentative",
+        "W863PlaneTopology.inverse_on_chart",
+        "W863PlaneTopology.continuousOn_inverse",
+        "W863PlaneTopology.continuous_inverse",
+        "W863PlaneTopology.projectorHomeomorph"
+      ],
+      "imports": [
+        "W863PlanePresentation"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863PlanePresentation"
+      ]
+    },
+    "W863ProjectorFamily": {
+      "sha256": "1bd1e5184c3402a284ea96894e5e439f9c04611f6296664dd4d506d83c96aede",
+      "declarations": [
+        "W863ProjectorFamily.lift",
+        "W863ProjectorFamily.lift_spec",
+        "W863ProjectorFamily.projector_smul",
+        "W863ProjectorFamily.continuousAt_projector",
+        "W863ProjectorFamily.project",
+        "W863ProjectorFamily.project_eq",
+        "W863ProjectorFamily.continuous_project"
+      ],
+      "imports": [
+        "W863PlaneTopology"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863PlaneTopology"
+      ]
+    },
+    "W863FlagGeometry": {
+      "sha256": "04362d8b600f51183c55d9c2d5c145a7afdc06cc645eecada81b0e1c8a55f8a7",
+      "declarations": [
+        "W863FlagGeometry.Full",
+        "W863FlagGeometry.flagPlane",
+        "W863FlagGeometry.mem_flagPlane",
+        "W863FlagGeometry.prefix",
+        "W863FlagGeometry.continuous_prefix",
+        "W863FlagGeometry.prefix_monotone",
+        "W863FlagGeometry.prefix_eq_zero",
+        "W863FlagGeometry.prefix_pos_iff",
+        "W863FlagGeometry.first_nonzero",
+        "W863FlagGeometry.radialWeight",
+        "W863FlagGeometry.radialWeight_zero",
+        "W863FlagGeometry.radialWeight_one",
+        "W863FlagGeometry.weight_positive",
+        "W863FlagGeometry.weighted",
+        "W863FlagGeometry.weighted_zero",
+        "W863FlagGeometry.weighted_ne_zero",
+        "W863FlagGeometry.weighted_one_mem",
+        "W863FlagGeometry.radial_path",
+        "W863FlagGeometry.flagPlane_finrank_le"
+      ],
+      "imports": [
+        "W863ProjectorFamily"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863ProjectorFamily"
+      ]
+    },
+    "W863SegreChartCover": {
+      "sha256": "882473e634d7df0ba74cc96249139850f184860b3a5255c4bdf365950a00e95a",
+      "declarations": [
+        "W863SegreChartCover.ambientChart",
+        "W863SegreChartCover.isOpen_ambientChart",
+        "W863SegreChartCover.diagonal_tensor",
+        "W863SegreChartCover.diagonal_projPt_iff",
+        "W863SegreChartCover.lift_in_chart",
+        "W863SegreChartCover.exists_chart_of_mem",
+        "W863SegreChartCover.chart_image"
+      ],
+      "imports": [
+        "W863SegreAffine",
+        "W863FlagGeometry"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreAffine",
+        "W863FlagGeometry"
+      ]
+    },
+    "W863SegreDifferential": {
+      "sha256": "42cbca6fceebce20364c35a86730f7ca26b5ee91bd08f865e336ad038d228d52",
+      "declarations": [
+        "W863SegreDifferential.differentiable_lift",
+        "W863SegreDifferential.differentiableAt_projector",
+        "W863SegreDifferential.differentiableAt_point",
+        "W863SegreDifferential.differentiableAt_read",
+        "W863SegreDifferential.injective_fderiv"
+      ],
+      "imports": [
+        "W863SegreChartCover"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreChartCover"
+      ]
+    },
+    "W863SegreConnected": {
+      "sha256": "8b4044b3ecc5469dffbc9a299d1e5b9b03ac8c7573641a79efa0c4f49049d324",
+      "declarations": [
+        "W863SegreConnected.full_eq_projector_image",
+        "W863SegreConnected.isPathConnected_full",
+        "W863SegreConnected.isPathConnected_image",
+        "W863SegreConnected.isPathConnected_variety",
+        "W863SegreConnected.isConnected_variety"
+      ],
+      "imports": [
+        "W863FlagGeometry",
+        "W863SegreProduct"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863FlagGeometry",
+        "W863SegreProduct"
+      ]
+    },
+    "W863SegreSmooth": {
+      "sha256": "71b7742c6ad370531ea4eff12c22143eff836e7376a8d774477fcd8d36d94fd6",
+      "declarations": [
+        "W863SegreSmooth.smoothProj_product"
+      ],
+      "imports": [
+        "W863SegreDifferential",
+        "W863SegreConnected"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreDifferential",
+        "W863SegreConnected"
+      ]
+    },
+    "W863IncidenceRows": {
+      "sha256": "e074353990ebe82b6af505e2f66ff950709d5d68b8415bd0600e43cf711a2420",
+      "declarations": [
+        "W863IncidenceRows.Rows",
+        "W863IncidenceRows.FreeRows",
+        "W863IncidenceRows.row",
+        "W863IncidenceRows.row_pivot",
+        "W863IncidenceRows.row_other",
+        "W863IncidenceRows.row_annihilates",
+        "W863IncidenceRows.row_of_annihilates",
+        "W863IncidenceRows.parametrize",
+        "W863IncidenceRows.annihilates_parametrize",
+        "W863IncidenceRows.factor_at",
+        "W863IncidenceRows.contDiff_parametrize",
+        "W863IncidenceRows.withFree",
+        "W863IncidenceRows.contDiff_withFree",
+        "W863IncidenceRows.factor_withFree",
+        "W863IncidenceRows.Block",
+        "W863IncidenceRows.packRows",
+        "W863IncidenceRows.contDiff_packRows",
+        "W863IncidenceRows.squareBlock",
+        "W863IncidenceRows.contDiff_squareBlock",
+        "W863IncidenceRows.factor_squareBlock"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863IncidenceRows.Rows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.FreeRows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.row": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.row_pivot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.row_other": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.row_annihilates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.row_of_annihilates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.parametrize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.annihilates_parametrize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.factor_at": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.contDiff_parametrize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.withFree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.contDiff_withFree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.factor_withFree": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.Block": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.packRows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.contDiff_packRows": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.squareBlock": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.contDiff_squareBlock": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863IncidenceRows.factor_squareBlock": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863IncidenceRows.olean",
+          "W863IncidenceRows.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Audit.lean:2:0: error: Unknown option `pp.width`\n'W863IncidenceRows.Rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.FreeRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.row_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.row_other' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.row_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.row_of_annihilates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.parametrize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.annihilates_parametrize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.factor_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.contDiff_parametrize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.withFree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.contDiff_withFree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.factor_withFree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.Block' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.packRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.contDiff_packRows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.squareBlock' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.contDiff_squareBlock' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863IncidenceRows.factor_squareBlock' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863SmoothAvoidance": {
+      "sha256": "7aac9aeefd58d0cfea0fe5e63e4e12f5d34c67756346fa2af865c02ba3409e6d",
+      "declarations": [
+        "W863SmoothAvoidance.dense_avoid",
+        "W863SmoothAvoidance.choose_in_open",
+        "W863SmoothAvoidance.rows_finrank",
+        "W863SmoothAvoidance.simplex_incidence_gap"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863SmoothAvoidance.dense_avoid": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SmoothAvoidance.choose_in_open": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SmoothAvoidance.rows_finrank": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SmoothAvoidance.simplex_incidence_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863SmoothAvoidance.olean",
+          "W863SmoothAvoidance.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Audit.lean:2:0: error: Unknown option `pp.width`\n'W863SmoothAvoidance.dense_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SmoothAvoidance.choose_in_open' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SmoothAvoidance.rows_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SmoothAvoidance.simplex_incidence_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863FlagData": {
+      "sha256": "4309b5b36f5dc7bb6b38336a07c7ac145301151d0b327ce213f9b68c4fde90a8",
+      "declarations": [
+        "W863FlagData.Frame",
+        "W863FlagData.Frames",
+        "W863FlagData.openFrames",
+        "W863FlagData.isOpen_frames",
+        "W863FlagData.frames_nonempty",
+        "W863FlagData.extension_spec",
+        "W863FlagData.leftColumn",
+        "W863FlagData.rightColumn",
+        "W863FlagData.smooth_leftColumn",
+        "W863FlagData.smooth_rightColumn",
+        "W863FlagData.leftColumn_on",
+        "W863FlagData.rightColumn_on"
+      ],
+      "imports": [
+        "W863SegreProduct",
+        "W863PlanePresentation",
+        "W863SmoothAvoidance"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreProduct",
+        "W863PlanePresentation",
+        "W863SmoothAvoidance"
+      ]
+    },
+    "W863JointFlags": {
+      "sha256": "bd1d8eeef1896495fc0bf42e3949e9cadef32cf2704ad125d7cb4a2b4a0050f2",
+      "declarations": [
+        "W863JointFlags.Split",
+        "W863JointFlags.Tag",
+        "W863JointFlags.Domain",
+        "W863JointFlags.block_dimension",
+        "W863JointFlags.joint_dimension",
+        "W863JointFlags.chart",
+        "W863JointFlags.smooth_chart",
+        "W863JointFlags.frames_avoiding_charts",
+        "W863JointFlags.killsPrefix",
+        "W863JointFlags.no_simultaneous_zero"
+      ],
+      "imports": [
+        "W863IncidenceRows",
+        "W863FlagData"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863IncidenceRows",
+        "W863FlagData"
+      ]
+    },
+    "W863ChainFlags": {
+      "sha256": "e079e70baa8217166b9eaa8dc90a93b5fa116774d26b8413fc7f5991f9145d50",
+      "declarations": [
+        "W863ChainFlags.mulVec_ne_zero",
+        "W863ChainFlags.first_indices_le",
+        "W863ChainFlags.good_columns",
+        "W863ChainFlags.good_flags"
+      ],
+      "imports": [
+        "W863JointFlags",
+        "W863FlagGeometry"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863JointFlags",
+        "W863FlagGeometry"
+      ]
+    },
+    "W863FrameAction": {
+      "sha256": "089796e39981b96a981ee104e59bb8cc0ba206d2a094adad1bdfe086732fdd3a",
+      "declarations": [
+        "W863FrameAction.frameEquiv",
+        "W863FrameAction.act",
+        "W863FrameAction.act_repr",
+        "W863FrameAction.continuous_act",
+        "W863FrameAction.symm_act",
+        "W863FrameAction.frameAction",
+        "W863FrameAction.frameAction_repr",
+        "W863FrameAction.frameAction_symm_repr",
+        "W863FrameAction.prefix_frame_iff",
+        "W863FrameAction.prefix_first_iff",
+        "W863FrameAction.inverseFlag",
+        "W863FrameAction.mem_inverseFlag_projectivize",
+        "W863FrameAction.flagCoordinates",
+        "W863FrameAction.inverseFlagEquiv",
+        "W863FrameAction.finrank_inverseFlag",
+        "W863FrameAction.productAction",
+        "W863FrameAction.segreAction"
+      ],
+      "imports": [
+        "W863FlagData",
+        "W863FlagGeometry"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863FlagData",
+        "W863FlagGeometry"
+      ]
+    },
+    "W863ProductCutoff": {
+      "sha256": "49bdd06c14c6cbea4e4f68f345fb05f273af5e388e19d77ee0f44229b2cab96b",
+      "declarations": [
+        "W863ProductCutoff.Face",
+        "W863ProductCutoff.faceNonempty",
+        "W863ProductCutoff.score",
+        "W863ProductCutoff.cutoff",
+        "W863ProductCutoff.continuous_cutoff",
+        "W863ProductCutoff.attaining",
+        "W863ProductCutoff.positive_iff",
+        "W863ProductCutoff.endpoint_bound"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863ProductCutoff.olean",
+          "W863ProductCutoff.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863ProductCutoff.lean:51:29: error: invalid `▸` notation, expected result type of cast is \n  0 < min (e (↑p).1.succ) (f (↑p).2.succ)\nhowever, the equality \n  eq\nof type \n  cutoff k e f = score e f p\ndoes not contain the expected result type on either the left or the right hand side\n",
+        "stderr": ""
+      }
+    },
+    "W863ProductDeformation": {
+      "sha256": "c7b5d4440a5778f56d4697df509463cb91161827254b6dbe34f93554ab41fbec",
+      "declarations": [
+        "W863ProductDeformation.Board",
+        "W863ProductDeformation.threshold",
+        "W863ProductDeformation.continuous_threshold",
+        "W863ProductDeformation.good",
+        "W863ProductDeformation.skeleton",
+        "W863ProductDeformation.forget",
+        "W863ProductDeformation.mem_good_iff",
+        "W863ProductDeformation.deformation"
+      ],
+      "imports": [
+        "W863FlagGeometry",
+        "W863ProductCutoff"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863FlagGeometry",
+        "W863ProductCutoff"
+      ]
+    },
+    "W863FramedCutoff": {
+      "sha256": "322022da647edad07d7446a7f29603fb0d77fa1d5e2dc067b530074cc1ed5adc",
+      "declarations": [
+        "W863FramedCutoff.transformed_good_iff",
+        "W863FramedCutoff.transformed_good_first"
+      ],
+      "imports": [
+        "W863FrameAction",
+        "W863ProductDeformation"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863FrameAction",
+        "W863ProductDeformation"
+      ]
+    },
+    "W863SegreAvoidance": {
+      "sha256": "f2dd3712a7580765df82bd82e920d7dd48cf2ada6ef0f06c5637f40d191190e6",
+      "declarations": [
+        "W863SegreAvoidance.dot",
+        "W863SegreAvoidance.dot_eq_sum",
+        "W863SegreAvoidance.dot_tensor",
+        "W863SegreAvoidance.dot_sum",
+        "W863SegreAvoidance.dot_scaled",
+        "W863SegreAvoidance.exists_first",
+        "W863SegreAvoidance.mixedRow",
+        "W863SegreAvoidance.lowest_row",
+        "W863SegreAvoidance.small_image",
+        "W863SegreAvoidance.small_linear_product"
+      ],
+      "imports": [
+        "W863SegreEquations"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreEquations"
+      ]
+    },
+    "W863SegreAntidiagonal": {
+      "sha256": "f0ee862e8dc1beb0e4b7e99a275949318a9458127af3f4dd391ea7361d8f3740",
+      "declarations": [
+        "W863SegreAntidiagonal.HighZero",
+        "W863SegreAntidiagonal.highZero_iff_face",
+        "W863SegreAntidiagonal.locus",
+        "W863SegreAntidiagonal.rowForm",
+        "W863SegreAntidiagonal.homogeneous_rowForm",
+        "W863SegreAntidiagonal.eval_rowForm",
+        "W863SegreAntidiagonal.equations",
+        "W863SegreAntidiagonal.eval_equations",
+        "W863SegreAntidiagonal.projAlg_locus",
+        "W863SegreAntidiagonal.locus_eq_faces",
+        "W863SegreAntidiagonal.locus_subset",
+        "W863SegreAntidiagonal.mem_locus_of_face",
+        "W863SegreAntidiagonal.detects",
+        "W863SegreAntidiagonal.locus_small"
+      ],
+      "imports": [
+        "W863SegreAvoidance",
+        "W863FrameAction",
+        "W863ProductCutoff"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreAvoidance",
+        "W863FrameAction",
+        "W863ProductCutoff"
+      ]
+    },
+    "W863SingularSimplex": {
+      "sha256": "4886680abbc20b530b1bb36d417b48d826f9a37d4633cd4945941a224c58bfa8",
+      "declarations": [
+        "W863SingularSimplex.singularSet",
+        "W863SingularSimplex.SingularSimplex",
+        "W863SingularSimplex.simplexEquiv",
+        "W863SingularSimplex.simplexEquiv_map",
+        "W863SingularSimplex.simplexEquiv_face",
+        "W863SingularSimplex.face_simplexEquiv_symm",
+        "W863SingularSimplex.chainEquiv",
+        "W863SingularSimplex.chainEquiv_single",
+        "W863SingularSimplex.singularBoundary",
+        "W863SingularSimplex.boundary_commutes",
+        "W863SingularSimplex.generator_d"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863SingularSimplex.singularSet": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SingularSimplex.SingularSimplex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SingularSimplex.simplexEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SingularSimplex.simplexEquiv_map": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SingularSimplex.simplexEquiv_face": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SingularSimplex.face_simplexEquiv_symm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SingularSimplex.chainEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SingularSimplex.chainEquiv_single": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SingularSimplex.singularBoundary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SingularSimplex.boundary_commutes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SingularSimplex.generator_d": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863SingularSimplex.olean",
+          "W863SingularSimplex.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Audit.lean:2:0: error: Unknown option `pp.width`\n'W863SingularSimplex.singularSet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SingularSimplex.SingularSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SingularSimplex.simplexEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SingularSimplex.simplexEquiv_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SingularSimplex.simplexEquiv_face' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SingularSimplex.face_simplexEquiv_symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SingularSimplex.chainEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SingularSimplex.chainEquiv_single' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SingularSimplex.singularBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SingularSimplex.boundary_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SingularSimplex.generator_d' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863SingularChains": {
+      "sha256": "ace76635f196ada58544a9d1a0dc7624412a1a7dced0bdd0735651bd4879c3cd",
+      "declarations": [
+        "W863SingularChains.coefficients",
+        "W863SingularChains.rationalComplex",
+        "W863SingularChains.rationalComplex_eq_functor",
+        "W863SingularChains.coproductIso",
+        "W863SingularChains.ι_coproductIso",
+        "W863SingularChains.degreeIso",
+        "W863SingularChains.registeredι",
+        "W863SingularChains.ι_degreeIso",
+        "W863SingularChains.registeredι_boundary",
+        "W863SingularChains.differential_commutes",
+        "W863SingularChains.differential_apply"
+      ],
+      "imports": [
+        "W863SingularSimplex"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SingularSimplex"
+      ]
+    },
+    "W863SingularHomology": {
+      "sha256": "7f9dddbb8c8e2b05c9face480ab4e559b1eb9d67df3f120e7d1593e99b8d84c7",
+      "declarations": [
+        "W863SingularHomology.registeredD",
+        "W863SingularHomology.boundary_square",
+        "W863SingularHomology.boundary_boundary",
+        "W863SingularHomology.isCycle_boundary",
+        "W863SingularHomology.registeredComplex",
+        "W863SingularHomology.registeredComplex_d",
+        "W863SingularHomology.chainIso",
+        "W863SingularHomology.homologyIso"
+      ],
+      "imports": [
+        "W863SingularChains"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SingularChains"
+      ]
+    },
+    "W863SubtypeChains": {
+      "sha256": "083fbaf4337b9e73ed8b854c709968cf101337507d110f86a1daa2b4da9d0e42",
+      "declarations": [
+        "W863SubtypeChains.includeSimplex",
+        "W863SubtypeChains.liftSimplex",
+        "W863SubtypeChains.include_liftSimplex",
+        "W863SubtypeChains.includeSimplex_injective",
+        "W863SubtypeChains.range_includeSimplex",
+        "W863SubtypeChains.includeChains",
+        "W863SubtypeChains.includeChains_single",
+        "W863SubtypeChains.includeChains_coeff",
+        "W863SubtypeChains.includeChains_injective",
+        "W863SubtypeChains.range_includeChains",
+        "W863SubtypeChains.chainIn_iff_existsUnique",
+        "W863SubtypeChains.subtypeChainEquiv",
+        "W863SubtypeChains.subtypeChainEquiv_apply",
+        "W863SubtypeChains.subtypeChainEquiv_symm_coeff",
+        "W863SubtypeChains.includeSimplex_face",
+        "W863SubtypeChains.boundary_includeChains",
+        "W863SubtypeChains.isCycle_includeChains"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863SubtypeChains.includeSimplex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.liftSimplex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.include_liftSimplex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.includeSimplex_injective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.range_includeSimplex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.includeChains": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.includeChains_single": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.includeChains_coeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.includeChains_injective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.range_includeChains": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.chainIn_iff_existsUnique": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.subtypeChainEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.subtypeChainEquiv_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.subtypeChainEquiv_symm_coeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.includeSimplex_face": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.boundary_includeChains": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubtypeChains.isCycle_includeChains": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863SubtypeChains.olean",
+          "W863SubtypeChains.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Audit.lean:2:0: error: Unknown option `pp.width`\n'W863SubtypeChains.includeSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.liftSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.include_liftSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.includeSimplex_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.range_includeSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.includeChains' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.includeChains_single' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.includeChains_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.includeChains_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.range_includeChains' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.chainIn_iff_existsUnique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.subtypeChainEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.subtypeChainEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.subtypeChainEquiv_symm_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.includeSimplex_face' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.boundary_includeChains' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubtypeChains.isCycle_includeChains' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863SupportClasses": {
+      "sha256": "1cbd25b14b40e95ff177a57093bc2e4a7f0bde5ccd65a0e40c49917931c2e3f1",
+      "declarations": [
+        "W863SupportClasses.supportedChains",
+        "W863SupportClasses.mem_supportedChains",
+        "W863SupportClasses.cycles",
+        "W863SupportClasses.mem_cycles",
+        "W863SupportClasses.supportedCycles",
+        "W863SupportClasses.mem_supportedCycles",
+        "W863SupportClasses.supportedBoundaries",
+        "W863SupportClasses.mem_supportedBoundaries",
+        "W863SupportClasses.supportImage",
+        "W863SupportClasses.representative_iff",
+        "W863SupportClasses.target_conclusion_iff"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863SupportClasses.supportedChains": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SupportClasses.mem_supportedChains": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SupportClasses.cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SupportClasses.mem_cycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SupportClasses.supportedCycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SupportClasses.mem_supportedCycles": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SupportClasses.supportedBoundaries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SupportClasses.mem_supportedBoundaries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SupportClasses.supportImage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SupportClasses.representative_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SupportClasses.target_conclusion_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863SupportClasses.olean",
+          "W863SupportClasses.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Audit.lean:2:0: error: Unknown option `pp.width`\n'W863SupportClasses.supportedChains' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SupportClasses.mem_supportedChains' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SupportClasses.cycles' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SupportClasses.mem_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SupportClasses.supportedCycles' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SupportClasses.mem_supportedCycles' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SupportClasses.supportedBoundaries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SupportClasses.mem_supportedBoundaries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SupportClasses.supportImage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SupportClasses.representative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SupportClasses.target_conclusion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863IntrinsicSupport": {
+      "sha256": "abe5987776deff00bafca8fd906ca8e9c26b9c1b7d8be746f82edb9cfe179d7e",
+      "declarations": [
+        "W863IntrinsicSupport.subsetSimplex",
+        "W863IntrinsicSupport.subsetChains",
+        "W863IntrinsicSupport.subsetChains_single",
+        "W863IntrinsicSupport.include_subsetChains",
+        "W863IntrinsicSupport.class_iff_intrinsic",
+        "W863IntrinsicSupport.target_conclusion_iff_intrinsic"
+      ],
+      "imports": [
+        "W863SubtypeChains",
+        "W863SupportClasses"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SubtypeChains",
+        "W863SupportClasses"
+      ]
+    },
+    "W863SingularInclusion": {
+      "sha256": "2221e0fd4a03598a99f9f2af365059b6d6328af6ec93883deb8c5aa45452fc7b",
+      "declarations": [
+        "W863SingularInclusion.inclusion",
+        "W863SingularInclusion.simplexEquiv_inclusion",
+        "W863SingularInclusion.singularInclusion",
+        "W863SingularInclusion.registeredι_subset",
+        "W863SingularInclusion.inclusion_degree_naturality",
+        "W863SingularInclusion.registeredInclusion",
+        "W863SingularInclusion.registeredInclusion_f",
+        "W863SingularInclusion.inclusion_chain_naturality",
+        "W863SingularInclusion.homologyInclusion",
+        "W863SingularInclusion.inclusion_homology_naturality"
+      ],
+      "imports": [
+        "W863SingularHomology",
+        "W863IntrinsicSupport"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SingularHomology",
+        "W863IntrinsicSupport"
+      ]
+    },
+    "W863ModuleClasses": {
+      "sha256": "5416e9443bfe83f8b92cb0890e45a5f2bc087d2c8093d3cf0481e14eb1e94207",
+      "declarations": [
+        "W863ModuleClasses.classOf",
+        "W863ModuleClasses.classOf_ι",
+        "W863ModuleClasses.classOf_eq_iff",
+        "W863ModuleClasses.exists_representative",
+        "W863ModuleClasses.classOf_map"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863ModuleClasses.classOf": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ModuleClasses.classOf_ι": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ModuleClasses.classOf_eq_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ModuleClasses.exists_representative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ModuleClasses.classOf_map": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863ModuleClasses.olean",
+          "W863ModuleClasses.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Audit.lean:2:0: error: Unknown option `pp.width`\n'W863ModuleClasses.classOf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863ModuleClasses.classOf_ι' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863ModuleClasses.classOf_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863ModuleClasses.exists_representative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863ModuleClasses.classOf_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863SingularClasses": {
+      "sha256": "fd065279185b33343faff06d33b7a70b6d3d10e3a5538bdf9fec05725edd4d55",
+      "declarations": [
+        "W863SingularClasses.cycle_iff_dFrom",
+        "W863SingularClasses.range_dTo_iff",
+        "W863SingularClasses.registeredClass",
+        "W863SingularClasses.registeredClass_eq_iff",
+        "W863SingularClasses.exists_registeredClass",
+        "W863SingularClasses.subset_cycle",
+        "W863SingularClasses.registeredClass_inclusion",
+        "W863SingularClasses.rationalHomology",
+        "W863SingularClasses.singularClass",
+        "W863SingularClasses.singularClass_eq_iff",
+        "W863SingularClasses.exists_singularClass",
+        "W863SingularClasses.singularClass_inclusion"
+      ],
+      "imports": [
+        "W863SingularInclusion",
+        "W863ModuleClasses"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SingularInclusion",
+        "W863ModuleClasses"
+      ]
+    },
+    "W863HomologyImage": {
+      "sha256": "31d5d6c106ad85da9dd5f5e38364a36731c59135f4ccd0e7a65c1892c94fae1b",
+      "declarations": [
+        "W863HomologyImage.intrinsic_iff_mem_image",
+        "W863HomologyImage.liftChain",
+        "W863HomologyImage.include_liftChain",
+        "W863HomologyImage.isCycle_liftChain",
+        "W863HomologyImage.supportedClass",
+        "W863HomologyImage.fixed_support_iff",
+        "W863HomologyImage.target_conclusion_iff_image"
+      ],
+      "imports": [
+        "W863SingularClasses"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SingularClasses"
+      ]
+    },
+    "W863DeformedSupport": {
+      "sha256": "d63bf05404b0ed3506821e8823032e68a6e164024552b90c22c4f50d5f3c5cb8",
+      "declarations": [
+        "W863DeformedSupport.chainIn_mono",
+        "W863DeformedSupport.lift_subset",
+        "W863DeformedSupport.supportedClass_subset",
+        "W863DeformedSupport.inclusion_factors",
+        "W863DeformedSupport.representative_of_homotopy",
+        "W863DeformedSupport.linear_plane_conclusion"
+      ],
+      "imports": [
+        "W863HomologyImage",
+        "W863LinearPlanes"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863HomologyImage",
+        "W863LinearPlanes"
+      ]
+    },
+    "W863ProductTransport": {
+      "sha256": "2c61c95161c6aad29403841b0cba8b28919671cbc5534ddc0d4385ed4e583dba",
+      "declarations": [
+        "W863ProductTransport.ambientImage",
+        "W863ProductTransport.image_subset",
+        "W863ProductTransport.mem_ambientImage_iff",
+        "W863ProductTransport.toParameter",
+        "W863ProductTransport.fromParameter",
+        "W863ProductTransport.transport",
+        "W863ProductTransport.product_homotopy",
+        "W863ProductTransport.product_representative"
+      ],
+      "imports": [
+        "W863ProductDeformation",
+        "W863DeformedSupport"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863ProductDeformation",
+        "W863DeformedSupport"
+      ]
+    },
+    "W863SegreCycles": {
+      "sha256": "4ce4fba350c4fd308c69b22ebc4cc0e55ca563a92ef6bee5b94d89bca941aaa1",
+      "declarations": [
+        "W863SegreCycles.variety",
+        "W863SegreCycles.embedding",
+        "W863SegreCycles.endpoints_carried",
+        "W863SegreCycles.chain_in_good",
+        "W863SegreCycles.smooth_cycle_support"
+      ],
+      "imports": [
+        "W863ChainFlags",
+        "W863FramedCutoff",
+        "W863SegreAntidiagonal",
+        "W863ProductTransport"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863ChainFlags",
+        "W863FramedCutoff",
+        "W863SegreAntidiagonal",
+        "W863ProductTransport"
+      ]
+    },
+    "W863SegreCase": {
+      "sha256": "3cfa22e08169ed4b3c8d46ee5afacadc3c6343bd40400cb955cb897a9cf0b19f",
+      "declarations": [
+        "W863SegreCase.registered_case"
+      ],
+      "imports": [
+        "W863SegreCycles",
+        "W863SegreSmooth"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreCycles",
+        "W863SegreSmooth"
+      ]
+    },
+    "W863FramePaths": {
+      "sha256": "f828fb5b84a3d39a9900aff6cd293c9183b76a01e9ad3521a438e04d82a4541c",
+      "declarations": [
+        "W863FramePaths.pencil",
+        "W863FramePaths.pencil_zero",
+        "W863FramePaths.pencil_one",
+        "W863FramePaths.continuous_pencil",
+        "W863FramePaths.symbolic",
+        "W863FramePaths.eval_det",
+        "W863FramePaths.frame_path",
+        "W863FramePaths.identity_action",
+        "W863FramePaths.continuous_varying_action"
+      ],
+      "imports": [
+        "W863FrameAction"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863FrameAction"
+      ]
+    },
+    "W863StandardSegre": {
+      "sha256": "b2d1ef24c578b0f971200c23a6127979b4857a752aa30f33b4cc7923bc2d807a",
+      "declarations": [
+        "W863StandardSegre.support",
+        "W863StandardSegre.support_eq_locus",
+        "W863StandardSegre.support_subset",
+        "W863StandardSegre.support_small",
+        "W863StandardSegre.segre",
+        "W863StandardSegre.in_support",
+        "W863StandardSegre.align",
+        "W863StandardSegre.fixed_support"
+      ],
+      "imports": [
+        "W863FramePaths",
+        "W863SegreAntidiagonal",
+        "W863SegreCycles"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863FramePaths",
+        "W863SegreAntidiagonal",
+        "W863SegreCycles"
+      ]
+    },
+    "W863SimplexSlice": {
+      "sha256": "2fcbfa8f3cb2c15e1f229ac9ee7ffb6b9b959c0eb3d88c23d06dfe43ad39a33e",
+      "declarations": [
+        "W863SimplexSlice.height",
+        "W863SimplexSlice.closed_domain",
+        "W863SimplexSlice.compact_domain",
+        "W863SimplexSlice.height_nonneg",
+        "W863SimplexSlice.insert_mem_iff",
+        "W863SimplexSlice.integral_slice"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863SimplexSlice.olean",
+          "W863SimplexSlice.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863SimplexSlice.lean:40:34: error: Application type mismatch: The argument\n  u\nhas type\n  Param n\nbut is expected to have type\n  (j : Fin n) → ?m.45 r (i.succAbove j)\nin the application\n  i.insertNth ?m.38 u\n",
+        "stderr": ""
+      }
+    },
+    "W863CoordinateExterior": {
+      "sha256": "c348cfe2885029eb3bb45c347e0b9f827ed0b037b36883e5d3ecb8304369a0e8",
+      "declarations": [
+        "W863CoordinateExterior.axis",
+        "W863CoordinateExterior.coefficient",
+        "W863CoordinateExterior.partialDerivative",
+        "W863CoordinateExterior.contDiff_coefficient",
+        "W863CoordinateExterior.extDeriv_coordinate",
+        "W863CoordinateExterior.extDeriv_coordinate_mul",
+        "W863CoordinateExterior.hasDerivAt_insertNth",
+        "W863CoordinateExterior.deriv_slice",
+        "W863CoordinateExterior.pullback_extDeriv"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863CoordinateExterior.olean",
+          "W863CoordinateExterior.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863CoordinateExterior.lean:18:39: error: unexpected token 'ω'; expected '_' or identifier\nW863CoordinateExterior.lean:25:48: error: unexpected token 'ω'; expected '_' or identifier\nW863CoordinateExterior.lean:31:37: error: unexpected token 'ω'; expected '_' or identifier\nW863CoordinateExterior.lean:38:41: error: unexpected token 'ω'; expected '_' or identifier\nW863CoordinateExterior.lean:61:13: error: unexpected token 'ω'; expected '_' or identifier\n",
+        "stderr": ""
+      }
+    },
+    "W863SimplexFTC": {
+      "sha256": "72cc34047637054925e7465cc7937be2f34916c47821ce3fa0453b448c108843",
+      "declarations": [
+        "W863SimplexFTC.continuous_coordinate_derivative",
+        "W863SimplexFTC.fiber_FTC",
+        "W863SimplexFTC.integral_coordinate_derivative"
+      ],
+      "imports": [
+        "W863SimplexSlice",
+        "W863CoordinateExterior"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexSlice",
+        "W863CoordinateExterior"
+      ]
+    },
+    "W863SimplexInterior": {
+      "sha256": "8bb6cb97f83fd6615168f2f654b71624ac3750f9081f2b8b7dfc9af4b4544599",
+      "declarations": [
+        "W863SimplexInterior.affine",
+        "W863SimplexInterior.affine_mem",
+        "W863SimplexInterior.bary",
+        "W863SimplexInterior.affine_bary",
+        "W863SimplexInterior.bary_affine",
+        "W863SimplexInterior.extensions_eqOn",
+        "W863SimplexInterior.extensions_germ",
+        "W863SimplexInterior.extension_derivative"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863SimplexInterior.olean",
+          "W863SimplexInterior.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863SimplexInterior.lean:27:21: error(lean.invalidField): Invalid field notation: Type of\n  i\nis not known; cannot resolve field `succ`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `ChainClosure.succ`\n  • `Fin.succ`\n  • `Int.succ`\n  • `IsChain.succ`\n  • `Nat.succ`\n  • `Order.succ`\n  • `SuccOrder.succ`\n  • `UnivLE.succ`\n  • `WithBot.succ`\n  • `Aesop.GoalId.succ`\n  • `Aesop.Iteration.succ`\n  • `Aesop.RappId.succ`\n  • `ChainClosure.below.succ`\n  • `Lean.Level.succ`\n  • `Nat.Subtype.succ`\n  • `Ordinal.IsFundamentalSequence.succ`\n  • `Std.PRange.succ`\n  • `Lean.Level.PP.Result.succ`\n  • `Mathlib.Meta.Nat.UnifyZeroOrSuccResult.succ`\n  • `Std.Time.Internal.Bounded.LE.succ`\nW863SimplexInterior.lean:42:2: error: Type mismatch\n  Fin.cons_succ ?m.17 ?m.18 ?m.19\nhas type\n  Fin.cons ?m.17 ?m.18 (Fin.succ ?m.19) = ?m.18 ?m.19\nbut is expected to have type\n  affine (bary u hu) i = u i\nW863SimplexInterior.lean:48:27: error(lean.invalidField): Invalid field notation: Type of\n  b\nis not known; cannot resolve field `succ`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `ChainClosure.succ`\n  • `Fin.succ`\n  • `Int.succ`\n  • `IsChain.succ`\n  • `Nat.succ`\n  • `Order.succ`\n  • `SuccOrder.succ`\n  • `UnivLE.succ`\n  • `WithBot.succ`\n  • `Aesop.GoalId.succ`\n  • `Aesop.Iteration.succ`\n  • `Aesop.RappId.succ`\n  • `ChainClosure.below.succ`\n  • `Lean.Level.succ`\n  • `Nat.Subtype.succ`\n  • `Ordinal.IsFundamentalSequence.succ`\n  • `Std.PRange.succ`\n  • `Lean.Level.PP.Result.succ`\n  • `Mathlib.Meta.Nat.UnifyZeroOrSuccResult.succ`\n  • `Std.Time.Internal.Bounded.LE.succ`\nW863SimplexInterior.lean:65:9: warning: Variable name `v` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _v\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n",
+        "stderr": ""
+      }
+    },
+    "W863SimplexFaces": {
+      "sha256": "bb7c0fd6357dfbbb7fd33cd196f8c22f85bb2166053caef7015409fbf992efd4",
+      "declarations": [
+        "W863SimplexFaces.at_omitted",
+        "W863SimplexFaces.at_retained",
+        "W863SimplexFaces.faceAffine",
+        "W863SimplexFaces.affine_face_zero",
+        "W863SimplexFaces.affine_face_succ",
+        "W863SimplexFaces.affine_face",
+        "W863SimplexFaces.extension_on_face"
+      ],
+      "imports": [
+        "W863SimplexInterior"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexInterior"
+      ]
+    },
+    "W863SimplexReindex": {
+      "sha256": "79626aa2203b1dc79e18df88f89c88c866981ce57345b719516af30dce39e18c",
+      "declarations": [
+        "W863SimplexReindex.lift",
+        "W863SimplexReindex.sum_lift",
+        "W863SimplexReindex.lift_tail",
+        "W863SimplexReindex.act",
+        "W863SimplexReindex.lift_act",
+        "W863SimplexReindex.act_one",
+        "W863SimplexReindex.act_mul",
+        "W863SimplexReindex.lift_add",
+        "W863SimplexReindex.lift_smul",
+        "W863SimplexReindex.representation",
+        "W863SimplexReindex.affine_split",
+        "W863SimplexReindex.abs_det",
+        "W863SimplexReindex.continuous_act",
+        "W863SimplexReindex.preserves_volume",
+        "W863SimplexReindex.domain_iff",
+        "W863SimplexReindex.preimage_domain",
+        "W863SimplexReindex.homeomorph",
+        "W863SimplexReindex.integral_act",
+        "W863SimplexReindex.place",
+        "W863SimplexReindex.lift_place",
+        "W863SimplexReindex.integral_upper"
+      ],
+      "imports": [
+        "W863SimplexFaces"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexFaces"
+      ]
+    },
+    "W863FacetOrientation": {
+      "sha256": "cf0c012af9fd7edbe2c984042c5a67982cb9c33d5c94306ce23d89e9e6dd022b",
+      "declarations": [
+        "W863FacetOrientation.outward",
+        "W863FacetOrientation.edgeFrame",
+        "W863FacetOrientation.determinant"
+      ],
+      "imports": [
+        "W863SimplexFaces"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexFaces"
+      ]
+    },
+    "W863FacetDerivative": {
+      "sha256": "27b9ea2bc0e71d290c2f6994111242f7d473467fe7d00b7f27668a891dc55eb5",
+      "declarations": [
+        "W863FacetDerivative.coord",
+        "W863FacetDerivative.linearPart",
+        "W863FacetDerivative.displacement",
+        "W863FacetDerivative.face_hasFDerivAt",
+        "W863FacetDerivative.derivative_axis",
+        "W863FacetDerivative.derivativeFrame",
+        "W863FacetDerivative.derivativeFrame_eq",
+        "W863FacetDerivative.determinant_derivativeFrame"
+      ],
+      "imports": [
+        "W863FacetOrientation"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863FacetOrientation"
+      ]
+    },
+    "W863FacetEvaluation": {
+      "sha256": "19d16fcb1eadad759b26676b5a2c5f608c3e7de86dfdd2ffc86ab38550f12d50",
+      "declarations": [
+        "W863FacetEvaluation.lower",
+        "W863FacetEvaluation.upper"
+      ],
+      "imports": [
+        "W863CoordinateExterior",
+        "W863FacetDerivative"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863CoordinateExterior",
+        "W863FacetDerivative"
+      ]
+    },
+    "W863AffineStokes": {
+      "sha256": "c4995a1e838664aed13af21d5ae49a09146ee38d71f94f8e2659f2812669f2f1",
+      "declarations": [
+        "W863AffineStokes.faceIntegral",
+        "W863AffineStokes.affine_stokes_of_coefficients",
+        "W863AffineStokes.affine_stokes"
+      ],
+      "imports": [
+        "W863SimplexFTC",
+        "W863SimplexReindex",
+        "W863FacetEvaluation"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexFTC",
+        "W863SimplexReindex",
+        "W863FacetEvaluation"
+      ]
+    },
+    "W863SmoothFacePeriod": {
+      "sha256": "e0065599e0cc939980d57e90c542abf4f3286b43f94390370739a8e6f8230965",
+      "declarations": [
+        "W863SmoothFacePeriod.convex_domain",
+        "W863SmoothFacePeriod.eval_extension",
+        "W863SmoothFacePeriod.smooth_face_map",
+        "W863SmoothFacePeriod.smooth_face",
+        "W863SmoothFacePeriod.eval_face"
+      ],
+      "imports": [
+        "W863SimplexFaces",
+        "W863FacetDerivative",
+        "W863SimplexSlice",
+        "W863CoordinateExterior"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexFaces",
+        "W863FacetDerivative",
+        "W863SimplexSlice",
+        "W863CoordinateExterior"
+      ]
+    },
+    "W863PullbackRegularity": {
+      "sha256": "4367c17abfc8340485dc2209ca929352ce1b40489712a9e41d37f3986e1ac54e",
+      "declarations": [
+        "W863PullbackRegularity.contDiff_multilinear_apply",
+        "W863PullbackRegularity.contDiff_alternating_apply",
+        "W863PullbackRegularity.pullback",
+        "W863PullbackRegularity.differentiable_pullback",
+        "W863PullbackRegularity.contDiff_coefficient_pullback"
+      ],
+      "imports": [
+        "W863CoordinateExterior"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863CoordinateExterior"
+      ]
+    },
+    "W863Periods": {
+      "sha256": "dda82d1cf691412eadcaee4c83584b35b77bd7762780953fbafd36f84b082c35",
+      "declarations": [
+        "W863Periods.periodFunctional",
+        "W863Periods.periodFunctional_apply",
+        "W863Periods.diagonalPeriods",
+        "W863Periods.mem_diagonalPeriods_iff"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863Periods.periodFunctional": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863Periods.periodFunctional_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863Periods.diagonalPeriods": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863Periods.mem_diagonalPeriods_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863Periods.olean",
+          "W863Periods.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Audit.lean:2:0: error: Unknown option `pp.width`\n'W863Periods.periodFunctional' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863Periods.periodFunctional_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863Periods.diagonalPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863Periods.mem_diagonalPeriods_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863RegisteredStokes": {
+      "sha256": "20732009d03bcfbc5153db850beec43b88da74b0169c6807bd066aab16e40538",
+      "declarations": [
+        "W863RegisteredStokes.simplex_stokes",
+        "W863RegisteredStokes.boundary_stokes",
+        "W863RegisteredStokes.boundary_period_zero",
+        "W863RegisteredStokes.equal_period_of_smooth_filling"
+      ],
+      "imports": [
+        "W863AffineStokes",
+        "W863SmoothFacePeriod",
+        "W863PullbackRegularity",
+        "W863Periods"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863AffineStokes",
+        "W863SmoothFacePeriod",
+        "W863PullbackRegularity",
+        "W863Periods"
+      ]
+    },
+    "W863FinitePeriods": {
+      "sha256": "e0a0573eb30466bd744225b39dd762c86071ab365183c01abba897cea647a092",
+      "declarations": [
+        "W863FinitePeriods.finite_submodule_tests",
+        "W863FinitePeriods.finite_period_tests"
+      ],
+      "imports": [
+        "W863Periods"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863Periods"
+      ]
+    },
+    "W863SupportSeparation": {
+      "sha256": "af3e8ebec3802bdc591c64e06f9b399be61952d45c7c5413c552b302d65238d9",
+      "declarations": [
+        "W863SupportSeparation.representable",
+        "W863SupportSeparation.mem_representable",
+        "W863SupportSeparation.not_representable_iff",
+        "W863SupportSeparation.no_algebraic_representative_iff"
+      ],
+      "imports": [
+        "W863SupportClasses"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SupportClasses"
+      ]
+    },
+    "W863Avoidance": {
+      "sha256": "d76851068a1a1ef3c86bf390683d98590a2a6e2d423ff7f59bf464393e38015a",
+      "declarations": [
+        "W863Avoidance.Coeffs",
+        "W863Avoidance.Avoids",
+        "W863Avoidance.Certified",
+        "W863Avoidance.common_nonzero_on_box",
+        "W863Avoidance.common_natural_tuple",
+        "W863Avoidance.common_avoiding_tuple",
+        "W863Avoidance.smallSupport_finset_union"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863Avoidance.Coeffs": [],
+        "W863Avoidance.Avoids": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863Avoidance.Certified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863Avoidance.common_nonzero_on_box": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863Avoidance.common_natural_tuple": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863Avoidance.common_avoiding_tuple": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863Avoidance.smallSupport_finset_union": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863Avoidance.olean",
+          "W863Avoidance.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Audit.lean:2:0: error: Unknown option `pp.width`\n'W863Avoidance.Coeffs' does not depend on any axioms\n'W863Avoidance.Avoids' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863Avoidance.Certified' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863Avoidance.common_nonzero_on_box' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863Avoidance.common_natural_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863Avoidance.common_avoiding_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863Avoidance.smallSupport_finset_union' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863FiniteGrid": {
+      "sha256": "9ee40458f62dc561a8e960fbe36558a8de6e36c052e695692de69c983b33e458",
+      "declarations": [
+        "W863FiniteGrid.nonzero_on_fin_grid",
+        "W863FiniteGrid.nonzero_on_grid",
+        "W863FiniteGrid.common_nonzero_on_grid",
+        "W863FiniteGrid.common_hyperplanes_on_grid"
+      ],
+      "imports": [
+        "W863Avoidance"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863Avoidance"
+      ]
+    },
+    "W863SpanningDeterminant": {
+      "sha256": "c06750053f762a3a5e122246467b0f64d935fad96857c5209b9b56c661c01c68",
+      "declarations": [
+        "W863SpanningDeterminant.specialize",
+        "W863SpanningDeterminant.valueMatrix",
+        "W863SpanningDeterminant.witnessMatrix",
+        "W863SpanningDeterminant.eval_witnessMatrix",
+        "W863SpanningDeterminant.certificate",
+        "W863SpanningDeterminant.eval_certificate",
+        "W863SpanningDeterminant.surjective_of_value_det",
+        "W863SpanningDeterminant.certificate_spans",
+        "W863SpanningDeterminant.exists_spanning_polynomial"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863SpanningDeterminant.specialize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SpanningDeterminant.valueMatrix": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W863SpanningDeterminant.witnessMatrix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SpanningDeterminant.eval_witnessMatrix": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SpanningDeterminant.certificate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SpanningDeterminant.eval_certificate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SpanningDeterminant.surjective_of_value_det": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SpanningDeterminant.certificate_spans": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SpanningDeterminant.exists_spanning_polynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863SpanningDeterminant.olean",
+          "W863SpanningDeterminant.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Audit.lean:2:0: error: Unknown option `pp.width`\n'W863SpanningDeterminant.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SpanningDeterminant.valueMatrix' depends on axioms: [propext, Quot.sound]\n'W863SpanningDeterminant.witnessMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SpanningDeterminant.eval_witnessMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SpanningDeterminant.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SpanningDeterminant.eval_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SpanningDeterminant.surjective_of_value_det' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SpanningDeterminant.certificate_spans' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SpanningDeterminant.exists_spanning_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863PowerAvoidance": {
+      "sha256": "62997f41543154b66bb0438bfca6eaed99efce6dda48b5c04282dcccd2300432",
+      "declarations": [
+        "W863PowerAvoidance.hyperplane",
+        "W863PowerAvoidance.eval_hyperplane",
+        "W863PowerAvoidance.avoids_of_no_common_solution",
+        "W863PowerAvoidance.avoids_of_coordinate_powers"
+      ],
+      "imports": [
+        "W863Avoidance"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863Avoidance"
+      ]
+    },
+    "W863Macaulay": {
+      "sha256": "e88528c685bee475831f9947acd7d13bf54d73abf3fc0ec28142905dc48371c2",
+      "declarations": [
+        "W863Macaulay.Poly",
+        "W863Macaulay.Parameters",
+        "W863Macaulay.DegreeIndex",
+        "W863Macaulay.degreeIndexFinite",
+        "W863Macaulay.linearForm",
+        "W863Macaulay.eval_linearForm",
+        "W863Macaulay.linearForm_homogeneous",
+        "W863Macaulay.augmentedIdeal",
+        "W863Macaulay.irrelevant_power",
+        "W863Macaulay.Column",
+        "W863Macaulay.columnValue",
+        "W863Macaulay.columnValue_homogeneous",
+        "W863Macaulay.eval_columnValue_zero",
+        "W863Macaulay.homogeneousComponent_mem_span",
+        "W863Macaulay.spanning_at_good"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863Macaulay.olean",
+          "W863Macaulay.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Macaulay.lean:63:4: error: Type mismatch: After simplification, term\n  congrFun eq i\n has type\n  @Eq ℂ (z i) (0 i)\nbut is expected to have type\n  @Eq ℂ (z i) 0\n",
+        "stderr": ""
+      }
+    },
+    "W863MacaulayDeterminant": {
+      "sha256": "ebb62f02659534b9d19200956b6dd4af92d325828fdf90463c753bbcd68fc958",
+      "declarations": [
+        "W863MacaulayDeterminant.entry",
+        "W863MacaulayDeterminant.eval_entry",
+        "W863MacaulayDeterminant.specialize_coeff",
+        "W863MacaulayDeterminant.represent_homogeneous",
+        "W863MacaulayDeterminant.powers_mem_of_surjective",
+        "W863MacaulayDeterminant.normalized_witness",
+        "W863MacaulayDeterminant.neighborhood_of_spanning"
+      ],
+      "imports": [
+        "W863Macaulay",
+        "W863SpanningDeterminant"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863Macaulay",
+        "W863SpanningDeterminant"
+      ]
+    },
+    "W863CertifiedSupports": {
+      "sha256": "51eb13d3775e802ac62eb450a4c820f4fbb9d9f0f7af232b26172380464026b8",
+      "declarations": [
+        "W863CertifiedSupports.certificate_at",
+        "W863CertifiedSupports.certified_of_smallSupport",
+        "W863CertifiedSupports.smallSupport_iff_natural",
+        "W863CertifiedSupports.smallSupport_finset",
+        "W863CertifiedSupports.smallSupport_union"
+      ],
+      "imports": [
+        "W863PowerAvoidance",
+        "W863MacaulayDeterminant"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863PowerAvoidance",
+        "W863MacaulayDeterminant"
+      ]
+    },
+    "W863AlgebraicClasses": {
+      "sha256": "7e49232e8b88985696128d8c3decbca8668c221eb8b19a3c4fae2f76382972ac",
+      "declarations": [
+        "W863AlgebraicClasses.supportedCycles_mono",
+        "W863AlgebraicClasses.supportImage_mono",
+        "W863AlgebraicClasses.AdmissibleSupport",
+        "W863AlgebraicClasses.supportImages_directed",
+        "W863AlgebraicClasses.algebraicClasses",
+        "W863AlgebraicClasses.mem_algebraicClasses",
+        "W863AlgebraicClasses.algebraicClasses_eq_iSup",
+        "W863AlgebraicClasses.target_iff_mem_algebraicClasses"
+      ],
+      "imports": [
+        "W863SupportClasses",
+        "W863CertifiedSupports"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SupportClasses",
+        "W863CertifiedSupports"
+      ]
+    },
+    "W863HodgeClassImage": {
+      "sha256": "1be1a2d901bbdc852dbe0ce623639b8df5e875d6ae2610a134265285d95f0812",
+      "declarations": [
+        "W863HodgeClassImage.smoothChains",
+        "W863HodgeClassImage.mem_smoothChains",
+        "W863HodgeClassImage.testedCycles",
+        "W863HodgeClassImage.mem_testedCycles_iff",
+        "W863HodgeClassImage.testedClassImage",
+        "W863HodgeClassImage.image_le_iff",
+        "W863HodgeClassImage.registered_iff_class_inclusion"
+      ],
+      "imports": [
+        "W863AlgebraicClasses",
+        "W863Periods"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863AlgebraicClasses",
+        "W863Periods"
+      ]
+    },
+    "W863UniformSupport": {
+      "sha256": "5e0b8ecb30956fda187f5a310782de5f26de98b64f31f4f01d2e2f5244472d58",
+      "declarations": [
+        "W863UniformSupport.finite_family",
+        "W863UniformSupport.fg_iff_common",
+        "W863UniformSupport.registered_iff_uniform"
+      ],
+      "imports": [
+        "W863HodgeClassImage"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863HodgeClassImage"
+      ]
+    },
+    "W863HomologySeparation": {
+      "sha256": "3d1a96dd5e782ea46fc01bf72352fe2ebd6630eac762029ce883a2e463b0723b",
+      "declarations": [
+        "W863HomologySeparation.image_mono",
+        "W863HomologySeparation.carried",
+        "W863HomologySeparation.mem_carried",
+        "W863HomologySeparation.not_mem_carried_iff",
+        "W863HomologySeparation.no_geometric_representative_iff"
+      ],
+      "imports": [
+        "W863AlgebraicClasses",
+        "W863HomologyImage"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863AlgebraicClasses",
+        "W863HomologyImage"
+      ]
+    },
+    "W863CertificateDegree": {
+      "sha256": "c3aa5f45cec3d62408d3d611fe9f7ff89b1fad32e7c3f15870f16edd83321d37",
+      "declarations": [
+        "W863CertificateDegree.det_degree",
+        "W863CertificateDegree.entry_degree",
+        "W863CertificateDegree.witness_entry_degree",
+        "W863CertificateDegree.certificate_degree",
+        "W863CertificateDegree.degreeIndex_card",
+        "W863CertificateDegree.bounded_neighborhood"
+      ],
+      "imports": [
+        "W863MacaulayDeterminant"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863MacaulayDeterminant"
+      ]
+    },
+    "W863LinearRetraction": {
+      "sha256": "cbf6ef6fbcc471dfebb030815a07de9155bd7cb4b073786ea237031d025ff0a7",
+      "declarations": [
+        "W863LinearRetraction.exists_projector"
+      ],
+      "imports": [
+        "W863LinearPlanes"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863LinearPlanes"
+      ]
+    },
+    "W863ProjectionMotion": {
+      "sha256": "b4cba84fc191ae8a4d7f7e1b0f6a4da88dbeb414b3442cb106851df0673b5824",
+      "declarations": [
+        "W863ProjectionMotion.locus",
+        "W863ProjectionMotion.locus_subset",
+        "W863ProjectionMotion.projectivize_mono",
+        "W863ProjectionMotion.applies_ne_zero",
+        "W863ProjectionMotion.locus_eq_diff",
+        "W863ProjectionMotion.motion",
+        "W863ProjectionMotion.motion_apply",
+        "W863ProjectionMotion.motion_zero",
+        "W863ProjectionMotion.motion_one",
+        "W863ProjectionMotion.projected_motion",
+        "W863ProjectionMotion.motion_ne_zero",
+        "W863ProjectionMotion.motion_mem",
+        "W863ProjectionMotion.deformation",
+        "W863ProjectionMotion.support_on_image"
+      ],
+      "imports": [
+        "W863ProjectorFamily",
+        "W863DeformedSupport"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863ProjectorFamily",
+        "W863DeformedSupport"
+      ]
+    },
+    "W863SegreSkeleton": {
+      "sha256": "72df1048c1c5dfa7648b7410bca14bc0e0c44eff0b650e60543ce2653be52288",
+      "declarations": [
+        "W863SegreSkeleton.smallSupport_mono_parameter",
+        "W863SegreSkeleton.family",
+        "W863SegreSkeleton.family_small",
+        "W863SegreSkeleton.standard_skeleton_small",
+        "W863SegreSkeleton.imageSkeleton",
+        "W863SegreSkeleton.image_skeleton_small",
+        "W863SegreSkeleton.image_skeleton_subset",
+        "W863SegreSkeleton.mem_image_skeleton",
+        "W863SegreSkeleton.locus_eq_imageSkeleton"
+      ],
+      "imports": [
+        "W863SegreAntidiagonal",
+        "W863CertifiedSupports",
+        "W863ProductCutoff",
+        "W863FrameAction"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreAntidiagonal",
+        "W863CertifiedSupports",
+        "W863ProductCutoff",
+        "W863FrameAction"
+      ]
+    },
+    "W863SegreClosed": {
+      "sha256": "4b6a66355baca273a351ef5e95b0265db6895eca50fb4915171e5503138fa70a",
+      "declarations": [
+        "W863SegreClosed.eval_smul",
+        "W863SegreClosed.columnEquation",
+        "W863SegreClosed.rowEquation",
+        "W863SegreClosed.eval_column",
+        "W863SegreClosed.eval_rowEquation",
+        "W863SegreClosed.productEquations",
+        "W863SegreClosed.projAlg_product",
+        "W863SegreClosed.smallSupport_product"
+      ],
+      "imports": [
+        "W863SegreAvoidance"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreAvoidance"
+      ]
+    },
+    "W863TangentFactorization": {
+      "sha256": "c595df95b535bba54bbfda5955af374e759b0b08be7e7b046c66908473ea458d",
+      "declarations": [
+        "W863TangentFactorization.differentiableAt_of_injective_fderiv",
+        "W863TangentFactorization.factor",
+        "W863TangentFactorization.range_le",
+        "W863TangentFactorization.chart_factor",
+        "W863TangentFactorization.closed_on_param",
+        "W863TangentFactorization.closed_on_simplex"
+      ],
+      "imports": [
+        "W863SimplexInterior"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexInterior"
+      ]
+    },
+    "W863TangentPeriods": {
+      "sha256": "55284f3e83c74132bd24a26326667b1d7899e19105303371ed71478f62ecb06d",
+      "declarations": [
+        "W863TangentPeriods.exterior_simplex_zero",
+        "W863TangentPeriods.exterior_period_zero",
+        "W863TangentPeriods.smooth_boundary_zero",
+        "W863TangentPeriods.equal_period_of_filling",
+        "W863TangentPeriods.tests_iff"
+      ],
+      "imports": [
+        "W863RegisteredStokes",
+        "W863TangentFactorization"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863RegisteredStokes",
+        "W863TangentFactorization"
+      ]
+    },
+    "W863SmoothSupport": {
+      "sha256": "edb70bc62c64bf256161cd0e67bf7741e5c16df9fb711f18b4d8037bd3b373ed",
+      "declarations": [
+        "W863SmoothSupport.boundary_preserves_faces",
+        "W863SmoothSupport.chainIn_boundary",
+        "W863SmoothSupport.smooth_boundary",
+        "W863SmoothSupport.chains",
+        "W863SmoothSupport.mem_chains",
+        "W863SmoothSupport.restrictedD",
+        "W863SmoothSupport.restrictedD_apply",
+        "W863SmoothSupport.smoothComplex",
+        "W863SmoothSupport.smoothCycles",
+        "W863SmoothSupport.mem_smoothCycles",
+        "W863SmoothSupport.boundaryToCycles",
+        "W863SmoothSupport.smoothBoundaries",
+        "W863SmoothSupport.mem_smoothBoundaries"
+      ],
+      "imports": [
+        "W863HodgeClassImage",
+        "W863SmoothFacePeriod",
+        "W863SingularHomology"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863HodgeClassImage",
+        "W863SmoothFacePeriod",
+        "W863SingularHomology"
+      ]
+    },
+    "W863SmoothComparison": {
+      "sha256": "6378922a675e6cbc52d68a1962105d617b892fc9784777405ab1d86da9c92f14",
+      "declarations": [
+        "W863SmoothComparison.intrinsic",
+        "W863SmoothComparison.include_intrinsic",
+        "W863SmoothComparison.intrinsic_cycle",
+        "W863SmoothComparison.cycleToHomology",
+        "W863SmoothComparison.cycleToHomology_apply",
+        "W863SmoothComparison.cycleToHomology_eq_supportedClass",
+        "W863SmoothComparison.cycleToHomology_eq_iff",
+        "W863SmoothComparison.cycleToHomology_zero_iff",
+        "W863SmoothComparison.smoothBoundaries_le_ker",
+        "W863SmoothComparison.SmoothHomology",
+        "W863SmoothComparison.comparison",
+        "W863SmoothComparison.comparison_mk",
+        "W863SmoothComparison.comparison_injective_iff"
+      ],
+      "imports": [
+        "W863SmoothSupport",
+        "W863HomologyImage"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SmoothSupport",
+        "W863HomologyImage"
+      ]
+    },
+    "W863SmoothChartLift": {
+      "sha256": "c982e9212031a9a81a36cfca0983348b9d02b72a6634ef40c09741961b5c3761",
+      "declarations": [
+        "W863SmoothChartLift.contDiffAt_lift",
+        "W863SmoothChartLift.contDiffAt_lift_all",
+        "W863SmoothChartLift.contDiffAt_lift_of_injective",
+        "W863SmoothChartLift.contDiffAt_projPt",
+        "W863SmoothChartLift.projected_chart",
+        "W863SmoothChartLift.projected_curve"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863SmoothChartLift.olean",
+          "W863SmoothChartLift.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863SmoothChartLift.lean:91:2: error: Type mismatch: After simplification, term\n  ContDiffAt.mul (ContDiffAt.mul (coord ij.1) (conj ij.2)) (ContDiffAt.inv den (sum_mul_star_ne_zero hz))\n has type\n  @ContDiffAt ℝ DenselyNormedField.toNontriviallyNormedField (Fin (n + 1) → ℂ) Pi.normedAddCommGroup Pi.normedSpace ℂ\n    NonUnitalNormedRing.toNormedAddCommGroup (NormedAlgebra.toNormedSpace ℂ) r\n    (fun x => x ij.1 * star (x ij.2) * (fun w => ∑ i, w i * star (w i))⁻¹ x) z\nbut is expected to have type\n  @ContDiffAt ℝ DenselyNormedField.toNontriviallyNormedField (Fin (n + 1) → ℂ) Pi.normedAddCommGroup Pi.normedSpace ℂ\n    Complex.instNormedAddCommGroup instInnerProductSpaceRealComplex.toNormedSpace r\n    (fun w => w ij.1 * star (w ij.2) * (∑ i, w i * star (w i))⁻¹) z\n",
+        "stderr": ""
+      }
+    },
+    "W863ConeCoordinates": {
+      "sha256": "919c4d8e641b0c0bd0b583f1cba805882cd23d375ce46f0048a8621cf5b23f94",
+      "declarations": [
+        "W863ConeCoordinates.weight",
+        "W863ConeCoordinates.blend",
+        "W863ConeCoordinates.denominator",
+        "W863ConeCoordinates.weight_nonneg",
+        "W863ConeCoordinates.weight_le_one",
+        "W863ConeCoordinates.weight_zero",
+        "W863ConeCoordinates.weight_one",
+        "W863ConeCoordinates.denominator_pos",
+        "W863ConeCoordinates.denominator_eq",
+        "W863ConeCoordinates.contDiff_weight",
+        "W863ConeCoordinates.contDiff_denominator",
+        "W863ConeCoordinates.mass",
+        "W863ConeCoordinates.contDiff_mass",
+        "W863ConeCoordinates.direction",
+        "W863ConeCoordinates.contDiff_direction",
+        "W863ConeCoordinates.normalized",
+        "W863ConeCoordinates.direction_eq",
+        "W863ConeCoordinates.mass_insert",
+        "W863ConeCoordinates.mass_face_zero",
+        "W863ConeCoordinates.normalized_zero",
+        "W863ConeCoordinates.mass_face_succ",
+        "W863ConeCoordinates.normalized_succ"
+      ],
+      "imports": [
+        "W863SimplexFaces"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexFaces"
+      ]
+    },
+    "W863SmoothCone": {
+      "sha256": "baef63a3b07be8c53096dfe1c756a21d3bc6f9b511c5684733d729ab1fbea0bd",
+      "declarations": [
+        "W863SmoothCone.extension_contDiff",
+        "W863SmoothCone.extension_apply",
+        "W863SmoothCone.parametrization",
+        "W863SmoothCone.smooth_parametrization",
+        "W863SmoothCone.cone",
+        "W863SmoothCone.smooth_cone",
+        "W863SmoothCone.cone_low",
+        "W863SmoothCone.cone_high",
+        "W863SmoothCone.stays_in",
+        "W863SmoothCone.face_zero",
+        "W863SmoothCone.face_succ"
+      ],
+      "imports": [
+        "W863ConeCoordinates",
+        "W863SmoothFacePeriod"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863ConeCoordinates",
+        "W863SmoothFacePeriod"
+      ]
+    },
+    "W863ConeChains": {
+      "sha256": "953ece6a8459016bd0be4952f4884f11ed422745c21c2827bd8cf8b5b0ca1dd6",
+      "declarations": [
+        "W863ConeChains.coneChain",
+        "W863ConeChains.coneChain_single",
+        "W863ConeChains.mem_coneChain_support",
+        "W863ConeChains.boundary_cone_single",
+        "W863ConeChains.boundary_cone_chain",
+        "W863ConeChains.fill_smooth_cycle"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863ConeChains.coneChain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ConeChains.coneChain_single": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ConeChains.mem_coneChain_support": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ConeChains.boundary_cone_single": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ConeChains.boundary_cone_chain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ConeChains.fill_smooth_cycle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863ConeChains.olean",
+          "W863ConeChains.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Audit.lean:2:0: error: Unknown option `pp.width`\n'W863ConeChains.coneChain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863ConeChains.coneChain_single' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863ConeChains.mem_coneChain_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863ConeChains.boundary_cone_single' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863ConeChains.boundary_cone_chain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863ConeChains.fill_smooth_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863ConvexFilling": {
+      "sha256": "04278ada6950f255b7b46578568eb70b863c63127c9d7926e7d27ad2ab120218",
+      "declarations": [
+        "W863ConvexFilling.filling",
+        "W863ConvexFilling.all_cycles_bound",
+        "W863ConvexFilling.comparison_injective"
+      ],
+      "imports": [
+        "W863SmoothCone",
+        "W863ConeChains",
+        "W863SmoothComparison"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SmoothCone",
+        "W863ConeChains",
+        "W863SmoothComparison"
+      ]
+    },
+    "W863SmoothPeriods": {
+      "sha256": "29b15cb8efc5b3d4ac579bc3810b8f04ed1fb07eb699546afba69b6b177484ce",
+      "declarations": [
+        "W863SmoothPeriods.cyclePeriod",
+        "W863SmoothPeriods.cyclePeriod_apply",
+        "W863SmoothPeriods.boundaries_le_period_ker",
+        "W863SmoothPeriods.smoothPeriod",
+        "W863SmoothPeriods.smoothPeriod_mk",
+        "W863SmoothPeriods.existsUnique_range_factor_iff",
+        "W863SmoothPeriods.kernel_iff_continuous_fill",
+        "W863SmoothPeriods.image_period_iff",
+        "W863SmoothPeriods.image_period_of_injective"
+      ],
+      "imports": [
+        "W863SmoothComparison",
+        "W863TangentPeriods"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SmoothComparison",
+        "W863TangentPeriods"
+      ]
+    },
+    "W863CoordinateCauchy": {
+      "sha256": "e3dbf0c35480f9f6101596195e02d2ea5171f7900f596b72628ab0d4bb611b7c",
+      "declarations": [
+        "W863CoordinateCauchy.directional",
+        "W863CoordinateCauchy.uniform_ball",
+        "W863CoordinateCauchy.coordinates",
+        "W863CoordinateCauchy.normalized"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863CoordinateCauchy.olean",
+          "W863CoordinateCauchy.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863CoordinateCauchy.lean:19:2: error: Type mismatch: After simplification, term\n  HasDerivAt.add (hasDerivAt_const t y) (ContinuousLinearMap.hasDerivAt (ContinuousLinearMap.toSpanSingleton ℂ v))\n has type\n  HasDerivAt ((fun x => y) + ⇑(ContinuousLinearMap.toSpanSingleton ℂ v)) v t\nbut is expected to have type\n  HasDerivAt (fun x => x • v) v t\n",
+        "stderr": ""
+      }
+    },
+    "W863HolomorphicC1": {
+      "sha256": "b0dd63c5e5cfeff74750e7fa2fce64088c70f8f9e757a48d337c75c39046efec",
+      "declarations": [
+        "W863HolomorphicC1.continuous_circle",
+        "W863HolomorphicC1.continuousAt_direction",
+        "W863HolomorphicC1.expand",
+        "W863HolomorphicC1.continuousOn_direction",
+        "W863HolomorphicC1.contDiffOn_one"
+      ],
+      "imports": [
+        "W863CoordinateCauchy"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863CoordinateCauchy"
+      ]
+    },
+    "W863HolomorphicDerivative": {
+      "sha256": "5b68aaaed593893638c3b20033f811edca1064649ef498156e99b55aba38ca2d",
+      "declarations": [
+        "W863HolomorphicDerivative.differentiableAt_circle",
+        "W863HolomorphicDerivative.coordinate"
+      ],
+      "imports": [
+        "W863HolomorphicC1"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863HolomorphicC1"
+      ]
+    },
+    "W863HolomorphicCharts": {
+      "sha256": "1f58bbd9eff364f4b01d8702104e166dd99b54743ae59d19ba247c6cffb9a3c0",
+      "declarations": [
+        "W863HolomorphicCharts.finite_order",
+        "W863HolomorphicCharts.complex_smooth",
+        "W863HolomorphicCharts.projected",
+        "W863HolomorphicCharts.lifted"
+      ],
+      "imports": [
+        "W863HolomorphicDerivative",
+        "W863SmoothChartLift"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863HolomorphicDerivative",
+        "W863SmoothChartLift"
+      ]
+    },
+    "W863LocalExtension": {
+      "sha256": "28fb27f1ea6ec3a4e03933b8697abf2b8c236cea83983a2870f0f05c77b71632",
+      "declarations": [
+        "W863LocalExtension.extend_closed",
+        "W863LocalExtension.smoothSimplex_iff_local",
+        "W863LocalExtension.smooth_of_comp_on_neighborhood"
+      ],
+      "imports": [
+        "W863SimplexInterior",
+        "W863SimplexSlice"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexInterior",
+        "W863SimplexSlice"
+      ]
+    },
+    "W863ChartTransport": {
+      "sha256": "010f55b3fe2eba60442eafe06219c010ade0a0cba5cb9bd904251149832f9f3e",
+      "declarations": [
+        "W863ChartTransport.push",
+        "W863ChartTransport.push_single",
+        "W863ChartTransport.push_face",
+        "W863ChartTransport.push_boundary",
+        "W863ChartTransport.push_cycle",
+        "W863ChartTransport.retraction",
+        "W863ChartTransport.inside_include",
+        "W863ChartTransport.smooth_include_iff",
+        "W863ChartTransport.smooth_push",
+        "W863ChartTransport.filling"
+      ],
+      "imports": [
+        "W863SubtypeChains",
+        "W863ConvexFilling"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SubtypeChains",
+        "W863ConvexFilling"
+      ]
+    },
+    "W863ChartBall": {
+      "sha256": "f00368152f202676ed457fbacb38352e09c3806e2662b65c871d7f25c1772afa",
+      "declarations": [
+        "W863ChartBall.restricted_maps",
+        "W863ChartBall.choose_ball"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863ChartBall.olean",
+          "W863ChartBall.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863ChartBall.lean:54:4: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  IsOpen.mem_nhds openU hp\nhas type `(𝓝 p).1 U` which does not have the necessary form.\nW863ChartBall.lean:72:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  h (f u)\nin the target expression\n  f u ∈ h ⁻¹' ball p r\n\nP : Type u_1\nE : Type u_2\ninst✝¹ : TopologicalSpace E\ninst✝ : PseudoMetricSpace P\nX V : Set E\nU : Set P\nf : P → E\nh : E → P\nopenU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U\nopenV : IsOpen[inst✝¹] V\ncf : ContinuousOn f U\nimage_eq : f '' U = X ∩ V\nch : ContinuousOn h (X ∩ V)\nleft : ∀ p ∈ U, h (f p) = p\nx : E\nhx : x ∈ X ∩ V\nN : Set E\nhN : N ∈ 𝓝[X] x\np : P\nhp : p ∈ U\nhpx : f p = x\ncfp : ContinuousAt f p\nnear : ∀ᶠ (u : P) in 𝓝 p, f u ∈ X\nmaps : Tendsto f (𝓝 p) (𝓝[X] x)\nr : ℝ\nhr : r > 0\nball_sub : ball p r ⊆ U ∩ f ⁻¹' N\nsub : ball p r ⊆ U\npatch : X ∩ V ∈ 𝓝[X] x\nchx : ContinuousWithinAt h X x\nhxp : h x = p\ncenter : ball p r ∈ 𝓝 (h x)\ny : E\nhy : y ∈ X ∩ V\nu : P\nhby : f u ∈ h ⁻¹' ball p r\nhu : u ∈ U\nhuy : f u = y\n⊢ u ∈ ball p r\n",
+        "stderr": ""
+      }
+    },
+    "W863ProjectiveAtlas": {
+      "sha256": "279e56442492a9a21b63f4a3c7edb0d31ea473464655f3321fc27da36b2a5e4c",
+      "declarations": [
+        "W863ProjectiveAtlas.Data",
+        "W863ProjectiveAtlas.Data.geom",
+        "W863ProjectiveAtlas.Data.section_on",
+        "W863ProjectiveAtlas.Data.geom_mem",
+        "W863ProjectiveAtlas.Data.param",
+        "W863ProjectiveAtlas.Data.param_val",
+        "W863ProjectiveAtlas.Data.continuous_param",
+        "W863ProjectiveAtlas.Data.chart",
+        "W863ProjectiveAtlas.Data.transition",
+        "W863ProjectiveAtlas.exists_center",
+        "W863ProjectiveAtlas.chosen",
+        "W863ProjectiveAtlas.chosen_center",
+        "W863ProjectiveAtlas.charted",
+        "W863ProjectiveAtlas.manifold",
+        "W863ProjectiveAtlas.model_finrank"
+      ],
+      "imports": [
+        "W863HolomorphicCharts"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863HolomorphicCharts"
+      ]
+    },
+    "W863ChartInverse": {
+      "sha256": "1f983cab8e1c0af21912823a62b16ee3a7afcff36e7e633dab395fb85de85cc2",
+      "declarations": [
+        "W863ChartInverse.ambient_left_inverse",
+        "W863ChartInverse.relative_inverse",
+        "W863ChartInverse.smooth_inverse_simplex"
+      ],
+      "imports": [
+        "W863SmoothChartLift",
+        "W863LocalExtension"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SmoothChartLift",
+        "W863LocalExtension"
+      ]
+    },
+    "W863LocalFilling": {
+      "sha256": "414a97736b42c5a8d2c89ddef68f0f4dc0e8aadec8afcac10bce62a506ae6f89",
+      "declarations": [
+        "W863LocalFilling.on_chart",
+        "W863LocalFilling.basis",
+        "W863LocalFilling.comparison_basis"
+      ],
+      "imports": [
+        "W863ChartBall",
+        "W863ChartTransport",
+        "W863HolomorphicCharts",
+        "W863ChartInverse"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863ChartBall",
+        "W863ChartTransport",
+        "W863HolomorphicCharts",
+        "W863ChartInverse"
+      ]
+    },
+    "W863ComplexAtlas": {
+      "sha256": "886b7190f18777c10ba3a9052851ab260bcc7e97d5107f9f95eb2b020a1f9041",
+      "declarations": [
+        "W863ComplexAtlas.normalized",
+        "W863ComplexAtlas.normalized_ne_zero",
+        "W863ComplexAtlas.normalized_eq",
+        "W863ComplexAtlas.projector_normalized",
+        "W863ComplexAtlas.affineMap",
+        "W863ComplexAtlas.affineMap_diff",
+        "W863ComplexAtlas.affineMap_injective",
+        "W863ComplexAtlas.transition",
+        "W863ComplexAtlas.transition_smooth",
+        "W863ComplexAtlas.manifold"
+      ],
+      "imports": [
+        "W863ProjectiveAtlas"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863ProjectiveAtlas"
+      ]
+    },
+    "W863AugmentedCone": {
+      "sha256": "4812f426def7a3ed14041a788112bb37154de553ee8613042398d82ce0040ce5",
+      "declarations": [
+        "W863AugmentedCone.augmentation",
+        "W863AugmentedCone.augmentation_single",
+        "W863AugmentedCone.augmentation_eq_sum",
+        "W863AugmentedCone.augmentation_boundary",
+        "W863AugmentedCone.smooth_vertex",
+        "W863AugmentedCone.face_one",
+        "W863AugmentedCone.vertexCone",
+        "W863AugmentedCone.boundary_vertexCone",
+        "W863AugmentedCone.smooth_filling_iff"
+      ],
+      "imports": [
+        "W863ConvexFilling"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863ConvexFilling"
+      ]
+    },
+    "W863LocalAugmentation": {
+      "sha256": "1b5c60a4b589ae086a52b04ce3a8c06fa4539e0ce348451267d82e0af1f83442",
+      "declarations": [
+        "W863LocalAugmentation.augmentation_push",
+        "W863LocalAugmentation.augmentation_include",
+        "W863LocalAugmentation.on_retract",
+        "W863LocalAugmentation.on_chart",
+        "W863LocalAugmentation.basis",
+        "W863LocalAugmentation.comparison_basis"
+      ],
+      "imports": [
+        "W863AugmentedCone",
+        "W863LocalFilling"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863AugmentedCone",
+        "W863LocalFilling"
+      ]
+    },
+    "W863ConnectedVertices": {
+      "sha256": "079aa41022ea4a38d54b735097108220133911bfb6d0b731d95051cfa6bad942",
+      "declarations": [
+        "W863ConnectedVertices.vertex",
+        "W863ConnectedVertices.vertex_in",
+        "W863ConnectedVertices.augmentation_vertex",
+        "W863ConnectedVertices.vertexCycle",
+        "W863ConnectedVertices.vertexClass",
+        "W863ConnectedVertices.vertexClass_locallyConstant",
+        "W863ConnectedVertices.vertexClass_eq",
+        "W863ConnectedVertices.class_eq_augmentation_smul"
+      ],
+      "imports": [
+        "W863LocalAugmentation"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863LocalAugmentation"
+      ]
+    },
+    "W863DegreeZero": {
+      "sha256": "9c0a8b210239e7ba785c1c200809997a7f81285a572b242dd244489ffb074919",
+      "declarations": [
+        "W863DegreeZero.augmentationMap",
+        "W863DegreeZero.augmentationMap_mk",
+        "W863DegreeZero.augmentationMap_vertex",
+        "W863DegreeZero.comparison_surjective",
+        "W863DegreeZero.smooth_filling_iff",
+        "W863DegreeZero.comparison_injective",
+        "W863DegreeZero.smoothBoundaries_eq_ker",
+        "W863DegreeZero.normalize",
+        "W863DegreeZero.augmentationEquiv",
+        "W863DegreeZero.comparisonEquiv",
+        "W863DegreeZero.ordinaryAugmentationEquiv",
+        "W863DegreeZero.ordinaryAugmentation_class"
+      ],
+      "imports": [
+        "W863ConnectedVertices"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863ConnectedVertices"
+      ]
+    },
+    "W863ProjectiveCompact": {
+      "sha256": "2e5c81a1ac5b61fccb33876ab5b51c03ece1beeb6cb133938f6e8210f694c1b7",
+      "declarations": [
+        "W863ProjectiveCompact.zeroLocus",
+        "W863ProjectiveCompact.closed_zeroLocus",
+        "W863ProjectiveCompact.unit_image",
+        "W863ProjectiveCompact.projAlg_compact",
+        "W863ProjectiveCompact.smoothProj_compact",
+        "W863ProjectiveCompact.projAlg_closed"
+      ],
+      "imports": [
+        "W863SegreClosed",
+        "W863SmoothChartLift"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SegreClosed",
+        "W863SmoothChartLift"
+      ]
+    },
+    "W863CompactRetraction": {
+      "sha256": "d03b8751e1ad17684a647e38aedc4902fdfc548276a7231be1c376f7a73e5713",
+      "declarations": [
+        "W863CompactRetraction.cutoff_patch",
+        "W863CompactRetraction.finite_patches",
+        "W863CompactRetraction.of_local"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863CompactRetraction.olean",
+          "W863CompactRetraction.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863CompactRetraction.lean:90:86: error: Application type mismatch: The argument\n  hy\nhas type\n  x✝ ∈ interior (R ⁻¹' X)\nbut is expected to have type\n  R x✝ ∈ interior X\nin the application\n  interior_subset hy\n",
+        "stderr": ""
+      }
+    },
+    "W863ProjectiveRetraction": {
+      "sha256": "04ad995329235b318285c3909675a6749df8ede9f0a9497586dc91bd82e697b9",
+      "declarations": [
+        "W863ProjectiveRetraction.chart_retraction",
+        "W863ProjectiveRetraction.exists_retraction"
+      ],
+      "imports": [
+        "W863CompactRetraction",
+        "W863ProjectiveCompact",
+        "W863ProjectiveAtlas",
+        "W863ChartInverse"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863CompactRetraction",
+        "W863ProjectiveCompact",
+        "W863ProjectiveAtlas",
+        "W863ChartInverse"
+      ]
+    },
+    "W863Bernstein": {
+      "sha256": "b396572df4d2b647df25eedd61f03c90493fbb4a00612d66c8187ab4bc5e333f",
+      "declarations": [
+        "W863Bernstein.weight",
+        "W863Bernstein.weight_nonneg",
+        "W863Bernstein.sum_weight",
+        "W863Bernstein.node",
+        "W863Bernstein.node_coord",
+        "W863Bernstein.node_map",
+        "W863Bernstein.value",
+        "W863Bernstein.coord",
+        "W863Bernstein.coord_affine",
+        "W863Bernstein.smooth_coord",
+        "W863Bernstein.extension",
+        "W863Bernstein.extension_affine",
+        "W863Bernstein.smooth_extension",
+        "W863Bernstein.approxSimplex",
+        "W863Bernstein.approxSimplex_smooth",
+        "W863Bernstein.value_face",
+        "W863Bernstein.approxSimplex_face"
+      ],
+      "imports": [
+        "W863SimplexFaces"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexFaces"
+      ]
+    },
+    "W863BernsteinNatural": {
+      "sha256": "7e22c567b047b5d2894cb069fa486d1982ddda292a5b1d97b72f6e96992bca7e",
+      "declarations": [
+        "W863BernsteinNatural.map_coord",
+        "W863BernsteinNatural.weight_map",
+        "W863BernsteinNatural.value_map",
+        "W863BernsteinNatural.vertexMap",
+        "W863BernsteinNatural.approxSimplex_map"
+      ],
+      "imports": [
+        "W863Bernstein"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863Bernstein"
+      ]
+    },
+    "W863BernsteinMoments": {
+      "sha256": "f1acfd33e1310bb35b01ee3e040768e90b86c30584685272da30ed3fd6d6ca17",
+      "declarations": [
+        "W863BernsteinMoments.first",
+        "W863BernsteinMoments.second",
+        "W863BernsteinMoments.variance",
+        "W863BernsteinMoments.total_variance"
+      ],
+      "imports": [
+        "W863Bernstein"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863Bernstein"
+      ]
+    },
+    "W863PrismCoordinates": {
+      "sha256": "9f478c186d2fac97dbf9417c0c0dc3b5364cd50a9de448604ae7790e83f58229",
+      "declarations": [
+        "W863PrismCoordinates.fullPush",
+        "W863PrismCoordinates.fullPush_affine",
+        "W863PrismCoordinates.smooth_fullPush",
+        "W863PrismCoordinates.blend",
+        "W863PrismCoordinates.blend_zero",
+        "W863PrismCoordinates.blend_one",
+        "W863PrismCoordinates.dist_blend",
+        "W863PrismCoordinates.simplex",
+        "W863PrismCoordinates.smooth_simplex",
+        "W863PrismCoordinates.uniform_tube",
+        "W863PrismCoordinates.stays_in"
+      ],
+      "imports": [
+        "W863Bernstein",
+        "W863ProjectiveRetraction"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863Bernstein",
+        "W863ProjectiveRetraction"
+      ]
+    },
+    "W863BernsteinConcentration": {
+      "sha256": "e6079557d78f5d1ec8263e15145bfa16b51529a64646e78049665888e3d553ff",
+      "declarations": [
+        "W863BernsteinMoments.far_weight"
+      ],
+      "imports": [
+        "W863BernsteinMoments"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863BernsteinMoments"
+      ]
+    },
+    "W863PrismTransport": {
+      "sha256": "5ba8642a08558a6987eb4178281cd5d2554cd8383275ad80e0d0988287337c32",
+      "declarations": [
+        "W863PrismTransport.endpointMap",
+        "W863PrismTransport.endpoint",
+        "W863PrismTransport.transported",
+        "W863PrismTransport.prism",
+        "W863PrismTransport.piece",
+        "W863PrismTransport.endpoint_single",
+        "W863PrismTransport.prism_single",
+        "W863PrismTransport.boundary_zero",
+        "W863PrismTransport.boundary_succ"
+      ],
+      "imports": [
+        "W863SingularHomology"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SingularHomology"
+      ]
+    },
+    "W863BernsteinConvergence": {
+      "sha256": "edf8c6863bba8d1ec430fee15e9041e1c99255d2fcb842d5f9ebcd0fd4a19669",
+      "declarations": [
+        "W863BernsteinConvergence.error_le",
+        "W863BernsteinConvergence.uniform"
+      ],
+      "imports": [
+        "W863BernsteinConcentration"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863BernsteinConcentration"
+      ]
+    },
+    "W863BernsteinChains": {
+      "sha256": "3bfb583352a9cd2d0ae7f56ad16de6da8d239ff2abe030aaec8babbabd3f97af",
+      "declarations": [
+        "W863BernsteinChains.image",
+        "W863BernsteinChains.image_single",
+        "W863BernsteinChains.image_boundary",
+        "W863BernsteinChains.image_preimage",
+        "W863BernsteinChains.image_smooth",
+        "W863BernsteinChains.image_supported"
+      ],
+      "imports": [
+        "W863Bernstein",
+        "W863ChartTransport"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863Bernstein",
+        "W863ChartTransport"
+      ]
+    },
+    "W863PrismSupport": {
+      "sha256": "32e21f7fbe39d93ab0e7dd6f08b76ea7584150333ed9078e4d9900603c3655a2",
+      "declarations": [
+        "W863PrismSupport.sum_on_support",
+        "W863PrismSupport.agree_on_support",
+        "W863PrismSupport.prism_mem",
+        "W863PrismSupport.inside_prism",
+        "W863PrismSupport.smooth_inside_prism",
+        "W863PrismSupport.boundary_on_cycle"
+      ],
+      "imports": [
+        "W863PrismTransport",
+        "W863SmoothSupport"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863PrismTransport",
+        "W863SmoothSupport"
+      ]
+    },
+    "W863CommonDegree": {
+      "sha256": "6ce562217841a64915826305298fcedb8038aaf8b844b2c5bacd6571cdc87b65",
+      "declarations": [
+        "W863CommonDegree.Close",
+        "W863CommonDegree.eventually_close",
+        "W863CommonDegree.common_degree",
+        "W863CommonDegree.image_in_tube",
+        "W863CommonDegree.corrected_filling",
+        "W863CommonDegree.injective_of_prism"
+      ],
+      "imports": [
+        "W863BernsteinChains",
+        "W863BernsteinConvergence",
+        "W863PrismCoordinates",
+        "W863SmoothComparison"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863BernsteinChains",
+        "W863BernsteinConvergence",
+        "W863PrismCoordinates",
+        "W863SmoothComparison"
+      ]
+    },
+    "W863SmoothRepresentatives": {
+      "sha256": "9fbe783686f01926965b256904a28a5f4cbc68a043f4ba81cb4ace583c922011",
+      "declarations": [
+        "W863SmoothComparison.comparison_surjective_of_representatives"
+      ],
+      "imports": [
+        "W863SmoothComparison"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SmoothComparison"
+      ]
+    },
+    "W863NaturalCylinder": {
+      "sha256": "a18bf4c02c0b70c60070de763da0c5a0825536b8bf76551409569895838ce6b7",
+      "declarations": [
+        "W863NaturalCylinder.Transform",
+        "W863NaturalCylinder.evaluate",
+        "W863NaturalCylinder.evaluate_apply",
+        "W863NaturalCylinder.evaluate_pulled",
+        "W863NaturalCylinder.evaluate_map",
+        "W863NaturalCylinder.cylinder",
+        "W863NaturalCylinder.homotopy",
+        "W863NaturalCylinder.spatial",
+        "W863NaturalCylinder.temporal",
+        "W863NaturalCylinder.piece_eq",
+        "W863NaturalCylinder.zero_simplex",
+        "W863NaturalCylinder.one_simplex"
+      ],
+      "imports": [
+        "W863PrismTransport",
+        "W863PrismCoordinates",
+        "W863BernsteinNatural"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863PrismTransport",
+        "W863PrismCoordinates",
+        "W863BernsteinNatural"
+      ]
+    },
+    "W863PrismCylinder": {
+      "sha256": "8459b29abb1807c1a82db18afe6cf3aec79a64a0f788a5c72925050b96348668",
+      "declarations": [
+        "W863PrismCylinder.bernsteinTransform",
+        "W863PrismCylinder.evaluate",
+        "W863PrismCylinder.evaluate_apply",
+        "W863PrismCylinder.evaluate_pulled",
+        "W863PrismCylinder.evaluate_map",
+        "W863PrismCylinder.cylinder",
+        "W863PrismCylinder.homotopy",
+        "W863PrismCylinder.spatial",
+        "W863PrismCylinder.temporal",
+        "W863PrismCylinder.piece_eq",
+        "W863PrismCylinder.zero_simplex",
+        "W863PrismCylinder.one_simplex"
+      ],
+      "imports": [
+        "W863NaturalCylinder"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863NaturalCylinder"
+      ]
+    },
+    "W863GlobalSmoothing": {
+      "sha256": "3a6144ba29eb21c7728acc6f8b9d47548a1a266ce0d9d4d26eff1c47a54e7a3a",
+      "declarations": [
+        "W863GlobalSmoothing.endpoint_zero",
+        "W863GlobalSmoothing.endpoint_one",
+        "W863GlobalSmoothing.supported_prism",
+        "W863GlobalSmoothing.image_cycle",
+        "W863GlobalSmoothing.bijective",
+        "W863GlobalSmoothing.equivalence",
+        "W863GlobalSmoothing.equivalence_apply"
+      ],
+      "imports": [
+        "W863CommonDegree",
+        "W863PrismCylinder",
+        "W863PrismSupport",
+        "W863SmoothRepresentatives"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863CommonDegree",
+        "W863PrismCylinder",
+        "W863PrismSupport",
+        "W863SmoothRepresentatives"
+      ]
+    },
+    "W863OrdinaryPeriods": {
+      "sha256": "abdf707151f7680ce8015987b537a023776745cd091a1a907295b5f49a88e63f",
+      "declarations": [
+        "W863OrdinaryPeriods.ordinaryPeriod",
+        "W863OrdinaryPeriods.ordinaryPeriod_comparison",
+        "W863OrdinaryPeriods.ordinaryPeriod_supportedClass",
+        "W863OrdinaryPeriods.ordinaryPeriod_unique"
+      ],
+      "imports": [
+        "W863GlobalSmoothing",
+        "W863SmoothPeriods"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863GlobalSmoothing",
+        "W863SmoothPeriods"
+      ]
+    },
+    "W863OrdinaryHodge": {
+      "sha256": "fcd024d791bab3e321b8fe2893c3844008706a22d1e3ef1dbf376d8a4badbd9e",
+      "declarations": [
+        "W863OrdinaryHodge.exists_smooth_representative",
+        "W863OrdinaryHodge.diagonal",
+        "W863OrdinaryHodge.mem_diagonal",
+        "W863OrdinaryHodge.supportedClass_mem_diagonal_iff",
+        "W863OrdinaryHodge.degree_iff",
+        "W863OrdinaryHodge.registered_iff",
+        "W863OrdinaryHodge.registered_iff_inclusion"
+      ],
+      "imports": [
+        "W863OrdinaryPeriods",
+        "W863HomologySeparation"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863OrdinaryPeriods",
+        "W863HomologySeparation"
+      ]
+    },
+    "W863FiniteNet": {
+      "sha256": "1e97fe3a92eea34ffcc6ed65c1a7422e7a4c4182969f63d56e685a980c68f6c8",
+      "declarations": [
+        "W863FiniteNet.Net",
+        "W863FiniteNet.exists_net",
+        "W863FiniteNet.Net.centers_nonempty_iff",
+        "W863FiniteNet.Net.tent",
+        "W863FiniteNet.Net.tent_pos_iff",
+        "W863FiniteNet.Net.mass",
+        "W863FiniteNet.Net.mass_pos",
+        "W863FiniteNet.Net.continuous_mass",
+        "W863FiniteNet.Net.coordinates",
+        "W863FiniteNet.Net.coordinates_pos_iff",
+        "W863FiniteNet.Net.pair_dist_lt"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863FiniteNet.olean",
+          "W863FiniteNet.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863FiniteNet.lean:48:14: warning: This simp argument is unused:\n  lt_max_iff\n\nHint: Omit it from the simp argument list.\n  [apply] simp [tent]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nW863FiniteNet.lean:70:12: error(lean.unknownIdentifier): Unknown constant `Finset.sum_div`\nW863FiniteNet.lean:69:64: error: unsolved goals\nE : Type u_1\ninst✝ : PseudoMetricSpace E\nX : Set E\nδ : ℝ\nP : Net X δ\nhδ : 0 < δ\nx : ↑X\n⊢ ∑ x_1, (fun i => tent δ ↑x ↑i / P.mass x) x_1 = 1\n",
+        "stderr": ""
+      }
+    },
+    "W863HomologyDomination": {
+      "sha256": "4252e86763ea42a4d64a2cb4c718a2e7b0826607a7bd465f8bc0cfde8689b52c",
+      "declarations": [
+        "W863HomologyDomination.induced",
+        "W863HomologyDomination.leftInverse",
+        "W863HomologyDomination.finite_of_domination"
+      ],
+      "imports": [
+        "W863DeformedSupport"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863DeformedSupport"
+      ]
+    },
+    "W863RipsRealization": {
+      "sha256": "c43d0df22f8820e1f6dcb8f67b3d07f2e9092123aa39e5be9b962476c04f606f",
+      "declarations": [
+        "W863RipsRealization.Point",
+        "W863RipsRealization.Carrier",
+        "W863RipsRealization.face",
+        "W863RipsRealization.complex",
+        "W863RipsRealization.positive_coordinate",
+        "W863RipsRealization.mem_carrier_iff_face",
+        "W863RipsRealization.carrier_eq",
+        "W863RipsRealization.face_closed",
+        "W863RipsRealization.carrier_closed",
+        "W863RipsRealization.carrier_compact",
+        "W863RipsRealization.barycenter",
+        "W863RipsRealization.continuous_barycenter",
+        "W863RipsRealization.dist_barycenter_lt",
+        "W863RipsRealization.realize",
+        "W863RipsRealization.realize_apply"
+      ],
+      "imports": [
+        "W863PrismCoordinates"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863PrismCoordinates"
+      ]
+    },
+    "W863FiniteDomination": {
+      "sha256": "7ba74f1d60de71b7dae131a33e1cc720fcc14a219699cfc5f16283a8ff58c7aa",
+      "declarations": [
+        "W863FiniteDomination.model",
+        "W863FiniteDomination.encode",
+        "W863FiniteDomination.center_close",
+        "W863FiniteDomination.domination",
+        "W863FiniteDomination.projective"
+      ],
+      "imports": [
+        "W863FiniteNet",
+        "W863RipsRealization",
+        "W863HomologyDomination"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863FiniteNet",
+        "W863RipsRealization",
+        "W863HomologyDomination"
+      ]
+    },
+    "W863FiniteSimplicialHomology": {
+      "sha256": "2c21c4d1040d18d570938492bb6664b962fdb4ab0a179f0414bf3ac43142e3b1",
+      "declarations": [
+        "W863FiniteSimplicialHomology.degreeIso",
+        "W863FiniteSimplicialHomology.degree_finite",
+        "W863FiniteSimplicialHomology.short_finite",
+        "W863FiniteSimplicialHomology.homology_of_degree",
+        "W863FiniteSimplicialHomology.finite_simplicial",
+        "W863FiniteSimplicialHomology.rational"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863FiniteSimplicialHomology.olean",
+          "W863FiniteSimplicialHomology.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863FiniteSimplicialHomology.lean:40:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Preadditive (Type u)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nW863FiniteSimplicialHomology.lean:47:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Preadditive (Type u)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nW863FiniteSimplicialHomology.lean:53:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Preadditive Type\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n",
+        "stderr": ""
+      }
+    },
+    "W863VertexRounding": {
+      "sha256": "047beddfda33056e819c9d52345b92e0c3a1823b4450d924e0ed3b0d7393bb6b",
+      "declarations": [
+        "W863VertexRounding.affineSimplex",
+        "W863VertexRounding.affine_map",
+        "W863VertexRounding.labels",
+        "W863VertexRounding.labels_map",
+        "W863VertexRounding.transform",
+        "W863VertexRounding.close",
+        "W863VertexRounding.templates",
+        "W863VertexRounding.mem_templates",
+        "W863VertexRounding.card_templates"
+      ],
+      "imports": [
+        "W863NaturalCylinder",
+        "W863RipsRealization"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863NaturalCylinder",
+        "W863RipsRealization"
+      ]
+    },
+    "W863SubdivisionMesh": {
+      "sha256": "cd67e591550ecdb05a8d32b1e4e3bc72d2531d968814078168dcb17f00b23c18",
+      "declarations": [
+        "W863SubdivisionMesh.mean",
+        "W863SubdivisionMesh.mean_mem_convex",
+        "W863SubdivisionMesh.card_smul_centered",
+        "W863SubdivisionMesh.nested_ratio",
+        "W863SubdivisionMesh.nested",
+        "W863SubdivisionMesh.hull_diameter"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863SubdivisionMesh.mean": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubdivisionMesh.mean_mem_convex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubdivisionMesh.card_smul_centered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubdivisionMesh.nested_ratio": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubdivisionMesh.nested": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SubdivisionMesh.hull_diameter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863SubdivisionMesh.olean",
+          "W863SubdivisionMesh.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Audit.lean:2:0: error: Unknown option `pp.width`\n'W863SubdivisionMesh.mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubdivisionMesh.mean_mem_convex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubdivisionMesh.card_smul_centered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubdivisionMesh.nested_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubdivisionMesh.nested' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SubdivisionMesh.hull_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863AffineWords": {
+      "sha256": "706306d4d840fb2f397aa59c55e4007eb08d673dd01d642475b4d3dc67934a23",
+      "declarations": [
+        "W863AffineWords.mix",
+        "W863AffineWords.mix_val_apply",
+        "W863AffineWords.continuous_mix",
+        "W863AffineWords.mix_pre",
+        "W863AffineWords.mix_post",
+        "W863AffineWords.mix_vertices",
+        "W863AffineWords.mean",
+        "W863AffineWords.map_mean",
+        "W863AffineWords.evaluate",
+        "W863AffineWords.evaluate_face",
+        "W863AffineWords.evaluate_under_face",
+        "W863AffineWords.realize",
+        "W863AffineWords.realize_single",
+        "W863AffineWords.realize_inside"
+      ],
+      "imports": [
+        "W863SimplexFaces"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexFaces"
+      ]
+    },
+    "W863SubdivisionCenters": {
+      "sha256": "7ebc6b967feba0ad2cb8887f8282b412dbe3ac8f9dfa87fe11185e7ca91916d4",
+      "declarations": [
+        "W863SubdivisionCenters.faceCenter",
+        "W863SubdivisionCenters.center",
+        "W863SubdivisionCenters.center_map",
+        "W863SubdivisionCenters.center_eq_full",
+        "W863SubdivisionCenters.faceCenter_singleton",
+        "W863SubdivisionCenters.faceCenter_image",
+        "W863SubdivisionCenters.nested_distance"
+      ],
+      "imports": [
+        "W863SubdivisionMesh",
+        "W863AffineWords"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SubdivisionMesh",
+        "W863AffineWords"
+      ]
+    },
+    "W863WordSubdivision": {
+      "sha256": "f05c7c6f92c8ef7df03a96b45fab9e58d38e31e9f16f15a5567f1019ccd62ae7",
+      "declarations": [
+        "W863WordSubdivision.Word",
+        "W863WordSubdivision.Words",
+        "W863WordSubdivision.drop",
+        "W863WordSubdivision.prepend",
+        "W863WordSubdivision.drop_zero",
+        "W863WordSubdivision.drop_succ",
+        "W863WordSubdivision.mapVertices",
+        "W863WordSubdivision.mapVertices_single",
+        "W863WordSubdivision.cone",
+        "W863WordSubdivision.cone_single",
+        "W863WordSubdivision.ext_single_one",
+        "W863WordSubdivision.wordObject",
+        "W863WordSubdivision.boundary",
+        "W863WordSubdivision.boundary_boundary",
+        "W863WordSubdivision.boundary_single",
+        "W863WordSubdivision.augmentation",
+        "W863WordSubdivision.augmentation_single",
+        "W863WordSubdivision.augmentation_boundary",
+        "W863WordSubdivision.boundary_cone_zero",
+        "W863WordSubdivision.boundary_cone",
+        "W863WordSubdivision.map_cone",
+        "W863WordSubdivision.map_boundary"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863WordSubdivision.olean",
+          "W863WordSubdivision.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863WordSubdivision.lean:26:9: error: Type mismatch\n  Fin.cons ?m.18 ?m.20 (Fin.succAbove 0 i)\nhas type\n  ?m.17 (Fin.succAbove 0 i)\nbut is expected to have type\n  V\nW863WordSubdivision.lean:66:18: error: unsolved goals\nV : Type u_1\nX✝ Y✝ Z✝ : SimplexCategoryᵒᵖ\nθ : X✝ ⟶ Y✝\nφ : Y✝ ⟶ Z✝\nv : Word (Opposite.unop X✝).len V\na : ℚ\n⊢ Finsupp.single (v ∘ ⇑(SimplexCategory.Hom.toOrderHom (θ ≫ φ).unop)) a =\n    Finsupp.single ((v ∘ ⇑(SimplexCategory.Hom.toOrderHom θ.unop)) ∘ ⇑(SimplexCategory.Hom.toOrderHom φ.unop)) a\nW863WordSubdivision.lean:88:75: error: unsolved goals\nV : Type u_1\nj : ℕ\nv : Word (j + 1) V\na : ℚ\n⊢ (∑ x, (-1) ^ ↑x • ModuleCat.Hom.hom ((wordObject V).δ x)) (Finsupp.single v a) =\n    ∑ i, (-1) ^ ↑i • Finsupp.single (drop v i) a\nW863WordSubdivision.lean:90:25: warning: This simp argument is unused:\n  LinearMap.sum_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [boundary, AlgebraicTopology.AlternatingFaceMapComplex.objD, ModuleCat.hom_sum, ModuleCat.hom_zsmul,\n    LinearMap.smul_apply, delta_single]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nW863WordSubdivision.lean:90:46: warning: This simp argument is unused:\n  LinearMap.smul_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [boundary, AlgebraicTopology.AlternatingFaceMapComplex.objD, ModuleCat.hom_sum, ModuleCat.hom_zsmul,\n    LinearMap.sum_apply, delta_single]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nW863WordSubdivision.lean:90:68: warning: This simp argument is unused:\n  delta_single\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [boundary, AlgebraicTopology.AlternatingFaceMapComplex.objD, ModuleCat.hom_sum, ModuleCat.hom_zsmul,\n    LinearMap.sum_apply, LinearMap.smul_apply]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nW863WordSubdivision.lean:118:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  Subsingleton (Fin (0 + 1))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\nW863WordSubdivision.lean:157:92: error: unsolved goals\nV : Type u_1\nW : Type u_2\nf : V → W\nj : ℕ\nc : Words (j + 1) V\nv : Word (j + 1) V\ni : Fin (j + 2)\na✝ : i ∈ Finset.univ\n⊢ (-1) ^ ↑i • Finsupp.single (f ∘ drop v i) 1 = (-1) ^ ↑i • Finsupp.single (drop (f ∘ v) i) 1\n",
+        "stderr": ""
+      }
+    },
+    "W863SubdivisionOperator": {
+      "sha256": "e29360010ecb6f8061665bfd030ed53bdb8b73356de1694602e059f0c7f21931",
+      "declarations": [
+        "W863WordSubdivision.Centers",
+        "W863WordSubdivision.subdivide",
+        "W863WordSubdivision.subdivide_zero",
+        "W863WordSubdivision.subdivide_single_succ",
+        "W863WordSubdivision.boundary_subdivide",
+        "W863WordSubdivision.map_subdivide",
+        "W863WordSubdivision.mem_subdivide_single_succ"
+      ],
+      "imports": [
+        "W863WordSubdivision"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863WordSubdivision"
+      ]
+    },
+    "W863FiniteRepresentatives": {
+      "sha256": "581d445a2dc78acca56184367f3c2461be5d0ae6c7b1fb27cfbedbd856f4f137",
+      "declarations": [
+        "W863FiniteRepresentatives.modelCycles",
+        "W863FiniteRepresentatives.coordinates",
+        "W863FiniteRepresentatives.coordinates_injective",
+        "W863FiniteRepresentatives.classMap",
+        "W863FiniteRepresentatives.classMap_apply",
+        "W863FiniteRepresentatives.surjective_of_representatives",
+        "W863FiniteRepresentatives.finite"
+      ],
+      "imports": [
+        "W863HomologyImage"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863HomologyImage"
+      ]
+    },
+    "W863SubdivisionFlags": {
+      "sha256": "f1f60a16aa909a7ae5946847423ec5299d98b36279eb276eaf6be39cc9057f8b",
+      "declarations": [
+        "W863SubdivisionFlags.Flag",
+        "W863SubdivisionFlags.zero",
+        "W863SubdivisionFlags.cons",
+        "W863SubdivisionFlags.mesh",
+        "W863SubdivisionFlags.eventually_small"
+      ],
+      "imports": [
+        "W863SubdivisionCenters"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SubdivisionCenters"
+      ]
+    },
+    "W863WordHomotopy": {
+      "sha256": "d3a7f1dd058ab821be58a15ddf153d0b55b3636c686a8d5d2e1edeeacac9b2fb",
+      "declarations": [
+        "W863WordHomotopy.homotopy",
+        "W863WordHomotopy.boundary_homotopy_zero",
+        "W863WordHomotopy.boundary_homotopy_succ",
+        "W863WordHomotopy.map_homotopy"
+      ],
+      "imports": [
+        "W863SubdivisionOperator"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SubdivisionOperator"
+      ]
+    },
+    "W863WordRealization": {
+      "sha256": "aa073ca1c0233183c631822c96c6fc204ba2ad108193eab90655f08eccd8a8f8",
+      "declarations": [
+        "W863WordRealization.mix_assoc",
+        "W863WordRealization.mix_vertex",
+        "W863WordRealization.original",
+        "W863WordRealization.map_original",
+        "W863WordRealization.realize_original",
+        "W863WordRealization.realize_under",
+        "W863WordRealization.realize_boundary",
+        "W863WordRealization.lift",
+        "W863WordRealization.lift_single",
+        "W863WordRealization.lift_realize",
+        "W863WordRealization.lift_ranges"
+      ],
+      "imports": [
+        "W863AffineWords",
+        "W863WordSubdivision"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863AffineWords",
+        "W863WordSubdivision"
+      ]
+    },
+    "W863WordMesh": {
+      "sha256": "950563bb848cb393209b1c371cc94b55b36672286b79beda2a96b42055c4163c",
+      "declarations": [
+        "W863WordMesh.surviving_flag",
+        "W863WordMesh.Diameter",
+        "W863WordMesh.bounded",
+        "W863WordMesh.mem_bounded",
+        "W863WordMesh.one_step",
+        "W863WordMesh.iterated",
+        "W863WordMesh.mix_mem_hull",
+        "W863WordMesh.mix_diameter",
+        "W863WordMesh.eventually_small"
+      ],
+      "imports": [
+        "W863SubdivisionFlags",
+        "W863SubdivisionOperator"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SubdivisionFlags",
+        "W863SubdivisionOperator"
+      ]
+    },
+    "W863SmallRepresentatives": {
+      "sha256": "a1b136c58349d31aea1495ccc059ea4128c89908dcdb11fea96090bbd4f49293",
+      "declarations": [
+        "W863SmallRepresentatives.class_eq_of_boundary",
+        "W863SmallRepresentatives.cycle_of_boundary_sub",
+        "W863SmallRepresentatives.rounded",
+        "W863SmallRepresentatives.rounded_single",
+        "W863SmallRepresentatives.rounded_preimage",
+        "W863SmallRepresentatives.represent"
+      ],
+      "imports": [
+        "W863FiniteRepresentatives",
+        "W863VertexRounding",
+        "W863PrismSupport"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863FiniteRepresentatives",
+        "W863VertexRounding",
+        "W863PrismSupport"
+      ]
+    }
+  },
+  "registration": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-o",
+      ".lake/build/lib/lean/OMAStatements/S_wp_hodge_conjecture.olean",
+      "OMAStatements/S_wp_hodge_conjecture.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "OMAStatements/S_wp_hodge_conjecture.lean:162:8: warning: declaration uses `sorry`\n",
+    "stderr": ""
+  },
+  "root_reduction_sha256": "d943b5a12d364701744cd963ee8e93a22e2beb9cd5761640a8384222dc0cd55f",
+  "root_reduction": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-o",
+      ".lake/build/lib/lean/OMAReductions/R_wp_hodge_conjecture_R1.olean",
+      "OMAReductions/R_wp_hodge_conjecture_R1.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "passed": false
+}

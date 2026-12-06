@@ -87,7 +87,7 @@ theorem of_local [FiniteDimensional ℝ E] {X : Set E} (compact : IsCompact X)
     exact mem_iUnion.mpr ⟨⟨x,hx⟩, mem_interior_iff_mem_nhds.mpr (reaches ⟨x,hx⟩)⟩
   obtain ⟨s,hs⟩ := compact.elim_finite_subcover O (fun _ => isOpen_interior) cover
   obtain ⟨R,hr,hfix,hits⟩ := finite_patches X F smooth fixes s
-  refine ⟨R,hr,hfix,interior (R ⁻¹' X),isOpen_interior,?_,fun _ hy => interior_subset hy⟩
+  refine ⟨R,hr,hfix,interior (R ⁻¹' X),isOpen_interior,?_,fun _ hy => (interior_subset (s := R ⁻¹' X)) hy⟩
   intro x hx
   obtain ⟨i,hi⟩ := mem_iUnion.mp (hs hx)
   obtain ⟨his,hi⟩ := mem_iUnion.mp hi

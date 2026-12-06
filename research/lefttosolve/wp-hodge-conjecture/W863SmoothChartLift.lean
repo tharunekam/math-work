@@ -89,7 +89,7 @@ theorem contDiffAt_projPt {n : ℕ} {z : Fin (n+1) → ℂ} (hz : z ≠ 0) (r : 
   have den : ContDiffAt ℝ r (fun w : Fin (n+1) → ℂ => ∑ i, w i * star (w i)) z :=
     ContDiffAt.sum fun i _ => (coord i).mul (conj i)
   simpa only [div_eq_mul_inv] using
-    ((coord ij.1).mul (conj ij.2)).mul (den.inv (sum_mul_star_ne_zero hz))
+    ((coord ij.1).mul (conj ij.2)).mul (den.fun_inv (sum_mul_star_ne_zero hz))
 
 theorem projected_chart {n d : ℕ} {X : Set (HSpace n)} {U : Set (HChartSpace d)}
     {z : HChartSpace d → Fin (n+1) → ℂ} (hl : HolLiftInto X U z)
