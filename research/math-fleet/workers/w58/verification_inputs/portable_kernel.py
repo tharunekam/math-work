@@ -33,8 +33,9 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PINNED = {
     "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean": "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",
     "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean": "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
-    "research/math-fleet/workers/w58/no_two/WeightedParallelRows.lean": "fe87d152a519f15c86ed4b4db49cc1c2d8ff96bb",
-    "research/math-fleet/workers/w58/no_two/ParallelRowVariance.lean": "daa40e0bd596abaf123442179533a2d6740ebe31"
+    "research/math-fleet/workers/w58/no_two/OppositePairResidual.lean": "2d55b864ae9ab6a365b73b3d9ace0ee952bb0956",
+    "research/math-fleet/workers/w58/no_two/PairVacancyPrice.lean": "d09e73c6e6798ac59c7acdf258829b1b986cddee",
+    "research/math-fleet/workers/w58/no_two/ThreeCubeDegreeDefect.lean": "143757d7550c26c1e1623e3785b887978d560289"
 }
 
 BOOTSTRAP = {
@@ -44,8 +45,12 @@ BOOTSTRAP = {
         ("a6d1d1ed5ead2f66f7dc0d11310a0a0c587d3ede", "CubeFaceBridge.lean"),
 }
 PRIOR_ARTIFACTS = [
-    (47619136718, 15980668260, "2b3fe642c1356da0fb375398104d44f361676258",
-     "3ff873b426643cccdd22e089908988daf532da387ed4c87e978b972898727b96"),
+    (47556000432, 15957916674, "5103f2cc061d5b6e5cff908160857daa1782b9fb",
+     "ca8b4d8592254aa0877a1e0bd56077483716f8d9b3105295d75759403810c5e9"),
+    (47554165774, 15956821691, "0f386149db8f2aca626408d5cc914ff3ec56133d",
+     "4e3fc267499762ad90d7a74d1cde7f349b8f6d035879011f333ae47edccfbcc5"),
+    (47558893811, 15959478512, "ee99be230ac65261d2f3c83ce1977ea5308ed7cc",
+     "68d2394999a0d3545721d6673a8466b57d6a453e1104f70f18b85a0dc3263e9a"),
 ]
 
 
