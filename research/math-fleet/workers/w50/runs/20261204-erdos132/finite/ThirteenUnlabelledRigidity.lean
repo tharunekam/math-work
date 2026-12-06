@@ -85,7 +85,7 @@ theorem named (i : Fin 325) (f g : Vertex ↪ Plane)
       (Erdos132.ThirteenRegularShapes.tridecagon g x rg)
   exact of_labelled (Erdos132.ThirteenMetricSimilarity.triangular i h151 h213 h214 f g pf pg)
 
-private theorem reindexed_sites (σ : Equiv.Perm Vertex) (f : Vertex ↪ Plane) :
+theorem reindexed_sites (σ : Equiv.Perm Vertex) (f : Vertex ↪ Plane) :
     sites (σ.toEmbedding.trans f)=sites f := by
   ext z
   constructor
