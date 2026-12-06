@@ -43,6 +43,8 @@ jobs:
           cmp "$src/band-review.json" receipts/band-review.json
           python3 "$src/cyclic_horizon.py" --json > receipts/cyclic-120.json
           python3 "$src/codec_lower_bound.py" > receipts/codec-count.txt
+          python3 "$src/arc_horizon.py" > receipts/arc-123.txt
+          python3 "$src/flexible_horizon.py" > receipts/second-123.txt
       - name: Install the pinned toolchain and obtain Mathlib objects
         shell: bash
         run: |
