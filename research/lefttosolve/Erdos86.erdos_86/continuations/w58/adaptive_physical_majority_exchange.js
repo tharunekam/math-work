@@ -91,4 +91,40 @@ function geometry(){
   return {oddSignings,squares,coveredGraphs,signedGramTests};
 }
 
-console.log(JSON.stringify({format:'adaptive-physical-majority-exchange-v1',moments:majorityChecks(),geometry:geometry()},null,2));
+
+function orientedSupportChecks(){
+  const V=8, edges=[];
+  for(let x=0;x<V;x++)for(let i=0;i<3;i++)if(!bit(x,i))edges.push([x,x^(1<<i)]);
+  let supports=0,weightedOrientations=0,vertexBounds=0;
+  for(let mask=1;mask<1<<edges.length;mask++){
+    const support=edges.filter((z,i)=>bit(mask,i)),active=Array(V).fill(true),tail=[];
+    while(active.some(Boolean)){
+      const d=Array(V).fill(0);
+      support.forEach(([x,y])=>{if(active[x]&&active[y]){d[x]++;d[y]++;}});
+      let min=-1;
+      for(let u=0;u<V;u++)if(active[u]&&(min<0||d[u]<d[min]))min=u;
+      check(2**d[min]<=2*support.length,'cube degeneracy orientation');
+      support.forEach(([x,y],e)=>{if(active[x]&&active[y]&&(min===x||min===y))tail[e]=min;});
+      active[min]=false;
+    }
+    for(let type=0;type<3;type++){
+      const A=Array(V).fill(0),R2=Array(V).fill(0),out=Array(V).fill(0);
+      let q=0;
+      support.forEach(([x,y],e)=>{
+        const w=type===0?1:type===1?1+(e%3):1+((7*x+y)%5);
+        q+=w;R2[x]+=w*w;R2[y]+=w*w;A[tail[e]]+=w;out[tail[e]]++;
+      });
+      const sums=[0,0];
+      for(let v=0;v<V;v++){
+        check(A[v]**2<=out[v]*R2[v]&&2**out[v]<=2*q,'outgoing entropy ratios');
+        sums[parity(v)]+=A[v];vertexBounds++;
+      }
+      check(sums[0]+sums[1]===q&&2*Math.max(...sums)>=q,'exposed shore');
+      weightedOrientations++;
+    }
+    supports++;
+  }
+  return {supports,weightedOrientations,vertexBounds};
+}
+
+console.log(JSON.stringify({format:'adaptive-physical-majority-exchange-v1',moments:majorityChecks(),geometry:geometry(),orientations:orientedSupportChecks()},null,2));
