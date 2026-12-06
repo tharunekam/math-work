@@ -1,0 +1,55 @@
+name: Replay the Erickson interval and finite-palette certificates in native Node
+on:
+  push:
+    branches: [verification/w842-native-intervals-20261206]
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - program: partial-intervals
+            expected: verified-partial-intervals.json
+          - program: ratio-envelope
+            expected: verified-ratio-envelope.json
+          - program: twenty
+            expected: verified-twenty.json
+    steps:
+      - name: Check out the immutable source and data
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8501bd09836d50619a2831b63a706f0c329337e1
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w842/paired
+      - name: Execute the original verifier and compare its complete output
+        working-directory: research/math-fleet/workers/w842/paired/large-target-sieve/affine-strip
+        env:
+          PROGRAM: ${{ matrix.program }}
+          EXPECTED: ${{ matrix.expected }}
+        run: |
+          set -euo pipefail
+          dst="$RUNNER_TEMP/replay"
+          mkdir -p "$dst"
+          git rev-parse HEAD > "$dst/source-commit"
+          test "$(cat "$dst/source-commit")" = "8501bd09836d50619a2831b63a706f0c329337e1"
+          node --version > "$dst/node-version.txt"
+          git -C "$GITHUB_WORKSPACE" ls-tree -r HEAD -- research/math-fleet/workers/w842/paired > "$dst/source-tree.txt"
+          cp "$EXPECTED" "$dst/expected.json"
+          /usr/bin/time -f 'elapsed_seconds %e\nmax_rss_kib %M\nprocess_exit %x' -o "$dst/time.txt" node "$PROGRAM.mjs" > "$dst/actual.json"
+          sha256sum "$PROGRAM.mjs" "$EXPECTED" "$dst/actual.json" > "$dst/SHA256SUMS"
+          cmp "$dst/expected.json" "$dst/actual.json"
+          cat "$dst/actual.json"
+      - name: Retain original output and pinned source identities
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w842-native-${{ matrix.program }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/replay/
+          if-no-files-found: error
