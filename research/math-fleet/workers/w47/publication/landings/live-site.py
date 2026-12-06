@@ -82,7 +82,7 @@ def run():
     output['complete']=True
     output['finished_at']=datetime.datetime.now(datetime.timezone.utc).isoformat()
     focus_rows=[r for record in output['submissions'].values() for r in record['receipts'] if r['path'] in [FOCUS,*five]]
-    old_changes=[{'seq':r['seq'],'path':r['path'],'state':r['state'],'landed':r['landed']} for fid in old for r in output['submissions'][fid]['receipts'] if any(q['seq']==r['seq'] and (q['state'],q['landed'])!=(r['state'],r['landed']) for q in old[fid]['receipts'])]
+    old_changes=[{'seq':r['seq'],'path':r['path'],'state':r['state'],'landed':r.get('landed')} for fid in old for r in output['submissions'][fid]['receipts'] if any(q['seq']==r['seq'] and (q['state'],q.get('landed'))!=(r['state'],r.get('landed')) for q in old[fid]['receipts'])]
     summary={'paths':len(paths),'batches':len(output['queries']),'old_envelopes':len(old),'new_envelopes':sorted(discovered-set(old)),'rows_changed':old_changes,'focus_rows':focus_rows}
     output['summary']=summary
     checkpoint()
