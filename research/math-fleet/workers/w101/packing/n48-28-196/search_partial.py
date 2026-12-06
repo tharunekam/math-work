@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import sys
-import time
 
 from ortools.sat.python import cp_model
 
@@ -54,7 +53,7 @@ class RecordPacking(cp_model.CpSolverSolutionCallback):
                 raise ValueError("Incorrect complete prefix witness")
             result["complete_placements"] = complete
         previous = self.report.get("best", {})
-        if cells >= previous.get("cells_verified", -1):
+        if (cells, len(pieces)) >= (previous.get("cells_verified", -1), previous.get("placed_tiles", -1)):
             self.report["best"] = result
         self.report["improvements"].append(
             dict(phase=self.phase, cells=cells, placed_tiles=len(pieces),
@@ -149,6 +148,10 @@ def main():
     first = [dict(k=k, board=0, x=x, y=y, width=w, height=h)
              for k, x, y, w, h in case["first_square"]["coordinates"]]
     labels = sorted(piece["k"] for piece in first)
+    if case["first_square"]["side"] != 28 or case["remaining_square"]["side"] != 196:
+        raise ValueError("Unexpected square dimensions")
+    if sum(1 << (k - 1) for k in labels) != int(case["first_square"]["mask"], 16):
+        raise ValueError("Incorrect fixed first inventory")
     if verify(labels, [28], first) != 784:
         raise ValueError("Incorrect fixed first board")
     tiles = sorted(set(range(1, 49)) - set(labels))
