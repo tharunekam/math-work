@@ -1,0 +1,90 @@
+name: Check stronger A093811 all-width estimates
+on:
+  push:
+    branches: [research/math-fleet/w119]
+    paths:
+      - research/math-fleet/workers/w119/a093811-tail/UniformBound.lean
+      - research/math-fleet/workers/w119/a093811-tail/ResidualByCard.lean
+      - research/math-fleet/workers/w119/a093811-tail/DecimalCutoff.lean
+      - research/math-fleet/workers/w119/a093811-tail/UniformCutoff.lean
+      - .github/workflows/w119-uniform.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out the worker commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w119/a093811-tail
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out the accepted earlier-decades proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: accepted
+          ref: 572b549c0a9196f364cc95a871b02bf658d4363c
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w156/proofs
+      - name: Check out Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and verify the pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          for repo in evidence formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "Mathlib $mathlib"
+          test "$mathlib" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile all the inherited mathematical lemmas and the uniform bound
+        shell: bash
+        run: |
+          set -euo pipefail
+          accepted="$GITHUB_WORKSPACE/accepted/research/math-fleet/workers/w156/proofs/oeis-a093811.R1.H3.R1.H2.lean"
+          supplement="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w119/a093811-tail/UniformBound.lean"
+          results="$GITHUB_WORKSPACE/results"
+          echo "adbf2c2493541e210de2984f0b17cabbcb0bb6f2344def677df8a73b7cb4ba26  $accepted" | sha256sum -c
+          residual="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w119/a093811-tail/ResidualByCard.lean"
+          sha256sum "$supplement" "$residual" | tee "$results/supplement.sha256"
+          cd formal
+          { echo 'import Mathlib'; sed -n '2,/^theorem OMA.solution/{/^theorem OMA.solution/!p;}' "$accepted"; cat "$supplement" "$residual"; } > UniformCheck.lean
+          basedir="$(dirname "$supplement")"
+          sed -n '/^namespace A093811.DecimalCutoff/,$p' "$basedir/DecimalCutoff.lean" >> UniformCheck.lean
+          cat "$basedir/UniformCutoff.lean" >> UniformCheck.lean
+          cp UniformCheck.lean "$results/UniformCheck.lean"
+          sha256sum UniformCheck.lean | tee "$results/combined.sha256"
+          lake env lean UniformCheck.lean | tee "$results/kernel.log"
+          grep -F 'strict_from_coefficient_one' "$results/kernel.log"
+          grep -F 'uniform_earlier' "$results/kernel.log"
+          grep -F 'residualByDivisorCount' "$results/kernel.log"
+      - name: Preserve the source hashes and kernel diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w119-uniform-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error

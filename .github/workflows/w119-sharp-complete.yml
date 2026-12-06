@@ -1,0 +1,115 @@
+name: Check the complete five-sixths divisor bound
+on:
+  push:
+    branches: [research/math-fleet/w119]
+    paths:
+      - research/math-fleet/workers/w119/a093811-tail/SharpAnalytic.lean
+      - research/math-fleet/workers/w119/a093811-tail/SharpFinal.lean
+      - research/math-fleet/workers/w119/a093811-tail/verification/assemble_strict.py
+      - research/math-fleet/workers/w119/a093811-tail/UniformBound.lean
+      - research/math-fleet/workers/w119/a093811-tail/ResidualByCard.lean
+      - research/math-fleet/workers/w119/a093811-tail/quotient-blocks/verify.py
+      - research/math-fleet/workers/w119/a093811-tail/quotient-blocks/HeadSegments.lean
+      - research/math-fleet/workers/w119/a093811-tail/DecimalCutoff.lean
+      - research/math-fleet/workers/w119/a093811-tail/UniformCutoff.lean
+      - research/math-fleet/workers/w119/a093811-tail/SharpCutoff.lean
+      - .github/workflows/w119-sharp-complete.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out the worker commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w119/a093811-tail
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out the accepted earlier-decades proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: accepted
+          ref: 572b549c0a9196f364cc95a871b02bf658d4363c
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w156/proofs
+      - name: Check out Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and verify the pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          for repo in evidence formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "Mathlib $mathlib"
+          test "$mathlib" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Rebuild the 37 finite modules and compare every source digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          dir="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w119/a093811-tail"
+          export out="$RUNNER_TEMP/three-digit"
+          export reference="$dir/quotient-blocks/kernel-receipt.json"
+          lean_bin="$(elan which lean)"
+          "$lean_bin" --version
+          python "$dir/quotient-blocks/verify.py" --lean "$lean_bin" --output "$out"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          current = json.loads((Path(os.environ["out"]) / "kernel-receipt.json").read_text())
+          prior = json.loads(Path(os.environ["reference"]).read_text())
+          assert current.keys() == prior.keys() and len(current) == 37
+          for name, row in current.items():
+              assert row["exit"] == 0
+              assert row["source_sha256"] == prior[name]["source_sha256"]
+          PY
+          cp "$out/kernel-receipt.json" "$GITHUB_WORKSPACE/results/prefix-check.json"
+      - name: Verify the unconditional divisor theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent="$GITHUB_WORKSPACE/accepted/research/math-fleet/workers/w156/proofs/oeis-a093811.R1.H3.R1.H2.lean"
+          dir="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w119/a093811-tail"
+          results="$GITHUB_WORKSPACE/results"
+          echo "adbf2c2493541e210de2984f0b17cabbcb0bb6f2344def677df8a73b7cb4ba26  $parent" | sha256sum -c
+          cd formal
+          python "$dir/verification/assemble_strict.py" "$parent" "$dir" SharpCheck.lean
+          sha256sum "$RUNNER_TEMP/three-digit/SharpHeads.lean" SharpCheck.lean "$dir/SharpAnalytic.lean" | tee "$results/inputs.sha256"
+          cp SharpCheck.lean "$results/"
+          lake env bash -c 'export LEAN_PATH="$RUNNER_TEMP/three-digit:$LEAN_PATH"; lean -j1 -DwarningAsError=true SharpCheck.lean' 2>&1 | tee "$results/kernel.log"
+          grep -F 'A093811Tail.uniform_earlier' "$results/kernel.log"
+          grep -F 'A093811Tail.residualByDivisorCount' "$results/kernel.log"
+          grep -F 'A093811Tail.strict_from_five_sixths' "$results/kernel.log"
+          grep -F 'A093811Tail.sharp_earlier' "$results/kernel.log"
+          if grep -F 'sorryAx' "$results/kernel.log"; then exit 1; fi
+      - name: Retain original inputs and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w119-sharp-complete-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
