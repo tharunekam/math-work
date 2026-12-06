@@ -127,6 +127,10 @@ def check(workspace):
         stderr = proc.stderr.decode("utf-8", errors="backslashreplace")
         verdict = json.loads(verdict_path.read_text(encoding="utf-8")) if verdict_path.is_file() else {
             "verdict": "fault", "reason": "stock checker produced no verdict"}
+        # Keep the original compiler output independently of the envelope.
+        (results / f"stock-{index}.stdout").write_bytes(proc.stdout)
+        (results / f"stock-{index}.stderr").write_bytes(proc.stderr)
+        (results / f"stock-{index}.exit").write_text(str(proc.returncode) + "\n", encoding="ascii")
         payload = {"file": name, "source_blob": pinned_blob, "argv": args,
                    "base": os.environ["BASE"], "formal_conjectures": os.environ["FCPIN"],
                    "mathlib": os.environ["MATHPIN"], "worker_commit": os.environ["GITHUB_SHA"],
@@ -137,7 +141,8 @@ def check(workspace):
                    "candidate_files": {n: blobs[n] for n in staged}, "run_id": int(os.environ["GITHUB_RUN_ID"]),
                    "job": os.environ["GITHUB_JOB"], "runner_os": os.environ["RUNNER_OS"],
                    "compiler": (results / "lean-version.txt").read_text(encoding="utf-8-sig").strip(),
-                   "lean_archive_sha256": (results / "lean-archive.sha256").read_text(encoding="utf-8-sig").strip(),
+                   "lean_archive_sha256": ((results / "lean-archive.sha256").read_text(encoding="utf-8-sig").strip()
+                                           if (results / "lean-archive.sha256").is_file() else None),
                    "exit_code": proc.returncode, "verdict": verdict, "stdout": stdout, "stderr": stderr,
                    "stdout_sha256": hashlib.sha256(proc.stdout).hexdigest(),
                    "stderr_sha256": hashlib.sha256(proc.stderr).hexdigest()}

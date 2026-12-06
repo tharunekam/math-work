@@ -2371,3 +2371,56 @@ jobs:
       - name: Require a successful terminal witness proof
         if: always()
         run: test "${{ steps.bridge.outcome }}" = success
+
+  recover_61_verdict:
+    if: contains(github.event.head_commit.message, '[read-61-verdict]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: windows-latest
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Read the original stock checker output from its archived ZIP
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16008933726/zip" > original.zip
+          echo '10cd90b32a444eec94585e2851d54d6e1a858aee024c002460655bc4eff9637b  original.zip' | sha256sum --check
+          python - <<'PY'
+          import base64, hashlib, json, os, pathlib, subprocess, time, zipfile
+          record = {"run":47669464782,"job":146144949760,"artifact":16008933726,
+                    "zip_sha256":"10cd90b32a444eec94585e2851d54d6e1a858aee024c002460655bc4eff9637b",
+                    "source_blob":"c5d6b540cdccc9581d4be3b5bd2abab44d3acd8c","files":{},"verdicts":{}}
+          with zipfile.ZipFile("original.zip") as archive:
+              if archive.testzip() is not None:
+                  raise ValueError("corrupt original evidence")
+              for name in archive.namelist():
+                  if name.endswith("/"):
+                      continue
+                  data=archive.read(name)
+                  record["files"][name]={"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)}
+                  if pathlib.PurePosixPath(name).name.startswith("verdict-") and name.endswith(".json"):
+                      record["verdicts"][name]=json.loads(data.decode("utf-8-sig"))
+                      record["files"][name]["original_base64"]=base64.b64encode(data).decode()
+                  elif (name.endswith("adaptive-candidate.json") or name.endswith("lean-version.txt")
+                        or name.endswith("ancestor-blobs.txt") or name.endswith("builds.json")
+                        or "FromMathlib" in name and name.endswith((".log",".exit"))):
+                      record["files"][name]["text"]=data.decode("utf-8-sig",errors="replace")
+          print(json.dumps(record["verdicts"],ensure_ascii=False),flush=True)
+          dest="research/math-fleet/workers/w406/positive/fallback/verification/original-47669464782.json"
+          repo="repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+dest
+          payload=(json.dumps(record,ensure_ascii=False,indent=2)+"\n").encode()
+          digest=hashlib.sha1(b"blob "+str(len(payload)).encode()+b"\0"+payload).hexdigest()
+          body={"branch":"research/math-fleet/w406","message":"Erdos1052: recover original prime-61 checker JSON after the receipt wrapper failed","content":base64.b64encode(payload).decode()}
+          for attempt in range(5):
+              out=subprocess.run(["gh","api","-X","PUT",repo,"--silent","--input","-"],
+                input=json.dumps(body),text=True,capture_output=True)
+              if not out.returncode: break
+              got=subprocess.run(["gh","api",repo+"?ref=research/math-fleet/w406","--jq",".sha"],text=True,capture_output=True)
+              if not got.returncode and got.stdout.strip()==digest: break
+              time.sleep(2+attempt)
+          else: raise RuntimeError(out.stderr)
+          PY
