@@ -1,0 +1,44 @@
+name: W843 finite domain transport and eleven exact 109-cutoff alignments
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-domain-transport.yml'
+      - 'research/math-fleet/workers/w843/finite-next/Transport.lean'
+      - 'research/math-fleet/workers/w843/finite-next/Alignment109.lean'
+      - 'research/math-fleet/workers/w843/finite-next/alignment-audit.*'
+      - 'research/math-fleet/workers/w843/finite-next/check-domain-transport.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 75
+    steps:
+      - shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/finite-next
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+      - name: Replay the finite maps and compile the generic transfer plus all eleven applications
+        shell: pwsh
+        run: |
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/finite-next/check-domain-transport.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-domain-transport-${{ github.sha }}
+          path: transport-results/
+          if-no-files-found: warn
