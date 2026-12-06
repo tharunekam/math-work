@@ -188,6 +188,7 @@ function allLargeEight(seeds,threshold){
 function geometry(p,n){const N=2**n,L=Array(N).fill(-1),h=Array(n+1).fill(0),C=Array(n).fill(0),F=Array.from({length:n},()=>[0,0]),types=[0,0,0,0,0],d=new Uint8Array(N),k=z=>z?1+k(z&(z-1)):0;for(const [j,[m,v]]of p.entries()){h[k(m)]+=1<<(n-k(m));for(let x=0;x<N;x++)if((x&m)===v){if(L[x]!==-1)throw Error("overlap");L[x]=j;d[x]=k(m)}}if(L.includes(-1))throw Error("cover");for(let x=0;x<N;x++)for(let i=0;i<n;i++)if(!(x&(1<<i))){const a=+(L[x]!==L[x^(1<<i)]);C[i]+=a;for(let j=0;j<n;j++)if(j!==i)F[j][(x>>j)&1]+=a;for(let j=i+1;j<n;j++)if(!(x&(1<<j))){let u=x^(1<<i),v=x^(1<<j),w=u^(1<<j),b=+(L[v]!==L[w]),c=+(L[x]!==L[v]),d=+(L[u]!==L[w]),z=a+b+c+d;if(z===1||z===4||z===2&&a!=b&&c!=d)throw Error("forbidden");types[z]++}}return {tileCount:p.length,degreeHistogram:h,axisEdges:C,facets:F,faceCounts:types,edges:C.reduce((s,v)=>s+v,0)}}
 
 
+function boundedDegreeCheck(q8){const moderate=[],binom=(n,k)=>{let v=1;for(let j=1;j<=k;j++)v=v*(n-j+1)/j;return v;};let slope=0,num=0,den=1;for(let j=0;j<q8.reps.length;j++){const g=geometry(q8.reps[j],8),h=g.degreeHistogram,hi=h[7]+h[8],lo=h[0]+h[1]+h[2],u=256*(g.edges-512)+lo;if(!hi){if(g.edges!==512||lo)throw Error("bounded-degree branch");moderate.push(h);}else if(u*den>num*hi){num=u;den=hi;}}return {eightHighProfilesWithMaximumAtMostSix:moderate,rootDegreeTwoTwelveNumerator:binom(6,2),rootDegreeTwoTwelveDenominator:binom(12,8),highDegreePriceNumerator:num,highDegreePriceDenominator:den};}
 function verifyLogarithmicFamily(){
  const tiles=[[7,2],[7,5],[11,0],[13,1],[14,6],[11,11],[13,12],[14,8]];
  const color=[0,0,1,2,3,1,2,3],base=geometry(tiles,4);
@@ -246,5 +247,5 @@ console.log(JSON.stringify({lowerSeedCount:q6.reps.length,sevenDescriptions:q7.m
  sevenClasses:seen7.size,eightDescriptions:q8.counts.reduce((s,x)=>s+(x||0),0),
  eightFixedFacetClasses:q8.fixed.reduce((s,x)=>s+(x||0),0),eightClasses:q8.reps.length,
  eightNodes:q8.states.reduce((s,x)=>s+x[0],0),eightOrbitCounts:orbits8,eightLabelledCounts:labelled8,
- regularComposition:verifyLogarithmicFamily(),nineNodes:nodes9,nineDescriptions:local,nineOrbitCounts:orbits9,nineLabelledCounts:labelled9,
+ regularComposition:verifyLogarithmicFamily(),boundedDegree:boundedDegreeCheck(q8),nineNodes:nodes9,nineDescriptions:local,nineOrbitCounts:orbits9,nineLabelledCounts:labelled9,
  nineRepresentatives:[...seen9.values()]},null,2));

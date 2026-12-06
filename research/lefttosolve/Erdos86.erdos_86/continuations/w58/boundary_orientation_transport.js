@@ -165,4 +165,20 @@ function sevenTreeTests(){
   return {labelledMatrices:small,enumeratedTreeEmbeddings:trees,denseRectangularMatrices:cases};
 }
 
-console.log(JSON.stringify({localWords:compatibility(),actualFive:exactFive(),tree:sevenTreeTests()},null,2));
+
+function integralSlack(){
+  let inequalities=0;const laws=[];
+  for(const n of [13,14]){
+    const root=[];
+    for(let r=0;r<=n;r++){
+      const m=n-r;
+      const h=Math.max(r%4>=2?2:r%4,r>=m+2?2:0);
+      const bound=(2*r-n)**2+8*h;
+      check(bound>=(n===13?17:16),'integral finite-dimension slack');root.push(bound);inequalities++;
+    }
+    laws.push({n,minimum:Math.min(...root)});
+  }
+  return {inequalities,laws};
+}
+
+console.log(JSON.stringify({localWords:compatibility(),actualFive:exactFive(),tree:sevenTreeTests(),integral:integralSlack()},null,2));

@@ -42,3 +42,16 @@ In particular the largest admissible mean degree is at least \(\tfrac32\log_2 n-
 p\le\frac{37}{72}+\frac{35}{72}\min(1,4608\delta).
 \]
 The numbers 1,184 and \(37/72\) belong to the admissible class and its finite restriction bound.
+
+## A finite bound under maximum degree six
+
+Only four of the 358 eight-dimensional classes of size at least 512 have maximum degree at most six. Each has exactly 512 edges and minimum degree at least three. On \(Q_{12}\) with maximum degree six, a random eight-face through a random root gives that root degree at most two with probability at least
+\[
+\frac{\binom62\binom66}{\binom{12}8}=\frac1{33}.
+\]
+Indeed the lower tail is smallest at root degree six, where the displayed count is exactly the degree-two event. Every such face has at most 511 edges and all other faces have at most 512. Consequently every admissible graph of maximum degree six on \(Q_{12}\), and by restriction on \(Q_n\) for \(n\ge12\), has
+\[
+p\le \frac12-\frac1{33792}.
+\]
+
+There is also a finite certificate without an ambient degree cap. On any admissible eight-cube, let \(e\) be its edge count and let \(N_{\mathrm{lo}},N_{\mathrm{hi}}\) count vertices of degrees at most two and at least seven, respectively. Every one of the 358 representatives satisfies \(256(e-512)+N_{\mathrm{lo}}\le512N_{\mathrm{hi}}\). This inequality holds automatically at \(e\le511\), since \(N_{\mathrm{lo}}\le256\). Thus the census gives a degree constraint for every eight-cube, including those below the enumerated threshold.
