@@ -1,0 +1,88 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (597ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (605ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (653ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (854ms)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseySignedPartialSplitting.olean RamseySignedPartialSplitting.lean
+RamseySignedPartialSplitting.lean:31:0: warning: automatically included section variable(s) unused in theorem `Erdos165.SignedPartialSplitting.split_symm`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseySignedPartialSplitting.lean:44:0: warning: automatically included section variable(s) unused in theorem `Erdos165.SignedPartialSplitting.fiber_no_common`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseySignedPartialSplitting.lean:163:0: warning: automatically included section variable(s) unused in theorem `Erdos165.SignedPartialSplitting.projected_sign`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos165.SignedPartialSplitting.split_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.fiber_no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.split_triangleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.splitVertices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.projection_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.unsplit_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.projection_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.projected_unsplit_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos165.SignedPartialSplitting.projected_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.oversized_split_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean -o .lake/build/lib/lean/RamseySplitHallCapacity.olean RamseySplitHallCapacity.lean
+RamseySplitHallCapacity.lean:25:0: warning: automatically included section variable(s) unused in theorem `Erdos165.SplitHallCapacity.mem_splitBlocked`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos165.SplitHallCapacity.mem_unsplitBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallCapacity.mem_splitBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallCapacity.projected_sign_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallCapacity.projected_hall_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallCapacity.rankLE_of_hall_signing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SplitHallCapacity.oversized_split_forces_hall_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos165.SplitHallCapacity.avoid_of_restricted_card_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean -o .lake/build/lib/lean/RamseyMinimalSignedCore.olean RamseyMinimalSignedCore.lean
+RamseyMinimalSignedCore.lean:17:0: warning: automatically included section variable(s) unused in theorem `Erdos165.MinimalSignedCore.exists_minimal_failure`:
+  [DecidableEq V]
+  [DecidableEq Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseyMinimalSignedCore.lean:35:0: warning: automatically included section variable(s) unused in theorem `Erdos165.MinimalSignedCore.erase_persistence`:
+  [DecidableEq Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos165.MinimalSignedCore.exists_minimal_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.MinimalSignedCore.erase_persistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.MinimalSignedCore.exact_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.MinimalSignedCore.support_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean -o .lake/build/lib/lean/RamseyMinimalSignedCoreGraph.olean RamseyMinimalSignedCoreGraph.lean
+'Erdos165.MinimalSignedCoreGraph.blocker_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.MinimalSignedCoreGraph.blockers_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.MinimalSignedCoreGraph.oversized_has_minimal_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.MinimalSignedCoreGraph.split_blocker_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.MinimalSignedCoreGraph.unsplit_blocker_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.MinimalSignedCoreGraph.core_support_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean -o .lake/build/lib/lean/RamseySideSelectiveCore.olean RamseySideSelectiveCore.lean
+'Erdos165.SideSelectiveCore.minimal_iff_disabled_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SideSelectiveCore.side_cover_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SideSelectiveCore.minimal_of_all_side_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
