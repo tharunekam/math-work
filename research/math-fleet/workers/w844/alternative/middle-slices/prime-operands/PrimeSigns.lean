@@ -69,7 +69,7 @@ theorem negative_count (p a b : ℕ) (a_large : 1 < a) (short : b ≤ (p+1)^2)
       b.primesBelow \ (max a (p+1)).primesBelow := by
     ext n
     simp only [Nat.primesBelow_eq_filter_range, mem_filter, mem_range, mem_sdiff, mem_Ico]
-    omega
+    by_cases hp : n.Prime <;> simp [hp] <;> omega
   rw [sets, card_sdiff_of_subset sub, Nat.primesBelow_card_eq_primeCounting',
     Nat.primesBelow_card_eq_primeCounting']
 
