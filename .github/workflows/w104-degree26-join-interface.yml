@@ -1,0 +1,132 @@
+name: W104 degree26 canonical interface join
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-degree26-join-interface.yml'
+      - 'research/math-fleet/workers/w104/runs/degree26-census/canonical-join/Degree26UpperCore.lean'
+concurrency:
+  group: w104-degree26-join-interface
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/degree26-census/canonical-join
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/join-evidence/objects"
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install leanprover/lean4:v4.33.1
+          lake exe cache get >"$GITHUB_WORKSPACE/join-evidence/cache.log" 2>&1
+      - name: Recover exact previously checked imports
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/join-evidence"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15937452935/zip" > original.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15979240558/zip" > ground.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15993208585/zip" > chart.zip
+          printf '%s  %s\n' 378d247d68b927986c9b3c222a854dc889f6422ced24282d8535f9d2d52f0153 original.zip 071c49fde344e79957ae99c0f04d696f1c9e3fcadcbf22f8120baac3d172fde1 ground.zip 619d156f0bdebe91c4698b8bbde58f7ffa3f43e76a838336ab66fd2b4f3f2080 chart.zip | sha256sum --check
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile, json
+          out=Path('objects')
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          def put(p,b):
+              assert not p.is_absolute() and '..' not in p.parts
+              p=out/p
+              if p.exists():assert p.read_bytes()==b,p
+              else:
+                  p.parent.mkdir(parents=True,exist_ok=True)
+                  p.write_bytes(b)
+          with zipfile.ZipFile('original.zip') as z:
+              j=json.loads(z.read('results/degree22.json'))
+              assert j['commit']=='157cbed6c3c875d61a8ac1dab2f89481815d81e4'
+              copied=set()
+              for row in j['records']:
+                  m=row['module']
+                  if not (m.startswith('FleetResearch.W23.A401119.') or m in ['OMAStatements.S_oeis_a401119','PackedWitness']):continue
+                  assert row['status']=='accepted' and row['exit_code']==0,m
+                  p=Path(row['path']); b=z.read('degree22-complete/'+str(p))
+                  assert sha(b)==row['source_sha256'],m
+                  put(p,b); q=p.with_suffix('.olean');put(q,z.read('degree22-complete/'+str(q)));copied.add(m)
+              assert 'FleetResearch.W23.A401119.FiveFamilyCount' in copied and 'FleetResearch.W23.A401119.Orbit' in copied and 'PackedWitness' in copied
+          assert sha((out/'OMAStatements/S_oeis_a401119.lean').read_bytes())=='dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737'
+          with zipfile.ZipFile('ground.zip') as z:
+              j=json.loads(z.read('results/base13-verdict.json'))
+              assert j['accepted'] and j['source_commit']=='c40bae66a1faa5e4f1c37be8d2eebf8eff7bfe2d' and len(j['reports'])==18
+              for m,row in j['reports'].items():
+                  assert row['accepted'] and row['exit_code']==0
+                  for ext,key in [('lean','source_sha256'),('olean','olean_sha256')]:
+                      p=Path(m+'.'+ext); b=z.read('degree26-ground/'+str(p));assert sha(b)==row[key];put(p,b)
+          with zipfile.ZipFile('chart.zip') as z:
+              for line in z.read('objects.sha256').decode().splitlines():
+                  h,n=line.split('  ',1);p=Path(n)
+                  if p.name not in ['Degree26ChartData.lean','Degree26ChartData.olean']:continue
+                  b=z.read('objects/'+str(p));assert sha(b)==h;put(p,b)
+          assert (out/'Degree26ChartData.olean').is_file()
+          PY
+          rm original.zip ground.zip chart.zip
+      - name: Check canonical normalization and conditional final theorem
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/join-evidence"
+          inputs="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/degree26-census/canonical-join"
+          cp "$inputs"/Degree26NormalizationArithmetic.lean "$inputs"/Degree26Normalization.lean "$inputs"/Degree26UpperCore.lean "$out/objects/"
+          cd "$GITHUB_WORKSPACE/formal"
+          export OUT="$out"
+          lake env lean --version | tee "$out/lean-version.txt"
+          lake env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$OUT/objects:$LEAN_PATH"
+            cd "$OUT/objects"
+            for m in Degree26NormalizationArithmetic Degree26Normalization Degree26UpperCore; do
+              lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$m.olean" "$m.lean" 2>&1 | tee "$OUT/$m.log"
+            done
+            printf "%s\n" "import Degree26Normalization" "import Degree26UpperCore" "#print axioms MathFleet.W104.Degree26Normalization.normalize_slot" "#print axioms MathFleet.W104.Degree26UpperCore.exact_of_checked_interfaces" > Reimport.lean
+            lean -DautoImplicit=false -DrelaxedAutoImplicit=false Reimport.lean 2>&1 | tee "$OUT/reimport.log"
+          '
+          python3 - "$out/reimport.log" <<'PY'
+          import re,sys
+          s=open(sys.argv[1]).read()
+          for name in ['MathFleet.W104.Degree26Normalization.normalize_slot','MathFleet.W104.Degree26UpperCore.exact_of_checked_interfaces']:
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",s,re.S)
+              if m:assert {a.strip() for a in m[1].split(',') if a.strip()}<={'propext','Classical.choice','Quot.sound'}
+              else:assert "'"+name+"' does not depend on any axioms" in s
+          assert 'sorryAx' not in s and 'warning:' not in s
+          PY
+          cd "$out"
+          find objects -type f -print0 | sort -z | xargs -0 sha256sum > objects.sha256
+      - name: Preserve conditional join evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-degree26-join-interface-${{ github.sha }}-${{ github.run_attempt }}
+          path: join-evidence/
+          if-no-files-found: error
