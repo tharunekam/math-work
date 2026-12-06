@@ -69,7 +69,9 @@ theorem represent (m B : Nat) (i : Int) (hm : 0<m) :
   have negbound : -i ≤ ((-i).toNat : Int) := by
     cases (-i) with
     | ofNat n => exact le_rfl
-    | negSucc n => simp
+    | negSucc n =>
+      change Int.negSucc n ≤ 0
+      exact Int.le_of_lt (Int.negSucc_lt_zero n)
   have scaleInt : (B:Int) + ((-i).toNat : Int) + 2 ≤ ((k*T:Nat):Int) := by
     exact_mod_cast (show B + (-i).toNat + 2 ≤ k*T from scale)
   have large : (B:Int)<j := by
@@ -93,7 +95,7 @@ theorem shadow (m B d : Nat) (s t b u : Int) (hm : 0<m)
   let M := 2*m
   have pos : 0<M := by dsimp [M]; omega
   have dm : (m:Int)∣(M:Int) := ⟨2,by dsimp [M]; push_cast; ring⟩
-  have dt : (2:Int)∣(M:Int) := ⟨(m:Int),by dsimp [M]; push_cast⟩
+  have dt : (2:Int)∣(M:Int) := ⟨(m:Int),by dsimp [M]⟩
   obtain ⟨i,hi,ei⟩ := represent M 1 s pos
   obtain ⟨j,hj,ej⟩ := represent M 1 t pos
   obtain ⟨k,hk,ek⟩ := represent M 1 b pos

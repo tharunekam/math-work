@@ -34,7 +34,8 @@ private theorem shift_parity (s t : Nat) :
     · simp [h]
     · have one : Nat.fib t%2=1 := by omega
       simp [one]
-  rw [shift,Nat.add_mod,sq]
+  change (Nat.fib s + Nat.fib t^2)%2 = (Nat.fib s%2 + Nat.fib t%2)%2
+  rw [Nat.add_mod,sq]
 
 
 private theorem nonfib {p : Nat} (j : Nat) : distance p≠Nat.fib j := by

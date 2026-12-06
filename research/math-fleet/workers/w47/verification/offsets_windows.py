@@ -69,13 +69,10 @@ def compile_sources(lean):
         stdout = run.stdout.decode("utf-8", errors="replace")
         print(stdout, end="", flush=True)
         declarations = {}
-        for line in stdout.splitlines():
-            match = re.search(r"'([^']+)' depends on axioms: \[([^\]]*)\]",line)
-            if match:
-                declarations[match.group(1)] = [a.strip() for a in match.group(2).split(",") if a.strip()]
-            match = re.search(r"'([^']+)' does not depend on any axioms",line)
-            if match:
-                declarations[match.group(1)] = []
+        for match in re.finditer(r"'([^']+)' depends on axioms: \[([^\]]*)\]", stdout):
+            declarations[match.group(1)] = [a.strip() for a in match.group(2).split(",") if a.strip()]
+        for match in re.finditer(r"'([^']+)' does not depend on any axioms", stdout):
+            declarations[match.group(1)] = []
         printed = {d.rsplit(".",1)[-1] for d in declarations}
         acceptable = (run.returncode == 0 and "warning:" not in stdout
                       and all(set(ax) <= ALLOWED for ax in declarations.values())
