@@ -142,7 +142,7 @@ function testOrder(n,adjoint) {
 }
 module.exports={twoColumnMinors,logFloor,testOrder};
 if(require.main===module){
-  const ref=require("./natural-adjoint"),out=[];
+  const ref=require("../../arithmetic/natural-adjoint"),out=[];
   for(let n=Number(process.argv[2]);n<=Number(process.argv[3]);n++)out.push(testOrder(n,ref));
   console.log(JSON.stringify(out,null,2));
 }

@@ -128,4 +128,4 @@ function testOrder(n,adjoint) {
  return {n,blocks,minorChecks,units:"1000000000000",rows:logs.map((v,i)=>({swap:[i+1,i+2],triple:String(floor(v))}))};
 }
 module.exports={twoColumnMinors,testOrder};
-if(require.main===module){const adjoint=require("./natural-adjoint"),out=[];for(let n=Number(process.argv[2]);n<=Number(process.argv[3]);n++)out.push(testOrder(n,adjoint));console.log(JSON.stringify(out,null,2));}
+if(require.main===module){const adjoint=require("../../arithmetic/natural-adjoint"),out=[];for(let n=Number(process.argv[2]);n<=Number(process.argv[3]);n++)out.push(testOrder(n,adjoint));console.log(JSON.stringify(out,null,2));}
