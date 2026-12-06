@@ -1,0 +1,32 @@
+name: Prove quinary primitive cofactors and check all factorizations
+on:
+  push:
+    branches: [verification/w47-fibonacci-rectangle-kernel]
+    paths: ['.github/workflows/w47-quinary-primecert.yml']
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5972a66cf55a548291eb8201f6990e0b9c1439cf
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods
+      - name: Replay primality after checking every supplied product
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 5972a66cf55a548291eb8201f6990e0b9c1439cf
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp
+          mkdir receipt
+          cd receipt
+          gp --version 2>&1 | tee version.txt
+          python3 -I -u ../research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods/quinary-unresolved-primecert.py ../research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods/quinary-primitive-remainders.json | tee stdout.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: quinary-primitive-prime-certificates
+          path: receipt/
