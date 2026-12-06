@@ -1,0 +1,71 @@
+name: Produce sparse nine-site obstruction covers for all 111 four-colour roots
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/solver/sparse_root_certificate.py'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/solver/audit_sparse_root.py'
+      - '.github/workflows/w50-sparse-nine-root-covers.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w50-sparse-nine-root-covers
+  cancel-in-progress: false
+jobs:
+  roots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 230
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [0, 19, 38, 57, 76, 95]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/solver/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          repository: tharunekam/math-work
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: published
+          repository: alonamit1729/planar-distance-sets
+          ref: f60293a1805d5574a842e128c09d9d1d884dc78c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /seven-distances/fewdist.py
+      - name: Generate, minimize and independently audit every bound and embedding
+        shell: bash
+        env:
+          FIRST: ${{ matrix.first }}
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/sparse-venv"
+          source "$RUNNER_TEMP/sparse-venv/bin/activate"
+          python -m pip install -q 'python-sat==1.9.dev26' 'sympy==1.14.0'
+          mkdir certified
+          cp "prior/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv" certified/w50-models.tsv
+          echo '896a69a6ea5656afd626777fe93ea8d0ee627d71abfeddba020c6e11465fce4e  certified/w50-models.tsv' | sha256sum -c -
+          last=$(( FIRST+19 ))
+          if [ "$last" -gt 111 ]; then last=111; fi
+          python "driver/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/solver/sparse_root_certificate.py" certified published/seven-distances "$FIRST" "$last" 100000 | tee certified/search.log
+          python "driver/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/solver/audit_sparse_root.py" certified | tee certified/geometry-witness-audit.log
+          test "$(find certified -name 'certified-obstructions-*.json.gz' | wc -l)" -eq $(( 4*(last-FIRST) ))
+          (cd certified && sha256sum certified-obstructions-*.json.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nine-points-five-colours-roots-${{ matrix.first }}
+          path: certified/
+          if-no-files-found: error
+          retention-days: 90
