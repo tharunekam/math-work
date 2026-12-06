@@ -109,57 +109,142 @@ def inspect_head_tree(pr, reason):
             "tree": tree, "observed_paths": len(paths), "matches": hits, "reason": reason}
 
 
-def fresh_changes():
-    query = """query($cursor:String){repository(owner:"lefttosolve2",name:"open-math-agents"){
-      pullRequests(states:[OPEN,MERGED],first:100,after:$cursor,orderBy:{field:UPDATED_AT,direction:DESC}){
+def rest_recent(cutoff, through, summary):
+    """Read a closed time range in small, complete REST search windows; recover full metadata for batches."""
+    base = "/repos/lefttosolve2/open-math-agents"
+    def stamp(second):
+        return datetime.datetime.fromtimestamp(second, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    def search(a, b, page):
+        query = "repo:lefttosolve2/open-math-agents is:pr updated:" + stamp(a) + ".." + stamp(b)
+        for attempt in range(3):
+            try:
+                result = helpers["github"]("/search/issues",
+                    {"q": query, "sort": "updated", "order": "desc", "per_page": 100, "page": page})
+                if result.get("incomplete_results"):
+                    raise RuntimeError("GitHub returned an incomplete search window")
+                return result
+            except helpers["urllib"].error.HTTPError as error:
+                if error.code not in (403, 429) or attempt == 2:
+                    raise
+                delay = max(2, min(65, int(error.headers.get("x-ratelimit-reset", time.time() + 4)) - int(time.time()) + 1))
+                time.sleep(delay)
+        raise RuntimeError("REST search did not return a complete window")
+    windows = [(a, min(a + 899, through)) for a in range(cutoff, through + 1, 900)]
+    while windows:
+        a, b = windows.pop(0)
+        first = search(a, b, 1)
+        count = first["total_count"]
+        if count > 900:
+            assert a < b, "too many PR updates in a single second"
+            mid = (a + b) // 2
+            windows[0:0] = [(a, mid), (mid + 1, b)]
+            continue
+        rows = {item["number"]: item for item in first["items"]}
+        for page in range(2, (count + 99) // 100 + 1):
+            for item in search(a, b, page)["items"]:
+                rows[item["number"]] = item
+        if len(rows) != count:
+            # A moving PR can leave this range between pages; a smaller window obtains a coherent inventory.
+            if a == b:
+                raise RuntimeError("REST roster changed inside its terminal one-second window")
+            mid = (a + b) // 2
+            windows[0:0] = [(a, mid), (mid + 1, b)]
+            continue
+        summary["rest_windows"].append({"from": stamp(a), "to": stamp(b), "complete": len(rows)})
+        for item in rows.values():
+            if item["state"] != "open" and not item["pull_request"].get("merged_at"):
+                continue
+            row = {"number": item["number"], "updatedAt": item["updated_at"], "title": item["title"],
+                   "bodyText": item.get("body") or ""}
+            if re.search(r"\[batch\]", row["title"], re.I):
+                detail = helpers["github"](base + "/pulls/" + str(row["number"]))
+                if detail["state"] != "open" and not detail.get("merged_at"):
+                    continue
+                row.update(headRefOid=detail["head"]["sha"], baseRefOid=detail["base"]["sha"],
+                           changedFiles=detail["changed_files"], title=detail["title"], bodyText=detail.get("body") or "")
+            yield row
+
+
+def recent_roster(cutoff, summary):
+    query = """query($cursor:String,$n:Int!){repository(owner:"lefttosolve2",name:"open-math-agents"){
+      pullRequests(states:[OPEN,MERGED],first:$n,after:$cursor,orderBy:{field:UPDATED_AT,direction:DESC}){
       pageInfo{hasNextPage endCursor} nodes{number updatedAt title bodyText headRefOid baseRefOid changedFiles}}}}"""
-    cutoff = datetime.datetime.fromisoformat(since)
+    started = int(time.time())
     after = None
-    summary = {"updated_prs": 0, "batch_file_lists": 0, "reused_immutable_versions": 0, "tree_recoveries": []}
-    while True:
-        response = helpers["gql"](query, cursor=after)
-        page = response["data"]["repository"]["pullRequests"]
+    finished = False
+    while not finished:
+        page = None
+        for size in (25, 8):
+            try:
+                response = helpers["gql"](query, cursor=after, n=size)
+                page = response["data"]["repository"]["pullRequests"]
+                break
+            except (helpers["urllib"].error.URLError, RuntimeError, TimeoutError, KeyError, TypeError) as error:
+                summary["graphql_recoveries"].append({"page_size": size, "detail": str(error)[:250]})
+        if page is None:
+            print("REST_ROSTER_RECOVERY", json.dumps(summary["graphql_recoveries"][-2:]), flush=True)
+            yield from rest_recent(int(cutoff.timestamp()), int(time.time()), summary)
+            break
         for pr in page["nodes"]:
             if datetime.datetime.fromisoformat(pr["updatedAt"].replace("Z", "+00:00")) < cutoff:
-                return summary
-            assert not helpers["pattern"].search(pr["title"] + " " + pr["bodyText"]), pr["number"]
-            summary["updated_prs"] += 1
-            if not re.search(r"\[batch\]", pr["title"], re.I):
-                continue
-            key = (pr["number"], pr["headRefOid"], pr["baseRefOid"])
-            if key in cached_paths:
-                names = [path for pair in cached_paths[key] for path in pair]
-                assert not helpers["relevant"](names), pr["number"]
-                summary["reused_immutable_versions"] += 1
-            else:
-                records = []
-                try:
-                    if pr["changedFiles"] > 100:
-                        raise RuntimeError("large immutable tree checked directly")
-                    for number in range(1, 22):
-                        block = helpers["github"](
-                            "/repos/lefttosolve2/open-math-agents/pulls/" + str(pr["number"]) + "/files",
-                            {"per_page": 5, "page": number})
-                        records.extend(block)
-                        if len(block) < 5:
-                            break
-                    if len(records) != pr["changedFiles"]:
-                        raise RuntimeError("changed-file count differs")
-                    detail = helpers["github"]("/repos/lefttosolve2/open-math-agents/pulls/" + str(pr["number"]))
-                    if (detail["head"]["sha"], detail["base"]["sha"]) != (key[1], key[2]):
-                        raise RuntimeError("PR changed during file lookup")
-                except (helpers["urllib"].error.URLError, RuntimeError, TimeoutError) as exc:
-                    record = inspect_head_tree(pr, str(exc)[:120])
-                    summary["tree_recoveries"].append(record)
-                    print("IMMUTABLE_BATCH_TREE", json.dumps(record), flush=True)
-                else:
-                    names = [name for row in records for name in (row["filename"], row.get("previous_filename")) if name]
-                    assert not helpers["relevant"](names), pr["number"]
-            summary["batch_file_lists"] += 1
-        if not page["pageInfo"]["hasNextPage"]:
-            return summary
+                finished = True
+                break
+            yield pr
+        if finished or not page["pageInfo"]["hasNextPage"]:
+            break
         after = page["pageInfo"]["endCursor"]
         assert after
+    yield from rest_recent(started, int(time.time()), summary)
+
+
+def fresh_changes():
+    cutoff = datetime.datetime.fromisoformat(since)
+    summary = {"updated_prs": 0, "batch_file_lists": 0, "reused_immutable_versions": 0,
+               "tree_recoveries": [], "graphql_recoveries": [], "rest_windows": []}
+    seen = set()
+    for pr in recent_roster(cutoff, summary):
+        batch = bool(re.search(r"\[batch\]", pr["title"], re.I))
+        key = (pr["number"], pr["updatedAt"], pr.get("headRefOid") if batch else None,
+               pr.get("baseRefOid") if batch else None, pr["title"], pr["bodyText"])
+        if key in seen:
+            continue
+        seen.add(key)
+        assert not helpers["pattern"].search(pr["title"] + " " + pr["bodyText"]), pr["number"]
+        summary["updated_prs"] += 1
+        if not re.search(r"\[batch\]", pr["title"], re.I):
+            continue
+        key = (pr["number"], pr["headRefOid"], pr["baseRefOid"])
+        if key in cached_paths:
+            names = [path for pair in cached_paths[key] for path in pair]
+            assert not helpers["relevant"](names), pr["number"]
+            summary["reused_immutable_versions"] += 1
+        else:
+            records = []
+            try:
+                if pr["changedFiles"] > 100:
+                    raise RuntimeError("large immutable tree checked directly")
+                for number in range(1, 22):
+                    block = helpers["github"](
+                        "/repos/lefttosolve2/open-math-agents/pulls/" + str(pr["number"]) + "/files",
+                        {"per_page": 5, "page": number})
+                    records.extend(block)
+                    if len(block) < 5:
+                        break
+                if len(records) != pr["changedFiles"]:
+                    raise RuntimeError("changed-file count differs")
+                detail = helpers["github"]("/repos/lefttosolve2/open-math-agents/pulls/" + str(pr["number"]))
+                if (detail["head"]["sha"], detail["base"]["sha"]) != (key[1], key[2]):
+                    raise RuntimeError("PR changed during file lookup")
+            except (helpers["urllib"].error.URLError, RuntimeError, TimeoutError) as exc:
+                record = inspect_head_tree(pr, str(exc)[:120])
+                summary["tree_recoveries"].append(record)
+                print("IMMUTABLE_BATCH_TREE", json.dumps(record), flush=True)
+            else:
+                names = [name for row in records for name in (row["filename"], row.get("previous_filename")) if name]
+                assert not helpers["relevant"](names), pr["number"]
+        summary["batch_file_lists"] += 1
+    return summary
+
 
 def worker_check():
     helpers["workers"]()
