@@ -169,7 +169,7 @@ function thirdSaturation(source,image){
  return {rank,index:3**basis.length,local:primes,remaining:cand.length,lifts:checked.length,basis:basis.map(v=>v.a),gs:gs.map(P=>P.map(String)),roots:image.roots,author:image.author};
 }
 
-export {inputCurve,search,thirdImage,splitGraph,neighbours,secondSaturation,thirdSaturation};
+export {inputCurve,search,thirdImage,splitGraph,neighbours,secondSaturation,thirdSaturation,recordTable,gcd,root,model,halves,twoTorsionData,key,rat,parse,plusR,times};
 export async function records(directory){
  const meta=[{"name":"z2z6.html","bytes":6471,"gitBlob":"0d41f5ade3148cd456815ceb03e4fbe38ab13180"},{"name":"z2z6old5.html","bytes":160679,"gitBlob":"3411b84cca4e29ffc365487596a2a61c8e340fd8"},{"name":"z2z8.html","bytes":64631,"gitBlob":"8fbfdaa12a1e43abe7b9c40ab258f265ddbe2c79"}],out=[];
  for(const table of meta){let bytes;
