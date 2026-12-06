@@ -115,6 +115,9 @@ With \(t=1/2\) and \(I=1-H_2(1/4)\), a square-free graph has fewer than \(M(\gam
 
 ### Shattering and robustness under row edits
 
+Approximation of a set of bounded translate VC dimension by a union of subgroup cosets is an established arithmetic regularity theorem. Alon, Fox and Zhao prove it for all finite abelian groups of bounded exponent, with index at most \(\varepsilon^{-d-o(1)}\) for fixed exponent and VC dimension \(d\) as \(\varepsilon\) tends to zero. The binary argument below gives explicit dependence on growing \(d\) and combines it with square-freeness of the cube. [Alon, Fox and Zhao, Theorem 1.1](https://web.math.princeton.edu/~nalon/PDFS/arithregbip3.pdf)
+
+
 Let \(d\) be the VC dimension of the family of translates of \(f\). For \(0<h\le1\),
 \[
  D_f(h)\le 2d\log_2\!\bigl(\mathrm e(1+3/h)\bigr).
