@@ -7,6 +7,7 @@ out=$(mktemp -d)
 cp "$catalog"/*.lean "$out/"
 python3 -I "$catalog/generate-residue-instances.py" "$catalog/descending-residue-trees.json" "$out"
 python3 -I "$catalog/generate-core-coprime.py" "$catalog/descending-residue-trees.json" "$out"
+python3 -I "$catalog/split-core-sharp.py" "$catalog/CoreSharp$k.lean" "$out"
 cd "$out"
 export LEAN_PATH="$out:${LEAN_PATH:-}"
 lean --version
@@ -20,7 +21,8 @@ build() {
   if grep -En '(warning|error)(\([^)]*\))?:|sorryAx' "$unit.log"; then exit 1; fi
   echo "accepted $unit"
 }
-for unit in CoreResidueCover CheckedRanges CoreResidualArithmetic CoreCandidateCatalog CoreDirectCoprimeRows CorePigeon CoreSmallObstruction "CoreSharp$k"; do build "$unit"; done
+for unit in CoreResidueCover CheckedRanges CoreResidualArithmetic CoreCandidateCatalog CoreDirectCoprimeRows CorePigeon CoreSmallObstruction; do build "$unit"; done
+while IFS= read -r unit; do build "$unit"; done <"CoreSharp$k-order.txt"
 while IFS= read -r unit; do
   if [[ $unit == Catalog"$k"Parity* ]]; then build "$unit"; fi
 done <graph-order.txt
