@@ -74,8 +74,11 @@ private theorem rotation_outside {n : ℕ} (hn : 2 < n) :
   let : Fact (1 < n) := ⟨by omega⟩
   rintro ⟨k,hk⟩
   have eh := congrArg (fun g : SL(2,ZMod n) => (g : Matrix (Fin 2) (Fin 2) (ZMod n)) 1 0) hk
-  change (((trn n)^k : SL(2,ZMod n)) : Matrix (Fin 2) (Fin 2) (ZMod n)) 1 0 = (1 : ZMod n) at eh
-  exact zero_ne_one ((pow_coordinates n k).2.symm.trans eh)
+  have hs : ((rot n : SL(2,ZMod n)) : Matrix (Fin 2) (Fin 2) (ZMod n)) 1 0 = 1 := by
+    change (Int.castRingHom (ZMod n))
+      ((ModularGroup.S : Matrix (Fin 2) (Fin 2) ℤ) 1 0) = 1
+    norm_num [ModularGroup.S]
+  exact zero_ne_one ((pow_coordinates n k).2.symm.trans (eh.trans hs))
 
 private theorem neg_one_outside {n : ℕ} (hn : 2 < n) :
     -(1 : SL(2,ZMod n)) ∉ Subgroup.zpowers (trn n) := by
