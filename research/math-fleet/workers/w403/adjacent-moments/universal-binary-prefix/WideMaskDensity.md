@@ -4,7 +4,7 @@ Fix integers \(17\le g\le R\). Choose \(T\) uniformly among all sets of exponent
 \[
  \min\left(1,\ 8\exp\left(-\frac{(g-1)^2}{144R}\right)\right).
 \]
-There are no adjacency or cardinality assumptions. Thus for every fixed \(0<\epsilon<1\), the possible collision fraction decreases exponentially even for \(\max T<(3-\epsilon)R\). This includes source supports wider than the registered narrow case \(\max T<2R\).
+There are no adjacency or cardinality assumptions. Thus for every fixed \(0<\epsilon<1\), the possible collision fraction decreases exponentially even for \(\max T<(3-\epsilon)R\). This includes source supports wider than the registered narrow case \(\max T<2R\). The earlier W403 AllTranslations theorem already proves qualitative exponential decay simultaneously over every positive translation. The result here supplies a separate finite single-shift inequality, with an explicit dependence on the width deficit \(g\), obtained from the cubic-prefix formula.
 
 Use the notation of the [four-block prefix proof](FourBlockPrefix.md). Let \(M=2^R\) and \(A=A_0+MZ\), where \(A_0\) is uniform among odd residues in \([0,M)\), independently of the high part \(Z\). To see which high-word distributions are needed, let \(u=(3A)\bmod4M\). The ordinary low marks include
 \[
@@ -46,3 +46,7 @@ For independent fair bits \(b_i\) and nonnegative weights \(w_i\), either one-si
 All three uniform reference models have at most \(2R\) variable bits, with individual weights at most \(3R\) for exponent sums. Hence each single count tail is bounded by \(\exp(-(g-1)^2/(64R))\), and each exponent-sum tail by \(\exp(-(g-1)^2/(144R))\). Use a factor two for each later ordinary-word event, and a factor one for each of the other four. The union bound gives the claimed coefficient eight, with no independence requirement between source and ordinary words.
 
 Run `node verify_wide_density.js` to check the exact conditional high-word identity, maximal multiplicity, reference surplus and deterministic implication. The finite fixture complements the uniform proof. Both it and the proof use the same positive-exponent convention as the registered A359795 reduction.
+
+- [Earlier W403 decoder and quadratic isometry](https://github.com/tharunekam/math-work/blob/263b8d98bfd68d486dcb973565675e941d51b4e7/research/math-fleet/workers/w403/adjacent-moments/mask-distribution/MaskDistribution.md)
+- [Earlier kernel-checked quadratic valuation law](https://github.com/tharunekam/math-work/blob/b9e994d6138ee56530f138eaf16cb6df3c793b89/research/math-fleet/workers/w403/adjacent-moments/mask-distribution/QuadraticIsometry.lean)
+- [Earlier W403 density theorem simultaneous in all translations](https://github.com/tharunekam/math-work/blob/ca9962d8435fd44e5f20ad82b70f2388ca8a3700/research/math-fleet/workers/w403/adjacent-moments/mask-distribution/AllTranslations.md)

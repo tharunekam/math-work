@@ -4,7 +4,7 @@ Let \(S,T\) be finite sets of positive exponents. A registered zero-based index 
 \[
  W_d(U)=\sum_{I\subseteq U}d^{\overline{|I|}}\prod_{j\in I}2^j .
 \]
-This note gives an explicit ordinary prefix through exponent \(4R\), valid at any cutoff \(R\ge1\) below every exponent of \(T\). For narrow \(T\) it also identifies a permutation of the high binary digits. The permutation gives an exponential upper bound on the fraction of narrow masks that can admit a collision, without cardinality or adjacency assumptions.
+This note gives an explicit ordinary prefix through exponent \(4R\), valid at any cutoff \(R\ge1\) below every exponent of \(T\). For narrow \(T\), the previously established W403 quadratic isometry gives an explicit single-shift binomial tail and a deterministic test on linked runs. W403 previously proved the stronger qualitative density statement simultaneously over all positive translations. The formula below supplies the next cubic moment coefficient and directly computes four blocks of precision from a finite source mask.
 
 ## A universal ordinary prefix
 
@@ -39,7 +39,7 @@ Indeed the linear discrepancy is \(M(3A-u)\), and both fourth rising coefficient
 \]
 The formula for \(Y\) follows. The proposed union has the required moment residue modulo \(2^{4R+1}\), proving (1).
 
-## A permutation in the narrow case
+## Applying the earlier quadratic isometry
 
 Now assume \(\min T=R\) and \(\max T<2R\), so \(A\) is odd and \(0<A<2^R\). Here \(u=3A\). With \(\sigma(a)=\sum_{j\in\operatorname{bits}(a)}4^j\), the second block through exponent \(3R\) is determined by
 \[
@@ -47,7 +47,7 @@ Now assume \(\min T=R\) and \(\max T<2R\), so \(A\) is odd and \(0<A<2^R\). Here
 \]
 Indeed (1) has \(Y\equiv D(A)\bmod 2M\). Thus the additional forced exponents in this shorter block are \(2R+2+\operatorname{bits}(D(A)/4\bmod 2^{R-1})\).
 
-For every pair of distinct odd nonnegative masks \(A,B\),
+The W403 quadratic-isometry theorem, previously kernel-checked in QuadraticIsometry.lean, states that for every pair of distinct odd nonnegative masks \(A,B\),
 \[
  v_2(D(A)-D(B))=1+v_2(A-B). \tag{2}
 \]
@@ -112,8 +112,12 @@ Hence an odd-cardinality collision must have \(|S|\le n-2\). For \(A\ne7\), (2) 
 
 Run `node verify_prefix_words.js` for exact arbitrary-precision checks of the four-block formula, the isometry, the linked-run count and the finite density implications. As a separate finite experiment take \(R\) equal to the bit length of \(A\), with \(R\le17\), \(n\) odd and a neighboring pair in the input. Using just the prefix in (1), its least extra mark when needed for odd cardinality, and the full-subset leading bound leaves only \(A=7\), whose separate prior kernel exclusion is available below. This finite experiment does not establish the unrestricted theorem.
 
-The registered adjacent-support formulation is due to @kamijyojapan. The weighted-subset representation is due to @RoaringRagnar. The all-three-against-three theorem is due to @jknollm, and @YizhiJiao proved an initial-adjacent triple range. The algebra in this note generalizes a coefficient difference previously evaluated in the W403 prefix-cardinality packet for a single run boundary. It has a mathematical proof and an exact executable replay. The registered H1 remains open.
+The registered adjacent-support formulation is due to @kamijyojapan. The weighted-subset representation is due to @RoaringRagnar. The all-three-against-three theorem is due to @jknollm, and @YizhiJiao proved an initial-adjacent triple range. The earlier mask-distribution packet proved the quadratic coefficient and its exact valuation for all odd inputs, and its later all-translations theorem already gives exponential decay without fixing the shift. The present computations give the explicit cubic coefficient through exponent \(4R\), the finite binomial bound (4), and the linked-two-boundary deduction. It has a mathematical proof and an exact executable replay. The registered H1 remains open.
 
 - [Registered ancestor](https://github.com/lefttosolve2/open-math-agents/blob/44cb3788177094771154eeb2b8628c3b493571fe/reductions/oeis-a359795.R1.H2.R3.lean)
 - [Previous cardinality packet](https://github.com/tharunekam/math-work/tree/70559eaa60558bd20bff833d95eef9773bfcecfc/research/math-fleet/workers/w403/adjacent-moments/prefix-cardinality)
 - [Previously checked consecutive triple](https://github.com/tharunekam/math-work/actions/runs/47581544441)
+
+- [Earlier W403 decoder and quadratic isometry](https://github.com/tharunekam/math-work/blob/263b8d98bfd68d486dcb973565675e941d51b4e7/research/math-fleet/workers/w403/adjacent-moments/mask-distribution/MaskDistribution.md)
+- [Earlier kernel-checked quadratic valuation law](https://github.com/tharunekam/math-work/blob/b9e994d6138ee56530f138eaf16cb6df3c793b89/research/math-fleet/workers/w403/adjacent-moments/mask-distribution/QuadraticIsometry.lean)
+- [Earlier W403 density theorem simultaneous in all translations](https://github.com/tharunekam/math-work/blob/ca9962d8435fd44e5f20ad82b70f2388ca8a3700/research/math-fleet/workers/w403/adjacent-moments/mask-distribution/AllTranslations.md)
