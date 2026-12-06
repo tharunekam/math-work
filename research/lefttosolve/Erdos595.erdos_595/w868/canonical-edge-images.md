@@ -1,0 +1,41 @@
+# A canonical Ramsey obstruction for triangle systems on ordered tuples
+
+Let $[L]^t$ denote the strictly increasing $t$-tuples in a linear order $L$, for a positive integer $t$. For every map $f:[\mathbb N]^t\to E(G)$ into the edges of a simple $K_4$-free graph, some infinite $H\subseteq\mathbb N$ has triangle-free edge image $f[[H]^t]$. The map may identify labels. The triangle-free assertion concerns the subgraph consisting of the image edges.
+
+There is also a uniform finite statement. For specified $m,t$, put $b=\max(m,6t)$ and $q=\operatorname{Bell}(2\binom{2t}{t})$. Take $N$ large enough that every $q$-coloring of the $2t$-subsets of $[N]$ has a homogeneous $(b+2t)$-element subset. For every $f:[[N]]^t\to E(G)$ as above, some $m$-element set has triangle-free edge image. Here $[[N]]^t$ means the $t$-subsets of the ordered set of $N$ indices.
+
+In particular, fix **any** realizable order pattern $P$ of three distinct $t$-tuples, allowing shared coordinates. Requiring a triangle on the images of every ordered copy of $P$ on all $t$-subsets of $[N]$ is impossible when $m=3t$ and $N$ satisfies the bound above. Indeed every $m$-element subset admits a copy of $P$. This rules out using such a pattern to meet the finite realizability hypothesis in Erdős 595.
+
+## An indiscernible diagram of endpoints
+
+Orient each image edge arbitrarily, giving each tuple two named endpoints. Color each $2t$-element coordinate set by the equality partition of the two endpoints of each of its $t$-subsets, listing those $t$-subsets in order. There are at most $q$ colors. Ramsey’s theorem gives an infinite homogeneous set in the infinite statement. For the finite statement, find the homogeneous set of size $b+2t$ and retain its first $b$ coordinates. For two label tuples in the retained segment, pad their coordinate union of size $s$ with $2t-s$ elements after the segment. The homogeneous color therefore determines every endpoint equality from the order type of the pair of tuples, including overlaps. The same padding works on the infinite homogeneous set, beyond any fixed pair.
+
+Transfer this equality table to all increasing $t$-tuples of rationals. On formal endpoints $(u,i)$, with $i\in\{0,1\}$, declare two endpoints equivalent if the table gives equality for their union order type and their two endpoint indices. This is an equivalence relation. Reflexivity, symmetry and transitivity can be checked on at most three tuples, whose at most $3t$ coordinates fit inside the retained segment. Take the equivalence classes as vertices of a graph and join the two endpoints of each label tuple. These edges have distinct endpoints. If four classes formed a clique, choose six label tuples supplying its six edges. Their at most $6t$ coordinates can be embedded into the retained segment. All equivalences and inequivalences there agree with the table, giving an actual four-clique in $G$. The rational graph is therefore $K_4$-free. Every order automorphism of the rationals acts on its vertices and respects its two endpoint maps $e_0,e_1$.
+
+## Identifying the two endpoint orbits
+
+For either endpoint map $e_i$ call coordinate $j$ essential if changing that coordinate alone can change $e_i$. Among pairs of tuples differing in that single coordinate, the order type depends only on which coordinate value is larger. Interchanging the two tuples preserves equality, so essentiality means that **every** such change changes $e_i$.
+
+For this map the following criterion holds. Two tuples have equal image exactly when their essential coordinates agree at every essential position. For sufficiency, join two tuples by first lowering differing coordinates to their componentwise minimum, from left to right, and then raising them to the target, from right to left. Every intermediate tuple is increasing, and only inessential coordinates change.
+
+For necessity, suppose two endpoint values agree, even if they belong to different endpoint maps. Every essential coordinate value of the first tuple must appear in the second tuple. If it were absent, an order automorphism could move just that value while fixing every other coordinate in their union. This would change the first endpoint while fixing the second, contradicting their equality and equivariance. If that value occurred at an inessential position of the second tuple, change that position to a fresh rational in its gap. The endpoint remains fixed, reducing to the contradiction just proved. Interchanging the endpoints shows that their sets of essential coordinate values coincide. For one map the increasing order then gives the required coordinatewise agreement.
+
+Each endpoint range is one orbit, because the order automorphism group acts transitively on increasing $t$-tuples. If the ranges are disjoint, every label edge joins the two ranges and the image is bipartite. Otherwise they are equal. The essential-position sets of the two maps then have equal size $s$, and each common orbit element is identified uniquely by its increasing $s$-tuple of essential values. Every such $s$-tuple occurs by density and the absence of endpoints in the rationals. The two identifications agree by the cross-map necessity argument. The case $s=0$ would make both endpoints the same constant, contrary to looplessness.
+
+## A single pair order type
+
+Under this identification a label edge is a pair of two fixed coordinate subtuples of its underlying $t$-tuple. Consequently its two ends have a single pair order type after orienting them by lexicographic order. Conversely every pair of rational $s$-tuples of that type is an edge, by order homogeneity.
+
+Suppose $A<B<C$ lexicographically form a triangle. Each of $(A,B),(B,C),(A,C)$ has the same pair type. An order automorphism sending $(A,C)$ to $(A,B)$ sends the intermediate tuple $B$ to some $D$ with $A<D<B$. Both $(A,D)$ and $(D,B)$ have the edge type. For each coordinate $i$, the comparisons of $A_i$ with $D_i$ and of $D_i$ with $B_i$ agree. Thus $D_i$ lies between $A_i$ and $B_i$ in either direction. For every $j$, the two latter values compare identically with $C_j$, because $(A,C)$ and $(B,C)$ have the same type. Hence $D_i$ makes that same comparison with $C_j$. This holds for all $i,j$, so $(D,C)$ has the edge type and is an edge. The four distinct tuples $A,D,B,C$ now form a forbidden clique.
+
+The rational image is therefore triangle-free in either orbit case. An image triangle on the retained original homogeneous set would transfer back to the rational graph by the order type of its three witness tuples. This proves both statements.
+
+## Testing a positive infinite partition theorem
+
+In Péter Komjáth’s *Constructions of infinite graphs with Ramsey property*, Theorem 2 gives a monochromatic order-preserving copy of any prescribed partition of a finite ordered set into disjoint $t$-tuples under a coloring of $[\kappa^+]^t$ with $\kappa$ colors. Theorem 8 uses such a pattern to force monochromatic directed cycles under vertex coloring. For its directed triangles, the construction takes $a=2$, $b=4$, and $t=2N+1\ge23$. In its relation $R^h$, the first tuple’s coordinate $h$ is followed by the second tuple’s coordinate zero, and the tuples subsequently interleave. The $R^2$ pairs point backward and the $R^4$ pairs forward. [Komjáth, Theorem 2, Lemma 4 and Theorem 8](https://doi.org/10.1002/jgt.22539)
+
+Here is an explicit finite obstruction to using the directed cycle vertices as edge labels. For $0\le s\le10$, take $X_s=\{10j+7s:0\le j<t\}$. For $i=0,1,2,3$ consider the two triples
+
+$$ (X_i,X_{i+4},X_{i+7}),\qquad (X_{i+1},X_{i+4},X_{i+7}). $$
+
+The successive shifts are 28 and 21 in the first triple, and 21 and 21 in the second. Each is strictly between 20 and 30, giving $R^2$. The outer shifts are 49 and 42, strictly between 40 and 50, giving $R^4$. All eight triples are therefore directed triangles in the published graph. If all eight were represented as graph triangles, the two common sides in each pair would uniquely determine the remaining side. Thus $e(X_i)=e(X_{i+1})$ for $i=0,1,2,3$. But the first required triangle contains both $e(X_0)$ and $e(X_4)$, which must be distinct. This particular instance has no realization in any simple host, even with no restriction on its clique size.
