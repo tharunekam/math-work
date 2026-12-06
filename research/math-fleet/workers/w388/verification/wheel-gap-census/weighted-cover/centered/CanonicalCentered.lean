@@ -8,6 +8,8 @@ All primes through 29 use the center of the 335-point interval. The sole prime
 in (167,173] shows why a short-radius hypothesis is needed in the converse.
 -/
 
+set_option maxRecDepth 65536
+
 namespace WheelCentered
 
 theorem to_canonical {x L y : ℕ} (h : covered y L x) :
@@ -46,13 +48,13 @@ private def witnesses : List ℕ :=
   [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173]
 
 private theorem prime_list :
-    witnesses.all (fun p => decide (p ≤ 173 ∧ p.Prime)) = true := by decide
+    witnesses.all (fun p => decide (p ≤ 173 ∧ p.Prime)) = true := by decide +kernel
 
 private theorem centered_list :
-    (List.range 30).all (fun p => offset p == 0) = true := by decide
+    (List.range 30).all (fun p => offset p == 0) = true := by decide +kernel
 
 private theorem cover_list : (List.range 335).all (fun i =>
-    witnesses.any (fun p => (i+1)%p == residue p % p)) = true := by decide
+    witnesses.any (fun p => (i+1)%p == residue p % p)) = true := by decide +kernel
 
 theorem concrete_centered_cover : covered 29 167 173 := by
   refine ⟨residue, ?_, ?_⟩
@@ -72,7 +74,7 @@ theorem concrete_centered_cover : covered 29 167 173 := by
 theorem only_one_prime_above_radius {p : ℕ} (lo : 167 < p) (hi : p ≤ 173) (hp : p.Prime) :
     p = 173 := by
   have all : (List.range 174).all (fun q => decide (167 < q → q.Prime → q=173)) = true := by
-    decide
+    decide +kernel
   have test := List.all_eq_true.mp all p (List.mem_range.mpr (by omega))
   exact (of_decide_eq_true test) lo hp
 
