@@ -87,9 +87,14 @@ function dimension(n,cut,statistics){
    let all=q(0);for(let m=0;2*m<=k;m++)all=add(all,mul(preciseRoot(div(paired[m],f[2*m])),non[k-2*m]));
    if(le(all,c[k]))c[k]=all;
  }
- const v=Array.from({length:4},()=>[]);
+ const cost=statistics.tagged ? require('./natural-wick-tags').buildCosts({
+    cut,n,f,c,non,statistics,op,inv,paired,q,mul,le,div,preciseRoot,add,power
+  }) : ((t,k)=>mul(power(inv,t),c[k-t]));
+ const v=Array.from({length:4},()=>[]), diff=Array.from({length:3},()=>[]);
  for(let r=0;r<=3;r++)for(let k=0;k<=cut;k++){
-   let value=q(0);for(let j=1;j<=k;j++)value=add(value,mul(choose(r+j-1,j),power(inv,j),c[k-j]));v[r][k]=value;
+   let value=q(0);for(let j=1;j<=k;j++)value=add(value,mul(choose(r+j-1,j),cost(j,k)));v[r][k]=value;
+   if(statistics.tagged && r>0&&r<=2&&k>0){let d=q(0);
+     for(let j=0;j<k;j++)d=add(d,mul(2,choose(r+j,j),cost(j+1,k)));diff[r][k]=d;}
  }
  function tail(r){
   const first=cut+1,aug=q(2*r*r,n),tr=add(1,aug),lambda=add(root,aug),ratio=mul(q(n,n-r),lambda);
@@ -101,17 +106,22 @@ function dimension(n,cut,statistics){
  for(let r=1;r<=2;r++){
   const low=corrected_low(n,r,A,entry,statistics);
    const cubic=corrected_cubic(n,r,A,statistics);
-   let shift=low.shift,half=low.half;const adjacent=sqrtup(div(mul(2,entry),n));
+   let shift=low.shift,half=low.half,half3=q(0);const adjacent=sqrtup(div(mul(2,entry),n));
   for(let k=3;k<=cut;k++){
     const v0=v[r][k];
     const oldChange=mul(f[k],add(mul(sub(A[k+r],A[k]),power(c[k],2)),mul(A[k+r],add(mul(2,c[k],v0),power(v0,2)))));shift=add(shift,k===3 && le(cubic.shift,oldChange)?cubic.shift:oldChange);
-    if(k){const oldHalf=div(mul(f[k],A[k+r],add(c[k],v0),adjacent,add(c[k-1],v[r+1][k-1])),2);half=add(half,k===3 && le(cubic.half,oldHalf)?cubic.half:oldHalf);}
+    if(k){const coarse=mul(adjacent,add(c[k-1],v[r+1][k-1]));
+      const taggedLeft=statistics.tagged ? diff[r][k] : coarse;
+      const left=le(taggedLeft,coarse)?taggedLeft:coarse;
+      const oldHalf=div(mul(f[k],A[k+r],add(c[k],v0),left),2);
+      const part=k===3 && le(cubic.half,oldHalf)?cubic.half:oldHalf;
+      if(k===3)half3=part;
+      half=add(half,part);
+    }
   }
   if (r===2 && statistics.site) {
    const before=corrected_low(n,2,A,entry,statistics).half;
-   const exact3=corrected_cubic(n,2,A,statistics).half;
-   const generic3=div(mul(f[3],A[5],add(c[3],v[2][3]),adjacent,add(c[2],v[3][2])),2);
-   const previous=add(before,le(exact3,generic3)?exact3:generic3);
+   const previous=add(before,half3);
    const L=q(statistics.rowUpperUnits,1000), b=entry;
    const raw=statistics.site;
    if(raw.order!==n)throw Error('geometry order mismatch');
