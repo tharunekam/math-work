@@ -46,7 +46,7 @@ theorem by_single {word point b : Nat} (child : Local 23 (word ^^^ 2^point) b) :
 inductive Rule where
   | population
   | single (point child : Nat)
-  | progression (start step zero one two three : Nat)
+  | progression (start step child₀ child₁ child₂ child₃ : Nat)
 deriving Inhabited
 
 structure Entry where
@@ -99,13 +99,13 @@ theorem sound (table : Nat → Entry) (length : Nat)
           Earlier table i t ((table i).word ^^^ 2^(a+2*d)) (table i).bound ∧
           Earlier table i h ((table i).word ^^^ 2^(a+3*d)) (table i).bound :=
         of_decide_eq_true (by simpa only [validAt,branch] using cert)
-      obtain ⟨pos,room,zero,one,two,three⟩ := facts
+      obtain ⟨pos,room,h₀,h₁,h₂,h₃⟩ := facts
       have child {k word : Nat} (ref : Earlier table i k word (table i).bound) :
           Local 23 word (table i).bound := by
         have prior := ih k ref.1 (Nat.lt_trans ref.1 inside)
         rw [ref.2.1] at prior
         intro s free supported
         exact Nat.le_trans (prior s free supported) ref.2.2
-      exact by_progression pos room (child zero) (child one) (child two) (child three)
+      exact by_progression pos room (child h₀) (child h₁) (child h₂) (child h₃)
 
 end Erdos142Interval90.SuffixSearch.LocalTrace
