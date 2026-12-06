@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import {physicalWords} from '../census/physical_words.mjs';
 import {numericTriple} from './prefix_maxima.mjs';
 import {exactCap23} from './raw_split.mjs';
+import {optimalCover} from './masked_partition_prices.mjs';
 import {prefixPrices} from './partition_prices.mjs';
 
 const read = name => readFileSync(new URL(name, import.meta.url));
@@ -14,32 +15,7 @@ const capacities = JSON.parse(read('../census/maxima-through-45.json')).caps;
 const small = exactCap23().subarray(0,2**20);
 const oldPrices = prefixPrices(capacities);
 const banned = numericTriple();
-const powers = Array.from({length:46}, (_,i) => 2**i);
-
-function cover(mask, recover) {
-  const word = mask + (2**23-1)*2**22;
-  const shifted = Uint32Array.from({length:45}, (_,i) => Math.floor(word / powers[i]));
-  const cost = new Uint8Array(46), last = new Uint8Array(46), count = new Uint8Array(46);
-  for (let end=1; end<=45; end++) {
-    let best=46, fewest=46;
-    for (let size=1; size<=end; size++) {
-      const start=end-size;
-      const price = size<=20 ? small[shifted[start] & (powers[size]-1)] : capacities[size];
-      const trial = cost[start]+price, pieces = count[start]+1;
-      if (trial < best || (trial===best && pieces<fewest)) {
-        best=trial;
-        fewest=pieces;
-        last[end]=size;
-      }
-    }
-    cost[end]=best;
-    count[end]=fewest;
-  }
-  if (!recover) return cost[45];
-  const parts=[];
-  for (let end=45; end>0; end-=last[end]) parts.push(last[end]);
-  return parts.reverse();
-}
+const cover=(mask,recover) => optimalCover(mask,recover,small,capacities);
 
 // Reverse each 45-site word before applying the first-half geometric convention.
 const reverse15 = new Uint16Array(32768);

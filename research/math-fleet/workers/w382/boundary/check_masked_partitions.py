@@ -4,47 +4,13 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
-import shutil
 import sys
 
-HERE = Path(__file__).resolve().parent
-CENSUS = HERE.parent / "census"
-sys.path.insert(0, str(CENSUS))
-from accepted_capacities import restore_capacities
-from native_project import configure
-from rank20_kernel import restore_twenty
+from masked_partition_project import HERE, fold, prepare
 
 SPACE = "Erdos142Interval90.MaskedPartition.Table"
-build, prior, lean = (Path(a).resolve() for a in sys.argv[1:])
-stock, version, restore = configure(build, prior, lean)
-caps = restore_capacities(build, version)["capacities"]
-sources = [HERE, CENSUS] + [HERE.parent / p for p in ("lean","forest","unit","extrema","affine","joins","halves")]
-staged = set()
-
-
-def copy(name):
-    if name in staged or name in stock.BASE or name == "Std":
-        return
-    staged.add(name)
-    origin = next(p for folder in sources if (p := folder/(name+".lean")).is_file())
-    shutil.copyfile(origin, build/origin.name)
-    for dep in stock.imports(origin):
-        copy(dep)
-
-
-def emit(name, imports, lines):
-    header = ["import "+mod for mod in imports] + ["","namespace "+SPACE,
-        "open FourTermInterval FourTermInterval.Extrema FourTermInterval.Capped FourTermInterval.GroupedMask",
-        "open Erdos142Interval90.MaskedPartition Erdos142Interval90.LongCapacity Erdos142Interval90.Boundary",
-        "set_option maxRecDepth 65536","set_option maxHeartbeats 0",""]
-    (build/(name+".lean")).write_text("\n".join(header+lines+["end "+SPACE,""]),
-                                     encoding="utf-8", newline="\n")
-    stock.kernel(build,name)
-
-
-copy("MaskedPartition")
-restore("MaskedPartition")
-small = restore_twenty(build,version)
+build,prior,lean = (Path(a).resolve() for a in sys.argv[1:])
+stock,version,caps,small,emit = prepare(build,prior,lean,"MaskedPartition",SPACE)
 folder = HERE/"matrix/central-compatibility"
 manifest = json.loads((folder/"masked-partitions.json").read_bytes())
 raw = (folder/"masked-partitions.tsv").read_bytes()
@@ -97,13 +63,6 @@ def group(i):
 
 with ThreadPoolExecutor(max_workers=2) as pool:
     groups = list(pool.map(group,range((len(rows)+95)//96)))
-
-
-def fold(values, combine):
-    if len(values) == 1:
-        return values[0]
-    mid = len(values)//2
-    return combine(fold(values[:mid],combine),fold(values[mid:],combine))
 
 
 root = base+"Complete"
