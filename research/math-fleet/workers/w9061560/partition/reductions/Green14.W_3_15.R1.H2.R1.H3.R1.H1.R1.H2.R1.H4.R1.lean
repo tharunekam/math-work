@@ -7,7 +7,8 @@ The four obligations partition the first red site among the even cells 56
 through 82, with one further profile when all these cells are blue. Cases of
 comparable verified tree size are grouped. Each obligation produces a complete
 red triple or blue progression of length fifteen on 218 cells. The endpoint
-argument adapts @minimumnz's registered first-red proof.
+argument adapts @minimumnz's registered first-red proof. The immediate P110
+parent reduction is by @gw2dzs2c2b-oss.
 https://github.com/lefttosolve2/open-math-agents/blob/eb5087d11701505e9f505648947bec3ac412dfe2/proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3.lean
 -/
 
@@ -17,9 +18,7 @@ def H1 : Prop :=
   ∀ c : Nat → Bool,
     c 108 = true → c 110 = true → c 97 = false → c 103 = false → c 109 = false → c 217 = false →
     ((c 56 = true) ∨
-     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = true) ∨
-     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = false ∧ c 72 = false ∧ c 74 = false ∧ c 76 = true) ∨
-     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = false ∧ c 72 = false ∧ c 74 = false ∧ c 76 = false ∧ c 78 = false ∧ c 80 = true)) →
+     (c 56 = false ∧ c 58 = false ∧ c 60 = true)) →
     ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14) * d < 218 ∧
       ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a + t.val * d) = b
 
@@ -27,17 +26,18 @@ def H2 : Prop :=
   ∀ c : Nat → Bool,
     c 108 = true → c 110 = true → c 97 = false → c 103 = false → c 109 = false → c 217 = false →
     ((c 56 = false ∧ c 58 = true) ∨
-     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = true) ∨
-     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = false ∧ c 72 = false ∧ c 74 = false ∧ c 76 = false ∧ c 78 = true)) →
+     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = true)) →
     ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14) * d < 218 ∧
       ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a + t.val * d) = b
 
 def H3 : Prop :=
   ∀ c : Nat → Bool,
     c 108 = true → c 110 = true → c 97 = false → c 103 = false → c 109 = false → c 217 = false →
-    ((c 56 = false ∧ c 58 = false ∧ c 60 = true) ∨
-     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = true) ∨
+    ((c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = true) ∨
+     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = true) ∨
      (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = false ∧ c 72 = false ∧ c 74 = true) ∨
+     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = false ∧ c 72 = false ∧ c 74 = false ∧ c 76 = false ∧ c 78 = true) ∨
+     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = false ∧ c 72 = false ∧ c 74 = false ∧ c 76 = false ∧ c 78 = false ∧ c 80 = true) ∨
      (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = false ∧ c 72 = false ∧ c 74 = false ∧ c 76 = false ∧ c 78 = false ∧ c 80 = false ∧ c 82 = true) ∨
      (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = false ∧ c 72 = false ∧ c 74 = false ∧ c 76 = false ∧ c 78 = false ∧ c 80 = false ∧ c 82 = false)) →
     ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14) * d < 218 ∧
@@ -46,9 +46,10 @@ def H3 : Prop :=
 def H4 : Prop :=
   ∀ c : Nat → Bool,
     c 108 = true → c 110 = true → c 97 = false → c 103 = false → c 109 = false → c 217 = false →
-    ((c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = true) ∨
-     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = true) ∨
-     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = false ∧ c 72 = true)) →
+    ((c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = true) ∨
+     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = true) ∨
+     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = false ∧ c 72 = true) ∨
+     (c 56 = false ∧ c 58 = false ∧ c 60 = false ∧ c 62 = false ∧ c 64 = false ∧ c 66 = false ∧ c 68 = false ∧ c 70 = false ∧ c 72 = false ∧ c 74 = false ∧ c 76 = true)) →
     ∃ (b : Bool) (a d : Nat), 0 < d ∧ a + (if b then 2 else 14) * d < 218 ∧
       ∀ t : Fin 15, t.val ≤ (if b then 2 else 14) → c (a + t.val * d) = b
 
@@ -116,41 +117,41 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H
     | true => exact h2 c e108 e110 e97 e103 e109 e217 (Or.inl ⟨x56, x58⟩)
     | false =>
       cases x60 : c 60 with
-      | true => exact h3 c e108 e110 e97 e103 e109 e217 (Or.inl ⟨x56, x58, x60⟩)
+      | true => exact h1 c e108 e110 e97 e103 e109 e217 (Or.inr ⟨x56, x58, x60⟩)
       | false =>
         cases x62 : c 62 with
-        | true => exact h3 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inl ⟨x56, x58, x60, x62⟩))
+        | true => exact h2 c e108 e110 e97 e103 e109 e217 (Or.inr ⟨x56, x58, x60, x62⟩)
         | false =>
           cases x64 : c 64 with
-          | true => exact h4 c e108 e110 e97 e103 e109 e217 (Or.inl ⟨x56, x58, x60, x62, x64⟩)
+          | true => exact h3 c e108 e110 e97 e103 e109 e217 (Or.inl ⟨x56, x58, x60, x62, x64⟩)
           | false =>
             cases x66 : c 66 with
-            | true => exact h4 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inl ⟨x56, x58, x60, x62, x64, x66⟩))
+            | true => exact h4 c e108 e110 e97 e103 e109 e217 (Or.inl ⟨x56, x58, x60, x62, x64, x66⟩)
             | false =>
               cases x68 : c 68 with
-              | true => exact h1 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inl ⟨x56, x58, x60, x62, x64, x66, x68⟩))
+              | true => exact h3 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inl ⟨x56, x58, x60, x62, x64, x66, x68⟩))
               | false =>
                 cases x70 : c 70 with
-                | true => exact h2 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inl ⟨x56, x58, x60, x62, x64, x66, x68, x70⟩))
+                | true => exact h4 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inl ⟨x56, x58, x60, x62, x64, x66, x68, x70⟩))
                 | false =>
                   cases x72 : c 72 with
-                  | true => exact h4 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72⟩))
+                  | true => exact h4 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr (Or.inl ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72⟩)))
                   | false =>
                     cases x74 : c 74 with
                     | true => exact h3 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr (Or.inl ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72, x74⟩)))
                     | false =>
                       cases x76 : c 76 with
-                      | true => exact h1 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr (Or.inl ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72, x74, x76⟩)))
+                      | true => exact h4 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr (Or.inr ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72, x74, x76⟩)))
                       | false =>
                         cases x78 : c 78 with
-                        | true => exact h2 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72, x74, x76, x78⟩))
+                        | true => exact h3 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr (Or.inr (Or.inl ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72, x74, x76, x78⟩))))
                         | false =>
                           cases x80 : c 80 with
-                          | true => exact h1 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr (Or.inr ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72, x74, x76, x78, x80⟩)))
+                          | true => exact h3 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72, x74, x76, x78, x80⟩)))))
                           | false =>
                             cases x82 : c 82 with
-                            | true => exact h3 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr (Or.inr (Or.inl ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72, x74, x76, x78, x80, x82⟩))))
+                            | true => exact h3 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72, x74, x76, x78, x80, x82⟩))))))
                             | false =>
-                              exact h3 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr (Or.inr (Or.inr ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72, x74, x76, x78, x80, x82⟩))))
+                              exact h3 c e108 e110 e97 e103 e109 e217 (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨x56, x58, x60, x62, x64, x66, x68, x70, x72, x74, x76, x78, x80, x82⟩))))))
 
 end OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H1_R1_H2_R1_H4_R1
