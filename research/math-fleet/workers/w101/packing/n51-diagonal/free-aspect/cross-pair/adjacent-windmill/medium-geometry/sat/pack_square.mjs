@@ -121,8 +121,14 @@ export function packRectangles(S, inventory, fixed, library, options = {}) {
       clause(...xs.map((a,i)=>conjunction([a,ys[i]])));
     }
   }
+  let lineStats;
+  if(options.lines?.length){
+    if(inventory.reduce((v,r)=>v+r[1]*r[2],0)!==S*S)throw Error('line sums require exact area');
+    if(!options.lineEncoder)throw Error('supply the exact line encoder');
+    lineStats=options.lineEncoder({S,shapes,variable,clause,one},options.lines);
+  }
   const vars=solver.nvars(),encodedMs=Date.now()-begin;
-  const result={side:S,labels,fixed,vars,clauses,encodedMs,...(options.positionFactory?{coordinateClauses}:{})};
+  const result={side:S,labels,fixed,vars,clauses,encodedMs,...(lineStats?{lineStats}:{}),...(options.positionFactory?{coordinateClauses}:{})};
   try{
     options.beforeSolve?.();
     const sat=solver.solve();
