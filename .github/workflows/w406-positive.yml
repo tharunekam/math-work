@@ -748,7 +748,7 @@ jobs:
             /research/math-fleet/workers/w406/positive/
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - name: Read the unchanged complete candidate from its original commit
-        if: env.MODE == 'compact'
+        if: env.MODE == 'compact' || env.MODE == 'prime61-h1' || env.MODE == 'prime61-h3'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: candidate
@@ -794,6 +794,33 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
             research/math-fleet/workers/w406/zero/frontier/reflection
+      - name: Read the original W114 numerical codec and arithmetic
+        if: env.MODE == 'prime61-h1' || env.MODE == 'prime61-h3'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: stream-source
+          ref: 65636a5254d440b7e5af90fe02a3531c0cb5b653
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
+      - name: Reconstruct the registered prime61 arm and replay its exact packet cursor
+        if: env.MODE == 'prime61-h1' || env.MODE == 'prime61-h3'
+        shell: bash
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w406/positive
+          numerical=stream-source/research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
+          arm="work/$worker/prime61"
+          output="$RUNNER_TEMP/w406-registered-stream-arms"
+          mkdir -p "$output" results
+          cp "$arm/stream-arm-cursors.json" "$output/"
+          original=(candidate/"$worker"/compact-release/proofs/*.lean)
+          reduction=("$arm"/reductions/*.lean)
+          test "${#original[@]}" = 1 && test "${#reduction[@]}" = 1
+          node "$arm/render-stream-arms.mjs" "${original[0]}" "$arm/stream-arm-cursors.json" "${reduction[0]}" "$output"
+          cmp "$output/$PROOF" "$arm/$PROOF"
+          stem="$(basename "${reduction[0]}" .lean)"
+          node "$arm/verify-stream-arms.cjs" "$numerical" "$output" "$stem" results/stream-arm-replay.json
+          cmp results/stream-arm-replay.json "$arm/stream-arm-replay.json"
       - name: Reconstruct the target from the successful 677-state native artifact
         if: env.MODE == 'prime61-h2'
         env:
@@ -879,6 +906,32 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       PROOF: ${{ contains(github.event.head_commit.message, '[prime61-h2]') && 'proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.lean' || 'reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean' }}
+      ELAN_HOME: ${{ github.workspace }}/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      CHECK_MEM: "6G"
+    steps: *w406_bounded_steps
+
+  bounded_stream_arms:
+    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[stream-arms]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    strategy:
+      fail-fast: false
+      matrix:
+        child: [1, 3]
+    permissions:
+      contents: write
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    concurrency:
+      group: math-fleet-w406-bounded-prime61-h${{ matrix.child }}
+      cancel-in-progress: false
+    env:
+      MODE: prime61-h${{ matrix.child }}
+      BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H${{ matrix.child }}.lean
       ELAN_HOME: ${{ github.workspace }}/elan
       OMA_FC: ${{ github.workspace }}/formal
       WS: ${{ github.workspace }}/canonical

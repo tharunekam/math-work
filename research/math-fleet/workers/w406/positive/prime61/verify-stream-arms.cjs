@@ -2,7 +2,8 @@
 // Recheck the two W114 subtree windows against the actual trimmed Lean packet.
 const fs = require("node:fs");
 const path = require("node:path");
-const [numericalPath, prime61Path, reductionName, receiptPath] = process.argv.slice(2);
+const [numericalPath, prime61Path, reductionName, receiptPath, replay] = process.argv.slice(2);
+if (replay && replay !== "--full") throw Error("Unknown traversal option");
 if (!receiptPath) throw Error("Expected numerical directory, prime61 directory, reduction name and receipt path");
 const numerical = path.resolve(numericalPath);
 const {DegreeReader, numericWords} = require(path.join(numerical, "47-degree-replay.cjs"));
@@ -62,10 +63,47 @@ for (const arm of plan.branches) {
         cursor.before[0] < arm.before[0] || cursor.after[0] > arm.after[0] ||
         cursor.before[1] < arm.before[1] || cursor.after[1] > arm.after[1]) throw Error("External cut " + id);
   }
+  if (replay === "--full") {
+    const whole = new DegreeReader(packet, metadata);
+    [whole.bit, whole.byte, whole.index, whole.next] = arm.before;
+    const events = new Map();
+    for (let id = first; id <= last; id++) {
+      const group = groups[id], cursor = endpoints.get(id);
+      for (const [at, p] of [[group.preorder, cursor.before],
+                             [group.preorder + group.subtree_rows, cursor.after]]) {
+        if (events.has(at) && !same(events.get(at), p)) throw Error("Inconsistent recorded endpoint");
+        events.set(at, p);
+      }
+    }
+    let at = arm.preorder, terminal = 0, positive = 0, visited = 0;
+    function bookmark() {
+      if (!events.has(at)) return;
+      if (!same(whole.position(), events.get(at))) throw Error("Wrong original position at " + at);
+      visited++;
+    }
+    const stack = [[arm.state, arm.prior]];
+    while (stack.length) {
+      bookmark();
+      const [state, prior] = stack.pop(), witness = whole.step(state, prior);
+      if (!check(state, witness)) throw Error("Arithmetic or successor failure at " + at);
+      at++;
+      if (witness.terminal) terminal++;
+      if (state.c !== 0) positive++;
+      for (let i = witness.children.length - 1; i >= 0; i--) stack.push([witness.children[i], witness.z]);
+    }
+    bookmark();
+    const nodes = at - arm.preorder;
+    if (nodes !== arm.subtree_rows || visited !== events.size || !same(whole.position(), arm.after)) {
+      throw Error("The complete subtree or endpoint inventory differs");
+    }
+    results.push({child:arm.child, nodes, terminal, priced:nodes-terminal, positive,
+                  zero:nodes-positive, all_global_positions_verified:visited, position:whole.position()});
+    continue;
+  }
   results.push({child:arm.child, state:arm.state, original_range:[arm.preorder,index],
     direct_verified:direct, direct_terminal:terminal, verified_top_level_jumps:taken,
     full_existing_cuts:last-first+1, exact_original_stream_bytes_checked:checked,
     end:reader.position(), bytes:file.length});
 }
-const receipt = {status:"NUMERICAL_REPLAY_PASSED", results};
+const receipt = {status:replay === "--full" ? "FULL_NUMERICAL_REPLAY_PASSED" : "NUMERICAL_REPLAY_PASSED", results};
 fs.writeFileSync(receiptPath, JSON.stringify(receipt, null, 2) + "\n");

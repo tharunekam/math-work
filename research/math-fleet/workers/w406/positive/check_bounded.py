@@ -13,6 +13,11 @@ ROOT_ID = "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.
 FIRST = ROOT_ID + ".R1"
 SECOND = FIRST + ".H1.R1"
 THIRD = SECOND + ".H1.R1"
+ARM_BLOBS = {
+    "prime61-h1": ("H1", "17a80b21d2ee03953cf963cf8829dde244d8e0d6", 332106),
+    "prime61-h2": ("H2", "db62185e1533ff67bf09e3bbda3964ac6da5c781", 199223),
+    "prime61-h3": ("H3", "353de3c16225e11d262513b339a006ee56320fb6", 329318),
+}
 SOURCE_ROOT = "research/math-fleet/workers/w406/positive"
 COMPACT_REVISION = "f8aa34975f03fffdb9411f5b91f659a4d8f4f58e"
 COMPACT_BLOB = "1b3985e50498631e397e37f39416d84b1b78d6ef"
@@ -37,8 +42,9 @@ def selected_sources(workspace, mode):
         (workspace / "work", "prime47", "reductions/" + SECOND + ".lean"),
         (workspace / "work", "prime61", "reductions/" + THIRD + ".lean"),
     ]
-    if mode == "prime61-h2":
-        chain.append((workspace / "work", "prime61", "proofs/" + THIRD + ".H2.lean"))
+    if mode in ARM_BLOBS:
+        child = ARM_BLOBS[mode][0]
+        chain.append((workspace / "work", "prime61", "proofs/" + THIRD + "." + child + ".lean"))
     return chain
 
 
@@ -47,7 +53,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in ("compact", "prime61", "prime61-h2"):
+    if mode not in {"compact", "prime61", *ARM_BLOBS}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -75,7 +81,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode in ("prime61", "prime61-h2"):
+    if mode != "compact":
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         subprocess.run([
             "node", str(generator / "render.mjs"),
@@ -97,9 +103,10 @@ def stage(workspace):
                 raise ValueError("the original complete candidate bytes differ")
         if name == "reductions/" + THIRD + ".lean" and generated.read_bytes() != data:
             raise ValueError("prime61 renderer and submitted source differ")
-        if name == "proofs/" + THIRD + ".H2.lean":
-            if blob != "db62185e1533ff67bf09e3bbda3964ac6da5c781" or len(data) != 199223:
-                raise ValueError("The assembled boundary-4922 witness differs from the pinned source")
+        if mode in ARM_BLOBS and name.startswith("proofs/"):
+            child, expected_blob, expected_size = ARM_BLOBS[mode]
+            if (name, blob, len(data)) != ("proofs/" + THIRD + "." + child + ".lean", expected_blob, expected_size):
+                raise ValueError("The assembled prime61 witness differs from the pinned source")
         git(canonical, "sparse-checkout", "add", "/" + name)
         destination = canonical / name
         if destination.exists():
