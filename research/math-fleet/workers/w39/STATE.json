@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261206t1802z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-06T18:12:00Z",
+  "updated_at": "2026-12-06T18:15:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue original target research; contiguous witness endpoint now 50013958643712. Pursue moving valuation strata and full-target obstruction routes, not a repeat of prior ranges.",
+  "next_action": "Continue full Hou–Zeng conjecture. Consecutive witness endpoint 50013958643712; previous three-prime interval separately verified. Central moving valuation strata have unresolved gap between sqrt(loglog X) and loglog X; seek genuinely full-target obstruction or proof.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -1049,5 +1049,25 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-three-20261206-g12/RECEIPT.json",
     "audit_sha256": "cd5deb48435ddbb064a4a01a9aae6f06f82a884593fc0f50c278d85466d6a3eb",
     "status": "verified_finite_computational"
+  },
+  "generation12_moving_rows": {
+    "proof": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/short-fibonacci-prefix/generation12/README.md",
+    "audit": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/short-fibonacci-prefix/generation12/audit.json",
+    "scope": "Arbitrary moving Catalan sets of J->infinity rows with J loglog X=o(log X): exact-one and support asymptotics below K=log X/J, positive parity-specific support at this scale. For v+1=floor(alpha log_2 log X), 0<alpha<1, alpha!=1/2, scale (log X)^(1-H_2(alpha))*sqrt(loglog X). Also moderately off-central strata.",
+    "status": "written_deduction_finite_regression_pass_not_Lean",
+    "root_proved": false
+  },
+  "recovery_generation12": {
+    "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "archive_artifact": 15968796849,
+    "archive_sha256": "443abec96fb0abf7c8a7579801de71da2cc96078167f54a42747bdd1c965a6b5",
+    "expected_head": "9b7822b2f7d42954d70ebc1b1bdcb94017bdcc6e",
+    "expected_blob": "84d4878673cfec194468846c6f2fc53eeffc6270",
+    "legacy_head": "63014a5357d1fa55621d64e6b4d7a1bcf5573806",
+    "legacy_blob": "0e8d9adb294e710fd3a55ae8ee1b87e27949de6a",
+    "proposal_blob": "a277757508bd711087c24b19496e165fc24db6d1",
+    "claim_commit": "00f989f16a4b4b279170d7af7bc52aed9fcaf89a",
+    "heartbeat_commit": "35150ea537b59c3c725f72a639789be237ef078c",
+    "method": "Pinned original planner executed on exact hash-verified reconstructed snapshots; proposal blob matched; fresh registry heads checked, CAS and remote readback verified."
   }
 }
