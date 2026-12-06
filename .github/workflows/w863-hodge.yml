@@ -34,7 +34,9 @@ jobs:
           path: upstream
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /statements/wp-hodge-conjecture.lean
+          sparse-checkout: |
+            /statements/wp-hodge-conjecture.lean
+            /reductions/wp-hodge-conjecture.R1.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures

@@ -47,6 +47,18 @@ def verify():
                                   str(lib / target.with_suffix(".olean")), str(target)])
     good = result["lean"]["exit_code"] == 0 and result["registration"]["exit_code"] == 0
     if good:
+        accepted = registration.parent.parent / "reductions/wp-hodge-conjecture.R1.lean"
+        if digest(accepted) != "d943b5a12d364701744cd963ee8e93a22e2beb9cd5761640a8384222dc0cd55f":
+            raise ValueError("Canonical root reduction differs from claim")
+        reduction = Path("OMAReductions/R_wp_hodge_conjecture_R1.lean")
+        reduction.parent.mkdir(exist_ok=True)
+        (lib / "OMAReductions").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(accepted, reduction)
+        result["root_reduction_sha256"] = digest(reduction)
+        result["root_reduction"] = run(["lake", "env", "lean", "-o",
+                                        str(lib / reduction.with_suffix(".olean")), str(reduction)])
+        good = result["root_reduction"]["exit_code"] == 0
+    if good:
         for name, decls in modules.items():
             module = Path(name + ".lean")
             shutil.copyfile(source / module, module)
