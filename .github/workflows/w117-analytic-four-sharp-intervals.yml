@@ -1,0 +1,155 @@
+name: Prove four sharp interval red-count thresholds in ordinary Lean
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/sharp-interval-selection.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [84, 93, 115, 124]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/uniform-7258/part-000
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/build-cases.cjs
+      - name: Set up Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reproduce the full positive trace and compare the ordinary original Lean input
+        env:
+          WIDTH: ${{ matrix.width }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          cd work
+          node --max-old-space-size=5400 "$code/sharp-interval.cjs" "$WIDTH" .
+          node --max-old-space-size=5400 "$code/emit-external.cjs" "width$WIDTH" . --distinct
+          cp "$code"/../first-zero-lrat/{FirstZeroRaw,FirstWidthRaw}.lean .
+          cp "$code"/{SharpIntervalRaw,ExternalRaw}.lean .
+          export LEAN_PATH="$PWD"
+          function compile() {
+            local m="$1"
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" > "$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log"; return 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log";then return 1;fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/source-object-sha256.txt"
+          }
+          for m in FirstZeroRaw FirstWidthRaw SharpIntervalRaw ExternalRaw "InputExternalWidth$WIDTH";do compile "$m";done
+          lean --run DumpNativeInput.lean > observed.cnf
+          python3 -I - <<'PY'
+          import itertools
+          with open('input.cnf') as raw,open('observed.cnf') as formal:
+              count=int(next(raw).split()[-1])
+              for i,(a,b) in enumerate(itertools.zip_longest(raw,formal),1):
+                  assert a and b and set(map(int,a.split()))==set(map(int,b.split())), i
+              assert i==count
+              print(i,'source rows agree')
+          PY
+          cp native.json "$root/results/"
+          xz -1 -T2 -c strict.lrat > "$root/results/exact-positive.lrat.xz"
+          compile "ProofExternalWidth$WIDTH"
+          grep -F '.checked' "$root/results/ProofExternalWidth$WIDTH.log"
+          tar -c -I 'xz -2 -T2' -f "$root/results/threshold-objects.tar.xz" "InputExternalWidth$WIDTH.lean" "InputExternalWidth$WIDTH.olean" "ProofExternalWidth$WIDTH.lean" "ProofExternalWidth$WIDTH.olean"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-bare-threshold-${{ matrix.width }}
+          path: results
+  link:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 'a0e9cfa2c4dd57f5466684a3145ab09b3adf90cb'
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            reductions/Green14.W_3_17.R1.lean
+            reductions/Green14.W_3_17.R1.H1.R1.lean
+          sparse-checkout-cone-mode: false
+      - run: mkdir results
+      - name: Install the catalogue's Lean and Mathlib pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_dir="$PWD"
+          fc="$base_dir/formal"
+          pin=$(python3 -I -c 'import json; print(json.load(open("checker/data/catalog.json"))["meta"]["upstreamCommit"])')
+          mkdir -p "$fc"
+          git -C "$fc" init -q
+          git -C "$fc" fetch -q --depth=1 https://github.com/google-deepmind/formal-conjectures.git "$pin"
+          git -C "$fc" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$fc" rev-parse HEAD)" = "$pin"
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$fc"
+          lean --version | tee "$base_dir/results/lean-version.txt"
+          lake exe cache get > "$base_dir/results/cache.log" 2>&1
+          python3 -I - <<'PY' | tee ../results/dependencies.txt
+          import json, pathlib, subprocess
+          for p in json.loads(pathlib.Path('lake-manifest.json').read_text())['packages']:
+              tip = subprocess.check_output(['git','-C','.lake/packages/'+p['name'],'rev-parse','HEAD'], text=True).strip()
+              assert tip == p['rev'], (p['name'], tip, p['rev'])
+              print(p['name'], tip)
+          PY
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "OMA_FC=$fc" >> "$GITHUB_ENV"
+          printf '%s\n' "$pin" > ../results/revisions.txt
+      - name: Authenticate the four exact kernels and link the sharp universal thresholds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic"
+          region="$root/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          cd formal
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH):$PWD"
+          cp "$region"/../first-zero-lrat/{FirstZeroRaw,FirstZeroMeaning,FirstWidthRaw,FirstWidthMeaning,AdjacentThreshold}.lean .
+          cp "$region"/{ExternalRaw,SharpIntervalRaw,SharpIntervalMeaning,SharpIntervalTheorems}.lean .
+          python3 -I "$region/collect-sharp-objects.py" "$PWD" "$root/results"
+          function compile() {
+            local m="$1"
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log";return 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log";then return 1;fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/semantic-sha256.txt"
+          }
+          for m in FirstZeroRaw FirstZeroMeaning FirstWidthRaw FirstWidthMeaning AdjacentThreshold ExternalRaw SharpIntervalRaw SharpIntervalMeaning SharpIntervalTheorems;do compile "$m";done
+          grep -F 'universal_thresholds' "$root/results/SharpIntervalTheorems.log"
+          tar -c -I 'xz -2 -T2' -f "$root/results/complete-sharp-thresholds.tar.xz" *.olean SharpInterval*.lean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-four-exact-thresholds
+          path: results

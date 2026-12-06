@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const helpers=require('../../../../reflection/build-cases.cjs');
+const {rawLRAT}=require('../first-zero-lrat/search.cjs'),{floorRows}=require('./native-input.cjs');
+const digest=raw=>crypto.createHash('sha256').update(raw).digest('hex');
+const width=Number(process.argv[2]),out=process.argv[3],ref=JSON.parse(fs.readFileSync(path.join(__dirname,'sharp-interval-receipts.json'),'utf8')).find(r=>r.n===width);
+if(!ref)throw Error('unsupported interval');
+const rows=floorRows(ref.n,ref.k),q=rawLRAT(rows,1951,65000,helpers);
+if(q.outcome!==20)throw Error('pure geometric formula did not refute');
+const raw=q.steps.map((s,i)=>(rows.length+i+1)+' '+s.c.join(' ')+' 0 '+s.h.join(' ')+' 0').join('\n')+'\n';
+const receipt={n:ref.n,k:ref.k,rows:rows.length,outcome:q.outcome,conflicts:q.conflicts,learned:q.steps.length,hints:q.hints,bytes:Buffer.byteLength(raw),sha256:digest(raw)};
+if(JSON.stringify(receipt)!==JSON.stringify(ref))throw Error('physical result differs');
+const original='p cnf 1951 '+rows.length+'\n'+rows.map(c=>c.join(' ')+' 0').join('\n')+'\n';
+fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'input.cnf'),original);fs.writeFileSync(path.join(out,'strict.lrat'),raw);
+fs.writeFileSync(path.join(out,'native.json'),JSON.stringify({...receipt,source_sha256:digest(original)},null,2)+'\n');console.log(JSON.stringify(receipt));
