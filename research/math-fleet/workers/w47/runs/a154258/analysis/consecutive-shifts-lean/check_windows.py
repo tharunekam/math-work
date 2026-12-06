@@ -59,5 +59,8 @@ for name in modules:
     receipt.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
     print("KERNEL",name,sha,proc.returncode,clean,flush=True)
     print(stdout,flush=True)
-    if not clean:
+    if proc.returncode or not obj.exists() or obj.stat().st_size == 0:
         sys.exit(1)
+
+if any(not result["clean"] for result in data["modules"].values()):
+    sys.exit(1)

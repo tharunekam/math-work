@@ -14,7 +14,8 @@ private theorem odd_square_sum {a b : ℕ} (h : (a+b^2)%2=1) : Odd a ∨ Odd b :
   by_contra bad
   have za : a%2=0 := by omega
   have zb : b%2=0 := by omega
-  rw [Nat.add_mod a (b^2) 2,pow_two,Nat.mul_mod b b 2,za,zb] at h <;> omega
+  rw [Nat.add_mod a (b^2) 2,pow_two,Nat.mul_mod b b 2,za,zb] at h
+  omega
 
 private theorem square_base {t : ℕ} (ht : 4≤t) (ho : Odd (fib t)) : Eligible (fib t^2) := by
   obtain ⟨u,rfl⟩ : ∃ u : ℕ, t=u+2 := ⟨t-2,by omega⟩
