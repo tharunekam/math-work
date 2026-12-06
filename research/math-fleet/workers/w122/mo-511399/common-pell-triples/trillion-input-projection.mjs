@@ -4,7 +4,7 @@ import {integerSquareRoot} from './verify.mjs';
 
 export function completeBoundedClasses(abcText,inputLimit){
   const abc=abcText.map(BigInt),[a,b,c]=abc,limit=BigInt(inputLimit);
-  if(!(0n<a&&a<b&&b<c)||a>512n||c>1000000n||limit<1n)throw Error('Unsupported finite squareclass box');
+  if(!(0n<a&&a<b&&b<c)||a>512n||c>10000000000000n||limit<1n)throw Error('Unsupported finite squareclass box');
   function differencePrimes(n){
     let v=Number(n);const out=[];
     for(let p=2;p*p<=v;p+=(p===2?1:2))if(v%p===0){out.push(p);while(v%p===0)v/=p;}
