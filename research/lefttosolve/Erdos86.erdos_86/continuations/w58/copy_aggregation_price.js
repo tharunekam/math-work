@@ -137,9 +137,130 @@ function logitChecks(k) {
   return {copies:k, increasingFamilies:increasing, neighboringBiasTests:tests};
 }
 
+
+function polyProduct(a, b) {
+  const c = Array(a.length + b.length - 1).fill(0);
+  for (let i = 0; i < a.length; i++) {
+    for (let j = 0; j < b.length; j++) c[i+j] += a[i]*b[j];
+  }
+  return c;
+}
+
+function polyPower(a, k) {
+  let c = [1];
+  for (let i = 0; i < k; i++) c = polyProduct(c, a);
+  return c;
+}
+
+function patternsFrom(columns, k) {
+  let tests = [[0,0,0,0]];
+  for (let i = 0; i < k; i++) {
+    tests = tests.flatMap(pair => columns.map(col =>
+      pair.map((a,j) => a | (((col >> j) & 1) << i))));
+  }
+  return tests;
+}
+
+function projectionMasks(k) {
+  return Array.from({length: k}, (_,i) => {
+    let f = 0;
+    for (let x = 0; x < (1 << k); x++) if ((x >> i) & 1) f |= 1 << x;
+    return f;
+  });
+}
+
+function fivePatternCheck(k) {
+  const words = 1 << k, projections = projectionMasks(k);
+  const tuples = patternsFrom([0,7,11,13,14], k);
+  const forbidden = [...new Set(tuples.map(t => t.reduce((m,x) => m | (1 << x), 0)))];
+  const minimal = forbidden.filter(a => !forbidden.some(b => a !== b && (a & b) === b));
+  const good = new Set(), profiles = new Set();
+  let projectionsAtEquality = 0;
+  for (let family = 0; family < 2 ** words; family++) {
+    if (minimal.some(m => (m & family) === m)) continue;
+    good.add(family);
+    const layers = Array(k+1).fill(0);
+    for (let j = 0; j < words; j++) if (has(family,j)) layers[popcount(j)]++;
+    const deficit = polyProduct([1,2], polyPower([2,3], k-1));
+    for (let j = 0; j <= k; j++) {
+      const term = polyProduct(polyPower([1,2],j), polyPower([1,1],k-j));
+      for (let d = 0; d <= k; d++) deficit[d] -= layers[j]*term[d];
+    }
+    check(deficit.every(a => a >= 0), 'five-column interval certificate');
+    if (projections.includes(family)) {
+      check(deficit.every(a => a === 0), 'projection polynomial');
+      projectionsAtEquality++;
+    } else {
+      check(deficit[k] > 0, 'nonprojection strict, including limiting endpoint');
+    }
+  }
+  let maximal = 0;
+  for (const family of good) {
+    let extendsFamily = false;
+    const layers = Array(k+1).fill(0);
+    for (let x = 0; x < words; x++) {
+      if (has(family,x)) layers[popcount(x)]++;
+      else if (good.has(family | (1 << x))) extendsFamily = true;
+    }
+    if (!extendsFamily) { maximal++; profiles.add(layers.join(',')); }
+  }
+  return {
+    copies:k, testedTruthTables:2 ** words, physicalTuples:tuples.length,
+    minimalForbiddenMasks:minimal.length, selfCompatible:good.size,
+    inclusionMaximal:maximal, maximalLayerProfiles:profiles.size, projectionsAtEquality
+  };
+}
+
+function compress(f, t, k) {
+  for (let a = 0; a < (1 << k); a++) {
+    const b = a | (1 << t);
+    if ((a !== b) && has(f,a) && !has(f,b)) f ^= (1 << a) | (1 << b);
+  }
+  return f;
+}
+
+function compressionChecks(k, allowedSizes) {
+  const words = 1 << k, families = 2 ** words;
+  const cols = Array.from({length:15},(_,j)=>j).filter(x=>allowedSizes.includes(popcount(x)));
+  for (let i = 0; i < 4; i++) {
+    for (let x = 0; x < 16; x++) {
+      check(cols.includes(x & ~(1 << i)) || cols.includes(x | (1 << i)), 'completion property');
+    }
+  }
+  const tuples = patternsFrom(cols, k);
+  const compatible = Array.from({length:families}, () => new Uint8Array(families));
+  const shifted = Array.from({length:families}, (_,f) =>
+    Array.from({length:k}, (_,t) => compress(f,t,k)));
+  let shifts = 0, gains = 0;
+  for (let f = 0; f < families; f++) {
+    const obstructions = [...new Set(tuples.filter(([a,b])=>has(f,a)&&has(f,b))
+      .map(([,,c,d]) => (1 << c) | (1 << d)))];
+    for (let g = 0; g < families; g++) {
+      if (!obstructions.some(m => (m & g) === m)) compatible[f][g] = 1;
+    }
+    for (const ff of shifted[f]) {
+      check(5 * (numerator(ff,k,3,5)-numerator(f,k,3,5)) === numerator(ff^f,k,3,5),
+        'compression gain at bias 3/5');
+      gains++;
+    }
+  }
+  for (let f = 0; f < families; f++) {
+    for (let g = 0; g < families; g++) {
+      if (!compatible[f][g]) continue;
+      for (let t = 0; t < k; t++) {
+        check(compatible[shifted[f][t]][shifted[g][t]] === 1, 'pair compression');
+        shifts++;
+      }
+    }
+  }
+  return {copies:k, allowedSizes, compatiblePairShifts:shifts, gainChecks:gains};
+}
+
 const receipt = {
   format: 'copy-aggregation-price-v1',
   pairAndFourDirectionTests: [1,2,3].map(replay),
-  oddsTests: [1,2,3,4].map(logitChecks)
+  oddsTests: [1,2,3,4].map(logitChecks),
+  fivePatternTests: [1,2,3,4].map(fivePatternCheck),
+  pairCompressionTests: [1,2,3].flatMap(k => [[0,1,3],[0,2,3]].map(s => compressionChecks(k,s)))
 };
 console.log(JSON.stringify(receipt, null, 2));

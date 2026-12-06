@@ -1,3 +1,7 @@
+## Complexity of square parities, 11:23 UTC
+
+The [private parity theorem](square_parity_private_measurements.md) forces a positive proportion of directions to require many binary linear measurements of their incident square parities whenever twice the edge density plus the empty fraction exceeds one. Rank one forces every pair parity to be constant. The conclusion survives any common switching of vertex signs that leaves the graph square-free. The updated [aggregation note](copy_aggregation_price.md) treats small graph-specific repairs under its stated conditions. The corrected [common-direction and signed-fiber proof chain](receipts/20261206T1115Z-current-common-fiber-rerun.json) has been submitted for pinned checking.
+
 ## 41-module compiler return and copy aggregation, 11:15 UTC
 
 The [compiler receipt](receipts/47623306933.json) verifies 24 modules and 77 declarations. Five sources returned direct diagnostics and twelve dependents were blocked. Three new source repairs are recorded and the other two had already reached focused checkers. The [independent-copy aggregation theorem](copy_aggregation_price.md) bounds density and identifies a common retained input when the density loss vanishes. It covers universally square-free edgewise rules.
