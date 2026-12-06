@@ -1,0 +1,67 @@
+{
+  "record_kind": "Independent numerical reconstruction",
+  "source_script_sha256": "8f6a2819549bfe315f98ae393c46f6705bd1da0dc6dabd738d1f6fb21ef5b213",
+  "deterministic_stdout_sha256": "b37b0b3158591d4d1aea661b110608f0a32f53ffb2e30a49083500a7ca16f4b0",
+  "v8_replay": {
+    "runtime": "V8 orchestrator",
+    "script_sha256": "8f6a2819549bfe315f98ae393c46f6705bd1da0dc6dabd738d1f6fb21ef5b213",
+    "stdout_sha256": "b37b0b3158591d4d1aea661b110608f0a32f53ffb2e30a49083500a7ca16f4b0",
+    "all_rows_replayed": true
+  },
+  "native_replay": {
+    "runtime": "Node v24.22.3",
+    "command": [
+      "node",
+      "--max-old-space-size=256",
+      "reconstruct.mjs",
+      "H1.lean",
+      "H2.lean",
+      "H3.lean",
+      "H4.lean"
+    ],
+    "instrumented_script_sha256": "89ea6a4c5b64dfb3279c5cdfae9d8796711e522fd76e344d1587aa704cc143d0",
+    "instrumentation": "Additional stage markers containing process.memoryUsage() and process.resourceUsage(). The reconstruction functions and resulting JSON are identical.",
+    "observed_exit": 0,
+    "observed_child_resource_usage": [
+      3.851247,
+      0.73592,
+      266980,
+      0,
+      0,
+      0,
+      78725,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1453,
+      179
+    ],
+    "maximum_resident_kib": 266980,
+    "final_packet_sha256": "131a24d31ffe294fd43d86bce7124db2258408ece061167941c10113c62a2766",
+    "source_download": "Fresh byte-hashed reads from the immutable public submission fork",
+    "full_console_log_archived": false,
+    "subsequent_uninstrumented_retry": "The executor disconnected before its result could be retrieved"
+  },
+  "initial_native_attempt": {
+    "command": [
+      "node",
+      "reconstruct.mjs",
+      "H1.lean",
+      "H2.lean",
+      "H3.lean",
+      "H4.lean"
+    ],
+    "script_sha256": "8f6a2819549bfe315f98ae393c46f6705bd1da0dc6dabd738d1f6fb21ef5b213",
+    "exit": -9,
+    "stdout": "",
+    "stderr": ""
+  },
+  "lean_kernel_verdict": "PENDING",
+  "upstream_stock_checker": false,
+  "original_verified_five_file_delivery": "Retained in its existing signed publication group",
+  "recorded_at": "2026-12-06T00:29:18Z"
+}
