@@ -1,0 +1,52 @@
+name: W117 six remaining original RUP branches of historical 178
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-178-six-original-remainders.yml']
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        guard: ['178-174', '178-180', '178-228', '178-234', '178-252', '178-192']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6ab28304527546cede7b8b720fbbc0d97a553958
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/retained-original/complete-2122/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: arminbiere/cadical
+          ref: f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          path: solver
+          persist-credentials: false
+      - name: Compile pinned CaDiCaL and verify the original signed consequence
+        env:
+          GUARD: "${{ matrix.guard }}"
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          test "$(git -C source rev-parse HEAD)" = 6ab28304527546cede7b8b720fbbc0d97a553958
+          test "$(git -C solver rev-parse HEAD)" = f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          cd solver
+          ./configure
+          make -j2
+          cd "$root"
+          packet="$root/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/retained-original/complete-2122/"
+          python3 -u "$packet/run_signed_rup.py" "$packet" "$root/solver/build/cadical" "$root/work" "$packet/seven-178-inputs.json" "$root/evidence" "$GUARD"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-178-source-${{ matrix.guard }}
+          path: |
+            evidence/
+            work/*/*.log
+            work/*/restart.json
