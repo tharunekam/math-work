@@ -10,6 +10,7 @@ def possibleFronts (k : Nat) : List Nat :=
 
 theorem front_mem (s : Nat → Bool) {k : Nat} (size : count s 0 12 = k) :
     mask s 0 12 ∈ possibleFronts k := by
+  unfold possibleFronts
   apply List.mem_filter.mpr
   refine ⟨List.mem_range.mpr (mask_bounded s 0 12), ?_⟩
   apply decide_eq_true
@@ -29,7 +30,9 @@ theorem Cover.checked {fronts tails declared : List Nat}
   intro t member u allowed free
   rw [←result]
   apply List.mem_flatMap.mpr
-  exact ⟨t, member, List.mem_filter.mpr ⟨List.mem_map.mpr ⟨u,allowed,rfl⟩,free⟩⟩
+  refine ⟨t, member, ?_⟩
+  unfold extensions
+  exact List.mem_filter.mpr ⟨List.mem_map.mpr ⟨u,allowed,rfl⟩,free⟩
 
 theorem Cover.append {fronts a b x y : List Nat} (l : Cover fronts a x) (r : Cover fronts b y) :
     Cover fronts (a++b) (x++y) := by
