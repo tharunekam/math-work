@@ -50,5 +50,13 @@ for path in [reduction / "boundary-reflection/EndpointReflection.lean",
     result = subprocess.run([sys.executable, str(root / "compile_module.py"), path.stem], cwd=engine, env=env)
     if result.returncode:
         failed.append(path.stem)
+if "EndpointReflection" not in failed:
+    combined = engine / "EndpointReflectionIff.lean"
+    base = (reduction / "boundary-reflection/EndpointReflection.lean").read_bytes()
+    append = (reduction / "boundary-reflection/iff-completion/EndpointReflectionAppend.lean.inc").read_bytes()
+    combined.write_bytes(base + b"\n" + append)
+    result = subprocess.run([sys.executable, str(root / "compile_module.py"), combined.stem], cwd=engine, env=env)
+    if result.returncode:
+        failed.append(combined.stem)
 if failed:
     raise SystemExit("Lean rejected " + ", ".join(failed))
