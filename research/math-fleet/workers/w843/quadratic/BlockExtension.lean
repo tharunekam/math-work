@@ -67,7 +67,7 @@ theorem extend_block_family {ι : Type*} [DecidableEq ι] (F E : Finset (Finset 
     have sign : (-1 : ℝ)^(2*k+1) = -1 := by simp [pow_succ, pow_mul]
     calc
       _ = ∏ i ∈ T, (-1 : ℝ) * v i := by simp
-      _ = (-1 : ℝ)^T.card * ∏ i ∈ T, v i := by simp [prod_mul_distrib]
+      _ = (-1 : ℝ)^T.card * ∏ i ∈ T, v i := by rw [Finset.prod_mul_distrib, Finset.prod_const]
       _ = _ := by rw [rank, sign, neg_one_mul]
   dsimp only
   change familySum (joinFamilies F A) v = familySum F v * blockTrunc Q v (2*k) ∧

@@ -73,7 +73,7 @@ theorem retain_half {ι : Type*} [DecidableEq ι] (S : Finset ι)
     intro i hi
     change _ = ((u i-l i)/u i) * ∏ j ∈ S, u j
     rw [← Finset.prod_erase_mul S u hi]
-    field_simp [(positive i hi).ne'] <;> ring
+    field_simp [(positive i hi).ne']
   rw [sum_id]
   have error := mul_le_mul_of_nonneg_right budget u_nonneg
   have mono : (∏ i ∈ S, density i) ≤ U := Finset.prod_le_prod nonneg upper

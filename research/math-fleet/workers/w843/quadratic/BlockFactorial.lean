@@ -63,7 +63,6 @@ theorem factorial_rankMass {ι : Type*} (P : Finset ι) (v : ι → ℝ) (nonneg
       rw [rankMass_insert P p outside v k, sum_insert outside]
       calc
         _ ≤ A^(k+1) + ((k+1 : ℕ) : ℝ)*A^k*v p := by
-          change ((k+1).factorial : ℝ)*(rankMass P v (k+1) + v p*rankMass P v k) ≤ _
           have fac : ((k+1).factorial : ℝ) = ((k+1 : ℕ) : ℝ)*(k.factorial : ℝ) := by
             rw [Nat.factorial_succ, Nat.cast_mul]
           change ((k+1).factorial : ℝ)*rankMass P v (k+1) ≤ A^(k+1) at high
