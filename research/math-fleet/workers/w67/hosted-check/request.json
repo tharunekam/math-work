@@ -12,7 +12,7 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Verify the tetrahedron-free graph construction from arbitrary symmetric ternary colour rules, the exact independent-colouring double count, and the resulting limiting lower bound for integer clone multiplicities. Compare the finite edge counts and limiting expressions of Jeong–Park–Im–Lee–Yang with the exact registered tetrahedron problem.",
+  "purpose": "Verify the tetrahedron-free graph construction from arbitrary symmetric ternary colour rules, the exact independent-colouring double count, and the resulting limiting lower bound for integer clone multiplicities. Extend the construction to all real probability vectors and prove that uniform admissible-template values have the registered tetrahedron density as their least upper bound. Verify the residual endpoint identities and the exact half-step consequence of the published rational upper bound.",
   "helpers": [
     {
       "module": "FleetHelpers.SaturatedTemplate",
@@ -75,21 +75,57 @@
       ]
     },
     {
-      "module": "FleetHelpers.TetraExtremalDefinitions",
-      "git_blob": "6523436743a5f71ba9217cc7396d8549aebc353d",
+      "module": "FleetHelpers.TemplateRealSampling",
+      "git_blob": "24016c41d08aec7a6f1276900301e59d2279c139",
       "exports": [
-        "FlagAlgebras.Core.Tetrahedron.FullSevenConverged.edges_card_le_exTetra",
-        "FlagAlgebras.Core.Tetrahedron.FullSevenConverged.exists_exTetra"
+        "FleetHelpers.TemplateSampling.real_density"
       ]
     },
     {
-      "module": "FleetHelpers.TetraExtremalTransfer",
-      "git_blob": "ebc8c8d9061a2a7146813ec2d0dbee26131e0a29",
+      "module": "FleetHelpers.Codegree",
+      "git_blob": "c63ab0f3c0986131f72e1246d782209bcde6c7bb",
       "exports": [
-        "FleetHelpers.TetraExtremalTransfer.tetra_iff",
-        "FleetHelpers.TetraExtremalTransfer.ex_eq_registered",
-        "FleetHelpers.TetraExtremalTransfer.registered_limit_iff",
-        "FleetHelpers.TetraExtremalTransfer.registered_limUnder"
+        "FleetHelpers.Codegree.complete_of_four_triples",
+        "FleetHelpers.Codegree.pairHit_le_one",
+        "FleetHelpers.Codegree.edge_codegree_sum_add_three_le",
+        "FleetHelpers.Codegree.edge_codegree_sum_fin"
+      ]
+    },
+    {
+      "module": "FleetHelpers.OrderedTripleCount",
+      "git_blob": "0f93d96a09053e7ec75510b7c47d21096e3a2893",
+      "exports": [
+        "FleetHelpers.OrderedTripleCount.card_records",
+        "FleetHelpers.OrderedTripleCount.recover",
+        "FleetHelpers.OrderedTripleCount.injective_on",
+        "FleetHelpers.OrderedTripleCount.bound"
+      ]
+    },
+    {
+      "module": "FleetHelpers.BlowupDensity",
+      "git_blob": "9079ee9ac01a3ad26e885c056d013de6f05cf077",
+      "exports": [
+        "FleetHelpers.exists_cliqueExtremalNumber_family",
+        "FleetHelpers.extremal_mul_pow_le_extremal_mul",
+        "FleetHelpers.family_factorial_mul_choose_le_extremal",
+        "FleetHelpers.blowupDensity_le_of_tendsto",
+        "FleetHelpers.extremalDensity_le_of_tendsto"
+      ]
+    },
+    {
+      "module": "FleetHelpers.TemplateSupremum",
+      "git_blob": "5d82f00da0fb56d509621cf1053cc1a017a63891",
+      "exports": [
+        "FleetHelpers.TemplateSampling.density_isLUB"
+      ]
+    },
+    {
+      "module": "FleetHelpers.ResidualCloneCuts",
+      "git_blob": "bc6f609b1a37eb4565403afbd0f55a360a4980c4",
+      "exports": [
+        "FleetHelpers.ResidualCloneCuts.endpoint_costs",
+        "FleetHelpers.ResidualCloneCuts.endpoint_cut",
+        "FleetHelpers.ResidualCloneCuts.half_step_cut"
       ]
     }
   ]
