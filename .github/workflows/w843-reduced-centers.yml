@@ -11,6 +11,7 @@ on:
       - 'research/math-fleet/workers/w843/quadratic/center-replay.*'
       - 'research/math-fleet/workers/w843/quadratic/center-contract.json'
       - 'research/math-fleet/workers/w843/finite-next/Transport.lean'
+      - 'research/math-fleet/workers/w843/finite-next/Alignment137.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -78,7 +79,7 @@ jobs:
             tree="$out/$group/sources"
             mkdir -p "$tree"
             case "$group" in
-              transport) modules=(WeightedCover Transport Alignment109); origin="$src/finite-next" ;;
+              transport) modules=(WeightedCover Transport Alignment109 Alignment137); origin="$src/finite-next" ;;
               wheel) modules=(WheelReflection); origin="$src/quadratic" ;;
               centers) modules=(ReducedCenters); origin="$src/quadratic" ;;
             esac
