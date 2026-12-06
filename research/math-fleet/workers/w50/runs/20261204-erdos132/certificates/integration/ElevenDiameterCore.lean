@@ -13,10 +13,12 @@ theorem six_of_eleven (A : Finset Plane) (size : A.card = 11) (few : (rareDistan
       B.card = 6 ∧ D ∉ spectrum B ∧ (spectrum B).card ≤ 4 := by
   classical
   obtain ⟨D,hD,biggest,five,rare,_,small,_⟩ := ElevenDeletion.necessary A size few
-  have positive := CollinearRare.realized_pos hD
+  have nonnegD : 0 ≤ D := by
+    obtain ⟨⟨p,q⟩,_,eq⟩ := mem_image.mp hD
+    exact eq ▸ (dist_nonneg : 0 ≤ dist p q)
   have upper (x : Plane) (hx : x ∈ A) (y : Plane) (hy : y ∈ A) : dist x y ≤ D := by
     by_cases eq : x = y
-    · simpa [eq] using positive.le
+    · simpa only [eq,dist_self] using nonnegD
     · exact biggest _ (mem_image.mpr ⟨(x,y),mem_offDiag.mpr ⟨hx,hy,eq⟩,rfl⟩)
   obtain ⟨B,hB,n,absent⟩ := SparseDiameterCore.core (m := 5) (by decide) size upper small
   have sub : spectrum B ⊆ (spectrum A).erase D := by
