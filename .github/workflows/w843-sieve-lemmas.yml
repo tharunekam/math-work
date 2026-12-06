@@ -15,6 +15,8 @@ on:
       - 'research/math-fleet/workers/w843/quadratic/Dyadic*.lean'
       - 'research/math-fleet/workers/w843/quadratic/Bonferroni.lean'
       - 'research/math-fleet/workers/w843/quadratic/IntersectionCounts.lean'
+      - 'research/math-fleet/workers/w843/quadratic/EulerBounds.lean'
+      - 'research/math-fleet/workers/w843/quadratic/euler.*'
       - 'research/math-fleet/workers/w843/quadratic/intersections.*'
       - 'research/math-fleet/workers/w843/quadratic/bonferroni.*'
       - 'research/math-fleet/workers/w843/quadratic/dyadic-check.*'
@@ -174,6 +176,9 @@ jobs:
           node "$src/intersections.mjs" > "$results/intersections.json"
           cmp "$src/intersections.json" "$results/intersections.json"
           lake env python3 -I "$src/check.py" "$src/IntersectionCounts.lean" "$results"
+          node "$src/euler.mjs" > "$results/euler.json"
+          cmp "$src/euler.json" "$results/euler.json"
+          lake env python3 -I "$src/check.py" "$src/EulerBounds.lean" "$results"
       - name: Archive compiler output and source digests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

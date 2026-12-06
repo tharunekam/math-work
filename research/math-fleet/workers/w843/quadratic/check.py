@@ -44,6 +44,7 @@ def main():
         "DyadicReal": ("Fleet687.DyadicWheel", ["log_Y_add_one_le", "Y_add_one_le_exp"]),
         "Bonferroni": ("Fleet687.Bonferroni", ["truncation_error", "interval_sandwich", "Y_lt_of_positive_truncation"]),
         "IntersectionCounts": ("Fleet687.Bonferroni", ["moment_eq_intersections","intersection_is_class","class_count_bounds","assignment_intersection_bounds","moment_bounds","Y_lt_of_prime_products"]),
+        "EulerBounds": ("Fleet687.Bonferroni", ["two_euler_products","omitted_mass","signed_subset_sum","lower_truncated_density","half_density"]),
         "PrimeCountBridge": ("Fleet687.PrimeCount", [
             "covered_lt_window", "prime_count_majorant", "eventually_log_square",
             "little_o_of_quadratic", "residual_of_quadratic",
