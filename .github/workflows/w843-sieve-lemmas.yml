@@ -166,7 +166,7 @@ jobs:
           lake env python3 -I "$src/check.py" "$src/DyadicReal.lean" "$results"
           node "$src/block-expansion.mjs" > "$results/block-expansion.json"
           cmp "$src/block-expansion.json" "$results/block-expansion.json"
-          for module in BlockProduct BlockMoments BlockShell BlockEnvelope BlockConvolution BlockExtension; do
+          for module in BlockProduct BlockMoments BlockShell BlockEnvelope BlockConvolution BlockExtension BlockState BlockPartition; do
             lake env python3 -I "$src/check.py" "$src/$module.lean" "$results"
           done
       - name: Verify the odd-order sieve truncation and its canonical covering consequence

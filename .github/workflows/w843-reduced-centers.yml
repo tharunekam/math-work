@@ -6,9 +6,7 @@ on:
       - '.github/workflows/w843-reduced-centers.yml'
       - 'research/math-fleet/workers/w843/quadratic/Dyadic*.lean'
       - 'research/math-fleet/workers/w843/quadratic/Quasipolynomial.lean'
-      - 'research/math-fleet/workers/w843/quadratic/BlockProduct.lean'
-      - 'research/math-fleet/workers/w843/quadratic/BlockMoments.lean'
-      - 'research/math-fleet/workers/w843/quadratic/BlockShell.lean'
+      - 'research/math-fleet/workers/w843/quadratic/Block*.lean'
       - 'research/math-fleet/workers/w843/quadratic/block-sieve.mjs'
       - 'research/math-fleet/workers/w843/quadratic/AffineCapacity*.lean'
       - 'research/math-fleet/workers/w843/quadratic/ReducedCenters.lean'
@@ -82,7 +80,7 @@ jobs:
           out="$PWD/results"
           cd formal
           failed=0
-          for group in transport wheel centers block; do
+          for group in transport wheel centers block support families; do
             tree="$out/$group/sources"
             mkdir -p "$tree"
             case "$group" in
@@ -90,6 +88,8 @@ jobs:
               wheel) modules=(WheelReflection); origin="$src/quadratic" ;;
               centers) modules=(ReducedCenters); origin="$src/quadratic" ;;
               block) modules=(BlockProduct BlockMoments); origin="$src/quadratic" ;;
+              support) modules=(BlockSupport); origin="$src/quadratic" ;;
+              families) modules=(BlockEnvelope BlockConvolution BlockExtension BlockState); origin="$src/quadratic" ;;
             esac
             printf '%s\n' "${modules[@]}" > "$tree/modules.txt"
             for module in "${modules[@]}"; do cp "$origin/$module.lean" "$tree/"; done
@@ -113,7 +113,7 @@ jobs:
           cd formal
           lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee "$out/import-build.log"
           test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/687.olean
-          for module in QuadraticResidual AffineCapacity AffineCapacityExamples DyadicWheel DyadicReal BlockProduct BlockMoments BlockShell; do
+          for module in QuadraticResidual AffineCapacity AffineCapacityExamples DyadicWheel DyadicReal BlockProduct BlockMoments BlockShell BlockPartition; do
             lake env python3 -I "$src/check.py" "$src/$module.lean" "$out"
           done
       - name: Compile the four-module quasipolynomial sieve against the original canonical covering length
@@ -128,7 +128,7 @@ jobs:
           cmp "$src/quasipolynomial.json" "$out/arithmetic.json"
           cd formal
           lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee "$out/import-build.log"
-          for module in QuadraticResidual Bonferroni IntersectionCounts EulerBounds Quasipolynomial; do
+          for module in QuadraticResidual Bonferroni IntersectionCounts EulerBounds Quasipolynomial BlockSupport BlockRounding; do
             lake env python3 -I "$src/check.py" "$src/$module.lean" "$out"
           done
       - name: Archive original sources, checked objects and every compiler report

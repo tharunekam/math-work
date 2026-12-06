@@ -52,6 +52,8 @@ def main():
         "BlockEnvelope": ("Fleet687.Bonferroni", ["block_trunc_envelopes", "block_trunc_gap"]),
         "BlockConvolution": ("Fleet687.Bonferroni", ["recover_join_factors", "familySum_join", "familySum_indicators"]),
         "BlockExtension": ("Fleet687.Bonferroni", ["mem_joinFamilies_iff", "extend_block_family"]),
+        "BlockState": ("Fleet687.Bonferroni", ["sieve_seed_valid","sieve_next_valid","sieve_step_sandwich","sieve_step_relative","sieve_seed_evaluation","sieve_next_evaluation"]),
+        "BlockPartition": ("Fleet687.Bonferroni", ["mem_scaleBlock","prime_block_partition","scaleBlock_disjoint","canonical_block_window"]),
         "BlockMoments": ("Fleet687.Bonferroni", ["block_weight_bounds", "retain_half", "geometric_error_budget"]),
         "BlockShell": ("Fleet687.Bonferroni", ["dyadic_block_estimates"]),
         "PrimeCountBridge": ("Fleet687.PrimeCount", [
