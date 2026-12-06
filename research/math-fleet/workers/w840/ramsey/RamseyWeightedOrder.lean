@@ -70,7 +70,8 @@ theorem weighted_size_supplies (N q t s A B : ℕ) (qp : 0 < q) (Bp : 0 < B)
       _ = _ := by ring
   refine ⟨L, pos, small, ?_, ?_, margin⟩
   · dsimp only [D] at room; omega
-  · dsimp only [D] at room; omega
+  · rw [Nat.add_sub_cancel]
+    exact (show B+t*s≤D by dsimp only [D];omega).trans room
 
 theorem order_forces_weighted_grid (N q k t s A B : ℕ) (qp : 0 < q) (Bp : 0 < B)
     (ht : t + 1 ≤ A) (rowR : SimpleGraph.classicalRamsey (t + 1) k ≤ A)
