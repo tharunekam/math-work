@@ -1,0 +1,7 @@
+function Q(k){const n=4**k,T=[new Uint32Array(n),new Uint32Array(n)];for(let s=0;s<n;s++)for(let b=0;b<2;b++){let t=0,c=b;for(let j=0;j<k;j++){let v=s>>(2*j)&3;t|=((v&1)*2+(c^Number(!!v)))<<(2*j);c=v&1}T[b][s]=t}let colors=Uint32Array.from({length:n},(_,s)=>s),hist=[n];for(;;){let m=new Map,ns=colors.map((_,s)=>{let key=colors[T[0][s]]*n+colors[T[1][s]];if(!m.has(key))m.set(key,m.size);return m.get(key)});if(m.size===hist.at(-1))break;hist.push(m.size);colors=ns}let reps=[];for(let s=0;s<n;s++)reps[colors[s]]??=s;let F=T.map(t=>Uint32Array.from(reps,s=>colors[t[s]]));return{T,colors,hist,F,reps}}
+function compare(k){const {T,colors,hist,reps}=Q(k),N=4**k;
+function dispatch(s,depth,b){let out=0;for(let j=0;j<depth;j++){const g=s>>(2*j)&3;out|=((g&1)*2+(b^Number(!!g)))<<(2*j);b=g&1}return out}
+function diagonal(s){let z=0;for(let d=k;d>0;d--){const g=s&3,c=g&1;z=3*z+(c?2:(g>>1));s=dispatch(s>>2,d-1,c)}return z}
+const a=new Map,b=new Map;for(let s=0;s<N;s++){const phase=diagonal(s),q=colors[s];if(a.has(phase)&&a.get(phase)!==q||b.has(q)&&b.get(q)!==phase)throw Error("diagonal and Moore partitions differ");a.set(phase,q);b.set(q,phase)}
+if(a.size!==reps.length||hist.length!==k+1)throw Error("unexpected horizon");return {layers:k,physical_states:N,diagonal_classes:a.size,moore_class_counts:hist}}
+const result=Array.from({length:9},(_,i)=>compare(i+1));console.log(JSON.stringify({rule:"(l,c) -> (c,c or l), then advance tail under c",physical_states:result.reduce((s,v)=>s+v.physical_states,0),depths:result},null,2));
