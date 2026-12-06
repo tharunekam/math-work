@@ -52,6 +52,257 @@ struct State {
         Word s6=hop(s5,b)&~(s4|s2|v0),s7=hop(s6,a);
         return s1|s3|s5|s7;
     }
+    // A full binary edge ball has 31 points and 31 lines. The two
+    // endpoints may be selected only when no known degree-deficient vertex
+    // lies within three steps. A new 4x4 residual degree >=2 rules out the
+    // perfect-matching residual class after rerooting at the returned edge.
+    std::pair<int,int> nonmatchingRoot() const {
+        constexpr Word universe=(Word(1)<<35)-1;
+        Word badP=room[0], badL=room[1];
+        for(int t=0;t<3;t++){
+            Word newP=badP|hop(badL,adj[1]);
+            badL|=hop(badP,adj[0]);badP=newP;
+        }
+        for(Word ps=universe&~badP;ps;){
+            int p=take(ps);
+            for(Word ls=adj[0][p]&~badL;ls;){
+                int l=take(ls);
+                if(p==20 && l==26)continue;
+                Word withinP=bit(p),withinL=bit(l);
+                for(int t=0;t<4;t++){
+                    Word nextP=withinP|hop(withinL,adj[1]);
+                    withinL|=hop(withinP,adj[0]);withinP=nextP;
+                }
+                if(pop(withinP)!=31 || pop(withinL)!=31)continue;
+                Word outsideP=universe&~withinP, outsideL=universe&~withinL;
+                for(Word rows=outsideP;rows;){
+                    Word ns=adj[0][take(rows)]&outsideL;
+                    if(ns&(ns-1))return {p,l};
+                }
+                for(Word cols=outsideL;cols;){
+                    Word ns=adj[1][take(cols)]&outsideP;
+                    if(ns&(ns-1))return {p,l};
+                }
+            }
+        }
+        return {-1,-1};
+    }
+    // By E_P B = B E_L, two excess points of the same center
+    // sharing any known line force some rooted nonperfect residual block.
+    // An index >=35 denotes a line center and uses transposed incidence.
+    std::pair<int,int> excessCollision(int threshold) const {
+        constexpr Word universe=(Word(1)<<35)-1;
+        Word bad[2]={room[0],room[1]};
+        for(int t=0;t<3;t++){
+            Word x=bad[0]|hop(bad[1],adj[1]);
+            bad[1]|=hop(bad[0],adj[0]);bad[0]=x;
+        }
+        for(int s=0;s<2;s++) for(Word centers=universe&~bad[s];centers;){
+            int v=take(centers);
+            Word ball=bit(v);
+            for(int t=0;t<2;t++)ball|=hop(hop(ball,adj[s]),adj[1-s]);
+            if(pop(ball)!=31)continue;
+            Word seen=0,twice=0;
+            int pairs=0;
+            for(Word tail=universe&~ball;tail;){
+                Word row=adj[s][take(tail)];
+                Word repeated=row&seen;
+                pairs+=pop(repeated)+pop(row&twice);
+                if(pairs>=threshold)return {35*s+v,first(repeated)};
+                twice|=repeated;seen|=row;
+            }
+        }
+        return {-1,-1};
+    }
+    // Returns false if a threshold collision is already known. Otherwise
+    // erase candidate edges that would immediately force that threshold in a
+    // center whose 31 non-excess points are fixed. The genuine completion
+    // matching the remaining maximal class cannot use any erased candidate.
+    bool boundOptions(array<Rows,2> &options,int threshold) const {
+        constexpr Word universe=(Word(1)<<35)-1;
+        Word bad[2]={room[0],room[1]};
+        for(int t=0;t<3;t++){
+            Word x=bad[0]|hop(bad[1],adj[1]);
+            bad[1]|=hop(bad[0],adj[0]);bad[0]=x;
+        }
+        for(int s=0;s<2;s++)for(Word centers=universe&~bad[s];centers;){
+            int v=take(centers);
+            Word ball=bit(v);
+            for(int t=0;t<2;t++)ball|=hop(hop(ball,adj[s]),adj[1-s]);
+            if(pop(ball)!=31)continue;
+            Word tail=universe&~ball,once=0,twice=0,three=0;int pairs=0;
+            for(Word ts=tail;ts;){
+                Word row=adj[s][take(ts)];
+                pairs+=pop(row&once)+pop(row&twice);
+                three|=row&twice;twice|=row&once;once|=row;
+            }
+            if(pairs>=threshold)return false;
+            int gap=threshold-pairs;
+            Word ban=gap==1?once:gap==2?twice:gap==3?three:0;
+            if(!ban)continue;
+            for(Word ts=tail;ts;){
+                int u=take(ts);Word cut=ban&options[s][u];
+                options[s][u]&=~cut;
+                while(cut)options[1-s][take(cut)]&=~bit(u);
+            }
+        }
+        return true;
+    }
+    // Actual same-side radius-four balls have exactly 31 vertices. The
+    // overgraph is the union of marked edges and the current bidirectional
+    // candidates. It includes every edge of every completion in scope.
+    bool possibleBalls(array<Rows,2>& opt,bool useTail,bool useHall,int threshold,int& code) const {
+        constexpr Word universe=(Word(1)<<35)-1;
+        array<Rows,2> over{};
+        for(int s=0;s<2;s++)for(int v=0;v<35;v++)over[s][v]=adj[s][v]|opt[s][v];
+        for(int s=0;s<2;s++){
+            Rows two{};
+            for(int v=0;v<35;v++)two[v]=hop(over[s][v],over[1-s])|bit(v);
+            for(int v=0;v<35;v++){
+                Word tail=universe&~hop(two[v],two);
+                if(pop(tail)>4){code=28500+35*s+v;return false;}
+                if(useHall){
+                    Word layer=hop(adj[s][v],adj[1-s])&~bit(v);
+                    if(pop(layer)==6){
+                        Word first7=layer|bit(v);
+                        std::array<Word,6> front{};
+                        int at=0;for(Word xs=layer;xs;)front[at++]=two[take(xs)]&~first7;
+                        // In any completion each of the six known children
+                        // contributes four distinct second-generation points.
+                        std::array<Word,64> un{};
+                        for(unsigned subset=1;subset<64;subset++){
+                            unsigned firstBit=subset&-subset;
+                            un[subset]=un[subset^firstBit]|front[first(firstBit)];
+                            if(pop(un[subset])<4*pop(subset)){
+                                code=30000+35*s+v;return false;
+                            }
+                        }
+                    }
+                }
+                if(!useTail||pop(tail)<2)continue;
+                Word once=0,twice=0,three=0;int pairs=0;
+                for(Word ts=tail;ts;){
+                    Word row=adj[s][take(ts)];
+                    pairs+=pop(row&once)+pop(row&twice);
+                    three|=row&twice;twice|=row&once;once|=row;
+                }
+                if(pairs>=threshold){code=29000+35*s+v;return false;}
+                int gap=threshold-pairs;
+                Word ban=gap==1?once:gap==2?twice:gap==3?three:0;
+                if(!ban)continue;
+                for(Word ts=tail;ts;){
+                    int u=take(ts);Word cut=ban&opt[s][u];opt[s][u]&=~cut;
+                    while(cut)opt[1-s][take(cut)]&=~bit(u);
+                }
+            }
+        }
+        return true;
+    }
+    // For the all-perfect residual case, a marked leaf's unique opposite-
+    // tree neighbor fixes which of the two near-root point balls it misses.
+    // Four missed leaves in the same set have pairwise disjoint neighborhoods.
+    bool markOptions(array<Rows,2>& opt) const {
+      for(int s=0;s<2;s++){
+        unsigned marked=0;
+        for(int i=0;i<16;i++)if(adj[s][i]&extras)marked|=1u<<i;
+        if(pop(marked)>8)return false;
+        std::array<int,16> par,comp,fixed{};
+        par.fill(-1);comp.fill(-1);fixed.fill(-1);
+        int count=0;
+        for(unsigned rest=marked;rest;){
+          int v=first(rest);
+          int num=count++;par[v]=0;comp[v]=num;
+          unsigned pending=1u<<v;
+          while(pending){
+            int x=first(pending);pending&=pending-1;rest&=~(1u<<x);
+            Word cross=adj[s][x]&leaves;
+            if(cross){
+              if(pop(cross)!=1)return false;
+              int color=int(bool(cross&rightHalf))^par[x];
+              if(fixed[num]>=0 && fixed[num]!=color)return false;
+              fixed[num]=color;
+            }
+            for(unsigned w=marked&~(1u<<x);w;w&=w-1){
+              int z=first(w);
+              if(!(adj[s][x]&adj[s][z]))continue;
+              if(par[z]>=0){
+                if(comp[z]!=num || par[z]==par[x])return false;
+              }else{
+                par[z]=1-par[x];comp[z]=num;pending|=1u<<z;
+              }
+            }
+          }
+        }
+        std::array<int,16> allowed{};
+        bool some=false;
+        for(unsigned c=0;c<(1u<<count);c++){
+          bool ok=true;for(int j=0;j<count;j++)
+            if(fixed[j]>=0 && int(c>>j&1)!=fixed[j]){ok=false;break;}
+          if(!ok)continue;
+          unsigned color=0;
+          for(unsigned w=marked;w;w&=w-1){
+            int x=first(w);if(par[x]^int(c>>comp[x]&1))color|=1u<<x;
+          }
+          if(pop(color)>4||pop(marked^color)>4)continue;
+          some=true;
+          for(unsigned w=marked;w;w&=w-1){int x=first(w);allowed[x]|=1<<int(color>>x&1);}
+        }
+        if(!some)return false;
+        Word claimed=0;
+        for(unsigned w=marked;w;w&=w-1)claimed|=adj[s][first(w)]&leaves;
+        for(unsigned w=marked;w;w&=w-1){
+          int x=first(w);
+          Word forbid=claimed;
+          if(!(allowed[x]&1))forbid|=leftHalf;
+          if(!(allowed[x]&2))forbid|=rightHalf;
+          Word cut=opt[s][x]&forbid;opt[s][x]&=~cut;
+          while(cut)opt[1-s][take(cut)]&=~bit(x);
+        }
+      }
+      return true;
+    }
+    static bool admitsFour(Word candidates,const Rows &near,int threshold) {
+        for(Word aa=candidates;aa;){
+            int a=take(aa);
+            for(Word bb=aa;bb;){
+                int b=take(bb),ab=bool(near[a]&bit(b));
+                if(ab>=threshold)continue;
+                Word cc=bb;
+                if(ab+1==threshold)cc&=~(near[a]|near[b]);
+                while(cc){
+                    int c=take(cc);
+                    int cost=ab+bool(near[a]&bit(c))+bool(near[b]&bit(c));
+                    if(cost>=threshold)continue;
+                    // Vertices excluded from c's lower-cost domain might
+                    // still be admissible for d; preserve the full order.
+                    Word dd=bb&~(bit(c+1)-1);
+                    if(cost+1==threshold){
+                        if(dd&~(near[a]|near[b]|near[c]))return true;
+                    } else while(dd){
+                        int d=take(dd);
+                        if(cost+bool(near[a]&bit(d))+bool(near[b]&bit(d))+bool(near[c]&bit(d))<threshold)
+                            return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+    std::pair<int,int> forcedCollision(int threshold) const {
+        constexpr Word universe=(Word(1)<<35)-1;
+        for(int s=0;s<2;s++){
+            Rows near{};
+            for(int v=0;v<35;v++)near[v]=hop(adj[s][v],adj[1-s])&~bit(v);
+            for(int v=0;v<35;v++){
+                Word candidates=universe&~(bit(v)|near[v]|hop(near[v],near));
+                // An independent four-set always exists in a graph of maximum
+                // degree 6 on 22 or more vertices (greedy independent set).
+                if(pop(candidates)>=22)continue;
+                if(!admitsFour(candidates,near,threshold))return {35*s+v,0};
+            }
+        }
+        return {-1,-1};
+    }
     int checkBlock(int side,int v) const {
         if(v>=16)return 0;
         Word f=forb[side][v];
@@ -80,8 +331,10 @@ struct State {
 struct Solver {
     State graph;
     uint64_t limit=0,nodes=0,models=0, dead=0, sym=0;
-    int depth=0;
-    bool truncated=false,preferExtra=true;
+    int depth=0,threshold=1;
+    std::string prefix;
+    bool truncated=false,preferExtra=true,reroot=false,excess=false,partial=false,propagate=false,colored=false,over=false,overTail=false,hall=false;
+    uint64_t redirected=0;
     std::ofstream trace, positives;
     void emit(unsigned token) {
         if(trace){trace.put(char(token&255));trace.put(char(token>>8));}
@@ -97,6 +350,10 @@ struct Solver {
             choices[0][r]=cs;
             while(cs)choices[1][take(cs)]|=bit(r);
         }
+        if(colored && !graph.markOptions(choices)){emit(28000);redirected++;return;}
+        if(propagate && !graph.boundOptions(choices,threshold)){emit(27000);redirected++;return;}
+        int reason=0;
+        if(over && !graph.possibleBalls(choices,overTail,hall,threshold,reason)){emit(reason);redirected++;return;}
         int bp=-1,bl=-1;
         auto best=std::make_tuple(2,100,2,100);
         for(int s=0;s<2;s++)for(Word vs=graph.room[s];vs;){
@@ -117,6 +374,18 @@ struct Solver {
                 int z=first(domain);bp=s==0?v:z;bl=s==0?z:v;best=rate;
             }
         }
+        if(partial){
+            auto [x,y]=graph.forcedCollision(threshold);
+            if(x>=0){emit(24000+x);redirected++;return;}
+        }
+        if(excess){
+            auto [x,y]=graph.excessCollision(threshold);
+            if(x>=0){emit(20000+35*x+y);redirected++;return;}
+        }
+        if(reroot){
+            auto [x,y]=graph.nonmatchingRoot();
+            if(x>=0){emit(16384+35*x+y);redirected++;return;}
+        }
         if(bp<0){
             if(graph.room[0]||graph.room[1])std::abort();
             emit(65535);models++;
@@ -127,13 +396,17 @@ struct Solver {
         }
         int symmetry=graph.bestSym(bp,bl);
         emit(70+(symmetry*35+bp)*35+bl);sym+=symmetry!=0;
-        graph.update(bp,bl,true,true);solve(level+1);graph.update(bp,bl,true,false);
+        if(level>=int(prefix.size()) || prefix[level]=='Y'){
+            graph.update(bp,bl,true,true);solve(level+1);graph.update(bp,bl,true,false);
+        }
         if(truncated)return;
-        graph.orbitUpdate(bp,bl,symmetry,true);solve(level+1);graph.orbitUpdate(bp,bl,symmetry,false);
+        if(level>=int(prefix.size()) || prefix[level]=='N'){
+            graph.orbitUpdate(bp,bl,symmetry,true);solve(level+1);graph.orbitUpdate(bp,bl,symmetry,false);
+        }
     }
 };
 int main(int argc,char**argv){
-    if(argc<2||argc>5)return 1;
+    if(argc<2||argc>6)return 1;
     int mask=std::stoi(argv[1]);
     Solver s;
     if(argc>2)s.limit=std::stoull(argv[2]);
@@ -143,9 +416,31 @@ int main(int argc,char**argv){
         if(!s.trace||!s.positives)return 2;
     }
     if(argc>4)s.preferExtra=std::string(argv[4])=="extras";
+    if(argc>5){
+        std::string mode=argv[5];if(mode!="reroot" && mode!="excess" && mode!="partial" && mode!="propagate" && mode!="colored" && mode!="over" && mode!="overtail" && mode!="hall")return 2;
+        if(mode=="reroot" && mask!=4680)return 2;
+        switch(pop(mask)){case 4:s.threshold=1;break;case 5:s.threshold=2;break;case 6:s.threshold=4;break;case 7:if(mode!="over" && mode!="hall")return 2;break;default:return 2;}
+        s.reroot=mode=="reroot";s.excess=mode=="excess";s.partial=mode=="partial";s.propagate=mode=="propagate" || mode=="colored";s.colored=mode=="colored";
+        s.hall=mode=="hall";s.over=mode=="over" || mode=="overtail" || s.hall;s.overTail=mode=="overtail";
+        if(s.colored && mask!=4680)return 2;
+    }
+    if(const char* prefix=std::getenv("CAGE_TRACE_PREFIX")){
+        s.prefix=prefix;if(s.trace.is_open()||s.prefix.find_first_not_of("YN")!=std::string::npos)return 2;
+    }
     s.graph.initialize(mask);
+    if(const char* cross=std::getenv("CAGE_CROSS_SEED")){
+        std::string crossMode=cross;if(crossMode!="path3" && crossMode!="longest")return 2;
+        s.graph.update(0,0,true,true);
+        s.graph.update(0,8,true,true);
+        s.graph.update(8,0,true,true);
+        if(crossMode=="longest"){
+            int e=pop(mask);if(e>=5)s.graph.update(12,8,true,true);
+            if(e>=6)s.graph.update(12,4,true,true);
+            if(e>=7)s.graph.update(4,4,true,true);
+        }
+    }
     s.solve(0);
     std::cout<<"{\"mask\":"<<mask<<",\"nodes\":"<<s.nodes<<",\"dead\":"<<s.dead
              <<",\"models\":"<<s.models<<",\"sym_splits\":"<<s.sym<<",\"depth\":"<<s.depth
-             <<",\"complete\":"<<(s.truncated?"false":"true")<<"}\n";
+             <<",\"reroots\":"<<s.redirected<<",\"complete\":"<<(s.truncated?"false":"true")<<"}\n";
 }
