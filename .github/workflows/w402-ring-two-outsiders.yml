@@ -1,0 +1,66 @@
+name: Verify the compressed eighteen-vertex cycle proof with both defects outside the ring
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-ring-two-outsiders.yml'
+      - 'research/math-fleet/workers/w402/search/orbit_ring_rows.mjs'
+      - 'research/math-fleet/workers/w402/checker/orbit-ring-modules.json'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Read the live signed and open-PR status of the six accepted graph files
+        continue-on-error: true
+        run: |
+          worker=evidence/research/math-fleet/workers/w402
+          python3 "$worker/checker/priorities_six.py" "$worker/publication/six-file-pr-preflight.json" six-provider
+      - name: Install the exact original Lean kernel
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check each of the 46,072 transitions and the exact final Lean declaration
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake exe cache get > ../mathlib-cache.log
+          worker="$(cd ../evidence/research/math-fleet/workers/w402 && pwd)"
+          inputs="$RUNNER_TEMP/w402-ring-inputs"
+          mkdir -p "$inputs/checker" "$inputs/search"
+          ln -s "$worker/lean" "$inputs/lean"
+          ln -s "$worker/exact-witnesses" "$inputs/exact-witnesses"
+          ln -s "$worker/checker/sharp-interfaces.json" "$inputs/checker/sharp-interfaces.json"
+          ln -s "$worker/checker/orbit-ring-modules.json" "$inputs/checker/bounded-ring-modules.json"
+          ln -s "$worker/search/orbit_ring_rows.mjs" "$inputs/search/bounded_ring_rows.mjs"
+          ln -s "$worker/search/render_bounded_ring_modules.mjs" "$inputs/search/render_bounded_ring_modules.mjs"
+          lake env python3 "$worker/checker/check_bounded_ring_case.py" "$inputs" ../verified Ring18Case10
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-ring-two-outsiders-${{ github.run_id }}
+          path: |
+            verified/
+            mathlib-cache.log
+            six-provider/
+          retention-days: 30

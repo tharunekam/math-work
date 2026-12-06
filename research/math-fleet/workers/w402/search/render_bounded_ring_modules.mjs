@@ -12,13 +12,18 @@ function makeRingModules(c, hash) {
   const edgeList=es=>"["+es.map(e=>"("+e[0]+", "+e[1]+")").join(", ")+"]";
   function action(code,root,end) {
     if(!code)return ".ring 0 0 []";
+    if(code>1048576 && c.permutations) {
+      const permutation=Math.floor((code-1)/1048576), child=(code-1)%1048576;
+      return ".copy "+child+" renaming"+permutation;
+    }
     if(code>0)return ".previous "+(code-1);
     let num=-code,path=[];
     while(num){path.unshift(num%32-1);num=Math.floor(num/32)}
     return ".ring "+root+" "+end+" "+list(path);
   }
   const common=tag+"Common";
-  outputs.set(common,`import ShortenEighteen\n\nnamespace ${namespace}\n\ndef start : EdgeList := ${edgeList(c.ring)}\n\ntheorem registered_root : start = boundedRingEdges ${n} ${which} := by decide +kernel\n\nend ${namespace}\n`);
+  const renamings=(c.permutations||[]).slice(1).map((p,i)=>"def renaming"+(i+1)+" : List ℕ := "+list(p)+"\n\n").join("");
+  outputs.set(common,`import ShortenEighteen\n\nnamespace ${namespace}\n\ndef start : EdgeList := ${edgeList(c.ring)}\n\ntheorem registered_root : start = boundedRingEdges ${n} ${which} := by decide +kernel\n\n${renamings}end ${namespace}\n`);
   const blocks=Math.ceil(c.rows.length/tableBlock), groups=Math.ceil(blocks/blocksPerFile),dataNames=[];
   for(let g=0;g<groups;g++){
     const name=tag+"Data"+g;dataNames.push(name);
@@ -77,9 +82,10 @@ function makeRingModules(c, hash) {
   return {outputs,meta,tag};
 }
 
-const [worker,directory,out,tag]=process.argv.slice(2);
+const [worker,directory,out,tag,mode]=process.argv.slice(2);
+if (mode && mode!=="orbits") throw Error("unknown certificate family");
 if (!worker || !directory || !out) throw Error("usage: node render_bounded_ring_modules.mjs WORKER CERTIFICATES OUTPUT [CASE]");
-const expected=JSON.parse(readFileSync(join(worker,"checker/bounded-ring-modules.json"),"utf8"));
+const expected=JSON.parse(readFileSync(join(worker,mode==="orbits"?"checker/orbit-ring-modules.json":"checker/bounded-ring-modules.json"),"utf8"));
 const hash=s=>createHash("sha256").update(s,"utf8").digest("hex");
 mkdirSync(out,{recursive:true});
 const selected=tag ? expected.filter(r=>r.tag===tag) : expected;
