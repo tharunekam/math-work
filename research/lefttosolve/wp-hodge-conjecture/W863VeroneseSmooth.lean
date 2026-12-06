@@ -1,6 +1,7 @@
 import W863Veronese
 import W863VeroneseAlgebra
 import W863SegreDifferential
+import W863VeroneseDescent
 import Mathlib.Analysis.Calculus.FDeriv.Congr
 
 /-! The quadratic projective embedding carries every registered smooth
@@ -16,12 +17,8 @@ open scoped Topology BigOperators
 variable {n d : ℕ}
 
 theorem differentiableAt_leftTrace (M : HSpace (dim n n)) :
-    DifferentiableAt ℝ (leftTrace n n) M := by
-  apply differentiableAt_pi.mpr
-  intro p
-  change DifferentiableAt ℝ (fun T : HSpace (dim n n) =>
-    ∑ j, T (index n n (p.1,j),index n n (p.2,j))) M
-  exact DifferentiableAt.fun_sum fun j _ => differentiableAt_apply _ M
+    DifferentiableAt ℝ (leftTrace n n) M :=
+  (W863VeroneseDescent.leftTraceMap n).differentiableAt
 
 theorem differentiableAt_squareLift {g : HChartSpace d → Coordinates n}
     {u : HChartSpace d} (hg : DifferentiableAt ℂ g u) :
