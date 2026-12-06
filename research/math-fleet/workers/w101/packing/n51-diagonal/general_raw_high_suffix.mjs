@@ -5,7 +5,7 @@
 export function mixedHighSuffix(primitive,rawMasks,low=126) {
   const raw=rawMasks.map(hex=>BigInt("0x"+hex));
   const length=m=>m.toString(2).length;
-  const ceiling=Math.max(low,...raw.map(length));
+  const ceiling=raw.reduce((cap, m) => Math.max(cap, length(m)), low);
   const templates=[...new Map(primitive.map(b=>[b.ks.join(","),b])).values()];
   let primeMax=0,exception=0;
   function prime(n){if(n<2)return false;for(let p=2;p*p<=n;p++)if(n%p===0)return false;return true;}
@@ -35,29 +35,68 @@ export function mixedHighSuffix(primitive,rawMasks,low=126) {
     }
   }
   const lower=(1n<<BigInt(low))-1n,actual=[],population=[],individual=[];let nodes=0;
-  for(let n=low+1;n<=limit;n++){
-    if(n*(n+1)*(n+2)/3%4)continue;
-    const goal=((1n<<BigInt(n))-1n)^lower;
-    const opts=[...choices[n%2]].filter(row=>row[1]<=n).map(row=>row[0]);
-    let union=0n;for(const m of opts)union|=m;
-    if((union&goal)!==goal)continue;
-    individual.push(n);
-    const cols=[];for(let j=low+1;j<=n;j++){const bit=1n<<BigInt(j-1);cols.push([bit,opts.filter(m=>m&bit)]);}
-    cols.sort((a,b)=>a[1].length-b[1].length);
-    let winners=new Set();
-    function visit(used){
-      nodes++;let need=goal&~used;
-      if(!need){winners.add(used);return;}
-      let best=null;
-      for(const [bit,rows]of cols)if(bit&need){
-        const usable=rows.filter(m=>!(m&used));if(!usable.length)return;
-        if(!best||usable.length<best.length)best=usable;if(best.length===1)break;
+  // Each column is built once, sorted by the largest label in its square.
+  // Its eligible prefix can be found by binary search at any target N.
+  for (let parity = 0; parity < 2; parity++) {
+    const rows = [...choices[parity]].sort((a,b) => a[1] - b[1]);
+    const columns = Array.from({length:limit+1}, () => []);
+    for (let i = 0; i < rows.length; i++) {
+      let blocks = rows[i][0] >> BigInt(low), offset = low + 1;
+      while (blocks) {
+        let word = Number(blocks & 4294967295n) >>> 0;
+        while (word) {
+          const least = word & -word;
+          columns[offset + 31 - Math.clz32(least)].push(i);
+          word = (word ^ least) >>> 0;
+        }
+        blocks >>= 32n; offset += 32;
       }
-      for(const m of best)visit(used|m);
     }
-    visit(0n);
-    if(winners.size){actual.push([n,[...winners].map(m=>m.toString(16))]);population.push([n,winners.size]);}
+    const ends = new Uint32Array(limit+1);
+    for (let n=low+1; n<=limit; n++) {
+      if (n%2!==parity || n*(n+1)*(n+2)/3%4) continue;
+      const goal=((1n<<BigInt(n))-1n)^lower;
+      const order=[];
+      for (let j=low+1;j<=n;j++) {
+        const ids=columns[j];
+        while (ends[j]<ids.length && rows[ids[ends[j]]][1]<=n) ends[j]++;
+        if (!ends[j]) break;
+        order.push(j);
+      }
+      if (order.length!==n-low) continue;
+      individual.push(n);
+      order.sort((a,b)=>ends[a]-ends[b]);
+      const candidates=order.map(j=>[1n<<BigInt(j-1),columns[j],ends[j]]);
+      const winners=new Set();
+      function visit(used) {
+        nodes++;
+        const need=goal&~used;
+        if (!need) {winners.add(used);return;}
+        let best=null;
+        for (const [bit,ids,end] of candidates) {
+          if (!(need&bit)) continue;
+          const usable=[];
+          for(let i=0;i<end;i++) {
+            const mask=rows[ids[i]][0];
+            if (!(mask&used)) {
+              usable.push(mask);
+              if (best && usable.length >= best.length) break;
+            }
+          }
+          if (!usable.length) return;
+          if (!best || usable.length < best.length) best=usable;
+          if (best.length === 1) break;
+        }
+        for (const mask of best) visit(used|mask);
+      }
+      visit(0n);
+      if (winners.size) {
+        actual.push([n,[...winners].map(m=>m.toString(16))]);
+        population.push([n,winners.size]);
+      }
+    }
   }
+  actual.sort((a,b)=>a[0]-b[0]); population.sort((a,b)=>a[0]-b[0]); individual.sort((a,b)=>a-b);
   return {low,ceiling,templates:templates.length,primeMax,exception,limit,
     highBoards:choices.map(c=>c.size),nodes,individual,population,actual};
 }
