@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -218,7 +219,14 @@ def trace_sandbox(pid, started, stream, scopes):
                              "staging" if any(b"oma_stage.lean" in arg for arg in args) else "dependency")
                 elif name == "lake":
                     phase = "build" if b"build" in args else "environment"
-                records.append({"pid": child, "name": name, "phase": phase, "cgroup": cgroup})
+                record = {"pid": child, "name": name, "phase": phase, "cgroup": cgroup}
+                if phase == "dependency":
+                    for arg in args:
+                        filename = arg.rsplit(b"/", 1)[-1]
+                        if re.fullmatch(rb"R_Erdos1052_erdos_1052(?:_[RH]\d+)+\.lean", filename):
+                            record["canonical_reduction_module"] = filename[:-5].decode("ascii")
+                            break
+                records.append(record)
                 scope = Path(cgroup).name
                 if scope.startswith("run-") and scope.endswith(".scope"):
                     scopes.add(scope)
@@ -340,6 +348,9 @@ def save(workspace):
         for path in results.iterdir()
         if path.is_file() and path.name != "cache.log"
     }
+    original_builds = results / "original-imports/builds.json"
+    if original_builds.is_file():
+        files["original-imports/builds.json"] = original_builds.read_text(encoding="utf-8")
     mode = os.environ["MODE"]
     receipt = {
         "verified_at": datetime.now(timezone.utc).isoformat(),
