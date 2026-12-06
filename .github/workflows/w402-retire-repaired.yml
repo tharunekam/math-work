@@ -1,0 +1,30 @@
+name: Retire W402 graph checks with confirmed replacements
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - 'research/math-fleet/workers/w402/checker/superseded-sources.json'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Read the exact worker queue manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Keep active proofs and retire queued source-verified predecessors
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w402/search/retire_repaired_checks.py
+      - name: Preserve individual queue readbacks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-superseded-graph-checks-${{ github.run_id }}
+          path: replay/receipts
+          retention-days: 30
