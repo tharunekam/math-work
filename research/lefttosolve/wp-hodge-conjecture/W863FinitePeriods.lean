@@ -58,15 +58,15 @@ theorem finite_period_tests {n : ℕ} (X : Set (HSpace n)) (d k : ℕ)
   obtain ⟨tests, count, detect⟩ := finite_submodule_tests K (⊤ : Submodule ℚ D)
   refine ⟨tests, count.trans (Submodule.finrank_le _), ?_⟩
   intro c
-  have eq := detect c Submodule.mem_top
-  have convert (ω : I) : c ∈ K ω ↔ period ω.1 c.val = 0 := by
+  have eq := detect c (by simp)
+  have member_iff (ω : I) : c ∈ K ω ↔ period ω.1 c.val = 0 := by
     change periodFunctional ω.1 c.val = 0 ↔ _
     rw [periodFunctional_apply]
   rw [mem_diagonalPeriods_iff]
   constructor
   · intro pass ω hω
     let test : I := ⟨ω, hω⟩
-    exact (convert test).mp ((eq.mp (fun j hj => (convert j).mpr (pass j hj))) test)
+    exact (member_iff test).mp ((eq.mp (fun j hj => (member_iff j).mpr (pass j hj))) test)
   · intro pass ω _
     exact pass ω.1 ω.2
 

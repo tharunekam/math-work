@@ -31,7 +31,7 @@ def verify():
     for name, decls in modules.items():
         if (not re.fullmatch(r"W863[A-Za-z0-9]+", name) or not decls
                 or len(set(decls)) != len(decls)
-                or any(not re.fullmatch(re.escape(name) + r"\.[A-Za-z0-9_']+", d) for d in decls)):
+                or any(not re.fullmatch(re.escape(name) + r"\.[^\W\d][\w']*", d) for d in decls)):
             raise ValueError(f"Invalid audit manifest for {name}")
 
     target = Path("OMAStatements/S_wp_hodge_conjecture.lean")
