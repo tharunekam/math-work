@@ -44,6 +44,7 @@ private theorem observation (s : Nat → Int → Bool) (ev : Evolves s) (T : Nat
       change s ((T+t)+1) (c+1)=xor (s (T+t) (c+1-1)) (s (T+t) (c+1) || s (T+t) (c+1+1)) at rule
       rw [Nat.testBit_xor,Nat.testBit_or,mask_value w x inside,ih 0 (by omega) (by omega),
         ih 1 (by omega) (by omega),rule,show c+1-1=c by omega,black t (by omega)]
+      rw [show c+((1+1 : Nat) : Int)=c+1+1 by omega]
     | succ j =>
       change (plane w t j ^^^ (plane w t (j+1) ||| plane w t (j+2))).testBit x=
         s ((T+t)+1) (c+((j+1+1 : Nat) : Int))
@@ -68,7 +69,8 @@ private theorem prefix_spec (w r x j : Nat) (inside : x<2^w) :
     · rintro ⟨prior,last⟩ i hi
       by_cases earlier : i<j
       · exact ih.mp prior i earlier
-      · obtain rfl : i=j := by omega
+      · have same : i=j := by omega
+        subst i
         cases h : (plane w r j).testBit x <;> simp_all
     · intro allWhite
       refine ⟨ih.mpr (fun i hi => allWhite i (by omega)),?_⟩
@@ -83,7 +85,9 @@ private def cover (w r : Nat) : List Nat → Nat
 private theorem choose (w r x : Nat) (ls : List Nat) (yes : (cover w r ls).testBit x=true) :
     ∃ j∈ls, (exactMask w r j).testBit x=true := by
   induction ls with
-  | nil => simp only [cover,Nat.zero_testBit] at yes
+  | nil =>
+    simp only [cover,Nat.zero_testBit] at yes
+    contradiction
   | cons j ls ih =>
     rw [cover,Nat.testBit_or,Bool.or_eq_true_iff] at yes
     rcases yes with now | later
