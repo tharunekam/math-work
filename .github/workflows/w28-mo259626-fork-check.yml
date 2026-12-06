@@ -36,79 +36,13 @@ jobs:
           mkdir results
           test "$(git -C canonical rev-parse HEAD)" = "$CANDIDATE"
           test "$(git -C canonical rev-parse HEAD^)" = "$BASE"
-          test "$(git -C canonical diff-tree --no-commit-id --name-status --no-renames -r "$BASE" HEAD)" = 
+          test "$(git -C canonical diff-tree --no-commit-id --name-status --no-renames -r "$BASE" HEAD)" = $'M\tproofs/mo-259626.lean'
           test -z "$(git -C canonical status --porcelain)"
           echo '1e2deabe7aa9172d46c3d840e82176682355a14fb470879282c6768664243820  canonical/proofs/mo-259626.lean' | shasum -a 256 -c -
           echo 'c2146819f7872143cb94650ae2364ca0d593a9f6305329c65544484abc9905b1  canonical/statements/mo-259626.lean' | shasum -a 256 -c -
           git -C canonical show "$BASE:proofs/mo-259626.lean" > results/incumbent.lean
           python3 -I canonical/tools/prooflen.py results/incumbent.lean canonical/proofs/mo-259626.lean | tee results/length-comparison.txt
           grep -Fx 'shorter 10007 19999' results/length-comparison.txt
-          git -C canonical log -1 --format='%H %P %T' | tee results/fork-commit.txt
-      - name: Check out the immutable formal environment
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: google-deepmind/formal-conjectures
-          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          path: formal
-          persist-credentials: false
-      - name: Restore the pinned arm64 compiler and Mathlib
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(uname -m)" = arm64
-          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
-          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
-          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
-          tarball="$RUNNER_TEMP/lean-arm64.tar.zst"
-          curl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"
-          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -
-          zstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"
-          rm "$tarball"
-          if ! command -v timeout >/dev/null && ! command -v gtimeout >/dev/null; then
-            HOMEBREW_NO_AUTO_UPDATE=1 brew install coreutils
-          fi
-          gnu_path="$(brew --prefix coreutils)/libexec/gnubin"
-          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$gnu_path:$PATH"
-          command -v timeout
-          printf '%s\n' "$gnu_path" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
-          (cd formal && lean --version) | tee results/lean-version.txt
-          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
-          (cd formal && lake exe cache get) > results/cache.log 2>&1 || (cd formal && lake exe cache get) >> results/cache.log 2>&1
-          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
-          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > results/packages.tsv
-          while IFS=$'\t' read -r name rev; do
-            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
-          done < results/packages.tsv
-      - name: Run the unmodified stock checker on candidate HEAD
-        shell: bash
-        run: |
-          set -euo pipefail
-          export OMA_FC="$GITHUB_WORKSPACE/formal"
-          printf '%s\n' 'OMA_FC=<workspace>/formal bash tools/check.sh proofs/mo-259626.lean <workspace>/results/verdict.json' > results/command.txt
-          rc=0
-          (cd canonical && bash tools/check.sh proofs/mo-259626.lean "$GITHUB_WORKSPACE/results/verdict.json") > results/stock-check.log 2>&1 || rc=$?
-          printf '%s\n' "$rc" > results/stock-check.exit
-          cat results/stock-check.log
-          if test -f results/verdict.json; then cat results/verdict.json; fi
-          test "$rc" = 0
-          python3 -I - <<'PY'
-          import json
-          from pathlib import Path
-          verdict=json.loads(Path("results/verdict.json").read_text())
-          if verdict.get("verdict") != "accepted":
-              raise SystemExit("stock checker did not accept this candidate")
-          PY
-      - name: Preserve native checker evidence
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: w28-mo259626-clean-fork
-          path: results/
-          if-no-files-found: warn
-M\tproofs/mo-259626.lean'
-          test -z "$(git -C canonical status --porcelain)"
-          echo '1e2deabe7aa9172d46c3d840e82176682355a14fb470879282c6768664243820  canonical/proofs/mo-259626.lean' | shasum -a 256 -c -
-          echo 'c2146819f7872143cb94650ae2364ca0d593a9f6305329c65544484abc9905b1  canonical/statements/mo-259626.lean' | shasum -a 256 -c -
           git -C canonical log -1 --format='%H %P %T' | tee results/fork-commit.txt
       - name: Check out the immutable formal environment
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
