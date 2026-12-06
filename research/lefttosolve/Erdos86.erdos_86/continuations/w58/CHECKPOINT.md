@@ -439,3 +439,7 @@ The current official W58 lease is generation six for w58-lts-20261205t0207z thro
 ## Exact radius-two degree profiles and maximum-star criterion, 2026-12-06T03:14:56Z
 
 At an arbitrary cube vertex, the possible degrees of its retained neighbors are exactly the integer profiles weakly majorized by the decreasing sequence starting at the dimension. Hall matching gives an explicit square-free graph for each profile. The optimum gap to a competing root star is also determined exactly by the local degrees. The resulting transport inequality for every nondecreasing convex test holds for all square-free cube graphs; general monotone tests need an additional hypothesis. See [the complete proof](neighbor_degree_profiles.md). The companion JavaScript replay reads both constructions and their competing stars back through dimension eight, and independently exhausts directed radius-two configurations through dimension four. This gives no global joint realization of arbitrary local profiles. The canonical unrestricted root still has one unresolved proof.
+
+## Lean source for the local neighbor-degree bound
+
+`NeighborDegreeProfiles.lean` works on a square-free subgraph of the actual Boolean cube. It counts each selected pair of retained directions, bounds it by the two possible opposite omissions, and sums the inequalities to prove the capacity, majorization, and high-degree-neighbor bounds. This source does not formalize the Hall realization or its competing-star converse. Pinned elaboration remains pending; the unrestricted theorem has one remaining proof.
