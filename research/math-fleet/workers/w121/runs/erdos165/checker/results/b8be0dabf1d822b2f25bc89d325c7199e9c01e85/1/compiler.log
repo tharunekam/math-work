@@ -1,0 +1,51 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (736ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (761ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (779ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (990ms)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyPunctureResilientCover.olean RamseyPunctureResilientCover.lean
+RamseyPunctureResilientCover.lean:40:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 1
+  c ≥ 0
+  a ≥ 0
+  a - c ≥ 0
+  a - d ≥ 0
+where
+ a := ↑T.card
+ c := ↑Y.card
+ d := ↑b
+ e := ↑(Finset.filter A F).card
+RamseyPunctureResilientCover.lean:104:44: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 1
+  c ≥ 0
+  a ≥ 0
+  a - c ≥ 0
+  a - d ≥ 0
+where
+ a := ↑(∑ i ∈ T, (P i).card)
+ c := ↑Y.card
+ d := ↑b
+ e := ↑(∑ i ∈ F with A i, (P i).card)
+'Erdos165.PunctureResilientCover.robust_support_card' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Erdos165.PunctureResilientCover.residual_support_card' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Erdos165.PunctureResilientCover.card_biUnion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.PunctureResilientCover.weighted_class_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Command '['lake', 'env', 'lean', '-o', '.lake/build/lib/lean/RamseyPunctureResilientCover.olean', 'RamseyPunctureResilientCover.lean']' returned non-zero exit status 1.
