@@ -33,9 +33,7 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PINNED = {
     "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean": "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",
     "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean": "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
-    "research/math-fleet/workers/w58/no_two/OppositePairResidual.lean": "2d55b864ae9ab6a365b73b3d9ace0ee952bb0956",
-    "research/math-fleet/workers/w58/no_two/PairVacancyPrice.lean": "d09e73c6e6798ac59c7acdf258829b1b986cddee",
-    "research/math-fleet/workers/w58/no_two/ThreeCubeDegreeDefect.lean": "143757d7550c26c1e1623e3785b887978d560289"
+    "research/math-fleet/workers/w58/no_two/StarComplement.lean": "769073acd78ca3bddd0a3372a4e9e14ea5d51f8a"
 }
 
 BOOTSTRAP = {

@@ -61,11 +61,10 @@ private lemma edge_identity {n : ℕ} (H : SimpleGraph (Cube n))
       _ = _ := Nat.add_comm _ _
   by_cases hv : v = x
   · subst v
-    simpa only [if_pos (rfl : x = x), if_neg hne.symm, Nat.add_zero] using centerCount
+    simpa [hne.symm] using centerCount
   · by_cases hv' : v = flip x i
     · subst v
-      simpa only [edge_flip, if_neg hne, if_pos (rfl : flip x i = flip x i),
-        Nat.add_zero] using centerCount
+      simpa [edge_flip, hne] using centerCount
     · have hf : flip v i ≠ x := by
         intro he
         apply hv'
