@@ -155,7 +155,7 @@ def restore(record, dest, temp):
     return location
 
 
-def main(path, dest, packet, retained_join=False, eleven_deletion=False, eleven_diameter=False):
+def main(path, dest, packet, retained_join=False, eleven_deletion=False, eleven_diameter=False, targets=()):
     release = json.loads(path.read_text())
     names = ["w50-realized-six-geometry", RETAINED_SLOT] if retained_join else NAMES
     records = {slot(r["name"]): r for r in release["artifacts"]}
@@ -191,12 +191,14 @@ def main(path, dest, packet, retained_join=False, eleven_deletion=False, eleven_
             raise ValueError("eleven-site deletion requires the unconditional nine/ten release")
         modules += ("OddRareMass", "ElevenDeletion")
     to_check = [(packet/"finite" if name == "OddRareMass" else packet/"certificates/integration") / (name+".lean") for name in modules]
-    if eleven_diameter:
+    if eleven_diameter or targets:
         import sys
         sys.path.insert(0, str(packet/"checks"))
         from order_proof_modules import order
-        checked = {Path(key).stem for key in shared if "/" not in key}
-        to_check += order(packet, ["ElevenDiameterCore"], checked | set(modules))
+        checked = {Path(key).stem for key in shared if "/" not in key
+                   and any((folder / Path(key).with_suffix(".olean")).is_file() for folder in imports)}
+        requested = (["ElevenDiameterCore"] if eleven_diameter else []) + list(targets)
+        to_check += order(packet, requested, checked | set(modules))
     for input_source in to_check:
         name = input_source.stem
         source = dest/input_source.name
@@ -223,5 +225,6 @@ if __name__ == "__main__":
     parser.add_argument("--retained-join", action="store_true", help="compile the geometric specialization using exactly its two verified bundles")
     parser.add_argument("--eleven-deletion", action="store_true", help="check the eleven-site necessary conditions using the unconditional ten-site theorem")
     parser.add_argument("--eleven-diameter", action="store_true", help="derive the six-site four-distance core for every possible eleven-site exception")
+    parser.add_argument("--target", action="append", default=[], help="verify a physical theorem against the restored classification")
     options = parser.parse_args()
-    main(options.release, options.output, options.packet.resolve(), options.retained_join, options.eleven_deletion, options.eleven_diameter)
+    main(options.release, options.output, options.packet.resolve(), options.retained_join, options.eleven_deletion, options.eleven_diameter, options.target)
