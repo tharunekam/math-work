@@ -20,11 +20,10 @@ def Model (A : Finset Plane) (c D : ℕ) : Prop :=
     ∃ o∈A, ∃ u∈A, ∃ v∈A, u≠o ∧ ∃ t : ℚ, t≠0 ∧
       discriminant (label (dist u o)) (label (dist v o)) (label (dist u v))=(c:ℚ)*t^2
 
-theorem eventually_many (c : ℕ) (hc : 0<c) (D m : ℕ) :
-    ∃ N : ℕ, ∀ A : Finset Plane, N≤A.card → Model A c D → m≤(rareDistances A).card := by
-  obtain ⟨N,applyN⟩ := RationalQuadraticHeight.eventually_many c hc D m
-  refine ⟨N,?_⟩
-  intro A large model
+theorem rational_model (A : Finset Plane) (c D : ℕ) (hc : 0<c) (model : Model A c D) :
+    ∃ (f : Plane → RationalNormFrame.Point) (t : ℚ) (label : ℝ → ℤ),
+      (∀ x∈A, ∀ y∈A, (label (dist x y):ℚ)=t*RationalNormFrame.norm c (f x) (f y)) ∧
+      ∀ d∈rareDistances A, 0<label d ∧ label d≤(A.card^D:ℕ) := by
   obtain ⟨s,label,positive,table,height,o,ho,u,hu,v,hv,distinct,t,tn,disc⟩ := model
   let q (x y : Plane) : ℚ := label (dist x y)
   let g := discriminant (q u o) (q v o) (q u v)
@@ -41,7 +40,7 @@ theorem eventually_many (c : ℕ) (hc : 0<c) (D m : ℕ) :
   let sites (x : Plane) : RationalNormFrame.Point := ((f x).1,t*(f x).2)
   let factor := 4*(q u o)*g
   have fnz : factor≠0 := ne_of_gt (by dsimp [factor]; positivity)
-  apply applyN A large sites (1/factor) label _ height
+  refine ⟨sites,1/factor,label,?_,height⟩
   intro x hx y hy
   have co := raw x hx y hy
   change (((f x).1:ℝ)-(f y).1)^2+(g:ℝ)*(((f x).2:ℝ)-(f y).2)^2=
@@ -54,13 +53,21 @@ theorem eventually_many (c : ℕ) (hc : 0<c) (D m : ℕ) :
     rw [co]
     dsimp [factor]
     push_cast
-    field_simp [positive.ne']
+    field_simp [positive.ne'] <;> ring
   have rat : ((f x).1-(f y).1)^2+g*((f x).2-(f y).2)^2=factor*q x y := by
     exact_mod_cast normalized
   change q x y=1/factor*(((f x).1-(f y).1)^2+(c:ℚ)*(t*(f x).2-t*(f y).2)^2)
   field_simp [fnz]
   rw [shape] at rat
   linear_combination -rat
+
+theorem eventually_many (c : ℕ) (hc : 0<c) (D m : ℕ) :
+    ∃ N : ℕ, ∀ A : Finset Plane, N≤A.card → Model A c D → m≤(rareDistances A).card := by
+  obtain ⟨N,applyN⟩ := RationalQuadraticHeight.eventually_many c hc D m
+  refine ⟨N,?_⟩
+  intro A large model
+  obtain ⟨f,t,label,realization,height⟩ := rational_model A c D hc model
+  exact applyN A large f t label realization height
 
 /-- A finite family of anchor-area square classes has a common threshold. -/
 theorem finite_squareclasses (C : Finset ℕ) (positive : ∀ c∈C,0<c) (D m : ℕ) :
@@ -79,3 +86,4 @@ end Erdos132.IntrinsicPolynomialHeight
 
 #print axioms Erdos132.IntrinsicPolynomialHeight.eventually_many
 #print axioms Erdos132.IntrinsicPolynomialHeight.finite_squareclasses
+#print axioms Erdos132.IntrinsicPolynomialHeight.rational_model
