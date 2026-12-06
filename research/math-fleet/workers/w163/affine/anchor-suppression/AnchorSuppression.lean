@@ -103,4 +103,29 @@ theorem one_anchor_triangle {V Q : Type} [DecidableEq Q]
 #print axioms complement_three
 #print axioms zero_star
 #print axioms three_faces_force_four
+-- Affine-edge translation and quadratic-cube identities.
+theorem affine_edge_triangle (a b c x y z u : Bool) :
+    tri (bx a x) (bx b y) (bx c (bx z u)) =
+      bx (tri a b c) (bx (tri x y z) u) := by
+  cases a <;> cases b <;> cases c <;> cases x <;> cases y <;> cases z <;> cases u <;> decide
+
+theorem constant_faces_iff (base du dv : Bool) :
+    (base = bx base du ∧ base = bx base dv ∧ base = bx (bx base du) dv) ↔
+      du = false ∧ dv = false := by
+  cases base <;> cases du <;> cases dv <;> decide
+
+theorem quadratic_cube_parity (a b c ab ac bc abc : Bool) :
+    tri abc ab c = bx (tri ac a c) (tri bc b c) →
+      bx (tri a b c) (tri ab ac (bx bc abc)) = false := by
+  cases a <;> cases b <;> cases c <;> cases ab <;> cases ac <;> cases bc <;> cases abc <;> decide
+
+theorem no_anisotropic_three_cube :
+    ¬ (tri true true true = bx (tri true true true) (tri true true true)) := by
+  decide
+
+#print axioms affine_edge_triangle
+#print axioms constant_faces_iff
+#print axioms quadratic_cube_parity
+#print axioms no_anisotropic_three_cube
+
 end W163AnchorSuppression

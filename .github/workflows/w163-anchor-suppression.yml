@@ -36,8 +36,8 @@ jobs:
           elan run leanprover/lean4:v4.33.1 lean --version | tee results/lean-version.txt
           grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/lean-version.txt
           node --version > results/node-version.txt
-          sha256sum "$root/AnchorSuppression.lean" "$root/audit.js" "$root/ANCHOR_SUPPRESSION.md" > results/sources.sha256
-          printf '%s\n' "elan run leanprover/lean4:v4.33.1 lean -j1 $root/AnchorSuppression.lean" "node $root/audit.js" > results/commands.txt
+          sha256sum "$root/AnchorSuppression.lean" "$root/audit.js" "$root/ANCHOR_SUPPRESSION.md" "$root/QUADRATIC_OBSTRUCTION.md" "$root/quadratic_audit.js" > results/sources.sha256
+          printf '%s\n' "elan run leanprover/lean4:v4.33.1 lean -j1 $root/AnchorSuppression.lean" "node $root/audit.js" "node $root/quadratic_audit.js" > results/commands.txt
           rc=0
           elan run leanprover/lean4:v4.33.1 lean -j1 "$root/AnchorSuppression.lean" > results/lean.stdout 2> results/lean.stderr || rc=$?
           echo "$rc" > results/lean.exit
@@ -46,11 +46,15 @@ jobs:
           node "$root/audit.js" > results/audit.stdout 2> results/audit.stderr || rc=$?
           echo "$rc" > results/audit.exit
           cat results/audit.stdout results/audit.stderr
+          rc=0
+          node "$root/quadratic_audit.js" > results/quadratic_audit.stdout 2> results/quadratic_audit.stderr || rc=$?
+          echo "$rc" > results/quadratic_audit.exit
+          cat results/quadratic_audit.stdout results/quadratic_audit.stderr
           python3 - <<'PY'
           from pathlib import Path
           import json,re
           p=Path("results")
-          for name in ("lean","audit"):
+          for name in ("lean","audit","quadratic_audit"):
               assert (p/(name+".exit")).read_text().strip()=="0",name
           allowed={"propext","Classical.choice","Quot.sound"}
           seen=[]
@@ -60,8 +64,9 @@ jobs:
                   m=re.search(r"depends on axioms: \[([^\]]*)\]$",line)
                   assert m and set(m.group(1).split(", "))<=allowed,line
                   seen.append(line)
-          assert len(seen)==9,seen
+          assert len(seen)==13,seen
           assert json.loads((p/"audit.stdout").read_text())=={"templates":100,"planesMeetingAnchor":160524,"oneAnchor":53508,"twoAnchors":53508,"fourAnchors":53508,"overlapTriples":2457680,"compatibleAnchorTriples":1228840}
+          assert json.loads((p/"quadratic_audit.stdout").read_text())=={"quadraticMaps":196,"rankOneMaps":56,"exactSuppressionMaps":84,"localRankChecks":14224,"highLocalRanks":7366,"maxRankAtLeastSeven":15,"directions":400708,"badDirections":60063,"planeChecks":2364105,"rankBarrierKernelPairs":180090}
           print("Anchor suppression helpers and audit pass; not an official root checker.")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

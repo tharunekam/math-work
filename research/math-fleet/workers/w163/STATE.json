@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Use deterministic anchor suppression to control mixed overlap across quotient fibers; seek combination of anchor families or nonuniform rank-aware graph selection. Recheck queued pinned verification. Original endpoint unresolved.",
+  "next_work": "Seek higher-degree affine-edge assignments avoiding low-rank obstruction, or partial anchor suppression with quantitative counting of remaining overlap events. Recheck pinned CI; original asymptotic endpoint unresolved.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -199,6 +199,23 @@
       "compatibleAnchorTriples": 1228840
     },
     "lean_status": "Nine core and abstract quotient graph candidates, pinned workflow corrected to check only existing anchor-suppression files. Full vector-space construction remains analytic; local Lean absent.",
-    "initial_commit": "301c550fe4ba2c744d50fd9b85e892a273ceba61"
+    "initial_commit": "301c550fe4ba2c744d50fd9b85e892a273ceba61",
+    "quadratic_obstruction": {
+      "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/QUADRATIC_OBSTRUCTION.md",
+      "result": "Exact all-anchor criterion for affine-edge graphs. Defect span rank r forces compatible old H of dim m-r. For quadratic ℓ exact all-anchor suppression implies each local defect rank≤3 and global r≤18. High local rank≥7 forces >1/32 bad directions and ≥1/64 affine planes supporting compatible diagonal 3+3 splits, independently of old signs.",
+      "audit": {
+        "quadraticMaps": 196,
+        "rankOneMaps": 56,
+        "exactSuppressionMaps": 84,
+        "localRankChecks": 14224,
+        "highLocalRanks": 7366,
+        "maxRankAtLeastSeven": 15,
+        "directions": 400708,
+        "badDirections": 60063,
+        "planeChecks": 2364105,
+        "rankBarrierKernelPairs": 180090
+      },
+      "lean_status": "Four more Boolean identity candidates; full rank/geometry theorem analytic only."
+    }
   }
 }
