@@ -190,6 +190,29 @@ function pairSampling() {
   }
   return {affineGroup:perms.length,rowMasks,pairs,differenceSums};
 }
+function quarticBound() {
+  let tuples=0,equalities=0;
+  for(let n=2;n<=7;n++) {
+    function visit(weights,remaining) {
+      if(weights.length<n) {
+        for(let k=0;k<=remaining;k++)visit([...weights,k],remaining-k);
+        return;
+      }
+      const s=weights.reduce((a,b)=>a+b,0);
+      let pairs=0;
+      for(let i=0;i<n;i++)for(let j=0;j<i;j++)pairs+=weights[i]**2*weights[j]**2;
+      check(16*pairs<=s**4,"quartic row-mass bound");
+      if(s>0 && 16*pairs===s**4) {
+        const active=weights.filter(v=>v>0);
+        check(active.length===2&&active[0]===active[1],"quartic positive equality");
+        equalities++;
+      }
+      tuples++;
+    }
+    visit([],8);
+  }
+  return {tuples,equalities};
+}
 const examples=[9,10,11].map(n=>example(n,0x451928+n));
 check(examples[2].unsupported===0,"explicit eleven-dimensional rigid example");
-console.log(JSON.stringify({q3:small(),affinePairs:affinePairs(),pairSampling:pairSampling(),cosetMatching:exactMatching(),examples,kernelVerified:false},null,2));
+console.log(JSON.stringify({q3:small(),affinePairs:affinePairs(),pairSampling:pairSampling(),quartic:quarticBound(),cosetMatching:exactMatching(),examples,kernelVerified:false},null,2));
