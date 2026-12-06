@@ -92,6 +92,10 @@ function verify(certificate, polytope, triangulation, native) {
   const min=certificate.minimum_basis, ordinary=certificate.ordinary_only_basis;
   ensure(isBasis(min) && min.length===loops.length+certificate.matching.length,'unrestricted optimum');
   ensure(isBasis(ordinary) && ordinary.every(n=>!old.has(n)),'ordinary upper bound');
+  for (const row of certificate.other_bases) {
+    ensure(isBasis(row.required) && row.required.length===row.size &&
+      row.required.filter(i=>old.has(i)).length<=row.old_budget,'intermediate selection');
+  }
   const forced=new Set(loops);
   for(const [i,j] of simple){if(old.has(i))forced.add(j);if(old.has(j))forced.add(i);}
   ensure([...forced].every(n=>!old.has(n)),'old conflict');
