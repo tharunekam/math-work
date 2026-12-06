@@ -8,10 +8,10 @@
   "status": "IN_PROGRESS",
   "scope": "Full part (ii), existence of an infinite Sidon set with a positive logarithmically normalized lower counting density.",
   "upstream_path": "proofs/Erdos1191.erdos_1191.parts.ii.lean",
-  "verification": "The infinite root is open. The exact finite witness and integer prefix inequalities passed independent verification.",
-  "ownership": "The W876 worker branch and create-only GitHub exact-target reservation remain in place. The external desk lead was granted at claim time. Its latest acknowledged renewal was about 22:52:59 UTC. A later renewal was blocked by automatic approval review. No expiry was returned. Recheck public status before publishing.",
-  "last_checkpoint_utc": "2026-12-06T23:05:00Z",
-  "research_commit": "01c8d2da8019fffb4ccc9d1024d0e78a220e919f",
+  "verification": "Exact infinite root remains open. The finite R1 construction and all terminal pre-mark cutoffs have passed two numerical checks. The R1 witness concerns within-row differences. A separate 5,432-mark witness is globally Sidon.",
+  "ownership": "W876 holds the create-only GitHub reservation for the exact target. The public desk at the latest check showed open and zero active desk users. The previous desk renewal was blocked by automatic approval review.",
+  "last_checkpoint_utc": "2026-12-06T23:47:00Z",
+  "research_commit": "16413b6c452a883e78bc7dae67732df68953992a",
   "finite_certificate": {
     "points": 5432,
     "unique_unordered_sums_including_doubles": 14756028,
@@ -35,16 +35,18 @@
       "PositiveDensity",
       "SingerWitness",
       "SingerIncidence"
-    ]
+    ],
+    "last_hosted_status_check_utc": "2026-12-06T23:46:53Z"
   },
-  "next_proof_obligation": "Overcome the p^3 scale where the current gluing construction has A(x) = O(x^(1/3) log x), or build dyadic difference packings for arbitrarily large horizons at fixed d,K. The exact R1 compactness and encoding arguments already exist.",
-  "prior_work": "R1 already supplies compactness and the encoding theorem. W871 works on the separate Erdős 39 root.",
+  "next_proof_obligation": "Produce within-row difference packings for arbitrarily large horizons with the same fixed d,K in R1, or a direct witness of the infinite liminf. Current finite epochs and the separate three-sheet construction do not supply that quantifier.",
+  "prior_work": "R1 already supplies compactness and the encoding theorem. W871 works on the separate Erd\u0151s 39 root.",
   "upstream_submission": null,
   "infinite_construction": {
-    "scope": "Written proof for any fixed 0 < gamma < 1/3. A single infinite Sidon set satisfies A(x) >= c_gamma*x^(1/3) eventually and limsup A(x)/sqrt(x) >= gamma. It misses the root bound between peaks.",
-    "commit": "189bd106902f5906e7c7872b721ea5862c3c42ea",
-    "proof": "Gluing.md",
-    "tested_example": "GluingExample.py"
+    "scope": "Written proof for each fixed 0 < gamma < 1/sqrt(3). A single infinite Sidon set has A(x) >= c_gamma*x^(1/3) eventually and limsup A(x)/sqrt(x) >= gamma. Along its intermediate cutoffs A(p^3) is of order p.",
+    "commit": "16413b6c452a883e78bc7dae67732df68953992a",
+    "proof": "PhaseLift.md",
+    "sharp_intermediate_bound": "PhaseWindowLimit.md",
+    "tested_example": "PhaseLiftExample.py"
   },
   "local_lean": {
     "release": "4.33.1",
@@ -55,5 +57,31 @@
     "finite_Sidon_receipt": "SingerCoreReceipt.json",
     "result": "All eleven public theorems passed the pinned kernel with warnings as errors. Complete axiom audits contain only propext, Classical.choice and Quot.sound where used.",
     "finite_Sidon_witness": "64 distinct coordinates with 2,080 unique unordered sums, including doubles."
+  },
+  "finite_r1": {
+    "d": 2,
+    "K": 2,
+    "horizon_inclusive": 2911702644887500864,
+    "first_failure_for_this_witness": 2911702644887500865,
+    "marks": 27522116,
+    "unique_within_row_pairs": 94637039821837,
+    "coordinate_specification_sha256": "b1f92cc51d14c7b68e2e5278902264d825bb0e98e7a5d9d1f726b585bb089ec5",
+    "verification": "Every cutoff follows from exact convex bounds. A second replay enumerated all terminal pre-mark cutoffs and produced the identical receipt. Early and middle differences were directly enumerated; terminal differences recover their integer labels algebraically.",
+    "evidence": [
+      "RulerEpoch.md",
+      "RulerEpoch.py",
+      "RulerEpochReceipt.json"
+    ],
+    "parameter_only_alternative": "RowExtension.md proves a separate 6,410,649,269,476 cutoff from a singleton seed."
+  },
+  "kernel_checkpoint": {
+    "additional_checked": [
+      "BlockCounting.lean",
+      "CubicFloor.lean",
+      "PhaseWindow.lean",
+      "WindowEnergy.lean"
+    ],
+    "status": "All four sources compiled under pinned Lean 4.33.1 with warnings as errors. The BlockCounting and WindowEnergy axiom audits passed. The separate CubicFloor and PhaseWindow audits are in progress.",
+    "window_receipt": "WindowEnergyReceipt.json"
   }
 }
