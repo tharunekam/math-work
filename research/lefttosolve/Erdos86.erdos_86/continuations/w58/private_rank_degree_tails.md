@@ -161,3 +161,159 @@ followed by the preceding bound and Chernoff, gives
 \]
 This finite bound is a consequence of square-freeness and the rank-one
 row representation; the rows need not be independent.
+
+### A sharp polynomial bound for every affine fiber
+
+For every integer \(r\ge1\) there is a constant \(K_r\) such that, on
+every common affine fiber of codimension \(D\), the number of rows
+whose conditional mean exceeds \(1/2\) is at most
+\[
+ K_r L_r(D)^2,\qquad
+ L_r(D)=\sum_{j=0}^{\min(r,D)}\binom Dj,\qquad
+ K_r=4\,2^{2^r}.                                                   \tag{4}
+\]
+The polynomial degree \(2r\) is optimal for fixed \(r\). Consequently
+for every fixed \(0<\epsilon\le1/2\),
+\[
+ \Pr(s\ge\tfrac12+\epsilon)
+ \le \exp[-\Omega_{r,\epsilon}(\alpha^{-1/(2r)})]                  \tag{5}
+\]
+for sufficiently small \(\alpha\). For uniform direction weights the
+exponent is optimal in every sufficiently large dimension.
+
+Fix the character space \(W\), a point \(x_0\) in the specified fiber,
+and its translation space \(K=W^\perp\). Write \(V_i\) for the
+character space of row \(i\), \(U_i=V_i\cap W\), and \(s_i=\dim V_i-\dim U_i\).
+Join \(i,j\) mutually when all characters in \(U_i\) annihilate
+\(e_j\) and all in \(U_j\) annihilate \(e_i\).
+The matrix \(M_{ij}=\mathbf1\{U_i(e_j)=0\}\) over \(\mathbb F_2\)
+has diagonal one and rank at most \(L_r(D)\).
+Indeed \(e_j|_W\) is a column of \(D\) bits after choosing a basis,
+and the \(i\)-th row evaluates the product of \(1+\ell\) over a basis
+of \(U_i\), with \(\ell\) linear in these bits. Reducing Boolean powers
+gives a span of at most \(L_r(D)\) multilinear monomials. Any collection
+with no mutual pair therefore has size at most \(L_r(D)^2\): on its
+principal submatrix \(M\circ M^{\mathsf T}=I\), and ranks multiply at
+most under entrywise products.
+
+Choose a random linear map \(\psi:\mathbb F_2^r\to K\) by drawing its
+columns independently and uniformly in \(K\). For each row, the image
+of \(K\to V_i^*\) under character evaluation is the entire annihilator
+of \(U_i\) in \(V_i^*\), of dimension \(s_i\). Indeed this image has
+annihilator \(V_i\cap K^\perp=U_i\). The slice sees every value of
+these \(s_i\) residual probes with probability
+\[
+ \prod_{j=0}^{s_i-1}(1-2^{j-r})
+ \ \ge\ \prod_{j=1}^{r}(1-2^{-j})\ \ge\ 1/4.
+\]
+For the last inequality remove the first factor and apply the union
+bound to the remainder. Fix a slice on which at least a quarter of all
+high rows have this surjectivity. Their truth tables
+\(h_i(z)=f_i(x_0+\psi z)\) have their original conditional means,
+because each residual evaluation occurs equally often. Partition them
+by their exact truth table into at most \(2^{2^r}\) classes.
+
+No class contains a mutual pair. Suppose \(i,j\) were such a pair,
+with common truth table \(h\). Since \(e_j\) annihilates \(U_i\),
+surjectivity gives \(a\in\mathbb F_2^r\) with \(\psi a\) matching
+all of \(e_j\)'s evaluations on \(V_i\). Thus on the slice the
+translated \(i\)-row equals \(h(z+a)\). Similarly the translated
+\(j\)-row equals \(h(z+b)\) for some \(b\).
+Any subset of \(\mathbb F_2^r\) of density greater than \(1/2\)
+contains \(z,z+a,z+b\) for some \(z\). If \(a,b\) are independent,
+some coset of their span has at least three occupied points. The
+translates of \(\{0,a,b\}\) within that coset are all its three-point
+subsets. For a one-dimensional span, a coset with both points occupied
+suffices, and a zero-dimensional span asks only for one occupied point.
+Applying this to \(\{h=1\}\) gives all four edges of an actual square
+through \(x_0+\psi z\) in directions \(i,j\). This contradiction
+proves (4).
+
+On each fiber we now have
+\[
+ \mathbb E(s\mid\lambda)\le\tfrac12+\tfrac12\alpha K_r L_r(D)^2 .
+\]
+Using the preceding marked-row argument with \(D\le rk\) yields
+\(\mathbb E s^{k+1}\le(1/2+\alpha K_rL_r(rk)^2/2)\mathbb E s^k\).
+For \(m=\lfloor c_{r,\epsilon}\alpha^{-1/(2r)}\rfloor\), choose
+\(c_{r,\epsilon}>0\) sufficiently small, then take \(\alpha\)
+sufficiently small. Every factor for \(0\le k<m\) is then at most
+\(1/2+\epsilon/2\). Markov gives (5) with the explicit upper bound
+\(((1/2+\epsilon/2)/(1/2+\epsilon))^m\).
+This also gives conditional mean at most \(1/2+o(1)\) on *every*
+fiber of codimension \(o_r(\alpha^{-1/(2r)})\).
+The rank-one proof above controls both tails about the actual mean.
+
+### The rank-one exponent is sharp
+
+For each \(t\ge1\) set \(R=2^t+1\) and \(N=R(R-1)+1\).
+Friesen, Hamed, Lee and Theis construct a binary \(N\)-by-\(N\)
+circulant fooling-set matrix \(A\) of rank \(R\). Its diagonal is one
+and \(A_{ij}A_{ji}=0\) for \(i\ne j\). In their construction
+\(A_{ij}=f(i-j)\), where the \(N\)-periodic binary sequence \(f\)
+starts with \(1,0,\ldots,0\) through index \(R-1\) and satisfies
+\(f(k+R)=f(k)+f(k+1)\). See Theorem 4.1 and Lemmas 4.2–4.6 in
+[Fooling-sets and rank](https://arxiv.org/abs/1208.2920).
+
+Let \(B_{ij}=1+A_{ij}\) over \(\mathbb F_2\). On \(Q_N\) retain
+the direction-\(i\) edge at \(x\) when \(B_i\cdot x=0\).
+Each row ignores its own axis and is a nonconstant affine halfspace.
+For every pair of directions at least one of the two rows flips on the
+other direction, so the graph is square-free. Its density is exactly
+\(1/2\), and the degree equals \(N\) exactly on \(\ker B\).
+Summing the recurrence over one period gives \(\sum f=0\) in
+\(\mathbb F_2\). All row and column sums of \(A\) therefore vanish.
+Since \(N\) is odd, the ambient space splits as the even-sum subspace
+and the constant line. On the former \(B=A\); on the latter \(A=0\)
+and \(B\) is the identity. Thus \(\operatorname{rank} B=R+1\) and
+\[
+  \Pr_{x\in Q_N}\{d(x)=N\}=2^{-(R+1)}.
+\]
+Together with the uniform rank-one upper bound this gives the sharp
+stretched-exponential exponent \(1/2\) for every fixed upper-tail
+threshold strictly between \(1/2\) and \(1\), along this infinite
+sequence. The exact finite matrices for \(N=7,21,73,273\) are
+reconstructed and checked by the companion program. 
+
+
+For every fixed \(r\ge1\) this gives an obstruction on \(n=N^r\)
+axes indexed by words of length \(r\) in \([N]\). For row \(i\)
+test the \(r\) parity probes with coefficients
+\(\chi_{i,a}(e_j)=B_{i_a j_a}\) for \(1\le a\le r\), retaining an
+edge when all probes vanish. Every probe ignores the row's own axis.
+For any \(i\ne j\), choose a position where the words differ. In
+that position either \(\chi_{i,a}(e_j)\) or \(\chi_{j,a}(e_i)\) is one,
+so there is no full square. The private probes of each row are
+independent: they are nonconstant one-coordinate functions on the
+axis index set \([N]^r\), and varying a single index coordinate
+rules out any nontrivial linear dependence. Thus \(p=2^{-r}\).
+All probes together have rank at most \(r(R+1)\), since within
+each index position they are pullbacks of the rows of \(B\). Hence
+\[
+   \Pr(d=n)\ge 2^{-r(R+1)}
+       =\exp[-O_r(n^{1/(2r)})].
+\]
+The first rank-two tensor has 49 axes;
+the replay checks every directional square criterion and the exact
+rank of its combined probe space.
+
+For any sufficiently large dimension \(n\), choose the smallest \(t\)
+with \(N^r\ge n\), and restrict the tensor graph to a coordinate
+\(n\)-face through the origin. Consecutive values of \(N^r\) differ
+by at most a fixed factor depending only on \(r\). The restricted probes
+retain total dimension at most \(r(R+1)=O_r(n^{1/(2r)})\).
+Every root in their common kernel still has degree \(n\).
+This proves the lower bound \(\exp[-O_r(n^{1/(2r)})]\) for the
+largest possible upper-tail probability in each dimension, completing
+the sharpness claim for (5). The same fibers, with every row of mean
+one, attain order \(D^{2r}\) high rows along an unbounded sequence of
+codimensions \(D\). Thus a lower power in (4) cannot hold uniformly.
+
+The exact replay includes all square-free \(Q_2,Q_3\) graphs, all
+affine fibers and all candidate linear slices for their actual row
+ranks. It checks surjectivity frequencies, translated-table readbacks,
+mutual exclusions, and the three-translate statement for every truth
+table through three bits. It also retains the separate residual-rank
+intersection checks, the marked moment calculations, and explicit
+lower examples. These are finite executable checks of the written
+arguments; the asymptotic result is proved above.
