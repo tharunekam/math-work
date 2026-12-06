@@ -83,7 +83,7 @@ theorem signed_subset_sum (P : Finset ℕ) :
       (∏ p ∈ T, -(p : ℝ)⁻¹) = (-1 : ℝ)^T.card * subsetWeight T := by
     calc
       _ = ∏ p ∈ T, (-1 : ℝ) * (p : ℝ)⁻¹ := by simp
-      _ = _ := by simp [Finset.prod_mul_distrib, subsetWeight]
+      _ = _ := by simp only [Finset.prod_mul_distrib, Finset.prod_const, subsetWeight]
   simp_rw [← term]
   simpa only [sub_eq_add_neg] using (Finset.prod_one_add (f := fun p : ℕ => -(p : ℝ)⁻¹) P).symm
 
@@ -130,7 +130,9 @@ theorem half_density {x d : ℕ} (hx : 1 ≤ x) (size : 2*x^3 ≤ 2^(d+1)) :
     apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
     have h : 2 * (x : ℝ)^3 ≤ (2 : ℝ)^(d+1) := by exact_mod_cast size
     nlinarith
-  have split : 1 / (x : ℝ) = 1 / (2*(x : ℝ)) + 1 / (2*(x : ℝ)) := by field_simp [xp.ne'] <;> ring
+  have split : 1 / (x : ℝ) = 1 / (2*(x : ℝ)) + 1 / (2*(x : ℝ)) := by
+    field_simp [xp.ne']
+    ring
   have lower := lower_truncated_density x d hx
   linarith
 

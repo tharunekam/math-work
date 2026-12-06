@@ -1,0 +1,26 @@
+{
+  "run": 47630508027,
+  "job": 146021727445,
+  "source_commit": "548ba64ce516583c82a3f42a3b0173606d9fc233",
+  "archive": [
+    {
+      "id": 15988636943,
+      "bytes": 603636,
+      "digest": "sha256:9a22fc746fafcf677257cb0814b9ea8b03375e17ac4cab828e0446c954bdd9ac"
+    }
+  ],
+  "original_log_sha256": "b226cefb4bf12e8d5eadfa63e7115659c501f2146b253609d87a2b435baa6d19",
+  "old_blob": "85a9143569460fdd0a3f28aa9e33e44c7799074d",
+  "diagnostics": [
+    "2026-12-06T12:55:22.5772420Z /Users/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/quadratic/EulerBounds.lean:86:15: error: unsolved goals",
+    "2026-12-06T12:55:22.5845520Z ⊢ ∏ x ∈ T, -(↑x)⁻¹ = (-1) ^ #T * (∏ x ∈ T, ↑x)⁻¹",
+    "2026-12-06T12:55:22.5846670Z /Users/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/quadratic/EulerBounds.lean:86:24: error: This simp argument is unused:",
+    "2026-12-06T12:55:22.5857830Z /Users/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/quadratic/EulerBounds.lean:133:89: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+  ],
+  "repair": [
+    "Restrict the simplifier to the two finite product identities and the definition of subsetWeight before neg_one_mul can rewrite the product factors.",
+    "Use separate field_simp and ring tactics in the final half-density identity."
+  ],
+  "replacement_source_sha256": "8bb5dc6693201a8a1fe5345876fba14364421dc8a26732b1c9020451518bf421",
+  "status": "original rejected, corrected kernel pending"
+}
