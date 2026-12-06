@@ -68,8 +68,9 @@ theorem compressed_lower {α : Type*} [DecidableEq α]
     · exact hs
     rcases Finset.mem_union.mp h with hp' | he'
     · exact hp p hp'
-    · obtain ⟨e, he', rfl⟩ := Finset.mem_image.mp he'
-      exact (he e (Finset.mem_sdiff.mp he').1).1
+    · obtain ⟨e, hem, heq⟩ := Finset.mem_image.mp he'
+      have hex : e ∈ extras := (Finset.mem_sdiff.mp hem).1
+      exact heq ▸ (he e hex).1
   have hhit : ∀ q ∈ caps, ∃ p ∈ S, p ⊆ q := by
     intro q hq
     rcases hcov q hq with h | h
