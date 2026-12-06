@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Inspect the exact published W390 head before a PR create or after a 502/timeout.
 
-Usage: python3 -I inspect_w390_pr.py <verified submission commit>
+Usage: python3 -I inspect_fork_pr.py <verified submission commit>
 Exit 0 identifies an existing exact open/merged PR; 3 means no matching
 GitHub PR was observed; 4 means reconcile a closed/reused/unexpected head.
 API errors exit nonzero and cannot authorize a creation retry.
@@ -49,6 +49,15 @@ def inspect(head):
     # different base. Querying upstream's commit endpoint can give 404 before
     # the first PR, because the submission commit currently lives in the fork.
     rows = []
+    expected_blob = None
+    if listed:
+        revision = api(f"repos/{FORK}/commits/{head}", [("per_page", "2")])
+        files = revision.get("files", [])
+        if (len(files) != 1 or files[0].get("filename") != ITEM
+                or files[0].get("status") != "added"
+                or not re.fullmatch(r"[0-9a-f]{40}", files[0].get("sha", ""))):
+            return 4, {"disposition": "fork_commit_diff_mismatch", "head": head}
+        expected_blob = files[0]["sha"]
     for number in sorted({pr["number"] for pr in listed}):
         pr = api(f"repos/{UPSTREAM}/pulls/{number}")
         paths = api(f"repos/{UPSTREAM}/pulls/{number}/files",
@@ -58,6 +67,11 @@ def inspect(head):
                  and src["ref"] == BRANCH and src["sha"] == head
                  and dest["repo"]["full_name"] == UPSTREAM and dest["ref"] == BASE
                  and [(item["status"], item["filename"]) for item in paths] == [("added", ITEM)])
+        after = api(f"repos/{UPSTREAM}/pulls/{number}")
+        exact = (exact and pr["changed_files"] == after["changed_files"] == 1
+                 and paths[0].get("sha") == expected_blob
+                 and (pr["head"]["sha"], pr["base"]["sha"], pr["state"], pr["merged_at"])
+                 == (after["head"]["sha"], after["base"]["sha"], after["state"], after["merged_at"]))
         rows.append({"number": number, "url": pr["html_url"], "state": pr["state"],
                      "merged_at": pr["merged_at"], "head": src["sha"],
                      "exact": exact})
