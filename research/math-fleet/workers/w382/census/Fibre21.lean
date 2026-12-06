@@ -8,18 +8,24 @@ open FourTermInterval.AvailabilityCatalogue
 /-- Bans on physical right sites forced by three already selected left sites. -/
 def initialBans (left : Nat) := ((Boundary.bans left 22) % 2^22) <<< 45
 
+private theorem high_bits {word i : Nat}
+    (hit : ((word % 2^22) <<< 45).testBit i = true) :
+    45 ≤ i ∧ i-45 < 22 ∧ word.testBit (i-45) = true := by
+  simpa only [Nat.testBit_shiftLeft, Nat.testBit_mod_two_pow,
+    Bool.and_eq_true, decide_eq_true_eq] using hit
+
 theorem initial_absent {s : Nat → Bool} (free : Free s 90) (i : Nat)
     (hit : (initialBans (mask s 0 45)).testBit i = true) : s i = false := by
   apply Bool.eq_false_iff.mpr
   intro selected
-  simp only [initialBans, Nat.testBit_shiftLeft, Nat.testBit_mod_two_pow,
-    Bool.and_eq_true, decide_eq_true_eq] at hit
-  have before : 45 ≤ i := by omega
-  have inside : i-45 < 22 := by omega
+  have parts := high_bits (word := Boundary.bans (mask s 0 45) 22) (i := i) hit
+  have before : 45 ≤ i := parts.1
+  have inside : i-45 < 22 := parts.2.1
   have on : s (45+(i-45)) = true := by
-    simpa only [show 45+(i-45)=i by omega] using selected
+    rw [Nat.add_sub_of_le before]
+    exact selected
   have clear := Boundary.bans_clear free inside on 22
-  simp_all
+  exact Bool.noConfusion (parts.2.2.symm.trans clear)
 
 def continuation (weight : Nat → Nat → Nat → Nat) (rows : Nat → List (ForwardCapped.Rule 90))
     (left : Nat) : Bool := classify weight (fun _ => false) rows 45 45 left (initialBans left) 0 20

@@ -30,9 +30,9 @@ theorem right_census_sound {s : Nat → Bool} (free : Free s 90) (left k : Nat)
     (PrefixCatalogue.bans rules left 45) 0 k (by decide) fixed
     (PrefixCatalogue.bans_sound rules free fixed 45) number.symm passed
   change answers.contains ((0 + 2^45 * mask s 45 45) / 2^45) = true at accepted
-  have quotient : (0 + 2^45 * mask s 45 45) / 2^45 = mask s 45 45 := by
-    change (35184372088832 * mask s 45 45) / 35184372088832 = mask s 45 45
-    omega
+  have quotient (value : Nat) : (0 + 2^45 * value) / 2^45 = value := by
+    rw [Nat.zero_add, Nat.mul_comm]
+    exact Nat.mul_div_cancel value (by decide)
   rw [quotient] at accepted
   exact List.contains_iff_mem.mp accepted
 
@@ -53,7 +53,7 @@ theorem at_most {s : Nat → Bool} (free : Free s 90) (left b : Nat)
     exact free a d positive room (retained a0) (retained a1) (retained a2) (retained a3)
   have rightSize : count u 45 45 = b+1 := by
     rw [←size]
-    apply count_agree
+    apply FourTermInterval.GroupedMask.count_agree
     intro i lo _
     simp only [u, if_neg (by omega : ¬ i < 45)]
   have sameMask (i n : Nat) (h : i+n ≤ 45) : mask u i n = mask s i n := by
