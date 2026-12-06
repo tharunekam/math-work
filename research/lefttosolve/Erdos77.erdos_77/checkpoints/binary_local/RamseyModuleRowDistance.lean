@@ -26,7 +26,7 @@ theorem distinguishers_le_row_budget {X : Type*} [Fintype X]
         Finset.mem_filter.mpr ⟨Finset.mem_univ _,xv,(fun eqn=>external (eqn.symm ▸ hb)),Or.inl ⟨atv,blue⟩⟩⟩
     · have av:a≠v:=fun eqn=>atv (eqn ▸ red)
       exact Finset.mem_biUnion.mpr ⟨a,Finset.mem_erase.mpr ⟨av,ha⟩,
-        Finset.mem_filter.mpr ⟨Finset.mem_univ _,xv,(fun eqn=>external (eqn.symm ▸ ha)),Or.inr ⟨atv,red⟩⟩
+        Finset.mem_filter.mpr ⟨Finset.mem_univ _,xv,(fun eqn=>external (eqn.symm ▸ ha)),Or.inr ⟨atv,red⟩⟩⟩
   have boundUnion:=Finset.card_biUnion_le_card_mul (M.erase v) (rowDisagreements A v) D
     (fun w hw=>bound w (Finset.mem_erase.mp hw).2 (Finset.mem_erase.mp hw).1)
   rw [Finset.card_erase_of_mem member] at boundUnion

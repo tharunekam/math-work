@@ -18,7 +18,7 @@ theorem turan_with_marked_vertices {X : Type*} [Fintype X] (A : SimpleGraph X)
     dsimp only [n]
     omega
   have action : (∑x,A.degree x)+(∑x,Aᶜ.degree x)+n=n*n := by
-    have h : (∑x : X,A.degree x+Aᶜ.degree x+1)=∑_x : X,n :=
+    have h : (∑x : X,(A.degree x+Aᶜ.degree x+1))=∑_x : X,n :=
       Finset.sum_congr rfl (fun x _ => degree x)
     simpa only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
       Nat.cast_id,mul_one,n] using h
@@ -28,7 +28,9 @@ theorem turan_with_marked_vertices {X : Type*} [Fintype X] (A : SimpleGraph X)
     have tot : (∑x : X,(bit (x∉E)+bit (x∈E)))=∑_x : X,(1:ℕ) :=
       Finset.sum_congr rfl (fun x _ => mix x)
     rw [Finset.sum_add_distrib] at tot
-    have inside : (∑x : X,bit (x∈E))=E.card := by simp [bit]
+    have inside : (∑x : X,bit (x∈E))=E.card := by
+      have subset : Finset.univ.filter (fun x : X => x∈E)=E := by ext x;simp
+      exact (sum_bit_card Finset.univ (fun x : X => x∈E)).trans (congrArg Finset.card subset)
     rw [inside] at tot
     simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_id,mul_one,n] using tot
   have sumBudget : (∑x,Aᶜ.degree x)+(∑x : X,bit (x∉E))≤n*D := by

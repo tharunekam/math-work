@@ -57,8 +57,8 @@ theorem delete_one_shatters_outside (G : SimpleGraph V) [DecidableRel G.Adj]
           apply absent
           refine ⟨G.neighborFinset v,Finset.mem_image.mpr ⟨v,vin,rfl⟩,
             G.neighborFinset u,Finset.mem_image.mpr ⟨u,inside,rfl⟩,?_,?_,?_⟩
-          · exact SimpleGraph.mem_neighborFinset.mpr ((tv a ha).mpr (Finset.mem_insert_self _ _))
-          · exact fun hit=>aq ((tu a ha).mp (SimpleGraph.mem_neighborFinset.mp hit))
+          · exact (SimpleGraph.mem_neighborFinset _ _ _).mpr ((tv a ha).mpr (Finset.mem_insert_self _ _))
+          · exact fun hit=>aq ((tu a ha).mp ((SimpleGraph.mem_neighborFinset _ _ _).mp hit))
           · intro x hx ne
             simpa only [SimpleGraph.mem_neighborFinset] using same x hx ne
         refine ⟨v,Finset.mem_sdiff.mpr ⟨vs,out⟩,?_⟩

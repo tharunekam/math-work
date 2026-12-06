@@ -33,7 +33,7 @@ theorem shatters_image_of_sample (G : SimpleGraph V) [DecidableRel G.Adj]
       obtain ⟨im,edge⟩:=Finset.mem_inter.mp hx
       obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp im
       have p : i∈T∩traceAt G t u := Finset.mem_inter.mpr
-        ⟨hi,(mem_traceAt G t u i).mpr (SimpleGraph.mem_neighborFinset.mp edge)⟩
+        ⟨hi,(mem_traceAt G t u i).mpr ((SimpleGraph.mem_neighborFinset _ _ _).mp edge)⟩
       rw [cut] at p
       exact (Finset.mem_filter.mp p).2
     · intro hx
@@ -42,7 +42,7 @@ theorem shatters_image_of_sample (G : SimpleGraph V) [DecidableRel G.Adj]
       have hU : i∈U:=Finset.mem_filter.mpr ⟨hi,hx⟩
       rw [←cut] at hU
       exact Finset.mem_inter.mpr ⟨Finset.mem_image.mpr ⟨i,hi,rfl⟩,
-        SimpleGraph.mem_neighborFinset.mpr ((mem_traceAt G t u i).mp (Finset.mem_inter.mp hU).2)⟩
+        (SimpleGraph.mem_neighborFinset _ _ _).mpr ((mem_traceAt G t u i).mp (Finset.mem_inter.mp hU).2)⟩
 
 /-- Projecting onto any coordinate sequence can only reduce neighborhood
 VC dimension, even if the same coordinate appears several times. -/

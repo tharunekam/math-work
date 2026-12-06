@@ -15,7 +15,7 @@ theorem choose_fiber_ratio {N L t u : ℕ} (ratio : N≤u*(L+1-t)) :
       _ ≤ (u*(L+1-t))^t :=Nat.pow_le_pow_left ratio _
       _ = u^t*(L+1-t)^t :=Nat.mul_pow _ _ _
       _ ≤ u^t*L.descFactorial t :=Nat.mul_le_mul_left _ (Nat.pow_sub_le_descFactorial _ _)
-      _ = _ :=by rw [Nat.descFactorial_eq_factorial_mul_choose];ring
+      _ = _ :=by rw [Nat.descFactorial_eq_factorial_mul_choose, Nat.mul_left_comm (u^t) t.factorial]
   by_contra! bad
   exact (Nat.not_lt_of_ge h) (Nat.mul_lt_mul_of_pos_left bad (Nat.factorial_pos _))
 
