@@ -47,7 +47,6 @@ def packing : Packing labels 312 312 := by
   · unfold Separated
     decide +kernel
   · decide +kernel
-  · decide +kernel
 
 theorem tiles : Tiles labels :=
   Oblongs314229.tiles_of_packing (s := 312) (by decide) labels _ _ _

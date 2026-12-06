@@ -34,7 +34,6 @@ def packing : Packing labels 178 178 := by
   · unfold Separated
     decide +kernel
   · decide +kernel
-  · decide +kernel
 
 theorem tiles : Tiles labels :=
   Oblongs314229.tiles_of_packing (s := 178) (by decide) labels _ _ _
@@ -79,7 +78,6 @@ def packing : Packing labels 172 172 := by
   · unfold Separated
     decide +kernel
   · decide +kernel
-  · decide +kernel
 
 theorem tiles : Tiles labels :=
   Oblongs314229.tiles_of_packing (s := 172) (by decide) labels _ _ _
@@ -119,7 +117,6 @@ def packing : Packing labels 166 166 := by
     decide +kernel
   · unfold Separated
     decide +kernel
-  · decide +kernel
   · decide +kernel
 
 theorem tiles : Tiles labels :=
@@ -169,7 +166,6 @@ def packing : Packing labels 166 166 := by
   · unfold Separated
     decide +kernel
   · decide +kernel
-  · decide +kernel
 
 theorem tiles : Tiles labels :=
   Oblongs314229.tiles_of_packing (s := 166) (by decide) labels _ _ _
@@ -210,7 +206,6 @@ def packing : Packing labels 164 164 := by
     decide +kernel
   · unfold Separated
     decide +kernel
-  · decide +kernel
   · decide +kernel
 
 theorem tiles : Tiles labels :=
