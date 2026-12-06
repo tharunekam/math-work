@@ -1,0 +1,32 @@
+name: Replay the oversized original range through the source publisher
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-source-publication.yml'
+      - 'research/math-fleet/workers/w382/forest/publication.py'
+      - 'research/math-fleet/workers/w382/forest/check_source_publication.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/unit
+      - name: Authenticate the original archive and reconstruct all 693 groups
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w382/forest/check_source_publication.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-range-source-publication
+          path: publication-replay/publication-*-sources.json
+          retention-days: 30
