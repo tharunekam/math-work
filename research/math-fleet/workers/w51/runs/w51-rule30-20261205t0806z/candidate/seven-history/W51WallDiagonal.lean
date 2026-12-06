@@ -96,6 +96,20 @@ def diagonal : Nat → List Pair → List Pair
   | _+1,[] => []
   | k+1,s::a => phase s::diagonal k (dispatch a s.2)
 
+theorem diagonal_length (k : Nat) (xs : List Pair) (room : k≤xs.length) : (diagonal k xs).length=k := by
+  induction k generalizing xs with
+  | zero => rfl
+  | succ k ih =>
+    cases xs with
+    | nil => simp at room
+    | cons s xs =>
+      change (diagonal k (dispatch xs s.2)).length+1=k+1
+      apply congrArg (fun j : Nat => j+1)
+      apply ih
+      rw [dispatch_length]
+      change k+1≤xs.length+1 at room
+      omega
+
 /-- At and after depth k, the exact finite-horizon comparison has
 stabilized. It can be evaluated with only k forced updates. -/
 theorem criterion (k h : Nat) (a b : List Pair) (ha : a.length=k) (hb : b.length=k)
@@ -171,6 +185,7 @@ theorem horizon (k : Nat) (prefix : List Bool) :
     exact (finite_delay k _ _ ar br).mp ⟨h,done a b ha hb⟩
   · exact fun done => ⟨k,done⟩
 
+#print axioms diagonal_length
 #print axioms step
 #print axioms criterion
 #print axioms wait_longer

@@ -107,21 +107,6 @@ private theorem small_member (n : Nat) (xs : List Pair) (room : n≤xs.length) :
   apply member
   rw [List.length_take,Nat.min_eq_left room]
 
-private theorem size_of_diagonal (n : Nat) (xs : List Pair) (room : n≤xs.length) :
-    (diagonal n xs).length=n := by
-  induction n generalizing xs with
-  | zero => rfl
-  | succ n ih =>
-    cases xs with
-    | nil => simp at room
-    | cons s xs =>
-      change (diagonal n (dispatch xs s.2)).length+1=n+1
-      apply congrArg (fun j : Nat => j+1)
-      apply ih
-      rw [dispatch_length]
-      change n+1≤xs.length+1 at room
-      omega
-
 def localMass (q : List Pair) := ((options q).map (fun p => weight ((p::q).take 8))).sum
 
 set_option maxHeartbeats 0 in
@@ -246,7 +231,7 @@ theorem complete (n : Nat) (a : List Pair) (size : a.length=8+n) : diagonal (8+n
     have room : 8≤a.length := by omega
     have inCat := small_member 8 a room
     apply List.mem_filter.mpr
-    exact ⟨(words_spec 8 _).mpr ⟨size_of_diagonal _ _ room,phases _ _⟩,List.all_eq_true.mp positive _ inCat⟩
+    exact ⟨(words_spec 8 _).mpr ⟨diagonal_length _ _ room,phases _ _⟩,List.all_eq_true.mp positive _ inCat⟩
   | succ n ih =>
     cases a with
     | nil => simp at size
