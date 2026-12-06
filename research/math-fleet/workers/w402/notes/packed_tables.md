@@ -21,3 +21,9 @@ The resulting file sizes range from 1,524 to 466,059 bytes. Each numerical child
 The packed candidate and the shared-prerequisite layout require fresh Lean and official checker acceptance. The accepted distance-nine receipt applies to the original paired source. The complete bounded graph theorem is still in progress.
 
 The source used to inspect primitive kernel reductions is pinned to compiler commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6. [Kernel implementation](https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/kernel/type_checker.cpp)
+
+## Concrete source replay
+
+The independent packed-source reader reconstructs the complete original Lean numerical source byte-for-byte for each distance from two through nine. A timed kernel comparison uses the same sixteen graph rows beginning at index 7,040, followed by the complete packed distance-nine theorem. The comparison records commands, source digests, exit statuses, axiom audits, and object-file digests separately.
+
+Three separately attributed W51 probes are included with this substantive native replay. Their immutable UTF-8 byte lengths are 8,253, 2,574, and 899. The earlier stock-wave potential probe used a character count in its byte-length guard and can reject the source before invoking Lean. The corrected probe validates both the supplied SHA-256 and Git-blob digest.
