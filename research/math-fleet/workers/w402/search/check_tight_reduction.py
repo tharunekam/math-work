@@ -9,11 +9,13 @@ from run_packed_benchmark import axiom_audit
 from unrestricted_kernel import compile_stages, environment, sha
 
 
-def main(worker, mathlib, work):
+def main(worker, mathlib, work, manifest_name='tight-reduction.json'):
+    if manifest_name not in ('tight-reduction.json', 'growth-kernel-pilot.json'):
+        raise ValueError('unknown graph kernel manifest')
     data, out = work / "kernel", work / "receipts"
     data.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
-    manifest = json.loads((worker / "checker/tight-reduction.json").read_bytes())
+    manifest = json.loads((worker / "checker" / manifest_name).read_bytes())
     names = [name for stage in manifest["stages"] for name in stage]
     if set(names) != set(manifest["inputs"]) or len(set(names)) != len(names):
         raise ValueError("invalid structural module schedule")
@@ -43,4 +45,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     for label in ["worker", "mathlib", "work"]:
         parser.add_argument(label, type=lambda raw: Path(raw).resolve())
+    parser.add_argument("--manifest-name", default="tight-reduction.json")
     raise SystemExit(main(**vars(parser.parse_args())))

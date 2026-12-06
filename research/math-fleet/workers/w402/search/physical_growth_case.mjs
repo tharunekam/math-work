@@ -211,19 +211,90 @@ function validateGrowth(bank,host,entry,fuel,counts) {
   return "degree_propagation";
 }
 
+
+/** Keep the compact advice addresses within proof trees and physically group
+ * instructions by opcode and arity. The Lean decoder receives the same
+ * instruction layout (20 bits per child), reconstructed from the local width. */
+function groupGrowthBank(trace) {
+  const old=trace.bank,root=trace.words;
+  const groups=new Map();
+  const parse=word=>{
+    const tag=Number(word&7n),data=word>>3n,x=Number(data&31n);
+    if(tag<3)return {tag,data,refs:[]};
+    if(tag===3)return {tag,head:data&1023n,bits:10,refs:[Number(data>>10n)]};
+    if(tag===4)return {tag,head:data&31n,bits:5,refs:[Number(data>>5n)]};
+    if(tag!==5&&tag!==6)throw Error("invalid growth opcode");
+    const presence=Number((data>>5n)&4194303n);
+    let stream=data>>27n;
+    const refs=[];
+    for(let m=presence;m;m&=m-1){refs.push(Number(stream&1048575n));stream>>=20n;}
+    if(stream)throw Error("invalid packed child tail");
+    return {tag,head:data&((1n<<27n)-1n),bits:27,refs};
+  };
+  for(let i=1;i<old.length;i++){const row=parse(old[i]),key=8*row.refs.length+row.tag;
+    if(!groups.has(key))groups.set(key,[]);groups.get(key).push([i,row]);}
+  const sorted=[...groups].sort((a,b)=>a[0]-b[0]),remap=Array(old.length).fill(0);
+  let i=1;for(const [,rows]of sorted)for(const [id] of rows)remap[id]=i++;
+  const bank=[7n],fields=[],width=Math.max(1,(old.length-1).toString(2).length),cw=BigInt(width);
+  for(const [key,rows] of sorted){
+    const {tag,bits=0,refs}=rows[0][1],size=refs.length,base=bank.length,records=[];
+    for(const [,r]of rows) {
+      let compact=r.data,real=r.data;
+      if(size){let small=0n,large=0n;
+        for(let j=size-1;j>=0;j--){const v=remap[r.refs[j]];if(!v||v>=2**20)throw Error("bad remap");
+          small=(small<<cw)|BigInt(v);large=(large<<20n)|BigInt(v);}
+        compact=r.head|(small<<BigInt(bits));real=r.head|(large<<BigInt(bits));
+      }
+      records.push(compact);bank.push(BigInt(r.tag)+8n*real);
+    }
+    fields.push({tag,size,bits,base,records});
+  }
+  if(bank.length!==old.length||new Set(remap).size!==old.length)throw Error("instruction relocation is not bijective");
+  for(let id=1;id<old.length;id++){
+    const source=parse(old[id]),dest=parse(bank[remap[id]]);
+    if(source.tag!==dest.tag||source.head!==dest.head||source.data!==dest.data||
+       source.refs.length!==dest.refs.length||source.refs.some((v,j)=>remap[v]!==dest.refs[j]))throw Error("relocated graph advice changed");
+  }
+  return {...trace,bank,words:root.map(id=>remap[id]),fields,childBits:width};
+}
+
+function writeGrowthBank(trace) {
+  const {fields,childBits}=trace;
+  const txt=[];
+  if(fields.some(f=>f.size>=2)){
+    txt.push("private def unpackChildren : ℕ → ℕ → ℕ\n  | 0,_ => 0\n"+
+      "  | k+1,bits => (bits &&& "+((1n<<BigInt(childBits))-1n)+") ||| (unpackChildren k (bits >>> "+childBits+") <<< 20)\n\n");
+  }
+  const tree=[];
+  fields.forEach((f,i)=>{
+    const name="growthGroup"+i;
+    const width=Math.max(1,...f.records.map(v=>v.toString(2).length));
+    txt.push(literalTable(name,f.records,width));
+    const lookup=name+" (i-"+f.base+")";
+    const n=f.size<=1?lookup:"(let z := "+lookup+"; (z &&& "+((1n<<BigInt(f.bits))-1n)+") ||| (unpackChildren "+
+      f.size+" (z >>> "+f.bits+") <<< "+f.bits+"))";
+    tree.push([f.base+f.records.length,"("+n+") * 8 + "+f.tag]);
+  });
+  function split(lo,hi,pad){if(hi-lo===1)return tree[lo][1];const mid=(lo+hi)>>>1;
+    return "if i < "+tree[mid-1][0]+" then\n"+pad+"  "+split(lo,mid,pad+"  ")+"\n"+
+      pad+"else\n"+pad+"  "+split(mid,hi,pad+"  ");}
+  txt.push("private def growthWord (i : ℕ) : ℕ :=\n  if i = 0 ∨ "+trace.bank.length+" ≤ i then 7 else\n    "+split(0,tree.length,"    ")+"\n\n");
+  return txt.join("");
+}
+
 function growthTable(trace) {
   const width=xs=>Math.max(1,...xs.map(x=>BigInt(x).toString(2).length));
   const plain=physicalGuards(trace),start=plain.indexOf("private def guardWordData"),end=plain.indexOf("private def before",start);
   if(start<0||end<=start)throw Error("missing sparse program table");
   return (plain.slice(0,start)+literalTable("guardWord",trace.words,width(trace.words))+
-      literalTable("growthWord",trace.bank,width(trace.bank))+plain.slice(end))
+      writeGrowthBank(trace)+plain.slice(end))
     .replace("cuts (i j : ℕ) : ℕ × ℕ","programs (i j : ℕ) : ℕ")
     .replaceAll("then (0,0) else","then 0 else")
     .replace("let word := guardWord (firstGuard row + before neighbors j)\n      (word % 4194304,word / 4194304)","guardWord (firstGuard row + before neighbors j)");
 }
 
 export function materializeGrowth(original,explicit,distance,depth=3,width=4) {
-  const trace=traceGrowth(original,distance,depth,width),counts=Array(7).fill(0);
+  const trace=groupGrowthBank(traceGrowth(original,distance,depth,width)),counts=Array(7).fill(0);
   const exclusionCheck=(i,j,host)=>{const m=trace.masks[i];return ((m>>>j)&1)?
     validateGrowth(trace.bank,host,trace.words[trace.starts[i]+cardinal(m&((1<<j)-1))],trace.fuel,counts):null;};
   const output=materialize(original,explicit,distance,trace,{exclusionCheck,guardTable:growthTable(trace)});
