@@ -1,5 +1,5 @@
 {
-  "name": "Apply the official W160 owner-resume planner against live registry heads",
+  "name": "Record the existing generation-2 Vega16 checkpoint with the official planner",
   "on": {
     "push": {
       "branches": [
@@ -29,13 +29,13 @@
           }
         },
         {
-          "name": "Read the exact original planner invocation and W160 request",
+          "name": "Read the immutable W160 research checkpoint",
           "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
           "with": {
-            "path": "evidence",
-            "ref": "3775ca1388e10359168a591a30e3a48f187fabb8",
+            "path": "worker",
+            "ref": "2b3896b5f366d3bd1bac39322bcddbd7c96a9040",
             "persist-credentials": false,
-            "sparse-checkout": "research/math-fleet/lease-recovery/"
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/owner-generation-2/"
           }
         },
         {
@@ -61,14 +61,14 @@
         },
         {
           "name": "Run the published planner, guard both heads and verify the resulting W160 row",
-          "run": "test \"$(git -C control hash-object research/math-fleet/lease-recovery/guarded_apply.py)\" = 8c015c8d6fadb607be67dd560d4dcd8f8c39075c\npython3 -I control/research/math-fleet/lease-recovery/guarded_apply.py"
+          "run": "test \"$(git -C control hash-object research/math-fleet/lease-recovery/checkpoint_heartbeat.py)\" = 2202526dd4fcb55f15c982fe771ff24bc2b926d4\npython3 -I control/research/math-fleet/lease-recovery/checkpoint_heartbeat.py"
         },
         {
           "name": "Preserve exact inputs, official proposal and observed result",
           "if": "always()",
           "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
           "with": {
-            "name": "w160-owner-resume-${{ github.run_id }}-${{ github.run_attempt }}",
+            "name": "w160-owner-checkpoint-${{ github.run_id }}-${{ github.run_attempt }}",
             "path": "result/",
             "retention-days": 14
           }
