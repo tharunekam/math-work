@@ -1,0 +1,63 @@
+{
+  "inputs": {
+    "stream": "65636a5254d440b7e5af90fe02a3531c0cb5b653",
+    "packet_blob": "55cc2f51e4ea2e0e7de456c96ecf1d8aac56a8b6",
+    "decoder": "901a5273ac2c776c8e0540cbc5f5921e53c18df6"
+  },
+  "scope": "All original W114 prime-47 states, with the unmodified price cursor. For each c=0 price row with hi >= 2^21, count recursive calls and product leaves in the original checkCongRec. Tested absence of 3 inverse among subset products modulo powers of two through 256, preserving all possible exception primes. Counts are original tree visits avoided; they exclude the added sieve work.",
+  "all_tables_checked": {
+    "pairs": 4096,
+    "elementary_keep_and_multiply_cases": 65536
+  },
+  "result": {
+    "states": 369516,
+    "price_rows": 278368,
+    "zero_slow_rows": 274359,
+    "old_recursive_calls": 20742775,
+    "old_product_leaves": 4450526,
+    "byModulus": {
+      "4": {
+        "rows": 13,
+        "recursive_calls": 340,
+        "full_product_leaves": 99
+      },
+      "8": {
+        "rows": 53194,
+        "recursive_calls": 3327581,
+        "full_product_leaves": 716857
+      },
+      "16": {
+        "rows": 91290,
+        "recursive_calls": 6013937,
+        "full_product_leaves": 1281626
+      },
+      "32": {
+        "rows": 133571,
+        "recursive_calls": 8765537,
+        "full_product_leaves": 1861082
+      },
+      "64": {
+        "rows": 147192,
+        "recursive_calls": 9720854,
+        "full_product_leaves": 2070566
+      },
+      "128": {
+        "rows": 171114,
+        "recursive_calls": 11433068,
+        "full_product_leaves": 2440284
+      },
+      "256": {
+        "rows": 195091,
+        "recursive_calls": 13230007,
+        "full_product_leaves": 2848424
+      }
+    },
+    "cursor": [
+      727682,
+      46351,
+      278368,
+      -1
+    ]
+  },
+  "lean_status": "Stock input remains unchanged. The new modulo-16 finite transition and induction source awaits native verification."
+}
