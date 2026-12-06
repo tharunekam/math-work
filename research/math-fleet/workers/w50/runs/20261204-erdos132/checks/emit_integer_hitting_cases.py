@@ -18,9 +18,11 @@ def render(n, k, name, items):
         lines.extend([f"def row{i} : CheckedCase {n} {k} :=",
                       f"  ⟨{encode(row,n,k)},", f"    [{trial}], by decide +kernel⟩", ""])
     names = ",".join(f"row{i}" for i in range(len(items)))
+    words = ",".join(str(sum(c << (3*i) for i,c in enumerate(row["pattern"]))) for row in items)
     lines.extend([f"def bank : List (CheckedCase {n} {k}) := [{names}]", "",
                   f"theorem size : bank.length={len(items)} := by decide +kernel",
-                  "#print axioms bank", "#print axioms size", f"end Erdos132.IntegerGram.{name}", ""])
+                  f"theorem words : bankWords bank=[{words}] := by decide +kernel",
+                  "#print axioms bank", "#print axioms size", "#print axioms words", f"end Erdos132.IntegerGram.{name}", ""])
     return "\n".join(lines)
 
 
