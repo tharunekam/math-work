@@ -156,5 +156,50 @@ function optimizedOddGauge(n) {
   for(const numerator of means)verify(numerator*n*(2**n)===trials*rows[0].length*sumAbs,'directional expected bias');
   return {n,evenGaugeAssignments:trials,directionalSignedNumerators:means};
 }
-const receipt={physical:[physicalCheck(2),physicalCheck(3)],bipartite:signedMoments(),oddGauge:[2,3,4].map(optimizedOddGauge)};
+function selectorLayers() {
+  const m=8,n=9,V=2**n,two=3;
+  const base=(x,i)=>1-2*parity(x&((1<<i)-1));
+  let word=-1;
+  for(let w=0;w<256 && word<0;++w) {
+    const positive=[0,0,0];
+    for(let x=0;x<8;++x)for(let i=0;i<3;++i)if(!(x&(1<<i))) {
+      const s=base(x,i)*(1-2*((w>>>x)&1))*(1-2*((w>>>(x^(1<<i)))&1));
+      if(s>0)++positive[i];
+    }
+    if(positive.every(a=>a===2))word=w;
+  }
+  verify(word>=0,'balanced odd starting layer');
+  function odd(x,i) {
+    if(i>=3)return parity(x&((1<<i)-1));
+    return (base(x,i)*(1-2*((word>>>(x&7))&1))*(1-2*((word>>>((x^(1<<i))&7))&1))+1)/2;
+  }
+  function seed(x,i) {
+    const u=parity(x&3),v=parity(x&12),Q=(u*v)^((x>>>1)&1)^((x>>>3)&1);
+    if(i<4)return (i<2?v:u)^(i%2);
+    return Q ^ parity(x&(240^(1<<i)));
+  }
+  function original(x,i) {
+    if(i===m)return parity(x&255);
+    return x&256 ? seed(x,i) : odd(x,i);
+  }
+  function child(s,x,i) {
+    if(i===m || !(x&256) || i<4)return original(x^(s?two:0),i);
+    return s^parity(x&(255^(1<<i)));
+  }
+  const counts=Array.from({length:3},()=>Array(n).fill(0)), empties=[0,0,0], four=[0,0,0];
+  let physical=0, faceTests=0;
+  const fs=[original,(x,i)=>child(0,x,i),(x,i)=>child(1,x,i)];
+  for(let i=0;i<n;++i)for(let x=0;x<V;++x) if(!(x&(1<<i))) {
+    verify(original(x,i)+original(x^two,i)===child(0,x,i)+child(1,x,i),'exact two-copy multiplicity');++physical;
+    for(let a=0;a<3;++a)counts[a][i]+=fs[a](x,i);
+    for(let j=0;j<i;++j) if(!(x&(1<<j)))for(let a=0;a<3;++a) {
+      const f=fs[a],k=f(x,i)+f(x,j)+f(x^(1<<i),j)+f(x^(1<<j),i);
+      if(k===0)++empties[a];if(k===4)++four[a];++faceTests;
+    }
+  }
+  verify(counts.every(row=>row.every(v=>v===128)),'balanced parent and children');
+  verify(empties[0]===256 && empties[1]===0 && empties[2]===0 && four.every(v=>v===0),'selector vacancy formula');
+  return {n,balancedOddSeed:word,physical,faceTests,emptySquares:empties,fullSquares:four};
+}
+const receipt={selectorLayers:selectorLayers(),physical:[physicalCheck(2),physicalCheck(3)],bipartite:signedMoments(),oddGauge:[2,3,4].map(optimizedOddGauge)};
 console.log(JSON.stringify(receipt,null,2));
