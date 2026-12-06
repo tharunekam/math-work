@@ -6,6 +6,8 @@ import Mathlib.Algebra.Ring.GeomSum
 This certificate works in the polynomial ring and specializes at its indeterminate. -/
 namespace MathFleet.W845.ParityPeriod
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1200000 in
 theorem denominator_divides : ∀ x : Polynomial (ZMod 2), (∏ k ∈ Finset.Icc 1 9, (1 - x ^ k)) ∣ 1 - x ^ 10080 := by
   classical
   intro x
