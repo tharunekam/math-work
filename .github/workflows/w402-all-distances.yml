@@ -1,0 +1,89 @@
+name: Check the complete eleven-file bounded marked-vertex graph theorem on its clean fork
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-all-distances.yml'
+      - 'research/math-fleet/workers/w402/publication/all-distances.json'
+      - 'research/math-fleet/workers/w402/checker/prepare_all_distances.py'
+permissions:
+  contents: read
+env:
+  CANONICAL: ccc8ffbd9790cc00f9122cd4a36d819fb4c13e36
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  WORKER: evidence/research/math-fleet/workers/w402
+jobs:
+  stock:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: parents_and_far
+            runner: ubuntu-22.04
+          - lane: near
+            runner: ubuntu-24.04
+          - lane: middle
+            runner: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 350
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Verify the eleven original sources and their exact upstream prerequisite graph
+        run: python3 "$WORKER/checker/prepare_all_distances.py" "$WORKER" canonical packet
+      - name: Run the unchanged official checker from the clean eleven-file fork
+        run: bash "$WORKER/checker/check_public_packet.sh"
+      - name: Retain each original official verdict independently
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os
+          from pathlib import Path
+          selection=Path("packet")/(os.environ["LANE"]+".txt")
+          for name in selection.read_text().splitlines():
+              stem=Path(name).stem
+              path=Path("result")/(stem+"-verdict.json")
+              if not path.exists():
+                  continue
+              raw=path.read_bytes()
+              r=json.loads(raw)
+              assert r["file"] == name
+              code=int((Path("result")/(stem+"-checker.exit")).read_text())
+              print("W402_ELEVEN_FILE_VERDICT "+json.dumps({"exit":code,"path":name,"sha256":hashlib.sha256(raw).hexdigest(),"base64":base64.b64encode(raw).decode()}))
+          PY
+      - name: Archive original checker bytes and all eleven clean canonical sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-final-${{ matrix.lane }}-${{ github.run_id }}
+          path: |
+            packet/
+            result/
+          retention-days: 30
