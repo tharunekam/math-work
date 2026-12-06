@@ -7,7 +7,7 @@ import pathlib
 import sys
 
 HARNESS = pathlib.Path(__file__).with_name("portable_kernel.py")
-EXPECTED_HARNESS_SHA256 = "85aca2a49f27bbadafa5228ebaf787b664d27beb9f28c4ab7b59d76cf1c2bf82"
+EXPECTED_HARNESS_SHA256 = "b611550a0cb5d6b09c7d5340ee6f6484af82f0b918a5ff818c0d158c8016d184"
 if hashlib.sha256(HARNESS.read_bytes()).hexdigest() != EXPECTED_HARNESS_SHA256:
     raise SystemExit("unexpected shared checker source")
 
@@ -42,6 +42,10 @@ SATURATION_PINS = {
         "b0346824f4c661b45e8926fbc9bd46cf375cb3d4",
     "research/math-fleet/workers/w58/no_two/SaturatedThroughNine.lean":
         "f82f14407d327cf4df2fa8d3dda32a38a3474920",
+    "research/math-fleet/workers/w58/no_two/HarmonicDegree.lean":
+        "6dc219a42d8c118ace2c99915880c0c6a49a4abf",
+    "research/math-fleet/workers/w58/no_two/CubeDegreeDiagonal.lean":
+        "7aefc002e245251608724b1a8b1ad44c548280e1",
 }
 
 TRANCHES = {"incidence": INCIDENCE_PINS, "saturation": SATURATION_PINS}
