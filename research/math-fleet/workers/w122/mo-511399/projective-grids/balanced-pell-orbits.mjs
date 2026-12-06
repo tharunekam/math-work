@@ -65,7 +65,7 @@ function normFactors(value) {
   return factors;
 }
 
-function congruenceLines(d,k) {
+export function congruenceLines(d,k) {
   let lines=[[1n,0n]];
   for(const [p,e] of normFactors(k)) {
     const choices=[[1n,[0n]]];

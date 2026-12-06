@@ -7,7 +7,7 @@ import {pathToFileURL} from 'node:url';
 
 const Z=BigInt;
 function modPrimeSquare(A,D,p){const P=Z(p),a=A.map(v=>v%p),ds=D.map(BigInt),d=ds.map(v=>Number(v%P)),sq=new Uint8Array(p);for(let j=0;j<p;j++)sq[j*j%p]=1;let invs=a.map(v=>v?Number(inv(Z(v),P)):0),di=d.map((v,i)=>v?Number(inv(Z(v),P)):Number(inv((ds[i]/P)%P,P)));let xlo=0,xhi=p-1;for(let i=0;i<3;i++)if(!d[i]){if(!a[i])return false;let x=(p-invs[i])%p;if((xlo!==0||xhi!==p-1)&&x!==xlo)return false;xlo=xhi=x}for(let x=xlo;x<=xhi;x++){let zeros=[],ok=true;for(let i=0;i<3;i++){let n=(1+a[i]*x)%p;if(!n)zeros.push(i);else if(!d[i]||!sq[n*di[i]%p]){ok=false;break}}if(!ok)continue;if(!zeros.length)return true;let forced=null,need=[];for(let i of zeros){let w=Number(((1n+Z(A[i])*Z(x))/P)%P);if(d[i]){let t=(p-w)*invs[i]%p;if(forced!==null&&t!==forced){ok=false;break}forced=t}else need.push([w,a[i],di[i]])}if(!ok)continue;if(!need.length)return true;for(let t=forced??0;t<=(forced??(p-1));t++)if(need.every(([w,a,b])=>sq[((w+a*t)%p)*b%p]))return true}return false}
-export function genericCover(abc) {
+export function genericCover(abc, localObstruction = undefined) {
   if(abc.length!==3||abc.some(n=>!Number.isSafeInteger(n)||n<=0)||!(abc[0]<abc[1]&&abc[1]<abc[2])) {
     throw Error('Expected three increasing positive exact integer coefficients');
   }
@@ -16,6 +16,11 @@ export function genericCover(abc) {
   const cache=new Map, classes=[], values=new Set;
   for(const row of originalClasses(abc)) {
     if(!primes.every(p=>modPrimeSquare(abc,row.ds,p))) continue;
+    const obstruction = localObstruction?.(row);
+    if (obstruction) {
+      classes.push({ squarefree: row.ds, ...obstruction });
+      continue;
+    }
     row.per=periodRanks(row,2500,cache);
     const split=row.D.includes('1');
     if(!split&&!Number.isFinite(Math.min(...row.per))) row.per=periodRanks(row,3000000,cache);
