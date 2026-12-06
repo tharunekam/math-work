@@ -19,7 +19,7 @@ private theorem receiving_eq (xs : Assignment) (k : Nat) :
   induction xs with
   | nil => rfl
   | cons p ps ih =>
-    by_cases h : p.2 = k <;> simp [receiving, List.count_cons, h] at ih ⊢ <;> omega
+    by_cases h : p.2 = k <;> simp [receiving, h] at ih ⊢ <;> omega
 
 theorem assigned_eq (xs : Assignment) : assigned xs = histogram (xs.map Prod.snd) := by
   simp [assigned,histogram,receiving_eq]
@@ -37,8 +37,13 @@ theorem rare_counts_positive (m : Model) (hm : m ∈ models) (p : Counts) :
   have pos := List.all_eq_true.mp ok m hm
   simp [values] at pos
   rcases pos with ⟨ha,hb,hc,hd,he⟩
-  simp [positiveRareCount,rareCount,values,add,Nat.add_pos_left ha,Nat.add_pos_left hb,
-    Nat.add_pos_left hc,Nat.add_pos_left hd,Nat.add_pos_left he]
+  unfold positiveRareCount rareCount
+  apply congrArg List.length
+  apply List.filter_congr
+  intro n hn
+  simp [values,add] at hn
+  have hp : 0 < n := by rcases hn with h | h | h | h | h <;> omega
+  simp [hp]
 
 /-- The first 45 entries describe the old ten vertices in the standard edge
 order. The next ten entries give all edges to vertex eleven. Every original
@@ -52,8 +57,8 @@ theorem two_rare_of_word (w incoming : List Nat) (hw : w ∈ words) (ten : incom
   let xs := withStar w incoming
   have hm : m ∈ models := listed hw
   have nr : m.rows.length = 10 := by simp [m,fromWord]
-  have fst : xs.map Prod.fst = m.rows := List.map_fst_zip (by omega)
-  have snd : xs.map Prod.snd = incoming := List.map_snd_zip (by omega)
+  have fst : xs.map Prod.fst = m.rows := List.map_fst_zip (l₁ := m.rows) (l₂ := incoming) (by omega)
+  have snd : xs.map Prod.snd = incoming := List.map_snd_zip (l₁ := m.rows) (l₂ := incoming) (by omega)
   have len : xs.length = 10 := by simpa using (congrArg List.length snd).trans ten
   have full : histogram (w++incoming) = add m.base (assigned xs) := by
     rw [histogram_append,assigned_eq,snd]; rfl
