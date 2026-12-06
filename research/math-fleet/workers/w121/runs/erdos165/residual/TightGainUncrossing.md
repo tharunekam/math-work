@@ -70,6 +70,25 @@ Two disjoint tight blocks sharing a support vertex must have a cross
 edge in every case. This is a forced conflict on actual independent
 witnesses, not a triangle-freeness claim about their quotient graph.
 
+
+The terminal one-unit exception is genuinely sharp. For r=1 the core
+is a five-cycle. Use two distinct support vertices s_1,s_2 and two
+independent exterior pairs J_1={p_1,q_1}, J_2={p_2,q_2}, with each
+pair adjacent to its own support vertex. Give p_1 core neighbors
+u,t_1 and q_1 neighbor x_1; give p_2 neighbors v,t_1 and q_2 neighbor
+y_1. There are no edges between the pairs. Each pair has gain one
+and removes an optimum triple (leaving an edge), while their union
+has gain two and covers all five core vertices, with overlap exactly
+{t_1}. Every exterior independent subset has gain zero, one, or
+two, and in the latter two cases contains the corresponding full
+pair(s), so the exact exterior formula bounds the ambient rank by
+|S|+2=4; equality is attained by S and an independent core pair.
+Triangle-freeness holds because each added vertex has independent
+core neighbors and there are no exterior cross edges. Both J_i are
+tight but f(J_1∪J_2)=-1. Thus omitting the proper-core-neighborhood
+hypothesis would invalidate union closure, and the one-unit
+exception in the overlap inequality cannot be removed.
+
 ## 2. Tight punctures and forced orientations
 
 Let A be a semicomplete fan digraph and A' any tournament obtained by
