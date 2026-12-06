@@ -44,6 +44,7 @@ MODULES = {
     "ConferenceEquality": 2,
     "ConferenceSaturation": 5,
     "RamseyRowGramGraph": 5,
+    "RamseyRowGramEnergy": 2,
     "RamseyRowBallConferenceNative": 3,
     "RamseyRowBallSample": 3,
     "RamseyRowBallShatter": 3,
