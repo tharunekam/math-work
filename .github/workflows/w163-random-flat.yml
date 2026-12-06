@@ -1,0 +1,73 @@
+name: W163 random flat threshold
+on:
+  push:
+    branches: [research/math-fleet/w163]
+    paths:
+      - '.github/workflows/w163-random-flat.yml'
+      - 'research/math-fleet/workers/w163/affine/random-flat/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w163/affine/random-flat
+            research/lefttosolve/mo-455291/solution/checker
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check research helpers and replay exact audit
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          root=research/math-fleet/workers/w163/affine/random-flat
+          git rev-parse HEAD > results/research-commit.txt
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/lean-version.txt
+          node --version > results/node-version.txt
+          sha256sum "$root/"* > results/sources.sha256
+          printf '%s\n' "elan run leanprover/lean4:v4.33.1 lean -j1 $root/RandomFlat.lean" "node $root/threshold-audit.js" > results/commands.txt
+          rc=0
+          elan run leanprover/lean4:v4.33.1 lean -j1 "$root/RandomFlat.lean" > results/lean.stdout 2> results/lean.stderr || rc=$?
+          echo "$rc" > results/lean.exit
+          cat results/lean.stdout results/lean.stderr
+          rc=0
+          node "$root/threshold-audit.js" > results/audit.stdout 2> results/audit.stderr || rc=$?
+          echo "$rc" > results/audit.exit
+          cat results/audit.stdout results/audit.stderr
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          p=Path("results")
+          root=Path("research/math-fleet/workers/w163/affine/random-flat")
+          for n in ("lean","audit"):
+              assert (p/(n+".exit")).read_text().strip()=="0",n
+          allowed={"propext","Classical.choice","Quot.sound"}
+          seen=[]
+          for line in (p/"lean.stdout").read_text().splitlines():
+              if "does not depend on any axioms" in line: seen.append(line)
+              elif "depends on axioms:" in line:
+                  m=re.search(r"depends on axioms: \[([^\]]*)\]$",line)
+                  assert m and set(m.group(1).split(", "))<=allowed,line
+                  seen.append(line)
+          assert len(seen)==7,seen
+          assert json.loads((p/"audit.stdout").read_text())==json.loads((root/"threshold-audit-receipt.json").read_text())
+          print("Exact audit receipt matches.")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w163-random-flat-verification
+          path: results/
+          if-no-files-found: warn
