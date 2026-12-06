@@ -81,6 +81,9 @@ def obstruction (c : (Cubic d)) (J : (Space d) →L[ℝ] (Cubic d)) (h : (Space 
 @[simp] theorem K_add_coeff (c a : (Cubic d)) (u v : (Space d)) :
     K (c + a) u v = K c u v + K a u v := rfl
 
+@[simp] theorem K_smul_coeff (r : ℝ) (c : (Cubic d)) (u v : (Space d)) :
+    K (r • c) u v = r • K c u v := rfl
+
 @[simp] theorem K_add_left (c : (Cubic d)) (u v w : (Space d)) :
     K c (u + v) w = K c u w + K c v w := by simp [K]
 
@@ -5539,9 +5542,6 @@ variable {d : ℕ}
 
 theorem K_selfAdjoint (c : (Cubic d)) (u v w : (Space d)) :
     ⟪K c u v, w⟫_ℝ = ⟪v, K c u w⟫_ℝ := c.property.2 u v w
-
-@[simp] theorem K_smul_coeff (r : ℝ) (c : (Cubic d)) (u v : (Space d)) :
-    K (r • c) u v = r • K c u v := rfl
 
 end EuclideanMidpointRigidity
 end

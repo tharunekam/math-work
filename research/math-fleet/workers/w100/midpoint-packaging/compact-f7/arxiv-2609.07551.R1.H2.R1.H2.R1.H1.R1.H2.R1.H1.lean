@@ -217,6 +217,9 @@ theorem K_symm (c : (Cubic d)) (u v : (Space d)) : K c u v = K c v u := c.proper
 
 @[simp] theorem K_neg_coeff (c : (Cubic d)) (u v : (Space d)) : K (-c) u v = -K c u v := rfl
 
+@[simp] theorem K_smul_coeff (r : ℝ) (c : (Cubic d)) (u v : (Space d)) :
+    K (r • c) u v = r • K c u v := rfl
+
 @[simp] theorem K_add_left (c : (Cubic d)) (u v w : (Space d)) :
     K c (u + v) w = K c u w + K c v w := by simp [K]
 
@@ -4811,6 +4814,15 @@ def spatialDerivative (F : AnalyticLineFamily W f) (hW : IsOpen W) :
     have hp := ((F.smooth.contDiffAt (hW.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt
     have dg : HasFDerivAt g ((fderiv ℝ F.parameter y).prod 0) y := hp.prodMk (hasFDerivAt_const s y)
     exact he.fderiv_eq.trans (((F.analytic.differentiable (by simp) _).hasFDerivAt.comp y dg).fderiv)
+
+theorem analytic_time (F : AnalyticLineFamily W f) {y : Y} (hy : y ∈ W) : ContDiff ℝ ω (f y) := by
+  rw [show f y=fun s ↦ F.evaluate (F.parameter y,s) from funext (F.equals y hy)]
+  exact F.analytic.comp (contDiff_const.prodMk contDiff_id)
+
+theorem extend_zero (F : AnalyticLineFamily W f) {y : Y} (hy : y ∈ W) {s : ℝ} (he : f y =ᶠ[𝓝 s] (fun _ ↦ 0)) :
+    ∀ t, f y t=0 := by
+  have eq := (F.analytic_time hy).analyticOnNhd.eq_of_eventuallyEq (contDiff_const (c := (0:V)) (n := ω)).analyticOnNhd he
+  exact fun t ↦ congrFun eq t
 
 end AnalyticLineFamily
 end EuclideanMidpointRigidity

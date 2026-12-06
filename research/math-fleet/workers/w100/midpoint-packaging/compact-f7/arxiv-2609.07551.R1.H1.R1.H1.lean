@@ -202,6 +202,9 @@ theorem K_symm (c : (Cubic d)) (u v : (Space d)) : K c u v = K c v u := c.proper
 
 @[simp] theorem K_neg_coeff (c : (Cubic d)) (u v : (Space d)) : K (-c) u v = -K c u v := rfl
 
+@[simp] theorem K_smul_coeff (r : ℝ) (c : (Cubic d)) (u v : (Space d)) :
+    K (r • c) u v = r • K c u v := rfl
+
 @[simp] theorem K_add_left (c : (Cubic d)) (u v w : (Space d)) :
     K c (u + v) w = K c u w + K c v w := by simp [K]
 
