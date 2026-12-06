@@ -126,20 +126,23 @@ class IndexedCover {
     for(unsigned k=1;k<=126;k++)indices[k].build(masks,cols[k],k);
   }
   void run(unsigned n,unsigned seconds) {
-    full=(Mask(1)<<n)-1;
+    runTarget((Mask(1)<<n)-1,seconds,std::to_string(n),true);
+  }
+  void runTarget(Mask target,unsigned seconds,const std::string& label,bool requireTwo) {
+    full=target;
     limit=std::upper_bound(masks.begin(),masks.end(),full)-masks.begin();
-    for(unsigned k=1;k<=n;k++)ends[k]=std::lower_bound(cols[k].begin(),cols[k].end(),limit)-cols[k].begin();
+    for(unsigned k=1;k<=126;k++)ends[k]=std::lower_bound(cols[k].begin(),cols[k].end(),limit)-cols[k].begin();
     nodes=tests=0; stopped=false;trail.clear();dead.clear();
     const auto t=std::chrono::steady_clock::now();
     deadline=t+std::chrono::seconds(seconds);
-    const bool success=visit(full,true);
+    const bool success=visit(full,requireTwo);
     if(success){
       Mask used=0;
-      if(trail.size()<2)throw std::runtime_error("trivial cover");
+      if(requireTwo&&trail.size()<2)throw std::runtime_error("trivial cover");
       for(Mask m:trail){if((used&m)||!std::binary_search(masks.begin(),masks.end(),m))throw std::runtime_error("bad cover");used|=m;}
       if(used!=full)throw std::runtime_error("missing pieces");
     }
-    std::cout<<n<<" "<<limit<<" "<<nodes<<" "<<tests<<" "
+    std::cout<<label<<" "<<limit<<" "<<nodes<<" "<<tests<<" "
        <<(success?"WITNESS":stopped?"TIMELIMIT":"EXHAUSTED");
     for(Mask m:trail)std::cout<<" "<<hexMask(m);std::cout<<std::endl;
   }
@@ -196,6 +199,26 @@ class IndexedCover {
 
 int main(int argc,char**argv){
   if(argc!=5&&argc!=6)throw std::runtime_error("usage: indexed_cover masks.delta lo hi per_prefix_seconds [existing.log]");
+  if(std::string(argv[2])=="--targets"){
+    if(argc!=5)throw std::runtime_error("usage: indexed_cover masks.delta --targets file per_target_seconds");
+    const int seconds=std::stoi(argv[4]);
+    if(seconds<1)throw std::runtime_error("invalid target time limit");
+    std::ifstream input(argv[3]);if(!input)throw std::runtime_error("missing target list");
+    IndexedCover search(readMasks(argv[1]));
+    std::string label,hex;
+    while(input>>label>>hex){
+      if(hex.empty()||hex.size()>32)throw std::runtime_error("invalid target mask");
+      Mask target=0;
+      for(char c:hex){
+        const unsigned digit=c>='0'&&c<='9'?c-'0':c>='a'&&c<='f'?c-'a'+10:16;
+        if(digit>15)throw std::runtime_error("invalid target digit");
+        target=target*16+digit;
+      }
+      if(target>>126)throw std::runtime_error("target exceeds 126 labels");
+      search.runTarget(target,seconds,label,false);
+    }
+    return 0;
+  }
   const int low=std::stoi(argv[2]),high=std::stoi(argv[3]),seconds=std::stoi(argv[4]);
   if(low<1||high>126||low>high||seconds<1)throw std::runtime_error("invalid arguments");
   std::unordered_set<int> done;
