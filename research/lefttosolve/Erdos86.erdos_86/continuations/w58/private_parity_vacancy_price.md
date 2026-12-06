@@ -2,45 +2,40 @@
 
 In direction $i$ let the edge indicator $f_i(x)$ depend on at most $r$ linear parity probes of the cube vertex. The probes and the Boolean readout may differ for every row. Write $p_i=\mathbb E f_i$, and let $v_{ij}$ denote the chance that the uniform $ij$ square has no edges. Assume that every square has at most three edges.
 
-For each fixed $r$, the edge density $p$ and vacancy $v$ satisfy $2p+v\le1+o(1)$ in growing dimensions. In particular, density tending to one half forces vacancy tending to zero. Every point $2p+v=1$, $0\le p\le1/2$, is attainable with private rank at most one. Retain the triangular parity row (even number of ones on earlier coordinates) in the first $\lfloor qn\rfloor$ axes, with the other rows identically zero. Its edge and vacancy densities tend to $q/2$ and $1-q$, respectively.
+For each fixed $r$, the edge density $p$ and vacancy $v$ satisfy $2p+v\le1+O_r(1/n)$ in growing dimensions. In particular, density tending to one half forces vacancy tending to zero. Every point $2p+v=1$, $0\le p\le1/2$, is attainable with private rank at most one. Retain the triangular parity row (even number of ones on earlier coordinates) in the first $\lfloor qn\rfloor$ axes, with the other rows identically zero. Its edge and vacancy densities tend to $q/2$ and $1-q$, respectively.
 
-The proof also allows arbitrary nonnegative directional weights $\pi_i$ of total one. Let $p_\pi=\sum_i\pi_i p_i$ and $v_\pi=\sum_{i\ne j}\pi_i\pi_jv_{ij}$, so a repeated independent draw contributes zero vacancy. For each $0<\eta<1$, put $D=\lfloor r(2^r-1)/\eta\rfloor$. There is a finite constant $C_r$, independent of dimension, for which
+For arbitrary nonnegative direction weights $\pi_i$ summing to one, write $\pi_*=\max_i\pi_i$, $p_\pi=\sum_i\pi_i p_i$ and $v_\pi=\sum_{i\ne j}\pi_i\pi_jv_{ij}$. Thus a repeated independent draw contributes zero vacancy. For equal weights $v_\pi=(1-1/n)v$. Let $G(r,d)$ denote the number of $d$-dimensional subspaces of an $r$-dimensional binary vector space. There are finite constants $C_s$ for which
 $$
-2p_\pi+v_\pi\le1+\eta+(1+2^{D+1}C_r)\max_i\pi_i.                \tag{1}
+2p_\pi+v_\pi\le1+\left(1+2\sum_{d=0}^{r} G(r,d) C_{r-d}\right)\pi_*. \tag{1}
 $$
-Thus the same limiting price holds whenever the largest individual weight tends to zero. For equal weights, $v_\pi=(1-1/n)v$, so one additional $1/n$ bounds the usual normalization. All averages below are finite.
+Every fixed-rank sequence therefore obeys the sharp limiting price if the individual weights are diffuse. The unrestricted approximation bound below also gives a mean Fourier entropy lower bound of order $\log\log(1/\pi_*)$ for a fixed gap above this price.
 
-## Two finite linear facts
+## A finite bound on positive directional surplus
 
 Work on the full cube as a vector space over $\mathbb F_2$. Let $V_i$ be the span of characters with nonzero Fourier coefficient in $f_i$. Then $\dim V_i\le r$, $f_i$ depends only on their values, and every character in $V_i$ vanishes on $e_i$, because $f_i(x+e_i)=f_i(x)$. If rank was defined on a fixed parity shore, pull its probes back along the linear map sending a vertex to the even endpoint of its direction-$i$ edge. The same dimension bound follows.
 
 One may take $C_0=1/2$ and $C_r=1/2+(2^r-1)C_{r-1}$ for $r\ge1$, bounding $\sum_i(p_i-1/2)_+$. Indeed two rows of mean above one half have positive probabilities of occupying both opposite edges in their mutual square, by the union bound. Their occupied-pair flags cannot occur together. If $V_i\cap V_j=0$, those flags would be independent. Fix a high row $i$, and assign each other high row $j$ to one nonzero common character $\chi\in V_i\cap V_j$. For a group so obtained, $\chi(e_j)=0$ for every member. Freeze the axes outside the group. Each group row loses at least one parity probe on every resulting face. Averaging the induction hypothesis over those faces bounds the group's total unconditioned surplus by $C_{r-1}$. At rank zero at most one row can be identically one. This proves the claim, including when there are no high rows.
 
-There exists a subspace $W$ of the character space of dimension $d\le D$ such that the quotient images of $V_i,V_j$ meet trivially except on ordered distinct pairs of total weight at most $\eta$. To construct it, begin at zero. In the quotient by the current space give each nonzero character $h$ mass $m_h=\sum_{i:h\in\overline V_i}\pi_i$. Their masses sum to at most $2^r-1$. If the weight of offending pairs is greater than $\eta$, the union bound gives $\sum_h m_h^2>\eta$. Thus some $m_h>\eta/(2^r-1)$. Adjoin any lift of $h$. The mean remaining dimension $\sum_i\pi_i\dim\overline V_i$ falls by $m_h$ and began at most $r$. At rank zero one may use $W=0$.
+## Conditioning on the pair's own common information
 
-## Conditional directional means
+For a character space $W$ write $\lambda=x|_W\in W^*$, $p_i(\lambda)=\mathbb E[f_i\mid\lambda]$ and $A_i(W)=\mathbb E_\lambda(p_i(\lambda)-1/2)_+$. For $U_W=\{i:W\subseteq V_i\}$ and $d=\dim W\le r$,
+$$
+\sum_{i\in U_W} A_i(W)\le C_{r-d}.                                  \tag{2}
+$$
+Indeed for each $\lambda$ take the subset $J$ of $U_W$ with positive conditional surplus. Every selected axis annihilates $W$, so the fiber over $\lambda$ is a disjoint union of whole $J$-coordinate faces. On each such face every selected row has rank at most $r-d$, and the graph remains square-free. Its signed sum over $J$ is bounded by $C_{r-d}$. Average over the faces and then over $\lambda$. The selected subset can depend on $\lambda$.
 
-Write $\lambda=x|_W\in W^*$ for the values of $W$ on a random vertex, $h_i=e_i|_W$, and $p_i(\lambda)=\mathbb E[f_i\mid\lambda]$. For every $\lambda$,
+For fixed $i\ne j$ take $W=V_i\cap V_j$. Given $\lambda$, the two vectors
 $$
-\sum_i (p_i(\lambda)-1/2)_+\le2^d C_r.                             \tag{2}
+(f_i(x),f_i(x+e_j)),\qquad(f_j(x),f_j(x+e_i))
 $$
-Partition the axes by $h_i$. In one class select the subset $J$ with positive conditional surplus. Within each coordinate $J$-face the $W$-fiber, when nonempty, is the whole face if the common label is zero and a parity shore of the face otherwise. A direction-$i$ row, $i\in J$, has the same mean on either shore as on the full face, by flipping its own input bit. Therefore the conditional sum of the row means is an average of genuine face sums. All restrictions have private rank at most $r$ and are square-free. On each such face the signed surplus over the selected axes is at most $C_r$. Sum over the at most $2^d$ classes. The argument works even for a single selected axis.
+are independent, because the residual spaces of linear observations $V_i/W,V_j/W$ intersect trivially. Since $W$ annihilates both axes, the sums of their conditional means are $m_i=2p_i(\lambda)$ and $m_j=2p_j(\lambda)$. Square-freeness forces at least one of the two independent vectors to have zero probability of double occupancy. Suppose it is $i$. Its zero-pair probability is then $1-m_i$, while that for $j$ is at most $1-m_j/2$. Thus
+$$
+(m_i+m_j)/2+v_{ij}(\lambda)-1\le m_i(m_j-1)/2
+\le ((m_i-1)_++(m_j-1)_+)/2 .
+$$
+After averaging, the excess $p_i+p_j+v_{ij}-1$ is at most $A_i(W)+A_j(W)$.
 
-## Conditioning a square
-
-For a good pair $i\ne j$, condition on $\lambda$. The two indicator vectors
-$$
-(f_i(x), f_i(x+e_j)),\qquad (f_j(x), f_j(x+e_i))
-$$
-are independent. Indeed each is determined by the restriction of $x$ to its own $V_i$ or $V_j$, and the quotient images are disjoint subspaces. Conditional on $W$, the two remaining systems of linear coordinates are independent uniform bits. Put $m_i=p_i(\lambda)+p_i(\lambda+h_j)$ and $m_j=p_j(\lambda)+p_j(\lambda+h_i)$, the expected sums of the two flags in the respective vectors.
-
-Since a full square is forbidden, at least one of the independent pairs never has two ones. Suppose this is $i$. Then $m_i\le1$ and the probability that its two edges are absent is exactly $1-m_i$. For row $j$ that probability is at most $1-m_j/2$. Consequently
-$$
-\frac{m_i+m_j}{2}+v_{ij}(\lambda)-1
-\le\frac{m_i(m_j-1)}2
-\le\frac{(m_i-1)_++(m_j-1)_+}2.                                    \tag{3}
-$$
-The interchanged case gives the same final bound. Under uniform $\lambda$, each summand satisfies $\mathbb E(m_i-1)_+\le2\mathbb E(p_i(\lambda)-1/2)_+$ by translation on $W^*$. Summing (3) with weights $\pi_i\pi_j$ over good pairs costs at most $2\max_i\pi_i\,2^d C_r$ by (2). On any bad pair the unconditional excess costs at most one because $v_{ij}\le1-\max(p_i,p_j)$. On the diagonal the excess $2p_i-1$ costs at most one. Its total weight is at most $\max_i\pi_i$. These three estimates prove (1).
+Fix $j$ and group the possible $i$ according to their intersection $W\subseteq V_j$. For a given $W$ the sum of $\pi_i A_i(W)$ costs at most $\pi_* C_{r-d}$ by (2). There are at most $G(r,d)$ choices of dimension $d$. Sum in $j$ and include the symmetric term. The diagonal excess $2p_i-1$ costs at most one. This proves (1).
 
 ## A linear finite error at private rank two
 
@@ -56,89 +51,57 @@ $$
 $$
 The sharper known positive-surplus bound $C_2=1$ may be used in this inequality. The general finite constant proved above also suffices.
 
-## Perturbations
+## Unrestricted graphs approximated by private parity rows
 
-For uniform directional sampling, the result also applies to square-free graphs at vanishing mean Hamming distance from fixed-rank private parity rows. Rank is preserved by face restriction. On a uniform $b$-face the expected density and vacancy equal their ambient values. If the approximant has full-square density $f$, the fraction of $b$-faces containing any full square is at most $\binom b2 2^{b-2}f$. Apply the finite rank bound on every other face and use the trivial bound $2p+v\le3$ on the exceptional ones. When an actual square-free graph differs from the approximant on a fraction $\delta$ of edges, $f\le4\delta$ and the difference of their values $2p+v$ is at most $6\delta$. Taking first the ambient limit and then $b\to\infty$ proves the claim.
+Fix any square-free graph and a private rank-$r$ approximant $f_i'$ of each row that ignores its own input bit. Let $e_i$ be its Hamming error and $\delta=\sum_i\pi_i e_i$. For $0<\gamma<1$, the [row-translation entropy theorem](row_translation_entropy.md) bounds by
+$$
+M(\gamma,s)=(1+4/\gamma^2)(16/\gamma^2)^s2^{s(s+1)/2}
+$$
+the number of rows of a square-free graph that simultaneously have signed bias at least $\gamma$ and error at most $\gamma^2/32$ from private rank-$s$ predictors. With the same notation the finite price bound is
+$$
+2p_\pi+v_\pi\le 1+\gamma+
+\left(1+\sum_{d=0}^rG(r,d)M(\gamma,r-d)\right)\pi_*
++(8+32/\gamma^2)\delta+2\sqrt\delta .                                \tag{3}
+$$
 
-## An unrestricted approximation and entropy obstruction
+Use spaces $V_i$ from the approximants and the actual rows to define $p_i(\lambda)$ and $A_i(W)$. For fixed $W$ and any $L\subseteq U_W$, select the positive conditional surplus axes inside $L$ on each fiber. As in (2), decompose into genuine faces. The approximants on them have rank at most $r-d$. On a face over the selected axes $J$, the sum of positive actual surpluses is at most
+$$
+|J|\gamma/2+M(\gamma,r-d)/2+(16/\gamma^2)\sum_{i\in J}e_i(\text{face}).
+$$
+Low-bias rows cost at most $\gamma/2$ each. Fewer than $M$ high-bias rows have small error, and every other high row costs at most $1/2$ and has error greater than $\gamma^2/32$. On each face the signed sum over the selected axes is bounded by this positive sum. In averaging over $\lambda$, enlarge the error sum from the selected axes to all of $L$. Hence
+$$
+\sum_{i\in L}A_i(W)\le |L|\gamma/2+M(\gamma,r-d)/2+
+(16/\gamma^2)\sum_{i\in L}e_i.
+$$
+Take $L$ to be the indices exceeding their individual baseline $b_i=\gamma/2+16e_i/\gamma^2$. This yields
+$$
+\sum_{i\in U_W}(A_i(W)-b_i)_+\le M(\gamma,r-d)/2.                  \tag{4}
+$$
 
-The finite high-bias result in `row_translation_entropy.md` states that in any square-free graph fewer than
+For an individual pair use $W=V_i\cap V_j$. Its two approximant vectors are conditionally independent. Write $O_i,O_j$ for their conditional double-one probabilities and $m_i,m_j$ for their mean sums, interchanging the rows to make $O_i$ smaller. The first zero-pair probability is $1-m_i+O_i$, with $m_i\le1+O_i$. The second is at most $1-m_j/2$. Consequently the approximant price excess conditionally is at most
 $$
-M(\gamma,r)=(1+4/\gamma^2)(16/\gamma^2)^r2^{r(r+1)/2}
+m_i(m_j-1)/2+O_i(1-m_j/2)\le(m_j-1)_+/2+O_i.
 $$
-rows can simultaneously have signed bias at least $\gamma$ and error at most $\gamma^2/32$ from a private rank-$r$ approximation, for $0<\gamma<1$. This permits a uniform error modulus for the vacancy price. Fix any square-free graph, choose one invariant edge-row approximant of private rank at most $r$ per direction, and let $\delta$ be their mean error with weights $\pi$. With $D$ as in (1),
+For $m_j\ge1$ use $m_i\le1+O_i$; otherwise discard the nonpositive first term. Also $O_i\le\sqrt{O_iO_j}$ and $O_iO_j$ is the conditional full-square probability. Its unconditional average is at most $2(e_i+e_j)$ by square-freeness of the true graph. After averaging, the sum of the two approximant positive parts $(m_i-1)_+/2$, $(m_j-1)_+/2$ costs at most $A_i(W)+A_j(W)+e_i+e_j$. Replacing the approximants' two densities and vacancy by the actual ones costs at most $3(e_i+e_j)$. This proves
 $$
-2p_\pi+v_\pi\le 1+\eta+\gamma+
-       (1+2^D M(\gamma,r))\max_i\pi_i+
-       (8+32/\gamma^2)\delta+2\sqrt\delta .                         \tag{4}
+p_i+p_j+v_{ij}-1\le A_i(W)+A_j(W)+4(e_i+e_j)+\sqrt{2(e_i+e_j)}.
 $$
-The full graph need not have bounded private rank.
+Clip each $A_i(W)$ at its baseline $b_i$. Apply (4) to its remainder once per possible subspace of the other row, as for (1). The baselines cost at most $\gamma+32\delta/\gamma^2$, the explicit linear error costs at most $8\delta$, and the square root averages to at most $2\sqrt\delta$. This proves (3).
 
-Build $W$ from the approximants. Write $p_i(\lambda)$ and $e_i(\lambda)$ for the conditional means and prediction errors of the actual rows. For each class of directions with a common $h_i$, select the axes of positive conditional surplus. To include varying weights, also require $\pi_i\ge a$ and integrate in $a$ from zero to $\max\pi_i$. On every coordinate face in this selected set $J$, the true graph is square-free, and the approximants still have rank at most $r$. The sum of positive row surpluses is at most
-$$
-\gamma |J|/2+M(\gamma,r)/2+(16/\gamma^2)\sum_{i\in J} e_i(\text{face}).
-$$
-Indeed low-bias rows cost at most $\gamma/2$ each, the high-bias rows with small error number fewer than $M$, and any other high row costs at most $1/2$ and has error greater than $\gamma^2/32$. The signed face sum over the selected axes is bounded by this positive sum. On the $W$-fiber, error and edge means on a parity shore agree with the full face because both indicators ignore their own bit. The selected axes all have positive conditional surplus, so averaging the signed face inequality, integrating the weights, and summing the classes gives
-$$
-\sum_i\pi_i(p_i(\lambda)-1/2)_+
-\le\gamma/2+2^d M(\gamma,r)\max\pi_i/2+
-       (16/\gamma^2)\sum_i\pi_i e_i(\lambda).
-$$
-For the approximants' conditional means add at most the last weighted error sum with coefficient one.
+## Fourier entropy at positive vacancy price
 
-For a good pair of approximants, write $O_i,O_j$ for their conditional probabilities of two retained opposite edges. Conditional independence makes the full-square probability $O_iO_j$. Choose $i$ with smaller $O_i$ and write $m_i,m_j$ for the two conditional mean sums. Its own zero-pair probability equals $1-m_i+O_i$, and $m_i\le1+O_i$. The price excess for the approximants is therefore at most
+Suppose $\pi_*\to0$ and $2p_\pi+v_\pi\ge1+\varepsilon$ for fixed $0<\varepsilon<1$. For every fixed $0<c<\sqrt2$, eventually all private parity sketches of rank
 $$
-\frac{m_i(m_j-1)}2+O_i(1-m_j/2)
-\le \tfrac12(m_j-1)_++O_i.
+r\le c\sqrt{\log_2(1/\pi_*)}
 $$
-For the last inequality, if $m_j\ge1$ use $m_i\le1+O_i$; if $m_j<1$ discard the nonpositive first term. In either case (3) holds with the extra term $\sqrt{O_iO_j}$. Over good pairs and all $\lambda$, its total is at most the square root of the full-square density of the approximants under the weighted distinct-pair draws (diagonal counted as zero). This density is at most $4\delta$ by comparison with the actual square-free graph. Replacing the approximants' value of $2p_\pi+v_\pi$ with the true value costs at most $6\delta$. The bad-pair and diagonal bounds used for (1) apply to arbitrary approximants. Combining the estimates proves (4).
+have mean Hamming error greater than $\varepsilon^3/8192$.
 
-In particular suppose $\max\pi_i\to0$ and $2p_\pi+v_\pi\ge1+\varepsilon$ for a fixed $0<\varepsilon<1$. For every $c<1$ with $c>0$, eventually the mean approximation error is greater than $\varepsilon^3/8192$ for every private sketch rank
-$$
-r\le c\log_2\log_2(1/\max\pi_i).
-$$
-Use $\eta=\gamma=\varepsilon/6$ in (4). In this range $D=o(\log(1/\max\pi_i))$ and $\log_2 M=O_\varepsilon(r^2+1)$. The additive terms of (4) at the stated error are strictly less than $\varepsilon$ for all sufficiently small maximum atoms.
+Indeed $G(r,d)\le4\,2^{d(r-d)}$, by the Gaussian binomial product and $\prod_{k\ge1}(1-2^{-k})\ge1/4$. For the last estimate keep the first two factors and bound the remaining product below by one minus the sum of the remaining deficits. Set $s=r-d$. The leading exponent of $G(r,d)M(\gamma,s)$ is $ds+s^2/2=(r^2-d^2)/2$. Thus the base-two logarithm of the sum in (3) is at most $r^2/2+O_\gamma(r+\log(r+1)+1)$. Choose $\gamma=\varepsilon/4$. The maximum-atom term tends to zero in the stated range, while the remaining terms at $\delta\le\varepsilon^3/8192$ sum to strictly less than $\varepsilon$ above one.
 
-For the signed row $X_i=2f_i-1$ let $H_i$ be the Shannon entropy in bits of its squared Walsh coefficients. The span of the $r$ largest Fourier atoms admits a Boolean predictor with error at most half the Walsh mass outside that span: condition on the span and use $1-|u|\le1-u^2$ for the conditional mean $u$. Every remaining atom has mass at most $1/r$, so this error is at most $H_i/(2\log_2 r)$ for $r\ge2$. Thus the price gap forces
+For the signed row $X_i=2f_i-1$ let $H_i$ be the Shannon entropy in bits of its squared Walsh coefficients. Their $r$ largest atoms span a private sketch with error at most half the Walsh mass outside that span: condition on the span and use $1-|u|\le1-u^2$ for the conditional mean $u$. Every remaining atom has mass at most $1/r$, so this error is at most $H_i/(2\log_2 r)$ for $r\ge2$. Therefore
 $$
-\sum_i\pi_i H_i=\Omega_\varepsilon\!\left(\log\log\log(1/\max_i\pi_i)\right).
+\sum_i\pi_i H_i=\Omega_\varepsilon\big(\log\log(1/\pi_*)\big).
 $$
-This also applies at edge density tending to one half if a positive fraction of the weighted squares stay empty.
+This includes edge density tending to one half with a positive vacancy. Equation (3) also gives the sharp limiting price for graphs admitting arbitrarily accurate approximations in mean at a dimension-independent rank for each prescribed tolerance: take first the dimension limit, then send the error to zero and finally $\gamma$ to zero. Existence of a near-extremizer of this kind is open in the unrestricted problem.
 
-## Finding a common character on a dense set of expensive pairs
-
-The rank range in the last obstruction can be improved to $c(\log_2(1/\max\pi_i))^{1/3}$ for every fixed $0<c<\sqrt[3]{3}$. Consequently a fixed positive gap $2p_\pi+v_\pi\ge1+\varepsilon$ forces mean individual-row Fourier entropy $\Omega_\varepsilon(\log\log(1/\max\pi_i))$. The argument below uses restrictions of the original square-free graph, including when its private-rank approximants themselves have full squares.
-
-Fix $0<\varepsilon<1$, $\pi_*=\max_i\pi_i\le\varepsilon/8$, and put
-$$
-\gamma=\varepsilon/32,\quad \tau=\varepsilon^3/2^{24},\quad
-K=16M(\gamma,r)/\varepsilon,\quad q_0=\varepsilon/4.
-$$
-Suppose contrary to the claimed obstruction that the mean prediction error $\delta\le\varepsilon\tau/16$. Remove the rows whose individual errors exceed $\tau$, leaving a set $U$ of mass at least $1/2$. Declare an ordered distinct pair expensive when its actual unconditional excess $p_i+p_j+v_{ij}-1$ is at least $\varepsilon/2$. Before deleting rows, expensive pairs have total mass at least $\varepsilon/2-\pi_*$, since no pair contributes excess above one and the diagonal costs at most $\pi_*$. The deletion costs at most $2\delta/\tau$ in pair mass. Thus expensive pairs have density at least $q_0$ in $U\times U$ under the normalized row weights.
-
-At each stage all approximant spaces in $U$ contain a common space $W$ of dimension $k$, initially zero. Write $A_i(W)=\mathbb E_\lambda(p_i(\lambda)-1/2)_+$ for the actual rows. At most $K$ members of $U$ have $A_i(W)>\varepsilon/16$. Indeed $W$ annihilates the coordinate axes of all these rows. The restriction argument for (4), applied to *any* subset $J\subseteq U$ and selecting the rows of positive bias separately on each $\lambda$, gives
-$$
-\sum_{i\in J}A_i(W)\le |J|\gamma/2+ M(\gamma,r)/2+
-(16/\gamma^2)\sum_{i\in J}e_i,
-$$
-where $e_i\le\tau$ is the full-cube prediction error. Taking the exceptional subset proves the count because $\gamma/2+16\tau/\gamma^2<\varepsilon/32$. There is only one axis label on $W$ in this argument.
-
-If $i,j$ are both nonexceptional and their residual spaces modulo $W$ are disjoint, the actual pair cannot be expensive. The conditional independent-pair estimate used in (4), now for just these two approximants, bounds the actual pair excess by
-$$
-A_i(W)+A_j(W)+4(e_i+e_j)+\sqrt{2(e_i+e_j)}
-\le\varepsilon/8+8\tau+2\sqrt\tau<\varepsilon/2.
-$$
-Here the approximation changes the two means and the vacancy by at most $3(e_i+e_j)$ together. Replacing the conditional means in the positive parts costs at most $e_i+e_j$, and the approximant full-square probability is at most $2(e_i+e_j)$.
-
-Suppose the current $U$ has mass $S$ and expensive-pair density at least $q$, with $Sq\ge8K\pi_*$. Pairs touching an exceptional row have conditional mass at most $2K\pi_*/S\le q/4$. Consequently expensive pairs with a nonzero shared residual character have conditional mass at least $3q/4$. For any nonzero residual character $h$, let $U_h$ be the rows whose residual spaces contain it and $a_h$ their mass divided by $S$. At stage $k<r$, let $B_k=2^{r-k}-1$, so $\sum_h a_h\le B_k$. The squares $U_h\times U_h$ with $a_h<q/(8B_k)$ have total conditional mass at most $q/8$, summing even with multiplicity. If every remaining square had expensive-pair density less than $q/(4B_k)$, their combined contribution counting multiplicity would be at most $(q/(4B_k))\sum_h a_h^2\le q/4$. This cannot cover the remaining expensive mass. Thus we may pass to a common-character square of relative side mass at least $q/(8B_k)$ and expensive-pair density at least $q/(4B_k)$. A lift of $h$ lies in every retained $V_i$, because these spaces already contain $W$; extend $W$ by that lift.
-
-After $r$ steps there are no nonzero residual spaces, contradicting the positive expensive mass off the exceptional rows. All intermediate size conditions, including the terminal one, hold if
-$$
-\frac1{\pi_*}\ \ge\ \frac{16K}{q_0}
-   \prod_{k=0}^{r-1}\frac{8B_k}{q_0}(4B_k)^{r-k}.                 \tag{5}
-$$
-Indeed start at $S\ge1/2$, iterating the two displayed side-mass and density factors; the resulting lower bound for $Sq$ decreases with each step. This proves that (5) forces $\delta>\varepsilon^4/2^{28}$ whenever the asserted price gap holds. The base-two logarithm of the right side is at most $r^3/3+O_\varepsilon(r^2+1)$, using $\log_2 B_k\le r-k$ and the formula for $M$. This gives the claimed cube-root range and, by the same largest-Fourier-atoms predictor, the double-logarithmic entropy lower bound. This condition applies even at limiting edge density exactly one half, where a positive vacancy alone suffices.
-
-These arguments establish vacancy control inside the bounded private-rank class. Obtaining a near-extremizer with bounded or effectively small private rank from an unrestricted sequence remains open.
-
-Run `node private_parity_vacancy_price.js` and compare stdout with `private_parity_vacancy_price.json`. The replay exhausts all square-free two- and three-cubes, every character subspace and every coset, testing conditional factorization, the price inequality and weighted character-space enlargement.
+Run `node private_parity_vacancy_price.js` and compare stdout with `private_parity_vacancy_price.json`. The replay exhausts all square-free two- and three-cubes, every character subspace and its cosets. It checks conditional factorizations and price inequalities, including perturbed two-pair laws.

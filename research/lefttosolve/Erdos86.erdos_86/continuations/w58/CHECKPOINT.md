@@ -1,3 +1,7 @@
+## Sharp finite-order error and square-root-logarithmic private-rank obstruction, 10:05 UTC
+
+Conditioning separately on the intersection of the two row spaces gives [a direct pairwise proof](private_parity_vacancy_price.md) of $2p+v\le1+O_r(1/n)$ for every fixed private parity rank. It also improves the unrestricted approximation obstruction to $c\sqrt{\log_2 n}$ probes for every $c<\sqrt2$ and fixed Hamming tolerance depending only on the price gap. The [replay](private_parity_vacancy_price.json) checked 20,411 conditioned subspace budgets and all 8,721 row-pair charges in the complete two- and three-cube census.
+
 ## An unrestricted Fourier-entropy lower bound for the vacancy price, 10:00 UTC
 
 A fixed gap above $2p+v=1$ forces mean directional-row Fourier entropy of order at least $\log\log n$, even when edge density tends to one half. The [proof](private_parity_vacancy_price.md) gives a fixed Hamming separation from private parity sketches of rank $c(\log_2 n)^{1/3}$ for each $c<\sqrt[3]{3}$. It also allows unequal direction weights of vanishing maximum mass. The [replay](private_parity_vacancy_price.json) adds 12,968 weighted selections of pairs sharing a character. The official planner renewed the same W58 assignment through 11:28:07 UTC.

@@ -58,6 +58,31 @@ for(let n=2;n<=3;n++){
         }
       }
     }
+    const rank=Math.max(...V.map(v=>Math.log2(v.length)));
+    for(const W of wspaces) {
+      const d=Math.log2(W.length);
+      const members=axes.filter(i=>W.every(h=>V[i].includes(h)));
+      if(!members.length)continue;
+      const blocks=new Map;
+      for(let x=0;x<N;x++){
+        const key=W.map(h=>parity(h&x)).join("");
+        if(!blocks.has(key))blocks.set(key,[]);
+        blocks.get(key).push(x);
+      }
+      const charged=axes.map(i=>[...blocks.values()].reduce((s,cell)=>s+Math.max(0,2*cell.reduce((q,x)=>q+rows[i][x],0)-cell.length),0));
+      // Exact finite positive-surplus constants 1/2,1/2,1 suffice in ranks <=2.
+      assert.ok(members.reduce((a,i)=>a+charged[i],0)<=([1,1,2][rank-d])*N);
+      result.subspaceBudgets=(result.subspaceBudgets||0)+1;
+      for(const i of members)for(const j of members)if(i<j&&V[i].filter(h=>V[j].includes(h)).length===W.length){
+        let cost=-N;
+        for(let x=0;x<N;x++){
+          cost+=rows[i][x]+rows[j][x]+
+            +(rows[i][x]+rows[j][x]+rows[i][x^(1<<j)]+rows[j][x^(1<<i)]===0);
+        }
+        assert.ok(2*cost<=charged[i]+charged[j]);
+        result.intersectionCharges=(result.intersectionCharges||0)+1;
+      }
+    }
     for(const weights of [axes.map(()=>1),axes.map(i=>1<<i)]){
       const sum=weights.reduce((a,b)=>a+b,0),r=Math.max(...V.map(v=>Math.log2(v.length)));
       for(const reciprocalTolerance of [2,4]){
