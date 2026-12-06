@@ -42,6 +42,30 @@ def compile_module(name, source, objects, report, env, expected=()):
     target.write_text(json.dumps(receipt, indent=2)+"\n")
 
 
+def compile_sliced_parts(gap, late, source, objects, report, env):
+    sliced = late / "admissible-components" / "sliced"
+    rebuilt = report / "regenerated-parts"
+    if not rebuilt.exists():
+        subprocess.run(["node", str(sliced / "generate.mjs"),
+                        str(late / "admissible-components" / "kernel"), str(rebuilt)], check=True)
+    manifest = (rebuilt / "manifest.json").read_bytes()
+    if manifest != (sliced / "generated" / "manifest.json").read_bytes():
+        raise ValueError("the sliced partition differs from the checked repository manifest")
+    case = next(row for row in json.loads(manifest)["cases"] if row["gap"] == gap)
+    directory = "case" + str(gap)
+    for item in case["files"]:
+        name = item["name"]
+        generated = rebuilt / directory / name
+        raw = generated.read_bytes()
+        pinned = (sliced / "generated" / directory / name).read_bytes()
+        if raw != pinned or len(raw) != item["bytes"] or hashlib.sha256(raw).hexdigest() != item["sha256"]:
+            raise ValueError("bounded certificate differs: " + name)
+        shutil.copyfile(generated, source / name)
+    compile_module("Case" + str(gap) + "Data", source, objects, report, env)
+    for part in case["parts"]:
+        compile_module(part["module"], source, objects, report, env, part["declarations"])
+
+
 def main():
     late, report = (Path(arg).resolve() for arg in sys.argv[1:3])
     gaps = [int(arg) for arg in sys.argv[3:]]
@@ -63,7 +87,10 @@ def main():
         compile_module(name, source, objects, report, env, expected)
     for k in gaps:
         gap = str(k)
-        subprocess.run(["node", str(kernel/"export.mjs"), gap, str(source)], check=True)
+        if k >= 8:
+            compile_sliced_parts(k, late, source, objects, report, env)
+        else:
+            subprocess.run(["node", str(kernel/"export.mjs"), gap, str(source)], check=True)
         subprocess.run(["node", str(late/"admissible-transfer"/"export.mjs"), gap, str(source)], check=True)
         prefix = "Fleet687.Component.Case"+gap+"."
         compile_module("Case"+gap, source, objects, report, env,

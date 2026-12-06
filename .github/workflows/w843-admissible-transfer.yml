@@ -14,19 +14,23 @@ on:
       - 'research/math-fleet/workers/w843/late-primes/admissible-components/kernel/export.mjs'
       - 'research/math-fleet/workers/w843/late-primes/admissible-components/kernel/manifest.json'
       - 'research/math-fleet/workers/w843/late-primes/AdmissibleTransfer.lean'
-      - 'research/math-fleet/workers/w843/late-primes/admissible-transfer/**'
+      - 'research/math-fleet/workers/w843/late-primes/admissible-transfer/check.py'
+      - 'research/math-fleet/workers/w843/late-primes/admissible-transfer/export.mjs'
+      - 'research/math-fleet/workers/w843/late-primes/admissible-transfer/manifest.json'
+      - 'research/math-fleet/workers/w843/late-primes/admissible-components/sliced/generate.mjs'
+      - 'research/math-fleet/workers/w843/late-primes/admissible-components/sliced/generated/**'
   workflow_dispatch:
     inputs:
       gaps:
         description: Space-separated gaps from 1 through 10
-        default: '1 2 3 4'
+        default: '8 9 10'
         required: true
 permissions:
   contents: read
 jobs:
   kernel:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 180
+    timeout-minutes: 350
     env:
       SOURCES: research/math-fleet/workers/w843/late-primes
       INSTALLER: research/lefttosolve/oeis-a353709/checker/elan-init.sh
@@ -74,7 +78,7 @@ jobs:
 
       - name: Check the generic canonical transfer and exact specializations
         env:
-          GAPS: ${{ inputs.gaps || '1 2 3 4' }}
+          GAPS: ${{ inputs.gaps || '8 9 10' }}
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
