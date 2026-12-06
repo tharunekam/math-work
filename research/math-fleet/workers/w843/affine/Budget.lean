@@ -22,7 +22,9 @@ theorem weighted_near_center (M : ℕ) (hM : 1 ≤ M) :
   intro x x64 mx s outside mass
   have wx : W ≤ x :=
     (by simpa only [one_mul] using Nat.mul_le_mul_right W hM : W ≤ M*W).trans mx
-  have xh : x ≤ W*x := by simpa only [one_mul] using Nat.mul_le_mul_right x hW
+  have xh : x ≤ W*x := calc
+    x = 1*x := (Nat.one_mul x).symm
+    _ ≤ W*x := Nat.mul_le_mul_right x (show 1 ≤ W from hW)
   let late := (primesLE x).filter fun p => x < M*p
   let bad := exceptions M x s
   let E := late ∪ bad
