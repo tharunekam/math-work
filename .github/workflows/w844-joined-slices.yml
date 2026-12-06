@@ -55,7 +55,7 @@ jobs:
           if ((Get-Content -Raw formal/lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Lean pin mismatch" }
           $mpin = ((Get-Content -Raw formal/lake-manifest.json | ConvertFrom-Json).packages | Where-Object name -eq mathlib).rev
           if ($mpin -ne $env:MATHPIN) { throw "Mathlib pin mismatch" }
-      - name: Compile the bounded rank modules and audit the original declarations
+      - name: Compile the corrected packed bound and four dependent rank modules
         working-directory: formal
         run: |
           $ErrorActionPreference = 'Stop'
