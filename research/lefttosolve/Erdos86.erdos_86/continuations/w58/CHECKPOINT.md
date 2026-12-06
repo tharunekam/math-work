@@ -463,3 +463,7 @@ Run 47578704337 checked the canonical graph and vacancy polynomial, but three di
 ## Geometric SAT semantics and modular Q4 certificate
 
 The previous checker consumed its memory before reaching the geometry. CubeSatAxes now contains numbering only; CubeSatRup contains the repaired generic soundness proof; NoTwoIncidenceCNF imports only the numbering. Q4 has a separate kernel checker target: 57 independently validated local deductions and 599 reason references over 92 of the 610 original clauses. The generator, exact trimmed proof and original geometric statement are reproducible. The next pinned run also checks the neighbor-capacity Lean module on its actual graph dependencies. Q5 is not certified and is omitted from this run.
+
+## Independent kernel queues and proof review
+
+The canonical replacement and pair-padding repairs are in run 47605609307 from immutable stage `626a5c714fb1e86bf625033817105ee2fee2fd9c`. The modular Q4 geometry and neighbor-capacity sources are in run 47605539602 from `8d4154255e8f15a576bbe0f7c0685f64e9bd3b0d`. Independent review found no sign or multiplicity error in the uniform radius-two degree-gap proof. The unchanged official registry planner renewed generation 6 using the actual worker checkpoint; lease expires 2026-12-06T05:27:38Z. Root remains open.
