@@ -2,7 +2,7 @@ name: W47 complete normalized weight eleven
 on:
   push:
     branches: [research/math-fleet/w47]
-    paths: ['research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight11-primary-manifest.json']
+    paths: ['research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight11-primary-manifest.json', '.github/workflows/w47-weight11-complete.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,7 +11,7 @@ defaults:
     working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers
 jobs:
   input_and_manifest:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -20,7 +20,7 @@ jobs:
           python3 verify-weight11-manifest.py
           python3 verify-weight11-dual-inputs.py
   compact_and_extended:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 330
     strategy:
       fail-fast: false
@@ -44,7 +44,7 @@ jobs:
             python3 verify-weight11-extended.py weight11-extended-covers.json "$RUNNER_TEMP/check-units" "$PWD/sparse-column-cover.mjs" --parity "$PARITY"
           fi
   weighted_receipts:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 200
     strategy:
       fail-fast: false
