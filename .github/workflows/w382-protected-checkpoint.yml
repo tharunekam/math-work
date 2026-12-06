@@ -3,6 +3,7 @@ on:
   push:
     branches: [research/math-fleet/w382]
     paths:
+      - '.github/workflows/w382-protected-checkpoint.yml'
       - 'research/math-fleet/workers/w382/span/checkpoint-plan.json'
 concurrency:
   group: w382-guarded-worker-checkpoint
@@ -14,6 +15,9 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 6
     steps:
+      - name: Preserve the immutable planner bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
