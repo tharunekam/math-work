@@ -24,11 +24,15 @@ theorem prime_divisor_of_value (f : ℤ[X]) (hf : 0 < f.natDegree)
     omega
   let m : ℤ := (B.factorial : ℤ)
   have hm : m ≠ 0 := by
+    change (B.factorial : ℤ) ≠ 0
     exact_mod_cast (Nat.factorial_ne_zero B)
   let g : ℤ[X] := f.comp (C a + C (c*m) * X)
   have hg : 0 < g.natDegree := by
-    rw [g, Polynomial.natDegree_comp, Polynomial.natDegree_C_add,
-      Polynomial.natDegree_C_mul_X _ (mul_ne_zero hc hm), mul_one]
+    have hC : (C (c*m) : ℤ[X]) ≠ 0 := by
+      simpa using (mul_ne_zero hc hm)
+    dsimp only [g]
+    rw [Polynomial.natDegree_comp, Polynomial.natDegree_C_add,
+      Polynomial.natDegree_mul_X hC, Polynomial.natDegree_C, zero_add, mul_one]
     exact hf
   have hminus : g - C c ≠ 0 := by
     intro h
@@ -101,7 +105,7 @@ theorem prime_field_root (f : ℤ[X]) (hf : 0 < f.natDegree) (B : ℕ) :
     ∃ p : ℕ, B < p ∧ p.Prime ∧ ∃ z : ZMod p, aeval z f = 0 := by
   obtain ⟨p,hpB,hp,b,hb⟩ := prime_divisor_of_value f hf B
   refine ⟨p,hpB,hp,(b : ZMod p),?_⟩
-  have hz : (f.eval b : ZMod p) = 0 :=
+  have hz : ((f.eval b : ℤ) : ZMod p) = 0 :=
     (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mpr hb
   change f.eval₂ (algebraMap ℤ (ZMod p)) (algebraMap ℤ (ZMod p) b) = 0
   rw [Polynomial.eval₂_at_apply]
@@ -111,10 +115,7 @@ theorem prime_field_root (f : ℤ[X]) (hf : 0 < f.natDegree) (B : ℕ) :
 in prime fields of unbounded characteristic. -/
 theorem integral_generator_prime_root (θ : ℝ) (hθ : IsIntegral ℤ θ) (B : ℕ) :
     ∃ p : ℕ, B < p ∧ p.Prime ∧ ∃ z : ZMod p, aeval z (minpoly ℤ θ) = 0 := by
-  apply prime_field_root _ _ B
-  apply (minpoly.monic hθ).natDegree_pos.mpr
-  intro h
-  exact (minpoly.irreducible hθ).not_unit (h ▸ isUnit_one)
+  exact prime_field_root _ (minpoly.natDegree_pos hθ) B
 
 end
 end Erdos132.PrimeRootExistence
