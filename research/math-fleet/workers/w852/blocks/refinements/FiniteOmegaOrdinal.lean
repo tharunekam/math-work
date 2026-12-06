@@ -2,6 +2,8 @@ import FiniteRayColumns
 import LexColumns
 import FormalConjectures.ErdosProblems.«601»
 
+/-! The registered graph partition property at finite multiples of omega. -/
+
 namespace OrdinalRay
 
 open Ordinal SimpleGraph

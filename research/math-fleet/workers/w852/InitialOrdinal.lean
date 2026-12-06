@@ -3,6 +3,8 @@ import Mathlib.SetTheory.Cardinal.Ordinal
 import Mathlib.Combinatorics.SimpleGraph.Clique
 import FormalConjectures.ErdosProblems.«601»
 
+/-! The ray partition property at infinite initial ordinals. -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal SimpleGraph

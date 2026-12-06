@@ -2,6 +2,8 @@ import PlaneLimit
 import Mathlib.Data.Nat.Nth
 import FormalConjectures.ErdosProblems.«601»
 
+/-! The registered graph partition property at omega squared. -/
+
 namespace OrdinalRay
 
 open Ordinal SimpleGraph

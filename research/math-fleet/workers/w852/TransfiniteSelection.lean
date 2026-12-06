@@ -37,13 +37,16 @@ theorem independent_family_of_avoidance {I : Type u} [LinearOrder I] [WellFounde
   have spec (i : I) : (stage i).center ∈ residual i (fun j _ => stage j) ∧
       (stage i).center ∈ (stage i).block ∧ ∀ x ∈ residual i (fun j _ => stage j),
       G.Adj (stage i).center x → x ∈ (stage i).block := by
-    have h := (chooseBlock i (fun j _ => stage j)).choose_spec
-    change (pick i (fun j _ => stage j)).center ∈ _ ∧ _ at h
-    rw [← eqn i] at h
-    exact h
+    let P (d : Removed V) := d.center ∈ residual i (fun j _ => stage j) ∧
+      d.center ∈ d.block ∧ ∀ x ∈ residual i (fun j _ => stage j),
+        G.Adj d.center x → x ∈ d.block
+    change P (stage i)
+    exact (congrArg P (eqn i)).mpr (chooseBlock i (fun j _ => stage j)).choose_spec
   have distinct (i j : I) (hij : i < j) : (stage i).center ≠ (stage j).center := by
     intro he
-    exact (spec j).1 i hij (he ▸ (spec i).2.1)
+    apply (spec j).1 i hij
+    rw [← he]
+    exact (spec i).2.1
   refine ⟨fun i => (stage i).center, ?_, ?_⟩
   · intro i j he
     rcases lt_trichotomy i j with h | h | h

@@ -4,6 +4,8 @@ import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Data.Set.Countable
 import Mathlib.Data.Nat.Pairing
 
+/-! Independent sets preserving columns in locally finite graphs. -/
+
 namespace OrdinalRay
 
 universe u v

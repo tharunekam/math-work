@@ -1,5 +1,7 @@
 import OrdinalBlocks
 
+/-! Transfer independent sets from selected columns along injections. -/
+
 namespace OrdinalRay
 
 open SimpleGraph

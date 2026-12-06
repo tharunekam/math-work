@@ -4,6 +4,8 @@ import Mathlib.SetTheory.Ordinal.Arithmetic
 import Mathlib.Data.Nat.Nth
 import FormalConjectures.ErdosProblems.«601»
 
+/-! Order embeddings of independent column sets into ordinal blocks. -/
+
 namespace OrdinalRay
 
 open Ordinal SimpleGraph

@@ -26,7 +26,11 @@ theorem independent_schedule {V : Type u} (G : SimpleGraph V)
     mono (Nat.succ_le_of_lt h) (show f i ∈ seen (i + 1) by rw [step]; exact Finset.mem_insert_self _ _)
   have different (i j : ℕ) (h : i < j) : f i ≠ f j := by
     intro e
-    exact (spec j (seen j)).2 (Finset.mem_union_left _ (e ▸ earlier i j h))
+    apply (spec j (seen j)).2
+    apply Finset.mem_union_left
+    change f j ∈ seen j
+    rw [← e]
+    exact earlier i j h
   refine ⟨f, fun n => (spec n (seen n)).1, ?_, ?_⟩
   · intro i j e
     rcases lt_trichotomy i j with h | h | h
