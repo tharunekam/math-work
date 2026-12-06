@@ -1,6 +1,7 @@
 module
 
 prelude
+public import Init.ByCases
 public import WindowEnergyExpansion
 public import PrimitiveQuadFibres
 
