@@ -13,7 +13,8 @@ python3 -I "$catalog/generate-small-coprime.py" "$build"
 cd "$build"
 export LEAN_PATH="$build:${LEAN_PATH:-}"
 lean --version
-for unit in CoreResidueCover CheckedRanges Catalog7Parity1Graph Catalog7Parity0Graph Catalog8Parity1Graph Catalog8Parity0Graph ResidueCoverKernel ResidualFactorKernel FiveCensus FiveFinite ResidualCatalog DirectCoprimeRows SevenEightObstructions Catalog7Parity0 Catalog7Parity1 Catalog8Parity0 Catalog8Parity1 Small7 Small8 SevenEightCoprime AvoidSevenDivisors; do
+mapfile -t graph_units < graph-order.txt
+for unit in CoreResidueCover CheckedRanges "${graph_units[@]}" ResidueCoverKernel ResidualFactorKernel FiveCensus FiveFinite ResidualCatalog DirectCoprimeRows SevenEightObstructions Catalog7Parity0 Catalog7Parity1 Catalog8Parity0 Catalog8Parity1 Small7 Small8 SevenEightCoprime AvoidSevenDivisors; do
   sha256sum "$unit.lean"
   log="$unit.log"
   printf 'lean -j1 -DautoImplicit=false --root=. -o %s.olean %s.lean\n' "$unit" "$unit"
