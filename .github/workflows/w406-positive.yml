@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/w406-positive.yml
       - research/math-fleet/workers/w406/positive/check_bounded.py
+      - research/math-fleet/workers/w406/positive/integration/final_native.py
+      - research/math-fleet/workers/w406/positive/integration/final-assembly-input.json
       - research/math-fleet/workers/w406/positive/integration/make_zero_transport.py
       - research/math-fleet/workers/w406/positive/integration/check_zero_transport.py
       - research/math-fleet/workers/w406/positive/integration/ZeroTransportCore.lean
@@ -951,12 +953,13 @@ jobs:
 
   joined_native:
     if: contains(github.event.head_commit.message, '[joined-native]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 105
+    runs-on: ${{ contains(github.event.head_commit.message, '[final]') && 'ubuntu-26.04' || 'ubuntu-24.04-arm' }}
+    timeout-minutes: ${{ contains(github.event.head_commit.message, '[final]') && 300 || 105 }}
     permissions:
       contents: write
       actions: write
     env:
+      JOIN_MODE: ${{ contains(github.event.head_commit.message, '[final]') && 'final' || 'conditional' }}
       SRC: research/math-fleet/workers/w406/positive
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -983,6 +986,7 @@ jobs:
             research/math-fleet/workers/w406/positive
             research/math-fleet/workers/w406/zero/modules
             research/math-fleet/workers/w406/zero/frontier/reflection
+            research/math-fleet/workers/w406/zero/frontier/receipts
             research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -997,7 +1001,9 @@ jobs:
           path: archived
           sparse-checkout: research/math-fleet/workers/w406/positive
           persist-credentials: false
-      - name: Verify the source graph and stage both independent conditional proofs
+      - name: Stage the original forest and its verified native inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -1005,9 +1011,13 @@ jobs:
           cp -a evidence prepared
           W406_REFLECTION=true python3 "work/$SRC/prepare.py" prepared 2>&1 | tee results/prepare.log
           python3 "work/$SRC/integration/stage_registered.py" work archived evidence prepared native 2>&1 | tee results/stage.log
+          if [[ "$JOIN_MODE" == final ]]; then
+            python3 "work/$SRC/integration/final_native.py" stage "$GITHUB_WORKSPACE" --plan "work/$SRC/integration/final-assembly-input.json"
+          else
+            python3 "work/$SRC/integration/prepare_development.py" native evidence results/joined-source-request.json \
+              MathFleet.W406.PositiveForest MathFleet.W406.Repaired43.Transport
+          fi
           cp native/*-source-manifest.json results/
-          python3 "work/$SRC/integration/prepare_development.py" native evidence results/joined-source-request.json \
-            MathFleet.W406.PositiveForest MathFleet.W406.Repaired43.Transport
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
@@ -1024,7 +1034,7 @@ jobs:
           ref: ${{ env.FORMAL }}
           path: formal
           persist-credentials: false
-      - name: Load the pinned ARM Lean release and its matching Mathlib cache
+      - name: Load the matching pinned native Lean release and Mathlib cache
         working-directory: formal
         shell: bash
         run: |
@@ -1032,12 +1042,18 @@ jobs:
           test "$(git rev-parse HEAD)" = "$FORMAL"
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 lake-manifest.json | sha256sum --check
-          archive="$RUNNER_TEMP/lean-4.33.1-linux_aarch64.tar.zst"
-          curl -fsSL --retry 3 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst -o "$archive"
-          printf '%s  %s\n' f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07 "$archive" | sha256sum --check
+          platform=linux_aarch64
+          expected=f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07
+          if [[ "$JOIN_MODE" == final ]]; then
+            platform=linux
+            expected=890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+          fi
+          archive="$RUNNER_TEMP/lean-4.33.1-$platform.tar.zst"
+          curl -fsSL --retry 3 --retry-all-errors "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-$platform.tar.zst" -o "$archive"
+          printf '%s  %s\n' "$expected" "$archive" | sha256sum --check
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           rm -- "$archive"
-          bin="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin"
+          bin="$RUNNER_TEMP/lean-4.33.1-$platform/bin"
           echo "$bin" >> "$GITHUB_PATH"
           export PATH="$bin:$PATH"
           lean --version | tee ../results/lean-version.txt
@@ -1045,11 +1061,15 @@ jobs:
           lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
       - name: Run the original strict checker through the historical catalogue and corrected finish43
+        if: env.JOIN_MODE == 'conditional'
         shell: bash
         run: |
           set -euo pipefail
           python3 evidence/research/math-fleet/workers/w114/checker/run_development.py check "$GITHUB_WORKSPACE"
           jq -e '.exit == 0 and ([.modules[].name] | (index("MathFleet.W406.PositiveForest") != null and index("MathFleet.W406.Repaired43.Transport") != null))' results/development-receipt.json
+      - name: Kernel-check the exact registered theorem from all 4958 boundaries
+        if: env.JOIN_MODE == 'final'
+        run: python3 "work/$SRC/integration/final_native.py" check "$GITHUB_WORKSPACE"
       - name: Preserve the actual source staging and native verdict
         if: always() && hashFiles('results/development-receipt.json') != ''
         env:
@@ -1073,10 +1093,33 @@ jobs:
           subprocess.run(["gh", "api", "--method", "PUT", f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{local}", "--input", "-"],
                          input=json.dumps(body), text=True, check=True, stdout=subprocess.DEVNULL)
           PY
+      - name: Publish the verified modular theorem receipt to the worker branch
+        if: always() && env.JOIN_MODE == 'final' && hashFiles('results/phases/registered-summary.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, json, os, pathlib, subprocess
+          phases = pathlib.Path("results/phases")
+          data = {"summary": json.loads((phases / "registered-summary.json").read_text()),
+                  "registered": json.loads((phases / "registered/development-receipt.json").read_text()),
+                  "pure": json.loads((phases / "pure/development-receipt.json").read_text()),
+                  "cache": json.loads((phases / "cache-use.json").read_text()),
+                  "artifact_inputs": json.loads((phases / "setup/final-archive-inputs.json").read_text()),
+                  "axiom_stdout": {p.name: p.read_text() for p in (phases / "registered").glob("axioms-*.stdout")}}
+          raw = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
+          path = "research/math-fleet/workers/w406/positive/integration/receipts/registered-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + ".json"
+          body = {"branch":"research/math-fleet/w406", "message":"Erdos1052: preserve exact all-boundary registered theorem and kernel evidence",
+                  "content":base64.b64encode(raw).decode()}
+          subprocess.run(["gh", "api", "--method", "PUT", "repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+path, "--input", "-"],
+                         input=json.dumps(body), text=True, stdout=subprocess.DEVNULL, check=True)
+          PY
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w406-joined-conditional-${{ github.run_id }}-${{ github.run_attempt }}
+          name: w406-joined-${{ env.JOIN_MODE }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: warn
 
