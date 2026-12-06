@@ -1208,4 +1208,87 @@ theorem supports_of_transpose {b c : Fin 3 → Vector (Fin 35) 35} {R : Fin 35 �
   | false => exact ⟨t, true, l, p, fun x y hxy => h x y hxy⟩
   | true => exact ⟨t, false, l, p, fun x y hxy => h x y hxy⟩
 
+/-- The four excess coordinates in the canonical 35-by-35 incidence matrix. -/
+def excessIndex (i : Fin 4) : Fin 35 := ⟨31 + i.val, by omega⟩
+
+theorem excessIndex_injective : Function.Injective excessIndex := by
+  intro i j e
+  have k := congrArg Fin.val e
+  apply Fin.ext
+  change 31 + i.val = 31 + j.val at k
+  omega
+
+private theorem excessIndex_ne {i j : Fin 4} (h : i ≠ j) : excessIndex i ≠ excessIndex j :=
+  fun eq => h (excessIndex_injective eq)
+
+private theorem excessIndex_ge (i : Fin 4) : 31 ≤ (excessIndex i).val := by
+  dsimp [excessIndex]
+  omega
+
+private theorem exists_excessIndex {x : Fin 35} (hx : 31 ≤ x.val) :
+    ∃ i : Fin 4, excessIndex i = x := by
+  refine ⟨⟨x.val - 31, by omega⟩, Fin.ext ?_⟩
+  change 31 + (x.val - 31) = x.val
+  omega
+
+/-- Entry (i,j) is bit 4*i+j in the enumerator's 16-bit mask. -/
+def tailBlock (R : Fin 35 → Fin 35 → Bool) (i j : Fin 4) : Bool :=
+  R (excessIndex i) (excessIndex j)
+
+theorem tailBlock_relabel (R : Fin 35 → Fin 35 → Bool) (σ τ : Equiv.Perm (Fin 4))
+    (i j : Fin 4) :
+    tailBlock (fun x z => R (liftTail4 σ x) (liftTail4 τ z)) i j =
+      tailBlock R (σ i) (τ j) := by
+  unfold tailBlock excessIndex
+  rw [liftTail4_ge, liftTail4_ge]
+
+/-- Finite conditions on a normalized excess matrix. Rows and columns have
+degree between one and three. The other fields forbid 4-, 6- and 8-cycles. -/
+structure TailLaws (M : Fin 4 → Fin 4 → Bool) : Prop where
+  rows : ∀ x, ∃ z, M x z = true
+  cols : ∀ z, ∃ x, M x z = true
+  rowMissing : ∀ x, ¬ (M x 0 = true ∧ M x 1 = true ∧ M x 2 = true ∧ M x 3 = true)
+  colMissing : ∀ z, ¬ (M 0 z = true ∧ M 1 z = true ∧ M 2 z = true ∧ M 3 z = true)
+  no4 : ∀ {x y a b}, x ≠ y → a ≠ b →
+    M x a = true → M y a = true → M x b = true → M y b = true → False
+  no6 : ∀ {x y w a b c}, x ≠ y → x ≠ w → y ≠ w → a ≠ b →
+    M x a = true → M y a = true → M y b = true → M w b = true →
+    M w c = true → M x c = true → False
+  no8 : ∀ {x y u v a b c d}, x ≠ y → x ≠ u → y ≠ u → x ≠ v → y ≠ v → u ≠ v →
+    M x a = true → M u a = true → M u b = true → M y b = true →
+    M y c = true → M v c = true → M v d = true → M x d = true → False
+
+private theorem tailRowMissing {R : Fin 35 → Fin 35 → Bool} (h : ValidInc 35 R)
+    (x : Fin 35) : ¬ (R x (excessIndex 0) = true ∧ R x (excessIndex 1) = true ∧
+      R x (excessIndex 2) = true ∧ R x (excessIndex 3) = true) := by
+  rintro ⟨a, b, c, d⟩
+  exact h.not_four_lines (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) a b c d
+
+theorem tailLaws {R : Fin 35 → Fin 35 → Bool} (h : ValidInc 35 R) (ht : HasTree 35 R) :
+    TailLaws (tailBlock R) where
+  rows i := by
+    have deg := excess_deg_ge (by decide : 32 ≤ 35) h ht (excessIndex i) (excessIndex_ge i)
+    obtain ⟨z, hz⟩ := Finset.card_pos.mp (Nat.lt_of_lt_of_le Nat.zero_lt_one deg)
+    obtain ⟨hz', hR⟩ := (mem_filter.mp hz).2
+    obtain ⟨j, rfl⟩ := exists_excessIndex hz'
+    exact ⟨j, hR⟩
+  cols j := by
+    have deg := excessLinePositive h ht (excessIndex j) (excessIndex_ge j)
+    obtain ⟨x, hx⟩ := Finset.card_pos.mp (Nat.lt_of_lt_of_le Nat.zero_lt_one deg)
+    obtain ⟨hx', hR⟩ := (mem_filter.mp hx).2
+    obtain ⟨i, rfl⟩ := exists_excessIndex hx'
+    exact ⟨i, hR⟩
+  rowMissing i := tailRowMissing h (excessIndex i)
+  colMissing j := tailRowMissing h.transpose (excessIndex j)
+  no4 hxy hab e1 e2 e3 e4 := h.no_4cycle
+    (excessIndex_ne hxy) (excessIndex_ne hab) e1 e2 e3 e4
+  no6 hxy hxw hyw hab e1 e2 e3 e4 e5 e6 := h.no_6cycle
+    (excessIndex_ne hxy) (excessIndex_ne hxw) (excessIndex_ne hyw) (excessIndex_ne hab)
+    e1 e2 e3 e4 e5 e6
+  no8 hxy hxu hyu hxv hyv huv e1 e2 e3 e4 e5 e6 e7 e8 := h.no_8cycle
+    (excessIndex_ne hxy) (excessIndex_ne hxu) (excessIndex_ne hyu)
+    (excessIndex_ne hxv) (excessIndex_ne hyv) (excessIndex_ne huv)
+    e1 e2 e3 e4 e5 e6 e7 e8
+
 end Erdos64Cage35
