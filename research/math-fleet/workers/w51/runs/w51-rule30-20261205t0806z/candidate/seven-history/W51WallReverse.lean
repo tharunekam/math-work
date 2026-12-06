@@ -81,6 +81,21 @@ theorem no_finite_predecessor {w X} (e : Evolves w X) (t W : Nat)
   rw [hK (W+K) (by omega)] at ray
   contradiction
 
+def preimage (y : Nat → Bool) (wall boundary : Bool) (j : Nat) := (recover y wall boundary j).2
+
+private theorem unxor (v g : Bool) : xor (xor v g) g=v := by
+  cases v <;> cases g <;> rfl
+
+/-- Recovering a whole row realizes every prescribed boundary bit;
+spatial support is unrestricted in this inverse identity. -/
+theorem preimage_step (y : Nat → Bool) (wall boundary : Bool) :
+    step wall (preimage y wall boundary)=y := by
+  funext j
+  cases j with
+  | zero => exact unxor (y 0) (boundary || wall)
+  | succ j => exact unxor (y (j+1)) ((recover y wall boundary (j+1)).2 || (recover y wall boundary j).2)
+
+#print axioms preimage_step
 #print axioms recovers
 #print axioms settles
 #print axioms black_tail

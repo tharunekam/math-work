@@ -91,16 +91,6 @@ theorem finite_iff (y : Nat → Bool) (n : Nat) (l b : Bool)
     change st.1=false ∧ st.2=false
     exact ⟨(Bool.or_eq_false_iff.mp v).2,(Bool.or_eq_false_iff.mp v).1⟩
 
-private theorem unxor (v g : Bool) : xor (xor v g) g=v := by
-  cases v <;> cases g <;> rfl
-
-private theorem inverse (y : Nat → Bool) (l b : Bool) :
-    step l (fun j => (recover y l b j).2)=y := by
-  funext j
-  cases j with
-  | zero => exact unxor (y 0) (b || l)
-  | succ j => exact unxor (y (j+1)) ((recover y l b (j+1)).2 || (recover y l b j).2)
-
 /-- The accepted boundary labels are precisely the actual finite
 one-step preimages, including the physical gate at index zero. -/
 theorem accepts_iff_image (y : Nat → Bool) (n : Nat) (l b : Bool)
@@ -109,7 +99,7 @@ theorem accepts_iff_image (y : Nat → Bool) (n : Nat) (l b : Bool)
       ∃ x : Nat → Bool, x 0=b ∧ step l x=y ∧ ∃ K, ∀ j, K≤j → x j=false := by
   rw [finite_iff y n l b tail]
   constructor
-  · exact fun finite => ⟨fun j => (recover y l b j).2,rfl,inverse y l b,finite⟩
+  · exact fun finite => ⟨fun j => (recover y l b j).2,rfl,preimage_step y l b,finite⟩
   · rintro ⟨x,hb,hy,K,hK⟩
     refine ⟨K,?_⟩
     intro j hj
