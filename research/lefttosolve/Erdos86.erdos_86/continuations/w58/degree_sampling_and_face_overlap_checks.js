@@ -278,9 +278,44 @@ function momentBoundControls(){
   }
 }
 
+
+function relativeDeficitChecks() {
+  // Explicitly keep repeated physical edges in the conditional thinning average.
+  for(let q=1;q<=6;++q) for(let code=0;code<3**q;++code) {
+    const sites=digits(code,q,3), n=3;
+    let total=0;
+    for(let marks=0;marks<2**n;++marks) {
+      const deleted=sites.reduce((a,s)=>a+((marks>>s)&1),0);
+      total+=deleted*3**(n-pop(marks)); // each of the three mark probabilities is 1/4
+    }
+    assert(total*4===q*4**n,'repeated_mark_conditional_mean');
+  }
+  for(let q=1;q<=5;++q) for(let code=0;code<5**q;++code) {
+    const out=digits(code,q,5),zeros=out.filter(v=>!v).length,total=out.reduce((a,b)=>a+b,0);
+    for(let before=0;before<=3*q;++before) {
+      assert(zeros+Math.max(0,total-before)>=q-before,'vacancy_repair_charge');
+    }
+  }
+  const n=3,N=2**n,{faces}=makeCube(n), pp=permutations(n);
+  const masks=faces.map(f=>f.vs.reduce((s,x)=>s|(1<<x),0));
+  const actions=[];
+  for(const p of pp) for(let b=0;b<N;++b) actions.push(faces.map(f=>
+    f.vs.reduce((s,x)=>s|(1<<(permute(x,p)^b)),0)));
+  for(const a of actions) for(const b of actions) {
+    const supports=masks.map((x,j)=>x|a[j]|b[j]),colors=[];
+    for(const S of supports) {
+      let c=0;while(c<colors.length&&(colors[c]&S)) ++c;
+      assert(c<=4*9*3,'test_coloring_bound');
+      if(c===colors.length)colors.push(0);
+      assert(!(colors[c]&S),'test_color_class_disjoint');
+      colors[c]|=S;
+    }
+  }
+}
+
 function main() {
   sampleProjection();faceSeparation();forestTests();faceWitnesses();
-  const ordered=orderedGaugeControls(); momentBoundControls();
+  const ordered=orderedGaugeControls(); momentBoundControls(); relativeDeficitChecks();
   return {scope:'finite controls; asymptotic statements have separate proofs',degree:degreeChecks(),checks,ordered};
 }
 console.log(JSON.stringify(main(),null,2));
