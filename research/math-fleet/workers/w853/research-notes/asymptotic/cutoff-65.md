@@ -1,0 +1,9 @@
+# All distance-band permutations in orders 65 and 66
+
+For the path matrix D and any permutation f of its positive bands, let A_ij=f(|i−j|), with f(0)=0, and define q=Σ(f(d)−d)²/n². In each of the orders n=65 and n=66 the retained comparison is log(per A/per D)≥q/256. The identity gives equality, and every other permutation has q≥2/66²>.0004.
+
+The finite calculation uses the cofactor arrays and the natural normalized permanents at these two actual orders. Its upper natural reference is 1.192727195632. The calibrated signed powers, Fourier inputs, scale intervals, moment-assignment tables and large-displacement estimates cover the enclosing range 61–69 and are identical to the order-67 calibration. The order-65 entry reads the original independent first-cofactor gates again.
+
+Forty direct local cells cover [.0004,.012], with normalized slope slack at least .157019. Eight conditional assignment shells cover [.012,.023]. Applying the mixed-interface Schatten estimate in mixed-interface-wick.md gives a minimum positive normalized slope slack of .079921 across the shells and their 36 variance bins. The orders 65 and 66 have separate certified assignment prices. In [.023,.054] the connected signed graph estimates with the actual 65–66 moment tables give 135 closed cells, minimum adjusted value 1.1927947. Above .054 the checked two-column-group and capacity chain from the preceding packet applies.
+
+Run `node cutoff-65.js natural-profile/profile.json` in the W853 asymptotic source directory. The order-67 index contains the retained prerequisites. The unfilled unrestricted orders after this packet are 22–64.
