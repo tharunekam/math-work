@@ -1,0 +1,154 @@
+{
+  "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1.H1",
+  "theorem": "OMA.Integration.parentSolution",
+  "derived_source_sha256": "9b918ed39b3bc6b857b0c5dfa7768b51d2501e11fddf322f19eed15cbc60e7da",
+  "derived_source_bytes": 1482399,
+  "canonical_base": "c0ed9200316ba1e5d59b4ce03192a1894ddf8a02",
+  "provenance": {
+    "upstream_base": "c0ed9200316ba1e5d59b4ce03192a1894ddf8a02",
+    "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H2_R1.H1",
+    "theorem": "OMA.Integration.parentSolution",
+    "sources": [
+      {
+        "role": "parent target and reflection lemmas",
+        "repo": "lefttosolve2/open-math-agents",
+        "commit": "c0ed9200316ba1e5d59b4ce03192a1894ddf8a02",
+        "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.lean",
+        "git_blob": "6ee7e934cee53abdc36a93a639a413d5b4a1d15b",
+        "sha256": "a262cdd5254f84076043ef5d4cd98865f6caeba7d7158fd218a6471f702fb64d",
+        "bytes": 15528
+      },
+      {
+        "role": "registered four-way reduction",
+        "repo": "lefttosolve2/open-math-agents",
+        "commit": "c0ed9200316ba1e5d59b4ce03192a1894ddf8a02",
+        "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.lean",
+        "git_blob": "74967d26e32a29e4d27f9740ee49e2b831827184",
+        "sha256": "753956bf538b78fe3ab63d62ec7d5fece25b81c4e3eaebeff316ff792e0ce121",
+        "bytes": 8123
+      },
+      {
+        "role": "case H1, w867",
+        "repo": "tharunekam/math-work",
+        "commit": "b1ae0dea256f654a7258aebc9c5134100572a779",
+        "path": "research/math-fleet/workers/w867/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1.lean",
+        "git_blob": "24b1bfb22ae3af6477cc011007cffa2c5ac03429",
+        "sha256": "e3a88c451e8eebecc245d55c86ca666721cb48b692a06b523872ba79ef950b1b",
+        "bytes": 266922
+      },
+      {
+        "role": "case H2, w874",
+        "repo": "tharunekam/math-work",
+        "commit": "a88d967e91acff70640ff0501e5ba18cafbf6219",
+        "path": "research/math-fleet/workers/w874/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H2.lean",
+        "git_blob": "6674c8aee27b0a9c9e9ec54b75d38c6aa31ff3b6",
+        "sha256": "e0f7eff406e3123efa579dc7e203e1aff2e96a4fe8abb3eee97cfb07facdecc5",
+        "bytes": 474799
+      },
+      {
+        "role": "case H3, w875",
+        "repo": "tharunekam/math-work",
+        "commit": "1b97a415c46afb573d07794ad42009c043cdd85f",
+        "path": "research/math-fleet/workers/w875/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H3.lean",
+        "git_blob": "190c7e52101271ec1ff15f4e9aa55e2f92e9cf3f",
+        "sha256": "4bbdb2297975479883cc49ccd6a5d6fd26f73d852c1927157f62256ffc96aa2a",
+        "bytes": 442372
+      },
+      {
+        "role": "case H4, w870",
+        "repo": "tharunekam/math-work",
+        "commit": "659b5e9d24f63260ca882449d9ebd4e4d7a4645f",
+        "path": "research/math-fleet/workers/w870/certificate/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H4.lean",
+        "git_blob": "06cd5d7ca774aca34962f06f7da8930c77329716",
+        "sha256": "a28866335be6e6ec6007f52f7bcf496ab0a67b6941fb8e770d02d557fcbfed64",
+        "bytes": 324382
+      }
+    ],
+    "common_block": {
+      "start": "namespace W93Sem",
+      "end": "end W93Rup",
+      "sources": [
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "sha256": "883056fd786dd0a72b6ada519f1520defc9022fe8cb0e19068a9e709456fb6fa",
+      "bytes": 20313
+    },
+    "transformations": [
+      "Use a single import Mathlib for the standalone project.",
+      "Copy only the exact canonical ancestor H1 definition and four used reflection lemmas in their original namespace.",
+      "Include the entire registered H1-H4 reduction following its import declarations, including its original main proof.",
+      "Deduplicate the first three byte-identical global W40/W93 preambles. All encoded certificate arrays, checks, private helper proofs and target statements are unchanged.",
+      "Place H1 case-specific namespaces under OMA.IntegrationCaseH1 and update its outgoing qualified name. Keep W874, W875, W870 case-specific namespaces.",
+      "Rename each exported OMA.solution to OMA.Integration.caseN, then apply the original reduction main to the four proofs."
+    ],
+    "bytes": 1482399,
+    "sha256": "9b918ed39b3bc6b857b0c5dfa7768b51d2501e11fddf322f19eed15cbc60e7da"
+  },
+  "individual_lean_version": "4.36.0",
+  "individual_axiom_reports": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "accepted_individual_replays": [
+    {
+      "case": "H1",
+      "worker": "w867",
+      "evidence": "https://github.com/tharunekam/math-work/blob/c0b11d895a50adde506e6ee6559ecd48f5f5a024/research/math-fleet/workers/w867/publisher/publication-evidence.json"
+    },
+    {
+      "case": "H2",
+      "worker": "w874",
+      "evidence": "https://github.com/tharunekam/math-work/blob/215fea83d3d3b2be354e72a3e2a77440dfaa2c45/research/math-fleet/workers/w874/checks/independent-lean-4.36.0.json"
+    },
+    {
+      "case": "H3",
+      "worker": "w875",
+      "evidence": "https://github.com/tharunekam/math-work/blob/5d199c427baf4f962205b20ffdb6b9201441be54/research/math-fleet/workers/w875/checks/independent-lean-4.36.0.json"
+    }
+  ],
+  "fourth_case": "W870's independent branch and ownership. H4 source is included only for internal joint checking.",
+  "stock_child_runs": [
+    47707110734,
+    47708544851,
+    47708595449,
+    47707272641
+  ],
+  "pinned_parent_run": "https://github.com/tharunekam/math-work/actions/runs/47710669264",
+  "verified_remote_publication_bundles": [
+    {
+      "worker": 867,
+      "head": "da21e084f601dfed7586ba73ebe5e7a4c76351ae",
+      "publication_packet_sha256": "981ff197052fb2d1d015b118a7dcd55b54287df404c7ec3e0d76013d8ed4d310",
+      "bundle_sha256": "9c9c96fd799a676091ad66354922362a60c6d02c6e8e68b45f8f8e7a805abd02",
+      "clean_submission_head": "f52203b394fd364e2b31e40bf953b953a70bd54b",
+      "source_blob": "24b1bfb22ae3af6477cc011007cffa2c5ac03429",
+      "source_sha256": "e3a88c451e8eebecc245d55c86ca666721cb48b692a06b523872ba79ef950b1b",
+      "bundle_verify": 0
+    },
+    {
+      "worker": 874,
+      "head": "215fea83d3d3b2be354e72a3e2a77440dfaa2c45",
+      "publication_packet_sha256": "a39d1f3562768758439c002d20b1c3088e1a6e5a4caedd3cef866ce7d22c63d2",
+      "bundle_sha256": "7a1b0f23d421231015efb92b3d05c8e3e26903380d4cf52081e74b2c7d3ec943",
+      "clean_submission_head": "e0f252c71868f3de42b44441a2f2c5d1bed46cb1",
+      "source_blob": "6674c8aee27b0a9c9e9ec54b75d38c6aa31ff3b6",
+      "source_sha256": "e0f7eff406e3123efa579dc7e203e1aff2e96a4fe8abb3eee97cfb07facdecc5",
+      "bundle_verify": 0
+    },
+    {
+      "worker": 875,
+      "head": "5d199c427baf4f962205b20ffdb6b9201441be54",
+      "publication_packet_sha256": "6b194c93a481889006b2d2b653eec8240774251f282755c254ab367ed5413abe",
+      "bundle_sha256": "e69da6222adf1aa63b950322f78c7886e310a037fecf156be4346777f6637f5e",
+      "clean_submission_head": "8e27f1a4730f6741add68d0499982b2f88078de7",
+      "source_blob": "190c7e52101271ec1ff15f4e9aa55e2f92e9cf3f",
+      "source_sha256": "4bbdb2297975479883cc49ccd6a5d6fd26f73d852c1927157f62256ffc96aa2a",
+      "bundle_verify": 0
+    }
+  ],
+  "historical_filing_audit": "https://github.com/tharunekam/math-work/blob/da21e084f601dfed7586ba73ebe5e7a4c76351ae/research/math-fleet/workers/w867/checks/signed-filing-history-and-priority.json",
+  "publication": "Existing signed submission process credits the four individual case filings and @paulogeyer's reduction. Integration is internal verification."
+}
