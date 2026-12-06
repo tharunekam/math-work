@@ -30,7 +30,7 @@ def module(name,path):
 def complete_cache(env):
     imports=['Mathlib.LinearAlgebra.BilinearMap','Mathlib.Algebra.Module.Pi',
              'Mathlib.Algebra.BigOperators.Pi','Mathlib.Algebra.BigOperators.Fin',
-             'Mathlib.Data.Fintype.Prod','Mathlib.Tactic.NormNum']
+             'Mathlib.Data.Fintype.Prod','Mathlib.Tactic.NormNum','Mathlib.Tactic.FinCases']
     roots=[Path(p) if Path(p).is_absolute() else FORMAL/p for p in env['LEAN_PATH'].split(':') if p]
     missing=[n for n in imports if not any((r/(n.replace('.','/')+'.olean')).is_file() for r in roots)]
     if not missing:
