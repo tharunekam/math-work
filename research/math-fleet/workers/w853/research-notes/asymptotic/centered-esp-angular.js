@@ -60,4 +60,4 @@ function verify(first,last){
  }
  return {orders:[first,last],worstMillionths:Number(worst),attaining:where,angleCells:points,offsetCells:offsets,sBinsPerUnit:4,argumentBinsPerUnit:argGrid,rows};
 }
-module.exports={verify};if(require.main===module)console.log(JSON.stringify(verify(Number(process.argv[2]),Number(process.argv[3])),null,2));
+module.exports={verify,cosines,sqrtFloor,sqrtCeil,ceil};if(require.main===module)console.log(JSON.stringify(verify(Number(process.argv[2]),Number(process.argv[3])),null,2));
