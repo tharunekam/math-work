@@ -1,4 +1,4 @@
-// Replay the universal bidegree identities and the two complete rank controls.
+// Replay the universal bidegree identities and the five complete rank controls.
 function verify() {
   const p=1009;
   const mod=a=>((a%p)+p)%p;
@@ -70,7 +70,10 @@ function verify() {
   }
   return {seed:711,coefficientComparisons:tested,ranks:[
     rankCase('ternary nonsemisimple regular Hessian',3,{'0,0,1':1,'2,2,2':3}),
-    rankCase('complete binary pencil with singular Hessian',5,{'0,3,3':2,'1,3,4':1,'2,4,4':2})]};
+    rankCase('complete binary pencil with singular Hessian',5,{'0,3,3':2,'1,3,4':1,'2,4,4':2}),
+    rankCase('binary pencil with a spectator',6,{'0,3,3':2,'1,3,4':1,'2,4,4':2,'3,5,5':2,'4,4,5':3,'5,5,5':1}),
+    rankCase('binary pencil with two spectators',7,{'0,3,3':2,'1,3,4':1,'2,4,4':2,'3,5,5':1,'4,5,6':2,'5,6,6':3,'6,6,6':1,'4,4,5':1}),
+    rankCase('four-quadrics ternary pencil',7,{'0,4,5':1,'1,5,5':2,'2,5,6':1,'3,6,6':2,'4,4,6':1})]};
 }
 
 console.log(JSON.stringify(verify(), null, 2));
