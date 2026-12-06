@@ -8,11 +8,10 @@ set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 
 private theorem failed_shift {c m h : Nat} (no : ¬(m-h∈gaps ∧ c-h∉gaps)) :
-    (!gaps.contains (m-h) || gaps.contains (c-h)) = true := by
+    m-h ∉ gaps ∨ c-h ∈ gaps := by
   by_cases gap : m-h∈gaps
-  · have full : c-h∈gaps := Classical.byContradiction (fun miss => no ⟨gap,miss⟩)
-    simp [full]
-  · simp [gap]
+  · exact Or.inr (Classical.byContradiction (fun miss => no ⟨gap,miss⟩))
+  · exact Or.inl gap
 
 private theorem target_lower {m : Nat} (hm : m∈targets) : 3≤m := by
   have lower : targets.all (fun j => decide (3≤j)) = true := by decide +kernel
@@ -50,10 +49,11 @@ theorem dispatch {Q : Nat → Nat → Prop}
   by_cases two : m-2∈gaps ∧ c-2∉gaps
   · exact shift (h:=2) (by omega) low mc (Or.inr rfl) two.2 two.1
   have needed : requiredAt m (gaps.contains (c-1)) (gaps.contains (c-2)) = true := by
-    simp [requiredAt,prior,eq,failed_shift one,failed_shift two]
+    simp [requiredAt,prior,eq]
+    exact ⟨failed_shift one, failed_shift two⟩
   have bit : (rowMask c).testBit m = true := by
     rw [rowMask,Nat.testBit_mod_two_pow,mask_bit hm]
-    simp [mc,needed]
+    exact Bool.and_eq_true_iff.mpr ⟨decide_eq_true mc, needed⟩
   obtain ⟨w,hw⟩ := sparse_cover (sparse_key hm mc one two) m bit
   exact hom hw
 

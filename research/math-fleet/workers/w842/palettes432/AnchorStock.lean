@@ -5,6 +5,7 @@ open Finset
 
 namespace EricksonUpper.Anchors
 
+set_option maxHeartbeats 2000000 in
 /-- Convert a finite anchor coloring that never sees exactly d internal colors
 into an infinite example. The shift b specifies whether the edges from an
 anchor to the infinite tail have a separate shared color. -/
@@ -37,8 +38,20 @@ theorem avoid_from_anchors {n k d b : Nat} (budget : n≤2*(k+b+1)) (nb : 0<n)
     (((U ×ˢ U).filter fun p => p.1≠p.2).image fun p => edge p.1 p.2)
   have pm (U : Finset (Option (Fin n))) (z : Fin (k+b+1)) :
       z∈pal U ↔ z=base ∨ ∃ u∈U, ∃ v∈U, u≠v ∧ edge u v=z := by
-    simp only [pal,mem_insert,mem_image,mem_filter,mem_product,Prod.exists]
-    aesop
+    constructor
+    · intro hz
+      rcases Finset.mem_insert.mp hz with hb | hi
+      · exact Or.inl hb
+      · obtain ⟨⟨u,v⟩, huv, he⟩ := Finset.mem_image.mp hi
+        obtain ⟨hm,hne⟩ := Finset.mem_filter.mp huv
+        obtain ⟨hu,hv⟩ := Finset.mem_product.mp hm
+        exact Or.inr ⟨u,hu,v,hv,hne,he⟩
+    · rintro (hb | ⟨u,hu,v,hv,hne,he⟩)
+      · exact Finset.mem_insert.mpr (Or.inl hb)
+      · apply Finset.mem_insert.mpr
+        right
+        apply Finset.mem_image.mpr
+        exact ⟨(u,v),Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hu,hv⟩,hne⟩,he⟩
   let core (U : Finset (Option (Fin n))) := (univ : Finset (Fin k)).filter
     (fun z => ∃ i, some i∈U ∧ ∃ j, some j∈U ∧ i≠j ∧ shade i j=z)
   have cm (U : Finset (Option (Fin n))) (z : Fin k) :

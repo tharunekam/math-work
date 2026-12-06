@@ -22,7 +22,7 @@ private theorem counted (k n : Nat) : (mode k).count n = pick k n := by
       change (if 0 < n then 1 else 0) = min n 1
       cases n with
       | zero => decide
-      | succ n => simp [Nat.min_eq_right (show 1 ≤ n+1 by omega)]
+      | succ n => simp
     | succ k => simp [mode,Mode.count,pick]
 
 private def decode (w : EricksonSevenFinite.Modes) : Modes3 :=
