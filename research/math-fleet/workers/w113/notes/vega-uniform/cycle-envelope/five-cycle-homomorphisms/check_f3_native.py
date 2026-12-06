@@ -27,14 +27,43 @@ def api(path):
     return subprocess.check_output(['gh','api','repos/tharunekam/math-work'+path])
 
 
+def raw_readback():
+    spec = REQ['recorded_outer']
+    meta = json.loads(api('/actions/artifacts/'+str(spec['id'])))
+    assert meta['workflow_run']['id'] == spec['run'] and meta['workflow_run']['head_sha'] == spec['head']
+    assert not meta['expired'] and meta['size_in_bytes'] == spec['size'] and meta['digest'] == 'sha256:'+spec['sha256']
+    raw = api('/actions/artifacts/'+str(spec['id'])+'/zip')
+    assert sha(raw) == spec['sha256'] and len(raw) == spec['size']
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        paths = [p for p in archive.namelist() if not p.endswith('/')]
+        assert len(paths) == len(set(paths)) and len(paths) == 33
+        assert archive.testzip() is None
+        prefix = 'research/math-fleet/workers/w113/checks/'
+        entries = []
+        original = None
+        for path in sorted(paths):
+            assert path.startswith(prefix) and '..' not in path.split('/')
+            data = archive.read(path)
+            if path.endswith('/15951125555.zip'):
+                original = data
+            # The original publisher supplied binary ZIP blobs and read_text() for its textual Git objects.
+            git_data = data if path.endswith('.zip') else data.decode('utf-8').replace('\r\n','\n').replace('\r','\n').encode('utf-8')
+            object_id = hashlib.sha1(b'blob '+str(len(git_data)).encode()+b'\0'+git_data).hexdigest()
+            entries.append({'path':path,'mode':'100644','type':'blob','sha':object_id})
+        assert original is not None
+        print('ORIGINAL_481_GIT_TREE_ENTRIES',json.dumps(entries,separators=(',',':')),flush=True)
+        return original
+
+
 def originals():
+    recovered = raw_readback()
     for spec in REQ['original_receipts']:
         meta = json.loads(api('/actions/artifacts/'+str(spec['id'])))
         assert meta['id'] == spec['id'] and meta['workflow_run']['id'] == spec['run']
         assert meta['workflow_run']['head_sha'] == spec['head'] and meta['name'] == spec['name']
         assert not meta['expired'] and meta['digest'] == 'sha256:'+spec['sha256']
         assert meta['size_in_bytes'] == spec['bytes']
-        raw = api('/actions/artifacts/'+str(spec['id'])+'/zip')
+        raw = recovered if spec['id'] == 15951125555 else api('/actions/artifacts/'+str(spec['id'])+'/zip')
         assert len(raw) == spec['bytes'] and sha(raw) == spec['sha256']
         dest = OUT / ('original-'+str(spec['run']))
         dest.mkdir()

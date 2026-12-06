@@ -41,19 +41,98 @@ def energy (x : V → ℝ) : ℝ :=
 def graph (i j : V) : Prop := let d := (j.val+8-i.val)%8; 3≤d ∧ d≤5
 instance : DecidableRel graph := fun i j => inferInstanceAs (Decidable (3≤(j.val+8-i.val)%8 ∧ (j.val+8-i.val)%8≤5))
 
+private theorem mass8 (a : V → ℝ) :
+    (∑ i,a i)=a 0+a 1+a 2+a 3+a 4+a 5+a 6+a 7 := by
+  simp [Fin.sum_univ_succ] <;> ring
+
 theorem energy_registered (x : V → ℝ) :
     (∑ i : V, ∑ j : V, if graph i j then x i*x j else 0)/2 = energy x := by
-  norm_num [graph,energy,Fin.sum_univ_succ] <;> ring
+  simp only [mass8]
+  change ((0+0+0+x 0*x 3+x 0*x 4+x 0*x 5+0+0)+
+    (0+0+0+0+x 1*x 4+x 1*x 5+x 1*x 6+0)+
+    (0+0+0+0+0+x 2*x 5+x 2*x 6+x 2*x 7)+
+    (x 3*x 0+0+0+0+0+0+x 3*x 6+x 3*x 7)+
+    (x 4*x 0+x 4*x 1+0+0+0+0+0+x 4*x 7)+
+    (x 5*x 0+x 5*x 1+x 5*x 2+0+0+0+0+0)+
+    (0+x 6*x 1+x 6*x 2+x 6*x 3+0+0+0+0)+
+    (0+0+x 7*x 2+x 7*x 3+x 7*x 4+0+0+0))/2 = energy x
+  unfold energy
+  ring
 
 def Feasible (a x : V → ℝ) : Prop := (∀ i,0≤x i ∧ x i≤a i) ∧ (∑ i,x i)=1/2
 
 theorem shape_sum (i : V) (r : Bool) (u v w z : ℝ) :
     (∑ j : V,shape i r u v w z j)=u+v+w+z := by
-  fin_cases i <;> cases r <;> norm_num [shape,coord,Fin.sum_univ_succ] <;> ring
+  rw [mass8]
+  fin_cases i <;> cases r
+  · change u+v+w+z+0+0+0+0 = u+v+w+z
+    ring
+  · change z+w+v+u+0+0+0+0 = u+v+w+z
+    ring
+  · change 0+u+v+w+z+0+0+0 = u+v+w+z
+    ring
+  · change 0+z+w+v+u+0+0+0 = u+v+w+z
+    ring
+  · change 0+0+u+v+w+z+0+0 = u+v+w+z
+    ring
+  · change 0+0+z+w+v+u+0+0 = u+v+w+z
+    ring
+  · change 0+0+0+u+v+w+z+0 = u+v+w+z
+    ring
+  · change 0+0+0+z+w+v+u+0 = u+v+w+z
+    ring
+  · change 0+0+0+0+u+v+w+z = u+v+w+z
+    ring
+  · change 0+0+0+0+z+w+v+u = u+v+w+z
+    ring
+  · change z+0+0+0+0+u+v+w = u+v+w+z
+    ring
+  · change u+0+0+0+0+z+w+v = u+v+w+z
+    ring
+  · change w+z+0+0+0+0+u+v = u+v+w+z
+    ring
+  · change v+u+0+0+0+0+z+w = u+v+w+z
+    ring
+  · change v+w+z+0+0+0+0+u = u+v+w+z
+    ring
+  · change w+v+u+0+0+0+0+z = u+v+w+z
+    ring
 
 theorem shape_energy (i : V) (r : Bool) (u v w z : ℝ) :
     energy (shape i r u v w z)=u*z := by
-  fin_cases i <;> cases r <;> norm_num [energy,shape,coord] <;> ring
+  fin_cases i <;> cases r
+  · change u*z+u*0+u*0+v*0+v*0+v*0+w*0+w*0+w*0+z*0+z*0+0*0 = u*z
+    ring
+  · change z*u+z*0+z*0+w*0+w*0+w*0+v*0+v*0+v*0+u*0+u*0+0*0 = u*z
+    ring
+  · change 0*w+0*z+0*0+u*z+u*0+u*0+v*0+v*0+v*0+w*0+w*0+z*0 = u*z
+    ring
+  · change 0*v+0*u+0*0+z*u+z*0+z*0+w*0+w*0+w*0+v*0+v*0+u*0 = u*z
+    ring
+  · change 0*v+0*w+0*z+0*w+0*z+0*0+u*z+u*0+u*0+v*0+v*0+w*0 = u*z
+    ring
+  · change 0*w+0*v+0*u+0*v+0*u+0*0+z*u+z*0+z*0+w*0+w*0+v*0 = u*z
+    ring
+  · change 0*u+0*v+0*w+0*v+0*w+0*z+0*w+0*z+0*0+u*z+u*0+v*0 = u*z
+    ring
+  · change 0*z+0*w+0*v+0*w+0*v+0*u+0*v+0*u+0*0+z*u+z*0+w*0 = u*z
+    ring
+  · change 0*0+0*u+0*v+0*u+0*v+0*w+0*v+0*w+0*z+0*w+0*z+u*z = u*z
+    ring
+  · change 0*0+0*z+0*w+0*z+0*w+0*v+0*w+0*v+0*u+0*v+0*u+z*u = u*z
+    ring
+  · change z*0+z*0+z*u+0*0+0*u+0*v+0*u+0*v+0*w+0*v+0*w+0*w = u*z
+    ring
+  · change u*0+u*0+u*z+0*0+0*z+0*w+0*z+0*w+0*v+0*w+0*v+0*v = u*z
+    ring
+  · change w*0+w*0+w*0+z*0+z*0+z*u+0*0+0*u+0*v+0*u+0*v+0*v = u*z
+    ring
+  · change v*0+v*0+v*0+u*0+u*0+u*z+0*0+0*z+0*w+0*z+0*w+0*w = u*z
+    ring
+  · change v*0+v*0+v*0+w*0+w*0+w*0+z*0+z*0+z*u+0*0+0*u+0*u = u*z
+    ring
+  · change w*0+w*0+w*0+v*0+v*0+v*0+u*0+u*0+u*z+0*0+0*z+0*z = u*z
+    ring
 
 private theorem shape_box (a : V → ℝ) (positive : ∀ j,0≤a j) (i : V) (r : Bool) (u v w z : ℝ)
     (hu : 0≤u ∧ u≤a0 a i r) (hv : 0≤v ∧ v≤a1 a i r)
@@ -114,10 +193,6 @@ theorem half_of_block (a : V → ℝ) (positive : ∀ j,0≤a j) (i : V) (r : Bo
         (show 0≤(2-δ)/5+(A+2*z) by linarith only [pos,comp])
       nlinarith only [mult,sq_nonneg (A-2*z)]
 
-private theorem mass8 (a : V → ℝ) :
-    (∑ i,a i)=a 0+a 1+a 2+a 3+a 4+a 5+a 6+a 7 := by
-  simp [Fin.sum_univ_succ] <;> ring
-
 theorem large_endpoint (a : V → ℝ) (norm : (∑ i,a i)=1) (δ : ℝ) (floor : ∀ i,δ≤a i) :
     ∃ (i : V) (r : Bool), 1/2≤block a i ∧ (3+δ)/5≤linear a i r := by
   have sum8 := norm
@@ -129,25 +204,29 @@ theorem large_endpoint (a : V → ℝ) (norm : (∑ i,a i)=1) (δ : ℝ) (floor 
     lt_of_not_ge (fun h => missing ⟨i,r,large,h⟩)
   have pair0 : 1/2≤block a 0 ∨ 1/2≤block a 4 := by
     have join : block a 0+block a 4=1 := by
-      norm_num [block,a0,a1,a2,a3,coord] <;> linarith only [sum8]
+      change (a 0+a 1+a 2+a 3)+(a 4+a 5+a 6+a 7)=1
+      linarith only [sum8]
     by_cases high : 1/2≤block a 0
     · exact Or.inl high
     · exact Or.inr (by linarith only [lt_of_not_ge high,join])
   have pair1 : 1/2≤block a 1 ∨ 1/2≤block a 5 := by
     have join : block a 1+block a 5=1 := by
-      norm_num [block,a0,a1,a2,a3,coord] <;> linarith only [sum8]
+      change (a 1+a 2+a 3+a 4)+(a 5+a 6+a 7+a 0)=1
+      linarith only [sum8]
     by_cases high : 1/2≤block a 1
     · exact Or.inl high
     · exact Or.inr (by linarith only [lt_of_not_ge high,join])
   have pair2 : 1/2≤block a 2 ∨ 1/2≤block a 6 := by
     have join : block a 2+block a 6=1 := by
-      norm_num [block,a0,a1,a2,a3,coord] <;> linarith only [sum8]
+      change (a 2+a 3+a 4+a 5)+(a 6+a 7+a 0+a 1)=1
+      linarith only [sum8]
     by_cases high : 1/2≤block a 2
     · exact Or.inl high
     · exact Or.inr (by linarith only [lt_of_not_ge high,join])
   have pair3 : 1/2≤block a 3 ∨ 1/2≤block a 7 := by
     have join : block a 3+block a 7=1 := by
-      norm_num [block,a0,a1,a2,a3,coord] <;> linarith only [sum8]
+      change (a 3+a 4+a 5+a 6)+(a 7+a 0+a 1+a 2)=1
+      linarith only [sum8]
     by_cases high : 1/2≤block a 3
     · exact Or.inl high
     · exact Or.inr (by linarith only [lt_of_not_ge high,join])
@@ -157,97 +236,209 @@ theorem large_endpoint (a : V → ℝ) (norm : (∑ i,a i)=1) (δ : ℝ) (floor 
     have t1 := small 1 false h1
     have t2 := small 2 false h2
     have t3 := small 2 true h2
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 0+a 1+a 2+a 3 at h0
+    change 1/2≤a 1+a 2+a 3+a 4 at h1
+    change 1/2≤a 2+a 3+a 4+a 5 at h2
+    change 1/2≤a 3+a 4+a 5+a 6 at h3
+    change a 0+2*a 1+2*a 2 < (3+δ)/5 at t0
+    change a 1+2*a 2+2*a 3 < (3+δ)/5 at t1
+    change a 2+2*a 3+2*a 4 < (3+δ)/5 at t2
+    change a 5+2*a 4+2*a 3 < (3+δ)/5 at t3
     linarith only [h0,h1,h2,h3,t0,t1,t2,t3,cap]
   · have t0 := small 7 false h3
     have t1 := small 0 false h0
     have t2 := small 1 false h1
     have t3 := small 1 true h1
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 0+a 1+a 2+a 3 at h0
+    change 1/2≤a 1+a 2+a 3+a 4 at h1
+    change 1/2≤a 2+a 3+a 4+a 5 at h2
+    change 1/2≤a 7+a 0+a 1+a 2 at h3
+    change a 7+2*a 0+2*a 1 < (3+δ)/5 at t0
+    change a 0+2*a 1+2*a 2 < (3+δ)/5 at t1
+    change a 1+2*a 2+2*a 3 < (3+δ)/5 at t2
+    change a 4+2*a 3+2*a 2 < (3+δ)/5 at t3
     linarith only [h0,h1,h2,h3,t0,t1,t2,t3,cap]
   · have t0 := small 6 false h2
     have t1 := small 0 true h0
     have t2 := small 1 false h1
     have t3 := small 3 true h3
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 0+a 1+a 2+a 3 at h0
+    change 1/2≤a 1+a 2+a 3+a 4 at h1
+    change 1/2≤a 6+a 7+a 0+a 1 at h2
+    change 1/2≤a 3+a 4+a 5+a 6 at h3
+    change a 6+2*a 7+2*a 0 < (3+δ)/5 at t0
+    change a 3+2*a 2+2*a 1 < (3+δ)/5 at t1
+    change a 1+2*a 2+2*a 3 < (3+δ)/5 at t2
+    change a 6+2*a 5+2*a 4 < (3+δ)/5 at t3
     linarith only [sum8,t0,t1,t2,t3,floor 2]
   · have t0 := small 6 false h2
     have t1 := small 7 false h3
     have t2 := small 0 false h0
     have t3 := small 0 true h0
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 0+a 1+a 2+a 3 at h0
+    change 1/2≤a 1+a 2+a 3+a 4 at h1
+    change 1/2≤a 6+a 7+a 0+a 1 at h2
+    change 1/2≤a 7+a 0+a 1+a 2 at h3
+    change a 6+2*a 7+2*a 0 < (3+δ)/5 at t0
+    change a 7+2*a 0+2*a 1 < (3+δ)/5 at t1
+    change a 0+2*a 1+2*a 2 < (3+δ)/5 at t2
+    change a 3+2*a 2+2*a 1 < (3+δ)/5 at t3
     linarith only [h0,h1,h2,h3,t0,t1,t2,t3,cap]
   · have t0 := small 0 false h0
     have t1 := small 2 true h2
     have t2 := small 3 false h3
     have t3 := small 5 true h1
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 0+a 1+a 2+a 3 at h0
+    change 1/2≤a 5+a 6+a 7+a 0 at h1
+    change 1/2≤a 2+a 3+a 4+a 5 at h2
+    change 1/2≤a 3+a 4+a 5+a 6 at h3
+    change a 0+2*a 1+2*a 2 < (3+δ)/5 at t0
+    change a 5+2*a 4+2*a 3 < (3+δ)/5 at t1
+    change a 3+2*a 4+2*a 5 < (3+δ)/5 at t2
+    change a 0+2*a 7+2*a 6 < (3+δ)/5 at t3
     linarith only [sum8,t0,t1,t2,t3,floor 4]
   · have t0 := small 5 false h1
     have t1 := small 7 true h3
     have t2 := small 0 false h0
     have t3 := small 2 true h2
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 0+a 1+a 2+a 3 at h0
+    change 1/2≤a 5+a 6+a 7+a 0 at h1
+    change 1/2≤a 2+a 3+a 4+a 5 at h2
+    change 1/2≤a 7+a 0+a 1+a 2 at h3
+    change a 5+2*a 6+2*a 7 < (3+δ)/5 at t0
+    change a 2+2*a 1+2*a 0 < (3+δ)/5 at t1
+    change a 0+2*a 1+2*a 2 < (3+δ)/5 at t2
+    change a 5+2*a 4+2*a 3 < (3+δ)/5 at t3
     linarith only [sum8,t0,t1,t2,t3,floor 1]
   · have t0 := small 3 false h3
     have t1 := small 5 true h1
     have t2 := small 6 false h2
     have t3 := small 0 true h0
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 0+a 1+a 2+a 3 at h0
+    change 1/2≤a 5+a 6+a 7+a 0 at h1
+    change 1/2≤a 6+a 7+a 0+a 1 at h2
+    change 1/2≤a 3+a 4+a 5+a 6 at h3
+    change a 3+2*a 4+2*a 5 < (3+δ)/5 at t0
+    change a 0+2*a 7+2*a 6 < (3+δ)/5 at t1
+    change a 6+2*a 7+2*a 0 < (3+δ)/5 at t2
+    change a 3+2*a 2+2*a 1 < (3+δ)/5 at t3
     linarith only [sum8,t0,t1,t2,t3,floor 7]
   · have t0 := small 5 false h1
     have t1 := small 6 false h2
     have t2 := small 7 false h3
     have t3 := small 7 true h3
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 0+a 1+a 2+a 3 at h0
+    change 1/2≤a 5+a 6+a 7+a 0 at h1
+    change 1/2≤a 6+a 7+a 0+a 1 at h2
+    change 1/2≤a 7+a 0+a 1+a 2 at h3
+    change a 5+2*a 6+2*a 7 < (3+δ)/5 at t0
+    change a 6+2*a 7+2*a 0 < (3+δ)/5 at t1
+    change a 7+2*a 0+2*a 1 < (3+δ)/5 at t2
+    change a 2+2*a 1+2*a 0 < (3+δ)/5 at t3
     linarith only [h0,h1,h2,h3,t0,t1,t2,t3,cap]
   · have t0 := small 1 false h1
     have t1 := small 2 false h2
     have t2 := small 3 false h3
     have t3 := small 3 true h3
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 4+a 5+a 6+a 7 at h0
+    change 1/2≤a 1+a 2+a 3+a 4 at h1
+    change 1/2≤a 2+a 3+a 4+a 5 at h2
+    change 1/2≤a 3+a 4+a 5+a 6 at h3
+    change a 1+2*a 2+2*a 3 < (3+δ)/5 at t0
+    change a 2+2*a 3+2*a 4 < (3+δ)/5 at t1
+    change a 3+2*a 4+2*a 5 < (3+δ)/5 at t2
+    change a 6+2*a 5+2*a 4 < (3+δ)/5 at t3
     linarith only [h0,h1,h2,h3,t0,t1,t2,t3,cap]
   · have t0 := small 7 false h3
     have t1 := small 1 true h1
     have t2 := small 2 false h2
     have t3 := small 4 true h0
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 4+a 5+a 6+a 7 at h0
+    change 1/2≤a 1+a 2+a 3+a 4 at h1
+    change 1/2≤a 2+a 3+a 4+a 5 at h2
+    change 1/2≤a 7+a 0+a 1+a 2 at h3
+    change a 7+2*a 0+2*a 1 < (3+δ)/5 at t0
+    change a 4+2*a 3+2*a 2 < (3+δ)/5 at t1
+    change a 2+2*a 3+2*a 4 < (3+δ)/5 at t2
+    change a 7+2*a 6+2*a 5 < (3+δ)/5 at t3
     linarith only [sum8,t0,t1,t2,t3,floor 3]
   · have t0 := small 1 false h1
     have t1 := small 3 true h3
     have t2 := small 4 false h0
     have t3 := small 6 true h2
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 4+a 5+a 6+a 7 at h0
+    change 1/2≤a 1+a 2+a 3+a 4 at h1
+    change 1/2≤a 6+a 7+a 0+a 1 at h2
+    change 1/2≤a 3+a 4+a 5+a 6 at h3
+    change a 1+2*a 2+2*a 3 < (3+δ)/5 at t0
+    change a 6+2*a 5+2*a 4 < (3+δ)/5 at t1
+    change a 4+2*a 5+2*a 6 < (3+δ)/5 at t2
+    change a 1+2*a 0+2*a 7 < (3+δ)/5 at t3
     linarith only [sum8,t0,t1,t2,t3,floor 5]
   · have t0 := small 4 false h0
     have t1 := small 6 true h2
     have t2 := small 7 false h3
     have t3 := small 1 true h1
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 4+a 5+a 6+a 7 at h0
+    change 1/2≤a 1+a 2+a 3+a 4 at h1
+    change 1/2≤a 6+a 7+a 0+a 1 at h2
+    change 1/2≤a 7+a 0+a 1+a 2 at h3
+    change a 4+2*a 5+2*a 6 < (3+δ)/5 at t0
+    change a 1+2*a 0+2*a 7 < (3+δ)/5 at t1
+    change a 7+2*a 0+2*a 1 < (3+δ)/5 at t2
+    change a 4+2*a 3+2*a 2 < (3+δ)/5 at t3
     linarith only [sum8,t0,t1,t2,t3,floor 0]
   · have t0 := small 2 false h2
     have t1 := small 3 false h3
     have t2 := small 4 false h0
     have t3 := small 4 true h0
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 4+a 5+a 6+a 7 at h0
+    change 1/2≤a 5+a 6+a 7+a 0 at h1
+    change 1/2≤a 2+a 3+a 4+a 5 at h2
+    change 1/2≤a 3+a 4+a 5+a 6 at h3
+    change a 2+2*a 3+2*a 4 < (3+δ)/5 at t0
+    change a 3+2*a 4+2*a 5 < (3+δ)/5 at t1
+    change a 4+2*a 5+2*a 6 < (3+δ)/5 at t2
+    change a 7+2*a 6+2*a 5 < (3+δ)/5 at t3
     linarith only [h0,h1,h2,h3,t0,t1,t2,t3,cap]
   · have t0 := small 2 false h2
     have t1 := small 4 true h0
     have t2 := small 5 false h1
     have t3 := small 7 true h3
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 4+a 5+a 6+a 7 at h0
+    change 1/2≤a 5+a 6+a 7+a 0 at h1
+    change 1/2≤a 2+a 3+a 4+a 5 at h2
+    change 1/2≤a 7+a 0+a 1+a 2 at h3
+    change a 2+2*a 3+2*a 4 < (3+δ)/5 at t0
+    change a 7+2*a 6+2*a 5 < (3+δ)/5 at t1
+    change a 5+2*a 6+2*a 7 < (3+δ)/5 at t2
+    change a 2+2*a 1+2*a 0 < (3+δ)/5 at t3
     linarith only [sum8,t0,t1,t2,t3,floor 6]
   · have t0 := small 3 false h3
     have t1 := small 4 false h0
     have t2 := small 5 false h1
     have t3 := small 5 true h1
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 4+a 5+a 6+a 7 at h0
+    change 1/2≤a 5+a 6+a 7+a 0 at h1
+    change 1/2≤a 6+a 7+a 0+a 1 at h2
+    change 1/2≤a 3+a 4+a 5+a 6 at h3
+    change a 3+2*a 4+2*a 5 < (3+δ)/5 at t0
+    change a 4+2*a 5+2*a 6 < (3+δ)/5 at t1
+    change a 5+2*a 6+2*a 7 < (3+δ)/5 at t2
+    change a 0+2*a 7+2*a 6 < (3+δ)/5 at t3
     linarith only [h0,h1,h2,h3,t0,t1,t2,t3,cap]
   · have t0 := small 4 false h0
     have t1 := small 5 false h1
     have t2 := small 6 false h2
     have t3 := small 6 true h2
-    norm_num [block,linear,a0,a1,a2,a3,coord] at h0 h1 h2 h3 t0 t1 t2 t3
+    change 1/2≤a 4+a 5+a 6+a 7 at h0
+    change 1/2≤a 5+a 6+a 7+a 0 at h1
+    change 1/2≤a 6+a 7+a 0+a 1 at h2
+    change 1/2≤a 7+a 0+a 1+a 2 at h3
+    change a 4+2*a 5+2*a 6 < (3+δ)/5 at t0
+    change a 5+2*a 6+2*a 7 < (3+δ)/5 at t1
+    change a 6+2*a 7+2*a 0 < (3+δ)/5 at t2
+    change a 1+2*a 0+2*a 7 < (3+δ)/5 at t3
     linarith only [h0,h1,h2,h3,t0,t1,t2,t3,cap]
 
 /-- A four-consecutive-vertex half on the original F3, with explicit deficit
