@@ -1,0 +1,7 @@
+# Stock kernel result for arbitrary independent switches
+
+Lean 4.33.1 compiled the generated 130-step proof and its final theorem `W247.IndependentSwitches.everySwitchStringGeneratesAll` with exit code zero, no warnings, and empty standard error. The final theorem **does not depend on any axioms**. It applies simultaneously to each of the four base tables and every selection of one of four local switch states at each of 133 plane locations, by allowing an arbitrary function from natural numbers to the four states.
+
+The point set containing 0, 1 and 8 and closed under the selected product must contain all points 0 through 132. This proves the common generating obstruction throughout these complete Steiner tables. Their three-generated whole systems have 133 points, so they fail the original requirement that each noncollinear triple generate thirteen.
+
+The [local stock receipt](local-stock-kernel.json) records the exact source and compiler SHA-256, compiler commit, standard streams, wall time and peak resident memory. The source was regenerated from `kernel/export-kernel.cjs` at `7297188b2f01d52e6db1afb2695022b5538ffde8` and the immutable `common-generation.json` and `systems.json` inputs of the same commit. To reproduce, run `node kernel/export-kernel.cjs ForcedGeneration.lean` and then `lean -j1 ForcedGeneration.lean` using the official Lean 4.33.1 release. This local compiler receipt stands independently of hosted run 47711438308.
