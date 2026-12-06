@@ -1,5 +1,7 @@
 import Mathlib
 
+open scoped BigOperators
+
 namespace MathFleet.W104.QuadraticSignSieve
 
 set_option maxRecDepth 100000
