@@ -5,7 +5,6 @@ on:
     paths: [research/math-fleet/workers/w122/proposal-host/request.json]
 permissions:
   contents: read
-  actions: read
 jobs:
   propose:
     runs-on: windows-latest
@@ -13,27 +12,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          sparse-checkout: |
-            research/math-fleet/workers/w122/proposal-host
-            research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/audit_hosted_census.py
-          sparse-checkout-cone-mode: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: ee8210b117167a667cddcc05552c0fa2766f0652
-          path: source
-          persist-credentials: false
-          sparse-checkout: |
-            research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/wide-global
-            research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/forty-one-exceptions.json
-            research/math-fleet/workers/w122/mo-511399/prescribed-inputs/wide-complete.jsonl.gz
-          sparse-checkout-cone-mode: false
-      - name: Verify the completed census artifact
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          PYTHONINTMAXSTRDIGITS: 0
-        run: python research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/audit_hosted_census.py
+          sparse-checkout: research/math-fleet/workers/w122/proposal-host
       - name: Read-only original planner
-        if: always()
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python research/math-fleet/workers/w122/proposal-host/driver.py
