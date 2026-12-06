@@ -1928,8 +1928,15 @@ noncomputable def pieceSlices (T B w a b A S : ℕ) : ℕ :=
 
 theorem pieceSlices_eq (T B w a b A S : ℕ) :
     pieceSlices T B w a b A S = pieceExact T B w a b A S := by
-  unfold pieceSlices pieceExact
-  rw [W844MiddlePartitions3.Slices.weighted_correct chunkExact 524286 chunk_rank, H2Glue.lsum_eq]
+  let u := cut w a b (A+S)
+  let v := cut w a b A
+  let lengthOf := fun n => target w n - A
+  let terms := ivalA B u v
+  have swept := W844MiddlePartitions3.Slices.weighted_correct chunkExact 524286 chunk_rank
+    T S (cutCountE B a u) lengthOf terms
+  have sumForm := congrArg (fun total : ℕ => cutCountE B a u * chunkExact T S + total)
+    (H2Glue.lsum_eq (fun n => chunkExact T (lengthOf n)) terms).symm
+  exact swept.trans sumForm
 
 noncomputable def incrementSlices (x y r A S T P N R : ℕ) : ℤ :=
   (pieceSlices T (P &&& R) (x/r) (y/r+1) (y+1) A S : ℤ) -

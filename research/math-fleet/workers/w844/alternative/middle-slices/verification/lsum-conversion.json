@@ -1,0 +1,21 @@
+{
+  "original_native": 47614890913,
+  "original_receipt_blob": "db7902254df7e1edbddf406412fc41b3598449ab",
+  "endpoints": [
+    {
+      "endpoint": 3,
+      "source": "research/math-fleet/workers/w844/alternative/middle-slices/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H3.R1.H3.R1.lean",
+      "error": [
+        "error: OMAReductions/R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H3_R1_H3_R1.lean:1932:82: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  lsum ?f ?l\nin the target expression\n  cutCountE B a (cut w a b (A + S)) * chunkExact T S +\n      (List.map (fun n ↦ chunkExact T (target w n - A)) (ivalA B (cut w a b (A + S)) (cut w a b A))).sum =\n    have u := cut w a b (A + S);\n    have v := cut w a b A;\n    ((cutCountE B a u).mul (chunkExact T S)).add (lsum (fun n ↦ chunkExact T ((target w n).sub A)) (ivalA B u v))\n\nT B w a b A S : ℕ\n⊢ cutCountE B a (cut w a b (A + S)) * chunkExact T S +\n      (List.map (fun n ↦ chunkExact T (target w n - A)) (ivalA B (cut w a b (A + S)) (cut w a b A))).sum =\n    have u := cut w a b (A + S);\n    have v := cut w a b A;\n    ((cutCountE B a u).mul (chunkExact T S)).add (lsum (fun n ↦ chunkExact T ((target w n).sub A)) (ivalA B u v))"
+      ]
+    },
+    {
+      "endpoint": 4,
+      "source": "research/math-fleet/workers/w844/alternative/middle-slices/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.lean",
+      "error": [
+        "error: OMAReductions/R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1_H3_R1.lean:1932:82: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  lsum ?f ?l\nin the target expression\n  cutCountE B a (cut w a b (A + S)) * chunkExact T S +\n      (List.map (fun n ↦ chunkExact T (target w n - A)) (ivalA B (cut w a b (A + S)) (cut w a b A))).sum =\n    have u := cut w a b (A + S);\n    have v := cut w a b A;\n    ((cutCountE B a u).mul (chunkExact T S)).add (lsum (fun n ↦ chunkExact T ((target w n).sub A)) (ivalA B u v))\n\nT B w a b A S : ℕ\n⊢ cutCountE B a (cut w a b (A + S)) * chunkExact T S +\n      (List.map (fun n ↦ chunkExact T (target w n - A)) (ivalA B (cut w a b (A + S)) (cut w a b A))).sum =\n    have u := cut w a b (A + S);\n    have v := cut w a b A;\n    ((cutCountE B a u).mul (chunkExact T S)).add (lsum (fun n ↦ chunkExact T ((target w n).sub A)) (ivalA B u v))"
+      ]
+    }
+  ],
+  "repair": "Specialize weighted_correct and lsum_eq to the same cutoffs and term list. Compose their equalities with congrArg and transitivity, avoiding a rewrite underneath the canonical let-bound expression."
+}
