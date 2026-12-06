@@ -753,10 +753,11 @@ jobs:
   bounded_compact:
     permissions:
       contents: write
+      actions: write
     if: contains(github.event.head_commit.message, '[bounded]') && (contains(github.event.head_commit.message, '[compact]') || contains(github.event.head_commit.message, '[compact-cuts]')) && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     concurrency:
-      group: math-fleet-w406-bounded-compact
-      cancel-in-progress: true
+      group: ${{ contains(github.event.head_commit.message, '[compact-cuts]') && 'math-fleet-w406-bounded-corrected-positive-cuts' || 'math-fleet-w406-bounded-compact' }}
+      cancel-in-progress: false
     runs-on: ${{ contains(github.event.head_commit.message, '[compact-cuts]') && 'ubuntu-22.04' || 'ubuntu-26.04' }}
     timeout-minutes: 90
     env:
@@ -771,6 +772,19 @@ jobs:
       BC: ${{ github.workspace }}/batch
       CHECK_MEM: "6G"
     steps: &w406_bounded_steps
+      - name: Retire the unallocated full-source checker with the confirmed parser error
+        if: env.MODE == 'compact-cuts'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          old="repos/$GITHUB_REPOSITORY/actions/runs/47662380278"
+          gh api "$old" | jq -e '.head_sha == "aa1f023c0e57f46cad9612e442522bc7f616bb57" and .head_branch == "research/math-fleet/w406"' >/dev/null
+          gh api "$old/jobs?per_page=100" > previous-stock.json
+          if jq -e 'any(.jobs[]; .id == 146122607653 and .name == "bounded_compact" and .status == "queued" and (.runner_id // 0) == 0) and all(.jobs[]; (.runner_id // 0) == 0 and .status != "in_progress")' previous-stock.json >/dev/null; then
+            gh api --method POST "$old/cancel" --silent
+          fi
       - name: Retire the redundant queued W406 one-step run from the source-only checkpoint
         if: env.MODE == 'finite47'
         shell: bash
@@ -807,7 +821,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: cohort-source
-          ref: a7633a2269997fb1ff9652b8ab34e186732f0b13
+          ref: 2f9ddf02025632ae88b037231108ced2c38d934d
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w406/positive/compact-release/cohorts
       - name: Read the unchanged complete candidate from its original commit
@@ -936,6 +950,21 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
           timeout 1200 lake build 'FormalConjectures.ErdosProblems.«1052»' > ../results/formal-template-build.log 2>&1 || { tail -80 ../results/formal-template-build.log; exit 1; }
           test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/1052.olean
+      - name: Record the seventeen literal positive evaluator checks under the same Mathlib
+        if: env.MODE == 'compact-cuts'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$ELAN_HOME/bin:$PATH"
+          probe="$GITHUB_WORKSPACE/work/research/math-fleet/workers/w406/positive/evaluator/FromMathlibSpaced.lean"
+          test "$(git hash-object "$probe")" = "e3cf8205a1fc181ba1aadfea31c200f7f24a33f8"
+          cd formal
+          if timeout -k 10 180 lake env lean "$probe" > ../results/positive-evaluator.log 2>&1; then
+            echo 0 > ../results/positive-evaluator.exit
+          else
+            echo "$?" > ../results/positive-evaluator.exit
+          fi
+          tail -35 ../results/positive-evaluator.log
       - name: Prebuild only the ten original canonical dependency modules for the private stock template
         if: runner.os == 'Linux'
         shell: bash

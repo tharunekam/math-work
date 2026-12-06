@@ -138,8 +138,8 @@ def stage(workspace):
                 raise ValueError("the original complete candidate bytes differ")
         if mode == "compact-cuts":
             if (revision, blob, digest, len(data)) != (
-                "a7633a2269997fb1ff9652b8ab34e186732f0b13", "68f2f9199a49587174ed38ae721f5efa01f39a06",
-                "0c7c9806cb945a6875f629b50a3c06dfa3e1576048760f73ed72a8f9e2b5a3b5", 523817,
+                "2f9ddf02025632ae88b037231108ced2c38d934d", "91af555f12354e6797dc7145df192b7b32063546",
+                "b5c74bfa121e7fc14c3277035c91a438cf54f4ca7317e90deff83124627a5ae8", 523819,
             ):
                 raise ValueError("the 171 verified numeric packet groups differ from their source")
         if mode == "finite47" and name.startswith("proofs/"):
