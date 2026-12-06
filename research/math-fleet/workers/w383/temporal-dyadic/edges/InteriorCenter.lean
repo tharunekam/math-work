@@ -62,6 +62,7 @@ theorem source_decomposition (x : Orbit) (seed : Seed x) (law : Law x)
         · simp [pairs,inside,interior,leftSource,rightSource,l,r,
             Rule30DyadicAnd.exterior x seed law t (i+1) (Or.inr hi)]
 
+/-- Reorder two independent additive source sums. -/
 private theorem xor_mix (a b c d e f g h : Bool) :
     ((a ^^ b) ^^ ((c ^^ d) ^^ ((e ^^ f) ^^ (g ^^ h)))) =
       ((a ^^ (c ^^ (e ^^ g))) ^^ (b ^^ (d ^^ (f ^^ h)))) := by

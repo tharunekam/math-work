@@ -25,7 +25,7 @@ theorem signed_degree_prefix (f : Nat → Bool) (k n : Nat) :
         part (fun t=>sign (f t)*degree f k t) 0 n+part (flow f (2^k)) 0 n := by
       simp only [part,degree,Int.mul_add,signed_weight,flow,Finset.sum_add_distrib]
     rw [split,Nat.pow_succ]
-    push_cast
+    rw [Nat.cast_mul]
     have tri:=abs_add_le (part (fun t=>sign (f t)*degree f k t) 0 n) (part (flow f (2^k)) 0 n)
     omega
 

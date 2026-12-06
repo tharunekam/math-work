@@ -91,14 +91,14 @@ theorem predecessor_ray (x y : Int→Bool)
   let pos:=fun j : Nat=>i+((j*p:Nat):Int)
   have pos0 : pos 0=i := by simp [pos]
   have succ (j : Nat) : pos (j+1)=pos j+(p:Int) := by
-    dsimp [pos]
+    change i+(((j+1)*p:Nat):Int)=i+((j*p:Nat):Int)+(p:Int)
     rw [Nat.succ_mul]
     omega
   have eq (j : Nat) : backWord y p (pos j)=backWord y p i := by
     induction j with
     | zero => rw [pos0]
     | succ j ih =>
-      rw [succ,blocks y per p (pos j) (by dsimp [pos]; have h : 0≤((j*p:Nat):Int) := by omega; omega),ih]
+      rw [succ,blocks y per p (pos j) (by change L≤i+((j*p:Nat):Int)+1; omega),ih]
   let v:=fun j=>boundary x (pos j)
   have step (j : Nat) : backWord y p i (v (j+1))=v j := by
     change backWord y p i (boundary x (pos (j+1)))=boundary x (pos j)

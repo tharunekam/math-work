@@ -96,23 +96,35 @@ theorem left_response (k t : Nat) (h : t<2^k) :
     response leftSource k t 0=decide (0<t) := by
   have c:=cone leftFrame leftSource left_forcing k t 0
   have m:=dyadic_mod_three k
-  apply truth
-  have e : (leftFrame (t+2^k) 0=true) ↔
-    ((lin (leftFrame t (0-((2^k:Nat):Int))) (leftFrame t 0)
-      (leftFrame t (0+((2^k:Nat):Int))) ^^ response leftSource k t 0)=true) := by rw [←c]
-  simp only [leftFrame,lin,xor_truth,decide_eq_true_eq] at e ⊢
-  omega
+  have left : leftFrame t (0-((2^k:Nat):Int))=false := by
+    simp [leftFrame] <;> omega
+  have center : leftFrame t 0=true := by simp [leftFrame] <;> omega
+  have right : leftFrame t (0+((2^k:Nat):Int))=decide (0<t) := by
+    apply truth
+    simp only [leftFrame,Int.zero_add,decide_eq_true_eq]
+    omega
+  have last : leftFrame (t+2^k) 0=true := by simp [leftFrame] <;> omega
+  rw [left,center,right,last] at c
+  cases d : decide (0<t) <;> cases v : response leftSource k t 0 <;> simp_all [lin]
 
 /-- The right adjacent pair is black at exactly the odd cone ages. -/
 theorem right_response (k t : Nat) (h : t<2^(k+1)) :
     response rightSource (k+1) t 0=true := by
   have c:=cone rightFrame rightSource right_forcing (k+1) t 0
-  have m:=dyadic_even k
-  have e : (rightFrame (t+2^(k+1)) 0=true) ↔
-    ((lin (rightFrame t (0-((2^(k+1):Nat):Int))) (rightFrame t 0)
-      (rightFrame t (0+((2^(k+1):Nat):Int))) ^^ response rightSource (k+1) t 0)=true) := by rw [←c]
-  simp only [rightFrame,lin,xor_truth,decide_eq_true_eq] at e
-  omega
+  have negEven : (0-((2^(k+1):Nat):Int))%2=0 := by
+    have eq : 0-((2^(k+1):Nat):Int) = -((2^k:Nat):Int)-((2^k:Nat):Int) := by
+      rw [Nat.pow_succ]; omega
+    rw [eq]; omega
+  have left : rightFrame t (0-((2^(k+1):Nat):Int))=true := by
+    apply truth
+    simp only [rightFrame,decide_eq_true_eq]
+    omega
+  have center : rightFrame t 0=true := by simp [rightFrame] <;> omega
+  have right : rightFrame t (0+((2^(k+1):Nat):Int))=false := by
+    simp [rightFrame] <;> omega
+  have last : rightFrame (t+2^(k+1)) 0=true := by simp [rightFrame] <;> omega
+  rw [left,center,right,last] at c
+  simpa [lin] using c.symm
 
 end Rule30DyadicEdges
 #print axioms Rule30DyadicEdges.cone
