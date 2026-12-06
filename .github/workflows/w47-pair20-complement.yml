@@ -1,0 +1,58 @@
+name: W47 pair20 combined exact complement replay
+on:
+  push:
+    branches: [verification/w47-pair20-complement]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: af0b958e8184aa145d6b23c58f257bdadf742d36
+      - name: Independent rank and allocation replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/w47-venv
+          source /tmp/w47-venv/bin/activate
+          pip install numpy
+          cd research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/sixteen-refinement
+          mkdir -p /tmp/w47-pair20
+          g++ -O3 -std=c++17 screen_rank_4_5.cpp -o screen_rank_4_5
+          ./screen_rank_4_5 > screen_rank_4_5.txt
+          ./screen_rank_4_5 2000000 lucas > screen_rank_independent.txt
+          cmp screen_rank_4_5.txt screen_rank_independent.txt
+          g++ -O3 -std=c++17 screen_rank_3.cpp -o screen_rank_3
+          g++ -O3 -std=c++17 screen_rank_3_target.cpp -o screen_rank_3_target
+          ./screen_rank_3 10000000 > screen_rank_3_10m_fib.txt
+          ./screen_rank_3 10000000 lucas > screen_rank_3_10m_luc.txt
+          cmp screen_rank_3_10m_fib.txt screen_rank_3_10m_luc.txt
+          ./screen_rank_3_target 20000000 > screen_rank_3_20m_fib.txt
+          ./screen_rank_3_target 20000000 lucas > screen_rank_3_20m_luc.txt
+          cmp screen_rank_3_20m_fib.txt screen_rank_3_20m_luc.txt
+          python rank_triples.py
+          printf '%s  %s\n' 4bca510607674fabd3251d1c6c0e39f3869df5f0f9a878d8d8ceecbe86cceff6 triple_caps.json | sha256sum -c -
+          bash rebuild-pair20.sh
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('complement17.py').read_text()
+          p='import pair20_refine\n'+p
+          lines=p.splitlines()
+          lines=[line for line in lines if not line.lstrip().startswith(('prior=','old=','print(u,mask,'))]
+          Path('combined_pair20.py').write_text('\n'.join(lines)+'\n')
+          p=Path('independent17.py').read_text()
+          Path('independent_pair20.py').write_text('import pair20_refine\n'+p)
+          PY
+          python combined_pair20.py | tee /tmp/w47-pair20/primary.log
+          python independent_pair20.py | tee /tmp/w47-pair20/independent.log
+          cp pair20_caps.json triple_caps.json complement17_receipt.json combined_pair20.py independent_pair20.py /tmp/w47-pair20/
+          (cd /tmp/w47-pair20 && sha256sum *.json *.py *.log > SHA256SUMS)
+      - name: Archive exact combined data
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-pair20-combined
+          path: /tmp/w47-pair20/
