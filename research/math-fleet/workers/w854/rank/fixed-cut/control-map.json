@@ -16,6 +16,46 @@
       ]
     },
     {
+      "name": "PrimeRankInterval",
+      "path": "research/math-fleet/workers/w854/rank/sparse/PrimeRankInterval.lean",
+      "sha256": "a6b1d92de234a4cf4c8eab71f3910caa4b2158ce8bae7976fa42ad9d2c2fd398",
+      "imports": [
+        "CompactDonor"
+      ]
+    },
+    {
+      "name": "RelativeWindows",
+      "path": "research/math-fleet/workers/w854/rank/sparse/RelativeWindows.lean",
+      "sha256": "9d1c202e3ee5fb60438fdbb4dea6af43c07b321961480f1ce6ace932392973f8",
+      "imports": [
+        "PrimeRankInterval"
+      ]
+    },
+    {
+      "name": "SparseWindowCore",
+      "path": "research/math-fleet/workers/w854/rank/sparse/SparseWindowCore.lean",
+      "sha256": "43cbea24315f10428ae255b008d033aec5fc53a715070245624e3b912cb5b024",
+      "imports": [
+        "RelativeWindows"
+      ]
+    },
+    {
+      "name": "SparseEarlyAnchors",
+      "path": "research/math-fleet/workers/w854/rank/fixed-cut/SparseEarlyAnchors.lean",
+      "sha256": "1e77579ae5c2a3eb6385131f03d1d876f3c1e52c9a7eb219adc3c6611721ff0f",
+      "imports": [
+        "SparseWindowCore"
+      ]
+    },
+    {
+      "name": "SymbolicOriginPilot",
+      "path": "research/math-fleet/workers/w854/rank/fixed-cut/SymbolicOriginPilot.lean",
+      "sha256": "b0a76ab4a8c4f749f77c245e1a0c10d2ce1117fe5f5c89a2dfff3033c05780ee",
+      "imports": [
+        "SparseWindowCore"
+      ]
+    },
+    {
       "name": "CompactBands",
       "path": "research/math-fleet/workers/w854/rank/compact/CompactBands.lean",
       "sha256": "c306c10e5d95dc4772949e84a8bb84f7044801cd44ad9b352e1843dc26082e34",
@@ -114,5 +154,17 @@
     51187403,
     330342688,
     590237761
-  ]
+  ],
+  "symbolic_origin": {
+    "origin": 47042525,
+    "width": 341,
+    "original_full_run": 47661408430,
+    "early_bootstrap_three_prime_values": [
+      90991,
+      121733,
+      131039
+    ],
+    "original_lower_bounds": 12,
+    "evidence": "rank/fixed-cut/symbolic-origin-pilot.json"
+  }
 }

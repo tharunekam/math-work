@@ -1,4 +1,4 @@
-name: Calibrate the W854 sparse-anchor mask and semiprime witnesses
+name: Check the W854 symbolic-origin window, three prime counts and fixed-cut witnesses
 on:
   push:
     branches: [research/math-fleet/w854]
@@ -7,17 +7,32 @@ on:
       - research/math-fleet/workers/w854/rank/fixed-cut/control-map.json
 permissions:
   contents: write
-  actions: read
+  actions: write
 jobs:
   check:
     runs-on: windows-2025
     timeout-minutes: 130
     env:
       PYTHONUTF8: "1"
-      BASE: 1f3de6581aad174c5a4a61ad2a747cef736f5e57
+      BASE: c0f696c34b97640f20bc3071145b880208f88533
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
     steps:
+      - name: Retire the superseded control map only while unallocated
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          endpoint="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/47688281650"
+          original=json.loads(subprocess.check_output(["gh","api",endpoint]))
+          if (original["head_sha"]=="39eca6702ccddfa84f096b6afa3f24dfc03d9ef5"
+              and original["head_branch"]=="research/math-fleet/w854"
+              and original["path"]==".github/workflows/w854-fixed-cut-controls.yml"
+              and original["status"]=="queued"):
+              subprocess.run(["gh","api","--method","POST",endpoint+"/cancel"],check=False)
+          PY
       - name: Preserve exact checked source bytes
         shell: pwsh
         run: git config --global core.autocrlf false
