@@ -1,0 +1,111 @@
+name: W117 verify exact historical terminal 1846
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-v9-terminal1846.yml']
+permissions:
+  contents: write
+concurrency:
+  group: w117-v9-terminal1846
+  cancel-in-progress: false
+env:
+  MATH_DIR: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+  SOURCE_COMMIT: 0e38ae332a8d2250b13a6a5b3521591a298d0a9d
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0e38ae332a8d2250b13a6a5b3521591a298d0a9d
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify source identity and canonical lane
+        run: |
+          set -euo pipefail
+          cd evidence
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(git hash-object "$MATH_DIR/verification/v9-kernels/V9Terminal1846.lean")" = 3121c9308122e2fd5f3ca28062e79082946285dd
+          git fetch --quiet --no-tags --depth=1 origin agent-operations
+          git show FETCH_HEAD:research/agent-operations/CONTROL.json > "$RUNNER_TEMP/w117-v9-control.json"
+          python3 - "$RUNNER_TEMP/w117-v9-control.json" <<'PY'
+          import json,pathlib,sys
+          task=json.loads(pathlib.Path(sys.argv[1]).read_text())["tasks"]["lefttosolve:Green14.W_3_17.R1.H1.R1.H4"]
+          assert task['run_id']=='green17-h4-cont-3a5d' and task['phase']=='work'
+          PY
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake exe cache get Mathlib.Tactic
+      - name: Ordinary kernel check and actual standard-axiom receipt
+        run: |
+          set -euo pipefail
+          math="$PWD/evidence/$MATH_DIR"
+          out="$RUNNER_TEMP/w117-v9-receipts"
+          mkdir -p "$out"
+          cp "$math/"{KernelBridge,ResidualCases}.lean "$math/coverage/CaseTree.lean" "$math/sparse/SparseCore.lean" formal/
+          cp "$math/frontier/historical-cover/HistoricalMultiCore.lean" "$math/verification/v9-kernels/V9Terminal1846.lean" formal/
+          cd formal
+          for module in KernelBridge ResidualCases CaseTree SparseCore HistoricalMultiCore; do
+            lake env bash -c 'export LEAN_PATH="$PWD:${LEAN_PATH:-}"; lean -DwarningAsError=true -o "$1.olean" "$1.lean"' _ "$module"
+          done
+          module=V9Terminal1846
+          report="$out/$module.receipt"
+          echo "worker=$SOURCE_COMMIT dependency=9097e2f90e66d2f6244209cb1c07f7120d17ec53 run=$GITHUB_RUN_ID" > "$report"
+          lean --version >> "$report"
+          printf '%s\n' "lake env bash -c 'export LEAN_PATH=\$PWD:\${LEAN_PATH:-}; lean -DwarningAsError=true -o $module.olean $module.lean'" >> "$report"
+          lake env bash -c 'export LEAN_PATH="$PWD:${LEAN_PATH:-}"; lean -DwarningAsError=true -o "$1.olean" "$1.lean"' _ "$module" 2>&1 | tee -a "$report"
+          python3 "$math/sparse/check_axioms.py" "$report" excludes
+          sha256sum "$module.lean" "$module.olean" >> "$report"
+          echo exit_status=0 >> "$report"
+      - name: Preserve accepted receipt on existing branch without force
+        if: always()
+        run: |
+          set -euo pipefail
+          cd evidence
+          f="$RUNNER_TEMP/w117-v9-receipts/V9Terminal1846.receipt"
+          test -f "$f" || exit 0
+          grep -qx exit_status=0 "$f" || exit 0
+          dest="$MATH_DIR/verification/v9-kernels"
+          branch=refs/heads/research/math-fleet/w117
+          export GIT_INDEX_FILE="$RUNNER_TEMP/w117-v9-receipt-index"
+          for attempt in {1..12}; do
+            git fetch --quiet --no-tags --depth=1 origin "$branch"
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+            test "$(git rev-parse "$parent:$dest/V9Terminal1846.lean")" = 3121c9308122e2fd5f3ca28062e79082946285dd
+            blob=$(git hash-object -w "$f")
+            target="$dest/V9Terminal1846.receipt"
+            if old=$(git rev-parse --verify "$parent:$target" 2>/dev/null); then
+              test "$old" = "$blob"
+              exit 0
+            fi
+            git update-index --add --cacheinfo "100644,$blob,$target"
+            tree=$(git write-tree)
+            commit=$(git -c user.name='Math Fleet W117' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$parent" -m 'W117: preserve actual ordinary Lean terminal 1846 receipt')
+            if git push --quiet origin "$commit:$branch"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-v9-terminal1846
+          path: ${{ runner.temp }}/w117-v9-receipts/
+          retention-days: 30
