@@ -87,11 +87,22 @@ def stage(workspace):
             raise SystemExit(proc.returncode)
 
 def check(workspace):
-    results = workspace/"results"
-    canonical = workspace/"canonical"
-    env = dict(os.environ,OMA_FC=str(workspace/"formal"))
-    outcomes = []
-    for name in FILES:
+    results = workspace / "results"
+    canonical = workspace / "canonical"
+    fallback = Path(__file__).resolve().parents[1] / "fallback"
+    sys.path.insert(0, str(fallback))
+    from per_file_stock import publish
+
+    accepted = json.loads((fallback / "verification/47618053519-1-product-R1.json").read_text(encoding="utf-8"))
+    original = accepted["stock_output"]
+    if (original["file"] != PREREQUISITE or original["exit"] != 0 or original["verdict"]["verdict"] != "accepted"
+        or accepted["worker_blob"] != "a85f570615805b4f734d39b1c2969d3d8f81d114"
+        or git(canonical, "rev-parse", "HEAD:" + PREREQUISITE) != accepted["worker_blob"]):
+        raise ValueError("the clean prerequisite is not the exact stock-accepted finite43 reduction")
+    env = {key: value for key, value in os.environ.items() if key not in {"GH_TOKEN", "GITHUB_TOKEN"}}
+    env["OMA_FC"] = str(workspace / "formal")
+    outcomes = [original]
+    for index, name in enumerate(FILES[1:], start=1):
         basename = Path(name).name
         verdict = results/("verdict-"+basename+".json")
         args = ["bash","tools/check.sh",name,str(verdict)]
@@ -103,6 +114,21 @@ def check(workspace):
         (results/("exit-"+basename+".txt")).write_text(str(proc.returncode)+"\n")
         data = json.loads(verdict.read_text()) if verdict.exists() else {"verdict":"fault"}
         outcomes.append({"file":name,"exit":proc.returncode,"verdict":data})
+        payload = {
+            "file": name, "source_blob": git(canonical, "rev-parse", "HEAD:" + name),
+            "source_commit": os.environ["GITHUB_SHA"], "source_path": os.environ["WORKER"] + "/" + name,
+            "candidate_commit": git(canonical, "rev-parse", "HEAD"),
+            "candidate_tree": git(canonical, "rev-parse", "HEAD^{tree}"),
+            "canonical": os.environ["BASE"], "formal": os.environ["FCPIN"], "mathlib": os.environ["MATHPIN"],
+            "clean_diff": git(canonical, "diff", "--name-status", "HEAD^", "HEAD"),
+            "lean": (results / "lean-version.txt").read_text(encoding="utf-8").strip(),
+            "argv": args, "exit": proc.returncode, "verdict": data, "run": os.environ["GITHUB_RUN_ID"],
+            "stdout": (results / ("stdout-" + basename + ".txt")).read_text(encoding="utf-8"),
+            "stderr": (results / ("stderr-" + basename + ".txt")).read_text(encoding="utf-8"),
+            "prerequisite_stock": {"source_blob": accepted["worker_blob"], "run": accepted["run_id"]},
+        }
+        filename = f"{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}-file-{index}.json"
+        publish(os.environ["WORKER"] + "/verification/" + filename, payload)
         print(json.dumps(outcomes[-1]),flush=True)
         if name.startswith("reductions/") and (proc.returncode or data.get("verdict") != "accepted"):
             break

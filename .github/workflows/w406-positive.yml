@@ -651,6 +651,10 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w406/positive/prime47/
             /research/math-fleet/workers/w406/positive/fallback/reductions/
+            /research/math-fleet/workers/w406/positive/fallback/per_file_stock.py
+            /research/math-fleet/workers/w406/positive/fallback/check_fallback.py
+            /research/math-fleet/workers/w406/positive/fallback/warm_imports.py
+            /research/math-fleet/workers/w406/positive/fallback/verification/47618053519-1-product-R1.json
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - name: Read the upstream checker and the registered reduction chain
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -697,7 +701,12 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
-      - name: Run the untouched stock checker on the prerequisite and four continuation files
+      - name: Prebuild the unchanged canonical ancestors of the accepted prerequisite
+        shell: bash
+        run: python3 "work/$WORKER/../fallback/warm_imports.py" "$GITHUB_WORKSPACE"
+      - name: Check each continuation and immediately preserve the untouched stock verdict
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 "work/$WORKER/check_prime47.py" check "$GITHUB_WORKSPACE"
       - name: Commit the checker evidence to the claimed worker
         if: always() && hashFiles('results/verdict.json') != ''
