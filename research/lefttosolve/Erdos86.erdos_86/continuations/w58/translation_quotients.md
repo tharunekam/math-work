@@ -66,6 +66,8 @@ p\le\frac{1+\beta_s}{2}+L_sD_0,\qquad
 \]
 Thus \(D_0\to0\) under any sequence of axis labellings implies \(\limsup p\le1/2\). In addition, a random through-axis plane then has vanishing probability of retaining the tested edge at both ends of the four-bit translate. At density tending to one half, \(D_1\to1\).
 
+The relation \(p=D_1/2\) is sharp for every limiting \(D_1\in[0,1]\). Choose \(k\) of the \(n\) directions and retain in each selected direction \(i\) exactly the edges whose bits off \(i\) have odd parity. Other rows are empty. Two selected rows switch across one another, so every square misses an edge. Four-coordinate flips avoiding \(i\) preserve that row, while a through-axis four-flip toggles it. Thus \(D_0=0,\ D_1=k/n,\ p=k/(2n)\) exactly.
+
 First suppose \(r=s\), write \(m=2^s\), and use the code
 \[
 K=\{z:\ |z|\text{ is even},\ \sum_{j:z_j=1}j=0\},\qquad
