@@ -20,7 +20,7 @@ function attest(record,artifact,job,log){
   return {...record,size_in_bytes:artifact.size_in_bytes,job_name:job.name};
 }
 function complete(records,required){
-  const names=records.map(x=>x.name==="w50-original-six-interval-universal-kernel"?"w50-kept-six-classification":x.name);
+  const names=records.map(x=>["w50-original-six-interval-universal-kernel","w50-git-111-traditional-and-modular"].includes(x.name)?"w50-kept-six-classification":x.name);
   if(new Set(names).size!==names.length||new Set(records.map(x=>x.id)).size!==records.length)throw Error("duplicate artifact");
   if(names.some(n=>!required.includes(n)))throw Error("unexpected artifact name");
   const missing=required.filter(n=>!names.includes(n));

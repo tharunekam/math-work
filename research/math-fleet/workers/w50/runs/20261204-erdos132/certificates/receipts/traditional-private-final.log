@@ -1,0 +1,421 @@
+﻿2026-12-06T03:41:44.0976584Z Current runner version: '2.338.2'
+2026-12-06T03:41:44.1011695Z ##[group]Runner Image Provisioner
+2026-12-06T03:41:44.1012935Z Hosted Compute Agent
+2026-12-06T03:41:44.1013584Z Version: 20261111.635
+2026-12-06T03:41:44.1014272Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T03:41:44.1015325Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T03:41:44.1016107Z Worker ID: {917d2e58-3559-43dd-80a6-0edf97a59fa3}
+2026-12-06T03:41:44.1016916Z Region: centralus
+2026-12-06T03:41:44.1017554Z Cloud: Azure
+2026-12-06T03:41:44.1018149Z ##[endgroup]
+2026-12-06T03:41:44.1020760Z ##[group]Operating System
+2026-12-06T03:41:44.1021473Z Ubuntu
+2026-12-06T03:41:44.1022261Z 24.04.5
+2026-12-06T03:41:44.1022828Z LTS
+2026-12-06T03:41:44.1023481Z ##[endgroup]
+2026-12-06T03:41:44.1024261Z ##[group]Runner Image
+2026-12-06T03:41:44.1024933Z Image: ubuntu-24.04-arm
+2026-12-06T03:41:44.1025674Z Version: 20261129.199.1
+2026-12-06T03:41:44.1027242Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261129.199/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-06T03:41:44.1029001Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261129.199
+2026-12-06T03:41:44.1029971Z ##[endgroup]
+2026-12-06T03:41:44.1032035Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T03:41:44.1035403Z Contents: read
+2026-12-06T03:41:44.1036062Z Metadata: read
+2026-12-06T03:41:44.1036857Z ##[endgroup]
+2026-12-06T03:41:44.1040589Z Secret source: Actions
+2026-12-06T03:41:44.1041852Z Cache mode: write
+2026-12-06T03:41:44.1042940Z Prepare workflow directory
+2026-12-06T03:41:44.1475761Z Prepare all required actions
+2026-12-06T03:41:44.1554077Z Getting action download info
+2026-12-06T03:41:44.4186919Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T03:41:44.5889189Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-06T03:41:44.9426886Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T03:41:45.3042154Z Complete job name: traditional
+2026-12-06T03:41:45.4127631Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T03:41:45.4129444Z with:
+2026-12-06T03:41:45.4130596Z   persist-credentials: false
+2026-12-06T03:41:45.4132295Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+cleanup/issue84-divisor-density-proof-review/checker
+
+2026-12-06T03:41:45.4134179Z   repository: tharunekam/math-work
+2026-12-06T03:41:45.4138330Z   token: ***
+2026-12-06T03:41:45.4139038Z   ssh-strict: true
+2026-12-06T03:41:45.4139650Z   ssh-user: git
+2026-12-06T03:41:45.4140443Z   clean: true
+2026-12-06T03:41:45.4141295Z   sparse-checkout-cone-mode: true
+2026-12-06T03:41:45.4142099Z   fetch-depth: 1
+2026-12-06T03:41:45.4142885Z   fetch-tags: false
+2026-12-06T03:41:45.4143534Z   show-progress: true
+2026-12-06T03:41:45.4144201Z   lfs: false
+2026-12-06T03:41:45.4144945Z   submodules: false
+2026-12-06T03:41:45.4145624Z   set-safe-directory: true
+2026-12-06T03:41:45.4146531Z   allow-unsafe-pr-checkout: false
+2026-12-06T03:41:45.4147881Z ##[endgroup]
+2026-12-06T03:41:45.5131789Z Syncing repository: tharunekam/math-work
+2026-12-06T03:41:45.5134387Z ##[group]Getting Git version info
+2026-12-06T03:41:45.5135556Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-06T03:41:45.5137082Z [command]/usr/bin/git version
+2026-12-06T03:41:45.5217444Z git version 2.56.1
+2026-12-06T03:41:45.5238446Z ##[endgroup]
+2026-12-06T03:41:45.5256087Z Temporarily overriding HOME='/home/runner/work/_temp/e486b0bb-ae39-4e42-9111-278c68cb0735' before making global git config changes
+2026-12-06T03:41:45.5258106Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:41:45.5261082Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T03:41:45.5302579Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-06T03:41:45.5307294Z ##[group]Initializing the repository
+2026-12-06T03:41:45.5312731Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-06T03:41:45.5450317Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T03:41:45.5451578Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T03:41:45.5453003Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T03:41:45.5454324Z hint: call:
+2026-12-06T03:41:45.5454987Z hint:
+2026-12-06T03:41:45.5455808Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T03:41:45.5456617Z hint:
+2026-12-06T03:41:45.5457528Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T03:41:45.5458591Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T03:41:45.5459488Z hint:
+2026-12-06T03:41:45.5460617Z hint: 	git branch -m <name>
+2026-12-06T03:41:45.5461366Z hint:
+2026-12-06T03:41:45.5462315Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T03:41:45.5463586Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-06T03:41:45.5465987Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T03:41:45.5521683Z ##[endgroup]
+2026-12-06T03:41:45.5522924Z ##[group]Disabling automatic garbage collection
+2026-12-06T03:41:45.5524645Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T03:41:45.5558425Z ##[endgroup]
+2026-12-06T03:41:45.5559522Z ##[group]Setting up auth
+2026-12-06T03:41:45.5564767Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:41:45.5594087Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:41:45.5973226Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:41:45.6004100Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:41:45.6229788Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:41:45.6263535Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:41:45.6485074Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T03:41:45.6533030Z ##[endgroup]
+2026-12-06T03:41:45.6534493Z ##[group]Fetching the repository
+2026-12-06T03:41:45.6542113Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +385499fdce772ede8df7d08b1eae1c8d809a4dc8:refs/remotes/origin/evidence/w50-erdos132-triangle-join-20261205-0840
+2026-12-06T03:41:46.0225518Z From https://github.com/tharunekam/math-work
+2026-12-06T03:41:46.0228514Z  * [new ref]         385499fdce772ede8df7d08b1eae1c8d809a4dc8 -> origin/evidence/w50-erdos132-triangle-join-20261205-0840
+2026-12-06T03:41:46.0233242Z ##[endgroup]
+2026-12-06T03:41:46.0234781Z ##[group]Determining the checkout info
+2026-12-06T03:41:46.0236648Z ##[endgroup]
+2026-12-06T03:41:46.0238349Z ##[group]Setting up sparse checkout
+2026-12-06T03:41:46.0242178Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132/certificates research/math-fleet/workers/w50/runs/20261204-erdos132/checks cleanup/issue84-divisor-density-proof-review/checker
+2026-12-06T03:41:46.0282434Z ##[endgroup]
+2026-12-06T03:41:46.0284031Z ##[group]Checking out the ref
+2026-12-06T03:41:46.0287429Z [command]/usr/bin/git checkout --progress --force -B evidence/w50-erdos132-triangle-join-20261205-0840 refs/remotes/origin/evidence/w50-erdos132-triangle-join-20261205-0840
+2026-12-06T03:41:48.3725430Z Updating files:   0% (1/657)
+2026-12-06T03:41:48.3727789Z Updating files:   1% (7/657)
+2026-12-06T03:41:48.3731093Z Updating files:   2% (14/657)
+2026-12-06T03:41:48.3733859Z Updating files:   3% (20/657)
+2026-12-06T03:41:48.3735945Z Updating files:   4% (27/657)
+2026-12-06T03:41:48.3746648Z Updating files:   5% (33/657)
+2026-12-06T03:41:48.3749273Z Updating files:   6% (40/657)
+2026-12-06T03:41:48.3754427Z Updating files:   7% (46/657)
+2026-12-06T03:41:48.3756163Z Updating files:   8% (53/657)
+2026-12-06T03:41:48.3758233Z Updating files:   9% (60/657)
+2026-12-06T03:41:48.3760572Z Updating files:  10% (66/657)
+2026-12-06T03:41:48.3762511Z Updating files:  11% (73/657)
+2026-12-06T03:41:48.3764356Z Updating files:  12% (79/657)
+2026-12-06T03:41:48.3766129Z Updating files:  13% (86/657)
+2026-12-06T03:41:48.3768342Z Updating files:  14% (92/657)
+2026-12-06T03:41:48.3782163Z Updating files:  15% (99/657)
+2026-12-06T03:41:48.3782745Z Updating files:  16% (106/657)
+2026-12-06T03:41:48.3783145Z Updating files:  17% (112/657)
+2026-12-06T03:41:48.4017073Z Updating files:  18% (119/657)
+2026-12-06T03:41:48.4155230Z Updating files:  19% (125/657)
+2026-12-06T03:41:48.4293630Z Updating files:  20% (132/657)
+2026-12-06T03:41:48.4524164Z Updating files:  21% (138/657)
+2026-12-06T03:41:48.5564579Z Updating files:  22% (145/657)
+2026-12-06T03:41:48.6390810Z Updating files:  23% (152/657)
+2026-12-06T03:41:48.6446894Z Updating files:  24% (158/657)
+2026-12-06T03:41:48.6637029Z Updating files:  25% (165/657)
+2026-12-06T03:41:48.6641869Z Updating files:  26% (171/657)
+2026-12-06T03:41:48.6644104Z Updating files:  27% (178/657)
+2026-12-06T03:41:48.6646395Z Updating files:  28% (184/657)
+2026-12-06T03:41:48.6648900Z Updating files:  29% (191/657)
+2026-12-06T03:41:48.6654172Z Updating files:  30% (198/657)
+2026-12-06T03:41:48.6656204Z Updating files:  31% (204/657)
+2026-12-06T03:41:48.6658310Z Updating files:  32% (211/657)
+2026-12-06T03:41:48.6660973Z Updating files:  33% (217/657)
+2026-12-06T03:41:48.6663111Z Updating files:  34% (224/657)
+2026-12-06T03:41:48.6665874Z Updating files:  35% (230/657)
+2026-12-06T03:41:48.6667840Z Updating files:  36% (237/657)
+2026-12-06T03:41:48.6669577Z Updating files:  37% (244/657)
+2026-12-06T03:41:48.6672211Z Updating files:  38% (250/657)
+2026-12-06T03:41:48.6678887Z Updating files:  39% (257/657)
+2026-12-06T03:41:48.6682496Z Updating files:  40% (263/657)
+2026-12-06T03:41:48.6685475Z Updating files:  41% (270/657)
+2026-12-06T03:41:48.6693453Z Updating files:  42% (276/657)
+2026-12-06T03:41:48.6696217Z Updating files:  43% (283/657)
+2026-12-06T03:41:48.6698386Z Updating files:  44% (290/657)
+2026-12-06T03:41:48.6700420Z Updating files:  45% (296/657)
+2026-12-06T03:41:48.6701960Z Updating files:  46% (303/657)
+2026-12-06T03:41:48.6703804Z Updating files:  47% (309/657)
+2026-12-06T03:41:48.6707188Z Updating files:  48% (316/657)
+2026-12-06T03:41:48.6709243Z Updating files:  49% (322/657)
+2026-12-06T03:41:48.6711319Z Updating files:  50% (329/657)
+2026-12-06T03:41:48.6713794Z Updating files:  51% (336/657)
+2026-12-06T03:41:48.6717973Z Updating files:  52% (342/657)
+2026-12-06T03:41:48.6719582Z Updating files:  53% (349/657)
+2026-12-06T03:41:48.6721360Z Updating files:  54% (355/657)
+2026-12-06T03:41:48.6772545Z Updating files:  55% (362/657)
+2026-12-06T03:41:48.6784590Z Updating files:  56% (368/657)
+2026-12-06T03:41:48.6827336Z Updating files:  57% (375/657)
+2026-12-06T03:41:48.6829454Z Updating files:  58% (382/657)
+2026-12-06T03:41:48.6838499Z Updating files:  59% (388/657)
+2026-12-06T03:41:48.6867551Z Updating files:  60% (395/657)
+2026-12-06T03:41:48.6900619Z Updating files:  61% (401/657)
+2026-12-06T03:41:48.6923464Z Updating files:  62% (408/657)
+2026-12-06T03:41:48.6935735Z Updating files:  63% (414/657)
+2026-12-06T03:41:48.6965524Z Updating files:  64% (421/657)
+2026-12-06T03:41:48.6976824Z Updating files:  65% (428/657)
+2026-12-06T03:41:48.6996019Z Updating files:  66% (434/657)
+2026-12-06T03:41:48.7008057Z Updating files:  67% (441/657)
+2026-12-06T03:41:48.7013749Z Updating files:  68% (447/657)
+2026-12-06T03:41:48.7016241Z Updating files:  69% (454/657)
+2026-12-06T03:41:48.7023093Z Updating files:  70% (460/657)
+2026-12-06T03:41:48.7033760Z Updating files:  71% (467/657)
+2026-12-06T03:41:48.7043505Z Updating files:  72% (474/657)
+2026-12-06T03:41:48.7059064Z Updating files:  73% (480/657)
+2026-12-06T03:41:48.7061385Z Updating files:  74% (487/657)
+2026-12-06T03:41:48.7062852Z Updating files:  75% (493/657)
+2026-12-06T03:41:48.7067353Z Updating files:  76% (500/657)
+2026-12-06T03:41:48.7082236Z Updating files:  77% (506/657)
+2026-12-06T03:41:48.7086518Z Updating files:  78% (513/657)
+2026-12-06T03:41:48.7088322Z Updating files:  79% (520/657)
+2026-12-06T03:41:48.7101269Z Updating files:  80% (526/657)
+2026-12-06T03:41:48.7107247Z Updating files:  81% (533/657)
+2026-12-06T03:41:48.7110191Z Updating files:  82% (539/657)
+2026-12-06T03:41:48.7112279Z Updating files:  83% (546/657)
+2026-12-06T03:41:48.7115284Z Updating files:  84% (552/657)
+2026-12-06T03:41:48.7117649Z Updating files:  85% (559/657)
+2026-12-06T03:41:48.7119153Z Updating files:  86% (566/657)
+2026-12-06T03:41:48.7121345Z Updating files:  87% (572/657)
+2026-12-06T03:41:48.7130504Z Updating files:  88% (579/657)
+2026-12-06T03:41:48.7131492Z Updating files:  89% (585/657)
+2026-12-06T03:41:48.7136477Z Updating files:  90% (592/657)
+2026-12-06T03:41:48.7138346Z Updating files:  91% (598/657)
+2026-12-06T03:41:48.7140400Z Updating files:  92% (605/657)
+2026-12-06T03:41:48.7142305Z Updating files:  93% (612/657)
+2026-12-06T03:41:48.7151819Z Updating files:  94% (618/657)
+2026-12-06T03:41:48.7154722Z Updating files:  95% (625/657)
+2026-12-06T03:41:48.7156805Z Updating files:  96% (631/657)
+2026-12-06T03:41:48.7159740Z Updating files:  97% (638/657)
+2026-12-06T03:41:48.7161860Z Updating files:  98% (644/657)
+2026-12-06T03:41:48.7164232Z Updating files:  99% (651/657)
+2026-12-06T03:41:48.7164632Z Updating files: 100% (657/657)
+2026-12-06T03:41:48.7165101Z Updating files: 100% (657/657), done.
+2026-12-06T03:41:48.7231858Z Switched to a new branch 'evidence/w50-erdos132-triangle-join-20261205-0840'
+2026-12-06T03:41:48.7234267Z branch 'evidence/w50-erdos132-triangle-join-20261205-0840' set up to track 'origin/evidence/w50-erdos132-triangle-join-20261205-0840'.
+2026-12-06T03:41:48.7265041Z ##[endgroup]
+2026-12-06T03:41:48.7308201Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T03:41:48.7333192Z 385499fdce772ede8df7d08b1eae1c8d809a4dc8
+2026-12-06T03:41:48.7341980Z ##[group]Removing auth
+2026-12-06T03:41:48.7345734Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:41:48.7375794Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:41:48.7597810Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:41:48.7620309Z http.https://github.com/.extraheader
+2026-12-06T03:41:48.7627811Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T03:41:48.7664214Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:41:48.7889040Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:41:48.7918244Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:41:48.8135248Z ##[endgroup]
+2026-12-06T03:41:48.8367251Z ##[group]Run set -euo pipefail
+2026-12-06T03:41:48.8367839Z [36;1mset -euo pipefail[0m
+2026-12-06T03:41:48.8368534Z [36;1minstaller=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-06T03:41:48.8369573Z [36;1mecho "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c[0m
+2026-12-06T03:41:48.8370689Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1[0m
+2026-12-06T03:41:48.8371220Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-06T03:41:48.8408058Z shell: /usr/bin/bash -e {0}
+2026-12-06T03:41:48.8408446Z ##[endgroup]
+2026-12-06T03:41:48.8515208Z cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-06T03:41:48.8613275Z info: downloading installer
+2026-12-06T03:41:49.3852612Z info: default toolchain set to 'leanprover/lean4:v4.33.1'
+2026-12-06T03:41:49.4120761Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T03:41:49.4121324Z with:
+2026-12-06T03:41:49.4121780Z   pattern: w50-git-private-*
+2026-12-06T03:41:49.4122080Z   path: shards
+2026-12-06T03:41:49.4122331Z   merge-multiple: false
+2026-12-06T03:41:49.4122712Z   repository: tharunekam/math-work
+2026-12-06T03:41:49.4123012Z   run-id: 47557699978
+2026-12-06T03:41:49.4123746Z ##[endgroup]
+2026-12-06T03:41:49.5601759Z (node:2370) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T03:41:49.5603434Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T03:41:49.7635292Z Found 12 artifact(s)
+2026-12-06T03:41:49.7649273Z Filtering artifacts by pattern 'w50-git-private-*'
+2026-12-06T03:41:49.7655342Z Preparing to download the following artifacts:
+2026-12-06T03:41:49.7656426Z - w50-git-private-5386 (ID: 15958075673, Size: 15706615, Expected Digest: sha256:37eb529d9e400a48a82d6b33166d61985a0d5e7ef188c3a8fa0a494028763e38)
+2026-12-06T03:41:49.7657600Z - w50-git-private-5424 (ID: 15957591740, Size: 42288169, Expected Digest: sha256:9f26b168b168920a015158e85299acc6e2c9a9b2e76c9c8177ea160e177c4914)
+2026-12-06T03:41:49.7658593Z - w50-git-private-5415 (ID: 15956720830, Size: 23096293, Expected Digest: sha256:c2260dabbce44b0c436e12f3a7bac20b8af6b1abe6ba3d5df868b768f52f3112)
+2026-12-06T03:41:49.7659633Z - w50-git-private-5359 (ID: 15956394065, Size: 11153294, Expected Digest: sha256:cffa56aee692d583a7e2506f47d458fa764b4f77b29bd853d39f5feb62c8331b)
+2026-12-06T03:41:49.7660931Z - w50-git-private-5405 (ID: 15956383461, Size: 27983132, Expected Digest: sha256:1fc2ec65b7c83ba8889aa66b07969a7ab949f3f1dadb83d1e80d02309760b611)
+2026-12-06T03:41:49.7661936Z - w50-git-private-5434 (ID: 15956143075, Size: 15904012, Expected Digest: sha256:4b85025695aa450ce214bf6e3f7a03df98e1f8e81f023c2b65d7f2b5813a65f1)
+2026-12-06T03:41:49.7662987Z - w50-git-private-5461 (ID: 15956089039, Size: 19478032, Expected Digest: sha256:c1e4099be46b156863d2e9a0b882ec9e3a8e6bb0b52de79224ba67c39be76a2b)
+2026-12-06T03:41:49.7663967Z - w50-git-private-5396 (ID: 15956067123, Size: 19412803, Expected Digest: sha256:8b30649c6fe26ac305f44ef96d8dee28bdabc7cafda4973ef772ad901def54ad)
+2026-12-06T03:41:49.7664971Z - w50-git-private-5368 (ID: 15954972876, Size: 12730168, Expected Digest: sha256:dca85c4b5835e259d876ea407f9f00847ecfaab0f1443076e7f9385266107ac6)
+2026-12-06T03:41:49.7665998Z - w50-git-private-5452 (ID: 15954856106, Size: 24067509, Expected Digest: sha256:ef88ff3882d901bd39abbfff57b936657cd6600175ce4261e4685a1180505560)
+2026-12-06T03:41:49.7666995Z - w50-git-private-5443 (ID: 15954037663, Size: 31432127, Expected Digest: sha256:69ca2489741c45dab81b50efa6bf514a0ea599f84fbbe6a4ebd0f1903eb517ea)
+2026-12-06T03:41:49.7668007Z - w50-git-private-5377 (ID: 15953940549, Size: 22314666, Expected Digest: sha256:2fec13b6fad29a5d2e74c4c549fd8e0cb4f6cf6f3b56a1cf66a943e2e9aaa902)
+2026-12-06T03:41:49.9634864Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/e202885c-2259-8164-a8ac-523cfa800ca2/workflow-job-run-263472e4-3064-5e41-9879-5f155726e2b4/artifacts/133051b2b31f338020abe700f56b2498b48c773f6c7463f4a9ac1deba1cb0d41.zip
+2026-12-06T03:41:49.9636575Z Starting download of artifact to: /home/runner/work/math-work/math-work/shards/w50-git-private-5386
+2026-12-06T03:41:50.0272595Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/e202885c-2259-8164-a8ac-523cfa800ca2/workflow-job-run-46ec4acf-32d9-5155-a629-c19f608c8268/artifacts/0b635269f4e94f5ea26438592773e959b5bd0fbe06dd4ee4f4ec13b11a5e37c8.zip
+2026-12-06T03:41:50.0274065Z Starting download of artifact to: /home/runner/work/math-work/math-work/shards/w50-git-private-5377
+2026-12-06T03:41:50.0291935Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/e202885c-2259-8164-a8ac-523cfa800ca2/workflow-job-run-bcec46c0-37e3-5d94-a74a-8e8883da2b64/artifacts/e345527453b5e14eb2c175c5e53a57a07e1aa0249242f3e8f1899cb9588aed33.zip
+2026-12-06T03:41:50.0293515Z Starting download of artifact to: /home/runner/work/math-work/math-work/shards/w50-git-private-5359
+2026-12-06T03:41:50.0304312Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/e202885c-2259-8164-a8ac-523cfa800ca2/workflow-job-run-ef58cb61-410e-5d7e-9d50-1be71395c5a9/artifacts/17562d94e5a4a3a0199acf4289e813a1e7595cda16dfa40b895dc2157aeef71f.zip
+2026-12-06T03:41:50.0306056Z Starting download of artifact to: /home/runner/work/math-work/math-work/shards/w50-git-private-5452
+2026-12-06T03:41:50.0334846Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/e202885c-2259-8164-a8ac-523cfa800ca2/workflow-job-run-6049a57d-48d0-5325-9003-ffa43be85690/artifacts/879c7065e7b1f6fa4ad6757a806c1e828bc099c66f73bb174330e20509605381.zip
+2026-12-06T03:41:50.0336384Z Starting download of artifact to: /home/runner/work/math-work/math-work/shards/w50-git-private-5396
+2026-12-06T03:41:50.0345068Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/e202885c-2259-8164-a8ac-523cfa800ca2/workflow-job-run-16094294-3341-57db-88cd-8254207c526e/artifacts/dfa3129f12033bf6a8a137048e89a81ac4ef28f32fe8a6544f22e30481f7ccb7.zip
+2026-12-06T03:41:50.0346630Z Starting download of artifact to: /home/runner/work/math-work/math-work/shards/w50-git-private-5443
+2026-12-06T03:41:50.0401404Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/e202885c-2259-8164-a8ac-523cfa800ca2/workflow-job-run-6c862150-3476-565d-bbba-8072d2874620/artifacts/17c14571c3df75bf9acc72dd876237536ee7d581a975f6109fe3d0d99b98cd5a.zip
+2026-12-06T03:41:50.0403406Z Starting download of artifact to: /home/runner/work/math-work/math-work/shards/w50-git-private-5434
+2026-12-06T03:41:50.0415386Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/e202885c-2259-8164-a8ac-523cfa800ca2/workflow-job-run-728e3fbe-55f1-5359-b1cd-e671036b649d/artifacts/7e58f273c6532c77cbe0dd5a0d9b8a981a9ae9556709fafa1a0a2682d9f2c618.zip
+2026-12-06T03:41:50.0417257Z Starting download of artifact to: /home/runner/work/math-work/math-work/shards/w50-git-private-5415
+2026-12-06T03:41:50.0472420Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/e202885c-2259-8164-a8ac-523cfa800ca2/workflow-job-run-287dd9c5-525f-531a-bd62-78847f094653/artifacts/09daa89417c3dedf9245177ea5b4ca95c241720a0dd44a92aa670cd68aa7b477.zip
+2026-12-06T03:41:50.0473977Z Starting download of artifact to: /home/runner/work/math-work/math-work/shards/w50-git-private-5368
+2026-12-06T03:41:50.0479632Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/e202885c-2259-8164-a8ac-523cfa800ca2/workflow-job-run-de9ecf5b-59d3-5bc0-880b-756e5210986d/artifacts/71e26fbd10df678e23398054387d52397ceaf19c6c070dcee02748649c605a5b.zip
+2026-12-06T03:41:50.0486641Z Starting download of artifact to: /home/runner/work/math-work/math-work/shards/w50-git-private-5405
+2026-12-06T03:41:50.0692545Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/e202885c-2259-8164-a8ac-523cfa800ca2/workflow-job-run-a8b194a8-7274-5ae0-81a1-43aff629ee2e/artifacts/5cf45cb16f0d1b63a89c9d5ccc7bd872ed5c152f02331af2ca39212022b3c730.zip
+2026-12-06T03:41:50.0694717Z Starting download of artifact to: /home/runner/work/math-work/math-work/shards/w50-git-private-5424
+2026-12-06T03:41:50.0738809Z Redirecting to blob download url: https://productionresultssa13.blob.core.windows.net/actions-results/e202885c-2259-8164-a8ac-523cfa800ca2/workflow-job-run-42864c69-8c38-5c26-83e5-fbc69aa5f49a/artifacts/740386acf9fc6edac482212f569945d3dd8e4f78332ca5df61c80b755a91e915.zip
+2026-12-06T03:41:50.0740654Z Starting download of artifact to: /home/runner/work/math-work/math-work/shards/w50-git-private-5461
+2026-12-06T03:41:50.1688113Z (node:2370) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T03:41:52.4108457Z SHA256 digest of downloaded artifact is cffa56aee692d583a7e2506f47d458fa764b4f77b29bd853d39f5feb62c8331b
+2026-12-06T03:41:52.4109355Z Artifact download completed successfully.
+2026-12-06T03:41:52.9047251Z SHA256 digest of downloaded artifact is dca85c4b5835e259d876ea407f9f00847ecfaab0f1443076e7f9385266107ac6
+2026-12-06T03:41:52.9050402Z Artifact download completed successfully.
+2026-12-06T03:41:52.9838930Z SHA256 digest of downloaded artifact is 37eb529d9e400a48a82d6b33166d61985a0d5e7ef188c3a8fa0a494028763e38
+2026-12-06T03:41:52.9843128Z Artifact download completed successfully.
+2026-12-06T03:41:53.2462442Z SHA256 digest of downloaded artifact is 4b85025695aa450ce214bf6e3f7a03df98e1f8e81f023c2b65d7f2b5813a65f1
+2026-12-06T03:41:53.2463931Z Artifact download completed successfully.
+2026-12-06T03:41:53.6096074Z SHA256 digest of downloaded artifact is 8b30649c6fe26ac305f44ef96d8dee28bdabc7cafda4973ef772ad901def54ad
+2026-12-06T03:41:53.6097026Z Artifact download completed successfully.
+2026-12-06T03:41:53.6833115Z SHA256 digest of downloaded artifact is c1e4099be46b156863d2e9a0b882ec9e3a8e6bb0b52de79224ba67c39be76a2b
+2026-12-06T03:41:53.6834294Z Artifact download completed successfully.
+2026-12-06T03:41:53.9275413Z SHA256 digest of downloaded artifact is c2260dabbce44b0c436e12f3a7bac20b8af6b1abe6ba3d5df868b768f52f3112
+2026-12-06T03:41:53.9276441Z Artifact download completed successfully.
+2026-12-06T03:41:53.9288125Z SHA256 digest of downloaded artifact is 2fec13b6fad29a5d2e74c4c549fd8e0cb4f6cf6f3b56a1cf66a943e2e9aaa902
+2026-12-06T03:41:53.9289028Z Artifact download completed successfully.
+2026-12-06T03:41:54.0469222Z SHA256 digest of downloaded artifact is ef88ff3882d901bd39abbfff57b936657cd6600175ce4261e4685a1180505560
+2026-12-06T03:41:54.0471093Z Artifact download completed successfully.
+2026-12-06T03:41:54.3529208Z SHA256 digest of downloaded artifact is 1fc2ec65b7c83ba8889aa66b07969a7ab949f3f1dadb83d1e80d02309760b611
+2026-12-06T03:41:54.3530441Z Artifact download completed successfully.
+2026-12-06T03:41:54.4403974Z SHA256 digest of downloaded artifact is 69ca2489741c45dab81b50efa6bf514a0ea599f84fbbe6a4ebd0f1903eb517ea
+2026-12-06T03:41:54.4405832Z Artifact download completed successfully.
+2026-12-06T03:41:54.6350533Z SHA256 digest of downloaded artifact is 9f26b168b168920a015158e85299acc6e2c9a9b2e76c9c8177ea160e177c4914
+2026-12-06T03:41:54.6351866Z Artifact download completed successfully.
+2026-12-06T03:41:54.6352558Z Total of 12 artifact(s) downloaded
+2026-12-06T03:41:54.6359336Z Download artifact has finished successfully
+2026-12-06T03:41:54.6675248Z ##[group]Run set -euo pipefail
+2026-12-06T03:41:54.6675995Z [36;1mset -euo pipefail[0m
+2026-12-06T03:41:54.6676414Z [36;1mgit rev-parse HEAD[0m
+2026-12-06T03:41:54.6677302Z [36;1mpython 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/restore_retained_private_from_git.py' join verified --shards shards | tee actual.log[0m
+2026-12-06T03:41:54.6678253Z [36;1mcp actual.log verified/traditional-kernel.log[0m
+2026-12-06T03:41:54.6702689Z shell: /usr/bin/bash -e {0}
+2026-12-06T03:41:54.6703182Z ##[endgroup]
+2026-12-06T03:41:54.6763617Z 385499fdce772ede8df7d08b1eae1c8d809a4dc8
+2026-12-06T03:41:59.4815767Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-06T03:41:59.4816846Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-06T03:41:59.4817488Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-06T03:41:59.4818425Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-06T03:41:59.4819187Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-06T03:41:59.4819846Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-06T03:42:00.1621969Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+2026-12-06T03:42:06.8284519Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-06T03:42:13.6471558Z Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T03:42:13.6478122Z acbc3890959a2d19766b64cb4519c3d2f07e67aeb5b1783b435ead3cce29d5d1 RetainedSixClassification.lean
+2026-12-06T03:42:13.6479903Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/verified/source -o /home/runner/work/math-work/math-work/verified/imports/tmpkays0nbd/RetainedSixClassification.olean /home/runner/work/math-work/math-work/verified/source/RetainedSixClassification.lean
+2026-12-06T03:42:14.0184512Z 'Erdos132.Coverage.RetainedSixClassification.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T03:42:14.0428289Z Axiom audit passed for RetainedSixClassification.lean
+2026-12-06T03:42:14.0434080Z 1 source modules passed; exit status 0
+2026-12-06T03:42:14.0833789Z Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T03:42:14.0837063Z 0a6c1f85b343caf152a7e79d3d05b8ef6f59ef09f0f34798b4984eeb2901f283 RetainedSixIsolated.lean
+2026-12-06T03:42:14.0838659Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/verified/source -o /home/runner/work/math-work/math-work/verified/imports/tmp7nmnk_lz/RetainedSixIsolated.olean /home/runner/work/math-work/math-work/verified/source/RetainedSixIsolated.lean
+2026-12-06T03:42:14.3704012Z 'Erdos132.Coverage.RetainedSixIsolated.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T03:42:14.3948884Z Axiom audit passed for RetainedSixIsolated.lean
+2026-12-06T03:42:14.3954521Z 1 source modules passed; exit status 0
+2026-12-06T03:42:14.3973933Z Universal theorem and its isolated re-import passed for every retained root; exit status 0
+2026-12-06T03:42:17.3325095Z Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T03:42:17.3326691Z 9dcff0e8131013f0740c509be8d856360b627701828852be00c9ff805ba3c5c9 GitTraditionalRetained.lean
+2026-12-06T03:42:17.3328306Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/verified/traditional -o /home/runner/work/math-work/math-work/verified/traditional/tmpkcaux321/GitTraditionalRetained.olean /home/runner/work/math-work/math-work/verified/traditional/GitTraditionalRetained.lean
+2026-12-06T03:42:18.2677736Z 'Erdos132.Coverage.GitTraditionalRetained.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T03:42:18.2904774Z Axiom audit passed for GitTraditionalRetained.lean
+2026-12-06T03:42:18.2909087Z 1 source modules passed; exit status 0
+2026-12-06T03:42:19.1401626Z 1955 replayed private modules and 7893 archived Lean object facets; legacy import passed, exit status 0
+2026-12-06T03:42:19.1818539Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T03:42:19.1819302Z with:
+2026-12-06T03:42:19.1819782Z   name: w50-git-111-traditional-and-modular
+2026-12-06T03:42:19.1820773Z   path: verified/
+2026-12-06T03:42:19.1821175Z   retention-days: 21
+2026-12-06T03:42:19.1821589Z   if-no-files-found: error
+2026-12-06T03:42:19.1821983Z   compression-level: 6
+2026-12-06T03:42:19.1822811Z   overwrite: false
+2026-12-06T03:42:19.1823216Z   include-hidden-files: false
+2026-12-06T03:42:19.1823616Z ##[endgroup]
+2026-12-06T03:42:19.3335145Z (node:2429) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T03:42:19.3336081Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T03:42:20.4724605Z With the provided path, there will be 11832 files uploaded
+2026-12-06T03:42:20.4731514Z Artifact name is valid!
+2026-12-06T03:42:20.4732190Z Root directory input is valid!
+2026-12-06T03:42:20.8375928Z Beginning upload of artifact content to blob storage
+2026-12-06T03:42:21.7990355Z (node:2429) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T03:42:22.2829011Z Uploaded bytes 8388608
+2026-12-06T03:42:22.8718634Z Uploaded bytes 16777216
+2026-12-06T03:42:23.8509000Z Uploaded bytes 25165824
+2026-12-06T03:42:25.1001558Z Uploaded bytes 33554432
+2026-12-06T03:42:26.1182271Z Uploaded bytes 41943040
+2026-12-06T03:42:27.1526193Z Uploaded bytes 50331648
+2026-12-06T03:42:28.0340928Z Uploaded bytes 58720256
+2026-12-06T03:42:28.8984654Z Uploaded bytes 67108864
+2026-12-06T03:42:29.8998277Z Uploaded bytes 75497472
+2026-12-06T03:42:30.8420568Z Uploaded bytes 83886080
+2026-12-06T03:42:31.8347720Z Uploaded bytes 92274688
+2026-12-06T03:42:32.7566444Z Uploaded bytes 100663296
+2026-12-06T03:42:33.7119707Z Uploaded bytes 109051904
+2026-12-06T03:42:34.6392339Z Uploaded bytes 117440512
+2026-12-06T03:42:35.4869217Z Uploaded bytes 125829120
+2026-12-06T03:42:36.4336423Z Uploaded bytes 134217728
+2026-12-06T03:42:37.3422675Z Uploaded bytes 142606336
+2026-12-06T03:42:38.2332984Z Uploaded bytes 150994944
+2026-12-06T03:42:39.0893178Z Uploaded bytes 159383552
+2026-12-06T03:42:39.9877813Z Uploaded bytes 167772160
+2026-12-06T03:42:40.8617281Z Uploaded bytes 176160768
+2026-12-06T03:42:41.7471089Z Uploaded bytes 184549376
+2026-12-06T03:42:42.6158504Z Uploaded bytes 192937984
+2026-12-06T03:42:43.4721232Z Uploaded bytes 201326592
+2026-12-06T03:42:44.3975448Z Uploaded bytes 209715200
+2026-12-06T03:42:45.2703443Z Uploaded bytes 218103808
+2026-12-06T03:42:46.2063536Z Uploaded bytes 226492416
+2026-12-06T03:42:47.0296799Z Uploaded bytes 234881024
+2026-12-06T03:42:47.9116847Z Uploaded bytes 243269632
+2026-12-06T03:42:48.7441216Z Uploaded bytes 251658240
+2026-12-06T03:42:49.6168535Z Uploaded bytes 260046848
+2026-12-06T03:42:50.4472254Z Uploaded bytes 268435456
+2026-12-06T03:42:51.4074038Z Uploaded bytes 276824064
+2026-12-06T03:42:52.2291333Z Uploaded bytes 285212672
+2026-12-06T03:42:53.1014844Z Uploaded bytes 293601280
+2026-12-06T03:42:53.9821753Z Uploaded bytes 301989888
+2026-12-06T03:42:56.5164481Z Uploaded bytes 310277832
+2026-12-06T03:42:56.5591835Z Finished uploading artifact content to blob storage!
+2026-12-06T03:42:56.5592522Z SHA256 digest of uploaded artifact zip is e4bb9ce4fc1a7df07d7e03a7aa637c19a0f5931c318299d65d5aa4425f8b5aed
+2026-12-06T03:42:56.5593883Z Finalizing artifact upload
+2026-12-06T03:42:56.9623797Z Artifact w50-git-111-traditional-and-modular.zip successfully finalized. Artifact ID 15967884657
+2026-12-06T03:42:56.9624721Z Artifact w50-git-111-traditional-and-modular has been successfully uploaded! Final size is 310277832 bytes. Artifact ID is 15967884657
+2026-12-06T03:42:56.9633202Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47557699978/artifacts/15967884657
+2026-12-06T03:42:57.0127933Z Post job cleanup.
+2026-12-06T03:42:57.0910538Z [command]/usr/bin/git version
+2026-12-06T03:42:57.0949073Z git version 2.56.1
+2026-12-06T03:42:57.0986712Z Temporarily overriding HOME='/home/runner/work/_temp/93c4376c-da6d-453f-ab3d-541c63c7f277' before making global git config changes
+2026-12-06T03:42:57.0987558Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:42:57.0992501Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T03:42:57.1033306Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:42:57.1070255Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:42:57.1300427Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:42:57.1338226Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:42:57.1575192Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:42:57.1607892Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:42:57.1999206Z Cleaning up orphan processes
+2026-12-06T03:42:57.2414871Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

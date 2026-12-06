@@ -11,6 +11,7 @@ import tarfile
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 from w50_inventory import verify_inventory
+from restore_traditional_retained_slot import install as install_traditional
 
 REPO = "tharunekam/math-work"
 NAMES = ["w50-realized-six-geometry", "w50-early-six-objects",
@@ -57,6 +58,7 @@ def unpack_object_tar(archive, dest):
 
 RETAINED_ORIGINAL = "w50-original-six-interval-universal-kernel"
 RETAINED_SLOT = "w50-kept-six-classification"
+RETAINED_TRADITIONAL = "w50-git-111-traditional-and-modular"
 RETAINED_SOURCES = {
     "RetainedSixClassification": "acbc3890959a2d19766b64cb4519c3d2f07e67aeb5b1783b435ead3cce29d5d1",
     "RetainedSixIsolated": "0a6c1f85b343caf152a7e79d3d05b8ef6f59ef09f0f34798b4984eeb2901f283",
@@ -64,7 +66,7 @@ RETAINED_SOURCES = {
 
 
 def slot(name):
-    return RETAINED_SLOT if name == RETAINED_ORIGINAL else name
+    return RETAINED_SLOT if name in (RETAINED_ORIGINAL, RETAINED_TRADITIONAL) else name
 
 
 def restore_original_retained(archive, dest):
@@ -118,7 +120,11 @@ def restore(record, dest, temp):
         raise ValueError(f"downloaded ZIP bytes differ for {name}")
     dest.mkdir()
     with ZipFile(zipped) as archive:
-        if name == RETAINED_ORIGINAL:
+        if name == RETAINED_TRADITIONAL:
+            location = dest / "imports"
+            modules, facets = install_traditional(zipped, location, sha)
+            print(f"Retained classifier restored with {modules} private sources and {facets} compiled facets", flush=True)
+        elif name == RETAINED_ORIGINAL:
             location = restore_original_retained(archive, dest)
         elif name == RETAINED_SLOT:
             for key in archive.namelist():
