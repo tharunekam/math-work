@@ -72,7 +72,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   for (let label = 1; inventory; label++, inventory >>= 1n) {
     if (inventory & 1n) labels.push(label);
   }
-  if (labels.length > 40) throw new Error("The subset tables support at most 40 rectangles");
+  if (labels.length > (acceptSubset ? 52 : 40)) throw new Error("Unsupported inventory size for the subset tables");
   const area = labels.reduce((total, label) => total + label * longSide(label), 0);
   if (!Number.isSafeInteger(area) || (acceptSubset ? area < width * height : area !== width * height)) throw new Error("Area mismatch");
   if (labels.some(k=>k>Math.min(width,height)||longSide(k)>Math.max(width,height)||
@@ -125,19 +125,41 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   }
 
   const tableKey = width + "/" + tileKind + "/" + mask;
-  if (lastWidthTables?.key !== tableKey) {
+  const lazyWidths = acceptSubset && count > 32;
+  if (!lazyWidths && lastWidthTables?.key !== tableKey) {
     lastWidthTables = {
       key: tableKey,
       low: widthTable(labels.slice(0, half), false),
       high: widthTable(labels.slice(half), true)
     };
   }
-  const widthLow = lastWidthTables.low;
-  const widthHigh = lastWidthTables.high;
+  // A large optional inventory visits only part of the half-mask tables.
+  // Cache the same bitset recurrence on demand, keeping memory bounded.
+  function sparseTable(scales, reverse) {
+    const zero = reverse ? (1n << BigInt(width)) : 1n;
+    const memo = new Map([[0,zero]]);
+    function get(subset) {
+      const old = memo.get(subset);
+      if (old !== undefined) return old;
+      const bit = subset & -subset;
+      const k = scales[31-Math.clz32(bit)];
+      const previous = get(subset ^ bit);
+      const short = BigInt(k), long = BigInt(longSide(k));
+      const result = reverse ? previous | (previous >> short) | (previous >> long)
+        : (previous | (previous << short) | (previous << long)) & widthMask;
+      if (memo.size >= 120000) { memo.clear(); memo.set(0,zero); }
+      memo.set(subset,result);
+      return result;
+    }
+    return get;
+  }
+  const denseTables = lastWidthTables;
+  const getLow = lazyWidths ? sparseTable(labels.slice(0,half), false) : i => denseTables.low[i];
+  const getHigh = lazyWidths ? sparseTable(labels.slice(half), true) : i => denseTables.high[i];
   function canFillWidth(remaining, gap) {
     const low = remaining & lowerMask;
     const high = Math.floor(remaining / lowerRadix);
-    return !!(widthLow[low] & (widthHigh[high] >> shifts[gap]));
+    return !!(getLow(low) & (getHigh(high) >> shifts[gap]));
   }
 
   let areaLow;
