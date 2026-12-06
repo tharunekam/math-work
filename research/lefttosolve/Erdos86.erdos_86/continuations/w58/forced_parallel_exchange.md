@@ -82,3 +82,51 @@ $$
 Pointwise the slot deficit is the least possible for producing subgraphs of those specified targets. The choices can be deterministic once the copies are given. Thus $q\to\infty$ arbitrarily slowly suffices to approximate **any already attained equal-density target law** in mean edge disagreement, with global reassignment. For an $r$-edge uniformly relabelled motif its error probability is at most $r$ times the disagreement. A strict fixed density difference enters through $\mathbb E(T-S)_+/q$ in the same construction. This comparison alone does not produce a sparse-vacancy target at the limiting optimum.
 
 Exact reassignment without deletions is also possible if the relabelling ensemble is allowed to be large and coordinated. Take one copy of each graph for every element of the full cube isometry group. Transitivity gives precisely $p|\mathrm{Isom}(Q_n)|$ occupied slots at each physical edge in either ensemble. Independent edgewise bijections between these slots yield the prescribed square-free targets exactly. The small replay checks all 87,380 source/target presence-word pairs through eight copies and 104 exact binomial inequalities.
+
+## Coordinated translations for every square-free graph with quadratic rows
+
+Let every directional indicator $f_i$ have binary algebraic degree at most two. Set $b_i=|2p_i-1|$, $B=n^{-1}\sum_i b_i$, and let $q=2^s\ge2$. There exist $q$ translations of the **original** graph and a reassignment of their physical edges into $q$ square-free children such that
+
+$$
+ v_{\rm child}\le B+\frac{1}{\sqrt{8(q-1)}}.
+$$
+
+This holds for every child, with every individual directional edge count preserved in each child. At every host edge the total number of copies containing it is preserved exactly. The translated family is indexed with multiplicity. Along any half-density quadratic sequence, the bounded-degree row theorem gives $B\to0$, so the number of copies may tend to infinity arbitrarily slowly.
+
+Write $a_i=\Pr_h[f_i(x+h)=1-f_i(x)\text{ for all }x]$. For a pair of axes let $V_{ij}$ be its vacancy and $d_{ij}=[V_{ij}-(b_i+b_j)/2]_+$. The signed two-row identity of *quadratic_vacancy_bound.md* gives
+
+$$
+ 4V_{ij}\le b_i+b_j+2^{-r_i/2}+2^{-r_j/2},
+ \qquad 2^{-r_i/2}=b_i+\sqrt{2a_i},
+$$
+
+where $r_i$ is the rank of the polar bilinear form of $f_i$. Indeed a derivative in any direction is affine, and the absolute correlation of a rank-$r_i$ quadratic with an affine sign is at most $2^{-r_i/2}$. On the radical of the polar form, the derivatives define a linear functional. If it vanishes, $a_i=0$ and the absolute bias is $2^{-r_i/2}$. Otherwise half the radical consists of antiperiods, $a_i=2^{-r_i-1}$, and the bias is zero. In particular,
+
+$
+ \max(a_i,a_j)\ge2d_{ij}^2.
+$$
+
+Choose a uniform binary linear map $L:\mathbb F_2^s\to\mathbb F_2^n$ and take the translates indexed by $L(w)$. Mark a row $i$ when the image contains an antiperiod of $f_i$. For any marked row at any physical edge, translation by the corresponding index pairs the $q$ slots into complementary values. Replace that row in child $w$ by the parity of all bits except $i$, plus the first bit of $w$ modulo two. Both row multiplicity and the individual half-density are preserved. Keep each unmarked row from its original translated parent. Every square meeting a marked direction then has exactly one retained edge in that direction. On all other axis pairs every child retains its original pair vacancy.
+
+For each row the antiperiod indicators at $L(w)$ for the $q-1$ nonzero $w$ are pairwise independent. Their sum has mean $(q-1)a_i$ and variance $(q-1)a_i(1-a_i)$. The second moment bound gives a probability at most $1/[1+(q-1)a_i]$ of missing all antiperiods, including the case $a_i=0$. Bounding the probability that a pair survives by that of its endpoint with larger $a_i$ gives
+
+$
+ \mathbb E V_{ij}^{\rm child}
+ \le \frac{b_i+b_j}{2}+\frac{d_{ij}}{1+2(q-1)d_{ij}^2}
+ \le \frac{b_i+b_j}{2}+\frac{1}{\sqrt{8(q-1)}} .
+$$
+Average over the pairs and choose a map attaining at most that mean. All children of the same map have identical pair vacancies.
+
+A sharper version follows from the finite restriction argument in *quadratic_subface_descent.md*. On any empty $ij$-square, restrict to the nonempty affine slice on which both relevant first derivatives vanish. Its codimension is at most two. The restricted indicators $f,g$ have disjoint supports and a common zero. Hence
+$
+ \mathbb E(-1)^f+\mathbb E(-1)^g=1+\mathbb E(-1)^{f+g}\ge 1/2 .
+$
+Here $f+g$ is either constantly zero or a nonconstant quadratic with absolute bias at most $1/2$. A restricted row with bias at least $1/4$ has polar rank at most four. Restoring the two dimensions adds at most four to rank. If that original row was balanced, a radical antiperiod must lie outside the direction space of the slice. Adding this vector adds no polar rank and leaves at most one further dimension to restore. Thus every vacant pair meets either an unbalanced row of rank at most eight or a balanced row of rank at most six.
+
+The former rows have $b_i\ge1/16$ and number at most $16nB$, so pairs meeting them have proportion at most $32B$. Every other vacant pair has an endpoint with $a_i\ge1/128$. Keeping the variance factor in the preceding second moment bound, the probability of missing that endpoint is at most
+$
+ \frac{1-a_i}{1+(q-2)a_i}\le\frac{127}{q+126}.
+$
+The same construction therefore gives every child vacancy at most $32B+127/(q+126)$. When $q+126>127n$, a union bound gives one map that meets all balanced rows of rank at most six. For this map each child has vacancy at most $32B$. In particular, if **every direction has density exactly one half**, this produces $q$ covered square-free children with all edge multiplicities preserved exactly, using at most the least power of two strictly larger than $127n-126$.
+
+The replay enumerates all square-free graphs on the two- and three-cubes. For two and four copies it checks every translation map, every physical edge multiplicity, every direction count and every child square, as well as the finite expectation bound. Every row on these cubes has algebraic degree at most two.

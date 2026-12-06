@@ -46,3 +46,60 @@ These facts persist with arbitrary outside bits fixed. On a restriction retainin
 For \(k/n\to\theta>1/2\), both \(x,y\ge k-n/2\) grow. The product \(xy\) is minimized by using all \(n/2\) coordinates of one set. Therefore every such face has vacancy at least \(v(H_n)(n-1)(2k-n)/[k(k-1)]\), and equality is attained. At \(\theta\le1/2\) a one-set restriction has zero vacancy and, in growing dimension, can be chosen balanced. This proves sharpness of the entire uniform tradeoff.
 
 The unrestricted argument in [Marked vacancy descent](marked_vacancy_descent.md) applies to all square-free graphs but uses a measured fluctuation and can produce much smaller face dimensions. The linear dimension guarantee here uses the degree-two row hypothesis.
+
+## Coordinated isometric copies
+
+The direction partition (2) yields three permutations of every graph in the near-half quadratic class whose common empty-square fraction tends to zero. Write \(b\le n/2\) for the smaller set size. Assign each coordinate a three-bit word. When \(b\) is even, use \(b/2\) occurrences of each of \(100,010,001\), and use \(111\) elsewhere. When \(b\) is odd, use \((b-1)/2\) occurrences of each of the three singleton words, one \(000\), and \(111\) elsewhere. Each bit position has exactly \(b\) zeros, so it specifies an axis permutation sending the smaller set to those zeros. Any pair of nonexceptional words agrees in some position, since the four odd-parity words contain no complementary pair. The common vacancies over such pairs are therefore bounded by the sum of the three within-set vacancy masses in (2). The possible exceptional coordinate affects at most \(2/n\) of the directional pairs. This gives coverage by the union of three copies. The following stronger trade certifies square-free outputs and preserves multiplicities.
+
+### A finite two-copy exchange
+
+Let \(H\) be any square-free cube graph, let \(a\) be a translation, and let \(Y\) be any set of rows satisfying \(f_i(x+a)=1-f_i(x)\) identically. In the two parents \(H,H+a\), every physical edge in a direction of \(Y\) has multiplicity one. In their two children give these rows to the full transverse parity \(P_i(x)=\sum_{j\ne i}x_j\bmod 2\) and its complement, respectively. Every other row stays with its own parent. The total multiplicity of every physical edge is preserved. Each child has exactly the original edge count in each direction since the replaced rows are balanced. Every face meeting \(Y\) has exactly one of the two parallel sides in a chosen \(Y\)-direction. Both children are square-free and these faces are covered. For directions \(i,j\notin Y\) the two child vacancy fractions equal the original \(V_{ij}\), by translation invariance of the count. In particular both children have the same vacancy.
+
+For a quadratic graph put \(b_i=|2p_i-1|,\ B=n^{-1}\sum_i b_i\). Let \(q_i\) be the fraction of translations that complement row \(i\) identically, and let \(r_i\) be the rank of its polar form. Then
+\[
+ 2^{-r_i/2}=b_i+\sqrt{2q_i}.
+\]
+Indeed, translations in the radical of the polar form, of relative size \(2^{-r_i}\), give constant first differences. Their signs form a character on that radical. The square of the mean row sign is the mean sign of a uniform first difference. Translations outside the radical contribute zero to this mean. A trivial radical character gives \(b_i=2^{-r_i/2},q_i=0\). A nontrivial one gives \(b_i=0,q_i=2^{-r_i-1}\). For every affine twist the same polar rank gives absolute bias at most \(2^{-r_i/2}\).
+
+For \(i\ne j\) the signed pair identity above now gives
+\[
+ 4V_{ij}\le 2(b_i+b_j)+\sqrt{2q_i}+\sqrt{2q_j},\qquad
+ \max(q_i,q_j)\ge 2\left(V_{ij}-\frac{b_i+b_j}{2}\right)_+^2.       \tag{3}
+\]
+Select a uniform translation \(a\) and exchange all its complemented rows. The expected vacancy removed on this directional pair is at least \(V_{ij}\max(q_i,q_j)\). The right side of (3) times \(V_{ij}\) is at least twice the cube of the positive part in (3). Averaging and applying Jensen proves that a single translation yields two children, each satisfying
+\[
+ v_{\rm child}\ \le\ v-2(v-B)_+^3.                                    \tag{4}
+\]
+Both remain quadratic. Their directional biases are unchanged, so the same \(B\) works at every iteration. For \(t\ge1\), following either chosen child at each step gives \(v_t\le B+1/(2\sqrt t)\). In fact for \(x_t=(v_t-B)_+>0\) the inequality \(x_{t+1}\le x_t(1-2x_t^2)\), as long as the next excess is positive, implies \(x_{t+1}^{-2}\ge x_t^{-2}+4\). Near density one half in this square-free quadratic class, \(B\to0\). The trades then reduce vacancy to zero in the limit on the original cube dimension, with exact directional counts. The simultaneous packing of many translates of the original graph is developed in [the complementary exchange analysis](forced_parallel_exchange.md).
+
+### One unit translation at maximum quadratic vacancy
+
+Assume now \(p\to1/2,\ v\to1/8\). Write \(A\) for the nonconstant affine rows. The [quadratic equality structure](quadratic_vacancy_equality.md) proves \(|A|\sim n/2\), shows that pairs entirely outside \(A\) contribute \(o(1)\) to vacancy, and gives a row \(j\notin A\) for which
+\[
+ A_j=\{i\in A:\partial_i f_j=f_i\}
+\]
+misses only \(o(n)\) members of \(A\). On \(A_j\) the polar matrix of \(f_j\) is the adjacency matrix of a complete graph with a matching removed. Indeed its \(ik\) entry is \(\partial_k f_i=\partial_i f_k\); a zero for two distinct axes makes their balanced rows complements by square-freeness. Two different affine rows cannot be identical, so each has at most one complement.
+
+Fix any \(k\in A_j\). The unit translation \(e_k\) complements all rows of \(A_j\) except \(k\) and at most its matched partner. Trade those complemented rows as above. The remaining vacancy either belongs to a pair outside \(A\) or meets one of \(o(n)\) exceptional affine axes. Thus both children have \(v=o(1)\) after this single unit shift and still have the exact original directional counts.
+
+The explicit sharp example above has an exact two-copy solution without exceptions. Translation by the sum of all \(Y\) coordinates complements all \(Y\)-rows, since \(|Y|-1\) is odd. The sum of the two coordinate vectors of any single \(X\)-pair also complements all \(Y\)-rows, since it preserves every \(u_h\) and flips the linear term of \(Q\). Either translation therefore produces two children with no empty square at all. The within-\(X\) faces were already covered. These starting examples have density \(1/2\) and vacancy tending to \(1/8\).
+
+The replay checks both exact exchanges and their physical edge multiplicities in \(Q_8,Q_{12}\), the three-permutation layouts through dimension 100, and all two-copy candidates for all 2,902 square-free graphs in \(Q_3\), where every directional row is quadratic.
+
+### A sharp rank bound on every empty square
+
+There is also a pointwise obstruction. Every empty square of a square-free quadratic graph uses at least one row of polar rank at most **eight**. If both marked rows are balanced, at least one has rank at most **six**. Both constants are attained.
+
+In the full cube take the affine slice \(L=\{\partial_j f_i=\partial_i f_j=0\}\). It contains the empty square and has codimension at most two. On it the two restricted functions \(f,g\) never both equal one, since their two parallel sides then agree. They have a common zero, so \(f+g\) is not the constant one. Every nonconstant quadratic on an affine space has signed bias at least \(-1/2\), by the radical formula above (a nonaffine polar rank is even and at least two). With uniform expectation on \(L\), disjoint support gives
+\[
+ \mathbb E(-1)^f+\mathbb E(-1)^g=1+\mathbb E(-1)^{f+g}\ge1/2.
+\]
+One restriction has positive bias at least \(1/4\), hence rank at most four. Restoring each missing vector-space dimension raises the rank of a bilinear form by at most two. This gives eight. If the chosen original row is balanced, it has a radical vector \(t\) that complements it. Such \(t\) lies outside the direction space of \(L\), since the restriction has nonzero bias. Enlarge that direction space by \(t\) first, which adds zero polar rank, then restore at most one further dimension. The balanced bound is six.
+
+For sharp examples let \(F=x_1x_3+x_2x_4,\ G=F+x_1+x_2+x_1x_2\) in four variables. These disjoint functions have a common zero and each has rank four. Use independent coordinates \(u,v\) and two distinct marked directions \(i,j\). On \(Q_8\) choose
+\[
+ f_i=F+u x_j+v,\qquad f_j=G+v x_i+u.
+\]
+Both are balanced of rank six. When \(u=v=0\) the two functions are disjoint. Otherwise some marked row changes on the opposite side. The marked square at the origin is empty. In \(Q_{10}\), replace the last summands \(v,u\) by \(vs,ut\) with independent auxiliary coordinates \(s,t\). Both ranks are now eight and the empty square persists. In each example set every other row to full transverse parity. This makes every other direction pair square-free.
+
+Consequently a balanced row of rank at most six, with antiperiod fraction at least \(1/128\), meets every empty square except possibly those incident to an unbalanced row of rank at most eight. There are at most \(16nB\) such exceptional directions by their absolute bias of at least \(1/16\). Thus the exchange in (4) also has a choice removing at least \((v-32B)_+/128\). These two bounds can be optimized separately over the translation; selecting a translation with maximum vacancy removal attains both. The same pointwise rank obstruction strengthens the simultaneous packing described in [the many-copy exchange](forced_parallel_exchange.md).

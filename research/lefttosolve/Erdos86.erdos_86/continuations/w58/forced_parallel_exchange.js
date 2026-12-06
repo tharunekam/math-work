@@ -263,5 +263,82 @@ function growingCopyChecks(){
  return {maximumCopies:8,slotPairs,binomialMomentBounds:momentBounds};
 }
 
+
+function quadraticTranslationChecks(n) {
+  const c = cube(n);
+  const axes = Array.from({length:n}, (_,i)=>i);
+  const rowMask = axes.map(i => (2**c.rowSize-1) << (i*c.rowSize));
+  const parity = rowMask.map((mask,i) => {
+    let pattern = 0;
+    for(let r=0;r<c.rowSize;r++) if(bitcount(r)%2) pattern |= 1 << (i*c.rowSize+r);
+    return pattern;
+  });
+  const faceByPair = [];
+  for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) {
+    faceByPair.push({i,j,faces:c.squares.filter(f=>(f.mask&rowMask[i])&&(f.mask&rowMask[j]))});
+  }
+  let sources=0, maps=0, children=0, multiplicities=0, pairBudgets=0, strictDrops=0;
+  for(let H=0;H<2**c.N;H++) {
+    if(c.squares.some(f=>(H&f.mask)===f.mask)) continue;
+    sources++;
+    const translations=c.group.slice(0,c.V).map(m=>c.transform(H,m));
+    const densityCounts=rowMask.map(mask=>bitcount(H&mask));
+    const bias=densityCounts.map(z=>Math.abs(2*z-c.rowSize)/c.rowSize);
+    const B=bias.reduce((a,b)=>a+b,0)/n;
+    const anti=translations.map(T=>rowMask.map(mask=>((T^H)&mask)===mask));
+    const antiCount=axes.map(i=>anti.filter(row=>row[i]).length);
+    const v0=c.squares.filter(f=>!(H&f.mask)).length;
+    for(const {i,j,faces} of faceByPair) {
+      const V=faces.filter(f=>!(H&f.mask)).length/faces.length;
+      const d=Math.max(0,V-(bias[i]+bias[j])/2);
+      assert(Math.max(antiCount[i],antiCount[j])/c.V >= 2*d*d,'quadratic pair antiperiod budget');
+      pairBudgets++;
+    }
+    for(const q of [2,4]) {
+      const totalMaps=q===2 ? c.V : c.V*c.V;
+      const missed=Array(n).fill(0);
+      let vacancySum=0;
+      for(let id=0;id<totalMaps;id++) {
+        maps++;
+        const u=id%c.V,v=Math.floor(id/c.V);
+        const shifts=q===2 ? [0,u] : [0,u,v,u^v];
+        const input=shifts.map(t=>translations[t]);
+        const marked=axes.filter(i=>shifts.some(t=>anti[t][i]));
+        axes.forEach(i=>{if(!marked.includes(i)) missed[i]++;});
+        const output=input.map((T,w)=>{
+          let K=T;
+          for(const i of marked) K=(K&~rowMask[i]) | ((w&1) ? rowMask[i]^parity[i] : parity[i]);
+          return K;
+        });
+        const vacancies=output.map(K=>{
+          axes.forEach(i=>assert(bitcount(K&rowMask[i])===densityCounts[i],'child row density'));
+          let zeros=0;
+          for(const f of c.squares) {
+            assert((K&f.mask)!==f.mask,'child square');
+            if(!(K&f.mask)) zeros++;
+          }
+          children++;
+          return zeros;
+        });
+        assert(vacancies.every(v=>v===vacancies[0]),'common child vacancy');
+        for(let e=0;e<c.N;e++) {
+          const count=family=>family.reduce((a,G)=>a+((G>>>e)&1),0);
+          assert(count(input)===count(output),'physical incidence preservation');
+          multiplicities++;
+        }
+        vacancySum+=vacancies[0];
+        if(vacancies[0]<v0) strictDrops++;
+      }
+      for(const i of axes) {
+        assert(missed[i]*(c.V+(q-1)*antiCount[i])<=totalMaps*c.V,'miss probability');
+      }
+      const excessScaled=Math.max(0,vacancySum*n*c.rowSize-B*n*c.rowSize*totalMaps*c.squares.length);
+      const denominator=totalMaps*c.squares.length*n*c.rowSize;
+      assert(8*(q-1)*excessScaled**2<=denominator**2,'coordinated vacancy expectation');
+    }
+  }
+  return {n,sources,maps,children,multiplicities,pairBudgets,strictDrops};
+}
+
 console.log(JSON.stringify({format:'forced-parallel-exchange-v1',
-  cases:[census(2),census(3),census(4,[fullThreeSeed()])],complementaryColorings:[complementaryCutCensus(2),complementaryCutCensus(3)],faceOverlap:faceOverlapChecks(),manyCopyAllocation:growingCopyChecks()},null,2));
+  cases:[census(2),census(3),census(4,[fullThreeSeed()])],complementaryColorings:[complementaryCutCensus(2),complementaryCutCensus(3)],faceOverlap:faceOverlapChecks(),manyCopyAllocation:growingCopyChecks(),quadraticTranslations:[quadraticTranslationChecks(2),quadraticTranslationChecks(3)]},null,2));
