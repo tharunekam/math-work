@@ -35,8 +35,54 @@ function solveDictionary(side, labels, poses, limit = Infinity, useSymmetry = fa
     (p.x!==0 || p.y!==0 || p.width<=p.height) &&
     (p.k>=cornerLabel || !((p.x===0 || p.x+p.width===side) && (p.y===0 || p.y+p.height===side)))));
   const heights = new Uint16Array(side), used = new Uint8Array(labels.length), stack=[];
-  const stats={nodes:0,deadRuns:0,reusedMust:0,conflictingValleys:0,forced:0,maxDepth:0,poses:unique.size},empty=[];
+  const stats={nodes:0,deadRuns:0,frameChecks:0,frameDenied:0,reusedMust:0,conflictingValleys:0,forced:0,maxDepth:0,poses:unique.size},empty=[];
   let exhausted=true, witness=null;
+  // The uncovered outer edges have to be exact chains of distinct remaining
+  // rectangles. Two opposite edges cannot use the same tile unless its
+  // transverse length spans the entire square. A shared label on adjacent
+  // edges must occupy their common corner.
+  const borders=Array.from({length:3},()=>Array.from({length:side+1},()=>[]));
+  for(const list of starts.values())for(const p of list){
+    if(p.x===0)borders[0][p.y].push([p,p.height]);
+    if(p.x+p.width===side)borders[1][p.y].push([p,p.height]);
+    if(p.y+p.height===side)borders[2][p.x].push([p,p.width]);
+  }
+  let widthSpanning=0;
+  let topLeftMask=0,topRightMask=0;
+  for(const list of starts.values())for(const p of list){
+    if(p.width===side)widthSpanning|=bits[p.id];
+    if(p.y+p.height===side && p.x===0)topLeftMask|=bits[p.id];
+    if(p.y+p.height===side && p.x+p.width===side)topRightMask|=bits[p.id];
+  }
+  function edgePath(axis,lo,hi) {
+    if(lo===hi)return 0;
+    const reach=new Uint8Array(hi-lo+1),must=new Int32Array(hi-lo+1);
+    reach[0]=1;
+    for(let x=lo;x<hi;x++)if(reach[x-lo])for(const [p,w] of borders[axis][x]){
+      const u=x-lo,v=u+w,bit=bits[p.id];
+      if(x+w>hi || !allowed(p) || (must[u]&bit))continue;
+      // Endpoint heights give a necessary geometric clearance check.
+      if(heights[p.x]>p.y || heights[p.x+p.width-1]>p.y)continue;
+      const need=must[u]|bit;
+      must[v]=reach[v]?(must[v]&need):need;reach[v]=1;
+    }
+    return reach[hi-lo]?must[hi-lo]:null;
+  }
+  function framePossible() {
+    const l=edgePath(0,heights[0],side);
+    if(l===null)return false;
+    const r=edgePath(1,heights[side-1],side);
+    if(r===null || (l&r&~widthSpanning))return false;
+    let topNeed=0;
+    for(let x=0;x<side;){
+      if(heights[x]===side){x++;continue;}
+      const lo=x;while(x<side&&heights[x]<side)x++;
+      const t=edgePath(2,lo,x);
+      if(t===null || (t & topNeed))return false;
+      topNeed|=t;
+    }
+    return !(topNeed&l&~topLeftMask) && !(topNeed&r&~topRightMask);
+  }
   function visit() {
     if (stats.nodes>=limit) {exhausted=false;return;}
     stats.nodes++;stats.maxDepth=Math.max(stats.maxDepth,stack.length);
@@ -91,6 +137,10 @@ function solveDictionary(side, labels, poses, limit = Infinity, useSymmetry = fa
       if(!best||valid.length<best.length)best=valid;
     }
     if (!best || !best.length) {stats.deadRuns++;return;}
+    if(best.length>1 && stack.length%3===0){
+      stats.frameChecks++;
+      if(!framePossible()){stats.frameDenied++;return;}
+    }
     if (best.length===1) stats.forced++;
     for (const p of best) {
       if (useSymmetry && p.x===0 && p.y===0 && stack.some(q=>q.k<p.k &&
