@@ -1,0 +1,33 @@
+{
+  "run": 47651084714,
+  "job": 146089133620,
+  "worker": "97d531a2b81f25aa161ece2a85ccb48f41d2b050",
+  "embedded_archive": "fdd9ed884c8a238cd37fa9e5b2bf44bcf112e4a4",
+  "overlay_exit": 1,
+  "manifest_sha256": "e9b45f81e616b678c972facc2faf79ce9bdfe8b96b2c0b8f8e294c4921810509",
+  "receipt_sha256": "b4b9a4c98ec12f04243bea26c0cefb13cde0dc17c4452787458a599b0e766ccd",
+  "modules": 52,
+  "passed": 49,
+  "errors": [
+    {
+      "module": "W390ExplicitApproximation.lean",
+      "stdout": "W390ExplicitApproximation.lean:55:2: error: `simp` made no progress\n"
+    }
+  ],
+  "blocked": [
+    {
+      "module": "W390DensityGap.lean",
+      "blocked_by": [
+        "W390ExplicitRemoval.lean"
+      ]
+    },
+    {
+      "module": "W390ExplicitRemoval.lean",
+      "blocked_by": [
+        "W390ExplicitApproximation.lean"
+      ]
+    }
+  ],
+  "corrected_by": "942c3b2532aa10aaf1837fdb6446467bca12206e",
+  "verification": "The prior quantitative overlay remains failed at the supplied revision. The separate stock-checked registered proof has its own checker receipts."
+}

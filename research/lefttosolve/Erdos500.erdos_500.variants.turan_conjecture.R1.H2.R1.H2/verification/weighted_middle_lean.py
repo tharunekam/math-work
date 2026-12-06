@@ -61,12 +61,21 @@ def generate_laws():
     for i,(h,k) in enumerate(Q):
         vals=[f'bit s.val {h-4}',f'bit s.val {k-4}',f'bit a.val {i}',f'bit b.val {i}']
         lines.append('  AllowedCount ('+sum_text(vals)+')'+(' ∧' if i<9 else ''))
+    lines += ['',
+              'private theorem middle_bit_at (e : Signal) (p : Fin 6) (i : ℕ) (hi : i < 5) :',
+              '    bit (middleMask e p).val i =',
+              '      (e (light (lightPair p).1) (light (lightPair p).2) (heavyVertex ⟨i, hi⟩) : ℕ) :=',
+              '  middle_bit e p ⟨i, hi⟩',
+              '',
+              'private theorem row_bit_at (e : Signal) (a : Fin 4) (i : ℕ) (hi : i < 10) :',
+              '    bit (rowMask e a).val i = (e (light a) (pairAt ⟨i, hi⟩).1 (pairAt ⟨i, hi⟩).2 : ℕ) :=',
+              '  row_bit e a ⟨i, hi⟩']
     lines += ['', 'theorem clean_pair (e : Signal) (law : W390LinkVC.CleanLaw e) (p : Fin 6) :',
               '    PairCompatible (rowMask e (lightPair p).1) (rowMask e (lightPair p).2) (middleMask e p) := by',
               '  refine '+goals(10)]
     for i,(h,k) in enumerate(Q):
-        rewrites=[f'middle_bit e p ({h-4} : Fin 5)',f'middle_bit e p ({k-4} : Fin 5)',
-                  f'row_bit e (lightPair p).1 ({i} : Fin 10)',f'row_bit e (lightPair p).2 ({i} : Fin 10)']
+        rewrites=[f'middle_bit_at e p {h-4} (by decide)',f'middle_bit_at e p {k-4} (by decide)',
+                  f'row_bit_at e (lightPair p).1 {i} (by decide)',f'row_bit_at e (lightPair p).2 {i} (by decide)']
         lines += ['  · rw ['+', '.join(rewrites)+']',f'    exact law (light (lightPair p).1) (light (lightPair p).2) {h} {k}']
     lines += ['', 'abbrev InnerLegal (s0 s1 s2 s3 s4 s5 : Fin 32) (v0 v1 v2 v3 : Fin 2) :=']
     for i,t in enumerate(T):
@@ -80,7 +89,7 @@ def generate_laws():
               '  refine '+goals(21)]
     for t in T:
         for h in H:
-            rewrites=[f'middle_bit e {P.index(p)} ({h-4} : Fin 5)' for p in combinations(t,2)]
+            rewrites=[f'middle_bit_at e {P.index(p)} {h-4} (by decide)' for p in combinations(t,2)]
             lines += ['  · rw ['+', '.join(rewrites)+']','    exact law '+joined((*t,h))]
     lines += ['  · exact law 0 1 2 3','',
               'def middleTotal (s0 s1 s2 s3 s4 s5 : Fin 32) := '+sum_text([f'middleCost {p} s{p}' for p in range(6)]),
@@ -90,7 +99,7 @@ def generate_laws():
 
 def generate_cases(profiles):
     lines=['import W390MiddleLaws','','/-! Restricted five-bit choices and numerical gap certificates. -/',
-           'namespace W390WeightedBoundary','','set_option maxRecDepth 16384','set_option maxHeartbeats 12000000','']
+           'namespace W390WeightedBoundary','','set_option maxRecDepth 16384','set_option maxHeartbeats 12000000','set_option synthInstance.maxSize 4096','']
     counts={}
     for profile in profiles:
         for a,b in P:
