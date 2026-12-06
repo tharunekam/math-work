@@ -53,12 +53,12 @@ private lemma edge_identity {n : ℕ} (H : SimpleGraph (Cube n))
     by_cases ho : H.Adj x (flip x i) <;> simp [ho]
   by_cases hv : v = x
   · subst v
-    simp only [if_pos rfl, if_neg (Ne.symm hne)]
-    omega
+    have hn : x ≠ flip x i := hne.symm
+    split_ifs <;> omega
   · by_cases hv' : v = flip x i
     · subst v
-      simp only [if_neg hne, if_pos rfl, edge_flip]
-      omega
+      simp only [edge_flip]
+      split_ifs <;> omega
     · have hf : flip v i ≠ x := by
         intro he
         apply hv'
@@ -119,6 +119,7 @@ theorem square_free {n : ℕ} (H : SimpleGraph (Cube n))
       (if flip v j ≠ x ∧ flip (flip v j) i ≠ x then 1 else 0) := by
     unfold face NoTwoDegree.edge
     rw [hab.2, had.2, hbc.2, hdc.2]
+    split_ifs <;> rfl
   have hvi : flip v i ≠ v :=
     OMA.R_Erdos86_erdos_86_R2.flip_ne_self v i
   have hvj : flip v j ≠ v :=
