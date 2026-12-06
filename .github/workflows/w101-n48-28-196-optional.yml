@@ -43,7 +43,8 @@ jobs:
                   return json.loads(response.read() or b"{}")
           proceed = True
           prior = (("47596277395", "ef90415ce7a4de30f6242e7de49bf55cd3d73aed"),
-                   ("47591049903", "63d0ad062843c0d3565b999e2fc71af2dd155622"))
+                   ("47591049903", "63d0ad062843c0d3565b999e2fc71af2dd155622"),
+                   ("47599309420", "0c70329741b0f54b673bc23c53cbea1069024e47"))
           for run_id, head in prior:
               run = call(run_id)
               assert run["head_sha"] == head and run["head_branch"] == "research/math-fleet/w101"
@@ -61,7 +62,7 @@ jobs:
       - if: steps.ownership.outputs.proceed == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: dc91806ffff9341c1ab694d76b22ea54c413cf38
+          ref: 203cc9706a56795fff28f0b19eb4861b5492e6bd
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -70,6 +71,7 @@ jobs:
             /research/math-fleet/workers/w101/packing/n48-28-196/cases.json
             /research/math-fleet/workers/w101/packing/n48-28-196/search_partial.py
             /research/math-fleet/workers/w101/packing/n48-28-196/ejection-1500.json
+            /research/math-fleet/workers/w101/packing/n48-28-196/floorplan/*-288000.json
       - if: steps.ownership.outputs.proceed == 'true'
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
@@ -79,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir results
-          test "$(git rev-parse HEAD)" = dc91806ffff9341c1ab694d76b22ea54c413cf38
+          test "$(git rev-parse HEAD)" = 203cc9706a56795fff28f0b19eb4861b5492e6bd
           git rev-parse HEAD | tee results/source.sha
           python --version | tee results/python-version.txt
           d=research/math-fleet/workers/w101/packing
