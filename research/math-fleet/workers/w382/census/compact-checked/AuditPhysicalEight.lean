@@ -1,0 +1,9 @@
+import PhysicalEight
+#print axioms Erdos142Interval90.PhysicalCaps.bound31804531573431
+#print axioms Erdos142Interval90.PhysicalCaps.bound32608170874599
+#print axioms Erdos142Interval90.PhysicalCaps.bound16293641531523
+#print axioms Erdos142Interval90.PhysicalCaps.bound25089734553731
+#print axioms Erdos142Interval90.PhysicalCaps.bound29487781064835
+#print axioms Erdos142Interval90.PhysicalCaps.bound31651149361283
+#print axioms Erdos142Interval90.PhysicalCaps.bound31686804320387
+#print axioms Erdos142Interval90.PhysicalCaps.bound31719852060803
