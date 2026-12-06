@@ -26,9 +26,9 @@ def certificates : Array (Array (Nat × Nat)) := #[
 def bounds : Array Nat := #[19, 13, 14, 14, 15, 17, 13, 16, 14, 14, 16, 13, 22, 17]
 def pairMasks : Array Nat := #[3, 5, 6, 9, 10, 12, 17, 18, 20, 24, 33, 34, 36, 40, 48, 65, 66, 68, 72, 80, 96, 129, 130, 132, 136, 144, 160, 192, 257, 258, 260, 264, 272, 288, 320, 384, 513, 514, 516, 520, 528, 544, 576, 640, 768, 1025, 1026, 1028, 1032, 1040, 1056, 1088, 1152, 1280, 1536, 2049, 2050, 2052, 2056, 2064, 2080, 2112, 2176, 2304, 2560, 3072, 4097, 4098, 4100, 4104, 4112, 4128, 4160, 4224, 4352, 4608, 5120, 6144]
 
-def weight (i : Fin 14) (q : Fin 66) : Nat := (certificates[i.val]![q.val]!).2
+def weight (i : Fin 14) (q : Fin 66) : Nat := ((certificates[i.val]!)[q.val]!).2
 def hit (i : Fin 14) (q : Fin 66) (t : Fin 78) : Bool :=
-  ((certificates[i.val]![q.val]!).1 &&& pairMasks[t.val]!) == pairMasks[t.val]!
+  (((certificates[i.val]!)[q.val]!).1 &&& pairMasks[t.val]!) == pairMasks[t.val]!
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -55,7 +55,8 @@ theorem no_link_cover (i : Fin 14) (links : Finset (Fin 78))
     · obtain ⟨t, ht, hhit⟩ := hcover q h
       have hle : (if hit i q t then weight i q else 0) ≤
           ∑ t' ∈ links, if hit i q t' then weight i q else 0 :=
-        Finset.single_le_sum (fun _ _ => Nat.zero_le _) ht
+        Finset.single_le_sum (f := fun t' => if hit i q t' then weight i q else 0)
+          (fun _ _ => Nat.zero_le _) ht
       simpa [hhit] using hle
     · have hz : weight i q = 0 := by omega
       simp [hz]
