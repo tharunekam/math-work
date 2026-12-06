@@ -6,8 +6,8 @@ import Mathlib
 /-!
 # Complementary logarithmic exponential sums from the B-process
 
-Copyright (c) 2026 Expdb contributors. Original source released under the Apache
-License, Version 2.0. The 25 source modules come from teorth/expdb at
+Copyright (c) 2026 Expdb contributors. All rights reserved.
+Released under the Apache License, Version 2.0, as described in the repository LICENSE. The 25 source modules come from teorth/expdb at
 b6152785cc500eb1cb893d6799883d1f5aaff41b. The B-process is displayed as a
 single explicit hypothesis. Its unconditional proof is the companion step H2.
 This file derives both concrete exponent pairs and the normalized power 27/164
@@ -1918,7 +1918,13 @@ end
 end
 end
 
-/-! ## Expdb.Mathlib.EulerMaclaurin -/
+/-! ## Expdb.Mathlib.EulerMaclaurin
+
+Adapted from `Interval/EulerMaclaurin/Bernoulli.lean` and
+`Interval/EulerMaclaurin/EulerMaclaurin.lean` in
+[`girving/interval`](https://github.com/girving/interval) at commit
+`f4a3231fd735cdf6d5265864d9a9207744a7aca2`, licensed under Apache-2.0.
+-/
 section
 namespace Expdb.EulerMaclaurin
 open Filter Set
@@ -5035,7 +5041,13 @@ end
 end
 end
 
-/-! ## Expdb.Mathlib.VanDerCorput -/
+/-! ## Expdb.Mathlib.VanDerCorput
+
+Adapted from `MoltResearch/Discrepancy/ExpSums.lean` in
+[ProofFleet/prooffleet](https://github.com/ProofFleet/prooffleet) at commit
+`9f6f78688f83561d04616ab88e93b9cf81531e47`, licensed under Apache-2.0
+(see the repository's `LICENSE`).
+-/
 section
 section
 namespace Expdb.VanDerCorput

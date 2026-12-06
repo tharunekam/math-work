@@ -6,7 +6,8 @@ import Mathlib
 /-!
 # The van der Corput B-process for power bounds on exponential sums
 
-Copyright (c) 2026 Expdb contributors. Released under the Apache License, Version 2.0.
+Copyright (c) 2026 Expdb contributors. All rights reserved.
+Released under the Apache License, Version 2.0, as described in the repository LICENSE.
 The 29 original modules are from teorth/expdb at b6152785cc500eb1cb893d6799883d1f5aaff41b.
 The sections retain the definitions and lemmas used in this proof. The two local
 comparison notations are written as their ordinary definitions. Continuity of
@@ -1362,7 +1363,13 @@ end
 end
 end
 
-/-! ## Expdb.Mathlib.EulerMaclaurin -/
+/-! ## Expdb.Mathlib.EulerMaclaurin
+
+Adapted from `Interval/EulerMaclaurin/Bernoulli.lean` and
+`Interval/EulerMaclaurin/EulerMaclaurin.lean` in
+[`girving/interval`](https://github.com/girving/interval) at commit
+`f4a3231fd735cdf6d5265864d9a9207744a7aca2`, licensed under Apache-2.0.
+-/
 section
 namespace Expdb.EulerMaclaurin
 open Filter Set
@@ -3174,7 +3181,17 @@ end Expdb
 end
 end
 
-/-! ## Expdb.Mathlib.SmoothExtension -/
+/-! ## Expdb.Mathlib.SmoothExtension
+
+Adapted from `DifferentialGeometry/Analysis/Calculus/SmoothExtension/BorelHalfLine/Basic.lean`
+and `DifferentialGeometry/Analysis/Calculus/SmoothExtension/JetGluing/Seam.lean` in
+[`qinz1yang/differential-geometry`](https://github.com/qinz1yang/differential-geometry)
+at commit `fd2f07fba4c6c102ba626c59153ad98da8f0d442`, licensed under Apache-2.0
+(see the root LICENSE). Applicable upstream NOTICE:
+
+> DifferentialGeometry
+> Copyright 2026 The DifferentialGeometry contributors
+-/
 section
 section
 namespace Expdb.SmoothExtension
@@ -4381,7 +4398,13 @@ end Expdb
 end
 end
 
-/-! ## Expdb.Mathlib.StationaryPhase -/
+/-! ## Expdb.Mathlib.StationaryPhase
+
+Adapted from `lean/OAI/Dynamics/ThreeTorus/StationaryPhase.lean` and
+`lean/OAI/MeasureTheory/Falconer/Fourier/SchwartzFourierMomentBounds.lean` in
+[OpenAI Math](https://github.com/openai/math) at commit
+`fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, licensed under Apache-2.0 (see the root LICENSE).
+-/
 section
 section
 namespace Expdb.StationaryPhase
@@ -5916,7 +5939,13 @@ end Expdb
 end
 end
 
-/-! ## Expdb.Mathlib.NonstationaryPhase -/
+/-! ## Expdb.Mathlib.NonstationaryPhase
+
+Adapted from `Proof/MRTNonstationaryPhaseTwoIBP.lean` in
+[`jconorgrogan/prime-minor-arcs-2-15`](https://github.com/jconorgrogan/prime-minor-arcs-2-15)
+at commit `f369f267b4dcfebf010c8e7baa2c9602e2960eba`, licensed under Apache-2.0
+(see the root LICENSE).
+-/
 section
 section
 namespace Expdb.NonstationaryPhase

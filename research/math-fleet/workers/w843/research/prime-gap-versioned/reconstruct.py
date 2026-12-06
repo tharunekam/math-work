@@ -12,6 +12,29 @@ changes = json.loads((root/"critical-line/provider-adapters.json").read_bytes())
 manifest = json.loads((here/"manifest.json").read_bytes())
 output.mkdir(parents=True, exist_ok=True)
 
+notices = json.loads((here/"attribution.json").read_bytes())
+
+
+def retain_attribution(raw, member):
+    text = raw.decode("utf-8")
+    previous = notices["original_headers"][member]
+    if text.count(previous) != 1:
+        raise ValueError("original copyright header differs in " + member)
+    text = text.replace(previous, notices["retained_header"])
+    retained = []
+    for module, item in notices["per_module"].items():
+        heading = "/-! ## " + module + " -/"
+        if heading not in text:
+            continue
+        if text.count(heading) != 1:
+            raise ValueError("duplicate module section " + module)
+        text = text.replace(heading, "/-! ## " + module + "\n\n" + item["attribution"] + "\n-/")
+        retained.append(module)
+    if retained != notices["public_members"][member]:
+        raise ValueError("module provenance differs in " + member)
+    return text.encode("utf-8")
+
+
 for member in source_map["files"]:
     source = root/("prime-gap-packet" if member["source_tree"]=="complete" else "prime-gap-dependencies")
     name = member["member"]+".lean"
@@ -34,6 +57,7 @@ for member in source_map["files"]:
     raw = source_text.encode("utf-8")
     assert len(raw)==member["output_bytes"] and sha256(raw).hexdigest()==member["output_sha256"]
     if member["source_tree"]=="shorter":
+        raw = retain_attribution(raw, member["member"])
         assert raw==(here/name).read_bytes()
         (output/name).write_bytes(raw)
 for key in ("Reduction","H1","H4"):
