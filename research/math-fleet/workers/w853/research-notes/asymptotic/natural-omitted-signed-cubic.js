@@ -100,7 +100,10 @@ function dimension(n,cut,statistics){
   const first=cut+1,aug=q(2*r*r,n),tr=add(1,aug),lambda=add(root,aug),ratio=mul(q(n,n-r),lambda);
   const decay=mul(ratio,sqrtup(q(first+1,first)));if(le(1,decay))throw Error("tail is not geometric");
   const exponent=add(q(1,2),sub(div(tr,lambda),1));
-  return div(mul(A[r],q(272,100),expup(exponent,20),sqrtup(first),power(ratio,first)),sub(1,decay));
+  const standard=div(mul(A[r],q(272,100),expup(exponent,20),sqrtup(first),power(ratio,first)),sub(1,decay));
+  if(statistics.fourthTraceLowerUnits===undefined)return standard;
+  const refined=require('./natural-minor-spectral-tail').bound({n,r,cut,A,stats:statistics,op,four,sig,q,add,sub,mul,div,power,le,sqrtup,expup});
+  return refined!==undefined&&le(refined,standard)?refined:standard;
  }
  const out={order:n,cutoff:cut},baseTail=tail(0);
  for(let r=1;r<=2;r++){
