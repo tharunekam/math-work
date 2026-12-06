@@ -1,0 +1,104 @@
+name: Link repaired local semantics and archive the checked original boundary theorems
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/boundary-semantic-repair.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  semantic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 'a0e9cfa2c4dd57f5466684a3145ab09b3adf90cb'
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            reductions/Green14.W_3_17.R1.lean
+            reductions/Green14.W_3_17.R1.H1.R1.lean
+          sparse-checkout-cone-mode: false
+      - run: mkdir results
+      - name: Authenticate the previously signed canonical and partial ordinary archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I "source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/recover-signed-small.py"
+      - name: Install the catalogue's Lean and Mathlib pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_dir="$PWD"
+          fc="$base_dir/formal"
+          pin=$(python3 -I -c 'import json; print(json.load(open("checker/data/catalog.json"))["meta"]["upstreamCommit"])')
+          mkdir -p "$fc"
+          git -C "$fc" init -q
+          git -C "$fc" fetch -q --depth=1 https://github.com/google-deepmind/formal-conjectures.git "$pin"
+          git -C "$fc" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$fc" rev-parse HEAD)" = "$pin"
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$fc"
+          lean --version | tee "$base_dir/results/lean-version.txt"
+          lake exe cache get > "$base_dir/results/cache.log" 2>&1
+          python3 -I - <<'PY' | tee ../results/dependencies.txt
+          import json, pathlib, subprocess
+          for p in json.loads(pathlib.Path('lake-manifest.json').read_text())['packages']:
+              tip = subprocess.check_output(['git','-C','.lake/packages/'+p['name'],'rev-parse','HEAD'], text=True).strip()
+              assert tip == p['rev'], (p['name'], tip, p['rev'])
+              print(p['name'], tip)
+          PY
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "OMA_FC=$fc" >> "$GITHUB_ENV"
+          printf '%s\n' "$pin" > ../results/revisions.txt
+      - name: Connect the 139-cell sparse corner and its exact original 278-point geometric tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic"
+          region="$root/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          cd formal
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH):$PWD"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15930132825/zip -o "$RUNNER_TEMP/lower21.zip"
+          printf '%s  %s\n' d0bba838bbfebb57ee30861072e7d08b6e210633b769e3fff8394e4fb705e7b6 "$RUNNER_TEMP/lower21.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/lower21.zip" canonical-objects.tar.xz
+          printf '%s  %s\n' 7a3acf2d4bb5905906058dc3b290cdf4e01d7dcca50bdc22a0eadaeade5dac18 canonical-objects.tar.xz | sha256sum -c -
+          tar -xJf canonical-objects.tar.xz
+          cat "$code"/lower138/verified-interval-kernels/part-* > "$RUNNER_TEMP/intervals.tar.xz"
+          printf '%s  %s\n' b2dbd99d4d1dcb94d9b4cf6152ce4b9740e26cd999bdd924d4a7e9628ff62c81 "$RUNNER_TEMP/intervals.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/intervals.tar.xz"
+          cat "$code"/lower138/canonical-139-archive/part-* > "$RUNNER_TEMP/outer.zip"
+          printf '%s  %s\n' 1fa8fd449d9b7b82aeb88b348f912b2cdcef461af4323125f0bbf1f516440582 "$RUNNER_TEMP/outer.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/outer.zip" PrefixSemantics.olean TypedClauses.olean Formula204.olean Window204.olean
+          cp "$code/lower138/propositional/Affine138.lean" "$code/lower62/Three62.lean" .
+          cp "$region"/../{Catalogue26,Embed12Rules}.lean .
+          cp "$region"/../first-zero-lrat/{FirstZeroRaw,FirstZeroMeaning,FirstZeroCatalogue}.lean .
+          cp "$region"/../Embed12Tree.lean .
+          cp "$region"/{BoundaryRaw,BoundaryMeaning,BoundaryParities,CornerTree,BoundaryTransfer}.lean .
+          function compile() {
+            local m="$1"
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log";return 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log";then return 1;fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/semantic-sha256.txt"
+          }
+          for m in Affine138 Three62 Embed12Rules Embed12Tree CornerTree Catalogue26 FirstZeroRaw FirstZeroMeaning FirstZeroCatalogue BoundaryRaw BoundaryMeaning BoundaryParities BoundaryTransfer;do compile "$m";done
+          grep -F 'opposite_from_sparse' "$root/results/BoundaryTransfer.log"
+          tar -c -I 'xz -2 -T2' -f "$root/results/physical-boundary-objects.tar.xz" CornerTree.* BoundaryRaw.* BoundaryMeaning.* BoundaryParities.* BoundaryTransfer.*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-boundary-139-semantics
+          path: results
