@@ -20,7 +20,7 @@ private def shortRank (mask : ℕ) : ℕ → ℕ
 private theorem shortRank_eq (mask n : ℕ) : shortRank mask n = rank mask n := by
   induction n with
   | zero => simp [shortRank, rank]
-  | succ n ih => simp [shortRank, ih, rank, card_filter, sum_range_succ]
+  | succ n ih => simp only [shortRank, ih, rank, card_filter, sum_range_succ]
 
 private def slot (packed i : ℕ) := (packed >>> (12*i)) % 4096
 
@@ -89,7 +89,7 @@ theorem interval_cropped (mask cut a b : ℕ) :
   have sets : (Ico a b).filter (fun i => (cropped mask cut).testBit i) = R \ L := by
     ext i
     simp only [R, L, lo, mem_sdiff, mem_filter, mem_range, mem_Ico, bit_cropped]
-    omega
+    by_cases hit : mask.testBit i = true <;> simp [hit] <;> omega
   change ((Ico a b).filter (fun i => (cropped mask cut).testBit i)).card = R.card - L.card
   rw [sets, card_sdiff_of_subset sub]
 
