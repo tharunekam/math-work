@@ -34,19 +34,19 @@ theorem saturated (k x : Nat) (stripe : Striped x k) :
     have next (b : Bool) := ih (tick b x) (shrinks b x k stripe)
     cases h : x.testBit 0 with
     | false =>
-      have left : (tick false x).testBit 0=true := by rw [edge,one,h]
-      have right : (tick true x).testBit 0=false := by rw [edge,one,h]
+      have left : (tick false x).testBit 0=true := by rw [edge,one,h] <;> rfl
+      have right : (tick true x).testBit 0=false := by rw [edge,one,h] <;> rfl
       simp only [reach,h,Bool.false_eq_true,if_false,List.length_append,capacity,
         next false,next true,left,right,if_true]
       exact Nat.add_comm _ _
     | true =>
-      have off : (tick false x).testBit 0=false := by rw [edge,one,h]
+      have off : (tick false x).testBit 0=false := by rw [edge,one,h] <;> rfl
       simp only [reach,h,if_true,next false,off,Bool.false_eq_true,if_false,capacity]
 
 def initial (k : Nat) := W51.SevenHistory.pack (fun j => decide (j%2=1)) (k+1) 0
 
 theorem initial_bits (k j : Nat) (low : j≤k) : (initial k).testBit j=decide (j%2=1) := by
-  simpa only [Nat.zero_add] using W51.SevenHistory.packed_value (fun i => decide (i%2=1)) (k+1) 0 j (by omega)
+  simpa only [initial,Nat.zero_add] using W51.SevenHistory.packed_value (fun i => decide (i%2=1)) (k+1) 0 j (by omega)
 
 theorem maximum (k : Nat) : (reach k (initial k)).length=(capacity k).1 ∧
     ∀ x, (reach k x).length≤(capacity k).1 := by
@@ -58,7 +58,9 @@ theorem maximum (k : Nat) : (reach k (initial k)).length=(capacity k).1 ∧
     | zero => decide
     | succ k => change (capacity k).1≤(capacity k).1+(capacity k).2; omega
   have lim := W51.WallControlledRows.bound x k
-  cases h : x.testBit 0 <;> simp_all
+  cases h : x.testBit 0 with
+  | false => simpa only [h,Bool.false_eq_true,if_false] using lim
+  | true => exact Nat.le_trans (by simpa only [h,if_true] using lim) cmp
 
 private theorem common_step (a b : Bool) (x y : Nat) (one : x.testBit 1=true)
     (same : ∀ j, x.testBit (j+1)=y.testBit (j+1)) :
@@ -108,8 +110,9 @@ theorem gate_words (x k : Nat) (stripe : Striped x k) (z : Nat → Bool) :
     | succ t ih =>
       rw [rows,edge,one a t (by omega),ih (by omega)]
       change xor true (z t || !z (t+1))=z (t+1)
-      have h := legal t (by omega)
-      cases z t <;> cases z (t+1) <;> simp_all
+      cases h : z t with
+      | false => cases z (t+1) <;> rfl
+      | true => rw [legal t (by omega) h] <;> rfl
 
 theorem two_endpoints (k : Nat) :
     ∃ base, ∀ a : Nat → Bool, rows a (initial k) k=2*base ∨ rows a (initial k) k=2*base+1 := by

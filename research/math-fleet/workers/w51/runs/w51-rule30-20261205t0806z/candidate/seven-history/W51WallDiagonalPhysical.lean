@@ -96,10 +96,10 @@ theorem finite_realization (k : Nat) (a : List Pair) (ha : a.length=k) (xs : Lis
     rw [Nat.zero_add,reliable k i (by dsimp only [R]; omega)]
     exact congrFun spec.1 i
 
-private theorem length_section (s : Nat → Pair) (j k : Nat) : (section s j k).length=k := by
+private theorem length_section (s : Nat → Pair) (j k : Nat) : (towerSection s j k).length=k := by
   induction k generalizing j with
   | zero => rfl
-  | succ k ih => simp only [section,List.length_cons,ih]
+  | succ k ih => simp only [towerSection,List.length_cons,ih]
 
 private theorem endpoint {k : Nat} {a : List Pair} {xs : List Bool} {w u : Nat → Bool}
     (real : Realizes k a xs w u) :
@@ -112,14 +112,14 @@ half-lines realize the same recorded output. The accumulated towers
 remain different there, and any common next bit merges them. -/
 theorem sharp_histories (n : Nat) (xs : List Bool) (size : xs.length=n) :
     ∃ w u v z : Nat → Bool,
-      let a := section (left (choice n)) 0 (n+1)
-      let b := section (right (choice n)) 0 (n+1)
+      let a := towerSection (left (choice n)) 0 (n+1)
+      let b := towerSection (right (choice n)) 0 (n+1)
       Realizes (n+1) a xs w u ∧ Realizes (n+1) b xs v z ∧
       tower w (simulate w u) 0 n (n+1)≠tower v (simulate v z) 0 n (n+1) ∧
       ∀ bit : Bool, dispatch (tower w (simulate w u) 0 n (n+1)) bit=
         dispatch (tower v (simulate v z) 0 n (n+1)) bit := by
-  let a := section (left (choice n)) 0 (n+1)
-  let b := section (right (choice n)) 0 (n+1)
+  let a := towerSection (left (choice n)) 0 (n+1)
+  let b := towerSection (right (choice n)) 0 (n+1)
   obtain ⟨w,u,l⟩ := finite_realization (n+1) a (length_section _ _ _) xs
   obtain ⟨v,z,r⟩ := finite_realization (n+1) b (length_section _ _ _) xs
   have le := endpoint l

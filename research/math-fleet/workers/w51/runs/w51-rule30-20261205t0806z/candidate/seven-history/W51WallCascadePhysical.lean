@@ -58,7 +58,8 @@ private theorem matching (x y : Nat → Bool) (d n : Nat)
   induction n generalizing d with
   | zero => rfl
   | succ n ih =>
-    rw [read,read,eq 0 (by omega)]
+    have head : x d=y d := by simpa only [Nat.add_zero] using eq 0 (by omega)
+    rw [read,read,head]
     apply congrArg (List.cons _)
     apply ih
     intro i hi

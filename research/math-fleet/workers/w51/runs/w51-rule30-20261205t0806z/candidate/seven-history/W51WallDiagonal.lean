@@ -13,10 +13,14 @@ open W51.WallCascade
 def phase (s : Pair) : Pair := (s.2,s.2 || s.1)
 
 private theorem response : ∀ s t : Pair, phase s=phase t →
-    s.2=t.2 ∧ ∀ b : Bool, advance s b=advance t b := by decide +kernel
+    s.2=t.2 ∧ ∀ b : Bool, advance s b=advance t b := by
+  rintro ⟨a,b⟩ ⟨c,d⟩
+  cases a <;> cases b <;> cases c <;> cases d <;> decide +kernel
 
 private theorem preserve_difference : ∀ s t : Pair, phase s≠phase t →
-    ∃ b : Bool, phase (advance s b)≠phase (advance t b) := by decide +kernel
+    ∃ b : Bool, phase (advance s b)≠phase (advance t b) := by
+  rintro ⟨a,b⟩ ⟨c,d⟩
+  cases a <;> cases b <;> cases c <;> cases d <;> decide +kernel
 
 private theorem separating_word (h : Nat) (s t : Pair) (ne : phase s≠phase t) :
     ∃ xs : List Bool, xs.length=h ∧ headRun xs s≠headRun xs t := by
@@ -170,17 +174,17 @@ theorem finite_delay (k : Nat) (a b : List Pair) (ha : a.length=k) (hb : b.lengt
   · intro same
     exact ⟨k,(criterion k k a b ha hb (Nat.le_refl _)).mpr same⟩
 
-def UniversalDelay (k : Nat) (prefix : List Bool) (h : Nat) : Prop :=
-  ∀ a b : List Pair, a.length=k → b.length=k → EqualAfter h (run prefix a) (run prefix b)
+def UniversalDelay (k : Nat) (word : List Bool) (h : Nat) : Prop :=
+  ∀ a b : List Pair, a.length=k → b.length=k → EqualAfter h (run word a) (run word b)
 
-/-- If any uniform waiting time works for a prefix, the depth itself
+/-- If any uniform waiting time works for a word, the depth itself
 always works, independently of the number of prescribed inputs. -/
-theorem horizon (k : Nat) (prefix : List Bool) :
-    (∃ h, UniversalDelay k prefix h) ↔ UniversalDelay k prefix k := by
+theorem horizon (k : Nat) (word : List Bool) :
+    (∃ h, UniversalDelay k word h) ↔ UniversalDelay k word k := by
   constructor
   · rintro ⟨h,done⟩ a b ha hb
-    have ar := (run_length prefix a).trans ha
-    have br := (run_length prefix b).trans hb
+    have ar := (run_length word a).trans ha
+    have br := (run_length word b).trans hb
     apply (criterion k k _ _ ar br (Nat.le_refl _)).mpr
     exact (finite_delay k _ _ ar br).mp ⟨h,done a b ha hb⟩
   · exact fun done => ⟨k,done⟩

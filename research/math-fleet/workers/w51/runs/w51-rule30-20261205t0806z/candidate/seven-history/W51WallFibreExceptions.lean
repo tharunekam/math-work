@@ -70,7 +70,8 @@ theorem read_list (y : Nat → Bool) (d : Nat) (xs : List Bool)
   | nil => rfl
   | cons x xs ih =>
     have head : y d=x := agree 0 (by simp)
-    rw [List.length_cons,read,head]
+    change y d :: read y (d+1) xs.length=x::xs
+    rw [head]
     apply congrArg (List.cons _)
     apply ih
     intro i hi
