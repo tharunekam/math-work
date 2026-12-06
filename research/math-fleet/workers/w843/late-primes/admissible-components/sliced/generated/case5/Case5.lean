@@ -6,7 +6,7 @@ set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
 private theorem bounded2 : Bounded primes 5 225 domain2 := by
-  exact bounded_residues (p := 13) (by decide +kernel) (Fin.cases bounded3 (Fin.cases bounded4 (Fin.cases bounded5 (Fin.cases bounded6 (Fin.cases bounded7 (Fin.cases bounded8 (Fin.cases bounded9 (Fin.cases bounded10 (Fin.cases bounded11 (Fin.cases bounded12 (Fin.cases bounded13 (Fin.cases bounded14 (Fin.cases bounded15 Fin.elim0)))))))))))))
+  exact bounded_residues (p := 13) (by decide +kernel) (Fin.cases bounded3 (Fin.cases bounded4 (Fin.cases bounded5 (Fin.cases bounded6 (Fin.cases bounded7 (Fin.cases bounded8 (Fin.cases bounded9 (Fin.cases bounded10 (Fin.cases bounded11 (Fin.cases bounded12 (Fin.cases bounded13 (Fin.cases bounded14 (Fin.cases bounded15 (fun impossible => Fin.elim0 impossible))))))))))))))
 
 private theorem bounded0 : Bounded primes 5 225 domain0 := by
   apply bounded_cut (cut := 832)

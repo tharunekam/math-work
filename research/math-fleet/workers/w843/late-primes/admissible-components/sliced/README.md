@@ -1,6 +1,6 @@
 # Bounded component certificate checks
 
-The original native Windows job 145860908360 accepted the component calculus and Cases 1 through 7 with Lean 4.33.1 and warnings treated as errors. Case 8 reached its 5,400-second process limit. Cases 9 and 10 were unreached. The complete original log is archived in ../../../../verification/windows-components-47579644661.log.
+The original native Windows job 145860908360 accepted the component calculus and Cases 1 through 7 with Lean 4.33.1 and warnings treated as errors. Case 8 reached its 5,400-second process limit. Cases 9 and 10 were unreached. The complete original log is archived in ../../../verification/windows-components-47579644661.log.
 
 This directory partitions the exact archived Case 8, 9 and 10 certificates. The parser round-trips each original certificate byte-for-byte, checks every separating cut, residue branch and terminal diameter band, and checks that the partition covers every terminal site exactly once. The generated modules use the accepted calculus and ordinary kernel computation.
 
@@ -28,6 +28,6 @@ Each certificate part uses at most 200000 terminal sites. Each module contains a
 
 ## Current verification
 
-The exact-source integer replay and source-token gate passed. The generated Lean declarations await the ordinary kernel. The native executor returned HTTP 502 during the attempted local Python and Node syntax preflight. The hosted checker will perform fresh source reproduction and compilation.
+The exact-source integer replay and source-token gate passed. The generated Lean declarations await the ordinary kernel. An independent source review checked the smoke case's thirteen residue branches and cut composition. Its empty finite-index tail is explicitly eta-expanded for the dependent motive. The native executor returned HTTP 502 during the attempted local Python and Node syntax preflight. The hosted checker will perform fresh source reproduction and compilation.
 
 The root Erdős 687(iii) statement remains open.

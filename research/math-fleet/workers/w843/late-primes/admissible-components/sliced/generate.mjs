@@ -206,7 +206,7 @@ function sliceCertificate(source, gap, limit) {
         "  · exact bounded"+node.children[1],"");
     } else {
       const prime=node.certificate.p;
-      let cases="Fin.elim0";
+      let cases="(fun impossible => Fin.elim0 impossible)";
       for(const child of node.children.slice().reverse()) cases="(Fin.cases bounded"+child+" "+cases+")";
       joinLines.push("  exact bounded_residues (p := "+prime+") (by decide +kernel) "+cases,"");
     }

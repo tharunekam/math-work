@@ -37,7 +37,7 @@ set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
 private theorem bounded262 : Bounded primes 9 3454 domain262 := by
-  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded263 (Fin.cases bounded264 (Fin.cases bounded265 (Fin.cases bounded266 (Fin.cases bounded267 (Fin.cases bounded268 (Fin.cases bounded269 (Fin.cases bounded270 (Fin.cases bounded271 (Fin.cases bounded272 (Fin.cases bounded273 (Fin.cases bounded274 (Fin.cases bounded275 (Fin.cases bounded276 (Fin.cases bounded277 (Fin.cases bounded278 (Fin.cases bounded279 (Fin.cases bounded280 (Fin.cases bounded281 Fin.elim0)))))))))))))))))))
+  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded263 (Fin.cases bounded264 (Fin.cases bounded265 (Fin.cases bounded266 (Fin.cases bounded267 (Fin.cases bounded268 (Fin.cases bounded269 (Fin.cases bounded270 (Fin.cases bounded271 (Fin.cases bounded272 (Fin.cases bounded273 (Fin.cases bounded274 (Fin.cases bounded275 (Fin.cases bounded276 (Fin.cases bounded277 (Fin.cases bounded278 (Fin.cases bounded279 (Fin.cases bounded280 (Fin.cases bounded281 (fun impossible => Fin.elim0 impossible))))))))))))))))))))
 
 private theorem bounded260 : Bounded primes 9 3454 domain260 := by
   apply bounded_cut (cut := 13592)
@@ -48,7 +48,7 @@ private theorem bounded260 : Bounded primes 9 3454 domain260 := by
   · exact bounded262
 
 private theorem bounded237 : Bounded primes 9 3454 domain237 := by
-  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded238 (Fin.cases bounded239 (Fin.cases bounded240 (Fin.cases bounded241 (Fin.cases bounded242 (Fin.cases bounded243 (Fin.cases bounded244 (Fin.cases bounded245 (Fin.cases bounded246 (Fin.cases bounded247 (Fin.cases bounded248 (Fin.cases bounded249 (Fin.cases bounded250 (Fin.cases bounded251 (Fin.cases bounded252 (Fin.cases bounded253 (Fin.cases bounded254 (Fin.cases bounded255 (Fin.cases bounded256 Fin.elim0)))))))))))))))))))
+  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded238 (Fin.cases bounded239 (Fin.cases bounded240 (Fin.cases bounded241 (Fin.cases bounded242 (Fin.cases bounded243 (Fin.cases bounded244 (Fin.cases bounded245 (Fin.cases bounded246 (Fin.cases bounded247 (Fin.cases bounded248 (Fin.cases bounded249 (Fin.cases bounded250 (Fin.cases bounded251 (Fin.cases bounded252 (Fin.cases bounded253 (Fin.cases bounded254 (Fin.cases bounded255 (Fin.cases bounded256 (fun impossible => Fin.elim0 impossible))))))))))))))))))))
 
 private theorem bounded236 : Bounded primes 9 3454 domain236 := by
   apply bounded_cut (cut := 16427)
@@ -59,7 +59,7 @@ private theorem bounded236 : Bounded primes 9 3454 domain236 := by
   · exact bounded257
 
 private theorem bounded193 : Bounded primes 9 3454 domain193 := by
-  exact bounded_residues (p := 23) (by decide +kernel) (Fin.cases bounded194 (Fin.cases bounded195 (Fin.cases bounded196 (Fin.cases bounded197 (Fin.cases bounded198 (Fin.cases bounded199 (Fin.cases bounded200 (Fin.cases bounded201 (Fin.cases bounded202 (Fin.cases bounded203 (Fin.cases bounded204 (Fin.cases bounded205 (Fin.cases bounded206 (Fin.cases bounded207 (Fin.cases bounded208 (Fin.cases bounded209 (Fin.cases bounded210 (Fin.cases bounded211 (Fin.cases bounded212 (Fin.cases bounded213 (Fin.cases bounded214 (Fin.cases bounded215 (Fin.cases bounded216 Fin.elim0)))))))))))))))))))))))
+  exact bounded_residues (p := 23) (by decide +kernel) (Fin.cases bounded194 (Fin.cases bounded195 (Fin.cases bounded196 (Fin.cases bounded197 (Fin.cases bounded198 (Fin.cases bounded199 (Fin.cases bounded200 (Fin.cases bounded201 (Fin.cases bounded202 (Fin.cases bounded203 (Fin.cases bounded204 (Fin.cases bounded205 (Fin.cases bounded206 (Fin.cases bounded207 (Fin.cases bounded208 (Fin.cases bounded209 (Fin.cases bounded210 (Fin.cases bounded211 (Fin.cases bounded212 (Fin.cases bounded213 (Fin.cases bounded214 (Fin.cases bounded215 (Fin.cases bounded216 (fun impossible => Fin.elim0 impossible))))))))))))))))))))))))
 
 private theorem bounded192 : Bounded primes 9 3454 domain192 := by
   apply bounded_cut (cut := 17327)
@@ -78,10 +78,10 @@ private theorem bounded190 : Bounded primes 9 3454 domain190 := by
   · exact bounded192
 
 private theorem bounded184 : Bounded primes 9 3454 domain184 := by
-  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded185 (Fin.cases bounded186 (Fin.cases bounded187 (Fin.cases bounded188 (Fin.cases bounded189 (Fin.cases bounded190 (Fin.cases bounded218 (Fin.cases bounded219 (Fin.cases bounded220 (Fin.cases bounded221 (Fin.cases bounded222 (Fin.cases bounded223 (Fin.cases bounded224 (Fin.cases bounded225 (Fin.cases bounded226 (Fin.cases bounded227 (Fin.cases bounded228 (Fin.cases bounded229 (Fin.cases bounded230 Fin.elim0)))))))))))))))))))
+  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded185 (Fin.cases bounded186 (Fin.cases bounded187 (Fin.cases bounded188 (Fin.cases bounded189 (Fin.cases bounded190 (Fin.cases bounded218 (Fin.cases bounded219 (Fin.cases bounded220 (Fin.cases bounded221 (Fin.cases bounded222 (Fin.cases bounded223 (Fin.cases bounded224 (Fin.cases bounded225 (Fin.cases bounded226 (Fin.cases bounded227 (Fin.cases bounded228 (Fin.cases bounded229 (Fin.cases bounded230 (fun impossible => Fin.elim0 impossible))))))))))))))))))))
 
 private theorem bounded145 : Bounded primes 9 3454 domain145 := by
-  exact bounded_residues (p := 23) (by decide +kernel) (Fin.cases bounded146 (Fin.cases bounded147 (Fin.cases bounded148 (Fin.cases bounded149 (Fin.cases bounded150 (Fin.cases bounded151 (Fin.cases bounded152 (Fin.cases bounded153 (Fin.cases bounded154 (Fin.cases bounded155 (Fin.cases bounded156 (Fin.cases bounded157 (Fin.cases bounded158 (Fin.cases bounded159 (Fin.cases bounded160 (Fin.cases bounded161 (Fin.cases bounded162 (Fin.cases bounded163 (Fin.cases bounded164 (Fin.cases bounded165 (Fin.cases bounded166 (Fin.cases bounded167 (Fin.cases bounded168 Fin.elim0)))))))))))))))))))))))
+  exact bounded_residues (p := 23) (by decide +kernel) (Fin.cases bounded146 (Fin.cases bounded147 (Fin.cases bounded148 (Fin.cases bounded149 (Fin.cases bounded150 (Fin.cases bounded151 (Fin.cases bounded152 (Fin.cases bounded153 (Fin.cases bounded154 (Fin.cases bounded155 (Fin.cases bounded156 (Fin.cases bounded157 (Fin.cases bounded158 (Fin.cases bounded159 (Fin.cases bounded160 (Fin.cases bounded161 (Fin.cases bounded162 (Fin.cases bounded163 (Fin.cases bounded164 (Fin.cases bounded165 (Fin.cases bounded166 (Fin.cases bounded167 (Fin.cases bounded168 (fun impossible => Fin.elim0 impossible))))))))))))))))))))))))
 
 private theorem bounded144 : Bounded primes 9 3454 domain144 := by
   apply bounded_cut (cut := 17327)
@@ -100,10 +100,10 @@ private theorem bounded142 : Bounded primes 9 3454 domain142 := by
   · exact bounded144
 
 private theorem bounded136 : Bounded primes 9 3454 domain136 := by
-  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded137 (Fin.cases bounded138 (Fin.cases bounded139 (Fin.cases bounded140 (Fin.cases bounded141 (Fin.cases bounded142 (Fin.cases bounded170 (Fin.cases bounded171 (Fin.cases bounded172 (Fin.cases bounded173 (Fin.cases bounded174 (Fin.cases bounded175 (Fin.cases bounded176 (Fin.cases bounded177 (Fin.cases bounded178 (Fin.cases bounded179 (Fin.cases bounded180 (Fin.cases bounded181 (Fin.cases bounded182 Fin.elim0)))))))))))))))))))
+  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded137 (Fin.cases bounded138 (Fin.cases bounded139 (Fin.cases bounded140 (Fin.cases bounded141 (Fin.cases bounded142 (Fin.cases bounded170 (Fin.cases bounded171 (Fin.cases bounded172 (Fin.cases bounded173 (Fin.cases bounded174 (Fin.cases bounded175 (Fin.cases bounded176 (Fin.cases bounded177 (Fin.cases bounded178 (Fin.cases bounded179 (Fin.cases bounded180 (Fin.cases bounded181 (Fin.cases bounded182 (fun impossible => Fin.elim0 impossible))))))))))))))))))))
 
 private theorem bounded132 : Bounded primes 9 3454 domain132 := by
-  exact bounded_residues (p := 17) (by decide +kernel) (Fin.cases bounded133 (Fin.cases bounded134 (Fin.cases bounded135 (Fin.cases bounded136 (Fin.cases bounded183 (Fin.cases bounded184 (Fin.cases bounded231 (Fin.cases bounded232 (Fin.cases bounded233 (Fin.cases bounded234 (Fin.cases bounded235 (Fin.cases bounded236 (Fin.cases bounded258 (Fin.cases bounded259 (Fin.cases bounded260 (Fin.cases bounded282 (Fin.cases bounded283 Fin.elim0)))))))))))))))))
+  exact bounded_residues (p := 17) (by decide +kernel) (Fin.cases bounded133 (Fin.cases bounded134 (Fin.cases bounded135 (Fin.cases bounded136 (Fin.cases bounded183 (Fin.cases bounded184 (Fin.cases bounded231 (Fin.cases bounded232 (Fin.cases bounded233 (Fin.cases bounded234 (Fin.cases bounded235 (Fin.cases bounded236 (Fin.cases bounded258 (Fin.cases bounded259 (Fin.cases bounded260 (Fin.cases bounded282 (Fin.cases bounded283 (fun impossible => Fin.elim0 impossible))))))))))))))))))
 
 private theorem bounded128 : Bounded primes 9 3454 domain128 := by
   apply bounded_cut (cut := 8237)
@@ -114,7 +114,7 @@ private theorem bounded128 : Bounded primes 9 3454 domain128 := by
   · exact bounded130
 
 private theorem bounded106 : Bounded primes 9 3454 domain106 := by
-  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded107 (Fin.cases bounded108 (Fin.cases bounded109 (Fin.cases bounded110 (Fin.cases bounded111 (Fin.cases bounded112 (Fin.cases bounded113 (Fin.cases bounded114 (Fin.cases bounded115 (Fin.cases bounded116 (Fin.cases bounded117 (Fin.cases bounded118 (Fin.cases bounded119 (Fin.cases bounded120 (Fin.cases bounded121 (Fin.cases bounded122 (Fin.cases bounded123 (Fin.cases bounded124 (Fin.cases bounded125 Fin.elim0)))))))))))))))))))
+  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded107 (Fin.cases bounded108 (Fin.cases bounded109 (Fin.cases bounded110 (Fin.cases bounded111 (Fin.cases bounded112 (Fin.cases bounded113 (Fin.cases bounded114 (Fin.cases bounded115 (Fin.cases bounded116 (Fin.cases bounded117 (Fin.cases bounded118 (Fin.cases bounded119 (Fin.cases bounded120 (Fin.cases bounded121 (Fin.cases bounded122 (Fin.cases bounded123 (Fin.cases bounded124 (Fin.cases bounded125 (fun impossible => Fin.elim0 impossible))))))))))))))))))))
 
 private theorem bounded105 : Bounded primes 9 3454 domain105 := by
   apply bounded_cut (cut := 7607)
@@ -133,7 +133,7 @@ private theorem bounded104 : Bounded primes 9 3454 domain104 := by
   · exact bounded127
 
 private theorem bounded83 : Bounded primes 9 3454 domain83 := by
-  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded84 (Fin.cases bounded85 (Fin.cases bounded86 (Fin.cases bounded87 (Fin.cases bounded88 (Fin.cases bounded89 (Fin.cases bounded90 (Fin.cases bounded91 (Fin.cases bounded92 (Fin.cases bounded93 (Fin.cases bounded94 (Fin.cases bounded95 (Fin.cases bounded96 (Fin.cases bounded97 (Fin.cases bounded98 (Fin.cases bounded99 (Fin.cases bounded100 (Fin.cases bounded101 (Fin.cases bounded102 Fin.elim0)))))))))))))))))))
+  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded84 (Fin.cases bounded85 (Fin.cases bounded86 (Fin.cases bounded87 (Fin.cases bounded88 (Fin.cases bounded89 (Fin.cases bounded90 (Fin.cases bounded91 (Fin.cases bounded92 (Fin.cases bounded93 (Fin.cases bounded94 (Fin.cases bounded95 (Fin.cases bounded96 (Fin.cases bounded97 (Fin.cases bounded98 (Fin.cases bounded99 (Fin.cases bounded100 (Fin.cases bounded101 (Fin.cases bounded102 (fun impossible => Fin.elim0 impossible))))))))))))))))))))
 
 private theorem bounded82 : Bounded primes 9 3454 domain82 := by
   apply bounded_cut (cut := 8761)
@@ -152,7 +152,7 @@ private theorem bounded80 : Bounded primes 9 3454 domain80 := by
   · exact bounded82
 
 private theorem bounded55 : Bounded primes 9 3454 domain55 := by
-  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded56 (Fin.cases bounded57 (Fin.cases bounded58 (Fin.cases bounded59 (Fin.cases bounded60 (Fin.cases bounded61 (Fin.cases bounded62 (Fin.cases bounded63 (Fin.cases bounded64 (Fin.cases bounded65 (Fin.cases bounded66 (Fin.cases bounded67 (Fin.cases bounded68 (Fin.cases bounded69 (Fin.cases bounded70 (Fin.cases bounded71 (Fin.cases bounded72 (Fin.cases bounded73 (Fin.cases bounded74 Fin.elim0)))))))))))))))))))
+  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded56 (Fin.cases bounded57 (Fin.cases bounded58 (Fin.cases bounded59 (Fin.cases bounded60 (Fin.cases bounded61 (Fin.cases bounded62 (Fin.cases bounded63 (Fin.cases bounded64 (Fin.cases bounded65 (Fin.cases bounded66 (Fin.cases bounded67 (Fin.cases bounded68 (Fin.cases bounded69 (Fin.cases bounded70 (Fin.cases bounded71 (Fin.cases bounded72 (Fin.cases bounded73 (Fin.cases bounded74 (fun impossible => Fin.elim0 impossible))))))))))))))))))))
 
 private theorem bounded54 : Bounded primes 9 3454 domain54 := by
   apply bounded_cut (cut := 10711)
@@ -171,7 +171,7 @@ private theorem bounded52 : Bounded primes 9 3454 domain52 := by
   · exact bounded54
 
 private theorem bounded32 : Bounded primes 9 3454 domain32 := by
-  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded33 (Fin.cases bounded34 (Fin.cases bounded35 (Fin.cases bounded36 (Fin.cases bounded37 (Fin.cases bounded38 (Fin.cases bounded39 (Fin.cases bounded40 (Fin.cases bounded41 (Fin.cases bounded42 (Fin.cases bounded43 (Fin.cases bounded44 (Fin.cases bounded45 (Fin.cases bounded46 (Fin.cases bounded47 (Fin.cases bounded48 (Fin.cases bounded49 (Fin.cases bounded50 (Fin.cases bounded51 Fin.elim0)))))))))))))))))))
+  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded33 (Fin.cases bounded34 (Fin.cases bounded35 (Fin.cases bounded36 (Fin.cases bounded37 (Fin.cases bounded38 (Fin.cases bounded39 (Fin.cases bounded40 (Fin.cases bounded41 (Fin.cases bounded42 (Fin.cases bounded43 (Fin.cases bounded44 (Fin.cases bounded45 (Fin.cases bounded46 (Fin.cases bounded47 (Fin.cases bounded48 (Fin.cases bounded49 (Fin.cases bounded50 (Fin.cases bounded51 (fun impossible => Fin.elim0 impossible))))))))))))))))))))
 
 private theorem bounded30 : Bounded primes 9 3454 domain30 := by
   apply bounded_cut (cut := 7396)
@@ -190,10 +190,10 @@ private theorem bounded27 : Bounded primes 9 3454 domain27 := by
   · exact bounded29
 
 private theorem bounded4 : Bounded primes 9 3454 domain4 := by
-  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded5 (Fin.cases bounded6 (Fin.cases bounded7 (Fin.cases bounded8 (Fin.cases bounded9 (Fin.cases bounded10 (Fin.cases bounded11 (Fin.cases bounded12 (Fin.cases bounded13 (Fin.cases bounded14 (Fin.cases bounded15 (Fin.cases bounded16 (Fin.cases bounded17 (Fin.cases bounded18 (Fin.cases bounded19 (Fin.cases bounded20 (Fin.cases bounded21 (Fin.cases bounded22 (Fin.cases bounded23 Fin.elim0)))))))))))))))))))
+  exact bounded_residues (p := 19) (by decide +kernel) (Fin.cases bounded5 (Fin.cases bounded6 (Fin.cases bounded7 (Fin.cases bounded8 (Fin.cases bounded9 (Fin.cases bounded10 (Fin.cases bounded11 (Fin.cases bounded12 (Fin.cases bounded13 (Fin.cases bounded14 (Fin.cases bounded15 (Fin.cases bounded16 (Fin.cases bounded17 (Fin.cases bounded18 (Fin.cases bounded19 (Fin.cases bounded20 (Fin.cases bounded21 (Fin.cases bounded22 (Fin.cases bounded23 (fun impossible => Fin.elim0 impossible))))))))))))))))))))
 
 private theorem bounded1 : Bounded primes 9 3454 domain1 := by
-  exact bounded_residues (p := 17) (by decide +kernel) (Fin.cases bounded2 (Fin.cases bounded3 (Fin.cases bounded4 (Fin.cases bounded24 (Fin.cases bounded25 (Fin.cases bounded26 (Fin.cases bounded27 (Fin.cases bounded30 (Fin.cases bounded52 (Fin.cases bounded76 (Fin.cases bounded77 (Fin.cases bounded78 (Fin.cases bounded79 (Fin.cases bounded80 (Fin.cases bounded104 (Fin.cases bounded128 (Fin.cases bounded131 Fin.elim0)))))))))))))))))
+  exact bounded_residues (p := 17) (by decide +kernel) (Fin.cases bounded2 (Fin.cases bounded3 (Fin.cases bounded4 (Fin.cases bounded24 (Fin.cases bounded25 (Fin.cases bounded26 (Fin.cases bounded27 (Fin.cases bounded30 (Fin.cases bounded52 (Fin.cases bounded76 (Fin.cases bounded77 (Fin.cases bounded78 (Fin.cases bounded79 (Fin.cases bounded80 (Fin.cases bounded104 (Fin.cases bounded128 (Fin.cases bounded131 (fun impossible => Fin.elim0 impossible))))))))))))))))))
 
 private theorem bounded0 : Bounded primes 9 3454 domain0 := by
   apply bounded_cut (cut := 12227)

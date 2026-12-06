@@ -8,15 +8,35 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: write
 jobs:
   components:
     strategy:
       fail-fast: false
       matrix:
         gap: [8, 9, 10]
+    concurrency:
+      group: w843-sliced-case-${{ matrix.gap }}
+      cancel-in-progress: true
     runs-on: windows-2022
     timeout-minutes: 330
     steps:
+      - name: Cancel the exact superseded queued source
+        if: matrix.gap == 8
+        continue-on-error: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $record = gh api repos/tharunekam/math-work/actions/runs/47590303292 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw "Cannot read the superseded run" }
+          if ($record.head_sha -ne 'd5b90f61da2b8f37624de41b26414867893b9897' -or $record.path -ne '.github/workflows/w843-windows-sliced.yml') {
+            throw "Superseded source identity differs"
+          }
+          if ($record.status -ne 'completed') {
+            gh api --method POST repos/tharunekam/math-work/actions/runs/47590303292/cancel
+            if ($LASTEXITCODE -ne 0) { throw "The exact old run could not be cancelled" }
+          }
       - name: Preserve exact source line endings
         shell: pwsh
         run: git config --global core.autocrlf false
