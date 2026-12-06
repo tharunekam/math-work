@@ -1,15 +1,15 @@
 "use strict";
-function lowerForest(reader,math,cap,emit=()=>{}) {
- const s={cap,visited:0,reachable:0,priced:0,terminal:0,forced_edges:0,certificates:0,all_successors_forced:0,max_depth:0,depth:{}};
- const limit=Math.floor(Math.sqrt(cap)),sieve=new Uint8Array(limit+1),small=[],tested=new Map();
+function lowerForest(reader,math,cap,emit=()=>{},external=null) {
+ const s={cap:typeof cap==="bigint"?String(cap):cap,reference_depth:0,visited:0,reachable:0,priced:0,terminal:0,forced_edges:0,certificates:0,all_successors_forced:0,max_depth:0,depth:{}};
+ const limit=external?0:Math.floor(Math.sqrt(cap)),sieve=new Uint8Array(limit+1),small=[],tested=new Map();
  for(let n=2;n<=limit;n++){if(sieve[n])continue;small.push(n);for(let j=n*n;j<=limit;j+=n)sieve[j]=1}
  function prime(q){
-   if(q<2n||q>BigInt(cap))return false;const n=Number(q);
+   if(q<2n||q>BigInt(cap))return false;if(external){if(!tested.has(q))tested.set(q,external(q));return tested.get(q)}const n=Number(q);
    if(tested.has(n))return tested.get(n);let value=true;
    for(const p of small){if(p*p>n)break;if(n%p===0){value=false;break}}
    tested.set(n,value);return value;
  }
- const S=1n<<100n;const mers=[7,13,17,19,31].map(e=>[e,(1n<<BigInt(e))-1n]);
+ const S=1n<<100n;const mers=[7,13,17,19,31,61,89].map(e=>[e,(1n<<BigInt(e))-1n]);
  for(const [_,q]of mers)if(q<=BigInt(cap)&&!prime(q))throw Error('Nonprime exponent obstruction');
  function certify(st,q,rows){
    const n=st.X.length+st.c;
@@ -41,7 +41,7 @@ function lowerForest(reader,math,cap,emit=()=>{}) {
  let args;reader.observe=(_,__,a)=>{args=a};
  while(stack.length){
    const [st,parent,active]=stack.pop(),old=reader.step(st,parent),pre=s.visited++;
-   let needed=0,proof=null;
+   s.reference_depth=Math.max(s.reference_depth,45-st.level);let needed=0,proof=null;
    if(active){s.reachable++;const depth=45-st.level;s.max_depth=Math.max(s.max_depth,depth);s.depth[depth]=(s.depth[depth]??0)+1;
     if(old.terminal)s.terminal++;else{s.priced++;
      for(let i=old.children.length-1;i>=0;i--){const q=BigInt(old.children[i].b);if(!prime(q))continue;
