@@ -38,7 +38,12 @@ registered_middle_parents = {
 same_problem_proofs = ["proofs/" + name + ".lean" for name in problem_roots]
 prerequisite = "reductions/" + root + ".lean"
 first_three = [prerequisite, "proofs/" + root + ".H1.lean", "proofs/" + root + ".H2.lean"]
-observed_paths = sorted(set(paths + same_problem_proofs + first_three + list(registered_middle_parents)))
+# Monitor the already enrolled prerequisite files along with the new checked intervals.
+enrolled_proofs = ["proofs/" + root + f".H{k}.R1.H{j}.lean"
+                   for k in (3, 4) for j in (1, 2, 4)] if middle_partitions else []
+forward_target = "proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean"
+observed_paths = sorted(set(paths + same_problem_proofs + first_three + list(registered_middle_parents)
+                            + enrolled_proofs + [forward_target]))
 helpers["IDS"] = ids
 helpers["names"] = {name.lower(): name for name in ids}
 helpers["pattern"] = re.compile(
@@ -82,7 +87,8 @@ def board():
         cards[name] = {"card": card, "desk": desk}
     data["live"] = {"observed": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                     "views": views, "cards": cards,
-                    "w404_batch": site("/api/submissions/719d13cd1d0c0900c95e3528")}
+                    "w404_batch": site("/api/submissions/719d13cd1d0c0900c95e3528"),
+                    "w844_signed_chain": site("/api/receipts", after=46948, limit=4)}
     if middle_partitions:
         helpers["write_receipt"]("middle-partitions-live", {"targets": paths, "observed_paths": observed_paths, **data["live"]})
 

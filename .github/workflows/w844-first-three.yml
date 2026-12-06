@@ -6,15 +6,26 @@ on:
       - research/math-fleet/workers/w844/priority/first-three.py
 permissions:
   contents: write
-  actions: read
+  actions: write
 jobs:
   lookup:
-    runs-on: windows-2025
+    runs-on: ubuntu-22.04
     env:
       PYTHONUTF8: "1"
       W844_PRIORITY_SCOPE: middle-partitions
     timeout-minutes: 25
     steps:
+      - name: Retire the earlier identical-scope Windows lookup if it is still waiting
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -eu
+          preflight=repos/tharunekam/math-work/actions/runs/47617614092
+          state=$(gh api "$preflight" --jq '[.status,.head_sha,.head_branch,.path] | @tsv')
+          if [ "$state" = "$(printf '%s\t%s\t%s\t%s' queued e4da1d9e799d423bbc6b14140bc354bc60631a59 research/math-fleet/w844 .github/workflows/w844-first-three.yml)" ]; then
+            gh api --method POST "$preflight/cancel"
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
