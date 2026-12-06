@@ -30,7 +30,9 @@ private theorem some_width (x k : ℕ) : ∃ d, HasWidth x k d := by
   · intro n hn
     obtain ⟨j,hj,rfl⟩ := Finset.mem_map.mp hn
     exact Finset.mem_Icc.mpr ⟨Nat.zero_le _,by
-      simpa only [Nat.zero_add] using Nat.mul_le_mul_right (primorial x) (Finset.mem_range.mp hj).le⟩
+      change j*primorial x ≤ 0+k*primorial x
+      rw [Nat.zero_add]
+      exact Nat.mul_le_mul_right (primorial x) (Finset.mem_range.mp hj).le⟩
 
 noncomputable def diameter (x k : ℕ) : ℕ := by
   classical

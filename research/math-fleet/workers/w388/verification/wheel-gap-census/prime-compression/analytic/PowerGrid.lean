@@ -19,7 +19,7 @@ theorem primes_in_power_band (t a : ℕ) (large : 8*(a+2) < t) :
   have factor : N = U*t^2 := by simp only [N,U,pow_add]
   have twoN : 2 ≤ N := by
     have lower := Nat.pow_le_pow_right (by omega : 0<t) (show 1 ≤ a+2 by omega)
-    simpa only [pow_one] using (show 2 ≤ t^1 by simpa using tp).trans lower
+    exact (show 2 ≤ t^1 by rw [pow_one]; omega).trans lower
   have posN : 0 < (N : ℝ) := by exact_mod_cast (show 0<N by omega)
   have bigN : (2 : ℝ) ≤ (N : ℝ) := by exact_mod_cast twoN
   have positiveT : 0 < (t : ℝ) := by exact_mod_cast (show 0<t by omega)
@@ -35,8 +35,10 @@ theorem primes_in_power_band (t a : ℕ) (large : 8*(a+2) < t) :
     push_cast
     exact mul_le_mul_of_nonneg_left rt (by positivity)
   have shifted : Real.log ((N : ℝ)+1) ≤ 2*Real.log (N:ℝ) := by
-    rw [← Real.log_pow (N:ℝ) 2]
-    exact Real.log_le_log (by positivity) (by nlinarith [sq_nonneg ((N:ℝ)-1)])
+    calc
+      Real.log ((N:ℝ)+1) ≤ Real.log ((N:ℝ)^2) :=
+        Real.log_le_log (by positivity) (by nlinarith [sq_nonneg ((N:ℝ)-1)])
+      _ = 2 * Real.log (N:ℝ) := by norm_num [Real.log_pow]
   have lower : (N : ℝ)*Real.log 2 - Real.log ((N:ℝ)+1) ≤
       (N.primeCounting : ℝ)*Real.log (N:ℝ) :=
     (Chebyshev.psi_ge N).trans (Chebyshev.psi_le_primeCounting_mul_log N)
@@ -56,7 +58,7 @@ theorem primes_in_power_band (t a : ℕ) (large : 8*(a+2) < t) :
     nlinarith only [mult,lower,shifted,half,fac,forbidden]
   have small : U.primesLE.card ≤ U := by
     rw [Nat.primesLE_eq_filter_Ioc_zero]
-    simpa using (Finset.card_filter_le Nat.Prime (Finset.Ioc 0 U))
+    simpa using (Finset.card_filter_le (Finset.Ioc 0 U) Nat.Prime)
   have diff := Finset.card_le_card_sdiff_add_card (s := N.primesLE) (t := U.primesLE)
   rw [Nat.primesLE_card_eq_primeCounting] at diff
   change U ≤ (N.primesLE \ U.primesLE).card
@@ -82,7 +84,7 @@ theorem jacobsthal_on_power_grid (t r k : ℕ) (large : 8*(r+6) < t) (size : k �
     by_contra! qu
     exact lower (Nat.mem_primesLE.mpr ⟨qu,hq⟩)
   have num : Erdos687.Y z ≤ t^3*u := by
-    exact y.trans_eq (by dsimp [u]; rw [← pow_add]; congr 1 <;> omega)
+    exact y.trans_eq (by dsimp [u]; rw [← pow_add]; congr 1; omega)
   have quo : Erdos687.Y z/(u+1) ≤ t^3 := by
     apply (Nat.div_le_iff_le_mul (by omega : 0<u+1)).mpr
     calc Erdos687.Y z ≤ t^3*u := num
