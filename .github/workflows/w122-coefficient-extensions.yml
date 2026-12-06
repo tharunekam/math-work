@@ -1,0 +1,70 @@
+name: W122 verify extended coefficient constructions
+on:
+  push:
+    branches: [research/math-fleet/w122]
+    paths:
+      - '.github/workflows/w122-coefficient-extensions.yml'
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/complete-further-four.mjs'
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/common-group-extension.mjs'
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/five-source-deformations.mjs'
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/bounded-coefficient-pairs.mjs'
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/coefficient-incidences.mjs'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: windows-latest
+    timeout-minutes: 150
+    steps:
+      - name: Preserve exact source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399
+      - name: Replay all exact entrypoints
+        shell: python
+        run: |
+          import hashlib, json, pathlib, subprocess, time
+          root = pathlib.Path("research/math-fleet/workers/w122/mo-511399/common-pell-triples/")
+          destination = pathlib.Path("checks")
+          destination.mkdir()
+          jobs = [
+              ("complete-four", "complete-further-four", []),
+              ("common-group", "common-group-extension", []),
+              ("small", "bounded-coefficient-pairs", ["small"]),
+              ("disjoint", "bounded-coefficient-pairs", ["disjoint"]),
+              ("deformed", "five-source-deformations", []),
+              ("three-heights", "coefficient-incidences", ["1","64","32768","256","262144"]),
+              ("million", "bounded-coefficient-pairs", ["million"]),
+          ]
+          summary, failures = [], []
+          for label, name, arguments in jobs:
+              path = root / (name + ".mjs")
+              started = time.monotonic()
+              try:
+                  result = subprocess.run(["node", str(path), *arguments], capture_output=True,
+                                          text=True, encoding="utf-8", timeout=4200)
+                  (destination / (label + ".stderr")).write_text(result.stderr, encoding="utf-8")
+                  if result.returncode:
+                      raise ValueError(f"Node exit {result.returncode}: {result.stderr[-300:]}")
+                  output = json.loads(result.stdout)
+                  (destination / (label + ".json")).write_text(result.stdout, encoding="utf-8")
+                  summary.append({"check":label, "seconds":time.monotonic()-started,
+                                  "sourceSHA256":hashlib.sha256(path.read_bytes()).hexdigest(),
+                                  "outputSHA256":hashlib.sha256(result.stdout.encode()).hexdigest()})
+                  print(json.dumps(summary[-1]), flush=True)
+              except (ValueError, subprocess.TimeoutExpired) as error:
+                  failures.append([label,str(error)])
+                  print(json.dumps(failures[-1]), flush=True)
+              (destination / "summary.json").write_text(json.dumps({
+                  "source":"${{ github.sha }}","checks":summary,"failures":failures}, indent=2))
+          assert not failures, failures
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w122-coefficient-extensions-${{ github.sha }}
+          path: checks/
+          retention-days: 30
