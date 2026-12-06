@@ -1,0 +1,31 @@
+# Exclusion of the rank-one common-host elementary nine group
+
+This is a conditional obstruction in the regular F_3^7 translation model with (v,k,m)=(2187,3,27). It uses the common fixed host and group bound established in COMMON-FIXED-LINE.md and GLOBAL-GROUP-BOUND.md. It is not a proof of the registered unrestricted existence statement.
+
+Suppose G is elementary abelian of order nine and fixes a common three-dimensional host H pointwise. Let W=V/H. Every nonidentity g has Fix(g)=H. Write N_g=g-I=n_g composed with the quotient map to W, so n_g:W->V is injective; write B_g:W->W for its induced difference. Because N_g^3=0, B_g^2=0. Commutativity and injectivity give ker B_g=ker B_h for any two nonidentity elements, from n_g B_h=n_h B_g. Thus the common kernel K contains every image and B_g B_h=0; the quotient action is injective by the square-zero obstruction. The maps B_g are additive in g. This note excludes the case of common rank one, so dim K=3.
+
+## Field normal form
+
+Choose e in W outside K and independent generators g1,g2. Write a_i=B_gi(e); they are independent in K because the quotient action is faithful and the maps vanish on K. On the preimage of K the differences N_gi induce linear maps A_i:K->H. Both A_i and every nonzero linear combination of them are invertible (injectivity of the factored differences). Commutativity on a lift of e gives A1(a2)=A2(a1).
+
+Identify H with K by A1. The map M=A1^-1 A2 has no eigenvalue over F3, hence its characteristic polynomial of degree three is irreducible. Identify K and H with F27, where M acts as multiplication by a root alpha. The relation above gives a2=alpha*a1; by scaling coordinates take a1=1 and a2=alpha. Choose the section of K into V to send these two independent vectors to N_g1(e) and N_g2(e), respectively (here e denotes a chosen lift). Extend linearly. In coordinates (h,k,u) in F27 x F27 x F3 the two generator actions now have the form (h,k,u)->(h+a_i*k,k+a_i*u,u).
+
+Take a linear map L:F27->F27 with L(a_i)=a_i^2/2 for the two independent inputs. Under the linear coordinate change h'=h+L(k), the generators, and hence their whole group, act by
+(h',k,u) -> (h'+a*k+a^2*u/2,k+a*u,u), a in A=span_F3(1,alpha).
+The composition law is addition in A. Multiplying k and a by c and h' by c^2 preserves the form. Every two-dimensional F3 subspace of F27 is multiplicatively equivalent to every other: a scalar outside F3 cannot preserve such a subspace because it generates the cubic field, and the orbit of a two-space therefore has size 26/2=13, the number of two-spaces. We may use F27=F3[t]/(t^3-t-1), A=span(1,t).
+
+Every direction in the preimage E of K outside H is nonshort: for v there, N_g^2 v=0 and N_g v!=0, so its three distinct images under a nonidentity g are collinear projective points. H has precisely four shorts, a quadrangle Q. Every remaining short direction is uniquely normalized by u=1, and its orbit consists of the nine points
+(h',k,1)=(s+k^2/2,k,1), k in c+A,
+where s=h'-k^2/2 is invariant. Thus there are three fibers (cosets c+A) of 27 graph orbits each. We require 108 short points outside H, i.e. twelve graph orbits.
+
+## Exhaustive cap constraints and exact result
+
+In one fiber the selected labels form a subset of F27. Two distinct labels cannot differ by a signed square of a nonzero element of A (choose two points from one orbit and one from the other), or by a signed representative of Q (choose points with equal k). Three distinct labels cannot sum to minus a square of an element of A, including zero. These are necessary and sufficient within a fiber: if three affine points sum to zero then their k coordinates have the form k0,k0+d,k0-d, and the sum of their quadratic terms is d^2. Repeated orbit labels and coincident k coordinates are covered by the preceding pair restrictions; all three identical points are not a collinear triple. Two affine points with a short at infinity can occur only when their k coordinates agree.
+
+All 234 projective quadrangles in H are enumerated. The first Python implementation uses the above field formulas and exact recursive label enumeration, with a translation setting one selected label to zero. The maximum number of labels in one fiber is 3 for 84 quadrangles and 4 for 150. These bounds apply equally to all three fibers, as their within-fiber restrictions depend only on differences in A. Therefore a 112-cap needs four labels in each fiber and one of the latter 150 quadrangles.
+
+A linear coordinate change h' -> h'+c0*u+c1*l(k), where l:F27->F3 has kernel A and distinguishes the three cosets, translates the labels in the first two fibers independently while leaving the H quadrangle fixed and preserving the form of the orbit partition (it commutes with the group). Normalize one label in each of these fibers to zero. For every pair of normalized four-sets S0,S1, a third-fiber label s is forbidden if s0+s1+s=-d^2 for any s0 in S0, s1 in S1 and d in the coset l(d)=1. Indeed the k coordinates of such a triple can be chosen in the three different cosets. Out of all 140400 normalized pairs, 124672 leave no eligible third-fiber label and 15728 leave exactly one. None leaves the required four.
+
+The independent JavaScript verifier constructs all 81 actual graph orbits in ambient coordinates and computes their projective secant hit sets directly (minus the affine sum, and the difference at infinity), instead of using the square constraints to decide eligibility. It independently checks the 234 quadrangles, the exact single-fiber search, all 140400 normalized pairs, and the same availability histogram. Both executions exited zero. Published source verify-common-host-rank-one.mjs at cf9a24f2198cb13a11b6dd94034bb47fdffee125 has Git blob 8d769003d1231fd3d6c9a8ca21e44cda1dc56df9 and SHA256 ed7ea876666f1ab8283629a1212072b5e1750c8fefd48cfd0a5165a0988bd3d0. Run node verify-common-host-rank-one.mjs (executed with Node v22.16.0). The independent Python source and stdout are preserved in the replay archive.
+
+Consequently a common-host elementary group of order nine cannot have rank-one quotient differences. Rank-two quotient differences, and the lower symmetry types, are not excluded by this note. No hosted construction reservation is changed, and no Lean checker or upstream root acceptance is claimed.
