@@ -2,6 +2,7 @@ import FourBallSelectors
 import Transport
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.FinCases
 
 open scoped BigOperators
 namespace VegaFourBall
@@ -30,6 +31,12 @@ private theorem sigma_map {α β : Type} (xs : List α) (g : α → β) (f : β 
     sigma (xs.map g) f = sigma xs (fun i => f (g i)) := by
   simp only [sigma, List.map_map, Function.comp_def]
 
+private theorem int_ite_ext (p : Prop) (d e : Decidable p) (a b : Int) :
+    @ite Int p d a b = @ite Int p e a b := by
+  have equal : d = e := Subsingleton.elim d e
+  cases equal
+  rfl
+
 theorem ordered_edge_sum (x y : V → Int) :
     sigma edges (fun e => x e.1 * y e.2) =
       ∑ i : V, ∑ j : V, if adj i j then x i * y j else 0 := by
@@ -46,11 +53,14 @@ theorem ordered_edge_sum (x y : V → Int) :
       funext i
       apply congrArg (fun g : V → Int => ((List.finRange 13).map g).sum)
       funext j
-      by_cases edge : Vega13Colors.edge13 i j = true
-      · simp only [if_pos edge]
-        split <;> first | rfl | contradiction
-      · simp only [if_neg edge]
-        split <;> first | rfl | contradiction
+      first
+      | rfl
+      | exact int_ite_ext _ _ _ _ _
+      | congr 1 <;> first | rfl | apply Subsingleton.elim
+      | by_cases h : Vega13Colors.edge13 i j = true
+        · exact (if_pos h).trans (if_pos h).symm
+        · exact (if_neg h).trans (if_neg h).symm
+      | fin_cases i <;> fin_cases j <;> rfl
 
 private theorem total_fin (x y : Profile) : total x y =
     ∑ r : R, ∑ i : V, ∑ j : V, if adj i j then x r i * y r j else 0 := by
