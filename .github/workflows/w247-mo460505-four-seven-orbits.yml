@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w247-mo460505-four-seven-orbits.yml'
       - 'research/math-fleet/workers/w247/mo460505/automorphism-rigidity/single-prime-orbits/four-axes/FourSevenOrbits.lean'
+      - 'research/math-fleet/workers/w247/mo460505/automorphism-rigidity/single-prime-orbits/four-axes/split-kernel.cjs'
 permissions:
   contents: read
 concurrency:
@@ -31,13 +32,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p packet
-          cp 'research/math-fleet/workers/w247/mo460505/automorphism-rigidity/single-prime-orbits/four-axes/FourSevenOrbits.lean' packet/
+          node 'research/math-fleet/workers/w247/mo460505/automorphism-rigidity/single-prime-orbits/four-axes/split-kernel.cjs' 'research/math-fleet/workers/w247/mo460505/automorphism-rigidity/single-prime-orbits/four-axes/FourSevenOrbits.lean' packet
           cd packet
           export LEAN_PATH="$PWD"
           lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
           "$lean" --version | tee lean-version.txt
           sha256sum *.lean > source-sha256.txt
-          for m in FourSevenOrbits; do
+          while IFS= read -r m; do
             echo "checking $m"
             set +e
             "$lean" -j1 -DwarningAsError=true -o "$m.olean" "$m.lean" > "$m.stdout" 2> "$m.stderr"
@@ -46,7 +47,7 @@ jobs:
             printf '%s\t%s\n' "$m" "$code" >> exit-codes.tsv
             cat "$m.stdout" "$m.stderr"
             test "$code" -eq 0
-          done
+          done < modules.txt
           python3 - <<'PY'
           from pathlib import Path
           import re
