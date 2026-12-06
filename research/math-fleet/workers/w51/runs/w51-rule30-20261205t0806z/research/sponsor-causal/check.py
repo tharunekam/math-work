@@ -33,6 +33,8 @@ width = sys.argv[1]
 assert width in ("12","17")
 manifest = json.loads((folder / "manifest.json").read_bytes())[width]
 targets = [folder / "W51SponsorCausalStrip.lean"] + [repo / "generated" / (f["name"]+".lean") for f in manifest["files"]]
+if width == "17":
+    targets.append(folder / "W51SponsorGapRigidity.lean")
 for path in targets:
     base=path.read_bytes()
     assert not re.search(rb"\b(?:sorry|admit|axiom|sorryAx|native_decide)\b",base)
