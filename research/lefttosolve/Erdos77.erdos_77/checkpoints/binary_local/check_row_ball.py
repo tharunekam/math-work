@@ -55,7 +55,8 @@ MODULES = {
     "RamseyRowOneDeletion": 1,
     "RamseyRowConferenceVC": 2,
     "RamseyRowCollisionNative": 3,
-    "RamseyRowBallNearConference": 1
+    "RamseyRowBallNearConference": 1,
+    "RamseyRowBallGramVC": 4
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
