@@ -88,16 +88,24 @@ theorem recover (B : Base K)
     rw [parameter_eq]
     exact B.sub h4 B.one
   have h1 : B.Mem (form t x v1) := by
-    rw [← expanded_eval, ← at_normalize, coords1]
+    rw [← expanded_eval]
+    change B.Mem (atPoint x (expanded v1))
+    rw [← at_normalize, coords1]
     exact h14
   have h2 : B.Mem (form t x v2) := by
-    rw [← expanded_eval, ← at_normalize, coords2]
+    rw [← expanded_eval]
+    change B.Mem (atPoint x (expanded v2))
+    rw [← at_normalize, coords2]
     exact h33
   have h3 : B.Mem (form t x v3) := by
-    rw [← expanded_eval, normalized x coords3, at_mul]
+    rw [← expanded_eval, normalized x coords3]
+    change B.Mem (atPoint x (mul (geometric 14) (geometric 14)))
+    rw [at_mul]
     exact B.mul h14 h14
   have h4sq : B.Mem (form t x v4) := by
-    rw [← expanded_eval, normalized x coords4, at_mul]
+    rw [← expanded_eval, normalized x coords4]
+    change B.Mem (atPoint x (mul (geometric 33) (geometric 33)))
+    rw [at_mul]
     exact B.mul h33 h33
   by_cases hf : eval t F=0
   · by_cases hg : eval t G=0
