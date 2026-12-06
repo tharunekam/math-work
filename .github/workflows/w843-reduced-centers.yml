@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w843-reduced-centers.yml'
       - 'research/math-fleet/workers/w843/quadratic/Dyadic*.lean'
+      - 'research/math-fleet/workers/w843/quadratic/Quasipolynomial.lean'
       - 'research/math-fleet/workers/w843/quadratic/AffineCapacity*.lean'
       - 'research/math-fleet/workers/w843/quadratic/ReducedCenters.lean'
       - 'research/math-fleet/workers/w843/quadratic/WheelReflection.lean'
@@ -106,6 +107,21 @@ jobs:
           lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee "$out/import-build.log"
           test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/687.olean
           for module in QuadraticResidual AffineCapacity AffineCapacityExamples DyadicWheel DyadicReal; do
+            lake env python3 -I "$src/check.py" "$src/$module.lean" "$out"
+          done
+      - name: Compile the four-module quasipolynomial sieve against the original canonical covering length
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          src="$PWD/evidence/$WORKER/quadratic"
+          out="$PWD/results/quasipolynomial"
+          mkdir -p "$out"
+          node "$src/quasipolynomial.mjs" > "$out/arithmetic.json"
+          cmp "$src/quasipolynomial.json" "$out/arithmetic.json"
+          cd formal
+          lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee "$out/import-build.log"
+          for module in QuadraticResidual Bonferroni IntersectionCounts EulerBounds Quasipolynomial; do
             lake env python3 -I "$src/check.py" "$src/$module.lean" "$out"
           done
       - name: Archive original sources, checked objects and every compiler report

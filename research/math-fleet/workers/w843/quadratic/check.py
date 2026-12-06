@@ -45,6 +45,7 @@ def main():
         "Bonferroni": ("Fleet687.Bonferroni", ["truncation_error", "interval_sandwich", "Y_lt_of_positive_truncation"]),
         "IntersectionCounts": ("Fleet687.Bonferroni", ["moment_eq_intersections","intersection_is_class","class_count_bounds","assignment_intersection_bounds","moment_bounds","Y_lt_of_prime_products"]),
         "EulerBounds": ("Fleet687.Bonferroni", ["two_euler_products","omitted_mass","signed_subset_sum","lower_truncated_density","half_density"]),
+        "Quasipolynomial": ("Fleet687.Bonferroni", ["sum_by_card","Y_lt_by_truncated_sieve","term_count","Y_quasipolynomial"]),
         "PrimeCountBridge": ("Fleet687.PrimeCount", [
             "covered_lt_window", "prime_count_majorant", "eventually_log_square",
             "little_o_of_quadratic", "residual_of_quadratic",
