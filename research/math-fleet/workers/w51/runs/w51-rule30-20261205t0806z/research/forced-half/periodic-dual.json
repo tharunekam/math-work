@@ -1,0 +1,107 @@
+{
+  "problem": "Rule30.centerColumn_not_eventually_periodic",
+  "scope": "All full-line Rule 30 histories whose every column has the same prescribed positive temporal period P. The root has a periodicity condition on only one column.",
+  "statement": "At most F_(2P+2) distinct full-line P-periodic histories can exist. A history is determined by a single F_(2P+2)-valued code at the origin. Every code is recurrent under the deterministic spatial map and admits an actual return by that same bound.",
+  "derivation": "The compressed temporal state at a column is 0 for a white cell with white east, 1 for a white cell with black east, and 2 for a black cell. Moving to the west is a single-valued local update on these temporal states. Every physical state has arbitrarily far eastern predecessors, so it belongs to a cycle. On cycles the update is injective. A temporal word with no consecutive 1,0 has at most F_(2P+2) possibilities.",
+  "prior": {
+    "repo": "WolframInstitute/Rule30PrizeKit",
+    "commit": "aff44633cc252cdf421b38ff111123458205e649",
+    "path": "equivalents/Rule30Equivalents/PeriodicPoints.lean",
+    "blob": "c5dc57215e82be1ffcb415d2d0725dbd4394cd24",
+    "theorems": [
+      "ncard_fixedPoints_le",
+      "evol_add_factorial"
+    ],
+    "comparison": "The sponsor proves the more general 4^P cardinal bound including multiple velocities. This argument sharpens its zero-velocity bound. Boyle and Lee's jointly periodic point tables fix spatial width and count temporally periodic points of unspecified period; those quantifiers differ."
+  },
+  "finite_dual_experiment": [
+    {
+      "period": 1,
+      "states": 3,
+      "recurrent": 3,
+      "cycles": 2,
+      "max_spatial_period": 2
+    },
+    {
+      "period": 2,
+      "states": 9,
+      "recurrent": 3,
+      "cycles": 2,
+      "max_spatial_period": 2
+    },
+    {
+      "period": 3,
+      "states": 27,
+      "recurrent": 15,
+      "cycles": 3,
+      "max_spatial_period": 12
+    },
+    {
+      "period": 4,
+      "states": 81,
+      "recurrent": 31,
+      "cycles": 6,
+      "max_spatial_period": 7
+    },
+    {
+      "period": 5,
+      "states": 243,
+      "recurrent": 48,
+      "cycles": 5,
+      "max_spatial_period": 25
+    },
+    {
+      "period": 6,
+      "states": 729,
+      "recurrent": 99,
+      "cycles": 4,
+      "max_spatial_period": 84
+    },
+    {
+      "period": 7,
+      "states": 2187,
+      "recurrent": 108,
+      "cycles": 9,
+      "max_spatial_period": 15
+    },
+    {
+      "period": 8,
+      "states": 6561,
+      "recurrent": 119,
+      "cycles": 9,
+      "max_spatial_period": 80
+    },
+    {
+      "period": 9,
+      "states": 19683,
+      "recurrent": 195,
+      "cycles": 7,
+      "max_spatial_period": 135
+    },
+    {
+      "period": 10,
+      "states": 59049,
+      "recurrent": 598,
+      "cycles": 11,
+      "max_spatial_period": 155
+    },
+    {
+      "period": 11,
+      "states": 177147,
+      "recurrent": 421,
+      "cycles": 4,
+      "max_spatial_period": 275
+    },
+    {
+      "period": 12,
+      "states": 531441,
+      "recurrent": 1159,
+      "cycles": 18,
+      "max_spatial_period": 138
+    }
+  ],
+  "total_checked_states": 797160,
+  "numerical_scope": "Every ternary temporal state at each P up to 12, including transient states. Counts are numerical until an appropriate finite certificate is compiled.",
+  "verification": "Source checkpoint pending stock Lean.",
+  "root_proved": false
+}

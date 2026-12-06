@@ -75,7 +75,8 @@ theorem complete {w X} (ex : Evolves w X) {p : Nat} (wall : Periodic p w)
     intro diff
     obtain ⟨d,small,first⟩ := first_of_mismatch (Y 0) (X 0) j diff
     have ne := (first_observation ey ex d 0 first).2
-    exact ne (equal d (by omega))
+    apply ne
+    simpa only [Nat.zero_add] using equal d (by omega)
 
 #print axioms plane_clock
 #print axioms complete

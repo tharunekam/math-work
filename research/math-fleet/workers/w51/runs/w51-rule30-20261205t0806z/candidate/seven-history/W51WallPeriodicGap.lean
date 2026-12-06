@@ -9,9 +9,9 @@ namespace W51.WallPeriodicGap
 
 open W51.ForcedHalf W51.ForcedPrefixes
 
-def Periodic (p : Nat) (a : Nat → Bool) := ∀ t, a (t+p)=a t
+def Periodic {α : Type} (p : Nat) (a : Nat → α) := ∀ t, a (t+p)=a t
 
-theorem reduce_phase {a : Nat → Bool} {p : Nat} (pos : 0<p)
+theorem reduce_phase {α : Type} {a : Nat → α} {p : Nat} (pos : 0<p)
     (per : Periodic p a) (t : Nat) : a t=a (t%p) := by
   induction t using Nat.strongRecOn with
   | ind t ih =>

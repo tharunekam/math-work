@@ -153,6 +153,13 @@ theorem spatial_tail {w X} (ex : Evolves w X) (p : Nat) (pos : 0<p)
   refine ⟨a,b,lt,?_,fun t k => (fields (later k t)).1⟩
   rwa [(word_counts p).1] at bound
 
+theorem profile_mem {w X} (ex : Evolves w X) (j t n : Nat) :
+    profile X j t n∈words n false :=
+  accepts ex j t n false (fun h => Bool.noConfusion h)
+
+theorem index_collision {α : Type} (xs : List α) (f : Nat → α) (mem : ∀ i, f i∈xs) :
+    ∃ a b, a<b ∧ b≤xs.length ∧ f a=f b := pigeon xs f mem
+
 /-- The same periodic completion has a uniformly recurrent spatial tail
 and bounded white gaps while retaining the entire chosen initial prefix. -/
 theorem complete_tail {w X} (ex : Evolves w X) {p : Nat} (wall : Periodic p w)
@@ -166,6 +173,8 @@ theorem complete_tail {w X} (ex : Evolves w X) {p : Nat} (wall : Periodic p w)
   obtain ⟨a,b,lt,bound,spatial⟩ := spatial_tail ey (n*p) pos per
   exact ⟨Y,a,b,ey,per,avoids,matches,gaps black,lt,bound,spatial⟩
 
+#print axioms profile_mem
+#print axioms index_collision
 #print axioms complete_tail
 #print axioms word_counts
 #print axioms spatial_tail
