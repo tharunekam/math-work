@@ -1,0 +1,95 @@
+{
+  "original_artifact_id": 15980011494,
+  "original_zip_bytes": 28898277,
+  "original_zip_sha256": "sha256:5c416061e4bd313fd0985970a1ac5b892264791efd74112366a5db458bf9398e",
+  "run": 47609699988,
+  "job": 145956317797,
+  "commit": "2262b015fc07db7c46869436588fe030536a48e5",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "donor_count": 74,
+  "original_log_sha256": "8922540529504167cd13ad12907aaabbaa2e70ab92320822e3d913ed942492fb",
+  "printed_stream_hash_review": {
+    "commands": 130,
+    "verified": 258,
+    "absent": [
+      "mathlib-cache-1 stdout",
+      "mathlib-cache-1 stderr"
+    ],
+    "bad": []
+  },
+  "axiom_checked": [
+    {
+      "actual_type": "W160TenSigned.signed_cover (src dst : Array ℕ) (e : W160TenMeaning.V ≃ W160TenMeaning.V) (D : ℕ) (positive : 0 < D)\n  (C : W160TenMeaning.V → W160TenMeaning.V → ℤ)\n  (integer_rows :\n    ∀ (i : W160TenMeaning.V),\n      ∑ k, C i k = ↑D ∧\n        ∀ (x : W160TenMeaning.V),\n          ∑ k, C i k * ↑(W160TenPacket.digit src[↑k]! ↑x) = ↑D * ↑(W160TenPacket.digit dst[↑i]! ↑(e x)))\n  (a w : W160TenMeaning.V → ℝ) (unit_sum : ∑ i, a i = 1)\n  (coordinates : ∀ (x : W160TenMeaning.V), ∑ i, a i * W160TenMeaning.mass dst i x = w x)\n  (nonnegative : ∀ (k : W160TenMeaning.V), 0 ≤ ∑ i, a i * ↑(C i k)) :\n  W160Subdivision.Covers (W160TenMeaning.mass src) fun x => w (e x)",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "W160TenSigned.signed_cover",
+      "raw_axiom_report": "'W160TenSigned.signed_cover' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "W160TenCones.dual_nonnegative (a : W160TenMeaning.V → ℝ) (ha : ∀ (i : W160TenMeaning.V), 0 ≤ a i)\n  (path : List W160TenCones.Form) (valid : ∀ (j : ℕ), 0 ≤ W160TenCones.evaluate a (W160TenCones.rowAt path j))\n  (f : W160TenCones.Form) (d : W160TenCones.Dual) (checked : W160TenCones.testDual path f d = true) :\n  0 ≤ W160TenCones.evaluate a f",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "W160TenCones.dual_nonnegative",
+      "raw_axiom_report": "'W160TenCones.dual_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "W160TenCones.transport {n : ℕ} (root : Array ℕ) (charts : Fin n → W160TenCones.Chart)\n  (honest : ∀ (d : Fin n), W160TenCones.Honest root (charts d)) (t : W160TenCones.Cover n)\n  (checked : W160TenCones.validate charts [] t = true) : W160TenCover.Good root",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "W160TenCones.transport",
+      "raw_axiom_report": "'W160TenCones.transport' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "W160TenRoot136.sparse_root : W160TenCover.Good W160TenRoot136.cell22",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "W160TenRoot136.sparse_root",
+      "raw_axiom_report": "'W160TenRoot136.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "W160TenRoot159.sparse_root : W160TenCover.Good W160TenRoot159.cell24",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "W160TenRoot159.sparse_root",
+      "raw_axiom_report": "'W160TenRoot159.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "W160TenRoot529.sparse_root : W160TenCover.Good W160TenRoot529.cell29",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "W160TenRoot529.sparse_root",
+      "raw_axiom_report": "'W160TenRoot529.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "W160TenRoot662.sparse_root : W160TenCover.Good W160TenRoot662.cell20",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "W160TenRoot662.sparse_root",
+      "raw_axiom_report": "'W160TenRoot662.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "scope": "Four fresh whole-simplex declarations. The two mathlib cache streams were hash-reported; 258 other streams were byte-matched to the printed console. The original GitHub ZIP was downloaded through its authentic descriptor. Independent extraction of its compressed bytes requires an available native file reader."
+}
