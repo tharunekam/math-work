@@ -36,9 +36,11 @@ def main():
             "affine_lift", "affine_near_center", "cost_spec", "cost_dvd_iff", "cost_mul_gcd",
             "cost_eq_primorial_div_gcd", "affordable_window", "residual_iff_costly")),
         "Budget": ("Fleet687.AffineBudget", (
-            "weighted_near_center", "weight_of_card", "bounded_exception_window")),
+            "weighted_near_center", "weight_of_card", "bounded_exception_window_uniform", "bounded_exception_window")),
         "Asymptotic": ("Fleet687.AffineAsymptotic", (
             "near_linear_bounded_exceptions", "exceptional_count_of_gap", "canonical_residual_iff_many")),
+        "Growing": ("Fleet687.AffineGrowing", (
+            "near_linear_sparse_exceptions", "growing_count_of_gap", "canonical_residual_iff_growing")),
     }
     reports = {}
     for module, (namespace, declarations) in modules.items():

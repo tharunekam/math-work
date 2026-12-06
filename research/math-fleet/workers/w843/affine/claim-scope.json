@@ -33,11 +33,11 @@
       "multiplierTests": 151500
     }
   },
-  "pending": "Strict Lean 4.33.1 replay of both immutable canonical parents and fourteen statements in AffineCenter, Budget and Asymptotic.",
+  "pending": "Strict Lean 4.33.1 compilation of both immutable canonical ancestors and eighteen declarations in the four worker modules. Unrestricted near-linear intervals remain open.",
   "exact_multiplier": "For positive M, cost(M,x,s) = primorial(floor(x/M)) / gcd(primorial(floor(x/M)),s). For every B, cost divides B exactly when each p<=x/M divides s or B.",
   "additional_research": {
     "file": "Budget.lean",
-    "sha256": "b4c2ce7e17693e741c55359243e0865db7c3e00715959a738d75ffbce3e253fc",
+    "sha256": "ee43a61a50be23cb2dfdebdc7b222ef5ce020a838773f88f7bea029a8269ac73",
     "statements": [
       "An additive center has a linear prime window if the total x/p+1 weight of the small exceptions is at most pi(x) and those exceptions avoid the finite wheel.",
       "If a center misses at most k small primes, absorb missing primes <=T in a multiplier B<=T^k, and charge the remaining primes by k*(x/T+1). Provided that quantity is at most pi(x), a survivor occurs within T^k*W*x of the center."
@@ -55,10 +55,33 @@
   },
   "asymptotic": {
     "file": "Asymptotic.lean",
-    "sha256": "81153bd568c9546d4d0c8bed41d67f17617e7891b937c5ad90186abd6506bc31",
+    "sha256": "43cb82c12951aa46fd2781ec26092419c105d04f51e715fa43648bdc2818ebbc",
     "quantifiers": "For all fixed M>=1 and k>=0 and each fixed real epsilon>0, eventually in x and uniformly in s, if at most k of the primes p<=x/M fail to divide s, then there is 0<n<=x^(1+epsilon) coprime to the primorial after translating by s.",
     "argument": "Use T=ceil(8 k log x)+W+1, Chebyshev's x<=4 pi(x) log x, and 2k<=pi(x) eventually. The integer floor budget k(floor(x/T)+1)<=pi(x) follows. The affine step costs at most W*T^k*x and every fixed power of log x is little-o of x^epsilon.",
     "canonical_equivalence": "The parent R3.H2 is equivalent, for every fixed M and k, to the same assertion restricted to intervals where every center with a right-hand x^(1+epsilon/2) reserve misses more than k distinct small primes.",
+    "status": "SOURCE_COMPLETE_KERNEL_PENDING"
+  },
+  "kernel_contract": {
+    "modules": 6,
+    "theorems": 18,
+    "canonical_ancestor_modules": 2,
+    "worker_modules": 4
+  },
+  "growing_exception_count": {
+    "source": "Growing.lean",
+    "source_sha256": "dbf43c466165b72f3b6c5405ebfd7ae2e1dd16dee048f1fae934788b4870b448",
+    "quantifiers": "For each fixed M>=1 and epsilon>0, eventually in x and uniformly for every center s with k exceptions, k log(log x) <= min(1,epsilon/6) log x implies some 0<n<=x^(1+epsilon) has gcd(s+n,primorial x)=1.",
+    "proof": "The same wheel works for all k. With L=log x one has k<=L and 2k<=pi(x). Choose T=ceil(8kL)+W+1, which satisfies T<=L^3 eventually. Then k log T<=3k log L<=(epsilon/2) log x. The affine multiplier contributes at most x^(epsilon/2), and the fixed W is eventually at most x^(epsilon/2).",
+    "canonical_residual": "For every fixed M the canonical R3.H2 statement is equivalent to its restriction to intervals whose deep centers all exceed the explicit logarithmic threshold.",
+    "independent_integer_results": {
+      "centers": 24136,
+      "wheelClasses": 295971,
+      "primeTests": 885334,
+      "positiveCapacityConclusions": 509,
+      "partitions": 163536,
+      "exactThresholdBudgets": 85041,
+      "cubeBounds": 332878
+    },
     "status": "SOURCE_COMPLETE_KERNEL_PENDING"
   }
 }

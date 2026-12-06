@@ -115,14 +115,14 @@ theorem weight_of_card {M x s T k : ℕ} (hT : 0 < T)
 /-- For an interval with at most k exceptional primes, absorb only its
 small exceptional primes into an affine multiplier. The large exceptional
 primes are charged by counting residue classes. -/
-theorem bounded_exception_window (M k : ℕ) (hM : 1 ≤ M) :
-    ∃ W : ℕ, 0 < W ∧ ∀ x T : ℕ, 64 ≤ x → M*W ≤ x → W ≤ T →
+theorem bounded_exception_window_uniform (M : ℕ) (hM : 1 ≤ M) :
+    ∃ W : ℕ, 0 < W ∧ ∀ k x T : ℕ, 64 ≤ x → M*W ≤ x → W ≤ T →
       k*(x/T+1) ≤ x.primeCounting → ∀ s : ℕ, (exceptions M x s).card ≤ k →
       ∃ n : ℕ, 0 < n ∧ n ≤ T^k*(W*x) ∧ (s+n).Coprime (primorial x) := by
   classical
   obtain ⟨W, hW, near⟩ := weighted_near_center M hM
   refine ⟨W, hW, ?_⟩
-  intro x T x64 mx WT budget s count
+  intro k x T x64 mx WT budget s count
   let A := exceptions M x s
   let low := A.filter fun p => p ≤ T
   let B := ∏ p ∈ low, p
@@ -155,6 +155,14 @@ theorem bounded_exception_window (M k : ℕ) (hM : 1 ≤ M) :
   exact ⟨B*q, Nat.mul_pos positive (by omega), Nat.mul_le_mul cap (mem_primesLE.mp hq).1,
     transfer q safe⟩
 
+theorem bounded_exception_window (M k : ℕ) (hM : 1 ≤ M) :
+    ∃ W : ℕ, 0 < W ∧ ∀ x T : ℕ, 64 ≤ x → M*W ≤ x → W ≤ T →
+      k*(x/T+1) ≤ x.primeCounting → ∀ s : ℕ, (exceptions M x s).card ≤ k →
+      ∃ n : ℕ, 0 < n ∧ n ≤ T^k*(W*x) ∧ (s+n).Coprime (primorial x) := by
+  obtain ⟨W, hW, all⟩ := bounded_exception_window_uniform M hM
+  exact ⟨W, hW, all k⟩
+
+#print axioms bounded_exception_window_uniform
 #print axioms bounded_exception_window
 #print axioms weighted_near_center
 #print axioms weight_of_card

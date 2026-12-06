@@ -49,6 +49,12 @@ function checkBudget() {
       }
     }
   }
-  return {centers,wheelClasses,primeTests,positiveCapacityConclusions,partitions,exactThresholdBudgets};
+  let cubeBounds=0;
+  for(let L=10;L<=100;L++) for(let W=1;W+2<=L;W++) for(let k=0;k<=L;k++){
+    const T=8*k*L+W+1;
+    if(T>L*L*L) throw Error("logarithmic multiplier bound");
+    cubeBounds++;
+  }
+  return {centers,wheelClasses,primeTests,positiveCapacityConclusions,partitions,exactThresholdBudgets,cubeBounds};
 }
 console.log(JSON.stringify(checkBudget()));

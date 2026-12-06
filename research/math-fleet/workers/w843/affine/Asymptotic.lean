@@ -8,7 +8,7 @@ namespace Fleet687.AffineAsymptotic
 open Nat Finset Filter Real Fleet687.AffineCenter Fleet687.AffineBudget
 
 /-- The lower Chebyshev estimate used by the canonical R3.H2.R2 proof. -/
-private theorem pi_log_lower {n : ℕ} (hn : 64≤n) : (n:ℝ)≤4*(n.primeCounting:ℝ)*Real.log n := by
+theorem pi_log_lower {n : ℕ} (hn : 64≤n) : (n:ℝ)≤4*(n.primeCounting:ℝ)*Real.log n := by
   have h64 : 64≤(n:ℝ) := by exact_mod_cast hn
   have hlog : 0<Real.log (n:ℝ) := Real.log_pos (by linarith)
   have id : Real.log ((n:ℝ)+1)=Real.log (((n:ℝ)+1)/8)+Real.log 8 := by rw [Real.log_div (by positivity) (by norm_num)]; ring
@@ -19,7 +19,7 @@ private theorem pi_log_lower {n : ℕ} (hn : 64≤n) : (n:ℝ)≤4*(n.primeCount
   have l2 : (1:ℝ)/2≤Real.log 2 := by linarith [Real.log_two_gt_d9]
   nlinarith [mul_le_mul_of_nonneg_left l2 (Nat.cast_nonneg n)]
 
-private theorem threshold_budget {k x T : ℕ} (x64 : 64 ≤ x) (hT : 0 < T)
+theorem threshold_budget {k x T : ℕ} (x64 : 64 ≤ x) (hT : 0 < T)
     (many : 2*k ≤ x.primeCounting) (cover : 8*(k:ℝ)*log x ≤ T) :
     k*(x/T+1) ≤ x.primeCounting := by
   have raw : (2:ℝ)*k*x ≤ (T:ℝ)*x.primeCounting := calc

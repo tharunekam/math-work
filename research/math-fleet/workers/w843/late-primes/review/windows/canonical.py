@@ -116,7 +116,8 @@ def main():
             checked_command([lake, "env", sys.executable, "-X", "utf8", "-I",
                 source / "check.py", canonical, source, RESULT], env, "canonical-affine")
             receipt = json.loads((RESULT / "receipt.json").read_bytes())
-            if (len(receipt["theorems"]) != 14 or len(receipt["modules"]) != 5
+            contract = json.loads((source / "claim-scope.json").read_bytes())["kernel_contract"]
+            if (len(receipt["theorems"]) != contract["theorems"] or len(receipt["modules"]) != contract["modules"]
                     or any(row["exit"] != 0 for row in receipt["modules"])):
                 raise ValueError("incomplete affine theorem receipt")
         else:
