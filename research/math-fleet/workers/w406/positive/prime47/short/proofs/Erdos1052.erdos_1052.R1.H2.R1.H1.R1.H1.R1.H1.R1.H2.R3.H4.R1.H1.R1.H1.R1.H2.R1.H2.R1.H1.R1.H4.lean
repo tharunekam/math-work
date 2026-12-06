@@ -3,13 +3,14 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Fintype.Fin
 
-/-! The exact level-44 prime-127 witness below the prime-47 branch.
-TheBarLab formulated the registered witness rule, W43 and W36 developed
-the search, and W114 supplied the rational prices and successor lists. -/
+/-! A finite witness for the prime-127 child of the prime-47 reduction.
+TheBarLab provided the registered recurrence. W43 and W36 supplied the search
+and W114 the initial state certificates. Each displayed price is checked
+against the original recurrence, with every successor in the stated family. -/
 
 open Finset
 
-namespace MathFleet.W406.Finite47Child127
+namespace MathFleet.W406.CompactTail127
 
 private theorem fromFinite {m n : ℕ} (S : Finset (Finset ℕ))
     (P : Fin m → Fin n → Finset ℕ → Prop)
@@ -44,9 +45,8 @@ theorem witness : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4
     dsimp only [family] at h
     rcases h with ⟨hl,rfl,rfl,rfl,rfl⟩ | ⟨hl,rfl,rfl,rfl,rfl⟩
     · obtain rfl : l = 43 := by omega
-      refine Or.inr ⟨152, 35667, 13,
-        (fun f => ((if f = 19 then 1771852 else if f = 31 then 1084588 else if f = 43 then 481068 else if f = 47 then 1431656 else if f = 127 then 30106 else 646055) : ℚ) / 536870912),
-        (5651273 / 536870912 : ℚ),
+      refine Or.inr ⟨152, 774, 13,
+        (fun f => ((if f = 19 then 14 else 11) : ℚ) / 4096), (44/4096 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -54,17 +54,17 @@ theorem witness : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4
       · infer_instance
       · decide +kernel
     · obtain rfl : l = 42 := by omega
-      refine Or.inr ⟨152, 45965, 13,
-        (fun f => ((if f = 31 then 1084588 else if f = 43 then 481068 else if f = 47 then 1431656 else if f = 127 then 23361 else if f = 151 then 222307 else 646055) : ℚ) / 536870912),
-        (5651273 / 536870912 : ℚ),
+      refine Or.inr ⟨152, 1337, 13,
+        (fun f => ((if f = 31 then 17 else if f = 47 then 22 else 13) : ℚ) / 8192), (87/8192 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-      refine fromFinite _ _ (fun k j U => ?_) ?_
-      · infer_instance
-      · decide +kernel
+      intro k j U hU
+      dsimp only
+      intro hk hlo hhi hp hx
+      omega
 
-end MathFleet.W406.Finite47Child127
+end MathFleet.W406.CompactTail127
 
 theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1.H4 :=
-  MathFleet.W406.Finite47Child127.witness
+  MathFleet.W406.CompactTail127.witness

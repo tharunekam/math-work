@@ -3,13 +3,14 @@ import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Fintype.Fin
 
-/-! The exact level-44 prime-103 witness below the prime-47 branch.
-TheBarLab formulated the registered witness rule, W43 and W36 developed
-the search, and W114 supplied the rational prices and successor lists. -/
+/-! A finite witness for the prime-103 child of the prime-47 reduction.
+TheBarLab provided the registered recurrence. W43 and W36 supplied the search
+and W114 the initial state certificates. Each displayed price is checked
+against the original recurrence, with every successor in the stated family. -/
 
 open Finset
 
-namespace MathFleet.W406.Finite47Child103
+namespace MathFleet.W406.CompactTail103
 
 private theorem fromFinite {m n : ℕ} (S : Finset (Finset ℕ))
     (P : Fin m → Fin n → Finset ℕ → Prop)
@@ -54,9 +55,8 @@ theorem witness : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4
     dsimp only [family] at h
     rcases h with ⟨hl,rfl,rfl,rfl,rfl⟩ | ⟨hl,rfl,rfl,rfl,rfl⟩ | ⟨hl,rfl,rfl,rfl,rfl⟩ | ⟨hl,rfl,rfl,rfl,rfl⟩ | ⟨hl,rfl,rfl,rfl,rfl⟩ | ⟨hl,rfl,rfl,rfl,rfl⟩ | ⟨hl,rfl,rfl,rfl,rfl⟩ | ⟨hl,rfl,rfl,rfl,rfl⟩ | ⟨hl,rfl,rfl,rfl,rfl⟩ | ⟨hl,rfl,rfl,rfl,rfl⟩ | ⟨hl,rfl,rfl,rfl,rfl⟩ | ⟨hl,rfl,rfl,rfl,rfl⟩
     · obtain rfl : l = 43 := by omega
-      refine Or.inr ⟨152, 33257, 13,
-        (fun f => ((if f = 31 then 1084588 else if f = 43 then 195155 else if f = 47 then 1431656 else if f = 103 then 1306256 else 1771852) : ℚ) / 536870912),
-        (5651273 / 536870912 : ℚ),
+      refine Or.inr ⟨152, 705, 13,
+        (fun f => ((if f = 19 then 4 else 3) : ℚ) / 1024), (11/1024 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -64,9 +64,8 @@ theorem witness : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4
       · infer_instance
       · decide +kernel
     · obtain rfl : l = 42 := by omega
-      refine Or.inr ⟨128, 41896, 13,
-        (fun f => ((if f = 43 then 195155 else if f = 47 then 1431656 else if f = 103 then 1306256 else if f = 113 then 37121 else 1084588) : ℚ) / 536870912),
-        (25630 / 536870912 : ℚ),
+      refine Or.inr ⟨128, 626, 13,
+        (fun _ => (7/2048 : ℚ)), (7/2048 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -74,19 +73,18 @@ theorem witness : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4
       · infer_instance
       · decide +kernel
     · obtain rfl : l = 41 := by omega
-      refine Or.inr ⟨128, 84516, 13,
-        (fun f => ((if f = 43 then 390310 else if f = 47 then 2863312 else if f = 103 then 2612511 else if f = 113 then 74241 else if f = 127 then 25410 else 2169176) : ℚ) / 1073741824),
-        (25410 / 1073741824 : ℚ),
+      refine Or.inr ⟨128, 2140, 13,
+        (fun f => ((if f = 31 then 9 else if f = 47 then 11 else if f = 103 then 10 else 4) : ℚ) / 4096), (4/4096 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-      refine fromFinite _ _ (fun k j U => ?_) ?_
-      · infer_instance
-      · decide +kernel
+      intro k j U hU
+      dsimp only
+      intro hk hlo hhi hp hx
+      omega
     · obtain rfl : l = 42 := by omega
-      refine Or.inr ⟨192, 53111, 13,
-        (fun f => ((if f = 31 then 1084588 else if f = 43 then 195155 else if f = 47 then 1431656 else if f = 103 then 1306256 else if f = 127 then 20218 else 1771852) : ℚ) / 536870912),
-        (3999149 / 536870912 : ℚ),
+      refine Or.inr ⟨192, 3119, 13,
+        (fun f => ((if f = 19 then 217 else if f = 31 then 133 else if f = 47 then 175 else if f = 103 then 160 else 43) : ℚ) / 65536), (470/65536 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -94,9 +92,8 @@ theorem witness : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4
       · infer_instance
       · decide +kernel
     · obtain rfl : l = 41 := by omega
-      refine Or.inr ⟨384, 80090, 13,
-        (fun f => ((if f = 43 then 1042468 else if f = 47 then 2863312 else if f = 103 then 2612511 else if f = 127 then 1412819 else if f = 151 then 444614 else 2169176) : ℚ) / 1073741824),
-        (1910573 / 1073741824 : ℚ),
+      refine Or.inr ⟨384, 1687, 13,
+        (fun f => ((if f = 31 then 9 else if f = 47 then 11 else if f = 103 then 10 else if f = 127 then 6 else 5) : ℚ) / 4096), (5/4096 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -104,9 +101,8 @@ theorem witness : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4
       · infer_instance
       · decide +kernel
     · obtain rfl : l = 40 := by omega
-      refine Or.inr ⟨752, 134435, 13,
-        (fun f => ((if f = 31 then 4338351 else if f = 43 then 780620 else if f = 103 then 5225022 else if f = 151 then 889228 else 31949) : ℚ) / 2147483648),
-        (31949 / 2147483648 : ℚ),
+      refine Or.inr ⟨752, 3965, 13,
+        (fun f => ((if f = 31 then 34 else if f = 103 then 40 else 9) : ℚ) / 16384), (9/16384 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
@@ -114,67 +110,67 @@ theorem witness : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4
       · infer_instance
       · decide +kernel
     · obtain rfl : l = 39 := by omega
-      refine Or.inr ⟨752, 162652, 13,
-        (fun f => ((if f = 31 then 4338351 else if f = 43 then 780620 else if f = 103 then 5225022 else if f = 151 then 889228 else if f = 751 then 715113 else 26407) : ℚ) / 2147483648),
-        (26407 / 2147483648 : ℚ),
+      refine Or.inr ⟨752, 11093, 13,
+        (fun f => ((if f = 31 then 133 else if f = 43 then 24 else if f = 103 then 160 else if f = 151 then 28 else if f = 751 then 22 else 12) : ℚ) / 65536), (12/65536 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-      refine fromFinite _ _ (fun k j U => ?_) ?_
-      · infer_instance
-      · decide +kernel
+      intro k j U hU
+      dsimp only
+      intro hk hlo hhi hp hx
+      omega
     · obtain rfl : l = 40 := by omega
-      refine Or.inr ⟨258, 100174, 13,
-        (fun f => ((if f = 47 then 2863312 else if f = 103 then 2612511 else if f = 127 then 21438 else if f = 151 then 444614 else if f = 257 then 522503 else 2169176) : ℚ) / 1073741824),
-        (21438 / 1073741824 : ℚ),
+      refine Or.inr ⟨258, 4506, 13,
+        (fun f => ((if f = 31 then 67 else if f = 47 then 88 else if f = 103 then 80 else if f = 257 then 16 else 15) : ℚ) / 32768), (15/32768 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-      refine fromFinite _ _ (fun k j U => ?_) ?_
-      · infer_instance
-      · decide +kernel
+      intro k j U hU
+      dsimp only
+      intro hk hlo hhi hp hx
+      omega
     · obtain rfl : l = 40 := by omega
-      refine Or.inr ⟨282, 96630, 13,
-        (fun f => ((if f = 43 then 390310 else if f = 103 then 2612511 else if f = 127 then 22225 else if f = 151 then 444614 else if f = 281 then 1913979 else 2169176) : ℚ) / 1073741824),
-        (22225 / 1073741824 : ℚ),
+      refine Or.inr ⟨282, 2491, 13,
+        (fun f => ((if f = 31 then 17 else if f = 103 then 20 else if f = 281 then 15 else 7) : ℚ) / 8192), (7/8192 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-      refine fromFinite _ _ (fun k j U => ?_) ?_
-      · infer_instance
-      · decide +kernel
+      intro k j U hU
+      dsimp only
+      intro hk hlo hhi hp hx
+      omega
     · obtain rfl : l = 40 := by omega
-      refine Or.inr ⟨384, 100312, 13,
-        (fun f => ((if f = 43 then 390310 else if f = 47 then 2863312 else if f = 103 then 2612511 else if f = 127 then 21409 else if f = 151 then 444614 else if f = 383 then 1403585 else 2169176) : ℚ) / 1073741824),
-        (21409 / 1073741824 : ℚ),
+      refine Or.inr ⟨384, 4640, 13,
+        (fun f => ((if f = 31 then 67 else if f = 47 then 88 else if f = 103 then 80 else if f = 383 then 43 else 15) : ℚ) / 32768), (15/32768 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-      refine fromFinite _ _ (fun k j U => ?_) ?_
-      · infer_instance
-      · decide +kernel
+      intro k j U hU
+      dsimp only
+      intro hk hlo hhi hp hx
+      omega
     · obtain rfl : l = 41 := by omega
-      refine Or.inr ⟨192, 72389, 13,
-        (fun f => ((if f = 19 then 3543703 else if f = 31 then 2169176 else if f = 43 then 390310 else if f = 47 then 2863312 else if f = 103 then 2612511 else 29667) : ℚ) / 1073741824),
-        (29667 / 1073741824 : ℚ),
+      refine Or.inr ⟨192, 1986, 13,
+        (fun f => ((if f = 19 then 55 else if f = 31 then 34 else if f = 47 then 44 else if f = 103 then 40 else 17) : ℚ) / 16384), (17/16384 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-      refine fromFinite _ _ (fun k j U => ?_) ?_
-      · infer_instance
-      · decide +kernel
+      intro k j U hU
+      dsimp only
+      intro hk hlo hhi hp hx
+      omega
     · obtain rfl : l = 42 := by omega
-      refine Or.inr ⟨152, 43711, 13,
-        (fun f => ((if f = 43 then 195155 else if f = 47 then 1431656 else if f = 103 then 1306256 else if f = 151 then 222307 else 1084588) : ℚ) / 536870912),
-        (5651273 / 536870912 : ℚ),
+      refine Or.inr ⟨152, 1783, 13,
+        (fun f => ((if f = 31 then 34 else if f = 47 then 44 else if f = 103 then 40 else 19) : ℚ) / 16384), (173/16384 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-      refine fromFinite _ _ (fun k j U => ?_) ?_
-      · infer_instance
-      · decide +kernel
+      intro k j U hU
+      dsimp only
+      intro hk hlo hhi hp hx
+      omega
 
-end MathFleet.W406.Finite47Child103
+end MathFleet.W406.CompactTail103
 
 theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1.H2 :=
-  MathFleet.W406.Finite47Child103.witness
+  MathFleet.W406.CompactTail103.witness
