@@ -47,6 +47,7 @@ jobs:
           while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           sha256sum "evidence/cleanup/w16-superadditive-pascal-countermodel-dec05/TrimmedGramMixing.lean" > results/source.sha256
+          printf '%s  %s\n' 1bc86e07001bc9c5543b3ac040a2fe0511881c838001903b8cc025e5565206ae evidence/cleanup/w16-superadditive-pascal-countermodel-dec05/TrimmedGramMixing.lean | sha256sum --check
           printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
       - name: Compile candidate and audit exact axioms
         run: |
