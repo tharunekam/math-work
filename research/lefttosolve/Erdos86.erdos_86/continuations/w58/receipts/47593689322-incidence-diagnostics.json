@@ -1,0 +1,56 @@
+{
+  "observed": "2026-12-06T03:36:53Z",
+  "stage": "b39de8b01a95e4c3718fa23bca14cbaafc792097",
+  "run": 47593689322,
+  "job": 145905671454,
+  "artifact": {
+    "id": 15968501480,
+    "github_sha256": "116b3450ae98a775ca4a5b4fe615a937307f8f78fbdbfc9cb864bd3a8f0bdeb2"
+  },
+  "full_job_log_git_blob": "3d4e0f3000311520b9a8179675dba4c2a98c8226",
+  "manifest": {
+    "CubeSatQ4": {
+      "status": "compiled",
+      "exit_status": 1
+    },
+    "NoTwoIncidenceCNF": {
+      "status": "blocked",
+      "missing_prerequisites": [
+        "CubeSatQ4"
+      ]
+    },
+    "NoTwoDisjointCertificate": {
+      "status": "blocked",
+      "missing_prerequisites": [
+        "NoTwoIncidenceCNF"
+      ]
+    }
+  },
+  "module_source": "2abcdb55005306bc30fcf837054f114473968a2a",
+  "command": {
+    "argv": [
+      "C:\\Users\\runneradmin\\.elan\\bin\\lake.EXE",
+      "env",
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "D:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\\CubeSatQ4.olean",
+      "CubeSatQ4.lean"
+    ],
+    "cwd": "D:\\a\\math-work\\math-work\\formal"
+  },
+  "process": {
+    "exit_status": 1,
+    "elapsed_seconds": 919.1560000000001
+  },
+  "stdout": "CubeSatQ4.lean:76:77: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nCubeSatQ4.lean:79:44: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nCubeSatQ4.lean:132:28: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`\nCubeSatQ4.lean:132:9: error: Tactic `rcases` failed: `x✝ : ?m.90` is not an inductive datatype\nCubeSatQ4.lean:159:52: error: unexpected identifier; expected '}'\nCubeSatQ4.lean:159:50: error: unsolved goals\nn : ℕ\nc : CNF.Clause (PosFin n)\nh : List.Nodup c ∧ (List.all c fun l => !List.contains c (l.1, !l.2)) = true\n⊢ ∀ (l : PosFin n), (l, true) ∉ c ∨ (l, false) ∉ c\nCubeSatQ4.lean:176:6: error: Tactic `contradiction` failed\n\ncase isFalse\nn : ℕ\nv : PosFin n → Bool\nc : CNF.Clause (PosFin n)\nd : DefaultClause n\nhv : CNF.Clause.eval v c = true\nh✝ : ¬(List.Nodup c ∧ (List.all c fun l => !List.contains c (l.1, !l.2)) = true)\nhc : sorry = some d\n⊢ d.clause = c\nCubeSatQ4.lean:179:14: error: Ambiguous term\n  x1✝ ⊨ x2✝\nPossible interpretations:\n  x1✝ ⊨ x2✝ : Prop\n  \n  x1✝ ⊨ x2✝ : Prop\n  \n  x1✝ ⊨ x2✝ : Prop\nCubeSatQ4.lean:179:2: error: `simp` made no progress\n",
+  "stderr": "INTERNAL PANIC: out of memory\n",
+  "baseline_modules": {
+    "OfficialStatement": "0",
+    "UpstreamReduction": "0",
+    "CubeFaceBridge": "0"
+  },
+  "geometric_exclusions_kernel_checked": false,
+  "root_verified": false,
+  "repair": "Separate canonical edge/face numbering from the generic RUP soundness proof and from the unrelated Q4 unary-counter certificate. Fix reported syntax/API/linter errors. Do not re-run the same monolithic certificate on the same memory budget. Preserve the finite independent DIMACS/RUP evidence."
+}
