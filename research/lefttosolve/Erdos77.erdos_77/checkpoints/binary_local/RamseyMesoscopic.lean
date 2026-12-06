@@ -1,5 +1,5 @@
 import RamseyTableCertificate
-import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Choose.Sum
 
 namespace Erdos77Mesoscopic
 
@@ -85,6 +85,33 @@ theorem diagonal_binomial_modulus (n d : ℕ) :
     (fun x _ y _ => pascal (by omega) (by omega))
   exact h.trans (Nat.mul_le_mul_left _ (mixed_strip n d))
 
+/-- One summand of the natural-number binomial expansion. The tilt t is
+free and can be selected after fixing the desired relative error. -/
+theorem tilted_choose (n d t : ℕ) :
+    t^n * (n+d).choose n ≤ (t+1)^(n+d) := by
+  have term : t^n * 1^(n+d-n) * (n+d).choose n ≤
+      ∑ i ∈ Finset.range (n+d+1), t^i * 1^(n+d-i) * (n+d).choose i :=
+    Finset.single_le_sum (f := fun i : ℕ => t^i * 1^(n+d-i) * (n+d).choose i)
+      (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr (by omega))
+  have total : (∑ i ∈ Finset.range (n+d+1), t^i * 1^(n+d-i) * (n+d).choose i) = (t+1)^(n+d) := by
+    simpa only [Nat.cast_id] using (add_pow t 1 (n+d)).symm
+  rw [total] at term
+  simpa only [one_pow, mul_one] using term
+
+/-- An exact integer version of the relative-scale bound. Taking logs,
+for positive t the difference of the unnormalized logarithms is at most
+n·log(1+1/t) plus d·log(4(t+1)). -/
+theorem diagonal_tilted_modulus (n d t : ℕ) :
+    diagonalRamsey (n+1+d) * t^n ≤ 4^d * (t+1)^(n+d) * diagonalRamsey (n+1) := by
+  have middle : (d+d).choose d ≤ 4^d := calc
+    _ ≤ (2:ℕ)^(d+d) := by simpa using tilted_choose d d 1
+    _ = 4^d := by rw [show d+d=2*d by omega, pow_mul]; rfl
+  calc
+    _ ≤ ((d+d).choose d * ((n+d).choose n * diagonalRamsey (n+1))) * t^n :=
+      Nat.mul_le_mul_right _ (diagonal_binomial_modulus n d)
+    _ = (d+d).choose d * (t^n * (n+d).choose n) * diagonalRamsey (n+1) := by ring
+    _ ≤ _ := Nat.mul_le_mul_right _ (Nat.mul_le_mul middle (tilted_choose n d t))
+
 end Erdos77Mesoscopic
 
 #print axioms Erdos77Mesoscopic.ramsey_mono
@@ -92,3 +119,5 @@ end Erdos77Mesoscopic
 #print axioms Erdos77Mesoscopic.pascal_rectangle
 #print axioms Erdos77Mesoscopic.mixed_strip
 #print axioms Erdos77Mesoscopic.diagonal_binomial_modulus
+#print axioms Erdos77Mesoscopic.tilted_choose
+#print axioms Erdos77Mesoscopic.diagonal_tilted_modulus
