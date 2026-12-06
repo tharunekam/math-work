@@ -1,0 +1,9 @@
+# Odd involutory anchors 97–127
+
+W104/W23 continuation of b5a28d02d9f8c8b99536bbe17e6eff42bb916de2 and 08009183bcf669fc1ebca57b26ababbd16187318; no independent registered submission. The prior 18 odd residuals and 21 even rotation orbits are not closed by this extension.
+
+For every odd n from 97 through 127, enumerate exact coprime CRT sign factors A,B of 2^n−1. All proper odd divisors of these n are at most 63; use the prior verified ordinary anchor classification for descent. For other cases use A>3B−2 or the exact earlier geometric triple-swap condition L>0, L²>4g²2^n, g=3A³−4A²+1, L=2^n+1−A³−8A². Direct original-field certificates resolve five additional cases not covered by the geometric inequality, as well as every one of the thirteen geometric cases.
+
+The exact ordinary census is 2116 patterns: 16 inverse, 1988 descent, 42 diagonal, 13 geometric, 5 additional direct, 52 unresolved. Complete restricted odd anchors: 97,107,121,127. The two Mersenne-prime anchors are instances of the previous general theorem, not new mathematical claims. Degrees 97 and 121 and their dyadic multiples follow using the existing inverse-ground transfer theorem. This does not establish unrestricted a(n) or universal H4.
+
+Local independent audit used plain polynomial long division, 172 recursively certified primes including Lucas–Lehmer for Mersenne primes, and 108 original derivative evaluations. The JavaScript readback replay checks all 18 direct packets separately from the carryless discovery implementation. The larger searches were interrupted by a local time limit; unresolved cases remain open. The attached research archive contains complete factor and coverage tables, primality witnesses and executable discovery and independent replay. Canonical Lean source generation reuses the earlier authenticated original-field pipeline; acceptance requires actual hosted verdicts. No sibling ownership or canonical publication path was changed.
