@@ -69,3 +69,11 @@ The two terms follow by averaging the character of \(Y\) in the ordinary and the
  \quad\text{for every }x.
 \]
 In particular \(2^t\) divides \(q\). The divisibility concerns exact translation averaging into half-occupied physical edges. The covered-child construction in the quadratic theorem only needs this averaging on chosen directions, and coordinate permutations are outside this lower bound.
+
+A stronger cubic lower bound uses two even-sized blocks. For even \(t\), let \(Q(x)=\sum_{j=1}^{t/2} x_{2j-1}x_{2j}\) on a \(t\)-bit block. Every unnormalized Walsh coefficient of \((-1)^Q\) is \(\pm2^{t/2}\), by taking the product of the four-point transforms of its disjoint pairs. On two \(t\)-bit blocks \(X,Y\) and one bit \(z\) use the marked row \(f=(1+z)Q(X)+z(1+Q(Y))\). It is balanced and
+\[
+ \mathbb E[(-1)^f\mid X=x]=\tfrac12\big((-1)^{Q(x)}-2^{-t/2}\big).
+\]
+Every nonzero \(X\)-character has nonzero coefficient. Half-occupancy in \(q\) translated copies forces the empirical distribution of the \(X\)-shifts to have zero coefficient at every nonzero character, hence to be uniform by Walsh inversion. Thus \(2^t\mid q\) already in dimension \(2t+2\), with all other rows transverse parity.
+
+Without a degree restriction the universal bound \(2^{n-1}\) for translation averaging of balanced rows is sharp on infinitely many dimensions. Put \(n=t+1\) with even \(t\ge10\). Start with the sign \((-1)^{Q(x)}\) above. Flip \(2^{t/2-1}\) positive sites, making sure to include \(0\) and the \(t\) unit vectors. All of those prescribed sites are positive and \(2^{t/2-1}\ge t+1\). The sign is now exactly balanced. For every nonzero character the chosen sites include both character values, so its unnormalized coefficient changes by strictly less than \(2^{t/2}\). Hence all the originally nonzero coefficients at nonzero characters stay nonzero. Use this as the one marked row and full transverse parity elsewhere. If physical marked-edge multiplicity in an ensemble of translations is exactly half its size on every edge, its marginal shift on all \(t\) transverse bits must be uniform. This forces \(2^{n-1}\mid q\); the even translations attain it. The [finite packing theorem](finite_headroom_exchange.md) permits different isometries and edge assignments and covers the half-density regime with polynomially many copies.

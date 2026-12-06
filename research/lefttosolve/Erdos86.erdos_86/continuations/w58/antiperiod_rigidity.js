@@ -119,4 +119,28 @@ function cubicConditional(t) {
     conditionalSignAtZero:counts[0],conditionalSignAway:counts[mask]};
 }
 
-console.log(JSON.stringify({cubic:cubic(),general:exhaustiveLift(),exactAveraging:[1,2,3,4,5,6].map(cubicConditional)},null,2));
+
+function spectrum(t,sharp) {
+  const N=2**t;
+  const sign=Array.from({length:N},(_,x)=>{
+    let b=0;for(let i=0;i<t;i+=2)b^=((x>>i)&(x>>(i+1))&1);
+    return 1-2*b;
+  });
+  let removed=0;
+  if(sharp){
+    const sites=new Set([0,...Array.from({length:t},(_,i)=>1<<i)]),m=2**(t/2-1);
+    for(let x=0;sites.size<m&&x<N;x++)if(sign[x]===1)sites.add(x);
+    for(const x of sites){check(sign[x]===1,'positive switched site');sign[x]=-1;}
+    removed=sites.size;check(removed===m,'balanced correction size');
+  }
+  const walsh=sign.slice();
+  for(let step=1;step<N;step*=2)for(let i=0;i<N;i+=2*step)for(let j=0;j<step;j++){
+    const a=walsh[i+j],b=walsh[i+j+step];walsh[i+j]=a+b;walsh[i+j+step]=a-b;
+  }
+  check(walsh[0]===(sharp?0:2**(t/2))&&walsh.slice(1).every(c=>c!==0),'all nonconstant modes');
+  if(!sharp)check(walsh.every(c=>Math.abs(c)===2**(t/2)),'bent product factors');
+  return {transverseBlock:t,removed,nonzeroNonconstant:walsh.slice(1).filter(c=>c!==0).length,
+    requiredDivisor:N};
+}
+
+console.log(JSON.stringify({cubic:cubic(),general:exhaustiveLift(),exactAveraging:[1,2,3,4,5,6].map(cubicConditional),twoBlocks:[2,4,6,8,10,12].map(t=>spectrum(t,false)),fullTransverse:[10,12,14,16].map(t=>spectrum(t,true))},null,2));
