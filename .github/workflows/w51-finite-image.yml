@@ -4,20 +4,12 @@ name: W51 finite predecessor language and R2 phase bound
     branches: [research/math-fleet/w51]
     paths:
       - .github/workflows/w51-finite-image.yml
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51WallPreimages.lean
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51WallReverse.lean
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51WallExtremalTree.lean
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51WallForbiddenPrefix.lean
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51WallImageLanguage.lean
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51WallImageCount.lean
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51WallSecondPhase.lean
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/audit_finite_image.mjs
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/check_w402_small_witnesses.py
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/finite-image-kernel-request.json
 permissions:
   contents: read
 concurrency:
-  group: w51-finite-image
-  cancel-in-progress: true
+  group: w51-finite-image-${{ github.sha }}
+  cancel-in-progress: false
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
@@ -70,7 +62,19 @@ jobs:
           set -euo pipefail
           node "$FOLDER/../research/forced-half/audit_finite_image.mjs" > spatial-results/image-census.json
           python -c 'import json,os; from pathlib import Path; assert json.load(open("spatial-results/image-census.json")) == json.load(open(Path(os.environ["FOLDER"]).parent/"research/forced-half/finite-image-counts.json"))'
+      - name: Check all physical inverse cascade sample transitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          node "$FOLDER/../research/forced-half/audit_inverse_cascade.mjs" > spatial-results/cascade-census.json
+          python -c 'import json,os; from pathlib import Path; assert json.load(open("spatial-results/cascade-census.json")) == json.load(open(Path(os.environ["FOLDER"]).parent/"research/forced-half/inverse-cascade-receipt.json"))'
+      - name: Compile the universal reset word, physical ray equality and all finite boundary histories
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/cascade W51WallFullFibre
       - name: Compile the inverse automaton and exact image counts
+        if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail

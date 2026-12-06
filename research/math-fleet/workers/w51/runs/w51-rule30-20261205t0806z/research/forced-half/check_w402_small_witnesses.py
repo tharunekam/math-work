@@ -10,10 +10,10 @@ import sys
 import urllib.request
 
 repo = "tharunekam/math-work"
-commit = "3df9ce163b14fe945daf259bce427e418e6c57fd"
+commit = "ee19ef746bd5807e7e3e8896381111a6fc269108"
 directory = "research/math-fleet/workers/w402/exact-witnesses"
 files = {
-    "SimpleCycleSearch": ("f5d4f6c0f00e369a094c0d6187e6fc604f32421e", "42a918d80d649397ac8813c842a3f321d0baf8ed7404a71f2fe1cd10c6c03be6"),
+    "SimpleCycleSearch": ("3420a0087e8fdb3ff5ff64c5b846201971d08670", "c4c8bc06dc78f2020ea2e05b09b9c2e4a0f476f2bb75f7f0176395a4c31df07c"),
     "SmallWitnesses": ("b3eda09382f06c875efa9bd8e136f5112dc4c45e", "f8e24cea61fdf76cf352dc8d3e7bd2eded1227fc613cd0fc2b9e8f00bfe27086"),
 }
 out = Path(sys.argv[1]).resolve()
