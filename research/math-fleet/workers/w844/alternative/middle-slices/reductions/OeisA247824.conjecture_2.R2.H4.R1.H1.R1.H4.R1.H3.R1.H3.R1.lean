@@ -11,7 +11,7 @@ import Mathlib.Tactic
 -- (#167887, #168753, #188865). @VestigeClub supplied the endpoint reduction
 -- for the counterexample found by Khai-Hoan Nguyen-Dang.
 
-namespace W844.PrefixSlices
+namespace W844MiddlePartitions3.Slices
 
 open Finset
 
@@ -105,7 +105,7 @@ theorem weighted_correct (mask width weight : ℕ) (lengthOf : ℕ → ℕ) (ter
 
 end
 
-end W844.PrefixSlices
+end W844MiddlePartitions3.Slices
 
 
 namespace W844MiddlePartitions3
@@ -1897,10 +1897,10 @@ theorem chainExact {x y Re s S : ℕ} (hy0 : 177 ≤ y+1) (hy1 : y ≤ 31110)
     exact (ih (A+S)).trans (h'.add_right _)
 /-- The original kernel popcount counts precisely the bits below the specified prefix. -/
 theorem chunk_rank (mask length : ℕ) (bound : length ≤ 524286) :
-    chunkExact mask length = W844.PrefixSlices.rank mask length := by
+    chunkExact mask length = W844MiddlePartitions3.Slices.rank mask length := by
   by_cases hzero : length = 0
   · subst length
-    simp [chunkExact, W844.PrefixSlices.rank]
+    simp [chunkExact, W844MiddlePartitions3.Slices.rank]
   · have hb : Nat.beq length 0 = false := by
       cases h : Nat.beq length 0 with
       | false => rfl
@@ -1909,7 +1909,7 @@ theorem chunk_rank (mask length : ℕ) (bound : length ≤ 524286) :
     rw [hb]
     change H1P2E.ecnt (mask % 2^length) length = _
     rw [H1P2E.ecnt_spec (N := length) (Nat.mod_lt _ (Nat.two_pow_pos _)) bound le_rfl]
-    unfold H2Pop.cntBits W844.PrefixSlices.rank
+    unfold H2Pop.cntBits W844MiddlePartitions3.Slices.rank
     apply congrArg Finset.card
     ext i
     simp only [Finset.mem_filter, Finset.mem_range, Nat.testBit_mod_two_pow,
@@ -1920,13 +1920,13 @@ theorem chunk_rank (mask length : ℕ) (bound : length ≤ 524286) :
 noncomputable def pieceSlices (T B w a b A S : ℕ) : ℕ :=
   let u := cut w a b (A+S)
   let v := cut w a b A
-  W844.PrefixSlices.weighted chunkExact 524286 T S (cutCountE B a u)
+  W844MiddlePartitions3.Slices.weighted chunkExact 524286 T S (cutCountE B a u)
     (fun n => target w n - A) (ivalA B u v)
 
 theorem pieceSlices_eq (T B w a b A S : ℕ) :
     pieceSlices T B w a b A S = pieceExact T B w a b A S := by
   unfold pieceSlices pieceExact
-  rw [W844.PrefixSlices.weighted_correct chunkExact 524286 chunk_rank, H2Glue.lsum_eq]
+  rw [W844MiddlePartitions3.Slices.weighted_correct chunkExact 524286 chunk_rank, H2Glue.lsum_eq]
 
 noncomputable def incrementSlices (x y r A S T P N R : ℕ) : ℤ :=
   (pieceSlices T (P &&& R) (x/r) (y/r+1) (y+1) A S : ℤ) -
