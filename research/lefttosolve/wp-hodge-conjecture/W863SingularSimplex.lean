@@ -16,7 +16,7 @@ open OMA.S_wp_hodge_conjecture
 
 universe u v w
 
-abbrev singularSet (E : Type u) [TopologicalSpace E] : SSet.{u} :=
+noncomputable abbrev singularSet (E : Type u) [TopologicalSpace E] : SSet.{u} :=
   TopCat.toSSet.obj (TopCat.of E)
 
 abbrev SingularSimplex (n : ℕ) (E : Type u) [TopologicalSpace E] :=
