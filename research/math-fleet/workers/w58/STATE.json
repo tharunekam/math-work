@@ -42,58 +42,54 @@
     "registry_heartbeat": "4949bb60b9c6900cf21819fcd5e7be40a51ba2be",
     "prior_handoff_commit": "875acce8582d9461c7eb5616e306be22842e9501",
     "registry_expires_at": "2026-12-06T19:33:57Z",
-    "latest_pinned_status": [
-      [
-        47659520348,
-        "completed",
-        "failure",
-        null
-      ],
-      [
-        47661094192,
-        "completed",
-        "success",
-        null
-      ],
-      [
-        47663228195,
-        "in_progress",
-        "Compile all 24 current modules and audit axioms",
-        null
-      ],
-      [
-        47665158429,
-        "queued",
-        null,
-        null
-      ],
-      [
-        47667109030,
-        "queued",
-        null,
-        null
-      ],
-      [
-        47676807190,
-        "queued",
-        null,
-        null
-      ]
-    ],
+    "latest_pinned_status": {
+      "47665158429": {
+        "run_id": 47665158429,
+        "job_id": 146131344062,
+        "stage": "34ebe19bdad2a65f059466a5d24939ac27a0a19f",
+        "branch": "verify/w58-portable-kernel-20261206",
+        "status": "queued",
+        "conclusion": null,
+        "step": null
+      },
+      "47667109030": {
+        "run_id": 47667109030,
+        "job_id": 146137516343,
+        "stage": "a23c1b143e8eb506c4aa3b77f0e22849d16718b3",
+        "branch": "verify/w58-portable-kernel-20261206",
+        "status": "queued",
+        "conclusion": null,
+        "step": null
+      },
+      "47676807190": {
+        "run_id": 47676807190,
+        "job_id": 146168383135,
+        "stage": "9ece16c92011b353df5e90fa9d5b44798f0643e4",
+        "branch": "verify/w58-portable-kernel-20261206",
+        "status": "queued",
+        "conclusion": null,
+        "step": null
+      }
+    },
     "registry_planner": {
       "run": 47561672606,
       "commit": "85f7c6d783911c2d0f1de6f7e8cbecdd4422db07",
       "status": "queued",
       "last_seen": "2026-12-05T19:56:38Z"
     },
-    "latest_formal_candidate": "MarkedVacancyTilt corrected recheck 47676807190; FaceDerivativePrediction source only, for next dependency-closed NoTwoDegree check.",
+    "latest_formal_candidate": {
+      "VacancyDirectionGram": "75204a0e6c1466688ad7b6bbf6c0f003328e77fa",
+      "MissingStepVariation": "7a6f6dc6bebc39ed541d0c9e948864fceb410d75",
+      "status": "source_only",
+      "next": "focused native check with FaceDerivativePrediction"
+    },
     "latest_verifier_schedule": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261206T1730Z-successor.json",
     "previous_execution_token": "w58-review-20261206t1533z-adaptive-majority",
     "checkpoint_commit": "9362cae0e289029cfa7b00b591969c924485721b",
     "predecessor_token": "w58-review-20261206t1533z-adaptive-majority",
     "worker_prior_sha": "875acce8582d9461c7eb5616e306be22842e9501",
     "execution_token": "w58-audit-20261206t1826z-hereditary-restrictions",
-    "last_progress_at": "2026-12-06T18:44:22Z"
+    "last_progress_at": "2026-12-06T18:53:00Z"
   },
   "canonical_conditional_check": {
     "run": 47473916226,
@@ -1697,21 +1693,33 @@
     "exact_directional_balance": "Every exactly half-density input admits O(n^3) copies reallocated with exact physical multiplicities to covered square-free children having exactly half the edges in each individual direction. Cyclic rotations suffice, and translations alone suffice when the input itself has all directional counts equal."
   },
   "matching_reserve_kernel": {
-    "w": "dbe18982368953418910cded9bf0dbb0b1590626",
-    "stage": "4d8a540c64d9b0b72444ec17ec96f7b5a81699ba",
-    "prior": "e1e90a8d82190b6d7d7e9ab1ad018925d686a1b3",
-    "branch": "verify/w58-portable-kernel-20261206",
-    "inputs": {
-      "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean": "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",
-      "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean": "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
-      "research/math-fleet/workers/w58/no_two/MatchingReserve.lean": "5273e20474ec44a1aad6427a10042217e3eb0b65"
-    },
-    "python": "afe40fb3de52820ff486960943804ed6160779c2",
-    "run": 47663228195,
+    "rawBlob": "2d6074dcc67801d84d63d92d4918c61269d95f73",
+    "archive": "97d581146a1da6c3046ef9a1edb74aa3a45b2241",
+    "pinned": "4d8a540c64d9b0b72444ec17ec96f7b5a81699ba",
+    "checks": 3,
+    "total": 3,
+    "passes": [
+      "EmptySquareRungs",
+      "NoTwoDegree",
+      "MatchingReserve"
+    ],
+    "failures": [],
+    "blocked": [],
+    "approved": 13,
+    "members": 47,
+    "artifact": 16003841549,
+    "digest": "sha256:7263d7ed207c32f0ac972ab09ec4c13a9710cbc5100ad67eea966041111420ab",
+    "conclusion": "success",
     "job": 146125282563,
-    "status": "queued",
-    "at": "2026-12-06T14:51:02Z",
-    "scope": "Pinned verification of matching changes preserving positive, nonfull geometric squares and canonical C4 exclusion. No root verification."
+    "run": 47663228195,
+    "verified_at": "2026-12-06T18:53:00Z",
+    "declarations": [
+      "changes_of_matchings",
+      "face_bounds",
+      "no_empty",
+      "square_free"
+    ],
+    "source_scope": "Exact matching-correction facts on actual cube edges; root conjecture remains open."
   },
   "registry_heartbeat_20261206T1452Z": {
     "old": "f3481d9f05350ffe2475572949404ba79bf0f77d",
