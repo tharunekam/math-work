@@ -31,8 +31,11 @@ function queryProfile(prepared,rows){
   }
   return {segments,primeRows,groups};
 }
-const name="OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H3.lean";
+const window=Number(process.argv[2] ?? 3);
+if (![1,3].includes(window)) throw Error("Expected first or third E4 window");
+const name="OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H"+window+".lean";
 const source=readFileSync(new URL("../stock/"+name,import.meta.url),"utf8");
-const rows=[...source.matchAll(/private theorem delta(\d+) : W844MiddleSlice4_3\.W844Large4\.runL (\d+) (\d+) (\d+) = \((-?\d+) : ℤ\)/g)].map(m=>m.slice(1,4).map(Number));
+const pattern=new RegExp("private theorem delta(\\d+) : W844MiddleSlice4_"+window+"\\.W844Large4\\.runL (\\d+) (\\d+) (\\d+) = \\((-?\\d+) : ℤ\\)","g");
+const rows=[...source.matchAll(pattern)].map(m=>m.slice(1,4).map(Number));
 if(rows.length!==30)throw Error("Expected each registered checkpoint");
 console.log(JSON.stringify(queryProfile(prepare(4),rows),null,2));
