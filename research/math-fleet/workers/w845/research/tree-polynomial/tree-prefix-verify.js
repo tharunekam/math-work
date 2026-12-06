@@ -1,0 +1,12 @@
+"use strict";
+const fs=require("node:fs");
+const {mergePlan,compareLift}=require("./tree-polynomial-search.js");
+const item=JSON.parse(fs.readFileSync(process.argv[2]||"tree-prefix121.json","utf8"));
+const plan=mergePlan(item.tree),h=item.first_failure.degree;
+if(plan.root.w!==item.root_weight||plan.blocks.length!==item.blocks.length)throw Error("invalid tree");
+const words=plan.blocks.map(([w,len],i)=>{const b=item.blocks[i];if(b.weight!==w||b.length!==len||b.remaining_sign!=="+"||/[^+-]/.test(b.positive_index_prefix))throw Error("invalid block");const n=Math.min(len-1,Math.floor(h/w));return b.positive_index_prefix.slice(0,n).padEnd(n,"+");});
+const {p,rows}=compareLift(item.tree,words,h);
+for(let i=0;i<h;i++)if(p[i]<-1n||p[i]>1n||p[i]!==BigInt(item.output_through_121[i]))throw Error("flat prefix mismatch");
+if(p[h]!==BigInt(item.first_failure.coefficient)||(-1n<=p[h]&&p[h]<=1n))throw Error("first failure mismatch");
+for(let j=0;j<9;j++)if(rows[j].slice(0,Math.floor((h-1)/(j+1)))!==item.raw_positive_index_words[j])throw Error("raw rows mismatch");
+console.log(JSON.stringify({rootWeight:plan.root.w,flatThrough:h-1,firstFailingCoefficient:[h,Number(p[h])],rawRows:rows.length}));
