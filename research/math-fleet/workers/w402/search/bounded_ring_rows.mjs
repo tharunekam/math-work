@@ -95,6 +95,7 @@ function auditBoundedRing(c) {
 }
 
 const directory=process.argv[2];
+const selected=process.argv[3];
 if (directory) mkdirSync(directory,{recursive:true});
 const reports=[];
 for (let n=16; n<=18; n++) {
@@ -102,6 +103,7 @@ for (let n=16; n<=18; n++) {
   if (n>=17) pairs.push([0,16]);
   if (n>=18) pairs.push([16,17]);
   for (const marks of pairs) {
+    if (selected && [n,...marks].join("-")!==selected) continue;
     const certificate=boundedRingRows(n,marks);
     const raw=JSON.stringify(certificate);
     const stats=auditBoundedRing(certificate);
@@ -110,4 +112,5 @@ for (let n=16; n<=18; n++) {
     reports.push(stats);
   }
 }
+if (selected && reports.length!==1) throw Error("no registered marking matches "+selected);
 process.stdout.write(JSON.stringify(reports,null,2)+"\n");

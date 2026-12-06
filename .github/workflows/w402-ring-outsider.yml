@@ -1,0 +1,52 @@
+name: Verify a seventeen-vertex cycle with one defect outside the ring
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-ring-outsider.yml'
+      - 'research/math-fleet/workers/w402/checker/check_bounded_ring_case.py'
+      - 'research/math-fleet/workers/w402/checker/bounded-ring-modules.json'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the exact original Lean kernel
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify all 38,359 extensions and replay the independently hashed Lean proof
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake exe cache get > ../mathlib-cache.log
+          worker=../evidence/research/math-fleet/workers/w402
+          lake env python3 "$worker/checker/check_bounded_ring_case.py" "$worker" ../verified Ring17Case9
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-ring-outsider-${{ github.run_id }}
+          path: |
+            verified/
+            mathlib-cache.log
+          retention-days: 30
