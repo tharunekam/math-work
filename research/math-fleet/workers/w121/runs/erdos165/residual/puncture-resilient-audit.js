@@ -11,7 +11,7 @@ function audit() {
   const ranker=adj=>{const memo=new Int8Array(1<<adj.length);memo.fill(-1);memo[0]=0;function r(W){if(memo[W]>=0)return memo[W];const v=31-Math.clz32(W&-W),R=W^(1<<v);return memo[W]=Math.max(r(R),1+r(R&~adj[v]))}return r};
   const minHit=(sets,O)=>{let ans=pop(O)+1;for(const y of subs(O))if(pop(y)<ans&&sets.every(S=>S&y))ans=pop(y);return ans};
   const M=[0,2,5,8,13,17,22,27];
-  const stats={graphs:0,splitInstances:0,signings:0,actualRankComparisons:0,supportSurvivalChecks:0,weightedClassChecks:0,residualMultiplicityChecks:0,nonemptySupportSigningsWithBudgetTwo:0,conditionalFiberChecks:0,mixedCountChecks:0,oversizedInstances:0,oversizedInstancesWithoutEmptySupport:0,rankExtremalGraphs:0,zeroClassPuncturableOversized:0,strictAbstractExample:false};
+  const stats={graphs:0,splitInstances:0,signings:0,actualRankComparisons:0,supportSurvivalChecks:0,weightedClassChecks:0,residualMultiplicityChecks:0,nonemptySupportSigningsWithBudgetTwo:0,conditionalFiberChecks:0,mixedCountChecks:0,oversizedInstances:0,oversizedInstancesWithoutEmptySupport:0,rankExtremalGraphs:0,zeroClassPuncturableOversized:0,mixedPositiveBudgetChecks:0,strictAbstractExample:false};
   function assert(x,msg){if(!x)throw Error(msg)}
   function graph(n,edges,Xs){
     const adj=adjOf(n,edges),full=(1<<n)-1;
@@ -49,7 +49,7 @@ function audit() {
       const minF=F.filter(C=>!F.some(D=>D.vectors.length<C.vectors.length&&D.vectors.every(v=>C.set.has(v))));
       if(budget>0&&minF.every(C=>C.S))stats.oversizedInstancesWithoutEmptySupport++;
       const zero=F.find(C=>C.vectors.length===1);
-      if(budget>0&&zero&&zero.q<budget)stats.zeroClassPuncturableOversized++;
+      if(budget>0&&zero&&zero.q<=m&&zero.q<budget)stats.zeroClassPuncturableOversized++;
       const groups=new Map(),intF=minF.filter(C=>!C.S);
       let B=new Set([0]);for(const C of intF){const next=new Set();for(const u of B)for(const v of C.vectors)next.add(u^v);B=next}
       const Bv=[...B].sort((a,b)=>a-b);
@@ -85,18 +85,26 @@ function audit() {
           for(const Y of ys)if(pop(Y)<delta){
             assert(mins.filter(C=>!(C.S&Y)).length>=delta-pop(Y),"multiplicity failure");stats.residualMultiplicityChecks++;
           }
-          const key=Bv.map(v=>par(t&v)).join("");
-          if(!groups.has(key))groups.set(key,{t,delta,signs:[]});
-          const g=groups.get(key);g.delta=Math.min(g.delta,delta);g.signs.push({t,mins});
+          for(const refined of [false,true]){
+            let BB=B;
+            if(refined){
+              BB=new Set(B);
+              for(let i=1;i<E.length;i++){const next=new Set(BB);for(const v of BB)next.add(v^(1<<i));BB=next}
+            }
+            const bv=[...BB].sort((a,b)=>a-b);
+            const key=String(refined)+":"+bv.map(v=>par(t&v)).join("");
+            if(!groups.has(key))groups.set(key,{t,delta,signs:[],BB});
+            const g=groups.get(key);g.delta=Math.min(g.delta,delta);g.signs.push({t,mins});
+          }
         }
       }
       for(const g of groups.values()){
-        const yMax=Math.min(g.delta-1,m);
+        const yMax=m,BB=g.BB;
         const predicted= new Map();
         for(const C of minF.filter(C=>C.S)){
-          let quotient=new Set();for(const u of B)for(const v of C.vectors)quotient.add(u^v);
-          const compatible=C.vectors.filter(v=>B.has(v)).every(v=>!par(g.t&v));
-          const p=compatible?g.signs.length*B.size/quotient.size:0;
+          let quotient=new Set();for(const u of BB)for(const v of C.vectors)quotient.add(u^v);
+          const compatible=C.vectors.filter(v=>BB.has(v)).every(v=>!par(g.t&v));
+          const p=compatible?g.signs.length*BB.size/quotient.size:0;
           const count=g.signs.filter(s=>s.mins.includes(C)).length;
           assert(count===p,"fiber cardinal mismatch");stats.conditionalFiberChecks++;
           predicted.set(C,p);
@@ -105,7 +113,8 @@ function audit() {
           const Y=ys.filter(Y=>pop(Y)===y);
           const sum=g.signs.reduce((z,s)=>z+Y.reduce((w,Y)=>w+s.mins.filter(C=>!(C.S&Y)).length,0),0);
           const rhs=[...predicted].reduce((z,[C,p])=>z+p*choose(m-pop(C.S),y),0);
-          assert(sum===rhs&&sum>=g.signs.length*choose(m,y)*(g.delta-y),"mixed count mismatch");stats.mixedCountChecks++;
+          assert(sum===rhs,"mixed count identity mismatch");stats.mixedCountChecks++;
+          if(y<g.delta){assert(sum>=g.signs.length*choose(m,y)*(g.delta-y),"mixed count inequality mismatch");stats.mixedPositiveBudgetChecks++;}
         }
       }
     }
@@ -120,6 +129,6 @@ function audit() {
   const r13=[];for(let i=0;i<13;i++)for(let j=i+1;j<13;j++)if([1,5,8,12].includes(j-i))r13.push([i,j]);graph(13,r13,[1,3,5]);
   const lines=[1,2,3];const counts=[0,1,2,3].map(f=>lines.filter(v=>!par(v&f)).length);
   assert(counts[0]===3&&counts.slice(1).every(x=>x===1),"strict example");stats.strictAbstractExample=true;
-  return {...stats,passed:true,scope:"Exhaustive labelled nonempty triangle-free graphs through order 5; targeted K3,3, C8 plus opposite matching, and 13-vertex circulant. Direct split-graph independence deletion recursion versus original-graph cycle-space enumeration. All exterior punctures and signings for the selected X. Tests general finite inequalities with actual minimum deletion budget; no asymptotic or novelty claim."}
+  return {...stats,passed:true,scope:"Exhaustive labelled nonempty triangle-free graphs through order 5; targeted K3,3, C8 plus opposite matching, and 13-vertex circulant. Direct split-graph independence deletion recursion versus original-graph cycle-space enumeration. All exterior punctures and signings for the selected X. Tests general finite inequalities with actual minimum deletion budget, including refined affine fibers; capped infinite class transversals are not treated as finite punctures; no asymptotic or novelty claim."}
 }
 console.log(JSON.stringify(audit(),null,2));
