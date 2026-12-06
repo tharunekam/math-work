@@ -1,0 +1,158 @@
+// Enumerate nine-site, five-colour counterexample candidates rooted at a
+// six-site four-colour template. The fifth colour occurs at most three times.
+// This is exploratory integer enumeration. No Lean theorem depends on this binary.
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <numeric>
+#include <set>
+#include <stdexcept>
+#include <string>
+#include <unordered_set>
+#include <vector>
+
+using Word = std::uint64_t;
+using Matrix = std::array<std::array<int,9>,9>;
+using Sites = std::array<int,9>;
+using Sets = std::array<std::unordered_set<Word>,8>;
+
+struct Search {
+  Matrix edges{};
+  Sets kept;
+  std::vector<Matrix> roots;
+  std::array<std::array<std::vector<Sites>,8>,9> subsets;
+  std::array<unsigned long long,10> completed{},visited{};
+  std::array<int,5> mass{};
+  std::unordered_set<Word> usedSix;
+  std::size_t bad=0;
+  int method;
+  std::unordered_set<Word> cutsSix;
+  std::vector<std::array<int,15>> representatives;
+  std::size_t limit;
+
+  static std::pair<Word,int> encode(const Matrix& e, const Sites& s, int n) {
+    int map[5]={-1,-1,-1,-1,-1};
+    int used=0;
+    Word w=0;
+    for (int i=0;i<n;i++) for(int j=i+1;j<n;j++) {
+      int& col=map[e[s[i]][s[j]]];
+      if(col<0)col=used++;
+      w=(w<<3)|unsigned(col);
+    }
+    return {w,used};
+  }
+  void load(const char* path) {
+    std::ifstream in(path);
+    if(!in)throw std::runtime_error("missing selected catalogue");
+    int s;std::string word;
+    while(in>>s>>word) {
+      Matrix e{};
+      int p=0,largest=0;
+      for(int i=0;i<s;i++)for(int j=i+1;j<s;j++) {
+        int c=word.at(p++)-'0';e[i][j]=e[j][i]=c;largest=std::max(largest,c);
+      }
+      if(s==6&&largest<4)roots.push_back(e);
+      if(s==7&&largest==4)continue;
+      Sites sites{};std::iota(sites.begin(),sites.end(),0);
+      do { kept[s].insert(encode(e,sites,s).first); }
+      while(std::next_permutation(sites.begin(),sites.begin()+s));
+    }
+    if(roots.size()!=111)throw std::runtime_error("wrong count of previously classified six-site roots");
+    for(int j=0;j<9;j++)for(int s=4;s<=7;s++) {
+      for(int mask=0;mask<(1<<j);mask++) if(__builtin_popcount(unsigned(mask))==s-2) {
+        Sites sites{};int q=0;
+        for(int i=0;i<j;i++) if(mask&(1<<i))sites[q++]=i;
+        sites[q++]=j;
+        subsets[j][s].push_back(sites);
+      }
+    }
+  }
+  bool survives(int v,int j) {
+    // First discharge every obstruction of at most four colours (and every
+    // five-colour five-site obstruction). Only then use a five-colour six-site row.
+    Word pending=0;
+    bool needs=false;
+    for(int s=4;s<=std::min(j+2,7);s++) {
+      for(Sites subset:subsets[j][s]){
+        subset[s-1]=v;
+        auto [word,cols]=encode(edges,subset,s);
+        if(s==7&&cols==5)continue;
+        if(kept[s].count(word))continue;
+        if(s==6&&cols==5){
+          if(method==2&&cutsSix.count(word))return false;
+          pending=word;needs=true;continue;
+        }
+        return false;
+      }
+    }
+    if(needs&&method==1){usedSix.insert(pending);return false;}
+    return true;
+  }
+  bool eliminateTerminal() {
+    for(int mask=0;mask<(1<<9);mask++)if(__builtin_popcount(unsigned(mask))==6) {
+      Sites sub{};int q=0;
+      for(int i=0;i<9;i++)if(mask&(1<<i))sub[q++]=i;
+      auto [code,k]=encode(edges,sub,6);
+      if(k!=5||kept[6].count(code))continue;
+      if(cutsSix.count(code))return true;
+      std::array<int,15> rep{};
+      Word tmp=code;
+      for(int t=14;t>=0;t--){rep[t]=tmp%8;tmp>>=3;}
+      representatives.push_back(rep);
+      do{cutsSix.insert(encode(edges,sub,6).first);}
+      while(std::next_permutation(sub.begin(),sub.begin()+6));
+      return true;
+    }
+    return false;
+  }
+  void walk(int v,int j) {
+    if(bad>=limit)return;
+    if(v==9) {
+      int heavy=0;
+      for(int c=0;c<4;c++)if(mass[c]>=10)++heavy;
+      if(heavy>=3&&*std::min_element(mass.begin(),mass.end())>0) {
+        if(method!=2||!eliminateTerminal())++bad;
+      }
+      return;
+    }
+    if(j==v) {++completed[v+1];walk(v+1,0);return;}
+    ++visited[v];
+    int done=v*(v-1)/2+j,remaining=36-done;
+    int shortfall[4];
+    for(int i=0;i<4;i++)shortfall[i]=std::max(0,10-mass[i]);
+    std::sort(shortfall,shortfall+4);
+    if(shortfall[0]+shortfall[1]+shortfall[2]>remaining)return;
+    for(int c=0;c<5;c++) {
+      if(c==4&&mass[c]>=3)continue;
+      edges[j][v]=edges[v][j]=c;++mass[c];
+      if(survives(v,j))walk(v,j+1);
+      --mass[c];
+    }
+  }
+  void run(int first,int end) {
+    for(int id=first;id<end&&id<int(roots.size());id++){
+      edges=roots[id];mass.fill(0);
+      for(int i=0;i<6;i++)for(int j=i+1;j<6;j++)++mass[edges[i][j]];
+      walk(6,0);
+      if(bad>=limit)break;
+    }
+    std::cout << "bad " << bad << " distinct_six_cut_words " << usedSix.size()
+              << " selected_six_models "<<representatives.size()<<" completed "<<completed[7]<<' '<<completed[8]<<' '<<completed[9]
+              << " visited "<<visited[6]<<' '<<visited[7]<<' '<<visited[8]<<'\n';
+  }
+};
+
+int main(int argc,char** argv) {
+  if(argc!=7)return 2;
+  Search s;
+  s.method=std::stoi(argv[2]);
+  s.limit=std::stoull(argv[5]);
+  s.load(argv[1]);s.run(std::stoi(argv[3]),std::stoi(argv[4]));
+  std::vector<Word> cuts(s.usedSix.begin(),s.usedSix.end());
+  std::sort(cuts.begin(),cuts.end());
+  std::ofstream out(argv[6]);
+  for(Word w:cuts)out<<w<<'\n';
+  for(auto const& row:s.representatives){for(int c:row)out<<c;out<<'\n';}
+}
