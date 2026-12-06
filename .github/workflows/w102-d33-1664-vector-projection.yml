@@ -1,0 +1,91 @@
+name: W102 D33 primary 1664 vector-space projection
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/aperiodic-optional/class-expansion/all-vector-190/hosted1664/requests/*.json'
+permissions:
+  contents: read
+jobs:
+  project:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, '[W102 D33 vector 1664]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      contents: write
+    concurrency:
+      group: w102-d33-primary1664-vector-subspaces
+      cancel-in-progress: false
+    env:
+      AREA: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/aperiodic-optional/class-expansion/all-vector-190
+      STUDY: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/global-vector-hosts
+      SHORT: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Identify the new pinned primary-specific request
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,pathlib,re,subprocess
+          area=os.environ['AREA']
+          lines=subprocess.check_output(['git','diff-tree','--no-commit-id','--name-only','--diff-filter=A','-r','HEAD'],text=True).splitlines()
+          root=area+'/hosted1664/requests/'
+          req=[x for x in lines if x.startswith(root) and x.endswith('.json')]
+          assert len(req)==1 and len(lines)==1
+          raw=pathlib.Path(req[0]).read_bytes();q=json.loads(raw)
+          assert q['schema']=='w102-d33-1664-vector-v1' and q['primary']==1664 and q['bounds']==[0,25000,225000,425000,625000,825000,925771]
+          assert re.fullmatch('[0-9a-f]{40}',q['science']) and (q['records_tree'] is None or re.fullmatch('[0-9a-f]{40}',q['records_tree']))
+          assert q['labels']=='af04632b58ff3bc9ce6e3101ae1f445db1650ce525e68c55a691f0c1f53760dc'
+          assert q['conditional']=='f971574c100dc2462e95ee2f2f72053bbf82f4bedf4f7ac3f583e59e78f5dcfc' and q['search']=='eb755f40d1fe776689361dce7e8cc2f0332377eea202fc2efdd8592213d885d0'
+          temp=pathlib.Path(os.environ['RUNNER_TEMP'])
+          (temp/'w102-request.json').write_bytes(raw)
+          with open(os.environ['GITHUB_ENV'],'a') as out:
+              print('W102_SCIENCE='+q['science'],file=out)
+              print('W102_CONDITIONAL_WORK='+str(temp/'d33-1664'),file=out)
+              print('W102_VERIFIED_SHARED='+str(temp/'labels-638103'),file=out)
+          PY
+          git fetch --quiet --depth=1 origin "$(python3 -c 'import json,os;print(json.load(open(os.environ["RUNNER_TEMP"]+"/w102-request.json"))["science"])')"
+          git checkout --quiet --detach FETCH_HEAD
+      - name: Reconstruct conditional geometry with exact original inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$W102_SCIENCE"
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib
+          q=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'w102-request.json').read_bytes())
+          A=pathlib.Path(os.environ['AREA']);G=pathlib.Path(os.environ['STUDY'])
+          files=[A/'prepare.mjs',A/'intrinsic-templates.mjs',A/'physical-direction.mjs',A/'dual-census.py',A/'scalar-nonnative.cpp',A/'hosted-range.py',G/'host-sweep.cpp',G/'quotient-check.cpp',G/'signed-638103/export.mjs']
+          assert set(q['sources'])=={str(p) for p in files}
+          for p in files:assert hashlib.sha256(p.read_bytes()).hexdigest()==q['sources'][str(p)],str(p)
+          PY
+          w="$W102_CONDITIONAL_WORK"
+          s="$W102_VERIFIED_SHARED"
+          mkdir -p "$w" "$s" "$s/absolute"
+          node "$STUDY/export-inputs.mjs" "$s/data"
+          (
+            cd "$SHORT"
+            python3 prepare-global-incidence.py --input "$s/physical.txt"
+            python3 audit-incidence-input.py --input "$s/physical.txt" --audit-input "$s/independent.txt"
+            python3 export-verified-groups.py --work "$s" --bin-dir "$s/bin"
+            python3 export-shared-pair-groups.py --original-groups "$s/export.groups" --output "$s/augmented.groups"
+          )
+          echo "af04632b58ff3bc9ce6e3101ae1f445db1650ce525e68c55a691f0c1f53760dc  $s/augmented.groups" | sha256sum -c -
+          node "$STUDY/signed-638103/export.mjs" "$s/data"
+          cp "$s/data/signed-rules.txt" "$s/absolute/signed-rules.txt"
+          node "$AREA/prepare.mjs" export 1664 "$s/data" "$w/input1664"
+          echo "f971574c100dc2462e95ee2f2f72053bbf82f4bedf4f7ac3f583e59e78f5dcfc  $w/input1664/conditional.bin" | sha256sum -c -
+          echo "eb755f40d1fe776689361dce7e8cc2f0332377eea202fc2efdd8592213d885d0  $w/input1664/forbidden.bin" | sha256sum -c -
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror "$STUDY/host-sweep.cpp" -o "$w/echelon"
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror "$AREA/scalar-nonnative.cpp" -o "$w/scalar"
+          python3 "$AREA/hosted-range.py" restore "$RUNNER_TEMP/w102-request.json"
+      - name: Verify both complete geometric bases and publish each new range
+        shell: bash
+        run: |
+          set -euo pipefail
+          export W102_SYNC_VERIFIED_RANGE="$GITHUB_WORKSPACE/$AREA/hosted-range.py"
+          python3 -u "$AREA/dual-census.py" "$W102_CONDITIONAL_WORK" "$W102_VERIFIED_SHARED" 1664
+          python3 "$AREA/hosted-range.py" complete
