@@ -1,0 +1,368 @@
+name: A214294 W863 guarded abstract Bellman transport
+on:
+  push:
+    branches: [research/agent-claims-host-w863-20261206t1300z]
+    paths: [.github/workflows/a214294-w863-guarded-bellman.yml]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      source_commit: ${{ steps.prepare.outputs.source_commit }}
+    steps:
+      - name: Run unchanged planner and guarded non-force CAS, then repair exact source
+        id: prepare
+        env:
+          GH_AUTH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, datetime as dt, hashlib, io, json, os, pathlib, subprocess, sys, tempfile, urllib.request, urllib.error, zipfile, gzip
+          REPO="tharunekam/math-work"
+          TOKEN=os.environ["GH_AUTH_TOKEN"]
+          TARGET="oeis-a214294"
+          KEY="lefttosolve:"+TARGET
+          RUN="w863-20261206t1300z"
+          BRANCH="research/math-fleet/w863"
+          BASE="2e01939cacfdb5c049c9c0adb9cc4655162ff58f"
+          ROOT="research/lefttosolve/oeis-a214294/continuations/w30-20261204/"
+          STATE="research/lefttosolve/oeis-a214294/continuations/w863-20261206/STATE.json"
+          OP="research/agent-operations/CONTROL.json"
+          LEG="research/math-fleet/CONTROL.json"
+          def api(path, method="GET", data=None, missing=False):
+              req=urllib.request.Request("https://api.github.com/repos/"+REPO+"/"+path, data=None if data is None else json.dumps(data).encode(), method=method, headers={"Authorization":"Bearer "+TOKEN,"Accept":"application/vnd.github+json","User-Agent":"a214294-w863-guarded-cas","X-GitHub-Api-Version":"2022-11-28"})
+              try:
+                  with urllib.request.urlopen(req,timeout=30) as r: return json.load(r)
+              except urllib.error.HTTPError as e:
+                  if missing and e.code==404: return None
+                  raise
+          def head(branch, missing=False):
+              r=api("git/ref/heads/"+branch,missing=missing)
+              return r["object"]["sha"] if r else None
+          def blob(raw):
+              return hashlib.sha1(("blob %d\0"%len(raw)).encode()+raw).hexdigest()
+          def read(path, ref, expected=None):
+              d=api("contents/"+path+"?ref="+ref)
+              raw=base64.b64decode(d["content"])
+              assert blob(raw)==d["sha"] and (expected is None or d["sha"]==expected),path
+              return raw,d["sha"]
+          def put_blob(raw):
+              r=api("git/blobs","POST",{"content":base64.b64encode(raw).decode(),"encoding":"base64"})
+              assert r["sha"]==blob(raw)
+              return r["sha"]
+          def commit(parent, files, message):
+              tree=api("git/commits/"+parent)["tree"]["sha"]
+              items=[{"path":p,"mode":"100644","type":"blob","sha":put_blob(v)} for p,v in files.items()]
+              new=api("git/trees","POST",{"base_tree":tree,"tree":items})["sha"]
+              result=api("git/commits","POST",{"message":message,"tree":new,"parents":[parent]})
+              assert [p["sha"] for p in result["parents"]]==[parent]
+              return result["sha"]
+          def live(v, now):
+              e=v.get("expires_at")
+              return e is not None and dt.datetime.fromisoformat(e)>now
+          def current():
+              ops,leg=head("agent-operations"),head("math-fleet-control")
+              a,ab=read(OP,ops); b,bb=read(LEG,leg)
+              return ops,leg,a,ab,b,bb
+          def apply(op, checkpoint=None, generation=None):
+              # The pinned planner is executed unmodified. Only its exact proposed bytes
+              # are written, and only as a non-forced child of its observed registry head.
+              for attempt in range(12):
+                  ops,leg,a,ab,b,bb=current()
+                  now=dt.datetime.now(dt.UTC)
+                  before=json.loads(a); old=before["tasks"][KEY]
+                  if op=="claim":
+                      # Queue delay alone does not invalidate a claim. Exact predecessor, live-lease, branch and planner fences below do.
+                      assert old["generation"]==12 and old["run_id"]=="w862-20261206t0553z" and old["checkpoint"]["commit"]==BASE and old["phase"]=="work"
+                      assert not live(old,now)
+                      assert not any(live(v,now) for k,v in before["tasks"].items() if v.get("support",{}).get("parent")==KEY),"live relevant support scope"
+                      assert head(BRANCH,True) is None and head("research/math-fleet/w862")==BASE
+                      action={"op":op,"track":"lefttosolve","task":TARGET,"run_id":RUN,"now":now.isoformat()}
+                  else:
+                      assert old["run_id"]==RUN and old["generation"]==generation and live(old,now)
+                      action={"op":op,"track":"lefttosolve","task":TARGET,"run_id":RUN,"generation":generation,"checkpoint":checkpoint,"now":now.isoformat()}
+                  for name,raw in (("ops.json",a),("legacy.json",b),("action.json",json.dumps(action).encode())):
+                      pathlib.Path(name).write_bytes(raw)
+                  cmd=[sys.executable,"agent_claims.py","--state","ops.json","--action","action.json","--head",ops,"--blob",ab,"--legacy-state","legacy.json","--legacy-head",leg,"--legacy-blob",bb]
+                  p=json.loads(subprocess.check_output(cmd,env={k:v for k,v in os.environ.items() if k!="GH_AUTH_TOKEN"}))
+                  assert p["changed"] and p["status"]==op and p["task"]==KEY and p["run_id"]==RUN
+                  assert p["expected_head"]==ops and p["expected_blob"]==ab and p["legacy_head"]==leg
+                  raw=p["content"].encode(); assert blob(raw)==p["new_blob"]
+                  after=json.loads(raw); new=after["tasks"][KEY]
+                  assert new["generation"]==p["generation"] and new["run_id"]==RUN
+                  assert new["generation"]==(13 if op=="claim" else generation)
+                  assert after["revision"]==before["revision"]+1
+                  before.pop("revision");after.pop("revision");before["tasks"].pop(KEY);after["tasks"].pop(KEY)
+                  assert before==after
+                  if head("agent-operations")!=ops or head("math-fleet-control")!=leg: continue
+                  c=commit(ops,{OP:raw},"A214294 "+RUN+" "+op+" via unchanged planner")
+                  if head("agent-operations")!=ops or head("math-fleet-control")!=leg: continue
+                  try:
+                      api("git/refs/heads/agent-operations","PATCH",{"sha":c,"force":False})
+                  except (urllib.error.HTTPError,TimeoutError,urllib.error.URLError):
+                      observed=head("agent-operations")
+                      if observed==ops: raise
+                      if observed!=c:
+                          reread=json.loads(read(OP,observed)[0])["tasks"][KEY]
+                          if reread==new: return c,p
+                          if op=="claim" and reread["run_id"]!=RUN and live(reread,dt.datetime.now(dt.UTC)): raise
+                          continue
+                  observed=head("agent-operations")
+                  got=json.loads(read(OP,observed)[0])["tasks"][KEY]
+                  assert got==new,"ownership transition not observed"
+                  print(json.dumps({"operation":op,"commit":c,"observed_head":observed,"generation":p["generation"],"expires_at":p["expires_at"],"new_blob":p["new_blob"],"legacy_head":leg}),flush=True)
+                  return c,p
+              raise RuntimeError("CAS contention: no registry write accepted")
+          def owned(g):
+              now=dt.datetime.now(dt.UTC); ops,leg,a,ab,b,bb=current()
+              v=json.loads(a)["tasks"][KEY]; prior=json.loads(b)["targets"][TARGET]
+              assert v["run_id"]==RUN and v["generation"]==g and live(v,now)
+              assert not live(prior.get("lease") or {},now) and (prior.get("publish_intent") or {}).get("state")!="authorized"
+              assert not any(live(v,now) for v in json.loads(a)["tasks"].values() if v.get("support",{}).get("parent")==KEY)
+          # Verify the exact currently documented coordination contract, planner and sources.
+          main=head("main")
+          read("FLEET_SETUP.md",main,"417642d9de9b812c94037c24903269b41cc27941")
+          read("ORCHESTRATION.md",main,"36ff977229cc9fb640faa6993ad66e9ca50244e7")
+          planner,_=read("tools/agent_claims.py",main,"542477b7681c3b2c082689038e4fd6d59bc5a66b")
+          pathlib.Path("agent_claims.py").write_bytes(planner)
+          assert head("research/math-fleet/w30")=="653daca79f24d97494fdfa4151ad71777828b2f6"
+          read(ROOT+"STATE.json","653daca79f24d97494fdfa4151ad71777828b2f6","dc2e24f11880d495480203591e82d91042bc9512")
+          read("research/lefttosolve/oeis-a214294/continuations/w862-20261206/STATE.json",BASE)
+          for p in ("audit/direct-cap/README.md","audit/direct-cap-independent/README.md","audit/direct-lower/README.md","audit/lower-row-mdd/BANDS.md","audit/direct-cap/receipt.json","audit/direct-cap-independent/receipt.json","audit/direct-lower/receipt.json","formal/cap-dp/BitTransfer.lean","formal/cap-dp/GeometryTransfer.lean","formal/cap-dp/BandChart.lean","formal/cap-dp/LowerBandLedger.lean"):
+              read(ROOT+p,BASE)
+          pdir=ROOT+"formal/compact33/profiles/"
+          p1=pdir+"LowerBandBellman.lean"; p2=ROOT+"formal/cap-dp/LowerBandBellman.lean"
+          raw1,_=read(p1,BASE,"bcf49651f4590f2babb9c06e812d57925846b013")
+          raw2,_=read(p2,BASE,"8ceb6b5abb190de90b960018f996f9eccc9e5460")
+          numeric,_=read(pdir+"LowerBandNumeric.lean",BASE,"8e34ca7493c2c1a28452d47b9de84f9485b5a982")
+          # Transport equality on abstract words and cost before specialization.
+          # This avoids rewrite traversal through the 17-row physical raster.
+          transport="private theorem checked_word_of_eq (t : Table) (w cap src dst : Nat)\n    (ss : List Stage) (as : List Mark) (ins outs : List Nat) (cost : Nat)\n    (hi : (as.map Mark.input)=ins) (ho : (as.map Mark.output)=outs)\n    (hc : (as.map Mark.holes).sum=cost)\n    (pass : Shared.check t w cap ss [initial src dst]=true)\n    (history : RowsRun t w ss (initial src dst) (follow t as (initial src dst)))\n    (bottom : (follow t as (initial src dst)).low=0)\n    (flush : (follow t as (initial src dst)).high=0)\n    (alive : (value t ins src).1=1) (room : (value t ins src).2+cost≤cap) :\n    (value t outs dst).1=1 ∧ (value t outs dst).2≤(value t ins src).2+cost := by\n  subst ins\n  subst outs\n  subst cost\n  exact checked_word t w cap src dst ss as pass history bottom flush alive room\n\nset_option maxHeartbeats 1000000 in\n"
+          old="\n".join(["  have room' : (value t ((marks h rev j w 17 0).map Mark.input) src).2+",
+            "      ((marks h rev j w 17 0).map Mark.holes).sum≤cap := by rwa [hi,hc]",
+            "  have alive' : (value t ((marks h rev j w 17 0).map Mark.input) src).1=1 := by rwa [hi]",
+            "  have out := checked_word t w cap src dst _ _ pass path bottom flush alive' room'",
+            "  simpa only [hi,ho,hc] using out"])
+          new="\n".join(["  exact checked_word_of_eq t w cap src dst (stageList F rev j w 17 0)",
+            "    (marks h rev j w 17 0) (word (LowerPhysical.state h rev j) 17 0)",
+            "    (word (LowerPhysical.state h rev (j+w)) 17 0) (LowerPhysical.coreCost F rev w j)",
+            "    hi ho hc pass path bottom flush alive room"])
+          def repaired(raw):
+              s=raw.decode()
+              assert s.count(old)==1 and s.count("theorem registered_bellman")==1
+              return s.replace("theorem registered_bellman",transport+"theorem registered_bellman").replace(old,new).encode()
+          fix1,fix2=repaired(raw1),repaired(raw2)
+          manifest_raw,_=read(pdir+"profile-manifest.json",BASE,"adf89739eca145f4ec2d940ff539d3e412a7fdbb")
+          manifest=json.loads(manifest_raw)
+          def digest(raw): return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+          assert manifest["files"]["LowerBandBellman.lean"]==digest(raw1)
+          manifest["files"]["LowerBandBellman.lean"]=digest(fix1)
+          auditname="AuditLowerBandBellmanW863"
+          audit=("import LowerBandBellman\n"+"".join("#print axioms CapDP.LowerBandChart."+name+"\n" for name in ("input_numeric","output_numeric","row_holes","exact_cost","input_word","output_word","follow_values","registered_bellman"))).encode()
+          manifest["files"][auditname+".lean"]=digest(audit)
+          deps=manifest["profiles"]["lower-first-floor-w74"]["dependencies"]
+          assert deps.count("LowerBandBellman")==1
+          assert manifest["profiles"]["lower-first-floor-w74"]["physical_band_checks"]==31
+          manifest["profiles"]["lower-band-bellman-w863"]={"core":"GeometryTransfer","dependencies":deps[:deps.index("LowerBandBellman")],"control":"LowerBandBellman","audit":auditname}
+          newmanifest=(json.dumps(manifest,indent=2,ensure_ascii=False)+"\n").encode()
+          # Archive the exact completed predecessor checker receipts and all textual command,
+          # time, compiler and axiom outputs before taking ownership. Do not execute artifacts.
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          def artifact_zip(aid):
+              req=urllib.request.Request("https://api.github.com/repos/"+REPO+"/actions/artifacts/"+str(aid)+"/zip",headers={"Authorization":"Bearer "+TOKEN,"Accept":"application/vnd.github+json","User-Agent":"a214294-w863-receipts"})
+              try:
+                  with urllib.request.build_opener(NoRedirect).open(req,timeout=60) as f: return f.read()
+              except urllib.error.HTTPError as e:
+                  if e.code not in (301,302,303,307,308): raise
+                  url=e.headers["Location"]
+                  assert url.startswith("https://")
+                  with urllib.request.urlopen(url,timeout=120) as f: return f.read()
+          archives={}
+          for aid,expected,success,label in [
+              (15987898402,"43ae43b0ca9f5a55f9017e8614a041674ae4dabd8754271ba31d85f4bddb05ea",True,"numeric-ledger"),
+              (15988621152,"e6922d03112099d8b1acfd61a67dc0f342e2052b959f2779abe129306d93f933",False,"first-floor")]:
+              data=artifact_zip(aid)
+              assert hashlib.sha256(data).hexdigest()==expected,"artifact bytes changed"
+              with zipfile.ZipFile(io.BytesIO(data)) as z:
+                  receipt=z.read("isolated-profile-receipt.json"); rec=json.loads(receipt)
+                  assert rec["evidence_commit"]==BASE and rec["profile_passed"]==success
+                  assert rec["lean_commit"]=="819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+                  assert rec["mathlib_commit"]=="0df444a360eaa60ab8c11dca51a86af692955474"
+                  assert z.read("LowerBandNumeric.lean")==numeric
+                  if success:
+                      assert set(rec["axioms"])=={"CapDP.LowerBandChart."+n for n in ("input_numeric","output_numeric","row_holes","exact_cost")}
+                      assert all(set(a)<={"propext","Classical.choice","Quot.sound"} for a in rec["axioms"].values())
+                  else:
+                      diagnostic=z.read("LowerBandBellman.jsonl")
+                      assert b"timeout" in diagnostic and b"150000" in diagnostic
+                      assert z.read("LowerBandBellman.lean")==raw1
+                  selected={n:z.read(n) for n in z.namelist() if n.endswith((".command.json",".jsonl",".stderr",".time.txt")) or n in ("kernel.log","kernel.exit","lean-version.txt","dependency-heads.tsv","cache.log","lake-manifest.json","isolated-profile-receipt.json","check_profiles.py","oeis-a214294.lean")}
+                  prefix=str(pathlib.PurePosixPath(STATE).parent/"verification"/"run-47615382198"/label)
+                  archives[prefix+"/isolated-profile-receipt.json"]=receipt
+                  for n in ("AuditLowerBandNumericW862.jsonl","AuditLowerBandNumericW862.command.json","LowerBandNumeric.jsonl","LowerBandNumeric.command.json","LowerBandBellman.jsonl","LowerBandBellman.command.json"):
+                      if n in selected: archives[prefix+"/"+n]=selected[n]
+                  logs={n:base64.b64encode(v).decode() for n,v in selected.items()}
+                  packed=gzip.compress(json.dumps(logs,sort_keys=True).encode(),mtime=0)
+                  archives[prefix+"/all-textual-checker-output.json.gz.b64"]=base64.b64encode(packed)+b"\n"
+                  archives[prefix+"/archive-manifest.json"]=(json.dumps({"artifact_id":aid,"artifact_zip_sha256":expected,"encoding":"base64(gzip(JSON filename -> base64 exact bytes))","files":{n:digest(v) for n,v in selected.items()}},indent=2)+"\n").encode()
+          # Claim first; never mutate a worker branch until the CAS transition is observed.
+          claim,p=apply("claim")
+          gen=p["generation"]; checkpoint=p["checkpoint"]
+          try:
+              owned(gen)
+              assert head(BRANCH,True) is None
+              files={p1:fix1,p2:fix2,pdir+auditname+".lean":audit,pdir+"profile-manifest.json":newmanifest,**archives}
+              state={"target":TARGET,"run_id":RUN,"generation":gen,"claim_commit":claim,"previous_checkpoint":checkpoint,
+                  "source_base":BASE,"source_changes":{path:digest(raw) for path,raw in files.items()},
+                  "milestone":"Archive successful numeric-ledger and failed first-floor receipts; transport equality at abstract input/output words and cost instead of rewriting the concrete 17-row raster. Preserve all physical placements and statements.",
+                  "prior_kernel_run":47615382198,"prior_kernel_jobs":[146020822421,146020822481],
+                  "prior_failure":"Four numeric-ledger declarations checked with allowed axioms. LowerBandBellman registered_bellman timed out at whnf on line 90 under local 150000 heartbeat cap.",
+                  "kernel_status":"PENDING","full_root_accepted":False,"official_tools_check_sh_run":False,"independent_exact_source_review":False,"submitted":False,"merged":False,
+                  "check_run":os.environ["GITHUB_RUN_ID"],"profiles":["lower-band-bellman-w863","lower-first-floor-w74"],
+                  "pins":{"lean":"4.33.1","lean_commit":"819816b2e0a3bf405af45ae5c7af2491d8f5bee6","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","formal_conjectures":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","canonical":"d61454e96eda304c0866bf78fa53f2c8ba011321","canonical_blob":"8e6f47db25dce111b34a67c5e5c0c7e474202d37"}}
+              files[STATE]=(json.dumps(state,indent=2)+"\n").encode()
+              c=commit(BASE,files,"Abstract Bellman word transport; archive numeric-ledger success and first-floor diagnostic")
+              owned(gen)
+              assert head(BRANCH,True) is None
+              try: api("git/refs","POST",{"ref":"refs/heads/"+BRANCH,"sha":c})
+              except (urllib.error.HTTPError,TimeoutError,urllib.error.URLError):
+                  assert head(BRANCH,True)==c,"branch creation unconfirmed or collision"
+              assert head(BRANCH)==c
+              for path,raw in files.items(): assert read(path,c)[0]==raw
+              checkpoint={"commit":c,"path":STATE}
+              print(json.dumps({"source_commit":c,"branch":BRANCH,"source_changes":state["source_changes"]}),flush=True)
+          finally:
+              release,_=apply("release",checkpoint,gen)
+          if checkpoint["path"]==STATE:
+              with open(os.environ["GITHUB_OUTPUT"],"a") as o:
+                  o.write("source_commit="+checkpoint["commit"]+"\n")
+          PY
+  profile:
+    needs: prepare
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [lower-band-bellman-w863, lower-first-floor-w74]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      PROFILE: ${{ matrix.profile }}
+      SOURCE_COMMIT: ${{ needs.prepare.outputs.source_commit }}
+      PACKET: research/lefttosolve/oeis-a214294/continuations/w30-20261204
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Read the exact kernel pilot and axiom audit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: job
+          ref: ${{ needs.prepare.outputs.source_commit }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/oeis-a214294/continuations/w30-20261204/formal/compact33/profiles/**
+            /research/lefttosolve/oeis-a214294/continuations/w30-20261204/compute/check_profiles.py
+      - name: Read the unchanged canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: d61454e96eda304c0866bf78fa53f2c8ba011321
+          path: official
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/oeis-a214294.lean
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Read the archived installer from the checked W10 run
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 817080fdeb432d02671c627dac146354c2ecc719
+          path: tool
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+      - name: Verify sources and restore pinned dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C job rev-parse HEAD)" = "$SOURCE_COMMIT"
+          test "$(git -C official rev-parse HEAD)" = d61454e96eda304c0866bf78fa53f2c8ba011321
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C tool rev-parse HEAD)" = 817080fdeb432d02671c627dac146354c2ecc719
+          test "$(git -C official rev-parse HEAD:statements/oeis-a214294.lean)" = 8e6f47db25dce111b34a67c5e5c0c7e474202d37
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "tool/$INSTALLER" | sha256sum -c -
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum -c -
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          timeout -k 15 300 bash "tool/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          timeout -k 15 600 elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          (cd formal && timeout -k 20 1200 lake exe cache get) > results/cache.log 2>&1
+          while read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+            printf '%s\t%s\n' "$name" "$rev" >> results/dependency-heads.tsv
+          done < <(jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json)
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cp formal/lake-manifest.json official/statements/oeis-a214294.lean results/
+          cp "job/$PACKET/compute/check_profiles.py" results/
+      - name: Compile and audit one isolated kernel control
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean_bin=$(cd formal && elan which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          rootfs="$RUNNER_TEMP/a214294-profiles-base"
+          output="$RUNNER_TEMP/a214294-profiles-output"
+          mkdir -p "$rootfs"/{usr,etc,tmp,evidence,formal,pinned,out} "$output"
+          for n in bin sbin lib lib64; do ln -s "usr/$n" "$rootfs/$n"; done
+          tar -C "$rootfs" -cf - . | docker import - a214294-profiles:local >/dev/null
+          container="a214294-profiles-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+          rc=0
+          timeout -k 20 2100 docker run --rm --name "$container" --network none --read-only \
+            --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
+            --pids-limit 512 --tmpfs /tmp:rw,nosuid,nodev,size=1g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro -v "$toolchain:$toolchain:ro" \
+            -v "$PWD/job/$PACKET:/evidence:ro" -v "$PWD/official/statements:/pinned:ro" \
+            -v "$PWD/formal:/formal:ro" -v "$output:/out:rw" -w /out \
+            -e LANG=C.UTF-8 -e PROFILE="$PROFILE" -e EVIDENCE_COMMIT="$SOURCE_COMMIT" -e PATH="$toolchain/bin:/usr/bin:/bin" \
+            a214294-profiles:local python3 -I /evidence/compute/check_profiles.py 2>&1 | tee results/kernel.log || rc=$?
+          cp -a "$output/." results/
+          printf '%s\n' "$rc" > results/kernel.exit
+          test "$rc" = 0
+          jq -e '.profile_passed and (.full_root_accepted == false)' results/isolated-profile-receipt.json
+      - name: Expose exact candidate diagnostics
+        if: always()
+        shell: bash
+        run: |
+          for n in LowerBand LowerBandControl LowerBandShared LowerBandSharedControl UpperBandCore LowerEndpoint LowerEndpointUnion LowerEndpointUnionControl AuditLowerEndpointUnion BandChart LowerBandChart LowerBandLedger AuditLowerBandLedgerW240 BandRun AuditBandRun LowerBandNumeric AuditLowerBandNumericW862 AuditLowerBandBellmanW863 LowerBandBellman LowerEndpointBridge AuditLowerEndpointBridgeW70 LowerEndpointPlan AuditLowerEndpointPlan LowerFirstFloorPilot AuditLowerFirstFloorPilot; do
+            for e in command.json jsonl stderr time.txt; do
+              f="results/$n.$e"
+              if test -f "$f"; then echo "$f"; cat "$f"; fi
+            done
+          done
+          if test -f results/isolated-profile-receipt.json; then cat results/isolated-profile-receipt.json; fi
+      - name: Preserve exact source, compiler logs, and kernel pilot receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a214294-profiles-${{ matrix.profile }}-${{ needs.prepare.outputs.source_commit }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
