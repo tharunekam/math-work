@@ -1,0 +1,38 @@
+name: Independently verify both exact ordinary-index-44 examples
+on:
+  push:
+    branches: [verification/w47-fibonacci-rectangle-kernel]
+    paths: ['.github/workflows/w47-least44-pari.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 75d470feda2bf3e0b6262e01e3acaf2d6eaa6ec5
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep
+      - name: Install PARI and verify all exact arithmetic and independent ECPP witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = 75d470feda2bf3e0b6262e01e3acaf2d6eaa6ec5
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp
+          mkdir receipt
+          cd receipt
+          source_dir="../source/research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep"
+          sha256sum "$source_dir"/{least44-earlier.json,least44-prime-certificates.json,check-least44-pari.py,verify-least44.mjs} | tee sha256.txt
+          node "$source_dir/verify-least44.mjs" | tee mixed-lucas.log
+          python3 -I -u "$source_dir/check-least44-pari.py" "$source_dir/least44-earlier.json" | tee pari.log
+          echo "checker_exit=0"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: least44-pari-and-pocklington
+          path: receipt/
