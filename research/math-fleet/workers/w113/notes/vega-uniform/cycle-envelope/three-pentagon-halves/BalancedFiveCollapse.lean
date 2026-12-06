@@ -187,7 +187,8 @@ theorem half_attained (f : V → Fin 5) (A : V → V → Prop) [DecidableRel A]
   have y3 : y 3 = 0 := rfl
   have y4 : y 4 = 1/10 := rfl
   have box (i : Fin 5) : 0≤y i ∧ y i≤1/5 := by
-    by_cases h : i.val = 4 <;> by_cases k : i.val = 0 ∨ i.val = 2 <;> norm_num [y, h, k]
+    dsimp only [y]
+    split_ifs <;> norm_num
   have mass : (∑ i,y i)=1/2 := by
     rw [sum_five, y0, y1, y2, y3, y4] <;> norm_num
   obtain ⟨fit,hm,cost⟩ := lift_half f A w y nonneg balance edges box mass
