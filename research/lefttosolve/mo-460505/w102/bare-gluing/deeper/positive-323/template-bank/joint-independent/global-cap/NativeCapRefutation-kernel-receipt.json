@@ -1,0 +1,60 @@
+{
+  "problem": "mo-460505",
+  "specimen": 323,
+  "module": "NativeCapRefutation",
+  "purpose": "Generic soundness of finite cap-domain reductions and checked branching trees",
+  "source_commit": "ec795381e5762579c235f61acd5724bd4c8dd24e",
+  "source_sha256": "f056f4c2761789c8483fb0e734e7edcc029d98659a10c5e38bb5cfbbe88ba3d3",
+  "trigger": "26d0537f88db59353ba1a3602674bc49fcb09e1a",
+  "run": "https://github.com/tharunekam/math-work/actions/runs/47656977342",
+  "lean_version": "Lean 4.33.1 x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "working_environment": [
+    "LEAN_PATH=$PWD",
+    "toolchain=leanprover/lean4:v4.33.1"
+  ],
+  "commands": [
+    [
+      "elan",
+      "run",
+      "leanprover/lean4:v4.33.1",
+      "lean",
+      "-j2",
+      "-R",
+      "$PWD",
+      "-o",
+      "NativeCapRefutation.olean",
+      "NativeCapRefutation.lean"
+    ],
+    [
+      "elan",
+      "run",
+      "leanprover/lean4:v4.33.1",
+      "lean",
+      "-j2",
+      "-R",
+      "$PWD",
+      "Audit.lean"
+    ]
+  ],
+  "exit_status": [
+    0,
+    0
+  ],
+  "stdout": [
+    "'NativeCapRefutation.fits_arc' does not depend on any axioms",
+    "'NativeCapRefutation.fits_own_pin' does not depend on any axioms",
+    "'NativeCapRefutation.refutation_sound' does not depend on any axioms",
+    "'NativeCapRefutation.fits_arc' does not depend on any axioms",
+    "'NativeCapRefutation.fits_own_pin' does not depend on any axioms",
+    "'NativeCapRefutation.refutation_sound' does not depend on any axioms"
+  ],
+  "declaration_axioms": {
+    "NativeCapRefutation.fits_arc": [],
+    "NativeCapRefutation.fits_own_pin": [],
+    "NativeCapRefutation.refutation_sound": []
+  },
+  "olean_sha256": "6840a6f5fc50bc45017085534f7bfe6af1ee77376cfaf1356eeb964cf2fc7472",
+  "receipt_archive_id": 15999814490,
+  "receipt_archive_sha256": "c1477d4840721ae1042494cca17e2d0db930aba49f24d9d9ea18e3a9f820f4fc",
+  "complete_receipt": "https://github.com/tharunekam/math-work/actions/runs/47656977342/artifacts/15999814490"
+}
