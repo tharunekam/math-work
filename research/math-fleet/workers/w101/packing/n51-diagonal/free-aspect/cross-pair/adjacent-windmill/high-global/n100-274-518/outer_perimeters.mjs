@@ -1,7 +1,7 @@
 /** Recover exact, non-overlapping boundary chains close to an integral seed.
  * Boundary order is taken from the seed separately on each of the four sides.
  * The result contains explicit placements covering every boundary unit. */
-function outerPerimeters(seed,side,near,cornerChoices=2,chainCap=6,keepCap=32) {
+function outerPerimeters(seed,side,near,cornerChoices=2,chainCap=6,keepCap=32,minimumCornerLabel=0,maxValid=Infinity) {
   const labels=seed.map(x=>x[0]),index=new Map(labels.map((k,i)=>[k,i]));
   const bits=labels.map((_,i)=>1n<<BigInt(i)),corners=[];
   const boxArea=(a,b)=>Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]))*
@@ -9,7 +9,7 @@ function outerPerimeters(seed,side,near,cornerChoices=2,chainCap=6,keepCap=32) {
   function dist(p,t){return Math.abs(p[1]-t[1])+Math.abs(p[2]-t[2])+(p[3]!==t[3]?1:0);}
   for(let c=0;c<4;c++){
     const opts=[];
-    for(const p of seed){const k=p[0];
+    for(const p of seed){const k=p[0];if(k<minimumCornerLabel)continue;
       for(const w of [k,k+1]){
         const h=2*k+1-w,t=[k,c&1?side-w:0,c&2?side-h:0,w,h];
         opts.push({k,t,score:dist(p,t)});
@@ -52,8 +52,9 @@ function outerPerimeters(seed,side,near,cornerChoices=2,chainCap=6,keepCap=32) {
     if(edges.some(x=>!x.length))return;
     edges.sort((a,b)=>a.length-b.length);
     function go(i,mask,tiles,cost){
+      if(stats.valid>=maxValid)return;
       if(i<4){
-        for(const e of edges[i])if(!(e.mask&mask))go(i+1,mask|e.mask,[...tiles,...e.tiles],cost+e.cost);
+        for(const e of edges[i])if(!(e.mask&mask)&&!tiles.some(p=>e.tiles.some(q=>boxArea(p,q))))go(i+1,mask|e.mask,[...tiles,...e.tiles],cost+e.cost);
         return;
       }
       stats.combined++;
@@ -69,10 +70,10 @@ function outerPerimeters(seed,side,near,cornerChoices=2,chainCap=6,keepCap=32) {
     }
     go(0,base,ct,c.reduce((n,x)=>n+x.score,0));
   }
-  function assign(i,c,mask){if(i===4){combine(c);return;}
+  function assign(i,c,mask){if(stats.valid>=maxValid)return;if(i===4){combine(c);return;}
     for(const o of corners[i]){const b=bits[index.get(o.k)];if(!(mask&b))assign(i+1,[...c,o],mask|b);}
   }
   assign(0,[],0n);
-  return {side,near,cornerChoices,chainCap,stats,kept};
+  return {side,near,cornerChoices,chainCap,minimumCornerLabel,maxValid:Number.isFinite(maxValid)?maxValid:null,stats,kept};
 }
 export {outerPerimeters};
