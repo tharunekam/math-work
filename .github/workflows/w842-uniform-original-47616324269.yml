@@ -1,0 +1,27 @@
+name: Audit the original accepted Erickson uniform H2 ZIP
+on:
+  push:
+    branches: [verification/w842-upper-two-child-repair]
+    paths: ['research/math-fleet/workers/w842/delivery/verification/original-47616324269/artifact-audit.py']
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w842/delivery
+      - name: Verify and print the unchanged original ZIP and public filing status
+        run: python3 -I research/math-fleet/workers/w842/delivery/verification/original-47616324269/artifact-audit.py "$PWD" "$RUNNER_TEMP/original"
+      - name: Preserve the original and independent member audit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w842-uniform-original-47616324269-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/original/
+          retention-days: 30
+          if-no-files-found: error
