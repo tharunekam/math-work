@@ -21,7 +21,7 @@ function checkOrder(n) {
   const dist = new Uint8Array(graphCount).fill(255);
   const badOne = new Uint8Array(graphCount);
   const badFull = new Uint8Array(graphCount);
-  let cleanCount = 0;
+  const cleanGraphs = [];
   for (let graph = 0; graph < graphCount; graph++) {
     for (const faceMask of faces) {
       const induced = popcount(graph & faceMask);
@@ -30,7 +30,7 @@ function checkOrder(n) {
     }
     if (badOne[graph] + badFull[graph] === 0) {
       dist[graph] = 0;
-      cleanCount++;
+      cleanGraphs.push(graph);
     }
   }
 
@@ -63,7 +63,16 @@ function checkOrder(n) {
     farthest = Math.max(farthest, dist[graph]);
   }
 
-  let checks = 0, positiveClassChecks = 0;
+  const cleanCount = cleanGraphs.length;
+  const closest = new Map();
+  function optimalTargets(graph) {
+    if (!closest.has(graph)) {
+      closest.set(graph, cleanGraphs.filter(target => popcount(graph ^ target) === dist[graph]));
+    }
+    return closest.get(graph);
+  }
+
+  let checks = 0, positiveClassChecks = 0, optimalTargetCount = 0, tieCases = 0;
   const observed = new Set();
   for (let map = 0; map < 4 ** n; map++) {
     const color = Array.from({length: n}, (_, i) => (map >> (2 * i)) & 3);
@@ -86,13 +95,28 @@ function checkOrder(n) {
           badFull[graph] !== (count === 4 ? a*b*c*d : 0)) {
         throw Error(JSON.stringify({n, color, sizes, template, graph, predicted}));
       }
+      const predictedTargets = new Set();
+      if (predicted === 0) {
+        predictedTargets.add(graph);
+      } else {
+        for (let i = 0; i < 4; i++) {
+          if (sizes[i] === d) predictedTargets.add(graph ^ faceMasks[i]);
+        }
+      }
+      const actualTargets = optimalTargets(graph);
+      if (actualTargets.length !== predictedTargets.size ||
+          actualTargets.some(target => !predictedTargets.has(target))) {
+        throw Error("optimal targets differ for " + JSON.stringify({n, color, template}));
+      }
+      optimalTargetCount += actualTargets.length;
+      if (actualTargets.length > 1) tieCases++;
       if (a > 0) positiveClassChecks++;
       observed.add(graph);
       checks++;
     }
   }
   return {n, graphCount, cleanCount, farthest, maps: 4 ** n, templates: 16,
-    pullbacksChecked: checks, positiveClassChecks, distinctPullbacks: observed.size};
+    pullbacksChecked: checks, positiveClassChecks, distinctPullbacks: observed.size, optimalTargetCount, tieCases};
 }
 
 function checkEnvelopes(maxOrder) {
@@ -125,8 +149,10 @@ function checkEnvelopes(maxOrder) {
 }
 
 const rows = Array.from({length: 7}, (_, n) => checkOrder(n));
-const report = {schema: 2, rows, countBounds: checkEnvelopes(100),
+const report = {schema: 3, rows, countBounds: checkEnvelopes(100),
   totalGraphsInDistanceTransforms: rows.reduce((s, r) => s + r.graphCount, 0),
   totalPullbacksChecked: rows.reduce((s, r) => s + r.pullbacksChecked, 0),
+  totalOptimalTargets: rows.reduce((s, r) => s + r.optimalTargetCount, 0),
+  totalTieCases: rows.reduce((s, r) => s + r.tieCases, 0),
   totalNonemptyFiberPullbacks: rows.reduce((s, r) => s + r.positiveClassChecks, 0)};
 console.log(JSON.stringify(report, null, 2));

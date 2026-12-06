@@ -10,6 +10,8 @@ Let a uniform triple system on four labeled vertices have $k$ edges. Replace its
 
 The result permits repairs that split the four classes. For positive class sizes, every transversal of a repaired graph restricts to a clean graph on the four labels. A one-edge or four-edge base must change at least one face on each transversal. The existing weighted transversal bound charges at least the cheapest face, of weight $abc$. Toggling the face opposite a largest class attains that bound. A one-edge quartet upstairs must project injectively to the unique four-set downstairs. If a class is empty, at most three colors occur and the input is already clean.
 
+For positive class sizes and a one-edge or four-edge base, toggling the face opposite any largest class gives an optimal target. These are all the optimal targets. See the [classification proof](notes/four-part-optimal-repairs.md).
+
 ## Sharp bounds on edit and quartet counts
 
 For the one-edge base, write $E=abc$, $Q=abcd$ and $n=a+b+c+d$. Then
