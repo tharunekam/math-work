@@ -90,10 +90,10 @@ private theorem inside {A : Finset Plane} {s : Collision} (hs : Valid A s) : poi
   intro p hp
   simp only [points,mem_insert,mem_singleton] at hp
   rcases hp with h | h | h | h
-  · exact h ▸ a
-  · exact h ▸ b
-  · exact h ▸ c
-  · exact h ▸ d
+  · simpa only [h] using a
+  · simpa only [h] using b
+  · simpa only [h] using c
+  · simpa only [h] using d
 
 private theorem on_support {A B : Finset Plane} {s : Collision} (hs : Valid A s)
     (sub : points s ⊆ B) : Valid B s := by
