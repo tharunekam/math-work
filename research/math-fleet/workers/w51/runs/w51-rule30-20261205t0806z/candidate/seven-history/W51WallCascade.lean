@@ -2,7 +2,10 @@ import Init
 
 /-! A spatial synchronization word for every finite stack of inverse
 Rule 30 steps. One inverse stage has the familiar 010 synchronization
-property recorded in the sponsor's Preimages module. After four bits
+property characterized in the sponsor's Rule30PreimageResetLanguage.
+Troy Lowry's PR 60 and the coinailyzer-swarm staircase argument use
+resets scheduled in prescribed reference rows. Here we construct one
+terminal spatial word explicitly for each depth. After four bits
 we know both bits of that stage. Its left-permutivity then lets us
 program the word that synchronizes the remaining stages. -/
 namespace W51.WallCascade
