@@ -6,7 +6,7 @@ $$
 Y(x)\le 2^{70}x^{69}.
 $$
 
-Here $Y(x)$ is the largest length of an interval $[1,H]$ covered by one chosen residue class for each prime at most $x$. The estimate is unconditional. It is weaker than the conjectured near-linear bound in Erdős 687(iii). Its formalization will need the compound sieve estimates below in addition to the present Lean sources for individual moments and residue intersections.
+Here $Y(x)$ is the largest length of an interval $[1,H]$ covered by one chosen residue class for each prime at most $x$. The estimate is unconditional. It is weaker than the conjectured near-linear bound in Erdős 687(iii). The full Lean source is now `BlockPolynomial.lean`, built from the signed-family, support, dyadic partition and rounding lemmas in this directory. Its end-to-end kernel verdict is pending.
 
 ## Prime blocks
 
@@ -50,6 +50,10 @@ $$
 because the largest prime in block $j$ is at most $B^{2^{-j}}$. The finite exponent sum through $j<m$ is exactly $34\cdot 2^m-4m-34$ when every exponent is multiplied by $2^m$. Its positive remainder gives the same uniform bound without an infinite series. Different squarefree subsets have different integer products, so the number of monomials is at most $2B^{34}$. For each such product $D$, the simultaneous hits specify one residue modulo $D$. In an interval of $H$ consecutive integers, its count differs from $H/D$ by at most one. This includes the empty subset, whose count is exactly $H$.
 
 The number of uncovered sites is at least $H/(2x)-2B^{34}$. At $H=4xB^{34}+1$ this is positive for every original residue assignment, so $Y(x)<H$. Substitution of $B\le(2x)^2$ gives the stated integral bound.
+
+## Stronger order with the same method
+
+Using the tilt $\prod(1+3/p)\le e^6<729$ gives $3^s e_s\le729$. With even order $r_j=10+2j$ and $q_j\ge1/81$, the relative loss is at most $(1/3)(1/9)^j$. Its sum is at most $3/8$. The modulus exponent becomes $\sum (11+2j)/2^j=26$, giving $Y(x)\le 2^{54}x^{53}$. This adjustment has an elementary proof; the first full Lean source requests the exponent 69.
 
 ## Arithmetic checks
 

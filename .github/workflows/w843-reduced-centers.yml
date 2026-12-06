@@ -131,6 +131,22 @@ jobs:
           for module in QuadraticResidual Bonferroni IntersectionCounts EulerBounds Quasipolynomial BlockSupport BlockRounding; do
             lake env python3 -I "$src/check.py" "$src/$module.lean" "$out"
           done
+      - name: Check the complete polynomial composition and every prerequisite from source
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          src="$PWD/evidence/$WORKER/quadratic"
+          out="$PWD/results/polynomial"
+          mkdir -p "$out"
+          cd formal
+          lake build FormalConjectures/ErdosProblems/687.lean > "$out/import-build.log" 2>&1
+          failed=0
+          modules=(QuadraticResidual AffineCapacity DyadicWheel Bonferroni IntersectionCounts EulerBounds Quasipolynomial BlockProduct BlockMoments BlockShell BlockPartition BlockSupport BlockRounding BlockEnvelope BlockConvolution BlockExtension BlockState BlockIteration BlockModulus BlockCanonical BlockPolynomial)
+          for module in "${modules[@]}"; do
+            if ! lake env python3 -I "$src/check.py" "$src/$module.lean" "$out"; then failed=1; fi
+          done
+          exit "$failed"
       - name: Archive original sources, checked objects and every compiler report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
