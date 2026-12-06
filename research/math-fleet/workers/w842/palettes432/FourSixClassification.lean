@@ -263,6 +263,7 @@ theorem shifted_iff (m : Nat) : m ∈ targets ↔ ∃ j ∈ gaps, m=j+1 ∨ m=j+
     · exact h1
     · exact h2
 
-theorem counts : gaps.length=226 ∧ targets.length=432 := by decide
+set_option maxRecDepth 8192 in
+theorem counts : gaps.length=226 ∧ targets.length=432 := by decide +kernel
 
 end EricksonFamily.FourSix

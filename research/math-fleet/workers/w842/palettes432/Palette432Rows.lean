@@ -63,6 +63,7 @@ open EricksonSevenFinite EricksonFamily.FourSix
 set_option maxRecDepth 65536
 set_option maxHeartbeats 0
 
+set_option exponentiation.threshold 4096 in
 def witnessRows : List WitnessRow := [
   ⟨3, empty 3⟩,
   ⟨4, empty 4⟩,

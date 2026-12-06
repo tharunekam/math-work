@@ -65,7 +65,7 @@ theorem xor_small (i j : Nat) (li : i<8) (lj : j<8) :
 theorem prefix_data {n c : Nat}
     (shape : (n=4 ∧ c=3) ∨ (n=6 ∧ c=7) ∨ (n=7 ∧ c=7) ∨ (n=8 ∧ c=7)) :
     n≤8 ∧ c≤7 ∧
-    (∀ i j : Fin n, i≠j → 1≤i.val ^^^ j.val ∧ (i.val ^^^ j.val)≤c) ∧
+    (∀ i j : Fin n, i≠j → 1 ≤ (i.val ^^^ j.val) ∧ (i.val ^^^ j.val) ≤ c) ∧
     (∀ z : Fin c, ∃ i j : Fin n, i≠j ∧ (i.val ^^^ j.val)=z.val+1) := by
   rcases shape with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> decide +kernel
 
@@ -160,8 +160,11 @@ theorem prefix_pattern {n c : Nat}
     Nonempty (Pattern (Fin n) (Fin c)) := by
   classical
   obtain ⟨n8,c7,bounds,onto⟩ := prefix_data shape
+  have edgeIndexLt (u v : Fin n) (ne : u ≠ v) : (u.val ^^^ v.val) - 1 < c := by
+    obtain ⟨lo, hi⟩ := bounds u v ne
+    omega
   let edge (u v : Fin n) : Option (Fin c) :=
-    if eq : u=v then none else some ⟨(u.val ^^^ v.val)-1,by have := bounds u v eq; omega⟩
+    if eq : u = v then none else some ⟨(u.val ^^^ v.val) - 1, edgeIndexLt u v eq⟩
   have symm (u v : Fin n) : edge u v=edge v u := by
     by_cases eq : u=v
     · subst v; rfl
@@ -188,7 +191,9 @@ theorem prefix_pattern {n c : Nat}
     simp only [pal,mem_filter,mem_univ,true_and]
   let vi (u : Fin n) : Fin 8 := ⟨u.val,Nat.lt_of_lt_of_le u.isLt n8⟩
   let ci (z : Fin c) : Fin 8 := ⟨z.val+1,by have := z.isLt; omega⟩
-  have vi_inj : Function.Injective vi := fun _ _ h => Fin.ext (congrArg Fin.val h)
+  have vi_inj : Function.Injective vi := by
+    intro u v h
+    exact Fin.ext (congrArg (fun w : Fin 8 => w.val) h)
   have ci_inj : Function.Injective ci := by
     intro s t e
     have h := congrArg Fin.val e
@@ -196,8 +201,11 @@ theorem prefix_pattern {n c : Nat}
     exact Fin.ext (by omega)
   refine ⟨⟨edge,symm,?_,pal,?_,?_,?_⟩⟩
   · intro u v ne
-    let z : Fin c := ⟨(u.val ^^^ v.val)-1,by have := bounds u v ne; omega⟩
-    exact ⟨z,(color u v ne z).mpr (by change _=_-1+1;have := bounds u v ne;omega)⟩
+    let z : Fin c := ⟨(u.val ^^^ v.val) - 1, edgeIndexLt u v ne⟩
+    refine ⟨z, (color u v ne z).mpr ?_⟩
+    change (u.val ^^^ v.val) = (u.val ^^^ v.val) - 1 + 1
+    have positive := (bounds u v ne).1
+    omega
   · intro S z
     rw [hit]
     constructor

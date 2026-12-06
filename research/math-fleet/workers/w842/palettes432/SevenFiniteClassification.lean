@@ -8,11 +8,10 @@ open EricksonFamily
 def ShiftWorks (c m h : Nat) : Prop := m-h ∈ bad ∧ c-h ∉ bad
 
 private theorem failed_shift {c m h : Nat} (no : ¬ShiftWorks c m h) :
-    (!bad.contains (m-h) || bad.contains (c-h)) = true := by
+    m-h ∉ bad ∨ c-h ∈ bad := by
   by_cases ex : m-h ∈ bad
-  · have avail : c-h ∈ bad := Classical.byContradiction (fun nx => no ⟨ex,nx⟩)
-    simp [avail]
-  · simp [ex]
+  · exact Or.inr (Classical.byContradiction (fun nx => no ⟨ex,nx⟩))
+  · exact Or.inl ex
 
 theorem alternatives {c m : Nat} (hm : m∈forbidden) (lt : m<c) :
     (∃ w : Template, Fits w c m) ∨ ShiftWorks c m 1 ∨ ShiftWorks c m 2 := by
@@ -30,7 +29,8 @@ theorem alternatives {c m : Nat} (hm : m∈forbidden) (lt : m<c) :
       exact two ⟨miss,not_bad (from_206 _ (by omega))⟩
   apply Or.inl
   apply finite_residual small
-  simp [required,hm,lt,failed_shift one,failed_shift two]
+  simp [required,hm,lt]
+  exact ⟨failed_shift one,failed_shift two⟩
 
 /-- A direct dispatcher for a graph realizability theorem over any predicate. -/
 theorem dispatch {Q : Nat → Nat → Prop}
