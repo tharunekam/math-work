@@ -246,4 +246,75 @@ function checkAffineConcentration() {
   }
   return {checkedFlats,characters,atoms,extremalExamples};
 }
-console.log(JSON.stringify({q3:checkThree(),q7:checkSeven(),variational:checkPenalized(),affineConcentration:checkAffineConcentration(),kernelVerified:false},null,2));
+function checkModularCells() {
+  const q=7;
+  let polynomials=0,lifts=0,weightedCharacters=0,taggedEvents=0;
+  for(let code=1;code<q**5;code++) {
+    let value=code;
+    const coef=Array.from({length:5},()=>{
+      const digit=value%q; value=Math.floor(value/q); return digit;
+    });
+    let roots=0;
+    for(let u=0;u<q;u++) {
+      let polynomial=0, lift=0;
+      for(let h=4;h>=0;h--) {
+        polynomial=polynomial*u+coef[h];
+        lift=lift*u+q*coef[h]+q*q*(h+1);
+      }
+      if(polynomial%q===0) roots++;
+      else check(lift%(q*q)!==0,"nonroot survives a common power lift");
+      lifts++;
+    }
+    check(roots<=4,"Vandermonde nonzero-frequency distance");
+    polynomials++;
+  }
+  // Exact squared third-root norms, with two overlapping cyclic sums.
+  for(let n=1;n<=7;n++) eachSystem(n,system=>{
+    const d=system.length;
+    for(const flat of fibers(n,system)) {
+      for(let first=0;first<3;first++) for(let second=0;second<3;second++) {
+        if(first===0 && second===0) continue;
+        const coeff=Array.from({length:n},(_,i)=>(first+second*(i%3))%3);
+        const nonzero=coeff.filter(v=>v!==0).length;
+        const power=Math.max(0,nonzero-2*d),counts=[0,0,0];
+        for(const x of flat) {
+          let phase=0;
+          for(let i=0;i<n;i++) phase+=bit(x,i)*coeff[i];
+          counts[phase%3]++;
+        }
+        const norm=(2*counts[0]-counts[1]-counts[2])**2+3*(counts[1]-counts[2])**2;
+        check(norm*4**power<=4*flat.length**2*3**power,"weighted systematic Fourier bound");
+        weightedCharacters++;
+      }
+    }
+  });
+  const n=6,M=25,w=8;
+  function residues(x) {
+    const y=[0,0];
+    for(let i=0;i<n;i++) if(bit(x,i)) {y[0]++;y[1]+=i%3;}
+    return y.map(v=>v%M);
+  }
+  function nearBoundary(v,r) {
+    for(let j=0;j<M;j+=w) {
+      const dist=Math.abs(j-v);
+      if(Math.min(dist,M-dist)<=r) return true;
+    }
+    return false;
+  }
+  for(let t=0;t<M;t++) for(let s=0;s<M;s++) for(let x=0;x<2**n;x++) {
+    const shifts=[s,t];
+    const pos=z=>residues(z).map((v,i)=>(v+shifts[i])%M);
+    const y=pos(x);
+    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) {
+      const vertices=[x,x^(1<<i),x^(1<<j),x^(1<<i)^(1<<j)];
+      for(let h=0;h<2;h++) {
+        const crossed=vertices.some(z=>Math.floor(pos(z)[h]/w)!==Math.floor(y[h]/w));
+        const step=h===0?2:i%3+j%3;
+        check(!crossed||nearBoundary(y[h],step),"cyclic-bin crossing charges boundary");
+        taggedEvents++;
+      }
+    }
+  }
+  return {polynomials,lifts,weightedCharacters,taggedEvents};
+}
+console.log(JSON.stringify({q3:checkThree(),q7:checkSeven(),variational:checkPenalized(),affineConcentration:checkAffineConcentration(),modularCells:checkModularCells(),kernelVerified:false},null,2));

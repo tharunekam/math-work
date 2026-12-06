@@ -54,6 +54,31 @@ Fourier inversion on the circle bounds any atom of \(W\) by the mean of the righ
 
 In the majority construction one may take \(\eta_d=k(2k+1)\sqrt{8/(\pi(b-2d))}\) whenever \(b>2d\). In particular all the individual-fiber estimates hold simultaneously whenever \(L=d+\lceil4\log_2 n\rceil\) and \(b-2d\to\infty\). This includes \(d=\lfloor c\sqrt n\rfloor\) for every fixed \(0<c<1/\sqrt2\). For \(c>1/\sqrt2\) the allowance eventually includes the complementary-pair flat on one block exhibited above, where every edge in its unpaired direction is deleted. This sharp threshold concerns the majority-cell construction and the worst individual fiber.
 
+### Uniformity on every affine subspace of codimension below half the dimension
+
+Change the cell partition and fix \(0<\epsilon<1/2\). For every square-free \(H\subseteq Q_n\) and every fixed \(k\), there is a square-free graph \(G\) for which the rooted \(k\)-face pattern law differs from \(M_H\) by \(o_\epsilon(1)\), uniformly over every ordered \(k\)-tuple and **every individual affine subspace of codimension \(d\le(1/2-\epsilon)n\)**. In particular \(p(G)=p(H)+o_\epsilon(1)\). This strengthens the previous individual-fiber estimate; it uses five cyclic measurements whose coordinate sets overlap. Here and below \(k\) is held fixed in the error terms.
+
+Choose a fixed odd prime \(q>8/\epsilon\). Assign labels \(u_i\in\{0,\ldots,q-1\}\) to the axes as equally as possible. Put \(a(u)=(1,u,u^2,u^3,u^4)\) with integer coefficients. Take \(M=q^h\) to be the largest power of \(q\) at most \(n^{12/25}\); thus \(n^{12/25}/q<M\le n^{12/25}\). For \(x\in Q_n\) form the five residues
+\[
+ Y(x)=\sum_{i=1}^n x_i a(u_i)\pmod M .
+\]
+
+For any nonzero frequency \(\xi\in(\mathbb Z/M)^5\), divide an integer representative of its entries by their largest common power of \(q\) strictly below \(M\). The resulting five coefficients yield a nonzero polynomial of degree at most four modulo \(q\). At most four of the \(q\) labels are roots. Thus the phase coefficient \(c_i=\xi\cdot a(u_i)\) is nonzero modulo \(M\) at all but at most \(4\lceil n/q\rceil\) coordinates.
+
+Let \(X\) be uniform on a specified affine flat of codimension \(d\). Choose an information set of \(n-d\) free coordinates as in the preceding proof. The exponential phase from the other coordinates has Walsh support in a subspace of dimension at most \(d\), because their bits are affine forms of the free coordinates; the coefficients \(c_i\) are arbitrary here. Cauchy–Schwarz again bounds the squared correlation by the probability that independent bits of respective probabilities \(\sin^2(\pi c_i/M)\) land in this Walsh subspace. After conditioning on its information coordinates, at most \(2d\) of the original coordinates have been removed from the product estimate. At least \(n-2d-4\lceil n/q\rceil\ge\epsilon n\) retained factors, for sufficiently large \(n\), have \(c_i\not\equiv0\pmod M\). Oddness of \(M\) gives the bound
+\[
+ \bigl|\mathbb E\exp(2\pi i\,\xi\cdot Y(X)/M)\bigr|
+ \le \cos(\pi/(2M))^{\epsilon n}
+ \le \exp(-\pi^2\epsilon n/(8M^2)).
+\]
+Fourier inversion on \((\mathbb Z/M)^5\) therefore bounds the difference of **each individual point mass** from \(M^{-5}\) by \(\gamma=\exp(-\pi^2\epsilon n/(8M^2))\). The total variation from uniform is at most \(M^5\gamma/2=o(n^{-C})\) for every fixed \(C\), simultaneously for all those affine flats.
+
+Partition the cyclic residues into consecutive bins of width \(w=\lfloor n^{3/100}\rfloor\) with one possibly shorter final bin. Five bin labels specify a cell. Under every allowed flat its weight is at most \((w/M)^5+M^5\gamma=O_\epsilon(n^{-9/4})\). For any fixed tagged face, each residue changes by cyclic distance at most \(kq^4\) from its value at the root. A crossing implies that some one of the five root residues is within \(kq^4\) of a bin boundary. Uniform cyclic residues have probability \(O_{k,q}(1/w)\) of that event; add \(M^5\gamma\) for the actual joint law on the flat. Thus the crossing probability is \(o(1)\) uniformly on individual flats.
+
+Assign independent uniform isometries of \(H\) to the cells and keep their internal edges. For any fixed flat, tuple and event the independent cell range lengths have total squared length at most \(O_\epsilon(n^{-9/4})\). Hoeffding at tolerance \(n^{-1/16}\) has exponent \(\Omega_\epsilon(n^{17/8})\), which dominates the \(O(n^2)\) logarithm of the number of flats, tuples and events. The simultaneous ideal estimate and the crossing bound prove the claim. The ranks and flats can be selected after seeing \(G\). The parameter \(\epsilon\) is fixed before making the graph. By choosing the parameters on successive ranges of dimensions, an allowance \((1/2-o(1))n\) is also possible for **some** rate tending to zero.
+
+For a near-optimal source sequence with limiting density above \(1/2\), every sketch in this linear rank range thus has all parallel-pair conditional means uniformly near the same positive \(m(H)\). Measurements on the even shore cost one extra ambient equation. The penalized-maximizer argument below transfers the averaged opposite-pair products to saturated and variationally near-optimal graphs. Its edit estimate is over the cube, so this last transfer yields the averaged conclusion only.
+
 ## Consequence for the cofinal obstruction
 
 Write \(p(H)\) for the edge density and \(m(H)=\mathbb E_{x,i\ne j} f_i(x)f_i(x+e_j)\), where \(f_i\) indicates a retained edge. This is the probability of an occupied specified parallel pair in the labelled square law. It is at least \((2p(H)-1)_+\) by applying the two-event union bound to each pair and then averaging. The parallel-pair indicator is invariant under a flip of axis \(i\), so its mean on either shore equals its full-cube mean.
