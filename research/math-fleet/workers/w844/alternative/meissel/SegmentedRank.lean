@@ -36,8 +36,8 @@ theorem boundaryCount {k size : ℕ} {primes : List ℕ}
   induction b with
   | zero => simp [Fc, boundaries]
   | succ b ih =>
+    change Fc k ((b + 1) * size) = boundaries size primes b + part (b * size) size size primes
     rw [Nat.succ_mul, advanceSegment valid hk (le_refl size) small, ih]
-    rfl
 
 noncomputable def rank (size : ℕ) (primes : List ℕ) (n : ℕ) : ℕ :=
   let oddCount := (n + 1) / 2
@@ -77,8 +77,9 @@ theorem roughRank {p size : ℕ} {primes : List ℕ}
     _ = Fc (p + 1) (t / size * size) + part (t / size * size) size (t % size) primes :=
       advanceSegment hs hk (Nat.mod_lt _ pos).le small
     _ = rank size primes n := by
+      change Fc (p + 1) (t / size * size) + part (t / size * size) size (t % size) primes =
+        boundaries size primes (t / size) + part (t / size * size) size (t % size) primes
       rw [boundaryCount hs hk small]
-      rfl
 
 set_option maxRecDepth 24000
 set_option maxHeartbeats 0

@@ -219,9 +219,46 @@ private theorem row23 : wheelRow ps23 x = 3702103640972 :=
   step (p := 83) (by decide) row22
     (by decide +kernel : wheelRow ps22 (x / 83) = 45147606349)
 
+private theorem cut89_20_338316117324 : wheelRow ps20 338316117324 = 43236016441 := by decide +kernel
+
+private theorem cut89_20_4634467360 : wheelRow ps20 4634467360 = 592274234 := by decide +kernel
+
+private theorem cut89_21_338316117324 : wheelRow ps21 338316117324 = 42643742207 :=
+  step (p := 73) (by decide) cut89_20_338316117324 cut89_20_4634467360
+
+private theorem cut89_20_4282482497 : wheelRow ps20 4282482497 = 547291525 := by decide +kernel
+
+private theorem cut89_20_58664143 : wheelRow ps20 58664143 = 7496561 := by decide +kernel
+
+private theorem cut89_21_4282482497 : wheelRow ps21 4282482497 = 539794964 :=
+  step (p := 73) (by decide) cut89_20_4282482497 cut89_20_58664143
+
+private theorem cut89_22_338316117324 : wheelRow ps22 338316117324 = 42103947243 :=
+  step (p := 79) (by decide) cut89_21_338316117324 cut89_21_4282482497
+
+private theorem cut89_20_4076097799 : wheelRow ps20 4076097799 = 520916107 := by decide +kernel
+
+private theorem cut89_20_55836956 : wheelRow ps20 55836956 = 7135214 := by decide +kernel
+
+private theorem cut89_21_4076097799 : wheelRow ps21 4076097799 = 513780893 :=
+  step (p := 73) (by decide) cut89_20_4076097799 cut89_20_55836956
+
+private theorem cut89_20_51596174 : wheelRow ps20 51596174 = 6593266 := by decide +kernel
+
+private theorem cut89_20_706796 : wheelRow ps20 706796 = 90574 := by decide +kernel
+
+private theorem cut89_21_51596174 : wheelRow ps21 51596174 = 6502692 :=
+  step (p := 73) (by decide) cut89_20_51596174 cut89_20_706796
+
+private theorem cut89_22_4076097799 : wheelRow ps22 4076097799 = 507278201 :=
+  step (p := 79) (by decide) cut89_21_4076097799 cut89_21_51596174
+
+private theorem cut89_23_338316117324 : wheelRow ps23 338316117324 = 41596669042 :=
+  step (p := 83) (by decide) cut89_22_338316117324 cut89_22_4076097799
+
 private theorem row24 : wheelRow ps24 x = 3660506971930 :=
   step (p := 89) (by decide) row23
-    (by decide +kernel : wheelRow ps23 (x / 89) = 41596669042)
+    cut89_23_338316117324
 
 theorem rough89 :
     ((Icc 1 30110134441897).filter (fun n => ∀ p ∈ Nat.primesLE 89, ¬ p ∣ n)).card = 3660506971930 :=
