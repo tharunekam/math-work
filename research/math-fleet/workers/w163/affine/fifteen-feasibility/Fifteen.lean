@@ -2,6 +2,8 @@ import Lean
 
 namespace W163.Fifteen
 
+set_option maxHeartbeats 2000000
+
 -- Occupancy order: singleton, triple, u-pair, v-pair, diagonal, full.
 theorem classify33 (a b p q d f : Nat)
     (hu : a + b + 2 * (q+d) = 3)
@@ -11,7 +13,13 @@ theorem classify33 (a b p q d f : Nat)
     (a=1 ∧ b=0 ∧ p=0 ∧ q=0 ∧ d=1 ∧ f=3) ∨
     (a=1 ∧ b=2 ∧ p=0 ∧ q=0 ∧ d=0 ∧ f=2) ∨
     (a=3 ∧ b=0 ∧ p=0 ∧ q=0 ∧ d=0 ∧ f=3) := by
-  omega
+  have hpq : p = q := by omega
+  have hab : a + b = 1 ∨ a + b = 3 := by omega
+  rcases hab with h | h
+  · have hqd : q + d = 1 := by omega
+    have hq : q = 0 ∨ q = 1 := by omega
+    rcases hq with h0 | h1 <;> omega
+  · omega
 
 theorem classify13 (a b p q d f : Nat)
     (hu : a + b + 2 * (q+d) = 1)
