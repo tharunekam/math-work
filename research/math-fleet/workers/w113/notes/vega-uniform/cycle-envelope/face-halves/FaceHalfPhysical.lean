@@ -29,7 +29,7 @@ def originalWeight (c d : Nat) (u x y : ℝ) (v : Vertex) : ℝ :=
     (if bit d (FlatVega.flatten v).val then y/5 else 0)
 
 private theorem denominator_positive (a : Atom) : 0 < denominator a := by
-  cases a <;> decide
+  cases a <;> simp [denominator]
 
 private theorem nat_sum (n : Nat) (f : Nat → Nat) :
     (∑ i : Fin n, f i.val) = tabulateSum n f := by
