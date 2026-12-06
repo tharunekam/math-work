@@ -143,10 +143,12 @@ jobs:
           cmp "$src/block-sieve-53.json" "$out/short-orders.json"
           node "$src/block-sieve.mjs" --42 > "$out/capped.json"
           cmp "$src/block-sieve-42.json" "$out/capped.json"
+          node "$src/block-sieve.mjs" --30 > "$out/factorial.json"
+          cmp "$src/block-sieve-30.json" "$out/factorial.json"
           cd formal
           lake build FormalConjectures/ErdosProblems/687.lean > "$out/import-build.log" 2>&1
           failed=0
-          modules=(QuadraticResidual AffineCapacity DyadicWheel Bonferroni IntersectionCounts EulerBounds Quasipolynomial BlockProduct BlockMoments BlockShell BlockPartition BlockSupport BlockRounding BlockEnvelope BlockConvolution BlockExtension BlockState BlockIteration BlockModulus BlockCanonical BlockOrders BlockWindow BlockPolynomial BlockImproved BlockCapped)
+          modules=(QuadraticResidual AffineCapacity DyadicWheel Bonferroni IntersectionCounts EulerBounds Quasipolynomial BlockProduct BlockMoments BlockShell BlockPartition BlockSupport BlockRounding BlockEnvelope BlockConvolution BlockExtension BlockState BlockIteration BlockModulus BlockCanonical BlockOrders BlockWindow BlockPolynomial BlockImproved BlockCapped BlockFactorial BlockThirty)
           for module in "${modules[@]}"; do
             if ! lake env python3 -I "$src/check.py" "$src/$module.lean" "$out"; then failed=1; fi
           done

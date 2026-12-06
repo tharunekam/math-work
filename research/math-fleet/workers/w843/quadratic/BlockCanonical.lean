@@ -40,7 +40,7 @@ private theorem hit_product {x : ℕ} (a : ℕ → ℕ) (n : ℕ) :
 
 /-- Every finite block decomposition satisfying the displayed elementary
 inequalities bounds the original Jacobsthal covering length, for arbitrary residues. -/
-theorem Y_lt_of_accumulated {x H D : ℕ} (hx : 1 ≤ x) (p m : ℕ)
+theorem Y_lt_of_block_fraction {x H D : ℕ} (C : ℕ) (hC : 0 < C) (hx : 1 ≤ x) (p m : ℕ)
     (Q : ℕ → Finset ℕ) (k : ℕ → ℕ)
     (separate : ∀ j < m, Disjoint (accumulated p Q k j).carrier (Q j))
     (carrier : (accumulated p Q k m).carrier = primesLE x)
@@ -48,8 +48,8 @@ theorem Y_lt_of_accumulated {x H D : ℕ} (hx : 1 ≤ x) (p m : ℕ)
     (positive : ∀ j < m, 0 < blockTrunc (Q j) (fun p : ℕ => (p : ℝ)⁻¹) (2*k j))
     (budget : let v := fun p : ℕ => (p : ℝ)⁻¹
       ∑ j ∈ range m, (blockTrunc (Q j) v (2*k j) - blockTrunc (Q j) v (2*k j+1)) /
-        blockTrunc (Q j) v (2*k j) ≤ 1/2)
-    (long : 2*x*D < H) : Erdos687.Y x < H := by
+        blockTrunc (Q j) v (2*k j) ≤ 1-1/(C : ℝ))
+    (long : C*x*D < H) : Erdos687.Y x < H := by
   classical
   let s := accumulated p Q k m
   let F := s.core ∪ s.extra
@@ -61,15 +61,15 @@ theorem Y_lt_of_accumulated {x H D : ℕ} (hx : 1 ≤ x) (p m : ℕ)
     rcases mem_union.mp hT with lo | hi
     · exact valid.1 T lo
     · exact valid.2.1 T hi
-  have density := accumulated_half p Q k v reciprocal_bounds m separate positive budget
+  have density := accumulated_fraction p Q k v reciprocal_bounds m separate positive (1/(C : ℝ)) (by positivity) budget
   have all : 1 / (x : ℝ) ≤ ∏ i ∈ s.carrier, (1-v i) := by
     change 1 / (x : ℝ) ≤ ∏ i ∈ (accumulated p Q k m).carrier, (1-(i : ℝ)⁻¹)
     rw [carrier]
     exact (two_euler_products x hx).1
-  have mean : 1 / (2*(x : ℝ)) ≤ familySum F v := by
+  have mean : 1 / ((C : ℝ)*(x : ℝ)) ≤ familySum F v := by
     calc
-      _ = (1/2) * (1/(x : ℝ)) := by simp only [one_div, mul_inv_rev] <;> ring
-      _ ≤ (1/2) * ∏ i ∈ s.carrier, (1-v i) := mul_le_mul_of_nonneg_left all (by norm_num)
+      _ = (1/(C : ℝ)) * (1/(x : ℝ)) := by simp only [one_div, mul_inv_rev] <;> ring
+      _ ≤ (1/(C : ℝ)) * ∏ i ∈ s.carrier, (1-v i) := mul_le_mul_of_nonneg_left all (by positivity)
       _ ≤ _ := density
   apply Y_lt_of_signed_support F (fun T => (-1 : ℝ)^T.card) inside (fun T _ => by simp) moduli
   · intro a n _hn
@@ -85,13 +85,29 @@ theorem Y_lt_of_accumulated {x H D : ℕ} (hx : 1 ≤ x) (p m : ℕ)
         rw [carrier]
         exact hit_product a n
   · have xp : 0 < (x : ℝ) := by exact_mod_cast (show 0 < x by omega)
-    have strict : (D : ℝ) < (H : ℝ) * (1/(2*(x : ℝ))) := by
+    have strict : (D : ℝ) < (H : ℝ) * (1/((C : ℝ)*(x : ℝ))) := by
       rw [mul_one_div, lt_div_iff₀ (by positivity)]
-      have le : D * (2*x) < H := by simpa only [Nat.mul_comm D] using long
+      have le : D * (C*x) < H := by simpa only [Nat.mul_comm D] using long
       exact_mod_cast le
     rw [← model_sum]
     exact strict.trans_le (mul_le_mul_of_nonneg_left mean (Nat.cast_nonneg H))
 
+/-- Every finite block decomposition satisfying the displayed elementary
+inequalities bounds the original Jacobsthal covering length, for arbitrary residues. -/
+theorem Y_lt_of_accumulated {x H D : ℕ} (hx : 1 ≤ x) (p m : ℕ)
+    (Q : ℕ → Finset ℕ) (k : ℕ → ℕ)
+    (separate : ∀ j < m, Disjoint (accumulated p Q k j).carrier (Q j))
+    (carrier : (accumulated p Q k m).carrier = primesLE x)
+    (moduli : ∀ T ∈ (accumulated p Q k m).core ∪ (accumulated p Q k m).extra, (∏ q ∈ T, q) ≤ D)
+    (positive : ∀ j < m, 0 < blockTrunc (Q j) (fun p : ℕ => (p : ℝ)⁻¹) (2*k j))
+    (budget : let v := fun p : ℕ => (p : ℝ)⁻¹
+      ∑ j ∈ range m, (blockTrunc (Q j) v (2*k j) - blockTrunc (Q j) v (2*k j+1)) /
+        blockTrunc (Q j) v (2*k j) ≤ 1/2)
+    (long : 2*x*D < H) : Erdos687.Y x < H := by
+  apply Y_lt_of_block_fraction 2 (by decide) hx p m Q k separate carrier moduli positive _ long
+  convert budget using 1 <;> norm_num
+
 end Fleet687.Bonferroni
 
+#print axioms Fleet687.Bonferroni.Y_lt_of_block_fraction
 #print axioms Fleet687.Bonferroni.Y_lt_of_accumulated

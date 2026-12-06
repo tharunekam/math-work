@@ -59,6 +59,12 @@ Using the tilt $\prod(1+3/p)\le e^6<729$ gives $3^s e_s\le729$. With even order 
 
 In the block with index zero the support contains at most eleven primes, and each prime is at most the actual cutoff $x$. Its modulus contribution is therefore at most $x^{11}$. The other blocks use only $26-11=15$ powers of $B$. The count of all possible squarefree moduli is at most $2x^{11}B^{15}$. Since $B\le (2x)^2$, the canonical sieve bound becomes $Y(x)\le 2^{32}x^{42}$. The file `BlockCapped.lean` includes the full composition for every integer $x\ge2$. Its ordinary Lean kernel verdict is pending.
 
+## Factorial moments and quarter density
+
+For positive weights of total mass $S$, inserting one weight $v$ gives $e_{k+1}^{\mathrm{new}}=e_{k+1}+v e_k$. The inequality $(S+v)^{k+1}\ge S^{k+1}+(k+1)S^kv$ then proves $k!e_k\le S^k$ by induction. At odd primes $v=1/p\le1/3$, the inequality $(1-v)(1+3v/2)\ge1$ gives ordinary block density at least $e^{-3}>1/27$. At orders $s=7+2j$ the relative error is at most $27\cdot 2^s/s!\le(24/35)18^{-j}$. Indeed the first values agree and the next factorial gains a factor of at least 72 while the numerator increases by four. The sum is at most $432/595<3/4$.
+
+Keeping a quarter of the full density suffices. The largest block contributes at most $x^7$, the remaining blocks contribute at most $B^{11}$, and the ordinary CRT error is at most $2x^7B^{11}$. Therefore $Y(x)\le 2^{25}x^{30}$ for $x\ge 2$. The complete source is `BlockThirty.lean`. Its kernel run is pending. The integer replay checks the factorial inequality at every rank of every tested block.
+
 ## Arithmetic checks
 
 The accompanying exact-integer replay reconstructs each block's Euler polynomial over its prime-product denominator. It tests the even and odd envelopes, the factorial estimate, the final density, the number and maximum product of possible monomials, and the rounding budget. It covers every cutoff 1–1000 plus 2003, 5003 and 10000. It also tests 2,744 triples of block hit counts, including counts beyond each truncation order.

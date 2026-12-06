@@ -79,16 +79,15 @@ theorem accumulated_relative {ι : Type*} [DecidableEq ι] (p : ι) (Q : ℕ →
     rw [evals.1, evals.2, sum_range_succ]
     exact sieve_step_relative _ _ (u n) (u n-l n) _ (positive n (by omega)) eq
 
-/-- A half-unit budget for relative block errors retains at least half the full
-survival density. The combined family consists of distinct squarefree sets. -/
-theorem accumulated_half {ι : Type*} [DecidableEq ι] (p : ι) (Q : ℕ → Finset ι) (k : ℕ → ℕ)
+/-- A uniform relative-error budget retains the indicated fraction of the original density. -/
+theorem accumulated_fraction {ι : Type*} [DecidableEq ι] (p : ι) (Q : ℕ → Finset ι) (k : ℕ → ℕ)
     (v : ι → ℝ) (bounds : ∀ i, 0 ≤ v i ∧ v i ≤ 1) (n : ℕ)
     (separate : ∀ j < n, Disjoint (accumulated p Q k j).carrier (Q j))
     (positive : ∀ j < n, 0 < blockTrunc (Q j) v (2*k j))
-    (budget : ∑ j ∈ range n, (blockTrunc (Q j) v (2*k j) - blockTrunc (Q j) v (2*k j+1)) /
-        blockTrunc (Q j) v (2*k j) ≤ 1/2) :
+    (keep : ℝ) (hk : 0 ≤ keep) (budget : ∑ j ∈ range n, (blockTrunc (Q j) v (2*k j) - blockTrunc (Q j) v (2*k j+1)) /
+        blockTrunc (Q j) v (2*k j) ≤ 1-keep) :
     let s := accumulated p Q k n
-    (1/2) * (∏ i ∈ s.carrier, (1-v i)) ≤ familySum (s.core ∪ s.extra) v := by
+    keep * (∏ i ∈ s.carrier, (1-v i)) ≤ familySum (s.core ∪ s.extra) v := by
   let s := accumulated p Q k n
   have good := accumulated_valid p Q k n separate
   have split : familySum (s.core ∪ s.extra) v = familySum s.core v + familySum s.extra v :=
@@ -100,13 +99,27 @@ theorem accumulated_half {ι : Type*} [DecidableEq ι] (p : ι) (Q : ℕ → Fin
   change _ ≤ familySum (s.core ∪ s.extra) v
   rw [split, eq]
   calc
-    _ ≤ (1/2) * familySum s.core v := mul_le_mul_of_nonneg_left upper (by norm_num)
-    _ = familySum s.core v * (1/2) := mul_comm _ _
+    _ ≤ keep * familySum s.core v := mul_le_mul_of_nonneg_left upper hk
+    _ = familySum s.core v * keep := mul_comm _ _
     _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith only [budget]) nonneg
+
+/-- A half-unit budget for relative block errors retains at least half the full
+survival density. The combined family consists of distinct squarefree sets. -/
+theorem accumulated_half {ι : Type*} [DecidableEq ι] (p : ι) (Q : ℕ → Finset ι) (k : ℕ → ℕ)
+    (v : ι → ℝ) (bounds : ∀ i, 0 ≤ v i ∧ v i ≤ 1) (n : ℕ)
+    (separate : ∀ j < n, Disjoint (accumulated p Q k j).carrier (Q j))
+    (positive : ∀ j < n, 0 < blockTrunc (Q j) v (2*k j))
+    (budget : ∑ j ∈ range n, (blockTrunc (Q j) v (2*k j) - blockTrunc (Q j) v (2*k j+1)) /
+        blockTrunc (Q j) v (2*k j) ≤ 1/2) :
+    let s := accumulated p Q k n
+    (1/2) * (∏ i ∈ s.carrier, (1-v i)) ≤ familySum (s.core ∪ s.extra) v := by
+  exact accumulated_fraction p Q k v bounds n separate positive (1/2) (by norm_num)
+    (by simpa only [show (1 : ℝ)-(1/2)=1/2 by norm_num] using budget)
 
 end Fleet687.Bonferroni
 
 #print axioms Fleet687.Bonferroni.accumulated_valid
 #print axioms Fleet687.Bonferroni.accumulated_sandwich
 #print axioms Fleet687.Bonferroni.accumulated_relative
+#print axioms Fleet687.Bonferroni.accumulated_fraction
 #print axioms Fleet687.Bonferroni.accumulated_half
