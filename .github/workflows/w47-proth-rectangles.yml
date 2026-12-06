@@ -7,12 +7,12 @@ permissions:
   contents: read
 jobs:
   stock:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 100
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 8287fa1170929b8992d61e0aec0e520be78966b5
+          ref: 5d12683bd362f1f980a336d321523da9f11b51e0
           path: evidence
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -25,8 +25,10 @@ jobs:
         working-directory: formal
         run: |
           set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y elan
+          if ! command -v elan >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y elan
+          fi
           elan toolchain install "$(cat lean-toolchain)"
           lake env lean --version
           lake exe cache get Mathlib.NumberTheory.Fermat Mathlib.Data.Nat.Fib.Basic
@@ -41,8 +43,56 @@ jobs:
           export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
           export LEAN_PATH="$out:$(lake env printenv LEAN_PATH | tr ':' '\n' | while IFS= read -r x; do realpath -m "$x"; done | paste -sd: -)"
           cd "$out"
-          echo 'source=8287fa1170929b8992d61e0aec0e520be78966b5'
+          echo 'source=5d12683bd362f1f980a336d321523da9f11b51e0'
           for f in RectangleArithmetic C0 C1 C2 C3 RectangleProof ExactRectangles; do
+            echo "BEGIN $f"
+            lean -j1 -DautoImplicit=false -o "$f.olean" "$f.lean" | tee "$f.log"
+            test -s "$f.olean"
+            if grep -E 'warning:|sorryAx|declaration uses .sorry.' "$f.log"; then exit 12; fi
+          done
+          echo 'checker_exit=0'
+  quartets:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5d12683bd362f1f980a336d321523da9f11b51e0
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned toolchain and exact Mathlib imports
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y elan
+          fi
+          elan toolchain install "$(cat lean-toolchain)"
+          lake env lean --version
+          lake exe cache get Mathlib.NumberTheory.LSeries.PrimesInAP Mathlib.Data.Nat.Factorial.Basic Mathlib.Data.Nat.Fib.Basic
+      - name: Check all five exact quartets and the infinite prime-isolation theorem
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
+          src="$root/hard-rectangle-proth/height-quartets"
+          python3 "$src/verify.py"
+          out="$RUNNER_TEMP/rectangle_modules"
+          mkdir -p "$out"
+          cp "$src"/*.lean "$out/"
+          cp "$root"/isolated-shifts/{IsolationCore,IsolatedPattern}.lean "$out/"
+          export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+          export LEAN_PATH="$out:$(lake env printenv LEAN_PATH | tr ':' '\n' | while IFS= read -r x; do realpath -m "$x"; done | paste -sd: -)"
+          cd "$out"
+          echo 'source=5d12683bd362f1f980a336d321523da9f11b51e0'
+          for f in IsolationCore IsolatedPattern QuartetEdges QuartetTheorem; do
             echo "BEGIN $f"
             lean -j1 -DautoImplicit=false -o "$f.olean" "$f.lean" | tee "$f.log"
             test -s "$f.olean"
