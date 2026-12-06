@@ -1,0 +1,8 @@
+import ExtensionCatalogue
+import ContiguousSharp
+import ContiguousReduction
+#print axioms Erdos142Interval90.ExtensionClosure.ExtensionCatalogue.closed
+#print axioms Erdos142Interval90.AdjacentHalves.ContiguousSharp.exact0
+#print axioms Erdos142Interval90.AdjacentHalves.ContiguousSharp.exact1
+#print axioms Erdos142Interval90.ContiguousReduction.prefix_of_large
+#print axioms Erdos142Interval90.ContiguousReduction.both_halves_and_upper
