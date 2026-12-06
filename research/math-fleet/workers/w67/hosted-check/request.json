@@ -12,7 +12,7 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Check arbitrary rank paired-colour link extensions and their uniquely recoverable double-fibre edge encodings, together with the separate 173-edge row-census completeness pilot.",
+  "purpose": "Check the exact registered integer link-extension inequality at all ranks at least four, and the hereditary partition of ordinary and nonfork triples.",
   "helpers": [
     {
       "module": "FleetHelpers.Blowup",
@@ -49,26 +49,41 @@
       ]
     },
     {
-      "module": "FleetHelpers.DirectedRowCensus",
-      "git_blob": "0a4c0b8d4644acef3d9e81ef9c44a643c0f762c6",
+      "module": "FleetHelpers.BlowupDensity",
+      "git_blob": "9079ee9ac01a3ad26e885c056d013de6f05cf077",
       "exports": [
-        "FleetHelpers.DirectedRowCensus.possible_complete",
-        "FleetHelpers.DirectedRowCensus.enumerate_complete",
-        "FleetHelpers.DirectedRowCensus.roster_covers",
-        "FleetHelpers.DirectedRowCensus.ordinary_covers",
-        "FleetHelpers.DirectedRowCensus.independentRows_complete",
-        "FleetHelpers.DirectedRowCensus.cap_at",
-        "FleetHelpers.DirectedRowCensus.certified_ordinary"
+        "FleetHelpers.extremalDensity_le_of_tendsto"
       ]
     },
     {
-      "module": "FleetHelpers.DirectedClass42",
-      "git_blob": "fd88ed147801243be609ea5af92bf945bff3148b",
+      "module": "FleetHelpers.LinkExtensionCount",
+      "git_blob": "02e1a7adbb54a50464915ef60a988357f8ca897c",
       "exports": [
-        "FleetHelpers.DirectedClass42.local_checked",
-        "FleetHelpers.DirectedClass42.global_checked",
-        "FleetHelpers.DirectedClass42.complete",
-        "FleetHelpers.DirectedClass42.witness_valid"
+        "FleetHelpers.LinkExtension.finite_bound"
+      ]
+    },
+    {
+      "module": "FleetHelpers.LinkExtensionRegistered",
+      "git_blob": "ce7009eddb1b1e1d677da0d77de3a646f75582fb",
+      "exports": [
+        "FleetHelpers.LinkExtension.extremal_links",
+        "FleetHelpers.LinkExtension.registered"
+      ]
+    },
+    {
+      "module": "FleetHelpers.UniformForks",
+      "git_blob": "ee00a789ab10b18b6e328f1e40c2bcc95a49209a",
+      "exports": [
+        "FleetHelpers.UniformForks.count"
+      ]
+    },
+    {
+      "module": "FleetHelpers.InducedNonforkHoles",
+      "git_blob": "cd4d8d14499cc61ade3a4b773b978371d4a0330e",
+      "exports": [
+        "FleetHelpers.InducedNonforkHoles.holes_mono",
+        "FleetHelpers.InducedNonforkHoles.local_mem",
+        "FleetHelpers.InducedNonforkHoles.partition"
       ]
     }
   ]
