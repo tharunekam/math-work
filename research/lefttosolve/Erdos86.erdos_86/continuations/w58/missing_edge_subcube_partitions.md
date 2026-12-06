@@ -51,3 +51,22 @@ This estimate also follows by drawing the seven axes with replacement, condition
      \limsup p \le {259+840(4/7)^4(3/7)^3\over448}<0.594 .
 \]
 
+
+## A seven-coefficient certificate for the six-cube
+
+For integer degrees \(j=0,\ldots,6\) put
+\[
+        1000w_j=(0,318,635,596,683,342,570)_j.
+\]
+Every member of this class on \(Q_6\) satisfies \(p\le\mathbb E_x w_{\deg(x)}\). The exact enumeration above gives only 119 distinct histograms. To recover them during gluing, include from each tile in both parent layers its volume at index one plus its old codimension. For every spanning tile move twice its volume down by one index. The checker verifies \(\sum_j N_j(6000w_j-1000j)\ge0\) directly on every histogram, in integers. Its minimum is zero. Numerical optimization suggested the weights; the proof uses only these integer inequalities.
+
+On a rooted six-face of a uniform \(M\)-cube, conditional on ambient degree \(d\), the expected weight is
+\[
+     \sum_{j=0}^6 w_j\,{\binom dj\binom{M-d}{6-j}\over\binom M6}.
+\]
+For \(M=4096\), the largest numerator after clearing \(1000\binom M6\) is \(3727671409592909905528\), attained at \(d=2264\). Hence in every dimension \(n\ge4096\), by averaging over \(4096\)-faces,
+\[
+ p \le {3727671409592909905528\over6534856347522607104000}
+   =0.570428975230050\ldots .
+\]
+For an arbitrary square-free graph the failure cost on an exceptional six-face is at most \(\max_j(j/6-w_j)=737/1500\). It is exceptional with probability at most \(240\delta\), where \(\delta\) again counts the one-edge and adjacent-two face types. Thus the same bound with an added \((737/1500)\min(1,240\delta)\) holds without the partition hypothesis.
