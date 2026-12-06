@@ -14,7 +14,7 @@ namespace ForwardRanks854
 open H2Masks H2SegT H1P2E
 
 /-- Count the bits of a segment between two offsets. -/
-def intervalCount (mask o t : ℕ) : ℕ :=
+noncomputable def intervalCount (mask o t : ℕ) : ℕ :=
   ecnt ((mask >>> o) &&& (2 ^ (t-o) - 1)) (t-o)
 
 theorem step {A S o t k Y : ℕ} {PL : List ℕ}
@@ -33,7 +33,7 @@ theorem step {A S o t k Y : ℕ} {PL : List ℕ}
   omega
 
 /-- Validate absolute survivor counts using differences inside a single mask. -/
-def verify (mask S o c : ℕ) : List (ℕ × ℕ) → Bool
+noncomputable def verify (mask S o c : ℕ) : List (ℕ × ℕ) → Bool
   | [] => true
   | (t,d) :: rest =>
     decide (o ≤ t ∧ t ≤ S ∧ c + intervalCount mask o t = d) && verify mask S t d rest

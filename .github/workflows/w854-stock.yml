@@ -91,6 +91,13 @@ jobs:
                   done = subprocess.run(["gh","api","--method","POST",path+"/cancel"],capture_output=True,text=True)
                   result.update(cancel_exit=done.returncode,cancel_stderr=done.stderr)
           Path("results/obsolete-reservation.json").write_text(json.dumps(result,indent=2))
+          predecessor="repos/tharunekam/math-work/actions/runs/47623504145"
+          old=subprocess.run(["gh","api",predecessor],capture_output=True,text=True)
+          if not old.returncode:
+              o=json.loads(old.stdout)
+              if(o["head_branch"]=="research/math-fleet/w854" and o["head_sha"]=="5e55d3c6123c68e4abaf2516ef00dc46e3f50dc5"
+                 and o["path"]==".github/workflows/w854-stock.yml" and o["status"]=="queued"):
+                  subprocess.run(["gh","api","--method","POST",predecessor+"/cancel"],check=False)
           PY
       - name: Install the previously verified native Windows compiler
         shell: pwsh
