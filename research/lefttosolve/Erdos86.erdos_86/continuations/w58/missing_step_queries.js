@@ -19,7 +19,7 @@ function incidence(n) {
 
 const totals = {q3:0, q4:0, q4Masks:4096, weightedLaws:0, pairTests:0,
   adaptiveBanks:0, coupledInputPairs:0, finiteFloors:0, retainedWedges:0, maskedCouplings:0,
-  quantumProgressChecks:0, quantumOverlapChecks:0};
+  quantumProgressChecks:0, quantumOverlapChecks:0, componentPredictions:0};
 const ids3 = incidence(3), ids4 = incidence(4);
 function audit(mask, ids) {
   const N = ids.length, n = ids[0].length;
@@ -147,6 +147,25 @@ function audit(mask, ids) {
     verify(variation<=cost+2*m*err,"bank cost");
     const left=BigInt(2*cost+4*m*err+N*m);
     verify(left*32768n*BigInt(N)**8n*BigInt(m)**7n>=BigInt(mass)**9n,"adaptive query bound");
+    for(const color of [0,1]){
+      const group=new Int8Array(N).fill(-1);let k=0;
+      for(let start=0;start<N;++start)if(group[start]<0){
+        group[start]=k;const queue=[start];
+        for(let a=0;a<queue.length;++a){const x=queue[a];for(const i of J)if(bit[x][i]===color){
+          const y=x^(1<<i);if(group[y]<0){group[y]=k;queue.push(y);}
+        }}
+        k++;
+      }
+      let errC=0,tC=0;
+      for(const j of J){
+        const hist=Array.from({length:k},()=>[0,0]);
+        for(let x=0;x<N;++x)hist[group[x]][bit[x][j]]++;
+        errC+=hist.reduce((a,h)=>a+Math.min(...h),0);
+        for(const i of J)tC+=color?flip[i][j]-missingFlip[i][j]:missingFlip[i][j];
+      }
+      verify(tC<=2*m*errC,"component predictor");
+      totals.componentPredictions++;
+    }
     totals.adaptiveBanks++;
   }
 }
