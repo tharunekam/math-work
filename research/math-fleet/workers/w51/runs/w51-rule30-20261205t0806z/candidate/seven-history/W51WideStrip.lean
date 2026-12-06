@@ -65,7 +65,7 @@ theorem actual_step (n : Nat) (s : Nat → Int → Bool) (update : Evolves s) (t
         congr 1 <;> omega
   have eq := mod_of_agree same
   have small : next n (s t 0) (s t ((n+2 : Nat) : Int)) (row n s t)<2^(n+1) :=
-    Nat.mod_lt _ (Nat.pow_pos (by decide) _)
+    Nat.mod_lt _ (Nat.two_pow_pos _)
   rwa [Nat.mod_eq_of_lt (row_size _ _ _),Nat.mod_eq_of_lt small] at eq
 
 def full (n : Nat) : Code := ⟨2^(n+1),id⟩
