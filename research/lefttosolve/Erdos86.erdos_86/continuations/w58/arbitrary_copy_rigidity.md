@@ -40,7 +40,7 @@ Suppose a labelled weight-two pattern $w$ has mass at least $a$. In each copy dr
 $$
                 \lambda=\frac{1-2p}{2(1-p)}\in[-1/2,0).
 $$
-The constant, a standardized bit and its independent products have corresponding eigenvalues $1,\lambda,\lambda^{|S|}$. This is the triangle-free biased-measure argument of Filmus, Golubev and Lifshitz, applied here to two direction rules with repeated or interleaved positions. [*High dimensional Hoffman bound and extremal combinatorics*, Theorem 1.5](https://www.cs.utoronto.ca/~yuvalf/UBISP.pdf).
+The constant, a standardized bit and its independent products have corresponding eigenvalues $1,\lambda,\lambda^{|S|}$. This is the triangle-free biased-measure argument of Filmus, Golubev and Lifshitz, applied here to two direction rules with repeated or interleaved positions. [*High dimensional Hoffman bound and extremal combinatorics*, Theorem 1.5](https://doi.org/10.5802/alco.190).
 
 Set $F(x)=\sum_i\pi_i f_i(x)$, $\mu=\mathbb E F$, and $G(x,y)=\sum_i\pi_i f_i(x)f_i(y)$. For $[0,1]$-valued $h$ with mean $m$, Fourier expansion gives
 $$
@@ -73,3 +73,24 @@ The false-negative bounds give $\mu\le p+2t+o_t(1)$ after averaging directions. 
 The unedited graph consequently agrees in mean with the selected copy up to $o(1)$, and the additional repair changes at most $\eta_n$. Taking subsequences in the two alternatives proves the assertion for all inputs in the stated regime.
 
 The companion exact replay checks the triangle channel, both labelled square placements, the spectral lower bound and the common-coordinate energy identity on small truth tables. The asymptotic transfer and rigidity theorem use the proofs above and the cited low-influence result.
+
+## Vanishing full-square frequency and nonidentical inputs
+
+Both the positive-gap argument and [the half-density, positive-vacancy theorem](half_density_copy_rigidity.md) use the editing assumption only to deduce (1). Hence the same conclusions about the *unedited* output hold whenever its expected weighted fraction of full squares tends to zero, even without any given square-removal procedure. In the near-density-preserving case, replacing the output by the selected input itself then gives a square-free repair with vanishing expected weighted edit cost. This deduction is specific to the aggregation model.
+
+There is also a version for independent inputs with potentially different global graphs. Suppose the labelled square law $P_{n,l}$ of every independently relabelled input $l$ is within $b_n\to0$ in total variation of a common reference square law $P_n$. The reference may be an actual square-free input law in either regime of these two theorems. No bound on $k_n b_n$ is required. Write $p_n$ for the reference edge density. If the aggregated output has vanishing expected weighted full-square frequency, its expected density is at most $p_n+o(1)$. At equality up to $o(1)$, the same conclusion holds with a deterministic choice among the supplied, possibly nonisomorphic input graphs.
+
+To verify this, couple a physical column $X_l$ of law $P_{n,l}$ maximally with a reference column $Y_l$ of law $P_n$, independently across $l$. Average each coupling over square symmetries so that its one-bit channel is common to all sides. Each coordinate's marginal bit correlation $\lambda_l$ tends to one uniformly, since the bit disagreement is at most $b_n$ and the reference biases stay away from zero and one. The two positive completions establishing the uniform one-side versus rest correlation bound persist in every physical column for large $n$. The tensor proof of the smoothing estimate above still applies to these independent nonidentical columns. Choose $q_n\uparrow1$ so slowly that $(\max_l(1-\lambda_l^2))/(1-q_n)\to0$. For each side define
+$$
+       g_i(Y)=\mathbb E[T_{q_n}f_i(X)\mid Y],
+$$
+using the respective product marginals. On support $S$ the conditional-expectation channel has singular value $\prod_{l\in S}\lambda_l$ between the corresponding normalized binary product bases. Therefore
+$$
+ \mathbb E|T_{q_n}f_i(X)-g_i(Y)|^2
+ \le \max_l(1-\lambda_l^2)\sup_{d\ge1}d q_n^{2d}=o(1)
+$$
+uniformly in $i$. The reference fourfold test on $g_i$ has vanishing average; replacing each physical factor by its smoothing and then by $g_i$ costs $o(1)$. Their individual marginal means are unchanged. Round to $h_i=\mathbf1_{\{g_i\ge t_n\}}$ with $t_n\downarrow0$ slowly enough to preserve vanishing full tests, using the factor $t_n^{-4}$. The rounded mean is at least the original mean minus $t_n$. The reference theorem bounds the rounded output density by $p_n+o(1)$ and, in case of near equality, gives one reference coordinate $t$ with vanishing weighted mean Hamming disagreement. At equality $\mathbb E|h_i-g_i|$ averaged over $i$ goes to zero by the clipping estimate in the half-density proof.
+
+To transfer this agreement back, sample $X'$ by independently $q_n$-retaining or marginally resampling the bits of $X$. Since $Y_t$ is Boolean, $\mathbb E|g_i(Y)-Y_t|=\Pr(f_i(X')\ne Y_t)$. The event $X'_t\ne Y_t$ has probability at most $1-q_n+b_n$. The word $X'$ has the physical product marginal. Thus the original output agrees in expected weighted Hamming distance with the *actual* input at index $t$ up to $o(1)$, also when different supplied graphs have disparate higher-order statistics.
+
+Without the closeness assumption, independent identically distributed random square-free input graphs give a further immediate instance of the original theorem. Their single-column law is the common mixture of their square laws. All marginal and square-count inequalities used to obtain positive patterns persist under mixing, using Jensen for the quadratic vacancy bound. The expectation is over both independent graph choices and their independent isometries, and the chosen input index is deterministic.
