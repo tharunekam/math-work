@@ -25,7 +25,7 @@ theorem from_accepted_catalog {k rows parity limit n : ℕ}
     (checked : ∀ j, j≤root → verifyNode node (fun a=>conflicts (id a)) j=true)
     (initial : (node root).assumptions=[])
     (facts : ∀ j, RowFacts k parity limit (stamps j) (conflicts j))
-    (size : limit+3≤n) (matches : n%2=parity) : CandidateConclusion k limit n := by
+    (size : limit+3≤n) (parityEq : n%2=parity) : CandidateConclusion k limit n := by
   obtain ⟨j,clear⟩ := accepted_covers node (fun a => conflicts (id a)) root checked initial n
   let s:=stamps (id j)
   obtain ⟨primes,entries,pairs⟩ := facts (id j)
@@ -47,8 +47,9 @@ theorem from_accepted_catalog {k rows parity limit n : ℕ}
     obtain ⟨order,divides⟩ := pairs i h lt
     change (s i).1<(s h).1 at order
     have item := entry i
-    have endBound := (entry h).2.1
-    exact ⟨order,coprime_of_product_certificate order.le (by omega) item.2.2.2
+    have endBound : (s h).1 ≤ limit := (entry h).2.1
+    have endN : (s h).1 ≤ n := by omega
+    exact ⟨order,coprime_of_product_certificate (Nat.le_of_lt order) endN item.2.2.2
       (conflicts (id j)) primes divides clear⟩
 
 #print axioms from_accepted_catalog
