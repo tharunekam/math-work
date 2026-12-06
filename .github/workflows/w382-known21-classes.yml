@@ -8,6 +8,7 @@ on:
       - 'research/math-fleet/workers/w382/census/known21-classes.json'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: w382-covered-classes-21
   cancel-in-progress: true
@@ -54,6 +55,8 @@ jobs:
           & $compiler --version
           if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
       - name: Compile each complete initial class and its 90-site upper bound
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
           python current/research/math-fleet/workers/w382/census/check_known21_classes.py build prior/research/math-fleet/workers/w128 "$env:W382_LEAN" pilot
@@ -111,6 +114,8 @@ jobs:
           & $compiler --version
           if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
       - name: Compile each complete initial class and its 90-site upper bound
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
           python current/research/math-fleet/workers/w382/census/check_known21_classes.py build prior/research/math-fleet/workers/w128 "$env:W382_LEAN" all

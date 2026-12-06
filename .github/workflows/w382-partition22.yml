@@ -11,6 +11,7 @@ on:
       - 'research/math-fleet/workers/w382/boundary/check_partitions.py'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: w382-interval-partitions
   cancel-in-progress: true
@@ -57,6 +58,8 @@ jobs:
           & $compiler --version
           if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
       - name: Compile all physical availability implications and audit their axioms
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
           python current/research/math-fleet/workers/w382/boundary/check_partitions.py build prior/research/math-fleet/workers/w128 "$env:W382_LEAN" pilot
@@ -111,6 +114,8 @@ jobs:
           & $compiler --version
           if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
       - name: Compile all physical availability implications and audit their axioms
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
           python current/research/math-fleet/workers/w382/boundary/check_partitions.py build prior/research/math-fleet/workers/w128 "$env:W382_LEAN" all
