@@ -94,3 +94,53 @@ Take main dimension \(d=72a\), selector dimension \(72h=o(d)\) with \(h\to\infty
 On the selector axes use \(S_h\), complemented at odd *main* parity. This makes every mixed square simultaneously covered and square-free. For any given main-vertex parity \(S_h\) contributes middle totals on selector-only squares under the three rotations, and its three-copy selector counts complement across any main axis. The main counts similarly complement across each selector axis. Thus every square has aggregate load six. Every omitted main edge has a detour entirely inside its main layer, and every omitted selector edge has a detour entirely inside its selector fiber. Each direction of the original graph is exactly half occupied. With the exception of the \(2^{-48h}\) fixed words, one third of selector layers carry the bulk vacancy and the others are covered. The total vacancy tends to \(1/24\). This proves sharpness of the three-isometry minimum with ordinary saturation, the same constraint as in the four-translation example.
 
 In fact the last construction gives the physical counts \(1+P\) on the *whole* cube. The selector template gives \(1+P\) on selector axes by the same block sum, including the main-parity complement. In the replay, every root of the six-axis guard is checked. Deterministic rooted tests in dimensions 22, 24, 72 and 144 compare the actual neighboring edge flags and find the required three-edge detours. The 144-dimensional tests include fixed and nonfixed selector words, 18,361 missing-edge witnesses, 2,635,776 source squares and 247,104 further direct comparisons of three labelled square loads. Exhaustive tests in dimensions 12, 15 and 18 above concern the preceding construction.
+
+## Odd copy counts force adjacent two-edge squares
+
+Let \(a\) be the fraction of input squares containing exactly two adjacent edges. An isometric ensemble of an odd number \(K\) of copies with exact middle totals satisfies, for every \(2\le m\le n\),
+\[
+ \frac{1}{K^2}\left(\frac{n-m}{n-1}\right)^2
+                      \le \frac1m+\frac{m-1}{m}a.                 \tag{1}
+\]
+This bound permits arbitrary cube isometries. In particular \(\liminf a\ge K^{-2}\) along an exact-middle sequence for fixed odd \(K\). If adjacent two-edge faces are absent, \(K\ge(2/\sqrt{27}-o(1))\sqrt n\), by taking \(m\) nearest to \(n/3\).
+
+Here is the signed restriction argument. On a particular \(m\)-dimensional face of the input, let \(h_i\) be the top Walsh coefficient of the signed row in direction \(i\), across all its other free axes. Multiplying the row by the transverse character gives a sign function \(\tau_i\) of mean \(h_i\). For \(i\ne j\), average \(\tau_i\tau_j\) on each \(ij\) square. This product average is zero unless each of the two parallel pairs changes value, and has magnitude one in that case. These are exactly the adjacent two-edge faces. Let \(a_F\) denote their fraction on the \(m\)-face. Cauchy applied to \(\sum_i\operatorname{sgn}(h_i)\tau_i\), choosing either sign for a zero, yields
+\[
+     \left(\frac1m\sum_i |h_i|\right)^2
+                 \le \frac1m+\frac{m-1}{m}a_F .
+\]
+Averaging restrictions and using Jensen bounds the mean of \(|h_i|\) by the square root of the right side of (1).
+
+On the other hand write \(T_i\) for the mean signed row of the ensemble. For exact middle totals its full transverse twist is affine, \(t_i+\sum_{j\ne i}u_{ij}\chi_j\), by the elementary middle-load Fourier characterization. Oddness gives \(|T_i(x)|\ge1/K\) everywhere. On restricting to a random \(m\)-face through direction \(i\), the absolute top coefficient of \(T_i\) is the absolute value of this affine function with only the outside axes retained, at uniformly random outside bits. Each axis is retained with probability \(s=(n-m)/(n-1)\). Conditional Jensen over the random retained set, then symmetry of the full linear sum, gives
+\[
+ \mathbb E\left|t_i+\sum_{j\ {\rm outside}}u_{ij}\chi_j\right|
+ \ge \mathbb E\left|t_i+s\sum_{j\ne i}u_{ij}\chi_j\right|
+ \ge s\,\mathbb E\left|t_i+\sum_{j\ne i}u_{ij}\chi_j\right|.
+\]
+The last inequality uses convexity and evenness in the constant term. By the triangle inequality for the ensemble average and isometry invariance of the restriction law, the mean absolute coefficient of an original row is no smaller. This proves (1).
+
+The same argument has a quantitative defect version. Write \(\epsilon=n\,\mathbb E_F(D_F/K)^2\). The orthogonal projection of the transverse-twisted physical rows to the affine skew middle space has mean squared error at most \(\epsilon/2\) (*middle_face_loads.md*, equation (5)). Let \(\eta=\sqrt{\epsilon/2}\). Their mean absolute norm loses at most \(\eta\) on projection, and the mean absolute restricted top coefficient changes by at most \(\eta\), by conditional averaging. Thus the left side of (1) can be replaced by \([s/K-(1+s)\eta]_+^2\) for every ensemble. In particular the fixed-odd-\(K\) asymptotic obstruction remains at \(\epsilon=o(1)\). The force \(|T_i|\ge1/K\) is specific to odd copy counts.
+
+For \(n\ge3\), a second lower bound on the distorting square frequency follows directly from parity moments. Let \(e\) denote the fraction of input faces with an even number of occupied edges. On a middle face of an odd ensemble at least one constituent is even. Therefore \(K e\) is at least the fraction of middle faces. This condition also sees the case of an odd signing, where every square of every input copy has odd size.
+
+Both lower bounds on the minimum support size survive arbitrary positive copy weights summing to one. A constituent of weight \(w\) has an empty face at which the aggregate mean size is at most \(3(1-w)\); exact middle totals therefore imply \(w\le1/3\). If there are exactly three constituents, all three weights are forced to be \(1/3\). For translations more generally the modulus of each Walsh multiplier is at least \(\Delta=\min_{\varepsilon_h=\pm1}|\sum_hw_h\varepsilon_h|\). Exact middle and positive vacancy require \(\Delta=0\), that is, a subcollection of precisely half the weight. This is impossible for the forced three uniform weights. In the signed restriction proof replace \(1/K\) throughout by \(\Delta\); the absolute value of every weighted physical sign is at least this much. The additional replay verifies the signed Gram inequality on 28,672 marked three-cube restrictions of arbitrary graphs and the affine restriction bound for 4,374 coefficient/size choices.
+
+## Both sharp support sizes on the same input
+
+A single directionally balanced square-free graph can have both an exact middle orbit of three isometries and an exact middle orbit of four pure translations, with limiting vacancy \(1/32\). In the latter orbit every physical edge count is exactly two. This simultaneous construction does not require saturation.
+
+Use the balanced bulk seed \(H\) with a direction cut \(X,Y\) supporting every vacant face. Prepare a table with three rows \(j=0,1,2\) and four columns \(t\in\mathbb F_2^2\), identified in binary with \(0,1,2,3\). Let \(P_t\) be a transverse template with a fixed base phase plus the bit parity of \(t\). In column zero put role \(F\); in columns \(1,2,3\) rotate the three roles \(H,B,C\) cyclically between rows. In row \(j\), write \(t_B,t_C\) for the columns carrying \(B,C\). The row uses the following four graphs:
+\[
+\begin{array}{c|cc}
+ &X&Y\\ \hline
+ H&H_X&H_Y\\
+ B&1-H_X&P_{t_B}\\
+ C&P_{t_C}&1-H_Y\\
+ F&1-P_{t_C}&1-P_{t_B}.
+\end{array}
+\]
+The last three are covered and square-free, including the row-dependent phases in the transverse directions. In every row the four graphs sum to two at every edge. In each nonzero column the three graphs sum to \(1+P_t\) because one has each role and its transverse entry uses precisely that column's phase. This holds in column zero too, by subtracting the other three column sums from six and using \(\sum_t P_t=2\).
+
+Use \(3h\) selector bits in rotating triples and a further two selector bits for \(t\), fixed by the three-cycle. On each rotating three-cycle of selector words, read the three table rows at its three positions and relabel the main coordinates by the corresponding power of their triple rotation. The transverse base phase is the parity of the rotating selector word. For a fixed rotating selector word use the earlier three-phase fallback, with the column's parity again added. Every selector row is full transverse parity. Consequently the main counts under the three isometries are \(1+P_s\), where \(s\) is the entire selector word, and the mixed and selector-only square totals equal six as before. Under the four translations of the extra two selector bits the main counts are all two, and each selector row is exactly balanced on these translations as well. All individual directions are balanced because each of the four role graphs is balanced in each direction. In a three-orbit's four-column table precisely one quarter of the layers carry the seed vacancy. Growing the main dimension and \(h\) with \(h=o(d)\) gives limiting vacancy \(1/32\). In particular, an odd group action and an even translation action need not require separate underlying inputs.
+
+The simultaneous construction was checked edge by edge and square by square in dimensions 11, 14 and 17. The 17-cube has 55,296 empty squares, and both copy ensembles have exact middle totals on all 4,456,448 geometric squares.

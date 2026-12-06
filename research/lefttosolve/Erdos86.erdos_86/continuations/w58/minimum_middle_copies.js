@@ -302,4 +302,102 @@ function saturatedReadback() {
   return {guardEdges,guardMinorities,rootedTests:results,Q144Direct:{fixedRoots,mainFaces,selectorFaces,mixed}};
 }
 
-console.log(JSON.stringify({q3:cube3(),saturated:saturatedReadback(),actualStacks:[stack(6,4,1,3),stack(9,4,1,3),stack(12,6,1,3)]},null,2));
+
+function oddGramChecks(){
+  let signedRestrictions=0, affineThinnings=0;
+  const idx=Array.from({length:8},()=>[]);let E=0;
+  for(let x=0;x<8;x++)for(let i=0;i<3;i++)if(!bit(x,i))idx[x][i]=idx[x^(1<<i)][i]=E++;
+  for(let mask=0;mask<4096;mask++){
+    const sig=(x,i)=>2*bit(mask,idx[x][i])-1;
+    for(let dirs=1;dirs<8;dirs++){
+      const m=pop(dirs);if(m<2)continue;
+      for(let root=0;root<8;root++){
+        if(root&dirs)continue;
+        let numerator=0,adj=0,fc=0;
+        for(let i=0;i<3;i++)if(bit(dirs,i)){
+          let h=0;
+          for(let u=0;u<8;u++)if(!(u&~dirs)&&!bit(u,i))
+            h+=(parity(u)?-1:1)*sig(root^u,i);
+          numerator+=Math.abs(h);
+          for(let j=0;j<i;j++)if(bit(dirs,j))
+            for(let u=0;u<8;u++)if(!(u&~dirs)&&!bit(u,i)&&!bit(u,j)){
+              const x=root^u;
+              adj+=+(sig(x,i)!==sig(x^(1<<j),i)&&sig(x,j)!==sig(x^(1<<i),j));fc++;
+            }
+        }
+        check(numerator**2*fc<=(1<<(2*(m-1)))*(m*fc+m*(m-1)*adj),"signed absolute Gram");
+        signedRestrictions++;
+      }
+    }
+  }
+  const d=5,N=1<<d;
+  for(let code=0;code<3**(d+1);code++){
+    let rem=code, w=[];for(let i=0;i<=d;i++){w.push(rem%3-1);rem=Math.floor(rem/3);}
+    const norms=new Int32Array(N);
+    for(let mask=0;mask<N;mask++)for(let x=0;x<N;x++){
+      let z=w[0];
+      for(let i=0;i<d;i++)if(bit(mask,i))z+=bit(x,i)?-w[i+1]:w[i+1];
+      norms[mask]+=Math.abs(z);
+    }
+    for(let k=0;k<=d;k++){
+      let subtotal=0,size=0;
+      for(let mask=0;mask<N;mask++)if(pop(mask)===k){subtotal+=norms[mask];size++;}
+      check(d*subtotal>=k*size*norms[N-1],"signed affine thinning");affineThinnings++;
+    }
+  }
+  return {signedRestrictions,affineThinnings};
+}
+
+
+function simultaneous(d,nx){
+  const n=d+5,N=1<<n,mm=(1<<d)-1,src=new Uint32Array(N);
+  const seeds=Array.from({length:1<<d},(_,x)=>{
+    let Q=0,total=0,R=0;const u=[];
+    for(let i=0;i<nx;i+=2){const v=bit(x,i)^bit(x,i+1);u.push(v);Q^=(total&v)^bit(x,i+1);total^=v;}
+    for(let i=0;i<d;i++){
+      const row=i<nx ? total^u[i>>1]^(i&1) : Q^parity((x>>nx)&~(1<<(i-nx)));
+      R|=row<<i;
+    }return R;
+  });
+  const rot=x=>rotateTripleBits(x&mm,d)|(rotateTripleBits((x>>d)&7,3)<<d)|((x>>(d+3))<<(d+3));
+  const rd=i=>i>=d+3?i:i-i%3+(i+1)%3;
+  const counts=Array(n).fill(0);
+  for(let x=0;x<N;x++){
+    const m=x&mm,r=(x>>d)&7,t=x>>(d+3),v=rotateTripleBits(r,3),w=rotateTripleBits(v,3);
+    const least=Math.min(r,v,w),j=least===r?0:least===w?1:2, inv=(3-j)%3, old=inv===0?m:inv===1?rotateTripleBits(m,d):rotateTripleBits(rotateTripleBits(m,d),d);
+    for(let i=0;i<n;i++){
+      let val;
+      const P=1^parity(x&~(1<<i));
+      if(i>=d)val=P;
+      else if(r===v)val=P^+(i%3===2);
+      else{
+        const ix=i-i%3+(i+inv)%3,colB=1+((1-j+3)%3),colC=1+((2-j+3)%3);
+        const phase=1^parity(old&~(1<<ix))^parity(r);
+        const S=phase^parity(ix<nx?colC:colB);
+        const role=t===0?3:(t-1+j)%3, H=bit(seeds[old],ix);
+        if(role===0)val=H;
+        else if(role===3)val=1^S;
+        else val=(ix<nx)===(role===1)?1^H:S;
+      }
+      src[x]|=val<<i;if(!bit(x,i))counts[i]+=val;
+    }
+  }
+  for(const x of counts)check(x===N/4,"simultaneous direction balance");
+  const loads=Array.from({length:n},()=>new Uint8Array(N)),hist=[0,0,0,0,0];let faces=0,physical=0;
+  for(let x=0;x<N;x++)for(let i=0;i<n;i++){
+    const cap=bit(src[x],i)+bit(src[rot(x)],rd(i))+bit(src[rot(rot(x))],rd(rd(i)));
+    const four=[0,1,2,3].reduce((s,t)=>s+bit(src[x^(t<<(d+3))],i),0);
+    check(four===2,"four physical translates");check(bit(src[x],i)===bit(src[x^(1<<i)],i),"simultaneous symmetric");
+    check(cap===(i<d?1+(1^parity(x&~(1<<i))):3*(1^parity(x&~(1<<i)))),"three physical isometries");
+    loads[i][x]=cap;physical+=1-bit(x,i);
+  }
+  for(let x=0;x<N;x++)for(let i=0;i<n;i++)if(!bit(x,i))for(let j=0;j<i;j++)if(!bit(x,j)){
+    const a=x^(1<<i),b=x^(1<<j);
+    hist[bit(src[x],i)+bit(src[b],i)+bit(src[x],j)+bit(src[a],j)]++;
+    check(loads[i][x]+loads[i][b]+loads[j][x]+loads[j][a]===6,"joint three-copy face");faces++;
+  }
+  check(hist[4]===0&&hist[0]===6*nx*(d-nx)*(1<<(d-4)),"joint vacancy");
+  return {dimension:n,physical,faces,sourceHistogram:hist,edgesPerDirection:counts[0]};
+}
+
+console.log(JSON.stringify({q3:cube3(),simultaneous:[simultaneous(6,4),simultaneous(9,4),simultaneous(12,6)],oddGram:oddGramChecks(),saturated:saturatedReadback(),actualStacks:[stack(6,4,1,3),stack(9,4,1,3),stack(12,6,1,3)]},null,2));
