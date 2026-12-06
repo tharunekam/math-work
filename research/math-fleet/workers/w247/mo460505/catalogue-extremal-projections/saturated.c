@@ -22,8 +22,19 @@ static void test(Mask m){
  int n=0;for(Mask z=m;z;z&=z-1)pts[n++]=first(z);assert(n==10);pts[10]=p;pts[11]=q;
  for(int v=0;v<4;v++){sets++;pts[12]=common[v];Mask S=m|bit(p)|bit(q)|bit(common[v]);unsigned leave[13]={0};int errors=0,ok=1;
   for(int j=1;j<13&&ok;j++)for(int i=0;i<j;i++){int hits=pop(S&B[owner[pts[i]][pts[j]]]);if(hits>3){ok=0;break;}if(hits==2){if(++errors>3*(26-threshold)){ok=0;break;}leave[i]|=1u<<j;leave[j]|=1u<<i;}}
-  if(!ok)continue;assert(errors%3==0);int g[6][3];if(!findTriangle(leave,0,g))continue;
-  qual++;fprintf(out,"%d %d",d,26-errors/3);for(int i=0;i<13;i++)fprintf(out," %d",pts[i]);for(int i=0;i<errors/3;i++)for(int j=0;j<3;j++)fprintf(out," %d",g[i][j]);fputc('\n',out);
+  if(!ok)continue;assert(errors%3==0);int g[6][3],missing=errors/3;
+  if(!findTriangle(leave,0,g)){
+   if(threshold!=23||errors!=6)continue;
+   int found=0;
+   for(int i=0;i<13&&!found;i++)for(int j=0;j<i&&!found;j++)for(int k=0;k<j&&!found;k++){
+    if(owner[pts[i]][pts[j]]!=owner[pts[i]][pts[k]])continue;
+    unsigned trial[13];memcpy(trial,leave,sizeof trial);int v[3]={i,j,k};
+    for(int a=0;a<3;a++)for(int b=0;b<3;b++)if(a!=b)trial[v[a]]|=1u<<v[b];
+    if(findTriangle(trial,0,g)){found=1;missing=3;}
+   }
+   if(!found)continue;
+  }
+  qual++;fprintf(out,"%d %d",d,26-missing);for(int i=0;i<13;i++)fprintf(out," %d",pts[i]);for(int i=0;i<missing;i++)for(int j=0;j<3;j++)fprintf(out," %d",g[i][j]);fputc('\n',out);
  }
 }
 static void walk(int start,int current,int n,int target,uint32_t used,Mask points,int firstRight){
