@@ -5,7 +5,7 @@ const receipt = {
   ternarySymmetricTables: 0, cubeGraphs: {}, retainedFaceCaps: 0,
   pairedDirectionCaps: 0, tiltedPairExpansions: 0, clippingChecks: 0,
   sufficientDecrements: 0, centeredSignTests: 0, exactTraceSplittings: 0,
-  uniformNeighborDegreeBudgets: 0, positiveWithinFaceVariances: 0,
+  uniformNeighborDegreeBudgets: 0, markedWalshFibers: 0, exactCenteredCuts: 0, positiveWithinFaceVariances: 0,
   actualSparseFamilies: []
 };
 function check(ok, what) { if (!ok) throw new Error(what); }
@@ -90,6 +90,33 @@ function examine(m, edge, name, trace) {
     for(let i=0;i<m;i++) if(edge(x&~(1<<i),i))neighborSum+=degrees[x^(1<<i)];
     check(2*neighborSum<=2*m*degrees[x]-degrees[x]*(degrees[x]-1),'neighbor degrees');
     receipt.uniformNeighborDegreeBudgets++;
+  }
+  if(m<=3) {
+    const c=m*(m-1), fullSum=Number(sum(empty.map(sum))), row=empty.map(q=>Number(sum(q)));
+    for(let mask=1;mask<n;mask++){
+      const J=Array.from({length:m},(_,i)=>i).filter(i=>!(mask&(1<<i)));
+      const b=J.length;
+      let within=0, projected=0, centered=0;
+      for(let i=0;i<m;i++) {
+        let actual=0, flagged=0;
+        for(let x=0;x<n;x++)for(let j=0;j<m;j++) if(j!==i) {
+          const base=x&~((1<<i)|(1<<j));
+          const value=Number(!edge(base,i)&&!edge(base^(1<<j),i)&&!edge(base,j)&&!edge(base^(1<<i),j));
+          const term=(parity(x&mask)?-1:1)*value;
+          actual+=term;
+          if(J.includes(i)&&J.includes(j))flagged+=term;
+        }
+        check(actual===flagged,'exact Walsh support readback'); receipt.markedWalshFibers++;
+        if(J.includes(i))projected+=(m-1)*(m*row[i]-fullSum);
+        for(let j=0;j<m;j++) {
+          const tab=i===j?fullSum:c*Number(empty[i][j]);
+          centered+=(m*Number(J.includes(i))-b)*(m*Number(J.includes(j))-b)*tab;
+          if(i!==j&&J.includes(i)&&J.includes(j))within+=Number(empty[i][j]);
+        }
+      }
+      check(m*m*(c*within-b*(b-1)*fullSum)===centered+2*b*projected*m,'centered cut');
+      receipt.exactCenteredCuts++;
+    }
   }
   table(empty,unit,1n,trace);
   // Fixed rational clipping level 1/3, applied before directional means.

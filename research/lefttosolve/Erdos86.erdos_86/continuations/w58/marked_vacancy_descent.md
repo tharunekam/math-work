@@ -81,4 +81,33 @@ Indeed, in the splitting into constants and centered functions, the constant blo
 
 If the displayed triangle lower bound is attained in the limit, the expected cube of the largest positive eigenvalue of \(K\) tends to zero as well. It follows that \(\mathbb E_F\|V-v_{\min}\mathbf 1\mathbf 1^T\|_{\rm op}\to0\) in the uniform-axis normalization. For every fixed finite simple graph \(D\), the mean product of \(V_{ij}\) over its edges, with independent uniform axis labels at its vertices, then tends to \(v_{\min}^{|E(D)|}\). To see this, change the factors one at a time to the constant \(v_{\min}\). Conditional on all labels except those of the changed edge, the remaining factors split into bounded separate functions of the two endpoints and a bounded constant. The error is bounded by the operator norm just estimated. This gives an equality test as well as a necessary triangle density.
 
-These statements give a sufficient route to smaller vacancy at unchanged limiting edge density. They leave open whether a positive minimum vacancy must produce one of these detectable fluctuations. No kernel formalization of (1)–(4) is claimed here.
+## A common spatial parity forces a directional triangle excess
+
+Keep an actual sequence with \(p_n\to p_*\), \(v_n\to v=v_{\min}\). Write \(V\) for the whole cube's direction table, including diagonal \(v_n\), and put
+\[
+ \tau=\limsup_n\big[\mathbb E_{i,j,k}V_{ij}V_{jk}V_{ki}-v^3\big].
+\]
+The triangle bound gives \(\tau\ge0\). For the vacancy \(h_i(x)\) incident to one revealed direction, the following bound holds uniformly over all nonconstant spatial Walsh characters, including those with a linear number of coordinates:
+\[
+ \limsup_n\ \max_{\varnothing\ne S\subseteq[n]}
+       \frac1n\sum_i|\widehat h_i(S)|^2
+ \ \le\ \frac4{27}(M_0-v)\,\tau^{1/3}.                                  \tag{6}
+\]
+
+To prove it, take any sequence of nonempty supports \(S\), put \(J=[n]\setminus S\), \(b=|J|,\ t=b/n\). A face flag \(e_{ij}\) ignores the two bits \(i,j\), so only \(i,j\in J\) can contribute to its coefficient on \(S\). For \(b\ge2\), \(i\in J\), let \(W_i\) be the marked \(i\)-vacancy in the \(J\)-face obtained by fixing all outside bits. Then exactly
+\[
+ \widehat h_i(S)=\frac{b-1}{n-1}\mathbb E_{\rm out}[\chi_S W_i].
+\]
+For \(b<2\) all the coefficients vanish. If \(t\to0\), the same conclusion holds asymptotically by boundedness. Otherwise pass to subsequences on which \(t\) stays bounded below and the mean \(v_J=\mathbb E_{i\in J,\rm out}W_i\) converges to a number \(v'\). All \(J\)-faces together have limiting mean density \(p_*\), by global marked edge-density concentration, so \(v'\ge v\). The proof of (1) also applies to these random \(J\)-faces: start with their uniform law instead of the auxiliary uniform \(m\)-face, tilt them by \(M-v'_F\), then choose weighted directions and fix the remaining bits. All the inequalities used above hold conditionally on each individual face, and the marked edge-density tail still holds because the ensemble mean density tends to \(p_*\). This proves \(\limsup\operatorname{Var}_{i,\rm out}W_i\le(M_0-v')(v'-v)\). Since \(\mathbb E\chi_S=0\), Cauchy gives the desired Fourier mass at most \(t^3(M_0-v')(v'-v)+o(1)\) along a convergent subsequence.
+
+To bound \(v'-v\), center \(a=\mathbf1_J-t\) and let \(d_i=\mathbb E_jV_{ij}-v_n\). With the normalized axis inner product,
+\[
+ \frac{b(b-1)}{n^2}(v_J-v_n)
+ =\langle a,Ka\rangle+2t\langle a,d\rangle
+ \le t(1-t)\|K\|_{\rm op}+o(1).
+\]
+Here \(\|d\|_2=o(1)\) by (1). The proof of (5) gives \(\limsup\|K\|_{\rm op}\le\tau^{1/3}\): the negative norm tends to zero, and the cube of the largest positive eigenvalue is bounded by \(\operatorname{tr}(K^3)+o(1)\). Multiply by \(t(M_0-v)\) and use \(t^2(1-t)\le4/27\). The argument applies to a maximizing support separately in every dimension.
+
+When \(\tau=0\), reveal any fixed number of shared parity measurements of the vertex bits together with the uniform first direction. The variance of the posterior probability of an empty square tends to zero, including if the second direction is sampled only after seeing that transcript. Indeed, conditioning on the measurements retains the Walsh modes in their linear span. There are boundedly many nonconstant characters, each with mean axis mass tending to zero by (6), and the between-axis variance of \(\bar h_i\) tends to zero by (2). Entropy continuity for a binary target also gives vanishing mutual information. This statement permits arbitrary supports for the shared parity measurements.
+
+These statements give a sufficient route to smaller vacancy at unchanged limiting edge density. They leave open whether a positive minimum vacancy must produce one of these detectable fluctuations. No kernel formalization of the asymptotic results is claimed here.
