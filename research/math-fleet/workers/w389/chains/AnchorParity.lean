@@ -19,14 +19,17 @@ def AnchorEven {n : Nat} (g : Coloring n) (v : Fin n) (S : Finset (Fin n)) : Pro
   ∀ a ∈ S, ∀ b ∈ S, ∀ c ∈ S, v < a → a < b → b < c →
     quartet g v a b c = false
 
+set_option maxHeartbeats 1000000 in
+set_option maxRecDepth 8192 in
 theorem quartet_boundary {n : Nat} (g : Coloring n) (v a b c d : Fin n) :
     quartet g a b c d =
       (((quartet g v a b c).xor (quartet g v a b d)).xor (quartet g v a c d)).xor
         (quartet g v b c d) := by
-  unfold quartet
-  have cancel (u w : Bool) : u.xor (u.xor w) = w := by cases u <;> cases w <;> decide
-  simp only [Bool.xor_assoc, Bool.xor_left_comm, Bool.xor_comm]
-  simp only [cancel]
+  let q (i j k l : Bool) := ((i.xor j).xor k).xor l
+  have bits : ∀ x y z u v w a b c d : Bool,
+      q a b c d = q (q x y u a) (q x z v b) (q y z w c) (q u v w d) := by decide
+  exact bits (g v a b) (g v a c) (g v a d) (g v b c) (g v b d) (g v c d)
+    (g a b c) (g a b d) (g a c d) (g b c d)
 
 theorem all_even_iff_anchor {n : Nat} {g : Coloring n} {S : Finset (Fin n)}
     {v : Fin n} (inside : v ∈ S) (least : ∀ a ∈ S, v ≤ a) :
@@ -39,6 +42,7 @@ theorem all_even_iff_anchor {n : Nat} {g : Coloring n} {S : Finset (Fin n)}
     · rw [quartet_boundary g v a b c d,
         h a ha b hb c hc va ab bc, h a ha b hb d hd va ab (bc.trans cd),
         h a ha c hc d hd va (ab.trans bc) cd, h b hb c hc d hd (va.trans ab) bc cd]
+      rfl
 
 theorem separated_iff_quartet_false (a b c d : Bool)
     (hp : (a=b ∧ b=c) ∨ (a=b ∧ c=d) ∨ (b=c ∧ c=d)) :

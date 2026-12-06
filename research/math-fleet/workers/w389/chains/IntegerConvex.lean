@@ -36,7 +36,7 @@ theorem arc_ordinate_bounds {n : ℕ} (word : Fin n → Bool) (i : Fin n) :
       4*|arcOrdinate word i| ≤ ((n:ℤ)-1)^2 := by
   have li := i.isLt
   have nonnegative : 0 ≤ arcHeight ((n:ℤ)-1) i.val :=
-    mul_nonneg (Int.ofNat_nonneg i.val) (by omega)
+    mul_nonneg (Int.natCast_nonneg i.val) (by omega)
   have envelope : 4*arcHeight ((n:ℤ)-1) i.val ≤ ((n:ℤ)-1)^2 := by
     unfold arcHeight
     nlinarith only [sq_nonneg (((n:ℤ)-1)-2*(i.val:ℤ))]
