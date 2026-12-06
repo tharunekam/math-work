@@ -14,6 +14,8 @@ $$
 
 In particular, when $e=o(m^2)$ and $m\to\infty$, one translate contains all but at most $(1+o(1))e/m$ elements. No additive uniqueness assumption on $B$ is needed. The constant and quadratic are attained even when $B$ is itself a B₃ set.
 
+The predecessor proved exact reconstruction and the error bound $6e/m$ for $m\ge10$ and $e\le m^2/100$. The argument here gives the square-root formula, asymptotic coefficient one, equality examples, and a sharp power-spectrum gap. [Earlier reconstruction proof](https://github.com/tharunekam/math-work/blob/08d979737443e414635bb24b2f581af083f26be0/research/math-fleet/workers/w34/runs/20261204-erdos241/RESEARCH_IRREDUCIBLE_MASK_FACTOR.md)
+
 ## Geometry of good pairs
 
 Call $u,v$ adjacent when they are distinct and $u-v\in D$. Every translate of either sign is a clique. If $x\notin t+A$, each neighbor $y=t+a$ in that translate gives
