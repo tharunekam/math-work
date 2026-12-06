@@ -1,0 +1,11 @@
+# Filtering period tuples by their largest power of two
+
+Let $T=10080$. Consider a flat nine-row signing with true raw least eventual periods $d_i$, and take its zero-based target. Put $\ell=\operatorname{lcm}(T,1d_1,\ldots,9d_9)$. Suppose its 2-part is at least 64, so that the half-shift $h=\ell/2$ is divisible by $T$. Let $E$ consist of the weights whose weighted periods $i d_i$ have the same 2-part as $\ell$. All other rows are periodic under the weighted shift $h$ on the tail. In each exceptional row $d_i$ is even and shifting by $h/i$ amounts modulo $d_i$ to shifting by $d_i/2$.
+
+Let $\delta_i(m)$ be the XOR of the periodic negative-sign bits at $m$ and $m+d_i/2$, a binary sequence with raw period dividing $d_i/2$. Let $\sigma_n=(C_n+C_{n+h})/2\bmod2$, supported on the ordinary partition parity. On the tail
+$$
+D\sigma=F=\sum_{i\in E}(1-X^i)\delta_i(X^i).
+$$
+If $E$ is one of the 69 nonempty nullity-one sets in **eight-fixed-one-free.md**, then $\sigma$ equals zero or the ordinary parity block on each aligned $T$-block. In particular $F$ is supported only on multiples of $T$. Each summand of $F$ is periodic with weighted period $i d_i/2$. The product of the difference operators $1-X^{i d_i/2}$ annihilates $F$ and has degree at most $\sum_{i\in E} i d_i/2$. If this sum is strictly less than $T$, the recurring run of $T-1$ zero terms forces $F$ identically zero on the tail. Hence the target itself has a fixed sign under $h$. The homogeneous equation $F=0$ gives linear constraints on exceptional rows, independent of any preperiod. It holds for all rigid $E$ if every $d_i\le592$, since the largest sum of weights of a rigid set is 34.
+
+For a singleton $E=\{k\}$, $3\le k\le9$, one can instead use that its raw shift defect is constant on each block of length $T/k$. If $(T/k)\nmid d_k$, periodicity under $d_k$ precludes any boundary change and the defect is constant. Since $d_k$ is the true least period, this constant must be one: the exceptional raw row is antiperiodic under its own half-period. In particular this applies to any raw period less than $1120$. Odd translate-sums of the tail bits preserve a constant defect of one. When an odd averaging step shortens $d_k$ to $d'_k$ with $d_k/d'_k$ odd, the shift $d_k/2$ agrees modulo $d'_k$ with $d'_k/2$, so the resulting smaller bit system inherits the constraint.
