@@ -27,3 +27,7 @@ The source used to inspect primitive kernel reductions is pinned to compiler com
 The independent packed-source reader reconstructs the complete original Lean numerical source byte-for-byte for each distance from two through nine. A timed kernel comparison uses the same sixteen graph rows beginning at index 7,040, followed by the complete packed distance-nine theorem. The comparison records commands, source digests, exit statuses, axiom audits, and object-file digests separately.
 
 Three separately attributed W51 probes are included with this substantive native replay. Their immutable UTF-8 byte lengths are 8,253, 2,574, and 899. The earlier stock-wave potential probe used a character count in its byte-length guard and can reject the source before invoking Lean. The corrected probe validates both the supplied SHA-256 and Git-blob digest.
+
+## Native official checker
+
+The native Darwin replay invokes the canonical `tools/check.sh` with its original source blob 86418813a1ec40ac6f59c89920c7201c5788af1a. The job installs the pinned Darwin Lean 4.33.1 release and GNU Bash/coreutils, verifies the FormalConjectures and Mathlib revisions, and retains the original JSON verdict bytes. Its assigned files are the two prerequisite reductions followed by the complete distance-at-least-six theorem.

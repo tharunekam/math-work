@@ -1,0 +1,85 @@
+name: Run the original W402 stock checker on native Darwin
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-packed-stock-darwin.yml'
+      - 'research/math-fleet/workers/w402/checker/check_packed_native.sh'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock:
+    runs-on: macos-15
+    timeout-minutes: 240
+    env:
+      CANONICAL: 5b1f05b021c5d1925f03d8b7913fded0fb896cb2
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Read the original signed submission status and preserve accepted archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 evidence/research/math-fleet/workers/w402/search/archive_checked_results.py result/original-receipts
+          python3 evidence/research/math-fleet/workers/w402/search/observe_signed_receipts.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Reconstruct the exact sources and replay every finite witness independently
+        run: |
+          set -euo pipefail
+          mkdir -p packet result
+          worker=evidence/research/math-fleet/workers/w402
+          printf '%s\n' "$GITHUB_SHA" "$CANONICAL" "$FORMAL" "$MATHLIB" > packet/revisions.txt
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          python3 "$worker/checker/stage_packed.py" "$worker" canonical packet 2>&1 | tee packet/prepare.log
+      - name: Verify the exact Darwin Lean release and install the checker utilities
+        run: |
+          set -euo pipefail
+          brew install zstd coreutils bash
+          mkdir -p result
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$archive" | shasum -a 256 -c | tee result/toolchain-archive.log
+          mkdir -p "$RUNNER_TEMP/w402-pinned-lean"
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP/w402-pinned-lean"
+          lean_bin="$RUNNER_TEMP/w402-pinned-lean/lean-4.33.1-darwin_aarch64/bin"
+          test -x "$lean_bin/lean"
+          printf '%s\n' "$(brew --prefix coreutils)/libexec/gnubin" "$(brew --prefix bash)/bin" "$lean_bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check the shared prerequisite reductions and complete far-distance theorem
+        run: bash evidence/research/math-fleet/workers/w402/checker/check_packed_native.sh
+      - name: Preserve canonical verdict bytes and exact checker commands
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-packed-stock-darwin-${{ github.run_id }}
+          path: |
+            packet/
+            result/
+            replay/receipts
+          retention-days: 30
