@@ -103,10 +103,8 @@ theorem prefix_known (u v : List Bool) (known : Known v) : Known (u++v) := by
   exact ⟨bit,extend u v bit force⟩
 
 theorem split_black (m n : Nat) :
-    List.replicate (m+n) true=List.replicate m true++List.replicate n true := by
-  induction m with
-  | zero => simp
-  | succ m ih => simp [Nat.succ_add,List.replicate_succ,ih]
+    List.replicate (m+n) true=List.replicate m true++List.replicate n true :=
+  List.replicate_append_replicate.symm
 
 theorem longer (a b : Nat) (tail : List Nat) (bit : Bool)
     (before : a≤b) (base : Forces (word a tail) bit) : Forces (word b tail) bit := by

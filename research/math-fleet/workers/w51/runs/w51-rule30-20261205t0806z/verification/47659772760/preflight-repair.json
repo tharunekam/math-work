@@ -1,0 +1,63 @@
+{
+  "workflow": "W51 exact four-white period bound",
+  "failed_run": 47659772760,
+  "failed_job": 146114400211,
+  "source": "23ba81ecd1bbf3f4910a72618dc77c6fba99c064",
+  "original_failure": "Preflight line 15: source byte count differs from the recorded manifest.",
+  "identified_module": "W51SparseWhiteExtremal",
+  "cause": "The historical 7,452-byte unit was split into the physical specialization and W51WhitePhaseCount; the old prerequisite hash survived. All 81 regenerated Lean certificates and their enumeration statistics still matched the original manifest exactly.",
+  "independent_regeneration": {
+    "generated_modules": 81,
+    "matched_original_bytes_and_sha256": 81,
+    "matched_stats": true
+  },
+  "prerequisites": [
+    {
+      "module": "W51WideStrip",
+      "bytes": 5603,
+      "sha256": "3b7b1a1e611d8330e672751cc050e58c2f6da047a01b9afe69e4414ae8cc2f15"
+    },
+    {
+      "module": "W51StripWarmup",
+      "bytes": 4079,
+      "sha256": "c060442416b170444e5fafe13acb5a988b3a759af5e2a8529368abd63289bc5a"
+    },
+    {
+      "module": "W51SparseGapRules",
+      "bytes": 3091,
+      "sha256": "c093a799a14eacb3e9f812ba2e25a6c017bdcb96ca04bb2de583953c5668f0a4"
+    },
+    {
+      "module": "W51SparseWindows",
+      "bytes": 6139,
+      "sha256": "b41735041402658984561b39868118da22e17ac008c0c7486436c7e561999b09"
+    },
+    {
+      "module": "W51FourteenStrip",
+      "bytes": 5031,
+      "sha256": "aa7ea5408466650647538dc6fa1b5f128821a2988b7ee0ffab23941ff821973a"
+    },
+    {
+      "module": "W51SparseWhiteExtremal",
+      "bytes": 1760,
+      "sha256": "d25b59e4a003621a59df594c6967e2927e437f81a17b34b6a3af3bb4fa3c459d"
+    },
+    {
+      "module": "W51StripTemplates",
+      "bytes": 4573,
+      "sha256": "9b9bac641b788adc153bdd6bcc7ef3b17e013327f312af542f9536ec3a051db8"
+    },
+    {
+      "module": "W51WhitePhaseCount",
+      "bytes": 7681,
+      "sha256": "d3e8b3cecbdcdfd14d18d91cf9eef7119a59b344c25f392e51c3456f970a36f5"
+    }
+  ],
+  "related_check": {
+    "run": 47659772705,
+    "job": 146114396876,
+    "direct_failure": "W51SparseWindows.split_black: the standard simp rule replicate_append_replicate rewrote the induction hypothesis backwards and exhausted reduction. Use that exact standard-library lemma in the reverse orientation.",
+    "other_direct_diagnostic": "W51SecondDelayDecode unnecessarySimpa at old source; already repaired."
+  },
+  "root_proved": false
+}
