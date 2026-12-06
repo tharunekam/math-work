@@ -37,3 +37,31 @@ In any successful \(q\)-tuple of isometries let \(C\) be the set of distinct ima
 For the degree-flattening condition alone the lower bound on this particular perturbation is exact: translating by all sums of the \(k\) disjoint masks makes the center and each negative mark uniform on the same affine subspace. This observation does not produce a covered reassignment. If proximity to a covered optimum is dropped, take as the regular base all edges in a fixed set of \(d\) directions. Match every one of the \(n-d\) omitted directions to a distinct included direction. The same lower bound then has \(k=n-d\), giving \(2^{(n-\sqrt n)/2}\).
 
 The independent finite replay constructs the modified \(Q_4\) and \(Q_{16}\) graphs, checks their exact degrees and every physical square, and checks the disjoint-support prefix bound on all nonempty subsets of \(Q_4\). It also tests the upper construction's integer residual and template mixture in small dimensions. The unrestricted limiting cofinal sparse-vacancy assertion remains open.
+
+## One edge below the endpoint
+
+The obstruction remains superpolynomial strictly inside the feasible density range. In the power-of-four construction delete another \(b\ge1\) retained edges, without adding any. Write \(N=2^n\) and keep the \(k\) disjoint pairs per center of the original perturbation. Suppose \(q\) isometries of the modified source admit covered outputs. On each covered child \(G\) the Gram bound \(\sum_x (2D_G(x)-n)^2\le nN\) implies
+\[
+ \sum_x(D_G(x)-d)^2\le \sqrt n\sum_x(d-D_G(x)).
+\]
+Summing over all children, the right side equals \(2qb\sqrt n\). Degrees are integers, so this also bounds the sum of the absolute deviations from \(d\).
+
+Let \(\mu\) be the distribution of the positive center of a uniformly chosen source copy. Given a sampled center, choose an occurrence there uniformly, then choose one of its \(k\) two-bit negative marks uniformly. This defines a transition \(P\) on the centers, with transitions allowed to end outside their set \(C\). On vertices outside \(C\), extend the transition by any uniform collection of \(k\) disjoint two-bit masks. The extra \(b\) deletions per copy contribute a nonnegative endpoint-count vector of total \(2qb\). Before those extra deletions the summed physical degree deviation is exactly \(qk(\mu-\mu P)\). Therefore
+\[
+ \|\mu-\mu P\|_{\rm TV}\le b(\sqrt n+1)/k=:\alpha .
+\]
+Total variation contracts under every Markov transition. Thus \(\mu P^t(C)\ge1-t\alpha\).
+
+For any initial law, target \(y\), and \(t\ge1\) with \(2t\le k\), the same walk satisfies
+\[
+ \Pr(X_t=y)\le 2^t(2t/k)^{t/2}.
+\]
+In fact such a path stays at Hamming distance at most \(2t\) from \(y\) at every time. A step missing all current discrepancies increases that distance by two. A step touching a discrepancy lowers it by at most two, so at least half the steps must touch a discrepancy. Conditional on a vertex of distance at most \(2t\), at most \(2t\) of the disjoint masks can do so, for each candidate collection individually and hence also for any mixture of collections. For any specified set of at least \(t/2\) times, success on those times while the process stays within distance \(2t\) has probability at most \((2t/k)^{t/2}\) by successive conditioning. Union over subsets of times proves the bound.
+
+With \(t=\lfloor k/[2b(\sqrt n+1)]\rfloor\ge1\), the mass of \(C\) after \(t\) steps is at least \(1/2\). Therefore
+\[
+ q\ge |C|\ge \tfrac12\bigl(k/(8t)\bigr)^{t/2}.
+\]
+In particular, deleting just one more edge gives \(q\ge\exp(\Omega(\sqrt n\log n))\), although the input's density is strictly below the exact covered maximum. For \(b=o(\sqrt n)\) the bound is superpolynomial as well. These examples retain the arbitrary-input qualification of the preceding section. Their empirical directional and degree deviations are concentrated on exponentially few physical edges and vertices, respectively.
+
+Exact covered exchanges of some finite size do exist here. The even translations and cyclic rotations of the axes act transitively on edges. Average the source over this group and average a rational mixture of the regular odd template and its complement over the same group, matching their common expected density to that of the source. Repeating finite ensembles to clear denominators makes their physical multiplicities equal on every edge. The lower bound concerns the number of copies required.

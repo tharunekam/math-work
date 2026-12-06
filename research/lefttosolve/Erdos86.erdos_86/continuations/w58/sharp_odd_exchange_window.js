@@ -145,4 +145,39 @@ function disjointPrefix() {
   return {sets:65535,paths,tight};
 }
 
-console.log(JSON.stringify({nearSquareMixtures:upperSmall(),endpoint:[4,16].map(lowerCases),prefixBound:disjointPrefix()},null,2));
+// For one fixed target, every state is described by its Hamming distance.
+// These integer dynamic programs allow an adversarial collection of k disjoint
+// two-bit masks to be selected anew at each time and at each distance.
+function endpointWalkChecks() {
+  let laws=0, states=0, nontrivial=0;
+  for(const n of [16,32,64,128,256]){
+    for(const k of [4,8,16,32,64,128]){
+      if(2*k>n)continue;
+      let ways=Array(n+1).fill(0n);ways[0]=1n;
+      for(let t=1;t<=Math.min(8,k/2);t++){
+        const next=Array(n+1).fill(0n);
+        for(let h=0;h<=Math.min(n,2*t);h++){
+          let maximum=0n;
+          for(let a=0;a<=Math.min(k,Math.floor(h/2));a++){
+            for(let b=0;b<=Math.min(k-a,h-2*a);b++){
+              const c=k-a-b;
+              if(b+2*c>n-h)continue;
+              const w=BigInt(a)*(ways[h-2]||0n)+BigInt(b)*ways[h]+BigInt(c)*(ways[h+2]||0n);
+              if(w>maximum)maximum=w;
+              laws++;
+            }
+          }
+          next[h]=maximum;
+          const limit=(4n*BigInt(2*t)*BigInt(k))**BigInt(t);
+          check(maximum*maximum<=limit);
+          if(limit<BigInt(k)**BigInt(2*t)) nontrivial++;
+          states++;
+        }
+        ways=next;
+      }
+    }
+  }
+  return {admissibleTransitionLaws:laws, optimalPointMassTests:states, boundsStrictlyBelowOne:nontrivial};
+}
+
+console.log(JSON.stringify({nearSquareMixtures:upperSmall(),endpoint:[4,16].map(lowerCases),prefixBound:disjointPrefix(),adversarialWalk:endpointWalkChecks()},null,2));
