@@ -87,3 +87,56 @@ For a square-free \(m\)-face, the signed row Gram bound is
 These conditions apply to the examples in vacancy_scale_transition.md. Color each main direction by its selector layer's \(X/Y\) class, assign either color to the other directions, and keep these colors independent of their own edge bit. Every empty pair has different colors. Only the \(o(n)\) selector coordinates can alter the label of a fixed main edge. They therefore exhibit actual covered, half-density subfaces despite the constant \(1/8\) vacancy table on every prescribed range of larger random face dimensions.
 
 The accompanying exact checks use labelled edges and the literal rooted cube law. They include 349,200 graph inequalities, 196,526 positive comparisons to the actual best covered restriction, and exhaustive checks of the local endpoint-color reduction. They test the cutoff reweighting, transport of the root to a random face vertex, and both density and vacancy inequalities without assuming a favorable limiting graph.
+
+## A sharp local signed-square bound for any palette
+
+There is a much shorter finite density obstruction, even for arbitrary root colors \(A_i(x)\). Let \(d_\pi(x)=\sum_i\pi_i f_i(x)\). Let \(\delta_0,\delta_P\) count, with iid distinct-axis tests (a repeated axis contributes zero), same-root same-color empty and opposite-two squares respectively. Let \(e_0\) be the transverse color-change probability in the endpoint section. Then
+\[
+   \delta_0-\delta_P+e_0+\sum_i\pi_i^2
+       \ \ge\ \frac1r\,\mathbb E_x(2d_\pi(x)-1)^2
+       \ \ge\ (2p-1)^2/r .                                                \tag{4}
+\]
+Consequently the sharp square contribution can often give a stronger quantitative certificate than (1), which additionally produces actual covered faces.
+
+Represent each color at a root by its unit vector \(a_i(x)\in\mathbb R^r\). Let \(u_i(x)=(a_i(x)+a_i(x^i))/2\) and \(\sigma_i=2f_i-1\). The coordinate sum of the vector \(\sum_i\pi_i\sigma_i u_i\) equals \(2d_\pi(x)-1\), so its squared norm is at least the right side of the first inequality pointwise. Its diagonal contribution is at most \(\sum_i\pi_i^2\).
+
+For the off-diagonal contribution fix a geometric \(ij\) square and sample independent uniform corners \(Z,U\). Starting from \(Z\), replace just its \(i\)-bit by the corresponding bit of \(U\) to obtain \(Z_i\), and similarly form \(Z_j\). Conditional on \(Z\), the expected match of \(a_i(Z_i)\) and \(a_j(Z_j)\) equals \(\langle u_i(Z),u_j(Z)\rangle\). Replacing their two colors by \(a_i(U),a_j(U)\) changes the match with probability at most the sum of the two transverse changes. Averaged over roots and ordered axes, each change costs \(e_0/2\). Multiply the match by \(\sigma_i(Z)\sigma_j(Z)\), of absolute value one. At \(U\) the match is independent of \(Z\) conditional on the face; the signed corner average is one on an empty face, minus one on an opposite-two face, and zero on each other square-free pattern. This proves (4).
+
+The coefficient one on the transverse error is sharp in the local comparison. In \(Q_2\), retain just the horizontal side at vertical bit zero. Use color zero on every incidence except the horizontal color at vertex \(00\), which is one. On the pair of distinct axes, the signed face contribution vanishes, the symmetrized off-diagonal Gram entry equals \(1/4\), and the oriented transverse change probability equals \(1/4\). The global factor \(1/r\) in (4) is attained asymptotically on the empty graph with balanced fixed direction classes.
+
+## Positive-density marks and a constraint at minimum vacancy
+
+Let \(p_*\) be the limiting unrestricted maximum edge density. Among sequences with density tending to \(p_*\), let \(v_*\) be the infimum of limiting vacancy, taking convergent subsequences as needed. In the following, the ambient edge-density hypothesis is the possibly weighted one \(p_\pi\to p_*\), with \(\max_i\pi_i\to0\). The \(v_*\) used as a comparison is always the ordinary, unweighted cofinal minimum. Let \(E_{ij}(x)\) be the indicator of an empty \(ij\) square at \(x\), set to zero for \(i=j\).
+
+A stable mark is a bounded direction function \(h_i(x)\) such that both
+\(\mathbb E_{x,i,j}|h_i(x)-h_i(x^j)|\) and \(\mathbb E_{x,i}|h_i(x)-h_i(x^i)|\) tend to zero. Here and below axes have law \(\pi\). Additional independently sampled parameters may index the marks, with all expectations taken jointly. For \(0\le h\le1\), put \(\alpha(x)=\sum_i\pi_i h_i(x)\). Then
+\[
+ \mathbb E[(f_i(x)-p_*)h_i(x)]\longrightarrow0,\qquad
+ \liminf\left\{\mathbb E[E_{ij}(x)h_i(x)h_j(x)]-v_*\mathbb E\alpha(x)^2\right\}\ge0.       \tag{5}
+\]
+In particular **one** stable positive-mass set of marked directions with few empty pairs at the same vertex suffices for sparse-vacancy witnesses on an extremizing sequence. A partition of every direction into classes is unnecessary. If its marked empty mass tends to zero and \(\liminf\mathbb E\alpha^2>0\), one can obtain actual completely covered faces retaining density \(p_*-o(1)\), as shown below.
+
+For fixed \(m\ge2\), cutoff \(\eta>0\), and \(b=1,2\), use the unnormalized weight
+\[
+             W_b(x,I)=\frac{\prod_{j\in I}h_j(x)}
+                             {\max(\alpha(x),\eta)^{m-b}},
+\]
+where the product includes multiplicity in the ordered tuple. Repeated-axis weights have vanishing expectation. Changing \(x\) to the uniform point in its sampled face changes \(W_b\) by \(o(1)\) in mean for fixed \(m,\eta\). The numerator is a product of bounded factors. Telescoping during the \(m\) independent candidate flips costs at most a fixed multiple of the transverse and own mark changes, and \(\mathbb E|\alpha(x)-\alpha(x^j)|\) is bounded by the transverse change expectation. The cutoff power is Lipschitz on \([0,1]\). This proves the transport even for marks depending on an auxiliary parameter.
+
+The total sampled mass for \(b=1\) differs from \(\mathbb E\alpha\) by at most \(\eta\). Its root retained score differs from \(\mathbb E f_i h_i\) by at most \(\eta\), since only roots with \(\alpha<\eta\) lose any uncut score. After transport the latter is bounded by the unrestricted \(m\)-cube maximum density times the former, up to a vanishing error for fixed parameters. Send first \(n\to\infty\), then \(\eta\to0\), then \(m\to\infty\). This gives \(\limsup\mathbb E[(f_i-p_*)h_i]\le0\). The complementary mark \(1-h_i\) and \(p_\pi\to p_*\) give the matching lower bound.
+
+For \(b=2\), total mass is \(\mathbb E\alpha^2+O(\eta^2)\); mean root edge score is \(\mathbb E\alpha\sum_i\pi_i f_i h_i+O(\eta^2)\). Apply the first assertion to the mark \(\alpha h_i\), which is stable: even its extra own-bit change in \(\alpha\) costs at most the mean transverse change of \(h\). Thus the score is \(p_*\mathbb E\alpha^2+O(\eta^2)+o(1)\). The marked square score before transport differs from \(\mathbb E E_{ij}h_i h_j\) by at most \(\eta^2\), plus vanishing repeated-axis error. Indeed the extra \(m-2\) axes give the factor \((\alpha/\max(\alpha,\eta))^{m-2}\); the uncut conditional score is at most \(\alpha^2\). After transport these are the actual face density and vacancy scores. Choose \(m\to\infty,\eta\downarrow0\) sufficiently slowly. On every subsequence with \(\mathbb E\alpha^2\to\beta>0\) this gives an ensemble of genuine increasing-dimensional faces with normalized mean density tending to \(p_*\). Their densities are individually at most the \(m\)-cube maximum, itself tending to \(p_*\), so their density concentrates at \(p_*\). A normalized mean vacancy below \(v_*\) would then select actual individual near-maximizing faces below \(v_*\), contradicting its definition. Subsequences with \(\beta=0\) give the inequality directly. When the marked empty mass tends to zero and \(\beta>0\), choose the growth even slower so that for each \(m\) the weighted probability of a bad face is \(o(1)\), by the same \(\binom m2 2^{m-2}\) counting argument. Cutoff effects in the *upper* vacancy estimate only decrease the score. After normalization there remain covered faces of density at least \(p_*-o(1)\).
+
+If additionally the weighted ambient vacancy tends to \(v_*\), (5) gives the following statement about **one actual root**, even when the marks depend on that root. For every bounded stable signed mark \(g\),
+\[
+ \mathbb E[(E_{ij}(x)-v_*)\,g_i(x)]\to0,\qquad
+ \liminf\mathbb E[(E_{ij}(x)-v_*)\,g_i(x)g_j(x)]\ge0.                    \tag{6}
+\]
+Normalize \(|g|\le1\) and apply (5) to \(h_i=(1\pm t g_i)/2\), for fixed \(0<t\le1\). Summing the inequalities cancels the linear terms and uses convergence of the constant term to zero; using both signs and then \(t\downarrow0\) eliminates either sign of the linear correlation. This gives (6) without identifying any spatial independence of the square flags. In particular for any finite palette of actual edge colors of vanishing transverse instability the matrix with entries
+\[
+  \mathbb E[E_{ij}(x){\bf1}_{C_i(x)=a}{\bf1}_{C_j(x)=b}]
+          -v_*\mathbb E[\alpha_a(x)\alpha_b(x)]
+\]
+has its negative eigenvalues tending to zero and its row sums tending to zero. The trace bounds monochromatic vacancy from below by \(v_*\mathbb E\sum_a\alpha_a^2-o(1)\). The scale-transition example has a stable two-coloring with zero such vacancy, although across every prescribed range of larger face dimensions its independent-position pair tests tend to the constant \(1/8\) law. It fails the same-root conclusion exactly as a sequence with nonminimal positive vacancy can.
+
+The signed comparison was also checked on 102,255 oriented square configurations, including 1,552 nonzero equalities. Another 1,440 rooted weighted tests verify the mass, retained-edge and marked-square identities for both cutoff exponents and fractional marks.

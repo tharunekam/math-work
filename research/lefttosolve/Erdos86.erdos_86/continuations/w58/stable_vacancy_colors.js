@@ -118,4 +118,52 @@ function endpointColors(){
   }
   return {configurations,stable};
 }
-console.log(JSON.stringify({...run(),endpointColors:endpointColors()},null,2));
+function squareColorGram(){
+  let count=0,tight=0;
+  for(const r of [2,3])for(let code=0;code<r**8;code++){
+    let val=code;const C=Array.from({length:4},()=>Array.from({length:2},()=>{const n=val%r;val=Math.floor(val/r);return n;}));
+    let cost=0,match=0;
+    for(let x=0;x<4;x++){cost+=+(C[x][0]!==C[x^2][0])+ +(C[x][1]!==C[x^1][1]);match+=+(C[x][0]===C[x][1]);}
+    const dot=Array.from({length:4},(_,x)=>[0,1].reduce((s,u)=>s+[0,1].reduce((z,v)=>z+ +(C[x^u][0]===C[x^(2*v)][1]),0),0));
+    for(let H=0;H<15;H++){
+      let gram=0,raw=0;
+      for(let x=0;x<4;x++){const sign=(((H>>(x>>1))&1)===((H>>(2+(x&1)))&1))?1:-1;gram+=sign*dot[x];raw+=sign;}
+      const err=Math.abs(gram-raw*match);check(err<=2*cost,'sharp signed same-color comparison');
+      if(err>0&&err===2*cost)tight++;
+      if(r===2&&code===1&&H===1)check(err===4&&cost===2,'one-edge sharp witness');
+      count++;
+    }
+  }
+  return {localSignedTests:count,nonzeroTight:tight};
+}
+function fractionalMarkTests(){
+  const g=geometry(3),weights=[1,1,2],P=4,L=840;
+  let seed=42,tests=0,taggedEmpty=0;
+  for(let rep=0;rep<10;rep++){
+    const H=g.valid[(389*rep+331)%g.valid.length][0];
+    const T=Array.from({length:8},()=>Array.from({length:3},()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%3;}));
+    for(let m=2;m<=4;m++)for(let b=1;b<=2;b++)for(let cut=1;cut<=3;cut++)for(let x=0;x<8;x++){
+      const A=T[x].reduce((s,u,i)=>s+u*weights[i],0),F=(2*P*L/Math.max(cut,A))**(m-b);
+      const q=i=>(H>>g.edge[x][i])&1;
+      const emp=(i,j)=>i!==j&&g.squares[g.sq[x][i][j]].every(e=>!((H>>e)&1));
+      let Z=0,R=0,V=0;
+      for(let k=0;k<3**m;k++){
+        let v=k,prod=1;const I=[];
+        for(let n=0;n<m;n++){const i=v%3;v=Math.floor(v/3);I.push(i);prod*=weights[i]*T[x][i];}
+        Z+=prod;R+=prod*q(I[0]);V+=prod*emp(I[0],I[1]);
+      }
+      let R0=0,V0=0;
+      for(let i=0;i<3;i++){
+        R0+=weights[i]*T[x][i]*q(i);
+        for(let j=0;j<3;j++)V0+=weights[i]*weights[j]*T[x][i]*T[x][j]*emp(i,j);
+      }
+      const scale=BigInt(F);
+      check(BigInt(Z)*scale===BigInt(A)**BigInt(m)*scale,'b-tilt root mass');
+      check(BigInt(R)*scale===BigInt(R0)*BigInt(A)**BigInt(m-1)*scale,'b-tilt retained score');
+      check(BigInt(V)*scale===BigInt(V0)*BigInt(A)**BigInt(m-2)*scale,'b-tilt rooted vacancy score');
+      tests++;if(V>0)taggedEmpty++;
+    }
+  }
+  return {fractionalRootTests:tests,positiveVacancyScores:taggedEmpty};
+}
+console.log(JSON.stringify({...run(),endpointColors:endpointColors(),signedGram:squareColorGram(),fractionalMarks:fractionalMarkTests()},null,2));
