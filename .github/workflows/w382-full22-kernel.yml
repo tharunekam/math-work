@@ -1,0 +1,166 @@
+name: Prove every compressed population22 catalogue case with native Lean
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-full22-kernel.yml'
+      - 'research/math-fleet/workers/w382/forest/check_full22.py'
+permissions:
+  contents: write
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+  PYTHONUTF8: '1'
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/extrema
+      - name: Verify the exact native Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m py_compile research/math-fleet/workers/w382/forest/check_full22.py
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Prove the geometric constructors and every original row
+        run: |
+          set -euo pipefail
+          python3 research/math-fleet/workers/w382/forest/check_full22.py prepare result "$W382_LEAN"
+      - name: Preserve the complete checked import tree
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full22-kernel-base
+          path: result/kernel22-base.tar.gz
+          retention-days: 30
+      - name: Wait for the independently replayed whole catalogue
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import sys
+          sys.path.insert(0, "research/math-fleet/workers/w382/forest")
+          from check_full22 import artifact, zip_entry, COMPRESSION_RUN, COMPRESSION_SOURCE, MANIFEST
+          raw, selected = artifact(COMPRESSION_RUN, "compressed22-complete-" + COMPRESSION_SOURCE, COMPRESSION_SOURCE)
+          receipt = json.loads(zip_entry(raw, "complete.json"))
+          assert receipt["worker"] == COMPRESSION_SOURCE
+          assert receipt["independent_integer_replay"]["profiles"] == 265779
+          assert receipt["catalogue_sha256"] == MANIFEST["catalogue_sha256"]
+          print(json.dumps({"compression_artifact": selected["id"], "profiles": 265779, "integer_replay": True}))
+          PY
+      - name: Preserve original diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full22-kernel-base-diagnostics
+          path: |
+            result/base/*.lean
+            result/base/*.log
+            result/base/*.command
+            result/base/*.jsonl
+            result/base/*.json
+          retention-days: 30
+  cases:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/extrema
+      - name: Verify the exact native Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m py_compile research/math-fleet/workers/w382/forest/check_full22.py
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Compile each exact case and audit the range theorem
+        run: |
+          set -euo pipefail
+          python3 research/math-fleet/workers/w382/forest/check_full22.py part result "$W382_LEAN" --index ${{ matrix.index }}
+      - name: Preserve complete sources, objects and compiler receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full22-kernel-part-${{ matrix.index }}
+          path: result/kernel22-part-*.tar.gz
+          retention-days: 30
+      - name: Preserve original diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full22-kernel-part-${{ matrix.index }}-diagnostics
+          path: |
+            result/build/Full22Part*.lean
+            result/build/Full22Part*.log
+            result/build/Full22Part*.command
+            result/build/AuditFull22Part*
+          retention-days: 30
+  join:
+    needs: cases
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/extrema
+      - name: Verify the exact native Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m py_compile research/math-fleet/workers/w382/forest/check_full22.py
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Verify exact catalogue coverage and compose all accepted range theorems
+        run: |
+          set -euo pipefail
+          python3 research/math-fleet/workers/w382/forest/check_full22.py join result "$W382_LEAN"
+      - name: Preserve the complete ordinary-kernel case theorem
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full22-kernel-complete-${{ github.sha }}
+          path: |
+            result/kernel22-join.tar.gz
+            result/build/kernel22-complete.json
+            result/build/Full22Catalogue.*
+            result/build/AuditFull22Catalogue.*
+          retention-days: 30
