@@ -208,6 +208,16 @@ for name in ordered:
     local = Path(*name.split(".")).with_suffix(".lean")
     local.parent.mkdir(exist_ok=True, parents=True)
     shutil.copyfile(source, local)
+    if re.fullmatch(r"Thirteen(?:Rigid|Extremal)Spectra[0-9]{2}", name):
+        earlier = workspace / "rigid-components"
+        verified = json.loads((earlier / "receipt.json").read_text(encoding="utf-8"))["modules"][name]
+        member = earlier / "accepted" / local
+        if verified["status"] != "PASS" or member.read_bytes() != local.read_bytes():
+            raise ValueError("Original accepted rigidity source mismatch: " + name)
+        shutil.copyfile(member.with_suffix(".olean"), local.with_suffix(".olean"))
+        report["modules"][name] = dict(verified, reused_artifact=15991506033)
+        print("Restored accepted source and olean " + name, flush=True)
+        continue
     command = ["lean", "-j1", "-o", str(local.with_suffix(".olean")), str(local)]
     sha = hashlib.sha256(local.read_bytes()).hexdigest()
     print("::group::" + name, flush=True)

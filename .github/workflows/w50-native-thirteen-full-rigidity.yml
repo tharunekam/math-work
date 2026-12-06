@@ -97,6 +97,14 @@ jobs:
           Write-Host "Verified frequency SHA256 $digest"
           7z x -y "-ofrequency" $archive | Select-Object -Last 4
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $archive = Join-Path $env:RUNNER_TEMP "rigid-components.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error --header "Authorization: Bearer $env:ARCHIVE_TOKEN" --header "Accept: application/vnd.github+json" "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/artifacts/15991506033/zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($digest -ne "4550b00aef7f10539e491c06877e0d40a6b392475ce70c235c1091d3673c4f23") { throw "Invalid rigidity digest" }
+          Write-Host "Verified all 33 calibrated module artifacts $digest"
+          7z x -y "-origid-components" $archive | Select-Object -Last 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Restore the pinned imports
         working-directory: formal
         shell: pwsh

@@ -26,9 +26,19 @@ private instance (r : ℕ × List ℕ) : Decidable (FullPalette r) := by
   infer_instance
 
 def common : List (ℕ × List ℕ) := profiles.filter fun r => decide (r.2.mergeSort=[1,3,4,7,9,12,13])
-private theorem full_table : common.all (fun r => decide (FullPalette r))=true := by decide
+private theorem common_fast :
+    common = profiles.filter (fun r => decide (r.2.insertionSort (· ≤ ·)=[1,3,4,7,9,12,13])) := by
+  have sort (xs : List ℕ) : xs.mergeSort = xs.insertionSort (· ≤ ·) :=
+    List.mergeSort_eq_insertionSort (· ≤ ·) xs
+  simp only [common,sort]
+
+private theorem full_table : common.all (fun r => decide (FullPalette r))=true := by
+  rw [common_fast]
+  decide +kernel
 private theorem model_table : Erdos132.ThirteenNineOrbit.indices.all
-    (fun i => decide (representative i ∈ common.map Prod.fst))=true := by decide
+    (fun i => decide (representative i ∈ common.map Prod.fst))=true := by
+  rw [common_fast]
+  decide +kernel
 
 def squaredSpectrum (f : Vertex ↪ Plane) : Set ℝ :=
   {t | ∃ i j : Vertex, i≠j ∧ (dist (f i) (f j))^2=t}

@@ -1,3 +1,4 @@
+import Mathlib.Data.List.Sort
 import ThirteenExtremalSpectra00
 import ThirteenExtremalSpectra01
 import ThirteenExtremalSpectra02
@@ -166,7 +167,11 @@ theorem scaled {r : ℕ × List ℕ} (mem : r∈profiles) (f : Vertex ↪ Plane)
 /-- Only three integer spectra occur across the 321 linearly rigid representatives. -/
 theorem multiplicities :
     ([([1,3,4,7,9,12] : List ℕ),[1,3,4,7,9,12,13],[1,3,4,7,9,12,16]].map
-      (fun s => (profiles.filter fun r => decide (r.2.mergeSort=s)).length)) = [1,319,1] := by decide +kernel
+      (fun s => (profiles.filter fun r => decide (r.2.mergeSort=s)).length)) = [1,319,1] := by
+  have sort (xs : List ℕ) : xs.mergeSort = xs.insertionSort (· ≤ ·) :=
+    List.mergeSort_eq_insertionSort (· ≤ ·) xs
+  simp only [sort]
+  decide +kernel
 
 end Erdos132.ThirteenFullRigidity
 #print axioms Erdos132.ThirteenFullRigidity.table_size
