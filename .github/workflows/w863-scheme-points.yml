@@ -4,6 +4,9 @@ name: Check the complex projective point comparison
     branches: ['research/math-fleet/w863']
     paths:
       - 'research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/**'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863LinearPlanes.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863PlanePresentation.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863PlaneTopology.lean'
       - '.github/workflows/w863-scheme-points.yml'
 permissions:
   contents: read
@@ -13,29 +16,40 @@ concurrency:
 jobs:
   compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
+    timeout-minutes: 115
     env:
       DONOR: c7d5c94b44882a3b58e598a0bd22741e3b11eb8c
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
-      SOURCE: research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863SchemeProjective.lean
+      REGISTERED: 0281fef4f7e05d7174d6a5e12872b1117cc1d402
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
           path: worker
-          sparse-checkout: research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz
+          sparse-checkout: research/lefttosolve/wp-hodge-conjecture
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: Paul-Lez/HodgeConjecture
           ref: c7d5c94b44882a3b58e598a0bd22741e3b11eb8c
           persist-credentials: false
           path: upstream
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 0281fef4f7e05d7174d6a5e12872b1117cc1d402
+          persist-credentials: false
+          path: registered
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/wp-hodge-conjecture.lean
+            /reductions/wp-hodge-conjecture.R1.lean
       - name: Install the pinned toolchain and restore the Mathlib cache
         working-directory: upstream
         run: |
           set -euo pipefail
           mkdir ../results
           test "$(git rev-parse HEAD)" = "$DONOR"
+          test "$(git -C ../registered rev-parse HEAD)" = "$REGISTERED"
           test "$(git -C ../worker rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git hash-object lake-manifest.json)" = 45ea1b6d5a17e0f48dae899069af684200e86877
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
@@ -52,59 +66,9 @@ jobs:
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
           lake exe cache get > ../results/cache.log 2>&1
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
-      - name: Build the imported projective coordinate theorems
+      - name: Compile the registered projector and complex scheme comparisons
         working-directory: upstream
-        run: |
-          set -euo pipefail
-          lake build HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.ProjectiveHausdorff Mathlib.Topology.Homeomorph.Lemmas Mathlib.Tactic.Ring 2>&1 | tee ../results/dependencies.log
-      - name: Compile the comparison and inspect all four declarations
-        working-directory: upstream
-        run: |
-          set -euo pipefail
-          cp "../worker/$SOURCE" W863SchemeProjective.lean
-          git hash-object W863SchemeProjective.lean > ../results/source-blob.txt
-          test "$(cat ../results/source-blob.txt)" = "$(git -C ../worker rev-parse "$GITHUB_SHA:$SOURCE")"
-          sha256sum W863SchemeProjective.lean > ../results/source-sha256.txt
-          cat > W863SchemeAudit.lean <<'AUDIT'
-          import W863SchemeProjective
-          import Lean
-          open Lean Elab Command
-          run_cmd do
-            let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
-            let declarations := #[``AlgebraicGeometry.ComplexProjectiveSpace.vectorToComplexPoint_eq_iff,
-              ``AlgebraicGeometry.ComplexProjectiveSpace.injective_projectivizationToComplexPoint,
-              ``AlgebraicGeometry.ComplexProjectiveSpace.projectivizationHomeomorphComplexPoint,
-              ``AlgebraicGeometry.ComplexProjectiveSpace.projectivizationHomeomorphComplexPoint_mk]
-            for decl in declarations do
-              let axioms ← Lean.collectAxioms decl
-              let unexpected := axioms.filter fun ax => !allowed.contains ax
-              unless unexpected.isEmpty do throwError m!"Unexpected axioms for {decl}: {unexpected.toList}"
-              logInfo m!"{decl}: {axioms.toList}"
-          AUDIT
-          python3 - <<'PY'
-          import json, os, subprocess, sys
-          from pathlib import Path
-          out = Path("../results")
-          receipt = {
-              "worker_commit": os.environ["GITHUB_SHA"], "donor_commit": os.environ["DONOR"],
-              "mathlib": os.environ["MATHLIB"], "run": os.environ["GITHUB_RUN_ID"],
-              "lean": (out / "lean-version.txt").read_text().strip(),
-              "source_blob": (out / "source-blob.txt").read_text().strip(),
-              "source_sha256": (out / "source-sha256.txt").read_text().split()[0], "commands": [],
-          }
-          for args in [
-              ["lake", "env", "lean", "-DautoImplicit=false", "-DwarningAsError=true", "-o",
-               ".lake/build/lib/lean/W863SchemeProjective.olean", "W863SchemeProjective.lean"],
-              ["lake", "env", "lean", "-DwarningAsError=true", "W863SchemeAudit.lean"],
-          ]:
-              proc = subprocess.run(args, capture_output=True, text=True, encoding="utf-8")
-              receipt["commands"].append({"args": args, "exit_code": proc.returncode,
-                                          "stdout": proc.stdout, "stderr": proc.stderr})
-              (out / "receipt.json").write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n")
-              print("W863_SCHEME_COMMAND", json.dumps(receipt["commands"][-1], ensure_ascii=True), flush=True)
-              if proc.returncode:
-                  sys.exit(proc.returncode)
-          PY
+        run: python3 -I ../worker/research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/check.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
