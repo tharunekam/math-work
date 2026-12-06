@@ -19,6 +19,11 @@ def run(command):
             "stdout": result.stdout, "stderr": result.stderr}
 
 
+def has_warning(command):
+    return any(re.search(r"\bwarning(?:\([^\r\n)]*\))?:", command[stream])
+               for stream in ("stdout", "stderr"))
+
+
 def write_partial(output, result):
     temp = output / "partial-receipt.tmp"
     temp.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -100,17 +105,23 @@ def verify():
             if missing:
                 raise ValueError(f"{name} precedes its worker dependencies: {missing}")
             row = {"sha256": digest(module), "declarations": decls, "imports": imports,
-                   "axioms": {}, "passed": False}
+                   "axioms": {}, "object_ready": False, "passed": False}
             result["modules"][name] = row
-            blocked = [dep for dep in imports if not result["modules"][dep]["passed"]]
+            blocked = [dep for dep in imports if not result["modules"][dep]["object_ready"]]
             if blocked:
                 row["blocked_by"] = blocked
                 good = False
                 report_module(output, result, worker, name, row)
                 continue
-            compiled = run(["lake", "env", "lean", "-o", str(lib / (name + ".olean")), str(module)])
+            unverified = [dep for dep in imports if not result["modules"][dep]["passed"]]
+            if unverified:
+                row["unverified_imports"] = unverified
+            output_object = lib / (name + ".olean")
+            output_object.unlink(missing_ok=True)
+            compiled = run(["lake", "env", "lean", "-o", str(output_object), str(module)])
             row["compile"] = compiled
-            if compiled["exit_code"] != 0 or "warning:" in compiled["stdout"] + compiled["stderr"]:
+            row["object_ready"] = compiled["exit_code"] == 0 and output_object.is_file()
+            if not row["object_ready"] or has_warning(compiled):
                 good = False
                 report_module(output, result, worker, name, row)
                 continue
@@ -124,10 +135,16 @@ def verify():
             reports = re.finditer(
                 r"^'([^\r\n]+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)[ \t]*$",
                 reply["stdout"], re.MULTILINE)
+            repeated = set()
             for match in reports:
+                if match[1] in row["axioms"]:
+                    repeated.add(match[1])
                 row["axioms"][match[1]] = [a.strip() for a in (match[2] or "").split(",") if a.strip()]
             allowed = {"propext", "Classical.choice", "Quot.sound"}
-            row["passed"] = (reply["exit_code"] == 0 and set(row["axioms"]) == set(decls)
+            if repeated:
+                row["duplicate_reports"] = sorted(repeated)
+            row["passed"] = (not unverified and not repeated and reply["exit_code"] == 0
+                             and not has_warning(reply) and set(row["axioms"]) == set(decls)
                              and all(set(a) <= allowed for a in row["axioms"].values()))
             good &= row["passed"]
             report_module(output, result, worker, name, row)

@@ -1,0 +1,42 @@
+{
+  "scope": "Native CPython checker fixture with controlled compiler and audit process results",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "fixture_git_blob": "13dfbf358d0a7f6ea29024c3b1f415ccf3332b63",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-I",
+        "-X",
+        "utf8",
+        "check_w863_verifier.py",
+        "check_helpers.py",
+        "upstream",
+        "receipt-d11.json"
+      ],
+      "checker_git_blob": "d11b53a089f08129a5ccaa7b210b5493deae6157",
+      "receipt_git_blob": "0f162401ba441c2c69a66b00213ea1df3dc3abfe",
+      "exit_code": 1,
+      "stdout": "{\"cases\": 15, \"checker_blob\": \"d11b53a089f08129a5ccaa7b210b5493deae6157\", \"failed_cases\": [\"compile_warning_split_streams\", \"audit_warning_split_streams\"], \"passed_cases\": 13}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "-X",
+        "utf8",
+        "check_w863_verifier.py",
+        "check_helpers_7ace.py",
+        "upstream",
+        "receipt-7ace.json"
+      ],
+      "checker_git_blob": "7ace387fbea4324a03d7b721490bc6157ed2997e",
+      "receipt_git_blob": "8178081913b29ef1669932124f82f3aa262ea998",
+      "exit_code": 0,
+      "stdout": "{\"cases\": 15, \"checker_blob\": \"7ace387fbea4324a03d7b721490bc6157ed2997e\", \"failed_cases\": [], \"passed_cases\": 15}\n",
+      "stderr": ""
+    }
+  ]
+}
