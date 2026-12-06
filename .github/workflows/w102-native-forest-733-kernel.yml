@@ -80,7 +80,8 @@ jobs:
           fi
           toolchain=leanprover/lean4:v4.33.1
           elan toolchain install "$toolchain"
-          exe=$(elan which --toolchain "$toolchain" lean)
+          exe="$(elan run "$toolchain" lean --print-prefix)/bin/lean"
+          test -x "$exe"
           "$exe" --version | tee receipts/lean-version.txt
           test "$("$exe" --githash)" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
           export MALLOC_ARENA_MAX=1 LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 W102_LEAN_MB=2400
