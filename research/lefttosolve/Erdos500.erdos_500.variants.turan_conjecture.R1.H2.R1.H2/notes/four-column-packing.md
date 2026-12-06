@@ -1,12 +1,12 @@
 # Four-column obstruction and quantitative packing
 
-The new Lean modules are awaiting kernel verification.
+Lean 4.33.1 checked the four-column obstruction, cubic Sauer bound, explicit half-probability parameters and the resulting link-cover theorem at revision `f099887`. The registered H2 proof uses the original packing specialization. The explicit landmark, label-count and balanced-repair extensions are candidates for a quantitative refinement. [Linux kernel receipt](../receipts/47569132844/result.json)
 
 ## Shattering threshold
 
 The direct graph argument excludes every shattered set of four columns. Its neighborhood VC dimension bound is therefore three. The parameter passed to uniform_parameters is the forbidden shattering size.
 
-| Quantity | Current packing specialization | Four-column specialization |
+| Quantity | Registered packing specialization | Four-column specialization |
 | --- | --- | --- |
 | Forbidden shattering size | 252 | 4 |
 | Sauer bound on \(q\) sampled columns | \(\sum_{i=0}^{251}\binom qi\) | \(1+q+\binom q2+\binom q3\) |
@@ -68,7 +68,7 @@ This is the exact finite half-probability hypothesis used by uniform_half_parame
 
 ## Link-cover density
 
-After the four-column obstruction is propagated through the packing bridge, the existing witness count and normalization give
+The checked theorem `W390Packing.approximate_link_covers_sharp` combines the four-column obstruction with witness counting and normalization. It gives
 \[
 \frac{|P|}{n}\le
 \frac{2\delta(m+q+1)^4}{\rho^m},
@@ -99,14 +99,22 @@ yields
 \quad\text{as }\rho\downarrow0.
 \]
 
-For \(0<\varepsilon\le1\), an admissible choice of landmark sample sizes is
+For \(0<\varepsilon\le1\), the explicit landmark construction uses
 \[
-\gamma=\frac{\varepsilon}{256},\qquad
-k=\left\lceil\frac{256}{\varepsilon}\log\frac{128}{\varepsilon}\right\rceil,\qquad
-l=\lceil32/\varepsilon\rceil+1.
+\gamma=\varepsilon/256,\qquad B_\gamma=\lceil256/\varepsilon\rceil,\qquad
+T=\min\{t\in\mathbb N:2^t\ge\lceil128/\varepsilon\rceil\},\qquad
+k=B_\gamma T,\qquad l=\lceil32/\varepsilon\rceil+1.
 \]
-The elementary inequality \(1-x\le e^{-x}\) gives
-\((1-\gamma)^k\le\varepsilon/128<\varepsilon/64\), as required.
+Each block of \(B_\gamma\) samples reduces the surviving proportion by a factor of at least two. Thus
+\((1-\gamma)^k\le2^{-T}\le\varepsilon/128<\varepsilon/64\).
+
+Since \(2^t\) is integral, the condition defining \(T\) is equivalent to \(2^t\ge128/\varepsilon\). Hence
+\[
+T=\lceil\log_2(128/\varepsilon)\rceil,\qquad
+k\le\frac{257}{\varepsilon}\bigl(1+\log_2(128/\varepsilon)\bigr),\qquad
+l\le 34/\varepsilon .
+\]
+The bounds on \(k\) and \(l\) use \(B_\gamma\le256/\varepsilon+1\) and \(0<\varepsilon\le1\). The Lean candidate `W390LandmarkDecay.sample_decay` expresses the same choice using `Nat.clog`. [Landmark source](../W390LandmarkDecay.lean)
 Set
 \[
 \rho=\frac{\varepsilon}{32(3k+l+1)},\qquad
@@ -124,12 +132,12 @@ At the landmark approximation stage this yields
 \quad\text{as }\varepsilon\downarrow0.
 \]
 
-Integration requires checker receipts for the four-column modules and a packing bridge using threshold four. The exact cubic Sauer choice also requires its explicit arithmetic parameter lemma.
+The Linux receipt covers the link-cover theorem with the exact cubic choice. The same run compiled and audited its pivot-count dependency with one style warning. The warning was addressed at `f5c0db9`.
 
 
 ## Full removal modulus
 
-Assume the four-column obstruction and the exact cubic Sauer choice above are integrated into the link-cover argument. For \(0<\eta\le1\), use the preceding explicit parameters at \(\varepsilon=\eta/32\), and put \(\Lambda=\log(2/\varepsilon)\). The full removal argument then admits absolute-constant bounds
+Combining the checked link-cover theorem with the landmark and balanced-repair estimates gives the following mathematical bound. For \(0<\eta\le1\), use the preceding explicit parameters at \(\varepsilon=\eta/32\), and put \(\Lambda=\log(2/\varepsilon)\). The full removal argument then admits absolute-constant bounds
 \[
 \delta(\eta)\ge
 \exp\!\left[-C\eta^{-7}\log^7(2/\eta)\right],
@@ -230,4 +238,4 @@ The balanced density cap gives \(b\le s^4/8\) for the number \(b\) of one-edge f
 
 Here \(N_{\mathrm{land}}=O(\varepsilon^{-2}\Lambda)\), while \(D\le99K/\eta\). It follows that \(\log N(\eta)=O(\eta^{-7}\log^7(2/\eta))\), establishing the displayed bound on the threshold as well.
 
-This is a mathematical derivation from the finite interfaces at worker commit `52bd863137f183044088cc769dbf9b293e50181e`. The four-column proof path, exact cubic packing specialization, and resulting quantitative statement await Lean kernel verification. The label type, normalized cover estimate, rounding conditions, and balanced repair parameters are recorded in the corresponding source modules. [W390AnchorBlocks.lean](https://github.com/tharunekam/math-work/blob/52bd863137f183044088cc769dbf9b293e50181e/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/W390AnchorBlocks.lean) · [W390ApproximateLinks.lean](https://github.com/tharunekam/math-work/blob/52bd863137f183044088cc769dbf9b293e50181e/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/W390ApproximateLinks.lean) · [W390LandmarkParameters.lean](https://github.com/tharunekam/math-work/blob/52bd863137f183044088cc769dbf9b293e50181e/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/W390LandmarkParameters.lean) · [W390RemovalProof.lean](https://github.com/tharunekam/math-work/blob/52bd863137f183044088cc769dbf9b293e50181e/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/W390RemovalProof.lean)
+The exponential estimates above are mathematical consequences of the displayed finite inequalities. The latest completed kernel run verified the sharp link covers. The dyadic landmark lemma, exact label cardinality, and explicit balanced denominator are formalized at worker revision `461c042` and await their kernel results. The full bound in exponential form has no Lean acceptance receipt. [Landmark source](../W390LandmarkDecay.lean) · [Label cardinality](../W390LabelCardinality.lean) · [Balanced denominator](../W390BalancedParameters.lean) · [Kernel receipt](../receipts/47569132844/result.json)
