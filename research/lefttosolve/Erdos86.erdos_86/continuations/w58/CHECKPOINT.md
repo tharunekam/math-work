@@ -555,3 +555,7 @@ A missed output incurs its entire price in the weighted deficit. At generic pric
 ### Verified single-writer handoff
 
 The successor receipt records the completed native kernel audit, nine live verification runs and their outstanding research dependencies. Generation six remains assigned to W58 through 06:18:32 UTC. The worker is released to the designated successor; the unrestricted sparse-witness theorem still has one proof obligation.
+
+### Unequal sampling of directions
+
+The weighted opposite-edge count applies when directions have unequal probabilities. If the largest axis probability tends to zero and the individual signed-row spectra concentrate at normalized degrees zero and one under those same weights, the positive weighted retention surplus tends to zero. The finite replay added 12,320 weighted global bounds and 98,432 vertex bounds, including a direction with probability above two thirds. The Lean verifier for the actual uniform vertex inequality is active on stage 2b3fe642c1356da0fb375398104d44f361676258.

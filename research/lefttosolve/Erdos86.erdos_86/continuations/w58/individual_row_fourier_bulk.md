@@ -57,3 +57,17 @@ Along any sequence of square-free graphs with \(m\to\infty\) and \(\liminf\mu\ge
 Here the total squared mass for each signed row is one. If the normalized Fourier degrees of the rows concentrate near the two endpoints and \(\delta_T\to0\), then \(\mu\to0\). This permits rowwise mixtures of characters near both endpoints and unbounded Fourier support. It controls the individual rows, including signs that cancel in the average degree function. The restricted first-moment influence estimate in *mutual_direction_influence.md* and the spectrum of the averaged degree in *extremal_degree_spectrum.md* concern different quantities.
 
 The finite replay tests (2), the full-square defect, the covariance lower bound on \(z\), the exact Walsh identity and (1) on all graphs through dimension three and every eligible subset of axes. These necessary conditions alone leave the unrestricted Erdős 86 conjecture open.
+
+
+## Unequal direction weights
+
+Let \(\pi_i\) be nonnegative weights summing to one, with \(\max_i\pi_i<1\). Conditional on marking direction \(i\), use partner probabilities \(\pi_j/(1-\pi_i)\) for \(j\ne i\) in the definition of \(h_i\). For each row use \(t_{i,A}=\sum_{j\in A\setminus\{i\}}\pi_j/(1-\pi_i)\) and put \(B_\pi=\sum_i\pi_i\sum_A t_{i,A}(1-t_{i,A})|\widehat X_i(A)|^2\). Write \(\mu_\pi=\sum_i\pi_i(2p_i-1)_+\). Let \(\delta_\pi\) be the probability that two independent directions drawn with law \(\pi\) are distinct and form a full square at a uniform root. Then
+\[
+ 2B_\pi+\delta_\pi\ge\mu_\pi(\mu_\pi-\|\pi\|_\infty)_+.
+\]
+To see this, put \(Z_x=\sum_i\pi_i w_i(x)\) and let \(F_{\pi,x}\) be the sum of \(\pi_i\pi_j\) over unordered full pairs. Applying the same charge to \(\pi_i\pi_j w_iw_j\) and expanding the square gives
+\[
+ Z_x^2\le \sum_i\pi_i^2w_i+
+ \sum_i\pi_i(2-3\pi_i)w_i(1-h_i)+2F_{\pi,x}.
+\]
+The first sum is at most \(\|\pi\|_\infty Z_x\); the second is at most \(2\sum_i\pi_i h_i(1-h_i)\) even when some coefficient is negative. The weighted averaging operator again has Walsh eigenvalue \(1-2t_{i,A}\). Average over \(x\), then use Jensen and \(\mathbb E Z_x\ge\mu_\pi\). Thus a distribution on directions with vanishing maximum atom obeys the same asymptotic half bound whenever its individual row spectra concentrate near the two endpoints. Formula (1) retains the sharper finite constant at uniform weights.
