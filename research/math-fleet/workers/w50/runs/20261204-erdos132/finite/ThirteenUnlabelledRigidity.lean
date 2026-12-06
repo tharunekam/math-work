@@ -12,7 +12,6 @@ open Erdos132.PackedTriangle (Edge)
 open Erdos132.CyclicRimGeometry (complex)
 open Erdos132.RhombusPolarization (Realizes)
 open Erdos132.ThirteenRegularShapes (IsShape)
-open Erdos132.ComplexMetricSimilarity (Similar)
 
 def sites (f : Vertex ↪ Plane) : Set ℂ := Set.range (fun a => complex (f a))
 
@@ -23,7 +22,7 @@ def SimilarSets (X Y : Set ℂ) : Prop :=
     b ≠ 0 ∧ X = (fun z => c+b*ρ z) '' Y
 
 private theorem of_labelled {f g : Vertex ↪ Plane}
-    (h : Similar (fun i => complex (f i)) (fun i => complex (g i))) :
+    (h : Erdos132.ComplexMetricSimilarity.Similar (fun i => complex (f i)) (fun i => complex (g i))) :
     SimilarSets (sites f) (sites g) := by
   obtain ⟨ρ,c,b,orientation,ne,eq⟩ := h
   refine ⟨ρ,c,b,orientation,ne,?_⟩

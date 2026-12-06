@@ -25,7 +25,7 @@ private theorem listed {w : ℕ} (member : w ∈ words) :
 def Pattern (w : ℕ) (f : Vertex ↪ Plane) : Prop :=
   ∀ e g : Edge, code w e = code w g ↔ radius f e = radius f g
 
-def counts (model : ℕ → (Vertex ↪ Plane)) : List ℕ :=
+noncomputable def counts (model : ℕ → (Vertex ↪ Plane)) : List ℕ :=
   words.map (fun w => (rareDistances (univ.map (model w))).card)
 
 theorem exact_histogram (model : ℕ → (Vertex ↪ Plane))
