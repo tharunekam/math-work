@@ -1,0 +1,68 @@
+name: W843 affine and bounded-exception Jacobsthal theorems on native Windows
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-windows-affine.yml'
+      - 'research/math-fleet/workers/w843/affine/*.lean'
+      - 'research/math-fleet/workers/w843/affine/check.py'
+      - 'research/math-fleet/workers/w843/affine/check-*.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  canonical:
+    runs-on: windows-2022
+    concurrency:
+      group: w843-native-affine-kernel
+      cancel-in-progress: true
+    env:
+      W843_CHECK_FAMILY: affine
+      CANONICAL: fe8dd167de8c2767574c57564860ffd2dc40dea3
+    timeout-minutes: 180
+    steps:
+      - name: Preserve exact source line endings
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/affine
+            research/math-fleet/workers/w843/late-primes/review/windows
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos687.erdos_687.parts.iii.R3.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H2.R2.lean
+      - name: Restore both canonical ancestors and verify fourteen declarations
+        shell: pwsh
+        run: |
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/late-primes/review/windows/canonical.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-windows-affine-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30

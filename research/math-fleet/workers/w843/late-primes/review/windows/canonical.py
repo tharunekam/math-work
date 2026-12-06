@@ -58,7 +58,7 @@ def main():
     sys.stderr.reconfigure(encoding="utf-8")
     RESULT.mkdir(exist_ok=True)
     family = os.environ.get("W843_CHECK_FAMILY", "recurrences")
-    if family not in {"recurrences", "finite"}:
+    if family not in {"recurrences", "finite", "affine"}:
         raise ValueError("unknown canonical proof family")
     runtime = {
         "family": family,
@@ -106,28 +106,42 @@ def main():
         if not canonical_object.is_file():
             raise ValueError("canonical imported object is missing")
         runtime["canonical_olean_sha256"] = sha256(canonical_object.read_bytes()).hexdigest()
-        if family == "recurrences":
-            for script, reference in [
-                ("universal-packets/replay.mjs", "universal-packets/odd-packet.json"),
-                ("universal-packets/centered.mjs", "universal-packets/centered.json"),
-                ("power-packets/replay.mjs", "power-packets/replay.json"),
-            ]:
-                replay = subprocess.check_output(["node", str(LATE / script)])
-                if replay != (LATE / reference).read_bytes():
-                    raise ValueError("independent integer replay differs for " + script)
-                print("Integer replay matched", script, sha256(replay).hexdigest(), flush=True)
-            driver = LATE / "review/windows/proofs.py"
-            sources = LATE
+        if family == "affine":
+            source = WORKER / "affine"
+            canonical = ROOT / "canonical"
+            if head(canonical) != os.environ["CANONICAL"]:
+                raise ValueError("upstream reduction checkout differs")
+            for name in ("check-model", "check-budget"):
+                checked_command(["node", source / (name + ".mjs")], env, name)
+            checked_command([lake, "env", sys.executable, "-X", "utf8", "-I",
+                source / "check.py", canonical, source, RESULT], env, "canonical-affine")
+            receipt = json.loads((RESULT / "receipt.json").read_bytes())
+            if (len(receipt["theorems"]) != 14 or len(receipt["modules"]) != 5
+                    or any(row["exit"] != 0 for row in receipt["modules"])):
+                raise ValueError("incomplete affine theorem receipt")
         else:
-            sources = WORKER / "finite-next"
-            driver = sources / "review/windows/finite.py"
-        checked_command([
-            lake, "env", sys.executable, "-X", "utf8", "-I",
-            driver, sources, RESULT / "proofs",
-        ], env, "canonical-" + family)
-        summary = json.loads((RESULT / "proofs/complete.json").read_bytes())
-        if summary["complete"] is not True or summary["exit"] != 0:
-            raise ValueError("incomplete canonical proof family check")
+            if family == "recurrences":
+                for script, reference in [
+                    ("universal-packets/replay.mjs", "universal-packets/odd-packet.json"),
+                    ("universal-packets/centered.mjs", "universal-packets/centered.json"),
+                    ("power-packets/replay.mjs", "power-packets/replay.json"),
+                ]:
+                    replay = subprocess.check_output(["node", str(LATE / script)])
+                    if replay != (LATE / reference).read_bytes():
+                        raise ValueError("independent integer replay differs for " + script)
+                    print("Integer replay matched", script, sha256(replay).hexdigest(), flush=True)
+                driver = LATE / "review/windows/proofs.py"
+                sources = LATE
+            else:
+                sources = WORKER / "finite-next"
+                driver = sources / "review/windows/finite.py"
+            checked_command([
+                lake, "env", sys.executable, "-X", "utf8", "-I",
+                driver, sources, RESULT / "proofs",
+            ], env, "canonical-" + family)
+            summary = json.loads((RESULT / "proofs/complete.json").read_bytes())
+            if summary["complete"] is not True or summary["exit"] != 0:
+                raise ValueError("incomplete canonical proof family check")
         runtime["complete"] = True
         runtime["exit"] = 0
     except Exception as error:
