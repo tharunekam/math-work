@@ -23,7 +23,7 @@ private theorem cut_separates {X : Type*} (A : SimpleGraph X) (M : Finset X) (x 
   let B:=M.filter (fun y=>¬A.Adj x y)
   have rp : 0<R.card:=Finset.card_pos.mpr ⟨u,Finset.mem_filter.mpr ⟨hu,yes⟩⟩
   have bp : 0<B.card:=Finset.card_pos.mpr ⟨v,Finset.mem_filter.mpr ⟨hv,no⟩⟩
-  have split : R.card+B.card=M.card:=Finset.card_filter_add_card_filter_not _ _
+  have split : R.card+B.card=M.card:=Finset.card_filter_add_card_filter_not (A.Adj x)
   have growth : M.card-1≤R.card*B.card := by
     have a : R.card=(R.card-1)+1:=by omega
     have b : B.card=(B.card-1)+1:=by omega

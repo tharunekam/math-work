@@ -38,7 +38,10 @@ theorem witnesses_for_product_bounded_subset {X : Type*} [Fintype X]
   change 2≤H.cliqueNum → 2≤Hᶜ.cliqueNum → M.card≤H.cliqueNum*Hᶜ.cliqueNum → _
   intro r b product
   have defic:= (every_subset_deficits A M critical red blue).1
+  change max H.cliqueNum Hᶜ.cliqueNum-1≤(distinguishers A M).card
   have amp:=symmetric_excess r b
+  have both : H.cliqueNum*Hᶜ.cliqueNum+max H.cliqueNum Hᶜ.cliqueNum≤M.card+(distinguishers A M).card+1 :=
+    amp.trans defic
   omega
 
 end Erdos77Modules
