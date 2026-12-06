@@ -1,4 +1,5 @@
 """Compile positive right-side obstructions on the original 90 sites with the ordinary kernel."""
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
@@ -11,10 +12,19 @@ from masked_partition_project import prepare
 from dense_scores import emit_scores
 from rank20_kernel import score_twenty
 
-build, prior, binary = (Path(s).resolve() for s in sys.argv[1:4])
-data = json.loads((HERE / "positive-continuation-supports.json").read_bytes())
-namespace = "Erdos142Interval90.PositiveSupport"
-stock, version, caps, small, _ = prepare(build, prior, binary, "PositiveContinuation", namespace)
+args = argparse.ArgumentParser(description=__doc__)
+args.add_argument("build", type=Path)
+args.add_argument("prior", type=Path)
+args.add_argument("compiler", type=Path)
+args.add_argument("--translated", action="store_true")
+options = args.parse_args()
+build, prior, binary = [path.resolve() for path in (options.build, options.prior, options.compiler)]
+prefix = "TranslatedSupport" if options.translated else "PositiveSupport"
+core_module = "TranslatedBoundary" if options.translated else "PositiveContinuation"
+filename = "translated-boundary.json" if options.translated else "positive-continuation-supports.json"
+data = json.loads((HERE / filename).read_bytes())
+namespace = "Erdos142Interval90." + prefix
+stock, version, caps, small, _ = prepare(build, prior, binary, core_module, namespace)
 
 
 def emit(name, imports, lines):
@@ -27,8 +37,8 @@ def emit(name, imports, lines):
     stock.kernel(build, name)
 
 
-base = "PositiveSupportScores"
-emit_scores(base, caps, emit, "PositiveContinuation")
+base = prefix + "Scores"
+emit_scores(base, caps, emit, core_module)
 triples = [[(sum(1 << (p-k*d) for k in range(3)), 1 << (p+d))
             for d in range(1, min(p//2, 89-p)+1)] for p in range(90)]
 
@@ -98,17 +108,56 @@ def compile_one(index):
         f"theorem {bound} {{s : Nat → Bool}} (free : Free s 90)",
         f"    (contains : ∀ i : Nat, ({anchor} : Nat).testBit i = true → s i = true) :",
         f"    count s 45 45 ≤ 19 := right_le_of_support free (by decide) contains back_valid Back.rows {checked}"])
-    name = "PositiveSupport" + tag
+    exports = [bound]
+    if options.translated:
+        support = data["supports"][index]["core"]
+        fixture = data["measurement"]["leading"][index]
+        assert support == fixture["core"]
+        word, offset = fixture["example"]
+        assert offset in (-1, 1)
+        center = 45 + offset
+        translated = "core" + tag
+        example = "example" + tag
+        lines += [f"theorem {translated} : TranslatedBoundary.Obstructs {support} 19 :=",
+            f"  TranslatedBoundary.of_continuation (anchor := {anchor}) (by decide) (by decide +kernel)",
+            f"    back_valid Back.rows {checked}",
+            f"theorem {example} {{s : Nat → Bool}} (free : Free s 90)",
+            f"    (same : mask s 0 45 = {word}) : count s 45 45 ≤ 19 := by",
+            f"  have sites := TranslatedBoundary.present_of_mask (support := {support}) (center := {center})",
+            "    same (by decide) (by decide +kernel)"]
+        if offset < 0:
+            lines += [f"  apply TranslatedBoundary.earlier free {translated} (by decide) sites",
+                "  have actual := mask_testBit s 0 45 44 (by decide)",
+                "  rw [same, Nat.zero_add] at actual",
+                f"  have bit : ({word} : Nat).testBit 44 = true := by decide",
+                "  have occupied := actual.symm.trans bit",
+                "  change (if s 89 then 1 else 0) + 0 ≤ (if s 44 then 1 else 0) + 0",
+                "  rw [occupied]", "  split <;> decide"]
+        else:
+            lines += [f"  apply TranslatedBoundary.later free {translated} (by decide) (by decide) sites",
+                "  have absent : s 45 = false := by", "    apply Bool.eq_false_iff.mpr", "    intro on",
+                "    have zero := Boundary.bans_clear free (j := 0) (by decide) on 22",
+                "    rw [same] at zero",
+                f"    have hit : (Boundary.bans {word} 22).testBit 0 = true := by decide +kernel",
+                "    exact Bool.noConfusion (hit.symm.trans zero)",
+                "  change (if s 45 then 1 else 0) + 0 = 0", "  rw [absent]"]
+        exports += [translated, example]
+    name = prefix + tag
     emit(name, [base], lines)
-    return name, bound, visits
+    return name, exports, visits
 
 
 with ThreadPoolExecutor(max_workers=2) as pool:
     proved = list(pool.map(compile_one, range(len(data["supports"]))))
-assert len(proved) == 72
-audit = stock.audit(build, "AuditPositiveSupports", [(name, namespace + "." + bound) for name, bound, _ in proved])
+assert len(proved) == (8 if options.translated else 72)
+declarations = [(module, namespace + "." + name) for module, names, _ in proved for name in names]
+if options.translated:
+    declarations.extend((core_module, "Erdos142Interval90.TranslatedBoundary." + name)
+                        for name in ("of_reflected", "of_continuation", "present_of_mask", "window", "earlier", "later"))
+audit = stock.audit(build, "Audit" + prefix + "s", declarations)
 record = dict(worker=os.environ["GITHUB_SHA"], run=os.environ["GITHUB_RUN_ID"], compiler=version,
               command=sys.argv, supports=len(proved), actual_right_search_nodes=sum(row[2] for row in proved),
               right_ceiling=19, axioms=audit, exit_status=0)
-(build / "positive-supports-stock.json").write_text(json.dumps(record, indent=2) + "\n")
+receipt_name = "translated-boundary-stock.json" if options.translated else "positive-supports-stock.json"
+(build / receipt_name).write_text(json.dumps(record, indent=2) + "\n")
 print(json.dumps(record), flush=True)

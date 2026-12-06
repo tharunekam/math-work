@@ -1,4 +1,4 @@
-import GroupedMask
+import PositiveContinuation
 import Orientation
 
 namespace Erdos142Interval90.TranslatedBoundary
@@ -36,6 +36,36 @@ theorem of_reflected {anchor support limit : Nat} (small : anchor < 2^45)
   have equal : count (Orientation.reflect 90 s) 45 45 = count s 0 45 :=
     Orientation.count_reflect s 90 45 45 (by decide)
   exact equal ▸ bound
+
+theorem of_continuation {anchor support : Nat} (small : anchor < 2^45)
+    (mapping : (List.range 45).all (fun i => !anchor.testBit i || support.testBit (44-i)) = true)
+    {weight : Nat → Nat → Nat → Nat} (valid : FourTermInterval.AvailabilityCatalogue.ValidScore 90 weight)
+    (rows : Nat → List (FourTermInterval.ForwardCapped.Rule 90))
+    (checked : Fibre21.continuation weight rows anchor = true) : Obstructs support 19 :=
+  of_reflected small mapping (fun _ legal present =>
+    Fibre21.right_le_of_support legal small present valid rows checked)
+
+/-- Check a translated support against the actual 45 selected-site flags. -/
+theorem present_of_mask {s : Nat → Bool} {word support center : Nat}
+    (same : FourTermInterval.Extrema.mask s 0 45 = word) (small : support < 2^20)
+    (checked : (List.range 20).all (fun j => !support.testBit j ||
+      (decide (j < center ∧ center-1-j < 45) && word.testBit (center-1-j))) = true) :
+    ∀ j, support.testBit j = true → j < center ∧ s (center-1-j) = true := by
+  intro j on
+  have low : j < 20 := by
+    by_cases hi : j < 20
+    · exact hi
+    · have reaches := Nat.ge_two_pow_of_testBit on
+      have power := Nat.pow_le_pow_right Nat.zero_lt_two (show 20 ≤ j by omega)
+      omega
+  have found := List.all_eq_true.mp checked j (List.mem_range.mpr low)
+  rw [on] at found
+  change (decide (j < center ∧ center-1-j < 45) && word.testBit (center-1-j)) = true at found
+  obtain ⟨room, bit⟩ := Bool.and_eq_true_iff.mp found
+  obtain ⟨first, sub⟩ := of_decide_eq_true room
+  have position := FourTermInterval.Extrema.mask_testBit s 0 45 (center-1-j) sub
+  rw [same, Nat.zero_add] at position
+  exact ⟨first, position.symm.trans bit⟩
 
 private def padded (s : Nat → Bool) (i : Nat) : Bool := decide (i < 90) && s i
 
