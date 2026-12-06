@@ -52,7 +52,7 @@ for mod in roots:
     if mod == "HarmonicGuard" and ok:
         audits = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", proc.stdout)
         required = {"W866.HarmonicDoubling." + x for x in
-                    ["telescope", "orbit_contribution", "not_summable_lossRate", "sidon_doubling_losses"]}
+                    ["telescope", "orbit_at_scale", "orbit_contribution", "finite_prime_mass", "not_summable_lossRate", "sidon_doubling_losses", "sidon_finite_prime_mass"]}
         ok = {name for name, _ in audits} == required and all(
             {x.strip() for x in ax.split(",")} <= axiom_names for _, ax in audits)
         step["axioms"] = audits
