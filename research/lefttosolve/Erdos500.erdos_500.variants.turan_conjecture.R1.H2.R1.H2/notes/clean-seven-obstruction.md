@@ -30,4 +30,12 @@ The mask convention is bit b(b−1)/2+a for edge {a,b}, with a<b. Cleanliness is
 
 Run `node verification/verify-seven-obstruction.js verification/clean-seven-obstruction.json verification/clean-links-through-six.json`.
 
-The verifier rejects a reversed refutation unit, an altered clause, an altered source embedding and a missing witness edge. This packet proves one obstruction of order seven and makes no classification claim at that order. Its Boolean certificate has not yet been translated into a Lean kernel proof.
+The verifier rejects a reversed refutation unit, an altered clause, an altered source embedding and a missing witness edge. This packet proves one obstruction of order seven and makes no classification claim at that order.
+
+## A nine-quartet proof
+
+Write each bit using its three vertex indices. Fourteen faces are fixed by quartets containing the pivot. The nine remaining quartet conditions in the reduced proof involve just eight bits. In order, let \((a,b,c,d,u,v,s,t)\) denote faces 024, 034, 125, 135, 026, 036, 126, 136. Quartets 0126 and 0136 give \(u+s\ge1\) and \(v+t\ge1\). Quartets 0234 and 1235 give \(a+b\ge1\) and \(c+d\ge1\). The other five give \(a+u\le1\), \(b+v\le1\), \(s=t\), \(c+s\le1\) and \(d+t\le1\).
+
+If \(s=t=1\), both \(c\) and \(d\) vanish. If \(s=t=0\), both \(u\) and \(v\) are one and both \(a\) and \(b\) vanish. Each case contradicts one of the lower bounds. Omitting any one of the nine conditions admits a solution to the other eight. The independent replay reads the edges from the original certificate, derives all 14 forced faces, and evaluates the 256 assignments. Run `node verification/verify-seven-core.js` from the problem directory.
+
+`W390SevenObstruction.absent_on_clean_set` states the obstruction for an arbitrary uniform host and a clean subset, using membership of actual triples. `W390DeletionWitnesses.every_deletion` gives a clean uniform host with the exact punctured link for each deletion. Both modules are included in the supplementary kernel audit. Their native compilation is pending.
