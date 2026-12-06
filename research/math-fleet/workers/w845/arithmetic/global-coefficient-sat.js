@@ -142,7 +142,8 @@ function buildProblem(Solver, options) {
   const width = options.width;
   const frozenRows = options.rows === undefined ? undefined : decodeRows(options.rows);
   const fixedThrough = options.fixedThrough === undefined ? -1 : options.fixedThrough;
-  if (!Number.isInteger(horizon) || horizon < 1) throw Error("positive horizon required");
+  if (!Number.isSafeInteger(horizon) || horizon < 1) throw Error("positive horizon required");
+  if (!Number.isSafeInteger(fixedThrough) || fixedThrough < -1) throw Error("invalid frozen degree");
   if (!Number.isInteger(width) || width < 2 || width > 48) throw Error("width must be between 2 and 48");
   const solver = new Solver();
   const circuit = makeCircuit(solver);
