@@ -35,6 +35,13 @@ if selected_target:
     if selected_target not in targets:
         raise ValueError("Selected file is outside this endpoint's registered targets")
     targets = [selected_target]
+clean_fork = os.environ.get("W844_VERIFIED_FORK") == "1"
+if clean_fork:
+    manifest = json.loads((workspace / "work" / worker / "publication/twenty-endpoint-fork.json").read_bytes())
+    if manifest["head"] != os.environ["FORK_HEAD"]:
+        raise ValueError("Registered clean fork head differs from the checked-out source")
+    targets = [item["path"] for item in manifest["files"]]
+
 environment = dict(os.environ)
 environment.setdefault("OMA_FC", (workspace / "formal").as_posix())
 checker_shell = environment.get("WORKER_BASH", "bash")
@@ -122,8 +129,13 @@ for index, target in enumerate(targets):
         "accepted": accepted,
         "files": {path.name: path.read_text() for path in directory.iterdir() if path.is_file()},
     }
+    if clean_fork:
+        record["source_repository"] = "tharunekam/open-math-agents"
+        record["source_commit"] = os.environ["FORK_HEAD"]
+        record["source_path"] = target
+    receipt_directory = "/publication/clean-fork/receipts/" if clean_fork else "/verification/"
     receipt = (
-        worker + "/verification/" + pathlib.Path(target).stem
+        worker + receipt_directory + pathlib.Path(target).stem
         + "-" + os.environ["GITHUB_RUN_ID"] + "-"
         + os.environ["GITHUB_RUN_ATTEMPT"] + ".json"
     )
