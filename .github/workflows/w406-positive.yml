@@ -1384,3 +1384,150 @@ jobs:
           name: w406-priority-zero-windows-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/w406-priority-zero-results/
           if-no-files-found: warn
+
+  optimal_cutoffs:
+    if: contains(github.event.head_commit.message, '[private-optimal]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: windows-2022
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve original byte hashes and enable long paths
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Read the worker's exact mathematical statements and certificates
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w406/positive/prime61
+            research/math-fleet/workers/w406/positive/priority
+      - name: Read the original witness family and its historical numerical verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 65636a5254d440b7e5af90fe02a3531c0cb5b653
+          path: stream-source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
+      - name: Read the exact canonical checker and original prerequisite chain
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean
+      - name: Read the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Verify original 43 and all eight decoded policy rows
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          source=work/research/math-fleet/workers/w406/positive/prime61
+          donor=stream-source/research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
+          node "$source/check-optimal-cutoffs.cjs" "$donor" | tee results/nine-optima.log
+      - name: Install the previously verified native Windows compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Install the catalog Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Build the unchanged ten original reduction modules
+        run: |
+          set -euo pipefail
+          source=work/research/math-fleet/workers/w406/positive/prime61
+          python3 "$source/stage_optimal.py"
+          cd formal
+          module="$(cat ../results/last-canonical-import.txt)"
+          lake build "$module" > ../results/imports.log 2>&1 || { tail -80 ../results/imports.log; exit 1; }
+          tail -15 ../results/imports.log
+      - name: Compile and reimport the original-target implications and four-child equivalence
+        run: python3 work/research/math-fleet/workers/w406/positive/prime61/check_forced383.py "$GITHUB_WORKSPACE"
+      - name: Persist per-module commands, diagnostics and kernel axiom reports
+        if: always() && hashFiles('results/forced383-native.json') != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dest="research/math-fleet/workers/w406/positive/prime61/verification/optimal-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json"
+          python3 - "$dest" <<'PY'
+          import base64,json,os,pathlib,subprocess,sys
+          results=pathlib.Path("results")
+          files={name:(results/name).read_text(encoding="utf-8-sig") for name in
+                 ("forced383-native.json","nine-optima.log","lean-version.txt","source-hashes.json","mathlib.sha")
+                 if (results/name).is_file()}
+          receipt={"source":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"files":files}
+          data=(json.dumps(receipt,indent=2,ensure_ascii=False)+"\n").encode()
+          body={"branch":"research/math-fleet/w406","message":"Erdos1052: retain native source, commands and evidence for the necessary cutoffs","content":base64.b64encode(data).decode()}
+          target="repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+sys.argv[1]
+          response=subprocess.run(["gh","api","--method","PUT",target,"--input","-","--silent"],input=json.dumps(body),text=True)
+          if response.returncode:
+              found=subprocess.run(["gh","api",target+"?ref=research/math-fleet/w406"],text=True,capture_output=True,check=True)
+              assert base64.b64decode(json.loads(found.stdout)["content"])==data
+          PY
+      - name: Retain complete source assembly and native output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-optimal-cutoffs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
