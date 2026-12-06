@@ -42,13 +42,22 @@ function verifyFixedAssignments(leaves, primary, remainingPrimes) {
     check(trie, 0);
 }
 
+function archivedWeights(parity, conductor, receipt) {
+    const where = path.join(directory,"weighted-witness-vectors",parity+"-"+conductor+"-"+receipt.hash+".json");
+    if (!fs.existsSync(where)) return null;
+    const saved=JSON.parse(fs.readFileSync(where,"utf8")), bytes=Buffer.from(saved.weights,"base64");
+    if (saved.format!=="u16le" || saved.hash!==receipt.hash || saved.count!==receipt.N
+        || saved.p!==parity || saved.M!==conductor || bytes.length!==2*receipt.N) throw Error("bad saved integer certificate");
+    return Uint32Array.from({length:receipt.N},(_,i)=>bytes.readUInt16LE(2*i));
+}
 function replayLeaf(model, receipt) {
     const matrix = restrict(model, receipt.fixed);
     if (receipt.free !== matrix.w || receipt.N !== matrix.N || receipt.columns !== matrix.C.length) {
         throw Error("residual matrix mismatch");
     }
     const params = receipt.search ?? {rounds:18,groupLimit:12000};
-    const candidate = optimizer(matrix, {...params,noavg:true});
+    const fixedWeights=archivedWeights(p,m,receipt);
+    const candidate = fixedWeights ? {H:fixedWeights} : optimizer(matrix, {...params,noavg:true});
     const audit = certifiedCapacity(matrix, candidate.H, params.groupLimit);
     let hash = 2166136261;
     let largest = 0;
@@ -60,7 +69,8 @@ function replayLeaf(model, receipt) {
     const original = hash === receipt.hash && largest === receipt.maxWeight
         && audit.total === receipt.total && audit.capacity === receipt.capacity
         && minimum === receipt.minSurvivors;
-    if (audit.capacity !== candidate.capacity || audit.total !== candidate.total) {
+    if (fixedWeights && !original) throw Error("stored original integer certificate disagrees with its complete receipt");
+    if (!fixedWeights && (audit.capacity !== candidate.capacity || audit.total !== candidate.total)) {
         throw Error("independent integer capacity disagrees with the generated certificate");
     }
     if (audit.capacity >= audit.total || !Number.isSafeInteger(minimum) || minimum < 1) {
