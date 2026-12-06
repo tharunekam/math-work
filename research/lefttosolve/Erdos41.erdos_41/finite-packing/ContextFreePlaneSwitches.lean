@@ -40,7 +40,7 @@ theorem second_case (a b B C : Nat) (hb : 0<b) (hB : 0<B)
     have m : (0,a,B)∈r := rel.subset (by simp [l])
     simp only [r,List.mem_cons,List.not_mem_nil,or_false,Prod.mk.injEq] at m
     omega
-  · simp [l,r,secondValue,Nat.mul_add,Nat.mul_comm,Nat.add_mul,
+  · simp [l,r,secondValue,Nat.mul_add,Nat.mul_comm,
       Nat.add_comm,Nat.add_left_comm,Nat.add_assoc]
 
 end Erdos41.ContextFreePlaneSwitches
