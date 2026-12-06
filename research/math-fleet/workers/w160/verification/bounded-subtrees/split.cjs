@@ -40,7 +40,7 @@ function splitTree(id,tree,points,edges,makeRoot){
   const body=descend(tree,points,"");
   const target=body.leaves===1?"weights0":"cell"+(body.leaves-2);
   const lines=pieces.map(p=>"import "+p.name);
-  lines.push("","namespace "+namespace,"open W160TenCover","",
+  lines.push("","namespace "+namespace,"open W160TenCover","","local instance : W160TenPacket.Catalogue := ⟨#[]⟩","",
     "set_option maxRecDepth 64000","set_option maxHeartbeats 0","",""+joins.join("\n"));
   if(body.weights!==target)lines.push("def "+target+" : Array ℕ := "+body.weights,"");
   lines.push("theorem sparse_root : Good "+target+" := "+body.proof,"","end "+namespace,"");
