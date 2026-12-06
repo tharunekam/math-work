@@ -1,7 +1,7 @@
 // Enumerate arbitrary partitions from a geometric square archive, sampling
 // the four rarest remaining labels to choose a pivot. After the first board,
 // pass down only compatible candidates. Root buckets index the low eight bits.
-export function compatiblePrefixCover(input,n) {
+export function compatiblePrefixCover(input,n,probeCount=0) {
   if(!Number.isSafeInteger(n)||n<1||n>126)throw Error("requires 1..126 labels");
   const target=(1n<<BigInt(n))-1n, masks=[...new Set(input)].filter(m=>m>0n&&m<=target);
   const words=Array.from({length:4},()=>new Uint32Array(masks.length));
@@ -15,6 +15,31 @@ export function compatiblePrefixCover(input,n) {
   }
   const rank=Array.from({length:n},(_,i)=>i).sort((a,b)=>freq[a]-freq[b]);
   const [a,b,c,d]=words, memo=new Set(),trail=[];
+  const probes=rank.slice(0,probeCount).map(j=>{
+    const rowBits=words[Math.floor(j/32)], bit=1<<(j%32);
+    const buckets=Array.from({length:256},()=>[]);
+    for(let i=0;i<masks.length;i++)if(rowBits[i]&bit)buckets[a[i]&255].push(i);
+    return {j,bit,buckets};
+  });
+  let tested=0,probeComparisons=0,probeCuts=0;
+  function hasSupport(remaining,blocked) {
+    for(const p of probes){
+      if(!(remaining&(1n<<BigInt(p.j))))continue;
+      let found=false;tested++;
+      const free=255^(blocked[0]&255);
+      for(let z=free;;z=(z-1)&free){
+        for(const i of p.buckets[z]){
+          probeComparisons++;
+          if(!((a[i]&blocked[0])||(b[i]&blocked[1])||(c[i]&blocked[2])||(d[i]&blocked[3]))){
+            found=true;break;
+          }
+        }
+        if(found||!z)break;
+      }
+      if(!found){probeCuts++;return false;}
+    }
+    return true;
+  }
   let nodes=0,comparisons=0;
   function solve(need,available,root) {
     nodes++;
@@ -36,6 +61,8 @@ export function compatiblePrefixCover(input,n) {
       if(!best||options.length<best.length)best=options;
       if(best.length===1||++selected===4)break;
     }
+    const outside=target^need;
+    const blocked=[0,1,2,3].map(w=>Number((outside>>BigInt(32*w))&4294967295n));
     for(const i of best){
       const next=need^masks[i];
       if(memo.has(next))continue;
@@ -43,6 +70,10 @@ export function compatiblePrefixCover(input,n) {
         trail.push(i);if(next)trail.push(known.get(next));return true;
       }
       const lo=a[i],hi=b[i],u=c[i],v=d[i],candidates=[];
+      if(probes.length && (root||available.length>4096) && !hasSupport(next,
+          [lo|blocked[0],hi|blocked[1],u|blocked[2],v|blocked[3]])){
+        memo.add(next);continue;
+      }
       let aUnion=0,bUnion=0,cUnion=0,dUnion=0;
       function collect(rows){
         comparisons+=rows.length;
@@ -67,6 +98,6 @@ export function compatiblePrefixCover(input,n) {
   const found=solve(target,null,true), chosen=trail.map(i=>masks[i]);
   if(found&&(chosen.length<2||chosen.reduce((r,m)=>{if(r&m)throw Error("overlap");return r|m;},0n)!==target))
     throw Error("Invalid square partition");
-  return {prefix:n,catalogued:masks.length,nodes,comparisons,memo:memo.size,
+  return {prefix:n,catalogued:masks.length,nodes,comparisons,memo:memo.size,probeComparisons,probeCuts,tested,
     status:found?"WITNESS":"EXHAUSTED",witness:chosen.map(m=>m.toString(16))};
 }
