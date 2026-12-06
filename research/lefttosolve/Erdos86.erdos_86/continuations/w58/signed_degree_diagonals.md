@@ -65,6 +65,32 @@ The membership of \(X\) can depend on the whole graph.
 
 For example, in the limiting regime of (2) put \(\eta=\mu^3/2\). The vertices with \(s\le-\eta\) carry total deficit at least \(\mathbb E s_- -\eta\). Pick the shore carrying at least half that amount and apply (3). The lower limit of the fraction of empty squares having two opposite corners with \(s\le-\eta\) is at least \(\mu^6/4\). Applying (3) to \(s\ge\mu/2\) on the better shore also gives a lower bound \(\mu^2/4\) for the fraction of empty squares with two such high corners. The two quantitative conclusions mark different events; the estimates do not assert that one square has both pairs.
 
+## Upper and lower degree tails
+
+Fix \(0\le\ell<h<1\). Mark \(X=\{s\ge h\}\), \(L=\{s\le-\ell\}\), and let \(m_h=\mathbb E[s\mathbf1_X]\), \(\alpha_h=\Pr(X)\). Summing (3) on the two shores shows that the number of \(X\)-to-\(X\) empty diagonals divided by the total number \(F\) of squares is at least
+\[
+     \frac{2n}{n-1}m_h^2-\frac{2\alpha_h}{n-1}-2z.                       \tag{5}
+\]
+Here an empty square may supply one diagonal on each shore.
+
+Call one of these diagonals bad when both other corners lie outside \(L\). If \(t=ns\), the four corner values of \(t\) then sum to more than \(2n(h-\ell)\). Above an empty face \(f\), let \(a_{f,k}\) count the four retained rungs on a transverse axis \(k\). The exact corner identity gives \(\sum_{x\in f}t(x)=-8+2\sum_{k}(a_{f,k}-2)\). The positive excess budget summed over all empty faces is at most \(2(n-2)Fz\), by equation (4) in *empty_square_degree_variation.md*. Thus there are at most \(4(n-2)Fz/[n(h-\ell)+4]\) bad diagonals, allowing two per square.
+
+For each remaining diagonal choose an \(L\)-corner among its two other corners. Its edges to the two marked endpoints are both missing. Each fixed missing \(X\)-to-\(L\) edge, with high endpoint \(x\), can be charged at most \(n-d(x)-1\) times: the other missing direction at \(x\) determines the square. There are at most \((nN/2)\mathbb E[(1-s)\mathbf1_L]\) possible missing edges with low endpoint. Consequently (5) implies
+\[
+ \frac{2n}{n-1}m_h^2-\frac{2\alpha_h}{n-1}-2z
+ \ \le\ \frac{(n(1-h)-2)_+}{n-1}\,
+            \mathbb E[(1-s)\mathbf1_L]
+          +\frac{4(n-2)z}{n(h-\ell)+4}.                                 \tag{6}
+\]
+This derivation counts every missing edge to the low corner once for each of the two endpoints of the marked diagonal.
+
+If \(z\to0\), every weak limit \(S\) of \(s\) satisfies for \(0<h<1\)
+\[
+ (1-h)\,\mathbb E[(1-S)\mathbf1_{\{S\le-h\}}]\ \ge\
+      2\bigl(\mathbb E[S\mathbf1_{\{S\ge h\}}]\bigr)^2 .                  \tag{7}
+\]
+Take continuity thresholds \(h'<h\), \(\ell<h'\) tending up to \(h\) in (6). Bounded convergence includes both endpoint atoms. The inequality forces \(\Pr(S=1)=0\), and the essential positive endpoint cannot exceed the magnitude of the essential negative endpoint. In particular \(\Pr(S\le-h)\ge(\mathbb E[S\mathbf1_{\{S\ge h\}}])^2/(1-h)\).
+
 ## Variation of the magnitude of the degree
 
 There is an exact alternative if \(h=0\) throughout the cube and \(|t|\) is a constant \(k\). The squared adjacency identity at the all-one vector shows that \(\mathbb E(n+2b)=\mathbb Et^2=k^2>0\). Averaging (1) over the two shores gives \(\mathbb E[k^2/(n+2b)]\le1\). By the equality condition for the arithmetic and harmonic means, \(n+2b(x)=k^2\) at every vertex. If \(b=0\), then \(k^2=n\). If there is an empty square, the graph is actually regular of degree \((n-k)/2\). Indeed \(At=A^2\mathbf1=k^2\mathbf1\), and every diagonal vertex has the same \(B\)-degree \(b=(k^2-n)/2>0\). Consequently

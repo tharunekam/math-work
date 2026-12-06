@@ -42,6 +42,10 @@ SATURATION_PINS = {
         "b0346824f4c661b45e8926fbc9bd46cf375cb3d4",
     "research/math-fleet/workers/w58/no_two/SaturatedThroughNine.lean":
         "f82f14407d327cf4df2fa8d3dda32a38a3474920",
+    "research/math-fleet/workers/w58/no_two/HarmonicDegree.lean":
+        "6dc219a42d8c118ace2c99915880c0c6a49a4abf",
+    "research/math-fleet/workers/w58/no_two/CubeDegreeDiagonal.lean":
+        "7aefc002e245251608724b1a8b1ad44c548280e1",
 }
 
 TRANCHES = {"incidence": INCIDENCE_PINS, "saturation": SATURATION_PINS}

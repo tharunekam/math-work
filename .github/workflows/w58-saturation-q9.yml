@@ -1,4 +1,4 @@
-name: W58 saturated cube coverage through dimension nine
+name: W58 cube degree bounds and saturation through dimension nine
 
 on:
   push:
@@ -66,7 +66,7 @@ jobs:
           python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/no_two_kernel.py cache
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
-      - name: Compile the cube identities, detour bounds and coverage theorem
+      - name: Compile the cube identities, detour bounds and harmonic degree theorem
         shell: pwsh
         run: |
           python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/no_two_kernel.py check

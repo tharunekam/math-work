@@ -421,3 +421,9 @@ The remaining three source repairs address the exact SignedBlocks, CyclicBranchP
 ## Signed degree on marked empty diagonals, 2026-12-06T02:53Z
 
 For every square-free cube, the harmonic signed-degree bound on each shore weighs t² by 1/(n+2b+2h), where b and h count incident empty and two-edge squares. On any sequence with z→0 and positive limiting signed density μ, the normalized deficit has a subsequential limit L only if L≥(μ+L)³. The absolute signed degree has limiting variance at least μ⁴/4. In the exact no-two, constant-magnitude case, one empty square forces regularity at the negative signed degree. These results do not require extremality. The full proofs and marked-diagonal inequality are in `signed_degree_diagonals.md`; direct integer checks covered 2,921 graphs and 94,068 marked energy identities. The generic Lean matrix envelope has source only, pending a pinned run. The unrestricted density theorem still has one gap.
+
+## Canonical harmonic degree and opposite degree tails, 2026-12-06T03:01Z
+
+The complete canonical Lean source counts the two signed paths across every square and handles free graphs with two-edge squares. It proves the reciprocal-weighted norm inequality for arbitrary vertex data and the actual degree statement on either choice of parity shore. The shared checker at 9eedbda4cea5ab9a5ea908e5502fedc75f8f8a96 tests those sources with all predecessors. The earlier Q9 theorem is included. Pinned run 47601056914 has no verdict yet.
+
+The finite degree-tail comparison charges two distinct missing edges from high-to-high empty diagonals to low corners. In every rare-two-edge weak limit, (1−h) E[(1−S)1_{S≤−h}]≥2(E[S1_{S≥h}])² for 0<h<1. The integer replay added 8,758 threshold-pair checks. The exact root still has one unresolved proof. The upstream main commit eda89cc77af9947ac29d92c90bea2a95eb3a31bc has no proof history at the root target path; the inspected batch PRs concern descendants.

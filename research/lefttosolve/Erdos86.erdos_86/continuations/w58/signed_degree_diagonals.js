@@ -23,7 +23,7 @@ function cube(n) {
 function assert(ok,detail){ if(!ok) throw Error(detail); }
 function gcd(a,b){ while(b){ const c=a%b; a=b; b=c; } return a; }
 const counts={legal:0,harmonicShoreBounds:0,cubicBounds:0,markedEnergyIdentities:0,
-  markedSquareBounds:0,degreeParityIdentities:0,constantMagnitudeNoTwo:0,constantMagnitudeWithEmpty:0};
+  markedSquareBounds:0,degreeParityIdentities:0,constantMagnitudeNoTwo:0,constantMagnitudeWithEmpty:0,tailComparisons:0};
 function inspect(c,mask) {
   const {N,n,edges,faces,parity}=c;
   const bit=edges.map((_,k)=>Number((mask>>BigInt(k))&1n));
@@ -58,6 +58,13 @@ function inspect(c,mask) {
   const right=plus**3n-BigInt(n)*scale*plus+4n*scale*BigInt(bsum)
       -16n*BigInt(n-1)*scale*BigInt(E2);
   assert(left>=right,'cubic negative-degree moment');counts.cubicBounds++;
+  for(let a=1;a<n;a++)for(let l=0;l<a;l++){
+    const high=t.filter(v=>v>=a), hs=sum(high);
+    const low=sum(t.filter(v=>v<=-l).map(v=>n-v)), gap=a-l+4;
+    const lower=(2*hs*hs-2*n*N*high.length-16*E2*N)*gap;
+    const upper=Math.max(0,n-a-2)*N*low*gap+32*(n-2)*E2*N;
+    assert(lower<=upper,'marked opposite degree tails');counts.tailComparisons++;
+  }
   for(let shore=0;shore<=1;shore++){
     const side=t.map((_,x)=>x).filter(x=>parity[x]===shore);
     const den=side.map(x=>BigInt(n+2*(b[x]+h[x])));
