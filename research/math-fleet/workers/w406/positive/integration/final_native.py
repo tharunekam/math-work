@@ -123,7 +123,8 @@ def run_checker(work, phase, phases):
         raise ValueError("Previous native phase has unarchived diagnostics")
     try:
         command = [sys.executable, str(checker), "check", str(work)]
-        process = subprocess.Popen(command)
+        checker_env = {key: value for key, value in os.environ.items() if key not in {"GH_TOKEN", "GITHUB_TOKEN"}}
+        process = subprocess.Popen(command, env=checker_env)
         saved = 0
         while True:
             try:
