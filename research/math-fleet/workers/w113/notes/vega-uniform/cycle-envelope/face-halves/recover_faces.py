@@ -86,7 +86,9 @@ def main():
     native = module('native_original_checker', ROOT / 'evidence' / WORKER / 'notes/vega-deletions/frontier/check_frontier.py')
     assert native.sha(Path(it.__file__)) == '125a4ff753a89f49087c1fa50262edbce35f639986269f57b659abc3b5f904fc'
     native.OUT = OUT
-    env = native.restore_runtime(it)
+    runtime = ROOT / 'repair' / WORKER / 'checks/native-runtime-preservation/restore_verified_runtime.py'
+    assert native.sha(runtime) == 'ada8b001dcb0a9ec00e4f39b109b3f9818fc7506b121ee7da47334d5b6ad87de'
+    env = module('authenticated_native_runtime', runtime).restore_verified_runtime(native, it)
     original_req = read(CONTROL / PART / 'sparse-face-request.json')
     assert it.FORMAL_REV == original_req['formal'] and rt.MATHLIB == it.MATHLIB == original_req['mathlib']
     assert native.sha(FORMAL / 'H1Bridge.lean') == original_req['registered_source_sha256']
