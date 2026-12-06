@@ -1,4 +1,4 @@
-name: Prove the complete size-40 bound on 66 nonempty population-21 classes
+name: Prove the complete size-40 bound on 114 nonempty population-21 classes
 on:
   push:
     branches: [research/math-fleet/w382]
@@ -6,6 +6,8 @@ on:
       - '.github/workflows/w382-closed-front21.yml'
       - 'research/math-fleet/workers/w382/boundary/ClosedFront21.lean'
       - 'research/math-fleet/workers/w382/boundary/check_closed_front21.py'
+      - 'research/math-fleet/workers/w382/boundary/check_front_deletions.py'
+      - 'research/math-fleet/workers/w382/boundary/front-deletion-trees.json'
       - 'research/math-fleet/workers/w382/boundary/closed-front21.json'
 concurrency:
   group: w382-closed-front21
@@ -61,7 +63,7 @@ jobs:
           "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           & $compiler --version
           if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
-      - name: Prove all 66 fibre bounds using the original projected proofs
+      - name: Prove all 114 fibre bounds using the original projected proofs
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -75,6 +77,7 @@ jobs:
           name: closed-front21-${{ github.sha }}
           path: |
             build/ClosedFront21*
+            build/DeletedFront21*
             build/AuditClosedFront21*
             build/closed-front21-receipt.json
             build/*.command
