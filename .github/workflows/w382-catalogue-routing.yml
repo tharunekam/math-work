@@ -1,0 +1,77 @@
+name: Verify the exact reindexing between the two 265779-word population-22 proofs
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-catalogue-routing.yml'
+      - 'research/math-fleet/workers/w382/joins/CatalogueRouting.lean'
+      - 'research/math-fleet/workers/w382/joins/check_catalogue_routing.py'
+      - 'research/math-fleet/workers/w382/forest/full22-plan.json'
+      - 'research/math-fleet/workers/w382/census/census22_slices.py'
+concurrency:
+  group: w382-catalogue-routing
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    timeout-minutes: 360
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/joins
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the native compiler archive and pinned source heads
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git -C current rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'worker head mismatch' }
+          if ((git -C prior rev-parse HEAD).Trim() -ne 'ea256c557a19175ef7970286c71faa34f7479641') { throw 'prior head mismatch' }
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          & $compiler --version
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+      - name: Check membership routing for every physical word
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python current/research/math-fleet/workers/w382/joins/check_catalogue_routing.py build prior/research/math-fleet/workers/w128 "$env:W382_LEAN"
+          if ($LASTEXITCODE -ne 0) { throw 'catalogue reindexing failed' }
+      - name: Preserve the exact commands, proof source, and axiom reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: population22-catalogue-reindexing-${{ github.sha }}
+          path: |
+            build/CatalogueRout*
+            build/catalogue-routing.json
+            build/*.command
+            build/*.log
+            build/*.jsonl
+          retention-days: 30
