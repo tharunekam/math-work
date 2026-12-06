@@ -28,14 +28,15 @@ private theorem internal_expression {n s k : ℕ} (hs : 2 ≤ s) (hn : 0<n) (hsn
 theorem fixed_sector_value {n s k : ℕ} (hs : 2 ≤ s) (hn : 0<n) (hsn : s∣n)
     (row : 2*k ≤ s) (r : ℝ) :
     (fixedSector n s k).magnitude (zeta n) (r:ℂ) = ((sqChord s 0 1 1 k : ℝ):ℂ) := by
-  change (0:ℂ)*(r:ℂ)^2+0*(r:ℂ)+(chord (2*n) (2*k*(n/s))).value (zeta n) = _
-  rw [internal_expression hs hn hsn row]
-  ring
+  change ((0:ℤ):ℂ)*(r:ℂ)^2+((0:ℤ):ℂ)*(r:ℂ)+(chord (2*n) (2*k*(n/s))).value (zeta n) = _
+  simp only [Int.cast_zero,zero_mul,zero_add]
+  exact internal_expression hs hn hsn row
 
 theorem variable_sector_value {n s k : ℕ} (hs : 2 ≤ s) (hn : 0<n) (hsn : s∣n)
     (row : 2*k ≤ s) (r : ℝ) :
     (variableSector n s k).magnitude (zeta n) (r:ℂ) = ((sqChord s 0 r r k : ℝ):ℂ) := by
-  change (chord (2*n) (2*k*(n/s))).value (zeta n)*(r:ℂ)^2+0*(r:ℂ)+0 = _
+  change (chord (2*n) (2*k*(n/s))).value (zeta n)*(r:ℂ)^2+((0:ℤ):ℂ)*(r:ℂ)+((0:ℤ):ℂ) = _
+  simp only [Int.cast_zero,zero_mul,add_zero]
   rw [internal_expression hs hn hsn row]
   unfold sqChord
   push_cast
@@ -46,7 +47,8 @@ theorem cross_sector_value {n m p j : ℕ} (hn : 2 ≤ n) (hp : p ≤ 1) (row : 
   have h := Erdos132.RegularChordExpression.cross_term (n := n) (p := p) (k := j) hn hp
     (by omega) r 1
   rw [exponent_at_row hn hp row] at h
-  change (1:ℂ)*(r:ℂ)^2+((0:ℂ)-(doubledCosine n (2*j+p)).value (zeta n))*(r:ℂ)+1 = _
+  change ((1:ℤ):ℂ)*(r:ℂ)^2+(((0:ℤ):ℂ)-(doubledCosine n (2*j+p)).value (zeta n))*(r:ℂ)+((1:ℤ):ℂ) = _
+  simp only [Int.cast_zero,Int.cast_one]
   rw [h]
   push_cast
   ring
