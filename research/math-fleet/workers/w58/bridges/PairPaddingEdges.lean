@@ -22,18 +22,28 @@ theorem graph_edges {n : ℕ} (H : Rail → SimpleGraph (Cube n)) (color : Cube 
       _ = ∑ p : Cube n × Rail, (H p.2).degree p.1 :=
         (rails n).sum_comp (fun p => (H p.2).degree p.1)
       _ = _ := by rw [Fintype.sum_prod_type, Finset.sum_comm]
-  have hhand := sum_degree_eq_twice_ncard (graph H color)
   have ord : Fintype.card (Cube (n+2)) = 2^(n+2) := by simp [Fintype.card_pi]
-  simp only [graph_degree, sum_add_distrib, sum_const, card_univ, ord, nsmul_eq_mul, mul_one,
-    hsum, sum_degree_eq_twice_ncard, ← mul_sum] at hhand
+  have hhand : 2 * (graph H color).edgeSet.ncard =
+      (∑ y : Rail, ∑ x : Cube n, (H y).degree x) + 2^(n+2) := by
+    calc
+      _ = ∑ v : Cube (n+2), (graph H color).degree v :=
+        (sum_degree_eq_twice_ncard (graph H color)).symm
+      _ = _ := by
+        simp only [graph_degree, sum_add_distrib, sum_const, card_univ, ord,
+          nsmul_eq_mul, mul_one, hsum]
+  have layers : (∑ y : Rail, ∑ x : Cube n, (H y).degree x) =
+      2 * ∑ y : Rail, (H y).edgeSet.ncard := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun y _ => sum_degree_eq_twice_ncard (H y))
   have hp : (2 : ℕ)^(n+2) = 2*2^(n+1) := by
     rw [pow_succ, Nat.mul_comm]
+  rw [layers, hp] at hhand
   omega
 
 theorem graph_edges_repeat {n : ℕ} (H : SimpleGraph (Cube n)) (color : Cube n → Bool) :
     (graph (fun _ => H) color).edgeSet.ncard = 4*H.edgeSet.ncard + 2^(n+1) := by
   rw [graph_edges]
-  simp [Rail, nsmul_eq_mul]
+  simp [Rail]
 
 theorem graph_excess_repeat {n : ℕ} (hn : 0 < n) (H : SimpleGraph (Cube n)) :
     excess (graph (fun _ => H) parity) = (n : ℝ)/((n : ℝ)+2) * excess H := by
@@ -50,7 +60,8 @@ theorem graph_excess_repeat {n : ℕ} (hn : 0 < n) (H : SimpleGraph (Cube n)) :
   rw [graph_edges_repeat, hsub]
   push_cast
   rw [hp]
-  field_simp [hn'.ne', hd, hw] <;> ring
+  field_simp [hn'.ne', hd, hw]
+  ring
 
 end MathFleet.W58.CanonicalPairPadding
 

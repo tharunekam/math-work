@@ -455,3 +455,7 @@ The exact upstream baseline compiled. The existing CubeSatQ4 predecessor failed 
 ## Strict degree gap on every radius-two ball
 
 The exact one-neighborhood bound is no longer asymptotically attainable even locally at radius two. For n ≥ 100,000, every geometric radius-two ball in every square-free cube contains a vertex of degree < (2/3−1/100,000)n. The proof bounds bidirected singleton triangles by missing-edge slack, then counts the degree loss on transverse pair sites in two disjoint families. Ten exact rational checks verify the constants; the finite identities were independently evaluated at every root of every square-free cube through dimension three and six explicit four-cube examples. The proof concerns a prescribed ball, does not assert a sharp radius-two threshold, and does not settle the unrestricted half-density problem. See [the complete argument](radius_two_gap.md).
+
+## Replacement and four-layer padding: pinned diagnostics and repairs
+
+Run 47578704337 checked the canonical graph and vacancy polynomial, but three direct modules failed. RowReplacementEdges now splits on the shared color proposition instead of treating the two decidability instances as definitionally equal. PairPaddingEdges explicitly applies both handshake identities, and PairPaddingVacancies transports the two old-direction inequalities. The raw log and catalogue of acceptable/rejected axiom lists are archived. The main theorem remains open (one `sorry`); repaired modules await a pinned rerun.
