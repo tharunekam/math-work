@@ -19,12 +19,15 @@ private theorem shift_free {n w s m : Nat} {color : Bool} {g : Nat → Bool}
   intro j
   simpa only [Nat.add_assoc] using mono j
 
-private theorem shift_count (g : Nat → Bool) (s w : Nat) :
+private theorem fringe_shift_count (g : Nat → Bool) (s w : Nat) :
     Green17FirstZero.population g (s+w)=Green17FirstZero.population g s+
       Green17FirstZero.population (fun i=>g (s+i)) w := by
   induction w with
   | zero => simp [Green17FirstZero.population]
-  | succ w ih => simp only [Nat.add_succ,Green17FirstZero.population,ih,Nat.add_assoc]
+  | succ w ih =>
+    change Green17FirstZero.population g (s+w)+(if g (s+w) then 1 else 0) =
+      Green17FirstZero.population g s+(Green17FirstZero.population (fun i=>g (s+i)) w+(if g (s+w) then 1 else 0))
+    rw [ih,Nat.add_assoc]
 
 theorem thirteen_from_fringes (corner : source.Unsat)
     (capEleven : DiameterRule 11 121) (capTwelve : DiameterRule 12 132)
@@ -62,7 +65,7 @@ theorem thirteen_from_fringes (corner : source.Unsat)
   have p : h (a-s)=true := by simpa only [h,show s+(a-s)=a by omega] using ra
   have q : h (b-s)=true := by simpa only [h,show s+(b-s)=b by omega] using rb
   have limit:=monotone_population g fit
-  rw [shift_count g s 139] at limit
+  rw [fringe_shift_count g s 139] at limit
   have exactCount : Green17FirstZero.population h 139=12 := by
     by_contra unequal
     have hi : Green17FirstZero.population h 139≤11 := by

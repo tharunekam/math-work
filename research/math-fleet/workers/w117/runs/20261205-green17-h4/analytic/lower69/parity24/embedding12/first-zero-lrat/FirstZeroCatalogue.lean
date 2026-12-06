@@ -18,7 +18,10 @@ private theorem pop_add (g : Nat → Bool) (s w : Nat) :
     population g (s+w)=population g s+count g s w := by
   induction w with
   | zero => simp [count]
-  | succ n ih => simp only [Nat.add_succ,population,count,ih,Nat.add_assoc]
+  | succ n ih =>
+    change population g (s+n)+(if g (s+n) then 1 else 0) =
+      population g s+(count g s n+(if g (s+n) then 1 else 0))
+    rw [ih,Nat.add_assoc]
 
 private theorem pop_mono (g : Nat → Bool) : Monotone (population g) := by
   apply monotone_nat_of_le_succ
@@ -69,7 +72,7 @@ theorem free_blue {g : Nat → Bool} (loc : Local g) : Free g 16 false := by
 
 theorem block_real {g : Nat → Bool} {p : List Nat}
     (fit : ∀i∈p,i<139) (bad : ¬∀i∈p,g i=true) : meets g (block p) := by
-  push_neg at bad
+  push Not at bad
   obtain ⟨i,mem,miss⟩:=bad
   have zero : g i=false := by cases e:g i <;> simp_all
   exact List.any_eq_true.mpr ⟨neg (.cell i),List.mem_map.mpr ⟨i,mem,rfl⟩,
@@ -92,18 +95,21 @@ private theorem context_real {g : Nat → Bool} {second : Nat}
     (b16 : ¬∀i∈pattern16,g i=true) (b17 : ¬∀i∈pattern17,g i=true) :
     ∀c∈context second, meets g c := by
   intro c h
-  simp only [context,List.mem_append,List.mem_cons,List.not_mem_nil,or_false] at h
-  rcases h with hs|hp|hr|hb
-  · have hi : ¬13≤population g 139 := by omega
-    have bot : read g (address .bot)=false := rfl
-    have top : read g (address .top)=true := rfl
-    rcases hs with rfl|rfl|rfl|rfl|rfl <;>
-      simp [meets,pos,neg,top,bot,read_cell,read_count,hi,left,last]
-  · obtain ⟨i,hm,rfl⟩:=List.mem_map.mp hp
-    have hlt:=List.mem_range.mp hm
-    simp [meets,neg,read_cell g (show i+1<139 by omega),prior (i+1) (by omega) (by omega)]
-  · subst c
-    simp [meets,pos,read_cell g (show second<139 by omega),red]
+  rcases List.mem_append.mp h with earlier|hb
+  · rcases List.mem_append.mp earlier with before|hr
+    · rcases List.mem_append.mp before with hs|hp
+      · have hi : ¬13≤population g 139 := by omega
+        have bot : read g (address .bot)=false := rfl
+        have top : read g (address .top)=true := rfl
+        simp only [List.mem_cons,List.not_mem_nil,or_false] at hs
+        rcases hs with rfl|rfl|rfl|rfl|rfl <;>
+          simp [meets,pos,neg,top,bot,read_cell,read_count,hi,left,last]
+      · obtain ⟨i,hm,rfl⟩:=List.mem_map.mp hp
+        have hlt:=List.mem_range.mp hm
+        simp [meets,neg,read_cell g (show i+1<139 by omega),prior (i+1) (by omega) (by omega)]
+    · have eqn := List.mem_singleton.mp hr
+      subst c
+      simp [meets,pos,read_cell g (show second<139 by omega),red]
   · split at hb
     · simp only [List.mem_singleton] at hb
       subst c
@@ -131,12 +137,11 @@ theorem catalogue_red_sets (numeric : ∀j : Nat,1≤j → j≤17 → (source j 
     cases e:g i with
     | false => rfl
     | true =>
-      have le := Nat.find_min' ex (m:=i) ⟨by omega,by omega,e⟩
-      change second≤i at le
+      have le : second ≤ i := Nat.find_min' ex (m:=i) ⟨by omega,by omega,e⟩
       omega
   have good := realize g second true (by
     intro c hc
-    simp [symbolic] at hc
+    simp [symbolic,or_assoc] at hc
     rcases hc with hr|hb|hs|hw|he
     · exact geometry_meets (by simpa using free_red loc) hr
     · exact geometry_meets (by simpa using free_blue loc) hb

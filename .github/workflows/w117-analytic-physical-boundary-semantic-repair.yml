@@ -90,11 +90,26 @@ jobs:
           cp "$region"/{BoundaryRaw,BoundaryMeaning,BoundaryParities,CornerTree,BoundaryTransfer}.lean .
           function compile() {
             local m="$1"
-            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log";return 1; }
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -DmaxHeartbeats=0 -DmaxRecDepth=100000 -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log";return 1; }
             if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log";then return 1;fi
             sha256sum "$m.lean" "$m.olean" >> "$root/results/semantic-sha256.txt"
           }
-          for m in Affine138 Three62 Embed12Rules Embed12Tree CornerTree Catalogue26 FirstZeroRaw FirstZeroMeaning FirstZeroCatalogue BoundaryRaw BoundaryMeaning BoundaryParities BoundaryTransfer;do compile "$m";done
+          cp "$region"/../first-zero-lrat/{FirstWidthRaw,FirstWidthMeaning,AdjacentThreshold}.lean .
+          cp "$region"/{SharpIntervalRaw,SharpIntervalMeaning,Exact84,ExactFringeThreshold}.lean .
+          for m in Affine138 Three62 Embed12Rules Embed12Tree CornerTree Catalogue26 FirstZeroRaw FirstZeroMeaning;do compile "$m";done
+          rc=0
+          (
+            set -e
+            curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15983624259/zip -o "$RUNNER_TEMP/width84-direct.zip"
+            printf '%s  %s\n' ab892803a68476126a37a04973857c608350118e9b0a3e20876f839c6fe45eb4 "$RUNNER_TEMP/width84-direct.zip" | sha256sum -c -
+            unzip -p "$RUNNER_TEMP/width84-direct.zip" full-physical-direct.tar.xz | tar -xJf - --wildcards '*.olean'
+            for m in FirstWidthRaw FirstWidthMeaning AdjacentThreshold SharpIntervalRaw SharpIntervalMeaning Exact84;do compile "$m" || exit 1;done
+            cat "$root/results/Exact84.log"
+            tar -cJf "$root/results/exact-84-source-object.tar.xz" Exact84.lean Exact84.olean SharpIntervalMeaning.lean SharpIntervalMeaning.olean
+          ) || rc=1
+          for m in FirstZeroCatalogue BoundaryRaw BoundaryMeaning BoundaryParities BoundaryTransfer;do compile "$m" || exit 1;done
+          if [ -f AdjacentThreshold.olean ];then compile ExactFringeThreshold || rc=1;fi
+          test "$rc" -eq 0
           grep -F 'opposite_from_sparse' "$root/results/BoundaryTransfer.log"
           tar -c -I 'xz -2 -T2' -f "$root/results/physical-boundary-objects.tar.xz" CornerTree.* BoundaryRaw.* BoundaryMeaning.* BoundaryParities.* BoundaryTransfer.*
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

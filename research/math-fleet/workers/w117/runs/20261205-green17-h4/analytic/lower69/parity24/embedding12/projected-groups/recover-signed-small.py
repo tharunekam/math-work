@@ -1,7 +1,7 @@
 """Copy the exact authenticated checker archives to the durable branch through content-addressed chunks."""
 import base64,hashlib,io,json,os,urllib.request,zipfile
 from pathlib import Path
-spec=json.loads("[{\"id\":15977014850,\"sha\":\"eb4e55a4dbce106eecf46da887c9e735c088ba74800e5172c174f897872ceead\",\"bytes\":107205},{\"id\":15973508273,\"sha\":\"854b112dbcdb780ef05712cdf904d6c0cbc0303a2e1b33537a8a1d15c48e4a69\",\"bytes\":5403},{\"id\":15971266857,\"sha\":\"b233a80aee18e4976f22c2170da1ac0467b72247f787bcb6485f4eba8ad4b616\",\"bytes\":374732}]")
+spec=[{"id":15981576585,"sha":"87ace47be121a1ca5258c8be7d9fd6f2b92e00d07d5ac936d8feb674855233b5","bytes":616410}]
 for row in spec:
     url='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/artifacts/'+str(row['id'])+'/zip'
     req=urllib.request.Request(url,headers={'Accept':'application/vnd.github+json','User-Agent':'green17-original-signed'})
