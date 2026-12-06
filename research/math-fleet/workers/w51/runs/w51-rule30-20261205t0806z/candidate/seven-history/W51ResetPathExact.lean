@@ -8,16 +8,16 @@ open W51.SevenHistory W51.BlackPairDelay W51.MovingPair W51.MovingPairGrowth
 
 def Agree (k a b : Nat) : Prop := ∀ i, i<k → a.testBit i=b.testBit i
 
-private theorem mod_agree (k a : Nat) : Agree k (a%2^k) a := by
+theorem mod_agree (k a : Nat) : Agree k (a%2^k) a := by
   intro i hi
   rw [Nat.testBit_mod_two_pow,decide_eq_true hi,Bool.true_and]
 
-private theorem agree_of_mod {k a b : Nat} (same : a%2^k=b%2^k) : Agree k a b := by
+theorem agree_of_mod {k a b : Nat} (same : a%2^k=b%2^k) : Agree k a b := by
   intro i hi
   exact (mod_agree k a i hi).symm.trans
     ((congrArg (fun v : Nat => v.testBit i) same).trans (mod_agree k b i hi))
 
-private theorem mod_of_agree {k a b : Nat} (same : Agree k a b) : a%2^k=b%2^k := by
+theorem mod_of_agree {k a b : Nat} (same : Agree k a b) : a%2^k=b%2^k := by
   apply Nat.eq_of_testBit_eq
   intro i
   rw [Nat.testBit_mod_two_pow,Nat.testBit_mod_two_pow]
@@ -26,7 +26,7 @@ private theorem mod_of_agree {k a b : Nat} (same : Agree k a b) : a%2^k=b%2^k :=
     exact same i inside
   · simp [inside]
 
-private theorem delay_of_agree {a b : Nat} (same : Agree 7 a b) : delay a=delay b := by
+theorem delay_of_agree {a b : Nat} (same : Agree 7 a b) : delay a=delay b := by
   have eq : a%128=b%128 := mod_of_agree same
   exact (delay_mod a).trans ((congrArg delay eq).trans (delay_mod b).symm)
 
@@ -46,7 +46,7 @@ def orbit (word : Nat) : Nat → Nat
 theorem orbit_edge (w word i : Nat) : Edge w (orbit word i) (orbit word (i+1)) :=
   ⟨orbit word i,fun _ _ => rfl,fun _ _ => rfl⟩
 
-private theorem orbit_shift (word j : Nat) : orbit (reset word) j=orbit word (j+1) := by
+theorem orbit_shift (word j : Nat) : orbit (reset word) j=orbit word (j+1) := by
   induction j with
   | zero => rfl
   | succ j ih => exact congrArg reset ih
@@ -169,6 +169,11 @@ theorem physical_arrival (n : Nat) (s : Nat → Int → Bool) (update : Evolves 
       rw [arrival,elapsed,←physical_delays n s update A c wall j (by omega),ih (by omega),Nat.add_assoc]
   exact go (n+1) (Nat.le_refl _)
 
+#print axioms mod_agree
+#print axioms agree_of_mod
+#print axioms mod_of_agree
+#print axioms delay_of_agree
+#print axioms orbit_shift
 #print axioms reset_precise
 #print axioms Edge
 #print axioms orbit
