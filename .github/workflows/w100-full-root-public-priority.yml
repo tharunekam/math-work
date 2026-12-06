@@ -9,9 +9,14 @@ permissions:
 jobs:
   audit:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: macos-15
+    runs-on: windows-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
     steps:
+      - name: Preserve exact source bytes
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
@@ -20,13 +25,98 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/full-root-f10/
-      - name: Read the canonical proof and live signed submission queues
+      - name: Inspect the previous queued audit
+        id: previous
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
+        shell: pwsh
         run: |
-          set -euo pipefail
-          python3 -I work/research/math-fleet/workers/w100/midpoint-packaging/compact-f7/full-root-f10/audit_priority.py
+          @'
+          import hashlib
+          import json
+          import os
+          import pathlib
+          import urllib.error
+          import urllib.request
+          from datetime import datetime, timezone
+          
+          repo = "tharunekam/math-work"
+          old_run_id = 47579019099
+          old_head = "96b73a11ede13ad76e6333b970e9c99c7dff212e"
+          workflow_path = ".github/workflows/w100-full-root-public-priority.yml"
+          package = "research/math-fleet/workers/w100/midpoint-packaging/compact-f7/full-root-f10"
+          expected_blobs = {
+              workflow_path: "87e5fe570e69dc85737b019c555b0e13435e2f29",
+              package + "/audit_priority.py": "62fe48714e0f77901d79f20fb3323ffbb28fdfe6",
+              package + "/arxiv-2609.07551.lean": "30e2c53ed87485af6e06c3c41300668ca28b1757",
+          }
+          expected_local = {
+              "audit_priority.py": "c81e58b6e52398cede7d17c964b08739ebddd842d507b5dc1bbc0a570816e9da",
+              "arxiv-2609.07551.lean": "7bbd09343fc7fb6f4d70a9b2549b7024c7271bff10a2ed48829f63934b2f3fa9",
+          }
+          for name, digest in expected_local.items():
+              source = pathlib.Path("work") / package / name
+              assert hashlib.sha256(source.read_bytes()).hexdigest() == digest, name
+          
+          token = os.environ["GH_TOKEN"]
+          def api(path, method="GET"):
+              request = urllib.request.Request(
+                  "https://api.github.com/repos/" + repo + "/" + path,
+                  method=method,
+                  headers={"Authorization": "Bearer " + token,
+                           "Accept": "application/vnd.github+json",
+                           "User-Agent": "W100-priority-audit"},
+              )
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  body = response.read()
+                  return json.loads(body) if body else None
+          
+          record = {"observed_at": datetime.now(timezone.utc).isoformat(),
+                    "previous_run": old_run_id, "run_audit": True}
+          try:
+              previous = api("actions/runs/" + str(old_run_id))
+              assert previous["head_sha"] == old_head
+              assert previous["head_branch"] == "research/math-fleet/w100"
+              assert previous["path"] == workflow_path
+              assert previous["event"] == "push"
+              for path, blob in expected_blobs.items():
+                  assert api("contents/" + path + "?ref=" + old_head)["sha"] == blob, path
+              previous = api("actions/runs/" + str(old_run_id))
+              assert previous["head_sha"] == old_head and previous["path"] == workflow_path
+              record["previous_status"] = previous["status"]
+              record["previous_conclusion"] = previous["conclusion"]
+              if previous["status"] == "in_progress" or previous["conclusion"] == "success":
+                  record["run_audit"] = False
+                  record["reason"] = "Identical prior audit is active or already succeeded"
+              elif previous["status"] == "queued":
+                  try:
+                      api("actions/runs/" + str(old_run_id) + "/cancel", "POST")
+                      record["queued_cancellation_requested"] = True
+                  except urllib.error.HTTPError as error:
+                      if error.code != 409:
+                          raise
+                      current = api("actions/runs/" + str(old_run_id))
+                      if current["status"] == "in_progress" or current["conclusion"] == "success":
+                          record["run_audit"] = False
+                          record["reason"] = "Prior audit advanced while cancellation was requested"
+                      else:
+                          record["reason"] = "Prior run no longer accepted cancellation"
+          except (AssertionError, OSError, ValueError, KeyError) as error:
+              record["previous_audit_observation"] = str(error)
+              record["reason"] = "Previous audit could not be fully reconciled; preserve it and perform the current public read"
+          
+          pathlib.Path("results").mkdir(exist_ok=True)
+          pathlib.Path("results/previous-audit.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8", newline="\n") as output:
+              output.write("run_audit=" + str(record["run_audit"]).lower() + "\n")
+          print(json.dumps(record, indent=2))
+          '@ | python -
+      - name: Read the canonical proof and live signed submission queues
+        if: steps.previous.outputs.run_audit == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: python -I work/research/math-fleet/workers/w100/midpoint-packaging/compact-f7/full-root-f10/audit_priority.py
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
