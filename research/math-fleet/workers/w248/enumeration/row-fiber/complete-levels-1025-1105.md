@@ -1,0 +1,9 @@
+# Complete original signed spectra through level 1105
+
+Every physical group in the previously missing consecutive interval **1025≤n≤1105** has now been traversed. Together with the original 2–1024 coefficient archive, the exact finite check covers **all levels 2 through 1105**. All 81 new or repeated spectra are unimodal. The 81 separate SL₂ group orders sum to **81,646,686,840**.
+
+The signed mode is at 38 or 39 throughout this interval, while diameters range from 48 to 54. The terminal population is at most 34 except at **n=1029=3·7³**, where it is 146 and the penultimate population is 1,076. At all 81 levels the penultimate count is at least three times the terminal count. The archive retains **all 856 physical terminal matrices** along with both arrays of translation depths, rather than only the last integers.
+
+The arithmetic two-row cusp criterion also proves descent at 1029 without using all those endpoint comparisons: with r=10 it covers 136 terminal matrices, 132 in the bottom-row family and four in the top-row family. Their true closed neighborhood alone has size at least 367, larger than twice the entire terminal count 146. Across these 81 levels the partial criterion directly covers 17 last comparisons; twelve supports meet its full coverage condition.
+
+The three signed-row-fibers JSON envelopes each store 27 full physical/projective spectra and complete signed terminal lists. The CSV permits a direct check of every signed coefficient without decompressing the larger coordinate evidence. The native bitset traversal and independent physical verifier are in this directory. Every row passed group-order, lift-multiplicity, terminal-cardinality, inversion, reflection, source/residue and rank-shape checks. At n=1105 the complete signed and projective spectra match the separate earlier full-matrix archive. The mathematical conjecture at unbounded levels remains open.
