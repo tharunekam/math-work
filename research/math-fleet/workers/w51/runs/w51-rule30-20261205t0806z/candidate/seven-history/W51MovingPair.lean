@@ -75,7 +75,7 @@ theorem next_potential (s : Nat → Int → Bool) (update : Evolves s) (A : Nat)
     simpa only [Nat.zero_add] using packed_value (fun h => s (A+h) c) 28 0 h hh
   have seed (j : Nat) (hj : j≤28) :
       word.testBit j=s A (c+((j+1 : Nat) : Int)) := by
-    simpa only [Nat.zero_add] using
+    simpa only [word,sample,Nat.zero_add] using
       packed_value (fun j => s A (c+((j+1 : Nat) : Int))) 29 0 j (by omega)
   have same : east clock word ticks=east 511 word ticks :=
     driver_prefix clock 511 word ticks (fun h hh =>
@@ -83,7 +83,7 @@ theorem next_potential (s : Nat → Int → Bool) (update : Evolves s) (A : Nat)
   have bits (j : Nat) (hj : j<18) : (reset word).testBit j=following.testBit j := by
     have oldReading := transfer s update A c 28 clock word wall seed ticks (j+2) (by omega)
     have newReading : following.testBit j=s (A+ticks) ((c+2)+((j+1 : Nat) : Int)) := by
-      simpa only [Nat.zero_add] using
+      simpa only [following,sample,Nat.zero_add] using
         packed_value (fun j => s (A+ticks) ((c+2)+((j+1 : Nat) : Int))) 29 0 j (by omega)
     change (east 511 word ticks >>> 2).testBit j=following.testBit j
     rw [Nat.testBit_shiftRight,show 2+j=j+2 by omega,←same,oldReading,newReading]

@@ -27,7 +27,7 @@ private theorem emits (a b n : Nat) :
         · simp only [if_neg low] <;> omega
       · by_cases last : n=a+b
         · simp only [blockPhase,if_neg first,if_neg middle,if_pos last]
-          exact ⟨fun _ => Or.inr last,fun _ => Or.inr rfl⟩
+          exact ⟨fun _ => Or.inr last,fun _ => Or.inr True.intro⟩
         · simp only [blockPhase,if_neg first,if_neg middle,if_neg last]
           omega
   unfold centerBit

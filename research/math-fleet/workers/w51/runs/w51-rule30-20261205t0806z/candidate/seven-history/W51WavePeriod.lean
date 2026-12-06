@@ -51,7 +51,8 @@ theorem excludes_of_agreement (s : Nat → Int → Bool) (start : ∀ i, s 0 i=d
       have following : A+(q+1)*P+r+d=t+P := by rw [Nat.succ_mul]; omega
       have inside : d<P := Nat.mod_lt _ pos
       have early : d<P-r := by
-        by_contra late
+        apply Nat.lt_of_not_ge
+        intro late
         have black := (copies (q+1)).1 t (by rw [Nat.succ_mul]; omega) (by rw [Nat.succ_mul]; omega)
         rw [black] at color
         contradiction

@@ -41,7 +41,8 @@ private theorem threshold_read_value (width cut : Nat) (bits : Nat → Nat)
     change (if cut=0 then mask width else 0).testBit index=decide (cut≤0)
     by_cases zero : cut=0
     · subst cut
-      simp only [if_pos rfl,mask_value width index inside,decide_true]
+      change (mask width).testBit index=true
+      exact mask_value width index inside
     · rw [if_neg zero,Nat.zero_testBit,decide_eq_false (show ¬cut≤0 by omega)]
   | succ fuel ih =>
     by_cases leaf : node<5

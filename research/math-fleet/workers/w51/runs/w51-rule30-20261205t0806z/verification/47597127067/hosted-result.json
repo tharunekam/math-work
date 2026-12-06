@@ -1,0 +1,172 @@
+{
+  "at": "2026-12-06T02:17:00Z",
+  "run": 47597127067,
+  "job": 145916629377,
+  "source": "458c8885898ff539ad7e88bd6744e9971ecf4bb5",
+  "conclusion": "failure",
+  "modules": [
+    {
+      "name": "W51PackedCalibration",
+      "exports": 2,
+      "declared": 2,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51BitParallel",
+      "exports": 7,
+      "declared": 7,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51PairPotential",
+      "exports": 5,
+      "declared": 5,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51PotentialPlanes",
+      "exports": 2,
+      "declared": 2,
+      "exit": "1",
+      "passed": false
+    },
+    {
+      "name": "W51SevenHistory",
+      "exports": 6,
+      "declared": 6,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51PackedReset",
+      "exports": 0,
+      "declared": 5,
+      "exit": "1",
+      "passed": false
+    },
+    {
+      "name": "W51BlackPairDelay",
+      "exports": 7,
+      "declared": 7,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51MovingPair",
+      "exports": 6,
+      "declared": 6,
+      "exit": "1",
+      "passed": false
+    },
+    {
+      "name": "W51PackedLaw",
+      "exports": 0,
+      "declared": 6,
+      "exit": "1",
+      "passed": false
+    },
+    {
+      "name": "W51PackedLawCalibration",
+      "exports": 0,
+      "declared": 2,
+      "exit": "1",
+      "passed": false
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "W51PotentialPlanes",
+      "line": 43,
+      "col": 4,
+      "severity": "error",
+      "data": "unsolved goals\ncase pos\nwidth : Nat\nbits : Nat → Nat\nword index : Nat\ninside : index < 2 ^ width\ninput : ∀ (j : Nat), j < 18 → (bits j).testBit index = word.testBit j\nnode : Nat\n⊢ (if True then mask width else 0).testBit index = decide (0 ≤ 0)"
+    },
+    {
+      "name": "W51PotentialPlanes",
+      "line": 44,
+      "col": 17,
+      "severity": "warning",
+      "data": "This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [mask_value width index inside, decide_true]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    },
+    {
+      "name": "W51PotentialPlanes",
+      "line": 44,
+      "col": 28,
+      "severity": "warning",
+      "data": "This simp argument is unused:\n  mask_value width index inside\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [if_pos rfl, decide_true]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    },
+    {
+      "name": "W51PotentialPlanes",
+      "line": 44,
+      "col": 58,
+      "severity": "warning",
+      "data": "This simp argument is unused:\n  decide_true\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [if_pos rfl, mask_value width index inside]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    },
+    {
+      "name": "W51PackedReset",
+      "line": 1,
+      "col": 0,
+      "severity": "error",
+      "data": "unknown module prefix 'W51PotentialPlanes'\n\nNo directory 'W51PotentialPlanes' or file 'W51PotentialPlanes.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean"
+    },
+    {
+      "name": "W51MovingPair",
+      "line": 78,
+      "col": 4,
+      "severity": "error",
+      "data": "Type mismatch: After simplification, term\n  packed_value (fun j => s A (c + ↑(j + 1))) 29 0 j\n    (Decidable.byContradiction fun a => next_potential._proof_1_1 s A c j hj a)\n has type\n  @Eq Bool ((pack (fun j => s A (c + ↑(j + 1))) 29 0).testBit j) (s A (c + ↑(j + 1)))\nbut is expected to have type\n  @Eq Bool (word.testBit j) (s A (c + ↑(j + 1)))"
+    },
+    {
+      "name": "W51MovingPair",
+      "line": 86,
+      "col": 6,
+      "severity": "error",
+      "data": "Type mismatch: After simplification, term\n  packed_value (fun j => s (A + ticks) (c + 2 + ↑(j + 1))) 29 0 j\n    (Decidable.byContradiction fun a => next_potential._proof_1_5 s A c j hj a)\n has type\n  @Eq Bool ((pack (fun j => s (A + ticks) (c + 2 + ↑(j + 1))) 29 0).testBit j) (s (A + ticks) (c + 2 + ↑(j + 1)))\nbut is expected to have type\n  @Eq Bool (following.testBit j) (s (A + ticks) (c + 2 + ↑(j + 1)))"
+    },
+    {
+      "name": "W51PackedLaw",
+      "line": 1,
+      "col": 0,
+      "severity": "error",
+      "data": "unknown module prefix 'W51PackedReset'\n\nNo directory 'W51PackedReset' or file 'W51PackedReset.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean"
+    },
+    {
+      "name": "W51PackedLawCalibration",
+      "line": 1,
+      "col": 0,
+      "severity": "error",
+      "data": "unknown module prefix 'W51PackedLaw'\n\nNo directory 'W51PackedLaw' or file 'W51PackedLaw.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean"
+    }
+  ],
+  "artifact": {
+    "id": 15964959522,
+    "name": "w51-packed-calibration-458c8885898ff539ad7e88bd6744e9971ecf4bb5-1",
+    "size_in_bytes": 367872,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15964959522",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15964959522/zip",
+    "expired": false,
+    "created_at": "2026-12-06T02:15:21Z",
+    "expires_at": "2027-01-05T02:15:20Z",
+    "updated_at": "2026-12-06T02:15:21Z",
+    "digest": "sha256:8b910409247488df856743b91c0eceb2c0aa0dc9e4bfd4b84dd1117cd1d52183",
+    "workflow_run": {
+      "id": 47597127067,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w51",
+      "head_sha": "458c8885898ff539ad7e88bd6744e9971ecf4bb5"
+    }
+  },
+  "clean_modules": 5,
+  "clean_exports": 27,
+  "total_modules": 10,
+  "repaired_modules": [
+    "W51PotentialPlanes",
+    "W51MovingPair"
+  ],
+  "original_zip_independently_replayed": false,
+  "root_proved": false
+}

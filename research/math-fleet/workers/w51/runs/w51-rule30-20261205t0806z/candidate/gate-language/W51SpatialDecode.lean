@@ -6,7 +6,7 @@ import W51PhaseGrowth
 the external phase labels from the phase-wise recurrent diversity bound. -/
 
 namespace W51.PhysicalClockWindows
-open W51.ClockRecognition W51.PhaseWindow W51.GateLanguage W51.RecurringFork
+open W51.ClockRecognition W51.PhaseWindow W51.GateLanguage W51.RecurringFork W51.StrobedStrip
 
 /-- The actual row at coordinates -L through d, in spatial order. -/
 def spatial (s : Nat → Int → Bool) (t L d : Nat) : Nat :=

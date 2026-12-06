@@ -38,9 +38,13 @@ theorem evolves (u : Nat → Nat → Bool)
   intro t i
   by_cases zero : i=0
   · subst i
-    rw [show (0 : Int)-1=-(1 : Int) by omega,
-      show (0 : Int)+1=1 by omega,west_value u t 1,
-      east_value u (t+1) 0,east_value u t 0,east_value u t 1]
+    have left : full u t ((0 : Int)-1)=west u 1 t := by
+      simpa only [Int.zero_sub,Int.natCast_one] using west_value u t 1
+    have middle : full u t 0=u t 0 := east_value u t 0
+    have next : full u (t+1) 0=u (t+1) 0 := east_value u (t+1) 0
+    have right : full u t ((0 : Int)+1)=u t 1 := by
+      simpa only [Int.zero_add,Int.natCast_one] using east_value u t 1
+    rw [left,middle,next,right]
     change u (t+1) 0=xor (xor (u (t+1) 0) (u t 0 || u t 1)) (u t 0 || u t 1)
     exact inverse _ _
   by_cases positive : 0<i

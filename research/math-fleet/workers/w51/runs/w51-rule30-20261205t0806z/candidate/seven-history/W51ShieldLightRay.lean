@@ -10,7 +10,7 @@ open W51.WaveHorizon
 def black (initial : Nat → Bool) : Nat → Nat → Bool
   | 0,0 => true
   | 0,p+1 => initial (p+1)
-  | t+1,0 => true
+  | _t+1,0 => true
   | t+1,p+1 => xor (black initial t p) (black initial t (p+1) || black initial t (p+2))
 
 theorem black_zero (f : Nat → Bool) (t : Nat) : black f t 0=true := by cases t <;> rfl
@@ -37,7 +37,7 @@ theorem on_ray (u : Nat → Nat → Bool) (hu : Step u) (r : Nat)
     u (r+p) p=!(black (u 0) (r+p) p) := by
   induction p with
   | zero => simp only [Nat.add_zero,off,black_zero] <;> rfl
-  | succ p =>
+  | succ p ih =>
     rw [show r+(p+1)=r+p+1 by omega,hu,black_step (u 0),ih,
       before u hu r wall (r+p) (p+1) (by omega),before u hu r wall (r+p) (p+2) (by omega),flip]
 
