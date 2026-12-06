@@ -17,7 +17,7 @@ theorem countable_rim_separates_budgets :
   classical
   let R (k : ℕ) : PaletteRim k :=
     (finite_palette_obstructions exists_finite_triangleFree_not_colorable k).some
-  letI (k : ℕ) : Fintype (R k).V := (R k).finite
+  let (k : ℕ) : Fintype (R k).V := (R k).finite
   let W := (k : ℕ) × (R k).V
   let point (k : ℕ) : (R (k+1)).V :=
     ((R (k+1)).blocks (fun _ => 0) (fun _ => Nat.zero_lt_succ k)).choose
@@ -28,7 +28,9 @@ theorem countable_rim_separates_budgets :
   let G : SimpleGraph W := {
     Adj := fun p q => ∃ h : p.1 = q.1, (R q.1).graph.Adj (h ▸ p.2) q.2
     symm := ⟨by
-      rintro ⟨i, x⟩ ⟨j, y⟩ ⟨rfl, e⟩
+      rintro ⟨i, x⟩ ⟨j, y⟩ ⟨eij, e⟩
+      change i = j at eij
+      subst j
       exact ⟨rfl, e.symm⟩⟩
     loopless := ⟨by
       rintro ⟨i, x⟩ ⟨h, e⟩
@@ -38,20 +40,26 @@ theorem countable_rim_separates_budgets :
   refine ⟨W, inferInstanceAs (Countable ((k : ℕ) × (R k).V)), many, G, c, ?_, ?_, ?_, ?_⟩
   · intro s hs
     obtain ⟨⟨i,x⟩, ⟨j,y⟩, ⟨k,z⟩, hxy, hxz, hyz, _⟩ := SimpleGraph.is3Clique_iff.mp hs
-    obtain ⟨rfl, exy⟩ := hxy
-    obtain ⟨rfl, exz⟩ := hxz
+    obtain ⟨eij, exy⟩ := hxy
+    dsimp only at eij
+    subst j
+    obtain ⟨eik, exz⟩ := hxz
+    dsimp only at eik
+    subst k
     obtain ⟨_, eyz⟩ := hyz
     exact (R i).triangleFree {x, y, z} (SimpleGraph.is3Clique_triple_iff.mpr ⟨exy, exz, eyz⟩)
   · rintro ⟨i,x⟩ ⟨j,y⟩
     by_cases h : i = j
     · subst j
-      simpa only [c, dif_pos rfl] using (R i).label_symm x y
+      simpa [c] using (R i).label_symm x y
     · simp [c, h, Ne.symm h]
   · intro k d bound
     obtain ⟨x, y, e, ex, ey⟩ := (R k).blocks (fun v => d ⟨k, v⟩) (fun v => bound ⟨k, v⟩)
     exact ⟨⟨k, x⟩, ⟨k, y⟩, ⟨rfl, e⟩, by simpa [c] using ex, by simpa [c] using ey⟩
   · refine ⟨Sigma.fst, ?_⟩
-    rintro ⟨i,x⟩ ⟨j,y⟩ ⟨rfl, e⟩ ⟨equal, _⟩
+    rintro ⟨i,x⟩ ⟨j,y⟩ ⟨eij, e⟩ ⟨equal, _⟩
+    dsimp only at eij
+    subst j
     have bound := (R i).label_lt x y e
     have backward : i = (R i).label x y := by simpa [c] using equal
     exact (Nat.ne_of_lt bound) backward.symm
