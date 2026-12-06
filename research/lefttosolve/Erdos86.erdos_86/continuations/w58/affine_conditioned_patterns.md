@@ -1,0 +1,89 @@
+# Uniform local pattern laws after conditioning on linear measurements
+
+Consider a square-free spanning subgraph \(H\) of \(Q_n=\mathbb F_2^n\). Fix an integer \(k\ge1\). At a vertex \(x\) and an ordered tuple \(I\) of \(k\) distinct axes, record the labelled edge pattern on the \(k\)-face rooted at \(x\). Let \(M_H\) be its law when \(x\) and \(I\) are uniform and independent. All distances below are total variation. The construction refines the isometric gluing argument in *projection_local_prices.md*.
+
+Fix \(0\le d<L\le n\), let \(b\) be the largest odd integer at most \(n/L\), and put \(N_k=2^{k2^{k-1}}\). For \(j\ge0\) define \(c_j=2^{-j}\binom{j}{\lfloor j/2\rfloor}\), including \(c_0=1\). Write
+\[
+ t=\sqrt{\frac{\log(4(d+1))+((n+1)d+N_k)\log 2+k\log n}
+                      {2\cdot 2^{L-d}}},\quad
+ \eta=k(2k+1)c_b,\quad
+ \eta_d=k(2k+d+1)c_{\max(0,b-d)} .
+\]
+There is a square-free \(G\subseteq Q_n\) with the following simultaneous properties for every ordered \(I\).
+
+* For every nonempty affine subspace \(A\) of codimension at most \(d\), the pattern law in \(G\) on uniform \(x\in A\) is within \(t+\eta_d\) of \(M_H\).
+* For every linear map of rank at most \(d\), the uniform average over its output fibers of the same distances is at most \(t+\eta\). For fibers partitioning a prescribed affine subspace of codimension \(s\), with each fiber still of ambient codimension at most \(d\), this bound becomes \(t+2^s\eta\).
+
+For any prescribed sequence \(d=o(n)\), taking \(L=d+\lceil4\log_2 n\rceil\) gives \(t+\eta=o(1)\). For \(d=o(n^{1/3})\), it also gives \(t+\eta_d=o(1)\). The sharper estimate below gives vanishing worst-fiber error throughout \(d=o(\sqrt n)\). These assertions concern a single graph per dimension, simultaneously for all indicated measurements and directions. The rank allowance is fixed before choosing that graph.
+
+## Construction and bounds
+
+Use \(L\) disjoint blocks of exactly \(b\) coordinates. Their majority values partition the vertices into \(2^L\) cells of the same size \(2^{n-L}\). Any unused coordinates are free within each cell. Choose an independent uniform cube isometry for every cell and put its copy of \(H\) on the internal edges of that cell. Delete every edge between cells. A full square in \(G\) would be connected inside one cell and would pull back to a full square in \(H\).
+
+For the ideal observation at \(x,I\), read the whole face in the copy assigned to the cell of \(x\), even if part of the face crosses its boundary. Its expected law is \(M_H\) at every fixed \(x,I\): a uniform isometry takes the anchored tuple to a uniform vertex and uniform ordered distinct axes. Fix any affine \(A\), ordered \(I\) and event in the \(N_k\)-element pattern space. The contributions of different cells to the proportion of ideal observations in the event are independent. The range length in cell \(C\) is at most \(w_C=|A\cap C|/|A|\), with \(\sum_C w_C=1\) and \(\max_C w_C\le 2^{d-L}\). Hoeffding's inequality bounds the two-sided failure probability at tolerance \(t\) by \(2\exp(-2t^2 2^{L-d})\). There are at most \((d+1)2^{(n+1)d}\) nonempty affine subspaces of codimension at most \(d\), by describing each with at most \(d\) equations. There are at most \(n^k\) tuples and \(2^{N_k}\) events. The union bound leaves failure probability at most \(1/2\). Fix a choice satisfying all ideal total-variation estimates.
+
+Changing from the ideal to the actual pattern costs at most the probability that the face meets more than one cell. Only the at most \(k\) blocks containing its free axes can change. In any such block the weight at \(x\) must be within \(k\) of half the block size. Under the uniform cube law this event has probability at most \((2k+1)c_b\). Under uniform \(x\in A\), choose pivot coordinates for its affine system. All the other coordinates are independent fair bits. If there are \(a\le d\) pivots in the block, its \(b-a\) free ones have a binomial weight, and the remaining contribution belongs to \([0,a]\) regardless of any dependence on the free bits. The free weight must lie in an interval containing at most \(2k+a+1\) integers. The maximal binomial atom \(c_j\) decreases in \(j\), yielding the bound \((2k+d+1)c_{\max(0,b-d)}\). A union bound over the affected blocks proves the first conclusion. For an average over all cosets, the mean boundary probability equals the ordinary cube probability for that same tuple, regardless of the measurement. Restricting the base to a space of mass \(2^{-s}\) costs at most \(2^s\) times the ambient probability. This proves the second conclusion. The asymptotic rates follow from \(c_j=O((j+1)^{-1/2})\).
+
+
+### A sharper bound for a single adversarial fiber
+
+For any odd \(M\ge3\), the first conclusion also holds with \(\eta_d\) replaced by
+\[
+ k(2k+1)\left(\frac1M+
+  2^d\cos\!\left(\frac{\pi}{2M}\right)^b\right).
+\]
+The projection of a uniform affine flat to a block is uniform on an affine flat of the \(b\)-cube with codimension at most \(d\). For \(1\le j<M\), expand \(\exp(2\pi i j|x|/M)\) in Walsh characters. The absolute value of each coefficient is a product of \(b\) factors of magnitude \(|\cos(\pi j/M)|\) or \(|\sin(\pi j/M)|\). Oddness of \(M\) bounds each factor by \(\cos(\pi/(2M))\). Averaging over the flat keeps only characters in its annihilator, at most \(2^d\) terms. The roots-of-unity filter now bounds the probability of any single weight residue by \(1/M+2^d\cos(\pi/(2M))^b\). The majority boundary occupies at most \(2k+1\) weight values. Since \(\cos(\pi/(2M))^b\le\exp(-\pi^2 b/(8M^2))\), if \(d=o(b)\) one can take odd \(M\to\infty\) sufficiently slowly that the entire error tends to zero. With the specified \(L\) this holds for \(d=o(\sqrt n)\).
+
+The codimension scale matters for these majority cells. On one block, impose the \((b-1)/2\) independent affine equations requiring the two bits of each of \((b-1)/2\) disjoint pairs to be complementary. The majority then equals the one unpaired bit. Every edge in its direction crosses a cell boundary at every vertex of this flat and is deleted. For a source of positive density this precludes a vanishing worst-fiber error on that flat. It places no restriction on constructions using a different partition.
+
+
+### A concentration bound with the sharp codimension scale
+
+Let \(X\) be uniform on any affine subspace of the \(b\)-cube with codimension \(d'\le d\), and write \(s=b-2d\). If \(s>0\), its Hamming weight \(W=|X|\) satisfies, for every real \(t\),
+\[
+ |\mathbb E e^{itW}| \le
+ \max\{|\cos(t/2)|,|\sin(t/2)|\}^{s}.
+\]
+Choose an information set of \(r=b-d'\) coordinates, whose values form a uniform vector \(Y\) of independent bits. The other \(d'\) coordinates are affine forms in \(Y\). The exponential of \(it\) times their weight is a unit-modulus function \(g(Y)\) whose Walsh expansion is supported in the span \(V\) of their linear parts. In particular \(\dim V\le d'\). Write \(F(Y)=e^{it|Y|}\). Cauchy–Schwarz and Parseval give
+\[
+ |\mathbb E F(Y)g(Y)|^2 \le \sum_{S\in V}|\widehat F(S)|^2 .
+\]
+By independence of the bits, the right side is the probability that a vector \(Z\) of \(r\) independent Bernoulli \(\sin^2(t/2)\) bits lies in \(V\). On fixing the information coordinates of \(V\), its remaining \(r-\dim V\ge s\) bits have prescribed values if \(Z\in V\). Each one hits its value with probability at most \(\max\{\sin^2(t/2),\cos^2(t/2)\}\). This proves the assertion, also at the degenerate frequencies.
+
+Fourier inversion on the circle bounds any atom of \(W\) by the mean of the right-hand side. It is at most \(\sqrt{8/(\pi s)}\) because the mean equals \(4\pi^{-1}\int_0^{\pi/4}\cos^s(t)\,dt\) and \(\cos t\le e^{-t^2/2}\) there. An integer version is \(2c_{2\lfloor s/2\rfloor}\), obtained by bounding the integrand on the circle by the sum of the two even powers of sine and cosine. For \(d\) disjoint complementary pairs with \(b-2d\) free bits, the weight has an atom of mass \(c_{b-2d}\). Thus the order \(1/\sqrt{b-2d}\) is attained.
+
+In the majority construction one may take \(\eta_d=k(2k+1)\sqrt{8/(\pi(b-2d))}\) whenever \(b>2d\). In particular all the individual-fiber estimates hold simultaneously whenever \(L=d+\lceil4\log_2 n\rceil\) and \(b-2d\to\infty\). This includes \(d=\lfloor c\sqrt n\rfloor\) for every fixed \(0<c<1/\sqrt2\). For \(c>1/\sqrt2\) the allowance eventually includes the complementary-pair flat on one block exhibited above, where every edge in its unpaired direction is deleted. This sharp threshold concerns the majority-cell construction and the worst individual fiber.
+
+## Consequence for the cofinal obstruction
+
+Write \(p(H)\) for the edge density and \(m(H)=\mathbb E_{x,i\ne j} f_i(x)f_i(x+e_j)\), where \(f_i\) indicates a retained edge. This is the probability of an occupied specified parallel pair in the labelled square law. It is at least \((2p(H)-1)_+\) by applying the two-event union bound to each pair and then averaging. The parallel-pair indicator is invariant under a flip of axis \(i\), so its mean on either shore equals its full-cube mean.
+
+Apply the theorem with \(k=2\), using a single edge as an event in the same square law. The resulting graphs have \(p(G)=p(H)+o(1)\). On the even shore \(E\), write \(A_{ij}(u)\) for the conditional mean of \(G\)'s parallel-pair indicator given any linear measurement \(\sigma(x)=u\) of rank at most \(d-1\). Its fibers have ambient codimension at most \(d\) and partition a space of mass \(1/2\). Therefore
+\[
+ \max_{i\ne j}\mathbb E_u |A_{ij}(u)-m(H)|\le t+2\eta,\qquad
+ \left|\mathbb E_{i\ne j,u} A_{ij}(u) A_{ji}(u)-m(H)^2\right|
+ \le 2(t+2\eta).
+\]
+Both estimates hold uniformly in \(\sigma\), even if the measurement is chosen after seeing \(G\). The second also holds under any probability law on the ordered distinct pair, independent of \(u\). If the limiting optimal density exceeds \(1/2\), there are thus near-maximizers on which **every** such residual stays positive, for every prescribed sublinear rank allowance. Equalizing local pattern laws can enforce this positive value. The question whether *some* near-maximizing sequence has vanishing residual remains open. For each fixed tagged event its conditional mean has vanishing squared variation over the outputs of every such map, since the observations are bounded.
+
+The averaged-fiber conclusion also admits pointwise degree control. Use blocks of size \(3^h\le n/L\), as large as possible, and let each of their balanced labels be the recursive majority of three. Its single-coordinate change probability is \(2^{-h}\), and at any input at most \(2^h\) coordinates change its value. Both facts follow inductively from majority of three. The same cell-weight argument applies and the ordinary boundary probability is at most \(k2^{k-1}2^{-h}\), by the edges of the rooted face. At each vertex, at most \(L2^h\le n(2/3)^h\) incident edges are deleted from its local isometric copy. Thus any normalized degree bounds for \(H\) persist up to \(o(1)\) when \(d=o(n)\). The majority-of-all-bits construction above gives the separate worst-fiber estimate.
+
+
+### Exchange optimality at every scale
+
+Let \(P_n\) be the exact optimal square-free edge density, choose the source \(H\) attaining \(P_n\), and set \(\gamma_n=P_n-p(G)=o(1)\) for the construction above. Let \(D(F,J)\) be the number of host edges in the symmetric difference divided by the total number of host edges. Given \(0<\lambda<1\), choose a square-free \(F\) maximizing \(p(F)-\lambda D(F,G)\). Comparing against \(G\), and then against an arbitrary square-free \(J\), gives
+\[
+ p(F)\ge p(G),\qquad D(F,G)\le\gamma_n/\lambda,\qquad
+ p(J)-p(F)\le\lambda D(J,F).
+\]
+The third bound uses \(D(J,G)\le D(J,F)+D(F,G)\). In particular \(F\) is saturated, since a single addition has unit gain per edit. If an exchange deletes at most \(K\) edges and gains a positive integer \(a\) of edges, its edit count is at most \(2K+a\). Hence \(a\le\lambda(2K+a)\), which excludes every such exchange when \(2\lambda K<1-\lambda\). The same inequality controls the gain per edit for exchanges of arbitrary size.
+
+Choose \(\lambda_n\to0\) with \(\gamma_n/\lambda_n\to0\), for example \(\sqrt{\gamma_n}+n^{-1/2}\) for large \(n\). For a fixed axis \(i\) write \(\Delta_i\) for the fraction of its edges differing in \(F\) and \(G\). At a uniform even root, the product of the two parallel \(i\)-edge indicators differs between \(F\) and \(G\) with probability at most \(2\Delta_i\), for any \(j\ne i\), by testing the two edges individually. Conditional means therefore differ in uniform fiber average by at most \(2\Delta_i\), under every measurement. Since all indicators are bounded by one and \(\mathbb E_i\Delta_i=D(F,G)\), changing \(G\) to \(F\) changes \(R_\sigma=\mathbb E_{i\ne j,u}A_{ij}A_{ji}\) by at most \(4D(F,G)\), simultaneously for every \(\sigma\). The same bound holds for any symmetric subprobability on ordered pairs with marginal weights at most \(1/n\), including the within-label sampling law in *shared_parity_sketches.md*. Thus the uniform-pair residual in \(F\) is still \(m(H)^2+o(1)\) for every allowed rank. Saturated near-maximizers obeying the displayed variational inequality, even with a growing forbidden exchange radius, need not have small residual under a hypothetical positive surplus. This argument does not assert that \(F\) attains \(P_n\).
+
+## Tests of bounded description length
+
+The same argument allows every test in a prescribed finite family \(\mathcal T_n\) of Boolean functions on the vertex. For an event of the rooted pattern and a test \(T\), average the ideal event indicator times \(T(x)\) over uniform \(x\). Its expectation is \(M_H(\mathrm{event})\mathbb E T\) and the cell range lengths sum to at most one, each at most \(2^{-L}\). If \(\log\log(3+|\mathcal T_n|)=o(n)\), one can choose \(L=o(n)\) with \(2^L/(\log(3+|\mathcal T_n|)+k\log n+N_k)\to\infty\). Hoeffding and the ordinary boundary bound then give vanishing absolute covariance with every test for every tagged pattern, uniformly. This includes all nonuniform Boolean circuits from a fixed finite bounded-fan-in basis with size at most a prescribed \(S_n=2^{o(n)}\), since their logarithmic count is \(O((S_n+1)\log(n+S_n+1))\). This is a probabilistic existence statement. It requires no circuit model for the original graph.
+
+There is also a fixed-error exponential statement. Given \(\varepsilon>0\), take a fixed odd block size \(b\) sufficiently large that the single-edge crossing probability \(c_{b-1}\) is at most \(\varepsilon/16\), and take \(L=\lfloor n/b\rfloor\). Let \(0<c<1/(2b)\). Uniformly for all ordered single axes \(i\), all tests \(T\) computed by circuits of size at most \(2^{cn}\), and the all-one test, the ideal retained-edge correlation differs from \(p(H)\mathbb ET\) by \(o(1)\). Indeed the logarithmic number of tests is \(O(n2^{cn})=o(2^L)\). The crossing probability is exactly \(c_{b-1}\) on each used axis, since the other bits in its block must tie, and zero on unused axes. Thus \(p(G)\ge p(H)-\varepsilon\), and each row \(f_i\) of \(G\) has covariance with every such test of magnitude at most \(2c_{b-1}+o(1)\). A Boolean prediction \(T\) has success probability \(1-p_i+(2p_i-1)\mathbb ET+2\operatorname{Cov}(f_i,T)\), where \(p_i=\mathbb E f_i\). Its success is at most \(\max(p_i,1-p_i)+\varepsilon\) for large \(n\). With an exactly maximizing source, \(1/2\le p(H)\le3/4\) by the parity construction and the square-free face bound. Hence uniformly small fixed tolerances yield near-optimal graphs each of whose rows stays a positive Hamming distance from every circuit of size \(2^{cn}\). The exponent depends on the chosen tolerance.
+
+The companion finite replay checks affine marginals for an explicit cell partition, the binomial boundary bounds, the variances of independently assigned ideal cell copies, and the resulting square-free gluing directly. It also checks the finite penalized-maximizer inequalities, absence of small improving exchanges and the residual edit bound against every square-free three-cube graph.

@@ -563,3 +563,7 @@ The weighted opposite-edge count applies when directions have unequal probabilit
 ### Pinned acyclic six-cube witness, 06:49 UTC
 
 Run 47598709846 passed both witness modules and all eight axiom audits. `Q6AcyclicWitness.exact_witness` verifies the actual cube containment, square exclusion, 113 retained edges and strict rank acyclicity. `face_histogram` gives 1, 16, 120, 103, 0 geometric squares in occupancy classes 0–4. The root remains open.
+
+### Local pattern laws under arbitrary linear measurements
+
+For every square-free source graph, the independent-cell construction preserves density asymptotically and makes tagged local pattern laws uniform in average over every linear map of a prescribed sublinear rank. A systematic-coordinate Parseval bound controls individual fibers at the scale \(d<c\sqrt n\) for each \(c<1/\sqrt2\). The resulting weight anti-concentration estimate has the optimal order in \(b-2d\). A penalized maximizer additionally enforces saturation and variational local optimality while preserving averaged opposite-pair correlations. The finite replay checked 14,385 affine flats, 28,770 character bounds and 110,819 atom bounds alongside the 25,264,812 competing-graph comparisons. This establishes a limitation of the low-residual strategy. The unrestricted extremal density remains open.
