@@ -11,7 +11,12 @@ theorem weighted_collision {α β : Type*} [Fintype α] [Fintype β]
   calc
     _ = ∑ b : β, ∑ a : α, ∑ a' : α,
         (if f a = b then w a else 0) * (if f a' = b then w a' else 0) := by
-      simp [pow_two, Finset.sum_mul, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro b _
+      rw [pow_two, Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Finset.mul_sum]
     _ = ∑ a : α, ∑ b : β, ∑ a' : α,
         (if f a = b then w a else 0) * (if f a' = b then w a' else 0) :=
       Finset.sum_comm
