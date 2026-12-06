@@ -6,6 +6,39 @@ namespace W872StabilityAveraging
 
 variable {α : Type*}
 
+/-- At the sparse-defect threshold a distinct compatible pair exists. -/
+theorem exists_good_of_sparse {B : Finset α} (bad : α → α → Prop) [DecidableRel bad]
+    (hirr : ∀ x, ¬ bad x x) (hm : 2 < B.card)
+    (hsmall : ((∑ v ∈ B, (B.filter (bad v)).card : ℕ) : ℝ) / 2 ≤
+      ((B.card : ℝ) - 2) ^ 2 / 8) :
+    ∃ x ∈ B, ∃ y ∈ B, x ≠ y ∧ ¬ bad x y := by
+  classical
+  by_contra hnone
+  have hrow (x : α) (hx : x ∈ B) : (B.filter (bad x)).card + 1 = B.card := by
+    have eq : B.filter (bad x) = B.erase x := by
+      ext y
+      constructor
+      · intro h
+        obtain ⟨hy, hxy⟩ := Finset.mem_filter.mp h
+        exact Finset.mem_erase.mpr ⟨fun he => hirr x (he ▸ hxy), hy⟩
+      · intro h
+        obtain ⟨hne, hy⟩ := Finset.mem_erase.mp h
+        refine Finset.mem_filter.mpr ⟨hy, ?_⟩
+        by_contra hbad
+        exact hnone ⟨x, hx, y, hy, Ne.symm hne, hbad⟩
+    rw [eq]
+    exact Finset.card_erase_add_one hx
+  have hnat : (∑ v ∈ B, (B.filter (bad v)).card) + B.card = B.card * B.card := by
+    calc
+      _ = ∑ v ∈ B, ((B.filter (bad v)).card + 1) := by simp [Finset.sum_add_distrib]
+      _ = ∑ _v ∈ B, B.card := Finset.sum_congr rfl hrow
+      _ = _ := by simp
+  have hreal : ((∑ v ∈ B, (B.filter (bad v)).card : ℕ) : ℝ) + (B.card : ℝ) =
+      (B.card : ℝ) * (B.card : ℝ) := by exact_mod_cast hnat
+  have hm' : (2 : ℝ) < B.card := by exact_mod_cast hm
+  have hprod := mul_pos (sub_pos.mpr hm') (show (0 : ℝ) < B.card + 2 by positivity)
+  nlinarith only [hsmall, hreal, hprod]
+
 /-- The sum of missing degrees counts each unordered missing pair twice. -/
 theorem exists_good_edge {B : Finset α} (bad : α → α → Prop) [DecidableRel bad]
     (hsym : ∀ x y, bad x y ↔ bad y x) (hirr : ∀ x, ¬ bad x x)

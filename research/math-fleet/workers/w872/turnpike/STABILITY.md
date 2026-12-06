@@ -48,7 +48,7 @@ For two B₃ sets $A,B$ of equal cardinality $m$, put $F_U(\theta)=\sum_{u\in U}
 $$
  \int_0^1 (|F_A(\theta)|^2-|F_B(\theta)|^2)^2\,d\theta=4e.
 $$
-Thus sufficiently close unnormalized power spectra force a quantitative overlap, up to translation and reflection. In particular for $m\ge9$, incongruent $m$-point B₃ sets have spectral discrepancy at least $4(m-3)$. If $e\le(m-2)^2/8$, this follows from the larger-root conclusion and $m-k\ge1$, since $r(m-2-r)$ is increasing up to $(m-2)/2$. Otherwise use $(m-2)^2/8\ge m-3$ for integer $m\ge9$. The construction with $|T|=1$ achieves this minimum.
+Thus sufficiently close unnormalized power spectra force a quantitative overlap, up to translation and reflection. For every $m\ge4$, incongruent $m$-point B₃ sets have spectral discrepancy at least $4(m-3)$. Indeed, removing the smaller endpoint of every missing pair discards at most $e$ points and leaves a clique. Exact reconstruction puts this clique in a single signed translate, so $e\ge m-k$. For $k\le2$ this already gives $e\ge m-2$. For $3\le k\le m-1$, the cut bound yields $e\ge(m-k)(k-2)\ge m-3$, since the difference is $(m-k-1)(k-3)$. The construction with $|T|=1$ attains $4(m-3)$ for every $m\ge4$. Both the missing-pair and spectral conclusions here are unconditional in the error size.
 
 The estimate constrains arguments that compare an interval extremizer with a reference B₃ construction by matching difference frequencies. A proof of Erdős 241 still needs a bound on the size of an arbitrary interval extremizer. This theorem by itself supplies no reference construction at small spectral distance from such an extremizer.
 
