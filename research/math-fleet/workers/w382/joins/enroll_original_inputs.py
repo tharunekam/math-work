@@ -21,6 +21,10 @@ class Pending(Exception):
     pass
 
 
+class Unsuccessful(RuntimeError):
+    pass
+
+
 def api(path, binary=False):
     raw = subprocess.check_output(["gh", "api", f"repos/{REPOSITORY}/{path}"])
     return raw if binary else json.loads(raw)
@@ -33,7 +37,7 @@ def completed(number, worker):
     if run["status"] != "completed":
         raise Pending(f"run {number}: {run['status']}")
     if run["conclusion"] != "success":
-        raise RuntimeError(f"run {number}: {run['conclusion']}")
+        raise Unsuccessful(f"run {number}: {run['conclusion']}")
     result = {}
     page = 1
     while True:
@@ -89,11 +93,25 @@ def make42(run, worker):
     return {"routing": {"run": run, "worker": worker, **identity(item)}}
 
 
+def accepted_density():
+    worker = "166192e023bbec7702fabad4c932b04988e8f11a"
+    run = 47609214320
+    bank = completed(run, worker)
+    pin = json.loads((WORKER / "checker/canonical44.json").read_bytes())
+    item = bank["canonical-interval90-le44-" + worker]
+    assert pin["artifact"]["id"] == item["id"] and pin["artifact"]["sha256"] == item["digest"]
+    doc = original_json(item, "canonical44.receipt.json")
+    verify_record(doc, run, worker)
+    assert (doc["lower"], doc["upper"]) == (40, 44)
+    name = "Erdos142Interval90.CertifiedContiguous.exact_density"
+    assert name in doc["axioms"] and set(doc["axioms"][name]) <= {"propext", "Quot.sound", "Classical.choice"}
+    return {"run": run, "worker": worker, **identity(item)}
+
+
 def make40(fibre_run, fibre_worker, dense_run, dense_worker):
     if not (WORKER / "checker/thinning42-original-inputs.json").is_file():
         raise Pending("install the verified population-22 routing input first")
     fibres = completed(fibre_run, fibre_worker)
-    dense = completed(dense_run, dense_worker)
     root = fibres["fibre21-universal"]
     doc = original_json(root, "receipt-join.json")
     verify_record(doc, fibre_run, fibre_worker)
@@ -102,6 +120,13 @@ def make40(fibre_run, fibre_worker, dense_run, dense_worker):
     first = {"run": fibre_run, "worker": fibre_worker,
              "base": identity(fibres["fibre21-base"]), "root": identity(root),
              "parts": [identity(fibres[f"fibre21-part-{i}"]) for i in range(96)]}
+    installed = WORKER / "checker/full90-original-inputs.json"
+    if installed.is_file() and "density" in json.loads(installed.read_bytes()):
+        return {"population21": first, "density": accepted_density()}
+    try:
+        dense = completed(dense_run, dense_worker)
+    except (Pending, Unsuccessful):
+        return {"population21": first, "density": accepted_density()}
     last = {"run": dense_run, "worker": dense_worker}
     for p, count in [(23, 2892), (24, 2)]:
         item = dense[f"dense-half-{p}-{dense_worker}"]

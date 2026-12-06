@@ -4,6 +4,8 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path, PurePosixPath
+import subprocess
+import sys
 from zipfile import ZipFile
 
 from check_thinning42 import COMPILER, HERE, WORKER, artifact, ensure, zip_entry
@@ -72,6 +74,40 @@ def dense(group, population, build):
         install(z, by_name, build)
 
 
+def install_density(stock, build, prior, pin):
+    """Restore the exact 2,232-module closure already accepted in the canonical 44-point audit."""
+    name = "canonical-interval90-le44-" + pin["worker"]
+    raw = origin(pin, name, pin)
+    with ZipFile(BytesIO(raw)) as z:
+        entries = [n for n in z.namelist() if PurePosixPath(n).name == "canonical44.receipt.json"]
+        assert len(entries) == 1
+        receipt = json.loads(z.read(entries[0]))
+    ns = "Erdos142Interval90.CertifiedContiguous."
+    assert pin["run"] == 47609214320 and pin["worker"] == "166192e023bbec7702fabad4c932b04988e8f11a"
+    assert receipt["worker"] == pin["worker"] and int(receipt["run"]) == pin["run"]
+    assert COMPILER in receipt["compiler"] and receipt["exit_status"] == 0
+    assert ns + "exact_density" in receipt["axioms"]
+    assert set(receipt["axioms"][ns + "exact_density"]) <= {"propext", "Quot.sound", "Classical.choice"}
+    original = build.parent / "original-density"
+    subprocess.run([sys.executable, "-I", str(HERE / "canonical44.py"), "restore", str(original), str(prior)], check=True)
+    closure = json.loads((original / "canonical44-closure.json").read_bytes())
+    assert len(closure) == 2232 and "Combined44" in closure
+    for module, fingerprint in closure.items():
+        source = original / (module + ".lean")
+        assert sha256(source.read_bytes()).hexdigest() == fingerprint
+        present = build / source.name
+        if present.exists():
+            assert present.read_bytes() == source.read_bytes(), module
+        else:
+            os.link(source, present)
+        obj = source.with_suffix(".olean")
+        assert obj.is_file()
+        if not (build / obj.name).exists():
+            os.link(obj, build / obj.name)
+    ensure(stock, build, prior, "RemainingCases")
+    return [("Combined44", ns + "exact_density"), ("RemainingCases", ns + "upper40_of_two")]
+
+
 def finish(stock, version, build, prior, gate):
     assert (build / "Erdos142Upper42.olean").is_file()
     group = gate["population21"]
@@ -92,19 +128,27 @@ def finish(stock, version, build, prior, gate):
     assert (previous, total, nodes) == (4096, 8281508, 300061102)
     fibre(group, "root", "fibre21-universal", "fibre21-universal", build,
           kind="joined", root="Fibre21Universal", parts=96, words=total)
-    for population in (23, 24):
-        dense(gate["dense"], population, build)
-    ensure(stock, build, prior, "DenseCaseFinish")
     root = "Exact90Composition"
-    (build / (root + ".lean")).write_bytes((HERE / (root + ".lean")).read_bytes())
+    if "dense" in gate:
+        for population in (23, 24):
+            dense(gate["dense"], population, build)
+        ensure(stock, build, prior, "DenseCaseFinish")
+        composition = HERE / "Exact90Composition.lean"
+        additional = [(f"DensePhysical{p}Complete", f"Erdos142Interval90.DensePopulation.P{p}.upper")
+                      for p in (23, 24)]
+        counts = {"21": total, "22": 265779, "23": 2892, "24": 2}
+    else:
+        additional = install_density(stock, build, prior, gate["density"])
+        composition = HERE / "Exact90FromDensity.lean"
+        counts = {"21": total, "22": 265779}
+    (build / (root + ".lean")).write_bytes(composition.read_bytes())
     stock.kernel(build, root)
     decls = [(root, "Erdos142Interval90.Exact90.upper90"),
              ("Fibre21Universal", "Erdos142Interval90.Fibre21.Checked.upper21"),
-             ("Erdos142Upper42", "Erdos142Interval90.DenseHalves.Global42.exact_twenty_two")]
-    decls.extend((f"DensePhysical{p}Complete", f"Erdos142Interval90.DensePopulation.P{p}.upper") for p in (23, 24))
+             ("Erdos142Upper42", "Erdos142Interval90.DenseHalves.Global42.exact_twenty_two"), *additional]
     audit = stock.audit(build, "AuditExact90", decls)
     report = dict(worker=os.environ["GITHUB_SHA"], run=os.environ["GITHUB_RUN_ID"], compiler=version,
-                  widths=[45, 90], upper_bound=40, catalogues={"21": total, "22": 265779, "23": 2892, "24": 2},
+                  widths=[45, 90], upper_bound=40, catalogues=counts,
                   origins=gate, geometric_join=json.loads((build / "thinning-upper42.json").read_bytes())["origins"],
                   axioms=audit, exit_status=0)
     (build / "physical-upper40.json").write_text(json.dumps(report, indent=2) + "\n")
