@@ -313,9 +313,63 @@ function relativeDeficitChecks() {
   }
 }
 
+
+function saturationControls() {
+  for(let n=2;n<=5;++n) {
+    const {edges,faces}=makeCube(n);
+    for(const {vs,es} of faces) {
+      const ref=es.map(e=>{const {x,i}=edges[e];return pop(x&((1<<i)-1))%2;});
+      for(let side=0;side<4;++side) for(let a=0;a<2;++a) for(let b=0;b<2;++b) {
+        if(ref[side]^a^b) continue;
+        let wins=0;
+        for(let t=0;t<4;++t) {
+          const g=Array(4);g[side]=a;g[(side+1)%4]=b;g[(side+2)%4]=t&1;g[(side+3)%4]=t>>1;
+          const v=ref.map((z,i)=>z^g[i]^g[(i+1)%4]);wins+=Number(v.reduce((u,w)=>u+w,0)===3);
+        }
+        assert(wins===1,'natural_three_detour_conditional_quarter');
+      }
+    }
+  }
+  // Four different auxiliary axes, one per base side; every prescribed site is private.
+  for(let n=6;n<=7;++n) {
+    const {edges,faces}=makeCube(n),dirs=Array.from({length:n},(_,i)=>i);
+    for(const f of faces) for(let offset=0;offset<4;++offset) {
+      const usable=dirs.filter(i=>i!==f.i&&i!==f.j), internal=new Set(),retained=new Set();
+      const key=(x,y)=>Math.min(x,y)*2**n+Math.max(x,y);
+      for(let i=0;i<4;++i) {
+        const x=f.vs[i],y=f.vs[(i+1)%4],k=usable[(i+offset)%usable.length],u=x^(1<<k),v=y^(1<<k);
+        assert(!internal.has(u)&&!internal.has(v)&&!f.vs.includes(u)&&!f.vs.includes(v),'private_side_lock_sites');
+        internal.add(u);internal.add(v);
+        for(const [a,b] of [[x,u],[u,v],[v,y]]) retained.add(key(a,b));
+      }
+      assert(retained.size===12&&internal.size===8,'four_side_locks');
+      // A degree-two graph on this cycle has no four-cycle.
+      const walk=Array.from(internal).concat(f.vs);
+      assert(walk.every(x=>dirs.filter(i=>retained.has(key(x,x^(1<<i)))).length===2),'locked_piece_cycle_degrees');
+      for(const i of [0,1,2,3]) {
+        const x=f.vs[i],y=f.vs[(i+1)%4];
+        assert(!retained.has(key(x,y))&&dirs.some(k=>retained.has(key(x,x^(1<<k)))&&
+          retained.has(key(x^(1<<k),y^(1<<k)))&&retained.has(key(y,y^(1<<k)))),'saturation_stable_empty');
+      }
+    }
+  }
+  for(const n of [2,3]) {
+    const {faces}=makeCube(n),m=faces.length;
+    for(let q=1;q<=4;++q) for(let code=0;code<m**q;++code) {
+      const F=digits(code,q,m);let B=0;const touched=new Set();
+      for(let i=0;i<q;++i) for(let j=0;j<i;++j)
+        if(F[i]!==F[j]&&faces[F[i]].vs.some(x=>faces[F[j]].vs.includes(x))) {
+          ++B;touched.add(i);touched.add(j);
+        }
+      assert(touched.size<=2*B,'intersection_positions_with_repeats');
+      if(4*B<q) assert(F.some((_,i)=>!touched.has(i)),'isolated_permanent_lock_exists');
+    }
+  }
+}
+
 function main() {
   sampleProjection();faceSeparation();forestTests();faceWitnesses();
-  const ordered=orderedGaugeControls(); momentBoundControls(); relativeDeficitChecks();
+  const ordered=orderedGaugeControls(); momentBoundControls(); relativeDeficitChecks(); saturationControls();
   return {scope:'finite controls; asymptotic statements have separate proofs',degree:degreeChecks(),checks,ordered};
 }
 console.log(JSON.stringify(main(),null,2));
