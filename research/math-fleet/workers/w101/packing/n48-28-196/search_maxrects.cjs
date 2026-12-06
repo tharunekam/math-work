@@ -99,11 +99,17 @@ function compareCandidates(a, b) {
     a.tie - b.tie || a.piece.width - b.piece.width;
 }
 
-function pack(tiles, side, genome) {
+function pack(tiles, side, genome, fixed = []) {
   let free = [{x: 0, y: 0, width: side, height: side}];
-  const pieces = [];
-  let area = 0;
+  const pieces = fixed.slice();
+  const fixedLabels = new Set();
+  let area = fixed.length ? verify(tiles, side, fixed) : 0;
+  for (const piece of fixed) {
+    fixedLabels.add(piece.k);
+    free = splitFreeRectangles(free, piece);
+  }
   for (const k of genome.order) {
+    if (fixedLabels.has(k)) continue;
     const candidatesByPlacement = new Map();
     for (const rectangle of free) {
       for (const [width, height] of [[k, k + 1], [k + 1, k]]) {
@@ -235,7 +241,7 @@ function controls() {
     recaman_recovered: true, recovery_iteration: recovered.iteration};
 }
 
-module.exports = {controls, search, pack, verify};
+module.exports = {controls, search, pack, verify, randomGenerator};
 
 if (require.main === module) {
   const fs = require("node:fs");
