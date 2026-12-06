@@ -6,8 +6,11 @@ import {pathToFileURL} from "node:url";
 export function fourCornerSearch(side,K,hrows,vrows,opt){
   if(side%2||K.length>=31||K.at(-1)>=side)throw Error("invalid board");
   const fromEmpty=opt.fromEmpty===true;
-  if(fromEmpty && (opt.fixed || opt.order || opt.bottomIndex!==undefined || opt.draws!==1))
+  if(fromEmpty && (opt.order || opt.bottomIndex!==undefined || opt.draws!==1))
     throw Error("Empty-board mode expects one unrestricted coordinate search");
+  // Fixed coordinates break transpose symmetry unless the fixed layout is
+  // transformed as well. Keeping both largest-tile orientations is exact.
+  const fixedGeometry=fromEmpty && Boolean(opt.fixed?.length);
   const n=K.length,full=(1<<n)-1,square=(1n<<BigInt(side))-1n;
   const bitIndex=x=>31-Math.clz32(x), columnBits=Array.from({length:side+1},(_,i)=>1n<<BigInt(i));
   const masks=Array.from({length:side+1},(_,x)=>Array.from({length:K.at(-1)+2},(_,w)=>((1n<<BigInt(w))-1n)<<BigInt(x)));
@@ -23,7 +26,7 @@ export function fourCornerSearch(side,K,hrows,vrows,opt){
   function sums(rem){let got=projections.get(rem);if(got)return got;
     let hw=1n,vh=1n,ww=1n,tot=0;const mod=(square<<1n)|1n;
     for(let q=rem;q;q&=q-1){const j=bitIndex(q&-q),k=K[j],a=BigInt(k),b=BigInt(k+1);
-      hw=(hw|(hw<<a)|(j+1<n?hw<<b:0n))&mod;vh=(vh|(vh<<b)|(j+1<n?vh<<a:0n))&mod;
+      hw=(hw|(hw<<a)|(j+1<n||fixedGeometry?hw<<b:0n))&mod;vh=(vh|(vh<<b)|(j+1<n||fixedGeometry?vh<<a:0n))&mod;
       const w=(k+1)>>1;ww|=ww<<BigInt(w);tot+=w;
     }
     got=[hw,vh,ww,tot];if(projections.size>120000)projections.clear();projections.set(rem,got);return got;
@@ -85,8 +88,8 @@ export function fourCornerSearch(side,K,hrows,vrows,opt){
     for(const j of order){const k=K[j],w=k+!!(e[1]&(1<<j)),h=2*k+1-w;if(!opt.onlyBottomCorners||j===order[0]||j===order.at(-1)){placed.push([k,x0,0,w,h]);toggle(x0,0,w,h);const st=stripe(k,x0,0,w,h);sx+=st[0];sy+=st[1];initial|=1<<j;}x0+=w;}
     if(opt.fixed){for(const t of opt.fixed){const [k,x,y,w,h]=t,j=K.indexOf(k),bit=1<<j;
         if(initial&bit){if(!placed.some(a=>a.every((v,i)=>v===t[i])))throw Error("fixed bottom disagrees");continue;}
-        if(j<0||!((w===k&&h===k+1)||(w===k+1&&h===k))||x<0||y<0||x+w>side||y+h>side||j+1===n&&w!==k)throw Error("invalid fixed tile");
-        if((y===0)!==!!(e[0]&bit)||(y===0&&(w>k)!==!!(e[1]&bit)))throw Error("wrong bottom for fixed tile");
+        if(j<0||!((w===k&&h===k+1)||(w===k+1&&h===k))||x<0||y<0||x+w>side||y+h>side||!fixedGeometry&&j+1===n&&w!==k)throw Error("invalid fixed tile");
+        if(!fromEmpty&&((y===0)!==!!(e[0]&bit)||(y===0&&(w>k)!==!!(e[1]&bit))))throw Error("wrong bottom for fixed tile");
         const m=masks[x][w];for(let a=y;a<y+h;a++)if((rows[a]&m)!==m)throw Error("overlapping fixed tiles");
         L=filter(L,bit,h>k,x===0);R=filter(R,bit,h>k,x+w===side);T=filter(T,bit,w>k,y+h===side);
         placed.push(t.slice());toggle(x,y,w,h);const st=stripe(k,x,y,w,h);sx+=st[0];sy+=st[1];initial|=bit;
@@ -167,7 +170,7 @@ export function fourCornerSearch(side,K,hrows,vrows,opt){
                   if(ok){const mask=masks[x][w];for(let j=yy;j<yy+h;j++)if((rows[j]&mask)!==mask){ok=false;break;}}
                   if(ok)low=m;else hi=m;
                 }
-                for(let q=rem&((1<<(low+1))-1);q;q&=q-1){const j=bitIndex(q&-q);if(j+1===n&&f)continue;
+                for(let q=rem&((1<<(low+1))-1);q;q&=q-1){const j=bitIndex(q&-q);if(!fixedGeometry&&j+1===n&&f)continue;
                   const k=K[j],w=k+f,h=k+1-f,x=dx===1?xx:xx-w+1,yy=dy===1?y:y-h+1;
                   const bit=1<<j;
                   if(!(bm[yy===0?1+(w>k):0]&bit) || !(lm[x===0?1+(h>k):0]&bit) || !(rm[x+w===side?1+(h>k):0]&bit) || !(tm[yy+h===side?1+(w>k):0]&bit))continue;
