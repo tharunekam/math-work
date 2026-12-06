@@ -78,4 +78,6 @@ function run() {
   return {samples,controls:rows.map(({mask,...rest})=>rest)};
 }
 
-console.log(JSON.stringify(run(),null,2));
+function resetMasks(kind) { (kind === classPop ? classes : cache).clear(); }
+module.exports = {classPop,packedPop,simplePrimes,resetMasks};
+if (require.main === module) console.log(JSON.stringify(run(),null,2));
