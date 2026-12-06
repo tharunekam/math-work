@@ -21,7 +21,7 @@
   },
   "statement": "If gcd(B,s)=1 and every prime p<=x/M divides s or B, some prime x<q<=W(M)x gives gcd(s+Bq, primorial x)=1. Taking B to be the product of the missing primes produces a survivor inside any window with c+B*W(M)*x<=L.",
   "equivalence": "The exact canonical residual R3.H2.R2.H2 is equivalent to its version restricted to intervals with L<c+cost(M,x,b+c)*W*x for every c. The reverse implication follows by finding an affordable center or applying the restricted residual.",
-  "source_sha256": "bac18e49de64626d429a8ba781586404c1516ebc974e01ba29c4d99e8b0867d5",
+  "source_sha256": "811bde56d8e5a03bb48d5ef58d322e519d884f50aa814c35ce7ea63243fa3ce7",
   "independent_check": {
     "source": "check-model.mjs",
     "command": "node check-model.mjs",
@@ -33,6 +33,23 @@
       "multiplierTests": 151500
     }
   },
-  "pending": "Clean Lean replay on the two immutable canonical reductions and all seven advertised statements. The costly residual remains open.",
-  "exact_multiplier": "For positive M, cost(M,x,s) = primorial(floor(x/M)) / gcd(primorial(floor(x/M)),s). For every B, cost divides B exactly when each p<=x/M divides s or B."
+  "pending": "Compile both canonical ancestors and all eleven advertised Lean statements under Lean 4.33.1.",
+  "exact_multiplier": "For positive M, cost(M,x,s) = primorial(floor(x/M)) / gcd(primorial(floor(x/M)),s). For every B, cost divides B exactly when each p<=x/M divides s or B.",
+  "additional_research": {
+    "file": "Budget.lean",
+    "sha256": "b4c2ce7e17693e741c55359243e0865db7c3e00715959a738d75ffbce3e253fc",
+    "statements": [
+      "An additive center has a linear prime window if the total x/p+1 weight of the small exceptions is at most pi(x) and those exceptions avoid the finite wheel.",
+      "If a center misses at most k small primes, absorb missing primes <=T in a multiplier B<=T^k, and charge the remaining primes by k*(x/T+1). Provided that quantity is at most pi(x), a survivor occurs within T^k*W*x of the center."
+    ],
+    "kernel": "PENDING",
+    "independent_integer_tests": {
+      "centers": 24136,
+      "wheelClasses": 295971,
+      "primeTests": 885334,
+      "positiveCapacityConclusions": 509,
+      "partitions": 163536
+    },
+    "remaining": "The asymptotic choice T=O(k log x) is an additional proof step; the unrestricted registered residual remains open."
+  }
 }

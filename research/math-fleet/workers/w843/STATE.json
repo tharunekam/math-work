@@ -446,7 +446,7 @@
   },
   "affine_center": {
     "status": "RESEARCH_KERNEL_PENDING",
-    "source_sha256": "bac18e49de64626d429a8ba781586404c1516ebc974e01ba29c4d99e8b0867d5",
+    "source_sha256": "811bde56d8e5a03bb48d5ef58d322e519d884f50aa814c35ce7ea63243fa3ce7",
     "independent": {
       "pairs": 4730,
       "residueTests": 193930,
@@ -456,6 +456,23 @@
     },
     "target": "Erdos687.erdos_687.parts.iii",
     "residual": "R3.H2.R2.H2 costly-center condition remains open",
-    "exact_multiplier": "primorial(x/M)/gcd(primorial(x/M),s)"
+    "exact_multiplier": "primorial(x/M)/gcd(primorial(x/M),s)",
+    "restricted_exception_budget": {
+      "file": "Budget.lean",
+      "sha256": "b4c2ce7e17693e741c55359243e0865db7c3e00715959a738d75ffbce3e253fc",
+      "statements": [
+        "An additive center has a linear prime window if the total x/p+1 weight of the small exceptions is at most pi(x) and those exceptions avoid the finite wheel.",
+        "If a center misses at most k small primes, absorb missing primes <=T in a multiplier B<=T^k, and charge the remaining primes by k*(x/T+1). Provided that quantity is at most pi(x), a survivor occurs within T^k*W*x of the center."
+      ],
+      "kernel": "PENDING",
+      "independent_integer_tests": {
+        "centers": 24136,
+        "wheelClasses": 295971,
+        "primeTests": 885334,
+        "positiveCapacityConclusions": 509,
+        "partitions": 163536
+      },
+      "remaining": "The asymptotic choice T=O(k log x) is an additional proof step; the unrestricted registered residual remains open."
+    }
   }
 }

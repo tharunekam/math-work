@@ -2,12 +2,20 @@ name: W843 affine coherent centers on the canonical parent
 on:
   push:
     branches: [research/math-fleet/w843]
-    paths: ['.github/workflows/w843-affine-centers.yml', 'research/math-fleet/workers/w843/affine/**']
+    paths:
+      - '.github/workflows/w843-affine-centers.yml'
+      - 'research/math-fleet/workers/w843/affine/*.lean'
+      - 'research/math-fleet/workers/w843/affine/check.py'
+      - 'research/math-fleet/workers/w843/affine/check-model.mjs'
+      - 'research/math-fleet/workers/w843/affine/check-budget.mjs'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   kernel:
+    concurrency:
+      group: w843-affine-canonical-kernel
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     env:
@@ -73,6 +81,8 @@ jobs:
           results="$PWD/results"
           canonical="$PWD/canonical"
           test "$(git -C "$canonical" rev-parse HEAD)" = "$CANONICAL"
+          node "$src/check-model.mjs" | tee "$results/affine-model.json"
+          node "$src/check-budget.mjs" | tee "$results/budget-model.json"
           cd formal
           lake env python3 -I "$src/check.py" "$canonical" "$src" "$results"
       - name: Archive compiler evidence

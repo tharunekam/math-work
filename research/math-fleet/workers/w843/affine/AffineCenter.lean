@@ -7,12 +7,12 @@ namespace Fleet687.AffineCenter
 
 open Finset Nat Real Filter
 
-private theorem affine_at {M W x : ℕ}
-    (near : ∀ t : ℕ, (∀ p ∈ primesLE x, M*p ≤ x → p ∣ t) →
-      ∃ q ∈ primesLE (W*x), x < q ∧ (t+q).Coprime (primorial x))
-    (s B : ℕ) (cop : B.Coprime s)
-    (aligned : ∀ p ∈ primesLE x, M*p ≤ x → p ∣ s ∨ p ∣ B) :
-    ∃ q ∈ primesLE (W*x), x < q ∧ (s+B*q).Coprime (primorial x) := by
+/-- Lift an affine progression to an additive center. Divisibility by a
+factor of either input aligns the lift, and every surviving translate
+transfers back to the affine progression. -/
+theorem affine_lift (x s B : ℕ) (cop : B.Coprime s) :
+    ∃ t : ℕ, (∀ p : ℕ, p ∣ s ∨ p ∣ B → p ∣ t) ∧
+      ∀ q : ℕ, (t+q).Coprime (primorial x) → (s+B*q).Coprime (primorial x) := by
   classical
   let S := (primesLE x).filter fun p => ¬p ∣ B
   let D := ∏ p ∈ S, p
@@ -26,12 +26,12 @@ private theorem affine_at {M W x : ℕ}
   obtain ⟨u, hu⟩ := Nat.modEq_zero_iff_dvd.mp zero
   rw [hu] at one
   let t := s*B*u
-  have aligned' (p : ℕ) (hp : p ∈ primesLE x) (small : M*p ≤ x) : p ∣ t := by
-    rcases aligned p hp small with ps | pB
+  refine ⟨t, ?_, ?_⟩
+  · intro p divides
+    rcases divides with ps | pB
     · exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left ps B) u
     · exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right pB s) u
-  obtain ⟨q, prime, high, safe⟩ := near t aligned'
-  refine ⟨q, prime, high, ?_⟩
+  intro q safe
   by_contra bad
   obtain ⟨p, pp, psum, pprim⟩ := Nat.Prime.not_coprime_iff_dvd.mp bad
   by_cases pB : p ∣ B
@@ -51,6 +51,16 @@ private theorem affine_at {M W x : ℕ}
     have divides : p ∣ B*(t+q) :=
       Nat.modEq_zero_iff_dvd.mp (tr.trans (Nat.modEq_zero_iff_dvd.mpr psum))
     exact pp.ne_one (Nat.eq_one_of_dvd_coprimes safe ((pp.dvd_mul.mp divides).resolve_left pB) pprim)
+
+private theorem affine_at {M W x : ℕ}
+    (near : ∀ t : ℕ, (∀ p ∈ primesLE x, M*p ≤ x → p ∣ t) →
+      ∃ q ∈ primesLE (W*x), x < q ∧ (t+q).Coprime (primorial x))
+    (s B : ℕ) (cop : B.Coprime s)
+    (aligned : ∀ p ∈ primesLE x, M*p ≤ x → p ∣ s ∨ p ∣ B) :
+    ∃ q ∈ primesLE (W*x), x < q ∧ (s+B*q).Coprime (primorial x) := by
+  obtain ⟨t, align, survive⟩ := affine_lift x s B cop
+  obtain ⟨q, hq, high, safe⟩ := near t (fun p hp small => align p (aligned p hp small))
+  exact ⟨q, hq, high, survive q safe⟩
 
 /-- The constants are uniform in the affine multiplier and the center. -/
 theorem affine_near_center (M : ℕ) (hM : 1 ≤ M) :
@@ -196,6 +206,7 @@ theorem residual_iff_costly :
     by_contra! room
     exact none (affordable x hX b _ c room)
 
+#print axioms affine_lift
 #print axioms affine_near_center
 #print axioms cost_spec
 #print axioms cost_dvd_iff

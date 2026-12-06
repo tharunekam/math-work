@@ -31,22 +31,29 @@ def main():
         named = ancestors / ("R_" + key.replace(".", "_") + ".lean")
         shutil.copyfile(src, named)
         compile_module(named, objects, named.with_suffix(".olean"), results, env, receipt, False)
-    src = worker / "AffineCenter.lean"
-    if re.search(rb"\b(sorry|admit|axiom|sorryAx|native_decide|implemented_by)\b", src.read_bytes()):
-        raise ValueError("unexpected proof directive")
-    output = compile_module(src, src.parent, objects / "AffineCenter.olean", results, env, receipt, True)
-    names = ("affine_near_center", "cost_spec", "cost_dvd_iff", "cost_mul_gcd", "cost_eq_primorial_div_gcd",
-             "affordable_window", "residual_iff_costly")
+    modules = {
+        "AffineCenter": ("Fleet687.AffineCenter", (
+            "affine_lift", "affine_near_center", "cost_spec", "cost_dvd_iff", "cost_mul_gcd",
+            "cost_eq_primorial_div_gcd", "affordable_window", "residual_iff_costly")),
+        "Budget": ("Fleet687.AffineBudget", (
+            "weighted_near_center", "weight_of_card", "bounded_exception_window")),
+    }
     reports = {}
-    for short in names:
-        name = "Fleet687.AffineCenter." + short
-        match = re.findall("'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", output)
-        if len(match) != 1:
-            raise ValueError("expected one axiom report for " + name)
-        axioms = sorted(x.strip() for x in match[0].split(",") if x.strip())
-        if set(axioms) - {"propext", "Quot.sound", "Classical.choice"}:
-            raise ValueError(f"{name}: unexpected axiom {axioms}")
-        reports[name] = axioms
+    for module, (namespace, declarations) in modules.items():
+        src = worker / (module + ".lean")
+        if re.search(rb"\b(sorry|admit|axiom|sorryAx|native_decide|implemented_by)\b", src.read_bytes()):
+            raise ValueError("unexpected proof directive")
+        output = compile_module(src, src.parent, objects / (module + ".olean"), results, env, receipt, True)
+        for short in declarations:
+            name = namespace + "." + short
+            pattern = "'" + re.escape(name) + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+            matches = re.findall(pattern, output)
+            if len(matches) != 1:
+                raise ValueError("expected one axiom report for " + name)
+            axioms = sorted(x.strip() for x in matches[0].split(",") if x.strip())
+            if set(axioms) - {"propext", "Quot.sound", "Classical.choice"}:
+                raise ValueError(f"{name}: unexpected axiom {axioms}")
+            reports[name] = axioms
     receipt["theorems"] = reports
     (results / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps(receipt, sort_keys=True))
