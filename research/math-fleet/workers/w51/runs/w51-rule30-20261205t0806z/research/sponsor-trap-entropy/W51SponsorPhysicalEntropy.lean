@@ -1,5 +1,6 @@
 import W51SponsorTrapProduct
 import W51SponsorTrapEntropy
+import W51EntropyScale
 import Ruliology.CellularAutomata.Rule30GateTrapLift
 
 /-! The published 18-column exclusion separates physical trace growth
@@ -60,6 +61,12 @@ theorem separated (n : Nat) (L : List (List Bool)) (unique : L.Nodup)
        _ ≤ (1000000*83^n)*((Rule30GateTrap.trapDfaWords 0 n).length*32^n) := p
        _ = _ := by ac_rfl
 
+theorem halving (k n : Nat) (enough : 1888+461*k≤n) (L : List (List Bool))
+    (unique : L.Nodup) (physical : ∀ w∈L, Physical n w) :
+    2^k*L.length ≤ (Rule30GateTrap.trapDfaWords 0 n).length :=
+  W51.EntropyScale.halving k n _ _ enough (separated n L unique physical)
+
+#print axioms halving
 #print axioms physical_inclusion
 #print axioms physical_upper
 #print axioms separated

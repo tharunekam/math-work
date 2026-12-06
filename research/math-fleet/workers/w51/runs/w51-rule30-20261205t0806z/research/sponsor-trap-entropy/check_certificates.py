@@ -50,6 +50,23 @@ def verify(sponsor, certificate):
             slack = [p*weights[i]-q*sum(weights[r] for r in row if r>=0) for i,row in enumerate(edges)]
         assert min(slack) == data["smallest_slack"] and min(slack) >= 0
         print(name, len(edges), min(weights), max(weights), min(slack))
+    for name,edges,L,R,last_failure in [
+        ("original",original,[18,5],[13,10,0],6),
+        ("constrained",table,[34],[29,16,8,0],3),
+    ]:
+        paths = [[1] * len(edges)]
+        for _ in range(250):
+            previous = paths[-1]
+            paths.append([sum(previous[r] for r in row if r >= 0) for row in edges])
+        failures = [n for n in range(251-max(L+R))
+                    if any(sum(paths[n+j][q] for j in L) != sum(paths[n+j][q] for j in R)
+                           for q in range(len(edges)))]
+        assert max(failures) == last_failure
+        print(name, "all-state recurrence from", last_failure+1, "through length",250)
+    assert 1000000*2656**1887>58386*2660**1887
+    assert 1000000*2656**1888<=58386*2660**1888
+    assert 2*2656**460>2660**460 and 2*2656**461<=2660**461
+    print("first ratio/doubling cutoffs",1888,461)
     assert 83*32 < 35*76
     print("integer rate gap",83*32,35*76)
 

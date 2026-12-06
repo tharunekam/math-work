@@ -8,7 +8,7 @@ from pathlib import Path
 digest = lambda b: hashlib.sha256(b).hexdigest()
 reports = []
 all_passed = True
-for mod in ["W51SponsorTrappedSelector","W51SponsorTrapEntropy","W51SponsorTrapProduct","W51SponsorPhysicalEntropy"]:
+for mod in ["W51Transfer","W51EntropyScale","W51SponsorTrappedSelector","W51SponsorTrapEntropy","W51SponsorTrapProduct","W51SponsorTrapRecurrences","W51SponsorPhysicalEntropy"]:
     src = Path(mod+".lean")
     data = src.read_bytes()
     expected = re.findall(rb"^#print axioms ([\w.]+)",data,re.M)
