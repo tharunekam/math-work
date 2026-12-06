@@ -21,7 +21,7 @@ theorem mixed_local_capacity (E : V → V → Prop) (W X Y Z : Finset V)
     (hDi : Independent (augRel E X c) D)
     (hDZ : ∀ p ∈ D, p.1 ∈ Z)
     (hclose : ∀ p ∈ D, ∀ v ∈ W, E p.1 v → v ∈ Z)
-    (hcompat : ∀ p ∈ D, ∀ v ∈ W \\ Z, v ∈ X →
+    (hcompat : ∀ p ∈ D, ∀ v ∈ W \ Z, v ∈ X →
       ¬ augRel E X c p (v,i))
     (hr : r < a) (hsmall : Z.card < cost (r+1))
     (hsafe : RankLE (augRel E X c) (splitVertices W X Y) a) :
@@ -35,7 +35,7 @@ theorem mixed_local_capacity (E : V → V → Prop) (W X Y Z : Finset V)
     intro p hp
     obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp hp
     obtain ⟨hvW,hvZ⟩ := Finset.mem_sdiff.mp (hI hv)
-    have hvY : v ∈ W \\ Y := Finset.mem_sdiff.mpr
+    have hvY : v ∈ W \ Y := Finset.mem_sdiff.mpr
       ⟨hvW,fun h => hvZ (hY h)⟩
     change (v, if v ∈ X then i else false) ∈ splitVertices W X Y
     by_cases hvX : v ∈ X
