@@ -19,6 +19,7 @@ def main():
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--column-flow", action="store_true")
     parser.add_argument("--first-boundary", action="store_true")
+    parser.add_argument("--local-obstructions", action="store_true")
     args = parser.parse_args()
     top = args.workspace.resolve()
     work, upstream = top / "work", top / "upstream"
@@ -49,7 +50,7 @@ def main():
         lean.parent.mkdir(parents=True, exist_ok=True)
         lean.write_text(source_text, encoding="utf-8", newline="\n")
         command = ["lean", "-j1", "--root=" + str(root), "-o", str(lean.with_suffix(".olean")), str(lean)]
-        if (args.column_flow or args.first_boundary) and report_names:
+        if (args.column_flow or args.first_boundary or args.local_obstructions) and report_names:
             command.insert(1, "-DwarningAsError=true")
         log_name = name.replace("/", "_")
         shutil.copyfile(lean, results / (log_name + ".lean"))
@@ -71,6 +72,16 @@ def main():
         (results / "kernel.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
         print("W101_GEOMETRY_KERNEL " + json.dumps(row), flush=True)
         return passed
+
+    if args.local_obstructions:
+        canonical = copy_input(upstream / "statements/mo-314229.lean")
+        if not check("OMAStatements/S_mo_314229", canonical):
+            return 1
+        local = copy_input(source / "n52-fusion/ThreeAnchors.lean")
+        tail = copy_input(source / "n51-diagonal/MissingHomotheticScale.lean")
+        anchor_ok = check("ThreeAnchors", local, ["OblongLocalGeometry.no_three_anchors"])
+        tail_ok = check("MissingHomotheticScale", tail, ["MathFleet.W101.Homothetic.missingScale"])
+        return 0 if anchor_ok and tail_ok else 1
 
     if args.column_flow or args.first_boundary:
         canonical = copy_input(upstream / "statements/mo-314229.lean")

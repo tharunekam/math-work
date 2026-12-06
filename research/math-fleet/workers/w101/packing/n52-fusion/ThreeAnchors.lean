@@ -46,11 +46,11 @@ private theorem forbidden_boxes (A : Finset ℕ) (box : ℕ → Box)
     rw [h49] at ac
     norm_num [Box.covers] at ac
   have above := avoid ha m45 a45 (i := 149) (j := 45) (by decide) (by decide)
-    (by rw [h45]; decide)
+    (by rw [h45]; norm_num [Box.covers])
   have below := avoid ha m49 a49 (i := 149) (j := 47) (by decide) (by decide)
-    (by rw [h49]; decide)
+    (by rw [h49]; norm_num [Box.covers])
   have right := avoid ha m47 a47 (i := 150) (j := 46) (by decide) (by decide)
-    (by rw [h47]; decide)
+    (by rw [h47]; norm_num [Box.covers])
   have ⟨a1, ax, ay, aw, ah⟩ : a = 1 ∧ (box a).x = 148 ∧ (box a).y = 46 ∧
       (box a).w = 2 ∧ (box a).h = 1 := by
     have positive := pos a ha
@@ -66,7 +66,7 @@ private theorem forbidden_boxes (A : Finset ℕ) (box : ℕ → Box)
     rw [h45] at bc
     norm_num [Box.covers] at bc
   have aboveB := avoid hb m45 b45 (i := 147) (j := 45) (by decide) (by decide)
-    (by rw [h45]; decide)
+    (by rw [h45]; norm_num [Box.covers])
   have rightB := avoid hb ha ba (i := 148) (j := 46) (by decide) (by decide)
     (by simp [Box.covers, ax, ay, aw, ah])
   have ⟨bend, bdown⟩ : (box b).x + (box b).w = 148 ∧ (box b).covers 147 47 := by
@@ -84,7 +84,7 @@ private theorem forbidden_boxes (A : Finset ℕ) (box : ℕ → Box)
     norm_num [Box.covers] at cc
   have leftC := avoid hc hb cb (i := 147) (j := 47) (by decide) (by decide) bdown
   have rightC := avoid hc m49 c49 (i := 149) (j := 47) (by decide) (by decide)
-    (by rw [h49]; decide)
+    (by rw [h49]; norm_num [Box.covers])
   have ca : c = a := by
     have positive := pos c hc
     unfold Box.covers at cc leftC rightC
@@ -105,12 +105,13 @@ theorem no_three_anchors (A : Finset ℕ) (x y : ℕ → ℕ) (r : ℕ → Bool)
        x 49 = 149 ∧ y 49 = 47 ∧ r 49 = true) := by
   rintro ⟨x45, y45, r45, x47, y47, r47, x49, y49, r49⟩
   let box (k : ℕ) : Box := ⟨x k, y k, wd k (r k), ht k (r k)⟩
-  apply forbidden_boxes A box pos _ cover m45 m47 m49
-  · simp [box, x45, y45, r45, wd, ht]
-  · simp [box, x47, y47, r47, wd, ht]
-  · simp [box, x49, y49, r49, wd, ht]
-  · intro k
+  have shape (k : ℕ) : ((box k).w = k ∧ (box k).h = k+1) ∨
+      ((box k).w = k+1 ∧ (box k).h = k) := by
     cases h : r k <;> simp [box, h, wd, ht]
+  exact forbidden_boxes A box pos shape cover m45 m47 m49
+    (by simp [box, x45, y45, r45, wd, ht])
+    (by simp [box, x47, y47, r47, wd, ht])
+    (by simp [box, x49, y49, r49, wd, ht])
 
 #print axioms no_three_anchors
 end OblongLocalGeometry
