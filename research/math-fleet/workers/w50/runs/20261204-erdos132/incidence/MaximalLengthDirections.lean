@@ -41,7 +41,7 @@ theorem equal_or_opposite (v u w : Plane) (hu : ∃ a : ℝ, u = a • v)
   obtain ⟨b,rfl⟩ := hw
   by_cases zero : v = 0
   · simp [zero]
-  have scaled : |b|*‖v‖ = |a|*‖v‖ := by simpa only [norm_smul,Real.norm_eq_abs] using same
+  have scaled : abs b * ‖v‖ = abs a * ‖v‖ := by simpa only [norm_smul,Real.norm_eq_abs] using same
   have modulus : |b| = |a| := mul_right_cancel₀ (norm_ne_zero_iff.mpr zero) scaled
   rcases abs_eq_abs.mp modulus with eq | eq
   · exact Or.inl (by rw [eq])

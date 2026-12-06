@@ -41,7 +41,7 @@ def download(root, info):
         if len(keys) != len(set(keys)):
             raise ValueError("duplicate numerical ZIP entries")
         for name in keys:
-            if not re.fullmatch(r"(?:[A-Z][A-Za-z0-9]*\.(?:olean(?:\.(?:server|private))?|ir(?:\.(?:server|private))?|log|checked\.json)|private-[0-9]+-[0-9]+-closure\.json|kernel-[0-9]+\.log)",name):
+            if not re.fullmatch(r"(?:[A-Z][A-Za-z0-9]*\.(?:olean(?:\.(?:server|private))?|ir(?:\.(?:server|private|sig))?|log|checked\.json)|private-[0-9]+-[0-9]+-closure\.json|kernel-[0-9]+\.log)",name):
                 raise ValueError("unexpected numeric ZIP entry: "+name)
             with z.open(name) as src,(out/name).open("xb") as target:
                 shutil.copyfileobj(src,target)
