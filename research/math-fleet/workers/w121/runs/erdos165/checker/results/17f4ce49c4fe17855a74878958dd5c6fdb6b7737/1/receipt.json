@@ -1,0 +1,67 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "17f4ce49c4fe17855a74878958dd5c6fdb6b7737",
+  "source_commit": "97865cd3cb1c7fd6af7fde97f8b2155991011b56",
+  "run_id": "47594839299",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyNonadaptiveTreeObstruction",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/NonadaptiveTreeObstruction.lean",
+      "sha256": "6c3d7c0068bd3a9b0fa3e95cac11861ba3ea3e3420d49e06239592d3325e8c73",
+      "bytes": 4081,
+      "axiom_audit": {
+        "Erdos165.NonadaptiveTreeObstruction.common_cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.NonadaptiveTreeObstruction.exists_common_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.NonadaptiveTreeObstruction.example_strict": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.NonadaptiveTreeObstruction.example_no_safe_pair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.NonadaptiveTreeObstruction.tight_union_fails_after_merge": [
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyNonadaptiveTreeObstruction.olean",
+        "RamseyNonadaptiveTreeObstruction.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 0,
+  "compiler_log_sha256": "b14587f1747039d20409072927e39ac19560a297120b24d61b4c9314f5b325ff"
+}

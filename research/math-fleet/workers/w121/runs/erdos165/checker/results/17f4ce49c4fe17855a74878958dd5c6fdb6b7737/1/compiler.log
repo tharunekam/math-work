@@ -1,0 +1,23 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (757ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (786ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (842ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.1s)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyNonadaptiveTreeObstruction.olean RamseyNonadaptiveTreeObstruction.lean
+RamseyNonadaptiveTreeObstruction.lean:18:28: warning: Try `simp at hm` instead of `simpa using hm`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+RamseyNonadaptiveTreeObstruction.lean:9:0: warning: automatically included section variable(s) unused in theorem `Erdos165.NonadaptiveTreeObstruction.common_cover`:
+  [DecidableEq Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos165.NonadaptiveTreeObstruction.common_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.NonadaptiveTreeObstruction.exists_common_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.NonadaptiveTreeObstruction.example_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.NonadaptiveTreeObstruction.example_no_safe_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.NonadaptiveTreeObstruction.tight_union_fails_after_merge' depends on axioms: [propext, Quot.sound]
