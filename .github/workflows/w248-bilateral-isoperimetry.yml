@@ -10,6 +10,9 @@ on:
       - 'research/math-fleet/workers/w248/structure/congruence-counting/cyclic-folds.cjs'
       - 'research/math-fleet/workers/w248/structure/congruence-counting/ExposedTerminal.lean'
       - 'research/math-fleet/workers/w248/structure/congruence-counting/exposed-terminal-profile.cjs'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-terminal-through-32.cjs'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/near-component-pairs.cjs'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-mixed-and-paired-terminals.cjs'
       - '.github/workflows/w248-bilateral-isoperimetry.yml'
 permissions:
   contents: read
@@ -32,7 +35,7 @@ jobs:
           src=research/math-fleet/workers/w248/structure/congruence-counting
           mkdir -p receipt
           cp "$src/BilateralProfile.lean" "$src/ExposedTerminal.lean" receipt/
-          for test in modular-hexagons product-doubling cyclic-folds terminal-product-charts exposed-terminal-profile; do
+          for test in modular-hexagons product-doubling cyclic-folds terminal-product-charts exposed-terminal-profile verify-terminal-through-32 verify-mixed-and-paired-terminals; do
             node "$src/$test.cjs" | tee "receipt/$test.log"
           done
       - name: Compile every-split theorem with the pinned stock kernel

@@ -20,7 +20,12 @@ def rows : List (List Nat) := [
   [50,51,52,53,54],
   [54,55,56,57,58],
   [58,59,60,61,62],
-  [60,61,62,63,64]
+  [60,61,62,63,64],
+  [64,65,66,67,68],
+  [68,69,70,71,72],
+  [72,73,74,75,76],
+  [76,77,78,79,80],
+  [78,79,80,81,82]
 ]
 
 def val (p s : Nat) : Nat := (rows.getD p []).getD s 0
@@ -65,8 +70,40 @@ theorem pure_trace (n t i j k l : Int)
     _ = n^2*(j*k-i*l)+(((1+n*i)*(1+n*l)-(t+n*j)*(n*k))-1) := by grind
     _ = _ := by rw [h] <;> grind
 
+/-- Reflected mixed components exhaust the support in exactly the deficient cases. -/
+def extendedCheck : Bool :=
+  (List.range 22).all fun p => (List.range 5).all fun s => (List.range 22).all fun j =>
+    decide ((s=2 ∨ s=4) ∧ 2*j≤p ∧ 2*p+s≤42 →
+      2*(2*p+s)≤2*val j (s/2)+val (p-2*j) 0+(if 2*j=p then 2*s else 0))
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+theorem extended_table : extendedCheck = true := by decide
+
+theorem mixed_final_42 (p s j previous : Nat)
+    (single : s=2 ∨ s=4) (size : 2*p+s≤42) (mirror : 2*j≤p)
+    (transport : 2*val j (s/2)+val (p-2*j) 0+(if 2*j=p then 2*s else 0)
+       ≤ previous+(2*p+s)) : 2*p+s ≤ previous := by
+  have h := extended_table
+  simp only [extendedCheck, List.all_eq_true, List.mem_range, decide_eq_true_eq] at h
+  have hp : p<22 := by omega
+  have hs : s<5 := by omega
+  have hj : j<22 := by omega
+  have bound := h p hp s hs j hj ⟨single,mirror,size⟩
+  omega
+
+/-- Bottom rows of equal signed half-words force a literal integral upper translation. -/
+theorem upper_half_row (c d e f g h : Int) (det : e*h-f*g=1)
+    (hc : c= -g) (hd : d=e) : c*e+d*g=0 ∧ c*f+d*h=1 := by
+  subst c
+  subst d
+  exact ⟨by grind, by grind⟩
+
 end MO515077.ExposedTerminal
 
 #print axioms MO515077.ExposedTerminal.paired_final
 #print axioms MO515077.ExposedTerminal.mixed_final
 #print axioms MO515077.ExposedTerminal.pure_trace
+
+#print axioms MO515077.ExposedTerminal.mixed_final_42
+#print axioms MO515077.ExposedTerminal.upper_half_row
