@@ -8,7 +8,7 @@ on:
       - research/math-fleet/workers/w854/rank/meissel/hybrid-source-map.json
 permissions:
   contents: write
-  actions: read
+  actions: write
 jobs:
   stock:
     runs-on: ubuntu-22.04
@@ -20,6 +20,20 @@ jobs:
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       PROOF: proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
     steps:
+      - name: Retire superseded queued modular runs at their exact heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for item in 47654243735:da22b0826e14e7989f2f93d8b6117814ac101244 47650493839:b25d9d183f0ab8d76cb26f85e4b80e9bc7e6a1fd; do
+            id=${item%:*}
+            head=${item#*:}
+            endpoint="repos/tharunekam/math-work/actions/runs/$id"
+            info=$(gh api "$endpoint" --jq '[.status,.head_sha,.head_branch,.path] | join(" ")') || continue
+            if [ "$info" = "queued $head research/math-fleet/w854 .github/workflows/w854-indexed-hybrid.yml" ]; then
+              gh api --method POST "$endpoint/cancel" || echo "Earlier modular job changed state."
+            fi
+          done
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: work
@@ -95,6 +109,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -I "work/$WORKER/rank/meissel/check_indexed_hybrid.py"
+      - name: Verify the shared 838-cut rank bridge and its first semiprime-corrected anchor
+        if: always() && hashFiles('results/*-W854MeisselBridge.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I "work/$WORKER/rank/fixed-cut/check.py"
+      - name: Diagnose an observed SmallWheel interpreter limit with a sequential replay
+        if: always() && hashFiles('results/*-SmallWheel.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I "work/$WORKER/rank/meissel/diagnose_wheel.py"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
