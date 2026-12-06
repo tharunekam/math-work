@@ -1,12 +1,12 @@
 # Admissible quotient packing in the reverse Jacobsthal comparison
 
-Let $Y(z)$ be the maximal cutoff-prime covered interval from Erdős 687 and $h(k)$ the signed, unrestricted Jacobsthal function from Erdős 970. Let $D_u$j$$ be the smallest diameter of a set of $j$ integers that misses a residue modulo every prime at most $u$. The primary W388 clipped-diameter gate checked the exact finite duality: every $L$-site interval contains at most $m$ members of such a set exactly when $L\le D_u(m+1)$.
+Let $Y(z)$ be the maximal cutoff-prime covered interval from Erdős 687 and $h(k)$ the signed, unrestricted Jacobsthal function from Erdős 970. Let $D_u(j)$ be the smallest diameter of a set of $j$ integers that misses a residue modulo every prime at most $u$. The primary W388 clipped-diameter gate checked the exact finite duality: every $L$-site interval contains at most $m$ members of such a set exactly when $L\le D_u(m+1)$.
 
 ## Finite transfer
 
 Suppose an interval $[1,H]$ is covered by one class per prime in $P$. Retain all rows at primes through $u$. For each discarded prime $q>u$, write each survivor attributed to it as $r+qj$, with $0\le r<q$ its original residue. All eligible $j$ lie in the first $L=1+\lfloor H/(u+1)\rfloor$ nonnegative indices. For each old prime $p\le u$, the map $j\mapsto r+qj$ permutes its residue classes. The pullback of the old forbidden class is a forbidden index residue. Thus the index set is admissible below $u$; if $L\le D_u(m+1)$, it contains at most $m$ sites. Summing over discarded primes bounds the whole residual by $m|P\cap(u,\infty)|$.
 
-In particular, if $u\le z$, (km\le\pi(z)-\pi$u$), and
+In particular, if $u\le z$, $km\le\pi(z)-\pi(u)$, and
 $$
  1+\lfloor(Y(z)+1)/(u+1)\rfloor\le D_u(m+1),
 $$

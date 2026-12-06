@@ -41,7 +41,7 @@ Take $w=zL^\delta$ with $0<\delta<A/8$. Here $\log(2y/p)=(1/2+o(1))L$ throughout
 $$
  \sum_{z<p\le w}p^{-1}=(2\delta+o(1))L_2/L.
 $$
-The BFT band cost is consequently $(8\delta+o(1))yL_2/L^2$. The extra divisor primes contribute only $O(y/L^2)$. Taking $y$ to be a suitable constant multiple of $k^2(\log k)^{3-2\delta}$ guarantees $k\le Cw/\log w$; then choose $\delta$ sufficiently close to $A/8$. An analogous subsequential implication follows with $k=\lfloor w/\log w\rfloor$. The classical fourth-order coefficient $4$ at this normalization reproduces the $k^2(\log k)^{2+o(1)}$ scale. This conditional conversion neither improves the unconditional signed bound already known nor supplies an exact order for Erdős 687(i).
+The BFT band cost is consequently $(8\delta+o(1))yL_2/L^2$. The extra divisor primes contribute only $O(y/L^2)$. Taking $y$ to be a suitable constant multiple of $k^2(\log k)^{3-2\delta}$ guarantees $k\le Cw/\log w$; then choose $\delta$ sufficiently close to $A/8$. An analogous subsequential implication follows with $k=\lfloor w/\log w\rfloor$. The classical coefficient $4$ at this normalization reproduces the $k^2(\log k)^{2+o(1)}$ scale. This conditional conversion neither improves the unconditional signed bound already known nor supplies an exact order for Erdős 687(i).
 
 Conversely, if $h(k)\ge k^2/(\log k)^{\sigma+o(1)}$ infinitely often with fixed $\sigma\ge0$, use an actual avoiding interval of length $h(k)-1$ and $y=h(k)-2$. With $w\asymp k\log k$, the known $h(k)\ll k^2$ and the stated lower bound put $z\le w\le zL^{(\sigma+3)/2+o(1)}$. The same band and tail bounds force
 $$
