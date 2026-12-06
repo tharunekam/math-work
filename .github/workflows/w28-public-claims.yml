@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w28-public-claims.yml'
       - 'research/math-fleet/workers/w28/erdos50/verifier/public_status.py'
       - 'research/math-fleet/workers/w28/erdos50/verifier/fork_paths.py'
+      - 'research/math-fleet/workers/w28/erdos50/verifier/worker_and_intake.py'
 permissions:
   contents: read
 jobs:
@@ -22,8 +23,11 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w28/erdos50/verifier/public_status.py
             /research/math-fleet/workers/w28/erdos50/verifier/fork_paths.py
+            /research/math-fleet/workers/w28/erdos50/verifier/worker_and_intake.py
       - name: Read live public queues and compare all submission-fork heads
         run: python3 -I research/math-fleet/workers/w28/erdos50/verifier/public_status.py
+      - name: Compare all worker claims and released exact proofs
+        run: python3 -I research/math-fleet/workers/w28/erdos50/verifier/worker_and_intake.py
       - name: Archive public deconfliction receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
