@@ -91,7 +91,7 @@ private theorem sequence (r : Fin 278 → Bool) (hr : RedFree r) (hb : BlueFree 
     induction j with
     | zero =>
       intro i _
-      first | exact span1 i | (rw [pow_zero, Nat.mul_one]; exact span1 i) | (have hs := span1 i; change p (i+1) ≤ p i + 17; omega)
+      exact span1 i
     | succ j ih =>
       have pos : 0 < 2^j := by positivity
       have h := double_span (neq m red limit (2^j) pos) ih

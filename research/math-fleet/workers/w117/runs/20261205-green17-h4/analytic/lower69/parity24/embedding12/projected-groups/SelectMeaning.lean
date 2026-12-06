@@ -1,6 +1,7 @@
 import SelectRaw
 import Embed12Rules
 
+/-! Interpret the exact selected signed cube on the original 278-point coloring. -/
 namespace Green17Projected
 
 def Matches (f : Nat → Bool) (c : List Int) := ∀l∈c,f (cell l)=required l
@@ -37,7 +38,7 @@ theorem original_exclusions (xs : List (List Int)) (closed : (source xs).Unsat)
   intro hm
   have every : ∀c∈rows xs,satRow (val f j) c := by
     intro c hc
-    simp only [rows,List.mem_append,List.mem_cons,List.not_mem_nil,or_false] at hc
+    simp only [rows,List.mem_append,List.mem_cons,List.not_mem_nil,or_false,or_assoc] at hc
     rcases hc with h|single|rest
     · rcases List.mem_append.mp h with h|h
       · exact geometry_satisfied j (by simpa using red_geom m) h
@@ -55,7 +56,7 @@ theorem original_exclusions (xs : List (List Int)) (closed : (source xs).Unsat)
     apply Array.all_eq_true_iff_forall_mem.mpr
     intro c member
     change c∈(rows xs).toArray at member
-    simpa [satRow] using every c (by simpa using member)
+    simpa [satRow,Std.Sat.CNF.Clause.eval] using every c (by simpa using member)
   exact Bool.noConfusion ((closed _).symm.trans yes)
 
 #print axioms original_exclusions
