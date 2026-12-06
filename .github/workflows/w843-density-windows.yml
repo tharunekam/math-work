@@ -1,15 +1,20 @@
-name: W843 prime-gap exponent 21/32 and the exact remaining Jacobsthal offsets
+name: W843 exact residual for the sharper 29/45 prime gap and complete original receipt replay
 on:
   push:
     branches: [research/math-fleet/w843]
     paths:
       - '.github/workflows/w843-density-windows.yml'
-      - 'research/math-fleet/workers/w843/density-windows/**'
-      - 'research/math-fleet/workers/w843/prime-residual/**'
+      - 'research/math-fleet/workers/w843/density-precision/*.lean'
+      - 'research/math-fleet/workers/w843/density-precision/build.mjs'
+      - 'research/math-fleet/workers/w843/density-precision/check.py'
       - 'research/math-fleet/workers/w843/prime-windows/PrimeWindows.lean'
+      - 'research/math-fleet/workers/w843/prime-residual/PrimeResidual.lean'
+      - 'research/math-fleet/workers/w843/prime-residual/InghamResidual29.lean'
+      - 'research/math-fleet/workers/w843/prime-residual/check.py'
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   kernel:
     concurrency:
@@ -30,9 +35,10 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w843/density-windows/
+            /research/math-fleet/workers/w843/density-precision/
             /research/math-fleet/workers/w843/prime-residual/
             /research/math-fleet/workers/w843/prime-windows/PrimeWindows.lean
+            /research/math-fleet/workers/w843/density-windows/build.mjs
             /research/lefttosolve/oeis-a353709/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -76,24 +82,30 @@ jobs:
           lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee ../results/import-build.log
           test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/687.olean
 
-      - name: Compile the measured density coefficient and both prime-window implications
+      - name: Check the unconditional window and the critical-line reduction
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          src="$PWD/evidence/$WORKER/density-windows"
+          src="$PWD/evidence/$WORKER/density-precision"
           canonical="$PWD/canonical"
           report="$PWD/results"
           cd formal
           lake env python3 -I "$src/check.py" "$canonical" "$src" "$report"
-          lake env python3 -I "$src/../prime-residual/check.py" "$src/.." "$report"
+          lake env python3 -I "$src/../prime-residual/check.py" "$src/.." "$report" 29/45
+      - name: Read the two original ZIPs and compare all twelve axioms reports against the raw Lean output
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I "evidence/$WORKER/prime-residual/recover.py" results/original-receipts
       - name: Archive exact kernel records and all source bytes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w843-canonical-density-windows-${{ github.sha }}
+          name: w843-verified-residual-29-45-${{ github.sha }}
           path: |
             results/*.txt
             results/*.json
             results/*.log
             results/packages.tsv
             results/sources/
+            results/original-receipts/

@@ -8,11 +8,16 @@ import shutil
 import subprocess
 import sys
 
-worker, results = (Path(s).resolve() for s in sys.argv[1:])
+worker, results = (Path(s).resolve() for s in sys.argv[1:3])
+variant = sys.argv[3] if len(sys.argv) > 3 else "21/32"
+if variant not in {"21/32", "29/45"}:
+    raise ValueError("unknown gap theorem")
+required_gap = ("Fleet687.Ingham.prime_gap_twenty_one_thirty_seconds" if variant == "21/32"
+                else "Fleet687.Ingham.prime_gap_29_over_45")
 source = results / "sources"
 objects = results / "objects"
 prior = json.loads((results / "receipt.json").read_bytes())
-if (prior.get("exit") != 0 or "Fleet687.Ingham.prime_gap_twenty_one_thirty_seconds" not in prior["axioms"]
+if (prior.get("exit") != 0 or required_gap not in prior["axioms"]
         or "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" not in prior["lean"]):
     raise ValueError("earlier canonical density proof failed")
 environment = dict(os.environ, LEAN_PATH=str(objects) + os.pathsep + os.environ.get("LEAN_PATH", ""))
@@ -41,6 +46,8 @@ modules = [
         ]
     ]
 ]
+if variant == "29/45":
+    modules[-1] = ["InghamResidual29", "655e74411d481fa1d3fd564cd73a9e1dee9a0f62d570fa236c1c1d8bfc89202b", ["Fleet687.Ingham.primorial_residual_29_over_45"]]
 records = []
 for module, digest, names in modules:
     directory = "prime-windows" if module == "PrimeWindows" else "prime-residual"
