@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "kind": "Windows fixture invocation and future receipt extraction audit",
+  "observed_utc": "2026-12-06 01:45:18 UTC",
+  "repository": "tharunekam/math-work",
+  "run": 47583802151,
+  "attempt": 1,
+  "job": 145874063024,
+  "source_commit": "250a124a1ca9dc727cea2aebf8f4bc1328c39f30",
+  "workflow": {
+    "path": ".github/workflows/w251-native-paths.yml",
+    "git_blob": "5c3821be8fb082a6ab09a24dcf3d76147170b61c",
+    "bytes": 8439,
+    "sha256": "11d70271fc9cf7ab69b44c92d003971544e3aba2a26595693b445685e555fe48"
+  },
+  "actual_observation": {
+    "fixture_step": 6,
+    "fixture_status": "completed",
+    "fixture_conclusion": "success",
+    "source_restore_step": 7,
+    "source_restore_conclusion": "success",
+    "continuation_step": 8,
+    "continuation_status": "in_progress",
+    "raw_job_log_retrieved": false,
+    "result_rows_retrieved": false,
+    "steps": [
+      {
+        "name": "Verify native headers, Merkle differences and the real pinned cache loader",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-06T01:23:03Z",
+        "completed_at": "2026-12-06T01:23:47Z"
+      },
+      {
+        "name": "Restore the exact hash-bound previous census",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-06T01:23:47Z",
+        "completed_at": "2026-12-06T01:23:53Z"
+      },
+      {
+        "name": "Retain complete immutable changed-path vectors",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 8,
+        "started_at": "2026-12-06T01:23:53Z",
+        "completed_at": null
+      }
+    ]
+  },
+  "source_files": {
+    "check.py": {
+      "bytes": 2366,
+      "git_blob": "289dd5378cd2523cf63ae82e6023db8733d782d8",
+      "sha256": "16a0dfb75bc0b8a73966826b029bbd2736078670d0145b7f6b5df88a0c7ad2d3"
+    },
+    "check_merkle_paths.py": {
+      "bytes": 25052,
+      "git_blob": "712050d7191b1fc5f8ada5212223b48dc19964ed",
+      "sha256": "42e8a8ad3d48a1712cfb5f257ca372a36a40a9d018086ed412e437f1d26a97b6"
+    },
+    "check_native_headers.py": {
+      "bytes": 7435,
+      "git_blob": "43c560341fffaa266ad3d231cc0d80e79a21551f",
+      "sha256": "6ca35ccd9953b8599cca7fab00788b1e813ef5c9b76b434e7b828c278383bf2b"
+    },
+    "check_resume_paths.py": {
+      "bytes": 14765,
+      "git_blob": "4b9350cd211daabddd80ce4e21804375ecf443aa",
+      "sha256": "a863f6e6c56991eaaecad5b2b01657270f6d52281b09aaae479d8614c33b827a"
+    },
+    "index.py": {
+      "bytes": 11304,
+      "git_blob": "f95f0cb1be3c87aa5634fb66e12642964e055fe4",
+      "sha256": "2e8811de337f9aef9c6f189b48280d0599abc82e89bc29f5666e6c83b01c4cbb"
+    },
+    "merkle_paths.py": {
+      "bytes": 17327,
+      "git_blob": "188d1be4771befb74e47e7a2df37ad62f53208aa",
+      "sha256": "1c3b299490e89678e7c2794c45e39fd00fdd1d41db41195fbf54dee02ac07b4c"
+    },
+    "native_headers.py": {
+      "bytes": 10373,
+      "git_blob": "c3fa097e646fdf8e558a0275392de7f438f3a95c",
+      "sha256": "60313d370203ec16eb0868ba5f67e912a27d43450cb3dc61553d7ad9f61124df"
+    },
+    "resume_paths.py": {
+      "bytes": 16475,
+      "git_blob": "2b75f9e3e1a6fc57d1965295ce57a1de540944e7",
+      "sha256": "e61e9dbe8d630d23ecfb0d21f733b0811223a39b978c0a3de0906670e299f5fb"
+    },
+    "verify_empty_paths.py": {
+      "bytes": 11305,
+      "git_blob": "ff3c72e468150bf49ec07aa8107926bf0a312fd7",
+      "sha256": "359555f93139edfc36917761a1d7f93b2e0aa2ccd8fe7cb5ec1e561c376cec76"
+    }
+  },
+  "frozen_auditor": {
+    "commit": "2e2b268cd66510936e654b2d7e81a4f3a8140c61",
+    "audit_blob": "829158c3752505aff5120728dc1cf8564b4a4d7a",
+    "publisher_blob": "9af5ea5447c6e3c3bed880c7656fbfb2f06a9144",
+    "loading": "Four byte-bound read-only definitions and their audited imports and globals are loaded."
+  },
+  "expected_fixtures": [
+    {
+      "path": "check.py",
+      "declared_cases": 4,
+      "skip_sites": []
+    },
+    {
+      "path": "check_native_headers.py",
+      "declared_cases": 5,
+      "skip_sites": []
+    },
+    {
+      "path": "check_merkle_paths.py",
+      "declared_cases": 13,
+      "skip_sites": []
+    },
+    {
+      "path": "check_resume_paths.py",
+      "declared_cases": 15,
+      "skip_sites": [
+        "            self.skipTest(\"pass the frozen auditor checkout as the second argument\")",
+        "            self.skipTest(\"pass the frozen auditor checkout as the second argument\")"
+      ]
+    }
+  ],
+  "invocation": {
+    "shell": "pwsh",
+    "runner_label": "windows-2022",
+    "setup_python_action": "a26af69be951a213d495a4c3e4e4022e16d87065",
+    "python_requested": "3.12",
+    "actual_python_version": "pending raw log",
+    "actual_git_version": "pending raw log",
+    "actual_os_version": "pending raw log",
+    "process_flags": [
+      "-X",
+      "utf8",
+      "-IB"
+    ],
+    "platform_banner": "import platform,sys; print(platform.platform()); print(sys.version); assert sys.version_info >= (3,11)",
+    "commands": [
+      "python -X utf8 -IB \"lane/$env:INVENTORY/check.py\"",
+      "python -X utf8 -IB \"lane/$env:INVENTORY/check_native_headers.py\" \"lane/$env:INVENTORY/native_headers.py\"",
+      "python -X utf8 -IB \"lane/$env:INVENTORY/check_merkle_paths.py\" \"lane/$env:INVENTORY/merkle_paths.py\"",
+      "python -X utf8 -IB \"lane/$env:INVENTORY/check_resume_paths.py\" \"lane/$env:INVENTORY/resume_paths.py\" auditor"
+    ],
+    "exit_semantics": "The step sets ErrorActionPreference=Stop and immediately checks LASTEXITCODE after the platform banner, git --version, and each of the four fixture invocations. Every test entry point exits nonzero when unittest result.wasSuccessful is false.",
+    "unicode": "The explicit -X utf8 survives isolated -I mode. File/path bytes and subprocess stdout remain binary where exact Git data matters. Test JSON escapes surrogate code points.",
+    "pinned_loader_argument": "The real auditor directory is supplied as the third controller-test argument; it is an exact commit checkout, and loader checks the source Git blobs and complete byte equality."
+  },
+  "source_archive": {
+    "artifact": 15954588831,
+    "run": 47545327565,
+    "head": "6516800929bb27d11fb5bc4187fcd0e75671f209",
+    "size": 5767712,
+    "sha256": "51db9f0f401edf17ca7f9fcfdddc8fe270444545c91752c52e7b8576768581ba",
+    "frozen_listed_versions": 45457
+  },
+  "scope": "Source-bound invocation audit with successful native Windows fixture and restoration step observations. The complete Windows transcript and census result data are pending.",
+  "pending_extraction": [
+    "Complete job log and actual Python, OS, and Git versions.",
+    "Four unittest summaries, case outcomes, skips, and the Merkle receipt.",
+    "Hash-verified result archive and immutable row certificates.",
+    "Actual verified and unresolved counts for the frozen 45,457-version roster."
+  ]
+}
