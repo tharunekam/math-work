@@ -1,0 +1,7 @@
+# Four simultaneous images of every original open region of 508
+
+For each of the 84 original depth-eight pending regions of simplex 508, the certificate supplies a point in its strict interior whose other three graph-automorphism images also belong to strict interiors of pending regions. The reader checks each point, all 336 images, 3,360 root-facet inequalities, and 2,736 strict midpoint comparisons using BigInt. Of the 84 witnesses, 82 have root-label set {134,289,508}, one has {154,289,508}, and one has {289,508,512}.
+
+The input uses the eight-level historical trees for 134,154,508,512 at fd0c2ae1484a56fde8df752d56540048f8eb9a5e. For 289, it uses the independently checked partial tree in 40e8961d9e63b61986961d8078050f033563c9b3. Snapshot trees retain only splits and the positive/pending tag. The original polytope and triangulation have Git blobs 147a8b576d5cbc480925b2a558ae83a712ed0213 and 6d0564e4551d907108e911253a353e72c5e126cd. The ten oriented facet rows of each root evaluate positively on its opposite vertex and vanish on the other nine. The reader verifies the integral positive barycentric point in the source leaf and follows every midpoint decision in all four images. Run `node verify.mjs` in this directory.
+
+These witnesses establish a limitation of the four-image covering strategy with precisely these frozen trees. New positive subcells can remove individual obstructions. An unresolved point in this certificate is a point outside the listed positive regions, regardless of whether it admits a sparse half.
