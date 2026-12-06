@@ -50,6 +50,9 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           cd sponsor/lean
           lake build +Ruliology.CellularAutomata.Rule30SidewaysLocks +Ruliology.CellularAutomata.Rule30GateTrapWords 2>&1 | tee ../../causal-receipt/sponsor-build.log
+          if [[ '${{ matrix.width }}' == '17' ]]; then
+            lake build +Ruliology.CellularAutomata.Rule30GapRepetitions 2>&1 | tee ../../causal-receipt/edge-sponsor-build.log
+          fi
       - name: Reconstruct and check every transition against the original Rule 30 strip
         shell: bash
         run: |
