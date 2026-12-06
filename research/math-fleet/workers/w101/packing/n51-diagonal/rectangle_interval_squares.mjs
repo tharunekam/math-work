@@ -47,7 +47,7 @@ let lastWidthTables = null;
 // Reflections within the squares make the largest rectangle vertical. Board interchange
 // puts this domino in the first square. Its coordinates remain unrestricted.
 export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind = "domino",
-    firstRowStart = 0, firstRowCount = Infinity, singleRectangle = false) {
+    firstRowStart = 0, firstRowCount = Infinity, singleRectangle = false, gateFactory = null) {
   if (!Number.isSafeInteger(firstRowStart) || firstRowStart < 0 ||
       (firstRowCount !== Infinity && (!Number.isSafeInteger(firstRowCount) || firstRowCount < 0)) ||
       (firstRowCount !== Infinity && !Number.isSafeInteger(firstRowStart + firstRowCount))) {
@@ -76,6 +76,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
       (!singleRectangle&&longSide(k)>width))) throw new Error("Tile exceeds the board dimensions");
   labels.reverse();
   const count = labels.length;
+  const gate=gateFactory?gateFactory(width,height,labels):null;let gateRejected=0;
   const all = 2 ** count - 1;
   const half = count >> 1;
   const lowerRadix = 2 ** half;
@@ -254,6 +255,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
       return false;
     }
     maximumPlaced = Math.max(maximumPlaced, schedule.length);
+    if(gate&&!gate(remaining,y,schedule)){gateRejected++;return false;}
     let next = y + 1;
     while (next < height && !ends[next]) next++;
     if (next === height) {
@@ -306,8 +308,9 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
     // Geometry depends on earlier start times. Cache a failed interval profile
     // only when no coordinate-realization test occurred anywhere below it.
     const previousTests = geometryTests;
+    const previousGateRejections=gateRejected;
     const found = fill(next, ends[next], remaining, 0);
-    if (!found && !stopped && previousTests === geometryTests && failedProfiles.size < 300000) {
+    if (!found && !stopped && previousTests === geometryTests && previousGateRejections === gateRejected && failedProfiles.size < 300000) {
       failedProfiles.add(key);
     }
     return found;
@@ -329,7 +332,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
     partialFirstRow: budgetStopped ? currentFirstRow : null,
     rangeFinished, rootEnumerationComplete, completeRootCoverage,
     visits, roots: firstRows, pruned, maxTilesInSomeSchedule: maximumPlaced,
-    complete, geoNodes: geometryNodes, solution
+    complete, geoNodes: geometryNodes, solution,...(gate?{gateRejected}: {})
   };
 }
 
