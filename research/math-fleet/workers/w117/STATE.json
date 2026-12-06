@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-06T03:24:00Z",
+  "timestamp": "2026-12-06T03:27:00Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -253,7 +253,7 @@
         }
       }
     },
-    "status_note": "V2 and V3 kernel workflows remain queued; five disjoint deeper exact certificates independently replayed and lifted (900 new original-CNF steps), four additional parent RUP joins, candidate union 631. Exact partition kernel success independently archived. Generation 4 expired; original-planner recovery queued. No root proof.",
+    "status_note": "Exact original-CNF replay and explicit signed crosswalk now cover candidate union 648, residual 1543 (22 additional versus V3), no global count. Six new independent module sources and conditional V4 committed; dedicated kernel workflow committed. V2 and parent workflow remain queued, V3 and V4 composition require later kernel checks. Generation 4 expired; existing original-planner recovery queued; no duplicate claim or SAT solver.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -288,7 +288,8 @@
           "conclusion": null
         }
       ],
-      "scope": "Numerical replay of original-CNF certificates and exact signed guard coverage. Neither ParentAssembly nor ComposedV3 has ordinary Lean acceptance yet; no global inventory claim."
+      "scope": "Numerical replay of original-CNF certificates and exact signed guard coverage. Neither ParentAssembly nor ComposedV3 has ordinary Lean acceptance yet; no global inventory claim.",
+      "workflow_scope_correction": "47598249527 renews ownership, builds ParentPart00..08 and checks ParentAssembly. It does not check HistoricalComposedV3; that conditional composition must be checked separately after the prerequisites."
     },
     "historical_direct_432_kernel": {
       "run": 47501434515,
@@ -330,6 +331,45 @@
       "additional_parent_joins": 4,
       "additional_leaves_from_joins": 0,
       "scope": "Exact signed guards outside V3, independent original RUP replay and new Lean source candidate; neither new global total nor accepted combined proof."
+    },
+    "propagation_residual_slices": {
+      "script_commit": "a9f863ae36f4c6df6d1048e7956cdd3d990179d2",
+      "proof_commit": "088a7d05de70cbb528578def8eb121a85c5a6aa5",
+      "proof_blob": "a0276f4a424ef5ae5af789eebc29abd2ad830896",
+      "additional_exact_ids": [
+        212,
+        404,
+        607,
+        621,
+        677,
+        754,
+        757,
+        758,
+        761,
+        948,
+        959,
+        962,
+        1020,
+        1074,
+        1122,
+        1132,
+        2012
+      ],
+      "sparse_steps": 397,
+      "hints": 11721,
+      "numerical_replay": true,
+      "manifest_commit": "b379fe2d45aee0a840fa72492079ea61251935d2",
+      "manifest": "verification/deeper-kernels/manifest.json",
+      "combined_with_five": 22,
+      "combined_candidate_v4": 648,
+      "remaining_outside_v4": 1543,
+      "v4_source_commit": "ed4c5f9ef241d984fb49a7b22548553e9d401103",
+      "v4_source_sha256": "11461d6d485d9e88ec749ba1f36bcfe54c2e4d458fd7fb3fc147c958b686cd2f",
+      "new_module_workflow_commit": "d99ec6e2efff0aedda37a3071c28dfb3391a74b2",
+      "new_module_workflow_run": null,
+      "new_module_workflow_status": "push committed; no run returned yet",
+      "kernel_verdict": null,
+      "scope": "17 exact original sparse traces outside V3 plus five deeper terminals; no global inventory claim or whole H4 proof. New workflow checks only six independent modules; V4 linking requires V2 and ParentAssembly plus V3 composition."
     }
   },
   "last_verified_canonical_reduction": {
