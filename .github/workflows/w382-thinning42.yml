@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w382]
     paths:
       - 'research/math-fleet/workers/w382/checker/thinning42-original-inputs.json'
+      - 'research/math-fleet/workers/w382/joins/ThinDenseHalf.lean'
 permissions:
   contents: read
   actions: read
@@ -60,5 +61,7 @@ jobs:
             checked/build/Erdos142Upper42.*
             checked/build/AuditErdos142Upper42.*
             checked/build/thinning-upper42.json
+            checked/build/AuditThinningReduction.*
+            checked/build/thinning42-reduction.json
           if-no-files-found: error
           retention-days: 30

@@ -2,6 +2,7 @@
 from hashlib import sha256
 from io import BytesIO
 import json
+import os
 from pathlib import Path, PurePosixPath
 import shutil
 import sys
@@ -46,13 +47,18 @@ def restore_archive(raw, build):
     return receipt
 
 
-def load_census(build,plan):
+def load_census_base(build):
     raw,base=artifact(CENSUS_RUN,"census22-original-base",CENSUS_WORKER,wait=False)
     assert base["id"]==15985150079 and base["digest"]=="sha256:82be867a8da2d6f97ab3de4d106d464824c22048a378334ed5e3a7a928a01963"
     record=restore_archive(zip_entry(raw,"census22-base.tar.gz"),build)
     windows=record["compiler"]
     assert COMPILER in windows and "4.33.1" in windows and record["exit_status"]==0 and record["worker"]==CENSUS_WORKER
     restore_capacities(build,windows)
+    return windows,base
+
+
+def load_census(build,plan):
+    windows,base=load_census_base(build)
     accepted=json.loads((WORKER/"checker/population22-membership-ranges.json").read_bytes())
     assert accepted["run"]==CENSUS_RUN and accepted["source"]==CENSUS_WORKER
     rows=sorted(accepted["ranges"],key=lambda r:r["index"])
@@ -92,30 +98,47 @@ def load_routing(build,gate,compiler):
     return {"run":route_run,"worker":route_worker,"archive":desc["id"],"digest":desc["digest"]}
 
 
+def ensure(stock,build,prior,module):
+    if module=="Std" or (build/(module+".olean")).is_file():
+        return
+    destination=build/(module+".lean")
+    if not destination.exists():
+        if module in stock.BASE:
+            destination.write_bytes(stock.pinned_input(module,prior)[1])
+        else:
+            path=next(folder/(module+".lean") for folder in (HERE,WORKER/"census",WORKER/"lean")
+                      if (folder/(module+".lean")).is_file())
+            shutil.copyfile(path,destination)
+    for dep in stock.imports(destination):
+        ensure(stock,build,prior,dep)
+    stock.kernel(build,module)
+
+
+
 def main():
     output,prior,exe=(Path(a).resolve() for a in sys.argv[1:4])
     output.mkdir(parents=True,exist_ok=True)
     stock,version=configure(exe)
+    gate_path=WORKER/"checker/thinning42-original-inputs.json"
+    if not gate_path.is_file():
+        build=output/"build"
+        build.mkdir()
+        _,base=load_census_base(build)
+        ensure(stock,build,prior,"ThinDenseHalf")
+        ns="Erdos142Interval90.DenseHalves."
+        facts=stock.audit(build,"AuditThinningReduction",[("ThinDenseHalf",ns+n)
+                         for n in ("thin_left","upper42_of_thinning")])
+        receipt={"compiler":version,"worker":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],
+                 "base_artifact":base["id"],"axioms":facts,"only_conditional_bound":True,"exit_status":0}
+        (build/"thinning42-reduction.json").write_text(json.dumps(receipt,indent=2)+"\n")
+        print(json.dumps(receipt),flush=True)
+        return
     plan,_,_=read_inputs()
-    gate=json.loads((WORKER/"checker/thinning42-original-inputs.json").read_bytes())
+    gate=json.loads(gate_path.read_bytes())
     build,_,base=load_base(output,version)
     windows,census=load_census(build,plan)
     routing=load_routing(build,gate,windows)
-    def ensure(module):
-        if module=="Std" or (build/(module+".olean")).is_file():
-            return
-        destination=build/(module+".lean")
-        if not destination.exists():
-            if module in stock.BASE:
-                destination.write_bytes(stock.pinned_input(module,prior)[1])
-            else:
-                path=next(folder/(module+".lean") for folder in (HERE,WORKER/"census",WORKER/"lean")
-                          if (folder/(module+".lean")).is_file())
-                shutil.copyfile(path,destination)
-        for dep in stock.imports(destination):
-            ensure(dep)
-        stock.kernel(build,module)
-    ensure("ThinDenseHalf")
+    ensure(stock,build,prior,"ThinDenseHalf")
     original=json.loads((WORKER/"checker/full22-first-range-roots.json").read_bytes())
     reports=sorted(original["ranges"],key=lambda r:r["index"])
     assert len(reports)==24

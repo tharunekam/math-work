@@ -3,7 +3,7 @@ import Orientation
 import ForwardCap45
 
 namespace Erdos142Interval90.DenseHalves
-open FourTermInterval FourTermInterval.Capped FourTermInterval.GroupedMask
+open FourTermInterval FourTermInterval.Extrema FourTermInterval.Capped FourTermInterval.GroupedMask
 
 private theorem prefix_of_count (s : Nat → Bool) (n k : Nat) (enough : k ≤ count s 0 n) :
     ∃ c ≤ n, count s 0 c = k := by
