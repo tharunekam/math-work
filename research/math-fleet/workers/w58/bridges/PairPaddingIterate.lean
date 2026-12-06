@@ -46,12 +46,12 @@ private theorem iterate {n : ℕ} (hn : 0 < n) (H : SimpleGraph (Cube n))
     · change ((m+2 : ℕ) : ℝ) * excess (graph (fun _ => M) parity) = _
       rw [graph_excess_repeat hm M, Nat.cast_add, Nat.cast_ofNat]
       calc
-        _ = (m : ℝ)*excess M := by field_simp [hz] <;> ring
+        _ = (m : ℝ)*excess M := by field_simp [hz]
         _ = _ := he
     · change ((m+2 : ℕ) : ℝ)^2 * vacancy (graph (fun _ => M) parity) = _
       rw [PairPaddingVacancies.graph_vacancy_repeat hm M, Nat.cast_add, Nat.cast_ofNat]
       calc
-        _ = (m : ℝ)^2*vacancy M := by field_simp [hz] <;> ring
+        _ = (m : ℝ)^2*vacancy M := by field_simp [hz]
         _ = _ := hv
     · intro v
       change |2*((graph F parity).degree v : ℤ)-((m+2 : ℕ) : ℤ)| ≤ _
