@@ -22,6 +22,14 @@ def triples : List Nat → List Triple
 def Triple.value (t : Triple) := t.a+t.b+t.c
 def Triple.multiplicity (t : Triple) (x : Nat) : Nat := [t.a,t.b,t.c].count x
 
+def insertTriple (x : Triple) : List Triple → List Triple
+  | [] => [x]
+  | y::ys => if x.value≤y.value then x::y::ys else y::insertTriple x ys
+
+def sortedTriples : List Triple → List Triple
+  | [] => []
+  | x::xs => insertTriple x (sortedTriples xs)
+
 /-- Adjacent repeats in the sorted list of all unordered triples. A class
 of three or more equal sums produces at least two adjacent repeats. -/
 def adjacent : List Triple → List (Triple × Triple)
@@ -37,7 +45,7 @@ structure Example where
 
 def valid (w : Example) : Bool :=
   let row := w.old++w.fresh
-  let sorted := (triples row).mergeSort (fun a b => decide (a.value≤b.value))
+  let sorted := sortedTriples (triples row)
   decide (row.Pairwise (· < ·)) && !(w.old.isEmpty) && match adjacent sorted with
     | [(a,b)] =>
       let code := w.fresh.map fun n => (a.multiplicity n:Int)-(b.multiplicity n:Int)

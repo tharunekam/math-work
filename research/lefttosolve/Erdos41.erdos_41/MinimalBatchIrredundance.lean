@@ -21,7 +21,7 @@ def disjointWitness (r : List Nat) (pair : Triple × Triple) : Bool :=
 
 def reject (w : Example) : Bool :=
   let r := row w
-  let sorted := (triples r).mergeSort fun a b => decide (a.value≤b.value)
+  let sorted := sortedTriples (triples r)
   (adjacent sorted).any (disjointWitness r)
 
 def allOmissions (w : Example) : Bool :=
