@@ -1,0 +1,41 @@
+Generated full Lucas proof job 145934144290
+2026-12-06T07:24:12.3645500Z [36;1mgit -C receipts rev-parse HEAD | tee results/source-commit[0m
+2026-12-06T07:24:12.3645933Z [36;1msha256sum packet/*.lean | tee results/source-sha256[0m
+2026-12-06T07:24:24.5928027Z 31064e878e5f36f6790d635c5f6386541746dc9556268cbf3d9b793805f0dc5d  packet/ExactOrdinary44.lean
+2026-12-06T07:24:24.5929166Z 8f8f1e12e41b57f603c12aefb76943c4f8c1c83ae938794a5a85ce0b91b84b9b  packet/LowerOrdinary44.lean
+2026-12-06T07:24:24.5930276Z 6a15b78be8daf13e62621c54cd6b0d8c7c5a263d8d02be9d200df8a5408b10b1  packet/WinningPrimes44.lean
+2026-12-06T07:24:24.5974496Z [36;1mtest "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-06T07:24:24.5977595Z [36;1mecho "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -[0m
+2026-12-06T07:25:35.3020060Z [36;1m    printf "lean -j2 --root=. -DautoImplicit=false -o %s.olean %s.lean\n" "$name" "$name" | tee -a ../results/commands[0m
+2026-12-06T07:25:35.3021107Z [36;1m    if lean -j2 --root=. -DautoImplicit=false -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log" && test -s "$name.olean" && ! grep -Eq "sorryAx|warning:|error:" "../results/$name.log"; then[0m
+2026-12-06T07:25:36.1138607Z lean -j2 --root=. -DautoImplicit=false -o WinningPrimes44.olean WinningPrimes44.lean
+2026-12-06T07:25:42.5309169Z 'A154258.Winning44.winning_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:25:42.5310535Z 'A154258.Winning44.winning_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:25:42.6277814Z lean -j2 --root=. -DautoImplicit=false -o LowerOrdinary44.olean LowerOrdinary44.lean
+2026-12-06T07:26:30.4669800Z 'A154258.Lower44.powerTwo_eq' depends on axioms: [propext, Quot.sound]
+2026-12-06T07:26:30.4694669Z 'A154258.Lower44.rejects_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:26:30.4695489Z 'A154258.Lower44.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:26:30.4696059Z 'A154258.Lower44.no_earlier_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:26:30.4696646Z 'A154258.Lower44.winning_identity_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:26:30.4697229Z 'A154258.Lower44.no_earlier_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:26:30.4697792Z 'A154258.Lower44.winning_identity_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:26:30.6647507Z lean -j2 --root=. -DautoImplicit=false -o ExactOrdinary44.olean ExactOrdinary44.lean
+2026-12-06T07:26:32.1704981Z 'A154258.Exact44.least_ordinary_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:26:32.1705905Z 'A154258.Exact44.least_ordinary_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent rejection job 145934130399
+2026-12-06T07:08:27.5343095Z [36;1mtest "$(git -C research-checkout rev-parse HEAD)" = 11974536016c8c3cc7c090ca1d2694c1af140c35[0m
+2026-12-06T07:08:27.5345196Z [36;1msha256sum packet/*.lean > results/source-sha256[0m
+2026-12-06T07:08:27.5345654Z [36;1mgit -C research-checkout rev-parse HEAD > results/source-commit[0m
+2026-12-06T07:08:27.5608224Z [36;1mtest "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-06T07:08:27.5611867Z [36;1mecho "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -[0m
+2026-12-06T07:09:34.9115271Z [36;1m    printf "lean -j2 --root=. -DautoImplicit=false -o %s.olean %s.lean\n" "$name" "$name" | tee -a ../results/commands[0m
+2026-12-06T07:09:34.9116326Z [36;1m    if lean -j2 --root=. -DautoImplicit=false -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log" && test -s "$name.olean" && ! grep -Eq "sorryAx|warning:|error:" "../results/$name.log"; then[0m
+2026-12-06T07:09:35.5446161Z lean -j2 --root=. -DautoImplicit=false -o LowerOrdinary44.olean LowerOrdinary44.lean
+2026-12-06T07:10:20.4510781Z 'A154258.Lower44.powerTwo_eq' depends on axioms: [propext, Quot.sound]
+2026-12-06T07:10:20.4511850Z 'A154258.Lower44.rejects_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:10:20.4512938Z 'A154258.Lower44.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:10:20.4513786Z 'A154258.Lower44.no_earlier_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:10:20.4514667Z 'A154258.Lower44.winning_identity_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:10:20.4515542Z 'A154258.Lower44.no_earlier_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T07:10:20.4516420Z 'A154258.Lower44.winning_identity_1' depends on axioms: [propext, Classical.choice, Quot.sound]
