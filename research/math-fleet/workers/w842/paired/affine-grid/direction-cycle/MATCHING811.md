@@ -1,0 +1,9 @@
+# An exact coloring avoiding 811 for every larger total
+
+For every integer c>811 there is an exact c-edge-coloring of the countably infinite complete graph with no infinite induced complete subgraph using 811 colors.
+
+Use the [four-part random construction](alteration-proof.md) with 27 forbidden supports on 42 anchors and four external colors when all attachment groups are present. Every selection of 42 anchors contains at most 26 full cells and therefore at least 809 internal colors. Smaller selections either have at most 780 colors or, at order 41, have even palette size. This excludes 807. The partial-group triangular values also avoid 811. The alteration and deletion argument supplies arbitrary support counts up to its certified capacity and a quantitative cofinite capacity for all orders from 400 onward.
+
+The [different-residue theorem](../../modulo-three/README.md) covers every total c incongruent to 811 modulo three. For congruent totals, the conservative model leaves precisely 5,779 finite exceptions. The largest is 65,725. The finite witnesses use 5,594 two-class graphs, 165 singleton third classes, 19 doubletons and one tripleton. The literal verifier checks all 237,303,002 finite edges, 1,526,908 tail attachments and 74,742,490 class-prefix palettes, with at most 624 anchors. It regenerates the full required set from the alteration model and checks the integer parameters against an independently reconstructed coloring.
+
+Run `node alteration.mjs` and `node verify811.mjs` from this directory. Their expected outputs are [alteration-models.json](alteration-models.json) and [811-verified.json](811-verified.json). Both exported programs were executed in V8. The optional weaker cross-edge condition has a smaller finite complement. The 811 packet verifies the full conservative one.
