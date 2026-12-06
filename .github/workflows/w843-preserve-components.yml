@@ -1,0 +1,41 @@
+name: Preserve the exact W843 component kernel archive and refresh signed receipt status
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-preserve-components.yml']
+permissions: {}
+jobs:
+  preserve:
+    runs-on: windows-2025
+    timeout-minutes: 22
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Preserve the recorded source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/operations
+      - name: Validate every accepted module and the original timeout before archiving
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          python -I research/math-fleet/workers/w843/operations/archive_components.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Read the current canonical paths and existing signed packet
+        shell: pwsh
+        run: |
+          python -I research/math-fleet/workers/w843/operations/canonical_family.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-original-components-and-publication-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
