@@ -18,6 +18,7 @@ import zipfile
 SOURCE = Path(__file__).with_name("batch-projection-input.json")
 INPUT = json.loads(SOURCE.read_text())
 ROOT = INPUT["root_id"]
+FAMILIES = INPUT["family_roots"]
 TARGETS = set(INPUT["exact_paths"])
 REPOSITORY = "lefttosolve2/open-math-agents"
 TOKEN = os.environ["GH_TOKEN"]
@@ -36,7 +37,7 @@ def relevant(paths):
         if len(name) != 2 or name[0] not in ("proofs", "reductions", "statements"):
             continue
         stem = name[1].removesuffix(".lean")
-        if stem == ROOT or stem.startswith(ROOT + "."):
+        if any(stem == family or stem.startswith(family + ".") for family in FAMILIES):
             matches.append(path)
     return sorted(set(matches))
 
@@ -53,7 +54,8 @@ def request(route, payload=None):
         try:
             req = urllib.request.Request(url, data=data, headers=headers)
             with urllib.request.urlopen(req, timeout=40) as response:
-                return json.load(response)
+                content = response.read()
+                return json.loads(content) if content else {}
         except (urllib.error.URLError, TimeoutError):
             if attempt == 2:
                 raise
@@ -128,6 +130,7 @@ def work():
         "workflow_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
         "input_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
         "root_id": ROOT,
+        "family_roots": FAMILIES,
         "exact_paths": sorted(TARGETS),
         "publication_scope": INPUT["publication_scope"],
         "baseline": {},
@@ -136,6 +139,20 @@ def work():
         "hits": [],
         "complete": False,
     }
+    predecessor = INPUT["predecessor"]
+    route = f"repos/tharunekam/math-work/actions/runs/{predecessor['run']}"
+    previous = request(route)
+    assert previous["head_sha"] == predecessor["head"]
+    assert previous["head_branch"] == predecessor["branch"]
+    result["predecessor"] = dict(predecessor, observed_status=previous["status"])
+    if previous["status"] == "queued":
+        try:
+            request(route + "/cancel", {})
+            result["predecessor"]["cancellation"] = "requested"
+        except Exception as error:
+            after = request(route)
+            result["predecessor"]["after_request"] = after["status"]
+            result["predecessor"]["request_error"] = type(error).__name__ + " " + str(error)
     seed = {}
     baseline = INPUT["baseline"]
     empty = {(row["pr"], row["head"]): row
