@@ -359,3 +359,12 @@ If each vertex of a no-two graph belongs to at most two empty squares, every emp
 The all-dimensional argument reduces disjoint empty direction pairs to two finite cases by minimizing the Hamming distance between their faces. The pairwise-intersecting triangle alternative collapses by parallel translations. The independent finite core exhausts 97 Q4 nodes and 16,661 Q5 nodes under 20,000-node caps. Its complete source and exact stdout are `no_two_disjoint_incidence.js` and `.json`. The audit is `receipts/20261206T0109Z-common-axis.json`. These are mathematical and executable finite proofs, with kernel verification pending.
 
 The incomplete connected Q6 search has been saved after 150,000 nodes with its full continuation source and frontier in `receipts/20261206T0109Z-connected-q6-frontier.json`. Its outcome is UNKNOWN. The root still contains one sorry, and the native Windows24 job remains queued.
+
+
+## 2026-12-06 01:23 UTC · Independent standard proof certificates
+
+Both finite common-axis inputs now have independently checked DIMACS/RUP certificates in the worker's `certificates/no_two_disjoint` directory. Q4 has 56 variables, 610 clauses and 70 proof additions. Q5 has 160 variables, 4,802 clauses and 5,231 additions, ending in empty clause 10,033. The latter certificate is 452,298 bytes.
+
+A separately written checker regenerated the full cube encoding using direct coordinate-bit edge indexing and checked every RUP hint. All 610 Q4 hints and 48,873 Q5 hints passed. Deliberately corrupted inputs were rejected. The exact audit is `receipts/20261206T0123Z-common-axis-rup.json`. The producer source also checks encoding equivalence for every Q2 and Q3 edge assignment.
+
+Lean formalization of the finite semantic bridge and kernel replay is in progress. All certificates are stored as immutable source/data with exact hashes. The root remains unverified with one sorry.

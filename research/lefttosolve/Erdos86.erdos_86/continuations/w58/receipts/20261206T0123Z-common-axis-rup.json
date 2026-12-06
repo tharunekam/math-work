@@ -1,0 +1,151 @@
+{
+  "checked_at": "2026-12-06T01:22:56Z",
+  "certificates": [
+    {
+      "path": "research/math-fleet/workers/w58/certificates/no_two_disjoint/no_two_disjoint_rup.js",
+      "git_blob": "81816c613c928a9ff30ccc757d315918d111e4ed"
+    },
+    {
+      "path": "research/math-fleet/workers/w58/certificates/no_two_disjoint/no_two_disjoint_rup_check.js",
+      "git_blob": "18ce533b05177d6180e5a71dc72ae73f1e4c9791"
+    },
+    {
+      "path": "research/math-fleet/workers/w58/certificates/no_two_disjoint/no_two_disjoint_rup.json",
+      "git_blob": "14aafde0cff372ba9736cb5ea28abb0b76108d34"
+    },
+    {
+      "path": "research/math-fleet/workers/w58/certificates/no_two_disjoint/no_two_disjoint_q4.cnf",
+      "git_blob": "b097f4d52b7bb296980d0acabdff08a737f92499"
+    },
+    {
+      "path": "research/math-fleet/workers/w58/certificates/no_two_disjoint/no_two_disjoint_q4.lrat",
+      "git_blob": "eeadb46d455a751308313dfe4e1160aaa4863d22"
+    },
+    {
+      "path": "research/math-fleet/workers/w58/certificates/no_two_disjoint/no_two_disjoint_q5.cnf",
+      "git_blob": "b9d384b535f37700dc23ced1b4da60abe34c7cf8"
+    },
+    {
+      "path": "research/math-fleet/workers/w58/certificates/no_two_disjoint/no_two_disjoint_q5.lrat",
+      "git_blob": "2a0f4d29c8b7920648d0b879058a83442c28ad13"
+    }
+  ],
+  "producer_receipt": {
+    "format": "no-two-disjoint-incidence-rup-v1",
+    "encodingChecks": [
+      {
+        "n": 2,
+        "checked": 16,
+        "accepted": 9
+      },
+      {
+        "n": 3,
+        "checked": 4096,
+        "accepted": 182
+      }
+    ],
+    "kernelChecked": false,
+    "unrestrictedRootVerified": false,
+    "cases": [
+      {
+        "dimension": 4,
+        "prescribedEmptyFaces": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ],
+        "variables": 56,
+        "clauses": 610,
+        "nodeLimit": 50000,
+        "nodes": 97,
+        "limitReached": false,
+        "outcome": "UNSAT",
+        "rawProofAdditions": 97,
+        "rawRupAccepted": true,
+        "trimmedProofAdditions": 70,
+        "duplicateAdditionsRemoved": 27,
+        "trimmedRupAccepted": true,
+        "finalClauseId": 680,
+        "cnfFile": "no_two_disjoint_q4.cnf",
+        "cnfGitBlob": "b097f4d52b7bb296980d0acabdff08a737f92499",
+        "cnfBytes": 8364,
+        "proofFile": "no_two_disjoint_q4.lrat",
+        "proofGitBlob": "eeadb46d455a751308313dfe4e1160aaa4863d22",
+        "proofBytes": 3759
+      },
+      {
+        "dimension": 5,
+        "prescribedEmptyFaces": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            16,
+            2,
+            3
+          ]
+        ],
+        "variables": 160,
+        "clauses": 4802,
+        "nodeLimit": 50000,
+        "nodes": 16661,
+        "limitReached": false,
+        "outcome": "UNSAT",
+        "rawProofAdditions": 16661,
+        "rawRupAccepted": true,
+        "trimmedProofAdditions": 5231,
+        "duplicateAdditionsRemoved": 11430,
+        "trimmedRupAccepted": true,
+        "finalClauseId": 10033,
+        "cnfFile": "no_two_disjoint_q5.cnf",
+        "cnfGitBlob": "b9d384b535f37700dc23ced1b4da60abe34c7cf8",
+        "cnfBytes": 76231,
+        "proofFile": "no_two_disjoint_q5.lrat",
+        "proofGitBlob": "2a0f4d29c8b7920648d0b879058a83442c28ad13",
+        "proofBytes": 452298
+      }
+    ]
+  },
+  "independent_check": {
+    "results": [
+      {
+        "dimension": 4,
+        "canonicalCubeEncoding": true,
+        "accepted": true,
+        "variables": 56,
+        "initialClauses": 610,
+        "additions": 70,
+        "hints": 610,
+        "unitSteps": 540,
+        "finalClauseId": 680
+      },
+      {
+        "dimension": 5,
+        "canonicalCubeEncoding": true,
+        "accepted": true,
+        "variables": 160,
+        "initialClauses": 4802,
+        "additions": 5231,
+        "hints": 48873,
+        "unitSteps": 43642,
+        "finalClauseId": 10033
+      }
+    ],
+    "corrupted_proofs_rejected": 2,
+    "encodingConstruction": "Direct coordinate-bit deletion for edge slots, face descriptors and corners, independently compared clause-by-clause in exact order."
+  },
+  "proof_method": "Each LRAT addition is checked by strict RUP under the negation of its clause, using only previously available initial or learned clauses.",
+  "encoding": "Independently regenerated clause-by-clause from coordinate-bit edge indices, all forbidden face patterns, empty-face flag equivalences, all triples of incident face flags and two prescribed flags.",
+  "lean_verification": "pending",
+  "root_verified": false,
+  "remaining_root_sorry_count": 1
+}

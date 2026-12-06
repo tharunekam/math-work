@@ -363,3 +363,29 @@ Suppose these three empty-face types occur. For any external coordinate $r$, the
 All empty faces therefore share one axis. Every square in either perpendicular facet omits that axis and is nonempty. Applying the explicit facet completion proves the stated cone inequality.
 
 The standalone finite source was rerun independently in 2.723 seconds, and complete stdout matched **no_two_disjoint_incidence.json** byte-for-byte. Kernel verification of these two finite inputs and the global reduction remains pending.
+
+
+### Independent CNF and proof-certificate verification
+
+The same finite inputs now have standard DIMACS encodings and RUP-only LRAT certificates in the worker's **certificates/no_two_disjoint** directory. For each face $F$, an auxiliary Boolean variable $y_F$ records that all four edge variables are false.
+
+Seven clauses exclude the six two-edge patterns and the full face. Four clauses $\neg y_F\lor\neg e$ and one clause $y_F\lor e_1\lor e_2\lor e_3\lor e_4$ enforce the empty-face equivalence. At each vertex, a negative clause for every triple of distinct incident face flags enforces the incidence bound. Two positive unit flags prescribe the normalized empty faces. Thus any geometric counterexample has a satisfying extension obtained by computing its empty-face flags.
+
+| Dimension | Variables | Initial clauses | Verified proof additions | Final empty-clause ID |
+| --- | --- | --- | --- | --- |
+| 4 | 56 | 610 | 70 | 680 |
+| 5 | 160 | 4,802 | 5,231 | 10,033 |
+
+The independent checker reconstructs every edge slot by deleting its coordinate bit, regenerates all clauses in their recorded order, and compares the complete formula. For each learned clause, it assumes its negation and checks every listed hint as a unit or conflicting clause. It rejects unavailable hints, satisfied hints, non-unit hints, malformed clauses and steps without a final conflict. Every accepted addition therefore follows from the current clause database. The final empty clause establishes unsatisfiability. Two deliberately corrupted proof inputs were also rejected.
+
+The independent pass checked 610 hints in Q4 and 48,873 in Q5. The larger trimmed certificate occupies 452,298 bytes. The generator additionally checked the encoding against every Boolean edge assignment in Q2 and Q3, regenerated both proof traces and checked the raw and trimmed proofs.
+
+From the certificate directory, run the generator with an output directory and check each written pair.
+
+~~~sh
+node no_two_disjoint_rup.js OUTPUT_DIR
+node no_two_disjoint_rup_check.js 4 OUTPUT_DIR/no_two_disjoint_q4.cnf OUTPUT_DIR/no_two_disjoint_q4.lrat
+node no_two_disjoint_rup_check.js 5 OUTPUT_DIR/no_two_disjoint_q5.cnf OUTPUT_DIR/no_two_disjoint_q5.lrat
+~~~
+
+The certificate audit and source hashes are preserved in **receipts/20261206T0123Z-common-axis-rup.json**. The finite semantic bridge and kernel replay remain under Lean formalization.
