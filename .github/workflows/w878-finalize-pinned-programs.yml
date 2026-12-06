@@ -1,0 +1,101 @@
+name: Assemble all 22 checked cage masks against the registered theorem
+on:
+  workflow_dispatch:
+    inputs:
+      program_run:
+        type: string
+        required: true
+        description: Pinned program replay containing all completed mask artifacts
+  push:
+    branches: [research/math-fleet/w878]
+    paths: ['research/math-fleet/workers/w878/search/finalize-run.txt']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  classify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w878/search
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the exact Lean and Mathlib release and unfold audited sources
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          mkdir -p receipts
+          lean --version | tee receipts/version
+          lake exe cache get >receipts/cache.stdout 2>receipts/cache.stderr
+          echo "841c82930c10503ba1382dc451166365e4c3ea46f23e045b257bec6902ea9136  ../evidence/research/math-fleet/workers/w878/search/pinned-programs-capsule.json" | sha256sum -c -
+          python - <<'PYBOOT'
+          import base64,gzip,hashlib,json
+          from pathlib import Path
+          entry=json.loads(Path('../evidence/research/math-fleet/workers/w878/search/pinned-programs-capsule.json').read_text())['files']['pinned_programs.py']
+          data=gzip.decompress(base64.b64decode(entry['gzip_base64'],validate=True))
+          assert hashlib.sha256(data).hexdigest()==entry['sha256']
+          Path('pinned_programs.py').write_bytes(data)
+          PYBOOT
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ab3fc192578cf6cc5fa3881d54d93c2db0ae4dcd
+          path: registered
+          sparse-checkout: |
+            tools/oma_stage.lean
+            reductions
+            statements
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - id: select
+        name: Select the exact completed verification run
+        env:
+          INPUT_RUN: ${{ inputs.program_run }}
+        run: |
+          set -euo pipefail
+          run="$INPUT_RUN"
+          if test -z "$run"; then run="$(cat evidence/research/math-fleet/workers/w878/search/finalize-run.txt)"; fi
+          [[ "$run" =~ ^[0-9]+$ ]]
+          echo "rid=$run" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.select.outputs.rid }}
+          pattern: w878-program-*
+          path: formal/program-artifacts
+      - name: Reconstitute and check the registered exact H2 theorem
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          echo 'e1cd9a007076dee61edda8d1973b8f8de75a4397a094d0bd7d6d10d13351dd1e  ../evidence/research/math-fleet/workers/w878/search/finalize-programs.json' | sha256sum -c -
+          python - <<'PYBOOT'
+          import base64,gzip,hashlib,json
+          from pathlib import Path
+          src=json.loads(Path('../evidence/research/math-fleet/workers/w878/search/finalize-programs.json').read_text())
+          body=gzip.decompress(base64.b64decode(src['gzip_base64'],validate=True))
+          assert hashlib.sha256(body).hexdigest()==src['sha256']
+          Path('finalize_programs.py').write_bytes(body)
+          PYBOOT
+          lake env python3 finalize_programs.py ../registered ../evidence/research/math-fleet/workers/w878/search/pinned-programs-capsule.json program-artifacts receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w878-exact-upstream-classifier
+          path: formal/receipts
+          retention-days: 90
