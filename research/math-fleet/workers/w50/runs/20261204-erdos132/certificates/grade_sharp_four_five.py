@@ -13,6 +13,7 @@ DRIVER = ROOT/"driver"
 PREFIX = Path("research/math-fleet/workers/w50/runs/20261204-erdos132/certificates")
 sys.path.insert(0,str(PINNED/PREFIX))
 from assemble_nine_ten import NAMES, RETAINED_SLOT
+sys.path.insert(0, str(DRIVER/PREFIX))
 from check_compiled_sources import compile_files
 
 inputs = {
