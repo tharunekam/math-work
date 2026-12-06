@@ -16,12 +16,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - batch: mixed
-            levels: '1995 2145 2415'
-          - batch: squarefree
-            levels: '3003 3315'
-          - batch: squareful
-            levels: '3465 4095'
+          - batch: 1106-1129
+            first: 1106
+            last: 1129
+          - batch: 1130-1153
+            first: 1130
+            last: 1153
+          - batch: 1154-1177
+            first: 1154
+            last: 1177
+          - batch: 1178-1200
+            first: 1178
+            last: 1200
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -40,17 +46,20 @@ jobs:
       - name: Recompute every signed radius and terminal matrix
         env:
           OMP_NUM_THREADS: 2
-          LEVELS: ${{ matrix.levels }}
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
         run: |
           set -euo pipefail
           src=research/math-fleet/workers/w248/enumeration/row-fiber
-          for level in $LEVELS; do
+          for ((level=FIRST; level<=LAST; level++)); do
             rc=0
             "$RUNNER_TEMP/row-fiber" "$level" > "receipt/level-$level.jsonl" || rc=$?
             if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
             python3 "$src/verify_row_fibers.py" "receipt/level-$level.jsonl"
             if [[ "$rc" == 2 ]]; then break; fi
           done
+          python3 -c 'import glob,json,sys; a=[json.load(open(s)) for s in sorted(glob.glob("receipt/level-*.jsonl"))]; assert len(a)==int(sys.argv[2])-int(sys.argv[1])+1; [r.pop("elapsed_ms") for r in a]; open("receipt/normalized.jsonl","w").writelines(json.dumps(r,separators=(",",":"))+"\n" for r in a)' "$FIRST" "$LAST"
+          python3 "$src/verify_row_fibers.py" "$src/signed-row-fibers-$FIRST-$LAST.json" receipt/normalized.jsonl
           sha256sum receipt/*.jsonl receipt/*.cpp receipt/*.py > receipt/SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

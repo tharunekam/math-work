@@ -32,13 +32,13 @@ static Word order(int n) {
     return v;
 }
 
-struct Row { int a,b,c,d,multiplicity; }; // (c,d) is the second row at phase 0.
+struct Row { std::uint16_t a,b,c,d,multiplicity; }; // (c,d) is the second row at phase 0.
 struct Point { int row,phase,direction; };
-struct Shift { int row,segment; bool reversed; };
+struct Shift { int row,segment; };
 struct Segment { int word,bit; };
 struct Ball {
     std::vector<Word> bits;
-    std::vector<int> count;
+    std::vector<std::uint16_t> count;
     Ball(size_t rows,int stride):bits(rows*stride),count(rows){}
 };
 
@@ -113,10 +113,11 @@ class Quotient {
                 const auto *sy=segments.data()+size_t(moves[1].segment)*words;
                 const auto *sz=segments.data()+size_t(moves[2].segment)*words;
                 int cnt=0;
+                const bool xr=moves[0].segment>=n, yr=moves[1].segment>=n, zr=moves[2].segment>=n;
                 for(int j=0;j<words;++j) {
                     int padding=(j==words-1&&tail)?64-tail:0;
-                    Word val=self[j]|rotate(u,sx[j],moves[0].reversed,padding)
-                        |rotate(v,sy[j],moves[1].reversed,padding)|rotate(w,sz[j],moves[2].reversed,padding);
+                    Word val=self[j]|rotate(u,sx[j],xr,padding)
+                        |rotate(v,sy[j],yr,padding)|rotate(w,sz[j],zr,padding);
                     if(j==words-1) val&=mask;
                     dst[j]=val;
                     cnt+=__builtin_popcountll(val);
@@ -145,18 +146,21 @@ public:
             int c=mod(-u.y*v.x,n),d=mod(u.x*v.x,n);
             if(mod(a*d-b*c,n)!=1) throw std::logic_error("bad section");
             int multiplicity=(mod(2*a,n)&&mod(2*b,n))?2:1;
-            rows.push_back({a,b,c,d,multiplicity});
+            rows.push_back({std::uint16_t(a),std::uint16_t(b),std::uint16_t(c),
+                            std::uint16_t(d),std::uint16_t(multiplicity)});
             projectiveRows+=multiplicity;
             rank[a*side+b]=int(rows.size());
         }
         if(2*projectiveRows*n!=order(n)) throw std::logic_error("wrong group order");
+        rows.shrink_to_fit();
+        shifts.reserve(rows.size());
         for(const auto &s:rows) {
             std::array<Matrix,3> images={{{s.b,-s.a,s.d,-s.c},
                 {s.a,s.a+s.b,s.c,s.c+s.d},{s.a,s.b-s.a,s.c,s.d-s.c}}};
             std::array<Shift,3> image{};
             for(int j=0;j<3;++j) {
                 Point dest=locate(images[j]); bool reverse=dest.direction<0;
-                image[j]={dest.row,dest.phase+(reverse?n:0),reverse};
+                image[j]={dest.row,dest.phase+(reverse?n:0)};
             }
             shifts.push_back(image);
         }
