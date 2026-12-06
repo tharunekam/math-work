@@ -1,6 +1,7 @@
+import { pathToFileURL } from 'node:url';
 import fs from "node:fs";
 
-const solve = function cylinderWalk(n){
+export const determinantWalk = function cylinderWalk(n){
  const mod=x=>(x%n+n)%n;
  function eg(a,b){if(!b)return[a,1,0];const [g,x,y]=eg(b,a%b);return [g,y,x-Math.floor(a/b)*y]}
  const ranks=new Int32Array(n*n).fill(-1), cols=[];
@@ -42,10 +43,12 @@ function capacityCut(used,ext,used2,ext2,blocks){let total=0;for(const [rows,col
 };
 
 const measure = function measure(old,rows){const keys=["prefix_external","prefix_parity","tail_external","tail_parity"],better=Object.fromEntries(keys.map(k=>[k,{strict:0,units:0}])),newComparisons=[];const counts={rising:0,falling:0};for(const q of rows){const o=old[q.n-3];for(const k of keys){const early=k.startsWith('prefix');for(let h=early?0:1;h<=(early?q.D-1:q.D);h++){const now=q[k][h]??0,prior=o[k][h]??0;if(now<prior||now>q.spheres[early?h+1:h-1])throw Error('unverified bound');if(now>prior){better[k].strict++;better[k].units+=now-prior;}}}for(let i=0;i<=q.D;i++){const k=i<q.peak?'prefix':i>q.peak?'tail':null;if(!k)continue;const m=r=>Math.max(r[k+'_external'][i]??0,r[k+'_parity'][i]??0);if(m(q)>=q.spheres[i]){counts[k==='prefix'?'rising':'falling']++;if(m(o)<q.spheres[i])newComparisons.push({n:q.n,radius:i,side:k,old:m(o),new:m(q),sphere:q.spheres[i]});}}}return {count:rows.length,counts,better,newComparisons}};
-const base = JSON.parse(fs.readFileSync(new URL("two-column-profile-results.json",import.meta.url),"utf8")).rows;
-const expected = JSON.parse(fs.readFileSync(new URL("determinant-capacity-results.json",import.meta.url),"utf8"));
-const rows = base.map(row=>solve(row.n));
-for(let i=0;i<base.length;i++) if(String(base[i].spheres)!==String(rows[i].spheres)) throw Error("original source sphere mismatch");
-const actual=measure(base,rows);
-if(JSON.stringify(expected)!==JSON.stringify(actual)) throw Error("capacity replay mismatch");
-console.log(JSON.stringify(actual));
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const base = JSON.parse(fs.readFileSync(new URL("two-column-profile-results.json",import.meta.url),"utf8")).rows;
+  const expected = JSON.parse(fs.readFileSync(new URL("determinant-capacity-results.json",import.meta.url),"utf8"));
+  const rows = base.map(row=>determinantWalk(row.n));
+  for(let i=0;i<base.length;i++) if(String(base[i].spheres)!==String(rows[i].spheres)) throw Error("original source sphere mismatch");
+  const actual=measure(base,rows);
+  if(JSON.stringify(expected)!==JSON.stringify(actual)) throw Error("capacity replay mismatch");
+  console.log(JSON.stringify(actual));
+}
