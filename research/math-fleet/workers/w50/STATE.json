@@ -2196,6 +2196,16 @@
       "formula": "k=floor(log_3 floor(log_{4c}(n-1))). In an integral quadratic model k ≤ D R. In the intrinsic integer distance-table model k ≤ (2D+1) R. If 2D+1 ≤ floor(sqrt k), then R ≥ floor(sqrt k).",
       "status": "KERNEL_VERIFIED",
       "receipt": "checks/intrinsic-varying-height-verified.json"
+    },
+    "fixed_real_shape": {
+      "status": "KERNEL_VERIFIED",
+      "theorem": "Erdos132.FixedRealLatticeHeight.eventually_many",
+      "scope": "Any fixed positive definite real planar lattice shape, unrestricted similarity scale, polynomial squared coordinate spread.",
+      "run": 47691668629,
+      "job": 146215351668,
+      "source": "eeefeb6210462f9210e0bbb681604eb9cc571a06",
+      "receipt": "checks/fixed-real-lattice-polynomial-spread-native.json",
+      "warnings": "Three tactic lint messages in the accepted source. Cleanup pushed at 00b678770bb46d883d3772f0660df0c362576e9d."
     }
   },
   "latest_guarded_specialization": {
@@ -2219,9 +2229,10 @@
     "comparison": "The previously established incommensurate-lattice upper bound on n was 2^R."
   },
   "worker_lease": {
-    "expires_at": "2026-12-06T17:34:09Z",
-    "control_commit": "1167761b946ceb3e4ab78e49197e676e84eebba0",
-    "generation": 1
+    "expires_at": "2026-12-07T01:00:09Z",
+    "control_commit": "da39c087fa4d3935f043be4f0f0457f2f3257bf8",
+    "generation": 1,
+    "checkpoint": "9c6fdd5ad30c197b724a5d665dffe57b5d101fb9"
   },
   "verified_rare_distance_results": {
     "physical_10099": {
@@ -2305,8 +2316,46 @@
       "actual_assignment": {
         "commit": "d8ff22414fe4f8ce2a0eb2515b5e258b51abdcc8",
         "local_pinned_kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-        "two_rare_of_assignment": "checks/eleven-template-budget-linux.log"
+        "two_rare_of_assignment": "checks/eleven-template-budget-linux.log",
+        "terminal_theorem": "Erdos132.ElevenTemplateBudget.two_rare_of_cards"
       }
+    },
+    "diameter_graphs": {
+      "status": "IN_PROGRESS",
+      "unconditional_kernel_interval": [
+        2,
+        7
+      ],
+      "small_graph_enumeration": {
+        "edges": [
+          2,
+          3,
+          4
+        ],
+        "status": "EXACT_ENUMERATIONS_ONLY",
+        "sources": [
+          "certificates/eleven-core/eight_core_stars.mjs",
+          "certificates/eleven-core/sparse_diameter_joins.mjs",
+          "certificates/eleven-core/four_diameter_joins.mjs"
+        ],
+        "remaining": "Kernel proof of enumeration and transport to physical configurations."
+      },
+      "five_matching": {
+        "source": "9c6fdd5ad30c197b724a5d665dffe57b5d101fb9",
+        "status": "KERNEL_PENDING",
+        "theorem": "Erdos132.ElevenMatchedDiameter.two_rare"
+      },
+      "classification_route": "Six-site four-distance cores and single/double replacements of nine-site four-distance models."
     }
+  },
+  "seven_site_signed_receipt": {
+    "url": "https://lefttosolve.com/r/36282",
+    "path": "proofs/erdos-132.R1.H1.R2.H3.R1.H1.lean",
+    "submission": "f33e8b473e6d4780e48d40d8",
+    "entry_hash": "5988f800d0a1b3590894864a528c37349551034439adcb325f7d5c17f66da3df",
+    "state": "queued",
+    "observed_at": "2026-12-06T22:49:00Z",
+    "observed_time_precision": "minute",
+    "status": "SUBMITTED"
   }
 }
