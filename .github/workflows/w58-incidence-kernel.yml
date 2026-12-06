@@ -1,4 +1,4 @@
-name: W58 finite empty-incidence kernel certificates
+name: W58 modular empty-incidence kernel certificates
 
 on:
   push:
@@ -66,7 +66,7 @@ jobs:
           python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/no_two_kernel.py cache
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
-      - name: Compile the semantic bridge and both finite certificates
+      - name: Compile independent semantics, the 57-step Q4 certificate, and neighbor capacities
         shell: pwsh
         run: |
           python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/no_two_kernel.py check
