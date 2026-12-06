@@ -149,7 +149,7 @@ export function eligibleMixedShapes(primitive, domains, maximumN=280, maximumH=2
  * contains the highest raw label n. The other two frame sides are determined
  * by the remaining area up to one enumerated integer side.
  */
-export function searchThreeFrames(primitive, domains, lo, hi, upperH=280) {
+function* frameProfiles(primitive, domains, lo, hi, upperH) {
   const proto=[];
   for(const [index,b] of primitive.entries()){
     const side=Math.sqrt(2*b.ks.reduce((s,k)=>s+k*k,0));
@@ -161,7 +161,6 @@ export function searchThreeFrames(primitive, domains, lo, hi, upperH=280) {
     const masks=[...options].sort((a,b)=>a<b?-1:a>b?1:0);
     indexed.set(h,{masks,upto:0,possible:0n,required:null,min:Infinity});
   }
-  const rows=[],winners=[];
   for(let n=lo;n<=hi;n++){
     const area=n*(n+1)*(n+2)/3;
     if(area%4)continue;
@@ -190,6 +189,13 @@ export function searchThreeFrames(primitive, domains, lo, hi, upperH=280) {
       if(!bySide.has(p.side))bySide.set(p.side,[]);
       bySide.get(p.side).push(frame);
     }
+    yield {n,area,full,top,frames,bySide};
+  }
+}
+
+export function searchThreeFrames(primitive, domains, lo, hi, upperH=280) {
+  const rows=[],winners=[];
+  for(const {n,area,full,top,frames,bySide} of frameProfiles(primitive,domains,lo,hi,upperH)){
     const sides=[...bySide.keys()].sort((a,b)=>a-b);
     let arithmetic=0, permissible=0, nodes=0;
     const seen=new Set();
@@ -219,4 +225,25 @@ export function searchThreeFrames(primitive, domains, lo, hi, upperH=280) {
     if(winners.length)break;
   }
   return {rows,winners};
+}
+/** Two independent square templates and an arbitrary preconstructed first
+ * square. Record only conditions whose first square has a known positive area.
+ */
+export function twoFrameFirstRequirements(primitive, domains, lo, hi, positiveAreas, upperH=280) {
+  const conditions=[];
+  for(const {n,area,full,frames,bySide} of frameProfiles(primitive,domains,lo,hi,upperH)){
+    const sides=[...bySide.keys()].sort((a,b)=>a-b);
+    for(let i=0;i<sides.length;i++)for(let j=i;j<sides.length;j++){
+      const s=sides[i],t=sides[j], firstArea=area-s*s-t*t;
+      if(firstArea<16**2)break;
+      if(!positiveAreas.has(firstArea))continue;
+      for(const a of bySide.get(s))for(const b of bySide.get(t)){
+        if((s===t&&a.id>b.id)||a.min+b.min+7>n||(a.required&b.required))continue;
+        conditions.push({n,firstSide:Math.sqrt(firstArea),frames:[[a.index,a.g],[b.index,b.g]],
+          requiredFirst:(full&~(a.possible|b.possible)).toString(16),
+          forbiddenFirst:(a.required|b.required).toString(16)});
+      }
+    }
+  }
+  return conditions;
 }
