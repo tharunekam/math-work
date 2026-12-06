@@ -63,6 +63,18 @@ theorem open_of_supported {P : Nat → Prop} (B3 : B3 P) (row : List Nat)
     List.all_eq_true.mpr fun a ha => decide_eq_true (above a ha)
   simp [openAt,above',one,two]
 
+theorem take_subset_pool {P : Nat → Prop} (B3 : B3 P)
+    (deadline : Nat → Nat) (mono : ∀i j,i≤j → deadline i≤deadline j)
+    (depth : Nat) (row tail : List Nat) (old : Supported P row) (new : Supported P tail)
+    (fit : Follows deadline depth row tail) (j : Nat) :
+    tail.take j ⊆ pool row (deadline (depth+j)) := by
+  have state := later deadline depth row tail fit
+  intro x hx
+  have hmem := List.mem_of_mem_take hx
+  apply List.mem_filter.mpr
+  exact ⟨List.mem_range.mpr (Nat.lt_succ_of_le (take_cap deadline mono depth row tail fit j x hx)),
+    open_of_supported B3 row old x (new x hmem) (fun a ha => state.1 a ha x hmem)⟩
+
 /-- The first j future entries must all be individually admissible already
 at the common old row and must already lie below the j-th deadline. Thus a
 deficit at ANY intermediate rank refutes the whole tree immediately. -/
@@ -74,13 +86,7 @@ theorem necessary {P : Nat → Prop} (B3 : B3 P)
   have state := later deadline depth row tail fit
   have distinct : (tail.take j).Nodup :=
     state.2.take.imp (fun {x y} h => Nat.ne_of_lt h)
-  have sub : tail.take j ⊆ pool row (deadline (depth+j)) := by
-    intro x hx
-    have hmem := List.mem_of_mem_take hx
-    apply List.mem_filter.mpr
-    exact ⟨List.mem_range.mpr (Nat.lt_succ_of_le (take_cap deadline mono depth row tail fit j x hx)),
-      open_of_supported B3 row old x (new x hmem) (fun a ha => state.1 a ha x hmem)⟩
-  have h := distinct.length_le_of_subset sub
+  have h := distinct.length_le_of_subset (take_subset_pool B3 deadline mono depth row tail old new fit j)
   simpa only [List.length_take,Nat.min_eq_left length] using h
 
 end Erdos41.FrontierRankCapacity
