@@ -17,7 +17,9 @@ jobs:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w844'
     concurrency:
       group: math-fleet-w844-bounded-interval-${{ matrix.endpoint }}-2-structural
-      cancel-in-progress: false
+      # This group owns only the E4/H2 structural certificate. A superseding
+      # certificate can retire an unallocated checker before a runner is granted.
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
