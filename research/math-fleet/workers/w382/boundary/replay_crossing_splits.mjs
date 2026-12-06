@@ -6,13 +6,7 @@ import {numericTriple} from './prefix_maxima.mjs';
 import {exactCap23} from './raw_split.mjs';
 import {boundaryTariffs} from './masked_partition_prices.mjs';
 
-function projectedDownset(keys) {
-  const flags=new Uint8Array(2**22);
-  for (const row of keys) flags[row.early]=1;
-  for(let bit=1;bit<flags.length;bit*=2) for(let base=0;base<flags.length;base+=bit*2)
-    for(let i=base;i<base+bit;i++) flags[i]|=flags[i+bit];
-  return flags;
-}
+import {projectedDownset} from './crossing_split_domain.mjs';
 
 function compareCrossingSplits(pop, price, previous, physical, ban) {
   const n=2**22, limit=40-pop, closed=projectedDownset(previous), critical=new Int32Array(n);
