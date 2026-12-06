@@ -1,4 +1,4 @@
-name: W101 six positive oblong squares and optional diagonal count
+name: W101 eleven side-102 certificates and optional diagonal count
 on:
   push:
     branches: [research/math-fleet/w101]
@@ -14,14 +14,15 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 2f3e4a467a7a7dd995f2fe7e606ef03d387ecc76
+          ref: 779e5f443447aa9226348029b5e80555bd216dfa
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w101/packing/certificate/Bridge.lean
-            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/siss/FiveImperfectSquares.lean
-            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/physical-macros/target51/Scale51Square.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/TwoSquareShelf.lean
+            /research/math-fleet/workers/w101/packing/n48-28-196/SevenSquares28.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/n52/ElevenCrossSquares102.lean
             /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/OptionalDiagonal.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -32,7 +33,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: f7b4b5bb54f7707e4e01610f5ad899ad95756d7b
+          ref: 61e934b0741523526a9391dd513c9c6f645735f1
           path: upstream
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -41,17 +42,17 @@ jobs:
             /statements/mo-314229.lean
             /reductions/mo-314229.R1.lean
             /proofs/mo-314229.R1.H1.lean
-      - name: Check six physical oblong squares and the optional phase-count theorem
+      - name: Check eleven 102-square witnesses, eleven H2 implications and the optional phase-count theorem
         run: |
           set -euo pipefail
           src="$PWD/work/research/math-fleet/workers/w101/packing/certificate"
           top="$PWD"
           mkdir results
           git -C work rev-parse HEAD | tee results/work.sha
-          test "$(git -C work rev-parse HEAD)" = 2f3e4a467a7a7dd995f2fe7e606ef03d387ecc76
-          sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/free-aspect/siss/FiveImperfectSquares.lean" "$src/../n51-diagonal/free-aspect/physical-macros/target51/Scale51Square.lean" "$top/upstream/proofs/mo-314229.R1.H1.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
+          test "$(git -C work rev-parse HEAD)" = 779e5f443447aa9226348029b5e80555bd216dfa
+          sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/TwoSquareShelf.lean" "$src/../n48-28-196/SevenSquares28.lean" "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/n52/ElevenCrossSquares102.lean" "$top/upstream/proofs/mo-314229.R1.H1.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
           sha256sum "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/OptionalDiagonal.lean" | tee -a results/source.sha256
-          test "$(git -C upstream rev-parse HEAD)" = f7b4b5bb54f7707e4e01610f5ad899ad95756d7b
+          test "$(git -C upstream rev-parse HEAD)" = 61e934b0741523526a9391dd513c9c6f645735f1
           test "$(jq -r '.meta.upstreamCommit' upstream/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
@@ -74,19 +75,24 @@ jobs:
           for p in OMAStatements/S_mo_314229 OMAReductions/R_mo_314229_R1 OMARegistered/PriorH1; do
             lean --root="$mods" -o "$mods/$p.olean" "$mods/$p.lean" >> ../results/official-dependencies.log
           done
-          { printf '%s\n' 'import OMARegistered.PriorH1'; cat "$src/Bridge.lean" "$src/../n51-diagonal/free-aspect/siss/FiveImperfectSquares.lean" "$src/../n51-diagonal/free-aspect/physical-macros/target51/Scale51Square.lean"; } > "$mods/VerifyPositive.lean"
-          cp "$mods/VerifyPositive.lean" ../results/input.lean
-          printf 'lean --root=%s %s/VerifyPositive.lean\n' "$mods" "$mods" | tee ../results/command.txt
+          printf '%s\n' 'import OMARegistered.PriorH1' > "$mods/W101Tables.lean"
+          cat "$src/Bridge.lean" "$src/../n51-diagonal/TwoSquareShelf.lean" >> "$mods/W101Tables.lean"
+          sed '/^namespace Inventory5574$/,$d' "$src/../n48-28-196/SevenSquares28.lean" >> "$mods/W101Tables.lean"
+          printf '%s\n' 'end W101Side28' '#print axioms W101Side28.combine' >> "$mods/W101Tables.lean"
+          lean --root="$mods" -o "$mods/W101Tables.olean" "$mods/W101Tables.lean" > ../results/shared-kernel.log
+          cp "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/n52/ElevenCrossSquares102.lean" "$mods/ElevenCrossSquares102.lean"
+          cp "$mods/ElevenCrossSquares102.lean" ../results/input.lean
+          printf 'lean -DwarningAsError=true --root=%s %s/ElevenCrossSquares102.lean\n' "$mods" "$mods" | tee ../results/command.txt
           rc=0
-          lean --root="$mods" "$mods/VerifyPositive.lean" > ../results/stdout 2>&1 || rc=$?
+          lean -DwarningAsError=true --root="$mods" "$mods/ElevenCrossSquares102.lean" > ../results/stdout 2>&1 || rc=$?
           cat ../results/stdout
           echo "$rc" | tee ../results/exit
           test "$rc" = 0
           cp "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/OptionalDiagonal.lean" "$mods/OptionalDiagonal.lean"
           cp "$mods/OptionalDiagonal.lean" ../results/OptionalDiagonal.lean
-          printf 'lean --root=%s %s/OptionalDiagonal.lean\n' "$mods" "$mods" | tee -a ../results/command.txt
+          printf 'lean -DwarningAsError=true --root=%s %s/OptionalDiagonal.lean\n' "$mods" "$mods" | tee -a ../results/command.txt
           rc=0
-          lean --root="$mods" "$mods/OptionalDiagonal.lean" > ../results/arithmetic.stdout 2>&1 || rc=$?
+          lean -DwarningAsError=true --root="$mods" "$mods/OptionalDiagonal.lean" > ../results/arithmetic.stdout 2>&1 || rc=$?
           cat ../results/arithmetic.stdout
           echo "$rc" | tee ../results/arithmetic.exit
           test "$rc" = 0
@@ -102,13 +108,13 @@ jobs:
                   assert row and row[1] in names and set(row[2].split(", ")) <= allowed, line
                   found.add(row[1])
               assert len(output) == len(found) == len(names), output
-          audit("../results/stdout", ["W101ImperfectSquares.Anchor114.tiles","W101ImperfectSquares.Anchor114.complete","W101ImperfectSquares.Anchor90.tiles","W101ImperfectSquares.Anchor90.complete","W101ImperfectSquares.Anchor98.tiles","W101ImperfectSquares.Anchor98.complete","W101ImperfectSquares.Anchor118.tiles","W101ImperfectSquares.Anchor118.complete","W101ImperfectSquares.Anchor136.tiles","W101ImperfectSquares.Anchor136.complete","W101Scale51Square.tiles"])
+          audit("../results/stdout", ["W101.CrossSide102.Inventory6000024797eff.tiles","W101.CrossSide102.Inventory6000024797eff.finish","W101.CrossSide102.Inventory9000007d0f7ff.tiles","W101.CrossSide102.Inventory9000007d0f7ff.finish","W101.CrossSide102.Inventory600000cf17ebd.tiles","W101.CrossSide102.Inventory600000cf17ebd.finish","W101.CrossSide102.Inventory600000cf17ddf.tiles","W101.CrossSide102.Inventory600000cf17ddf.finish","W101.CrossSide102.Inventory6000024ae7f77.tiles","W101.CrossSide102.Inventory6000024ae7f77.finish","W101.CrossSide102.Inventory9000024b6dbbb.tiles","W101.CrossSide102.Inventory9000024b6dbbb.finish","W101.CrossSide102.Inventory900002237ffd7.tiles","W101.CrossSide102.Inventory900002237ffd7.finish","W101.CrossSide102.Inventory6000104a7bd77.tiles","W101.CrossSide102.Inventory6000104a7bd77.finish","W101.CrossSide102.Inventory90000846bdecf.tiles","W101.CrossSide102.Inventory90000846bdecf.finish","W101.CrossSide102.Inventory9000082cbdd77.tiles","W101.CrossSide102.Inventory9000082cbdd77.finish","W101.CrossSide102.Inventory9000018e67b77.tiles","W101.CrossSide102.Inventory9000018e67b77.finish"])
           audit("../results/arithmetic.stdout", {"W101.DiagonalCounts.upper_count"})
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w101-six-squares-and-diagonal-${{ github.sha }}
+          name: w101-eleven-cross-squares-and-diagonal-${{ github.sha }}
           path: results/
           if-no-files-found: error
           retention-days: 30
