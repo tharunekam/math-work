@@ -24,3 +24,24 @@ In particular, if the selected density is \(\eta=n/(uv)\) and \(\eta\min(u,v)\ge
 \]
 
 Thus inverse-polylogarithmic thinning of a grid whose two axes both have polynomial size in the overall scale cannot be repaired with tags from a polylogarithmic range. A code using several independent coordinate chunks is subject to the same bound for *each* grouping of its chunks into two axes. A genuinely coupled primary value can change the four primary sums and falls outside this calculation.
+
+## Square coordinates with a bounded number of tags
+
+Let \(I\subseteq\{1,\ldots,N\}\). Suppose an injective Sidon encoding uses \((n^2,t_n)\), or integer values \(D n^2+t_n\) with a fixed \(D\). If there are at most \(T\) distinct tags, then
+
+\[
+ |I|\le T N\exp\!\left(-c\frac{\log N}{\log\log N}\right)
+\]
+
+for an absolute \(c>0\) and sufficiently large \(N\). Indeed, among indices with a fixed tag, any nontrivial equality between two sums of squares gives an equality between sums of the encoded values. Each tag class therefore forms a Sidon subset of the first \(N\) squares. Apply the finite bound of Croot, Mao, Pohoata, Sheffer, and Yip to each class and sum. The same argument allows varying coefficients \(D_n\) when \(T\) bounds the number of distinct pairs \((D_n,t_n)\). Even with arbitrary thinning, a polylogarithmic number of pairs cannot retain an inverse-polylogarithmic fraction of the indices. [Croot et al., *A combinatorial large sieve for Sidon sets, distances, and norm forms*, Corollary 1.2](https://arxiv.org/abs/2606.17487)
+
+For a small full-index example, the integer \(1{,}185{,}665\) has 16 unordered positive representations as two squares, all with indices at most 1,088. A tag restricted to \(0,\ldots,L-1\) must provide at least 16 distinct tag sums for these pairs, so \(L\ge9\). The exact count can be reproduced independently:
+
+```python
+from math import isqrt
+
+m = 1_185_665
+pairs = [(a, isqrt(m-a*a)) for a in range(1, isqrt(m//2)+1)
+         if isqrt(m-a*a)**2 == m-a*a]
+assert len(pairs) == 16 and max(b for a, b in pairs) == 1087
+```
