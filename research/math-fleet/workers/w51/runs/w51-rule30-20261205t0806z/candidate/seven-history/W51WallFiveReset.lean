@@ -33,7 +33,7 @@ theorem split_layers (xs : List Bool) (a b : List Pair) :
   | cons s a ih =>
     rw [List.cons_append,peel,peel,signal,ih]
 
-private def wire (s : Pair) : List Bool → List Bool
+def wire (s : Pair) : List Bool → List Bool
   | [] => []
   | _::xs => program s xs
 
@@ -46,7 +46,7 @@ private theorem wire_length (s : Pair) (xs : List Bool) : (wire s xs).length=xs.
   | nil => rfl
   | cons x xs => exact len s xs
 
-private theorem wire_sends (s : Pair) (xs : List Bool) (h : xs.headD false=s.2) : emit (wire s xs) s=xs := by
+theorem wire_sends (s : Pair) (xs : List Bool) (h : xs.headD false=s.2) : emit (wire s xs) s=xs := by
   cases xs with
   | nil => rfl
   | cons a xs =>
@@ -57,7 +57,7 @@ def encode : List Pair → List Bool → List Bool
   | [],xs => xs
   | s::ss,xs => wire s (encode ss xs)
 
-private theorem encode_length (ss : List Pair) (xs : List Bool) : (encode ss xs).length=xs.length := by
+theorem encode_length (ss : List Pair) (xs : List Bool) : (encode ss xs).length=xs.length := by
   induction ss with
   | nil => rfl
   | cons s ss ih => rw [encode,wire_length,ih]
