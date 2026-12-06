@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import sys
+import traceback
 import urllib.request
 import zipfile
 
@@ -97,6 +98,7 @@ for e in manifest:
         all_objects[str(e["run"])]=inspect(e)
     except Exception as exc:
         failed.append(e["run"])
+        traceback.print_exc()
         print("ORIGINAL_AUDIT_FAILED",e["run"],type(exc).__name__,str(exc),flush=True)
 (OUT/"objects.json").write_text(json.dumps(all_objects,indent=2)+"\n")
 if failed:

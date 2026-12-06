@@ -5,7 +5,6 @@ from pathlib import Path
 import json
 import subprocess
 import sys
-import tarfile
 import tempfile
 import zipfile
 
@@ -38,17 +37,24 @@ def canonical(entry,zipped,folder):
         tmp=Path(temporary)
         mirror=tmp/"source"
         mirror.mkdir()
-        tar=git("archive","--format=tar",sha,"--",*sorted(rows))
-        with tarfile.open(fileobj=BytesIO(tar)) as t:
-            for member in t.getmembers():
-                if member.isdir():
-                    continue
-                assert member.isfile() and member.name in rows
-                data=t.extractfile(member).read()
-                assert oid(data)==rows[member.name]
-                dest=mirror/member.name
-                dest.parent.mkdir(parents=True,exist_ok=True)
-                dest.write_bytes(data)
+        # Read Git object bytes directly, including on Windows with checkout filters.
+        ordered=sorted(rows.items())
+        batch=subprocess.run(["git","-C",str(root),"cat-file","--batch"],
+            input=b"".join(blob.encode()+b"\n" for _,blob in ordered),
+            stdout=subprocess.PIPE,check=True)
+        stream=BytesIO(batch.stdout)
+        for name,expected in ordered:
+            header=stream.readline().decode("ascii").split()
+            if len(header)!=3 or header[:2]!=[expected,"blob"]:
+                raise ValueError(("Git batch header",name,expected,header))
+            data=stream.read(int(header[2]))
+            if oid(data)!=expected or stream.read(1)!=b"\n":
+                raise ValueError(("Git batch body",name,expected))
+            dest=mirror/name
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            dest.write_bytes(data)
+        assert not stream.read(1), "extra Git batch bytes"
+        print("CANONICAL_SOURCES",run,len(ordered),flush=True)
         with zipfile.ZipFile(zipped) as z:
             assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
             receipt=json.loads(z.read("receipt.json"))
@@ -81,7 +87,8 @@ def canonical(entry,zipped,folder):
                 "Rule30DecoderEndpoints":("W51.WestInverse","decoder_endpoint_xor"),
                 "Rule30RootCriterion":("W51.RootCriterion","all_depths_iff clock_iff_samples root_iff_inverse_mismatch"),
             }
-            assert set(receipt["files"])==set(base)|set(manifest)
+            assert set(receipt["files"])==set(base)|set(manifest), "canonical module inventory"
+            print("CANONICAL_BUNDLE",run,len(receipt["files"]),flush=True)
             replay_dir=tmp/"original"
             replay_dir.mkdir()
             (replay_dir/(run+".zip")).write_bytes(zipped.read_bytes())
