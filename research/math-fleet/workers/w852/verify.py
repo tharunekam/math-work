@@ -15,9 +15,10 @@ paths = (out / "lean-path.txt").read_text().strip().split(os.pathsep)
 env = {**os.environ, "LEAN_PATH": os.pathsep.join([str(stage), *(str((formal / x).resolve()) for x in paths)])}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 groups = {
-    "core": ["FiniteNeighbors", "TransfiniteSelection", "IndependentSchedule"],
+    "core": ["Ray", "FiniteNeighbors", "TransfiniteSelection", "IndependentSchedule"],
     "ordinal": ["InitialOrdinal"],
-    "blocks": ["LocallyFiniteColumns", "OrdinalBlocks"],
+    "finite": ["HomogeneousPairs", "LexColumns", "FiniteRayColumns", "FiniteOmegaOrdinal"],
+    "blocks": ["LocallyFiniteColumns", "OrdinalBlocks", "ThinGoodColumns"],
 }
 passed = True
 for mod in groups[sys.argv[1]]:
@@ -35,7 +36,7 @@ for mod in groups[sys.argv[1]]:
         if m or none:
             verified[decl] = [a.strip() for a in m.group(1).split(",") if a.strip()] if m else []
     diagnostic = bool(re.search(r"(?m)^.*?:\d+:\d+: (error|warning):", stdout))
-    accepted = bool(audits) and proc.returncode == 0 and len(verified) == len(audits) and not diagnostic and all(set(v) <= allowed for v in verified.values())
+    accepted = (bool(audits) or mod == "Ray") and proc.returncode == 0 and len(verified) == len(audits) and not diagnostic and all(set(v) <= allowed for v in verified.values())
     record = {"source_commit": os.environ["GITHUB_SHA"], "canonical_base": os.environ["CANONICAL"],
               "formal_conjectures": os.environ["FORMAL"], "mathlib": os.environ["MATHLIB"],
               "lean": (out / "lean-version.txt").read_text().strip(), "command": command,

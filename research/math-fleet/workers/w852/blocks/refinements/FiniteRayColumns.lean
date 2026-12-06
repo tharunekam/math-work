@@ -1,5 +1,5 @@
 import HomogeneousPairs
-import FiniteNeighbors
+import Ray
 import Mathlib.Combinatorics.SimpleGraph.Clique
 import Mathlib.Data.Nat.Pairing
 

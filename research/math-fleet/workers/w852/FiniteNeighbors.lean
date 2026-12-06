@@ -1,13 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Basic
+import Ray
 import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Tactic
 
 namespace OrdinalRay
 
 universe u
-
-def HasRay {V : Type u} (G : SimpleGraph V) : Prop :=
-  ∃ f : ℕ → V, Function.Injective f ∧ ∀ n, G.Adj (f n) (f (n + 1))
 
 private structure Prefix (V : Type u) (U : Set V) where
   tip : U
