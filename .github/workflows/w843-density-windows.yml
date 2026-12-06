@@ -1,10 +1,12 @@
-name: W843 rigorous Ingham prime windows from the canonical zero-density exponent
+name: W843 prime-gap exponent 21/32 and the exact remaining Jacobsthal offsets
 on:
   push:
     branches: [research/math-fleet/w843]
     paths:
       - '.github/workflows/w843-density-windows.yml'
       - 'research/math-fleet/workers/w843/density-windows/**'
+      - 'research/math-fleet/workers/w843/prime-residual/**'
+      - 'research/math-fleet/workers/w843/prime-windows/PrimeWindows.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +31,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w843/density-windows/
+            /research/math-fleet/workers/w843/prime-residual/
+            /research/math-fleet/workers/w843/prime-windows/PrimeWindows.lean
             /research/lefttosolve/oeis-a353709/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -81,6 +85,7 @@ jobs:
           report="$PWD/results"
           cd formal
           lake env python3 -I "$src/check.py" "$canonical" "$src" "$report"
+          lake env python3 -I "$src/../prime-residual/check.py" "$src/.." "$report"
       - name: Archive exact kernel records and all source bytes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
