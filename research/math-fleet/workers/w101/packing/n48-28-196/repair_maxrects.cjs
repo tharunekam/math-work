@@ -1,5 +1,5 @@
 "use strict";
-const {pack, verify, randomGenerator} = require("./search_maxrects.cjs");
+const {pack, verify, randomGenerator, longerSide} = require("./search_maxrects.cjs");
 
 function intersects(a, b) {
   return a.x < b.x + b.width && b.x < a.x + a.width &&
@@ -18,9 +18,10 @@ function alignedCoordinates(pieces, side, span, axis) {
   return [...values];
 }
 
-function ejectionSites(pieces, side, k, random) {
+function ejectionSites(pieces, side, k, random, tileKind) {
   const options = [];
-  for (const [width, height] of [[k, k + 1], [k + 1, k]]) {
+  const longer = longerSide(k, tileKind);
+  for (const [width, height] of [[k, longer], [longer, k]]) {
     const xs = alignedCoordinates(pieces, side, width, "x");
     const ys = alignedCoordinates(pieces, side, height, "y");
     // Include every board corner, align with the present tiling, and diversify
@@ -52,13 +53,13 @@ function ejectionSites(pieces, side, k, random) {
   return options;
 }
 
-function repair(initial, iterations, seed) {
+function repair(initial, iterations, seed, tileKind = "oblong") {
   const {tiles, side} = initial;
   const random = randomGenerator(seed);
-  const checked = verify(tiles, side, initial.pieces);
+  const checked = verify(tiles, side, initial.pieces, false, tileKind);
   if (checked !== initial.area) throw Error("Initial occupied area differs from its coordinates");
   const initialOrder = tiles.slice().sort((a, b) => b - a);
-  let current = pack(tiles, side, {order: initialOrder, choices: [], mode: 0}, initial.pieces);
+  let current = pack(tiles, side, {order: initialOrder, choices: [], mode: 0}, initial.pieces, tileKind);
   let best = current;
   const improvements = [];
   if (best.area > checked) {
@@ -68,7 +69,7 @@ function repair(initial, iterations, seed) {
     if (iteration % 100 === 0) current = best;
     const missing = tiles.filter(k => !current.pieces.some(piece => piece.k === k));
     const picked = missing[Math.floor(random() * missing.length)];
-    const sites = ejectionSites(current.pieces, side, picked, random);
+    const sites = ejectionSites(current.pieces, side, picked, random, tileKind);
     if (!sites.length) continue;
     const rank = sites[0].ejected.length === 0 ? 0 :
       Math.floor(Math.pow(random(), 2) * Math.min(sites.length, 35));
@@ -89,19 +90,19 @@ function repair(initial, iterations, seed) {
     const order = tiles.map(k => ({k, key: k + random() * 20}))
       .sort((a, b) => b.key - a.key).map(item => item.k);
     const genome = {order, choices: [], mode: Math.floor(random() * 4)};
-    const next = pack(tiles, side, genome, keep);
+    const next = pack(tiles, side, genome, keep, tileKind);
     const gain = next.area - current.area +
       (next.pieces.length - current.pieces.length) / (tiles.length + 1);
     const temperature = 180 * Math.pow(0.04, (iteration % 100) / 100);
     if (gain >= 0 || random() < Math.exp(gain / temperature)) current = next;
     if (next.area > best.area || (next.area === best.area && next.pieces.length > best.pieces.length)) {
-      verify(tiles, side, next.pieces, next.area === side * side);
+      verify(tiles, side, next.pieces, next.area === side * side, tileKind);
       best = next;
       improvements.push({iteration, area: best.area, placed: best.pieces.length});
     }
   }
   const complete = best.area === side * side;
-  verify(tiles, side, best.pieces, complete);
+  verify(tiles, side, best.pieces, complete, tileKind);
   return {tiles, side, seed, iterations, area: best.area, pieces: best.pieces,
     missing: tiles.filter(k => !best.pieces.some(piece => piece.k === k)),
     improvements, status: complete ? "WITNESS" : "PARTIAL"};

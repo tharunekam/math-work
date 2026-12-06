@@ -1,6 +1,6 @@
 "use strict";
 
-/** Deterministic maximal-free-rectangle search for one fixed oblong inventory. */
+/** Deterministic maximal-free-rectangle search for one fixed rectangle inventory. */
 function randomGenerator(seed) {
   let state = seed >>> 0;
   return function random() {
@@ -64,7 +64,13 @@ function contactLength(piece, placed, side) {
   return contact;
 }
 
-function verify(tiles, side, pieces, complete = false) {
+function longerSide(k, tileKind) {
+  if (tileKind === "domino") return 2 * k;
+  if (tileKind === "oblong") return k + 1;
+  throw Error("Unknown rectangle family");
+}
+
+function verify(tiles, side, pieces, complete = false, tileKind = "oblong") {
   const allowed = new Set(tiles);
   const seen = new Set();
   const rows = Array(side).fill(0n);
@@ -73,14 +79,14 @@ function verify(tiles, side, pieces, complete = false) {
     const {k, x, y, width, height} = piece;
     if (![k, x, y, width, height].every(Number.isSafeInteger) ||
         !allowed.has(k) || seen.has(k) ||
-        Math.min(width, height) !== k || Math.max(width, height) !== k + 1 ||
+        Math.min(width, height) !== k || Math.max(width, height) !== longerSide(k, tileKind) ||
         x < 0 || y < 0 || x + width > side || y + height > side) {
-      throw Error("Invalid integral oblong placement");
+      throw Error("Invalid integral " + tileKind + " placement");
     }
     seen.add(k);
     const mask = ((1n << BigInt(width)) - 1n) << BigInt(x);
     for (let row = y; row < y + height; row++) {
-      if ((rows[row] & mask) !== 0n) throw Error("Overlapping oblong placements");
+      if ((rows[row] & mask) !== 0n) throw Error("Overlapping " + tileKind + " placements");
       rows[row] |= mask;
     }
     area += width * height;
@@ -99,11 +105,11 @@ function compareCandidates(a, b) {
     a.tie - b.tie || a.piece.width - b.piece.width;
 }
 
-function pack(tiles, side, genome, fixed = []) {
+function pack(tiles, side, genome, fixed = [], tileKind = "oblong") {
   let free = [{x: 0, y: 0, width: side, height: side}];
   const pieces = fixed.slice();
   const fixedLabels = new Set();
-  let area = fixed.length ? verify(tiles, side, fixed) : 0;
+  let area = fixed.length ? verify(tiles, side, fixed, false, tileKind) : 0;
   for (const piece of fixed) {
     fixedLabels.add(piece.k);
     free = splitFreeRectangles(free, piece);
@@ -111,8 +117,9 @@ function pack(tiles, side, genome, fixed = []) {
   for (const k of genome.order) {
     if (fixedLabels.has(k)) continue;
     const candidatesByPlacement = new Map();
+    const longer = longerSide(k, tileKind);
     for (const rectangle of free) {
-      for (const [width, height] of [[k, k + 1], [k + 1, k]]) {
+      for (const [width, height] of [[k, longer], [longer, k]]) {
         if (width > rectangle.width || height > rectangle.height) continue;
         const spareWidth = rectangle.width - width;
         const spareHeight = rectangle.height - height;
@@ -172,12 +179,12 @@ function mutate(genome, random) {
   return result;
 }
 
-function search(tiles, side, iterations, seed, prior = null) {
+function search(tiles, side, iterations, seed, prior = null, tileKind = "oblong") {
   if (new Set(tiles).size !== tiles.length ||
       tiles.some(k => !Number.isSafeInteger(k) || k < 1 || k >= side)) {
     throw Error("Invalid search inventory");
   }
-  if (tiles.reduce((area, k) => area + k * (k + 1), 0) !== side * side) {
+  if (tiles.reduce((area, k) => area + k * longerSide(k, tileKind), 0) !== side * side) {
     throw Error("The exact search inventory has the wrong total area");
   }
   if (prior && (prior.order.length !== tiles.length ||
@@ -188,7 +195,7 @@ function search(tiles, side, iterations, seed, prior = null) {
   const random = randomGenerator(seed);
   let current = prior ? copyGenome(prior) :
     {order: tiles.slice().sort((a, b) => b - a), choices: [], mode: 0};
-  let currentPacking = pack(tiles, side, current);
+  let currentPacking = pack(tiles, side, current, [], tileKind);
   let best = {genome: copyGenome(current), ...currentPacking, iteration: 0};
   const improvements = [];
   const total = side * side;
@@ -196,10 +203,10 @@ function search(tiles, side, iterations, seed, prior = null) {
     if (iteration % 600 === 0) {
       current = copyGenome(best.genome);
       for (let j = 0; j < 12; j++) current = mutate(current, random);
-      currentPacking = pack(tiles, side, current);
+      currentPacking = pack(tiles, side, current, [], tileKind);
     }
     const next = mutate(current, random);
-    const nextPacking = pack(tiles, side, next);
+    const nextPacking = pack(tiles, side, next, [], tileKind);
     const gain = nextPacking.area - currentPacking.area +
       (nextPacking.pieces.length - currentPacking.pieces.length) / (tiles.length + 1);
     const temperature = 500 * Math.pow(0.01, (iteration % 600) / 600);
@@ -209,12 +216,12 @@ function search(tiles, side, iterations, seed, prior = null) {
     }
     if (nextPacking.area > best.area ||
         (nextPacking.area === best.area && nextPacking.pieces.length > best.pieces.length)) {
-      verify(tiles, side, nextPacking.pieces, nextPacking.area === total);
+      verify(tiles, side, nextPacking.pieces, nextPacking.area === total, tileKind);
       best = {genome: copyGenome(next), ...nextPacking, iteration};
       improvements.push({iteration, area: best.area, placed: best.pieces.length});
     }
   }
-  verify(tiles, side, best.pieces, best.area === total);
+  verify(tiles, side, best.pieces, best.area === total, tileKind);
   return {method: "MaxRects with deterministic order and placement diversification",
     seed, iterations, side, tiles, status: best.area === total ? "WITNESS" : "PARTIAL",
     ...best, improvements};
@@ -241,7 +248,7 @@ function controls() {
     recaman_recovered: true, recovery_iteration: recovered.iteration};
 }
 
-module.exports = {controls, search, pack, verify, randomGenerator};
+module.exports = {controls, search, pack, verify, randomGenerator, longerSide};
 
 if (require.main === module) {
   const fs = require("node:fs");
