@@ -1,54 +1,32 @@
-name: Check 61 exact A247824 middle-sieve equations in independent Lean modules
+name: Prove the absolute count at the fifth A247824 endpoint from all seven checked inputs
 on:
   push:
     branches: [research/math-fleet/w844]
     paths:
       - .github/workflows/w844-two-middle-kernel.yml
-      - research/math-fleet/workers/w844/alternative/middle-slices/stock/modular/modules.json
+      - research/math-fleet/workers/w844/publication/e4-closure/ClosedCount.lean
 permissions:
   contents: read
 jobs:
   check:
     runs-on: windows-2025
-    timeout-minutes: 150
+    timeout-minutes: 260
     env:
       PYTHONUTF8: "1"
-      BASE: 59d40954bce334e5dab6607ac79ec70648461fb2
+      BASE: 58f2b5d07e1fbf279135337cb036311643791fb7
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       WORKER: research/math-fleet/workers/w844/components-partitioned
       ENDPOINT: "4"
       W844_PREWARM_INTERVAL: "1"
     steps:
-      - name: Retire private diagnostic when both original stock files are already enrolled
-        id: accepted
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          if ! gh api -H 'Accept: application/vnd.github.raw+json' 'repos/tharunekam/math-work/contents/verification/oma-publication/ready.json?ref=main' > ready.json; then
-            echo 'run=true' >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          python - <<'PY'
-          import json, os
-          with open('ready.json', encoding='utf-8') as f:
-              enrolled = {x['path'] for x in json.load(f)['files']}
-          targets = {'proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H' + str(i) + '.lean' for i in (1, 2)}
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
-              print('run=' + ('false' if targets <= enrolled else 'true'), file=f)
-          PY
       - name: Preserve exact checked source bytes
-        if: steps.accepted.outputs.run == 'true'
         shell: pwsh
         run: git config --global core.autocrlf false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        if: steps.accepted.outputs.run == 'true'
         with:
           python-version: "3.12"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        if: steps.accepted.outputs.run == 'true'
         with:
           path: work
           ref: ${{ github.sha }}
@@ -58,7 +36,6 @@ jobs:
             /research/math-fleet/workers/w844/
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        if: steps.accepted.outputs.run == 'true'
         with:
           repository: lefttosolve2/open-math-agents
           ref: ${{ env.BASE }}
@@ -72,14 +49,33 @@ jobs:
             /reductions/OeisA247824.conjecture_2.R2.H4.R1.lean
             /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        if: steps.accepted.outputs.run == 'true'
         with:
           repository: google-deepmind/formal-conjectures
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: f23406421331edab8d05630a459c149eb145769e
+          path: public-fork
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H1.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H2.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H4.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H3.lean
+            /proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H4.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 34895fbd05be8c9e1fc5a6e7ca6de433551ccd23
+          path: joined
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w844/alternative/middle-slices/stock/
       - name: Stage the three authenticated prerequisite reductions
-        if: steps.accepted.outputs.run == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -89,7 +85,6 @@ jobs:
           cp work/research/math-fleet/workers/w844/publication/next-eight/verification/oma-publication/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.lean canonical/reductions/
           cp work/"$WORKER"/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.lean canonical/reductions/
       - name: Install the previously verified native Windows compiler
-        if: steps.accepted.outputs.run == 'true'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -110,7 +105,6 @@ jobs:
           $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
           Remove-Item lean.zip
       - name: Install the catalog Mathlib cache
-        if: steps.accepted.outputs.run == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -131,17 +125,32 @@ jobs:
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
       - name: Build the exact enrolled parent library and retain its olean hash
-        if: steps.accepted.outputs.run == 'true'
         shell: bash
         run: python3 -X utf8 work/"$WORKER"/prewarm.py
-      - name: Check every numerical equation and both registered conclusions
-        if: steps.accepted.outputs.run == 'true'
+      - name: Check five original public-fork proofs and the exact arithmetic bridge
         shell: bash
-        run: python3 -X utf8 work/research/math-fleet/workers/w844/alternative/middle-slices/stock/modular/check.py formal results/windows
+        run: python -X utf8 work/research/math-fleet/workers/w844/publication/e4-closure/check.py components
+      - name: Check all 61 original equations and their two registered conclusions
+        shell: bash
+        run: python3 -X utf8 joined/research/math-fleet/workers/w844/alternative/middle-slices/stock/modular/check.py formal results/windows
+      - name: Prove the unconditional fifth absolute prime count and registered parent bound
+        shell: bash
+        run: python -X utf8 work/research/math-fleet/workers/w844/publication/e4-closure/check.py join
+      - name: Preserve reusable kernel objects for these exact arithmetic certificates
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results/fifth-objects
+          python - <<'PY'
+          import pathlib,shutil
+          source=pathlib.Path("formal/.lake/build/lib/lean")
+          for selector in ("W844Joined*.olean","W844Input*.olean","W844Fifth*.olean"):
+              for file in source.glob(selector): shutil.copy2(file,"results/fifth-objects")
+          PY
       - name: Preserve complete diagnostics
-        if: always() && steps.accepted.outputs.run == 'true'
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w844-incremental-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          name: w844-absolute-fifth-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: warn
