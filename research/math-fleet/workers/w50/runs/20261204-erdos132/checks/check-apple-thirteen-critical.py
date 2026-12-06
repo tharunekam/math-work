@@ -20,6 +20,7 @@ groups = {
       "finite",
       [
         "ThirteenDiameterMatching",
+        "DiameterMatchingCrossings",
         "ThirteenOrbitGeometry",
         "ExactCensusFrequency",
         "ThirteenOrbitDistribution",
