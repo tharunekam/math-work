@@ -7,3 +7,7 @@ Write x,y for the selected numbers of A,B anchors. The deterministic part of the
 For y≤1 check z=0 directly. For y≥2 only 1≤z≤min(r,T(y)) can occur. The certificate skips inputs where z=r is possible. For each 1≤z<r let y_z be the smallest remaining dangerous y. Any offending set at a larger y contains a y_z-subset whose internal edges use at most z colors. For one prescribed set of y_z vertices and z colors the probability is (z/r)^T(y_z). A union bound over vertex and color subsets gives the term C(b,y_z)C(r,z)(z/r)^T(y_z). Add r((r−1)/r)^T(b) for the possibility that any of the r intended colors fails to occur in the full B. A sum less than one proves the existence of a full coloring of size D(a,b)+r that avoids m. The executable compares exact integers using common denominator r^T(b).
 
 Run `node random-palette.mjs` to reproduce the regression for (m,c)=(656,12941). All bounds are deterministic integer calculations. The regression is an independent existence argument for a previously completed finite case. The accompanying method needs no assertion of research priority and does not give an explicit assignment to each B edge.
+
+## Published antecedent
+
+Ranđelović's Section 2 and Lemma 7 use a rainbow complete bipartite graph and independent random colors inside one vertex class to force color coverage on large subsets. The current certificate tests individual forbidden palette sizes with exact binomial probabilities for specified finite parameters. [Ranđelović, Section 2](https://arxiv.org/html/2512.04233v1#S2)

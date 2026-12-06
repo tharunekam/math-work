@@ -22,3 +22,7 @@ The capacity proof and explicit matching347.mjs constructions realize every inte
 
 Run `node higher-tail.mjs` in this directory with the repository checkout and compare the resulting JSON with 731-verified.json. The earlier homogeneous templates follow the approach credited to ordinarybob in the W842 research. The present extension uses four anchor roles in the existing paired affine graphs.
 
+
+## Published antecedents
+
+Stacey and Weidl proved that for each fixed m≥3 some cutoff C(m) suffices. Ranđelović's Section 3 credits their Theorem 3 and Lemma 4, and explicitly colors two opposite pairs on each chosen four-set so that one full support removes two colors. His Lemma 8 uses a random linear four-uniform family with a local density bound. These results supply the earlier paired-loss and parity method. The finite incidence models, flexible anchor-role shifts, and executable target certificates in this research record are specific applications and refinements. [Stacey and Weidl, 1999](https://www.sciencedirect.com/science/article/pii/S009589569891855X) · [Ranđelović, Section 3](https://arxiv.org/html/2512.04233v1#S3)
