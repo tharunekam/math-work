@@ -123,6 +123,7 @@ theorem mean_single_pull {n : ℕ} (hn : 0 < n) (G : Finset (Finset (Fin n)))
     exact_mod_cast sum_single_pull G hG
   have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
   rw [W251Sampling.extensionAverage, sum]
-  field_simp [hn'] <;> ring
+  field_simp [hn']
+  ring
 
 end W390DefectExpectation
