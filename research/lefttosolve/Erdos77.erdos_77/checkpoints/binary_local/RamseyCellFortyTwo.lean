@@ -9,19 +9,24 @@ open Finset Erdos77Rules
 /-- Exact weighted-binomial certificate for the rectangular off-diagonal index. -/
 theorem choose_twenty_two (s : ℕ) : (22*s).choose s≤60^s :=by
   let n:=22*s
+  have inRange : s<n+1:=by dsimp only [n];omega
   have term : (1:ℕ)^s*21^(n-s)*(n.choose s)≤
       ∑i∈range (n+1),(1:ℕ)^i*21^(n-i)*(n.choose i) :=
-    single_le_sum (fun i _=>Nat.zero_le _) (mem_range.mpr (by dsimp [n];omega))
-  rw [←add_pow] at term
+    single_le_sum (f:=fun i : ℕ=>(1:ℕ)^i*21^(n-i)*n.choose i)
+      (fun _ _=>Nat.zero_le _) (mem_range.mpr inRange)
+  have expanded : (∑i∈range (n+1),(1:ℕ)^i*21^(n-i)*n.choose i)=(1+21)^n:=by
+    simpa only [Nat.cast_id] using (add_pow (1:ℕ) 21 n).symm
+  rw [expanded] at term
   have sub : n-s=21*s:=by dsimp [n];omega
   have total : (21^(21*s):ℕ)*(n.choose s)≤(22^22)^s :=by
     simpa only [one_pow,one_mul,sub,n,pow_mul,show (1:ℕ)+21=22 by decide] using term
   have base : (22:ℕ)^22≤21^21*60:=by decide
   have up:=Nat.pow_le_pow_left base s
-  rw [mul_pow,←pow_mul] at up
+  rw [mul_pow ((21:ℕ)^21) 60 s,←pow_mul (21:ℕ) 21 s] at up
   have h:=total.trans up
   by_contra! bad
-  exact (Nat.not_lt_of_ge h) (Nat.mul_lt_mul_of_pos_left bad (Nat.pow_pos (by decide)))
+  have fp : 0<(21:ℕ)^(21*s):=Nat.pow_pos (by decide)
+  exact (Nat.not_lt_of_ge h) (Nat.mul_lt_mul_of_pos_left bad fp)
 
 theorem rectangular_threshold {k s : ℕ} (kp : 0<k) (sp : 0<s) (rangeK : k≤21*s) :
     SimpleGraph.classicalRamsey s k≤60^s :=by
