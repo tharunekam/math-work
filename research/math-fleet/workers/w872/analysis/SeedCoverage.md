@@ -27,3 +27,11 @@ For comparison, without any extremality assumption, the span of all simple order
 ## The remaining extremal question
 
 The original upper bound follows if all sufficiently large admissible sets of cubic density greater than \(1+\varepsilon\) admit a cardinality-increasing exchange, or if every maximum satisfying the resulting exchange obstructions can be bounded directly. The finite reductions impose local conditions at each seed counted above. They do not yet rule out such maxima.
+
+## Almost every Bose–Chowla seed already obstructs all 290 exchange templates
+
+In the cubic Bose–Chowla construction \(m=q\) and \(N=q^3-1\). The estimate in *BoseExchangeRobustness.md* gives \(O(q)\) exceptional integer sites. At each other site outside \(A\), at least \(cq\) pairwise disjoint five-label subsets of \(A\) obstruct insertion, for an absolute \(c>0\). All but \(O(q^3)\) of the seeds therefore obstruct **every** template of their order in *SeedRankThree.md*, whenever the total number of old labels deleted, including the four designated by the template, is less than \(cq\).
+
+Indeed, by signed uniqueness, a fixed exceptional site \(a+b-d\) with three distinct defining labels determines the unordered positives and the negative. A fixed triple of distinct marks belongs to at most \(O(q^2)\) seeds. If the triple is on one side, choose the fourth mark in at most \(q\) ways. The four-subsets representing its sum are disjoint, so their number is at most \(q/4\). If two marks are on one side and the third on the other, choose the two missing marks of the first side in at most \(\binom q2\) ways. Their full sum and the third fixed mark determine the triple on the opposite side uniquely by \(B_3\). The choices of orientation and fixed pair give only a constant factor. Summing over the exceptional sites proves the estimate.
+
+There are \(\Omega(q^5)\) seeds by the preceding four-subset count. Thus a \(1-O(q^{-2})\) proportion already have the three independent projected relations of *SeedRankThree.md* at cubic density tending to one. This applies to the actual integer representatives in their original interval, with one common exceptional set for all deletions. An argument from these exchanges must distinguish density above one from this explicit family at density one.
