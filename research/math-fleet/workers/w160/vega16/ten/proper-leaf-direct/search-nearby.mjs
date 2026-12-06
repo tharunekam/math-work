@@ -1,0 +1,132 @@
+// Exact certificate format and interpolation checks follow the W160 direct proof tree.
+import fs from "node:fs";
+import { pathToFileURL } from "node:url";
+export function policySearch(points,edges,budget,seed,seedPolicies=[]) {
+function exactMasses(idx,columns,threshold){
+ const n=idx.length, sum=idx.reduce((s,z)=>s+z[0],0),eps=1e-3, x=Array(n).fill(0n), pivots=[];
+ const gcd=(a,b)=>{if(a<0n)a=-a;if(b<0n)b=-b;while(b){let t=a%b;a=b;b=t;}return a;};
+ function clean(r){const g=r.reduce(gcd,0n);return g>1n?r.map(x=>x/g):r;}
+ for(let k=0;k<55;k++){const a=idx.map(([w,i])=>columns[i][k]-threshold),v=idx.reduce((s,e,j)=>s+e[0]*a[j],0)/sum;if(Math.abs(v)>eps)continue;let b=clean(a.map(BigInt));
+ for(const [p,r]of pivots){if(b[p]===0n)continue;const X=b[p],Y=r[p];b=clean(b.map((t,j)=>t*Y-X*r[j]));}
+ let pi=b.findIndex(v=>v!==0n);if(pi>=0){pivots.push([pi,b]);if(pivots.length===n)return null;}}
+ const used=new Set(pivots.map(r=>r[0]));for(let i=0;i<n;i++)if(!used.has(i))x[i]=BigInt(Math.max(1,Math.round(idx[i][0]*1e12)));
+ for(let j=pivots.length-1;j>=0;j--){const [p,r]=pivots[j],t=r.reduce((s,v,i)=>i===p?s:s+v*x[i],0n),d=r[p],g=gcd(d,t),k=(d<0n?-d:d)/g;for(let i=0;i<n;i++)x[i]*=k;x[p]=-t*(d<0n?-1n:1n)/g;const h=x.reduce(gcd,0n);if(h>1n)for(let i=0;i<n;i++)x[i]/=h;}
+ if(x.some(v=>v<=0n))return null;const M=x.reduce((s,v)=>s+v,0n);
+ for(let k=0;k<55;k++)if(x.reduce((s,v,i)=>s+v*BigInt(columns[idx[i][1]][k]),0n)>M*BigInt(threshold))return null;
+ return x;
+}
+ const S=15360,B=S*S/25,N=10, E=Array.from({length:N},()=>[]);for(let [a,b]of edges){E[a].push(b);E[b].push(a);}
+ function pool(v){const pos=v.reduce((s,x,i)=>x?s|(1<<i):s,0),seen=new Set(),rows=[];let best=Infinity;for(let mask=pos;;mask=(mask-1)&pos){let t=v.map((w,i)=>mask>>i&1?w:0),need=S/2-t.reduce((s,x)=>s+x,0);if(need>=0)for(let i=0;i<10;i++){if(mask>>i&1||v[i]<need)continue;let h=t.slice();h[i]=need;const k=h.join(",");if(seen.has(k))continue;seen.add(k);let g=E.map(adj=>adj.reduce((s,j)=>s+h[j],0)),cost=g.reduce((s,k,i)=>s+k*h[i],0);if(cost<=B*1.5){best=Math.min(best,cost);rows.push({h,g,cost,code:mask+1024*i});}}if(mask===0)break;}return rows.filter(q=>best!==B||q.cost===B);}
+ const P=points.map(pool),ds=P.map(p=>p.length),cross=Array.from({length:N},()=>Array(N)),pairs=[];for(let i=0;i<N;i++)for(let j=0;j<=i;j++){pairs.push([i,j]);if(i===j)continue;let a=new Int32Array(ds[i]*ds[j]),b=new Int32Array(a.length);for(let u=0;u<ds[i];u++)for(let v=0;v<ds[j];v++){let sum=0;for(let k=0;k<N;k++)sum+=P[i][u].g[k]*P[j][v].h[k];a[u*ds[j]+v]=b[v*ds[i]+u]=sum;}cross[i][j]=a;cross[j][i]=b;}
+ const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296),col=[],states=[],seen=new Set();let weights=Array(55).fill(1/55),warm,edge=[0,1],best=0;
+ 
+ if(seedPolicies.length){
+   const memo=points.map(()=>new Map());
+   function nearby(position,code){
+     const cache=memo[position];
+     if(cache.has(code))return cache.get(code);
+     const v=points[position],mask=code%1024,pivot=Math.floor(code/1024);
+     const old=v.map((x,i)=>(mask>>i)&1?x:0);
+     old[pivot]=S/2-old.reduce((a,b)=>a+b,0);
+     let jBest=0,value=Infinity;
+     for(let j=0;j<P[position].length;j++){
+       const row=P[position][j];
+       let delta=0;for(let k=0;k<10;k++)delta+=Math.abs(row.h[k]-old[k]);
+       if(delta<value){value=delta;jBest=j;if(value===0)break;}
+     }
+     cache.set(code,jBest);return jBest;
+   }
+   for(const codes of seedPolicies){
+     const ix=codes.map((c,i)=>nearby(i,c));
+     const column=pairs.map(([i,j])=>i===j?P[i][ix[i]].cost:cross[i][j][ix[i]*ds[j]+ix[j]]);
+     const key=column.join(",");
+     if(!seen.has(key)){seen.add(key);col.push(column);states.push(ix);}
+   }
+ }
+ function solve(){const rows=pairs.map((p,i)=>i).filter(k=>col.some(c=>c[k]>B));const m=rows.length,n=col.length;const T=rows.map(k=>Float64Array.from([...col.map(c=>c[k]/B),1]));T.push(Float64Array.from([...Array(n).fill(-1),0]));const basic=rows.map((_,i)=>n+i),free=col.map((_,i)=>i);
+ for(let step=0;step<3000;step++){let c=-1;for(let j=0;j<n;j++)if(T[m][j]<-1e-9&&(c<0||T[m][j]<T[m][c]-1e-9||Math.abs(T[m][j]-T[m][c])<=1e-9&&free[j]<free[c]))c=j;
+ if(c<0){let primal=Array(n).fill(0),prices=Array(55).fill(0);for(let i=0;i<m;i++)if(basic[i]<n)primal[basic[i]]=T[i][n];for(let j=0;j<n;j++)if(free[j]>=n)prices[rows[free[j]-n]]=Math.max(0,T[m][j]);return {primal,prices,obj:T[m][n]};}
+ let r=-1;for(let i=0;i<m;i++)if(T[i][c]>1e-9&&(r<0||T[i][n]/T[i][c]<T[r][n]/T[r][c]-1e-9||Math.abs(T[i][n]/T[i][c]-T[r][n]/T[r][c])<1e-9&&basic[i]<basic[r]))r=i;if(r<0){let q=Array(n).fill(0);q[free[c]]=1;return{primal:q,prices:Array(55).fill(0),obj:2};}
+ const inv=1/T[r][c];for(let i=0;i<=m;i++)if(i!==r&&Math.abs(T[i][c])>1e-15){let s=T[i][c]*inv;for(let j=0;j<=n;j++)if(j!==c)T[i][j]-=T[r][j]*s;T[i][c]=-s;}
+ for(let j=0;j<=n;j++)if(j!==c)T[r][j]*=inv;T[r][c]=inv;[free[c],basic[r]]=[basic[r],free[c]];}
+ return null;}
+ for(let t=0;t<budget;t++){const w=Array.from({length:N},()=>Array(N));for(let j=0;j<pairs.length;j++){const [a,b]=pairs[j];w[a][b]=w[b][a]=weights[j]+(t%6===0?.025*rand():0);}
+ for(let run=0;run<6;run++){let q=ds.map((d,i)=>warm&&(run===0||run%3===1&&rand()<.62)?warm[i]:Math.floor(rand()*d)),order=ds.map((_,i)=>i);for(let pass=0;pass<14;pass++){for(let i=9;i>0;i--){let j=Math.floor(rand()*(i+1));[order[i],order[j]]=[order[j],order[i]];}let changed=false;for(const i of order){let min=Infinity,ans=q[i],old=0;const js=order.filter(j=>j!==i&&w[i][j]>1e-11);for(let x=0;x<ds[i];x++){let cost=w[i][i]*P[i][x].cost;for(const j of js)cost+=w[i][j]*cross[i][j][x*ds[j]+q[j]];if(x===q[i])old=cost;if(cost<min-1e-7){min=cost;ans=x;}}
+ if(old>min+1e-7){q[i]=ans;changed=true;}}if(!changed)break;}
+ if(run===0)warm=q.slice();const cs=pairs.map(([i,j])=>i===j?P[i][q[i]].cost:cross[i][j][q[i]*ds[j]+q[j]]),key=cs.join(",");if(!seen.has(key)){seen.add(key);col.push(cs);states.push(q);}}
+ let lp=solve();if(!lp)break;best=Math.max(best,lp.obj);if(lp.obj>=1-1e-8){let idx=lp.primal.map((w,i)=>[w,i]).filter(([w])=>w>1e-8);for(let factor of [1e5,1e8,1e11]){let ints=idx.map(([w])=>BigInt(Math.round(w*factor))),mass=ints.reduce((a,b)=>a+b,0n);
+ if(mass>0n&&pairs.every((_,k)=>idx.reduce((s,v,i)=>s+ints[i]*BigInt(col[v[1]][k]),0n)<=mass*BigInt(B)))return{policies:idx.flatMap((p,i)=>ints[i]===0n?[]:[[ints[i].toString(),states[p[1]].map((u,j)=>P[j][u].code)]])};}
+ const q=exactMasses(idx,col,B);if(q)return {policies:idx.map((p,i)=>[q[i].toString(),states[p[1]].map((u,j)=>P[j][u].code)])};}
+ let tot=lp.prices.reduce((a,b)=>a+b,0);weights=tot?lp.prices.map(x=>x/tot):Array(55).fill(1/55);edge=pairs.map((p,i)=>[p,weights[i]]).filter(([v])=>v[0]!==v[1]).sort((a,b)=>b[1]-a[1])[0][0].slice().sort((a,b)=>a-b);}
+ return {edge,best};}
+
+function checkLeaf(points,policies,edges){
+ const D=15360, bound=D*D/25;
+ const M=Array.from({length:10},()=>Array(10).fill(0n));let total=0n;
+ if(!Array.isArray(policies)||policies.length===0)throw Error("empty policies");
+ for(let [w,codes]of policies){const z=BigInt(w);if(z<=0n||codes.length!==10)throw Error("policy");total+=z;
+ const H=points.map((p,i)=>{let s=codes[i];if(!Number.isSafeInteger(s)||s<0||s>=10240)throw Error("code");
+ const m=s%1024,pivot=Math.floor(s/1024);if((m>>pivot)&1)throw Error("pivot saturated");
+ const h=p.map((x,i)=>((m>>i)&1)?x:0);h[pivot]=D/2-h.reduce((x,y)=>x+y,0);
+ if(h.some((x,j)=>!Number.isSafeInteger(x)||x<0||x>p[j])||h.reduce((x,y)=>x+y,0)!==D/2)throw Error("infeasible half");return h;});
+ const N=H.map(h=>{const v=Array(10).fill(0);for(const [u,w] of edges){v[u]+=h[w];v[w]+=h[u];}return v;});
+ for(let i=0;i<10;i++)for(let j=0;j<=i;j++)M[i][j]+=z*BigInt(N[i].reduce((s,v,k)=>s+v*H[j][k],0));
+ }
+ for(let i=0;i<10;i++)for(let j=0;j<=i;j++)if(M[i][j]>total*BigInt(bound))throw Error("weighted cross cost");
+ return 55;
+}
+
+
+
+function independent(root,tree,old,poly,tri){
+ if(poly.scale!==60)throw Error("normalization");const edges=poly.graphs.find(x=>x.key===poly.target).edges;
+ const scale=15360n,bound=scale*scale/25n,result={root,positive_leaves:0,prior_leaves_revalidated:0,new_leaves:0,new_internal_splits:0,policy_rows:0,weighted_cross_checks:0};
+ const points=tri.simplices[root].map(i=>poly.vertices[i].map(x=>256n*BigInt(x)));
+ function step(vs,node,prior){if(node.policies){if(prior?.children)throw Error("discarded a prior subdivision");if(prior?.policies){if(JSON.stringify(prior.policies)!==JSON.stringify(node.policies))throw Error("altered historical positive leaf");result.prior_leaves_revalidated++;}else result.new_leaves++;
+ if(!Array.isArray(node.policies)||!node.policies.length)throw Error("empty certificate");const totals=Array(55).fill(0n);let sum=0n;
+ for(const spec of node.policies){if(!Array.isArray(spec)||spec.length!==2||!(typeof spec[0]==="string"&&/^[1-9][0-9]*$/.test(spec[0])||Number.isSafeInteger(spec[0])&&spec[0]>0))throw Error("integer mass");let m=BigInt(spec[0]);sum+=m;const codes=spec[1];if(codes.length!==10)throw Error("endpoint count");let hs=vs.map((v,i)=>{const code=codes[i],j=code>>>10,mask=code%1024;if(!Number.isSafeInteger(code)||code<0||code>=10240||((mask>>j)&1))throw Error("selector");let h=Array(10).fill(0n);for(let l=0;l<10;l++)if(mask>>l&1)h[l]=v[l];h[j]=scale/2n-h.reduce((a,b)=>a+b,0n);if(h.some((w,k)=>w<0n||w>v[k])||h.reduce((a,b)=>a+b,0n)!==scale/2n)throw Error("infeasible half");return h;});
+ for(let i=0,at=0;i<10;i++)for(let j=0;j<=i;j++,at++){
+ let ordered=0n;for(const [u,w] of edges)ordered+=hs[i][u]*hs[j][w]+hs[i][w]*hs[j][u];totals[at]+=m*ordered;}
+ result.policy_rows++;}
+ if(totals.some(x=>x>bound*sum))throw Error("weighted cost");result.positive_leaves++;result.weighted_cross_checks+=55;return;}
+ if(!node.children||node.children.length!==2||node.edge.length!==2||!node.edge.every(Number.isSafeInteger))throw Error("unresolved region");
+ const [i,j]=node.edge;if(!(0<=i&&i<j&&j<10))throw Error("split indices");if(prior?.children&&JSON.stringify(prior.edge)!==JSON.stringify(node.edge))throw Error("altered prior branch");if(!prior?.children)result.new_internal_splits++;
+ const mid=vs[i].map((x,k)=>{const t=x+vs[j][k];if(t%2n)throw Error("rounded midpoint");return t/2n;});const l=vs.slice(),r=vs.slice();l[j]=mid;r[i]=mid;step(l,node.children[0],prior?.children?.[0]);step(r,node.children[1],prior?.children?.[1]);}
+ if(points.some(v=>v.some(z=>z<0n)||v.reduce((a,b)=>a+b,0n)!==scale))throw Error("normalization");step(points,tree,old);return result;
+}
+
+export function searchWithNeighbors(n,initial,rounds,budget,P,T,prior,onPass=()=>{}) {
+ const V=T.simplices[n].map(i=>P.vertices[i].map(x=>x*256)),edges=P.graphs.find(g=>g.key===P.target).edges;
+ const check=checkLeaf,final=independent,price=policySearch;
+ const initialObj=initial||prior;
+ let obj=initialObj;
+ function children(p,e){const [i,j]=e,m=p[i].map((x,k)=>(x+p[j][k])/2);if(!m.every(Number.isSafeInteger))return null;const l=p.slice(),r=p.slice();l[j]=m;r[i]=m;return[l,r];}
+ for(let pass=0;pass<rounds;pass++){
+  let seeds=[],todo=[],fresh=0,more=0,query=0;
+  function walk(t,p,path){if(t.policies){seeds.push({p,codes:t.policies.map(r=>r[1])});return;}if(!t.children){todo.push({t,p,path});return;}const pts=children(p,t.edge);walk(t.children[0],pts[0],path+"0");walk(t.children[1],pts[1],path+"1");}
+  walk(obj,V,"");
+  for(const {t,p,path} of todo){
+    const close=seeds.map(s=>[s.p.reduce((v,a,i)=>v+a.reduce((l,y,j)=>l+Math.abs(y-p[i][j]),0),0),s]).sort((a,b)=>a[0]-b[0]).slice(0,4).flatMap(r=>r[1].codes);
+    const result=price(p,edges,budget,((pass+1)*4381+n+parseInt("1"+path,2))>>>0,close);query++;
+    if(result.policies){check(p,result.policies,edges);delete t.pending;delete t.edge;delete t.best;delete t.scaleLimit;t.policies=result.policies;seeds.push({p,codes:result.policies.map(r=>r[1])});fresh++;continue;}
+    let e=result.edge;
+    if(!children(p,e)||pass%3===2){
+      const choices=[];for(let i=0;i<10;i++)for(let j=i+1;j<10;j++){if(!children(p,[i,j]))continue;const length=p[i].reduce((a,b,k)=>a+Math.abs(b-p[j][k]),0);if(length)choices.push([length,i,j]);}
+      choices.sort((a,b)=>b[0]-a[0]);if(!choices.length)continue;e=choices[0].slice(1);
+    }
+    delete t.pending;delete t.best;delete t.scaleLimit;t.edge=e;t.children=[{pending:true,edge:e},{pending:true,edge:e}];more+=2;
+  }
+  const remaining=todo.length-fresh+more/2, result=remaining===0?final(n,obj,prior,P,T):null;
+  onPass({root:n,pass:pass+1,fresh,remaining,queries:query,result});
+  if(result)break;
+ }
+ return obj;
+}
+
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+ const [root,poly,tri,priorFile,initialFile,output,rounds="5",budget="95"]=process.argv.slice(2);
+ if(!output) throw Error("usage: node search-nearby.mjs ROOT polytope.json triangulation.json original-root.json initial-root.json OUTPUT [ROUNDS] [PRICING_BUDGET]");
+ const read=p=>JSON.parse(fs.readFileSync(p,"utf8").replace(/(\[\s*)([0-9]+)(\s*,\s*\[)/g,'$1"$2"$3'));
+ const result=searchWithNeighbors(Number(root),read(initialFile)[root],Number(rounds),Number(budget),JSON.parse(fs.readFileSync(poly)),JSON.parse(fs.readFileSync(tri)),read(priorFile)[root],s=>process.stderr.write(JSON.stringify(s)+"\n"));
+ fs.writeFileSync(output,JSON.stringify({[root]:result})+"\n");
+}
