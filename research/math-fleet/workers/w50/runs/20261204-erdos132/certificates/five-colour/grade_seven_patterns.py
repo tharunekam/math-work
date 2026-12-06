@@ -14,7 +14,7 @@ def main():
     out.mkdir(parents=True)
     raw = (packet/"certificates/five-colour/seven-site-exact-five.jsonl").read_bytes()
     digest = sha256(raw).hexdigest()
-    if digest != "7a7d705f8237372ceb01807dc6297f1018cf1b7ee727d2314719853f0303012f":
+    if digest != "50447d93d1ef1858f06f5f11fba7c22e8d674452fe07dcf6944e1b59871693be":
         raise ValueError("wrong subset of the released certificate data")
     rows = [json.loads(line) for line in raw.splitlines()]
     keys = {tuple(row["pattern"]) for row in rows}
