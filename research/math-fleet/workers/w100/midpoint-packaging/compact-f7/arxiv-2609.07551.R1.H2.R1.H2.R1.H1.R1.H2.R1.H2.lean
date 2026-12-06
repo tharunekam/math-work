@@ -10508,7 +10508,6 @@ private theorem transportSixthNode {A N : Type*} (x y : A) (f : N → A) (n m : 
   hx.trans ((congrArg f hn).trans hy)
 
 section
-attribute [local irreducible] MidpointCatalogJets.sixthValue
 
 set_option maxHeartbeats 1600000 in
 theorem sixth_value_as_catalog_tensor
