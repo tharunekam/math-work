@@ -1,6 +1,7 @@
 module
 prelude
 public import PairWindowBudget
+public import Init.ByCases
 import Lean.Elab.Tactic.Omega
 
 @[expose] public section
