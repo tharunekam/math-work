@@ -4,7 +4,7 @@
  * remaining labels are tried. A definitive exclusion is returned only if
  * every branch completed before the node bound.
  */
-export function packTwoHoles(sizes,mask,{limit=100000,areaSupport=true,cacheLimit=10000,cornerSymmetry=true,charges=true}={}) {
+export function packTwoHoles(sizes,mask,{limit=100000,areaSupport=true,cacheLimit=10000,cornerSymmetry=true,charges=true,diagonalFactory=null}={}) {
  const full=BigInt('0x'+mask),pieces=[];
  for(let p=full;p;p&=p-1n){const bit=p&-p,k=bit.toString(2).length;pieces.push({k,bit,area:k*(k+1)});}
  pieces.sort((a,b)=>b.k-a.k);
@@ -16,6 +16,7 @@ export function packTwoHoles(sizes,mask,{limit=100000,areaSupport=true,cacheLimi
  const stats={nodes:0,widthPrunes:0,fitPrunes:0,areaPrunes:0,cacheHits:0,deepest:0,chargePrunes:0,cornerPrunes:0};
  const trace=[];let stopped=false;
  if(boards.some(b=>(b.w*b.h)%2))return {sizes:boards.map(b=>[b.w,b.h]),mask,status:'excluded',stats,solution:null};
+ const diagonal=diagonalFactory?.(boards.map(b=>[b.w,b.h]));
  const residual=boards.flatMap(b=>[b.w%2?b.h/2:0,b.h%2?b.w/2:0]),weightMemo=new Map([[0n,1n]]);
  function weightSums(m){
    if(weightMemo.has(m))return weightMemo.get(m);
@@ -59,17 +60,19 @@ export function packTwoHoles(sizes,mask,{limit=100000,areaSupport=true,cacheLimi
    if(++stats.nodes>limit){stopped=true;return false;}
    stats.deepest=Math.max(stats.deepest,trace.length);
    if(!rem)return boards.every(b=>b.left===0);
-   const ctx=boards.map(profile),use=[0n,0n],forced=[0,0],next=[[],[]];let flexible=0n,totalWeight=0;
+   const ctx=boards.map(profile),use=[0n,0n],forced=[0,0],next=[[],[]];let flexible=0n,totalWeight=0,eligible=0;const forcedEligible=[0,0];
    for(const p of pieces)if(rem&p.bit){
      totalWeight+=Math.ceil(p.k/2);
      const fit=ctx.map(z=>(z.height[p.k]??0)>=p.k+1||(z.height[p.k+1]??0)>=p.k);
      if(!fit[0]&&!fit[1]){stats.fitPrunes++;return false;}
+     if(p.k%3===1){eligible++;if(fit[0]!==fit[1])forcedEligible[fit[0]?0:1]++;}
      if(fit[0]&&fit[1])flexible|=p.bit;else forced[fit[0]?0:1]+=p.area;
      for(let s=0;s<2;s++)if(fit[s]){
        use[s]|=p.bit;const z=ctx[s],b=boards[s];
        for(const [w,h] of [[p.k,p.k+1],[p.k+1,p.k]])if(w<=z.gap&&h<=b.h-z.y)next[s].push({p,w,h});
      }
    }
+   if(diagonal&&!diagonal.test(eligible,forcedEligible))return false;
    if(charges&&!possibleCharges(rem,totalWeight)){stats.chargePrunes++;return false;}
    const needs=boards.map((b,s)=>b.left-forced[s]);
    if(needs.some(x=>x<0)){stats.areaPrunes++;return false;}
@@ -88,14 +91,14 @@ export function packTwoHoles(sizes,mask,{limit=100000,areaSupport=true,cacheLimi
      if(cornerSymmetry&&((origin&&b.w===b.h&&w>h)||(!origin&&atCorner&&p.k>oldCorner))){stats.cornerPrunes++;continue;}
      if(origin)b.corner=p.k;
      const axis=w%2?2*chosen:2*chosen+1,charge=w%2?(z.x%2?-1:1)*h/2:(z.y%2?-1:1)*w/2;
-     residual[axis]-=charge;
+     residual[axis]-=charge;diagonal?.move(chosen,z.x,z.y,w,h,-1);
      b.col.fill(z.y+h,z.x,z.x+w);b.left-=p.area;trace.push([chosen,p.k,z.x,z.y,w,h]);
      if(go(rem^p.bit))return true;
-     trace.pop();b.corner=oldCorner;residual[axis]+=charge;b.left+=p.area;b.col.fill(z.y,z.x,z.x+w);if(stopped)return false;
+     trace.pop();b.corner=oldCorner;residual[axis]+=charge;diagonal?.move(chosen,z.x,z.y,w,h,1);b.left+=p.area;b.col.fill(z.y,z.x,z.x+w);if(stopped)return false;
    }
    if(failed.size<cacheLimit)failed.add(key);
    return false;
  }
  const ok=go(full);
- return {sizes:boards.map(b=>[b.w,b.h]),mask,status:ok?'witness':stopped?'partial':'excluded',stats,solution:ok?trace.slice():null};
+ return {sizes:boards.map(b=>[b.w,b.h]),mask,status:ok?'witness':stopped?'partial':'excluded',stats,...(diagonal?{diagonal:diagonal.stats}:{}),solution:ok?trace.slice():null};
 }
