@@ -37,7 +37,7 @@ theorem robust_support_card (F : Finset L) (O : Finset V)
       _ = T.card := Finset.card_attach
   by_contra h
   have ht : T.card < b := by
-    exact Nat.lt_of_not_ge h
+    omega
   obtain ⟨i, hi, ha, hd⟩ := hrobust Y hY (lt_of_le_of_lt hcard ht)
   let j : {i // i ∈ T} := ⟨i, Finset.mem_filter.mpr ⟨hi, ha⟩⟩
   have hm : pick j ∈ Y := Finset.mem_image.mpr ⟨j, by simp, rfl⟩
@@ -101,7 +101,7 @@ theorem weighted_class_bound (F : Finset L) (O : Finset V)
     exact hsub i hi'.1 hi'.2 hv'
   have hcard : Y.card ≤ ∑ i ∈ T, (P i).card := card_biUnion_bound T P
   by_contra h
-  have ht : (∑ i ∈ T, (P i).card) < b := Nat.lt_of_not_ge h
+  have ht : (∑ i ∈ T, (P i).card) < b := by omega
   obtain ⟨i, hi, ha, Z, hZ, hd⟩ :=
     hrobust Y hY (lt_of_le_of_lt hcard ht)
   have hi' : i ∈ T := Finset.mem_filter.mpr ⟨hi, ha⟩
