@@ -1,0 +1,153 @@
+name: W51 singleton positions through driver period 25
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - .github/workflows/w51-singleton-banks.yml
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/singleton-atlas/**
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/join_singleton_banks.py
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/singleton-originals.json
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedHalf.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedPacked.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedTail.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedCompanion.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedWordReduction.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedWordTree.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedPrefixes.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedSingleton.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedSingletonLedger.lean
+permissions:
+  contents: read
+concurrency:
+  group: w51-singleton-25
+  cancel-in-progress: true
+jobs:
+  preflight:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    env:
+      FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+      ROOT: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile the generic singleton transfer and the exact 211-tick witness
+        run: python3 -I "$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/preflight" W51ForcedSingletonLedger
+      - name: Preserve compiler diagnostics and source
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-singleton-${{ github.sha }}-preflight
+          path: preflight/
+          if-no-files-found: error
+          retention-days: 30
+  banks:
+    needs: preflight
+    runs-on: ubuntu-26.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        bank: [W51SingletonBank00, W51SingletonBank01, W51SingletonBank02, W51SingletonBank03, W51SingletonBank04, W51SingletonBank05, W51SingletonBank06, W51SingletonBank07, W51SingletonBank08]
+    env:
+      FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+      ROOT: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check the original interval proofs in this bank
+        shell: bash
+        env:
+          MODULE: ${{ matrix.bank }}
+        run: |
+          set -euo pipefail
+          cp "$FOLDER/seven-history/singleton-atlas/$MODULE.lean" "$FOLDER/seven-history/$MODULE.lean"
+          python3 -I "$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/bank" "$MODULE"
+      - name: Preserve the bank object, exact source and original compiler streams
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-singleton-${{ github.sha }}-${{ matrix.bank }}
+          path: |
+            bank/receipt.json
+            bank/partial-receipt.json
+            bank/${{ matrix.bank }}.source.lean
+            bank/${{ matrix.bank }}.stdout
+            bank/${{ matrix.bank }}.stderr
+            bank/compiled/${{ matrix.bank }}.olean
+          if-no-files-found: error
+          retention-days: 30
+  join:
+    needs: banks
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    env:
+      FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+      ROOT: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w51-singleton-${{ github.sha }}-W51SingletonBank*
+          path: verified-banks
+      - name: Verify all 154 original interval declarations and compile the physical theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/final" W51ForcedSingletonLedger
+          python3 -I "$ROOT/research/forced-half/join_singleton_banks.py" "$ROOT" verified-banks final
+      - name: Preserve final original compiler output and provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-singleton-${{ github.sha }}-physical
+          path: final/
+          if-no-files-found: error
+          retention-days: 30
