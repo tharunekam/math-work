@@ -20,7 +20,8 @@ private theorem many {row : Int→Bool} {L : Int} {p : Nat} (per : Ray row L p)
   induction k with
   | zero => simp
   | succ k ih =>
-    rw [Nat.succ_mul,Int.ofNat_add,←Int.add_assoc,per _ (by omega),ih]
+    have shifted : L≤i+((k*p:Nat):Int) := by omega
+    rw [Nat.succ_mul,Int.natCast_add,←Int.add_assoc,per _ shifted,ih]
 
 private theorem agree_shifts {row : Int→Bool} {L : Int} {p : Nat} (per : Ray row L p)
     (i : Int) (k n : Nat) (a : L≤i+((k*p:Nat):Int)) (b : L≤i+((n*p:Nat):Int)) :
@@ -40,9 +41,8 @@ theorem filled_period (row : Int→Bool) (L : Int) (p : Nat) (hp : 0<p) (per : R
     (i : Int) : filled row L p (i+(p:Int))=filled row L p i := by
   let j:=i+(p:Int)
   have e : pos L p j=i+(((distance L j+1)*p:Nat):Int) := by
-    unfold pos
-    dsimp [j]
-    rw [Nat.succ_mul,Int.ofNat_add]
+    change i+(p:Int)+((distance L j*p:Nat):Int)=i+(((distance L j+1)*p:Nat):Int)
+    rw [Nat.succ_mul,Int.natCast_add]
     omega
   have left:=far L j p hp
   rw [e] at left
@@ -73,7 +73,7 @@ theorem extend_vacuum (x : Nat→Int→Bool) (law : RuleLaw x) (t : Nat) (R : In
       (∀i, u 0 (i+((12^t:Nat):Int))=u 0 i) := by
   let L:=R-(t:Int)
   let p:=12^t
-  have hp : 0<p := Nat.pow_pos (by decide) t
+  have hp : 0<p := Nat.pow_pos (by decide : 0<12)
   have top : Ray (x (0+t)) R 1 := by
     intro i hi
     simp only [Nat.zero_add]
