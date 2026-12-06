@@ -15,7 +15,7 @@ private theorem local_read (word k : Nat) (wide : 9+delay word≤k) :
     omega
   have same : Agree (footprint (orbit word) 1) (word%2^k) (orbit word 0) := by
     intro i hi
-    simpa only [Nat.testBit_mod_two_pow,decide_eq_true (Nat.lt_of_lt_of_le hi room),Bool.true_and,orbit]
+    simp only [Nat.testBit_mod_two_pow,decide_eq_true (Nat.lt_of_lt_of_le hi room),Bool.true_and,orbit]
   exact adaptive_realizes 1 k (word%2^k) (orbit word) room same
     (fun i _ => orbit_edge k word i) 1 (by decide)
 
