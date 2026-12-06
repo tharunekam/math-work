@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 91dfab54811f26c25b604b0a0bd70dd7de46342b
+          ref: 8287fa1170929b8992d61e0aec0e520be78966b5
           path: evidence
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -38,10 +38,11 @@ jobs:
           out="$RUNNER_TEMP/rectangle_modules"
           mkdir -p "$out"
           cp "$src"/*.lean "$out/"
+          export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
           export LEAN_PATH="$out:$(lake env printenv LEAN_PATH | tr ':' '\n' | while IFS= read -r x; do realpath -m "$x"; done | paste -sd: -)"
           cd "$out"
-          echo 'source=91dfab54811f26c25b604b0a0bd70dd7de46342b'
-          for f in RectangleArithmetic RectangleProof C0 C1 C2 C3 ExactRectangles; do
+          echo 'source=8287fa1170929b8992d61e0aec0e520be78966b5'
+          for f in RectangleArithmetic C0 C1 C2 C3 RectangleProof ExactRectangles; do
             echo "BEGIN $f"
             lean -j1 -DautoImplicit=false -o "$f.olean" "$f.lean" | tee "$f.log"
             test -s "$f.olean"
