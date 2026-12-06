@@ -45,6 +45,11 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/PositiveDiagonalTickets.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/MixedSignedRow.lean
       - research/lefttosolve/Erdos41.erdos_41/DepthNineteen1817Upper.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/MixedSignedInsertion.lean
+      - research/lefttosolve/Erdos41.erdos_41/SevenPairObstructions.lean
+      - research/lefttosolve/Erdos41.erdos_41/SevenPairClassification.lean
+      - research/lefttosolve/Erdos41.erdos_41/MinimalBatchCatalogue.lean
+      - research/lefttosolve/Erdos41.erdos_41/MinimalBatchWitnesses.lean
 permissions:
   contents: write
 concurrency:
@@ -79,7 +84,7 @@ jobs:
           root=Path.cwd()
           folder=root/'finite-packing'
           receipt={'source_commit':os.environ['GITHUB_SHA'],'lean_version':Path('/tmp/lean-version').read_text().strip(),'modules':[]}
-          for source in ('PrefixTransplant','SortedTripleMask','DepthSeventeenCatalogUpper','DepthEighteenCatalogUpper','DepthNineteenCatalogUpper','DepthNineteen1817Upper','QuarticChartResultant','ProjectiveChartTraces','ListTripleBridge', 'CubicWindowPacking','CollisionFreeInsertion','FrontierBitset','FrontierExactBitset','FrontierInsertionIff','DepthSixteen395Upper','DepthSixteenEndpointStop','RankSeventeenOptimumFace'):
+          for source in ('PrefixTransplant','SortedTripleMask','DepthSeventeenCatalogUpper','DepthEighteenCatalogUpper','DepthNineteenCatalogUpper','DepthNineteen1817Upper','SevenPairObstructions','SevenPairClassification','MinimalBatchCatalogue','MinimalBatchWitnesses','QuarticChartResultant','ProjectiveChartTraces','ListTripleBridge', 'CubicWindowPacking','CollisionFreeInsertion','FrontierBitset','FrontierExactBitset','FrontierInsertionIff','DepthSixteen395Upper','DepthSixteenEndpointStop','RankSeventeenOptimumFace'):
               shutil.copyfile(root/(source+'.lean'),folder/(source+'.lean'))
           dependencies={
               'PrefixTransplant': [], 'SortedTripleMask': ['PrefixTransplant'],
@@ -117,6 +122,11 @@ jobs:
           dependencies["PositiveDiagonalTickets"]=["PairWindowBudget"]
           dependencies["MixedSignedRow"]=["MixedSignedMask"]
           dependencies["DepthNineteen1817Upper"]=["SortedTripleMask"]
+          dependencies["MixedSignedInsertion"]=["MixedSignedRow","CollisionFreeInsertion"]
+          dependencies["SevenPairObstructions"]=["PrefixTransplant"]
+          dependencies["SevenPairClassification"]=["SevenPairObstructions","FrontierInsertionIff"]
+          dependencies["MinimalBatchCatalogue"]=[]
+          dependencies["MinimalBatchWitnesses"]=["MinimalBatchCatalogue"]
           passed=set()
           for module, prerequisites in dependencies.items():
               missing=set(prerequisites)-passed
