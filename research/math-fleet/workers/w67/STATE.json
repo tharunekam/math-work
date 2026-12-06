@@ -275,14 +275,14 @@
       "request_path": "research/math-fleet/workers/w67/atomic/request.json",
       "upstream_cutoff": "2026-12-05T11:30:02Z"
     },
-    "expires_at": "2026-12-06T17:25:14Z",
+    "expires_at": "2026-12-06T18:27:56Z",
     "generation": 7,
     "last_request_commit": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
     "problem_id": "Erdos712.erdos_712",
     "run_id": "w67-712-r47483022840",
     "status": "IN_PROGRESS",
     "timestamp": "2026-12-05T12:09:53.872769Z",
-    "updated_at": "2026-12-06T15:55:14Z",
+    "updated_at": "2026-12-06T16:58:00Z",
     "url": "https://www.lefttosolve.com/p/Erdos712.erdos_712",
     "worker": "w67",
     "worker_branch": "research/math-fleet/w67",
@@ -290,7 +290,7 @@
       "commit": "96c50b023f0f935a23589ff32aa1892d29fbf4aa",
       "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fifteen/RESULT.md"
     },
-    "registry_commit": "9d2b7f59a696841e4a4316215e1099fb8a152d38"
+    "registry_commit": "3665b7c9fc556a18229e04f2c27678e097b792e6"
   },
   "newly_landed_fleet_work": {
     "canonical_main": "3bf18c2d22a8ab118badefe93d435c9c5a10e749",
@@ -402,7 +402,7 @@
     "old_sha": "36d66cd0e5a7eb060e859763f07dc4a046d1c18c",
     "readback_sha": "a9231a88cf5b497d02feb8c5de7419bd8d430865"
   },
-  "updated_at": "2026-12-06T15:55:14Z",
+  "updated_at": "2026-12-06T16:58:00Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -902,7 +902,7 @@
       "r": 3,
       "k": 5,
       "ordinary_lower": 294,
-      "scope": "Native exclusion at total ≤69 retaining at least 44 of 52 PG triples, conditional on preceding cap incidence, union, joint cap and finite classifications. No unrestricted upper bound, exact limiting density or root.",
+      "scope": "Native exclusion at total ≤69 retaining at least 43 of 52 PG triples, conditional on preceding finite cap, joint cap and classification results. No unrestricted upper bound, exact limiting density or root.",
       "one_defect": {
         "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-defect-one.md",
         "commit": "60aad716646744393caa8e37784524cee455ca2a",
@@ -1198,6 +1198,67 @@
         "compile_exit": 0,
         "execution_exit": 0,
         "scope": "Conservative hereditary screen, keep every unknown; no completed nine-defect proof."
+      },
+      "nine_defect": {
+        "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-defect-nine-complete.md",
+        "commit": "9c79713c7c43681f2255849dbe6a88f40cbffe37",
+        "scope": "Complete native nine-defect exclusion conditional on prior cap bounds and classifications (nine joint cap child exit still unobserved). At least 43 PG triples retained implies at least 70 total. Not unrestricted, kernel-registered, exact density or root.",
+        "hereditary": {
+          "commit": "ad11461b0a2e500babfdac5ad8e4b6a6d12a3192",
+          "six_classes": 91,
+          "six_labelled": 327444,
+          "seven_classes": 26,
+          "seven_labelled": 64740,
+          "eight_classes": 7,
+          "eight_labelled": 7839,
+          "nine_classes": 4,
+          "nine_labelled": 2860,
+          "source_blob": "35d6fef95981ed625f8195d300a2e7fc5aa16e60",
+          "stdout_blob": "8fc27346979b0b8af423d65c27c23dac86a38c72",
+          "execution": "JS function returned normally; no OS child exit"
+        },
+        "old_row_screen": {
+          "commit": "7283b083b1eaf60862c8b16b4fe3397f43814af4",
+          "excluded": 3,
+          "excluded_labelled": 2808,
+          "feasible": 1,
+          "unknown": 0,
+          "representative": 802935,
+          "orbit": 52,
+          "compile_exit": 0,
+          "execution_exit": 0,
+          "source_blob": "6adc14fcf0e3a744f350decb196fa852474b7b21",
+          "stdout_blob": "77a0cc11246b1b4e637889d21908da6a76519063"
+        },
+        "prefix": {
+          "source_commit": "c29173184b2c9ca3425799378743f58c42acd766",
+          "stdout_commit": "66de44dd4c55bc3108c98e3a6207eeaecd3a2d49",
+          "source_blob": "0c79a362d25c5e9a26957bd1f32fcb782af41603",
+          "stdout_blob": "e824c6df15897a5b42ff43678a57e6cc57d31195",
+          "compile_exit": 0,
+          "execution_exit": 0,
+          "stabilizer": 108,
+          "nodes": 20005,
+          "duplicates": 3286,
+          "oracle_nodes": 112468,
+          "unknown": 0,
+          "terminal_classes": 379,
+          "link_nodes": 336685,
+          "link_solutions": 0,
+          "interrupted_unreduced_attempt": {
+            "commit": "776888414e7c2e159d84dcbc5a50f31666e172a8",
+            "stdout_bytes": 0,
+            "child_exit": null
+          }
+        },
+        "lean": {
+          "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/FleetHelpers/FiveCoverPGOrbitExtension.lean",
+          "source_commit": "ade8d667914ecd2777a9d95c27f57477dfb90660",
+          "blob": "fe69e6e6f66ebc2602ad2ca07596a2bcd1eb2d24",
+          "request": "53179a9f8bc5d28f1a49e87510303dec5e5a8943",
+          "run": 47675749746,
+          "status": "queued"
+        }
       }
     }
   }
