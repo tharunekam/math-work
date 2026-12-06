@@ -70,12 +70,12 @@ function run() {
   const rows=inputs();
   for(const r of rows)if(classPop(r.mask,r.n)!==r.count || packedPop(r.mask,r.n)!==r.count)throw Error("rank mismatch");
   const samples={};
-  for(const [name,f] of [["donor",classPop],["packed",packedPop]]) {
+  for(const [name,f,cold] of [["donor",classPop,false],["packed",packedPop,false],["donor cold",classPop,true],["packed cold",packedPop,true]]) {
     const start=Date.now();let total=0;
-    for(let rep=0;rep<16;rep++)for(const r of rows)total+=f(r.mask,r.n);
-    samples[name]={runs:16*rows.length,ms:Date.now()-start,checksum:total};
+    for(let rep=0;rep<24;rep++)for(const r of rows){if(cold){if(f===classPop)classes.clear();else cache.clear()} const n=f(r.mask,r.n);if(n!==r.count)throw Error("rank mismatch");total+=n;}
+    samples[name]={runs:24*rows.length,ms:Date.now()-start,checksum:total};
   }
   return {samples,controls:rows.map(({mask,...rest})=>rest)};
 }
 
-console.log(JSON.stringify(run(), null, 2));
+console.log(JSON.stringify(run(),null,2));
