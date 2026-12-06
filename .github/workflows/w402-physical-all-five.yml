@@ -1,0 +1,79 @@
+name: Replay all five graph certificates and prove the simple-path endpoint mask
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-physical-all-five.yml'
+      - 'research/math-fleet/workers/w402/physical-replay/EndpointMasks.lean'
+      - 'research/math-fleet/workers/w402/search/check_growth_physical.py'
+      - 'research/math-fleet/workers/w402/search/check_near_actions.py'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: windows-2025
+    timeout-minutes: 70
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact UTF-8 checkout bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Read the exact worker source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Verify and unpack the pinned native Windows compiler
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "w402-lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --output $archive https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip
+          if ($LASTEXITCODE -ne 0) { throw "Lean archive download failed" }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($digest -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") {
+            throw "Native toolchain archive digest mismatch"
+          }
+          New-Item -ItemType Directory -Force "replay/receipts" | Out-Null
+          @{sha256=$digest; filename="lean-4.33.1-windows.zip"} | ConvertTo-Json | Set-Content -Encoding utf8 "replay/receipts/toolchain-archive.json"
+          $nativeRoot = Join-Path $env:RUNNER_TEMP "w402-pinned-lean"
+          New-Item -ItemType Directory -Force $nativeRoot | Out-Null
+          tar -xf $archive -C $nativeRoot
+          if ($LASTEXITCODE -ne 0) { throw "Native toolchain extraction failed" }
+          $compilers = @(Get-ChildItem -Path $nativeRoot -Filter lean.exe -File -Recurse)
+          if ($compilers.Count -ne 1) { throw "Native Lean compiler location is ambiguous" }
+          $leanBin = $compilers[0].Directory.FullName
+          "W402_LEAN_BIN=$leanBin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $leanBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Remove-Item $archive
+      - name: Verify the exact endpoint mask for arbitrary path length, graph and visited set
+        run: |
+          $s = "research/math-fleet/workers/w402/physical-replay/EndpointMasks.lean"
+          if ((Get-FileHash -Algorithm SHA256 $s).Hash.ToLowerInvariant() -ne "9bbfdc2e67decb789adbc975fdd2f579f8b73c9838d992b22f1484c0909cae34") { throw "Endpoint-mask source differs" }
+          $resolved = (Resolve-Path $s).Path
+          Copy-Item $resolved -Destination replay/EndpointMasks.lean
+          Push-Location replay
+          lean --version | Tee-Object receipts/lean-version.txt
+          if (-not ((Get-Content receipts/lean-version.txt -Raw).Contains("819816b2e0a3bf405af45ae5c7af2491d8f5bee6"))) { throw "Unexpected Lean release" }
+          lean -j1 -DwarningAsError=true -o EndpointMasks.olean EndpointMasks.lean 2>&1 | Tee-Object receipts/endpoint.log
+          $rc = $LASTEXITCODE
+          Pop-Location
+          python research/math-fleet/workers/w402/checker/archive_endpoint_masks.py $rc
+          if ($LASTEXITCODE -ne 0) { throw "Endpoint-mask theorem did not pass" }
+      - name: Audit every extension of the five marked searches
+        if: always()
+        run: |
+          python research/math-fleet/workers/w402/search/check_near_actions.py research/math-fleet/workers/w402 | Tee-Object replay/receipts/physical-actions.jsonl
+          if ($LASTEXITCODE -ne 0) { throw "An ordinary extension failed" }
+      - name: Audit every physical capacity-program call and its children
+        if: always()
+        run: |
+          python research/math-fleet/workers/w402/search/check_growth_physical.py research/math-fleet/workers/w402 | Tee-Object replay/receipts/physical-programs.jsonl
+          if ($LASTEXITCODE -ne 0) { throw "A capacity-program extension failed" }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-physical-all-five-${{ github.run_id }}
+          path: replay/
+          retention-days: 30

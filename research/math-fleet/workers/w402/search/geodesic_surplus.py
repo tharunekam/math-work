@@ -51,7 +51,7 @@ def has_simple_route(neighbors, pivot, vertex, remaining, used):
                for candidate in neighbors[vertex])
 
 
-def packed_rows(source):
+def packed_rows(source, retain_payload=False):
     block_length = encoded_column(source, "blockLength")
     block_start = encoded_column(source, "blockStart")
     basis = encoded_column(source, "base")
@@ -96,6 +96,7 @@ def packed_rows(source):
         extra = 0 if pivot < 2 else max(0, 2 - len(known))
         seen = sorted(known | {field(tail, 5 * j, 5) for j in range(extra)})
         tail >>= 5 * extra
+        payload = tail
         group, bit = divmod(index, 32)
         presence = group_presence(group)
         mask = 0
@@ -133,7 +134,10 @@ def packed_rows(source):
             actions.append(None if field(mask, vertex, 1) else child)
         if tail:
             raise ValueError(f"unconsumed row bits at {index}")
-        rows.append([order, edges, pivot, seen, actions])
+        row = [order, edges, pivot, seen, actions]
+        if retain_payload:
+            row.append(payload)
+        rows.append(row)
     return rows
 
 
