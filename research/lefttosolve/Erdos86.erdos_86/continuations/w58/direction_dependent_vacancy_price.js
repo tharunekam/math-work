@@ -147,4 +147,66 @@ for(let n=2;n<=7;n++)for(let code=0;code<3**n;code++){
   assert.equal(deficit,rows.length*(2*tot-start.reduce((s,v)=>s+v*v,0)));
   result.roundedMarginalVectors++;
 }
+// The marked interval counts determine all sampled rows. Independently
+// read the conditional first moment back from the two unmarked layers.
+result.markedIntervalDegree={graphs:0,fibers:0,blockReadbacks:0,markedProductChecks:0};
+function testMarkedIntervals(n,table,tagMasks){
+  const N=2**n,full=N-1;
+  function edge(x,i){
+    const low=(1<<i)-1;
+    return table(i,pop(x&low),pop(x&(full^((low<<1)+1))));
+  }
+  for(const J of tagMasks){
+    const blocks=[],chosen=[];
+    for(let i=0;i<n;){
+      if((J>>i)&1){chosen.push(i++);continue;}
+      const start=i;let mask=0;
+      while(i<n&&!((J>>i)&1))mask|=1<<i++;
+      blocks.push({start,end:i,mask});
+    }
+    const fibers=new Map;
+    for(let x=0;x<N;x++){
+      const counts=blocks.map(b=>pop(x&b.mask)),key=[x&J,...counts].join(",");
+      const rows=chosen.map(i=>edge(x,i)).join("");
+      if(!fibers.has(key))fibers.set(key,{root:x,counts,rows,count:0,sums:blocks.map(()=>0)});
+      const rec=fibers.get(key);
+      assert.equal(rows,rec.rows);result.markedIntervalDegree.markedProductChecks++;
+      rec.count++;
+      for(let j=0;j<blocks.length;j++)for(let i=blocks[j].start;i<blocks[j].end;i++)
+        rec.sums[j]+=edge(x,i);
+    }
+    for(const rec of fibers.values()){
+      result.markedIntervalDegree.fibers++;
+      for(let j=0;j<blocks.length;j++){
+        const b=blocks[j],l=b.end-b.start,t=rec.counts[j];let sum=0;
+        for(let i=b.start;i<b.end;i++){
+          const sub=b.mask^(1<<i);
+          for(let y=sub;;y=(y-1)&sub){
+            const d=pop(y);
+            if(d===t||d===t-1)sum+=edge((rec.root&~b.mask)|y,i);
+            if(!y)break;
+          }
+        }
+        assert.equal(rec.sums[j]*choose(l,t),rec.count*sum);
+        result.markedIntervalDegree.blockReadbacks++;
+      }
+    }
+  }
+  result.markedIntervalDegree.graphs++;
+}
+for(let mask=0;mask<1024;mask++){
+  const offsets=[0,3,7],n=3,tagMasks=Array.from({length:8},(_,j)=>j);
+  const value=(i,a,b)=>(mask>>(offsets[i]+a*(n-i)+b))&1;
+  let good=true;
+  for(let x=0;x<8;x++)for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){
+    const f=(y,h)=>value(h,pop(y&((1<<h)-1)),pop(y>>(h+1)));
+    if(f(x,i)&&f(x^(1<<j),i)&&f(x,j)&&f(x^(1<<i),j))good=false;
+  }
+  if(good)testMarkedIntervals(3,value,tagMasks);
+}
+for(const n of [5,7])for(let seed=0;seed<3;seed++){
+  // Every later row flips or vanishes when its earlier count increases.
+  const tab=(i,a,b)=>((a+i+seed)%2===0 && ((3*b+5*i+seed)%7<4))?1:0;
+  testMarkedIntervals(n,tab,Array.from({length:2**n},(_,j)=>j));
+}
 process.stdout.write(JSON.stringify(result,null,2)+"\n");

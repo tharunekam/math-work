@@ -98,6 +98,49 @@ To prove this put $s_i=m\pi_i$. Round to indicators $Y_i$ with sum $m$, means $s
 
 The chosen axes and uniformly frozen outside bits give an $m$-face whose mean edge density is $p_\pi$. Its expected vacancy is the sum of $\mathbb E Y_iY_j\,v_{ij}/(m(m-1))$ over ordered distinct pairs. The nonnegative deficits $s_i s_j-\mathbb E Y_iY_j$ sum to $m-\sum_i s_i^2\le m$. Thus $v_\pi$ is at most the expected face vacancy plus $1/m$. Taking expectations proves (4). In the present ordered class this gives $2p_\pi+v_\pi\le1+O(\sqrt{\pi_*})$ by taking $m=\lfloor1/\pi_*\rfloor$. This transfer also applies to any price $ap+bv$ with $b\ge0$, adding $b/m$ to its uniform $m$-face bound.
 
+## Exponential upper tails for degrees at individual vertices
+
+For the same square-free class, put $s(x)=n^{-1}\sum_i f_i(x)$ at a uniform vertex. There are absolute $c,C>0$ such that for $0<\epsilon\le1/2$,
+$
+\Pr\{s(x)\ge1/2+\epsilon\}\le\frac{C}{\epsilon}\exp(-c\epsilon^3 n).
+\tag{5}
+$
+This holds for unrelated directional tables and without a hypothesis on their mean density.
+
+First consider a contiguous block of $l$ axes with exterior bits fixed. Its rows still have direction-dependent ordered count tables because each exterior count adds a constant to the relevant argument. Conditional on $t$ ones in the block, its mean retained degree divided by $l$ equals
+$
+(t/l)p_{t-1}+(1-t/l)p_t.
+$
+Terms with zero weight are omitted. Indeed an axis bit equals one with probability $t/l$ and its own row ignores that bit. For $t/l\in[2/5,3/5]$ and $l\ge10$, the exterior layer $t-1$ is central in dimension $l$ and the weighted-cut estimate bounds $p_{t-1}+p_t$ by $1+C_0/\sqrt l$. Since the two densities lie in $[0,1]$, their displayed weighted average is at most $1/2+C_0/\sqrt l+|t/l-1/2|$ after enlarging $C_0$. For other proportions the bound by one suffices when the last term has coefficient five. Small blocks are covered by increasing $C_0$. The block average therefore always obeys
+$
+\tfrac12+C_0/\sqrt l+5|t/l-1/2|.                                  \tag{6}
+$
+
+Choose a list of $k\ge1$ axes, allowing repetitions. Reveal the bits at its distinct marked positions and the counts $t_j$ of ones in the nonempty intervening intervals, of lengths $l_j$. These statistics determine every sampled row, since they determine its two ordered counts. Within an interval, averaging over unrevealed exterior bits does not change (6). Thus the conditional mean of $s$ is at most
+$
+\tfrac12+\frac{k}{2n}
+  +C_0\sqrt{(k+1)/n}+\frac5n\sum_j|t_j-l_j/2|.
+\tag{7}
+$
+For a fixed list the final sum has expectation at most $\sqrt{(k+1)n}/2$ by Cauchy--Schwarz. Changing one root bit changes this sum by at most one. Therefore the chance that it exceeds its expectation by $\epsilon n/20$ is at most $\exp(-\epsilon^2 n/200)$ by the bounded differences inequality.
+
+Take $k=\lfloor c_0\epsilon^2 n\rfloor$ with absolute $c_0>0$ sufficiently small that the deterministic terms above, including five times the expectation divided by $n$, are at most $\epsilon/4$ when $k\ge1$. Also take $c_0\log2\le1/400$. Put $a=1/2+\epsilon/2$, $t=1/2+\epsilon$. For every list its row product is measurable from the revealed statistics and lies in $[0,1]$. Thus its expectation after multiplication by $s-a$ is at most $\exp(-\epsilon^2 n/200)$. Averaging independent uniform marked choices gives
+$
+\mathbb E[(s-a)s^k]\le\exp(-\epsilon^2 n/200).
+$
+On $s<a$ the absolute negative contribution is at most $a^{k+1}$. Hence the desired probability is at most
+$
+\frac2\epsilon\left[a(a/t)^k+t^{-k}\exp(-\epsilon^2 n/200)\right].
+$
+Here $a/t\le\exp(-\epsilon/2)$, and $t^{-k}\le2^k$. These give (5), enlarging $C$ when $k=0$ or when taking the integer part.
+
+For weights $\pi$, take $m=\lfloor1/\pi_*\rfloor$ and use the same random fixed-size subset with marginals $m\pi_i$. Conditional on $x$, its sample mean has expectation $s_\pi(x)$. If $s_\pi(x)\ge1/2+\epsilon$, the sample mean is at least $1/2+\epsilon/2$ with probability at least $\epsilon/2$ by its range $[0,1]$. For any realized sample and frozen exterior bits the remaining graph is in the same class. Applying (5) gives
+$
+\Pr\{s_\pi\ge1/2+\epsilon\}\le\frac{C'}{\epsilon^2}
+   \exp(-c'\epsilon^3\lfloor1/\pi_*\rfloor).
+$
+For arbitrary graphs with rowwise approximants in this square-free ordered class, a positive upper tail of mass $q$ at $1/2+\epsilon$ costs at least $(\epsilon/2)(q-o(1))$ in direction-weighted mean Hamming edits as $\pi_*\to0$. This follows by Markov's inequality at threshold $\epsilon/2$ for the difference of the two incident degree fractions.
+
 The result uses the same ordering for every row. No density-preserving restriction to this class is known for unrestricted square-free graphs.
 
 Run `node direction_dependent_vacancy_price.js` and compare stdout with `direction_dependent_vacancy_price.json`. The replay checks the two conditioning bijections on 1,487 three-interval laws and enumerates all direction-dependent count tables through the four-cube. The finite census permits nonzero finite-size error in the asymptotic price. The replay also checks 348,176 compatible finite cut tables, 25,192 adjacent-block count identities, and 57,544 pairwise rounding inequalities.
