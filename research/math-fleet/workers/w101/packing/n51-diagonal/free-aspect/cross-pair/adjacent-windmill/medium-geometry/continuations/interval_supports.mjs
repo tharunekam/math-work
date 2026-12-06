@@ -2,7 +2,8 @@
  * already-started rectangles. A tile can occupy a row only if all other future
  * tiles can supply the rest of its width. It must occupy every row whose width
  * the other labels cannot supply at all. Both orientations are tested. */
-export function intervalSupports(ks,{minimum=0}={}) {
+export function intervalSupports(ks,{minimum=0,directions=null}={}) {
+  const orientation=directions??ks.map(k=>[[k,k+1],[k+1,k]]);
   const stats={calls:0,labels:0,impossible:0,orientations:0};
   function apply(first,rem,end,can) {
     if(ks.length<minimum)return true;
@@ -13,14 +14,14 @@ export function intervalSupports(ks,{minimum=0}={}) {
     }
     levels.push(H);stats.calls++;
     for(let m=rem;m;m&=m-1) {
-      const bit=m&-m,k=ks[31-Math.clz32(bit)],other=rem^bit;stats.labels++;
+      const bit=m&-m,other=rem^bit;stats.labels++;
       let firstMust=H,lastMust=first;
       for(let j=0;j<widths.length;j++)if(!can(other,widths[j])){
         firstMust=Math.min(firstMust,levels[j]);lastMust=levels[j+1];
       }
       let fits=false;
-      for(const w of [k,k+1]) {
-        const h=2*k+1-w;if(lastMust-firstMust>h)continue;
+      for(const [w,h] of orientation[31-Math.clz32(bit)]) {
+        if(lastMust-firstMust>h)continue;
         let start=first;stats.orientations++;
         for(let j=0;j<=widths.length;j++){
           if(j<widths.length&&widths[j]>=w&&can(other,widths[j]-w))continue;
