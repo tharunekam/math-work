@@ -28,7 +28,9 @@ theorem initial_profile (word n : Nat) :
   by_cases inside : j<k
   · simp only [decide_eq_true inside,Bool.true_and,snapshot]
     rw [packed_value _ (k+11) 0 j (by omega)]
-    simp [fromWord,W51.DriverExtension.east_value,black]
+    have coordinate := W51.DriverExtension.east_value
+      (black (fun p => word.testBit (p-1))) 0 (j+1)
+    simpa [fromWord,black] using coordinate
   · simp [inside]
 
 /-- Any finite word supplies a genuine two-sided trajectory realizing its
