@@ -6,7 +6,7 @@ mkdir -p "$out"
 export LEAN_PATH="$out${LEAN_PATH:+:$LEAN_PATH}"
 printf 'source=%s\n' "$(git -C "$src" rev-parse HEAD)"
 lean --version
-for module in FiveCensus FiveFinite FiveSeparation FiveOffsets; do
+for module in FiveCensus FiveFinite FiveSeparation FiveOffsets FivePacking FiveGlobal; do
   input="$src/$module.lean"
   blob="$(git -C "$src" hash-object "$input")"
   printf 'module=%s blob=%s\n' "$module" "$blob"
