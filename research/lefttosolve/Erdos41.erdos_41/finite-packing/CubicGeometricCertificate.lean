@@ -72,6 +72,7 @@ theorem necessary (H J top M : Nat) (K W cap T G : Nat → Nat)
       have sh := test_lower T G H J u uj increasing t (by omega) (by omega)
       change (entry G which j k:Int)≤(level cs t:Int)
       rw [entry,h]
+      change (G u:Int)≤(level (cells T G H J) t:Int)
       omega
   have siteCap (i : Nat) (hi : i∈ranks K J) : image i≤cap (label K J i) := by
     obtain ⟨j,hj,has⟩ := List.mem_flatMap.mp hi
@@ -79,10 +80,10 @@ theorem necessary (H J top M : Nat) (K W cap T G : Nat → Nat)
     exact bounded j (List.mem_range.mp hj) i has
   have h := CubicRankBins.necessary (List.range J) (members K) (label K J)
     (label_correct K J decreasing) (rank_distinct K J decreasing) image inj unique
-    (fun j => (W j:Int)) (M:Int) (Int.ofNat_zero_le _)
+    (fun j => (W j:Int)) (M:Int) (Int.natCast_nonneg _)
     (fun j hj => maximum j (List.mem_range.mp hj)) cap siteCap H top
     (fun j hj k hk => fits j (List.mem_range.mp hj) k (List.mem_range.mp hk)) g
-    (fun j k => (entry G which j k:Int)) (fun _ _ _ _ => Int.ofNat_zero_le _)
+    (fun j k => (entry G which j k:Int)) (fun _ _ _ _ => Int.natCast_nonneg _)
     (fun j hj k hk => low j k (List.mem_range.mp hj) (List.mem_range.mp hk))
   simp only [RankIntervals.length] at h
   change ((H:Int)*signal J K W G which)^2≤
@@ -92,12 +93,12 @@ theorem necessary (H J top M : Nat) (K W cap T G : Nat → Nat)
   have posQ : 0≤quartic J K W := by
     apply nonnegative
     intro j _
-    exact Int.mul_nonneg (Int.ofNat_zero_le _) (fourth (W j))
+    exact Int.mul_nonneg (Int.natCast_nonneg _) (fourth (W j))
   have posNoise (n : Nat) : 0≤noise H n (quartic J K W) M := by
     apply Int.add_nonneg
-    · exact Int.mul_nonneg (Int.ofNat_zero_le _) (Int.mul_nonneg (by decide) posQ)
-    · exact Int.mul_nonneg (Int.mul_nonneg (Int.ofNat_zero_le _)
-        (Int.mul_nonneg (by decide) (Int.ofNat_zero_le _))) (Int.ofNat_zero_le _)
+    · exact Int.mul_nonneg (Int.natCast_nonneg _) (Int.mul_nonneg (by decide) posQ)
+    · exact Int.mul_nonneg (Int.mul_nonneg (Int.natCast_nonneg _)
+        (Int.mul_nonneg (by decide) (Int.natCast_nonneg _))) (Int.natCast_nonneg _)
   have size := size_le K J decreasing
   have cubes : (ranks K J).length^3≤(K 0)^3 := by
     simpa only [Nat.pow_succ,Nat.pow_zero,Nat.one_mul] using
@@ -105,14 +106,14 @@ theorem necessary (H J top M : Nat) (K W cap T G : Nat → Nat)
   have coef : ((4*(ranks K J).length^3:Nat):Int)≤((4*(K 0)^3:Nat):Int) := by omega
   have mono : noise H (ranks K J).length (quartic J K W) M≤noise H (K 0) (quartic J K W) M := by
     have a := Int.mul_le_mul_of_nonneg_right coef
-      (Int.mul_nonneg (by decide : (0:Int)≤4) (Int.ofNat_zero_le M))
-    have b := Int.mul_le_mul_of_nonneg_right a (Int.ofNat_zero_le H)
+      (Int.mul_nonneg (by decide : (0:Int)≤4) (Int.natCast_nonneg M))
+    have b := Int.mul_le_mul_of_nonneg_right a (Int.natCast_nonneg H)
     unfold noise
     omega
   have posNorm : 0≤testNorm H J T G := by
     apply nonnegative
     intro c _
-    exact Int.mul_nonneg (Int.ofNat_zero_le _) (Int.sq_nonneg _)
+    exact Int.mul_nonneg (Int.natCast_nonneg _) (Int.sq_nonneg _)
   exact Int.le_trans h (Int.le_trans
     (Int.mul_le_mul_of_nonneg_left norm (posNoise _))
     (Int.mul_le_mul_of_nonneg_right mono posNorm))

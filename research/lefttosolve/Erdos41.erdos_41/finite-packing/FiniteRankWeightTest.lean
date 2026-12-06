@@ -108,7 +108,7 @@ theorem inverse_left (ranks : List Nat) (f : Nat → Nat)
 
 /-- Integer centers in the inclusive interval [1−H,top]. -/
 def centers (H top : Nat) : List Int :=
-  (List.range (top+H)).map fun k => (k:Int)+1-H
+  (List.range (top+H)).map fun k : Nat => (k:Int)+1-H
 
 theorem centers_distinct (H top : Nat) : (centers H top).Nodup := by
   apply List.pairwise_map.mpr

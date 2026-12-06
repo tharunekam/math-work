@@ -2,6 +2,7 @@ module
 
 prelude
 public import FiniteTestHistogram
+public import Init.Data.List.Impl
 
 @[expose] public section
 namespace Erdos41.RankIntervals

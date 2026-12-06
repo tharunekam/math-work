@@ -2,6 +2,7 @@ module
 
 prelude
 public import CubicRankBins
+public import Init.Data.Nat.MinMax
 
 @[expose] public section
 namespace Erdos41.FiniteTestHistogram
@@ -30,7 +31,7 @@ theorem at_cell (cs : List Cell) (t : Int) (c : Cell) (member : c∈cs)
     rcases List.mem_cons.mp member with eq|h
     · subst a
       have yes : active c t=true := decide_eq_true inCell
-      simpa only [level,yes] using Nat.le_max_left c.height (level rest t)
+      simpa only [level,yes,if_true] using Nat.le_max_left c.height (level rest t)
     · exact Nat.le_trans (ih h) (Nat.le_max_right _ _)
 
 /-- Distinct integer observations in the half-open cell fit into its width. -/
@@ -95,7 +96,7 @@ theorem norm (cs : List Cell) (centers : List Int) (nd : centers.Nodup) :
   have eq : (fun t => (if active c t then (1:Int) else 0)*(c.height:Int)^2) =
       (fun t => if active c t then (c.height:Int)^2 else 0) := by
     funext t
-    cases h : active c t <;> simp [h]
+    cases active c t <;> simp
   rwa [eq] at cap
 
 end Erdos41.FiniteTestHistogram
