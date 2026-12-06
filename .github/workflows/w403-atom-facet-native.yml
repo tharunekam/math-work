@@ -1,0 +1,44 @@
+name: Verify W403 atom and transverse facet lemmas
+on:
+  push:
+    branches: [research/math-fleet/w403]
+    paths:
+      - '.github/workflows/w403-atom-facet-native.yml'
+      - 'research/math-fleet/workers/w403/adjacent-moments/arbitrary-remote-supports/AtomAndFacet.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Preserve exact newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w403/adjacent-moments/arbitrary-remote-supports/AtomAndFacet.lean
+      - name: Check the source and launch Lean 4.33.1
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'worker head mismatch' }
+          $source = 'research/math-fleet/workers/w403/adjacent-moments/arbitrary-remote-supports/AtomAndFacet.lean'
+          if ((Get-FileHash $source -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c6651033e4bb131b988080429fa6ddfa6dfa14da7cf0755a3e98c3e1e17e1b6a' -or (Get-Item $source).Length -ne 4645) { throw 'source mismatch' }
+          Write-Output "W403_SOURCE commit=$env:GITHUB_SHA bytes=4645 sha256=c6651033e4bb131b988080429fa6ddfa6dfa14da7cf0755a3e98c3e1e17e1b6a"
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          if ((Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'compiler missing' }
+          & $compiler --version
+          if ($LASTEXITCODE -ne 0) { throw 'could not start compiler' }
+          & $compiler $source 2>&1 | Tee-Object -FilePath atom-facet-kernel.log
+          if ($LASTEXITCODE -ne 0) { throw 'Lean rejected proof' }
+          if (Select-String -Path atom-facet-kernel.log -Pattern 'sorryAx') { throw 'unexpected axiom' }
+          Write-Output 'W403_ATOM_FACET_KERNEL_OK'
