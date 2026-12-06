@@ -1,0 +1,15 @@
+# Partial order constraints without a large-cofactor primality assumption
+
+For each exact pair Lucas quotient, write it as known small certified prime powers times N. The large integer N need not be prime. Let F divide N-1, G divide N+1. All prime powers in F and G are from exact trial division certificates. For every prime divisor r of N, the Fermat witnesses a^(N-1)=1 mod N and gcd(a^((N-1)/q)-1,N)=1 for every q|F force q^e | ord_r(a), hence F | r-1. The Lucas witnesses use U_0=0,U_1=1,U_{j+2}=P U_{j+1}-Q U_j, gcd(Q(P^2-4Q),N)=1, U_{N+1}=0 mod N and gcd(U_{(N+1)/q},N)=1 for q|G. Over F_r or F_{r^2}, the quotient of distinct characteristic roots has order dividing r-(D/r); it is the rank of apparition, so G | r-(D/r). These implications apply separately to every prime factor of N even if N is composite. The established W47 period condition adds r=1 mod 2mD and r=±1 mod5 to relevant prime factors. Enumerate the ascending union of at most four CRT progressions (including composite candidates), and multiply distinct candidates until the product exceeds N. This rigorously bounds the number of relevant distinct prime divisors. Add the exactly known small prime factors.
+
+Further: if N-1=F*U with gcd(F,U)=1 and all prime factors of U > B, a single Fermat witness gcd(a^F-1,N)=1 forces each ord_r(a) to have a prime divisor > B. Together with the known F-part, r>=F(B+1)+1. Skip the smaller CRT candidates. Eratosthenes and independent segmented sieve/gcd audits checked all 1,270,607 primes <=20,000,000 in each of four cases. No probable-prime verdict is used in either certificate; exploratory probable-prime screening merely selected the cofactors.
+
+New exact caps: (7,29), m=3: 7->4; (13,31), m=1: 7->5; (19,31), m=3: 20->6; (29,31), m=1: 17->12 (rough refinement). Independent matrix recurrence, Bezout CRT, heap candidate enumeration and segmented sieve verified all four certificates. The five new positive allocations use only the first three improved caps; rough refinement does not by itself resolve the final parity pair.
+
+Five new positive next-level cases (one even at 19, four odd at 20): see partial-order-positive.json. Both exact local allocation methods agreed on all 16 rows / 524288 endpoints each. Together with 4965d65a, counts are 27/28 for each parity; only U=(13,17,19,23,29,31) remains for both parities. Uniform 18/19 unchanged. All-free-subset diagnostic with the rough improvement has best sufficient-criterion bounds -17904288/2346776917 even and -27100181/2616174353 odd; negative is not an actual cover. All new certificates are partial mathematics, not a Lean or original pointwise proof. Root OPEN; numerical prefix and formal prefix unchanged.
+
+Raw SHA256:
+- partial-order-caps.json: 1857ee27f4a701ac4b99d492656b89010917fe885acf95ef732aaaa2af637ceb
+- rough-order-caps.json: e960d700947a0b7ff0f37b5f8245fa544de9ec05fd6386e51cfe3e7354312913
+- partial-order-positive.json: 50406eb6454d4ab98570b45ea5e72fc4370988263be2597e8405d64df5129193
+The two local exact allocation methods used the previous checksum-pinned condensed incidence tables. Raw hosted replay is provided, not yet run on a hosted runner.
