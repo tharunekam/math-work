@@ -5,12 +5,12 @@ namespace W16AverageAgreement
 /-- Signed degree cancellation: the omitted rows, not all degree magnitudes,
     control the positive contribution of the first-order term. -/
 theorem signed_degree_term (q b B : ℝ) (hb : |b| ≤ B) :
-    -2*q*(q-b) ≤ 2*|q|*B := by
-  have hqb : q*b ≤ |q|*B := by
+    -2*q*(q-b) ≤ 2*|q| * B := by
+  have hqb : q*b ≤ |q| * B := by
     calc
-      q*b ≤ |q*b| := le_abs_self _
-      _ = |q|*|b| := abs_mul _ _
-      _ ≤ |q|*B := mul_le_mul_of_nonneg_left hb (abs_nonneg q)
+      q*b ≤ |q * b| := le_abs_self _
+      _ = |q| * |b| := abs_mul _ _
+      _ ≤ |q| * B := mul_le_mul_of_nonneg_left hb (abs_nonneg q)
   nlinarith only [hqb, sq_nonneg q]
 
 /-- Uniform quadratic control of the signed pair term. -/
