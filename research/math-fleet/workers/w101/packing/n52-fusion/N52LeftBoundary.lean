@@ -148,6 +148,7 @@ theorem must_move_left (x y : ℕ → ℕ) (r : ℕ → Bool)
   have atLeft (k : ℕ) (hk : k ∈ labels) (hx : x k = 0) :
       k = 31 ∨ 40 ≤ k := by
     have member := edge k hk hx
+    have different : k ≠ 34 := fun h => x34 (h ▸ hx)
     simp [leftLabels] at member
     omega
   have minWidth (k : ℕ) (hk : k ∈ labels) (hx : x k = 0) : m ≤ wd k (r k) := by
@@ -157,10 +158,10 @@ theorem must_move_left (x y : ℕ → ℕ) (r : ℕ → Bool)
       omega
   have boundary : (∑ k ∈ labels, heightAt m k) =
       ∑ k ∈ labels, if x k = 0 ∧ wd k (r k) = m then ht k (r k) else 0 := by
-    obtain ⟨i, hi⟩ := Nat.exists_eq_succ_of_ne_zero (show m ≠ 0 by omega)
-    have first := first_exchange labels 198 i x y r pos bounds cover (by omega)
-      (fun k hk hx => (show i+1 ≤ wd k (r k) by simpa [hi] using minWidth k hk hx))
-    simpa only [heightAt, hi] using first
+    have hm : m-1+1 = m := by omega
+    have first := first_exchange labels 198 (m-1) x y r pos bounds cover (by omega)
+      (fun k hk hx => by rw [hm]; exact minWidth k hk hx)
+    simpa only [hm, heightAt] using first
   have endHeight : (∑ k ∈ labels, if x k = 0 ∧ wd k (r k) = m then ht k (r k) else 0) =
       ht 31 (r 31) := by
     rw [Finset.sum_eq_single 31]
