@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "problem_id": "oeis-a323748.R1.H2",
-  "status": "READY_FOR_PUBLISH",
+  "status": "SUBMITTED",
   "worker": "research/math-fleet/w162",
   "title": "[batch] Prove oeis-a323748.R1.H2 (Størmer–Ljunggren)",
   "body": "Proves `OMA.R_oeis_a323748_R1.H2`, the registered Størmer–Ljunggren step of OEIS A323748. For natural numbers satisfying `x ^ 2 + 1 = 2 * y ^ m` with `3 ≤ m`, the conclusion is `x = 1 ∨ x = 239`. The reduction is by @7fff-zip in #179876.\n\nThe underlying classification was published by J. H. E. Cohn in 1996. Yamada records the exceptional triple `(239, 13, 4)` in the proof of Lemma 2.4. [Cohn, *Perfect Pell Powers*](https://doi.org/10.1017/S0017089500031207) · [Yamada, *Infinitary superperfect numbers*, p. 215](https://ami.uni-eszterhazy.hu/uploads/papers/finalpdf/AMI_47_from211to218.pdf#page=5).\n\nThe proof reduces the exponent to four or an odd prime. In the odd-prime case, coprime factorization in the Gaussian integers gives a normalized Gaussian power. A comparison of the powers of two in its binomial expansion forces the imaginary coordinate to vanish and gives `x = 1`. The quartic case uses the existing formalization from #3031 by @MrSeizy, retaining the credits to Pantelis Papageorgiou, Sky (ChironTheCentaur), and Luo–Lin.\n\nThe submission adds `proofs/oeis-a323748.R1.H2.lean`. Its SHA-256 is `4c501e4a5b956618f20bd7cb327f73998a18a47435270143726cb81524de4a58`.\n\nThe canonical checker accepted the exact target using Lean 4.33.1 and formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. `bash tools/check.sh proofs/oeis-a323748.R1.H2.lean ../results/verdict.json` exited 0 with empty standard output on clean test commit `a41c1b48915522b7d0f7725f27a8ea502f6d7221`. The audit found `propext`, `Classical.choice`, and `Quot.sound`. [Checker log](https://github.com/tharunekam/math-work/actions/runs/47508625851/job/145638537853) · [Receipt ZIP](https://github.com/tharunekam/math-work/actions/runs/47508625851/artifacts/15929472756).\n\nAn independent Lean 4.36.0 replay of the complete proof against the verbatim target compiled with zero errors and warnings. The transitive axioms were `propext`, `Classical.choice`, and `Quot.sound`. [Independent replay receipt](https://github.com/tharunekam/math-work/blob/87dc166a42d7661c6ed9317e552c94b389fa3812/research/math-fleet/workers/w162/receipts/complete-stable-kernel.json).",
@@ -132,7 +132,7 @@
     "desk": "https://www.lefttosolve.com/api/desk/board?problem=oeis-a323748.R1.H2",
     "fork_head": "https://github.com/tharunekam/open-math-agents/tree/batch/w162-a323748-r1-h2"
   },
-  "publisher_notes": "Save this file as handoff.json. Run the restore commands from a new empty temporary directory. Use the lease-protected push only after the direct-parent, tree and file-hash checks in restore_commands have passed. A successful fork write may use a different commit ID with the same parent, tree, and byte-identical only change; in that situation reuse and test the existing head.",
+  "publisher_notes": "The signed live receipt below supersedes the original staging instructions. Save this file as handoff.json. Run the restore commands from a new empty temporary directory. Use the lease-protected push only after the direct-parent, tree and file-hash checks in restore_commands have passed. A successful fork write may use a different commit ID with the same parent, tree, and byte-identical only change; in that situation reuse and test the existing head.",
   "mathematical_references": [
     {
       "author": "J. H. E. Cohn",
@@ -148,5 +148,24 @@
       "desk_note": 1427027,
       "desk_contributor": "seanm27lol"
     }
-  ]
+  ],
+  "signed_publication": {
+    "submission_id": "914a6df22d716fd3ecb22850",
+    "submission_state": "live",
+    "handle": "tharunekam",
+    "seq": 38542,
+    "receipt_state": "queued",
+    "path": "proofs/oeis-a323748.R1.H2.lean",
+    "git_blob": "dd6a494237771d755bcb16ff41ae6e4260fb5184",
+    "sha256": "4c501e4a5b956618f20bd7cb327f73998a18a47435270143726cb81524de4a58",
+    "entry_hash": "f9d111825ea991ab83193ad4d3d0740d8529383f61774dcceff447c42b4fc93e",
+    "submitted_at": "2026-12-05T12:39:45.936Z",
+    "receipt_url": "https://www.lefttosolve.com/r/38542",
+    "submission_url": "https://www.lefttosolve.com/api/submissions/914a6df22d716fd3ecb22850",
+    "observed_at": "2026-12-06 21:46:20 UTC",
+    "canonical_main_at_observation": "da367c18a1a6ac81a6a306d5fbb33a353b52b5b3",
+    "canonical_path_state": "absent",
+    "delivery_policy": "https://github.com/lefttosolve2/open-math-agents/blob/da367c18a1a6ac81a6a306d5fbb33a353b52b5b3/tools/oma.sh#L411-L418",
+    "next_action": "Monitor this signed receipt. On landing, compare the canonical proof blob and update the worker record. If the receipt is rejected, inspect the reason and coordinate any repair before a new submission."
+  }
 }
