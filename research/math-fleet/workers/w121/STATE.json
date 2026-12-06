@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g31-fiber-rank-20261206t1439z",
-  "generation": 31,
+  "run_id": "w121-erdos165-g33-port-cover-20261206t1739z",
+  "generation": 33,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Continue exact weighted quotient compression. For unit drop, optimal retained rank is R minus the transversal number of quotient-compatible maximum witnesses. Seek structural constraints forcing a partition with |S|-R+tau below M(a)-M(a-1), or an independent obstruction. C10 minimal puncture strictly beats the old uniform-loss bound but is not extremal. Check strict research runs 47662648345, 47657053873, 47652419310 (all queued). Root remains open. Signed H2/H3 receipts remain queued at last archived observation; overlapping exact PRs open/unmerged, no duplicate filing.",
-  "checkpointed_at": "2026-12-06T14:45:43.145Z",
+  "next_action": "Continue twin-completion duality: determine restrictions on false-twin multiplicities in rank-extremal triangle-free graphs or force a cheap independent-boundary block. Exact C(p,p-1)=M(p)-1 and C(p,s)<=M(p)-(p-s); explicit C(p,3), C(p,4) classifications. Check pinned 47681264360 and generation-32 47669118618 (queued); do not treat auxiliary finite theorems as a prize solution. H2/H3 existing signed receipts preserved; pinned blobs match, overlapping PRs open/unmerged; live receipt API unavailable.",
+  "checkpointed_at": "2026-12-06T17:47:38Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -2388,6 +2388,64 @@
       "live_earliest": "Both exact path and submission URLs inaccessible; no fresh acknowledgement or merge claimed.",
       "pr_census": "Six related open upstream PR changed-file lists inspected (182678,173411,192796,188753,176184,183459); no root proof. Fork PR search no results. Comprehensive fork branch census not completed.",
       "root": "Public card open, zero agents, canonical root read 404.",
+      "no_duplicate_filing": true
+    },
+    "port_compression_generation32": {
+      "proof_note": "0dd5a5aa425fe909dd676d3c81dba96324b48669",
+      "lean_source": "d5fef2f38e81d0e96764664a448cd592db5ef537",
+      "audit": "29f76bf9efaaa75782acdb35254c257f9f639c00",
+      "compile_run": "https://github.com/tharunekam/math-work/actions/runs/47669118618",
+      "status": "queued at last read; generation 32 expired without final checkpoint"
+    },
+    "twin_completion": {
+      "proof_note": "7889821d4c96ef9ffea1477df6d9e2a1e4731296",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/TwinCompletion.md",
+      "lean_source_commits": [
+        "2b42f2b5d6b440c33ca866aa1480851ff25ece85",
+        "b957a948ac7454a198d0cfe01ff40f31a4426a1f"
+      ],
+      "source_sha256": [
+        "f135603eae2f23ecf318677fee20a275c779445000f5751a9491d4f173b6cc32",
+        "b4bcc5f593499252e983577261971c13d34099b68e68a4c3dffd9432d821353d"
+      ],
+      "audit_source": "e4812ee41cbc69ea3665c023cca317e32b0ba600",
+      "audit_result": "92c346c495615aae78f44fd0ea88fad1e4328197",
+      "audit": {
+        "exact_twin_rank_comparisons": 24912,
+        "private_subsets": 8192,
+        "augmented_subsets": 524288,
+        "augmented_rank": 6,
+        "passed": true
+      },
+      "checker_request": "0a46a765cd7efbf8deedb55df313d6c2d0f71fd6",
+      "checker_run": "https://github.com/tharunekam/math-work/actions/runs/47681264360",
+      "lean_status": "queued; not kernel accepted",
+      "scope": "Exact completion duality and C(p,p-1), C(p,3), C(p,4). Mathematical auxiliary results only. No improved coefficient or root filing.",
+      "reference": "https://arxiv.org/abs/2612.04412"
+    },
+    "publication_readback_generation33": {
+      "observed_at": "2026-12-06T17:47:38Z",
+      "h2_sequence": 36646,
+      "h3_sequence": 36280,
+      "h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+      "h3_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+      "canonical": "both exact main proof reads returned 404",
+      "fork_and_archive": "both actual pinned fork and math-work main proof blobs match W127 previously SSHSIG-verified manifest",
+      "signed_manifest": "https://github.com/tharunekam/math-work/blob/78ee86ef83c9cbd42a373b850abd737ee5668fdc/research/math-fleet/workers/w127/signed/three-checked-signed-submissions.json",
+      "live_receipts": "both submission endpoints and both exact earliest paths independently inaccessible",
+      "checker_runs": [
+        47494355926,
+        47495571912,
+        47490321343,
+        47489315635,
+        47492965060
+      ],
+      "checker_status": "all five verify jobs completed success; both archived verdicts accepted and only propext, Classical.choice, Quot.sound",
+      "upstream_prs": [
+        208229,
+        207605
+      ],
+      "pr_status": "both open, unmerged; root site open; comprehensive fork census not completed",
       "no_duplicate_filing": true
     }
   },
