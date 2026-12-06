@@ -1,4 +1,4 @@
-name: Verify filing order for the six bounded graph submissions
+name: Verify signed filing order and custody for the complete bounded graph theorem
 on:
   push:
     branches: [research/math-fleet/w402]
@@ -8,7 +8,7 @@ on:
       - '.github/workflows/w402-filing-audit.yml'
 permissions:
   contents: read
-  actions: write
+  actions: read
 jobs:
   audit:
     if: github.repository == 'tharunekam/math-work'
@@ -19,7 +19,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w402
-      - name: Read the current canonical tree, original public filing order and guarded superseded runs
+      - name: Read both enrolled groups, the eleven exact paths, and the original public signer queue
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -76,10 +76,17 @@ def main(spec, directory):
         url = "contents/verification/oma-publication/ready.json?ref=" + intake["commit"]
         registered = api(repo, url)[1]
         ready = json.loads(base64.b64decode(registered["content"]))
-        if intake["ordered"] not in ready["paired_submissions"]:
-            raise ValueError("the verified pair is absent from its signed intake")
+        groups = intake.get("groups") or [{"key":"paired_submissions","ordered":intake["ordered"]}]
+        staged_paths = []
+        for group in groups:
+            key, members = group["key"], group["ordered"]
+            if key not in ("paired_submissions","submission_groups") or members not in ready[key]:
+                raise ValueError("verified file order is absent from its signed intake")
+            staged_paths.extend(members)
+        if len(staged_paths) != len(set(staged_paths)):
+            raise ValueError("the intake audit repeats a registered path")
         preserved = {}
-        for path in intake["ordered"]:
+        for path in staged_paths:
             row = next(item for item in ready["files"] if item["path"] == path)
             expected = next(f for f in plan["files"] if f["path"] == path)
             if row["blob"] != expected["blob"] or row["sha256"] != expected["sha256"]:
