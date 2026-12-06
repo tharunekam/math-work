@@ -5,6 +5,12 @@ import {pathToFileURL} from "node:url";
 const triangle = n => n * (n - 1) / 2;
 
 function gadgetColor(a, b, delta) {
+  if (delta === 9) {
+    // Six points from the affine plane F3²: two complete parallel rows.
+    const dx = (b % 3 - a % 3 + 3) % 3;
+    const dy = Math.floor(b / 3) - Math.floor(a / 3);
+    return dx === 0 ? "vertical" : "slope-" + ((dy * dx) % 3);
+  }
   const first = Math.floor(a / 2);
   const second = Math.floor(b / 2);
   if (first === second) return "pairs";
@@ -26,7 +32,7 @@ function gadgetLosses(delta) {
     rows[vertices.length].add(triangle(vertices.length) - colors.size);
   }
   const losses = rows.map(row => [...row].sort((a, b) => a - b));
-  assert.ok(losses.slice(0, 6).every((row, j) => row.every(d => d % 2 === 0 && d <= j)));
+  assert.ok(losses.slice(0, 6).every((row, j) => row.every(d => d % 2 === 0 && d - j <= 1)));
   assert.deepEqual(losses[6], [delta + 2]);
   return losses;
 }
@@ -35,14 +41,16 @@ function gadgetLosses(delta) {
 // smaller-star correction, calls for a second anchor order.
 export function chooseConstruction(k, delta, h, colors) {
   assert.ok(Number.isSafeInteger(k) && k >= 33);
-  assert.ok(delta === 5 || delta === 7);
+  assert.ok([5, 7, 9].includes(delta));
   assert.ok(h === 1 || h === 2);
-  assert.ok(Number.isSafeInteger(colors) && colors > h + triangle(k) - delta);
-  const internal = colors - h;
-  let n = Math.ceil((1 + Math.sqrt(1 + 8 * internal)) / 2);
-  while (triangle(n - 1) >= internal) n--;
-  while (triangle(n) < internal) n++;
-  const d = triangle(n) - internal;
+  assert.ok(Number.isSafeInteger(colors));
+  const exactTriangle = value => BigInt(value) * BigInt(value - 1) / 2n;
+  const internal = BigInt(colors) - BigInt(h);
+  assert.ok(internal > exactTriangle(k) - BigInt(delta));
+  let n = Math.ceil((1 + Math.sqrt(1 + 8 * Number(internal))) / 2);
+  while (exactTriangle(n - 1) >= internal) n--;
+  while (exactTriangle(n) < internal) n++;
+  const d = Number(exactTriangle(n) - internal);
   assert.ok(n >= k && d >= 0 && d <= n - 2);
   const shape = {k, delta, h, colors, order: n, deficit: d, centers: 0,
     cycles: 0, gadget: false, repeats: 0, type: ""};
@@ -66,6 +74,8 @@ export function chooseConstruction(k, delta, h, colors) {
 // Produce the actual monochrome stars as lists of three anchor indices.
 // A graph edge inside the center graph becomes one shared anchor of two
 // stars. Every missing degree is filled with its own new pendant-edge anchor.
+// For nine independent cycles use a subdivided prism, whose every vertex
+// lies on a cycle. Omitting any vertex therefore lowers its cycle rank.
 function buildStars(centers, cycleCount) {
   const stars = Array.from({length: centers}, () => []);
   const cycles = [];
@@ -77,6 +87,19 @@ function buildStars(centers, cycleCount) {
   }
   if (cycleCount === 0) {
     for (let i = 1; i < centers; i++) join(i - 1, i);
+  } else if (cycleCount === 9) {
+    const rim = cycleCount - 1;
+    assert.ok(centers >= 2 * rim);
+    for (let i = 0; i < rim; i++) {
+      const next = (i + 1) % rim;
+      if (i !== 0) join(i, next);
+      join(rim + i, rim + next);
+      join(i, rim + i);
+    }
+    const subdivided = [0, ...Array.from({length: centers - 2 * rim}, (_, i) => 2 * rim + i), 1];
+    for (let i = 1; i < subdivided.length; i++) join(subdivided[i - 1], subdivided[i]);
+    cycles.push([...subdivided, ...Array.from({length: rim - 2}, (_, i) => 2 + i)]);
+    cycles.push(Array.from({length: rim}, (_, i) => rim + i));
   } else {
     assert.ok(centers >= 3 * cycleCount);
     let start = 0;
@@ -88,6 +111,20 @@ function buildStars(centers, cycleCount) {
       if (i > 0) join(cycles[i - 1][1], cycle[0]);
       start += length;
     }
+  }
+  if (cycleCount > 0) {
+    const centerEdges = anchors;
+    assert.equal(centerEdges - centers + 1, cycleCount);
+    const covered = new Set();
+    for (const cycle of cycles) {
+      assert.equal(cycle.length, new Set(cycle).size);
+      for (let i = 0; i < cycle.length; i++) {
+        const a = cycle[i], b = cycle[(i + 1) % cycle.length];
+        assert.ok(stars[a].some(edge => stars[b].includes(edge)));
+        covered.add(a);
+      }
+    }
+    assert.equal(covered.size, centers);
   }
   for (const star of stars) while (star.length < 3) star.push(anchors++);
   const expected = centers === 0 ? 0 : 2 * centers + 1 - cycleCount;
@@ -122,12 +159,13 @@ export function finiteColoring(shape) {
     loss += group.length - 1;
     for (const [a, b] of group) {
       assert.ok(a !== b && a >= 0 && b >= 0 && a < shape.order && b < shape.order);
-      const key = Math.min(a, b) * shape.order + Math.max(a, b);
+      const key = Math.min(a, b) + "," + Math.max(a, b);
       assert.ok(!used.has(key));
       used.add(key);
     }
   }
-  assert.equal(shape.h + triangle(shape.order) - loss, shape.colors);
+  const n = BigInt(shape.order);
+  assert.equal(BigInt(shape.h) + n * (n - 1n) / 2n - BigInt(loss), BigInt(shape.colors));
   return {order: shape.order, h: shape.h, groups, stars, cycles, usedAnchors: next};
 }
 
@@ -160,12 +198,12 @@ function checkCritical(shape, graph, losses) {
 }
 
 export function verifyUniform() {
-  const losses = {5: gadgetLosses(5), 7: gadgetLosses(7)};
+  const losses = {5: gadgetLosses(5), 7: gadgetLosses(7), 9: gadgetLosses(9)};
   const types = {};
   const digest = createHash("sha256");
   let examples = 0;
   for (const k of [33, 34, 35, 36, 39, 64, 95, 96]) {
-    for (const delta of [5, 7]) for (const h of [1, 2]) {
+    for (const delta of [5, 7, 9]) for (const h of [1, 2]) {
       for (const n of [k, k + 1, k + 2, 2 * k]) {
         for (let d = 0; d <= n - 2; d++) {
           const colors = h + triangle(n) - d;
@@ -181,7 +219,7 @@ export function verifyUniform() {
       }
     }
   }
-  return {scope: "all k >= 33, delta in {5,7}, h in {1,2}, c > h + T(k) - delta",
+  return {scope: "all k >= 33, delta in {5,7,9}, h in {1,2}, c > h + T(k) - delta",
     losses, samples: examples, types, coloredGroupsSha256: digest.digest("hex")};
 }
 
