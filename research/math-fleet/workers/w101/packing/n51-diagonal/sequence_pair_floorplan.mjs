@@ -1,6 +1,25 @@
 import fs from "node:fs";
 import {pathToFileURL} from "node:url";
 
+// Input rectangles already have pairwise disjoint interiors. The area captured
+// by a square window is therefore the sum of the per-rectangle intersections.
+export function bestCornerWindow(side, right, top, width, height, extentX, extentY) {
+  let best = {missing: Infinity, x: 0, y: 0};
+  const farX = Math.max(0, extentX - side), farY = Math.max(0, extentY - side);
+  for (const x of (farX ? [0, farX] : [0])) {
+    for (const y of (farY ? [0, farY] : [0])) {
+      let outside = 0;
+      for (let j = 0; j < right.length; j++) {
+        const w = Math.max(0, Math.min(right[j], x + side) - Math.max(right[j] - width[j], x));
+        const h = Math.max(0, Math.min(top[j], y + side) - Math.max(top[j] - height[j], y));
+        outside += width[j] * height[j] - w * h;
+      }
+      if (outside < best.missing) best = {missing: outside, x, y};
+    }
+  }
+  return best;
+}
+
 export function sequenceFloorplan(S,K,initial,opt){
  const n=K.length,T=Array.from(initial).sort((a,b)=>a[0]-b[0]);
  const tileKind=opt.tileKind??"oblong";
@@ -20,6 +39,11 @@ export function sequenceFloorplan(S,K,initial,opt){
    dx[j]=x+W[j];dy[j]=y+H[j];if(dx[j]>xm)xm=dx[j];if(dy[j]>ym)ym=dy[j];}
   minW=xm;minH=ym;
   const excess=Math.max(xm-S,0)+Math.max(ym-S,0);
+  if (opt.scoreByCoverage) {
+    const window = bestCornerWindow(S, dx, dy, W, H, xm, ym);
+    // Keep the number of missing cells primary and use the extent to resolve ties.
+    return window.missing / 20 + 0.001 * excess;
+  }
   return excess+0.18*Math.max(xm-S,ym-S)+0.022*(xm+ym-2*S);
  }
  function memory(value){if(value>=best)return;
