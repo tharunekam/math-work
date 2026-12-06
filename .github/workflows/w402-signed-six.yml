@@ -1,0 +1,39 @@
+name: Verify signatures and source hashes for W402 receipts 52016–52021
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-signed-six.yml'
+      - 'research/math-fleet/workers/w402/checker/verify_signed_six.py'
+permissions:
+  contents: read
+jobs:
+  public-receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: submission
+          sparse-checkout: |
+            research/math-fleet/workers/w402/checker
+            research/math-fleet/workers/w402/publication
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 92babf7825092e4f6ffde5b3155dd4ac4d46304d
+          path: verifier
+          sparse-checkout: |
+            research/math-fleet/workers/w141/cert
+      - name: Verify seven original receipt journal rows and their SSH manifests
+        run: |
+          set -euo pipefail
+          worker=submission/research/math-fleet/workers/w402
+          python3 "$worker/checker/verify_signed_six.py" "$worker" verifier/research/math-fleet/workers/w141/cert/signed_receipt.py originals
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-six-original-signatures-${{ github.run_id }}
+          path: originals
+          retention-days: 30
