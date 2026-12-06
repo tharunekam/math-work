@@ -62,8 +62,9 @@ theorem staggered_tiles {A B C D : Finset ℕ} {a b c d h t : ℕ}
     (width : c+d = a+b) (square : h+t = a+b) (hs : 0 < a+b) :
     Tiles ((A ∪ B) ∪ (C ∪ D)) := by
   have top : RectPacking (C ∪ D) (a+b) t := width ▸ beside r u upper
+  let rectangle := stack (beside p q lower) top sep
   have board : RectPacking ((A ∪ B) ∪ (C ∪ D)) (a+b) (a+b) :=
-    square ▸ stack (beside p q lower) top sep
+    by simpa only [square] using rectangle
   exact board.tiles hs
 
 end W101.CrossSquares
