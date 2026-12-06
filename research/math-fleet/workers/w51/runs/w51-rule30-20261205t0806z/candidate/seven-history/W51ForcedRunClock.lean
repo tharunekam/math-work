@@ -17,7 +17,7 @@ def Run (w : Nat → Bool) (A d : Nat) : Prop :=
 def Hit (w : Nat → Bool) (seed t : Nat) : Prop :=
   w t=true ∧ cells w seed t 0=w (t+1)
 
-private theorem exists_exact (y : Nat) (positive : 0<y) : ∃ d, Exact y d := by
+theorem exact_order_exists (y : Nat) (positive : 0<y) : ∃ d, Exact y d := by
   induction y using Nat.strongRecOn with
   | ind y ih =>
     by_cases even : 2∣y
@@ -126,7 +126,7 @@ theorem no_hit_iff (w : Nat → Bool) (seed : Nat) :
   · intro safe A d on exactOrder
     exact forced_duration w seed A d on exactOrder safe
   · intro durations A hit
-    obtain ⟨d,valuation⟩ := exists_exact (3*rows w seed A+2) (by omega)
+    obtain ⟨d,valuation⟩ := exact_order_exists (3*rows w seed A+2) (by omega)
     have run := durations A d hit.1 valuation
     have impossible := (first_in_run w seed A d d run valuation).2.2 rfl 0 (Nat.zero_le _)
     exact impossible (by simpa using hit)
@@ -156,6 +156,7 @@ theorem both_iff_duration_failure : H1 ∧ W51.IsolatedDriver.H2 ↔
     have safe : ∀ t, ¬Hit (digit p z) seed t := fun t hit => no ⟨t,hit⟩
     exact bad ((no_hit_iff _ _).mp safe A d on valuation)
 
+#print axioms exact_order_exists
 #print axioms first_in_run
 #print axioms forced_duration
 #print axioms no_hit_iff
