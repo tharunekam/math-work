@@ -1,5 +1,6 @@
 """Build the publisher archive from original clean action bytes. Verify before staging any file."""
 import argparse
+import base64
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -24,6 +25,34 @@ def member(archive, name):
     if len(candidates) != 1:
         raise ValueError("expected exactly one original receipt member named "+name)
     return archive.read(candidates[0])
+
+
+def residual_commit(worker, archive_path, plan, distance):
+    target, = (row for row in plan["targets"] if row["distance"] == distance)
+    signed = {row["path"]: row for row in plan["prior_signed_reductions"]}
+    required = [signed[path] for path in target["prerequisites"]] + [target]
+    with zipfile.ZipFile(archive_path) as archive:
+        checked = json.loads(archive.read("packet/clean-tree.json"))
+        commit = base64.b64decode(checked["raw_commit_base64"], validate=True)
+        obj = hashlib.sha1(b"commit " + str(len(commit)).encode() + b"\0" + commit).hexdigest()
+        header = commit.split(b"\n\n", 1)[0].splitlines()
+        tree = [line[5:].decode() for line in header if line.startswith(b"tree ")]
+        parents = [line[7:].decode() for line in header if line.startswith(b"parent ")]
+        expected_paths = [row["path"] for row in required]
+        packed = archive.read("packet/objects.pack")
+        lint = json.loads(archive.read("packet/target-lint.json"))
+        if (checked["base"] != plan["base"] or parents != [plan["base"]] or tree != [checked["tree"]]
+                or obj != checked["head"] or checked["target"] != target or checked["checked_inputs"] != required
+                or checked["added"] != expected_paths or digest(packed) != checked["pack_sha256"]
+                or len(packed) != checked["pack_bytes"] or lint.get("ok") is not True
+                or lint.get("file") != target["path"]):
+            raise ValueError("the clean candidate differs from the registered graph and canonical base")
+        for row in required:
+            raw = (worker / row["source"]).read_bytes()
+            if (archive.read("packet/files/" + row["path"]) != raw or len(raw) != row["bytes"]
+                    or digest(raw) != row["sha256"] or git_blob(raw) != row["blob"]):
+                raise ValueError("the clean candidate contains an unverified import or proof")
+    return {"base": plan["base"], "head": checked["head"], "files": required}
 
 
 def build(worker, package, artifact, metadata, run_file, job_file, output, indices=None):
@@ -61,6 +90,8 @@ def build(worker, package, artifact, metadata, run_file, job_file, output, indic
             or zip_info["digest"] != "sha256:"+digest(artifact.read_bytes())
             or artifact.stat().st_size != zip_info["size_in_bytes"]):
         raise ValueError("artifact identity or original archive bytes changed")
+    if "clean_residual" in registration:
+        spec = residual_commit(worker, artifact, spec, registration["clean_residual"])
     sources = spec["files"] if "files" in spec else spec["rows"]
     if "prerequisite_index" in registration:
         parent = sources[registration["prerequisite_index"]]

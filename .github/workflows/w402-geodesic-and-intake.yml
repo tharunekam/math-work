@@ -1,0 +1,36 @@
+name: Verify signed graph receipts and the new all-geodesics counting bound
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-geodesic-and-intake.yml'
+      - 'research/math-fleet/workers/w402/checker/replay_graph_intake.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Verify all six original official accepts through the extended single-file intake
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w402/checker/replay_graph_intake.py
+      - name: Replay the high-edge obstruction and measure all reachable graph-table rows
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w402
+          python3 "$worker/search/geodesic_surplus.py" "$worker" | tee intake-regression/geodesic-counts.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-signed-inputs-geodesic-counts-${{ github.run_id }}
+          path: |
+            intake-regression/verified.json
+            intake-regression/geodesic-counts.json
+          retention-days: 30
