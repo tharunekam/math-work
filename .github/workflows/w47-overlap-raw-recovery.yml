@@ -1,0 +1,76 @@
+name: W47 exact archived overlap JSON recovery
+on:
+  push:
+    branches:
+      - verification/w47-overlap-raw-recovery
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ed49ec84445e9450895ca3888a35547db3e23793
+          fetch-depth: 1
+      - name: Restore exact archived bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/w47-venv
+          source /tmp/w47-venv/bin/activate
+          pip install numpy sympy
+          cd research/math-fleet/workers/w47/runs/a154258/five-spoke-conditioned-overlap
+          python3 support_receipts.py
+          python3 rank_generator.py
+          python3 conditional.py
+          python3 overlap.py
+          python3 split_rank_refined.py
+          mkdir -p /tmp/w47-raw
+          grep -E '  (support_receipts|ranks|conditional_receipts|overlap_receipts)\.json$' original-SHA256SUMS > /tmp/w47-raw/SHA256SUMS
+          grep -E '  split_rank_refined_receipt\.json$' split-rank-SHA256SUMS >> /tmp/w47-raw/SHA256SUMS
+          test "$(wc -l </tmp/w47-raw/SHA256SUMS)" = 5
+          sha256sum -c /tmp/w47-raw/SHA256SUMS
+          cp support_receipts.json ranks.json conditional_receipts.json overlap_receipts.json split_rank_refined_receipt.json /tmp/w47-raw/
+      - name: Archive exact restored JSON
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-original-overlap-raw-json
+          path: /tmp/w47-raw
+      - name: Guarded append-only publication in five chunks
+        shell: bash
+        run: |
+          set -euo pipefail
+          path=research/math-fleet/workers/w47/runs/a154258/five-spoke-conditioned-overlap
+          (cd /tmp/w47-raw && sha256sum -c SHA256SUMS)
+          git config user.name "W47 archival replay"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --no-tags --depth=1 origin refs/heads/agent-operations
+            git show FETCH_HEAD:research/agent-operations/CONTROL.json >/tmp/w47-control.json
+            python3 -c 'import json,datetime; t=json.load(open("/tmp/w47-control.json"))["tasks"]["lefttosolve:oeis-a154258"]; assert t["generation"]==3 and t["run_id"]=="w47-a154258-20261204" and t["phase"]=="work" and datetime.datetime.fromisoformat(t["expires_at"].replace("Z","+00:00"))>datetime.datetime.now(datetime.timezone.utc),t'
+            git fetch --no-tags --depth=1 origin refs/heads/research/math-fleet/w47
+            head=$(git rev-parse FETCH_HEAD)
+            work=$(mktemp -d)
+            git worktree add --detach "$work" "$head"
+            for f in support_receipts.json ranks.json conditional_receipts.json overlap_receipts.json split_rank_refined_receipt.json; do
+              if test -f "$work/$path/$f"; then
+                cmp "/tmp/w47-raw/$f" "$work/$path/$f"
+              else
+                cp "/tmp/w47-raw/$f" "$work/$path/$f"
+                git -C "$work" add "$path/$f"
+                git -C "$work" commit -m "W47: restore exact archived $f"
+              fi
+            done
+            if git -C "$work" push origin HEAD:refs/heads/research/math-fleet/w47; then
+              git fetch --no-tags --depth=1 origin refs/heads/research/math-fleet/w47
+              for f in support_receipts.json ranks.json conditional_receipts.json overlap_receipts.json split_rank_refined_receipt.json; do
+                git show "FETCH_HEAD:$path/$f" | cmp - "/tmp/w47-raw/$f"
+              done
+              echo "PASS exact remote readback"
+              exit 0
+            fi
+            git worktree remove "$work"
+          done
+          exit 1
