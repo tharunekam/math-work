@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 77deeb6c1f43da152d3eb679a5122845d9b9666a
+          ref: faf5f649da27cb46786ea1b40bb9163ee49e6b0c
           path: worker
           persist-credentials: false
           sparse-checkout: /research/lefttosolve/mo-364725/order-fourteen-resume/
@@ -41,7 +41,7 @@ jobs:
           cd worker/research/lefttosolve/mo-364725/order-fourteen-resume
           printf '%s  %s\n' c8c8a1db16e908a75896d14bc7d8279aab508d26195e728fab67376e9225e305 mo364725_order14_cubic.py 653ea3e91fc33aba38e53c4d204ebc70daa1e0f82942c0c37c30dd2ecc94e529 mo364725_order14_cubic_independent.py | sha256sum -c
           sha256sum RankFourteenLowDegree.lean mo364725_order14_cubic*.py ORDER-FOURTEEN-LOW-DEGREE.md CHECK.txt > ../../../../../results/SHA256SUMS
-          test "$(git hash-object RankFourteenLowDegree.lean)" = 8278f6a323b652a0540c71e0b7c392c6fe1487c4
+          test "$(git hash-object RankFourteenLowDegree.lean)" = 07b5266dfdf503b74bb594fc899a4608daa84355
           python3 mo364725_order14_cubic.py > ../../../../../results/local-check.txt
           python3 mo364725_order14_cubic_independent.py > ../../../../../results/independent-check.txt
           grep -Fx '{"determinants": {}, "examples": {}, "leaves": {"10": 3}, "nodes": 5353}' ../../../../../results/local-check.txt
@@ -50,7 +50,7 @@ jobs:
           cp worker/research/lefttosolve/mo-364725/order-fourteen-resume/RankFourteenLowDegree.lean formal/
           git -C worker rev-parse HEAD > results/source-commit.txt
           git -C formal rev-parse HEAD > results/formal-commit.txt
-          test "$(cat results/source-commit.txt)" = 77deeb6c1f43da152d3eb679a5122845d9b9666a
+          test "$(cat results/source-commit.txt)" = faf5f649da27cb46786ea1b40bb9163ee49e6b0c
           test "$(cat results/formal-commit.txt)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum -c
       - name: Install pinned Lean and Mathlib cache

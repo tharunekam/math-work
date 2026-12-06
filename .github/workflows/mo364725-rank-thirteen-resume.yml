@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 65ab079265c19e055ec15c744ad3d915be48d6fe
+          ref: faf5f649da27cb46786ea1b40bb9163ee49e6b0c
           path: worker
           persist-credentials: false
           sparse-checkout: /research/lefttosolve/mo-364725/order-thirteen-resume/
@@ -40,7 +40,7 @@ jobs:
           mkdir -p results
           cd worker/research/lefttosolve/mo-364725/order-thirteen-resume
           sha256sum -c SHA256SUMS
-          test "$(git hash-object RankThirteenLowDegree.lean)" = 61330175a93db68e42502fc2fe0b55a85666ca62
+          test "$(git hash-object RankThirteenLowDegree.lean)" = 0aef33ca09b9c7bb5370fd6de012927b8a1de9c2
           python3 check_slack.py > ../../../../../results/local-check.txt
           cmp CHECK.txt ../../../../../results/local-check.txt
           cd ../../../../..
@@ -48,7 +48,7 @@ jobs:
           cp worker/research/lefttosolve/mo-364725/order-thirteen-resume/SHA256SUMS results/
           git -C worker rev-parse HEAD > results/source-commit.txt
           git -C formal rev-parse HEAD > results/formal-commit.txt
-          test "$(cat results/source-commit.txt)" = 65ab079265c19e055ec15c744ad3d915be48d6fe
+          test "$(cat results/source-commit.txt)" = faf5f649da27cb46786ea1b40bb9163ee49e6b0c
           test "$(cat results/formal-commit.txt)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum -c
       - name: Install pinned Lean and Mathlib cache
