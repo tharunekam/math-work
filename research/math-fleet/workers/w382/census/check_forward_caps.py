@@ -11,6 +11,8 @@ import subprocess
 import sys
 import time
 
+from forward_tables import render_tables
+
 HERE = Path(__file__).resolve().parent
 PINNED_COMPILER = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 build = Path(sys.argv[1]).resolve()
@@ -69,17 +71,6 @@ for module in ("CappedSearch", "ForwardCappedSearch"):
 plan = json.loads((HERE / "maxima-through-45.json").read_bytes())
 capacities = plan["caps"]
 assert len(capacities) == 46 and capacities[0] == 0
-def lookup(variable, entries, first=0):
-    if len(entries) == 1:
-        return entries[0]
-    middle = len(entries) // 2
-    left = lookup(variable, entries[:middle], first)
-    right = lookup(variable, entries[middle:], first+middle)
-    if left == right:
-        return left
-    return f"(if {variable} < {first+middle} then {left} else {right})"
-
-
 def partition_search(width, wanted, capacities, maximum_nodes):
     rows = [[] for _ in range(width)]
     for point in range(width):
@@ -235,39 +226,7 @@ for width in range(1, 46):
         f"namespace {module}", "",
     ]
     if cap == capacities[width-1]:
-        table = []
-        for third in range(width):
-            rows = []
-            for step in range(1, min(third//2, width-third-1)+1):
-                start = third-2*step
-                required = (1<<start) | (1<<(start+step)) | (1<<third)
-                excluded = 1<<(third+step)
-                rows.append(
-                    f"(ForwardCapped.Rule.forward {width} {start} {step} "
-                    f"(by decide +kernel) (by decide +kernel)).cached "
-                    f"{required} {excluded} (by decide +kernel)"
-                )
-            if rows:
-                name = f"rows{third:02}"
-                lines += [f"private def {name} : List (ForwardCapped.Rule {width}) :=",
-                          "  [" + ",\n   ".join(rows) + "]", ""]
-                table.append(name)
-            else:
-                table.append("[]")
-        lines += [
-            f"def rows (point : Nat) : List (ForwardCapped.Rule {width}) :=",
-            f"  if point < {width} then {lookup('point', table)} else []", "",
-            "def fastCap (length : Nat) : Nat :=",
-            f"  if length < {width} then {lookup('length', list(map(str, capacities[:width])))} else length", "",
-            "private theorem fastCap_values :",
-            f"    (List.range {width}).all (fun length =>",
-            f"      decide (fastCap length = Capped.bound {capacities[:width]} length)) = true := by",
-            "  decide +kernel", "",
-            f"theorem fastCap_eq (length : Nat) : fastCap length = Capped.bound {capacities[:width]} length := by",
-            f"  by_cases inside : length < {width}",
-            "  · exact of_decide_eq_true (List.all_eq_true.mp fastCap_values length (List.mem_range.mpr inside))",
-            "  · simp [fastCap, Capped.bound, inside]", "",
-        ]
+        lines.extend(render_tables(width, capacities))
         if width in partitions:
             data_module = f"ForwardCap{width:02}Data"
             data_lines = lines + [f"end {module}", "end FourTermInterval.Capped", ""]
