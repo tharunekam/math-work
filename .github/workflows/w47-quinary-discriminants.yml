@@ -1,0 +1,38 @@
+name: Certify all 1800 fourth-level quinary primitive fibre peaks
+on:
+  push:
+    branches: [verification/w47-fibonacci-rectangle-kernel]
+    paths: ['.github/workflows/w47-quinary-discriminants.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [0,3,6,9,12,15,18,21,24,27]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4cff0009425bf547fa6ac4595f06c24ada98570b
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods
+      - name: Check composite-ring discriminants and record the exact fibre peaks
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 4cff0009425bf547fa6ac4595f06c24ada98570b
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libflint-dev
+          dir=research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods
+          mkdir receipt
+          dpkg-query -W libflint-dev | tee receipt/flint-version.txt
+          cc -O2 -std=c11 -Wall -Wextra -Werror "$dir/conditional-discriminant.c" -lflint -lgmp -o discriminant
+          python3 -I -u "$dir/conditional-discriminant.py" "$dir/quinary-primitive-remainders.json" ./discriminant ${{ matrix.start }} receipt/cells.json
+          sha256sum receipt/cells.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: quinary-cells-${{ matrix.start }}
+          path: receipt/
