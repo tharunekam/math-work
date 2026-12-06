@@ -26,3 +26,25 @@ The finite density comparison is essential to this construction. It does not giv
 ## Exact exchanges without random sampling
 
 For any two graphs on \(Q_n\) with exactly the same number of edges, use the group formed by the even translations and a cyclic permutation of the \(n\) axes. Its \(n2^{n-1}\) elements act sharply transitively on the physical edges. Indeed the cyclic permutation aligning specified source and target axes is unique. The even endpoints of the resulting source and target edges then determine the unique even translation. Thus, at each physical edge, the source and target group orbits have the same multiplicity, equal to the common edge count of one graph. Permuting slots realizes the entire target orbit exactly. When source and target already have the same count in each direction, the \(2^{n-1}\) even translations alone suffice. If the target is square-free all of these exact outputs are square-free. This argument allows copies to repeat when a graph has symmetry.
+
+## Exact coverage by reserving matched edge changes
+
+The vacancy in the preceding half-density result can be made **exactly zero in every child**, at the cost of allowing \(O(n^3)\) copies. For every fixed \(0\le c<1/\sqrt{2\pi}\), all sufficiently large \(n\), and every input graph with
+\[
+ |p-\tfrac12|\le c/\sqrt n,
+\]
+there exist that many isometric copies whose physical edge multiplicities can be reassigned exactly into covered square-free children. Each child has density \(1/2+O(1/\sqrt n)\), and their average density equals \(p\) exactly. At \(p=1/2\) every child's density differs from \(1/2\) by at most \(1/n\).
+
+First consider even \(r\) baseline slots. In \(r/2\) of them use the graph \(P\) whose row in direction \(i\) is the parity of all transverse bits; in the other half use \(P^c\). Every square has two adjacent baseline presences and two adjacent baseline omissions. Suppose the desired changes of multiplicity at each physical edge are integers \(\delta_e\) with \(|\delta_e|\le r/(2n)\). For positive \(\delta_e\), place \(\delta_e\) parallel requests on \(e\) in the half of the slots omitting that edge. Separately for each half, these requests form a bipartite multigraph of maximum degree at most \(r/2\). A proper \(r/2\)-edge-coloring assigns the additions to slots, so that every slot gains a matching. For \(\delta_e<0\), color the \(-\delta_e\) deletion requests independently in the half retaining \(e\). Each slot loses a matching as well. The edge-coloring assertion follows by filling the degree deficits of both equally sized parts to \(r/2\) using auxiliary edges and repeatedly removing perfect matchings by Hall's theorem. Auxiliaries are discarded afterward.
+
+No square can become full, since both originally missing edges would have to be added and they meet at a vertex. No square can become empty, since both originally present edges would have to be deleted and they also meet. The per-edge multiplicity adjustment is exact. A matching has at most \(2^{n-1}\) edges, so the net change in any slot is at most \(1/n\) of the host.
+
+For the stated density window choose a covered template from (2) or its complement, on the same side of one half as \(p\), with density \(k\). Put \(\theta=|p-1/2|/|k-1/2|\). For all sufficiently large \(n\), \(\theta\le1-\kappa\) for a constant \(\kappa>0\) depending only on \(c\). For even \(q\) let \(m\) be the nearest even integer to \(\theta q\) and put \(r=q-m\). Take \(m\) independently isometric fixed templates and the \(r\) baseline slots just described. At a given edge the total provisional occupation is \(r/2+D_e\), \(D_e\sim{\rm Bin}(m,k)\). Its mean differs from \(qp\) by at most one. The actual source count \(C_e\) over \(q\) independent isometric copies has law \({\rm Bin}(q,p)\).
+
+Choose \(q=C_\kappa n^3+O(1)\) even. Hoeffding's bound gives \(|C_e-qp|\le r/(8n)\) and \(|D_e-mk|\le r/(8n)\) simultaneously over all \(n2^{n-1}\) physical edges with positive probability, for \(C_\kappa\) sufficiently large. The second bound is automatic at \(m=0\). Hence \(|C_e-(r/2+D_e)|\le r/(2n)\). Absorb the discrepancies entirely inside the \(r\) slots using the two matching colorings. The other \(m\) covered copies are unchanged. At every physical edge the resulting occupied count is exactly \(C_e\), which realizes the required reassignment by permutations of its actual source slots. At \(p=1/2\) take \(m=0\).
+
+For the half-density case alone, the simple finite sufficient condition for even \(q\) is
+\[
+ 2n2^{n-1}\exp[-q/(2n^2)]<1
+\]
+by applying Hoeffding directly with tolerance \(q/(2n)\) to every original edge count. This applies to all exactly half-density source graphs, regardless of square contents or algebraic structure.

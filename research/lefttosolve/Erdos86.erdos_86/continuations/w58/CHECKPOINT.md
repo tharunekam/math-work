@@ -739,3 +739,5 @@ Conditioning the two-copy exchange on the selector gives both cubic children exa
 ## 2026-12-06 14:42 UTC — exact physical exchange at half density
 
 For every half-density input, [the finite density-headroom argument](finite_headroom_exchange.md) realizes its exact physical multiplicities using O(n²) isometric copies and square-free children with uniformly vanishing vacancy. Random vertex switching supplies covered templates of density at least one half plus the central binomial coefficient divided by 2ⁿ. A [separate full-spectrum construction](antiperiod_rigidity.md) proves that exact per-edge half-averaging by translations alone may require the whole even translation orbit. Fixed superhalf density remains open.
+
+Matching-coloring all physical count discrepancies inside a block of complementary parity templates strengthens the half-density conclusion to [exact coverage](finite_headroom_exchange.md) in every child. It uses O(n³) copies and works whenever the absolute density difference from one half is at most c/√n for any fixed c below 1/√(2π). The outputs are actual square-free graphs and all physical multiplicities are preserved.

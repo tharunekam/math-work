@@ -88,4 +88,97 @@ function packing() {
   }
   return {halfGraphs:half.length,copies:q,targetEdges:best,childFaces:tests};
 }
-console.log(JSON.stringify({switching,orbitChecks,packing:packing()},null,2));
+
+function colorMatchingSlots(D,requests,slots) {
+  const half=D.N/2,left=[],right=[];
+  for(let x=0;x<D.N;x++)(pop(x)%2?right:left).push(x);
+  const L=new Map(left.map((x,i)=>[x,i])),R=new Map(right.map((x,i)=>[x,i]));
+  const mult=left.map(()=>new Int32Array(half)),real=left.map(()=>new Int32Array(half));
+  const index=left.map(()=>new Int32Array(half).fill(-1));
+  D.edges.forEach(([x,i],e)=>{
+    const y=x^(1<<i),a=L.get(pop(x)%2?y:x),b=R.get(pop(x)%2?x:y);
+    mult[a][b]=requests[e];real[a][b]=requests[e];index[a][b]=e;
+  });
+  const leftDef=left.map((_,a)=>slots-mult[a].reduce((s,k)=>s+k,0));
+  const rightDef=right.map((_,b)=>slots-mult.reduce((s,row)=>s+row[b],0));
+  check(leftDef.concat(rightDef).every(x=>x>=0),'maximum request degree');
+  for(let a=0,b=0;a<half&&b<half;){
+    const fill=Math.min(leftDef[a],rightDef[b]);mult[a][b]+=fill;
+    leftDef[a]-=fill;rightDef[b]-=fill;if(!leftDef[a])a++;if(!rightDef[b])b++;
+  }
+  const colors=[];
+  for(let slot=0;slot<slots;slot++) {
+    const match=new Int32Array(half).fill(-1);
+    function augment(a,seen) {
+      for(let b=0;b<half;b++)if(mult[a][b]&&!seen[b]){
+        seen[b]=1;if(match[b]<0||augment(match[b],seen)){match[b]=a;return true;}
+      }
+      return false;
+    }
+    for(let a=0;a<half;a++)check(augment(a,new Uint8Array(half)),'perfect matching');
+    const chosen=[];
+    for(let b=0;b<half;b++){
+      const a=match[b];mult[a][b]--;
+      if(real[a][b]>0){chosen.push(index[a][b]);real[a][b]--;}
+    }
+    colors.push(chosen);
+  }
+  check(real.every(row=>row.every(v=>v===0)),'all requests colored');return colors;
+}
+function parityReserve(D,delta,r) {
+  const E=D.edges.length,h=r/2,base=D.edges.reduce((s,[x,i],e)=>s|((pop(x&~(1<<i))%2)<<e),0);
+  const all=2**E-1,children=Array.from({length:r},(_,k)=>k<h?base:(all^base));
+  for(let phase=0;phase<2;phase++)for(const change of [1,-1]){
+    const req=delta.map((d,e)=>{
+      const bit=((base>>e)&1)^phase;
+      return (change===1&&bit===0)||(change===-1&&bit===1)?Math.max(0,change*d):0;
+    });
+    colorMatchingSlots(D,req,h).forEach((es,k)=>es.forEach(e=>children[phase*h+k]^=1<<e));
+  }
+  for(let e=0;e<E;e++)check(children.reduce((s,g)=>s+((g>>e)&1),0)===h+delta[e],'parity physical multiplicity');
+  for(const g of children){
+    check(Math.abs(pop(g)-E/2)<=D.N/2,'one matching net density');
+    for(const f of D.faces){const count=f.reduce((s,e)=>s+((g>>e)&1),0);check(count>=1&&count<=3,'exact coverage and square-freeness');}
+  }
+  return children;
+}
+function exactPacking(){
+  const D2=cube(2);let controls=0;
+  for(let v=0;v<625;v++){
+    let z=v;const ds=[];for(let e=0;e<4;e++){ds.push(z%5-2);z=Math.floor(z/5);}
+    parityReserve(D2,ds,8);controls++;
+  }
+  const {D,maps}=orbit(3),E=D.edges.length;
+  const target=Array.from({length:2**E},(_,g)=>g).find(g=>pop(g)===9&&D.faces.every(f=>{
+    const v=f.reduce((s,e)=>s+((g>>e)&1),0);return v===1||v===3;
+  }));
+  let seed=173433821;
+  function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed;}
+  function load(g,q){
+    const bits=maps.map(m=>m.reduce((s,e,k)=>s|(((g>>k)&1)<<e),0));
+    const counts=Array(E).fill(0);
+    for(let i=0;i<q;i++){const v=bits[random()%bits.length];for(let e=0;e<E;e++)counts[e]+=(v>>e)&1;}
+    return counts;
+  }
+  let ensembles=0,totalChildren=0,totalCases=0,rejected=0;
+  for(const edgeCount of [4,5,6,7,8]){
+    const g=Array.from({length:2**E},(_,v)=>v).filter(v=>pop(v)===edgeCount);
+    for(let a=0;a<12;a++){
+      const source=g[random()%g.length],q=360,m=120*Math.abs(edgeCount-6),r=q-m;
+      let accepted=false;
+      for(let trial=0;trial<500&&!accepted;trial++){
+        const c=load(source,q),d=load(edgeCount>=6?target:4095^target,m);
+        const delta=c.map((v,e)=>v-d[e]-r/2);
+        if(Math.max(...delta.map(Math.abs))*6>r){rejected++;continue;}
+        const children=parityReserve(D,delta,r);
+        for(let e=0;e<E;e++)check(d[e]+children.reduce((s,v)=>s+((v>>e)&1),0)===c[e],'full ensemble physical count');
+        totalCases+=D.faces.length*q;totalChildren+=q;ensembles++;accepted=true;
+      }
+      check(accepted,'found exact finite original-isometry ensemble');
+    }
+  }
+  return {fourEdgeDiscrepancyVectors:controls,sourceTemplateEnsembles:ensembles,children:totalChildren,
+    childSquareCount:totalCases,unselectedSamples:rejected};
+}
+
+console.log(JSON.stringify({switching,orbitChecks,packing:packing(),matchingReserve:exactPacking()},null,2));
