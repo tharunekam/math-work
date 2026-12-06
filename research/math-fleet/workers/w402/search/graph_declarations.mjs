@@ -1,8 +1,8 @@
 /** Select the declarations required by a self-contained graph certificate. */
-function parseInputs(sources){
+function parseInputs(sources, groupCount=42){
  const nsPattern=/^namespace ([\w.]+)\n([\s\S]*?)^end \1[ \t]*$/gm;
  const blocks=[...sources[0].matchAll(nsPattern)];
- if(blocks.length!==42)throw Error("unexpected namespace layout");
+ if(blocks.length!==groupCount)throw Error("unexpected namespace layout");
  const last=blocks.pop(), ds=[], opens=[], names=new Set();
  for(const [group,b] of blocks.entries()){
   const entries=[...b[2].matchAll(/^(?:(?:private|noncomputable|protected|partial) +)*(def|abbrev|structure|inductive|theorem|lemma) +([\w.']+)/gm)];
@@ -71,7 +71,7 @@ function classify(sources,parsed){
  return {leaves,maths,root};
 }
 
-function assemble(sources,parsed,classified){
+function assemble(sources,parsed,classified,standalone=false){
  const {ds,opens,blocks,last}=parsed,{leaves,maths}=classified;
  function selected(set,expand){
   const parts=[];
@@ -84,8 +84,8 @@ function assemble(sources,parsed,classified){
  }
  const imports=sources[0].split("\n").filter(l=>l.startsWith("import Mathlib."));
  const output=[sources[0].slice(0,blocks[0].index)+selected(maths,true)+"\n\n"+last[0].trimEnd()+"\n",sources[1]];
- for(let i=2;i<7;i++){
-  const retain=new Set([...leaves[i]].filter(k=>!maths.has(k)));
+ for(let i=2;i<sources.length;i++){
+  const retain=standalone ? leaves[i] : new Set([...leaves[i]].filter(k=>!maths.has(k)));
   const start=sources[i].indexOf("\n"),doc=sources[i].indexOf("-/",start)+2;
   output.push(sources[i].slice(0,start)+"\n"+imports.join("\n")+sources[i].slice(start,doc)+"\n\n"+selected(retain,false)+sources[i].slice(doc));
  }

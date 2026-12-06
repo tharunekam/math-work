@@ -7,12 +7,12 @@ import { verifyReasons, terminalDeletion } from "./audit_capacity_trails.mjs";
 import { automaticReasonsJS } from "./physical_capacity_case.mjs";
 import { materialize, physicalGuards, literalTable } from "./physical_deletion_case.mjs";
 
-function freshOrSplit(input,span=7,maxSteps=210,bound=21) {
+function freshOrSplit(input,span=7,maxSteps=210,bound=21,deletionLimit=5) {
   const ht=input.slice(),steps=[];
   const size=bits=>{let s=0;for(let m=bits;m;m&=m-1)s++;return s;};
   for(let round=0;round<=maxSteps;round++) {
     if(round) {
-      const terminal=findDeletion(ht,5);
+      const terminal=findDeletion(ht,deletionLimit);
       if(terminal)return {...terminal,steps};
     }
     const n=ht.length,all=(1<<n)-1,fresh=bound-n;
@@ -52,10 +52,10 @@ function freshOrSplit(input,span=7,maxSteps=210,bound=21) {
   throw Error("unreachable constraint search");
 }
 
-function freshSplit(host,span,depth,width,bound) {
-  const cut=findDeletion(host,5);
+function freshSplit(host,span,depth,width,bound,deletionLimit) {
+  const cut=findDeletion(host,deletionLimit);
   if(cut)return {...cut,steps:[]};
-  const proof=freshOrSplit(host,span,210,bound);
+  const proof=freshOrSplit(host,span,210,bound,deletionLimit);
   if(!proof||proof.kind!=="undecided")return proof;
   if(!depth)return null;
   const {x,mask}=proof.split;
@@ -64,14 +64,14 @@ function freshSplit(host,span,depth,width,bound) {
   for(let m=mask;m;m&=m-1) {
     const y=31-Math.clz32(m&-m), g=proof.host.slice();
     g[x]|=1<<y;g[y]|=1<<x;
-    const result=freshSplit(g,span,depth-1,width,bound);
+    const result=freshSplit(g,span,depth-1,width,bound,deletionLimit);
     if(!result)return null;
     branches.push([y,result]);
   }
   if(proof.split.includeFresh) {
     const g=proof.host.slice(), y=g.length;
     g.push(1<<x);g[x]|=1<<y;
-    const result=freshSplit(g,span,depth-1,width,bound);
+    const result=freshSplit(g,span,depth-1,width,bound,deletionLimit);
     if(!result)return null;
     branches.push([y,result]);
   }
@@ -146,7 +146,7 @@ function encodeGrowth(row,remap) {
   return BigInt(tag)+8n*data;
 }
 
-export function traceGrowth(original,distance,depth=3,width=4,bound=21) {
+export function traceGrowth(original,distance,depth=3,width=4,bound=21,deletionLimit=5) {
   const edges=[],orders=[],branches=[],records=[], all=[null], index=new Map();
   const intern=row=>{const key=JSON.stringify(row);let id=index.get(key);if(!id){id=all.length;index.set(key,id);all.push(row);}return id;};
   let neighbor=-1;
@@ -155,7 +155,7 @@ export function traceGrowth(original,distance,depth=3,width=4,bound=21) {
     onState(i,n){orders[i]=n;},
     onReference(i,child,n,host){
       if(n>bound)return;
-      const advice=freshSplit(host,15,depth,width,bound);
+      const advice=freshSplit(host,15,depth,width,bound,deletionLimit);
       if(!advice){(edges[i]??=[]).push([child,n]);return;}
       const idx=compileGrowth(host,advice,intern);
       (records[i]??=[]).push([neighbor,idx]);
@@ -323,8 +323,9 @@ function growthTable(trace) {
     .replace("let word := guardWord (firstGuard row + before neighbors j)\n      (word % 4194304,word / 4194304)","guardWord (firstGuard row + before neighbors j)");
 }
 
-export function materializeGrowth(original,explicit,distance,depth=3,width=4,bound=21,auditMatrices=false) {
-  const trace=groupGrowthBank(traceGrowth(original,distance,depth,width,bound)),counts=Array(7).fill(0);
+export function materializeGrowth(original,explicit,distance,depth=3,width=4,bound=21,auditMatrices=false,deletionLimit=5) {
+  const trace=groupGrowthBank(traceGrowth(original,distance,depth,width,bound,deletionLimit)),counts=Array(7).fill(0);
+  if (deletionLimit === 0 && trace.tags[1] !== 0) throw Error("forbidden smaller-graph instruction");
   const exclusionCheck=(i,j,host,source)=>{
     const m=trace.masks[i];
     if(!((m>>>j)&1))return null;
