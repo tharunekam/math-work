@@ -44,7 +44,10 @@ def write_json(path, value):
 
 def selected_sources(workspace, mode):
     if mode == "ranked-cuts":
-        return [(workspace / "work", "compact-release/predict-cutoffs/bounded", "proofs/" + ROOT_ID + ".lean")]
+        return [(workspace / "work", "compact-release/deferred-checkpoints", "proofs/" + ROOT_ID + ".lean")]
+    if mode == "outer61-deferred":
+        return [(workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
+                (workspace / "work", "compact-release/deferred-checkpoints/outer61", "proofs/" + FIRST + ".H2.lean")]
     if mode == "compact-cuts":
         return [(workspace / "cohort-source", "compact-release/cohorts", "proofs/" + ROOT_ID + ".lean")]
     if mode == "compact":
@@ -78,7 +81,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", *ARM_BLOBS}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "outer61-deferred", *ARM_BLOBS}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -116,7 +119,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "tail103"}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "tail103", "outer61-deferred"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
         receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
@@ -150,7 +153,7 @@ def stage(workspace):
         if len(data) > 524288:
             raise ValueError("oversized candidate")
         if mode == "ranked-cuts":
-            if (blob, len(data)) != ("4a345a47a8aa14f45aec44739146421dbad9847a", 514242):
+            if (blob, len(data)) != ("cff60c00c3e4c6f94f6e4c1741d335b64cdfb88a", 514243):
                 raise ValueError("the complete finite43 source does not match its 2060 checked numerical groups")
         if mode == "compact":
             if (revision, blob, digest, len(data)) != (
@@ -163,6 +166,9 @@ def stage(workspace):
                 "b5c74bfa121e7fc14c3277035c91a438cf54f4ca7317e90deff83124627a5ae8", 523819,
             ):
                 raise ValueError("the 171 verified numeric packet groups differ from their source")
+        if mode == "outer61-deferred" and name.startswith("proofs/"):
+            if (blob, len(data)) != ("f76ac681edb162f3fbe580484b9351ffe41dd475", 163282):
+                raise ValueError("The registered prime-61 witness differs from its corrected source")
         if mode == "tail103" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != (
                 "48d7cf017ed058f4b64a4d7bbc3fd4c6b4a76db1", "a774dcadad04c252cca47880f8f76ac0af09998f98ca3f32e80b4a4fd97107fe", 13050,
