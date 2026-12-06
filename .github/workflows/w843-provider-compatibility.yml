@@ -1,0 +1,105 @@
+name: W843 published Jacobsthal source compatibility
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-provider-compatibility.yml'
+      - 'research/math-fleet/workers/w843/research/provider-compatibility/**'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/research/provider-compatibility
+            research/lefttosolve/oeis-a353709/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: openai/math
+          ref: adc7f1241b42e322a6451854ab7e4b4c146bf78a
+          path: provider
+          persist-credentials: false
+          sparse-checkout: lean/OAI/NumberTheory/Jacobsthal
+      - name: Verify every original source blob in both theorem import graphs
+        run: |
+          set -euo pipefail
+          mkdir -p evidence-results
+          python3 -I evidence/research/math-fleet/workers/w843/research/provider-compatibility/inventory.py provider evidence-results/graph.json | tee evidence-results/summary.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w843-provider-graph-${{ github.sha }}
+          path: evidence-results/
+          if-no-files-found: error
+          retention-days: 30
+  compatibility:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 305
+    needs: inventory
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/research/provider-compatibility
+            research/lefttosolve/oeis-a353709/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: openai/math
+          ref: adc7f1241b42e322a6451854ab7e4b4c146bf78a
+          path: provider
+          persist-credentials: false
+          sparse-checkout: lean/OAI/NumberTheory/Jacobsthal
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w843-provider-graph-${{ github.sha }}
+          path: graph
+      - name: Restore the exact project Lean kernel and Mathlib environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a353709/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake exe cache get > ../cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../packages.tsv
+      - name: Compile the original provider sources and audit any accepted roots
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          lake env python3 -I ../evidence/research/math-fleet/workers/w843/research/provider-compatibility/compile.py . ../provider ../graph/graph.json ../results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-provider-compatibility-${{ github.sha }}
+          path: |
+            results/compilation.json
+            results/logs
+            packages.tsv
+            cache.log
+          if-no-files-found: warn
+          retention-days: 30
