@@ -1,4 +1,4 @@
-name: Check the arbitrary rectangular oblong composition and both 238-square witnesses
+name: Verify exact oblong substitutions, twelve staggered boards and both cross squares
 on:
   push:
     branches: [research/math-fleet/w101]
@@ -9,17 +9,22 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-22.04
-    timeout-minutes: 50
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: work
-          ref: b0e3ed245171ebb4e58032a64c1ead67166e181e
+          ref: 457f814da5fac0fc6515bf726fb615f7e06e6b86
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/CrossSquares.lean
             /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/Residual238.lean
+            /research/math-fleet/workers/w101/packing/certificate/Bridge.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/TwoSquareShelf.lean
+            /research/math-fleet/workers/w101/packing/n48-28-196/SevenSquares28.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/Refinements.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/order14/rect-closure/StaggeredSquares.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -29,7 +34,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: afde7c7e11bdbeeefb5ebf9d31d56ea916bf27e0
+          ref: aa7a8c800c4ce36675142ddba69375d37c4f1c3b
           path: upstream
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -38,14 +43,15 @@ jobs:
             /statements/mo-314229.lean
             /reductions/mo-314229.R1.lean
             /proofs/mo-314229.R1.H1.lean
-      - name: Compile both files and audit each theorem against the canonical geometry
+      - name: Compile all physical square witnesses and check each named axiom report
         run: |
           set -euo pipefail
           top="$PWD"
+          src="$PWD/work/research/math-fleet/workers/w101/packing/certificate"
           mkdir results
           git -C work rev-parse HEAD | tee results/work.sha
-          test "$(git -C work rev-parse HEAD)" = b0e3ed245171ebb4e58032a64c1ead67166e181e
-          test "$(git -C upstream rev-parse HEAD)" = afde7c7e11bdbeeefb5ebf9d31d56ea916bf27e0
+          test "$(git -C work rev-parse HEAD)" = 457f814da5fac0fc6515bf726fb615f7e06e6b86
+          test "$(git -C upstream rev-parse HEAD)" = aa7a8c800c4ce36675142ddba69375d37c4f1c3b
           test "$(jq -r '.meta.upstreamCommit' upstream/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           sha256sum work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/*.lean upstream/statements/mo-314229.lean upstream/reductions/mo-314229.R1.lean upstream/proofs/mo-314229.R1.H1.lean | tee results/source.sha256
           archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
@@ -67,14 +73,51 @@ jobs:
           for p in OMAStatements/S_mo_314229 OMAReductions/R_mo_314229_R1 OMARegistered/PriorH1; do
             lean --root="$mods" -o "$mods/$p.olean" "$mods/$p.lean" >> ../results/official-dependencies.log
           done
+          printf '%s\n' 'import OMARegistered.PriorH1' > "$mods/W101Tables.lean"
+          cat "$src/Bridge.lean" "$src/../n51-diagonal/TwoSquareShelf.lean" >> "$mods/W101Tables.lean"
+          sed '/^namespace Inventory5574$/,$d' "$src/../n48-28-196/SevenSquares28.lean" >> "$mods/W101Tables.lean"
+          printf '%s\n' 'end W101Side28' '#print axioms W101Side28.combine' >> "$mods/W101Tables.lean"
+          lean --root="$mods" -o "$mods/W101Tables.olean" "$mods/W101Tables.lean" > ../results/shared-kernel.log
+          cp "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/order14/rect-closure/StaggeredSquares.lean" "$mods/"
+          cp "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/Refinements.lean" "$mods/"
+          sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/TwoSquareShelf.lean" "$src/../n48-28-196/SevenSquares28.lean" "$mods/StaggeredSquares.lean" >> ../results/source.sha256
           cp "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/CrossSquares.lean" "$mods/"
           cp "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/Residual238.lean" "$mods/"
-          for name in CrossSquares Residual238; do
+          for name in StaggeredSquares CrossSquares Residual238 Refinements; do
             printf 'lean -DwarningAsError=true --root=%s -o %s/%s.olean %s/%s.lean\n' "$mods" "$mods" "$name" "$mods" "$name" >> ../results/commands.txt
             lean -DwarningAsError=true --root="$mods" -o "$mods/$name.olean" "$mods/$name.lean" 2>&1 | tee "../results/$name.stdout"
           done
           cat > "$mods/Audit.lean" <<'LEAN'
+          import StaggeredSquares
           import Residual238
+          import Refinements
+          #print axioms W101.Staggered.Inventory5a9dbb3ffffff.tiles
+          #print axioms W101.Staggered.Inventory5a9dbb3ffffff.finish
+          #print axioms W101.Staggered.Inventory26a7fbfbfefcf.tiles
+          #print axioms W101.Staggered.Inventory26a7fbfbfefcf.finish
+          #print axioms W101.Staggered.Inventory2efe79fffbbe6.tiles
+          #print axioms W101.Staggered.Inventory2efe79fffbbe6.finish
+          #print axioms W101.Staggered.Inventory49ff7f5f3fff.tiles
+          #print axioms W101.Staggered.Inventory49ff7f5f3fff.finish
+          #print axioms W101.Staggered.Inventorya6efa7ddffff.tiles
+          #print axioms W101.Staggered.Inventorya6efa7ddffff.finish
+          #print axioms W101.Staggered.Inventory3c47fdebfcff7.tiles
+          #print axioms W101.Staggered.Inventory3c47fdebfcff7.finish
+          #print axioms W101.Staggered.Inventory23edb5ffdffb9.tiles
+          #print axioms W101.Staggered.Inventory23edb5ffdffb9.finish
+          #print axioms W101.Staggered.Inventory7c4beb3bdffff.tiles
+          #print axioms W101.Staggered.Inventory7c4beb3bdffff.finish
+          #print axioms W101.Staggered.Inventory336fde37affff.tiles
+          #print axioms W101.Staggered.Inventory336fde37affff.finish
+          #print axioms W101.Staggered.Inventory5ea4de7fff9ff.tiles
+          #print axioms W101.Staggered.Inventory5ea4de7fff9ff.finish
+          #print axioms W101.Staggered.Inventory58edf3bfcefff.tiles
+          #print axioms W101.Staggered.Inventory58edf3bfcefff.finish
+          #print axioms W101.Staggered.Inventory7af7fbed9f55f.tiles
+          #print axioms W101.Staggered.Inventory7af7fbed9f55f.finish
+          #print axioms W101.CrossSquares.RectPacking.refine
+          #print axioms W101.CrossSquares.RectPacking.tiles
+          #print axioms W101.CrossSquares.staggered_tiles
           #print axioms W101.CrossSquares.cross_tiles
           #print axioms W101.CrossSquares.Residual238.squareA
           #print axioms W101.CrossSquares.Residual238.squareB
@@ -84,8 +127,12 @@ jobs:
           python3 - <<'PY'
           import pathlib,re
           rows=pathlib.Path("../results/axioms.txt").read_text().splitlines()
-          expected={"W101.CrossSquares.cross_tiles","W101.CrossSquares.Residual238.squareA","W101.CrossSquares.Residual238.squareB"}
+          expected=set(["W101.Staggered.Inventory5a9dbb3ffffff.tiles","W101.Staggered.Inventory5a9dbb3ffffff.finish","W101.Staggered.Inventory26a7fbfbfefcf.tiles","W101.Staggered.Inventory26a7fbfbfefcf.finish","W101.Staggered.Inventory2efe79fffbbe6.tiles","W101.Staggered.Inventory2efe79fffbbe6.finish","W101.Staggered.Inventory49ff7f5f3fff.tiles","W101.Staggered.Inventory49ff7f5f3fff.finish","W101.Staggered.Inventorya6efa7ddffff.tiles","W101.Staggered.Inventorya6efa7ddffff.finish","W101.Staggered.Inventory3c47fdebfcff7.tiles","W101.Staggered.Inventory3c47fdebfcff7.finish","W101.Staggered.Inventory23edb5ffdffb9.tiles","W101.Staggered.Inventory23edb5ffdffb9.finish","W101.Staggered.Inventory7c4beb3bdffff.tiles","W101.Staggered.Inventory7c4beb3bdffff.finish","W101.Staggered.Inventory336fde37affff.tiles","W101.Staggered.Inventory336fde37affff.finish","W101.Staggered.Inventory5ea4de7fff9ff.tiles","W101.Staggered.Inventory5ea4de7fff9ff.finish","W101.Staggered.Inventory58edf3bfcefff.tiles","W101.Staggered.Inventory58edf3bfcefff.finish","W101.Staggered.Inventory7af7fbed9f55f.tiles","W101.Staggered.Inventory7af7fbed9f55f.finish","W101.CrossSquares.RectPacking.refine","W101.CrossSquares.RectPacking.tiles","W101.CrossSquares.staggered_tiles","W101.CrossSquares.cross_tiles","W101.CrossSquares.Residual238.squareA","W101.CrossSquares.Residual238.squareB"])
           for line in rows:
+              clean=re.fullmatch(r"\'([^\']+)\' does not depend on any axioms",line)
+              if clean:
+                  expected.remove(clean[1])
+                  continue
               m=re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]",line)
               assert m and m[1] in expected and set(m[2].split(", ")) <= {"propext","Classical.choice","Quot.sound"}, line
               expected.remove(m[1])
