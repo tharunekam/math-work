@@ -1,0 +1,48 @@
+{
+  "run": "https://github.com/tharunekam/math-work/actions/runs/47654757452",
+  "original_receipt": "research/math-fleet/workers/w854/verification/47654757452-1-bounded-direct-stock.json",
+  "source": "34b830a73e4fe3b30af0ea3a93223987efdfca32",
+  "source_sha256": "5da298b2fc099d905f7838884e60cec3c48b38b4a1d97005d8198fcd0c1c124b",
+  "candidate": "ec6039285ec45a72a370487715e48c1bf6cd8f56",
+  "base": "1f3de6581aad174c5a4a61ad2a747cef736f5e57",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "verdict": {
+    "verdict": "fault",
+    "reason": "checker produced no verdict (exit 143)"
+  },
+  "stock_result": {
+    "exit": 0,
+    "verdict": {
+      "verdict": "fault",
+      "reason": "checker produced no verdict (exit 143)"
+    },
+    "started": "2026-12-06T16:53:48.992639+00:00",
+    "finished": "2026-12-06T16:54:22.139260+00:00",
+    "accepted": false
+  },
+  "fc_and_original_parent_prewarm": {
+    "candidate_included": false,
+    "predecessors": {
+      "reductions/OeisA247824.conjecture_2.R2.lean": "418b6fa8d7e9c5d3b3bd24b492648f37a52de711",
+      "reductions/OeisA247824.conjecture_2.R2.H2.R1.lean": "3587af24ceed961c4b95d19f214bbf089f3fa1bb"
+    },
+    "command": [
+      "lake",
+      "build",
+      "OMAReductions.R_OeisA247824_conjecture_2_R2_H2_R1"
+    ],
+    "exit": 0,
+    "olean": ".lake/build/lib/lean/OMAReductions/R_OeisA247824_conjecture_2_R2_H2_R1.olean",
+    "olean_sha256": "324a176c4ad20a540c2169605fe81e3b3cb8655ce935a144ef003b8de138579f"
+  },
+  "complete_kernel_journal": "Dec 06 16:54:22 ip-10-0-128-108 kernel: lean invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=500\nDec 06 16:54:22 ip-10-0-128-108 kernel: oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=run-r8a5f296a38fe4983bd14f7b122948847.scope,mems_allowed=0,oom_memcg=/system.slice/run-r8a5f296a38fe4983bd14f7b122948847.scope,task_memcg=/system.slice/run-r8a5f296a38fe4983bd14f7b122948847.scope,task=lean,pid=6732,uid=1001\nDec 06 16:54:22 ip-10-0-128-108 kernel: Memory cgroup out of memory: Killed process 6732 (lean) total-vm:631527200kB, anon-rss:5941108kB, file-rss:7024176kB, shmem-rss:0kB, UID:1001 pgtables:210008kB oom_score_adj:500\nDec 06 16:54:22 ip-10-0-128-108 systemd[1]: run-r8a5f296a38fe4983bd14f7b122948847.scope: A process of this unit has been killed by the OOM killer.\nDec 06 16:54:22 ip-10-0-128-108 sudo[7328]:   runner : PWD=/home/runner/work/math-work/math-work ; USER=root ; COMMAND=/usr/bin/journalctl -b --since '2026-12-06 16:53:48 UTC' --no-pager '--grep=oom-kill|OOM kill|Out of memory|Killed process|Memory cgroup out of memory|memory limit|peak memory'\n",
+  "resource_evidence": {
+    "cap_bytes": 6442450944,
+    "pid": 6732,
+    "anon_rss_kib": 5941108,
+    "file_rss_kib": 7024176,
+    "elapsed_s": 33.147
+  },
+  "scope": "The cgroup killed `lean` and the original stock wrapper returned fault. The recorded journal does not identify which Lean declaration or subprocess phase was active. The private banded and terminal-root proof routes carry independent source and verification records."
+}
