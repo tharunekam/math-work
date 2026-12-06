@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T07:21:36.721Z",
+  "updated_at": "2026-12-06T07:34:11.817Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -142,6 +142,22 @@
       "legalBandOrders": 479001600,
       "natural": "613680867638476800",
       "identityUnique": true
+    },
+    {
+      "n": 14,
+      "legalBandOrders": "6227020800",
+      "natural": "99443966100565999872",
+      "identityUnique": true,
+      "certificate": "arithmetic/jensen-14-certificate.json",
+      "independent_verification": "arithmetic/jensen-14-verification.json"
+    },
+    {
+      "n": 15,
+      "legalBandOrders": "87178291200",
+      "natural": "18534733913629064343552",
+      "identityUnique": true,
+      "certificate": "arithmetic/jensen-15-certificate.json",
+      "independent_verification": "arithmetic/jensen-15-verification.json"
     }
   ],
   "capacity_results": {
@@ -180,7 +196,17 @@
   },
   "upper_half": {
     "proof": "proofs/upper-half-reflection.md",
-    "status": "Paper proof; independent review initiated",
-    "claim": "All permutations of bands ceil((n-1)/2) through n-1, in every dimension."
+    "status": "Independent paper review passed, including strict increase for every nonidentity permutation",
+    "claim": "All permutations of bands ceil((n-1)/2) through n-1, in every dimension.",
+    "review": "proofs/upper-half-reflection-review.md"
+  },
+  "inner_band_oracle": {
+    "manifest": "arithmetic/inner-distance-manifest.md",
+    "verifiedComparisons": 615,
+    "ranges": {
+      "2": 45,
+      "3": 30,
+      "4": 23
+    }
   }
 }
