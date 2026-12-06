@@ -117,13 +117,16 @@ function verify(data) {
   const {N,rows:all,goals}=data,pivots=selectRows(all,N);
   const rows=pivots.map(([,i])=>all[i]);
   const blocks=connectedBlocks(rows,pivots);
+  const weights=data.coefficients??goals.map(g=>g.map(()=>1));
   const solutions=goals.map(()=>({v:new Map(),den:1n})),determinants=[];
   for(const {chosen,cols} of blocks) {
     const n=chosen.length, ix=new Map(cols.map((col,i)=>[pivots[col][0],i]));
     const indices=goals.flatMap((g,i)=>g.some(j=>ix.has(j))?[i]:[]);
     const width=n+indices.length,M=Array.from({length:n},()=>Array(width).fill(0n));
     for(let j=0;j<n;j++) for(const [c,w] of rows[chosen[j]])if(ix.has(c))M[ix.get(c)][j]=BigInt(w);
-    for(let j=0;j<indices.length;j++) for(const c of goals[indices[j]])if(ix.has(c))M[ix.get(c)][n+j]=1n;
+    for(let j=0;j<indices.length;j++)goals[indices[j]].forEach((c,k)=>{
+      if(ix.has(c))M[ix.get(c)][n+j]+=BigInt(weights[indices[j]][k]);
+    });
     let previous=1n;
     for(let k=0;k<n-1;k++) {
       let s=k;while(s<n&&!M[s][k])++s;assert(s<n);[M[k],M[s]]=[M[s],M[k]];
@@ -151,7 +154,7 @@ function verify(data) {
   for(let h=0;h<goals.length;h++) {
     const {v,den}=solutions[h],full=Array(N).fill(0n);
     for(const [i,coef] of v)for(const [c,w] of rows[i])full[c]+=coef*BigInt(w);
-    for(const c of goals[h])full[c]-=den;
+    goals[h].forEach((c,k)=>{full[c]-=den*BigInt(weights[h][k]);});
     assert(full.every(x=>x===0n));assert(den>0n);
   }
   return {linear_equations:45,jet_coordinates:21,degree:data.degree,coordinates:N,selected_rows:rows.length,
