@@ -24,6 +24,7 @@ def testCost := J*((A^12-B^12)*monomial A B (12*(J-1)) (12*J))+
 def lowSignal := ((A^4-B^4)^2*monomial A B (8*J-8-UnitGeometricScalar.power) (8*J))*
   UnitGeometricScalar.numerator
 
+set_option exponentiation.threshold 1000000
 set_option maxRecDepth 32768
 set_option maxHeartbeats 24000000
 
@@ -36,8 +37,7 @@ theorem square_mono (x y : Int) (pos : 0≤x) (le : x≤y) : x^2≤y^2 := by
   have b : 0≤y := by omega
   have first := Int.mul_le_mul_of_nonneg_right le pos
   have second := Int.mul_le_mul_of_nonneg_left le b
-  simp only [Int.pow_succ,Int.pow_one]
-  exact Int.le_trans first second
+  simpa only [Int.pow_succ,Int.pow_zero,Int.one_mul] using (Int.le_trans first second)
 
 theorem K_down (a b : Nat) (h : a≤b) (l : b≤J) : K b≤K a :=
   decreasing A B J 4 (by decide) a b h l
@@ -55,8 +55,8 @@ theorem maximum (j : Nat) (hj : j<J) : (W j:Int)^4≤maxFourth := by
 theorem fits (j : Nat) (hj : j<J) (k : Nat) (hk : k<J) : T j+T k≤top := by
   have a := decreasing A B J 12 (by decide) 0 j (by omega) (by omega)
   have b := decreasing A B J 12 (by decide) 0 k (by omega) (by omega)
-  change down A B J 12 j+down A B J 12 k≤2*down A B J 12 0
-  omega
+  have bound (x y z : Nat) (hx : x≤z) (hy : y≤z) : x+y≤2*z := by omega
+  exact bound _ _ _ a b
 
 private theorem strict :
     noise H (K 0) (CubicGeometricCertificate.quartic J K W) maxFourth*
@@ -67,9 +67,9 @@ private theorem strict :
   have signal := signal_lower A B J maxOffset UnitGeometricScalar.power shift (by decide)
     (fun d hd => ⟨(UnitGeometricScalar.safe_of_le d hd).2.1,(UnitGeometricScalar.safe_of_le d hd).2.2.1⟩)
   change (lowSignal:Int)≤CubicGeometricCertificate.signal J K W G selection at signal
-  have scaled := Int.mul_le_mul_of_nonneg_left signal (Int.ofNat_zero_le H)
+  have scaled := Int.mul_le_mul_of_nonneg_left signal (Int.natCast_nonneg H)
   exact Int.lt_of_lt_of_le numeric (square_mono _ _
-    (Int.mul_nonneg (Int.ofNat_zero_le H) (Int.ofNat_zero_le lowSignal)) scaled)
+    (Int.mul_nonneg (Int.natCast_nonneg H) (Int.natCast_nonneg lowSignal)) scaled)
 
 /-- An unrestricted injective B₃ row cannot satisfy the unit cubic
 deadline on all ranks from 64^8192+1 through 65^8192. No values or
