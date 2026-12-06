@@ -951,6 +951,10 @@ jobs:
           lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Prebuild only the ten merged reductions before stock checks the private child
+        if: runner.os == 'Windows'
+        shell: bash
+        run: python3 work/research/math-fleet/workers/w406/positive/fallback/warm_imports.py "$GITHUB_WORKSPACE"
       - name: Check the exact one-file candidate with the unchanged Windows stock checker
         if: runner.os == 'Windows'
         shell: bash
