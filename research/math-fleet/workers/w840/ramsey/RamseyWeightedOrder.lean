@@ -1,5 +1,6 @@
 import RamseyWeightedGrid
 import RamseyCellSufficient
+import Mathlib.Tactic.Ring
 
 /-! The degree-weighted finite comparison pays one factor of q per selected
 row. No additional q factor is required for the number of heavy columns. -/
