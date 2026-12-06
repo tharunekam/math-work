@@ -61,7 +61,7 @@ for p,(a,factors) in nodes.items():
             pad+f"have dv : q ∣ {q} := "+(h if e==1 else "hq.dvd_of_dvd_pow "+h),
             pad+"have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one",pad+"subst q",
             pad+f"change ({a} : ZMod {p}) ^ {(p-1)//q} ≠ 1",
-            pad+f"rw [show ({a} : ZMod {p}) ^ {(p-1)//q} = {pow(a,(p-1)//q,p)} by reduce_mod_char] <;> decide +kernel"])
+            pad+f"rw [show ({a} : ZMod {p}) ^ {(p-1)//q} = {pow(a,(p-1)//q,p)} by reduce_mod_char]; decide +kernel"])
     lines.append("")
 for i,packet in enumerate(packets):
     p=int(packet["p"]);lines.append(f"theorem winning_{i} : Nat.Prime {p} := {names[p]}")

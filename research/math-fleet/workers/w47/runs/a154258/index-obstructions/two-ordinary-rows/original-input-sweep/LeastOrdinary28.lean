@@ -64,19 +64,19 @@ private theorem certified0 : Nat.Prime 1543 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 1543) ^ 771 ≠ 1
-      rw [show (5 : ZMod 1543) ^ 771 = 1542 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 1543) ^ 771 = 1542 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 3 := by norm_num
       have dv : q ∣ 3 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 1543) ^ 514 ≠ 1
-      rw [show (5 : ZMod 1543) ^ 514 = 861 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 1543) ^ 514 = 861 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 257 := by norm_num
       have dv : q ∣ 257 := h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 1543) ^ 6 ≠ 1
-      rw [show (5 : ZMod 1543) ^ 6 = 195 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 1543) ^ 6 = 195 by reduce_mod_char]; decide +kernel
 
 private theorem certified1 : Nat.Prime 2161 := by
   apply lucas_primality 2161 (23 : ZMod 2161)
@@ -93,19 +93,19 @@ private theorem certified1 : Nat.Prime 2161 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (23 : ZMod 2161) ^ 1080 ≠ 1
-      rw [show (23 : ZMod 2161) ^ 1080 = 2160 by reduce_mod_char] <;> decide +kernel
+      rw [show (23 : ZMod 2161) ^ 1080 = 2160 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 3 := by norm_num
       have dv : q ∣ 3 := hq.dvd_of_dvd_pow h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (23 : ZMod 2161) ^ 720 ≠ 1
-      rw [show (23 : ZMod 2161) ^ 720 = 593 by reduce_mod_char] <;> decide +kernel
+      rw [show (23 : ZMod 2161) ^ 720 = 593 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 5 := by norm_num
       have dv : q ∣ 5 := h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (23 : ZMod 2161) ^ 432 ≠ 1
-      rw [show (23 : ZMod 2161) ^ 432 = 953 by reduce_mod_char] <;> decide +kernel
+      rw [show (23 : ZMod 2161) ^ 432 = 953 by reduce_mod_char]; decide +kernel
 
 private theorem certified2 : Nat.Prime 10711 := by
   apply lucas_primality 10711 (3 : ZMod 10711)
@@ -122,31 +122,31 @@ private theorem certified2 : Nat.Prime 10711 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 10711) ^ 5355 ≠ 1
-      rw [show (3 : ZMod 10711) ^ 5355 = 10710 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 10711) ^ 5355 = 10710 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 3 := by norm_num
       have dv : q ∣ 3 := hq.dvd_of_dvd_pow h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 10711) ^ 3570 ≠ 1
-      rw [show (3 : ZMod 10711) ^ 3570 = 4500 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 10711) ^ 3570 = 4500 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 5 := by norm_num
       have dv : q ∣ 5 := h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 10711) ^ 2142 ≠ 1
-      rw [show (3 : ZMod 10711) ^ 2142 = 5480 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 10711) ^ 2142 = 5480 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 7 := by norm_num
       have dv : q ∣ 7 := h3
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 10711) ^ 1530 ≠ 1
-      rw [show (3 : ZMod 10711) ^ 1530 = 2910 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 10711) ^ 1530 = 2910 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 17 := by norm_num
       have dv : q ∣ 17 := h4
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 10711) ^ 630 ≠ 1
-      rw [show (3 : ZMod 10711) ^ 630 = 8950 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 10711) ^ 630 = 8950 by reduce_mod_char]; decide +kernel
 
 private theorem certified3 : Nat.Prime 18773 := by
   apply lucas_primality 18773 (2 : ZMod 18773)
@@ -163,19 +163,19 @@ private theorem certified3 : Nat.Prime 18773 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 18773) ^ 9386 ≠ 1
-      rw [show (2 : ZMod 18773) ^ 9386 = 18772 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 18773) ^ 9386 = 18772 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 13 := by norm_num
       have dv : q ∣ 13 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 18773) ^ 1444 ≠ 1
-      rw [show (2 : ZMod 18773) ^ 1444 = 15586 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 18773) ^ 1444 = 15586 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 19 := by norm_num
       have dv : q ∣ 19 := hq.dvd_of_dvd_pow h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 18773) ^ 988 ≠ 1
-      rw [show (2 : ZMod 18773) ^ 988 = 12163 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 18773) ^ 988 = 12163 by reduce_mod_char]; decide +kernel
 
 private theorem certified4 : Nat.Prime 21611 := by
   apply lucas_primality 21611 (2 : ZMod 21611)
@@ -192,19 +192,19 @@ private theorem certified4 : Nat.Prime 21611 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 21611) ^ 10805 ≠ 1
-      rw [show (2 : ZMod 21611) ^ 10805 = 21610 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 21611) ^ 10805 = 21610 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 5 := by norm_num
       have dv : q ∣ 5 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 21611) ^ 4322 ≠ 1
-      rw [show (2 : ZMod 21611) ^ 4322 = 15961 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 21611) ^ 4322 = 15961 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 2161 := certified1
       have dv : q ∣ 2161 := h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 21611) ^ 10 ≠ 1
-      rw [show (2 : ZMod 21611) ^ 10 = 1024 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 21611) ^ 10 = 1024 by reduce_mod_char]; decide +kernel
 
 private theorem certified5 : Nat.Prime 37547 := by
   apply lucas_primality 37547 (2 : ZMod 37547)
@@ -221,13 +221,13 @@ private theorem certified5 : Nat.Prime 37547 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 37547) ^ 18773 ≠ 1
-      rw [show (2 : ZMod 37547) ^ 18773 = 37546 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 37547) ^ 18773 = 37546 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 18773 := certified3
       have dv : q ∣ 18773 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 37547) ^ 2 ≠ 1
-      rw [show (2 : ZMod 37547) ^ 2 = 4 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 37547) ^ 2 = 4 by reduce_mod_char]; decide +kernel
 
 private theorem certified6 : Nat.Prime 342373 := by
   apply lucas_primality 342373 (2 : ZMod 342373)
@@ -244,25 +244,25 @@ private theorem certified6 : Nat.Prime 342373 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 342373) ^ 171186 ≠ 1
-      rw [show (2 : ZMod 342373) ^ 171186 = 342372 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 342373) ^ 171186 = 342372 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 3 := by norm_num
       have dv : q ∣ 3 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 342373) ^ 114124 ≠ 1
-      rw [show (2 : ZMod 342373) ^ 114124 = 97456 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 342373) ^ 114124 = 97456 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 103 := by norm_num
       have dv : q ∣ 103 := h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 342373) ^ 3324 ≠ 1
-      rw [show (2 : ZMod 342373) ^ 3324 = 215607 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 342373) ^ 3324 = 215607 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 277 := by norm_num
       have dv : q ∣ 277 := h3
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 342373) ^ 1236 ≠ 1
-      rw [show (2 : ZMod 342373) ^ 1236 = 56194 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 342373) ^ 1236 = 56194 by reduce_mod_char]; decide +kernel
 
 private theorem certified7 : Nat.Prime 528779 := by
   apply lucas_primality 528779 (2 : ZMod 528779)
@@ -279,19 +279,19 @@ private theorem certified7 : Nat.Prime 528779 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 528779) ^ 264389 ≠ 1
-      rw [show (2 : ZMod 528779) ^ 264389 = 528778 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 528779) ^ 264389 = 528778 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 419 := by norm_num
       have dv : q ∣ 419 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 528779) ^ 1262 ≠ 1
-      rw [show (2 : ZMod 528779) ^ 1262 = 192391 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 528779) ^ 1262 = 192391 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 631 := by norm_num
       have dv : q ∣ 631 := h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 528779) ^ 838 ≠ 1
-      rw [show (2 : ZMod 528779) ^ 838 = 448626 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 528779) ^ 838 = 448626 by reduce_mod_char]; decide +kernel
 
 private theorem certified8 : Nat.Prime 6104281 := by
   apply lucas_primality 6104281 (11 : ZMod 6104281)
@@ -308,37 +308,37 @@ private theorem certified8 : Nat.Prime 6104281 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (11 : ZMod 6104281) ^ 3052140 ≠ 1
-      rw [show (11 : ZMod 6104281) ^ 3052140 = 6104280 by reduce_mod_char] <;> decide +kernel
+      rw [show (11 : ZMod 6104281) ^ 3052140 = 6104280 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 3 := by norm_num
       have dv : q ∣ 3 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (11 : ZMod 6104281) ^ 2034760 ≠ 1
-      rw [show (11 : ZMod 6104281) ^ 2034760 = 384451 by reduce_mod_char] <;> decide +kernel
+      rw [show (11 : ZMod 6104281) ^ 2034760 = 384451 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 5 := by norm_num
       have dv : q ∣ 5 := h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (11 : ZMod 6104281) ^ 1220856 ≠ 1
-      rw [show (11 : ZMod 6104281) ^ 1220856 = 680922 by reduce_mod_char] <;> decide +kernel
+      rw [show (11 : ZMod 6104281) ^ 1220856 = 680922 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 7 := by norm_num
       have dv : q ∣ 7 := h3
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (11 : ZMod 6104281) ^ 872040 ≠ 1
-      rw [show (11 : ZMod 6104281) ^ 872040 = 2508589 by reduce_mod_char] <;> decide +kernel
+      rw [show (11 : ZMod 6104281) ^ 872040 = 2508589 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 13 := by norm_num
       have dv : q ∣ 13 := hq.dvd_of_dvd_pow h4
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (11 : ZMod 6104281) ^ 469560 ≠ 1
-      rw [show (11 : ZMod 6104281) ^ 469560 = 2270286 by reduce_mod_char] <;> decide +kernel
+      rw [show (11 : ZMod 6104281) ^ 469560 = 2270286 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 43 := by norm_num
       have dv : q ∣ 43 := h5
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (11 : ZMod 6104281) ^ 141960 ≠ 1
-      rw [show (11 : ZMod 6104281) ^ 141960 = 1804628 by reduce_mod_char] <;> decide +kernel
+      rw [show (11 : ZMod 6104281) ^ 141960 = 1804628 by reduce_mod_char]; decide +kernel
 
 private theorem certified9 : Nat.Prime 80565809 := by
   apply lucas_primality 80565809 (3 : ZMod 80565809)
@@ -355,19 +355,19 @@ private theorem certified9 : Nat.Prime 80565809 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 80565809) ^ 40282904 ≠ 1
-      rw [show (3 : ZMod 80565809) ^ 40282904 = 80565808 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 80565809) ^ 40282904 = 80565808 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 233 := by norm_num
       have dv : q ∣ 233 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 80565809) ^ 345776 ≠ 1
-      rw [show (3 : ZMod 80565809) ^ 345776 = 6680499 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 80565809) ^ 345776 = 6680499 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 21611 := certified4
       have dv : q ∣ 21611 := h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 80565809) ^ 3728 ≠ 1
-      rw [show (3 : ZMod 80565809) ^ 3728 = 70474741 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 80565809) ^ 3728 = 70474741 by reduce_mod_char]; decide +kernel
 
 private theorem certified10 : Nat.Prime 654890457669761 := by
   apply lucas_primality 654890457669761 (3 : ZMod 654890457669761)
@@ -384,31 +384,31 @@ private theorem certified10 : Nat.Prime 654890457669761 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 654890457669761) ^ 327445228834880 ≠ 1
-      rw [show (3 : ZMod 654890457669761) ^ 327445228834880 = 654890457669760 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 654890457669761) ^ 327445228834880 = 654890457669760 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 5 := by norm_num
       have dv : q ∣ 5 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 654890457669761) ^ 130978091533952 ≠ 1
-      rw [show (3 : ZMod 654890457669761) ^ 130978091533952 = 72104050483363 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 654890457669761) ^ 130978091533952 = 72104050483363 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 13 := by norm_num
       have dv : q ∣ 13 := h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 654890457669761) ^ 50376189051520 ≠ 1
-      rw [show (3 : ZMod 654890457669761) ^ 50376189051520 = 331274137898369 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 654890457669761) ^ 50376189051520 = 331274137898369 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 977 := by norm_num
       have dv : q ∣ 977 := h3
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 654890457669761) ^ 670307530880 ≠ 1
-      rw [show (3 : ZMod 654890457669761) ^ 670307530880 = 566393582046371 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 654890457669761) ^ 670307530880 = 566393582046371 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 80565809 := certified9
       have dv : q ∣ 80565809 := h4
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (3 : ZMod 654890457669761) ^ 8128640 ≠ 1
-      rw [show (3 : ZMod 654890457669761) ^ 8128640 = 222605095427948 by reduce_mod_char] <;> decide +kernel
+      rw [show (3 : ZMod 654890457669761) ^ 8128640 = 222605095427948 by reduce_mod_char]; decide +kernel
 
 private theorem certified11 : Nat.Prime 19221306162423805159897 := by
   apply lucas_primality 19221306162423805159897 (5 : ZMod 19221306162423805159897)
@@ -425,43 +425,43 @@ private theorem certified11 : Nat.Prime 19221306162423805159897 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 19221306162423805159897) ^ 9610653081211902579948 ≠ 1
-      rw [show (5 : ZMod 19221306162423805159897) ^ 9610653081211902579948 = 19221306162423805159896 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 19221306162423805159897) ^ 9610653081211902579948 = 19221306162423805159896 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 3 := by norm_num
       have dv : q ∣ 3 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 19221306162423805159897) ^ 6407102054141268386632 ≠ 1
-      rw [show (5 : ZMod 19221306162423805159897) ^ 6407102054141268386632 = 2833704862430480196049 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 19221306162423805159897) ^ 6407102054141268386632 = 2833704862430480196049 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 11 := by norm_num
       have dv : q ∣ 11 := h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 19221306162423805159897) ^ 1747391469311255014536 ≠ 1
-      rw [show (5 : ZMod 19221306162423805159897) ^ 1747391469311255014536 = 17597637536617773472867 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 19221306162423805159897) ^ 1747391469311255014536 = 17597637536617773472867 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 10711 := certified2
       have dv : q ∣ 10711 := h3
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 19221306162423805159897) ^ 1794538900422351336 ≠ 1
-      rw [show (5 : ZMod 19221306162423805159897) ^ 1794538900422351336 = 13505883511570493496825 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 19221306162423805159897) ^ 1794538900422351336 = 13505883511570493496825 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 37547 := certified5
       have dv : q ∣ 37547 := h4
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 19221306162423805159897) ^ 511926549722316168 ≠ 1
-      rw [show (5 : ZMod 19221306162423805159897) ^ 511926549722316168 = 2940423064446614237645 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 19221306162423805159897) ^ 511926549722316168 = 2940423064446614237645 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 342373 := certified6
       have dv : q ∣ 342373 := h5
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 19221306162423805159897) ^ 56141419336290552 ≠ 1
-      rw [show (5 : ZMod 19221306162423805159897) ^ 56141419336290552 = 13849396115284869850492 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 19221306162423805159897) ^ 56141419336290552 = 13849396115284869850492 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 528779 := certified7
       have dv : q ∣ 528779 := h6
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 19221306162423805159897) ^ 36350358396274824 ≠ 1
-      rw [show (5 : ZMod 19221306162423805159897) ^ 36350358396274824 = 18756257246159294261244 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 19221306162423805159897) ^ 36350358396274824 = 18756257246159294261244 by reduce_mod_char]; decide +kernel
 
 private theorem certified12 : Nat.Prime 5074424826879884562212809 := by
   apply lucas_primality 5074424826879884562212809 (23 : ZMod 5074424826879884562212809)
@@ -478,25 +478,25 @@ private theorem certified12 : Nat.Prime 5074424826879884562212809 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (23 : ZMod 5074424826879884562212809) ^ 2537212413439942281106404 ≠ 1
-      rw [show (23 : ZMod 5074424826879884562212809) ^ 2537212413439942281106404 = 5074424826879884562212808 by reduce_mod_char] <;> decide +kernel
+      rw [show (23 : ZMod 5074424826879884562212809) ^ 2537212413439942281106404 = 5074424826879884562212808 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 3 := by norm_num
       have dv : q ∣ 3 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (23 : ZMod 5074424826879884562212809) ^ 1691474942293294854070936 ≠ 1
-      rw [show (23 : ZMod 5074424826879884562212809) ^ 1691474942293294854070936 = 1018203526066974054998552 by reduce_mod_char] <;> decide +kernel
+      rw [show (23 : ZMod 5074424826879884562212809) ^ 1691474942293294854070936 = 1018203526066974054998552 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 11 := by norm_num
       have dv : q ∣ 11 := h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (23 : ZMod 5074424826879884562212809) ^ 461311347898171323837528 ≠ 1
-      rw [show (23 : ZMod 5074424826879884562212809) ^ 461311347898171323837528 = 3349275268243404749876780 by reduce_mod_char] <;> decide +kernel
+      rw [show (23 : ZMod 5074424826879884562212809) ^ 461311347898171323837528 = 3349275268243404749876780 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 19221306162423805159897 := certified11
       have dv : q ∣ 19221306162423805159897 := h3
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (23 : ZMod 5074424826879884562212809) ^ 264 ≠ 1
-      rw [show (23 : ZMod 5074424826879884562212809) ^ 264 = 2350992181781106283443017 by reduce_mod_char] <;> decide +kernel
+      rw [show (23 : ZMod 5074424826879884562212809) ^ 264 = 2350992181781106283443017 by reduce_mod_char]; decide +kernel
 
 private theorem certified13 : Nat.Prime 250849116891980213448428000107 := by
   apply lucas_primality 250849116891980213448428000107 (2 : ZMod 250849116891980213448428000107)
@@ -513,37 +513,37 @@ private theorem certified13 : Nat.Prime 250849116891980213448428000107 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 250849116891980213448428000107) ^ 125424558445990106724214000053 ≠ 1
-      rw [show (2 : ZMod 250849116891980213448428000107) ^ 125424558445990106724214000053 = 250849116891980213448428000106 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 250849116891980213448428000107) ^ 125424558445990106724214000053 = 250849116891980213448428000106 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 3 := by norm_num
       have dv : q ∣ 3 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 250849116891980213448428000107) ^ 83616372297326737816142666702 ≠ 1
-      rw [show (2 : ZMod 250849116891980213448428000107) ^ 83616372297326737816142666702 = 162550125542530928674569972185 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 250849116891980213448428000107) ^ 83616372297326737816142666702 = 162550125542530928674569972185 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 7 := by norm_num
       have dv : q ∣ 7 := h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 250849116891980213448428000107) ^ 35835588127425744778346857158 ≠ 1
-      rw [show (2 : ZMod 250849116891980213448428000107) ^ 35835588127425744778346857158 = 911094819870286103354806974 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 250849116891980213448428000107) ^ 35835588127425744778346857158 = 911094819870286103354806974 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 11 := by norm_num
       have dv : q ∣ 11 := h3
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 250849116891980213448428000107) ^ 22804465171998201222584363646 ≠ 1
-      rw [show (2 : ZMod 250849116891980213448428000107) ^ 22804465171998201222584363646 = 71248585198662796990066656629 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 250849116891980213448428000107) ^ 22804465171998201222584363646 = 71248585198662796990066656629 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 107 := by norm_num
       have dv : q ∣ 107 := h4
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 250849116891980213448428000107) ^ 2344384270018506667742317758 ≠ 1
-      rw [show (2 : ZMod 250849116891980213448428000107) ^ 2344384270018506667742317758 = 180561897939682714209844275483 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 250849116891980213448428000107) ^ 2344384270018506667742317758 = 180561897939682714209844275483 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 5074424826879884562212809 := certified12
       have dv : q ∣ 5074424826879884562212809 := h5
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (2 : ZMod 250849116891980213448428000107) ^ 49434 ≠ 1
-      rw [show (2 : ZMod 250849116891980213448428000107) ^ 49434 = 168435078429514417729484282648 by reduce_mod_char] <;> decide +kernel
+      rw [show (2 : ZMod 250849116891980213448428000107) ^ 49434 = 168435078429514417729484282648 by reduce_mod_char]; decide +kernel
 
 private theorem certified14 : Nat.Prime 2553401393765018781436172050177 := by
   apply lucas_primality 2553401393765018781436172050177 (5 : ZMod 2553401393765018781436172050177)
@@ -560,43 +560,43 @@ private theorem certified14 : Nat.Prime 2553401393765018781436172050177 := by
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 2553401393765018781436172050177) ^ 1276700696882509390718086025088 ≠ 1
-      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 1276700696882509390718086025088 = 2553401393765018781436172050176 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 1276700696882509390718086025088 = 2553401393765018781436172050176 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 3 := by norm_num
       have dv : q ∣ 3 := h1
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 2553401393765018781436172050177) ^ 851133797921672927145390683392 ≠ 1
-      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 851133797921672927145390683392 = 1512468039640787248268832893163 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 851133797921672927145390683392 = 1512468039640787248268832893163 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 7 := by norm_num
       have dv : q ∣ 7 := hq.dvd_of_dvd_pow h2
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 2553401393765018781436172050177) ^ 364771627680716968776596007168 ≠ 1
-      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 364771627680716968776596007168 = 1611522419783209262084037025490 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 364771627680716968776596007168 = 1611522419783209262084037025490 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 11 := by norm_num
       have dv : q ∣ 11 := h3
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 2553401393765018781436172050177) ^ 232127399433183525585106550016 ≠ 1
-      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 232127399433183525585106550016 = 192666830935027116903578609248 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 232127399433183525585106550016 = 192666830935027116903578609248 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 1543 := certified0
       have dv : q ∣ 1543 := h4
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 2553401393765018781436172050177) ^ 1654829159925482035927525632 ≠ 1
-      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 1654829159925482035927525632 = 392619361016772026353379386373 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 1654829159925482035927525632 = 392619361016772026353379386373 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 6104281 := certified8
       have dv : q ∣ 6104281 := h5
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 2553401393765018781436172050177) ^ 418296830333501813143296 ≠ 1
-      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 418296830333501813143296 = 828763628681409101330371850182 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 418296830333501813143296 = 828763628681409101330371850182 by reduce_mod_char]; decide +kernel
     · have f : Nat.Prime 654890457669761 := certified10
       have dv : q ∣ 654890457669761 := h6
       have eqn := ((Nat.dvd_prime f).mp dv).resolve_left hq.ne_one
       subst q
       change (5 : ZMod 2553401393765018781436172050177) ^ 3898974803894016 ≠ 1
-      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 3898974803894016 = 1423385726033676714797121328263 by reduce_mod_char] <;> decide +kernel
+      rw [show (5 : ZMod 2553401393765018781436172050177) ^ 3898974803894016 = 1423385726033676714797121328263 by reduce_mod_char]; decide +kernel
 
 private def divisors0 : List (List Nat) := [
   [],
