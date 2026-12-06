@@ -8,25 +8,26 @@ function expUpper(p,q,scale) {
   // For all terms after the twelfth, the first ratio is at most 1/78.
   return sum+ceil(term*p*78n,q*13n*77n);
 }
-function analyticTail(){
+function analyticTail(gamma){
   const sc=10n**12n,pLow=3141592653n;
   // I_{j+1/2} <= (2j+1)!! sqrt(pi (j+1)).
   const I=[1n,3n,15n,105n].map((d,j)=>d*sqrtCeil(pi*BigInt(j+1)*sc*sc,piDen));
-  const R=sqrtFloor(1024n*sc*sc,1n);
+  const R=sqrtFloor(gamma*512n*sc*sc,1n);
   const c3=ceil((120n*pi-298n*piDen)*sc,240n*piDen);
   const br=I[0]+ceil(I[1]*sc,6n*R)+ceil(3n*I[2]*sc*sc,40n*R*R)+ceil(c3*I[3]*sc*sc,R**3n);
-  const exp=expUpper(1n,6144n,sc),sqrtPi=sqrtCeil(pi*sc*sc,piDen);
+  const exp=expUpper(1n,6144n,sc),sqrtPi=sqrtCeil(2n*pi*sc*sc,piDen*gamma);
   const upper=ceil(unit*4n*sqrtPi*exp*br*br*piDen**2n,sc**4n*pLow**2n);
   return {fromS:512,boundMillionths:Number(upper),radiusLowerTrillionths:String(R),momentUpperTrillionths:I.map(String)};
 }
-function verify() {
+function verify(fullAmplitude=false) {
+  const gamma=fullAmplitude?4n:2n;
   const sc=10n**12n,S=256,unitNum=Number(unit),ddiv=radiusScale*unitNum;
   const cs=cosines(),diff=new Uint32Array(points*offsets);
   for(let h=0;h<offsets;h++){
    const left=Math.floor(h*unitNum/offsets),right=Math.ceil((h+1)*unitNum/offsets);
    for(let t=0;t<points;t++)diff[h*points+t]=Math.max(0,left+cs[t+1][0],-right-cs[t][1]);
   }
-  const A=BigInt(argScale),T=10n**25n, bound=2*33*argScale+2, f=new Uint32Array(bound);
+  const A=BigInt(argScale),T=10n**25n, bound=2*(fullAmplitude?46:33)*argScale+2, f=new Uint32Array(bound);
   for(let j=0;j<bound;j++){
     const p=BigInt(j);let term=T,sum=T;
     for(let k=1n;k<=128n;k++){term=term*p/(A*k);sum+=term;}
@@ -37,7 +38,7 @@ function verify() {
   const bands=[];
   for(let lo=S/2;lo<512*S;){
     const hi=Math.min(512*S,lo+Math.max(1,Math.floor(lo/128)));
-    const R=Number(sqrtFloor(2n*BigInt(lo)*BigInt(radiusScale)**2n,BigInt(S)));
+    const R=Number(sqrtFloor(gamma*BigInt(lo)*BigInt(radiusScale)**2n,BigInt(S)));
     const prod=R*argScale;if(!Number.isSafeInteger(prod*2000004))throw Error('grid overflow');
     let best=0,at=0;
     for(let h=0;h<offsets;h++){
@@ -57,7 +58,7 @@ function verify() {
     bands[bands.length-1].maxMillionths=Math.max(bands[bands.length-1].maxMillionths,Number(z));
     boxes++;lo=hi;
   }
-  const tail=analyticTail();
+  const tail=analyticTail(gamma);
   return {boundMillionths:Math.max(Number(worst),tail.boundMillionths),finiteBoundMillionths:Number(worst),maximizingCell:where,sBoxes:boxes,angleCells:points,offsetCells:offsets,argumentDenominator:argScale,bands,tail};
 }
 module.exports={verify};if(require.main===module)console.log(JSON.stringify(verify(),null,2));
