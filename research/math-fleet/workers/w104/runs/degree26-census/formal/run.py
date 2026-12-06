@@ -4,6 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 import json
 import os
+import re
 import subprocess
 import sys
 import zipfile
@@ -54,12 +55,19 @@ def check(name):
     p=subprocess.run(cmd,cwd=source,env=env,capture_output=True,text=True)
     log=p.stdout+p.stderr
     (results/(name+".log")).write_text(log)
-    audits=[line for line in log.splitlines() if "depends on axioms:" in line]
-    good=p.returncode==0 and out.is_file() and not any(token in log for token in ("warning:","error:","sorryAx"))
+    # Lean may wrap the axiom list and change its ordering. Require the two
+    # precise named declarations and exactly the original allowed axiom set.
+    audits=[m.group(0).strip() for m in re.finditer(r"^'[^'\n]+' (?:depends on axioms:\s*\[[^\]]*\]|does not depend on any axioms)\s*$",log,re.M)]
+    good=p.returncode==0 and out.is_file() and out.stat().st_size>0 and not any(token in log for token in ("warning:","error:","sorryAx"))
     if name=="BaseThirteen":
-        for decl in ["qualifying_seed","qualifying_restriction"]:
-            token="'MathFleet.W104.BaseThirteen."+decl+"' depends on axioms: [propext, Classical.choice, Quot.sound]"
-            good = good and token in audits
+        expected={"MathFleet.W104.BaseThirteen."+decl for decl in ["qualifying_seed","qualifying_restriction"]}
+        found={}
+        for audit in audits:
+            match=re.fullmatch(r"'([^'\n]+)' depends on axioms:\s*\[([^\]]*)\]",audit)
+            if match:
+                good=good and match.group(1) not in found
+                found[match.group(1)]={a.strip() for a in match.group(2).split(",") if a.strip()}
+        good=good and set(found)==expected and len(audits)==2 and all(a=={"propext","Classical.choice","Quot.sound"} for a in found.values())
     record=dict(source_sha256=digest(path.read_bytes()),exit_code=p.returncode,accepted=good,audits=audits)
     if good: record["olean_sha256"]=digest(out.read_bytes())
     reports[name]=record
