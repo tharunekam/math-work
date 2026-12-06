@@ -1,0 +1,55 @@
+{
+  "scope": "Auxiliary finite weighted support deficit, not a registered full proof",
+  "source_commit": "3348bf39501e0fe97d12e40258726b7dc0bb7fad",
+  "original_source_blob": "51daeb85e373fe2f0773564cfd5155882b632aef",
+  "run": 47606157454,
+  "job": 145945081909,
+  "lean": "4.33.1 / 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "command": "lake env lean -j1 -DwarningAsError=true --json WeightedAnchorDeficit.lean",
+  "compiler_exit": 1,
+  "expected_audits": 1,
+  "observed_audits": 1,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "error": "Unused simp argument nsmul_eq_mul; strict warning-as-error failure",
+  "artifact": [
+    {
+      "id": 15977144314,
+      "name": "w16-weighted-anchor-deficit-3348bf39501e0fe97d12e40258726b7dc0bb7fad",
+      "digest": "sha256:e572f87fb91c944aee611e1787c342baa381c9a5c4cbe4353d0930ccb9a19cad",
+      "size_in_bytes": 4098,
+      "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15977144314/zip"
+    }
+  ],
+  "authenticated_log_excerpt": [
+    "2026-12-06T08:12:58.3169370Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-06T08:12:58.3648092Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-06T08:12:58.3702001Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-06T08:14:22.7750071Z {",
+    "2026-12-06T08:14:22.7750748Z   \"scope\": \"finite weighted support-defect sum transfer; not full Ramsey theorem\",",
+    "2026-12-06T08:14:22.7751474Z   \"compiler_exit\": 1,",
+    "2026-12-06T08:14:22.7751822Z   \"errors\": [",
+    "2026-12-06T08:14:22.7753392Z     \"This simp argument is unused:\\n  nsmul_eq_mul\\n\\nHint: Omit it from the simp argument list.\\n  [apply] simp [Finset.sum_sub_distrib, Finset.sum_add_distrib]\\n\\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\"",
+    "2026-12-06T08:14:22.7754663Z   ],",
+    "2026-12-06T08:14:22.7754850Z   \"axioms\": [",
+    "2026-12-06T08:14:22.7755037Z     [",
+    "2026-12-06T08:14:22.7755233Z       \"Classical.choice\",",
+    "2026-12-06T08:14:22.7755467Z       \"Quot.sound\",",
+    "2026-12-06T08:14:22.7755688Z       \"propext\"",
+    "2026-12-06T08:14:22.7755886Z     ]",
+    "2026-12-06T08:14:22.7756056Z   ],",
+    "2026-12-06T08:14:22.7756242Z   \"expected_audits\": 1,",
+    "2026-12-06T08:14:22.7756493Z   \"observed_audits\": 1,",
+    "2026-12-06T08:14:22.7756709Z   \"success\": false",
+    "2026-12-06T08:14:22.7756907Z }",
+    "2026-12-06T08:14:23.7090269Z SHA256 digest of uploaded artifact zip is e572f87fb91c944aee611e1787c342baa381c9a5c4cbe4353d0930ccb9a19cad",
+    "2026-12-06T08:14:24.0334301Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47606157454/artifacts/15977144314"
+  ],
+  "archive_status": "Artifact metadata and actual job stdout observed; ZIP bytes not yet independently replayed.",
+  "repair": "Remove the unused simp argument only. Unchanged strict workflow will recheck. No acceptance claim until exit zero."
+}
