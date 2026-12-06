@@ -1,0 +1,64 @@
+name: Replay a sparse nine-site subcase by kernel-checked LRAT
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/direct/**'
+      - '.github/workflows/w50-sparse-kernel-lrat.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w50-sparse-kernel-lrat
+  cancel-in-progress: false
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/direct/
+      - name: Restore Lean 4.33.1
+        shell: bash
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Regenerate the actual clause certificate and grade it by kernel reduction
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/direct/"
+          mkdir verified
+          cd verified
+          lean --version | tee run.log
+          python "$src/physical_pilot.py" "$src/root5359-q1.json.gz.hex" case.cnf
+          rc=0
+          cadical --quiet --lrat --no-binary case.cnf raw.lrat > solver.log || rc=$?
+          test "$rc" -eq 20
+          python "$src/trim_sparse_lrat.py" raw.lrat proved.lrat "$(awk 'NR==1{print $4}' case.cnf)" | tee -a run.log
+          python "$src/emit_lrat_instance.py" case.cnf proved.lrat SparseSevenKernelPilot.lean
+          sha256sum case.cnf proved.lrat SparseSevenKernelPilot.lean | tee -a run.log
+          lean -j1 -o SparseSevenKernelPilot.olean SparseSevenKernelPilot.lean 2>&1 | tee -a run.log
+          grep -E 'SparseLRATInstance.unsat.*(depends on axioms|does not depend on any axioms)' run.log
+          if grep -Ei 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler|declaration uses .sorry.|error:' run.log; then exit 1; fi
+      - name: Grade the explicit prefix-count satisfaction theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine/direct/SparsePrefixCNF.lean verified
+          cd verified
+          lean -j1 -o SparsePrefixCNF.olean SparsePrefixCNF.lean 2>&1 | tee prefix.log
+          if grep -Ei 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler|declaration uses .sorry.|error:' prefix.log; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sparse-nine-direct-lrat-pilot
+          path: verified/
+          if-no-files-found: error
+          retention-days: 45
