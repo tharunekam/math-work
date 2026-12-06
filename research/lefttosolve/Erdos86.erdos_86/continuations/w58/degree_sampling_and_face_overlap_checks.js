@@ -217,6 +217,19 @@ function orderedGaugeControls() {
         if(faces[ids[a]].vs.some(v=>faces[ids[b]].vs.includes(v))) {bad.add(ids[a]);bad.add(ids[b]);}
       }
       if(!bad.size) ++admissible;
+      const U=new Set(ids.flatMap(f=>faces[f].vs));
+      for(const {x,y,i} of edges){
+        const touched=[];
+        for(let k=0;k<n;++k) if(k!==i&&(U.has(x^(1<<k))||U.has(y^(1<<k)))) touched.push(k);
+        assert(touched.length<=ids.length+bad.size+2,'transverse_neighborhood_budget');
+        for(const a of ids) {
+          const f=faces[a];
+          if(!f.vs.includes(x)&&!f.vs.includes(y)){
+            assert(touched.filter(k=>f.vs.includes(x^(1<<k))||f.vs.includes(y^(1<<k))).length<=1,
+              'face_off_edge_has_one_neighbor_axis');
+          }
+        }
+      }
       const clean=ids.filter(f=>!bad.has(f));
       const multiplicity=edges.map(()=>0);
       for(const i of clean) for(const e of faces[i].es) ++multiplicity[e];
@@ -367,9 +380,42 @@ function saturationControls() {
   }
 }
 
+
+function exteriorPathControls() {
+  for(const n of [3,4,5]) {
+    const {edges,faces}=makeCube(n), N=2**n, key=(x,y)=>Math.min(x,y)*N+Math.max(x,y);
+    // Every side of every geometric face is tried as the suppressed direct edge.
+    const paths=faces.flatMap(f=>f.es.map((e,j)=>{
+      const {x,y}=edges[e],k=f.i===edges[e].i?f.j:f.i;
+      return {x,y,u:x^(1<<k),v:y^(1<<k),e};
+    }));
+    for(let ix=0;ix<paths.length;++ix) {
+      const selected=[paths[ix]],internal=new Set([selected[0].u,selected[0].v]);
+      const outside=new Set([selected[0].x,selected[0].y]);
+      for(let round=0;round<3;++round) {
+        const P=paths[(ix*(11+round)+47*round+19)%paths.length];
+        if([P.u,P.v].some(z=>internal.has(z)||outside.has(z))||[P.x,P.y].some(z=>internal.has(z))) continue;
+        selected.push(P);internal.add(P.u);internal.add(P.v);outside.add(P.x);outside.add(P.y);
+      }
+      const cut=new Set(selected.map(P=>P.e)), inserted=new Set();
+      for(const P of selected) for(const [x,y] of [[P.x,P.u],[P.u,P.v],[P.v,P.y]]) inserted.add(key(x,y));
+      for(let salt=0;salt<4;++salt) {
+        const gauge=Array.from({length:N},(_,x)=>pop((x*(salt+1))&((ix+3)%N))%2);
+        const row=edges.map(({x,y,i},e)=>inserted.has(key(x,y))||(!internal.has(x)&&!internal.has(y)&&!cut.has(e)&&
+          Boolean((pop(x&((1<<i)-1))%2)^gauge[x]^gauge[y])));
+        assert(faces.every(f=>!f.es.every(e=>row[e])),'exterior_endpoint_graph_square_free');
+        for(const P of selected) {
+          const f=faces.find(f=>f.es.includes(P.e)&&f.vs.includes(P.u)&&f.vs.includes(P.v));
+          assert(!row[P.e] && f.es.filter(e=>e!==P.e).every(e=>row[e]),'exterior_direct_side_permanently_missing');
+        }
+      }
+    }
+  }
+}
+
 function main() {
   sampleProjection();faceSeparation();forestTests();faceWitnesses();
-  const ordered=orderedGaugeControls(); momentBoundControls(); relativeDeficitChecks(); saturationControls();
+  const ordered=orderedGaugeControls(); momentBoundControls(); relativeDeficitChecks(); saturationControls(); exteriorPathControls();
   return {scope:'finite controls; asymptotic statements have separate proofs',degree:degreeChecks(),checks,ordered};
 }
 console.log(JSON.stringify(main(),null,2));
