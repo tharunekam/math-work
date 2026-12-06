@@ -30,6 +30,28 @@ lean --version
 lake exe cache get
 test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_PIN"
 
+# Replay JaviSoto's accepted finite construction at its immutable upstream base.
+# Only its final, differently typed submission declaration is omitted.
+accepted_path=proofs/Erdos596.erdos_596.variants.K4_K3_finite_ramsey.lean
+git -C "$canonical" show "$UPSTREAM_BASE:$accepted_path" > "$receipts/folkman-upstream.lean"
+echo "6bf8490e98e6edca31c17a25b3ff7fb24bc65916daa620771cb867ff58be4a33  $receipts/folkman-upstream.lean" | sha256sum -c
+python3 - "$receipts/folkman-upstream.lean" "$worker/ci/FolkmanFromAccepted.lean.inc" "$worker/experiments/FolkmanExact.lean" <<'PYTHON'
+from pathlib import Path
+import sys
+
+accepted, suffix, target = map(Path, sys.argv[1:])
+construction, marker, _ = accepted.read_text().partition("theorem OMA.solution :")
+if not marker or "private theorem folkman_of_indices" not in construction:
+    raise ValueError("unexpected upstream finite Folkman source")
+construction = construction.replace(
+    "import FormalConjectures.ErdosProblems.«596»",
+    "import FormalConjectures.ErdosProblems.«595»",
+    1,
+)
+target.write_text(construction + suffix.read_text())
+PYTHON
+cp "$worker/experiments/FolkmanExact.lean" "$receipts/FolkmanExact.lean"
+
 drafts=("$worker"/experiments/*.lean)
 proposals=("$worker"/reductions/Erdos595.erdos_595*.lean "$worker"/proofs/Erdos595.erdos_595*.lean)
 if (( ${#drafts[@]} + ${#proposals[@]} == 0 )); then
@@ -79,18 +101,27 @@ TOML
     module="$(basename "$src" .lean)"
     cp "$src" "OMAReductions/R_${module//./_}.lean"
   done
+  failed=0
   for src in "${drafts[@]}"; do
     label="$(basename "$src")"
     sha256sum "$src"
     mapfile -t imports < <(awk '$1 == "import" {for(i=2;i<=NF && $i !~ /^--/;i++) print $i}' "$src" | sort -u)
     if (( ${#imports[@]} )); then
-      lake build "${imports[@]}"
+      if ! lake build "${imports[@]}"; then
+        echo "Dependency build failed for $label"
+        failed=1
+        continue
+      fi
     fi
     printf 'lake env lean -DwarningAsError=true -DautoImplicit=false %q\n' "$src"
-    lake env lean -DwarningAsError=true -DautoImplicit=false "$src" | tee "$receipts/$label.log"
+    if ! lake env lean -DwarningAsError=true -DautoImplicit=false "$src" 2>&1 | tee "$receipts/$label.log"; then
+      failed=1
+      continue
+    fi
     if grep -wq sorryAx "$receipts/$label.log"; then
       echo "Dependency on sorryAx in $label" >&2
-      exit 1
+      failed=1
     fi
   done
+  exit "$failed"
 fi
