@@ -11,12 +11,21 @@ import time
 
 ROOT_ID = "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4"
 FIRST = ROOT_ID + ".R1"
-SECOND = FIRST + ".H4.R1"
+ENDPOINT = int(os.environ["MODE"].removeprefix("exact-middle-"))
+if ENDPOINT not in (3, 4):
+    raise ValueError("unknown bounded check mode")
+SECOND = FIRST + f".H{ENDPOINT}.R1"
 SOURCE_ROOT = "research/math-fleet/workers/w844"
 EXPECTED_BLOBS = {
     "reductions/" + FIRST + ".lean": "1f55277f63deb7338ca87b396d3861d9edc8fc45",
-    "reductions/" + SECOND + ".lean": "58259404c898148cc8ff9c4b7ca1b8c72705f553",
-    "proofs/" + SECOND + ".H3.lean": "4a4c110af0a01f667965ae6282a950bb2f5c53e2",
+    "reductions/" + SECOND + ".lean": {
+        3: "188f65983b96db3613317e80dfa6f26ff10e2e20",
+        4: "58259404c898148cc8ff9c4b7ca1b8c72705f553",
+    }[ENDPOINT],
+    "proofs/" + SECOND + ".H3.lean": {
+        3: "04960a59950879b9def07453b51a4d02d9beaee2",
+        4: "4a4c110af0a01f667965ae6282a950bb2f5c53e2",
+    }[ENDPOINT],
 }
 
 
@@ -34,7 +43,8 @@ def selected_sources(workspace):
     work = workspace / "work"
     return [
         (work, "", "reductions/" + FIRST + ".lean"),
-        (work, "components", "reductions/" + SECOND + ".lean"),
+        (work, "components-3" if ENDPOINT == 3 else "components",
+         "reductions/" + SECOND + ".lean"),
         (work, "components-exact", "proofs/" + SECOND + ".H3.lean"),
     ]
 
@@ -44,8 +54,6 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode != "exact-middle-4":
-        raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
     if git(workspace / "formal", "rev-parse", "HEAD") != os.environ["FCPIN"]:
