@@ -2,10 +2,13 @@ import fs from "node:fs";
 import {pathToFileURL} from "node:url";
 
 export function improveBoard(side,K,initial,opt){
-  if(side>250||K.length>50)throw Error("board bounds");
+  const tileKind = opt.tileKind ?? "oblong";
+  if (!["oblong", "domino"].includes(tileKind)) throw Error("unknown rectangle family");
+  const longer = k => tileKind === "domino" ? 2*k : k+1;
+  if(side>1024||K.length>60)throw Error("board bounds");
   const n=K.length, st=side+1, G=new Int32Array(st*st), I=new Int32Array(st*st);
   let state=opt.seed>>>0;function rnd(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;}
-  const pos=Array(n).fill(null), weights=Array.from({length:n},()=>new Float32Array(n).fill(1)), kind=K.map(k=>[k,k+1]),
+  const pos=Array(n).fill(null), weights=Array.from({length:n},()=>new Float32Array(n).fill(1)), kind=K.map(k=>[k,longer(k)]),
     ages=new Int32Array(n),touch=Array.from({length:n},()=>new Int16Array(n));
   let best=-1,bestT=null,bestSafe=null,bestArea=-1,bestSteps=0,moves=0,vacantArea=side*side;
   const rootMap=new Map(initial.map(t=>[t[0],t]));
@@ -21,8 +24,8 @@ export function improveBoard(side,K,initial,opt){
   }
   function candidates(j,noise,mode){
     field(j);const k=K[j],prev=pos[j];let chosen=null,v=Infinity,ways=0;
-    for(let f=0;f<1+(j+1<n);f++){
-      const w=k+f,h=k+1-f,margin=(opt.pairAway&&k<=2)?1:0,xb=side-w-margin,yb=side-h-margin;
+    for(let f=0;f<(opt.rotateLargest || j+1<n ? 2 : 1);f++){
+      const w=kind[j][f],h=kind[j][1-f],margin=(opt.pairAway&&k<=2)?1:0,xb=side-w-margin,yb=side-h-margin;
       let xs=Array.from({length:xb-margin+1},(_,i)=>i+margin),ys=Array.from({length:yb-margin+1},(_,i)=>i+margin);
       if(mode==="events"){
         let xx=new Set([margin,xb]),yy=new Set([margin,yb]);
@@ -51,7 +54,7 @@ export function improveBoard(side,K,initial,opt){
     function cover(cost){
       if(cost>=bestCost)return;let e=edges.find(([a,b])=>!gone[a]&&!gone[b]);if(!e){bestCost=cost;bestGone=Array.from(gone);return;}
       let [a,b]=e;if(K[a]>K[b])[a,b]=[b,a];
-      gone[a]=1;cover(cost+K[a]*(K[a]+1));gone[a]=0;gone[b]=1;cover(cost+K[b]*(K[b]+1));gone[b]=0;
+      gone[a]=1;cover(cost+K[a]*longer(K[a]));gone[a]=0;gone[b]=1;cover(cost+K[b]*longer(K[b]));gone[b]=0;
     }
     cover(0);if(side*side-bestCost>bestArea){bestArea=side*side-bestCost;bestSafe=pos.filter((t,j)=>!bestGone[j]).map(t=>t.slice());}
   }
@@ -95,7 +98,7 @@ export function improveBoard(side,K,initial,opt){
     const m=analyze().total;if(m>=total)stuck++;else stuck=Math.max(0,stuck-2);
   }
   const cells=new Uint8Array(side*side);for(const [k,x,y,w,h] of bestSafe){
-    if(!(w===k&&h===k+1||w===k+1&&h===k)||x<0||y<0||x+w>side||y+h>side)throw Error("bad placement");
+    if(!(w===k&&h===longer(k)||w===longer(k)&&h===k)||x<0||y<0||x+w>side||y+h>side)throw Error("bad placement");
     for(let r=y;r<y+h;r++)for(let c=x;c<x+w;c++){if(cells[r*side+c])throw Error("partial overlap");cells[r*side+c]=1;}
   }
   if(cells.reduce((a,b)=>a+b,0)!==bestArea||new Set(bestSafe.map(t=>t[0])).size!==bestSafe.length)throw Error("bad partial area");

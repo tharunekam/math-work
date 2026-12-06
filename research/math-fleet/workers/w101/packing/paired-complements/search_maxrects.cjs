@@ -54,7 +54,8 @@ module.exports = {checkCase, splitDominoes};
 if (require.main === module) {
   const [caseName, iterationsText, seedText, output, initialPath] = process.argv.slice(2);
   const iterations = Number(iterationsText), seed = Number(seedText);
-  const cases = JSON.parse(fs.readFileSync(path.join(__dirname, "cases.json"), "utf8")).cases;
+  const cases = ["cases.json", "additional-cases.json"].flatMap(filename =>
+    JSON.parse(fs.readFileSync(path.join(__dirname, filename), "utf8")).cases);
   const selected = cases.find(item => item.name === caseName);
   if (!selected || !Number.isInteger(iterations) || iterations < 1 || !Number.isInteger(seed) || !output) {
     throw Error("Usage: node search_maxrects.cjs CASE_NAME ITERATIONS SEED OUTPUT [PRIOR_RECEIPT]");
