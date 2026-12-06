@@ -167,7 +167,7 @@ function expandedEncoding(row) {
   return text||"A";
 }
 
-export function auditPhysical(original,distance,trace,physical) {
+export function auditPhysical(original,distance,trace,physical,exclusionCheck) {
   const {words,bases}=physical;
   const old=getRows(original,distance);
   const banks=[];
@@ -184,14 +184,15 @@ export function auditPhysical(original,distance,trace,physical) {
     "local_search_conclude (total := "+total+") (root := "+(total-1)+")\n"+
     "near db witness ["+Array.from({length:distance+1},(_,v)=>v).join(",")+"]\n";
   const result=auditLean(probe,{banks,rankless:true,automatic:distance===4,sharedLayers:true,
-    checkDeletionHint:(i,j,host)=>checkHint(trace,i,j,host)});
+    checkDeletionHint:exclusionCheck ?? ((i,j,host)=>checkHint(trace,i,j,host))});
   if(result.rows!==total || result.branch_witnesses!==trace.extensions ||
     (result.witnesses.adjacent_high??0)!==trace.kinds.high ||
-    (result.witnesses.proper_deletion??0)!==trace.kinds.deletion)throw Error("physical witness census changed");
+    (result.witnesses.proper_deletion??0)!==trace.kinds.deletion ||
+    (result.witnesses.degree_propagation??0)!==(trace.kinds.propagation??0))throw Error("physical witness census changed");
   return {rows:result.rows,extensions:result.branch_witnesses,witnesses:result.witnesses};
 }
 
-function literalTable(name,values,width) {
+export function literalTable(name,values,width) {
   const [data]=concatenate(values.map(v=>[BigInt(v),width]));
   return "private def "+name+"Data : ℕ := 0x"+data.toString(16)+"\n\n"+
     "private def "+name+" (i : ℕ) : ℕ :=\n  ("+name+"Data >>> ("+width+"*i)) &&& "+mask(width)+"\n\n";
@@ -225,7 +226,7 @@ function physicalTables(words,bases) {
   return widths+starts+bank+graphBases;
 }
 
-function physicalGuards(trace) {
+export function physicalGuards(trace) {
   const groups=[],starts=[],masks=[],wordStarts=[];
   for(let i=0;i<trace.masks.length;i+=32) {
     let presence=0n;starts.push(masks.length);
@@ -256,9 +257,9 @@ function physicalGuards(trace) {
     "      (word % 4194304,word / 4194304)\n\n";
 }
 
-export function materialize(original,explicit,distance,trace) {
+export function materialize(original,explicit,distance,trace,options={}) {
   const c=renderDeletion(explicit,distance,trace), physical=physicalRows(original,distance,trace);
-  const evidence=auditPhysical(original,distance,trace,physical);
+  const evidence=auditPhysical(original,distance,trace,physical,options.exclusionCheck);
   let source=c.source;
   function replaceBetween(first,last,replacement) {
     const start=source.indexOf(first),end=source.indexOf(last,start+first.length);
@@ -271,7 +272,7 @@ export function materialize(original,explicit,distance,trace) {
   const old="("+decoder+" (originalIndex i) r.pivot r.neighborhoods r.matrix r.seen (r.order+(if r.order < 21 then 1 else 0)) r.residual).map (fun entry => (remap entry.1, entry.2))";
   if(source.split(old).length!==2)throw Error("missing original row address");
   source=source.replace(old,decoder+" i r.pivot r.neighborhoods r.matrix r.seen (r.order+(if r.order < 21 then 1 else 0)) r.residual");
-  replaceBetween("private def guardMaskData","private def guard (",physicalGuards(trace));
+  replaceBetween("private def guardMaskData","private def guard (",options.guardTable ?? physicalGuards(trace));
   source=source.replaceAll("DeletionDistance"+distance,"PhysicalDistance"+distance);
   if(source.includes("originalIndex")||source.includes("targetIndex")||source.includes("remap"))throw Error("old addressing survived");
   return {source,evidence};

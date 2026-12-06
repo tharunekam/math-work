@@ -5,6 +5,9 @@
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
   "stages": [
     [
+      "NamedNeighborBudget"
+    ],
+    [
       "EdgeMinimal",
       "SquareCounting",
       "DegreeGrowth",
@@ -71,7 +74,27 @@
       "DeletionExamples"
     ],
     [
-      "DeletionDistance9"
+      "NamedCapacity"
+    ],
+    [
+      "NeighborExclusions"
+    ],
+    [
+      "ForcedPropagation",
+      "FreshCapacity"
+    ],
+    [
+      "CapacityTree",
+      "CapacityExamples",
+      "CompactPropagation"
+    ],
+    [
+      "CompactExamples",
+      "DeletionDistance9",
+      "CapacitySearch"
+    ],
+    [
+      "CapacityDistance9"
     ]
   ],
   "inputs": {
@@ -214,6 +237,50 @@
     "Shortcuts": {
       "path": "lean/Shortcuts.lean",
       "sha256": "40fa409de79260c82c9ac4485c60a2d46e7f7d680a54f08523e2f1091a08fdf9"
+    },
+    "NamedNeighborBudget": {
+      "path": "neighbor-capacity/NamedNeighborBudget.lean",
+      "sha256": "cd857888cdcd124ee79346633c043792a23a491c286832dae29efe51cea80529"
+    },
+    "NamedCapacity": {
+      "path": "neighbor-capacity/NamedCapacity.lean",
+      "sha256": "48153458db9860b67b21425a3ddaa1b4778e4e4523a492a809d2518532821878"
+    },
+    "NeighborExclusions": {
+      "path": "neighbor-capacity/NeighborExclusions.lean",
+      "sha256": "20ad6701f8449156b7c9d01d69b384752e914c82bf191c25d8aae7c0d2a3fc66"
+    },
+    "ForcedPropagation": {
+      "path": "neighbor-capacity/ForcedPropagation.lean",
+      "sha256": "139c1d1cccea343c5e83d4edbd6c683a5437c6908969a9d212e11669b8825a0e"
+    },
+    "CapacityExamples": {
+      "path": "neighbor-capacity/CapacityExamples.lean",
+      "sha256": "b563a9c4ede8e0cf6af25da44a2c51f3409cefb919d78e6c69ad0ba1affe7da6"
+    },
+    "CapacityTree": {
+      "path": "neighbor-capacity/CapacityTree.lean",
+      "sha256": "f3894946b7a00e9360c3e12c0c0814dcddcad824afc0b85fb0d3060e81d9903b"
+    },
+    "CompactPropagation": {
+      "path": "neighbor-capacity/CompactPropagation.lean",
+      "sha256": "aa6c9674a8e7c1a02105ba236d617c3bbc63f1971efae404d92086c834f42152"
+    },
+    "CompactExamples": {
+      "path": "neighbor-capacity/CompactExamples.lean",
+      "sha256": "49d6f725febbe0294a4c6ecf29fe5b55b9de687634ffc1a6e5933c353e8dcefc"
+    },
+    "FreshCapacity": {
+      "path": "neighbor-capacity/FreshCapacity.lean",
+      "sha256": "3c76c96e70d46e2207a18a09f77c65cab8a95d144de5862ea81e6bf42f8c1349"
+    },
+    "CapacitySearch": {
+      "path": "neighbor-capacity/CapacitySearch.lean",
+      "sha256": "00263b31978d821903fb13c60f21caea36e4492df3c16e88e4b3227e5b4e269e"
+    },
+    "CapacityDistance9": {
+      "path": "neighbor-capacity/CapacityDistance9.lean",
+      "sha256": "6466c451c6f93906d80f438b29cab2b8f60a180378e315a72b62eaddb6e78f9e"
     }
   },
   "exports": {
@@ -252,6 +319,61 @@
     ],
     "DeletionDistance9": [
       "Erdos64BoundedCycles.DeletionDistance9.complete"
+    ],
+    "NamedNeighborBudget": [
+      "W402.EdgeMinimal.named_neighbor_bound",
+      "W402.EdgeMinimal.degree_shortage",
+      "W402.EdgeMinimal.forced_neighbor"
+    ],
+    "NamedCapacity": [
+      "W402.EdgeMinimal.nonedge_of_saturation",
+      "W402.EdgeMinimal.hypothetical_ring"
+    ],
+    "NeighborExclusions": [
+      "W402.EdgeMinimal.small_label",
+      "W402.EdgeMinimal.nominal_saturation_sound",
+      "W402.EdgeMinimal.exclusion_sound",
+      "W402.EdgeMinimal.omitted_neighbor_forces_cycle",
+      "W402.EdgeMinimal.forced_named_placement",
+      "W402.EdgeMinimal.exhaust_named_neighbors"
+    ],
+    "ForcedPropagation": [
+      "W402.EdgeMinimal.propagation_sound"
+    ],
+    "CapacityExamples": [
+      "W402.EdgeMinimal.CapacityExamples.checked0",
+      "W402.EdgeMinimal.CapacityExamples.checked1",
+      "W402.EdgeMinimal.CapacityExamples.checked2",
+      "W402.EdgeMinimal.CapacityExamples.checked3",
+      "W402.EdgeMinimal.CapacityExamples.checked4",
+      "W402.EdgeMinimal.CapacityExamples.checked5",
+      "W402.EdgeMinimal.CapacityExamples.checked6"
+    ],
+    "CapacityTree": [
+      "W402.EdgeMinimal.capacity_tree_sound"
+    ],
+    "CompactPropagation": [
+      "W402.EdgeMinimal.compact_sound"
+    ],
+    "CompactExamples": [
+      "W402.EdgeMinimal.CompactExamples.checked0",
+      "W402.EdgeMinimal.CompactExamples.checked1",
+      "W402.EdgeMinimal.CompactExamples.checked2",
+      "W402.EdgeMinimal.CompactExamples.checked3",
+      "W402.EdgeMinimal.CompactExamples.checked4",
+      "W402.EdgeMinimal.CompactExamples.checked5",
+      "W402.EdgeMinimal.CompactExamples.checked6"
+    ],
+    "FreshCapacity": [
+      "W402.EdgeMinimal.force_fresh_neighbor",
+      "W402.EdgeMinimal.cover_neighbor_cases"
+    ],
+    "CapacitySearch": [
+      "Erdos64BoundedCycles.capacityGuard_sound",
+      "Erdos64BoundedCycles.capacity_search_conclude"
+    ],
+    "CapacityDistance9": [
+      "Erdos64BoundedCycles.CapacityDistance9.complete"
     ]
   }
 }

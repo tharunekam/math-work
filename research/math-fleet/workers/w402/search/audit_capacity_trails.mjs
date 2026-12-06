@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { auditSubset } from "./audit_subset_source.mjs";
 import { findDeletion } from "./audit_vertex_deletions.mjs";
 
-function forcedClosure(input,span=7,maxSteps=210) {
+export function forcedClosure(input,span=7,maxSteps=210,includeSplit=false) {
   const ht=input.slice(),n=ht.length,all=(1<<n)-1,fresh=21-n,steps=[];
   const size=bits=>{let s=0;for(let m=bits;m;m&=m-1)s++;return s;};
   for(let round=0;round<=maxSteps;round++) {
@@ -15,7 +15,7 @@ function forcedClosure(input,span=7,maxSteps=210) {
     const degree=ht.map(size);let high=0,saturated=0;
     for(let v=0;v<n;v++)if(degree[v]>=4)high|=1<<v;
     for(let v=0;v<n;v++)if(v<2&&degree[v]===2||degree[v]===3&&(ht[v]&(3|high)))saturated|=1<<v;
-    let chosen=null;
+    let chosen=null,split=null;
     for(let x=0;x<n;x++) {
       const need=x<2?2:3;
       if(degree[x]+fresh>=need)continue;
@@ -34,8 +34,9 @@ function forcedClosure(input,span=7,maxSteps=210) {
       const available=degree[x]+fresh+size(open);
       if(available<need)return {kind:"capacity",steps,x,available};
       if(available===need && open && !chosen)chosen=[x,31-Math.clz32(open&-open)];
+      if(includeSplit && available>need && open && (!split || size(open)<size(split.mask)))split={x,mask:open};
     }
-    if(!chosen||round===maxSteps)return null;
+    if(!chosen||round===maxSteps)return includeSplit && split?{kind:"undecided",steps,host:ht,split}:null;
     steps.push(chosen);
     const [x,y]=chosen;
     ht[x]|=1<<y;ht[y]|=1<<x;
@@ -49,7 +50,7 @@ function bitCard(bits) {
   return count;
 }
 
-function saturatedAt(host,v) {
+export function saturatedAt(host,v) {
   const degree=host.map(bitCard);
   if(v<2 && degree[v]>=2)return true;
   return degree[v]>=3 && host.some((_,y)=>((host[v]>>>y)&1) && (y<2 || degree[y]>=4));
@@ -80,7 +81,7 @@ function explainNeighbors(host,x,span) {
   return why;
 }
 
-function verifyReasons(host,x,why) {
+export function verifyReasons(host,x,why) {
   const n=host.length;
   if(why.length!==n || x<0 || x>=n)throw Error("incomplete neighbor explanation");
   let allowed=0;
@@ -99,7 +100,7 @@ function verifyReasons(host,x,why) {
   return allowed;
 }
 
-function terminalDeletion(host,cut) {
+export function terminalDeletion(host,cut) {
   const n=host.length,all=(1<<n)-1;
   if(cut<=0||cut>=all)throw Error("non-proper terminal deletion");
   let marked=0;
@@ -117,7 +118,7 @@ function terminalDeletion(host,cut) {
   return {kind:"deletion",cut,marked};
 }
 
-function detailedTrail(input,closure,span) {
+export function detailedTrail(input,closure,span) {
   const host=input.slice(),n=input.length,steps=[];
   for(const [x,y] of closure.steps) {
     const why=explainNeighbors(host,x,span), possible=verifyReasons(host,x,why);

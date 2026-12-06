@@ -111,7 +111,7 @@ export function auditLean(source, supplied = {}) {
     if (limit < total && supplied.checkDeletionHint) {
       const closure = supplied.checkDeletionHint(limit,currentNeighbor,host);
       if (closure !== null) {
-        required(closure === "adjacent_high" || closure === "proper_deletion", "unexpected graph closure");
+        required(closure === "adjacent_high" || closure === "proper_deletion" || closure === "degree_propagation", "unexpected graph closure");
         add(closure);
         return;
       }

@@ -101,7 +101,7 @@ theorem omitted_neighbor_forces_cycle {V : Type} [Fintype V] (G : SimpleGraph V)
     (independent : ∀ u v, G.Adj u v → 4 ≤ G.degree u → 4 ≤ G.degree v → False)
     (cap : Fintype.card V ≤ bound) (why : Fin n → Exclusion)
     (short : (possibleNeighbors n E x why).card + (bound - n) < required x.val) : Dyadic G := by
-  apply capacity_forces_cycle G (labelEmbedding p) x (possibleNeighbors n E x why)
+  apply degree_shortage (bad := Dyadic G) G (labelEmbedding p) x (possibleNeighbors n E x why)
     (placement_degree G floor ordinary p x.val x.isLt) cap _ (by simpa only [Fintype.card_fin] using short)
   intro y outside edge
   have test := ruledOut_of_omitted E x y why outside
@@ -117,7 +117,7 @@ theorem forced_named_placement {V : Type} [Fintype V] (G : SimpleGraph V) [Decid
     (short : ((possibleNeighbors n E x why).erase y).card + (bound - n) < required x.val)
     (noCycle : ¬ Dyadic G) : Placement G a b xs n ((x.val,y.val)::E) := by
   have forced : G.Adj (labelEmbedding p x) (labelEmbedding p y) := by
-    apply forced_neighbor G (labelEmbedding p) x y (possibleNeighbors n E x why)
+    apply forced_neighbor (bad := Dyadic G) G (labelEmbedding p) x y (possibleNeighbors n E x why)
       (placement_degree G floor ordinary p x.val x.isLt) cap _ (by simpa only [Fintype.card_fin] using short) noCycle
     intro z outside edge
     exact exclusion_sound G p x z atA atB near independent (why z) (ruledOut_of_omitted E x z why outside) edge
@@ -140,7 +140,7 @@ theorem exhaust_named_neighbors {V : Type} [Fintype V] (G : SimpleGraph V) [Deci
     (branch : ∀ y ∈ possibleNeighbors n E x why, ¬ (patternGraph n E).Adj x y →
       Placement G a b xs n ((x.val,y.val)::E) → Dyadic G) : Dyadic G := by
   let F := patternGraph n E
-  apply capacity_forces_cycle G (labelEmbedding p) x (F.neighborFinset x)
+  apply degree_shortage (bad := Dyadic G) G (labelEmbedding p) x (F.neighborFinset x)
     (placement_degree G floor ordinary p x.val x.isLt) cap _
     (by simpa only [Fintype.card_fin, card_neighborFinset_eq_degree, F] using short)
   intro y outside edge
