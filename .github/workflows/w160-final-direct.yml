@@ -1,0 +1,86 @@
+name: Verify seven direct W160 sparse-half certificates and four geometric modules
+on:
+  push:
+    branches: [verification/w160-final-direct-kernel]
+    paths:
+      - 'research/math-fleet/workers/w160/verification/final-direct-native/request.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w160-final-direct-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [directA, directB, mesh]
+    steps:
+      - name: Read the exact reviewed source and verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-99.json
+            /research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-133.json
+            /research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-134.json
+            /research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-154.json
+            /research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-338.json
+            /research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-508.json
+            /research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/root-512.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+            /research/math-fleet/workers/w160/vega16/nine/Interpolation.lean
+            /research/math-fleet/workers/w160/vega16/nine/Midpoint.lean
+            /research/math-fleet/workers/w160/vega16/ten/lean/TenCover.lean
+            /research/math-fleet/workers/w160/vega16/ten/lean/TenMeaning.lean
+            /research/math-fleet/workers/w160/vega16/ten/lean/TenPacket.lean
+            /research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs
+            /research/math-fleet/workers/w160/vega16/ten/polytope.json
+            /research/math-fleet/workers/w160/vega16/ten/triangulation.json
+            /research/math-fleet/workers/w160/verification/final-direct-native/
+      - name: Read the pinned Formal Conjectures environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the checksum-pinned Lean manager
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile each source and freshly import every named target
+        run: python3 -I evidence/research/math-fleet/workers/w160/verification/final-direct-native/check.py "$PWD/evidence" "$PWD/formal" "$PWD/result" "${{ matrix.shard }}"
+      - name: Retain exact inputs and full output hashes
+        if: always()
+        run: |
+          mkdir -p result
+          cp -a evidence/research/math-fleet/workers/w160/verification/final-direct-native result/checker-inputs
+          printf '%s\n' "${{ github.sha }}" > result/checker-source-commit.txt
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > result/run-url.txt
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          root = Path("result")
+          paths = sorted(p for p in root.rglob("*") if p.is_file() and p != root / "SHA256SUMS")
+          (root / "SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest() + "  " + str(p.relative_to(root)) + "\n" for p in paths))
+          PY
+      - name: Preserve the original native receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w160-final-direct-${{ matrix.shard }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
+          if-no-files-found: error
