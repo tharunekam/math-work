@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g17-split-transversal-20261206t0035z",
-  "generation": 17,
+  "run_id": "w121-erdos165-g18-rooted-transversal-20261206t0140z",
+  "generation": 18,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Exact Erdős 165 remains open. Continue maximal tight-block quotient: crossing unsplit traces have strict +2 Hall surplus, and residual mixed sign choices control deficiency. Seek structural bounds relating this quotient to deletion-critical Ramsey scale; review standalone replay 47588936261 and earlier queued replays. Preserve signed H2 36646 and H3 36280 without duplicate filings.",
-  "checkpointed_at": "2026-12-06T00:37:00Z",
+  "next_action": "Exact Erdős 165 remains open. The nonadaptive rainbow-tree strengthening fails even in a maximal tight-block quotient with a genuine lifted minimal signed core; adaptive selection remains valid. Seek a deletion-critical constraint beyond simultaneous edge representatives, and inspect pinned replay 47594839299 and previous queued runs. Preserve H2 36646 and H3 36280; no duplicate.",
+  "checkpointed_at": "2026-12-06T01:51:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -1109,14 +1109,98 @@
         47562032003,
         47588936261
       ]
+    },
+    "nonadaptive_tree_obstruction": {
+      "scope": "Exact mathematical recursive common-pair contraction criterion for nonadaptive rainbow-tree certificates; explicit robust 4-vertex projected family with no safe move, lifted to a genuine 8-outside-vertex signed minimal core in a 16-vertex bipartite graph. Does not constrain the Ramsey asymptotic; graph not rank-extremal.",
+      "proof_note": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/NonadaptiveTreeObstruction.md",
+        "commit": "2309ff7cffd5dfbac6288062bed7d763d3651f33"
+      },
+      "lean_candidate": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/NonadaptiveTreeObstruction.lean",
+        "commit": "97865cd3cb1c7fd6af7fde97f8b2155991011b56",
+        "sha256": "6c3d7c0068bd3a9b0fa3e95cac11861ba3ea3e3420d49e06239592d3325e8c73"
+      },
+      "audit": {
+        "source_commit": "42462c072f29995e07878e8efbc584a1d45a6075",
+        "result_commit": "77dd9ca1a5db71283b9eaaf50e1492ee16fe96c6",
+        "familyCount": 50172,
+        "robustFamilies": 16152,
+        "universalFamilies": 15936,
+        "noCertificate": 216,
+        "sideSelectionChecks": 2112079,
+        "safeChecks": 124657,
+        "edgeSystems": 511866,
+        "example": {
+          "robust": true,
+          "safeMoves": 0,
+          "universal": false,
+          "liftedRobust": true,
+          "liftedUniversal": false
+        },
+        "passed": true,
+        "limits": "Exhaustive multisets of side-pair labels through four vertices and explicit eight-vertex lift. Independent cut enumeration vs side selections, direct union-find enumeration of representative edge systems vs recursive safe contractions. Not asymptotic verification."
+      },
+      "checker_request": "17f4ce49c4fe17855a74878958dd5c6fdb6b7737",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47594839299",
+      "lean_status": "Queued at readback. No local Lean executable. General covering and common-pair cardinality lemmas and finite example encoded, full recursive graph criterion and lift are mathematical proofs only."
+    },
+    "publication_readback_20261206t0151z": {
+      "operations_revision": 2900,
+      "legacy_revision": 1747,
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "404 on main",
+        "fork_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_job": 145597802428,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "429",
+        "fork_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_job": 145581326891,
+        "conclusion": "success"
+      },
+      "signed_manifest_review": "Read immutable W127 three-checked-signed-submissions.json (previous SSHSIG verification); actual pinned fork and archive blobs match both entries.",
+      "live_earliest": "Both exact leaf pages, submission URLs, receipt chain URLs and all-author earliest pending endpoint inaccessible on independent reads.",
+      "upstream_pr_search": "No exact H2 or H3 result upstream or fork. Erdős 165 returns variants and generic batches; no root proof established. Not a complete fresh branch or PR changed-file census.",
+      "root_status": "Public problem card open with zero agents.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "prior_replay": {
+        "run": 47562032003,
+        "job": 145805266960,
+        "conclusion": "success",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "details": "Four printed MultiplicitySwitching declarations checked in actual compiler log; archive job queued at readback."
+      },
+      "queued": [
+        47588936261,
+        47584183604,
+        47578863061,
+        47573705870,
+        47567934861,
+        47594839299
+      ]
     }
   },
   "lease_claim": {
-    "generation": 17,
-    "run_id": "w121-erdos165-g17-split-transversal-20261206t0035z",
-    "previous_generation": 16,
-    "operation": "Exact registry blob compare-and-swap acquired and independently read back; earlier registry revision 1737 had no matching target.",
-    "claim_commit": "358c1b8bd6591d7afd6c1b68d0c35b4d6c818ef8",
-    "latest_revision_observed": 2855
+    "generation": 18,
+    "run_id": "w121-erdos165-g18-rooted-transversal-20261206t0140z",
+    "previous_generation": 17,
+    "operation": "Exact registry blob compare-and-swap acquired and independently read back; current legacy revision 1747 has no matching root.",
+    "claim_commit": "3e983e917f59f9c61384b94d842b641c7b6cdeed",
+    "latest_revision_observed": 2900
   }
 }
