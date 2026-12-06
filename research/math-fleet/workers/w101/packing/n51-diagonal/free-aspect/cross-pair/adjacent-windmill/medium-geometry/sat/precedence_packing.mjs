@@ -17,7 +17,12 @@ export function precedencePacking(side,inventory,library,options={}) {
   const wide=inventory.map(([,a,b])=>a===b?-one:variable());
   if(options.breakSymmetry!==false)clause(-wide[0]);
   const rel=Array.from({length:2},()=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?-one:variable())));
+  const comparable=Array.from({length:2},()=>Array.from({length:n},()=>Array(n).fill(-one)));
   for(let i=0;i<n;i++)for(let j=0;j<i;j++){
+    for(let a=0;a<2;a++){
+      const p=variable();comparable[a][i][j]=p;comparable[a][j][i]=p;
+      clause(-rel[a][i][j],p);clause(-rel[a][j][i],p);clause(-p,rel[a][i][j],rel[a][j][i]);
+    }
     clause(rel[0][i][j],rel[0][j][i],rel[1][i][j],rel[1][j][i]);
     for(const a of rel)clause(-a[i][j],-a[j][i]);
   }
@@ -32,7 +37,9 @@ export function precedencePacking(side,inventory,library,options={}) {
     for(const i of largest){keep.add(i);sum+=dims[i];if(sum>side)break;}
     if(sum<=side)return;
     const nodes=chain.filter(i=>keep.has(i)),lits=[];
-    for(let j=1;j<nodes.length;j++)lits.push(-rel[axis][nodes[j-1]][nodes[j]]);
+    // Pairwise comparable members of a finite partial order are a chain;
+    // this one clause simultaneously excludes all permutations of its labels.
+    for(let j=0;j<nodes.length;j++)for(let k=0;k<j;k++)lits.push(-comparable[axis][nodes[j]][nodes[k]]);
     let needed=side-nodes.reduce((s,i)=>s+inventory[i][1],0);
     if(needed>=0)for(const i of nodes.filter(i=>dims[i]>inventory[i][1]).sort((a,b)=>
       (inventory[b][2]-inventory[b][1])-(inventory[a][2]-inventory[a][1]))){
@@ -49,6 +56,24 @@ export function precedencePacking(side,inventory,library,options={}) {
       const dims=[];dims[i]=u;dims[j]=v;overlong(axis,[i,j],dims);overlong(axis,[j,i],dims);
     }
   }
+  // Preload small over-capacity cliques. Only minimal choices of long
+  // orientations are needed; larger choices trigger the same conflict.
+  const maxClique=options.preloadClique??3;
+  function preload(nodes,from){
+    if(nodes.length>=3){
+      const base=nodes.reduce((s,i)=>s+inventory[i][1],0),delta=nodes.map(i=>inventory[i][2]-inventory[i][1]);
+      for(let m=0;m<1<<nodes.length;m++){
+        let width=base,min=Infinity;
+        for(let j=0;j<nodes.length;j++)if(m&(1<<j)){width+=delta[j];min=Math.min(min,delta[j]);}
+        if(width<=side||width-min>side)continue;
+        const dims=[];for(let j=0;j<nodes.length;j++){const i=nodes[j];dims[i]=inventory[i][1]+(m&(1<<j)?delta[j]:0);}
+        overlong(0,nodes,dims);overlong(1,nodes,dims);
+      }
+    }
+    if(nodes.length<maxClique)for(let i=from;i<n;i++)preload([...nodes,i],i+1);
+  }
+  if(maxClique>5)throw Error('clique preload limit exceeds five');
+  if(maxClique>=3)preload([],0);
   preloaded=learned;
   const maxModels=options.maxModels??10000,limitMs=options.limitMs??30000;let status='UNKNOWN',tiles=null;
   try {
