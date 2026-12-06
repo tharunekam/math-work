@@ -28,9 +28,8 @@ private theorem size_layout (w b : Nat → Bool) (k : Nat) : (layout w b k).leng
   | zero => rfl
   | succ k ih => simp only [layout,List.length_cons,ih]
 
-theorem partner (w ok : Nat → Bool) (n b : Nat) (bound : b<2^(8+n)) (eligible : ok b=true)
-    (outside : b∉exceptions w ok n) :
-    ∃ c, c<2^(8+n) ∧ ok c=true ∧ c≠b ∧ label w (8+n) c=label w (8+n) b := by
+theorem represented (w ok : Nat → Bool) (n b : Nat) (bound : b<2^(8+n)) (eligible : ok b=true)
+    : ∃ c, c∈exceptions w ok n ∧ c<2^(8+n) ∧ ok c=true ∧ label w (8+n) c=label w (8+n) b := by
   let k := 8+n
   let q := label w k b
   have bank : q∈cover n := complete n (layout w b.testBit k) (size_layout _ _ _)
@@ -47,9 +46,13 @@ theorem partner (w ok : Nat → Bool) (n b : Nat) (bound : b<2^(8+n)) (eligible 
     have chosen : pick w ok k q=c := by
       change ((pool ok k).find? test).getD 0=c
       rw [found] <;> rfl
-    refine ⟨c,List.mem_range.mp range,good,?_,same⟩
-    intro cb
-    exact outside (List.mem_map.mpr ⟨q,bank,chosen.trans cb⟩)
+    exact ⟨c,List.mem_map.mpr ⟨q,bank,chosen⟩,List.mem_range.mp range,good,same⟩
+
+theorem partner (w ok : Nat → Bool) (n b : Nat) (bound : b<2^(8+n)) (eligible : ok b=true)
+    (outside : b∉exceptions w ok n) :
+    ∃ c, c<2^(8+n) ∧ ok c=true ∧ c≠b ∧ label w (8+n) c=label w (8+n) b := by
+  obtain ⟨c,inside,size,good,same⟩ := represented w ok n b bound eligible
+  exact ⟨c,size,good,fun eq => outside (eq ▸ inside),same⟩
 
 private theorem different_bit (k a b : Nat) (ha : a<2^k) (hb : b<2^k) (diff : a≠b) :
     ∃ t, t<k ∧ a.testBit t≠b.testBit t := by
@@ -100,6 +103,7 @@ theorem uniform_partner (w ok : Nat → Bool) (n b : Nat) (bound : b<2^(8+n)) (e
     ⟨transfer u v k tail,transfer v u k (fun j hj => (tail j hj).symm)⟩,a.1,d.1,rays⟩
 
 #print axioms small
+#print axioms represented
 #print axioms partner
 #print axioms uniform_partner
 end W51.WallHistoryTwins
