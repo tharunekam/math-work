@@ -12,7 +12,7 @@ on:
       - 'research/math-fleet/workers/w843/quadratic/wheel-gaps.json'
       - 'research/math-fleet/workers/w843/quadratic/AffineCapacity*.lean'
       - 'research/math-fleet/workers/w843/quadratic/wheel-bounds.*'
-      - 'research/math-fleet/workers/w843/quadratic/DyadicWheel.lean'
+      - 'research/math-fleet/workers/w843/quadratic/Dyadic*.lean'
       - 'research/math-fleet/workers/w843/quadratic/dyadic-check.*'
       - 'research/math-fleet/workers/w843/quadratic/PrimeGrowth.lean'
       - 'research/math-fleet/workers/w843/quadratic/ParityQuotient.lean'
@@ -154,6 +154,7 @@ jobs:
           test -s "$results/AffineCapacity.olean"
           cd formal
           lake env python3 -I "$src/check.py" "$src/DyadicWheel.lean" "$results"
+          lake env python3 -I "$src/check.py" "$src/DyadicReal.lean" "$results"
       - name: Archive compiler output and source digests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

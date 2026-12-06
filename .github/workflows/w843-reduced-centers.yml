@@ -4,6 +4,8 @@ on:
     branches: [research/math-fleet/w843]
     paths:
       - '.github/workflows/w843-reduced-centers.yml'
+      - 'research/math-fleet/workers/w843/quadratic/Dyadic*.lean'
+      - 'research/math-fleet/workers/w843/quadratic/AffineCapacity*.lean'
       - 'research/math-fleet/workers/w843/quadratic/ReducedCenters.lean'
       - 'research/math-fleet/workers/w843/quadratic/WheelReflection.lean'
       - 'research/math-fleet/workers/w843/quadratic/center-replay.*'
@@ -91,6 +93,20 @@ jobs:
             if ! lake env python3 -I "$src/finite-next/check.py" "$tree" "$out/$group/objects" "$out/$group/kernel" "$tree/contract.json"; then failed=1; fi
           done
           exit "$failed"
+      - name: Check the canonical estimate and its explicit real-valued corollary
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          src="$PWD/evidence/$WORKER/quadratic"
+          out="$PWD/results/dyadic"
+          mkdir -p "$out"
+          cd formal
+          lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee "$out/import-build.log"
+          test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/687.olean
+          for module in QuadraticResidual AffineCapacity AffineCapacityExamples DyadicWheel DyadicReal; do
+            lake env python3 -I "$src/check.py" "$src/$module.lean" "$out"
+          done
       - name: Archive original sources, checked objects and every compiler report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
