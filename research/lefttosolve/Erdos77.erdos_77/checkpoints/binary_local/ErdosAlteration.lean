@@ -80,7 +80,7 @@ theorem alteration_eventual_prefactor (c : ℝ) (hc : c<1) :
   calc
     c*((k:ℝ)*Q)=(c*k)*Q := by ring
     _ ≤ ((k:ℝ)-4*e)*Q := mul_le_mul_of_nonneg_right ck (by linarith)
-    _ = (((k:ℝ)/e-4)*Q)*e := by field_simp [ep.ne'] <;> ring
+    _ = (((k:ℝ)/e-4)*Q)*e := by field_simp [ep.ne']
     _ < (SimpleGraph.diagonalRamsey k:ℝ)*e := mul_lt_mul_of_pos_right lower ep
 
 end Erdos77Model
