@@ -1,0 +1,251 @@
+{
+  "format": 1,
+  "proof_commit": "57a954f82ccb0d86c9402ebba2088d91703e2113",
+  "checker_sha256": "de81fb8d38dd299d7f0a29e5f864c1e0ae4e17557e0ea249f824c5933254124d",
+  "runtime_helper_sha256": "ada8b001dcb0a9ec00e4f39b109b3f9818fc7506b121ee7da47334d5b6ad87de",
+  "strict_predecessor": {
+    "run": 47607503909,
+    "head": "2990584db1389a76547c42fdea765326cb36add8",
+    "workflow": ".github/workflows/w113-original-strict-ray-recovery.yml",
+    "artifact": 15978434927,
+    "bytes": 4214067,
+    "sha256": "9d179425a7caaef48545dfab403b225956ceed474c13be30afc9b9c349267a06",
+    "name": "w113-strict-ray-admissibility-2990584db1389a76547c42fdea765326cb36add8"
+  },
+  "sources": [
+    {
+      "module": "ThreeColors",
+      "source": "notes/vega-deletions/ThreeColors.lean",
+      "git_blob": "549146fbda147dab2c858bc4e6e3c0ddadeab9e9",
+      "source_sha256": "c5d808542c39169c106eb8a3f36192a8aa2d0b07f850dd8b740ae7f5906c72a0",
+      "bytes": 6915,
+      "imports": [
+        "Std"
+      ],
+      "theorems": [
+        "Vega13Colors.noRegisteredHomToDeleted"
+      ],
+      "prior_sha256": "c5d808542c39169c106eb8a3f36192a8aa2d0b07f850dd8b740ae7f5906c72a0"
+    },
+    {
+      "module": "Transport",
+      "source": "transport/Transport.lean",
+      "git_blob": "f657afb6fdc280928c9ab8fc2223de33e5aecbe1",
+      "source_sha256": "c551647ca899e6d2e89911b2c1fd73301c70fc53ef974f6f18830dcb1e585a63",
+      "bytes": 3728,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "theorems": [
+        "VegaTransport.transfer"
+      ],
+      "prior_sha256": "c551647ca899e6d2e89911b2c1fd73301c70fc53ef974f6f18830dcb1e585a63"
+    },
+    {
+      "module": "AnchorRadius",
+      "source": "transport/anchors/AnchorRadius.lean",
+      "git_blob": "b7da44c2a2b367f984479fa4f95339fd371ffd52",
+      "source_sha256": "eb5bc1123cb11c844154e96a2168789124f29e15f53af4e19d6c5000d031d22f",
+      "bytes": 1646,
+      "imports": [
+        "Transport"
+      ],
+      "theorems": [
+        "VegaTransport.sparse_half_in_anchor_ball"
+      ],
+      "prior_sha256": "eb5bc1123cb11c844154e96a2168789124f29e15f53af4e19d6c5000d031d22f"
+    },
+    {
+      "module": "ColumnEmbeddings",
+      "source": "notes/vega-deletions/ColumnEmbeddings.lean",
+      "git_blob": "6187dc79b602c7d893942e5f5e1d2344e76f0c8d",
+      "source_sha256": "e6207520a62273f3f361228cbbf189f4e48b4f10171557277591ff8e3a6c95eb",
+      "bytes": 12984,
+      "imports": [
+        "Init"
+      ],
+      "theorems": [
+        "VegaColumns.core_row_rule",
+        "VegaColumns.embed_injective",
+        "VegaColumns.induced_columns",
+        "VegaColumns.registered_induced",
+        "VegaColumns.embed_column",
+        "VegaColumns.proper_after_third_row_deletion",
+        "VegaColumns.embed_exterior",
+        "VegaColumns.deletedAt_removed",
+        "VegaColumns.deletedAt_injective",
+        "VegaColumns.deleted_exactly"
+      ],
+      "prior_sha256": "e6207520a62273f3f361228cbbf189f4e48b4f10171557277591ff8e3a6c95eb"
+    },
+    {
+      "module": "CoreIndependentArc",
+      "source": "notes/vega-deletions/CoreIndependentArc.lean",
+      "git_blob": "faae3d6a2298a916ce1792ec2eaee9ba794ca8fd",
+      "source_sha256": "f5f85e095bbe84030214747f2eb026ed3a0c2f4086d8af5be60158182ea4ee27",
+      "bytes": 8108,
+      "imports": [
+        "ColumnEmbeddings"
+      ],
+      "theorems": [
+        "VegaColumns.registered_core_gap",
+        "VegaColumns.independent_core_cyclic_interval",
+        "VegaColumns.interval_core_independent",
+        "VegaColumns.core_independent_iff_interval",
+        "VegaColumns.independent_core_cardinality",
+        "VegaColumns.core_independence_number"
+      ],
+      "prior_sha256": "f5f85e095bbe84030214747f2eb026ed3a0c2f4086d8af5be60158182ea4ee27"
+    },
+    {
+      "module": "FullIndependenceNumber",
+      "source": "notes/vega-deletions/FullIndependenceNumber.lean",
+      "git_blob": "4f41f86cef7e9cb8d2a837c8af5179d843c59fc0",
+      "source_sha256": "04fee369c96dbc7b05e9bc61be5fac2fcda678888c6856925016251d585928c9",
+      "bytes": 6555,
+      "imports": [
+        "CoreIndependentArc"
+      ],
+      "theorems": [
+        "VegaColumns.full_independent_cardinality",
+        "VegaColumns.full_independence_number"
+      ],
+      "prior_sha256": "04fee369c96dbc7b05e9bc61be5fac2fcda678888c6856925016251d585928c9"
+    },
+    {
+      "module": "C5Polynomial",
+      "source": "notes/vega-uniform/C5Polynomial.lean",
+      "git_blob": "c7815d00a991d9f71c6ed86f90b381177875783d",
+      "source_sha256": "58ef1b0c73628e801c48c05edf1a3f628455249d202f41ba53adc7d420c7f40f",
+      "bytes": 2481,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "theorems": [
+        "VegaC00Sharp.balanced_cycle_half_lower"
+      ],
+      "prior_sha256": "58ef1b0c73628e801c48c05edf1a3f628455249d202f41ba53adc7d420c7f40f"
+    },
+    {
+      "module": "C00BoundaryLower",
+      "source": "notes/vega-uniform/C00BoundaryLower.lean",
+      "git_blob": "a1887337a6ae67acc2247786159a7afedf583c71",
+      "source_sha256": "1aac608515cfa5d55084d35deafc81ac60b571abfbe1a46a5cc22079d5f7701f",
+      "bytes": 5928,
+      "imports": [
+        "C5Polynomial",
+        "ThreeColors",
+        "AnchorRadius",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "theorems": [
+        "VegaC00Sharp.original_boundary_lower",
+        "VegaC00Sharp.original_ray_lower"
+      ],
+      "prior_sha256": "bd2e35745f002045f71064785257e9631135397891eda92d1d20a2a3e6ae410c"
+    },
+    {
+      "module": "C00RayAdmissible",
+      "source": "notes/c00-sharpness/C00RayAdmissible.lean",
+      "git_blob": "276015e841aa482b59f9affe393b9a2aac4ce0a5",
+      "source_sha256": "33fc58ed9331df491d275b467fbf772e13b02de871cff94070c393915e28f9e7",
+      "bytes": 6453,
+      "imports": [
+        "H1Bridge",
+        "FullIndependenceNumber",
+        "Mathlib.Data.Finset.Powerset"
+      ],
+      "theorems": [
+        "VegaPhysicalRay.full_energy",
+        "VegaPhysicalRay.complete_admission"
+      ],
+      "prior_sha256": "1188e6b1adef857b4768818f3dcee9c0870e6866e3558be88ff0458e7eac4710"
+    },
+    {
+      "module": "C00RegisteredAdmission",
+      "source": "notes/c00-sharpness/C00RegisteredAdmission.lean",
+      "git_blob": "0e4cad637b2911674b13a91e344df9522786550b",
+      "source_sha256": "08a7a2f9643788388596dfc21b3d84a07ba35a8533eaedd5bfea4f7ee69214a0",
+      "bytes": 1042,
+      "imports": [
+        "C00RayAdmissible",
+        "C00BoundaryLower"
+      ],
+      "theorems": [
+        "VegaC00Sharp.original_ray_admissible"
+      ],
+      "prior_sha256": "08a7a2f9643788388596dfc21b3d84a07ba35a8533eaedd5bfea4f7ee69214a0"
+    },
+    {
+      "module": "RayUpper",
+      "source": "uniform/ray-upper/RayUpper.lean",
+      "git_blob": "bc0529623f4512693ab63563a06bcf5273e87e85",
+      "source_sha256": "3bb107bbeee7fec4c242a92d322cc3a5444c9fca4843599e8f2eb9523de18019",
+      "bytes": 19321,
+      "imports": [
+        "C00BoundaryLower",
+        "H1Bridge",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "theorems": [
+        "VegaRayUpper.left_attains",
+        "VegaRayUpper.right_attains",
+        "VegaRayUpper.same_at_switch",
+        "VegaRayUpper.original_ray_attains"
+      ],
+      "prior_sha256": "69faebf36e2034b1f10f384b9a3520bdb9d9a0e5577e85d3d760ba5dc07b2543"
+    },
+    {
+      "module": "RaySharpness",
+      "source": "notes/vega-uniform/RaySharpness.lean",
+      "git_blob": "2c74bd1291cdd1afb3ced9b2b17e6eef2a1dd354",
+      "source_sha256": "b52cce97329bc7947de868176ab0c00d212f0bf20666e2f061da2089107ffd02",
+      "bytes": 3022,
+      "imports": [
+        "RayUpper",
+        "C00RegisteredAdmission"
+      ],
+      "theorems": [
+        "VegaC00Sharp.original_cost_lower",
+        "VegaC00Sharp.original_ray_strict",
+        "VegaC00Sharp.sharp_under_strict_guards"
+      ],
+      "prior_sha256": "5ba8b3e7b1888968ca42f20c62562efcada9e76015a73befe34cc4b1f81abfd9"
+    },
+    {
+      "module": "C00RayIndependence",
+      "source": "notes/c00-sharpness/C00RayIndependence.lean",
+      "git_blob": "12ad711b2c3e053de788e691e00f28d9d1d6fd5d",
+      "source_sha256": "d5f613d50fbdc87ea174eec03aba1d8c26a631bdf0f116e7bbb4ca956eab588f",
+      "bytes": 2362,
+      "imports": [
+        "C00RayAdmissible"
+      ],
+      "theorems": [
+        "VegaPhysicalRay.exact_independent_mass"
+      ],
+      "prior_sha256": "d5f613d50fbdc87ea174eec03aba1d8c26a631bdf0f116e7bbb4ca956eab588f"
+    }
+  ],
+  "ray_predecessor": {
+    "run": 47652758048,
+    "artifact": 15996190138,
+    "bytes": 5829894,
+    "sha256": "92576bc05c29097cb325d74c2cf9ecd29c7c734f875928d07259a770fc8530de",
+    "name": "w113-ray-targeted-final-e776dabdc1514a6eedde56f883d9e05407574498",
+    "head": "e776dabdc1514a6eedde56f883d9e05407574498",
+    "workflow": ".github/workflows/w113-final-original-ray-and-tubes.yml",
+    "job": 146092280951,
+    "verified_selector_olean": "51ca54d58e92600549e1107478d3c05cfe4405fab472594c03869a561d0e488c"
+  }
+}
