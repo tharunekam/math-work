@@ -27,7 +27,8 @@ private theorem row_comm (a b : Slot) : row a b = row b a := by
   · subst b
     rfl
   simp only [row,if_neg h,if_neg (Ne.symm h)]
-  rw [or_comm (a.val = 156),max_comm a.val b.val,min_comm a.val b.val]
+  have c : (a.val = 156 ∨ b.val = 156) = (b.val = 156 ∨ a.val = 156) := propext or_comm
+  rw [c,max_comm a.val b.val,min_comm a.val b.val]
 
 private theorem row_lt (a b : Slot) : row a b < count 156 0 := by
   change row a b < 79
@@ -40,17 +41,19 @@ private theorem row_lt (a b : Slot) : row a b < count 156 0 := by
   omega
 
 private theorem row_zero (a b : Slot) : row a b = 0 ↔ a = b := by
-  by_cases eq : a = b
-  · simp [row,eq]
-  have ne : a.val ≠ b.val := fun h => eq (Fin.ext h)
-  simp only [row,if_neg eq,eq,iff_false]
-  split
-  · decide
-  · rename_i h
-    have ah := a.isLt
-    have bh := b.isLt
-    dsimp only
-    omega
+  constructor
+  · intro zero
+    by_contra ne
+    have neval : a.val ≠ b.val := fun h => ne (Fin.ext h)
+    unfold row at zero
+    rw [if_neg ne] at zero
+    split at zero
+    · omega
+    · have ah := a.isLt
+      have bh := b.isLt
+      omega
+  · rintro rfl
+    simp [row]
 
 private theorem sq_comm (a b : Plane) : sqDist a b = sqDist b a := by
   simp only [sqDist, dist_comm a b]

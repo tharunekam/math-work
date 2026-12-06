@@ -39,6 +39,37 @@ groups = {
         "RegularExceptionalModelsGeometry",
         "RegularExceptionalModels"
       ]
+    ],
+    [
+      "upstream",
+      "statements",
+      [
+        "OMAStatements.S_erdos_132"
+      ]
+    ],
+    [
+      "fleet",
+      "finite",
+      [
+        "ExtensionCensusCore",
+        "ExtensionCensusGeometry"
+      ]
+    ],
+    [
+      "evidence",
+      "finite",
+      [
+        "IndexedOctalEncoding",
+        "FinitePaletteCensus",
+        "PackedTriangle",
+        "EqualityPattern",
+        "ReindexedPattern",
+        "ThirteenWordOrbitCore",
+        "ThirteenOrbitRepresentatives",
+        "ThirteenOrbitGeometry",
+        "ThirteenOrbitRealization",
+        "ThirteenRegularRealization"
+      ]
     ]
   ]
 }
