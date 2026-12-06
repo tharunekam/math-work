@@ -33,8 +33,7 @@ assert hashlib.sha256((build/"census22-base.tar.gz").read_bytes()).hexdigest() =
 unpack(build/"census22-base.tar.gz",build)
 base = json.loads((build/"population22-base.json").read_bytes())
 assert base["worker"] == receipt["worker"] and base["compiler"] == version and base["exit_status"] == 0
-for folder, name in (("lean","Parity"),("lean","Orientation"),
-                     ("joins","DenseHalfIndex"),("boundary","CrossingWitness")):
+def compile_worker_module(folder, name):
     source = HERE.parent / folder / (name+".lean")
     dest = build/source.name
     if dest.exists():
@@ -42,6 +41,10 @@ for folder, name in (("lean","Parity"),("lean","Orientation"),
     else:
         shutil.copyfile(source,dest)
     stock.kernel(build,name)
+
+for folder, name in (("lean","Parity"),("lean","Orientation"),("joins","DenseHalfIndex"),
+                     ("boundary","CrossingWitness")):
+    compile_worker_module(folder, name)
 
 record = json.loads((HERE/"crossing-residuals.json").read_bytes())
 raw = (HERE/"crossing-residuals21.tsv").read_bytes()
@@ -58,6 +61,18 @@ for left,right,start,step in record["asymmetric_witnesses"]:
     rows.append((left,right,start,step))
     rows.append((right,left,89-(start+3*step),step))
 assert len(rows) == 8784
+mixed = json.loads((HERE / "paired-22-20.json").read_bytes())
+pairs20 = (HERE / "paired-22-20.tsv").read_bytes()
+assert hashlib.sha256(pairs20).hexdigest() == mixed["witnesses_sha256"]
+total20 = 0
+for line in pairs20.splitlines():
+    left, right, start, step = map(int, line.split())
+    assert left.bit_count() == 22 and right.bit_count() == 20
+    rows.append((left, right, start, step))
+    rows.append((right, left, 89-(start+3*step), step))
+    total20 += 1
+assert total20 == 3338 == mixed["coupled"]["both"]
+assert len(rows) == 15460
 assert len({(l,r) for l,r,_,_ in rows}) == len(rows)
 rows.sort()
 ns = "Erdos142Interval90.CrossingWitness"
@@ -93,13 +108,25 @@ module(root,groups,["open FourTermInterval FourTermInterval.Extrema",
     "    (front : mask s 0 45 = r.left) (back : mask (Erdos142Interval90.Orientation.reflect 90 s) 0 45 = r.right) : False :=",
     "  excludes_of_list checked listed free front back"])
 
+physical_axioms = stock.audit(build,"AuditPhysicalCrossings",
+    [("CrossingWitness",ns+".Witness.excludes"),(root,ns+".Original.checked"),(root,ns+".Original.no_selection")])
+physical = {"source":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"compiler":version,
+    "ordered_pairs":len(rows),"axioms":physical_axioms,"complete_domain_classification":False,"exit_status":0}
+(build/"physical-crossings-receipt.json").write_text(json.dumps(physical,indent=2)+"\n")
+print(json.dumps(physical),flush=True)
+for name in ("ThreeParityCases","CatalogueCNF","DenseSides","ExactPopulation"):
+    compile_worker_module("lean",name)
+compile_worker_module("joins","ContiguousPairs")
+
 aliases = ["CertifiedIndex.leaf", "CertifiedIndex.fork", "dense_of_index", "upper42_of_dense22"]
 audited = stock.audit(build,"AuditOriginalCrossings",
     [("DenseHalfIndex","Erdos142Interval90.DenseHalves."+n) for n in aliases]
+    + [("ContiguousPairs","Erdos142Interval90.ContiguousPairs."+n)
+       for n in ("Excluded.swap","upper_of_exact","upper40","upper41")]
     + [("CrossingWitness",ns+".Witness.excludes"),(root,ns+".Original.checked"),(root,ns+".Original.no_selection")])
 result = {"source": os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],
     "compiler":version,"base_artifact_id":archive["id"],"base_artifact_sha256":archive["sha256"],
-    "ordered_pairs":len(rows),"modules":groups,"original_classes":[[21,21,8768],[22,21,8],[21,22,8]],
+    "ordered_pairs":len(rows),"modules":groups,"original_classes":[[21,21,8768],[22,21,8],[21,22,8],[22,20,3338],[20,22,3338]],
     "axioms":audited,"exit_status":0,"unconditional_global_upper42":False}
 (build/"crossing-witnesses-receipt.json").write_text(json.dumps(result,indent=2)+"\n")
 print(json.dumps(result),flush=True)

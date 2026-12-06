@@ -1,4 +1,4 @@
-name: Verify all 8784 oriented residual crossings on 90 original sites
+name: Verify 15460 oriented crossing witnesses and the final two population reductions
 on:
   push:
     branches: [research/math-fleet/w382]
@@ -6,6 +6,8 @@ on:
       - '.github/workflows/w382-crossing-witness.yml'
       - 'research/math-fleet/workers/w382/boundary/CrossingWitness.lean'
       - 'research/math-fleet/workers/w382/joins/DenseHalfIndex.lean'
+      - 'research/math-fleet/workers/w382/joins/ContiguousPairs.lean'
+      - 'research/math-fleet/workers/w382/boundary/paired-22-20.*'
       - 'research/math-fleet/workers/w382/boundary/check_crossing_witnesses.py'
       - 'research/math-fleet/workers/w382/boundary/crossing-residuals*'
 permissions:
@@ -68,7 +70,10 @@ jobs:
             build/AllOriginalCrossings*
             build/CrossingWitness*
             build/DenseHalfIndex*
+            build/ContiguousPairs*
             build/AuditOriginalCrossings*
             build/crossing-witnesses-receipt.json
+            build/physical-crossings-receipt.json
+            build/AuditPhysicalCrossings*
             build/*.log
           retention-days: 30
