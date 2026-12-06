@@ -53,7 +53,7 @@ def forbidden_endpoints(row, pivot, candidates, order):
     return blocked, paths
 
 
-def replay(distance, source, plan, graph):
+def replay(distance, source, plan, graph, inspect=None):
     import re
     _, nodes, _ = read_bank(source)
     addresses = rows_of_addresses(source, plan)
@@ -87,6 +87,8 @@ def replay(distance, source, plan, graph):
                         if v < 2 and degree[v] >= 2 or degree[v] >= 3 and row[v] & high_or_mark)
         candidates = ((1 << order) - 1) & ~(row[x] | (1 << x) | saturated)
         blocked, (short, medium, long) = forbidden_endpoints(row, x, candidates, order)
+        if inspect is not None:
+            inspect(row, order, x, candidates, blocked)
         allowed = row[x] | (candidates & ~blocked)
         exterior = 21 - order
         stats["paths3"] += (short & candidates).bit_count()
