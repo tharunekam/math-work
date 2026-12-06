@@ -1,0 +1,76 @@
+name: Join the four-colour independent sets of all sparse ten-site graphs
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-ten/ten_sparse_join.cpp'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-ten/ten_sparse_atlas.py'
+      - '.github/workflows/w50-ten-site-sparse-atlas.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w50-ten-site-sparse-atlas
+  cancel-in-progress: false
+jobs:
+  families:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [0, 19, 38, 57, 76, 95]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-ten/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: base
+          repository: tharunekam/math-work
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: primary
+          repository: alonamit1729/planar-distance-sets
+          ref: f60293a1805d5574a842e128c09d9d1d884dc78c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /seven-distances/certificates/level5.jsonl
+      - name: Join every labelled four-colour independent-set model, retaining all residuals
+        shell: bash
+        env:
+          FIRST: ${{ matrix.first }}
+        run: |
+          set -euo pipefail
+          mkdir audit
+          source="base/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv"
+          echo "896a69a6ea5656afd626777fe93ea8d0ee627d71abfeddba020c6e11465fce4e  $source" | sha256sum -c -
+          awk '$2=="K" && $3>=4 && $3<=9 {print $3,$4}' "$source" > audit/four-kept-all.tsv
+          python driver/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-ten/ten_sparse_atlas.py audit primary/seven-distances/certificates/level5.jsonl | tee audit/atlas-counts.log
+          test "$(wc -l < audit/ten-marked-atlas.tsv)" -eq 111
+          g++ --version | tee audit/compiler.log
+          g++ -std=c++17 -O3 -g0 -o "$RUNNER_TEMP/join" driver/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-ten/ten_sparse_join.cpp
+          last=$(( FIRST+19 ))
+          if [ "$last" -gt 111 ]; then last=111; fi
+          for ((i=FIRST;i<last;i++)); do
+            "$RUNNER_TEMP/join" audit/four-kept-all.tsv audit/ten-marked-atlas.tsv "$i" "$((i+1))" audit/five-site-small-bans.tsv audit/residual- > "audit/graph-$i.log"
+            head -c 1800 "audit/graph-$i.log"
+            echo
+            gzip -n -9 "audit/residual-$i.txt"
+          done
+          (cd audit && sha256sum residual-*.txt.gz > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ten-site-sparse-shapes-${{ matrix.first }}
+          path: audit/
+          if-no-files-found: error
+          retention-days: 60
