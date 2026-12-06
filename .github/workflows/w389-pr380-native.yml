@@ -1,0 +1,115 @@
+name: Recompile all 30 Erdős 107 modules from clean research PR 380
+on:
+  push:
+    branches: [research/math-fleet/w389]
+    paths:
+      - .github/workflows/w389-pr380-native.yml
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: macos-15
+    timeout-minutes: 345
+    env:
+      SOURCE: 5061836c0c4ae55f53625adbc15712ae04ac9d95
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      PACKET: research/lefttosolve/erdos-107/anchored-seventeen
+    steps:
+      - name: Check out the immutable PR head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE }}
+          path: clean
+          persist-credentials: false
+          sparse-checkout: ${{ env.PACKET }}
+      - name: Check out the original native checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d08dc3775a276c8a12f137c4dcd04ba663e53c65
+          path: original
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w389/joint-parent
+      - name: Check out the exact Formal Conjectures dependency
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Match the original 30 source and compiler-output hashes
+        run: |
+          set -euo pipefail
+          test "$(git -C clean rev-parse HEAD)" = "$SOURCE"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C original rev-parse HEAD)" = d08dc3775a276c8a12f137c4dcd04ba663e53c65
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          mkdir -p result stage native
+          python3 "clean/$PACKET/verify.py" | tee result/clean-inputs.log
+          cp -R "clean/$PACKET/lean/." stage/
+          cp "clean/$PACKET/verification/complete-staging.json" stage/manifest.json
+          cp "clean/$PACKET/verification/package-pins.tsv" result/
+          printf '%s\n' "$SOURCE" "$FORMAL" "$MATHLIB" >result/commits.txt
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$archive"
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$archive" | shasum -a 256 -c
+          test "$(uname -m)" = arm64
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$PATH"
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Build the pinned Formal Conjectures imports
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$PATH"
+          mkdir -p formal/OMAReductions
+          cp stage/OMAReductions/R_Erdos107_erdos_107_R1.lean formal/OMAReductions/
+          if ! grep -Eq '^name[[:space:]]*=[[:space:]]*"OMAReductions"' formal/lakefile.toml; then
+            printf '\n[[lean_lib]]\nname = "OMAReductions"\n' >> formal/lakefile.toml
+          fi
+          (cd formal && lake build OMAReductions.R_Erdos107_erdos_107_R1) > result/import-build.log 2>&1
+          if ! (cd formal && lake env printenv LEAN_PATH) > result/lean-path.txt; then exit 1; fi
+      - name: Compile every Lean source from scratch and audit its declarations
+        run: |
+          set -euo pipefail
+          project="$PWD"
+          compiler="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean"
+          root="$project/stage"
+          out="$project/native"
+          checker="$project/original/research/math-fleet/workers/w389/joint-parent/aggregate_cases.py"
+          lean_path=$(cat result/lean-path.txt)
+          (cd formal && LEAN_PATH="$out:$lean_path" python3 -I -u "$checker" check "$root" "$out" "$compiler") 2>&1 | tee result/compile-console.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, os
+          old = json.loads((Path("clean") / os.environ["PACKET"] / "verification/integrated-receipt.json").read_bytes())
+          new = json.loads(Path("native/integrated-receipt.json").read_bytes())
+          assert len(new["modules"]) == 30 and new["all_accepted"]
+          assert new["modules"].keys() == old["modules"].keys()
+          assert all(r["accepted"] and r["exit"] == 0 and r["source_sha256"] == old["modules"][m]["source_sha256"] and r["axioms"] == old["modules"][m]["axioms"] for m,r in new["modules"].items())
+          assert sum(len(r["axioms"]) for r in new["modules"].values()) == 57
+          print("All 30 clean native compilations and 57 exact declaration audits match.")
+          PY
+      - name: Preserve the original native output of the clean replay
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w389-clean-pr380-${{ github.run_id }}
+          path: |
+            result/
+            native/
+          retention-days: 30
