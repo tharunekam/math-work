@@ -196,7 +196,7 @@ function positiveHalfPlanes(ineq,n){
   for(const r of ineq){const t=r.slice(0,n).reduce((a,v,j)=>a+v*x[j],0)-r[n]*den;if(!Number.isSafeInteger(t))throw Error('vertex overflow');if(den>0?t>0:t<0)return false;}return true;
  }return visit(0);
 }
-function localTropical(v,F,h,O,E,clauses){
+function localTropical(v,F,h,O,E,clauses,separateClauses=false){
  const mins=v.map((x,i)=>{const w=O[i+1]|E[i+1];return F[x]+(w?31-Math.clz32(w&-w):h);});
  const unknown=v.map((x,i)=>i).filter(i=>!(O[i+1]|E[i+1]));
  const n=unknown.length,groups=[];
@@ -208,6 +208,7 @@ function localTropical(v,F,h,O,E,clauses){
   }
   if(!automatic){if(!group.length)return false;groups.push(group);}
  }
+ if(separateClauses)return true;
  const initial=unknown.map((_,i)=>[...unknown.map((_,j)=>i===j?-1:0),0]);
  function visit(i,rows){if(i===groups.length)return true;
   for(const e of groups[i]){const a=[...rows,e];if(positiveHalfPlanes(a,n)&&visit(i+1,a))return true;}return false;
@@ -237,9 +238,9 @@ function tangentOK(state,h,options,U,V,turns,s){
   const ps=consistent(eq,h);if(!ps||!ps.some(p=>p!==0))return false;
  }return true;
 }
-function hybridBonus(speeds,D,[a,b],cap=256,maxH=8) {
+function hybridBonus(speeds,D,[a,b],cap=256,maxH=8,separateClauses=false,fixedMasks=null) {
  const s=[0,...speeds],n=s.length,padded=[...s];while(padded.length<6)padded.push(D+1);const F=Array.from({length:D+2},(_,g)=>Math.ceil(a*g/b));
- const options=possibleHoles(speeds,D),clauses=inequalities(speeds,D), tc=new Map();let front=[],ledger=[];
+ const options=possibleHoles(speeds,D),clauses=inequalities(speeds,separateClauses?Math.min(D,14*speeds[0]):D), tc=new Map();let front=[],ledger=[];
  for(let z=1;z<2**speeds.length;z++){
    const left=[0,...speeds.map((v,i)=>(z>>i)&1)];
    if(speeds.some((v,i)=>a*v%b===0&&left[i+1]))front.push([...left,...left]);
@@ -250,7 +251,7 @@ function hybridBonus(speeds,D,[a,b],cap=256,maxH=8) {
   const turns=Array.from({length:D+1},(_,g)=>s.map(t=>g<t?0:2**(F[t]+F[g-t]-F[g])));
   const next=[];let viable=0;
   for(const row of front){
-      const O=row.slice(0,n), E=row.slice(n),dummy=0;const k=speeds.map((x,i)=>{const w=O[i+1]|E[i+1];return w?(31-Math.clz32(w&-w)):(-h-1)}).join(',');if(!tc.has(k))tc.set(k,localTropical(speeds,F,h,O,E,clauses));if(!tc.get(k))continue;const P=highEval(1,O),T=highEval(3,E),U=highEval(2,O),V=highEval(4,E);if(!tangentOK(row,h,options,U,V,turns,s))continue;
+      const O=row.slice(0,n), E=row.slice(n),dummy=0;const k=speeds.map((x,i)=>{const w=O[i+1]|E[i+1];return w?(31-Math.clz32(w&-w)):(-h-1)}).join(',');if(!tc.has(k))tc.set(k,localTropical(speeds,F,h,O,E,clauses,separateClauses));if(!tc.get(k))continue;const P=highEval(1,O),T=highEval(3,E),U=highEval(2,O),V=highEval(4,E);if(!tangentOK(row,h,options,U,V,turns,s))continue;
       const equations=[];
       if(h<=13){
        for(let g=0;g<=D;g++){
@@ -267,6 +268,12 @@ function hybridBonus(speeds,D,[a,b],cap=256,maxH=8) {
        }
       }
 
+   if(fixedMasks){
+    for(const [column,mask] of [[0,fixedMasks[0]],[n,fixedMasks[1]]]){
+     const equation=Array(2*n+1).fill(0);equation[column]=1;
+     equation[2*n]=Number((mask>>BigInt(h))&BigInt(hiMask));equations.push(equation);
+    }
+   }
    const lifts=consistent(equations,h+1);
    if(lifts){viable++;for(const flag of lifts)next.push(row.map((v,i)=>v+(((flag>>i)&1)*2**h)));}
   }
@@ -332,7 +339,7 @@ function checkExtraBitAndHoles(){
  return {records,linearRows,holeRows};
 }
 
-module.exports={fifthByNineteen,hybridBonus,checkExtraBitAndHoles};
+module.exports={fifthByNineteen,hybridBonus,qphases,checkExtraBitAndHoles};
 if(require.main===module){
  const result=fifthByNineteen();result.independentChecks=checkExtraBitAndHoles();
  console.log(JSON.stringify(result));
