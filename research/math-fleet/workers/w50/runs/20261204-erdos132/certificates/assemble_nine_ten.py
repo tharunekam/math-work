@@ -155,7 +155,7 @@ def restore(record, dest, temp):
     return location
 
 
-def main(path, dest, packet, retained_join=False, eleven_deletion=False):
+def main(path, dest, packet, retained_join=False, eleven_deletion=False, eleven_diameter=False):
     release = json.loads(path.read_text())
     names = ["w50-realized-six-geometry", RETAINED_SLOT] if retained_join else NAMES
     records = {slot(r["name"]): r for r in release["artifacts"]}
@@ -186,14 +186,21 @@ def main(path, dest, packet, retained_join=False, eleven_deletion=False):
     public_modules = ("RetainedSixPublicClassification", "RetainedSixPublicIsolated")
     geometry = ("RetainedJoinedGeometry",) if retained_join else ("RetainedRootAssembly", "NineTenComplete")
     modules = public_modules + geometry
-    if eleven_deletion:
+    if eleven_deletion or eleven_diameter:
         if retained_join:
             raise ValueError("eleven-site deletion requires the unconditional nine/ten release")
         modules += ("OddRareMass", "ElevenDeletion")
-    for name in modules:
-        source = dest/(name+".lean")
-        origin = packet/"finite" if name == "OddRareMass" else packet/"certificates/integration"
-        shutil.copyfile(origin/source.name, source)
+    to_check = [(packet/"finite" if name == "OddRareMass" else packet/"certificates/integration") / (name+".lean") for name in modules]
+    if eleven_diameter:
+        import sys
+        sys.path.insert(0, str(packet/"checks"))
+        from order_proof_modules import order
+        checked = {Path(key).stem for key in shared if "/" not in key}
+        to_check += order(packet, ["ElevenDiameterCore"], checked | set(modules))
+    for input_source in to_check:
+        name = input_source.stem
+        source = dest/input_source.name
+        shutil.copyfile(input_source, source)
         log = dest/(name+".log")
         cmd = ["lean", "-j1", "-o", name+".olean", source.name]
         print("+", *cmd, "\nsource SHA256", digest(source), flush=True)
@@ -215,5 +222,6 @@ if __name__ == "__main__":
         parser.add_argument(name, type=Path)
     parser.add_argument("--retained-join", action="store_true", help="compile the geometric specialization using exactly its two verified bundles")
     parser.add_argument("--eleven-deletion", action="store_true", help="check the eleven-site necessary conditions using the unconditional ten-site theorem")
+    parser.add_argument("--eleven-diameter", action="store_true", help="derive the six-site four-distance core for every possible eleven-site exception")
     options = parser.parse_args()
-    main(options.release, options.output, options.packet.resolve(), options.retained_join, options.eleven_deletion)
+    main(options.release, options.output, options.packet.resolve(), options.retained_join, options.eleven_deletion, options.eleven_diameter)
