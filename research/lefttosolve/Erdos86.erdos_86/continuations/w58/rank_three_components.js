@@ -58,12 +58,20 @@ function joins(a,b,i,j){
   return !((u.O&v.O)||(u.Z&v.O)||(v.Z&u.O));
 }
 function scan(n){
-  const R=[0,1,2].map(i=>rows(n,i));const counts={rows:R[0].length,pairs:0,valid:0,arcs:0,nonarcs:0,legalTriples:0,tripleArcs:0};
+  const R=[0,1,2].map(i=>rows(n,i));const counts={rows:R[0].length,pairs:0,valid:0,squareFreePairs:0,defectCounts:{},arcs:0,nonarcs:0,legalTriples:0,tripleArcs:0};
   const ok01=R[0].map(()=>[]),ok12=R[1].map(()=>[]),ok02=R[0].map(()=>new Uint8Array(R[2].length));
   for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){
     for(let u=0;u<R[i].length;u++)for(let v=0;v<R[j].length;v++){
       const a=R[i][u],b=R[j][v];
-      counts.pairs++;if(!joins(a,b,i,j))continue;counts.valid++;
+      counts.pairs++;
+      const p=a.flags[j],q=b.flags[i];
+      if(!(p.O&q.O)){
+        counts.squareFreePairs++;
+        const roots=pop((p.Z&q.O)|(q.Z&p.O)), units=8*roots/(1<<n);
+        assert.ok([0,1,2,4].includes(units));
+        counts.defectCounts[units]=(counts.defectCounts[units]||0)+1;
+      }
+      if(!joins(a,b,i,j))continue;counts.valid++;
       if(i===0&&j===1)ok01[u].push(v);
       if(i===0&&j===2)ok02[u][v]=1;
       if(i===1&&j===2)ok12[u].push(v);
@@ -152,6 +160,25 @@ function twoQuarterCheck(){
   assert.ok(checks>0);return checks;
 }
 
+function componentCosts(){
+  let masks=0,min4=Infinity,rankLabels=0,least=Infinity;
+  for(let code=0;code<729;code++){
+    const indeg=[0,0,0,0],out=[0,0,0,0]; let a=code;
+    for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+      const v=a%3;a=Math.floor(a/3);
+      if(v===1){out[i]++;indeg[j]++;}if(v===2){out[j]++;indeg[i]++;}
+    }
+    if(indeg.some(x=>!(x&1)))continue;
+    const cost=out.reduce((s,d)=>s+(3-d)**2,0);assert.ok(cost>=12);masks++;min4=Math.min(min4,cost);
+  }
+  for(let b=1;b<=15;b++)for(let c=b+1;c<=15;c++){
+    const all=Array.from({length:15},(_,j)=>(3-(1-parity((j+1)&b))-(1-parity((j+1)&c)))**2);
+    for(let i=0;i<15;i++)for(let j=i+1;j<15;j++){
+      const cost=all.reduce((s,z)=>s+z,0)-all[i]-all[j];assert.ok(cost>=53);least=Math.min(least,cost);rankLabels++;
+    }
+  }
+  return {oddIndegreeOrientations:masks,minimumFourCost:min4,rankLabels,minimumThirteenCost:least};
+}
 const reports=[scan(4),scan(5)];
 const branches={};
 function partition(total,budget,ones,high) {
@@ -165,4 +192,4 @@ for(let s=11;s<=16;s++){
 }
 const mixed13=branches[13].filter(t=>t.length<=12);assert.equal(mixed13.length,1);assert.equal(mixed13[0].filter(k=>k===2).length,1);
 const mixed14=branches[14].filter(t=>t.length<=13);assert.equal(mixed14.length,1);assert.equal(mixed14[0].filter(k=>k===2).length,1);
-console.log(JSON.stringify({dimensions:[4,5],reports,budgetProfiles:branches,quarterTriples:twoQuarterCheck(),nineCube:paddedNine()},null,2));
+console.log(JSON.stringify({dimensions:[4,5],reports,budgetProfiles:branches,quarterTriples:twoQuarterCheck(),nineCube:paddedNine(),componentCosts:componentCosts()},null,2));

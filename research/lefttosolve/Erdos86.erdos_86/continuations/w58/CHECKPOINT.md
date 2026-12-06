@@ -1,3 +1,11 @@
+## Exact four-bit common-sketch class and parallel-edge defects, 09:30 UTC
+
+The [common-sketch theorem](rank_three_common_four.md) proves that three private probes inside a common four-bit sketch permit at most 5/4 total positive surplus. The bound is attained. In Q10 the exact maximum under these two constraints is 3,200 edges. The [exact solver](rank_three_common_four.json) exhausted 35 mixed orbits and both pure label-set orbits.
+
+A [thirteen-facet obstruction](rank_three_fourteen_defects.md) proves that any graph attaining the remaining unrestricted private-rank-three 7/4 surplus has between two and four direction pairs supporting two-parallel-edge squares. Removing any one direction leaves a defective pair. Their total defect is between 1/4 and 1/2. The rank-three computation also checks the local defect values on 556,416 square-free five-cube row pairs. The new nine-cube Lean source constructs the 1,472-edge witness and awaits pinned checking after its eight-cube prerequisite.
+
+A separate [coordinate-face construction](coordinate_face_homogenization.md) handles larger tagged cubes, up to half the logarithm of L, on faces with at least L³(log L)^6 free axes and at most m/64 further affine equations. Its exact [replay](coordinate_face_homogenization.json) includes 15,600 support counts and 66,460 box bounds. The smooth acceptance construction below gives the smaller face threshold for slowly growing tags.
+
 ## A sharp nine-dimensional rank-three bound, 09:18 UTC
 
 The [exceptional-coset argument](rank_three_components.md) reduces the dimension-independent upper bound on total rank-three surplus from 15/8 to 7/4. With one direction of density 3/4 the bound is 3/2, and with two it is 5/4. In the nine-cube the exact maximum with three private linear parity probes per direction is 1,472 edges. Its [independent replay](rank_three_components.json) checked all 4,608 faces of the explicit construction and 2,342,400 legal five-cube triples in the row-space argument. These are mathematical and computational results; their main upper bound has not been kernel-checked.
