@@ -1,4 +1,4 @@
-name: W388 canonical near-linear primorial to general Jacobsthal implication
+name: W388 canonical near-linear primorial to general Jacobsthal equivalence
 on:
   push:
     branches: [verification/w388-wheel-residue-gaps-20261205]
@@ -42,8 +42,8 @@ jobs:
           cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/PrimeCompression.lean formal/
           cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/analytic/*.lean formal/
           cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/analytic/check_kernel_audits.py result/
-          cp formal/{PrimeCompression,AdmissibleIncrement,PowerGrid,NearLinear}.lean result/
-          (cd formal && sha256sum PrimeCompression.lean AdmissibleIncrement.lean PowerGrid.lean NearLinear.lean FormalConjectures/ErdosProblems/{687,970}.lean) >result/sources.sha256
+          cp formal/{PrimeCompression,AdmissibleIncrement,PowerGrid,NearLinear,Converse}.lean result/
+          (cd formal && sha256sum PrimeCompression.lean AdmissibleIncrement.lean PowerGrid.lean NearLinear.lean Converse.lean FormalConjectures/ErdosProblems/{687,970}.lean) >result/sources.sha256
       - name: Restore the exact Lean and Mathlib dependencies
         run: |
           set -euo pipefail
@@ -73,7 +73,7 @@ jobs:
           lake build 'FormalConjectures.ErdosProblems.«687»' 'FormalConjectures.ErdosProblems.«970»' >../result/prerequisite-build.log 2>&1
           lib="$PWD/.lake/build/lib/lean"
           status=0
-          for m in AdmissibleIncrement PrimeCompression PowerGrid NearLinear; do
+          for m in AdmissibleIncrement PrimeCompression PowerGrid NearLinear Converse; do
             echo "lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o $lib/$m.olean $m.lean" >"../result/$m.command"
             rc=0
             lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o "$lib/$m.olean" "$m.lean" >"../result/$m.log" 2>&1 || rc=$?
