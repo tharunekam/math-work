@@ -539,3 +539,7 @@ FourFacetGeometry derives a common moving axis for every valid four-facet by a p
 ### Sharp localization of disjoint empty squares
 
 With vertex incidence cap B, two empty squares on disjoint axis pairs imply that some such pair spans at most B+2 directions. This is sharp for every B≥3. Holding one square fixed yields B+3, also sharp. Thus the global incidence-two classification needs only the four-cube exclusion. The proof, equality case and examples accompany three Lean sources, which await pinned checking. The replay covered 31,834 capped four-cube families, and the geometric facet replay checked all ten four-facets of Q5. Neither checkpoint changes the upstream root proof.
+
+### Signed outmap multiplicity
+
+For any cube graph, a persistent density above one half requires exponential imbalance between the two input shores in some fiber of the parity outmap. The note gives a finite directional entropy bound. For square-free graphs with absolute signed imbalance at most one in every output, the maximum in every real weighted direction agrees exactly with the separating-outmap maximum. The executable checked all 4,114 cube graphs through dimension three, 39 exact weighted maxima and 22,884 signed-tail inequalities. The graph-maximum proof extends previously kernel-verified attainment; the newly written signed-fiber wrapper awaits its first pinned check.
