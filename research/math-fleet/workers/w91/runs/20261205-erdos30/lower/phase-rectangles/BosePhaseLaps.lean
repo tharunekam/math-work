@@ -75,7 +75,10 @@ theorem dot_form (t n : F) (s : State F) (i : ℕ) :
   | zero => simp [dot,form,atTime,states]
   | succ i ih =>
     have hstep : atTime t n s (i+1) = atTime t n (step t n s) i := by
-      simpa only [Nat.one_add,Nat.succ_eq_add_one] using atTime_add t n s 1 i
+      have hone : atTime t n s 1 = step t n s := by
+        rcases s with ⟨u, v⟩
+        rfl
+      simpa only [Nat.one_add, Nat.succ_eq_add_one, hone] using atTime_add t n s 1 i
     calc
       dot (form t n (i+1)) s = dot (form t n i) (step t n s) := by
         simp only [form,dot,nextForm,step]
