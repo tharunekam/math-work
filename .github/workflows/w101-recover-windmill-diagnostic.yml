@@ -1,0 +1,24 @@
+name: W101 recover exact shared windmill dependency diagnostic
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-recover-windmill-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 4
+    steps:
+      - name: Read the original five-kilobyte checker artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          f="$RUNNER_TEMP/high-windmill-result.zip"
+          gh api repos/tharunekam/math-work/actions/artifacts/16002678929/zip > "$f"
+          echo "de6f50f44b052493dd750aff7ff09906000dc4bd8f6485452f6c376f2a929eaf  $f" | sha256sum --check
+          unzip -Z1 "$f"
+          unzip -p "$f" shared-kernel.log
