@@ -1,0 +1,58 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "2da0aeeda2a469462cbd3cd96e533e7a2a4965f1",
+  "source_commit": "77d2ad11e3f8b8a54ca15b1e26f37bb280d1cbad",
+  "run_id": "47556062345",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyAugmentedPuncture",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/AugmentedPuncture.lean",
+      "sha256": "27f93e3c1ca4e85f9baa1869944b189f099a1724412e7e3f0d20238d10bc5f5d",
+      "bytes": 11239,
+      "axiom_audit": {
+        "Erdos165.AugmentedPuncture.augment_triangleFree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.AugmentedPuncture.augmented_puncture_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.AugmentedPuncture.augmented_puncture_rank_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyAugmentedPuncture.olean",
+        "RamseyAugmentedPuncture.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 0,
+  "compiler_log_sha256": "b5d1f20645c3710d8ab3b315473034d94af66fe1200c30cf7db720e38f0c37b4"
+}
