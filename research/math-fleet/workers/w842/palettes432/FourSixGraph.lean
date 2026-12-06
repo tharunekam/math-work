@@ -19,9 +19,12 @@ theorem layout_join {n k m l : Nat} (h : Layout n k) (h' : Layout m l) :
 /-- A block of order at most six has no surviving seven- or eight-point piece. -/
 theorem small_layout {n k : Nat} (h : Spec n k) (small : n≤6) : Layout n k := by
   obtain ⟨a,b,e,d,cap,eq⟩ := h
+  have he : e = 0 := by omega
+  have hd : d = 0 := by omega
+  subst e
+  subst d
   refine ⟨a,b,by omega,?_⟩
-  unfold triangle
-  omega
+  simpa [triangle] using eq
 
 private theorem refine_block {n k : Nat} (h : Nonempty (Pattern (Fin n) (Fin k)))
     (small : n≤6) : Indexed.Realized Layout n k := by

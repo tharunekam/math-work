@@ -33,12 +33,12 @@ private theorem monochrome_triple : Indexed.Realized Layout 3 1 := by
     · intro mem
       have big : 2≤S.card := by
         by_contra h
-        simpa [pal,h] using mem
+        simp [pal,h] at mem
       obtain ⟨u,hu,v,hv,ne⟩ := Finset.one_lt_card.mp big
       exact ⟨u,hu,v,hv,ne,congrArg some (Subsingleton.elim (0 : Fin 1) z)⟩
     · rintro ⟨u,hu,v,hv,ne,_⟩
       have big : 2≤S.card := Finset.one_lt_card.mpr ⟨u,hu,v,hv,ne⟩
-      simp [pal,big]
+      simpa only [pal, if_pos big] using (Finset.mem_univ z)
   · simp [pal]
   · intro S
     have size : S.card≤3 := by simpa using Finset.card_le_univ S
