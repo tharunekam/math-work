@@ -1,0 +1,48 @@
+{
+  "checked_utc": "2026-12-06T22:00:53.418111+00:00",
+  "canonical_checker": "1de1860775096b64aa201a05483e73a5b8309d61",
+  "results": {
+    "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.H1.lean": {
+      "command": [
+        "python",
+        "-I",
+        "-X",
+        "utf8",
+        "tools/lint.py",
+        "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.H1.lean",
+        "data/catalog.json"
+      ],
+      "stdout": "{\"file\": \"proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.H1.lean\", \"type\": \"step\", \"problem\": \"Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.H1\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H4_R1_H2_R1_H1_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H4_R1_H2_R1_H1_R1.H1\", \"prerequisite\": \"reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.lean\", \"needsReduction\": \"Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1\"}\n",
+      "stderr": "",
+      "exit": 0
+    },
+    "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.H2.lean": {
+      "command": [
+        "python",
+        "-I",
+        "-X",
+        "utf8",
+        "tools/lint.py",
+        "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.H2.lean",
+        "data/catalog.json"
+      ],
+      "stdout": "{\"file\": \"proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.H2.lean\", \"type\": \"step\", \"problem\": \"Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.H2\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H4_R1_H2_R1_H1_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H4_R1_H2_R1_H1_R1.H2\", \"prerequisite\": \"reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.lean\", \"needsReduction\": \"Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1\"}\n",
+      "stderr": "",
+      "exit": 0
+    },
+    "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.lean": {
+      "command": [
+        "python",
+        "-I",
+        "-X",
+        "utf8",
+        "tools/lint.py",
+        "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.lean",
+        "data/catalog.json"
+      ],
+      "stdout": "{\"file\": \"reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1.lean\", \"type\": \"reduction\", \"problem\": \"Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1.R1\", \"hypotheses\": [\"\u2200 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (a b : V),\\n    G.Connected \u2192 G.dist a b = 6 \u2192 Fintype.card V \u2264 21 \u2192\\n    (\u2200 v, 2 \u2264 G.degree v) \u2192 (\u2200 v, v \u2260 a \u2192 v \u2260 b \u2192 3 \u2264 G.degree v) \u2192\\n    G.degree a \u2264 2 \u2192 G.degree b \u2264 2 \u2192\\n    (\u2200 c, G.Adj a c \u2228 G.Adj b c \u2192 G.degree c = 3) \u2192\\n    (\u2203 xs : List V, xs.length = 12 \u2227 xs.Nodup \u2227 xs.take 2 = [a,b] \u2227 \u2200 e \u2208 ([(2,0),(3,2),(4,3),(5,4),(6,1),(6,5),(7,0),(8,1),(9,4),(10,7),(11,2)] : List (\u2115 \u00d7 \u2115)), G.Adj ((xs[e.1]?).getD a) ((xs[e.2]?).getD a)) \u2192\\n    \u2203 k : \u2115, 2 \u2264 k \u2227 cycleGraph (2^k) \u2291 G\", \"\u2200 (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (a b : V),\\n    G.Connected \u2192 G.dist a b = 6 \u2192 Fintype.card V \u2264 21 \u2192\\n    (\u2200 v, 2 \u2264 G.degree v) \u2192 (\u2200 v, v \u2260 a \u2192 v \u2260 b \u2192 3 \u2264 G.degree v) \u2192\\n    G.degree a \u2264 2 \u2192 G.degree b \u2264 2 \u2192\\n    (\u2200 c, G.Adj a c \u2228 G.Adj b c \u2192 G.degree c = 3) \u2192\\n    (\u00ac (\u2203 xs : List V, xs.length = 12 \u2227 xs.Nodup \u2227 xs.take 2 = [a,b] \u2227 \u2200 e \u2208 ([(2,0),(3,2),(4,3),(5,4),(6,1),(6,5),(7,0),(8,1),(9,4),(10,7),(11,2)] : List (\u2115 \u00d7 \u2115)), G.Adj ((xs[e.1]?).getD a) ((xs[e.2]?).getD a))) \u2192\\n    \u2203 k : \u2115, 2 \u2264 k \u2227 cycleGraph (2^k) \u2291 G\"], \"module\": \"OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H4_R1_H2_R1_H1_R1\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H4_R1_H2_R1_H1_R1.main\", \"imports\": \"OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H4_R1_H2_R1\", \"errors\": [], \"target\": \"OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1_H1_R1_H4_R1_H2_R1.H1\", \"prerequisite\": \"reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.lean\", \"needsReduction\": \"Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1\"}\n",
+      "stderr": "",
+      "exit": 0
+    }
+  }
+}
