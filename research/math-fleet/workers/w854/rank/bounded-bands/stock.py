@@ -49,7 +49,7 @@ elif mode == "check":
     sys.exit(0 if rc == 0 and verdict.get("verdict")=="accepted" and verdict.get("ok") else 1)
 elif mode == "finish":
     keep = {p.name:p.read_text(encoding="utf8",errors="replace") for p in out.iterdir()
-            if p.is_file() and p.name not in {"cache.log"} and p.stat().st_size<1000000}
+            if p.is_file() and p.name not in {"cache.log"}}
     pilot.preserve("bounded-bands-stock",{"proof":proof,"files":keep})
 else:
     raise ValueError(mode)

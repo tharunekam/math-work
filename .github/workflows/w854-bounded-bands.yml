@@ -1,0 +1,162 @@
+name: Check all four A247824 forward slopes with bounded prime bands in the original 6G scope
+on:
+  push:
+    branches: [research/math-fleet/w854]
+    paths:
+      - .github/workflows/w854-bounded-bands.yml
+      - research/math-fleet/workers/w854/rank/bounded-bands/size-and-scope.json
+      - research/math-fleet/workers/w854/rank/bounded-bands/modules.json
+permissions:
+  contents: write
+  actions: write
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      WORKER: research/math-fleet/workers/w854
+      PROOF: proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
+      OMA_FC: ${{ github.workspace }}/formal
+      ELAN_HOME: ${{ github.workspace }}/elan
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      CHECK_MEM: '6G'
+      PYTHONUTF8: "1"
+      BASE: da357ed8b6655481d90960969bd376caa516496b
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Preserve exact checked source bytes
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w854/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/OeisA247824.conjecture_2.R2.lean
+            /reductions/OeisA247824.conjecture_2.R2.H2.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Stage the exact registered proof on a clean canonical base
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git hash-object canonical/reductions/OeisA247824.conjecture_2.R2.H2.R1.lean)" = 3587af24ceed961c4b95d19f214bbf089f3fa1bb
+          expected=$(jq -re .source_sha256 "work/$WORKER/rank/bounded-bands/size-and-scope.json")
+          echo "$expected  work/$WORKER/rank/bounded-bands/$PROOF" | sha256sum --check
+          git -C canonical sparse-checkout add "/$PROOF"
+          test ! -e "canonical/$PROOF"
+          mkdir -p canonical/proofs
+          cp "work/$WORKER/rank/bounded-bands/$PROOF" canonical/proofs/
+          cd canonical
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
+          git diff --cached --check
+          test "$(git diff --cached --name-only)" = proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
+          git commit -qm 'Certify the four forward slopes for OEIS A247824'
+          git rev-parse HEAD > ../results/clean-commit.txt
+          git cat-file commit HEAD > ../results/clean.commit
+          git checkout --quiet --detach "$BASE"
+          test ! -e "$PROOF"
+          git diff --exit-code
+          mkdir -p statements
+      - name: Reuse the canonical bubblewrap setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v bwrap > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap > /dev/null; }
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --unshare-all --die-with-parent --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \
+            --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp /usr/bin/true
+          mkdir -p "$BC"
+          free -m > results/memory-before.txt
+          df -h > results/disk-before.txt
+      - name: Install the authenticated Elan launcher for Ubuntu
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+      - name: Install the catalog Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+          lake build FormalConjectures/OEIS/247824.lean 2>&1 | tee ../results/formal-build.log
+          test -s .lake/build/lib/lean/FormalConjectures/OEIS/247824.olean
+      - name: Build the exact enrolled parent library and retain its olean hash
+        shell: bash
+        run: python3 -X utf8 work/"$WORKER"/tools/prewarm.py
+      - name: Preserve the exact source and warmed prerequisites before stock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I work/"$WORKER"/rank/bounded-bands/stock.py precheck
+      - name: Check the clean commit under the unmodified canonical memory scope
+        run: |
+          date -u +'%Y-%m-%d %H:%M:%S UTC' > results/stock-start.txt
+          python3 -I work/"$WORKER"/rank/bounded-bands/stock.py check
+      - name: Preserve the scope journal and any original checker verdict
+        if: always() && hashFiles('results/stock-start.txt') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo journalctl -b --since "$(cat results/stock-start.txt)" --no-pager \
+            --grep='oom-kill|OOM kill|Out of memory|Killed process|Memory cgroup out of memory|memory limit|peak memory' \
+            > results/stock-memory-journal.txt || true
+          free -m > results/memory-after.txt
+          python3 -I work/"$WORKER"/rank/bounded-bands/stock.py finish
+      - name: Check each bounded dependency and the exact registered root in serial Lean processes
+        if: ${{ !cancelled() && hashFiles('results/stock-start.txt') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I "work/$WORKER/rank/bounded-bands/check_modules.py"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w854-bounded-prime-bands-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
