@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g19-signed-minors-20261206t0241z",
-  "generation": 19,
+  "run_id": "w121-erdos165-g20-private-signing-20261206t0340z",
+  "generation": 20,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Resume exact Erdős 165. The arbitrary signed split cycle-space quotient, odd binary circuit selector and linear representative obstruction extend previous independent-reference certificates. Seek deletion-critical control of compressed candidate cycle spaces or a rank-preserving signed split. Inspect 47600204243 and outstanding prior jobs. Preserve H2/H3 signed filings, no duplicate.",
-  "checkpointed_at": "2026-12-06T02:51:09Z",
+  "next_action": "Resume exact Erdős 165; investigate pairwise private signing geometry for candidate cycle spaces of deletion-critical graphs and relative affine-fiber bounds, not unrestricted occupancy. Brouwer's essential-cover rank inequality is known and credited. Inspect 47605389148, 47600204243 and earlier queued jobs. Preserve H2/H3 signed filings, no duplicate.",
+  "checkpointed_at": "2026-12-06T03:52:53Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -1276,14 +1276,95 @@
         47573705870,
         47600204243
       ]
+    },
+    "private_signing_geometry": {
+      "scope": "Mathematical proof of relative conditional union bound and private-signing pair quotient theorem; application of known Brouwer essential-cover rank inequality to trace components and private graph-edge coordinates. Independent of occupancy. No asymptotic equivalent or literature priority claim.",
+      "proof_note": {
+        "commit": "9a17867e4b49553613b874da032b10d5048d676d",
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/PrivateSigning.md"
+      },
+      "lean_candidate": {
+        "commit": "187dd7f13b8c799963ae04d0d194c9ca97678dac",
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/PrivateSigning.lean",
+        "sha256": "b11279f223b57d2e949f69cd1b829e20192a849b934a1f201cd48190b73d6733"
+      },
+      "audit": {
+        "source_commit": "7cab04b7cf119cc32379f05af40d88c77454eca5",
+        "result_commit": "9338f4643c4c3960dd05e12bfb613358adcd44c8",
+        "families": 33687,
+        "minimalCovers": 65,
+        "rankChecks": 2385357,
+        "relativeDeletionChecks": 666634,
+        "conditionalFiberChecks": 356831,
+        "pairSelectors": 65446,
+        "pairVectorChecks": 105656,
+        "traceFamilies": 32902,
+        "minimalTraceCovers": 19,
+        "traceDeletionChecks": 105,
+        "strictExampleSafeSignings": 40,
+        "passed": true,
+        "limits": "Exhaustive all nonzero subspace families in dimension <=3, sampled higher dimensions, exhaustive trace families on <=4 vertices. Abstract strict example, not graph realization. No asymptotic inference."
+      },
+      "checker_request": "a6ba6247dfa878112b8d0c26f933a001d09df004",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47605389148",
+      "lean_status": "Queued; seven printed declarations. No local Lean. Perturbation and pair span formalization submitted for strict pinned research replay; dimension counts and graph applications mathematical only."
+    },
+    "publication_readback_20261206t0352z": {
+      "operations_revision": 2959,
+      "legacy_revision": 1747,
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "404 on main",
+        "fork_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_job": 145597802428,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "404 on main",
+        "fork_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_job": 145581326891,
+        "conclusion": "success"
+      },
+      "signed_manifest_review": "Immutable W127 signed manifest read, previously verified SSHSIG; both actual archive and fork blobs match.",
+      "live_earliest": "Both leaf pages, submission APIs and exact all-author earliest URLs inaccessible independently.",
+      "upstream_pr_search": "Fresh upstream/fork exact H2/H3 search found no exact PR; related reductions only. Root search found known variants and generic batches; incomplete comprehensive current census.",
+      "root_status": "Root public card open; current literature search no full result.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "prior_replay": {
+        "run": 47573705870,
+        "job": 145842117239,
+        "conclusion": "success",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "details": "Actual compiler logs inspected; all printed SignedPartialSplitting, SplitHallCapacity and SplitHallAttainment declarations use only permitted axioms. Archive queued."
+      },
+      "queued": [
+        47594839299,
+        47588936261,
+        47584183604,
+        47578863061,
+        47600204243,
+        47605389148
+      ]
     }
   },
   "lease_claim": {
-    "generation": 19,
-    "run_id": "w121-erdos165-g19-signed-minors-20261206t0241z",
-    "previous_generation": 18,
-    "operation": "Exact registry blob compare-and-swap; claim independently read back at revision 2922; legacy revision 1747 no matching root.",
-    "claim_commit": "b8c250698f6364fa9e8946533b4634af1397a2fa",
-    "latest_revision_observed": 2925
+    "generation": 20,
+    "run_id": "w121-erdos165-g20-private-signing-20261206t0340z",
+    "previous_generation": 19,
+    "operation": "Exact registry blob compare-and-swap; claim read back at revision 2952, legacy revision 1747 no matching root.",
+    "claim_commit": "a9ac2ebabc39d9ee8c2ab669d88d78314d4b88c7",
+    "latest_revision_observed": 2959
   }
 }
