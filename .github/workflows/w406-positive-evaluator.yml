@@ -1,0 +1,80 @@
+name: Diagnose the finite prime-43 positive evaluator under the stock imports
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths:
+      - .github/workflows/w406-positive-evaluator.yml
+      - research/math-fleet/workers/w406/positive/evaluator/*
+permissions:
+  contents: read
+jobs:
+  evaluator:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    env:
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      ELAN_HOME: ${{ github.workspace }}/elan
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w406/positive/evaluator/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the shared official signed queue during checker setup
+        continue-on-error: true
+        run: |
+          mkdir -p results
+          python3 work/research/math-fleet/workers/w406/positive/evaluator/read_signed_priority.py
+          cat results/signed-priority.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Install Lean 4.33.1 and read the pinned Mathlib cache
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lake exe cache get > ../results/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+      - name: Compare the same closed node under the original and stock import environments
+        run: |
+          set -uo pipefail
+          cd formal
+          status=0
+          for probe in FromStd FromMathlib; do
+            cp "../work/research/math-fleet/workers/w406/positive/evaluator/$probe.lean" "$probe.lean"
+            sha256sum "$probe.lean" | tee -a ../results/source-sha256.txt
+            timeout 480 lake env lean "$probe.lean" > "../results/$probe.log" 2>&1
+            code=$?
+            echo "$code" > "../results/$probe.exit"
+            cat "../results/$probe.log"
+            if [ "$code" != 0 ]; then status=1; fi
+          done
+          exit "$status"
+      - name: Retain both full error traces and the live queue response
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-positive-evaluator-${{ github.run_id }}
+          path: |
+            results/*.log
+            !results/cache.log
+            results/*.exit
+            results/*.txt
+            results/*.json
+          if-no-files-found: warn
