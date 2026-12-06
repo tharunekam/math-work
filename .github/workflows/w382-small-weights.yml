@@ -1,0 +1,52 @@
+name: Prove 5,247 original 90-site cases with reduced integer coefficients
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-small-weights.yml'
+      - 'research/math-fleet/workers/w382/forest/check_small_domains.py'
+      - 'research/math-fleet/workers/w382/forest/small-weights21.jsonl'
+      - 'research/math-fleet/workers/w382/forest/small-domains21.tsv'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w382-small-weights21
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/extrema
+      - name: Reproduce the reduced certificates and every accepted assignment
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node research/math-fleet/workers/w382/forest/check_small_weights.mjs
+      - name: Verify the original Linux compiler and check the 90-site implications
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          python3 research/math-fleet/workers/w382/forest/check_small_domains.py result "$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: small-weights-21-${{ github.sha }}
+          path: |
+            result/build/SmallDomain21*
+            result/build/AuditSmallDomain21*
+            result/build/small-domain21-receipt.json
+          retention-days: 30
