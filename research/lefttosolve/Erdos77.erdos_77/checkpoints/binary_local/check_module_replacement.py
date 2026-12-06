@@ -13,6 +13,9 @@ MODULES = {
     "RamseyModuleInduced": 1,
     "RamseyModuleScale": 3,
     "RamseyModuleDistinguish": 1,
+    "RamseyModuleAnchors": 1,
+    "RamseyModuleRowDistance": 2,
+    "RamseyModuleAverage": 3,
     "RamseyCriticalRows": 3,
     "BinaryFibers": 4,
     "RamseyCubeWalk": 2,
@@ -32,6 +35,7 @@ MODULES = {
     "RamseyPivotThreshold": 3,
     "RamseyNativeThreshold": 3,
     "RamseyModuleMixed": 3,
+    "RamseyModuleWitnesses": 3,
     "RamseyModuleColor": 2,
     "RamseyTwinTree": 4,
     "RamseyModuleTree": 2
