@@ -1,0 +1,61 @@
+name: Check logarithmic rare-height bounds using the arithmetic progression PNT
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-progression-growth.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PrimeProgressionGrowth.lean
+permissions:
+  contents: read
+jobs:
+  growth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: AlexKontorovich/PrimeNumberTheoremAnd
+          ref: 55270df807213fc3584523d09e0311d7dc073ff5
+          path: pnt
+          persist-credentials: false
+      - name: Install canonical Lean
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the analytic input and logarithmic bound
+        working-directory: pnt
+        run: |
+          set -euo pipefail
+          out=../receipt
+          mkdir -p "$out"
+          git -C ../evidence rev-parse HEAD | tee "$out/source-commit"
+          git rev-parse HEAD | tee "$out/pnt-commit"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$out/version"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$out/version"
+          lake exe cache get Mathlib
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$out/mathlib-commit"
+          grep -Fx 0df444a360eaa60ab8c11dca51a86af692955474 "$out/mathlib-commit"
+          lake build PrimeNumberTheoremAnd.Consequences 2>&1 | tee "$out/pnt-build.log"
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PrimeProgressionGrowth.lean .
+          sha256sum PrimeProgressionGrowth.lean | tee "$out/source-sha256"
+          set -x
+          lake env lean -j1 -o PrimeProgressionGrowth.olean PrimeProgressionGrowth.lean 2>&1 | tee "$out/kernel.log"
+          python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py PrimeProgressionGrowth.lean "$out/kernel.log"
+          echo 'Lean exit 0'
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-progression-growth
+          path: receipt/
