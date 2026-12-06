@@ -37,7 +37,8 @@ groups = {
       "finite",
       [
         "RegularRimRootSets",
-        "ThirteenRegularShapes"
+        "ThirteenRegularShapes",
+        "ComplexMetricSimilarity"
       ]
     ]
   ]
@@ -123,7 +124,12 @@ for name in ordered:
         accepted = accepted and extra.returncode == 0
     report["modules"][name] = {"status":"PASS" if accepted else "FAIL","command":command,
                                "source_sha256":sha,"exit_code":process.returncode,"axioms":declarations}
-    if not accepted:
+    if accepted:
+        for suffix in (".lean", ".olean"):
+            target = results / "accepted" / local.with_suffix(suffix)
+            target.parent.mkdir(exist_ok=True, parents=True)
+            shutil.copyfile(local.with_suffix(suffix), target)
+    else:
         failed.add(name)
     (results / "receipt.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
     print("Lean exit " + str(process.returncode), flush=True)
