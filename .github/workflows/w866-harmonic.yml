@@ -51,8 +51,12 @@ jobs:
           set -euo pipefail
           lake exe cache get
           lake build FormalConjectures/ErdosProblems/30.lean
+      - name: Build the pinned Singer definitions for the interval-band theorem
+        if: ${{ inputs.scope == 'bands' }}
+        working-directory: formal
+        run: lake build FormalConjectures/ErdosProblems/707.lean
       - name: Compile and audit the mathematical declarations
-        run: python3 worker/research/math-fleet/workers/w866/verify.py worker/research/math-fleet/workers/w866/ formal predecessor results ${{ inputs.scope == 'rulers' && 'rulers' || 'harmonic' }}
+        run: python3 worker/research/math-fleet/workers/w866/verify.py worker/research/math-fleet/workers/w866/ formal predecessor results ${{ inputs.scope == 'rulers' && 'rulers' || inputs.scope == 'bands' && 'bands' || 'harmonic' }}
       - name: Save compiler logs and exact receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
