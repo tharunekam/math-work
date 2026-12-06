@@ -14,7 +14,7 @@ FIRST = ROOT_ID + ".R1"
 selection = os.environ["MODE"].removeprefix("exact-middle-").split("-H")
 ENDPOINT = int(selection[0])
 PART = int(selection[1]) if len(selection) == 2 else None
-if PART is not None and (ENDPOINT, PART) not in {(3, 1), (4, 2)}:
+if PART is not None and (ENDPOINT, PART) not in {(3, 1), (4, 1), (4, 2)}:
     raise ValueError("unknown bounded interval")
 if ENDPOINT not in (3, 4):
     raise ValueError("unknown bounded check mode")
@@ -35,10 +35,14 @@ PROOF_FOLDER = "components-partitioned"
 if PART is not None:
     interval, proof = {
         (3, 1): ("9783c7f920508377af265119ab185438868ffa79", "54ea07e2545f8ebc9077897b7e20d2e944647327"),
+        (4, 1): ("dd91ffe3e8c7310ffdad032d5ad957592ac75e78", "faa6c989d912c6189da003739d07c355103c8017"),
         (4, 2): ("dd91ffe3e8c7310ffdad032d5ad957592ac75e78", "94e053771925b0e0a451c297a9dfc8d58640070f"),
     }[(ENDPOINT, PART)]
     if (ENDPOINT, PART) == (3, 1) and os.environ.get("W844_SERIAL_CHECKPOINTS") == "1":
         proof = "94acc7f9979fe93622672aa6cabc4aa1afc5e7b7"
+        PROOF_FOLDER = "bounded/serial"
+    if (ENDPOINT, PART) == (4, 1) and os.environ.get("W844_SERIAL_CHECKPOINTS") == "1":
+        proof = "201af1593f049dcf51fe69fd87f87854ac555b3d"
         PROOF_FOLDER = "bounded/serial"
     if (ENDPOINT, PART) == (4, 2) and os.environ.get("W844_STRUCTURAL_ORDER") == "1":
         proof = "696768bc8dcd25a9e36d520ab84133b67042f592"

@@ -1,4 +1,4 @@
-name: Verify W844 exact middle in the canonical memory scope
+name: Check the remaining W844 E4 first interval in the official 6 GiB sandbox
 on:
   push:
     branches: [research/math-fleet/w844]
@@ -16,38 +16,25 @@ jobs:
       actions: write
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w844'
     concurrency:
-      group: math-fleet-w844-bounded-interval-${{ matrix.endpoint }}-2-structural
-      # This group owns only the E4/H2 structural certificate. A superseding
-      # certificate can retire an unallocated checker before a runner is granted.
-      cancel-in-progress: true
-    runs-on: ubuntu-24.04
+      group: math-fleet-w844-bounded-interval-${{ matrix.endpoint }}-1-serial
+      cancel-in-progress: false
+    runs-on: ubuntu-22.04
     timeout-minutes: 90
     env:
-      MODE: exact-middle-${{ matrix.endpoint }}-H2
-      W844_STRUCTURAL_ORDER: "1"
+      MODE: exact-middle-${{ matrix.endpoint }}-H1
+      W844_SERIAL_CHECKPOINTS: "1"
       ENDPOINT: ${{ matrix.endpoint }}
       W844_PREWARM_INTERVAL: '1'
       BASE: 59d40954bce334e5dab6607ac79ec70648461fb2
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
-      PROOF: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H${{ matrix.endpoint }}.R1.H3.R1.H2.lean
+      PROOF: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H${{ matrix.endpoint }}.R1.H3.R1.H1.lean
       ELAN_HOME: ${{ github.workspace }}/elan
       OMA_FC: ${{ github.workspace }}/formal
       WS: ${{ github.workspace }}/canonical
       BC: ${{ github.workspace }}/batch
       CHECK_MEM: "6G"
     steps:
-      - name: Retire the prior queued version with the rejected Lean identifier
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -eu
-          endpoint=repos/tharunekam/math-work/actions/runs/47664419174
-          current=$(gh api "$endpoint" --jq '[.status,.head_sha,.head_branch,.path] | join(" ")')
-          if [ "$current" = 'queued fd35b51e8dd7c0ea1c00758afaa4580751f59527 research/math-fleet/w844 .github/workflows/w844-bounded-middle.yml' ]; then
-            gh api --method POST "$endpoint/cancel"
-          fi
       - name: Read the claimed checker and exact private continuation sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -58,6 +45,25 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w844/
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Record real publisher priority for the newly enrolled exact files
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w844/publication/read_live.py
+      - name: Retire superseded E4 second-interval jobs after its original stock acceptance
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json,os,subprocess
+          for n,sha,path in [(47666066255,"c862cc332ab35916388de94475ab143ee8668fc6",".github/workflows/w844-bounded-middle.yml"),
+                             (47678880548,"4246d52f2e78931215373adccd137be55c33778d",".github/workflows/w844-fixed-plane-window.yml")]:
+              end="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"+str(n)
+              r=json.loads(subprocess.check_output(["gh","api",end]))
+              if r["head_sha"]==sha and r["head_branch"]=="research/math-fleet/w844" and r["path"]==path and r["status"]=="queued":
+                  subprocess.run(["gh","api","--method","POST",end+"/cancel"],check=False)
+          PY
       - name: Read the exact canonical checker and original prerequisite chain
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
