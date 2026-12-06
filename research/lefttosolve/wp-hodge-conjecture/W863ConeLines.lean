@@ -22,10 +22,10 @@ theorem eval_line (z : Coordinates n) (t : ℂ) (f : Poly n) :
     (restrictLine z f).eval t = MvPolynomial.eval (t • z) f := by
   change Polynomial.aeval t (MvPolynomial.aeval (fun i => Polynomial.X * Polynomial.C (z i)) f) =
     MvPolynomial.aeval (t • z) f
-  rw [MvPolynomial.comp_aeval_apply]
-  congr 1
-  funext i
-  simp [Pi.smul_apply, smul_eq_mul]
+  have values : (fun i : Fin (n+1) => Polynomial.aeval t (Polynomial.X * Polynomial.C (z i))) = t • z := by
+    funext i
+    simp [Pi.smul_apply, smul_eq_mul]
+  rw [MvPolynomial.comp_aeval_apply, values]
 
 theorem line_zero_of_homogeneous {f : Poly n} {d : ℕ} (hf : f.IsHomogeneous d)
     {z : Coordinates n} (hz : MvPolynomial.eval z f = 0) : restrictLine z f = 0 := by
