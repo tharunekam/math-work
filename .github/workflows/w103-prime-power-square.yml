@@ -10,11 +10,11 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: w103-prime-power-square-${{ github.ref }}
+  group: w103-prime-power-square-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 100
     steps:
       - name: Check out the precise research source
@@ -46,6 +46,22 @@ jobs:
         run: |
           set -euo pipefail
           python3 -I research/research/math-fleet/workers/w103-field-square/check.py "$PWD/research" "$PWD/mathlib" "$PWD/receipt"
+      - name: Print the exact native diagnostics and runner recovery record
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("receipt")
+          root.mkdir(exist_ok=True)
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and (path.suffix in (".txt", ".log", ".stdout", ".stderr") or path.name in ("verification.json", "verdict.json", "checks.json", "kernel.json", "symmetry.json")):
+                  print("BEGIN RAW NATIVE FILE " + str(path), flush=True)
+                  print(path.read_text(errors="replace"), flush=True)
+                  print("END RAW NATIVE FILE " + str(path), flush=True)
+          recovery = Path("research/research/math-fleet/workers/w103-field-square/runner-recovery.json")
+          (root / "runner-recovery.json").write_bytes(recovery.read_bytes())
+          PY
       - name: Archive exact source and complete diagnostic
         if: always()
         run: |
