@@ -1,13 +1,13 @@
 
 export const geometricBounds = [[4, 3], [12, 8], [18, 11], [24, 14]];
 
-export function geometricRows(bounds = geometricBounds) {
+export function geometricRows(bounds = geometricBounds, half = 45) {
   const result = [];
   for (const [width, capacity] of bounds) {
-    for (let step = 1; (width - 1) * step < 90; step++) {
-      for (let start = 0; start + (width - 1) * step < 90; start++) {
+    for (let step = 1; (width - 1) * step < 2 * half; step++) {
+      for (let start = 0; start + (width - 1) * step < 2 * half; start++) {
         const points = Array.from({length: width}, (_, i) => start + i * step);
-        if (points.at(-1) >= 45) result.push({points, capacity});
+        if (points.at(-1) >= half) result.push({points, capacity});
       }
     }
   }
@@ -82,7 +82,7 @@ function maximizeNonnegative(matrix, limits, objective) {
 }
 
 
-function dualCertificate(rows, chosen, banned, population) {
+export function dualCertificate(rows, chosen, banned, population, half = 45, splitProposal = null) {
   const residuals = [];
   const mandatory = [];
   const forced = new Set();
@@ -117,7 +117,7 @@ function dualCertificate(rows, chosen, banned, population) {
   }
   const options = [...candidates.values()];
   const available = [];
-  for (let point = 45; point < 90; point++) {
+  for (let point = half; point < 2 * half; point++) {
     if (!chosen.has(point) && !banned.has(point) && !forced.has(point)) {
       available.push(point);
     }
@@ -135,7 +135,21 @@ function dualCertificate(rows, chosen, banned, population) {
     bounds.push(1);
   }
   const optimum = maximizeNonnegative(matrix, bounds, available.map(() => 1));
-  if (selected + optimum.value >= limit + 1 - 1e-7) return null;
+  if (selected + optimum.value >= limit + 1 - 1e-7) {
+    if (splitProposal) {
+      let best = -1;
+      let distance = Infinity;
+      for (let i = 0; i < available.length; i++) {
+        const value = optimum.primal[i];
+        if (value > 1e-7 && value < 1 - 1e-7 && Math.abs(value - 0.5) < distance) {
+          best = i;
+          distance = Math.abs(value - 0.5);
+        }
+      }
+      if (best >= 0) splitProposal.point = available[best];
+    }
+    return null;
+  }
 
   // Every emitted certificate is checked in integer arithmetic below.
   // The floating-point solution supplies only a proposed list of weights.
