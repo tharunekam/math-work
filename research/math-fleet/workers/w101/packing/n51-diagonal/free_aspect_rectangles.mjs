@@ -16,7 +16,7 @@ export function hasStraightCut(width, height, tiles) {
 
 // A rectangle lacking a full horizontal cut needs a straddling edge at
 // every internal level. Its upper and lower sides must each meet two tiles.
-export function primeRectangles(order, maxLabel, maxDimension, onlyLevel=null) {
+export function primeRectangles(order, maxLabel, maxDimension, onlyLevel=null, minimumIncluded=1) {
   const stats = {graphs:0, candidates:0, degenerateGraphs:0, orientations:0,
     affineOrientations:0, largestExceptional:0, unbounded:[], distinctIntegral:0,
     drawings:0, drawingNodes:0, fullCuts:0};
@@ -29,6 +29,7 @@ export function primeRectangles(order, maxLabel, maxDimension, onlyLevel=null) {
       if (!edges.some(([a,b]) => a < i && i < b)) return;
     stats.candidates++;
     solveOblongGraph(count, edges, maxLabel, ({side:width, height, strips}) => {
+      if(!strips.some(([k])=>k>=minimumIncluded))return;
       const mask = strips.reduce((bits,[k]) => bits | (1n << BigInt(k-1)), 0n).toString(16);
       const key = [width,height,mask].join("/");
       if (byInventory.has(key)) return;
