@@ -1671,7 +1671,8 @@ theorem certifyBlock (A S k c : ℕ) (rows : List (ℕ × ℕ)) {PL : List ℕ}
       (k = 24301 ∨ k ≤ 24301 ∧ 24301 ≤ 2*A+1 ∧ 2*(A+S) < k^2))
     (start : F A = c)
     (ok : verify (segTab A S PL) S 0 c rows = true) : Good A rows :=
-  verify_correct primes bounds.1 bounds.2 rows start ok
+  verify_correct (o := 0) (c := c) primes bounds.1 bounds.2 rows
+    (by simpa only [Nat.add_zero] using start) ok
 
 set_option maxRecDepth 250000 in
 theorem primeCut : Nat.primeCounting 24300 = 2700 :=
@@ -3020,7 +3021,7 @@ private theorem encode_sum (table : ℕ → ℕ) (test : ℕ → Bool) (x y z : 
   | nil => rfl
   | cons p ps ih =>
     cases h : test p <;> by_cases hy : y < p <;> by_cases hz : p ≤ z <;>
-      simp_all [encode, currentSum, rowValue, dense]
+      simp_all [encode, currentSum, rowValue, dense] <;> split_ifs <;> omega
 
 private theorem sum_clipped_add (f : ℕ → ℕ) (z d : ℕ) :
     ((List.range (z+1+d)).map (fun p => if p ≤ z then f p else 0)).sum =
@@ -3049,13 +3050,14 @@ theorem encode_interval_join (table : ℕ → ℕ) (test : ℕ → Bool) (lo a b
     (k : encode table test (List.range' (lo+a) b) = right) :
     encode table test (List.range' lo (a+b)) = left ++ right := by
   rw [← List.range'_append_1, ← h, ← k]
-  simp [encode]
+  simp only [encode, List.filter_append, List.map_append]
 
 theorem sum_join (table : ℕ → ℕ) (x y z : ℕ) {left right : List (ℕ × ℕ)}
     {a b : ℕ} (u : currentSum table x y z left = a)
     (v : currentSum table x y z right = b) :
     currentSum table x y z (left ++ right) = a+b := by
-  simpa only [currentSum, List.map_append, List.sum_append] using congrArg₂ Nat.add u v
+  simp only [currentSum, List.map_append, List.sum_append] at u v ⊢
+  rw [u, v]
 
 theorem to_semiprime (table : ℕ → ℕ) (test : ℕ → Bool) (x y z n pairs : ℕ)
     {rows : List (ℕ × ℕ)} (hz : z+1 ≤ n)

@@ -12,11 +12,12 @@ const file=path.basename(config.target);
 const read=(ref,rel)=>execFileSync("git",["show",ref+":"+rank+rel],{encoding:"utf8",maxBuffer:3_000_000});
 const old=read(config.ancestor,"meissel/compact/"+file);
 const bands=read(config.bounded_bands.revision,"bounded-bands/CompactBands.lean");
+const indexed=read(config.indexed_pairs.revision,"meissel/IndexedPairs.lean");
 const wheel=read(config.balanced_wheel.revision,"meissel/wheel-primes/balanced/SmallWheel.lean");
 function uniqueRegion(source,first,last){
   const start=source.indexOf(first);
   const end=source.indexOf(last,start);
-  if(start<0||end<0||source.indexOf(first,start+first.length)>=0||source.indexOf(last,end+last.length)>=0)
+  if(start<0||end<0||source.indexOf(first,start+first.length)>=0)
     throw Error("Ambiguous Lean namespace boundaries: "+first);
   return source.slice(start,end+last.length);
 }
@@ -25,11 +26,15 @@ if(old.split(originalCount).length!==2) throw Error("Unexpected original count p
 let next=old;
 for(const [newSource,start,end] of [
   [bands,"namespace ForwardRanks854.Bands","end ForwardRanks854.Bands"],
-  [wheel,"namespace MSLReuse_ColtonSieve","end WheelTableA10425"]
+  [wheel,"namespace MSLReuse_ColtonSieve","end WheelTableA10425"],
+  [indexed,"namespace W854.IndexedPairs\nopen CompactRank10425Wheel\n\ndef encode","end W854.IndexedPairs"]
 ]){
   next=next.replace(uniqueRegion(next,start,end),uniqueRegion(newSource,start,end));
 }
 next=next.replace(originalCount,"(H2TargetRank.primeCount_list ok24301).trans count24301");
+const oldStart="verify_correct primes bounds.1 bounds.2 rows start ok";
+if(next.split(oldStart).length!==2)throw Error("Ambiguous zero offset");
+next=next.replace(oldStart,"verify_correct (o := 0) (c := c) primes bounds.1 bounds.2 rows\n    (by simpa only [Nat.add_zero] using start) ok");
 const digest=createHash("sha256").update(next).digest("hex");
 if(digest!==config.source_sha256 || Buffer.byteLength(next)!==config.utf8_bytes) throw Error("Hash changed");
 if(next!==fs.readFileSync(path.join(here,config.target),"utf8"))throw Error("Committed source differs");

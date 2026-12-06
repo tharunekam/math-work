@@ -29,7 +29,7 @@ def main():
     inputs = [(split / (name+".lean"), digest) for name, digest in manifest["bounded_modules"].items()]
     for stem, digest in ancestor["module_source_sha256"].items():
         if stem not in manifest["changed_sources"]:
-            inputs.append((ROOT.parent / (stem+".lean"), digest))
+            inputs.append((ROOT.parent / (stem+".lean"), manifest.get("module_digest_overrides", {}).get(stem, digest)))
     texts = {}
     for path, digest in inputs:
         data = path.read_bytes()

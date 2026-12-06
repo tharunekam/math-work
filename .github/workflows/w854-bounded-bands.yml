@@ -26,6 +26,14 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
     steps:
+      - name: Retire the same stock input with the confirmed offset error only while queued
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api repos/tharunekam/math-work/actions/runs/47676831473)
+          if jq -e --arg sha d646dbfb345f5419c38a88fc1fdad278570c7f03 '.head_sha == $sha and .head_branch == "research/math-fleet/w854" and .path == ".github/workflows/w854-bounded-bands.yml" and .status == "queued"' <<< "$run" >/dev/null; then
+            gh api --method POST repos/tharunekam/math-work/actions/runs/47676831473/cancel || true
+          fi
       - name: Preserve exact checked source bytes
         shell: bash
         run: git config --global core.autocrlf false
