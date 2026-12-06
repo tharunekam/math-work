@@ -1,24 +1,27 @@
-import Mathlib.Data.Fin.Basic
-import Mathlib.Tactic.FinCases
+prelude
+import Init.Data.Fin.Lemmas
+import Init.Data.Fin.Fold
+import Init.Data.Option.Lemmas
+import Init.TacticsExtra
 
 namespace W868.FoldCertificate
 
 /-- A finite refutation of a three-colouring. A leaf tests an edge of the
 conflict graph. An internal node exhausts the three colours of one label. -/
-inductive Tree (n : ℕ) where
+inductive Tree (n : Nat) where
   | clash (x y : Fin n)
   | split (x : Fin n) (zero one two : Tree n)
 
-def mark {n : ℕ} (s : Fin n → Option (Fin 3)) (x : Fin n) (a : Fin 3) (y : Fin n) :
+def mark {n : Nat} (s : Fin n → Option (Fin 3)) (x : Fin n) (a : Fin 3) (y : Fin n) :
     Option (Fin 3) := if y = x then some a else s y
 
-def valid {n : ℕ} (adj : Fin n → Fin n → Bool) (s : Fin n → Option (Fin 3)) :
+def valid {n : Nat} (adj : Fin n → Fin n → Bool) (s : Fin n → Option (Fin 3)) :
     Tree n → Bool
   | .clash x y => adj x y && (s x).isSome && (s x == s y)
   | .split x l m r => valid adj (mark s x 0) l && valid adj (mark s x 1) m &&
       valid adj (mark s x 2) r
 
-theorem sound {n : ℕ} (adj : Fin n → Fin n → Bool) (t : Tree n)
+theorem sound {n : Nat} (adj : Fin n → Fin n → Bool) (t : Tree n)
     (s : Fin n → Option (Fin 3)) (ok : valid adj s t = true) (c : Fin n → Fin 3)
     (proper : ∀ x y, adj x y = true → c x ≠ c y)
     (consistent : ∀ x a, s x = some a → c x = a) : False := by
