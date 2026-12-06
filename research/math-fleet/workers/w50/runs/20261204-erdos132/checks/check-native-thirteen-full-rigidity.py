@@ -130,6 +130,13 @@ groups = {
       [
         "ThirteenCensusHighest"
       ]
+    ],
+    [
+      "evidence",
+      "finite",
+      [
+        "ThirteenMetricRigidity"
+      ]
     ]
   ]
 }
