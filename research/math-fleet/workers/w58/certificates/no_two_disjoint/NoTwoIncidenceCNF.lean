@@ -104,6 +104,7 @@ private theorem forbid_values (a b c d : Bool) (m : Fin 16)
     (hm : forbidden m = true) :
     ([(a, !m.val.testBit 0), (b, !m.val.testBit 1),
       (c, !m.val.testBit 2), (d, !m.val.testBit 3)].any fun p => p.1 == p.2) = true := by
+  unfold Allowed at ha
   revert a b c d m
   decide +kernel
 
@@ -303,7 +304,11 @@ theorem retained_face {n : Nat} (H : SimpleGraph (Cube n))
     (List.all_eq_true.mp hg f (List.mem_range.mpr hf))
   have hm := congrArg (List.map (fun p : Nat × Nat =>
     decide (H.Adj (vertex n p.1) (vertex n p.2)))) he
-  simpa only [retained, graphFlags, List.map_map, Function.comp_def] using hm
+  change (edgeSlots n (squareAt n f)).map (fun e => decide
+      (H.Adj (vertex n (edgeEndpoints n e).1) (vertex n (edgeEndpoints n e).2))) =
+    (squareEndpoints (squareAt n f)).map (fun p =>
+      decide (H.Adj (vertex n p.1) (vertex n p.2)))
+  simpa only [List.map_map, Function.comp_def] using hm
 
 theorem retained_count {n : Nat} (H : SimpleGraph (Cube n))
     (hg : geometryOK n = true) {f : Nat} (hf : f < (squares n).length) :
