@@ -2,12 +2,12 @@
 const fs=require('node:fs'),path=require('node:path'),readline=require('node:readline'),{once}=require('node:events');
 const {parseLearned}=require('./strict-lrat.cjs'),{readInputs}=require('./catalogue-blockers.cjs');
 const {pack}=require('../../../../reflection/build-cases.cjs');
-async function emit(label,directory,distinct=false){const pure=label==='pure133',name='External'+(pure?'Floor133':'Case'+label.split('-').join('X')),ns='Green17FirstZero.External.'+name;
+async function emit(label,directory,distinct=false){const corner=label==='corner139',pure=label==='pure133',name='External'+(corner?'Corner139':pure?'Floor133':'Case'+label.split('-').join('X')),ns='Green17FirstZero.External.'+name;
  const inputName=distinct?'Input'+name:'Instance',kernelName=distinct?'Proof'+name:'Kernel';
  let definitions='',expression;
- if(pure)expression='Green17FirstZero.Floor133.source';else{const known=label.split('-').map(Number),{patterns}=readInputs(),accepted=patterns.filter(p=>!p.includes(138)&&known.every((x,i)=>p[i]===x));definitions+='def known : List Nat := ['+known.join(',')+']\ndef alternatives : List (List Nat) := [\n  '+accepted.map(p=>'['+p.join(',')+']').join(',\n  ')+'\n]\n';expression='Green17FirstZero.Region.source known alternatives'}
+ if(corner)expression='Green17FirstZero.Boundary.source';else if(pure)expression='Green17FirstZero.Floor133.source';else{const known=label.split('-').map(Number),{patterns}=readInputs(),accepted=patterns.filter(p=>!p.includes(138)&&known.every((x,i)=>p[i]===x));definitions+='def known : List Nat := ['+known.join(',')+']\ndef alternatives : List (List Nat) := [\n  '+accepted.map(p=>'['+p.join(',')+']').join(',\n  ')+'\n]\n';expression='Green17FirstZero.Region.source known alternatives'}
  const write=(n,t)=>fs.writeFileSync(path.join(directory,n),t);
- write(inputName+'.lean','import '+(pure?'Floor133Raw':'RegionRaw')+'\nnamespace '+ns+'\n'+definitions+'def input : Std.Sat.CNF Nat := '+expression+'\nend '+ns+'\n');
+ write(inputName+'.lean','import '+(corner?'BoundaryRaw':pure?'Floor133Raw':'RegionRaw')+'\nnamespace '+ns+'\n'+definitions+'def input : Std.Sat.CNF Nat := '+expression+'\nend '+ns+'\n');
  write('DumpNativeInput.lean','import '+inputName+'\ndef main : IO Unit := do\n  for c in '+ns+'.input.clauses do\n    let v:=c.map fun l=>(if l.2 then "" else "-")++toString (l.1+1)\n    IO.println (String.intercalate " " (v++["0"]))\n');
  const out=fs.createWriteStream(path.join(directory,kernelName+'.lean'));async function push(s){if(!out.write(s))await once(out,'drain')}
  await push('import '+inputName+'\nimport ExternalRaw\nnamespace '+ns+'\nopen Std.Tactic.BVDecide.LRAT\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n');

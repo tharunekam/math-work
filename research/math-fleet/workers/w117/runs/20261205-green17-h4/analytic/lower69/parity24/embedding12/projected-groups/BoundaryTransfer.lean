@@ -36,7 +36,7 @@ private theorem reverse_count (g : Nat → Bool) (n : Nat) :
     calc
       _ = Green17FirstZero.population (fun i=>g (n+1-1-(i+1))) n+
         (if g (n+1-1-0) then 1 else 0) := (shift_count (fun i=>g (n+1-1-i)) n).symm
-      _ = _ := by rw [same,ih,show n+1-1-0=n by omega];rfl
+      _ = _ := by rw [same,ih,show n+1-1-0=n by omega] <;> rfl
 
 theorem reflected_half_count (f : Nat → Bool) :
     Green17FirstZero.population (half (reflect f) 0) 139=
