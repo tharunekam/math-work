@@ -1,0 +1,82 @@
+name: W47 all single-prime ternary conductors
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-one-prime-ternary.yml
+      - research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/one-odd-prime-ternary/verify-all.mjs
+      - research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/one-odd-prime-ternary/WholePrimeTable.lean
+      - research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/one-odd-prime-ternary/check-low-cores.mjs
+permissions:
+  contents: read
+jobs:
+  numerical:
+    name: Integer residue bounds and native candidate census
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/
+      - name: Rebuild all small-prime and uniform rational bounds
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/one-odd-prime-ternary
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/receipts"
+          node verify-all.mjs --repeat-candidate-sieve > "$RUNNER_TEMP/receipts/summary.json"
+          cmp summary.json "$RUNNER_TEMP/receipts/summary.json"
+          python3 -c 'import json; x=json.load(open("summary.json")); print({k:x[k] for k in ("finite_primes","minimum_q","minimum","all_large")})'
+      - name: Independently enumerate all modular order tests
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/one-odd-prime-ternary
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror mixed-ternary-cutoffs.cpp -o "$RUNNER_TEMP/periods"
+          cd "$RUNNER_TEMP/receipts"
+          "$RUNNER_TEMP/periods" 7 1097 14 1000 > primary.tsv
+          for q in 41 47 53 71 73 79; do "$RUNNER_TEMP/periods" "$q" "$q" 14 10000; done > refined.tsv
+          echo '8b27d883ad346a3f07e2817280ccd4cee994c53cbc889733bf24efa8e419235b  primary.tsv' | sha256sum -c
+          echo '6f07be65941a6ef241458753213e630a85928f017e73b56101d695fbb76526a2  refined.tsv' | sha256sum -c
+          wc -l primary.tsv refined.tsv
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-odd-prime-ternary-bounds
+          path: ${{ runner.temp }}/receipts/
+  core:
+    name: Reconstruct the seven joint low-period grids
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/
+      - run: node --max-old-space-size=5600 check-low-cores.mjs
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/one-odd-prime-ternary
+  lean:
+    name: Stock kernel on prime exhaustion and both lower bounds
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/one-odd-prime-ternary
+      - name: Check with the canonical exact version
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/one-odd-prime-ternary
+        run: |
+          set -euo pipefail
+          tc="$(curl -fsS --retry 3 https://raw.githubusercontent.com/google-deepmind/formal-conjectures/9097e2f90e66d2f6244209cb1c07f7120d17ec53/lean-toolchain)"
+          test "$tc" = leanprover/lean4:v4.33.1
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$tc"
+          elan run "$tc" lean --version
+          elan run "$tc" lean -j1 -DautoImplicit=false -DwarningAsError=true WholePrimeTable.lean 2>&1 | tee "$RUNNER_TEMP/whole-prime-lean.log"
+          if grep -E 'sorryAx|Lean\.ofReduceBool|warning:|error:' "$RUNNER_TEMP/whole-prime-lean.log"; then exit 1; fi
+          echo checker_exit=0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: all-primes-lean-certificate
+          path: ${{ runner.temp }}/whole-prime-lean.log
