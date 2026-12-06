@@ -42,20 +42,23 @@ function verifyForcedTree(primeLimit = 2147483647, external = null) {
     if(s.D>=twoK) counts.terminal++; else counts.priced++;
     if(row===null) return;
     demand(s.level>0 && s.D<twoK,"Claimed a forced successor at a terminal or level zero");
-    const [cut,exponent,charges,targets]=row, q=BigInt(cut);
+    const [cut,exponent,charges,targets,weightDen="1"]=row, q=BigInt(cut), capacity=BigInt(weightDen);
+    demand(capacity>0n,"Nonpositive resource-packing scale");
     demand(s.b<q && targets.length>0,"Vacuous cutoff");
-    let used3=0, lower=0n;
-    const spent=new Set();
+    let used3=0n, totalLower=0n;
+    const spent=new Map();
     for(const word of charges) {
-      const p=BigInt(word);
+      const p=BigInt(Array.isArray(word)?word[0]:word),shares=BigInt(Array.isArray(word)?word[1]:1);
+      demand(shares>0n,"Nonpositive price weight");
       demand(q<=p,"Charge prime below the hypothesized cutoff bound");
       const a=factors(s,p);
       demand(a.j>0||a.U.length>0,"An ordinary charge consumes no resource");
-      used3+=a.j;
-      demand(used3<=s.c,"Repeated charge on a factor of three");
-      for(const f of a.U){demand(!spent.has(f),"Double charged a prime factor");spent.add(f);}
-      lower+=2n*S/(p-1n);
+      used3+=BigInt(a.j)*shares;
+      demand(used3<=BigInt(s.c)*capacity,"Repeated charge on a factor of three");
+      for(const f of a.U){const v=(spent.get(f)||0n)+shares;demand(v<=capacity,"Exceeded prime capacity");spent.set(f,v);}
+      totalLower+=(2n*S/(p-1n))*shares;
     }
+    const lower=totalLower/capacity;
     let den=1n, num=0n;
     if(exponent!==null) {
       demand(Number.isInteger(exponent)&&2<=exponent&&exponent<=89,"Exponent obstruction out of range");
