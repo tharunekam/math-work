@@ -1,0 +1,9 @@
+# Van der Corput reflection and the critical-line bound
+
+The two files share the same statement of the van der Corput B-process, written using Mathlib types, finite sums and limits. The first proves that statement unconditionally. The second takes it as an explicit argument and derives the global zeta estimate with exponent 33/200. Both sources fit in the 524,288-byte upstream limit. These files are research candidates until the target kernel accepts the recorded exports.
+
+The proof uses the pair (11/82,57/82) and its B-transform (8/41,26/41), on opposite sides of the square-root scale. The exact majorant has exponent 27/164 before the loss. The Euler–Maclaurin transfer absorbs the logarithm while preserving the exponent 33/200.
+
+The source graph is teorth/expdb at b6152785cc500eb1cb893d6799883d1f5aaff41b, with its original Apache-2.0 notice. The canonical Euler–Maclaurin and low-frequency estimates derive from @carterleffen's blob 1ed0f3d4a093f1457941130b286ca4496f2b0c12. The source manifests identify each participating file by SHA-256. The B-process component retains all 29 transitive modules. The second retains all 25 modules needed after taking that mathematical input. The single renamed private lemma had the same user-facing name as another module's public lemma.
+
+Reproduction accepts the original provider checkout, the pinned exponent-pairs/graph.json, a directory containing the seven exact bridge sources, and an output directory. Regenerate CanonicalPhases.lean and CriticalLine.lean using the commands in critical-line/check.py at 2d9c4252e5d787d4d58cae7aa9d43c8167a24e51. CriticalTransfer.lean is at defb33bde4e005d2d50016bd0ac6c701b1b26f56 in analytic-transfers/. Run `node build.mjs PROVIDER GRAPH INPUT OUTPUT` to check every pinned source and regenerate both outputs.

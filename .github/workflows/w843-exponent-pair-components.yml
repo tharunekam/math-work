@@ -1,0 +1,65 @@
+name: W843 standalone van der Corput B-process and critical-line exponent 33/200
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-exponent-pair-components.yml'
+      - 'research/math-fleet/workers/w843/research/exponent-pair-components/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 260
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            research/math-fleet/workers/w843/research/exponent-pair-components/
+            research/lefttosolve/oeis-a271648/checker
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Restore the registered kernel and locked mathematical dependencies
+        run: |
+          set -euo pipefail
+          mkdir result
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../result/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/version.txt
+          lake exe cache get > ../result/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          jq -r '.packages[] | select(.type == "git") | [.name,.rev] | @tsv' lake-manifest.json > ../result/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../result/packages.tsv
+      - name: Kernel-check the standalone B-process and its critical-line implication
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          roots="$PWD/evidence/research/math-fleet/workers/w843/research/exponent-pair-components/"
+          destination="$PWD/result"
+          cd formal
+          lake env python3 -I "$roots/check.py" "$roots" "$destination"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-complementary-exponent-pairs-${{ github.sha }}
+          path: |
+            result/*.log
+            result/*.json
+            result/*.tsv
+            result/*.txt
+          if-no-files-found: error
+          retention-days: 30
