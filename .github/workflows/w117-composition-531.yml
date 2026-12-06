@@ -1,0 +1,110 @@
+name: Compose 531 distinct source-bound historical terminal exclusions
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-composition-531.yml']
+permissions:
+  contents: write
+jobs:
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      MATH_DIR: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install exact Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake exe cache get Mathlib.Tactic
+      - name: Independently reconcile sources and compose ordinary Lean theorem
+        run: |
+          set -euo pipefail
+          math="$PWD/evidence/$MATH_DIR"
+          hist="$math/frontier/historical-cover"
+          out="$RUNNER_TEMP/composition-531"
+          mkdir -p "$out"
+          python3 "$math/verification/composition/verify_composed.py" | tee "$out/guard-replay.json"
+          cp "$math/"{KernelBridge,ResidualCases}.lean "$math/coverage/CaseTree.lean" "$math/sparse/SparseCore.lean" formal/
+          cp "$hist/"{HistoricalCover,HistoricalUnitCore,HistoricalMultiCore}.lean formal/
+          cp "$hist/kernel/"HistoricalPart*.lean "$hist/kernel/HistoricalRemaining.lean" "$hist/kernel/"HistoricalMulti0{0,1,2}.lean formal/
+          cp "$math/verification/lookahead-kernels/"Lookahead*.lean "$math/verification/multichoice-kernels/"MultiChoice*.lean "$math/verification/twolevel-kernels/"TwoLevel*.lean formal/
+          cp "$math/verification/composition/HistoricalComposedV2.lean" "$math/verification/composition/HistoricalComposedAccepted531.lean" formal/
+          cp "$math/verification/initial-case-kernels/InitialCase27.lean" "$math/verification/v9-kernels/V9Terminal1846.lean" formal/
+          python3 - "$math" <<'PY'
+          import hashlib, json, pathlib, sys
+          root=pathlib.Path(sys.argv[1])
+          manifest=json.loads((root/"verification/composition/accepted-union-531.json").read_text())
+          assert manifest["count"] == 531 and manifest["remaining"] == 1660
+          assert len(set(manifest["distinct_certified_terminal_ids"])) == 531
+          for row in manifest["items"]:
+              assert hashlib.sha256((root/row["source"]).read_bytes()).hexdigest() == row["source_sha256"]
+          PY
+          cd formal
+          export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+          for module in KernelBridge ResidualCases CaseTree SparseCore HistoricalCover HistoricalUnitCore HistoricalMultiCore HistoricalPart{00..17} HistoricalRemaining HistoricalMulti0{0,1,2} LookaheadPart{00..10} LookaheadAssembly MultiChoicePart{00..04} MultiChoiceAssembly TwoLevelPart{00..05} TwoLevelAssembly HistoricalComposedV2 InitialCase27 V9Terminal1846; do
+            lake env lean -DwarningAsError=true -o "$module.olean" "$module.lean"
+          done
+          report="$out/HistoricalComposedAccepted531.receipt"
+          echo "worker=$GITHUB_SHA dependency=9097e2f90e66d2f6244209cb1c07f7120d17ec53 run=$GITHUB_RUN_ID" > "$report"
+          lean --version >> "$report"
+          echo 'lake env lean -DwarningAsError=true -o HistoricalComposedAccepted531.olean HistoricalComposedAccepted531.lean' >> "$report"
+          lake env lean -DwarningAsError=true -o HistoricalComposedAccepted531.olean HistoricalComposedAccepted531.lean 2>&1 | tee -a "$report"
+          for theorem in certified_excludes unsat_of_explicit_remaining; do
+            python3 "$math/sparse/check_axioms.py" "$report" "$theorem"
+          done
+          sha256sum HistoricalComposedV2.lean HistoricalComposedV2.olean >> "$report"
+          echo 'exit_status=0' >> "$report"
+          cp HistoricalComposedAccepted531.olean "$out/"
+      - name: Persist authenticated composition receipt without overwriting concurrent updates
+        run: |
+          set -euo pipefail
+          cd evidence
+          out="$RUNNER_TEMP/composition-531"
+          dest="$MATH_DIR/verification/composition"
+          branch=refs/heads/research/math-fleet/w117
+          export GIT_INDEX_FILE="$RUNNER_TEMP/w117-composed-531-index"
+          for attempt in {1..12}; do
+            git fetch --quiet --no-tags --depth=1 origin "$branch"
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+            test "$(git rev-parse "$parent:$dest/HistoricalComposedAccepted531.lean")" = "$(git rev-parse "$GITHUB_SHA:$dest/HistoricalComposedAccepted531.lean")"
+            for f in HistoricalComposedAccepted531.receipt; do
+              blob=$(git hash-object -w "$out/$f")
+              if old=$(git rev-parse --verify "$parent:$dest/$f" 2>/dev/null); then
+                test "$old" = "$blob"
+              else
+                git update-index --add --cacheinfo "100644,$blob,$dest/$f"
+              fi
+            done
+            tree=$(git write-tree)
+            if [[ "$tree" == "$(git show -s --format=%T "$parent")" ]]; then exit 0; fi
+            commit=$(git -c user.name='Math Fleet W117' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$parent" -m 'W117: preserve ordinary Lean acceptance of 531-terminal composition')
+            if git push --quiet origin "$commit:$branch"; then echo "Recorded $commit"; exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-composition-531
+          path: ${{ runner.temp }}/composition-531/
+          retention-days: 30
