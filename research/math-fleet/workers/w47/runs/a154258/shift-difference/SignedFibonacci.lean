@@ -94,7 +94,7 @@ theorem shadow (m B d : Nat) (s t b u : Int) (hm : 0<m)
       Nat.fib i+Nat.fib j^2+D=Nat.fib k+Nat.fib l^2 := by
   let M := 2*m
   have pos : 0<M := by dsimp [M]; omega
-  have dm : (m:Int)∣(M:Int) := ⟨2,by dsimp [M]; push_cast; ring⟩
+  have dm : (m:Int)∣(M:Int) := ⟨2,by dsimp [M]; ring⟩
   have dt : (2:Int)∣(M:Int) := ⟨(m:Int),by dsimp [M]⟩
   obtain ⟨i,hi,ei⟩ := represent M 1 s pos
   obtain ⟨j,hj,ej⟩ := represent M 1 t pos
