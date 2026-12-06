@@ -1,0 +1,805 @@
+﻿2026-12-06T02:56:35.7825196Z Current runner version: '2.338.2'
+2026-12-06T02:56:35.7849351Z ##[group]Runner Image Provisioner
+2026-12-06T02:56:35.7850246Z Hosted Compute Agent
+2026-12-06T02:56:35.7851153Z Version: 20261111.635
+2026-12-06T02:56:35.7851824Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T02:56:35.7852560Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T02:56:35.7853304Z Worker ID: {76a273de-da6c-45c6-97ab-25a07d8319f8}
+2026-12-06T02:56:35.7854020Z Region: westus
+2026-12-06T02:56:35.7854589Z Cloud: Azure
+2026-12-06T02:56:35.7855186Z ##[endgroup]
+2026-12-06T02:56:35.7856940Z ##[group]Operating System
+2026-12-06T02:56:35.7857748Z Ubuntu
+2026-12-06T02:56:35.7858304Z 26.04.1
+2026-12-06T02:56:35.7858854Z LTS
+2026-12-06T02:56:35.7859757Z ##[endgroup]
+2026-12-06T02:56:35.7860324Z ##[group]Runner Image
+2026-12-06T02:56:35.7861151Z Image: ubuntu-26.04
+2026-12-06T02:56:35.7861745Z Version: 20261129.15.1
+2026-12-06T02:56:35.7863064Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T02:56:35.7864583Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T02:56:35.7865576Z ##[endgroup]
+2026-12-06T02:56:35.7866719Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T02:56:35.7868878Z Contents: read
+2026-12-06T02:56:35.7869518Z Metadata: read
+2026-12-06T02:56:35.7870079Z ##[endgroup]
+2026-12-06T02:56:35.7872479Z Secret source: Actions
+2026-12-06T02:56:35.7873503Z Cache mode: write
+2026-12-06T02:56:35.7874505Z Prepare workflow directory
+2026-12-06T02:56:35.8447221Z Prepare all required actions
+2026-12-06T02:56:35.8516798Z Getting action download info
+2026-12-06T02:56:36.1822130Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T02:56:36.2824687Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T02:56:36.4706527Z Complete job name: reflect (group05, 0,10,819,1761,2314,2528,3034,3046,3105,3739,3935,4406,4491,4494,4607,4670,4812,...
+2026-12-06T02:56:36.5528139Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:56:36.5529215Z with:
+2026-12-06T02:56:36.5529693Z   ref: 23307f8a60e05ceb8b28e91917fa3fc503b493ca
+2026-12-06T02:56:36.5530273Z   path: work
+2026-12-06T02:56:36.5531740Z   sparse-checkout: research/math-fleet/workers/w406/zero
+research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+
+2026-12-06T02:56:36.5532856Z   persist-credentials: false
+2026-12-06T02:56:36.5533376Z   repository: tharunekam/math-work
+2026-12-06T02:56:36.5537178Z   token: ***
+2026-12-06T02:56:36.5537618Z   ssh-strict: true
+2026-12-06T02:56:36.5538055Z   ssh-user: git
+2026-12-06T02:56:36.5538486Z   clean: true
+2026-12-06T02:56:36.5538930Z   sparse-checkout-cone-mode: true
+2026-12-06T02:56:36.5539454Z   fetch-depth: 1
+2026-12-06T02:56:36.5539885Z   fetch-tags: false
+2026-12-06T02:56:36.5540329Z   show-progress: true
+2026-12-06T02:56:36.5541128Z   lfs: false
+2026-12-06T02:56:36.5541670Z   submodules: false
+2026-12-06T02:56:36.5542155Z   set-safe-directory: true
+2026-12-06T02:56:36.5542674Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:56:36.5543530Z env:
+2026-12-06T02:56:36.5543941Z   GROUP_ID: group05
+2026-12-06T02:56:36.5544717Z   ROOT_IDS: 0,10,819,1761,2314,2528,3034,3046,3105,3739,3935,4406,4491,4494,4607,4670,4812,4834,4843,4896,4897,4913,4924
+2026-12-06T02:56:36.5545582Z ##[endgroup]
+2026-12-06T02:56:36.8961015Z Syncing repository: tharunekam/math-work
+2026-12-06T02:56:36.8963534Z ##[group]Getting Git version info
+2026-12-06T02:56:36.8964327Z Working directory is '/home/runner/work/math-work/math-work/work'
+2026-12-06T02:56:36.8965993Z [command]/usr/bin/git version
+2026-12-06T02:56:36.9014545Z git version 2.56.1
+2026-12-06T02:56:36.9046684Z ##[endgroup]
+2026-12-06T02:56:36.9061688Z Temporarily overriding HOME='/home/runner/work/_temp/6f24e8f1-47c4-4a45-9e5c-bce77aa615e1' before making global git config changes
+2026-12-06T02:56:36.9065059Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:56:36.9070235Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/work
+2026-12-06T02:56:36.9145360Z ##[group]Initializing the repository
+2026-12-06T02:56:36.9150218Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/work
+2026-12-06T02:56:36.9283927Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T02:56:36.9285218Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T02:56:36.9286174Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T02:56:36.9286918Z hint: call:
+2026-12-06T02:56:36.9287319Z hint:
+2026-12-06T02:56:36.9287829Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T02:56:36.9288434Z hint:
+2026-12-06T02:56:36.9289004Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T02:56:36.9289961Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T02:56:36.9291009Z hint:
+2026-12-06T02:56:36.9291444Z hint: 	git branch -m <name>
+2026-12-06T02:56:36.9291925Z hint:
+2026-12-06T02:56:36.9292542Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T02:56:36.9305562Z Initialized empty Git repository in /home/runner/work/math-work/math-work/work/.git/
+2026-12-06T02:56:36.9321621Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T02:56:36.9366952Z ##[endgroup]
+2026-12-06T02:56:36.9367770Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:56:36.9371089Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T02:56:36.9405710Z ##[endgroup]
+2026-12-06T02:56:36.9406482Z ##[group]Setting up auth
+2026-12-06T02:56:36.9412802Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:56:36.9447008Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:56:36.9942244Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:56:36.9977770Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:56:37.0268476Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:56:37.0303180Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:56:37.0592385Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T02:56:37.0635369Z ##[endgroup]
+2026-12-06T02:56:37.0636846Z ##[group]Fetching the repository
+2026-12-06T02:56:37.0649097Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 23307f8a60e05ceb8b28e91917fa3fc503b493ca
+2026-12-06T02:56:37.4236755Z From https://github.com/tharunekam/math-work
+2026-12-06T02:56:37.4238003Z  * branch            23307f8a60e05ceb8b28e91917fa3fc503b493ca -> FETCH_HEAD
+2026-12-06T02:56:37.4242856Z ##[endgroup]
+2026-12-06T02:56:37.4243728Z ##[group]Determining the checkout info
+2026-12-06T02:56:37.4245536Z ##[endgroup]
+2026-12-06T02:56:37.4246285Z ##[group]Setting up sparse checkout
+2026-12-06T02:56:37.4251150Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w406/zero research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+2026-12-06T02:56:37.4319195Z ##[endgroup]
+2026-12-06T02:56:37.4319986Z ##[group]Checking out the ref
+2026-12-06T02:56:37.4323103Z [command]/usr/bin/git checkout --progress --force 23307f8a60e05ceb8b28e91917fa3fc503b493ca
+2026-12-06T02:56:39.0458903Z Updating files:   0% (1/461)
+2026-12-06T02:56:39.0463375Z Updating files:   1% (5/461)
+2026-12-06T02:56:39.0466563Z Updating files:   2% (10/461)
+2026-12-06T02:56:39.0469508Z Updating files:   3% (14/461)
+2026-12-06T02:56:39.0498286Z Updating files:   4% (19/461)
+2026-12-06T02:56:39.0501348Z Updating files:   5% (24/461)
+2026-12-06T02:56:39.0504357Z Updating files:   6% (28/461)
+2026-12-06T02:56:39.0506489Z Updating files:   7% (33/461)
+2026-12-06T02:56:39.0513306Z Updating files:   8% (37/461)
+2026-12-06T02:56:39.0517256Z Updating files:   9% (42/461)
+2026-12-06T02:56:39.0520190Z Updating files:  10% (47/461)
+2026-12-06T02:56:39.0522351Z Updating files:  11% (51/461)
+2026-12-06T02:56:39.0527292Z Updating files:  12% (56/461)
+2026-12-06T02:56:39.0530977Z Updating files:  13% (60/461)
+2026-12-06T02:56:39.0533271Z Updating files:  14% (65/461)
+2026-12-06T02:56:39.0535107Z Updating files:  15% (70/461)
+2026-12-06T02:56:39.0539174Z Updating files:  16% (74/461)
+2026-12-06T02:56:39.0541442Z Updating files:  17% (79/461)
+2026-12-06T02:56:39.0549262Z Updating files:  18% (83/461)
+2026-12-06T02:56:39.0551648Z Updating files:  19% (88/461)
+2026-12-06T02:56:39.0561024Z Updating files:  20% (93/461)
+2026-12-06T02:56:39.0562530Z Updating files:  21% (97/461)
+2026-12-06T02:56:39.0565408Z Updating files:  22% (102/461)
+2026-12-06T02:56:39.0567016Z Updating files:  23% (107/461)
+2026-12-06T02:56:39.0570654Z Updating files:  24% (111/461)
+2026-12-06T02:56:39.0573451Z Updating files:  25% (116/461)
+2026-12-06T02:56:39.0575567Z Updating files:  26% (120/461)
+2026-12-06T02:56:39.0581170Z Updating files:  27% (125/461)
+2026-12-06T02:56:39.0584820Z Updating files:  28% (130/461)
+2026-12-06T02:56:39.0587095Z Updating files:  29% (134/461)
+2026-12-06T02:56:39.0589063Z Updating files:  30% (139/461)
+2026-12-06T02:56:39.0595170Z Updating files:  31% (143/461)
+2026-12-06T02:56:39.0600770Z Updating files:  32% (148/461)
+2026-12-06T02:56:39.0609475Z Updating files:  33% (153/461)
+2026-12-06T02:56:39.0612840Z Updating files:  34% (157/461)
+2026-12-06T02:56:39.0614514Z Updating files:  35% (162/461)
+2026-12-06T02:56:39.0618746Z Updating files:  36% (166/461)
+2026-12-06T02:56:39.0620377Z Updating files:  37% (171/461)
+2026-12-06T02:56:39.0628158Z Updating files:  38% (176/461)
+2026-12-06T02:56:39.0630302Z Updating files:  39% (180/461)
+2026-12-06T02:56:39.0633126Z Updating files:  40% (185/461)
+2026-12-06T02:56:39.0636058Z Updating files:  41% (190/461)
+2026-12-06T02:56:39.0638961Z Updating files:  42% (194/461)
+2026-12-06T02:56:39.0643968Z Updating files:  43% (199/461)
+2026-12-06T02:56:39.0646262Z Updating files:  44% (203/461)
+2026-12-06T02:56:39.0655506Z Updating files:  45% (208/461)
+2026-12-06T02:56:39.0657390Z Updating files:  46% (213/461)
+2026-12-06T02:56:39.0660880Z Updating files:  47% (217/461)
+2026-12-06T02:56:39.0689434Z Updating files:  48% (222/461)
+2026-12-06T02:56:39.0699474Z Updating files:  49% (226/461)
+2026-12-06T02:56:39.0703074Z Updating files:  50% (231/461)
+2026-12-06T02:56:39.0706035Z Updating files:  51% (236/461)
+2026-12-06T02:56:39.0714168Z Updating files:  52% (240/461)
+2026-12-06T02:56:39.0716506Z Updating files:  53% (245/461)
+2026-12-06T02:56:39.0719090Z Updating files:  54% (249/461)
+2026-12-06T02:56:39.0722396Z Updating files:  55% (254/461)
+2026-12-06T02:56:39.0725115Z Updating files:  56% (259/461)
+2026-12-06T02:56:39.0729662Z Updating files:  57% (263/461)
+2026-12-06T02:56:39.0732789Z Updating files:  58% (268/461)
+2026-12-06T02:56:39.0735879Z Updating files:  59% (272/461)
+2026-12-06T02:56:39.0739219Z Updating files:  60% (277/461)
+2026-12-06T02:56:39.0748676Z Updating files:  61% (282/461)
+2026-12-06T02:56:39.0753267Z Updating files:  62% (286/461)
+2026-12-06T02:56:39.0776813Z Updating files:  63% (291/461)
+2026-12-06T02:56:39.0780089Z Updating files:  64% (296/461)
+2026-12-06T02:56:39.0783784Z Updating files:  65% (300/461)
+2026-12-06T02:56:39.0796411Z Updating files:  66% (305/461)
+2026-12-06T02:56:39.0799748Z Updating files:  67% (309/461)
+2026-12-06T02:56:39.0806615Z Updating files:  68% (314/461)
+2026-12-06T02:56:39.0814656Z Updating files:  69% (319/461)
+2026-12-06T02:56:39.1378646Z Updating files:  70% (323/461)
+2026-12-06T02:56:39.1759614Z Updating files:  71% (328/461)
+2026-12-06T02:56:39.1762561Z Updating files:  72% (332/461)
+2026-12-06T02:56:39.1771110Z Updating files:  73% (337/461)
+2026-12-06T02:56:39.1773701Z Updating files:  74% (342/461)
+2026-12-06T02:56:39.1775848Z Updating files:  75% (346/461)
+2026-12-06T02:56:39.1778018Z Updating files:  76% (351/461)
+2026-12-06T02:56:39.1781343Z Updating files:  77% (355/461)
+2026-12-06T02:56:39.1817360Z Updating files:  78% (360/461)
+2026-12-06T02:56:39.1821972Z Updating files:  79% (365/461)
+2026-12-06T02:56:39.1840275Z Updating files:  80% (369/461)
+2026-12-06T02:56:39.1844126Z Updating files:  81% (374/461)
+2026-12-06T02:56:39.1846842Z Updating files:  82% (379/461)
+2026-12-06T02:56:39.1850161Z Updating files:  83% (383/461)
+2026-12-06T02:56:39.1860289Z Updating files:  84% (388/461)
+2026-12-06T02:56:39.1865927Z Updating files:  85% (392/461)
+2026-12-06T02:56:39.1874057Z Updating files:  86% (397/461)
+2026-12-06T02:56:39.1877150Z Updating files:  87% (402/461)
+2026-12-06T02:56:39.1879995Z Updating files:  88% (406/461)
+2026-12-06T02:56:39.1882903Z Updating files:  89% (411/461)
+2026-12-06T02:56:39.1886873Z Updating files:  90% (415/461)
+2026-12-06T02:56:39.1890997Z Updating files:  91% (420/461)
+2026-12-06T02:56:39.1894433Z Updating files:  92% (425/461)
+2026-12-06T02:56:39.1898362Z Updating files:  93% (429/461)
+2026-12-06T02:56:39.1900765Z Updating files:  94% (434/461)
+2026-12-06T02:56:39.1904207Z Updating files:  95% (438/461)
+2026-12-06T02:56:39.1907363Z Updating files:  96% (443/461)
+2026-12-06T02:56:39.1909753Z Updating files:  97% (448/461)
+2026-12-06T02:56:39.1913375Z Updating files:  98% (452/461)
+2026-12-06T02:56:39.1916998Z Updating files:  99% (457/461)
+2026-12-06T02:56:39.1918270Z Updating files: 100% (461/461)
+2026-12-06T02:56:39.1919520Z Updating files: 100% (461/461), done.
+2026-12-06T02:56:39.1978458Z Note: switching to '23307f8a60e05ceb8b28e91917fa3fc503b493ca'.
+2026-12-06T02:56:39.1979957Z 
+2026-12-06T02:56:39.1981763Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T02:56:39.1984639Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T02:56:39.1987399Z state without impacting any branches by switching back to a branch.
+2026-12-06T02:56:39.1988653Z 
+2026-12-06T02:56:39.1989584Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T02:56:39.1991840Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T02:56:39.1993008Z 
+2026-12-06T02:56:39.1993592Z   git switch -c <new-branch-name>
+2026-12-06T02:56:39.1994354Z 
+2026-12-06T02:56:39.1994917Z Or undo this operation with:
+2026-12-06T02:56:39.1995601Z 
+2026-12-06T02:56:39.1996129Z   git switch -
+2026-12-06T02:56:39.1996641Z 
+2026-12-06T02:56:39.1997722Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T02:56:39.1999127Z 
+2026-12-06T02:56:39.2000975Z HEAD is now at 23307f8 Erdos1052: partition remaining 110 reflected boundary proofs and prioritize the prime61-113 child
+2026-12-06T02:56:39.2031941Z ##[endgroup]
+2026-12-06T02:56:39.2085424Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T02:56:39.2111974Z 23307f8a60e05ceb8b28e91917fa3fc503b493ca
+2026-12-06T02:56:39.2122687Z ##[group]Removing auth
+2026-12-06T02:56:39.2126371Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:56:39.2159806Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:56:39.2440681Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:56:39.2464712Z http.https://github.com/.extraheader
+2026-12-06T02:56:39.2475230Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:56:39.2507917Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:56:39.2860610Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:56:39.2867678Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:56:39.3081941Z ##[endgroup]
+2026-12-06T02:56:39.3519894Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:56:39.3521820Z with:
+2026-12-06T02:56:39.3522835Z   repository: google-deepmind/formal-conjectures
+2026-12-06T02:56:39.3524252Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:56:39.3525509Z   path: formal
+2026-12-06T02:56:39.3526441Z   persist-credentials: false
+2026-12-06T02:56:39.3536575Z   token: ***
+2026-12-06T02:56:39.3537512Z   ssh-strict: true
+2026-12-06T02:56:39.3538436Z   ssh-user: git
+2026-12-06T02:56:39.3539328Z   clean: true
+2026-12-06T02:56:39.3540271Z   sparse-checkout-cone-mode: true
+2026-12-06T02:56:39.3541688Z   fetch-depth: 1
+2026-12-06T02:56:39.3543001Z   fetch-tags: false
+2026-12-06T02:56:39.3544653Z   show-progress: true
+2026-12-06T02:56:39.3546281Z   lfs: false
+2026-12-06T02:56:39.3547841Z   submodules: false
+2026-12-06T02:56:39.3549059Z   set-safe-directory: true
+2026-12-06T02:56:39.3550173Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:56:39.3552400Z env:
+2026-12-06T02:56:39.3553478Z   GROUP_ID: group05
+2026-12-06T02:56:39.3555742Z   ROOT_IDS: 0,10,819,1761,2314,2528,3034,3046,3105,3739,3935,4406,4491,4494,4607,4670,4812,4834,4843,4896,4897,4913,4924
+2026-12-06T02:56:39.3559214Z ##[endgroup]
+2026-12-06T02:56:39.4415451Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-06T02:56:39.4422052Z ##[group]Getting Git version info
+2026-12-06T02:56:39.4423890Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-06T02:56:39.4457179Z [command]/usr/bin/git version
+2026-12-06T02:56:39.4496104Z git version 2.56.1
+2026-12-06T02:56:39.4517375Z ##[endgroup]
+2026-12-06T02:56:39.4530806Z Temporarily overriding HOME='/home/runner/work/_temp/86900078-dd61-409e-9f7d-ad7a3c898bc5' before making global git config changes
+2026-12-06T02:56:39.4535226Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:56:39.4538726Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T02:56:39.4568270Z ##[group]Initializing the repository
+2026-12-06T02:56:39.4573114Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-06T02:56:39.4613144Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T02:56:39.4615718Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T02:56:39.4618881Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T02:56:39.4621425Z hint: call:
+2026-12-06T02:56:39.4622273Z hint:
+2026-12-06T02:56:39.4623280Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T02:56:39.4625008Z hint:
+2026-12-06T02:56:39.4626298Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T02:56:39.4628301Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T02:56:39.4629896Z hint:
+2026-12-06T02:56:39.4631335Z hint: 	git branch -m <name>
+2026-12-06T02:56:39.4633018Z hint:
+2026-12-06T02:56:39.4634363Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T02:56:39.4636656Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-06T02:56:39.4640741Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-06T02:56:39.4662242Z ##[endgroup]
+2026-12-06T02:56:39.4663810Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:56:39.4666017Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T02:56:39.4698830Z ##[endgroup]
+2026-12-06T02:56:39.4700329Z ##[group]Setting up auth
+2026-12-06T02:56:39.4704726Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:56:39.4736650Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:56:39.5034679Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:56:39.5068144Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:56:39.5330819Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:56:39.5366780Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:56:39.5633174Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T02:56:39.5671741Z ##[endgroup]
+2026-12-06T02:56:39.5679641Z ##[group]Fetching the repository
+2026-12-06T02:56:39.5682850Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:56:40.0201116Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-06T02:56:40.0202851Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-06T02:56:40.0208695Z ##[endgroup]
+2026-12-06T02:56:40.0210027Z ##[group]Determining the checkout info
+2026-12-06T02:56:40.0211777Z ##[endgroup]
+2026-12-06T02:56:40.0217870Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T02:56:40.0261410Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T02:56:40.0291492Z ##[group]Checking out the ref
+2026-12-06T02:56:40.0305851Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:56:40.1773636Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-06T02:56:40.1774507Z 
+2026-12-06T02:56:40.1775242Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T02:56:40.1776802Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T02:56:40.1778091Z state without impacting any branches by switching back to a branch.
+2026-12-06T02:56:40.1778656Z 
+2026-12-06T02:56:40.1779071Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T02:56:40.1779985Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T02:56:40.1780919Z 
+2026-12-06T02:56:40.1781194Z   git switch -c <new-branch-name>
+2026-12-06T02:56:40.1781746Z 
+2026-12-06T02:56:40.1782198Z Or undo this operation with:
+2026-12-06T02:56:40.1782587Z 
+2026-12-06T02:56:40.1782818Z   git switch -
+2026-12-06T02:56:40.1783139Z 
+2026-12-06T02:56:40.1783591Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T02:56:40.1784215Z 
+2026-12-06T02:56:40.1784886Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-06T02:56:40.1786846Z ##[endgroup]
+2026-12-06T02:56:40.1826462Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T02:56:40.1851989Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T02:56:40.1861593Z ##[group]Removing auth
+2026-12-06T02:56:40.1866144Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:56:40.1904586Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:56:40.2177293Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:56:40.2199950Z http.https://github.com/.extraheader
+2026-12-06T02:56:40.2207963Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:56:40.2240306Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:56:40.2508196Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:56:40.2537861Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:56:40.2798075Z ##[endgroup]
+2026-12-06T02:56:40.2946191Z ##[group]Run set -euo pipefail
+2026-12-06T02:56:40.2946788Z [36;1mset -euo pipefail[0m
+2026-12-06T02:56:40.2947236Z [36;1mmkdir results[0m
+2026-12-06T02:56:40.2947871Z [36;1mgit -C work rev-parse HEAD > results/source-commit[0m
+2026-12-06T02:56:40.2948906Z [36;1msrc=work/research/math-fleet/workers/w406/zero/frontier[0m
+2026-12-06T02:56:40.2949904Z [36;1moriginal=work/research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/ZeroThree.lean[0m
+2026-12-06T02:56:40.2951242Z [36;1mpython3 "$src/reflection/make_checker.py" "$original" native/MathFleet/W114/ZeroThree.lean[0m
+2026-12-06T02:56:40.2952148Z [36;1mnode "$src/render_reflected.cjs" work native "$ROOT_IDS" 128 8 > results/trees.json[0m
+2026-12-06T02:56:40.2953044Z [36;1mpython3 - "$src/reflection/remaining-groups.json" results/trees.json "$GROUP_ID" <<'PY'[0m
+2026-12-06T02:56:40.2953739Z [36;1mimport json, sys[0m
+2026-12-06T02:56:40.2954248Z [36;1mplan = json.load(open(sys.argv[1]))[0m
+2026-12-06T02:56:40.2954777Z [36;1mobserved = json.load(open(sys.argv[2]))[0m
+2026-12-06T02:56:40.2955414Z [36;1mgroup = next(item for item in plan["groups"] if item["id"] == sys.argv[3])[0m
+2026-12-06T02:56:40.2956166Z [36;1massert sorted(item["index"] for item in observed) == group["roots"][0m
+2026-12-06T02:56:40.2956882Z [36;1massert sum(item["nodes"] for item in observed) == group["states"][0m
+2026-12-06T02:56:40.2957596Z [36;1massert sum(item["modules"] for item in observed) == group["modules"][0m
+2026-12-06T02:56:40.2958332Z [36;1mprint(json.dumps({"group": group, "observed": observed}, indent=2))[0m
+2026-12-06T02:56:40.2958910Z [36;1mPY[0m
+2026-12-06T02:56:40.2959500Z [36;1mfind native -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > results/files.sha256[0m
+2026-12-06T02:56:40.2996554Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:56:40.2997020Z env:
+2026-12-06T02:56:40.2997391Z   GROUP_ID: group05
+2026-12-06T02:56:40.2998036Z   ROOT_IDS: 0,10,819,1761,2314,2528,3034,3046,3105,3739,3935,4406,4491,4494,4607,4670,4812,4834,4843,4896,4897,4913,4924
+2026-12-06T02:56:40.2998722Z ##[endgroup]
+2026-12-06T02:56:47.3299392Z {
+2026-12-06T02:56:47.3299766Z   "group": {
+2026-12-06T02:56:47.3300135Z     "id": "group05",
+2026-12-06T02:56:47.3300654Z     "roots": [
+2026-12-06T02:56:47.3300972Z       0,
+2026-12-06T02:56:47.3301254Z       10,
+2026-12-06T02:56:47.3301611Z       819,
+2026-12-06T02:56:47.3301903Z       1761,
+2026-12-06T02:56:47.3302184Z       2314,
+2026-12-06T02:56:47.3302462Z       2528,
+2026-12-06T02:56:47.3302738Z       3034,
+2026-12-06T02:56:47.3303016Z       3046,
+2026-12-06T02:56:47.3303291Z       3105,
+2026-12-06T02:56:47.3303573Z       3739,
+2026-12-06T02:56:47.3303848Z       3935,
+2026-12-06T02:56:47.3304131Z       4406,
+2026-12-06T02:56:47.3304416Z       4491,
+2026-12-06T02:56:47.3304690Z       4494,
+2026-12-06T02:56:47.3304966Z       4607,
+2026-12-06T02:56:47.3305242Z       4670,
+2026-12-06T02:56:47.3305518Z       4812,
+2026-12-06T02:56:47.3305794Z       4834,
+2026-12-06T02:56:47.3306084Z       4843,
+2026-12-06T02:56:47.3306363Z       4896,
+2026-12-06T02:56:47.3306639Z       4897,
+2026-12-06T02:56:47.3306914Z       4913,
+2026-12-06T02:56:47.3307194Z       4924
+2026-12-06T02:56:47.3307805Z     ],
+2026-12-06T02:56:47.3308093Z     "states": 23819,
+2026-12-06T02:56:47.3308441Z     "modules": 249,
+2026-12-06T02:56:47.3308775Z     "root_count": 23,
+2026-12-06T02:56:47.3309512Z     "root_csv": "0,10,819,1761,2314,2528,3034,3046,3105,3739,3935,4406,4491,4494,4607,4670,4812,4834,4843,4896,4897,4913,4924"
+2026-12-06T02:56:47.3310312Z   },
+2026-12-06T02:56:47.3310789Z   "observed": [
+2026-12-06T02:56:47.3311163Z     {
+2026-12-06T02:56:47.3311442Z       "index": 0,
+2026-12-06T02:56:47.3311759Z       "nodes": 1850,
+2026-12-06T02:56:47.3312092Z       "terminal": 528,
+2026-12-06T02:56:47.3312438Z       "modules": 18,
+2026-12-06T02:56:47.3312783Z       "root": "Boundary0000",
+2026-12-06T02:56:47.3313180Z       "blocks": 3
+2026-12-06T02:56:47.3313489Z     },
+2026-12-06T02:56:47.3313761Z     {
+2026-12-06T02:56:47.3314326Z       "index": 10,
+2026-12-06T02:56:47.3314657Z       "nodes": 510,
+2026-12-06T02:56:47.3314984Z       "terminal": 173,
+2026-12-06T02:56:47.3315323Z       "modules": 5,
+2026-12-06T02:56:47.3315666Z       "root": "Boundary0010",
+2026-12-06T02:56:47.3316040Z       "blocks": 1
+2026-12-06T02:56:47.3316345Z     },
+2026-12-06T02:56:47.3316626Z     {
+2026-12-06T02:56:47.3316903Z       "index": 819,
+2026-12-06T02:56:47.3317216Z       "nodes": 187,
+2026-12-06T02:56:47.3317541Z       "terminal": 63,
+2026-12-06T02:56:47.3317871Z       "modules": 2,
+2026-12-06T02:56:47.3318202Z       "root": "Boundary0819",
+2026-12-06T02:56:47.3318577Z       "blocks": 1
+2026-12-06T02:56:47.3318879Z     },
+2026-12-06T02:56:47.3319149Z     {
+2026-12-06T02:56:47.3319431Z       "index": 1761,
+2026-12-06T02:56:47.3319755Z       "nodes": 248,
+2026-12-06T02:56:47.3320076Z       "terminal": 85,
+2026-12-06T02:56:47.3320561Z       "modules": 3,
+2026-12-06T02:56:47.3320901Z       "root": "Boundary1761",
+2026-12-06T02:56:47.3321286Z       "blocks": 1
+2026-12-06T02:56:47.3321601Z     },
+2026-12-06T02:56:47.3321872Z     {
+2026-12-06T02:56:47.3322149Z       "index": 2314,
+2026-12-06T02:56:47.3322478Z       "nodes": 168,
+2026-12-06T02:56:47.3322803Z       "terminal": 20,
+2026-12-06T02:56:47.3323134Z       "modules": 2,
+2026-12-06T02:56:47.3323463Z       "root": "Boundary2314",
+2026-12-06T02:56:47.3323835Z       "blocks": 1
+2026-12-06T02:56:47.3324138Z     },
+2026-12-06T02:56:47.3324408Z     {
+2026-12-06T02:56:47.3324745Z       "index": 2528,
+2026-12-06T02:56:47.3325064Z       "nodes": 177,
+2026-12-06T02:56:47.3325388Z       "terminal": 46,
+2026-12-06T02:56:47.3325718Z       "modules": 2,
+2026-12-06T02:56:47.3326071Z       "root": "Boundary2528",
+2026-12-06T02:56:47.3326445Z       "blocks": 1
+2026-12-06T02:56:47.3326743Z     },
+2026-12-06T02:56:47.3327015Z     {
+2026-12-06T02:56:47.3327294Z       "index": 3034,
+2026-12-06T02:56:47.3327612Z       "nodes": 323,
+2026-12-06T02:56:47.3327925Z       "terminal": 93,
+2026-12-06T02:56:47.3328260Z       "modules": 3,
+2026-12-06T02:56:47.3328593Z       "root": "Boundary3034",
+2026-12-06T02:56:47.3328973Z       "blocks": 1
+2026-12-06T02:56:47.3329274Z     },
+2026-12-06T02:56:47.3329548Z     {
+2026-12-06T02:56:47.3329823Z       "index": 3046,
+2026-12-06T02:56:47.3330143Z       "nodes": 321,
+2026-12-06T02:56:47.3330605Z       "terminal": 80,
+2026-12-06T02:56:47.3330941Z       "modules": 3,
+2026-12-06T02:56:47.3331269Z       "root": "Boundary3046",
+2026-12-06T02:56:47.3331641Z       "blocks": 1
+2026-12-06T02:56:47.3331944Z     },
+2026-12-06T02:56:47.3332216Z     {
+2026-12-06T02:56:47.3332504Z       "index": 3105,
+2026-12-06T02:56:47.3332832Z       "nodes": 1221,
+2026-12-06T02:56:47.3333154Z       "terminal": 363,
+2026-12-06T02:56:47.3333490Z       "modules": 13,
+2026-12-06T02:56:47.3333832Z       "root": "Boundary3105",
+2026-12-06T02:56:47.3334212Z       "blocks": 2
+2026-12-06T02:56:47.3334516Z     },
+2026-12-06T02:56:47.3334791Z     {
+2026-12-06T02:56:47.3335072Z       "index": 3739,
+2026-12-06T02:56:47.3335406Z       "nodes": 2174,
+2026-12-06T02:56:47.3335734Z       "terminal": 634,
+2026-12-06T02:56:47.3336077Z       "modules": 23,
+2026-12-06T02:56:47.3336421Z       "root": "Boundary3739",
+2026-12-06T02:56:47.3337201Z       "blocks": 3
+2026-12-06T02:56:47.3337514Z     },
+2026-12-06T02:56:47.3337785Z     {
+2026-12-06T02:56:47.3338066Z       "index": 3935,
+2026-12-06T02:56:47.3338391Z       "nodes": 191,
+2026-12-06T02:56:47.3338727Z       "terminal": 72,
+2026-12-06T02:56:47.3339076Z       "modules": 2,
+2026-12-06T02:56:47.3339423Z       "root": "Boundary3935",
+2026-12-06T02:56:47.3339795Z       "blocks": 1
+2026-12-06T02:56:47.3340094Z     },
+2026-12-06T02:56:47.3340368Z     {
+2026-12-06T02:56:47.3340805Z       "index": 4406,
+2026-12-06T02:56:47.3341152Z       "nodes": 567,
+2026-12-06T02:56:47.3341483Z       "terminal": 130,
+2026-12-06T02:56:47.3341822Z       "modules": 6,
+2026-12-06T02:56:47.3342155Z       "root": "Boundary4406",
+2026-12-06T02:56:47.3342527Z       "blocks": 1
+2026-12-06T02:56:47.3343046Z     },
+2026-12-06T02:56:47.3343406Z     {
+2026-12-06T02:56:47.3343685Z       "index": 4491,
+2026-12-06T02:56:47.3344005Z       "nodes": 596,
+2026-12-06T02:56:47.3344323Z       "terminal": 213,
+2026-12-06T02:56:47.3344666Z       "modules": 6,
+2026-12-06T02:56:47.3344998Z       "root": "Boundary4491",
+2026-12-06T02:56:47.3345373Z       "blocks": 1
+2026-12-06T02:56:47.3345673Z     },
+2026-12-06T02:56:47.3345942Z     {
+2026-12-06T02:56:47.3346219Z       "index": 4494,
+2026-12-06T02:56:47.3346541Z       "nodes": 256,
+2026-12-06T02:56:47.3346859Z       "terminal": 59,
+2026-12-06T02:56:47.3347196Z       "modules": 3,
+2026-12-06T02:56:47.3347521Z       "root": "Boundary4494",
+2026-12-06T02:56:47.3350581Z       "blocks": 1
+2026-12-06T02:56:47.3350916Z     },
+2026-12-06T02:56:47.3351194Z     {
+2026-12-06T02:56:47.3351476Z       "index": 4607,
+2026-12-06T02:56:47.3351809Z       "nodes": 849,
+2026-12-06T02:56:47.3352136Z       "terminal": 224,
+2026-12-06T02:56:47.3352474Z       "modules": 10,
+2026-12-06T02:56:47.3352829Z       "root": "Boundary4607",
+2026-12-06T02:56:47.3353214Z       "blocks": 2
+2026-12-06T02:56:47.3353521Z     },
+2026-12-06T02:56:47.3353793Z     {
+2026-12-06T02:56:47.3354078Z       "index": 4670,
+2026-12-06T02:56:47.3354411Z       "nodes": 1678,
+2026-12-06T02:56:47.3354735Z       "terminal": 488,
+2026-12-06T02:56:47.3355070Z       "modules": 18,
+2026-12-06T02:56:47.3355405Z       "root": "Boundary4670",
+2026-12-06T02:56:47.3355776Z       "blocks": 3
+2026-12-06T02:56:47.3356080Z     },
+2026-12-06T02:56:47.3356357Z     {
+2026-12-06T02:56:47.3356637Z       "index": 4812,
+2026-12-06T02:56:47.3356966Z       "nodes": 823,
+2026-12-06T02:56:47.3357292Z       "terminal": 202,
+2026-12-06T02:56:47.3357628Z       "modules": 9,
+2026-12-06T02:56:47.3357966Z       "root": "Boundary4812",
+2026-12-06T02:56:47.3358338Z       "blocks": 2
+2026-12-06T02:56:47.3358646Z     },
+2026-12-06T02:56:47.3358919Z     {
+2026-12-06T02:56:47.3359196Z       "index": 4834,
+2026-12-06T02:56:47.3359520Z       "nodes": 1187,
+2026-12-06T02:56:47.3359852Z       "terminal": 262,
+2026-12-06T02:56:47.3360188Z       "modules": 14,
+2026-12-06T02:56:47.3360690Z       "root": "Boundary4834",
+2026-12-06T02:56:47.3361066Z       "blocks": 2
+2026-12-06T02:56:47.3361374Z     },
+2026-12-06T02:56:47.3361649Z     {
+2026-12-06T02:56:47.3361928Z       "index": 4843,
+2026-12-06T02:56:47.3362248Z       "nodes": 369,
+2026-12-06T02:56:47.3362564Z       "terminal": 91,
+2026-12-06T02:56:47.3362891Z       "modules": 4,
+2026-12-06T02:56:47.3363218Z       "root": "Boundary4843",
+2026-12-06T02:56:47.3363592Z       "blocks": 1
+2026-12-06T02:56:47.3363895Z     },
+2026-12-06T02:56:47.3364165Z     {
+2026-12-06T02:56:47.3364444Z       "index": 4896,
+2026-12-06T02:56:47.3364773Z       "nodes": 1004,
+2026-12-06T02:56:47.3365099Z       "terminal": 220,
+2026-12-06T02:56:47.3365435Z       "modules": 10,
+2026-12-06T02:56:47.3365779Z       "root": "Boundary4896",
+2026-12-06T02:56:47.3366151Z       "blocks": 2
+2026-12-06T02:56:47.3366452Z     },
+2026-12-06T02:56:47.3366723Z     {
+2026-12-06T02:56:47.3367012Z       "index": 4897,
+2026-12-06T02:56:47.3367332Z       "nodes": 407,
+2026-12-06T02:56:47.3367655Z       "terminal": 94,
+2026-12-06T02:56:47.3367989Z       "modules": 4,
+2026-12-06T02:56:47.3368546Z       "root": "Boundary4897",
+2026-12-06T02:56:47.3368920Z       "blocks": 1
+2026-12-06T02:56:47.3369225Z     },
+2026-12-06T02:56:47.3369496Z     {
+2026-12-06T02:56:47.3369778Z       "index": 4913,
+2026-12-06T02:56:47.3370106Z       "nodes": 690,
+2026-12-06T02:56:47.3370572Z       "terminal": 163,
+2026-12-06T02:56:47.3370917Z       "modules": 8,
+2026-12-06T02:56:47.3371251Z       "root": "Boundary4913",
+2026-12-06T02:56:47.3371621Z       "blocks": 1
+2026-12-06T02:56:47.3371920Z     },
+2026-12-06T02:56:47.3372193Z     {
+2026-12-06T02:56:47.3372469Z       "index": 4924,
+2026-12-06T02:56:47.3372791Z       "nodes": 8023,
+2026-12-06T02:56:47.3373117Z       "terminal": 2136,
+2026-12-06T02:56:47.3373463Z       "modules": 81,
+2026-12-06T02:56:47.3373801Z       "root": "Boundary4924",
+2026-12-06T02:56:47.3374353Z       "blocks": 11
+2026-12-06T02:56:47.3374663Z     }
+2026-12-06T02:56:47.3374929Z   ]
+2026-12-06T02:56:47.3375192Z }
+2026-12-06T02:56:47.3514142Z ##[group]Run set -euo pipefail
+2026-12-06T02:56:47.3514525Z [36;1mset -euo pipefail[0m
+2026-12-06T02:56:47.3514836Z [36;1marchive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"[0m
+2026-12-06T02:56:47.3515574Z [36;1mcurl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"[0m
+2026-12-06T02:56:47.3516494Z [36;1mprintf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check[0m
+2026-12-06T02:56:47.3517075Z [36;1mtar --zstd -xf "$archive" -C "$RUNNER_TEMP"[0m
+2026-12-06T02:56:47.3517376Z [36;1mrm "$archive"[0m
+2026-12-06T02:56:47.3517953Z [36;1mexport PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"[0m
+2026-12-06T02:56:47.3518310Z [36;1mcd formal[0m
+2026-12-06T02:56:47.3518588Z [36;1mlean --version | tee ../results/lean-version.txt[0m
+2026-12-06T02:56:47.3519168Z [36;1mlake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }[0m
+2026-12-06T02:56:47.3519856Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-06T02:56:47.3520346Z [36;1mtop="$GITHUB_WORKSPACE"[0m
+2026-12-06T02:56:47.3521030Z [36;1mnative="$top/native"[0m
+2026-12-06T02:56:47.3521359Z [36;1mexport LEAN_PATH="$native:$(lake env printenv LEAN_PATH)"[0m
+2026-12-06T02:56:47.3521726Z [36;1mmkdir -p "$top/results/logs"[0m
+2026-12-06T02:56:47.3522003Z [36;1mcompile() {[0m
+2026-12-06T02:56:47.3522221Z [36;1m  local source="$1"[0m
+2026-12-06T02:56:47.3522455Z [36;1m  local label[0m
+2026-12-06T02:56:47.3522700Z [36;1m  label="$(basename "$source" .lean)"[0m
+2026-12-06T02:56:47.3523012Z [36;1m  local log="$top/results/logs/$label"[0m
+2026-12-06T02:56:47.3523597Z [36;1m  printf 'lean -j1 -M 5200 -DwarningAsError=true --root="%s" -o "%s" "%s"\n' "$native" "${source%.lean}.olean" "$source" > "$log.command"[0m
+2026-12-06T02:56:47.3524166Z [36;1m  cat "$log.command"[0m
+2026-12-06T02:56:47.3524397Z [36;1m  set +e[0m
+2026-12-06T02:56:47.3524878Z [36;1m  lean -j1 -M 5200 -DwarningAsError=true --root="$native" -o "${source%.lean}.olean" "$source" > "$log.stdout" 2> "$log.stderr"[0m
+2026-12-06T02:56:47.3525452Z [36;1m  local status=$?[0m
+2026-12-06T02:56:47.3525683Z [36;1m  set -e[0m
+2026-12-06T02:56:47.3525913Z [36;1m  printf '%s\n' "$status" > "$log.exit"[0m
+2026-12-06T02:56:47.3526209Z [36;1m  cat "$log.stdout"[0m
+2026-12-06T02:56:47.3526445Z [36;1m  cat "$log.stderr" >&2[0m
+2026-12-06T02:56:47.3526684Z [36;1m  test "$status" = 0[0m
+2026-12-06T02:56:47.3526906Z [36;1m}[0m
+2026-12-06T02:56:47.3527152Z [36;1mcompile "$native/MathFleet/W114/ZeroThree.lean"[0m
+2026-12-06T02:56:47.3527489Z [36;1mdir="$native/MathFleet/W406/Certified"[0m
+2026-12-06T02:56:47.3527804Z [36;1mIFS=, read -r -a roots <<< "$ROOT_IDS"[0m
+2026-12-06T02:56:47.3528089Z [36;1mfor id in "${roots[@]}"; do[0m
+2026-12-06T02:56:47.3528351Z [36;1m  printf -v padded '%04d' "$id"[0m
+2026-12-06T02:56:47.3528758Z [36;1m  for module in "$dir/Boundary${padded}Block"*.lean; do compile "$module"; done[0m
+2026-12-06T02:56:47.3529373Z [36;1m  compile "$dir/Boundary${padded}.lean"[0m
+2026-12-06T02:56:47.3529651Z [36;1mdone[0m
+2026-12-06T02:56:47.3529885Z [36;1mpython3 - "$top/results" "$ROOT_IDS" <<'PY'[0m
+2026-12-06T02:56:47.3530187Z [36;1mimport json, pathlib, re, sys[0m
+2026-12-06T02:56:47.3530672Z [36;1mresults = pathlib.Path(sys.argv[1])[0m
+2026-12-06T02:56:47.3531039Z [36;1mallowed = {"propext", "Classical.choice", "Quot.sound"}[0m
+2026-12-06T02:56:47.3531378Z [36;1mverified = [][0m
+2026-12-06T02:56:47.3531643Z [36;1mfor index in map(int, sys.argv[2].split(",")):[0m
+2026-12-06T02:56:47.3532023Z [36;1m    name = f"MathFleet.W406.Certified.Boundary{index:04d}"[0m
+2026-12-06T02:56:47.3532433Z [36;1m    path = results / "logs" / f"Boundary{index:04d}.stdout"[0m
+2026-12-06T02:56:47.3532774Z [36;1m    text = path.read_text()[0m
+2026-12-06T02:56:47.3533340Z [36;1m    match = re.search(re.escape("'" + name + "'") + r" depends on axioms: \[([^\]]*)\]", text)[0m
+2026-12-06T02:56:47.3533837Z [36;1m    assert match, (index, "missing axiom report")[0m
+2026-12-06T02:56:47.3534256Z [36;1m    axioms = {item.strip() for item in match[1].split(",") if item.strip()}[0m
+2026-12-06T02:56:47.3534670Z [36;1m    assert axioms <= allowed, (index, axioms)[0m
+2026-12-06T02:56:47.3535127Z [36;1m    verified.append({"root": index, "theorem": name, "axioms": sorted(axioms), "exit": 0})[0m
+2026-12-06T02:56:47.3535713Z [36;1m(results / "verified-roots.json").write_text(json.dumps(verified, indent=2) + "\n")[0m
+2026-12-06T02:56:47.3536131Z [36;1mPY[0m
+2026-12-06T02:56:47.3536447Z [36;1mtar -C "$native" -czf "$top/results/verified-modules.tar.gz" MathFleet[0m
+2026-12-06T02:56:47.3536835Z [36;1mecho 0 > "$top/results/exit"[0m
+2026-12-06T02:56:47.3569747Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:56:47.3569998Z env:
+2026-12-06T02:56:47.3570185Z   GROUP_ID: group05
+2026-12-06T02:56:47.3570794Z   ROOT_IDS: 0,10,819,1761,2314,2528,3034,3046,3105,3739,3935,4406,4491,4494,4607,4670,4812,4834,4843,4896,4897,4913,4924
+2026-12-06T02:56:47.3571261Z ##[endgroup]
+2026-12-06T02:56:51.5341924Z /home/runner/work/_temp/lean-4.33.1-linux.tar.zst: OK
+2026-12-06T02:56:56.6724501Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T02:58:20.1008891Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W114/ZeroThree.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W114/ZeroThree.lean"
+2026-12-06T02:58:22.0775059Z 'MathFleet.W114.ZeroThree.verifyCut' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:58:22.0859338Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0000Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0000Block0000.lean"
+2026-12-06T02:59:01.3616430Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0000Block0001.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0000Block0001.lean"
+2026-12-06T02:59:42.9527970Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0000Block0002.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0000Block0002.lean"
+2026-12-06T02:59:52.6307884Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0000.lean"
+2026-12-06T02:59:52.8987820Z 'MathFleet.W406.Certified.Boundary0000' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:59:52.9061493Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0010Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0010Block0000.lean"
+2026-12-06T03:00:24.4743164Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0010.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0010.lean"
+2026-12-06T03:00:24.7418376Z 'MathFleet.W406.Certified.Boundary0010' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:00:24.7496903Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0819Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0819Block0000.lean"
+2026-12-06T03:00:32.5651537Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0819.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary0819.lean"
+2026-12-06T03:00:32.8318219Z 'MathFleet.W406.Certified.Boundary0819' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:00:32.8399347Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary1761Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary1761Block0000.lean"
+2026-12-06T03:00:46.1093548Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary1761.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary1761.lean"
+2026-12-06T03:00:46.3758953Z 'MathFleet.W406.Certified.Boundary1761' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:00:46.3841709Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary2314Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary2314Block0000.lean"
+2026-12-06T03:00:52.0132265Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary2314.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary2314.lean"
+2026-12-06T03:00:52.2824124Z 'MathFleet.W406.Certified.Boundary2314' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:00:52.2903827Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary2528Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary2528Block0000.lean"
+2026-12-06T03:01:01.0648303Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary2528.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary2528.lean"
+2026-12-06T03:01:01.3355226Z 'MathFleet.W406.Certified.Boundary2528' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:01:01.3440676Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3034Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3034Block0000.lean"
+2026-12-06T03:01:16.0178313Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3034.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3034.lean"
+2026-12-06T03:01:16.2844723Z 'MathFleet.W406.Certified.Boundary3034' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:01:16.2933579Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3046Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3046Block0000.lean"
+2026-12-06T03:01:32.4885237Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3046.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3046.lean"
+2026-12-06T03:01:32.7549812Z 'MathFleet.W406.Certified.Boundary3046' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:01:32.7629717Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3105Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3105Block0000.lean"
+2026-12-06T03:02:23.7190350Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3105Block0001.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3105Block0001.lean"
+2026-12-06T03:02:48.4321040Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3105.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3105.lean"
+2026-12-06T03:02:48.7020911Z 'MathFleet.W406.Certified.Boundary3105' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:02:48.7101116Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3739Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3739Block0000.lean"
+2026-12-06T03:03:35.2569364Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3739Block0001.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3739Block0001.lean"
+2026-12-06T03:04:16.8898594Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3739Block0002.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3739Block0002.lean"
+2026-12-06T03:04:47.4045323Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3739.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3739.lean"
+2026-12-06T03:04:47.6717750Z 'MathFleet.W406.Certified.Boundary3739' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:04:47.6798913Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3935Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3935Block0000.lean"
+2026-12-06T03:05:01.8394905Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3935.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary3935.lean"
+2026-12-06T03:05:02.1086542Z 'MathFleet.W406.Certified.Boundary3935' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:05:02.1174721Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4406Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4406Block0000.lean"
+2026-12-06T03:05:30.5060737Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4406.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4406.lean"
+2026-12-06T03:05:30.7740313Z 'MathFleet.W406.Certified.Boundary4406' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:05:30.7818909Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4491Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4491Block0000.lean"
+2026-12-06T03:06:04.9866919Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4491.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4491.lean"
+2026-12-06T03:06:05.2534147Z 'MathFleet.W406.Certified.Boundary4491' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:06:05.2624189Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4494Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4494Block0000.lean"
+2026-12-06T03:06:16.0979600Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4494.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4494.lean"
+2026-12-06T03:06:16.3654825Z 'MathFleet.W406.Certified.Boundary4494' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:06:16.3737409Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4607Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4607Block0000.lean"
+2026-12-06T03:06:56.5421604Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4607Block0001.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4607Block0001.lean"
+2026-12-06T03:07:05.2416278Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4607.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4607.lean"
+2026-12-06T03:07:05.5137303Z 'MathFleet.W406.Certified.Boundary4607' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:07:05.5214118Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4670Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4670Block0000.lean"
+2026-12-06T03:08:03.0017977Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4670Block0001.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4670Block0001.lean"
+2026-12-06T03:08:57.1991849Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4670Block0002.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4670Block0002.lean"
+2026-12-06T03:09:05.5785907Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4670.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4670.lean"
+2026-12-06T03:09:05.8459188Z 'MathFleet.W406.Certified.Boundary4670' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:09:05.8546499Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4812Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4812Block0000.lean"
+2026-12-06T03:09:50.9922255Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4812Block0001.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4812Block0001.lean"
+2026-12-06T03:09:53.8543064Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4812.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4812.lean"
+2026-12-06T03:09:54.1269821Z 'MathFleet.W406.Certified.Boundary4812' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:09:54.1354240Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4834Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4834Block0000.lean"
+2026-12-06T03:10:25.4692755Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4834Block0001.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4834Block0001.lean"
+2026-12-06T03:10:45.6831275Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4834.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4834.lean"
+2026-12-06T03:10:45.9527867Z 'MathFleet.W406.Certified.Boundary4834' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:10:45.9606231Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4843Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4843Block0000.lean"
+2026-12-06T03:11:01.7895881Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4843.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4843.lean"
+2026-12-06T03:11:02.0549032Z 'MathFleet.W406.Certified.Boundary4843' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:11:02.0629703Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4896Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4896Block0000.lean"
+2026-12-06T03:11:33.4812868Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4896Block0001.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4896Block0001.lean"
+2026-12-06T03:11:42.2897092Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4896.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4896.lean"
+2026-12-06T03:11:42.5555187Z 'MathFleet.W406.Certified.Boundary4896' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:11:42.5635452Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4897Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4897Block0000.lean"
+2026-12-06T03:12:00.1522128Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4897.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4897.lean"
+2026-12-06T03:12:00.4238607Z 'MathFleet.W406.Certified.Boundary4897' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:12:00.4323556Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4913Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4913Block0000.lean"
+2026-12-06T03:12:41.7177950Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4913.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4913.lean"
+2026-12-06T03:12:41.9869183Z 'MathFleet.W406.Certified.Boundary4913' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:12:41.9953142Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0000.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0000.lean"
+2026-12-06T03:13:17.7850143Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0001.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0001.lean"
+2026-12-06T03:13:48.8906512Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0002.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0002.lean"
+2026-12-06T03:14:19.8371434Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0003.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0003.lean"
+2026-12-06T03:14:52.9141279Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0004.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0004.lean"
+2026-12-06T03:15:29.5630984Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0005.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0005.lean"
+2026-12-06T03:16:00.4688042Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0006.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0006.lean"
+2026-12-06T03:16:41.2227038Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0007.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0007.lean"
+2026-12-06T03:17:22.3403818Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0008.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0008.lean"
+2026-12-06T03:18:06.9900827Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0009.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0009.lean"
+2026-12-06T03:18:41.7535596Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0010.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924Block0010.lean"
+2026-12-06T03:18:47.4794618Z lean -j1 -M 5200 -DwarningAsError=true --root="/home/runner/work/math-work/math-work/native" -o "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924.olean" "/home/runner/work/math-work/math-work/native/MathFleet/W406/Certified/Boundary4924.lean"
+2026-12-06T03:18:47.7553677Z 'MathFleet.W406.Certified.Boundary4924' depends on axioms: [propext, Quot.sound]
+2026-12-06T03:18:55.9390305Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T03:18:55.9390995Z with:
+2026-12-06T03:18:55.9391216Z   name: reflected-boundaries-group05
+2026-12-06T03:18:55.9391482Z   path: results/
+2026-12-06T03:18:55.9391693Z   if-no-files-found: warn
+2026-12-06T03:18:55.9391930Z   compression-level: 6
+2026-12-06T03:18:55.9392148Z   overwrite: false
+2026-12-06T03:18:55.9392360Z   include-hidden-files: false
+2026-12-06T03:18:55.9392593Z env:
+2026-12-06T03:18:55.9392774Z   GROUP_ID: group05
+2026-12-06T03:18:55.9393170Z   ROOT_IDS: 0,10,819,1761,2314,2528,3034,3046,3105,3739,3935,4406,4491,4494,4607,4670,4812,4834,4843,4896,4897,4913,4924
+2026-12-06T03:18:55.9393621Z ##[endgroup]
+2026-12-06T03:18:56.1130366Z (node:4464) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T03:18:56.1131851Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T03:18:56.1659844Z With the provided path, there will be 279 files uploaded
+2026-12-06T03:18:56.1666713Z Artifact name is valid!
+2026-12-06T03:18:56.1667197Z Root directory input is valid!
+2026-12-06T03:18:56.5907652Z Beginning upload of artifact content to blob storage
+2026-12-06T03:18:57.0714254Z (node:4464) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T03:18:58.0466000Z Uploaded bytes 8388608
+2026-12-06T03:18:58.2879006Z Uploaded bytes 16777216
+2026-12-06T03:18:58.4419170Z Uploaded bytes 25165824
+2026-12-06T03:18:58.5633534Z Uploaded bytes 33554432
+2026-12-06T03:18:58.7311657Z Uploaded bytes 41943040
+2026-12-06T03:18:58.8675858Z Uploaded bytes 50331648
+2026-12-06T03:18:58.9917733Z Uploaded bytes 58720256
+2026-12-06T03:18:59.1870702Z Uploaded bytes 63267191
+2026-12-06T03:18:59.2681001Z Finished uploading artifact content to blob storage!
+2026-12-06T03:18:59.2684274Z SHA256 digest of uploaded artifact zip is 648f3f28735b0186c8d6f942374320b851b9d42b81a23d12b35914adfef2696c
+2026-12-06T03:18:59.2686285Z Finalizing artifact upload
+2026-12-06T03:18:59.6824319Z Artifact reflected-boundaries-group05.zip successfully finalized. Artifact ID 15967552400
+2026-12-06T03:18:59.6825554Z Artifact reflected-boundaries-group05 has been successfully uploaded! Final size is 63267191 bytes. Artifact ID is 15967552400
+2026-12-06T03:18:59.6833504Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47588893008/artifacts/15967552400
+2026-12-06T03:18:59.7112280Z Post job cleanup.
+2026-12-06T03:18:59.7967608Z [command]/usr/bin/git version
+2026-12-06T03:18:59.8042641Z git version 2.56.1
+2026-12-06T03:18:59.8081113Z Temporarily overriding HOME='/home/runner/work/_temp/56c075a2-8920-43ad-b238-37efaa9cc458' before making global git config changes
+2026-12-06T03:18:59.8082518Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:18:59.8087486Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T03:18:59.8126895Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:18:59.8161574Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:18:59.8461849Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:18:59.8494813Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:18:59.8767355Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:18:59.8799769Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:18:59.9239413Z Post job cleanup.
+2026-12-06T03:19:00.0144832Z [command]/usr/bin/git version
+2026-12-06T03:19:00.0185334Z git version 2.56.1
+2026-12-06T03:19:00.0225523Z Temporarily overriding HOME='/home/runner/work/_temp/1dff9786-73a8-4e82-b0e0-ea82f5b0a158' before making global git config changes
+2026-12-06T03:19:00.0227336Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:19:00.0231462Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/work
+2026-12-06T03:19:00.0272166Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:19:00.0304863Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:19:00.0603931Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:19:00.0639102Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:19:00.0921431Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:19:00.0959632Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:19:00.1372165Z Cleaning up orphan processes
+2026-12-06T03:19:00.1917674Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
