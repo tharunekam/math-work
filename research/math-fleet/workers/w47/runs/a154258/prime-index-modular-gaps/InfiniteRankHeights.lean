@@ -11,7 +11,7 @@ open Nat A154258.ModularGap.Arithmetic
 /-- If a prime b occurs in rank block l, its finite state space imposes l ≤ b². -/
 theorem rank_le_factor_square {b l : ℕ} (hb : b.Prime) (hl : l.Prime) (hsix : 6<l)
     (hd : b ∣ fib (2*l)) : l ≤ b^2 := by
-  letI : NeZero b := ⟨hb.ne_zero⟩
+  let _ : NeZero b := ⟨hb.ne_zero⟩
   let state (i : Fin l) : ZMod b × ZMod b :=
     ((fib (0+12*(i:ℕ)):ZMod b),(fib (0+12*(i:ℕ)+1):ZMod b))
   have rank (d : ℕ) (h : b ∣ fib d) := double_prime_index_dvd_of_common_zero hb hl hd h
@@ -39,7 +39,7 @@ theorem range_modulus_card (X l : ℕ) (bad : Finset ℕ) :
     intro j hj
     obtain ⟨hx,hm⟩ := Finset.mem_filter.mp hj
     have le : j/l ≤ X/l := Nat.div_le_div_right (Nat.le_of_lt (Finset.mem_range.mp hx))
-    exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by omega),hm⟩
+    exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (show j/l<X/l+1 by omega),hm⟩
   have inj : Set.InjOn f (↑((Finset.range X).filter (fun j => j%l ∈ bad)) : Set ℕ) := by
     intro i _ j _ heq
     have hd : i/l=j/l := congrArg Prod.fst heq
