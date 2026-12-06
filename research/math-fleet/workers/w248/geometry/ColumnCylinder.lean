@@ -1,8 +1,4 @@
-prelude
-import Init.Omega
-import Init.RCases
-import Init.Classical
-import Init.Data.Fin.Basic
+import Init
 
 namespace CayleyGrowth.ColumnCylinder
 
@@ -48,50 +44,26 @@ private theorem small_exterior (n a b c d : Nat) (hn : 10 ≤ n)
   rw [small_expanded n a hn ha, small_expanded n b hn hb,
     small_expanded n c hn hc, small_expanded n d hn hd]
 
-private theorem local_low (x y z : Fin 9) :
-    x.val = 0 ∨ 2 ≤ row 10 x.val y.val z.val := by
-  by_cases hx : x.val = 0
-  · exact Or.inl hx
-  · exact Or.inr (ordinary 10 x.val y.val z.val (by omega) (by omega))
-
-set_option maxHeartbeats 4000000 in
-theorem low_table (a b c d : Fin 9) :
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 12000000 in
+theorem low_table : ∀ a b c d : Fin 9,
     (6 ≤ a.val+b.val+c.val+d.val →
       8 ≤ exterior 10 a.val b.val c.val d.val) ∧
     (a.val+b.val+c.val+d.val ≤ 8 →
-      a.val+b.val+c.val+d.val ≤ exterior 10 a.val b.val c.val d.val) := by
-  unfold exterior
-  have na := neighbor 10 a.val b.val d.val
-  have nb := neighbor 10 b.val a.val c.val
-  have nc := neighbor 10 c.val b.val d.val
-  have nd := neighbor 10 d.val a.val c.val
-  rcases local_low a b d with ha | ha <;>
-    rcases local_low b a c with hb | hb <;>
-    rcases local_low c b d with hc | hc <;>
-    rcases local_low d a c with hd | hd <;> constructor <;> intro h <;> omega
+      a.val+b.val+c.val+d.val ≤ exterior 10 a.val b.val c.val d.val) := by decide
 
-private theorem local_high (x y z : Nat) :
-    (2 ≤ holes x y z ∨ x ≤ holes x y z) ∧
-    x ≤ y + holes x y z ∧ x ≤ z + holes x y z := by
-  unfold holes
-  omega
-
-set_option maxHeartbeats 4000000 in
-theorem high_table (a b c d : Fin 9) (total : 13 ≤ a.val+b.val+c.val+d.val) :
-    8 ≤ holeExterior a.val b.val c.val d.val := by
-  unfold holeExterior
-  obtain ⟨aa, na⟩ := local_high a.val b.val d.val
-  obtain ⟨bb, nb⟩ := local_high b.val a.val c.val
-  obtain ⟨cc, nc⟩ := local_high c.val b.val d.val
-  obtain ⟨dd, nd⟩ := local_high d.val a.val c.val
-  rcases aa with aa | aa <;> rcases bb with bb | bb <;>
-    rcases cc with cc | cc <;> rcases dd with dd | dd <;> omega
+set_option maxRecDepth 200000 in
+set_option maxHeartbeats 12000000 in
+theorem high_table : ∀ a b c d : Fin 9,
+    13 ≤ a.val+b.val+c.val+d.val →
+    8 ≤ holeExterior a.val b.val c.val d.val := by decide
 
 theorem sparse (n a b c d : Nat) (hn : 10 ≤ n) (hk : a+b+c+d ≤ 8) :
     a+b+c+d ≤ exterior n a b c d := by
   rw [small_exterior n a b c d hn (by omega) (by omega) (by omega) (by omega)]
   exact (low_table ⟨a,by omega⟩ ⟨b,by omega⟩ ⟨c,by omega⟩ ⟨d,by omega⟩).2 hk
 
+set_option maxHeartbeats 1600000 in
 theorem interior (n a b c d : Nat) (hn : 10 ≤ n)
     (ha : a ≤ n) (hb : b ≤ n) (hc : c ≤ n) (hd : d ≤ n)
     (hk : 6 ≤ a+b+c+d) (hu : a+b+c+d+13 ≤ 4*n) :
