@@ -5,7 +5,7 @@
   "worker_branch": "research/math-fleet/w382",
   "run_id": "w382-erdos142-interval90",
   "status": "IN_PROGRESS",
-  "timestamp": "2026-12-06T02:55:40Z",
+  "timestamp": "2026-12-06T03:12:20Z",
   "scope": "∀ T : Finset ℕ, T ⊆ Icc 1 90 →\n    (T : Set ℕ).IsAPOfLengthFree 4 → T.card ≤ 40",
   "target_path": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.lean",
   "prerequisite_path": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
@@ -830,7 +830,12 @@
         16,
         20
       ],
-      "ordinary_kernel_verified": false
+      "ordinary_kernel_verified": false,
+      "xor_repair": {
+        "source": "c3b2a74bd3400e6cfcb654508f7fe3319e3c3959",
+        "run": 47601384695,
+        "receipt": "checker/mask-capacity-xor.json"
+      }
     },
     "complete_forward_kernel": {
       "source": "7d141bd4fa3c7aec925b70ccbafdabbbe1900ac1",
@@ -842,6 +847,12 @@
       "axiom_reports": 10,
       "receipt": "checker/forward-capacities-45.json",
       "artifact": 15966876837
+    },
+    "sharp_kernel": {
+      "source": "2127f3be7b06c305eaf9fbf15631ef2af1dc4103",
+      "run": 47600884301,
+      "all_46_witnesses_numerically_checked": true,
+      "ordinary_kernel_verified": false
     }
   },
   "origin_normalization": {
@@ -866,7 +877,12 @@
     "native_receipt": "census/origin-prefix-counts.json",
     "kernel_run": 47585609965,
     "linux_workflow": ".github/workflows/w382-linux-core.yml",
-    "first_failure": "checker/origin-normalization-first.json"
+    "first_failure": "checker/origin-normalization-first.json",
+    "last_reassociation_repair": {
+      "source": "6615e39659a0e18f867700ea72c2d99edc7d9e6c",
+      "run": 47600515405,
+      "receipt": "checker/origin-add-association.json"
+    }
   },
   "native_recovery": {
     "receipt": "checker/native-linux-bootstrap.json",
@@ -907,6 +923,24 @@
       "scope": "For a 90-site free selection with count 22 in its first 45 sites and an indicated initial word on 21 sites, count on all 90 sites is at most 40.",
       "kernel_verified": false,
       "run": 47600337666
+    },
+    "exhaustive_population22": {
+      "source_inputs": "census/population22.u64le",
+      "plan": "census/population22-frontier.json",
+      "workflow": ".github/workflows/w382-full-population22.yml",
+      "independent_complete_enumeration": true,
+      "interval_width": 45,
+      "population": 22,
+      "ten_bit_patterns": 1024,
+      "invalid_by_original_4ap": 356,
+      "free_initial": 668,
+      "nonempty_initial": 546,
+      "original_profiles": 265779,
+      "visited_states": 317096615,
+      "bounded_ground_checks": 61456,
+      "work_ranges": 32,
+      "ordinary_kernel_complete": false,
+      "publication": "Each accepted range persists its generated Lean source, objects, commands and exact receipt. The final theorem states both directions of membership."
     }
   }
 }
