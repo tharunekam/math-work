@@ -1,0 +1,126 @@
+name: W102 signed forest carrier certificates
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/kernel-requests/native-forest-733/*.json']
+permissions:
+  contents: read
+jobs:
+  exact-kernel:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      REQUEST_DIR: research/lefttosolve/mo-460505/w102/kernel-requests/native-forest-733
+      RESEARCH: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native
+      DEPENDENCIES: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102/kernel-requests/native-forest-733
+      - name: Read the immutable source request
+        id: request
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          python3 - <<'PY'
+          import json, os, pathlib, re, subprocess
+          prefix=os.environ["REQUEST_DIR"]+"/"
+          changed=subprocess.check_output(["git","diff-tree","--no-commit-id","--name-only","--diff-filter=A","-r","HEAD"],text=True).splitlines()
+          files=[p for p in changed if p.startswith(prefix) and p.endswith(".json")]
+          assert len(files)==1, files
+          source=pathlib.Path(files[0])
+          data=json.loads(source.read_text())
+          pin=data["source_commit"]
+          assert re.fullmatch(r"[0-9a-f]{40}",pin) and source.stem==pin
+          assert data["version"]==1 and data["lean"]=="v4.33.1"
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:print("pin="+pin,file=f)
+          pathlib.Path("receipts/request.json").write_bytes(source.read_bytes())
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.request.outputs.pin }}
+          path: frozen
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+      - name: Check original source bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,re,subprocess
+          d=json.loads(pathlib.Path("receipts/request.json").read_text())
+          pin=subprocess.check_output(["git","-C","frozen","rev-parse","HEAD"],text=True).strip()
+          assert pin==d["source_commit"]
+          deps={"TranslatedPlaneConflict.lean","ConditionalIntersectionLines.lean","SignedThirdExclusion.lean","Primary1660SignedObstruction.lean","SignedJoinTrace.lean"}
+          local={"NativeForest733Trace.lean","NativeForestCarrierGeometry.lean","NativeForestCarrierBinaries.lean","reproduce-forest-733.py"}
+          assert set(d["files"])==deps|local
+          for name,expected in d["files"].items():
+              path=os.environ["DEPENDENCIES" if name in deps else "RESEARCH"]+"/"+name
+              blob=subprocess.check_output(["git","-C","frozen","rev-parse","HEAD:"+path],text=True).strip()
+              data=(pathlib.Path("frozen")/path).read_bytes()
+              assert blob==expected["git_blob"] and hashlib.sha256(data).hexdigest()==expected["sha256"],name
+              if name.endswith(".lean"): assert not re.search(rb"\b(?:sorry|admit|sorryAx)\b|^\s*(private\s+)?axiom\s+",data,re.M),name
+          names=["W102.NativeForest733."+s for s in ["signed112_1129_and_1052_89_exclude_short733","carrier_disjunction_exclusions","three_incompatible_signed_values"]]
+          assert names==d["decls"]
+          pathlib.Path("receipts/identity.txt").write_text("source="+pin+"\ntrigger="+os.environ["GITHUB_SHA"]+"\nrun="+os.environ["GITHUB_RUN_ID"]+"\n")
+          PY
+      - name: Check every physical join and all finite carrier alternatives
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y elan zstd
+          fi
+          toolchain=leanprover/lean4:v4.33.1
+          elan toolchain install "$toolchain"
+          exe=$(elan which --toolchain "$toolchain" lean)
+          "$exe" --version | tee receipts/lean-version.txt
+          test "$("$exe" --githash)" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          export MALLOC_ARENA_MAX=1 LEAN_NUM_THREADS=1 MIMALLOC_PURGE_DELAY=0 W102_LEAN_MB=2400
+          python3 "frozen/$RESEARCH/reproduce-forest-733.py" "$exe" "frozen/$DEPENDENCIES" "frozen/$RESEARCH/NativeForest733Trace.lean" stage | tee receipts/trace.log
+          cp stage/verified-kernel.json receipts/trace-kernel.json
+          cp "frozen/$RESEARCH"/NativeForestCarrier{Geometry,Binaries}.lean stage/
+          cd stage
+          export LEAN_PATH="$PWD"
+          python3 - "$exe" <<'PY'
+          import hashlib,json,pathlib,re,subprocess,sys
+          exe=sys.argv[1]
+          req=json.loads(pathlib.Path("../receipts/request.json").read_text())
+          names=req["decls"]
+          pathlib.Path("AuditAllForest.lean").write_text("import NativeForestCarrierBinaries\n"+"".join("#print axioms "+n+"\n" for n in names))
+          commands=[]
+          for mod in ["NativeForestCarrierGeometry","NativeForestCarrierBinaries","AuditAllForest"]:
+              args=["-DElab.async=false","-j1","-M","2400","-R","."]
+              if mod!="AuditAllForest":args+=["-o",mod+".olean"]
+              args+=[mod+".lean"]
+              cmd=subprocess.run([exe,*args],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+              print(cmd.stdout,flush=True)
+              record={"args":["lean",*args],"stdout":cmd.stdout,"exit_status":cmd.returncode,
+                      "source_sha256":hashlib.sha256(pathlib.Path(mod+".lean").read_bytes()).hexdigest()}
+              commands.append(record)
+              pathlib.Path("../receipts/composition.json").write_text(json.dumps(commands,indent=2)+"\n")
+              assert cmd.returncode==0,mod
+              if mod!="AuditAllForest":record["olean_sha256"]=hashlib.sha256(pathlib.Path(mod+".olean").read_bytes()).hexdigest()
+          matches=re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",commands[-1]["stdout"])
+          assert len(matches)==len(names) and set(n for n,v in matches)==set(names),matches
+          ax={n:[x.strip() for x in v.split(",") if x.strip()] for n,v in matches}
+          assert all(set(a)<={"propext","Quot.sound"} for a in ax.values()),ax
+          pathlib.Path("../receipts/axioms.json").write_text(json.dumps(ax,indent=2)+"\n")
+          PY
+      - name: Preserve the complete source and kernel receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w102-native-forest-733-${{ github.run_id }}
+          path: |
+            receipts/
+            stage/*.lean
+            stage/*.checked.json
+          retention-days: 90
