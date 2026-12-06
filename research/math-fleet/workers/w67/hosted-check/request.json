@@ -1,211 +1,27 @@
 {
   "mode": "helpers",
-  "upstream": "b4eeacb116ff0a966ecaf63ffd6bd90a6a7d5bb1",
+  "upstream": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
   "source_dir": "runs/w67-712-r47483022840",
   "imports": [
-    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite"
+    "Mathlib"
   ],
   "expected_environment": {
-    "upstream": "b4eeacb116ff0a966ecaf63ffd6bd90a6a7d5bb1",
+    "upstream": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Audit the finite missing-triple and Ramsey augmentation bounds, the exact two-weight polynomial certificates, and the arithmetic transfer from the thirteen-vertex native census.",
+  "purpose": "Retry only corrected PG weighted-cover dual and actual seed 19812464 table pilot; line 22 specifies the sum function explicitly. No rebuild of prior successful modules.",
   "helpers": [
     {
-      "module": "FleetHelpers.SaturatedTemplate",
-      "git_blob": "c3f518a827d297da627c331e3049b30d52214409",
+      "module": "FleetHelpers.FiveCoverPGWeightedDual",
+      "git_blob": "6e111f3873e021777de2891901d248833334a22b",
       "exports": [
-        "FleetHelpers.SaturatedTemplate.no_blocker",
-        "FleetHelpers.SaturatedTemplate.column_equivalences",
-        "FleetHelpers.SaturatedTemplate.identical_outgoing"
-      ]
-    },
-    {
-      "module": "FleetHelpers.MaximalColourWords",
-      "git_blob": "9ea6ece51f344ef875bb5f4c090514fa97dd4593",
-      "exports": [
-        "FleetHelpers.SaturatedTemplate.saturated_of_maximal",
-        "FleetHelpers.SaturatedTemplate.maximal_rows"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Density",
-      "git_blob": "2a08c05d09c145378f0e3f19d3bac10740c77ae4",
-      "exports": [
-        "FleetHelpers.Erdos712.density_unique",
-        "FleetHelpers.Erdos712.tetrahedron_of_answer",
-        "FleetHelpers.Erdos712.density_le_of_finite_counts",
-        "FleetHelpers.Erdos712.le_density_of_finite_counts"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Blowup",
-      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
-      "exports": [
-        "FleetHelpers.Blowup.injOn_clique_of_injOn_edges",
-        "FleetHelpers.Blowup.clique_projects",
-        "FleetHelpers.Blowup.liftFamily_clique_free"
-      ]
-    },
-    {
-      "module": "FleetHelpers.BlowupCount",
-      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
-      "exports": [
-        "FleetHelpers.Blowup.mem_sectionEdge",
-        "FleetHelpers.Blowup.card_sectionEdge",
-        "FleetHelpers.Blowup.image_sectionEdge",
-        "FleetHelpers.Blowup.sectionEdge_mem_liftFamily",
-        "FleetHelpers.Blowup.card_mul_pow_le_liftFamily",
-        "FleetHelpers.Blowup.card_le_extremal_of_equiv",
-        "FleetHelpers.Blowup.balanced_count_le_extremal"
-      ]
-    },
-    {
-      "module": "FleetHelpers.TemplateSampling",
-      "git_blob": "399d73bf4306965063e4b3ca736b6c4d5fea4ff3",
-      "exports": [
-        "FleetHelpers.TemplateSampling.triple_mem",
-        "FleetHelpers.TemplateSampling.uniform",
-        "FleetHelpers.TemplateSampling.averaged",
-        "FleetHelpers.TemplateSampling.density",
-        "FleetHelpers.TemplateSampling.clone_density"
-      ]
-    },
-    {
-      "module": "FleetHelpers.ColourExtension",
-      "git_blob": "2241fb9de38c83d96a888987dce264cca932ed0b",
-      "exports": [
-        "FleetHelpers.ColourExtension.valid_iff"
-      ]
-    },
-    {
-      "module": "FleetHelpers.ColourExtensionWords",
-      "git_blob": "72c1913ae2e834212371738126550509bcda5227",
-      "exports": [
-        "FleetHelpers.ColourExtension.valid_iff_free"
-      ]
-    },
-    {
-      "module": "FleetHelpers.OrderedTripleCount",
-      "git_blob": "0f93d96a09053e7ec75510b7c47d21096e3a2893",
-      "exports": [
-        "FleetHelpers.OrderedTripleCount.card_records",
-        "FleetHelpers.OrderedTripleCount.recover",
-        "FleetHelpers.OrderedTripleCount.injective_on",
-        "FleetHelpers.OrderedTripleCount.bound"
-      ]
-    },
-    {
-      "module": "FleetHelpers.RepeatedWords",
-      "git_blob": "c01ce9b6e754a56db18de2c26b5c5ca7379748d8",
-      "exports": [
-        "FleetHelpers.RepeatedWords.decode_word",
-        "FleetHelpers.RepeatedWords.distinct_record",
-        "FleetHelpers.RepeatedWords.word_not_distinct",
-        "FleetHelpers.RepeatedWords.augmented"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Codegree",
-      "git_blob": "c63ab0f3c0986131f72e1246d782209bcde6c7bb",
-      "exports": [
-        "FleetHelpers.Codegree.complete_of_four_triples",
-        "FleetHelpers.Codegree.pairHit_le_one",
-        "FleetHelpers.Codegree.edge_codegree_sum_add_three_le",
-        "FleetHelpers.Codegree.edge_codegree_sum_fin"
-      ]
-    },
-    {
-      "module": "FleetHelpers.BlowupDensity",
-      "git_blob": "9079ee9ac01a3ad26e885c056d013de6f05cf077",
-      "exports": [
-        "FleetHelpers.exists_cliqueExtremalNumber_family",
-        "FleetHelpers.extremal_mul_pow_le_extremal_mul",
-        "FleetHelpers.family_factorial_mul_choose_le_extremal",
-        "FleetHelpers.blowupDensity_le_of_tendsto",
-        "FleetHelpers.extremalDensity_le_of_tendsto"
-      ]
-    },
-    {
-      "module": "FleetHelpers.MissingTriplePacking",
-      "git_blob": "9c64205c1499b4a20bb93c72e642c61a8b165be7",
-      "exports": [
-        "FleetHelpers.MissingTriplePacking.packing"
-      ]
-    },
-    {
-      "module": "FleetHelpers.PackedTemplateDensity",
-      "git_blob": "02cff18b711ade052454ec5211bcc65b2f80691f",
-      "exports": [
-        "FleetHelpers.PackedTemplateDensity.symmetric",
-        "FleetHelpers.PackedTemplateDensity.free",
-        "FleetHelpers.PackedTemplateDensity.word_count",
-        "FleetHelpers.PackedTemplateDensity.finite",
-        "FleetHelpers.PackedTemplateDensity.density_lower"
-      ]
-    },
-    {
-      "module": "FleetHelpers.RamseyTemplatePacking",
-      "git_blob": "49977d0c993cd7faa49eb3dba7d965b0e18d1c06",
-      "exports": [
-        "FleetHelpers.RamseyTemplatePacking.packing",
-        "FleetHelpers.RamseyTemplatePacking.linear",
-        "FleetHelpers.RamseyTemplatePacking.registered"
-      ]
-    },
-    {
-      "module": "FleetHelpers.TetrahedronRamsey",
-      "git_blob": "7afd19d01a8c0a4d5b8eafd76b441dce901f24d4",
-      "exports": [
-        "FleetHelpers.TetrahedronRamsey.graph",
-        "FleetHelpers.TetrahedronRamsey.independent"
-      ]
-    },
-    {
-      "module": "FleetHelpers.SuperlinearTetrahedronDeficit",
-      "git_blob": "6418bbd9e1b7d02eb3165ce7d4e2519e5264b010",
-      "exports": [
-        "FleetHelpers.SuperlinearTetrahedronDeficit.finite",
-        "FleetHelpers.SuperlinearTetrahedronDeficit.envelope",
-        "FleetHelpers.SuperlinearTetrahedronDeficit.superlinear"
-      ]
-    },
-    {
-      "module": "FleetHelpers.TernaryCubicCertificate",
-      "git_blob": "13ccdcc21cfd8bac92a804945dc04df36cc2e527",
-      "exports": [
-        "FleetHelpers.TernaryCubicCertificate.check_sound",
-        "FleetHelpers.TernaryCubicCertificate.certified_sound"
-      ]
-    },
-    {
-      "module": "FleetHelpers.TwoWeight273",
-      "git_blob": "31383f8f7428454b400d6861f6799a08c588d3cb",
-      "exports": [
-        "FleetHelpers.TwoWeight273.corpus_checked",
-        "FleetHelpers.TwoWeight273.corpus_nonnegative"
-      ]
-    },
-    {
-      "module": "FleetHelpers.TwoWeight273Meaning",
-      "git_blob": "bfb7d2a6b1635fa5f53587ff152e2664ce4386f9",
-      "exports": [
-        "FleetHelpers.TwoWeight273.identity",
-        "FleetHelpers.TwoWeight273.weighted_upper"
-      ]
-    },
-    {
-      "module": "FleetHelpers.ElevenHoleTransfer",
-      "git_blob": "5c537f7e6e0b96807967d63363283b839d5f4b53",
-      "exports": [
-        "FleetHelpers.ElevenHoleTransfer.deletion_sum",
-        "FleetHelpers.ElevenHoleTransfer.deletion_bound",
-        "FleetHelpers.ElevenHoleTransfer.cap16_of_cap13",
-        "FleetHelpers.ElevenHoleTransfer.fork_tangent",
-        "FleetHelpers.ElevenHoleTransfer.at_most_eleven_holes"
+        "FleetHelpers.FiveCoverPGWeightedDual.weighted_cover",
+        "FleetHelpers.FiveCoverPGWeightedDual.dual_impossible",
+        "FleetHelpers.FiveCoverPGWeightedDual.pilot_valid",
+        "FleetHelpers.FiveCoverPGWeightedDual.pilot_impossible"
       ]
     }
   ]
