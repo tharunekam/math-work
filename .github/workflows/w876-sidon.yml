@@ -1,4 +1,4 @@
-name: Check W876 valuation separation lemmas
+name: Check W876 Sidon research lemmas
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/w876-sidon.yml
       - research/math-fleet/workers/w876/ValuationSeparation.lean
+      - research/math-fleet/workers/w876/PositiveDensity.lean
 
 permissions:
   contents: read
@@ -15,18 +16,33 @@ jobs:
     if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - module: ValuationSeparation
+            theorems: |
+              SidonPacking.card_le_two_pow_of_separating_bits
+              SidonPacking.card_le_two_pow_of_first_difference
+              SidonPacking.prod_card_le_two_pow_of_disjoint_bits
+              SidonPacking.testBit_ne_of_exact_pow_dvd
+              SidonPacking.card_le_two_pow_of_difference_valuations
+              SidonPacking.card_le_two_pow_differenceSpectrum
+              SidonPacking.differenceSpectrum_subset_range
+              SidonPacking.sum_card_le_of_bounded_bit_multiplicity
+              SidonPacking.prod_card_le_two_pow_of_valuation_budget
+          - module: PositiveDensity
+            theorems: |
+              SidonDensity.eventually_power_le
+              SidonDensity.implies_erdos39
     env:
       CANONICAL: 6844f13ce295ce0210b95de1690eb3bfbbe6f859
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
-      SOURCE: research/math-fleet/workers/w876/ValuationSeparation.lean
-      THEOREMS: |
-        SidonPacking.card_le_two_pow_of_separating_bits
-        SidonPacking.card_le_two_pow_of_first_difference
-        SidonPacking.prod_card_le_two_pow_of_disjoint_bits
-        SidonPacking.testBit_ne_of_exact_pow_dvd
-        SidonPacking.card_le_two_pow_of_difference_valuations
+      MODULE: ${{ matrix.module }}
+      SOURCE: research/math-fleet/workers/w876/${{ matrix.module }}.lean
+      THEOREMS: ${{ matrix.theorems }}
     steps:
       - name: Check out the worker commit
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -66,7 +82,7 @@ jobs:
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
           test "$(jq -er '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
           test "$(git -C evidence hash-object "$SOURCE")" = "$(git -C evidence rev-parse "HEAD:$SOURCE")"
-          cp "evidence/$SOURCE" results/ValuationSeparation.lean
+          cp "evidence/$SOURCE" "results/$MODULE.lean"
           test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
           test "$(jq -er '.packages[] | select(.name == "mathlib") | .rev' formal/lake-manifest.json)" = "$MATHLIB"
           echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | sha256sum --check
@@ -83,7 +99,12 @@ jobs:
           grep -F "$LEAN_REV" results/lean-version.txt
           mapfile -t imports < <(awk '$1 == "import" { for (i=2; i<=NF && $i !~ /^--/; i++) if ($i ~ /^Mathlib(\.[[:alnum:]_]+)*$/) print $i }' "evidence/$SOURCE" | sort -u)
           cd formal
-          lake exe cache get "${imports[@]}"
+          if [[ "$MODULE" == PositiveDensity ]]; then
+            lake exe cache get
+            lake build 'FormalConjectures.ErdosProblems.«1191»' 'FormalConjectures.ErdosProblems.«39»'
+          else
+            lake exe cache get "${imports[@]}"
+          fi
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
 
       - name: Compile the source and audit each theorem
@@ -103,15 +124,16 @@ jobs:
           env = os.environ
           out = Path(env["GITHUB_WORKSPACE"]) / "results"
           work = Path(tempfile.mkdtemp(dir=env["RUNNER_TEMP"]))
-          src = work / "ValuationSeparation.lean"
+          module = env["MODULE"]
+          src = work / f"{module}.lean"
           src.write_bytes((out / src.name).read_bytes())
           os.environ["LEAN_PATH"] = str(work) + os.pathsep + env.get("LEAN_PATH", "")
           declarations = env["THEOREMS"].split()
           review = work / "Review.lean"
-          review.write_text("import ValuationSeparation\n" + "".join(f"#print axioms {d}\n" for d in declarations))
+          review.write_text(f"import {module}\n" + "".join(f"#print axioms {d}\n" for d in declarations))
           (out / review.name).write_bytes(review.read_bytes())
           receipt = {
-              "scope": "standalone research lemmas for Erdős 1191(ii)",
+              "scope": f"{module} research lemmas for Erdős 1191(ii)",
               "result": "failed",
               "repository": env["GITHUB_REPOSITORY"],
               "worker_commit": env["GITHUB_SHA"],
@@ -141,7 +163,7 @@ jobs:
               return result.stdout.decode() + result.stderr.decode()
 
           try:
-              run_lean("compile", "-o", work / "ValuationSeparation.olean", src)
+              run_lean("compile", "-o", work / f"{module}.olean", src)
               output = run_lean("axioms", review)
               reports = re.split(r"(?m)(?=^'[^'\n]+' (?:depends on axioms:|does not depend on any axioms))", output)
               if reports[0].strip() or len(reports) != len(declarations) + 1:
@@ -167,7 +189,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w876-valuation-separation-${{ github.sha }}-${{ github.run_attempt }}
+          name: w876-${{ matrix.module }}-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           retention-days: 30
           if-no-files-found: warn
