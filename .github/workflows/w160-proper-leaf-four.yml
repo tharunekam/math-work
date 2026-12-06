@@ -1,0 +1,82 @@
+{
+  "name": "Four new complete ten-class sparse-half roots",
+  "on": {
+    "push": {
+      "branches": [
+        "verification/w160-proper-leaf-native"
+      ],
+      "paths": [
+        "research/math-fleet/workers/w160/vega16/ten/proper-leaf-950/request.json"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "jobs": {
+    "verify": {
+      "name": "Compile 74 donor roots and four exhaustive sparse-half proofs",
+      "if": "github.repository == 'tharunekam/math-work'",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 285,
+      "env": {
+        "W160_GROUP": "all_four"
+      },
+      "steps": [
+        {
+          "name": "Read hash-bound finite certificates and exact generated-source verifier",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "path": "evidence",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/vega16/nine/Interpolation.lean\n/research/math-fleet/workers/w160/vega16/nine/Midpoint.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenPacket.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenMeaning.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenCover.lean\n/research/math-fleet/workers/w160/vega16/ten/symmetry-real/TenSymmetry.lean\n/research/math-fleet/workers/w160/verification/root552-direct-split/TenSigned.lean\n/research/math-fleet/workers/w160/verification/cone-transport/TenCones.lean\n/research/math-fleet/workers/w160/verification/cone-transport/\n/research/math-fleet/workers/w160/vega16/ten/polytope.json\n/research/math-fleet/workers/w160/vega16/ten/triangulation.json\n/research/math-fleet/workers/w160/vega16/ten/symmetry-cover.json\n/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh\n/research/math-fleet/workers/w160/vega16/ten/proper-leaf-950/\n/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-136.json\n/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-159.json\n/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-529.json\n/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-662.json\n/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-629.json"
+          }
+        },
+        {
+          "name": "Verify and extract original native sources for only the donors used by this group",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 -I evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-950/collect.py"
+        },
+        {
+          "name": "Read the exact pinned Formal Conjectures environment",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "repository": "google-deepmind/formal-conjectures",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "path": "formal",
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Install the hash-bound Lean manager",
+          "run": "set -euo pipefail\ninstaller=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh\nprintf '%s  %s\\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 \"$installer\" | sha256sum --check\nsh \"$installer\" -y --no-modify-path --default-toolchain none\necho \"$HOME/.elan/bin\" >> \"$GITHUB_PATH\""
+        },
+        {
+          "name": "Replay exact cone certificates, generate and compile each real theorem, then fresh-import",
+          "run": "python3 -I evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-950/check.py \"$PWD/evidence\" \"$PWD/formal\" \"$PWD/result\""
+        },
+        {
+          "name": "Retain commands, raw logs, actual sources, source bindings, manifests and individual verdicts",
+          "if": "always()",
+          "run": "mkdir -p result/checker-inputs\ncp evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-950/{request.json,native-inputs.json,collect.py,check.py,emit.mjs,replay-951.mjs,bindings-951.json,checked-951.json} result/checker-inputs/\npython3 - <<'PY'\nimport hashlib,os\nfrom pathlib import Path\nr=Path('result')\n(r/'runner-event.txt').write_text(os.environ['GITHUB_SHA']+'\\n'+os.environ['GITHUB_RUN_ID']+'\\n')\nfs=sorted(p for p in r.rglob('*') if p.is_file() and p!=r/'SHA256SUMS')\n(r/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(r))+'\\n' for p in fs))\nPY"
+        },
+        {
+          "name": "Preserve the original job artifact",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "w160-four-new-${{ env.W160_GROUP }}-${{ github.sha }}-${{ github.run_attempt }}",
+            "path": "result/",
+            "retention-days": 30,
+            "if-no-files-found": "error"
+          }
+        }
+      ]
+    }
+  }
+}

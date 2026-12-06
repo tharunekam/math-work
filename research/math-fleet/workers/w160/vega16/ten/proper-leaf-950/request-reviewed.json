@@ -1,0 +1,938 @@
+{
+  "schema": 1,
+  "purpose": "Fresh native sparse-half theorems for four geometrically new root simplices, assembling 14 old checked proper regions, 74 original native whole donors and four signed conic partitions.",
+  "reviewed_code_commit": "63a3f5f3fd76007dae9bf230b68067571d1dfd01",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "geometry": "research/math-fleet/workers/w160/vega16/ten",
+  "prior_897": "24fd342bedc741c38aae008bbc6ce8cd2aa7c7d5",
+  "groups": {
+    "all_four": [
+      662,
+      529,
+      136,
+      159
+    ]
+  },
+  "core_order": [
+    "Interpolation",
+    "Midpoint",
+    "TenPacket",
+    "TenMeaning",
+    "TenCover",
+    "TenSymmetry",
+    "TenSigned",
+    "TenCones"
+  ],
+  "sources": {
+    "Interpolation": {
+      "path": "research/math-fleet/workers/w160/vega16/nine/Interpolation.lean",
+      "git_blob": "b3b981a118fb65174c65bd515a10f77531fbcdef",
+      "sha256": "8ae7eb6267b9283f69f35ee7a67e28c09682b2a2d76b816aef8046916fe05992",
+      "bytes": 5002
+    },
+    "Midpoint": {
+      "path": "research/math-fleet/workers/w160/vega16/nine/Midpoint.lean",
+      "git_blob": "b7f492787c0d59ea2d4172267f702ede8f9b460f",
+      "sha256": "e20f146396437609cc5327343bec277c60c9a875de8a596aa658f6a35f5f7114",
+      "bytes": 2257
+    },
+    "TenPacket": {
+      "path": "research/math-fleet/workers/w160/vega16/ten/lean/TenPacket.lean",
+      "git_blob": "81df57e148b03d4039b3ea74e28aef7751be0c6a",
+      "sha256": "6059ba0369a6c42a5d91d624a8833319faf82b081791d0146e12ebf828b06db6",
+      "bytes": 1687
+    },
+    "TenMeaning": {
+      "path": "research/math-fleet/workers/w160/vega16/ten/lean/TenMeaning.lean",
+      "git_blob": "17b9a9d9a80601509ec667637102ed06360bc9b9",
+      "sha256": "089a53056f52f71c03e5f35667c0051d5054f794ab6c25349be9d97e03ec6341",
+      "bytes": 6729
+    },
+    "TenCover": {
+      "path": "research/math-fleet/workers/w160/vega16/ten/lean/TenCover.lean",
+      "git_blob": "26ef2b04033b83c764f0b6f99ac71be2cfd6809e",
+      "sha256": "2b51e0a099384c660ef9dac548d37447d558a0ac15587c54dc8e3228b05a5029",
+      "bytes": 2277
+    },
+    "TenSymmetry": {
+      "path": "research/math-fleet/workers/w160/vega16/ten/symmetry-real/TenSymmetry.lean",
+      "bytes": 3084,
+      "git_blob": "00e5567ac158251825ce332060160e97e999dab8",
+      "sha256": "bfc36df5fa85f2e837db720e68cc332e524eaf832a45efdb6004457c63f62102"
+    },
+    "TenSigned": {
+      "path": "research/math-fleet/workers/w160/verification/root552-direct-split/TenSigned.lean",
+      "bytes": 3545,
+      "git_blob": "36a06ea98b5fe9bbf59496b06646247afa260018",
+      "sha256": "cd9b0b0fd33a6735f1e8d3f3b3f8028c8f9a4bae5be33529333513bc881f52da"
+    },
+    "TenCones": {
+      "path": "research/math-fleet/workers/w160/verification/cone-transport/TenCones.lean",
+      "sha256": "7e2b7a47b59187507827554d37c40b28d14f33c89c938dd8b144a912b6752a4f",
+      "git_blob": "62431f3ac6f76e72ea13344b8ebc53a69fd25b99",
+      "bytes": 5940
+    }
+  },
+  "original_donors": {
+    "301": {
+      "root": 301,
+      "run": 47539882189,
+      "job": 145735528674,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 5,
+      "artifact": 15946385429,
+      "artifact_name": "w160-ten-continuum-catalogue-5",
+      "bytes": 512110,
+      "sha256": "fa3ccce2bbaf51fc645021be8c94883beec989cd0e536d3dac9aa4e0debd45e7"
+    },
+    "302": {
+      "root": 302,
+      "run": 47539882189,
+      "job": 145735528787,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 6,
+      "artifact": 15947024357,
+      "artifact_name": "w160-ten-continuum-catalogue-6",
+      "bytes": 440199,
+      "sha256": "24117edd05c8047a9f3482f6c55208469758ab55dc395615308463a96f4d3a50"
+    },
+    "304": {
+      "root": 304,
+      "run": 47539882189,
+      "job": 145735528488,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 0,
+      "artifact": 15947780036,
+      "artifact_name": "w160-ten-continuum-catalogue-0",
+      "bytes": 426139,
+      "sha256": "aa7c546dfc5fe3dd33493dfe1cd0b28bdbff0391e804b5428e80a9616bf68676"
+    },
+    "307": {
+      "root": 307,
+      "run": 47539882189,
+      "job": 145735528691,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 3,
+      "artifact": 15946464172,
+      "artifact_name": "w160-ten-continuum-catalogue-3",
+      "bytes": 430667,
+      "sha256": "d094a6b8f959a985e639bf4917c01dde123b4f9cee4597bb0437ff05b4dc28ff"
+    },
+    "309": {
+      "root": 309,
+      "run": 47539882189,
+      "job": 145735528674,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 5,
+      "artifact": 15946385429,
+      "artifact_name": "w160-ten-continuum-catalogue-5",
+      "bytes": 512110,
+      "sha256": "fa3ccce2bbaf51fc645021be8c94883beec989cd0e536d3dac9aa4e0debd45e7"
+    },
+    "316": {
+      "kind": "direct36",
+      "root": 316,
+      "run": 47599199223,
+      "job": 145923258135,
+      "head": "8d23a832255b101c8cf3b4c9756cb9ba14b502a8",
+      "input_commit": "33334d0964312d7150f69a3bd18124ceb5e2d5ef",
+      "shard": 1,
+      "artifact": 15969458640,
+      "artifact_name": "w160-direct-36-1-8d23a832255b101c8cf3b4c9756cb9ba14b502a8-1",
+      "bytes": 209116,
+      "sha256": "f645d5ceec3b5fd9524a23419b2c18fa575c125663c708f13cb6da9a0639274c",
+      "emitted_sha256": "c688c0bb896563a96d6920aa204e10982050faf5514f7a8f357ea88153256612"
+    },
+    "317": {
+      "root": 317,
+      "run": 47539882189,
+      "job": 145735528674,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 5,
+      "artifact": 15946385429,
+      "artifact_name": "w160-ten-continuum-catalogue-5",
+      "bytes": 512110,
+      "sha256": "fa3ccce2bbaf51fc645021be8c94883beec989cd0e536d3dac9aa4e0debd45e7"
+    },
+    "349": {
+      "root": 349,
+      "run": 47539986136,
+      "job": 145735843662,
+      "head": "a05ede6cc5106889c5552dbfd6b722a695273b76",
+      "shard": 1,
+      "artifact": 15946814910,
+      "artifact_name": "w160-ten-continuum-baseline-1",
+      "bytes": 345802,
+      "sha256": "b06c82dd21c5d49c3817a213c8ecbf7cef7b4effa0bc9156c069a76f0cd3d282"
+    },
+    "361": {
+      "root": 361,
+      "run": 47539882189,
+      "job": 145735528760,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 1,
+      "artifact": 15947427239,
+      "artifact_name": "w160-ten-continuum-catalogue-1",
+      "bytes": 425943,
+      "sha256": "48f238e809ae48228c5272d3d2dc79516121dfd49bf1156ebc53afcec998955a"
+    },
+    "362": {
+      "root": 362,
+      "run": 47539882189,
+      "job": 145735528653,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 2,
+      "artifact": 15946260261,
+      "artifact_name": "w160-ten-continuum-catalogue-2",
+      "bytes": 463859,
+      "sha256": "90579e73672307ea45590654f99f42a177b8bad31fe0cb2c3f47d9c80eccb8c1"
+    },
+    "371": {
+      "root": 371,
+      "run": 47539882189,
+      "job": 145735528691,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 3,
+      "artifact": 15946464172,
+      "artifact_name": "w160-ten-continuum-catalogue-3",
+      "bytes": 430667,
+      "sha256": "d094a6b8f959a985e639bf4917c01dde123b4f9cee4597bb0437ff05b4dc28ff"
+    },
+    "372": {
+      "root": 372,
+      "run": 47539882189,
+      "job": 145735528839,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 4,
+      "artifact": 15947548359,
+      "artifact_name": "w160-ten-continuum-catalogue-4",
+      "bytes": 403033,
+      "sha256": "5c8e9c5d686ceadf96c09adb0cdd373334cdeced322d597675d07c22f50083e6"
+    },
+    "376": {
+      "root": 376,
+      "run": 47539882189,
+      "job": 145735528488,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 0,
+      "artifact": 15947780036,
+      "artifact_name": "w160-ten-continuum-catalogue-0",
+      "bytes": 426139,
+      "sha256": "aa7c546dfc5fe3dd33493dfe1cd0b28bdbff0391e804b5428e80a9616bf68676"
+    },
+    "378": {
+      "root": 378,
+      "run": 47539882189,
+      "job": 145735528653,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 2,
+      "artifact": 15946260261,
+      "artifact_name": "w160-ten-continuum-catalogue-2",
+      "bytes": 463859,
+      "sha256": "90579e73672307ea45590654f99f42a177b8bad31fe0cb2c3f47d9c80eccb8c1"
+    },
+    "379": {
+      "root": 379,
+      "run": 47539882189,
+      "job": 145735528691,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 3,
+      "artifact": 15946464172,
+      "artifact_name": "w160-ten-continuum-catalogue-3",
+      "bytes": 430667,
+      "sha256": "d094a6b8f959a985e639bf4917c01dde123b4f9cee4597bb0437ff05b4dc28ff"
+    },
+    "380": {
+      "root": 380,
+      "run": 47539882189,
+      "job": 145735528839,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 4,
+      "artifact": 15947548359,
+      "artifact_name": "w160-ten-continuum-catalogue-4",
+      "bytes": 403033,
+      "sha256": "5c8e9c5d686ceadf96c09adb0cdd373334cdeced322d597675d07c22f50083e6"
+    },
+    "381": {
+      "root": 381,
+      "run": 47539882189,
+      "job": 145735528674,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 5,
+      "artifact": 15946385429,
+      "artifact_name": "w160-ten-continuum-catalogue-5",
+      "bytes": 512110,
+      "sha256": "fa3ccce2bbaf51fc645021be8c94883beec989cd0e536d3dac9aa4e0debd45e7"
+    },
+    "384": {
+      "root": 384,
+      "run": 47539882189,
+      "job": 145735528488,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 0,
+      "artifact": 15947780036,
+      "artifact_name": "w160-ten-continuum-catalogue-0",
+      "bytes": 426139,
+      "sha256": "aa7c546dfc5fe3dd33493dfe1cd0b28bdbff0391e804b5428e80a9616bf68676"
+    },
+    "385": {
+      "root": 385,
+      "run": 47539882189,
+      "job": 145735528760,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 1,
+      "artifact": 15947427239,
+      "artifact_name": "w160-ten-continuum-catalogue-1",
+      "bytes": 425943,
+      "sha256": "48f238e809ae48228c5272d3d2dc79516121dfd49bf1156ebc53afcec998955a"
+    },
+    "392": {
+      "root": 392,
+      "run": 47539882189,
+      "job": 145735528488,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 0,
+      "artifact": 15947780036,
+      "artifact_name": "w160-ten-continuum-catalogue-0",
+      "bytes": 426139,
+      "sha256": "aa7c546dfc5fe3dd33493dfe1cd0b28bdbff0391e804b5428e80a9616bf68676"
+    },
+    "393": {
+      "root": 393,
+      "run": 47539882189,
+      "job": 145735528760,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 1,
+      "artifact": 15947427239,
+      "artifact_name": "w160-ten-continuum-catalogue-1",
+      "bytes": 425943,
+      "sha256": "48f238e809ae48228c5272d3d2dc79516121dfd49bf1156ebc53afcec998955a"
+    },
+    "394": {
+      "root": 394,
+      "run": 47539882189,
+      "job": 145735528653,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 2,
+      "artifact": 15946260261,
+      "artifact_name": "w160-ten-continuum-catalogue-2",
+      "bytes": 463859,
+      "sha256": "90579e73672307ea45590654f99f42a177b8bad31fe0cb2c3f47d9c80eccb8c1"
+    },
+    "398": {
+      "root": 398,
+      "run": 47539882189,
+      "job": 145735528787,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 6,
+      "artifact": 15947024357,
+      "artifact_name": "w160-ten-continuum-catalogue-6",
+      "bytes": 440199,
+      "sha256": "24117edd05c8047a9f3482f6c55208469758ab55dc395615308463a96f4d3a50"
+    },
+    "407": {
+      "root": 407,
+      "run": 47539882189,
+      "job": 145735528968,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 7,
+      "artifact": 15948375882,
+      "artifact_name": "w160-ten-continuum-catalogue-7",
+      "bytes": 465436,
+      "sha256": "63c1397aad2a66107b431df0d7314f0a336bc769e8497074978d6fa485bfd5e2"
+    },
+    "408": {
+      "root": 408,
+      "run": 47539986136,
+      "job": 145735843641,
+      "head": "a05ede6cc5106889c5552dbfd6b722a695273b76",
+      "shard": 0,
+      "artifact": 15946988029,
+      "artifact_name": "w160-ten-continuum-baseline-0",
+      "bytes": 391199,
+      "sha256": "8e51ad3dd08e051c25f06acd3b1a76f32dc6d50468d52700a05deff6cb760697"
+    },
+    "409": {
+      "root": 409,
+      "run": 47539882189,
+      "job": 145735528760,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 1,
+      "artifact": 15947427239,
+      "artifact_name": "w160-ten-continuum-catalogue-1",
+      "bytes": 425943,
+      "sha256": "48f238e809ae48228c5272d3d2dc79516121dfd49bf1156ebc53afcec998955a"
+    },
+    "410": {
+      "root": 410,
+      "run": 47539882189,
+      "job": 145735528653,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 2,
+      "artifact": 15946260261,
+      "artifact_name": "w160-ten-continuum-catalogue-2",
+      "bytes": 463859,
+      "sha256": "90579e73672307ea45590654f99f42a177b8bad31fe0cb2c3f47d9c80eccb8c1"
+    },
+    "411": {
+      "root": 411,
+      "run": 47539882189,
+      "job": 145735528691,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 3,
+      "artifact": 15946464172,
+      "artifact_name": "w160-ten-continuum-catalogue-3",
+      "bytes": 430667,
+      "sha256": "d094a6b8f959a985e639bf4917c01dde123b4f9cee4597bb0437ff05b4dc28ff"
+    },
+    "412": {
+      "root": 412,
+      "run": 47539882189,
+      "job": 145735528839,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 4,
+      "artifact": 15947548359,
+      "artifact_name": "w160-ten-continuum-catalogue-4",
+      "bytes": 403033,
+      "sha256": "5c8e9c5d686ceadf96c09adb0cdd373334cdeced322d597675d07c22f50083e6"
+    },
+    "413": {
+      "root": 413,
+      "run": 47539882189,
+      "job": 145735528674,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 5,
+      "artifact": 15946385429,
+      "artifact_name": "w160-ten-continuum-catalogue-5",
+      "bytes": 512110,
+      "sha256": "fa3ccce2bbaf51fc645021be8c94883beec989cd0e536d3dac9aa4e0debd45e7"
+    },
+    "414": {
+      "root": 414,
+      "run": 47539882189,
+      "job": 145735528787,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 6,
+      "artifact": 15947024357,
+      "artifact_name": "w160-ten-continuum-catalogue-6",
+      "bytes": 440199,
+      "sha256": "24117edd05c8047a9f3482f6c55208469758ab55dc395615308463a96f4d3a50"
+    },
+    "415": {
+      "root": 415,
+      "run": 47539882189,
+      "job": 145735528968,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 7,
+      "artifact": 15948375882,
+      "artifact_name": "w160-ten-continuum-catalogue-7",
+      "bytes": 465436,
+      "sha256": "63c1397aad2a66107b431df0d7314f0a336bc769e8497074978d6fa485bfd5e2"
+    },
+    "416": {
+      "root": 416,
+      "run": 47539882189,
+      "job": 145735528488,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 0,
+      "artifact": 15947780036,
+      "artifact_name": "w160-ten-continuum-catalogue-0",
+      "bytes": 426139,
+      "sha256": "aa7c546dfc5fe3dd33493dfe1cd0b28bdbff0391e804b5428e80a9616bf68676"
+    },
+    "418": {
+      "root": 418,
+      "run": 47539882189,
+      "job": 145735528653,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 2,
+      "artifact": 15946260261,
+      "artifact_name": "w160-ten-continuum-catalogue-2",
+      "bytes": 463859,
+      "sha256": "90579e73672307ea45590654f99f42a177b8bad31fe0cb2c3f47d9c80eccb8c1"
+    },
+    "419": {
+      "root": 419,
+      "run": 47539882189,
+      "job": 145735528691,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 3,
+      "artifact": 15946464172,
+      "artifact_name": "w160-ten-continuum-catalogue-3",
+      "bytes": 430667,
+      "sha256": "d094a6b8f959a985e639bf4917c01dde123b4f9cee4597bb0437ff05b4dc28ff"
+    },
+    "420": {
+      "root": 420,
+      "run": 47539882189,
+      "job": 145735528839,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 4,
+      "artifact": 15947548359,
+      "artifact_name": "w160-ten-continuum-catalogue-4",
+      "bytes": 403033,
+      "sha256": "5c8e9c5d686ceadf96c09adb0cdd373334cdeced322d597675d07c22f50083e6"
+    },
+    "421": {
+      "root": 421,
+      "run": 47539882189,
+      "job": 145735528674,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 5,
+      "artifact": 15946385429,
+      "artifact_name": "w160-ten-continuum-catalogue-5",
+      "bytes": 512110,
+      "sha256": "fa3ccce2bbaf51fc645021be8c94883beec989cd0e536d3dac9aa4e0debd45e7"
+    },
+    "422": {
+      "root": 422,
+      "run": 47539882189,
+      "job": 145735528787,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 6,
+      "artifact": 15947024357,
+      "artifact_name": "w160-ten-continuum-catalogue-6",
+      "bytes": 440199,
+      "sha256": "24117edd05c8047a9f3482f6c55208469758ab55dc395615308463a96f4d3a50"
+    },
+    "429": {
+      "root": 429,
+      "run": 47539882189,
+      "job": 145735528674,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 5,
+      "artifact": 15946385429,
+      "artifact_name": "w160-ten-continuum-catalogue-5",
+      "bytes": 512110,
+      "sha256": "fa3ccce2bbaf51fc645021be8c94883beec989cd0e536d3dac9aa4e0debd45e7"
+    },
+    "430": {
+      "root": 430,
+      "run": 47539882189,
+      "job": 145735528787,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 6,
+      "artifact": 15947024357,
+      "artifact_name": "w160-ten-continuum-catalogue-6",
+      "bytes": 440199,
+      "sha256": "24117edd05c8047a9f3482f6c55208469758ab55dc395615308463a96f4d3a50"
+    },
+    "431": {
+      "root": 431,
+      "run": 47539882189,
+      "job": 145735528968,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 7,
+      "artifact": 15948375882,
+      "artifact_name": "w160-ten-continuum-catalogue-7",
+      "bytes": 465436,
+      "sha256": "63c1397aad2a66107b431df0d7314f0a336bc769e8497074978d6fa485bfd5e2"
+    },
+    "432": {
+      "root": 432,
+      "run": 47539882189,
+      "job": 145735528488,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 0,
+      "artifact": 15947780036,
+      "artifact_name": "w160-ten-continuum-catalogue-0",
+      "bytes": 426139,
+      "sha256": "aa7c546dfc5fe3dd33493dfe1cd0b28bdbff0391e804b5428e80a9616bf68676"
+    },
+    "433": {
+      "root": 433,
+      "run": 47539882189,
+      "job": 145735528760,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 1,
+      "artifact": 15947427239,
+      "artifact_name": "w160-ten-continuum-catalogue-1",
+      "bytes": 425943,
+      "sha256": "48f238e809ae48228c5272d3d2dc79516121dfd49bf1156ebc53afcec998955a"
+    },
+    "462": {
+      "root": 462,
+      "run": 47539882189,
+      "job": 145735528787,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 6,
+      "artifact": 15947024357,
+      "artifact_name": "w160-ten-continuum-catalogue-6",
+      "bytes": 440199,
+      "sha256": "24117edd05c8047a9f3482f6c55208469758ab55dc395615308463a96f4d3a50"
+    },
+    "463": {
+      "root": 463,
+      "run": 47539882189,
+      "job": 145735528968,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 7,
+      "artifact": 15948375882,
+      "artifact_name": "w160-ten-continuum-catalogue-7",
+      "bytes": 465436,
+      "sha256": "63c1397aad2a66107b431df0d7314f0a336bc769e8497074978d6fa485bfd5e2"
+    },
+    "464": {
+      "root": 464,
+      "run": 47539882189,
+      "job": 145735528488,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 0,
+      "artifact": 15947780036,
+      "artifact_name": "w160-ten-continuum-catalogue-0",
+      "bytes": 426139,
+      "sha256": "aa7c546dfc5fe3dd33493dfe1cd0b28bdbff0391e804b5428e80a9616bf68676"
+    },
+    "478": {
+      "root": 478,
+      "run": 47539882189,
+      "job": 145735528787,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 6,
+      "artifact": 15947024357,
+      "artifact_name": "w160-ten-continuum-catalogue-6",
+      "bytes": 440199,
+      "sha256": "24117edd05c8047a9f3482f6c55208469758ab55dc395615308463a96f4d3a50"
+    },
+    "481": {
+      "root": 481,
+      "run": 47539882189,
+      "job": 145735528760,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 1,
+      "artifact": 15947427239,
+      "artifact_name": "w160-ten-continuum-catalogue-1",
+      "bytes": 425943,
+      "sha256": "48f238e809ae48228c5272d3d2dc79516121dfd49bf1156ebc53afcec998955a"
+    },
+    "483": {
+      "root": 483,
+      "run": 47539882189,
+      "job": 145735528691,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 3,
+      "artifact": 15946464172,
+      "artifact_name": "w160-ten-continuum-catalogue-3",
+      "bytes": 430667,
+      "sha256": "d094a6b8f959a985e639bf4917c01dde123b4f9cee4597bb0437ff05b4dc28ff"
+    },
+    "485": {
+      "root": 485,
+      "run": 47539882189,
+      "job": 145735528674,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 5,
+      "artifact": 15946385429,
+      "artifact_name": "w160-ten-continuum-catalogue-5",
+      "bytes": 512110,
+      "sha256": "fa3ccce2bbaf51fc645021be8c94883beec989cd0e536d3dac9aa4e0debd45e7"
+    },
+    "488": {
+      "root": 488,
+      "run": 47539882189,
+      "job": 145735528488,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 0,
+      "artifact": 15947780036,
+      "artifact_name": "w160-ten-continuum-catalogue-0",
+      "bytes": 426139,
+      "sha256": "aa7c546dfc5fe3dd33493dfe1cd0b28bdbff0391e804b5428e80a9616bf68676"
+    },
+    "581": {
+      "root": 581,
+      "run": 47539986136,
+      "job": 145735843662,
+      "head": "a05ede6cc5106889c5552dbfd6b722a695273b76",
+      "shard": 1,
+      "artifact": 15946814910,
+      "artifact_name": "w160-ten-continuum-baseline-1",
+      "bytes": 345802,
+      "sha256": "b06c82dd21c5d49c3817a213c8ecbf7cef7b4effa0bc9156c069a76f0cd3d282"
+    },
+    "582": {
+      "root": 582,
+      "run": 47539986136,
+      "job": 145735843361,
+      "head": "a05ede6cc5106889c5552dbfd6b722a695273b76",
+      "shard": 2,
+      "artifact": 15946217546,
+      "artifact_name": "w160-ten-continuum-baseline-2",
+      "bytes": 375602,
+      "sha256": "4c7b5ec1e4a225c7ae5fe30b4ac1be250409f923ebc39ab8833047809867387a"
+    },
+    "587": {
+      "root": 587,
+      "run": 47539986136,
+      "job": 145735843675,
+      "head": "a05ede6cc5106889c5552dbfd6b722a695273b76",
+      "shard": 3,
+      "artifact": 15946708840,
+      "artifact_name": "w160-ten-continuum-baseline-3",
+      "bytes": 370022,
+      "sha256": "a3bbc1f7fc576f293582c6b4c8f5eec1c359c12fad46340ba3a991b139f56df9"
+    },
+    "589": {
+      "root": 589,
+      "run": 47539986136,
+      "job": 145735843662,
+      "head": "a05ede6cc5106889c5552dbfd6b722a695273b76",
+      "shard": 1,
+      "artifact": 15946814910,
+      "artifact_name": "w160-ten-continuum-baseline-1",
+      "bytes": 345802,
+      "sha256": "b06c82dd21c5d49c3817a213c8ecbf7cef7b4effa0bc9156c069a76f0cd3d282"
+    },
+    "591": {
+      "root": 591,
+      "run": 47539986136,
+      "job": 145735843675,
+      "head": "a05ede6cc5106889c5552dbfd6b722a695273b76",
+      "shard": 3,
+      "artifact": 15946708840,
+      "artifact_name": "w160-ten-continuum-baseline-3",
+      "bytes": 370022,
+      "sha256": "a3bbc1f7fc576f293582c6b4c8f5eec1c359c12fad46340ba3a991b139f56df9"
+    },
+    "592": {
+      "root": 592,
+      "run": 47539882189,
+      "job": 145735528488,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 0,
+      "artifact": 15947780036,
+      "artifact_name": "w160-ten-continuum-catalogue-0",
+      "bytes": 426139,
+      "sha256": "aa7c546dfc5fe3dd33493dfe1cd0b28bdbff0391e804b5428e80a9616bf68676"
+    },
+    "608": {
+      "root": 608,
+      "run": 47539986136,
+      "job": 145735843641,
+      "head": "a05ede6cc5106889c5552dbfd6b722a695273b76",
+      "shard": 0,
+      "artifact": 15946988029,
+      "artifact_name": "w160-ten-continuum-baseline-0",
+      "bytes": 391199,
+      "sha256": "8e51ad3dd08e051c25f06acd3b1a76f32dc6d50468d52700a05deff6cb760697"
+    },
+    "609": {
+      "root": 609,
+      "run": 47539986136,
+      "job": 145735843662,
+      "head": "a05ede6cc5106889c5552dbfd6b722a695273b76",
+      "shard": 1,
+      "artifact": 15946814910,
+      "artifact_name": "w160-ten-continuum-baseline-1",
+      "bytes": 345802,
+      "sha256": "b06c82dd21c5d49c3817a213c8ecbf7cef7b4effa0bc9156c069a76f0cd3d282"
+    },
+    "610": {
+      "root": 610,
+      "run": 47539882189,
+      "job": 145735528653,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 2,
+      "artifact": 15946260261,
+      "artifact_name": "w160-ten-continuum-catalogue-2",
+      "bytes": 463859,
+      "sha256": "90579e73672307ea45590654f99f42a177b8bad31fe0cb2c3f47d9c80eccb8c1"
+    },
+    "611": {
+      "root": 611,
+      "run": 47539882189,
+      "job": 145735528691,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 3,
+      "artifact": 15946464172,
+      "artifact_name": "w160-ten-continuum-catalogue-3",
+      "bytes": 430667,
+      "sha256": "d094a6b8f959a985e639bf4917c01dde123b4f9cee4597bb0437ff05b4dc28ff"
+    },
+    "612": {
+      "root": 612,
+      "run": 47539882189,
+      "job": 145735528839,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 4,
+      "artifact": 15947548359,
+      "artifact_name": "w160-ten-continuum-catalogue-4",
+      "bytes": 403033,
+      "sha256": "5c8e9c5d686ceadf96c09adb0cdd373334cdeced322d597675d07c22f50083e6"
+    },
+    "613": {
+      "root": 613,
+      "run": 47539882189,
+      "job": 145735528674,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 5,
+      "artifact": 15946385429,
+      "artifact_name": "w160-ten-continuum-catalogue-5",
+      "bytes": 512110,
+      "sha256": "fa3ccce2bbaf51fc645021be8c94883beec989cd0e536d3dac9aa4e0debd45e7"
+    },
+    "614": {
+      "root": 614,
+      "run": 47539882189,
+      "job": 145735528787,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 6,
+      "artifact": 15947024357,
+      "artifact_name": "w160-ten-continuum-catalogue-6",
+      "bytes": 440199,
+      "sha256": "24117edd05c8047a9f3482f6c55208469758ab55dc395615308463a96f4d3a50"
+    },
+    "615": {
+      "root": 615,
+      "run": 47539882189,
+      "job": 145735528968,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 7,
+      "artifact": 15948375882,
+      "artifact_name": "w160-ten-continuum-catalogue-7",
+      "bytes": 465436,
+      "sha256": "63c1397aad2a66107b431df0d7314f0a336bc769e8497074978d6fa485bfd5e2"
+    },
+    "616": {
+      "kind": "direct36",
+      "root": 616,
+      "run": 47599199223,
+      "job": 145923257821,
+      "head": "8d23a832255b101c8cf3b4c9756cb9ba14b502a8",
+      "input_commit": "33334d0964312d7150f69a3bd18124ceb5e2d5ef",
+      "shard": 0,
+      "artifact": 15968419137,
+      "artifact_name": "w160-direct-36-0-8d23a832255b101c8cf3b4c9756cb9ba14b502a8-1",
+      "bytes": 198263,
+      "sha256": "dcfe10f6563c215c6c8e4e6d482f2de80e12de945c3182885b127756bbcf51f3",
+      "emitted_sha256": "7be2814da3a4a03ad1142cea812e2d85eedcf61ccbbc28a0d0f2c0040f402300"
+    },
+    "618": {
+      "root": 618,
+      "run": 47539882189,
+      "job": 145735528653,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 2,
+      "artifact": 15946260261,
+      "artifact_name": "w160-ten-continuum-catalogue-2",
+      "bytes": 463859,
+      "sha256": "90579e73672307ea45590654f99f42a177b8bad31fe0cb2c3f47d9c80eccb8c1"
+    },
+    "619": {
+      "kind": "direct36",
+      "root": 619,
+      "run": 47599199223,
+      "job": 145923257821,
+      "head": "8d23a832255b101c8cf3b4c9756cb9ba14b502a8",
+      "input_commit": "33334d0964312d7150f69a3bd18124ceb5e2d5ef",
+      "shard": 0,
+      "artifact": 15968419137,
+      "artifact_name": "w160-direct-36-0-8d23a832255b101c8cf3b4c9756cb9ba14b502a8-1",
+      "bytes": 198263,
+      "sha256": "dcfe10f6563c215c6c8e4e6d482f2de80e12de945c3182885b127756bbcf51f3",
+      "emitted_sha256": "245564fa824e5947339602a6fd28a0cbf2a84b467b776a001aa39f9d8fa64dbb"
+    },
+    "620": {
+      "root": 620,
+      "run": 47539882189,
+      "job": 145735528839,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 4,
+      "artifact": 15947548359,
+      "artifact_name": "w160-ten-continuum-catalogue-4",
+      "bytes": 403033,
+      "sha256": "5c8e9c5d686ceadf96c09adb0cdd373334cdeced322d597675d07c22f50083e6"
+    },
+    "621": {
+      "root": 621,
+      "run": 47539882189,
+      "job": 145735528674,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 5,
+      "artifact": 15946385429,
+      "artifact_name": "w160-ten-continuum-catalogue-5",
+      "bytes": 512110,
+      "sha256": "fa3ccce2bbaf51fc645021be8c94883beec989cd0e536d3dac9aa4e0debd45e7"
+    },
+    "622": {
+      "root": 622,
+      "run": 47539882189,
+      "job": 145735528787,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 6,
+      "artifact": 15947024357,
+      "artifact_name": "w160-ten-continuum-catalogue-6",
+      "bytes": 440199,
+      "sha256": "24117edd05c8047a9f3482f6c55208469758ab55dc395615308463a96f4d3a50"
+    },
+    "631": {
+      "kind": "direct36",
+      "root": 631,
+      "run": 47599199223,
+      "job": 145923258135,
+      "head": "8d23a832255b101c8cf3b4c9756cb9ba14b502a8",
+      "input_commit": "33334d0964312d7150f69a3bd18124ceb5e2d5ef",
+      "shard": 1,
+      "artifact": 15969458640,
+      "artifact_name": "w160-direct-36-1-8d23a832255b101c8cf3b4c9756cb9ba14b502a8-1",
+      "bytes": 209116,
+      "sha256": "f645d5ceec3b5fd9524a23419b2c18fa575c125663c708f13cb6da9a0639274c",
+      "emitted_sha256": "8178e68af9c265baaa64beb98897154966861303a156d3a58fded00fd427746f"
+    },
+    "632": {
+      "root": 632,
+      "run": 47539882189,
+      "job": 145735528488,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 0,
+      "artifact": 15947780036,
+      "artifact_name": "w160-ten-continuum-catalogue-0",
+      "bytes": 426139,
+      "sha256": "aa7c546dfc5fe3dd33493dfe1cd0b28bdbff0391e804b5428e80a9616bf68676"
+    },
+    "633": {
+      "root": 633,
+      "run": 47539882189,
+      "job": 145735528760,
+      "head": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+      "shard": 1,
+      "artifact": 15947427239,
+      "artifact_name": "w160-ten-continuum-catalogue-1",
+      "bytes": 425943,
+      "sha256": "48f238e809ae48228c5272d3d2dc79516121dfd49bf1156ebc53afcec998955a"
+    }
+  },
+  "native_inputs_blob": "247f74f761231aaff9f2a9188d9a79dcc2494dff",
+  "all_compiler_source_bindings": [
+    {
+      "path": "research/math-fleet/workers/w160/vega16/ten/proper-leaf-950/emit.mjs",
+      "git_blob": "da06c934a47fea963de011b5c9dc9ab7fc0f54a2"
+    },
+    {
+      "path": "research/math-fleet/workers/w160/vega16/ten/proper-leaf-950/replay-951.mjs",
+      "git_blob": "e55d480d597087cb8975b5e2c66a3b316cb21de5"
+    },
+    {
+      "path": "research/math-fleet/workers/w160/vega16/ten/proper-leaf-950/bindings-951.json",
+      "git_blob": "1776c4ec759ce84a1c1679957b1d8aeec992b48e"
+    },
+    {
+      "path": "research/math-fleet/workers/w160/vega16/ten/proper-leaf-950/checked-951.json",
+      "git_blob": "e5b693f43c043f2600a347bc9b600c0db384f36f"
+    },
+    {
+      "path": "research/math-fleet/workers/w160/vega16/ten/proper-leaf-950/native-933.json",
+      "git_blob": "ba429dbc67edfa1a1e3bc0310b46c6ac47e8a8c1"
+    }
+  ],
+  "native_declaration_prefix": "W160TenRoot",
+  "certificate_blobs": {
+    "136": "90dadf41c1fff0ea7c5ae4d439c880d3158c511e",
+    "159": "96054a095bfa33bbd8e5b8e715faed6b04666b94",
+    "529": "614b84a206c98f1e87a685eb3c4bf91765e3093c",
+    "662": "19e6f70e9be7a502688a2051b74122f64b3a37e2"
+  },
+  "previous_native_933": "2c245a69155a1d06d6d38f4585415e2c2f2e013a"
+}
