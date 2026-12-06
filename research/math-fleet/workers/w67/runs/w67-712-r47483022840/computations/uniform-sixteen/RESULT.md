@@ -23,3 +23,5 @@ The remaining 91-direction case has between five and eleven nonfork exceptional 
 The global conclusions use the explicit ordinary input coverage assumptions recorded in ../uniform-fourteen/RESULT.md, including the 4,974-parent generation of all 13,577 size-173 classes.
 
 The fourteen-vertex premise now has its own complete native predecessor enumeration. The numerical sixteen-vertex maximum and the covering inputs for larger ordinary skeletons retain the provenance described above.
+
+The ordinary maximum 335 now also has an independent native derivation in [ordinary336-exclusion](../sixteen/ordinary336-exclusion/RESULT16.md). The exhaustive sixteen-vertex orientation test at 335 continues to depend on completeness of the historical 958-type roster. The new numerical derivation does not classify those maximizers.
