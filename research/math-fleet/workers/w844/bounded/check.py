@@ -36,6 +36,8 @@ if PART is not None:
         (3, 1): ("9783c7f920508377af265119ab185438868ffa79", "54ea07e2545f8ebc9077897b7e20d2e944647327"),
         (4, 2): ("dd91ffe3e8c7310ffdad032d5ad957592ac75e78", "94e053771925b0e0a451c297a9dfc8d58640070f"),
     }[(ENDPOINT, PART)]
+    if (ENDPOINT, PART) == (3, 1) and os.environ.get("W844_SERIAL_CHECKPOINTS") == "1":
+        proof = "94acc7f9979fe93622672aa6cabc4aa1afc5e7b7"
     EXPECTED_BLOBS["reductions/" + SECOND + ".H3.R1.lean"] = interval
     EXPECTED_BLOBS["proofs/" + SECOND + f".H3.R1.H{PART}.lean"] = proof
 
@@ -61,7 +63,7 @@ def selected_sources(workspace):
         return prerequisites + [(work, "components-exact", "proofs/" + SECOND + ".H3.lean")]
     return prerequisites + [
         (work, "components-partitioned", "reductions/" + SECOND + ".H3.R1.lean"),
-        (work, "components-partitioned", "proofs/" + SECOND + f".H3.R1.H{PART}.lean"),
+        (work, "bounded/serial" if (ENDPOINT, PART) == (3, 1) and os.environ.get("W844_SERIAL_CHECKPOINTS") == "1" else "components-partitioned", "proofs/" + SECOND + f".H3.R1.H{PART}.lean"),
     ]
 
 
@@ -189,7 +191,30 @@ def check(workspace):
     started = datetime.now(timezone.utc).isoformat()
     with (results / "batch.stdout.txt").open("w") as out, \
             (results / "batch.stderr.txt").open("w") as err:
-        process = subprocess.run(command, cwd=canonical, env=env, stdout=out, stderr=err)
+        process = subprocess.Popen(command, cwd=canonical, env=env, stdout=out, stderr=err)
+        with (results / "lean-memory.jsonl").open("w") as samples:
+            while process.poll() is None:
+                rows = []
+                for proc in Path("/proc").glob("[0-9]*"):
+                    try:
+                        name = (proc / "comm").read_text().strip()
+                        if name not in {"lean", "lake"}:
+                            continue
+                        fields = dict(line.split(":", 1) for line in (proc / "status").read_text().splitlines())
+                        cg = (proc / "cgroup").read_text().strip()
+                        scope = Path("/sys/fs/cgroup") / cg.split("::", 1)[-1].lstrip("/")
+                        rows.append({"pid": proc.name, "name": name, "rss": fields.get("VmRSS","").strip(),
+                                     "anon": fields.get("RssAnon","").strip(), "threads": fields.get("Threads","").strip(),
+                                     "cgroup": cg, "limit": (scope / "memory.max").read_text().strip(),
+                                     "current": (scope / "memory.current").read_text().strip()})
+                    except (OSError, ValueError):
+                        continue
+                samples.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "processes": rows}) + "\n")
+                samples.flush()
+                try:
+                    process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    pass
     for name in ("verdict.json", "sandbox.log", "lint.log", "lint.json", "diff.txt", "file"):
         path = work / name
         if path.exists():
