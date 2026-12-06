@@ -2,6 +2,8 @@
 
 Assume each noncollinear triple of a Steiner triple system on 133 points generates a plane of order 13. An automorphism of order 11 fixes one point and permutes the remaining points in twelve cycles of length 11. For each such cycle A, no three points of A are collinear and every plane meets A in at most four points. In particular the 165 triples in A require at least six distinct orbits of planes. If u and v are the numbers of plane orbits meeting A in four and three points, respectively, then 4u+v=15 and u is at most three.
 
+W102 proved the same order-11 cap and four-point intersection bound via outside-orbit patterns and exact cover of the remaining plane pairs. The independent calculation here instead marks the five coordinates on both classified Steiner tables and follows the forced phase differences. [W102 proof](https://github.com/tharunekam/math-work/blob/3b0c631db84b90a37c9b84a579b07e4b36a7320c/research/lefttosolve/mo-460505/w102/symmetry/PRIME_ORBITS.md)
+
 ## The internal lines and the five-point candidate
 
 Identify A with the additive group of the field of order 11. If an internal physical line exists, its six directed differences are distinct by uniqueness of the line on a pair. All 110 triples with this property are affine images of {0,1,3}. Developing this one line under translations, closure of {0,1,2} already contains all eleven points. This triple must then generate a 13-plane containing A. A plane and its first translate would share at least eleven points and hence coincide. Such an invariant plane is impossible: it has 13 points while the global permutation has just one fixed point and all its other cycles have length eleven. This proves the arc assertion.

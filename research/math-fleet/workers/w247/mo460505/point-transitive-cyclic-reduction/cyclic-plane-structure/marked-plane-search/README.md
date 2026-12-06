@@ -2,6 +2,8 @@
 
 Suppose every noncollinear triple in a Steiner triple system on 133 points spans a closed Steiner system of order thirteen. Then its automorphism group is intransitive. More precisely, the only still possible full groups are the trivial group and the cyclic groups of orders 3, 7, 11 and 19. In particular it has at least seven point orbits. This is a nonexistence theorem for the point-transitive case. The unrestricted existence question remains open.
 
+The earlier MO-460505 work had already established this exclusion with a different finite enumeration and 32 independently replayed terminal witnesses. The census below supplies a second calculation. [Original cyclic proof and independent review](https://github.com/tharunekam/math-work/blob/e7527f9a7b4f39be776c1dd2652918777c7aaa06/research/lefttosolve/mo-460505/cyclic/INDEPENDENT_REVIEW.md)
+
 ## From transitivity to a normalized local plane
 
 The [automorphism-rigidity theorem](../../../automorphism-rigidity/README.md) proves that the full automorphism group has square-free order. A transitive group has both 7 and 19 as divisors of its order. Groups of square-free order are solvable, so Hall's theorem provides a subgroup of order 133. Neither prime divides the other minus one, and the subgroup is cyclic. Elements of orders 7 and 19 each have no fixed points, so this cyclic subgroup acts regularly.

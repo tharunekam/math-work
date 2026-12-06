@@ -2,6 +2,8 @@
 
 The 418 cyclic starters in this directory develop to a Steiner triple system on all 133 points. Its full automorphism group has order seven. Every one of the 35 triples inside a distinguished seven-point orbit A spans a closed Steiner system of order 13. Exactly fourteen proper nontrivial subsystems larger than a physical line occur, all of order 13. This gives a complete physical example for the orbit requirement, while most triples elsewhere generate all 133 points.
 
+W102 had already proved that every seven-point orbit is an arc and that no plane meets it in more than four points, as well as the two normalized nineteen-point internal line types. The constructive system and its verified orbit sectors below use these constraints. [W102 prime-orbit results](https://github.com/tharunekam/math-work/blob/3b0c631db84b90a37c9b84a579b07e4b36a7320c/research/lefttosolve/mo-460505/w102/symmetry/PRIME_ORBITS.md)
+
 | Closure size | Unordered triples |
 |---|---:|
 | 3 | 2,926 |
