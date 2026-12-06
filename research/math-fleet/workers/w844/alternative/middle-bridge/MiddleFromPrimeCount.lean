@@ -2,7 +2,7 @@ import OMAReductions.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H3_R1
 import OMAReductions.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1
 import Mathlib.Tactic.Ring
 
-/-
+/-!
 Conditional algebraic consequences of the enrolled W844 endpoint reductions.
 @tushargupta-hy supplied the special-leaf identities and segmented sieve.
 @VestigeClub supplied the endpoint reduction for Khai-Hoan Nguyen-Dang's

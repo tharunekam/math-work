@@ -8,7 +8,7 @@ on:
       - research/math-fleet/workers/w844/alternative/middle-bridge/check.py
 permissions:
   contents: write
-  actions: write
+  actions: read
 jobs:
   check:
     runs-on: windows-2025
@@ -19,43 +19,13 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
     steps:
-      - name: Preserve a started conditional theorem check and retire the old queued verification
-        id: capacity
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python - <<'PY'
-          import json, os, subprocess
-          root = "repos/tharunekam/math-work/actions/runs/"
-          def state(run):
-              return json.loads(subprocess.check_output(["gh", "api", root + str(run)]))
-          def take(run, head):
-              old = state(run)
-              assert old["head_branch"] == "research/math-fleet/w844" and old["head_sha"] == head
-              if old["status"] == "queued":
-                  cancel = subprocess.run(["gh", "api", "-X", "POST", root + str(run) + "/cancel"],
-                                          capture_output=True, text=True)
-                  if cancel.returncode == 0:
-                      return True
-                  old = state(run)
-              return old["status"] == "completed" and old["conclusion"] not in ("success", "skipped")
-          proceed = take(47600736757, "b6885bdf1e6ccd7a3361d6cac67829905e66d64c")
-          extract = proceed and take(47609562359, "68e3b78912720fcc6a5fca70d8e4bda373261818")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              out.write("proceed=" + str(proceed).lower() + "\n")
-              out.write("extract=" + str(extract).lower() + "\n")
-          PY
       - name: Preserve exact checked source bytes
-        if: steps.capacity.outputs.proceed == 'true'
         shell: pwsh
         run: git config --global core.autocrlf false
-      - if: steps.capacity.outputs.proceed == 'true'
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
-      - if: steps.capacity.outputs.proceed == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: work
           ref: ${{ github.sha }}
@@ -64,15 +34,7 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w844/
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
-      - name: Recover both earlier Lean error lists from the immutable ZIP before building
-        if: steps.capacity.outputs.extract == 'true'
-        continue-on-error: true
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python -X utf8 work/research/math-fleet/workers/w844/alternative/middle-slices/diagnostics.py
-      - if: steps.capacity.outputs.proceed == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
           ref: ${{ env.BASE }}
@@ -85,19 +47,16 @@ jobs:
             /reductions/OeisA247824.conjecture_2.R2.lean
             /reductions/OeisA247824.conjecture_2.R2.H4.R1.lean
             /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean
-      - if: steps.capacity.outputs.proceed == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
       - name: Make receipt directory
-        if: steps.capacity.outputs.proceed == 'true'
         shell: bash
         run: mkdir -p results
       - name: Install the previously verified native Windows compiler
-        if: steps.capacity.outputs.proceed == 'true'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -118,7 +77,6 @@ jobs:
           $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
           Remove-Item lean.zip
       - name: Install the catalog Mathlib cache
-        if: steps.capacity.outputs.proceed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -139,16 +97,15 @@ jobs:
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
       - name: Check the two conditional theorems against the original targets
-        if: steps.capacity.outputs.proceed == 'true'
         shell: bash
         run: python3 -X utf8 work/research/math-fleet/workers/w844/alternative/middle-bridge/check.py check
       - name: Preserve source hashes, commands and original native evidence
-        if: always() && steps.capacity.outputs.proceed == 'true'
+        if: always()
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -X utf8 work/research/math-fleet/workers/w844/alternative/middle-bridge/check.py save
-      - if: always() && steps.capacity.outputs.proceed == 'true'
+      - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: conditional-middle-${{ github.run_id }}-${{ github.run_attempt }}
