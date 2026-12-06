@@ -15,12 +15,12 @@ theorem four_degree_slack (n o c e : ℕ)
   omega
 
 theorem no_all_covered (n o e extra : ℕ)
-    (hn : n ≤ 14) (ho : n = 4+o) (he : 16 ≤ e)
+    (_hn : n ≤ 14) (ho : n = 4+o) (he : 16 ≤ e)
     (hextra : n = 9+extra) (hslots : e+2*extra ≤ 2*o) : False := by
   omega
 
 theorem no_one_exception_two_external (n o c e one two : ℕ)
-    (hn : n ≤ 14) (ho : n = 4+o) (hc : o = c+1)
+    (_hn : n ≤ 14) (ho : n = 4+o) (hc : o = c+1)
     (he : 16 ≤ e) (hextra : n = 9+one+two)
     (hslots : e+2*one ≤ 2*c) (htwo : two ≤ 3) : False := by
   omega

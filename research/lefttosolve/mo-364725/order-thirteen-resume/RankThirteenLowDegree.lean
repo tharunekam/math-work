@@ -15,8 +15,8 @@ theorem four_degree_slack (n outside covered incidences : ℕ)
   omega
 
 theorem covered_case_impossible (n outside incidences extra : ℕ)
-    (hn : n ≤ 13) (hr : 4 + outside ≤ n) (hi : 16 ≤ incidences)
-    (he : n = 9 + extra) (hl : 12 ≤ n)
+    (_hn : n ≤ 13) (hr : 4 + outside ≤ n) (hi : 16 ≤ incidences)
+    (he : n = 9 + extra) (_hl : 12 ≤ n)
     (hslots : incidences + 2*extra ≤ 2*outside) : False := by
   omega
 
