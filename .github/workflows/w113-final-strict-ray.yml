@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: proof
-          ref: 57a954f82ccb0d86c9402ebba2088d91703e2113
+          ref: 377a0cb2934fda24678fbf96fdf117ab28183c23
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -64,7 +64,7 @@ jobs:
             /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
             /research/math-fleet/workers/w113/release/final/integrated.py
       - uses: ./evidence/.github/actions/w113-modular-lean
-      - name: Prove the strict guard and the independent-mass identity
+      - name: Restore the 12 original native successes and check the remaining exact independence identity
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

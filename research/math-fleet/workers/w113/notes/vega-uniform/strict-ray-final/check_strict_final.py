@@ -113,46 +113,38 @@ def main():
     assert (rt['zip'],rt['sha256'],rt['bridge_olean'])==(15933753073,common.C00_SHA,native.BRIDGE)
     cache_file=old/'check_registered_ray.py';cache=mod('cache',cache_file)
     cache.complete_mathlib(env,{k for row in rows.values() for k in row['imports']})
-    passed={};errors={}
-    strict=download(PLAN['strict_predecessor'])
-    state=json.loads(strict.read('modules.json'))
-    orig_dir=SRC/'checks/original-ball-strict/47548283077'
-    original=(orig_dir/'15951611399-original.zip').read_bytes()
-    assert sha(original)=='42002827192f4d1dc18f3e759b31e705df6807908ce1c5ea44999ad1e291f951'
-    assert strict.read('15951611399-original.zip')==original
-    assert set(state['errors'])=={'C00RayAdmissible','C00RayIndependence'} and len(state['accepted'])==7
-    for n in state['accepted']:
-        passed[n]=restored(strict,n,raw[n],rows[n]['theorems'],state['accepted'],FORMAL)
-    (OUT/'actual-prior-C00RayAdmissible.log').write_bytes(strict.read('C00RayAdmissible.log'))
-    strict.close()
-    ray=download(PLAN['ray_predecessor'])
-    rr=json.loads(ray.read('ray-modules.json'))['accepted']
-    for n in ('C00BoundaryLower','RayUpper'):
-        passed[n]=restored(ray,n,raw[n],rows[n]['theorems'],rr,FORMAL)
-    ray.close()
-    for n in ('C00RayAdmissible','C00RayIndependence','C00RegisteredAdmission','RaySharpness'):
-        fail=[k for k in rows[n]['imports'] if k in errors]
-        if fail:
-            errors[n]={'failed_prerequisites':fail}
-        else:
-            (FORMAL/(n+'.lean')).write_bytes(raw[n]);(OUT/(n+'.lean')).write_bytes(raw[n])
-            try:
-                row=native.compile_module(env,n,rows[n]['theorems'])
-                assert row['source_sha256']==rows[n]['source_sha256']
-                passed[n]=row
-                shutil.copyfile(FORMAL/(n+'.olean'),OUT/(n+'.olean'))
-            except (RuntimeError,ValueError,subprocess.SubprocessError,OSError) as e:
-                errors[n]={'diagnostic':repr(e)}
-                log=OUT/(n+'.log')
-                if log.exists():print('COMPLETE_STRICT_NATIVE_DIAGNOSTIC',n,log.read_text(),flush=True)
-        record('modules.json',{'accepted':passed,'errors':errors,'source':PLAN['proof_commit']})
-    if 'RaySharpness' in passed:
-        assert set(passed)==set(rows) and not errors
-        name='VegaC00Sharp.sharp_under_strict_guards'
-        result={'verified':True,'theorem':name,'axioms':passed['RaySharpness']['axioms'][name],
-                'object_sha256':passed['RaySharpness']['olean_sha256'],'modules':passed,'runtime':rt,
-                'original_run':47548283077,'strict_native':PLAN['strict_predecessor'],'ray_native':PLAN['ray_predecessor']}
-        record('accepted-repaired-sharpness.json',result)
-        print('ORIGINAL_STRICT_RAY_NATIVE',json.dumps(result,sort_keys=True),flush=True)
-    if errors: raise RuntimeError(str(errors))
+    accepted={}
+    prior=download(PLAN['last_strict'])
+    ledger=json.loads(prior.read('modules.json'))
+    pending='C00RayIndependence'
+    assert set(ledger['accepted'])==set(rows)-{pending} and set(ledger['errors'])=={pending}
+    assert 'Invalid argument name' in prior.read(pending+'.log').decode()
+    for n in ledger['accepted']:
+        accepted[n]=restored(prior,n,raw[n],rows[n]['theorems'],ledger['accepted'],FORMAL)
+    (OUT/'original-independence-diagnostic.log').write_bytes(prior.read(pending+'.log'))
+    prior.close()
+    target='VegaC00Sharp.sharp_under_strict_guards'
+    assert target in accepted['RaySharpness']['axioms']
+    sharp={'verified':True,'target':target,'actual_runtime':rt,'native':accepted['RaySharpness'],
+           'actual_original':PLAN['last_strict'],'accepted_before_auxiliary':12}
+    record('accepted-strict-original-source.json',sharp)
+    print('ORIGINAL_NATIVE_STRICT_SHARPNESS',json.dumps(sharp['native'],sort_keys=True),flush=True)
+    (FORMAL/(pending+'.lean')).write_bytes(raw[pending])
+    (OUT/(pending+'.lean')).write_bytes(raw[pending]);native.OUT=OUT
+    try:
+        val=native.compile_module(env,pending,rows[pending]['theorems'])
+    finally:
+        log=OUT/(pending+'.log')
+        if log.exists():print('AUTHENTIC_MASS_DIAGNOSTIC',log.read_text(),flush=True)
+    assert val['source_sha256']==rows[pending]['source_sha256'] and val['exit']==0
+    accepted[pending]=val
+    shutil.copyfile(FORMAL/(pending+'.olean'),OUT/(pending+'.olean'))
+    assert set(accepted)==set(rows) and len(accepted)==13
+    record('modules.json',{'accepted':accepted,'errors':{},'source':PLAN['proof_commit']})
+    result={'verified':True,'theorem':target,'axioms':accepted['RaySharpness']['axioms'][target],
+            'object_sha256':accepted['RaySharpness']['olean_sha256'],'extra_independence':val,
+            'modules':accepted,'runtime':rt,'original_run':47548283077,'strict_native':PLAN['last_strict'],
+            'ray_native':PLAN['ray_predecessor']}
+    record('accepted-repaired-sharpness.json',result)
+    print('ORIGINAL_STRICT_RAY_NATIVE',json.dumps(result,sort_keys=True),flush=True)
 if __name__=='__main__':main()
