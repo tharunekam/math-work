@@ -43,7 +43,7 @@ private theorem identity (A : Set ℕ) (v : ℕ) (vp : 0<v) :
     (v:ℝ)*density A v=(count A v:ℝ) := by
   unfold density
   have vr : (v:ℝ)≠0 := by exact_mod_cast vp.ne'
-  field_simp [vr]
+  field_simp [vr] <;> ring
 
 /-- A uniform modulus on integer cube radii. When h/v≤1/k³, the
 normalized counts at v and v+h differ by at most 24/k. -/
