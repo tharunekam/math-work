@@ -116,11 +116,18 @@ function replay() {
     const [numerator,denominator]=g===2?(smallOrd?[-2n,1n]:[2n,3n]):
         (smallOrd?[-5n,3n]:[1n,9n]);
     check((denominator*(M+1n)-numerator*X)%mod===0n,'second full block');
+    if (smallOrd && g===2) {
+      check((3n*(C/X+3n)+34n*X)%mod===0n,'ordinary second block');
+    }
+    const low=(smallOrd && g===2) ? (C/X)/X : (smallOrd ? (B/X)/X : B/X);
+    const first=(smallOrd && g===2) ? 6 : (smallOrd ? 3 : 0);
+    for (let j=first; j<h; j++)
+      check(((low>>BigInt(j))&1n)===BigInt((j-first+1)%2),'required alternating run');
     twoBlockChecks++;
   }
   return {twoBlockChecks,oddFactorialResidues:oddRatio,uniformMomentChecks:uniformMoment,
     admissibleLimitingGaps:viable,verifiedPrefixPositions:prefixBits,
     minimumExponentSmallGapChecks:smallGaps,examples};
 }
-module.exports = {replay,nextMask};
+module.exports = {replay,nextMask,fixedPrefixes};
 if (require.main === module) console.log(JSON.stringify(replay(),null,2));
