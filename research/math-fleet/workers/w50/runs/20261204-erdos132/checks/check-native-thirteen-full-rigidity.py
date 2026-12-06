@@ -99,6 +99,30 @@ groups = {
         "ThirteenNineOrbit",
         "NineCorePhysicalSpectrum"
       ]
+    ],
+    [
+      "fleet",
+      "finite",
+      [
+        "PlanarGram"
+      ]
+    ],
+    [
+      "fleet",
+      "lines",
+      [
+        "CollinearRare"
+      ]
+    ],
+    [
+      "evidence",
+      "finite",
+      [
+        "ThirteenExceptionalPencils",
+        "RigidRareRanks",
+        "PhysicalRareRanks",
+        "ThirteenHighestDistances"
+      ]
     ]
   ]
 }
