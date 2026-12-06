@@ -67,7 +67,14 @@ globs = ["OMAReductions.+"]
 leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
 TOML
   fi
-  mkdir -p OMAReductions
+  cat >> lakefile.toml <<'TOML'
+
+[[lean_lib]]
+name = "W868Draft"
+globs = ["W868Draft.+"]
+TOML
+  mkdir -p OMAReductions W868Draft
+  cp "${drafts[@]}" W868Draft/
   for src in "$canonical"/reductions/Erdos595.erdos_595*.lean; do
     module="$(basename "$src" .lean)"
     cp "$src" "OMAReductions/R_${module//./_}.lean"
