@@ -523,3 +523,7 @@ The new DualPrismGraph source relates actual Q5 adjacency flags to every horizon
 ## 2026-12-06 04:54 UTC — labelled-set Lean alignment
 
 RootedDimensionAlignment formalizes the identity directly for arbitrary real scores of labelled coordinate sets. The calculation takes place before sampling either old set, and its price bound handles every real coefficient. Three declarations are scheduled for explicit axiom audit. A separate pinned batch checks the Q5 numeric table and graph prism conditions, independent of the repaired Q4 certificate run. All new Lean assertions await compilation.
+
+## 2026-12-06 04:58 UTC — exact all-dimensional unique-sink optimum passed Lean
+
+Run 47607812101 compiled 23 of 24 modules with 78 approved axiom audits, including arbitrary real weighted attainment, the minimum-feedback rank transport bound and the sharp graph theorem. In dimension m=n+1, among actual cube subgraphs with separating parity outmap the greatest number of retained edges is (n+1)(2^n+choose(n,floor(n/2)))/2. The kernel-certified construction attains the bound. The general cube extremal problem remains open. StarComplement alone failed on two conditional reductions and equivalent cube flips; the receipt excludes its sorryAx reports. Its repaired source and next full-batch pins are preserved. A separate five-cube bit-profile module connects every numeric side and rung to actual graph faces, with 910 explicit graphs independently replayed. The numeric and first geometric stages are queued in run 47610460314.
