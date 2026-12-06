@@ -15,6 +15,7 @@ MODULES = {
     "RamseyRowUnitDirections": 3,
     "RamseyConferenceTwoSquares": 4,
     "RamseyRationalFrames": 5,
+    "RamseyFourSquareCancel": 4,
     "RamseyGraphVC": 4,
     "RamseyRowTraceEntropy": 3,
     "RamseyRowCollisionRate": 2,
