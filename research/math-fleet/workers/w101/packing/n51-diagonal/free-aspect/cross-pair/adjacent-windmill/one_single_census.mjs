@@ -1,6 +1,6 @@
 /** Enumerate square windmills with one distinguished raw oblong. Each
  * remaining position uses a directly certified rectangular inventory. */
-export function oneSingleWindmillCensus({rectangles,cap,first=1,last=cap,visit}) {
+export function oneSingleWindmillCensus({rectangles,cap,first=1,last=cap,requiredNewStart=null,visit}) {
  const full=(1n<<BigInt(cap))-1n,maxSide=Math.floor(Math.sqrt(cap*(cap+1)*(cap+2)/3));
  const groups=new Map(),oriented=[],masks=rectangles.map(row=>BigInt("0x"+row[2]));
  const stride=maxSide+1,key=(a,b)=>a*stride+b;
@@ -22,8 +22,10 @@ export function oneSingleWindmillCensus({rectangles,cap,first=1,last=cap,visit})
      const slots=[[c,b+q],[g+r,b],[r,t+q],[c+g,t],[g,q]],refs=Array(5),vec=[];
      for(let i=0;i<5;i++){if(i===single){refs[i]=-k;continue;}
        const [u,v]=slots[i],candidates=pool(u,v);if(!candidates.length)return;vec.push([i,candidates]);}
+     if(requiredNewStart!==null&&!vec.some(([,ids])=>ids.at(-1)>=requiredNewStart))return;
      stats.viable++;vec.sort((x,y)=>x[1].length-y[1].length);
-     function join(pos,mask){if(pos===4){stats.layouts++;visit(mask.toString(16),[side,c,b,g,q,r,t,...refs]);return;}
+     function join(pos,mask){if(pos===4){if(requiredNewStart!==null&&!refs.some(i=>i>=requiredNewStart))return;
+       stats.layouts++;visit(mask.toString(16),[side,c,b,g,q,r,t,...refs]);return;}
        const [i,ids]=vec[pos];for(const id of ids){stats.intersections++;
          const m=masks[id];if(mask&m)continue;refs[i]=id;join(pos+1,mask|m);}
      }
