@@ -18,7 +18,7 @@ jobs:
           ref: e815487a979934e564bfd083432fd39ec02aaf3e
           path: worker
           persist-credentials: false
-          sparse-checkout: /research/lefttosolve/mo-364725/order-sixteen-cubic-final/
+          sparse-checkout: /research/lefttosolve/mo-364725/order-sixteen-saturation/
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -38,14 +38,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results
-          cd worker/research/lefttosolve/mo-364725/order-sixteen-cubic-final
+          cd worker/research/lefttosolve/mo-364725/order-sixteen-saturation
           test "$(git hash-object SixteenSaturation.lean)" = fa57d831638110cfd69749137d1c7cbcab246f2f
           test "$(git hash-object checkSaturation.js)" = bfcaed6ba26d2587454145f75db3e102255de1b1
           sha256sum SixteenSaturation.lean checkSaturation.js ORDER-SIXTEEN-SATURATION.md CHECK.json > ../../../../../results/SHA256SUMS
           node checkSaturation.js | tee ../../../../../results/census.txt
           grep -Fx '{"partitions":1657,"feasible":8,"charts":72,"certificates":10080,"rowChecks":120960,"status":"passed"}' ../../../../../results/census.txt
           cd ../../../../..
-          cp worker/research/lefttosolve/mo-364725/order-sixteen-cubic-final/SixteenSaturation.lean formal/
+          cp worker/research/lefttosolve/mo-364725/order-sixteen-saturation/SixteenSaturation.lean formal/
           git -C worker rev-parse HEAD > results/source-commit.txt
           git -C formal rev-parse HEAD > results/formal-commit.txt
           test "$(cat results/source-commit.txt)" = e815487a979934e564bfd083432fd39ec02aaf3e
