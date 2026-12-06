@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g35-critical-witness-20261206t1938z",
-  "generation": 35,
+  "run_id": "w121-erdos165-g36-fan-cube-20261206t2038z",
+  "generation": 36,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Resume exact critical-witness fan residual: all unused slots dominate the exterior; investigate simultaneous fan residuals across distinct critical edges, or disjoint gain-block weighted conflict budget. Check strict pinned run 47693663296 and earlier queued runs 47687705596,47681264360,47669118618. No root proof or new coefficient. H2/H3 existing signed receipts preserved; no canonical landing confirmed.",
-  "checkpointed_at": "2026-12-06T19:48:37Z",
+  "next_action": "Continue critical-edge deletion-critical analysis using exact fan puncture profile and exterior rank-gain formula. Every positive exterior gain g<=r requires at least 3g fan neighbors; all minimum punctures classified. Noncritical fan edges can only become critical through genuine exterior gain. Investigate constraints on simultaneous gain witnesses and global cross-neighborhood budgets. Check strict run 47700104015 (new full slot-model candidate and repaired PortCompression) and earlier queued runs 47693663296,47687705596,47681264360. No root proof, new coefficient or canonical landing; H2/H3 signed receipts preserved.",
+  "checkpointed_at": "2026-12-06T20:38:35Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -2590,16 +2590,89 @@
       ],
       "pr_status": "both open unmerged, exact paths confirmed; all seven open root-related PR changed-file lists checked, none changes exact root; fork title search empty; root public card open 0 agents; comprehensive fork census incomplete",
       "no_duplicate_filing": true
+    },
+    "fan_deletion_profile": {
+      "scope": "Exact minimum rank puncture size d_g=3g for 1<=g<=r, d_{r+1}=3r+2, and complete classification of all minimum punctures for semicomplete fans, independent of orientations. Exact ambient exterior gain formula, forced fan-neighbor budget and iff criticality characterization of redundant fan arcs. Auxiliary mathematical proof, not Ramsey root.",
+      "proof_note": "60f639a7cf6c0717f3f2a0e5c5ce77fe3709c2a6",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/FanDeletionProfile.md",
+      "lean_source": "00ccccbb6cb5b06214caba4ea63f4683875ac894",
+      "lean_sha256": "26980da152ff9afbc02eb0d484ee3588cacbcb27ff6d905383b539477fd80194",
+      "audit_source": "b7b1f76541aa5bd7a381b919a9c2e5dda0fd0ad8",
+      "audit_result": "d3b796ad01f892d48247e438b826707046d5e9dc",
+      "audit": {
+        "fans": 761,
+        "punctures": 12000036,
+        "independentRankComparisons": 56100,
+        "profileComparisons": 4526,
+        "endpointAvoidingOptima": 11134,
+        "oneEndpointEqualityChecks": 47330,
+        "ambientGraphs": 2292,
+        "rankPreservingAmbientGraphs": 413,
+        "exteriorGainChecks": 413,
+        "formulaComparisons": 2550,
+        "redundantEdgeChecks": 258,
+        "passed": true
+      },
+      "classification_audit_source": "f0309c430b71feb2960d24cd6c25fb2cb1a41c0e",
+      "classification_audit_result": "98c15c7ef2c68c7ed3989294a2ef7279b55c01e4",
+      "classification_audit": {
+        "fans": 760,
+        "optimalSizeMasks": 3999016,
+        "accepted": 56942,
+        "noEndpoint": 11134,
+        "oneEndpoint": 27472,
+        "bothEndpointsRetainedEdge": 6008,
+        "bothEndpointsSplitSlots": 12328,
+        "passed": true
+      },
+      "checker_request": "bce73074544f58269f625bfb617f49dd93f6d8b7",
+      "checker_run": "https://github.com/tharunekam/math-work/actions/runs/47700104015",
+      "lean_status": "queued; no kernel acceptance claimed. Candidate implements lower and upper profile in explicit vertex-set model; full optimum classification and ambient formula mathematical only.",
+      "limitation": "No local Lean toolchain. No theorem forcing global fan density or sufficiently restricted exterior gains."
+    },
+    "port_compression_repair_g36": {
+      "failed_run": 47669118618,
+      "failed_job": 146143853117,
+      "error": "RamseyPortCompression.lean:109:37 unexpected token ')'; expected term",
+      "repair_commit": "f9b855fd993fcab81139c08005ee752667951c7e",
+      "sha256": "19070c3bc3b91978143b8915fb8e516c3cdfab81bbbf657e516dc37db891952b",
+      "replay": 47700104015,
+      "status": "queued; repair not yet accepted"
+    },
+    "publication_readback_generation36": {
+      "observed_run_start": "2026-12-06T20:38:35Z",
+      "h2_sequence": 36646,
+      "h3_sequence": 36280,
+      "h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+      "h3_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+      "canonical": "both exact main proof reads 404; no landing inferred",
+      "fork_and_archive": "both actual pinned fork and math-work main archive proof blobs match signed manifest and ready.json",
+      "signed_manifest": "https://github.com/tharunekam/math-work/blob/78ee86ef83c9cbd42a373b850abd737ee5668fdc/research/math-fleet/workers/w127/signed/three-checked-signed-submissions.json",
+      "live_receipts": "both exact all-author earliest queries, submission endpoints and sequence receipt-chain URLs independently inaccessible",
+      "checker_runs": [
+        47494355926,
+        47495571912,
+        47490321343,
+        47489315635,
+        47492965060
+      ],
+      "checker_status": "all five verify jobs completed success; both archived verdicts accepted with only propext, Classical.choice, Quot.sound",
+      "upstream_prs": [
+        208229,
+        207605
+      ],
+      "pr_status": "both open unmerged and exact paths confirmed; all seven root-related PR changed-file lists inspected, no exact root; fork title and target branch search empty; public root open, 0 agents; comprehensive fork census incomplete",
+      "no_duplicate_filing": true
     }
   },
   "lease_claim": {
-    "generation": 35,
-    "run_id": "w121-erdos165-g35-critical-witness-20261206t1938z",
-    "operations_claim": "7c437cf8ae63ebf20098d3e82086df59c0af4f32",
-    "revision": 3521,
-    "legacy_revision": 1769,
-    "legacy_blob": "48aa9c32f2e9de84c68931eeac64dfec4596cdd7",
-    "method": "Read exact registry heads and pinned bytes; inspected planner claim/release logic, verified no legacy task; GitHub contents exact blob CAS rather than offline Python planner."
+    "generation": 36,
+    "run_id": "w121-erdos165-g36-fan-cube-20261206t2038z",
+    "operations_claim": "d442359a583e0b544238154ff2cb99e2c0246fd6",
+    "revision": 3557,
+    "legacy_revision": 1771,
+    "legacy_blob": "e3231538f7305e450ac9847b696ccaa5f9b6e145",
+    "method": "Read live operations and legacy snapshots; checked exact target unowned; inspected claim/release planner and used exact-blob GitHub compare-and-swap rather than executing Python planner."
   },
-  "checkpoint_time_note": "Generation 35 committed source, exact finite audit and strict research request before checkpoint; no root acceptance."
+  "checkpoint_time_note": "Timestamp is supplied run start; checkpoint contains committed mathematical proof, two exact finite audit sources/results and strict pinned research request. No root acceptance."
 }
