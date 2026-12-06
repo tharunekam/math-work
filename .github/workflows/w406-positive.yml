@@ -2197,27 +2197,43 @@ jobs:
 
   forced_depth:
     if: contains(github.event.head_commit.message, '[private-depth]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 130
     permissions:
       contents: write
+      actions: write
     env:
       BASE: 88c83838eae17c73a44a6a1f8939f909b13c0a5b
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       PYTHONUTF8: '1'
     steps:
+      - name: Retire the exact subset run if it remains queued
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prior=47690502387
+          state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$prior" --jq '[.head_branch,.head_sha,.status]|join("/")')
+          if [[ "$state" == "research/math-fleet/w406/a8655a3e6a3316193e21c916b814e0e5ac8175c0/queued" ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$prior/cancel"
+          fi
       - name: Prepare native receipts
         run: mkdir -p results
       - name: Read the worker's exact mathematical statements and certificates
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 18b0a72dee454b902bdacde6666fcd3136d0637f
+          ref: 074eee3b46793400f84ce060ab64b97d53cf0c37
           path: work
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w406/positive/prime61
             research/math-fleet/workers/w406/positive/priority
             research/math-fleet/workers/w406/positive/forced-forest
+            research/math-fleet/workers/w406/positive/fallback/direct-rows
+            research/math-fleet/workers/w406/positive/fallback/smallest
+            research/math-fleet/workers/w406/positive/compact-release/proofs
+            research/math-fleet/workers/w406/zero/direct
+            research/math-fleet/workers/w406/zero/frontier
       - name: Read the original witness family and its historical numerical verifier
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -2227,6 +2243,13 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
             research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
+      - name: Replay the complete registered numerical cardinality certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/research/math-fleet/workers
+          ln -s "$GITHUB_WORKSPACE/stream-source/research/math-fleet/workers/w114" work/research/math-fleet/workers/w114
+          node work/research/math-fleet/workers/w406/positive/forced-forest/optimal-width/check.cjs work --registered-parent | tee results/registered-width.json
       - name: Read the exact canonical checker and original prerequisite chain
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -2290,7 +2313,7 @@ jobs:
           module="$(cat ../results/last-canonical-import.txt)"
           lake build "$module" > ../results/imports.log 2>&1 || { tail -80 ../results/imports.log; exit 1; }
           tail -15 ../results/imports.log
-      - name: Compile the prime certificates and forty-two unconditional successor implications
+      - name: Compile the height obstructions and all six forced children of the registered parent
         run: python3 work/research/math-fleet/workers/w406/positive/forced-forest/check-depth.py "$GITHUB_WORKSPACE"
       - name: Preserve commands, unabridged Lean output and kernel axiom dependencies
         if: always()
