@@ -1,5 +1,5 @@
 // Reproduce every fixed-strip graph for widths four through twenty-two.
-// Run with Node 22 or newer using "node fixed-strip-census.mjs".
+// Run with Node.js using "node fixed-strip-census.mjs".
 function fixedStripCensus() {
   const records = [];
   for (let width = 4; width <= 22; width++) {
