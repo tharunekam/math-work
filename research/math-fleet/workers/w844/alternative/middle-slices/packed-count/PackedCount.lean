@@ -62,7 +62,7 @@ theorem pair_split (w n z : ℕ) :
   ring
 
 theorem fieldSum_lt {w : ℕ} (hw : 0 < w) (z : ℕ) : fieldSum w z < 2^(w+w) := by
-  have hb : 2 ≤ 2^w := Nat.one_lt_two_pow hw
+  have hb : 2 ≤ 2^w := Nat.one_lt_two_pow (Nat.ne_of_gt hw)
   have h₁ := Nat.mod_lt z (Nat.two_pow_pos w)
   have h₂ := Nat.mod_lt (z / 2^w) (Nat.two_pow_pos w)
   unfold fieldSum

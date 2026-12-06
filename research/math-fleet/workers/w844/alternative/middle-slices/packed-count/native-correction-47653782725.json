@@ -1,0 +1,21 @@
+{
+  "parent_run": 47653782725,
+  "parent_worker": "ba43e578caa4285898191756f4f04e465b9201bb",
+  "original_input_commit": "71f28e787f43ca2adb1e341c0f0e0774425194ba",
+  "raw_receipt_commit": "479b28076632ccc4bd0ad53ba6740e7654e9bc9a",
+  "raw_receipt_path": "research/math-fleet/workers/w844/alternative/middle-slices/verification/47653782725-1-rank-lookup.json",
+  "original_blob": "71ad72eb6045b55b8ad36e44e672764e1dac083b",
+  "source": "PackedCount.lean",
+  "declaration": "W844.PackedCount.fieldSum_lt",
+  "line": 65,
+  "original": "have hb : 2 ≤ 2^w := Nat.one_lt_two_pow hw",
+  "replacement": "have hb : 2 ≤ 2^w := Nat.one_lt_two_pow (Nat.ne_of_gt hw)",
+  "reason": "Lean 4.33.1's Nat.one_lt_two_pow expects w ≠ 0. The local assumption hw : 0 < w provides exactly this by Nat.ne_of_gt. The fieldSum_lt statement and its consumers are unchanged.",
+  "downstream_retry": [
+    "PackedCount.lean",
+    "Shared.lean",
+    "Adaptive.lean",
+    "RankWord.lean",
+    "RankIndex.lean"
+  ]
+}
