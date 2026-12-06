@@ -1,0 +1,3 @@
+# Failed 486-declaration audit: comment-only preflight repair
+
+Run [47651958706](https://github.com/tharunekam/math-work/actions/runs/47651958706) failed before Lean was invoked: `forbidden research-source token: 'partial'`. The two occurrences are in doc comments, not declarations using partial recursion. Replace only those two comment words with `incomplete`; no proof term or checker changes. Original source digest verified before edit. New candidate 84b6a94601c751c180e6553c8fcb2f3120ddc63131c2bfe22a726802c9263746. Clean 468 receipt remains authoritative. Full raw job log archived. No root proof.
