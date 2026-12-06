@@ -44,10 +44,12 @@ def main(workspace):
     formal_pin = os.environ["FCPIN"]
     if git(formal, "rev-parse", "HEAD") != formal_pin:
         raise ValueError("wrong Formal Conjectures checkout")
-    original = [
-        row.split(" ", 1) for row in
-        (results / "ancestor-blobs.txt").read_text(encoding="utf-8").splitlines()
-    ]
+    text_inventory = results / "ancestor-blobs.txt"
+    if text_inventory.is_file():
+        original = [row.split(" ", 1) for row in text_inventory.read_text(encoding="utf-8").splitlines()]
+    else:
+        bounded_inventory = json.loads((results / "ancestor-blobs.json").read_text(encoding="utf-8"))
+        original = [(row["git_blob"], row["path"]) for row in bounded_inventory]
     if len(original) != 10 or len({path for _, path in original}) != 10:
         raise ValueError("expected the ten distinct original reductions")
     for directory, library in (("reductions", "OMAReductions"), ("statements", "OMAStatements")):
