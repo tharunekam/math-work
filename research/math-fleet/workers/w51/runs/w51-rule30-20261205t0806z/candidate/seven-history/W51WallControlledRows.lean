@@ -69,7 +69,7 @@ private theorem ordered (k : Nat) : (capacity k).2≤(capacity k).1 := by
 theorem bound (x k : Nat) :
     (reach k x).length≤(if x.testBit 0 then (capacity k).2 else (capacity k).1) := by
   induction k generalizing x with
-  | zero => cases h : x.testBit 0 <;> simp [reach,capacity,h]
+  | zero => cases x.testBit 0 <;> simp [reach,capacity]
   | succ k ih =>
     have a := ih (tick false x)
     have b := ih (tick true x)
