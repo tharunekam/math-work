@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-06T15:27:00Z",
+  "timestamp": "2026-12-06T17:26:00Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -208,7 +208,7 @@
       "commit": "281927920f334adb345f8658e50bd4fba9312824",
       "path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/archive-next-kernels/standalone-01-propagation.json"
     },
-    "status_note": "Live agent-operations CONTROL 1cf8619d85f5978c86dccbf9589a2553a078d328 blob 64179452943f9ab0442546052b30ee33c5067db2 confirms generation 6 expired at 14:09:43 UTC 2026-12-06. Existing original-planner checkpoint job 146103590107 remains queued; no competing claim started."
+    "status_note": "Live agent-operations CONTROL revision 3434, commit 004c1825f9f6f7b46a8130a20d626d212d60dfbd, blob 0d1b4f5a189718c6d47bd857243ac06ff58fbd1c confirms generation 6 expired 2026-12-06T14:09:43.067058Z; existing original-planner checkpoint job 146103590107 remains queued. No competing recovery."
   },
   "current_scope": "Finish the concrete 2,191-terminal historical partition, reuse the 488 frozen cases inside that partition, and close the exact canonical H4 target.",
   "subtasks": {
@@ -468,7 +468,7 @@
       "additional_coverage": 0,
       "workflow_commit": "a56a83c4d3a0127e49007e72f0c23df6e153a331",
       "workflow_run": 47628408720,
-      "workflow_status": "Claim job 146015059046 completed success; generation 6 authenticated. Prove job 146085296101 queued."
+      "workflow_status": "Claim completed success; prove completed failure; actual log endpoint 404 BlobNotFound as of 2026-12-06T17:26:25Z. No cause or theorem verdict inferred."
     },
     "active_original_search_status": "47501905923 all eight jobs completed success; not a solver UNSAT verdict for all assigned terminals",
     "archive_beyond": {
@@ -556,7 +556,7 @@
       "generator_commit": "78dcca2e14abf6d02d9127b50b925b3e0046f086",
       "workflow_commit": "eefff8e2df204f4b5f926b901fef23391cb6e2b2",
       "workflow_run": 47641011660,
-      "workflow_status": "generation success, six prove jobs queued",
+      "workflow_status": "Generation success; shard 3 completed success; shard 0 in progress; other four queued. InitialCase27 ordinary Lean accepted, receipt self-published.",
       "new_ids": [
         22,
         23,
@@ -571,7 +571,58 @@
       "remaining_outside_composition": 1511,
       "original_and_sparse_RUP_replayed": true,
       "kernel_verdict": null,
-      "scope": "Six existing initial-case archives independently decoded and replayed against exact original CNF; distinct signed guards outside V7. No duplicate solver, not a global count or root proof. Foreground generation hit a tool cap; reproducible generator and disjoint six-shard ordinary Lean workflow committed."
+      "scope": "Six existing initial-case archives independently decoded and replayed against exact original CNF; distinct signed guards outside V7. No duplicate solver, not a global count or root proof. Foreground generation hit a tool cap; reproducible generator and disjoint six-shard ordinary Lean workflow committed.",
+      "accepted_case27": {
+        "id": 27,
+        "guard": [
+          207,
+          190,
+          -188,
+          -192,
+          -197,
+          -193,
+          -187,
+          -199,
+          -195,
+          212,
+          -208,
+          -204,
+          41,
+          -56,
+          -46,
+          -61,
+          -51,
+          126,
+          -96,
+          121,
+          -71,
+          -141,
+          -81,
+          -101,
+          241,
+          -226,
+          -231,
+          -206,
+          -221,
+          -216,
+          -196,
+          -201,
+          176,
+          -171,
+          -191,
+          166,
+          230,
+          249,
+          262
+        ],
+        "source": "verification/initial-case-kernels/InitialCase27.lean",
+        "source_blob": "c8802ff79f95c44b16c549c7182ed5157b4c90c1",
+        "source_sha256": "4291fd72ed89c3cc3da7ede1d405bd16577c7f45b16c896ccc5069e533be70a2",
+        "olean_sha256": "ee0c8ba1314ce6813b7541d78093bed84e4a87072892a675677cd792333d805f",
+        "receipt": "verification/initial-case-kernels/InitialCase27.receipt",
+        "receipt_blob": "5345a04f74690804a3fd0991bf653a99aa94affa",
+        "kernel_job": 146100924088
+      }
     },
     "initial_lift_combined": {
       "source_pin": "b4adb0c296546c1d96399726e9826862cc8e4dac",
@@ -848,7 +899,40 @@
       "candidate_union": 767,
       "remaining": 1424,
       "kernel_verdict": null,
-      "scope": "V14 previously uncommitted archive assumption discharge now replayed; all local sparse and unconditional original-formula ordered RUP checked, standalone second replay; no solver rerun; no kernel acceptance"
+      "scope": "V14 previously uncommitted archive assumption discharge now replayed; all local sparse and unconditional original-formula ordered RUP checked, standalone second replay; no solver rerun; no kernel acceptance",
+      "commit": "adce09921c66cf1553743165abd0a9c8baa4e1e0"
+    },
+    "v15_final_blocker_composition": {
+      "commit": "f2afd38c53f64f06d7044c0437de558eac3307a4",
+      "receipt": "verification/composition/v15-final-blocker-composition.json",
+      "stats": {
+        "seed_original_direct": 430,
+        "seed_archive_count": 88,
+        "seed_count": 554,
+        "probes": 800,
+        "failed": 0,
+        "two_level_probes": 4800,
+        "initial_closure": 0,
+        "post_closure": 0
+      },
+      "new_ids": [],
+      "candidate_union": 767,
+      "remaining": 1424,
+      "kernel_verdict": null,
+      "scope": "V15 composition of source-bound final blockers from all five independently replayed archive tapes and 36 independently replayed sparse helper sources, plus 430 directly replayed original clauses. The archive and sparse helper seed rows are explicit dependencies, not rechecked as original-only in this run. Candidate union is not a kernel verdict or global inventory. New probe cohort disjoint from previous recorded four cohorts."
+    },
+    "composed_accepted_531": {
+      "manifest": "verification/composition/accepted-union-531.json",
+      "source": "verification/composition/HistoricalComposedAccepted531.lean",
+      "prior_v2": 529,
+      "added": [
+        27,
+        1846
+      ],
+      "distinct": 531,
+      "remaining": 1660,
+      "kernel_verdict": null,
+      "scope": "Exact signed-list (not merely set) binding for two separately ordinary-Lean accepted modules plus prior V2 numerical union of accepted component groups; new composition source not yet kernel checked. No global inventory claim."
     }
   },
   "last_verified_canonical_reduction": {
