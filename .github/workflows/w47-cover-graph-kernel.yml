@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w47-cover-graph-kernel.yml
       - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/ResidueCoverKernel.lean
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/ResidualFactorKernel.lean
 permissions:
   contents: read
 jobs:
@@ -43,8 +44,10 @@ jobs:
           d="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/analysis/consecutive-shifts-lean"
           p="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals"
           set -o pipefail
-          lake env lean -j1 -DautoImplicit=false --root="$p" -o "$RUNNER_TEMP/ResidueCoverKernel.olean" "$p/ResidueCoverKernel.lean" | tee "$RUNNER_TEMP/six-coprime.log"
-          test -s "$RUNNER_TEMP/ResidueCoverKernel.olean"
+          for unit in ResidueCoverKernel ResidualFactorKernel; do
+            LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}" lake env lean -j1 -DautoImplicit=false --root="$p" -o "$RUNNER_TEMP/$unit.olean" "$p/$unit.lean" | tee -a "$RUNNER_TEMP/six-coprime.log"
+            test -s "$RUNNER_TEMP/$unit.olean"
+          done
           if rg -n '(warning|error)(\([^)]*\))?:|sorryAx' "$RUNNER_TEMP/six-coprime.log"; then exit 1; fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
