@@ -15,3 +15,5 @@ The residue test alone need not determine the next residue. For $p=z=1$, seeds 0
 The independent census constructed every target for all 2,036 nonzero words at periods 1–10, a total of 1,396,054 residues. The 86,526 surviving residues satisfy the exact earlier count of one binary choice per white phase for each separate word. For every word of periods 1–7 and each of 128 finite seeds, the first successful period index equals the integer quotient of the scalar first-witness time by the period.
 
 The general escape assertion is open. The worker equivalence is pending stock Lean verification. [Earlier canonical comparison](both-r2-arithmetic.md) · [Exact survivor encoding](exact-survivor-ranks.json)
+
+The sponsor's physical effective boundary, white-wall map and one-pulse sampling criteria are prior ingredients. [Exact source comparison](source-comparison.md)

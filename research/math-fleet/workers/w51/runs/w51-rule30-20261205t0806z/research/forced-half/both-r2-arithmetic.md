@@ -17,3 +17,5 @@ The conjunction of R2.H1 and R2.H2 is equivalent to the assertion that $x_t\ne y
 For every temporal driver, even without periodicity, the rows agree through time $h$ precisely when all black ticks strictly before $h$ obey the avoidance law. A first violation at $h$ produces the first separation at $h+1$. Every finitely supported initial western row has a natural-number representation valid for the entire future array.
 
 The scalar reference tested 2,023,424 one-step comparisons and the first separation of 31,616 word/seed pairs, including both driver classes. All sampled pairs separated within the 64-tick test. The unrestricted arithmetic assertion is open. The worker's finite-horizon and equivalence proofs are pending stock Lean verification.
+
+The sponsor already defined the physical effective boundary as the consecutive-black indicator. The worker’s comparison uses an additive companion and tests the exact first violation. [Earlier source and coordinate comparison](source-comparison.md)
