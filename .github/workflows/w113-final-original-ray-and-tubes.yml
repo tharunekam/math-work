@@ -1,0 +1,95 @@
+name: W113 check the final original ray selector and induced pentagon theorems
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: [research/math-fleet/workers/w113/notes/vega-uniform/original-ray-final/request.json]
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: w113-ray-final-15971887742
+  cancel-in-progress: false
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/notes/vega-uniform/original-ray-final/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proof
+          ref: f1163a3a06f04f5f73c673c0a1f373b051fecd97
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/c00-sharpness/C00PrimitiveGuard.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayPolicyKernel.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayPolicySteps.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayPolicyCoverage.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayAllOriginalPolicies.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayMaskBits.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayMaskTraversal.lean
+            /research/math-fleet/workers/w113/transport/box/BoxEndpoint.lean
+            /research/math-fleet/workers/w113/transport/box/BoxPolicy.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/C5Polynomial.lean
+            /research/math-fleet/workers/w113/notes/vega-deletions/ThreeColors.lean
+            /research/math-fleet/workers/w113/transport/Transport.lean
+            /research/math-fleet/workers/w113/transport/anchors/AnchorRadius.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/C00BoundaryLower.lean
+            /research/math-fleet/workers/w113/uniform/ray-upper/RayEndpointAdapter.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/OriginalPolicyCounts.lean
+            /research/math-fleet/workers/w113/uniform/ray-upper/RayEndpointCounts.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayGraphInsert.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayRationalDomain.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayBernstein.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayLeafLower.lean
+            /research/math-fleet/workers/w113/uniform/ray-upper/RayUpper.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayOriginalMinimum.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayUniqueMinimum.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RayExplicitMinimum.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/tubes/TubeEveryCycle.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: original
+          ref: cfd1d1090335bebf8d912cffa04c62f58c99aeb6
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/original-minimum-request.json
+            /research/math-fleet/workers/w113/notes/vega-uniform/check_registered_ray.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: 108bc2f3503b82e02eb8a5d78bc61e84c5b2e71c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+            /research/math-fleet/workers/w113/release/final/integrated.py
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - name: Reuse the native 53248 policies and both original theorem packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile control/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-final/check_remaining.py
+          python3 -I -u control/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-final/check_remaining.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-ray-targeted-final-${{ github.sha }}
+          path: ray-final-verdict/
+          if-no-files-found: warn
+          retention-days: 30
