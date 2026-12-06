@@ -41,7 +41,10 @@ theorem local_low (b : Bool) (x : Nat) : tick b x%32=tick b (x%64)%32 := by
   by_cases inside : j<5
   · simp only [inside,decide_true,Bool.true_and]
     cases j with
-    | zero => simp [edge,Nat.testBit_mod_two_pow]
+    | zero =>
+      change (tick b x).testBit 0=(tick b (x%2^6)).testBit 0
+      rw [edge,edge]
+      simp only [Nat.testBit_mod_two_pow] <;> rfl
     | succ j =>
       rw [interior,interior]
       simp only [Nat.testBit_mod_two_pow,show j<6 by omega,show j+1<6 by omega,

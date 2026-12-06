@@ -21,8 +21,14 @@ private theorem higher (b : Bool) (x j : Nat) :
 
 theorem children (x : Nat) (white : x.testBit 0=false) : Adjacent (nextWhite x) (nextBlack x) := by
   constructor
-  · cases h : x.testBit 1 <;> simp [nextWhite,h,edge,white]
-  · cases h : x.testBit 1 <;> simp [nextBlack,h,edge,white]
+  · unfold nextWhite
+    cases h : x.testBit 1 with
+    | false => change (tick false x).testBit 0=false; rw [edge,h,white]
+    | true => change (tick true x).testBit 0=false; rw [edge,h,white]
+  · unfold nextBlack
+    cases h : x.testBit 1 with
+    | false => change (tick true x).testBit 0=true; rw [edge,h,white]
+    | true => change (tick false x).testBit 0=true; rw [edge,h,white]
   · intro j
     cases h : x.testBit 1 <;> simp [nextWhite,nextBlack,h,higher]
 
@@ -152,7 +158,7 @@ def cost (c : Capacity) : Group → Nat
 
 theorem bound (n : Nat) (g : Group) : (cover n g).length≤cost (caps n) g := by
   induction n generalizing g with
-  | zero => cases g <;> decide
+  | zero => cases g <;> exact Nat.le_refl _
   | succ n ih =>
     cases g with
     | white x => simpa [cover,expand,caps,cost] using ih (.pair (nextWhite x) (nextBlack x))
@@ -169,7 +175,7 @@ theorem bound (n : Nat) (g : Group) : (cover n g).length≤cost (caps n) g := by
 
 theorem from_white (w : Nat → Bool) (k : Nat) :
     rows w 0 k∈cover k (.white 0) ∧ (cover k (.white 0)).length≤(caps k).white :=
-  ⟨complete w 0 k (.white 0) (by decide) rfl,bound k (.white 0)⟩
+  ⟨complete w 0 k (.white 0) rfl rfl,bound k (.white 0)⟩
 
 theorem recurrence (n : Nat) : (caps (n+3)).white=(caps (n+2)).white+(caps n).white := rfl
 
