@@ -87,7 +87,7 @@ def check(name, source, env, expected=()):
         (RESULTS / (tag + ".axioms.json")).write_text(json.dumps(checked,indent=2))
     print(f"{tag} passed in {report['seconds']:.1f}s", flush=True)
 
-def main():
+def environment_with_tables():
     MODS.mkdir(exist_ok=True)
     RESULTS.mkdir(exist_ok=True)
     lean_path = subprocess.check_output(["lake","env","printenv","LEAN_PATH"],cwd=FORMAL,text=True).strip()
@@ -100,6 +100,11 @@ def main():
         raise ValueError("W101Tables source boundary changed")
     tables = b"import OMARegistered.PriorH1\n" + bridge + shelf + seven.split(cut)[0] + b"end W101Side28\n"
     check("W101Tables",tables,env)
+    return env
+
+
+def main():
+    env = environment_with_tables()
     manifest = json.loads((GEOMETRY/"seven-panel-kernel-inputs.json").read_text())
     failures = []
     for row in manifest["declarations"]:
