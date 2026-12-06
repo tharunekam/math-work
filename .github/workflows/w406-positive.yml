@@ -1906,12 +1906,13 @@ jobs:
           PY
   ready_priority:
     if: contains(github.event.head_commit.message, '[publish-priority]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
-    runs-on: ${{ contains(github.event.head_commit.message, '[receipt-50488]') && 'windows-latest' || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ contains(github.event.head_commit.message, '[child-release]') && 'ubuntu-24.04' || contains(github.event.head_commit.message, '[receipt-50488]') && 'windows-latest' || 'ubuntu-24.04-arm' }}
     timeout-minutes: 25
     permissions:
       contents: write
     env:
       PYTHONUTF8: '1'
+      CHILD_RELEASE: ${{ contains(github.event.head_commit.message, '[child-release]') && 'yes' || 'no' }}
       SIGNED_ONLY: ${{ contains(github.event.head_commit.message, '[receipt-50488]') && 'yes' || 'no' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -1920,6 +1921,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /research/math-fleet/workers/w406/positive/check_canonical_closure.py
             /research/math-fleet/workers/w406/positive/check_ready_priority.py
             /research/math-fleet/workers/w406/positive/audit_submission_priority.py
             /research/math-fleet/workers/w406/positive/verify_signed_50488.py
@@ -1941,6 +1943,45 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 work/research/math-fleet/workers/w406/positive/check_ready_priority.py w844/research/math-fleet/workers/w844/priority/audit.py publish-priority.json
+      - name: Read the full canonical proof and reduction graph for the stock-checked child family
+        if: always() && env.CHILD_RELEASE == 'yes'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/lint.py
+            /proofs/Erdos1052.erdos_1052*.lean
+            /reductions/Erdos1052.erdos_1052*.lean
+      - name: Resolve every canonical alternative and preserve each exact direct child polarity
+        if: always() && env.CHILD_RELEASE == 'yes'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 work/research/math-fleet/workers/w406/positive/check_canonical_closure.py canonical closure.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          graph = json.loads(Path("closure.json").read_bytes())
+          report = Path("publish-priority.json")
+          data = json.loads(report.read_bytes()) if report.exists() else {"errors": {"live": "no live response"}}
+          target = graph["target"]
+          data["canonical"] = {k: graph[k] for k in ("canonical", "canonical_route_open", "root_prefix_counts", "worker_ancestors", "refuted_siblings_blocking_worker_route")}
+          data["canonical"]["family_files"] = {p: row for p, row in graph["matched_physical_files"].items() if p.split("/", 1)[1].startswith(target + ".")}
+          data["canonical"]["family_statuses"] = {k: v for k, v in graph["states"].items() if k == target or k.startswith(target + ".")}
+          report.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && env.CHILD_RELEASE == 'yes'
+        with:
+          name: w406-child-release-${{ github.run_id }}
+          path: |
+            closure.json
+            publish-priority.json
+          if-no-files-found: warn
       - name: Preserve complete original live responses and exact claimant context
         if: always() && hashFiles('publish-priority.json') != ''
         shell: bash

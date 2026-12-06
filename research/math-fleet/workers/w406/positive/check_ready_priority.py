@@ -12,9 +12,21 @@ import subprocess
 from audit_submission_priority import PROBLEM, claims, get, now
 
 ROOT = PROBLEM + ".R1"
-IDS = [PROBLEM, ROOT, *(ROOT + ".H" + str(n) for n in range(1, 5))]
-FILES = ["proofs/" + PROBLEM + ".lean", "reductions/" + ROOT + ".lean",
-         *("proofs/" + ROOT + ".H" + str(n) + ".lean" for n in range(1, 5))]
+def release_targets():
+    targets = [("proofs", PROBLEM)]
+    families = [(ROOT, 4)]
+    if os.environ.get("CHILD_RELEASE") == "yes":
+        second = ROOT + ".H1.R1"
+        families.extend([(second, 4), (second + ".H1.R1", 3)])
+    for reduction, count in families:
+        targets.append(("reductions", reduction))
+        targets.extend(("proofs", f"{reduction}.H{n}") for n in range(1, count + 1))
+    return targets
+
+
+TARGETS = release_targets()
+IDS = [name for _, name in TARGETS]
+FILES = [f"{directory}/{name}.lean" for directory, name in TARGETS]
 
 
 def canonical_workers(helper):
