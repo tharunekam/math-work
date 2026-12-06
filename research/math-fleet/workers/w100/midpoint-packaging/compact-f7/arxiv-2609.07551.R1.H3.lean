@@ -69,10 +69,14 @@ theorem projection_zero_of_orthogonal {x : (Space d)} (hx : x ∈ Vᗮ) : projec
   rw [V.orthogonalProjectionOnto_apply_of_mem_orthogonal hx,map_zero]
 
 
+private abbrev NormedCLM (E F : Type*)
+    [NormedAddCommGroup E] [NormedAddCommGroup F]
+    [NormedSpace ℝ E] [NormedSpace ℝ F] := E →L[ℝ] F
+
 private def normedContinuousLinearMap
     {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
     [NormedSpace ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ E]
-    (L : E →ₗ[ℝ] F) : E →L[ℝ] F :=
+    (L : E →ₗ[ℝ] F) : NormedCLM E F :=
   ⟨L, L.continuous_of_finiteDimensional⟩
 
 private def restrictBilinear (c : ConnectionTensor d) : ConnectionTensor (Module.finrank ℝ V) :=
@@ -83,7 +87,7 @@ private def restrictBilinear (c : ConnectionTensor d) : ConnectionTensor (Module
       map_add' := by intro a b; ext v : 1; simp only [map_add, add_apply, ContinuousLinearMap.comp_apply]
       map_smul' := by intro a b; ext v : 1; simp only [map_smul, smul_apply, ContinuousLinearMap.comp_apply, RingHom.id_apply] }
 
-private def restriction : ConnectionTensor d →L[ℝ] ConnectionTensor (Module.finrank ℝ V) := by
+private def restriction : NormedCLM (ConnectionTensor d) (ConnectionTensor (Module.finrank ℝ V)) := by
   let L : ConnectionTensor d →ₗ[ℝ] ConnectionTensor (Module.finrank ℝ V) :=
     { toFun := restrictBilinear V
       map_add' := fun a b ↦ ContinuousLinearMap.ext fun x ↦ ContinuousLinearMap.ext fun y ↦
@@ -102,17 +106,20 @@ private theorem swap {c : ConnectionTensor d} (sym : CubicSymmetric c) (u v : Sp
 private theorem cyclic {c : ConnectionTensor d} (sym : CubicSymmetric c) (u v w : Space d) :
     ⟪c u v,w⟫_ℝ = ⟪c w u,v⟫_ℝ := (sym u v w).2.trans (sym u w v).1
 
-private def entry (u v w : Space d) : ConnectionTensor d →L[ℝ] ℝ :=
+private def entry (u v w : Space d) : NormedCLM (ConnectionTensor d) ℝ :=
   normedContinuousLinearMap (E := ConnectionTensor d) (F := ℝ)
     { toFun := fun (c : ConnectionTensor d) ↦ ⟪c u v, w⟫_ℝ
-      map_add' := by intro c b; simp
+      map_add' := by
+        intro c b
+        change ⟪c u v + b u v, w⟫_ℝ = ⟪c u v, w⟫_ℝ + ⟪b u v, w⟫_ℝ
+        exact inner_add_left _ _ _
       map_smul' := by intro r c; simp [real_inner_smul_left] }
 
 private theorem derivative_symmetric {Ω : Set (Space d)} {B : Space d → ConnectionTensor d}
     {p : Space d} (near : Ω ∈ 𝓝 p) (smooth : ContDiffOn ℝ ∞ B Ω)
     (sym : ∀ x ∈ Ω, CubicSymmetric (B x)) (v : Space d) : CubicSymmetric (fderiv ℝ B p v) := by
   have hd := ((smooth.contDiffAt near).differentiableAt (by simp)).hasFDerivAt
-  have comparison (L R : ConnectionTensor d →L[ℝ] ℝ)
+  have comparison (L R : NormedCLM (ConnectionTensor d) ℝ)
       (eq : ∀ x ∈ Ω, L (B x) = R (B x)) : L (fderiv ℝ B p v) = R (fderiv ℝ B p v) := by
     have germ : R ∘ B =ᶠ[𝓝 p] L ∘ B :=
       (show ∀ᶠ x in 𝓝 p, x ∈ Ω from near).mono fun x hx ↦ (eq x hx).symm
@@ -292,9 +299,13 @@ theorem dimension_reduction_factor : OMA.R_arxiv_2609_07551_R1.H3 := by
     factor_midpoint midpoint D p s maps force, ?_⟩
   · intro a ha u v w
     have h := sym _ (maps ha) (inclusion Dᗮ u) (inclusion Dᗮ v) (inclusion Dᗮ w)
-    change ⟪(restriction Dᗮ (B (liftPoint D p a))) u v,w⟫_ℝ = _ ∧
-      ⟪(restriction Dᗮ (B (liftPoint D p a))) u v,w⟫_ℝ = _
-    simpa only [L, field, restriction_product, projection_inner] using h
+    let c := B (liftPoint D p a)
+    have readout (i j k : Space m) :
+        ⟪(restriction Dᗮ c) i j, k⟫_ℝ =
+          ⟪c (inclusion Dᗮ i) (inclusion Dᗮ j), inclusion Dᗮ k⟫_ℝ := by
+      rw [restriction_product, projection_inner]
+    exact ⟨(readout u v w).trans (h.1.trans (readout v u w).symm),
+      (readout u v w).trans (h.2.trans (readout u w v).symm)⟩
   · intro constant
     exact stationary_of_constant_factor D hs (smooth.mono sub)
       (fun y hy ↦ sym y (sub hy))
