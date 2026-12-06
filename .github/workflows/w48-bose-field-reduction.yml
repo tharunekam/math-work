@@ -50,6 +50,10 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/SevenPairClassification.lean
       - research/lefttosolve/Erdos41.erdos_41/MinimalBatchCatalogue.lean
       - research/lefttosolve/Erdos41.erdos_41/MinimalBatchWitnesses.lean
+      - research/lefttosolve/Erdos41.erdos_41/SortedTripleMask.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/MomentCountMarker.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/SparseTripleSort.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/QuadraticMomentExample.lean
 permissions:
   contents: write
 concurrency:
@@ -127,6 +131,9 @@ jobs:
           dependencies["SevenPairClassification"]=["SevenPairObstructions","FrontierInsertionIff"]
           dependencies["MinimalBatchCatalogue"]=[]
           dependencies["MinimalBatchWitnesses"]=["MinimalBatchCatalogue"]
+          dependencies["MomentCountMarker"]=[]
+          dependencies["SparseTripleSort"]=["SortedTripleMask"]
+          dependencies["QuadraticMomentExample"]=["SparseTripleSort"]
           passed=set()
           for module, prerequisites in dependencies.items():
               missing=set(prerequisites)-passed
