@@ -815,6 +815,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w406/positive/
+            /research/math-fleet/workers/w406/zero/direct/verify_847.cjs
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - name: Read the bounded prime-61 partition from its verified source commit
         if: env.MODE == 'compact-cuts'
@@ -897,6 +898,13 @@ jobs:
           test "${#original[@]}" = 1 && test "${#reduction[@]}" = 1
           node "$arm/render-stream-arms.mjs" "${original[0]}" "$arm/stream-arm-cursors.json" "${reduction[0]}" "$output"
           cmp "$output/$PROOF" "$arm/$PROOF"
+          python3 - "$output/$PROOF" "$arm/reflected/$PROOF" <<'PY'
+          import pathlib
+          import sys
+          original, repaired = (pathlib.Path(x).read_bytes() for x in sys.argv[1:])
+          if original.count(b"0<m") != 1 or original.replace(b"0<m", b"0 < m") != repaired:
+              raise ValueError("The scalar positivity change differs from its original proof")
+          PY
           stem="$(basename "${reduction[0]}" .lean)"
           node "$arm/verify-stream-arms.cjs" "$numerical" "$output" "$stem" results/stream-arm-replay.json
           cmp results/stream-arm-replay.json "$arm/stream-arm-replay.json"
@@ -916,6 +924,9 @@ jobs:
           source=work/research/math-fleet/workers/w406/positive/prime61
           python3 "$source/prepare_root4922.py" root-source "$folder/native" "$folder/receipt" "$folder/assembly"
           cmp "$source/$PROOF" "$folder/assembly/$PROOF"
+          node "$source/rescaled/price-certificates.mjs" "$folder/assembly/$PROOF" "$folder/repriced.lean" > results/root4922-repriced.json
+          cmp "$folder/repriced.lean" "$source/rescaled/$PROOF"
+          jq -e '.states == 677 and .priced == 534 and .edges == 676 and .chunk_count == 38 and .max_chunk == 24 and .max_new_exponent == 42' results/root4922-repriced.json > /dev/null
           cp "$folder/assembly/root4922-assembly.json" results/
       - name: Construct exact single-file commits and return the worktree to the target parent
         shell: bash

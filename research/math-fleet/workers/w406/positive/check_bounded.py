@@ -20,9 +20,9 @@ REDUCTION_BLOBS = {
     "reductions/" + THIRD + ".lean": "d7c48970484c78e99cf8bd3caf66fddbaaeb9721",
 }
 ARM_BLOBS = {
-    "prime61-h1": ("H1", "17a80b21d2ee03953cf963cf8829dde244d8e0d6", 332106),
-    "prime61-h2": ("H2", "db62185e1533ff67bf09e3bbda3964ac6da5c781", 199223),
-    "prime61-h3": ("H3", "353de3c16225e11d262513b339a006ee56320fb6", 329318),
+    "prime61-h1": ("H1", "2b844722af6310adfc12e9bbd9c28647f8cae1ac", 332108),
+    "prime61-h2": ("H2", "9ed4ba544abde07465657e57f67f2b29531644fa", 147110),
+    "prime61-h3": ("H3", "a41096beb0039065e6c9b933557a5834ea8c64d3", 329320),
 }
 SOURCE_ROOT = "research/math-fleet/workers/w406/positive"
 COMPACT_REVISION = "f8aa34975f03fffdb9411f5b91f659a4d8f4f58e"
@@ -57,7 +57,8 @@ def selected_sources(workspace, mode):
     ]
     if mode in ARM_BLOBS:
         child = ARM_BLOBS[mode][0]
-        chain.append((workspace / "work", "prime61", "proofs/" + THIRD + "." + child + ".lean"))
+        folder = "prime61/rescaled" if mode == "prime61-h2" else "prime61/reflected"
+        chain.append((workspace / "work", folder, "proofs/" + THIRD + "." + child + ".lean"))
     return chain
 
 
