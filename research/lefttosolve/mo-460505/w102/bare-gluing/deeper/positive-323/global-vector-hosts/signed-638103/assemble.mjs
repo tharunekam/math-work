@@ -29,14 +29,26 @@ for(let lo=0;lo<925771;lo+=25000){
 }
 req(stats.visited===925771&&stats.disjoint===130954&&stats.scalar_rows_checked>0,'global space coverage');
 for(let i=0;i<now.length;i++)req(!(now[i]&~old[i]),'new nonnative mask admits an old impossible template');
-const native=get(resolve(here,'../../template-bank/joint-independent/global-cap/native-36-all-signed-gluings.json'));
+const upgrade=process.argv[3]==='638121';
+if(process.argv[3]&&!upgrade)throw Error('Unknown native snapshot');
+const oldNative=get(resolve(here,'../../template-bank/joint-independent/global-cap/native-36-all-signed-gluings.json'));
+const moreNative=upgrade?get(resolve(here,'../../template-bank/joint-independent/global-cap/native-after-four-conditional-capacity-obstructions.json')):null;
+const native=moreNative??oldNative;
 const nativeBits=inflateSync(Buffer.from(native.positive_zlib_base64,'base64'));
-req(sha(nativeBits)==='9150b29e062805c7c0da80240a207dc1b527215be7bf67dff30ba6a3ec47d577','native 60002-host envelope');
+req(sha(nativeBits)===(upgrade?'26541d907ae39869a90685dad49761b4d4caab2919fdc10946ab25e5407b6cdb':'9150b29e062805c7c0da80240a207dc1b527215be7bf67dff30ba6a3ec47d577'),'native 60002-host envelope');
 const joined=Buffer.from(now);for(let i=0;i<joined.length;i++)joined[i]|=nativeBits[i];
 const work=mkdtempSync(join(tmpdir(),'w102-host-union-'));
 let absolute;
 try{execFileSync(process.execPath,[join(here,'export.mjs'),work]);absolute=readFileSync(join(work,'forbidden.bin'));}finally{rmSync(work,{recursive:true,force:true});}
 const {A,native:original}=loadInputs(),N=2187,missing=[],delta=Buffer.alloc(now.length),isSet=(b,d,t)=>{const k=d*N+t;return b[k>>3]>>(k&7)&1;};
+if(upgrade){
+ const six=[...moreNative.four_global_antecedents,...moreNative.additional_unsupported_long_orbits.map(r=>[r.d,r.t])];
+ req(six.length===6,'six newly proved global exclusions');
+ for(const [d,t]of six)for(const e of [d,A.rep[A.plus(d,t)],A.rep[A.minus(d,t)]]){
+   const k=e*N+t;absolute[k>>3]|=1<<(k&7);
+ }
+ req(sha(absolute)===moreNative.global_sha256&&moreNative.global_signed_cells===638121,'newer bare signed universe');
+}
 let elementary=0,compatible=0,eligible=0,supported=0;
 for(let d=1;d<N;d++)if(A.rep[d]===d)for(let t=1;t<N;t++){
  const a=A.rep[A.plus(d,t)],b=A.rep[A.minus(d,t)];if(A.rep[t]===d||a<=d||b<=d)continue;
@@ -49,7 +61,7 @@ for(let d=1;d<N;d++)if(A.rep[d]===d)for(let t=1;t<N;t++){
 }
 req(elementary===795704&&compatible===578772&&eligible-supported===missing.length,'signed orbit accounting');
 const count=b=>b.reduce((s,v)=>s+v.toString(2).replaceAll('0','').length,0);
-req(count(absolute)===638103&&count(delta)===3*missing.length,'delta count');
+req(count(absolute)===(upgrade?638121:638103)&&count(delta)===3*missing.length,'delta count');
 for(let i=0;i<absolute.length;i++)absolute[i]|=delta[i];
-const packet={specimen:323,scope:'All nonnative and native vector hosts under the frozen 638103-cell constraints. Absence excludes the signed family globally; a supported signed cell remains an upper bound.',ranges:receipts,nonNative:stats,native_rows:60002,input_cells:638103,non_native_mask_sha256:sha(now),native_mask_sha256:sha(nativeBits),host_union_sha256:sha(joined),eligible,supported,missing_families:missing,new_cells:count(delta),union_cells:count(absolute),union_sha256:sha(absolute),delta_sha256:sha(delta),delta_zlib_base64:deflateSync(delta,{level:9}).toString('base64')};
+const packet={specimen:323,scope:'All nonnative and native vector hosts under the frozen 638103-cell constraints. Absence excludes the signed family globally; a supported signed cell remains an upper bound.',ranges:receipts,nonNative:stats,nonnative_search_input:638103,native_rows:upgrade?59997:60002,input_cells:upgrade?638121:638103,non_native_mask_sha256:sha(now),native_mask_sha256:sha(nativeBits),host_union_sha256:sha(joined),eligible,supported,missing_families:missing,new_cells:count(delta),union_cells:count(absolute),union_sha256:sha(absolute),delta_sha256:sha(delta),delta_zlib_base64:deflateSync(delta,{level:9}).toString('base64')};
 writeFileSync(out,JSON.stringify(packet)+'\n');console.log(JSON.stringify({stats,eligible,supported,miss:missing.length,union:packet.union_cells,sha256:packet.union_sha256}));
