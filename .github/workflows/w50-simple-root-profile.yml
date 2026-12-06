@@ -23,6 +23,15 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 3b4d521645c8e5e9285f3690fc003e233000d179
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: |
+            statements/erdos-132.lean
+          sparse-checkout-cone-mode: false
       - name: Verify exact source, replay, type and permitted dependencies
         shell: bash
         run: |
@@ -35,7 +44,7 @@ jobs:
           packet="$PWD/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/"
           git -C evidence rev-parse HEAD | tee results/worker-head.txt
           git -C formal rev-parse HEAD | tee results/formal-head.txt
-          for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile IntegralProfileBridge ClearedProfileRealization ProfilePresentationTransport ArbitraryAlgebraicProfile; do
+          for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile IntegralProfileBridge ClearedProfileRealization ProfilePresentationTransport ArbitraryAlgebraicProfile AlgebraicRareTransfer; do
             sha256sum "$packet/incidence/$m.lean" | tee -a results/source-sha256.txt
             cp "$packet/incidence/$m.lean" formal/
           done
@@ -44,14 +53,22 @@ jobs:
           python "$packet/checks/replay_cleared_profile.py" | tee results/replay.json
           sha256sum "$packet/checks/replay_profile_transport.js" | tee -a results/source-sha256.txt
           node "$packet/checks/replay_profile_transport.js" | tee results/transport-replay.json
+          sha256sum "$packet/checks/replay_algebraic_rare_transfer.js" | tee -a results/source-sha256.txt
+          node "$packet/checks/replay_algebraic_rare_transfer.js" | tee results/rare-transfer-replay.json
+          test "$(git -C canonical rev-parse HEAD)" = 3b4d521645c8e5e9285f3690fc003e233000d179
+          test "$(git -C canonical hash-object statements/erdos-132.lean)" = dbd51d6176978b2a6a89be618e5deb0843295f57
+          mkdir -p formal/OMAStatements
+          sed '/^theorem main /,$d' canonical/statements/erdos-132.lean > formal/OMAStatements/S_erdos_132.lean
+          printf '\nend OMA.S_erdos_132\n' >> formal/OMAStatements/S_erdos_132.lean
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version | tee ../results/lean-version.txt
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean 2>&1 | tee ../results/canonical-definitions.log
           failed=0
-          for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile IntegralProfileBridge ClearedProfileRealization ProfilePresentationTransport ArbitraryAlgebraicProfile; do
+          for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile IntegralProfileBridge ClearedProfileRealization ProfilePresentationTransport ArbitraryAlgebraicProfile AlgebraicRareTransfer; do
             if lean -j1 -o "$m.olean" "$m.lean" 2>&1 | tee "../results/$m.log"; then
               python "$packet/checks/audit_lean_log.py" "$m.lean" "../results/$m.log" || failed=1
               expected=$(grep -c '^#print axioms ' "$m.lean")
@@ -65,6 +82,11 @@ jobs:
             printf 'import ArbitraryAlgebraicProfile\n#check Erdos132.ArbitraryAlgebraicProfile.realize\n#print axioms Erdos132.ArbitraryAlgebraicProfile.realize\n#check Erdos132.ProfilePresentationTransport.realize_from_fraction_extension\n#print axioms Erdos132.ProfilePresentationTransport.realize_from_fraction_extension\n#check Erdos132.IntegralProfileBridge.lift_profile\n#print axioms Erdos132.IntegralProfileBridge.lift_profile\n#check Erdos132.ClearedProfileRealization.realize_multivariate\n#print axioms Erdos132.ClearedProfileRealization.realize_multivariate\n' > ProfileReimport.lean
             lean -j1 ProfileReimport.lean 2>&1 | tee ../results/reimport.log
             python "$packet/checks/audit_lean_log.py" ClearedProfileRealization.lean ../results/reimport.log
+          fi
+          if [ -f AlgebraicRareTransfer.olean ]; then
+            printf 'import AlgebraicRareTransfer\n#check Erdos132.AlgebraicRareTransfer.realize_rare\n#print axioms Erdos132.AlgebraicRareTransfer.realize_rare\n#check Erdos132.AlgebraicRareTransfer.two_rare_iff\n#print axioms Erdos132.AlgebraicRareTransfer.two_rare_iff\n#check Erdos132.AlgebraicRareTransfer.minRareCount_eq\n#print axioms Erdos132.AlgebraicRareTransfer.minRareCount_eq\n' > RareTransferReimport.lean
+            lean -j1 RareTransferReimport.lean 2>&1 | tee ../results/rare-transfer-reimport.log
+            python "$packet/checks/audit_lean_log.py" AlgebraicRareTransfer.lean ../results/rare-transfer-reimport.log
           fi
           test "$failed" = 0
       - if: always()
