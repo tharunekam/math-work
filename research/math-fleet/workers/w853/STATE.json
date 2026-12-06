@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T10:22:05Z",
+  "updated_at": "2026-12-06T10:23:51Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -194,6 +194,15 @@
       "independent_verification": "arithmetic/jensen-19-verification.json",
       "replay": "node verify-reflected-jensen.js jensen-19-certificate.json",
       "method": "2,304 disjoint strict Jensen bounds verified from exact cofactors and directed integer log bounds. The identity is the only exact leaf."
+    },
+    {
+      "n": 20,
+      "legalBandOrders": "121645100408832000",
+      "natural": "25605729336607698574305426480300032",
+      "identityUnique": true,
+      "certificate": "arithmetic/jensen-20-certificate.json",
+      "independent_verification": "arithmetic/jensen-20-verification.json",
+      "method": "3720 disjoint strict Jensen bounds and one exact identity leaf, verified across 19 independent first-band shards."
     }
   ],
   "capacity_results": {
@@ -267,7 +276,8 @@
       "universe_count": 0,
       "status": "candidate awaiting kernel",
       "scope": "The exact four-term bordered permanent identity used in the all-dimension first-two-band comparison.",
-      "original_root_verdict": null
+      "original_root_verdict": null,
+      "run": 47638068049
     }
   },
   "outer_five": {
@@ -399,7 +409,7 @@
     "root_verdict": null
   },
   "order20": {
-    "status": "All first-band discovery shards and full certificate archived. Independent BigInt replay in progress.",
+    "status": "independently verified",
     "request": "arithmetic/order20-request.json",
     "original_all_order_verdict": null,
     "hosted_run": 47631956570,
@@ -424,13 +434,15 @@
       18,
       19
     ],
-    "verified_disjoint_prefix_coverage": "57621363351552000",
+    "verified_disjoint_prefix_coverage": "121645100408832000",
     "partial_receipt": "arithmetic/order20-discovery/verified-first-11-to-19.json",
     "full_certificate": "arithmetic/jensen-20-certificate.json",
     "sha256": "156dd763e46b2feeb66d033e449f9f99aef5564168c281c87df2ad90bbcb54ac",
     "leaves": 3721,
     "distinct_references": 1525,
-    "natural": "25605729336607698574305426480300032"
+    "natural": "25605729336607698574305426480300032",
+    "verification": "arithmetic/jensen-20-verification.json",
+    "verified_unique": true
   },
   "first_two_exchange": {
     "scope": "per(B)>per(D) in every admissible order n≥3 for interchanging bands one and two in the uncapped distance matrix",
