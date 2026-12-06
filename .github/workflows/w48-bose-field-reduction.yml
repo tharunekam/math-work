@@ -41,6 +41,11 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/FrontierInsertionIff.lean
       - research/lefttosolve/Erdos41.erdos_41/DepthSixteen395Upper.lean
       - research/lefttosolve/Erdos41.erdos_41/DepthSixteenEndpointStop.lean
+      - research/lefttosolve/Erdos41.erdos_41/RootedFrontier.lean
+      - research/lefttosolve/Erdos41.erdos_41/Optimal16SuffixMinimax.lean
+      - research/lefttosolve/Erdos41.erdos_41/RadixPeakEnvelope.lean
+      - research/lefttosolve/Erdos41.erdos_41/MomentPairCoordinates.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/HashedTripleMask.lean
       - research/lefttosolve/Erdos41.erdos_41/RankSeventeenOptimumFace.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/PositiveDiagonalTickets.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/MixedSignedRow.lean
@@ -88,7 +93,7 @@ jobs:
           root=Path.cwd()
           folder=root/'finite-packing'
           receipt={'source_commit':os.environ['GITHUB_SHA'],'lean_version':Path('/tmp/lean-version').read_text().strip(),'modules':[]}
-          for source in ('PrefixTransplant','SortedTripleMask','DepthSeventeenCatalogUpper','DepthEighteenCatalogUpper','DepthNineteenCatalogUpper','DepthNineteen1817Upper','SevenPairObstructions','SevenPairClassification','MinimalBatchCatalogue','MinimalBatchWitnesses','QuarticChartResultant','ProjectiveChartTraces','ListTripleBridge', 'CubicWindowPacking','CollisionFreeInsertion','FrontierBitset','FrontierExactBitset','FrontierInsertionIff','DepthSixteen395Upper','DepthSixteenEndpointStop','RankSeventeenOptimumFace'):
+          for source in ('PrefixTransplant','SortedTripleMask','DepthSeventeenCatalogUpper','DepthEighteenCatalogUpper','DepthNineteenCatalogUpper','DepthNineteen1817Upper','SevenPairObstructions','SevenPairClassification','MinimalBatchCatalogue','MinimalBatchWitnesses','QuarticChartResultant','ProjectiveChartTraces','ListTripleBridge', 'CubicWindowPacking','CollisionFreeInsertion','FrontierBitset','FrontierExactBitset','FrontierInsertionIff','DepthSixteen395Upper','DepthSixteenEndpointStop','RankSeventeenOptimumFace','RootedFrontier','Optimal16SuffixMinimax','RadixPeakEnvelope','MomentPairCoordinates'):
               shutil.copyfile(root/(source+'.lean'),folder/(source+'.lean'))
           dependencies={
               'PrefixTransplant': [], 'SortedTripleMask': ['PrefixTransplant'],
@@ -133,7 +138,13 @@ jobs:
           dependencies["MinimalBatchWitnesses"]=["MinimalBatchCatalogue"]
           dependencies["MomentCountMarker"]=[]
           dependencies["SparseTripleSort"]=["SortedTripleMask"]
-          dependencies["QuadraticMomentExample"]=["SparseTripleSort"]
+          dependencies["HashedTripleMask"]=["SortedTripleMask"]
+          dependencies["QuadraticMomentExample"]=["HashedTripleMask"]
+          dependencies["RootedFrontier"]=["PrefixTransplant"]
+          dependencies["Optimal16SuffixMinimax"]=["RootedFrontier","FrontierBitset","DepthSixteen395Upper"]
+          dependencies["RadixPeakEnvelope"]=[]
+          dependencies["MomentPairCoordinates"]=[]
+
           passed=set()
           for module, prerequisites in dependencies.items():
               missing=set(prerequisites)-passed

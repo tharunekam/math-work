@@ -47,6 +47,10 @@ private theorem run_sound {s t : Nat} {xs : List Nat} (h : run s xs=some t) :
         rw [Nat.testBit_or] at hf
         exact (Bool.or_eq_false_iff.mp hf).1
 
+/-- A successful occupied-mask scan certifies that its input contained no duplicate. -/
+theorem nodup_of_run {s t : Nat} {xs : List Nat} (h : run s xs=some t) : xs.Nodup :=
+  (run_sound h).1
+
 private theorem map_injective {α : Type} (f : α → Nat) {l : List α}
     (hd : (l.map f).Nodup) {a b : α} (ha : a ∈ l) (hb : b ∈ l) (he : f a=f b) : a=b := by
   induction l with
