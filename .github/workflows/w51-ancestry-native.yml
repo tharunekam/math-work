@@ -4,6 +4,7 @@ name: W51 native canonical ancestry check
     branches: [research/math-fleet/w51]
     paths:
       - .github/workflows/w51-ancestry-native.yml
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/rowland/**
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z/lean/Rule30AdaptiveSign.lean
 permissions:
   contents: read
@@ -34,6 +35,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: evidence
+          fetch-depth: 2
           sparse-checkout: |
             ${{ env.SOURCES }}
             ${{ env.NEW_SOURCES }}
@@ -54,7 +56,7 @@ jobs:
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL_COMMIT"
           test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
           printf '%s  %s\n' "$MANIFEST_SHA256" formal/lake-manifest.json | sha256sum --strict --check
-          test "$(jq -er '.packages[] | select(.name == "mathlib") | .rev' formal/lake-manifest.json)" = "$MATHLIB_COMMIT"
+          python -c "import json, os; packages=json.load(open('formal/lake-manifest.json'))['packages']; assert [p['rev'] for p in packages if p['name']=='mathlib']==[os.environ['MATHLIB_COMMIT']]"
           cp formal/lean-toolchain formal/lake-manifest.json results/
           cp formal/FormalConjectures/Other/Rule30.lean results/CanonicalRule30.lean
           printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
@@ -88,8 +90,15 @@ jobs:
           out="$(pwd)/../results"
           lake exe cache get > "$out/cache.stdout" 2> "$out/cache.stderr" || { cat "$out/cache.stderr" >&2; exit 1; }
           lake build FormalConjectures.Other.Rule30 > "$out/canonical.stdout" 2> "$out/canonical.stderr" || { cat "$out/canonical.stdout"; cat "$out/canonical.stderr" >&2; exit 1; }
-          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > "$out/packages.tsv"
-          while IFS=$'\t' read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < "$out/packages.tsv"
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          entries=json.loads(Path('lake-manifest.json').read_text())['packages']
+          for p in entries:
+              rev=subprocess.check_output(['git','-C','.lake/packages/'+p['name'],'rev-parse','HEAD'],text=True).strip()
+              assert rev==p['rev'], (p['name'],rev,p['rev'])
+          Path('../results/packages.tsv').write_bytes(''.join(p['name']+'\t'+p['rev']+'\n' for p in entries).encode())
+          PY
       - name: Compile research helpers and audit their exported theorems
         working-directory: formal
         shell: bash
@@ -120,6 +129,14 @@ jobs:
           manifest = json.loads((new/'declarations.json').read_text())
           assert set(manifest) == {p.stem for p in new.glob('*.lean')}
           files.update(manifest)
+          companion = root / 'evidence' / 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/rowland'
+          extra = json.loads((companion/'declarations.json').read_text()) if companion.is_dir() else {}
+          assert set(extra) == {p.stem for p in companion.glob('*.lean')}
+          assert not files.keys() & extra.keys()
+          files.update(extra)
+          def source_path(name):
+              folder = companion if name in extra else new if name in manifest else root / 'evidence' / env['SOURCES']
+              return folder / (name + '.lean')
           allowed = {'Classical.choice', 'propext', 'Quot.sound'}
           receipt = {'run_id': env['GITHUB_RUN_ID'], 'attempt': env['GITHUB_RUN_ATTEMPT'],
                      'evidence_commit': env['GITHUB_SHA'], 'formal_commit': env['FORMAL_COMMIT'],
@@ -127,8 +144,7 @@ jobs:
                      'scope': 'research helper declarations', 'root_proved': False, 'require_warning_free': True, 'files': {}}
           def compile_one(name):
               declarations = files[name]
-              folder = new if name in manifest else root / 'evidence' / env['SOURCES']
-              source = (folder / (name + '.lean')).read_bytes()
+              source = source_path(name).read_bytes()
               (out / (name + '.lean')).write_bytes(source)
               driver = Path(name + '.lean')
               prefix = source + b'\n'
@@ -156,9 +172,9 @@ jobs:
                   elif message == "'" + decl + "' does not depend on any axioms": ax = []
                   else: continue
                   reports[decl] = ax
-              passed = run.returncode == 0 and not errors and not warnings and set(reports) == set(declarations) and all(set(ax) <= allowed for ax in reports.values())
+              passed = run.returncode == 0 and not run.stderr and olean.is_file() and olean.stat().st_size > 0 and not errors and not warnings and set(reports) == set(declarations) and all(set(ax) <= allowed for ax in reports.values())
               result = {'source_sha256':hashlib.sha256(source).hexdigest(), 'argv':command,
-                                        'exit':run.returncode,'axioms':reports,'errors':errors,'warnings':warnings,'passed':passed}
+                                        'exit':run.returncode,'olean_sha256':hashlib.sha256(olean.read_bytes()).hexdigest() if olean.is_file() else None,'axioms':reports,'errors':errors,'warnings':warnings,'passed':passed}
               print(name, 'exit', run.returncode, 'passed', passed, flush=True)
               if not passed: print(run.stdout.decode(errors='replace'), run.stderr.decode(errors='replace'), flush=True)
               return result
@@ -166,10 +182,21 @@ jobs:
           # Start expensive dependent certificates early while independent lemmas compile.
           imports = {}
           for name in files:
-              folder = new if name in manifest else root / 'evidence' / env['SOURCES']
-              rows = (folder / (name + '.lean')).read_text().splitlines()
+              rows = source_path(name).read_text().splitlines()
               imported = {word for line in rows if line.startswith('import ') for word in line.split()[1:]}
               imports[name] = imported.intersection(files)
+          changed = set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],
+              cwd=root / 'evidence',text=True).splitlines())
+          changed_extra = {Path(p).stem for p in changed if p.startswith('research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/rowland/') and p.endswith('.lean')}
+          if changed_extra and not any(p.startswith(env['NEW_SOURCES']+'/') or p.startswith(env['SOURCES']+'/') for p in changed):
+              selected = set(changed_extra)
+              while True:
+                  expanded = selected.union(*(imports[n] for n in selected))
+                  if expanded == selected: break
+                  selected = expanded
+              files = {n:v for n,v in files.items() if n in selected}
+              imports = {n:v for n,v in imports.items() if n in selected}
+              receipt['scope'] = 'changed companion modules and their complete canonical dependency closure'
           critical = {'Rule30GapCutoff', 'Rule30WestClockPivots'} & set(files)
           while True:
               expanded = critical.union(*(imports[name] for name in critical))
