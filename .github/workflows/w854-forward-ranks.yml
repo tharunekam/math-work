@@ -5,6 +5,7 @@ on:
     paths: [.github/workflows/w854-forward-ranks.yml]
 permissions:
   contents: read
+  actions: write
 jobs:
   verify:
     runs-on: windows-2025
@@ -12,11 +13,22 @@ jobs:
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
-      SOURCE_COMMIT: bd12f678f96c40f270aefbc56c777d4ffa4e1d44
+      SOURCE_COMMIT: a1d70fcc70d16d5c530b2e28c2666e57eb45275a
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_ARCHIVE_SHA: c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
     steps:
+      - name: Retire the superseded native check if it is still queued
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if state=$(gh api repos/tharunekam/math-work/actions/runs/47623069454 --jq '[.head_sha,.head_branch,.path,.status] | join(" ")'); then
+            if [[ "$state" == "cfc4918eb6911f13c731dea72c392fa628c4b3bc research/math-fleet/w854 .github/workflows/w854-forward-ranks.yml queued" ]]; then
+              gh api -X POST repos/tharunekam/math-work/actions/runs/47623069454/cancel >/dev/null || true
+            fi
+          fi
       - name: Preserve the canonical source bytes
         run: |
           git config --global core.autocrlf false
@@ -52,7 +64,7 @@ jobs:
           $compiler[0].Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           Remove-Item $archive
           $src = "work/research/math-fleet/workers/w854/rank"
-          $pins = @{SegmentDonor="255197c291a2cf35b79f49c485943a0d67151e51"; SegmentRanks="6e8a4508cb1ec9122254d273d2df7afa7e62a133"; Calibration0="402f7c4e9676d1077da49cba6fa88675cabdc0fa"; Calibration100="5c33ea5f1001ff1254978fd03326a8e53c4ff4cf"; Calibration282="d996448edb17c4f255cf5641d7ee20e8f3c3ae09"; Calibration562="09cd282b39e6dfd7da6eda1844b9944d75e34032"; RankTable="f8e0d3d8348b5b6e931f55f20f9b58bd77272674"}
+          $pins = @{SegmentDonor="255197c291a2cf35b79f49c485943a0d67151e51"; SegmentRanks="15b6724aff203732455085a564146a86b2270e87"; Calibration0="402f7c4e9676d1077da49cba6fa88675cabdc0fa"; Calibration100="5c33ea5f1001ff1254978fd03326a8e53c4ff4cf"; Calibration282="d996448edb17c4f255cf5641d7ee20e8f3c3ae09"; Calibration562="09cd282b39e6dfd7da6eda1844b9944d75e34032"; RankTable="f8e0d3d8348b5b6e931f55f20f9b58bd77272674"}
           foreach ($m in $pins.Keys) {
             Copy-Item "$src/$m.lean" "formal/$m.lean"
             if ((git hash-object "formal/$m.lean") -ne $pins[$m]) { throw "Source mismatch for $m" }
