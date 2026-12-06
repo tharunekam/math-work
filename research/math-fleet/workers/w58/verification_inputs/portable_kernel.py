@@ -33,8 +33,28 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PINNED = {
     "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean": "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",
     "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean": "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
-    "research/math-fleet/workers/w58/no_two/WeightedParallelRows.lean": "bb7f92a0f0737290071ec7b2d3a7d10f36703814",
-    "research/math-fleet/workers/w58/no_two/OppositePairResidual.lean": "2d55b864ae9ab6a365b73b3d9ace0ee952bb0956"
+    "research/math-fleet/workers/w58/no_two/StarComplement.lean": "3b973440a50485e86d480d2825923436e69f6b1b",
+    "research/math-fleet/workers/w58/rank_transport/LinkRankMinimum.lean": "8927cc21dd3777397e5eb54c19acb625912ab323",
+    "research/math-fleet/workers/w58/rank_transport/LinkRankTransport.lean": "7ab5bbf784b4b222a6382edd0817f294a8747a6c",
+    "research/math-fleet/workers/w58/unique_sink/CubeBranchOutmap.lean": "e65c5ebb29a842ef232218e2d48a6c72a659d529",
+    "research/math-fleet/workers/w58/unique_sink/CubeBranchSinkBridge.lean": "f21d0c91d64b12baebfe5f2da400c02932909aee",
+    "research/math-fleet/workers/w58/unique_sink/CyclicBranchBits.lean": "c3d7b91d99c3d76dbb544f40692b2656b624399e",
+    "research/math-fleet/workers/w58/unique_sink/CyclicBranchParity.lean": "9bbdf91bc3039eb0cb54e9e866b1077132790ae8",
+    "research/math-fleet/workers/w58/unique_sink/EscapeTranscripts.lean": "140cafb4eea73514970758514923239f8d7b62fd",
+    "research/math-fleet/workers/w58/unique_sink/FoldedDrift.lean": "74cbca7f8c47d6e1e95419822e87bf903933ad06",
+    "research/math-fleet/workers/w58/unique_sink/FoldedIntegerWalk.lean": "cebbe30ad0c2908565dce0998b6a18e16a1c504d",
+    "research/math-fleet/workers/w58/unique_sink/FoldedTranscripts.lean": "44dc41be1bc581ffaca5cff7cfb3a50e88b7766e",
+    "research/math-fleet/workers/w58/unique_sink/SharpSinkGraphs.lean": "6d56b2fc338f6514efc508763f16fcf80218ecdc",
+    "research/math-fleet/workers/w58/unique_sink/SignedBlocks.lean": "fdaf52fb308ac8eb0610aa69a2bb58ac096ebe53",
+    "research/math-fleet/workers/w58/unique_sink/SinkBinomial.lean": "1a60b1e901e8b9f0e7da15b2d25f2e55f12b912f",
+    "research/math-fleet/workers/w58/unique_sink/SinkFaces.lean": "0e02fa9052dad7db25d73bb68f0d90b4e60447b8",
+    "research/math-fleet/workers/w58/unique_sink/SinkGraphBridge.lean": "622f8a0ba19911c573757eba77fe8ab6588b64df",
+    "research/math-fleet/workers/w58/unique_sink/SinkGraphExtremum.lean": "7a42a4d5003199bbd7a3fcc19e749f6bc6b52f51",
+    "research/math-fleet/workers/w58/unique_sink/SinkOutmap.lean": "b71f17b875f24dd0f29b1664c13ce8dbac0e550f",
+    "research/math-fleet/workers/w58/unique_sink/SinkPerturb.lean": "d669cb9f2b05347a2de6ab216c450e238b8302ad",
+    "research/math-fleet/workers/w58/unique_sink/WeightedFoldedWalk.lean": "c7c77edc02eb2252eb35087bad43fece65af5d88",
+    "research/math-fleet/workers/w58/unique_sink/WeightedSinkAttainment.lean": "9ac7d7c042dd74b9a8799459ffdd2a0eaafbb78d",
+    "research/math-fleet/workers/w58/unique_sink/WeightedSinkProfile.lean": "daf3ad0c79ff740ad14a520af67a2d6a138ac2f1"
 }
 
 BOOTSTRAP = {
@@ -44,12 +64,8 @@ BOOTSTRAP = {
         ("a6d1d1ed5ead2f66f7dc0d11310a0a0c587d3ede", "CubeFaceBridge.lean"),
 }
 PRIOR_ARTIFACTS = [
-    (47556000432, 15957916674, "5103f2cc061d5b6e5cff908160857daa1782b9fb",
-     "ca8b4d8592254aa0877a1e0bd56077483716f8d9b3105295d75759403810c5e9"),
-    (47554165774, 15956821691, "0f386149db8f2aca626408d5cc914ff3ec56133d",
-     "4e3fc267499762ad90d7a74d1cde7f349b8f6d035879011f333ae47edccfbcc5"),
-    (47558893811, 15959478512, "ee99be230ac65261d2f3c83ce1977ea5308ed7cc",
-     "68d2394999a0d3545721d6673a8466b57d6a453e1104f70f18b85a0dc3263e9a"),
+    (47598709846, 15974847232, "d57d0a8297ac0e69662be9df9bc94a945b92910d",
+     "5636f7354780906035d16fc72f6e5c09c88f3d96fe22fb5e11db79298620a3ff"),
 ]
 
 
