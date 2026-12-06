@@ -91,39 +91,59 @@ private theorem dyadic_mod_three (k : Nat) : 2^k%3≠0 := by
 private theorem dyadic_even (k : Nat) : 2^(k+1)%2=0 := by
   rw [Nat.pow_succ]; omega
 
-/-- The left-edge source in the genuine light cone is active only at positive times. -/
+private theorem true_of {p : Prop} [Decidable p] (h : p) : decide p=true := by simp [h]
+private theorem false_of {p : Prop} [Decidable p] (h : ¬p) : decide p=false := by simp [h]
+
+private theorem left_corners (n t : Nat) (h : t<n) (mod3 : n%3≠0) :
+    leftFrame (t+n) 0=true ∧ leftFrame t (0-(n:Int))=false ∧
+    leftFrame t 0=true ∧ leftFrame t (0+(n:Int))=decide (0<t) := by
+  refine ⟨?_,?_,?_,?_⟩
+  · apply true_of
+    right
+    constructor <;> omega
+  · apply false_of
+    intro e
+    omega
+  · apply true_of
+    by_cases z : t=0
+    · left; exact ⟨z,by decide,by decide⟩
+    · right; constructor <;> omega
+  · apply truth
+    simp only [leftFrame,Int.zero_add,decide_eq_true_eq]
+    omega
+
+private theorem right_corners (n t : Nat) (h : t<n) (even : n%2=0) :
+    rightFrame (t+n) 0=true ∧ rightFrame t (0-(n:Int))=true ∧
+    rightFrame t 0=true ∧ rightFrame t (0+(n:Int))=false := by
+  have negativeEven : (0-(n:Int))%2=0 := by
+    have en : 0-(n:Int)= -2*((n/2:Nat):Int) := by omega
+    rw [en]; omega
+  refine ⟨?_,?_,?_,?_⟩
+  · apply true_of
+    left; exact ⟨by omega,by decide⟩
+  · apply true_of
+    left; exact ⟨by omega,negativeEven⟩
+  · apply true_of
+    by_cases z : t=0
+    · right; omega
+    · left; exact ⟨by omega,by decide⟩
+  · apply false_of
+    intro e
+    omega
+
+/-- The two artificial half-plane backgrounds give the actual light-cone edge responses. -/
 theorem left_response (k t : Nat) (h : t<2^k) :
     response leftSource k t 0=decide (0<t) := by
   have c:=cone leftFrame leftSource left_forcing k t 0
-  have m:=dyadic_mod_three k
-  have left : leftFrame t (0-((2^k:Nat):Int))=false := by
-    simp [leftFrame] <;> omega
-  have center : leftFrame t 0=true := by simp [leftFrame] <;> omega
-  have right : leftFrame t (0+((2^k:Nat):Int))=decide (0<t) := by
-    apply truth
-    simp only [leftFrame,Int.zero_add,decide_eq_true_eq]
-    omega
-  have last : leftFrame (t+2^k) 0=true := by simp [leftFrame] <;> omega
-  rw [left,center,right,last] at c
-  cases d : decide (0<t) <;> cases v : response leftSource k t 0 <;> simp_all [lin]
+  obtain ⟨last,l,mid,r⟩:=left_corners (2^k) t h (dyadic_mod_three k)
+  rw [last,l,mid,r] at c
+  cases d : decide (0<t) <;> cases a : response leftSource k t 0 <;> simp_all [lin]
 
-/-- The right adjacent pair is black at exactly the odd cone ages. -/
 theorem right_response (k t : Nat) (h : t<2^(k+1)) :
     response rightSource (k+1) t 0=true := by
   have c:=cone rightFrame rightSource right_forcing (k+1) t 0
-  have negEven : (0-((2^(k+1):Nat):Int))%2=0 := by
-    have eq : 0-((2^(k+1):Nat):Int) = -((2^k:Nat):Int)-((2^k:Nat):Int) := by
-      rw [Nat.pow_succ]; omega
-    rw [eq]; omega
-  have left : rightFrame t (0-((2^(k+1):Nat):Int))=true := by
-    apply truth
-    simp only [rightFrame,decide_eq_true_eq]
-    omega
-  have center : rightFrame t 0=true := by simp [rightFrame] <;> omega
-  have right : rightFrame t (0+((2^(k+1):Nat):Int))=false := by
-    simp [rightFrame] <;> omega
-  have last : rightFrame (t+2^(k+1)) 0=true := by simp [rightFrame] <;> omega
-  rw [left,center,right,last] at c
+  obtain ⟨last,l,mid,r⟩:=right_corners (2^(k+1)) t h (dyadic_even k)
+  rw [last,l,mid,r] at c
   simpa [lin] using c.symm
 
 end Rule30DyadicEdges
