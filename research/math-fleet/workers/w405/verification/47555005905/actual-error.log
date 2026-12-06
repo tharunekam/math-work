@@ -1,0 +1,48 @@
+OMASubmission_1.lean:197:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_1.lean:460:79: error: Application type mismatch: The argument
+  dx
+has type
+  @degree (↑W) (induce W G) X
+      (@Subtype.fintype (↑W) (Membership.mem ((induce W G).neighborSet X))
+        (fun a => neighborSet.memDecidable (induce W G) X a)
+        (@Subtype.fintype V (Membership.mem W) (fun a_1 => Set.decidableSetOf a_1 fun u => u ≠ r ∧ u ≠ a ∧ u ≠ b)
+          inst✝¹)) =
+    2
+but is expected to have type
+  @degree (↑W) (induce W G) X
+      (@Subtype.fintype (↑W) (Membership.mem ((induce W G).neighborSet X))
+        (fun a => neighborSet.memDecidable (induce W G) X a)
+        (@Subtype.fintype V (Membership.mem W) (fun a => Classical.propDecidable (a ∈ W)) inst✝¹)) =
+    2
+in the application
+  complete G r (induce W G) X Y (smaller W fun h => h.left rfl) xy link dx
+OMASubmission_1.lean:460:10: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  @Subtype.fintype V (Membership.mem W) (fun a_1 => Set.decidableSetOf a_1 fun u => u ≠ r ∧ u ≠ a ∧ u ≠ b) inst✝¹
+inferred
+  @Subtype.fintype V (Membership.mem W) (fun a => Classical.propDecidable (a ∈ W)) inst✝¹
+OMASubmission_1.lean:462:4: error: No goals to be solved
+OMASubmission_1.lean:484:74: error: Application type mismatch: The argument
+  dx
+has type
+  @degree (↑W) (induce W G) A
+      (@Subtype.fintype (↑W) (Membership.mem ((induce W G).neighborSet A))
+        (fun a => neighborSet.memDecidable (induce W G) A a)
+        (@Subtype.fintype V (Membership.mem W) (fun a => Set.decidableSetOf a fun u => u ≠ r) inst✝¹)) =
+    2
+but is expected to have type
+  @degree (↑W) (induce W G) A
+      (@Subtype.fintype (↑W) (Membership.mem ((induce W G).neighborSet A))
+        (fun a => neighborSet.memDecidable (induce W G) A a)
+        (@Subtype.fintype V (Membership.mem W) (fun a => Classical.propDecidable (a ∈ W)) inst✝¹)) =
+    2
+in the application
+  complete G r (induce W G) A B (smaller W ?m.994) ne edge dx
+OMASubmission_1.lean:484:10: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  @Subtype.fintype V (Membership.mem W) (fun a => Set.decidableSetOf a fun u => u ≠ r) inst✝¹
+inferred
+  @Subtype.fintype V (Membership.mem W) (fun a => Classical.propDecidable (a ∈ W)) inst✝¹
+OMASubmission_1.lean:486:4: error: No goals to be solved
+OMA_AUDIT_1352a395421ededd833d893a990c2398
+'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
