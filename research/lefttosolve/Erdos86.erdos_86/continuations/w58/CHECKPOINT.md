@@ -567,3 +567,5 @@ Run 47598709846 passed both witness modules and all eight axiom audits. `Q6Acycl
 ### Local pattern laws under arbitrary linear measurements
 
 For every square-free source graph, the independent-cell construction preserves density asymptotically and makes tagged local pattern laws uniform in average over every linear map of a prescribed sublinear rank. A systematic-coordinate Parseval bound controls individual fibers at the scale \(d<c\sqrt n\) for each \(c<1/\sqrt2\). The resulting weight anti-concentration estimate has the optimal order in \(b-2d\). A penalized maximizer additionally enforces saturation and variational local optimality while preserving averaged opposite-pair correlations. The finite replay checked 14,385 affine flats, 28,770 character bounds and 110,819 atom bounds alongside the 25,264,812 competing-graph comparisons. This establishes a limitation of the low-residual strategy. The unrestricted extremal density remains open.
+
+The original pinned planner renewed the same generation-six assignment at 07:03 UTC. The official checkpoint and both registry assumptions were checked at the expected heads. The lease now runs to 08:33:15 UTC.
