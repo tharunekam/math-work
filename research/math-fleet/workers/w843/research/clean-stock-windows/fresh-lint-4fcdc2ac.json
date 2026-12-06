@@ -1,0 +1,173 @@
+{
+  "observation": "2026-12-06T22:28:01.876888+00:00",
+  "canonical": "4fcdc2acb109f3d80520150555e26d901c0eaaa7",
+  "worker": "551124d719ae5cb236f2fc69a0634bb6f52f5106",
+  "pinned_proof_source": "7e31e65c14facd4dc346094032d8d95d2fa414c6",
+  "canonical_inputs": {
+    "data/catalog.json": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+    "data/extra.json": "59b2553869490d189666e27e2829ef474745ade8",
+    "data/extra2.json": "f1023327246b38c6ee483d1b18d4270071dc0b2d",
+    "data/extra3.json.gz": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+    "data/placeholders.json": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+    "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "tools/large_proofs.txt": "6b81caa744f8df65222a8262aace22bb90e7dd09",
+    "tools/check.sh": "6098833f653126b3398d5827a352e3c171291b22",
+    "reductions/Erdos687.erdos_687.parts.iii.R3.lean": "f4a910c71de93d91c9e57afcedd98fec9236aa67",
+    "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean": "3ad861c296e3426a8c942e8afb679f5a3dd6c247"
+  },
+  "files": {
+    "Reduction": {
+      "bytes": 8361,
+      "sha256": "7bc180ef7c9a51bdaa8c9cdb8df80011370f6d9c5b0dae8edbb66e15cc0e8490",
+      "path": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+      "git_blob": "6ccecd1c61a7917f93f97794e4f4a866e74cff6b",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "tools/lint.py",
+        "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+        "data/catalog.json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ad3c4c1187f81a7286c220ff442368e7d2e1ebc23194bf823b83d3de83414fef",
+      "verdict": {
+        "file": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+        "type": "reduction",
+        "problem": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2",
+        "hypotheses": [
+          "\u2200\u1da0 n : \u2115 in atTop,\n    let x : \u211d := n\n    let h := x^((5:\u211d)/8)\n    let T := x^((799:\u211d)/2128)\n    let Z : \u211d \u2192 \u2102 := fun y => \u2211\u1da0 \u03c1 \u2208 {\u03c1 : \u2102 | riemannZeta \u03c1 = 0 \u2227 0 < \u03c1.re \u2227 |\u03c1.im| \u2264 T},\n      (analyticOrderNatAt riemannZeta \u03c1 : \u2102) * (y:\u2102)^\u03c1 / \u03c1\n    \u2016((theta (x+h) - theta x - h : \u211d) : \u2102) + (Z (x+h) - Z x)\u2016 \u2264 h/4",
+          "let interval : Set \u211d := Set.Icc 1 2\n  let bound : \u211d\u22650 \u2192 \u211d \u2192 Prop := fun \u03b1 \u03b2 =>\n    \u2200 (N T : \u2115 \u2192 \u211d) (F : \u2115 \u2192 \u211d \u2192 \u211d) (a b : \u2115 \u2192 \u2115),\n      (\u2200 i, 1 \u2264 N i) \u2192 (\u2200 i, 1 \u2264 T i) \u2192\n      Tendsto (fun i => \u2016T i\u2016) atTop atTop \u2192\n      (\u2203 e : \u2115 \u2192 \u211d, Tendsto (fun i => \u2016e i - (\u03b1:\u211d)\u2016) atTop (\ud835\udcdd 0) \u2227\n        \u2200\u1da0 i in atTop, N i = T i ^ e i) \u2192\n      ((\u2200 i, ContDiffOn \u211d \u221e (F i) interval) \u2227\n        \u2203 \u03c3 : \u211d, 0 < \u03c3 \u2227 \u2200 p : \u2115, \u2200 u : \u2115 \u2192 interval,\n          Tendsto (fun i =>\n            \u2016iteratedDerivWithin (p+1) (F i) interval (u i) -\n              iteratedDerivWithin p (fun x : \u211d => x ^ (-\u03c3)) interval (u i)\u2016)\n            atTop (\ud835\udcdd 0)) \u2192\n      (\u2200 i, N i \u2264 (a i : \u211d) \u2227 (b i : \u211d) \u2264 2 * N i) \u2192\n      \u2203 e : \u2115 \u2192 \u211d, Tendsto (fun i => \u2016e i - \u03b2\u2016) atTop (\ud835\udcdd 0) \u2227\n        Asymptotics.IsBigO atTop\n          (fun i => \u2211 n \u2208 Finset.Icc (a i) (b i),\n            (\ud835\udc1e (T i * F i ((n : \u211d) / N i)) : \u2102))\n          (fun i => T i ^ e i)\n  \u2200 {\u03b1 : \u211d\u22650}, 0 < \u03b1 \u2192 \u03b1 < 1 \u2192 \u2200 {B : \u211d},\n    bound (1-\u03b1) B \u2192 bound \u03b1 ((\u03b1:\u211d)-1/2+B)",
+          "(\n    let interval : Set \u211d := Set.Icc 1 2\n    let bound : \u211d\u22650 \u2192 \u211d \u2192 Prop := fun \u03b1 \u03b2 =>\n      \u2200 (N T : \u2115 \u2192 \u211d) (F : \u2115 \u2192 \u211d \u2192 \u211d) (a b : \u2115 \u2192 \u2115),\n        (\u2200 i, 1 \u2264 N i) \u2192 (\u2200 i, 1 \u2264 T i) \u2192\n        Tendsto (fun i => \u2016T i\u2016) atTop atTop \u2192\n        (\u2203 e : \u2115 \u2192 \u211d, Tendsto (fun i => \u2016e i - (\u03b1:\u211d)\u2016) atTop (\ud835\udcdd 0) \u2227\n          \u2200\u1da0 i in atTop, N i = T i ^ e i) \u2192\n        ((\u2200 i, ContDiffOn \u211d \u221e (F i) interval) \u2227\n          \u2203 \u03c3 : \u211d, 0 < \u03c3 \u2227 \u2200 p : \u2115, \u2200 u : \u2115 \u2192 interval,\n            Tendsto (fun i =>\n              \u2016iteratedDerivWithin (p+1) (F i) interval (u i) -\n                iteratedDerivWithin p (fun x : \u211d => x ^ (-\u03c3)) interval (u i)\u2016)\n              atTop (\ud835\udcdd 0)) \u2192\n        (\u2200 i, N i \u2264 (a i : \u211d) \u2227 (b i : \u211d) \u2264 2 * N i) \u2192\n        \u2203 e : \u2115 \u2192 \u211d, Tendsto (fun i => \u2016e i - \u03b2\u2016) atTop (\ud835\udcdd 0) \u2227\n          Asymptotics.IsBigO atTop\n            (fun i => \u2211 n \u2208 Finset.Icc (a i) (b i),\n              (\ud835\udc1e (T i * F i ((n : \u211d) / N i)) : \u2102))\n            (fun i => T i ^ e i)\n    \u2200 {\u03b1 : \u211d\u22650}, 0 < \u03b1 \u2192 \u03b1 < 1 \u2192 \u2200 {B : \u211d},\n      bound (1-\u03b1) B \u2192 bound \u03b1 ((\u03b1:\u211d)-1/2+B)) \u2192\n  \u2203 K : \u211d, 1 \u2264 K \u2227 \u2200 t : \u211d,\n    \u2016riemannZeta ((1/2:\u2102)+(t:\u2102)*Complex.I)\u2016 \u2264 K*(|t|+3)^((33:\u211d)/200)",
+          "(\u2203 K : \u211d, 1 \u2264 K \u2227 \u2200 t : \u211d,\n    \u2016riemannZeta ((1/2:\u2102)+(t:\u2102)*Complex.I)\u2016 \u2264 K*(|t|+3)^((33:\u211d)/200)) \u2192\n  \u2200\u1da0 n : \u2115 in atTop,\n    let x : \u211d := n\n    let h := x^((5:\u211d)/8)\n    let T := x^((799:\u211d)/2128)\n    let Z : \u211d \u2192 \u2102 := fun y => \u2211\u1da0 \u03c1 \u2208 {\u03c1 : \u2102 | riemannZeta \u03c1 = 0 \u2227 0 < \u03c1.re \u2227 |\u03c1.im| \u2264 T},\n      (analyticOrderNatAt riemannZeta \u03c1 : \u2102) * (y:\u2102)^\u03c1 / \u03c1\n    \u2016Z (x+h) - Z x\u2016 \u2264 h/4"
+        ],
+        "module": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.main",
+        "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1",
+        "errors": [],
+        "target": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1.H1",
+        "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean",
+        "needsReduction": "Erdos687.erdos_687.parts.iii.R3.H1.R1"
+      }
+    },
+    "H1": {
+      "bytes": 106761,
+      "sha256": "f26e81a4551b3437d0d2be0795a4102aea47351296870687779a86dfc42eee02",
+      "path": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean",
+      "git_blob": "2b3d27ee11a84e0cf521d46402656a9ea2aa49ab",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "tools/lint.py",
+        "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean",
+        "data/catalog.json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "46985cc9af596d6875f34703b43d6179ab3cfd46387ce0c241f08593ceb711b0",
+      "verdict": {
+        "file": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean",
+        "type": "step",
+        "problem": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2",
+        "errors": [],
+        "target": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H1",
+        "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+        "needsReduction": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2"
+      }
+    },
+    "H2": {
+      "bytes": 387037,
+      "sha256": "0ae3c232aa278f114d9c5771a0e0be95fe6d478eeebf9d9dbed3d37ce5f3e472",
+      "path": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean",
+      "git_blob": "fe6f280cc93706aeca32f191f3651982c589a332",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "tools/lint.py",
+        "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean",
+        "data/catalog.json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "979f037e53d595b4a3f287f452b317ea0348894ef62f6ef744c9c9b613d60401",
+      "verdict": {
+        "file": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean",
+        "type": "step",
+        "problem": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2",
+        "errors": [],
+        "target": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H2",
+        "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+        "needsReduction": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2"
+      }
+    },
+    "H3": {
+      "bytes": 410126,
+      "sha256": "c2822dc54764d6f158ccfcb7696dcd8f0a9f3bbb682346d7a60ba401ee4bbe36",
+      "path": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean",
+      "git_blob": "65ecd1b2e28e70f5b1ac74c9f7ce3c6fd5cb79f0",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "tools/lint.py",
+        "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean",
+        "data/catalog.json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3cb7e147602a6ca59b9a58a204230e3bd9e1b896e50b15f04bb079cf260b113d",
+      "verdict": {
+        "file": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean",
+        "type": "step",
+        "problem": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2",
+        "errors": [],
+        "target": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H3",
+        "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+        "needsReduction": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2"
+      }
+    },
+    "H4": {
+      "bytes": 402742,
+      "sha256": "f3382b5c46e7321f797ec030f42a45b1b0cd5e88081ff2dfcf446c87720d5d9f",
+      "path": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean",
+      "git_blob": "c038587dfb2023183f867fa3a70f167bbc5c7d5d",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "tools/lint.py",
+        "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean",
+        "data/catalog.json"
+      ],
+      "exit": 0,
+      "stdout_sha256": "3071b61260fd0070a43afd4293731f31c8dca569c013955023add199e634a869",
+      "verdict": {
+        "file": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean",
+        "type": "step",
+        "problem": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2",
+        "errors": [],
+        "target": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H4",
+        "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+        "needsReduction": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2"
+      }
+    }
+  },
+  "scope": "Static check on unchanged official lint.py and exact current canonical ancestors. The strict Lean stock compiler verdict is a separate operation."
+}

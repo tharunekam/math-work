@@ -10,6 +10,7 @@ import subprocess
 import sys
 import time
 from zipfile import ZipFile
+from urllib.parse import urlencode
 
 OUT=Path("results")
 OUT.mkdir(exist_ok=True)
@@ -20,6 +21,7 @@ ORIGINAL_HASH="b08d150c0c1901ad8583dd37c4ff4cc8eb1afd30ea47a0419959da91fda96c8f"
 STEP="Erdos687.erdos_687.parts.iii.R3.H1.R1.H1"
 MASS=STEP+".R1.H1"
 TARGETS=["proofs/"+STEP+".lean","reductions/"+STEP+".R2.lean","proofs/"+MASS+".lean","reductions/"+MASS+".R1.lean"]
+TARGETS += [f"proofs/{STEP}.R2.H{n}.lean" for n in range(1,5)]
 FIELDS="number state headRefOid baseRefName updatedAt mergedAt"
 
 
@@ -101,6 +103,33 @@ def delta(rows, since):
         cursor=info["endCursor"]
 
 
+def canonical_history(head, path):
+    """Query the last change reachable from the exact canonical commit."""
+    try:
+        endpoint = f"repos/{OWNER}/{REPO}/commits?" + urlencode({"sha":head,"per_page":1,"path":path})
+        rows = json.loads(gh([endpoint]))
+        return [row["sha"] for row in rows], "commit-list"
+    except (RuntimeError, subprocess.TimeoutExpired) as rest_error:
+        if "rate limit" in str(rest_error).lower():
+            raise
+        selector = ("object(oid:" + json.dumps(head) + "){... on Commit {oid history(first:1,path:"
+                    + json.dumps(path) + "){nodes{oid}}}}")
+        try:
+            commit = gql(selector)["object"]
+            if not commit or commit["oid"] != head:
+                raise ValueError("Canonical commit identity differs")
+            return [row["oid"] for row in commit["history"]["nodes"]], "commit-history"
+        except (RuntimeError, subprocess.TimeoutExpired) as graph_error:
+            if "rate limit" in str(graph_error).lower():
+                raise
+            return None, "Both history queries failed: " + str(rest_error)[:120] + " / " + str(graph_error)[:120]
+
+
+def physical_history_required(source):
+    # Unknown history requires a direct path check on every relevant head.
+    return any(value is None or value for value in source["canonical_main_history"].values())
+
+
 def inventory():
     original=source_population()
     rows=original["records"]
@@ -148,12 +177,14 @@ def inventory():
             raise ValueError("Provider population still differs after the second complete snapshot")
     cutoff=(datetime.now(timezone.utc)-timedelta(days=3)).isoformat(timespec="seconds").replace("+00:00","Z")
     rows={k:v for k,v in rows.items() if v["state"]=="OPEN" or v.get("mergedAt") and v["mergedAt"]>=cutoff}
-    controls={}
-    for p in TARGETS:
-        endpoint="repos/"+OWNER+"/"+REPO+"/commits?sha=main&per_page=1&path="+p
-        history=json.loads(gh([endpoint]))
-        controls[p]=[c["sha"] for c in history]
-    census.update({"rows":rows,"cutoff":cutoff,"canonical_main_history":controls,"base":json.loads(gh(["repos/"+OWNER+"/"+REPO+"/git/ref/heads/main"]))["object"]["sha"],"original_zip_sha256":ORIGINAL_HASH})
+    head=json.loads(gh(["repos/"+OWNER+"/"+REPO+"/git/ref/heads/main"]))["object"]["sha"]
+    census.update({"rows":rows,"cutoff":cutoff,"base":head,"original_zip_sha256":ORIGINAL_HASH})
+    # Preserve the authenticated complete population before querying independent path history.
+    dump(OUT/"population-before-history.json.gz",census)
+    history={path:canonical_history(head,path) for path in TARGETS}
+    controls={path:result[0] for path,result in history.items()}
+    census["canonical_main_history"]=controls
+    census["canonical_history_source"]={path:result[1] for path,result in history.items()}
     dump(OUT/"population.json.gz",census)
     print("STABLE_POPULATION",census["observed"],len(rows),actual,census["base"],json.dumps(controls),flush=True)
 
@@ -232,7 +263,7 @@ def shard(part):
             changed_rows[str(n)]=row
             hits=sorted(set(row["paths"])&set(TARGETS))
             if hits: matches[str(n)]=hits
-            if row["baseRefName"]!="main" or not row["full_changed_file_list"] or any(source["canonical_main_history"].values()):
+            if row["baseRefName"]!="main" or not row["full_changed_file_list"] or physical_history_required(source):
                 uncommon[row["headRefOid"]]=n
         if off%1440==0:
             dump(OUT/f"shard-{part}-rows.json.gz",changed_rows)
@@ -284,8 +315,27 @@ def close():
             "changed_file_rows":len(actual),"updated_heads_since_snapshot":changed_count,"targets":TARGETS,
             "uncapped_complete_changed_file_lists":sum(v["full_changed_file_list"] for v in actual.values()),
             "matches":{k:sorted(set(v["paths"])&set(TARGETS)) for k,v in actual.items() if set(v["paths"])&set(TARGETS)}}
-    unusual=sorted({v["headRefOid"] for v in actual.values() if v["baseRefName"]!="main" or not v["full_changed_file_list"] or any(source["canonical_main_history"].values())})
-    result["non_main_or_historical_heads"]=check_heads(unusual)
+    head=json.loads(gh(["repos/"+OWNER+"/"+REPO+"/git/ref/heads/main"]))["object"]["sha"]
+    if head != source["base"]:
+        history={path:canonical_history(head,path) for path in TARGETS}
+        source["canonical_main_history"]={path:item[0] for path,item in history.items()}
+        source["canonical_history_source"]={path:item[1] for path,item in history.items()}
+    result["canonical_base"]=head
+    result["canonical_files"]=check_heads([head])[head]
+    if result["canonical_files"] is None:
+        raise ValueError("Final immutable canonical commit is unavailable")
+    unusual=sorted({v["headRefOid"] for v in actual.values() if v["baseRefName"]!="main" or not v["full_changed_file_list"] or physical_history_required(source)})
+    cached = {}
+    for report in reports:
+        for oid, paths in report["non_main_or_historical_heads"].items():
+            if oid in cached and cached[oid] != paths:
+                raise ValueError("Conflicting path results for immutable head " + oid)
+            cached[oid] = paths
+    cached.update(check_heads([oid for oid in unusual if oid not in cached]))
+    result["non_main_or_historical_heads"]={oid:cached[oid] for oid in unusual}
+    result["canonical_main_history"]=source["canonical_main_history"]
+    result["canonical_history_source"]=source["canonical_history_source"]
+    result["canonical_history_complete"]=all(value is not None for value in source["canonical_main_history"].values())
     result["complete"]=live==observed and all(x is not None for x in result["non_main_or_historical_heads"].values())
     dump(OUT/"all-current-pr-changed-files.json.gz",actual)
     dump(OUT/"verified-census.json.gz",result)
