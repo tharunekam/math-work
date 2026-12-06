@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g22-coordinated-split-20261206t0538z",
-  "generation": 22,
+  "run_id": "w121-erdos165-g23-trace-balance-20261206t0638z",
+  "generation": 23,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Resume from cross-augmented signed split Hall criterion and nonempty robust trace cover. Seek property B coloring or singleton-trace control in deletion-critical graphs; investigate general edgewise matching augmentation. Inspect pinned two-module replay 47615052813 and outstanding repaired core chain; do not duplicate existing signed H2/H3 filings.",
-  "checkpointed_at": "2026-12-06T05:51:16Z",
+  "next_action": "Resume from robust local rank locks and edge-critical pruning barrier. Universal unpunctured safe-split strategy is impossible after edge-critical pruning; C7 shows single-edge witnesses alone need not survive a sub-budget puncture. Study actual multi-edge star singleton trace hitting or a nonuniform-label surgery; do not repeat occupancy or rely on critical-edge puncture conjecture. Inspect strict run 47619832917 and earlier queued repairs. Preserve existing signed H2/H3 filings.",
+  "checkpointed_at": "2026-12-06T06:53:31Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -1570,14 +1570,141 @@
         47610073890,
         47615052813
       ]
+    },
+    "robust_local_rank_locks": {
+      "scope": "Mathematical proof of general antineighborhood rank lock for deletion-critical graphs, robust arbitrary edgewise splitting obstruction for critical crossing edges and induced matchings, two uniform-layer bounds, edge-critical pruning barrier. Strict ten-vertex matching certificate beyond all pair thresholds. C7 disproves proposed critical-edge-witness puncture transversal bound even below actual first deletion cost. No root solution, new asymptotic coefficient, or priority claim.",
+      "proof_note": {
+        "commit": "c49962e150a2708b7874dade9cc814f666e51226",
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/RobustLocalRankLocks.md",
+        "first_commit": "897cb21c8a0183acf51511ae821ef5ea66403f89"
+      },
+      "lean_candidate": {
+        "commit": "d343b7619f137c2a8972a83c3688894d7e25686a",
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/RobustLocalRankLocks.lean",
+        "sha256": "19db3d2748ce5b1d4082ae69c33f506064542e513f2ca0e53defd21954a81627"
+      },
+      "audit": {
+        "source_commit": "ce35ad4bc0d04c59a91fc9ed75927f8359b67a83",
+        "result_commit": "583c77e1d851ded934c159b945caa786b2f1ab47",
+        "source_path": "research/math-fleet/workers/w121/runs/erdos165/residual/robust-local-rank-audit.js",
+        "result_path": "research/math-fleet/workers/w121/runs/erdos165/residual/robust-local-rank-audit.json",
+        "graphs": 443,
+        "edgeCriticalGraphs": 56,
+        "localRankLockChecks": 14851,
+        "criticalEdgeChecks": 160,
+        "splitInstances": 5888,
+        "signings": 38399,
+        "punctureRankChecks": 383596,
+        "robustEdgeChecks": 16124,
+        "robustMatchingChecks": 16124,
+        "layerBounds": 1117492,
+        "safeCoordinated": 190396,
+        "coordinatedLayerBounds": 598172,
+        "prunedGraphsChecked": 443,
+        "criticalCrossingUnpuncturedChecks": 13120,
+        "matchingStrictAgainstPairBound": 0,
+        "passed": true,
+        "scope": "All labelled triangle-free graphs through 5 vertices, cycles of orders 6–8 and K3,3. Direct base and augmented rank deletion recursion; actual rank-lowering deletion costs, independent split sets, edgewise signs and exterior punctures. The initial audit field prunedSplitChecks refers to original critical crossing edges, not splits of pruned graphs. Strict example and C7 tested separately by direct subset enumeration.",
+        "example_source": {
+          "commit": "4ec05c16a5b7f7ecc697a9eb571c8e7b15606c3e",
+          "path": "research/math-fleet/workers/w121/runs/erdos165/residual/robust-local-rank-examples.py"
+        },
+        "strict_matching": {
+          "n": 10,
+          "a": 4,
+          "d2": 5,
+          "d3": 8,
+          "closedMatching": 7,
+          "boundaryClosedSizes": [
+            6,
+            7,
+            5,
+            6,
+            5
+          ],
+          "passed": true
+        },
+        "c7_puncture": {
+          "a": 3,
+          "d1": 3,
+          "Y": [
+            5,
+            6
+          ],
+          "X": [
+            0,
+            2,
+            4
+          ],
+          "survivingRank": 3,
+          "survivingCriticalEdges": 0,
+          "passed": true
+        }
+      },
+      "checker_request": "56119686ab90134ac7d4bb13808b25dabe37bb93",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47619832917",
+      "lean_status": "Queued at readback, job 145988184990, four printed declarations in new module. No local Lean; general matching and uniform-layer bounds mathematical only, kernel not yet accepted."
+    },
+    "publication_readback_20261206t0653z": {
+      "operations_revision": 3069,
+      "legacy_revision": 1753,
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "404 on main",
+        "fork_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "matches_signed": true,
+        "archive_verdict": "accepted; only propext, Classical.choice, Quot.sound",
+        "clean_job": 145597802428,
+        "original_clean_job": 145594008455,
+        "official_job": 145589646613,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "404 on main",
+        "fork_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "matches_signed": true,
+        "archive_verdict": "accepted; only propext, Classical.choice, Quot.sound",
+        "clean_job": 145581326891,
+        "official_job": 145578167297,
+        "conclusion": "success"
+      },
+      "signed_manifest_review": "Read W127 immutable recorded SSHSIG verification; both actual main archive and pinned fork proof Git blobs match signed manifest; no new signature verification or filing. Both remain in main intake.",
+      "live_earliest": "Exact H2/H3 pending earliest, leaf, receipt, receipt chain and submission API requests all inaccessible independently; no disposition inferred.",
+      "upstream_pr_search": "Exact H2/H3 searches returned related reductions only; fork empty. All ten related PRs (173872,171716,173878,182678,173411,192796,188753,176184,183459,185833) checked by changed filenames; no exact H2/H3/root proof. Not a comprehensive current fork/worker branch census.",
+      "root_status": "Public Left to Solve root page open; current literature search still reports existence of asymptotic limit open. No complete proof found.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "prior_replay": {
+        "run": 47594839299,
+        "job": 145909288685,
+        "conclusion": "success",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "details": "Actual compiler logs read; all five NonadaptiveTreeObstruction declarations depend only on permitted axioms; archive queued."
+      },
+      "queued": [
+        47600204243,
+        47605389148,
+        47610070758,
+        47610073890,
+        47615052813,
+        47619832917
+      ]
     }
   },
   "lease_claim": {
-    "generation": 22,
-    "run_id": "w121-erdos165-g22-coordinated-split-20261206t0538z",
-    "previous_generation": 21,
-    "operation": "Exact head compare-and-swap through Git objects and ref update, legacy head rechecked, claim read back revision 3019. Resumed existing assignment; no new worker.",
-    "claim_commit": "43bd1c3ab390860c139bdeb2cc4659066cc7e4f7",
-    "latest_revision_observed": 3027
+    "generation": 23,
+    "run_id": "w121-erdos165-g23-trace-balance-20261206t0638z",
+    "previous_generation": 22,
+    "operation": "Exact-head compare-and-swap using Git tree/commit/ref, legacy head rechecked, generation read back revision 3061. Resumed existing W121; no new worker. Heartbeat CAS revision 3068.",
+    "claim_commit": "d480b95cd1abae6295faf9edec932b67bc5cc856",
+    "heartbeat_commit": "9e3029994525e39543724fe495cca8e95577b440",
+    "latest_revision_observed": 3069
   }
 }
