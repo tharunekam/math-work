@@ -810,6 +810,8 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+          timeout 1200 lake build FormalConjectures.ErdosProblems.1052 > ../results/formal-template-build.log 2>&1 || { tail -80 ../results/formal-template-build.log; exit 1; }
+          test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/1052.olean
       - name: Run the unchanged official commit-mode sandbox
         run: python3 work/research/math-fleet/workers/w406/positive/check_bounded.py check "$GITHUB_WORKSPACE"
       - name: Preserve final resource observations

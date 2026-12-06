@@ -22,11 +22,11 @@ function renderPrime61(input) {
     return inject(index + 1, 4, ["ha", "hb", "hc"][index]);
   }
   const lines = [
-    header.trimEnd(),
+    header.trimEnd().replace(/^(namespace OMA\.[^\n]+)$/m, "$1\n\nset_option maxRecDepth 32768\nset_option maxHeartbeats 10000000"),
     "",
-    `theorem main : H1 → H2 → H3 → ${parentNamespace}.H1 :=`,
-    "  set_option maxRecDepth 32768 in",
-    "  set_option maxHeartbeats 10000000 in by",
+    `theorem main : H1 → H2 → H3 → ${parentNamespace}.H1 := by`,
+    "    have fromFinset {α : Type} (s : Finset α) (p : α → Prop)",
+    "        (h : ∀ x : s, p x) : ∀ x ∈ s, p x := fun x hx => h ⟨x, hx⟩",
     localRule.trimEnd(),
     `    change (∃ W : Family, W ${stateArgs(external[0])} ∧ valid W) →`,
     `      (∃ W : Family, W ${stateArgs(external[1])} ∧ valid W) →`,
@@ -75,8 +75,10 @@ function renderPrime61(input) {
     lines.push(
       "      have hmem : " + equations.join(" ∨\n        ") + " := by",
       "        revert k j U hU hk hlo hhi hy hn",
-      "        intro k j U hU",
-      "        fin_cases k <;> fin_cases j <;> fin_cases hU <;> decide +kernel",
+      "        intro k j",
+      "        apply fromFinset",
+      "        revert k j",
+      "        decide +kernel",
       "      rcases hmem with " + children.map(() => "⟨hy,hc,hD,hX⟩").join(" | "),
     );
     for (const index of children.keys()) {

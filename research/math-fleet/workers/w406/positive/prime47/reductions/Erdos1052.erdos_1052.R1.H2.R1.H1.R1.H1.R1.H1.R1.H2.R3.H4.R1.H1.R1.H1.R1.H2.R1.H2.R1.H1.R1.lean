@@ -12,6 +12,9 @@ their levels, scales, factor sets and full witness formulas.
 open Finset
 namespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1
 
+set_option maxRecDepth 32768
+set_option maxHeartbeats 10000000
+
 /-- The exact level-44 witness at 61. -/
 def H1 : Prop :=
   let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1
@@ -96,9 +99,9 @@ def H4 : Prop :=
    1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →
    W l y (c-j.val) (D*2^k.val) (insert y (X \ U))
 
-theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1.H1 :=
-  set_option maxRecDepth 32768 in
-  set_option maxHeartbeats 10000000 in by
+theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1.H1 := by
+    have fromFinset {α : Type} (s : Finset α) (p : α → Prop)
+        (h : ∀ x : s, p x) : ∀ x ∈ s, p x := fun x hx => h ⟨x, hx⟩
     let Family := ℕ → ℕ → ℕ → ℕ → Finset ℕ → Prop
     let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1
     let step (W : Family) (l b c D : ℕ) (X : Finset ℕ) : Prop :=
@@ -157,8 +160,10 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H
           (268435456*2^k.val)=34359738368 ∧
           insert (2^k.val*3^j.val*(∏f∈U,f)-1) ({13,19,31,43,47} \ U)={13,19,31,43,47,127}) := by
         revert k j U hU hk hlo hhi hy hn
-        intro k j U hU
-        fin_cases k <;> fin_cases j <;> fin_cases hU <;> decide +kernel
+        intro k j
+        apply fromFinset
+        revert k j
+        decide +kernel
       rcases hmem with ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ |
         ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩
       · rw [hX,hy,hc,hD]
