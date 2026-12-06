@@ -1,0 +1,14 @@
+# Exact four-input prime witnesses and twin primes
+
+Write S for the original parity-eligible Fibonacci shifts and C for all h such that h,h+1,h+2,h+3 all belong to S. Then
+\[
+ C=\{2,3,4\}\ \cup\ \{F_t^2:t\ge4,\ 3\nmid t\}.
+\]
+
+Apply the exact union theorem of COMMON-PRIME-PROGRESSIONS.md with K=8 and diameter three. A translate of four consecutive integers in zero together with the positive Fibonacci numbers starts only at zero. The initial segment is 0,1,2,3,5,8, and all later successive gaps exceed one. The positive Fibonacci squares contain no two consecutive values. The only unbounded family therefore consists of the deficits F_t². Its positive ordinary offsets are 1,2,3. The middle one is even, so the necessary and sufficient condition for this family is that F_t be odd. The zero offset has its independent eligible representation at (2t−2,t−2). The remaining rectangle has ordinary index 2 through 16 and squared index 2 through 8. Its four-run starts are precisely 2,3,4,9,25,169,441. The last four are already in the square family. This proves the formula.
+
+For an odd base n, the only common odd primes for the four original inputs n,n+1,n+2,n+3 are n−2 and n−4 when these are positive primes. Consequently the odd bases with two distinct simultaneous prime witnesses are in bijection with twin-prime pairs via (p,p+2) ↦ p+4. There are no odd bases with three common prime witnesses. The odd bases with at least one have counting function π_odd(X−2)+π_odd(X−4)−π₂(X−4), where π₂(y) counts odd primes p≤y for which p+2 is prime. The case n=7 realizes the smallest twin pair, 3 and 5.
+
+For an even base n, the complete set comprises the odd primes among n−3 and n−F_t² for t≥4, 3∤t. In particular both parities have infinite progressions on which all four targets have no common prime. An explicit even progression is n≡6748 (mod 18354). Its odd local residues at 3,7,19,23 are 1,0,3,9. The exceptional fixed deficit 3 makes n−3 a multiple of 19 greater than 19. For squared deficits, if 4∤t then F_t²≡1 mod 3. If 8∣t then F_t²≡0 mod 7. In the remaining case t≡4 mod 8 and 3∤t, so t≡±4 mod 24 and F_t²≡9 mod 23. Thus any common odd prime from a squared deficit must be 3,7 or 23. Equality to 3 would require 19∣F_t, which forces 18∣t. Equality to 7 would require the nonsquare −4 modulo 19. Equality to 23 would require the nonsquare −23 modulo 7. These contradictions exclude all three, regardless of the sizes of the indices. All congruence facts follow from the finite Fibonacci state periods 8,16,18,48 respectively. For an odd progression take n≡29 mod 30, which forces n−2 and n−4 divisible by 3 and 5 respectively, apart from possible equality to the divisors, already excluded by n≥29.
+
+The prime in this statement is required to be the same for all four targets. The root conjecture permits a different prime at every target.
