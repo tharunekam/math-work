@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g26-mixed-label-rank-pool-20261206t0940z",
-  "generation": 26,
+  "run_id": "w121-erdos165-g27-rectangle-penalty-20261206t1035z",
+  "generation": 27,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Resume from mixed-label deletion-penalty rank extension. Study low-cost induced C4 rectangles with both opposite split vertices inside the deletion pool, or the minimum of four label penalties for an alternating rectangle; investigate if such blocks occur in genuine deletion-critical graphs, or pursue independent surgery. The eleven-vertex example defeats every local uniform capacity cut and two signings pass even global uniform tests. Inspect strict six-module run 47635094148 and repaired PrivateSigning.lean; check earlier queued runs. H2/H3 signed receipts already exist; do not duplicate. Root remains open.",
-  "checkpointed_at": "2026-12-06T09:46:00Z",
+  "next_action": "Resume from exact pure balanced-biclique signed cross-augmentation classification: safe iff m>=4 for positive m; ambient K3,3 always yields a four-set, and the low-cost deletion lock strictly beats all earlier local uniform capacity cuts on the connected eight-vertex example. Large balanced bicliques alone cannot force surgery. Study interactions of many row-inclusion restrictions in genuine deletion-critical graphs or independent surgery. Formalize the explicit all-m safe template if useful. Inspect strict seven-module run 47640279334 (includes Bool triangle-case repair), plus earlier queued runs. No H2/H3 duplicate filings; signed receipts already exist. Root remains open.",
+  "checkpointed_at": "2026-12-06T10:55:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -2020,14 +2020,141 @@
         ],
         "details": "Actual compiler log confirms repaired MinimalSignedCore plus SideSelectiveCore chain. PrivateSigning run failed; repair committed separately."
       }
+    },
+    "balanced_rectangle_locks": {
+      "scope": "Mathematical auxiliary theorem, not root or prize solution",
+      "proof_note": {
+        "commit": "d8120b0281e3a7c7f37636fabd08aa2f060878bc",
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/BalancedRectangleLocks.md"
+      },
+      "theorems": [
+        "General row-inclusion cover and exact pure rectangle rank formula",
+        "Ambient K3,3 universal four-set and mixed-label deletion-cost lock",
+        "Connected eight-vertex strict example, all prior uniform capacity tests pass",
+        "Exact positive pure balanced-biclique classification: safe iff m>=4, direct all-m explicit signing"
+      ],
+      "lean": {
+        "commit": "d85f0ef74bda9a37a17c310d595c33a198f70473",
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/BalancedRectangleLocks.lean",
+        "sha256": "fbef6ed642330884aa59c0199ad75eaa746446d072e7e122b494ada1bea7f032",
+        "blob": "c7ed415f6b3c8ebd4d6da49e4db606065add5d0c",
+        "scope": "Finite matrix witness, ambient rectangle four-set and deletion lock; full all-m safe construction mathematical only",
+        "kernel_status": "queued, no acceptance claimed"
+      },
+      "audit": {
+        "commit": "f9178c7ebac0ca41bb85ed36b10d573537640737",
+        "source": "balanced-rectangle-audit.js",
+        "result": "balanced-rectangle-audit.json",
+        "square_matrices": 66064,
+        "safe_m4": 1296,
+        "strict_example_signings": 1024,
+        "strict_example_rank_histogram": {
+          "5": 852,
+          "6": 168,
+          "7": 4
+        },
+        "uniform_pools": 31,
+        "uniform_capacity_cuts": 461,
+        "passed": true
+      },
+      "template_audit": {
+        "commit": "e80f35721390072cacdfe6a8c021a8afc586713a",
+        "source": "balanced-template-audit.js",
+        "result": "balanced-template-audit.json",
+        "exterior_subsets": 32741,
+        "required_inclusion_edge_checks": 4182,
+        "independent_augmented_rank_orders": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "passed": true
+      },
+      "strict_replay": {
+        "request_commit": "b3afbf71ea71939fe81417cb83530952a5273814",
+        "run": 47640279334,
+        "job": 146052853825,
+        "status": "queued",
+        "modules": 7
+      },
+      "limitation": "No proof that genuine deletion-critical Ramsey graphs contain the required low-cost lock, and no new asymptotic coefficient; no claim of literature priority."
+    },
+    "cross_augmented_triangle_repair_g27": {
+      "failed_run": 47615052813,
+      "job": 145973175079,
+      "conclusion": "failure",
+      "diagnosis": "Bool triangle case failed to substitute component values; aug_triangleFree had sorryAx in failed compiler output, not accepted.",
+      "repair_commit": "dad71468bc1dd0de8b8b039ece20ed89dd6e429f",
+      "repaired_sha256": "5d059acfef722610773f53698900767462fb06f5fd0ea698362c035d561050c9",
+      "method": "Explicit finite Boolean lemma by kernel decide, then apply to three labels.",
+      "strict_replay": 47640279334,
+      "status": "queued; not yet accepted"
+    },
+    "publication_readback_20261206t1055z": {
+      "observed_at": "2026-12-06T10:55:00Z",
+      "operations_revision": 3204,
+      "legacy_revision": 1753,
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "404",
+        "fork_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "verdict": "accepted, three permitted axioms",
+        "jobs": [
+          145589646613,
+          145594008455,
+          145597802428,
+          145616285152
+        ],
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "404",
+        "fork_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "verdict": "accepted, three permitted axioms",
+        "jobs": [
+          145581326891,
+          145578167297
+        ],
+        "conclusion": "success"
+      },
+      "signed_manifest": "Read previously SSHSIG-verified immutable W127 manifest and actual pinned proof and archive blobs; no fresh signature verification.",
+      "live_earliest": "Both exact paths and submission API reads independently inaccessible.",
+      "pr_search": "Exact H2/H3 title searches empty; related reduction PRs inspected. Seven related PR changed-file lists read, two failed (188753,176184). No fresh exhaustive fork or worker census.",
+      "root_status": "Live Left to Solve root open, zero site agents",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "prior_replays": [
+        {
+          "run": 47635094148,
+          "status": "queued"
+        },
+        {
+          "run": 47629256380,
+          "status": "queued"
+        },
+        {
+          "run": 47624507620,
+          "status": "queued"
+        },
+        {
+          "run": 47619832917,
+          "status": "queued"
+        }
+      ]
     }
   },
   "lease_claim": {
-    "generation": 26,
-    "run_id": "w121-erdos165-g26-mixed-label-rank-pool-20261206t0940z",
-    "claim_commit": "44a38ad37e0ea004e68ae1f4bcf8f70004b36c52",
-    "expires_at": "2026-12-06T11:10:43Z",
-    "method": "Exact registry-blob compare-and-swap reproducing the inspected claim logic; offline Python planner not executed.",
+    "generation": 27,
+    "run_id": "w121-erdos165-g27-rectangle-penalty-20261206t1035z",
+    "claim_commit": "7912018dc822690ff6677eb4a208ef49462b7653",
+    "heartbeat_commit": "165c88b755b49b5c65f66c075cb0714c974269c8",
+    "expires_at": "2026-12-06T12:19:30Z",
+    "method": "Exact-head registry compare-and-swap reproducing inspected planner logic; offline Python planner not executed.",
     "release_planned": true
   }
 }
