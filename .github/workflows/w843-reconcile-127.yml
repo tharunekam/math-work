@@ -1,0 +1,46 @@
+name: W843 reconcile the accepted cutoff-127 theorem with every canonical Erdős 687 declaration
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-reconcile-127.yml'
+      - 'research/math-fleet/workers/w843/finite127/reconcile.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: collector
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/finite127
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 18ff28c76b5b2203a9c8ded8dd47f50c7466ffa1
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/finite127/receipts
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 61e934b0741523526a9391dd513c9c6f645735f1
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos687.*
+            /proofs/Erdos687.*
+            /statements/Erdos687.*
+      - name: Read the complete Git trees and all corresponding declarations
+        run: |
+          mkdir results
+          python3 -I collector/research/math-fleet/workers/w843/finite127/reconcile.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-canonical-127-scope-${{ github.sha }}
+          path: results/
