@@ -82,8 +82,13 @@ theorem cross_sector_sum {n p : ℕ} {r s : ℝ} (hn : 2 ≤ n) (hp : p ≤ 1)
   rw [main]
   apply sum_congr rfl
   intro i _
-  exact congrArg (fun v : ℕ => if g i=w then v else 0)
-    (Erdos132.RegularChordOrder.cross_square_weight hn hp hr hs i)
+  have weights : ((univ : Finset (Fin n)).filter (fun k => f k=g i)).card =
+      (if axis n p i.val then 1 else 2) := by
+    have exactWeight := Erdos132.RegularChordOrder.cross_square_weight hn hp hr hs i
+    by_cases onAxis : (i.val=0 ∧ p=0) ∨ 2*i.val+p=n
+    · simpa only [axis,f,g,if_pos onAxis] using exactWeight
+    · simpa only [axis,f,g,if_neg onAxis] using exactWeight
+  exact congrArg (fun v : ℕ => if g i=w then v else 0) weights
 
 /-- A one-sided internal row contributes n unordered pairs, except that a
 single antipodal row contributes n/2. -/
