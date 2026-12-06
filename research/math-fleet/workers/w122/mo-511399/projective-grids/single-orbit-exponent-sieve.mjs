@@ -208,3 +208,6 @@ export function firstSieve(row, primeCap=65000, stageCap=850, nodeCap=100000, bu
   return {status:'closed',at,L:String(L),bound:String(bound),work,largest,
     orbits:first.rs.length,indices,solutions:[...solutions]};
 }
+
+// Shared by the large-period marked-orbit verifier.
+export { primeTable, primeCondition, filterOrbits, exponentBound };
