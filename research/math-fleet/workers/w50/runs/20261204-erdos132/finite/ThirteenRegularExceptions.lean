@@ -47,7 +47,7 @@ private theorem radial151 : ∀ i : Fin 13, key word151 (rim151 i.val) 9=4 := by
 
 /-- The indexed physical rim is a single orbit under one primitive circular rotation. -/
 theorem orbit151 (f : Vertex ↪ Plane) (v : ℕ→ℝ) (real : Realizes word151 f v) :
-    ∃ C z₀ u : ℂ, C=complex (f 9) ∧ z₀≠0 ∧ u^12=1 ∧ (∀ i, 0<i → i<12 → u^i≠1) ∧
+    ∃ C z₀ u : ℂ, C=complex (f 9) ∧ z₀≠0 ∧ u^12=1 ∧ (∀ i, 0 < i → i < 12 → u^i≠1) ∧
       ∀ k : Fin 12, complex (f (rim151 k.val))=C+z₀*u^k.val := by
   let C := complex (f 9)
   let z (k : ℕ) := complex (f (rim151 k))-C
@@ -62,9 +62,9 @@ theorem orbit151 (f : Vertex ↪ Plane) (v : ℕ→ℝ) (real : Realizes word151
     different f C (separated151 ⟨k,by omega⟩)
   let u := z 1/z 0
   have form : ∀ k≤12, z k=z 0*u^k := equichord_segment z 12 positive norms edges back
-  have separate : ∀ k, 0<k → k<12 → z k≠z 0 := by
+  have separate : ∀ k, 0 < k → k < 12 → z k≠z 0 := by
     intro k positive under
-    have finite : ∀ i : Fin 12, 0<i.val → rim151 i.val≠rim151 0 := by decide
+    have finite : ∀ i : Fin 12, 0 < i.val → rim151 i.val≠rim151 0 := by decide
     exact different f C (finite ⟨k,under⟩ positive)
   obtain ⟨period,primitive⟩ := full_period (z:=z) (n:=12) (by decide) u z0 form (by rfl) separate
   refine ⟨C,z 0,u,rfl,z0,period,primitive,?_⟩
@@ -210,7 +210,7 @@ private theorem row_mass (v : ℕ→ℝ) (i : Vertex) :
 
 /-- The indexed physical rim is a single orbit under one primitive circular rotation. -/
 theorem orbit214 (f : Vertex ↪ Plane) (v : ℕ→ℝ) (real : Realizes word214 f v) :
-    ∃ C z₀ u : ℂ, z₀≠0 ∧ u^13=1 ∧ (∀ i, 0<i → i<13 → u^i≠1) ∧
+    ∃ C z₀ u : ℂ, z₀≠0 ∧ u^13=1 ∧ (∀ i, 0 < i → i < 13 → u^i≠1) ∧
       ∀ k : Fin 13, complex (f (rim214 k.val))=C+z₀*u^k.val := by
   let coordinates : Vertex ↪ ℂ := ⟨fun i=>complex (f i),fun _ _ h=>f.injective (complex_injective h)⟩
   have mass (i : Vertex) : (∑ j : Vertex, Erdos132.CircleChordProgressions.sq (coordinates i-coordinates j))=
@@ -232,9 +232,9 @@ theorem orbit214 (f : Vertex ↪ Plane) (v : ℕ→ℝ) (real : Realizes word214
     rw [zero] at q
     simp [Erdos132.CircleChordProgressions.sq] at q
     linarith
-  have separate : ∀ k, 0<k → k<13 → z k≠z 0 := by
+  have separate : ∀ k, 0 < k → k < 13 → z k≠z 0 := by
     intro k positive under
-    have finite : ∀ i : Fin 13, 0<i.val → rim214 i.val≠rim214 0 := by decide
+    have finite : ∀ i : Fin 13, 0 < i.val → rim214 i.val≠rim214 0 := by decide
     exact different f C (finite ⟨k,under⟩ positive)
   obtain ⟨period,primitive⟩ := full_period (z:=z) (n:=13) (by decide) u z0 form (by rfl) separate
   refine ⟨C,z 0,u,z0,period,primitive,?_⟩

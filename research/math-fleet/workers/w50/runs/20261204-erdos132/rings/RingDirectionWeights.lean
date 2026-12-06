@@ -54,15 +54,22 @@ theorem weighted {n m : ℕ} [NeZero n] [NeZero m] (divides : m ∣ n)
 theorem oriented_fiber {n m : ℕ} [NeZero n] [NeZero m] (divides : m ∣ n) (u : rootsOfUnity n ℂ) :
     ((univ : Finset (Pair n m)).filter (fun q => offset divides q = u)).card = m := by
   classical
-  apply (weighted divides (fun v => v=u)).trans
-  calc
-    _ = 1*m := by
-      apply congrArg (fun k : ℕ => k*m)
-      apply Finset.card_eq_one.mpr
-      refine ⟨u,?_⟩
-      ext v
-      simp
-    _ = m := one_mul _
+  let E := split divides
+  have e : ((univ : Finset (Pair n m)).filter (fun q => offset divides q = u)).card =
+      (univ : Finset (rootsOfUnity m ℂ)).card := by
+    apply card_bij (fun q _ => q.2)
+    · intro q _
+      exact mem_univ _
+    · intro a ha b hb y
+      apply E.injective
+      exact Prod.ext ((mem_filter.mp ha).2.trans (mem_filter.mp hb).2.symm) y
+    · intro y _
+      let q := E.symm (u,y)
+      have es : E q = (u,y) := E.apply_symm_apply _
+      refine ⟨q,mem_filter.mpr ⟨mem_univ _,?_⟩,?_⟩
+      · exact congrArg Prod.fst es
+      · exact congrArg Prod.snd es
+  exact e.trans (by rw [card_univ,←Nat.card_eq_fintype_card,Complex.card_rootsOfUnity])
 
 /-- Two injective finite enumerations of exactly the same directions have
 the same counts for every test of a direction, including a squared chord equality. -/

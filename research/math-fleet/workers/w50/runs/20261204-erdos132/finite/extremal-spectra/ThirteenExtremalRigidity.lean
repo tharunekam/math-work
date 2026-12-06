@@ -1,3 +1,4 @@
+import Mathlib.Data.List.Sort
 import ThirteenExtremalSpectra00
 import ThirteenExtremalSpectra01
 import ThirteenExtremalSpectra02
@@ -36,7 +37,11 @@ set_option maxHeartbeats 4000000
 theorem table : profiles.length=69 ∧ profiles.all (fun r => decide (Admissible r))=true := by
   have finite : profiles.length=69 ∧ profiles.all (fun r => decide
       (0 < r.2.getD 0 0 ∧ (r.2.mergeSort=[1,3,4,7,9,12] ∨ r.2.mergeSort=[1,3,4,7,9,12,13]) ∧
-        key r.1 0 1 = 0)) = true := by decide +kernel
+        key r.1 0 1 = 0)) = true := by
+    have sort (xs : List ℕ) : xs.mergeSort = xs.insertionSort (· ≤ ·) :=
+      List.mergeSort_eq_insertionSort (· ≤ ·) xs
+    simp only [sort]
+    decide +kernel
   refine ⟨finite.1,List.all_eq_true.mpr ?_⟩
   intro r hr
   obtain ⟨pos,sorted,first⟩ := of_decide_eq_true (List.all_eq_true.mp finite.2 r hr)
