@@ -17,7 +17,7 @@ If every member of F_f has nonempty exterior support, its support hypergraph has
 
 ## Conditional fiber and mixed puncture count
 
-Let F_int={C∈F:S(C)=empty}, B=sum_{C in F_int} C, and let f0 avoid every member of F_int. (If no such f0 exists the following conditional test makes no assertion.) Consider the affine fiber A=f0+B^perp. All its signings avoid F_int. For C∈F-F_int let d_C=dim((B+C)/B). As in PrivateSigning.md, the probability in uniform A of f|_C=0 is zero if f0 is nonzero on C∩B, and otherwise 2^(-d_C). Apply (1) and the preceding b-y multiplicity bound to each f∈A and each y-subset Y⊆O. Average first over f, then Y, independently. With m=|O| and 0≤y< b, y≤m, this gives
+Let F_int={C∈F:S(C)=empty}, B be any subspace containing sum_{C in F_int} C, and let f0 avoid every member of F_int. (If no such f0 exists the following conditional test makes no assertion.) Consider the affine fiber A=f0+B^perp. All its signings avoid F_int. For C∈F-F_int let d_C=dim((B+C)/B). As in PrivateSigning.md, the probability in uniform A of f|_C=0 is zero if f0 is nonzero on C∩B, and otherwise 2^(-d_C). Apply (1) and the preceding b-y multiplicity bound to each f∈A and each y-subset Y⊆O. Average first over f, then Y, independently. With m=|O| and 0≤y< b, y≤m, this gives
 
     sum_{C∈F-F_int, f0|_(C∩B)=0}
       2^(-d_C) * choose(m-|S(C)|,y)/choose(m,y) >= b-y.       (2)
@@ -47,3 +47,5 @@ For independent X, the only internal-only space is zero; its candidate class con
 ## Scope
 
 The graph-level inequalities follow from the exact signed split and cycle-space proofs already recorded, without any occupancy assumption. The separate Lean module formalizes the finite support-hitting argument and weighted class bound with explicitly given finite punctures. The graph application, conditional affine dimension and averaging calculations are mathematical proofs, not claimed fully kernel-checked in this module. The root remains open: no argument yet ensures a split set for which (2), (3) or (5) is violated. Finite audits are regression evidence, not a proof of an asymptotic theorem.
+
+Finite audit readback: 442 graphs, 12,713 split instances, 126,430 signings, 1,486,417 actual split-rank comparisons, 937,748 support survival checks, 126,430 weighted class checks, 10,998 residual multiplicity checks, 16,586 conditional-fiber counts, 51,732 mixed count identities and 2,556 positive-budget mixed inequalities, all passed. Importantly, all 2,450 oversized instances in this audit have an empty-support minimal cycle space, and none of their zero classes had a finite puncture cost below the oversized budget. Hence the strong no-zero-space specialization was not exercised on an oversized graph; the general support and weighted bounds were checked, including nontrivial refined affine fibers. This is a real remaining obstruction, not evidence that the method closes the Ramsey bound.
