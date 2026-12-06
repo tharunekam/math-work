@@ -1,10 +1,11 @@
-name: Prove the degree-quota and connected-component reductions
+name: Prove the degree-quota, component and partial graph deletion reductions
 on:
   push:
     branches: [research/math-fleet/w402]
     paths:
       - '.github/workflows/w402-tight-reduction.yml'
       - 'research/math-fleet/workers/w402/edge-minimal/**'
+      - 'research/math-fleet/workers/w402/vertex-deletion/**'
       - 'research/math-fleet/workers/w402/search/check_tight_reduction.py'
       - 'research/math-fleet/workers/w402/checker/tight-reduction.json'
 permissions:
@@ -12,7 +13,10 @@ permissions:
 jobs:
   kernel:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: write
     env:
       ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
     steps:
@@ -39,12 +43,40 @@ jobs:
           bash "$installer" -y --no-modify-path --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Prove and audit both spanning reductions and the component bridge
+      - name: Preserve the current kernel result while retiring an entirely unstarted predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          old = 47605539397
+          repo = "tharunekam/math-work"
+          def read(run, tail=""):
+              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run}"+tail], timeout=30))
+          earlier, current = read(old), read(os.environ["GITHUB_RUN_ID"])
+          expected = ".github/workflows/w402-tight-reduction.yml"
+          if not (earlier["head_sha"] == "93979f6c72bfffb543ec8fad9a994c19cf883d41" and
+                  current["head_sha"] == os.environ["GITHUB_SHA"] and
+                  earlier["head_branch"] == current["head_branch"] == "research/math-fleet/w402" and
+                  earlier["path"] == current["path"] == expected):
+              raise ValueError("the structural proof runs do not match the worker")
+          jobs = read(old, "/jobs")["jobs"]
+          if current["status"] == "in_progress" and earlier["status"] == "queued" and len(jobs) == 1 and jobs[0]["status"] == "queued":
+              subprocess.run(["gh", "api", "--method", "POST", f"repos/{repo}/actions/runs/{old}/cancel"], timeout=45, check=False)
+          PY
+      - name: Reproduce the guarded ownership checkpoint with the pinned source planner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 evidence/research/math-fleet/workers/w402/checker/replay_claim.py evidence/research/math-fleet/workers/w402/checker/claim-0a9a8913.json tight/claim
+      - name: Prove and audit the spanning, vertex-induction and concrete graph-completion reductions
         run: python3 evidence/research/math-fleet/workers/w402/search/check_tight_reduction.py evidence/research/math-fleet/workers/w402 mathlib tight
       - name: Preserve the complete original verification record
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w402-tight-reduction-${{ github.run_id }}
-          path: tight/receipts
+          path: |
+            tight/receipts
+            tight/claim/planner-receipt.json
+            tight/claim/planner.stderr
           retention-days: 30

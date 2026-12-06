@@ -43,6 +43,15 @@
     ],
     [
       "TightReduction"
+    ],
+    [
+      "DegreeBudget"
+    ],
+    [
+      "SaturatedPlacement"
+    ],
+    [
+      "CertifiedDeletion"
     ]
   ],
   "inputs": {
@@ -117,6 +126,18 @@
     "DegreeGrowth": {
       "path": "lean/DegreeGrowth.lean",
       "sha256": "cc2c011ae24d1ff6f6ea1ceac6c086de4dcf6750a7e32a139fd28a48b2bdb6c2"
+    },
+    "DegreeBudget": {
+      "path": "vertex-deletion/DegreeBudget.lean",
+      "sha256": "5897c35503c54840a61da3042998bbc379c0a23f7b91e2d200a0aa6dbd348174"
+    },
+    "SaturatedPlacement": {
+      "path": "vertex-deletion/SaturatedPlacement.lean",
+      "sha256": "f25dedc2779f3aa6bf08f2d02163fbd07255eee677ab4cefe98579e5712348df"
+    },
+    "CertifiedDeletion": {
+      "path": "vertex-deletion/CertifiedDeletion.lean",
+      "sha256": "846b4ac7ddfaca042220d6f031055293dbbb188680851ef008c577ed3260b525"
     }
   },
   "exports": {
@@ -126,6 +147,20 @@
     ],
     "TightReduction": [
       "W402.EdgeMinimal.suffice_independent_high"
+    ],
+    "DegreeBudget": [
+      "W402.EdgeMinimal.degreeLoss",
+      "W402.EdgeMinimal.delete_with_degree_budget",
+      "W402.EdgeMinimal.suffice_independent_high_with_smaller"
+    ],
+    "SaturatedPlacement": [
+      "W402.EdgeMinimal.degree_of_embedding",
+      "W402.EdgeMinimal.neighbor_image_eq",
+      "W402.EdgeMinimal.lost_neighbors_of_image",
+      "W402.EdgeMinimal.no_loss_outside_image"
+    ],
+    "CertifiedDeletion": [
+      "W402.EdgeMinimal.delete_certified_pattern"
     ]
   }
 }
