@@ -7,7 +7,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-worker, formal, original, dest = map(lambda p: Path(p).resolve(), sys.argv[1:])
+worker, formal, original, dest = map(lambda p: Path(p).resolve(), sys.argv[1:5])
+scope = sys.argv[5] if len(sys.argv) > 5 else 'harmonic'
+assert scope in {'harmonic', 'rulers'}
 dest.mkdir(parents=True, exist_ok=True)
 out = dest / "oleans"
 out.mkdir(exist_ok=True)
@@ -30,12 +32,35 @@ paths.extend(p / ".lake/build/lib/lean" for p in sorted((formal / ".lake/package
 env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths)), LEAN_NUM_THREADS="1")
 steps = []
 record = {"source": os.environ["GITHUB_SHA"], "workflow_run": os.environ["GITHUB_RUN_ID"], "pins": pins,
-          "lean": version, "steps": steps, "scope": "Erdős 30 Sidon doubling-loss research theorem",
+          "lean": version, "steps": steps, "scope": scope,
           "full_prize_proved": False, "outcome": "running"}
 axiom_names = {"propext", "Classical.choice", "Quot.sound"}
 roots = ["HarmonicDoubling", "SingerBoundary", "CyclicBoundary", "BoseChowlaField", "CanonicalLindstrom",
          "SidonDoublingLoss", "HarmonicGuard"]
 worker_modules = {"HarmonicDoubling", "SidonDoublingLoss", "HarmonicGuard"}
+guard = "HarmonicGuard"
+audit_prefix = "W866.HarmonicDoubling."
+audit_names = ["telescope", "orbit_at_scale", "orbit_contribution", "finite_prime_mass",
+               "not_summable_lossRate", "sidon_doubling_losses", "sidon_finite_prime_mass"]
+if scope == "rulers":
+    worker = worker / "rulers"
+    inputs = inputs / "prime-row-stress"
+    guard = "CropGuard"
+    audit_prefix = "W866.SidonCrops."
+    audit_names = ["checks_sound", "all_sizes", "shifted_sidon_bound", "continued_sidon_bound"]
+    roots = (["SortedSidonCertificate", "RowSidonCertificate", "CropBounds"] +
+             sorted(p.stem for p in worker.glob("Rulers*.lean")) +
+             sorted(p.stem for p in worker.glob("CropRange*.lean")) + ["CertifiedIntervals", guard])
+    worker_modules = set(roots[2:])
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("render_rulers", worker / "render_rulers.py")
+    renderer = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(renderer)
+    rendered = renderer.render(json.loads((worker / "explicit-rulers.json").read_bytes()))
+    assert set(rendered) == worker_modules - {"CropBounds", guard}
+    for name, contents in rendered.items():
+        assert (worker / (name + ".lean")).read_text() == contents, name
+    subprocess.run(["node", str(worker / "replay-rulers.mjs"), str(worker / "explicit-rulers.json")], check=True)
 for mod in roots:
     path = (worker if mod in worker_modules else inputs) / (mod + ".lean")
     cmd = [lean, "-j1", "-M6144", "--root=" + str(path.parent), "-o", str(out / (mod + ".olean")), str(path)]
@@ -49,10 +74,9 @@ for mod in roots:
     ok = proc.returncode == 0 and not re.search(r"(?:warning|error):", proc.stdout, re.I)
     if ok:
         step["olean_sha256"] = digest(out / (mod + ".olean"))
-    if mod == "HarmonicGuard" and ok:
+    if mod == guard and ok:
         audits = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", proc.stdout)
-        required = {"W866.HarmonicDoubling." + x for x in
-                    ["telescope", "orbit_at_scale", "orbit_contribution", "finite_prime_mass", "not_summable_lossRate", "sidon_doubling_losses", "sidon_finite_prime_mass"]}
+        required = {audit_prefix + name for name in audit_names}
         ok = {name for name, _ in audits} == required and all(
             {x.strip() for x in ax.split(",")} <= axiom_names for _, ax in audits)
         step["axioms"] = audits

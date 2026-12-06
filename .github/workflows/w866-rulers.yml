@@ -1,0 +1,16 @@
+name: W866 explicit Sidon interval certificates
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w866]
+    paths:
+      - '.github/workflows/w866-rulers.yml'
+      - 'research/math-fleet/workers/w866/rulers/**'
+      - 'research/math-fleet/workers/w866/verify.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/w866-harmonic.yml
+    with:
+      scope: rulers

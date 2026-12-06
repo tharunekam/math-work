@@ -1,4 +1,4 @@
-name: W866 Erdős 30 harmonic doubling loss
+name: W866 Erdős 30 research kernel
 on:
   push:
     branches: [research/math-fleet/w866]
@@ -7,11 +7,16 @@ on:
       - 'research/math-fleet/workers/w866/*.lean'
       - 'research/math-fleet/workers/w866/verify.py'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      scope:
+        type: string
+        default: harmonic
 permissions:
   contents: read
 jobs:
   research-kernel:
-    runs-on: ubuntu-22.04
+    runs-on: ${{ inputs.scope == 'rulers' && 'ubuntu-24.04' || 'ubuntu-22.04' }}
     timeout-minutes: 60
     steps:
       - name: Check out the worker
@@ -46,13 +51,13 @@ jobs:
           set -euo pipefail
           lake exe cache get
           lake build FormalConjectures/ErdosProblems/30.lean
-      - name: Compile and audit the harmonic loss theorem
-        run: python3 worker/research/math-fleet/workers/w866/verify.py worker/research/math-fleet/workers/w866/ formal predecessor results
+      - name: Compile and audit the mathematical declarations
+        run: python3 worker/research/math-fleet/workers/w866/verify.py worker/research/math-fleet/workers/w866/ formal predecessor results ${{ inputs.scope == 'rulers' && 'rulers' || 'harmonic' }}
       - name: Save compiler logs and exact receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w866-harmonic-${{ github.run_id }}
+          name: w866-research-${{ github.run_id }}
           path: |
             results/*.json
             results/*.log
