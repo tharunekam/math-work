@@ -106,4 +106,80 @@ theorem prod_card_le_two_pow_of_disjoint_bits {ι α β : Type*} [DecidableEq β
     _ = 2 ^ (∑ j ∈ J, (S j).card) := Finset.prod_pow_eq_pow_sum J _ 2
     _ ≤ 2 ^ U.card := Nat.pow_le_pow_right (by decide) (by rwa [← Finset.card_biUnion hdis])
 
+/-- The finite set of 2-adic valuations attained by positive differences in `A`. -/
+def differenceSpectrum (A : Finset ℕ) : Finset ℕ :=
+  A.biUnion fun x => (A.filter (fun y => x < y)).image (fun y => padicValNat 2 (y - x))
+
+/-- Every finite set of naturals injects into the bits indexed by its difference spectrum. -/
+theorem card_le_two_pow_differenceSpectrum (A : Finset ℕ) :
+    A.card ≤ 2 ^ (differenceSpectrum A).card := by
+  apply card_le_two_pow_of_difference_valuations
+  intro x hx y hy hxy
+  exact Finset.mem_biUnion.mpr ⟨x, hx, Finset.mem_image.mpr ⟨y,
+    Finset.mem_filter.mpr ⟨hy, hxy⟩, rfl⟩⟩
+
+/-- A block of diameter less than `2 ^ m` uses only the `m` lowest valuations. -/
+theorem differenceSpectrum_subset_range (A : Finset ℕ) (m : ℕ)
+    (hwidth : ∀ x ∈ A, ∀ y ∈ A, x < y → y - x < 2 ^ m) :
+    differenceSpectrum A ⊆ Finset.range m := by
+  intro i hi
+  obtain ⟨x, hx, himg⟩ := Finset.mem_biUnion.mp hi
+  obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp himg
+  obtain ⟨hyA, hxy⟩ := Finset.mem_filter.mp hy
+  have hp : 0 < y - x := Nat.sub_pos_of_lt hxy
+  have hd : 2 ^ padicValNat 2 (y - x) ∣ y - x :=
+    (padicValNat_dvd_iff_le_of_ne_one (by decide : (2 : ℕ) ≠ 1) hp.ne').2 le_rfl
+  apply Finset.mem_range.mpr
+  by_contra! hle
+  exact (not_le_of_gt (hwidth x hx y hyA hxy))
+    ((Nat.pow_le_pow_right Nat.zero_lt_two hle).trans (Nat.le_of_dvd hp hd))
+
+private theorem sum_mem_indicator {κ : Type*} (u : Finset κ) (p : κ → Prop)
+    [DecidablePred p] : (∑ i ∈ u, if p i then (1 : ℕ) else 0) = (u.filter p).card := by
+  rw [← Finset.sum_filter (s := u) p (fun _ => (1 : ℕ))]
+  simp
+
+/-- Double count the incidences `(j,i)` with `j ∈ J` and `i ∈ S j`.
+Different blocks may have identical spectra. -/
+theorem sum_card_le_of_bounded_bit_multiplicity {ι β : Type*} [DecidableEq β]
+    (J : Finset ι) (U : Finset β) (S : ι → Finset β) (L : ℕ)
+    (hsub : ∀ j ∈ J, S j ⊆ U)
+    (hcap : ∀ i ∈ U, (J.filter (fun j => i ∈ S j)).card ≤ L) :
+    (∑ j ∈ J, (S j).card) ≤ L * U.card := by
+  classical
+  have row (j : ι) (hj : j ∈ J) :
+      (S j).card = ∑ i ∈ U, if i ∈ S j then (1 : ℕ) else 0 := by
+    rw [sum_mem_indicator]
+    have he : U.filter (fun i => i ∈ S j) = S j := by
+      ext i
+      simp only [Finset.mem_filter]
+      exact ⟨And.right, fun hi => ⟨hsub j hj hi, hi⟩⟩
+    rw [he]
+  calc
+    (∑ j ∈ J, (S j).card) = ∑ j ∈ J, ∑ i ∈ U, if i ∈ S j then (1 : ℕ) else 0 :=
+      Finset.sum_congr rfl row
+    _ = ∑ i ∈ U, ∑ j ∈ J, if i ∈ S j then (1 : ℕ) else 0 := Finset.sum_comm
+    _ ≤ ∑ _i ∈ U, L := by
+      apply Finset.sum_le_sum
+      intro i hi
+      rw [sum_mem_indicator]
+      exact hcap i hi
+    _ = L * U.card := by simp [Nat.mul_comm]
+
+/-- Product bound for natural-number blocks whose valuations each occur at most `L` times. -/
+theorem prod_card_le_two_pow_of_valuation_budget {ι : Type*} (J : Finset ι)
+    (A : ι → Finset ℕ) (m L : ℕ)
+    (hwidth : ∀ j ∈ J, ∀ x ∈ A j, ∀ y ∈ A j, x < y → y - x < 2 ^ m)
+    (hcap : ∀ t < m, (J.filter (fun j => t ∈ differenceSpectrum (A j))).card ≤ L) :
+    (∏ j ∈ J, (A j).card) ≤ 2 ^ (L * m) := by
+  have hsum := sum_card_le_of_bounded_bit_multiplicity J (Finset.range m)
+    (fun j => differenceSpectrum (A j)) L
+    (fun j hj => differenceSpectrum_subset_range (A j) m (hwidth j hj))
+    (fun t ht => hcap t (Finset.mem_range.mp ht))
+  calc
+    (∏ j ∈ J, (A j).card) ≤ ∏ j ∈ J, 2 ^ (differenceSpectrum (A j)).card :=
+      Finset.prod_le_prod' (fun j _ => card_le_two_pow_differenceSpectrum (A j))
+    _ = 2 ^ (∑ j ∈ J, (differenceSpectrum (A j)).card) := Finset.prod_pow_eq_pow_sum J _ 2
+    _ ≤ 2 ^ (L * m) := Nat.pow_le_pow_right (by decide) (by simpa using hsum)
+
 end SidonPacking
