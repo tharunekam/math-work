@@ -1,0 +1,9 @@
+# Thirteen-point E172 roster below thirty blank pairs
+
+The native search reconstructs every tetrahedron-free thirteen-point ordinary class of size 172 admitting an orientation with at most sixteen nonfork holes and at most thirty blank pairs. Every restriction inherits both upper bounds. The ordinary maximum-deletion bound at order twelve gives the input sizes 133–136. The preceding stages rebuild the high ordinary rosters from five points and enumerate all new E100/11 and E133/12 classes.
+
+All 229,656 parent types produced 5,234,731 labelled E172 children in 2,387,606,544 ordinary search nodes. Exactly 1,045,553 labels passed the direction predicate. Isomorphism comparison on all triples produced 156,674 types. None admits a direction assignment with at most fourteen holes and thirty blank pairs. Exactly 11,985 admit fifteen holes. The canonical ordinary rosters are included as compressed data. The normalized E172/H16 roster SHA-256 is ac2cf5ba652dd906422907cc0717c04f109153e5308f4aa80a66bcba960bf572.
+
+Run `JOBS=3 python3 -u verify.py` with a C/C++ toolchain, Node and Python. The replay compares each raw and retained batch SHA-256, both normalized rosters and the threshold-census logs. The full checked lower-order replay receipt at tree 6522811467fb513fa9875a4127de09e30f1e1f8e has blob f84de1dcea2753727321152bb6091cb14417a452.
+
+The separate high-ordinary packet db79d58acc07496716d512c46ecf2a182a0a2550 excludes every E173 or greater thirteen-point class even without a blank restriction at hole budget fourteen. Combining the two results, every thirteen-point restriction with at most fourteen holes and thirty blank pairs has at most 171 ordinary triples. Repeated single-deletion counting gives caps 217, 271 and 333 on fourteen, fifteen and sixteen vertices with those same hereditary budgets.
