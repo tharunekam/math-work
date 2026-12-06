@@ -161,6 +161,54 @@ def optional_box(it, plan):
         if packet.exists():packet.unlink()
     return out
 
+def restore_predecessor(it, plan, box):
+    donor = plan['prior_attempt']
+    run = it.api('/actions/runs/'+str(donor['run']))
+    assert (run['head_sha'],run['path'],run['status'],run['conclusion'],run['run_attempt']) == (
+        donor['head'],donor['workflow'],'completed','failure',1)
+    candidates = [a for a in it.artifacts(run['id']) if a['id']==donor['artifact'] and not a['expired']]
+    assert len(candidates)==1
+    art=candidates[0]
+    assert (art['name'],art['digest'],art['size_in_bytes'])==(donor['name'],'sha256:'+donor['sha256'],donor['bytes'])
+    packet=OUT/'original-real-minima.zip'
+    it.get_zip(art,packet)
+    assert sha(packet.read_bytes())==donor['sha256']
+    verified={}
+    originals={}
+    with zipfile.ZipFile(packet) as z:
+        assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
+        state=json.loads(z.read('module-status.json'))
+        assert set(state['accepted'])=={'BoxPolicy','BoxEndpoint','RegularEdgeBound','CyclicFibreKernel'}
+        roots={name for name,val in state['errors'].items() if 'diagnostic' in val}
+        assert roots=={'RegularPolicyData','BalancedFiveCollapse'}
+        for name in roots:
+            raw=z.read(name+'.log')
+            (OUT/('previous-'+name+'.log')).write_bytes(raw)
+            print('ORIGINAL_SOURCE_DIAGNOSTICS',name,raw.decode(),flush=True)
+        table={m['name']:m for m in plan['modules']}
+        for name,row in state['accepted'].items():
+            spec=table[name]
+            raw=z.read(name+'.lean');binary=z.read(name+'.olean')
+            assert raw==(SOURCE/spec['source']).read_bytes() and sha(raw)==spec['sha256']
+            if 'reused_original' in row:
+                assert name in box and row['reused_original']==box[name]
+                assert sha(binary)==box[name]['object_sha256']
+            else:
+                body=check_object(z,name,row,spec['sha256'],spec['theorems'],False)
+                assert body['object_sha256']==sha(binary)
+                for ext in ('.json','.log'):
+                    (OUT/(name+ext)).write_bytes(z.read(name+ext))
+            originals[name]=row
+            verified[name]={'object_sha256':sha(binary),'source_sha256':sha(raw)}
+            (OUT/(name+'.olean')).write_bytes(binary)
+            for ext in ('.olean.private','.olean.server','.ir'):
+                if name+ext in z.namelist():
+                    (FORMAL/(name+ext)).write_bytes(z.read(name+ext))
+                    (OUT/(name+ext)).write_bytes(z.read(name+ext))
+    record('previous-native-objects.json',{'original':donor,'verified':verified})
+    print('REUSED_PHYSICAL_NATIVE',json.dumps(verified,sort_keys=True),flush=True)
+    return originals
+
 def main():
     OUT.mkdir(exist_ok=True)
     marker=read(ROOT/'trigger'/WORKER/'notes/vega-uniform/regular-center/real-native-request.json')
@@ -198,7 +246,8 @@ def main():
     numerical=subprocess.check_output(['node',program,HERE/'RegularCenterKernel.lean',SOURCE/'notes/c00-sharpness/C00PrimitiveGuard.lean'])
     assert json.loads(numerical)==plan['numeric']
     (OUT/'real-policy-integer-control.json').write_bytes(numerical)
-    reused=optional_box(it,plan)
+    boxes=optional_box(it,plan)
+    reused=restore_predecessor(it,plan,boxes)
     imports={i for m in plan['modules'] for i in m['imports']}
     for name in plan['restored']:
         code=(FORMAL/(name+'.lean')).read_text()
@@ -212,7 +261,7 @@ def main():
         if missing:
             errors[name]={'missing_predecessors':missing}
         elif name in reused:
-            accepted[name]={'reused_original':reused[name]}
+            accepted[name]=reused[name]
             shutil.copyfile(FORMAL/(name+'.olean'),OUT/(name+'.olean'))
         else:
             shutil.copyfile(SOURCE/m['source'],FORMAL/(name+'.lean'))
@@ -222,6 +271,8 @@ def main():
             except (AssertionError,OSError,ValueError,RuntimeError,subprocess.SubprocessError) as exc:
                 errors[name]={'diagnostic':repr(exc)}
                 print(name,errors[name],flush=True)
+                diagnostic=OUT/(name+'.log')
+                if diagnostic.exists(): print('COMPLETE_NATIVE_DIAGNOSTIC',name,diagnostic.read_text(),flush=True)
         record('module-status.json',{'accepted':accepted,'errors':errors})
         for group,target in plan['targets'].items():
             if target not in m['theorems']:continue
@@ -233,6 +284,9 @@ def main():
                 'supplemented_mathlib':supplements,'modules':{m['name']:accepted[m['name']] for m in ordered
                     if m['group']==group and m['name'] in accepted},'errors':{m['name']:errors[m['name']] for m in ordered
                     if m['group']==group and m['name'] in errors}})
+    for group in plan['targets']:
+        verdict=read(OUT/(group+'-verdict.json'))
+        print('ORIGINAL_PHYSICAL_VERDICT',group,json.dumps(verdict,sort_keys=True),flush=True)
     assert all(read(OUT/(group+'-verdict.json'))['verified'] for group in plan['targets']),errors
 
 if __name__=='__main__':

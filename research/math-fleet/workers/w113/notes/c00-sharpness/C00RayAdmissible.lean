@@ -94,7 +94,7 @@ theorem pairs_strict (e : ℝ) (he : 0<e) (he1 : e≤1) (i : Fin 5) :
   have one : 0 ≤ (1-e)/5 := by linarith
   calc
     _ ≤ ((1-e)/5)*1 + ((2 : ℕ) : ℝ)*(e/13) :=
-      add_le_add_right (mul_le_mul_of_nonneg_left hc one) _
+      add_le_add (mul_le_mul_of_nonneg_left hc one) (le_refl _)
     _ < 11/50 := by norm_num <;> linarith
 
 theorem admissible (e : ℝ) (he : 0<e) (he1 : e≤1) : Admissible (ray e) := by
