@@ -64,7 +64,7 @@ modules = [
   {
     "name": "IndexedPairs",
     "path": "research/math-fleet/workers/w854/rank/meissel/IndexedPairs.lean",
-    "blob": "e8b2eb717ec20f3c77a188ed509900ee3047cf7a"
+    "blob": "2bfa6656475eb14f829747eec7662b39921833b6"
   },
   {
     "name": "IndexedTable",
@@ -79,7 +79,7 @@ modules = [
   {
     "name": "CompactBands",
     "path": "research/math-fleet/workers/w854/rank/compact/CompactBands.lean",
-    "blob": "bbc8f91847a0fbd1b2a5e134bd6ef6075f303923"
+    "blob": "2faf217f23e489f82d722538f0313250a0b03c51"
   },
   {
     "name": "WideRanks",
