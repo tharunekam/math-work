@@ -58,33 +58,52 @@ theorem hits_iff (v : List Int) (r : List Nat) : hits v r=true ↔ Occurs v r :=
   · rintro ⟨q,len,sub,order,eq⟩
     exact List.any_eq_true.mpr ⟨q,(selected _ _ _).mpr ⟨len,sub,order⟩,decide_eq_true eq⟩
 
-def examples : List (List Int × List Nat) := [
+def batch1 : List (List Int × List Nat) := [
   ([1,-3,2],[0,41482,62223]),
   ([1,-2,1],[0,20260,40520]),
-  ([2,-3,1],[0,20663,61989]),
+  ([2,-3,1],[0,20663,61989])]
+
+def batch2 : List (List Int × List Nat) := [
   ([-1,2,-2,1],[0,846,21087,40482]),
   ([1,-3,1,1],[0,20448,20923,40421]),
-  ([1,-2,-1,2],[0,40836,41502,61587]),
+  ([1,-2,-1,2],[0,40836,41502,61587])]
+
+def batch3 : List (List Int × List Nat) := [
   ([1,-1,-2,2],[0,41448,41638,62362]),
   ([1,-1,-1,1],[0,20478,21279,41757]),
-  ([1,1,-3,1],[0,20136,21027,42945]),
+  ([1,1,-3,1],[0,20136,21027,42945])]
+
+def batch4 : List (List Int × List Nat) := [
   ([2,-2,-1,1],[0,20530,20983,62043]),
   ([2,-1,-2,1],[0,20884,21427,63738]),
-  ([-1,1,1,-2,1],[0,462,575,21231,41425]),
+  ([-1,1,1,-2,1],[0,462,575,21231,41425])]
+
+def batch5 : List (List Int × List Nat) := [
   ([-1,2,-1,-1,1],[0,739,20965,21146,40633]),
   ([1,-2,-1,1,1],[0,20892,21219,22121,40882]),
-  ([1,-2,1,-1,1],[0,20729,21465,21612,41605]),
+  ([1,-2,1,-1,1],[0,20729,21465,21612,41605])]
+
+def batch6 : List (List Int × List Nat) := [
   ([1,-1,-2,1,1],[0,20170,20511,21283,39909]),
   ([1,-1,-1,-1,2],[0,41230,42698,43852,63890]),
-  ([1,-1,1,-2,1],[0,20360,20403,21333,42623]),
+  ([1,-1,1,-2,1],[0,20360,20403,21333,42623])]
+
+def batch7 : List (List Int × List Nat) := [
   ([1,1,-2,-1,1],[0,20317,20377,21056,41493]),
   ([1,1,-1,-2,1],[0,20118,20415,20687,41671]),
-  ([2,-1,-1,-1,1],[0,20683,21117,21746,63546]),
+  ([2,-1,-1,-1,1],[0,20683,21117,21746,63546])]
+
+def batch8 : List (List Int × List Nat) := [
   ([-1,1,1,-1,-1,1],[0,748,1203,21289,21922,41260]),
   ([1,-1,-1,-1,1,1],[0,20752,21451,21533,22362,41374]),
-  ([1,-1,-1,1,-1,1],[0,20540,21083,21521,22146,42248]),
+  ([1,-1,-1,1,-1,1],[0,20540,21083,21521,22146,42248])]
+
+def batch9 : List (List Int × List Nat) := [
   ([1,-1,1,-1,-1,1],[0,20552,21259,21781,22306,43380]),
   ([1,1,-1,-1,-1,1],[0,20004,20923,21297,21674,43890])]
+
+def examples : List (List Int × List Nat) :=
+  batch1 ++ batch2 ++ batch3 ++ batch4 ++ batch5 ++ batch6 ++ batch7 ++ batch8 ++ batch9
 
 def catalogue : List (List Int) := examples.map Prod.fst
 
@@ -95,7 +114,19 @@ def isolates (e : List Int × List Nat) : Bool :=
 set_option maxRecDepth 65536
 set_option maxHeartbeats 20000000
 
-theorem all_isolate : examples.all isolates=true := by decide +kernel
+private theorem checked1 : batch1.all isolates=true := by decide +kernel
+private theorem checked2 : batch2.all isolates=true := by decide +kernel
+private theorem checked3 : batch3.all isolates=true := by decide +kernel
+private theorem checked4 : batch4.all isolates=true := by decide +kernel
+private theorem checked5 : batch5.all isolates=true := by decide +kernel
+private theorem checked6 : batch6.all isolates=true := by decide +kernel
+private theorem checked7 : batch7.all isolates=true := by decide +kernel
+private theorem checked8 : batch8.all isolates=true := by decide +kernel
+private theorem checked9 : batch9.all isolates=true := by decide +kernel
+
+theorem all_isolate : examples.all isolates=true := by
+  simp only [examples,List.all_append,checked1,checked2,checked3,checked4,checked5,checked6,checked7,checked8,checked9,Bool.true_and]
+
 
 theorem count : catalogue.length=26 ∧ catalogue.Nodup := by decide +kernel
 
@@ -110,7 +141,7 @@ theorem irredundant (v : List Int) (vs : v∈catalogue) :
   intro w hw
   have eq := of_decide_eq_true (List.all_eq_true.mp ok.2 w hw)
   rw [←hits_iff,eq]
-  exact decide_eq_true_eq
+  exact decide_eq_true_iff
 
 end Erdos41.AbsolutePatternWitnesses
 #print axioms Erdos41.AbsolutePatternWitnesses.hits_iff
