@@ -1,0 +1,63 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "90ee247846aa33f0f9f9a183ba76db900055dfdd",
+  "source_commit": "cd3a2d8ebd524b9be06240e97ced9f77a4a79819",
+  "run_id": "47550032961",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyLocalizedPuncturePools",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/LocalizedPuncturePools.lean",
+      "sha256": "946c35c95a9b5984e1992654894438b92308e16e530250d81e404f848dbe24d2",
+      "bytes": 16193,
+      "axiom_audit": {
+        "Erdos165.LocalizedPuncturePools.localized_bad_union": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.LocalizedPuncturePools.localized_pool_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.LocalizedPuncturePools.localized_full_deficit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.LocalizedPuncturePools.reserve_side_avoidance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyLocalizedPuncturePools.olean",
+        "RamseyLocalizedPuncturePools.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 0,
+  "compiler_log_sha256": "dae4106db5b986dea93bfe4001bc689643a46498b4c5bf7c91daede8c7bbc097"
+}
