@@ -8,31 +8,29 @@ namespace MathFleet.W845.Seventh
 
 private abbrev RowState := List ℤ × List ℤ
 
-private def dotProduct : List ℤ → List ℤ → ℤ
-  | a :: as, g :: gs => a * g + dotProduct as gs
-  | _, _ => 0
+private abbrev dotProduct (a g : List ℤ) : ℤ :=
+  (List.zipWith (fun x y => x * y) a g).sum
 
-private def nextGhost (s : RowState) (b : Bool) : ℤ :=
+private abbrev nextGhost (s : RowState) (b : Bool) : ℤ :=
   let sign : ℤ := if b then 1 else -1
   ((s.1.length + 1 : ℕ) : ℤ) * sign - dotProduct s.1 s.2
 
-private def advance (s : RowState) (b : Bool) : RowState :=
+private abbrev advance (s : RowState) (b : Bool) : RowState :=
   ((if b then (1 : ℤ) else -1) :: s.1, s.2 ++ [nextGhost s b])
 
-private def row : List Bool → RowState
-  | [] => ([], [])
-  | b :: w => advance (row w) b
+private abbrev row (w : List Bool) : RowState :=
+  w.foldr (fun b t => advance t b) ([], [])
 
-private def permitted (s : RowState) : Bool :=
+private abbrev permitted (s : RowState) : Bool :=
   let n := s.1.length
   let g := s.2.getLastD 0
   if n == 1 || n == 7 || n == 11 || n == 13 then g == 1
   else if n == 17 then g == -33 || g == 1 || g == 35
   else true
 
-private def compatible : List Bool → Bool
-  | [] => true
-  | b :: w => compatible w && permitted (advance (row w) b)
+private abbrev compatible (w : List Bool) : Bool :=
+  List.rec (motive := fun _ => Bool) true
+    (fun b tail ok => ok && permitted (advance (row tail) b)) w
 
 private def reachable : ℕ → List RowState
   | 0 => [([], [])]
