@@ -2,9 +2,10 @@
 
 // Complete DFS for a specified set of movable rectangles. The first uncovered
 // cell in row-major order must be the top-left corner of the tile covering it.
-function exactRepair(side, labels, fixed) {
-  const words = Math.ceil(side / 32), cells = new Uint32Array(side * words);
-  const byLabel = new Set(labels), used = new Set(), placed = [];
+function prepareRepair(side, labels, original) {
+  const words = Math.ceil(side / 32);
+  let cells = new Uint32Array(side * words);
+  const byLabel = new Set(labels), used = new Set();
   for (let y = 0; y < side; y++)
     for (let x = 0; x < side; x++) cells[y * words + (x >>> 5)] |= 1 << (x & 31);
   const masks = new Map();
@@ -33,39 +34,54 @@ function exactRepair(side, labels, fixed) {
   }
   if (byLabel.size !== labels.length || labels.reduce((a, k) => a + k * (k + 1), 0) !== side * side)
     throw Error("Invalid label inventory");
-  for (const r of fixed) {
+  for (const r of original) {
     const {k, x, y, width, height} = r;
     if (!byLabel.has(k) || used.has(k) || Math.min(width, height) !== k || Math.max(width, height) !== k + 1 ||
         !fits(x, y, width, height)) throw Error("Invalid fixed tile");
     used.add(k); flip(x, y, width, height);
   }
-  const remaining = labels.filter(k => !used.has(k)).sort((a, b) => b - a);
-  if (remaining.length > 30) throw Error("Local repair has more than 30 movable labels");
-  let nodes = 0;
-  function search(unused, start) {
-    nodes++;
-    let index = start;
-    while (index < cells.length && cells[index] === 0) index++;
-    if (index === cells.length) return unused === 0;
-    if (unused === 0) return false;
-    const x = 32 * (index % words) + 31 - Math.clz32(cells[index] & -cells[index]);
-    const y = Math.floor(index / words);
-    for (let bits = unused; bits; bits &= bits - 1) {
-      const b = bits & -bits, k = remaining[31 - Math.clz32(b)];
-      for (let rot = 0; rot < 2; rot++) {
-        const width = k + rot, height = k + 1 - rot;
-        if (!fits(x, y, width, height)) continue;
-        flip(x, y, width, height);
-        placed.push({k, x, y, width, height});
-        if (search(unused ^ b, index)) return true;
-        placed.pop();
-        flip(x, y, width, height);
-      }
+  const initialFree = cells;
+  const byOriginal = new Map(original.map(p => [p.k, p]));
+  return function searchSubset(removed) {
+    cells = initialFree.slice();
+    for (const k of removed) {
+      const p = byOriginal.get(k);
+      if (!p) throw Error("Unknown movable label " + k);
+      flip(p.x, p.y, p.width, p.height);
     }
-    return false;
-  }
-  const ok = search(2 ** remaining.length - 1, 0);
-  return {nodes, witness: ok ? [...fixed, ...placed] : null};
+    const placed = [];
+    const remaining = labels.filter(k => !used.has(k) || removed.has(k)).sort((a, b) => b - a);
+    if (remaining.length > 30) throw Error("Local repair has more than 30 movable labels");
+    let nodes = 0;
+    function search(unused, start) {
+      nodes++;
+      let index = start;
+      while (index < cells.length && cells[index] === 0) index++;
+      if (index === cells.length) return unused === 0;
+      if (unused === 0) return false;
+      const x = 32 * (index % words) + 31 - Math.clz32(cells[index] & -cells[index]);
+      const y = Math.floor(index / words);
+      for (let bits = unused; bits; bits &= bits - 1) {
+        const b = bits & -bits, k = remaining[31 - Math.clz32(b)];
+        for (let rot = 0; rot < 2; rot++) {
+          const width = k + rot, height = k + 1 - rot;
+          if (!fits(x, y, width, height)) continue;
+          flip(x, y, width, height);
+          placed.push({k, x, y, width, height});
+          if (search(unused ^ b, index)) return true;
+          placed.pop();
+          flip(x, y, width, height);
+        }
+      }
+      return false;
+    }
+    const ok = search(2 ** remaining.length - 1, 0);
+    return {nodes, witness: ok ? [...original.filter(p => !removed.has(p.k)), ...placed] : null};
+  };
+}
+
+function exactRepair(side, labels, fixed) {
+  return prepareRepair(side, labels, fixed)(new Set());
 }
 
 function choose(n, r) {
@@ -94,13 +110,14 @@ function enumerate(row, audit, radius) {
     for (const c of cover) if (c & one) best = Math.min(best, 1 + need(g & ~c));
     return minimum[g] = best;
   }
+  const solve = prepareRepair(row.side, row.tiles, original);
   const removed = new Set(), possible = choose(original.length, radius);
   let tested = 0, nodes = 0, witness = null, chosen = null;
   function visit(start, left, uncovered) {
     if ((uncovered & ~suffix[start]) || need(uncovered) > left) return false;
     if (!left) {
       tested++;
-      const r = exactRepair(row.side, row.tiles, original.filter(p => !removed.has(p.k)));
+      const r = solve(removed);
       nodes += r.nodes;
       if (r.witness) {
         chosen = [...removed]; witness = r.witness; return true;
