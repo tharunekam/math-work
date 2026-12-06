@@ -47,17 +47,20 @@ let lastWidthTables = null;
 // Reflections within the squares make the largest rectangle vertical. Board interchange
 // puts this domino in the first square. Its coordinates remain unrestricted.
 export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind = "domino",
-    firstRowStart = 0, firstRowCount = Infinity) {
+    firstRowStart = 0, firstRowCount = Infinity, singleRectangle = false) {
   if (!Number.isSafeInteger(firstRowStart) || firstRowStart < 0 ||
       (firstRowCount !== Infinity && (!Number.isSafeInteger(firstRowCount) || firstRowCount < 0)) ||
       (firstRowCount !== Infinity && !Number.isSafeInteger(firstRowStart + firstRowCount))) {
     throw new Error("Expected a nonnegative, safely indexed first-row range");
   }
   const firstRowLimit = firstRowStart + firstRowCount;
-  if (!Number.isSafeInteger(width) || width < 2 || width % 2 ||
-      (height !== width && height !== 2 * width)) {
+  if (singleRectangle) {
+    if (!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1)
+      throw new Error("Expected positive integral rectangle dimensions");
+  } else if (!Number.isSafeInteger(width)||width<2||width%2||(height!==width&&height!==2*width)) {
     throw new Error("Expected one or two equal even-sided squares");
   }
+  const fixedLargest = !singleRectangle || width===height;
   if (tileKind !== "domino" && tileKind !== "oblong") throw new Error("Unknown rectangle family");
   const longSide = label => tileKind === "domino" ? 2 * label : label + 1;
   mask = String(mask).replace(/^0x/i, "").toLowerCase();
@@ -69,7 +72,8 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   if (labels.length > 40) throw new Error("The subset tables support at most 40 rectangles");
   const area = labels.reduce((total, label) => total + label * longSide(label), 0);
   if (!Number.isSafeInteger(area) || area !== width * height) throw new Error("Area mismatch");
-  if (labels.some(label => longSide(label) > width)) throw new Error("A rectangle is longer than a square side");
+  if (labels.some(k=>k>Math.min(width,height)||longSide(k)>Math.max(width,height)||
+      (!singleRectangle&&longSide(k)>width))) throw new Error("Tile exceeds the board dimensions");
   labels.reverse();
   const count = labels.length;
   const all = 2 ** count - 1;
@@ -81,7 +85,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   const ends = new Int32Array(height + 1);
   const schedule = [];
   const failedProfiles = new Set();
-  const twoBoards = height === 2 * width;
+  const twoBoards = !singleRectangle && height === 2 * width;
   let solution = null;
   let complete = 0;
   let geometryNodes = 0;
@@ -174,8 +178,8 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
       const later = firstRowCounts[index + 1];
       for (let gap = 0; gap <= width; gap++) {
         current[gap] = later[gap];
-        if (gap >= label) current[gap] += later[gap - label];
-        if (index > 0 && gap >= longer) current[gap] += later[gap - longer];
+        if (gap >= label && longer <= height) current[gap] += later[gap - label];
+        if ((!fixedLargest || index > 0) && gap >= longer && label <= height) current[gap] += later[gap - longer];
       }
     }
   }
@@ -227,7 +231,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
       const longer = longSide(label);
       const orientations = wideFirst ? [longer, label] : [label, longer];
       for (const tileWidth of orientations) {
-        if (tileWidth > gap || (index === 0 && tileWidth === longer)) continue;
+        if (tileWidth > gap || (fixedLargest && index === 0 && tileWidth === longer)) continue;
         const tileHeight = label + longer - tileWidth;
         if (y + tileHeight > height ||
             (twoBoards && y < width && y + tileHeight > width)) continue;
