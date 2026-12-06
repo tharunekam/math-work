@@ -36,40 +36,38 @@ def capped (m bound w : Nat) :=
   (List.range (2^m)).all (fun u => decide (count u.testBit 0 m ≤ bound) ||
     !(PackedFree.check (m+45) (u+2^m*w)))
 
-set_option maxHeartbeats 1400000 in
+private theorem count_mask_origin (s : Nat → Bool) (m : Nat) :
+    count s 0 m = count (mask s 0 m).testBit 0 m := by
+  apply count_agree
+  intro i _ inside
+  simpa only [Nat.zero_add] using (mask_testBit s 0 m i (by omega)).symm
+
+private theorem within_of_pass {u m limit : Nat} {ok : Bool}
+    (entry : (decide (count u.testBit 0 m ≤ limit) || !ok) = true)
+    (accepted : ok = true) : count u.testBit 0 m ≤ limit := by
+  cases value : decide (count u.testBit 0 m ≤ limit) with
+  | false =>
+      rw [value, accepted] at entry
+      exact Bool.noConfusion entry
+  | true => exact of_decide_eq_true value
+
 theorem apply_cap {s : Nat → Bool} {m bound w : Nat} (free : Free s (m+45))
     (high : mask s m 45 = w) (checked : capped m bound w = true) : count s 0 m ≤ bound := by
-  have ix := List.mem_range.mpr (mask_bounded s 0 m)
-  unfold capped at checked
-  have test := List.all_eq_true.mp checked (mask s 0 m) ix
+  have entry := List.all_eq_true.mp checked (mask s 0 m) (List.mem_range.mpr (mask_bounded s 0 m))
   have same := PrefixCatalogue.mask_append s 0 m 45
-  change mask s 0 (m+45) = mask s 0 m + 2^m * mask s m 45 at same
-  have allowed := passes free
-  rw [same,high] at allowed
-  rcases Bool.or_eq_true_iff.mp test with within | impossible
-  · have boundOn := of_decide_eq_true within
-    have equal : count s 0 m = count (mask s 0 m).testBit 0 m := by
-      apply count_agree
-      intro i _ hi
-      simpa only [Nat.zero_add] using (mask_testBit s 0 m i (by omega)).symm
-    omega
-  · simp [allowed] at impossible
+  simp only [Nat.zero_add, high] at same
+  have accepted := passes free
+  rw [same] at accepted
+  rw [count_mask_origin s m]
+  exact within_of_pass entry accepted
 
 def initial (m b : Nat) := (List.range (2^m)).all (fun u =>
   decide (count u.testBit 0 m ≤ b) || !(PackedFree.check m u))
 
-set_option maxHeartbeats 1400000 in
 theorem initial_upper {s : Nat → Bool} {m b : Nat} (free : Free s m) (ok : initial m b = true) :
     count s 0 m ≤ b := by
-  unfold initial at ok
-  have test := List.all_eq_true.mp ok (mask s 0 m) (List.mem_range.mpr (mask_bounded s 0 m))
-  rcases Bool.or_eq_true_iff.mp test with within | impossible
-  · have bound := of_decide_eq_true within
-    have equal : count s 0 m = count (mask s 0 m).testBit 0 m := by
-      apply count_agree
-      intro i _ hi
-      simpa only [Nat.zero_add] using (mask_testBit s 0 m i (by omega)).symm
-    omega
-  · simp [passes free] at impossible
+  have entry := List.all_eq_true.mp ok (mask s 0 m) (List.mem_range.mpr (mask_bounded s 0 m))
+  rw [count_mask_origin s m]
+  exact within_of_pass entry (passes free)
 
 end Erdos142Interval90.PackedWindow
