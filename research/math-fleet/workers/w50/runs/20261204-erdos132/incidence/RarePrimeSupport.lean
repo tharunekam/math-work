@@ -24,9 +24,9 @@ theorem incidence_bound (c : ℕ) (A : Finset Plane) (site : Plane → Quadratic
     (label : ℝ → ℤ)
     (metric : ∀ x ∈ A, ∀ y ∈ A, label (dist x y) = QuadraticLatticeHeight.normSq c (site x) (site y))
     (P : Finset ℕ) (eligible : ∀ p ∈ P, Eligible c p) (small : ∀ p ∈ P, p^2 < A.card) :
-    P.card ≤ ∑ d ∈ rareDistances A, (P.filter fun p => (p : ℤ)^2 ∣ label d).card := by
+    P.card ≤ ∑ d ∈ rareDistances A, (P.filter fun p : ℕ => (p : ℤ)^2 ∣ label d).card := by
   classical
-  let F (d : ℝ) := P.filter (fun p => (p : ℤ)^2 ∣ label d)
+  let F (d : ℝ) : Finset ℕ := P.filter (fun p : ℕ => (p : ℤ)^2 ∣ label d)
   have cover : P ⊆ (rareDistances A).biUnion F := by
     intro p hp
     obtain ⟨prime, residue, r, square, unit⟩ := eligible p hp
@@ -41,7 +41,7 @@ theorem count (c K : ℕ) (A : Finset Plane) (site : Plane → QuadraticLatticeH
     (P : Finset ℕ) (eligible : ∀ p ∈ P, Eligible c p) (small : ∀ p ∈ P, p^2 < A.card)
     (sparse : ∀ d ∈ rareDistances A, Sparse c K (label d)) :
     P.card ≤ K * (rareDistances A).card := calc
-  _ ≤ ∑ d ∈ rareDistances A, (P.filter fun p => (p : ℤ)^2 ∣ label d).card :=
+  _ ≤ ∑ d ∈ rareDistances A, (P.filter fun p : ℕ => (p : ℤ)^2 ∣ label d).card :=
     incidence_bound c A site label metric P eligible small
   _ ≤ ∑ _d ∈ rareDistances A, K := by
     apply sum_le_sum

@@ -44,7 +44,12 @@ theorem integral_model (A : Finset Plane) (c D : ℕ) (hc : 0<c) (two : 2≤A.ca
     have bound₂ := mul_le_mul bound₁ (height d hd).2 (height d hd).1.le
       (show (0:ℤ)≤(A.card:ℤ)*(A.card^D:ℕ) by positivity)
     change (4*(c:ℤ)*label (dist a b))*label d≤_
-    convert bound₂ using 1 <;> push_cast <;> rw [pow_succ,show 2*D=D+D by omega,pow_add] <;> ring
+    have powers : ((A.card : ℤ) * (A.card^D : ℕ)) * (A.card^D : ℕ) =
+        ((A.card^(2*D+1) : ℕ) : ℤ) := by
+      push_cast
+      rw [pow_succ, show 2*D = D+D by omega, pow_add]
+      ring
+    exact bound₂.trans_eq powers
 
 /-- The rational coordinates may have unbounded denominators. A common
 rational normalization makes all realized squared norms integers. The height

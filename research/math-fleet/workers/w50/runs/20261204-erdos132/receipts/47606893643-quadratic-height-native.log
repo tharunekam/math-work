@@ -1,0 +1,878 @@
+﻿2026-12-06T09:52:35.0591744Z Current runner version: '2.338.2'
+2026-12-06T09:52:35.0614853Z ##[group]Runner Image Provisioner
+2026-12-06T09:52:35.0615559Z Hosted Compute Agent
+2026-12-06T09:52:35.0616106Z Version: 20261111.635
+2026-12-06T09:52:35.0616631Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T09:52:35.0617260Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T09:52:35.0617822Z Worker ID: {9e7bc1a3-5551-43a4-8ccb-710210f1767c}
+2026-12-06T09:52:35.0618422Z Region: westus2
+2026-12-06T09:52:35.0618928Z Cloud: Azure
+2026-12-06T09:52:35.0619355Z ##[endgroup]
+2026-12-06T09:52:35.0620633Z ##[group]Operating System
+2026-12-06T09:52:35.0621205Z Microsoft Windows Server 2022
+2026-12-06T09:52:35.0621734Z 10.0.20348
+2026-12-06T09:52:35.0622201Z Datacenter
+2026-12-06T09:52:35.0622611Z ##[endgroup]
+2026-12-06T09:52:35.0623056Z ##[group]Runner Image
+2026-12-06T09:52:35.0623554Z Image: windows-2022
+2026-12-06T09:52:35.0624015Z Version: 20261129.381.1
+2026-12-06T09:52:35.0625958Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-06T09:52:35.0627348Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-06T09:52:35.0628162Z ##[endgroup]
+2026-12-06T09:52:35.0629128Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T09:52:35.0630968Z Contents: read
+2026-12-06T09:52:35.0631462Z Metadata: read
+2026-12-06T09:52:35.0631931Z ##[endgroup]
+2026-12-06T09:52:35.0633741Z Secret source: Actions
+2026-12-06T09:52:35.0634551Z Cache mode: write
+2026-12-06T09:52:35.0635122Z Prepare workflow directory
+2026-12-06T09:52:35.0993155Z Prepare all required actions
+2026-12-06T09:52:35.1093510Z Getting action download info
+2026-12-06T09:52:35.5001231Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T09:52:35.6150097Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T09:52:35.9201303Z Complete job name: lean
+2026-12-06T09:52:36.0794600Z ##[group]Run git config --global core.autocrlf false
+2026-12-06T09:52:36.0795510Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-06T09:52:36.0796132Z [36;1mgit config --global core.longpaths true[0m
+2026-12-06T09:52:36.0951281Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T09:52:36.0952243Z env:
+2026-12-06T09:52:36.0952621Z   PYTHONUTF8: 1
+2026-12-06T09:52:36.0953011Z ##[endgroup]
+2026-12-06T09:52:36.9473282Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T09:52:36.9474775Z with:
+2026-12-06T09:52:36.9475538Z   path: evidence
+2026-12-06T09:52:36.9476376Z   persist-credentials: false
+2026-12-06T09:52:36.9481548Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+research/math-fleet/workers/w50/runs/20261204-erdos132/rings
+research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+
+2026-12-06T09:52:36.9486802Z   repository: tharunekam/math-work
+2026-12-06T09:52:36.9494456Z   token: ***
+2026-12-06T09:52:36.9495214Z   ssh-strict: true
+2026-12-06T09:52:36.9495997Z   ssh-user: git
+2026-12-06T09:52:36.9496749Z   clean: true
+2026-12-06T09:52:36.9497552Z   sparse-checkout-cone-mode: true
+2026-12-06T09:52:36.9498538Z   fetch-depth: 1
+2026-12-06T09:52:36.9499301Z   fetch-tags: false
+2026-12-06T09:52:36.9500094Z   show-progress: true
+2026-12-06T09:52:36.9500884Z   lfs: false
+2026-12-06T09:52:36.9501610Z   submodules: false
+2026-12-06T09:52:36.9503246Z   set-safe-directory: true
+2026-12-06T09:52:36.9504236Z   allow-unsafe-pr-checkout: false
+2026-12-06T09:52:36.9505200Z env:
+2026-12-06T09:52:36.9505898Z   PYTHONUTF8: 1
+2026-12-06T09:52:36.9506640Z ##[endgroup]
+2026-12-06T09:52:37.0916448Z Syncing repository: tharunekam/math-work
+2026-12-06T09:52:37.0921831Z ##[group]Getting Git version info
+2026-12-06T09:52:37.0923108Z Working directory is 'D:\a\math-work\math-work\evidence'
+2026-12-06T09:52:37.1689593Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T09:52:37.1968600Z git version 2.56.1.windows.1
+2026-12-06T09:52:37.2006812Z ##[endgroup]
+2026-12-06T09:52:37.2019092Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\6d706db2-fc16-4d2a-8686-ea97e7115ced\.gitconfig'
+2026-12-06T09:52:37.2040178Z Temporarily overriding HOME='D:\a\_temp\6d706db2-fc16-4d2a-8686-ea97e7115ced' before making global git config changes
+2026-12-06T09:52:37.2050881Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T09:52:37.2053209Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-06T09:52:37.2336371Z ##[group]Initializing the repository
+2026-12-06T09:52:37.2345907Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\evidence
+2026-12-06T09:52:37.3108536Z Initialized empty Git repository in D:/a/math-work/math-work/evidence/.git/
+2026-12-06T09:52:37.3148488Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T09:52:37.3786755Z ##[endgroup]
+2026-12-06T09:52:37.3788875Z ##[group]Disabling automatic garbage collection
+2026-12-06T09:52:37.3791150Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T09:52:37.4076043Z ##[endgroup]
+2026-12-06T09:52:37.4077299Z ##[group]Setting up auth
+2026-12-06T09:52:37.4088679Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:52:37.4386836Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T09:52:38.7996389Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:52:38.8299361Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T09:52:39.2983446Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:52:39.3300861Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T09:52:39.8147953Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T09:52:39.8444612Z ##[endgroup]
+2026-12-06T09:52:39.8445486Z ##[group]Fetching the repository
+2026-12-06T09:52:39.8457884Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +6bb67e4c31d14812d77c063f362f875d56984c21:refs/remotes/origin/research/math-fleet/w50
+2026-12-06T09:52:40.7685916Z From https://github.com/tharunekam/math-work
+2026-12-06T09:52:40.7687073Z  * [new ref]         6bb67e4c31d14812d77c063f362f875d56984c21 -> origin/research/math-fleet/w50
+2026-12-06T09:52:40.7720565Z ##[endgroup]
+2026-12-06T09:52:40.7720967Z ##[group]Determining the checkout info
+2026-12-06T09:52:40.7723034Z ##[endgroup]
+2026-12-06T09:52:40.7723674Z ##[group]Setting up sparse checkout
+2026-12-06T09:52:40.7733810Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132/finite research/math-fleet/workers/w50/runs/20261204-erdos132/incidence research/math-fleet/workers/w50/runs/20261204-erdos132/lines research/math-fleet/workers/w50/runs/20261204-erdos132/rings research/math-fleet/workers/w50/runs/20261204-erdos132/diameter research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+2026-12-06T09:52:40.8192234Z ##[endgroup]
+2026-12-06T09:52:40.8192677Z ##[group]Checking out the ref
+2026-12-06T09:52:40.8202637Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B research/math-fleet/w50 refs/remotes/origin/research/math-fleet/w50
+2026-12-06T09:52:41.3517455Z Switched to a new branch 'research/math-fleet/w50'
+2026-12-06T09:52:41.3583897Z branch 'research/math-fleet/w50' set up to track 'origin/research/math-fleet/w50'.
+2026-12-06T09:52:41.3625460Z ##[endgroup]
+2026-12-06T09:52:41.4060653Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T09:52:41.4336756Z 6bb67e4c31d14812d77c063f362f875d56984c21
+2026-12-06T09:52:41.4370341Z ##[group]Removing auth
+2026-12-06T09:52:41.4379122Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:52:41.4666033Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T09:52:42.0371783Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:52:42.0637336Z http.https://github.com/.extraheader
+2026-12-06T09:52:42.0670595Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T09:52:42.0957080Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T09:52:42.5659823Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:52:42.5963776Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T09:52:43.0365450Z ##[endgroup]
+2026-12-06T09:52:43.0679571Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T09:52:43.0679998Z with:
+2026-12-06T09:52:43.0680230Z   repository: lefttosolve2/open-math-agents
+2026-12-06T09:52:43.0680517Z   ref: 59d40954bce334e5dab6607ac79ec70648461fb2
+2026-12-06T09:52:43.0680773Z   path: upstream
+2026-12-06T09:52:43.0680975Z   persist-credentials: false
+2026-12-06T09:52:43.0681232Z   sparse-checkout-cone-mode: false
+2026-12-06T09:52:43.0681507Z   sparse-checkout: /statements/erdos-132.lean
+2026-12-06T09:52:43.0683900Z   token: ***
+2026-12-06T09:52:43.0684089Z   ssh-strict: true
+2026-12-06T09:52:43.0684272Z   ssh-user: git
+2026-12-06T09:52:43.0684448Z   clean: true
+2026-12-06T09:52:43.0684622Z   fetch-depth: 1
+2026-12-06T09:52:43.0684816Z   fetch-tags: false
+2026-12-06T09:52:43.0685010Z   show-progress: true
+2026-12-06T09:52:43.0685215Z   lfs: false
+2026-12-06T09:52:43.0685384Z   submodules: false
+2026-12-06T09:52:43.0685576Z   set-safe-directory: true
+2026-12-06T09:52:43.0685852Z   allow-unsafe-pr-checkout: false
+2026-12-06T09:52:43.0686083Z env:
+2026-12-06T09:52:43.0686246Z   PYTHONUTF8: 1
+2026-12-06T09:52:43.0686415Z ##[endgroup]
+2026-12-06T09:52:43.1700567Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-06T09:52:43.1708158Z ##[group]Getting Git version info
+2026-12-06T09:52:43.1708657Z Working directory is 'D:\a\math-work\math-work\upstream'
+2026-12-06T09:52:43.2419349Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T09:52:43.2691497Z git version 2.56.1.windows.1
+2026-12-06T09:52:43.2728481Z ##[endgroup]
+2026-12-06T09:52:43.2739389Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\3bd4eb62-6cd7-4014-9f17-069912c301b2\.gitconfig'
+2026-12-06T09:52:43.2758682Z Temporarily overriding HOME='D:\a\_temp\3bd4eb62-6cd7-4014-9f17-069912c301b2' before making global git config changes
+2026-12-06T09:52:43.2759713Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T09:52:43.2769344Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\upstream
+2026-12-06T09:52:43.3054366Z ##[group]Initializing the repository
+2026-12-06T09:52:43.3063844Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\upstream
+2026-12-06T09:52:43.3369298Z Initialized empty Git repository in D:/a/math-work/math-work/upstream/.git/
+2026-12-06T09:52:43.3405661Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-06T09:52:43.3758634Z ##[endgroup]
+2026-12-06T09:52:43.3759003Z ##[group]Disabling automatic garbage collection
+2026-12-06T09:52:43.3773944Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T09:52:43.4081845Z ##[endgroup]
+2026-12-06T09:52:43.4082378Z ##[group]Setting up auth
+2026-12-06T09:52:43.4095441Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:52:43.4401163Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T09:52:43.9148304Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:52:43.9445795Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T09:52:44.4159777Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:52:44.4461236Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T09:52:44.8901217Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T09:52:44.9202333Z ##[endgroup]
+2026-12-06T09:52:44.9202761Z ##[group]Fetching the repository
+2026-12-06T09:52:44.9214296Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 59d40954bce334e5dab6607ac79ec70648461fb2
+2026-12-06T09:52:45.5256240Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-06T09:52:45.5256712Z  * branch            59d40954bce334e5dab6607ac79ec70648461fb2 -> FETCH_HEAD
+2026-12-06T09:52:45.5286538Z ##[endgroup]
+2026-12-06T09:52:45.5286910Z ##[group]Determining the checkout info
+2026-12-06T09:52:45.5289178Z ##[endgroup]
+2026-12-06T09:52:45.5289555Z ##[group]Setting up sparse checkout
+2026-12-06T09:52:45.5297892Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-06T09:52:45.5604155Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-06T09:52:45.5872107Z .git/info/sparse-checkout
+2026-12-06T09:52:45.5906211Z ##[endgroup]
+2026-12-06T09:52:45.5906941Z ##[group]Checking out the ref
+2026-12-06T09:52:45.5916054Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 59d40954bce334e5dab6607ac79ec70648461fb2
+2026-12-06T09:52:46.0530666Z Note: switching to '59d40954bce334e5dab6607ac79ec70648461fb2'.
+2026-12-06T09:52:46.0531105Z 
+2026-12-06T09:52:46.0531396Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T09:52:46.0531837Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T09:52:46.0532274Z state without impacting any branches by switching back to a branch.
+2026-12-06T09:52:46.0532528Z 
+2026-12-06T09:52:46.0532698Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T09:52:46.0533348Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T09:52:46.0533596Z 
+2026-12-06T09:52:46.0533747Z   git switch -c <new-branch-name>
+2026-12-06T09:52:46.0533901Z 
+2026-12-06T09:52:46.0533998Z Or undo this operation with:
+2026-12-06T09:52:46.0534139Z 
+2026-12-06T09:52:46.0534230Z   git switch -
+2026-12-06T09:52:46.0534341Z 
+2026-12-06T09:52:46.0534542Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T09:52:46.0534826Z 
+2026-12-06T09:52:46.0534966Z HEAD is now at 59d4095 mo-280601 (#201372)
+2026-12-06T09:52:46.0592498Z ##[endgroup]
+2026-12-06T09:52:46.0901665Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T09:52:46.1160481Z 59d40954bce334e5dab6607ac79ec70648461fb2
+2026-12-06T09:52:46.1193550Z ##[group]Removing auth
+2026-12-06T09:52:46.1201876Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:52:46.1484081Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T09:52:46.6067996Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:52:46.6337398Z http.https://github.com/.extraheader
+2026-12-06T09:52:46.6374527Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T09:52:46.6673346Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T09:52:47.1398780Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:52:47.1700158Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T09:52:47.6526120Z ##[endgroup]
+2026-12-06T09:52:47.6817822Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T09:52:47.6818233Z with:
+2026-12-06T09:52:47.6818452Z   repository: google-deepmind/formal-conjectures
+2026-12-06T09:52:47.6818746Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T09:52:47.6819004Z   path: formal
+2026-12-06T09:52:47.6819198Z   persist-credentials: false
+2026-12-06T09:52:47.6821535Z   token: ***
+2026-12-06T09:52:47.6821713Z   ssh-strict: true
+2026-12-06T09:52:47.6821888Z   ssh-user: git
+2026-12-06T09:52:47.6822053Z   clean: true
+2026-12-06T09:52:47.6822248Z   sparse-checkout-cone-mode: true
+2026-12-06T09:52:47.6822500Z   fetch-depth: 1
+2026-12-06T09:52:47.6822677Z   fetch-tags: false
+2026-12-06T09:52:47.6822870Z   show-progress: true
+2026-12-06T09:52:47.6823057Z   lfs: false
+2026-12-06T09:52:47.6823242Z   submodules: false
+2026-12-06T09:52:47.6823437Z   set-safe-directory: true
+2026-12-06T09:52:47.6823665Z   allow-unsafe-pr-checkout: false
+2026-12-06T09:52:47.6823932Z env:
+2026-12-06T09:52:47.6824091Z   PYTHONUTF8: 1
+2026-12-06T09:52:47.6824259Z ##[endgroup]
+2026-12-06T09:52:47.7857471Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-06T09:52:47.7864455Z ##[group]Getting Git version info
+2026-12-06T09:52:47.7865706Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-06T09:52:47.8624481Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T09:52:47.8892422Z git version 2.56.1.windows.1
+2026-12-06T09:52:47.8927332Z ##[endgroup]
+2026-12-06T09:52:47.8937473Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\1f29b6a0-b1a3-49e9-bcb1-807ad16dc891\.gitconfig'
+2026-12-06T09:52:47.8957812Z Temporarily overriding HOME='D:\a\_temp\1f29b6a0-b1a3-49e9-bcb1-807ad16dc891' before making global git config changes
+2026-12-06T09:52:47.8960334Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T09:52:47.8968987Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-06T09:52:47.9256251Z ##[group]Initializing the repository
+2026-12-06T09:52:47.9265656Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-06T09:52:47.9577435Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-06T09:52:47.9616426Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-06T09:52:47.9921388Z ##[endgroup]
+2026-12-06T09:52:47.9921769Z ##[group]Disabling automatic garbage collection
+2026-12-06T09:52:47.9931225Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T09:52:48.0251388Z ##[endgroup]
+2026-12-06T09:52:48.0251732Z ##[group]Setting up auth
+2026-12-06T09:52:48.0270353Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:52:48.0579847Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T09:52:48.5340274Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:52:48.5633045Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T09:52:49.1124137Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:52:49.1420121Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T09:52:49.6000928Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T09:52:49.6297512Z ##[endgroup]
+2026-12-06T09:52:49.6297906Z ##[group]Fetching the repository
+2026-12-06T09:52:49.6309309Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T09:52:50.0525700Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-06T09:52:50.0526192Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-06T09:52:50.0559633Z ##[endgroup]
+2026-12-06T09:52:50.0560065Z ##[group]Determining the checkout info
+2026-12-06T09:52:50.0562385Z ##[endgroup]
+2026-12-06T09:52:50.0571658Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T09:52:50.0893316Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T09:52:50.1179339Z ##[group]Checking out the ref
+2026-12-06T09:52:50.1188369Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T09:52:50.4894209Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-06T09:52:50.4894639Z 
+2026-12-06T09:52:50.4894962Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T09:52:50.4895540Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T09:52:50.4895979Z state without impacting any branches by switching back to a branch.
+2026-12-06T09:52:50.4896231Z 
+2026-12-06T09:52:50.4896407Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T09:52:50.4896820Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T09:52:50.4897063Z 
+2026-12-06T09:52:50.4897214Z   git switch -c <new-branch-name>
+2026-12-06T09:52:50.4984520Z 
+2026-12-06T09:52:50.4984825Z Or undo this operation with:
+2026-12-06T09:52:50.4985133Z 
+2026-12-06T09:52:50.4985257Z   git switch -
+2026-12-06T09:52:50.4985465Z 
+2026-12-06T09:52:50.4985771Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T09:52:50.4986566Z 
+2026-12-06T09:52:50.4987081Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-06T09:52:50.4990787Z ##[endgroup]
+2026-12-06T09:52:50.5293952Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T09:52:50.5560107Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T09:52:50.5596900Z ##[group]Removing auth
+2026-12-06T09:52:50.5605481Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:52:50.5910551Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T09:52:51.0535805Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:52:51.0790867Z http.https://github.com/.extraheader
+2026-12-06T09:52:51.0825805Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T09:52:51.1120479Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T09:52:51.5883753Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:52:51.6172466Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T09:52:52.0577093Z ##[endgroup]
+2026-12-06T09:52:52.0830228Z ##[group]Run $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+2026-12-06T09:52:52.0830823Z [36;1m$archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"[0m
+2026-12-06T09:52:52.0831592Z [36;1mcurl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive[0m
+2026-12-06T09:52:52.0832295Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T09:52:52.0832684Z [36;1m$actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()[0m
+2026-12-06T09:52:52.0833351Z [36;1mif ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }[0m
+2026-12-06T09:52:52.0833943Z [36;1mWrite-Host "Verified release SHA256 $actual"[0m
+2026-12-06T09:52:52.0834302Z [36;1m7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6[0m
+2026-12-06T09:52:52.0834720Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T09:52:52.0835087Z [36;1m$native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"[0m
+2026-12-06T09:52:52.0835522Z [36;1m$native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append[0m
+2026-12-06T09:52:52.0835884Z [36;1m& "$native\lean.exe" --version[0m
+2026-12-06T09:52:52.0836168Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T09:52:52.0872488Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T09:52:52.0872822Z env:
+2026-12-06T09:52:52.0873015Z   PYTHONUTF8: 1
+2026-12-06T09:52:52.0873202Z ##[endgroup]
+2026-12-06T09:52:57.9029795Z Verified release SHA256 c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
+2026-12-06T09:53:18.0171693Z Everything is Ok
+2026-12-06T09:53:18.0173539Z 
+2026-12-06T09:53:18.0174804Z Folders: 624
+2026-12-06T09:53:18.0176089Z Files: 17502
+2026-12-06T09:53:18.0177324Z Size:       3214049530
+2026-12-06T09:53:18.0178101Z Compressed: 842456015
+2026-12-06T09:53:18.1024039Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T09:53:18.1441173Z ##[group]Run $packet = "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+2026-12-06T09:53:18.1441931Z [36;1m$packet = "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"[0m
+2026-12-06T09:53:18.1442395Z [36;1m$canonical = "../upstream/statements/erdos-132.lean"[0m
+2026-12-06T09:53:18.1442986Z [36;1mif ((git hash-object $canonical).Trim() -ne "dbd51d6176978b2a6a89be618e5deb0843295f57") { throw "Wrong statement" }[0m
+2026-12-06T09:53:18.1443707Z [36;1mif ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Wrong toolchain" }[0m
+2026-12-06T09:53:18.1444253Z [36;1mNew-Item -ItemType Directory -Force "../results" | Out-Null[0m
+2026-12-06T09:53:18.1444973Z [36;1m@(git -C ../evidence rev-parse HEAD; git -C ../upstream rev-parse HEAD; git rev-parse HEAD; lean.exe --version) | Set-Content ../results/source-and-kernel.txt[0m
+2026-12-06T09:53:18.1445629Z [36;1mlake.exe exe cache get Mathlib[0m
+2026-12-06T09:53:18.1446009Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T09:53:18.1446958Z [36;1mif ((git -C .lake/packages/mathlib rev-parse HEAD).Trim() -ne "0df444a360eaa60ab8c11dca51a86af692955474") { throw "Wrong Mathlib" }[0m
+2026-12-06T09:53:18.1447612Z [36;1mNew-Item -ItemType Directory -Force OMAStatements | Out-Null[0m
+2026-12-06T09:53:18.1448047Z [36;1mCopy-Item $canonical OMAStatements/S_erdos_132.lean[0m
+2026-12-06T09:53:18.1448530Z [36;1mlake.exe env lean.exe -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean[0m
+2026-12-06T09:53:18.1449009Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-06T09:53:18.1449485Z [36;1mlake.exe env python "$packet/checks/check_quadratic_lattice_height.py" $packet ../results[0m
+2026-12-06T09:53:18.1449929Z [36;1mexit $LASTEXITCODE[0m
+2026-12-06T09:53:18.1489970Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T09:53:18.1490287Z env:
+2026-12-06T09:53:18.1490472Z   PYTHONUTF8: 1
+2026-12-06T09:53:18.1490662Z ##[endgroup]
+2026-12-06T09:53:18.6944333Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-06T09:53:51.9506789Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-06T09:53:56.0683613Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-06T09:53:56.4434894Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-06T09:53:56.4853006Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-06T09:53:56.7923204Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-06T09:53:56.8335373Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-06T09:53:57.2089729Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-06T09:53:57.2684984Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-06T09:53:57.9050096Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-06T09:53:58.6195549Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-06T09:53:59.2212350Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-06T09:53:59.2727115Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-06T09:53:59.6309702Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-06T09:53:59.6728890Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-06T09:54:03.2322700Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-06T09:54:03.3311728Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-06T09:54:03.7046965Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-06T09:54:05.3983511Z ✔ [5/27] Built Cache.Cli (1.1s)
+2026-12-06T09:54:05.5524035Z ✔ [6/27] Built Cache.Lean (1.3s)
+2026-12-06T09:54:05.6620727Z ✔ [7/27] Built Cache.Cli:c.o (260ms)
+2026-12-06T09:54:05.8964806Z ✔ [8/27] Built Cache.Lean:c.o (255ms)
+2026-12-06T09:54:06.5538412Z ✔ [9/27] Built Cache.Infra (2.0s)
+2026-12-06T09:54:06.6634378Z ✔ [10/27] Built Batteries.Tactic.OpenPrivate (2.1s)
+2026-12-06T09:54:06.8827216Z ✔ [11/27] Built Cache.Infra:c.o (260ms)
+2026-12-06T09:54:08.8534118Z ✔ [12/27] Built Cache.IO (2.2s)
+2026-12-06T09:54:08.8534624Z ✔ [13/27] Built Batteries.Tactic.OpenPrivate:c.o (2.2s)
+2026-12-06T09:54:10.6037098Z ✔ [14/27] Built Cache.Hashing (1.8s)
+2026-12-06T09:54:10.6037495Z ✔ [15/27] Built Cache.IO:c.o (1.8s)
+2026-12-06T09:54:13.3396050Z ✔ [16/27] Built Cache.Requests (2.7s)
+2026-12-06T09:54:13.3396695Z ✔ [17/27] Built Cache.Hashing:c.o (2.7s)
+2026-12-06T09:54:14.7629241Z ✔ [18/27] Built Cache.Marker (1.4s)
+2026-12-06T09:54:16.2945695Z ✔ [19/27] Built Cache.Query (1.5s)
+2026-12-06T09:54:16.2946590Z ✔ [20/27] Built Cache.Marker:c.o (1.5s)
+2026-12-06T09:54:16.5141779Z ✔ [21/27] Built Cache.Requests:c.o (3.2s)
+2026-12-06T09:54:17.7182805Z ✔ [22/27] Built Cache.Warning (1.4s)
+2026-12-06T09:54:17.7183411Z ✔ [23/27] Built Cache.Query:c.o (1.4s)
+2026-12-06T09:54:18.0477183Z ✔ [24/27] Built Cache.Warning:c.o (292ms)
+2026-12-06T09:54:19.6902975Z ✔ [25/27] Built Cache.Main (1.9s)
+2026-12-06T09:54:20.6753815Z ✔ [26/27] Built Cache.Main:c.o (991ms)
+2026-12-06T09:54:22.3180909Z ✔ [27/27] Built cache:exe (1.6s)
+2026-12-06T09:54:34.9179246Z Current branch: HEAD
+2026-12-06T09:54:34.9179608Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-06T09:54:34.9180326Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-06T09:54:35.4263855Z 
+2026-12-06T09:54:35.5508395Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 85 KB/s], Decompressed: 0
+2026-12-06T09:54:35.6509977Z Downloaded: 63 file(s) [attempted 63/8690 = 0%, 663 KB/s], Decompressed: 15
+2026-12-06T09:54:35.7557490Z Downloaded: 149 file(s) [attempted 149/8690 = 1%, 1027 KB/s], Decompressed: 36
+2026-12-06T09:54:35.9088629Z Downloaded: 212 file(s) [attempted 212/8690 = 2%, 699 KB/s], Decompressed: 77
+2026-12-06T09:54:36.0597131Z Downloaded: 263 file(s) [attempted 263/8690 = 3%, 2818 KB/s], Decompressed: 77
+2026-12-06T09:54:36.1651181Z Downloaded: 312 file(s) [attempted 312/8690 = 3%, 775 KB/s], Decompressed: 77
+2026-12-06T09:54:36.3129823Z Downloaded: 352 file(s) [attempted 352/8690 = 4%, 56 KB/s], Decompressed: 77
+2026-12-06T09:54:36.4216133Z Downloaded: 401 file(s) [attempted 401/8690 = 4%, 239 KB/s], Decompressed: 189
+2026-12-06T09:54:36.6175781Z Downloaded: 449 file(s) [attempted 449/8690 = 5%, 2638 KB/s], Decompressed: 189
+2026-12-06T09:54:36.8154637Z Downloaded: 493 file(s) [attempted 493/8690 = 5%, 1469 KB/s], Decompressed: 189
+2026-12-06T09:54:36.9153471Z Downloaded: 545 file(s) [attempted 545/8690 = 6%, 315 KB/s], Decompressed: 189
+2026-12-06T09:54:37.0335796Z Downloaded: 593 file(s) [attempted 593/8690 = 6%, 1472 KB/s], Decompressed: 189
+2026-12-06T09:54:37.1577231Z Downloaded: 633 file(s) [attempted 633/8690 = 7%, 221 KB/s], Decompressed: 189
+2026-12-06T09:54:37.2645509Z Downloaded: 682 file(s) [attempted 682/8690 = 7%, 1972 KB/s], Decompressed: 389
+2026-12-06T09:54:37.3610311Z Downloaded: 724 file(s) [attempted 724/8690 = 8%, 596 KB/s], Decompressed: 389
+2026-12-06T09:54:37.4692166Z Downloaded: 783 file(s) [attempted 783/8690 = 9%, 948 KB/s], Decompressed: 389
+2026-12-06T09:54:37.6549302Z Downloaded: 836 file(s) [attempted 836/8690 = 9%, 1653 KB/s], Decompressed: 389
+2026-12-06T09:54:37.8331517Z Downloaded: 868 file(s) [attempted 868/8690 = 9%, 2259 KB/s], Decompressed: 389
+2026-12-06T09:54:37.9241957Z Downloaded: 919 file(s) [attempted 919/8690 = 10%, 95 KB/s], Decompressed: 389
+2026-12-06T09:54:38.0248099Z Downloaded: 959 file(s) [attempted 959/8690 = 11%, 410 KB/s], Decompressed: 389
+2026-12-06T09:54:38.1720945Z Downloaded: 1014 file(s) [attempted 1014/8690 = 11%, 2723 KB/s], Decompressed: 389
+2026-12-06T09:54:38.2697075Z Downloaded: 1070 file(s) [attempted 1070/8690 = 12%, 2225 KB/s], Decompressed: 389
+2026-12-06T09:54:38.3731188Z Downloaded: 1147 file(s) [attempted 1147/8690 = 13%, 196 KB/s], Decompressed: 389
+2026-12-06T09:54:38.4883750Z Downloaded: 1181 file(s) [attempted 1181/8690 = 13%, 241 KB/s], Decompressed: 389
+2026-12-06T09:54:38.6216157Z Downloaded: 1218 file(s) [attempted 1218/8690 = 14%, 269 KB/s], Decompressed: 389
+2026-12-06T09:54:38.7313647Z Downloaded: 1262 file(s) [attempted 1262/8690 = 14%, 373 KB/s], Decompressed: 682
+2026-12-06T09:54:38.8462306Z Downloaded: 1310 file(s) [attempted 1310/8690 = 15%, 44 KB/s], Decompressed: 682
+2026-12-06T09:54:38.9460898Z Downloaded: 1356 file(s) [attempted 1356/8690 = 15%, 572 KB/s], Decompressed: 682
+2026-12-06T09:54:39.0535540Z Downloaded: 1429 file(s) [attempted 1429/8690 = 16%, 206 KB/s], Decompressed: 682
+2026-12-06T09:54:39.1788059Z Downloaded: 1453 file(s) [attempted 1453/8690 = 16%, 135 KB/s], Decompressed: 682
+2026-12-06T09:54:39.5993938Z Downloaded: 1500 file(s) [attempted 1500/8690 = 17%, 673 KB/s], Decompressed: 682
+2026-12-06T09:54:39.7216843Z Downloaded: 1530 file(s) [attempted 1530/8690 = 17%, 379 KB/s], Decompressed: 682
+2026-12-06T09:54:39.8227577Z Downloaded: 1595 file(s) [attempted 1595/8690 = 18%, 155 KB/s], Decompressed: 682
+2026-12-06T09:54:39.9223173Z Downloaded: 1671 file(s) [attempted 1671/8690 = 19%, 376 KB/s], Decompressed: 682
+2026-12-06T09:54:40.0572118Z Downloaded: 1695 file(s) [attempted 1695/8690 = 19%, 3901 KB/s], Decompressed: 682
+2026-12-06T09:54:40.1758908Z Downloaded: 1744 file(s) [attempted 1744/8690 = 20%, 529 KB/s], Decompressed: 682
+2026-12-06T09:54:40.3194889Z Downloaded: 1783 file(s) [attempted 1783/8690 = 20%, 68 KB/s], Decompressed: 682
+2026-12-06T09:54:40.5062119Z Downloaded: 1833 file(s) [attempted 1833/8690 = 21%, 443 KB/s], Decompressed: 682
+2026-12-06T09:54:40.7626532Z Downloaded: 1879 file(s) [attempted 1879/8690 = 21%, 20 KB/s], Decompressed: 682
+2026-12-06T09:54:40.9440085Z Downloaded: 1927 file(s) [attempted 1927/8690 = 22%, 1345 KB/s], Decompressed: 682
+2026-12-06T09:54:41.0313770Z Downloaded: 1979 file(s) [attempted 1979/8690 = 22%, 1212 KB/s], Decompressed: 682
+2026-12-06T09:54:41.1541676Z Downloaded: 2037 file(s) [attempted 2037/8690 = 23%, 147 KB/s], Decompressed: 682
+2026-12-06T09:54:41.2965620Z Downloaded: 2067 file(s) [attempted 2067/8690 = 23%, 116 KB/s], Decompressed: 682
+2026-12-06T09:54:41.4134758Z Downloaded: 2117 file(s) [attempted 2117/8690 = 24%, 163 KB/s], Decompressed: 682
+2026-12-06T09:54:41.5141783Z Downloaded: 2162 file(s) [attempted 2162/8690 = 24%, 2205 KB/s], Decompressed: 682
+2026-12-06T09:54:41.6205908Z Downloaded: 2210 file(s) [attempted 2210/8690 = 25%, 362 KB/s], Decompressed: 682
+2026-12-06T09:54:41.7463816Z Downloaded: 2258 file(s) [attempted 2258/8690 = 25%, 675 KB/s], Decompressed: 682
+2026-12-06T09:54:41.8279960Z Downloaded: 2304 file(s) [attempted 2304/8690 = 26%, 821 KB/s], Decompressed: 682
+2026-12-06T09:54:41.9363674Z Downloaded: 2340 file(s) [attempted 2340/8690 = 26%, 187 KB/s], Decompressed: 682
+2026-12-06T09:54:42.0680668Z Downloaded: 2372 file(s) [attempted 2372/8690 = 27%, 543 KB/s], Decompressed: 1262
+2026-12-06T09:54:42.1561373Z Downloaded: 2390 file(s) [attempted 2390/8690 = 27%, 159 KB/s], Decompressed: 1262
+2026-12-06T09:54:42.2582606Z Downloaded: 2417 file(s) [attempted 2417/8690 = 27%, 290 KB/s], Decompressed: 1262
+2026-12-06T09:54:42.3591314Z Downloaded: 2454 file(s) [attempted 2454/8690 = 28%, 957 KB/s], Decompressed: 1262
+2026-12-06T09:54:42.4790513Z Downloaded: 2502 file(s) [attempted 2502/8690 = 28%, 544 KB/s], Decompressed: 1262
+2026-12-06T09:54:42.6161657Z Downloaded: 2547 file(s) [attempted 2547/8690 = 29%, 325 KB/s], Decompressed: 1262
+2026-12-06T09:54:42.7233278Z Downloaded: 2595 file(s) [attempted 2595/8690 = 29%, 425 KB/s], Decompressed: 1262
+2026-12-06T09:54:42.8176959Z Downloaded: 2642 file(s) [attempted 2642/8690 = 30%, 781 KB/s], Decompressed: 1262
+2026-12-06T09:54:42.9234716Z Downloaded: 2684 file(s) [attempted 2684/8690 = 30%, 459 KB/s], Decompressed: 1262
+2026-12-06T09:54:43.1167092Z Downloaded: 2741 file(s) [attempted 2741/8690 = 31%, 744 KB/s], Decompressed: 1262
+2026-12-06T09:54:43.3036334Z Downloaded: 2783 file(s) [attempted 2783/8690 = 32%, 635 KB/s], Decompressed: 1262
+2026-12-06T09:54:43.9176100Z Downloaded: 2834 file(s) [attempted 2834/8690 = 32%, 83 KB/s], Decompressed: 1262
+2026-12-06T09:54:44.0623810Z Downloaded: 2873 file(s) [attempted 2873/8690 = 33%, 155 KB/s], Decompressed: 1262
+2026-12-06T09:54:44.2594960Z Downloaded: 2922 file(s) [attempted 2922/8690 = 33%, 104 KB/s], Decompressed: 1262
+2026-12-06T09:54:44.3994167Z Downloaded: 2971 file(s) [attempted 2971/8690 = 34%, 611 KB/s], Decompressed: 1262
+2026-12-06T09:54:44.5022342Z Downloaded: 3013 file(s) [attempted 3013/8690 = 34%, 571 KB/s], Decompressed: 1262
+2026-12-06T09:54:44.6231187Z Downloaded: 3060 file(s) [attempted 3060/8690 = 35%, 100 KB/s], Decompressed: 1262
+2026-12-06T09:54:44.7856784Z Downloaded: 3108 file(s) [attempted 3108/8690 = 35%, 378 KB/s], Decompressed: 1262
+2026-12-06T09:54:44.8796490Z Downloaded: 3155 file(s) [attempted 3155/8690 = 36%, 474 KB/s], Decompressed: 1262
+2026-12-06T09:54:44.9776702Z Downloaded: 3208 file(s) [attempted 3208/8690 = 36%, 1136 KB/s], Decompressed: 1262
+2026-12-06T09:54:45.0771818Z Downloaded: 3252 file(s) [attempted 3252/8690 = 37%, 1937 KB/s], Decompressed: 1262
+2026-12-06T09:54:45.1796026Z Downloaded: 3314 file(s) [attempted 3314/8690 = 38%, 1256 KB/s], Decompressed: 1262
+2026-12-06T09:54:45.2906531Z Downloaded: 3359 file(s) [attempted 3359/8690 = 38%, 312 KB/s], Decompressed: 1262
+2026-12-06T09:54:45.3830032Z Downloaded: 3396 file(s) [attempted 3396/8690 = 39%, 4116 KB/s], Decompressed: 1262
+2026-12-06T09:54:45.4866404Z Downloaded: 3454 file(s) [attempted 3454/8690 = 39%, 303 KB/s], Decompressed: 1262
+2026-12-06T09:54:45.5854679Z Downloaded: 3528 file(s) [attempted 3528/8690 = 40%, 1197 KB/s], Decompressed: 1262
+2026-12-06T09:54:45.7437539Z Downloaded: 3580 file(s) [attempted 3580/8690 = 41%, 1455 KB/s], Decompressed: 1262
+2026-12-06T09:54:45.8636909Z Downloaded: 3626 file(s) [attempted 3626/8690 = 41%, 69 KB/s], Decompressed: 1262
+2026-12-06T09:54:45.9647638Z Downloaded: 3677 file(s) [attempted 3677/8690 = 42%, 577 KB/s], Decompressed: 1262
+2026-12-06T09:54:46.2285769Z Downloaded: 3725 file(s) [attempted 3725/8690 = 42%, 1896 KB/s], Decompressed: 1262
+2026-12-06T09:54:46.3999029Z Downloaded: 3771 file(s) [attempted 3771/8690 = 43%, 2728 KB/s], Decompressed: 1262
+2026-12-06T09:54:46.5171409Z Downloaded: 3818 file(s) [attempted 3818/8690 = 43%, 62 KB/s], Decompressed: 1262
+2026-12-06T09:54:46.6390629Z Downloaded: 3863 file(s) [attempted 3863/8690 = 44%, 88 KB/s], Decompressed: 1262
+2026-12-06T09:54:46.7322993Z Downloaded: 3907 file(s) [attempted 3907/8690 = 44%, 294 KB/s], Decompressed: 1262
+2026-12-06T09:54:46.8574394Z Downloaded: 3956 file(s) [attempted 3956/8690 = 45%, 183 KB/s], Decompressed: 1262
+2026-12-06T09:54:46.9585854Z Downloaded: 4007 file(s) [attempted 4007/8690 = 46%, 698 KB/s], Decompressed: 1262
+2026-12-06T09:54:47.0765946Z Downloaded: 4049 file(s) [attempted 4049/8690 = 46%, 92 KB/s], Decompressed: 1262
+2026-12-06T09:54:47.1869572Z Downloaded: 4106 file(s) [attempted 4106/8690 = 47%, 213 KB/s], Decompressed: 2351
+2026-12-06T09:54:47.2870743Z Downloaded: 4175 file(s) [attempted 4175/8690 = 48%, 372 KB/s], Decompressed: 2351
+2026-12-06T09:54:47.9676957Z Downloaded: 4258 file(s) [attempted 4258/8690 = 48%, 172 KB/s], Decompressed: 2351
+2026-12-06T09:54:48.0619711Z Downloaded: 4315 file(s) [attempted 4315/8690 = 49%, 550 KB/s], Decompressed: 2351
+2026-12-06T09:54:48.1635778Z Downloaded: 4344 file(s) [attempted 4344/8690 = 49%, 350 KB/s], Decompressed: 2351
+2026-12-06T09:54:48.2787411Z Downloaded: 4373 file(s) [attempted 4373/8690 = 50%, 1063 KB/s], Decompressed: 2351
+2026-12-06T09:54:48.3793735Z Downloaded: 4450 file(s) [attempted 4450/8690 = 51%, 394 KB/s], Decompressed: 2351
+2026-12-06T09:54:48.5238624Z Downloaded: 4465 file(s) [attempted 4465/8690 = 51%, 258 KB/s], Decompressed: 2351
+2026-12-06T09:54:48.6490073Z Downloaded: 4512 file(s) [attempted 4512/8690 = 51%, 214 KB/s], Decompressed: 2351
+2026-12-06T09:54:48.7541609Z Downloaded: 4563 file(s) [attempted 4563/8690 = 52%, 247 KB/s], Decompressed: 2351
+2026-12-06T09:54:48.9776236Z Downloaded: 4599 file(s) [attempted 4599/8690 = 52%, 500 KB/s], Decompressed: 2351
+2026-12-06T09:54:49.1135728Z Downloaded: 4612 file(s) [attempted 4612/8690 = 53%, 111 KB/s], Decompressed: 2351
+2026-12-06T09:54:49.2130154Z Downloaded: 4661 file(s) [attempted 4661/8690 = 53%, 205 KB/s], Decompressed: 2351
+2026-12-06T09:54:49.3420095Z Downloaded: 4706 file(s) [attempted 4706/8690 = 54%, 1159 KB/s], Decompressed: 2351
+2026-12-06T09:54:49.4848942Z Downloaded: 4751 file(s) [attempted 4751/8690 = 54%, 303 KB/s], Decompressed: 2351
+2026-12-06T09:54:49.6182483Z Downloaded: 4800 file(s) [attempted 4800/8690 = 55%, 864 KB/s], Decompressed: 2351
+2026-12-06T09:54:49.7182363Z Downloaded: 4846 file(s) [attempted 4846/8690 = 55%, 1045 KB/s], Decompressed: 2351
+2026-12-06T09:54:49.8233770Z Downloaded: 4894 file(s) [attempted 4894/8690 = 56%, 292 KB/s], Decompressed: 2351
+2026-12-06T09:54:49.9182561Z Downloaded: 4959 file(s) [attempted 4959/8690 = 57%, 257 KB/s], Decompressed: 2351
+2026-12-06T09:54:50.0360163Z Downloaded: 5000 file(s) [attempted 5000/8690 = 57%, 1543 KB/s], Decompressed: 2351
+2026-12-06T09:54:50.5074474Z Downloaded: 5042 file(s) [attempted 5042/8690 = 58%, 4477 KB/s], Decompressed: 2351
+2026-12-06T09:54:50.6812553Z Downloaded: 5089 file(s) [attempted 5089/8690 = 58%, 411 KB/s], Decompressed: 2351
+2026-12-06T09:54:50.8043209Z Downloaded: 5134 file(s) [attempted 5134/8690 = 59%, 95 KB/s], Decompressed: 2351
+2026-12-06T09:54:50.9698731Z Downloaded: 5178 file(s) [attempted 5178/8690 = 59%, 241 KB/s], Decompressed: 2351
+2026-12-06T09:54:51.1190076Z Downloaded: 5227 file(s) [attempted 5227/8690 = 60%, 213 KB/s], Decompressed: 2351
+2026-12-06T09:54:51.2280153Z Downloaded: 5277 file(s) [attempted 5277/8690 = 60%, 2353 KB/s], Decompressed: 2351
+2026-12-06T09:54:51.3503242Z Downloaded: 5319 file(s) [attempted 5319/8690 = 61%, 1718 KB/s], Decompressed: 2351
+2026-12-06T09:54:51.4521007Z Downloaded: 5364 file(s) [attempted 5364/8690 = 61%, 150 KB/s], Decompressed: 2351
+2026-12-06T09:54:51.7046852Z Downloaded: 5409 file(s) [attempted 5409/8690 = 62%, 367 KB/s], Decompressed: 2351
+2026-12-06T09:54:51.8003432Z Downloaded: 5451 file(s) [attempted 5451/8690 = 62%, 151 KB/s], Decompressed: 2351
+2026-12-06T09:54:51.8980871Z Downloaded: 5495 file(s) [attempted 5495/8690 = 63%, 568 KB/s], Decompressed: 2351
+2026-12-06T09:54:52.0498833Z Downloaded: 5523 file(s) [attempted 5523/8690 = 63%, 2941 KB/s], Decompressed: 2351
+2026-12-06T09:54:52.1518392Z Downloaded: 5553 file(s) [attempted 5553/8690 = 63%, 2704 KB/s], Decompressed: 2351
+2026-12-06T09:54:52.6520613Z Downloaded: 5625 file(s) [attempted 5625/8690 = 64%, 375 KB/s], Decompressed: 2351
+2026-12-06T09:54:52.8092258Z Downloaded: 5686 file(s) [attempted 5686/8690 = 65%, 68 KB/s], Decompressed: 2351
+2026-12-06T09:54:53.0119408Z Downloaded: 5734 file(s) [attempted 5734/8690 = 65%, 263 KB/s], Decompressed: 2351
+2026-12-06T09:54:53.1124931Z Downloaded: 5774 file(s) [attempted 5774/8690 = 66%, 314 KB/s], Decompressed: 2351
+2026-12-06T09:54:53.2147678Z Downloaded: 5823 file(s) [attempted 5823/8690 = 67%, 621 KB/s], Decompressed: 2351
+2026-12-06T09:54:53.3302778Z Downloaded: 5875 file(s) [attempted 5875/8690 = 67%, 2271 KB/s], Decompressed: 2351
+2026-12-06T09:54:53.4413068Z Downloaded: 5922 file(s) [attempted 5922/8690 = 68%, 1081 KB/s], Decompressed: 2351
+2026-12-06T09:54:53.5371075Z Downloaded: 5964 file(s) [attempted 5964/8690 = 68%, 1166 KB/s], Decompressed: 2351
+2026-12-06T09:54:53.6489597Z Downloaded: 6012 file(s) [attempted 6012/8690 = 69%, 307 KB/s], Decompressed: 2351
+2026-12-06T09:54:53.7660513Z Downloaded: 6060 file(s) [attempted 6060/8690 = 69%, 2503 KB/s], Decompressed: 2351
+2026-12-06T09:54:53.8731063Z Downloaded: 6107 file(s) [attempted 6107/8690 = 70%, 424 KB/s], Decompressed: 2351
+2026-12-06T09:54:54.0001372Z Downloaded: 6154 file(s) [attempted 6154/8690 = 70%, 300 KB/s], Decompressed: 2351
+2026-12-06T09:54:54.1036531Z Downloaded: 6199 file(s) [attempted 6199/8690 = 71%, 134 KB/s], Decompressed: 2351
+2026-12-06T09:54:54.2166089Z Downloaded: 6261 file(s) [attempted 6261/8690 = 72%, 2100 KB/s], Decompressed: 2351
+2026-12-06T09:54:54.4081326Z Downloaded: 6310 file(s) [attempted 6310/8690 = 72%, 724 KB/s], Decompressed: 2351
+2026-12-06T09:54:54.5044613Z Downloaded: 6337 file(s) [attempted 6337/8690 = 72%, 292 KB/s], Decompressed: 2351
+2026-12-06T09:54:54.6142997Z Downloaded: 6360 file(s) [attempted 6360/8690 = 73%, 950 KB/s], Decompressed: 2351
+2026-12-06T09:54:54.7141262Z Downloaded: 6398 file(s) [attempted 6398/8690 = 73%, 869 KB/s], Decompressed: 2351
+2026-12-06T09:54:54.8175653Z Downloaded: 6453 file(s) [attempted 6453/8690 = 74%, 436 KB/s], Decompressed: 2351
+2026-12-06T09:54:54.9464660Z Downloaded: 6503 file(s) [attempted 6503/8690 = 74%, 1277 KB/s], Decompressed: 2351
+2026-12-06T09:54:55.0663834Z Downloaded: 6552 file(s) [attempted 6552/8690 = 75%, 1014 KB/s], Decompressed: 2351
+2026-12-06T09:54:55.1738131Z Downloaded: 6596 file(s) [attempted 6596/8690 = 75%, 103 KB/s], Decompressed: 2351
+2026-12-06T09:54:55.2621399Z Downloaded: 6640 file(s) [attempted 6640/8690 = 76%, 1420 KB/s], Decompressed: 2351
+2026-12-06T09:54:55.3561175Z Downloaded: 6704 file(s) [attempted 6704/8690 = 77%, 1281 KB/s], Decompressed: 2351
+2026-12-06T09:54:55.4707516Z Downloaded: 6735 file(s) [attempted 6735/8690 = 77%, 324 KB/s], Decompressed: 2351
+2026-12-06T09:54:55.8226482Z Downloaded: 6784 file(s) [attempted 6784/8690 = 78%, 1520 KB/s], Decompressed: 2351
+2026-12-06T09:54:55.9608128Z Downloaded: 6828 file(s) [attempted 6828/8690 = 78%, 2502 KB/s], Decompressed: 2351
+2026-12-06T09:54:56.0649058Z Downloaded: 6875 file(s) [attempted 6875/8690 = 79%, 109 KB/s], Decompressed: 2351
+2026-12-06T09:54:56.1642419Z Downloaded: 6916 file(s) [attempted 6916/8690 = 79%, 536 KB/s], Decompressed: 2351
+2026-12-06T09:54:56.2893062Z Downloaded: 6971 file(s) [attempted 6971/8690 = 80%, 151 KB/s], Decompressed: 4059
+2026-12-06T09:54:56.4568582Z Downloaded: 7014 file(s) [attempted 7014/8690 = 80%, 744 KB/s], Decompressed: 4059
+2026-12-06T09:54:56.5971976Z Downloaded: 7058 file(s) [attempted 7058/8690 = 81%, 401 KB/s], Decompressed: 4059
+2026-12-06T09:54:56.7194092Z Downloaded: 7103 file(s) [attempted 7103/8690 = 81%, 90 KB/s], Decompressed: 4059
+2026-12-06T09:54:56.8344161Z Downloaded: 7147 file(s) [attempted 7147/8690 = 82%, 135 KB/s], Decompressed: 4059
+2026-12-06T09:54:57.1774440Z Downloaded: 7194 file(s) [attempted 7194/8690 = 82%, 460 KB/s], Decompressed: 4059
+2026-12-06T09:54:57.3430496Z Downloaded: 7243 file(s) [attempted 7243/8690 = 83%, 696 KB/s], Decompressed: 4059
+2026-12-06T09:54:57.4420471Z Downloaded: 7287 file(s) [attempted 7287/8690 = 83%, 54 KB/s], Decompressed: 4059
+2026-12-06T09:54:57.5589395Z Downloaded: 7335 file(s) [attempted 7335/8690 = 84%, 1732 KB/s], Decompressed: 4059
+2026-12-06T09:54:57.7241760Z Downloaded: 7381 file(s) [attempted 7381/8690 = 84%, 305 KB/s], Decompressed: 4059
+2026-12-06T09:54:57.8874837Z Downloaded: 7431 file(s) [attempted 7431/8690 = 85%, 600 KB/s], Decompressed: 4059
+2026-12-06T09:54:58.0054787Z Downloaded: 7478 file(s) [attempted 7478/8690 = 86%, 390 KB/s], Decompressed: 4059
+2026-12-06T09:54:58.1302180Z Downloaded: 7526 file(s) [attempted 7526/8690 = 86%, 2741 KB/s], Decompressed: 4059
+2026-12-06T09:54:58.2290832Z Downloaded: 7570 file(s) [attempted 7570/8690 = 87%, 686 KB/s], Decompressed: 4059
+2026-12-06T09:54:58.5456314Z Downloaded: 7615 file(s) [attempted 7615/8690 = 87%, 3062 KB/s], Decompressed: 4059
+2026-12-06T09:54:59.2124679Z Downloaded: 7663 file(s) [attempted 7663/8690 = 88%, 381 KB/s], Decompressed: 4059
+2026-12-06T09:54:59.3719509Z Downloaded: 7713 file(s) [attempted 7713/8690 = 88%, 393 KB/s], Decompressed: 4059
+2026-12-06T09:54:59.4736933Z Downloaded: 7752 file(s) [attempted 7752/8690 = 89%, 42 KB/s], Decompressed: 4059
+2026-12-06T09:54:59.6154011Z Downloaded: 7785 file(s) [attempted 7785/8690 = 89%, 180 KB/s], Decompressed: 4059
+2026-12-06T09:54:59.9206291Z Downloaded: 7804 file(s) [attempted 7804/8690 = 89%, 2160 KB/s], Decompressed: 4059
+2026-12-06T09:55:00.0729575Z Downloaded: 7852 file(s) [attempted 7852/8690 = 90%, 189 KB/s], Decompressed: 4059
+2026-12-06T09:55:00.1603436Z Downloaded: 7894 file(s) [attempted 7894/8690 = 90%, 161 KB/s], Decompressed: 4059
+2026-12-06T09:55:00.2590718Z Downloaded: 7955 file(s) [attempted 7955/8690 = 91%, 1040 KB/s], Decompressed: 4059
+2026-12-06T09:55:00.3684234Z Downloaded: 8016 file(s) [attempted 8016/8690 = 92%, 2931 KB/s], Decompressed: 4059
+2026-12-06T09:55:00.4703048Z Downloaded: 8087 file(s) [attempted 8087/8690 = 93%, 1478 KB/s], Decompressed: 4059
+2026-12-06T09:55:00.6082961Z Downloaded: 8128 file(s) [attempted 8128/8690 = 93%, 1739 KB/s], Decompressed: 4059
+2026-12-06T09:55:00.7190901Z Downloaded: 8156 file(s) [attempted 8156/8690 = 93%, 4932 KB/s], Decompressed: 4059
+2026-12-06T09:55:00.8162299Z Downloaded: 8196 file(s) [attempted 8196/8690 = 94%, 68 KB/s], Decompressed: 4059
+2026-12-06T09:55:00.9290374Z Downloaded: 8260 file(s) [attempted 8260/8690 = 95%, 1175 KB/s], Decompressed: 4059
+2026-12-06T09:55:01.0295793Z Downloaded: 8315 file(s) [attempted 8315/8690 = 95%, 116 KB/s], Decompressed: 4059
+2026-12-06T09:55:01.4809123Z Downloaded: 8366 file(s) [attempted 8366/8690 = 96%, 210 KB/s], Decompressed: 4059
+2026-12-06T09:55:01.5822030Z Downloaded: 8387 file(s) [attempted 8387/8690 = 96%, 1591 KB/s], Decompressed: 4059
+2026-12-06T09:55:01.6823108Z Downloaded: 8393 file(s) [attempted 8393/8690 = 96%, 44 KB/s], Decompressed: 4059
+2026-12-06T09:55:01.8637707Z Downloaded: 8447 file(s) [attempted 8447/8690 = 97%, 3371 KB/s], Decompressed: 4059
+2026-12-06T09:55:02.0749399Z Downloaded: 8487 file(s) [attempted 8487/8690 = 97%, 350 KB/s], Decompressed: 4059
+2026-12-06T09:55:02.2956167Z Downloaded: 8536 file(s) [attempted 8536/8690 = 98%, 684 KB/s], Decompressed: 4059
+2026-12-06T09:55:02.6590339Z Downloaded: 8583 file(s) [attempted 8583/8690 = 98%, 1085 KB/s], Decompressed: 4059
+2026-12-06T09:55:02.8135046Z Downloaded: 8626 file(s) [attempted 8626/8690 = 99%, 107 KB/s], Decompressed: 4059
+2026-12-06T09:55:02.8336423Z Downloaded: 8689 file(s) [attempted 8689/8690 = 99%, 22 KB/s], Decompressed: 4059
+2026-12-06T09:55:02.8344259Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 22 KB/s], Decompressed: 4059
+2026-12-06T09:55:20.6211753Z Decompressed 8690 file(s)
+2026-12-06T09:55:20.6212374Z Already decompressed 8690 file(s)
+2026-12-06T09:55:35.2646292Z OMAStatements/S_erdos_132.lean:55:8: warning: declaration uses `sorry`
+2026-12-06T09:55:38.7641456Z ##[group]PrimePowerHeight
+2026-12-06T09:55:38.7641882Z + lean -j1 -o PrimePowerHeight.olean PrimePowerHeight.lean
+2026-12-06T09:55:38.7642412Z SHA256 d747ebbec6314a445572fd82f4c08365cabdea2631cfc3ee31a0d17963011e6d
+2026-12-06T09:55:46.3245197Z 'Erdos132.PrimePowerHeight.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:55:46.3245986Z 'Erdos132.PrimePowerHeight.order_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:55:46.3246701Z 'Erdos132.PrimePowerHeight.witness_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:55:46.3247375Z 'Erdos132.PrimePowerHeight.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:55:46.3248010Z 'Erdos132.PrimePowerHeight.inert_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:55:46.3631940Z Axiom audit passed for PrimePowerHeight.lean
+2026-12-06T09:55:46.3688788Z Lean exit 0, audit exit 0
+2026-12-06T09:55:46.3689468Z ##[endgroup]
+2026-12-06T09:55:46.3706253Z ##[group]DiameterArc
+2026-12-06T09:55:46.3706599Z + lean -j1 -o DiameterArc.olean DiameterArc.lean
+2026-12-06T09:55:46.3707266Z SHA256 91f94ca219981fff71c1c20028782e12a3e67f322ef9aa478e066e8652c9331d
+2026-12-06T09:55:54.3768168Z 'Erdos132.DiameterArc.middle_not_farthest' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:55:54.4089268Z Axiom audit passed for DiameterArc.lean
+2026-12-06T09:55:54.4143137Z Lean exit 0, audit exit 0
+2026-12-06T09:55:54.4143768Z ##[endgroup]
+2026-12-06T09:55:54.4159494Z ##[group]HullDiameterIncidence
+2026-12-06T09:55:54.4159942Z + lean -j1 -o HullDiameterIncidence.olean HullDiameterIncidence.lean
+2026-12-06T09:55:54.4160503Z SHA256 cafdaddcd94619a53291dfb2fa12dcf7b07a92637a51400ddfc2e06f0bb6af07
+2026-12-06T09:55:59.9249546Z 'Erdos132.DiameterArc.horizontal_diameter_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:55:59.9574344Z Axiom audit passed for HullDiameterIncidence.lean
+2026-12-06T09:55:59.9629280Z Lean exit 0, audit exit 0
+2026-12-06T09:55:59.9630323Z ##[endgroup]
+2026-12-06T09:55:59.9643513Z ##[group]DiameterChart
+2026-12-06T09:55:59.9643952Z + lean -j1 -o DiameterChart.olean DiameterChart.lean
+2026-12-06T09:55:59.9644429Z SHA256 e3560854258d89c4ffe66567bc93dec479f8f3018c744a69522fd2cdad297d4e
+2026-12-06T09:56:04.3945154Z 'Erdos132.DiameterArc.diameter_fiber_of_support_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:04.4263608Z Axiom audit passed for DiameterChart.lean
+2026-12-06T09:56:04.4315518Z Lean exit 0, audit exit 0
+2026-12-06T09:56:04.4316186Z ##[endgroup]
+2026-12-06T09:56:04.4334426Z ##[group]RefinedFiber
+2026-12-06T09:56:04.4334857Z + lean -j1 -o RefinedFiber.olean RefinedFiber.lean
+2026-12-06T09:56:04.4335332Z SHA256 ae073253ca294194289c7ab43407ec7f078ababd19c97ba6ffc35bcf27776fa8
+2026-12-06T09:56:10.0254917Z 'Erdos132.DiameterArc.horizontal_diameter_fiber_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:10.0256249Z 'Erdos132.DiameterArc.diameter_fiber_other_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:10.0573117Z Axiom audit passed for RefinedFiber.lean
+2026-12-06T09:56:10.0628595Z Lean exit 0, audit exit 0
+2026-12-06T09:56:10.0629496Z ##[endgroup]
+2026-12-06T09:56:10.0641514Z ##[group]DiameterCountBase
+2026-12-06T09:56:10.0642123Z + lean -j1 -o DiameterCountBase.olean DiameterCountBase.lean
+2026-12-06T09:56:10.0642819Z SHA256 64d1112f28e69f944e01cde9d5e6ac70c14f025f08a49385d8992e133867fa49
+2026-12-06T09:56:14.7200945Z 'Erdos132.DiameterArc.diameter_edges_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:14.7512873Z Axiom audit passed for DiameterCountBase.lean
+2026-12-06T09:56:14.7564965Z Lean exit 0, audit exit 0
+2026-12-06T09:56:14.7565980Z ##[endgroup]
+2026-12-06T09:56:14.7578741Z ##[group]EndpointChart
+2026-12-06T09:56:14.7579314Z + lean -j1 -o EndpointChart.olean EndpointChart.lean
+2026-12-06T09:56:14.7580342Z SHA256 6895e45b611c3ec53e54b8fe7a299dc2e693159385b72d19b6e5637ef4b06d49
+2026-12-06T09:56:20.5932733Z 'Erdos132.DiameterArc.support_chart_of_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:20.6246653Z Axiom audit passed for EndpointChart.lean
+2026-12-06T09:56:20.6299880Z Lean exit 0, audit exit 0
+2026-12-06T09:56:20.6301516Z ##[endgroup]
+2026-12-06T09:56:20.6310547Z ##[group]DiameterCount
+2026-12-06T09:56:20.6311033Z + lean -j1 -o DiameterCount.olean DiameterCount.lean
+2026-12-06T09:56:20.6311561Z SHA256 43a4fca7505620cef7e94b305434ec0f182de08f60b3d551b5425e6a6928b4fa
+2026-12-06T09:56:24.9519846Z 'Erdos132.DiameterArc.diameter_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:24.9833464Z Axiom audit passed for DiameterCount.lean
+2026-12-06T09:56:24.9885623Z Lean exit 0, audit exit 0
+2026-12-06T09:56:24.9886538Z ##[endgroup]
+2026-12-06T09:56:24.9903344Z ##[group]CollinearRare
+2026-12-06T09:56:24.9903758Z + lean -j1 -o CollinearRare.olean CollinearRare.lean
+2026-12-06T09:56:24.9904238Z SHA256 94bfdc2f4b1777aca25d0144baaa31bd4eea64f7943e38ecef601a04edb14971
+2026-12-06T09:56:38.1327564Z 'Erdos132.CollinearRare.line_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:38.1329235Z 'Erdos132.CollinearRare.ordered_edges_le_twice_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:38.1330432Z 'Erdos132.CollinearRare.multiplicity_le_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:38.1331543Z 'Erdos132.CollinearRare.rare_eq_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:38.1332626Z 'Erdos132.CollinearRare.pred_card_le_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:38.1645934Z Axiom audit passed for CollinearRare.lean
+2026-12-06T09:56:38.1703237Z Lean exit 0, audit exit 0
+2026-12-06T09:56:38.1704064Z ##[endgroup]
+2026-12-06T09:56:38.1719495Z ##[group]CongruenceDiameter
+2026-12-06T09:56:38.1720124Z + lean -j1 -o CongruenceDiameter.olean CongruenceDiameter.lean
+2026-12-06T09:56:38.1720966Z SHA256 e5f710fc4ae2eb6123b04b066dc33be04d838685f555b19aacc782cf29fb2d25
+2026-12-06T09:56:50.5444369Z 'Erdos132.CongruenceDiameter.class_diameter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:50.5445795Z 'Erdos132.CongruenceDiameter.exists_rare_of_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:50.5762993Z Axiom audit passed for CongruenceDiameter.lean
+2026-12-06T09:56:50.5816282Z Lean exit 0, audit exit 0
+2026-12-06T09:56:50.5817111Z ##[endgroup]
+2026-12-06T09:56:50.5831930Z ##[group]ImaginaryQuadraticInert
+2026-12-06T09:56:50.5832600Z + lean -j1 -o ImaginaryQuadraticInert.olean ImaginaryQuadraticInert.lean
+2026-12-06T09:56:50.5833446Z SHA256 e95cf785b920f0b5d48544b44976feb32d1041480bbfacfe8945708a57bae346
+2026-12-06T09:56:54.5738192Z 'Erdos132.ImaginaryQuadraticInert.fresh_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:54.5739144Z 'Erdos132.ImaginaryQuadraticInert.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:54.5739914Z 'Erdos132.ImaginaryQuadraticInert.inert_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:54.6051328Z Axiom audit passed for ImaginaryQuadraticInert.lean
+2026-12-06T09:56:54.6105984Z Lean exit 0, audit exit 0
+2026-12-06T09:56:54.6106632Z ##[endgroup]
+2026-12-06T09:56:54.6117413Z ##[group]ImaginaryQuadraticPowers
+2026-12-06T09:56:54.6118135Z + lean -j1 -o ImaginaryQuadraticPowers.olean ImaginaryQuadraticPowers.lean
+2026-12-06T09:56:54.6119207Z SHA256 a2a2ed93135feca8d9e4f9a9b03a9648e5ea7087828d9e44e49f5accdf1a52aa
+2026-12-06T09:56:59.6802142Z ImaginaryQuadraticPowers.lean:14:2: warning: Try this: 
+2026-12-06T09:56:59.6804681Z   letI̵
+2026-12-06T09:56:59.6804953Z 
+2026-12-06T09:56:59.6805284Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T09:56:59.6806163Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T09:56:59.6807038Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T09:56:59.6807386Z 
+2026-12-06T09:56:59.6807701Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T09:56:59.6808768Z 'Erdos132.ImaginaryQuadraticPowers.prime_dvd_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:59.6809752Z 'Erdos132.ImaginaryQuadraticPowers.prime_power_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:56:59.7120545Z Axiom audit passed for ImaginaryQuadraticPowers.lean
+2026-12-06T09:56:59.7174549Z Lean exit 0, audit exit 0
+2026-12-06T09:56:59.7175566Z ##[endgroup]
+2026-12-06T09:56:59.7189486Z ##[group]RationalNormFrame
+2026-12-06T09:56:59.7189968Z + lean -j1 -o RationalNormFrame.olean RationalNormFrame.lean
+2026-12-06T09:56:59.7190565Z SHA256 52b644cf905014096f80cf1a0f6aad7c8b777f7ca8cef8f040b0185650757c25
+2026-12-06T09:57:06.7691059Z 'Erdos132.RationalNormFrame.integer_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:06.7693895Z 'Erdos132.RationalNormFrame.difference_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:06.7695114Z 'Erdos132.RationalNormFrame.integral_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:06.8007834Z Axiom audit passed for RationalNormFrame.lean
+2026-12-06T09:57:06.8072162Z Lean exit 0, audit exit 0
+2026-12-06T09:57:06.8072795Z ##[endgroup]
+2026-12-06T09:57:06.8085907Z ##[group]QuadraticLatticeHeight
+2026-12-06T09:57:06.8086467Z + lean -j1 -o QuadraticLatticeHeight.olean QuadraticLatticeHeight.lean
+2026-12-06T09:57:06.8087108Z SHA256 502ae093734418e1205d1eab82a60b02a973744da919b6bdef389e972ec3b13c
+2026-12-06T09:57:20.0384315Z QuadraticLatticeHeight.lean:1:0: warning: 
+2026-12-06T09:57:20.0384966Z 'Mathlib.Data.Real.Archimedean' has been deprecated: please replace this import by
+2026-12-06T09:57:20.0385331Z 
+2026-12-06T09:57:20.0385555Z import Mathlib.Algebra.Order.Archimedean.Real.Basic
+2026-12-06T09:57:20.0385975Z QuadraticLatticeHeight.lean:30:2: warning: Try this: 
+2026-12-06T09:57:20.0386541Z   letI̵
+2026-12-06T09:57:20.0386671Z 
+2026-12-06T09:57:20.0386872Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T09:57:20.0387342Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T09:57:20.0387826Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T09:57:20.0388110Z 
+2026-12-06T09:57:20.0388328Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T09:57:20.0388967Z 'Erdos132.QuadraticLatticeHeight.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:20.0389736Z 'Erdos132.QuadraticLatticeHeight.height_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:20.0390488Z 'Erdos132.QuadraticLatticeHeight.eventually_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:20.0391237Z 'Erdos132.QuadraticLatticeHeight.of_similarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:20.0392251Z 'Erdos132.QuadraticLatticeHeight.of_binary_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:20.0706421Z Axiom audit passed for QuadraticLatticeHeight.lean
+2026-12-06T09:57:20.0765061Z Lean exit 0, audit exit 0
+2026-12-06T09:57:20.0765782Z ##[endgroup]
+2026-12-06T09:57:20.0780386Z ##[group]RationalQuadraticHeight
+2026-12-06T09:57:20.0781130Z + lean -j1 -o RationalQuadraticHeight.olean RationalQuadraticHeight.lean
+2026-12-06T09:57:20.0782038Z SHA256 1c5a2ce04c37a7bd8b0bfaa5c03607414926c736eba62cc46565301e67e8ad26
+2026-12-06T09:57:32.3797849Z RationalQuadraticHeight.lean:47:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-06T09:57:32.3798893Z   ?a ^ (?n + 1)
+2026-12-06T09:57:32.3799266Z in the target expression
+2026-12-06T09:57:32.3799954Z   Int.instLEInt = ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.toLE
+2026-12-06T09:57:32.3800632Z 
+2026-12-06T09:57:32.3800755Z case e'_2
+2026-12-06T09:57:32.3801015Z A : Finset Plane
+2026-12-06T09:57:32.3801433Z c D : ℕ
+2026-12-06T09:57:32.3801670Z hc : 0 < c
+2026-12-06T09:57:32.3801978Z two : 2 ≤ #A
+2026-12-06T09:57:32.3802246Z coeff : 4 * c ≤ #A
+2026-12-06T09:57:32.3802570Z f : Plane → RationalNormFrame.Point
+2026-12-06T09:57:32.3802881Z t : ℚ
+2026-12-06T09:57:32.3803169Z label : ℝ → ℤ
+2026-12-06T09:57:32.3803606Z model : ∀ x ∈ A, ∀ y ∈ A, ↑(label (dist x y)) = t * RationalNormFrame.norm c (f x) (f y)
+2026-12-06T09:57:32.3804151Z height : ∀ d ∈ rareDistances A, 0 < label d ∧ label d ≤ ↑(#A ^ D)
+2026-12-06T09:57:32.3804516Z a : Plane
+2026-12-06T09:57:32.3804762Z ha : a ∈ A
+2026-12-06T09:57:32.3805113Z b : Plane
+2026-12-06T09:57:32.3805465Z hb : b ∈ A
+2026-12-06T09:57:32.3805877Z hab : dist a b ∈ rareDistances A
+2026-12-06T09:57:32.3806349Z site : Plane → ℤ × ℤ
+2026-12-06T09:57:32.3807980Z frame :
+2026-12-06T09:57:32.3808374Z   ∀ x ∈ ↑A,
+2026-12-06T09:57:32.3808754Z     ∀ y ∈ ↑A,
+2026-12-06T09:57:32.3816559Z       ((site x).1 - (site y).1) ^ 2 + ↑c * ((site x).2 - (site y).2) ^ 2 = 4 * ↑c * label (dist a b) * label (dist x y)
+2026-12-06T09:57:32.3817393Z scale : ℤ := 4 * ↑c * label (dist a b)
+2026-12-06T09:57:32.3817715Z positive : 0 < scale
+2026-12-06T09:57:32.3817985Z d : ℝ
+2026-12-06T09:57:32.3818262Z hd : d ∈ rareDistances A
+2026-12-06T09:57:32.3818705Z factor : 4 * ↑c ≤ ↑(#A)
+2026-12-06T09:57:32.3819313Z bound₁ : 4 * ↑c * label (dist a b) ≤ ↑(#A) * ↑(#A ^ D)
+2026-12-06T09:57:32.3820072Z bound₂ : 4 * ↑c * label (dist a b) * label d ≤ ↑(#A) * ↑(#A ^ D) * ↑(#A ^ D)
+2026-12-06T09:57:32.3821052Z ⊢ Int.instLEInt = ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.toLE
+2026-12-06T09:57:32.3822064Z 'Erdos132.RationalQuadraticHeight.rare_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:32.3822940Z 'Erdos132.RationalQuadraticHeight.eventually_many' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T09:57:32.3823807Z 'Erdos132.RationalQuadraticHeight.integral_model' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T09:57:32.4304452Z RationalQuadraticHeight.lean: proof hole reported by Lean
+2026-12-06T09:57:32.4359261Z Lean exit 1, audit exit 1
+2026-12-06T09:57:32.4360097Z ##[endgroup]
+2026-12-06T09:57:32.4373592Z ##[group]PlanarGram
+2026-12-06T09:57:32.4374097Z + lean -j1 -o PlanarGram.olean PlanarGram.lean
+2026-12-06T09:57:32.4374628Z SHA256 9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9
+2026-12-06T09:57:38.2194888Z 'Erdos132.PlanarGram.sqDist_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:38.2196123Z 'Erdos132.PlanarGram.sqDist_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:38.2197137Z 'Erdos132.PlanarGram.gram_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:38.2516777Z Axiom audit passed for PlanarGram.lean
+2026-12-06T09:57:38.2568336Z Lean exit 0, audit exit 0
+2026-12-06T09:57:38.2569136Z ##[endgroup]
+2026-12-06T09:57:38.2582574Z ##[group]IntrinsicGramAnchors
+2026-12-06T09:57:38.2583221Z + lean -j1 -o IntrinsicGramAnchors.olean IntrinsicGramAnchors.lean
+2026-12-06T09:57:38.2584039Z SHA256 69f6d6645cecf5bdd6b40118dd55e18eb6479f6285b543883d42e7646eab9f4a
+2026-12-06T09:57:45.0885702Z 'Erdos132.IntrinsicGramAnchors.raw_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:45.0886524Z 'Erdos132.IntrinsicGramAnchors.discriminant_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:45.0887280Z 'Erdos132.IntrinsicGramAnchors.diagonal_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:45.0888000Z 'Erdos132.IntrinsicGramAnchors.table_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:45.1199234Z Axiom audit passed for IntrinsicGramAnchors.lean
+2026-12-06T09:57:45.1270868Z Lean exit 0, audit exit 0
+2026-12-06T09:57:45.1271569Z ##[endgroup]
+2026-12-06T09:57:45.1284699Z IntrinsicPolynomialHeight skipped after a failed local dependency: RationalQuadraticHeight
+2026-12-06T09:57:45.1293707Z ##[group]QuadraticPrimeBudget
+2026-12-06T09:57:45.1294488Z + lean -j1 -o QuadraticPrimeBudget.olean QuadraticPrimeBudget.lean
+2026-12-06T09:57:45.1295325Z SHA256 fdfb10b96187e556e4f50a68cbd075ee2e788ccdebd96ac2776b4156e13d040a
+2026-12-06T09:57:51.3320626Z QuadraticPrimeBudget.lean:49:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-06T09:57:51.3321584Z   (∏ x ∈ ?s, ?f x) ^ ?n
+2026-12-06T09:57:51.3321907Z in the target expression
+2026-12-06T09:57:51.3322284Z   ∏ p ∈ P, p ^ 2 ≤ (4 * c) ^ (2 * exponent k)
+2026-12-06T09:57:51.3322492Z 
+2026-12-06T09:57:51.3322621Z c k : ℕ
+2026-12-06T09:57:51.3322844Z positive : 0 < c
+2026-12-06T09:57:51.3323093Z P : Finset ℕ
+2026-12-06T09:57:51.3323321Z count : #P = k
+2026-12-06T09:57:51.3324910Z h : ∏ p ∈ P, p ≤ (4 * c) ^ exponent k
+2026-12-06T09:57:51.3325400Z primes : ∀ p ∈ P, Nat.Prime p ∧ p % 4 = 3 ∧ ∃ r, ↑p ∣ r ^ 2 - ↑c ∧ ¬↑p ∣ r
+2026-12-06T09:57:51.3326010Z ⊢ ∏ p ∈ P, p ^ 2 ≤ (4 * c) ^ (2 * exponent k)
+2026-12-06T09:57:51.3326492Z 'Erdos132.QuadraticPrimeBudget.twice_exponent' depends on axioms: [propext, Quot.sound]
+2026-12-06T09:57:51.3327212Z 'Erdos132.QuadraticPrimeBudget.effective_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T09:57:51.3328102Z 'Erdos132.QuadraticPrimeBudget.effective_squared_list' depends on axioms: [propext,
+2026-12-06T09:57:51.3328542Z  sorryAx,
+2026-12-06T09:57:51.3328763Z  Classical.choice,
+2026-12-06T09:57:51.3328999Z  Quot.sound]
+2026-12-06T09:57:51.3637475Z QuadraticPrimeBudget.lean: proof hole reported by Lean
+2026-12-06T09:57:51.3686686Z Lean exit 1, audit exit 1
+2026-12-06T09:57:51.3687333Z ##[endgroup]
+2026-12-06T09:57:51.3701774Z VariableQuadraticHeight skipped after a failed local dependency: QuadraticPrimeBudget, IntrinsicPolynomialHeight
+2026-12-06T09:57:51.4829590Z ##[error]Process completed with exit code 1.
+2026-12-06T09:57:51.5068983Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T09:57:51.5069573Z with:
+2026-12-06T09:57:51.5069857Z   name: w50-rational-quadratic-height-kernel
+2026-12-06T09:57:51.5070196Z   path: results/
+2026-12-06T09:57:51.5070453Z   if-no-files-found: error
+2026-12-06T09:57:51.5070739Z   compression-level: 6
+2026-12-06T09:57:51.5070999Z   overwrite: false
+2026-12-06T09:57:51.5071252Z   include-hidden-files: false
+2026-12-06T09:57:51.5071553Z env:
+2026-12-06T09:57:51.5071785Z   PYTHONUTF8: 1
+2026-12-06T09:57:51.5072062Z ##[endgroup]
+2026-12-06T09:57:52.0276382Z (node:1756) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T09:57:52.0277384Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T09:57:52.0409357Z With the provided path, there will be 20 files uploaded
+2026-12-06T09:57:52.0414548Z Artifact name is valid!
+2026-12-06T09:57:52.0416246Z Root directory input is valid!
+2026-12-06T09:57:52.4341526Z Beginning upload of artifact content to blob storage
+2026-12-06T09:57:52.4866971Z (node:1756) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T09:57:54.0218996Z Uploaded bytes 8361
+2026-12-06T09:57:54.0952531Z Finished uploading artifact content to blob storage!
+2026-12-06T09:57:54.0953562Z SHA256 digest of uploaded artifact zip is 00ab89d9034e30ab182d653cbf2ef7ce4cff8ca264f4cf81e671f52432c3a565
+2026-12-06T09:57:54.0956783Z Finalizing artifact upload
+2026-12-06T09:57:54.4559927Z Artifact w50-rational-quadratic-height-kernel.zip successfully finalized. Artifact ID 15981891012
+2026-12-06T09:57:54.4561320Z Artifact w50-rational-quadratic-height-kernel has been successfully uploaded! Final size is 8361 bytes. Artifact ID is 15981891012
+2026-12-06T09:57:54.4576087Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47606893643/artifacts/15981891012
+2026-12-06T09:57:54.4945191Z Post job cleanup.
+2026-12-06T09:57:54.6712062Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T09:57:54.6999733Z git version 2.56.1.windows.1
+2026-12-06T09:57:54.7056188Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\7e1ac6ee-6a90-4eb1-847f-7d8b71acc208\.gitconfig'
+2026-12-06T09:57:54.7082101Z Temporarily overriding HOME='D:\a\_temp\7e1ac6ee-6a90-4eb1-847f-7d8b71acc208' before making global git config changes
+2026-12-06T09:57:54.7083636Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T09:57:54.7094509Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-06T09:57:54.7409606Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:57:54.7710034Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T09:57:55.2717903Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:57:55.3022794Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T09:57:55.7551066Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:57:55.7853897Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T09:57:56.2850186Z Post job cleanup.
+2026-12-06T09:57:56.4647080Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T09:57:56.4925175Z git version 2.56.1.windows.1
+2026-12-06T09:57:56.4976771Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\eca1c083-92cd-4abb-a541-aa5980e0182c\.gitconfig'
+2026-12-06T09:57:56.5001201Z Temporarily overriding HOME='D:\a\_temp\eca1c083-92cd-4abb-a541-aa5980e0182c' before making global git config changes
+2026-12-06T09:57:56.5002610Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T09:57:56.5013242Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\upstream
+2026-12-06T09:57:56.5330626Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:57:56.5623790Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T09:57:57.0262434Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:57:57.0560641Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T09:57:57.5217448Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:57:57.5512506Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T09:57:58.0367343Z Post job cleanup.
+2026-12-06T09:57:58.2126450Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T09:57:58.2397118Z git version 2.56.1.windows.1
+2026-12-06T09:57:58.2444653Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\9f1b79ef-f952-4eb2-9d49-ffe36455fa0b\.gitconfig'
+2026-12-06T09:57:58.2464405Z Temporarily overriding HOME='D:\a\_temp\9f1b79ef-f952-4eb2-9d49-ffe36455fa0b' before making global git config changes
+2026-12-06T09:57:58.2465799Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T09:57:58.2475404Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-06T09:57:58.2781615Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T09:57:58.3084967Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T09:57:58.7982201Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T09:57:58.8289645Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T09:57:59.2950977Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T09:57:59.3238004Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T09:57:59.8968568Z Cleaning up orphan processes
+2026-12-06T09:57:59.9066941Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
