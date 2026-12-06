@@ -1,0 +1,12 @@
+{
+  "target": "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2",
+  "status": "CHECKED_LIMIT_OF_LOW_MOMENT_SCREEN",
+  "premise": "All normalized edge-root tail blocks are perfect matchings. Thus D B has entries 0 or 1 for point-excess adjacency D and the point-line incidence matrix B.",
+  "derivation": [
+    "Write C = B Bᵀ - 3 I for the degree-six collinearity adjacency on 35 points. Pair and quadrangle uniqueness give D = J + 5I - C². D has degree 4. The adjacency C has degree 6 and each adjacent pair has precisely one common neighbor.",
+    "Then tr C=0, tr C²=210, tr C³=210 and tr D²=140. Expanding D² yields -27J + 25I - 10C² + C⁴, hence tr C⁴=2310.",
+    "The squared Frobenius norm of the binary D B is its sum of entries, 420. Since B Bᵀ=C+3I this gives tr(C D²)=0. The expanded D² then gives tr C⁵=7770."
+  ],
+  "feasibility": "The eigenvalue multiset {6^1, (-1)^6, sqrt(6)^14, (-sqrt(6))^14} satisfies every one of these moments and gives D eigenvalues 4^7, (-1)^28. The determinant condition that C+3I have square determinant also holds. These scalar constraints alone therefore cannot eliminate the all-perfect-root case; existence of an incidence graph does not follow. The associated distance-regular parameter tuple is {6,4,1;1,1,6}, without claiming every hypothetical graph is distance-regular.",
+  "arithmetic_audit": "\"\"\"Test the candidate point and excess spectra against the exact low moments.\"\"\"\nfrom math import isqrt\n\n# Traces of collinearity C in a 35-point cubic incidence structure with\n# girth >=10 and 0/1 point-to-line excess incidence Q=DB.\n# D = J + 5I - C^2, tr(C D^2) = 0.\nmoments = [35, 0, 210, 210, 2310, 7770]\n\ndef spectrum_moment(power):\n    # 6 once, -1 six times, plus both conjugates of sqrt(6) 14 times.\n    pair = 0 if power % 2 else 28 * (6 ** (power // 2))\n    return 6 ** power + 6 * (-1) ** power + pair\n\nassert [spectrum_moment(i) for i in range(6)] == moments\nassert -27*35 + 25*35 - 10*moments[2] + moments[4] == 4*35\nassert -27*6*35 + 25*moments[1] - 10*moments[3] + moments[5] == 0\n# Putative D spectrum: principal eigenvalue 4, six further 4s, twenty-eight -1s.\nassert 7*4 - 28 == 0 and 7*4**2 + 28 == 140\n# Required determinant of C+3I = B B^T is a square, including conjugates.\ndet = 9 * 2 ** 6 * (3**2 - 6) ** 14\nassert isqrt(det)**2 == det\nprint('C moments', moments, 'D moments', [35,0,140], 'det(B B^T)',det)\n"
+}
