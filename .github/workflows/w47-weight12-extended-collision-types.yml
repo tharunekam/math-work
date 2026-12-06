@@ -1,0 +1,67 @@
+name: W47 native weight-twelve exact collision types
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-weight12-extended-collision-types.yml
+      - research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-collision-types.cpp
+      - research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-extended-native/collate-collision-types.py
+      - research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-extended-native/support-0.txt
+      - research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-extended-native/support-1.txt
+permissions:
+  contents: read
+  actions: read
+jobs:
+  types:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        parity: [0,1]
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-collision-types.cpp
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-extended-native/support-0.txt
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-extended-native/support-1.txt
+          sparse-checkout-cone-mode: false
+      - name: Exhaust the exact row differences on this disjoint index shard
+        shell: bash
+        env:
+          PARITY: ${{ matrix.parity }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-collision-types.cpp -lgmpxx -lgmp -o collision-types
+          ./collision-types "research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-extended-native/support-$PARITY.txt" "$PARITY" 480 244 "$SHARD" 16 | tee types.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w12-collision-480-244-${{ matrix.parity }}-${{ matrix.shard }}
+          path: types.json
+  combine:
+    needs: types
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-extended-native/collate-collision-types.py
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-extended-native/summary.json
+          sparse-checkout-cone-mode: false
+      - name: Verify pair counts, genuine witnesses and the complete shard union
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'w12-collision-480-244-*' --dir inputs
+          python3 -I research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-extended-native/collate-collision-types.py inputs | tee complete-types.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w12-all-collision-types
+          path: complete-types.json
