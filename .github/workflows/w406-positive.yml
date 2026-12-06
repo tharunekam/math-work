@@ -5,6 +5,9 @@ on:
     paths:
       - .github/workflows/w406-positive.yml
       - research/math-fleet/workers/w406/positive/check_bounded.py
+      - research/math-fleet/workers/w406/positive/integration/make_zero_transport.py
+      - research/math-fleet/workers/w406/positive/integration/check_zero_transport.py
+      - research/math-fleet/workers/w406/positive/integration/ZeroTransportCore.lean
       - research/math-fleet/workers/w406/positive/project_batch_priority.py
       - research/math-fleet/workers/w406/positive/batch-projection-input.json
       - research/math-fleet/workers/w406/positive/prime61/reductions/**
@@ -60,7 +63,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -840,3 +843,68 @@ jobs:
       BC: ${{ github.workspace }}/batch
       CHECK_MEM: "6G"
     steps: *w406_bounded_steps
+
+  zero_transport:
+    if: contains(github.event.head_commit.message, '[zero-transport]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    concurrency:
+      group: math-fleet-w406-zero-transport
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            research/math-fleet/workers/w406/positive/integration
+            research/math-fleet/workers/w406/zero/frontier/reflection
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+      - name: Preserve the exact reflected core and generate the isolated transport
+        run: |
+          set -euo pipefail
+          python3 research/math-fleet/workers/w406/positive/integration/make_zero_transport.py \
+            . "$RUNNER_TEMP/w406-zero-transport-native" --pilot
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/w406-transport-lean.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst \
+            -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+      - name: Kernel-check both evaluator equalities and the generic Valid transport
+        run: |
+          set -euo pipefail
+          python3 research/math-fleet/workers/w406/positive/integration/check_zero_transport.py \
+            "$RUNNER_TEMP/w406-zero-transport-native" "$RUNNER_TEMP/w406-zero-transport-results" \
+            "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-zero-transport-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w406-zero-transport-results/
+          if-no-files-found: warn
+      - name: Preserve the actual native transport verdict
+        if: always()
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/w406-zero-transport-results/receipt.json"
+          test -f "$receipt" || exit 0
+          dest="research/math-fleet/workers/w406/positive/integration/receipts/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json"
+          git config user.name 'math-fleet Lean transport check'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w406
+            git checkout --quiet --detach FETCH_HEAD
+            if test -f "$dest"; then cmp "$receipt" "$dest"; exit 0; fi
+            mkdir -p "$(dirname "$dest")"
+            cp "$receipt" "$dest"
+            git add -- "$dest"
+            git commit -m "Erdos1052: preserve exact generic zero transport verdict $GITHUB_RUN_ID"
+            if git push origin HEAD:refs/heads/research/math-fleet/w406; then exit 0; fi
+          done
+          exit 1
