@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-06T12:24:23Z",
+  "timestamp": "2026-12-06T14:25:50Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -208,7 +208,7 @@
       "commit": "281927920f334adb345f8658e50bd4fba9312824",
       "path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/archive-next-kernels/standalone-01-propagation.json"
     },
-    "status_note": "Original-planner generation 6 claim and heartbeat accepted in 47628408720/job/146015059046, confirmed by actual log push/readback and live CONTROL at 023e824064c3fc74dea5f35e93f6eed9f977b730, blob 7e29d4d7ab0996b98af03ee9c0a46d6e7ab71c04. New checkpoint for 35 independently replayed helper clauses queued in 47656363215, no predicted verdict."
+    "status_note": "Live agent-operations CONTROL 1cf8619d85f5978c86dccbf9589a2553a078d328 blob 64179452943f9ab0442546052b30ee33c5067db2 confirms generation 6 expired at 14:09:43 UTC 2026-12-06. Existing original-planner checkpoint job 146103590107 remains queued; no competing claim started."
   },
   "current_scope": "Finish the concrete 2,191-terminal historical partition, reuse the 488 frozen cases inside that partition, and close the exact canonical H4 target.",
   "subtasks": {
@@ -254,7 +254,7 @@
         }
       }
     },
-    "status_note": "V10: exact candidate union remains 767; 14 prior archive cases discharged to 1968 distinct new unconditional helper rows plus 430 original direct blockers; combined 4513-row original-only tape replayed, 35 new minimized failed-literal clauses with 26 strictly reduced supports and five compact Lean sources. No new historical terminal closure in 1424 residual. Generation 6 recovered; ordinary Lean verification pending, no whole H4 proof.",
+    "status_note": "V11: 16 additional previously archived cases independently discharged to 2696 unconditional archive rows, 3126 standalone with original direct blockers and 71687 hints. All independently replayed; 3359 focused depth-one/two probes on 60 disjoint guards generated one original-only helper, compact 2-step Lean source, no new exact terminal exclusion. Candidate union 767, 1424 remain; no whole theorem or new kernel acceptance.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -489,7 +489,7 @@
       "reproducible_generator_commit": "b9654368fc7e8a3d07f38a3d1444952ed4a1eb44",
       "workflow_commit": "b82a9ef1fb508820a2a767d3d988143b90d391e7",
       "workflow_run": 47628791248,
-      "workflow_status": "Observed generation job 146016267065 success in 47628791248; 88 exact disjoint IDs outside V6 replayed, 13442 steps and 483908 hints, 29 modules persisted at a7588bed3366563c678bdb69d42ba89f13fd1123. Six prove jobs queued. Includes two already counted in V7; no ordinary Lean verdict yet.",
+      "workflow_status": "Generation job accepted numerical output; shard 1 failure exit 143 runner shutdown before an archive module verdict, other jobs latest observed queued.",
       "full_archive_reconciliation": {
         "source_commit": "a7588bed3366563c678bdb69d42ba89f13fd1123",
         "manifest_blob": "26e8ec6fc8c2b1bc24ab4fa133d17bd0599acab9",
@@ -500,6 +500,15 @@
         "candidate_v6_plus_archive": 760,
         "remaining": 1431,
         "kernel_verdict": null
+      },
+      "observed_shard1_failure": {
+        "run": 47628791248,
+        "job": 146075836585,
+        "source": "a7588bed3366563c678bdb69d42ba89f13fd1123",
+        "conclusion": "failure",
+        "exit_status": 143,
+        "diagnostic": "2026-12-06T14:18:34.8548495Z Process completed with exit code 143; runner received shutdown signal. Lean printed exclude_verified_cube, unsat_of_residual_cover and CaseTree.excludes_of_leaves standard-only axioms for prerequisites; no ArchiveBeyond module acceptance observed. Not a proof error or a successful kernel verdict.",
+        "url": "https://github.com/tharunekam/math-work/actions/runs/47628791248/job/146075836585"
       }
     },
     "historical_multipath_170": {
@@ -662,6 +671,83 @@
         "kernel_verdict": null,
         "scope": "Generalized helper exclusions, not historical exact guards; proof sources generated and replayed independently in compact original-only representation."
       }
+    },
+    "v11_archive_discharge": {
+      "source_pin": "043b1c7a3639fae352c3efcda621790370e4dfee",
+      "commit": "fbf81abf29dad851b0648754089f288470b3327f",
+      "manifest_blob": "95fe94880ebbf182357f6759c2dad155e5820c4c",
+      "manifest": "verification/composition/v11-archive-discharge.json",
+      "archive_modules": "04–09, disjoint from V10 modules 00–03",
+      "cases": 16,
+      "direct_unique": 430,
+      "archive_rows": 2696,
+      "total_rows": 3126,
+      "hints": 71687,
+      "reduced_guard_ids": [
+        1021,
+        1967,
+        1968,
+        1086,
+        2024,
+        2027,
+        2030,
+        2031
+      ],
+      "pack_commit": "6011414ac5989d0c8be2f9be6bfc5ff8c36cac7c",
+      "new_ids": [],
+      "scope": "Previously archived exact sparse certificates lifted to unconditional original clauses; local and lifted replay. No new exact terminal coverage."
+    },
+    "v11_depth_two": {
+      "commit": "87f51bdf17e9947b3feefa0399d46e5e26c04d84",
+      "receipt_blob": "09a9b22406e49a82c5f05c055907730e0f93df2e",
+      "receipt": "verification/composition/v11-twolevel.json",
+      "seed_rows": 3126,
+      "stats": {
+        "initial_replayed": 3126,
+        "probes": 480,
+        "failed": 1,
+        "two_level_probes": 2879,
+        "initial_closure": 0,
+        "post_closure": 0
+      },
+      "probe_guards": 60,
+      "new_helper_rows": 1,
+      "new_ids": [],
+      "candidate_union": 767,
+      "remaining": 1424,
+      "kernel_source_commit": "83692781b8a5be1417a29015afaab659fb2748ec",
+      "kernel_source_blob": "8db0cc3b58ebe1d86ec548db3eb804dbd35160c7",
+      "manifest_blob": "e53706a1c266865553fa50ba23aa8015f504a028",
+      "kernel_source": "verification/v11-kernels/V11DepthTwoHelper.lean",
+      "compact_record": {
+        "clause_id": 24729,
+        "probe_terminal": 870,
+        "guard": [
+          162,
+          213,
+          -211,
+          180,
+          234,
+          182,
+          196,
+          -181,
+          228,
+          209,
+          -203,
+          235,
+          -231,
+          249,
+          137,
+          55
+        ],
+        "steps": 2,
+        "hints": 40,
+        "original_origins": 23,
+        "derived_dependencies": 0,
+        "full_assumption_count": 31
+      },
+      "kernel_verdict": null,
+      "scope": "Exact original-only standalone V11 tape; independent strict replay, 60 guards outside the recorded prior probe cohorts, one generalized helper (31 to 16 assumptions) with two-step compact source. No new complete terminal closure. Full V10+V11 tape join could not execute due to connector call cap; not claimed."
     }
   },
   "last_verified_canonical_reduction": {
