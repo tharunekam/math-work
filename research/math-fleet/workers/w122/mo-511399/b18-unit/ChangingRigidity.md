@@ -1,0 +1,9 @@
+# Rigidity of the varying construction at the published parameter
+
+Set $B=3n$, allow $b(n)$ of degree at most two, and let $c=1+3(B^2-1)b+3B^2(B^2-4)b^2+B^2(B^2-4)^2b^3$. Write $F=(x+1)(bx+1)(cx+1)$. Suppose $b,x\in\mathbb Q[n]$ have coefficients integral at 23, $\deg x\le4$, and $F$ is a polynomial square. If $b(1)=11$ and $x(1)=29$, then $b=12n^2-1$ and $x=36n^2-7$. With $x(1)=237629$ there is no solution. This includes integer-valued polynomials on all integer arguments in these degrees, since their denominators divide $4!$.
+
+Write the two unknown polynomials in powers of $n-1$. The two anchored values leave six free coefficients. Over $\mathbb F_{23}$ the verifier enumerates all $23^6$ choices. A sieve first evaluates the product at every residue. The survivors are tested for a polynomial square by exact multiplication of the candidate square root determined from its leading coefficients. For the fifth point no tuple survives; for 29 the unique tuple is the reduction of the displayed polynomials.
+
+For the latter, assume a second lift and choose the smaller finite 23-adic coefficient valuation $j\ge1$ of the two differences from the known solution. Write their normalized differences modulo 23 as $db,dx$, at least one nonzero, both vanishing at $n=1$. A square root has 23-integral coefficients by Gauss's lemma for the Gauss norm, and its reduction is the known root $Y_0$ up to sign. Comparison modulo $23^j$ and then modulo $23^{j+1}$ requires
+$$Y_0\mid F_b\,db+F_x\,dx\pmod {23}.$$
+Indeed after fixing the sign the other square-root factor is congruent to $2Y_0$ and has Gauss norm one; divisibility of their product by $23^j$ forces the root difference to be divisible by $23^j$. In the quotient by $Y_0$, the two anchored basis columns for $db$ and four for $dx$ have rank six. This forces both normalized differences to vanish, a contradiction. The coefficient polynomial $b$ varies freely throughout the proof.
