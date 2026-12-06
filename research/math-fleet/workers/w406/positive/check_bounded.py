@@ -59,6 +59,8 @@ def selected_sources(workspace, mode):
         (workspace / "work", "prime47", "reductions/" + SECOND + ".lean"),
         (workspace / "work", "prime61/small-horizon", "reductions/" + THIRD + ".lean"),
     ]
+    if mode == "tail103":
+        return [*chain[:2], (workspace / "work", "prime47/isolated", "proofs/" + SECOND + ".H2.lean")]
     if mode == "prime383":
         chain.extend([
             (workspace / "work", "prime61/next-frontiers", "reductions/" + PRIME127 + ".lean"),
@@ -76,7 +78,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", *ARM_BLOBS}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", *ARM_BLOBS}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -114,7 +116,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47"}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "tail103"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
         receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
@@ -161,6 +163,11 @@ def stage(workspace):
                 "b5c74bfa121e7fc14c3277035c91a438cf54f4ca7317e90deff83124627a5ae8", 523819,
             ):
                 raise ValueError("the 171 verified numeric packet groups differ from their source")
+        if mode == "tail103" and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != (
+                "48d7cf017ed058f4b64a4d7bbc3fd4c6b4a76db1", "a774dcadad04c252cca47880f8f76ac0af09998f98ca3f32e80b4a4fd97107fe", 13050,
+            ):
+                raise ValueError("The isolated twelve-row prime103 witness differs from its pinned source")
         if mode == "finite47" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != (
                 "753f1d4c1769da80f90be679dff6c87f8c133cd5",
