@@ -1,0 +1,217 @@
+{
+  "observed_utc": "2026-12-06 05:30:06 UTC",
+  "worker_commit": "2dda549117695d28ab28d1766aa686a76d567335",
+  "stock_run": 47613246915,
+  "scope": "Independent source, interval and clipping comparison; the stock checker supplies separate per-file kernel verdicts.",
+  "rows": [
+    {
+      "endpoint": 3,
+      "original_parent": "reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H3.R1.lean",
+      "original_parent_blob": "188f65983b96db3613317e80dfa6f26ff10e2e20",
+      "original_parent_sha256": "9b92c6f9d5b6bfb001678aed51f537c02e788ffd626c576e23bf1a0b8767b976",
+      "original_parent_verdict_sha256": "50580c66527cbd3b068a83a9c3e6067fc43cc58d90324ddbd1823c8318853ce7",
+      "original_checked_commit": "5dbd24ef3876dab43905a4147a8183ac83adf99e",
+      "original_parent_goal": "let inner : ℕ → ℤ := fun r => ∑ j ∈ (Icc 1 22301).filter (fun (j : ℕ) => Squarefree j ∧ ∀ q ∈ j.primeFactors, r < q ∧ q < 22301+1),\n      if 22301 < j*r then moebius j * (((Icc 1 (11092009835083/(j*r))).filter (fun t => ∀ m < r, 2 ≤ m → ¬ m ∣ t)).card : ℤ) else 0\n  (∑ r ∈ (Ico 17 1825).filter Nat.Prime, inner r) % 70368744177663 = 69840251666854",
+      "reduction_blob": "1a4e502243ceba7f2e408d7a76f19b88a4806be3",
+      "actual_target_after_unfold": "let inner : ℕ → ℤ := fun p =>\n    ∑ j ∈ (Icc 1 22301).filter\n        (fun j => Squarefree j ∧ ∀ q ∈ j.primeFactors, p < q ∧ q < 22301 + 1),\n      if 22301 < j * p then\n        moebius j * (((Icc 1 (11092009835083 / (j * p))).filter\n          (fun t => ∀ m < p, 2 ≤ m → ¬ m ∣ t)).card : ℤ)\n      else 0\n(∑ p ∈ (Ico 17 1825).filter Nat.Prime, inner p) % 70368744177663 = 69840251666854",
+      "alpha_whitespace_type_ascription_normalized_equal": true,
+      "max_odd_prefix": "248677469",
+      "last_cut": 248774656,
+      "saturated": true,
+      "intervals": [
+        {
+          "start": 0,
+          "end": 2686976,
+          "interval": "[start,end)",
+          "count": 89,
+          "first_segment_start": 0,
+          "last_segment_end": 2686976,
+          "all_contiguous": true,
+          "sum": -145653356864,
+          "hypothesis": "part 2686976 = (-145653356864 : ℤ)"
+        },
+        {
+          "start": 2686976,
+          "end": 9043968,
+          "interval": "[start,end)",
+          "count": 89,
+          "first_segment_start": 2686976,
+          "last_segment_end": 9043968,
+          "all_contiguous": true,
+          "sum": -107354603489,
+          "hypothesis": "part 9043968 = part 2686976 + (-107354603489 : ℤ)"
+        },
+        {
+          "start": 9043968,
+          "end": 62914560,
+          "interval": "[start,end)",
+          "count": 89,
+          "first_segment_start": 9043968,
+          "last_segment_end": 62914560,
+          "all_contiguous": true,
+          "sum": -196139578515,
+          "hypothesis": "part 62914560 = part 9043968 + (-196139578515 : ℤ)"
+        },
+        {
+          "start": 62914560,
+          "end": 248774656,
+          "interval": "[start,end)",
+          "count": 89,
+          "first_segment_start": 62914560,
+          "last_segment_end": 248774656,
+          "all_contiguous": true,
+          "sum": -79344971941,
+          "hypothesis": "(∑ p ∈ (Ico 17 1825).filter Nat.Prime, inner p) = part 62914560 + (-79344971941 : ℤ)"
+        }
+      ],
+      "exact_signed_sum": -528492510809,
+      "canonical_residue": 69840251666854
+    },
+    {
+      "endpoint": 4,
+      "original_parent": "reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.lean",
+      "original_parent_blob": "58259404c898148cc8ff9c4b7ca1b8c72705f553",
+      "original_parent_sha256": "d189335ecb6a956888d76a54a6328f8911e12038f76adcc40a213ae41d643cdb",
+      "original_parent_verdict_sha256": "d818d68e4593b2097fa7085bf6420bbcb63cd395aba1699cfbecc7c4272ad56f",
+      "original_checked_commit": "6b96532684f3655c7174c2d2a0fa6cd13da9d7c3",
+      "original_parent_goal": "let inner : ℕ → ℤ := fun r => ∑ j ∈ (Icc 1 31110).filter (fun (j : ℕ) => Squarefree j ∧ ∀ q ∈ j.primeFactors, r < q ∧ q < 31110+1),\n      if 31110 < j*r then moebius j * (((Icc 1 (30110134441897/(j*r))).filter (fun t => ∀ m < r, 2 ≤ m → ¬ m ∣ t)).card : ℤ) else 0\n  (∑ r ∈ (Ico 17 2343).filter Nat.Prime, inner r) % 70368744177663 = 68956720395337",
+      "reduction_blob": "49765470488ea70ca3a9585045524753ddf0e84f",
+      "actual_target_after_unfold": "let inner : ℕ → ℤ := fun p =>\n    ∑ j ∈ (Icc 1 31110).filter\n        (fun j => Squarefree j ∧ ∀ q ∈ j.primeFactors, p < q ∧ q < 31110 + 1),\n      if 31110 < j * p then\n        moebius j * (((Icc 1 (30110134441897 / (j * p))).filter\n          (fun t => ∀ m < p, 2 ≤ m → ¬ m ∣ t)).card : ℤ)\n      else 0\n(∑ p ∈ (Ico 17 2343).filter Nat.Prime, inner p) % 70368744177663 = 68956720395337",
+      "alpha_whitespace_type_ascription_normalized_equal": true,
+      "max_odd_prefix": "483914603",
+      "last_cut": 483917824,
+      "saturated": true,
+      "intervals": [
+        {
+          "start": 0,
+          "end": 4718592,
+          "interval": "[start,end)",
+          "count": 30,
+          "first_segment_start": 0,
+          "last_segment_end": 4718592,
+          "all_contiguous": true,
+          "sum": -385654186178,
+          "hypothesis": "part 4718592 = (-385654186178 : ℤ)"
+        },
+        {
+          "start": 4718592,
+          "end": 26214400,
+          "interval": "[start,end)",
+          "count": 31,
+          "first_segment_start": 4718592,
+          "last_segment_end": 26214400,
+          "all_contiguous": true,
+          "sum": -407963511100,
+          "hypothesis": "part 26214400 = part 4718592 + (-407963511100 : ℤ)"
+        },
+        {
+          "start": 26214400,
+          "end": 226492416,
+          "interval": "[start,end)",
+          "count": 30,
+          "first_segment_start": 26214400,
+          "last_segment_end": 226492416,
+          "all_contiguous": true,
+          "sum": -541386292571,
+          "hypothesis": "part 226492416 = part 26214400 + (-541386292571 : ℤ)"
+        },
+        {
+          "start": 226492416,
+          "end": 483917824,
+          "interval": "[start,end)",
+          "count": 31,
+          "first_segment_start": 226492416,
+          "last_segment_end": 483917824,
+          "all_contiguous": true,
+          "sum": -77019792477,
+          "hypothesis": "(∑ p ∈ (Ico 17 2343).filter Nat.Prime, inner p) = part 226492416 + (-77019792477 : ℤ)"
+        }
+      ],
+      "exact_signed_sum": -1412023782326,
+      "canonical_residue": 68956720395337
+    }
+  ],
+  "proofs": [
+    {
+      "target": "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H3.R1.H3.R1.H1.lean",
+      "blob": "29860c589f84123da47a20d34c6e5da28d6e6ff9",
+      "interval": [
+        0,
+        2686976
+      ],
+      "checkpoints": 89
+    },
+    {
+      "target": "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H3.R1.H3.R1.H2.lean",
+      "blob": "436d0b4b64648ec2eda8b3849c849b77140121ec",
+      "interval": [
+        2686976,
+        9043968
+      ],
+      "checkpoints": 89
+    },
+    {
+      "target": "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H3.R1.H3.R1.H3.lean",
+      "blob": "1c67c72c2d353513e937d2bd3196e2de7c76ed0a",
+      "interval": [
+        9043968,
+        62914560
+      ],
+      "checkpoints": 89
+    },
+    {
+      "target": "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H3.R1.H3.R1.H4.lean",
+      "blob": "0d704204ee1f9ab82bf48ceb86b3d28ea1d5670e",
+      "interval": [
+        62914560,
+        248774656
+      ],
+      "checkpoints": 89
+    },
+    {
+      "target": "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean",
+      "blob": "9a276e6ed0d95ff3b00933712500494bc74d12a6",
+      "interval": [
+        0,
+        4718592
+      ],
+      "checkpoints": 30
+    },
+    {
+      "target": "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H2.lean",
+      "blob": "7c0eda693c6012ab6b6ca359798fcc0b648bdb03",
+      "interval": [
+        4718592,
+        26214400
+      ],
+      "checkpoints": 31
+    },
+    {
+      "target": "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H3.lean",
+      "blob": "0e0eb5693c2e23c302b2dcd777e18f70043a049e",
+      "interval": [
+        26214400,
+        226492416
+      ],
+      "checkpoints": 30
+    },
+    {
+      "target": "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H4.lean",
+      "blob": "ebed03d3b7680d450bd52414eb6dd80f1078c297",
+      "interval": [
+        226492416,
+        483917824
+      ],
+      "checkpoints": 31
+    }
+  ],
+  "checks": [
+    "Only the bound prime variable, whitespace and the explicit type annotation in the original parent lambda differ when the new reduction's final change command is paired with its local inner definition. Both reconstructed propositions match byte for byte after those normalizations.",
+    "For primes p in [17,R), the strict condition y < j*p is exactly floor(y/p)+1 ≤ j. The public Ico ends at y+1, including j=y. The original upper prime-factor constraint q < y+1 follows from q|j, 1 ≤ j ≤ y, q≤j.",
+    "The clipped count for each j scans the odd positions 2*i+1 with 0≤i<min(floor((floor(x/p/j)+1)/2),a). The endpoint i=a is excluded. Survivors at an even t are impossible since 2<p. Repeated natural division equals floor(x/(j*p)).",
+    "Sign contributions use count(μ(j)=+1) minus count(μ(j)=−1). All surviving squarefree indices have μ(j)=±1. The signed interval differences are negative and add in the order H1,H2,H3,H4. The original signed sum has no leading negation; the residue is the nonnegative integer remainder of the signed total.",
+    "Since j*p ≥ y+1, every local prefix has length at most floor((floor(x/(y+1))+1)/2). The last numeric cut exceeds this upper bound at each endpoint, so the rightmost interval ends at the full original sum. Its source uses the exact unmodified parent inner sum.",
+    "The four disjoint intervals start at zero and have no common positions. For each of the 478 recorded rows, end−length*blocks is the preceding endpoint. Every slice's accumulated integer change agrees with its public hypothesis. A second read of both committed reduction files matched the staged exact source bytes."
+  ],
+  "stock_receipts": "components-partitioned/verification/<problem>-47613246915-1.json; each is written immediately by unchanged stock lint/check upon completion."
+}
