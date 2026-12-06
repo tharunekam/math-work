@@ -1,0 +1,43 @@
+# Common empty squares under coordinated isometries
+
+For an \(n\)-cube \(n\ge2\), let \(N=n(n-1)2^{n-3}\) be the number of geometric squares, \(G\) the cube isometry group, and \(E(H)\) the set of empty geometric squares in a graph \(H\). For \(q\ge1\), the existence of a common empty square for **every** tuple \(g_1,\ldots,g_q\in G\) is equivalent to
+\[
+  \min_{g_1,\ldots,g_q}\big|\bigcap_{a=1}^qg_aE(H)\big|\ge1.
+\]
+Isometries may be chosen after inspecting the complete graph. The question here is exact simultaneous coverage of its host squares. A small positive frequency of uncovered squares can tend to zero.
+
+**Unrestricted perturbations.** Given any square-free graphs \(H_n\) and any prescribed \(q_n=o(n)\), there are subgraphs obtained by deleting \(o(1)\) of all host edges such that every \(q_n\)-tuple has a common empty square. For \(q_n=o(n/\log n)\) there is also an ordinarily saturated square-free graph of density at least \(p(H_n)-o(1)\) with this property. In particular these statements apply starting with true edge maxima and preserve limiting maximum density. The resulting graphs need not be exact edge maxima.
+
+## A simultaneous estimate
+
+For events \(A_x\), \(x\in X\), determined by independent variables, join two events when they use a common variable. Suppose that this dependency graph has a proper \(r\)-coloring, and \(Z=\sum_x1_{A_x}\). Within each color class the indicators are jointly independent. By Hölder applied to the classes,
+\[
+ \mathbb E e^{-s Z/r}\le
+ \prod_{\ell=1}^r\big(\mathbb E e^{-s Z_\ell}\big)^{1/r}
+ \le \exp[-(1-e^{-s})\,\mathbb E Z/r].
+\]
+Taking \(s=\log2\) and using Markov gives
+\(\Pr[Z<\mathbb EZ/2]\le\exp[-\mathbb EZ/(8r)]\).
+There are at most \((2^n n!)^q\) ordered tuples. Thus it suffices that \(\mathbb EZ/(8r)-q\log(2^n n!)\to+\infty\).
+
+Delete each host edge independently with probability \(t\), retaining the surviving edges of the input. For a fixed tuple, call \(F\) successful if all boundary edges of all \(g_a^{-1}F\) are deleted. At most \(4q\) independent deletions suffice, so \(\mathbb EZ\ge Nt^{4q}\). Each prescribed edge is used for at most \(q(n-1)\) faces \(F\), giving \(r\le 4q^2(n-1)+1\) by greedy coloring. Take \(t=\exp[-\sqrt{n/q}]\). For \(q=o(n)\), this goes to zero and \(Nt^{4q}=2^{n-o(n)}\). With probability tending to one every tuple consequently has at least \(Nt^{4q}/2\) common empty squares. With positive probability the deleted fraction is also at most \(2t\) by Markov.
+
+A sharper finite cost applies when entire faces are inexpensive to mark. Mark each geometric square independently with probability \(a\); delete every edge on a marked square. The expected fraction of deleted host edges is at most \((n-1)a\). For fixed \(F\), success now requires at most \(q\) marks. Each marked-square variable is used for at most \(q\) test faces. The preceding estimate works with \(\mathbb EZ\ge Na^q\), \(r\le q^2\). In particular take
+\[
+ a=\left[32q^3 n\log(2n)/N\right]^{1/q}
+\]
+whenever this is at most one. Every tuple is blocked with probability tending to one and the deletion cost can be at most \(2(n-1)a\). This tends to zero for \(q=o(n/\log n)\). On the other hand, for any graph of vacancy \(v\), \(q\) independent uniform isometries have expected common-empty count \(Nv^q\). If \(Nv^q<1\), some tuple has no common empty square. Creating vacancy \(v\) from a covered seed requires deleting at least \(v/4\) of its host-edge count, by incidence double counting. The face-marking construction therefore attains the exponent of the elementary counting bound up to the indicated factors. This last comparison concerns sparse modifications without a saturation requirement.
+
+## Permanent locks under further square-free additions
+
+Independently label each host vertex outside, core or internal, with probabilities \(1-t,t/2,t/2\). At each internal vertex choose an ordered pair of distinct coordinate labels, called its mate direction and return direction, uniformly. Retain the input graph induced on the outside vertices. The graph on all remaining vertices consists only of the following complete paths. If two neighboring internal vertices select each other in their mate direction and choose the same return direction, and flipping that return bit at each reaches a core, retain the path from one core through the two internals to the other core. Every internal vertex belongs to at most one path. The cores at the two ends of a path are distinct neighbors. Thus, after suppressing those internal sites, we have a loopless multigraph on the cores; a cycle in the retained graph on these sites has length at least six. This new graph is square-free. There are no edges between the two parts. The expected fraction of original edges lost is bounded by \(2t\) when normalized by all host edges.
+
+Fix the isometries and a target square \(F\). Mark all its inverse-image square vertices as cores, at most \(4q\) sites. For each distinct preimage boundary edge \(xy\), designate \(x+e_k,y+e_k\) as two fresh internal sites, requiring them to choose each other as mates and \(k\) as their common return direction. Such a \(k\) exists if \(n>24q+1\). Indeed at most \(12q\) sites have been used so far, each forbidding at most one flip from each endpoint; also exclude the direction of \(xy\). Greedily fix one choice in advance, independently of all random labels. Each base edge is now missing, since both endpoints are cores, and has a retained three-edge detour. It cannot be added in any square-free supergraph. The combined event uses at most \(12q\) sites and occurs with probability at least
+\[
+ \gamma=(t/(2n^2))^{12q}.
+\]
+Repeated or overlapping inverse-image faces cause no conflict since duplicate boundary edges are processed only once.
+
+Any site involved in such an event lies within one bit flip of a preimage face vertex. Thus a site can be used by at most \(q(n+1)\binom n2\) different test faces. The same concentration bound applies with \(r\le12q^2(n+1)\binom n2+1\) and \(\mathbb EZ\ge N\gamma\). If \(q=o(n/\log n)\), take \(t=2^{-n/(48q)}\); then \(N\gamma\ge2^{3n/4-o(n)}\). With positive probability the original edge loss is at most \(4t\), and simultaneously every tuple has at least \(N\gamma/2\) permanently empty squares. Complete the new graph to any square-free edge-maximal supergraph. The locked faces survive and edge count can only increase. For a bounded \(q\) the original downward density cost can therefore be exponentially small.
+
+These constructions obstruct exact coverage by the union of a prescribed small number of coordinate-isometric copies, even when the copies are selected globally and depend on the input. They allow the residual vacancy to tend to zero. The existence of covered or cofinally low-vacancy graphs at the unrestricted limiting edge maximum remains open.
