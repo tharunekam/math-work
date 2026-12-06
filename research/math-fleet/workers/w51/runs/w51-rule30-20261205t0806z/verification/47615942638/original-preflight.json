@@ -1,0 +1,75 @@
+{
+  "run": 47615942638,
+  "job": 145975960753,
+  "source_commit": "5689f7d60b0b613181ec58199f1261b9cab71f94",
+  "artifact": 15979448932,
+  "digest": "sha256:f54b82ac6caf1b39d0b09ec5010b0c073b2a128a4319b9f86433dacdc0298dc4",
+  "bytes": 412780,
+  "manifest_sources_verified": 17,
+  "clean_preflight_modules": 5,
+  "clean_preflight_exports": 36,
+  "first_failing_module": "W51ResetLocality",
+  "original_source_blob": "a3a0939a5622f6557f2fdd637ec79bba56ca9ee4",
+  "repaired_source_blob": "452f7bfa36cbe8ce870b7614acecbbd5606c0ae6",
+  "diagnostics": [
+    {
+      "caption": "",
+      "data": "Unknown identifier `k`",
+      "endPos": {
+        "column": 28,
+        "line": 61
+      },
+      "fileName": "W51ResetLocality.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "lean.unknownIdentifier._namedError",
+      "pos": {
+        "column": 27,
+        "line": 61
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Expected type must not contain free variables\n  word.testBit i = (word.testBit i).toNat.testBit 0\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+      "endPos": {
+        "column": 39,
+        "line": 61
+      },
+      "fileName": "W51ResetLocality.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 33,
+        "line": 61
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Expected type must not contain free variables\n  word.testBit i = (word.testBit i).toNat.testBit 0\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+      "endPos": {
+        "column": 39,
+        "line": 61
+      },
+      "fileName": "W51ResetLocality.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 33,
+        "line": 61
+      },
+      "severity": "error"
+    }
+  ],
+  "full_ground_certificate_started": false,
+  "failure": "The original obtain-rfl removed k before the final numeral cases. Current source explicitly substitutes i and reduces the two Boolean cases.",
+  "rerun_scope": [
+    "original 17 generated sources and their manifest",
+    "corrected ResetLocality and complete physical soundness dependencies",
+    "two-wide/three-wide one-pass window bounds and iterated white-period consequence"
+  ],
+  "kernel_verification_of_repair": "pending"
+}
