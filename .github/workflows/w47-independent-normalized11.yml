@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   replay:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 330
     strategy:
       fail-fast: false
@@ -30,7 +30,7 @@ jobs:
           - {domain: extended, parity: 1, shard: 2, parts: 4}
           - {domain: extended, parity: 1, shard: 3, parts: 4}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Independently construct each certificate and check its missed mass
         working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers
         env:
@@ -53,7 +53,7 @@ jobs:
             node audit-independent-weight11.mjs "$DOMAIN" "$conductor" "$PARITY" > "$RUNNER_TEMP/receipt/$conductor.json"
             node -e 'const v=require(process.argv[1]); console.log(JSON.stringify({p:v.p,M:v.M,nodes:v.nodes,leaves:v.leaves.length,min:v.min}))' "$RUNNER_TEMP/receipt/$conductor.json"
           done < "$RUNNER_TEMP/cases"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: alternative-${{ matrix.domain }}-${{ matrix.parity }}-${{ matrix.shard }}
           path: ${{ runner.temp }}/receipt/
