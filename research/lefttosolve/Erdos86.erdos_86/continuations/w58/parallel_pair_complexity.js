@@ -96,4 +96,33 @@ function tripleBudget() {
   }
   return {graphs,positiveRight,tightPositive};
 }
-console.log(JSON.stringify({directionalBounds:[2,3,4].map(faces),tripleBudget:tripleBudget()},null,2));
+
+function densityControls(){
+  let graphBounds=0,patternBounds=0;
+  for(let n=1;n<=6;n++){
+    const pairs=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pairs.push([i,j]);
+    const subsets=Array.from({length:1<<n},(_,M)=>({M,k:pop(M),edges:pairs.reduce((v,[i,j],l)=>v+((((1<<i)&M)&&((1<<j)&M))?1<<l:0),0)}));
+    for(let G=0;G<(1<<pairs.length);G++){
+      let alpha=0;
+      for(const s of subsets)if(s.k>alpha&&!(s.edges&G))alpha=s.k;
+      check(alpha*(2*pop(G)+n)>=n*n,"independent set lower bound for directed-cover misses");
+      graphBounds++;
+    }
+  }
+  for(const t of [2,4])for(let code=1;code<3**t;code++){
+    const w=Array.from({length:t},(_,i)=>Math.floor(code/3**i)%3);
+    const h=w.reduce((s,x)=>s+x,0),prod=w.reduce((s,x)=>s*x,1);
+    for(let P=t;P<=t+3;P++){
+      let covered=0,falling=1;
+      for(let S=0;S<1<<t;S++){
+        const absent=w.reduce((v,x,i)=>v+(((S>>i)&1)?x:0),0);
+        covered+=(pop(S)%2?-1:1)*(h-absent)**P;
+      }
+      for(let j=0;j<t;j++)falling*=P-j;
+      check(covered>=0&&covered<=falling*prod*h**(P-t),"pattern frequency injection bound");
+      patternBounds++;
+    }
+  }
+  return {graphBounds,patternBounds};
+}
+console.log(JSON.stringify({directionalBounds:[2,3,4].map(faces),tripleBudget:tripleBudget(),densityControls:densityControls()},null,2));

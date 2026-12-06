@@ -69,3 +69,25 @@ The coefficient \(1/2\) in (1) is attained already in a square-free three-cube. 
 The accompanying integer replay exhausts all assignments of the two relevant rows, all coordinate subsets containing the pair, and all choices of which endpoint receives each remaining coordinate, through \(Q_4\). The other rows never enter (1). This gives 262,672 conditional-surplus bounds and 590,608 projection factorizations, and also checks the stronger absolute difference bound between the projected and original flag products.
 
 The three-axis replay of (2) checks all 4,096 graphs, with a positive lower bound in 422 and exact positive equality in 22.
+
+## Every finite binary pattern occurs with positive frequency
+
+Fix \(\gamma>0\), \(r\ge1\) and \(0<\zeta<1\). For a sufficiently large pool \(H\) of high-bias axes, all but \(\zeta|H|\) axes \(i\in H\) have the following property in a square-free graph. On a set of independently sampled even root tuples \((x_1,\ldots,x_r)\) of probability at least \(c\), each pattern \(\sigma\in\{0,1\}^r\) occurs for at least a fraction \(c\) of transverse axes \(j\in H\setminus\{i\}\):
+\[
+ (g_{ij}(x_1),\ldots,g_{ij}(x_r))=\sigma .
+\]
+The constant depends only on \(\gamma,r,\zeta\). This gives positive frequency for any specified binary matrix of these flags at finitely many sampled roots and partner axes, including repeated column patterns.
+
+To verify the frequency quantifier, use \(m,\delta\) from the finite approximation bound. For \(K\ge1\) write \(R=q^{q(m-1)+2}\), \(q=\max(2,K^2)\), and choose \(u=\zeta/[4(R-1)]\). Let \(S\) consist of axes admitting \(K\) balls of radius \(\delta\) that cover at least \(1-u\) of their flags in the whole pool \(H\). Select one such cover for each axis of \(S\), and join two axes of \(S\) when at least one directed flag misses its selected cover. This graph has no independent \(R\)-set by the finite approximation bound. On \(s=|S|\) vertices with \(e\) edges an independent set of size at least \(s^2/(2e+s)\) is obtained by taking local minima of a random vertex order and applying Cauchy to \(\sum_v 1/(\deg(v)+1)\). Also \(e\le su(|H|-1)\) by the directed misses. Thus \(s\le(R-1)[1+2u(|H|-1)]\le\zeta|H|\) whenever \(|H|\ge2(R-1)/\zeta\).
+
+Choose a fixed \(P\) so large that \(P>\sum_{l<r}\binom{k}{l}\) with \(k=\max(r,\lceil3\ln(P)/\delta\rceil)\), and take \(K=P\). For \(i\notin S\) within \(H\), \(P\) independent uniform partners from \(H\setminus\{i\}\) produce pairwise \(\delta\)-separated flags with probability at least \(u^{P-1}\), by successive draws outside the balls of earlier flags. For these flags, \(k\) independent uniform roots distinguish all their traces with probability at least \(1-\binom P2e^{-\delta k}\ge 3/4\). The trace bound then forces some \(r\) root positions to be shattered. By symmetry, the first \(r\) roots are shattered by the sampled flags with probability at least \(a=3u^{P-1}/[4\binom{k}{r}]\).
+
+For fixed roots let \(q_\sigma\) be the partner fraction giving pattern \(\sigma\). A union bound over the \((P)_{2^r}\) injections assigning the patterns to sampled partner positions yields
+\[
+ \mathbb E_{\boldsymbol x}\prod_\sigma q_\sigma\ \ge\ a/(P)_{2^r}.
+\]
+Since the product lies in \([0,1]\), on a set of roots of measure at least \(c=a/[2(P)_{2^r}]\) the product is at least \(c\). Every factor there is at least \(c\). For a prescribed \(r\)-by-\(s\) matrix the probability of its exact appearance under independent sampling of \(s\) partners is therefore at least \(c^{s+1}\) for these axes \(i\). Requiring distinct partners changes this probability by at most \(\binom{s}{2}/(|H|-1)\).
+
+There is also a geometric finite-face consequence. For density at least \(1/2+\varepsilon\) in \(Q_n\), a random coordinate \(M\)-face has density at least \(1/2+\varepsilon/2\) with probability at least \(\varepsilon\), since its expected density equals the original density. Choose \(M\) once, large enough for the preceding theorem with \(\gamma=\varepsilon/2\) and for all required distinct partners. Inside each such face at least \(\gamma M\) axes have signed bias at least \(\gamma\). Applying the frequency assertion in that face realizes the prescribed matrix using only its coordinates and its even-shore roots. In particular every fixed matrix occurs inside a positive fraction of \(M\)-faces in all \(n\ge M\). The independently sampled roots in the first assertion may be far apart in the original cube. The finite-face conclusion bounds their separation by \(M\).
+
+The finite frequency controls check the independent-set inequality on all 33,867 labelled graphs with one through six vertices, and the sampling injection bound on 352 pattern-frequency cases.
