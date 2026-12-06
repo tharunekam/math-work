@@ -56,14 +56,16 @@ jobs:
           node "$base/audit_compact_cascade.mjs" > spatial-results/compact.json
           node "$base/audit_five_reset.mjs" > spatial-results/five.json
           node "$base/audit_five_minimum.mjs" > spatial-results/minimum.json
+          node "$base/audit_five_language.mjs" > spatial-results/language.json
+          node "$base/audit_seven_reset.mjs" > spatial-results/seven.json
           node "$base/audit_reachable_grid.mjs" > spatial-results/grid.json
-          python -c 'import json,os; from pathlib import Path; base=Path(os.environ["FOLDER"]).parent/"research/forced-half"; assert all(json.load(open("spatial-results/"+a+".json"))==json.load(open(base/b)) for a,b in [("compact","compact-cascade.json"),("five","five-reset.json"),("minimum","five-minimum.json"),("grid","reachable-grid.json")])'
+          python -c 'import json,os; from pathlib import Path; base=Path(os.environ["FOLDER"]).parent/"research/forced-half"; assert all(json.load(open("spatial-results/"+a+".json"))==json.load(open(base/b)) for a,b in [("compact","compact-cascade.json"),("five","five-reset.json"),("minimum","five-minimum.json"),("language","five-language.json"),("seven","seven-reset.json"),("grid","reachable-grid.json")])'
       - name: Compile all five inverse-layer semantics and the ordinary kernel lower certificate
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
-          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/five W51WallFiveMinimum W51WallFivePhysical
+          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/five W51WallFiveLanguage W51WallFivePhysical W51WallSevenPhysical
       - name: Compile the closed 115-state catalogue with exact mass inequalities
         if: ${{ !cancelled() }}
         shell: bash

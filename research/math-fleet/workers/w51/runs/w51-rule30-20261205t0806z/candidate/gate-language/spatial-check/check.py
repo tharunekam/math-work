@@ -123,7 +123,7 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
             targets.append(name)
     if 'seven-history' in groups:
         seven={Path(p).stem for p in changed if '/candidate/seven-history/' in p and p.endswith('.lean')}
-        direct={name for name in seven if name.startswith(('W51Forced','W51WhiteWall')) or name in {
+        direct={name for name in seven if name.startswith(('W51Forced','W51WhiteWall','W51Wall','W51EvenWall')) or name in {
             'W51IsolatedDriver','W51InitialValuation','W51MovingWhiteGap'}}
         targets.extend(sorted(direct))
         seven-=direct
