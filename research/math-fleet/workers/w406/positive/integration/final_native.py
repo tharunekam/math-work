@@ -1,5 +1,6 @@
 """Join verified W406 boundary archives and kernel-check the registered finite-43 theorem."""
 import argparse
+import base64
 import json
 import os
 from pathlib import Path
@@ -75,13 +76,64 @@ def stage(work, plan):
     write_json(work / "results/final-archive-inputs.json", inputs)
 
 
+def save_checkpoint(work, phase, previous):
+    report = work / "results/development-receipt.json"
+    if not report.is_file():
+        return previous
+    try:
+        current = json.loads(report.read_text())
+    except json.JSONDecodeError:
+        return previous
+    rows = current["modules"]
+    if len(rows) <= previous:
+        return previous
+    folder = report.parent
+    chunk = {
+        "status": "KERNEL_CHECKED_MODULES", "phase": phase, "worker_commit": current["worker_commit"],
+        "run_id": current["run_id"], "canonical": current["canonical"], "lean": current.get("lean"),
+        "first": previous, "exclusive_end": len(rows), "modules": rows[previous:],
+        "axiom_stdout": {
+            str(i): (folder / ("axioms-" + str(i) + ".stdout")).read_text()
+            for i in range(previous, len(rows)) if rows[i]["checked_declarations"]
+        },
+    }
+    run = os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
+    name = phase + "-" + str(previous) + "-" + str(len(rows)) + ".json"
+    path = "research/math-fleet/workers/w406/positive/integration/receipts/native-" + run + "/" + name
+    raw = (json.dumps(chunk, ensure_ascii=False, indent=2) + "\n").encode()
+    body = {"branch": "research/math-fleet/w406",
+            "message": "Erdos1052: retain " + str(len(rows) - previous) + " new " + phase + " kernel verdicts",
+            "content": base64.b64encode(raw).decode()}
+    endpoint = "repos/tharunekam/math-work/contents/" + path
+    result = subprocess.run(["gh", "api", "--method", "PUT", endpoint, "--input", "-", "--silent"],
+                            input=json.dumps(body), text=True, capture_output=True)
+    if result.returncode != 0:
+        reconciled = subprocess.run(["gh", "api", endpoint + "?ref=research/math-fleet/w406", "--jq", ".sha"],
+                                    text=True, capture_output=True)
+        if reconciled.returncode or reconciled.stdout.strip() != git_blob(raw):
+            print("Unpublished native checkpoint: " + result.stderr, file=sys.stderr, flush=True)
+            return previous
+    return len(rows)
+
+
 def run_checker(work, phase, phases):
     checker = work / "evidence" / WORKER / "checker/run_development.py"
     results = work / "results"
     if results.exists():
         raise ValueError("Previous native phase has unarchived diagnostics")
     try:
-        subprocess.run([sys.executable, str(checker), "check", str(work)], check=True)
+        command = [sys.executable, str(checker), "check", str(work)]
+        process = subprocess.Popen(command)
+        saved = 0
+        while True:
+            try:
+                code = process.wait(timeout=900)
+                save_checkpoint(work, phase, saved)
+                if code:
+                    raise subprocess.CalledProcessError(code, command)
+                break
+            except subprocess.TimeoutExpired:
+                saved = save_checkpoint(work, phase, saved)
     finally:
         if results.exists():
             results.replace(phases / phase)

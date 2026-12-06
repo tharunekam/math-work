@@ -1069,6 +1069,8 @@ jobs:
           jq -e '.exit == 0 and ([.modules[].name] | (index("MathFleet.W406.PositiveForest") != null and index("MathFleet.W406.Repaired43.Transport") != null))' results/development-receipt.json
       - name: Kernel-check the exact registered theorem from all 4958 boundaries
         if: env.JOIN_MODE == 'final'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 "work/$SRC/integration/final_native.py" check "$GITHUB_WORKSPACE"
       - name: Preserve the actual source staging and native verdict
         if: always() && hashFiles('results/development-receipt.json') != ''
