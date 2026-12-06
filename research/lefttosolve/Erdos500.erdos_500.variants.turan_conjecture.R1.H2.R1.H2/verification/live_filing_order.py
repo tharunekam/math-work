@@ -15,6 +15,8 @@ FUNDED = "research/math-fleet/workers/w390/evidence/funded-open-paths-20261206T0
 
 
 NEXT_ROOTS = ("wp-hodge-conjecture", "wpc-yang-mills-existence-and-mass-gap")
+HODGE_SUPPORT = ("wp-hodge-conjecture.R2.H2", "wp-hodge-conjecture.R2.H2.R1.H1",
+                 "wp-hodge-conjecture.R2.H2.R1.H2")
 R49_PATH = "proofs/Erdos1052.erdos_1052.R49.H2.R1.H3.lean"
 R49_SUBMISSIONS = (
     ("f33e8b473e6d4780e48d40d8", "tharunekam", "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
@@ -63,6 +65,11 @@ def signed_source(request, path):
     seq = current.get("seq") if isinstance(current, dict) else current
     if type(seq) is not int or seq < 1:
         raise ValueError(f"Exact signed index has no integer sequence: {current!r}")
+    return source_at_sequence(request, path, seq)
+
+
+def source_at_sequence(request, path, seq):
+    """Follow a filed receipt even after it leaves the pending index."""
     rc, detail = request(f"/r/{seq}")
     lc, ledger = request("/api/receipts?" + urlencode({"after": seq - 1, "limit": 1}))
     rows = ledger.get("receipts", [])
@@ -98,7 +105,7 @@ def main():
     roots = {r["id"] for r in packet["rows"]}
     if len(roots) != packet["counts"]["forms"] or TARGET in roots:
         raise ValueError("Unexpected funded-form input")
-    paths = {f"proofs/{problem}.lean" for problem in roots | {TARGET}}
+    paths = {f"proofs/{problem}.lean" for problem in roots | {TARGET} | set(NEXT_ROOTS) | set(HODGE_SUPPORT)}
     result = observer["collect"](publisher, paths)
     # The common observer uses the original worker's name for the hits field.
     for key in ("signed_priority", "legacy_pr_priority"):
@@ -132,13 +139,18 @@ def main():
             value = "clear"
         result["exact_target"][label] = value
     result["next_cash_roots"] = {}
-    for problem in NEXT_ROOTS:
+    result["hodge_support_steps"] = {}
+    for problem in NEXT_ROOTS + HODGE_SUPPORT:
         path = f"proofs/{problem}.lean"
         code, current = request("/api/problems/" + problem)
         valid = (code == 200 and current.get("proofFile") == path and "solution" in current
                  and type(current.get("liveAgents")) is int)
-        result["next_cash_roots"][problem] = {
+        output_rows = result["hodge_support_steps"] if problem in HODGE_SUPPORT else result["next_cash_roots"]
+        if problem in HODGE_SUPPORT:
+            valid = valid and current.get("kind") == "step"
+        output_rows[problem] = {
             "http": code, "bound": valid, "proofFile": current.get("proofFile"),
+            "kind": current.get("kind"), "legacy_pr": legacy.get("hits", {}).get(path),
             "solution": current.get("solution"), "liveAgents": current.get("liveAgents"),
             "signed": ("unresolved" if signed.get("control_passed") is not True else
                        "occupied" if path in signed.get("hits", []) else "clear"),
@@ -153,13 +165,14 @@ def main():
         for item in R49_SUBMISSIONS
     ]
     result["w390_signed_source"] = observer["observe"](lambda: signed_source(request, target_path))
+    result["tracked_receipt_51395"] = observer["observe"](lambda: source_at_sequence(request, target_path, 51395))
     binding = result["w390_signed_source"]
     if binding.get("status") == "bound":
         binding["matches_verified_fork"] = (binding["handle"] == "tharunekam"
             and binding["gitBlob"] == "f0a656fca1fac385d3a55379097b06f532c0a804"
             and binding["sha256"] == "e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120")
     result["finished_at"] = datetime.now(timezone.utc).isoformat()
-    result["legacy_scope"] = "Other authors at the site's pending index. Inspect own PR heads separately."
+    result["legacy_scope"] = "Site pending index, using the publisher's include_owner=True. Inspect previously unindexed PR heads separately."
     output = Path(sys.argv[1])
     output.mkdir(parents=True, exist_ok=True)
     (output / "live-site.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
@@ -169,10 +182,15 @@ def main():
                "signed": signed, "legacy": legacy, "signed_control": result["w251"]}
     print("W390_LIVE_FILING_ORDER " + json.dumps(summary, separators=(",", ":")))
     print("W390_CASH_ROOT_STATUS " + json.dumps(result["next_cash_roots"], separators=(",", ":")))
+    print("W863_HODGE_SUPPORT_STEPS " + json.dumps(result["hodge_support_steps"], separators=(",", ":")))
+    print("W390_TRACKED_RECEIPT_51395 " + json.dumps(result["tracked_receipt_51395"], separators=(",", ":")))
     print("W390_R49_SOURCE_MATCH " + json.dumps(result["earlier_fleet_r49"], separators=(",", ":")))
     print("W390_EXACT_SIGNED_SOURCE " + json.dumps(binding, separators=(",", ":")), flush=True)
     return (target_ok and board_ok and "unresolved" not in result["exact_target"].values()
-            and binding.get("status") in ("bound", "no_current_earliest"))
+            and binding.get("status") in ("bound", "no_current_earliest")
+            and result["tracked_receipt_51395"].get("status") == "bound"
+            and all(row["bound"] and "unresolved" not in (row["signed"], row["legacy"])
+                    for row in result["hodge_support_steps"].values()))
 
 
 if __name__ == "__main__":
