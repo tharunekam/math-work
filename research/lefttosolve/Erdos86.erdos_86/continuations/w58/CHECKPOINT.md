@@ -1,3 +1,7 @@
+## Vacancy with separate ordered-count tables in every direction, 09:43 UTC
+
+The [direction-dependent theorem](direction_dependent_vacancy_price.md) proves the same sharp limiting price $2p+v\le1$ when every axis uses its own function of the counts before and after it. The finite loss is $O(n^{-1/3})$. The estimate persists under vanishing edge error and on central Hamming intervals of growing width. The [exact replay](direction_dependent_vacancy_price.json) checked 64,724 conditional swap identities and all 1,048,576 four-dimensional tables. Transferring near-extremal density of an arbitrary cube graph to this ordered class remains open.
+
 ## Sharp vacancy price on ordered count profiles, 09:33 UTC
 
 The [ordered-profile price theorem](ordered_vacancy_price.md) proves the sharp limiting inequality 2p+v ≤ 1 for this class. Here p is the retained edge fraction and v is the empty-square fraction. Every point with equality is attained, and the finite estimate is stable under edge edits. Ramsey restrictions supply arbitrarily large ordered profiles; retaining density near the ambient extremal value remains the open step. The [replay](ordered_vacancy_price.json) includes all 32,768 five-dimensional ordered profiles.
