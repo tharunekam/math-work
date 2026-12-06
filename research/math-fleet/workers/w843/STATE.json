@@ -129,7 +129,12 @@
       "source": "167a5fc4f6b8f9bea9333e563008288b5a92a968",
       "job": 145819285693,
       "receipt": "verification/strict-exact73-47566483772.json",
-      "structural_extension": "Restricted73Core depth diagnostic corrected, full rerun pending."
+      "structural_extension": {
+        "finite_obstructions": "Both the Joker73 and Shape73 no-cover statements and four Tail73 theorems passed the strict Lean kernel. The combined ForcedPair73 theorems failed to parse by_contra; replaced all three instances with Classical.byContradiction.",
+        "original_receipt": "verification/forced-pair73-47596747821.json",
+        "correction": "2867be81505f597b5d53a7ec5f12492e03f18588",
+        "corrected_run": 47618675336
+      }
     },
     {
       "cutoff": 79,
@@ -486,7 +491,7 @@
   },
   "registered_step_comparison": "research/registered-step-comparison.json",
   "quadratic_residual": {
-    "verdict": "ELABORATION_ERRORS_CORRECTED_RECHECK_PENDING",
+    "verdict": "KERNEL_ACCEPTED",
     "source": "quadratic/QuadraticResidual.lean",
     "original_receipt": "verification/sieve-lemmas-47555936243.json",
     "original_run": 47555936243,
@@ -497,15 +502,26 @@
       "job": 145902548689,
       "receipt": "verification/quadratic-47592716414.json",
       "fixed_blob": "8eefcfec8f8faebb64e6dc23d6744f98a92271a1"
-    }
+    },
+    "strict_receipt": "verification/quadratic-47595344063.json",
+    "accepted_job": 145910896144,
+    "standard_axiom_reports": 2
   },
   "jacobsthal_compatibility": {
-    "status": "PROVIDER_GRAPH_AND_TARGET_KERNEL_CHECK_PENDING",
+    "status": "IMPORT_CLOSURE_MEASURED_PINNED_KERNEL_PENDING",
     "provider": "openai/math@adc7f1241b42e322a6451854ab7e4b4c146bf78a",
     "provider_lean": "4.34.1",
     "target_lean": "4.33.1",
     "scope": "Compile the actual published provider import closure and record concrete compatibility diagnostics. The near-linear root and actual canonical bridge remain open.",
-    "workflow": ".github/workflows/w843-provider-compatibility.yml"
+    "workflow": ".github/workflows/w843-provider-compatibility.yml",
+    "original_inventory": {
+      "run": 47596538449,
+      "job": 145914726103,
+      "completed": "2026-12-06T06:19:27Z",
+      "receipt": "quadratic/provider-graph-47596538449.json",
+      "quadratic_local_modules": 813,
+      "external_nonstandard": 5
+    }
   },
   "quantitative_prime_count_bridge": {
     "source": "quadratic/PrimeCountBridge.lean",
