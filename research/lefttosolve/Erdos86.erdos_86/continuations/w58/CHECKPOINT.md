@@ -559,3 +559,7 @@ The successor receipt records the completed native kernel audit, nine live verif
 ### Unequal sampling of directions
 
 The weighted opposite-edge count applies when directions have unequal probabilities. If the largest axis probability tends to zero and the individual signed-row spectra concentrate at normalized degrees zero and one under those same weights, the positive weighted retention surplus tends to zero. The finite replay added 12,320 weighted global bounds and 98,432 vertex bounds, including a direction with probability above two thirds. The Lean verifier for the actual uniform vertex inequality is active on stage 2b3fe642c1356da0fb375398104d44f361676258.
+
+### Pinned acyclic six-cube witness, 06:49 UTC
+
+Run 47598709846 passed both witness modules and all eight axiom audits. `Q6AcyclicWitness.exact_witness` verifies the actual cube containment, square exclusion, 113 retained edges and strict rank acyclicity. `face_histogram` gives 1, 16, 120, 103, 0 geometric squares in occupancy classes 0–4. The root remains open.
