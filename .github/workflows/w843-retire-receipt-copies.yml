@@ -1,0 +1,29 @@
+name: W843 remove queued receipt-only copies after comparing every compiler input
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - 'research/math-fleet/workers/w843/operations/receipt-trigger-cleanup/plan.json'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  compare:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INPUT: research/math-fleet/workers/w843/operations/receipt-trigger-cleanup
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/operations/receipt-trigger-cleanup
+      - name: Verify both immutable branches of each comparison and retain the original run
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          while read -r sha; do
+            git fetch --quiet --no-tags --depth=1 --filter=blob:none origin "$sha"
+          done < <(jq -r '.[] | .retained_head,.duplicate_head' "$INPUT/plan.json" | sort -u)
+          python3 -I "$INPUT/compare.py" . "$INPUT/plan.json" --apply
