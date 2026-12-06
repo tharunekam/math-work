@@ -82,6 +82,62 @@ theorem cost_spec (M x s : ℕ) :
     · have hp : p ∈ exceptions M x s := mem_filter.mpr ⟨prime, small, ps⟩
       exact Or.inr (Finset.dvd_prod_of_mem _ hp)
 
+
+/-- An affine multiplier aligns all the small primes precisely when it is a
+multiple of the exceptional product. -/
+theorem cost_dvd_iff (M x s B : ℕ) : cost M x s ∣ B ↔
+    ∀ p ∈ primesLE x, M*p ≤ x → p ∣ s ∨ p ∣ B := by
+  constructor
+  · intro h p hp small
+    rcases (cost_spec M x s).2.2 p hp small with ps | divides
+    · exact Or.inl ps
+    · exact Or.inr (divides.trans h)
+  · intro aligned
+    apply Finset.prod_primes_dvd B
+    · intro p hp
+      exact (mem_primesLE.mp (mem_filter.mp hp).1).2.prime
+    · intro p hp
+      obtain ⟨prime, small, miss⟩ := mem_filter.mp hp
+      exact (aligned p prime small).resolve_left miss
+
+/-- The exact cost times the primorial factor already supplied by the center
+is the full small primorial; the identity includes the empty-prime case. -/
+theorem cost_mul_gcd (M x s : ℕ) (hM : 0 < M) :
+    cost M x s * Nat.gcd (primorial (x/M)) s = primorial (x/M) := by
+  classical
+  let P := primesLE (x/M)
+  let G := ∏ p ∈ P with p ∣ s, p
+  have filt : exceptions M x s = P.filter (fun p => ¬p ∣ s) := by
+    ext p
+    simp only [exceptions, P, mem_filter, mem_primesLE]
+    constructor
+    · rintro ⟨⟨_, pp⟩, small, miss⟩
+      exact ⟨⟨(Nat.le_div_iff_mul_le hM).mpr (by simpa only [Nat.mul_comm] using small), pp⟩, miss⟩
+    · rintro ⟨⟨low, pp⟩, miss⟩
+      have small := (Nat.le_div_iff_mul_le hM).mp low
+      exact ⟨⟨low.trans (Nat.div_le_self x M), pp⟩, by simpa only [Nat.mul_comm] using small, miss⟩
+  have part : cost M x s * G = primorial (x/M) := by
+    rw [cost, filt, primorial_eq_prod_primesLE]
+    exact Finset.prod_filter_not_mul_prod_filter P (fun p => p ∣ s) id
+  have divides : G ∣ s := by
+    apply Finset.prod_primes_dvd s
+    · intro p hp
+      exact (mem_primesLE.mp (mem_filter.mp hp).1).2.prime
+    · intro p hp
+      exact (mem_filter.mp hp).2
+  have g : Nat.gcd (primorial (x/M)) s = G := by
+    rw [← part]
+    exact Nat.gcd_mul_of_coprime_of_dvd (cost_spec M x s).2.1 divides
+  rw [g, part]
+
+theorem cost_eq_primorial_div_gcd (M x s : ℕ) (hM : 0 < M) :
+    cost M x s = primorial (x/M) / Nat.gcd (primorial (x/M)) s := by
+  have positive := Nat.gcd_pos_of_pos_left s (primorial_pos (x/M))
+  calc
+    cost M x s = (cost M x s * Nat.gcd (primorial (x/M)) s) /
+        Nat.gcd (primorial (x/M)) s := (Nat.mul_div_cancel _ positive).symm
+    _ = _ := by rw [cost_mul_gcd M x s hM]
+
 /-- A center with affordable exceptional product yields a survivor in the given interval. -/
 theorem affordable_window (M : ℕ) (hM : 1 ≤ M) :
     ∃ W : ℕ, 0 < W ∧ ∃ X : ℕ, ∀ x ≥ X, ∀ b L c : ℕ,
@@ -142,6 +198,9 @@ theorem residual_iff_costly :
 
 #print axioms affine_near_center
 #print axioms cost_spec
+#print axioms cost_dvd_iff
+#print axioms cost_mul_gcd
+#print axioms cost_eq_primorial_div_gcd
 #print axioms affordable_window
 #print axioms residual_iff_costly
 

@@ -1,5 +1,5 @@
 {
-  "observed": "2026-12-06T03:08:19Z",
+  "observed": "2026-12-06T03:18:51Z",
   "worker": "w843",
   "status": "RESEARCH_KERNEL_PENDING",
   "canonical": {
@@ -21,7 +21,7 @@
   },
   "statement": "If gcd(B,s)=1 and every prime p<=x/M divides s or B, some prime x<q<=W(M)x gives gcd(s+Bq, primorial x)=1. Taking B to be the product of the missing primes produces a survivor inside any window with c+B*W(M)*x<=L.",
   "equivalence": "The exact canonical residual R3.H2.R2.H2 is equivalent to its version restricted to intervals with L<c+cost(M,x,b+c)*W*x for every c. The reverse implication follows by finding an affordable center or applying the restricted residual.",
-  "source_sha256": "33cd09c07c72e7e211ed60b138fd232edff27894681ff574e6d737826e5c6c60",
+  "source_sha256": "bac18e49de64626d429a8ba781586404c1516ebc974e01ba29c4d99e8b0867d5",
   "independent_check": {
     "source": "check-model.mjs",
     "command": "node check-model.mjs",
@@ -29,8 +29,10 @@
       "pairs": 4730,
       "residueTests": 193930,
       "transferred": 79136,
-      "costTests": 6060
+      "costTests": 6060,
+      "multiplierTests": 151500
     }
   },
-  "pending": "Clean Lean replay on both original canonical reduction sources and the four new statements. The costly residual itself remains open. No upstream child or submission is claimed."
+  "pending": "Clean Lean replay on the two immutable canonical reductions and all seven advertised statements. The costly residual remains open.",
+  "exact_multiplier": "For positive M, cost(M,x,s) = primorial(floor(x/M)) / gcd(primorial(floor(x/M)),s). For every B, cost divides B exactly when each p<=x/M divides s or B."
 }

@@ -35,7 +35,8 @@ def main():
     if re.search(rb"\b(sorry|admit|axiom|sorryAx|native_decide|implemented_by)\b", src.read_bytes()):
         raise ValueError("unexpected proof directive")
     output = compile_module(src, src.parent, objects / "AffineCenter.olean", results, env, receipt, True)
-    names = ("affine_near_center", "cost_spec", "affordable_window", "residual_iff_costly")
+    names = ("affine_near_center", "cost_spec", "cost_dvd_iff", "cost_mul_gcd", "cost_eq_primorial_div_gcd",
+             "affordable_window", "residual_iff_costly")
     reports = {}
     for short in names:
         name = "Fleet687.AffineCenter." + short

@@ -12,7 +12,7 @@ function check() {
     if(r0 !== 1n) throw Error("noninvertible multiplier");
     return (b0%m+m)%m;
   }
-  let pairs=0, residueTests=0, transferred=0, costTests=0;
+  let pairs=0, residueTests=0, transferred=0, costTests=0, multiplierTests=0;
   for (const x of [0n,1n,2n,3n,5n,7n,11n,13n,17n,19n]) {
     const S=primes.filter(p=>p<=x);
     const P=S.reduce((a,b)=>a*b,1n);
@@ -37,9 +37,16 @@ function check() {
       const small=S.filter(p=>M*p<=x);
       const B=small.filter(p=>s%p!==0n).reduce((a,b)=>a*b,1n);
       if(B<=0n || gcd(B,s)!==1n || small.some(p=>s%p!==0n && B%p!==0n)) throw Error("cost");
+      const smallProduct=small.reduce((a,b)=>a*b,1n);
+      if(B*gcd(smallProduct,s)!==smallProduct) throw Error("gcd formula");
+      for(let multiplier=0n;multiplier<=24n;multiplier++) {
+        const aligned=small.every(p=>s%p===0n || multiplier%p===0n);
+        if(aligned!==(multiplier%B===0n)) throw Error("divisibility characterization");
+        multiplierTests++;
+      }
       costTests++;
     }
   }
-  return {pairs,residueTests,transferred,costTests};
+  return {pairs,residueTests,transferred,costTests,multiplierTests};
 }
 console.log(JSON.stringify(check()));
