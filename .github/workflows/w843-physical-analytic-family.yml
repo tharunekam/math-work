@@ -1,0 +1,45 @@
+name: Verify every five-eighths descendant against frozen upstream and fork Git trees
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-physical-analytic-family.yml'
+      - 'research/math-fleet/workers/w843/research/physical-family/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 355
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/research/physical-family/
+            research/math-fleet/workers/w843/research/global-pr-index
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a9d8d10317bdc0690c31934dffd90b634b6b21fd
+          path: native-reader
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w840/priority
+      - name: Recover 51,754 original head and tree records and check every current family directory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 -I -u worker/research/math-fleet/workers/w843/research/physical-family/scan.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-physical-analytic-family-${{ github.sha }}
+          path: |
+            native-family-evidence/
+            results/population.json.gz
+            results/unfinished-population.json.gz
+          retention-days: 30
