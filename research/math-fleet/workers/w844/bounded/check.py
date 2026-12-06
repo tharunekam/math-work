@@ -1,0 +1,243 @@
+"""Check the exact W844 middle certificate with the canonical batch sandbox."""
+from datetime import datetime, timezone
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ROOT_ID = "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4"
+FIRST = ROOT_ID + ".R1"
+SECOND = FIRST + ".H4.R1"
+SOURCE_ROOT = "research/math-fleet/workers/w844"
+EXPECTED_BLOBS = {
+    "reductions/" + FIRST + ".lean": "1f55277f63deb7338ca87b396d3861d9edc8fc45",
+    "reductions/" + SECOND + ".lean": "58259404c898148cc8ff9c4b7ca1b8c72705f553",
+    "proofs/" + SECOND + ".H3.lean": "4a4c110af0a01f667965ae6282a950bb2f5c53e2",
+}
+
+
+def git(repo, *args):
+    return subprocess.run(
+        ["git", *args], cwd=repo, check=True, capture_output=True, text=True
+    ).stdout.strip()
+
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+
+
+def selected_sources(workspace):
+    work = workspace / "work"
+    return [
+        (work, "", "reductions/" + FIRST + ".lean"),
+        (work, "components", "reductions/" + SECOND + ".lean"),
+        (work, "components-exact", "proofs/" + SECOND + ".H3.lean"),
+    ]
+
+
+def stage(workspace):
+    mode = os.environ["MODE"]
+    canonical = workspace / "canonical"
+    results = workspace / "results"
+    results.mkdir(exist_ok=True)
+    if mode != "exact-middle-4":
+        raise ValueError("unknown bounded check mode")
+    if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
+        raise ValueError("canonical base mismatch")
+    if git(workspace / "formal", "rev-parse", "HEAD") != os.environ["FCPIN"]:
+        raise ValueError("Formal Conjectures revision mismatch")
+    catalog = json.loads((canonical / "data/catalog.json").read_text())
+    if catalog["meta"]["upstreamCommit"] != os.environ["FCPIN"]:
+        raise ValueError("canonical catalog pin mismatch")
+    ancestors = []
+    for path in sorted((canonical / "reductions").glob("*.lean")):
+        name = path.relative_to(canonical).as_posix()
+        blob = git(canonical, "hash-object", str(path))
+        if blob != git(canonical, "rev-parse", "HEAD:" + name):
+            raise ValueError("altered canonical prerequisite")
+        ancestors.append({"path": name, "git_blob": blob})
+    if len(ancestors) != 3:
+        raise ValueError("wrong canonical prerequisite inventory")
+    write_json(results / "ancestor-blobs.json", ancestors)
+    scripts = {}
+    for name in ("batch_check.sh", "check.sh", "lint.py", "proof_checkout.py"):
+        path = "tools/" + name
+        scripts[path] = git(canonical, "rev-parse", "HEAD:" + path)
+    write_json(results / "checker-blobs.json", scripts)
+    (canonical / "statements").mkdir(exist_ok=True)
+    git(canonical, "config", "user.name", "math-fleet Lean checker")
+    git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
+    inventory = []
+    for repo, folder, name in selected_sources(workspace):
+        source_path = (Path(SOURCE_ROOT) / folder / name).as_posix()
+        data = (repo / source_path).read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+        revision = git(repo, "rev-parse", "HEAD")
+        if len(data) > 524288:
+            raise ValueError("oversized candidate")
+        if blob != EXPECTED_BLOBS[name]:
+            raise ValueError("the exact verified prerequisite or candidate bytes differ")
+        git(canonical, "sparse-checkout", "add", "/" + name)
+        destination = canonical / name
+        if destination.exists():
+            raise ValueError("candidate already present before staging")
+        destination.parent.mkdir(exist_ok=True)
+        destination.write_bytes(data)
+        parent = git(canonical, "rev-parse", "HEAD")
+        lint = subprocess.run(
+            ["python3", "-I", "tools/lint.py", name, "data/catalog.json"],
+            cwd=canonical, capture_output=True, text=True
+        )
+        (results / ("lint-" + destination.name + ".json")).write_text(lint.stdout)
+        (results / ("lint-" + destination.name + ".stderr.txt")).write_text(lint.stderr)
+        if lint.returncode:
+            raise RuntimeError("canonical lint failed for " + name + "\n" + lint.stdout)
+        git(canonical, "add", "--sparse", "--", name)
+        git(canonical, "diff", "--cached", "--check")
+        if git(canonical, "diff", "--cached", "--name-only").splitlines() != [name]:
+            raise ValueError("unexpected candidate diff")
+        git(canonical, "commit", "-qm", "Check the exact W844 " + mode + " candidate")
+        revision_candidate = git(canonical, "rev-parse", "HEAD")
+        (results / ("chain-" + str(len(inventory) + 1) + ".commit")).write_text(
+            git(canonical, "cat-file", "commit", revision_candidate) + "\n"
+        )
+        inventory.append({
+            "path": name, "git_blob": blob, "sha256": digest, "bytes": len(data),
+            "source_repository": "tharunekam/math-work", "source_commit": revision,
+            "source_path": source_path, "candidate_parent": parent,
+            "candidate_commit": revision_candidate,
+        })
+    target = inventory[-1]
+    (results / "candidate.commit").write_text(
+        git(canonical, "cat-file", "commit", target["candidate_commit"]) + "\n"
+    )
+    (results / "candidate-parent.commit").write_text(
+        git(canonical, "cat-file", "commit", target["candidate_parent"]) + "\n"
+    )
+    final_diff = git(canonical, "diff", "--name-status",
+                     target["candidate_parent"], target["candidate_commit"])
+    if final_diff != "A\t" + target["path"]:
+        raise ValueError("the target commit is not an exact single added file")
+    (results / "candidate-diff.txt").write_text(final_diff + "\n")
+    git(canonical, "checkout", "--quiet", "--detach", target["candidate_parent"])
+    if (canonical / target["path"]).exists():
+        raise ValueError("target must be absent from the checked parent")
+    if git(canonical, "status", "--porcelain"):
+        raise ValueError("canonical parent has an unexpected worktree change")
+    write_json(results / "source-blobs.json", inventory)
+    write_json(results / "prepared.json", {
+        "mode": mode, "canonical_base": os.environ["BASE"],
+        "worker_commit": os.environ["GITHUB_SHA"],
+        "target": target["path"], "candidate_commit": target["candidate_commit"],
+        "candidate_parent": target["candidate_parent"],
+        "candidate_tree": git(canonical, "rev-parse", target["candidate_commit"] + "^{tree}"),
+        "parent_tree": git(canonical, "rev-parse", target["candidate_parent"] + "^{tree}"),
+        "private_prerequisites": inventory[:-1],
+        "context_label": "w844-private-" + mode,
+        "public_submission_created": False,
+    })
+
+
+def check(workspace):
+    results = workspace / "results"
+    prepared = json.loads((results / "prepared.json").read_text())
+    canonical = workspace / "canonical"
+    batch = workspace / "batch"
+    work = batch / "target"
+    if git(canonical, "rev-parse", "HEAD") != prepared["candidate_parent"]:
+        raise ValueError("checker worktree is not the exact candidate parent")
+    env = dict(os.environ, WS=str(canonical), BC=str(batch),
+               OMA_FC=str(workspace / "formal"), CHECK_MEM="6G")
+    command = [
+        "bash", "tools/batch_check.sh", "commit", str(work),
+        prepared["context_label"], prepared["candidate_commit"],
+    ]
+    write_json(results / "command.json", {
+        "cwd": str(canonical), "argv": command,
+        "env": {name: env[name] for name in ("WS", "BC", "OMA_FC", "ELAN_HOME", "CHECK_MEM")},
+        "scope": "Unchanged canonical commit-mode sandbox with its ordinary per-file check limits.",
+    })
+    started = datetime.now(timezone.utc).isoformat()
+    with (results / "batch.stdout.txt").open("w") as out, \
+            (results / "batch.stderr.txt").open("w") as err:
+        process = subprocess.run(command, cwd=canonical, env=env, stdout=out, stderr=err)
+    for name in ("verdict.json", "sandbox.log", "lint.log", "lint.json", "diff.txt", "file"):
+        path = work / name
+        if path.exists():
+            (results / name).write_bytes(path.read_bytes())
+    for name in ("cap.ok", "cap.no"):
+        if (batch / name).exists():
+            (results / name).write_bytes((batch / name).read_bytes())
+    verdict_path = results / "verdict.json"
+    if not verdict_path.exists():
+        write_json(verdict_path, {
+            "verdict": "fault",
+            "reason": "canonical batch process returned without a verdict",
+        })
+    verdict = json.loads(verdict_path.read_text())
+    accepted = process.returncode == 0 and verdict.get("verdict") == "accepted"
+    write_json(results / "outcomes.json", [{
+        "file": prepared["target"], "exit": process.returncode,
+        "started_at": started, "finished_at": datetime.now(timezone.utc).isoformat(),
+        "verdict": verdict,
+    }])
+    (results / "check.exit").write_text("0\n" if accepted else "1\n")
+    print(json.dumps({"target": prepared["target"], "process_exit": process.returncode,
+                      "verdict": verdict.get("verdict"), "reason": verdict.get("reason")}), flush=True)
+    raise SystemExit(0 if accepted else 1)
+
+
+def save(workspace):
+    results = workspace / "results"
+    files = {
+        path.name: path.read_text()
+        for path in results.iterdir()
+        if path.is_file() and path.name != "cache.log"
+    }
+    mode = os.environ["MODE"]
+    receipt = {
+        "verified_at": datetime.now(timezone.utc).isoformat(),
+        "worker_commit": os.environ["GITHUB_SHA"], "mode": mode,
+        "base": os.environ["BASE"], "formal_conjectures": os.environ["FCPIN"],
+        "mathlib": os.environ["MATHPIN"], "target": os.environ["PROOF"],
+        "workflow_run": os.environ["GITHUB_RUN_ID"],
+        "workflow_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "files": files,
+    }
+    data = (json.dumps(receipt, ensure_ascii=False, indent=2) + "\n").encode()
+    path = (SOURCE_ROOT + "/bounded/verification/" + os.environ["GITHUB_RUN_ID"] +
+            "-" + os.environ["GITHUB_RUN_ATTEMPT"] + "-" + mode + ".json")
+    endpoint = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/" + path
+    body = {
+        "branch": "research/math-fleet/w844",
+        "message": "A247824 H4: preserve official bounded " + mode + " checker evidence",
+        "content": base64.b64encode(data).decode(),
+    }
+    for attempt in range(4):
+        result = subprocess.run(
+            ["gh", "api", "--method", "PUT", endpoint, "--input", "-"],
+            input=json.dumps(body), text=True, capture_output=True
+        )
+        if result.returncode == 0:
+            return
+        existing = subprocess.run(
+            ["gh", "api", endpoint + "?ref=research/math-fleet/w844"],
+            capture_output=True, text=True
+        )
+        if existing.returncode == 0:
+            stored = json.loads(existing.stdout)
+            if base64.b64decode(stored.get("content", "")) == data:
+                return
+            raise RuntimeError("an existing receipt has different bytes")
+        if attempt == 3:
+            raise RuntimeError(result.stderr)
+        time.sleep(2)
+
+
+if __name__ == "__main__":
+    action, workspace = sys.argv[1:]
+    {"stage": stage, "check": check, "save": save}[action](Path(workspace).resolve())
