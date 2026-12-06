@@ -25,9 +25,11 @@ theorem power_grid_of_near_linear {f : ℕ → ℕ} (h : NearLinear f) (m : ℕ)
   filter_upwards [eventually_ge_atTop (max K 1), tends.eventually_ge_atTop C] with t ht hC
   have tp : 0 < t := by omega
   have tr : (0:ℝ) < t := by exact_mod_cast tp
-  have kt : K ≤ t^m := by
-    have hp := Nat.pow_le_pow_right tp (show 1≤m from hm)
-    simpa only [pow_one] using (show K≤t^1 by simpa using (show K≤t by omega)).trans hp
+  have hmOne : 1 ≤ m := hm
+  have kt : K ≤ t^m := calc
+    K ≤ t := by omega
+    _ = t^1 := (pow_one t).symm
+    _ ≤ t^m := Nat.pow_le_pow_right tp hmOne
   have b : (f (t^m):ℝ) ≤ C * (((t^m : ℕ):ℝ)^(1+δ)) := by
     simpa only [Real.norm_eq_abs,abs_of_nonneg (Nat.cast_nonneg _),
       abs_of_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _)] using hK (t^m) kt
@@ -97,7 +99,7 @@ theorem near_linear_jacobsthal_of_near_linear_Y (hyp : NearLinear Erdos687.Y) :
   have main : (Erdos970.jacobsthalFunction k:ℝ) ≤
       ((2:ℝ)^(r+7)+1) * (k:ℝ)^(1+ε) := calc
     _ ≤ (t:ℝ)^(r+7)+1 := by exact_mod_cast hg
-    _ ≤ (2*x)^(r+7)+1 := add_le_add_right (pow_le_pow_left₀ (Nat.cast_nonneg t) twice _) 1
+    _ ≤ (2*x)^(r+7)+1 := add_le_add (pow_le_pow_left₀ (Nat.cast_nonneg t) twice (r+7)) (le_refl (1:ℝ))
     _ = (2:ℝ)^(r+7)*x^(r+7)+1 := by rw [mul_pow]
     _ ≤ (2:ℝ)^(r+7)*((k:ℝ)^(1+ε))+(k:ℝ)^(1+ε) :=
       add_le_add (mul_le_mul_of_nonneg_left hpow (by positivity)) geOne
