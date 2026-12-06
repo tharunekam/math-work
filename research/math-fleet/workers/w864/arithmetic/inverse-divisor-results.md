@@ -1,0 +1,9 @@
+# Complete cofactor exclusion through 120 and a bounded-order search
+
+The inverse-divisor theorem in large-prime-inversion.md excludes the entire infinite family with N/q≤120 for any prime factor q of a proposed composite N=k⁴+1. Every integer t from 2 to 120 is either incompatible already with k⁴≡−1 mod t or has a completely factored 3^{t−1}−1. Of all remaining prime factors q the only positive fourth power tq−1 occurs at t=41,q=2,k=3. The integer 82 fails the full base-three test. This is a restriction on the cofactor, with no upper bound on k assumed.
+
+A separate independent enumeration treats multiplicative orders. For any witness with ord_N(3)=d one has N | 3^d−1 and d | k⁴. Factor the integer into its cyclotomic values, enumerate all divisors with at most one factor 2 and every odd prime factor 1 mod 8, then test N−1 for a positive fourth power and d for divisibility. Through d=80, 74 orders have complete factorizations. In particular every d≤58 is excluded. The only Fermat hits among the fully covered cases have prime N=2 or 17. The six incomplete orders are 59,67,71,73,77,79. Their reported candidates do not give exclusions.
+
+The first implementation proposes factorizations and primality certificates. The independent verifier multiplies all supplied factors back to each 3^d−1, independently enumerates compatible divisors and uses its own integer fourth-root and modular power algorithms. Every prime used in a complete exclusion either passes direct trial division or a recursive Pocklington certificate whose known part exceeds the square root. Probable-prime tests alone never confer a complete label.
+
+Run `node inverse-search.js 80 120` and `node verify-inverse.js inverse-80-120.json` in this folder. The search supplies no witness and no official Lean verdict for the unrestricted root.

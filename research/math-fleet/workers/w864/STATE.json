@@ -9,10 +9,10 @@
   "phase": "research",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T13:50:05.384Z",
+  "updated_at": "2026-12-06T13:54:23.697Z",
   "statement": "∃ k : ℕ, 0 < k ∧ ¬ (k ^ 4 + 1).Prime ∧ 3 ^ (k ^ 4) ≡ 1 [MOD k ^ 4 + 1]",
   "scope": "Resolve the full existence assertion (or its exact negation) for a composite k⁴+1 that is a base-3 Fermat pseudoprime.",
-  "next_action": "Run inverse divisor searches with explicit factorization completeness, and test every candidate by an independent modular power.",
+  "next_action": "Extend inverse divisor certificates and test structured constructions outside the excluded range.",
   "operations_claim": "b8ad78878a96be40e681d2738aa1d0a3c55b0f50",
   "operations_generation": 1,
   "prerequisite": {
@@ -20,5 +20,27 @@
     "git_blob": "9bcf0a07a6eb1864ac2f9550da83eb650743bfbe"
   },
   "decomposition": "research/large-prime-inversion.md",
-  "witness_interface": "lean/WitnessInterface.lean"
+  "witness_interface": "lean/WitnessInterface.lean",
+  "fixed_cofactor": {
+    "maximum": 120,
+    "all_excluded": true,
+    "verified": {
+      "completeOrders": 74,
+      "totalOrders": 80,
+      "arithmeticObstructions": 110,
+      "fullyFactoredCofactors": 9,
+      "totalCofactors": 119,
+      "certifiedPrimes": 204,
+      "witnesses": []
+    },
+    "receipt": "arithmetic/inverse-80-120-replay.json"
+  },
+  "multiplicative_order": {
+    "initial_complete_interval": [
+      1,
+      58
+    ],
+    "covered_through_80": 74,
+    "root_verdict": null
+  }
 }
