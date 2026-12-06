@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 6e5e8c7903bb79d282c85eebf98eb149eac4aa0d
+          ref: 2f3e4a467a7a7dd995f2fe7e606ef03d387ecc76
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -48,7 +48,7 @@ jobs:
           top="$PWD"
           mkdir results
           git -C work rev-parse HEAD | tee results/work.sha
-          test "$(git -C work rev-parse HEAD)" = 6e5e8c7903bb79d282c85eebf98eb149eac4aa0d
+          test "$(git -C work rev-parse HEAD)" = 2f3e4a467a7a7dd995f2fe7e606ef03d387ecc76
           sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/free-aspect/siss/FiveImperfectSquares.lean" "$src/../n51-diagonal/free-aspect/physical-macros/target51/Scale51Square.lean" "$top/upstream/proofs/mo-314229.R1.H1.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
           sha256sum "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/OptionalDiagonal.lean" | tee -a results/source.sha256
           test "$(git -C upstream rev-parse HEAD)" = f7b4b5bb54f7707e4e01610f5ad899ad95756d7b
