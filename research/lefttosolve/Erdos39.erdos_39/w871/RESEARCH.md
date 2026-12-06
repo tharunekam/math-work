@@ -8,6 +8,12 @@ Two constructions realize all 123 dyadic scales from 0 through 122. Their termin
 
 The finite Lean assembly gives statements through scale 113. Other Lean files include the bounded decoder, conditional infinite rank transfer, cyclic averaging, and spacing lemmas. The complete 123-scale argument is on paper with arithmetic certificates. Kernel verification of the Lean sources is pending.
 
+## All-scale criteria and necessary bounds
+
+The original conjecture is equivalent on paper to finite families on a preselected sparse sequence of dyadic scales. The number of previous blocks to compare can grow arbitrarily slowly. The cardinality loss must be uniform over all finite cutoffs. [Criterion and proof](sparse-anchor-criterion.md)
+
+For blocks whose positive differences are all distinct, the lower limiting value of $\sqrt j\,|B_j|/2^{j/2}$ is at most $1/\sqrt{\log 2}$. At equality the block indices of represented differences follow an explicit logarithmic distribution in each residue class. Separating blocks by disjoint valuation levels is more restrictive; this imposes a one-quarter ceiling on the lower counting exponent even for irregularly spaced blocks. The critical counting bound applies to the separated-block model and does not establish the registered lower bound. [Counting and residue law](critical-block-law.md) · [Valuation capacity](valuation-capacity.md)
+
 ## Working from the registered reduction
 
 The sufficient hypothesis `Erdos39.erdos_39.R2.H1.R1.H1` asks for finite Sidon blocks in the intervals `[2^j, 2^(j+1))`. A block of size `k_j` must satisfy `2^j ≤ k_j^2 (j+2)^4`. Positive differences from different blocks must be distinct. The remaining steps of this route use the polynomial growth bound on the loss, a coding map for the dyadic labels and a compactness argument. See the [canonical reduction](https://github.com/lefttosolve2/open-math-agents/blob/1a2df0ad7cafa9b1c04c903310e3f1a9ddf0e6c1/reductions/Erdos39.erdos_39.R2.H1.R1.lean).
