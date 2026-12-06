@@ -14,7 +14,7 @@ theorem mask_append (selection : Nat → Bool) (start width tail : Nat) :
     rw [show start+1+width = start+(width+1) by omega]
     ac_rfl
 
-private theorem count_eq_on {left right : Nat → Bool} (start length : Nat)
+theorem count_eq_on {left right : Nat → Bool} (start length : Nat)
     (agree : ∀ point, start ≤ point → point < start+length → left point = right point) :
     count left start length = count right start length := by
   induction length generalizing start with

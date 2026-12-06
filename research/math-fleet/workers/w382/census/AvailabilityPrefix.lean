@@ -27,12 +27,13 @@ theorem accept_prefix {width depth remaining population needed initialWord : Nat
       rw [outside] at member
       contradiction
   have initialCount : count selection 0 depth = count (fun point => initialWord.testBit point) 0 depth := by
-    apply count_eq_on
+    apply PrefixCatalogue.count_eq_on
     intro point _ inside
     exact (before point (by omega)).symm
   have fullCount := count_append selection 0 depth remaining
   rw [partition, Nat.zero_add] at fullCount
-  have tailCount : needed = count selection depth remaining := by omega
+  rw [total, initialCount] at fullCount
+  have tailCount : needed = count selection depth remaining := Nat.add_left_cancel (balance.trans fullCount)
   have accepted := AvailabilityCatalogue.complete table free (bounded selection free)
     remaining depth initialWord (PrefixCatalogue.bans table initialWord depth) initialWord needed (Nat.le_of_eq partition)
     past (bans_sound table free past depth) tailCount checked
