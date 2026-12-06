@@ -1,5 +1,7 @@
 # Affine grids avoiding 167 and 168 colors
 
+The [cumulative coverage index](symbolic-coverage.json) records the later fixed targets, symbolic families and uniform bounds on c. The proof below treats targets 167 and 168.
+
 For every $m$ in $\{167,168\}$ and every integer $c>m$, there is an exact $c$-edge-coloring of the countably infinite complete graph for which no infinite induced clique uses exactly $m$ colors. The construction excludes 166 colors in finite anchor palettes and uses one or two extra tail colors. Explicit homogeneous witnesses complete its finite range. Native Lean verification is pending.
 
 Target 168 was already included in the previous 560-target packet. Target 167 adds one target, bringing the finite-family count to 561. Together with the earlier triangular families, the covered contiguous range is $3\le m\le199$. The next uncovered target in that accounting is 200.

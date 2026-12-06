@@ -1,4 +1,18 @@
-# An explicit large-target bound for Erickson's conjecture
+# Quantitative bounds for Erickson's conjecture
+
+Let m be the number of colors to avoid on an infinite induced clique and c>m the number of colors used on the whole countably infinite complete graph. For every integer m≥3, the following ranges have exact-coloring constructions.
+
+| Range | Proof and verification |
+| --- | --- |
+| Every c>m when 3≤m≤1,564 | [Fixed targets, finite witnesses and credited families](../affine-grid/direction-cycle/balanced-range-1564.md) |
+| Every c>m when m≥11,999,743 | [Finite-field intervals and gap verification](affine-strip/PARTIAL-INTERVALS.md) |
+| Every m<c≤20m | [Near-total constructions](affine-strip/TWENTY.md) |
+| Every c≥626m | [Uniform occupied-label construction](../affine-grid/direction-cycle/uniform-626.md) |
+| Every c>m with c and m incongruent modulo three | [Cyclic construction and small finite cases](../modulo-three/README.md) |
+
+The [coverage index](../affine-grid/symbolic-coverage.json) also records individual targets outside the consecutive range and infinite families near triangular numbers. These results bound the possible remaining cases by 1,565≤m≤11,999,742 and 20m<c<626m, with c congruent to m modulo three. Many pairs inside that region have separate constructions. Native Lean verification of the combined range theorem is pending.
+
+## The original explicit large-target sieve
 
 Let P(c,m) mean that every exact c-coloring of the edges of the countably infinite complete graph contains an infinite complete subgraph using exactly m colors. Put M=2,162,148,229,120. For every pair of integers with M≤m<c≤1500m, the construction below proves ¬P(c,m). Combined with the [separate c≥1500m theorem](../affine-grid/direction-cycle/quantitative-1500.md), it covers every c>m≥M. This gives an explicit finite search region; it does not determine every remaining pair.
 
