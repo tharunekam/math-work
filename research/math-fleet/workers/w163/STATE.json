@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Seek higher-degree affine-edge assignments avoiding low-rank obstruction, or partial anchor suppression with quantitative counting of remaining overlap events. Recheck pinned CI; original asymptotic endpoint unresolved.",
+  "next_work": "Use degree barrier and partial-suppression dichotomy to bound large compatible mixed splits; full suppression with polynomial degree O(k) cannot produce an unbounded m/k². Pursue genuinely non-affine-edge assignments or partial suppression, and recheck queued verification. Full prize root unresolved.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -59,8 +59,9 @@
       "replay": [
         {
           "id": 47578973064,
-          "status": "queued",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success",
+          "job": 145858806522
         }
       ]
     },
@@ -238,8 +239,8 @@
           "jobs": [
             {
               "id": 145858806522,
-              "status": "queued",
-              "conclusion": null
+              "status": "completed",
+              "conclusion": "success"
             }
           ]
         },
@@ -306,6 +307,27 @@
       ]
     },
     "limitation": "If H is internally compatible and s lies outside H, the quotient construction necessarily preserves the shifted diagonal A=H, B=H+s, giving an (h+1)-dimensional compatible affine flat in the lift. It moves rather than eliminates all collisions; this motivates the all-anchor affine-edge rank obstruction.",
-    "limitation_proof": "research/math-fleet/workers/w163/affine/ANCHOR_LIMITATION.md"
+    "limitation_proof": "research/math-fleet/workers/w163/affine/ANCHOR_LIMITATION.md",
+    "nonlinear_degree_barrier": {
+      "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/DEGREE_BARRIER.md",
+      "result": "All-anchor exact suppression for any Boolean degree d>=1 requires m<=floor(log2(k-1))+(2d-1)(k-2) when old compatible k-sets are absent. Arbitrary degree extension uses Boolean zero counting. Partial suppression yields a quantitative dichotomy for maximal additive subspaces.",
+      "audit": {
+        "maps": 400,
+        "diagonal": 97424,
+        "polyChecks": 1564,
+        "strictBudget": 161,
+        "parityChecks": 213,
+        "extensions": 36780,
+        "allAnchorMaps": 51,
+        "allAnchorExtensions": 907,
+        "nonlinearMaps": 238,
+        "closedTests": 494032,
+        "supportChecks": 204,
+        "maximalTests": 51,
+        "badPlanes": 285,
+        "positiveBadBounds": 0
+      },
+      "lean_status": "Eight core helper candidates; not local kernel verified. Full argument analytic; no stock root checker."
+    }
   }
 }
