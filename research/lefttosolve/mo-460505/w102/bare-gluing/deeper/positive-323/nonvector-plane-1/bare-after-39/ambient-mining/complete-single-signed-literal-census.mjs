@@ -1,0 +1,23 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {coordinates,originalSigns} from '../../conditional-39/native-host-check/marked-635162/project-eight-bare-exteriors.mjs';
+
+// For a new family retain precisely those original seed closures in which one
+// of its axes occurs as an unresolved pair. Add all triangle shapes with two
+// signed incident differences where at least one newly signed direction occurs.
+export function deriveWith(A,d0,cells,seed){const marked=[];for(const code of cells){const d=code/2187|0,t=code%2187;for(const e of [d,A.rep[A.plus(d,t)],A.rep[A.minus(d,t)]]){if(d0[e]!==-1&&d0[e]!==t)throw Error('Conflicting hypothetical family');if(d0[e]===-1){d0[e]=t;marked.push(e);}}}const P=seed.slice(),used=new Set(P),joins=[];let open=false;for(let i=1;i<P.length&&P.length<28;i++)for(let j=0;j<i&&P.length<28;j++){const x=P[i],y=P[j],d=A.axis(x,y),t=d0[d];if(t<0){open=true;continue;}const z=A.minus(t,A.plus(x,y));if(!used.has(z)){used.add(z);P.push(z);joins.push([x,y,d,t,z]);}}for(const e of marked)d0[e]=-1;return {kind:P.length===28?'above-27':P.length>3&&!open&&P.length<27?'proper-closed':null,seed,joins,points:P};}
+export function completeSingleBank(c,kernelRows,omitted){const {A,d0}=c,N=2187,all=[...new Set(kernelRows.flatMap(r=>r.cells))].filter(x=>!omitted.has(x)).sort((a,b)=>a-b);const base=[...c.native.keys()].flatMap(d=>[d,A.neg[d]]),allBaseSeeds=new Set(),pool=Array.from({length:N},()=>[]);const canonical=(a,b)=>{const ea=Math.min(a,b)*N+Math.max(a,b),x=A.neg[a],y=A.minus(b,a),z=A.neg[b],w=A.minus(a,b);return Math.min(ea,Math.min(x,y)*N+Math.max(x,y),Math.min(z,w)*N+Math.max(z,w));};const mark=new Uint32Array(N),P=new Uint16Array(28);let epoch=0;function close(key,collect=false){const a=key/N|0,b=key%N;epoch++;P[0]=0;P[1]=a;P[2]=b;mark[0]=mark[a]=mark[b]=epoch;let n=3,open=false;for(let i=1;i<n&&n<28;i++)for(let j=0;j<i&&n<28;j++){const x=P[i],y=P[j],d=A.axis(x,y),t=d0[d];if(t<0){open=true;continue;}const z=A.minus(t,A.plus(x,y));if(mark[z]!==epoch){mark[z]=epoch;P[n++]=z;}}if(collect)return [...P.subarray(0,n)];return n===28?'above-27':n>3&&!open&&n<27?'proper-closed':null;}
+ for(let i=1;i<base.length;i++)for(let j=0;j<i;j++)allBaseSeeds.add(canonical(base[i],base[j]));for(const key of allBaseSeeds){const pts=close(key,true),missing=new Set();for(let i=1;i<pts.length;i++)for(let j=0;j<i;j++){const d=A.axis(pts[i],pts[j]);if(d0[d]<0)missing.add(d);}for(const d of missing)pool[d].push(key);}
+ function test(k){const d=k/N|0,t=k%N,sides=[...new Set([d,A.rep[A.plus(d,t)],A.rep[A.minus(d,t)]])],add=[];for(const e of sides){if(d0[e]>=0&&d0[e]!==t)throw Error('Contradictory native literal');if(d0[e]===-1){add.push(e);d0[e]=t;}}const newRaw=add.flatMap(x=>[x,A.neg[x]]),seeds=new Set();for(const e of add)for(const key of pool[e])seeds.add(key);for(let i=0;i<newRaw.length;i++){const x=newRaw[i];for(const y of base){const key=canonical(x,y);if(!allBaseSeeds.has(key))seeds.add(key);}for(let j=0;j<i;j++){const key=canonical(x,newRaw[j]);if(!allBaseSeeds.has(key))seeds.add(key);}}
+ let hit=null,reason=null,tested=0;for(const key of seeds){tested++;const what=close(key);if(what){hit=key;reason=what;break;}}for(const e of add)d0[e]=-1;
+ if(hit===null)return {code:k,available:seeds.size,tested};const seed=[0,hit/N|0,hit%N],w=deriveWith(A,d0,[k],seed);if(w.kind!==reason)throw Error('Independent closure mismatch');return {code:k,available:seeds.size,tested,kind:reason,seed,joins:w.joins,...(reason==='proper-closed'?{points:w.points}:{})};}
+ return {all,base_seeds:allBaseSeeds.size,test};}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ const [dir,a,b,out]=process.argv.slice(2),lo=Number(a),hi=Number(b);if(!out||!Number.isInteger(lo)||!Number.isInteger(hi))throw Error('Expected MINING_DIR START STOP OUTPUT');
+ const r=n=>JSON.parse(readFileSync(join(dir,n))),mf=r('signed-closure-clause-manifest.json'),rows=mf.blocks.flatMap(z=>r(z.path).rows),skip=new Set();
+ for(const name of ['81-more-original-signed-obstructions.json','42-cross-seed-original-signed-obstructions.json'])for(const q of r(name).witnesses)skip.add(q.cells[0]);
+ const A=coordinates(),native=originalSigns(JSON.parse(readFileSync(join(dir,'../../conditional-39/signed-input-39.json'))).catalogue,A),d0=new Int16Array(2187).fill(-1);for(const [d,t]of native)d0[d]=t;
+ const s=completeSingleBank({A,d0,native},rows,skip);if(s.all.length!==4690||lo<0||hi>s.all.length||lo>=hi)throw Error('Incorrect candidate or range');
+ writeFileSync(out,JSON.stringify({lo,hi,base_triangle_classes:s.base_seeds,literals:s.all.slice(lo,hi).map(s.test)})+'\n');
+}
