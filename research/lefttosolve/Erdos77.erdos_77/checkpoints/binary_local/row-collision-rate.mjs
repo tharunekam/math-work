@@ -1,0 +1,2 @@
+function testCollision(){let checked=0,sharp=0,orders=0;for(let B=1;B<=8192;B++){let N=BigInt(4*B+1),A=BigInt(2*B+1);orders++;for(let q=0n;2n*(4n**q)<=N;q++){let M=2n**q,left=(M-1n)*(N**q+(N-1n)*A**q),right=N**(q+1n);if(left>=right)throw Error('false at '+B+'/'+q);if((M-1n)*M> N)sharp++;checked++}}return{orders,collision_inequalities:checked,range_B:[1,8192],exact_integer_arithmetic:true}}
+console.log(JSON.stringify(testCollision(),null,2));
