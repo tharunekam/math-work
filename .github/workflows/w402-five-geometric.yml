@@ -63,17 +63,26 @@ jobs:
           python3 "$WORKER/checker/stage_short_geometric.py" "$WORKER" canonical packet
       - name: Run upstream check.sh and retain its per-phase timings and original verdicts
         run: bash "$WORKER/checker/check_public_packet.sh"
-      - name: Retain each original accepted verdict as an independently verifiable byte string
+      - name: Preserve accepted and rejected stock verdicts when a sibling file fails
+        if: always()
         run: |
           python3 - <<'PY'
           import base64, hashlib, json, os
           from pathlib import Path
-          for name in (Path("packet")/(os.environ["LANE"]+".txt")).read_text().splitlines():
-              stem=Path(name).stem
-              raw=(Path("result")/(stem+"-verdict.json")).read_bytes()
-              r=json.loads(raw)
-              assert r["file"] == name and r["verdict"] == "accepted" and r["ok"] is True and not r["errors"]
-              print("W402_GEOMETRIC_FIVE_STOCK "+json.dumps({"path":name,"sha256":hashlib.sha256(raw).hexdigest(),"base64":base64.b64encode(raw).decode()}))
+          selection = Path("packet") / (os.environ["LANE"] + ".txt")
+          candidates = selection.read_text().splitlines() if selection.exists() else []
+          for name in candidates:
+              verdict = Path("result") / (Path(name).stem + "-verdict.json")
+              if not verdict.is_file():
+                  print("W402_GEOMETRIC_FIVE_MISSING", name)
+                  continue
+              raw = verdict.read_bytes()
+              result = json.loads(raw)
+              assert result["file"] == name and result["verdict"] in {"accepted", "rejected", "fault"}
+              print("W402_GEOMETRIC_FIVE_STOCK " + json.dumps({
+                  "path": name, "verdict": result["verdict"], "sha256": hashlib.sha256(raw).hexdigest(),
+                  "base64": base64.b64encode(raw).decode()
+              }))
           PY
       - name: Archive exact source bytes, canonical lint and raw checker receipt
         if: always()
