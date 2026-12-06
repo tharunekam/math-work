@@ -25,8 +25,9 @@ private theorem planeSum_eq (z g depth : ℕ) : ∀ n,
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [planeSum, H2Pop.classSum, ih, H2Pop.classPart,
-      Nat.shiftRight_and_distrib, shift_cancel]
+    change planeSum z (H2Seg.periodic g depth) n + ((z >>> n) &&& H2Seg.periodic g depth) =
+      H2Pop.classSum z g depth n + ((z &&& (H2Seg.periodic g depth <<< n)) >>> n)
+    rw [ih, Nat.shiftRight_and_distrib, shift_cancel]
 
 private theorem plane_rank (z n limit g depth modulus mask : ℕ)
     (hz : z < 2^n) (hl : n ≤ limit) (cap : limit ≤ 524286)
@@ -116,6 +117,8 @@ private noncomputable def planeChunk (mask width : ℕ) : ℕ :=
 private theorem planeChunk_eq : planeChunk = chunkExact := by
   funext mask width
   unfold planeChunk chunkExact
+  change Bool.rec (planePop (mask % 2^width) width) 0 (Nat.beq width 0) =
+    Bool.rec (H1P2E.ecnt (mask % 2^width) width) 0 (Nat.beq width 0)
   rw [planePop_eq (Nat.mod_lt mask (Nat.two_pow_pos width))]
 
 /-- Combine the two sign masks already cached in this prepared prime row. -/

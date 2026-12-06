@@ -18,8 +18,9 @@ private theorem planeSum_eq (z g depth : ℕ) : ∀ n,
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [planeSum, H2Pop.classSum, ih, H2Pop.classPart,
-      Nat.shiftRight_and_distrib, shift_cancel]
+    change planeSum z (H2Seg.periodic g depth) n + ((z >>> n) &&& H2Seg.periodic g depth) =
+      H2Pop.classSum z g depth n + ((z &&& (H2Seg.periodic g depth <<< n)) >>> n)
+    rw [ih, Nat.shiftRight_and_distrib, shift_cancel]
 
 private theorem plane_rank (z n limit g depth modulus mask : ℕ)
     (hz : z < 2^n) (hl : n ≤ limit) (cap : limit ≤ 524286)

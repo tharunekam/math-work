@@ -11,7 +11,7 @@ spec.loader.exec_module(bounded)
 if (bounded.ENDPOINT, bounded.PART) != (4, 2):
     raise ValueError("The plane certificate is the fourth endpoint's second interval")
 bounded.PROOF_FOLDER = "alternative/middle-slices/fixed-planes"
-bounded.EXPECTED_BLOBS[os.environ["PROOF"]] = "cc47fd4b2e20ea8e282bfa6b7d30f08586543027"
+bounded.EXPECTED_BLOBS[os.environ["PROOF"]] = "dd05e5fc0e1e417c651ef483b5e22d93c16b8462"
 action, directory = sys.argv[1:]
 workspace = Path(directory).resolve()
 if action == "precheck":
