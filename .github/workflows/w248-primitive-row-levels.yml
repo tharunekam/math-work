@@ -1,0 +1,60 @@
+name: W248 primitive-row congruence spectra
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - 'research/math-fleet/workers/w248/enumeration/row-fiber/row_fiber_spheres.cpp'
+      - 'research/math-fleet/workers/w248/enumeration/row-fiber/verify_row_fibers.py'
+      - '.github/workflows/w248-primitive-row-levels.yml'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - batch: mixed
+            levels: '1995 2145 2415'
+          - batch: squarefree
+            levels: '3003 3315'
+          - batch: squareful
+            levels: '3465 4095'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w248/enumeration
+      - name: Compile first-row bitset traversal and verify archived physical walks
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w248/enumeration/row-fiber
+          mkdir -p receipt
+          cp "$src/row_fiber_spheres.cpp" "$src/verify_row_fibers.py" receipt/
+          g++ -O3 -march=native -fopenmp -std=c++17 -Wall -Wextra "$src/row_fiber_spheres.cpp" -o "$RUNNER_TEMP/row-fiber"
+          python3 "$src/verify_row_fibers.py" "$src/row-fiber-benchmarks.json" | tee receipt/archived-check.json
+      - name: Recompute every signed radius and terminal matrix
+        env:
+          OMP_NUM_THREADS: 2
+          LEVELS: ${{ matrix.levels }}
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w248/enumeration/row-fiber
+          for level in $LEVELS; do
+            rc=0
+            "$RUNNER_TEMP/row-fiber" "$level" > "receipt/level-$level.jsonl" || rc=$?
+            if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
+            python3 "$src/verify_row_fibers.py" "receipt/level-$level.jsonl"
+            if [[ "$rc" == 2 ]]; then break; fi
+          done
+          sha256sum receipt/*.jsonl receipt/*.cpp receipt/*.py > receipt/SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-row-fiber-${{ matrix.batch }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
