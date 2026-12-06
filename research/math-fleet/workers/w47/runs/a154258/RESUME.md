@@ -309,3 +309,8 @@ See [four-spoke/FOUR-SPOKE.md](four-spoke/FOUR-SPOKE.md) and [fixed exact certif
 ## Small four-spoke refinement
 
 [SMALL-TWO-BASE.md](four-spoke/SMALL-TWO-BASE.md) and exact replay `small_two_base_cert.py` exclude ten additional small four-spoke tuples by splitting period 2D from 6D and summing conditioned bounds over two index bases. One exceptional small component can coexist with fixed-base-escapable components. Multiple exceptional components may conflict in base and are not claimed. All ten plain union bounds failed; conditional exact bounds pass. No root or Lean verdict.
+
+
+## W47 split-period rank improvement and recovered checkpoint (December 6 UTC)
+
+Read [SPLIT-RANK.md](five-spoke-conditioned-overlap/SPLIT-RANK.md) and [receipt](five-spoke-conditioned-overlap/receipt.json). The exact old negative five-triple polynomial is now positive 2881/120384. All 56 five-spoke sets with **any five higher supports** pass all five fixed bases, including a disjoint full triple; conditional lower bound 824795/106931088. The key new necessary condition: odd half-period implies split eigenvalues, so p=1 mod period and p=1,4 mod 5. All 420 rank inequalities and 994168 direct pattern sums independently replayed. All 17 original archive SHA entries verified locally; prior sources and logs recovered, with regeneration script for the large raw JSON. New six-high worst polynomial -13019/255816 remains a method obstruction. Root open; exact formal prefix 2 million and numerical prefix 3 trillion unchanged. No new upstream root filing; prior publication custody preserved.
