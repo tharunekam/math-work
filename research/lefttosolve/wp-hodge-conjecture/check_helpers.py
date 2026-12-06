@@ -41,11 +41,17 @@ def verify():
     modules = json.loads((source / "modules.json").read_text(encoding="utf-8"))
     if not modules or set(modules) != {p.stem for p in source.glob("W863*.lean")}:
         raise ValueError("The manifest must cover every worker Lean module")
+    seen = set()
     for name, decls in modules.items():
+        imports = re.findall(r"^import (W863[A-Za-z0-9]+)\s*$",
+                             (source / (name + ".lean")).read_text(encoding="utf-8"), flags=re.MULTILINE)
+        namespaces = {name, *imports}
         if (not re.fullmatch(r"W863[A-Za-z0-9]+", name) or not decls
                 or len(set(decls)) != len(decls)
-                or any(not re.fullmatch(re.escape(name) + r"(?:\.[^\W\d][\w']*)+", d) for d in decls)):
+                or any(not re.fullmatch(r"W863[A-Za-z0-9]+(?:\.[^\W\d][\w']*)+", d)
+                       or d.split(".", 1)[0] not in namespaces or d in seen for d in decls)):
             raise ValueError(f"Invalid audit manifest for {name}")
+        seen.update(decls)
 
     target = Path("OMAStatements/S_wp_hodge_conjecture.lean")
     target.parent.mkdir(exist_ok=True)
