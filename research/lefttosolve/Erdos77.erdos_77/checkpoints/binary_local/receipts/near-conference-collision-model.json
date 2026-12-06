@@ -1,0 +1,11 @@
+{
+  "odometer": "q=0..19, i=0..249; M=2^q, u=4M(q+1), N=4 ceil((2u²+i u+(i mod 13))/4); j=floor(N/u), n=ceil(2N/3), A=N/2+j. All comparisons use native arbitrary-precision integers.",
+  "trials": 5000,
+  "verified": [
+    "N ≤ j²",
+    "4 M q j ≤ N",
+    "4 M² ≤ N",
+    "(M−1)(N^q+(n−1)A^q)<n N^q"
+  ],
+  "status": "finite arithmetic samples; native Lean theorem replay pending"
+}

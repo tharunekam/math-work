@@ -16,6 +16,7 @@ MODULES = {
     "RamseyGraphVC": 4,
     "RamseyRowTraceEntropy": 3,
     "RamseyRowCollisionRate": 2,
+    "RamseyRowCollisionSlack": 3,
     "RamseyRowCollisionCount": 2,
     "RamseyRowBallArithmetic": 3,
     "RamseyRowBallCounting": 5,
@@ -49,7 +50,8 @@ MODULES = {
     "RamseyRowBallShatteredDisjoint": 2,
     "RamseyRowOneDeletion": 1,
     "RamseyRowConferenceVC": 2,
-    "RamseyRowCollisionNative": 3
+    "RamseyRowCollisionNative": 3,
+    "RamseyRowBallNearConference": 1
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
