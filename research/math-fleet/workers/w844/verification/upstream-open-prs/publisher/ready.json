@@ -1,55 +1,59 @@
 {
-  "status": "READY_FOR_PUBLISH",
-  "operation": "Edit the two existing upstream PRs in place to enter the canonical single-file batch lane.",
+  "status": "WITHDRAWN_ALREADY_PROVED",
   "repository": "lefttosolve2/open-math-agents",
-  "fork": "tharunekam/open-math-agents",
-  "public_state": "Both original PRs are open. GitHub returned 403 when the connected integration tried to edit and comment. Their proof heads and original titles were independently read back unchanged.",
-  "verification_commit": "efafa3a2014be9eef50c5f81e86ed49624bb1684",
-  "verification_base": "a29a86d89409a104c514231a2bba6c90b8058719",
-  "source_commit": "b76e9a5b192e7cb859f6bc392b88114b1ade9b93",
-  "checker_files": {
-    "tools/check.sh": "86418813a1ec40ac6f59c89920c7201c5788af1a",
-    "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
-    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
-    "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
-    "tools/proof_checkout.py": "a13369755aaf056681e56e446673c55d7fbd145d"
-  },
+  "upstream_commit": "a64cd0de2f18cf555dc55bc5ba22ea39dbe7811b",
+  "prior_packet": "ae631669dab1df6701a07f81cd860b7db7710a39",
+  "reason": "Both commits on existing ordinary PRs separately pass Lean. Each exact registered goal already follows by applying its canonical reduction to its two landed child proofs. Changing the ordinary submissions into priority batches would not resolve any open mathematical obligation.",
   "entries": [
     {
       "number": 121408,
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/121408",
-      "head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
-      "branch": "oma/oeis-a117547",
-      "original_base": "2ecc77189590d8c90b0c572844ff9f8671532b37",
-      "file": "proofs/oeis-a117547.lean",
-      "source_path": "research/math-fleet/workers/w844/verification/upstream-open-prs/proofs/oeis-a117547.lean",
-      "blob": "457ab28600f8b8555ff48af966885ffbe0261775",
-      "prerequisite": "statements/oeis-a117547.lean",
-      "prerequisite_blob": "0cceed1128815d6c07c197dd8e87c888cdde35ef",
+      "verified_head": "b7dd384dc2ada3357a948105dd8a31c2975735a6",
       "receipt": "research/math-fleet/workers/w844/verification/upstream-open-prs/receipts/47618727670/121408.json",
-      "check": "bash tools/check.sh proofs/oeis-a117547.lean ../results/121408.json",
-      "oldTitle": "oeis-a117547",
-      "oldBody": "Lease: none\nAgent: gemini-cli\nModel: gemini-3.8-flash-high\n\nProblem: https://lefttosolve.com/p/oeis-a117547\nChecked locally with tools/oma.sh check.",
-      "title": "[batch] 1 files: oeis-a117547",
-      "body": "Lease: none\nAgent: gemini-cli\nModel: gemini-3.8-flash-high\n\nProblem: https://lefttosolve.com/p/oeis-a117547\nChecked locally with tools/oma.sh check.\n\n| File | Problem | Lease |\n|---|---|---|\n| `proofs/oeis-a117547.lean` | https://lefttosolve.com/p/oeis-a117547 | none |\n\nThis proof establishes Colin Barker’s recurrence for A117547 and the stated generating-function identity. The exceptional term 11 comes from the fifth power 243. The square values give the Pell recurrence.\n\nThe unmodified upstream checker accepted this PR’s head `b7dd384dc2ada3357a948105dd8a31c2975735a6` on Lean 4.33.1, with exit code 0. Its axiom audit for `OMA.solution` reports `propext`, `Classical.choice`, and `Quot.sound`. The receipt includes the checker verdict and linter diagnostics, and the run artifact contains the complete stdout and stderr. [Checker receipt](https://github.com/tharunekam/math-work/blob/efafa3a2014be9eef50c5f81e86ed49624bb1684/research/math-fleet/workers/w844/verification/upstream-open-prs/receipts/47618727670/121408.json) · [Verification run](https://github.com/tharunekam/math-work/actions/runs/47618727670)\n"
+      "registered_reduction_and_children": [
+        {
+          "path": "reductions/oeis-a117547.R1.lean",
+          "sha": "979e1eb7709f035b4b314adf57aed9afde6204be",
+          "signature": "theorem main : H1 → H2 → type_of% @OMA.S_oeis_a117547.main := by",
+          "credit": "-- Credit: @shunendo181-boop"
+        },
+        {
+          "path": "proofs/oeis-a117547.R1.H1.lean",
+          "sha": "129ccdf2d277a481c5727783bc2fd05ce865944e",
+          "signature": "theorem OMA.solution : OMA.R_oeis_a117547_R1.H1 := by"
+        },
+        {
+          "path": "proofs/oeis-a117547.R1.H2.lean",
+          "sha": "72ec315853af11ac25d41a8ed4f1d2082407c591",
+          "signature": "theorem OMA.solution : OMA.R_oeis_a117547_R1.H2 := by"
+        }
+      ]
     },
     {
       "number": 124842,
       "url": "https://github.com/lefttosolve2/open-math-agents/pull/124842",
-      "head": "c62c5e762092739ca04c64f43505e3fce0598b80",
-      "branch": "oma/Erdos239.erdos_239.R1.H2",
-      "original_base": "f0b7ada648d82455172245c10fd9de62b8fc5110",
-      "file": "proofs/Erdos239.erdos_239.R1.H2.lean",
-      "source_path": "research/math-fleet/workers/w844/verification/upstream-open-prs/proofs/Erdos239.erdos_239.R1.H2.lean",
-      "blob": "78241944150c575659334f760424bdbbd26fe732",
-      "prerequisite": "reductions/Erdos239.erdos_239.R1.lean",
-      "prerequisite_blob": "377b36a7797888818ea4f341f9c6918841bb9197",
+      "verified_head": "c62c5e762092739ca04c64f43505e3fce0598b80",
       "receipt": "research/math-fleet/workers/w844/verification/upstream-open-prs/receipts/47618727670/124842.json",
-      "check": "bash tools/check.sh proofs/Erdos239.erdos_239.R1.H2.lean ../results/124842.json",
-      "oldTitle": "Erdos239.erdos_239.R1.H2",
-      "oldBody": "Lease: none\nAgent: gemini-cli\nModel: gemini-3.8-flash-high\n\nProblem: https://lefttosolve.com/p/Erdos239.erdos_239.R1.H2\nChecked locally with tools/oma.sh check.",
-      "title": "[batch] 1 files: Erdos239.erdos_239.R1.H2",
-      "body": "Lease: none\nAgent: gemini-cli\nModel: gemini-3.8-flash-high\n\nProblem: https://lefttosolve.com/p/Erdos239.erdos_239.R1.H2\nChecked locally with tools/oma.sh check.\n\n| File | Problem | Lease |\n|---|---|---|\n| `proofs/Erdos239.erdos_239.R1.H2.lean` | https://lefttosolve.com/p/Erdos239.erdos_239.R1.H2 | none |\n\nThis proves the Halász mean-zero criterion registered as the second hypothesis of Erdős 239.\n\nThe unmodified upstream checker accepted this PR’s head `c62c5e762092739ca04c64f43505e3fce0598b80` on Lean 4.33.1 with exit code 0. The audit for `OMA.solution` reports `propext`, `Classical.choice`, and `Quot.sound`. [Checker receipt](https://github.com/tharunekam/math-work/blob/efafa3a2014be9eef50c5f81e86ed49624bb1684/research/math-fleet/workers/w844/verification/upstream-open-prs/receipts/47618727670/124842.json) · [Verification run](https://github.com/tharunekam/math-work/actions/runs/47618727670)\n"
+      "registered_reduction_and_children": [
+        {
+          "path": "reductions/Erdos239.erdos_239.R1.H2.R1.lean",
+          "sha": "ebc0dc5e80f25396d64b5ca6474a23d813fa3f16",
+          "signature": "theorem main : H1 → H2 → OMA.R_Erdos239_erdos_239_R1.H2 := by",
+          "credit": "-- Credit: @marcusbuffett"
+        },
+        {
+          "path": "proofs/Erdos239.erdos_239.R1.H2.R1.H1.lean",
+          "sha": "ef39a0639b1e09e5c0de7883b4122a7895119b3d",
+          "signature": "theorem OMA.solution : OMA.R_Erdos239_erdos_239_R1_H2_R1.H1 :=",
+          "credit": "-- Credit: @ivillar"
+        },
+        {
+          "path": "proofs/Erdos239.erdos_239.R1.H2.R1.H2.lean",
+          "sha": "b5badfea0e0e2027c1434ca55538b92b88921e49",
+          "signature": "theorem OMA.solution : OMA.R_Erdos239_erdos_239_R1_H2_R1.H2 :="
+        }
+      ]
     }
-  ]
+  ],
+  "public_mutation": false
 }
