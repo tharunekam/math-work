@@ -1,0 +1,25 @@
+name: Read the full canonical proof closure for A247824 and three MathOverflow roots
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths:
+      - "research/math-fleet/workers/w844/verification/canonical-closure/collect.py"
+      - ".github/workflows/w844-canonical-closure.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  physical-closure:
+    runs-on: windows-2025
+    timeout-minutes: 29
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w844/verification/canonical-closure
+          persist-credentials: false
+      - name: Read physical proof paths, theorem signs and full reduction alternatives
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: python -X utf8 -I research/math-fleet/workers/w844/verification/canonical-closure/collect.py
