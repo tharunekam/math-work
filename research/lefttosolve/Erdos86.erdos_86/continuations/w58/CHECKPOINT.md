@@ -1,3 +1,11 @@
+## Root degree, signed vacancy and exact row modifications, 10:53 UTC
+
+A [marked row theorem](marked_algebraic_degree.md) shows that a positive fraction of vertices with normalized degree above one half forces positive mean Hamming distance from every fixed-degree family of binary polynomials. The theorem allows an arbitrary common vertex weight. It gives a signed-vacancy bound for this class. A [protected-square construction](quadratic_switch_and_row_xor.md) precludes every exact simple row addition on suitable saturated near-maximizers, while leaving global replacements and changes followed by repairs open.
+
+For private rank two, [the sharp tail rate](rank_two_density_tails.md) changes at normalized degree 3/2 minus twice the limiting density. The [unconditional fixed-rank upper-tail proof](private_rank_degree_tails.md) and its matching examples apply to every fixed rank.
+
+The [complete native receipt](receipts/47621437286.json) contains 23 passing modules, 78 approved declarations, and a direct failure of StarComplement at two locations. All 152 embedded member counts and digests were independently verified. The corrected conditional simplifications are on pinned run 47640488816. The unrestricted root still has one open obligation.
+
 ## Sharp finite-order error and square-root-logarithmic private-rank obstruction, 10:05 UTC
 
 Conditioning separately on the intersection of the two row spaces gives [a direct pairwise proof](private_parity_vacancy_price.md) of $2p+v\le1+O_r(1/n)$ for every fixed private parity rank. It also improves the unrestricted approximation obstruction to $c\sqrt{\log_2 n}$ probes for every $c<\sqrt2$ and fixed Hamming tolerance depending only on the price gap. The [replay](private_parity_vacancy_price.json) checked 20,411 conditioned subspace budgets and all 8,721 row-pair charges in the complete two- and three-cube census.
