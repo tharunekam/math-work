@@ -70,3 +70,34 @@ export function assignDominoRegions(sizes, target, domains) {
   return {status:ok?"WITNESS":"EXHAUSTED",initial:instances.map(x=>x.options.length),
     stats,choices:ok?chosen.map(m=>m.toString(16)):[]};
 }
+
+export function twoTemplateCases(primitive, upperN = 280, upperDomino = 280) {
+  const bySide=new Map();
+  for(const source of primitive){
+    const base=Math.sqrt(2*source.ks.reduce((a,k)=>a+k*k,0));
+    if(!Number.isSafeInteger(base))throw Error("Invalid primitive square area");
+    for(let g=1;g*Math.max(...source.ks)<=upperDomino;g++){
+      const side=g*base, sizes=source.ks.map(k=>g*k);
+      if(!bySide.has(side))bySide.set(side,[]);
+      bySide.get(side).push({side,sizes});
+    }
+  }
+  const sides=[...bySide.keys()].sort((a,b)=>a-b), cases=[];
+  for(let n=1;n<=upperN;n++){
+    const area=n*(n+1)*(n+2)/3;
+    if(area%4)continue;
+    for(const side of sides){
+      if(2*side*side>area)break;
+      const other=Math.sqrt(area-side*side);
+      if(!Number.isSafeInteger(other)||!bySide.has(other))continue;
+      for(const [i,a] of bySide.get(side).entries())for(const [j,b] of bySide.get(other).entries()){
+        if(side===other&&j<i)continue;
+        const sizes=a.sizes.concat(b.sizes);
+        if(Math.max(...sizes)<n)continue;
+        if(sizes.reduce((z,h)=>z+(h===1?1:2),0)>n)continue;
+        cases.push({n,side,other,a:a.sizes,b:b.sizes});
+      }
+    }
+  }
+  return cases;
+}
