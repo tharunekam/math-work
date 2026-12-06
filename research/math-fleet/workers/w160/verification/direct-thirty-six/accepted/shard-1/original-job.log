@@ -1,0 +1,1993 @@
+﻿2026-12-06T03:58:29.7857602Z Current runner version: '2.338.2'
+2026-12-06T03:58:29.7885777Z ##[group]Runner Image Provisioner
+2026-12-06T03:58:29.7886775Z Hosted Compute Agent
+2026-12-06T03:58:29.7887814Z Version: 20261111.635
+2026-12-06T03:58:29.7888663Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T03:58:29.7889745Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T03:58:29.7890701Z Worker ID: {fe4ed16c-3ece-4a2d-a8ff-50e9b68e2669}
+2026-12-06T03:58:29.7891613Z Region: eastus2
+2026-12-06T03:58:29.7892287Z Cloud: Azure
+2026-12-06T03:58:29.7893020Z ##[endgroup]
+2026-12-06T03:58:29.7895283Z ##[group]Operating System
+2026-12-06T03:58:29.7896127Z Ubuntu
+2026-12-06T03:58:29.7896834Z 26.04.1
+2026-12-06T03:58:29.7897476Z LTS
+2026-12-06T03:58:29.7898192Z ##[endgroup]
+2026-12-06T03:58:29.7898863Z ##[group]Runner Image
+2026-12-06T03:58:29.7899881Z Image: ubuntu-26.04
+2026-12-06T03:58:29.7900639Z Version: 20261129.15.1
+2026-12-06T03:58:29.7902252Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T03:58:29.7904269Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T03:58:29.7905649Z ##[endgroup]
+2026-12-06T03:58:29.7907094Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T03:58:29.7909603Z Actions: read
+2026-12-06T03:58:29.7910368Z Contents: read
+2026-12-06T03:58:29.7911040Z Metadata: read
+2026-12-06T03:58:29.7911834Z ##[endgroup]
+2026-12-06T03:58:29.7914414Z Secret source: Actions
+2026-12-06T03:58:29.7915580Z Cache mode: write
+2026-12-06T03:58:29.7916568Z Prepare workflow directory
+2026-12-06T03:58:29.8285379Z Prepare all required actions
+2026-12-06T03:58:29.8364937Z Getting action download info
+2026-12-06T03:58:29.9910948Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T03:58:30.0745481Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-06T03:58:30.2502064Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T03:58:30.4506563Z Complete job name: Native direct simplex group 1
+2026-12-06T03:58:30.5232464Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T03:58:30.5233258Z with:
+2026-12-06T03:58:30.5233595Z   path: control
+2026-12-06T03:58:30.5233957Z   persist-credentials: false
+2026-12-06T03:58:30.5234556Z   sparse-checkout: research/math-fleet/workers/w160/verification/direct-thirty-six
+2026-12-06T03:58:30.5235206Z   repository: tharunekam/math-work
+2026-12-06T03:58:30.5238419Z   token: ***
+2026-12-06T03:58:30.5238767Z   ssh-strict: true
+2026-12-06T03:58:30.5239123Z   ssh-user: git
+2026-12-06T03:58:30.5239814Z   clean: true
+2026-12-06T03:58:30.5240177Z   sparse-checkout-cone-mode: true
+2026-12-06T03:58:30.5240597Z   fetch-depth: 1
+2026-12-06T03:58:30.5240947Z   fetch-tags: false
+2026-12-06T03:58:30.5241328Z   show-progress: true
+2026-12-06T03:58:30.5241685Z   lfs: false
+2026-12-06T03:58:30.5242016Z   submodules: false
+2026-12-06T03:58:30.5242376Z   set-safe-directory: true
+2026-12-06T03:58:30.5242780Z   allow-unsafe-pr-checkout: false
+2026-12-06T03:58:30.5243412Z ##[endgroup]
+2026-12-06T03:58:30.7576891Z Syncing repository: tharunekam/math-work
+2026-12-06T03:58:30.7578430Z ##[group]Getting Git version info
+2026-12-06T03:58:30.7579154Z Working directory is '/home/runner/work/math-work/math-work/control'
+2026-12-06T03:58:30.7580445Z [command]/usr/bin/git version
+2026-12-06T03:58:30.7602911Z git version 2.56.1
+2026-12-06T03:58:30.7618254Z ##[endgroup]
+2026-12-06T03:58:30.7630039Z Temporarily overriding HOME='/home/runner/work/_temp/7af52e15-2267-4099-8c8c-53d3aedfd65c' before making global git config changes
+2026-12-06T03:58:30.7632078Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:58:30.7634111Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-06T03:58:30.7688396Z ##[group]Initializing the repository
+2026-12-06T03:58:30.7692136Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/control
+2026-12-06T03:58:30.7879500Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T03:58:30.7881286Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T03:58:30.7882661Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T03:58:30.7883777Z hint: call:
+2026-12-06T03:58:30.7884406Z hint:
+2026-12-06T03:58:30.7885171Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T03:58:30.7886054Z hint:
+2026-12-06T03:58:30.7886855Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T03:58:30.7888214Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T03:58:30.7889484Z hint:
+2026-12-06T03:58:30.7890126Z hint: 	git branch -m <name>
+2026-12-06T03:58:30.7890869Z hint:
+2026-12-06T03:58:30.7891814Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T03:58:30.7893302Z Initialized empty Git repository in /home/runner/work/math-work/math-work/control/.git/
+2026-12-06T03:58:30.7900412Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T03:58:30.8096907Z ##[endgroup]
+2026-12-06T03:58:30.8097662Z ##[group]Disabling automatic garbage collection
+2026-12-06T03:58:30.8098280Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T03:58:30.8129887Z ##[endgroup]
+2026-12-06T03:58:30.8130696Z ##[group]Setting up auth
+2026-12-06T03:58:30.8136292Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:58:30.8240469Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:58:30.8627933Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:58:30.8660647Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:58:30.8899711Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:58:30.8928033Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:58:30.9162393Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T03:58:30.9196604Z ##[endgroup]
+2026-12-06T03:58:30.9197411Z ##[group]Fetching the repository
+2026-12-06T03:58:30.9206127Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +8d23a832255b101c8cf3b4c9756cb9ba14b502a8:refs/remotes/origin/verification/w160-thirty-six-direct-roots
+2026-12-06T03:58:31.1226822Z From https://github.com/tharunekam/math-work
+2026-12-06T03:58:31.1228027Z  * [new ref]         8d23a832255b101c8cf3b4c9756cb9ba14b502a8 -> origin/verification/w160-thirty-six-direct-roots
+2026-12-06T03:58:31.1230889Z ##[endgroup]
+2026-12-06T03:58:31.1231642Z ##[group]Determining the checkout info
+2026-12-06T03:58:31.1232936Z ##[endgroup]
+2026-12-06T03:58:31.1233701Z ##[group]Setting up sparse checkout
+2026-12-06T03:58:31.1237778Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w160/verification/direct-thirty-six
+2026-12-06T03:58:31.1286005Z ##[endgroup]
+2026-12-06T03:58:31.1286656Z ##[group]Checking out the ref
+2026-12-06T03:58:31.1289515Z [command]/usr/bin/git checkout --progress --force -B verification/w160-thirty-six-direct-roots refs/remotes/origin/verification/w160-thirty-six-direct-roots
+2026-12-06T03:58:31.2891591Z Switched to a new branch 'verification/w160-thirty-six-direct-roots'
+2026-12-06T03:58:31.2894106Z branch 'verification/w160-thirty-six-direct-roots' set up to track 'origin/verification/w160-thirty-six-direct-roots'.
+2026-12-06T03:58:31.2901407Z ##[endgroup]
+2026-12-06T03:58:31.2945847Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T03:58:31.2968603Z 8d23a832255b101c8cf3b4c9756cb9ba14b502a8
+2026-12-06T03:58:31.2976390Z ##[group]Removing auth
+2026-12-06T03:58:31.2979083Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:58:31.3004340Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:58:31.3249861Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:58:31.3271682Z http.https://github.com/.extraheader
+2026-12-06T03:58:31.3278423Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T03:58:31.3308106Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:58:31.3548274Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:58:31.3575712Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:58:31.3806985Z ##[endgroup]
+2026-12-06T03:58:31.4155006Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T03:58:31.4156300Z with:
+2026-12-06T03:58:31.4157082Z   ref: 33334d0964312d7150f69a3bd18124ceb5e2d5ef
+2026-12-06T03:58:31.4158100Z   path: evidence
+2026-12-06T03:58:31.4158893Z   persist-credentials: false
+2026-12-06T03:58:31.4160122Z   sparse-checkout: research/math-fleet/workers/w160/vega16
+2026-12-06T03:58:31.4161334Z   repository: tharunekam/math-work
+2026-12-06T03:58:31.4169928Z   token: ***
+2026-12-06T03:58:31.4170839Z   ssh-strict: true
+2026-12-06T03:58:31.4171604Z   ssh-user: git
+2026-12-06T03:58:31.4172330Z   clean: true
+2026-12-06T03:58:31.4173094Z   sparse-checkout-cone-mode: true
+2026-12-06T03:58:31.4174023Z   fetch-depth: 1
+2026-12-06T03:58:31.4174773Z   fetch-tags: false
+2026-12-06T03:58:31.4175552Z   show-progress: true
+2026-12-06T03:58:31.4176330Z   lfs: false
+2026-12-06T03:58:31.4177045Z   submodules: false
+2026-12-06T03:58:31.4177845Z   set-safe-directory: true
+2026-12-06T03:58:31.4178789Z   allow-unsafe-pr-checkout: false
+2026-12-06T03:58:31.4179899Z ##[endgroup]
+2026-12-06T03:58:31.4902488Z Syncing repository: tharunekam/math-work
+2026-12-06T03:58:31.4904198Z ##[group]Getting Git version info
+2026-12-06T03:58:31.4905479Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-06T03:58:31.4922487Z [command]/usr/bin/git version
+2026-12-06T03:58:31.4954616Z git version 2.56.1
+2026-12-06T03:58:31.4969809Z ##[endgroup]
+2026-12-06T03:58:31.4980352Z Temporarily overriding HOME='/home/runner/work/_temp/6766342b-b817-4274-8378-a13db7dd2c64' before making global git config changes
+2026-12-06T03:58:31.4983350Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:58:31.4985809Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T03:58:31.5010211Z ##[group]Initializing the repository
+2026-12-06T03:58:31.5013832Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-06T03:58:31.5050786Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T03:58:31.5053038Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T03:58:31.5055257Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T03:58:31.5056855Z hint: call:
+2026-12-06T03:58:31.5057793Z hint:
+2026-12-06T03:58:31.5059124Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T03:58:31.5060610Z hint:
+2026-12-06T03:58:31.5061875Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T03:58:31.5063818Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T03:58:31.5065584Z hint:
+2026-12-06T03:58:31.5066537Z hint: 	git branch -m <name>
+2026-12-06T03:58:31.5067616Z hint:
+2026-12-06T03:58:31.5068975Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T03:58:31.5071763Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-06T03:58:31.5075015Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T03:58:31.5089715Z ##[endgroup]
+2026-12-06T03:58:31.5091468Z ##[group]Disabling automatic garbage collection
+2026-12-06T03:58:31.5093147Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T03:58:31.5122302Z ##[endgroup]
+2026-12-06T03:58:31.5123587Z ##[group]Setting up auth
+2026-12-06T03:58:31.5126781Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:58:31.5152861Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:58:31.5388703Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:58:31.5416996Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:58:31.5653957Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:58:31.5685083Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:58:31.5937636Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T03:58:31.5973582Z ##[endgroup]
+2026-12-06T03:58:31.5975451Z ##[group]Fetching the repository
+2026-12-06T03:58:31.5982785Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 33334d0964312d7150f69a3bd18124ceb5e2d5ef
+2026-12-06T03:58:31.8052200Z From https://github.com/tharunekam/math-work
+2026-12-06T03:58:31.8053712Z  * branch            33334d0964312d7150f69a3bd18124ceb5e2d5ef -> FETCH_HEAD
+2026-12-06T03:58:31.8063283Z ##[endgroup]
+2026-12-06T03:58:31.8065274Z ##[group]Determining the checkout info
+2026-12-06T03:58:31.8067614Z ##[endgroup]
+2026-12-06T03:58:31.8069779Z ##[group]Setting up sparse checkout
+2026-12-06T03:58:31.8071978Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w160/vega16
+2026-12-06T03:58:31.8102211Z ##[endgroup]
+2026-12-06T03:58:31.8103626Z ##[group]Checking out the ref
+2026-12-06T03:58:31.8105459Z [command]/usr/bin/git checkout --progress --force 33334d0964312d7150f69a3bd18124ceb5e2d5ef
+2026-12-06T03:58:32.2323622Z Note: switching to '33334d0964312d7150f69a3bd18124ceb5e2d5ef'.
+2026-12-06T03:58:32.2324876Z 
+2026-12-06T03:58:32.2325451Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T03:58:32.2326113Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T03:58:32.2337500Z state without impacting any branches by switching back to a branch.
+2026-12-06T03:58:32.2338169Z 
+2026-12-06T03:58:32.2338830Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T03:58:32.2340152Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T03:58:32.2340846Z 
+2026-12-06T03:58:32.2341260Z   git switch -c <new-branch-name>
+2026-12-06T03:58:32.2341565Z 
+2026-12-06T03:58:32.2341730Z Or undo this operation with:
+2026-12-06T03:58:32.2341958Z 
+2026-12-06T03:58:32.2342122Z   git switch -
+2026-12-06T03:58:32.2342714Z 
+2026-12-06T03:58:32.2343079Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T03:58:32.2343495Z 
+2026-12-06T03:58:32.2343826Z HEAD is now at 33334d0 W160 recover the exact pinned native check on Ubuntu 26.04
+2026-12-06T03:58:32.2345445Z ##[endgroup]
+2026-12-06T03:58:32.2373831Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T03:58:32.2396201Z 33334d0964312d7150f69a3bd18124ceb5e2d5ef
+2026-12-06T03:58:32.2404000Z ##[group]Removing auth
+2026-12-06T03:58:32.2407146Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:58:32.2432102Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:58:32.2673396Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:58:32.2695695Z http.https://github.com/.extraheader
+2026-12-06T03:58:32.2702125Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T03:58:32.2730925Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:58:32.2971940Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:58:32.2998280Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:58:32.3232678Z ##[endgroup]
+2026-12-06T03:58:32.3387653Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T03:58:32.3388024Z with:
+2026-12-06T03:58:32.3388251Z   ref: 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+2026-12-06T03:58:32.3388531Z   path: runtime
+2026-12-06T03:58:32.3388763Z   persist-credentials: false
+2026-12-06T03:58:32.3389045Z   sparse-checkout-cone-mode: false
+2026-12-06T03:58:32.3389593Z   sparse-checkout: /.github/actions/w113-modular-lean/
+2026-12-06T03:58:32.3389908Z   repository: tharunekam/math-work
+2026-12-06T03:58:32.3392024Z   token: ***
+2026-12-06T03:58:32.3392239Z   ssh-strict: true
+2026-12-06T03:58:32.3392448Z   ssh-user: git
+2026-12-06T03:58:32.3392683Z   clean: true
+2026-12-06T03:58:32.3392887Z   fetch-depth: 1
+2026-12-06T03:58:32.3393100Z   fetch-tags: false
+2026-12-06T03:58:32.3393318Z   show-progress: true
+2026-12-06T03:58:32.3393533Z   lfs: false
+2026-12-06T03:58:32.3393733Z   submodules: false
+2026-12-06T03:58:32.3393951Z   set-safe-directory: true
+2026-12-06T03:58:32.3394245Z   allow-unsafe-pr-checkout: false
+2026-12-06T03:58:32.3394504Z ##[endgroup]
+2026-12-06T03:58:32.4065261Z Syncing repository: tharunekam/math-work
+2026-12-06T03:58:32.4069842Z ##[group]Getting Git version info
+2026-12-06T03:58:32.4070619Z Working directory is '/home/runner/work/math-work/math-work/runtime'
+2026-12-06T03:58:32.4095562Z [command]/usr/bin/git version
+2026-12-06T03:58:32.4128567Z git version 2.56.1
+2026-12-06T03:58:32.4146393Z ##[endgroup]
+2026-12-06T03:58:32.4160224Z Temporarily overriding HOME='/home/runner/work/_temp/465d288e-5a6e-4e59-8c33-90411f5c368f' before making global git config changes
+2026-12-06T03:58:32.4161086Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:58:32.4163851Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/runtime
+2026-12-06T03:58:32.4195072Z ##[group]Initializing the repository
+2026-12-06T03:58:32.4201641Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/runtime
+2026-12-06T03:58:32.4244053Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T03:58:32.4244887Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T03:58:32.4245483Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T03:58:32.4246120Z hint: call:
+2026-12-06T03:58:32.4246324Z hint:
+2026-12-06T03:58:32.4246585Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T03:58:32.4246887Z hint:
+2026-12-06T03:58:32.4247340Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T03:58:32.4247811Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T03:58:32.4248199Z hint:
+2026-12-06T03:58:32.4248505Z hint: 	git branch -m <name>
+2026-12-06T03:58:32.4248846Z hint:
+2026-12-06T03:58:32.4249500Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T03:58:32.4250488Z Initialized empty Git repository in /home/runner/work/math-work/math-work/runtime/.git/
+2026-12-06T03:58:32.4253877Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T03:58:32.4318645Z ##[endgroup]
+2026-12-06T03:58:32.4319066Z ##[group]Disabling automatic garbage collection
+2026-12-06T03:58:32.4319922Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T03:58:32.4345059Z ##[endgroup]
+2026-12-06T03:58:32.4345467Z ##[group]Setting up auth
+2026-12-06T03:58:32.4351340Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:58:32.4376886Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:58:32.4612168Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:58:32.4639427Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:58:32.4870913Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:58:32.4899523Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:58:32.5133375Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T03:58:32.5168628Z ##[endgroup]
+2026-12-06T03:58:32.5175452Z ##[group]Fetching the repository
+2026-12-06T03:58:32.5176178Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+2026-12-06T03:58:32.6750224Z From https://github.com/tharunekam/math-work
+2026-12-06T03:58:32.6751298Z  * branch            4f7aa61500306d3e59f561a2d277ad9c34fc962e -> FETCH_HEAD
+2026-12-06T03:58:32.6755565Z ##[endgroup]
+2026-12-06T03:58:32.6756077Z ##[group]Determining the checkout info
+2026-12-06T03:58:32.6757329Z ##[endgroup]
+2026-12-06T03:58:32.6757906Z ##[group]Setting up sparse checkout
+2026-12-06T03:58:32.6762971Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-06T03:58:32.6797643Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-06T03:58:32.6817743Z .git/info/sparse-checkout
+2026-12-06T03:58:32.6825247Z ##[endgroup]
+2026-12-06T03:58:32.6825722Z ##[group]Checking out the ref
+2026-12-06T03:58:32.6830436Z [command]/usr/bin/git checkout --progress --force 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+2026-12-06T03:58:32.8230213Z Note: switching to '4f7aa61500306d3e59f561a2d277ad9c34fc962e'.
+2026-12-06T03:58:32.8230603Z 
+2026-12-06T03:58:32.8230852Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T03:58:32.8231505Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T03:58:32.8232055Z state without impacting any branches by switching back to a branch.
+2026-12-06T03:58:32.8232288Z 
+2026-12-06T03:58:32.8232440Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T03:58:32.8232801Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T03:58:32.8233103Z 
+2026-12-06T03:58:32.8233507Z   git switch -c <new-branch-name>
+2026-12-06T03:58:32.8233707Z 
+2026-12-06T03:58:32.8233848Z Or undo this operation with:
+2026-12-06T03:58:32.8234039Z 
+2026-12-06T03:58:32.8234133Z   git switch -
+2026-12-06T03:58:32.8234276Z 
+2026-12-06T03:58:32.8234533Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T03:58:32.8234918Z 
+2026-12-06T03:58:32.8235367Z HEAD is now at 4f7aa61 Erdos128 H1: resume verified batches on compatible current main with exact prerequisite and filing checks
+2026-12-06T03:58:32.8236966Z ##[endgroup]
+2026-12-06T03:58:32.8272755Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T03:58:32.8294181Z 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+2026-12-06T03:58:32.8302331Z ##[group]Removing auth
+2026-12-06T03:58:32.8305521Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:58:32.8332302Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T03:58:32.8570939Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:58:32.8591564Z http.https://github.com/.extraheader
+2026-12-06T03:58:32.8599027Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T03:58:32.8626866Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T03:58:32.8862667Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:58:32.8888606Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T03:58:32.9114672Z ##[endgroup]
+2026-12-06T03:58:32.9246009Z ##[group]Run python3 -m py_compile control/research/math-fleet/workers/w160/verification/direct-thirty-six/check.py
+2026-12-06T03:58:32.9246775Z [36;1mpython3 -m py_compile control/research/math-fleet/workers/w160/verification/direct-thirty-six/check.py[0m
+2026-12-06T03:58:32.9247196Z [36;1mpython3 - <<'PY'[0m
+2026-12-06T03:58:32.9247392Z [36;1mimport json[0m
+2026-12-06T03:58:32.9247564Z [36;1mimport os[0m
+2026-12-06T03:58:32.9247738Z [36;1mimport subprocess[0m
+2026-12-06T03:58:32.9247942Z [36;1mfrom pathlib import Path[0m
+2026-12-06T03:58:32.9248401Z [36;1mp = json.loads(Path("control/research/math-fleet/workers/w160/verification/direct-thirty-six/bindings.json").read_text())[0m
+2026-12-06T03:58:32.9248879Z [36;1mexpected = p["runtime_artifact"][0m
+2026-12-06T03:58:32.9249674Z [36;1mraw = subprocess.check_output(["gh", "api", "repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"+str(expected["run_id"])+"/artifacts"])[0m
+2026-12-06T03:58:32.9250306Z [36;1mrows = [x for x in json.loads(raw)["artifacts"] if x["id"] == expected["id"]][0m
+2026-12-06T03:58:32.9250635Z [36;1mif len(rows) != 1:[0m
+2026-12-06T03:58:32.9250925Z [36;1m    raise ValueError("pinned shared native artifact is unavailable")[0m
+2026-12-06T03:58:32.9251218Z [36;1mr = rows[0][0m
+2026-12-06T03:58:32.9251457Z [36;1massert not r["expired"] and r["name"] == expected["name"][0m
+2026-12-06T03:58:32.9251864Z [36;1massert r["size_in_bytes"] == expected["bytes"] and r["digest"] == "sha256:"+expected["sha256"][0m
+2026-12-06T03:58:32.9252302Z [36;1mprint("Matched immutable shared native artifact",r["id"],r["digest"])[0m
+2026-12-06T03:58:32.9252608Z [36;1mPY[0m
+2026-12-06T03:58:32.9285258Z shell: /usr/bin/bash -e {0}
+2026-12-06T03:58:32.9285478Z env:
+2026-12-06T03:58:32.9287576Z   GH_TOKEN: ***
+2026-12-06T03:58:32.9287757Z ##[endgroup]
+2026-12-06T03:58:33.4172680Z Matched immutable shared native artifact 15924300442 sha256:a0b39c34d946941228e8cb02623c885a825eaa2c1f314230045e56b83a81f2bc
+2026-12-06T03:58:33.4320689Z Prepare all required actions
+2026-12-06T03:58:33.4321336Z Getting action download info
+2026-12-06T03:58:33.4951313Z Download action repository 'actions/cache@5a3ec84eff668545956fd18022155c47e93e2684' (SHA:5a3ec84eff668545956fd18022155c47e93e2684)
+2026-12-06T03:58:33.7423917Z ##[group]Run ./runtime/.github/actions/w113-modular-lean
+2026-12-06T03:58:33.7424185Z ##[endgroup]
+2026-12-06T03:58:33.7469880Z ##[start-action display=Run actions/cache@5a3ec84eff668545956fd18022155c47e93e2684;id=__self.__actions_cache]
+2026-12-06T03:58:33.7533324Z ##[group]Run actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+2026-12-06T03:58:33.7533605Z with:
+2026-12-06T03:58:33.7533803Z   path: /home/runner/work/_temp/w113-lean-archive
+2026-12-06T03:58:33.7534082Z   key: w113-linux-x86_64-lean-4.33.1-890afd185370f856
+2026-12-06T03:58:33.7534331Z   enableCrossOsArchive: false
+2026-12-06T03:58:33.7534540Z   fail-on-cache-miss: false
+2026-12-06T03:58:33.7534737Z   lookup-only: false
+2026-12-06T03:58:33.7534960Z   save-always: false
+2026-12-06T03:58:33.7535131Z ##[endgroup]
+2026-12-06T03:58:33.8426422Z (node:2692) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T03:58:33.8426967Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T03:58:33.9182362Z Cache hit for: w113-linux-x86_64-lean-4.33.1-890afd185370f856
+2026-12-06T03:58:33.9265566Z (node:2692) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T03:58:34.9791798Z Received 264241152 of 570358415 (46.3%), 252.0 MBs/sec
+2026-12-06T03:58:35.9826183Z Received 545192591 of 570358415 (95.6%), 259.4 MBs/sec
+2026-12-06T03:58:36.0365024Z Received 570358415 of 570358415 (100.0%), 264.3 MBs/sec
+2026-12-06T03:58:36.0367387Z Cache Size: ~544 MB (570358415 B)
+2026-12-06T03:58:36.0459802Z [command]/usr/bin/tar -xf /home/runner/work/_temp/02c27f5a-c3d0-4e6b-bade-a0728729f266/cache.tzst -P -C /home/runner/work/math-work/math-work --use-compress-program unzstd
+2026-12-06T03:58:36.6878350Z Cache restored successfully
+2026-12-06T03:58:36.7250781Z Cache restored from key: w113-linux-x86_64-lean-4.33.1-890afd185370f856
+2026-12-06T03:58:36.7372591Z ##[end-action id=__self.__actions_cache;outcome=success;conclusion=success;duration_ms=2990]
+2026-12-06T03:58:36.7375118Z ##[start-action display=Run set -euo pipefail;id=__self.__run]
+2026-12-06T03:58:36.7393903Z ##[group]Run set -euo pipefail
+2026-12-06T03:58:36.7394160Z [36;1mset -euo pipefail[0m
+2026-12-06T03:58:36.7394385Z [36;1mbase="$RUNNER_TEMP/w113-lean-archive"[0m
+2026-12-06T03:58:36.7394657Z [36;1mmkdir -p "$base" "$RUNNER_TEMP/w113-lean"[0m
+2026-12-06T03:58:36.7394934Z [36;1mif ! test -f "$base/lean.tar.zst"; then[0m
+2026-12-06T03:58:36.7395720Z [36;1m  curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$base/lean.tar.zst"[0m
+2026-12-06T03:58:36.7396275Z [36;1mfi[0m
+2026-12-06T03:58:36.7396699Z [36;1mecho "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $base/lean.tar.zst" | sha256sum --check -[0m
+2026-12-06T03:58:36.7397297Z [36;1mtar --zstd -xf "$base/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/w113-lean"[0m
+2026-12-06T03:58:36.7397920Z [36;1mecho "$RUNNER_TEMP/w113-lean/bin" >> "$GITHUB_PATH"[0m
+2026-12-06T03:58:36.7436057Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T03:58:36.7436462Z ##[endgroup]
+2026-12-06T03:58:37.1456055Z /home/runner/work/_temp/w113-lean-archive/lean.tar.zst: OK
+2026-12-06T03:58:46.8111299Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=10073]
+2026-12-06T03:58:46.8243945Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T03:58:46.8244288Z with:
+2026-12-06T03:58:46.8244461Z   name: w113-kernel-shared
+2026-12-06T03:58:46.8244654Z   path: common
+2026-12-06T03:58:46.8244821Z   run-id: 47496871673
+2026-12-06T03:58:46.8247145Z   github-token: ***
+2026-12-06T03:58:46.8247352Z   merge-multiple: false
+2026-12-06T03:58:46.8247557Z   repository: tharunekam/math-work
+2026-12-06T03:58:46.8247781Z ##[endgroup]
+2026-12-06T03:58:46.9510412Z Downloading single artifact
+2026-12-06T03:58:46.9587301Z (node:2724) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T03:58:46.9587890Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T03:58:46.9735918Z (node:2724) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T03:58:47.1759726Z Preparing to download the following artifacts:
+2026-12-06T03:58:47.1760589Z - w113-kernel-shared (ID: 15924300442, Size: 1857228150, Expected Digest: sha256:a0b39c34d946941228e8cb02623c885a825eaa2c1f314230045e56b83a81f2bc)
+2026-12-06T03:58:47.1787385Z Downloading artifact '15924300442' from 'tharunekam/math-work'
+2026-12-06T03:58:47.5291120Z Redirecting to blob download url: https://productionresultssa7.blob.core.windows.net/actions-results/663314f2-683a-8bfa-9de2-058094e33a10/workflow-job-run-40fababc-ac43-51d8-98aa-80d627af7360/artifacts/79187850886bc39d13eb17b30fc2ede87063806d20a28c326536c9cff20dd38d.zip
+2026-12-06T03:58:47.5292173Z Starting download of artifact to: /home/runner/work/math-work/math-work/common
+2026-12-06T03:58:47.6095329Z (node:2724) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T03:58:58.0279225Z SHA256 digest of downloaded artifact is a0b39c34d946941228e8cb02623c885a825eaa2c1f314230045e56b83a81f2bc
+2026-12-06T03:58:58.0280037Z Artifact download completed successfully.
+2026-12-06T03:58:58.0280300Z Total of 1 artifact(s) downloaded
+2026-12-06T03:58:58.0286029Z Download artifact has finished successfully
+2026-12-06T03:58:58.0526203Z ##[group]Run tar --zstd -xf common/kernel-shared.tar.zst
+2026-12-06T03:58:58.0526787Z [36;1mtar --zstd -xf common/kernel-shared.tar.zst[0m
+2026-12-06T03:58:58.0561742Z shell: /usr/bin/bash -e {0}
+2026-12-06T03:58:58.0561976Z ##[endgroup]
+2026-12-06T03:59:35.7088514Z ##[group]Run python3 control/research/math-fleet/workers/w160/verification/direct-thirty-six/check.py 1
+2026-12-06T03:59:35.7089665Z [36;1mpython3 control/research/math-fleet/workers/w160/verification/direct-thirty-six/check.py 1[0m
+2026-12-06T03:59:35.7118861Z shell: /usr/bin/bash -e {0}
+2026-12-06T03:59:35.7119084Z ##[endgroup]
+2026-12-06T03:59:41.6294893Z Interpolation 0 
+2026-12-06T03:59:45.9680062Z Midpoint 0 
+2026-12-06T03:59:49.7955812Z TenPacket 0 
+2026-12-06T03:59:54.6042212Z TenMeaning 0 TenMeaning.lean:15:0: warning: automatically included section variable(s) unused in theorem `W160TenMeaning.rel_symm`:
+2026-12-06T03:59:54.6042777Z   [Catalogue]
+2026-12-06T03:59:54.6043152Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T03:59:54.6043619Z   omit [Catalogue] in theorem ...
+2026-12-06T03:59:54.6043765Z 
+2026-12-06T03:59:54.6044010Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T03:59:54.6044525Z TenMeaning.lean:20:0: warning: automatically included section variable(s) unused in theorem `W160TenMeaning.at10_sum`:
+2026-12-06T03:59:54.6044924Z   [Catalogue]
+2026-12-06T03:59:54.6045282Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T03:59:54.6045678Z   omit [Catalogue] in theorem ...
+2026-12-06T03:59:54.6045807Z 
+2026-12-06T03:59:54.6045979Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T03:59:54.6046474Z TenMeaning.lean:85:0: warning: automatically included section variable(s) unused in theorem `W160TenMeaning.fold_sum`:
+2026-12-06T03:59:54.6047147Z   [Catalogue]
+2026-12-06T03:59:54.6047495Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T03:59:54.6047893Z   omit [Catalogue] in theorem ...
+2026-12-06T03:59:54.6048030Z 
+2026-12-06T03:59:54.6048201Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T03:59:54.6048441Z 
+2026-12-06T03:59:58.5339894Z TenCover 0 TenCover.lean:28:0: warning: automatically included section variable(s) unused in theorem `W160TenCover.mid_eq`:
+2026-12-06T03:59:58.5340384Z   [Catalogue]
+2026-12-06T03:59:58.5340765Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T03:59:58.5341182Z   omit [Catalogue] in theorem ...
+2026-12-06T03:59:58.5341331Z 
+2026-12-06T03:59:58.5341515Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T03:59:58.5341772Z 
+2026-12-06T04:00:34.5578854Z Root88 0 'W160TenRoot88.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:00:34.5579983Z 
+2026-12-06T04:00:46.2624999Z Root135 0 'W160TenRoot135.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:00:46.2625544Z 
+2026-12-06T04:01:54.7798516Z Root144 0 'W160TenRoot144.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:01:54.7798998Z 
+2026-12-06T04:03:30.0098900Z Root146 0 'W160TenRoot146.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:03:30.0100249Z 
+2026-12-06T04:04:54.7134441Z Root209 0 'W160TenRoot209.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:04:54.7134835Z 
+2026-12-06T04:05:39.9414314Z Root252 0 'W160TenRoot252.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:05:39.9416317Z 
+2026-12-06T04:05:49.9892088Z Root316 0 'W160TenRoot316.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:05:49.9892490Z 
+2026-12-06T04:06:14.9092465Z Root331 0 'W160TenRoot331.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:06:14.9092942Z 
+2026-12-06T04:06:32.4387015Z Root487 0 'W160TenRoot487.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:06:32.4387385Z 
+2026-12-06T04:07:02.2768532Z Root541 0 'W160TenRoot541.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:07:02.2768980Z 
+2026-12-06T04:07:48.8090258Z Root593 0 'W160TenRoot593.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:07:48.8090789Z 
+2026-12-06T04:08:23.7218037Z Root599 0 'W160TenRoot599.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:08:23.7218533Z 
+2026-12-06T04:08:44.0660471Z Root623 0 'W160TenRoot623.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:08:44.0660825Z 
+2026-12-06T04:09:27.3977375Z Root631 0 'W160TenRoot631.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:09:27.3977766Z 
+2026-12-06T04:09:45.4463041Z Root650 0 'W160TenRoot650.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:09:45.4463405Z 
+2026-12-06T04:10:35.7271995Z Root653 0 'W160TenRoot653.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:11:06.6550192Z 
+2026-12-06T04:11:06.6550811Z Root918 0 'W160TenRoot918.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:11:06.6551302Z 
+2026-12-06T04:11:35.7481615Z Root966 0 'W160TenRoot966.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:11:35.7482119Z 
+2026-12-06T04:11:59.5288548Z Root991 0 'W160TenRoot991.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:11:59.5288987Z 
+2026-12-06T04:12:03.3366259Z W160TenRoot88.sparse_root : W160TenCover.Good W160TenRoot88.cell9
+2026-12-06T04:12:03.3366978Z 'W160TenRoot88.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3368044Z W160TenRoot135.sparse_root : W160TenCover.Good W160TenRoot135.cell3
+2026-12-06T04:12:03.3368749Z 'W160TenRoot135.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3369652Z W160TenRoot144.sparse_root : W160TenCover.Good W160TenRoot144.cell13
+2026-12-06T04:12:03.3370359Z 'W160TenRoot144.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3371068Z W160TenRoot146.sparse_root : W160TenCover.Good W160TenRoot146.cell12
+2026-12-06T04:12:03.3371737Z 'W160TenRoot146.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3372415Z W160TenRoot209.sparse_root : W160TenCover.Good W160TenRoot209.cell22
+2026-12-06T04:12:03.3373102Z 'W160TenRoot209.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3373806Z W160TenRoot252.sparse_root : W160TenCover.Good W160TenRoot252.cell23
+2026-12-06T04:12:03.3374504Z 'W160TenRoot252.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3375208Z W160TenRoot316.sparse_root : W160TenCover.Good W160TenRoot316.cell2
+2026-12-06T04:12:03.3375894Z 'W160TenRoot316.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3376589Z W160TenRoot331.sparse_root : W160TenCover.Good W160TenRoot331.cell8
+2026-12-06T04:12:03.3377261Z 'W160TenRoot331.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3377955Z W160TenRoot487.sparse_root : W160TenCover.Good W160TenRoot487.cell6
+2026-12-06T04:12:03.3378646Z 'W160TenRoot487.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3380355Z W160TenRoot541.sparse_root : W160TenCover.Good W160TenRoot541.cell8
+2026-12-06T04:12:03.3381013Z 'W160TenRoot541.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3381602Z W160TenRoot593.sparse_root : W160TenCover.Good W160TenRoot593.cell11
+2026-12-06T04:12:03.3382173Z 'W160TenRoot593.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3382761Z W160TenRoot599.sparse_root : W160TenCover.Good W160TenRoot599.cell6
+2026-12-06T04:12:03.3383584Z 'W160TenRoot599.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3384241Z W160TenRoot623.sparse_root : W160TenCover.Good W160TenRoot623.cell4
+2026-12-06T04:12:03.3384865Z 'W160TenRoot623.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3385462Z W160TenRoot631.sparse_root : W160TenCover.Good W160TenRoot631.cell16
+2026-12-06T04:12:03.3385997Z 'W160TenRoot631.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3386592Z W160TenRoot650.sparse_root : W160TenCover.Good W160TenRoot650.cell8
+2026-12-06T04:12:03.3387205Z 'W160TenRoot650.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3387800Z W160TenRoot653.sparse_root : W160TenCover.Good W160TenRoot653.cell11
+2026-12-06T04:12:03.3388373Z 'W160TenRoot653.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3388967Z W160TenRoot918.sparse_root : W160TenCover.Good W160TenRoot918.cell8
+2026-12-06T04:12:03.3389751Z 'W160TenRoot918.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3390347Z W160TenRoot966.sparse_root : W160TenCover.Good W160TenRoot966.cell11
+2026-12-06T04:12:03.3390996Z 'W160TenRoot966.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3391608Z W160TenRoot991.sparse_root : W160TenCover.Good W160TenRoot991.cell10
+2026-12-06T04:12:03.3392205Z 'W160TenRoot991.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.3392656Z 
+2026-12-06T04:12:03.3525410Z ##[group]Run python3 - <<'PY'
+2026-12-06T04:12:03.3525730Z [36;1mpython3 - <<'PY'[0m
+2026-12-06T04:12:03.3526066Z [36;1mimport hashlib[0m
+2026-12-06T04:12:03.3526268Z [36;1mfrom pathlib import Path[0m
+2026-12-06T04:12:03.3526488Z [36;1mroot = Path("result")[0m
+2026-12-06T04:12:03.3526697Z [36;1mroot.mkdir(exist_ok=True)[0m
+2026-12-06T04:12:03.3526942Z [36;1mfor path in sorted(root.rglob("*")):[0m
+2026-12-06T04:12:03.3527195Z [36;1m    if not path.is_file():[0m
+2026-12-06T04:12:03.3527406Z [36;1m        continue[0m
+2026-12-06T04:12:03.3527747Z [36;1m    if path.suffix == ".log" or path.name in {"check.json", "verification.json", "emission.json"}:[0m
+2026-12-06T04:12:03.3528146Z [36;1m        data = path.read_bytes()[0m
+2026-12-06T04:12:03.3528548Z [36;1m        print("BEGIN NATIVE FILE",path.relative_to(root),len(data),hashlib.sha256(data).hexdigest(),flush=True)[0m
+2026-12-06T04:12:03.3529065Z [36;1m        print(data.decode("utf-8",errors="replace"),end="",flush=True)[0m
+2026-12-06T04:12:03.3529738Z [36;1m        print("\nEND NATIVE FILE",path.relative_to(root),flush=True)[0m
+2026-12-06T04:12:03.3530029Z [36;1mmanifest = [][0m
+2026-12-06T04:12:03.3530247Z [36;1mfor path in sorted(root.rglob("*")):[0m
+2026-12-06T04:12:03.3530526Z [36;1m    if path.is_file() and path.name != "SHA256SUMS":[0m
+2026-12-06T04:12:03.3530941Z [36;1m        manifest.append(hashlib.sha256(path.read_bytes()).hexdigest()+"  "+str(path.relative_to(root)))[0m
+2026-12-06T04:12:03.3531370Z [36;1m(root / "SHA256SUMS").write_text("\n".join(manifest)+"\n")[0m
+2026-12-06T04:12:03.3531642Z [36;1mPY[0m
+2026-12-06T04:12:03.3822308Z shell: /usr/bin/bash -e {0}
+2026-12-06T04:12:03.3822560Z ##[endgroup]
+2026-12-06T04:12:03.4059866Z BEGIN NATIVE FILE Interpolation.log 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T04:12:03.4060390Z 
+2026-12-06T04:12:03.4060526Z END NATIVE FILE Interpolation.log
+2026-12-06T04:12:03.4060995Z BEGIN NATIVE FILE Midpoint.log 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T04:12:03.4061464Z 
+2026-12-06T04:12:03.4061573Z END NATIVE FILE Midpoint.log
+2026-12-06T04:12:03.4062080Z BEGIN NATIVE FILE Root135.log 88 873565dac46739e6b2f941028e1ebfecb015d1376b8ac71c016e58cdb49174b6
+2026-12-06T04:12:03.4063071Z 'W160TenRoot135.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4063548Z 
+2026-12-06T04:12:03.4063670Z END NATIVE FILE Root135.log
+2026-12-06T04:12:03.4064203Z BEGIN NATIVE FILE Root144.log 88 cadca0a7514af15a45bbc90186d4e7da291e05e135f2373dc68d03aaec3fe89c
+2026-12-06T04:12:03.4064954Z 'W160TenRoot144.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4065274Z 
+2026-12-06T04:12:03.4065360Z END NATIVE FILE Root144.log
+2026-12-06T04:12:03.4065695Z BEGIN NATIVE FILE Root146.log 88 5e0963c5b97c53c1b0aaffea5afa8d68c66cc66373de49c950d34884d6e58f53
+2026-12-06T04:12:03.4066159Z 'W160TenRoot146.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4066423Z 
+2026-12-06T04:12:03.4066501Z END NATIVE FILE Root146.log
+2026-12-06T04:12:03.4066845Z BEGIN NATIVE FILE Root209.log 88 3133831d98ddd949662b97772e7ccfc4a559f9c756a1e653afbd9c3ca3983afe
+2026-12-06T04:12:03.4067309Z 'W160TenRoot209.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4089786Z 
+2026-12-06T04:12:03.4099848Z END NATIVE FILE Root209.log
+2026-12-06T04:12:03.4100411Z BEGIN NATIVE FILE Root252.log 88 9a70723d2cf8e75536d24a66e2cb0fa29e7bfaf5fddab906bdcc49752d575855
+2026-12-06T04:12:03.4101183Z 'W160TenRoot252.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4101614Z 
+2026-12-06T04:12:03.4101724Z END NATIVE FILE Root252.log
+2026-12-06T04:12:03.4102258Z BEGIN NATIVE FILE Root316.log 88 251c0dcc99e3f78753a71b7f51fc31fe4017a14c92b7eed3e94567d02aa5cc68
+2026-12-06T04:12:03.4103394Z 'W160TenRoot316.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4104038Z 
+2026-12-06T04:12:03.4104146Z END NATIVE FILE Root316.log
+2026-12-06T04:12:03.4104648Z BEGIN NATIVE FILE Root331.log 88 99204619ecf5370958c51181f113d12ab3114bbac8910f87b88ef872aa3cfd2e
+2026-12-06T04:12:03.4105554Z 'W160TenRoot331.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4105960Z 
+2026-12-06T04:12:03.4106077Z END NATIVE FILE Root331.log
+2026-12-06T04:12:03.4106578Z BEGIN NATIVE FILE Root487.log 88 2f72d1a5834281930d3e56e0050f7428efede4d406e040b6fa2b8acdf69cfd8c
+2026-12-06T04:12:03.4107176Z 'W160TenRoot487.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4107431Z 
+2026-12-06T04:12:03.4107513Z END NATIVE FILE Root487.log
+2026-12-06T04:12:03.4107851Z BEGIN NATIVE FILE Root541.log 88 f956ed6223d3064bcddac213c867ed3a4410f38e67f9cfe428653d3d73a283fc
+2026-12-06T04:12:03.4108297Z 'W160TenRoot541.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4108554Z 
+2026-12-06T04:12:03.4108641Z END NATIVE FILE Root541.log
+2026-12-06T04:12:03.4108969Z BEGIN NATIVE FILE Root593.log 88 fe6b460fe659e104f51cea9e44cc0f1d48a37392331e983b6de969c0b199bb33
+2026-12-06T04:12:03.4109674Z 'W160TenRoot593.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4109931Z 
+2026-12-06T04:12:03.4110006Z END NATIVE FILE Root593.log
+2026-12-06T04:12:03.4110331Z BEGIN NATIVE FILE Root599.log 88 b88741c48487b42f21c9daaeacaae347f03eaeaa338ed7590e5cd897aeca83d2
+2026-12-06T04:12:03.4110788Z 'W160TenRoot599.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4111042Z 
+2026-12-06T04:12:03.4111118Z END NATIVE FILE Root599.log
+2026-12-06T04:12:03.4111442Z BEGIN NATIVE FILE Root623.log 88 73ee895f4e86616f3ace516633ad3c35e91c786b5015d497226a0b5609df9234
+2026-12-06T04:12:03.4111883Z 'W160TenRoot623.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4112123Z 
+2026-12-06T04:12:03.4112209Z END NATIVE FILE Root623.log
+2026-12-06T04:12:03.4112523Z BEGIN NATIVE FILE Root631.log 88 04ecbbdabf9fb375f81363f8956c2b467068a07d222db7915ca3029486447f96
+2026-12-06T04:12:03.4112978Z 'W160TenRoot631.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4113219Z 
+2026-12-06T04:12:03.4113296Z END NATIVE FILE Root631.log
+2026-12-06T04:12:03.4113606Z BEGIN NATIVE FILE Root650.log 88 1fad684e49b3aabf17e6351209458847ca0bafa628aaa29d2454c1b2b1b21419
+2026-12-06T04:12:03.4114042Z 'W160TenRoot650.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4114290Z 
+2026-12-06T04:12:03.4114367Z END NATIVE FILE Root650.log
+2026-12-06T04:12:03.4114678Z BEGIN NATIVE FILE Root653.log 88 eba1204560c79cf2e832e5d0a82dbaf021b7985afba09bb7b5221ed1e05bdd8d
+2026-12-06T04:12:03.4115154Z 'W160TenRoot653.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4115418Z 
+2026-12-06T04:12:03.4115502Z END NATIVE FILE Root653.log
+2026-12-06T04:12:03.4115841Z BEGIN NATIVE FILE Root88.log 87 6d03e04bc59c32b12952e0016c6610c4a47f5fff35a899fe7a1e629d12345aae
+2026-12-06T04:12:03.4116330Z 'W160TenRoot88.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4116601Z 
+2026-12-06T04:12:03.4116679Z END NATIVE FILE Root88.log
+2026-12-06T04:12:03.4117022Z BEGIN NATIVE FILE Root918.log 88 b83684f86ab3c8cf267005c5b58b31e9925ab3a70aabde4d6f08112c64834918
+2026-12-06T04:12:03.4117502Z 'W160TenRoot918.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4117765Z 
+2026-12-06T04:12:03.4117844Z END NATIVE FILE Root918.log
+2026-12-06T04:12:03.4118175Z BEGIN NATIVE FILE Root966.log 88 05faed02b38588c29189e9a7c59a9b8d525fe134fca4b166d759ecc0de9fd903
+2026-12-06T04:12:03.4118630Z 'W160TenRoot966.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4118874Z 
+2026-12-06T04:12:03.4118954Z END NATIVE FILE Root966.log
+2026-12-06T04:12:03.4119622Z BEGIN NATIVE FILE Root991.log 88 a724b88bdfe899f432ece67ab9d7ad1b942058a11e1cb32391db7d8400695dae
+2026-12-06T04:12:03.4120131Z 'W160TenRoot991.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4120497Z 
+2026-12-06T04:12:03.4120582Z END NATIVE FILE Root991.log
+2026-12-06T04:12:03.4120922Z BEGIN NATIVE FILE TenCover.log 361 6415f081d608df9d3bc269c24df1d1c4baa4527279b22712bb1e99f62e672d60
+2026-12-06T04:12:03.4121453Z TenCover.lean:28:0: warning: automatically included section variable(s) unused in theorem `W160TenCover.mid_eq`:
+2026-12-06T04:12:03.4121861Z   [Catalogue]
+2026-12-06T04:12:03.4122215Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T04:12:03.4122616Z   omit [Catalogue] in theorem ...
+2026-12-06T04:12:03.4122820Z 
+2026-12-06T04:12:03.4123070Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T04:12:03.4123422Z 
+2026-12-06T04:12:03.4123541Z END NATIVE FILE TenCover.log
+2026-12-06T04:12:03.4124080Z BEGIN NATIVE FILE TenMeaning.log 1101 a97f75542509281195c80c8d19f66559dc79a110c834902af00ed7f387fdf700
+2026-12-06T04:12:03.4124999Z TenMeaning.lean:15:0: warning: automatically included section variable(s) unused in theorem `W160TenMeaning.rel_symm`:
+2026-12-06T04:12:03.4125626Z   [Catalogue]
+2026-12-06T04:12:03.4126336Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T04:12:03.4127088Z   omit [Catalogue] in theorem ...
+2026-12-06T04:12:03.4127267Z 
+2026-12-06T04:12:03.4127506Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T04:12:03.4128141Z TenMeaning.lean:20:0: warning: automatically included section variable(s) unused in theorem `W160TenMeaning.at10_sum`:
+2026-12-06T04:12:03.4128938Z   [Catalogue]
+2026-12-06T04:12:03.4357901Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T04:12:03.4358347Z   omit [Catalogue] in theorem ...
+2026-12-06T04:12:03.4358496Z 
+2026-12-06T04:12:03.4358685Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T04:12:03.4359215Z TenMeaning.lean:85:0: warning: automatically included section variable(s) unused in theorem `W160TenMeaning.fold_sum`:
+2026-12-06T04:12:03.4359886Z   [Catalogue]
+2026-12-06T04:12:03.4360253Z consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+2026-12-06T04:12:03.4360657Z   omit [Catalogue] in theorem ...
+2026-12-06T04:12:03.4360792Z 
+2026-12-06T04:12:03.4360973Z Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+2026-12-06T04:12:03.4361212Z 
+2026-12-06T04:12:03.4361294Z END NATIVE FILE TenMeaning.log
+2026-12-06T04:12:03.4361660Z BEGIN NATIVE FILE TenPacket.log 0 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+2026-12-06T04:12:03.4361944Z 
+2026-12-06T04:12:03.4362036Z END NATIVE FILE TenPacket.log
+2026-12-06T04:12:03.4362376Z BEGIN NATIVE FILE check.json 13792 f2421c2ab86b659d6029ab67873a00240714a8e852ad84ad762d1c3c98575625
+2026-12-06T04:12:03.4362757Z {
+2026-12-06T04:12:03.4362982Z   "worker_commit": "33334d0964312d7150f69a3bd18124ceb5e2d5ef",
+2026-12-06T04:12:03.4363451Z   "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+2026-12-06T04:12:03.4363857Z   "modules": {
+2026-12-06T04:12:03.4364027Z     "Interpolation": {
+2026-12-06T04:12:03.4364211Z       "command": [
+2026-12-06T04:12:03.4364369Z         "lean",
+2026-12-06T04:12:03.4364532Z         "-j1",
+2026-12-06T04:12:03.4364683Z         "-o",
+2026-12-06T04:12:03.4364850Z         "Interpolation.olean",
+2026-12-06T04:12:03.4365048Z         "Interpolation.lean"
+2026-12-06T04:12:03.4365241Z       ],
+2026-12-06T04:12:03.4365521Z       "source_sha256": "8ae7eb6267b9283f69f35ee7a67e28c09682b2a2d76b816aef8046916fe05992",
+2026-12-06T04:12:03.4366194Z       "checker_input_sha256": "8ae7eb6267b9283f69f35ee7a67e28c09682b2a2d76b816aef8046916fe05992",
+2026-12-06T04:12:03.4366544Z       "exit": 0,
+2026-12-06T04:12:03.4366915Z       "axioms": {},
+2026-12-06T04:12:03.4367198Z       "object_sha256": "b68b0d1d579d689c58b35b2c28562dcce56c0061c9bed14b310b927b9e35205a"
+2026-12-06T04:12:03.4367511Z     },
+2026-12-06T04:12:03.4367665Z     "Midpoint": {
+2026-12-06T04:12:03.4367839Z       "command": [
+2026-12-06T04:12:03.4368001Z         "lean",
+2026-12-06T04:12:03.4368158Z         "-j1",
+2026-12-06T04:12:03.4368306Z         "-o",
+2026-12-06T04:12:03.4368532Z         "Midpoint.olean",
+2026-12-06T04:12:03.4368805Z         "Midpoint.lean"
+2026-12-06T04:12:03.4369059Z       ],
+2026-12-06T04:12:03.4369579Z       "source_sha256": "e20f146396437609cc5327343bec277c60c9a875de8a596aa658f6a35f5f7114",
+2026-12-06T04:12:03.4370030Z       "checker_input_sha256": "e20f146396437609cc5327343bec277c60c9a875de8a596aa658f6a35f5f7114",
+2026-12-06T04:12:03.4370353Z       "exit": 0,
+2026-12-06T04:12:03.4370521Z       "axioms": {},
+2026-12-06T04:12:03.4370803Z       "object_sha256": "fedca37eb9680e654b54bc3ef7fd013d0d3cc843ed65697da894d32c1480d501"
+2026-12-06T04:12:03.4371127Z     },
+2026-12-06T04:12:03.4371271Z     "TenPacket": {
+2026-12-06T04:12:03.4371432Z       "command": [
+2026-12-06T04:12:03.4371583Z         "lean",
+2026-12-06T04:12:03.4371735Z         "-j1",
+2026-12-06T04:12:03.4371895Z         "-o",
+2026-12-06T04:12:03.4372053Z         "TenPacket.olean",
+2026-12-06T04:12:03.4372240Z         "TenPacket.lean"
+2026-12-06T04:12:03.4372418Z       ],
+2026-12-06T04:12:03.4372684Z       "source_sha256": "6059ba0369a6c42a5d91d624a8833319faf82b081791d0146e12ebf828b06db6",
+2026-12-06T04:12:03.4373117Z       "checker_input_sha256": "6059ba0369a6c42a5d91d624a8833319faf82b081791d0146e12ebf828b06db6",
+2026-12-06T04:12:03.4373441Z       "exit": 0,
+2026-12-06T04:12:03.4373595Z       "axioms": {},
+2026-12-06T04:12:03.4373867Z       "object_sha256": "344c4f1b214359de5da0c067bd1031033aad76b480369963a67d7a389ed62e48"
+2026-12-06T04:12:03.4374195Z     },
+2026-12-06T04:12:03.4374357Z     "TenMeaning": {
+2026-12-06T04:12:03.4374514Z       "command": [
+2026-12-06T04:12:03.4374675Z         "lean",
+2026-12-06T04:12:03.4374825Z         "-j1",
+2026-12-06T04:12:03.4374969Z         "-o",
+2026-12-06T04:12:03.4375138Z         "TenMeaning.olean",
+2026-12-06T04:12:03.4375324Z         "TenMeaning.lean"
+2026-12-06T04:12:03.4375542Z       ],
+2026-12-06T04:12:03.4375940Z       "source_sha256": "089a53056f52f71c03e5f35667c0051d5054f794ab6c25349be9d97e03ec6341",
+2026-12-06T04:12:03.4376612Z       "checker_input_sha256": "089a53056f52f71c03e5f35667c0051d5054f794ab6c25349be9d97e03ec6341",
+2026-12-06T04:12:03.4377094Z       "exit": 0,
+2026-12-06T04:12:03.4377303Z       "axioms": {},
+2026-12-06T04:12:03.4377654Z       "object_sha256": "9c6d76339b127cd72d8071461602e1f44110db61619a3f7cc5ace205bd20628b"
+2026-12-06T04:12:03.4377962Z     },
+2026-12-06T04:12:03.4378108Z     "TenCover": {
+2026-12-06T04:12:03.4378270Z       "command": [
+2026-12-06T04:12:03.4378429Z         "lean",
+2026-12-06T04:12:03.4378587Z         "-j1",
+2026-12-06T04:12:03.4378734Z         "-o",
+2026-12-06T04:12:03.4378894Z         "TenCover.olean",
+2026-12-06T04:12:03.4379098Z         "TenCover.lean"
+2026-12-06T04:12:03.4379509Z       ],
+2026-12-06T04:12:03.4379862Z       "source_sha256": "2b51e0a099384c660ef9dac548d37447d558a0ac15587c54dc8e3228b05a5029",
+2026-12-06T04:12:03.4380325Z       "checker_input_sha256": "2b51e0a099384c660ef9dac548d37447d558a0ac15587c54dc8e3228b05a5029",
+2026-12-06T04:12:03.4380714Z       "exit": 0,
+2026-12-06T04:12:03.4380873Z       "axioms": {},
+2026-12-06T04:12:03.4381147Z       "object_sha256": "79c74a8d40a248276246dc8f818fc9632fc907d1cae2539db815564c68bc2a03"
+2026-12-06T04:12:03.4381446Z     },
+2026-12-06T04:12:03.4381589Z     "Root88": {
+2026-12-06T04:12:03.4381738Z       "command": [
+2026-12-06T04:12:03.4381895Z         "lean",
+2026-12-06T04:12:03.4382042Z         "-j1",
+2026-12-06T04:12:03.4382189Z         "-o",
+2026-12-06T04:12:03.4382482Z         "Root88.olean",
+2026-12-06T04:12:03.4382659Z         "Root88.lean"
+2026-12-06T04:12:03.4382829Z       ],
+2026-12-06T04:12:03.4383085Z       "source_sha256": "363b67141f351d7ff6191cd5ec8cf2a190150f9fb8430d81da5653be31c23d55",
+2026-12-06T04:12:03.4383632Z       "checker_input_sha256": "af8a5891942c4cda68f71f4f62a08c480d3964a6f504867d37dc922548edd12f",
+2026-12-06T04:12:03.4383956Z       "exit": 0,
+2026-12-06T04:12:03.4384112Z       "axioms": {
+2026-12-06T04:12:03.4384286Z         "W160TenRoot88.sparse_root": [
+2026-12-06T04:12:03.4384494Z           "propext",
+2026-12-06T04:12:03.4384670Z           "Classical.choice",
+2026-12-06T04:12:03.4384863Z           "Quot.sound"
+2026-12-06T04:12:03.4385022Z         ]
+2026-12-06T04:12:03.4385165Z       },
+2026-12-06T04:12:03.4385411Z       "object_sha256": "084621c53619080f13c096ff0ff02f6dea55e5937905869c2617f51fcc367a46"
+2026-12-06T04:12:03.4385713Z     },
+2026-12-06T04:12:03.4385866Z     "Root135": {
+2026-12-06T04:12:03.4386027Z       "command": [
+2026-12-06T04:12:03.4386188Z         "lean",
+2026-12-06T04:12:03.4386337Z         "-j1",
+2026-12-06T04:12:03.4386503Z         "-o",
+2026-12-06T04:12:03.4386656Z         "Root135.olean",
+2026-12-06T04:12:03.4386840Z         "Root135.lean"
+2026-12-06T04:12:03.4386999Z       ],
+2026-12-06T04:12:03.4387259Z       "source_sha256": "f612588fdea959f223430b0cc17e395a6ea651f418ae3fe9d0c7a4359104833d",
+2026-12-06T04:12:03.4387696Z       "checker_input_sha256": "3ac06e11f607a1912c526fe813301a8e6f131d5f9d74e65e02ed4db0a5158354",
+2026-12-06T04:12:03.4388021Z       "exit": 0,
+2026-12-06T04:12:03.4388175Z       "axioms": {
+2026-12-06T04:12:03.4388350Z         "W160TenRoot135.sparse_root": [
+2026-12-06T04:12:03.4388567Z           "propext",
+2026-12-06T04:12:03.4388744Z           "Classical.choice",
+2026-12-06T04:12:03.4388927Z           "Quot.sound"
+2026-12-06T04:12:03.4389086Z         ]
+2026-12-06T04:12:03.4389236Z       },
+2026-12-06T04:12:03.4389696Z       "object_sha256": "7fbc808b3f5026c720821b00b0882cd9db834268f28d0ba89659cd8d45828558"
+2026-12-06T04:12:03.4390006Z     },
+2026-12-06T04:12:03.4390148Z     "Root144": {
+2026-12-06T04:12:03.4390309Z       "command": [
+2026-12-06T04:12:03.4390465Z         "lean",
+2026-12-06T04:12:03.4390612Z         "-j1",
+2026-12-06T04:12:03.4390777Z         "-o",
+2026-12-06T04:12:03.4390932Z         "Root144.olean",
+2026-12-06T04:12:03.4391112Z         "Root144.lean"
+2026-12-06T04:12:03.4391288Z       ],
+2026-12-06T04:12:03.4391545Z       "source_sha256": "7929cf4a9b2bb10457a30bb32552d2a610a60378713237078f1d041da8d590d0",
+2026-12-06T04:12:03.4391989Z       "checker_input_sha256": "87a0c09ff721a845d172fc2a8894f6b736220622ae1cb9db48d5046c20761778",
+2026-12-06T04:12:03.4392313Z       "exit": 0,
+2026-12-06T04:12:03.4392468Z       "axioms": {
+2026-12-06T04:12:03.4392635Z         "W160TenRoot144.sparse_root": [
+2026-12-06T04:12:03.4392850Z           "propext",
+2026-12-06T04:12:03.4393018Z           "Classical.choice",
+2026-12-06T04:12:03.4393204Z           "Quot.sound"
+2026-12-06T04:12:03.4393364Z         ]
+2026-12-06T04:12:03.4393525Z       },
+2026-12-06T04:12:03.4393784Z       "object_sha256": "6a4ab772f7b7f7d87f5326857da6598f48198c8cb17fe68644cdcda480fc7c75"
+2026-12-06T04:12:03.4394105Z     },
+2026-12-06T04:12:03.4394248Z     "Root146": {
+2026-12-06T04:12:03.4394403Z       "command": [
+2026-12-06T04:12:03.4394562Z         "lean",
+2026-12-06T04:12:03.4394715Z         "-j1",
+2026-12-06T04:12:03.4394862Z         "-o",
+2026-12-06T04:12:03.4395012Z         "Root146.olean",
+2026-12-06T04:12:03.4395190Z         "Root146.lean"
+2026-12-06T04:12:03.4395348Z       ],
+2026-12-06T04:12:03.4395606Z       "source_sha256": "7c33a7ba3a10834d818cb00b80809fadf13c1b73f34d4c78271ebb9165c24cf6",
+2026-12-06T04:12:03.4396062Z       "checker_input_sha256": "fde4132632dc6854745d83a8bf679172410ad538d1a1762da7a7139e2762c1e4",
+2026-12-06T04:12:03.4396401Z       "exit": 0,
+2026-12-06T04:12:03.4396563Z       "axioms": {
+2026-12-06T04:12:03.4396740Z         "W160TenRoot146.sparse_root": [
+2026-12-06T04:12:03.4396952Z           "propext",
+2026-12-06T04:12:03.4397279Z           "Classical.choice",
+2026-12-06T04:12:03.4397489Z           "Quot.sound"
+2026-12-06T04:12:03.4397660Z         ]
+2026-12-06T04:12:03.4397909Z       },
+2026-12-06T04:12:03.4398181Z       "object_sha256": "78bf2e2c5ec31871b8b26bff1879579a95cfc8bd0920bf4f694ab8bf5d8aecb2"
+2026-12-06T04:12:03.4398493Z     },
+2026-12-06T04:12:03.4398638Z     "Root209": {
+2026-12-06T04:12:03.4398796Z       "command": [
+2026-12-06T04:12:03.4398950Z         "lean",
+2026-12-06T04:12:03.4399114Z         "-j1",
+2026-12-06T04:12:03.4399689Z         "-o",
+2026-12-06T04:12:03.4399907Z         "Root209.olean",
+2026-12-06T04:12:03.4400140Z         "Root209.lean"
+2026-12-06T04:12:03.4400306Z       ],
+2026-12-06T04:12:03.4400577Z       "source_sha256": "fb418989751f4faba03060003aa77fd50c15c4f57ce216e45eabbd3ba4f2a8ca",
+2026-12-06T04:12:03.4401030Z       "checker_input_sha256": "c2b46c28cbf6b51f62fb6e8d0ab46d54b49f20349ad50dbf2ddb5c0298062071",
+2026-12-06T04:12:03.4401474Z       "exit": 0,
+2026-12-06T04:12:03.4401635Z       "axioms": {
+2026-12-06T04:12:03.4401815Z         "W160TenRoot209.sparse_root": [
+2026-12-06T04:12:03.4402017Z           "propext",
+2026-12-06T04:12:03.4402194Z           "Classical.choice",
+2026-12-06T04:12:03.4402372Z           "Quot.sound"
+2026-12-06T04:12:03.4402532Z         ]
+2026-12-06T04:12:03.4402671Z       },
+2026-12-06T04:12:03.4402926Z       "object_sha256": "bc018d09b8d2138a63708d17a4d85a0d1c1f20d96f9ee6b3315543a04130096e"
+2026-12-06T04:12:03.4403227Z     },
+2026-12-06T04:12:03.4403371Z     "Root252": {
+2026-12-06T04:12:03.4403531Z       "command": [
+2026-12-06T04:12:03.4403684Z         "lean",
+2026-12-06T04:12:03.4403835Z         "-j1",
+2026-12-06T04:12:03.4403979Z         "-o",
+2026-12-06T04:12:03.4404138Z         "Root252.olean",
+2026-12-06T04:12:03.4404308Z         "Root252.lean"
+2026-12-06T04:12:03.4404467Z       ],
+2026-12-06T04:12:03.4404718Z       "source_sha256": "0f674553b8225128e023b1c2f13a2f8ac3f11ed313487138d4cdc02c0a7c9160",
+2026-12-06T04:12:03.4405162Z       "checker_input_sha256": "5ce0e591414a32051b25ba28632034f5c2010eaba87cff55498691bacf30eb16",
+2026-12-06T04:12:03.4405486Z       "exit": 0,
+2026-12-06T04:12:03.4405640Z       "axioms": {
+2026-12-06T04:12:03.4405809Z         "W160TenRoot252.sparse_root": [
+2026-12-06T04:12:03.4406005Z           "propext",
+2026-12-06T04:12:03.4406177Z           "Classical.choice",
+2026-12-06T04:12:03.4406356Z           "Quot.sound"
+2026-12-06T04:12:03.4406513Z         ]
+2026-12-06T04:12:03.4406652Z       },
+2026-12-06T04:12:03.4406915Z       "object_sha256": "e18db32598aee69ec42cc7da0bd73d4110bdbc0905b454cc98cc0a73ab461e87"
+2026-12-06T04:12:03.4407219Z     },
+2026-12-06T04:12:03.4407360Z     "Root316": {
+2026-12-06T04:12:03.4407509Z       "command": [
+2026-12-06T04:12:03.4407664Z         "lean",
+2026-12-06T04:12:03.4407809Z         "-j1",
+2026-12-06T04:12:03.4407957Z         "-o",
+2026-12-06T04:12:03.4408107Z         "Root316.olean",
+2026-12-06T04:12:03.4408272Z         "Root316.lean"
+2026-12-06T04:12:03.4408436Z       ],
+2026-12-06T04:12:03.4408688Z       "source_sha256": "c688c0bb896563a96d6920aa204e10982050faf5514f7a8f357ea88153256612",
+2026-12-06T04:12:03.4409128Z       "checker_input_sha256": "2ca728a5fef28631cca1352b2b93bda363cdb15cefd78b15138ab78c236cb541",
+2026-12-06T04:12:03.4409695Z       "exit": 0,
+2026-12-06T04:12:03.4409863Z       "axioms": {
+2026-12-06T04:12:03.4410035Z         "W160TenRoot316.sparse_root": [
+2026-12-06T04:12:03.4410241Z           "propext",
+2026-12-06T04:12:03.4410419Z           "Classical.choice",
+2026-12-06T04:12:03.4410609Z           "Quot.sound"
+2026-12-06T04:12:03.4410772Z         ]
+2026-12-06T04:12:03.4410916Z       },
+2026-12-06T04:12:03.4411186Z       "object_sha256": "4e6c34f6ea9bff13d565eb7d4131d7b0e6f10b4ecd463c6948b2ab27eeb0fb94"
+2026-12-06T04:12:03.4411499Z     },
+2026-12-06T04:12:03.4411651Z     "Root331": {
+2026-12-06T04:12:03.4411805Z       "command": [
+2026-12-06T04:12:03.4411961Z         "lean",
+2026-12-06T04:12:03.4412115Z         "-j1",
+2026-12-06T04:12:03.4412264Z         "-o",
+2026-12-06T04:12:03.4412546Z         "Root331.olean",
+2026-12-06T04:12:03.4412722Z         "Root331.lean"
+2026-12-06T04:12:03.4412884Z       ],
+2026-12-06T04:12:03.4413236Z       "source_sha256": "6a52549753cb5c630d8e4887964c56b80d3334abc9a057d011ff0f53e6b0758f",
+2026-12-06T04:12:03.4413678Z       "checker_input_sha256": "06729a47039bf028ec85453046e2ba4721a77d85d2561cfb4ada1b53d3a0f79e",
+2026-12-06T04:12:03.4414001Z       "exit": 0,
+2026-12-06T04:12:03.4414150Z       "axioms": {
+2026-12-06T04:12:03.4414318Z         "W160TenRoot331.sparse_root": [
+2026-12-06T04:12:03.4414523Z           "propext",
+2026-12-06T04:12:03.4414688Z           "Classical.choice",
+2026-12-06T04:12:03.4414867Z           "Quot.sound"
+2026-12-06T04:12:03.4415019Z         ]
+2026-12-06T04:12:03.4415164Z       },
+2026-12-06T04:12:03.4415420Z       "object_sha256": "d3bc4504034bb16c33db2e2cb7cb106302cca32ea6f9bed72cc311e54fe18e4f"
+2026-12-06T04:12:03.4415734Z     },
+2026-12-06T04:12:03.4415888Z     "Root487": {
+2026-12-06T04:12:03.4416058Z       "command": [
+2026-12-06T04:12:03.4416219Z         "lean",
+2026-12-06T04:12:03.4416372Z         "-j1",
+2026-12-06T04:12:03.4416531Z         "-o",
+2026-12-06T04:12:03.4416692Z         "Root487.olean",
+2026-12-06T04:12:03.4416874Z         "Root487.lean"
+2026-12-06T04:12:03.4417035Z       ],
+2026-12-06T04:12:03.4417299Z       "source_sha256": "3390f3d075c0820e15b6f7d9ae75eb07510fd7ad05102a0cd9bee7d6af6e29bb",
+2026-12-06T04:12:03.4417751Z       "checker_input_sha256": "4baea2a042008085868f86310f7f1be0a4f348c15c0c3ce0a8c14646bbe31f70",
+2026-12-06T04:12:03.4418086Z       "exit": 0,
+2026-12-06T04:12:03.4418241Z       "axioms": {
+2026-12-06T04:12:03.4418411Z         "W160TenRoot487.sparse_root": [
+2026-12-06T04:12:03.4418626Z           "propext",
+2026-12-06T04:12:03.4418803Z           "Classical.choice",
+2026-12-06T04:12:03.4418983Z           "Quot.sound"
+2026-12-06T04:12:03.4419144Z         ]
+2026-12-06T04:12:03.4419459Z       },
+2026-12-06T04:12:03.4419756Z       "object_sha256": "483a0234a9f4be76af8cfbf4ab9310127bff157d71fdb6f0f6ab4524a66f8c72"
+2026-12-06T04:12:03.4420078Z     },
+2026-12-06T04:12:03.4420224Z     "Root541": {
+2026-12-06T04:12:03.4420381Z       "command": [
+2026-12-06T04:12:03.4420541Z         "lean",
+2026-12-06T04:12:03.4420701Z         "-j1",
+2026-12-06T04:12:03.4420852Z         "-o",
+2026-12-06T04:12:03.4421007Z         "Root541.olean",
+2026-12-06T04:12:03.4421178Z         "Root541.lean"
+2026-12-06T04:12:03.4421335Z       ],
+2026-12-06T04:12:03.4421599Z       "source_sha256": "6ac94505be752e3dc1b6fc132380a263a3f05ea5d5b077df08cf42035f65815e",
+2026-12-06T04:12:03.4422040Z       "checker_input_sha256": "1e1c10a3f2e9109a174d8ace8feabb937b25155877d320b8a4057068447facc8",
+2026-12-06T04:12:03.4422371Z       "exit": 0,
+2026-12-06T04:12:03.4422525Z       "axioms": {
+2026-12-06T04:12:03.4422701Z         "W160TenRoot541.sparse_root": [
+2026-12-06T04:12:03.4422899Z           "propext",
+2026-12-06T04:12:03.4423066Z           "Classical.choice",
+2026-12-06T04:12:03.4423244Z           "Quot.sound"
+2026-12-06T04:12:03.4423407Z         ]
+2026-12-06T04:12:03.4423551Z       },
+2026-12-06T04:12:03.4423805Z       "object_sha256": "438e4ff8bb19cabc3fe2383986136f8afa8fec663bb56c2e3619f12f037dc3e6"
+2026-12-06T04:12:03.4424115Z     },
+2026-12-06T04:12:03.4424267Z     "Root593": {
+2026-12-06T04:12:03.4424429Z       "command": [
+2026-12-06T04:12:03.4424589Z         "lean",
+2026-12-06T04:12:03.4424745Z         "-j1",
+2026-12-06T04:12:03.4424896Z         "-o",
+2026-12-06T04:12:03.4425065Z         "Root593.olean",
+2026-12-06T04:12:03.4425238Z         "Root593.lean"
+2026-12-06T04:12:03.4425402Z       ],
+2026-12-06T04:12:03.4425669Z       "source_sha256": "ff553619b8ec9a3a82c664f136c0bf53ed62bd1589d9fbaded6c9a70e552f4c1",
+2026-12-06T04:12:03.4426128Z       "checker_input_sha256": "41524d5881719d64b7e3ea53b675779a559596d5f7673ecee19da54d0f5b48c0",
+2026-12-06T04:12:03.4426455Z       "exit": 0,
+2026-12-06T04:12:03.4426613Z       "axioms": {
+2026-12-06T04:12:03.4426786Z         "W160TenRoot593.sparse_root": [
+2026-12-06T04:12:03.4427003Z           "propext",
+2026-12-06T04:12:03.4427299Z           "Classical.choice",
+2026-12-06T04:12:03.4427500Z           "Quot.sound"
+2026-12-06T04:12:03.4427671Z         ]
+2026-12-06T04:12:03.4427914Z       },
+2026-12-06T04:12:03.4428188Z       "object_sha256": "1236a10503a41e2f4aaf480f924aa78008b5e0d5ce7fc7809313a0d4a5b187d5"
+2026-12-06T04:12:03.4428496Z     },
+2026-12-06T04:12:03.4428647Z     "Root599": {
+2026-12-06T04:12:03.4428811Z       "command": [
+2026-12-06T04:12:03.4428980Z         "lean",
+2026-12-06T04:12:03.4429136Z         "-j1",
+2026-12-06T04:12:03.4429389Z         "-o",
+2026-12-06T04:12:03.4429554Z         "Root599.olean",
+2026-12-06T04:12:03.4429733Z         "Root599.lean"
+2026-12-06T04:12:03.4429924Z       ],
+2026-12-06T04:12:03.4430187Z       "source_sha256": "fd73e2681567196d6950900fb866cd2e09f465b6209078d0ce6fdd82f4a09d4c",
+2026-12-06T04:12:03.4430630Z       "checker_input_sha256": "d53472617de1bccf4d58be96ceb4aeec6c1698b2d99fee48e747ea0d945ec11d",
+2026-12-06T04:12:03.4430969Z       "exit": 0,
+2026-12-06T04:12:03.4431140Z       "axioms": {
+2026-12-06T04:12:03.4431315Z         "W160TenRoot599.sparse_root": [
+2026-12-06T04:12:03.4431520Z           "propext",
+2026-12-06T04:12:03.4431703Z           "Classical.choice",
+2026-12-06T04:12:03.4431901Z           "Quot.sound"
+2026-12-06T04:12:03.4432069Z         ]
+2026-12-06T04:12:03.4432217Z       },
+2026-12-06T04:12:03.4432487Z       "object_sha256": "2cf2f0c9ba09a83c5076ccb9a1aab255ec66fafa26b346da000fc3b3bb5c2ce2"
+2026-12-06T04:12:03.4432807Z     },
+2026-12-06T04:12:03.4432958Z     "Root623": {
+2026-12-06T04:12:03.4433123Z       "command": [
+2026-12-06T04:12:03.4433282Z         "lean",
+2026-12-06T04:12:03.4433440Z         "-j1",
+2026-12-06T04:12:03.4433601Z         "-o",
+2026-12-06T04:12:03.4433761Z         "Root623.olean",
+2026-12-06T04:12:03.4433942Z         "Root623.lean"
+2026-12-06T04:12:03.4434104Z       ],
+2026-12-06T04:12:03.4434383Z       "source_sha256": "f76cc7eff165871d7f0fe80e0151eb3537cd616ecf38ccc7e2febe9704d487a8",
+2026-12-06T04:12:03.4434841Z       "checker_input_sha256": "48684d2cd0fd61257dcd88e66090158c008eec88a23b63d8c572697c5cb952ac",
+2026-12-06T04:12:03.4435170Z       "exit": 0,
+2026-12-06T04:12:03.4435327Z       "axioms": {
+2026-12-06T04:12:03.4435511Z         "W160TenRoot623.sparse_root": [
+2026-12-06T04:12:03.4435721Z           "propext",
+2026-12-06T04:12:03.4435897Z           "Classical.choice",
+2026-12-06T04:12:03.4436087Z           "Quot.sound"
+2026-12-06T04:12:03.4436247Z         ]
+2026-12-06T04:12:03.4436402Z       },
+2026-12-06T04:12:03.4436666Z       "object_sha256": "f2877e5abc05b281a1dce445330c08796fa3c1c29f6dbdc79bf955358ae550e6"
+2026-12-06T04:12:03.4436976Z     },
+2026-12-06T04:12:03.4437125Z     "Root631": {
+2026-12-06T04:12:03.4437288Z       "command": [
+2026-12-06T04:12:03.4437451Z         "lean",
+2026-12-06T04:12:03.4437610Z         "-j1",
+2026-12-06T04:12:03.4437764Z         "-o",
+2026-12-06T04:12:03.4437919Z         "Root631.olean",
+2026-12-06T04:12:03.4438100Z         "Root631.lean"
+2026-12-06T04:12:03.4438263Z       ],
+2026-12-06T04:12:03.4438525Z       "source_sha256": "8178e68af9c265baaa64beb98897154966861303a156d3a58fded00fd427746f",
+2026-12-06T04:12:03.4438959Z       "checker_input_sha256": "946af181fc51e2b8493577aa19f7c0e57724cb60450762ddba8c403ca3ce8a07",
+2026-12-06T04:12:03.4439451Z       "exit": 0,
+2026-12-06T04:12:03.4439638Z       "axioms": {
+2026-12-06T04:12:03.4439814Z         "W160TenRoot631.sparse_root": [
+2026-12-06T04:12:03.4440020Z           "propext",
+2026-12-06T04:12:03.4440197Z           "Classical.choice",
+2026-12-06T04:12:03.4440384Z           "Quot.sound"
+2026-12-06T04:12:03.4440550Z         ]
+2026-12-06T04:12:03.4440694Z       },
+2026-12-06T04:12:03.4440959Z       "object_sha256": "8bae0427748b5921b939c9a4b6a016d4fb0ad030b1b1809bf8017bd897e7b440"
+2026-12-06T04:12:03.4441265Z     },
+2026-12-06T04:12:03.4441415Z     "Root650": {
+2026-12-06T04:12:03.4441568Z       "command": [
+2026-12-06T04:12:03.4441722Z         "lean",
+2026-12-06T04:12:03.4441883Z         "-j1",
+2026-12-06T04:12:03.4442035Z         "-o",
+2026-12-06T04:12:03.4442313Z         "Root650.olean",
+2026-12-06T04:12:03.4442493Z         "Root650.lean"
+2026-12-06T04:12:03.4442666Z       ],
+2026-12-06T04:12:03.4443036Z       "source_sha256": "e23d5d8fdce97283c1988d93bd2dfe172f03c160ce4482fe64b9aa09abc2cb29",
+2026-12-06T04:12:03.4443481Z       "checker_input_sha256": "561ed4b058c4749bc15bed6db8c51558ec37525b45b5aed8500f2726b4eb03e2",
+2026-12-06T04:12:03.4443809Z       "exit": 0,
+2026-12-06T04:12:03.4443971Z       "axioms": {
+2026-12-06T04:12:03.4444142Z         "W160TenRoot650.sparse_root": [
+2026-12-06T04:12:03.4444348Z           "propext",
+2026-12-06T04:12:03.4444517Z           "Classical.choice",
+2026-12-06T04:12:03.4444700Z           "Quot.sound"
+2026-12-06T04:12:03.4444865Z         ]
+2026-12-06T04:12:03.4445009Z       },
+2026-12-06T04:12:03.4445259Z       "object_sha256": "10779381801df8a21c9293b89325bde71aa4160260f332abc48508eff14d7f78"
+2026-12-06T04:12:03.4445555Z     },
+2026-12-06T04:12:03.4445703Z     "Root653": {
+2026-12-06T04:12:03.4445860Z       "command": [
+2026-12-06T04:12:03.4446025Z         "lean",
+2026-12-06T04:12:03.4446179Z         "-j1",
+2026-12-06T04:12:03.4446330Z         "-o",
+2026-12-06T04:12:03.4446499Z         "Root653.olean",
+2026-12-06T04:12:03.4446670Z         "Root653.lean"
+2026-12-06T04:12:03.4446832Z       ],
+2026-12-06T04:12:03.4447102Z       "source_sha256": "ea2ee4aa46d7cee65b6c9deee0b3547c5250afa88f43eef5e1fa849d359da728",
+2026-12-06T04:12:03.4447557Z       "checker_input_sha256": "bd6261190ff134c0a9407c8f3c0dae5f261b62624474aa4e91d7563a2d58844e",
+2026-12-06T04:12:03.4447890Z       "exit": 0,
+2026-12-06T04:12:03.4448051Z       "axioms": {
+2026-12-06T04:12:03.4448224Z         "W160TenRoot653.sparse_root": [
+2026-12-06T04:12:03.4448435Z           "propext",
+2026-12-06T04:12:03.4448612Z           "Classical.choice",
+2026-12-06T04:12:03.4448801Z           "Quot.sound"
+2026-12-06T04:12:03.4448966Z         ]
+2026-12-06T04:12:03.4449118Z       },
+2026-12-06T04:12:03.4449612Z       "object_sha256": "e70a6f3a5e1402c67b7e76ab30eb78c26e5e5b8832780a7966f24b39e98d2b37"
+2026-12-06T04:12:03.4449932Z     },
+2026-12-06T04:12:03.4450084Z     "Root918": {
+2026-12-06T04:12:03.4450245Z       "command": [
+2026-12-06T04:12:03.4450418Z         "lean",
+2026-12-06T04:12:03.4450574Z         "-j1",
+2026-12-06T04:12:03.4450730Z         "-o",
+2026-12-06T04:12:03.4450890Z         "Root918.olean",
+2026-12-06T04:12:03.4451074Z         "Root918.lean"
+2026-12-06T04:12:03.4451234Z       ],
+2026-12-06T04:12:03.4451498Z       "source_sha256": "a3d13e040829b78289d827512f14a227220a0b9a9ac0fc84ed2a7d72ff11db60",
+2026-12-06T04:12:03.4451939Z       "checker_input_sha256": "6e620f971f909f26903aed9f6517e77893135b78d11a3690b5b3e50c1f2f574f",
+2026-12-06T04:12:03.4452269Z       "exit": 0,
+2026-12-06T04:12:03.4452428Z       "axioms": {
+2026-12-06T04:12:03.4452604Z         "W160TenRoot918.sparse_root": [
+2026-12-06T04:12:03.4452807Z           "propext",
+2026-12-06T04:12:03.4452981Z           "Classical.choice",
+2026-12-06T04:12:03.4453172Z           "Quot.sound"
+2026-12-06T04:12:03.4453338Z         ]
+2026-12-06T04:12:03.4453486Z       },
+2026-12-06T04:12:03.4453748Z       "object_sha256": "5b4d2d4e5aca692d2f984ea00c8454a95a4b980423371c36a65bde229689314e"
+2026-12-06T04:12:03.4454067Z     },
+2026-12-06T04:12:03.4454212Z     "Root966": {
+2026-12-06T04:12:03.4454370Z       "command": [
+2026-12-06T04:12:03.4454526Z         "lean",
+2026-12-06T04:12:03.4454680Z         "-j1",
+2026-12-06T04:12:03.4454852Z         "-o",
+2026-12-06T04:12:03.4455012Z         "Root966.olean",
+2026-12-06T04:12:03.4455190Z         "Root966.lean"
+2026-12-06T04:12:03.4455355Z       ],
+2026-12-06T04:12:03.4455618Z       "source_sha256": "18a02c9de466c40f91f2a1d0b95345532db4a6e42852ee2eb58242b6b9682439",
+2026-12-06T04:12:03.4456066Z       "checker_input_sha256": "69499b0003e8b812bf4149eabe4e50c226185937dc474305f53ee804932a0441",
+2026-12-06T04:12:03.4456390Z       "exit": 0,
+2026-12-06T04:12:03.4456545Z       "axioms": {
+2026-12-06T04:12:03.4456719Z         "W160TenRoot966.sparse_root": [
+2026-12-06T04:12:03.4457068Z           "propext",
+2026-12-06T04:12:03.4457249Z           "Classical.choice",
+2026-12-06T04:12:03.4457433Z           "Quot.sound"
+2026-12-06T04:12:03.4457697Z         ]
+2026-12-06T04:12:03.4457845Z       },
+2026-12-06T04:12:03.4458103Z       "object_sha256": "fd418598a62bfba91a97266b44e6388dda6cce5a505d9634e6f11f2b91aade70"
+2026-12-06T04:12:03.4458417Z     },
+2026-12-06T04:12:03.4458561Z     "Root991": {
+2026-12-06T04:12:03.4458726Z       "command": [
+2026-12-06T04:12:03.4458879Z         "lean",
+2026-12-06T04:12:03.4459034Z         "-j1",
+2026-12-06T04:12:03.4459187Z         "-o",
+2026-12-06T04:12:03.4459444Z         "Root991.olean",
+2026-12-06T04:12:03.4459621Z         "Root991.lean"
+2026-12-06T04:12:03.4459786Z       ],
+2026-12-06T04:12:03.4460052Z       "source_sha256": "905dd8cb1acbb3bad0f01134a1f6f83a8198cb1d9be6aa27828102b91c012f3b",
+2026-12-06T04:12:03.4460506Z       "checker_input_sha256": "adf732878b4c20ed3f764b13e5c8f1dbc23fa05481137d22ed7fc2b097e8b015",
+2026-12-06T04:12:03.4460835Z       "exit": 0,
+2026-12-06T04:12:03.4460998Z       "axioms": {
+2026-12-06T04:12:03.4461171Z         "W160TenRoot991.sparse_root": [
+2026-12-06T04:12:03.4461375Z           "propext",
+2026-12-06T04:12:03.4461560Z           "Classical.choice",
+2026-12-06T04:12:03.4461788Z           "Quot.sound"
+2026-12-06T04:12:03.4462014Z         ]
+2026-12-06T04:12:03.4462162Z       },
+2026-12-06T04:12:03.4462486Z       "object_sha256": "f2389ec08380b7c92a0d5bde537b97c3a0ebb86b44832219feb64846de37e4d8"
+2026-12-06T04:12:03.4462856Z     }
+2026-12-06T04:12:03.4463045Z   }
+2026-12-06T04:12:03.4463193Z }
+2026-12-06T04:12:03.4463284Z 
+2026-12-06T04:12:03.4463367Z END NATIVE FILE check.json
+2026-12-06T04:12:03.4463726Z BEGIN NATIVE FILE emission.json 25211 edcd97529cd21d41cb16af0201dd4853b86ce77491d375c6a6cf8c4689e4e709
+2026-12-06T04:12:03.4464086Z {
+2026-12-06T04:12:03.4464230Z   "batch": 1,
+2026-12-06T04:12:03.4464453Z   "evidence_commit": "33334d0964312d7150f69a3bd18124ceb5e2d5ef",
+2026-12-06T04:12:03.4464714Z   "roots": {
+2026-12-06T04:12:03.4464868Z     "88": {
+2026-12-06T04:12:03.4465025Z       "command": [
+2026-12-06T04:12:03.4465183Z         "node",
+2026-12-06T04:12:03.4465536Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4466138Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-88.json",
+2026-12-06T04:12:03.4466545Z         "88",
+2026-12-06T04:12:03.4466802Z         "/home/runner/work/math-work/math-work/result/sources/Root88.lean"
+2026-12-06T04:12:03.4467088Z       ],
+2026-12-06T04:12:03.4467236Z       "counts": {
+2026-12-06T04:12:03.4467400Z         "halves": 163,
+2026-12-06T04:12:03.4467567Z         "internal": 10,
+2026-12-06T04:12:03.4467748Z         "leaves": 11,
+2026-12-06T04:12:03.4467919Z         "simplex": 88
+2026-12-06T04:12:03.4468084Z       },
+2026-12-06T04:12:03.4468235Z       "native_source": {
+2026-12-06T04:12:03.4468411Z         "bytes": 36163,
+2026-12-06T04:12:03.4468635Z         "git_blob": "009fd000805e8fa902f044a5dec21fd179f35464",
+2026-12-06T04:12:03.4468883Z         "halves": 163,
+2026-12-06T04:12:03.4469053Z         "internal": 10,
+2026-12-06T04:12:03.4469224Z         "leaves": 11,
+2026-12-06T04:12:03.4469611Z         "packet_bytes": 9579,
+2026-12-06T04:12:03.4469871Z         "packet_git_blob": "4d9d34cc395d710ab778ce06919262323b929f6b",
+2026-12-06T04:12:03.4470255Z         "packet_sha256": "98d70d22a5eb93f8bc80b23086409a7af880b4261dd28bb12f306f27577e63e2",
+2026-12-06T04:12:03.4470592Z         "paired_integer_checks": 605,
+2026-12-06T04:12:03.4470812Z         "policies": 144,
+2026-12-06T04:12:03.4470996Z         "receipt_bytes": 411,
+2026-12-06T04:12:03.4471248Z         "receipt_git_blob": "15d52ff5aa5f7d7ad13a3cabbd8f0e149d9ba1a5",
+2026-12-06T04:12:03.4471642Z         "receipt_sha256": "27bce4f484c5d23233d3d2475331c4900ae84b918cfd9453ad6ffdedeb9ad5cc",
+2026-12-06T04:12:03.4471967Z         "root": 88,
+2026-12-06T04:12:03.4472356Z         "sha256": "363b67141f351d7ff6191cd5ec8cf2a190150f9fb8430d81da5653be31c23d55",
+2026-12-06T04:12:03.4472682Z         "source_run": 47537311778
+2026-12-06T04:12:03.4472879Z       }
+2026-12-06T04:12:03.4473131Z     },
+2026-12-06T04:12:03.4473279Z     "135": {
+2026-12-06T04:12:03.4473437Z       "command": [
+2026-12-06T04:12:03.4473597Z         "node",
+2026-12-06T04:12:03.4473942Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4474547Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-135.json",
+2026-12-06T04:12:03.4474961Z         "135",
+2026-12-06T04:12:03.4475198Z         "/home/runner/work/math-work/math-work/result/sources/Root135.lean"
+2026-12-06T04:12:03.4475477Z       ],
+2026-12-06T04:12:03.4475626Z       "counts": {
+2026-12-06T04:12:03.4475795Z         "halves": 81,
+2026-12-06T04:12:03.4475967Z         "internal": 4,
+2026-12-06T04:12:03.4476134Z         "leaves": 5,
+2026-12-06T04:12:03.4476313Z         "simplex": 135
+2026-12-06T04:12:03.4476475Z       },
+2026-12-06T04:12:03.4476627Z       "native_source": {
+2026-12-06T04:12:03.4476807Z         "bytes": 15674,
+2026-12-06T04:12:03.4477031Z         "git_blob": "f4eed476f9a1530c8683384a595c1f4178304f69",
+2026-12-06T04:12:03.4477274Z         "halves": 81,
+2026-12-06T04:12:03.4477440Z         "internal": 4,
+2026-12-06T04:12:03.4477606Z         "leaves": 5,
+2026-12-06T04:12:03.4477776Z         "packet_bytes": 2908,
+2026-12-06T04:12:03.4478030Z         "packet_git_blob": "d925a66125481fa8680602b0f0283e5283f830aa",
+2026-12-06T04:12:03.4478410Z         "packet_sha256": "442c721a20351d5349fdcf8ab98b0ef7e1de84b7d1cfcebf7d80d6ea29960663",
+2026-12-06T04:12:03.4478750Z         "paired_integer_checks": 275,
+2026-12-06T04:12:03.4478961Z         "policies": 48,
+2026-12-06T04:12:03.4479145Z         "receipt_bytes": 411,
+2026-12-06T04:12:03.4479552Z         "receipt_git_blob": "4b37b2be90a3f72ae4d76be8cf596a1cebce205c",
+2026-12-06T04:12:03.4479955Z         "receipt_sha256": "6727e5d5546127a24dfb437dc6d5eb2d00286ebbe1c7f36ae4063a6e314c5b78",
+2026-12-06T04:12:03.4480281Z         "root": 135,
+2026-12-06T04:12:03.4480560Z         "sha256": "f612588fdea959f223430b0cc17e395a6ea651f418ae3fe9d0c7a4359104833d",
+2026-12-06T04:12:03.4480869Z         "source_run": 47537311778
+2026-12-06T04:12:03.4481060Z       }
+2026-12-06T04:12:03.4481205Z     },
+2026-12-06T04:12:03.4481357Z     "144": {
+2026-12-06T04:12:03.4481515Z       "command": [
+2026-12-06T04:12:03.4481678Z         "node",
+2026-12-06T04:12:03.4482018Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4482615Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-144.json",
+2026-12-06T04:12:03.4483029Z         "144",
+2026-12-06T04:12:03.4483262Z         "/home/runner/work/math-work/math-work/result/sources/Root144.lean"
+2026-12-06T04:12:03.4483535Z       ],
+2026-12-06T04:12:03.4483694Z       "counts": {
+2026-12-06T04:12:03.4483855Z         "halves": 191,
+2026-12-06T04:12:03.4484031Z         "internal": 14,
+2026-12-06T04:12:03.4484209Z         "leaves": 15,
+2026-12-06T04:12:03.4484386Z         "simplex": 144
+2026-12-06T04:12:03.4484558Z       },
+2026-12-06T04:12:03.4484713Z       "native_source": {
+2026-12-06T04:12:03.4484892Z         "bytes": 46960,
+2026-12-06T04:12:03.4485103Z         "git_blob": "2668561cb40598661d84d0a9e27b11f6851b4f5a",
+2026-12-06T04:12:03.4485350Z         "halves": 191,
+2026-12-06T04:12:03.4485517Z         "internal": 14,
+2026-12-06T04:12:03.4485692Z         "leaves": 15,
+2026-12-06T04:12:03.4485865Z         "packet_bytes": 12220,
+2026-12-06T04:12:03.4486124Z         "packet_git_blob": "fa2f5886b24eb9e54a29007b9c7e0c2b2b3916d0",
+2026-12-06T04:12:03.4486496Z         "packet_sha256": "2b3da131e81ac8725493dec038b9f3b3371d41ca38d42d71268d1d4b4d33a16a",
+2026-12-06T04:12:03.4486829Z         "paired_integer_checks": 825,
+2026-12-06T04:12:03.4487190Z         "policies": 195,
+2026-12-06T04:12:03.4487381Z         "receipt_bytes": 413,
+2026-12-06T04:12:03.4487636Z         "receipt_git_blob": "070436ad0d1e49f3adc86882d52f54003caf353c",
+2026-12-06T04:12:03.4488128Z         "receipt_sha256": "d730ab7ff130e9e70ebf86ebb8302f4e50074e2a69260aee49af3325e300fba8",
+2026-12-06T04:12:03.4488454Z         "root": 144,
+2026-12-06T04:12:03.4488725Z         "sha256": "7929cf4a9b2bb10457a30bb32552d2a610a60378713237078f1d041da8d590d0",
+2026-12-06T04:12:03.4489030Z         "source_run": 47537311778
+2026-12-06T04:12:03.4489219Z       }
+2026-12-06T04:12:03.4489456Z     },
+2026-12-06T04:12:03.4489608Z     "146": {
+2026-12-06T04:12:03.4489774Z       "command": [
+2026-12-06T04:12:03.4489936Z         "node",
+2026-12-06T04:12:03.4490276Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4490880Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-146.json",
+2026-12-06T04:12:03.4491296Z         "146",
+2026-12-06T04:12:03.4491531Z         "/home/runner/work/math-work/math-work/result/sources/Root146.lean"
+2026-12-06T04:12:03.4491807Z       ],
+2026-12-06T04:12:03.4491953Z       "counts": {
+2026-12-06T04:12:03.4492122Z         "halves": 229,
+2026-12-06T04:12:03.4492295Z         "internal": 13,
+2026-12-06T04:12:03.4492469Z         "leaves": 14,
+2026-12-06T04:12:03.4492639Z         "simplex": 146
+2026-12-06T04:12:03.4492810Z       },
+2026-12-06T04:12:03.4492962Z       "native_source": {
+2026-12-06T04:12:03.4493138Z         "bytes": 53159,
+2026-12-06T04:12:03.4493345Z         "git_blob": "1c51d8128262483ceb54b7f3994c011734d30b21",
+2026-12-06T04:12:03.4493588Z         "halves": 229,
+2026-12-06T04:12:03.4493759Z         "internal": 13,
+2026-12-06T04:12:03.4493927Z         "leaves": 14,
+2026-12-06T04:12:03.4494097Z         "packet_bytes": 16616,
+2026-12-06T04:12:03.4494340Z         "packet_git_blob": "03670b73036726104fe8cac4c3d32253dc371d99",
+2026-12-06T04:12:03.4494726Z         "packet_sha256": "d1cee132da477292cdd91cb8a8fb17774b069d99c78f66708e78a621db959fff",
+2026-12-06T04:12:03.4495056Z         "paired_integer_checks": 770,
+2026-12-06T04:12:03.4495266Z         "policies": 234,
+2026-12-06T04:12:03.4495448Z         "receipt_bytes": 413,
+2026-12-06T04:12:03.4495704Z         "receipt_git_blob": "2f626b11d5eaf421cabd6dd42ce567c5846b5efa",
+2026-12-06T04:12:03.4496087Z         "receipt_sha256": "9384e4dfc3b7cb0f1c75b2ad94263519f70b3724de09755a3a46d7c59b5d2cc3",
+2026-12-06T04:12:03.4496404Z         "root": 146,
+2026-12-06T04:12:03.4496670Z         "sha256": "7c33a7ba3a10834d818cb00b80809fadf13c1b73f34d4c78271ebb9165c24cf6",
+2026-12-06T04:12:03.4496988Z         "source_run": 47537311778
+2026-12-06T04:12:03.4497174Z       }
+2026-12-06T04:12:03.4497320Z     },
+2026-12-06T04:12:03.4497466Z     "209": {
+2026-12-06T04:12:03.4497629Z       "command": [
+2026-12-06T04:12:03.4497793Z         "node",
+2026-12-06T04:12:03.4498139Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4498729Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-209.json",
+2026-12-06T04:12:03.4499153Z         "209",
+2026-12-06T04:12:03.4499480Z         "/home/runner/work/math-work/math-work/result/sources/Root209.lean"
+2026-12-06T04:12:03.4499762Z       ],
+2026-12-06T04:12:03.4499909Z       "counts": {
+2026-12-06T04:12:03.4500078Z         "halves": 153,
+2026-12-06T04:12:03.4500353Z         "internal": 23,
+2026-12-06T04:12:03.4500778Z         "leaves": 24,
+2026-12-06T04:12:03.4501059Z         "simplex": 209
+2026-12-06T04:12:03.4501313Z       },
+2026-12-06T04:12:03.4501631Z       "native_source": {
+2026-12-06T04:12:03.4501940Z         "bytes": 60968,
+2026-12-06T04:12:03.4502271Z         "git_blob": "3a0dc2da94369b39e80e501838d8b31cc677aa20",
+2026-12-06T04:12:03.4502619Z         "halves": 153,
+2026-12-06T04:12:03.4502883Z         "internal": 23,
+2026-12-06T04:12:03.4503460Z         "leaves": 24,
+2026-12-06T04:12:03.4503735Z         "packet_bytes": 19419,
+2026-12-06T04:12:03.4517703Z         "packet_git_blob": "f312696ce3d57875aaefee186a62fc52ca968125",
+2026-12-06T04:12:03.4518288Z         "packet_sha256": "4a10a4a61bf215750fcc16089869202e75b245732fcb696cd9a6ceecb25ee719",
+2026-12-06T04:12:03.4518633Z         "paired_integer_checks": 1320,
+2026-12-06T04:12:03.4518858Z         "policies": 313,
+2026-12-06T04:12:03.4519054Z         "receipt_bytes": 414,
+2026-12-06T04:12:03.4519545Z         "receipt_git_blob": "4ff93ee4b578c36982010424df472e495cb408c7",
+2026-12-06T04:12:03.4519956Z         "receipt_sha256": "1bcd1d83a3582e207589a6bb7d991142ca708bb5bca978eaacbdfb0131f13389",
+2026-12-06T04:12:03.4520294Z         "root": 209,
+2026-12-06T04:12:03.4520570Z         "sha256": "fb418989751f4faba03060003aa77fd50c15c4f57ce216e45eabbd3ba4f2a8ca",
+2026-12-06T04:12:03.4520882Z         "source_run": 47537311778
+2026-12-06T04:12:03.4521072Z       }
+2026-12-06T04:12:03.4521225Z     },
+2026-12-06T04:12:03.4521379Z     "252": {
+2026-12-06T04:12:03.4521539Z       "command": [
+2026-12-06T04:12:03.4521700Z         "node",
+2026-12-06T04:12:03.4522060Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4522667Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-252.json",
+2026-12-06T04:12:03.4523100Z         "252",
+2026-12-06T04:12:03.4523343Z         "/home/runner/work/math-work/math-work/result/sources/Root252.lean"
+2026-12-06T04:12:03.4523623Z       ],
+2026-12-06T04:12:03.4523773Z       "counts": {
+2026-12-06T04:12:03.4523937Z         "halves": 119,
+2026-12-06T04:12:03.4524113Z         "internal": 24,
+2026-12-06T04:12:03.4524295Z         "leaves": 25,
+2026-12-06T04:12:03.4524464Z         "simplex": 252
+2026-12-06T04:12:03.4524628Z       },
+2026-12-06T04:12:03.4524780Z       "native_source": {
+2026-12-06T04:12:03.4524957Z         "bytes": 51712,
+2026-12-06T04:12:03.4525176Z         "git_blob": "a091fec2d86332b49baa175293f42a792173a3c3",
+2026-12-06T04:12:03.4525422Z         "halves": 119,
+2026-12-06T04:12:03.4525590Z         "internal": 24,
+2026-12-06T04:12:03.4525754Z         "leaves": 25,
+2026-12-06T04:12:03.4525937Z         "packet_bytes": 12072,
+2026-12-06T04:12:03.4526191Z         "packet_git_blob": "daf404d97ee1d195d63d6276e4f110a88a197f56",
+2026-12-06T04:12:03.4526573Z         "packet_sha256": "4c32845378d3af54fcf154b8a04746ea2f138bb343989024833bc8c67ca8a357",
+2026-12-06T04:12:03.4526911Z         "paired_integer_checks": 1375,
+2026-12-06T04:12:03.4527130Z         "policies": 194,
+2026-12-06T04:12:03.4527323Z         "receipt_bytes": 414,
+2026-12-06T04:12:03.4527583Z         "receipt_git_blob": "cd05ffeb8ca344795a197fefdfad16fcbb086144",
+2026-12-06T04:12:03.4527979Z         "receipt_sha256": "b78d0640582b0200af0912caa9eaee1a670221b6300725b3d5dbeb44c36edd09",
+2026-12-06T04:12:03.4528327Z         "root": 252,
+2026-12-06T04:12:03.4528605Z         "sha256": "0f674553b8225128e023b1c2f13a2f8ac3f11ed313487138d4cdc02c0a7c9160",
+2026-12-06T04:12:03.4528914Z         "source_run": 47537311778
+2026-12-06T04:12:03.4529110Z       }
+2026-12-06T04:12:03.4529410Z     },
+2026-12-06T04:12:03.4529576Z     "316": {
+2026-12-06T04:12:03.4529732Z       "command": [
+2026-12-06T04:12:03.4529896Z         "node",
+2026-12-06T04:12:03.4530241Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4530850Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-316.json",
+2026-12-06T04:12:03.4531261Z         "316",
+2026-12-06T04:12:03.4531503Z         "/home/runner/work/math-work/math-work/result/sources/Root316.lean"
+2026-12-06T04:12:03.4531779Z       ],
+2026-12-06T04:12:03.4531931Z       "counts": {
+2026-12-06T04:12:03.4532095Z         "halves": 90,
+2026-12-06T04:12:03.4532269Z         "internal": 3,
+2026-12-06T04:12:03.4532560Z         "leaves": 4,
+2026-12-06T04:12:03.4532742Z         "simplex": 316
+2026-12-06T04:12:03.4532904Z       },
+2026-12-06T04:12:03.4533150Z       "native_source": {
+2026-12-06T04:12:03.4533326Z         "bytes": 14226,
+2026-12-06T04:12:03.4533546Z         "git_blob": "d1ecf068225ea2e729752a76a729adaa50dbb505",
+2026-12-06T04:12:03.4533800Z         "halves": 90,
+2026-12-06T04:12:03.4533963Z         "internal": 3,
+2026-12-06T04:12:03.4534128Z         "leaves": 4,
+2026-12-06T04:12:03.4534300Z         "packet_bytes": 1907,
+2026-12-06T04:12:03.4534559Z         "packet_git_blob": "fb67aee27a8e0d6f79e0db47785a2b88f17d7083",
+2026-12-06T04:12:03.4534948Z         "packet_sha256": "4f03fd58f76f0d056a5405edc89d084ef4bb07034acc48a7812d56c79ca7d0cd",
+2026-12-06T04:12:03.4535279Z         "paired_integer_checks": 220,
+2026-12-06T04:12:03.4535485Z         "policies": 31,
+2026-12-06T04:12:03.4535669Z         "receipt_bytes": 411,
+2026-12-06T04:12:03.4535918Z         "receipt_git_blob": "953dc1aa4cab139bff7df06f48144bc956063caf",
+2026-12-06T04:12:03.4536313Z         "receipt_sha256": "f03fb4b788410de1c3c23bb0ace96e9f49e279926d1a49f6dce71e127c97e334",
+2026-12-06T04:12:03.4536639Z         "root": 316,
+2026-12-06T04:12:03.4536904Z         "sha256": "c688c0bb896563a96d6920aa204e10982050faf5514f7a8f357ea88153256612",
+2026-12-06T04:12:03.4537209Z         "source_run": 47537311778
+2026-12-06T04:12:03.4537394Z       }
+2026-12-06T04:12:03.4537533Z     },
+2026-12-06T04:12:03.4537684Z     "331": {
+2026-12-06T04:12:03.4537835Z       "command": [
+2026-12-06T04:12:03.4537996Z         "node",
+2026-12-06T04:12:03.4538336Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4538935Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-331.json",
+2026-12-06T04:12:03.4539440Z         "331",
+2026-12-06T04:12:03.4539671Z         "/home/runner/work/math-work/math-work/result/sources/Root331.lean"
+2026-12-06T04:12:03.4539943Z       ],
+2026-12-06T04:12:03.4540094Z       "counts": {
+2026-12-06T04:12:03.4540255Z         "halves": 89,
+2026-12-06T04:12:03.4540429Z         "internal": 9,
+2026-12-06T04:12:03.4540593Z         "leaves": 10,
+2026-12-06T04:12:03.4540753Z         "simplex": 331
+2026-12-06T04:12:03.4540918Z       },
+2026-12-06T04:12:03.4541070Z       "native_source": {
+2026-12-06T04:12:03.4541244Z         "bytes": 26010,
+2026-12-06T04:12:03.4541454Z         "git_blob": "ddf7f65bb6c880d7a5a37cf08fc61e4974334153",
+2026-12-06T04:12:03.4541707Z         "halves": 89,
+2026-12-06T04:12:03.4541871Z         "internal": 9,
+2026-12-06T04:12:03.4542036Z         "leaves": 10,
+2026-12-06T04:12:03.4542203Z         "packet_bytes": 6638,
+2026-12-06T04:12:03.4542441Z         "packet_git_blob": "19de58562e209c7013a90526cc2c0e85e783a053",
+2026-12-06T04:12:03.4542821Z         "packet_sha256": "4fc710c73bd3c972aee22a405b8fe86741172cb324ded8c6f87317370a22ba26",
+2026-12-06T04:12:03.4543152Z         "paired_integer_checks": 550,
+2026-12-06T04:12:03.4543359Z         "policies": 109,
+2026-12-06T04:12:03.4543536Z         "receipt_bytes": 413,
+2026-12-06T04:12:03.4543782Z         "receipt_git_blob": "c1a045b73602a3401d2fbb1d50bf563a0dc7415c",
+2026-12-06T04:12:03.4544158Z         "receipt_sha256": "26287e9f10408ff1e56d146c3e58f9d90fe6ab6188560c6fb29243b09981236b",
+2026-12-06T04:12:03.4544490Z         "root": 331,
+2026-12-06T04:12:03.4544765Z         "sha256": "6a52549753cb5c630d8e4887964c56b80d3334abc9a057d011ff0f53e6b0758f",
+2026-12-06T04:12:03.4545088Z         "source_run": 47537311778
+2026-12-06T04:12:03.4545293Z       }
+2026-12-06T04:12:03.4545440Z     },
+2026-12-06T04:12:03.4545584Z     "487": {
+2026-12-06T04:12:03.4545749Z       "command": [
+2026-12-06T04:12:03.4545909Z         "node",
+2026-12-06T04:12:03.4546253Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4546978Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-487.json",
+2026-12-06T04:12:03.4547407Z         "487",
+2026-12-06T04:12:03.4547722Z         "/home/runner/work/math-work/math-work/result/sources/Root487.lean"
+2026-12-06T04:12:03.4548169Z       ],
+2026-12-06T04:12:03.4548387Z       "counts": {
+2026-12-06T04:12:03.4548566Z         "halves": 85,
+2026-12-06T04:12:03.4548811Z         "internal": 7,
+2026-12-06T04:12:03.4549026Z         "leaves": 8,
+2026-12-06T04:12:03.4549198Z         "simplex": 487
+2026-12-06T04:12:03.4549500Z       },
+2026-12-06T04:12:03.4549660Z       "native_source": {
+2026-12-06T04:12:03.4549836Z         "bytes": 20667,
+2026-12-06T04:12:03.4550047Z         "git_blob": "6508337418d4c61a5b5702c2308f5d56210b6d42",
+2026-12-06T04:12:03.4550287Z         "halves": 85,
+2026-12-06T04:12:03.4550460Z         "internal": 7,
+2026-12-06T04:12:03.4550618Z         "leaves": 8,
+2026-12-06T04:12:03.4550794Z         "packet_bytes": 4084,
+2026-12-06T04:12:03.4551047Z         "packet_git_blob": "7918432a4569b47433a07e96c25bcd8c80cfba5b",
+2026-12-06T04:12:03.4551430Z         "packet_sha256": "ef1ca4dc746b402a5c12aa7aad2bd6c8378ac3a1b5658880a1a36de61e14b576",
+2026-12-06T04:12:03.4551775Z         "paired_integer_checks": 440,
+2026-12-06T04:12:03.4551980Z         "policies": 67,
+2026-12-06T04:12:03.4552155Z         "receipt_bytes": 411,
+2026-12-06T04:12:03.4552407Z         "receipt_git_blob": "0935c057aad56bec39aea5edd6315b1103869779",
+2026-12-06T04:12:03.4552791Z         "receipt_sha256": "e1eef47931fdd14c5caca7144b359363d9ea05298ce9b44cce9c402b2a2f01a9",
+2026-12-06T04:12:03.4553108Z         "root": 487,
+2026-12-06T04:12:03.4553369Z         "sha256": "3390f3d075c0820e15b6f7d9ae75eb07510fd7ad05102a0cd9bee7d6af6e29bb",
+2026-12-06T04:12:03.4553682Z         "source_run": 47537311778
+2026-12-06T04:12:03.4553868Z       }
+2026-12-06T04:12:03.4554007Z     },
+2026-12-06T04:12:03.4554147Z     "541": {
+2026-12-06T04:12:03.4554304Z       "command": [
+2026-12-06T04:12:03.4554464Z         "node",
+2026-12-06T04:12:03.4554800Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4555400Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-541.json",
+2026-12-06T04:12:03.4555815Z         "541",
+2026-12-06T04:12:03.4556052Z         "/home/runner/work/math-work/math-work/result/sources/Root541.lean"
+2026-12-06T04:12:03.4556323Z       ],
+2026-12-06T04:12:03.4556470Z       "counts": {
+2026-12-06T04:12:03.4556637Z         "halves": 111,
+2026-12-06T04:12:03.4556806Z         "internal": 9,
+2026-12-06T04:12:03.4556971Z         "leaves": 10,
+2026-12-06T04:12:03.4557139Z         "simplex": 541
+2026-12-06T04:12:03.4557297Z       },
+2026-12-06T04:12:03.4557450Z       "native_source": {
+2026-12-06T04:12:03.4557625Z         "bytes": 28369,
+2026-12-06T04:12:03.4557845Z         "git_blob": "b6ba22f8a6f26113f767b90cf4e50ed6f2dd5651",
+2026-12-06T04:12:03.4558089Z         "halves": 111,
+2026-12-06T04:12:03.4558262Z         "internal": 9,
+2026-12-06T04:12:03.4558425Z         "leaves": 10,
+2026-12-06T04:12:03.4558597Z         "packet_bytes": 6924,
+2026-12-06T04:12:03.4558848Z         "packet_git_blob": "3a65cdf40c2835177b4e0a691212225ecb008897",
+2026-12-06T04:12:03.4559236Z         "packet_sha256": "7c17c1f8e3f09c15c6b17a2c9801154bf1208aa7e6f179385d72198d8f96d656",
+2026-12-06T04:12:03.4559771Z         "paired_integer_checks": 550,
+2026-12-06T04:12:03.4559978Z         "policies": 112,
+2026-12-06T04:12:03.4560160Z         "receipt_bytes": 413,
+2026-12-06T04:12:03.4560414Z         "receipt_git_blob": "4d31180c9620d78d0fc12c847febfbc0ded2aa68",
+2026-12-06T04:12:03.4560801Z         "receipt_sha256": "888fdc34a7ede7a14243a1752d080bee59835d6baa70d8277b3936fb9752219f",
+2026-12-06T04:12:03.4561121Z         "root": 541,
+2026-12-06T04:12:03.4561384Z         "sha256": "6ac94505be752e3dc1b6fc132380a263a3f05ea5d5b077df08cf42035f65815e",
+2026-12-06T04:12:03.4561692Z         "source_run": 47537311778
+2026-12-06T04:12:03.4561893Z       }
+2026-12-06T04:12:03.4562162Z     },
+2026-12-06T04:12:03.4562312Z     "593": {
+2026-12-06T04:12:03.4562468Z       "command": [
+2026-12-06T04:12:03.4562729Z         "node",
+2026-12-06T04:12:03.4563060Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4563652Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-593.json",
+2026-12-06T04:12:03.4564061Z         "593",
+2026-12-06T04:12:03.4564399Z         "/home/runner/work/math-work/math-work/result/sources/Root593.lean"
+2026-12-06T04:12:03.4564678Z       ],
+2026-12-06T04:12:03.4564821Z       "counts": {
+2026-12-06T04:12:03.4564981Z         "halves": 164,
+2026-12-06T04:12:03.4565155Z         "internal": 12,
+2026-12-06T04:12:03.4565320Z         "leaves": 13,
+2026-12-06T04:12:03.4565484Z         "simplex": 593
+2026-12-06T04:12:03.4565639Z       },
+2026-12-06T04:12:03.4565791Z       "native_source": {
+2026-12-06T04:12:03.4565978Z         "bytes": 38928,
+2026-12-06T04:12:03.4566195Z         "git_blob": "ef88e8ea9045322d35c0efd6750b458ad64ea4cc",
+2026-12-06T04:12:03.4566447Z         "halves": 164,
+2026-12-06T04:12:03.4566608Z         "internal": 12,
+2026-12-06T04:12:03.4566777Z         "leaves": 13,
+2026-12-06T04:12:03.4566944Z         "packet_bytes": 9291,
+2026-12-06T04:12:03.4567226Z         "packet_git_blob": "e96b273903ef6db6cb42be6886301d3c6d130d8a",
+2026-12-06T04:12:03.4567604Z         "packet_sha256": "3dcd078d842aabb48dee4671b8577b9b4c5d3bb206999092a62ab12e613ae951",
+2026-12-06T04:12:03.4567942Z         "paired_integer_checks": 715,
+2026-12-06T04:12:03.4568144Z         "policies": 147,
+2026-12-06T04:12:03.4568321Z         "receipt_bytes": 413,
+2026-12-06T04:12:03.4568565Z         "receipt_git_blob": "49d17978eb6bb7f565dd8ef5d21cb2e740ea32d7",
+2026-12-06T04:12:03.4568958Z         "receipt_sha256": "a6fcef9616222b1021ab5cea2ad99857ced0740ca491fe7ed5acc4f3fca92730",
+2026-12-06T04:12:03.4569534Z         "root": 593,
+2026-12-06T04:12:03.4569816Z         "sha256": "ff553619b8ec9a3a82c664f136c0bf53ed62bd1589d9fbaded6c9a70e552f4c1",
+2026-12-06T04:12:03.4570129Z         "source_run": 47537311778
+2026-12-06T04:12:03.4570322Z       }
+2026-12-06T04:12:03.4570464Z     },
+2026-12-06T04:12:03.4570613Z     "599": {
+2026-12-06T04:12:03.4570769Z       "command": [
+2026-12-06T04:12:03.4570928Z         "node",
+2026-12-06T04:12:03.4571266Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4571855Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-599.json",
+2026-12-06T04:12:03.4572256Z         "599",
+2026-12-06T04:12:03.4572495Z         "/home/runner/work/math-work/math-work/result/sources/Root599.lean"
+2026-12-06T04:12:03.4572761Z       ],
+2026-12-06T04:12:03.4572908Z       "counts": {
+2026-12-06T04:12:03.4573068Z         "halves": 161,
+2026-12-06T04:12:03.4573343Z         "internal": 7,
+2026-12-06T04:12:03.4573548Z         "leaves": 8,
+2026-12-06T04:12:03.4573716Z         "simplex": 599
+2026-12-06T04:12:03.4573877Z       },
+2026-12-06T04:12:03.4574028Z       "native_source": {
+2026-12-06T04:12:03.4574207Z         "bytes": 29985,
+2026-12-06T04:12:03.4574421Z         "git_blob": "11c2bdec2d661a18a26abf73cdf14af4069a8370",
+2026-12-06T04:12:03.4574662Z         "halves": 161,
+2026-12-06T04:12:03.4574823Z         "internal": 7,
+2026-12-06T04:12:03.4574987Z         "leaves": 8,
+2026-12-06T04:12:03.4575156Z         "packet_bytes": 6669,
+2026-12-06T04:12:03.4575406Z         "packet_git_blob": "7b57a4cb4be0abf815db4e9f881d3042d7761b05",
+2026-12-06T04:12:03.4575784Z         "packet_sha256": "8eddfda2ce6553e5f2c2908b627fb8621ac6840172be81aac80ac297a630df03",
+2026-12-06T04:12:03.4576122Z         "paired_integer_checks": 440,
+2026-12-06T04:12:03.4576327Z         "policies": 103,
+2026-12-06T04:12:03.4576502Z         "receipt_bytes": 412,
+2026-12-06T04:12:03.4576860Z         "receipt_git_blob": "d23565ac25367261d2b65c803a7b0b1413cc1dcf",
+2026-12-06T04:12:03.4577240Z         "receipt_sha256": "5d74e6075e72f8d6ec245eaa1b409e75c1884905c29a5ed7af1b49c9194e6eaa",
+2026-12-06T04:12:03.4577666Z         "root": 599,
+2026-12-06T04:12:03.4577926Z         "sha256": "fd73e2681567196d6950900fb866cd2e09f465b6209078d0ce6fdd82f4a09d4c",
+2026-12-06T04:12:03.4578227Z         "source_run": 47537311778
+2026-12-06T04:12:03.4578412Z       }
+2026-12-06T04:12:03.4578561Z     },
+2026-12-06T04:12:03.4578705Z     "623": {
+2026-12-06T04:12:03.4578855Z       "command": [
+2026-12-06T04:12:03.4579012Z         "node",
+2026-12-06T04:12:03.4579510Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4580101Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-623.json",
+2026-12-06T04:12:03.4580501Z         "623",
+2026-12-06T04:12:03.4580734Z         "/home/runner/work/math-work/math-work/result/sources/Root623.lean"
+2026-12-06T04:12:03.4581003Z       ],
+2026-12-06T04:12:03.4581145Z       "counts": {
+2026-12-06T04:12:03.4581305Z         "halves": 135,
+2026-12-06T04:12:03.4581474Z         "internal": 5,
+2026-12-06T04:12:03.4581645Z         "leaves": 6,
+2026-12-06T04:12:03.4581808Z         "simplex": 623
+2026-12-06T04:12:03.4581967Z       },
+2026-12-06T04:12:03.4582112Z       "native_source": {
+2026-12-06T04:12:03.4582284Z         "bytes": 22591,
+2026-12-06T04:12:03.4582506Z         "git_blob": "ca0acda41bc1bc6e0762679fca0f578cea424c12",
+2026-12-06T04:12:03.4582748Z         "halves": 135,
+2026-12-06T04:12:03.4582907Z         "internal": 5,
+2026-12-06T04:12:03.4582974Z         "leaves": 6,
+2026-12-06T04:12:03.4583046Z         "packet_bytes": 3989,
+2026-12-06T04:12:03.4583176Z         "packet_git_blob": "b469dceaae8408cb3d579c4f650315003b161348",
+2026-12-06T04:12:03.4583355Z         "packet_sha256": "0738c3706133b46fb5b75707363cb0dda75476e928a2a9a3542213484c5064cb",
+2026-12-06T04:12:03.4583438Z         "paired_integer_checks": 330,
+2026-12-06T04:12:03.4583510Z         "policies": 66,
+2026-12-06T04:12:03.4583583Z         "receipt_bytes": 411,
+2026-12-06T04:12:03.4583716Z         "receipt_git_blob": "903eb595f1ee7b385bcdb73d1b80e2d53bfca207",
+2026-12-06T04:12:03.4583904Z         "receipt_sha256": "a89ba26d63578b81c40b09a2a9dc5dcc78da497c79112db7ddaa35511300211c",
+2026-12-06T04:12:03.4583975Z         "root": 623,
+2026-12-06T04:12:03.4584144Z         "sha256": "f76cc7eff165871d7f0fe80e0151eb3537cd616ecf38ccc7e2febe9704d487a8",
+2026-12-06T04:12:03.4584223Z         "source_run": 47537311778
+2026-12-06T04:12:03.4584283Z       }
+2026-12-06T04:12:03.4584354Z     },
+2026-12-06T04:12:03.4584421Z     "631": {
+2026-12-06T04:12:03.4584483Z       "command": [
+2026-12-06T04:12:03.4584550Z         "node",
+2026-12-06T04:12:03.4584795Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4585072Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-631.json",
+2026-12-06T04:12:03.4585138Z         "631",
+2026-12-06T04:12:03.4585283Z         "/home/runner/work/math-work/math-work/result/sources/Root631.lean"
+2026-12-06T04:12:03.4585346Z       ],
+2026-12-06T04:12:03.4585415Z       "counts": {
+2026-12-06T04:12:03.4585481Z         "halves": 124,
+2026-12-06T04:12:03.4585554Z         "internal": 17,
+2026-12-06T04:12:03.4585625Z         "leaves": 18,
+2026-12-06T04:12:03.4585691Z         "simplex": 631
+2026-12-06T04:12:03.4585756Z       },
+2026-12-06T04:12:03.4585828Z       "native_source": {
+2026-12-06T04:12:03.4585895Z         "bytes": 41988,
+2026-12-06T04:12:03.4586006Z         "git_blob": "2b84c9f6359a56bf19533f490de12e3cbfc1c0e2",
+2026-12-06T04:12:03.4586071Z         "halves": 124,
+2026-12-06T04:12:03.4586145Z         "internal": 17,
+2026-12-06T04:12:03.4586212Z         "leaves": 18,
+2026-12-06T04:12:03.4586283Z         "packet_bytes": 10109,
+2026-12-06T04:12:03.4586568Z         "packet_git_blob": "cdef2c21ef3f3fa319424b8ff3012c2cf50b5c36",
+2026-12-06T04:12:03.4586754Z         "packet_sha256": "874402548f15450d6080840fe3570a06198eb5472f9a66fc02cae333785df643",
+2026-12-06T04:12:03.4586922Z         "paired_integer_checks": 990,
+2026-12-06T04:12:03.4586998Z         "policies": 163,
+2026-12-06T04:12:03.4587075Z         "receipt_bytes": 413,
+2026-12-06T04:12:03.4587206Z         "receipt_git_blob": "50ddb7d0a3232b2a37bd6b352e80e9f739eefdf9",
+2026-12-06T04:12:03.4587395Z         "receipt_sha256": "306af71100ab2218e4cc933bba6de8ee94852cfc6ac84170929653233cc90317",
+2026-12-06T04:12:03.4587457Z         "root": 631,
+2026-12-06T04:12:03.4587622Z         "sha256": "8178e68af9c265baaa64beb98897154966861303a156d3a58fded00fd427746f",
+2026-12-06T04:12:03.4587697Z         "source_run": 47537311778
+2026-12-06T04:12:03.4587755Z       }
+2026-12-06T04:12:03.4587821Z     },
+2026-12-06T04:12:03.4587885Z     "650": {
+2026-12-06T04:12:03.4587947Z       "command": [
+2026-12-06T04:12:03.4588011Z         "node",
+2026-12-06T04:12:03.4588254Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4588540Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-650.json",
+2026-12-06T04:12:03.4588609Z         "650",
+2026-12-06T04:12:03.4588748Z         "/home/runner/work/math-work/math-work/result/sources/Root650.lean"
+2026-12-06T04:12:03.4588815Z       ],
+2026-12-06T04:12:03.4588883Z       "counts": {
+2026-12-06T04:12:03.4588947Z         "halves": 93,
+2026-12-06T04:12:03.4589021Z         "internal": 9,
+2026-12-06T04:12:03.4589089Z         "leaves": 10,
+2026-12-06T04:12:03.4589155Z         "simplex": 650
+2026-12-06T04:12:03.4589219Z       },
+2026-12-06T04:12:03.4589374Z       "native_source": {
+2026-12-06T04:12:03.4589505Z         "bytes": 23859,
+2026-12-06T04:12:03.4589641Z         "git_blob": "eaa67b72d2ba2d1966f97e04522b0af05143b516",
+2026-12-06T04:12:03.4589707Z         "halves": 93,
+2026-12-06T04:12:03.4589786Z         "internal": 9,
+2026-12-06T04:12:03.4589853Z         "leaves": 10,
+2026-12-06T04:12:03.4589925Z         "packet_bytes": 4302,
+2026-12-06T04:12:03.4590061Z         "packet_git_blob": "9bbed0f264ead23ef74673544a95516f508dae16",
+2026-12-06T04:12:03.4590252Z         "packet_sha256": "b28b9f823ceefff1af77c8cc4bfbd263c0fec20d4cf13f46145f885288f07db2",
+2026-12-06T04:12:03.4590329Z         "paired_integer_checks": 550,
+2026-12-06T04:12:03.4590402Z         "policies": 70,
+2026-12-06T04:12:03.4590472Z         "receipt_bytes": 412,
+2026-12-06T04:12:03.4590597Z         "receipt_git_blob": "9392927c73624f6c019f44435e078f23513f0900",
+2026-12-06T04:12:03.4590784Z         "receipt_sha256": "436d349f44606e5cbb6f12167d9e4e3bbd2374e5db010407b3e507df526f77e6",
+2026-12-06T04:12:03.4590847Z         "root": 650,
+2026-12-06T04:12:03.4591019Z         "sha256": "e23d5d8fdce97283c1988d93bd2dfe172f03c160ce4482fe64b9aa09abc2cb29",
+2026-12-06T04:12:03.4591096Z         "source_run": 47537311778
+2026-12-06T04:12:03.4591159Z       }
+2026-12-06T04:12:03.4591226Z     },
+2026-12-06T04:12:03.4591295Z     "653": {
+2026-12-06T04:12:03.4591357Z       "command": [
+2026-12-06T04:12:03.4591429Z         "node",
+2026-12-06T04:12:03.4591664Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4591941Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-653.json",
+2026-12-06T04:12:03.4592009Z         "653",
+2026-12-06T04:12:03.4592143Z         "/home/runner/work/math-work/math-work/result/sources/Root653.lean"
+2026-12-06T04:12:03.4592209Z       ],
+2026-12-06T04:12:03.4592277Z       "counts": {
+2026-12-06T04:12:03.4592340Z         "halves": 175,
+2026-12-06T04:12:03.4592412Z         "internal": 12,
+2026-12-06T04:12:03.4592484Z         "leaves": 13,
+2026-12-06T04:12:03.4592548Z         "simplex": 653
+2026-12-06T04:12:03.4592613Z       },
+2026-12-06T04:12:03.4592792Z       "native_source": {
+2026-12-06T04:12:03.4592870Z         "bytes": 40562,
+2026-12-06T04:12:03.4592983Z         "git_blob": "10b59e66271e8eb9f59ec74c9b2cc6b530f8dd33",
+2026-12-06T04:12:03.4593140Z         "halves": 175,
+2026-12-06T04:12:03.4593215Z         "internal": 12,
+2026-12-06T04:12:03.4593287Z         "leaves": 13,
+2026-12-06T04:12:03.4593358Z         "packet_bytes": 9865,
+2026-12-06T04:12:03.4593493Z         "packet_git_blob": "93b8df18e58a45234c051b3cc4728b2ca6dc2ced",
+2026-12-06T04:12:03.4593685Z         "packet_sha256": "dbb3f38bd3ee662c4a65a5a0213dd8ea0a8476e1d3251b16be7d81e0c1e7ec2c",
+2026-12-06T04:12:03.4593775Z         "paired_integer_checks": 715,
+2026-12-06T04:12:03.4593851Z         "policies": 156,
+2026-12-06T04:12:03.4593923Z         "receipt_bytes": 413,
+2026-12-06T04:12:03.4594055Z         "receipt_git_blob": "353ea2f16d151485db742a62f58f8334954231d5",
+2026-12-06T04:12:03.4594255Z         "receipt_sha256": "dcb06d984bd29bfd9f8cb757fd5192cd5af6d02a2732f719a6cc422606fb35a2",
+2026-12-06T04:12:03.4594325Z         "root": 653,
+2026-12-06T04:12:03.4594509Z         "sha256": "ea2ee4aa46d7cee65b6c9deee0b3547c5250afa88f43eef5e1fa849d359da728",
+2026-12-06T04:12:03.4594591Z         "source_run": 47537311778
+2026-12-06T04:12:03.4594655Z       }
+2026-12-06T04:12:03.4594723Z     },
+2026-12-06T04:12:03.4594785Z     "918": {
+2026-12-06T04:12:03.4594859Z       "command": [
+2026-12-06T04:12:03.4594929Z         "node",
+2026-12-06T04:12:03.4595176Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4595463Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-918.json",
+2026-12-06T04:12:03.4595531Z         "918",
+2026-12-06T04:12:03.4595675Z         "/home/runner/work/math-work/math-work/result/sources/Root918.lean"
+2026-12-06T04:12:03.4595741Z       ],
+2026-12-06T04:12:03.4595810Z       "counts": {
+2026-12-06T04:12:03.4595877Z         "halves": 141,
+2026-12-06T04:12:03.4595950Z         "internal": 9,
+2026-12-06T04:12:03.4596016Z         "leaves": 10,
+2026-12-06T04:12:03.4596087Z         "simplex": 918
+2026-12-06T04:12:03.4596157Z       },
+2026-12-06T04:12:03.4596225Z       "native_source": {
+2026-12-06T04:12:03.4596297Z         "bytes": 30438,
+2026-12-06T04:12:03.4596416Z         "git_blob": "ad73a1867af266c261957cdfa4ab50e1b689d675",
+2026-12-06T04:12:03.4596482Z         "halves": 141,
+2026-12-06T04:12:03.4596557Z         "internal": 9,
+2026-12-06T04:12:03.4596623Z         "leaves": 10,
+2026-12-06T04:12:03.4596704Z         "packet_bytes": 6568,
+2026-12-06T04:12:03.4596839Z         "packet_git_blob": "2bbc9fd8093b21d366faf2415b321018ffce5dc5",
+2026-12-06T04:12:03.4597020Z         "packet_sha256": "a41d8d238f15630c7372cfa64f33d0c47b0a201bc30437b18d96435c36301bea",
+2026-12-06T04:12:03.4597105Z         "paired_integer_checks": 550,
+2026-12-06T04:12:03.4597180Z         "policies": 103,
+2026-12-06T04:12:03.4597251Z         "receipt_bytes": 413,
+2026-12-06T04:12:03.4597387Z         "receipt_git_blob": "26e98edca9c030a5ad19c794d8d850b0342acde6",
+2026-12-06T04:12:03.4597577Z         "receipt_sha256": "045b90fd4788a3b85bd80f25bc83bd98e9d24533062abe73c801d95b71aa1bb9",
+2026-12-06T04:12:03.4597646Z         "root": 918,
+2026-12-06T04:12:03.4597813Z         "sha256": "a3d13e040829b78289d827512f14a227220a0b9a9ac0fc84ed2a7d72ff11db60",
+2026-12-06T04:12:03.4597887Z         "source_run": 47537311778
+2026-12-06T04:12:03.4597948Z       }
+2026-12-06T04:12:03.4598016Z     },
+2026-12-06T04:12:03.4598077Z     "966": {
+2026-12-06T04:12:03.4598150Z       "command": [
+2026-12-06T04:12:03.4598219Z         "node",
+2026-12-06T04:12:03.4598454Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4598732Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-966.json",
+2026-12-06T04:12:03.4598800Z         "966",
+2026-12-06T04:12:03.4599019Z         "/home/runner/work/math-work/math-work/result/sources/Root966.lean"
+2026-12-06T04:12:03.4599091Z       ],
+2026-12-06T04:12:03.4599161Z       "counts": {
+2026-12-06T04:12:03.4599447Z         "halves": 101,
+2026-12-06T04:12:03.4599528Z         "internal": 12,
+2026-12-06T04:12:03.4599594Z         "leaves": 13,
+2026-12-06T04:12:03.4599666Z         "simplex": 966
+2026-12-06T04:12:03.4599733Z       },
+2026-12-06T04:12:03.4599801Z       "native_source": {
+2026-12-06T04:12:03.4599873Z         "bytes": 31946,
+2026-12-06T04:12:03.4599988Z         "git_blob": "af5ed9d92306970a64cbd990112858f503f4aeb3",
+2026-12-06T04:12:03.4600053Z         "halves": 101,
+2026-12-06T04:12:03.4600126Z         "internal": 12,
+2026-12-06T04:12:03.4600190Z         "leaves": 13,
+2026-12-06T04:12:03.4600267Z         "packet_bytes": 7758,
+2026-12-06T04:12:03.4600396Z         "packet_git_blob": "56829926147cfe85867ce70fcbda3fd5c9b3b943",
+2026-12-06T04:12:03.4600573Z         "packet_sha256": "d80981a8344544637737b911457fbdbd85c650c3f2dbdd53cf393a6336275edd",
+2026-12-06T04:12:03.4600661Z         "paired_integer_checks": 715,
+2026-12-06T04:12:03.4600734Z         "policies": 127,
+2026-12-06T04:12:03.4600809Z         "receipt_bytes": 413,
+2026-12-06T04:12:03.4600943Z         "receipt_git_blob": "56bad3e0dbab487634e1ffb2d199f889f508102a",
+2026-12-06T04:12:03.4601131Z         "receipt_sha256": "dbc496c2b0bfcf31125504f49a903eadd1dc192b26810c2fb0b8bef0312005ef",
+2026-12-06T04:12:03.4601198Z         "root": 966,
+2026-12-06T04:12:03.4601372Z         "sha256": "18a02c9de466c40f91f2a1d0b95345532db4a6e42852ee2eb58242b6b9682439",
+2026-12-06T04:12:03.4601440Z         "source_run": 47537311778
+2026-12-06T04:12:03.4601508Z       }
+2026-12-06T04:12:03.4601573Z     },
+2026-12-06T04:12:03.4601634Z     "991": {
+2026-12-06T04:12:03.4601705Z       "command": [
+2026-12-06T04:12:03.4601771Z         "node",
+2026-12-06T04:12:03.4602004Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs",
+2026-12-06T04:12:03.4602284Z         "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w160/vega16/ten/hosted-regions/root-991.json",
+2026-12-06T04:12:03.4602355Z         "991",
+2026-12-06T04:12:03.4602490Z         "/home/runner/work/math-work/math-work/result/sources/Root991.lean"
+2026-12-06T04:12:03.4602556Z       ],
+2026-12-06T04:12:03.4602620Z       "counts": {
+2026-12-06T04:12:03.4602694Z         "halves": 95,
+2026-12-06T04:12:03.4602768Z         "internal": 11,
+2026-12-06T04:12:03.4602833Z         "leaves": 12,
+2026-12-06T04:12:03.4602910Z         "simplex": 991
+2026-12-06T04:12:03.4602976Z       },
+2026-12-06T04:12:03.4603042Z       "native_source": {
+2026-12-06T04:12:03.4603115Z         "bytes": 28886,
+2026-12-06T04:12:03.4603215Z         "git_blob": "2602641124501445fcc45a40abe404a0a7813422",
+2026-12-06T04:12:03.4603286Z         "halves": 95,
+2026-12-06T04:12:03.4603359Z         "internal": 11,
+2026-12-06T04:12:03.4603422Z         "leaves": 12,
+2026-12-06T04:12:03.4603500Z         "packet_bytes": 6600,
+2026-12-06T04:12:03.4603628Z         "packet_git_blob": "4dfd5a165f2d653109c2280dfd6d23e8ad799086",
+2026-12-06T04:12:03.4603811Z         "packet_sha256": "610a190aaeebcb774b0ceda0e42d2388b4acdb00cd4ab0fe2462a7a595b76030",
+2026-12-06T04:12:03.4603897Z         "paired_integer_checks": 660,
+2026-12-06T04:12:03.4603971Z         "policies": 107,
+2026-12-06T04:12:03.4604040Z         "receipt_bytes": 413,
+2026-12-06T04:12:03.4604165Z         "receipt_git_blob": "fb4b8203282909c08b84e5e5f6fc2f500d8918ca",
+2026-12-06T04:12:03.4604347Z         "receipt_sha256": "48cb5128e49db40cd0ce7e89bf9c69a81d4eefec77b3ee685e8ae161900ddab5",
+2026-12-06T04:12:03.4604417Z         "root": 991,
+2026-12-06T04:12:03.4604589Z         "sha256": "905dd8cb1acbb3bad0f01134a1f6f83a8198cb1d9be6aa27828102b91c012f3b",
+2026-12-06T04:12:03.4604657Z         "source_run": 47537311778
+2026-12-06T04:12:03.4604724Z       }
+2026-12-06T04:12:03.4604788Z     }
+2026-12-06T04:12:03.4604849Z   },
+2026-12-06T04:12:03.4605102Z   "runtime_action_commit": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+2026-12-06T04:12:03.4605180Z   "runtime_artifact": {
+2026-12-06T04:12:03.4605249Z     "bytes": 1857228150,
+2026-12-06T04:12:03.4605409Z     "id": 15924300442,
+2026-12-06T04:12:03.4605484Z     "name": "w113-kernel-shared",
+2026-12-06T04:12:03.4605560Z     "run_id": 47496871673,
+2026-12-06T04:12:03.4605729Z     "sha256": "a0b39c34d946941228e8cb02623c885a825eaa2c1f314230045e56b83a81f2bc"
+2026-12-06T04:12:03.4605788Z   },
+2026-12-06T04:12:03.4605929Z   "workflow_event_commit": "8d23a832255b101c8cf3b4c9756cb9ba14b502a8"
+2026-12-06T04:12:03.4605996Z }
+2026-12-06T04:12:03.4606003Z 
+2026-12-06T04:12:03.4606080Z END NATIVE FILE emission.json
+2026-12-06T04:12:03.4606301Z BEGIN NATIVE FILE fresh.log 2970 a695e3ec60ca557059ba71de8e2908befd8720bbe2257c0ff6eeec33770a36de
+2026-12-06T04:12:03.4606452Z W160TenRoot88.sparse_root : W160TenCover.Good W160TenRoot88.cell9
+2026-12-06T04:12:03.4606643Z 'W160TenRoot88.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4606803Z W160TenRoot135.sparse_root : W160TenCover.Good W160TenRoot135.cell3
+2026-12-06T04:12:03.4606995Z 'W160TenRoot135.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4607144Z W160TenRoot144.sparse_root : W160TenCover.Good W160TenRoot144.cell13
+2026-12-06T04:12:03.4607320Z 'W160TenRoot144.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4607454Z W160TenRoot146.sparse_root : W160TenCover.Good W160TenRoot146.cell12
+2026-12-06T04:12:03.4607630Z 'W160TenRoot146.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4607810Z W160TenRoot209.sparse_root : W160TenCover.Good W160TenRoot209.cell22
+2026-12-06T04:12:03.4608065Z 'W160TenRoot209.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4608289Z W160TenRoot252.sparse_root : W160TenCover.Good W160TenRoot252.cell23
+2026-12-06T04:12:03.4608492Z 'W160TenRoot252.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4608661Z W160TenRoot316.sparse_root : W160TenCover.Good W160TenRoot316.cell2
+2026-12-06T04:12:03.4608936Z 'W160TenRoot316.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4609075Z W160TenRoot331.sparse_root : W160TenCover.Good W160TenRoot331.cell8
+2026-12-06T04:12:03.4609243Z 'W160TenRoot331.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4609552Z W160TenRoot487.sparse_root : W160TenCover.Good W160TenRoot487.cell6
+2026-12-06T04:12:03.4609728Z 'W160TenRoot487.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4609859Z W160TenRoot541.sparse_root : W160TenCover.Good W160TenRoot541.cell8
+2026-12-06T04:12:03.4610036Z 'W160TenRoot541.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4610180Z W160TenRoot593.sparse_root : W160TenCover.Good W160TenRoot593.cell11
+2026-12-06T04:12:03.4610358Z 'W160TenRoot593.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4610495Z W160TenRoot599.sparse_root : W160TenCover.Good W160TenRoot599.cell6
+2026-12-06T04:12:03.4610675Z 'W160TenRoot599.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4610804Z W160TenRoot623.sparse_root : W160TenCover.Good W160TenRoot623.cell4
+2026-12-06T04:12:03.4610980Z 'W160TenRoot623.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4611117Z W160TenRoot631.sparse_root : W160TenCover.Good W160TenRoot631.cell16
+2026-12-06T04:12:03.4611287Z 'W160TenRoot631.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4611425Z W160TenRoot650.sparse_root : W160TenCover.Good W160TenRoot650.cell8
+2026-12-06T04:12:03.4611594Z 'W160TenRoot650.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4611861Z W160TenRoot653.sparse_root : W160TenCover.Good W160TenRoot653.cell11
+2026-12-06T04:12:03.4612041Z 'W160TenRoot653.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4612260Z W160TenRoot918.sparse_root : W160TenCover.Good W160TenRoot918.cell8
+2026-12-06T04:12:03.4612439Z 'W160TenRoot918.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4612577Z W160TenRoot966.sparse_root : W160TenCover.Good W160TenRoot966.cell11
+2026-12-06T04:12:03.4612747Z 'W160TenRoot966.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4612884Z W160TenRoot991.sparse_root : W160TenCover.Good W160TenRoot991.cell10
+2026-12-06T04:12:03.4613058Z 'W160TenRoot991.sparse_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T04:12:03.4613063Z 
+2026-12-06T04:12:03.4613138Z END NATIVE FILE fresh.log
+2026-12-06T04:12:03.4613384Z BEGIN NATIVE FILE verification.json 2509 59f67c0101eb83134caf6f1f94239c4912a8b62055f201ec02fadad14a760001
+2026-12-06T04:12:03.4613453Z {
+2026-12-06T04:12:03.4613525Z   "accepted": {
+2026-12-06T04:12:03.4613613Z     "W160TenRoot135.sparse_root": [
+2026-12-06T04:12:03.4613693Z       "Classical.choice",
+2026-12-06T04:12:03.4613763Z       "Quot.sound",
+2026-12-06T04:12:03.4613837Z       "propext"
+2026-12-06T04:12:03.4613896Z     ],
+2026-12-06T04:12:03.4613981Z     "W160TenRoot144.sparse_root": [
+2026-12-06T04:12:03.4614057Z       "Classical.choice",
+2026-12-06T04:12:03.4614121Z       "Quot.sound",
+2026-12-06T04:12:03.4614191Z       "propext"
+2026-12-06T04:12:03.4614256Z     ],
+2026-12-06T04:12:03.4614328Z     "W160TenRoot146.sparse_root": [
+2026-12-06T04:12:03.4614401Z       "Classical.choice",
+2026-12-06T04:12:03.4614465Z       "Quot.sound",
+2026-12-06T04:12:03.4614530Z       "propext"
+2026-12-06T04:12:03.4614594Z     ],
+2026-12-06T04:12:03.4614665Z     "W160TenRoot209.sparse_root": [
+2026-12-06T04:12:03.4614741Z       "Classical.choice",
+2026-12-06T04:12:03.4614808Z       "Quot.sound",
+2026-12-06T04:12:03.4614869Z       "propext"
+2026-12-06T04:12:03.4614937Z     ],
+2026-12-06T04:12:03.4615008Z     "W160TenRoot252.sparse_root": [
+2026-12-06T04:12:03.4615083Z       "Classical.choice",
+2026-12-06T04:12:03.4615153Z       "Quot.sound",
+2026-12-06T04:12:03.4615216Z       "propext"
+2026-12-06T04:12:03.4615284Z     ],
+2026-12-06T04:12:03.4615366Z     "W160TenRoot316.sparse_root": [
+2026-12-06T04:12:03.4615434Z       "Classical.choice",
+2026-12-06T04:12:03.4615502Z       "Quot.sound",
+2026-12-06T04:12:03.4615564Z       "propext"
+2026-12-06T04:12:03.4615635Z     ],
+2026-12-06T04:12:03.4615714Z     "W160TenRoot331.sparse_root": [
+2026-12-06T04:12:03.4615784Z       "Classical.choice",
+2026-12-06T04:12:03.4615854Z       "Quot.sound",
+2026-12-06T04:12:03.4615923Z       "propext"
+2026-12-06T04:12:03.4615987Z     ],
+2026-12-06T04:12:03.4616064Z     "W160TenRoot487.sparse_root": [
+2026-12-06T04:12:03.4616131Z       "Classical.choice",
+2026-12-06T04:12:03.4616199Z       "Quot.sound",
+2026-12-06T04:12:03.4616266Z       "propext"
+2026-12-06T04:12:03.4616325Z     ],
+2026-12-06T04:12:03.4616408Z     "W160TenRoot541.sparse_root": [
+2026-12-06T04:12:03.4616482Z       "Classical.choice",
+2026-12-06T04:12:03.4616549Z       "Quot.sound",
+2026-12-06T04:12:03.4616617Z       "propext"
+2026-12-06T04:12:03.4616677Z     ],
+2026-12-06T04:12:03.4616754Z     "W160TenRoot593.sparse_root": [
+2026-12-06T04:12:03.4616827Z       "Classical.choice",
+2026-12-06T04:12:03.4616892Z       "Quot.sound",
+2026-12-06T04:12:03.4616961Z       "propext"
+2026-12-06T04:12:03.4617026Z     ],
+2026-12-06T04:12:03.4617099Z     "W160TenRoot599.sparse_root": [
+2026-12-06T04:12:03.4617173Z       "Classical.choice",
+2026-12-06T04:12:03.4617235Z       "Quot.sound",
+2026-12-06T04:12:03.4617303Z       "propext"
+2026-12-06T04:12:03.4617368Z     ],
+2026-12-06T04:12:03.4617439Z     "W160TenRoot623.sparse_root": [
+2026-12-06T04:12:03.4617515Z       "Classical.choice",
+2026-12-06T04:12:03.4617585Z       "Quot.sound",
+2026-12-06T04:12:03.4617649Z       "propext"
+2026-12-06T04:12:03.4617716Z     ],
+2026-12-06T04:12:03.4617883Z     "W160TenRoot631.sparse_root": [
+2026-12-06T04:12:03.4617965Z       "Classical.choice",
+2026-12-06T04:12:03.4618035Z       "Quot.sound",
+2026-12-06T04:12:03.4618171Z       "propext"
+2026-12-06T04:12:03.4618237Z     ],
+2026-12-06T04:12:03.4618318Z     "W160TenRoot650.sparse_root": [
+2026-12-06T04:12:03.4618388Z       "Classical.choice",
+2026-12-06T04:12:03.4618459Z       "Quot.sound",
+2026-12-06T04:12:03.4618521Z       "propext"
+2026-12-06T04:12:03.4618590Z     ],
+2026-12-06T04:12:03.4618668Z     "W160TenRoot653.sparse_root": [
+2026-12-06T04:12:03.4618736Z       "Classical.choice",
+2026-12-06T04:12:03.4618805Z       "Quot.sound",
+2026-12-06T04:12:03.4618875Z       "propext"
+2026-12-06T04:12:03.4618933Z     ],
+2026-12-06T04:12:03.4619014Z     "W160TenRoot88.sparse_root": [
+2026-12-06T04:12:03.4619083Z       "Classical.choice",
+2026-12-06T04:12:03.4619154Z       "Quot.sound",
+2026-12-06T04:12:03.4619220Z       "propext"
+2026-12-06T04:12:03.4619369Z     ],
+2026-12-06T04:12:03.4619457Z     "W160TenRoot918.sparse_root": [
+2026-12-06T04:12:03.4619533Z       "Classical.choice",
+2026-12-06T04:12:03.4619595Z       "Quot.sound",
+2026-12-06T04:12:03.4619669Z       "propext"
+2026-12-06T04:12:03.4619730Z     ],
+2026-12-06T04:12:03.4619809Z     "W160TenRoot966.sparse_root": [
+2026-12-06T04:12:03.4619884Z       "Classical.choice",
+2026-12-06T04:12:03.4619947Z       "Quot.sound",
+2026-12-06T04:12:03.4620016Z       "propext"
+2026-12-06T04:12:03.4620082Z     ],
+2026-12-06T04:12:03.4620155Z     "W160TenRoot991.sparse_root": [
+2026-12-06T04:12:03.4620228Z       "Classical.choice",
+2026-12-06T04:12:03.4620290Z       "Quot.sound",
+2026-12-06T04:12:03.4620358Z       "propext"
+2026-12-06T04:12:03.4620422Z     ]
+2026-12-06T04:12:03.4620484Z   },
+2026-12-06T04:12:03.4620559Z   "batch": 1,
+2026-12-06T04:12:03.4620630Z   "command": [
+2026-12-06T04:12:03.4620694Z     "lean",
+2026-12-06T04:12:03.4620763Z     "-j1",
+2026-12-06T04:12:03.4620838Z     "FreshDirectRoots.lean"
+2026-12-06T04:12:03.4620907Z   ],
+2026-12-06T04:12:03.4621187Z   "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+2026-12-06T04:12:03.4621315Z   "event_commit": "8d23a832255b101c8cf3b4c9756cb9ba14b502a8",
+2026-12-06T04:12:03.4621445Z   "evidence_commit": "33334d0964312d7150f69a3bd18124ceb5e2d5ef",
+2026-12-06T04:12:03.4621520Z   "fresh_exit": 0,
+2026-12-06T04:12:03.4621718Z   "fresh_stdout_sha256": "a695e3ec60ca557059ba71de8e2908befd8720bbe2257c0ff6eeec33770a36de",
+2026-12-06T04:12:03.4621788Z   "total": 19,
+2026-12-06T04:12:03.4621871Z   "verification": "accepted"
+2026-12-06T04:12:03.4621931Z }
+2026-12-06T04:12:03.4621935Z 
+2026-12-06T04:12:03.4622020Z END NATIVE FILE verification.json
+2026-12-06T04:12:03.4679788Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T04:12:03.4679874Z with:
+2026-12-06T04:12:03.4680039Z   name: w160-direct-36-1-8d23a832255b101c8cf3b4c9756cb9ba14b502a8-1
+2026-12-06T04:12:03.4680121Z   path: result
+2026-12-06T04:12:03.4680197Z   if-no-files-found: error
+2026-12-06T04:12:03.4680279Z   compression-level: 6
+2026-12-06T04:12:03.4680347Z   overwrite: false
+2026-12-06T04:12:03.4680433Z   include-hidden-files: false
+2026-12-06T04:12:03.4680518Z ##[endgroup]
+2026-12-06T04:12:03.6136571Z (node:3754) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T04:12:03.6151510Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T04:12:03.6227816Z With the provided path, there will be 50 files uploaded
+2026-12-06T04:12:03.6232020Z Artifact name is valid!
+2026-12-06T04:12:03.6232601Z Root directory input is valid!
+2026-12-06T04:12:03.8168433Z Beginning upload of artifact content to blob storage
+2026-12-06T04:12:03.8786184Z (node:3754) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T04:12:03.9013180Z Uploaded bytes 209116
+2026-12-06T04:12:03.9132271Z Finished uploading artifact content to blob storage!
+2026-12-06T04:12:03.9133074Z SHA256 digest of uploaded artifact zip is f645d5ceec3b5fd9524a23419b2c18fa575c125663c708f13cb6da9a0639274c
+2026-12-06T04:12:03.9134424Z Finalizing artifact upload
+2026-12-06T04:12:04.2356065Z Artifact w160-direct-36-1-8d23a832255b101c8cf3b4c9756cb9ba14b502a8-1.zip successfully finalized. Artifact ID 15969458640
+2026-12-06T04:12:04.2356901Z Artifact w160-direct-36-1-8d23a832255b101c8cf3b4c9756cb9ba14b502a8-1 has been successfully uploaded! Final size is 209116 bytes. Artifact ID is 15969458640
+2026-12-06T04:12:04.2362110Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47599199223/artifacts/15969458640
+2026-12-06T04:12:04.2535334Z Post job cleanup.
+2026-12-06T04:12:04.2538304Z ##[start-action display=Run actions/cache@5a3ec84eff668545956fd18022155c47e93e2684;id=__99a2456f-42ba-466e-8d57-00af5b72e4f9.__actions_cache]
+2026-12-06T04:12:04.2568382Z Post job cleanup.
+2026-12-06T04:12:04.3496961Z Cache hit occurred on the primary key w113-linux-x86_64-lean-4.33.1-890afd185370f856, not saving cache.
+2026-12-06T04:12:04.3498001Z (node:3766) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T04:12:04.3498553Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T04:12:04.3558984Z ##[end-action id=__99a2456f-42ba-466e-8d57-00af5b72e4f9.__actions_cache;outcome=success;conclusion=success;duration_ms=101]
+2026-12-06T04:12:04.3615828Z Post job cleanup.
+2026-12-06T04:12:04.4318118Z [command]/usr/bin/git version
+2026-12-06T04:12:04.4357520Z git version 2.56.1
+2026-12-06T04:12:04.4384866Z Temporarily overriding HOME='/home/runner/work/_temp/5788c87a-f58f-4cc9-b1da-bd91d43e4d12' before making global git config changes
+2026-12-06T04:12:04.4385821Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T04:12:04.4388837Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/runtime
+2026-12-06T04:12:04.4420930Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T04:12:04.4448579Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T04:12:04.4748446Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T04:12:04.4791757Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T04:12:04.5036512Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T04:12:04.5064471Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T04:12:04.5433167Z Post job cleanup.
+2026-12-06T04:12:04.6143388Z [command]/usr/bin/git version
+2026-12-06T04:12:04.6177335Z git version 2.56.1
+2026-12-06T04:12:04.6204875Z Temporarily overriding HOME='/home/runner/work/_temp/435820b5-601c-4ca4-9dd4-f724176b4d24' before making global git config changes
+2026-12-06T04:12:04.6205489Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T04:12:04.6209624Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T04:12:04.6241590Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T04:12:04.6269747Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T04:12:04.6526235Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T04:12:04.6555505Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T04:12:04.6798566Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T04:12:04.6826082Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T04:12:04.7245917Z Post job cleanup.
+2026-12-06T04:12:04.7954926Z [command]/usr/bin/git version
+2026-12-06T04:12:04.7988063Z git version 2.56.1
+2026-12-06T04:12:04.8018648Z Temporarily overriding HOME='/home/runner/work/_temp/5b9d2ae3-8ccb-480d-b123-817d26346938' before making global git config changes
+2026-12-06T04:12:04.8019760Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T04:12:04.8023687Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-06T04:12:04.8056903Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T04:12:04.8086516Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T04:12:04.8347962Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T04:12:04.8377949Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T04:12:04.8631165Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T04:12:04.8693942Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T04:12:04.9082446Z Cleaning up orphan processes
+2026-12-06T04:12:04.9507072Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
