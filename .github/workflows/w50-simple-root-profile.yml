@@ -50,12 +50,15 @@ jobs:
           for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile ClearedProfileRealization; do
             if lean -j1 -o "$m.olean" "$m.lean" 2>&1 | tee "../results/$m.log"; then
               python "$packet/checks/audit_lean_log.py" "$m.lean" "../results/$m.log" || failed=1
+              expected=$(grep -c '^#print axioms ' "$m.lean")
+              actual=$(grep -Ec "depends on axioms:|does not depend on any axioms" "../results/$m.log" || true)
+              test "$expected" = "$actual" || failed=1
             else
               failed=1
             fi
           done
           if [ -f ClearedProfileRealization.olean ]; then
-            printf 'import ClearedProfileRealization\n#check Erdos132.ClearedProfileRealization.realize_cleared\n#print axioms Erdos132.ClearedProfileRealization.realize_cleared\n' > ProfileReimport.lean
+            printf 'import ClearedProfileRealization\n#check Erdos132.ClearedProfileRealization.realize_multivariate\n#print axioms Erdos132.ClearedProfileRealization.realize_multivariate\n' > ProfileReimport.lean
             lean -j1 ProfileReimport.lean 2>&1 | tee ../results/reimport.log
             python "$packet/checks/audit_lean_log.py" ClearedProfileRealization.lean ../results/reimport.log
           fi

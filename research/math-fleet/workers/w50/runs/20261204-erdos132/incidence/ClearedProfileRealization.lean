@@ -48,7 +48,7 @@ theorem simple_factor {R X : Type*} [CommRing R]
   have hp : p.eval b = 0 := by simpa only [p, Polynomial.eval_map, value] using hr
   have hdp : p.derivative.eval b ≠ 0 := by
     simpa only [p, Polynomial.derivative_map, Polynomial.eval_map, value] using hd
-  have hdiv : X - C b ∣ p := by
+  have hdiv : Polynomial.X - C b ∣ p := by
     simpa [hp] using (Polynomial.X_sub_C_dvd_sub_C_eval (p := p) (a := b))
   obtain ⟨q,hq⟩ := hdiv
   have hq0 : q.eval b ≠ 0 := by
@@ -145,7 +145,7 @@ theorem realize_cleared {R X T V : Type*} [CommRing R] [PseudoMetricSpace X]
       (value ρ (CoefficientProfile.dsq N (i,j)) (a,b) =
       value ρ (CoefficientProfile.dsq N (k,l)) (a,b) ↔ _)
     rw [scale,scale]
-    exact ⟨mul_lt_mul_left hc,⟨mul_left_cancel₀ (ne_of_gt hc),fun h => congrArg (c*·) h⟩⟩
+    exact ⟨mul_lt_mul_left₀ hc,⟨mul_left_cancel₀ (ne_of_gt hc),fun h => congrArg (c*·) h⟩⟩
   have hzero : ∀ i j, AlgebraicProfileReconstruction.sq Q i j = 0 ↔
       AlgebraicProfileReconstruction.sq P i j = 0 := by
     intro i j
@@ -178,8 +178,37 @@ theorem realCoeff_rational {σ : Type*} (q : σ → ℚ) (r : MvPolynomial σ �
       algebraMap ℚ ℝ (MvPolynomial.eval q r) := by
   change MvPolynomial.eval₂Hom (algebraMap ℚ ℝ) (fun i => (q i : ℝ)) r =
       algebraMap ℚ ℝ (MvPolynomial.eval₂Hom (RingHom.id ℚ) q r)
-  rw [MvPolynomial.map_eval₂Hom]
-  rfl
+  simp only [MvPolynomial.map_eval₂Hom, RingHom.comp_id]
+
+
+/-- The actual parameter specialization endpoint for finitely many
+multivariate rational-polynomial parameters, with a simple root and integral
+divisibility witnesses. Only the existence of this presentation for an
+arbitrary real placement remains upstream of this theorem. -/
+theorem realize_multivariate {σ V : Type*} [Fintype σ] [Fintype V]
+    (P : V → Fin 2 → ℝ) (a : σ → ℝ) (b c : ℝ) (hc : 0 < c)
+    (f : Polynomial (MvPolynomial σ ℚ))
+    (N : V × Fin 2 → Polynomial (MvPolynomial σ ℚ))
+    (hr : value realCoeff f (a,b) = 0)
+    (hd : value realCoeff f.derivative (a,b) ≠ 0)
+    (scale : ∀ i j, value realCoeff (CoefficientProfile.dsq N (i,j)) (a,b) =
+      c * AlgebraicProfileReconstruction.sq P i j)
+    (relations : ∀ i j k l, AlgebraicProfileReconstruction.sq P i j =
+      AlgebraicProfileReconstruction.sq P k l →
+      f ∣ CoefficientProfile.dsq N (i,j) - CoefficientProfile.dsq N (k,l)) :
+    ∃ Q : V → Fin 2 → ℝ,
+      (∀ i k, IsAlgebraic ℚ (Q i k)) ∧
+      (∀ i j k l,
+        (AlgebraicProfileReconstruction.sq Q i j < AlgebraicProfileReconstruction.sq Q k l ↔
+          AlgebraicProfileReconstruction.sq P i j < AlgebraicProfileReconstruction.sq P k l) ∧
+        (AlgebraicProfileReconstruction.sq Q i j = AlgebraicProfileReconstruction.sq Q k l ↔
+          AlgebraicProfileReconstruction.sq P i j = AlgebraicProfileReconstruction.sq P k l)) ∧
+      (∀ i j, AlgebraicProfileReconstruction.sq Q i j = 0 ↔
+        AlgebraicProfileReconstruction.sq P i j = 0) ∧
+      (Function.Injective P → Function.Injective Q) := by
+  exact realize_cleared realCoeff MvPolynomial.eval (fun q : σ → ℚ => fun i => (q i : ℝ))
+    (SimpleRootProfile.rational_tuple_dense σ) realCoeff_continuous realCoeff_rational
+    P a b c hc f N hr hd scale relations
 
 end
 end Erdos132.ClearedProfileRealization
@@ -190,3 +219,4 @@ end Erdos132.ClearedProfileRealization
 #print axioms Erdos132.ClearedProfileRealization.realize_cleared
 #print axioms Erdos132.ClearedProfileRealization.realCoeff_continuous
 #print axioms Erdos132.ClearedProfileRealization.realCoeff_rational
+#print axioms Erdos132.ClearedProfileRealization.realize_multivariate
