@@ -8,8 +8,8 @@ import re
 import sys
 
 pattern = re.compile(
-    r'private def words(\d+) : \{ ws : List ℕ // verify (\d+) ⟨(\d+,\d+,\d+,\d+)⟩ ws = true \} :=\s*'
-    r'⟨\[([\d,\s]+)\], by decide \+kernel⟩'
+    r'private theorem case(?P<index>\d+) : Realizes (?P<n>\d+) \(shape (?P=n) (?P<shape>\d+ \d+ \d+ \d+)\) :=\s+'
+    r'verify_sound (?P=n) ⟨(?P<key>\d+,\d+,\d+,\d+)⟩\s+\[(?P<words>[\d,\s]+)\] \(by decide \+kernel\)'
 )
 def keys(n):
     budget = n * (n - 2) // 2
@@ -24,11 +24,12 @@ def check(src):
     text = src.read_text()
     found = defaultdict(list)
     for hit in pattern.finditer(text):
-        i,n = int(hit[1]),int(hit[2])
-        key = tuple(map(int,hit[3].split(',')))
-        words = list(map(int,hit[4].split(',')))
+        i,n = int(hit['index']),int(hit['n'])
+        key = tuple(map(int,hit['key'].split(',')))
+        words = list(map(int,hit['words'].split(',')))
+        assert key == tuple(map(int,hit['shape'].split()))
         found[n].append((i,key,words))
-    assert sum(map(len, found.values())) == text.count('private def words'), 'Unparsed proof data'
+    assert sum(map(len, found.values())) == text.count('private theorem case'), 'Unparsed proof data'
     assert set(found) == {22,24,26}
     stats={}
     for n,rows in sorted(found.items()):
