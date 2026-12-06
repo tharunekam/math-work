@@ -1,0 +1,287 @@
+{
+  "W51ShieldPhysical": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unsolved goals\ncase pos\nrank : Nat \u2192 Nat\ncheck : \u2200 (w : Nat), w < 2 ^ 18 \u2192 lawful rank w = true\ns : Nat \u2192 Int \u2192 Bool\nupdate : Evolves s\nA : Nat\nc : Int\nblack : \u2200 (t : Nat), t < 44 \u2192 s (A + t) c = true\ni : Nat\nhi : i < 10\nstart : Nat \u2192 Bool := fun j => s A (c + \u2191(j + 1))\nw : Nat := pack start 18 0\nfar : Nat \u2192 Bool := fun t => s (A + t) (c + 19)\nt : Nat\nih : t \u2264 44 \u2192 \u2200 (j : Nat), j < 18 \u2192 (orbit w far t).testBit j = s (A + t) (c + \u2191(j + 1))\nht : t + 1 \u2264 44\nhj : 0 < 18\n\u22a2 (if True then true else (orbit w far t).testBit (0 - 1)) = true",
+        "endPos": {
+          "column": 75,
+          "line": 51
+        },
+        "fileName": "W51ShieldPhysical.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "Tactic.unsolvedGoals",
+        "pos": {
+          "column": 8,
+          "line": 49
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 \u2264 b \u2264 43\n  0 \u2264 a \u2264 9\nwhere\n a := \u2191i\n b := \u2191t",
+        "endPos": {
+          "column": 27,
+          "line": 59
+        },
+        "fileName": "W51ShieldPhysical.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 22,
+          "line": 59
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  [apply] simp only\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "endPos": {
+          "column": 31,
+          "line": 50
+        },
+        "fileName": "W51ShieldPhysical.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedSimpArgs",
+        "pos": {
+          "column": 21,
+          "line": 50
+        },
+        "severity": "warning"
+      },
+      {
+        "caption": "",
+        "data": "This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [far]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "endPos": {
+          "column": 31,
+          "line": 58
+        },
+        "fileName": "W51ShieldPhysical.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedSimpArgs",
+        "pos": {
+          "column": 21,
+          "line": 58
+        },
+        "severity": "warning"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51ShieldIteration": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51ShieldPhysical'\n\nNo directory 'W51ShieldPhysical' or file 'W51ShieldPhysical.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean",
+        "endPos": null,
+        "fileName": "W51ShieldIteration.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51ShieldLightRay": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "Variable name `t` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _t\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+        "endPos": {
+          "column": 5,
+          "line": 13
+        },
+        "fileName": "W51ShieldLightRay.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "linter.unusedVariables",
+        "pos": {
+          "column": 4,
+          "line": 13
+        },
+        "severity": "warning"
+      },
+      {
+        "caption": "",
+        "data": "Unknown identifier `ih`",
+        "endPos": {
+          "column": 58,
+          "line": 41
+        },
+        "fileName": "W51ShieldLightRay.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "lean.unknownIdentifier._namedError",
+        "pos": {
+          "column": 56,
+          "line": 41
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51ShieldBlackHalf": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51ShieldIteration'\n\nNo directory 'W51ShieldIteration' or file 'W51ShieldIteration.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean",
+        "endPos": null,
+        "fileName": "W51ShieldBlackHalf.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51WavePeriod": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown tactic",
+        "endPos": null,
+        "fileName": "W51WavePeriod.lean",
+        "isSilent": false,
+        "keepFullRange": true,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 9,
+          "line": 54
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "unsolved goals\ns : Nat \u2192 Int \u2192 Bool\nstart : \u2200 (i : Int), s 0 i = decide (i = 0)\nupdate : Evolves s\nT A P r j : Nat\nonset : T \u2264 A\nperiodic : \u2200 (t : Nat), T \u2264 t \u2192 s (t + P) 0 = s t 0\nrun : EndRun s A r 0\nproper : r < P\ncovered : P - r \u2264 4 * j\nhorizon :\n  \u2200 (U V : Nat),\n    EndRun s U r 0 \u2192\n      EndRun s V r 0 \u2192\n        (\u2200 (t : Nat), s (U + r + t) 0 = s (V + r + t) 0) \u2192 \u2200 (t : Nat), t < 4 * j \u2192 s (U + r + t) 1 = s (V + r + t) 1\npos : 0 < P\nrep : \u2200 (q d : Nat), s (A + q * P + d) 0 = s (A + d) 0\ncopies : \u2200 (q : Nat), EndRun s (A + q * P) r 0\nt : Nat\nht : A + r \u2264 t\ncolor : s t 0 = false\nq : Nat := (t - (A + r)) / P\nd : Nat := (t - (A + r)) % P\ndm : q * P + d = t - (A + r)\ntime_ : A + q * P + r + d = t\nfollowing : A + (q + 1) * P + r + d = t + P\ninside : d < P\n\u22a2 d < P - r",
+        "endPos": {
+          "column": 17,
+          "line": 54
+        },
+        "fileName": "W51WavePeriod.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "Tactic.unsolvedGoals",
+        "pos": {
+          "column": 28,
+          "line": 53
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "unsolved goals\ncase false\ns : Nat \u2192 Int \u2192 Bool\nstart : \u2200 (i : Int), s 0 i = decide (i = 0)\nupdate : Evolves s\nT A P r j : Nat\nonset : T \u2264 A\nperiodic : \u2200 (t : Nat), T \u2264 t \u2192 s (t + P) 0 = s t 0\nrun : EndRun s A r 0\nproper : r < P\ncovered : P - r \u2264 4 * j\nhorizon :\n  \u2200 (U V : Nat),\n    EndRun s U r 0 \u2192\n      EndRun s V r 0 \u2192\n        (\u2200 (t : Nat), s (U + r + t) 0 = s (V + r + t) 0) \u2192 \u2200 (t : Nat), t < 4 * j \u2192 s (U + r + t) 1 = s (V + r + t) 1\npos : 0 < P\nrep : \u2200 (q d : Nat), s (A + q * P + d) 0 = s (A + d) 0\ncopies : \u2200 (q : Nat), EndRun s (A + q * P) r 0\nt : Nat\nht : A + r \u2264 t\ncolor : s t 0 = false\nq : Nat := (t - (A + r)) / P\nd : Nat := (t - (A + r)) % P\ndm : q * P + d = t - (A + r)\ntime_ : A + q * P + r + d = t\nfollowing : A + (q + 1) * P + r + d = t + P\ninside : d < P\nearly : d < P - r\n\u22a2 s (t + P) 1 = s t 1",
+        "endPos": {
+          "column": 17,
+          "line": 54
+        },
+        "fileName": "W51WavePeriod.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "Tactic.unsolvedGoals",
+        "pos": {
+          "column": 12,
+          "line": 43
+        },
+        "severity": "error"
+      },
+      {
+        "caption": "",
+        "data": "unsolved goals\ns : Nat \u2192 Int \u2192 Bool\nstart : \u2200 (i : Int), s 0 i = decide (i = 0)\nupdate : Evolves s\nT A P r j : Nat\nonset : T \u2264 A\nperiodic : \u2200 (t : Nat), T \u2264 t \u2192 s (t + P) 0 = s t 0\nrun : EndRun s A r 0\nproper : r < P\ncovered : P - r \u2264 4 * j\nhorizon :\n  \u2200 (U V : Nat),\n    EndRun s U r 0 \u2192\n      EndRun s V r 0 \u2192\n        (\u2200 (t : Nat), s (U + r + t) 0 = s (V + r + t) 0) \u2192 \u2200 (t : Nat), t < 4 * j \u2192 s (U + r + t) 1 = s (V + r + t) 1\npos : 0 < P\nrep : \u2200 (q d : Nat), s (A + q * P + d) 0 = s (A + d) 0\ncopies : \u2200 (q : Nat), EndRun s (A + q * P) r 0\nobserved : \u2200 (t : Nat), A + r \u2264 t \u2192 (s (t + P) 0 || s (t + P) 1) = (s t 0 || s t 1)\n\u22a2 False",
+        "endPos": {
+          "column": 17,
+          "line": 54
+        },
+        "fileName": "W51WavePeriod.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "Tactic.unsolvedGoals",
+        "pos": {
+          "column": 88,
+          "line": 22
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51WaveSharp": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51ShieldBlackHalf'\n\nNo directory 'W51ShieldBlackHalf' or file 'W51ShieldBlackHalf.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean",
+        "endPos": null,
+        "fileName": "W51WaveSharp.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51ShieldResult": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51ShieldIteration'\n\nNo directory 'W51ShieldIteration' or file 'W51ShieldIteration.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean",
+        "endPos": null,
+        "fileName": "W51ShieldResult.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  },
+  "W51WaveSharpResult": {
+    "exit": 1,
+    "diagnostics": [
+      {
+        "caption": "",
+        "data": "unknown module prefix 'W51WaveSharp'\n\nNo directory 'W51WaveSharp' or file 'W51WaveSharp.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean",
+        "endPos": null,
+        "fileName": "W51WaveSharpResult.lean",
+        "isSilent": false,
+        "keepFullRange": false,
+        "kind": "[anonymous]",
+        "pos": {
+          "column": 0,
+          "line": 1
+        },
+        "severity": "error"
+      }
+    ],
+    "stderr": ""
+  }
+}
