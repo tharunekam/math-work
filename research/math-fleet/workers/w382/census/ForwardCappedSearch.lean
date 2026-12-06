@@ -95,6 +95,32 @@ def search (cap : Nat → Nat) (table : Nat → List (Rule width)) :
           search cap table left (point+1) (prior ||| 2^point)
             (propagate (prior ||| 2^point) (table point) banned) need))
 
+
+theorem reject_split {cap : Nat → Nat} {table : Nat → List (Rule width)}
+    {left point prior banned need : Nat}
+    (off : search cap table left (point+1) prior banned (need+1) = false)
+    (on : search cap table left (point+1) (prior ||| 2^point)
+      (propagate (prior ||| 2^point) (table point) banned) need = false) :
+    search cap table (left+1) point prior banned (need+1) = false := by
+  change (decide (need+1 ≤ cap (left+1)) &&
+    (search cap table left (point+1) prior banned (need+1) ||
+      (!banned.testBit point && search cap table left (point+1) (prior ||| 2^point)
+        (propagate (prior ||| 2^point) (table point) banned) need))) = false
+  rw [off, on]
+  simp
+
+theorem reject_blocked {cap : Nat → Nat} {table : Nat → List (Rule width)}
+    {left point prior banned need : Nat}
+    (blocked : banned.testBit point = true)
+    (off : search cap table left (point+1) prior banned (need+1) = false) :
+    search cap table (left+1) point prior banned (need+1) = false := by
+  change (decide (need+1 ≤ cap (left+1)) &&
+    (search cap table left (point+1) prior banned (need+1) ||
+      (!banned.testBit point && search cap table left (point+1) (prior ||| 2^point)
+        (propagate (prior ||| 2^point) (table point) banned) need))) = false
+  rw [off, blocked]
+  simp
+
 theorem complete {cap : Nat → Nat} {selection : Nat → Bool} {width : Nat}
     (table : Nat → List (Rule width)) (free : Free selection width)
     (bounded : ∀ start length, start+length ≤ width → count selection start length ≤ cap length)

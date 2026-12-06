@@ -8,6 +8,10 @@ on:
       - 'research/math-fleet/workers/w382/census/check_forward_caps.py'
       - 'research/math-fleet/workers/w382/census/CappedSearch.lean'
       - 'research/math-fleet/workers/w382/census/maxima-through-45.json'
+      - 'research/math-fleet/workers/w382/census/forward-shards-plan.json'
+concurrency:
+  group: w382-forward-caps-${{ github.workflow }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -68,5 +72,6 @@ jobs:
             build/*.olean
             build/forward-core.receipt.json
             build/forward-caps.progress.json
+            build/forward-parts-*.json
             build/forward-caps.receipt.json
           retention-days: 30

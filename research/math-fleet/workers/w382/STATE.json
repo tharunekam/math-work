@@ -5,7 +5,7 @@
   "worker_branch": "research/math-fleet/w382",
   "run_id": "w382-erdos142-interval90",
   "status": "IN_PROGRESS",
-  "timestamp": "2026-12-06T01:32:05Z",
+  "timestamp": "2026-12-06T01:46:16Z",
   "scope": "∀ T : Finset ℕ, T ⊆ Icc 1 90 →\n    (T : Set ℕ).IsAPOfLengthFree 4 → T.card ≤ 40",
   "target_path": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.lean",
   "prerequisite_path": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
@@ -419,6 +419,14 @@
     "original_local_prefixes": {
       "profiles": 4194304,
       "leaves": 43786218
+    },
+    "pruned_census": {
+      "receipt": "census/pruned-census21.json",
+      "profiles": 8281508,
+      "nodes": 439486349,
+      "original_nodes": 1734107459,
+      "exact_catalogue_digest_verified": true,
+      "ordinary_kernel_verified": false
     }
   },
   "all_width45_cubes": {
@@ -677,7 +685,38 @@
       "driver": "census/check_forward_caps.py",
       "windows_workflow": ".github/workflows/w382-forward-caps-windows.yml",
       "linux_workflow": ".github/workflows/w382-forward-caps-linux.yml",
-      "ordinary_kernel_verified": false
+      "ordinary_kernel_verified": false,
+      "adaptive_subdivision": {
+        "plan": "census/forward-shards-plan.json",
+        "widths": [
+          {
+            "width": 39,
+            "nodes": 57448,
+            "ground_subgoals": 11,
+            "largest_subgoal": 8720
+          },
+          {
+            "width": 41,
+            "nodes": 52980,
+            "ground_subgoals": 9,
+            "largest_subgoal": 9877
+          },
+          {
+            "width": 42,
+            "nodes": 360276,
+            "ground_subgoals": 57,
+            "largest_subgoal": 9904
+          },
+          {
+            "width": 44,
+            "nodes": 306531,
+            "ground_subgoals": 47,
+            "largest_subgoal": 9545
+          }
+        ],
+        "ordinary_kernel_verified": false,
+        "native_plans_verified": true
+      }
     },
     "kernel_completed_widths": 41,
     "partial_receipt": "checker/masked-caps-partial.json",
