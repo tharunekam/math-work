@@ -1,0 +1,7 @@
+# A limitation of partial anchor suppression
+
+Let H be an internally compatible subspace of the old binary template, and choose f with δf=t|H as in anchor-suppression/ANCHOR_SUPPRESSION.md. If H is proper and s∉H, take A=H and B=H+s for the two projections in the new lift. Their image sumset is s+H, entirely in a nonzero quotient fiber. On it the constructed graph is exactly g(x,y)=f(x+y).
+
+Every 3+1 or 1+3 parity test is zero: the graph triangle sum is δf on a direction in H and agrees with the old triple sign. Every 2+2 test is zero because opposite edges have equal difference, so their f labels cancel, including the degenerate repeated-sum case. Both parts are internally compatible by assumption. Therefore the lifted set (H×{0})∪((H+s)×{1}) is a compatible affine subspace of dimension dim H+1.
+
+This is true for every outside coset, independently of the quotient graph choices. Thus the selective-anchor construction is useful as a structural exclusion but does not directly yield a dimension-raising *Ramsey bound*: suppressing collisions on H by this mechanism moves the compatible diagonal flats outside H. The exact all-anchor affine-edge criterion and the quadratic low-defect-rank obstruction in anchor-suppression/QUADRATIC_OBSTRUCTION.md address one natural way of trying to eliminate this limitation. The asymptotic endpoint remains unresolved.
