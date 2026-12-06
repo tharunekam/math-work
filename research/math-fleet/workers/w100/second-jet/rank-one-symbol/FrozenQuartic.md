@@ -26,6 +26,24 @@ Decompose \(H=H_0+H_N\) by orthogonally projecting its cubic values onto \(\oper
 
 By *ComplexCharacteristics.md* the symbol restricted to \((V_0)_{\mathbb C}\) is injective at each nonzero complex covector, because every complex rank-one kernel cubic would be supported on \(N\) and would vanish on \(N^3\). If \(k=\dim V_0>0\), the maximal-minor argument of that paper kills the full homogeneous symbol of order \(k\). The coefficients in the present equation are constant. Repeated differentiation consequently gives \(D^k H_0=0\) at every point, with no lower-order terms. Hence \(H_0\) is a polynomial of degree at most \(k-1\). Polynomial expressions agree wherever their domains overlap, and thus give a single polynomial on any connected open domain. The normal field factors globally through the projection whenever its active fibers are connected, in particular on connected product domains. Conversely any such polynomial solution and any such normal field give a solution by addition.
 
+## Which free normal modes can occur in the derivative of an actual field
+
+The frozen operator permits arbitrary four-normal modes. For an actual \(C^1\) nonlinear quartic field its derivative has none at any point, including a rank-jump point. Fix \(p\), put \(B=C(p)\), \(J=DC(p)\), and take \(n\in N=\operatorname{rad}B\). For every \(w\in E\) and small \(t\ne0\),
+\[
+ Q_{(C(p+tw)-B)/t}(DC(p+tw))(n)=0,
+\]
+because \(Q_B(S)(n)=0\) for every tensor \(S\). Differentiability and continuity of \(DC\) imply
+\[
+ Q_{J_w}(J)(n)=0 .
+\]
+For \(w,n,n'\in N\), the three-normal identities above ensure \(J_w(n,n')\in N\). Consequently, when \(w,n\in N\), the entire last vector equation is the linear-field obstruction on the smaller Euclidean space \(N\), with jet
+\(J^N_w(n_1,n_2,n_3)=J_w(n_1,n_2,n_3)\).
+The all-dimensional W100 linear-field theorem forces \(J^N=0\). This step uses no second derivative.
+
+Combining the four-normal and three-normal conclusions gives \(J_w|_{N^3}=0\) for every \(w\in E\), even where local sections of the radical would not exist. In particular \(DC(p)\) never has rank one: if it did, the real rank-one theorem would put all four of its slots in \(N\), forcing it to vanish. For a smooth field of derivative rank at most one this gives constancy directly, and the pointwise assertion applies also when higher-rank derivatives occur nearby.
+
+[Linear-field theorem and symbolic controls](../LinearFieldZero.md)
+
 ## Finite contact with a constant, including rank changes
 
 Let a smooth solution of the nonlinear fourth equation have value \(C_*\) at \(p\), and let \(H_j(x)\) be the first nonzero homogeneous term of its Taylor expansion about this constant value. The first nonzero differentiated term of the equation is \(Q_{C_*}(DH_j)=0\). If \(j\ge k=\dim V_0\), the polynomial part of the frozen classification vanishes by homogeneity, and \(H_j\) takes values entirely in \(\operatorname{Sym}^3N^*\) and depends only on the normal variables. If \(k=0\), this already holds directly.
