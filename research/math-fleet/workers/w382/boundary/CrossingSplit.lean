@@ -110,6 +110,19 @@ theorem table_upper {k : Nat} {rows : List Entry} {s : Nat → Bool}
   · obtain ⟨p,member,ok⟩ := List.any_eq_true.mp pivot
     exact checked_pivot known free (List.mem_range.mp member) ok
 
+theorem exact_left {s : Nat → Bool} {w p k : Nat} {rows : List Entry}
+    (known : Certified k rows) (free : Free s 90) (origin : mask s 0 45 = w)
+    (early : p < 22) (hit : atPivot rows w p = true)
+    (weight : count w.testBit 0 45 + k ≤ 40) : count s 0 90 ≤ 40 := by
+  have count_eq : count s 0 45 = count (mask s 0 45).testBit 0 45 := by
+    apply FourTermInterval.GroupedMask.count_agree
+    intro i _ inside
+    simpa only [Nat.zero_add] using (mask_testBit s 0 45 i (by omega)).symm
+  have tested : atPivot rows (mask s 0 45) p = true := by rw [origin]; exact hit
+  have upper := checked_pivot known free early tested
+  rw [origin] at count_eq
+  omega
+
 theorem singleton {a k : Nat} (proof : Upper a k) : Certified k [(a,0)] := by
   intro r member
   have eq : r = (a,0) := List.mem_singleton.mp member
