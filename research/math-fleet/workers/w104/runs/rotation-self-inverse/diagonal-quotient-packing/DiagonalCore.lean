@@ -40,6 +40,7 @@ theorem cross_rectangle {F : Type*} [AddCommGroup F] (f : F → F)
   · rw [hx,hzt]
     abel
   · rw [hxt,hz]
+    abel
 
 theorem six_at_fixed_cross {F : Type*} [AddCommGroup F] (f : F → F)
     (h2 : ∀ a : F, a+a=0) (x z t r : F)
