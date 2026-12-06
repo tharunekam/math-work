@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Strict ascending order of the 22,301 and 31,109 cutoff prime lists follows structurally from their bit-index enumeration. The segmented sieve and prime-list definitions are due to @tushargupta-hy (PRs #167887, #168753 and #188865). @VestigeClub supplied the endpoint reduction for the counterexample found by Khai-Hoan Nguyen-Dang. The structural ordering proof is by @tharunekam. -/
+/-! Strict ascending order of the 22,301 and 31,110 cutoff prime lists follows structurally from their bit-index enumeration. The segmented sieve and prime-list definitions are due to @tushargupta-hy (PRs #167887, #168753 and #188865). @VestigeClub supplied the endpoint reduction for the counterexample found by Khai-Hoan Nguyen-Dang. The structural ordering proof is by @tharunekam. -/
 
 namespace W844MiddleSlice3_1
 

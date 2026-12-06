@@ -1,0 +1,9 @@
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const transform = function(source,orderProof){const start=source.indexOf("namespace W844Order\n"),end=source.indexOf("end W844Order",start);if(start<0||end<0||!source.slice(start,end).includes("def sortedB31110"))throw Error("Missing original prime order");const originalConclusion=source.slice(source.lastIndexOf("theorem OMA.solution"));let out=source.slice(0,start)+"namespace W844Order\n"+orderProof+"\ntheorem sorted31110 : (primes 31110).Pairwise (· < ·) :=\n  primes_order (by decide) (by decide)\n"+source.slice(end);let masks=0,steps=0;out=out.replace(/^theorem (PLm_eq|NLm_eq|RLm_eq|MLm_eq) : (.+) := by decide \+kernel$/gm,(_,name,ty)=>{masks++;return `private noncomputable def checked_${name} : PLift (${ty}) := ⟨by decide +kernel⟩\ntheorem ${name} : ${ty} := checked_${name}.down`});const sp=out.indexOf("namespace W844Interval4_2\n");if(sp<0)throw Error("Missing interval source");out=out.slice(0,sp)+out.slice(sp).replace(/^theorem (m\d+) : (At .+) :=\n  ([^\n]+midAdvance [^\n]+)$/gm,(_,name,ty,term)=>{steps++;return `private noncomputable def checked_${name} : PLift (${ty}) :=\n  ⟨${term}⟩\ntheorem ${name} : ${ty} := checked_${name}.down`});if(masks!==4||steps!==31||!out.endsWith(originalConclusion))throw Error("Unexpected checkpoint or mask structure");return out};
+const filename = "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H2.lean";
+const input = fs.readFileSync(path.resolve(__dirname, "../../components-partitioned/proofs", filename), "utf8");
+const structuralOrder = fs.readFileSync(path.resolve(__dirname, "order-proof.lean.inc"), "utf8");
+const expected = fs.readFileSync(path.resolve(__dirname, "proofs", filename), "utf8");
+if (expected !== transform(input, structuralOrder)) throw new Error("E4 second interval is not the exact projected source");
