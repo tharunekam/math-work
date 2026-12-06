@@ -60,10 +60,14 @@ for(const [name,pin] of Object.entries(pins)){
 }
 const shape="namespace Fleet687.Analytic\nopen Filter Topology\nopen scoped FourierTransform NNReal\n\n/-- Reflection for growth exponents of smooth dyadic exponential sums.\nThe phase is asymptotic, to every fixed derivative order and along every\nchoice of points of [1,2], to the model with derivative u^(-σ). -/\ndef FourierBProcess : Prop :=\n  let interval : Set ℝ := Set.Icc 1 2\n  let bound : ℝ≥0 → ℝ → Prop := fun α β =>\n    ∀ (N T : ℕ → ℝ) (F : ℕ → ℝ → ℝ) (a b : ℕ → ℕ),\n      (∀ i, 1 ≤ N i) → (∀ i, 1 ≤ T i) →\n      Tendsto (fun i => ‖T i‖) atTop atTop →\n      (∃ e : ℕ → ℝ, Tendsto (fun i => ‖e i - (α:ℝ)‖) atTop (𝓝 0) ∧\n        ∀ᶠ i in atTop, N i = T i ^ e i) →\n      ((∀ i, ContDiffOn ℝ ∞ (F i) interval) ∧\n        ∃ σ : ℝ, 0 < σ ∧ ∀ p : ℕ, ∀ u : ℕ → interval,\n          Tendsto (fun i =>\n            ‖iteratedDerivWithin (p+1) (F i) interval (u i) -\n              iteratedDerivWithin p (fun x : ℝ => x ^ (-σ)) interval (u i)‖)\n            atTop (𝓝 0)) →\n      (∀ i, N i ≤ (a i : ℝ) ∧ (b i : ℝ) ≤ 2 * N i) →\n      ∃ e : ℕ → ℝ, Tendsto (fun i => ‖e i - β‖) atTop (𝓝 0) ∧\n        Asymptotics.IsBigO atTop\n          (fun i => ∑ n ∈ Finset.Icc (a i) (b i),\n            (𝐞 (T i * F i ((n : ℝ) / N i)) : ℂ))\n          (fun i => T i ^ e i)\n  ∀ {α : ℝ≥0}, 0 < α → α < 1 → ∀ {B : ℝ},\n    bound (1-α) B → bound α ((α:ℝ)-1/2+B)\n\nend Fleet687.Analytic\n";
 const packet=packetFiles(sources.reduction,sources.remainder,sources.strip,sources.density,sources.zero,shape,stockConventions(sources.b).source,stockConventions(sources.critical).source);
+const parentCast = "  have x₀ : 0 < x := by exact_mod_cast (show 0 < n by omega)";
+if (packet.Reduction.split(parentCast).length !== 2 || packet.H4.split("export Ç (ŕ)").length !== 2) throw Error("unexpected source of the root elaboration repairs");
+packet.Reduction = "/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n" + packet.Reduction.replace(parentCast, "  have x₀ : 0 < x := by\n    change (0 : ℝ) < (n : ℝ)\n    exact_mod_cast (show 0 < n by omega)");
+packet.H4 = packet.H4.replace("export Ç (ŕ)", "export _root_.Fleet687.ZeroFreeRegion.Ç (ŕ)");
 const expected={
   "Reduction": {
-    "bytes": 7745,
-    "sha256": "514ac47f52ff8461454ba6dd1c4ad66776d900ca309dd19978c866e7a2dbf7a1",
+    "bytes": 8361,
+    "sha256": "7bc180ef7c9a51bdaa8c9cdb8df80011370f6d9c5b0dae8edbb66e15cc0e8490",
     "path": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean"
   },
   "H1": {
@@ -82,8 +86,8 @@ const expected={
     "path": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean"
   },
   "H4": {
-    "bytes": 471107,
-    "sha256": "f2874f8418f4fbcb75ef296fec1eb9fa0b30e5d186ff8b0cdaaf09b02d1aff7c",
+    "bytes": 471138,
+    "sha256": "ef1dc5f9bae5293386ef7ee6c2ba9754cf2073bdb621e313259c940fa1f14079",
     "path": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean"
   }
 };

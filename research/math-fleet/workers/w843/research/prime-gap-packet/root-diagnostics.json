@@ -1,0 +1,339 @@
+{
+  "upstream": {
+    "head": "3b0df696819a2563396695498eaffb48d53151aa",
+    "check": [
+      [
+        "tools/check.sh",
+        "6098833f653126b3398d5827a352e3c171291b22"
+      ],
+      [
+        "tools/lint.py",
+        "1de1860775096b64aa201a05483e73a5b8309d61"
+      ],
+      [
+        "reductions/Erdos687.erdos_687.parts.iii.R3.lean",
+        "f4a910c71de93d91c9e57afcedd98fec9236aa67"
+      ],
+      [
+        "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean",
+        "3ad861c296e3426a8c942e8afb679f5a3dd6c247"
+      ],
+      [
+        "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+        "missing"
+      ],
+      [
+        "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean",
+        "missing"
+      ],
+      [
+        "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean",
+        "missing"
+      ],
+      [
+        "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean",
+        "missing"
+      ],
+      [
+        "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean",
+        "missing"
+      ]
+    ]
+  },
+  "originals": [
+    {
+      "run": 47663945626,
+      "id": 146127571019,
+      "name": "verify",
+      "head": "5ae9eb333e873f1649c73d3d65ccaa8bb15855bf",
+      "conclusion": "failure",
+      "steps": [
+        "Run the original upstream checker in isolation"
+      ],
+      "artifacts": [
+        {
+          "id": 16004304194,
+          "name": "w843-five-eighths-stock-split-5ae9eb333e873f1649c73d3d65ccaa8bb15855bf",
+          "digest": "sha256:7c36f7bcf8fa4c75452451c2442d536dcd12e8d63bcfad548ad562d8bf843cd2",
+          "size_in_bytes": 7189
+        }
+      ],
+      "raw_log_sha256": "99abe74aaba03e228579f4c5db7baf1061bf2517a9971791edcf64b627388a72",
+      "original_results": [
+        {
+          "file": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+          "type": "reduction",
+          "problem": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2",
+          "hypotheses": [
+            "∀ᶠ n : ℕ in atTop,\n    let x : ℝ := n\n    let h := x^((5:ℝ)/8)\n    let T := x^((799:ℝ)/2128)\n    let Z : ℝ → ℂ := fun y => ∑ᶠ ρ ∈ {ρ : ℂ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ |ρ.im| ≤ T},\n      (analyticOrderNatAt riemannZeta ρ : ℂ) * (y:ℂ)^ρ / ρ\n    ‖((theta (x+h) - theta x - h : ℝ) : ℂ) + (Z (x+h) - Z x)‖ ≤ h/4",
+            "∀ᶠ n : ℕ in atTop,\n    let x : ℝ := n\n    let h := x^((5:ℝ)/8)\n    let T := x^((799:ℝ)/2128)\n    let Z : ℝ → ℂ := fun y => ∑ᶠ ρ ∈ {ρ : ℂ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ |ρ.im| ≤ T},\n      (analyticOrderNatAt riemannZeta ρ : ℂ) * (y:ℂ)^ρ / ρ\n    ‖Z (x+h) - Z x‖ ≤ h/4"
+          ],
+          "module": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.main",
+          "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1",
+          "errors": [],
+          "target": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1.H1",
+          "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean",
+          "needsReduction": "Erdos687.erdos_687.parts.iii.R3.H1.R1",
+          "verdict": "rejected",
+          "reason": "does not compile",
+          "log": "OMASubmission_1.lean:69:24: error: mod_cast has type\n  (0 : ℕ) < n\nbut is expected to have type\n  (0 : ℝ) < x\nOMA_AUDIT_c6ca7f329e5e49fe5d08ed62e06ef3a3\n'OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.main' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]"
+        }
+      ]
+    },
+    {
+      "run": 47664542465,
+      "id": 146129401936,
+      "name": "verify",
+      "head": "a90cc733e7a62ffea4b56dc7f884ac9ae8388425",
+      "conclusion": "failure",
+      "steps": [
+        "Run the original upstream checker in isolation"
+      ],
+      "artifacts": [
+        {
+          "id": 16003539943,
+          "name": "w843-five-eighths-stock-remainder-a90cc733e7a62ffea4b56dc7f884ac9ae8388425",
+          "digest": "sha256:c754407a8330e83a938a4dbe48535323a5a11a45d8a2a32504419147e30ad8d9",
+          "size_in_bytes": 40829
+        }
+      ],
+      "raw_log_sha256": "5e705b522bf472832682f6c80b6512f00f711336a47c4e6ee2cf628b6b56e601",
+      "original_results": [
+        {
+          "file": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean",
+          "type": "step",
+          "problem": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.solution",
+          "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2",
+          "errors": [],
+          "target": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H1",
+          "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+          "needsReduction": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2",
+          "verdict": "fault",
+          "reason": "could not build imported module OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2",
+          "log": "lowing one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nerror: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:69:24: mod_cast has type\n  (0 : ℕ) < n\nbut is expected to have type\n  (0 : ℝ) < x\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2\nerror: build failed"
+        }
+      ]
+    },
+    {
+      "run": 47665189870,
+      "id": 146131446008,
+      "name": "verify",
+      "head": "343373b85f6bece225f6249f90507d313a399f2c",
+      "conclusion": "failure",
+      "steps": [
+        "Run the original upstream checker in isolation"
+      ],
+      "artifacts": [
+        {
+          "id": 16004441567,
+          "name": "w843-five-eighths-stock-zero-strip-343373b85f6bece225f6249f90507d313a399f2c",
+          "digest": "sha256:5857b345e24f0b4a514cf63f5b8f3dc06f00ea906354e2ae72a30545064b67b5",
+          "size_in_bytes": 90763
+        }
+      ],
+      "raw_log_sha256": "013195363e36de5a960a2188dcdba58305f72e97f54b362a3962c155e88683f3",
+      "original_results": [
+        {
+          "file": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.R1.lean",
+          "type": "reduction",
+          "problem": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.R1",
+          "hypotheses": [
+            "∀ K:ℝ,∃ afb:ℝ,∀ ρ:ℂ,riemannZeta ρ=0 → 0<ρ.re → afb ≤ |ρ.im| → \n    ρ.re ≤ 1-K*Real.log (Real.log |ρ.im|)/Real.log |ρ.im|",
+            "∃ B C : ℝ, ∀ σ T : ℝ, 2 ≤ T →\n    (∑ᶠ ρ ∈ {ρ : ℂ | riemannZeta ρ = 0 ∧ σ ≤ ρ.re ∧ 0 < ρ.re ∧ |ρ.im| ≤ T},\n      (analyticOrderNatAt riemannZeta ρ : ℝ)) ≤ C*T^(((133:ℝ)/50)*(1-σ))*Real.log T^B"
+          ],
+          "module": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2_H2_R1",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2_H2_R1.main",
+          "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2",
+          "errors": [],
+          "target": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.H2",
+          "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean",
+          "needsReduction": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2",
+          "verdict": "fault",
+          "reason": "could not build imported module OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2",
+          "log": "lowing one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nerror: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:69:24: mod_cast has type\n  (0 : ℕ) < n\nbut is expected to have type\n  (0 : ℝ) < x\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2\nerror: build failed"
+        },
+        {
+          "file": "proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.R1.H1.lean",
+          "type": "step",
+          "problem": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.R1.H1",
+          "ok": true,
+          "kind": "open",
+          "polarity": "proof",
+          "theorem": "OMA.solution",
+          "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2_H2_R1",
+          "errors": [],
+          "target": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2_H2_R1.H1",
+          "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.R1.lean",
+          "needsReduction": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.R1",
+          "verdict": "fault",
+          "reason": "could not build imported module OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2_H2_R1",
+          "log": "lowing one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nerror: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:69:24: mod_cast has type\n  (0 : ℕ) < n\nbut is expected to have type\n  (0 : ℝ) < x\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nwarning: OMAReductions/R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2.lean:1:0: The copyright header is incorrect. Please copy and paste the following one:\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nNote: This linter can be disabled with `set_option linter.style.copyright.formalConjectures false`\nerror: Lean exited with code 1\nSome required targets logged failures:\n- OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R2\nerror: build failed"
+        }
+      ]
+    },
+    {
+      "run": 47667381140,
+      "id": 146138365197,
+      "name": "verify",
+      "head": "defb33bde4e005d2d50016bd0ac6c701b1b26f56",
+      "conclusion": "failure",
+      "steps": [
+        "Kernel-check both independent transfer theorems and every exported axiom report"
+      ],
+      "artifacts": [
+        {
+          "id": 16004988933,
+          "name": "w843-critical-density-transfers-defb33bde4e005d2d50016bd0ac6c701b1b26f56",
+          "digest": "sha256:8e243be9732db23f0f144d8ed1de4b0e8c98d699e296bd9c8ea748d62179390e",
+          "size_in_bytes": 5886
+        }
+      ],
+      "raw_log_sha256": "b3a5fd7776fbe3b58b12a245261623438f7345ce11433cb42a013e433475bb9b",
+      "original_results": [
+        {
+          "module": "CriticalTransfer",
+          "kernel": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "worker": "defb33bde4e005d2d50016bd0ac6c701b1b26f56",
+          "argv": [
+            "lean",
+            "-j1",
+            "--root=/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/research/analytic-transfers",
+            "-o",
+            "/home/runner/work/math-work/math-work/result/CriticalTransfer.olean",
+            "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/research/analytic-transfers/CriticalTransfer.lean"
+          ],
+          "seconds": 111.968,
+          "source_sha256": "6e2ea2e85edccb0e7e1b753bbcabbb1033056176e8f788a7ba41116d8458fc04",
+          "stdout_sha256": "25cc9785c9966ef75a2d86fd9becfaa02ceb7a35adfd1702cfd2689be6f68b70",
+          "exit": 0,
+          "object_sha256": "614f92276603a881606ac5181bad0b45f4050838695eb9af903668a49899951a",
+          "axioms": {
+            "É.w843_dirichlet": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "É.w843_truncated_zeta": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "É.w843_zeta_log_bound": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ],
+            "É.w843_critical_33_200": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "accepted": true
+        },
+        {
+          "module": "DensityTransfer",
+          "kernel": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "worker": "defb33bde4e005d2d50016bd0ac6c701b1b26f56",
+          "argv": [
+            "lean",
+            "-j1",
+            "--root=/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/research/analytic-transfers",
+            "-o",
+            "/home/runner/work/math-work/math-work/result/DensityTransfer.olean",
+            "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/research/analytic-transfers/DensityTransfer.lean"
+          ],
+          "seconds": 330.685,
+          "source_sha256": "fde2f7913e8b3d736368e5772c93c6bb46f74d954511d052be3746ee9d659d7f",
+          "stdout_sha256": "448940d8492b10a581c9797ba127ca218d9f564e91e908ee274ee0b866fc31df",
+          "exit": 1,
+          "object_sha256": null,
+          "axioms": {
+            "É.w843_density_exact": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext",
+              "sorryAx"
+            ]
+          },
+          "accepted": false
+        }
+      ]
+    }
+  ],
+  "source_recovery": {
+    "Reduction": "7bc180ef7c9a51bdaa8c9cdb8df80011370f6d9c5b0dae8edbb66e15cc0e8490",
+    "H1": "f26e81a4551b3437d0d2be0795a4102aea47351296870687779a86dfc42eee02",
+    "H2": "d3bb42ef21d02ec7fd5491c52be86ac1fb051a86bc578c389912593634d3a54c",
+    "H3": "fef25ef2e76203b7ce27707c3051c38a8b9fc690ee87a01edfcc5e42313a0116",
+    "H4": "ef1dc5f9bae5293386ef7ee6c2ba9754cf2073bdb621e313259c940fa1f14079"
+  },
+  "accepted_critical_exports": {
+    "module": "CriticalTransfer",
+    "kernel": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "worker": "defb33bde4e005d2d50016bd0ac6c701b1b26f56",
+    "argv": [
+      "lean",
+      "-j1",
+      "--root=/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/research/analytic-transfers",
+      "-o",
+      "/home/runner/work/math-work/math-work/result/CriticalTransfer.olean",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w843/research/analytic-transfers/CriticalTransfer.lean"
+    ],
+    "seconds": 111.968,
+    "source_sha256": "6e2ea2e85edccb0e7e1b753bbcabbb1033056176e8f788a7ba41116d8458fc04",
+    "stdout_sha256": "25cc9785c9966ef75a2d86fd9becfaa02ceb7a35adfd1702cfd2689be6f68b70",
+    "exit": 0,
+    "object_sha256": "614f92276603a881606ac5181bad0b45f4050838695eb9af903668a49899951a",
+    "axioms": {
+      "É.w843_dirichlet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "É.w843_truncated_zeta": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "É.w843_zeta_log_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "É.w843_critical_33_200": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "accepted": true
+  },
+  "repairs": [
+    "Expose the underlying natural cast before exact_mod_cast in the root reduction, and add the Formal Conjectures copyright header requested by its build linter.",
+    "Resolve the regularized-zeta equality directly at the namespace that contains its canonical proof in H4. In the independent density module, derive the identical equality from riemannZeta_eq_inv_sub_mul.",
+    "The original checker must still evaluate the corrected reduction and every candidate child."
+  ],
+  "independent_review": {
+    "reviewer": "W402",
+    "input_blob": "4812d3e44709da82754bcde56b85bd1700fdf9a1",
+    "observations": [
+      "Only a blank line separates the complete zero-free and density namespaces. The sixty-nine global opens and options in the former lie in the common 232-line prefix.",
+      "The retained second section has its matching terminator. The deterministic reconstruction preserves the two different symbols exported from Ç, qualified in the corrected source. The sole qualified Ingham footer reference is the density theorem."
+    ],
+    "checked_shared_declarations": 66
+  },
+  "checker_state": "PENDING",
+  "public_submission": false
+}

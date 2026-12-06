@@ -1,3 +1,18 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
 import OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1
 import Mathlib
 
@@ -124,7 +139,9 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos687_erdos_687_parts_iii_R3
   let z : ℂ := Z (x+h) - Z x
   change ‖(d:ℂ)+z‖ ≤ h/4 at hr
   change ‖z‖ ≤ h/4 at hz
-  have x₀ : 0 < x := by exact_mod_cast (show 0 < n by omega)
+  have x₀ : 0 < x := by
+    change (0 : ℝ) < (n : ℝ)
+    exact_mod_cast (show 0 < n by omega)
   have h₀ : 0 < h := Real.rpow_pos_of_pos x₀ _
   have err : |d| ≤ h/2 := by
     calc

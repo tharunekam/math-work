@@ -52,6 +52,32 @@ jobs:
           destination="$PWD/result"
           cd formal
           lake env python3 -I "$roots/check.py" "$roots" "$destination"
+      - name: Obtain the independent geodesic lemma from its immutable worker
+        if: always()
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: graph
+          ref: 734bcc5aab4d0fc98a76babc005596046f220cba
+          sparse-checkout: |
+            research/math-fleet/workers/w402/edge-minimal/EdgeMinimal.lean
+            research/math-fleet/workers/w402/geodesic/GeodesicTight.lean
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Check the fixed adjacent-edge theorem on every shortest marked walk
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          root="$PWD/graph/research/math-fleet/workers/w402"
+          dest="$PWD/result"
+          mkdir -p "$RUNNER_TEMP/geodesic"
+          cp "$root/edge-minimal/EdgeMinimal.lean" "$root/geodesic/GeodesicTight.lean" "$RUNNER_TEMP/geodesic/"
+          cd "$RUNNER_TEMP/geodesic"
+          printf '%s  %s\n' 03c0d32cc9fc33a861c7e72a68372bea07681ff37e4a71e6e13375fbbc975bc5 EdgeMinimal.lean 068f6121b1e3374b5543554b2e8fdf6761c2ebee0f4f05e91a74bc198ab0e943 GeodesicTight.lean | sha256sum --check
+          cd "$GITHUB_WORKSPACE/formal"
+          lake env python3 -I "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w843/research/analytic-transfers/geodesic.py" "$RUNNER_TEMP/geodesic" "$dest"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -8415,7 +8415,7 @@ lemma ᾕ {s:ℂ} (E:3/2 ≤ s.re):1/3 ≤ ‖Î s‖:=by
  nlinarith[ċ (Î s)]
 lemma 𝖏 {ρ:ℂ} (b:ρ≠1):AnalyticAt ℂ Î ρ:=
  s5 ρ b
-export Ç (ŕ)
+export _root_.Fleet687.ZeroFreeRegion.Ç (ŕ)
 lemma Ό {ρ:ℂ} (j:ρ≠1):
   Õ Ð ρ=Õ Î ρ:=by
  have k:Ð =ᶠ[𝓝 ρ] (λ s ↦ s-1)*Î:=by
