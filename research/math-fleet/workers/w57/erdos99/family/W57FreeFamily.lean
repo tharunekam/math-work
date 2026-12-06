@@ -29,7 +29,7 @@ private theorem move_fixed {A : Finset ℝ²} {r : ℝ} (u : Choices A r)
 private theorem move_close {A : Finset ℝ²} {r : ℝ} (hr : 0 < r) (u : Choices A r)
     (p : ℝ²) : dist (move A u p) p < r := by
   by_cases h : p ∈ A \ skeleton A
-  · simpa only [move, dif_pos h] using (u ⟨p,h⟩).property
+  · simpa only [move, dif_pos h] using Metric.mem_ball.mp (u ⟨p,h⟩).property
   · simpa [move,h] using hr
 
 /-- Equality of the unlabeled output sets determines every choice of site.

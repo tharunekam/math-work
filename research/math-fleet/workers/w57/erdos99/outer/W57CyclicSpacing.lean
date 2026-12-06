@@ -11,7 +11,10 @@ noncomputable def gap {n : ℕ} (a : Fin (n + 1) → ℝ) (i : Fin (n + 1)) : �
 theorem sum_gap {n : ℕ} (a : Fin (n + 1) → ℝ) :
     ∑ i, gap a i = 2 * Real.pi := by
   classical
-  simp [gap, Finset.sum_add_distrib, Finset.sum_sub_distrib, Equiv.sum_comp]
+  have hrotate : (∑ i : Fin (n + 1), a (finRotate (n + 1) i)) = ∑ i, a i :=
+    Equiv.sum_comp (finRotate (n + 1)) a
+  simp only [gap, Finset.sum_add_distrib, Finset.sum_sub_distrib, hrotate, sub_self, zero_add]
+  simp
 
 /-- One pair of cyclically consecutive angular gaps has at most the mean sum.
 The algebraic estimate itself works for any sequence of real lifts. -/
@@ -136,3 +139,5 @@ theorem exists_short_chords (P : Finset ℂ) {D : ℝ} (hD : 0 ≤ D) (hsize : 3
     nlinarith only [h]
 
 end W57.CyclicSpacing
+
+#print axioms W57.CyclicSpacing.exists_short_chords

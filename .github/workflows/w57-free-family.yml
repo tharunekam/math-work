@@ -7,6 +7,10 @@ on:
       - '.github/workflows/w57-free-family.yml'
       - 'research/math-fleet/workers/w57/erdos99/family/**'
 
+concurrency:
+  group: w57-free-family-worker-w57
+  cancel-in-progress: false
+
 permissions:
   contents: read
 

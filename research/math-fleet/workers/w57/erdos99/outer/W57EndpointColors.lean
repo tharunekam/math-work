@@ -52,7 +52,7 @@ theorem mem_increments_iff {k : ℕ} {C : Finset ℝ²} {label : ℝ² → Fin k
 noncomputable def alphabet {k : ℕ} (C : Finset ℝ²) (label : ℝ² → Fin k) (R : ℝ) : Finset ℂ :=
   ((increments C label R) ×ˢ (increments C label R)).image (fun u => u.1-u.2)
 
-private theorem close_increment_data {k : ℕ} {C : Finset ℝ²} {label : ℝ² → Fin k}
+theorem close_increment_data {k : ℕ} {C : Finset ℝ²} {label : ℝ² → Fin k}
     {z w : ℂ} {R : ℝ} (hz : z ∈ vectors C) (hw : w ∈ vectors C)
     (he : color C label z = color C label w) (hclose : dist z w ≤ R) :
     let p := endpoints C z

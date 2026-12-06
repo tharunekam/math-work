@@ -1,0 +1,318 @@
+- navigation:
+  - combobox:
+    - text: MathlibDemo
+    - option "Latest Mathlib with Lean v4.37.0-rc2" [selected]
+    - option "Latest Release (v4.37.0-rc2 with mathlib, cslib)"
+    - option "Stable Release (v4.36.0 with mathlib, cslib)"
+    - option "Nightly Testing (2026-12-05 without mathlib)"
+    - option "Lean v4.28.1 with mathlib"
+    - option "Lean v4.36.0 with Verso"
+  - button "Examples":
+    - text: Examples
+  - button "Load":
+    - text: Load
+  - button "Can I Trust This Proof?":
+    - text: Can I Trust This Proof?
+  - button:
+- code:
+  - generic: "1"
+  - generic: "2"
+  - generic: "3"
+  - generic: "4"
+  - generic: "5"
+  - generic: "6"
+  - generic: "7"
+  - generic: "8"
+  - generic: "9"
+  - generic: "10"
+  - generic: "11"
+  - generic: "12"
+  - generic: "13"
+  - generic: "14"
+  - generic: "15"
+  - generic: "16"
+  - generic: "17"
+  - generic: "18"
+  - generic: "19"
+  - generic: "20"
+  - generic: "21"
+  - generic: "22"
+  - generic: "23"
+  - generic: "24"
+  - generic: "25"
+  - generic: "26"
+  - generic: "27"
+  - generic: "28"
+  - generic: "29"
+  - generic: "30"
+  - generic: "31"
+  - generic: "32"
+  - generic: "33"
+  - generic: "34"
+  - generic: "35"
+  - generic: "36"
+  - generic: "37"
+  - generic: "38"
+  - generic: "39"
+  - generic: "40"
+  - generic: "41"
+  - generic: "42"
+  - generic: "43"
+  - generic: "44"
+  - generic: import Mathlib
+  - generic: namespace W57.Circumcircle
+  - generic: /-- The signed determinant of two planar vectors in complex coordinates. -/
+  - generic: "noncomputable def det (p q : ℂ) : ℝ := p.re * q.im - p.im * q.re"
+  - generic: "private theorem coordinate_identity (a b x y s t : ℝ)"
+  - generic: "(hw : (a + x) ^ 2 + (b + y) ^ 2 = a ^ 2 + b ^ 2)"
+  - generic: "(hv : (a + s) ^ 2 + (b + t) ^ 2 = a ^ 2 + b ^ 2) :"
+  - generic: 4 * (a ^ 2 + b ^ 2) * (x * t - y * s) ^ 2 =
+  - generic: (x ^ 2 + y ^ 2) * ((x - s) ^ 2 + (y - t) ^ 2) * (s ^ 2 + t ^ 2) := by
+  - generic: "have hx : (x ^ 2 + y ^ 2) * t - (s ^ 2 + t ^ 2) * y ="
+  - generic: "-2 * a * (x * t - y * s) := by"
+  - generic: linear_combination t * hw - y * hv
+  - generic: "have hy : x * (s ^ 2 + t ^ 2) - s * (x ^ 2 + y ^ 2) ="
+  - generic: "-2 * b * (x * t - y * s) := by"
+  - generic: linear_combination x * hv - s * hw
+  - generic: calc
+  - generic: _ = (-2 * a * (x * t - y * s)) ^ 2 + (-2 * b * (x * t - y * s)) ^ 2 := by ring
+  - generic: _ = ((x ^ 2 + y ^ 2) * t - (s ^ 2 + t ^ 2) * y) ^ 2 +
+  - generic: (x * (s ^ 2 + t ^ 2) - s * (x ^ 2 + y ^ 2)) ^ 2 := by rw [hx, hy]
+  - generic: _ = _ := by ring
+  - generic: "private theorem norm_sq_coords (z : ℂ) : ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2 := by"
+  - generic: rw [Complex.sq_norm, Complex.normSq_apply]
+  - generic: ring
+  - generic: "private theorem dist_sq_coords (z w : ℂ) :"
+  - generic: dist z w ^ 2 = (z.re - w.re) ^ 2 + (z.im - w.im) ^ 2 := by
+  - generic: rw [Complex.dist_eq_re_im, Real.sq_sqrt (by positivity)]
+  - generic: /-- The product of the three chord lengths equals twice the radius times the
+  - generic: absolute determinant. The identity also allows coincident points. -/
+  - generic: "theorem chord_product {z w v : ℂ} (hw : ‖w‖ = ‖z‖) (hv : ‖v‖ = ‖z‖) :"
+  - generic: 2 * ‖z‖ * |det (w - z) (v - z)| = dist z w * dist w v * dist v z := by
+  - generic: "have hw' : w.re ^ 2 + w.im ^ 2 = z.re ^ 2 + z.im ^ 2 := by"
+  - generic: rw [← norm_sq_coords w, ← norm_sq_coords z, hw]
+  - generic: "have hv' : v.re ^ 2 + v.im ^ 2 = z.re ^ 2 + z.im ^ 2 := by"
+  - generic: rw [← norm_sq_coords v, ← norm_sq_coords z, hv]
+  - generic: have hcoords := coordinate_identity z.re z.im (w.re - z.re) (w.im - z.im)
+  - generic: (v.re - z.re) (v.im - z.im)
+  - textbox "Editor content;Press Alt+F1 for Accessibility Options.": "import Mathlib namespace W57.Circumcircle /-- The signed determinant of two planar vectors in complex coordinates. -/ noncomputable def det (p q : ℂ) : ℝ := p.re * q.im - p.im * q.re private theorem coordinate_identity (a b x y s t : ℝ)"
+- iframe [active]:
+  - generic "MathlibDemo.lean:1:0   ":
+    - text: MathlibDemo.lean:1:0
+    - generic "Updating ...": 
+    - generic "Pin state to top": 
+    - generic "Pause state": 
+  - generic: 
+  - text:  No info found.
+  - generic "All Messages (  14  14)  " [active]:
+    - text: All Messages (
+    - generic: 
+    - text: "14"
+    - generic: 
+    - text: 14)
+    - generic "Sort by message location": 
+    - generic "Pause 'All Messages'": 
+  - generic "MathlibDemo.lean:45:28 ":
+    - text: MathlibDemo.lean:45:28
+    - generic "Go to source location of message": 
+  - generic: "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  - generic "MathlibDemo.lean:45:28 ":
+    - text: MathlibDemo.lean:45:28
+    - generic "Go to source location of message": 
+  - generic: "Unused tactic linter: `<;>` can be replaced with `;`. Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+  - generic "MathlibDemo.lean:45:62 ":
+    - text: MathlibDemo.lean:45:62
+    - generic "Go to source location of message": 
+  - generic: "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  - generic "MathlibDemo.lean:45:62 ":
+    - text: MathlibDemo.lean:45:62
+    - generic "Go to source location of message": 
+  - generic: "Unused tactic linter: `<;>` can be replaced with `;`. Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+  - generic "MathlibDemo.lean:102:0 ":
+    - text: MathlibDemo.lean:102:0
+    - generic "Go to source location of message": 
+  - text: "'W57.Circumcircle.chord_product' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:103:0 ":
+    - text: MathlibDemo.lean:103:0
+    - generic "Go to source location of message": 
+  - text: "'W57.Circumcircle.radius_le_of_chord_bounds' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:210:0 ":
+    - text: MathlibDemo.lean:210:0
+    - generic "Go to source location of message": 
+  - text: "'W57.ArcBuckets.exists_close_triple' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:221:45 ":
+    - text: MathlibDemo.lean:221:45
+    - generic "Go to source location of message": 
+  - generic: "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  - generic "MathlibDemo.lean:221:45 ":
+    - text: MathlibDemo.lean:221:45
+    - generic "Go to source location of message": 
+  - generic: "Unused tactic linter: `<;>` can be replaced with `;`. Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+  - generic "MathlibDemo.lean:221:49 ":
+    - text: MathlibDemo.lean:221:49
+    - generic "Go to source location of message": 
+  - generic: "Unused tactic linter: `push_cast` does not change the goal. Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+  - generic "MathlibDemo.lean:221:59 ":
+    - text: MathlibDemo.lean:221:59
+    - generic "Go to source location of message": 
+  - generic: "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  - generic "MathlibDemo.lean:221:59 ":
+    - text: MathlibDemo.lean:221:59
+    - generic "Go to source location of message": 
+  - generic: "Unused tactic linter: `<;>` can be replaced with `;`. Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+  - generic "MathlibDemo.lean:275:0 ":
+    - text: MathlibDemo.lean:275:0
+    - generic "Go to source location of message": 
+  - text: "'W57.Circumcircle.lattice_triangle_det_gap' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:414:0 ":
+    - text: MathlibDemo.lean:414:0
+    - generic "Go to source location of message": 
+  - text: "'W57.SharpBuckets.lattice_radius_lt' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:533:25 ":
+    - text: MathlibDemo.lean:533:25
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: if_pos
+  - text: "` has been deprecated: Use `"
+  - generic: ite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": if_posite_eq_left
+  - generic "MathlibDemo.lean:537:25 ":
+    - text: MathlibDemo.lean:537:25
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: if_neg
+  - text: "` has been deprecated: Use `"
+  - generic: ite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": if_negite_eq_right
+  - generic "MathlibDemo.lean:558:0 ":
+    - text: MathlibDemo.lean:558:0
+    - generic "Go to source location of message": 
+  - text: "'W57.CyclicSpacing.exists_short_chords' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:632:0 ":
+    - text: MathlibDemo.lean:632:0
+    - generic "Go to source location of message": 
+  - text: "'W57.CyclicSpacing.lattice_radius_le_35' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:646:35 ":
+    - text: MathlibDemo.lean:646:35
+    - generic "Go to source location of message": 
+  - generic: "Variable name `hD` is not explicitly referenced. Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning: [apply] _hD Note: This linter can be disabled with `set_option linter.unusedVariables false`"
+  - generic "MathlibDemo.lean:761:0 ":
+    - text: MathlibDemo.lean:761:0
+    - generic "Go to source location of message": 
+  - text: "'W57.TubeProjection.strip_of_step' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:859:0 ":
+    - text: MathlibDemo.lean:859:0
+    - generic "Go to source location of message": 
+  - text: "'W57.TubeProjection.approximate_starts_card' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:918:36 ":
+    - text: MathlibDemo.lean:918:36
+    - generic "Go to source location of message": 
+  - generic: "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  - generic "MathlibDemo.lean:918:36 ":
+    - text: MathlibDemo.lean:918:36
+    - generic "Go to source location of message": 
+  - generic: "Unused tactic linter: `<;>` can be replaced with `;`. Note: This linter can be disabled with `set_option linter.unusedTactic false`"
+  - generic "MathlibDemo.lean:922:0 ":
+    - text: MathlibDemo.lean:922:0
+    - generic "Go to source location of message": 
+  - text: "'W57.TubeProjection.finite_steps_card_le' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:1029:0 ":
+    - text: MathlibDemo.lean:1029:0
+    - generic "Go to source location of message": 
+  - text: "'W57.LocalDifferences.biUnion_shortDifferences_card' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:1101:0 ":
+    - text: MathlibDemo.lean:1101:0
+    - generic "Go to source location of message": 
+  - text: "'W57.ColoredArcs.exists_close_pair' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:1142:0 ":
+    - text: MathlibDemo.lean:1142:0
+    - generic "Go to source location of message": 
+  - text: "'W57.ColoredArcs.card_le_of_approx_alphabet' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "MathlibDemo.lean:1144:0 ":
+    - text: MathlibDemo.lean:1144:0
+    - generic "Go to source location of message": 
+  - generic: "\"4.37.0-rc2\""
+  - button "Restart File":
+    - generic: Restart File
+- alert
+- alert

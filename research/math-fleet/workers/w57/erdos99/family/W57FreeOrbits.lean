@@ -62,7 +62,7 @@ theorem eventually_avoids_congruence_list :
   obtain ⟨w,hw,hbad⟩ := radial_target hne hr bad
   let u : Choices B r := fun q => ⟨if (q : ℝ²) = p then w else q.val, by
     by_cases h : (q : ℝ²) = p
-    · simpa only [if_pos h, Metric.mem_ball, h] using hw
+    · simpa [h, Metric.mem_ball] using hw
     · simpa [h,Metric.mem_ball] using hr⟩
   have hmove : move B u p = w := by simp [move,hp,u]
   have hanchor : move B u a = a := by simp [move,hap]

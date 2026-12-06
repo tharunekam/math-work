@@ -6,27 +6,6 @@ open scoped Classical InnerProductSpace
 
 namespace W57.DiameterVectors
 
-/-- The oriented diameter vectors are themselves a unit-separated set
-whenever the original sites are unit-separated. -/
-theorem unit_separated_displacements {A : Finset ℝ²} (hA : Erdos99.HasMinDist1 A)
-    {p q r s : ℝ²} (hp : p ∈ A) (hq : q ∈ A) (hr : r ∈ A) (hs : s ∈ A)
-    (hpq : dist p q = diam (A : Set ℝ²)) (hrs : dist r s = diam (A : Set ℝ²))
-    (hdiff : p - q ≠ r - s) : 1 ≤ dist (p - q) (r - s) := by
-  have hps : dist p s ≤ dist p q := by
-    rw [hpq]
-    exact dist_le_diam_of_mem A.finite_toSet.isBounded hp hs
-  have hrq : dist r q ≤ dist r s := by
-    rw [hrs]
-    exact dist_le_diam_of_mem A.finite_toSet.isBounded hr hq
-  obtain ⟨hstart,hend⟩ := endpoint_distances_le hps hrq
-  rw [dist_eq_norm]
-  by_cases he : p = r
-  · have hqs : q ≠ s := by
-      intro he'
-      exact hdiff (congrArg₂ (· - ·) he he')
-    exact (hA.1 q hq s hs hqs).trans hend
-  · exact (hA.1 p hp r hr he).trans hstart
-
 #print axioms endpoint_distances_le
 #print axioms unit_separated_displacements
 

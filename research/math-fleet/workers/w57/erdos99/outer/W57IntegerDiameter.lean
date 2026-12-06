@@ -69,3 +69,5 @@ theorem lattice_radius_le_35 (P : Finset ℂ) (k : ℕ) {D : ℝ} {o s t : ℂ}
   nlinarith only [hlow, hbound, hpi]
 
 end W57.CyclicSpacing
+
+#print axioms W57.CyclicSpacing.lattice_radius_le_35
