@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w843-sharp-nine.yml'
       - 'research/math-fleet/workers/w843/late-primes/admissible-components/diameter/nine/check.py'
       - 'research/math-fleet/workers/w843/late-primes/admissible-components/diameter/ten/**'
+      - 'research/math-fleet/workers/w843/late-primes/admissible-components/witness-rows/**'
   workflow_dispatch:
     inputs:
       gap:
@@ -19,8 +20,12 @@ jobs:
   kernel:
     runs-on: windows-2022
     timeout-minutes: 175
+    strategy:
+      fail-fast: false
+      matrix:
+        gap: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('[{0}]', inputs.gap)) || fromJSON('[9,10]') }}
     env:
-      COMPONENT_GAP: ${{ github.event.inputs.gap || '10' }}
+      COMPONENT_GAP: ${{ matrix.gap }}
     steps:
       - name: Preserve exact source line endings
         shell: pwsh
