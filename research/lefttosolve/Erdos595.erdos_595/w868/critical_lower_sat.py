@@ -1,6 +1,6 @@
 """Rebuild the 52 finite SAT instances in the census-independent 28-edge check.
 
-Install python-sat==1.9.dev26. Run with an output directory and optional
+Run with Python 3.11 or later, an output directory, and optional
 --case NAME. The finite maps file is data: every one of its rows supplies the
 clause that this candidate vertex four-colouring has a monochromatic edge.
 """
@@ -11,8 +11,64 @@ import json
 from itertools import combinations, combinations_with_replacement, product
 from pathlib import Path
 
-from pysat.card import CardEnc, EncType
-from pysat.formula import CNF, IDPool
+class IDPool:
+    def __init__(self):
+        self.top = 0
+        self.names = {}
+
+    def id(self, name=None):
+        if name is not None and name in self.names:
+            return self.names[name]
+        self.top += 1
+        if name is not None:
+            self.names[name] = self.top
+        return self.top
+
+
+class CNF(list):
+    def to_file(self, name):
+        nv = max((abs(x) for row in self for x in row), default=0)
+        with Path(name).open('w') as out:
+            out.write(f'p cnf {nv} {len(self)}\n')
+            for row in self:
+                out.write(' '.join(map(str, row)) + ' 0\n')
+
+
+def bounded(clauses, pool, literals, limit, lower):
+    if lower:
+        if limit == 1:
+            clauses.append(literals)
+            return
+        if limit == len(literals):
+            clauses.extend([[x] for x in literals])
+            return
+        literals, limit = [-x for x in literals], len(literals) - limit
+    if limit == len(literals) - 1:
+        clauses.append([-x for x in literals])
+        return
+    if limit == 0:
+        clauses.extend([[-x] for x in literals])
+        return
+    thresholds = {}
+
+    def threshold(level, column):
+        # At least `level` input literals among the first level+column−1 are true.
+        index = (level, column)
+        if index not in thresholds:
+            thresholds[index] = pool.id()
+        return thresholds[index]
+
+    for j in range(len(literals) - limit):
+        clauses.append([-literals[j], threshold(1, j + 1)])
+        for r in range(1, limit):
+            prefix = threshold(r, j + 1)
+            if j < len(literals) - limit - 1:
+                clauses.append([-prefix, threshold(r, j + 2)])
+            clauses.append([-literals[j + r], -prefix, threshold(r + 1, j + 1)])
+        reached = threshold(limit, j + 1)
+        if j < len(literals) - limit - 1:
+            clauses.append([-reached, threshold(limit, j + 2)])
+        clauses.append([-literals[j + limit], -reached])
 
 
 def shapes():
@@ -37,8 +93,7 @@ def enforce_count(cnf, pool, fixed, variables, bound, lower):
     if (lower and bound > len(free)) or (not lower and bound < 0):
         cnf.append([])
     elif (lower and bound > 0) or (not lower and bound < len(free)):
-        encode = CardEnc.atleast if lower else CardEnc.atmost
-        cnf.extend(encode(free, bound=bound, vpool=pool, encoding=EncType.seqcounter))
+        bounded(cnf, pool, free, bound, lower)
 
 
 def encode(n, groups, maps):
