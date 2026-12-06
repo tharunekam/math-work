@@ -73,6 +73,19 @@ jobs:
         run: |
           set -euo pipefail
           python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/cascade W51WallFullFibre
+      - name: Replay the independent one-, two-, and three-step full image censuses
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node "$FOLDER/../research/forced-half/audit_k_step_images.mjs" > spatial-results/k-step-census.json
+          python -c 'import json,os; from pathlib import Path; assert json.load(open("spatial-results/k-step-census.json")) == json.load(open(Path(os.environ["FOLDER"]).parent/"research/forced-half/k-step-image-counts.json"))'
+      - name: Check the finite output coding, arbitrary widths and uniform dyadic density
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/limit W51WallImageLimit
       - name: Compile the inverse automaton and exact image counts
         if: ${{ !cancelled() }}
         shell: bash
