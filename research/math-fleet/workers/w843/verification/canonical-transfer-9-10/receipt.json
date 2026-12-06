@@ -1,0 +1,429 @@
+{
+  "status": "PINNED_KERNEL_ACCEPTED",
+  "run": 47697568090,
+  "job": 146233945549,
+  "finished": "2026-12-06T23:26:02Z",
+  "original_artifact": 16015890875,
+  "original_bytes": 1355433,
+  "original_sha256": "1e14d7c1bf6c39ebcfa7f659b0187a4cc710545139fa4e0874372bea619796d3",
+  "runtime": {
+    "worker": "c25b59688dd6147f5de10244e0d3989dbf64e756",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "asset": {
+      "name": "lean-4.33.1-windows.zip",
+      "id": 523687460,
+      "bytes": 842456015,
+      "sha256": "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d",
+      "url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip"
+    },
+    "compiler_sha256": "af49bacfabaa1fea71332ca0feae0fa1a60912219d5902291adc79f905bffb8d"
+  },
+  "stock_environment_commands": {
+    "canonical-import": {
+      "command": [
+        "D:\\a\\_temp\\w843-lean-47697568090\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "build",
+        "FormalConjectures/ErdosProblems/687.lean"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal",
+      "seconds": 375.281,
+      "exit": 0,
+      "log_sha256": "50b19deeea34e6ae2d51ed1b4999caca8771951745e4848dc9ec28abfca7874a"
+    },
+    "mathlib-cache": {
+      "command": [
+        "D:\\a\\_temp\\w843-lean-47697568090\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "exe",
+        "cache",
+        "get"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal",
+      "seconds": 149.047,
+      "exit": 0,
+      "log_sha256": "db58a01f1fcaa3491b457afdd1a1280c9bec151498f989fe464b43e917fec7f5"
+    },
+    "canonical-split-transfers": {
+      "command": [
+        "D:\\a\\_temp\\w843-lean-47697568090\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe",
+        "env",
+        "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+        "-X",
+        "utf8",
+        "-I",
+        "D:\\a\\math-work\\math-work\\evidence\\research\\math-fleet\\workers\\w843\\late-primes\\admissible-transfer\\split-cases\\verify.py",
+        "D:\\a\\math-work\\math-work\\evidence\\research\\math-fleet\\workers\\w843\\late-primes",
+        "D:\\a\\math-work\\math-work\\results"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\formal",
+      "seconds": 160.547,
+      "exit": 0,
+      "log_sha256": "5dbef584290b7c2bc7bdd4b946c82f60fca0663ba1194d6e674fa3fe3145bcd1"
+    }
+  },
+  "cases": {
+    "Case9": {
+      "statement": "theorem next_prime_bound_gap9 {x z p : \u2115} (oldEnough : 41 \u2264 z) (zp : z < p)\n    (hp : p.Prime) (only : \u2200 q \u2264 x, q.Prime \u2192 z < q \u2192 q=p)\n    (gap : Erdos687.Y z+1 < 20*p) :\n    Erdos687.Y x+1 \u2264 2*(Erdos687.Y z+1)+6908*p",
+      "restored_modules": 67,
+      "frontier": 32,
+      "internal": 29,
+      "declaration": "Fleet687.Progression.next_prime_bound_gap9"
+    },
+    "Case10": {
+      "statement": "theorem next_prime_bound_gap10 {x z p : \u2115} (oldEnough : 59 \u2264 z) (zp : z < p)\n    (hp : p.Prime) (only : \u2200 q \u2264 x, q.Prime \u2192 z < q \u2192 q=p)\n    (gap : Erdos687.Y z+1 < 22*p) :\n    Erdos687.Y x+1 \u2264 2*(Erdos687.Y z+1)+8846*p",
+      "restored_modules": 202,
+      "frontier": 79,
+      "internal": 117,
+      "declaration": "Fleet687.Progression.next_prime_bound_gap10"
+    }
+  },
+  "verified_modules": {
+    "Case10Upper": {
+      "source_sha256": "4e19198cc5c43984ea0628398503188990c39b519c6272b1fd438fae7c31df30",
+      "object_sha256": "f47b6d9ce85f9b9eb67ebaef4ebe65e2166113886cf8ae300d91b51eb36ec944",
+      "stdout_sha256": "76b7d78db7f7b5597bc5d74e7c22a43c28a2a7d494416e6a6e6ad83bc80fc4b1",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=D:\\a\\math-work\\math-work\\results\\Case10\\sources",
+        "-o",
+        "D:\\a\\math-work\\math-work\\results\\Case10\\objects\\Case10Upper.olean",
+        "D:\\a\\math-work\\math-work\\results\\Case10\\sources\\Case10Upper.lean"
+      ],
+      "stdout": "'Fleet687.Component.Case10.upper' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": {
+        "Fleet687.Component.Case10.upper": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    "Transfer10": {
+      "source_sha256": "2ac7ca0b42f75adc24506e5092ebca6ff0ea182f564b5fca95af23edac67aa78",
+      "object_sha256": "892945e29a75c445dbfeec4cb926e96e4493bcbda31fdf91616ae9f0f947b398",
+      "stdout_sha256": "b670bb1ab42ccb55d2a5865508b4c7346478771030dc880f073009927d4a3c10",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=D:\\a\\math-work\\math-work\\results\\Case10\\sources",
+        "-o",
+        "D:\\a\\math-work\\math-work\\results\\Case10\\objects\\Transfer10.olean",
+        "D:\\a\\math-work\\math-work\\results\\Case10\\sources\\Transfer10.lean"
+      ],
+      "stdout": "'Fleet687.Progression.next_prime_bound_gap10' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "Fleet687.Progression.next_prime_bound_gap10": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    "Case9Upper": {
+      "source_sha256": "0e1800a81a24d88887166c69de3a5fd4f99ceb439431764335fbb1eb75700c25",
+      "object_sha256": "c841b3fc4af356af99fdfab08c5fb8e04181aa4761b3c046e2e8c24500dab2f1",
+      "stdout_sha256": "f1e08377274da8e5f66139b8586359323371847aecb3cdc3d7fef0bcf958b9d1",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=D:\\a\\math-work\\math-work\\results\\Case9\\sources",
+        "-o",
+        "D:\\a\\math-work\\math-work\\results\\Case9\\objects\\Case9Upper.olean",
+        "D:\\a\\math-work\\math-work\\results\\Case9\\sources\\Case9Upper.lean"
+      ],
+      "stdout": "'Fleet687.Component.Case9.upper' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": {
+        "Fleet687.Component.Case9.upper": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    "Transfer9": {
+      "source_sha256": "adb338ca681a1ea27b6629289d8fea27f16b8bf7caf54dbb995b646cfee1d68f",
+      "object_sha256": "174e5a5024472a1c2d4030d726e181117c0c361f9ef152f19510845d08a0721a",
+      "stdout_sha256": "3e4e7ffad9499dded33e555a359b9c082bd6ef2eaca514df665f0da282c75dc3",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=D:\\a\\math-work\\math-work\\results\\Case9\\sources",
+        "-o",
+        "D:\\a\\math-work\\math-work\\results\\Case9\\objects\\Transfer9.olean",
+        "D:\\a\\math-work\\math-work\\results\\Case9\\sources\\Transfer9.lean"
+      ],
+      "stdout": "'Fleet687.Progression.next_prime_bound_gap9' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "Fleet687.Progression.next_prime_bound_gap9": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    "AdmissibleTransfer": {
+      "source_sha256": "ad2323a3ffcecc8de9dec3f3bcbf78eb2e1c454c9b2e22ee838cd8a2817b0d79",
+      "object_sha256": "d5c4d3e5eba9716f384a86f97b592e4c00f9992699b3cc7e657587b1a1903ed9",
+      "stdout_sha256": "71cec59ef608f960e00bc977165aeaf101df22700b07b148a0b99da301b07bbc",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=D:\\a\\math-work\\math-work\\results\\shared\\sources",
+        "-o",
+        "D:\\a\\math-work\\math-work\\results\\shared\\objects\\AdmissibleTransfer.olean",
+        "D:\\a\\math-work\\math-work\\results\\shared\\sources\\AdmissibleTransfer.lean"
+      ],
+      "stdout": "'Fleet687.Progression.survivor_row_walk' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.sieve_row_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.next_prime_bound_of_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "Fleet687.Progression.survivor_row_walk": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.sieve_row_admissible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.next_prime_bound_of_admissible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    "LocalGap": {
+      "source_sha256": "4fdf33c1882584177fac4fbdd8fa86a1f34cb3d403ea4226b4a48ebd8ddfd1c2",
+      "object_sha256": "92c4a7f01d88a77d7ab73f1efa9c2c30bdafdd9604db8be7e3f2204a71f33921",
+      "stdout_sha256": "48543abef64b05274fd14e2834bb04b9594e1f7b6bb5a4e6aa6607b0b6c0e957",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=D:\\a\\math-work\\math-work\\results\\shared\\sources",
+        "-o",
+        "D:\\a\\math-work\\math-work\\results\\shared\\objects\\LocalGap.olean",
+        "D:\\a\\math-work\\math-work\\results\\shared\\sources\\LocalGap.lean"
+      ],
+      "stdout": "'Fleet687.Progression.next_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.all_modEq_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.no_cover_iff_local_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.covered_iff_at_most_one_old_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.next_prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "Fleet687.Progression.next_survivor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.all_modEq_of_local": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.no_cover_iff_local_split": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.covered_iff_at_most_one_old_survivor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.next_prime_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    "FourTimesPrime": {
+      "source_sha256": "5df36f62d05e05a228271ccc6d00fbfb1934c7e90da217dcbc62a84bb57f3ec7",
+      "object_sha256": "dedee3c1e12c493e0cd1cbadd941d61970e5e68f6bfa634869055ceabbe19ec8",
+      "stdout_sha256": "f2766f636a5cb404d241fe008f5bcae764208da485803a9c976fdabb0b48afd7",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=D:\\a\\math-work\\math-work\\results\\shared\\sources",
+        "-o",
+        "D:\\a\\math-work\\math-work\\results\\shared\\objects\\FourTimesPrime.olean",
+        "D:\\a\\math-work\\math-work\\results\\shared\\sources\\FourTimesPrime.lean"
+      ],
+      "stdout": "'Fleet687.Progression.next_survivor_toward' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.survivor_difference_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.survivor_pair_at_four_times' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.next_prime_bound_four_times' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "Fleet687.Progression.next_survivor_toward": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.survivor_difference_dvd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.survivor_pair_at_four_times": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.next_prime_bound_four_times": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    "PacketTransfer": {
+      "source_sha256": "c067b0cde302e53bc8b00607847c518117ecb6dd22281f2c2fb5d5596ab77f65",
+      "object_sha256": "c69482a1ed92ada6be89a6f3c2b65ecacfe7c53d5b45ef34903bd9b70683be0f",
+      "stdout_sha256": "8773f2f6c3cf87426ae55b767498ba5bef23385d737013cb01160dce8560b4ab",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=D:\\a\\math-work\\math-work\\results\\shared\\sources",
+        "-o",
+        "D:\\a\\math-work\\math-work\\results\\shared\\objects\\PacketTransfer.olean",
+        "D:\\a\\math-work\\math-work\\results\\shared\\sources\\PacketTransfer.lean"
+      ],
+      "stdout": "'Fleet687.Progression.affine_row_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.translate_sieve_packet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.next_prime_bound_of_packet' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "Fleet687.Progression.affine_row_surjective": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.translate_sieve_packet": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.next_prime_bound_of_packet": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    "ProgressionTail": {
+      "source_sha256": "dbe44db206a12cd2ba9cd5255b5fa84446bc15093870af8fc9f7c5bc8f71f200",
+      "object_sha256": "741dd90a24cf44a40bc2027f5ece9e40bfb4f3039e4f2ffabf013395f52265e7",
+      "stdout_sha256": "412fd19f0660e721c6a509378411b04aa3b81acacaf8387e9935e9f92e76d5cd",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=D:\\a\\math-work\\math-work\\results\\shared\\sources",
+        "-o",
+        "D:\\a\\math-work\\math-work\\results\\shared\\objects\\ProgressionTail.olean",
+        "D:\\a\\math-work\\math-work\\results\\shared\\sources\\ProgressionTail.lean"
+      ],
+      "stdout": "'Fleet687.Progression.Y_lt_of_noncover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.no_cover_iff_last_prime_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.covered_progression_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.no_cover_of_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "Fleet687.Progression.Y_lt_of_noncover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.no_cover_iff_last_prime_split": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.at_most_two": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.covered_progression_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.no_cover_of_progressions": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    "TailMatching": {
+      "source_sha256": "41601a5380013417a2ecb9f8a5d350437251a868d488c836822f79f6345ea766",
+      "object_sha256": "55afa31ba3a4fdac648f3b8da5d43d447b2ea37f06a02dc197f3ad6ec86b768d",
+      "stdout_sha256": "6b30caaa19b6e473508e46a48ac6f29a9b8073654ff7b0fd31ef5ffb1f545afc",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=D:\\a\\math-work\\math-work\\results\\shared\\sources",
+        "-o",
+        "D:\\a\\math-work\\math-work\\results\\shared\\objects\\TailMatching.olean",
+        "D:\\a\\math-work\\math-work\\results\\shared\\sources\\TailMatching.lean"
+      ],
+      "stdout": "'Fleet687.Tail.cover_iff_rainbow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Tail.maximum_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Tail.three_span' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "Fleet687.Tail.cover_iff_rainbow": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Tail.maximum_coverage": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Tail.three_span": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    },
+    "WheelComponent": {
+      "source_sha256": "054ac22692f6f9198d3236a01cef53164cbbf48b585b15e769227212267b0896",
+      "object_sha256": "dbed7936fdb0f07418421cd34dede1701a3834ecc548cd6d7d742ee65ed6db16",
+      "stdout_sha256": "9b2099fc27f2d89f26caad04880888234de6b211b84335adb0ba17fff21168a8",
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=D:\\a\\math-work\\math-work\\results\\shared\\sources",
+        "-o",
+        "D:\\a\\math-work\\math-work\\results\\shared\\objects\\WheelComponent.olean",
+        "D:\\a\\math-work\\math-work\\results\\shared\\sources\\WheelComponent.lean"
+      ],
+      "stdout": "'Fleet687.Progression.survivor_diameter_of_block' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.survivor_diameter_six_times' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Fleet687.Progression.next_prime_bound_six_times' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": {
+        "Fleet687.Progression.survivor_diameter_of_block": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.survivor_diameter_six_times": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Fleet687.Progression.next_prime_bound_six_times": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "exit": 0
+    }
+  },
+  "scope": "The pre-existing canonical Y definition is used in both conditional one-prime extension theorems. The full registered asymptotic problem remains open."
+}
