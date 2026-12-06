@@ -1,0 +1,7 @@
+# Sharp direction counts at fifteen-vertex ordinary size 273 and fourteen-vertex ordinary size 219
+
+Of the 23,712 ordinary fifteen-vertex types at E=273, precisely 105 admit 76 directions. None admits 77. The complete 76 search used 1,690,871 branch nodes and the 77 search used 103,938. Each of the 105 types has a legal direction witness with exactly 76 arcs. Thus every fifteen-colour template supporting at least 77 arcs has at most 272 ordinary triples, since any larger ordinary system can be trimmed to exactly 273 triples.
+
+The companion threshold at ordinary size 219 on fourteen vertices is 66, attained by 1,833 of the 34,458 types. Every attaining class in each tier has a witness. The first field of each TSV is the zero-based index of the ordinary family in the indicated complete input roster. Subsequent tab-separated fields are outgoing-neighbour bit masks written as decimal integers, indexed by vertex number. The JavaScript audit checks every submitted ordinary triple, forbidden four-set, directed opposite and fork, verifies the exact number of arcs and writes the selected words. Its SHA-256 receipts bind the two witness lists to their respective ordinary family words.
+
+To reproduce, run `python3 verify-witnesses.py` with Python, Node and a C11 compiler. The complete normalized input rosters are the outputs of the independent ordinary219-generation and ordinary273-generation packets. The direction solver enumerates maximal independent outgoing rows and branches on opposite pairs as in those packets.

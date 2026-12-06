@@ -1,0 +1,53 @@
+{
+  "scope": "Erdos712.erdos_712, E=334, A=91, h=6, sixteen-colour uniform template, finite research exclusion",
+  "dependencies": {
+    "five_shapes.py": "1deb870577f187093d9f7a9129d9972e9d3d4e1a",
+    "five_replay.py": "5a5181ed8ac56275e857e916214bba6d5b706d0f",
+    "blank-cycle-cover/THEOREM.md": "e691743d5fc478dae0d5f760b14ffaa323934fb3"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "g++": "Debian 14.2.0-19"
+  },
+  "checks": [
+    {
+      "command": "python ../five-holes/five_shapes.py > five-shapes.txt",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "g++ -O3 -std=c++20 -Wall -Wextra -pedantic six_shapes.cpp -o six-shapes",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "./six-shapes < five-shapes.txt > six-shapes.txt",
+      "exit": 0,
+      "output": "Input extensions: 30962\nSix-hole shapes on sixteen vertices: 4277"
+    },
+    {
+      "command": "g++ -O3 -std=c++20 -Wall -Wextra -pedantic six_scan.cpp -o six-scan",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "./six-scan < six-shapes.txt > six-residuals.txt",
+      "exit": 0,
+      "output": "Shapes: 4277; with eligible degrees: 759; degree assignments: 261903; survivors: 2049"
+    },
+    {
+      "command": "PYTHONPATH=../five-holes python six_replay.py six-certificates.json < six-residuals.txt",
+      "exit": 0,
+      "output": "Direct forest edge bounds: {6: 2017, 8: 18, 9: 12, 12: 2}\nVerified all 2049 triangle records and all 39 exact rational obstructions."
+    }
+  ],
+  "sha256": {
+    "six_shapes.cpp": "515bd53d6614338a66004237753fa76212824f2725dc4d1e06146ae5a3712cc0",
+    "six_scan.cpp": "6fad06bd162a39a83dcbeeb8876932ce8b995501823f317a16cde1ff409e755f",
+    "six_replay.py": "f41085d3b6a23c297326b91da182f0c4ac68beb2aeb060f242e065f3dc939fe9",
+    "six-certificates.json": "9c0eab3d3545c13a2c46891dbdf7e657faf81d8d7f4e9fd61ea87cd1ef60ffeb",
+    "six-shapes.txt": "f62a2891f3b31688e1b6e88906091bf68d55d309caeab23add575aded15acafd",
+    "six-residuals.txt": "87935011d9b6baba50beb40cd07ab82f07026120fa3669ea22f5c7f3adfa9649",
+    "SIX-HOLES.md": "96028685418027f622d0b4ca2ae292b075de53d6c85307c2b82d15d9dc1be969"
+  }
+}

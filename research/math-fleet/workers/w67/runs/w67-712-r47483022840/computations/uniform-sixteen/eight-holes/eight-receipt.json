@@ -1,0 +1,42 @@
+{
+  "scope": "Erdos712.erdos_712: sixteen-colour E=334, A=91, h=8 finite research obstruction",
+  "input_seven_shapes_sha256": "a557a2f99f0e85e963dbcd11eb56cd5d8e96ba85884bfd82e4beffcbb1e339a1",
+  "five_replay_git_blob": "5a5181ed8ac56275e857e916214bba6d5b706d0f",
+  "python": "3.12.16",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "checks": [
+    {
+      "command": "g++ -pipe -O2 -std=c++20 -Wall -Wextra -pedantic eight_shapes.cpp -o eight-shapes",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "set -o pipefail; ./eight-shapes < ../seven-holes/seven-shapes.txt | sha256sum",
+      "exit": 0,
+      "output": "extensions 7594741\ntotal 844165\nf9226748452a239d4e9e520c91d2422ec579d18468c3df9961ae70d55aa9b199  -"
+    },
+    {
+      "command": "g++ -pipe -O3 -std=c++20 -Wall -Wextra -pedantic eight_scan.cpp -o eight-scan",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "set -o pipefail; ./eight-scan < eight-shapes.txt | sha256sum",
+      "exit": 0,
+      "output": "Shapes 844165, incidence 735602, count 580816, singleton 46074, pair 6025, degree shapes 23, degree rows 3162\n14a13c9bd36ac6bf7cb0bc9934127cd6ea09a57df6ff2dcb56512f781b6625d9  -"
+    },
+    {
+      "command": "PYTHONPATH=../five-holes python eight_replay.py < eight-audit.txt",
+      "exit": 0,
+      "output": "Replayed 144 rejected triangle signatures and 3162 degree rows.\nHistogram exclusions {'delete0': 8984, 'delete1': 32, 'delete2': 14, 'local': 6778, 'partition': 2}"
+    }
+  ],
+  "sha256": {
+    "eight_shapes.cpp": "a4750ee5cef74e68c3ae9cea82a8ebe48eafc760bc761a1b088cdc0b2f8ee92f",
+    "eight_scan.cpp": "c73418d39330cab153b0f1960d9224380ec8fb7d6948f32f27c89721f1810faa",
+    "eight_replay.py": "6aa75822d5188d8f428229f1ce7bb5bdf8c740b11435e7c53ec59af43f020b70",
+    "EIGHT-HOLES.md": "ce2b0a655dd297e606bb5ff4f47d6e5cac16369dadec31d4ec2abd14383b309e",
+    "eight-shapes.txt": "f9226748452a239d4e9e520c91d2422ec579d18468c3df9961ae70d55aa9b199",
+    "eight-audit.txt": "14a13c9bd36ac6bf7cb0bc9934127cd6ea09a57df6ff2dcb56512f781b6625d9"
+  }
+}

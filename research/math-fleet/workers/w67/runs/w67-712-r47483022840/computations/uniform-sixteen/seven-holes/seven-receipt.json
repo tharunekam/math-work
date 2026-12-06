@@ -1,0 +1,42 @@
+{
+  "scope": "Erdos712.erdos_712: sixteen-colour E=334, A=91, h=7 finite research obstruction",
+  "input_six_shapes_sha256": "f62a2891f3b31688e1b6e88906091bf68d55d309caeab23add575aded15acafd",
+  "five_replay_git_blob": "5a5181ed8ac56275e857e916214bba6d5b706d0f",
+  "python": "3.12.16",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "checks": [
+    {
+      "command": "g++ -O3 -std=c++20 -Wall -Wextra -pedantic seven_shapes.cpp -o seven-shapes",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "./seven-shapes < ../six-holes/six-shapes.txt > seven-shapes.txt",
+      "exit": 0,
+      "output": "extensions 440753\ntotal 53286"
+    },
+    {
+      "command": "g++ -O3 -std=c++20 -Wall -Wextra -pedantic seven_scan.cpp -o seven-scan",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "./seven-scan < seven-shapes.txt > seven-audit.txt",
+      "exit": 0,
+      "output": "Shapes 53286, incidence 38142, count 21111, singleton 439, pair 35, degree shapes 1, degree rows 3"
+    },
+    {
+      "command": "PYTHONPATH=../five-holes python seven_replay.py < seven-audit.txt",
+      "exit": 0,
+      "output": "Independent exact DP verified 91 excluded triangle signatures.\nTerminal squared-deviation lower bounds [18, 18, 18], budget 13."
+    }
+  ],
+  "sha256": {
+    "seven_shapes.cpp": "3bdafa00d40c1906ed0cc405028a43e0523c073d3df9b27026521d2a531879df",
+    "seven_scan.cpp": "0b4f72d9d010ceb949fccfada81cda564ff34421af0c6c8b724ca3c1aa5a0f97",
+    "seven_replay.py": "1afac3a8696a2c0ff0bbcc382900486ece7573c439c762c2e0f9db4001c36dcd",
+    "SEVEN-HOLES.md": "ff925e795a165eddd434b13f52bf0a10983e03d5ca7f2fe8b0beb8a40afe2428",
+    "seven-shapes.txt": "a557a2f99f0e85e963dbcd11eb56cd5d8e96ba85884bfd82e4beffcbb1e339a1",
+    "seven-audit.txt": "960bfeb6123185e7803a626ea5e9ff1c9280877aeeddb046f4b2be26807be392"
+  }
+}
