@@ -33,14 +33,12 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PINNED = {
     "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean": "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",
     "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean": "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
-    "research/math-fleet/workers/w58/no_two/FaceDerivativePrediction.lean": "0b34454b0f21fb34f89dad241227e06ee60ea442",
-    "research/math-fleet/workers/w58/no_two/VacancyDirectionGram.lean": "da0fcfe89e16a8f944b05b1712ed303ab6d68d55",
-    "research/math-fleet/workers/w58/no_two/MissingStepVariation.lean": "2186fbe48eb8571494b85c6cc3a9c1f454de47f7",
-    "research/math-fleet/workers/w58/certificates/q5/CubeSatAxes.lean": "8279ea481b5c9816b6e7742ff9576cfcddf8fbbf",
-    "research/math-fleet/workers/w58/certificates/no_two_disjoint/LocalRup.lean": "012cca2929c0e9196ac566630fac310e40795322",
-    "research/math-fleet/workers/w58/certificates/no_two_disjoint/NoTwoIncidenceCNF.lean": "bc929cdd0939c4a149d31e5d13a674046002f00b",
-    "research/math-fleet/workers/w58/certificates/far_corner/FarCornerRup.lean": "fbe5983076f2e1b489ab5f4390b1ee236f570b6c",
-    "research/math-fleet/workers/w58/certificates/far_corner/FarCornerFive.lean": "69626b32092294120bcd040fe057e5f64ee37616"
+    "research/math-fleet/workers/w58/no_two/VacancySymmetricBudget.lean": "d9de645f576bdb4f14fa0874a2905425acb58be1"
+}
+
+REPLAY_PINS = {
+    "research/lefttosolve/Erdos86.erdos_86/continuations/w58/vacancy_symmetric_walsh_budget.js": "4a37e1f3d76400d338a444b804ed9e93d9e8bfe8",
+    "research/lefttosolve/Erdos86.erdos_86/continuations/w58/vacancy_symmetric_walsh_budget.json": "326e856e1df0325208307f33be73103c13a0181a"
 }
 
 BOOTSTRAP = {
@@ -49,10 +47,7 @@ BOOTSTRAP = {
     "research/math-fleet/workers/w58/verification_inputs/CubeFaceBridge.lean":
         ("a6d1d1ed5ead2f66f7dc0d11310a0a0c587d3ede", "CubeFaceBridge.lean"),
 }
-PRIOR_ARTIFACTS = [
-    (47663228195, 16003841549, "4d8a540c64d9b0b72444ec17ec96f7b5a81699ba",
-     "7263d7ed207c32f0ac972ab09ec4c13a9710cbc5100ad67eea966041111420ab"),
-]
+PRIOR_ARTIFACTS = []
 
 
 def save_json(name, value):
@@ -228,15 +223,38 @@ def audit_axioms(name, source):
     return declarations
 
 
+def replay_walsh():
+    sources = {}
+    for path, expected in REPLAY_PINS.items():
+        data = git_output(EVIDENCE, "cat-file", "blob", "HEAD:" + path)
+        if git_blob(data) != expected:
+            raise ValueError("replay source mismatch: " + path)
+        sources[path] = {"git_blob": expected, "sha256": hashlib.sha256(data).hexdigest(),
+                         "bytes": len(data)}
+    source = next(path for path in REPLAY_PINS if path.endswith(".js"))
+    expected = next(path for path in REPLAY_PINS if path.endswith(".json"))
+    code = run_command("VacancySymmetricWalshReplay", [executable("node"), str(EVIDENCE / source)])
+    actual = (RESULTS / "VacancySymmetricWalshReplay.stdout.log").read_bytes()
+    want = git_output(EVIDENCE, "cat-file", "blob", "HEAD:" + expected)
+    equal = actual.replace(b"\r\n", b"\n") == want.replace(b"\r\n", b"\n")
+    save_json("vacancy-symmetric-walsh-replay.json", {
+        "source_pins": sources, "exit_status": code, "stdout_matches": equal,
+        "actual_sha256": hashlib.sha256(actual).hexdigest(),
+        "expected_sha256": hashlib.sha256(want).hexdigest(),
+    })
+    return code == 0 and equal
+
+
 def check():
     modules = prepare_sources()
+    replay_ok = replay_walsh()
     verify_mathlib_checkout()
     lake = executable("lake")
     output = FORMAL / ".lake/build/lib/lean"
     (output / "OMAReductions").mkdir(parents=True, exist_ok=True)
     for name in [*modules, "CubeFaceBridge", "OMAReductions/R_Erdos86_erdos_86_R2"]:
         (output / (name + ".olean")).unlink(missing_ok=True)
-    failed = run_command("LeanVersion", [executable("lean"), "--version"]) != 0
+    failed = run_command("LeanVersion", [executable("lean"), "--version"]) != 0 or not replay_ok
     version = (RESULTS / "LeanVersion.stdout.log").read_text(encoding="utf-8")
     if "version 4.33.1" not in version:
         raise ValueError("reported Lean version differs from the pin")
