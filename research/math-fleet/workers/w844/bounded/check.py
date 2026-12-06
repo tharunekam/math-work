@@ -11,7 +11,11 @@ import time
 
 ROOT_ID = "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4"
 FIRST = ROOT_ID + ".R1"
-ENDPOINT = int(os.environ["MODE"].removeprefix("exact-middle-"))
+selection = os.environ["MODE"].removeprefix("exact-middle-").split("-H")
+ENDPOINT = int(selection[0])
+PART = int(selection[1]) if len(selection) == 2 else None
+if PART is not None and (ENDPOINT, PART) != (3, 1):
+    raise ValueError("unknown bounded interval")
 if ENDPOINT not in (3, 4):
     raise ValueError("unknown bounded check mode")
 SECOND = FIRST + f".H{ENDPOINT}.R1"
@@ -27,6 +31,9 @@ EXPECTED_BLOBS = {
         4: "4a4c110af0a01f667965ae6282a950bb2f5c53e2",
     }[ENDPOINT],
 }
+if PART is not None:
+    EXPECTED_BLOBS["reductions/" + SECOND + ".H3.R1.lean"] = "9783c7f920508377af265119ab185438868ffa79"
+    EXPECTED_BLOBS["proofs/" + SECOND + ".H3.R1.H1.lean"] = "54ea07e2545f8ebc9077897b7e20d2e944647327"
 
 
 def git(repo, *args):
@@ -41,11 +48,16 @@ def write_json(path, value):
 
 def selected_sources(workspace):
     work = workspace / "work"
-    return [
+    prerequisites = [
         (work, "", "reductions/" + FIRST + ".lean"),
         (work, "components-3" if ENDPOINT == 3 else "components",
          "reductions/" + SECOND + ".lean"),
-        (work, "components-exact", "proofs/" + SECOND + ".H3.lean"),
+    ]
+    if PART is None:
+        return prerequisites + [(work, "components-exact", "proofs/" + SECOND + ".H3.lean")]
+    return prerequisites + [
+        (work, "components-partitioned", "reductions/" + SECOND + ".H3.R1.lean"),
+        (work, "components-partitioned", "proofs/" + SECOND + ".H3.R1.H1.lean"),
     ]
 
 

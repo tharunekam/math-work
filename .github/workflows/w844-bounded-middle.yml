@@ -10,22 +10,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        endpoint: [3, 4]
+        endpoint: [3]
     permissions:
       contents: write
       actions: write
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w844'
     concurrency:
-      group: math-fleet-w844-bounded-middle-prebuilt-${{ matrix.endpoint }}
+      group: math-fleet-w844-bounded-interval-${{ matrix.endpoint }}-1
       cancel-in-progress: false
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 90
     env:
-      MODE: exact-middle-${{ matrix.endpoint }}
+      MODE: exact-middle-${{ matrix.endpoint }}-H1
+      ENDPOINT: ${{ matrix.endpoint }}
+      W844_PREWARM_INTERVAL: '1'
       BASE: 59d40954bce334e5dab6607ac79ec70648461fb2
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
-      PROOF: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H${{ matrix.endpoint }}.R1.H3.lean
+      PROOF: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H${{ matrix.endpoint }}.R1.H3.R1.H1.lean
       ELAN_HOME: ${{ github.workspace }}/elan
       OMA_FC: ${{ github.workspace }}/formal
       WS: ${{ github.workspace }}/canonical
@@ -107,13 +109,23 @@ jobs:
           lake build FormalConjectures/OEIS/247824.lean 2>&1 | tee ../results/formal-build.log
           test -s .lake/build/lib/lean/FormalConjectures/OEIS/247824.olean
           sha256sum .lake/build/lib/lean/FormalConjectures/OEIS/247824.olean > ../results/formal-olean.sha256
+      - name: Prebuild every exact enrolled ancestor, including the accepted interval reduction
+        run: python3 work/research/math-fleet/workers/w844/components-partitioned/prewarm.py
       - name: Run the unchanged official commit-mode sandbox
-        run: python3 work/research/math-fleet/workers/w844/bounded/check.py check "$GITHUB_WORKSPACE"
+        shell: bash
+        run: |
+          date -u +'%Y-%m-%d %H:%M:%S UTC' > results/stock-start.txt
+          python3 work/research/math-fleet/workers/w844/bounded/check.py check "$GITHUB_WORKSPACE"
       - name: Preserve final resource observations
         if: always()
         shell: bash
         run: |
           mkdir -p results
+          if test -s results/stock-start.txt; then
+            sudo journalctl -b --since "$(cat results/stock-start.txt)" --no-pager \
+              --grep='oom-kill|OOM kill|Out of memory|Killed process|Memory cgroup out of memory|memory limit|peak memory' \
+              > results/stock-memory-journal.txt || true
+          fi
           free -m > results/memory-after.txt
           df -h > results/disk-after.txt
       - name: Commit the complete native receipt

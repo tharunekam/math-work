@@ -23,6 +23,10 @@ chain = [(root, None), (root + ".H4.R1", None),
          (original_parent, "ef16c23edab3e656240a53630b59f6b570b7de88"),
          (published, "1f55277f63deb7338ca87b396d3861d9edc8fc45"),
          (direct_parent, parent_blobs[endpoint])]
+if os.environ.get("W844_PREWARM_INTERVAL") == "1":
+    interval_parents = {3: "9783c7f920508377af265119ab185438868ffa79",
+                        4: "dd91ffe3e8c7310ffdad032d5ad957592ac75e78"}
+    chain.append((direct_parent + ".H3.R1", interval_parents[endpoint]))
 record = {"endpoint": endpoint, "candidate_included": False, "predecessors": {}}
 library = formal / "OMAReductions"
 library.mkdir(exist_ok=True)
@@ -43,13 +47,14 @@ for name, expected in chain:
     assert blob == expected, (name, blob, expected)
     record["predecessors"][relative] = blob
     shutil.copyfile(source, library / ("R_" + name.replace(".", "_") + ".lean"))
-module = "OMAReductions.R_" + direct_parent.replace(".", "_")
+last_parent = chain[-1][0]
+module = "OMAReductions.R_" + last_parent.replace(".", "_")
 command = ["lake", "build", module]
 record["command"] = command
 with (results / "prewarm.stdout").open("wb") as out, (results / "prewarm.stderr").open("wb") as err:
     completed = subprocess.run(command, cwd=formal, stdout=out, stderr=err)
 record["exit"] = completed.returncode
-olean = formal / ".lake/build/lib/lean" / ("OMAReductions/R_" + direct_parent.replace(".", "_") + ".olean")
+olean = formal / ".lake/build/lib/lean" / ("OMAReductions/R_" + last_parent.replace(".", "_") + ".olean")
 record["olean"] = str(olean.relative_to(formal))
 record["olean_sha256"] = hashlib.sha256(olean.read_bytes()).hexdigest() if olean.is_file() else None
 (results / "prewarm.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
