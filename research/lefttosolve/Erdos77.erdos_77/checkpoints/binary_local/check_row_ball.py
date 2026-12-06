@@ -43,6 +43,9 @@ MODULES = {
     "ConferenceBound": 4,
     "ConferenceEquality": 2,
     "ConferenceSaturation": 5,
+    "RamseyRowGramGraph": 5,
+    "RamseyRowGramEnergy": 2,
+    "RamseyRowGramMoments": 2,
     "RamseyRowBallConferenceNative": 3,
     "RamseyRowBallSample": 3,
     "RamseyRowBallShatter": 3,
@@ -52,7 +55,8 @@ MODULES = {
     "RamseyRowOneDeletion": 1,
     "RamseyRowConferenceVC": 2,
     "RamseyRowCollisionNative": 3,
-    "RamseyRowBallNearConference": 1
+    "RamseyRowBallNearConference": 1,
+    "RamseyRowBallGramVC": 4
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
