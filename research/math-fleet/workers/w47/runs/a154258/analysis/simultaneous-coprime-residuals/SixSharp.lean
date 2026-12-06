@@ -41,7 +41,9 @@ private theorem covered {n h : ℕ} (cap : n<33) (a : n≠28) (b : n≠29)
   have par : fib s%2=1 ∨ fib t%2=1 := by rcases parity with ⟨k,e⟩ | ⟨k,e⟩ <;> omega
   obtain ⟨u,hu⟩ := odd
   subst h
-  exact table_cover ⟨n,cap⟩ a b ⟨s,si⟩ ⟨t,ti⟩ hs ht par (by omega) (by omega)
+  have room : fib s+fib t^2+3≤n := by omega
+  have residual : (n-(fib s+fib t^2))%2=1 := by omega
+  exact table_cover ⟨n,cap⟩ a b ⟨s,si⟩ ⟨t,ti⟩ hs ht par room residual
 
 private theorem excluded {n : ℕ} (cap : n<33) (a : n≠28) (b : n≠29) : ¬HasSix n := by
   rintro ⟨h,items,coprime⟩
