@@ -1,5 +1,6 @@
 import RamseyCellBooks
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Linarith
 
 namespace Erdos77CellRules
 
@@ -18,7 +19,7 @@ theorem many_heavy (N q L : ℕ) (pos : 0<N) (qp : 0<q) (small : 2*q*L≤N)
   have ey : (∑v∈Y,D v)≤Y.card*L :=by
     have h (v) (hv : v∈Y) : D v≤L:=(Nat.lt_of_not_ge (mem_filter.mp hv).2).le
     simpa only [sum_const,nsmul_eq_mul,Nat.cast_id] using sum_le_sum h
-  have cy : Y.card≤N:=by simpa using card_le_card (filter_subset (fun v : Fin N=>¬L≤D v) univ)
+  have cy : Y.card≤N:=by simpa only [Fintype.card_fin] using (Finset.card_le_univ Y)
   change L≤X.card
   by_contra! h
   have less:=Nat.mul_lt_mul_of_pos_right h pos
@@ -63,9 +64,9 @@ theorem arbitrary_cell_grid (N q k t s A B L : ℕ) (pos : 0<N) (qp : 0<q)
   have count : (∑v,(row a v).card)=freq a:=
     Erdos77Moments.sum_card_filter_swap univ univ (fun v w=>lab (v,w)=a)
   have manyX : L≤X.card:=many_heavy N q L pos qp small _ (fun v=>by
-    simpa using card_le_card (filter_subset (fun w=>lab (v,w)=a) univ)) (by rwa [count])
+    simpa only [Fintype.card_fin] using (Finset.card_le_univ (row a v))) (by rwa [count])
   have manyY : L≤Y.card:=many_heavy N q L pos qp small _ (fun w=>by
-    simpa using card_le_card (filter_subset (fun v=>lab (v,w)=a) univ)) frequent
+    simpa only [Fintype.card_fin] using (Finset.card_le_univ (col a w))) frequent
   have roomX (v) (hv : v∈X) : B+(t-1)*s≤(row a v).card:=disjoint.trans (mem_filter.mp hv).2
   have roomY (w) (hw : w∈Y) : B+(t-1)*s≤(col a w).card:=disjoint.trans (mem_filter.mp hw).2
   rcases classify (f a a) with ⟨c,fixed⟩|⟨c,d,constant⟩|⟨c,d,constant⟩
