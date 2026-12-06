@@ -10,6 +10,7 @@ function cube(n){const N=1<<n,axes=Array.from({length:n},(_,i)=>i),ix=Array.from
  for(const i of axes)for(let x=0;x<N;x++)if(!(x>>i&1))ix[x][i]=ix[x|1<<i][i]=ec++;
  for(const i of axes)for(let j=i+1;j<n;j++)pairs.push([i,j]);
  return {n,N,axes,ix,pairs,ec};}
+let adjacentRadiusChecks = 0;
 function roots(g,q,x,first){
  const {n,N,axes,pairs}=g,tot=Array.from({length:n+1},()=>({fp:0,fd:0,fv:0,fq:0,lp:0,ld:0,lv:0,lq:0}));
  for(let S=0;S<N;S++){const m=pc(S),a=tot[m];for(let t=S;;t=(t-1)&S){const u=x^t;
@@ -17,7 +18,7 @@ function roots(g,q,x,first){
    for(const [i,j] of pairs)if(first<0||i===first||j===first){const z=+(q[u][i]+q[u][j]+q[u^1<<i][j]+q[u^1<<j][i]===0);
       a.lv+=z;a.lq++;if((S>>i&1)&&(S>>j&1)){a.fv+=z;a.fq++;}}
   if(!t)break;}}
- const uP=m=>f(tot[m].fp,tot[m].fd),uV=m=>f(tot[m].fv,tot[m].fq),outs=[];
+ const uP=m=>f(tot[m].fp,tot[m].fd),uV=m=>f(tot[m].fv,tot[m].fq),outs=[], commonFaceEdges=[];
  for(let r=2;r<=n;r++){let lp=f(tot[r].lp,tot[r].ld),lv=f(tot[r].lv,tot[r].lq);
    let ep=f(0),ev=f(0),pAtV=f(0),vAtP=f(0);
    for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j){let x=+(i>=r),y=+(j>=r),wt=f(1,n*(n-1));
@@ -28,7 +29,16 @@ function roots(g,q,x,first){
    const common=f(n-r,2*n);
    check(le(abs(sub(lp,pAtV)),mul(common,peak(r-1))),"edge size-alignment");
    check(le(abs(sub(lv,vAtP)),mul(common,peak(r-2))),"vacancy size-alignment");
-   outs.push([lp,lv]);}
+   outs.push([lp,lv]);
+   commonFaceEdges.push(pAtV);
+ }
+ for (let r = 2; r <= n; r++) {
+   const current = outs[r-2][0];
+   const next = r === n ? current : outs[r-1][0];
+   const aligned = add(mul(f(r-1,n-1),current),mul(f(n-r,n-1),next));
+   check(eq(aligned,commonFaceEdges[r-2]),"common face by positive adjacent-radius mixing");
+   adjacentRadiusChecks++;
+ }
  return outs;
 }
 const prices=[f(-2),f(-3,4),f(-1,5),f(0),f(1,7),f(1),f(19)],global=new Map(),local=new Map(),rows=[];
@@ -61,4 +71,78 @@ for(let n=8;n<=12;n++){const g=cube(n),blocks=Array.from({length:4},(_,i)=>g.axe
     const low=sub(f(b*(6-wt),2*n),mul(l,add(f(c*wt,n),f(c-1,n-1))));check(le(low,actual),"local priced bound");}
  }liftChecks.push({n,vertices:g.N,rootedSquares:flags});
 }
-process.stdout.write(JSON.stringify({cubes:rows,balancedBlockTests:liftChecks,finiteGlobalPriceChecks:priceChecks,binomialTotalVariationChecks:tvChecks,prices,kernelChecked:false},null,2)+"\n");
+// Read the law of |R union K| directly from all labelled subsets of fixed size.
+function checkDimensionKernels(n) {
+  const counts = Array.from({length:n+1}, () =>
+    Array.from({length:n+1}, () => Array(n+1).fill(0)));
+  for (let subset=0; subset<2**n; subset++) {
+    const r=pc(subset);
+    for (let k=0;k<=n;k++) counts[r][k][pc(subset | ((1<<k)-1))]++;
+  }
+  let comparisons=0;
+  for (let r=0;r<=n;r++) for (let k=0;k<=r && k<n;k++) {
+    for (let d=0;d<=n;d++) {
+      if (r===n) {
+        check(counts[r][k+1][d]===counts[r][k][d],"terminal dimension law");
+      } else {
+        const left=(n-k)*counts[r][k+1][d]*C(n,r+1);
+        const stay=(r-k)*counts[r][k][d]*C(n,r+1);
+        const extend=(n-r)*counts[r+1][k][d]*C(n,r);
+        check(left===stay+extend,"size law for k+1 marks");
+      }
+      comparisons++;
+    }
+  }
+  return comparisons;
+}
+// Here the two ordered marks, independent of the fixed first-r axis set, are
+// enumerated. All entries in the two dimension histograms use denominator n(n-1).
+function checkWindowVariation(n){
+  const rows=[];
+  for(let r=0;r<=n;r++){
+    const edge=Array(n+1).fill(0),face=Array(n+1).fill(0);
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j){
+      const a=r+Number(i>=r);
+      edge[a]++;face[a+Number(j>=r)]++;
+    }
+    rows.push({edge,face});
+  }
+  let windows=0, boundedTestFunctions=0;
+  for(let k=2;k<=n;k++){
+    const diff=Array(n+1).fill(0);
+    for(let R=k;R<=n;R++){
+      let maxMove=0;
+      for(let s=0;s<=n;s++){
+        diff[s]+=rows[R].edge[s]-rows[R].face[s];
+        let move=0;
+        if(k<=s && s<=R) move+=s*(n-s);
+        if(k<=s-1 && s-1<=R) move+=(n-s+1)*(n-s);
+        maxMove=Math.max(maxMove,move);
+      }
+      const variation=diff.reduce((sum,a)=>sum+Math.max(0,a),0);
+      check(variation===maxMove,"exact total variation on a radius window");
+      check(variation<=n*(n-1),"window reciprocal-width cap");
+      const w=R-k+1;
+      check(variation*(w+1)>=w*(n-1)*(n-R),"mean-shift lower bound");
+      if(n<=8){
+        for(let test=0;test<2**(n+1);test++){
+          let discrepancy=0;
+          for(let s=0;s<=n;s++) if(test>>s&1) discrepancy+=diff[s];
+          check(Math.abs(discrepancy)<=variation,"bounded dimension test");
+          boundedTestFunctions++;
+        }
+      }
+      windows++;
+    }
+  }
+  return {windows,boundedTestFunctions};
+}
+let dimensionKernelChecks=0, radiusWindows=0, boundedDimensionTests=0;
+for(let n=2;n<=12;n++) dimensionKernelChecks+=checkDimensionKernels(n);
+for(let n=2;n<=32;n++){
+  const checkCounts=checkWindowVariation(n);
+  radiusWindows+=checkCounts.windows;
+  boundedDimensionTests+=checkCounts.boundedTestFunctions;
+}
+
+process.stdout.write(JSON.stringify({adjacentRadiusChecks,dimensionKernelChecks,radiusWindows,boundedDimensionTests,cubes:rows,balancedBlockTests:liftChecks,finiteGlobalPriceChecks:priceChecks,binomialTotalVariationChecks:tvChecks,prices,kernelChecked:false},null,2)+"\n");

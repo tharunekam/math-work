@@ -63,3 +63,46 @@ $$
  -\lambda\left(\frac{cr}{N}+\frac{c-1}{N-1}\right).
 $$
 With \(B=r+2\lambda(r+1)\), let \(t\) be the least power of two at least \(3B/2\), so \(3B/2\le t<3B\). Pass to the lower limit in \(N\). The excess is at least \((t-B)/(2t^2)\ge1/(9B)\), again because \((2t-3B)(t-3B)\le0\). This positive fixed-radius obstruction and the preceding uniform growing-radius equivalence have different orders of quantification.
+
+## An exact common face using two adjacent radii
+
+There is a positive averaging rule that removes the discrepancy between the edge and vacancy face dimensions. Keep the vacancy observations at radius \(r\). At a root in \(Q_N\), set
+\[
+ \widetilde L_r^p
+ =\frac{r-1}{N-1}L_r^p+\frac{N-r}{N-1}L_{r+1}^p.
+\]
+At \(r=N\) the second observation is omitted. Let \(D=|R\cup\{i,j\}|\), with \(R\) uniform of size \(r\) and \(i,j\) uniform distinct ambient axes. For each fixed graph and root,
+\[
+ (\widetilde L_r^p,L_r^v)=\mathbb E\,(U_D^p,U_D^v).
+\]
+Consequently this local price is at most \(\mathbb E Q_D(\lambda)\le Q_r(\lambda)\) for every real price, with zero alignment error. Its maximum over graphs and roots is at least \(Q_N(\lambda)\), by averaging the root of a maximizing graph. These statements compare the full finite objectives. The unrestricted limiting value still requires a separate bound.
+
+For the general identity, let \(\mu_r^k\) be the distribution of the size of the union of a uniform \(r\)-set \(R\) and an independent uniform \(k\)-set of marked axes \(K\). Conditional on both sets having union size \(d\), adding a new uniformly chosen mark outside \(K\) increases \(d\) with probability \((N-d)/(N-k)\). Extending \(R\) by a uniform axis outside \(R\) increases \(d\) with probability \((N-d)/(N-r)\). For \(0\le k\le r<N\), these probabilities give the identity of probability measures
+\[
+ \mu_r^{k+1}
+   =\frac{r-k}{N-k}\mu_r^k
+    +\frac{N-r}{N-k}\mu_{r+1}^k.
+\]
+At \(r=N\) all measures are point masses at \(N\). Applying the identity to the bounded sequence \(U_d^p\) gives the two-radius formula. More generally, for any finite list of uniformly sampled geometric flags of orders up to \(b\le r\), iteration aligns every component with the common dimension law \(\mu_r^b\). An order-\(k\) component uses a convex combination of its ordinary observations at radii from \(r\) to \(\min(N,r+b-k)\). Every signed linear objective of these aligned flags is therefore exactly a mixture of actual face objectives. Axis-labelled flags may use their labels in the evaluation; the sampling of the marked sets in this statement is uniform.
+
+## A shorter error bound when both observations must use the same radius
+
+Use a uniform random radius from \(\{k,\ldots,R\}\), where \(2\le k\le R\le N\), and put \(w=R-k+1\). Let \(\overline M\) maximize the resulting mean pointwise price over graphs and roots. Then
+\[
+ Q_N(\lambda)\le\overline M
+ \le Q_k(\lambda)+\frac{\min(1,|\lambda|)}{w}.
+\]
+This gives an error of order \(1/w\) without assigning different averaging rules to the two observables. A window of length comparable to \(k\) improves the order of the earlier dimension-alignment error from \(k^{-1/2}\) to \(k^{-1}\).
+
+Here is an exact computation of the total variation distance used in the proof. Write \(P,Q\) for the two averaged dimension laws of \(r+X\) and \(r+X+Y'\), respectively, with \(r\) now uniform on the window. In the natural coupling, the mass that moves from \(s\) to \(s+1\) is \(c_s/w\), where
+\[
+ c_s=\mathbf1_{k\le s\le R}\frac{s(N-s)}{N(N-1)}
+       +\mathbf1_{k\le s-1\le R}\frac{(N-s+1)(N-s)}{N(N-1)}.
+\]
+Terms outside the dimension range have zero mass. At interior indices \(k+1\le s\le R\), this is \((N+1)(N-s)/(N(N-1))\), which decreases with \(s\) and is at most one for \(k\ge2\). The right endpoint term is at most its preceding interior term; the left endpoint can only create an initial maximum or a single rise. A singleton window has at most two nonzero entries. Thus the whole sequence, extended by zero, is unimodal and \(\max_s c_s\le1\). Since \(P(s)-Q(s)=(c_s-c_{s-1})/w\),
+\[
+ d_{\mathrm{TV}}(P,Q)=\frac{\max_s c_s}{w}.
+\]
+Aligning the price at either of the two dimension laws now proves the displayed bound, with the factor \(\max_s c_s\) available in the numerator. Uniformly averaging over the root again gives the lower bound.
+
+The \(1/w\) scale is essentially best possible for an argument that compares these two *dimension laws* without using the graph. For any probability law on the radii \(k,\ldots,R\), the mean dimension shift equals \(1-\mathbb E r/N\), whereas both dimensions lie in \([k,\min(N,R+2)]\). The range bound for total variation therefore gives \(d_{\mathrm{TV}}\ge (1-R/N)/(w+1)\). This does not give a lower bound on the error for graph-specific flags.
