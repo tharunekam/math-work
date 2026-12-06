@@ -1,7 +1,5 @@
-module
-public import CanonicalNineInterface
+import CanonicalNineInterface
 import CanonicalComplete
-public section
 namespace Erdos132.Coverage.CanonicalNineVerifiedRanges
 
 /-- Four-distance planar nine-site classification after the six-site and incompatibility
