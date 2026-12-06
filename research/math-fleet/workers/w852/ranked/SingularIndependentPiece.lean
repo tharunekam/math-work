@@ -20,22 +20,25 @@ theorem singular_independent_piece {V : Type u} (G : SimpleGraph V)
     (U : Set V) (removed : #U < c) (t : Cardinal.{u}) (request : t < c) :
     ∃ X : Set V, X ⊆ A \ U ∧ t ≤ #X ∧ G.IsIndepSet X ∧ #(⋃ x : X, blocked x.val) < c := by
   classical
-  have uncountable : ℵ₀ < c := hc.aleph0_le.lt_of_ne (fun h => Cardinal.not_isSingular_aleph0 (h ▸ hc))
-  let λ' := Order.succ (max t ℵ₀)
-  have regular : λ'.IsRegular := Cardinal.isRegular_succ (le_max_right t ℵ₀)
-  have below : λ' < c := hc.isSuccLimit.succ_lt (max_lt request uncountable)
+  have uncountable : ℵ₀ < c := hc.aleph0_le.lt_of_ne (by
+    intro h
+    subst c
+    exact Cardinal.not_isSingular_aleph0 hc)
+  let goalCard := Order.succ (max t ℵ₀)
+  have regular : goalCard.IsRegular := Cardinal.isRegular_succ (le_max_right t ℵ₀)
+  have below : goalCard < c := hc.isSuccLimit.succ_lt (max_lt request uncountable)
   have large' := large_after_deletion c hc.aleph0_le A U large removed
-  obtain ⟨D, B, smallD, sub, largeB, bound⟩ := bounded_degree_layer c λ' hc below
+  obtain ⟨D, B, smallD, sub, largeB, bound⟩ := bounded_degree_layer c goalCard hc below
     (A \ U) large' (fun x => #(blocked x)) (fun x hx => thin x hx.1)
   let P := G.induce B
   have noClique' : ¬ ∃ f : ℕ → B, Function.Injective f ∧ ∀ i j, i < j → P.Adj (f i) (f j) := by
     rintro ⟨f, inject, edges⟩
     exact noClique ⟨fun n => (f n).val, Subtype.val_injective.comp inject, edges⟩
-  obtain ⟨f, inject, apart⟩ := regular_independent_or_clique P λ' regular largeB noClique'
-  let g (i : λ'.ord.ToType) : V := (f i).val
+  obtain ⟨f, inject, apart⟩ := regular_independent_or_clique P goalCard regular largeB noClique'
+  let g (i : goalCard.ord.ToType) : V := (f i).val
   have inj : Function.Injective g := Subtype.val_injective.comp inject
   let X := Set.range g
-  have cardX : #X = λ' := by
+  have cardX : #X = goalCard := by
     rw [show X = Set.range g from rfl, Cardinal.mk_range_eq g inj, Cardinal.mk_toType, Cardinal.card_ord]
   have inB : X ⊆ B := by
     rintro x ⟨i,rfl⟩
@@ -51,7 +54,7 @@ theorem singular_independent_piece {V : Type u} (G : SimpleGraph V)
     · exact apart _ _ greater edge.symm
   · have bound' : (⨆ x : X, #(blocked x.val)) ≤ D := ciSup_le' (fun x => bound x (inB x.property))
     exact (Cardinal.mk_iUnion_le (fun x : X => blocked x.val)).trans_lt
-      (Cardinal.mul_lt_of_lt hc.aleph0_le (cardX.trans_lt below) (bound'.trans_lt smallD))
+      (Cardinal.mul_lt_of_lt hc.aleph0_le (cardX.le.trans_lt below) (bound'.trans_lt smallD))
 
 end OrdinalRay
 
