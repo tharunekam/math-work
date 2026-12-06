@@ -1,0 +1,48 @@
+name: W843 final sharp diameter 4423 from the independently checked upper and lower objects
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-width10-sharp.yml'
+      - 'research/math-fleet/workers/w843/late-primes/admissible-components/diameter/ten/complete/recover.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/diameter/witness-join/
+            /research/math-fleet/workers/w843/late-primes/admissible-components/diameter/ten/
+      - name: Verify the official native release and extract the kernel and elaborator
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if ! command -v zstd >/dev/null; then
+            if test "$(id -u)" = 0; then apt-get update -qq && apt-get install -y -qq zstd; else sudo apt-get update -qq && sudo apt-get install -y -qq zstd; fi
+          fi
+          curl -fsSL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst" | sha256sum --check
+          tar --zstd -tf lean.tar.zst | python3 -c 'import re,sys; print("".join(l for l in sys.stdin if l.rstrip().endswith("/bin/lean") or re.search(r"/lib/[^/]+\.so(?:\.[^/]+)?$",l.rstrip()) or re.search(r"/lib/lean/.*(?:\.so(?:\.[^/]+)?|\.olean(?:\.[a-z]+)?|\.ir)$",l.rstrip())),end="")' > lean-members.txt
+          tar --zstd --no-recursion -xf lean.tar.zst -T lean-members.txt
+          rm lean.tar.zst
+          ./lean-4.33.1-linux/bin/lean --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      - name: Audit both original kernel archives and compile the exact width-ten theorem
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w843/late-primes/admissible-components/diameter/ten/complete/recover.py "$PWD/lean-4.33.1-linux/bin/lean"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-width-ten-sharp-${{ github.sha }}
+          path: sharp-diameter/
+          if-no-files-found: warn
+          retention-days: 30
