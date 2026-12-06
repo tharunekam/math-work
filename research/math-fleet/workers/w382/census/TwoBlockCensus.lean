@@ -42,6 +42,11 @@ theorem whole_tail {s : Nat → Bool} (free : Free s 45) {k : Nat} (counted : co
 def site (w j : Nat) :=
   if j < 22 then column 22 j else if w.testBit (j-22) then 2^(2^22)-1 else 0
 
+private theorem fullColumnBit {length index : Nat} (inside : index < length) :
+    (2^length-1).testBit index = true := by
+  rw [Nat.testBit_two_pow_sub_one]
+  exact decide_eq_true inside
+
 theorem site_correct {s : Nat → Bool} {w : Nat} (tail : mask s 22 23 = w) (j : Nat) (room : j < 45) :
     (site w j).testBit (mask s 0 22) = s j := by
   by_cases early : j < 22
@@ -50,9 +55,10 @@ theorem site_correct {s : Nat → Bool} {w : Nat} (tail : mask s 22 23 = w) (j :
       rw [←tail,mask_testBit s 22 23 (j-22) (by omega)]
       rw [show 22+(j-22)=j by omega]
     have bounded := mask_bounded s 0 22
-    cases on : s j with
-    | false => simp [site,early,actual,on]
-    | true => simp [site,early,actual,on,Nat.testBit_two_pow_sub_one,bounded]
+    rw [site,if_neg early,actual]
+    cases s j with
+    | false => exact Nat.zero_testBit _
+    | true => exact fullColumnBit bounded
 
 structure Row where
   start : Nat
