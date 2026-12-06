@@ -139,6 +139,11 @@ for(let r=2;r<=9;r++){
  assert.deepEqual(v.hits.filter(s=>s.length===41),data.fortyOnes);
  console.log({removed:r,masks:v.pairs,eligible:v.eligible,solutions:v.hits.length});
 }
+for(const shard of data.tenDeletionShards){
+ assert.deepEqual(twoFinal(W,10,shard.firstRange),shard);
+ assert.equal(shard.hits.length,0);
+ console.log({removed:10,firstRange:shard.firstRange,masks:shard.pairs});
+}
 for(const record of data.complement){
  assert.deepEqual(exactComplementSide(W,record.target),record);
  assert.equal(record.solutions.length,0);

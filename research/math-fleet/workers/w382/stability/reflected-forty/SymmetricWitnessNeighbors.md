@@ -1,6 +1,6 @@
 # Two nearest 40-point neighbors and an overlap bound on [1,90]
 
-Let W be the reflection-invariant 40-point set specified in the accompanying JSON. Every 41-point set on [1,90] avoiding nonconstant four-term arithmetic progressions must intersect W in **13 to 30 points**, inclusive. Exactly two other progression-free 40-point sets have intersection 32 with W. No other 40-point set has larger intersection, and none has intersection 31. This is a conditional restriction on a possible 41-point set. The global upper bound remains open.
+Let W be the reflection-invariant 40-point set specified in the accompanying JSON. Every 41-point set on [1,90] avoiding nonconstant four-term arithmetic progressions must intersect W in **13 to 29 points**, inclusive. Exactly two other progression-free 40-point sets have intersection 32 with W. No other 40-point set has larger intersection, and none has intersection 30 or 31. This is a conditional restriction on a possible 41-point set. The global upper bound remains open.
 
 The two nearest sets are exchanged by x ↦ 91−x. Obtain the first from W by deleting 6,16,19,35,50,62,67,76 and inserting 12,14,23,31,42,52,70,74. Direct checking against all 1,305 progressions verifies both sets. Each contains twelve complete reflection pairs. Since every member of the previous 2,394-set catalogue meets W in at most 27 points (previous hourly reflection classification), both are outside that catalogue.
 
@@ -19,6 +19,9 @@ Delete exactly r points of W, then test every possible r- or (r+1)-point inserti
 | 7 | 2,326 | 0 | 0 |
 | 8 | 24,975 | 2 | 0 |
 | 9 | 260,718 | 0 | 0 |
+| 10 | 2,541,216 | 0 | 0 |
+
+The ten-deletion search covered all 847,660,528 masks in four disjoint ranges of the smallest deleted index. Of these, 503,027 had at least eleven eligible insertions. The final completion search made 11,075,146 calls. Zero 40- or 41-point completions survived.
 
 ## Search from the complement
 
