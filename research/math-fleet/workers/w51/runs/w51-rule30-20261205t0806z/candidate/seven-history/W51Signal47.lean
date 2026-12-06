@@ -65,9 +65,12 @@ theorem checked : Checked blocks := by
   refine ⟨by decide,by decide,by decide,?_,?_,?_,by decide,?_⟩
   · intro b; cases b <;> decide +kernel
   · intro b; cases b <;> decide +kernel
-  · intro b; cases b with
-    | false => simpa only [Nat.zero_add] using table_false_0_188
-    | true => simpa only [Nat.zero_add] using table_true_0_188
+  · intro b j
+    change step b j.val
+    have fit : j.val<188 := by simpa only [blocks] using j.isLt
+    cases b with
+    | false => simpa only [Nat.zero_add] using (table_false_0_188 ⟨j.val,fit⟩)
+    | true => simpa only [Nat.zero_add] using (table_true_0_188 ⟨j.val,fit⟩)
   · intro b; cases b <;> decide +kernel
 
 theorem aperiodic : ¬EventuallyPeriodic (masked blocks powers) :=

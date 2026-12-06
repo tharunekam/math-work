@@ -51,8 +51,10 @@ theorem dead (a b : Diagram) (k dst : Nat) (l c : Bool) :
     Inclusion a b k 0 dst l c := by
   cases k with
   | zero => exact Inclusion.last (by intro impossible; contradiction)
-  | succ k => exact Inclusion.step (by intro impossible; contradiction)
-      (by intro impossible; contradiction)
+  | succ k =>
+    apply Inclusion.step
+    · intro impossible; contradiction
+    · intro impossible; contradiction
 
 theorem end_sound (a b : Diagram) (s : State) (cert : End b s) : Proved a b 0 s := by
   apply Inclusion.last
