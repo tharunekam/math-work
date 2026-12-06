@@ -110,7 +110,7 @@ for file in reduction_root.glob("R_OeisA247824_conjecture_2_R2*.olean"):
     target=archive/"OMAReductions"/file.name
     target.parent.mkdir(exist_ok=True)
     shutil.copy2(file,target)
-inventory={str(p.relative_to(archive)).replace("\\\\","/"):digest(p) for p in sorted(archive.rglob("*.olean"))}
+inventory={p.relative_to(archive).as_posix():digest(p) for p in sorted(archive.rglob("*.olean"))}
 if "W844AllEndpoints.olean" not in inventory or inventory["W844AllEndpoints.olean"] != record["olean_sha256"]:
     raise RuntimeError("The final theorem object did not round-trip")
 (results/"object-sha256.json").write_text(json.dumps(inventory,indent=2)+"\n",encoding="utf-8")
