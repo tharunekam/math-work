@@ -1,0 +1,26 @@
+name: Replay six complete integral-point enumerations
+on:
+  push:
+    branches: [verify/w122-six-complete-fibers-20261206]
+    paths:
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/cross-marked-fibers/**'
+      - '.github/workflows/w122-six-complete-fibers.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w122/mo-511399/common-pell-triples/cross-marked-fibers
+            research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers
+            research/math-fleet/workers/w122/mo-511399/projective-grids
+      - name: Verify square classes, full continued-fraction periods and all 24 positive inputs
+        run: |
+          set -euo pipefail
+          node --version
+          node research/math-fleet/workers/w122/mo-511399/common-pell-triples/cross-marked-fibers/verify-six-complete.mjs
