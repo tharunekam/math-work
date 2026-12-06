@@ -1,0 +1,103 @@
+{
+  "target": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H2",
+  "disposition": "RETAIN_EXTERNAL_PRIOR_AUTHOR_NO_NEW_CLAIM_OR_SUBMISSION",
+  "parent": {
+    "path": "reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.lean",
+    "blob": "16acfb86f8711ea0538bb3fbfd25a30c61274182"
+  },
+  "previous_worker": {
+    "worker": "W107",
+    "guard": "24d2d298c16c86dfeda372fe9adde1dd3c131338",
+    "checkpoint": "05f8005bc01d04f969d7f78fbae4e4c0db19f18a",
+    "scope_blob": "3293b91d17e215deafde04f415bb34e764bc8536",
+    "report": {
+      "target": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H2",
+      "official_parent": "reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.lean",
+      "parent_git_blob": "16acfb86f8711ea0538bb3fbfd25a30c61274182",
+      "status": "CLOSED_PRIOR_PUBLIC_PROOF",
+      "parent_research": "Erdos19.erdos_19",
+      "audit": {
+        "submission_fork_branch_trees": 155,
+        "upstream_pr_baseline": 5983,
+        "refreshed_heads": 172,
+        "signed_receipt_sequence": 35107,
+        "exact_previous_filing": false,
+        "others_working_at_claim": 0
+      },
+      "representatives": 1681,
+      "extensions": 17702,
+      "completed_support_occurrences": 46729,
+      "python_checked": true,
+      "official_kernel_verdict_pending": false,
+      "prior_author": "David I. Goldstick",
+      "prior_report": "https://isitsolved.com/journal/2611.00339/the-erdos-faber-lovasz-conjecture-for-n-10-checked-in-lean",
+      "prior_proof": "https://github.com/innov8ion/erdos19-efl-le-ten/tree/84df1a8c96387ae256ca90b2d05c3baf1c9a320a",
+      "prior_external_receipt": "https://isitsolved.com/lean/receipts/8195d262d813",
+      "our_official_acceptance": false,
+      "our_probe_status": "Failed before private closure. No repairs are needed for this superseded scope.",
+      "our_submission": null,
+      "checker_run_disposition": "Cancellation requested for 47489926670 after discovery of the earlier all-order-through-ten proof.",
+      "priority_check": "Exact pathname and queue searches missed the broader published formalization. It covers every one of the 1681 triple-packing representatives.",
+      "desk_disposition": "Released the exact ten-index site lead."
+    }
+  },
+  "original_author": "David I. Goldstick",
+  "original_publication": "https://isitsolved.com/journal/2611.00339/the-erdos-faber-lovasz-conjecture-for-n-10-checked-in-lean",
+  "external_source": "https://github.com/innov8ion/erdos19-efl-le-ten/tree/84df1a8c96387ae256ca90b2d05c3baf1c9a320a",
+  "external_ref": "84df1a8c96387ae256ca90b2d05c3baf1c9a320a",
+  "license": "Apache-2.0",
+  "external_lean": "v4.36.0",
+  "canonical_lean": "v4.33.1",
+  "immutable_sources": [
+    {
+      "path": "Erdos19LeTen/Core.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d10c5c2314315488cb5db00e298aaf5e6bcc865",
+      "size": 27086,
+      "url": "https://api.github.com/repos/innov8ion/erdos19-efl-le-ten/git/blobs/6d10c5c2314315488cb5db00e298aaf5e6bcc865"
+    },
+    {
+      "path": "Erdos19LeTen/Data10/Col.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "278ca1f41d0c720fab9325b3530e92814a90f126",
+      "size": 6252,
+      "url": "https://api.github.com/repos/innov8ion/erdos19-efl-le-ten/git/blobs/278ca1f41d0c720fab9325b3530e92814a90f126"
+    },
+    {
+      "path": "Erdos19LeTen/LeTen.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2dd11963a4bee1629e3e74310825dd246a31cc1",
+      "size": 1363,
+      "url": "https://api.github.com/repos/innov8ion/erdos19-efl-le-ten/git/blobs/b2dd11963a4bee1629e3e74310825dd246a31cc1"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "size": 11357,
+      "url": "https://api.github.com/repos/innov8ion/erdos19-efl-le-ten/git/blobs/8dada3edaf50dbc082c9a125058f25def75e625a"
+    },
+    {
+      "path": "lean-toolchain",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+      "size": 25,
+      "url": "https://api.github.com/repos/innov8ion/erdos19-efl-le-ten/git/blobs/00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+    }
+  ],
+  "checked_declaration": "theorem col10 (E : Finset (Line 10)) (hE : Lin E) (hE2 : ∀ a ∈ E, 2 ≤ a.card) : Col E :=\n  col_of_rows 10 le_rfl R10 D10 hR10 h0R10 hD10 E hE hE2",
+  "definitions": [
+    "abbrev Line (n : ℕ) := Finset (Fin n)\n\n/-- Two different lines share at most one point. -/\ndef Lin {n : ℕ} (L : Finset (Line n)) : Prop :=",
+    "def Lin {n : ℕ} (L : Finset (Line n)) : Prop :=\n  ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1\n\n/-- The lines can be coloured with `n` colours so that intersecting lines differ. -/",
+    "def Col {n : ℕ} (E : Finset (Line n)) : Prop :=\n  ∃ f : Line n → ℕ, (∀ a ∈ E, f a < n) ∧\n    ∀ a ∈ E, ∀ b ∈ E, a ≠ b → (a ∩ b).Nonempty → f a ≠ f b\n"
+  ],
+  "comparison": "For E = L, H2's first premise is hE2 and its second is definitionally Lin L. Choose f, its bound and the conflict property from col10. Restrict it to A : L by assigning Fin.mk (f A.val) (bound A.val A.property). Distinct subtype elements have distinct carrier sets; congruence on Fin.val turns a conflicting colour equality into the prohibited equality of finite line colors. H2's five additional hypotheses need not be used.",
+  "data10_source_count": 72,
+  "data10_source_bytes": 1711232,
+  "canonical_status": "Source-level implication comparison. W107 reports its private probe failed, no official acceptance and no upstream submission. No transplant or new H2 claim. Signed H3 seq 44530 remains an independently checked canonical representation; no claim to be the first n≤10 theorem."
+}
