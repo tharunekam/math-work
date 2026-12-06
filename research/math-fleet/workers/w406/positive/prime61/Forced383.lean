@@ -63,7 +63,8 @@ theorem forced151 {l : ℕ} (h : Derives (l+1) 127 1 68719476736 factors127) :
     have paid := prices k ⟨0, by decide⟩ {19} (by decide) (by exact (show 1 ≤ (3 : ℕ) by decide +kernel))
       closed H151 (by exact (show Nat.Prime 151 by decide +kernel)) (Or.inr ⟨19, by decide⟩)
     have charge : (1 : ℚ) / 75 ≤ cost 19 := by
-      norm_num [candidate, k] at paid ⊢ <;> exact paid
+      norm_num [candidate, k] at paid ⊢
+      exact paid
     linarith only [tight, charge, hr, floorNonnegative]
   let k : Fin ((z + 1).log2 + 1) := ⟨3, exponentBound 3 z (by omega)⟩
   have next := edges k ⟨0, by decide⟩ {19} (by decide) (by exact (show 1 ≤ (3 : ℕ) by decide +kernel))
@@ -95,9 +96,11 @@ theorem forced383 {l : ℕ} (h : Derives (l+1) 151 1 549755813888 factors151) :
     have paid487 := prices k3 ⟨0, by decide⟩ {61} (by decide) (by exact (show 1 ≤ (3 : ℕ) by decide +kernel))
       (show z ≤ 487 by omega) H487 (by exact (show Nat.Prime 487 by decide +kernel)) (Or.inr ⟨61, by decide⟩)
     have chargeRate : (1 : ℚ) / 191 ≤ rate := by
-      norm_num [candidate, k7] at paid383 ⊢ <;> exact paid383
+      norm_num [candidate, k7] at paid383 ⊢
+      exact paid383
     have charge61 : (1 : ℚ) / 243 ≤ cost 61 := by
-      norm_num [candidate, k3] at paid487 ⊢ <;> exact paid487
+      norm_num [candidate, k3] at paid487 ⊢
+      exact paid487
     linarith only [tight, chargeRate, charge61]
   let k : Fin ((z + 1).log2 + 1) := ⟨7, exponentBound 7 z (by omega)⟩
   have next := edges k ⟨1, by decide⟩ ∅ (by decide) (by exact (show 1 ≤ (7 : ℕ) by decide +kernel))

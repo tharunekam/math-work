@@ -66,7 +66,8 @@ theorem state43_forces47 {l : ℕ} (h : Derives (l+1) 43 2 16777216 X43) :
     have p := prices k ⟨1, by decide⟩ ∅ (by decide) (by exact (show 1 ≤ (4 : ℕ) by decide +kernel))
       small H47 (by exact (show Nat.Prime 47 by decide +kernel)) (Or.inl (by exact (show (1 : ℕ) ≠ 0 by decide)))
     have charge : (1:ℚ)/23 ≤ rate := by
-      norm_num [candidate,k] at p ⊢ <;> exact p
+      norm_num [candidate,k] at p ⊢
+      exact p
     linarith only [tight,charge]
   let k : Fin ((z+1).log2+1) := ⟨4,indexBound 4 z (by omega)⟩
   have next := edges k ⟨1, by decide⟩ ∅ (by decide) (by exact (show 1 ≤ (4 : ℕ) by decide +kernel))
@@ -106,8 +107,12 @@ theorem state47_forces61 {l : ℕ} (h : Derives (l+1) 47 1 268435456 X47) :
       small (show 61 ≤ H by omega) (by exact (show Nat.Prime 61 by decide +kernel)) (Or.inr ⟨31, by decide⟩)
     have d := prices k3 ⟨0, by decide⟩ {13} (by decide) (by exact (show 1 ≤ (3 : ℕ) by decide +kernel))
       (show z ≤ 103 by omega) H103 (by exact (show Nat.Prime 103 by decide +kernel)) (Or.inr ⟨13, by decide⟩)
-    have p61 : (1:ℚ)/30 ≤ cost 31 := by norm_num [candidate,k1] at a ⊢ <;> exact a
-    have p103 : (1:ℚ)/51 ≤ cost 13 := by norm_num [candidate,k3] at d ⊢ <;> exact d
+    have p61 : (1:ℚ)/30 ≤ cost 31 := by
+      norm_num [candidate,k1] at a ⊢
+      exact a
+    have p103 : (1:ℚ)/51 ≤ cost 13 := by
+      norm_num [candidate,k3] at d ⊢
+      exact d
     linarith only [tight,hr,floorNonneg,p61,p103]
   let k : Fin ((z+1).log2+1) := ⟨1,indexBound 1 z (by omega)⟩
   have next := edges k ⟨0, by decide⟩ {31} (by decide) (by exact (show 1 ≤ (1 : ℕ) by decide +kernel))

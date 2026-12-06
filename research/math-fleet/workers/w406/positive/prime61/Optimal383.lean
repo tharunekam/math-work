@@ -34,7 +34,8 @@ theorem cutoff_minimal {z H e : ℕ} {cost : ℕ→ℚ} {rate : ℚ}
   have subtotal := Finset.sum_le_sum_of_subset_of_nonneg (f:=cost) contained
     (fun f hf _ => nonneg.trans (hc f hf))
   have selected : cost 13 + (cost 43 + (cost 61 + cost 383)) ≤ ∑ f∈X,cost f := by
-    norm_num [Finset.sum_insert] at subtotal ⊢ <;> exact subtotal
+    norm_num [Finset.sum_insert] at subtotal ⊢
+    exact subtotal
   have p1531 := MathFleet.W406.ForcedPrice.horizonFree (k:=2) (j:=0) (q:=1531) (U:={383})
     row (by decide) (by decide) (by decide) (by decide) cutoff (by decide) (Or.inr ⟨383,by decide⟩)
   have p1663 := MathFleet.W406.ForcedPrice.horizonFree (k:=7) (j:=0) (q:=1663) (U:={13})
