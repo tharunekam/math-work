@@ -214,12 +214,27 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
             targets.append('W51PhaseForkSchedule')
         if gate - recognition - phase_forks - refinement:
             targets.extend(['W51PhaseGrowth','W51PhysicalComplexity'])
+    # Special-purpose prerequisites and old calibration checks can supplement a
+    # changed source, but cannot represent its own compiler result.
+    source_dirs = {base, base.parent/'seven-history', base.parent/'dense-periods'}
+    changed_sources = {
+        path.stem: path for path in map(Path, changed)
+        if path.suffix == '.lean' and path.is_file() and path.resolve().parent in source_dirs
+    }
+    targets.extend(sorted(changed_sources))
+    receipt['changed_lean_sources'] = {
+        name: sha256(path.read_bytes()).hexdigest() for name, path in sorted(changed_sources.items())
+    }
     if not targets:
         targets=['W51DenseResetPhysical','W51DensePeriods','W51PhaseGrowth','W51SevenCatalogue']
 else:
     targets=['W51PhysicalForks','W51SpatialFork','W51SpatialComplexity','W51PhysicalComplexity','W51DenseSchedules','W51DenseBudget','W51DenseOnline','W51DenseSharp','W51DenseResetPhysical','W51PhaseGrowth','W51SevenCatalogue']
 for top in targets:
     compile_module(top)
+
+for name, digest in receipt.get('changed_lean_sources', {}).items():
+    assert name in receipt['files'], ('changed module missing from kernel results', name)
+    assert receipt['files'][name]['source_sha256'] == digest, ('changed source mismatch', name)
 receipt['passed'] = all(r['passed'] for r in receipt['files'].values())
 (out/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
 if 'W51EasternSynchronization' in seen:
