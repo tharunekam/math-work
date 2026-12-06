@@ -143,14 +143,14 @@ theorem gap_of_nonzero_prefixes (p : ℕ → ℕ) (hp : ∀ i, 2 ≤ p i) (hs : 
         have kr : ((r-i : ℕ) : ℝ) ≤ (r : ℝ) := by exact_mod_cast Nat.sub_le r i
         have tail' : |ratio p i-ratio p r| ≤ (r : ℝ)/(p i : ℝ) :=
           tail.trans (div_le_div_of_nonneg_right kr pi0.le)
-        have short : |ratio p i-ratio p r|*(2*z)<1 := by
+        have short : |ratio p i-ratio p r| * (2*z)<1 := by
           apply lt_of_le_of_lt (mul_le_mul_of_nonneg_right tail' (by positivity)) _
           rw [div_mul_eq_mul_div, div_lt_iff₀ pi0]
           dsimp [z]; nlinarith only [big]
-        have triangle : |ratio p i-(a : ℝ)/b| ≤ |ratio p i-ratio p r|+delta := by
+        have triangle : |ratio p i-(a : ℝ)/b| ≤ |ratio p i-ratio p r| + delta := by
           simpa [delta] using (abs_sub_le (ratio p i) (ratio p r) ((a : ℝ)/b))
         have pg := prefix_gap hp hb i (hne i hir')
-        change 1 ≤ |ratio p i-(a : ℝ)/b|*z at pg
+        change 1 ≤ |ratio p i-(a : ℝ)/b| * z at pg
         nlinarith only [pg, mul_le_mul_of_nonneg_right triangle hz, short, sm]
       change denominator p i * p i ≤ c * bound c i * bound c i
       calc
