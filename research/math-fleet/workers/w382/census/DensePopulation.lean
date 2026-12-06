@@ -1,5 +1,6 @@
 import TwoEndedTileScore
 import PhysicalSuffixSearch
+import PackedFree
 import RangedCatalogue
 
 namespace Erdos142Interval90.DensePopulation

@@ -1,12 +1,13 @@
 /** Recompute exact completions for all possible first twelve sites of a 21-point half. */
 import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {maskCapacities} from './catalogue_search.mjs';
 import {physicalWords} from './physical_words.mjs';
 
-function census21Front(caps,rank,physical,keys) {
- const width=45,depth=12,target=21;
+export function censusFront(target,caps,rank,physical,keys,visitWord=null) {
+ const width=45,depth=12;
  const powers=Array.from({length:46},(_,i)=>2**i);
  const offsets=Array.from({length:46},(_,i)=>2**Math.max(i-20,0));
  const pc=x=>{let n=0;for(;x;x&=x-1)n++;return n;};
@@ -41,7 +42,11 @@ function census21Front(caps,rank,physical,keys) {
    const levels=Array(34).fill(0);
    function walk(p,lo,hi,bl,bh,k){
      visited++;levels[p-depth]++;maxDepth=Math.max(maxDepth,p);
-     if(k===0){profiles++;return;}
+     if(k===0){
+       profiles++;
+       if(visitWord)visitWord((lo>>>0)+2**32*(hi>>>0));
+       return;
+     }
      if(p===width||!fits(p,bl,bh,k)){pruned++;return;}
      walk(p+1,lo,hi,bl,bh,k);
      if(p<32?bl&(1<<p):bh&(1<<(p-32)))return;
@@ -55,29 +60,32 @@ function census21Front(caps,rank,physical,keys) {
  }
  return rows;
 }
-const read=path=>readFileSync(new URL(path,import.meta.url));
-const reference=JSON.parse(read('population21-front12.json'));
-const bytes=read('population21-front12.tsv');
-assert.equal(createHash('sha256').update(bytes).digest('hex'),reference.table_sha256);
-const records=bytes.toString('ascii').trim().split('\n').map(line=>line.split('\t').map(Number));
-const first=new Float64Array(4096);
-const checked=(population,each)=>physicalWords(population,w=>{
-  const key=w%4096;
-  if(!first[key])first[key]=w;
-  each(w);
-});
-const result=census21Front(JSON.parse(read('maxima-through-45.json')).caps,maskCapacities(20),
-  checked,Array.from({length:4096},(_,key)=>key));
-for(const r of result){
-  const [key,n,visits,w,obstruction]=records[r.key];
-  assert.deepEqual([key,n,visits,w],[r.key,r.profiles,r.nodes,first[r.key]]);
-  assert.equal(obstruction>=0,Boolean(r.obstructed));
-  if(obstruction>=0){
-    const a=obstruction%12,d=Math.floor(obstruction/12);
-    assert(d>0 && a+3*d<12 && [0,1,2,3].every(i=>Boolean(key&(1<<(a+i*d)))));
+
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+  const read=path=>readFileSync(new URL(path,import.meta.url));
+  const reference=JSON.parse(read('population21-front12.json'));
+  const bytes=read('population21-front12.tsv');
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),reference.table_sha256);
+  const records=bytes.toString('ascii').trim().split('\n').map(line=>line.split('\t').map(Number));
+  const first=new Float64Array(4096);
+  const checked=(population,each)=>physicalWords(population,w=>{
+    const key=w%4096;
+    if(!first[key])first[key]=w;
+    each(w);
+  });
+  const result=censusFront(21,JSON.parse(read('maxima-through-45.json')).caps,maskCapacities(20),
+    checked,Array.from({length:4096},(_,key)=>key));
+  for(const r of result){
+    const [key,n,visits,w,obstruction]=records[r.key];
+    assert.deepEqual([key,n,visits,w],[r.key,r.profiles,r.nodes,first[r.key]]);
+    assert.equal(obstruction>=0,Boolean(r.obstructed));
+    if(obstruction>=0){
+      const a=obstruction%12,d=Math.floor(obstruction/12);
+      assert(d>0 && a+3*d<12 && [0,1,2,3].every(i=>Boolean(key&(1<<(a+i*d)))));
+    }
   }
+  assert.equal(result.reduce((s,r)=>s+r.nodes,0),reference.total_visited);
+  assert.equal(result.reduce((s,r)=>s+r.profiles,0),reference.total_profiles);
+  console.log(JSON.stringify({visited:reference.total_visited,profiles:reference.total_profiles,
+    possible:reference.possible_initial_words,impossible:reference.impossible_initial_words}));
 }
-assert.equal(result.reduce((s,r)=>s+r.nodes,0),reference.total_visited);
-assert.equal(result.reduce((s,r)=>s+r.profiles,0),reference.total_profiles);
-console.log(JSON.stringify({visited:reference.total_visited,profiles:reference.total_profiles,
-  possible:reference.possible_initial_words,impossible:reference.impossible_initial_words}));
