@@ -16,7 +16,7 @@ theorem MathFleet.W853.lipschitz_band_cancellation
     Equiv.sum_comp σ (fun i => (x i) ^ 2)
   have quadratic : (∑ i, (d i) ^ 2) = -(2 * ∑ i, d i * x i) := by
     calc
-      _ = ∑ i, ((x (σ i)) ^ 2 - (x i) ^ 2) - 2 * (d i * x i) := by
+      _ = ∑ i, (((x (σ i)) ^ 2 - (x i) ^ 2) - 2 * (d i * x i)) := by
         apply Finset.sum_congr rfl
         intro i _
         dsimp [d]
