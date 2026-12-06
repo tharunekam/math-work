@@ -49,8 +49,9 @@ if 'name = "OMAReductions"' not in lakefile.read_text(encoding="utf-8"):
                      'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
 
 # Each interval reduction imports its original endpoint and the shared parent.
-ends = [r["module"] for r in modules if r["target"].endswith(".H3.R1.H3.R1.lean")
-        or r["target"].endswith(".H4.R1.H3.R1.lean")]
+first_split = root + ".H4.R1.H1.R1.H4.R1"
+terminal_paths = {first_split + ".H" + str(endpoint) + ".R1.H3.R1.lean" for endpoint in (3, 4)}
+ends = [r["module"] for r in modules if r["target"] in terminal_paths]
 assert len(ends) == 2 and len(modules) == 8
 command = ["lake", "build", *ends]
 with (out / "prepare.log").open("wb") as stream:
