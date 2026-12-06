@@ -66,8 +66,8 @@ theorem binomial_layer {n depth : ℕ} (F : ℕ → Finset (Finset α))
       exact Nat.le_of_mul_le_mul_right mult (Nat.succ_pos j)
   exact bound depth le_rfl
 
-/-- The 124-singleton specialization. The concrete interval incidence is checked separately. -/
 set_option maxRecDepth 65536 in
+/-- The 124-singleton specialization. The concrete interval incidence is checked separately. -/
 theorem graph32_layer_four (F : ℕ → Finset (Finset α))
     (root : (F 0).Nonempty)
     (size : ∀ i ≤ 4, ∀ s ∈ F i, s.card = i)

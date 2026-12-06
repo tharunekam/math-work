@@ -115,6 +115,8 @@ theorem canonical_two_blocks_mod_three {x z m n : ℕ} {P : Finset ℕ}
   change N+u+v+1 ≤ Erdos687.Y z
   have allSmall : ∀ j ∈ [m,n], j+1≤x := by simpa using And.intro hm hn
   have base := baseline [m,n] xz cover (by simpa using room) fresh allSmall
+  have eqw : width [m,n] = u+v := by simp [width,u,v]
+  rw [eqw] at base
   by_contra fail
   have tight : Erdos687.Y z = N+u+v := by omega
   have excluded (l r : List ℕ) (sum : l.sum+r.sum=m+n) (w : width l+width r=u+v)

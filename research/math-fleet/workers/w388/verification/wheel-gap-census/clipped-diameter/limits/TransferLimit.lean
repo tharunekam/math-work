@@ -1,5 +1,7 @@
 import ClippedDiameter
 
+/-! Superadditivity and cutoff comparisons for admissible tuple diameters. -/
+
 namespace WheelClipped
 open WheelAdmissible
 

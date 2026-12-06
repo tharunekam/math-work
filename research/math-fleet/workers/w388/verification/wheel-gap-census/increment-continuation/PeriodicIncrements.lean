@@ -91,7 +91,7 @@ theorem exists_sparse_period (B : ℕ) : ∃ Q : ℕ, B * Q.totient < Q := by
     have eq : (f p : ℝ) * (p : ℝ) = (Q : ℝ) := by exact_mod_cast identity hp
     have nzp : (p : ℝ) ≠ 0 := by exact_mod_cast p.2.ne_zero
     rw [← eq]
-    field_simp <;> ring
+    field_simp
   have bound : (∑ p ∈ F, (1 / (p : ℝ))) * (Q : ℝ) ≤ (B : ℝ) * (Q : ℝ) := by
     rw [scaled]
     exact_mod_cast natSum
