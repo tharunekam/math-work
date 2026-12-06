@@ -1,3 +1,7 @@
+## 41-module compiler return and copy aggregation, 11:15 UTC
+
+The [compiler receipt](receipts/47623306933.json) verifies 24 modules and 77 declarations. Five sources returned direct diagnostics and twelve dependents were blocked. Three new source repairs are recorded and the other two had already reached focused checkers. The [independent-copy aggregation theorem](copy_aggregation_price.md) bounds density and identifies a common retained input when the density loss vanishes. It covers universally square-free edgewise rules.
+
 ## Three-coordinate criteria for the unrestricted problem, 11:09 UTC
 
 A surplus in twice the edge density plus the fraction of empty squares forces two measurable patterns in three-dimensional faces. One compares the parities of opposite square faces and survives arbitrary vertex switching. The other compares four parallel edges. Each yields an equivalent cofinal extremal criterion. The existence of the needed near-maximizers remains open. The proof and exact finite replay are in [three_coordinate_price.md](three_coordinate_price.md). The [switching note](quadratic_switch_and_row_xor.md) now includes sharp Fourier and noise bounds.
