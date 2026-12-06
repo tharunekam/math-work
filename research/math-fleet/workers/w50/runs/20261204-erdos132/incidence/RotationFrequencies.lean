@@ -39,7 +39,7 @@ private theorem relation_ne {k l : ℕ} (higher : l<k) {c : ℂ} (nonzero : c≠
   have h3 : k-l≠k+k := by omega
   have h4 : k≠k+k := by omega
   apply nonzero
-  simpa only [relation,coeff_sub,coeff_add,coeff_monomial,ite_self,if_pos rfl,
+  simpa only [relation,coeff_sub,coeff_add,coeff_monomial,ite_self,if_pos rfl,if_pos True.intro,
     if_neg h1,if_neg h2,if_neg h3,if_neg h4,add_zero,sub_zero,zero_add,coeff_zero] using eq
 
 private theorem root_of_coincidence {u : ℂ} (unit : ‖u‖=1) {k l : ℕ} (low : l≤k)
@@ -69,7 +69,7 @@ private theorem relation_ne_same {k : ℕ} (positive : 0<k) {c d : ℂ} (differe
   have h1 : k-k≠k+k := by omega
   have h2 : k≠k+k := by omega
   have equal : c-d=0 := by
-    simpa only [relation,coeff_sub,coeff_add,coeff_monomial,if_pos rfl,if_neg h1,if_neg h2,
+    simpa only [relation,coeff_sub,coeff_add,coeff_monomial,if_pos rfl,if_pos True.intro,if_neg h1,if_neg h2,
       add_zero,sub_zero,coeff_zero] using eq
   exact different (sub_eq_zero.mp equal)
 
