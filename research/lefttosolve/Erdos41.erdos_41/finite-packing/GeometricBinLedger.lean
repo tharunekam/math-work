@@ -41,7 +41,8 @@ theorem quartic_eq (A B J : Nat) :
       (((A^4-B^4)*monomial A B (4*(J-1)) (4*J):Nat):Int) := by
     unfold binWidth
     rw [←cast_pow,←cast_mul,GeometricBinPowers.quartic A B J j (List.mem_range.mp hj)]
-  rw [total_congr _ _ _ each,const_total,List.length_range,cast_mul]
+  rw [total_congr _ _ _ each,const_total,List.length_range]
+  simp only [cast_mul]
 
 /-- The exact squared histogram cost, including the lowest interval of
 width twice the smoothing length. -/
@@ -54,11 +55,11 @@ theorem norm_eq (A B J : Nat) :
   let H := T J
   let F (j : Nat) : Int := (width (cell T G H J j):Int)*(G j:Int)^2
   have low (j : Nat) (hj : j<J) : width (cell T G H J j)=T j-T (j+1) := by
-    unfold width cell
+    unfold FiniteTestHistogram.width cell
     simp only [if_neg (by omega : j≠J)]
     omega
   have floorWidth : width (cell T G H J J)=2*T J := by
-    unfold width cell H
+    unfold FiniteTestHistogram.width cell H
     simp only [if_true]
     omega
   have each (j : Nat) (hj : j∈List.range J) : F j =
@@ -101,8 +102,8 @@ theorem signal_lower (A B J M E : Nat) (s : Nat → Nat) (budget : E≤8*J-8)
     (((W p.1:Int)^2+(W p.2:Int)^2)*(entry G levelAt p.1 p.2:Int))
   have positive (p : Nat × Nat) : 0≤F p := by
     apply Int.mul_nonneg
-    · exact Int.mul_nonneg (Int.ofNat_zero_le _) (Int.ofNat_zero_le _)
-    · exact Int.mul_nonneg (Int.add_nonneg (Int.sq_nonneg _) (Int.sq_nonneg _)) (Int.ofNat_zero_le _)
+    · exact Int.mul_nonneg (Int.natCast_nonneg _) (Int.natCast_nonneg _)
+    · exact Int.mul_nonneg (Int.add_nonneg (Int.sq_nonneg _) (Int.sq_nonneg _)) (Int.natCast_nonneg _)
   have value (d j : Nat) (dm : d≤M) (left : s d≤j) (right : j+d<J) :
       F (j,j+d)=((unit*part d:Nat):Int) ∧ F (j+d,j)=((unit*part d:Nat):Int) := by
     have fw : entry G levelAt j (j+d)=G (j-s d) := by
@@ -123,7 +124,8 @@ theorem signal_lower (A B J M E : Nat) (s : Nat → Nat) (budget : E≤8*J-8)
         (((W j:Int)^2+(W (j+d):Int)^2)*(entry G levelAt j (j+d):Int))=_
       rw [fw]
       unfold binWidth
-      simpa only [cast_pow,cast_add,cast_mul] using congrArg Int.ofNat natural
+      have casted := congrArg (fun x : Nat => (x:Int)) natural
+      simpa only [cast_pow,cast_add,cast_mul] using casted
     refine ⟨common,?_⟩
     rw [←common]
     change binWidth K (j+d)*binWidth K j*
