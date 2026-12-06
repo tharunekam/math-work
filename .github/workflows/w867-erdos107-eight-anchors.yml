@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: da367c18a1a6ac81a6a306d5fbb33a353b52b5b3
+          ref: 05a65c83979b44017de303bfcf3df8e61d3b780a
           path: checker
           persist-credentials: false
           sparse-checkout: |
@@ -50,7 +50,9 @@ jobs:
           cp "../evidence/$SOURCE_DIR/$target" "$target"
           sha256sum "$target" | tee ../results/proof-sha256
           git add --sparse -- "$target"
-          git -c user.name="Math fleet verifier" -c user.email="math-fleet@users.noreply.github.com" commit -m "Check $PROBLEM"
+          export GIT_AUTHOR_DATE="2026-12-06T21:56:00Z"
+          export GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+          git -c user.name="Math fleet verifier" -c user.email="math-fleet@users.noreply.github.com" commit -m "Prove the eight-anchor sixteen-point case of Erdos 107"
           git rev-parse HEAD > ../results/tested-commit
           git diff-tree --no-commit-id --name-status -r HEAD > ../results/diff
           test "$(cat ../results/diff)" = "$(printf 'A\t%s' "$target")"
