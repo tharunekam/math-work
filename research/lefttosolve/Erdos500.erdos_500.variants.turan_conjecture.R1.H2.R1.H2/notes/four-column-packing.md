@@ -240,6 +240,8 @@ Here \(N_{\mathrm{land}}=O(\varepsilon^{-2}\Lambda)\), while \(D\le99K/\eta\). I
 
 The exponential estimates above are mathematical consequences of the displayed finite inequalities. The latest completed kernel run verified the sharp link covers. The dyadic landmark lemma, exact label cardinality, and explicit balanced denominator are formalized at worker revision `461c042` and await their kernel results. The full bound in exponential form has no Lean acceptance receipt. [Landmark source](../W390LandmarkDecay.lean) · [Label cardinality](../W390LabelCardinality.lean) · [Balanced denominator](../W390BalancedParameters.lean) · [Kernel receipt](../receipts/47569132844/result.json)
 
+Two further Lean candidates expose the witnesses in this estimate. The landmark theorem specifies the sample lengths, both rounded radii, the link-cover density and the host threshold. The repair theorem takes a finite bounded-table estimate and returns the density minimum and the maximum of the three size thresholds displayed above. Both await native checking. [Explicit landmark parameters](../W390SharpLandmarkParameters.lean) · [Explicit repair parameters](../W390QuantitativeRemoval.lean)
+
 ### Every finite host size
 
 Suppose the eventual theorem supplies a density \(\delta_0>0\) and threshold \(N\). The same edit tolerance works at every order with
