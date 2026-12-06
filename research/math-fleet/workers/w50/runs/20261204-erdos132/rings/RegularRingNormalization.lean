@@ -38,6 +38,7 @@ theorem fromScales_outerScale (c a b : ℂ) (ha : a ≠ 0) (hb : b ≠ 0) (diff 
   have ne : (‖a/b‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ratio_pos ha hb).ne'
   field_simp [hb,ne] <;> ring
 
+set_option maxHeartbeats 2000000 in
 theorem exists_polygon_model (n m : ℕ) [NeZero n] [NeZero m]
     (c a b : ℂ) (ha : a ≠ 0) (hb : b ≠ 0) (diff : ‖a‖ ≠ ‖b‖) :
     ∃ P : Model, P.outer n = polygon n c a ha ∧ P.inner m = polygon m c b hb := by
@@ -45,6 +46,7 @@ theorem exists_polygon_model (n m : ℕ) [NeZero n] [NeZero m]
   refine ⟨P,?_,rfl⟩
   have eq : (⟨P.outerScale,P.outer_ne⟩ : {z : ℂ // z ≠ 0}) = ⟨a,ha⟩ :=
     Subtype.ext (fromScales_outerScale c a b ha hb diff)
+  change polygon n c P.outerScale P.outer_ne = polygon n c a ha
   exact congrArg (fun z : {z : ℂ // z ≠ 0} => polygon n c z.val z.property) eq
 
 end Erdos132.RegularRingCross

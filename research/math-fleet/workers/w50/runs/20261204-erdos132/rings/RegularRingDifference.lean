@@ -54,6 +54,7 @@ theorem symmetric_difference (P : Model) (n m : ℕ) [NeZero n] [NeZero m] (larg
     let Y := crossSpectrum (P.outer n) (P.inner m)
     (X \ Y) ∪ (Y \ X) ⊆ rareDistances (P.outer n∪P.inner m) := by
   classical
+  dsimp only
   intro d hd
   rcases mem_union.mp hd with outer|out
   · obtain ⟨own,missing⟩ := mem_sdiff.mp outer

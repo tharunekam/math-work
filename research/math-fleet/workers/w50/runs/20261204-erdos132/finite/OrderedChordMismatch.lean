@@ -46,10 +46,16 @@ private theorem clean_scan {h a b : ℝ} (pitch : h ≠ 1) (centers : a ≠ b)
   | nil => intro _ _; trivial
   | left v s ih =>
     intro ha hb
-    exact ⟨by intro t eq; cases eq,ih (cadence_tail ha) hb⟩
+    constructor
+    · intro t eq
+      cases eq
+    · exact ih (cadence_tail ha) hb
   | right v s ih =>
     intro ha hb
-    exact ⟨by intro t eq; cases eq,ih ha (cadence_tail hb)⟩
+    constructor
+    · intro t eq
+      cases eq
+    · exact ih ha (cadence_tail hb)
   | both v s ih =>
     intro ha hb
     constructor

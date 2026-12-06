@@ -9,7 +9,7 @@ open scoped Classical
 private theorem root_power {n L : ℕ} (u : rootsOfUnity n ℂ) (divides : n ∣ L) :
     ((u : ℂˣ) : ℂ)^L = 1 := by
   obtain ⟨k,rfl⟩ := divides
-  have hp : (u : ℂˣ)^n = 1 := (mem_rootsOfUnity.mp u.property)
+  have hp : (u : ℂˣ)^n = 1 := (mem_rootsOfUnity n (u : ℂˣ)).mp u.property
   have hc := congrArg (fun x : ℂˣ => (x : ℂ)) hp
   have e : ((u : ℂˣ) : ℂ)^n = 1 := by simpa using hc
   simp [pow_mul,e]
