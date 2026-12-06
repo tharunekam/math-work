@@ -1,7 +1,7 @@
 /** Extend a prescribed complete boundary into the square. The raw tiles
  * outside the edge have arbitrary integer origins and both orientations.
  * Failure exhausts every placement through the named strip height. */
-function completeEdgeExtension(side,edge,labels,depth,{limit=3000,hints=[]}={}) {
+function completeEdgeExtension(side,edge,labels,depth,{limit=3000,hints=[],requireCompletable=depth===side}={}) {
  const row=edge.slice().sort((a,b)=>a[1]-b[1]),sky=new Uint16Array(side),inUse=new Set();
  let pos=0;for(const [k,x,y,w,h]of row){if(y||x!==pos||inUse.has(k)||Math.min(w,h)!==k||Math.max(w,h)!==k+1)
    throw Error('Invalid complete boundary chain');inUse.add(k);sky.fill(h,x,x+w);pos+=w;}
@@ -30,9 +30,9 @@ function completeEdgeExtension(side,edge,labels,depth,{limit=3000,hints=[]}={}) 
  function go(mask){
    if(++nodes>limit){capped=true;return false;}
    let x=0,y=sky[0];for(let i=1;i<side;i++)if(sky[i]<y){x=i;y=sky[i];}
-   best=Math.max(best,y);if(y>=depth){solution=used.map(p=>p.slice());return true;}
+   best=Math.max(best,y);if(y>=depth&&(!requireCompletable||!mask||shapeFits(mask))){solution=used.map(p=>p.slice());return true;}
    let end=x+1;while(end<side&&sky[end]===y)end++;if(!possible(mask,end-x))return false;
-   if(depth===side&&!shapeFits(mask))return false;
+   if(requireCompletable&&!shapeFits(mask))return false;
    const key=mask+':'+String.fromCharCode(...sky);if(dead.has(key))return false;
    const options=[];for(let i=0;i<raw.length;i++)if(mask&bits[i])for(const w of [raw[i],raw[i]+1]){
     const h=2*raw[i]+1-w;if(x+w<=end&&y+h<=side)options.push([i,w,h]);}
