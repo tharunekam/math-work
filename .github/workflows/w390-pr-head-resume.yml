@@ -1,0 +1,112 @@
+name: Resume exact W390 PR paths from the authenticated native archive
+'on':
+  push:
+    branches: ['research/math-fleet/w390']
+    paths:
+      - '.github/workflows/w390-pr-head-resume.yml'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/resume_w390_heads.py'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/check_resume_w390_heads.py'
+  workflow_dispatch:
+    inputs:
+      journal_id:
+        description: Optional previous continuation artifact ID
+        required: false
+        type: string
+      journal_sha256:
+        description: Required SHA-256 if restoring a continuation artifact
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: w390-pr-head-resume
+  cancel-in-progress: false
+jobs:
+  census:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 135
+    env:
+      SRC: 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification'
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/pr_head_paths.py
+            /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/check_pr_head_paths.py
+            /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/resume_w390_heads.py
+            /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/check_resume_w390_heads.py
+      - name: Check the immutable source and resume regressions
+        run: |
+          set -euo pipefail
+          test "$(git hash-object "$SRC/pr_head_paths.py")" = 6c5581274b616b0f85610ffb1176ed9c9d9ae045
+          python3 -I "$SRC/check_pr_head_paths.py" "$SRC/pr_head_paths.py"
+          python3 -I "$SRC/check_resume_w390_heads.py" "$SRC/resume_w390_heads.py"
+      - name: Download the exact partial archive and authenticate its cursor
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOURNAL_ID: ${{ inputs.journal_id }}
+          JOURNAL_SHA256: ${{ inputs.journal_sha256 }}
+        run: |
+          set -euo pipefail
+          mkdir -p native
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16007064698" > native/metadata.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16007064698/zip" > native/native.zip
+          extra=()
+          if [[ -n "$JOURNAL_ID" || -n "$JOURNAL_SHA256" ]]; then
+            [[ "$JOURNAL_ID" =~ ^[0-9]+$ && "$JOURNAL_SHA256" =~ ^[0-9a-f]{64}$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$JOURNAL_ID" > native/journal-metadata.json
+            jq -e --arg id "$JOURNAL_ID" --arg sha "$JOURNAL_SHA256" '(.id|tostring)==$id and .digest==("sha256:"+$sha) and (.name|startswith("w390-resume-progress-"))' native/journal-metadata.json
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$JOURNAL_ID/zip" > native/journal.zip
+            extra=(--journal native/journal.zip --journal-sha256 "$JOURNAL_SHA256")
+          fi
+          python3 -I "$SRC/resume_w390_heads.py" "$SRC/pr_head_paths.py" native/native.zip native/metadata.json progress "${extra[@]}"
+      - name: Preserve the original ZIP and authenticated cursor before live reads
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-resume-seed-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            native/native.zip
+            native/metadata.json
+            progress/seed.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Read the suffix and fresh roster with a 32-minute deadline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I "$SRC/resume_w390_heads.py" "$SRC/pr_head_paths.py" native/native.zip native/metadata.json progress --minutes 32
+      - name: Preserve the first full continuation journal
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-resume-progress-first-${{ github.run_id }}-${{ github.run_attempt }}
+          path: progress
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Finish outstanding versions and fresh open deltas with an 82-minute deadline
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! jq -e '.status == "complete"' progress/summary.json >/dev/null; then
+            python3 -I "$SRC/resume_w390_heads.py" "$SRC/pr_head_paths.py" native/native.zip native/metadata.json progress --minutes 82
+          fi
+      - name: Preserve the final continuation journal
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-resume-progress-final-${{ github.run_id }}-${{ github.run_attempt }}
+          path: progress
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Require completed phases with every immutable version resolved
+        if: always()
+        run: |
+          set -euo pipefail
+          jq -e '{status,stage,journal_pages,checked_per_phase,unresolved,observed_hits,at}' progress/summary.json
+          jq -e '.status=="complete" and .stage.stage=="complete" and (.unresolved|length)==0' progress/summary.json >/dev/null
