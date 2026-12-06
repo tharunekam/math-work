@@ -51,7 +51,7 @@ let lastWidthTables = null;
 // Reflections within the squares make the largest rectangle vertical. Board interchange
 // puts this domino in the first square. Its coordinates remain unrestricted.
 export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind = "domino",
-    firstRowStart = 0, firstRowCount = Infinity, singleRectangle = false, gateFactory = null, acceptSubset = null) {
+    firstRowStart = 0, firstRowCount = Infinity, singleRectangle = false, gateFactory = null, acceptSubset = null, optionalGateFactory = null) {
   if (acceptSubset !== null && (typeof acceptSubset !== "function" || !singleRectangle)) {
     throw Error("Subset search requires a single rectangle and an acceptance callback");
   }
@@ -67,6 +67,8 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   } else if (!Number.isSafeInteger(width)||width<2||width%2||(height!==width&&height!==2*width)) {
     throw new Error("Expected one or two equal even-sided squares");
   }
+  if (optionalGateFactory && (!acceptSubset || tileKind!=="oblong" || width!==height))
+    throw Error("Optional diagonal gates need a single square of raw oblongs");
   const fixedLargest = !singleRectangle || width===height;
   if (tileKind !== "domino" && tileKind !== "oblong") throw new Error("Unknown rectangle family");
   const longSide = label => tileKind === "domino" ? 2 * label : label + 1;
@@ -89,6 +91,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
     const i = labels.findIndex(k=>k<=span);
     return i < 0 ? labels.length : i;
   }) : null;
+  const optionalGate = optionalGateFactory ? optionalGateFactory(width,height,labels) : null;
   const gate=gateFactory?gateFactory(width,height,labels):null;let gateRejected=0;
   const wide = count > 52;
   const bits = labels.map((_,i) => wide ? (1n << BigInt(i)) : 2 ** i);
@@ -376,6 +379,11 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
       cacheHits++;
       return false;
     }
+    if (optionalGate && !optionalGate(remaining,height-next,width*height-placedArea,schedule)) {
+      gateRejected++;
+      return false;
+    }
+
     // Geometry depends on earlier start times. Cache a failed interval profile
     // only when no coordinate-realization test occurred anywhere below it.
     const previousTests = geometryTests;
@@ -403,7 +411,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
     partialFirstRow: budgetStopped ? currentFirstRow : null,
     rangeFinished, rootEnumerationComplete, completeRootCoverage,
     visits, roots: firstRows, pruned, maxTilesInSomeSchedule: maximumPlaced,
-    complete, geoNodes: geometryNodes, solution,...(acceptSubset?{optionalInventory:true,areaPrunes}:{}),...(gate?{gateRejected}: {})
+    complete, geoNodes: geometryNodes, solution,...(acceptSubset?{optionalInventory:true,areaPrunes}:{}),...((gate||optionalGate)?{gateRejected}: {}),...(optionalGate?.statistics?{optionalGate:optionalGate.statistics}:{})
   };
 }
 
