@@ -1,0 +1,3 @@
+# Five original native simplex declarations
+
+On original run 47606418364 the compiler freshly reimported five full simplex declarations on groups one and two, all with propext, Classical.choice and Quot.sound. The original root 925 gate had already been included. The independent log audit rehashed the 620 literal command streams and checked all 312 command statuses. Four mathlib-cache streams have only their original hashes. The exact compressed original ZIP descriptors are recorded in the individual audits; their bytes remain in the original Actions artifacts. The full 1,006-cell mathematical result and the registered sixteen-vertex theorem have distinct verification statuses.
