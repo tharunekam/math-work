@@ -1,0 +1,27 @@
+name: Recover the three original cutoff-137 integer receipts after checking their complete ZIP
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['research/math-fleet/workers/w843/operations/recover-integer137.py', '.github/workflows/w843-recover-integer137.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/operations
+      - name: Verify the original ZIP digest, both integer verdicts and every source profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w843/operations/recover-integer137.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w843-recovered-integer137-${{ github.sha }}
+          path: original137/
+          if-no-files-found: error
