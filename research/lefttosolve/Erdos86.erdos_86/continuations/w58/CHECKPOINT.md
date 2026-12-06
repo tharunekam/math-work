@@ -467,3 +467,7 @@ The previous checker consumed its memory before reaching the geometry. CubeSatAx
 ## Independent kernel queues and proof review
 
 The canonical replacement and pair-padding repairs are in run 47605609307 from immutable stage `626a5c714fb1e86bf625033817105ee2fee2fd9c`. The modular Q4 geometry and neighbor-capacity sources are in run 47605539602 from `8d4154255e8f15a576bbe0f7c0685f64e9bd3b0d`. Independent review found no sign or multiplicity error in the uniform radius-two degree-gap proof. The unchanged official registry planner renewed generation 6 using the actual worker checkpoint; lease expires 2026-12-06T05:27:38Z. Root remains open.
+
+## Radius-two obstruction with exceptions on both spheres
+
+At every root of degree at least (2/3−10⁻⁵)n, the weighted degree deficit is substantial on the first or the second sphere, even when some neighbors are already low. At least one sphere contains more than 5·10⁻⁷ of its vertices below (2/3−1.05·10⁻⁵)n. The existing local proof now tracks separate first- and second-sphere error terms. Every inequality was replayed for all Q3 graphs at 52,568 root/threshold choices, and the seven new numerical comparisons were checked over rational numbers. This strengthens the local obstruction; it is not the unrestricted Turán conjecture.

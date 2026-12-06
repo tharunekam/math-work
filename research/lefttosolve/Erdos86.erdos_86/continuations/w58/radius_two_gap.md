@@ -70,3 +70,46 @@ There is also a small exact obstruction, without asymptotics. When $n=3q+1$ and 
 For $i\in M$ and $k\in R$, axis $i$ is retained at $\{k\}$. Thus $i,k$ are two retained axes there; the missing origin-to-$\{i\}$ edge forces axis $k$ to be retained at $\{i\}$. As $\{i\}$ and the origin have the same degree, $R_{\{i\}}=R$. Now choose different $i,j\in M$ and $k\in R$. Axes $i,j$ are both retained at $\{k\}$. At $\{i\}$ axis $k$ is retained and axis $j$ is missing, so axis $j$ is retained at $\{i,k\}$; similarly axis $i$ is retained at $\{j,k\}$. This makes the translated $ij$ square at $\{k\}$ full, a contradiction. The condition $q\ge2$ is necessary for this proof; the cubic square-free $Q_4$ realizes equality for $q=1$.
 
 The companion `radius_two_gap.js` checks the finite budget, triangle, weighted-triple and mixed-pair counts on actual graphs and verifies the numerical comparisons by exact rational cross multiplication. No Lean verification of this theorem is claimed.
+
+### A positive proportion of lower-degree sites close to every high-degree root
+
+The obstruction persists if exceptional sites of low degree are permitted on **both** layers. Set \(D=(2/3-10^{-5})n\), a real threshold, and let the root satisfy \(d_x\ge D\). For \(s=1,2\) define the total shortfall
+$$
+E_s=\sum_{\mathrm{dist}(x,y)=s}(D-d_y)_+ .
+$$
+For every \(n\ge100000\),
+$$
+\max\{E_1/n^2,\ E_2/n^3\}>10^{-6}.
+$$
+In particular, on at least one of these two spheres, more than \(5\cdot10^{-7}\) of its vertices have degree below \(D-5\cdot10^{-7}n\). If every first neighbor has degree at least \(D\), more than \(10^{-6}\) of the second sphere has degree below \(D-10^{-6}n\). These are statements at a specified root.
+
+Here are the error terms. Continue to write \(A=2n-3D+1,\ L=nA/2,\ a=A/n\). Suppose for contradiction \(e_1=E_1/n^2\) and \(e_2=E_2/n^3\) are both at most \(10^{-6}\). At the root the exact missing-edge budget gives
+$$
+0\le a_x+c_x\le r(2n-2D-r+1)/2+E_1\le L+E_1.
+$$
+Hence \(r\le2(n-D)+1+2E_1/r\), and the same strict bands \(.666<r/n<.667\), \(.333<m/n<.334\) hold. At a singleton \(y\), put \(\delta_y=(D-d_y)_+\), and let \(F_y\) sum the deficits of its retained neighbors. Then
+$$
+a_y+c_y\le d_y(2n-2D-d_y+1)/2+F_y
+          \le L+n\delta_y/2+F_y .
+$$
+The root contributes no deficit, and any pair has only two singleton predecessors, so \(\sum_y F_y\le2E_2\). Thus the bounds on the triangle counts of \(B\) and \(B[M]\) become \(nL+nE_1/2+2E_2\) and \(mL+nE_1/2+2E_2\).
+
+In the common-neighbor count for \(jk\in B[M]\), subtract \(\delta_j+\delta_k\) as well as \(g_j+g_k\). We have \(\sum g_j\le L+E_1\), and each error appears at most \(m\) times. Consequently
+$$
+T\le(n+m)L+\tfrac12 AW+(n/2+2m)E_1+2E_2,
+\qquad
+W^3\le6mTW+6m^3(mL+nE_1/2+2E_2).
+$$
+It follows that \(T/n^3\le.73a+3.168\cdot10^{-6}\) and
+$$
+w^3\le(1.5a+6.4\cdot10^{-6})w+.04a+.56\cdot10^{-6}.
+$$
+Since \(a\le.00004\), this forces \(w<.016\): for \(w\ge.016\), the left minus its linear term is at least \(.016(.016^2-.0000664)>.00000216\). When lower-bounding the mean \(\overline\alpha/n\), the additional cost is at most \(e_1/(m/n)\); thus it still exceeds \(.475\).
+
+Finally the mean mixed-pair degree is at least \(D-E_2/(rm)\); the missed outgoing arcs from \(R\) cost at most \(m(L+E_1)\) in the omission count. The final inequality would require
+$$
+D/n < .667+.167-\frac{.475^2}{2(.667)}
+     +\frac{.00002+.000001}{.666}+.00001
+     +\frac{.000001}{.666\cdot.333}<.666,
+$$
+which is impossible. The stated proportions follow by comparing the mean positive deficit to a two-level bound, using \((D-d)_+\le n\) and \(\binom n2<n^2/2\).

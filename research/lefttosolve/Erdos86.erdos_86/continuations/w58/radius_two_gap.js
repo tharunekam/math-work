@@ -91,4 +91,48 @@ for(let n=0;n<=4;++n){
   }
   report.cubes.push(ctr);
 }
+// Check the error-tolerant sphere bounds before using the large-n constants.
+function robust(G,E,x,D) {
+  const {N,n,axes,ix}=G,f=(v,i)=>+E[ix[v][i]],deg=v=>axes.reduce((a,i)=>a+f(v,i),0);
+  const R=axes.filter(i=>f(x,i)),M=axes.filter(i=>!f(x,i)),r=R.length,m=M.length,A=2*n-3*D+1;
+  if(r<D||A<0)return 0;
+  const y=i=>x^(1<<i),pair=(i,j)=>y(i)^(1<<j),loss=v=>Math.max(0,D-deg(v)),arc=(i,j)=>i!==j&&f(y(i),j),both=(i,j)=>arc(i,j)&&arc(j,i);
+  const E1=axes.reduce((s,i)=>s+loss(y(i)),0);let E2=0,tri=0,triM=0;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){E2+=loss(pair(i,j));for(let k=j+1;k<n;k++)if(both(i,j)&&both(i,k)&&both(j,k)){++tri;if(!f(x,i)&&!f(x,j)&&!f(x,k))++triM;}}
+  const L2=n*A;
+  ok(2*tri<=n*L2+n*E1+4*E2&&2*triM<=m*L2+n*E1+4*E2,["robust-tri",n,x,D]);
+  let T=0,W=0,alpha=0,alphaPairs=0,gSum=0,dmix=0;
+  for(const j of M){
+    const k=M.filter(i=>both(j,i)).length,Nj=M.filter(i=>!arc(j,i)).length,a=R.filter(i=>arc(j,i)).length;
+    W+=k;T+=k*Nj;alpha+=a;alphaPairs+=choose2(a);
+    gSum+=R.filter(i=>!arc(i,j)).length;
+    for(const i of R)dmix+=deg(pair(i,j));
+  }
+  ok(2*gSum<=L2+2*E1,["robust-root",n,x,D]);
+  ok(2*T<=(n+m)*L2+A*W+(n+4*m)*E1+4*E2,["robust-cross",n,x,D]);
+  ok(W**3<=6*m*T*W+3*m**3*(m*L2+n*E1+4*E2),["robust-weight",n,x,D]);
+  ok(2*alpha>=2*m*D-m*(m-1)-W-2*E1,["robust-singletons",n,x,D]);
+  ok(dmix>=r*m*D-E2&&2*dmix<=2*r*m*n-2*r*choose2(m)+m*(L2+2*E1)-2*alphaPairs,["robust-pairs",n,x,D]);
+  return 1;
+}
+const eta=F(1,1000000),s16=F(16,1000),s3168=F(3168,1000),s64=F(64,10),s56=F(56,100);
+const robustConstants=[
+ lt(add(rup,div(mul(F(2),eta),rlo)),rhi),
+ !lt(s3168,add(add(F(1,2),mul(F(2),mhi)),F(2))),
+ lt(mul(F(6),mul(mhi,s3168)),s64), lt(mul(F(15),pow(mhi,3)),s56),
+ lt(add(mul(F(4,100),amin),mul(s56,eta)),mul(s16,sub(sub(pow(s16,2),mul(F(15,10),amin)),mul(s64,eta)))),
+ lt(alow,sub(sub(sub(dmin,div(mhi,F(2))),div(s16,mul(F(2),mlo))),div(eta,mlo))),
+ lt(add(add(add(sub(add(rhi,div(mhi,F(2))),div(pow(alow,2),mul(F(2),rhi))),div(add(div(amin,F(2)),eta),rlo)),h),div(eta,mul(rlo,mlo))),rlo)
+];
+ok(robustConstants.every(Boolean),"robust rational constants");
+report.robustRationalComparisons=robustConstants.length;
+report.errorTolerantSpheres=[];
+for(let n=0;n<=4;++n){const G=geometry(n);let rootsAndThresholds=0;
+  const masks=n<=3?Array.from({length:2**G.edges.length},(_,k)=>BigInt(k)):[0n,0xe7dbe77en,0x6bd69bcdn,0x15031044n,0x300c3068n,0x6f9f54fcn];
+  for(const mask of masks){const E=G.edges.map((_,i)=>Number((mask>>BigInt(i))&1n));
+    if(G.faces.some(face=>face.every(w=>E[w])))continue;
+    for(let x=0;x<G.N;x++)for(let D=0;D<=n;D++)rootsAndThresholds+=robust(G,E,x,D);
+  }
+  report.errorTolerantSpheres.push({n,rootsAndThresholds});
+}
 process.stdout.write(JSON.stringify(report,null,2)+"\n");
