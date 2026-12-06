@@ -83,7 +83,7 @@ theorem bad_steps_bound (L H : Nat) :
     have h := Finset.mem_filter.mp hd
     obtain ⟨dp,k,kp,kle,att⟩ := h.2
     have dle : d≤H := by have r := Finset.mem_range.mp h.1; omega
-    have ea := mem_attained.mpr (H:=L*H) (d:=k*d)
+    have ea := (mem_attained (H:=L*H) (d:=k*d)).mpr
       ⟨Nat.mul_le_mul kle dle,Nat.mul_pos kp dp,att⟩
     apply Finset.mem_image.mpr
     refine ⟨(k-1,k*d),Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by omega),ea⟩,?_⟩

@@ -20,6 +20,8 @@ private theorem odd_linear_index (i : Nat) : Odd (Nat.fib (3*i+2)) := by
     refine ⟨u+Nat.fib (n+1),?_⟩
     rw [show 3*(i+1)+2=(n+1)+2 by dsimp [n]; omega,hh]
     change Nat.fib n = _ at hu
+    change Nat.fib (n+1) + Nat.fib (n+2) = _
+    rw [h]
     omega
 
 private theorem shift_between_squares (s t : Nat) (ht : 2≤t) (st : s≤t) :
@@ -27,7 +29,7 @@ private theorem shift_between_squares (s t : Nat) (ht : 2≤t) (st : s≤t) :
   have below := Nat.fib_mono st
   have step := Nat.fib_lt_fib_succ ht
   have upper := Nat.pow_le_pow_left (show Nat.fib t+1≤Nat.fib (t+1) by omega) 2
-  have width : Nat.fib t^2+Nat.fib t<(Nat.fib t+1)^2 := by ring_nf <;> omega
+  have width : Nat.fib t^2+Nat.fib t<(Nat.fib t+1)^2 := by ring_nf; omega
   dsimp [shift]
   omega
 
@@ -110,8 +112,9 @@ private theorem fib_le_pow_two (n : Nat) : Nat.fib n≤2^n := by
     | succ a =>
       have eq : Nat.fib (a+2)=Nat.fib a+Nat.fib (a+1) := Nat.fib_add_two
       have mono := Nat.fib_mono (show a≤a+1 by omega)
-      rw [Nat.pow_succ]
-      omega
+      change Nat.fib (a+2) ≤ 2^((a+1)+1)
+      rw [eq,Nat.pow_succ,Nat.mul_two]
+      exact Nat.add_le_add (Nat.le_trans mono ih) ih
 
 /-- If every pair of terms for this length is disjoint in all translates then the
 spacing is at least q squared as soon as L reaches 2^(8q+4). -/
@@ -120,7 +123,7 @@ theorem disjoint_spacing_lower (q d L : Nat) (hd : 0<d) (long : 2^(8*q+4)≤L)
   by_contra! small
   obtain ⟨k,pos,bound,att⟩ := short_attained_multiple q d hd small
   have fib := Nat.pow_le_pow_left (fib_le_pow_two (4*q+2)) 2
-  have exponent : (2^(4*q+2))^2=2^(8*q+4) := by rw [←Nat.pow_mul]; congr 1 <;> omega
+  have exponent : (2^(4*q+2))^2=2^(8*q+4) := by rw [←Nat.pow_mul]; congr 1; omega
   rw [exponent] at fib
   have le : k≤k*d := by
     simpa only [Nat.mul_one] using Nat.mul_le_mul_left k (show 1≤d by omega)
@@ -170,7 +173,7 @@ theorem disjoint_offset_density_bound (q H : Nat) (A : Finset Nat)
     A.card*q^2 ≤ 2*H := by
   have a := disjoint_offset_packing q H A bound sep
   have fib := Nat.pow_le_pow_left (fib_le_pow_two (4*q+2)) 2
-  have exponent : (2^(4*q+2))^2=2^(8*q+4) := by rw [←Nat.pow_mul]; congr 1 <;> omega
+  have exponent : (2^(4*q+2))^2=2^(8*q+4) := by rw [←Nat.pow_mul]; congr 1; omega
   rw [exponent] at fib
   omega
 
