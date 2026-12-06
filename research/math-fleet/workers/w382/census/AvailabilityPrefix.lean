@@ -27,7 +27,7 @@ theorem accept_prefix {width depth remaining population needed initialWord : Nat
       rw [outside] at member
       contradiction
   have initialCount : count selection 0 depth = count (fun point => initialWord.testBit point) 0 depth := by
-    apply PrefixCatalogue.count_eq_on
+    apply FourTermInterval.GroupedMask.count_agree
     intro point _ inside
     exact (before point (by omega)).symm
   have fullCount := count_append selection 0 depth remaining
