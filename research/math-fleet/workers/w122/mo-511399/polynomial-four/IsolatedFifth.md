@@ -1,0 +1,21 @@
+# The specialization giving the fifth Andrašek input
+
+Consider the four-input polynomial families recorded by Andrej Dujella in the July 6 and July 9 updates to [MathOverflow 511399](https://mathoverflow.net/questions/511399). Throughout this note the parameter is an integer $k\ge3$. For Andrašek's family put $b=k^4-3k^2+1$ and $c=k^6-7k^4+13k^2-3$. Use the elliptic curve $y^2=(x+1)(bx+1)(cx+1)$ with origin at infinity. Let $P_0$ be its point at $x=0,y=1$. Let $P_-$ have positive ordinate and abscissa $k^4-2k^3-3k^2+6k-1$. Let $T_c=(-1/c,0)$.
+
+The abscissa of $P_0+2P_-+T_c$ is a positive integer exactly when $k=3$. It then equals 4,870,844 on the published five-input triple $(1,55,276)$. The complete five positive inputs on that particular curve were previously certified in [the all-height census](../sadowski-special-fibers/AllHeightCensus.md). This result identifies precisely when that fifth formula works on the infinite family.
+
+For the proof, use $U=bcx,V=bcy$. The equation is $V^2=(U+bc)(U+c)(U+b)$. Chord addition and the two-torsion involution give the rational abscissa $N/D$ whose integral coefficients appear in ascending order in [the receipt](regular-group-receipt.json). Polynomial division gives
+$
+                          N/D=k^2+4k+11+R/D .
+$
+Here $D$ is monic of degree 14 and $R$ has degree 13. All coefficients of $R(t+44)$ are positive, and every coefficient of $D(t+44)$ is at least the corresponding coefficient of $R(t+44)$. The constant inequality is strict. Thus $0<R/D<1$ at every integer $k\ge44$. Direct division for $3\le k<44$ returns exactly the one input above. The checker reconstructs the section using the group law before checking the coefficients, polynomial shift and finite divisions.
+
+## Group searches
+
+For Sadowski use the marks $A=k^2+1$ and $B=k^4-2k^3+3k^2-2k$. For Andrašek use $A=k^2-1$ and the same $B=x(P_-)$ as above. Take positive ordinates for these marks. In the Sadowski family take a rational $H$ with $2H=P_0+P_B$. In the Andrašek family take $2H=P_0+P_A$. All the indicated halves are obtained over the rational function field by square-root halving and checked by doubling. The choice between the four halves changes a word only by rational two-torsion, and all two-torsion translates are included.
+
+* For every $3\le k\le512$, take all signed vectors of length at most seven in $H,P_A,P_B$ and apply all four rational two-torsion translates. In these sampled groups the only positive integral abscissa beyond the four published formulas is 4,870,844 at $k=3$ in the Andrašek family.
+* For each $4\le k\le256$, take all vectors of length at most six and their two-torsion translates. The resulting pools contain 190,256 rational abscissas per family. For each potential origin $u/d$ beyond the three integer roots $e_i$, in lowest terms, let $L=\operatorname{lcm}(u-de_i)$. The primitive positive coefficients at that origin are $L/(u-de_i)$. A pool abscissa $n/q$ in lowest terms can give a positive integer only when $q\mid d$ and $d n/q-u$ is a positive multiple of $L$. Exactly 253 Sadowski and 1,015 Andrašek origins allowed four candidates after denominator and size filtering. Every chart producing four positive inputs was the original chart. This enumeration concerns translations and rational scalings of the indicated source abscissas.
+* For both families, take all 64 nonzero signed vectors of length at most four up to simultaneous negation. Their 256 two-torsion translates per family were checked at **every** integer $k\ge3$. All nonpolynomial abscissas have zero positive integral specializations. For each such abscissa use its rational polynomial part and clear a constant denominator. Translate its remainder and denominator until coefficient signs prove the nonzero tail is smaller than one unit of the polynomial part's denominator lattice. The largest cutoffs were 179 and 1,149. The polynomial coordinates are covered by [the complete classification](AllSections.md).
+
+The finite pools give no bound on the full rational group of a fiber. Run `node regular-group.mjs fifth`, then run modes `four`, `finite` and `origins` for the three larger computations. Each exact positive abscissa is checked by squaring its integer ordinate.
