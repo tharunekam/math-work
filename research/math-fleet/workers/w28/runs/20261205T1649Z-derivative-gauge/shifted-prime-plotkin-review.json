@@ -1,0 +1,29 @@
+{
+  "observed_at": "2026-12-06T01:58:41Z",
+  "kind": "independent paper review",
+  "source_blob": "60c1f4e1f32d446e2f48de47bceffe6f2c5c91af",
+  "source_sha256": "01834ab7def5c60aaf037c85222f027eca156550b2f264f44e8707e1438832c0",
+  "constants": {
+    "beta": 0.01,
+    "alpha": 1e-10,
+    "delta": 1e-12,
+    "upper_sieve_coefficient": 0.04,
+    "retained_lower_coefficient": 0.115,
+    "expected_log_product_over_log_z_bound": 0.19999999999999998,
+    "minimum_directional_weight_bound": 0.21750621890547267
+  },
+  "exact_margin": "With delta=10^-12, 1/(2+delta) >= 1/2-delta/4. The error term O_C(log log P) and theta(P)-P=o(P) are eventually smaller than the remaining linear margin. The constant has no explicit effective threshold.",
+  "verified_steps": [
+    "The CRT model for forbidden residue sets has an error at most the product of their cardinalities.",
+    "The square Selberg majorant, divisor-lattice inversion, and truncation bound give total CRT error O(z^6).",
+    "Markov applied to the product measure yields G at least half of the full Euler product uniformly over F.",
+    "The sum of minority divisibilities is at most log(gcd)/(alpha log P), so the sieve contradicts two sets of cardinality >=P/(8 log P) if log(gcd)<=delta P.",
+    "The largest prime of the symmetric difference certifies nonzero Euler-ratio difference. The common totient divisor improves rational separation.",
+    "Weight bins force both directed differences to contain at least P/(8 log P) primes. Summing weighted pair distances gives the asserted uniform finite support cardinality."
+  ],
+  "comparison_source": "https://kskedlaya.org/ant/chap-selberg.html#theorem-13-1",
+  "domain": "Every interval of fixed length C/H and every prime cutoff P <= (2+10^-12) log H.",
+  "scope": "Logarithmic prime cutoffs. Reaching a fixed positive power H^t or a contradiction for the original derivative statement remains open.",
+  "lean_checked": false,
+  "official_root_verdict": null
+}
