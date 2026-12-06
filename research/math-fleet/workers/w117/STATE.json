@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-06T15:26:00Z",
+  "timestamp": "2026-12-06T15:27:00Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -254,7 +254,7 @@
         }
       }
     },
-    "status_note": "V11: 16 additional previously archived cases independently discharged to 2696 unconditional archive rows, 3126 standalone with original direct blockers and 71687 hints. All independently replayed; 3359 focused depth-one/two probes on 60 disjoint guards generated one original-only helper, compact 2-step Lean source, no new exact terminal exclusion. Candidate union 767, 1424 remain; no whole theorem or new kernel acceptance. Terminal 1846 now kernel accepted, actual receipt at eaad5dad1e77fddebfae95517bfdacbff0fc0128. Candidate count unchanged. Archive shards 3 and 4 runner shutdown before verdict.",
+    "status_note": "V11: 16 additional previously archived cases independently discharged to 2696 unconditional archive rows, 3126 standalone with original direct blockers and 71687 hints. All independently replayed; 3359 focused depth-one/two probes on 60 disjoint guards generated one original-only helper, compact 2-step Lean source, no new exact terminal exclusion. Candidate union 767, 1424 remain; no whole theorem or new kernel acceptance. Terminal 1846 now kernel accepted, actual receipt at eaad5dad1e77fddebfae95517bfdacbff0fc0128. Candidate count unchanged. Archive shards 3 and 4 runner shutdown before verdict. V12 discharged 15 further archived cases to 1551 unconditional original-CNF archive clauses (1981 total with 430 direct; 45607 hints), 10 strictly reduced assumption supports, all 1424 residual guards tested with no new closures.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -767,6 +767,35 @@
       },
       "kernel_verdict": null,
       "scope": "Exact original-only standalone V11 tape; independent strict replay, 60 guards outside the recorded prior probe cohorts, one generalized helper (31 to 16 assumptions) with two-step compact source. No new complete terminal closure. Full V10+V11 tape join could not execute due to connector call cap; not claimed."
+    },
+    "v12_archive_discharge": {
+      "source_pin": "9430267d7bf978572080aa2cc4c61e07a79ec4ad",
+      "manifest_commit": "4b1a0e6147efb615bd654c92e4fad24ab2aaf2a5",
+      "manifest": "verification/composition/v12-archive-discharge.json",
+      "generator_commit": "c90fe1f92a1a69801e0cef02f51e13772ab148f8",
+      "modules": "10–12, disjoint from V10/V11",
+      "cases": 15,
+      "archive_rows": 1551,
+      "direct_unique": 430,
+      "total_rows": 1981,
+      "hints": 45607,
+      "reduced_guard_ids": [
+        2091,
+        2094,
+        2096,
+        2097,
+        1186,
+        1189,
+        1190,
+        2152,
+        2153,
+        2159
+      ],
+      "new_ids": [],
+      "candidate_union": 767,
+      "remaining": 1424,
+      "kernel_verdict": null,
+      "scope": "Exact original formula and guards verified; local and lifted ordered RUP replay, second standalone strict replay, complete residual propagation (no new exclusions). Ten tape chunks durable; generator reuses V11 source with disjoint paths and second replay."
     }
   },
   "last_verified_canonical_reduction": {
