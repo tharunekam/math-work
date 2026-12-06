@@ -1,0 +1,48 @@
+name: W113 higher Vega triangle scalar kernel
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/higher-vega/scalar-kernel-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-higher-vega-triangle-scalar
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/higher-vega/
+            /research/math-fleet/workers/w113/checks/native-runtime-preservation/restore_verified_runtime.py
+            /research/math-fleet/workers/w113/notes/vega-uniform/check_registered_ray.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/release/final/integrated.py
+            /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - name: Check both all-index scalar bounds in the original Lean kernel
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S control/research/math-fleet/workers/w113/notes/higher-vega/check_triangle_kernel.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-higher-vega-triangle-${{ github.sha }}
+          path: higher-triangle-kernel/
+          if-no-files-found: error
+          retention-days: 90
