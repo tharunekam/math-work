@@ -90,7 +90,18 @@ private theorem common_corner {f g : Face I} (h : gap f g = ∅) :
     cases hf : f j <;> simp [x,hf]
   · intro j
     have hn : j ∉ gap f g := by simp [h]
-    cases hf : f j <;> cases hg : g j <;> simp_all [x,in_gap]
+    cases hg : g j with
+    | none => exact Or.inl rfl
+    | some b =>
+      apply Or.inr
+      cases hf : f j with
+      | none => simp [x, hf, hg]
+      | some c =>
+        have he : f j = g j := by
+          by_contra hne
+          exact hn ((in_gap f g j).mpr ⟨by simp [hf], by simp [hg], hne⟩)
+        have hcb : c = b := Option.some.inj (hf.symm.trans (he.trans hg))
+        simp [x, hf, hcb]
 
 /-- For an incidence ceiling B, some disjoint square pair spans at most
 B+2 coordinate directions. The two added units also cover gap zero. -/
