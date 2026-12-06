@@ -65,6 +65,38 @@ theorem double_mass (v : V) : mass (v+v)=4*mass v := by
   simp [mass,Prod.fst_add,Prod.snd_add]
   <;> ring
 
+/-- A fixed ordinary slope and component squares identify a displacement
+up to reversal, even on either coordinate axis. -/
+theorem along_slope (u v : V) (h : slope u=slope v) (hx : u.1^2=v.1^2)
+    (hy : u.2^2=v.2^2) : u=v ∨ u= -v := by
+  by_cases a : u.1=0
+  · have b : v.1=0 := by rw [a] at hx; nlinarith [sq_nonneg v.1]
+    rcases eq_or_neg_of_sq hy with y | y
+    · exact Or.inl (Prod.ext (a.trans b.symm) y)
+    · exact Or.inr (Prod.ext (by change u.1= -v.1; omega) y)
+  · have b : v.1≠0 := by intro eq; rw [eq] at hx; apply a; nlinarith [sq_nonneg u.1]
+    have ar : (u.1:ℚ)≠0 := by exact_mod_cast a
+    have br : (v.1:ℚ)≠0 := by exact_mod_cast b
+    simp only [slope,if_neg a,if_neg b,Option.some.injEq] at h
+    have eq : u.2*v.1=v.2*u.1 := by exact_mod_cast (div_eq_div_iff ar br).mp h
+    rcases eq_or_neg_of_sq hx with x | x
+    · rw [x] at eq
+      exact Or.inl (Prod.ext x (mul_right_cancel₀ b eq))
+    · rw [x,mul_neg,←neg_mul] at eq
+      exact Or.inr (Prod.ext x (mul_right_cancel₀ b eq))
+
+def forward (u : V) : Bool := decide (0<u.1 ∨ u.1=0 ∧ 0<u.2)
+
+theorem eq_of_forward {u v : V} (nz : v≠0) (same : u=v ∨ u= -v)
+    (flag : forward u=forward v) : u=v := by
+  rcases same with eq | eq
+  · exact eq
+  · rw [eq] at flag
+    have iff : (0< -v.1 ∨ -v.1=0 ∧ 0< -v.2) ↔ (0<v.1 ∨ v.1=0 ∧ 0<v.2) := by
+      simpa [forward] using flag
+    have z : v=0 := Prod.ext (show v.1=0 by omega) (show v.2=0 by omega)
+    exact (nz z).elim
+
 end Erdos132.FoldedVector
 
 #print axioms Erdos132.FoldedVector.same_or_opposite
