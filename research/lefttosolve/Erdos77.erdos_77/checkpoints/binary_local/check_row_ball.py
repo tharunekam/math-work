@@ -13,6 +13,7 @@ MODULES = {
     "ErdosCellFirstMoment": 3,
     "RamseyGridBinomial": 3,
     "RamseyRowUnitDirections": 3,
+    "RamseyConferenceTwoSquares": 4,
     "RamseyGraphVC": 4,
     "RamseyRowTraceEntropy": 3,
     "RamseyRowCollisionRate": 2,
