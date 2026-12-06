@@ -1,0 +1,61 @@
+{
+  "status": "MODULAR_PROOF_KERNEL_VERIFIED",
+  "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1.H2",
+  "canonical_base": "ec29fba61b5d836a4e258fa08e5c201d185081fa",
+  "canonical_parent_file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean",
+  "canonical_parent_blob": "bd7372a47655ec889d6718a5e4da5d66dc341ad2",
+  "canonical_definition": "def H2 : Prop :=\n  let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1\n  ∃ W : ℕ→ℕ→ℕ→ℕ→Finset ℕ→Prop, W 46 43 2 16777216 {13,19,31,43} ∧\n  (∀ b c D X, ¬W 0 b c D X) ∧ ∀ l b c D X, W (l+1) b c D X →\n  let K := 3^(c+1)*(∏f∈X,f)\n  2*K ≤ D ∨ ∃ z H e : ℕ, ∃ cost : ℕ→ℚ, ∃ rate : ℚ,\n  2 ≤ e ∧ 2 ≤ H ∧ ((D:ℚ)/K)/2 ≤ 1 ∧ 2/((H:ℚ)-1) ≤ rate ∧\n  (∀ f∈X, 2/((H:ℚ)-1) ≤ cost f) ∧\n  (∀ k : Fin e, let q:=2^k.val-1; q<z ∨ ¬q.Prime ∨ q∈({23,137,547}:Finset ℕ)) ∧\n  (∀ j : Fin (c+2), ∀ U∈X.powerset, let q:=v 1 j U\n   1 ≤ j.val → min (b+1) z ≤ q → q ≤ max (z-1) H → q%2097152=1 → ¬q.Prime) ∧\n  (∀ k : Fin ((H+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let q:=v k j U\n   1 ≤ k.val → z ≤ q → q ≤ H → q.Prime → j.val≠0 ∨ U.Nonempty →\n   2/((q:ℚ)-1) ≤ (j.val:ℚ)*rate+∑f∈U,cost f) ∧\n  (1:ℚ)/(max 2097153 (min H (6*z-1)):ℕ)+8/(3*((2:ℚ)^e-2))+\n   ((c:ℚ)*rate+∑f∈X,cost f)<1-((D:ℚ)/K)/2-1/(2:ℚ)^100 ∧\n  ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U∈X.powerset, let y:=v k j U\n   1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →\n   W l y (c-j.val) (D*2^k.val) (insert y (X \\ U))",
+  "source_worker": "d43e1deada5af968e65c07429d9a9dfaccb30c1c",
+  "joined_source": "3c7d581c30fe1dff4420e2c69b6c3cc302e59673",
+  "joined_sha256": "f17eb454fc6b2ff7ff20d8fd9470b852c715dd16dd3959b4f19edededf30efa9",
+  "receipt_commit": "af60a37e4a1b57f04c46508d3dc660ce590e29bb",
+  "receipt_blob": "beadf4107f31abaa6aff3f802608e64c57d899de",
+  "run": 47608470299,
+  "job": 145952455259,
+  "job_conclusion": "success",
+  "completed": "2026-12-06T10:34:09Z",
+  "artifact_id": 15983276212,
+  "artifact_sha256": "bb9267c2413b8ee1b85a72a1bd87bd73c3a036dafd5e9a86625defb56e11fb76",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "registered_commands": 2329,
+  "nonzero_command_exits": 0,
+  "requested_fresh_modules": 2316,
+  "unique_registered_fresh_sources": 2316,
+  "strict_module_compiler_invocations": 2316,
+  "certified_or_fresh_pure": 744,
+  "compiled_source_modules": 3060,
+  "final_compile": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/AllBoundarySolution.olean",
+      "/home/runner/work/math-work/math-work/formal/MathFleet/W406/AllBoundarySolution.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "elapsed_s": 5.821,
+    "exit": 0,
+    "stderr": "module-2315.stderr",
+    "stdout": "module-2315.stdout"
+  },
+  "final_audit": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "/home/runner/work/math-work/math-work/formal/W114Axioms2315.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "elapsed_s": 5.579,
+    "exit": 0,
+    "stderr": "axioms-2315.stderr",
+    "stdout": "axioms-2315.stdout"
+  },
+  "axiom_line": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "audit_script_diagnostic": "/home/runner/work/math-work/math-work/formal/W114Axioms2315.lean:3:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.",
+  "prior_stock_reduction": "c91b124ca970857ca4c0bbb22b8a103b7b75f98a",
+  "official_one_file_run_pending": 47630367229
+}
