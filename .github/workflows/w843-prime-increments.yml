@@ -1,4 +1,4 @@
-name: W843 canonical prime increments and parity of the covering maximum
+name: W843 prime increments, parity and the two-prime six-site wheel
 on:
   push:
     branches: [research/math-fleet/w843]
@@ -66,13 +66,13 @@ jobs:
           src="$PWD/evidence/$WORKER"
           out="$PWD/results"
           mkdir "$out/sources"
-          cp "$src/finite-published/PublishedLower.lean" "$src/quadratic/QuadraticResidual.lean" "$src/prime-increments/PrimeIncrements.lean" "$out/sources/"
+          cp "$src/finite-published/PublishedLower.lean" "$src/quadratic/QuadraticResidual.lean" "$src/prime-increments/PrimeIncrements.lean" "$src/prime-increments/WheelBlocks.lean" "$out/sources/"
           cp "$src/prime-increments/audit.json" "$out/sources/audit.json"
-          printf '%s\n' PublishedLower QuadraticResidual PrimeIncrements > "$out/sources/modules.txt"
+          printf '%s\n' PublishedLower QuadraticResidual PrimeIncrements WheelBlocks > "$out/sources/modules.txt"
           python3 -I "$src/prime-increments/replay.py" | tee "$out/integer-replay.json"
           cd formal
           lake env python3 -I "$src/finite-next/check.py" "$out/sources" "$out/objects" "$out/kernel" "$out/sources/audit.json"
-          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["exit"]==0 and r["modules"]==3 and r["theorems"]==8' "$out/kernel/success.json"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["exit"]==0 and r["modules"]==4 and r["theorems"]==11' "$out/kernel/success.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -48,6 +48,13 @@ def main():
                     assert all(any((n-residue)%p==0 for p in ps) or
                                (n-holes[0])%q==0 or (n-holes[1])%r==0 for n in range(1,y+7))
                     pairs_of_primes+=1
+    for t in range(6):
+        for b in range(2):
+            for c in range(3):
+                holes=[i for i in range(1,7) if (t+i)%2!=b and (t+i)%3!=c]
+                assert len(holes)==2
+                for i in range(1,7):
+                    assert (t+i)%2==b or (t+i)%3==c or i in holes
     assert (pairs,covers,spots,pairs_of_primes)==(36,768,2804,765)
     print(dumps({"maxima":maximum,"ordered_pairs":pairs,"assignment_prefixes":covers,
                  "one_prime_position_checks":spots,"two_prime_extensions":pairs_of_primes}))
