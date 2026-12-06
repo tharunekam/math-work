@@ -225,14 +225,14 @@
     "request_path": "research/math-fleet/workers/w67/atomic/request.json",
     "upstream_cutoff": "2026-12-05T11:30:02Z"
   },
-  "expires_at": "2026-12-06T16:24:00Z",
+  "expires_at": "2026-12-06T17:25:14Z",
   "generation": 7,
   "last_request_commit": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
   "problem_id": "Erdos712.erdos_712",
   "run_id": "w67-712-r47483022840",
   "status": "IN_PROGRESS",
   "timestamp": "2026-12-05T12:09:53.872769Z",
-  "updated_at": "2026-12-06T14:54:00Z",
+  "updated_at": "2026-12-06T15:55:14Z",
   "url": "https://www.lefttosolve.com/p/Erdos712.erdos_712",
   "worker": "w67",
   "worker_branch": "research/math-fleet/w67",
@@ -248,7 +248,7 @@
     "final_ordinary_220_tree": "cd2e3863dbaaadd968f67032225cb932be7b015f",
     "ordinary_275_tree": "25e7cd4913893b3858d072c2c0aebe2640206d1c"
   },
-  "registry_commit": "90c453ab0e2fd69b406b322c301d7f6b6140a0e3",
+  "registry_commit": "9d2b7f59a696841e4a4316215e1099fb8a152d38",
   "independent_pg_defect_research": {
     "n": 14,
     "r": 3,
@@ -368,8 +368,10 @@
       "receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/pg-witness-47610520120-interrupted.json",
       "commit": "66d8d0f733b274fe61ac820d529e3ebf0f4e5d47",
       "retry_job": 146018992517,
-      "status": "queued",
-      "axiom_audit": null
+      "status": "retry interrupted by runner shutdown (exit 143); no artifact listed",
+      "axiom_audit": null,
+      "retry_log": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/pg-witness-146018992517-retry.log",
+      "retry_exit": 143
     },
     "six_defect_screen": {
       "commit": "8646c0357f54f45958f6ec5ef04301177bc5d87b",
@@ -510,6 +512,44 @@
       "link_solutions": 0,
       "unknown": 0,
       "scope": "Complete native eight-defect exclusion conditional on earlier finite facts; no unrestricted bound or root."
+    },
+    "nine_joint_budget": {
+      "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-nine-joint-budget.md",
+      "commit": "6b01d89cf65dd00ff7c9fd680727e77045ad908f",
+      "pairs": 11,
+      "extras": 15,
+      "nodes": 133885310,
+      "terminal_families": 117810,
+      "feasible": 0,
+      "source_blob": "022863b4e8abb9fd6113ee4ced6c13d7dbc73088",
+      "stdout_blob": "88ea086d67517d9082ca52a8ac20d11b46943950",
+      "child_exit": null,
+      "wrapper": "timeout, full final stdout read back; no observed child exit",
+      "conditional_extra_budget": 14,
+      "scope": "Native budget reduction conditional on finite result; not a nine-defect exclusion or root.",
+      "lean": {
+        "module": "FleetHelpers.FiveCoverPGNineDefect",
+        "blob": "10f768e0b51e1c764f618036db4ab16234e83488",
+        "request": "37f661dd6b073693e3bf7024b7dbde6c7cf63c7f",
+        "run": 47669560847,
+        "status": "queued"
+      }
+    },
+    "six_budget14": {
+      "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-six-budget14.md",
+      "commit": "b8fd40d27419ca4224d2d2b06f4b5ed93e3f4845",
+      "stdout_correction_commit": "3fd0b1c2d77edd828d2312bf7aa440d1b88b3948",
+      "stdout_blob": "e1fb92a860650847b25482ba0ff3158cef49d6ef",
+      "source_blob": "2b5d47ae5b99c67b7e95f35053d0c931cb3b7f16",
+      "classes": 4178,
+      "excluded": 4087,
+      "feasible": 80,
+      "unknown": 11,
+      "allowed_labelled": 327444,
+      "nodes": 11307676,
+      "compile_exit": 0,
+      "execution_exit": 0,
+      "scope": "Conservative hereditary screen, keep every unknown; no completed nine-defect proof."
     }
   }
 }
