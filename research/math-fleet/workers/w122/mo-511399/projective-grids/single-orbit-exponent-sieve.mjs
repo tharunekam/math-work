@@ -64,6 +64,13 @@ function powerUnit(p,d,P,Q,n) {
   return [u,v];
 }
 
+
+function cubicIndexBound(abc) {
+ const [a,b,c]=abc.map(BigInt),u=a*b,v=a*c,w=b*c,L=u+v+w,C=u*v+u*w+v*w;
+ const alpha=81n*C-27n*L*L,disc=3n**12n*((u-v)*(u-w)*(v-w))**2n;
+ if(disc<=0n||disc>=10n**140n||alpha<=-(10n**50n)||alpha>=10n**50n)throw Error('Cubic parameter range');
+ return 10n**BigInt(90+disc.toString().length);
+}
 function exponentBound(fields, firstIndex, heights) {
   const first=BigInt(fields[firstIndex]);
   const other=fields.filter((_,i)=>i!==firstIndex).map(BigInt).reduce((a,b)=>a<b?a:b);
@@ -96,7 +103,7 @@ function primeCondition(p, first, d, a, b, heights, multipliers, smallest) {
   }
   return {p,prime,radical,P,Q,order,stage:factorOrder(order,smallest).largestPower,
     den,invDen:den?inverse(den,p):0,off:Number((a+b)%prime),
-    heights:heights.map(x=>x%p),inverseClasses:squareClasses.map(x=>inverse(x,p))};
+    heights:heights.map(x=>Number(BigInt(x)%prime)),inverseClasses:squareClasses.map(x=>inverse(x,p))};
 }
 
 function passes(condition,H,squares) {
@@ -129,14 +136,14 @@ function filterOrbits(active,condition) {
   return work;
 }
 
-export function firstSieve(row, primeCap=65000, stageCap=850, nodeCap=100000, buildOrbits=orbit) {
+export function firstSieve(row, primeCap=65000, stageCap=850, nodeCap=100000, buildOrbits=orbit, useCubicBound=false) {
   if(primeCap>1000000 || stageCap>primeCap) throw Error('Unsupported exact arithmetic range');
   const {X:heights,ds:multipliers,D:fields,per:periods}=row;
   const firstIndex=periods.indexOf(Math.min(...periods));
   const [i,j]=[[0,1],[0,2],[1,2]][firstIndex];
   const d=BigInt(fields[firstIndex]),a=BigInt(heights[i]),b=BigInt(heights[j]);
   const first=buildOrbits(d,abs(b-a));
-  const bound=exponentBound(fields,firstIndex,heights);
+  const bound=useCubicBound?cubicIndexBound(heights):exponentBound(fields,firstIndex,heights);
   const {smallest,primes}=primeTable(primeCap), conditions=[];
   const stages=Array.from({length:stageCap+1},()=>[]);
   for(const p of primes) {
