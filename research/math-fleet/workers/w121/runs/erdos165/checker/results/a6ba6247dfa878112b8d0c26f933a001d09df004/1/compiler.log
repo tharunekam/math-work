@@ -1,0 +1,54 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (710ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (798ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (785ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.0s)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyPrivateSigning.olean RamseyPrivateSigning.lean
+RamseyPrivateSigning.lean:124:4: error: Function expected at
+  le_sup_left
+but this term has type
+  ?m.155 ≤ ?m.155 ⊔ ?m.156
+
+Note: Expected a function because this term is being applied to the argument
+  (show v i ∈ T from Submodule.subset_span ⟨i, rfl⟩)
+RamseyPrivateSigning.lean:126:4: error: Function expected at
+  le_sup_right
+but this term has type
+  ?m.166 ≤ ?m.165 ⊔ ?m.166
+
+Note: Expected a function because this term is being applied to the argument
+  (show x ∈ Submodule.span (ZMod 2) ({ x } : Set M) from Submodule.subset_span (by simp))
+RamseyPrivateSigning.lean:155:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.169 ∈ LinearMap.ker ?m.168
+in the target expression
+  v i ∈ ↑(f - g).ker
+
+M : Type u_1
+I : Type u_2
+inst✝¹ : AddCommGroup M
+inst✝ : Module (ZMod 2) M
+P Q : Submodule (ZMod 2) M
+v : I → M
+f g : M →ₗ[ZMod 2] ZMod 2
+hfp : Vanishes P f
+hgq : Vanishes Q g
+hfv : ∀ (i : I), f (v i) = 1
+hgv : ∀ (i : I), g (v i) = 1
+x y : M
+hx : x ∈ P
+hy : y ∈ Q
+hgx : g x = 1
+hfy : f y = 1
+i : I
+⊢ v i ∈ ↑(f - g).ker
+'Erdos165.PrivateSigning.simultaneous_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.PrivateSigning.pair_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.PrivateSigning.mem_of_all_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.PrivateSigning.pair_difference_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.PrivateSigning.pair_span_containment' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos165.PrivateSigning.pair_nonzero_quotient' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos165.PrivateSigning.relative_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command '['lake', 'env', 'lean', '-o', '.lake/build/lib/lean/RamseyPrivateSigning.olean', 'RamseyPrivateSigning.lean']' returned non-zero exit status 1.

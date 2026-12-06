@@ -1,0 +1,41 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "a6ba6247dfa878112b8d0c26f933a001d09df004",
+  "source_commit": "187dd7f13b8c799963ae04d0d194c9ca97678dac",
+  "run_id": "47605389148",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyPrivateSigning",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/PrivateSigning.lean",
+      "sha256": "b11279f223b57d2e949f69cd1b829e20192a849b934a1f201cd48190b73d6733",
+      "bytes": 7977
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyPrivateSigning.olean",
+        "RamseyPrivateSigning.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 1,
+  "compiler_log_sha256": "084ee424a64c35fddd9b2ba47674e7b6bbf4ceb92a8fb7067e416f90554cb162"
+}
