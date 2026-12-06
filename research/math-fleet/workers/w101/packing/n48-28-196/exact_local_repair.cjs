@@ -1,10 +1,12 @@
 "use strict";
 
+const {cornerOptions}=require("./dynamic_corners.cjs");
 const {makeCornerFilter} = require("./corner_repair_filter.cjs");
 
 // Complete DFS for a specified set of movable rectangles. The first uncovered
 // cell in row-major order must be the top-left corner of the tile covering it.
-function prepareRepair(side, labels, original) {
+function prepareRepair(side, labels, original, options={}) {
+  const preferred=new Map((options.preferred??[]).map(p=>[p.k,p]));
   const words = Math.ceil(side / 32);
   let cells = new Uint32Array(side * words);
   const byLabel = new Set(labels), used = new Set();
@@ -53,14 +55,27 @@ function prepareRepair(side, labels, original) {
     }
     const placed = [];
     const remaining = labels.filter(k => !used.has(k) || removed.has(k)).sort((a, b) => b - a);
-    if (remaining.length > 30) throw Error("Local repair has more than 30 movable labels");
-    let nodes = 0;
+    if (remaining.length > 32) throw Error("Local repair has more than 32 movable labels");
+    let nodes = 0, limited=false, dead=0, forced=0;
     function search(unused, start) {
+      if(nodes >= (options.budget??Infinity)){limited=true;return false;}
       nodes++;
       let index = start;
       while (index < cells.length && cells[index] === 0) index++;
       if (index === cells.length) return unused === 0;
       if (unused === 0) return false;
+      if(options.dynamicCorners){
+        const choices=cornerOptions(side,words,cells,remaining,unused,fits,preferred);
+        if(!choices.length)dead++;
+        if(choices.length===1)forced++;
+        for(const {bit,k,x,y,width,height} of choices){
+          flip(x,y,width,height);placed.push({k,x,y,width,height});
+          if(search(unused^bit,0))return true;
+          placed.pop();flip(x,y,width,height);
+          if(limited)return false;
+        }
+        return false;
+      }
       const x = 32 * (index % words) + 31 - Math.clz32(cells[index] & -cells[index]);
       const y = Math.floor(index / words);
       for (let bits = unused; bits; bits &= bits - 1) {
@@ -73,12 +88,13 @@ function prepareRepair(side, labels, original) {
           if (search(unused ^ b, index)) return true;
           placed.pop();
           flip(x, y, width, height);
+          if(limited)return false;
         }
       }
       return false;
     }
     const ok = search(2 ** remaining.length - 1, 0);
-    return {nodes, witness: ok ? [...original.filter(p => !removed.has(p.k)), ...placed] : null};
+    return {nodes, limited, dead, forced, witness: ok ? [...original.filter(p => !removed.has(p.k)), ...placed] : null};
   };
 }
 

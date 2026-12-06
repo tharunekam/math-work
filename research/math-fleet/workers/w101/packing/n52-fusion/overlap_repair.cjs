@@ -46,7 +46,7 @@ function exhaust(side,base,radius,options={}){
     if(needed<0||needed>eligible.length)continue;
     expected+=choose(eligible.length,needed);
     const pieces=base.filter(p=>!removed.has(p.k));
-    const solve=prepareRepair(side,labels,pieces);
+    const solve=prepareRepair(side,labels,pieces,{dynamicCorners:options.dynamicCorners!==false,preferred:base});
     const filter=options.corner===false?null:makeCornerFilter({side,tiles:labels,pieces});
     const spans=options.spans===false?null:makeSpanFilter(side,labels,pieces);
     const extra=new Set();
