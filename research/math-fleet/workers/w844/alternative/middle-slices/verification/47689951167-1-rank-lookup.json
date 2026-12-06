@@ -1,0 +1,379 @@
+{
+  "worker": "7b6e1b9205af4f2f290a0948091aa78fa1c075a9",
+  "source_ref": "74fba9ec2f00ebac36ae69c4f90501e83ed59146",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "seconds": 0.063,
+    "exit": 0,
+    "stdout": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": ""
+  },
+  "files": [
+    {
+      "source": "../operand-prefix/OperandRanks.lean",
+      "module": "W844OperandRanks",
+      "deps": [],
+      "declarations": [
+        "W844.OperandRanks.lookup_eq",
+        "W844.OperandRanks.weight_eq"
+      ],
+      "git_blob": "49d754b2ad3f08d4888f11cd91668f636ca3a599",
+      "sha256": "f869e95c52357fa9ce9cb5e6066da272d8e2afcabac40dea13e3a83eea503f5d",
+      "accepted": false,
+      "compile": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "-o",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844OperandRanks.olean",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844OperandRanks.lean"
+        ],
+        "seconds": 31.062,
+        "exit": 1,
+        "stdout": "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844OperandRanks.lean:23:38: warning: Possibly looping simp theorem: `rank.eq_1`\n\nNote: Possibly caused by: `card_filter` and `sum_boole`\n\nHint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.\nD:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844OperandRanks.lean:23:44: warning: Possibly looping simp theorem: `card_filter`\n\nNote: Possibly caused by: `sum_boole`\n\nHint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.\nD:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844OperandRanks.lean:23:17: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\nD:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844OperandRanks.lean:92:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f ≥ 0\n  e ≥ 0\n  d ≥ 0\n  c ≥ 0\n  c - d ≥ 0\n  c - e ≤ -1\n  c - f ≥ 0\nwhere\n c := ↑i\n d := ↑a\n e := ↑b\n f := ↑cut\n'W844.OperandRanks.lookup_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'W844.OperandRanks.weight_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    {
+      "source": "../prime-operands/PrimeSigns.lean",
+      "module": "W844PrimeSigns",
+      "deps": [],
+      "declarations": [
+        "W844.PrimeOperands.positive_empty",
+        "W844.PrimeOperands.negative_primes",
+        "W844.PrimeOperands.negative_count"
+      ],
+      "git_blob": "c6dde0e49f2ceae615b3e17896e9cf5ca374b553",
+      "sha256": "ede72747bf303264de024355915e4c6be9e4432717cbcb9d0085e6faa8c3b466",
+      "accepted": false,
+      "compile": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "-o",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PrimeSigns.olean",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PrimeSigns.lean"
+        ],
+        "seconds": 21.375,
+        "exit": 1,
+        "stdout": "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PrimeSigns.lean:72:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 0\n  f ≥ 0\n  f - g ≥ 1\n  e ≥ 0\n  e - f ≥ 1\n  e - g ≥ 1\n  d ≥ 0\n  d - e ≥ 0\n  c ≥ 2\n  c - f ≤ 0\n  c - g ≤ 1\nwhere\n c := ↑a\n d := ↑((p + 1) ^ 2)\n e := ↑b\n f := ↑n\n g := ↑p\n'W844.PrimeOperands.positive_empty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W844.PrimeOperands.negative_primes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W844.PrimeOperands.negative_count' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    {
+      "source": "PackedCount.lean",
+      "module": "W844PackedCount",
+      "deps": [],
+      "declarations": [
+        "W844.PackedCount.count_eq"
+      ],
+      "git_blob": "67c5764449f5fd109188735c2022c16b5e4e0f06",
+      "sha256": "cadf452cfa7432c63777395938595b7658be96ce817c7560cf5479e0bd1d98b4",
+      "accepted": true,
+      "compile": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "-o",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedCount.olean",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedCount.lean"
+        ],
+        "seconds": 22.782,
+        "exit": 0,
+        "stdout": "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedCount.lean:105:28: warning: Variable name `hw` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hw\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "D:\\a\\math-work\\math-work\\formal\\W844PackedCountAudit.lean"
+        ],
+        "seconds": 20.906,
+        "exit": 0,
+        "stdout": "'W844.PackedCount.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      "axioms": {
+        "W844.PackedCount.count_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "source": "Shared.lean",
+      "module": "W844PackedShared",
+      "deps": [
+        "PackedCount.lean"
+      ],
+      "declarations": [
+        "W844.PackedCount.shared_eq",
+        "W844.PackedCount.shared_count"
+      ],
+      "git_blob": "cbefff2df61d95fa70e654db14a92d3648637df1",
+      "sha256": "6a27b4db1747be53ee940cd705fdfd605bbc7c893d25c071ca765088811b60d0",
+      "accepted": true,
+      "compile": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "-o",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedShared.olean",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedShared.lean"
+        ],
+        "seconds": 21.656,
+        "exit": 0,
+        "stdout": "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedShared.lean:26:33: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "D:\\a\\math-work\\math-work\\formal\\W844PackedSharedAudit.lean"
+        ],
+        "seconds": 20.781,
+        "exit": 0,
+        "stdout": "'W844.PackedCount.shared_eq' depends on axioms: [propext, Quot.sound]\n'W844.PackedCount.shared_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      "axioms": {
+        "W844.PackedCount.shared_eq": [
+          "Quot.sound",
+          "propext"
+        ],
+        "W844.PackedCount.shared_count": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "source": "Adaptive.lean",
+      "module": "W844PackedAdaptive",
+      "deps": [
+        "Shared.lean"
+      ],
+      "declarations": [
+        "W844.PackedCount.adaptive_eq"
+      ],
+      "git_blob": "4f386ed4cdcc70e570a7688aa034255e3e6dae6b",
+      "sha256": "5aa39f28c7b7b00c43f77b0f9d58ff18152e5517c28827a91c0aac484c49e94c",
+      "accepted": true,
+      "compile": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "-o",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedAdaptive.olean",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedAdaptive.lean"
+        ],
+        "seconds": 22.516,
+        "exit": 0,
+        "stdout": "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedAdaptive.lean:20:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'W844.PackedCount.adaptive_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "D:\\a\\math-work\\math-work\\formal\\W844PackedAdaptiveAudit.lean"
+        ],
+        "seconds": 20.937,
+        "exit": 0,
+        "stdout": "'W844.PackedCount.adaptive_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      "axioms": {
+        "W844.PackedCount.adaptive_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "source": "RankWord.lean",
+      "module": "W844PackedRankWord",
+      "deps": [
+        "PackedCount.lean"
+      ],
+      "declarations": [
+        "W844.PackedCount.RankWord.quotient_suffix"
+      ],
+      "git_blob": "9527f4127f4c94152480754a3a1cf08c97642106",
+      "sha256": "02a0e89002af0a010e8635dd5139f48dcc09b76ce93316fe7d5aa52c8d16a0cb",
+      "accepted": true,
+      "compile": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "-o",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankWord.olean",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankWord.lean"
+        ],
+        "seconds": 22.11,
+        "exit": 0,
+        "stdout": "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankWord.lean:21:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nD:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankWord.lean:49:28: warning: Variable name `hw` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hw\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'W844.PackedCount.RankWord.quotient_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "D:\\a\\math-work\\math-work\\formal\\W844PackedRankWordAudit.lean"
+        ],
+        "seconds": 20.969,
+        "exit": 0,
+        "stdout": "'W844.PackedCount.RankWord.quotient_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      "axioms": {
+        "W844.PackedCount.RankWord.quotient_suffix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "source": "RankIndex.lean",
+      "module": "W844PackedRankIndex",
+      "deps": [
+        "RankWord.lean",
+        "Shared.lean"
+      ],
+      "declarations": [
+        "W844.PackedCount.RankWord.complete_eq",
+        "W844.PackedCount.RankWord.rank_eq"
+      ],
+      "git_blob": "4b49787d7cc3f29059db67503476d2b92fbfd3a2",
+      "sha256": "ac9579e16fbb7b02ad312197eef4245b3802c9755cc2a8449a44b9d127182797",
+      "accepted": false,
+      "compile": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "-o",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankIndex.olean",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankIndex.lean"
+        ],
+        "seconds": 21.609,
+        "exit": 1,
+        "stdout": "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankIndex.lean:100:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  complete (index k z) (n / 32)\nin the target expression\n  (have blocks := n / 32;\n    complete (index k z) blocks + digitSum 1 (n % 32) (z >>> (32 * blocks))) =\n    digitSum 1 n z\n\nk z n : ℕ\ncover : n ≤ 32 * k\nsize : 32 * k < 4294967295\n⊢ (have blocks := n / 32;\n    complete (index k z) blocks + digitSum 1 (n % 32) (z >>> (32 * blocks))) =\n    digitSum 1 n z\n'W844.PackedCount.RankWord.complete_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W844.PackedCount.RankWord.rank_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    {
+      "source": "Prefix128.lean",
+      "module": "W854Prefix128",
+      "deps": [
+        "PackedCount.lean"
+      ],
+      "declarations": [
+        "W854.Prefix128.rank_eq"
+      ],
+      "git_blob": "1a99f725ca5c728988962bea55c4c0515c84c1d3",
+      "sha256": "c6d5f7bdec55407589d32c7b2257cdf211e3f88f931983edd741a2990667044d",
+      "accepted": true,
+      "compile": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "-o",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W854Prefix128.olean",
+          "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W854Prefix128.lean"
+        ],
+        "seconds": 21.828,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lean",
+          "-j1",
+          "-M",
+          "5200",
+          "D:\\a\\math-work\\math-work\\formal\\W854Prefix128Audit.lean"
+        ],
+        "seconds": 21.266,
+        "exit": 0,
+        "stdout": "'W854.Prefix128.rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      "axioms": {
+        "W854.Prefix128.rank_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "source": "../operand-prefix/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean",
+      "module": "W844PrimeOperandKernel",
+      "transform": "discard_registered_solution_and_numeric_checkpoint_tail",
+      "deps": [
+        "../operand-prefix/OperandRanks.lean"
+      ],
+      "declarations": [
+        "W844MiddleSlice4_1.PrimeOperands.run_eq"
+      ],
+      "git_blob": "5ab74f9d8c809d9d011773cbe907848e67005627",
+      "sha256": "e79dcf4c02120fa8294d0e0d21c9c99919145c10caf32db55cf24fd0eb4c8c66",
+      "accepted": false,
+      "skipped_after": [
+        "../operand-prefix/OperandRanks.lean"
+      ]
+    },
+    {
+      "source": "../prime-operands/FirstCheckpoint.lean",
+      "module": "W844PrimeOperandFirst",
+      "deps": [
+        "../operand-prefix/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean"
+      ],
+      "declarations": [
+        "W844MiddleSlice4_1.PrimeOperands.first_two_segments"
+      ],
+      "git_blob": "f6b693ab59105233d3891aeeaff3a916ec8d4d3e",
+      "sha256": "8608095b293d0d7d44bd07a65a1ee2e768815115a5c38c4d3a2cf70601c6ac53",
+      "accepted": false,
+      "skipped_after": [
+        "../operand-prefix/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean"
+      ]
+    }
+  ]
+}
