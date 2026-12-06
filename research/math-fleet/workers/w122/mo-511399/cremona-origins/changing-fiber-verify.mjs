@@ -1,5 +1,6 @@
 import { balancedOrbits } from '../projective-grids/balanced-pell-orbits.mjs';
 import { compactOrbits } from './compact-pell-residues.mjs';
+import { normResidues } from './norm-seed-residues.mjs';
 
 function primeSupport(n) {
   const primes=[];
@@ -37,8 +38,8 @@ function localClasses(coefficients) {
 function admissible(t,m,slope,intercept,n,coefficients) {
   const ok=new Uint8Array(n),sq=twistTables(t,m);
   const a=Number(slope%BigInt(n)),b=Number(intercept%BigInt(n)),c=Number(coefficients[2]%BigInt(m));
-  const middle=Number(coefficients[1]%BigInt(m));
-  for(let x=0;x<m;x++) if(sq[0][(x+1)%m]&&sq[1][(middle*x+1)%m]&&sq[2][(c*x+1)%m]) ok[(a*x+b)%n]=1;
+  const first=Number(coefficients[0]%BigInt(m)),middle=Number(coefficients[1]%BigInt(m));
+  for(let x=0;x<m;x++) if(sq[0][(first*x+1)%m]&&sq[1][(middle*x+1)%m]&&sq[2][(c*x+1)%m]) ok[(a*x+b)%n]=1;
   return ok;
 }
 function prime(n) {
@@ -77,7 +78,7 @@ function pairMod(pair,m) {
 function baseClasses(t,unit,seed,moduli,field) {
   const L=720720,allowed=new Uint8Array(L).fill(1);
   for(const m of moduli){
-    if(!Number.isInteger(m)||m<2||m>2500)throw Error('Invalid initial modulus');
+    if(!Number.isInteger(m)||m<2||m>field.baseLimit)throw Error('Invalid initial modulus');
     const n=field.baseMultiplier&&m%field.baseMultiplier===0?field.baseMultiplier*m:m;
     const D=Number(field.D%BigInt(n)),good=admissible(t,m,field.slope,field.intercept,n,field.coefficients);
     const origin=pairMod(seed,n),step=pairMod(unit,n),cycle=[];
@@ -97,7 +98,7 @@ function baseClasses(t,unit,seed,moduli,field) {
 
 function modularLift(t,unit,seed,initial,cert,field,indexExponent) {
   const signed=initial.map(x=>x>360360?x-720720:x);
-  if(signed.some(k=>Math.abs(k)>1)||String(signed)!==String(cert.refs))throw Error('Unexpected initial classes');
+  if(signed.some(k=>Math.abs(k)>field.maxRef)||String(signed)!==String(cert.refs))throw Error('Unexpected initial classes');
   let M=720720n;
   for(const {q,primes} of cert.rows){
     if(!prime(q)||q>4000)throw Error('Invalid index prime');
@@ -131,25 +132,44 @@ function intRoot(n){
 }
 
 
-export function verifyChangingFiber({coefficients,expected,indexExponent,compactIndices=[]},certificates) {
+export function verifyChangingFiber({coefficients,expected,indexExponent,compactIndices=[],firstOnly=false,baseLimit=2500,maxRef=1},certificates) {
   const classes=localClasses(coefficients),[a,b,c]=coefficients, marks=new Map();
   if(classes.length!==certificates.length)throw Error('Square-class coverage');
-  let orbits=0,lifted=0,tests=0;
+  const byTwist=new Map(certificates.map(cert=>[String(cert.twist),cert]));
+  let orbits=0,lifted=0,tests=0,splits=0;
   for(let i=0;i<classes.length;i++){
-    const twist=classes[i],cert=certificates[i];
-    if(String(cert.twist)!==String(twist))throw Error('Unexpected twist order');
-    const useFirst=twist[0]!==((c-1n)/b);
-    const factor=useFirst?gcd(2n,1n+b):gcd(2n,b+c);
-    const field=useFirst? {D:b*twist[2],slope:2n*b/factor,intercept:(1n+b)/factor,k:(b-1n)/factor}
+    const twist=classes[i],cert=byTwist.get(String(twist));
+    if(!cert)throw Error('Missing square-class certificate');
+    const useFirst=firstOnly||twist[0]!==((c-1n)/b);
+    const factor=useFirst?gcd(2n,a+b):gcd(2n,b+c);
+    const field=useFirst? {D:a*b*twist[2],slope:2n*a*b/factor,intercept:(a+b)/factor,k:(b-a)/factor}
                         : {D:b*c*twist[0],slope:2n*b*c/factor,intercept:(b+c)/factor,k:(c-b)/factor};
-    field.coefficients=coefficients;
+    field.coefficients=coefficients;field.baseLimit=baseLimit;field.maxRef=maxRef;
+    function record(U){
+      if((U-field.intercept)%field.slope)return;
+      const x=(U-field.intercept)/field.slope;if(x<0n)return;
+      const f=coefficients.reduce((v,h)=>v*(h*x+1n),1n),y=intRoot(f);
+      if(y*y===f)marks.set(String(x),String(y));
+    }
+    const square=intRoot(field.D);
+    if(square*square===field.D){
+      if(cert.orbits.length)throw Error('Unexpected Pell sequence on a split field');
+      splits++;
+      for(let z=1n;z<=field.k;z++){
+        const norm=field.k**2n;if(norm%z)continue;
+        const w=norm/z;if((w+z)%2n||(w-z)%(2n*square))continue;
+        record((w+z)/2n);
+      }
+      continue;
+    }
     field.baseMultiplier=useFirst?Number(field.slope):0;
-    const isCompact=compactIndices.includes(i);
+    const isCompact=compactIndices.includes(i)||cert.period!==undefined;
     let orbit;
     if(isCompact){
       const m=[...new Set(cert.orbits.flatMap(branch=>branch.base_tests))];
       const moduli=m.map(p=>field.baseMultiplier&&p%field.baseMultiplier===0?field.baseMultiplier*p:p);
-      orbit=compactOrbits(field.D,field.k,moduli,800000000);
+      orbit=cert.period===undefined?compactOrbits(field.D,field.k,moduli,800000000):
+        normResidues(field.D,field.k,moduli,cert.period);
     }else orbit=balancedOrbits(field.D,field.k);
     const {P,Q,rs}=orbit,unit=[P,Q];
     const normError=P*P-field.D*Q*Q-1n;
@@ -165,15 +185,13 @@ export function verifyChangingFiber({coefficients,expected,indexExponent,compact
       if(isCompact)throw Error('The compact sieve requires an empty branch');
       lifted++;tests+=branch.lift.rows.reduce((n,r)=>n+r.primes.length,0);
       for(const k of modularLift(twist,unit,seed,initial,branch.lift,field,indexExponent)){
-        const U=k===0?seed[0]:P*seed[0]+field.D*Q*seed[1];
-        if((U-field.intercept)%field.slope)continue;
-        const x=(U-field.intercept)/field.slope;if(x<0n)continue;
-        const f=coefficients.reduce((v,h)=>v*(h*x+1n),1n),y=intRoot(f);
-        if(y*y===f)marks.set(String(x),String(y));
+        let [U,V]=seed;
+        for(let step=0;step<k;step++)[U,V]=[P*U+field.D*Q*V,Q*U+P*V];
+        record(U);
       }
     }
   }
   const pairs=[...marks].sort((l,r)=>BigInt(l[0])<BigInt(r[0])?-1:1);
   if(pairs.map(p=>p[0]).join(',')!==expected.join(','))throw Error('Final solutions');
-  return {twists:classes.length,orbits,lifted,tests,solutions:pairs};
+  return {twists:classes.length,splits,orbits,lifted,tests,solutions:pairs};
 }
