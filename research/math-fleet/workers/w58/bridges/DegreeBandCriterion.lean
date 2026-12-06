@@ -20,9 +20,9 @@ private theorem recover_excess {e v l price ε : ℝ}
     (hl : 0 < l) (hp : 0 ≤ price) (hv : v ≤ 1) (hprice : 2*price < l*ε)
     (hs : e/l - price*(v/l^2) ≤ ε/(2*l)) : e < ε := by
   have left_id : (e/l - price*(v/l^2)) * (2*l^2) = 2*l*e - 2*price*v := by
-    field_simp [hl.ne'] <;> ring
+    field_simp [hl.ne']
   have right_id : (ε/(2*l)) * (2*l^2) = l*ε := by
-    field_simp [hl.ne'] <;> ring
+    field_simp [hl.ne']
   have scaled := mul_le_mul_of_nonneg_right hs (show 0 ≤ 2*l^2 by positivity)
   rw [left_id, right_id] at scaled
   have cost : price*v ≤ price := by
