@@ -1,5 +1,6 @@
 """Refresh the live ownership and submission indices for eight accepted W844 components."""
 import concurrent.futures
+import contextlib
 import datetime
 import json
 import os
@@ -108,8 +109,7 @@ def actions():
                 errors[name] = str(error)
     return errors
 
-with tempfile.TemporaryDirectory() as temporary:
-    os.chdir(temporary)
+with tempfile.TemporaryDirectory() as temporary, contextlib.chdir(temporary):
     errors = actions()
     own_ref = "refs/heads/workers/w844"
     worker = data.get("workers", {})

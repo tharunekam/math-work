@@ -1,5 +1,6 @@
 """Reserve the cleared four-slope prime-count problem on two new Git refs."""
 import concurrent.futures
+import contextlib
 import datetime
 import hashlib
 import json
@@ -132,8 +133,7 @@ def read_all():
 git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
 git("config","user.name","github-actions[bot]")
 guard="refs/heads/research/math-fleet/reservations/lefttosolve/"+target
-with tempfile.TemporaryDirectory() as tmp:
-    os.chdir(tmp)
+with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
     fresh=read_all()
     index_env=dict(os.environ,GIT_INDEX_FILE=str(Path(tmp)/"claim-index"))
     for attempt in range(4):
