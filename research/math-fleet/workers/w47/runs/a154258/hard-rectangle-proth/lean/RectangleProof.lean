@@ -61,8 +61,8 @@ theorem exclude_covered {n K : Nat} {ds : Array (Array Nat)}
   have hc := certificate i j
   rw [si,tj] at hc
   simp only [covered, fastFib_eq, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq,
-    decide_eq_true_eq] at hc
-  rcases hc with heven | ⟨⟨hd,hlt⟩,hmod⟩
+    decide_eq_true_eq, and_assoc] at hc
+  rcases hc with heven | ⟨hd,hlt,hmod⟩
   · rcases had with hs'|ht' <;> omega
   · have hr : n-(Nat.fib s+Nat.fib t*Nat.fib t)=p := by omega
     rw [hr] at hlt hmod
