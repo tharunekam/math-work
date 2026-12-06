@@ -1,0 +1,104 @@
+name: Check polynomial spread for every fixed real lattice shape
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-fixed-real-lattice.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_fixed_real_lattice.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/GaussianDyadic.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IrrationalAspect.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineGramTransfer.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/BichromaticFiber.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/BichromaticDiameter.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DyadicRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/GaussianLatticeRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineLatticeRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineShapeRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PrimePowerHeight.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DiameterArc.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HullDiameterIncidence.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/DiameterChart.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/diameter/RefinedFiber.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/diameter/DiameterCountBase.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/diameter/EndpointChart.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/diameter/DiameterCount.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CongruenceDiameter.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ImaginaryQuadraticInert.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ImaginaryQuadraticPowers.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticLatticeHeight.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FixedRealLatticeHeight.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-fixed-real-lattice
+  cancel-in-progress: false
+jobs:
+  lean:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Read the theorem sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+            research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 59d40954bce334e5dab6607ac79ec70648461fb2
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Read the pinned Lean project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the native kernel and exact Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | shasum -a 256 -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check each declaration against the original problem
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../results OMAStatements
+          test "$(git hash-object ../upstream/statements/erdos-132.lean)" = dbd51d6176978b2a6a89be618e5deb0843295f57
+          git -C ../evidence rev-parse HEAD > ../results/research-commit.txt
+          git -C ../upstream rev-parse HEAD > ../results/upstream-commit.txt
+          git rev-parse HEAD > ../results/formal-library-commit.txt
+          lean --version | tee ../results/kernel.txt
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lake env lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          lake env python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_fixed_real_lattice.py ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/ ../results
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-fixed-real-lattice-kernel
+          path: results/
+          if-no-files-found: error
