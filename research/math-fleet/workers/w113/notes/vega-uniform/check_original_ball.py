@@ -139,6 +139,11 @@ def main():
     for entry in req['modules']:
         source=SOURCE/entry['source']
         assert source.is_file() and source.name==entry['module']+'.lean' and f.sha(source)==entry['sha256'],entry
+    elementary=HERE/'coordinate-transfers'
+    actual=json.loads(subprocess.check_output(['node',str(elementary/'replay.mjs')],text=True))
+    expected=json.loads((elementary/'exact-arithmetic.json').read_bytes())
+    assert actual==expected
+    f.record('elementary-exact-arithmetic.json',actual)
     env=f.restore_runtime(it)
     assert f.sha(FORMAL/'H1Bridge.lean')=='779ef99bcc022f339b1dd5bc6d901f0b261ee99d01c5e7ddc65dfcdd4fbad4c3'
     extra=complete_cache(env)
@@ -170,6 +175,10 @@ def main():
         f.record('modules.json', results)
         if failures:
             f.record('diagnostics.json', failures)
+    if 'SingleTransferReal' in results:
+        f.record('accepted-elementary.json',{'native_exit':0,'module':results['SingleTransferReal'],
+            'theorems':['VegaSingleTransfer.original_elementary_half','VegaSingleTransfer.original_elementary_tube'],
+            'worker_commit':os.environ['GITHUB_SHA'],'native_inputs':req['native_inputs']})
     if failures:
         raise RuntimeError('Native diagnostics for ' + ', '.join(failures))
     f.record('accepted-original.json',{'native_exit':0,'worker_commit':os.environ['GITHUB_SHA'],

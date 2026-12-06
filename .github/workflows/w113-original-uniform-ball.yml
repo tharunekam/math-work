@@ -9,7 +9,7 @@ permissions:
   actions: read
 concurrency:
   group: w113-original-uniform-ball
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   prove:
     runs-on: ubuntu-24.04
@@ -27,6 +27,7 @@ jobs:
           /research/math-fleet/workers/w113/transport/Transport.lean
           /research/math-fleet/workers/w113/transport/anchors/AnchorRadius.lean
           /research/math-fleet/workers/w113/transport/convex/
+          /research/math-fleet/workers/w113/uniform/cycle-tubes/TubeInterpolation.lean
           /research/math-fleet/workers/w113/checks/original-ball-strict/47548175801/
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       with:
