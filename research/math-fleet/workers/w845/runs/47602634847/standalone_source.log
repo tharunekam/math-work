@@ -1,0 +1,11 @@
+W28Candidate.lean:56:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+W28Candidate.lean:136:2: error: Type mismatch: After simplification, term
+  congrArg (fun s => (coeff n) s) he
+ has type
+  @Eq (ZMod 2) ((Int.castRingHom (ZMod 2)) ((coeff n) ((signedFactor 1 fun x => 1) * eight e)))
+    ((Int.castRingHom (ZMod 2)) ((coeff n) ((signedFactor 1 fun x => 1) * eight fun x x_1 => 1)))
+but is expected to have type
+  @Eq (ZMod 2) ↑((coeff n) ((signedFactor 1 fun x => 1) * eight e))
+    ↑((coeff n) ((signedFactor 1 fun x => 1) * eight fun x x_1 => 1))
