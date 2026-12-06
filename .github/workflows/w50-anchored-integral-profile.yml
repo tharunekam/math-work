@@ -64,6 +64,8 @@ jobs:
           node "$packet/checks/replay_algebraic_rare_transfer.js" | tee results/rare-transfer-replay.json
           sha256sum "$packet/checks/replay_anchored_integral_profile.js" | tee -a results/source-sha256.txt
           node "$packet/checks/replay_anchored_integral_profile.js" | tee results/anchored-replay.json
+          sha256sum "$packet/checks/replay_aligned_integral_pair.js" | tee -a results/source-sha256.txt
+          node "$packet/checks/replay_aligned_integral_pair.js" | tee results/aligned-replay.json
           test "$(git -C canonical rev-parse HEAD)" = 3b4d521645c8e5e9285f3690fc003e233000d179
           test "$(git -C canonical hash-object statements/erdos-132.lean)" = dbd51d6176978b2a6a89be618e5deb0843295f57
           mkdir -p formal/OMAStatements
@@ -98,7 +100,7 @@ jobs:
             python "$packet/checks/audit_lean_log.py" AlgebraicRareTransfer.lean ../results/rare-transfer-reimport.log
           fi
           if [ -f AnchoredIntegralProfile.olean ]; then
-            printf 'import AnchoredIntegralProfile\n#check Erdos132.AnchoredIntegralProfile.realize_at_origin\n#print axioms Erdos132.AnchoredIntegralProfile.realize_at_origin\n' > AnchoredReimport.lean
+            printf 'import AnchoredIntegralProfile\n#check Erdos132.AnchoredIntegralProfile.realize_at_origin\n#print axioms Erdos132.AnchoredIntegralProfile.realize_at_origin\n#check Erdos132.AnchoredIntegralProfile.align_integral_pair\n#print axioms Erdos132.AnchoredIntegralProfile.align_integral_pair\n#check Erdos132.AnchoredIntegralProfile.realize_aligned\n#print axioms Erdos132.AnchoredIntegralProfile.realize_aligned\n' > AnchoredReimport.lean
             lean -j1 AnchoredReimport.lean 2>&1 | tee ../results/anchored-reimport.log
             python "$packet/checks/audit_lean_log.py" AnchoredIntegralProfile.lean ../results/anchored-reimport.log
           else

@@ -1,0 +1,1080 @@
+﻿2026-12-06T22:59:16.1589453Z Current runner version: '2.338.2'
+2026-12-06T22:59:16.1614198Z ##[group]Runner Image Provisioner
+2026-12-06T22:59:16.1615119Z Hosted Compute Agent
+2026-12-06T22:59:16.1615697Z Version: 20261111.635
+2026-12-06T22:59:16.1616316Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T22:59:16.1617028Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T22:59:16.1617707Z Worker ID: {7f046852-6251-4cdb-9c67-19e7e6b5f9cc}
+2026-12-06T22:59:16.1618396Z Region: us-east-1
+2026-12-06T22:59:16.1619080Z Cloud: AWS
+2026-12-06T22:59:16.1619930Z ##[endgroup]
+2026-12-06T22:59:16.1621499Z ##[group]Operating System
+2026-12-06T22:59:16.1622152Z Ubuntu
+2026-12-06T22:59:16.1622656Z 24.04.5
+2026-12-06T22:59:16.1623126Z LTS
+2026-12-06T22:59:16.1623615Z ##[endgroup]
+2026-12-06T22:59:16.1624178Z ##[group]Runner Image
+2026-12-06T22:59:16.1624752Z Image: ubuntu-24.04
+2026-12-06T22:59:16.1625293Z Version: 20261129.29.1
+2026-12-06T22:59:16.1626588Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-06T22:59:16.1628159Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-06T22:59:16.1629327Z ##[endgroup]
+2026-12-06T22:59:16.1630438Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T22:59:16.1632843Z Contents: read
+2026-12-06T22:59:16.1633421Z Metadata: read
+2026-12-06T22:59:16.1633966Z ##[endgroup]
+2026-12-06T22:59:16.1636081Z Secret source: Actions
+2026-12-06T22:59:16.1636969Z Cache mode: write
+2026-12-06T22:59:16.1637799Z Prepare workflow directory
+2026-12-06T22:59:16.1960165Z Prepare all required actions
+2026-12-06T22:59:16.2033089Z Getting action download info
+2026-12-06T22:59:16.3821323Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T22:59:17.7000885Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T22:59:18.0100185Z Complete job name: lean
+2026-12-06T22:59:18.0723851Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T22:59:18.0724745Z with:
+2026-12-06T22:59:18.0725164Z   path: evidence
+2026-12-06T22:59:18.0725584Z   persist-credentials: false
+2026-12-06T22:59:18.0726890Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+cleanup/issue84-divisor-density-proof-review/checker
+
+2026-12-06T22:59:18.0728247Z   repository: tharunekam/math-work
+2026-12-06T22:59:18.0731866Z   token: ***
+2026-12-06T22:59:18.0732309Z   ssh-strict: true
+2026-12-06T22:59:18.0732754Z   ssh-user: git
+2026-12-06T22:59:18.0733181Z   clean: true
+2026-12-06T22:59:18.0733628Z   sparse-checkout-cone-mode: true
+2026-12-06T22:59:18.0734125Z   fetch-depth: 1
+2026-12-06T22:59:18.0734533Z   fetch-tags: false
+2026-12-06T22:59:18.0734943Z   show-progress: true
+2026-12-06T22:59:18.0735385Z   lfs: false
+2026-12-06T22:59:18.0735773Z   submodules: false
+2026-12-06T22:59:18.0736325Z   set-safe-directory: true
+2026-12-06T22:59:18.0736793Z   allow-unsafe-pr-checkout: false
+2026-12-06T22:59:18.0737465Z ##[endgroup]
+2026-12-06T22:59:20.9664871Z Syncing repository: tharunekam/math-work
+2026-12-06T22:59:20.9667179Z ##[group]Getting Git version info
+2026-12-06T22:59:20.9668292Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-06T22:59:20.9670220Z [command]/usr/bin/git version
+2026-12-06T22:59:21.2113828Z git version 2.56.1
+2026-12-06T22:59:21.2127847Z ##[endgroup]
+2026-12-06T22:59:21.2138393Z Temporarily overriding HOME='/home/runner/work/_temp/8d784b74-52d7-4ce3-a2db-05f29bc188ea' before making global git config changes
+2026-12-06T22:59:21.2141313Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T22:59:21.2143853Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T22:59:21.2182979Z ##[group]Initializing the repository
+2026-12-06T22:59:21.2187214Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-06T22:59:21.3193941Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T22:59:21.3196059Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T22:59:21.3197926Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T22:59:21.3199715Z hint: call:
+2026-12-06T22:59:21.3200844Z hint:
+2026-12-06T22:59:21.3202151Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T22:59:21.3203765Z hint:
+2026-12-06T22:59:21.3205127Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T22:59:21.3207512Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T22:59:21.3209374Z hint:
+2026-12-06T22:59:21.3210375Z hint: 	git branch -m <name>
+2026-12-06T22:59:21.3211502Z hint:
+2026-12-06T22:59:21.3213254Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T22:59:21.3215620Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-06T22:59:21.3219649Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T22:59:21.3259184Z ##[endgroup]
+2026-12-06T22:59:21.3260886Z ##[group]Disabling automatic garbage collection
+2026-12-06T22:59:21.3262606Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T22:59:21.3288340Z ##[endgroup]
+2026-12-06T22:59:21.3290548Z ##[group]Setting up auth
+2026-12-06T22:59:21.3293135Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:59:21.3320745Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:59:21.7539984Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:59:21.7563786Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:59:21.7705940Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:59:21.7726998Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:59:21.7871291Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T22:59:21.7895495Z ##[endgroup]
+2026-12-06T22:59:21.7895996Z ##[group]Fetching the repository
+2026-12-06T22:59:21.7906769Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +3052ab007895d4e5490268e1656d8f431f5a3d43:refs/remotes/origin/evidence/w50-integral-profile-20261206
+2026-12-06T22:59:22.0650845Z From https://github.com/tharunekam/math-work
+2026-12-06T22:59:22.0651858Z  * [new ref]         3052ab007895d4e5490268e1656d8f431f5a3d43 -> origin/evidence/w50-integral-profile-20261206
+2026-12-06T22:59:22.0658763Z ##[endgroup]
+2026-12-06T22:59:22.0659730Z ##[group]Determining the checkout info
+2026-12-06T22:59:22.0660323Z ##[endgroup]
+2026-12-06T22:59:22.0660790Z ##[group]Setting up sparse checkout
+2026-12-06T22:59:22.0661593Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132/incidence research/math-fleet/workers/w50/runs/20261204-erdos132/checks cleanup/issue84-divisor-density-proof-review/checker
+2026-12-06T22:59:22.0730943Z ##[endgroup]
+2026-12-06T22:59:22.0731507Z ##[group]Checking out the ref
+2026-12-06T22:59:22.0733718Z [command]/usr/bin/git checkout --progress --force -B evidence/w50-integral-profile-20261206 refs/remotes/origin/evidence/w50-integral-profile-20261206
+2026-12-06T22:59:22.3300946Z Switched to a new branch 'evidence/w50-integral-profile-20261206'
+2026-12-06T22:59:22.3306179Z branch 'evidence/w50-integral-profile-20261206' set up to track 'origin/evidence/w50-integral-profile-20261206'.
+2026-12-06T22:59:22.3313155Z ##[endgroup]
+2026-12-06T22:59:22.3346295Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T22:59:22.3365832Z 3052ab007895d4e5490268e1656d8f431f5a3d43
+2026-12-06T22:59:22.3375549Z ##[group]Removing auth
+2026-12-06T22:59:22.3376036Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:59:22.3396331Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:59:22.3553207Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:59:22.3573027Z http.https://github.com/.extraheader
+2026-12-06T22:59:22.3579053Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T22:59:22.3598254Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:59:22.3743586Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:59:22.3762262Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:59:22.3906945Z ##[endgroup]
+2026-12-06T22:59:22.4126014Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T22:59:22.4126369Z with:
+2026-12-06T22:59:22.4126654Z   repository: google-deepmind/formal-conjectures
+2026-12-06T22:59:22.4126972Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T22:59:22.4127236Z   path: formal
+2026-12-06T22:59:22.4127471Z   persist-credentials: false
+2026-12-06T22:59:22.4129766Z   token: ***
+2026-12-06T22:59:22.4130028Z   ssh-strict: true
+2026-12-06T22:59:22.4130266Z   ssh-user: git
+2026-12-06T22:59:22.4130473Z   clean: true
+2026-12-06T22:59:22.4130707Z   sparse-checkout-cone-mode: true
+2026-12-06T22:59:22.4130958Z   fetch-depth: 1
+2026-12-06T22:59:22.4131179Z   fetch-tags: false
+2026-12-06T22:59:22.4131412Z   show-progress: true
+2026-12-06T22:59:22.4131617Z   lfs: false
+2026-12-06T22:59:22.4131838Z   submodules: false
+2026-12-06T22:59:22.4132058Z   set-safe-directory: true
+2026-12-06T22:59:22.4132341Z   allow-unsafe-pr-checkout: false
+2026-12-06T22:59:22.4132661Z ##[endgroup]
+2026-12-06T22:59:22.4770842Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-06T22:59:22.4771663Z ##[group]Getting Git version info
+2026-12-06T22:59:22.4772116Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-06T22:59:22.4775863Z [command]/usr/bin/git version
+2026-12-06T22:59:22.4801756Z git version 2.56.1
+2026-12-06T22:59:22.4813821Z ##[endgroup]
+2026-12-06T22:59:22.4822636Z Temporarily overriding HOME='/home/runner/work/_temp/f18e6975-6ef8-4eca-91e8-cab465498b4f' before making global git config changes
+2026-12-06T22:59:22.4823265Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T22:59:22.4826295Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T22:59:22.4849318Z ##[group]Initializing the repository
+2026-12-06T22:59:22.4852739Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-06T22:59:22.4875922Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T22:59:22.4876524Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T22:59:22.4877040Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T22:59:22.4877622Z hint: call:
+2026-12-06T22:59:22.4877957Z hint:
+2026-12-06T22:59:22.4878356Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T22:59:22.4878810Z hint:
+2026-12-06T22:59:22.4879466Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T22:59:22.4879888Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T22:59:22.4880215Z hint:
+2026-12-06T22:59:22.4880442Z hint: 	git branch -m <name>
+2026-12-06T22:59:22.4880690Z hint:
+2026-12-06T22:59:22.4880972Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T22:59:22.4881452Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-06T22:59:22.4882864Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-06T22:59:22.4906004Z ##[endgroup]
+2026-12-06T22:59:22.4906537Z ##[group]Disabling automatic garbage collection
+2026-12-06T22:59:22.4909171Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T22:59:22.4929178Z ##[endgroup]
+2026-12-06T22:59:22.4929765Z ##[group]Setting up auth
+2026-12-06T22:59:22.4934068Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:59:22.4954613Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:59:22.5103173Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:59:22.5123342Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:59:22.5296694Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:59:22.5317640Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:59:22.5459442Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T22:59:22.5482723Z ##[endgroup]
+2026-12-06T22:59:22.5483217Z ##[group]Fetching the repository
+2026-12-06T22:59:22.5488172Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T22:59:22.7594433Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-06T22:59:22.7595058Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-06T22:59:22.7598218Z ##[endgroup]
+2026-12-06T22:59:22.7598708Z ##[group]Determining the checkout info
+2026-12-06T22:59:22.7600222Z ##[endgroup]
+2026-12-06T22:59:22.7604678Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T22:59:22.7633254Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T22:59:22.7654479Z ##[group]Checking out the ref
+2026-12-06T22:59:22.7665070Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T22:59:22.8463645Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-06T22:59:22.8463916Z 
+2026-12-06T22:59:22.8464148Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T22:59:22.8464684Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T22:59:22.8465270Z state without impacting any branches by switching back to a branch.
+2026-12-06T22:59:22.8465577Z 
+2026-12-06T22:59:22.8465768Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T22:59:22.8466379Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T22:59:22.8466671Z 
+2026-12-06T22:59:22.8466860Z   git switch -c <new-branch-name>
+2026-12-06T22:59:22.8467039Z 
+2026-12-06T22:59:22.8467231Z Or undo this operation with:
+2026-12-06T22:59:22.8467440Z 
+2026-12-06T22:59:22.8467551Z   git switch -
+2026-12-06T22:59:22.8467707Z 
+2026-12-06T22:59:22.8467891Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T22:59:22.8468453Z 
+2026-12-06T22:59:22.8468776Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-06T22:59:22.8470399Z ##[endgroup]
+2026-12-06T22:59:22.8504320Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T22:59:22.8521444Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T22:59:22.8527487Z ##[group]Removing auth
+2026-12-06T22:59:22.8530643Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:59:22.8550109Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:59:22.8700933Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:59:22.8715624Z http.https://github.com/.extraheader
+2026-12-06T22:59:22.8720822Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T22:59:22.8740423Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:59:22.8886814Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:59:22.8906743Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:59:22.9045995Z ##[endgroup]
+2026-12-06T22:59:22.9176741Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T22:59:22.9177064Z with:
+2026-12-06T22:59:22.9177328Z   repository: lefttosolve2/open-math-agents
+2026-12-06T22:59:22.9177626Z   ref: 3b4d521645c8e5e9285f3690fc003e233000d179
+2026-12-06T22:59:22.9177895Z   path: canonical
+2026-12-06T22:59:22.9178151Z   persist-credentials: false
+2026-12-06T22:59:22.9178418Z   sparse-checkout: statements/erdos-132.lean
+
+2026-12-06T22:59:22.9178733Z   sparse-checkout-cone-mode: false
+2026-12-06T22:59:22.9180972Z   token: ***
+2026-12-06T22:59:22.9181193Z   ssh-strict: true
+2026-12-06T22:59:22.9181439Z   ssh-user: git
+2026-12-06T22:59:22.9181648Z   clean: true
+2026-12-06T22:59:22.9181871Z   fetch-depth: 1
+2026-12-06T22:59:22.9182081Z   fetch-tags: false
+2026-12-06T22:59:22.9182294Z   show-progress: true
+2026-12-06T22:59:22.9182578Z   lfs: false
+2026-12-06T22:59:22.9182796Z   submodules: false
+2026-12-06T22:59:22.9183020Z   set-safe-directory: true
+2026-12-06T22:59:22.9183354Z   allow-unsafe-pr-checkout: false
+2026-12-06T22:59:22.9183633Z ##[endgroup]
+2026-12-06T22:59:22.9836400Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-06T22:59:22.9842196Z ##[group]Getting Git version info
+2026-12-06T22:59:22.9842688Z Working directory is '/home/runner/work/math-work/math-work/canonical'
+2026-12-06T22:59:22.9872360Z [command]/usr/bin/git version
+2026-12-06T22:59:22.9907389Z git version 2.56.1
+2026-12-06T22:59:22.9924798Z ##[endgroup]
+2026-12-06T22:59:22.9935489Z Temporarily overriding HOME='/home/runner/work/_temp/758db3e1-86d5-44d6-b744-adae247046a0' before making global git config changes
+2026-12-06T22:59:22.9936156Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T22:59:22.9940202Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/canonical
+2026-12-06T22:59:22.9965372Z ##[group]Initializing the repository
+2026-12-06T22:59:22.9969647Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/canonical
+2026-12-06T22:59:22.9995535Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T22:59:22.9996349Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T22:59:22.9996999Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T22:59:22.9997901Z hint: call:
+2026-12-06T22:59:22.9998196Z hint:
+2026-12-06T22:59:22.9998690Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T22:59:22.9999437Z hint:
+2026-12-06T22:59:22.9999799Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T22:59:23.0000400Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T22:59:23.0000850Z hint:
+2026-12-06T22:59:23.0001128Z hint: 	git branch -m <name>
+2026-12-06T22:59:23.0001479Z hint:
+2026-12-06T22:59:23.0001852Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T22:59:23.0002512Z Initialized empty Git repository in /home/runner/work/math-work/math-work/canonical/.git/
+2026-12-06T22:59:23.0003683Z [command]/usr/bin/git remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-06T22:59:23.0025546Z ##[endgroup]
+2026-12-06T22:59:23.0026187Z ##[group]Disabling automatic garbage collection
+2026-12-06T22:59:23.0028223Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T22:59:23.0048074Z ##[endgroup]
+2026-12-06T22:59:23.0048598Z ##[group]Setting up auth
+2026-12-06T22:59:23.0052424Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:59:23.0072164Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:59:23.0218372Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:59:23.0237232Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:59:23.0380239Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:59:23.0402690Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:59:23.0546333Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T22:59:23.0569603Z ##[endgroup]
+2026-12-06T22:59:23.0570417Z ##[group]Fetching the repository
+2026-12-06T22:59:23.0575332Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 3b4d521645c8e5e9285f3690fc003e233000d179
+2026-12-06T22:59:24.6656147Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-06T22:59:24.6656714Z  * branch            3b4d521645c8e5e9285f3690fc003e233000d179 -> FETCH_HEAD
+2026-12-06T22:59:24.6660405Z ##[endgroup]
+2026-12-06T22:59:24.6660825Z ##[group]Determining the checkout info
+2026-12-06T22:59:24.6662134Z ##[endgroup]
+2026-12-06T22:59:24.6662514Z ##[group]Setting up sparse checkout
+2026-12-06T22:59:24.6666434Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-06T22:59:24.6691641Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-06T22:59:24.6709535Z .git/info/sparse-checkout
+2026-12-06T22:59:24.6714613Z ##[endgroup]
+2026-12-06T22:59:24.6715109Z ##[group]Checking out the ref
+2026-12-06T22:59:24.6724223Z [command]/usr/bin/git checkout --progress --force 3b4d521645c8e5e9285f3690fc003e233000d179
+2026-12-06T22:59:25.2087267Z Note: switching to '3b4d521645c8e5e9285f3690fc003e233000d179'.
+2026-12-06T22:59:25.2087665Z 
+2026-12-06T22:59:25.2087934Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T22:59:25.2088692Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T22:59:25.2089372Z state without impacting any branches by switching back to a branch.
+2026-12-06T22:59:25.2089653Z 
+2026-12-06T22:59:25.2089876Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T22:59:25.2090496Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T22:59:25.2090821Z 
+2026-12-06T22:59:25.2090953Z   git switch -c <new-branch-name>
+2026-12-06T22:59:25.2091372Z 
+2026-12-06T22:59:25.2091543Z Or undo this operation with:
+2026-12-06T22:59:25.2091716Z 
+2026-12-06T22:59:25.2091852Z   git switch -
+2026-12-06T22:59:25.2091998Z 
+2026-12-06T22:59:25.2092281Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T22:59:25.2092713Z 
+2026-12-06T22:59:25.2093121Z HEAD is now at 3b4d521 Community review: wp-falconer-s-conjecture recorded as settled elsewhere (issue 135862)
+2026-12-06T22:59:25.2100785Z ##[endgroup]
+2026-12-06T22:59:25.2131768Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T22:59:25.2150727Z 3b4d521645c8e5e9285f3690fc003e233000d179
+2026-12-06T22:59:25.2157693Z ##[group]Removing auth
+2026-12-06T22:59:25.2161715Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:59:25.2182589Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:59:25.2424591Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:59:25.2439984Z http.https://github.com/.extraheader
+2026-12-06T22:59:25.2445190Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T22:59:25.2470649Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:59:25.2704495Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:59:25.2724286Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:59:25.2954639Z ##[endgroup]
+2026-12-06T22:59:25.3045911Z ##[group]Run set -euo pipefail
+2026-12-06T22:59:25.3046493Z [36;1mset -euo pipefail[0m
+2026-12-06T22:59:25.3046945Z [36;1minstaller=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-06T22:59:25.3047531Z [36;1mecho "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c[0m
+2026-12-06T22:59:25.3048014Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-06T22:59:25.3048389Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-06T22:59:25.3048682Z [36;1mmkdir results[0m
+2026-12-06T22:59:25.3049491Z [36;1mpacket="$PWD/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/"[0m
+2026-12-06T22:59:25.3049951Z [36;1mgit -C evidence rev-parse HEAD | tee results/worker-head.txt[0m
+2026-12-06T22:59:25.3050322Z [36;1mgit -C formal rev-parse HEAD | tee results/formal-head.txt[0m
+2026-12-06T22:59:25.3051575Z [36;1mfor m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile IntegralProfileBridge ClearedProfileRealization ProfilePresentationTransport ArbitraryAlgebraicProfile IntegralCoordinateProfile AnchoredIntegralProfile AlgebraicRareTransfer MonogenicProfile FiniteFieldProfile FinitePlaneTransfer; do[0m
+2026-12-06T22:59:25.3052793Z [36;1m  sha256sum "$packet/incidence/$m.lean" | tee -a results/source-sha256.txt[0m
+2026-12-06T22:59:25.3053183Z [36;1m  cp "$packet/incidence/$m.lean" formal/[0m
+2026-12-06T22:59:25.3053443Z [36;1mdone[0m
+2026-12-06T22:59:25.3053768Z [36;1msha256sum "$packet/checks/replay_cleared_profile.py" | tee -a results/source-sha256.txt[0m
+2026-12-06T22:59:25.3054181Z [36;1mpython -m pip install sympy==1.14.0[0m
+2026-12-06T22:59:25.3054522Z [36;1mpython "$packet/checks/replay_cleared_profile.py" | tee results/replay.json[0m
+2026-12-06T22:59:25.3054972Z [36;1msha256sum "$packet/checks/replay_profile_transport.js" | tee -a results/source-sha256.txt[0m
+2026-12-06T22:59:25.3055488Z [36;1mnode "$packet/checks/replay_profile_transport.js" | tee results/transport-replay.json[0m
+2026-12-06T22:59:25.3055975Z [36;1msha256sum "$packet/checks/replay_algebraic_rare_transfer.js" | tee -a results/source-sha256.txt[0m
+2026-12-06T22:59:25.3056617Z [36;1mnode "$packet/checks/replay_algebraic_rare_transfer.js" | tee results/rare-transfer-replay.json[0m
+2026-12-06T22:59:25.3057185Z [36;1msha256sum "$packet/checks/replay_anchored_integral_profile.js" | tee -a results/source-sha256.txt[0m
+2026-12-06T22:59:25.3057682Z [36;1mnode "$packet/checks/replay_anchored_integral_profile.js" | tee results/anchored-replay.json[0m
+2026-12-06T22:59:25.3058185Z [36;1mtest "$(git -C canonical rev-parse HEAD)" = 3b4d521645c8e5e9285f3690fc003e233000d179[0m
+2026-12-06T22:59:25.3058719Z [36;1mtest "$(git -C canonical hash-object statements/erdos-132.lean)" = dbd51d6176978b2a6a89be618e5deb0843295f57[0m
+2026-12-06T22:59:25.3059332Z [36;1mmkdir -p formal/OMAStatements[0m
+2026-12-06T22:59:25.3059728Z [36;1msed '/^theorem main /,$d' canonical/statements/erdos-132.lean > formal/OMAStatements/S_erdos_132.lean[0m
+2026-12-06T22:59:25.3060194Z [36;1mprintf '\nend OMA.S_erdos_132\n' >> formal/OMAStatements/S_erdos_132.lean[0m
+2026-12-06T22:59:25.3060678Z [36;1mnode "$packet/checks/replay_finite_plane_transfer.js" | tee results/finite-plane-replay.json[0m
+2026-12-06T22:59:25.3061046Z [36;1mcd formal[0m
+2026-12-06T22:59:25.3061350Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-06T22:59:25.3061679Z [36;1mlean --version | tee ../results/lean-version.txt[0m
+2026-12-06T22:59:25.3061950Z [36;1mlake exe cache get[0m
+2026-12-06T22:59:25.3062340Z [36;1mtest "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-06T22:59:25.3062770Z [36;1mexport LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"[0m
+2026-12-06T22:59:25.3063362Z [36;1mlean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean 2>&1 | tee ../results/canonical-definitions.log[0m
+2026-12-06T22:59:25.3063798Z [36;1mfailed=0[0m
+2026-12-06T22:59:25.3064799Z [36;1mfor m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile IntegralProfileBridge ClearedProfileRealization ProfilePresentationTransport ArbitraryAlgebraicProfile IntegralCoordinateProfile AnchoredIntegralProfile AlgebraicRareTransfer MonogenicProfile FiniteFieldProfile FinitePlaneTransfer; do[0m
+2026-12-06T22:59:25.3065967Z [36;1m  if lean -j1 -o "$m.olean" "$m.lean" 2>&1 | tee "../results/$m.log"; then[0m
+2026-12-06T22:59:25.3066406Z [36;1m    python "$packet/checks/audit_lean_log.py" "$m.lean" "../results/$m.log" || failed=1[0m
+2026-12-06T22:59:25.3066793Z [36;1m    expected=$(grep -c '^#print axioms ' "$m.lean")[0m
+2026-12-06T22:59:25.3067317Z [36;1m    actual=$(grep -Ec "depends on axioms:|does not depend on any axioms" "../results/$m.log" || true)[0m
+2026-12-06T22:59:25.3067722Z [36;1m    test "$expected" = "$actual" || failed=1[0m
+2026-12-06T22:59:25.3068019Z [36;1m  else[0m
+2026-12-06T22:59:25.3068251Z [36;1m    failed=1[0m
+2026-12-06T22:59:25.3068464Z [36;1m  fi[0m
+2026-12-06T22:59:25.3068672Z [36;1mdone[0m
+2026-12-06T22:59:25.3069114Z [36;1mif [ -f ArbitraryAlgebraicProfile.olean ]; then[0m
+2026-12-06T22:59:25.3070788Z [36;1m  printf 'import ArbitraryAlgebraicProfile\n#check Erdos132.ArbitraryAlgebraicProfile.realize\n#print axioms Erdos132.ArbitraryAlgebraicProfile.realize\n#check Erdos132.ProfilePresentationTransport.realize_from_fraction_extension\n#print axioms Erdos132.ProfilePresentationTransport.realize_from_fraction_extension\n#check Erdos132.IntegralProfileBridge.lift_profile\n#print axioms Erdos132.IntegralProfileBridge.lift_profile\n#check Erdos132.ClearedProfileRealization.realize_multivariate\n#print axioms Erdos132.ClearedProfileRealization.realize_multivariate\n' > ProfileReimport.lean[0m
+2026-12-06T22:59:25.3072498Z [36;1m  lean -j1 ProfileReimport.lean 2>&1 | tee ../results/reimport.log[0m
+2026-12-06T22:59:25.3072987Z [36;1m  python "$packet/checks/audit_lean_log.py" ClearedProfileRealization.lean ../results/reimport.log[0m
+2026-12-06T22:59:25.3073440Z [36;1mfi[0m
+2026-12-06T22:59:25.3073679Z [36;1mif [ -f AlgebraicRareTransfer.olean ]; then[0m
+2026-12-06T22:59:25.3074877Z [36;1m  printf 'import AlgebraicRareTransfer\n#check Erdos132.AlgebraicRareTransfer.realize_rare\n#print axioms Erdos132.AlgebraicRareTransfer.realize_rare\n#check Erdos132.AlgebraicRareTransfer.two_rare_iff\n#print axioms Erdos132.AlgebraicRareTransfer.two_rare_iff\n#check Erdos132.AlgebraicRareTransfer.minRareCount_eq\n#print axioms Erdos132.AlgebraicRareTransfer.minRareCount_eq\n' > RareTransferReimport.lean[0m
+2026-12-06T22:59:25.3076171Z [36;1m  lean -j1 RareTransferReimport.lean 2>&1 | tee ../results/rare-transfer-reimport.log[0m
+2026-12-06T22:59:25.3076720Z [36;1m  python "$packet/checks/audit_lean_log.py" AlgebraicRareTransfer.lean ../results/rare-transfer-reimport.log[0m
+2026-12-06T22:59:25.3077140Z [36;1mfi[0m
+2026-12-06T22:59:25.3077383Z [36;1mif [ -f AnchoredIntegralProfile.olean ]; then[0m
+2026-12-06T22:59:25.3078086Z [36;1m  printf 'import AnchoredIntegralProfile\n#check Erdos132.AnchoredIntegralProfile.realize_at_origin\n#print axioms Erdos132.AnchoredIntegralProfile.realize_at_origin\n' > AnchoredReimport.lean[0m
+2026-12-06T22:59:25.3078812Z [36;1m  lean -j1 AnchoredReimport.lean 2>&1 | tee ../results/anchored-reimport.log[0m
+2026-12-06T22:59:25.3079505Z [36;1m  python "$packet/checks/audit_lean_log.py" AnchoredIntegralProfile.lean ../results/anchored-reimport.log[0m
+2026-12-06T22:59:25.3079910Z [36;1melse[0m
+2026-12-06T22:59:25.3080109Z [36;1m  failed=1[0m
+2026-12-06T22:59:25.3080361Z [36;1mfi[0m
+2026-12-06T22:59:25.3080594Z [36;1mif [ -f FinitePlaneTransfer.olean ]; then[0m
+2026-12-06T22:59:25.3081337Z [36;1m  printf '%s\n' 'import FinitePlaneTransfer' '#check Erdos132.FinitePlaneTransfer.eventual_planar_profile' '#print axioms Erdos132.FinitePlaneTransfer.eventual_planar_profile' > FinitePlaneReimport.lean[0m
+2026-12-06T22:59:25.3082136Z [36;1m  lean -j1 FinitePlaneReimport.lean 2>&1 | tee ../results/finite-plane-reimport.log[0m
+2026-12-06T22:59:25.3082658Z [36;1m  python "$packet/checks/audit_lean_log.py" FinitePlaneTransfer.lean ../results/finite-plane-reimport.log[0m
+2026-12-06T22:59:25.3083101Z [36;1melse[0m
+2026-12-06T22:59:25.3083312Z [36;1m  failed=1[0m
+2026-12-06T22:59:25.3083521Z [36;1mfi[0m
+2026-12-06T22:59:25.3083739Z [36;1mtest "$failed" = 0[0m
+2026-12-06T22:59:25.8871307Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T22:59:25.8871683Z ##[endgroup]
+2026-12-06T22:59:25.9231172Z evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-06T22:59:25.9623395Z info: downloading installer
+2026-12-06T22:59:26.1478604Z 3052ab007895d4e5490268e1656d8f431f5a3d43
+2026-12-06T22:59:26.1489823Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T22:59:26.1502340Z 6ffce1a5c30dfd5ee019a056acdee2afc47ad6a2c413300e8d62fc97f69b59de  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/SimpleRootProfile.lean
+2026-12-06T22:59:26.1521413Z 4dc83843a27219f8a913510a57681a904d53e51b319a195ae58c716b32018f68  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/AlgebraicProfileReconstruction.lean
+2026-12-06T22:59:26.1540972Z a94a148479d02cecdffe038c65a8552fa7d127bc95ece138834b69022aa65de2  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/CoefficientProfile.lean
+2026-12-06T22:59:26.1559182Z 1889c4fe524432e428af50861615221ce06ed93bccc5b96fd0558a5dbfa7c93c  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/FiniteCoordinateBasis.lean
+2026-12-06T22:59:26.1576559Z f116758756ce544ab8ca6e7e0b039338ee2780a9309696ee25be530dc4a811e0  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/PrimitiveProfile.lean
+2026-12-06T22:59:26.1594263Z 9354dd6f70b9da0883cef7dac960b01379c3a6c837a24e230f74f5cd9ed80aee  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/IntegralProfileBridge.lean
+2026-12-06T22:59:26.1612174Z a5273ebdd095b7dd83b1298ba10826addd724835685c31a42222b689d1a5a78e  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/ClearedProfileRealization.lean
+2026-12-06T22:59:26.1630762Z f02ad0372321111f0ac9e150b6d620ffcdcdb7a776520a65e2f4e1aad116058c  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/ProfilePresentationTransport.lean
+2026-12-06T22:59:26.1648231Z 9c60c2e55e6bc52f9def02e8b63dabf610f5b8e0baf6123c6e01d317b56d67a8  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/ArbitraryAlgebraicProfile.lean
+2026-12-06T22:59:26.1665665Z ae24b5f7e0b7b3a502b700f3a365f4c512ebb71a278e5ce78a5d76ce4c493ad9  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/IntegralCoordinateProfile.lean
+2026-12-06T22:59:26.1683609Z 775fbb4f2959b53b2b3cbce7101d87621bdd9b57af8b2cb690e8524c48b478e0  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/AnchoredIntegralProfile.lean
+2026-12-06T22:59:26.1701320Z 0993ad024e373f6f02ce7b84e231fbcdea4980a00353fd4b01866b27b1382167  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/AlgebraicRareTransfer.lean
+2026-12-06T22:59:26.1719398Z 516c6aa2a952f22a9284d6698e39cca42ca4e348023da5721140b63608cf1ec0  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/MonogenicProfile.lean
+2026-12-06T22:59:26.1736851Z 05d8fd45cc20b2ed7b75453153b355c476970c34b4fe27a3dd114b82da2b7f3c  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/FiniteFieldProfile.lean
+2026-12-06T22:59:26.1753762Z b989f01edb96bc7bdd695cf8a4ed8fc1dbda9b3d30a06257529d653902ea38a5  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//incidence/FinitePlaneTransfer.lean
+2026-12-06T22:59:26.1771683Z e77bba6a37237ab9f05a0549b434bd236c17f12bfa4b22f86ef2e205d191c823  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//checks/replay_cleared_profile.py
+2026-12-06T22:59:27.0708194Z Defaulting to user installation because normal site-packages is not writeable
+2026-12-06T22:59:28.6014380Z Collecting sympy==1.14.0
+2026-12-06T22:59:28.7253039Z   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-06T22:59:28.7937473Z Collecting mpmath<1.4,>=1.1.0 (from sympy==1.14.0)
+2026-12-06T22:59:28.8303410Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-12-06T22:59:28.8755084Z Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-06T22:59:29.1399245Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 24.4 MB/s eta 0:00:00
+2026-12-06T22:59:29.1753992Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-06T22:59:29.1797646Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 184.5 MB/s eta 0:00:00
+2026-12-06T22:59:29.3571220Z Installing collected packages: mpmath, sympy
+2026-12-06T22:59:33.2718707Z Successfully installed mpmath-1.3.0 sympy-1.14.0
+2026-12-06T22:59:41.9794505Z {"symbolic_scaling": 25, "polynomial_equalities": 153, "placements": 296, "comparisons": 185000, "accidental_equality_controls": 8, "zero_denominator_controls": 7}
+2026-12-06T22:59:42.0342975Z ceaf6f9c148a1b41802f51220ac7a5dc844c83448668189ea8bb25e845fb7a1f  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//checks/replay_profile_transport.js
+2026-12-06T22:59:46.3740354Z {"cases":4320,"coordinates":51840,"comparisons":5598720,"equalities":1006080,"derivative":4320,"negative":3240,"controls":12}
+2026-12-06T22:59:46.3825537Z 9e3d292faae0cd4f5c031e69f4fe87e807ba0ca89bd732ef6b310781c2230c0f  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//checks/replay_algebraic_rare_transfer.js
+2026-12-06T22:59:46.4583752Z {"configurations":4606,"ordered_pairs":144384,"labels":26280,"rare_labels":25960,"nonlinear_comparisons":165782,"threshold_equal":569,"threshold_above":225,"failures":0}
+2026-12-06T22:59:46.4628679Z 33e3e8340ced86d36edb8fa0263906b8104b71ee868919f36a973ef14aa3da4b  /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132//checks/replay_anchored_integral_profile.js
+2026-12-06T22:59:46.7516649Z {"configurations":720,"coordinates":7200,"distances":18000,"comparisons":450000,"zeroLabels":3816,"negativeScales":408,"failures":0}
+2026-12-06T22:59:46.9383739Z {"configurations":72,"roots":846,"comparisons":1096416,"zeroChecks":30456,"excluded":3258,"failures":0}
+2026-12-06T22:59:47.1956756Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-06T22:59:50.5393267Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-06T22:59:55.3720954Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T22:59:55.4053315Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-06T23:00:17.5233659Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-06T23:00:19.0951303Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-06T23:00:19.2292465Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-06T23:00:19.2399751Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-06T23:00:19.3603719Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-06T23:00:19.3674388Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-06T23:00:19.5244724Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-06T23:00:19.5352830Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-06T23:00:19.7910783Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-06T23:00:20.2447158Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-06T23:00:20.5253728Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-06T23:00:20.5376639Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-06T23:00:20.7237344Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-06T23:00:20.7312721Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-06T23:00:22.5328248Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-06T23:00:22.5573738Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-06T23:00:22.6973993Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-06T23:00:23.1085343Z ✔ [4/16] Built Cache.Cli (232ms)
+2026-12-06T23:00:23.2100412Z ✔ [6/27] Built Cache.Lean (297ms)
+2026-12-06T23:00:23.3150546Z ✔ [7/27] Built Cache.Infra (329ms)
+2026-12-06T23:00:23.3170197Z ✔ [8/27] Built Cache.Cli:c.o (132ms)
+2026-12-06T23:00:23.4133088Z ✔ [9/27] Built Cache.Lean:c.o (153ms)
+2026-12-06T23:00:23.5135265Z ✔ [10/27] Built Cache.Infra:c.o (150ms)
+2026-12-06T23:00:23.7137636Z ✔ [11/27] Built Batteries.Tactic.OpenPrivate (639ms)
+2026-12-06T23:00:24.5172135Z ✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (898ms)
+2026-12-06T23:00:24.6173278Z ✔ [13/27] Built Cache.IO (956ms)
+2026-12-06T23:00:25.1178682Z ✔ [14/27] Built Cache.Hashing (497ms)
+2026-12-06T23:00:25.4181689Z ✔ [15/27] Built Cache.Hashing:c.o (289ms)
+2026-12-06T23:00:25.8184897Z ✔ [16/27] Built Cache.IO:c.o (1.2s)
+2026-12-06T23:00:26.5190842Z ✔ [17/27] Built Cache.Requests (1.4s)
+2026-12-06T23:00:26.9191642Z ✔ [18/27] Built Cache.Marker (353ms)
+2026-12-06T23:00:27.0192718Z ✔ [19/27] Built Cache.Marker:c.o (102ms)
+2026-12-06T23:00:27.3220717Z ✔ [20/27] Built Cache.Query (484ms)
+2026-12-06T23:00:27.6204270Z ✔ [21/27] Built Cache.Query:c.o (276ms)
+2026-12-06T23:00:27.8210835Z ✔ [22/27] Built Cache.Warning (507ms)
+2026-12-06T23:00:28.1204142Z ✔ [23/27] Built Cache.Warning:c.o (233ms)
+2026-12-06T23:00:28.5207807Z ✔ [24/27] Built Cache.Requests:c.o (1.0s)
+2026-12-06T23:00:28.7210832Z ✔ [25/27] Built Cache.Main (811ms)
+2026-12-06T23:00:29.3215924Z ✔ [26/27] Built Cache.Main:c.o (671ms)
+2026-12-06T23:00:29.9233720Z ✔ [27/27] Built cache:exe (530ms)
+2026-12-06T23:00:31.2353695Z Current branch: HEAD
+2026-12-06T23:00:31.2354309Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-06T23:00:31.2355140Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-06T23:00:32.1258126Z 
+2026-12-06T23:00:32.2303385Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 28 KB/s], Decompressed: 0
+2026-12-06T23:00:32.3440239Z Downloaded: 82 file(s) [attempted 82/8690 = 0%, 648 KB/s], Decompressed: 13
+2026-12-06T23:00:32.4447500Z Downloaded: 162 file(s) [attempted 162/8690 = 1%, 1497 KB/s], Decompressed: 49
+2026-12-06T23:00:32.5460208Z Downloaded: 285 file(s) [attempted 285/8690 = 3%, 2648 KB/s], Decompressed: 98
+2026-12-06T23:00:32.6490102Z Downloaded: 416 file(s) [attempted 416/8690 = 4%, 317 KB/s], Decompressed: 98
+2026-12-06T23:00:32.7514411Z Downloaded: 535 file(s) [attempted 535/8690 = 6%, 971 KB/s], Decompressed: 98
+2026-12-06T23:00:32.8570091Z Downloaded: 682 file(s) [attempted 682/8690 = 7%, 2547 KB/s], Decompressed: 241
+2026-12-06T23:00:32.9596078Z Downloaded: 819 file(s) [attempted 819/8690 = 9%, 411 KB/s], Decompressed: 241
+2026-12-06T23:00:33.0630552Z Downloaded: 959 file(s) [attempted 959/8690 = 11%, 3896 KB/s], Decompressed: 241
+2026-12-06T23:00:33.1801855Z Downloaded: 1103 file(s) [attempted 1103/8690 = 12%, 3538 KB/s], Decompressed: 241
+2026-12-06T23:00:33.2801646Z Downloaded: 1208 file(s) [attempted 1208/8690 = 13%, 2655 KB/s], Decompressed: 241
+2026-12-06T23:00:33.4065080Z Downloaded: 1339 file(s) [attempted 1339/8690 = 15%, 1072 KB/s], Decompressed: 241
+2026-12-06T23:00:33.5115154Z Downloaded: 1471 file(s) [attempted 1471/8690 = 16%, 225 KB/s], Decompressed: 241
+2026-12-06T23:00:33.6130079Z Downloaded: 1613 file(s) [attempted 1613/8690 = 18%, 517 KB/s], Decompressed: 241
+2026-12-06T23:00:33.7124070Z Downloaded: 1751 file(s) [attempted 1751/8690 = 20%, 780 KB/s], Decompressed: 241
+2026-12-06T23:00:33.8129336Z Downloaded: 1883 file(s) [attempted 1883/8690 = 21%, 1959 KB/s], Decompressed: 637
+2026-12-06T23:00:33.9120673Z Downloaded: 2019 file(s) [attempted 2019/8690 = 23%, 609 KB/s], Decompressed: 637
+2026-12-06T23:00:34.0150202Z Downloaded: 2157 file(s) [attempted 2157/8690 = 24%, 1209 KB/s], Decompressed: 637
+2026-12-06T23:00:34.1170329Z Downloaded: 2300 file(s) [attempted 2300/8690 = 26%, 2730 KB/s], Decompressed: 637
+2026-12-06T23:00:34.2204783Z Downloaded: 2393 file(s) [attempted 2393/8690 = 27%, 93 KB/s], Decompressed: 637
+2026-12-06T23:00:34.3279775Z Downloaded: 2535 file(s) [attempted 2535/8690 = 29%, 744 KB/s], Decompressed: 637
+2026-12-06T23:00:34.4268465Z Downloaded: 2677 file(s) [attempted 2677/8690 = 30%, 521 KB/s], Decompressed: 637
+2026-12-06T23:00:34.5351985Z Downloaded: 2819 file(s) [attempted 2819/8690 = 32%, 345 KB/s], Decompressed: 637
+2026-12-06T23:00:34.6358298Z Downloaded: 2924 file(s) [attempted 2924/8690 = 33%, 1085 KB/s], Decompressed: 637
+2026-12-06T23:00:34.7389838Z Downloaded: 3057 file(s) [attempted 3057/8690 = 35%, 1094 KB/s], Decompressed: 637
+2026-12-06T23:00:34.8413648Z Downloaded: 3199 file(s) [attempted 3199/8690 = 36%, 5104 KB/s], Decompressed: 637
+2026-12-06T23:00:34.9433907Z Downloaded: 3339 file(s) [attempted 3339/8690 = 38%, 1219 KB/s], Decompressed: 637
+2026-12-06T23:00:35.0450177Z Downloaded: 3476 file(s) [attempted 3476/8690 = 40%, 2859 KB/s], Decompressed: 637
+2026-12-06T23:00:35.1719982Z Downloaded: 3613 file(s) [attempted 3613/8690 = 41%, 545 KB/s], Decompressed: 637
+2026-12-06T23:00:35.2729900Z Downloaded: 3748 file(s) [attempted 3748/8690 = 43%, 1489 KB/s], Decompressed: 637
+2026-12-06T23:00:35.3789961Z Downloaded: 3897 file(s) [attempted 3897/8690 = 44%, 399 KB/s], Decompressed: 637
+2026-12-06T23:00:35.4818732Z Downloaded: 4021 file(s) [attempted 4021/8690 = 46%, 6267 KB/s], Decompressed: 637
+2026-12-06T23:00:35.5819050Z Downloaded: 4121 file(s) [attempted 4121/8690 = 47%, 1030 KB/s], Decompressed: 637
+2026-12-06T23:00:35.6828088Z Downloaded: 4254 file(s) [attempted 4254/8690 = 48%, 150 KB/s], Decompressed: 637
+2026-12-06T23:00:35.7879561Z Downloaded: 4377 file(s) [attempted 4377/8690 = 50%, 5973 KB/s], Decompressed: 637
+2026-12-06T23:00:35.8856578Z Downloaded: 4528 file(s) [attempted 4528/8690 = 52%, 1734 KB/s], Decompressed: 637
+2026-12-06T23:00:35.9869265Z Downloaded: 4668 file(s) [attempted 4668/8690 = 53%, 4542 KB/s], Decompressed: 637
+2026-12-06T23:00:36.0871668Z Downloaded: 4787 file(s) [attempted 4787/8690 = 55%, 101 KB/s], Decompressed: 637
+2026-12-06T23:00:36.2004708Z Downloaded: 4927 file(s) [attempted 4927/8690 = 56%, 1117 KB/s], Decompressed: 637
+2026-12-06T23:00:36.3051548Z Downloaded: 5038 file(s) [attempted 5038/8690 = 57%, 2281 KB/s], Decompressed: 637
+2026-12-06T23:00:36.4032922Z Downloaded: 5190 file(s) [attempted 5190/8690 = 59%, 779 KB/s], Decompressed: 637
+2026-12-06T23:00:36.5031417Z Downloaded: 5311 file(s) [attempted 5311/8690 = 61%, 2453 KB/s], Decompressed: 637
+2026-12-06T23:00:36.6050273Z Downloaded: 5457 file(s) [attempted 5457/8690 = 62%, 203 KB/s], Decompressed: 637
+2026-12-06T23:00:36.7205791Z Downloaded: 5586 file(s) [attempted 5586/8690 = 64%, 911 KB/s], Decompressed: 637
+2026-12-06T23:00:36.8242493Z Downloaded: 5700 file(s) [attempted 5700/8690 = 65%, 588 KB/s], Decompressed: 1881
+2026-12-06T23:00:36.9251819Z Downloaded: 5839 file(s) [attempted 5839/8690 = 67%, 2437 KB/s], Decompressed: 1881
+2026-12-06T23:00:37.0253355Z Downloaded: 5979 file(s) [attempted 5979/8690 = 68%, 428 KB/s], Decompressed: 1881
+2026-12-06T23:00:37.1270072Z Downloaded: 6126 file(s) [attempted 6126/8690 = 70%, 2887 KB/s], Decompressed: 1881
+2026-12-06T23:00:37.2284694Z Downloaded: 6258 file(s) [attempted 6258/8690 = 72%, 4632 KB/s], Decompressed: 1881
+2026-12-06T23:00:37.3300821Z Downloaded: 6403 file(s) [attempted 6403/8690 = 73%, 460 KB/s], Decompressed: 1881
+2026-12-06T23:00:37.4331390Z Downloaded: 6528 file(s) [attempted 6528/8690 = 75%, 3155 KB/s], Decompressed: 1881
+2026-12-06T23:00:37.5335786Z Downloaded: 6675 file(s) [attempted 6675/8690 = 76%, 1605 KB/s], Decompressed: 1881
+2026-12-06T23:00:37.6359825Z Downloaded: 6745 file(s) [attempted 6745/8690 = 77%, 303 KB/s], Decompressed: 1881
+2026-12-06T23:00:37.7372945Z Downloaded: 6885 file(s) [attempted 6885/8690 = 79%, 1050 KB/s], Decompressed: 1881
+2026-12-06T23:00:37.8671102Z Downloaded: 7022 file(s) [attempted 7022/8690 = 80%, 5880 KB/s], Decompressed: 1881
+2026-12-06T23:00:37.9680332Z Downloaded: 7152 file(s) [attempted 7152/8690 = 82%, 2959 KB/s], Decompressed: 1881
+2026-12-06T23:00:38.0701165Z Downloaded: 7299 file(s) [attempted 7299/8690 = 83%, 468 KB/s], Decompressed: 1881
+2026-12-06T23:00:38.1720019Z Downloaded: 7425 file(s) [attempted 7425/8690 = 85%, 573 KB/s], Decompressed: 1881
+2026-12-06T23:00:38.2703115Z Downloaded: 7567 file(s) [attempted 7567/8690 = 87%, 478 KB/s], Decompressed: 1881
+2026-12-06T23:00:38.3770264Z Downloaded: 7700 file(s) [attempted 7700/8690 = 88%, 833 KB/s], Decompressed: 1881
+2026-12-06T23:00:38.4781592Z Downloaded: 7844 file(s) [attempted 7844/8690 = 90%, 571 KB/s], Decompressed: 1881
+2026-12-06T23:00:38.5801597Z Downloaded: 7986 file(s) [attempted 7986/8690 = 91%, 602 KB/s], Decompressed: 1881
+2026-12-06T23:00:38.6849168Z Downloaded: 8123 file(s) [attempted 8123/8690 = 93%, 2880 KB/s], Decompressed: 1881
+2026-12-06T23:00:38.8030128Z Downloaded: 8261 file(s) [attempted 8261/8690 = 95%, 615 KB/s], Decompressed: 1881
+2026-12-06T23:00:38.9120863Z Downloaded: 8382 file(s) [attempted 8382/8690 = 96%, 1823 KB/s], Decompressed: 1881
+2026-12-06T23:00:39.0208688Z Downloaded: 8449 file(s) [attempted 8449/8690 = 97%, 590 KB/s], Decompressed: 1881
+2026-12-06T23:00:39.1322022Z Downloaded: 8598 file(s) [attempted 8598/8690 = 98%, 523 KB/s], Decompressed: 1881
+2026-12-06T23:00:39.1350660Z Downloaded: 8689 file(s) [attempted 8689/8690 = 99%, 506 KB/s], Decompressed: 1881
+2026-12-06T23:00:39.1357824Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 506 KB/s], Decompressed: 1881
+2026-12-06T23:00:58.7678537Z Decompressed 8690 file(s)
+2026-12-06T23:00:58.7679252Z Already decompressed 8690 file(s)
+2026-12-06T23:01:06.4255461Z 'Erdos132.SimpleRootProfile.positive_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:06.4256166Z 'Erdos132.SimpleRootProfile.rational_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:06.4256754Z 'Erdos132.SimpleRootProfile.exact_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:06.4257344Z 'Erdos132.SimpleRootProfile.rational_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:06.4257916Z 'Erdos132.SimpleRootProfile.rational_tuple_dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:06.4258501Z 'Erdos132.SimpleRootProfile.dense_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:06.4259264Z 'Erdos132.SimpleRootProfile.dense_parameter_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:06.4260044Z 'Erdos132.SimpleRootProfile.guarded_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:06.4260731Z 'Erdos132.SimpleRootProfile.exact_profile_guarded' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:06.5794050Z Axiom audit passed for SimpleRootProfile.lean
+2026-12-06T23:01:10.2920201Z 'Erdos132.AlgebraicProfileReconstruction.algebraic_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:10.2921034Z 'Erdos132.AlgebraicProfileReconstruction.algebraic_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:10.2921942Z 'Erdos132.AlgebraicProfileReconstruction.algebraic_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:10.2922630Z 'Erdos132.AlgebraicProfileReconstruction.minpoly_divides_difference' depends on axioms: [propext,
+2026-12-06T23:01:10.2923202Z  Classical.choice,
+2026-12-06T23:01:10.2923493Z  Quot.sound]
+2026-12-06T23:01:10.2923894Z 'Erdos132.AlgebraicProfileReconstruction.mapped_guarded_difference' depends on axioms: [propext,
+2026-12-06T23:01:10.2924380Z  Classical.choice,
+2026-12-06T23:01:10.2924620Z  Quot.sound]
+2026-12-06T23:01:10.2925162Z 'Erdos132.AlgebraicProfileReconstruction.sq_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:10.2925886Z 'Erdos132.AlgebraicProfileReconstruction.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:10.2926549Z 'Erdos132.AlgebraicProfileReconstruction.injective_of_zero_profile' depends on axioms: [propext,
+2026-12-06T23:01:10.2927026Z  Classical.choice,
+2026-12-06T23:01:10.2927282Z  Quot.sound]
+2026-12-06T23:01:10.2927790Z 'Erdos132.AlgebraicProfileReconstruction.frequency_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:10.4531366Z Axiom audit passed for AlgebraicProfileReconstruction.lean
+2026-12-06T23:01:13.6462355Z 'Erdos132.CoefficientProfile.lift_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:13.6463184Z 'Erdos132.CoefficientProfile.lift_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:13.6463925Z 'Erdos132.CoefficientProfile.lift_square_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:13.6464573Z 'Erdos132.CoefficientProfile.equality_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:13.8010205Z Axiom audit passed for CoefficientProfile.lean
+2026-12-06T23:01:18.4486122Z FiniteCoordinateBasis.lean:36:2: warning: Try this: 
+2026-12-06T23:01:18.4487390Z   letI̵
+2026-12-06T23:01:18.4487545Z 
+2026-12-06T23:01:18.4487792Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:18.4488314Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:18.4488804Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:18.4489312Z 
+2026-12-06T23:01:18.4489521Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:18.4490159Z FiniteCoordinateBasis.lean:41:36: warning: this tactic is never executed
+2026-12-06T23:01:18.4490414Z 
+2026-12-06T23:01:18.4490617Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-06T23:01:18.4491122Z FiniteCoordinateBasis.lean:41:36: warning: Unused tactic linter: `exact?` does nothing
+2026-12-06T23:01:18.4491399Z 
+2026-12-06T23:01:18.4491584Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-06T23:01:18.4491952Z FiniteCoordinateBasis.lean:71:2: warning: Try this: 
+2026-12-06T23:01:18.4492303Z   letI̵
+2026-12-06T23:01:18.4492425Z 
+2026-12-06T23:01:18.4492591Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:18.4492971Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:18.4493420Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:18.4493620Z 
+2026-12-06T23:01:18.4493803Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:18.4494199Z FiniteCoordinateBasis.lean:72:2: warning: Try this: 
+2026-12-06T23:01:18.4494581Z   haveI̵
+2026-12-06T23:01:18.4494696Z 
+2026-12-06T23:01:18.4494852Z The goal is a proposition, so `have` is preferred over `haveI`.
+2026-12-06T23:01:18.4495446Z The difference between `have` and `haveI` is that `haveI` inlines the value.
+2026-12-06T23:01:18.4495850Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:18.4496063Z 
+2026-12-06T23:01:18.4496265Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:18.4496772Z 'Erdos132.FiniteCoordinateBasis.coordinate_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:18.4497724Z 'Erdos132.FiniteCoordinateBasis.finite_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:18.4498335Z 'Erdos132.FiniteCoordinateBasis.coefficient_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:18.4499106Z 'Erdos132.FiniteCoordinateBasis.primitive_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:18.6027996Z Axiom audit passed for FiniteCoordinateBasis.lean
+2026-12-06T23:01:21.8288029Z 'Erdos132.PrimitiveProfile.common_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:21.8289052Z 'Erdos132.PrimitiveProfile.primitive_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:21.8290081Z 'Erdos132.PrimitiveProfile.numerator_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:21.8290822Z 'Erdos132.PrimitiveProfile.equal_lengths_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:21.8291561Z 'Erdos132.PrimitiveProfile.primitive_distance_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:21.9790137Z Axiom audit passed for PrimitiveProfile.lean
+2026-12-06T23:01:24.6868114Z 'Erdos132.IntegralProfileBridge.lift_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:24.8405058Z Axiom audit passed for IntegralProfileBridge.lean
+2026-12-06T23:01:28.2215035Z 'Erdos132.ClearedProfileRealization.value_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:28.2215957Z 'Erdos132.ClearedProfileRealization.value_specialized' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:28.2216950Z 'Erdos132.ClearedProfileRealization.simple_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:28.2217774Z 'Erdos132.ClearedProfileRealization.realize_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:28.2218591Z 'Erdos132.ClearedProfileRealization.realCoeff_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:28.2219693Z 'Erdos132.ClearedProfileRealization.realCoeff_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:28.2220398Z 'Erdos132.ClearedProfileRealization.realize_multivariate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:28.3761362Z Axiom audit passed for ClearedProfileRealization.lean
+2026-12-06T23:01:32.4720332Z 'Erdos132.ProfilePresentationTransport.value_map_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:32.4721174Z 'Erdos132.ProfilePresentationTransport.realize_from_fraction_extension' depends on axioms: [propext,
+2026-12-06T23:01:32.4721694Z  Classical.choice,
+2026-12-06T23:01:32.4721981Z  Quot.sound]
+2026-12-06T23:01:32.6224823Z Axiom audit passed for ProfilePresentationTransport.lean
+2026-12-06T23:01:37.3364045Z ArbitraryAlgebraicProfile.lean:27:2: warning: Try this: 
+2026-12-06T23:01:37.3364780Z   letI̵
+2026-12-06T23:01:37.3364932Z 
+2026-12-06T23:01:37.3365081Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:37.3365477Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:37.3365880Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:37.3366131Z 
+2026-12-06T23:01:37.3366338Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:37.3366920Z ArbitraryAlgebraicProfile.lean:36:2: warning: Try this: 
+2026-12-06T23:01:37.3367235Z   letI̵
+2026-12-06T23:01:37.3367333Z 
+2026-12-06T23:01:37.3367498Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:37.3367912Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:37.3368286Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:37.3368510Z 
+2026-12-06T23:01:37.3368665Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:37.3369300Z ArbitraryAlgebraicProfile.lean:71:2: warning: Try this: 
+2026-12-06T23:01:37.3369641Z   letI̵
+2026-12-06T23:01:37.3369723Z 
+2026-12-06T23:01:37.3369926Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:37.3370294Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:37.3370657Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:37.3370906Z 
+2026-12-06T23:01:37.3371077Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:37.3371468Z ArbitraryAlgebraicProfile.lean:76:2: warning: Try this: 
+2026-12-06T23:01:37.3371785Z   letI̵
+2026-12-06T23:01:37.3371914Z 
+2026-12-06T23:01:37.3372068Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:37.3372418Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:37.3372809Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:37.3373000Z 
+2026-12-06T23:01:37.3373189Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:37.3373617Z ArbitraryAlgebraicProfile.lean:77:2: warning: Try this: 
+2026-12-06T23:01:37.3373917Z   letI̵
+2026-12-06T23:01:37.3374039Z 
+2026-12-06T23:01:37.3374167Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:37.3374643Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:37.3375023Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:37.3375234Z 
+2026-12-06T23:01:37.3375520Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:37.3375911Z ArbitraryAlgebraicProfile.lean:78:2: warning: Try this: 
+2026-12-06T23:01:37.3376217Z   letI̵
+2026-12-06T23:01:37.3376338Z 
+2026-12-06T23:01:37.3376474Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:37.3376833Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:37.3377254Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:37.3377454Z 
+2026-12-06T23:01:37.3377686Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:37.3378060Z ArbitraryAlgebraicProfile.lean:79:2: warning: Try this: 
+2026-12-06T23:01:37.3379908Z   letI̵
+2026-12-06T23:01:37.3380081Z 
+2026-12-06T23:01:37.3380264Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:37.3380661Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:37.3381154Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:37.3381409Z 
+2026-12-06T23:01:37.3381641Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:37.3382322Z 'Erdos132.ArbitraryAlgebraicProfile.coefficient_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:37.3383186Z 'Erdos132.ArbitraryAlgebraicProfile.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:37.4891132Z Axiom audit passed for ArbitraryAlgebraicProfile.lean
+2026-12-06T23:01:40.5501279Z 'Erdos132.IntegralCoordinateProfile.integer_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:40.5502106Z 'Erdos132.IntegralCoordinateProfile.common_integer_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:40.5502875Z 'Erdos132.IntegralCoordinateProfile.scale_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:40.5503488Z 'Erdos132.IntegralCoordinateProfile.positive_scale_lt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:40.5504135Z 'Erdos132.IntegralCoordinateProfile.integral_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:40.5504730Z 'Erdos132.IntegralCoordinateProfile.integral_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:40.6986501Z Axiom audit passed for IntegralCoordinateProfile.lean
+2026-12-06T23:01:43.1140477Z AnchoredIntegralProfile.lean:42:11: error: ambiguous term, use fully qualified name, possible interpretations [@_root_.sq, @IntegralCoordinateProfile.sq]
+2026-12-06T23:01:43.1141638Z 'Erdos132.AnchoredIntegralProfile.realize_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:43.1142378Z 'Erdos132.AnchoredIntegralProfile.translate_to_origin' depends on axioms: [propext,
+2026-12-06T23:01:43.1142895Z  sorryAx,
+2026-12-06T23:01:43.1143297Z  Classical.choice,
+2026-12-06T23:01:43.1143585Z  Quot.sound]
+2026-12-06T23:01:43.1144121Z 'Erdos132.AnchoredIntegralProfile.realize_at_origin' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T23:01:46.1377140Z 'Erdos132.AlgebraicRareTransfer.pairMultiplicity_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:46.1378181Z 'Erdos132.AlgebraicRareTransfer.rare_card_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:46.1379113Z 'Erdos132.AlgebraicRareTransfer.realize_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:46.1379908Z 'Erdos132.AlgebraicRareTransfer.two_rare_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:46.1380635Z 'Erdos132.AlgebraicRareTransfer.minRareCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:46.2854470Z Axiom audit passed for AlgebraicRareTransfer.lean
+2026-12-06T23:01:49.3255331Z MonogenicProfile.lean:21:2: warning: Try this: 
+2026-12-06T23:01:49.3256473Z   letI̵
+2026-12-06T23:01:49.3256688Z 
+2026-12-06T23:01:49.3256964Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:49.3257590Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:49.3258223Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:49.3258544Z 
+2026-12-06T23:01:49.3259114Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:49.3259662Z MonogenicProfile.lean:22:2: warning: Try this: 
+2026-12-06T23:01:49.3260180Z   letI̵
+2026-12-06T23:01:49.3260396Z 
+2026-12-06T23:01:49.3260821Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:49.3261374Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:49.3261969Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:49.3262304Z 
+2026-12-06T23:01:49.3262551Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:49.3263089Z MonogenicProfile.lean:27:2: warning: Try this: 
+2026-12-06T23:01:49.3263519Z   letI̵
+2026-12-06T23:01:49.3263701Z 
+2026-12-06T23:01:49.3263925Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:49.3264452Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:49.3265011Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:49.3265301Z 
+2026-12-06T23:01:49.3265568Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:49.3266381Z MonogenicProfile.lean:33:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-06T23:01:49.3266969Z   (aeval (E.val ?x)) ?p
+2026-12-06T23:01:49.3267374Z in the target expression
+2026-12-06T23:01:49.3268100Z   (aeval ↑z) (minpoly ℚ z) = 0
+2026-12-06T23:01:49.3268327Z 
+2026-12-06T23:01:49.3271079Z I : Type u_1
+2026-12-06T23:01:49.3272410Z inst✝ : Fintype I
+2026-12-06T23:01:49.3272811Z x : I → ℝ
+2026-12-06T23:01:49.3273233Z hx : ∀ (i : I), IsAlgebraic ℚ (x i)
+2026-12-06T23:01:49.3273867Z E : IntermediateField ℚ ℝ := IntermediateField.adjoin ℚ (Set.range x)
+2026-12-06T23:01:49.3274564Z this✝¹ : Fintype ↑(Set.range x) := ⋯.fintype
+2026-12-06T23:01:49.3275019Z this✝ : FiniteDimensional ℚ ↥E :=
+2026-12-06T23:01:49.3275435Z   IntermediateField.finiteDimensional_adjoin fun a a_1 =>
+2026-12-06T23:01:49.3276018Z     Exists.casesOn a_1 fun i h => h ▸ IsAlgebraic.isIntegral (hx i)
+2026-12-06T23:01:49.3276495Z X : I → ↥E := fun i => ⟨x i, ⋯⟩
+2026-12-06T23:01:49.3276929Z this : Algebra.IsSeparable ℚ ↥E := inferInstance
+2026-12-06T23:01:49.3277399Z z : ↥E
+2026-12-06T23:01:49.3277669Z H : ℚ[X]
+2026-12-06T23:01:49.3277980Z N : I → ℚ[X]
+2026-12-06T23:01:49.3278295Z left✝¹ : ℚ⟮z⟯ = ⊤
+2026-12-06T23:01:49.3278664Z hr : (aeval z) (minpoly ℚ z) = 0
+2026-12-06T23:01:49.3279360Z left✝ : (aeval z) (derivative (minpoly ℚ z)) ≠ 0
+2026-12-06T23:01:49.3279781Z hn : (aeval z) H ≠ 0
+2026-12-06T23:01:49.3280238Z hN : ∀ (i : I), (aeval z) (N i) = (aeval z) H * X i
+2026-12-06T23:01:49.3280629Z hzi : IsIntegral ℚ z
+2026-12-06T23:01:49.3280946Z ⊢ (aeval ↑z) (minpoly ℚ z) = 0
+2026-12-06T23:01:49.3281556Z MonogenicProfile.lean:35:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-06T23:01:49.3282087Z   (aeval (E.val ?x)) ?p
+2026-12-06T23:01:49.3282408Z in the target expression
+2026-12-06T23:01:49.3282794Z   (aeval ↑z) H ≠ 0
+2026-12-06T23:01:49.3282944Z 
+2026-12-06T23:01:49.3283063Z case refine_1
+2026-12-06T23:01:49.3283385Z I : Type u_1
+2026-12-06T23:01:49.3283696Z inst✝ : Fintype I
+2026-12-06T23:01:49.3284010Z x : I → ℝ
+2026-12-06T23:01:49.3284351Z hx : ∀ (i : I), IsAlgebraic ℚ (x i)
+2026-12-06T23:01:49.3284848Z E : IntermediateField ℚ ℝ := IntermediateField.adjoin ℚ (Set.range x)
+2026-12-06T23:01:49.3285639Z this✝¹ : Fintype ↑(Set.range x) := ⋯.fintype
+2026-12-06T23:01:49.3286059Z this✝ : FiniteDimensional ℚ ↥E :=
+2026-12-06T23:01:49.3286478Z   IntermediateField.finiteDimensional_adjoin fun a a_1 =>
+2026-12-06T23:01:49.3287316Z     Exists.casesOn a_1 fun i h => h ▸ IsAlgebraic.isIntegral (hx i)
+2026-12-06T23:01:49.3287839Z X : I → ↥E := fun i => ⟨x i, ⋯⟩
+2026-12-06T23:01:49.3288298Z this : Algebra.IsSeparable ℚ ↥E := inferInstance
+2026-12-06T23:01:49.3288677Z z : ↥E
+2026-12-06T23:01:49.3289153Z H : ℚ[X]
+2026-12-06T23:01:49.3289509Z N : I → ℚ[X]
+2026-12-06T23:01:49.3289843Z left✝¹ : ℚ⟮z⟯ = ⊤
+2026-12-06T23:01:49.3290198Z hr : (aeval z) (minpoly ℚ z) = 0
+2026-12-06T23:01:49.3290604Z left✝ : (aeval z) (derivative (minpoly ℚ z)) ≠ 0
+2026-12-06T23:01:49.3290980Z hn : (aeval z) H ≠ 0
+2026-12-06T23:01:49.3291390Z hN : ∀ (i : I), (aeval z) (N i) = (aeval z) H * X i
+2026-12-06T23:01:49.3291794Z hzi : IsIntegral ℚ z
+2026-12-06T23:01:49.3292124Z hz : IsAlgebraic ℚ ↑z
+2026-12-06T23:01:49.3292446Z ⊢ (aeval ↑z) H ≠ 0
+2026-12-06T23:01:49.3292962Z MonogenicProfile.lean:38:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-06T23:01:49.3293582Z   (aeval (E.val ?x)) ?p
+2026-12-06T23:01:49.3294005Z in the target expression
+2026-12-06T23:01:49.3294480Z   (aeval ↑z) (N i) = (aeval ↑z) H * x i
+2026-12-06T23:01:49.3294690Z 
+2026-12-06T23:01:49.3294822Z case refine_2
+2026-12-06T23:01:49.3295087Z I : Type u_1
+2026-12-06T23:01:49.3295424Z inst✝ : Fintype I
+2026-12-06T23:01:49.3295735Z x : I → ℝ
+2026-12-06T23:01:49.3296022Z hx : ∀ (i : I), IsAlgebraic ℚ (x i)
+2026-12-06T23:01:49.3296542Z E : IntermediateField ℚ ℝ := IntermediateField.adjoin ℚ (Set.range x)
+2026-12-06T23:01:49.3297067Z this✝¹ : Fintype ↑(Set.range x) := ⋯.fintype
+2026-12-06T23:01:49.3297484Z this✝ : FiniteDimensional ℚ ↥E :=
+2026-12-06T23:01:49.3297913Z   IntermediateField.finiteDimensional_adjoin fun a a_1 =>
+2026-12-06T23:01:49.3298443Z     Exists.casesOn a_1 fun i h => h ▸ IsAlgebraic.isIntegral (hx i)
+2026-12-06T23:01:49.3309823Z X : I → ↥E := fun i => ⟨x i, ⋯⟩
+2026-12-06T23:01:49.3310419Z this : Algebra.IsSeparable ℚ ↥E := inferInstance
+2026-12-06T23:01:49.3310918Z z : ↥E
+2026-12-06T23:01:49.3311240Z H : ℚ[X]
+2026-12-06T23:01:49.3311563Z N : I → ℚ[X]
+2026-12-06T23:01:49.3311910Z left✝¹ : ℚ⟮z⟯ = ⊤
+2026-12-06T23:01:49.3312286Z hr : (aeval z) (minpoly ℚ z) = 0
+2026-12-06T23:01:49.3312718Z left✝ : (aeval z) (derivative (minpoly ℚ z)) ≠ 0
+2026-12-06T23:01:49.3313144Z hn : (aeval z) H ≠ 0
+2026-12-06T23:01:49.3313555Z hN : ∀ (i : I), (aeval z) (N i) = (aeval z) H * X i
+2026-12-06T23:01:49.3313992Z hzi : IsIntegral ℚ z
+2026-12-06T23:01:49.3314325Z hz : IsAlgebraic ℚ ↑z
+2026-12-06T23:01:49.3314607Z i : I
+2026-12-06T23:01:49.3314960Z ⊢ (aeval ↑z) (N i) = (aeval ↑z) H * x i
+2026-12-06T23:01:49.3536417Z MonogenicProfile.lean:63:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `M ?i` is a value of type
+2026-12-06T23:01:49.3537158Z   ℚ[X]
+2026-12-06T23:01:49.3537371Z Try this:
+2026-12-06T23:01:49.3537644Z   [apply] ring_nf
+2026-12-06T23:01:49.3537876Z   
+2026-12-06T23:01:49.3538186Z   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+2026-12-06T23:01:49.3538566Z     
+2026-12-06T23:01:49.3539298Z   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+2026-12-06T23:01:49.3539944Z MonogenicProfile.lean:49:40: error: unsolved goals
+2026-12-06T23:01:49.3540234Z I : Type u_1
+2026-12-06T23:01:49.3540496Z inst✝ : Fintype I
+2026-12-06T23:01:49.3540741Z x : I → ℝ
+2026-12-06T23:01:49.3540988Z hx : ∀ (i : I), IsAlgebraic ℚ (x i)
+2026-12-06T23:01:49.3541244Z z : ℝ
+2026-12-06T23:01:49.3541494Z hz : IsAlgebraic ℚ z
+2026-12-06T23:01:49.3541715Z c : ℝ
+2026-12-06T23:01:49.3541933Z hc : c ≠ 0
+2026-12-06T23:01:49.3542161Z N : I → ℚ[X]
+2026-12-06T23:01:49.3542441Z hN : ∀ (i : I), (aeval z) (N i) = c * x i
+2026-12-06T23:01:49.3542724Z m : ℤ
+2026-12-06T23:01:49.3542932Z hm : m ≠ 0
+2026-12-06T23:01:49.3543172Z hi : IsIntegral ℤ (↑m * z)
+2026-12-06T23:01:49.3543482Z θ : ℝ := ↑m * z
+2026-12-06T23:01:49.3543742Z S : ℚ[X] := C (↑m)⁻¹ * X
+2026-12-06T23:01:49.3544181Z hmR : ↑m ≠ 0
+2026-12-06T23:01:49.3544409Z hS : (aeval θ) S = z
+2026-12-06T23:01:49.3544659Z M : I → ℚ[X] := fun i => (N i).comp S
+2026-12-06T23:01:49.3544991Z hM : ∀ (i : I), (aeval θ) (M i) = c * x i
+2026-12-06T23:01:49.3545273Z d : ℤ
+2026-12-06T23:01:49.3545490Z L : I → ℤ[X]
+2026-12-06T23:01:49.3545728Z hd : (algebraMap ℤ ℚ) d ≠ 0
+2026-12-06T23:01:49.3546196Z hL : ∀ (i : I), map (algebraMap ℤ ℚ) (L i) = C ((algebraMap ℤ ℚ) d) * M i
+2026-12-06T23:01:49.3546556Z hdR : ↑d ≠ 0
+2026-12-06T23:01:49.3546786Z i : I
+2026-12-06T23:01:49.3547090Z hmap : (aeval θ) (L i) = (aeval θ) (map (algebraMap ℤ ℚ) (L i))
+2026-12-06T23:01:49.3547513Z ⊢ (algebraMap ℚ ℝ) ((algebraMap ℤ ℚ) d) * c * x i = c * x i * ↑d
+2026-12-06T23:01:49.3547922Z 'Erdos132.MonogenicProfile.rational_polynomial_tuple' depends on axioms: [propext,
+2026-12-06T23:01:49.3548332Z  sorryAx,
+2026-12-06T23:01:49.3548535Z  Classical.choice,
+2026-12-06T23:01:49.3548749Z  Quot.sound]
+2026-12-06T23:01:49.3549330Z 'Erdos132.MonogenicProfile.integral_generator_tuple' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T23:01:49.3549956Z 'Erdos132.MonogenicProfile.realize_mono_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T23:01:49.3550573Z 'Erdos132.MonogenicProfile.monic_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:52.5755616Z FiniteFieldProfile.lean:23:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `F` is a value of type
+2026-12-06T23:01:52.5756547Z   ℚ[X]
+2026-12-06T23:01:52.5757021Z FiniteFieldProfile.lean:27:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `G` is a value of type
+2026-12-06T23:01:52.5757523Z   ℚ[X]
+2026-12-06T23:01:52.5758010Z FiniteFieldProfile.lean:43:2: error: 'change' tactic failed, pattern
+2026-12-06T23:01:52.5758427Z   C ((algebraMap ℤ ℚ) e) * (C ((algebraMap ℤ ℚ) d) * a) * F +
+2026-12-06T23:01:52.5759022Z       C ((algebraMap ℤ ℚ) d) * (C ((algebraMap ℤ ℚ) e) * b) * G =
+2026-12-06T23:01:52.5759436Z     C ((algebraMap ℤ ℚ) d * (algebraMap ℤ ℚ) e)
+2026-12-06T23:01:52.5759876Z is not definitionally equal to target
+2026-12-06T23:01:52.5760419Z   C ((algebraMap ℤ ℚ) e) * (C ((algebraMap ℤ ℚ) d) * a) * map (algebraMap ℤ ℚ) f +
+2026-12-06T23:01:52.5760926Z       C ((algebraMap ℤ ℚ) d) * (C ((algebraMap ℤ ℚ) e) * b) * map (algebraMap ℤ ℚ) g =
+2026-12-06T23:01:52.5761409Z     C ((algebraMap ℤ ℚ) d) * C ((algebraMap ℤ ℚ) e)
+2026-12-06T23:01:52.5761922Z FiniteFieldProfile.lean:113:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+2026-12-06T23:01:52.5762372Z   Field (ZMod p)
+2026-12-06T23:01:52.5762563Z 
+2026-12-06T23:01:52.5762924Z Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+2026-12-06T23:01:52.5763394Z FiniteFieldProfile.lean:120:2: warning: Try this: 
+2026-12-06T23:01:52.5763733Z   letI̵
+2026-12-06T23:01:52.5763832Z 
+2026-12-06T23:01:52.5764004Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T23:01:52.5764377Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T23:01:52.5764771Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T23:01:52.5764992Z 
+2026-12-06T23:01:52.5765166Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T23:01:52.5765940Z FiniteFieldProfile.lean:124:56: error(lean.invalidField): Invalid field `not_unit`: The environment does not contain `Irreducible.not_unit`, so it is not possible to project the field `not_unit` from an expression
+2026-12-06T23:01:52.5766577Z   minpoly.irreducible hθ
+2026-12-06T23:01:52.5766853Z of type `Irreducible (minpoly ℤ θ)`
+2026-12-06T23:01:52.5767299Z 'Erdos132.FiniteFieldProfile.integral_bezout' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T23:01:52.5767927Z 'Erdos132.FiniteFieldProfile.profile_at_all_roots' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T23:01:52.5768733Z 'Erdos132.FiniteFieldProfile.small_cast_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:52.5769571Z 'Erdos132.FiniteFieldProfile.all_large_prime_realization' depends on axioms: [propext,
+2026-12-06T23:01:52.5769978Z  sorryAx,
+2026-12-06T23:01:52.5770187Z  Classical.choice,
+2026-12-06T23:01:52.5770416Z  Quot.sound]
+2026-12-06T23:01:53.5314554Z FinitePlaneTransfer.lean:1:0: error: unknown module prefix 'MonogenicProfile'
+2026-12-06T23:01:53.5315168Z 
+2026-12-06T23:01:53.5315443Z No directory 'MonogenicProfile' or file 'MonogenicProfile.olean' in the search path entries:
+2026-12-06T23:01:53.5315953Z /home/runner/work/math-work/math-work/formal
+2026-12-06T23:01:53.5316365Z /home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean
+2026-12-06T23:01:53.5316887Z /home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean
+2026-12-06T23:01:53.5317346Z /home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean
+2026-12-06T23:01:53.5317817Z /home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean
+2026-12-06T23:01:53.5318286Z /home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean
+2026-12-06T23:01:53.5318765Z /home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean
+2026-12-06T23:01:53.5319466Z /home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+2026-12-06T23:01:53.5319968Z /home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean
+2026-12-06T23:01:53.5320467Z /home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean
+2026-12-06T23:01:53.5321107Z /home/runner/work/math-work/math-work/formal/.lake/build/lib/lean
+2026-12-06T23:01:53.5321485Z /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean
+2026-12-06T23:01:53.5321895Z /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean
+2026-12-06T23:01:55.9390121Z Erdos132.ArbitraryAlgebraicProfile.realize.{u_1} {V : Type u_1} [Fintype V] (P : V → Fin 2 → ℝ) :
+2026-12-06T23:01:55.9390744Z   ∃ Q,
+2026-12-06T23:01:55.9391303Z     (∀ (i : V) (k : Fin 2), IsAlgebraic ℚ (Q i k)) ∧
+2026-12-06T23:01:55.9391638Z       (∀ (i j k l : V),
+2026-12-06T23:01:55.9392121Z           (Erdos132.AlgebraicProfileReconstruction.sq Q i j < Erdos132.AlgebraicProfileReconstruction.sq Q k l ↔
+2026-12-06T23:01:55.9392878Z               Erdos132.AlgebraicProfileReconstruction.sq P i j < Erdos132.AlgebraicProfileReconstruction.sq P k l) ∧
+2026-12-06T23:01:55.9393606Z             (Erdos132.AlgebraicProfileReconstruction.sq Q i j = Erdos132.AlgebraicProfileReconstruction.sq Q k l ↔
+2026-12-06T23:01:55.9394356Z               Erdos132.AlgebraicProfileReconstruction.sq P i j = Erdos132.AlgebraicProfileReconstruction.sq P k l)) ∧
+2026-12-06T23:01:55.9394893Z         (∀ (i j : V),
+2026-12-06T23:01:55.9395229Z             Erdos132.AlgebraicProfileReconstruction.sq Q i j = 0 ↔
+2026-12-06T23:01:55.9395694Z               Erdos132.AlgebraicProfileReconstruction.sq P i j = 0) ∧
+2026-12-06T23:01:55.9396138Z           (Function.Injective P → Function.Injective Q)
+2026-12-06T23:01:55.9396651Z 'Erdos132.ArbitraryAlgebraicProfile.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:55.9397328Z Erdos132.ProfilePresentationTransport.realize_from_fraction_extension.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1}
+2026-12-06T23:01:55.9397933Z   {K : Type u_2} {E : Type u_3} {X : Type u_4} {T : Type u_5} {V : Type u_6} [CommRing R] [IsDomain R] [Field K]
+2026-12-06T23:01:55.9398521Z   [Field E] [Algebra R K] [IsFractionRing R K] [Algebra K E] [FiniteDimensional K E] [Algebra.IsSeparable K E]
+2026-12-06T23:01:55.9399627Z   [PseudoMetricSpace X] [Fintype V] (ρ : X → R →+* ℝ) (ψ : T → R →+* ℚ) (φ : T → X) (dense : DenseRange φ)
+2026-12-06T23:01:55.9400269Z   (hρ : ∀ (r : R), Continuous fun x => (ρ x) r) (compat : ∀ (t : T) (r : R), (ρ (φ t)) r = (algebraMap ℚ ℝ) ((ψ t) r))
+2026-12-06T23:01:55.9401556Z   (a : X) (e : E →+* ℝ) (tower : ∀ (r : R), (ρ a) r = e ((algebraMap K E) ((algebraMap R K) r))) (P : V × Fin 2 → E) :
+2026-12-06T23:01:55.9402044Z   ∃ Q,
+2026-12-06T23:01:55.9402416Z     (∀ (i : V) (k : Fin 2), IsAlgebraic ℚ (Q i k)) ∧
+2026-12-06T23:01:55.9402854Z       (∀ (i j k l : V),
+2026-12-06T23:01:55.9403575Z           (Erdos132.AlgebraicProfileReconstruction.sq Q i j < Erdos132.AlgebraicProfileReconstruction.sq Q k l ↔
+2026-12-06T23:01:55.9404238Z               Erdos132.AlgebraicProfileReconstruction.sq (fun i k => e (P (i, k))) i j <
+2026-12-06T23:01:55.9404836Z                 Erdos132.AlgebraicProfileReconstruction.sq (fun i k => e (P (i, k))) k l) ∧
+2026-12-06T23:01:55.9405615Z             (Erdos132.AlgebraicProfileReconstruction.sq Q i j = Erdos132.AlgebraicProfileReconstruction.sq Q k l ↔
+2026-12-06T23:01:55.9406294Z               Erdos132.AlgebraicProfileReconstruction.sq (fun i k => e (P (i, k))) i j =
+2026-12-06T23:01:55.9406930Z                 Erdos132.AlgebraicProfileReconstruction.sq (fun i k => e (P (i, k))) k l)) ∧
+2026-12-06T23:01:55.9407417Z         (∀ (i j : V),
+2026-12-06T23:01:55.9407796Z             Erdos132.AlgebraicProfileReconstruction.sq Q i j = 0 ↔
+2026-12-06T23:01:55.9408406Z               Erdos132.AlgebraicProfileReconstruction.sq (fun i k => e (P (i, k))) i j = 0) ∧
+2026-12-06T23:01:55.9409181Z           ((Function.Injective fun i k => e (P (i, k))) → Function.Injective Q)
+2026-12-06T23:01:55.9409873Z 'Erdos132.ProfilePresentationTransport.realize_from_fraction_extension' depends on axioms: [propext,
+2026-12-06T23:01:55.9410400Z  Classical.choice,
+2026-12-06T23:01:55.9410683Z  Quot.sound]
+2026-12-06T23:01:55.9411300Z Erdos132.IntegralProfileBridge.lift_profile.{u_1, u_2, u_3} {R : Type u_1} {K : Type u_2} {V : Type u_3} [CommRing R]
+2026-12-06T23:01:55.9411950Z   [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K] [Fintype V] (f H : Polynomial K)
+2026-12-06T23:01:55.9412563Z   (N : V × Fin 2 → Polynomial K) (r : V × V → V × V → Prop)
+2026-12-06T23:01:55.9413201Z   (hr : ∀ (e e' : V × V), r e e' → f ∣ Erdos132.CoefficientProfile.dsq N e - Erdos132.CoefficientProfile.dsq N e') :
+2026-12-06T23:01:55.9413727Z   ∃ d F B M,
+2026-12-06T23:01:55.9414052Z     (algebraMap R K) d ≠ 0 ∧
+2026-12-06T23:01:55.9414563Z       Polynomial.map (algebraMap R K) F = Polynomial.C ((algebraMap R K) d) * f ∧
+2026-12-06T23:01:55.9415172Z         Polynomial.map (algebraMap R K) B = Polynomial.C ((algebraMap R K) d) * H ∧
+2026-12-06T23:01:55.9415874Z           (∀ (i : V × Fin 2), Polynomial.map (algebraMap R K) (M i) = Polynomial.C ((algebraMap R K) d) * N i) ∧
+2026-12-06T23:01:55.9416607Z             ∀ (e e' : V × V), r e e' → F ∣ Erdos132.CoefficientProfile.dsq M e - Erdos132.CoefficientProfile.dsq M e'
+2026-12-06T23:01:55.9417350Z 'Erdos132.IntegralProfileBridge.lift_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:55.9418191Z Erdos132.ClearedProfileRealization.realize_multivariate.{u_1, u_2} {σ : Type u_1} {V : Type u_2} [Fintype σ] [Fintype V]
+2026-12-06T23:01:55.9419378Z   (P : V → Fin 2 → ℝ) (a : σ → ℝ) (b c : ℝ) (hc : 0 < c) (f : Polynomial (MvPolynomial σ ℚ))
+2026-12-06T23:01:55.9419878Z   (N : V × Fin 2 → Polynomial (MvPolynomial σ ℚ))
+2026-12-06T23:01:55.9420399Z   (hr : Erdos132.ClearedProfileRealization.value Erdos132.ClearedProfileRealization.realCoeff f (a, b) = 0)
+2026-12-06T23:01:55.9420882Z   (hd :
+2026-12-06T23:01:55.9421334Z     Erdos132.ClearedProfileRealization.value Erdos132.ClearedProfileRealization.realCoeff (Polynomial.derivative f)
+2026-12-06T23:01:55.9421864Z         (a, b) ≠
+2026-12-06T23:01:55.9422084Z       0)
+2026-12-06T23:01:55.9422306Z   (scale :
+2026-12-06T23:01:55.9422569Z     ∀ (i j : V),
+2026-12-06T23:01:55.9422997Z       Erdos132.ClearedProfileRealization.value Erdos132.ClearedProfileRealization.realCoeff
+2026-12-06T23:01:55.9423514Z           (Erdos132.CoefficientProfile.dsq N (i, j)) (a, b) =
+2026-12-06T23:01:55.9424041Z         c * Erdos132.AlgebraicProfileReconstruction.sq P i j)
+2026-12-06T23:01:55.9424355Z   (relations :
+2026-12-06T23:01:55.9424630Z     ∀ (i j k l : V),
+2026-12-06T23:01:55.9425102Z       Erdos132.AlgebraicProfileReconstruction.sq P i j = Erdos132.AlgebraicProfileReconstruction.sq P k l →
+2026-12-06T23:01:55.9425810Z         f ∣ Erdos132.CoefficientProfile.dsq N (i, j) - Erdos132.CoefficientProfile.dsq N (k, l)) :
+2026-12-06T23:01:55.9426280Z   ∃ Q,
+2026-12-06T23:01:55.9426579Z     (∀ (i : V) (k : Fin 2), IsAlgebraic ℚ (Q i k)) ∧
+2026-12-06T23:01:55.9426924Z       (∀ (i j k l : V),
+2026-12-06T23:01:55.9427401Z           (Erdos132.AlgebraicProfileReconstruction.sq Q i j < Erdos132.AlgebraicProfileReconstruction.sq Q k l ↔
+2026-12-06T23:01:55.9428134Z               Erdos132.AlgebraicProfileReconstruction.sq P i j < Erdos132.AlgebraicProfileReconstruction.sq P k l) ∧
+2026-12-06T23:01:55.9429024Z             (Erdos132.AlgebraicProfileReconstruction.sq Q i j = Erdos132.AlgebraicProfileReconstruction.sq Q k l ↔
+2026-12-06T23:01:55.9429774Z               Erdos132.AlgebraicProfileReconstruction.sq P i j = Erdos132.AlgebraicProfileReconstruction.sq P k l)) ∧
+2026-12-06T23:01:55.9430293Z         (∀ (i j : V),
+2026-12-06T23:01:55.9430654Z             Erdos132.AlgebraicProfileReconstruction.sq Q i j = 0 ↔
+2026-12-06T23:01:55.9431100Z               Erdos132.AlgebraicProfileReconstruction.sq P i j = 0) ∧
+2026-12-06T23:01:55.9431556Z           (Function.Injective P → Function.Injective Q)
+2026-12-06T23:01:55.9432100Z 'Erdos132.ClearedProfileRealization.realize_multivariate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:56.0892729Z Axiom audit passed for ClearedProfileRealization.lean
+2026-12-06T23:01:58.4122089Z Erdos132.AlgebraicRareTransfer.realize_rare (A : Finset Erdos132.AlgebraicRareTransfer.Plane) :
+2026-12-06T23:01:58.4123024Z   ∃ B,
+2026-12-06T23:01:58.4123911Z     B.card = A.card ∧
+2026-12-06T23:01:58.4124430Z       (OMA.S_erdos_132.rareDistances B).card = (OMA.S_erdos_132.rareDistances A).card ∧
+2026-12-06T23:01:58.4124961Z         Erdos132.AlgebraicRareTransfer.algebraicSites B
+2026-12-06T23:01:58.4125618Z 'Erdos132.AlgebraicRareTransfer.realize_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:58.4126181Z Erdos132.AlgebraicRareTransfer.two_rare_iff :
+2026-12-06T23:01:58.4126733Z   (∀ (A : Finset Erdos132.AlgebraicRareTransfer.Plane), 5 ≤ A.card → 2 ≤ (OMA.S_erdos_132.rareDistances A).card) ↔
+2026-12-06T23:01:58.4127246Z     ∀ (A : Finset Erdos132.AlgebraicRareTransfer.Plane),
+2026-12-06T23:01:58.4127761Z       Erdos132.AlgebraicRareTransfer.algebraicSites A → 5 ≤ A.card → 2 ≤ (OMA.S_erdos_132.rareDistances A).card
+2026-12-06T23:01:58.4128354Z 'Erdos132.AlgebraicRareTransfer.two_rare_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:58.4129039Z Erdos132.AlgebraicRareTransfer.minRareCount_eq (n : ℕ) :
+2026-12-06T23:01:58.4129418Z   OMA.S_erdos_132.minRareCount n =
+2026-12-06T23:01:58.4129655Z     sInf
+2026-12-06T23:01:58.4129846Z       {k |
+2026-12-06T23:01:58.4130338Z         ∃ A, Erdos132.AlgebraicRareTransfer.algebraicSites A ∧ A.card = n ∧ (OMA.S_erdos_132.rareDistances A).card = k}
+2026-12-06T23:01:58.4130953Z 'Erdos132.AlgebraicRareTransfer.minRareCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T23:01:58.5662942Z Axiom audit passed for AlgebraicRareTransfer.lean
+2026-12-06T23:01:58.5706641Z ##[error]Process completed with exit code 1.
+2026-12-06T23:01:58.5763827Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T23:01:58.5764169Z with:
+2026-12-06T23:01:58.5764418Z   name: w50-finite-plane-transfer
+2026-12-06T23:01:58.5764688Z   path: results
+2026-12-06T23:01:58.5764911Z   if-no-files-found: warn
+2026-12-06T23:01:58.5765160Z   compression-level: 6
+2026-12-06T23:01:58.5765387Z   overwrite: false
+2026-12-06T23:01:58.5765616Z   include-hidden-files: false
+2026-12-06T23:01:58.5765855Z ##[endgroup]
+2026-12-06T23:01:58.7013128Z (node:3444) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T23:01:58.7014140Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T23:01:58.7068441Z With the provided path, there will be 27 files uploaded
+2026-12-06T23:01:58.7072046Z Artifact name is valid!
+2026-12-06T23:01:58.7072366Z Root directory input is valid!
+2026-12-06T23:01:58.9805259Z Beginning upload of artifact content to blob storage
+2026-12-06T23:01:59.1249149Z (node:3444) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T23:01:59.1684083Z Uploaded bytes 11909
+2026-12-06T23:01:59.1863494Z Finished uploading artifact content to blob storage!
+2026-12-06T23:01:59.1864165Z SHA256 digest of uploaded artifact zip is 7f22d107d9151a65ae591fea6656f50269490ca6c37dbb6d057b969da0af4356
+2026-12-06T23:01:59.1864634Z Finalizing artifact upload
+2026-12-06T23:01:59.5485455Z Artifact w50-finite-plane-transfer.zip successfully finalized. Artifact ID 16013998963
+2026-12-06T23:01:59.5486198Z Artifact w50-finite-plane-transfer has been successfully uploaded! Final size is 11909 bytes. Artifact ID is 16013998963
+2026-12-06T23:01:59.5490842Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47680541940/artifacts/16013998963
+2026-12-06T23:01:59.5636705Z Post job cleanup.
+2026-12-06T23:01:59.6261093Z [command]/usr/bin/git version
+2026-12-06T23:01:59.6286997Z git version 2.56.1
+2026-12-06T23:01:59.6309944Z Temporarily overriding HOME='/home/runner/work/_temp/d4a7ef99-13a0-4b9f-a78c-368d24499bd6' before making global git config changes
+2026-12-06T23:01:59.6310897Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T23:01:59.6313315Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/canonical
+2026-12-06T23:01:59.6339109Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:01:59.6361898Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T23:01:59.6603584Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:01:59.6625761Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T23:01:59.6861131Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:01:59.6882703Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T23:01:59.7211353Z Post job cleanup.
+2026-12-06T23:01:59.7829905Z [command]/usr/bin/git version
+2026-12-06T23:01:59.7854428Z git version 2.56.1
+2026-12-06T23:01:59.7877503Z Temporarily overriding HOME='/home/runner/work/_temp/5f88e0a6-c374-49d9-9f0f-13c368a9d5c9' before making global git config changes
+2026-12-06T23:01:59.7878573Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T23:01:59.7881422Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T23:01:59.7904773Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:01:59.7924961Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T23:01:59.8067724Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:01:59.8089093Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T23:01:59.8231938Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:01:59.8253054Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T23:01:59.8591924Z Post job cleanup.
+2026-12-06T23:01:59.9207837Z [command]/usr/bin/git version
+2026-12-06T23:01:59.9232583Z git version 2.56.1
+2026-12-06T23:01:59.9254696Z Temporarily overriding HOME='/home/runner/work/_temp/c0b2c57d-72c8-4532-8c29-4e99eb042237' before making global git config changes
+2026-12-06T23:01:59.9255235Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T23:01:59.9259250Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T23:01:59.9282768Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T23:01:59.9304891Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T23:01:59.9453626Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T23:01:59.9474757Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T23:01:59.9620860Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T23:01:59.9641146Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T23:01:59.9874520Z Cleaning up orphan processes
+2026-12-06T23:02:00.0082804Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
