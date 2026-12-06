@@ -63,6 +63,7 @@ jobs:
           export -f compile
           for m in Embed12Rules Catalogue26 SelectRaw SelectMeaning;do compile "$m";done
           seq 0 42 | xargs -P 2 -I '{}' bash -c 'compile "SelectSet$1"' _ '{}'
+          tar -c -I 'xz -2 -T2' -f "$root/results/43-selector-objects.tar.xz" Embed12Rules.olean Catalogue26.olean SelectRaw.olean SelectMeaning.olean SelectSet*.lean SelectSet*.olean
           compile SelectRegistry
           seq -w 0 75 | xargs -P 2 -I '{}' bash -c 'compile "PhysicalMap0$1"' _ '{}'
           compile AllProfileMaps

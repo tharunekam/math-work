@@ -44,6 +44,7 @@ import SelectSet42
 import SelectMeaning
 import Catalogue26
 
+/-! Transfer the signed selector proofs to both geometric orientations of each physical profile. -/
 namespace Green17Projected.Registry
 open Green17Embed12 Green17Embed12.Catalogue
 
@@ -112,24 +113,27 @@ def checked (x : Entry) :=
 def AllBuckets : Prop := ∀b : Nat,b<43 → ∀f : Nat → Bool,Coloring f →
   ∀j : Fin (buckets b).length,¬Matches f ((buckets b)[j.val]?.getD [])
 
+private theorem both_true {a b : Bool} (h : (a && b)=true) : a=true ∧ b=true := by
+  cases a <;> cases b <;> simp_all
+
 private theorem matches_of_align {c : List Int} {p : List Nat} {f : Nat → Bool}
     (check : aligns p c=true) (pin : Pinned f p) : Matches f c := by
   intro l mem
-  obtain ⟨bound,bit⟩:=Bool.and_eq_true.mp (List.all_eq_true.mp check l mem)
+  obtain ⟨bound,bit⟩:=both_true (List.all_eq_true.mp check l mem)
   have eqn : decide (l.natAbs-1∈p)=required l := by simpa using bit
   exact (pin (l.natAbs-1) (of_decide_eq_true bound)).trans eqn
 
 theorem excluded_of_item (all : AllBuckets) (p : List Nat) (b i : Nat)
     (valid : item p b i=true) : Excluded p := by
-  rcases Bool.and_eq_true.mp valid with ⟨h,align⟩
-  rcases Bool.and_eq_true.mp h with ⟨bucketBound,indexBound⟩
+  rcases both_true valid with ⟨h,align⟩
+  rcases both_true h with ⟨bucketBound,indexBound⟩
   intro f m pin
   exact all b (of_decide_eq_true bucketBound) f m ⟨i,of_decide_eq_true indexBound⟩
     (matches_of_align align pin)
 
 theorem both_of_checked (all : AllBuckets) {x : Entry} (valid : checked x=true) :
     Excluded x.points ∧ Excluded (mirror x.points) := by
-  obtain ⟨a,b⟩:=Bool.and_eq_true.mp valid
+  obtain ⟨a,b⟩:=both_true valid
   exact ⟨excluded_of_item all _ _ _ a,excluded_of_item all _ _ _ b⟩
 
 #print axioms both_of_checked
