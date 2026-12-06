@@ -7,7 +7,7 @@ export function optionalHole(size, other, word,{limit=50000,solutionLimit=Infini
  const [W,H]=ordered,[U,V]=other.slice().sort((a,b)=>a-b);
  const supplied=BigInt('0x'+word),items=[];let required=0n,all=0n;
  for(let t=supplied;t;t&=t-1n){const raw=t&-t,k=raw.toString(2).length;
-   const here=k<=W&&k+1<=H,there=k<=U&&k+1<=V;
+   const here=k<=Math.min(W,H)&&k+1<=Math.max(W,H),there=k<=U&&k+1<=V;
    if(!here&&!there)return {status:'excluded',reason:'tile-fits-neither',nodes:0,placements:[]};
    if(!here)continue;
    items.push({k,raw,area:k*(k+1),mandatory:!there});
