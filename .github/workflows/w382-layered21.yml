@@ -1,0 +1,56 @@
+name: Prove original upper-40 cases using binary row multiplicities
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-layered21.yml'
+      - 'research/math-fleet/workers/w382/forest/LayeredPacking.lean'
+      - 'research/math-fleet/workers/w382/forest/check_layered21.py'
+      - 'research/math-fleet/workers/w382/forest/PhysicalTree.lean'
+      - 'research/math-fleet/workers/w382/unit/UnitCover.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w382-layered21
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [examples, original]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/erasures/spread21
+      - name: Verify the exact native Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m py_compile research/math-fleet/workers/w382/forest/check_layered21.py
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Compile the original geometric rows, all requested cases, and the axiom audit
+        run: |
+          set -euo pipefail
+          python3 research/math-fleet/workers/w382/forest/check_layered21.py ${{ matrix.mode }} build "$W382_LEAN"
+      - name: Preserve sources, checker output, commands, and kernel objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: layered21-${{ matrix.mode }}-${{ github.sha }}
+          path: build/
+          retention-days: 30
