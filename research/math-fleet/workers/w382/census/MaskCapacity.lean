@@ -72,6 +72,7 @@ theorem sound {width : Nat} {cap reason : Nat → Nat}
             rw [absent] at chosen
             contradiction
           rw [Nat.testBit_xor, Nat.testBit_two_pow_of_ne distinct, supported point within chosen]
+          decide
         exact Nat.le_trans (ih _ drop.1 (Nat.lt_trans drop.1 range) stillSupported) drop.2
       by_cases first : selection start = true
       · by_cases second : selection (start+step) = true
