@@ -1,0 +1,95 @@
+name: Erdős 64 pinned cage helper proofs
+on:
+  push:
+    branches: [research/math-fleet/w878]
+    paths: ['.github/workflows/w878-erdos64-helpers.yml']
+permissions:
+  contents: read
+concurrency:
+  group: w878-erdos64-helpers
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w878
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Record the worker and the immutable catalog
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git -C evidence rev-parse HEAD > results/worker-head
+          git -C formal rev-parse HEAD > results/formal-head
+          test "$(cat results/formal-head)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      - name: Install the release required by the pinned catalog
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version
+          lake exe cache get > ../results/cache.stdout 2> ../results/cache.stderr
+      - name: Build the modules, record the raw output, and audit exported axioms
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version
+          src=../evidence/research/math-fleet/workers/w878
+          cp "$src/normal/Normal35.lean" "$src/excess/Excess.lean" "$src/excess/Geometry.lean" "$src/models/PositiveCases.lean" .
+          sha256sum Normal35.lean Excess.lean Geometry.lean PositiveCases.lean > ../results/source-sha256
+          for t in normalize35 supports_of_relabel supports_of_transpose hasTree_liftTail4 tailLaws tailBlock_relabel; do
+            echo "#print axioms Erdos64Cage35.$t" >> Normal35.lean
+          done
+          for module in Normal35 Excess Geometry PositiveCases; do
+            echo "lake env bash -c 'LEAN_PATH=\"\$PWD\${LEAN_PATH:+:\$LEAN_PATH}\" lean -o $module.olean $module.lean'" >> ../results/commands
+            status=0
+            lake env bash -c 'export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"; exec lean -o "$1.olean" "$1.lean"' _ "$module" > "../results/$module.stdout" 2> "../results/$module.stderr" || status=$?
+            echo "$status" > "../results/$module.exit"
+            cat "../results/$module.stdout"
+            cat "../results/$module.stderr" >&2
+            test "$status" = 0 && test -s "$module.olean" || exit 1
+          done
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import json,re
+          out=Path("../results")
+          report={}
+          for mod in ("Normal35","Excess","Geometry","PositiveCases"):
+              src=Path(mod+".lean").read_text()
+              expected=re.findall(r"^#print axioms ([\w.]+)$",src,re.M)
+              assert expected and len(set(expected))==len(expected)
+              raw=(out/(mod+".stdout")).read_text()+"\n"+(out/(mod+".stderr")).read_text()
+              for t in expected:
+                  names=re.findall("'"+re.escape(t)+r"' depends on axioms:\s*\[([^\]]*)\]",raw)
+                  noax=re.findall("'"+re.escape(t)+"' does not depend on any axioms",raw)
+                  assert len(names)+len(noax)==1,t
+                  axioms=sorted(x.strip() for x in names[0].split(",") if x.strip()) if names else []
+                  assert set(axioms)<={"propext","Classical.choice","Quot.sound"},(t,axioms)
+                  report[t]=axioms
+          (out/"axioms.json").write_text(json.dumps(report,indent=2)+"\n")
+          PY
+      - name: Preserve the exact helper receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos64-cage-helpers-a${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
