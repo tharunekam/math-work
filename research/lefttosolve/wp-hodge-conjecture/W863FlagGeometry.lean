@@ -154,3 +154,32 @@ theorem radial_path {n : ℕ} {T : Type*} [TopologicalSpace T] (x : T → Full n
   exact ⟨M, fun t a z hz he => project_eq b F (t, a) z hz he⟩
 
 end W863FlagGeometry
+
+namespace W863FlagGeometry
+
+open W863LinearPlanes
+
+theorem flagPlane_finrank_le {n : ℕ} (a : Fin (n + 1)) :
+    Module.finrank ℂ (flagPlane a) ≤ a.val + 1 := by
+  let e : Fin (a.val + 1) → Fin (n + 1) := fun j =>
+    ⟨j.val, lt_of_lt_of_le j.isLt (Nat.succ_le_of_lt a.isLt)⟩
+  let restrict : flagPlane a →ₗ[ℂ] (Fin (a.val + 1) → ℂ) :=
+    { toFun := fun z j => z.val (e j)
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  have inj : Function.Injective restrict := by
+    intro z w eq
+    apply Subtype.ext
+    funext i
+    by_cases hi : i.val ≤ a.val
+    · let j : Fin (a.val + 1) := ⟨i.val, Nat.lt_succ_of_le hi⟩
+      have he : e j = i := Fin.ext rfl
+      have bits := congrFun eq j
+      change z.val (e j) = w.val (e j) at bits
+      simpa only [he] using bits
+    · have past : a < i := lt_of_not_ge hi
+      exact ((mem_flagPlane a z.val).mp z.property i past).trans
+        ((mem_flagPlane a w.val).mp w.property i past).symm
+  simpa only [Module.finrank_fin_fun] using LinearMap.finrank_le_finrank_of_injective inj
+
+end W863FlagGeometry
