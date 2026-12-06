@@ -8,7 +8,7 @@ open FourTermInterval.Extrema FourTermInterval.Capped FourTermInterval.GroupedMa
 /-- A score is an upper bound on the remainder of the actual selection when
 every site in the accumulated forbidden mask is absent. -/
 def ValidScore (width : Nat) (score : Nat → Nat → Nat → Nat) : Prop :=
-  ∀ s : Nat → Bool, Free s width → ∀ start length banned, start+length ≤ width →
+  ∀ s : Nat → Bool, Free s width → ∀ (start length banned : Nat), start+length ≤ width →
     (∀ i, banned.testBit i = true → s i = false) → count s start length ≤ score start length banned
 
 theorem min_valid {width : Nat} {a b : Nat → Nat → Nat → Nat}
@@ -105,7 +105,7 @@ theorem classify_blocked {score : Nat → Nat → Nat → Nat} {accept : Nat →
 theorem complete {score : Nat → Nat → Nat → Nat} {accept : Nat → Bool}
     {selection : Nat → Bool} {width : Nat}
     (table : Nat → List (ForwardCapped.Rule width)) (free : Free selection width)
-    (bounded : ∀ start length banned, start+length ≤ width →
+    (bounded : ∀ (start length banned : Nat), start+length ≤ width →
       (∀ i, banned.testBit i = true → selection i = false) → count selection start length ≤ score start length banned)
     (remaining start prior banned code need : Nat) (inside : start+remaining ≤ width)
     (past : ∀ point, prior.testBit point = true → selection point = true)

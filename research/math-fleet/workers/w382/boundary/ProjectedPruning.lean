@@ -28,10 +28,10 @@ theorem valid {cs : List Nat} (known : CapsValid cs) : ValidScore 45 (score (bou
 
 theorem projected {cs : List Nat} {a b : Nat} (known : CapsValid cs)
     (table : Nat → List (ForwardCapped.Rule 45))
-    (checked : classify (score (bound cs)) (fun _ => false) table 45 0 0 (ProjectedBound.excluded a) 0 (b+1) = true) :
+    (checked : AvailabilityCatalogue.classify (score (bound cs)) (fun _ => false) table 45 0 0 (ProjectedBound.excluded a) 0 (b+1) = true) :
     ProjectedBound.Upper a b := by
   intro u free supported
-  have strict := reject table (valid known) checked free (ProjectedBound.excluded_absent supported)
+  have strict := AvailabilityCatalogue.reject table (valid known) checked free (ProjectedBound.excluded_absent supported)
   omega
 
 end Erdos142Interval90.Boundary.ProjectedPruning
