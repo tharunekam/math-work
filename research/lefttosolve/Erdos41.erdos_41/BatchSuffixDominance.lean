@@ -42,7 +42,7 @@ private theorem strict_last (xs : List Entry) (c : Int) (g : Nat) (cp : 0<c) (gp
   | cons a xs ih =>
     obtain ⟨d,h⟩ := a
     let rest := xs++[(c,g)]
-    have cond : decide (0≤d+(coefficients rest).sum) && allSuffixNonnegative (coefficients rest)=true := positive
+    have cond : (decide (0≤d+(coefficients rest).sum) && allSuffixNonnegative (coefficients rest))=true := positive
     obtain ⟨here,later⟩ := Bool.and_eq_true_iff.mp cond
     have nonneg := Int.mul_nonneg (of_decide_eq_true here) (Int.natCast_nonneg h)
     have tail : 0<increment rest := ih later

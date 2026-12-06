@@ -35,9 +35,27 @@ function candidates(ledger,lo,hi,use) {
   return oneAllowed;
 }
 function solve(seed,cutoff,target) {
-  if(!seed.length||target<=seed.length||!cutoff.every(x=>Number.isSafeInteger(x)&&x>0)||seed.some((x,i)=>!Number.isSafeInteger(x)||x<0||i>0&&x<=seed[i-1]))throw Error('invalid increasing prefix, target, or price');
-  if(seed.some((x,i)=>x*cutoff[1]>=cutoff[0]*(i+1)**3))
+  const positiveInteger=x=>Number.isSafeInteger(x)&&x>0;
+  if(!positiveInteger(target)||!seed.length||target<=seed.length||
+      cutoff.length!==2||!cutoff.every(positiveInteger)||
+      seed.some((x,i)=>!Number.isSafeInteger(x)||x<0||(i>0&&x<=seed[i-1]))) {
+    throw Error('invalid target, rational cutoff, or increasing prefix');
+  }
+  const rankPower=target**3;
+  const maxProduct=cutoff[0]*rankPower;
+  const lastCap=Math.floor((maxProduct-1)/cutoff[1]);
+  if(!Number.isSafeInteger(maxProduct)||!Number.isSafeInteger(rankPower*lastCap)) {
+    throw RangeError('rational-price comparisons exceed exact integer precision');
+  }
+  if(seed.some((x,i)=>x>Math.floor((cutoff[0]*(i+1)**3-1)/cutoff[1]))) {
     return {seed,cutoff,price:cutoff.slice(),best:null,nodes:0,oneAllowed:0};
+  }
+  const sums=new Set();
+  for(let i=0;i<seed.length;i++)for(let j=0;j<=i;j++)for(let k=0;k<=j;k++) {
+    const value=seed[i]+seed[j]+seed[k];
+    if(sums.has(value))throw Error('prefix is not B3');
+    sums.add(value);
+  }
   const row=seed.slice();let price=cutoff.slice(),nodes=0,oneAllowed=0,best=null;
   function visit(ledger){
     nodes++;
@@ -62,9 +80,5 @@ if(typeof module!=='undefined' && require.main===module){
   const [target,p,q,prefix]=process.argv.slice(2);
   if(!prefix)throw Error('expected target p q comma-separated-prefix');
   const row=prefix.split(',').map(Number);
-  const sums=new Set();
-  for(let i=0;i<row.length;i++)for(let j=0;j<=i;j++)for(let k=0;k<=j;k++){
-    const z=row[i]+row[j]+row[k];if(sums.has(z))throw Error('prefix is not B3');sums.add(z);
-  }
   console.log(JSON.stringify(solve(row,[Number(p),Number(q)],Number(target))));
 }
