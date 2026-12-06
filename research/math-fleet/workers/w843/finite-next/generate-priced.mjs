@@ -1,18 +1,22 @@
+import {pathToFileURL} from "node:url";
+
+export function weightedTree(sites,P,weightedLeaf=pricedWeights) {
+  const leaf=weightedLeaf(sites,P);
+  if(leaf)return leaf;
+  if(!P.length)throw Error("a true cover reached the generator");
+  const p=P[0],remaining=P.slice(1);
+  return {prime:p,children:Array.from({length:p},(_,r)=>weightedTree(sites.filter(n=>n%p!==r),remaining,weightedLeaf))};
+}
+
 function makeProfiles(cutoff,length,pairs,weightedLeaf) {
   const primes=[];
   for(let p=2;p<=cutoff;p++){let prime=true;for(let q=2;q*q<=p;q++)if(p%q===0){prime=false;break;}if(prime)primes.push(p);}
   const all=Array.from({length},(_,i)=>i+1);
-  function build(sites,P) {
-    const leaf=weightedLeaf(sites,P);
-    if(leaf)return leaf;
-    if(!P.length)throw Error("a true cover reached the generator");
-    const p=P[0],remaining=P.slice(1);
-    return {prime:p,children:Array.from({length:p},(_,r)=>build(sites.filter(n=>n%p!==r),remaining))};
-  }
+
   const profiles=[];
   for(const [b,c] of pairs){
     const sites=all.filter(n=>n%2!==0&&n%3!==b&&n%5!==c);
-    profiles.push({profile:[0,b,c],tree:build(sites,primes.slice(3))});
+    profiles.push({profile:[0,b,c],tree:weightedTree(sites,primes.slice(3),weightedLeaf)});
   }
   return profiles;
 }
@@ -108,10 +112,12 @@ function pricedWeights(sites, primes) {
   }
   return null;
 }
-const [cutoff,length,b,c] = process.argv.slice(2).map(Number);
-if(process.argv.length!==6 || ![cutoff,length,b,c].every(Number.isSafeInteger) ||
-   cutoff<5 || length<2 || length%2 || b<0 || b>=3 || c<0 || c>=5) {
-  throw Error("expected a prime cutoff, a positive even length and residues modulo 3 and 5");
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
+  const [cutoff,length,b,c] = process.argv.slice(2).map(Number);
+  if(process.argv.length!==6 || ![cutoff,length,b,c].every(Number.isSafeInteger) ||
+     cutoff<5 || length<2 || length%2 || b<0 || b>=3 || c<0 || c>=5) {
+    throw Error("expected a prime cutoff, a positive even length and residues modulo 3 and 5");
+  }
+  const [profile]=makeProfiles(cutoff,length,[[b,c]],pricedWeights);
+  console.log(JSON.stringify(profile));
 }
-const [profile]=makeProfiles(cutoff,length,[[b,c]],pricedWeights);
-console.log(JSON.stringify(profile));
