@@ -41,24 +41,15 @@ Because \(C_{Mx}F=C_FMx\), the second identity of (3) and \(\langle Mx,x\rangle=
 3C_xG+(6C_x^2-2I)Mx+5C_xMF=0.\tag{4}
 \]
 
-Take a positive unit idempotent \(e\), meaning \(F(e)=e\), and put \(L=C_e\). The operator \(L\) fixes \(e\). On \(e^\perp\), (3) gives \(L+2L^2=I\), so its eigenvalues are \(1/2\) and \(-1\). Both \(G(e)\) and \(Me\) are perpendicular to \(e\). The two corresponding components of (4) satisfy
+Take a positive unit idempotent \(e\), meaning \(F(e)=e\), and put \(L=C_e\). The differentiated identity gives
 \[
-G(e)_{1/2}=-\tfrac43(Me)_{1/2},\qquad
-G(e)_{-1}=-\tfrac13(Me)_{-1}.\tag{5}
+(L+I)G(e)=0
 \]
-
-Every vector in the \(1/2\)-eigenspace is tangent to a curve of positive unit idempotents. To see this, take a unit eigenvector \(u\). The quadratic coefficient of \(C_{e+tu}F(e+tu)=\|e+tu\|^2(e+tu)\) gives \((L+I)F(u)=e\). As \(\|F(u)\|=1\), write
+directly, since \(D_eF(e)=G(e)\). Thus \(G(e)\) lies entirely in the \(-1\) eigenspace. By (3), \(L\) fixes \(e\) and satisfies \(L+2L^2=I\) on \(e^\perp\), where its possible eigenvalues are \(1/2\) and \(-1\). Skew-adjointness puts \(Me\) in \(e^\perp\). The original active equation at \(e\) reads
 \[
-F(u)=\tfrac12e+\tfrac{\sqrt3}{2}v,\qquad Lv=-v,\quad\|v\|=1.
+(L-2I)G(e)+L(2L+3I)Me=0.
 \]
-Here \(e,u,v\) are orthonormal. Since \(\langle F(v),e\rangle=\langle Lv,v\rangle=-1\), equality of norms gives \(F(v)=-e\). The equality \(C_uF(u)=u\) gives \(C(u,v)=\sqrt3\,u/2\). The vector
-\[
-\gamma(t)=a e+b u+c v,\quad
-a=(1+3\cos t)/4,\quad b=(\sqrt3/2)\sin t,\quad c=\sqrt3(1-\cos t)/4
-\]
-has \(F(\gamma)=\gamma\) by these product identities. Indeed its components after applying \(F\) are \(a^2+b^2/2-c^2\), \((a+\sqrt3c)b\), and \(\sqrt3b^2/2-2ac\), which equal \(a,b,c\). It has unit norm and derivative \(\sqrt3\,u/2\) at zero.
-
-The cubic function \(h(x)=\langle G(x),x\rangle\) vanishes on every positive unit idempotent, since \(\langle G,F\rangle=0\). Its derivative in direction \(u\) at \(e\) is \(3\langle G(e),u\rangle\). Thus \(G(e)_{1/2}=0\), and (5) yields
+Its \(1/2\)-component gives \(2(Me)_{1/2}=0\); its \(-1\)-component gives \(-3G(e)-(Me)_{-1}=0\). Therefore
 \[
 G(e)=-Me/3.\tag{6}
 \]
