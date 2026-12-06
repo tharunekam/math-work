@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Full suppression now also requires high homogeneous-partition complexity / high gauge-minimized binary adjacency rank; seek a nonlinear construction escaping BOTH rank and degree restrictions or an obstruction to unrestricted rank, or use quantitative partial suppression to control large mixed splits. Check pending hosted receipts. No root solution yet.",
+  "next_work": "New anchored 3-flat entropy barrier holds for arbitrary graph families, beyond degree and adjacency rank. Next: exploit overlap of constrained 3-flats to reduce entropy further or construct low-entropy high-rank lifts; analyze whether incompatibility of 3-space syndromes forces a surviving plane at larger scale. Independently follow the collision repair and all pending pinned checks. No root proof.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -166,7 +166,24 @@
     },
     "lean_candidate_commit": "12a0ef749cf987ccd6753da4f7c63fdc736f4738",
     "workflow_commit": "da6441089f3c971d90f4638ff2b1d7fb6a6547d0",
-    "lean_status": "Candidate only; hosted pinned verification not yet observed; no root checker."
+    "lean_status": "Hosted pinned periodic-grid verification 47592750954 succeeded; helper only, not stock root checker.",
+    "receipt": {
+      "run": 47592750954,
+      "job": 145902656738,
+      "head_sha": "da6441089f3c971d90f4638ff2b1d7fb6a6547d0",
+      "conclusion": "success",
+      "artifact_id": 15973831618,
+      "artifact_digest": "sha256:853270a2fc07c3fcd543bf3a8d78e7f81961eed52204e9baf0b4790dcfc1c7e3",
+      "declaration_logs": [
+        "2026-12-06T06:09:08.7980442Z 'W163.PeriodicGrid.cutUnique' depends on axioms: [propext]",
+        "2026-12-06T06:09:08.7980851Z 'W163.PeriodicGrid.potentialDescent' does not depend on any axioms",
+        "2026-12-06T06:09:08.7981248Z 'W163.PeriodicGrid.characterAdd' depends on axioms: [propext]",
+        "2026-12-06T06:09:08.7981536Z 'W163.PeriodicGrid.profileAgree' depends on axioms: [propext]",
+        "2026-12-06T06:09:08.7981821Z 'W163.PeriodicGrid.derivativeOffset' depends on axioms: [propext]",
+        "2026-12-06T06:09:08.7982098Z 'W163.PeriodicGrid.orbitSwitch' does not depend on any axioms",
+        "2026-12-06T06:09:08.7982519Z 'W163.PeriodicGrid.normalizedProfiles' depends on axioms: [propext]"
+      ]
+    }
   },
   "exact_collision_grid": {
     "proof": "research/math-fleet/workers/w163/affine/collision-grid/EXACT_COLLISION_LAW.md",
@@ -231,9 +248,32 @@
         "conclusion": null
       }
     ],
-    "latest_verification_observation": "Original run 47511497103 independently rechecked success. Prior repair runs 47592177322 and 47578973064 and periodic run 47592750954 were queued; no new compiler failure observed. No local Lean toolchain or DNS access for release download."
+    "latest_verification_observation": "Original run 47511497103 independently rechecked success. Prior repair runs 47592177322 and 47578973064 and periodic run 47592750954 were queued; no new compiler failure observed. No local Lean toolchain or DNS access for release download.",
+    "ci_repair": {
+      "failed_runs": [
+        47593319619,
+        47593552893,
+        47593685091
+      ],
+      "jobs": [
+        145904514391,
+        145905237656,
+        145905658298
+      ],
+      "error": "maxRecDepth exceeded in simp_all for forceContrast (line 10) and descendedEdges (line 48), dependent labelDescends had sorryAx",
+      "repair": "revert hypotheses then use decidable closed Boolean implications instead of recursive simp_all; preserve exact propositions",
+      "repair_commit": "a489da511b900a555c6c877092016c4fe1dc7e69",
+      "replay": [
+        {
+          "id": 47620180796,
+          "status": "queued",
+          "conclusion": null
+        }
+      ],
+      "status": "candidate repair, pending pinned replay"
+    }
   },
-  "public_observation": "2026-12-06 UTC: exact target remains open, zero active site agents (public page). Brave context unavailable; W72 receipts 36121/36124 inaccessible. Historical W99 exclusions unchanged.",
+  "public_observation": "2026-12-06 UTC: exact target remains open, zero site agents on public page. Brave originating context unavailable. W72 signed receipts 36121/36124 inaccessible; no duplicate delivery. Historical exclusions unchanged.",
   "anchor_suppression": {
     "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/ANCHOR_SUPPRESSION.md",
     "result": "For any H, deterministic lift makes every affine plane meeting H but not contained in H nonconstant in graph triangle parity. For compatible H every mixed split has r_s≤2 on H and sum of common-fiber products ≤2|H|; arbitrary H has single-fiber overlap rigidity.",
@@ -444,5 +484,25 @@
     },
     "lean_status": "Six local Boolean helper candidates, hosted verification pending; geometric/cube-counting argument analytic only; no stock root checker.",
     "prior_method": "Standard Gowers cube-density argument and symplectic alternating form factorization; no external novelty claim."
+  },
+  "suppression_entropy": {
+    "proof": "research/math-fleet/workers/w163/affine/suppression-entropy/SUPPRESSION_ENTROPY.md",
+    "proof_commit": "14f9d19550ce4caf43a40d34d61d02f18e14cc4e",
+    "audit_commit": "a35a29aca2b1c0c9d22d233abd6a84a693e30fbe",
+    "lean_candidate_commit": "dcc1af8201e9cdffe9bb7061949fb3febada5871",
+    "workflow_commit": "03631f966b5406ea81a0f129bba3ad40a406a27f",
+    "hosted_run": 47620121019,
+    "result": "Exact normalized 3-flat full-suppression counts C0=325311, C1=321618 by syndrome. Anchored Shearer cover gives log2 M_t <= N-1 + binom(N-1,2)/21 * ((1-beta)log2 C0+beta log2 C1); at least 0.12802571 bits per normalized edge entropy loss. Robust partial-suppression KL bound for 14 sigma < q, where q is local survival probability averaged across syndrome types. Old compatible k-cap implies beta >=1/[ceil(log2 k) choose 3]_2 when d>=3. Not a root solution.",
+    "audit": {
+      "normalizedGraphs": 2097152,
+      "templateCases": 128,
+      "planeTests": 29360128,
+      "inclusionExclusionSubsets": 32768,
+      "compatibleCount": 325311,
+      "incompatibleCount": 321618,
+      "coverageChecks": 14
+    },
+    "lean_status": "Six candidate declarations (parity identities and signed-histogram arithmetic only); full enumeration and entropy theorem analytic/executable, not kernel-formalized; pinned CI queued.",
+    "prior_method": "Shearer's counting inequality; DOI 10.1109/TIT.2010.2046253"
   }
 }
