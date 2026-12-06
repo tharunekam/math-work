@@ -6,7 +6,18 @@ name: Inspect prize roots and Hodge ordinary support in upstream PR heads
       - '.github/workflows/w390-cash-root-pr-paths.yml'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/cash_root_pr_paths.py'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/check_cash_root_pr_paths.py'
+  workflow_dispatch:
+    inputs:
+      archive_id:
+        description: Optional previous five-path scan artifact ID
+        required: false
+        type: string
+      archive_sha256:
+        description: SHA-256 of that complete ZIP
+        required: false
+        type: string
 permissions:
+  actions: read
   contents: read
   pull-requests: read
 concurrency:
@@ -40,14 +51,31 @@ jobs:
           done | tee results/source-blobs.txt
           test "$(git hash-object "$SOURCE/pr_head_paths.py")" = 6c5581274b616b0f85610ffb1176ed9c9d9ae045
           test "$(git hash-object "$SOURCE/check_pr_head_paths.py")" = d051bccf6acde0690b4493dc38e9e3940fd2dbbf
-          test "$(git hash-object "$SOURCE/cash_root_pr_paths.py")" = 0667902e14139ed1881afbdc8cef5ef45a84a8e8
-          test "$(git hash-object "$SOURCE/check_cash_root_pr_paths.py")" = 8d28f159cc127bf1ec885ade9b07a630392722de
+          test "$(git hash-object "$SOURCE/cash_root_pr_paths.py")" = d236805ba220dee752b382c820a944370ec75eef
+          test "$(git hash-object "$SOURCE/check_cash_root_pr_paths.py")" = 89ab0e1aceb40accc789a7519e82c9cd5c833048
           python3 -I "$SOURCE/check_pr_head_paths.py" "$SOURCE/pr_head_paths.py" | tee results/original-fixtures.log
           python3 -I "$SOURCE/check_cash_root_pr_paths.py" "$SOURCE/cash_root_pr_paths.py" "$SOURCE/pr_head_paths.py" 2>&1 | tee results/multi-fixtures.log
       - name: Read all five exact paths across all titles and record each immutable version
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -I "$SOURCE/cash_root_pr_paths.py" "$SOURCE/pr_head_paths.py" results
+          ARCHIVE_ID: ${{ inputs.archive_id }}
+          ARCHIVE_SHA256: ${{ inputs.archive_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          restore=()
+          if [[ -n "$ARCHIVE_ID" || -n "$ARCHIVE_SHA256" ]]; then
+            [[ "$ARCHIVE_ID" =~ ^[1-9][0-9]*$ && "$ARCHIVE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+            dir="$(mktemp -d)"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARCHIVE_ID" > "$dir/metadata.json"
+            run_id="$(jq -er '.workflow_run.id | select(type == "number")' "$dir/metadata.json")"
+            attempt="$(jq -er '.name | capture("^w390-cash-root-pr-paths-[0-9a-f]{40}-(?<n>[1-9][0-9]*)$").n' "$dir/metadata.json")"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/attempts/$attempt" > "$dir/run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARCHIVE_ID/zip" > "$dir/archive.zip"
+            restore=(--resume "$dir/archive.zip" "$dir/metadata.json" "$dir/run.json"
+                     --artifact-id "$ARCHIVE_ID" --sha256 "$ARCHIVE_SHA256")
+          fi
+          python3 -I "$SOURCE/cash_root_pr_paths.py" "$SOURCE/pr_head_paths.py" results "${restore[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

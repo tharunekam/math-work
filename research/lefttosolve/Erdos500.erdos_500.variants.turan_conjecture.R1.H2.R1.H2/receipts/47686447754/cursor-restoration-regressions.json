@@ -1,0 +1,81 @@
+{
+  "utc": "2026-12-06T22:57:36.659009+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "frozen_previous_worker": "fe1f500d55e618f32a3a6eaf2631cafa3dcfcb9a",
+  "verified_sources": {
+    "candidate_cash.py": "d236805ba220dee752b382c820a944370ec75eef",
+    "candidate_cash_tests.py": "89ab0e1aceb40accc789a7519e82c9cd5c833048",
+    "cash-resume.yml": "7592f56ffe7fda6ddb636b1a62c9e08c2628cbbc",
+    "pr_head_paths.py": "6c5581274b616b0f85610ffb1176ed9c9d9ae045",
+    "check_pr_head_paths.py": "d051bccf6acde0690b4493dc38e9e3940fd2dbbf",
+    "resume_w390_heads.py": "30547cf0f55f040328d190afcf2147b0f27ed32f",
+    "check_resume_w390_heads.py": "282efdc98f7d946562fc50cca576262280eaca5d"
+  },
+  "suites": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "candidate_cash_tests.py",
+        "candidate_cash.py",
+        "pr_head_paths.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_absence_and_one_positive (__main__.Cases.test_absence_and_one_positive) ... ok\ntest_absence_requires_explicit_null_bound_to_sha (__main__.Cases.test_absence_requires_explicit_null_bound_to_sha) ... ok\ntest_actual_immutable_batch_failure_preserves_completed_group (__main__.Cases.test_actual_immutable_batch_failure_preserves_completed_group) ... ok\ntest_both_aliases_have_live_control_requirements (__main__.Cases.test_both_aliases_have_live_control_requirements) ... ok\ntest_both_reported_absent (__main__.Cases.test_both_reported_absent) ... ok\ntest_changed_immutable_vector_is_not_accepted (__main__.Cases.test_changed_immutable_vector_is_not_accepted) ... ok\ntest_child_hit_is_bound_to_specific_path (__main__.Cases.test_child_hit_is_bound_to_specific_path) ... ok\ntest_correct_fallback_is_counted (__main__.Cases.test_correct_fallback_is_counted) ... ok\ntest_fallback_exact_commit (__main__.Cases.test_fallback_exact_commit) ... ok\ntest_finished_and_real_hits (__main__.Cases.test_finished_and_real_hits) ... ok\ntest_generated_queries_and_pinned_source (__main__.Cases.test_generated_queries_and_pinned_source) ... ok\ntest_legacy_five_paths_are_cache_only_and_two_paths_rejected (__main__.Cases.test_legacy_five_paths_are_cache_only_and_two_paths_rejected) ... ok\ntest_mixed_fatal_errors_do_not_disappear (__main__.Cases.test_mixed_fatal_errors_do_not_disappear) ... ok\ntest_multi_head_negative_cannot_cross_aliases (__main__.Cases.test_multi_head_negative_cannot_cross_aliases) ... ok\ntest_original_graphql_error_survives_missing_data (__main__.Cases.test_original_graphql_error_survives_missing_data) ... ok\ntest_paging_limits_are_explicit (__main__.Cases.test_paging_limits_are_explicit) ... ok\ntest_restore_requires_authentic_artifact_attempt_and_digest (__main__.Cases.test_restore_requires_authentic_artifact_attempt_and_digest) ... ok\ntest_resume_partial_page_reuses_heads_and_rechecks_moved_pr (__main__.Cases.test_resume_partial_page_reuses_heads_and_rechecks_moved_pr) ... ok\ntest_row_and_cursor_journal_checks_reject_tampering (__main__.Cases.test_row_and_cursor_journal_checks_reject_tampering) ... ok\ntest_service_failure_preserves_checked_rows (__main__.Cases.test_service_failure_preserves_checked_rows) ... ok\ntest_unavailable_head_is_not_an_empty_tree (__main__.Cases.test_unavailable_head_is_not_an_empty_tree) ... ok\ntest_unresolved_historic_head_retried_after_leaving_roster (__main__.Cases.test_unresolved_historic_head_retried_after_leaving_roster) ... ok\ntest_wrong_variable_or_target_type_rejected (__main__.Cases.test_wrong_variable_or_target_type_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 0.915s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "check_pr_head_paths.py",
+        "pr_head_paths.py"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"passed\", \"cases\": [\"metadata page\", \"positive and negative immutable controls\", \"clean batch\", \"absent head with adjacent positive\", \"two independently pinned empty fields\", \"no GraphQL data retains error\", \"null data retains error\", \"roster rejects partial errors\", \"changing exact proof path rejected\", \"unknown request rejected\", \"unknown alias without error rejected\", \"object, not path\", \"unqueried alias\", \"non-string alias\", \"wrong root\", \"unrelated missing path\", \"mixed field and access errors\", \"absent object does not prove absent file\", \"absent oid mismatch\", \"invalid hex oid\", \"missing candidate key\", \"positive file contradicts NOT_FOUND\", \"positive control cannot be null\", \"negative control exact oid required\", \"retain controls and 0 checked rows after real failure\", \"retain controls and 20 checked rows after real failure\"], \"count\": 26}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "check_resume_w390_heads.py",
+        "resume_w390_heads.py"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"passed\", \"cases\": [\"native prefix, positive, and a partial next page\", \"wrong archive identity\", \"wrong producing source\", \"wrong published archive digest\", \"altered downloaded ZIP bytes\", \"missing candidate differs from explicit absence\", \"wrong immutable positive control\", \"wrong registered path\", \"wrong prior count rejected\", \"absent prior cursor rejected\", \"truncated stored native rows\", \"immutable entry conflict\", \"same commit cannot disagree across PRs\", \"same version, cached absent and present heads across new PR/base, new head, unresolved and genuine hit\", \"fresh PR/base tuple metadata is retained independently of immutable-head reuse\", \"original cursor suffix, reopened older PR, old merged cutoff, two fresh immutable open deltas\", \"stalled cursor fails closed\", \"state mismatch cannot enter a fresh roster\"]}\n",
+      "stderr": ""
+    }
+  ],
+  "combined_count": 67,
+  "test_scope": "isolated live-reader fixtures, with no GitHub query for census data; historical production ZIP replay independently exercises scope isolation",
+  "workflow": {
+    "yaml": "parsed",
+    "permissions": {
+      "actions": "read",
+      "contents": "read",
+      "pull-requests": "read"
+    },
+    "resume_shell_syntax_exit": 0,
+    "run_id_and_attempt_schema_checked_from_actual": {
+      "id": 47686447754,
+      "path": ".github/workflows/w390-cash-root-pr-paths.yml",
+      "head_branch": "research/math-fleet/w390",
+      "head_sha": "367168dd9d82bad338cc8a8dc9b300bcfdd225d2",
+      "run_attempt": 1,
+      "repository": {
+        "full_name": "tharunekam/math-work"
+      },
+      "head_repository": {
+        "full_name": "tharunekam/math-work"
+      }
+    }
+  },
+  "authentic_scope_rejection": {
+    "archive_artifact_id": 16011922210,
+    "archive_digest": "sha256:827eec88637e7f463e9793ca275f4b0018ea3f7ab1e7f3b843fbf3d2992a4442",
+    "message": "archive path scope differs"
+  },
+  "recovery_scope": "A legacy five-path archive supplies immutable cached file vectors. A cursor-bearing partial five-path archive resumes its completed OPEN page boundary, rechecks the unfinished page, runs a fresh open sweep and bounded update/reopen phases. If fresh controls fail before any data, select the previously validated artifact ID and SHA-256 again."
+}

@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import time
 import types
+import zipfile
 
 SHARED = "6c5581274b616b0f85610ffb1176ed9c9d9ae045"
 HEAD = "5340cab5edcc7912b0e2605c426536adf7966d24"
@@ -184,24 +185,219 @@ def stamp(value):
     return value
 
 
-def census(r, dest, budget, max_pages=1800):
+SOURCE = "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification"
+LEGACY_FIVE = "0667902e14139ed1881afbdc8cef5ef45a84a8e8"
+WORKFLOW = ".github/workflows/w390-cash-root-pr-paths.yml"
+CREATED_PHASES = ("open", "open_refresh")
+
+
+def source_oid(path):
+    raw = Path(path).read_bytes()
+    return hashlib.sha1(b"blob %d\0" % len(raw) + raw).hexdigest()
+
+
+def scan_scope():
+    return {"repository": "lefttosolve2/open-math-agents", "paths": FILES,
+            "shared_scanner": SHARED, "page_size": 100, "base_branches": "all",
+            "created_order": "OPEN CREATED_AT ASC", "updates": "UPDATED_AT DESC",
+            "merge_window_days": 1}
+
+
+def verified_row(row):
+    number, base, head = (row[k] for k in ("number", "base", "head"))
+    require(type(number) is int and number > 0 and oid(base) and oid(head)
+            and isinstance(row["base_ref"], str) and row["base_ref"], "invalid archived PR identity")
+    require(row["state_observed"] in ("OPEN", "MERGED"), "invalid archived state")
+    stamp(row["updated"])
+    if row["state_observed"] == "MERGED":
+        stamp(row["merged"])
+    else:
+        require(row["merged"] is None, "open row has merge time")
+    require(set(row["entries"]) == set(FILES), "incomplete archived path vector")
+    entries({"oid": head, **row["entries"]}, head, FILES)
+    return number, base, head
+
+
+def check_open_pages(pages, retained):
+    stages = list(pages)
+    require(set(stages) <= set(CREATED_PHASES), "unknown archived cursor phase")
+    if pages.get("open_refresh"):
+        require(pages.get("open") and pages["open"][-1]["next"] is None,
+                "refresh cursor precedes completed open pass")
+    for history in pages.values():
+        require(isinstance(history, list), "invalid cursor history")
+        previous, seen = None, set()
+        for index, page in enumerate(history, 1):
+            size = page["roster_size"]
+            require(type(size) is int and type(page["observations"]) is int
+                    and 0 <= page["observations"] <= size <= 100, "invalid archived page count")
+            for boundary in (page["first_version"], page["last_version"]):
+                require((boundary is None) if size == 0 else
+                        isinstance(boundary, list) and len(boundary) == 3
+                        and tuple(boundary) in retained, "unbound archived page boundary")
+            require(page["page"] == index and page["after"] == previous
+                    and (index == 1 or previous is not None), "broken page cursor chain")
+            following = page["next"]
+            require(following is None or isinstance(following, str) and following
+                    and following not in seen, "invalid or repeated archived cursor")
+            seen.add(following)
+            previous = following
+
+
+def load_archive(archive, meta, run, artifact_id, sha256):
+    require(type(artifact_id) is int and artifact_id > 0 and meta["id"] == artifact_id
+            and re.fullmatch("[0-9a-f]{64}", sha256) and meta["digest"] == "sha256:" + sha256
+            and meta["size_in_bytes"] == archive.stat().st_size <= 128 << 20, "archive metadata differs")
+    require(meta.get("expired") is False and run["id"] == meta["workflow_run"]["id"]
+            and run["head_sha"] == meta["workflow_run"]["head_sha"] and oid(run["head_sha"])
+            and run["head_branch"] == "research/math-fleet/w390"
+            and run["repository"]["full_name"] == run["head_repository"]["full_name"] == "tharunekam/math-work"
+            and run["path"] == WORKFLOW and type(run["run_attempt"]) is int and run["run_attempt"] >= 1
+            and meta["name"] == f"w390-cash-root-pr-paths-{run['head_sha']}-{run['run_attempt']}",
+            "archive producer run differs")
+    with archive.open("rb") as stream:
+        checksum = hashlib.sha256()
+        for chunk in iter(lambda: stream.read(1 << 20), b""):
+            checksum.update(chunk)
+        require(checksum.hexdigest() == sha256, "bad ZIP digest")
+    with zipfile.ZipFile(archive) as bundle:
+        names = bundle.namelist()
+        require(len(names) == len(set(names)), "duplicate ZIP member")
+        require(all(bundle.getinfo(n).file_size <= 32 << 20 for n in names if n.endswith((".json", ".txt"))),
+                "manifest member too large")
+        report = json.loads(bundle.read("report.json"))
+        require(report["targets"] == FILES and report["shared_scanner_git_blob"] == SHARED,
+                "archive path scope differs")
+        old_scope = report["schema"] == 2
+        producer = LEGACY_FIVE if old_scope else source_oid(__file__)
+        sources = {}
+        for line in bundle.read("source-blobs.txt").decode().splitlines():
+            blob, path = line.split(" ", 1)
+            require(path not in sources and oid(blob), "duplicate or malformed source binding")
+            sources[path] = blob
+        require(sources.get(SOURCE + "/cash_root_pr_paths.py") == producer
+                and sources.get(SOURCE + "/pr_head_paths.py") == SHARED, "archive scanner identity differs")
+        positive = {"oid": BLOB, "mode": 33188, "path": "proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean"}
+        controls = report["controls"]
+        require(controls["original"] == {"fork": {"oid": HEAD, "candidate": positive},
+                                         "parent": {"oid": BASE, "candidate": None}}
+                and controls["all_positive_fork"] == {"oid": HEAD, **dict.fromkeys(FILES, positive)}
+                and controls["cash_paths_absent_at_pinned_parent"] == {"oid": BASE, **dict.fromkeys(FILES)},
+                "archive controls differ")
+        rows, by_head, digest, size = {}, {}, hashlib.sha256(), 0
+        with bundle.open("versions.jsonl.gz") as stream, gzip.GzipFile(fileobj=stream) as decoded:
+            for line in decoded:
+                size += len(line)
+                require(size <= 128 << 20, "archived rows exceed the input bound")
+                digest.update(line)
+                row = json.loads(line)
+                key = verified_row(row)
+                require(key not in rows and by_head.setdefault(key[2], row["entries"]) == row["entries"],
+                        "duplicate version or conflicting immutable head")
+                rows[key] = row
+        require(len(rows) == report["versions_with_all_paths"] and digest.hexdigest() == report["rows_sha256"],
+                "archive rows differ from report")
+        checkpoint = None
+        if not old_scope:
+            require(report["schema"] == 3, "unknown archive schema")
+            page_bytes = bundle.read("open-checkpoint.json")
+            checkpoint = json.loads(page_bytes)
+            require(hashlib.sha256(page_bytes).hexdigest() == report["checkpoint_sha256"]
+                    and checkpoint["scope"] == scan_scope()
+                    and stamp(checkpoint["started"]) == report["started"]
+                    and stamp(checkpoint["recent_merged_since"]) == report["recent_merged_since"],
+                    "archive checkpoint binding differs")
+            gap_keys = {(g["number"], g["base"], g["head"]) for g in report["unresolved_versions"]}
+            check_open_pages(checkpoint["pages"], set(rows) | gap_keys)
+            for name, history in checkpoint["pages"].items():
+                observed = report["phases"].get(name, {})
+                require(observed.get("pages", 0) == len(history) and
+                        bool(observed.get("finished")) == bool(history and history[-1]["next"] is None),
+                        "archive page progress differs")
+        # A legacy artifact has no cursor. A completed artifact starts a fresh observation.
+        # In either case only the authenticated immutable file vectors transfer.
+        gaps = {}
+        if report["scan_complete"]:
+            checkpoint = None
+        if checkpoint:
+            for gap in report["unresolved_versions"]:
+                metadata = gap["metadata"]
+                key = verified_row({**metadata, "entries": dict.fromkeys(FILES)})
+                require(key == (gap["number"], gap["base"], gap["head"]) and key not in rows
+                        and key not in gaps, "unbound archived gap")
+                gaps[key] = gap
+        return {"artifact": artifact_id, "digest": sha256, "by_head": by_head,
+                "rows": rows if checkpoint else {}, "gaps": gaps, "checkpoint": checkpoint}
+
+
+def cached_heads(r, nodes, known):
+    # Freeze cache membership for this page. Duplicate heads still consume the correct
+    # number of live roster rows when newly resolved entries are inserted into known.
+    marked = [(pr, known.get(pr["headRefOid"])) for pr in nodes]
+    pending = iter(r.with_heads([pr for pr, cached in marked if cached is None]))
+    for pr, cached in marked:
+        if cached is None:
+            observed, tip = next(pending)
+            require(observed == pr, "immutable batch changed the roster ordering")
+            yield pr, tip
+        else:
+            yield pr, {"oid": pr["headRefOid"], **cached}
+
+
+def save_checkpoint(dest, checkpoint):
+    raw = (json.dumps(checkpoint, sort_keys=True) + "\n").encode()
+    temporary = dest / "open-checkpoint.tmp"
+    temporary.write_bytes(raw)
+    temporary.replace(dest / "open-checkpoint.json")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def census(r, dest, budget, max_pages=1800, seed=None):
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     start = utc()
     recent = (datetime.now(timezone.utc) - timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    controls, visited, gaps, phases, fatal = {}, {}, {}, {}, None
+    this_start = start
+    anchor = seed["checkpoint"] if seed else None
+    visited = dict(seed["rows"]) if seed else {}
+    known = dict(seed["by_head"]) if seed else {}
+    controls, phases, fatal = {}, {}, None
+    gaps = dict(seed["gaps"]) if seed else {}
+    observed_keys = set()
+    latest_metadata = {}
+    full_open_walk_this_pass = False
+    checkpoint = anchor or {"scope": scan_scope(), "started": start,
+                            "recent_merged_since": recent, "pages": {}}
+    start, recent = checkpoint["started"], checkpoint["recent_merged_since"]
+    refresh = bool(anchor and anchor["pages"].get("open"))
+    planned = [("open", "OPEN", "CREATED_AT", "ASC", None)]
+    if refresh:
+        planned.append(("open_refresh", "OPEN", "CREATED_AT", "ASC", None))
+    planned.extend([("recent_merged", "MERGED", "UPDATED_AT", "DESC", recent),
+                    ("changed_open", "OPEN", "UPDATED_AT", "DESC", start),
+                    ("changed_merged", "MERGED", "UPDATED_AT", "DESC", start)])
+    if refresh:
+        planned.append(("final_open", "OPEN", "UPDATED_AT", "DESC", this_start))
     pages = 0
     try:
         budget.check()
         controls = r.controls()
-        for name, state, order, direction, cutoff in (
-                ("open", "OPEN", "CREATED_AT", "ASC", None),
-                ("recent_merged", "MERGED", "UPDATED_AT", "DESC", recent),
-                ("changed_open", "OPEN", "UPDATED_AT", "DESC", start),
-                ("changed_merged", "MERGED", "UPDATED_AT", "DESC", start)):
+        for name, state, order, direction, cutoff in planned:
             cursor, seen_cursors, last_stamp = None, set(), None
             phase = phases[name] = {"state": state, "cutoff": cutoff, "pages": 0,
                                     "observations": 0, "finished": False}
+            history = checkpoint["pages"].setdefault(name, []) if name in CREATED_PHASES else []
+            if history:
+                cursor = history[-1]["next"]
+                phase.update(pages=len(history), observations=sum(x["observations"] for x in history),
+                             finished=cursor is None)
+                seen_cursors = {x["next"] for x in history}
+                if cursor is None:
+                    continue
+            from_first_page = cursor is None
+            if name == "open_refresh" and from_first_page:
+                # The new full roster supersedes observations from the historical suffix.
+                latest_metadata.clear()
             while True:
                 budget.check()
                 require(pages < max_pages, "finite page budget exhausted")
@@ -210,11 +406,11 @@ def census(r, dest, budget, max_pages=1800):
                 pages += 1
                 con = d["repository"]["pullRequests"]
                 nodes, page = con["nodes"], con["pageInfo"]
-                require(isinstance(nodes, list) and type(page["hasNextPage"]) is bool,
+                require(isinstance(nodes, list) and len(nodes) <= 100 and type(page["hasNextPage"]) is bool,
                         "malformed PR connection")
                 past = False
                 page_rows = []
-                for pr, tip in r.with_heads(nodes):
+                for pr, tip in cached_heads(r, nodes, known):
                     updated = stamp(pr["updatedAt"])
                     require(pr["state"] == state, "unexpected PR state")
                     if cutoff:
@@ -230,15 +426,21 @@ def census(r, dest, budget, max_pages=1800):
                     require(type(n) is int and n > 0 and oid(base) and oid(head)
                             and isinstance(pr["baseRefName"], str), "invalid PR identity")
                     key = (n, base, head)
+                    latest_metadata[n] = (state, key)
                     if not isinstance(tip, dict) or tip.get("oid") != head:
                         budget.check()
                         tip = r.get(r.fallback, oid=head)["repository"]["object"]
                         if not isinstance(tip, dict) or tip.get("oid") != head:
                             if key not in visited:
-                                gaps[key] = {"number": n, "base": base, "head": head,
+                                metadata = {"number": n, "base_ref": pr["baseRefName"], "base": base,
+                                            "head": head, "state_observed": state, "updated": updated,
+                                            "merged": pr["mergedAt"]}
+                                gaps[key] = {"number": n, "base": base, "head": head, "metadata": metadata,
                                              "phase": name, "reason": "immutable head unavailable"}
                             continue
                     found = entries(tip, head, FILES)
+                    require(known.setdefault(head, found) == found, "immutable head changed between versions")
+                    observed_keys.add(key)
                     require(key not in visited or visited[key]["entries"] == found,
                             "immutable path entries changed")
                     visited[key] = {"number": n, "base_ref": pr["baseRefName"], "base": base,
@@ -250,21 +452,42 @@ def census(r, dest, budget, max_pages=1800):
                 with gzip.open(dest / "observations.partial.jsonl.gz", "at", encoding="utf-8") as journal:
                     for row in page_rows:
                         journal.write(json.dumps(row, separators=(",", ":")) + "\n")
+                following = None if past or not page["hasNextPage"] else page["endCursor"]
+                if not past and page["hasNextPage"]:
+                    require(isinstance(following, str) and following and following not in seen_cursors,
+                            "repeated or missing cursor")
                 phase["pages"] += 1
+                if name in CREATED_PHASES:
+                    bounds = [[pr["number"], pr["baseRefOid"], pr["headRefOid"]] for pr in nodes]
+                    history.append({"page": phase["pages"], "after": cursor, "next": following,
+                                    "roster_size": len(nodes), "observations": len(page_rows),
+                                    "first_version": bounds[0] if bounds else None,
+                                    "last_version": bounds[-1] if bounds else None})
+                    save_checkpoint(dest, checkpoint)
                 with (dest / "progress.jsonl").open("a", encoding="utf-8") as journal:
                     journal.write(json.dumps({"phase": name, "page": phase["pages"], "checked": len(visited),
                                               "unresolved": len(gaps), "utc": utc()}) + "\n")
                 if pages % 50 == 0:
                     print("CASH_CENSUS_PROGRESS", name, pages, len(visited), len(gaps), flush=True)
-                if past or not page["hasNextPage"]:
+                if following is None:
                     phase["finished"] = True
+                    if name in CREATED_PHASES and from_first_page:
+                        full_open_walk_this_pass = True
                     break
-                nxt = page["endCursor"]
-                require(isinstance(nxt, str) and bool(nxt) and nxt not in seen_cursors,
-                        "repeated or missing cursor")
-                seen_cursors.add(nxt)
-                cursor = nxt
+                seen_cursors.add(following)
+                cursor = following
                 budget.sleep(0.45)
+        # A PR can leave the live roster while its historic immutable head is unresolved.
+        # Keep that gap through retries, and close it only after an exact five-path response.
+        old_gaps = [key for key in (seed["gaps"] if seed else {}) if key in gaps]
+        for key in old_gaps:
+            head = key[2]
+            if head not in known:
+                tip = r.get(r.fallback, oid=head)["repository"]["object"]
+                if not isinstance(tip, dict) or tip.get("oid") != head:
+                    continue
+                known[head] = entries(tip, head, FILES)
+            visited[key] = {**gaps.pop(key)["metadata"], "entries": known[head]}
     except Exception as e:
         fatal = {"type": type(e).__name__, "message": str(e)[:1500]}
     rows = [visited[k] for k in sorted(visited)]
@@ -273,11 +496,33 @@ def census(r, dest, budget, max_pages=1800):
     hits = [{"kind": "exact_proof_path", "path": FILES[a], "entry": e,
              **{k: row[k] for k in ("number", "base_ref", "base", "head", "state_observed")}}
             for row in rows for a, e in row["entries"].items() if e is not None]
-    result = {"schema": 2, "shared_scanner_git_blob": SHARED, "targets": FILES,
+    latest_open = {key for state, key in latest_metadata.values() if state == "OPEN"}
+    open_rows = [{"number": n, "base": b, "head": h, "resolved": (n, b, h) in visited}
+                 for n, b, h in sorted(latest_open)]
+    open_raw = b"".join((json.dumps(row, separators=(",", ":")) + "\n").encode() for row in open_rows)
+    (dest / "open-observed-this-pass.jsonl.gz").write_bytes(gzip.compress(open_raw, compresslevel=6, mtime=0))
+    finished = bool(controls) and fatal is None and not gaps and len(phases) == len(planned) and all(
+        phase["finished"] for phase in phases.values())
+    result = {"schema": 3, "shared_scanner_git_blob": SHARED, "targets": FILES,
+              "checkpoint_sha256": save_checkpoint(dest, checkpoint),
+              "resumed_artifact": seed["artifact"] if seed else None,
+              "resumed_digest": seed["digest"] if seed else None,
+              "restored_versions": len(seed["rows"]) if seed else 0,
+              "versions_observed_this_pass": len(observed_keys),
+              "hits_observed_this_pass": [h for h in hits if (h["number"], h["base"], h["head"]) in observed_keys],
+              "pass_started": this_start,
+              "versions_not_observed_this_pass": len(visited.keys() - observed_keys),
+              "open_metadata_this_pass": {
+                  "member": "open-observed-this-pass.jsonl.gz", "uncompressed_sha256": hashlib.sha256(open_raw).hexdigest(),
+                  "distinct_prs": len(latest_open), "resolved_prs": len(latest_open & visited.keys()),
+                  "complete_created_order_walk_from_first_page": full_open_walk_this_pass,
+                  "complete_fresh_walk_and_updates": finished and full_open_walk_this_pass,
+                  "hits": [h for h in hits if (h["number"], h["base"], h["head"]) in latest_open],
+                  "scope": "Latest OPEN metadata from this invocation. Starting the fresh complete-roster replay discards earlier suffix observations; subsequently observed MERGED PRs drop out. This is a moving roster."},
+              "historical_only_hits": [h for h in hits if (h["number"], h["base"], h["head"]) not in observed_keys],
               "started": start, "finished": utc(), "recent_merged_since": recent,
               "controls": controls, "phases": phases, "partial_error": fatal,
-              "scan_complete": bool(controls) and fatal is None and not gaps and len(phases) == 4
-                               and all(p["finished"] for p in phases.values()),
+              "scan_complete": finished,
               "versions_with_all_paths": len(visited), "rows_sha256": hashlib.sha256(raw).hexdigest(),
               "hits": hits, "unresolved_versions": [gaps[k] for k in sorted(gaps)],
               "scope": "Observed open and recent merged PR head trees across all titles and base branches. "
@@ -287,7 +532,10 @@ def census(r, dest, budget, max_pages=1800):
     (dest / "report.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print("CASH_ROOT_PR_PATHS_V2 " + json.dumps({k: result[k] for k in (
         "scan_complete", "versions_with_all_paths", "rows_sha256", "partial_error", "phases")}
-        | {"hits": len(hits), "unresolved": len(gaps)}), flush=True)
+        | {"hits": len(hits), "unresolved": len(gaps),
+           "open_prs_observed_this_pass": len(latest_open),
+           "open_hits_observed_this_pass": len(result["open_metadata_this_pass"]["hits"]),
+           "complete_fresh_walk_and_updates": result["open_metadata_this_pass"]["complete_fresh_walk_and_updates"]}), flush=True)
     for hit in hits[:30]:
         print("CASH_ROOT_PATH_HIT_V2 " + json.dumps(hit, separators=(",", ":")), flush=True)
     return result
@@ -297,7 +545,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("shared", type=Path)
     parser.add_argument("result", type=Path)
+    parser.add_argument("--resume", type=Path, nargs=3, metavar=("ZIP", "METADATA", "RUN"))
+    parser.add_argument("--artifact-id", type=int)
+    parser.add_argument("--sha256")
     args = parser.parse_args()
+    if bool(args.resume) != bool(args.artifact_id) or bool(args.resume) != bool(args.sha256):
+        parser.error("resume requires the ZIP, artifact metadata, run metadata, ID and SHA-256 together")
+    seed = None
+    if args.resume:
+        archive, metadata, run = args.resume
+        seed = load_archive(archive, json.loads(metadata.read_bytes()), json.loads(run.read_bytes()),
+                            args.artifact_id, args.sha256)
     timer = Budget(105 * 60)
-    result = census(Reader(args.shared, timer), args.result, timer)
+    result = census(Reader(args.shared, timer), args.result, timer, seed=seed)
     raise SystemExit(0 if result["scan_complete"] else 2)
