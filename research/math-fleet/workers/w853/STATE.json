@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T08:45:31.297Z",
+  "updated_at": "2026-12-06T08:55:24.762Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -229,7 +229,8 @@
       "declaration": "MathFleet.W853.lipschitz_band_cancellation",
       "universe_count": 0,
       "status": "candidate awaiting kernel",
-      "role": "Finite rearrangement proof of the cancellation estimate in the small-displacement argument."
+      "role": "Finite rearrangement proof of the cancellation estimate in the small-displacement argument.",
+      "run": 47629089099
     }
   },
   "outer_five": {
@@ -295,12 +296,23 @@
     "status": "Independent mathematical review passed; original all-orders statement remains open.",
     "adjacent": "research-notes/asymptotic/effective-adjacent-bands.md",
     "review": "research-notes/asymptotic/effective-cutoff-independent-review.md",
-    "replay": "research-notes/asymptotic/review-replay.json"
+    "replay": "research-notes/asymptotic/review-replay.json",
+    "sharper_endpoint": "2^1024",
+    "sharper_proof": "research-notes/asymptotic/sharper-effective-cutoff.md",
+    "sharper_review": "research-notes/asymptotic/sharper-cutoff-independent-review.md",
+    "constant_ledger": "research-notes/asymptotic/sharper-cutoff-constant-ledger.json",
+    "scope": "For every n ≥ 2^1024, log(per A/per D) ≥ L/(64n²). The smaller orders beyond the exhaustive certificates are still open. Independently checked paper proof."
   },
   "natural_cofactor_partitions": {
     "paper": "proofs/path-block-derivative.md",
     "verification": "arithmetic/path-block-contributions.json",
-    "scope": "Exact positive-weight marked gap identity for the natural cofactors. The four-block component at order 8 has the opposite adjacent slope to the sum."
+    "scope": "Exact positive-weight marked gap identity for the natural cofactors. The four-block component at order 8 has the opposite adjacent slope to the sum.",
+    "exact_first_gap": {
+      "manuscript": "proofs/path-midpoint-cofactors.md",
+      "claim": "The first natural band cofactor sum exceeds the second at every n≥3. A local midpoint identity represents the difference as a nonnegative exterior partition coefficient plus endpoints.",
+      "tested_triples": 78,
+      "program": "arithmetic/path-midpoint-check.js"
+    }
   },
   "order19_candidate": {
     "path": "arithmetic/jensen-19-certificate.json",
