@@ -1,0 +1,98 @@
+name: W58 native Windows pinned proof checks
+
+on:
+  push:
+    branches: [verify/w58-portable-kernel-20261206]
+    paths:
+      - .github/workflows/w58-portable-kernel.yml
+      - research/math-fleet/workers/w58/verification_inputs/portable_kernel.py
+      - research/math-fleet/workers/w58/unique_sink/*.lean
+      - research/math-fleet/workers/w58/no_two/*.lean
+      - research/math-fleet/workers/w58/rank_transport/*.lean
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025
+    timeout-minutes: 75
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Preserve exact Git source bytes
+        shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w58
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Recover the immutable prior checker archives
+        continue-on-error: true
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py recover
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Install the pinned native Windows toolchain
+        shell: pwsh
+        working-directory: formal
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP "w58-elan-win.zip"
+          $installer = Join-Path $env:RUNNER_TEMP "w58-elan-win"
+          Invoke-WebRequest "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip" -OutFile $bundle
+          if ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne "299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c") { throw "unexpected elan release digest" }
+          Expand-Archive $bundle -DestinationPath $installer
+          & "$installer/elan-init.exe" -y --default-toolchain none --no-modify-path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $leanBin = Join-Path $env:USERPROFILE ".elan/bin"
+          $leanBin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          $version = (Get-Content lean-toolchain -Raw).Trim()
+          if ($version -ne "leanprover/lean4:v4.33.1") { throw "unexpected project compiler" }
+          & "$leanBin/elan.exe" toolchain install $version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Check source pins and recover the complete Mathlib cache
+        shell: pwsh
+        run: |
+          python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py cache
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Compile all 24 current modules and audit axioms
+        shell: pwsh
+        run: |
+          python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Print the complete current checker receipt
+        if: always()
+        shell: pwsh
+        run: |
+          python -I -u evidence/research/math-fleet/workers/w58/verification_inputs/portable_kernel.py receipt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Archive source hashes and complete kernel output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w58-portable-kernel-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w58-kernel-receipts/
+          if-no-files-found: warn
+          retention-days: 30
