@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-06",
+  "generation": 15,
+  "scope": "Exhaustive exact counts within 1024 selected residue classes only; no universal proof",
+  "interval": [
+    "4216373273273404220",
+    "4660046610375530312"
+  ],
+  "modulus": "13082761331670030",
+  "distinct_shifts": 3104,
+  "indexed_pairs": 3113,
+  "targets": 34716,
+  "prime_residual_tests": 7133657,
+  "distinct_prime_occurrences": 1172428,
+  "indexed_representations": 1175602,
+  "min_distinct": 9,
+  "min_indexed": 9,
+  "minimizers": [
+    "4576950664158125245",
+    "4230321938881757095"
+  ],
+  "commands": [
+    "python3 select.py > selection.json",
+    "g++ -std=c++17 -O3 -fopenmp census.cpp -o census",
+    "g++ -std=c++17 -O3 -fopenmp verify.cpp -o verify",
+    "OMP_NUM_THREADS=4 ./census > census.log",
+    "OMP_NUM_THREADS=4 ./verify > verify.log"
+  ],
+  "sha256": {
+    "select.py": "a0bf15645455224ac6d292f1ec06188650bf4203b7935f6e74438ccba8ca6d53",
+    "census.cpp": "c1ba86e51245d69a8adf8bb7ec792f151b1eaf93bd313f9e231324c52900d70c",
+    "verify.cpp": "9da9feac968340235898bb2b7a087af740f030e98b7bdb12e0b5eb78a7cfe56c",
+    "input.txt": "bfedf6bae93d47401cd6e66f95388ade18b6659ba7d2685cbbdb3b515b034a56",
+    "selection.json": "fcceb5884d895c66e783150e080197ad6caf1fdf5726c37e0b68d3ff9346a49a",
+    "census.log": "5aa9c5cdcadb0ba2e984e014c0106731c3cb7a87ba9cffde15ce0dfb76342720",
+    "verify.log": "0214d9b1354826b66a4ca884b5d53aef0e2b983cf78f805b6b51e98d6614faf3",
+    "counts.bin": "7ba9a0d0d6e261238215d7c033b80fbcad1f5f12cea1e11d29917f40336c6205"
+  },
+  "counts_bytes": 2483720,
+  "wall_seconds": {
+    "census": 2.85,
+    "verify": 5.46
+  }
+}
