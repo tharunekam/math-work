@@ -3,7 +3,7 @@
   "upstream": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
   "source_dir": "runs/w67-712-r47483022840",
   "imports": [
-    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite"
+    "Mathlib"
   ],
   "expected_environment": {
     "upstream": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
@@ -12,204 +12,25 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Validate the exact four-sample inequality transfer, its finite copositive inference rules, an eight-cone concrete pilot, the symmetric arc-word semantics and finite subset cuts. The remaining graph-matrix cones are tracked separately.",
+  "purpose": "Disjoint five-clique case: exact integer box dual, complete binary-tree soundness, profile arithmetic, and an actual z=1,c=6,q=0 root-leaf pilot. No repeat of the earlier five-cover or foreground checks.",
   "helpers": [
     {
-      "module": "FleetHelpers.CopositiveFaces",
-      "git_blob": "8ea9b2396f7d5f6fb6c2b5a6da04377f3497cbb3",
+      "module": "FleetHelpers.FiveCoverBoxDual",
+      "git_blob": "536ecda9f925ff8d50215d7c4b887655e20667e1",
       "exports": [
-        "FleetHelpers.CopositiveFaces.positive_direction",
-        "FleetHelpers.CopositiveFaces.ray",
-        "FleetHelpers.CopositiveFaces.empty"
+        "FleetHelpers.FiveCoverBoxDual.box_lower",
+        "FleetHelpers.FiveCoverBoxDual.weighted_upper",
+        "FleetHelpers.FiveCoverBoxDual.impossible",
+        "FleetHelpers.FiveCoverBoxDual.sound",
+        "FleetHelpers.FiveCoverBoxDual.nine_high_profile"
       ]
     },
     {
-      "module": "FleetHelpers.CopositiveSupport",
-      "git_blob": "b8382bc96108a575b4fd4d06e2c32ac6c8289462",
+      "module": "FleetHelpers.FiveCoverBoxPilot",
+      "git_blob": "2debef36c83308c0fede766cc7082dd555e350fa",
       "exports": [
-        "FleetHelpers.CopositiveSupport.obtain_minimal",
-        "FleetHelpers.CopositiveSupport.compatible"
-      ]
-    },
-    {
-      "module": "FleetHelpers.CopositiveCoverage",
-      "git_blob": "a14f4287101b0877b8780736a0885a94c50dec80",
-      "exports": [
-        "FleetHelpers.CopositiveCoverage.branch",
-        "FleetHelpers.CopositiveCoverage.accepted",
-        "FleetHelpers.CopositiveCoverage.conclude",
-        "FleetHelpers.CopositiveCoverage.transport"
-      ]
-    },
-    {
-      "module": "FleetHelpers.CopositiveLegal",
-      "git_blob": "eb8be4b010c36de570f47f275d7519a279ed2771",
-      "exports": [
-        "FleetHelpers.CopositiveLegal.complete",
-        "FleetHelpers.CopositiveLegal.branch",
-        "FleetHelpers.CopositiveLegal.transport"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteFourGraph",
-      "git_blob": "d1023a23f92d8c0d0172a74866b0d0740d37bec7",
-      "exports": [
-        "FleetHelpers.WeakBipartiteFourGraph.cover_bound",
-        "FleetHelpers.WeakBipartiteFourGraph.cover_attained",
-        "FleetHelpers.WeakBipartiteFourGraph.meet_bits",
-        "FleetHelpers.WeakBipartiteFourGraph.coeff_symmetric",
-        "FleetHelpers.WeakBipartiteFourGraph.coeff_positive"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteSix",
-      "git_blob": "56d8c547f119b37e7030ba334c3264854ad90a5a",
-      "exports": [
-        "FleetHelpers.WeakBipartiteSix.six"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteScalar",
-      "git_blob": "cec7b690addd0ebf1cbc6037e443df603b1eb9bf",
-      "exports": [
-        "FleetHelpers.WeakBipartiteScalar.bound"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteSampling",
-      "git_blob": "00bbcdf822c26c0b707bce0c0312e0033735dfb4",
-      "exports": [
-        "FleetHelpers.WeakBipartiteSampling.upper"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteQuadratic",
-      "git_blob": "6e3bdb64fbc1d7b2ffda9e59ad4a2975eb780ff0",
-      "exports": [
-        "FleetHelpers.WeakBipartiteQuadratic.copositive",
-        "FleetHelpers.WeakBipartiteQuadratic.envelope",
-        "FleetHelpers.WeakBipartiteQuadratic.mass"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteMasks",
-      "git_blob": "dd19917c81052d4b7e903ecd144b50900d3cbf79",
-      "exports": [
-        "FleetHelpers.WeakBipartiteMasks.expected_cap",
-        "FleetHelpers.WeakBipartiteMasks.expected_size"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteSeventeen",
-      "git_blob": "7f3ad16c4f997454d922833ff7de55b6764e371f",
-      "exports": [
-        "FleetHelpers.WeakBipartiteSeventeen.upper"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteTradeoff",
-      "git_blob": "f46f7c7381e281b147fe8c1a9e9c6075d192f57a",
-      "exports": [
-        "FleetHelpers.WeakBipartiteTradeoff.averaged",
-        "FleetHelpers.WeakBipartiteTradeoff.parabolas",
-        "FleetHelpers.WeakBipartiteTradeoff.profile_mono",
-        "FleetHelpers.WeakBipartiteTradeoff.rational_upper"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteFour",
-      "git_blob": "7ad912e70bf324bd9c4093a7759dc8ec81adb96b",
-      "exports": [
-        "FleetHelpers.WeakBipartiteFour.consequence",
-        "FleetHelpers.WeakBipartiteFour.independent_set",
-        "FleetHelpers.WeakBipartiteFour.conditional"
-      ]
-    },
-    {
-      "module": "FleetHelpers.FourCoverProgram",
-      "git_blob": "8a8f83c0420fb3166e3cac5a6b074b956eeb8e8f",
-      "exports": [
-        "FleetHelpers.FourCoverProgram.positive"
-      ]
-    },
-    {
-      "module": "FleetHelpers.FourCoverOps",
-      "git_blob": "292f8ffe345dd4b958d36197ecd7a89a0e7edd16",
-      "exports": [
-        "FleetHelpers.FourCoverOps.face",
-        "FleetHelpers.FourCoverOps.cover",
-        "FleetHelpers.FourCoverOps.pos_image",
-        "FleetHelpers.FourCoverOps.cov_image"
-      ]
-    },
-    {
-      "module": "FleetHelpers.FourCoverPilot",
-      "git_blob": "23f27b4922bf76aba591bd2b6f86355f25077b62",
-      "exports": [
-        "FleetHelpers.FourCoverPilot.p7"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteFourSample",
-      "git_blob": "253345ecc5613f773f7e708008cd6009955391d1",
-      "exports": [
-        "FleetHelpers.WeakBipartiteFourSample.one_side",
-        "FleetHelpers.WeakBipartiteFourSample.tradeoff"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteRadical",
-      "git_blob": "caa03d942075d8c11ebd129018a85638eb2d82ce",
-      "exports": [
-        "FleetHelpers.WeakBipartiteRadical.tangent",
-        "FleetHelpers.WeakBipartiteRadical.balanced_scalar",
-        "FleetHelpers.WeakBipartiteRadical.upper"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteFourDensity",
-      "git_blob": "92dafcf6948cd2f3b7ef2b19dc0c328ae0174eab",
-      "exports": [
-        "FleetHelpers.WeakBipartiteFourDensity.upper"
-      ]
-    },
-    {
-      "module": "FleetHelpers.ElevenSubsetCuts",
-      "git_blob": "87f8059f5e0e951d56591452fc71b05a3bd9eadb",
-      "exports": [
-        "FleetHelpers.ElevenSubsetCuts.sum_cut",
-        "FleetHelpers.ElevenSubsetCuts.six_cut",
-        "FleetHelpers.ElevenSubsetCuts.star_debt",
-        "FleetHelpers.ElevenSubsetCuts.individual_debt"
-      ]
-    },
-    {
-      "module": "FleetHelpers.ColourExtension",
-      "git_blob": "2241fb9de38c83d96a888987dce264cca932ed0b",
-      "exports": [
-        "FleetHelpers.ColourExtension.valid_iff"
-      ]
-    },
-    {
-      "module": "FleetHelpers.SaturatedTemplate",
-      "git_blob": "c3f518a827d297da627c331e3049b30d52214409",
-      "exports": [
-        "FleetHelpers.SaturatedTemplate.identical_outgoing"
-      ]
-    },
-    {
-      "module": "FleetHelpers.MaximalColourWords",
-      "git_blob": "9ea6ece51f344ef875bb5f4c090514fa97dd4593",
-      "exports": [
-        "FleetHelpers.MaximalColourWords.saturated_of_maximal",
-        "FleetHelpers.MaximalColourWords.maximal_rows"
-      ]
-    },
-    {
-      "module": "FleetHelpers.ColourExtensionWords",
-      "git_blob": "72c1913ae2e834212371738126550509bcda5227",
-      "exports": [
-        "FleetHelpers.ColourExtensionWords.valid_iff_free"
+        "FleetHelpers.FiveCoverBoxPilot.pilot_valid",
+        "FleetHelpers.FiveCoverBoxPilot.pilot_impossible"
       ]
     }
   ]
