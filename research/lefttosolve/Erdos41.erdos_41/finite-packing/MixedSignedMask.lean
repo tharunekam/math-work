@@ -9,7 +9,7 @@ theorem shift_bit (b d w : Nat) : (b <<< d).testBit w = true ↔
   rw [Nat.testBit_shiftLeft]
   constructor
   · intro hh
-    have both := Bool.and_eq_true.mp hh
+    have both := Bool.and_eq_true_iff.mp hh
     have hd : d ≤ w := of_decide_eq_true both.1
     exact ⟨w-d,by omega,both.2⟩
   · rintro ⟨t,rfl,hb⟩
@@ -42,7 +42,7 @@ theorem cell_iff (f g : Nat → Nat) (A : Nat → Prop)
     (cell p q old plus minus (f x) (g x)).testBit w=true ↔
       Represented f g (fun z => A z ∨ z=x) p q w := by
   rw [insert_iff]
-  simp only [cell,Nat.testBit_or,Bool.or_eq_true,guarded_shift,ho]
+  simp only [cell,Nat.testBit_or,Bool.or_eq_true_iff,guarded_shift,ho]
   constructor
   · rintro ((a | ⟨i,t,hi,ht,hb⟩) | ⟨j,t,hj,ht,hb⟩)
     · exact Or.inl a
