@@ -1,0 +1,7 @@
+# Four diameter edges on eleven sites
+
+All eleven nonisomorphic simple graphs with four non-isolated edges have been tested. No eleven-site table survives the four-distance independent-set restrictions, the four-popular-colour lower bound, and the elementary five-site geometric restrictions. The list of eleven graph types includes every partition of four edges into connected components. Each connected component is stored by its lexicographically normalized adjacency code within degree classes.
+
+On each completed five-site subset, the incremental checker tests the existing four-colour catalogue when at most four labels appear. It also rejects any two proposed centres with three distinct points at the same two fixed radii. All label maps are allowed. Incremental tests evaluate a subset exactly when its final edge becomes known. The four-disjoint-edge case uses a three-site common core. Its equilateral, isosceles, and scalene core types require 954,973, 210,737, and 444,325 partial states, respectively; there are no completed compatible tables even before the popularity requirement. For two separate edges and a path on three vertices, 864 complete tables pass the local geometric checks and all fail the popularity requirement.
+
+The accompanying JavaScript replays all eleven graphs from the committed four-colour model list. It is finite computational evidence. The universal geometric transport and kernel proof of exhaustive finite joining are outstanding.
