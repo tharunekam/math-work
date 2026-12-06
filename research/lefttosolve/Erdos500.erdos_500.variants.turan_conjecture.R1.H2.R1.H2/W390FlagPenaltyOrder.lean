@@ -155,6 +155,26 @@ private def extensionAccepted (m : ℕ) : Bool :=
 def rowOK (q : ℕ) : Bool :=
   (List.range 1024).all (fun r => extensionAccepted (1024*q + r))
 
+/-- One interval of low masks; every score is the same one used by `rowOK`. -/
+def rowPart (q lo size : ℕ) : Bool :=
+  (List.range size).all (fun k => extensionAccepted (1024*q + (lo+k)))
+
+/-- Join adjacent intervals without evaluating their closed score calculations again. -/
+theorem rowPart_join {q lo a b : ℕ} (left : rowPart q lo a = true)
+    (right : rowPart q (lo+a) b = true) : rowPart q lo (a+b) = true := by
+  apply List.all_eq_true.mpr
+  intro k hk
+  have hk' : k < a+b := List.mem_range.mp hk
+  by_cases hka : k < a
+  · exact List.all_eq_true.mp left k (List.mem_range.mpr hka)
+  · have hkb : k-a < b := by omega
+    have hid : (lo+a) + (k-a) = lo+k := by omega
+    have h := List.all_eq_true.mp right (k-a) (List.mem_range.mpr hkb)
+    simpa only [hid] using h
+
+theorem rowOK_of_rowPart {q : ℕ} (h : rowPart q 0 1024 = true) : rowOK q = true := by
+  simpa only [rowPart, rowOK, Nat.zero_add] using h
+
 /-- Every least complement mask with no empty quartet has one of the reduced upper halves. -/
 theorem least_high_mem {m : ℕ} (bound : m < 2^20) (nonempty : nonemptyQuads m = true)
     (least : ∀ p : List ℕ, p.Perm (List.range 6) → m ≤ relabel m (inducedBits p)) :
