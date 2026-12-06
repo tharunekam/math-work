@@ -1527,18 +1527,25 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       PYTHONUTF8: '1'
     steps:
-      - name: Retire the prior private check only while its exact job is waiting
+      - name: Retire only earlier unallocated worker checks superseded by the repaired sources
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          repo="repos/$GITHUB_REPOSITORY/actions/runs/47655824563"
-          gh api "$repo" > previous-run.json
-          gh api "$repo/jobs?per_page=100" > previous-jobs.json
-          if jq -e '.head_sha=="1e0cf0f8bec125810e5f0f321349f0497172b3cd" and .status=="queued"' previous-run.json >/dev/null &&
-             jq -e '([.jobs[]|select(.id==146101865302 and .name=="optimal_cutoffs" and .status=="queued" and (.runner_id//0)==0)]|length)==1 and ([.jobs[]|select(.status=="in_progress" or (.runner_id//0)!=0)]|length)==0' previous-jobs.json >/dev/null; then
-            gh api --method POST "$repo/cancel" || true
-          fi
+          while read -r run sha job label; do
+            endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$run"
+            gh api "$endpoint" > previous-run.json
+            gh api "$endpoint/jobs?per_page=100" > previous-jobs.json
+            if jq -e --arg sha "$sha" '.head_sha == $sha and .head_branch == "research/math-fleet/w406" and (.status=="queued" or .status=="pending")' previous-run.json >/dev/null &&
+               jq -e --argjson job "$job" --arg label "$label" 'any(.jobs[]; .id==$job and .name==$label and .status=="queued" and (.runner_id//0)==0) and all(.jobs[]; .status!="in_progress" and (.runner_id//0)==0)' previous-jobs.json >/dev/null; then
+              gh api --method POST "$endpoint/cancel" --silent || true
+            fi
+          done <<'RUNS'
+          47672314238 9691cdbe1ec380545b80b4028112654136ab999a 146154041262 optimal_cutoffs
+          47655824563 1e0cf0f8bec125810e5f0f321349f0497172b3cd 146101865302 optimal_cutoffs
+          47675034731 8f16403090ee24b98e28ff05dbb486763e35ca7a 146162741177 check (onestep)
+          47669464801 c75358314f150d8847388d4b6bf53956fe2d6af5 146144951366 check (onestep)
+          RUNS
       - name: Preserve original byte hashes and enable long paths
         shell: pwsh
         run: |
@@ -1556,6 +1563,13 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w406/positive/prime61
             research/math-fleet/workers/w406/positive/priority
+            research/math-fleet/workers/w406/positive/evaluator
+      - name: Read public signed and ordinary priority for W406, W844 and W854
+        continue-on-error: true
+        run: |
+          mkdir -p results
+          python3 work/research/math-fleet/workers/w406/positive/evaluator/read_signed_priority.py
+          cat results/signed-priority.json
       - name: Read the original witness family and its historical numerical verifier
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -1659,7 +1673,7 @@ jobs:
           import base64,json,os,pathlib,subprocess,sys
           results=pathlib.Path("results")
           files={name:(results/name).read_text(encoding="utf-8-sig") for name in
-                 ("prime383-native.json","forced383-native.json","minimum-outer-native.json","nine-optima.log","lean-version.txt","source-hashes.json","mathlib.sha")
+                 ("signed-priority.json","prime383-native.json","forced383-native.json","minimum-outer-native.json","nine-optima.log","lean-version.txt","source-hashes.json","mathlib.sha")
                  if (results/name).is_file()}
           receipt={"source":os.environ["GITHUB_SHA"],"run":os.environ["GITHUB_RUN_ID"],"files":files}
           data=(json.dumps(receipt,indent=2,ensure_ascii=False)+"\n").encode()
