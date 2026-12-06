@@ -25,7 +25,15 @@ theorem adjacent_indicator {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n
     (x : SaturatedEmptyLink.Cube n) (i j : Fin n) :
     (if (emptyLink H x).Adj i j then (1 : Nat) else 0) =
       triangleFlag H x i j + triangleFlag H x j i := by
-  change (if i ≠ j ∧ face H x i j = 0 then (1 : Nat) else 0) = _
+  have indicator :
+      (if (emptyLink H x).Adj i j then (1 : Nat) else 0) =
+        (if i ≠ j ∧ face H x i j = 0 then 1 else 0) := by
+    by_cases h : (emptyLink H x).Adj i j
+    · exact (if_pos h).trans
+        (if_pos (show i ≠ j ∧ face H x i j = 0 from h)).symm
+    · exact (if_neg h).trans
+        (if_neg (show ¬ (i ≠ j ∧ face H x i j = 0) from h)).symm
+  rw [indicator]
   unfold triangleFlag
   rw [face_comm H x j i]
   rcases lt_trichotomy i j with h | h | h
@@ -159,7 +167,7 @@ theorem degree_add_active_le {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube
     · have hz := active_axis_absent H x hk
       simp [hk, hz]
     · simpa [hk] using edge_le_one H x k
-  have hs : (∑ k : Fin n, edge H x k + (if k ∈ A then (1 : Nat) else 0)) ≤
+  have hs : (∑ k : Fin n, (edge H x k + (if k ∈ A then (1 : Nat) else 0))) ≤
       ∑ _k : Fin n, (1 : Nat) := Finset.sum_le_sum (fun k _ => hrow k)
   rw [Finset.sum_add_distrib, edge_sum H hH, hind] at hs
   simpa using hs
