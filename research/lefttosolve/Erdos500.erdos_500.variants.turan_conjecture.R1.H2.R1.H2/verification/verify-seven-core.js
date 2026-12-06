@@ -43,9 +43,39 @@ function certify(packet) {
     first_mask_after_omitting_one_quartet: examples
   };
 }
+function certifyProperSubsets(packet) {
+  const vertices = Array.from({length: 7}, (_, i) => i);
+  const pairs = new Set(packet.edges.map(e => e.join("")));
+  let hosts = 0, orderedPairs = 0, quartets = 0;
+  for (let mask = 0; mask < 127; mask++) {
+    const subset = vertices.filter(i => (mask >> i) & 1);
+    const omitted = vertices.find(i => !subset.includes(i));
+    const entry = packet.deletion_witnesses.find(w => w.deleted === omitted);
+    const surviving = vertices.filter(i => i !== omitted);
+    const edges = new Set(entry.witness.edges.map(e => [...e].sort((a,b) => a-b).join("")));
+    // The first vertex is the pivot. A link vertex is ranked after skipping the omission.
+    const image = [0, ...subset.map(i => 1 + surviving.indexOf(i))];
+    const present = triple => edges.has(triple.map(i => image[i]).sort((a,b) => a-b).join(""));
+    for (const [i, a] of subset.entries()) for (const [j, b] of subset.entries()) {
+      if (present([0, 1+i, 1+j]) !== pairs.has([a,b].sort((x,y) => x-y).join("")))
+        throw Error("incorrect pivot pair for subset " + mask);
+      orderedPairs++;
+    }
+    for (let a = 0; a < image.length; a++) for (let b = a+1; b < image.length; b++) {
+      for (let c = b+1; c < image.length; c++) for (let d = c+1; d < image.length; d++) {
+        const q = [a,b,c,d];
+        const count = q.reduce((sum, _, i) => sum + Number(present(q.filter((v,j) => i !== j))), 0);
+        if (count === 1 || count === 4) throw Error("unclean host for subset " + mask);
+        quartets++;
+      }
+    }
+    hosts++;
+  }
+  return {hosts, ordered_pivot_pairs: orderedPairs, quartets};
+}
 if (require.main === module) {
   const fs = require("node:fs");
   const path = require("node:path");
   const packet = JSON.parse(fs.readFileSync(path.join(__dirname, "clean-seven-obstruction.json"), "utf8"));
-  process.stdout.write(JSON.stringify(certify(packet), null, 2) + "\n");
+  process.stdout.write(JSON.stringify({...certify(packet), proper_subsets: certifyProperSubsets(packet)}, null, 2) + "\n");
 }
