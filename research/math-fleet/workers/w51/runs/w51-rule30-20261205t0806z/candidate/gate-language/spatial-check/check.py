@@ -7,6 +7,9 @@ import re
 import subprocess
 import sys
 
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
+
 base = Path(__file__).resolve().parents[1]
 out = Path(sys.argv[1]).resolve()
 build = out / 'compiled'

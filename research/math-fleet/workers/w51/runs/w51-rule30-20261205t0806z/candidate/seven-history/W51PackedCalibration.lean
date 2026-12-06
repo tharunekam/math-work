@@ -9,14 +9,14 @@ namespace W51.PackedCalibration
 
 private def mask (width : Nat) : Nat := 2^(2^width)-1
 
-private def variable : Nat → Nat → Nat
+private def inputPlane : Nat → Nat → Nat
   | 0,_ => 0
   | width+1,bit => if bit=width then mask width <<< (2^width) else
-      let previous := variable width bit
+      let previous := inputPlane width bit
       previous ||| (previous <<< (2^width))
 
 private def image (width : Nat) : Nat → Nat → Nat
-  | 0,bit => variable width bit
+  | 0,bit => inputPlane width bit
   | time+1,0 => mask width ^^^ (image width time 0 ||| image width time 1)
   | time+1,bit+1 => image width time bit ^^^
       (image width time (bit+1) ||| image width time (bit+2))

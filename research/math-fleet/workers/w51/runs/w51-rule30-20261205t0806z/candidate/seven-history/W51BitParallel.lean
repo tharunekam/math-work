@@ -8,13 +8,13 @@ namespace W51.BitParallel
 
 def mask (width : Nat) : Nat := 2^(2^width)-1
 
-def variable : Nat → Nat → Nat
+def inputPlane : Nat → Nat → Nat
   | 0,_ => 0
   | width+1,bit => if bit=width then mask width <<< (2^width) else
-      let previous := variable width bit
+      let previous := inputPlane width bit
       previous ||| (previous <<< (2^width))
 
-theorem variable_bound (width bit : Nat) : variable width bit<2^(2^width) := by
+theorem variable_bound (width bit : Nat) : inputPlane width bit<2^(2^width) := by
   induction width with
   | zero => change 0<2; decide
   | succ width ih =>
@@ -22,14 +22,14 @@ theorem variable_bound (width bit : Nat) : variable width bit<2^(2^width) := by
     intro index outside
     have far : 2^width*2≤index := by
       simpa only [Nat.pow_succ] using outside
-    rw [variable]
+    rw [inputPlane]
     split
     · rw [Nat.testBit_shiftLeft,mask,Nat.testBit_two_pow_sub_one,
         decide_eq_false (show ¬index-2^width<2^width by omega),Bool.and_false]
-    · have first : (variable width bit).testBit index=false :=
+    · have first : (inputPlane width bit).testBit index=false :=
         Nat.testBit_lt_two_pow
           (ih.trans_le (Nat.pow_le_pow_right Nat.zero_lt_two (by omega)))
-      have second : (variable width bit).testBit (index-2^width)=false :=
+      have second : (inputPlane width bit).testBit (index-2^width)=false :=
         Nat.testBit_lt_two_pow
           (ih.trans_le (Nat.pow_le_pow_right Nat.zero_lt_two (by omega)))
       rw [Nat.testBit_or,Nat.testBit_shiftLeft,first,second,Bool.and_false,Bool.false_or]
@@ -37,16 +37,16 @@ theorem variable_bound (width bit : Nat) : variable width bit<2^(2^width) := by
 /-- Position index simultaneously carries the corresponding bit of
 every Boolean input word below two to the given width. -/
 theorem variable_value (width bit index : Nat) (inside : index<2^width) :
-    (variable width bit).testBit index=index.testBit bit := by
+    (inputPlane width bit).testBit index=index.testBit bit := by
   induction width generalizing index with
   | zero =>
     have zero : index=0 := by change index<1 at inside; omega
     subst index
-    simp only [variable,Nat.zero_testBit]
+    simp only [inputPlane,Nat.zero_testBit]
   | succ width ih =>
     have upper : index<2^width*2 := by
       simpa only [Nat.pow_succ] using inside
-    rw [variable]
+    rw [inputPlane]
     split
     · rename_i equal
       subst bit
@@ -63,7 +63,7 @@ theorem variable_value (width bit index : Nat) (inside : index<2^width) :
       by_cases early : index<2^width
       · rw [decide_eq_false (show ¬2^width≤index by omega),Bool.false_and,
           Bool.or_false,ih index early]
-      · have first : (variable width bit).testBit index=false :=
+      · have first : (inputPlane width bit).testBit index=false :=
           Nat.testBit_lt_two_pow
             ((variable_bound width bit).trans_le
               (Nat.pow_le_pow_right Nat.zero_lt_two (by omega)))
@@ -91,7 +91,7 @@ theorem mask_value (width index : Nat) (inside : index<2^width) :
   rw [mask,Nat.testBit_two_pow_sub_one,decide_eq_true inside]
 
 #print axioms mask
-#print axioms variable
+#print axioms inputPlane
 #print axioms variable_bound
 #print axioms variable_value
 #print axioms select

@@ -12,7 +12,7 @@ def word (pattern block index : Nat) : Nat :=
 
 def seed (pattern block bit : Nat) : Nat :=
   if bit<7 then if pattern.testBit bit then mask 15 else 0
-  else if bit<22 then W51.BitParallel.variable 15 (bit-7)
+  else if bit<22 then W51.BitParallel.inputPlane 15 (bit-7)
   else if block.testBit (bit-22) then mask 15 else 0
 
 def plane (pattern block : Nat) : Nat → Nat → Nat
