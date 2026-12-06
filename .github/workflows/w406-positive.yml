@@ -12,6 +12,7 @@ on:
       - research/math-fleet/workers/w406/positive/integration/ZeroTransportCore.lean
       - research/math-fleet/workers/w406/positive/project_batch_priority.py
       - research/math-fleet/workers/w406/positive/check_canonical_closure.py
+      - research/math-fleet/workers/w406/positive/check_ready_priority.py
       - research/math-fleet/workers/w406/positive/batch-projection-input.json
       - research/math-fleet/workers/w406/positive/prime61/reductions/**
       - research/math-fleet/workers/w406/positive/prime61/render.mjs
@@ -74,7 +75,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && !contains(github.event.head_commit.message, '[canonical-closure]') && !contains(github.event.head_commit.message, '[private-optimal]') && !contains(github.event.head_commit.message, '[early-stock]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && !contains(github.event.head_commit.message, '[canonical-closure]') && !contains(github.event.head_commit.message, '[publish-priority]') && !contains(github.event.head_commit.message, '[private-optimal]') && !contains(github.event.head_commit.message, '[early-stock]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -1793,3 +1794,52 @@ jobs:
               endpoint = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/" + directory + filename
               subprocess.run(["gh", "api", "--method", "PUT", endpoint, "--input", "-", "--silent"], input=json.dumps(body), text=True, check=True)
           PY
+  ready_priority:
+    if: contains(github.event.head_commit.message, '[publish-priority]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w406/positive/check_ready_priority.py
+            /research/math-fleet/workers/w406/positive/audit_submission_priority.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: w844
+          ref: d9bec1feed9b758a4862a584de51118402167e66
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w844/priority/audit.py
+      - name: Check both official pending views, every worker and fork head, the desk and generation two
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w406/positive/check_ready_priority.py w844/research/math-fleet/workers/w844/priority/audit.py publish-priority.json
+      - name: Preserve complete original live responses and exact claimant context
+        if: always() && hashFiles('publish-priority.json') != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, subprocess
+          from pathlib import Path
+          target = "research/math-fleet/workers/w406/positive/priority/live-four-file-" + os.environ["GITHUB_RUN_ID"] + ".json"
+          data = Path("publish-priority.json").read_bytes()
+          body = {"branch": "research/math-fleet/w406", "message": "Erdos1052: preserve signed priority and current worker and submission fork ownership", "content": base64.b64encode(data).decode()}
+          subprocess.run(["gh", "api", "--method", "PUT", "repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/" + target, "--input", "-", "--silent"], input=json.dumps(body), text=True, check=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w406-ready-priority-${{ github.run_id }}
+          path: publish-priority.json
+          if-no-files-found: warn
