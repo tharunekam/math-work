@@ -395,6 +395,76 @@ function isolateFreeEmptyExample() {
   largeSingularPositiveRayleigh:{normSquared,quadratic,singularValueSquared:8}};
 }
 
+
+function connectedWithEmpty(n,limit) {
+  const c=cube(n),E=c.edges.length;
+  let nodes=0,truncated=false;
+  function components(values,allowUnknown) {
+    const labels=Array(c.size).fill(-1),groups=[];
+    for(let x=0;x<c.size;x++)if(labels[x]<0){
+      const label=groups.length,q=[x];labels[x]=label;
+      for(let t=0;t<q.length;t++)for(const[y,e]of c.incident[q[t]])
+        if((allowUnknown?values[e]!==0:values[e]===1)&&labels[y]<0){
+          labels[y]=label;q.push(y);
+        }
+      groups.push(q);
+    }
+    return {labels,groups};
+  }
+  function visit(values){
+    if(++nodes>limit){truncated=true;return null;}
+    let changed=true,parts;
+    while(changed){
+      changed=false;
+      for(const face of c.faces){
+        let ones=0;const unknown=[];
+        for(const e of face)if(values[e]<0)unknown.push(e);else ones+=values[e];
+        const possible=[];
+        for(let k=0;k<=unknown.length;k++)if([0,1,3].includes(ones+k))possible.push(k);
+        if(!possible.length)return null;
+        if(unknown.length&&possible.length===1&&(possible[0]===0||possible[0]===unknown.length)){
+          for(const e of unknown)values[e]=Number(possible[0]!==0);
+          changed=true;
+        }
+      }
+      if(components(values,true).groups.length!==1)return null;
+      parts=components(values,false);
+      if(parts.groups.length>1){
+        for(let k=0;k<parts.groups.length;k++){
+          const boundary=[];
+          for(const x of parts.groups[k])for(const[y,e]of c.incident[x])
+            if(values[e]<0&&parts.labels[y]!==k)boundary.push(e);
+          if(!boundary.length)return null;
+          if(boundary.length===1){values[boundary[0]]=1;changed=true;break;}
+        }
+      }
+    }
+    let pick=-1,best=-Infinity;
+    for(let e=0;e<E;e++)if(values[e]<0){
+      const[x,y]=c.edges[e];
+      let score=parts.labels[x]!==parts.labels[y]?10:0;
+      for(const f of c.edgeFaces[e])score+=c.faces[f].filter(q=>values[q]>=0).length;
+      if(score>best){best=score;pick=e;}
+    }
+    if(pick<0){
+      const H=Array.from(values),s=stats(c,H);
+      verify(parts.groups.length===1&&s.histogram[2]===0&&s.histogram[4]===0,'connected extension');
+      verify(s.histogram[0]>0,'prescribed empty face retained');
+      return {mask:H.reduce((a,v,e)=>a|(BigInt(v)<<BigInt(e)),0n).toString(16),...s,balanced:phase(c,H)!==null};
+    }
+    for(const v of [1,0]){
+      const next=values.slice();next[pick]=v;
+      const found=visit(next);
+      if(found||truncated)return found;
+    }
+    return null;
+  }
+  const initial=new Int8Array(E).fill(-1);
+  for(const e of c.faces[0])initial[e]=0;
+  const witness=visit(initial);
+  return {n,nodeLimit:limit,nodes,outcome:witness?'SAT':truncated?'UNKNOWN':'UNSAT',witness};
+}
+
 const lists=[lowMasks(1),lowMasks(2),lowMasks(3)];
 lists.push(fourMasks(lists[2]));
 const result={catalogues:lists.map((m,i)=>catalogue(i+1,m)),fiveCube:witness(),
@@ -407,6 +477,7 @@ const result={catalogues:lists.map((m,i)=>catalogue(i+1,m)),fiveCube:witness(),
   arbitraryLengthEmptyAxisCycles:Array.from({length:6},(_,i)=>[longEmptyAxisCycle(i+3),longEmptyAxisCycle(i+3,true)]).flat(),
   isolateFreeEmpty:isolateFreeEmptyExample(),
   unrestrictedCone:coneDomainExample(),
-  emptyRungEquality:emptyRungEqualityReplay()};
+  emptyRungEquality:emptyRungEqualityReplay(),
+  connectedEmpty:[4,5].map(n=>connectedWithEmpty(n,100000))};
 verify(result.saturatedEmpty.every(r=>!r.limitReached&&!r.feasible),'complete saturation search');
 console.log(JSON.stringify(result,null,2));

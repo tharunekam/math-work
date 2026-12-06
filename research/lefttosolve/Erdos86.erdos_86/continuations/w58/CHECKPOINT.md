@@ -341,3 +341,12 @@ The degree parameter can be restricted to vertices incident with empty faces. Po
 Every empty-incident vertex of degree at most one has an incident missing edge with no three-edge detour. Combining this with the strict localized degree inequality proves that every ordinarily saturated no-two graph through dimension seven is covered. The earlier bounded Q7 search remains UNKNOWN in its historical receipt. The new conclusion follows from the mathematical argument.
 
 The complete updated replay ran independently in 47.488 seconds and stdout matched the immutable receipt. All prior fields were preserved. It additionally audited 4, 440 and 631,952 low-degree empty-incident vertices in Q2, Q3 and Q4 respectively. Pinned Lean verification remains pending and the root retains one sorry. The audit is `receipts/20261206T0047Z-localized-empty-energy.json`.
+
+
+## 2026-12-06 00:59 UTC · Connected five-cube completion search
+
+The prescribed-empty connected search fully exhausted 52,159 nodes in Q5, just beyond the earlier 50,000-node cap. An explicit-frontier implementation and a recursive implementation independently matched this count. The Q4 control exhausts 95 nodes. A separate leaf normalization gives 9 and 7,099 nodes respectively, corroborating the result.
+
+Thus every spanning connected no-two graph through Q5 is covered. The main replay includes the complete searches, and its entire stdout matched the updated JSON after a 64.170-second execution. Actual Lean verification remains pending. The exact audit is `receipts/20261206T0059Z-connected-q5.json`.
+
+The leaf-normalized Q6 search is currently incomplete and has no theorem outcome. All existing pinned checks continue. Root.lean retains one sorry. Official generation6 heartbeat ba0b1ccb912173efe9e68fef7f619962e7b3fdab remains valid through02:20:43 UTC.

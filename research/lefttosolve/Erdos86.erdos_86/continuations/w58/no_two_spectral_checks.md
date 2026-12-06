@@ -299,3 +299,23 @@ This proof resolves the dimension-seven existence question independently of comp
 The added **signedDegreeAudit** fields cover all 89,287 graphs in the existing complete $Q_1$--$Q_4$ catalogues. For every graph, the replay multiplies the signed adjacency matrix directly, independently constructs the empty-diagonal graph, and checks $A^2=nI+2B$, $Ab=Bt$, the four-corner bound, the exact energy identity, and $b^\mathsf{T}Bb\ge\|b\|_2^2$ with its matching equality condition. For every graph with an empty face, it uses the minimum signed degree on the empty-incident vertices and checks (2) by the squared integer inequality, treating $Q_2$ separately. It also verifies the density inequality directly.
 
 The added **emptyRungEquality** field exhausts all 256 assignments of four rung bits and four translated perimeter bits above an empty base. Exactly 27 satisfy all five permitted-face conditions. Among the six assignments with two rungs, the four adjacent patterns each force a single translated edge, and the two diagonal patterns each force an empty translated face. The **emptyLowDegreeVertices** entries additionally record 4, 440 and 631,952 checked vertices in dimensions two, three and four respectively. At each checked vertex of degree at most one on an empty face, the replay exhibits an incident missing edge with no three-edge detour. All earlier receipt fields remain unchanged. Pinned Lean verification remains pending.
+
+
+## Connected graphs through dimension five
+
+Every spanning connected no-two graph in dimension at most five has one or three retained edges in each square. Dimensions at most three can be checked in the complete catalogue. The added search proves the assertion in dimensions four and five by exhaustive contradiction with a prescribed empty face.
+
+A cube translation and coordinate permutation can take any empty face to the first coordinate square in the encoder. These isometries preserve connectivity and every square's edge count. The search fixes that square's four edge bits to zero and leaves every other bit unknown.
+
+Each node propagates the permitted square totals. It also computes components twice, first using all present or unknown edges and then using only present edges. A disconnected possible-edge graph rejects the node. If a present-edge component has exactly one unknown boundary edge, connectivity forces that edge present. Components are recomputed immediately after this assignment. A component with no possible boundary edge rejects the node. Every such rejection or forced bit is valid for every connected completion.
+
+The remaining unknown edge is branched on both values, in a deterministic order. A completed assignment would be checked again for spanning connectivity, all permitted square totals and the prescribed empty face. The frontier was exhausted in both dimensions.
+
+| Dimension | Nodes | Node cap | Outcome |
+| --- | --- | --- | --- |
+| 4 | 95 | 100,000 | UNSAT |
+| 5 | 52,159 | 100,000 | UNSAT |
+
+Two independently implemented control flows, recursive depth-first search and an explicit saved frontier, returned the same five-dimensional node count and complete exhaustion. A further check uses the localized degree theorem to normalize a leaf on an empty face. It exhausted 9 nodes in dimension four and 7,099 in dimension five. The published replay uses the full prescribed-empty search without this additional reduction.
+
+The **connectedEmpty** receipt field records these completed searches. The complete updated source was rerun and matched the entire JSON receipt byte-for-byte. The result is an executable finite certificate. Pinned Lean verification remains pending.
