@@ -1,32 +1,32 @@
 # Ordinary algebraic support for rational cycles
 
-**Registered step** `wp-hodge-conjecture.R2.H2`. For a smooth projective (X) and (2k<d), the step asks for a rational cycle homologous in (X) to the input, supported on a complex projective algebraic subset of dimension at most (2k). The candidate establishes the following uniform statement in every degree (j). A single algebraic (Y\subseteq X) of dimension at most (j) supports representatives of all ordinary rational (j)-cycles. It also constructs a rational chain in (X) whose boundary is the difference of the cycles.
+**Registered step** `wp-hodge-conjecture.R2.H2`. For a smooth projective variety $X$ and $2k < d$, the step asks for a rational cycle homologous in $X$ to the input, supported on a complex projective algebraic subset of dimension at most $2k$. The candidate establishes the following uniform statement in every degree $j$. A single algebraic $Y\subseteq X$ of dimension at most $j$ supports representatives of all ordinary rational $j$-cycles. It also constructs a rational chain in $X$ whose boundary is the difference of the cycles.
 
-The root Hodge conjecture asks for dimension at most (k) for degree (2k) classes with vanishing off-diagonal periods. That sharper support bound remains open in this work.
+The root Hodge conjecture asks for dimension at most $k$ for degree $2k$ classes with vanishing off-diagonal periods. That sharper support bound remains open in this work.
 
 ## From a cycle to finitely many nearest-point simplices
 
-Represent a projective point by its normalized complex projector matrix. Trace one and polynomial column identities recognize these projectors in real matrix coordinates. Homogeneous equations for (X) can be tested on its columns. The Hilbert basis theorem gives a finite real polynomial system defining exactly (X).
+Represent a projective point by its normalized complex projector matrix. Trace one and polynomial column identities recognize these projectors in real matrix coordinates. Homogeneous equations for $X$ can be tested on its columns. The Hilbert basis theorem gives a finite real polynomial system defining exactly $X$.
 
 Smooth embedded charts and compactness give a smooth neighborhood retraction. At a nearest point, differentiating squared distance annihilates the tangential first-order term. A uniform quadratic remainder then gives uniqueness and a two-Lipschitz estimate on a smaller tube.
 
-Choose a finite net in (X). Subdivide a finite input cycle until each simplex is small enough. Round its vertices to the net, interpolate the new vertices affinely, and take nearest points. The interpolation stays in the tube. The prism construction gives an explicit filling in (X). Each simplex left in the resulting cycle is determined by an ordered tuple of net vertices. Only finitely many such tuples occur in a fixed degree.
+Choose a finite net in $X$. Subdivide a finite input cycle until each simplex is small enough. Round its vertices to the net, interpolate the new vertices affinely, and take nearest points. The interpolation stays in the tube. The prism construction gives an explicit filling in $X$. Each simplex left in the resulting cycle is determined by an ordered tuple of net vertices. Only finitely many such tuples occur in a fixed degree.
 
 ## From each simplex to a projective algebraic support
 
-Fix one surviving simplex (s), one column of its projector matrix, and (j+2) chosen real or imaginary entries of that column. Multiply the entries by an arbitrary real scalar. The resulting subset of real (j+2)-space has two descriptions.
+Fix one surviving simplex $s$, one column of its projector matrix, and $j+2$ chosen real or imaginary entries of that column. Multiply the entries by an arbitrary real scalar. The resulting subset of real $j+2$-space has two descriptions.
 
 - It is the coordinate projection of a real polynomial formula. The variables are barycentric simplex coordinates, the entries of a candidate projector, and the scalar. A universally quantified competitor expresses minimization of squared Euclidean distance over the entire real zero set. Real quantifier elimination gives a finite sign description. The proof uses Astrio Labs' attributed real-closed-field development, with arbitrary real coefficients supplied through free parameters.
-- It has Hausdorff dimension at most (j+1). The affine query uses (j) independent real coordinates. Adjoining one scalar gives (j+1). The nearest-point estimate controls the map on the query range. Extracting and scaling matrix entries is smooth, so its image still has Hausdorff dimension at most (j+1).
+- It has Hausdorff dimension at most $j+1$. The affine query uses $j$ independent real coordinates. Adjoining one scalar gives $j+1$. The nearest-point estimate controls the map on the query range. Extracting and scaling matrix entries is smooth, so its image still has Hausdorff dimension at most $j+1$.
 
 The projected set therefore has empty interior. At a point where every nonzero polynomial in the sign description stays nonzero, all signs are locally constant. Such a point of the set would lie in its interior. The product of the nonzero tests thus gives a nonzero polynomial vanishing throughout the set.
 
 At each parameter choose a nonzero column to recover the projective point. For a fixed coordinate tuple, multiply the relations over the finitely many possible columns. The resulting relation works for every parameter, even where the choice of column changes.
 
-The complex cone coordinate algebra embeds into the complex algebra generated by the real-scaled real and imaginary entries. Evaluation on real scales detects every polynomial in the complex scaling variable. The relations on every (j+2) generators bound the transcendence degree by (j+1), including when the coordinate algebra has multiple components. Noether normalization bounds the cone vertex height. The homogeneous hyperplane criterion gives the registered projective dimension bound (j). Taking the finite union of the supports of all surviving words gives (Y).
+The complex cone coordinate algebra embeds into the complex algebra generated by the real-scaled real and imaginary entries. Evaluation on real scales detects every polynomial in the complex scaling variable. The relations on every $j+2$ generators bound the transcendence degree by $j+1$, including when the coordinate algebra has multiple components. Noether normalization bounds the cone vertex height. The homogeneous hyperplane criterion gives the registered projective dimension bound $j$. Taking the finite union of the supports of all surviving words gives (Y).
 
 ## Reproduction and current status
 
-The source endpoint is `W863OrdinarySupport.registered` and its type is `OMA.R_wp_hodge_conjecture_R2.H2`. The assembler retains the canonical R2 import, four attributed projector lemmas from R1, and the real-quantifier-elimination license and notice. The exact source identities, stock size limit and content digest are in [the assembly record](receipts/ordinary-stock-assembly.json).
+The source endpoint is `W863OrdinarySupport.registered` and its type is `OMA.R_wp_hodge_conjecture_R2.H2`. The assembler retains the canonical R2 import, four attributed projector lemmas from R1, and the real-quantifier-elimination license and notice. [Canonical reduction](https://github.com/lefttosolve2/open-math-agents/blob/0281fef4f7e05d7174d6a5e12872b1117cc1d402/reductions/wp-hodge-conjecture.R2.lean) · [Lean endpoint](W863OrdinarySupport.lean) The exact source identities, stock size limit and content digest are in [the assembly record](receipts/ordinary-stock-assembly.json).
 
 The pinned kernel and stock checker must accept the assembled file before publication. The assembly record documents the bytes and source-level checks. It carries no kernel verdict.
