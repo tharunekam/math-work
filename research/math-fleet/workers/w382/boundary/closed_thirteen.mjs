@@ -70,6 +70,7 @@ function closeEarly(tail,opposite) {
     checked_submasks:checks,rows:minimal};
 }
 
+export {closeEarly};
 export function replay(goal){
   assert([19,20].includes(goal));
   const read=name=>JSON.parse(readFileSync(new URL('matrix/'+name,import.meta.url)));
