@@ -7,7 +7,7 @@ import { verifyReasons, terminalDeletion } from "./audit_capacity_trails.mjs";
 import { automaticReasonsJS } from "./physical_capacity_case.mjs";
 import { materialize, physicalGuards, literalTable } from "./physical_deletion_case.mjs";
 
-function freshOrSplit(input,span=7,maxSteps=210) {
+function freshOrSplit(input,span=7,maxSteps=210,bound=21) {
   const ht=input.slice(),steps=[];
   const size=bits=>{let s=0;for(let m=bits;m;m&=m-1)s++;return s;};
   for(let round=0;round<=maxSteps;round++) {
@@ -15,7 +15,7 @@ function freshOrSplit(input,span=7,maxSteps=210) {
       const terminal=findDeletion(ht,5);
       if(terminal)return {...terminal,steps};
     }
-    const n=ht.length,all=(1<<n)-1,fresh=21-n;
+    const n=ht.length,all=(1<<n)-1,fresh=bound-n;
     const degree=ht.map(size);let high=0,saturated=0;
     for(let v=0;v<n;v++)if(degree[v]>=4)high|=1<<v;
     for(let v=0;v<n;v++)if(v<2&&degree[v]===2||degree[v]===3&&(ht[v]&(3|high)))saturated|=1<<v;
@@ -52,10 +52,10 @@ function freshOrSplit(input,span=7,maxSteps=210) {
   throw Error("unreachable constraint search");
 }
 
-function freshSplit(host,span,depth,width) {
+function freshSplit(host,span,depth,width,bound) {
   const cut=findDeletion(host,5);
   if(cut)return {...cut,steps:[]};
-  const proof=freshOrSplit(host,span,210);
+  const proof=freshOrSplit(host,span,210,bound);
   if(!proof||proof.kind!=="undecided")return proof;
   if(!depth)return null;
   const {x,mask}=proof.split;
@@ -64,14 +64,14 @@ function freshSplit(host,span,depth,width) {
   for(let m=mask;m;m&=m-1) {
     const y=31-Math.clz32(m&-m), g=proof.host.slice();
     g[x]|=1<<y;g[y]|=1<<x;
-    const result=freshSplit(g,span,depth-1,width);
+    const result=freshSplit(g,span,depth-1,width,bound);
     if(!result)return null;
     branches.push([y,result]);
   }
   if(proof.split.includeFresh) {
     const g=proof.host.slice(), y=g.length;
     g.push(1<<x);g[x]|=1<<y;
-    const result=freshSplit(g,span,depth-1,width);
+    const result=freshSplit(g,span,depth-1,width,bound);
     if(!result)return null;
     branches.push([y,result]);
   }
@@ -146,15 +146,16 @@ function encodeGrowth(row,remap) {
   return BigInt(tag)+8n*data;
 }
 
-export function traceGrowth(original,distance,depth=3,width=4) {
+export function traceGrowth(original,distance,depth=3,width=4,bound=21) {
   const edges=[],orders=[],branches=[],records=[], all=[null], index=new Map();
   const intern=row=>{const key=JSON.stringify(row);let id=index.get(key);if(!id){id=all.length;index.set(key,id);all.push(row);}return id;};
   let neighbor=-1;
   const census=auditSubset(original,distance,{sharedLayers:true,
-    onExtension(i,g,j){neighbor=j;branches[i]=(branches[i]??0)+1;},
+    onExtension(i,g,j){neighbor=j;if(g.length<=bound)branches[i]=(branches[i]??0)+1;},
     onState(i,n){orders[i]=n;},
     onReference(i,child,n,host){
-      const advice=freshSplit(host,15,depth,width);
+      if(n>bound)return;
+      const advice=freshSplit(host,15,depth,width,bound);
       if(!advice){(edges[i]??=[]).push([child,n]);return;}
       const idx=compileGrowth(host,advice,intern);
       (records[i]??=[]).push([neighbor,idx]);
@@ -176,11 +177,11 @@ export function traceGrowth(original,distance,depth=3,width=4) {
       words.push(remap[id]);const tag=all[id][0];kinds[tag===0?"high":tag===1?"deletion":"propagation"]++;
     }masks.push(mask);
   }
-  return {root,rows,edges,orders,masks,starts,words,bank,kinds,tags,depth,width,
+  return {root,rows,edges,orders,masks,starts,words,bank,kinds,tags,depth,width,bound,
     fuel:Math.max(...heights),extensions:rows.reduce((v,i)=>v+branches[i],0)};
 }
 
-function validateGrowth(bank,host,entry,fuel,counts) {
+function validateGrowth(bank,host,entry,fuel,counts,bound) {
   const n=host.length;
   if(fuel<=0||!entry||entry>=bank.length)throw Error("unresolved advice");
   const word=bank[entry],tag=Number(word&7n),r=word>>3n;
@@ -189,14 +190,14 @@ function validateGrowth(bank,host,entry,fuel,counts) {
   if(tag===0){if(x>=n||y>=n||!((host[x]>>>y)&1)||cardinal(host[x])<4||cardinal(host[y])<4)throw Error("invalid high edge");return "adjacent_high";}
   if(tag===1){if(r>>42n||terminalDeletion(host,Number(r&2097151n)).marked!==Number(r>>21n))throw Error("invalid deletion");return "proper_deletion";}
   if(x>=n)throw Error("invalid pivot");
-  const possible=verifyReasons(host,x,automaticReasonsJS(host,x)),required=x<2?2:3,named=cardinal(possible),fresh=21-n;
+  const possible=verifyReasons(host,x,automaticReasonsJS(host,x)),required=x<2?2:3,named=cardinal(possible),fresh=bound-n;
   if(tag===2){if(named+fresh>=required)throw Error("unproven capacity shortage");}
   else if(tag===3){
     if(y>=n||cardinal(possible&~(1<<y))+fresh>=required)throw Error("unproven forced neighbor");
-    validateGrowth(bank,addNamedEdge(host,x,y),Number(r>>10n),fuel-1,counts);
+    validateGrowth(bank,addNamedEdge(host,x,y),Number(r>>10n),fuel-1,counts,bound);
   }else if(tag===4){
     if(!fresh||named>=required)throw Error("unproven fresh neighbor");
-    validateGrowth(bank,addNamedEdge(host,x,n),Number(r>>5n),fuel-1,counts);
+    validateGrowth(bank,addNamedEdge(host,x,n),Number(r>>5n),fuel-1,counts,bound);
   }else if(tag===5||tag===6){
     const needFresh=tag===6 && fresh>0;
     if(cardinal(host[x])+(tag===5?fresh:0)>=required)throw Error("false partition premise");
@@ -205,7 +206,7 @@ function validateGrowth(bank,host,entry,fuel,counts) {
     if(missing!==presence)throw Error("branch omits an admissible neighbor");
     let refs=r>>27n;
     for(let m=missing;m;m&=m-1){const y=31-Math.clz32(m&-m);
-      validateGrowth(bank,addNamedEdge(host,x,y),Number(refs&1048575n),fuel-1,counts);refs>>=20n;}
+      validateGrowth(bank,addNamedEdge(host,x,y),Number(refs&1048575n),fuel-1,counts,bound);refs>>=20n;}
     if(refs)throw Error("trailing child address");
   }else throw Error("invalid opcode");
   return "degree_propagation";
@@ -293,14 +294,14 @@ function growthTable(trace) {
     .replace("let word := guardWord (firstGuard row + before neighbors j)\n      (word % 4194304,word / 4194304)","guardWord (firstGuard row + before neighbors j)");
 }
 
-export function materializeGrowth(original,explicit,distance,depth=3,width=4) {
-  const trace=groupGrowthBank(traceGrowth(original,distance,depth,width)),counts=Array(7).fill(0);
+export function materializeGrowth(original,explicit,distance,depth=3,width=4,bound=21) {
+  const trace=groupGrowthBank(traceGrowth(original,distance,depth,width,bound)),counts=Array(7).fill(0);
   const exclusionCheck=(i,j,host)=>{const m=trace.masks[i];return ((m>>>j)&1)?
-    validateGrowth(trace.bank,host,trace.words[trace.starts[i]+cardinal(m&((1<<j)-1))],trace.fuel,counts):null;};
+    validateGrowth(trace.bank,host,trace.words[trace.starts[i]+cardinal(m&((1<<j)-1))],trace.fuel,counts,bound):null;};
   const output=materialize(original,explicit,distance,trace,{exclusionCheck,guardTable:growthTable(trace)});
-  const advice="growthGuard programs growthWord "+trace.fuel+" 21";
+  const advice="growthGuard programs growthWord "+trace.fuel+" "+bound;
   output.source=output.source.replace("import DeletionSearch","import GrowthSearch")
-    .replaceAll("PhysicalDistance"+distance,"GrowthDistance"+distance)
+    .replaceAll("PhysicalDistance"+distance,(bound===21?"GrowthDistance":"GrowthOrder"+bound+"Distance")+distance)
     .replaceAll("deletionGuard cuts",advice)
     .replaceAll("deletion_search_conclude","growth_search_conclude")
     .replaceAll("independent smaller cuts db","independent smaller programs growthWord "+trace.fuel+" db");
@@ -311,13 +312,13 @@ export function materializeGrowth(original,explicit,distance,depth=3,width=4) {
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
-  const [, ,originalFile,explicitFile,manifestFile,dArg,destination]=process.argv, d=Number(dArg);
-  if(!Number.isInteger(d)||d<2||d>9||!destination)throw Error("expected original, explicit, manifest, distance and destination");
+  const [, ,originalFile,explicitFile,manifestFile,dArg,destination,capArg]=process.argv, d=Number(dArg),bound=Number(capArg??21);
+  if(!Number.isInteger(d)||d<2||d>9||!Number.isInteger(bound)||bound<d+1||bound>21||!destination)throw Error("expected original, explicit, manifest, distance and destination");
   const original=readFileSync(originalFile,"utf8"),explicit=readFileSync(explicitFile,"utf8"),manifest=JSON.parse(readFileSync(manifestFile,"utf8"));
   const digest=s=>createHash("sha256").update(s,"utf8").digest("hex");
   if(digest(original)!==manifest.numerical_sources.find(x=>x.distance===d).original_sha256 ||
      digest(explicit)!==manifest.targets.find(x=>x.distance===d).sha256)throw Error("original source differs");
-  const output=materializeGrowth(original,explicit,d);
+  const output=materializeGrowth(original,explicit,d,3,4,bound);
   writeFileSync(destination,output.source,"utf8");
   console.log(JSON.stringify({distance:d,source_bytes:Buffer.byteLength(output.source),source_sha256:digest(output.source),...output.evidence}));
 }

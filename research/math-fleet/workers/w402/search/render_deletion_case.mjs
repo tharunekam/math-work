@@ -92,7 +92,8 @@ function table(name, values, width) {
 }
 
 export function renderDeletion(explicit, distance, trace) {
-  const candidate=project(explicit,distance,21,trace);
+  const cap=trace.bound??21;
+  const candidate=project(explicit,distance,cap,trace);
   if(candidate.rows!==trace.rows.length)throw Error("projection disagrees with independent graph traversal");
   const advice=table("guardMask",trace.masks,22)+table("guardStart",trace.starts,Math.max(1,Math.ceil(Math.log2(trace.words.length+1))))+
     table("guardWord",trace.words,43)+
@@ -111,7 +112,7 @@ export function renderDeletion(explicit, distance, trace) {
   }
   let s=candidate.source;
   s=once(s,"import ExplicitGraphCore","import DeletionSearch");
-  s=s.replaceAll("Order21Distance"+distance,"DeletionDistance"+distance);
+  s=s.replaceAll("Order"+cap+"Distance"+distance,"DeletionDistance"+distance);
   s=once(s,"private def guard (i j k : ℕ) (E : EdgeList) : Bool := localOK",
     advice+"private def guard (i j k : ℕ) (E : EdgeList) : Bool := deletionGuard cuts i j k E || localOK");
   s=once(s,"pairedRow db mask ","enhancedPairedRow (deletionGuard cuts) db mask ");

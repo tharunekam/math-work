@@ -63,19 +63,20 @@ function changedReferences(row,oldIndex,newIndex,inverse,guardMask) {
   return concatenate(fields);
 }
 
-function getRows(original,distance) {
+function getRows(original,distance,cap=21) {
   const data=[];
   auditSubset(original,distance,{sharedLayers:true,
     onRowInput(i,row) {data[i]={...row,references:[]};},
-    onReferenceCode(i,j,child,start,end) {data[i].references.push([j,child,start,end]);},
-    onResidualEnd(i,end) {data[i].length=end;}
+    onNeighborStart(i,j,start) {if(cap<21 && j===cap && data[i].n===cap)data[i].stopAt=start;},
+    onReferenceCode(i,j,child,start,end) {if(j<cap)data[i].references.push([j,child,start,end]);},
+    onResidualEnd(i,end) {data[i].length=data[i].stopAt??end;}
   });
   return data;
 }
 
 /** Independently recompute all graph masks, pivot exclusions and relative child addresses. */
 export function physicalRows(original,distance,trace) {
-  const old=getRows(original,distance), active=trace.rows;
+  const old=getRows(original,distance,trace.bound??21), active=trace.rows;
   const inverse=Array(old.length).fill(-1);
   active.forEach((i,j)=>inverse[i]=j);
   const words=[],bases=[];
@@ -169,7 +170,7 @@ function expandedEncoding(row) {
 
 export function auditPhysical(original,distance,trace,physical,exclusionCheck) {
   const {words,bases}=physical;
-  const old=getRows(original,distance);
+  const old=getRows(original,distance,trace.bound??21);
   const banks=[];
   for(let i=0;i<words.length;i++) {
     const group=Math.floor(i/32), r=readPhysical(words[i],bases[group]);
@@ -183,7 +184,7 @@ export function auditPhysical(original,distance,trace,physical,exclusionCheck) {
     "private def bases : Array ℕ := #["+bases.map(b=>"0x"+b.toString(16)).join(",")+"]\n"+
     "local_search_conclude (total := "+total+") (root := "+(total-1)+")\n"+
     "near db witness ["+Array.from({length:distance+1},(_,v)=>v).join(",")+"]\n";
-  const result=auditLean(probe,{banks,rankless:true,automatic:distance===4,sharedLayers:true,
+  const result=auditLean(probe,{banks,ambientCap:trace.bound??21,rankless:true,automatic:distance===4,sharedLayers:true,
     checkDeletionHint:exclusionCheck ?? ((i,j,host)=>checkHint(trace,i,j,host))});
   if(result.rows!==total || result.branch_witnesses!==trace.extensions ||
     (result.witnesses.adjacent_high??0)!==trace.kinds.high ||
@@ -268,10 +269,11 @@ export function materialize(original,explicit,distance,trace,options={}) {
   }
   replaceBetween("private def blockSizes","private def fields",physicalTables(physical.words,physical.bases));
   source=source.replace("  let i := originalIndex i\n","");
+  const cap=trace.bound??21;
   const decoder=distance===4?"sharedAutomaticActions":"sharedRanklessActions";
-  const old="("+decoder+" (originalIndex i) r.pivot r.neighborhoods r.matrix r.seen (r.order+(if r.order < 21 then 1 else 0)) r.residual).map (fun entry => (remap entry.1, entry.2))";
+  const old="("+decoder+" (originalIndex i) r.pivot r.neighborhoods r.matrix r.seen (r.order+(if r.order < "+cap+" then 1 else 0)) r.residual).map (fun entry => (remap entry.1, entry.2))";
   if(source.split(old).length!==2)throw Error("missing original row address");
-  source=source.replace(old,decoder+" i r.pivot r.neighborhoods r.matrix r.seen (r.order+(if r.order < 21 then 1 else 0)) r.residual");
+  source=source.replace(old,decoder+" i r.pivot r.neighborhoods r.matrix r.seen (r.order+(if r.order < "+cap+" then 1 else 0)) r.residual");
   replaceBetween("private def guardMaskData","private def guard (",options.guardTable ?? physicalGuards(trace));
   source=source.replaceAll("DeletionDistance"+distance,"PhysicalDistance"+distance);
   if(source.includes("originalIndex")||source.includes("targetIndex")||source.includes("remap"))throw Error("old addressing survived");

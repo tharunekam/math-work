@@ -279,8 +279,10 @@ export function auditLean(source, supplied = {}) {
     const index = supplied.countEdgeComparisons ? Array.from({length:n},()=>Array(n).fill(0)) : null;
     if (index) edges.forEach(([u,v],k)=>{index[v][u]=k+1;});
     const validWalk=(host,path)=>path.every(x=>nat(x,0,host.length))&&path.slice(1).every((v,k)=>{if(measure)measure(path[k],v);return (host[path[k]]>>v)&1;});
-    listVisits.sequential+=n+(n<21?1:0);
-    for(let j=0;j<n+(n<21?1:0);j++) {
+    const ambientCap=supplied.ambientCap??21;
+    listVisits.sequential+=n+(n<ambientCap?1:0);
+    for(let j=0;j<n+(n<ambientCap?1:0);j++) {
+      supplied.onNeighborStart?.(i,j,consumed-residualStart);
       currentNeighbor=j;
       if(j===p||seen.includes(j))continue;
       if(index) measure=(u,v)=>{const len=edges.length+1,forward=index[u]?.[v]??0,reverse=index[v]?.[u]??0;let count;if(u===p&&v===j)count=1;else if(forward)count=1+forward;else if(v===p&&u===j)count=len+1;else if(reverse)count=len+1+reverse;else throw Error("absent measured edge");checkedPairs++;comparisons+=count;};
