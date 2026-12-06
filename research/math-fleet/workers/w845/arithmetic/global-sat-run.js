@@ -1,7 +1,7 @@
 "use strict";
 
 const fs = require("node:fs");
-const path = require("node:path");
+const {loadSolver} = require("./load-minisat");
 const { buildProblem } = require("./global-coefficient-sat");
 
 const [horizonText, widthText, frozenText, signingFile] = process.argv.slice(2);
@@ -12,17 +12,9 @@ const horizon = Number(horizonText);
 const width = Number(widthText);
 const fixedThrough = frozenText === undefined ? -1 : Number(frozenText);
 const rows = signingFile === undefined ? undefined : JSON.parse(fs.readFileSync(signingFile, "utf8")).rows;
-const source = fs.readFileSync(path.join(__dirname, "vendor", "minisolvers.js"), "utf8");
-const memoryDefault = "var I=i.INITIAL_MEMORY||16777216;";
-if (source.split(memoryDefault).length !== 3) throw Error("Unexpected pinned solver memory configuration");
-const configured = source.split(memoryDefault).join("var I=i.INITIAL_MEMORY||134217728;");
-const api = {};
-new Function("exports", "module", "require", "process", "console", configured)(
-  api, { exports: api }, () => { throw Error("External module loading is disabled"); },
-  undefined, { log() {}, warn() {}, error() {} }
-);
+const Solver = loadSolver();
 const started = Date.now();
-const problem = buildProblem(api.MinisatSolver, { horizon, width, fixedThrough, rows });
+const problem = buildProblem(Solver, { horizon, width, fixedThrough, rows });
 const built = Date.now();
 const satisfiable = problem.solver.solve();
 const finished = Date.now();
