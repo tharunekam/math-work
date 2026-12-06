@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Focus on high intrinsic associator degree (not raw graph degree) or partial suppression; Cayley gauge cannot improve compatible splits. Explore structural constraints of associator under full suppression or a dimension-raising recurrence. Check hosted correction and new helper receipts.",
+  "next_work": "Full suppression now also requires high homogeneous-partition complexity / high gauge-minimized binary adjacency rank; seek a nonlinear construction escaping BOTH rank and degree restrictions or an obstruction to unrestricted rank, or use quantitative partial suppression to control large mixed splits. Check pending hosted receipts. No root solution yet.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -100,7 +100,16 @@
       "conclusion": "failure; actual job 145785618839 timed out at classify33 whnf heartbeat limit",
       "repair_commit": "394dcec94a9c4d78f594ba9801c826c5428081fd",
       "repair_run": 47592177322,
-      "repair_status": "queued"
+      "repair_status": "completed success",
+      "repair_receipt": {
+        "run": 47592177322,
+        "job": 145900842167,
+        "conclusion": "success",
+        "head_sha": "394dcec94a9c4d78f594ba9801c826c5428081fd",
+        "artifact_id": 15973590429,
+        "artifact_digest": "sha256:04c0148e82de51b98536b15a2d658c2d1875585c338e7252e35532f932914eae",
+        "scope": "Hosted helper run and artifact metadata verified; no official root checker; individual declaration log not independently read."
+      }
     }
   },
   "minimal_odd_circuit_research": {
@@ -415,5 +424,25 @@
     "proof_commit": "84ba3c1df6c2667974ab1b9b9afa497080ddaa06",
     "hosted_run": 47610779238,
     "hosted_status": "queued"
+  },
+  "partition_rank": {
+    "proof": "research/math-fleet/workers/w163/affine/partition-rank/PARTITION_RANK.md",
+    "result": "Degree-free all-anchor suppression requires N≤(s−1)M^(s−1) for every partition into M switch-homogeneous graph parts (variable signs allowed), s=2^ceil(log2 k). Consequently m≤(r/2)(s−1)+log2(s−1) for the minimum binary adjacency rank modulo vertex switches and simultaneous Cayley gauges. Both quantitative robust surviving-plane bounds proved for arbitrary ε edge perturbations.",
+    "audit": {
+      "cases": 64,
+      "rankChecks": 64,
+      "switchChecks": 704,
+      "factorChecks": 24354,
+      "cubes": 1195008,
+      "independentCubes": 711648,
+      "homogeneousCubes": 178224,
+      "partitionBounds": 64,
+      "rankBoundChecks": 12,
+      "robustChecks": 23,
+      "positiveRobustChecks": 5,
+      "variableSignCases": 32
+    },
+    "lean_status": "Six local Boolean helper candidates, hosted verification pending; geometric/cube-counting argument analytic only; no stock root checker.",
+    "prior_method": "Standard Gowers cube-density argument and symplectic alternating form factorization; no external novelty claim."
   }
 }
