@@ -17,7 +17,7 @@ env:
 jobs:
   audit:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
-    runs-on: windows-latest
+    runs-on: windows-2025
     timeout-minutes: 35
     permissions:
       actions: read
@@ -40,7 +40,7 @@ jobs:
   objects:
     if: always() && needs.audit.result != 'cancelled' && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
     needs: audit
-    runs-on: windows-latest
+    runs-on: windows-2025
     timeout-minutes: 35
     permissions:
       actions: read

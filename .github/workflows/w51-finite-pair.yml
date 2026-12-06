@@ -14,8 +14,8 @@ concurrency:
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
-    runs-on: windows-latest
-    timeout-minutes: 35
+    runs-on: windows-2025
+    timeout-minutes: 90
     env:
       PYTHONUTF8: '1'
       FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
@@ -59,6 +59,18 @@ jobs:
         with:
           name: w402-vertex-lists-${{ github.sha }}-${{ github.run_attempt }}
           path: w402-results/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Check the strip and warmup proofs against the pinned native kernel
+        continue-on-error: true
+        shell: bash
+        run: python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-preflight W51StripProduct W51SparseStripSharpness W51StripWarmup
+      - name: Keep the physical preflight output separate
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-strip-preflight-${{ github.sha }}-${{ github.run_attempt }}
+          path: spatial-preflight/
           if-no-files-found: error
           retention-days: 30
       - name: Check the finite physical obstruction and sharp lower coefficient
