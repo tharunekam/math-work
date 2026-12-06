@@ -1,0 +1,66 @@
+name: Recover the first Lean diagnostics from the completed finite43 memory profile
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths: [.github/workflows/w406-read-profile-output.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Verify the original archive and preserve the raw diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15991674396/zip > profile.zip
+          echo "e7a18386e2f5a5beb8382f5b6507b5dbf8f288a2800c1b0b9e1050f057545bf0  profile.zip" | sha256sum --check
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, re, subprocess, time, zipfile
+          archive = zipfile.ZipFile("profile.zip")
+          assert archive.testzip() is None
+          log = archive.read("private-profile.log")
+          diagnosis = json.loads(archive.read("diagnosis.json"))
+          markers = sorted(row["source_line"] for row in json.loads(archive.read("markers.json")))
+          messages = []
+          partial = []
+          for number, line in enumerate(log.decode("utf-8", errors="replace").splitlines(), 1):
+              try:
+                  entry = json.loads(line)
+              except ValueError:
+                  partial.append({"record": number, "text": line})
+                  continue
+              instrumented = entry.get("pos", {}).get("line")
+              if instrumented:
+                  added = 0
+                  for source_line in markers:
+                      if source_line + added + 5 > instrumented:
+                          break
+                      added += 5
+                  entry["original_line"] = instrumented - added
+              messages.append(entry)
+          record = {"profile_run": 47646080334, "original_artifact": 15991674396,
+                    "artifact_sha256": hashlib.sha256(pathlib.Path("profile.zip").read_bytes()).hexdigest(),
+                    "proof": diagnosis["input"], "raw_log_sha256": hashlib.sha256(log).hexdigest(),
+                    "errors": [m for m in messages if m.get("severity") == "error"],
+                    "diagnostics": messages, "partial_lines": partial}
+          print(json.dumps(record["errors"], ensure_ascii=False), flush=True)
+          def archive_file(filename, data):
+              endpoint = "repos/tharunekam/math-work/contents/research/math-fleet/workers/w406/positive/memory-profile/archive-47646080334/" + filename
+              body = {"branch": "research/math-fleet/w406", "message": "Erdos1052 preserve original profile " + filename + " [skip ci]",
+                      "content": base64.b64encode(data).decode()}
+              expected = hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+              for attempt in range(8):
+                  result = subprocess.run(["gh","api","-X","PUT",endpoint,"--input","-"], input=json.dumps(body), text=True, capture_output=True)
+                  if not result.returncode: return
+                  got = subprocess.run(["gh","api",endpoint+"?ref=research/math-fleet/w406","--jq",".sha"],capture_output=True,text=True)
+                  if not got.returncode and got.stdout.strip() == expected: return
+                  time.sleep(min(10, 1+attempt))
+              raise RuntimeError(result.stderr)
+          archive_file("private-profile.log", log)
+          archive_file("source-diagnostics.json", (json.dumps(record,ensure_ascii=False,indent=2)+"\n").encode())
+          PY
