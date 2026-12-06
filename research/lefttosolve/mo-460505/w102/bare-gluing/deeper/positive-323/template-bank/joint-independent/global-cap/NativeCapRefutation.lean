@@ -13,7 +13,7 @@ def Fits {ι : Type u} {α : Type v} (C : ι → α → ι → α → Prop)
 
 def arc {ι : Type u} {α : Type v} (C : ι → α → ι → α → Prop)
     (D : Domain ι α) (i j : ι) : Domain ι α :=
-  fun k a => D k a ∧ (k = i → ∃ b, D j b ∧ C k a j b)
+  fun k a => D k a ∧ (k = i → Exists (fun b => D j b ∧ C k a j b))
 
 def pin {ι : Type u} {α : Type v} (D : Domain ι α) (i : ι) (a : α) : Domain ι α :=
   fun k b => D k b ∧ (k = i → b = a)
