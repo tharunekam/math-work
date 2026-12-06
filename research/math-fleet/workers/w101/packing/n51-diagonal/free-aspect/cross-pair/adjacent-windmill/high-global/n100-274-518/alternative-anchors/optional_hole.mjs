@@ -2,8 +2,9 @@
  * determines which labels are mandatory here. Each complete vertical schedule
  * is reconstructed in two dimensions before its inventory is passed on.
  */
-export function optionalHole(size, other, word,{limit=50000,solutionLimit=Infinity,onPhysical=()=>false}={}){
- const [W,H]=size.slice().sort((a,b)=>a-b),[U,V]=other.slice().sort((a,b)=>a-b);
+export function optionalHole(size, other, word,{limit=50000,solutionLimit=Infinity,onPhysical=()=>false,swapAxes=false}={}){
+ const ordered=size.slice().sort((a,b)=>a-b);if(swapAxes)ordered.reverse();
+ const [W,H]=ordered,[U,V]=other.slice().sort((a,b)=>a-b);
  const supplied=BigInt('0x'+word),items=[];let required=0n,all=0n;
  for(let t=supplied;t;t&=t-1n){const raw=t&-t,k=raw.toString(2).length;
    const here=k<=W&&k+1<=H,there=k<=U&&k+1<=V;
