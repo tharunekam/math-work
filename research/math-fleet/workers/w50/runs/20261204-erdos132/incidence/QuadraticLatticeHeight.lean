@@ -80,7 +80,7 @@ theorem eventually_many (c : ℕ) (hc : 0<c) (D m : ℕ) : ∃ N : ℕ, ∀ A : 
   have bound := height_count c A site label model D height P eligible (by omega) (by omega)
   rw [size] at bound
   by_contra! few
-  have scaled := Nat.mul_le_mul_left D (show (rareDistances A).card≤m-1 by omega)
+  have scaled := Nat.mul_le_mul_left D (show (rareDistances A).card≤ m-1 by omega)
   omega
 
 /-- A real similarity factor supplies the integer norm model by taking a

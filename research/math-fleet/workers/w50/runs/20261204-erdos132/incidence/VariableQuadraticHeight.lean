@@ -24,7 +24,7 @@ theorem of_size (A : Finset Plane) (c D m : ℕ) (hc : 0<c)
     P eligible two (budget.trans_lt size)
   rw [number] at enough
   by_contra! few
-  have scale := Nat.mul_le_mul_left (2*D+1) (show (rareDistances A).card≤m-1 by omega)
+  have scale := Nat.mul_le_mul_left (2*D+1) (show (rareDistances A).card≤ m-1 by omega)
   omega
 
 /-- Subpolynomial growth means that every fixed power of four times the

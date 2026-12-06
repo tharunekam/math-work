@@ -75,7 +75,7 @@ theorem eventually_many (D m : ℕ) : ∃ N : ℕ, ∀ A : Finset Plane, N≤A.c
   have bound := height_count A site label model D height P eligible (by omega) (by omega)
   rw [size] at bound
   by_contra! few
-  have scaled := Nat.mul_le_mul_left D (show (rareDistances A).card≤m-1 by omega)
+  have scaled := Nat.mul_le_mul_left D (show (rareDistances A).card≤ m-1 by omega)
   omega
 
 /-- A real similarity factor supplies the integer norm model by taking a
