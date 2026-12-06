@@ -157,19 +157,19 @@ for case in cases:
     lines.extend([f"theorem upper{w} {{s : Nat → Bool}} (free : Free s 90)",
         f"    (origin : mask s 0 45 = {w}) : count s 0 90 ≤ 40 := by",
         f"  have size : count s 0 45 = {p} := ExactPrefix.count_from_mask origin (by decide +kernel)",
-        f"  have actual : allowed (mask s 0 45) = {a} := by rw [origin]; decide +kernel",
-        f"  have front : GroupedMask.Local 22 (allowed (mask s 0 45)) {target-lower} := by",
+        f"  have actual : Erdos142Interval90.Boundary.allowed (mask s 0 45) = {a} := by rw [origin]; decide +kernel",
+        f"  have front : GroupedMask.Local 22 (Erdos142Interval90.Boundary.allowed (mask s 0 45)) {target-lower} := by",
         "    rw [actual]", "    exact ExactPrefix.verify_sound (by decide +kernel : "
         f"ExactPrefix.verify 22 22 {a} {target-lower} = true)",
         f"  have layers (n : Nat) (lo : {lower} ≤ n) (hi : n ≤ 14) :",
-        f"      Layer n (allowed (mask s 0 45)) ({target}-n-1) := by",
+        f"      Layer n (Erdos142Interval90.Boundary.allowed (mask s 0 45)) ({target}-n-1) := by",
         "    rw [actual]",
         "    have cases : "+" ∨ ".join(f"n = {n}" for n in range(lower,15))+" := by omega",
         "    rcases cases with "+" | ".join("rfl" for _ in range(lower,15))])
     lines.extend(f"    · exact DenseTail{n}.layer{w}" for n in range(lower,15))
     lines.extend([f"  have sharp := layered_bound (threshold := {target}) (lower := {lower}) "
         f"(frontMax := {target-lower}) ForwardCap45.all (by decide +kernel) free (by decide) (by decide) front layers",
-        "  omega",""])
+        "  rw [size] at sharp", "  omega",""])
     exports.append(("DenseTailPhysical",ns+".Physical.upper"+str(w)))
 kernel("DenseTailPhysical",modules,ns+".Physical",lines)
 receipt={"worker":os.environ["GITHUB_SHA"],"compiler":compiler,"run":os.environ["GITHUB_RUN_ID"],
