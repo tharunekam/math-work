@@ -54,7 +54,7 @@ def compile_module(name):
     (build / (name+'.lean')).write_bytes(audit)
     cmd = ['lean', '-j1', '--json', '-o', name+'.olean', name+'.lean']
     timed_out = False
-    timeout = 180 if name == 'W51KernelBv' else None
+    timeout = {'W51KernelBv':180, 'W51PackedLawCalibration':600}.get(name)
     try:
         check = subprocess.run(cmd, cwd=build, env={**os.environ, 'LEAN_PATH':str(build)}, capture_output=True, timeout=timeout)
     except subprocess.TimeoutExpired as expired:
@@ -107,6 +107,8 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
     targets=[]
     if 'seven-history' in groups:
         seven={Path(p).stem for p in changed if '/candidate/seven-history/' in p and p.endswith('.lean')}
+        if seven & {'W51PackedLaw','W51PackedLawCalibration'}:
+            targets.append('W51PackedLawCalibration')
         if seven & {'W51PotentialPlanes','W51PackedReset'}:
             targets.append('W51PackedReset')
         if 'W51PackedCalibration' in seven:
@@ -159,7 +161,7 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
                 targets.append('W51ThreeResult' if (base.parent/'seven-history'/'W51ThreeResult.lean').is_file() else 'W51ThreeCalibration')
         elif seven & {'W51EasternSynchronization','W51NineWitness'}:
             targets.append('W51NineWitness')
-        elif any(n not in {'W51CausalLift','W51CausalDiamond','W51BlackTripleObservation','W51BlackWave','W51WaveHorizon','W51WavePeriod','W51WaveSharp','W51WaveSharpResult','W51FiniteWaveWitness','W51DriverExtension','W51CommonDriverWitness','W51PeriodicDriverWitness','W51BlackPairDelay','W51FiniteDriverWitness','W51PairPotential','W51KernelBv','W51MovingPair','W51MovingPairGrowth','W51MovingPairArithmetic','W51MovingWave','W51MovingPairCycle','W51PackedCalibration','W51BitParallel','W51PotentialPlanes','W51PackedReset'} and not n.startswith(('W51Coverage','W51Memory','W51Diamond','W51Shield')) for n in seven):
+        elif any(n not in {'W51CausalLift','W51CausalDiamond','W51BlackTripleObservation','W51BlackWave','W51WaveHorizon','W51WavePeriod','W51WaveSharp','W51WaveSharpResult','W51FiniteWaveWitness','W51DriverExtension','W51CommonDriverWitness','W51PeriodicDriverWitness','W51BlackPairDelay','W51FiniteDriverWitness','W51PairPotential','W51KernelBv','W51MovingPair','W51MovingPairGrowth','W51MovingPairArithmetic','W51MovingWave','W51MovingPairCycle','W51PackedCalibration','W51BitParallel','W51PotentialPlanes','W51PackedReset','W51PackedLaw','W51PackedLawCalibration'} and not n.startswith(('W51Coverage','W51Memory','W51Diamond','W51Shield')) for n in seven):
             targets.append('W51SevenCatalogue')
     if 'dense-periods' in groups:
         dense={Path(p).stem for p in changed if '/candidate/dense-periods/' in p and p.endswith('.lean')}
