@@ -232,7 +232,10 @@ def main():
     cache=load('registered_cache',cachefile)
     native.OUT=OUT
     assert sha(Path(it.__file__).read_bytes())=='125a4ff753a89f49087c1fa50262edbce35f639986269f57b659abc3b5f904fc'
-    env=native.restore_runtime(it)
+    runtime_file=SOURCE/'checks/native-runtime-preservation/restore_verified_runtime.py'
+    assert sha(runtime_file.read_bytes())=='ada8b001dcb0a9ec00e4f39b109b3f9818fc7506b121ee7da47334d5b6ad87de'
+    runtime=load('c00_verified_runtime',runtime_file)
+    env=runtime.restore_verified_runtime(native,it)
     rt=read(OUT/'runtime.json')
     checks=plan['runtime']
     assert (rt['zip'],rt['sha256'],rt['runtime']['formal'],rt['runtime']['mathlib'])==(

@@ -81,9 +81,14 @@ def main():
         row=req[key];raw=(source/row['source']).read_bytes()
         assert sha(raw)==row['sha256']
         checked[name]=raw
-    native.OUT=OUT;env=native.restore_runtime(it)
+    native.OUT=OUT
+    runtime_file=ROOT/'control'/WK/'checks/native-runtime-preservation/restore_verified_runtime.py'
+    assert sha(runtime_file.read_bytes())=='ada8b001dcb0a9ec00e4f39b109b3f9818fc7506b121ee7da47334d5b6ad87de'
+    runtime=mod('c00_verified_runtime',runtime_file)
+    env=runtime.restore_verified_runtime(native,it)
     rt=read(OUT/'runtime.json')
-    assert rt['sha256']==reg['original_runtime']['zip_sha256'] and rt['bridge_olean']==reg['registered_object_sha256']
+    assert (rt['zip'],rt['sha256'])==(15933753073,'d2bb5834413013e29001e69429c475f711c2324305cb26e04ce55ed968d21b11')
+    assert rt['bridge_olean']==reg['registered_object_sha256'] and rt['runtime']['formal']==it.FORMAL_REV and rt['runtime']['mathlib']==it.MATHLIB
     assert sha((F/'H1Bridge.lean').read_bytes())==reg['registered_source_sha256']
     packed=z.read(str(plan['source_archive']['id'])+'-original.zip')
     original=OUT/'prior-481-native.zip';original.write_bytes(packed)
