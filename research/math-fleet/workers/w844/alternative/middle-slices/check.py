@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 from diagnostics import diagnostic_blocks
+from public_bridge import public_bridge
 
 ROOT = Path(os.environ["GITHUB_WORKSPACE"])
 FORMAL = ROOT / "formal"
@@ -208,6 +209,7 @@ def check():
     RESULTS.mkdir(exist_ok=True)
     stage()
     periodic_accepted = check_periodic()
+    public_bridge_accepted = public_bridge(WORKER, FORMAL, RESULTS, command, record, save)
     generic = SOURCE / "PrefixSlices.lean"
     target = FORMAL / "W844PrefixSlicesStandalone.lean"
     shutil.copyfile(generic, target)
@@ -288,6 +290,8 @@ def check():
         assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, (name, axioms)
     save("evaluator-theorems")
     failures = [(endpoint, "Prepared build") for endpoint, _ in built if endpoint not in prepared]
+    if not public_bridge_accepted:
+        failures.append(("public clipped sums", "standalone bridge"))
     if not periodic_accepted:
         failures.append(("periodic", "standalone theorem"))
     for endpoint, problem in built:
