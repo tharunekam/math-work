@@ -1,0 +1,41 @@
+name: Replay eleven-site exceptional diameter graphs on up to eight active endpoints
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-eleven-sparse-diameter-replay.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/diameter_graph_replay.mjs
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        edges: [5, 6, 7]
+        support: [4, 5, 6, 7, 8]
+        exclude:
+          - edges: 7
+            support: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+          sparse-checkout-cone-mode: false
+      - name: Enumerate independent-set joins and all five-site geometric checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          node --version
+          sha256sum research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+          node --max-old-space-size=7000 research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/diameter_graph_replay.mjs ${{ matrix.edges }} ${{ matrix.support }} | tee records.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eleven-site-diameter-${{ matrix.edges }}-${{ matrix.support }}
+          path: records.jsonl
