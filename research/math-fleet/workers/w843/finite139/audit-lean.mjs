@@ -112,7 +112,7 @@ function retain(name, source) {
 
 function ordinary(name, source) {
   retain(name, source);
-  rows.set(name, {module:name, bytes:Buffer.byteLength(source), sha256:hash(source),
+  rows.set(name, {module:name, sha256:hash(source), bytes:Buffer.byteLength(source),
     imports:Array.from(source.matchAll(/^import\s+([^\s]+)$/gm), m => m[1]), leaves:0, splits:0});
 }
 

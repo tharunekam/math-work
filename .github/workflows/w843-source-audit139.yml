@@ -1,0 +1,56 @@
+name: W843 compare every cutoff-139 Lean source byte across independent Python and JavaScript exports
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-source-audit139.yml'
+      - 'research/math-fleet/workers/w843/finite139/audit-lean.mjs'
+      - 'research/math-fleet/workers/w843/finite139/receipts/lean-source-manifest.json'
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-slim
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/exact61/
+            /research/math-fleet/workers/w843/finite-next/
+            /research/math-fleet/workers/w843/finite139/
+      - name: Rebuild 35 partial trees and compare every source, dependency and declaration contract
+        run: |
+          set -euo pipefail
+          data="$PWD/research/math-fleet/workers/w843/finite139"
+          generated="$RUNNER_TEMP/generated-139"
+          mkdir results
+          node "$data/last-source/assemble.mjs" > "$RUNNER_TEMP/10-2.json"
+          cmp "$data/pieces/10-2.json" "$RUNNER_TEMP/10-2.json"
+          python3 -I "$data/assemble-all.py" "$data/pieces" "$data/complete-integer.json" "$generated" > results/python.json
+          node "$data/audit-lean.mjs" "$generated" > results/javascript.json
+          cmp "$data/receipts/lean-source-manifest.json" results/javascript.json
+          python3 - "$generated" <<'PY'
+          import hashlib, json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          py = json.loads(pathlib.Path("results/python.json").read_bytes())
+          js = json.loads(pathlib.Path("results/javascript.json").read_bytes())
+          assert py["modules"] == js["modules"] == js["endpoint_import_closure"] == 1500
+          assert py["weighted_leaves"] == js["leaves"] == 16502
+          assert js["splits"] == 877
+          contract = json.loads((root / "declarations.json").read_bytes())
+          assert sum(map(len, contract.values())) == py["axiom_reports"] == 118
+          assert contract["Exact139"] == ["Fleet687.Exact139.exact_on_interval"]
+          for row in js["rows"]:
+              data = (root / (row["module"] + ".lean")).read_bytes()
+              assert len(data) == row["bytes"] and hashlib.sha256(data).hexdigest() == row["sha256"]
+          print(json.dumps({k:js[k] for k in ("modules","generated_lean_source_bytes","leaves","splits","endpoint_import_closure")}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-independent-139-sources-${{ github.sha }}
+          path: results/
