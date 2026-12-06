@@ -1,0 +1,77 @@
+{
+  "verification_scope": "Four auxiliary theorems for the Sidon gluing construction; standalone Lean modules importing Init.",
+  "worker_commit": "a2709ea8d0f8a920a40e732716cc23f1bca48a0f",
+  "worker_directory": "research/math-fleet/workers/w876",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "distribution": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "distribution_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "results": [
+    {
+      "source": "CyclicRotation.lean",
+      "source_sha256": "fa79bd4ef558421b0661c76d9a1ab6e0a6e9fe6c1e4edafd6cd0e1f31b345b65",
+      "olean_sha256": "5a9fe6e437431b9c204ade6536c54cd31a1baa58154fc167e4a2926fd96e15b0",
+      "compile": {
+        "argv": [
+          "pinned/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "core-check/CyclicRotation.olean",
+          "CyclicRotation.lean"
+        ],
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "argv": [
+          "pinned/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "core-check/ReviewRotation.lean"
+        ],
+        "env": {
+          "LEAN_PATH": "core-check"
+        },
+        "review_source": "import CyclicRotation\n#print axioms SidonRotation.exists_rotation\n#print axioms SidonRotation.prefix_at_least_mean\n",
+        "exit_status": 0,
+        "stdout": "'SidonRotation.exists_rotation' depends on axioms: [propext, Quot.sound]\n'SidonRotation.prefix_at_least_mean' depends on axioms: [propext, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    {
+      "source": "SeparatedGluing.lean",
+      "source_sha256": "102169f93613d18b0edcdd27fde647974240ba718d59102658ea08d7eb0a1e03",
+      "olean_sha256": "98a40ce0ac7f5d1a58521387f0375738789cd17bcb7f257cfb357405e79c97c4",
+      "compile": {
+        "argv": [
+          "pinned/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "core-check/SeparatedGluing.olean",
+          "SeparatedGluing.lean"
+        ],
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "argv": [
+          "pinned/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "core-check/ReviewGluing.lean"
+        ],
+        "env": {
+          "LEAN_PATH": "core-check"
+        },
+        "review_source": "import SeparatedGluing\n#print axioms SidonGluing.sidon_union\n#print axioms SidonGluing.sidon_increasing_union\n",
+        "exit_status": 0,
+        "stdout": "'SidonGluing.sidon_union' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SidonGluing.sidon_increasing_union' depends on axioms: [propext, Quot.sound]\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "replay": "From the worker directory, create core-check, put each audit.review_source at the named path, and run the recorded commands with the pinned lean binary. The compile and audit exits were all zero."
+}
