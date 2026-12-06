@@ -27,7 +27,7 @@ def allIn (f : Nat → Bool) : Nat → Nat → Bool
 theorem allIn_merge {f : Nat → Bool} {d a : Nat} (left : allIn f d a = true)
     (right : allIn f d (a+2^d) = true) : allIn f (d+1) a = true := by
   change (allIn f d a && allIn f d (a+2^d))=true
-  rw [left,right]
+  rw [left,right] <;> rfl
 
 theorem allIn_elim (f : Nat → Bool) (d a n : Nat) (ok : allIn f d a = true)
     (lo : a ≤ n) (hi : n < a+2^d) : f n = true := by
