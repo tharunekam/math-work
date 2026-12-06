@@ -8297,3 +8297,254 @@ theorem wedge_packing_square_bound (R q : ℝ) :
   nlinarith only [sq_nonneg (1-2*R*q)]
 
 end Fleet661
+
+namespace Fleet661
+
+/-- Algebraic Cauchy-to-wedge step for a partial coverage graph. -/
+theorem partial_cover_wedge_lower (E S n G : ℝ)
+    (hn : 0 < n) (hG : 0 < G) (hE : 0 ≤ E)
+    (hsize : 2*n*G ≤ E) (hCS : E^2 ≤ n*G*S) :
+    E ≤ S-E := by
+  have h₁ : (n*G)*(2*E) ≤ E*E := by
+    calc
+      (n*G)*(2*E) = (2*n*G)*E := by ring
+      _ ≤ E*E := mul_le_mul_of_nonneg_right hsize hE
+  have h₂ : (n*G)*(2*E) ≤ (n*G)*S :=
+    h₁.trans (by simpa only [pow_two] using hCS)
+  have h₃ := (mul_le_mul_left₀ (mul_pos hn hG)).mp h₂
+  linarith
+
+/-- Scaling the partial cover bound into the cubic-density form. -/
+theorem partial_cover_cubic_density (η n L C : ℝ)
+    (hη : 0 ≤ η) (h : η^2*n/4 ≤ L*C)
+    (hC : η*C ≤ C) (hL : 0 ≤ L) :
+    η^3*n ≤ 4*L*C := by
+  calc
+    η^3*n = 4*η*(η^2*n/4) := by ring
+    _ ≤ 4*η*(L*C) := mul_le_mul_of_nonneg_left h (by positivity)
+    _ = 4*L*(η*C) := by ring
+    _ ≤ 4*L*C := mul_le_mul_of_nonneg_left hC (by positivity)
+
+end Fleet661
+
+namespace Fleet661
+open scoped BigOperators
+
+/-- Exact diagonal correction for a split-prime block. Here a p is the reciprocal
+of a prime, and g p is 1 or p according to its occurrence in a displacement norm.
+The identity is valid without those additional restrictions. -/
+theorem factored_block_local_sum {ι : Type*} [DecidableEq ι]
+    (s : Finset ι) (a g : ι → ℝ) :
+    (∑ p ∈ s, ∑ q ∈ s,
+      if p = q then 2*g p*(a p)^2 else 4*a p*a q) =
+      4*(∑ p ∈ s, a p)^2 - 2*(∑ p ∈ s, (a p)^2) +
+        2*(∑ p ∈ s, (g p-1)*(a p)^2) := by
+  classical
+  have hrow (p : ι) (hp : p ∈ s) :
+      (∑ q ∈ s, if p = q then 2*g p*(a p)^2 else 4*a p*a q) =
+        4*a p*(∑ q ∈ s, a q) + (2*g p-4)*(a p)^2 := by
+    calc
+      _ = ∑ q ∈ s, (4*a p*a q +
+          if q = p then (2*g p-4)*(a p)^2 else 0) := by
+        apply Finset.sum_congr rfl
+        intro q _
+        by_cases he : q = p
+        · subst q
+          simp <;> ring
+        · have he' : p ≠ q := Ne.symm he
+          simp [he, he']
+      _ = _ := by
+        rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+        simp [hp]
+  have hc :
+      (∑ p ∈ s, (2*g p-4)*(a p)^2) =
+        -2*(∑ p ∈ s, (a p)^2) +
+          2*(∑ p ∈ s, (g p-1)*(a p)^2) := by
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro p _
+    ring
+  calc
+    _ = ∑ p ∈ s, (4*a p*(∑ q ∈ s, a q) +
+          (2*g p-4)*(a p)^2) :=
+      Finset.sum_congr rfl hrow
+    _ = (∑ p ∈ s, 4*a p)*(∑ q ∈ s, a q) +
+          ∑ p ∈ s, (2*g p-4)*(a p)^2 := by
+      rw [Finset.sum_add_distrib, Finset.sum_mul]
+    _ = _ := by
+      rw [← Finset.mul_sum, hc]
+      ring
+
+/-- Pairwise divisor product budget after expansion of the square. -/
+theorem factored_block_budget_mono (S0 S1 M0 M1 R : ℝ)
+    (h0 : S0 ≤ M0) (h1 : S1 ≤ M1) :
+    2*S0 + 8*R^2*S1 ≤ 2*M0 + 8*R^2*M1 := by
+  exact add_le_add (mul_le_mul_of_nonneg_left h0 (by norm_num))
+    (mul_le_mul_of_nonneg_left h1 (by positivity))
+
+end Fleet661
+
+namespace Fleet661
+
+/-- The algebraic distinct-slot term, expressed as a sum over repeated-slot
+partitions after the combinatorial decomposition. -/
+theorem triple_distinct_slot_rearrangement (W V U D : ℝ)
+    (h : W^3 = D + 3*(W*V-U) + U) :
+    D = W^3-3*W*V+2*U := by
+  linarith
+
+/-- Final arithmetic of the spatial triple lower bound, after convexity and
+group counting have been established. -/
+theorem triple_spatial_group_budget (eta n g m C : ℝ)
+    (hn : 0 < n) (hg : 0 < g) (hm : 0 < m)
+    (hc : 0 ≤ C)
+    (hgm : g*m ≤ 2*n)
+    (h : eta^3*n^3 ≤ 8*(g*m)^2*C) :
+    eta^3*n ≤ 32*C := by
+  have hs : (g*m)^2 ≤ (2*n)^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hgm) (show 0 ≤ 2*n+g*m by positivity)]
+  have hh : eta^3*n^3 ≤ 32*C*n^2 := by
+    calc
+      _ ≤ 8*(g*m)^2*C := h
+      _ ≤ 8*(2*n)^2*C := by gcongr
+      _ = _ := by ring
+  have hpos : 0 < n^2 := by positivity
+  by_contra! hbad
+  have hz := mul_lt_mul_of_pos_right hbad hpos
+  nlinarith only [hh, hz]
+
+end Fleet661
+
+namespace Fleet661
+
+/-- Complementary binary labels agree in exactly one designated slot. -/
+theorem complementary_slot_exact_one (a b : Bool) :
+    (a = b ∧ a ≠ !b) ∨ (a ≠ b ∧ a = !b) := by
+  cases a <;> cases b <;> decide
+
+/-- Two integer difference labels recover both original labels. -/
+theorem complementary_slot_integer_syndrome_injective
+    (a b c d : ℤ) (h₁ : a-b = c-d) (h₂ : a+b-1 = c+d-1) :
+    a = c ∧ b = d := by
+  constructor <;> omega
+
+end Fleet661
+
+namespace Fleet661
+
+/-- Two-slot affine expansion over a common characteristic-zero label field. -/
+theorem cover_two_slot_expansion (x y a b : ℚ) :
+    (x-a)*(y-b) = x*y-b*x-a*y+a*b := by ring
+
+/-- Equality in a slot is equivalent to the zero two-slot product. -/
+theorem cover_two_slot_zero_iff (x y a b : ℚ) :
+    (x-a)*(y-b) = 0 ↔ x=a ∨ y=b := by
+  rw [mul_eq_zero, sub_eq_zero, sub_eq_zero]
+
+end Fleet661
+
+namespace Fleet661
+
+/-- The complementary-pair support-template sum bound. -/
+theorem support_template_weight_sum_bound
+    (t H L M a b k : ℝ) (hHL : L ≤ H) (ha : a ≤ 1) (hb : 0 ≤ b) :
+    (t+a*H+b*L+k*M)+(t+(1-b)*H+(1-a)*L+(4-k)*M)
+      ≤ 2*(t+H+2*M) := by
+  have h := mul_nonneg (sub_nonneg.mpr hHL) (show 0 ≤ 1-a+b by linarith)
+  nlinarith only [h]
+
+/-- Product-density bound from a sum bound. -/
+theorem support_template_weight_product_bound
+    (u v w : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v) (hw : 0 ≤ w)
+    (hs : u+v ≤ 2*w) : u*v ≤ w^2 := by
+  have h := mul_nonneg (sub_nonneg.mpr hs) (show 0 ≤ 2*w+(u+v) by linarith)
+  nlinarith only [h, sq_nonneg (u-v)]
+
+end Fleet661
+
+namespace Fleet661
+
+/-- A binary tuple not equal to the complement of the other tuple agrees somewhere. -/
+theorem binary_tag_cross_agree {ι : Type*} (a b : ι → Bool)
+    (h : a ≠ fun i => !(b i)) : ∃ i, a i = b i := by
+  classical
+  by_contra hn
+  apply h
+  funext i
+  have hne : a i ≠ b i := by
+    intro he
+    exact hn ⟨i, he⟩
+  cases ha : a i <;> cases hb : b i <;> simp_all
+
+/-- Two edges with distinct forced values in the same slot rule out a common template. -/
+theorem forced_slot_no_common_template {ι α : Type*}
+    (s : ι) (a b c d : ι → α)
+    (hne : a s ≠ c s)
+    (h₁ : ∀ i, a i = b i → i = s)
+    (h₂ : ∀ i, c i = d i → i = s) :
+    ¬ ∃ t : ι → α,
+      (∃ i, a i = t i ∧ b i = t i) ∧
+      (∃ j, c j = t j ∧ d j = t j) := by
+  rintro ⟨t, ⟨i, ha, hb⟩, ⟨j, hc, hd⟩⟩
+  have hi := h₁ i (ha.trans hb.symm)
+  have hj := h₂ j (hc.trans hd.symm)
+  subst i
+  subst j
+  exact hne (ha.trans hc.symm)
+
+end Fleet661
+
+namespace Fleet661
+
+/-- Three slots: agreement with both incompatible tails forces the two diagonal tails. -/
+theorem three_slot_diagonal {α β : Type*} (y₀ y₁ y : α) (z₀ z₁ z : β)
+    (hy : y₀ ≠ y₁) (hz : z₀ ≠ z₁)
+    (h₁ : y = y₀ ∨ z = z₁) (h₂ : y = y₁ ∨ z = z₀) :
+    (y = y₀ ∧ z = z₀) ∨ (y = y₁ ∧ z = z₁) := by
+  rcases h₁ with h | h <;> rcases h₂ with k | k
+  · exact (hy (h.symm.trans k)).elim
+  · exact Or.inl ⟨h, k⟩
+  · exact Or.inr ⟨k, h⟩
+  · exact (hz (k.symm.trans h)).elim
+
+/-- Opposite tails can intersect only at the common first coordinate. -/
+theorem three_slot_opposite_tails {α β γ : Type*}
+    (x x' : α) (y₀ y₁ : β) (z₀ z₁ : γ)
+    (hy : y₀ ≠ y₁) (hz : z₀ ≠ z₁)
+    (h : x = x' ∨ y₀ = y₁ ∨ z₁ = z₀) : x = x' := by
+  rcases h with h | h | h
+  · exact h
+  · exact (hy h).elim
+  · exact (hz h.symm).elim
+
+end Fleet661
+
+namespace Fleet661
+
+/-- A common neighbor of two fully different three-slot words matches distinct slots. -/
+theorem endpoint_line_neighborhood {α β γ : Type*}
+    (a₀ a₁ x : α) (b₀ b₁ y : β) (c₀ c₁ z : γ)
+    (ha : a₀ ≠ a₁) (hb : b₀ ≠ b₁) (hc : c₀ ≠ c₁) :
+    ((x = a₀ ∨ y = b₀ ∨ z = c₀) ∧ (x = a₁ ∨ y = b₁ ∨ z = c₁)) ↔
+    ((x = a₀ ∧ y = b₁) ∨ (x = a₀ ∧ z = c₁) ∨
+     (y = b₀ ∧ x = a₁) ∨ (y = b₀ ∧ z = c₁) ∨
+     (z = c₀ ∧ x = a₁) ∨ (z = c₀ ∧ y = b₁)) := by
+  constructor
+  · rintro ⟨h | h | h, k | k | k⟩
+    · exact (ha (h.symm.trans k)).elim
+    · exact Or.inl ⟨h, k⟩
+    · exact Or.inr (Or.inl ⟨h, k⟩)
+    · exact Or.inr (Or.inr (Or.inl ⟨h, k⟩))
+    · exact (hb (h.symm.trans k)).elim
+    · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h, k⟩)))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h, k⟩))))
+    · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨h, k⟩))))
+    · exact (hc (h.symm.trans k)).elim
+  · tauto
+
+/-- Inclusion-exclusion for the six lines. -/
+theorem endpoint_line_count (a b c : ℤ) :
+    a*b*c - 2*(a-1)*(b-1)*(c-1) + (a-2)*(b-2)*(c-2) = 2*(a+b+c)-6 := by
+  ring
+
+end Fleet661
