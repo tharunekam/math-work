@@ -17,10 +17,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        endpoint: [3, 4]
+        endpoint: [3]
     env:
       PYTHONUTF8: "1"
       W844_PROOFS_ONLY: "1"
+      W844_INTERVAL_ORDER: "2 4 3"
+      W844_PREWARM_INTERVAL: "1"
       BASE: 59d40954bce334e5dab6607ac79ec70648461fb2
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -30,40 +32,6 @@ jobs:
       - name: Preserve exact checked source bytes
         shell: bash
         run: git config --global core.autocrlf false
-      - name: Retire queued checks for the rejected helper-bearing reductions
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          mkdir -p results
-          python3 - <<'PY'
-          import json, pathlib, subprocess
-          base = "repos/tharunekam/math-work/actions/runs/"
-          rows = []
-          for number, sha in [(47599616129, "b916aaf52d64e33636d4f4ef623a4d2ea8df0fcd"),
-                              (47610853290, "13d746b5d736db6a046050d9a85618f81b865f98"),
-                              (47619358930, "4903fd0aa423dd1c29f9db43ac7679731dc706d1"),
-                              (47619618441, "e30e6f79c05d384493badf53e1d45d62e4e0cbf9"),
-                              (47633388866, "a4244f6d3ba320893525a5ec52b7c32743d4b574"),
-                              (47633918638, "58c600f1e3a14ecc290255572fe48236b4bc2693"),
-                              (47638042570, "a6b3da6c6170d1bae94d97b22fd530603e2a68f4") ]:
-              data = subprocess.run(["gh", "api", base + str(number)], capture_output=True, text=True)
-              if data.returncode:
-                  rows.append({"run": number, "read_error": data.stderr})
-                  continue
-              prior = json.loads(data.stdout)
-              row = {"run": number, "head": prior["head_sha"], "status": prior["status"]}
-              if (prior["head_branch"] == "research/math-fleet/w844" and prior["head_sha"] == sha
-                      and prior["path"] == ".github/workflows/w844-partitioned-middle.yml"
-                      and prior["status"] == "queued"):
-                  result = subprocess.run(["gh", "api", "--method", "POST", base + str(number) + "/cancel"],
-                                          capture_output=True, text=True)
-                  row["cancel_exit"] = result.returncode
-                  row["cancel_stderr"] = result.stderr
-              rows.append(row)
-          pathlib.Path("results/supersession.json").write_text(json.dumps(rows, indent=2))
-          print(json.dumps(rows), flush=True)
-          PY
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"

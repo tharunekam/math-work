@@ -24,6 +24,12 @@ targets += ["proofs/" + target_id + ".H" + str(part) + ".lean" for part in ((2, 
 if os.environ.get("W844_PROOFS_ONLY") == "1":
     # Both telescoping reductions have already been accepted and enrolled in the shared publisher.
     targets = [target for target in targets if target.startswith("proofs/")]
+interval_order = os.environ.get("W844_INTERVAL_ORDER")
+if interval_order:
+    parts = [int(value) for value in interval_order.split()]
+    if len(parts) != len(set(parts)) or any(part not in (1, 2, 3, 4) for part in parts):
+        raise ValueError("Interval selection must contain distinct registered child numbers")
+    targets = [f"proofs/{target_id}.H{part}.lean" for part in parts]
 selected_target = os.environ.get("W844_SINGLE_TARGET")
 if selected_target:
     if selected_target not in targets:
