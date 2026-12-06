@@ -1,0 +1,84 @@
+{
+  "problem": "erdos-132",
+  "target": "Erdos132.GenericShearRarity.generic",
+  "statement": "Every planar finite set after all but finitely many horizontal area-preserving shears has at least n−1 distinct distances, each occurring on between 1 and n−1 unordered pairs.",
+  "scope": "No hypothesis on the original sites. The conclusion is about their sheared images.",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "canonical": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "59d40954bce334e5dab6607ac79ec70648461fb2",
+    "path": "statements/erdos-132.lean",
+    "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+    "local_path": "OMAStatements/S_erdos_132.lean"
+  },
+  "modules": [
+    {
+      "module": "ProjectedGapBound",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectedGapBound.lean",
+      "checkout": "evidence",
+      "commit": "25893a82fa276d4ac8407e3331f3430bc82733cf",
+      "blob": "797238cc7f4eab24b88eb8975d8bbe287587146d",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "FiniteRealDifferences",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FiniteRealDifferences.lean",
+      "checkout": "evidence",
+      "commit": "64ad72a910b463f449d42b38dc468c57587e2ee8",
+      "blob": "d699e789301e27c79a64c8117140734186704f95",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "ShearPolynomials",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ShearPolynomials.lean",
+      "checkout": "evidence",
+      "commit": "91365ab6d492478c4c0824ea659ce413c2642913",
+      "blob": "f7d76d7119cb87537e8923878302e69fd75dc297",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "module": "CollinearRare",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "ProjectedGapRarity",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ProjectedGapRarity.lean",
+      "checkout": "evidence",
+      "commit": "940392d4205ab26e2593734780bfe750a911e2f3",
+      "blob": "bca768c9f8a8cbbb0c499aae9d08884fd24b2e04",
+      "internal_prerequisites": [
+        "ProjectedGapBound",
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "DisplacementRarity",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DisplacementRarity.lean",
+      "checkout": "evidence",
+      "commit": "64ad72a910b463f449d42b38dc468c57587e2ee8",
+      "blob": "07b95ec962625320624bbe4427972a722b588631",
+      "internal_prerequisites": [
+        "ProjectedGapRarity",
+        "FiniteRealDifferences"
+      ]
+    },
+    {
+      "module": "GenericShearRarity",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/GenericShearRarity.lean",
+      "checkout": "evidence",
+      "commit": "91365ab6d492478c4c0824ea659ce413c2642913",
+      "blob": "214478d0fe5aa4ad1188ae5ea44f3614fc24aef6",
+      "internal_prerequisites": [
+        "DisplacementRarity",
+        "ShearPolynomials"
+      ]
+    }
+  ],
+  "status": "Awaiting stock Lean checking."
+}
