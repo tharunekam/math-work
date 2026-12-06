@@ -30,6 +30,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   check:
@@ -144,6 +145,61 @@ jobs:
             failed=1
           fi
           exit "$failed"
+
+      - name: Emit exact module results
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re
+          folder = pathlib.Path("results")
+          members = {}
+          for path in sorted(folder.glob("*")):
+              data = path.read_bytes()
+              members[path.name] = dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest(), utf8=data.decode("utf-8"))
+          status = {}
+          audits = {}
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for path in sorted(folder.glob("*.exit-status.txt")):
+              name = path.name.split(".")[0]
+              code = int(path.read_text().strip())
+              logs = "\n".join((folder / (name + suffix)).read_text() for suffix in [".stdout.log", ".stderr.log"])
+              results = {decl: [a.strip() for a in axs.split(",") if a.strip()] for decl, axs in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", logs)}
+              results.update({decl: [] for decl in re.findall(r"'([^']+)' does not depend on any axioms", logs)})
+              status[name] = {"exit": code, "approved_axioms": all(set(a) <= allowed for a in results.values())}
+              audits[name] = results
+          for fname, data in [("module-status.json", status), ("audited-axioms.json", audits)]:
+              raw = (json.dumps(data, indent=2) + "\n").encode()
+              (folder / fname).write_bytes(raw)
+              members[fname] = dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(), utf8=raw.decode())
+          print("W58_CURRENT_RECEIPT_BEGIN")
+          print(json.dumps(dict(run_id=int(os.environ["GITHUB_RUN_ID"]), verification_commit=os.environ["GITHUB_SHA"], root_verified=False, members=members)))
+          print("W58_CURRENT_RECEIPT_END")
+          PY
+
+      - name: Recover the prior pinned edge and vacancy receipts
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prior="$RUNNER_TEMP/w58-prior-15977782677.zip"
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15977782677/zip -o "$prior"
+          printf '%s  %s\n' 4acddd631b1b8fdbc9efb39dae534293d5a002f7c79b3b249e1be098d0f46ba3 "$prior" | sha256sum --check
+          python3 - "$prior" <<'PY'
+          import hashlib, json, sys, zipfile
+          members = {}
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              for path in archive.namelist():
+                  if path.endswith("/"):
+                      continue
+                  raw = archive.read(path)
+                  members[path] = dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(), utf8=raw.decode("utf-8"))
+          print("W58_PRIOR_15977782677_BEGIN")
+          print(json.dumps(dict(run_id=47605609307, verification_commit="626a5c714fb1e86bf625033817105ee2fee2fd9c", members=members)))
+          print("W58_PRIOR_15977782677_END")
+          PY
 
       - name: Save cube bridge receipts
         if: always()

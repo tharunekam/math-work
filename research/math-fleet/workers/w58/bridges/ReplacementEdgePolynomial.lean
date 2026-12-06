@@ -27,7 +27,7 @@ private theorem normalized (hn : 2 ≤ n) (e : ℝ) :
     conv_lhs => rw [show n = (n-1)+1 by omega]
     rw [pow_succ]
   rw [hp]
-  field_simp [hn'] <;> ring
+  field_simp [hn']
 
 /-- Uniform retention by a real parameter multiplies the edge excess by it. -/
 theorem edgePart_constant (hn : 2 ≤ n) (G : SimpleGraph (Cube n)) (hG : G ≤ hypercube n)
@@ -57,10 +57,11 @@ theorem edgePart_binary (hn : 2 ≤ n) (G : SimpleGraph (Cube n)) (S : Finset (F
 
 /-- Each term is a weighted singleton monomial. -/
 theorem edgePart_interpolates (G : SimpleGraph (Cube n)) : Interpolates (edgePart G) := by
-  simpa [edgePart] using
-    (weighted_sum_interpolates (Finset.univ : Finset (Fin n))
+  intro x hx i t ht
+  have h := weighted_sum_interpolates (Finset.univ : Finset (Fin n))
       (fun i => ((rowMass G i : ℝ) - 2^(n-1 : ℕ)) / ((n : ℝ)*2^n))
-      (fun i => ({i} : Finset (Fin n))))
+      (fun i => ({i} : Finset (Fin n)))
+  simpa [edgePart] using h x hx i t ht
 
 #print axioms edgePart_constant
 #print axioms edgePart_binary

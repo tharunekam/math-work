@@ -31,6 +31,7 @@ theorem graph_edges {n : ℕ} (H : Rail → SimpleGraph (Cube n)) (color : Cube 
       _ = _ := by
         simp only [graph_degree, sum_add_distrib, sum_const, card_univ, ord,
           nsmul_eq_mul, mul_one, hsum]
+        simp
   have layers : (∑ y : Rail, ∑ x : Cube n, (H y).degree x) =
       2 * ∑ y : Rail, (H y).edgeSet.ncard := by
     rw [Finset.mul_sum]

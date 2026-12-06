@@ -166,7 +166,8 @@ theorem graph_vacancy_repeat (hn : 0 < n) (H : SimpleGraph (Cube n)) :
   unfold VacancyPrice.vacancy
   rw [emptyCount_graph, hs, pow_add]
   push_cast
-  field_simp [ne_of_gt hnR, hplus, hpow] <;> ring
+  field_simp [ne_of_gt hnR, hplus, hpow]
+  ring
 
 #print axioms flag_old
 #print axioms rootVacancies_graph
