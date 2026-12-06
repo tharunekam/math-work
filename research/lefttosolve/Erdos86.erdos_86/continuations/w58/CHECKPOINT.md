@@ -499,3 +499,7 @@ For all r, parity projection onto regular power-of-four seeds and a star in each
 ## Stronger all-radius obstruction by a balanced tournament
 
 Instead of a star inside each coordinate block, retain all root edges and orient singleton-to-pair edges by a balanced tournament. The block stays square-free and every singleton retains at least half the block directions. The total loss in a radius-r ball is now at most r/2 old directions. Optimizing the dyadic seed improves the limiting local excess to 1/(9r) and the finite guarantee to 1/(18r) for N≥162r³. Verified all inner tournament sizes through 250 and the full geometric replay. Native run 47607812101 and canonical harmonic/Q9 run 47607831360 are both visible and queued.
+
+## Verified direct handoff for uninterrupted work
+
+Exclusive worker and verifier writes are released for the already designated active successor. The generation-6 registry is live through 05:27:38Z. The successor receipt records all current jobs, immutable input/stage SHAs, approved modules, exact outstanding mathematical obligations, and the unchanged 04:45:17Z hourly recovery. Two late ARM failures tested older sources already corrected and verified on Windows; their raw logs are preserved without redundant patches. No upstream submission: one unrestricted root sorry remains.
