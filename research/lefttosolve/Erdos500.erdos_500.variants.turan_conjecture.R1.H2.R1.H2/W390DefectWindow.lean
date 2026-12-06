@@ -33,7 +33,7 @@ private theorem four_factorial_choose_le (n : ℕ) : 24 * n.choose 4 ≤ n^4 := 
   simpa only [W251Sampling.card_injectiveMaps, Nat.descFactorial_eq_factorial_mul_choose,
     show (4 : ℕ).factorial = 24 by decide, Finset.card_univ, Fintype.card_fun, Fintype.card_fin] using h
 
-def lowerThreshold (t : ℝ) : ℝ := (40 / 213) * t + (24 / 71) * t^2
+noncomputable def lowerThreshold (t : ℝ) : ℝ := (40 / 213) * t + (24 / 71) * t^2
 
 /-- The low-defect implication uses unordered quartet counts. -/
 theorem low_defect {n : ℕ} (hn : 0 < n) (t : ℝ) (ht : 0 ≤ t) (G : Finset (Finset (Fin n)))
