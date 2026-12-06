@@ -1,0 +1,115 @@
+{
+  "at": "2026-12-06T02:57:35Z",
+  "run": 47599559102,
+  "job": 145924379255,
+  "source": "516e68b276d36a1ff5167888f41f93eaa72f14fa",
+  "conclusion": "failure",
+  "modules": [
+    {
+      "name": "W51PackedCalibration",
+      "exports": 2,
+      "declared": 2,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51BitParallel",
+      "exports": 7,
+      "declared": 7,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51PairPotential",
+      "exports": 5,
+      "declared": 5,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51PotentialPlanes",
+      "exports": 2,
+      "declared": 2,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51SevenHistory",
+      "exports": 6,
+      "declared": 6,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51PackedReset",
+      "exports": 5,
+      "declared": 5,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51BlackPairDelay",
+      "exports": 7,
+      "declared": 7,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51MovingPair",
+      "exports": 9,
+      "declared": 9,
+      "exit": "0",
+      "passed": true
+    },
+    {
+      "name": "W51PackedLaw",
+      "exports": 6,
+      "declared": 6,
+      "exit": "1",
+      "passed": false
+    },
+    {
+      "name": "W51PackedLawCalibration",
+      "exports": 0,
+      "declared": 2,
+      "exit": "1",
+      "passed": false
+    }
+  ],
+  "diagnostics": [
+    {
+      "name": "W51PackedLaw",
+      "line": 57,
+      "col": 40,
+      "severity": "error",
+      "data": "Application type mismatch: The argument\n  ticks\nhas type\n  Nat\nof sort `Type` but is expected to have type\n  pattern < 128\nof sort `Prop` in the application\n  plane_value pattern block index ticks"
+    },
+    {
+      "name": "W51PackedLaw",
+      "line": 57,
+      "col": 47,
+      "severity": "error",
+      "data": "Type mismatch\n  j + 2\nhas type\n  Nat\nof sort `Type` but is expected to have type\n  index < 32768\nof sort `Prop`"
+    },
+    {
+      "name": "W51PackedLaw",
+      "line": 122,
+      "col": 45,
+      "severity": "error",
+      "data": "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  0 ≤ g ≤ 7\n  8 ≤ f ≤ 9\n  0 ≤ e ≤ 536870911\n  d ≤ 127\n  -4194303 ≤ 4194304*d - e ≤ 0\n  0 ≤ a - 32768*c ≤ 32767\n  -127 ≤ 128*a - e ≤ 0\nwhere\n a := ↑value / 128\n c := ↑(value / 128) / 32768\n d := ↑value / 4194304\n e := ↑(word p b i)\n f := ↑(delay p)\n g := ↑(delay ↑⟨p, hp⟩)"
+    },
+    {
+      "name": "W51PackedLawCalibration",
+      "line": 1,
+      "col": 0,
+      "severity": "error",
+      "data": "unknown module prefix 'W51PackedLaw'\n\nNo directory 'W51PackedLaw' or file 'W51PackedLaw.olean' in the search path entries:\nD:\\a\\math-work\\math-work\\spatial-results\\compiled\nd:\\a\\_temp\\lean-4.33.1-windows\\lib\\lean"
+    }
+  ],
+  "clean_modules": 8,
+  "verified_exports": 43,
+  "artifact": 15967006779,
+  "bytes": 576742,
+  "digest": "sha256:b5e5ebb336852d95eb8328203248f4cc48b77a5b72c45d66bdda723896dd9c21",
+  "root_proved": false
+}

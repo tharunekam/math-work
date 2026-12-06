@@ -54,7 +54,7 @@ private theorem after_value (pattern block index ticks cut : Nat)
   apply atLeast_value 15 cut _ _ index inside
   intro j _
   rw [Nat.testBit_shiftRight,show 2+j=j+2 by omega]
-  exact plane_value pattern block index ticks (j+2) low inside early
+  exact plane_value pattern block index low inside ticks (j+2) early
 
 private theorem blocked (pattern block index ticks k : Nat)
     (low : pattern<128) (inside : index<32768) (early : ticks≤9)
@@ -119,7 +119,8 @@ theorem finite_law_of_blocks
   by_cases low : delay value≤7
   · have last := potential_bound (reset value)
     omega
-  · have checked := checks ⟨p,hp⟩ ⟨b,hb⟩ (by omega)
+  · have checked : violation p b (delay p)=0 :=
+      checks ⟨p,hp⟩ ⟨b,hb⟩ (by change 8≤delay p; omega)
     have high : delay p=8 ∨ delay p=9 := by omega
     have result := block_sound p b i (delay p) hp hi high checked
     rw [restore,←delay_eq] at result

@@ -53,7 +53,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results W51PackedCalibration W51BitParallel W51PackedLawCalibration
+          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results W51SharpPairCycle W51SharpPairTransfer W51TwentyTransfer W51PackedCalibration W51BitParallel W51PackedLawCalibration
       - name: Preserve original sources, kernel output and axiom audits
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
