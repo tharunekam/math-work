@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g29-critical-neighborhoods-20261206t1245z",
-  "generation": 29,
+  "run_id": "w121-erdos165-g30-nonlocal-20261206t1340z",
+  "generation": 30,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Resume deletion-critical signed degree quota obstructions. Exact optimal pure rectangle rank under two-sided quotas is now classified; seek nonlocal or actual extremal-neighborhood hypotheses, not another unconditional local template. Root remains open. Check standalone three-module strict run 47652419310 and repaired seven-module run 47640279334. PUBLICATION: both exact H2 (PR 208229) and H3 (PR 207605) now have overlapping open PRs from Cameron-Lyons, different proof blobs; original signed sequences 36646 and 36280 respectively preserved. Existing authenticated publisher should reconcile signed receipt order and attribution; neutral comment attempts returned HTTP 403. No duplicate filing.",
-  "checkpointed_at": "2026-12-06T13:00:20Z",
+  "next_action": "Resume nonlocal lower-rank quotient compression: seek a genuine rank-lowering puncture with recoverable rank exceeding its deletion slack, or prove a new global obstruction. C5 proves the triangle-free quotient hypothesis essential. Root remains open. Check strict run 47657053873 (repaired augmented triangle proof + quotient candidate) and pending standalone quota run 47652419310. Existing signed H2/H3 filings remain tracked; overlapping PRs 208229/207605 open, no canonical landing. Publisher owns reconciliation; do not duplicate.",
+  "checkpointed_at": "2026-12-06T13:49:27.301Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -2263,6 +2263,76 @@
       },
       "no_duplicate_filing": true,
       "root_pr_census": "Three related changed-file lists read, four failed; comprehensive fork census incomplete."
+    },
+    "quotient_compression": {
+      "scope": "Auxiliary deterministic mathematical proof: rank-lowering puncture S partitioned into B_i with rank r_i, retained quotient triangle-free. Construct rank <= a-t graph of order n-|S|+sum_i max(0,r_i-t), hence |S| >= M(a)-M(a-t)+sum_i max(0,r_i-t) for rank-extremal H. C5 demonstrates quotient hypothesis essential. Not a root proof or new coefficient.",
+      "source_commit": "dad30350af3b5b67116b9b2b9a00539ffa48f486",
+      "proof_path": "research/math-fleet/workers/w121/runs/erdos165/residual/QuotientCompression.md",
+      "lean_path": "research/math-fleet/workers/w121/runs/erdos165/residual/QuotientCompression.lean",
+      "lean_sha256": "4ac17c10f8854592bbd411989ee933b8a20441531259220be3dc513b42873601",
+      "audit": {
+        "source": "research/math-fleet/workers/w121/runs/erdos165/residual/quotient-compression-audit.py",
+        "result": "research/math-fleet/workers/w121/runs/erdos165/residual/quotient-compression-audit.json",
+        "source_sha256": "f12cf7675b2998ccc2b242c417a1b1946c54963c5a167bef3b71b222dad2d408",
+        "result_sha256": "5b40ab763f250aaef7fa494d0f4c4d17830cd666636b6ff0ab9145958f1a4c77",
+        "graphs": 440,
+        "rank_deficit_partitions": 166446,
+        "valid_quotients": 164214,
+        "weighted_rank_comparisons": 164214,
+        "original_lift_checks": 423578,
+        "nontrivial_recovery": 58769,
+        "passed": true,
+        "method": "Python exact independent-subset enumeration on original and actual blow-up adjacency; separately compare weighted quotient independent-set formula. Locally executed twice."
+      },
+      "checker": {
+        "request_commit": "43133634760ebd6d54b2ff54e34d52d2580b8a03",
+        "run": 47657053873,
+        "job": 146105804363,
+        "status": "queued; no kernel acceptance claimed"
+      },
+      "limitation": "No existence proof for a compressible puncture whose recoverable rank exceeds the deletion slack; full graph construction mathematical only."
+    },
+    "cross_augmented_indentation_repair_g30": {
+      "failed_run": 47640279334,
+      "failed_job": 146052853825,
+      "error": "Line 53 exact hbool was outdented from first case, cascading errors; compiler printed sorryAx for failed augmented triangle theorem. No acceptance.",
+      "repair_commit": "07e13763d8cea2a5f28a838e94c62081d0c6be6f",
+      "sha256": "38009957b149ef0ae286f02d904b8afd4bc3bdaa237696f3100e85fde514e7b4",
+      "replay": 47657053873,
+      "status": "queued"
+    },
+    "publication_readback_20261206t1348z": {
+      "signed_manifest": "https://github.com/tharunekam/math-work/blob/78ee86ef83c9cbd42a373b850abd737ee5668fdc/research/math-fleet/workers/w127/signed/three-checked-signed-submissions.json",
+      "h2": {
+        "sequence": 36646,
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "fork": "429",
+        "canonical": "404",
+        "upstream_pr": 208229,
+        "state": "open/unmerged"
+      },
+      "h3": {
+        "sequence": 36280,
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "fork": "429",
+        "canonical": "404",
+        "upstream_pr": 207605,
+        "state": "open/unmerged"
+      },
+      "verdicts": "Both actual archived verdicts accepted with propext, Classical.choice, Quot.sound only; archive blobs match signed manifest. Five official and clean run jobs succeeded.",
+      "runs": [
+        47492965060,
+        47494355926,
+        47495571912,
+        47489315635,
+        47490321343
+      ],
+      "live_earliest": "Both exact independent earliest URL, signed receipt URL, problem card and submission API reads inaccessible. No new receipt claims.",
+      "related_h1_pr": 208990,
+      "root": "Live root open, zero agents; canonical root proof 404",
+      "pr_census": "Exact H2, H3 and separate H1 changed filenames verified. One related root variant changed-file list read; five failed. Comprehensive fresh fork census incomplete.",
+      "no_duplicate_filing": true,
+      "no_canonical_merge_confirmed": true
     }
   },
   "lease_claim": {
