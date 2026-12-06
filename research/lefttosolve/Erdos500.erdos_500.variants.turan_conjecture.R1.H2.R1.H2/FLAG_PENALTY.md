@@ -36,3 +36,19 @@ node verification/verify_flag_penalty.mjs path/to/accepted-H1.lean
 The complete expected output is in `verification/six-vertex-flag-penalty.json`. The replay partitions all 1,048,576 labeled masks into 2,136 isomorphism classes. Exactly 964 classes, representing 477,965 labeled masks, meet the nonempty-quartet condition. Direct evaluation of 694,080 ordered scores agrees with the calculation by classes. All 34 score rows from H1 agree as well.
 
 The finite Lean certificate in `W390FlagPenalty.lean` imports eight row files. Its tests use kernel reduction. The conversion to the original integer score, permutation transport, quartet expectation, and final averaging are separate named declarations in the worker audit manifest.
+
+## High one-edge density
+
+For a uniformly chosen ordered pair of vertices, let `A` be the mean square of its normalized codegree. The exact four-slot edge and adjacent-face moments are `4g` and `6A`. Averaging the parity of the five four-subsets in a five-slot host gives `b + 3A ≤ 3/5 + g`.
+
+On seven vertices, write `e₇` for the number of edges, `b₇` for the number of one-edge quartets, and `P₇` for the sum over quartets of the number of pairs of present faces. The finite calculation gives
+
+```text
+10 b₇ ≤ 105 + 25 e₇ − 8 P₇.
+```
+
+The equivalent signed sum weights quartets with zero, one, two and three edges by 4, −1, 10 and −3. Each quartet occurs in three six-vertex deletions. A negative seven-vertex sum would therefore have a negative six-vertex deletion. Exactly five least six-vertex masks have negative weight. The Lean table checks every possible link for the seventh vertex over each of these five bases.
+
+The independent seven-vertex enumeration covers 6,328,684,392 labeled tetrahedron-free hosts. Two counts agree on the multiplicities of all 1,185 triples `(e₇,b₇,P₇)`. Run `node verification/seven-hosts.mjs` to reproduce the receipt or add `--table` to print every multiplicity.
+
+Averaging all seven slots of an arbitrary host gives `b + (24/5) A ≤ 3/10 + (5/2) g`. Since `A ≥ g²`, ordered one-edge density at least 28/135 forces ordered edge density at most 5/9. The exact formal statement is `W390SevenDensity.five_ninths_of_large_defect`. Native verification is pending.

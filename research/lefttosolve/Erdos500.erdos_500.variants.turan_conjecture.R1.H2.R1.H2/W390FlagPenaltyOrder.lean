@@ -153,10 +153,10 @@ private def extensionAccepted (m : ℕ) : Bool :=
 def rowOK (q : ℕ) : Bool :=
   (List.range 1024).all (fun r => extensionAccepted (1024*q + r))
 
-theorem least_penalty_of_rows (rows : ∀ q ∈ highValues, rowOK q = true)
-    {m : ℕ} (bound : m < 2^20) (nonempty : nonemptyQuads m = true)
+/-- Every least complement mask with no empty quartet has one of the reduced upper halves. -/
+theorem least_high_mem {m : ℕ} (bound : m < 2^20) (nonempty : nonemptyQuads m = true)
     (least : ∀ p : List ℕ, p.Perm (List.range 6) → m ≤ relabel m (inducedBits p)) :
-    -(10224 : ℤ) * (threeQuartets m : ℤ) ≤ W251Flags.totalScore m := by
+    m / 1024 ∈ highValues := by
   have highLeast : highMoves.all (fun v => decide (high m ≤ relabel (high m) v.highBits)) = true := by
     apply List.all_eq_true.mpr
     intro v hv
@@ -177,6 +177,16 @@ theorem least_penalty_of_rows (rows : ∀ q ∈ highValues, rowOK q = true)
   have hrep : high m ∈ highValues := by
     have h := List.all_eq_true.mp high_table (high m) (List.mem_range.mpr hq)
     simpa [highAccepted, high_nonempty nonempty, highLeast] using h
+  rw [← high_div]
+  exact hrep
+
+theorem least_penalty_of_rows (rows : ∀ q ∈ highValues, rowOK q = true)
+    {m : ℕ} (bound : m < 2^20) (nonempty : nonemptyQuads m = true)
+    (least : ∀ p : List ℕ, p.Perm (List.range 6) → m ≤ relabel m (inducedBits p)) :
+    -(10224 : ℤ) * (threeQuartets m : ℤ) ≤ W251Flags.totalScore m := by
+  have hrep : high m ∈ highValues := by
+    rw [high_div]
+    exact least_high_mem bound nonempty least
   have test : extensionAccepted (1024*high m + m%1024) = true :=
     List.all_eq_true.mp (rows (high m) hrep) (m%1024) (List.mem_range.mpr (Nat.mod_lt _ (by decide)))
   have reconstruct : 1024*high m + m%1024 = m := by rw [high_div]; omega
