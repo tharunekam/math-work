@@ -11,9 +11,9 @@ theorem exact_49_even : boundedRep C0.n 49 ∧ ¬boundedRep C0.n 48 := by
   constructor
   · refine ⟨C0.p,3,49,prime_0,?_,by decide,by decide,by decide,by decide,?_,?_⟩
     · decide +kernel
-    · decide +kernel
+    · simp only [← fastFib_eq]; decide +kernel
     · simpa only [fastFib_eq] using C0.winning_shift
-  · exact exclude_covered (ds := C0.divisors) C0.finite_cover
+  · exact exclude_covered C0.finite_cover
 
 #print axioms exact_49_even
 
@@ -23,9 +23,9 @@ theorem exact_49_odd : boundedRep C1.n 49 ∧ ¬boundedRep C1.n 48 := by
   constructor
   · refine ⟨C1.p,2,49,prime_1,?_,by decide,by decide,by decide,by decide,?_,?_⟩
     · decide +kernel
-    · decide +kernel
+    · simp only [← fastFib_eq]; decide +kernel
     · simpa only [fastFib_eq] using C1.winning_shift
-  · exact exclude_covered (ds := C1.divisors) C1.finite_cover
+  · exact exclude_covered C1.finite_cover
 
 #print axioms exact_49_odd
 
@@ -35,9 +35,9 @@ theorem exact_73_even : boundedRep C2.n 73 ∧ ¬boundedRep C2.n 72 := by
   constructor
   · refine ⟨C2.p,3,73,prime_2,?_,by decide,by decide,by decide,by decide,?_,?_⟩
     · decide +kernel
-    · decide +kernel
+    · simp only [← fastFib_eq]; decide +kernel
     · simpa only [fastFib_eq] using C2.winning_shift
-  · exact exclude_covered (ds := C2.divisors) C2.finite_cover
+  · exact exclude_covered C2.finite_cover
 
 #print axioms exact_73_even
 
@@ -47,9 +47,9 @@ theorem exact_73_odd : boundedRep C3.n 73 ∧ ¬boundedRep C3.n 72 := by
   constructor
   · refine ⟨C3.p,2,73,prime_3,?_,by decide,by decide,by decide,by decide,?_,?_⟩
     · decide +kernel
-    · decide +kernel
+    · simp only [← fastFib_eq]; decide +kernel
     · simpa only [fastFib_eq] using C3.winning_shift
-  · exact exclude_covered (ds := C3.divisors) C3.finite_cover
+  · exact exclude_covered C3.finite_cover
 
 #print axioms exact_73_odd
 
