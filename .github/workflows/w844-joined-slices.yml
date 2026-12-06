@@ -1,4 +1,4 @@
-name: Verify the exact shared quotient and adaptive W844 sieve rank lookups
+name: Verify W844 signed prime operands, the first native checkpoint and packed-rank lemmas
 on:
   push:
     branches: [research/math-fleet/w844]
@@ -18,7 +18,7 @@ jobs:
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_ARCHIVE_SHA: c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
     steps:
-      - name: Retire the superseded five-module job only while it is queued
+      - name: Retire exact superseded private module checks still waiting for a runner
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -26,12 +26,14 @@ jobs:
           python - <<'PY'
           import json, os, subprocess
           repo=os.environ["GITHUB_REPOSITORY"]
-          endpoint=f"repos/{repo}/actions/runs/47673325400"
-          run=json.loads(subprocess.check_output(["gh","api",endpoint]))
-          if (run["head_branch"]=="research/math-fleet/w844"
-              and run["head_sha"]=="0cf483b21ec7a7d2455305c404fe303e0516acc8"
-              and run["path"]==".github/workflows/w844-joined-slices.yml" and run["status"]=="queued"):
-              subprocess.run(["gh","api","--method","POST",endpoint+"/cancel"],check=False)
+          path=".github/workflows/w844-joined-slices.yml"
+          predecessors={47673325400:"0cf483b21ec7a7d2455305c404fe303e0516acc8",47674094712:"483ea22dcbc5bd3d57a40090ebd6cc64f84d2c93"}
+          for number, head in predecessors.items():
+              endpoint=f"repos/{repo}/actions/runs/{number}"
+              run=json.loads(subprocess.check_output(["gh","api",endpoint]))
+              if (run["head_branch"]=="research/math-fleet/w844" and run["head_sha"]==head
+                  and run["path"]==path and run["status"]=="queued"):
+                  subprocess.run(["gh","api","--method","POST",endpoint+"/cancel"],check=False)
           PY
       - name: Preserve the canonical source bytes
         run: |
@@ -71,7 +73,7 @@ jobs:
           if ((Get-Content -Raw formal/lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Lean pin mismatch" }
           $mpin = ((Get-Content -Raw formal/lake-manifest.json | ConvertFrom-Json).packages | Where-Object name -eq mathlib).rev
           if ($mpin -ne $env:MATHPIN) { throw "Mathlib pin mismatch" }
-      - name: Compile both corrected packed lemmas, index lookups and the exact 128-bit prefix
+      - name: Compile signed prime-count lemmas, packed ranks and the first original two-segment checkpoint
         working-directory: formal
         run: |
           $ErrorActionPreference = 'Stop'
