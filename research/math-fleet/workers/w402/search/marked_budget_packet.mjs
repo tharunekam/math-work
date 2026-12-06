@@ -221,7 +221,7 @@ function generate(worker,plans,output) {
     largest_source:Math.max(...files.map(f=>f.bytes)),pilot:measured.path,pilot_rows:measured.rows}));
 }
 
-export {emitDistance,graphTarget};
+export {caseReduction,emitDistance,graphTarget,proveActiveIntervals};
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const args=process.argv.slice(2);

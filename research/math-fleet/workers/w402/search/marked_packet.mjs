@@ -102,15 +102,17 @@ function newReduction(canonicalPath, originalDistance, patterns) {
 
 function newLeaf(original, clip, reduced, distance, index, item, patterns, intervals, kernel, target = reduced.ns+".H"+(index+1), growthBridge = null) {
   const growth = growthBridge !== null;
-  const old = "Erdos64BoundedCycles."+(growth?"GrowthDistance":"LocalDistance")+distance;
-  const assumptions = growth ? "independent smaller " : "";
+  const shell = growth && original.includes("namespace Erdos64ShellCycles.ShellDistance"+distance+"\n");
+  const old = shell ? "Erdos64ShellCycles.ShellDistance"+distance :
+    "Erdos64BoundedCycles."+(growth?"GrowthDistance":"LocalDistance")+distance;
+  const assumptions = growth && !shell ? "independent smaller " : "";
   const ns = old+"Region"+(index+1);
   const sourceStart = clip.indexOf("namespace "+old+"\n");
   if(sourceStart<0)throw Error("local certificate absent");
   const moduleBody=[kernel,growthBridge].filter(Boolean).map(text=>
     text.slice(text.indexOf("namespace Erdos64BoundedCycles"),text.indexOf("#print axioms")).trim()+"\n\n").join("");
   let s = clip.slice(0,sourceStart).replace(/^import OMAReductions\.[^\n]+/, "import "+reduced.module) +
-    moduleBody + clip.slice(sourceStart);
+    (shell ? moduleBody.replaceAll("Erdos64BoundedCycles","Erdos64ShellCycles") : moduleBody) + clip.slice(sourceStart);
   const one=(from,to)=>{if(s.split(from).length!==2)throw Error("nonunique source anchor: "+from.slice(0,90));s=s.replace(from,()=>to);};
   const active = intervals.map(([lo,hi])=>lo===hi?"i = "+lo:lo===0?"i ≤ "+hi:"("+lo+" ≤ i ∧ i ≤ "+hi+")").join(" ∨ ");
   const excluded = item.excluded_patterns;
@@ -161,9 +163,10 @@ function newLeaf(original, clip, reduced, distance, index, item, patterns, inter
   if(exc)header+="\n    "+exc;
   if(positive)header+="\n    (yes : "+markedPattern(positive).pred+")";
   const unusedConn = positive ? header.replace("(connected : G.Connected)","(_connected : G.Connected)") : header;
-  const growthFuel=growth ? Number(clip.slice(sourceStart).match(/growthGuard programs growthWord (\d+) 21/)[1]) : 0;
-  const theorem=growth ? "growth_search_from_marked_row" : "local_search_from_marked_row";
-  const advice=growth ? assumptions+"programs growthWord "+growthFuel+" " : "";
+  const guardCall=shell ? /shellGrowthGuard matrixProgram growthWord (\d+) 21/ : /growthGuard programs growthWord (\d+) 21/;
+  const growthFuel=growth ? Number(clip.slice(sourceStart).match(guardCall)[1]) : 0;
+  const theorem=shell ? "shell_search_from_marked_row" : growth ? "growth_search_from_marked_row" : "local_search_from_marked_row";
+  const advice=growth ? assumptions+(shell?"matrixProgram":"programs")+" growthWord "+growthFuel+" " : "";
   const finishProof=unusedConn+" : Dyadic G := by\n"+
     "  apply "+theorem+" (total := "+total+") (root := "+item.root+") G\n"+
     "    distance cap floor ordinary atA atB near "+advice+"db witness (by decide)\n"+
