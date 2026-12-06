@@ -221,18 +221,42 @@ def prepare(output, checker, version):
                       if key not in ("files", "identifiers")} | {"durable_commit": commit}, indent=2), flush=True)
 
 
+BASE_RUN = 47617173263
+BASE_SOURCE = "3e6c2c3558391900b98757383ae32ce579e67bbd"
+BASE_ID = 15981873252
+BASE_DIGEST = "sha256:0d07fce21b9fcb6039c8f606d9f403599d00001577ae76b5ade7f91f4ae957cb"
+
+
+def original_base():
+    raw, metadata = artifact(BASE_RUN, "full22-kernel-base", BASE_SOURCE)
+    assert metadata["id"] == BASE_ID and metadata["digest"] == BASE_DIGEST
+    assert len(raw) == 5337307
+    return raw, metadata
+
+
+def verify_base(build, version=None):
+    receipt = read_json(build / "kernel22-base.json")
+    assert receipt["worker"] == BASE_SOURCE and receipt["exit_status"] == 0
+    assert "4.33.1" in receipt["compiler"] and COMPILER in receipt["compiler"]
+    if version is not None:
+        assert receipt["compiler"] == version
+    assert receipt["original_geometric_source"] == "40368458a6a96300334d935f056e3008616655f3"
+    assert (build / "PackedForest.lean").read_bytes() == (HERE / "PackedForest.lean").read_bytes()
+    assert receipt["files"] == fingerprints(build)
+    rows = geometry()
+    assert receipt["geometry_rows"] == len(rows)
+    assert {tuple(row) for row, _ in receipt["identifiers"]} == {tuple(row[:4]) for row in rows}
+    for name in receipt["pages"]:
+        assert (build / (name + ".olean")).is_file()
+    return receipt
+
+
 def load_base(output, version):
-    raw, source = artifact(os.environ["GITHUB_RUN_ID"], "full22-kernel-base", os.environ["GITHUB_SHA"])
+    raw, metadata = original_base()
     build = output / "build"
     build.mkdir()
     unpack(zip_entry(raw, "kernel22-base.tar.gz"), build)
-    receipt = read_json(build / "kernel22-base.json")
-    assert receipt["worker"] == os.environ["GITHUB_SHA"] and receipt["compiler"] == version
-    assert receipt["exit_status"] == 0
-    for name, expected in receipt["files"].items():
-        assert digest(build / name) == expected, name
-    return build, receipt, source
-
+    return build, verify_base(build, version), metadata
 
 def part(output, index, checker, version):
     assert 0 <= index < 24

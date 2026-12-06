@@ -1,11 +1,13 @@
 """Recover existing certified range objects from their original Actions archives."""
+import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
 
-from check_full22 import COMPRESSION_RUN, COMPRESSION_SOURCE, artifact, validate_range, zip_entry
+from check_full22 import (BASE_RUN, BASE_SOURCE, COMPRESSION_RUN, COMPRESSION_SOURCE, artifact,
+                          original_base, unpack, validate_range, verify_base, zip_entry)
 from compress_catalogue import PREFIX, api
 from replay_duals import verify
 
@@ -47,5 +49,34 @@ def recover():
     Path("recovered-ranges.json").write_text(json.dumps(recovered, indent=2) + "\n")
 
 
+def recover_base():
+    raw, meta = original_base()
+    work = Path("checked-geometry")
+    work.mkdir()
+    data = zip_entry(raw, "kernel22-base.tar.gz")
+    unpack(data, work)
+    receipt = verify_base(work)
+    source = work / "kernel22-base.json"
+    files = []
+    for name, content in (("kernel22-base.tar.gz", data), (source.name, source.read_bytes())):
+        blob = hashlib.sha1(f"blob {len(content)}\0".encode() + content).hexdigest()
+        subprocess.run(["gh", "api", "--silent", "--method", "HEAD",
+                        f"repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs/{blob}"], check=True)
+        files.append({"path": PREFIX + "/" + name, "blob": blob, "bytes": len(content),
+                      "sha256": hashlib.sha256(content).hexdigest()})
+    result = {"kind": "checked22_geometry", "source": BASE_SOURCE, "run": BASE_RUN,
+              "artifact": meta["id"], "archive_digest": meta["digest"], "files": files,
+              "compiler": receipt["compiler"], "geometry_rows": receipt["geometry_rows"],
+              "axioms": receipt["axioms"], "exit_status": 0}
+    print(json.dumps(result, sort_keys=True), flush=True)
+    Path("recovered-base.json").write_text(json.dumps(result, indent=2) + "\n")
+
+
 if __name__ == "__main__":
-    recover()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mode", choices=("base", "ranges"))
+    args = parser.parse_args()
+    if args.mode == "base":
+        recover_base()
+    else:
+        recover()

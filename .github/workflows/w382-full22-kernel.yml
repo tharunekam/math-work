@@ -10,6 +10,9 @@ on:
       - 'research/math-fleet/workers/w382/forest/compress_catalogue.py'
       - 'research/math-fleet/workers/w382/forest/compress_catalogue.mjs'
       - 'research/math-fleet/workers/w382/forest/full22-original.json'
+concurrency:
+  group: w382-full22-original-geometry
+  cancel-in-progress: false
 permissions:
   contents: write
   actions: read
@@ -18,11 +21,11 @@ env:
   PYTHONUTF8: '1'
 jobs:
   recover:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 30
     permissions:
       contents: read
-      actions: read
+      actions: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -31,64 +34,44 @@ jobs:
             research/math-fleet/workers/w382/forest
             research/math-fleet/workers/w382/halves
             research/math-fleet/workers/w382/unit
+      - name: Authenticate the original completed geometry and recover its Git objects
+        run: python3 research/math-fleet/workers/w382/forest/recover_ranges.py base
+      - name: Release superseded W382 runs that have not started any range proof
+        env:
+          EXPECTED_WORKFLOW: .github/workflows/w382-full22-kernel.yml
+        shell: python
+        run: |
+          import json, os, subprocess
+          repo = os.environ["GITHUB_REPOSITORY"]
+          def read(path):
+              return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/{path}"]))
+          for run_id, sha in ((47617173263, "3e6c2c3558391900b98757383ae32ce579e67bbd"),
+                              (47638005150, "6d8d095051326a99fabce9696d7271a9ecfffc73")):
+              path = f"actions/runs/{run_id}"
+              info = read(path)
+              assert info["path"] == os.environ["EXPECTED_WORKFLOW"] and info["head_sha"] == sha
+              assert info["head_branch"] == "research/math-fleet/w382"
+              jobs = read(path + "/jobs?per_page=100")["jobs"]
+              if info["status"] == "completed" or any(j["name"].startswith("cases (") and
+                                                       j["status"] != "queued" for j in jobs):
+                  continue
+              result = subprocess.run(["gh", "api", "--method", "POST", "--silent",
+                                       f"repos/{repo}/{path}/cancel"], capture_output=True, text=True)
+              if result.returncode and read(path)["status"] != "completed":
+                  print(f"Earlier run {run_id} still active: {result.stderr.strip()}")
+              else:
+                  print(f"Released superseded run {run_id} after authenticating its input.")
       - name: Recheck the original range archives and identify their Git objects
-        run: python3 research/math-fleet/workers/w382/forest/recover_ranges.py
+        run: python3 research/math-fleet/workers/w382/forest/recover_ranges.py ranges
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: recovered-original-range-objects
-          path: recovered-ranges.json
+          path: |
+            recovered-ranges.json
+            recovered-base.json
           if-no-files-found: error
           retention-days: 30
-  prepare:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 360
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-          sparse-checkout: |
-            research/math-fleet/workers/w382/forest
-            research/math-fleet/workers/w382/halves
-            research/math-fleet/workers/w382/unit
-            research/math-fleet/workers/w382/extrema
-      - name: Verify the exact native Lean compiler
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          python3 -m py_compile research/math-fleet/workers/w382/forest/check_full22.py
-          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
-          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
-          mkdir lean-native
-          tar --zstd -xf lean.tar.zst -C lean-native
-          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
-          "$compiler" --version
-          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
-      - name: Prove the geometric constructors and every original row
-        run: |
-          set -euo pipefail
-          python3 research/math-fleet/workers/w382/forest/check_full22.py prepare result "$W382_LEAN"
-      - name: Preserve the complete checked import tree
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: full22-kernel-base
-          path: |
-            result/kernel22-base.tar.gz
-            result/publication-*.json
-          retention-days: 30
-      - name: Preserve original diagnostics
-        if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: full22-kernel-base-diagnostics
-          path: |
-            result/base/*.lean
-            result/base/*.log
-            result/base/*.command
-            result/base/*.jsonl
-            result/base/*.json
-          retention-days: 30
   cases:
-    needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
