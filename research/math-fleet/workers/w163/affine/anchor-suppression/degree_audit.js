@@ -53,4 +53,27 @@ function audit(){
   for(let m=3;m<=7;m++){const N=1<<m,ell=Array.from({length:N},(_,u)=>((u&1)===0&&(u&2)!==0)?1:0);for(let u=0;u<N;u++)for(let v=0;v<N;v++){const D=ell[u]^ell[v]^ell[u^v];if(D&&!parity(D&u)&&!parity(D&v))throw Error("rank-one control");}}
   return {maps,diagonal,polyChecks,strictBudget,parityChecks,extensions,allAnchorMaps,allAnchorExtensions,nonlinearMaps,closedTests,supportChecks,maximalTests,badPlanes,positiveBadBounds};
 }
-console.log(JSON.stringify(audit()));
+function targeted(){
+  const parity=x=>{x^=x>>>16;x^=x>>>8;x^=x>>>4;return (0x6996>>>(x&15))&1};
+  let targetedMaps=0,targetedPoints=0,targetedPlanes=0,targetedPositiveBounds=0;
+  for(let m=5;m<=13;m+=2)for(let d=2;d<=Math.min(5,m-2);d++){
+    const N=1<<m;
+    const ell=x=>{
+      let y=0;
+      if(x&1)for(let i=1;i<m;i+=2){if(x&(1<<i))y^=1<<(i+1);if(x&(1<<(i+1)))y^=1<<i;}
+      // Extra term independent of bit zero. It vanishes at e0 and preserves diagonal.
+      if(d>2){let mon=0;for(let j=3;j<=d+1;j++)mon|=1<<j;
+        if((x&mon)===mon)y^=((x&2)<<1)^((x&4)>>1);}
+      return y;
+    };
+    let n=0;for(let z=0;z<N;z++){let D=ell(1)^ell(z)^ell(z^1);
+      if(parity(ell(z)&z)||parity(D&1)||parity(D&z)||((D===0)!==(z<2)))throw Error("symplectic maximal line");
+      if(z>=2)n++;targetedPoints++;
+    }
+    const B=2*d-1,planes=n/2;
+    if(B<m-1){targetedPositiveBounds++;if(planes<Math.ceil((2**(m-B)-2)/2))throw Error("targeted positive bound");}
+    targetedMaps++;targetedPlanes+=planes;
+  }
+  return {targetedMaps,targetedPoints,targetedPlanes,targetedPositiveBounds};
+}
+console.log(JSON.stringify({...audit(),...targeted()}));

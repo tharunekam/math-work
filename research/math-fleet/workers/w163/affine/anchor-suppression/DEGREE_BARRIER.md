@@ -71,3 +71,15 @@ Thus, when the old compatible-set cap is k-1, either a maximal additive subspace
 The proof is elementary and analytic; it uses the previous worker's exact affine-edge criterion and elementary Boolean polynomial parity/support arguments. It is not represented as an independently adjudicated new public result. The attached deterministic audit checks degree reduction, zero-set parity, extension identities, and quantitative support counting for diagonal-zero polynomial maps. Core Lean candidates formalize scalar additive extension and parity identities, not the whole polynomial-count theorem. No official root checker or upstream submission is claimed.
 
 Audit output: {"maps":400,"diagonal":97424,"polyChecks":1564,"strictBudget":161,"parityChecks":213,"extensions":36780,"allAnchorMaps":51,"allAnchorExtensions":907,"nonlinearMaps":238,"closedTests":494032,"supportChecks":204,"maximalTests":51,"badPlanes":285,"positiveBadBounds":0}
+
+## 4. Nonvacuous higher-degree partial-suppression witnesses
+
+The lower bound (4) can have exponentially many surviving directions even with a maximal additive subspace of dimension one. Let V=⟨e⟩⊕W, W even-dimensional, with a nondegenerate alternating bilinear form B₀ on W. Let
+```
+ℓ_(ae+w)(be+v) = a B₀(w,v) + F_w(v),
+```
+where F:W→W* is any diagonal-zero polynomial map with F₀=0 (it is independent of a). Then ℓ is diagonal-zero and ℓ_e=0. Direct subtraction shows D(e,z)=B₀(w,-) for z=ae+w; it vanishes exactly when w=0, while D(e,z)(e)=D(e,z)(z)=0 for every z. Consequently H=⟨e⟩ is maximal additive, I≡1 for this H, and every two-dimensional direction containing e violates (A). There are exactly 2^(m-1)-1 such directions. At least half the affine cosets of each support the diagonal 3+3 split for any old signs.
+
+For any desired degree d≥3 and dim W≥d+1, choose F_w=w₃⋯w_(d+1)(w₁e₂*+w₂e₁*) in a basis of W. This has degree d, is diagonal-zero, and does not alter the defect D(e,z). For d=2 use F=0. Thus the quantitative conclusion is not restricted to quadratic maps. The targeted audit checks this family in dimensions 5,7,9,11,13, including 14 instances where bound (4) is strictly positive. It checks every point and counts each bad plane exactly twice by its two outside points.
+
+Targeted audit output: {"targetedMaps":18,"targetedPoints":43584,"targetedPlanes":21774,"targetedPositiveBounds":14}.
