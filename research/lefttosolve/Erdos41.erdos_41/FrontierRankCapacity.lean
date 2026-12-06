@@ -43,7 +43,7 @@ theorem take_cap (deadline : Nat → Nat) (mono : ∀i j,i≤j → deadline i≤
       obtain ⟨_,cap,rest⟩ := fit
       change x∈z::zs.take j at hx
       rcases List.mem_cons.mp hx with rfl|ht
-      · exact cap.trans (mono _ _ (by omega))
+      · exact Nat.le_trans cap (mono _ _ (by omega))
       · have h := ih (depth+1) (z::row) rest j ht
         simpa only [Nat.succ_eq_add_one,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using h
 

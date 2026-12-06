@@ -32,7 +32,7 @@ theorem signal (a J : Nat) (K W G : Nat → Nat) (selection : Nat → Nat → Op
   apply total_congr
   intro p _
   rw [bin,bin]
-  simp only [Int.pow_succ,Int.pow_one]
+  simp only [Int.pow_succ,Int.pow_zero,Int.one_mul]
   ac_rfl
 
 theorem width_scale (a H J : Nat) (T G : Nat → Nat) (j : Nat) :
@@ -60,6 +60,7 @@ def naturalNoise (H N Q M : Nat) : Nat :=
 theorem cast_noise (H N Q M : Nat) : (naturalNoise H N Q M:Int)=noise H N (Q:Int) M := by
   unfold naturalNoise noise
   simp only [cast_add,cast_mul,cast_pow]
+  rfl
 
 /-- An integer dilation of ranks by a and of physical centers by b pays
 at most p/q times the fourth power of the rank dilation after normalization.
