@@ -56,9 +56,10 @@ theorem extend_bits (word p k : Nat) (inside : p<2^k)
   by_cases before : i<k
   · rw [if_pos before]
     exact same i before
-  · obtain rfl : i=k := by omega
+  · have eq : i=k := by omega
+    subst i
     rw [if_neg before,Nat.sub_self]
-    cases h : word.testBit k <;> decide
+    cases word.testBit k <;> rfl
 
 theorem after_bit (word p k d : Nat) (inside : p<2^k)
     (same : ∀ i, i<k → word.testBit i=p.testBit i) (ready : d+2≤k) :

@@ -58,7 +58,8 @@ theorem deadline (width a b cap : Nat) (apos : 0<a) (value : Nat → Nat)
       rw [ih,Nat.add_assoc]
   have sum := path a b (fun k => value (state k)) waits localLaw n
   have bound := bounded (state 0)
-  have total : a*W51.PairPotential.elapsed waits n≤b*n+cap := by dsimp only at sum; omega
+  change a*W51.PairPotential.elapsed waits n+value (state n)≤b*n+value (state 0) at sum
+  have total : a*W51.PairPotential.elapsed waits n≤b*n+cap := by omega
   have div : W51.PairPotential.elapsed waits n≤(b*n+cap)/a :=
     (Nat.le_div_iff_mul_le apos).mpr (by
       rw [Nat.mul_comm (W51.PairPotential.elapsed waits n) a]
