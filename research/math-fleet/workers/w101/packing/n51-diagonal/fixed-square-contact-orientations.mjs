@@ -86,7 +86,30 @@ export function fixedFrame(side,tiles,limit,joinedCrossings,options={}) {
    }
    rank++;
  }
- if(rank!==n)return {status:"flexible",rank,variables:n};
+ if(rank!==n){
+   if(rank+1!==n || !targets)return {status:"flexible",rank,variables:n};
+   const pivotColumns=rows.slice(0,rank).map(row=>row.slice(0,n).findIndex(x=>x!==0n));
+   const freeColumn=Array.from({length:n},(_,i)=>i).find(i=>!pivotColumns.includes(i));
+   if(freeColumn===undefined || pivotColumns.some(i=>i<0))throw Error("Missing free contact coordinate");
+   const freeCoordinateValues=[];
+   for(let value=0;value<=side;value++){
+     const resolved=Array(n);
+     for(let j=0;j<rank;j++){
+       const row=rows[j].slice();
+       row[n+T]-=row[freeColumn]*BigInt(value);
+       row[freeColumn]=0n;
+       resolved[pivotColumns[j]]=row;
+     }
+     const freeRow=Array(n+T+1).fill(0n);
+     freeRow[freeColumn]=1n;
+     freeRow[n+T]=BigInt(value);
+     resolved[freeColumn]=freeRow;
+     const possible=matchableInventories(resolved,ids,n,T,targets);
+     if(possible.length)freeCoordinateValues.push({value,possible});
+   }
+   return {status:freeCoordinateValues.length?"flexible":"interval-incompatible",
+     rank,variables:n,freeColumn,freeCoordinateValues};
+ }
  const feasible=targets ? matchableInventories(rows,ids,n,T,targets) : null;
  if (feasible && !feasible.length) return {status:"interval-incompatible",rank,variables:n};
  const wanted=feasible ? new Set(feasible.map(labels=>labels.reduce((m,k)=>m|(1n<<BigInt(k-1)),0n).toString(16))) : null;
