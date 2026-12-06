@@ -1,0 +1,100 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "build_kind": "Dependency-ordered Lean kernel checks in separate invocations with cached imported objects",
+  "expected_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "file": "HallCertificate.lean",
+      "sha256": "c8a1ca6e9335205b04fc0728329f0baefcdc6411a6c1da21e3106af4336d1e10",
+      "command": [
+        "/dev/shm/w102-public-lean4331-core/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M700",
+        "-o",
+        "HallCertificate.olean",
+        "HallCertificate.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "file": "ProgressionCertificate.lean",
+      "sha256": "52a5287f342f9fdc0b0a0b0b5bf613aa08c557f3710a7f27e45c3a3dee11b9fe",
+      "command": [
+        "/dev/shm/w102-public-lean4331-core/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M700",
+        "-o",
+        "ProgressionCertificate.olean",
+        "ProgressionCertificate.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "file": "Dilation.lean",
+      "sha256": "ccdf15d9b96286222c5d34b424c00eb0119932765e84d734974a71905e62aaa5",
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "Dilation.olean",
+        "Dilation.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos711Finite.descend' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos711Finite.dilate_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "Hall398.lean",
+      "sha256": "28556f54d7080fc38f237282b068036c913af9bc4ddb9b650e0b54319f711322",
+      "command": [
+        "lean",
+        "-j1",
+        "-M",
+        "1200",
+        "-o",
+        "Hall398.olean",
+        "Hall398.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WindowCertificate.Case398.no_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WindowCertificate.Case398.minimum_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "file": "Dilated398.lean",
+      "sha256": "19c595e2b4d521a2e03f9d4f743d39571c4229c81daa83260b3f03f18015b36d",
+      "command": [
+        "lean",
+        "-j1",
+        "-M",
+        "1200",
+        "-o",
+        "Dilated398.olean",
+        "Dilated398.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos711Finite.dilated_398' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "conclusion": "For each n >= 398, at the specified scaled offset, all tuple lengths satisfy 1488*floor(n/398)+1 <= L.",
+  "fresh_import": {
+    "source": "import Dilated398\n#print axioms WindowCertificate.Case398.no_tuple\n#print axioms Erdos711Finite.dilate_obstruction\n#print axioms Erdos711Finite.dilated_398\n",
+    "command": [
+      "lean",
+      "-j1",
+      "-M700",
+      "Audit.lean"
+    ],
+    "exit": 0,
+    "stdout": "'WindowCertificate.Case398.no_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos711Finite.dilate_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos711Finite.dilated_398' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  }
+}
