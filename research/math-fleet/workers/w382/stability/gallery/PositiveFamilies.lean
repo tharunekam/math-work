@@ -23,8 +23,9 @@ def NoFour (T : Finset Nat) : Prop :=
 
 theorem noFour_of_canonical {T : Finset Nat} (h : (T : Set Nat).IsAPOfLengthFree 4) : NoFour T := by
   intro a d hd p0 p1 p2 p3
-  apply FourAP90.no_terms (a := a) (d := d) h (by decide) hd
+  apply FourAP90.no_terms (k := 4) (a := a) (d := d) h (by decide) hd
   intro i hi
+  change i < (4 : Nat) at hi
   have choices : i=0 ∨ i=1 ∨ i=2 ∨ i=3 := by omega
   rcases choices with rfl | rfl | rfl | rfl
   · simpa using p0

@@ -6,11 +6,14 @@ on:
       - '.github/workflows/w382-origin-normalization.yml'
       - 'research/math-fleet/workers/w382/census/NormalizeOrigin.lean'
       - 'research/math-fleet/workers/w382/census/check_origin.py'
+concurrency:
+  group: w382-origin-normalization-windows
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   normalization:
-    runs-on: windows-2022
+    runs-on: windows-latest
     timeout-minutes: 60
     env:
       PYTHONUTF8: '1'

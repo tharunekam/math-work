@@ -65,7 +65,7 @@ private theorem shifted_count_inside (selection : Nat → Bool) (first start wid
     change (if shifted selection first start then 1 else 0) +
         count (shifted selection first) (start+1) width =
       (if selection (first+start) then 1 else 0) + count selection (first+start+1) width
-    simpa only [head] using
+    simpa only [head, Nat.add_assoc] using
       congrArg (fun amount => (if selection (first+start) then 1 else 0) + amount)
         (ih (start+1) (by omega))
 

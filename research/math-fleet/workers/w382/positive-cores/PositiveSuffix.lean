@@ -34,8 +34,11 @@ theorem suffix_of_positive {m b : Nat}
     by_cases lo : i < 45
     · cases q : m.testBit i with
       | false => simp only [v,if_pos lo,q]
-      | true => simp [absent,initial,Nat.testBit_xor,Nat.testBit_and,Nat.testBit_two_pow_sub_one,lo,q] at h
-    · simp [absent,initial,Nat.testBit_xor,Nat.testBit_and,Nat.testBit_two_pow_sub_one,lo] at h
+      | true =>
+        simp only [absent,initial,Nat.testBit_xor,Nat.testBit_and,Nat.testBit_two_pow_sub_one] at h
+        simp [lo,q] at h
+    · simp only [absent,initial,Nat.testBit_xor,Nat.testBit_and,Nat.testBit_two_pow_sub_one] at h
+      simp [lo] at h
   have bound := cert v vf positive negative
   have left : count v 0 45 = count m.testBit 0 45 :=
     count_same_on 0 45 (fun j _ hi => by simp only [v,if_pos (by omega : j<45)])
@@ -64,29 +67,30 @@ theorem bank_nil : SuffixBank [] := by
 
 theorem bank_cons {a : Nat} {as : List Nat} (one : SuffixCase a) (more : SuffixBank as) :
     SuffixBank (a::as) := by
-  intro x hx
+  intro x hx s free retain
   rcases List.mem_cons.mp hx with h | h
-  · simpa only [h] using one
-  · exact more x h
+  · subst x
+    exact one free retain
+  · exact more x h free retain
 
 theorem bank_append {xs ys : List Nat} (left : SuffixBank xs) (right : SuffixBank ys) :
     SuffixBank (xs++ys) := by
-  intro x hx
+  intro x hx s free retain
   rcases List.mem_append.mp hx with h | h
-  · exact left x h
-  · exact right x h
+  · exact left x h free retain
+  · exact right x h free retain
 
 def ForMasks (ms : List Nat) : Prop :=
   ∀ {s : Nat → Bool}, Free s 90 → FourTermInterval.Extrema.mask s 0 45 ∈ ms →
     count s 0 90 ≤ 40
 
-def matches (a m : Nat) : Bool := decide (m &&& a = a ∧ count m.testBit 0 45 = 21)
+def acceptsWord (a m : Nat) : Bool := decide (m &&& a = a ∧ count m.testBit 0 45 = 21)
 
 theorem for_masks_of_anchor {a : Nat} {ms : List Nat} (one : SuffixCase a)
-    (checked : ms.all (matches a) = true) : ForMasks ms := by
+    (checked : ms.all (acceptsWord a) = true) : ForMasks ms := by
   intro s free member
   let m := FourTermInterval.Extrema.mask s 0 45
-  have good : matches a m = true := List.all_eq_true.mp checked m member
+  have good : acceptsWord a m = true := List.all_eq_true.mp checked m member
   have pair : m &&& a = a ∧ count m.testBit 0 45 = 21 := of_decide_eq_true good
   have same (i : Nat) (hi : i<45) : m.testBit i = s i := by
     simpa only [m,Nat.zero_add] using FourTermInterval.Extrema.mask_testBit s 0 45 i hi
