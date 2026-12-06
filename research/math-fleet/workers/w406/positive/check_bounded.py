@@ -13,6 +13,11 @@ ROOT_ID = "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.
 FIRST = ROOT_ID + ".R1"
 SECOND = FIRST + ".H1.R1"
 THIRD = SECOND + ".H1.R1"
+REDUCTION_BLOBS = {
+    "reductions/" + FIRST + ".lean": "a85f570615805b4f734d39b1c2969d3d8f81d114",
+    "reductions/" + SECOND + ".lean": "fbfdfaf46fa2ffef532dcd24a2fe4df5d50d39d3",
+    "reductions/" + THIRD + ".lean": "e5e3a735b4d4dd32a75989dd8d4b8c7ea4447598",
+}
 ARM_BLOBS = {
     "prime61-h1": ("H1", "17a80b21d2ee03953cf963cf8829dde244d8e0d6", 332106),
     "prime61-h2": ("H2", "db62185e1533ff67bf09e3bbda3964ac6da5c781", 199223),
@@ -104,6 +109,8 @@ def stage(workspace):
         digest = hashlib.sha256(data).hexdigest()
         blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
         revision = git(repo, "rev-parse", "HEAD")
+        if name in REDUCTION_BLOBS and blob != REDUCTION_BLOBS[name]:
+            raise ValueError("The registered prerequisite differs from the finite product certificate: " + name)
         if len(data) > 524288:
             raise ValueError("oversized candidate")
         if mode == "compact":

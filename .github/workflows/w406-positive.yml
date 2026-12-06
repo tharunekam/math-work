@@ -1002,7 +1002,7 @@ jobs:
     timeout-minutes: 90
     concurrency:
       group: math-fleet-w406-bounded-prime61-h${{ matrix.child }}
-      cancel-in-progress: false
+      cancel-in-progress: ${{ contains(github.event.head_commit.message, '[finite-product]') }}
     env:
       PYTHONUTF8: '1'
       MODE: prime61-h${{ matrix.child }}
@@ -1543,7 +1543,7 @@ jobs:
     timeout-minutes: 160
     concurrency:
       group: math-fleet-w406-early-stock-native-path
-      cancel-in-progress: false
+      cancel-in-progress: ${{ contains(github.event.head_commit.message, '[finite-product]') }}
     env:
       BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
