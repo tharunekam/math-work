@@ -6,7 +6,7 @@ mkdir -p "$out"
 export LEAN_PATH="$out${LEAN_PATH:+:$LEAN_PATH}"
 printf 'source=%s\n' "$(git -C "$src" rev-parse HEAD)"
 lean --version
-for module in FiveCensus FiveFinite SixCoprimeData SixCoprime; do
+for module in FiveCensus FiveFinite SixCoprimeData SixCoprime SixSharp; do
   case "$module" in Five*) dir="$2" ;; *) dir="$src" ;; esac
   input="$dir/$module.lean"
   blob="$(git -C "$src" hash-object "$input")"

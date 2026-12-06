@@ -34,7 +34,7 @@ jobs:
           sudo apt-get install -y elan ripgrep
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           elan toolchain install "$(cat lean-toolchain)"
-          lake exe cache get Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FinCases
+          lake exe cache get Mathlib.Data.Nat.Prime.Basic Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.IntervalCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FinCases Mathlib.Tactic.Choose Mathlib.Data.Fintype.Card
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
       - name: Check all theorem sources and record their axioms
         working-directory: formal
