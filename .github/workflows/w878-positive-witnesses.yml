@@ -1,0 +1,87 @@
+name: Check all 1532 order-35 cage witnesses in pinned Lean
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w878]
+    paths:
+      - '.github/workflows/w878-positive-witnesses.yml'
+      - 'research/math-fleet/workers/w878/models/kernel/**'
+      - 'research/math-fleet/workers/w878/models/PositiveCases.lean'
+      - 'research/math-fleet/workers/w878/models/classify_completions.py'
+      - 'research/math-fleet/workers/w878/models/model_witness.py'
+permissions:
+  contents: read
+jobs:
+  positive_tables:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 320
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w878/models
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned release and exact Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          mkdir -p ../receipts
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          f="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$f" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $f" | sha256sum -c -
+          tar --zstd -xf "$f" -C "$RUNNER_TEMP"
+          rm "$f"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lake exe cache get
+      - name: Regenerate the 48 shards from the archive and certify every witness
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          r="Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.lean"
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/ab3fc192578cf6cc5fa3881d54d93c2db0ae4dcd/reductions/$r" -o ../registered.lean
+          test "$(git hash-object ../registered.lean)" = c8d6e2b17edd334aca4e02370ba035aa93f27e95
+          root="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w878/models"
+          lake env python3 "$root/kernel/run_shards.py" "$root" "$GITHUB_WORKSPACE/registered.lean" "$GITHUB_WORKSPACE/receipts"
+      - name: Retain compiler stdout and immutable digest receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos64-positive-witness-kernel-receipts
+          path: receipts/
+          if-no-files-found: warn
+  receipt:
+    if: always() && !cancelled()
+    needs: positive_tables
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w878
+          sparse-checkout: research/math-fleet/workers/w878
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: erdos64-positive-witness-kernel-receipts
+          path: incoming
+      - name: Checkpoint exact replay receipts
+        env:
+          OUTCOME: ${{ needs.positive_tables.result }}
+        run: |
+          set -euo pipefail
+          dest="research/math-fleet/workers/w878/receipts/positive-kernel-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$dest"
+          cp -R incoming/. "$dest"
+          echo "$OUTCOME" > "$dest/job-outcome"
+          git add "$dest"
+          git -c user.name="Math fleet verifier" -c user.email="math-fleet@users.noreply.github.com" commit -m "Erdős 64 H2: record 1532-witness pinned replay $GITHUB_RUN_ID ($OUTCOME)"
+          git pull --rebase origin research/math-fleet/w878
+          git push origin HEAD:refs/heads/research/math-fleet/w878
