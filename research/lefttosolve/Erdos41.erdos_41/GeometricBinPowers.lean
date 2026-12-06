@@ -155,7 +155,7 @@ theorem capPair (A B J j d s : Nat) (left : s≤j) (right : j+d≤J)
   rw [first,second,last,←Nat.mul_add]
   apply Nat.mul_le_mul_left
   have y : 12*(s+d)=12*s+12*d := by omega
-  simpa only [monomial,Nat.pow_zero,Nat.one_mul,Nat.mul_one,y,Nat.pow_add,Nat.mul_add,
+  simpa only [monomial,Nat.pow_zero,Nat.one_mul,Nat.mul_one,y,Nat.pow_add,Nat.mul_add,Nat.add_mul,
     Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc] using safe
 
 /-- The smoothing length pays for the exceptional shared-coordinate term. -/
@@ -176,12 +176,12 @@ def geometricLevel (_J : Nat) (shift : Nat → Nat) (M j k : Nat) : Option Nat :
 theorem level_forward (J M j d : Nat) (s : Nat → Nat) (dm : d≤M) (sj : s d≤j) :
     geometricLevel J s M j (j+d)=some (j-s d) := by
   have h : (j-(j+d))+((j+d)-j)=d := by omega
-  simp only [geometricLevel,h,Nat.min_eq_left (by omega : j≤j+d),if_pos ⟨dm,sj⟩]
+  simp only [geometricLevel,h,Nat.min_eq_left (by omega : j≤j+d),if_pos (show d≤M ∧ s d≤j from ⟨dm,sj⟩)]
 
 theorem level_backward (J M j d : Nat) (s : Nat → Nat) (dm : d≤M) (sj : s d≤j) :
     geometricLevel J s M (j+d) j=some (j-s d) := by
   have h : ((j+d)-j)+(j-(j+d))=d := by omega
-  simp only [geometricLevel,h,Nat.min_eq_right (by omega : j≤j+d),if_pos ⟨dm,sj⟩]
+  simp only [geometricLevel,h,Nat.min_eq_right (by omega : j≤j+d),if_pos (show d≤M ∧ s d≤j from ⟨dm,sj⟩)]
 
 /-- Both orientations of every selected diagonal use precisely the
 corresponding covered test level. -/
@@ -199,12 +199,14 @@ theorem level_admissible (A B J M : Nat) (s : Nat → Nat)
     have dm := h.1
     have sm := h.2
     have alternatives : (m=j ∧ m+d=k) ∨ (m=k ∧ m+d=j) := by
-      by_cases h : j≤k
-      · left
-        simp only [m,Nat.min_eq_left h,d]
+      rcases Nat.le_total j k with jk|kj
+      · refine Or.inl ⟨Nat.min_eq_left jk,?_⟩
+        change min j k+((j-k)+(k-j))=k
+        rw [Nat.min_eq_left jk,Nat.sub_eq_zero_of_le jk,Nat.zero_add]
         omega
-      · right
-        simp only [m,Nat.min_eq_right (by omega : k≤j),d]
+      · refine Or.inr ⟨Nat.min_eq_right kj,?_⟩
+        change min j k+((j-k)+(k-j))=j
+        rw [Nat.min_eq_right kj,Nat.sub_eq_zero_of_le kj,Nat.add_zero]
         omega
     rcases alternatives with ⟨p,q⟩ | ⟨p,q⟩
     · have c := capPair A B J m d (s d) sm (by omega) (safe d dm)
