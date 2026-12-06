@@ -8,7 +8,7 @@ name: Check W863 Hodge research lemmas
       - 'research/lefttosolve/wp-hodge-conjecture/check_helpers.py'
       - '.github/workflows/w863-hodge.yml'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: w863-hodge-helpers
   cancel-in-progress: false
@@ -80,10 +80,16 @@ jobs:
         run: |
           python3 -I "../worker/$SOURCE/check_helpers.py" "../worker/$SOURCE" \
             ../upstream/statements/wp-hodge-conjecture.lean ../results "$GITHUB_SHA"
+      - name: Publish the native receipt before checking a repair
+        id: receipt
+        if: always() && hashFiles('results/receipt.json') != ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I "worker/$SOURCE/publish_receipt_blob.py" results/receipt.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w863-hodge-${{ github.sha }}-${{ github.run_attempt }}
+          name: w863-hodge-${{ github.sha }}-${{ github.run_attempt }}-${{ steps.receipt.outputs.blob_oid || 'no-receipt' }}
           path: |
             results/receipt.json
             results/partial-receipt.json
@@ -133,11 +139,17 @@ jobs:
           test "$(git -C ../corrected rev-parse HEAD)" = "$VERIFIED_REVISION"
           python3 -I "../worker/$SOURCE/check_helpers.py" "../corrected/$SOURCE" \
             ../upstream/statements/wp-hodge-conjecture.lean ../repair-results "$VERIFIED_REVISION"
+      - name: Publish the native repair receipt
+        id: repair_receipt
+        if: always() && hashFiles('repair-results/receipt.json') != ''
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I "worker/$SOURCE/publish_receipt_blob.py" repair-results/receipt.json
       - name: Archive the independently identified repair receipt
         if: always() && steps.correction.outputs.sha != ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w863-hodge-repair-${{ steps.correction.outputs.sha }}-${{ github.run_id }}
+          name: w863-hodge-repair-${{ steps.correction.outputs.sha }}-${{ github.run_id }}-${{ steps.repair_receipt.outputs.blob_oid || 'no-receipt' }}
           path: repair-results/*.json
           retention-days: 14
       - name: Preserve the native verdict of the original event commit
