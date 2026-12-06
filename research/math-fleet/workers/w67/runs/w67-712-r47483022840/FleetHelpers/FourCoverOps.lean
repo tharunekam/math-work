@@ -17,12 +17,12 @@ theorem real_allowed (i j : Index) (h : CopositiveLegal.compatiblePair matrix i 
     exact_mod_cast pos
 
 theorem face (s child : Nat) (i : Index)
-    (include : ∀ j : Index,s.testBit j.val=true→j≠i→child.testBit j.val=true)
+    (included : ∀ j : Index,s.testBit j.val=true→j≠i→child.testBit j.val=true)
     (ok : Pos child) : nonnegative matrix ((members s).erase i) := by
   apply CopositiveFaces.smaller _ ok
   intro j hj
   have m := mem_erase.mp hj
-  exact mem_filter.mpr ⟨mem_univ _,include j (mem_filter.mp m.2).2 m.1⟩
+  exact mem_filter.mpr ⟨mem_univ _,included j (mem_filter.mp m.2).2 m.1⟩
 
 theorem cover (s absent present : Nat) (i : Index)
     (left : ∀ j : Index,s.testBit j.val=true→j≠i→absent.testBit j.val=true)
