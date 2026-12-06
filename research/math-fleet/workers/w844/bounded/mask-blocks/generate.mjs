@@ -57,11 +57,10 @@ function prepareMasks(base, chunkSize = 512) {
     const prior = i === 0 ? "0" : `parityValue${i-1}`;
     code += `private def parityValue${i} : ℕ := 0x${chunks[i].parity.toString(16)}\n`;
     code += `${opt}private noncomputable def parityCheck${i} : PLift (parityRun W844Order.primeChunk${i} ${prior} = parityValue${i}) := ⟨by decide +kernel⟩\n`;
-    if(i<chunks.length-1)rewrites.push("parityRun_append");
     rewrites.push(`parityCheck${i}.down`);
   }
   const end = chunks.length - 1;
-  code += `\nprivate theorem parity_exact : H2Masks.parMask 31111 (primes 31110) = parityValue${end} := by\n  change parityRun (primes 31110) 0 = _\n  rw [W844Order.roster_eq]\n  unfold W844Order.primeRoster\n  rw [${rewrites.join(", ")}]\n\nprivate def squareValue : ℕ := 0x${square.toString(16)}\n${opt}private noncomputable def squareCheck : PLift (H2Masks.sqMask 31111 175 = squareValue) := ⟨by decide +kernel⟩\n\ntheorem NLm_eq : NLm = negMask 31110 175 (primes 31110) := by\n  unfold negMask\n  rw [squareCheck.down, parity_exact]\n  decide +kernel\n\ntheorem PLm_eq : PLm = posMask 31110 175 (primes 31110) := by\n  unfold posMask\n  rw [← NLm_eq, squareCheck.down]\n  decide +kernel\n`;
+  code += `\nprivate theorem parity_exact : H2Masks.parMask 31111 (primes 31110) = parityValue${end} := by\n  change parityRun (primes 31110) 0 = _\n  rw [W844Order.roster_eq]\n  unfold W844Order.primeRoster\n  simp only [parityRun_append]\n  rw [${rewrites.join(", ")}]\n\nprivate def squareValue : ℕ := 0x${square.toString(16)}\n${opt}private noncomputable def squareCheck : PLift (H2Masks.sqMask 31111 175 = squareValue) := ⟨by decide +kernel⟩\n\ntheorem NLm_eq : NLm = negMask 31110 175 (primes 31110) := by\n  unfold negMask\n  rw [squareCheck.down, parity_exact]\n  decide +kernel\n\ntheorem PLm_eq : PLm = posMask 31110 175 (primes 31110) := by\n  unfold posMask\n  rw [← NLm_eq, squareCheck.down]\n  decide +kernel\n`;
   const marker="set_option maxRecDepth 200000 in\ndef sortedB31110 : incFrom (primes 31110) 0 = true := by decide +kernel";
   if(base.split(marker).length!==2) throw Error("No unique original roster check");
   const v=base.indexOf("set_option maxRecDepth 200000 in\nprivate noncomputable def sealed_PLm_eq");

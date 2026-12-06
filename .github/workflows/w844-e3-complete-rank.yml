@@ -50,7 +50,7 @@ jobs:
           mkdir -p results/closure
           test "$(git -C work hash-object research/math-fleet/workers/w844/bounded/structural/StructuralOrder.lean)" = 9c7f3a7fb29862ed60510195f251972ec18cbb10
           test "$(git -C work hash-object research/math-fleet/workers/w844/publication/e3-closure/complete-kernel-receipt.json)" = f0bd7a0cf0409a803cd349b37041540f619eaa5e
-          test "$(git -C work hash-object research/math-fleet/workers/w844/bounded/mask-blocks/MaskPilot.lean)" = f602f22644f51623c52cbf9a4984e2a96c8276a1
+          test "$(git -C work hash-object research/math-fleet/workers/w844/bounded/mask-blocks/MaskPilot.lean)" = d2366d30291fd0947c237ef47a56fb20a209bf00
       - name: Preserve the public stock replay and retire a queued duplicate full numerical assembly
         env:
           GH_TOKEN: ${{ github.token }}
@@ -61,6 +61,10 @@ jobs:
           import json,os,subprocess
           root="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"
           def read(n): return json.loads(subprocess.check_output(["gh","api",root+str(n)]))
+          previous=read(47700921525)
+          if (previous["head_sha"]=="dc6564770a556850b8f28bc5494dbf14815c7cff" and previous["path"]==".github/workflows/w844-e3-complete-rank.yml"
+              and previous["head_branch"]=="research/math-fleet/w844" and previous["status"]=="queued"):
+              subprocess.run(["gh","api","--method","POST",root+"47700921525/cancel"],check=True)
           helper=read(47698577617)
           if (helper["head_sha"]=="43e559ef58bcd160d3477cdc6a482a898c9d247b" and helper["path"]==".github/workflows/w844-e3-complete-rank.yml"
               and helper["head_branch"]=="research/math-fleet/w844" and helper["status"]=="queued"):

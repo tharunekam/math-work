@@ -1,0 +1,39 @@
+{
+  "lean": "Lean 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release",
+  "prior": {
+    "git_blob": "f602f22644f51623c52cbf9a4984e2a96c8276a1",
+    "command": [
+      "../../native-lean/toolchains/lean-4.33.1-linux/bin/lean",
+      "-j",
+      "1",
+      "-M",
+      "3000",
+      "MaskPilot.lean"
+    ],
+    "exit": 1,
+    "start": "2026-12-06T21:37:18.271299+00:00",
+    "finish": "2026-12-06T21:37:32.839948+00:00",
+    "elapsed_seconds": 14.568649,
+    "maxrss_kib": 1795652,
+    "stdout": "MaskPilot.lean:111:0: warning: Definition `sortedB31110` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\nMaskPilot.lean:164:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  parityRun primeChunk0 0\nin the target expression\n  parityRun primeChunk6\n      (parityRun (primeChunk0 ++ primeChunk1 ++ primeChunk2 ++ primeChunk3 ++ primeChunk4 ++ primeChunk5) 0) =\n    parityValue6\n\n⊢ parityRun primeChunk6\n      (parityRun (primeChunk0 ++ primeChunk1 ++ primeChunk2 ++ primeChunk3 ++ primeChunk4 ++ primeChunk5) 0) =\n    parityValue6\n'W844Large4.PLm_eq' depends on axioms: [propext, sorryAx]\n'W844Large4.NLm_eq' depends on axioms: [propext, sorryAx]\n'W844Large4.RLm_eq' depends on axioms: [propext]\n'W844Large4.MLm_eq' depends on axioms: [propext]\n"
+  },
+  "repaired": {
+    "git_blob": "d2366d30291fd0947c237ef47a56fb20a209bf00",
+    "command": [
+      "../../native-lean/toolchains/lean-4.33.1-linux/bin/lean",
+      "-j",
+      "1",
+      "-M",
+      "2400",
+      "MaskPilot.lean"
+    ],
+    "exit": 0,
+    "started": "2026-12-06T21:38:31.426002+00:00",
+    "finished": "2026-12-06T21:39:00.163860+00:00",
+    "maxrss_kib": 2020640,
+    "stdout": "MaskPilot.lean:111:0: warning: Definition `sortedB31110` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n'W844Large4.PLm_eq' depends on axioms: [propext]\n'W844Large4.NLm_eq' depends on axioms: [propext]\n'W844Large4.RLm_eq' depends on axioms: [propext]\n'W844Large4.MLm_eq' depends on axioms: [propext]\n",
+    "stderr": "",
+    "sha256": "f31dafc1fd83fcdf6d18ac09ac7b0f2eae8826ec7ecfc9e1eb3ebecb1792e1bf"
+  },
+  "claim": "Each of the four literal mask equalities for the 31,110 bound was accepted; only propext occurs in each axiom report. This standalone core check covers the actual masks; it does not certify the complete H1 or H2 interval standalones."
+}
