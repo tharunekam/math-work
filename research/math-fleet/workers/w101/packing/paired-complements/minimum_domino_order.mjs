@@ -107,15 +107,43 @@ export function squareNetworkCandidates(levels,edges) {
     candidates.push({side:exact(2n*den),strips:strips.map(t=>t.map(exact)),
       levels:y.map(p=>exact(2n*p)),conductances:c.slice()});
   }
-  function choose(i) {
-    if(i===n){solve();return;}
-    if(i+1<n&&edges[i][0]===edges[i+1][0]&&edges[i][1]===edges[i+1][1]){
-      // The two equal-height parallel tiles are indistinguishable before
-      // orientation assignment. Equal conductances repeat a short side.
-      c[i]=1;c[i+1]=4;add(i+1,3n);choose(i+2);add(i+1,-3n);c[i+1]=1;return;
+  const incoming=Array.from({length:levels},()=>[]),outgoing=Array.from({length:levels},()=>[]);
+  for(let i=0;i<n;i++){const [u,v]=edges[i];outgoing[u].push(i);incoming[v].push(i);}
+  const adjacent=Array.from({length:n},()=>[]), fixed=new Int8Array(n).fill(-1);
+  function different(a,b){adjacent[a].push(b);adjacent[b].push(a);}
+  for(let i=0;i+1<n;i++)if(edges[i][0]===edges[i+1][0]&&edges[i][1]===edges[i+1][1]){
+    different(i,i+1);fixed[i]=0;fixed[i+1]=1;
+  }
+  for(let v=1;v<top;v++)if(incoming[v].length===1&&outgoing[v].length===1){
+    different(incoming[v][0],outgoing[v][0]);
+  }
+  if(outgoing[0].length===1 && incoming[top].length===1 && outgoing[0][0]!==incoming[top][0]){
+    different(outgoing[0][0],incoming[top][0]);
+  }
+  const lowerDet=determinant(mat), innerDet=determinant(mat.slice(0,-1).map(row=>row.slice(0,-1)));
+  if(lowerDet>0n || 4n*lowerDet+6n*innerDet<0n){stats.range_prune=true;return {stats,candidates};}
+  const parity=new Int8Array(n).fill(-1),groups=[];
+  for(let root=0;root<n;root++){
+    if(parity[root]!==-1)continue;
+    const members=[root];parity[root]=0;let seed=-1;
+    for(let k=0;k<members.length;k++){
+      const v=members[k];
+      if(fixed[v]!==-1){const want=fixed[v]^parity[v];if(seed>=0&&seed!==want)return {stats,candidates};seed=want;}
+      for(const u of adjacent[v]){
+        if(parity[u]===-1){parity[u]=parity[v]^1;members.push(u);}
+        else if(parity[u]===parity[v])return {stats,candidates};
+      }
     }
-    choose(i+1);
-    c[i]=4;add(i,3n);choose(i+1);add(i,-3n);c[i]=1;
+    groups.push({members,choices:seed===-1?[0,1]:[seed]});
+  }
+  function choose(g){
+    if(g===groups.length){solve();return;}
+    const {members,choices}=groups[g];
+    for(const seed of choices){
+      for(const e of members)if(seed^parity[e]){c[e]=4;add(e,3n);}
+      choose(g+1);
+      for(const e of members)if(seed^parity[e]){c[e]=1;add(e,-3n);}
+    }
   }
   choose(0);
   return {stats,candidates};
