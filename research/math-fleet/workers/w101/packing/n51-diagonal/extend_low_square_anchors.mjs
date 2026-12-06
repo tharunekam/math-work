@@ -21,8 +21,7 @@ export function extendLowAnchors(prefix,complements,lowMasks,minimum=12,maximum=
       if(!remaining){if(path.length>=2)solutions.push(path.slice());return;}
       const l=remaining>>>0,h=Math.floor(remaining/4294967296),limbs=[l&65535,l>>>16,h&65535,h>>>16];
       const tiles=limbs.reduce((z,x)=>z+count[x],0);
-      if(tiles<minimum)return;
-      if(tiles<=maximum&&!pending.has(remaining)){
+      if(tiles>=minimum&&tiles<=maximum&&!pending.has(remaining)){
         const side=Math.sqrt(limbs.reduce((z,x,i)=>z+arrays[i][x],0));
         if(Number.isInteger(side)&&!((side%2))&&(h?64-Math.clz32(h):32-Math.clz32(l))<side)
           pending.set(remaining,{n:prefix,known:path.slice(),side,need:remaining.toString(16),count:tiles});
