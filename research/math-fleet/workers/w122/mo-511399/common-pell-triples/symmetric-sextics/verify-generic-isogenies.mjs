@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {globalClass,span} from '../five-mark-1-2-53/split-descent.mjs';
+const r=JSON.parse(readFileSync(new URL('../seven-mark-radii-7-13-17/certificate.json',import.meta.url),'utf8'));
+const c=r.marked,roots=[0n,BigInt(c.p),BigInt(c.q)],labels=[-1n,...c.primes.map(BigInt)];
+const points=[...roots.slice(0,2).map(e=>[e,0n,1n]),...r.indices.map(j=>c.gens[j].map(BigInt))];
+const vals=points.map(([x,y,d])=>{assert.equal(y*y,roots.reduce((u,e)=>u*(x-e*d*d),1n));const m=globalClass(x,d,roots,labels),u=m&((1<<labels.length)-1),v=m>>labels.length;return [u,v,u^v];});
+const rows=roots.map((_,i)=>vals.map(r=>r[i]));
+const orders=rows.map(row=>span(row).size),tors=rows.map(row=>span(row.slice(0,2)).size);
+assert.deepEqual(orders,[4,128,128]);assert.deepEqual(tors,[4,4,4]);assert.deepEqual(rows[0].slice(2),Array(5).fill(0));
+console.log(JSON.stringify({rows,dualImageIndices:orders,forwardImageIndices:orders.map(s=>128/s)}));
