@@ -48,3 +48,17 @@ For the half-density case alone, the simple finite sufficient condition for even
  2n2^{n-1}\exp[-q/(2n^2)]<1
 \]
 by applying Hoeffding directly with tolerance \(q/(2n)\) to every original edge count. This applies to all exactly half-density source graphs, regardless of square contents or algebraic structure.
+
+## Exactly balanced directional counts in every child
+
+At exact half density there is an alternative to matching coloring: each child can be kept equal to a full transverse parity graph in all but one direction. In particular its flexible direction may be assigned arbitrarily while retaining exact coverage and square-freeness. We use this freedom to balance every individual directional count.
+
+Choose \(q\) divisible by \(2n\) and put \(h=q/(2n)\). Partition the \(q\) parity slots into \(n\) groups of \(2h\) slots each, with \(h\) of each baseline phase in every group. In group \(i\) allow changes only in direction \(i\). Suppose the source multiplicities satisfy \(|c_e-q/2|\le h\). At an edge \(e\) in direction \(i\) the other groups already contribute exactly \(q/2-h\), so fill exactly
+\[
+ d_e=c_e-q/2+h\in\{0,\ldots,2h\}
+\]
+of the \(2h\) available slots. Cycle through those slots consecutively as the \(i\)-edges are processed. Because \(d_e\le2h\), a slot is never used twice at a single edge. Whenever \(\sum_{e\parallel i}c_e=q2^{n-2}\), this assigns exactly \(2^{n-2}\) flexible \(i\)-edges to every child of that group: the total number assigned is \(h2^{n-1}\), a multiple of \(2h\). All its other rows already have that count. Every square has two different directions, so at least one of its parallel pairs still belongs to a fixed parity row and contributes exactly one edge.
+
+If the input has density \(1/2\) in each direction, independent uniform **translations alone** give the required expectation \(q/2\) on every physical edge, and the required total in each direction holds identically. If only its overall density is one half, prescribe each of the \(n\) cyclic coordinate rotations equally often and translate the copies independently. At each physical edge the \(q\) indicators are then independent, potentially with different probabilities, and their mean sum equals \(q/2\). The same cyclic prescription makes the total in each direction exactly \(q2^{n-2}\) before any random choices. In both cases the preceding Hoeffding bound gives admissible multiplicities with \(q=O(n^3)\). Hence all \(q\) covered square-free outputs have exactly half the cube's edges in **every** direction, while every physical edge retains its exact original ensemble multiplicity. This need not equal \(q/2\) on individual edges. See the [sharp lower bound for imposing that additional equality](antiperiod_rigidity.md).
+
+The replay implements the cyclic filling on every one of the 924 half-density graphs in \(Q_3\), including all 216 directionally balanced graphs using translations only.

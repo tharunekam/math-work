@@ -181,4 +181,54 @@ function exactPacking(){
     childSquareCount:totalCases,unselectedSamples:rejected};
 }
 
-console.log(JSON.stringify({switching,orbitChecks,packing:packing(),matchingReserve:exactPacking()},null,2));
+
+function balancedFlexibleRows() {
+  const {D}=orbit(3),E=D.edges.length,n=3,q=96,h=q/(2*n);
+  const base=D.edges.reduce((s,[x,i],e)=>s|((pop(x&~(1<<i))%2)<<e),0),all=2**E-1;
+  let state=0x3e9f11bc;
+  function randomVertex(){state^=state<<13;state^=state>>>17;state^=state<<5;return state>>>29;}
+  const maps=[];
+  for(let d=0;d<n;d++)for(let a=0;a<8;a++)maps.push(D.edges.map(([x,i])=>{
+    const rotated=((x<<d)|(x>>(n-d)))&7;return D.lookup(rotated^a,(i+d)%n);
+  }));
+  let graphs=0,translationsOnly=0,physical=0,childFaces=0,nonuniform=0;
+  for(let g=0;g<=all;g++)if(pop(g)===6) {
+    const balanced=[0,1,2].every(i=>pop((g>>(4*i))&15)===2);
+    const images=maps.map(m=>m.reduce((out,id,e)=>out|(((g>>e)&1)<<id),0));
+    let c=null;
+    for(let trial=0;trial<200;trial++) {
+      const counts=Array(E).fill(0);
+      for(let k=0;k<q;k++){
+        const mask=images[8*(balanced?0:(k%n))+randomVertex()];
+        for(let e=0;e<E;e++)counts[e]+=(mask>>e)&1;
+      }
+      if(counts.every(v=>Math.abs(v-q/2)<=h)){c=counts;break;}
+    }
+    check(c!==null,'admissible original samples');
+    if(c.some(v=>v!==q/2))nonuniform++;
+    const children=Array.from({length:q},(_,k)=>k%(2*h)<h?base:(all^base));
+    for(let i=0;i<n;i++){
+      let cursor=0;
+      for(let e=4*i;e<4*i+4;e++){
+        for(let z=0;z<2*h;z++)children[2*h*i+z]&=~(1<<e);
+        const demand=c[e]-q/2+h;for(let a=0;a<demand;a++)children[2*h*i+(cursor+a)%(2*h)]|=1<<e;
+        cursor=(cursor+demand)%(2*h);
+      }
+      check(cursor===0,'balanced cyclic table');
+    }
+    for(let e=0;e<E;e++){
+      check(children.reduce((s,mask)=>s+((mask>>e)&1),0)===c[e],'every physical multiplicity');
+      physical++;
+    }
+    for(const mask of children){
+      for(let i=0;i<n;i++)check(pop((mask>>(4*i))&15)===2,'exact direction half');
+      for(const f of D.faces){
+        const count=f.reduce((s,e)=>s+((mask>>e)&1),0);check(count>=1&&count<=3,'all child faces covered');childFaces++;
+      }
+    }
+    graphs++;if(balanced)translationsOnly++;
+  }
+  return {graphs,translationsOnly,copiesPerGraph:q,physicalCounts:physical,childFaces,nonuniformPhysicalEnsembles:nonuniform};
+}
+
+console.log(JSON.stringify({switching,orbitChecks,packing:packing(),matchingReserve:exactPacking(),balancedFlexibleRows:balancedFlexibleRows()},null,2));

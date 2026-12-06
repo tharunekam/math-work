@@ -743,3 +743,5 @@ For every half-density input, [the finite density-headroom argument](finite_head
 Matching-coloring all physical count discrepancies inside a block of complementary parity templates strengthens the half-density conclusion to [exact coverage](finite_headroom_exchange.md) in every child. It uses O(n³) copies and works whenever the absolute density difference from one half is at most c/√n for any fixed c below 1/√(2π). The outputs are actual square-free graphs and all physical multiplicities are preserved.
 
 The actual-graph matching edit theorem has been [submitted for pinned verification](receipts/20261206T1450Z-matching-reserve-stage.json). The probabilistic ensemble construction remains a mathematical proof with independent finite replay.
+
+The [one-flexible-row construction](finite_headroom_exchange.md) additionally makes every child exactly half-density in every individual direction. Cyclic rotations and translations suffice for all half-density inputs; translations alone suffice when the original directions are already balanced. Actual replay tested all 924 half-density Q3 graphs and 532,224 output squares.
