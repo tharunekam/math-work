@@ -1,6 +1,7 @@
+import {pathToFileURL} from "node:url";
 import { readFileSync } from "node:fs";
 
-function deeperPlan(cutoff,width,primes,fixed,preferred=[]) {
+export function deeperPlan(cutoff,width,primes,fixed,preferred=[]) {
  const mod=(n,p)=>(n%p+p)%p,lab=a=>a.slice(1).join('-'),all=[];function choices(i,rs){if(i===fixed.length){all.push(rs);return}for(let r=0;r<(i===0?1:fixed[i]);r++)choices(i+1,rs.concat(r))}choices(0,[]);
  const allSites=new Map(all.map(row=>[lab(row),Array.from({length:width},(_,i)=>i+1).filter(n=>fixed.every((p,i)=>n%p!==row[i]))]));
  const labels=all.map(lab),graph=new Map(labels.map(x=>[x,new Map()]));let candidates=0;
@@ -18,6 +19,8 @@ function deeperPlan(cutoff,width,primes,fixed,preferred=[]) {
  return {cutoff,width,fixed_primes:fixed,profiles:labels.length,all_affine_maps:candidates,distinct_directed_edges:[...graph.values()].reduce((n,a)=>n+a.size,0),equivalence_classes:comp.length,minimal_classes:sources,representatives,transports:links,identities:links.reduce((n,a)=>n+a.checks,0),minimality:'Every source equivalence class has no incoming map from any other class. The adjacency relation, including identity maps, was checked to be transitive on this finite set.'}
 }
 
-const w = JSON.parse(readFileSync(new URL("./witness139.json", import.meta.url), "utf8"));
-const plan = deeperPlan(w.cutoff, w.length + 1, w.primes, [2,3,5,7], ["0-2-0"]);
-process.stdout.write(JSON.stringify(plan, null, 2) + "\n");
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const w = JSON.parse(readFileSync(new URL("./witness139.json", import.meta.url), "utf8"));
+  const plan = deeperPlan(w.cutoff, w.length + 1, w.primes, [2,3,5,7], ["0-2-0"]);
+  process.stdout.write(JSON.stringify(plan, null, 2) + "\n");
+}

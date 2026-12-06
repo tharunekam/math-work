@@ -1,0 +1,35 @@
+{
+  "cutoff": 139,
+  "width": 414,
+  "fixed_primes": [
+    2,
+    3,
+    5,
+    7,
+    11
+  ],
+  "profiles": 1155,
+  "directed_edges": 7041,
+  "classes": 346,
+  "minimal_classes": 171,
+  "transports": 984,
+  "checked_residue_identities": 2859026,
+  "old_required_buckets": 198,
+  "new_required_buckets": 171,
+  "real_test": {
+    "original": "pieces/13-5.json",
+    "original_sha256": "aed34e28fd9fcd4c2d8988b0829db44167f3b054f092a1daa67ec82e27311042",
+    "transformed_sha256": "bfadec88bf13f96250add8076f0497e6e969d8fc4dbd526612f05b92cdaabbca",
+    "transformed_bytes": 132062,
+    "weighted_leaves": 199,
+    "distinct_original_shards": 6,
+    "checked_positive_mass_margin": 1,
+    "reproduce": "node phase-eleven.mjs 13 5 --from-sealed > replay.json && node check-piece.mjs replay.json"
+  },
+  "full_assembly": {
+    "entry": "assemble-all.py",
+    "input": "A complete manifest with the 18 checked original source classes",
+    "required_final_axiom_reports": 118
+  },
+  "status": "The affine identities and the independent integer replay passed. The ordinary Lean source-bucket and final canonical checks are separate."
+}
