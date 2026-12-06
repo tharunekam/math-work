@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g16-side-transversal-20261205t2342z",
-  "generation": 16,
+  "run_id": "w121-erdos165-g17-split-transversal-20261206t0035z",
+  "generation": 17,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Exact Erdős 165 remains open. Continue side-selective Hall core characterization and tight-component contraction; seek asymptotic constraints on side choices in deletion-critical extremal splits, or an independent obstruction. Review pinned five-module compile 47584183604 and preceding pending replays; no duplicate H2/H3 filings.",
-  "checkpointed_at": "2026-12-05T23:49:00Z",
+  "next_action": "Exact Erdős 165 remains open. Continue maximal tight-block quotient: crossing unsplit traces have strict +2 Hall surplus, and residual mixed sign choices control deficiency. Seek structural bounds relating this quotient to deletion-critical Ramsey scale; review standalone replay 47588936261 and earlier queued replays. Preserve signed H2 36646 and H3 36280 without duplicate filings.",
+  "checkpointed_at": "2026-12-06T00:37:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -1038,14 +1038,85 @@
         47562032003,
         47584183604
       ]
+    },
+    "maximal_tight_blocks": {
+      "scope": "Auxiliary theorem: canonical partition of outside vertices into maximal tight sets of unsplit Hall family, exact side-selective quotient for ANY tight-block partition even with crossing unsplit labels, residual crossing unsplit subfamilies have +2 strict expansion. No asymptotic or root solution.",
+      "proof_note": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/MaximalTightBlocks.md",
+        "commit": "203e66ed762b3f93cc664aa68311a135f4dbb65c"
+      },
+      "lean_candidate": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/MaximalTightBlocks.lean",
+        "commit": "213ca681a961214a5d920a2c02407b6043788ad1",
+        "sha256": "a0d1482e5e257bff0e4657329c9fcfe911c7b592411542b3331d7846a9f7677a"
+      },
+      "audit": {
+        "source_commit": "f7ed75f21b2bcd29e3c1463f08c409a3beb7b635",
+        "result_commit": "a21e9f3ec57270c9ea3e87f49e72ea227e4a1af1",
+        "exhaustive": 11576,
+        "sampled": 8001,
+        "unsplitStrict": 15649,
+        "tightUncrossings": 121192,
+        "partitions": 15649,
+        "sideSelections": 5118040,
+        "minimal": 308,
+        "nonTightComponentMinimal": 100,
+        "crossingSubfamilies": 7615,
+        "projectedOverlaps": 3254,
+        "passed": true,
+        "limits": "Finite audit: multisets of permitted-side labels through four vertices; 2000 deterministic samples per size five through eight and one explicit strict generalization. Direct proper-subset test versus explicit quotient side-selection recursion. No asymptotic verification."
+      },
+      "checker_request": "147074f71a10b6931006d7e06ad0876599a2e0b7",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47588936261",
+      "lean_status": "Standalone compile queued at readback; local Lean unavailable. Uncrossing, disjointness and arithmetic surplus candidate; full contraction theorem mathematical proof only."
+    },
+    "publication_readback_20261206t0037z": {
+      "operations_revision": 2855,
+      "legacy_revision": 1737,
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "429",
+        "fork_read": "actual pinned proof blob retrieved and matches signed entry",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_job": 145594008455,
+        "public_fork_job": 145597802428,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "404 on main",
+        "fork_read": "429",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "matches_signed": true,
+        "archive_verdict": "accepted; three permitted axioms",
+        "clean_job": 145581326891,
+        "conclusion": "success"
+      },
+      "signed_manifest_review": "Immutable W127 signed manifest read, recorded SSHSIG verification; both actual archive blobs match its Git IDs.",
+      "live_earliest": "Both exact leaf, submission, chain and all-author earliest endpoints inaccessible; no new disposition inferred.",
+      "upstream_pr_search": "No exact H2/H3 PR returned upstream or fork; related root search returned variants and generic batches, no exact root established.",
+      "root_status": "Left to Solve open, zero site agents.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "queued": [
+        47584183604,
+        47578863061,
+        47578562770,
+        47573705870,
+        47567934861,
+        47562032003,
+        47588936261
+      ]
     }
   },
   "lease_claim": {
-    "generation": 16,
-    "run_id": "w121-erdos165-g16-side-transversal-20261205t2342z",
-    "previous_generation": 15,
-    "operation": "Exact control blob compare-and-swap acquired and independently read back; earlier registry revision 1737 had no matching exact target.",
-    "claim_commit": "e3052dd9944e00a283b1c30bf2da7e663d208a7e",
-    "latest_revision_observed": 2821
+    "generation": 17,
+    "run_id": "w121-erdos165-g17-split-transversal-20261206t0035z",
+    "previous_generation": 16,
+    "operation": "Exact registry blob compare-and-swap acquired and independently read back; earlier registry revision 1737 had no matching target.",
+    "claim_commit": "358c1b8bd6591d7afd6c1b68d0c35b4d6c818ef8",
+    "latest_revision_observed": 2855
   }
 }
