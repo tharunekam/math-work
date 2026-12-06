@@ -20,9 +20,11 @@ theorem common_lower (n : ℕ) :
   have h2 := Nat.fib_two_mul_add_one (n + 2)
   rw [show 2 * (n + 1) + 1 = 2 * n + 3 by omega] at h1
   rw [show 2 * (n + 2) + 1 = 2 * n + 5 by omega] at h2
+  change fib (2*n+3) = fib (n+2)^2 + fib (n+1)^2 at h1
+  change fib (2*n+5) = fib (n+3)^2 + fib (n+2)^2 at h2
   unfold lower
   rw [h1, h2]
-  omega
+  ac_rfl
 
 theorem exact_width (n : ℕ) : upper n = lower n + fib n * fib (n + 3) := by
   have h2 : fib (n + 2) = fib n + fib (n + 1) := Nat.fib_add_two

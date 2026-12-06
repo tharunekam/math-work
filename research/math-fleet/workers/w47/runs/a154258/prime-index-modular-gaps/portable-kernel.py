@@ -14,7 +14,7 @@ GROUP = 'research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps'
 UNITS = ['ModularGapArithmetic','ModularGapFibers','ModularGapFactorBudget','ModularGapPrimeClasses',
          'ModularGapReduction','IndependentRankBlocks','ModularGapClassifier','ModularGapCoordinates',
          'ModularGapCyclic','ModularGapWitness','ModularGapBands','InfiniteRankHeights',
-         'FibonacciGridSeparation','FibonacciSharedObstructions']
+         'FibonacciGridSeparation','FibonacciSharedObstructions','FibonacciThreeObstruction']
 ALL_UNITS=set(UNITS)
 if os.environ.get('W47_KERNEL_UNITS'):
     requested=os.environ['W47_KERNEL_UNITS'].split(',')
@@ -48,9 +48,11 @@ def check():
     units=inputs()
     results={}
     os.environ['LEAN_PATH']=str(OUT)+os.pathsep+os.environ.get('LEAN_PATH','')
+    lean=cmd('elan','which','lean').decode().strip()
+    assert Path(lean).is_file(),lean
     header={'source':cmd('git','rev-parse','HEAD',cwd=EVIDENCE).decode().strip(),
             'mathlib':cmd('git','rev-parse','HEAD',cwd=WORK/'formal/.lake/packages/mathlib').decode().strip(),
-            'lean':cmd('lean','--version').decode().strip(),'platform':sys.platform}
+            'lean':cmd(lean,'--version').decode().strip(),'platform':sys.platform}
     assert header['mathlib']=='0df444a360eaa60ab8c11dca51a86af692955474'
     assert 'version 4.33.1' in header['lean']
     print(json.dumps(header),flush=True)
@@ -62,7 +64,7 @@ def check():
             results[name]={'passed':False,'blocked_dependencies':missing,'blob':blob}
             continue
         output=OUT/(name+'.olean')
-        args=['lean','-j1','-DautoImplicit=false','--root='+str(OUT),'-o',str(output),str(file)]
+        args=[lean,'-j1','-DautoImplicit=false','--root='+str(OUT),'-o',str(output),str(file)]
         print('BEGIN',name,blob,flush=True)
         try:
             proc=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=420)
