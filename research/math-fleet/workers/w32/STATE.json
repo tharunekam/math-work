@@ -4,8 +4,8 @@
   "branch": "research/math-fleet/w32",
   "target": "Erdos661.erdos_661",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-06T15:50:17Z",
-  "run_id": "lts-w32-20261206t144916z",
+  "updated_at": "2026-12-06T16:50:39Z",
+  "run_id": "lts-w32-20261206t165039z",
   "packet": "research/math-fleet/workers/w32/runs/20261204t184232z",
   "pr": null,
   "full_root_accepted": false,
@@ -15,14 +15,16 @@
   "candidate_helper": "486 research declarations (468 verified plus 18 elementary extensions)",
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
-  "next_step": "Collect actual repaired 486-declaration receipt; fix any diagnostics before integrating staged quarter-turn and earlier closed-biclique extensions. Seek actual growing balanced masks with vanishing normalized scalar palette; quarter-turn finite constructions alone do not suffice.",
+  "next_step": "Collect actual repaired 486-declaration checker receipt and repair any diagnostics. Integrate only after the candidate is settled; staged shared-endpoint, closed-biclique, quarter-turn and Eisenstein extensions await Lean compilation. Investigate growing balanced masks not restricted to complete small rotation orbits; the finite cyclic constructions do not establish little-o.",
   "submission_eligible": false,
   "helper_workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47669561595",
   "helper_source_sha256": "84b6a94601c751c180e6553c8fcb2f3120ddc63131c2bfe22a726802c9263746",
-  "previous_run_result": "EXACT_PHYSICAL_CLOSED_BICLIQUE_AND_PALETTE_OPTIMA_RECOUNTED_486_CHECKER_QUEUED",
+  "previous_run_result": "EXACT_CYCLIC_EISENSTEIN_DISK_AUDITS_AND_NONUNIT_RADIAL_FACTOR",
   "pending_extensions": [
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t135533z/shared-endpoint-extension.lean",
-    "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t144916z/closed-biclique-extension.lean"
+    "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t144916z/closed-biclique-extension.lean",
+    "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t165039z/eisenstein-orbit-extension.lean",
+    "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t155017z/quarter-turn-extension.lean"
   ],
   "helper_verified_commit": "887acae1aa949b18b3ceac0b6510386b5800ae89",
   "helper_verified_declarations": 468,
@@ -227,42 +229,64 @@
     "physical_palette_optimum": "EXACT_42064_ORDERED_BALANCED_MASKS_6056_PRIMITIVE_661152_PAIRS_IN_EACH_OF_TWO_ENUMERATORS_SIZE4_PRIMITIVE_MINIMUM_3_COLLINEAR_NO_ASYMPTOTIC_GAIN",
     "quarter_turn_two_distance": "ORDINARY_PROOF_ALL_DISJOINT_SPLIT_BLOCKS_AT_SIZE_FOUR_PRIMITIVE_COMPLETE_COVER_AND_C4_TWO_DISTANCE_OBSTRUCTION",
     "quarter_turn_graph_search": "EXACT_SIX_SCOPES_93857052_ORBIT_PAIR_TESTS_6210870_COMPLETE_MASKS_19_PRIMITIVE_IN_NESTED_SCOPES_INDEPENDENT_ENUMERATION_AGREEMENT",
-    "quarter_turn_radial_budget": "NECESSARY_NOT_SUFFICIENT_ST_DIVISIBILITY_FOR_BLOCKS_OF_AT_MOST_THREE_ODD_PRIMES_SHARPER_TWO_PRIME_CRITERION_25800390_EDGE_TESTS"
+    "quarter_turn_radial_budget": "NECESSARY_NOT_SUFFICIENT_ST_DIVISIBILITY_FOR_BLOCKS_OF_AT_MOST_THREE_ODD_PRIMES_SHARPER_TWO_PRIME_CRITERION_25800390_EDGE_TESTS",
+    "cyclic_orbit_radial_factor": "ORDINARY_PROOF_NONIDENTITY_ROOT_FACTOR_AND_NONUNIT_ALL_HIT_ALTERNATIVE_NOT_KERNEL_VERIFIED",
+    "eisenstein_cyclic_orbit_masks": "EXACT_TWO_UNIT_DISK_SCOPES_AND_ONE_NONUNIT_DISK_SCOPE_TWO_ARITHMETIC_ENUMERATIONS_PRIMITIVE_3_PLUS_3_AND_6_PLUS_6_WITNESSES_NO_ASYMPTOTIC_GAIN"
   },
   "last_rejected_run": "https://github.com/tharunekam/math-work/actions/runs/47651958706",
   "helper_verified_source_sha256": "064a6e86e0ca196c2e4392558ae77efe465c90f71f76b91b4ff2a3ecbf0aaafe",
   "last_zero_warning_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/checks/run-47629907306/research-receipt.json",
   "handoff": {
-    "previous_run": "lts-w32-20261206t144916z",
-    "current_run": "lts-w32-20261206t155017z",
-    "generation": 38,
-    "acquire_commit": "e74c3dca501c418645927f739aa5a774c227321c",
-    "site_lease": "Public target open, zero visible site agents; external pending API inaccessible; no site lease established."
+    "previous_run": "lts-w32-20261206t155017z",
+    "current_run": "lts-w32-20261206t165039z",
+    "generation": 39,
+    "acquire_commit": "2ef1f419d4cabdd5ac4060310741e6790066047b",
+    "site_lease": "Public root open, zero visible site agents, exact pending lookup inaccessible; no site lease established."
   },
   "helper_candidate_declarations": 486,
   "helper_candidate_main_theorem": "Fleet661.endpoint_line_count",
   "pending_research_status": "QUEUED",
-  "ownership_generation": 38,
+  "ownership_generation": 39,
   "helper_candidate_sha256": "84b6a94601c751c180e6553c8fcb2f3120ddc63131c2bfe22a726802c9263746",
   "pending_research_source_sha256": "84b6a94601c751c180e6553c8fcb2f3120ddc63131c2bfe22a726802c9263746",
   "superseded_digest_check": "https://github.com/tharunekam/math-work/actions/runs/47497081544 (queued at observation; manifest retained prior digest; superseded by corrected source-bound check)",
-  "new_research_candidate": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t155017z/quarter-turn-extension.lean",
+  "new_research_candidate": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t165039z/eisenstein-orbit-extension.lean",
   "pending_research_run": "https://github.com/tharunekam/math-work/actions/runs/47669561595",
   "pending_research_commit": "8ce7d182248ebe2d9df6781bcb4c22bf9e57038b",
   "latest_research_checkpoint": {
-    "commit": "06a249d1db31e44453581d0aa6e2132b0f7cd108",
-    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t155017z/radial-budget-results.json"
+    "commit": "2ef2ea3892634cbd4c2f94adb584af6a3d43ece6",
+    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t165039z/nonunit-orbit-audit.json"
   },
   "latest_run_review": {
     "independent_human_review": false,
     "local_lean_available": false,
-    "quarter_turn_scopes": 6,
-    "quarter_turn_pair_tests_per_enumerator": 93857052,
-    "complete_mask_counts_per_enumerator": 6210870,
-    "primitive_masks": 19,
-    "radial_budget_scopes": 5,
-    "radial_budget_pair_tests": 25800390,
-    "failed_checker_preflight": "forbidden token in two doc comments; compiler not invoked"
+    "checker_job": {
+      "id": 146145263019,
+      "name": "verify",
+      "status": "queued",
+      "conclusion": null,
+      "run_id": 47669561595,
+      "logs_url": null,
+      "steps": null
+    },
+    "unit_orbit_pair_tests_per_enumerator": 52115897,
+    "nonunit_orbit_pair_tests_per_enumerator": 2985346,
+    "balanced_6_masks": 48330,
+    "primitive_6_masks": 2,
+    "balanced_9_masks": 796160,
+    "primitive_9_masks": 0,
+    "actual_witness_3_palette": [
+      5239,
+      17689
+    ],
+    "actual_witness_6_palette": [
+      133,
+      217,
+      988,
+      1612,
+      1729,
+      2821
+    ]
   },
   "standalone_uncompiled_extensions": [
     {
@@ -318,6 +342,17 @@
         "Fleet661.quarterTwo_certificate",
         "Fleet661.quarterTwo_divisors"
       ]
+    },
+    {
+      "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t165039z/eisenstein-orbit-extension.lean",
+      "declarations": [
+        "Fleet661.third_root_radial_factor",
+        "Fleet661.eisensteinThreeA",
+        "Fleet661.eisensteinThreeB",
+        "Fleet661.eisensteinThreeSq",
+        "Fleet661.eisensteinThree_certificate",
+        "Fleet661.eisensteinThree_divisors"
+      ]
     }
   ],
   "standalone_extensions_after_468": [
@@ -332,29 +367,17 @@
   ],
   "last_warning_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/checks/run-47595528324/research-receipt.json",
   "latest_continuation": {
-    "run_id": "lts-w32-20261206t155017z",
-    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t155017z/",
+    "run_id": "lts-w32-20261206t165039z",
+    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t165039z/",
     "kind": "research_only",
-    "checkpoint": "06a249d1db31e44453581d0aa6e2132b0f7cd108",
-    "primitive_two_distance_witness": [
-      377,
-      697
-    ],
-    "quarter_turn_orbit_pair_tests": 93857052,
-    "balanced_complete_masks": 6210870,
-    "primitive_masks_in_nested_scopes": 19,
-    "radial_budget_tests": 25800390,
+    "checkpoint": "2ef2ea3892634cbd4c2f94adb584af6a3d43ece6",
     "new_lean_declarations": [
-      "Fleet661.quarter_opposite_radial_zero",
-      "Fleet661.quarter_adjacent_radial_zero",
-      "Fleet661.quarter_radial_both_zero",
-      "Fleet661.quarter_two_palette_midpoint",
-      "Fleet661.quarter_two_palette_offset_sq",
-      "Fleet661.quarterTwoA",
-      "Fleet661.quarterTwoB",
-      "Fleet661.quarterTwoSq",
-      "Fleet661.quarterTwo_certificate",
-      "Fleet661.quarterTwo_divisors"
+      "Fleet661.third_root_radial_factor",
+      "Fleet661.eisensteinThreeA",
+      "Fleet661.eisensteinThreeB",
+      "Fleet661.eisensteinThreeSq",
+      "Fleet661.eisensteinThree_certificate",
+      "Fleet661.eisensteinThree_divisors"
     ],
     "new_lean_status": "UNCOMPILED",
     "checker_run": 47669561595,
