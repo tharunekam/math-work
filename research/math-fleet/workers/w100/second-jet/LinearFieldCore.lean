@@ -177,7 +177,7 @@ theorem vectors_eq_zero_of_gradient_eq_zero (A G : E)
     (radial : 5 * ⟪A, G⟫_ℝ = 2 * ‖G‖ ^ 2) : A = 0 ∧ G = 0 := by
   have innerGradient := congrArg (fun z : E ↦ ⟪z, G⟫_ℝ) gradient
   simp only [inner_add_left, real_inner_smul_left, real_inner_self_eq_norm_sq,
-    zero_inner] at innerGradient
+    inner_zero_left] at innerGradient
   have vectorZero : G = 0 := by
     apply norm_eq_zero.mp
     nlinarith only [innerGradient, radial, norm_nonneg G]
@@ -227,7 +227,7 @@ theorem cubic_eq_zero_of_diagonal_zero (c : Cubic d)
     have equation := derivative.unique constantDerivative
     simp only [atZero, zero_cubic_product, zero_add, K_symm c w v,
       inner_add_left, mixed_inner] at equation
-    simp only [zero_inner]
+    simp only [inner_zero_left]
     linarith
   apply Subtype.ext
   apply ContinuousLinearMap.ext
@@ -254,10 +254,9 @@ theorem quartic_diagonal_hasDerivAt (J : Space d →L[ℝ] Cubic d)
   have dγ : HasDerivAt γ w 0 := affine_direction_derivative v w
   have derivative :=
     (hasDerivAt_K (J.hasFDerivAt.comp_hasDerivAt 0 dγ) dγ dγ).inner ℝ dγ
-  convert derivative using 1
-  simp only [atZero, Function.comp_apply, K_symm (J v) w v,
-    inner_add_left, mixed_inner]
-  ring
+  convert derivative using 1 <;>
+    simp [γ, Function.comp_apply, K_symm (J v) w v,
+      inner_add_left, mixed_inner] <;> ring
 
 /-- The vanishing quartic diagonal and the radial quartic obstruction determine
 the entire linear cubic field. -/
@@ -278,7 +277,7 @@ theorem linear_field_eq_zero_of_quartic_diagonal_zero
   have cubicVectorZero (v : Space d) : K (J v) v v = 0 := by
     have derivative := differentiated v (K (J v) v v)
     have radial := contract_obstruction (J v) J v
-    rw [quartic v, zero_inner, real_inner_self_eq_norm_sq] at radial
+    rw [quartic v, inner_zero_left, real_inner_self_eq_norm_sq] at radial
     rw [real_inner_self_eq_norm_sq] at derivative
     apply norm_eq_zero.mp
     nlinarith only [derivative, radial, norm_nonneg (K (J v) v v)]
@@ -287,7 +286,7 @@ theorem linear_field_eq_zero_of_quartic_diagonal_zero
   change J w = 0
   apply cubic_eq_zero_of_diagonal_zero
   intro v
-  simpa only [cubicVectorZero v, zero_inner, mul_zero, add_zero]
+  simpa only [cubicVectorZero v, inner_zero_left, mul_zero, add_zero]
     using differentiated v w
 
 end EuclideanMidpointRigidity.LinearField
@@ -312,7 +311,7 @@ theorem symmetric_skew_family_eq_zero (D : E → E → E)
   intro x y
   apply ext_inner_right ℝ
   intro z
-  simp only [zero_inner]
+  simp only [inner_zero_left]
   have first := skew x y z
   have second := skew y z x
   have third := skew z x y
@@ -330,11 +329,11 @@ theorem skew_map_eq_zero_of_skew_square (D : E →L[ℝ] E)
   intro x
   change D x = 0
   have squareDiagonal := square x x
-  rw [real_inner_comm x (D (D x))] at squareDiagonal
-  have normIdentity := skew (D x) x
+  have squareSymmetry := real_inner_comm (D (D x)) x
+  have normIdentity := skew x (D x)
   rw [real_inner_self_eq_norm_sq] at normIdentity
   apply norm_eq_zero.mp
-  nlinarith only [squareDiagonal, normIdentity, norm_nonneg (D x)]
+  nlinarith only [squareDiagonal, squareSymmetry, normIdentity, norm_nonneg (D x)]
 
 /-- The skew negative-square relation in the pure-trace prolongation forces its
 first-derivative operator to vanish. -/
@@ -394,16 +393,14 @@ theorem universal_quartic_pairings_eq_zero
   have dG : HasDerivAt (F ∘ γ) ((6 : ℝ) • T) 0 := by
     have derivative :=
       hasDerivAt_K (J.hasFDerivAt.comp_hasDerivAt 0 dγ) dγ dγ
-    convert derivative using 1
-    simp only [atZero, Function.comp_apply]
-    exact balance.symm
+    simpa only [F, Function.comp_apply, atZero, balance] using derivative
   let H : ℝ → Space d := fun t ↦ K (J (F (γ t))) (γ t) (γ t)
   have dH : HasDerivAt H
       ((6 : ℝ) • K (J T) v v + K (J G) G v + K (J G) v G) 0 := by
     have derivative :=
       hasDerivAt_K (J.hasFDerivAt.comp_hasDerivAt 0 dG) dγ dγ
-    convert derivative using 1
-    simp only [atZero, Function.comp_apply, map_smul, cubic_smul_product]
+    simpa only [H, G, Function.comp_apply, atZero, map_smul, cubic_smul_product]
+      using derivative
   have atGZero : (F ∘ γ) 0 = G := by
     change F (γ 0) = G
     rw [atZero]
@@ -413,7 +410,7 @@ theorem universal_quartic_pairings_eq_zero
   have zeroScalar (t : ℝ) :
       5 * ⟪H t, γ t⟫_ℝ - 2 * ⟪(F ∘ γ) t, (F ∘ γ) t⟫_ℝ = 0 := by
     have equation := contract_obstruction (J (γ t)) J (γ t)
-    rw [quartic (γ t) (γ t), zero_inner] at equation
+    rw [quartic (γ t) (γ t), inner_zero_left] at equation
     exact equation.symm
   have scalarDerivative :=
     ((dH.inner ℝ dγ).const_mul 5).sub ((dG.inner ℝ dG).const_mul 2)
@@ -428,13 +425,12 @@ theorem universal_quartic_pairings_eq_zero
     real_inner_smul_left, real_inner_smul_right,
     K_symm (J G) G v, mixed_inner (J G) v G, real_inner_comm T G] at differentiated
   have first : 30 * ⟪K (J T) v v, v⟫_ℝ = 9 * ⟪G, T⟫_ℝ := by
-    change 5 * (6 * ⟪K (J T) v v, v⟫_ℝ +
-      ⟪G, T⟫_ℝ + ⟪G, T⟫_ℝ + ⟪G, T⟫_ℝ) -
-      2 * (6 * ⟪G, T⟫_ℝ + 6 * ⟪G, T⟫_ℝ) = 0 at differentiated
-    linarith only [differentiated]
+    dsimp only [T] at differentiated ⊢
+    have pairingSymmetry := real_inner_comm (K (J G) v v) G
+    linarith only [differentiated, pairingSymmetry]
   have second : 5 * ⟪K (J T) v v, v⟫_ℝ = 2 * ⟪G, T⟫_ℝ := by
     have equation := contract_obstruction (J G) J v
-    rw [quartic G v, zero_inner] at equation
+    rw [quartic G v, inner_zero_left] at equation
     change 0 = 5 * ⟪K (J T) v v, v⟫_ℝ - 2 * ⟪T, G⟫_ℝ at equation
     rw [real_inner_comm T G] at equation
     linarith only [equation]
@@ -479,7 +475,7 @@ theorem diagonal_eq_zero_of_weighted_stationarity
     exact (mul_eq_zero.mp multiplied).resolve_left nonzero
   have radial : 5 * ⟪v, T⟫_ℝ = 2 * ‖G‖ ^ 2 := by
     have equation := contract_obstruction (J v) J v
-    rw [quartic v v, zero_inner, real_inner_self_eq_norm_sq] at equation
+    rw [quartic v v, inner_zero_left, real_inner_self_eq_norm_sq] at equation
     change 0 = 5 * ⟪T, v⟫_ℝ - 2 * ‖G‖ ^ 2 at equation
     rw [real_inner_comm T v] at equation
     linarith only [equation]
@@ -492,7 +488,7 @@ theorem diagonal_eq_zero_of_weighted_stationarity
       apply norm_eq_zero.mp
       nlinarith only [zeroNorm, norm_nonneg G]
     change ⟪G, v⟫_ℝ = 0
-    simp only [zeroG, zero_inner]
+    simp only [zeroG, inner_zero_left]
 
 /-- Every constrained stationary value of the quartic diagonal vanishes. -/
 theorem critical_diagonal_eq_zero
@@ -583,7 +579,8 @@ theorem linear_field_eq_zero
       exact dγ.continuousAt neighborhood
     have localMaximum : IsLocalMax (fun t : ℝ ↦ Ψ (γ t) ^ 2) 0 :=
       near.mono fun t ht ↦ by
-        simpa only [atZero] using maximum (γ t) (ball_subset_closedBall ht)
+        simpa only [Pi.pow_apply, atZero]
+          using maximum (γ t) (ball_subset_closedBall ht)
     have dφ : HasDerivAt (φ ∘ γ)
         (⟪K (J w) v v, v⟫_ℝ + 3 * ⟪K (J v) v v, w⟫_ℝ) 0 :=
       quartic_diagonal_hasDerivAt J v w
@@ -593,13 +590,12 @@ theorem linear_field_eq_zero
     have dΨ : HasDerivAt (Ψ ∘ γ) δ 0 := by
       have derivative :=
         ((hasDerivAt_const 0 (R ^ 2)).sub (dγ.inner ℝ dγ)).mul dφ
-      convert derivative using 1
-      dsimp only [δ]
-      simp only [atZero, Function.comp_apply, real_inner_comm w v]
-      ring
+      convert derivative using 1 <;>
+        simp only [Ψ, δ, Function.comp_apply, atZero, real_inner_comm w v] <;> ring
     have dSquared : HasDerivAt (fun t : ℝ ↦ Ψ (γ t) ^ 2)
         (2 * Ψ v * δ) 0 := by
-      simpa only [Function.comp_apply, atZero, pow_one, Nat.cast_ofNat] using dΨ.pow 2
+      convert dΨ.mul dΨ using 1 <;>
+        simp [Function.comp_apply, atZero, pow_two] <;> ring
     have derivativeZero : δ = 0 :=
       (mul_eq_zero.mp (localMaximum.hasDerivAt_eq_zero dSquared)).resolve_left
         (mul_ne_zero (by norm_num) nonzeroAtV)

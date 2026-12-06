@@ -1,4 +1,4 @@
-name: W100 verify the all-dimensional linear-field quartic theorem
+name: W100 verify linear-field rigidity and the zero-value derivative
 on:
   push:
     branches: [research/math-fleet/w100]
@@ -21,6 +21,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean
+            /research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean
             /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -41,11 +42,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results formal/OMAStatements
-          echo "725aad1f1749ee69e338ef9e2734d357fb916663eb6a69660cf3e0dcce3b037f  work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" | sha256sum -c -
+          echo "926b9a8258bfb3a61bc9f1e88ed470d744b3c5622727ad463b245de377b65f98  work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" | sha256sum -c -
+          echo "20ee25a1d05e9c2de1c4fe1d7639cda60d33e27e42086675c228545f8fc747d8  work/research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean" | sha256sum -c -
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  canonical/statements/arxiv-2609.07551.lean" | sha256sum -c -
           cp "work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" formal/LinearFieldCore.lean
           cp canonical/statements/arxiv-2609.07551.lean formal/OMAStatements/S_arxiv_2609_07551.lean
           cp formal/LinearFieldCore.lean results/LinearFieldCore.lean
+          cp "work/research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean" formal/ZeroValueDerivative.lean
+          cp formal/ZeroValueDerivative.lean results/ZeroValueDerivative.lean
           for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
       - name: Install the catalog Lean and Mathlib
         run: |
@@ -87,8 +91,8 @@ jobs:
           from datetime import datetime, timezone
           results = pathlib.Path("../results")
           source = pathlib.Path("LinearFieldCore.lean").read_bytes()
-          assert len(source) == 25494
-          assert hashlib.sha256(source).hexdigest() == "725aad1f1749ee69e338ef9e2734d357fb916663eb6a69660cf3e0dcce3b037f"
+          assert len(source) == 25495
+          assert hashlib.sha256(source).hexdigest() == "926b9a8258bfb3a61bc9f1e88ed470d744b3c5622727ad463b245de377b65f98"
           log = (results / "kernel-reimport.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           checked = {}
@@ -117,6 +121,63 @@ jobs:
               "theorem_axioms": checked,
           }
           (results / "verification.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt))
+          PY
+      - name: Compile and audit the zero-value derivative corollaries
+        run: |
+          set -euo pipefail
+          cd formal
+          lake env lean -o .lake/build/lib/lean/ZeroValueDerivative.olean ZeroValueDerivative.lean 2>&1 | tee ../results/zero-derivative-compile.log
+          python3 -I - <<'PY'
+          import json, pathlib
+          names = [
+              "EuclideanMidpointRigidity.LinearField.derivative_eq_zero_at_zero",
+              "EuclideanMidpointRigidity.LinearField.fderiv_eq_zero_at_zero",
+          ]
+          pathlib.Path("VerifyZeroValueDerivative.lean").write_text(
+              "import ZeroValueDerivative\n" +
+              "".join("#print axioms " + name + "\n" for name in names))
+          pathlib.Path("../results/zero-derivative-theorems.json").write_text(
+              json.dumps(names, indent=2) + "\n")
+          PY
+          lake env lean VerifyZeroValueDerivative.lean 2>&1 | tee ../results/zero-derivative-reimport.log
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib, re
+          from datetime import datetime, timezone
+          results = pathlib.Path("../results")
+          source = pathlib.Path("ZeroValueDerivative.lean").read_bytes()
+          assert len(source) == 4562
+          assert hashlib.sha256(source).hexdigest() == "20ee25a1d05e9c2de1c4fe1d7639cda60d33e27e42086675c228545f8fc747d8"
+          log = (results / "zero-derivative-reimport.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          checked = {}
+          for name in json.loads((results / "zero-derivative-theorems.json").read_text()):
+              prefix = re.escape(name) + r"['`]?\s+"
+              match = re.search(prefix + r"depends on axioms:\s*\[([^\]]*)\]", log)
+              if match:
+                  axioms = {item.strip() for item in match.group(1).split(",") if item.strip()}
+              else:
+                  assert re.search(prefix + r"does not depend on any axioms", log), name
+                  axioms = set()
+              assert axioms <= allowed, (name, sorted(axioms))
+              checked[name] = sorted(axioms)
+          receipt = {
+              "status": "kernel accepted and reimported",
+              "scope": "native C1 zero-value derivative corollaries",
+              "verified_at": datetime.now(timezone.utc).isoformat(),
+              "source_commit": os.environ["GITHUB_SHA"],
+              "workflow_run": os.environ["GITHUB_RUN_ID"],
+              "source_path": "research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean",
+              "source_bytes": len(source),
+              "source_sha256": hashlib.sha256(source).hexdigest(),
+              "linear_field_source_sha256": "926b9a8258bfb3a61bc9f1e88ed470d744b3c5622727ad463b245de377b65f98",
+              "catalog_statement_sha256": "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a",
+              "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+              "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+              "theorem_axioms": checked,
+          }
+          (results / "zero-derivative-verification.json").write_text(
+              json.dumps(receipt, indent=2) + "\n")
           print(json.dumps(receipt))
           PY
       - if: always()
