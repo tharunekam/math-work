@@ -48,7 +48,7 @@ theorem combine {N a b : ℕ} (A : Finset ℕ) (sub : A ⊆ Finset.Icc 1 N)
     · simpa [x, y, r, ka, la] using second.sep k (Finset.mem_sdiff.mpr ⟨hk, ka⟩)
         l (Finset.mem_sdiff.mpr ⟨hl, la⟩) different
 
-private def packRows (A : Finset ℕ) (n half : ℕ) (row : ℕ → Entry 0)
+def packRows (A : Finset ℕ) (n half : ℕ) (row : ℕ → Entry 0)
     (subset : A ⊆ Finset.range (n+1)) (single : ∀ k : Fin (n+1), (row k).group = 0)
     (hb : Bounds n A (fun _ => half) row) (hs : Separated n A row)
     (ha : (∑ k ∈ A, k * (k+1)) = (2*(half+1))*(2*(half+1))) :
