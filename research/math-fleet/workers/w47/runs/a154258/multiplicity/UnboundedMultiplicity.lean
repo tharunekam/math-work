@@ -47,6 +47,7 @@ private theorem multiplicity_in_abstract_prime_box (K B N : ℕ) (P : Finset ℕ
     change w ∈ P ×ˢ (linearIndices N ×ˢ squareIndices N) at hw
     obtain ⟨hp,hs,ht⟩ := triple_membership P (linearIndices N) (squareIndices N) w hw
     obtain ⟨hn2,hpX,hpp⟩ := members w.1 hp
+    change w.1≤X at hpX
     obtain ⟨hslo,hshi,hodd⟩ := linear_bounds hs
     obtain ⟨htlo,hthi⟩ := square_bounds ht
     have hs1 : Nat.fib w.2.1 ≤ X := (fib_le_two_pow _).trans
@@ -63,7 +64,7 @@ private theorem multiplicity_in_abstract_prime_box (K B N : ℕ) (P : Finset ℕ
   have cardS : S.card = P.card*(N*N) := by
     simp only [S,Finset.card_product,linear_card,square_card]
   have hscale : (3*X+1)*K < P.card*(N*N) :=
-    fiber_box_dominates primeBound hP hN.1 (by dsimp [m]; omega)
+    fiber_box_dominates primeBound hP hN.1 (by omega)
   have maps (w : Triple) (hw : w ∈ S.toList) : total w < 3*X+1 := by
     have hx := (point (w := w) (Finset.mem_toList.mp hw)).2.2.2.2
     omega

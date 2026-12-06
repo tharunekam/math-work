@@ -55,8 +55,8 @@ theorem six_coprime_candidates (n : ℕ) (hn : 33≤n) :
       (∀ i j, i<j → h i<h j ∧ Coprime (n-h i) (n-h j)) := by
   have find : ∃ w : Fin 6 → Stamp, (∀ i, Verified (w i)) ∧ Safe w n := by
     by_cases smallN : n<1260
-    · exact ⟨small n,stamp_verified _,small_checked n hn smallN⟩
-    · exact ⟨big ((n-1260)%210),stamp_verified _,periodic_safe n (by omega)⟩
+    · exact ⟨small n,small_verified n,small_checked n hn smallN⟩
+    · exact ⟨big ((n-1260)%210),big_verified _,periodic_safe n (by omega)⟩
   obtain ⟨w,verified,items,pairs⟩ := find
   refine ⟨fun i => (w i).1,?_,pairs⟩
   intro i
@@ -65,6 +65,7 @@ theorem six_coprime_candidates (n : ℕ) (hn : 33≤n) :
     parity.imp (odd_from_mod _) (odd_from_mod _)
   have hit : Eligible (w i).1 := ⟨(w i).2.1,(w i).2.2,s,t,odd,sum⟩
   have positive := (items i).1
+  change Eligible (w i).1 ∧ (w i).1≤1161 ∧ 3≤n-(w i).1 ∧ Odd (n-(w i).1)
   exact ⟨hit,cap,by omega,odd_from_mod _ (items i).2⟩
 
 #print axioms six_coprime_candidates

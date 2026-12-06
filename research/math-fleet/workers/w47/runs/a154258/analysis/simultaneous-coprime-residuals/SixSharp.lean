@@ -72,6 +72,7 @@ private theorem positive_of_safe (n : ℕ) (w : Fin 6→Stamp)
     have es : Eligible (w i).1 :=
       ⟨(w i).2.1,(w i).2.2,a,b,par.imp (hodd _) (hodd _),sum⟩
     have item := safe.1 i
+    change Eligible (w i).1 ∧ 3≤n-(w i).1 ∧ Odd (n-(w i).1)
     exact ⟨es,by omega,hodd _ item.2⟩
   · intro i j ne
     rcases lt_or_gt_of_ne ne with h | h
@@ -85,8 +86,8 @@ theorem six_coprime_iff (n : ℕ) : HasSix n ↔ n=28 ∨ n=29 ∨ 33≤n := by
     exact excluded (by omega) bad.1 bad.2.1 h
   · intro e
     rcases e with rfl | rfl | hn
-    · exact positive_of_safe 28 (small 28) (stamp_verified _) (by decide)
-    · exact positive_of_safe 29 (small 29) (stamp_verified _) (by decide)
+    · exact positive_of_safe 28 (small 28) (small_verified _) (by decide)
+    · exact positive_of_safe 29 (small 29) (small_verified _) (by decide)
     · obtain ⟨h,items,comp⟩ := six_coprime_candidates n hn
       refine ⟨h,fun i => ⟨(items i).1,(items i).2.2⟩,?_⟩
       intro i j ne

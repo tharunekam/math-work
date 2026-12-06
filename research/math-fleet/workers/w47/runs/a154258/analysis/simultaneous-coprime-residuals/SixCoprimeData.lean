@@ -62,6 +62,12 @@ abbrev Verified (w : Stamp) := 2≤w.2.1 ∧ 2≤w.2.2 ∧
 theorem stamp_verified (r : Fin 37) : ∀ i : Fin 6, Verified (stamp r i) := by
   fin_cases r <;> decide
 
+theorem big_verified (r : ℕ) (i : Fin 6) : Verified (big r i) :=
+  stamp_verified (idAt bigIds r) i
+
+theorem small_verified (r : ℕ) (i : Fin 6) : Verified (small r i) :=
+  stamp_verified (idAt smallIds r) i
+
 abbrev Safe (w : Fin 6 → Stamp) (n : ℕ) :=
   (∀ i, (w i).1+3≤n ∧ (n-(w i).1)%2=1) ∧
   (∀ i j, i<j → (w i).1<(w j).1 ∧ Coprime (n-(w i).1) (n-(w j).1))
