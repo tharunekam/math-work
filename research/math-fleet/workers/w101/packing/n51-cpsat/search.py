@@ -1,4 +1,4 @@
-"""Pack consecutive-sided integer oblongs into labelled square boards."""
+"""Pack labelled oblongs or integer-scaled dominoes into square boards."""
 
 import argparse
 import json
@@ -27,8 +27,11 @@ def on_edge(model, presence, coordinate, endpoint, name):
     return flag
 
 
-def make_model(tiles, sides, stripes, *, allow_partial=False):
-    if sum(k * (k + 1) for k in tiles) != sum(s * s for s in sides):
+def make_model(tiles, sides, stripes, *, allow_partial=False, tile_kind="oblong"):
+    if tile_kind not in ("oblong", "domino"):
+        raise ValueError("Unknown tile kind")
+    longer_sides = {k: 2 * k if tile_kind == "domino" else k + 1 for k in tiles}
+    if sum(k * longer_sides[k] for k in tiles) != sum(s * s for s in sides):
         raise ValueError("The total tile area differs from the total board area")
     model = cp_model.CpModel()
     largest = max(sides)
@@ -40,7 +43,7 @@ def make_model(tiles, sides, stripes, *, allow_partial=False):
         coordinates[k] = x, y
         choices = []
         for board, side in enumerate(sides):
-            for width, height in ((k, k + 1), (k + 1, k)):
+            for width, height in ((k, longer_sides[k]), (longer_sides[k], k)):
                 if max(width, height) > side:
                     continue
                 name = f"b{board}_k{k}_w{width}"
@@ -67,7 +70,7 @@ def make_model(tiles, sides, stripes, *, allow_partial=False):
 
     for board, side in enumerate(sides):
         rows = board_options[board]
-        occupied = sum(k * (k + 1) * active for k, _, _, active, *_ in rows)
+        occupied = sum(width * height * active for _, width, height, active, *_ in rows)
         if allow_partial:
             model.add(occupied <= side * side)
         else:
@@ -129,16 +132,16 @@ def make_model(tiles, sides, stripes, *, allow_partial=False):
                     model.add(charge == board_charge)
     if allow_partial:
         # Prioritize occupied area, then the number of placed tiles.
-        model.maximize(sum((k * (k + 1) * (len(tiles) + 1) + 1) * active
-                           for (k, _, _, _), active in options.items()))
+        model.maximize(sum((width * height * (len(tiles) + 1) + 1) * active
+                           for (_, _, width, height), active in options.items()))
     error = model.validate()
     if error:
         raise ValueError(error)
     return model, coordinates, options
 
 
-def solve(tiles, sides, *, seed, seconds, stripes, workers, trace=False):
-    model, coordinates, options = make_model(tiles, sides, stripes)
+def solve(tiles, sides, *, seed, seconds, stripes, workers, trace=False, tile_kind="oblong"):
+    model, coordinates, options = make_model(tiles, sides, stripes, tile_kind=tile_kind)
     solver = cp_model.CpSolver()
     params = solver.parameters
     params.max_time_in_seconds = seconds
@@ -158,7 +161,7 @@ def solve(tiles, sides, *, seed, seconds, stripes, workers, trace=False):
                 x, y = coordinates[k]
                 pieces.append(dict(k=k, board=board, width=width, height=height,
                                    x=solver.value(x), y=solver.value(y)))
-        result["cells_verified"] = verify(tiles, sides, pieces)
+        result["cells_verified"] = verify(tiles, sides, pieces, tile_kind=tile_kind)
         result["pieces"] = pieces
     elif status not in (cp_model.UNKNOWN, cp_model.INFEASIBLE):
         raise RuntimeError(result)
