@@ -65,10 +65,13 @@ possible seventeenth ghosts give a uniform bound at the nineteenth ghost. -/
 theorem final_ghost_lower_bound :
     ∀ (w : List Bool), w.length = 18 → compatible w = true →
       ∀ b : Bool, (-113 : ℤ) ≤ nextGhost (row w) b := by
-  intro w length_w prefix b
-  have mem := reachable_word w prefix
+  intro w length_w hCompat b
+  have mem := reachable_word w hCompat
   rw [length_w] at mem
   have both := (List.all_eq_true.mp all_final_steps) (row w) mem
-  cases b <;> simp_all
+  have split := Bool.and_eq_true_iff.mp both
+  cases b with
+  | false => exact of_decide_eq_true split.1
+  | true => exact of_decide_eq_true split.2
 
 end MathFleet.W845.Seventh
