@@ -1,0 +1,95 @@
+name: Check the repaired distance-four proof under the native Darwin stock kernel
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-indexed-d4-darwin.yml'
+      - 'research/math-fleet/workers/w402/search/factor_direct_words.mjs'
+      - 'research/math-fleet/workers/w402/checker/prepare_indexed_d4.py'
+permissions:
+  contents: read
+env:
+  CANONICAL: bbd1ff72257fd739efdf84854cfee802ed064d1f
+  W402_CHECKER_BLOB: 6098833f653126b3398d5827a352e3c171291b22
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  WORKER: evidence/research/math-fleet/workers/w402
+jobs:
+  stock:
+    runs-on: macos-15
+    timeout-minutes: 100
+    env:
+      LANE: indexedd4
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Read the production filing order for the six accepted public files
+        continue-on-error: true
+        run: python3 -I "$WORKER/checker/priorities_six.py" "$WORKER/publication/six-file-pr-preflight.json" site-priority
+      - name: Verify the exact upstream base and reproduce the candidate with current canonical lint
+        run: |
+          node "$WORKER/search/factor_direct_words.mjs" "$WORKER" packet/files
+          python3 "$WORKER/checker/prepare_indexed_d4.py" "$WORKER" canonical packet
+      - name: Verify the exact Darwin Lean release and install the checker utilities
+        run: |
+          set -euo pipefail
+          brew install zstd coreutils bash
+          mkdir -p result
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$archive" | shasum -a 256 -c | tee result/toolchain-archive.log
+          mkdir -p "$RUNNER_TEMP/w402-pinned-lean"
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP/w402-pinned-lean"
+          lean_bin="$RUNNER_TEMP/w402-pinned-lean/lean-4.33.1-darwin_aarch64/bin"
+          test -x "$lean_bin/lean"
+          printf '%s\n' "$(brew --prefix coreutils)/libexec/gnubin" "$(brew --prefix bash)/bin" "$lean_bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Run upstream check.sh and retain its per-phase timings and original verdicts
+        run: bash "$WORKER/checker/check_indexed_d4_darwin.sh"
+      - name: Retain each original accepted verdict as an independently verifiable byte string
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os
+          from pathlib import Path
+          for name in (Path("packet")/(os.environ["LANE"]+".txt")).read_text().splitlines():
+              stem=Path(name).stem
+              raw=(Path("result")/(stem+"-verdict.json")).read_bytes()
+              r=json.loads(raw)
+              assert r["file"] == name and r["verdict"] == "accepted" and r["ok"] is True and not r["errors"]
+              print("W402_INDEXED_D4_STOCK "+json.dumps({"path":name,"sha256":hashlib.sha256(raw).hexdigest(),"base64":base64.b64encode(raw).decode()}))
+          PY
+      - name: Archive exact source bytes, canonical lint and raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-indexed-d4-darwin-${{ github.run_id }}
+          path: |
+            packet/
+            result/
+            site-priority/
+          retention-days: 30
