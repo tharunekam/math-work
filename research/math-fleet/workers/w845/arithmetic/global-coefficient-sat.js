@@ -123,9 +123,24 @@ function exactProduct(rows, horizon) {
   return coefficients;
 }
 
+function decodeRows(rows) {
+  if (!Array.isArray(rows) || rows.length !== 9) throw Error("exactly nine sign rows required");
+  return rows.map((row, index) => {
+    if (typeof row === "string") {
+      if (!/^[+-]*$/.test(row)) throw Error("invalid sign word in row " + (index + 1));
+      return [1, ...Array.from(row, sign => sign === "+" ? 1 : -1)];
+    }
+    if (!Array.isArray(row) || row[0] !== 1 || row.some(sign => sign !== 1 && sign !== -1)) {
+      throw Error("numeric rows require constant one and signs in {-1,1}");
+    }
+    return row.slice();
+  });
+}
+
 function buildProblem(Solver, options) {
   const horizon = options.horizon;
   const width = options.width;
+  const frozenRows = options.rows === undefined ? undefined : decodeRows(options.rows);
   const fixedThrough = options.fixedThrough === undefined ? -1 : options.fixedThrough;
   if (!Number.isInteger(horizon) || horizon < 1) throw Error("positive horizon required");
   if (!Number.isInteger(width) || width < 2 || width > 48) throw Error("width must be between 2 and 48");
@@ -164,7 +179,7 @@ function buildProblem(Solver, options) {
     const row = [truth];
     for (let index = 1; index * weight <= horizon; index += 1) {
       if (index * weight <= fixedThrough) {
-        const value = options.rows?.[weight - 1]?.[index];
+        const value = frozenRows?.[weight - 1]?.[index];
         if (value !== 1 && value !== -1) throw Error("frozen signing is incomplete");
         if (weight === 1 && index === 1 && value !== 1) throw Error("frozen prefix is not normalized");
         row.push(value * truth);
@@ -255,4 +270,4 @@ function buildProblem(Solver, options) {
   };
 }
 
-module.exports = {makeCircuit, exactProduct, buildProblem};
+module.exports = {makeCircuit, exactProduct, decodeRows, buildProblem};
