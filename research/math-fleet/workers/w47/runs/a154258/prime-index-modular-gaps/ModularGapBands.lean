@@ -35,15 +35,15 @@ def meets (a b targetBand : Band) : Bool :=
 
 abbrev Pattern := Nat × Nat × Bool × Bool × Bool
 
-def survivors : List Pattern := do
-  let i ← [1, 2, 3, 4, 5]
-  let j ← [0, 1, 2, 3]
-  let posA ← [false, true]
-  let posB ← [false, true]
-  let wrap ← [false, true]
-  if meets (withSign posA (ordinary i)) (withSign posB (squared j)) (target wrap) then
-    pure (i, j, posA, posB, wrap)
-  else []
+def survivors : List Pattern :=
+  [1,2,3,4,5].flatMap fun i =>
+  [0,1,2,3].flatMap fun j =>
+  [false,true].flatMap fun posA =>
+  [false,true].flatMap fun posB =>
+  [false,true].filterMap fun wrap =>
+    if meets (withSign posA (ordinary i)) (withSign posB (squared j)) (target wrap) then
+      some (i,j,posA,posB,wrap)
+    else none
 
 theorem exactly_six_patterns : survivors =
     [(1, 1, false, true, true), (1, 2, false, true, true),

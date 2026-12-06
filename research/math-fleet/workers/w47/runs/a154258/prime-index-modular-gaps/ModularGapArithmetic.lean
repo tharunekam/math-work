@@ -118,6 +118,7 @@ theorem cancel_state_shift (R : Type*) [CommRing R] (a b d : ℕ) :
   | zero => intro h0 h1; exact ⟨h0,h1⟩
   | succ d ih =>
     intro h0 h1
+    change (fib (a+d+1):R) = (fib (b+d+1):R) at h0
     apply ih
     · have hsum : (fib (a+d):R)+(fib (a+d+1):R) = (fib (b+d):R)+(fib (b+d+1):R) := by
         calc
