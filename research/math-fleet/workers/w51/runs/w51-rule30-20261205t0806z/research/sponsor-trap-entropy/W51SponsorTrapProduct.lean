@@ -5,6 +5,8 @@ intersected with avoidance of the sample pattern for gaps 3,5,3,5,3,5,3.
 Each cursor stores a known suffix of the prefix read so far. -/
 namespace W51.SponsorTrapProduct
 
+set_option maxRecDepth 8192
+
 open Ruliology.CellularAutomata
 open Rule30GateTrap (trapDfaStep trapDfaRun trapDfaAccepts)
 open Rule30GateTrapWords (gapWord)

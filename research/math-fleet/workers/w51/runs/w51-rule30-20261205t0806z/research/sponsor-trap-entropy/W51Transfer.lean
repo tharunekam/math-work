@@ -63,6 +63,27 @@ theorem propagate (g : Graph) (N : Nat) (L R : List Nat) (closed : Closed g N)
     unfold advance
     rw [same false,same true]
 
+
+theorem replay (g : Graph) (N H : Nat) (table : Nat → Nat → Nat) (closed : Closed g N)
+    (base : ∀ q : Fin N, table 0 q=1)
+    (checks : ∀ n : Fin H, ∀ q : Fin N, table (n.val+1) q=advance g (table n.val) q)
+    (n q : Nat) (depth : n≤H) (inside : q<N) : paths g n q=table n q := by
+  induction n generalizing q with
+  | zero => exact (base ⟨q,inside⟩).symm
+  | succ n ih =>
+    rw [paths,checks ⟨n,by omega⟩ ⟨q,inside⟩]
+    have same (b : Bool) : child (g q b) (paths g n)=child (g q b) (table n) := by
+      cases e : g q b with
+      | none => rfl
+      | some r =>
+        have h := closed ⟨q,inside⟩ b
+        have hr : r<N := by simpa [e] using h
+        exact ih r (by omega) hr
+    unfold advance
+    rw [same false,same true]
+
+#print axioms replay
+
 #print axioms next_terms
 #print axioms propagate
 end W51.Transfer
