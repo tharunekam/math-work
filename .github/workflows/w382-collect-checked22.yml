@@ -1,0 +1,80 @@
+name: Recover original checked population-22 ranges
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-collect-checked22.yml'
+permissions:
+  contents: read
+  actions: read
+env:
+  GH_TOKEN: ${{ github.token }}
+  PYTHONUTF8: '1'
+jobs:
+  originals:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [4, 9]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/extrema
+      - name: Verify original source and object hashes, commands, and axiom reports
+        run: python3 research/math-fleet/workers/w382/forest/collect_checked22.py part result --index ${{ matrix.index }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: checked22-original-${{ matrix.index }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
+  catalogue:
+    needs: originals
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/extrema
+      - name: Verify the exact native Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -m py_compile research/math-fleet/workers/w382/forest/check_full22.py
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          rm lean.tar.zst
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Join all twenty-four authenticated range theorems
+        run: python3 research/math-fleet/workers/w382/forest/collect_checked22.py join result --executable "$W382_LEAN"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: checked22-joined-catalogue
+          path: |
+            result/kernel22-join.tar.gz
+            result/build/Full22Catalogue.*
+            result/build/AuditFull22Catalogue.*
+            result/build/kernel22-complete.json
+          if-no-files-found: error
+          retention-days: 30
