@@ -6,7 +6,7 @@ export function verifyExactLines(addExactLines,library) {
   let seed=0x61044a,yes=0,no=0,states=0;
   const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n;};
   for(let trial=0;trial<420;trial++){
-    const count=2+rnd(6),S=2+rnd(22),nv=1+rnd(6),solver=new library.MinisatSolver();
+    const count=2+rnd(6),nv=1+rnd(6),solver=new library.MinisatSolver();let S=2+rnd(22);
     const variable=()=>solver.new_var()+1,one=variable();solver.add_clause([one]);
     const lits=Array.from({length:nv},variable);
     const literal=()=>rnd(3)?(rnd(2)?1:-1)*lits[rnd(nv)]:(rnd(2)?one:-one);
@@ -14,6 +14,16 @@ export function verifyExactLines(addExactLines,library) {
       const a=1+rnd(7),b=a+rnd(6);
       return {short:a,long:b,wide:literal(),xhit:literal(),yhit:literal()};
     });
+    // Half of these examples have an independently planted common completion.
+    if(trial%2===0){
+      const assignment=rnd(2**nv);
+      const on=l=>{const b=Math.abs(l)===one||Boolean(assignment&(1<<lits.indexOf(Math.abs(l))));return l>0?b:!b;};
+      let x=0,y=0;
+      for(const t of rows){const w=on(t.wide);if(on(t.xhit))x+=w?t.short:t.long;if(on(t.yhit))y+=w?t.long:t.short;}
+      S=Math.max(x,y)+1+rnd(4);
+      rows.push({short:S-x,long:S-x,wide:-one,xhit:one,yhit:-one},
+                {short:S-y,long:S-y,wide:-one,xhit:-one,yhit:one});
+    }
     function clause(...ls){
       if(ls.includes(one))return;const a=[...new Set(ls.filter(x=>x!==-one))];
       if(a.some(x=>a.includes(-x)))return;solver.add_clause(a);
