@@ -1,0 +1,23 @@
+name: W47 unpack independently signed owner receipts including W245
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-signed-release-index.yml
+      - research/math-fleet/workers/w47/publication/landings/extract-receipts.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w47/publication/landings/
+          persist-credentials: false
+      - name: Read the captured signed envelopes and exact per-path priorities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -u "research/math-fleet/workers/w47/publication/landings/extract-receipts.py"
