@@ -36,7 +36,6 @@ theorem power_grid_of_near_linear {f : ℕ → ℕ} (h : NearLinear f) (m : ℕ)
   have prod : (m:ℝ)*(1+δ) = (m:ℝ)+(1/2:ℝ) := by
     dsimp [δ]
     field_simp [mp.ne']
-    <;> ring
   have target : ((t^m:ℕ):ℝ)^(1+δ) = (t:ℝ)^((m:ℝ)+(1/2:ℝ)) := by
     rw [Nat.cast_pow,← Real.rpow_natCast_mul tr.le,prod]
   have main : (f (t^m):ℝ) ≤ (t:ℝ)^(m+1) := calc

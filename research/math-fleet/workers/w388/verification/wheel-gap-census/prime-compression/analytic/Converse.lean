@@ -120,7 +120,8 @@ theorem near_linear_Y_iff_near_linear_jacobsthal :
     simpa using Finset.card_le_card subset
   have bound : (Erdos687.Y x : ℝ) ≤ (Erdos970.jacobsthalFunction x : ℝ) := by
     exact_mod_cast (Y_lt_jacobsthal budget).le
-  simpa only [one_mul,Real.norm_eq_abs,abs_of_nonneg (Nat.cast_nonneg _)] using bound
+  simpa only [one_mul,Real.norm_eq_abs,abs_of_nonneg (show (0:ℝ) ≤ Erdos687.Y x by positivity),
+    abs_of_nonneg (show (0:ℝ) ≤ Erdos970.jacobsthalFunction x by positivity)] using bound
 
 #print axioms uniform_primorial_bound
 #print axioms jacobsthal_attained
