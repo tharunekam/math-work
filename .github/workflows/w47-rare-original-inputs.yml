@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 816e30ad7e561bfa7b7a7c59f0f494489c3710fc
+          ref: 9497914794616955de9c3f681ff2efd0b877f506
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
@@ -26,7 +26,7 @@ jobs:
       - name: Stage exact lower-index rejection and Lucas prime proofs
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = 816e30ad7e561bfa7b7a7c59f0f494489c3710fc
+          test "$(git -C research-checkout rev-parse HEAD)" = 9497914794616955de9c3f681ff2efd0b877f506
           mkdir -p packet results
           cp research-checkout/research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep/LeastOrdinary28.lean packet/
           sha256sum packet/*.lean > results/source-sha256
