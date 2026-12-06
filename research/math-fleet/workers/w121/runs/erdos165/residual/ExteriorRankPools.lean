@@ -12,7 +12,7 @@ variable {V : Type*} [DecidableEq V]
 independent set anticomplete to it off the split set. -/
 theorem mono_pool_lift (E : V → V → Prop) (W X Y I T : Finset V)
     (c : V → Bool) (j : Bool) (hE : TriangleFree E)
-    (hI : I ⊆ W \\ Y) (hT : T ⊆ W \\ Y)
+    (hI : I ⊆ W \ Y) (hT : T ⊆ W \ Y)
     (hi : Independent E I) (ht : Independent E T)
     (hto : ∀ u ∈ T, u ∉ X)
     (hmono : ∀ u ∈ T, c u = j)
@@ -23,12 +23,12 @@ theorem mono_pool_lift (E : V → V → Prop) (W X Y I T : Finset V)
       A.card = I.card + T.card := by
   classical
   let J := I ∪ T
-  have hJ : J ⊆ W \\ Y := by
+  have hJ : J ⊆ W \ Y := by
     intro u hu
     rcases Finset.mem_union.mp hu with hu | hu
     · exact hI hu
     · exact hT hu
-  have hJo : Independent E (J \\ X) := by
+  have hJo : Independent E (J \ X) := by
     intro u hu v hv he
     obtain ⟨huJ,huX⟩ := Finset.mem_sdiff.mp hu
     obtain ⟨hvJ,hvX⟩ := Finset.mem_sdiff.mp hv
@@ -57,7 +57,7 @@ theorem mono_pool_lift (E : V → V → Prop) (W X Y I T : Finset V)
 
 theorem mono_pool_capacity (E : V → V → Prop) (W X Y I T : Finset V)
     (c : V → Bool) (j : Bool) (a : ℕ) (hE : TriangleFree E)
-    (hI : I ⊆ W \\ Y) (hT : T ⊆ W \\ Y)
+    (hI : I ⊆ W \ Y) (hT : T ⊆ W \ Y)
     (hi : Independent E I) (ht : Independent E T)
     (hto : ∀ u ∈ T, u ∉ X)
     (hmono : ∀ u ∈ T, c u = j)
@@ -77,7 +77,7 @@ theorem exterior_pool_cost (E : V → V → Prop) (W X Y K Z T : Finset V)
     (c : V → Bool) (j : Bool) (a r : ℕ) (cost : ℕ → ℕ)
     (hE : TriangleFree E) (hcost : DeletionCost E W a cost)
     (hZ : Z ⊆ W) (hY : Y ⊆ Z) (hKZ : K ⊆ Z)
-    (hK : K ⊆ W \\ Y) (hKo : ∀ u ∈ K, u ∉ X)
+    (hK : K ⊆ W \ Y) (hKo : ∀ u ∈ K, u ∉ X)
     (hT : T ⊆ K) (ht : Independent E T)
     (hmono : ∀ u ∈ T, c u = j)
     (hclose : ∀ u ∈ K, ∀ v ∈ W, v ∉ X → E u v → v ∈ Z)
@@ -87,7 +87,7 @@ theorem exterior_pool_cost (E : V → V → Prop) (W X Y K Z T : Finset V)
   classical
   obtain ⟨I,hI,hi,hcard⟩ :=
     antineighborhood_witness E W Z a r cost hcost hZ hr hsmall
-  have hIY : I ⊆ W \\ Y := by
+  have hIY : I ⊆ W \ Y := by
     intro v hv
     obtain ⟨hvW,hvZ⟩ := Finset.mem_sdiff.mp (hI hv)
     exact Finset.mem_sdiff.mpr ⟨hvW,fun hvY => hvZ (hY hvY)⟩
@@ -111,7 +111,7 @@ theorem vertex_ramsey_pool_unsafe (E : V → V → Prop) (W X Y K Z : Finset V)
     (c : V → Bool) (a r : ℕ) (cost : ℕ → ℕ)
     (hE : TriangleFree E) (hcost : DeletionCost E W a cost)
     (hZ : Z ⊆ W) (hY : Y ⊆ Z) (hKZ : K ⊆ Z)
-    (hK : K ⊆ W \\ Y) (hKo : ∀ u ∈ K, u ∉ X)
+    (hK : K ⊆ W \ Y) (hKo : ∀ u ∈ K, u ∉ X)
     (hclose : ∀ u ∈ K, ∀ v ∈ W, v ∉ X → E u v → v ∈ Z)
     (hr : r < a) (hsmall : Z.card < cost (r+1))
     (hpool : ∃ T ⊆ K, Independent E T ∧ r < T.card ∧
