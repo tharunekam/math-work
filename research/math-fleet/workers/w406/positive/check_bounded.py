@@ -32,11 +32,14 @@ def write_json(path, value):
 def selected_sources(workspace, mode):
     if mode == "compact":
         return [(workspace / "candidate", "compact-release", "proofs/" + ROOT_ID + ".lean")]
-    return [
+    chain = [
         (workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
         (workspace / "work", "prime47", "reductions/" + SECOND + ".lean"),
         (workspace / "work", "prime61", "reductions/" + THIRD + ".lean"),
     ]
+    if mode == "prime61-h2":
+        chain.append((workspace / "work", "prime61", "proofs/" + THIRD + ".H2.lean"))
+    return chain
 
 
 def stage(workspace):
@@ -44,7 +47,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in ("compact", "prime61"):
+    if mode not in ("compact", "prime61", "prime61-h2"):
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -72,7 +75,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode == "prime61":
+    if mode in ("prime61", "prime61-h2"):
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         subprocess.run([
             "node", str(generator / "render.mjs"),
@@ -92,8 +95,11 @@ def stage(workspace):
                 COMPACT_REVISION, COMPACT_BLOB, COMPACT_SHA256, 522161
             ):
                 raise ValueError("the original complete candidate bytes differ")
-        if mode == "prime61" and folder == "prime61" and generated.read_bytes() != data:
+        if name == "reductions/" + THIRD + ".lean" and generated.read_bytes() != data:
             raise ValueError("prime61 renderer and submitted source differ")
+        if name == "proofs/" + THIRD + ".H2.lean":
+            if blob != "db62185e1533ff67bf09e3bbda3964ac6da5c781" or len(data) != 199223:
+                raise ValueError("The assembled boundary-4922 witness differs from the pinned source")
         git(canonical, "sparse-checkout", "add", "/" + name)
         destination = canonical / name
         if destination.exists():

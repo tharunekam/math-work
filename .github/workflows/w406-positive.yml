@@ -810,7 +810,7 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
-          timeout 1200 lake build FormalConjectures.ErdosProblems.1052 > ../results/formal-template-build.log 2>&1 || { tail -80 ../results/formal-template-build.log; exit 1; }
+          timeout 1200 lake build 'FormalConjectures.ErdosProblems.«1052»' > ../results/formal-template-build.log 2>&1 || { tail -80 ../results/formal-template-build.log; exit 1; }
           test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/1052.olean
       - name: Run the unchanged official commit-mode sandbox
         run: python3 work/research/math-fleet/workers/w406/positive/check_bounded.py check "$GITHUB_WORKSPACE"
@@ -837,18 +837,18 @@ jobs:
   bounded_prime61:
     permissions:
       contents: write
-    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[prime61]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    if: contains(github.event.head_commit.message, '[bounded]') && (contains(github.event.head_commit.message, '[prime61]') || contains(github.event.head_commit.message, '[prime61-h2]')) && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     concurrency:
-      group: math-fleet-w406-bounded-prime61
+      group: ${{ contains(github.event.head_commit.message, '[prime61-h2]') && 'math-fleet-w406-bounded-prime61-h2' || 'math-fleet-w406-bounded-prime61' }}
       cancel-in-progress: true
     runs-on: ubuntu-26.04
     timeout-minutes: 90
     env:
-      MODE: prime61
+      MODE: ${{ contains(github.event.head_commit.message, '[prime61-h2]') && 'prime61-h2' || 'prime61' }}
       BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
-      PROOF: reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+      PROOF: ${{ contains(github.event.head_commit.message, '[prime61-h2]') && 'proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.lean' || 'reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean' }}
       ELAN_HOME: ${{ github.workspace }}/elan
       OMA_FC: ${{ github.workspace }}/formal
       WS: ${{ github.workspace }}/canonical
