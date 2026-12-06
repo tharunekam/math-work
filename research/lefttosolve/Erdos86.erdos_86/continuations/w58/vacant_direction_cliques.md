@@ -46,3 +46,21 @@ For any prescribed fixed number \(s\) of independently sampled roots, there are 
 These conclusions bound actual direction pairs and marked subconfigurations, not the unrestricted extremal density. Even a positive vacancy on every selected pair refers to its own set of geometric squares. Only the bipartite conclusion uses common roots.
 
 The direct tests use all 2,902 square-free three-cube graphs and 4,627 square-free members of a fixed 16,384-mask four-cube sample. They check 3,247,720 signed weight inequalities and 39,864 relative clique recurrences. The explicit four-cube mask `e7dbe77e` has bias \(1/2\) in all four directions and no vacancies. It attains the independence bound of four at γ = 1/2 and θ = 0.
+
+## The signed excess and a larger polynomial exponent
+
+All clique and independent-set conclusions above remain valid with \((v_{ij}-o_{ij})_+\) in place of \(v_{ij}\), since replacing an off-diagonal Gram entry by its positive part only increases the form on nonnegative weights. Thus one can require that every selected direction pair have a fixed excess of empty over opposite-two squares.
+
+In fact the geometry of the signed rows gives the following exponent. If \(M=|A|\to\infty\), for any fixed \(0\le\theta<\gamma^2<1\) there is a set of size
+\[
+       M^{\,\min\{1,\ 2(\gamma^2-\theta)/(1-\theta)\}-o(1)}
+\]
+such that \(v_{ij}-o_{ij}>\theta\) on all distinct pairs. Let \(G_{ij}=\mathbb E X_iX_j\). For \(b_i<1\), let \(z_i=(X_i-b_i)/\sqrt{1-b_i^2}\) be a unit vector in the real space of functions on cube vertices with the uniform inner product. On a bad pair \(G_{ij}\le\theta\), the means are at least \(\gamma\), so
+\[
+  \langle z_i,z_j\rangle
+  =\frac{G_{ij}-b_i b_j}{\sqrt{(1-b_i^2)(1-b_j^2)}}
+  \le -a,\qquad a=\frac{\gamma^2-\theta}{1-\gamma^2}>0 .
+\]
+A row with mean one has no bad partner. If \(a>1\) there are no bad pairs, while if \(a=1\) each bad pair consists of antipodal unit vectors and a random open hemisphere contains half the vectors on average and no bad pair.
+
+For \(0<a<1\) draw a standard Gaussian vector \(g\) on the finite-dimensional span of the centered rows. Select \(i\) when \(\langle g,z_i\rangle\ge u\). Take \(u^2=2(1-a)\log M/(1+a)+4\log\log M\). Each row is selected with probability at least \(c e^{-u^2/2}/(u+1)\), by integrating its standard-normal density for length \(1/(u+1)\) above \(u\). A bad pair is selected with probability at most \(e^{-u^2/(1-a)}\), since its two projections have sum of variance at most \(2(1-a)\). The expected number selected is \(\Omega_a(M^{2a/(1+a)}(\log M)^{-5/2})\), and the expected number of selected bad pairs is \(O(M^{2a/(1+a)}(\log M)^{-4/(1-a)})\). Some realization retains their difference in vertices after deleting one endpoint of each selected bad edge. This is the claimed exponent. Isolated mean-one rows may be included freely or assigned arbitrary unit test vectors in an extra dimension. The general Gaussian selection argument comes from vector colouring. [Karger, Motwani and Sudan, *Approximate Graph Coloring by Semidefinite Programming*](https://arxiv.org/abs/cs/9812008).

@@ -20,11 +20,16 @@ function cube(n){
     return {n,N,b,v,o,full};
   };
 }
-let weightChecks=0,markedSubsets=0,cliques=0,recurrences=0,thresholdCliques=0;
+let weightChecks=0,markedSubsets=0,centeredBadPairs=0,cliques=0,recurrences=0,thresholdCliques=0;
 function tests(data) {
   const {n,N,b,v,o,full}=data;
   if(full)return false;
   const H=Array.from({length:n},(_,i)=>i).filter(i=>2*b[i]>=N);
+  for(const i of H)for(const j of H)if(i<j && 32*(v[i][j]-o[i][j])<=N){
+    // At gamma=1/2, theta=1/8, the negative cosine cutoff is 1/6.
+    const cov=4*N*(v[i][j]-o[i][j])-b[i]*b[j];
+    check(cov<0 && 36*cov**2>=(N*N-b[i]**2)*(N*N-b[j]**2),"centered conflict cap");centeredBadPairs++;
+  }
   for(let k=1;k<5**n;k++){
     let a=k;const w=b.map(()=>{const r=a%5-2;a=Math.floor(a/5);return r;});
     let sum=0;
@@ -35,7 +40,7 @@ function tests(data) {
   for(let mask=1;mask<1<<H.length;mask++){
     const cut=H.filter((_,k)=>(mask>>k)&1),s=cut.length;
     let sum=0, high=false;
-    for(const i of cut)for(const j of cut){sum+=v[i][j];if(i!==j&&32*v[i][j]>N)high=true;}
+    for(const i of cut)for(const j of cut){sum+=Math.max(0,v[i][j]-o[i][j]);if(i!==j&&32*(v[i][j]-o[i][j])>N)high=true;}
     check(16*sum>=N*s*s,"marked second moment");
     check(high||s<=7,"one-eighth threshold independence");markedSubsets++;
   }
@@ -44,7 +49,7 @@ function tests(data) {
     const mass=w.reduce((a,b)=>a+b,0);if(!mass)continue;
     for(const threshold of [false,true]){
       // Entries scaled by 8; threshold rescaling has denominator 7.
-      const W=H.map(i=>H.map(j=>Math.max(0,32*v[i][j]/N-(threshold?1:0))));
+      const W=H.map(i=>H.map(j=>Math.max(0,32*(v[i][j]-o[i][j])/N-(threshold?1:0))));
       const Z=[1,mass];
       for(let r=2;r<=4;r++){
         let count=0;
@@ -73,5 +78,5 @@ for(let k=0;k<16384;k++){seed=(Math.imul(1664525,seed)+1013904223)>>>0;q4pass+=+
 const A=q4(0xe7dbe77e);
 check(A.full===0&&A.b.every(x=>x===A.N/2)&&A.v.every((row,i)=>row.every((z,j)=>i===j||!z)),"Q4 sharp bound");
 tests(A);
-console.log(JSON.stringify({q3pass,q4Samples:16384,q4pass,weightChecks,markedSubsets,cliques,thresholdCliques,recurrences,
+console.log(JSON.stringify({q3pass,q4Samples:16384,q4pass,weightChecks,markedSubsets,centeredBadPairs,cliques,thresholdCliques,recurrences,
   sharp:{dimension:4,mask:"e7dbe77e",rowBiasNumerators:A.b,denominator:A.N,independentDirections:4}},null,2));
