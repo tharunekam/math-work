@@ -1,0 +1,31 @@
+{
+  "scope": "Two finite arithmetic certificates for scales 0 through 122. The proof notes justify the combinatorial estimates. Kernel replay is separate.",
+  "python": "3.12.16",
+  "sources_sha256": {
+    "arc-horizon.md": "66314d4b7fd28ed8fea02ae35cc0194cb17cec05e788a0376bdfdf932b176ce9",
+    "arc_horizon.py": "d3b7d5b540564e2246150eda9f7d46720d08c7b953271dc955cd096602e78b57",
+    "flexible-horizon.md": "6a94c0be972814b711487817316c63827ced795f023af4b95cfaf29f08f77ea3",
+    "flexible_horizon.py": "857034a2db2496d60dfe4df6bde6651e2329bdf42ded862d073ea0796d37f793",
+    "review_bands.py": "55e74bfd31993295b3747383e0f86373546e841adadb83c2806bcc4ef14b30c4"
+  },
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "arc_horizon.py"
+      ],
+      "exit_status": 0,
+      "stdout": "Cyclic prefix through 71: D=716,791, least surplus=(1234, 42), remaining ranks=1,015,846, diameter bound=322,000,000,000,000.\nSpecial blocks: spans 72=4,718,503,117,482,671,624,100, 73=6,496,211,407,999,982,722,842; 74 has 24,189,803 candidates for 23,794,833 places in 5 pieces.\nShort windows 75\u201397: smallest spare span=(406768874957161709568, 75); first unused rank beyond windows=442,741,535,554.\nFull windows 98\u2013122: initial free ranks=569,853,923,485,065; least surplus=380,746,982,823 at 116, guaranteed=21,081,003,816,471, arc size=164,159,508,864,939, available ranks=110,159,508,864,939; final free=36,500,333,211,730.\n123 scales, combined cardinality 533,499,700,275,615, largest 149,963,775,313,066.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "flexible_horizon.py"
+      ],
+      "exit_status": 0,
+      "stdout": "prefix min slack, old diameter: 1234 322000000000000\nlarge prime, Lucas certificate: 552000000000073 {'witness': 5, 'factors_with_multiplicity': [2, 2, 2, 3, 13, 53, 33381712627]}\nscale 74, window, supply, required: 50506593 24254235 23794833\nscale 74 index intervals: [(0, 13674794), (23494681, 27184554), (33226496, 35930488), (40693980, 42930175), (46989361, 48938737)]\nfirst unrestricted scale, early used ranks: 98 146076514964\nthird, available, bad edges, independent, load, scales: 0 183429844527600 31861635466680 151568209060920 177795467458519 [122, 115, 113, 111, 106, 103, 100, 99]\nthird, available, bad edges, independent, load, scales: 1 183429844527600 31861635466680 151568209060920 177795543695447 [121, 118, 116, 112, 109, 107, 104, 101, 98]\nthird, available, bad edges, independent, load, scales: 2 183429844527601 31861635466681 151568209060920 177762579119369 [120, 119, 117, 114, 110, 108, 105, 102]\nlast block, total: 149963775313066 533499700275615\nsmall exact smoothing moments, three-color forest quotas: 24 9471\n",
+      "stderr": ""
+    }
+  ]
+}
