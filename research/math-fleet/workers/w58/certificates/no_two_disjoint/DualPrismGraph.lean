@@ -150,7 +150,8 @@ theorem side_empty_of_different (b : Nat → Bool) (ha : ∀ j, Allowed (localCo
   have he : localCount b 0 + localCount b 1 + localCount b 2 +
       localCount b 3 + localCount b 4 + localCount b 5 =
       2 * (([0,1,2,3,4,5,6,7,8,9,10,11] : List Nat).map (fun i => bitValue (b i))).sum := by
-    simp [localCount, localFlags, slots] <;> omega
+    simp [localCount, localFlags, slots]
+    omega
   have h0 := ha 0
   have h1 := ha 1
   unfold Allowed at h0 h1
@@ -167,7 +168,9 @@ theorem graph_flags_eq (H : SimpleGraph (Cube 5)) (c : Fin 24) (j : Fin 6) :
     graphFlags H (prismFace c j) = localFlags (localEdges H c) j := by
   change (squareEndpoints (squareAt 5 (prismFace c j))).map (present H) = _
   rw [(chart_faces c j).2]
-  simp only [List.map_map, Function.comp_def, localFlags, localEdges]
+  change ((slots j).map (fun i => (prismEndpoints c)[i]!)).map (present H) =
+    (slots j).map ((present H) ∘ (fun i => (prismEndpoints c)[i]!))
+  rw [List.map_map]
 
 theorem actual_empty_side (H : SimpleGraph (Cube 5)) (hH : GraphAllowed H)
     (c : Fin 24) (hd : graphEmpty H (number (horizontal c false)) ≠
@@ -216,6 +219,7 @@ private theorem horizontal_capacity (H : SimpleGraph (Cube 5)) (hi : GraphIncide
   have hcard := Finset.card_le_card hs
   rw [Finset.card_insert_of_notMem hout] at hcard
   have hbound := hi v hv
+  change (horizontalIncidence H v).card ≤ 1
   omega
 
 /-- For each signed side facet, all of its empty horizontal faces in
