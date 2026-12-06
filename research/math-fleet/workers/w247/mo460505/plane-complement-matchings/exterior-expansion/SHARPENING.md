@@ -1,0 +1,7 @@
+# Upper cuts and the sharper bisection bound
+
+Every two-coloring of the 120 exterior points has at most 676 crossing translation edges. Each ten-point cubic graph has fifteen edges and maximum cut at most thirteen. Summing over 312 blocks and dividing by six gives 676. Every independent exterior point set has size at most 48, since each of the 312 ten-point graphs has independence number four and each point lies in 26 such sets.
+
+The [lower bound proof](README.md) gives 92 for an equal bisection. Equality is impossible, so the bound improves to **94**. If C=92, all inequalities in the monochromatic incidence count must be equalities. In particular every nonconstant ten-point coloring must satisfy f₁+f₂=3c. In all 168 such colorings across the two local tables there is exactly one crossing edge of each of the three colors. Both constant colorings have zero crossings of each color. For each line L in P, its twelve ten-point sets partition the exterior. The number Cₚ of crossing edges for each matching p in L is therefore the same for all three p of L. Every pair of P-points belongs to a line, so all thirteen matching counts agree. Their sum C would be divisible by thirteen. Since 92 is not, and a bisection has even C, at least 94 crossing edges are required.
+
+The extended [finite verifier](cuts.cjs) computes all three statements about the local graphs and checks every asserted equality case. [Complete profile receipt](receipt.json).
