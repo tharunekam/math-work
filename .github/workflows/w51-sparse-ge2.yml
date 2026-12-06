@@ -4,6 +4,7 @@ name: W51 complete population-bounded GE2 seed search
     branches: [research/math-fleet/w51]
     paths:
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-sparse-ge2/**
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-sparse-checkpoints/**
       - .github/workflows/w51-sparse-ge2.yml
 permissions:
   contents: read
@@ -60,6 +61,12 @@ jobs:
           cp research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51FinitePopulation.lean sparse-receipt/
           cp research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ge2/W51SponsorGE2.lean sparse-receipt/
           cp research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-sparse-ge2/*.lean sparse-receipt/
+          cp research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-sparse-checkpoints/*.lean sparse-receipt/
+          mkdir -p sparse-receipt/generator sparse-receipt/regenerated
+          cp research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-sparse-ge2/sparse_audit.py research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-sparse-checkpoints/sparse_chunks.py sparse-receipt/generator/
+          python sparse-receipt/generator/sparse_chunks.py 20 sparse-receipt/regenerated > sparse-receipt/regenerated/level-manifest.json
+          cmp sparse-receipt/regenerated/level-manifest.json research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-sparse-checkpoints/level-manifest.json
+          for file in sparse-receipt/regenerated/*.lean; do cmp "$file" "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-sparse-checkpoints/$(basename "$file")"; done
           cd sparse-receipt
           python -I ../research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-sparse-ge2/check.py
       - name: Preserve exact stock command output and axiom reports

@@ -8,7 +8,7 @@ from pathlib import Path
 digest = lambda b: hashlib.sha256(b).hexdigest()
 reports = []
 all_passed = True
-for mod in ["W51FinitePopulation","W51SponsorGE2","W51SponsorSparseSearch","W51SponsorSparseFast","W51SponsorSparseOrbit","W51SponsorSparse12","W51SponsorSparse16"]:
+for mod in ["W51FinitePopulation","W51SponsorGE2","W51SponsorSparseSearch","W51SponsorSparseFast","W51SponsorSparseOrbit","W51SponsorSparse12","W51SponsorSparse16","W51SponsorSparseChunks","W51Sparse20Layer01","W51Sparse20Layer02","W51Sparse20Layer03","W51Sparse20Layer04","W51Sparse20Layer05","W51Sparse20Layer06","W51Sparse20Layer07","W51Sparse20Layer08","W51Sparse20Layer09","W51Sparse20Layer10","W51Sparse20Layer11","W51Sparse20Layer12","W51Sparse20Layer13","W51Sparse20Layer14","W51Sparse20Layer15","W51Sparse20Layer16","W51Sparse20Layer17","W51Sparse20Layer18","W51Sparse20Layer19","W51Sparse20Layer20","W51Sparse20Layer21","W51Sparse20Layer22","W51Sparse20Layer23","W51Sparse20Layer24","W51Sparse20Layer25","W51Sparse20Layer26","W51Sparse20Layer27","W51Sparse20Layer28","W51Sparse20Layer29","W51Sparse20Layer30","W51Sparse20Layer31","W51Sparse20Layer32","W51Sparse20Layer33","W51Sparse20Layer34","W51SponsorSparse20"]:
     src = Path(mod+".lean")
     data = src.read_bytes()
     expected = re.findall(rb"^#print axioms ([\w.]+)",data,re.M)
