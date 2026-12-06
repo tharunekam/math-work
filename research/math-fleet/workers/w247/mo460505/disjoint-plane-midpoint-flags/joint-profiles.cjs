@@ -1,6 +1,6 @@
 'use strict';
 
-function jointProfileBounds(profile, packing) {
+function jointProfileBounds(profile, physical) {
   const {models, planes, exteriorLines, sumDegree, disjointPerPlane} = profile;
   const counts = models.map(model => model.counts);
   let localCases = 0;
@@ -13,7 +13,7 @@ function jointProfileBounds(profile, packing) {
     }
   }
   const orderedPairs = planes * disjointPerPlane;
-  const perPair = 6 * packing.uniformEdgeUpper - 169;
+  const perPair = 6 * physical.uniformEdgeUpper - 169;
   function bound(n) {
     const sumB = 24 * ((planes - n)*counts[0]['0111222'] + n*counts[1]['0111222']);
     const sumC = 24 * ((planes - n)*counts[0]['1111113'] + n*counts[1]['1111113']);
@@ -63,8 +63,8 @@ function jointProfileBounds(profile, packing) {
   const allCyclic = bound(0), allNoncyclic = bound(planes);
   const perExtraNoncyclic = bound(1).flags - allCyclic.flags;
   if (allCyclic.flags !== 2879184 || allNoncyclic.flags !== 4283664 ||
-      perExtraNoncyclic !== 960 || perPair !== 395 ||
-      allCyclic.unorderedPairs !== 11350 || allNoncyclic.unorderedPairs !== 16268) {
+      perExtraNoncyclic !== 960 || perPair !== 221 ||
+      allCyclic.unorderedPairs !== 20245 || allNoncyclic.unorderedPairs !== 29075) {
     throw new Error('Unexpected integer certificate');
   }
   return {localCases, orderedPairs, perPair, allCyclic, allNoncyclic, byLine,
@@ -74,5 +74,5 @@ function jointProfileBounds(profile, packing) {
 
 if (require.main === module) {
   console.log(JSON.stringify(jointProfileBounds(require('./receipt.json'),
-    require('./packing-extremum.json')), null, 2));
+    require('./physical-pencils.json')), null, 2));
 }

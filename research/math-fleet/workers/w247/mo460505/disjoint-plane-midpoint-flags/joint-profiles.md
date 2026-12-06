@@ -4,7 +4,7 @@ Let $n$ be the number of noncyclic planes in a putative 133-point Steiner triple
 
 $$N\ge 2{,}879{,}184+960n.$$
 
-At least **11,350 distinct unordered plane pairs** must support these configurations. At least **660 physical planes** occur in the supporting pairs, and some center supports 21,648 ordered flags. The dependence on $n$ uses no assumption that the planes have the same isomorphism type.
+At least **20,245 distinct unordered plane pairs** must support these configurations. At least **660 physical planes** occur in the supporting pairs, and some center supports 21,648 ordered flags. The dependence on $n$ uses no assumption that the planes have the same isomorphism type.
 
 ## Counting by an exterior line
 
@@ -35,11 +35,11 @@ This is the asserted bound, ranging from 2,879,184 through 4,283,664. Dividing i
 
 ## How many different plane pairs carry the flags?
 
-Put $T=4E+2B-C-169$ for an ordered pair. We already have $T\le3N_{PR}$ and $\sum T\ge8{,}637{,}552+2{,}880n$. A pair carrying no flag has $T\le0$. For any pair the [94-edge packing bound](packing-extremum.md) gives $T\le6E-169\le395$. If $D$ unordered disjoint plane pairs carry a flag, the two orientations together give
+Put $T=4E+2B-C-169$ for an ordered pair. We already have $T\le3N_{PR}$ and $\sum T\ge8{,}637{,}552+2{,}880n$. A pair carrying no flag has $T\le0$. For any pair the [65-edge physical-pencil bound](physical-pencils.md) gives $T\le6E-169\le221$. If $D$ unordered disjoint plane pairs carry a flag, the two orientations together give
 
-$$790D\ge8{,}637{,}552+2{,}880n.$$
+$$442D\ge8{,}637{,}552+2{,}880n.$$
 
-Parity gives a further bound when fewer planes are noncyclic. For fixed $P,R$ put $J=2E+B+C$, the total of $\binom{s_z}{2}$ over centers. The statistic $T$ is exactly $2J-169-3C$. When a nonsupporting pair has $C=0$, this is an odd nonpositive integer, hence at most $-1$. When such a pair has $C\ge1$, $T-C+1\le0$ as well. A supporting pair has $T-C+1\le396$.
+Parity gives a further bound when fewer planes are noncyclic. For fixed $P,R$ put $J=2E+B+C$, the total of $\binom{s_z}{2}$ over centers. The statistic $T$ is exactly $2J-169-3C$. When a nonsupporting pair has $C=0$, this is an odd nonpositive integer, hence at most $-1$. When such a pair has $C\ge1$, $T-C+1\le0$ as well. A supporting pair has $T-C+1\le222$.
 
 To sum $T-C$, use
 
@@ -47,9 +47,9 @@ $$8m^2+4mb-4mc\ \ge\ -24+28m+8b-8c.$$
 
 Its residual is $(m-2)(8m-12+4b-4c)$. The permitted values $m=0,1,2,3,4$ and $b+c\le m$ make the residual nonnegative. The coefficient of $n$ in the sum is $8\cdot480-8\cdot240=1{,}920$. The constant part of the sum of $T-C$ is the same as for $T$. Adding one for each of the $1{,}463\cdot240=351{,}120$ ordered disjoint plane pairs gives
 
-$$792D\ge8{,}988{,}672+1{,}920n.$$
+$$444D\ge8{,}988{,}672+1{,}920n.$$
 
-The two displayed bounds imply at least **11,350** unordered supporting pairs in every case and at least **16,268** when all planes are noncyclic. This uses the 94-edge bound directly and is independent of the recurrence that bounds the total triangles on each supporting pair. Run `node joint-profiles.cjs` to reproduce [the integer certificate](joint-profiles.json).
+The two displayed bounds imply at least **20,245** unordered supporting pairs in every case and at least **29,075** when all planes are noncyclic. This uses the 65-edge bound directly and is independent of the recurrence that bounds the total triangles on each supporting pair. Run `node joint-profiles.cjs` to reproduce [the integer certificate](joint-profiles.json).
 
 ## Distribution among the physical planes
 

@@ -33,3 +33,17 @@ For fixed $z$, let $F$ be the number of unordered disjoint plane pairs with 13 m
 $$26F+7H_{=}+8H_{\ne}\;\le\;12M(z).$$
 
 To see the factor twelve, fix a rooted mitre and designate one of its two lines as first. It lies in twelve planes $P$ outside its root plane. For any fixed $P$, at most one partner $R$ containing the second line can have nine or more points in the reflected 13-set $t_z(P)$. Two such partners would have at least five common points, and distinct planes meet in at most three. Each charged unordered pair selects its member containing the first line uniquely. Summing over $z$ gives the right side at most $120n$, where $n$ is the number of noncyclic physical planes, since each has ten mitres and a cyclic plane has none.
+
+## Blocks avoiding two projected supports
+
+Let $k$ be the number of the 143 direction blocks empty on both supports. Each admissible support $U$ has exactly 26 empty blocks (26 secants and 91 singletons account for the others). Let $S=U\cap V$, $s=|S|$, and let $l$ count induced lines entirely in $S$. For $b\in V\setminus U$ denote by $t_b$ the number of $V$-lines on $b$ with their other two points in $S$. Each produces a distinct $U$-secant through $b$. If $m$ is the number of $U$-secants on $b$, the 13 blocks through $b$ partition $U$ into $m$ triples and $13-3m$ singletons; exactly $2m$ of them avoid $U$.
+
+Let $r_B$ count $V$-lines contained in $V\setminus U$. A block empty on $U$ and meeting $V$ contains either one or three points of $V\setminus U$. The latter blocks come from at most $r_B$ lines and each produces two extra incidences in the sum over $b$. Thus $26-k\ge2\sum_b t_b-2r_B$. Counting local lines of $V$ by their intersection size with $S$ gives $\sum_b t_b=\binom{s}{2}-3l$ and $r_B=26-6s+\binom{s}{2}-l$. Consequently
+
+$$k\le78-12s+4l.$$
+
+In particular $l\ge2,5,8$ for $s=7,8,9$ respectively. At nine the complement of $S$ in $V$ has four points and $r_B=8-l\ge0$, so $l=8$ and the four missing points contain no line. The same holds on the $U$ side. This excludes the seven-line cases that pass the partial-map test in the table above. A physical nine-match pair always uses eight rooted mitres, irrespective of its plane types.
+
+At nine the number $k$ is exactly two. Each missing $b$ lies on three $V$-lines with two common points: the other three missing points occur on three distinct lines through $b$. Each gives a forced $U$-secant through $b$. Any further $U$-secant containing $b$ must contain exactly one common point and two points of $U\setminus V$ (that complement contains no line). It thereby contains two points of $V\setminus U$, since it meets $V$ in a local triple. The total number of $U$-secant incidences on the four missing $b$ therefore has the form $12+2q$. Every $U$-empty block meeting $V$ contains exactly one missing $b$, since $r_B=0$. Hence $26-k=2(12+2q)$. This forces $q=0$ and $k=2$.
+
+It follows that the previous rooted inequality strengthens to $26F+8(H_{=}+H_{\ne})\le12M(z)$. The earlier finite census describes the constraints from the two local STS(13) models, and the empty-block argument supplies the additional obstruction from the ambient direction design.
