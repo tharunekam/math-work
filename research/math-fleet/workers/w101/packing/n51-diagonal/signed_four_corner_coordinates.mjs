@@ -5,6 +5,9 @@ import {pathToFileURL} from "node:url";
 
 export function fourCornerSearch(side,K,hrows,vrows,opt){
   if(side%2||K.length>=31||K.at(-1)>=side)throw Error("invalid board");
+  const fromEmpty=opt.fromEmpty===true;
+  if(fromEmpty && (opt.fixed || opt.order || opt.bottomIndex!==undefined || opt.draws!==1))
+    throw Error("Empty-board mode expects one unrestricted coordinate search");
   const n=K.length,full=(1<<n)-1,square=(1n<<BigInt(side))-1n;
   const bitIndex=x=>31-Math.clz32(x), columnBits=Array.from({length:side+1},(_,i)=>1n<<BigInt(i));
   const masks=Array.from({length:side+1},(_,x)=>Array.from({length:K.at(-1)+2},(_,w)=>((1n<<BigInt(w))-1n)<<BigInt(x)));
@@ -63,15 +66,16 @@ export function fourCornerSearch(side,K,hrows,vrows,opt){
     if(capA[i]<lo[i]||capA[i]>hi[i]||capB[i]<lo[i]||capB[i]>hi[i])return false;}
     return true;
   }
-  function filter(arr,b,rot,on){return arr.filter(([m,f])=>!!(m&b)===on&&(!on||!!(f&b)===rot));}
+  function filter(arr,b,rot,on){if(fromEmpty)return arr;return arr.filter(([m,f])=>!!(m&b)===on&&(!on||!!(f&b)===rot));}
   for(let draw=0;draw<opt.draws;draw++){
     stats.draws++;
-    const e=hrows[opt.bottomIndex??Math.floor(rand()*hrows.length)], order=[];
+    const e=fromEmpty?[0,0]:hrows[opt.bottomIndex??Math.floor(rand()*hrows.length)], order=[];
     for(let b=e[0];b;b&=b-1)order.push(bitIndex(b&-b));
     if(opt.order)order.splice(0,order.length,...opt.order);
     else for(let i=order.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
     const bL=1<<order[0],bR=1<<order.at(-1);
     let L=vrows.filter(r=>(r[0]&e[0])===bL&&((r[1]^e[1])&bL)),R=vrows.filter(r=>(r[0]&e[0])===bR&&((r[1]^e[1])&bR)),T=hrows.filter(r=>!(r[0]&e[0]));
+    if(fromEmpty)L=R=T=[[0,0]];
     if(!L.length||!R.length||!T.length)continue;
     stats.compatible++;
     const rows=Array(side).fill(square),cols=Array(side).fill(square),placed=[];
@@ -122,7 +126,7 @@ export function fourCornerSearch(side,K,hrows,vrows,opt){
       }}
       // Check exact residual permutations on each exposed section of a side.
       function checkSide(tables,dir){
-        if(tables.length>32)return tables;
+        if(fromEmpty||tables.length>32)return tables;
         const edge=dir===0?cols[0]:dir===1?cols[side-1]:dir===2?rows[side-1]:rows[0];
         if(!edge)return tables;
         return tables.filter(([used,f])=>{
@@ -146,8 +150,8 @@ export function fourCornerSearch(side,K,hrows,vrows,opt){
       le=checkSide(le,0);if(!le.length){stats.cornerFails++;return false;}
       ri=checkSide(ri,1);if(!ri.length){stats.cornerFails++;return false;}
       to=checkSide(to,2);if(!to.length){stats.cornerFails++;return false;}
-      function masksFor(tables){let fixed=full,short=0,long=0;for(const [used,flip] of tables){fixed&=used;short|=used&~flip;long|=used&flip;}return [~fixed,short,long];}
-      const lm=masksFor(le),rm=masksFor(ri),tm=masksFor(to),bm=[~e[0],e[0]&~e[1],e[0]&e[1]];
+      function masksFor(tables){if(fromEmpty)return [full,full,full];let fixed=full,short=0,long=0;for(const [used,flip] of tables){fixed&=used;short|=used&~flip;long|=used&flip;}return [~fixed,short,long];}
+      const lm=masksFor(le),rm=masksFor(ri),tm=masksFor(to),bm=fromEmpty?[full,full,full]:[~e[0],e[0]&~e[1],e[0]&e[1]];
       let best=null,bound=n*2+1;
       // A remaining tile covering an empty convex corner is forced to have its two indicated sides there.
       for(let y=0;y<side;y++){const row=rows[y];if(!row)continue;
