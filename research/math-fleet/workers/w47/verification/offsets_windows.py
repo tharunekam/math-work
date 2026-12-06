@@ -25,13 +25,13 @@ INPUT = {
     "SharedRecurrence": "d9bdb728c066f07a9fa217b38d05e3dc53f8b580",
     "ProgressionLower": "5372a11a2ead2313fc5c590b508bc8f5c7318f1e",
     "SparseDistances": "b4521c8e2b3fa257993b4e53f2eda3b5d9babb02",
-    "SparseGoodStep": "fac2f6d497ccc31e78d82ddbe97ed0063be594ec",
-    "InfiniteOffsets": "7285509dda8a1ea84c456cf050e5e7c22868ecfa"
+    "SparseGoodStep": "2a298ef343a62dee6cda54ce3b15d34885d60292",
+    "InfiniteOffsets": "5f93e152334adad957c6e81704dc9dd742053940"
 }
 FORMAL_PIN = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 LEAN_PIN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 MATHLIB_PIN = "0df444a360eaa60ab8c11dca51a86af692955474"
-SOURCE_PIN = "11ad5f27021423216ab1860dc35e88c0c676a712"
+SOURCE_PIN = "5831b71f0f3160de2f5ce0dffbc1857bf829ea0e"
 LOADER_PIN = "4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf"
 LOADER_BLOB = "8c0b8fb00eb8392100d37c716d3695d96b1bbb6f"
 EXPECTED = {
