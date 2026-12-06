@@ -247,3 +247,23 @@ export function twoFrameFirstRequirements(primitive, domains, lo, hi, positiveAr
   }
   return conditions;
 }
+
+export function oneFrameTwoFirstAreas(primitive,domains,lo,hi,areaSet,upperH=280) {
+  const conditions=[], areas=[...areaSet].sort((a,b)=>a-b);
+  for(const {n,area,full,frames} of frameProfiles(primitive,domains,lo,hi,upperH)){
+    for(const f of frames){
+      if(f.min+14>n)continue;
+      const rest=area-f.side*f.side,missing=full&~f.possible;
+      for(const a of areas){
+        if(2*a>rest)break;
+        const b=rest-a;
+        if(!areaSet.has(b))continue;
+        const sideA=Math.sqrt(a),sideB=Math.sqrt(b);
+        if(missing && missing.toString(2).length>=sideB)continue;
+        conditions.push({n,sideA,sideB,frame:[f.index,f.g],
+          requiredRaw:missing.toString(16),forbiddenRaw:f.required.toString(16)});
+      }
+    }
+  }
+  return conditions;
+}
