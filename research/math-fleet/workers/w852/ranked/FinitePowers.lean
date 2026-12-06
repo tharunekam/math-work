@@ -45,8 +45,7 @@ theorem positive_pack (n : ℕ) (S : Set (board n)) :
         {i : ℕ | large n {x : board n | (i,x) ∈ S}} := by
       ext i
       exact ih _
-    rw [eq]
-    exact Iff.rfl
+    exact (congrArg Set.Infinite eq).to_iff
 
 /-- An independent set meeting the iterated infinite-fiber predicate. -/
 theorem independent_large (n : ℕ) (G : SimpleGraph (board n)) (hr : ¬ HasRay G) :

@@ -33,7 +33,10 @@ theorem independent_in_infinitely_many_columns {J : Type u} [Infinite J]
       rest := Set.univ
       ind := by simp
       safe := by simp
-      many := by simpa [liveColumns] using (Set.infinite_univ : (Set.univ : Set J).Infinite)
+      many := by
+        apply (Set.infinite_univ : (Set.univ : Set J).Infinite).mono
+        intro j _
+        exact (Set.infinite_univ : (Set.univ : Set ℕ).Infinite)
       live := by simp }
   let seq : ℕ → PlaneState G := Nat.rec start (fun _ s => (plane_round G hr s).choose)
   have spec (n : ℕ) : (seq n).active ⊆ (seq (n+1)).active ∧
