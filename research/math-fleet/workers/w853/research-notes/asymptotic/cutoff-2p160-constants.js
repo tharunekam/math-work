@@ -1,0 +1,33 @@
+"use strict";
+// Exact integer comparisons for the finite Gaussian and Sinkhorn estimates.
+function rational(a,b=1n){return [BigInt(a),BigInt(b)];}
+const add=([a,b],[c,d])=>[a*d+b*c,b*d];
+const mul=([a,b],[c,d])=>[a*c,b*d];
+const pow=([a,b],n)=>[a**BigInt(n),b**BigInt(n)];
+const checks=[];
+function less(name,[a,b],[c,d]){if(!(b>0n&&d>0n&&a*d<c*b))throw Error(name);checks.push(name);}
+function expLower(x,n){let term=rational(1),sum=term;for(let k=1;k<=n;k++){term=mul(mul(term,x),rational(1,k));sum=add(sum,term);}return sum;}
+function expUpper(x,n){let t=rational(1);for(let k=1;k<=n+1;k++)t=mul(mul(t,x),rational(1,k));const [a,b]=x;if(a>=b*BigInt(n+2))throw Error("geometric tail ratio");return add(expLower(x,n),mul(t,[b*BigInt(n+2),b*BigInt(n+2)-a]));}
+less("e < 87/32",expUpper(rational(1),12),rational(87,32));
+less("log(11/4) > 1+1/256",mul(rational(87,32),rational(256,255)),rational(11,4));
+less("natural quadratic coefficient",add(rational(2,4096),mul(pow(rational(1024,1023),2),rational(19,20))),rational(191,200));
+less("natural quadratic tilt below 7/2",pow(rational(4000,371),10),pow(rational(7,2),19));
+less("natural bad-event normalizer",pow(rational(20),20),pow(rational(24),19));
+less("large displacement capacity threshold",rational(18,5),expLower(rational(330,256),14));
+less("perturbation trace below 58",mul(rational(30),pow(rational(104,10),2)),pow(rational(5699,100),2));
+const l=rational(39,40),eps=rational(1,2048),c2=rational(1024,1023);
+less("maximum positive tilt exponent",add(mul(mul(rational(2),eps),l),mul(pow(c2,2),pow(l,2))),rational(96,100));
+less("sum of positive tilt exponents",add(mul(rational(116),eps),mul(pow(c2,2),rational(101,100))),rational(107,100));
+less("log(25)/.96 below 3.36",rational(25),expLower(rational(336*96,10000),22));
+less("centered tilt determinant below 7",expUpper(rational(336*107,20000),18),rational(7));
+less("tilted variances inflate by less than 43",mul(l,add(c2,eps)),rational(42,43));
+less("three omitted coordinates cost less than 1.01",expUpper(add(mul(rational(6*1001,1000),eps),mul(rational(3*1002,1000),pow(eps,2))),4),rational(101,100));
+less("58+4.04 tilted normalizer below 2^90",expUpper(rational(6204,100),240),rational(2n**90n));
+const n=2n**160n, root=2n**80n;
+less("overlap exceeds 1/16",add(add(rational(1,16),rational(42,10000)),rational(9,32n*n*n)),rational(9,128));
+less("band coefficient below 2^11",mul(rational(2*134),pow(rational(27,10),2)),rational(2048));
+less("relative error at large tau",mul(rational(2n**22n),add(rational(101,100n*2n**29n),rational(104,10n*root))),rational(1,64));
+less("pair overlap exceeds 1/258",add(rational(1,258),rational(8,n)),rational(1,256));
+less("small displacement primitive error",rational(2n**72n,root),rational(1,64));
+const result={cutoff:"2^160",checks,passed:checks.length,scope:"Selected exact constant comparisons in the paper proof; the original theorem has no kernel verdict here."};
+if(typeof module!=="undefined"){module.exports=result;if(require.main===module)console.log(JSON.stringify(result,null,2));}
