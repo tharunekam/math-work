@@ -125,6 +125,50 @@ end {name}
 def check():
     RESULTS.mkdir(exist_ok=True)
     stage()
+    generic = SOURCE / "PrefixSlices.lean"
+    target = FORMAL / "W844PrefixSlicesStandalone.lean"
+    shutil.copyfile(generic, target)
+    record("generic.source.json", {"git_blob": git(ROOT / "work", "hash-object", generic),
+                                   "sha256": hashlib.sha256(generic.read_bytes()).hexdigest()})
+    code = command("generic", ["lake", "env", "lean", "-j1", "-M", "5200", "--json", target.name], 360)
+    messages = []
+    for line in (RESULTS / "generic.stdout").read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            messages.append(json.loads(line))
+        except ValueError:
+            continue
+    errors = [m for m in messages if m.get("severity") == "error"]
+    theorem = "W844.PrefixSlices.weighted_correct"
+    axioms = next((m.get("data", "") for m in messages if m.get("severity") == "information"
+                   and theorem in m.get("data", "")), "")
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", axioms)
+    clean = ({x.strip() for x in match[1].split(",") if x.strip()} <= allowed if match
+             else "does not depend on any axioms" in axioms)
+    record("generic.audit.json", {"theorem": theorem, "axioms": axioms, "errors": errors,
+                                  "accepted": code == 0 and not errors and clean})
+    save("generic")
+    if code or errors or not clean:
+        raise SystemExit("The standalone prefix theorem did not pass its own kernel and axiom audit")
+    original = json.loads((RESULTS / "original-diagnostics.json").read_text(encoding="utf-8"))
+    positions = []
+    other = []
+    for name, member in original["members"].items():
+        for block in member["diagnostics"]:
+            header = block.splitlines()[0]
+            if header in {"error: Lean exited with code 1", "error: build failed"}:
+                continue
+            location = re.search(r"\.lean:(\d+):(\d+):", header)
+            if location:
+                positions.append({"file":name, "line":int(location[1]), "column":int(location[2])})
+            else:
+                other.append(header)
+    # Only the generic prefix theorems changed since that archived failure.
+    # The next complete replay is justified only if each failed source location
+    # was inside that exact corrected fragment, which has just passed its own audit.
+    if not positions or other or any(not 14 <= loc["line"] <= 108 for loc in positions):
+        record("remaining-diagnostics.json", {"positions":positions,"unlocated":other})
+        raise SystemExit("Remaining native source diagnostics need a correction before replay")
     built = []
     for endpoint in (3, 4):
         problem = PARENT + f".H{endpoint}.R1.H3.R1"
@@ -160,7 +204,7 @@ def check():
         raise SystemExit(str(failures))
 
 
-def save():
+def save(phase=None):
     if not (RESULTS / "source.json").exists():
         return
     files = {}
@@ -174,8 +218,9 @@ def save():
     receipt = {"run": run, "attempt": attempt, "completed_at": datetime.now(timezone.utc).isoformat(),
                "files": files, "scope": "Private kernel validation and matched concrete timing. Public submission requires a separate canonical stock receipt."}
     data = (json.dumps(receipt, indent=2) + "\n").encode()
+    suffix = "-" + phase if phase else ""
     remote = ("repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/research/math-fleet/workers/w844/"
-              + "alternative/middle-slices/verification/" + run + "-" + attempt + ".json")
+              + "alternative/middle-slices/verification/" + run + "-" + attempt + suffix + ".json")
     body = {"branch": "research/math-fleet/w844", "message": "A247824 H4: preserve the original disjoint-slice kernel and benchmark receipts [skip ci]",
             "content": base64.b64encode(data).decode()}
     for attempt in range(4):

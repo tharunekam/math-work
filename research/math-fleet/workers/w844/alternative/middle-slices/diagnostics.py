@@ -46,12 +46,20 @@ def extract():
     assert all(any(len(line) > 60 for line in m["diagnostics"])
                for name, m in report["members"].items() if name.endswith(".stdout"))
     data = (json.dumps(report, indent=2) + "\n").encode()
+    results = Path(os.environ["GITHUB_WORKSPACE"]) / "results"
+    results.mkdir(exist_ok=True)
+    (results / "original-diagnostics.json").write_bytes(data)
     print(data.decode(), flush=True)
     target = "research/math-fleet/workers/w844/alternative/middle-slices/verification/47606330413-full-diagnostics.json"
     payload = {"branch": "research/math-fleet/w844", "message": "A247824 H4: archive actual line-level errors from both full pinned build logs [skip ci]",
                "content": base64.b64encode(data).decode()}
-    subprocess.run(["gh", "api", "-X", "PUT", f"repos/{repository}/contents/{target}", "--input", "-"],
-                   input=json.dumps(payload), text=True, stdout=subprocess.DEVNULL, check=True)
+    address = f"repos/{repository}/contents/{target}"
+    create = subprocess.run(["gh", "api", "-X", "PUT", address, "--input", "-"], input=json.dumps(payload),
+                            text=True, capture_output=True)
+    if create.returncode:
+        prior = subprocess.check_output(["gh", "api", address + "?ref=research/math-fleet/w844"])
+        saved = json.loads(base64.b64decode(json.loads(prior)["content"]))
+        assert saved["archive_sha256"] == report["archive_sha256"] and saved["members"] == report["members"]
 
 
 if __name__ == "__main__":

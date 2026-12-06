@@ -8,6 +8,7 @@ on:
       - research/math-fleet/workers/w844/alternative/middle-slices/check.py
 permissions:
   contents: write
+  actions: read
 jobs:
   diagnose:
     if: contains(github.event.head_commit.message, '[slices-diagnostic]')
@@ -72,6 +73,11 @@ jobs:
       - name: Make receipt directory
         shell: bash
         run: mkdir -p results
+      - name: Retrieve the original full compiler diagnostics before replay
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -X utf8 work/research/math-fleet/workers/w844/alternative/middle-slices/diagnostics.py
       - name: Install the previously verified native Windows compiler
         shell: pwsh
         run: |
@@ -112,8 +118,10 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Compile both complete registered reductions and compare four kernel computations
+      - name: Audit the generic theorem, compile both complete reductions and compare kernel computations
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 -X utf8 work/research/math-fleet/workers/w844/alternative/middle-slices/check.py check
       - name: Preserve source hashes, commands and original native evidence
         if: always()
