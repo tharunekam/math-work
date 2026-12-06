@@ -69,4 +69,4 @@ function selmer(cfg) {
   const independent=reduceRows(rows);
   return {rankBound:2*n-independent.length-2,local,independent};
 }
-export {selmer,globalClass,span};
+export {selmer,globalClass,span,parity,modPow,squareRoot};

@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {makeCurve,heights,constants,saturate,isogenyChecks,enumerate} from '../two-more-five-mark-classes/arithmetic.mjs';
+import {allCharts} from '../sadowski-rank-five/positive-charts.mjs';
+import {cassels} from './cassels.mjs';
+import {globalClass,span} from '../five-mark-1-2-53/split-descent.mjs';
+const data=JSON.parse(readFileSync(new URL('class.json',import.meta.url),'utf8'));
+const cfg=data.configuration, {gs,roots}=makeCurve(cfg);
+for(const [x,y,z] of gs)assert.equal(y*y,roots.reduce((w,e)=>w*(x-e*z*z),1n));
+assert.deepEqual(cassels(cfg,data.pairing),{selmerDimension:7,places:8,globalBit:1});
+const labels=[-1n,...cfg.primes.map(BigInt)],pts=[...roots.map(e=>[e,0n,1n]),...gs];
+assert.equal(span(pts.map(([x,y,z])=>globalClass(x,z,roots,labels))).size,32);
+const gram=heights(cfg).box;assert.deepEqual(gram,data.matrix);
+const b=constants(gram);assert.deepEqual(b,data.constants);
+assert.ok(b.lambdaNum>2840000);
+assert.ok(BigInt(b.upperDet)*10n<171n*2000000n**3n);
+// q(q-p)^2 times 64 from the even square denominator; 571 is the only remaining bad prime.
+const [,p,q]=roots,n=64n*q*(q-p)**2n,k=571n**4n;
+assert.ok(n**5n*100n**78n>k**5n*272n**78n);
+assert.ok(36n*171n*100n**2n*100n**3n < 16n**2n*314n**2n*65n**3n*10n);
+const sat=saturate(cfg,15,9000);for(const rows of Object.values(sat))assert.equal(rows.length,3);
+assert.deepEqual(sat,data.saturation);
+assert.deepEqual(isogenyChecks(cfg),data.isogeny);
+const scan=enumerate(cfg,6);assert.deepEqual(scan,data.scan);
+assert.equal(scan.evaluated,(13**3-1)/2);
+const charts=allCharts(scan);assert.deepEqual(charts,data.charts);
+console.log(JSON.stringify({rank:3,words:scan.evaluated,eligible:scan.eligible.length,divisors:charts.divs,solutions:charts.rows}));
