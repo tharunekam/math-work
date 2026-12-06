@@ -61,8 +61,10 @@ theorem cell_exponential_certificate {k q : ℕ} (big : 2^40≤k) (few : q≤2^(
     nlinarith only [sp,z]
   have sq : P^2≤P^41:=Nat.pow_le_pow_right ppos (by decide)
   have two : 2*P^41≤P^42:=by
-    rw [show (42:ℕ)=41+1 by decide,pow_succ,Nat.mul_comm 2]
-    exact Nat.mul_le_mul_left _ ((by decide : 2≤100).trans pp)
+    calc
+      2*P^41≤P*P^41:=Nat.mul_le_mul_right (P^41) ((by decide : 2≤100).trans pp)
+      _ = P^41*P:=Nat.mul_comm _ _
+      _ = P^42:=(pow_succ P 41).symm
   have additive : 1+41*s+A+84≤P^43:=by
     calc
       1+41*s+A+84=(41*s+85)+A:=by ring

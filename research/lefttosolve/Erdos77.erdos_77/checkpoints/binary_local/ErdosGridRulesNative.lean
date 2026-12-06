@@ -106,10 +106,8 @@ private theorem grid_symm {V W : Type*} [DecidableEq V] [DecidableEq W]
 noncomputable def gridGraph {V W : Type*} [DecidableEq V] [DecidableEq W]
     (G : SimpleGraph V) (H : SimpleGraph W) (f : Bool→Bool→Bool) : SimpleGraph (V×W) where
   Adj x y:=x≠y ∧ gridRule (colorOf G) (colorOf H) f x y=true
-  symm := by
-    intro x y edge
-    exact ⟨edge.1.symm,(grid_symm G H f y x).trans edge.2⟩
-  loopless := fun _ edge=>edge.1 rfl
+  symm := ⟨fun x y edge => ⟨edge.1.symm,(grid_symm G H f y x).trans edge.2⟩⟩
+  loopless := ⟨fun _ edge => edge.1 rfl⟩
 
 /-- All 16 componentwise Boolean color rules force an actual monochromatic
 clique of quadratic size on the product of two Ramsey-critical factors. -/
