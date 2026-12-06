@@ -80,15 +80,23 @@ theorem cell_exponential_certificate {k q : ℕ} (big : 2^40≤k) (few : q≤2^(
   have cap : (4*q)^43*(A.choose 42)*(60^s+41*s+A+84)≤(4*q)^43*60^s*P^1765:=by
     calc
       _ ≤ (4*q)^43*P^1722*(60^s*P^43) :=Nat.mul_le_mul (Nat.mul_le_mul_left _ pc) allF
-      _ = (4*q)^43*60^s*(P^1722*P^43) :=by ac_rfl
-      _ = _ :=by rw [←pow_add]
+      _ = (4*q)^43*60^s*(P^1722*P^43) :=mul_mul_mul_comm _ _ _ _
+      _ = _ :=congrArg (fun z : ℕ => (4*q)^43*60^s*z) (pow_add P 1722 43).symm
   have qu : q≤2^(21*(m+1)):=few.trans (Nat.pow_le_pow_right (by decide) (by dsimp [m];omega))
   have su : 60^s≤60^(200*(m+1)):=Nat.pow_le_pow_right (by decide) (by dsimp [s,m];omega)
   have packet : ((4:ℕ)*2^(21*(m+1)))^43*60^(200*(m+1))=
       2^86*(2^903*60^200)^(m+1) :=by
-    rw [mul_pow,mul_pow _ _ (m+1),←pow_mul,←pow_mul,←pow_mul,
-      show 21*(m+1)*43=903*(m+1) by omega,show (4:ℕ)^43=2^86 by decide]
-    ac_rfl
+    have qpow : ((2:ℕ)^(21*(m+1)))^43=(2^903)^(m+1) := calc
+      _ = 2^(21*(m+1)*43) := (pow_mul 2 _ _).symm
+      _ = 2^(903*(m+1)) := congrArg (fun j : ℕ => (2:ℕ)^j) (by omega)
+      _ = _ := pow_mul 2 903 (m+1)
+    have spow : (60:ℕ)^(200*(m+1))=(60^200)^(m+1) := pow_mul 60 200 (m+1)
+    calc
+      _ = ((4:ℕ)^43*((2:ℕ)^(21*(m+1)))^43)*60^(200*(m+1)) :=
+        congrArg (fun z : ℕ => z*60^(200*(m+1))) (mul_pow 4 _ 43)
+      _ = 2^86*((2^903)^(m+1)*(60^200)^(m+1)) := by
+        rw [show (4:ℕ)^43=2^86 by decide,qpow,spow,mul_assoc]
+      _ = _ := congrArg (fun z : ℕ => 2^86*z) (mul_pow (2^903) (60^200) (m+1)).symm
   have rate : (2:ℕ)^903*60^200≤2^2086:=by decide
   have h := Nat.mul_le_mul (Nat.pow_le_pow_left (Nat.mul_le_mul_left 4 qu) 43) su
   rw [packet] at h
@@ -96,7 +104,8 @@ theorem cell_exponential_certificate {k q : ℕ} (big : 2^40≤k) (few : q≤2^(
     calc
       _ ≤ 2^86*(2^903*60^200)^(m+1) :=h
       _ ≤ 2^86*(2^2086)^(m+1) :=Nat.mul_le_mul_left _ (Nat.pow_le_pow_left rate _)
-      _ = _ :=by rw [←pow_mul,←pow_add]
+      _ = _ := (congrArg (fun z : ℕ => 2^86*z) (pow_mul 2 2086 (m+1)).symm).trans
+        (pow_add 2 86 (2086*(m+1))).symm
   have poly : P^1765≤2^m:=polynomial_absorbed big
   have block : 86+2086*(m+1)+m≤(k-6)/2:=by dsimp [m];omega
   calc

@@ -55,7 +55,7 @@ theorem every_subset_deficits {X : Type*} [Fintype X] (A : SimpleGraph X) (M : F
       rintro (a|a) (b|b)
       · rfl
       · exact cross a b
-      · exact A.adj_comm.trans (cross b a)
+      · exact (A.adj_comm a.1 b.1).trans (cross b a)
       · rfl }
   have split : D.card+T.card=O.card:=by
     change (O.filter (fun v=>Distinguishes A v M)).card+(O.filter (fun v=>¬Distinguishes A v M)).card=O.card
@@ -67,12 +67,15 @@ theorem every_subset_deficits {X : Type*} [Fintype X] (A : SimpleGraph X) (M : F
   have all : Fintype.card X=T.card+M.card+D.card:=by omega
   have r:=SimpleGraph.CliqueFree.comap emb.isContained red
   have b:=SimpleGraph.CliqueFree.comap (SimpleGraph.Embedding.complEquiv emb).isContained blue
-  have partial : SimpleGraph.classicalRamsey k l≤Fintype.card V+Fintype.card W+D.card+1:=by
-    simp only [V,W,Fintype.card_coe]
+  have cv : Fintype.card V=T.card:=Fintype.card_of_finset' T (fun _=>Iff.rfl)
+  have cw : Fintype.card W=M.card:=Fintype.card_of_finset' M (fun _=>Iff.rfl)
+  have remaining_order : SimpleGraph.classicalRamsey k l≤Fintype.card V+Fintype.card W+D.card+1:=by
+    rw [cv,cw]
     omega
-  have internal:=module_order_deficit_le G H touch D.card partial r b
+  have internal:=module_order_deficit_le G H touch D.card remaining_order r b
   have external:=outside_order_bound G H touch r b
-  simp only [V,W,Fintype.card_coe] at internal external
+  rw [cw] at internal
+  rw [cv] at external
   change SimpleGraph.classicalRamsey (H.cliqueNum+1) (Hᶜ.cliqueNum+1)≤M.card+D.card+1 ∧
     SimpleGraph.classicalRamsey k l+1≤M.card+D.card+
       SimpleGraph.classicalRamsey (k-H.cliqueNum) l+SimpleGraph.classicalRamsey (l-Hᶜ.cliqueNum) k
