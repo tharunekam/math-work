@@ -1,0 +1,124 @@
+{
+  "theorem": "Among all solutions flat through unshifted 132, the maximal possible weighted initial agreement of all five odd original rows with the archived degree-131 witness is exactly 83.",
+  "original": "6f36d0b14551aadace48cd859a873332237893c9",
+  "attaining": "a068bd050ada3a85e44c0f56b5c70918bcf68572",
+  "attainment": "The nine-row witness is flat through 132. Inspect its odd factors: the earliest changed sign is weight 84 in row7 (multiplicity 12).",
+  "upper": "If the five odd rows agree through 84, their only fresh odd row entries at 85 are row1 multiplicity85 and row5 multiplicity17. Enumerate their four ordered signs. Given those five odd factors through 85, the exact mod-4 coset plus integer determinant lists every flat C for which their product divides C with even quotient. Compute each putative even quotient by triangular integer inversion, then enumerate all factorizations into the four even rows through 85. Test every such raw 85-stem with unrestricted late signs to 132. Stems coinciding with fixed60 of the original 131 have already been excluded. All others exhaust with no cap.",
+  "request": {
+    "held": 85,
+    "target": 132,
+    "budget": 100000,
+    "transform": "For mask 0,1,2,3 substitute the row1 weight85 sign from bit0 and row5 weight85 sign from bit1 of mask into a fresh copy of the original seed. Zero bit means + and one means -. Other seed entries are unchanged. Invoke node fixed-odd-tail.js transformed.json request.json."
+  },
+  "files": {
+    "fixed-odd-tail.js": "b2e771f7a0a6946723e7e5318dc7373b1f221d47",
+    "even-lifts.js": "c16e84a0794927da91d1c8b9c0f7818290942b3c",
+    "flat-coset.js": "be1d3e2c16bf98bbf9ba44d25d7e4c7e931b2c0d",
+    "prepared-affine-stage.js": "b8eb36c2fe3d8ae7244ab3463338b0642e16f180",
+    "frozen-raw-search.js": "e26aa872bd650012e53229d6ce8b321e5c308f7e"
+  },
+  "covered_by": "c8cb13f9c9d077e7802a5baa3c46236ac7d61084",
+  "totals": {
+    "covered": 19,
+    "closed": 24595,
+    "capped": 0,
+    "visits": 316781,
+    "positives": 0
+  },
+  "items": [
+    {
+      "mask": 0,
+      "sha": "2f75634af60a183501a38e8c698378ba8f7a9785",
+      "candidates": {
+        "candidates": 32,
+        "accepted": 0
+      },
+      "outputs": [],
+      "covered": 0,
+      "closed": 0,
+      "capped": 0,
+      "visits": 0,
+      "positives": 0
+    },
+    {
+      "mask": 1,
+      "sha": "8fffbd41bb463cc0f7c90eeba80f4596dc8a5db4",
+      "candidates": {
+        "candidates": 32,
+        "accepted": 1
+      },
+      "outputs": [
+        {
+          "even_lifts": {
+            "visits": 64031,
+            "leaves": 5291,
+            "complete": true
+          }
+        }
+      ],
+      "covered": 3,
+      "closed": 5288,
+      "capped": 0,
+      "visits": 5288,
+      "positives": 0
+    },
+    {
+      "mask": 2,
+      "sha": "4761af6852a42cdbf5d614a2cdcecf6dea2a5bc9",
+      "candidates": {
+        "candidates": 32,
+        "accepted": 1
+      },
+      "outputs": [
+        {
+          "even_lifts": {
+            "visits": 64031,
+            "leaves": 5291,
+            "complete": true
+          }
+        }
+      ],
+      "covered": 3,
+      "closed": 5288,
+      "capped": 0,
+      "visits": 5288,
+      "positives": 0
+    },
+    {
+      "mask": 3,
+      "sha": "26a0e54b4caf02db7da61223abe8f65d7cda1721",
+      "candidates": {
+        "candidates": 32,
+        "accepted": 3
+      },
+      "outputs": [
+        {
+          "even_lifts": {
+            "visits": 64031,
+            "leaves": 5782,
+            "complete": true
+          }
+        },
+        {
+          "even_lifts": {
+            "visits": 61008,
+            "leaves": 2959,
+            "complete": true
+          }
+        },
+        {
+          "even_lifts": {
+            "visits": 64031,
+            "leaves": 5291,
+            "complete": true
+          }
+        }
+      ],
+      "covered": 13,
+      "closed": 14019,
+      "capped": 0,
+      "visits": 306205,
+      "positives": 0
+    }
+  ]
+}
