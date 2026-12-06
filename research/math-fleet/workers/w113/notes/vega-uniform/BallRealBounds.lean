@@ -46,7 +46,9 @@ theorem ordered_edge_sum (x y : V → Int) :
       funext i
       apply congrArg (fun g : V → Int => ((List.finRange 13).map g).sum)
       funext j
-      cases h : Vega13Colors.edge13 i j <;> simp [h]
+      by_cases edge : Vega13Colors.edge13 i j = true
+      · simp only [if_pos edge]
+      · simp only [if_neg edge]
 
 private theorem total_fin (x y : Profile) : total x y =
     ∑ r : R, ∑ i : V, ∑ j : V, if adj i j then x r i * y r j else 0 := by
