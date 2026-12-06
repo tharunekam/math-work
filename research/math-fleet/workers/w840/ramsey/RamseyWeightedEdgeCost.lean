@@ -43,7 +43,7 @@ theorem disagreement_edges_lower_bound {N k : ℕ}
     2^(k/191) * (N*N) < 2*D.edgeFinset.card + N*N := by
   classical
   have hp : 0 < N := (Nat.pow_pos (show 0 < 2 by decide)).trans_le size
-  letI : NeZero N := ⟨hp.ne'⟩
+  let _ : NeZero N := ⟨hp.ne'⟩
   obtain ⟨S, hS⟩ := D.exists_isNIndepSet_indepNum
   let lab (x : Fin N × Fin N) := decide (x ∈ S)
   have sparse : 2^(k/191)*S.card < N*N := by
