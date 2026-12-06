@@ -19,7 +19,8 @@ theorem weighted_cover {α β : Type*} (rows : Finset α) (extras : Finset β)
       obtain ⟨t, ht, hhit⟩ := hcover q hq
       have hs : (if hit q t then w q else 0) ≤
           ∑ t' ∈ extras, if hit q t' then w q else 0 :=
-        Finset.single_le_sum (fun _ _ => Nat.zero_le _) ht
+        Finset.single_le_sum (f := fun t' => if hit q t' then w q else 0)
+          (fun _ _ => Nat.zero_le _) ht
       simpa [hhit] using hs
     _ = ∑ t ∈ extras, ∑ q ∈ rows, if hit q t then w q else 0 := by
       rw [Finset.sum_comm]
