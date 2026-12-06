@@ -1,5 +1,5 @@
 prelude
-import Init.Omega
+import Lean
 
 namespace MO515077.EndpointAllocation
 
@@ -99,8 +99,8 @@ theorem charge_bounds (m u : Nat) (p : Nat → Nat) (selected : Arc → Nat)
   | nil => simp [tally,charge]
   | cons e es ih =>
     obtain ⟨⟨_,_,total⟩,rest⟩ := valid_cons ok
-    obtain ⟨hs,ht⟩ := h e (by simp)
-    have tail := ih rest (fun a ha => h a (List.mem_cons_of_mem _ ha))
+    obtain ⟨hs,ht⟩ := h e (.head _)
+    have tail := ih rest (fun a ha => h a (List.Mem.tail _ ha))
     have edge : u*selected e ≤ e.left*p e.source + e.right*p e.target := by
       rw [← total,Nat.add_mul]
       exact Nat.add_le_add (Nat.mul_le_mul_left _ hs) (Nat.mul_le_mul_left _ ht)

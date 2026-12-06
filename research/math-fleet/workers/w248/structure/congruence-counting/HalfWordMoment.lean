@@ -14,7 +14,9 @@ theorem index_trace (q n a b c d : Int) (hn : n ≠ 0)
     rcases Int.mul_eq_zero.mp hz with h | h
     · exact False.elim (hn h)
     · exact h
-  omega
+  calc
+    n*(a*d-b*c) = -(q*(a+d)) := by omega
+    _ = _ := by grind
 
 theorem index_unique {n m q a k : Int} (hk : k ≠ 0)
     (h₁ : n*k= -q*a) (h₂ : m*k= -q*a) : n=m := by

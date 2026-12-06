@@ -54,13 +54,15 @@ jobs:
           lean --version | tee receipt/lean-version.txt
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/lean-version.txt
           sha256sum receipt/src/*.lean > receipt/sources.sha256
+          failure=0
           for mod in RationalTargetTrace HalfWordMoment QuadraticCut SystolicSeries; do
-            lean -j1 -R receipt/src -o "receipt/objects/$mod.olean" "receipt/src/$mod.lean" 2>&1 | tee "receipt/$mod.log"
-            test -s "receipt/objects/$mod.olean"
-            grep -E 'depends on axioms|does not depend on any axioms' "receipt/$mod.log"
-            if grep -F sorryAx "receipt/$mod.log"; then exit 1; fi
+            if ! lean -j1 -R receipt/src -o "receipt/objects/$mod.olean" "receipt/src/$mod.lean" 2>&1 | tee "receipt/$mod.log"; then failure=1; continue; fi
+            test -s "receipt/objects/$mod.olean" || failure=1
+            grep -E 'depends on axioms|does not depend on any axioms' "receipt/$mod.log" || failure=1
+            if grep -F sorryAx "receipt/$mod.log"; then failure=1; fi
           done
           sha256sum receipt/objects/*.olean > receipt/objects.sha256
+          exit "$failure"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

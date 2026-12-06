@@ -1,5 +1,5 @@
 prelude
-import Init.Omega
+import Lean
 
 namespace SignedEdgeSector
 
@@ -46,8 +46,8 @@ theorem all_incoming (bs : List Incoming) (ok : ∀ b, b ∈ bs → Paid b) :
   induction bs with
   | nil => exact Nat.le_refl 0
   | cons b bs ih =>
-    exact Nat.add_le_add (paired_incoming b (ok b (by simp)))
-      (ih (fun c hc => ok c (List.mem_cons_of_mem _ hc)))
+    exact Nat.add_le_add (paired_incoming b (ok b (.head _)))
+      (ih (fun c hc => ok c (List.Mem.tail _ hc)))
 
 /-- The horizontal term permits ordinary suffixes outside an odd strict sector. -/
 theorem weighted_sector_bound {sourceNeed sourceBudget edgeUnit children
