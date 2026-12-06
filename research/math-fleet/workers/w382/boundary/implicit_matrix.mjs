@@ -53,4 +53,15 @@ export function replay(demand){
   const saved=JSON.parse(readFileSync(new URL('matrix/implicit-right22.json',import.meta.url)));
   assert.deepEqual(result,saved[demand]);return result;
 }
-if(process.argv[1]===fileURLToPath(import.meta.url))console.log(JSON.stringify(replay(Number(process.argv[2]))));
+export function replay21(k){
+  assert(Number.isInteger(k) && k>=0 && k<32);
+  const n=8281508,a=Math.floor(k*n/32),b=Math.floor((k+1)*n/32);
+  const subset=new Float64Array(b-a);let i=0;
+  physicalWords(21,w=>{if(i>=a && i<b)subset[i-a]=w;i++;});assert.equal(i,n);
+  const result=implicitMatrix(20,matrixColumns(subset),exactCap23());
+  result.range=[a,b];result.first=subset[0];result.last=subset[subset.length-1];
+  const saved=JSON.parse(readFileSync(new URL('matrix/implicit-right21.json',import.meta.url)));
+  assert.deepEqual(result,saved.shards[k]);return result;
+}
+if(process.argv[1]===fileURLToPath(import.meta.url))
+  console.log(JSON.stringify(process.argv[2]==='right21'?replay21(Number(process.argv[3])):replay(Number(process.argv[2]))));
