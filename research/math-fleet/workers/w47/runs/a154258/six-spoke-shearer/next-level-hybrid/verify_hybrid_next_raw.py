@@ -66,7 +66,7 @@ def verify(record):
  print('VERIFIED',p,u,tuple(sorted(free)),lower,len(table),flush=True)
  return len(table)
 if __name__=='__main__':
- records=json.load(open('hybrid_next_0_4.json'))
- assert len(records)==4
- n=sum(map(verify,records));assert n==210
+ records=[r for name in ('hybrid_next_0_4.json','hybrid_next_4_9.json') for r in json.load(open(name))]
+ assert len(records)==8
+ n=sum(map(verify,records));assert n==349
  print('rows',n,'endpoints',n*32768)
