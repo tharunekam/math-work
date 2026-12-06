@@ -39,7 +39,7 @@ function encodeProgram(host,rule) {
 
 /** Reconstruct the same reversed path search used in the lean BitParallelReach
  * decoder. Each returned path is checked separately as a simple edge sequence. */
-function automaticReasonsJS(host,x) {
+export function automaticReasonsJS(host,x) {
   const n=host.length, layers=[1<<x];
   for(let j=0;j<(n<16?6:14);j++){
     let frontier=0;
