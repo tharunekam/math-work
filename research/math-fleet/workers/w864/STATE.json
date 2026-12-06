@@ -9,7 +9,7 @@
   "phase": "research",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T13:54:23.697Z",
+  "updated_at": "2026-12-06T14:03:20.413Z",
   "statement": "∃ k : ℕ, 0 < k ∧ ¬ (k ^ 4 + 1).Prime ∧ 3 ^ (k ^ 4) ≡ 1 [MOD k ^ 4 + 1]",
   "scope": "Resolve the full existence assertion (or its exact negation) for a composite k⁴+1 that is a base-3 Fermat pseudoprime.",
   "next_action": "Extend inverse divisor certificates and test structured constructions outside the excluded range.",
@@ -42,5 +42,25 @@
     ],
     "covered_through_80": 74,
     "root_verdict": null
+  },
+  "lean_auxiliary": {
+    "request": {
+      "mode": "lemma",
+      "target": "mse-3336724",
+      "source": "PrimeCofactor.lean",
+      "sha256": "9ed437e79f83f415bf67a1f166c414f9b6534a787e0a1052ea8325cf91f4a3d9",
+      "goal": "PrimeCofactorExpected.lean",
+      "goal_sha256": "7a5d3868b38ea7b1afa6f95cbb3cea13c347f52db98f7ca417d444ab07482e6a",
+      "declaration": "MathFleet.W864.prime_cofactor_fermat",
+      "universe_count": 0
+    },
+    "status": "submitted for independent Lean verification",
+    "root_verdict": null
+  },
+  "structured": {
+    "receipt": "arithmetic/structured/README.md",
+    "smooth_candidates": 127541,
+    "certified_primes_passing_congruence": 4716,
+    "composite_witnesses": 0
   }
 }
