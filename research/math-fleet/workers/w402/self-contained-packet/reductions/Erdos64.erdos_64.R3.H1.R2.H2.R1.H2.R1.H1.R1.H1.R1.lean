@@ -1158,7 +1158,7 @@ theorem delete_certified_pattern {A V : Type} [Fintype A] [Fintype V]
       (show (newMarks.map f).card ≤ 2 by simpa only [Finset.card_map] using few)
   obtain ⟨inside, hin⟩ := cut
   obtain ⟨outside, hout⟩ := proper
-  have omit : ∃ v, v ∉ s := ⟨f inside, fun h => h (Finset.mem_map_of_mem f hin)⟩
+  have omittedVertex : ∃ v, v ∉ s := ⟨f inside, fun h => h (Finset.mem_map_of_mem f hin)⟩
   let remains : s := ⟨f outside, fun h => hout ((Finset.mem_map' f).mp h)⟩
   let cost (z : s) := (G.neighborFinset z.val \ s.toFinset).card
   have complement (v : V) : G.neighborFinset v \ s.toFinset = G.neighborFinset v ∩ removed.map f := by
@@ -1184,7 +1184,7 @@ theorem delete_certified_pattern {A V : Type} [Fintype A] [Fintype V]
       have three := outsideOrdinary z.val fresh
       rw [zero, Nat.add_zero]
       split <;> omega
-  apply delete_with_degree_budget G s remains omit marked fewActual cost (fun _ => le_rfl) _ _ smaller
+  apply delete_with_degree_budget G s remains omittedVertex marked fewActual cost (fun _ => le_rfl) _ _ smaller
   · intro z
     have bound := budget z
     by_cases member : z ∈ marked

@@ -19,6 +19,22 @@ const sources = manifest.files.map(entry => {
  assert.equal(raw.length, entry.bytes);
  return raw.toString("utf8");
 });
+// Replace the single original deletion theorem with its compiler-corrected text.
+const repair = JSON.parse(readFileSync(join(worker, "checker/self-contained-packet.json"))).deletion_repair;
+const theoremText = text => {
+ const from = text.indexOf("theorem delete_certified_pattern");
+ const to = text.indexOf("#print axioms", from);
+ if (from < 0 || to <= from) throw Error("deletion theorem delimiters differ");
+ return text.slice(from, to).trimEnd();
+};
+const fixed = readFileSync(join(worker, repair.file), "utf8");
+assert.equal(digest(fixed), repair.current);
+const archived = fixed.replace("have omittedVertex :", "have omit :")
+  .replace("G s remains omittedVertex marked", "G s remains omit marked");
+assert.equal(digest(archived), repair.prior);
+const originalTheorem = theoremText(archived);
+assert.equal(sources[0].split(originalTheorem).length, 2);
+sources[0] = sources[0].replace(originalTheorem, () => theoremText(fixed));
 const parsed = parseInputs(sources);
 const selection = classify(sources, parsed);
 const modules = assemble(sources, parsed, selection);

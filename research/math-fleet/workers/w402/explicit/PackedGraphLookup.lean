@@ -32,15 +32,15 @@ def packedRowFields (bound basis bits : ℕ) : PackedRowFields :=
   let matrix := W402.BitTriangle.adjacency graph n
   let once := dropRowBits matrix
   let finished := (nonemptyRows once &&& 3) ||| (nonemptyRows (dropRowBits once) &&& 2097148)
-  let universe := (1 <<< n)-1
-  let eligible := W402.BitTriangle.vertices 21 (universe &&& (2097151 ^^^ finished))
+  let vertexMask := (1 <<< n)-1
+  let eligible := W402.BitTriangle.vertices 21 (vertexMask &&& (2097151 ^^^ finished))
   let data := tail >>> (8*changes)
   let pivotWidth := widthFor eligible.length
   let pivot := eligible[data &&& ((1 <<< pivotWidth)-1)]?.getD 0
   let rest := data >>> pivotWidth
   let known := matrixRow matrix pivot
   let slots := if pivot < 2 then 0 else 2-(W402.BitTriangle.vertices 21 known).length
-  let seen := universe &&& (List.range slots).foldl
+  let seen := vertexMask &&& (List.range slots).foldl
     (fun mask k => mask ||| (1 <<< ((rest >>> (5*k)) &&& 31))) known
   ⟨n,graph,pivot,W402.BitTriangle.vertices 21 seen,seen,rest >>> (5*slots),matrix⟩
 
