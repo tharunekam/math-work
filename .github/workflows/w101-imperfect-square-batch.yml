@@ -1,4 +1,4 @@
-name: W101 eleven side-102 certificates and optional diagonal count
+name: W101 high windmill physical squares and complement implications
 on:
   push:
     branches: [research/math-fleet/w101]
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 779e5f443447aa9226348029b5e80555bd216dfa
+          ref: bce03599b810b20684aa2dc0fa7a6f0327f8996b
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -22,8 +22,10 @@ jobs:
             /research/math-fleet/workers/w101/packing/certificate/Bridge.lean
             /research/math-fleet/workers/w101/packing/n51-diagonal/TwoSquareShelf.lean
             /research/math-fleet/workers/w101/packing/n48-28-196/SevenSquares28.lean
-            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/n52/ElevenCrossSquares102.lean
-            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/OptionalDiagonal.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/HighWindmillSquares.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/WindmillSquares.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/CrossSquares.lean
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/Refinements.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -33,7 +35,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 61e934b0741523526a9391dd513c9c6f645735f1
+          ref: 66dd16082b2138f59d244aa237270449a463baca
           path: upstream
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -42,17 +44,17 @@ jobs:
             /statements/mo-314229.lean
             /reductions/mo-314229.R1.lean
             /proofs/mo-314229.R1.H1.lean
-      - name: Check eleven 102-square witnesses, eleven H2 implications and the optional phase-count theorem
+      - name: Check twelve physical high windmill squares, twenty-one exact H2 implications and the general composition
         run: |
           set -euo pipefail
           src="$PWD/work/research/math-fleet/workers/w101/packing/certificate"
           top="$PWD"
           mkdir results
           git -C work rev-parse HEAD | tee results/work.sha
-          test "$(git -C work rev-parse HEAD)" = 779e5f443447aa9226348029b5e80555bd216dfa
-          sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/TwoSquareShelf.lean" "$src/../n48-28-196/SevenSquares28.lean" "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/n52/ElevenCrossSquares102.lean" "$top/upstream/proofs/mo-314229.R1.H1.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
-          sha256sum "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/OptionalDiagonal.lean" | tee -a results/source.sha256
-          test "$(git -C upstream rev-parse HEAD)" = 61e934b0741523526a9391dd513c9c6f645735f1
+          test "$(git -C work rev-parse HEAD)" = bce03599b810b20684aa2dc0fa7a6f0327f8996b
+          sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/TwoSquareShelf.lean" "$src/../n48-28-196/SevenSquares28.lean" "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/HighWindmillSquares.lean" "$top/upstream/proofs/mo-314229.R1.H1.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
+          sha256sum "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/WindmillSquares.lean" | tee -a results/source.sha256
+          test "$(git -C upstream rev-parse HEAD)" = 66dd16082b2138f59d244aa237270449a463baca
           test "$(jq -r '.meta.upstreamCommit' upstream/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
@@ -80,19 +82,25 @@ jobs:
           sed '/^namespace Inventory5574$/,$d' "$src/../n48-28-196/SevenSquares28.lean" >> "$mods/W101Tables.lean"
           printf '%s\n' 'end W101Side28' '#print axioms W101Side28.combine' >> "$mods/W101Tables.lean"
           lean --root="$mods" -o "$mods/W101Tables.olean" "$mods/W101Tables.lean" > ../results/shared-kernel.log
-          cp "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/n52/ElevenCrossSquares102.lean" "$mods/ElevenCrossSquares102.lean"
-          cp "$mods/ElevenCrossSquares102.lean" ../results/input.lean
-          printf 'lean -DwarningAsError=true --root=%s %s/ElevenCrossSquares102.lean\n' "$mods" "$mods" | tee ../results/command.txt
+          cp "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/HighWindmillSquares.lean" "$mods/HighWindmillSquares.lean"
+          cp "$mods/HighWindmillSquares.lean" ../results/input.lean
+          printf 'lean -DwarningAsError=true --root=%s %s/HighWindmillSquares.lean\n' "$mods" "$mods" | tee ../results/command.txt
           rc=0
-          lean -DwarningAsError=true --root="$mods" "$mods/ElevenCrossSquares102.lean" > ../results/stdout 2>&1 || rc=$?
+          lean -DwarningAsError=true --root="$mods" "$mods/HighWindmillSquares.lean" > ../results/stdout 2>&1 || rc=$?
           cat ../results/stdout
           echo "$rc" | tee ../results/exit
           test "$rc" = 0
-          cp "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/OptionalDiagonal.lean" "$mods/OptionalDiagonal.lean"
-          cp "$mods/OptionalDiagonal.lean" ../results/OptionalDiagonal.lean
-          printf 'lean -DwarningAsError=true --root=%s %s/OptionalDiagonal.lean\n' "$mods" "$mods" | tee -a ../results/command.txt
+          for dep in CrossSquares Refinements; do
+            input="$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/$dep.lean"
+            sha256sum "$input" >> ../results/source.sha256
+            cp "$input" "$mods/$dep.lean"
+            lean --root="$mods" -o "$mods/$dep.olean" "$mods/$dep.lean" >> ../results/shared-kernel.log
+          done
+          cp "$top/work/research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/WindmillSquares.lean" "$mods/WindmillSquares.lean"
+          cp "$mods/WindmillSquares.lean" ../results/WindmillSquares.lean
+          printf 'lean -DwarningAsError=true --root=%s %s/WindmillSquares.lean\n' "$mods" "$mods" | tee -a ../results/command.txt
           rc=0
-          lean -DwarningAsError=true --root="$mods" "$mods/OptionalDiagonal.lean" > ../results/arithmetic.stdout 2>&1 || rc=$?
+          lean -DwarningAsError=true --root="$mods" "$mods/WindmillSquares.lean" > ../results/arithmetic.stdout 2>&1 || rc=$?
           cat ../results/arithmetic.stdout
           echo "$rc" | tee ../results/arithmetic.exit
           test "$rc" = 0
@@ -108,13 +116,13 @@ jobs:
                   assert row and row[1] in names and set(row[2].split(", ")) <= allowed, line
                   found.add(row[1])
               assert len(output) == len(found) == len(names), output
-          audit("../results/stdout", ["W101.CrossSide102.Inventory6000024797eff.tiles","W101.CrossSide102.Inventory6000024797eff.finish","W101.CrossSide102.Inventory9000007d0f7ff.tiles","W101.CrossSide102.Inventory9000007d0f7ff.finish","W101.CrossSide102.Inventory600000cf17ebd.tiles","W101.CrossSide102.Inventory600000cf17ebd.finish","W101.CrossSide102.Inventory600000cf17ddf.tiles","W101.CrossSide102.Inventory600000cf17ddf.finish","W101.CrossSide102.Inventory6000024ae7f77.tiles","W101.CrossSide102.Inventory6000024ae7f77.finish","W101.CrossSide102.Inventory9000024b6dbbb.tiles","W101.CrossSide102.Inventory9000024b6dbbb.finish","W101.CrossSide102.Inventory900002237ffd7.tiles","W101.CrossSide102.Inventory900002237ffd7.finish","W101.CrossSide102.Inventory6000104a7bd77.tiles","W101.CrossSide102.Inventory6000104a7bd77.finish","W101.CrossSide102.Inventory90000846bdecf.tiles","W101.CrossSide102.Inventory90000846bdecf.finish","W101.CrossSide102.Inventory9000082cbdd77.tiles","W101.CrossSide102.Inventory9000082cbdd77.finish","W101.CrossSide102.Inventory9000018e67b77.tiles","W101.CrossSide102.Inventory9000018e67b77.finish"])
-          audit("../results/arithmetic.stdout", {"W101.DiagonalCounts.upper_count"})
+          audit("../results/stdout", ["W101.HighWindmill.Inventory2000200031ae0a0a1.tiles","W101.HighWindmill.Inventory2000200031ae0a0a1.finish100","W101.HighWindmill.Inventory2000200031760a097.tiles","W101.HighWindmill.Inventory2000200031760a097.finish100","W101.HighWindmill.Inventory20200000041021c6b33cbf.tiles","W101.HighWindmill.Inventory20200000041021c6b33cbf.finish100","W101.HighWindmill.Inventory20200000041021c6b33cbf.finish291","W101.HighWindmill.Inventory4020000000022d78abe1ac.tiles","W101.HighWindmill.Inventory4020000000022d78abe1ac.finish100","W101.HighWindmill.Inventory4020000000022d78abe1ac.finish291","W101.HighWindmill.Inventory20800000001b018c0823da0.tiles","W101.HighWindmill.Inventory20800000001b018c0823da0.finish120","W101.HighWindmill.Inventory20800000001b018c0823da0.finish480","W101.HighWindmill.Inventory410000000001c64a07c562e.tiles","W101.HighWindmill.Inventory410000000001c64a07c562e.finish120","W101.HighWindmill.Inventory410000000001c64a07c562e.finish480","W101.HighWindmill.Inventory410000000001c64907ca62e.tiles","W101.HighWindmill.Inventory410000000001c64907ca62e.finish120","W101.HighWindmill.Inventory410000000001c64907ca62e.finish480","W101.HighWindmill.Inventory4100000000208e8266c502f.tiles","W101.HighWindmill.Inventory4100000000208e8266c502f.finish120","W101.HighWindmill.Inventory4100000000208e8266c502f.finish480","W101.HighWindmill.Inventory4100000000208e8166ca02f.tiles","W101.HighWindmill.Inventory4100000000208e8166ca02f.finish120","W101.HighWindmill.Inventory4100000000208e8166ca02f.finish480","W101.HighWindmill.Inventory21000000001c098803f492f.tiles","W101.HighWindmill.Inventory21000000001c098803f492f.finish120","W101.HighWindmill.Inventory21000000001c098803f492f.finish480","W101.HighWindmill.Inventory2100000000540380ca1ab2e.tiles","W101.HighWindmill.Inventory2100000000540380ca1ab2e.finish120","W101.HighWindmill.Inventory2100000000540380ca1ab2e.finish480","W101.HighWindmill.Inventory10100000c1896301bc.tiles","W101.HighWindmill.Inventory10100000c1896301bc.finish240"])
+          audit("../results/arithmetic.stdout", {"W101.CrossSquares.windmill_tiles"})
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w101-eleven-cross-squares-and-diagonal-${{ github.sha }}
+          name: w101-high-windmill-squares-${{ github.sha }}
           path: results/
           if-no-files-found: error
           retention-days: 30
