@@ -90,1299 +90,1299 @@ private theorem increment_composite {b t c : ℕ} (prior : additionalPrimes b t 
 private theorem prime2 : Nat.Prime 2 := Nat.prime_two
 
 private theorem prime3 : Nat.Prime 3 := by
-  have h2 : (2 : ZMod 3) ^ ((3-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 3) ^ ((3-1)/2) ≠ 1 := by
     rw [power_value 3 2 ((3-1)/2) 2 (by decide) (by decide)] <;> decide
   exact lucas_checked 3 2 (power_value 3 2 (3-1) 1 (by decide) (by decide))
     (.mul prime2 h2 .one)
 
 private theorem prime5 : Nat.Prime 5 := by
-  have h2 : (2 : ZMod 5) ^ ((5-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 5) ^ ((5-1)/2) ≠ 1 := by
     rw [power_value 5 2 ((5-1)/2) 4 (by decide) (by decide)] <;> decide
   exact lucas_checked 5 2 (power_value 5 2 (5-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 .one))
 
 private theorem prime7 : Nat.Prime 7 := by
-  have h2 : (3 : ZMod 7) ^ ((7-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 7) ^ ((7-1)/2) ≠ 1 := by
     rw [power_value 7 3 ((7-1)/2) 6 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 7) ^ ((7-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 7) ^ ((7-1)/3) ≠ 1 := by
     rw [power_value 7 3 ((7-1)/3) 2 (by decide) (by decide)] <;> decide
   exact lucas_checked 7 3 (power_value 7 3 (7-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 .one))
 
 private theorem prime11 : Nat.Prime 11 := by
-  have h2 : (2 : ZMod 11) ^ ((11-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 11) ^ ((11-1)/2) ≠ 1 := by
     rw [power_value 11 2 ((11-1)/2) 10 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 11) ^ ((11-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 11) ^ ((11-1)/5) ≠ 1 := by
     rw [power_value 11 2 ((11-1)/5) 4 (by decide) (by decide)] <;> decide
   exact lucas_checked 11 2 (power_value 11 2 (11-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime5 h5 .one))
 
 private theorem prime89 : Nat.Prime 89 := by
-  have h2 : (3 : ZMod 89) ^ ((89-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 89) ^ ((89-1)/2) ≠ 1 := by
     rw [power_value 89 3 ((89-1)/2) 88 (by decide) (by decide)] <;> decide
-  have h11 : (3 : ZMod 89) ^ ((89-1)/11) ≠ 1 := by
+  have h11 : ((3 : ℕ) : ZMod 89) ^ ((89-1)/11) ≠ 1 := by
     rw [power_value 89 3 ((89-1)/11) 64 (by decide) (by decide)] <;> decide
   exact lucas_checked 89 3 (power_value 89 3 (89-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime11 h11 .one))))
 
 private theorem prime19 : Nat.Prime 19 := by
-  have h2 : (2 : ZMod 19) ^ ((19-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 19) ^ ((19-1)/2) ≠ 1 := by
     rw [power_value 19 2 ((19-1)/2) 18 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 19) ^ ((19-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 19) ^ ((19-1)/3) ≠ 1 := by
     rw [power_value 19 2 ((19-1)/3) 7 (by decide) (by decide)] <;> decide
   exact lucas_checked 19 2 (power_value 19 2 (19-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 .one)))
 
 private theorem prime419 : Nat.Prime 419 := by
-  have h2 : (2 : ZMod 419) ^ ((419-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 419) ^ ((419-1)/2) ≠ 1 := by
     rw [power_value 419 2 ((419-1)/2) 418 (by decide) (by decide)] <;> decide
-  have h11 : (2 : ZMod 419) ^ ((419-1)/11) ≠ 1 := by
+  have h11 : ((2 : ℕ) : ZMod 419) ^ ((419-1)/11) ≠ 1 := by
     rw [power_value 419 2 ((419-1)/11) 334 (by decide) (by decide)] <;> decide
-  have h19 : (2 : ZMod 419) ^ ((419-1)/19) ≠ 1 := by
+  have h19 : ((2 : ℕ) : ZMod 419) ^ ((419-1)/19) ≠ 1 := by
     rw [power_value 419 2 ((419-1)/19) 114 (by decide) (by decide)] <;> decide
   exact lucas_checked 419 2 (power_value 419 2 (419-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime11 h11 (.mul prime19 h19 .one)))
 
 private theorem prime839 : Nat.Prime 839 := by
-  have h2 : (11 : ZMod 839) ^ ((839-1)/2) ≠ 1 := by
+  have h2 : ((11 : ℕ) : ZMod 839) ^ ((839-1)/2) ≠ 1 := by
     rw [power_value 839 11 ((839-1)/2) 838 (by decide) (by decide)] <;> decide
-  have h419 : (11 : ZMod 839) ^ ((839-1)/419) ≠ 1 := by
+  have h419 : ((11 : ℕ) : ZMod 839) ^ ((839-1)/419) ≠ 1 := by
     rw [power_value 839 11 ((839-1)/419) 121 (by decide) (by decide)] <;> decide
   exact lucas_checked 839 11 (power_value 839 11 (839-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime419 h419 .one))
 
 private theorem prime94085461 : Nat.Prime 94085461 := by
-  have h2 : (2 : ZMod 94085461) ^ ((94085461-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 94085461) ^ ((94085461-1)/2) ≠ 1 := by
     rw [power_value 94085461 2 ((94085461-1)/2) 94085460 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 94085461) ^ ((94085461-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 94085461) ^ ((94085461-1)/3) ≠ 1 := by
     rw [power_value 94085461 2 ((94085461-1)/3) 83868236 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 94085461) ^ ((94085461-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 94085461) ^ ((94085461-1)/5) ≠ 1 := by
     rw [power_value 94085461 2 ((94085461-1)/5) 65219311 (by decide) (by decide)] <;> decide
-  have h7 : (2 : ZMod 94085461) ^ ((94085461-1)/7) ≠ 1 := by
+  have h7 : ((2 : ℕ) : ZMod 94085461) ^ ((94085461-1)/7) ≠ 1 := by
     rw [power_value 94085461 2 ((94085461-1)/7) 77388076 (by decide) (by decide)] <;> decide
-  have h89 : (2 : ZMod 94085461) ^ ((94085461-1)/89) ≠ 1 := by
+  have h89 : ((2 : ℕ) : ZMod 94085461) ^ ((94085461-1)/89) ≠ 1 := by
     rw [power_value 94085461 2 ((94085461-1)/89) 8286488 (by decide) (by decide)] <;> decide
-  have h839 : (2 : ZMod 94085461) ^ ((94085461-1)/839) ≠ 1 := by
+  have h839 : ((2 : ℕ) : ZMod 94085461) ^ ((94085461-1)/839) ≠ 1 := by
     rw [power_value 94085461 2 ((94085461-1)/839) 11905545 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085461 2 (power_value 94085461 2 (94085461-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime5 h5 (.mul prime7 h7 (.mul prime89 h89 (.mul prime839 h839 .one))))))))
 
 private theorem prime13 : Nat.Prime 13 := by
-  have h2 : (2 : ZMod 13) ^ ((13-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 13) ^ ((13-1)/2) ≠ 1 := by
     rw [power_value 13 2 ((13-1)/2) 12 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 13) ^ ((13-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 13) ^ ((13-1)/3) ≠ 1 := by
     rw [power_value 13 2 ((13-1)/3) 3 (by decide) (by decide)] <;> decide
   exact lucas_checked 13 2 (power_value 13 2 (13-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 .one)))
 
 private theorem prime23 : Nat.Prime 23 := by
-  have h2 : (5 : ZMod 23) ^ ((23-1)/2) ≠ 1 := by
+  have h2 : ((5 : ℕ) : ZMod 23) ^ ((23-1)/2) ≠ 1 := by
     rw [power_value 23 5 ((23-1)/2) 22 (by decide) (by decide)] <;> decide
-  have h11 : (5 : ZMod 23) ^ ((23-1)/11) ≠ 1 := by
+  have h11 : ((5 : ℕ) : ZMod 23) ^ ((23-1)/11) ≠ 1 := by
     rw [power_value 23 5 ((23-1)/11) 2 (by decide) (by decide)] <;> decide
   exact lucas_checked 23 5 (power_value 23 5 (23-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime11 h11 .one))
 
 private theorem prime47 : Nat.Prime 47 := by
-  have h2 : (5 : ZMod 47) ^ ((47-1)/2) ≠ 1 := by
+  have h2 : ((5 : ℕ) : ZMod 47) ^ ((47-1)/2) ≠ 1 := by
     rw [power_value 47 5 ((47-1)/2) 46 (by decide) (by decide)] <;> decide
-  have h23 : (5 : ZMod 47) ^ ((47-1)/23) ≠ 1 := by
+  have h23 : ((5 : ℕ) : ZMod 47) ^ ((47-1)/23) ≠ 1 := by
     rw [power_value 47 5 ((47-1)/23) 25 (by decide) (by decide)] <;> decide
   exact lucas_checked 47 5 (power_value 47 5 (47-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime23 h23 .one))
 
 private theorem prime401 : Nat.Prime 401 := by
-  have h2 : (3 : ZMod 401) ^ ((401-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 401) ^ ((401-1)/2) ≠ 1 := by
     rw [power_value 401 3 ((401-1)/2) 400 (by decide) (by decide)] <;> decide
-  have h5 : (3 : ZMod 401) ^ ((401-1)/5) ≠ 1 := by
+  have h5 : ((3 : ℕ) : ZMod 401) ^ ((401-1)/5) ≠ 1 := by
     rw [power_value 401 3 ((401-1)/5) 72 (by decide) (by decide)] <;> decide
   exact lucas_checked 401 3 (power_value 401 3 (401-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime5 h5 (.mul prime5 h5 .one))))))
 
 private theorem prime75389 : Nat.Prime 75389 := by
-  have h2 : (2 : ZMod 75389) ^ ((75389-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 75389) ^ ((75389-1)/2) ≠ 1 := by
     rw [power_value 75389 2 ((75389-1)/2) 75388 (by decide) (by decide)] <;> decide
-  have h47 : (2 : ZMod 75389) ^ ((75389-1)/47) ≠ 1 := by
+  have h47 : ((2 : ℕ) : ZMod 75389) ^ ((75389-1)/47) ≠ 1 := by
     rw [power_value 75389 2 ((75389-1)/47) 32131 (by decide) (by decide)] <;> decide
-  have h401 : (2 : ZMod 75389) ^ ((75389-1)/401) ≠ 1 := by
+  have h401 : ((2 : ℕ) : ZMod 75389) ^ ((75389-1)/401) ≠ 1 := by
     rw [power_value 75389 2 ((75389-1)/401) 9515 (by decide) (by decide)] <;> decide
   exact lucas_checked 75389 2 (power_value 75389 2 (75389-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime47 h47 (.mul prime401 h401 .one))))
 
 private theorem prime23521369 : Nat.Prime 23521369 := by
-  have h2 : (19 : ZMod 23521369) ^ ((23521369-1)/2) ≠ 1 := by
+  have h2 : ((19 : ℕ) : ZMod 23521369) ^ ((23521369-1)/2) ≠ 1 := by
     rw [power_value 23521369 19 ((23521369-1)/2) 23521368 (by decide) (by decide)] <;> decide
-  have h3 : (19 : ZMod 23521369) ^ ((23521369-1)/3) ≠ 1 := by
+  have h3 : ((19 : ℕ) : ZMod 23521369) ^ ((23521369-1)/3) ≠ 1 := by
     rw [power_value 23521369 19 ((23521369-1)/3) 953455 (by decide) (by decide)] <;> decide
-  have h13 : (19 : ZMod 23521369) ^ ((23521369-1)/13) ≠ 1 := by
+  have h13 : ((19 : ℕ) : ZMod 23521369) ^ ((23521369-1)/13) ≠ 1 := by
     rw [power_value 23521369 19 ((23521369-1)/13) 10880482 (by decide) (by decide)] <;> decide
-  have h75389 : (19 : ZMod 23521369) ^ ((23521369-1)/75389) ≠ 1 := by
+  have h75389 : ((19 : ℕ) : ZMod 23521369) ^ ((23521369-1)/75389) ≠ 1 := by
     rw [power_value 23521369 19 ((23521369-1)/75389) 9477318 (by decide) (by decide)] <;> decide
   exact lucas_checked 23521369 19 (power_value 23521369 19 (23521369-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime13 h13 (.mul prime75389 h75389 .one))))))
 
 private theorem prime94085477 : Nat.Prime 94085477 := by
-  have h2 : (2 : ZMod 94085477) ^ ((94085477-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 94085477) ^ ((94085477-1)/2) ≠ 1 := by
     rw [power_value 94085477 2 ((94085477-1)/2) 94085476 (by decide) (by decide)] <;> decide
-  have h23521369 : (2 : ZMod 94085477) ^ ((94085477-1)/23521369) ≠ 1 := by
+  have h23521369 : ((2 : ℕ) : ZMod 94085477) ^ ((94085477-1)/23521369) ≠ 1 := by
     rw [power_value 94085477 2 ((94085477-1)/23521369) 16 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085477 2 (power_value 94085477 2 (94085477-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime23521369 h23521369 .one)))
 
 private theorem prime41 : Nat.Prime 41 := by
-  have h2 : (6 : ZMod 41) ^ ((41-1)/2) ≠ 1 := by
+  have h2 : ((6 : ℕ) : ZMod 41) ^ ((41-1)/2) ≠ 1 := by
     rw [power_value 41 6 ((41-1)/2) 40 (by decide) (by decide)] <;> decide
-  have h5 : (6 : ZMod 41) ^ ((41-1)/5) ≠ 1 := by
+  have h5 : ((6 : ℕ) : ZMod 41) ^ ((41-1)/5) ≠ 1 := by
     rw [power_value 41 6 ((41-1)/5) 10 (by decide) (by decide)] <;> decide
   exact lucas_checked 41 6 (power_value 41 6 (41-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime5 h5 .one))))
 
 private theorem prime2927 : Nat.Prime 2927 := by
-  have h2 : (5 : ZMod 2927) ^ ((2927-1)/2) ≠ 1 := by
+  have h2 : ((5 : ℕ) : ZMod 2927) ^ ((2927-1)/2) ≠ 1 := by
     rw [power_value 2927 5 ((2927-1)/2) 2926 (by decide) (by decide)] <;> decide
-  have h7 : (5 : ZMod 2927) ^ ((2927-1)/7) ≠ 1 := by
+  have h7 : ((5 : ℕ) : ZMod 2927) ^ ((2927-1)/7) ≠ 1 := by
     rw [power_value 2927 5 ((2927-1)/7) 1305 (by decide) (by decide)] <;> decide
-  have h11 : (5 : ZMod 2927) ^ ((2927-1)/11) ≠ 1 := by
+  have h11 : ((5 : ℕ) : ZMod 2927) ^ ((2927-1)/11) ≠ 1 := by
     rw [power_value 2927 5 ((2927-1)/11) 1226 (by decide) (by decide)] <;> decide
-  have h19 : (5 : ZMod 2927) ^ ((2927-1)/19) ≠ 1 := by
+  have h19 : ((5 : ℕ) : ZMod 2927) ^ ((2927-1)/19) ≠ 1 := by
     rw [power_value 2927 5 ((2927-1)/19) 941 (by decide) (by decide)] <;> decide
   exact lucas_checked 2927 5 (power_value 2927 5 (2927-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime7 h7 (.mul prime11 h11 (.mul prime19 h19 .one))))
 
 private theorem prime94085489 : Nat.Prime 94085489 := by
-  have h2 : (3 : ZMod 94085489) ^ ((94085489-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 94085489) ^ ((94085489-1)/2) ≠ 1 := by
     rw [power_value 94085489 3 ((94085489-1)/2) 94085488 (by decide) (by decide)] <;> decide
-  have h7 : (3 : ZMod 94085489) ^ ((94085489-1)/7) ≠ 1 := by
+  have h7 : ((3 : ℕ) : ZMod 94085489) ^ ((94085489-1)/7) ≠ 1 := by
     rw [power_value 94085489 3 ((94085489-1)/7) 56148323 (by decide) (by decide)] <;> decide
-  have h41 : (3 : ZMod 94085489) ^ ((94085489-1)/41) ≠ 1 := by
+  have h41 : ((3 : ℕ) : ZMod 94085489) ^ ((94085489-1)/41) ≠ 1 := by
     rw [power_value 94085489 3 ((94085489-1)/41) 25153581 (by decide) (by decide)] <;> decide
-  have h2927 : (3 : ZMod 94085489) ^ ((94085489-1)/2927) ≠ 1 := by
+  have h2927 : ((3 : ℕ) : ZMod 94085489) ^ ((94085489-1)/2927) ≠ 1 := by
     rw [power_value 94085489 3 ((94085489-1)/2927) 26076563 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085489 3 (power_value 94085489 3 (94085489-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime7 h7 (.mul prime7 h7 (.mul prime41 h41 (.mul prime2927 h2927 .one))))))))
 
 private theorem prime461 : Nat.Prime 461 := by
-  have h2 : (2 : ZMod 461) ^ ((461-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 461) ^ ((461-1)/2) ≠ 1 := by
     rw [power_value 461 2 ((461-1)/2) 460 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 461) ^ ((461-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 461) ^ ((461-1)/5) ≠ 1 := by
     rw [power_value 461 2 ((461-1)/5) 88 (by decide) (by decide)] <;> decide
-  have h23 : (2 : ZMod 461) ^ ((461-1)/23) ≠ 1 := by
+  have h23 : ((2 : ℕ) : ZMod 461) ^ ((461-1)/23) ≠ 1 := by
     rw [power_value 461 2 ((461-1)/23) 262 (by decide) (by decide)] <;> decide
   exact lucas_checked 461 2 (power_value 461 2 (461-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime5 h5 (.mul prime23 h23 .one))))
 
 private theorem prime179 : Nat.Prime 179 := by
-  have h2 : (2 : ZMod 179) ^ ((179-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 179) ^ ((179-1)/2) ≠ 1 := by
     rw [power_value 179 2 ((179-1)/2) 178 (by decide) (by decide)] <;> decide
-  have h89 : (2 : ZMod 179) ^ ((179-1)/89) ≠ 1 := by
+  have h89 : ((2 : ℕ) : ZMod 179) ^ ((179-1)/89) ≠ 1 := by
     rw [power_value 179 2 ((179-1)/89) 4 (by decide) (by decide)] <;> decide
   exact lucas_checked 179 2 (power_value 179 2 (179-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime89 h89 .one))
 
 private theorem prime6803 : Nat.Prime 6803 := by
-  have h2 : (2 : ZMod 6803) ^ ((6803-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 6803) ^ ((6803-1)/2) ≠ 1 := by
     rw [power_value 6803 2 ((6803-1)/2) 6802 (by decide) (by decide)] <;> decide
-  have h19 : (2 : ZMod 6803) ^ ((6803-1)/19) ≠ 1 := by
+  have h19 : ((2 : ℕ) : ZMod 6803) ^ ((6803-1)/19) ≠ 1 := by
     rw [power_value 6803 2 ((6803-1)/19) 6083 (by decide) (by decide)] <;> decide
-  have h179 : (2 : ZMod 6803) ^ ((6803-1)/179) ≠ 1 := by
+  have h179 : ((2 : ℕ) : ZMod 6803) ^ ((6803-1)/179) ≠ 1 := by
     rw [power_value 6803 2 ((6803-1)/179) 4759 (by decide) (by decide)] <;> decide
   exact lucas_checked 6803 2 (power_value 6803 2 (6803-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime19 h19 (.mul prime179 h179 .one)))
 
 private theorem prime94085491 : Nat.Prime 94085491 := by
-  have h2 : (2 : ZMod 94085491) ^ ((94085491-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 94085491) ^ ((94085491-1)/2) ≠ 1 := by
     rw [power_value 94085491 2 ((94085491-1)/2) 94085490 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 94085491) ^ ((94085491-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 94085491) ^ ((94085491-1)/3) ≠ 1 := by
     rw [power_value 94085491 2 ((94085491-1)/3) 43207419 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 94085491) ^ ((94085491-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 94085491) ^ ((94085491-1)/5) ≠ 1 := by
     rw [power_value 94085491 2 ((94085491-1)/5) 36813657 (by decide) (by decide)] <;> decide
-  have h461 : (2 : ZMod 94085491) ^ ((94085491-1)/461) ≠ 1 := by
+  have h461 : ((2 : ℕ) : ZMod 94085491) ^ ((94085491-1)/461) ≠ 1 := by
     rw [power_value 94085491 2 ((94085491-1)/461) 21573391 (by decide) (by decide)] <;> decide
-  have h6803 : (2 : ZMod 94085491) ^ ((94085491-1)/6803) ≠ 1 := by
+  have h6803 : ((2 : ℕ) : ZMod 94085491) ^ ((94085491-1)/6803) ≠ 1 := by
     rw [power_value 94085491 2 ((94085491-1)/6803) 23630853 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085491 2 (power_value 94085491 2 (94085491-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime461 h461 (.mul prime6803 h6803 .one)))))
 
 private theorem prime1873 : Nat.Prime 1873 := by
-  have h2 : (10 : ZMod 1873) ^ ((1873-1)/2) ≠ 1 := by
+  have h2 : ((10 : ℕ) : ZMod 1873) ^ ((1873-1)/2) ≠ 1 := by
     rw [power_value 1873 10 ((1873-1)/2) 1872 (by decide) (by decide)] <;> decide
-  have h3 : (10 : ZMod 1873) ^ ((1873-1)/3) ≠ 1 := by
+  have h3 : ((10 : ℕ) : ZMod 1873) ^ ((1873-1)/3) ≠ 1 := by
     rw [power_value 1873 10 ((1873-1)/3) 114 (by decide) (by decide)] <;> decide
-  have h13 : (10 : ZMod 1873) ^ ((1873-1)/13) ≠ 1 := by
+  have h13 : ((10 : ℕ) : ZMod 1873) ^ ((1873-1)/13) ≠ 1 := by
     rw [power_value 1873 10 ((1873-1)/13) 917 (by decide) (by decide)] <;> decide
   exact lucas_checked 1873 10 (power_value 1873 10 (1873-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime13 h13 .one)))))))
 
 private theorem prime97397 : Nat.Prime 97397 := by
-  have h2 : (2 : ZMod 97397) ^ ((97397-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 97397) ^ ((97397-1)/2) ≠ 1 := by
     rw [power_value 97397 2 ((97397-1)/2) 97396 (by decide) (by decide)] <;> decide
-  have h13 : (2 : ZMod 97397) ^ ((97397-1)/13) ≠ 1 := by
+  have h13 : ((2 : ℕ) : ZMod 97397) ^ ((97397-1)/13) ≠ 1 := by
     rw [power_value 97397 2 ((97397-1)/13) 5493 (by decide) (by decide)] <;> decide
-  have h1873 : (2 : ZMod 97397) ^ ((97397-1)/1873) ≠ 1 := by
+  have h1873 : ((2 : ℕ) : ZMod 97397) ^ ((97397-1)/1873) ≠ 1 := by
     rw [power_value 97397 2 ((97397-1)/1873) 76726 (by decide) (by decide)] <;> decide
   exact lucas_checked 97397 2 (power_value 97397 2 (97397-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime13 h13 (.mul prime1873 h1873 .one))))
 
 private theorem prime94085503 : Nat.Prime 94085503 := by
-  have h2 : (3 : ZMod 94085503) ^ ((94085503-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 94085503) ^ ((94085503-1)/2) ≠ 1 := by
     rw [power_value 94085503 3 ((94085503-1)/2) 94085502 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 94085503) ^ ((94085503-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 94085503) ^ ((94085503-1)/3) ≠ 1 := by
     rw [power_value 94085503 3 ((94085503-1)/3) 11977116 (by decide) (by decide)] <;> decide
-  have h7 : (3 : ZMod 94085503) ^ ((94085503-1)/7) ≠ 1 := by
+  have h7 : ((3 : ℕ) : ZMod 94085503) ^ ((94085503-1)/7) ≠ 1 := by
     rw [power_value 94085503 3 ((94085503-1)/7) 5433746 (by decide) (by decide)] <;> decide
-  have h23 : (3 : ZMod 94085503) ^ ((94085503-1)/23) ≠ 1 := by
+  have h23 : ((3 : ℕ) : ZMod 94085503) ^ ((94085503-1)/23) ≠ 1 := by
     rw [power_value 94085503 3 ((94085503-1)/23) 71373185 (by decide) (by decide)] <;> decide
-  have h97397 : (3 : ZMod 94085503) ^ ((94085503-1)/97397) ≠ 1 := by
+  have h97397 : ((3 : ℕ) : ZMod 94085503) ^ ((94085503-1)/97397) ≠ 1 := by
     rw [power_value 94085503 3 ((94085503-1)/97397) 44825286 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085503 3 (power_value 94085503 3 (94085503-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime7 h7 (.mul prime23 h23 (.mul prime97397 h97397 .one)))))
 
 private theorem prime37 : Nat.Prime 37 := by
-  have h2 : (2 : ZMod 37) ^ ((37-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 37) ^ ((37-1)/2) ≠ 1 := by
     rw [power_value 37 2 ((37-1)/2) 36 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 37) ^ ((37-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 37) ^ ((37-1)/3) ≠ 1 := by
     rw [power_value 37 2 ((37-1)/3) 26 (by decide) (by decide)] <;> decide
   exact lucas_checked 37 2 (power_value 37 2 (37-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 .one))))
 
 private theorem prime43 : Nat.Prime 43 := by
-  have h2 : (3 : ZMod 43) ^ ((43-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 43) ^ ((43-1)/2) ≠ 1 := by
     rw [power_value 43 3 ((43-1)/2) 42 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 43) ^ ((43-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 43) ^ ((43-1)/3) ≠ 1 := by
     rw [power_value 43 3 ((43-1)/3) 36 (by decide) (by decide)] <;> decide
-  have h7 : (3 : ZMod 43) ^ ((43-1)/7) ≠ 1 := by
+  have h7 : ((3 : ℕ) : ZMod 43) ^ ((43-1)/7) ≠ 1 := by
     rw [power_value 43 3 ((43-1)/7) 41 (by decide) (by decide)] <;> decide
   exact lucas_checked 43 3 (power_value 43 3 (43-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime7 h7 .one)))
 
 private theorem prime735043 : Nat.Prime 735043 := by
-  have h2 : (7 : ZMod 735043) ^ ((735043-1)/2) ≠ 1 := by
+  have h2 : ((7 : ℕ) : ZMod 735043) ^ ((735043-1)/2) ≠ 1 := by
     rw [power_value 735043 7 ((735043-1)/2) 735042 (by decide) (by decide)] <;> decide
-  have h3 : (7 : ZMod 735043) ^ ((735043-1)/3) ≠ 1 := by
+  have h3 : ((7 : ℕ) : ZMod 735043) ^ ((735043-1)/3) ≠ 1 := by
     rw [power_value 735043 7 ((735043-1)/3) 409760 (by decide) (by decide)] <;> decide
-  have h7 : (7 : ZMod 735043) ^ ((735043-1)/7) ≠ 1 := by
+  have h7 : ((7 : ℕ) : ZMod 735043) ^ ((735043-1)/7) ≠ 1 := by
     rw [power_value 735043 7 ((735043-1)/7) 531954 (by decide) (by decide)] <;> decide
-  have h11 : (7 : ZMod 735043) ^ ((735043-1)/11) ≠ 1 := by
+  have h11 : ((7 : ℕ) : ZMod 735043) ^ ((735043-1)/11) ≠ 1 := by
     rw [power_value 735043 7 ((735043-1)/11) 653328 (by decide) (by decide)] <;> decide
-  have h37 : (7 : ZMod 735043) ^ ((735043-1)/37) ≠ 1 := by
+  have h37 : ((7 : ℕ) : ZMod 735043) ^ ((735043-1)/37) ≠ 1 := by
     rw [power_value 735043 7 ((735043-1)/37) 479646 (by decide) (by decide)] <;> decide
-  have h43 : (7 : ZMod 735043) ^ ((735043-1)/43) ≠ 1 := by
+  have h43 : ((7 : ℕ) : ZMod 735043) ^ ((735043-1)/43) ≠ 1 := by
     rw [power_value 735043 7 ((735043-1)/43) 21831 (by decide) (by decide)] <;> decide
   exact lucas_checked 735043 7 (power_value 735043 7 (735043-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime7 h7 (.mul prime11 h11 (.mul prime37 h37 (.mul prime43 h43 .one))))))
 
 private theorem prime47042753 : Nat.Prime 47042753 := by
-  have h2 : (3 : ZMod 47042753) ^ ((47042753-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 47042753) ^ ((47042753-1)/2) ≠ 1 := by
     rw [power_value 47042753 3 ((47042753-1)/2) 47042752 (by decide) (by decide)] <;> decide
-  have h735043 : (3 : ZMod 47042753) ^ ((47042753-1)/735043) ≠ 1 := by
+  have h735043 : ((3 : ℕ) : ZMod 47042753) ^ ((47042753-1)/735043) ≠ 1 := by
     rw [power_value 47042753 3 ((47042753-1)/735043) 26523685 (by decide) (by decide)] <;> decide
   exact lucas_checked 47042753 3 (power_value 47042753 3 (47042753-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime735043 h735043 .one)))))))
 
 private theorem prime94085507 : Nat.Prime 94085507 := by
-  have h2 : (2 : ZMod 94085507) ^ ((94085507-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 94085507) ^ ((94085507-1)/2) ≠ 1 := by
     rw [power_value 94085507 2 ((94085507-1)/2) 94085506 (by decide) (by decide)] <;> decide
-  have h47042753 : (2 : ZMod 94085507) ^ ((94085507-1)/47042753) ≠ 1 := by
+  have h47042753 : ((2 : ℕ) : ZMod 94085507) ^ ((94085507-1)/47042753) ≠ 1 := by
     rw [power_value 94085507 2 ((94085507-1)/47042753) 4 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085507 2 (power_value 94085507 2 (94085507-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime47042753 h47042753 .one))
 
 private theorem prime29 : Nat.Prime 29 := by
-  have h2 : (2 : ZMod 29) ^ ((29-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 29) ^ ((29-1)/2) ≠ 1 := by
     rw [power_value 29 2 ((29-1)/2) 28 (by decide) (by decide)] <;> decide
-  have h7 : (2 : ZMod 29) ^ ((29-1)/7) ≠ 1 := by
+  have h7 : ((2 : ℕ) : ZMod 29) ^ ((29-1)/7) ≠ 1 := by
     rw [power_value 29 2 ((29-1)/7) 16 (by decide) (by decide)] <;> decide
   exact lucas_checked 29 2 (power_value 29 2 (29-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime7 h7 .one)))
 
 private theorem prime751 : Nat.Prime 751 := by
-  have h2 : (3 : ZMod 751) ^ ((751-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 751) ^ ((751-1)/2) ≠ 1 := by
     rw [power_value 751 3 ((751-1)/2) 750 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 751) ^ ((751-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 751) ^ ((751-1)/3) ≠ 1 := by
     rw [power_value 751 3 ((751-1)/3) 678 (by decide) (by decide)] <;> decide
-  have h5 : (3 : ZMod 751) ^ ((751-1)/5) ≠ 1 := by
+  have h5 : ((3 : ℕ) : ZMod 751) ^ ((751-1)/5) ≠ 1 := by
     rw [power_value 751 3 ((751-1)/5) 80 (by decide) (by decide)] <;> decide
   exact lucas_checked 751 3 (power_value 751 3 (751-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime5 h5 (.mul prime5 h5 .one)))))
 
 private theorem prime405541 : Nat.Prime 405541 := by
-  have h2 : (2 : ZMod 405541) ^ ((405541-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 405541) ^ ((405541-1)/2) ≠ 1 := by
     rw [power_value 405541 2 ((405541-1)/2) 405540 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 405541) ^ ((405541-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 405541) ^ ((405541-1)/3) ≠ 1 := by
     rw [power_value 405541 2 ((405541-1)/3) 102745 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 405541) ^ ((405541-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 405541) ^ ((405541-1)/5) ≠ 1 := by
     rw [power_value 405541 2 ((405541-1)/5) 84177 (by decide) (by decide)] <;> decide
-  have h751 : (2 : ZMod 405541) ^ ((405541-1)/751) ≠ 1 := by
+  have h751 : ((2 : ℕ) : ZMod 405541) ^ ((405541-1)/751) ≠ 1 := by
     rw [power_value 405541 2 ((405541-1)/751) 110782 (by decide) (by decide)] <;> decide
   exact lucas_checked 405541 2 (power_value 405541 2 (405541-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime3 h3 (.mul prime5 h5 (.mul prime751 h751 .one)))))))
 
 private theorem prime94085513 : Nat.Prime 94085513 := by
-  have h2 : (3 : ZMod 94085513) ^ ((94085513-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 94085513) ^ ((94085513-1)/2) ≠ 1 := by
     rw [power_value 94085513 3 ((94085513-1)/2) 94085512 (by decide) (by decide)] <;> decide
-  have h29 : (3 : ZMod 94085513) ^ ((94085513-1)/29) ≠ 1 := by
+  have h29 : ((3 : ℕ) : ZMod 94085513) ^ ((94085513-1)/29) ≠ 1 := by
     rw [power_value 94085513 3 ((94085513-1)/29) 17568565 (by decide) (by decide)] <;> decide
-  have h405541 : (3 : ZMod 94085513) ^ ((94085513-1)/405541) ≠ 1 := by
+  have h405541 : ((3 : ℕ) : ZMod 94085513) ^ ((94085513-1)/405541) ≠ 1 := by
     rw [power_value 94085513 3 ((94085513-1)/405541) 44077970 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085513 3 (power_value 94085513 3 (94085513-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime29 h29 (.mul prime405541 h405541 .one)))))
 
 private theorem prime31 : Nat.Prime 31 := by
-  have h2 : (3 : ZMod 31) ^ ((31-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 31) ^ ((31-1)/2) ≠ 1 := by
     rw [power_value 31 3 ((31-1)/2) 30 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 31) ^ ((31-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 31) ^ ((31-1)/3) ≠ 1 := by
     rw [power_value 31 3 ((31-1)/3) 25 (by decide) (by decide)] <;> decide
-  have h5 : (3 : ZMod 31) ^ ((31-1)/5) ≠ 1 := by
+  have h5 : ((3 : ℕ) : ZMod 31) ^ ((31-1)/5) ≠ 1 := by
     rw [power_value 31 3 ((31-1)/5) 16 (by decide) (by decide)] <;> decide
   exact lucas_checked 31 3 (power_value 31 3 (31-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 .one)))
 
 private theorem prime373 : Nat.Prime 373 := by
-  have h2 : (2 : ZMod 373) ^ ((373-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 373) ^ ((373-1)/2) ≠ 1 := by
     rw [power_value 373 2 ((373-1)/2) 372 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 373) ^ ((373-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 373) ^ ((373-1)/3) ≠ 1 := by
     rw [power_value 373 2 ((373-1)/3) 284 (by decide) (by decide)] <;> decide
-  have h31 : (2 : ZMod 373) ^ ((373-1)/31) ≠ 1 := by
+  have h31 : ((2 : ℕ) : ZMod 373) ^ ((373-1)/31) ≠ 1 := by
     rw [power_value 373 2 ((373-1)/31) 366 (by decide) (by decide)] <;> decide
   exact lucas_checked 373 2 (power_value 373 2 (373-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime31 h31 .one))))
 
 private theorem prime1051 : Nat.Prime 1051 := by
-  have h2 : (7 : ZMod 1051) ^ ((1051-1)/2) ≠ 1 := by
+  have h2 : ((7 : ℕ) : ZMod 1051) ^ ((1051-1)/2) ≠ 1 := by
     rw [power_value 1051 7 ((1051-1)/2) 1050 (by decide) (by decide)] <;> decide
-  have h3 : (7 : ZMod 1051) ^ ((1051-1)/3) ≠ 1 := by
+  have h3 : ((7 : ℕ) : ZMod 1051) ^ ((1051-1)/3) ≠ 1 := by
     rw [power_value 1051 7 ((1051-1)/3) 870 (by decide) (by decide)] <;> decide
-  have h5 : (7 : ZMod 1051) ^ ((1051-1)/5) ≠ 1 := by
+  have h5 : ((7 : ℕ) : ZMod 1051) ^ ((1051-1)/5) ≠ 1 := by
     rw [power_value 1051 7 ((1051-1)/5) 413 (by decide) (by decide)] <;> decide
-  have h7 : (7 : ZMod 1051) ^ ((1051-1)/7) ≠ 1 := by
+  have h7 : ((7 : ℕ) : ZMod 1051) ^ ((1051-1)/7) ≠ 1 := by
     rw [power_value 1051 7 ((1051-1)/7) 845 (by decide) (by decide)] <;> decide
   exact lucas_checked 1051 7 (power_value 1051 7 (1051-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime5 h5 (.mul prime7 h7 .one)))))
 
 private theorem prime94085521 : Nat.Prime 94085521 := by
-  have h2 : (11 : ZMod 94085521) ^ ((94085521-1)/2) ≠ 1 := by
+  have h2 : ((11 : ℕ) : ZMod 94085521) ^ ((94085521-1)/2) ≠ 1 := by
     rw [power_value 94085521 11 ((94085521-1)/2) 94085520 (by decide) (by decide)] <;> decide
-  have h3 : (11 : ZMod 94085521) ^ ((94085521-1)/3) ≠ 1 := by
+  have h3 : ((11 : ℕ) : ZMod 94085521) ^ ((94085521-1)/3) ≠ 1 := by
     rw [power_value 94085521 11 ((94085521-1)/3) 64424456 (by decide) (by decide)] <;> decide
-  have h5 : (11 : ZMod 94085521) ^ ((94085521-1)/5) ≠ 1 := by
+  have h5 : ((11 : ℕ) : ZMod 94085521) ^ ((94085521-1)/5) ≠ 1 := by
     rw [power_value 94085521 11 ((94085521-1)/5) 88810786 (by decide) (by decide)] <;> decide
-  have h373 : (11 : ZMod 94085521) ^ ((94085521-1)/373) ≠ 1 := by
+  have h373 : ((11 : ℕ) : ZMod 94085521) ^ ((94085521-1)/373) ≠ 1 := by
     rw [power_value 94085521 11 ((94085521-1)/373) 16147962 (by decide) (by decide)] <;> decide
-  have h1051 : (11 : ZMod 94085521) ^ ((94085521-1)/1051) ≠ 1 := by
+  have h1051 : ((11 : ℕ) : ZMod 94085521) ^ ((94085521-1)/1051) ≠ 1 := by
     rw [power_value 94085521 11 ((94085521-1)/1051) 26875465 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085521 11 (power_value 94085521 11 (94085521-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime373 h373 (.mul prime1051 h1051 .one))))))))
 
 private theorem prime17 : Nat.Prime 17 := by
-  have h2 : (3 : ZMod 17) ^ ((17-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 17) ^ ((17-1)/2) ≠ 1 := by
     rw [power_value 17 3 ((17-1)/2) 16 (by decide) (by decide)] <;> decide
   exact lucas_checked 17 3 (power_value 17 3 (17-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 .one))))
 
 private theorem prime137 : Nat.Prime 137 := by
-  have h2 : (3 : ZMod 137) ^ ((137-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 137) ^ ((137-1)/2) ≠ 1 := by
     rw [power_value 137 3 ((137-1)/2) 136 (by decide) (by decide)] <;> decide
-  have h17 : (3 : ZMod 137) ^ ((137-1)/17) ≠ 1 := by
+  have h17 : ((3 : ℕ) : ZMod 137) ^ ((137-1)/17) ≠ 1 := by
     rw [power_value 137 3 ((137-1)/17) 122 (by decide) (by decide)] <;> decide
   exact lucas_checked 137 3 (power_value 137 3 (137-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime17 h17 .one))))
 
 private theorem prime613 : Nat.Prime 613 := by
-  have h2 : (2 : ZMod 613) ^ ((613-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 613) ^ ((613-1)/2) ≠ 1 := by
     rw [power_value 613 2 ((613-1)/2) 612 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 613) ^ ((613-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 613) ^ ((613-1)/3) ≠ 1 := by
     rw [power_value 613 2 ((613-1)/3) 65 (by decide) (by decide)] <;> decide
-  have h17 : (2 : ZMod 613) ^ ((613-1)/17) ≠ 1 := by
+  have h17 : ((2 : ℕ) : ZMod 613) ^ ((613-1)/17) ≠ 1 := by
     rw [power_value 613 2 ((613-1)/17) 586 (by decide) (by decide)] <;> decide
   exact lucas_checked 613 2 (power_value 613 2 (613-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime17 h17 .one)))))
 
 private theorem prime6131 : Nat.Prime 6131 := by
-  have h2 : (2 : ZMod 6131) ^ ((6131-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 6131) ^ ((6131-1)/2) ≠ 1 := by
     rw [power_value 6131 2 ((6131-1)/2) 6130 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 6131) ^ ((6131-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 6131) ^ ((6131-1)/5) ≠ 1 := by
     rw [power_value 6131 2 ((6131-1)/5) 5111 (by decide) (by decide)] <;> decide
-  have h613 : (2 : ZMod 6131) ^ ((6131-1)/613) ≠ 1 := by
+  have h613 : ((2 : ℕ) : ZMod 6131) ^ ((6131-1)/613) ≠ 1 := by
     rw [power_value 6131 2 ((6131-1)/613) 1024 (by decide) (by decide)] <;> decide
   exact lucas_checked 6131 2 (power_value 6131 2 (6131-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime5 h5 (.mul prime613 h613 .one)))
 
 private theorem prime12263 : Nat.Prime 12263 := by
-  have h2 : (5 : ZMod 12263) ^ ((12263-1)/2) ≠ 1 := by
+  have h2 : ((5 : ℕ) : ZMod 12263) ^ ((12263-1)/2) ≠ 1 := by
     rw [power_value 12263 5 ((12263-1)/2) 12262 (by decide) (by decide)] <;> decide
-  have h6131 : (5 : ZMod 12263) ^ ((12263-1)/6131) ≠ 1 := by
+  have h6131 : ((5 : ℕ) : ZMod 12263) ^ ((12263-1)/6131) ≠ 1 := by
     rw [power_value 12263 5 ((12263-1)/6131) 25 (by decide) (by decide)] <;> decide
   exact lucas_checked 12263 5 (power_value 12263 5 (12263-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime6131 h6131 .one))
 
 private theorem prime24527 : Nat.Prime 24527 := by
-  have h2 : (5 : ZMod 24527) ^ ((24527-1)/2) ≠ 1 := by
+  have h2 : ((5 : ℕ) : ZMod 24527) ^ ((24527-1)/2) ≠ 1 := by
     rw [power_value 24527 5 ((24527-1)/2) 24526 (by decide) (by decide)] <;> decide
-  have h12263 : (5 : ZMod 24527) ^ ((24527-1)/12263) ≠ 1 := by
+  have h12263 : ((5 : ℕ) : ZMod 24527) ^ ((24527-1)/12263) ≠ 1 := by
     rw [power_value 24527 5 ((24527-1)/12263) 25 (by decide) (by decide)] <;> decide
   exact lucas_checked 24527 5 (power_value 24527 5 (24527-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime12263 h12263 .one))
 
 private theorem prime94085573 : Nat.Prime 94085573 := by
-  have h2 : (2 : ZMod 94085573) ^ ((94085573-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 94085573) ^ ((94085573-1)/2) ≠ 1 := by
     rw [power_value 94085573 2 ((94085573-1)/2) 94085572 (by decide) (by decide)] <;> decide
-  have h7 : (2 : ZMod 94085573) ^ ((94085573-1)/7) ≠ 1 := by
+  have h7 : ((2 : ℕ) : ZMod 94085573) ^ ((94085573-1)/7) ≠ 1 := by
     rw [power_value 94085573 2 ((94085573-1)/7) 14084978 (by decide) (by decide)] <;> decide
-  have h137 : (2 : ZMod 94085573) ^ ((94085573-1)/137) ≠ 1 := by
+  have h137 : ((2 : ℕ) : ZMod 94085573) ^ ((94085573-1)/137) ≠ 1 := by
     rw [power_value 94085573 2 ((94085573-1)/137) 72368628 (by decide) (by decide)] <;> decide
-  have h24527 : (2 : ZMod 94085573) ^ ((94085573-1)/24527) ≠ 1 := by
+  have h24527 : ((2 : ℕ) : ZMod 94085573) ^ ((94085573-1)/24527) ≠ 1 := by
     rw [power_value 94085573 2 ((94085573-1)/24527) 57278890 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085573 2 (power_value 94085573 2 (94085573-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime7 h7 (.mul prime137 h137 (.mul prime24527 h24527 .one)))))
 
 private theorem prime127 : Nat.Prime 127 := by
-  have h2 : (3 : ZMod 127) ^ ((127-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 127) ^ ((127-1)/2) ≠ 1 := by
     rw [power_value 127 3 ((127-1)/2) 126 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 127) ^ ((127-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 127) ^ ((127-1)/3) ≠ 1 := by
     rw [power_value 127 3 ((127-1)/3) 107 (by decide) (by decide)] <;> decide
-  have h7 : (3 : ZMod 127) ^ ((127-1)/7) ≠ 1 := by
+  have h7 : ((3 : ℕ) : ZMod 127) ^ ((127-1)/7) ≠ 1 := by
     rw [power_value 127 3 ((127-1)/7) 4 (by decide) (by decide)] <;> decide
   exact lucas_checked 127 3 (power_value 127 3 (127-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime7 h7 .one))))
 
 private theorem prime509 : Nat.Prime 509 := by
-  have h2 : (2 : ZMod 509) ^ ((509-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 509) ^ ((509-1)/2) ≠ 1 := by
     rw [power_value 509 2 ((509-1)/2) 508 (by decide) (by decide)] <;> decide
-  have h127 : (2 : ZMod 509) ^ ((509-1)/127) ≠ 1 := by
+  have h127 : ((2 : ℕ) : ZMod 509) ^ ((509-1)/127) ≠ 1 := by
     rw [power_value 509 2 ((509-1)/127) 16 (by decide) (by decide)] <;> decide
   exact lucas_checked 509 2 (power_value 509 2 (509-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime127 h127 .one)))
 
 private theorem prime4201 : Nat.Prime 4201 := by
-  have h2 : (11 : ZMod 4201) ^ ((4201-1)/2) ≠ 1 := by
+  have h2 : ((11 : ℕ) : ZMod 4201) ^ ((4201-1)/2) ≠ 1 := by
     rw [power_value 4201 11 ((4201-1)/2) 4200 (by decide) (by decide)] <;> decide
-  have h3 : (11 : ZMod 4201) ^ ((4201-1)/3) ≠ 1 := by
+  have h3 : ((11 : ℕ) : ZMod 4201) ^ ((4201-1)/3) ≠ 1 := by
     rw [power_value 4201 11 ((4201-1)/3) 3076 (by decide) (by decide)] <;> decide
-  have h5 : (11 : ZMod 4201) ^ ((4201-1)/5) ≠ 1 := by
+  have h5 : ((11 : ℕ) : ZMod 4201) ^ ((4201-1)/5) ≠ 1 := by
     rw [power_value 4201 11 ((4201-1)/5) 353 (by decide) (by decide)] <;> decide
-  have h7 : (11 : ZMod 4201) ^ ((4201-1)/7) ≠ 1 := by
+  have h7 : ((11 : ℕ) : ZMod 4201) ^ ((4201-1)/7) ≠ 1 := by
     rw [power_value 4201 11 ((4201-1)/7) 3125 (by decide) (by decide)] <;> decide
   exact lucas_checked 4201 11 (power_value 4201 11 (4201-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime5 h5 (.mul prime7 h7 .one)))))))
 
 private theorem prime94085597 : Nat.Prime 94085597 := by
-  have h2 : (2 : ZMod 94085597) ^ ((94085597-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 94085597) ^ ((94085597-1)/2) ≠ 1 := by
     rw [power_value 94085597 2 ((94085597-1)/2) 94085596 (by decide) (by decide)] <;> decide
-  have h11 : (2 : ZMod 94085597) ^ ((94085597-1)/11) ≠ 1 := by
+  have h11 : ((2 : ℕ) : ZMod 94085597) ^ ((94085597-1)/11) ≠ 1 := by
     rw [power_value 94085597 2 ((94085597-1)/11) 63647681 (by decide) (by decide)] <;> decide
-  have h509 : (2 : ZMod 94085597) ^ ((94085597-1)/509) ≠ 1 := by
+  have h509 : ((2 : ℕ) : ZMod 94085597) ^ ((94085597-1)/509) ≠ 1 := by
     rw [power_value 94085597 2 ((94085597-1)/509) 2520065 (by decide) (by decide)] <;> decide
-  have h4201 : (2 : ZMod 94085597) ^ ((94085597-1)/4201) ≠ 1 := by
+  have h4201 : ((2 : ℕ) : ZMod 94085597) ^ ((94085597-1)/4201) ≠ 1 := by
     rw [power_value 94085597 2 ((94085597-1)/4201) 93931321 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085597 2 (power_value 94085597 2 (94085597-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime11 h11 (.mul prime509 h509 (.mul prime4201 h4201 .one)))))
 
 private theorem prime73 : Nat.Prime 73 := by
-  have h2 : (5 : ZMod 73) ^ ((73-1)/2) ≠ 1 := by
+  have h2 : ((5 : ℕ) : ZMod 73) ^ ((73-1)/2) ≠ 1 := by
     rw [power_value 73 5 ((73-1)/2) 72 (by decide) (by decide)] <;> decide
-  have h3 : (5 : ZMod 73) ^ ((73-1)/3) ≠ 1 := by
+  have h3 : ((5 : ℕ) : ZMod 73) ^ ((73-1)/3) ≠ 1 := by
     rw [power_value 73 5 ((73-1)/3) 8 (by decide) (by decide)] <;> decide
   exact lucas_checked 73 5 (power_value 73 5 (73-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 .one)))))
 
 private theorem prime29201 : Nat.Prime 29201 := by
-  have h2 : (3 : ZMod 29201) ^ ((29201-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 29201) ^ ((29201-1)/2) ≠ 1 := by
     rw [power_value 29201 3 ((29201-1)/2) 29200 (by decide) (by decide)] <;> decide
-  have h5 : (3 : ZMod 29201) ^ ((29201-1)/5) ≠ 1 := by
+  have h5 : ((3 : ℕ) : ZMod 29201) ^ ((29201-1)/5) ≠ 1 := by
     rw [power_value 29201 3 ((29201-1)/5) 27766 (by decide) (by decide)] <;> decide
-  have h73 : (3 : ZMod 29201) ^ ((29201-1)/73) ≠ 1 := by
+  have h73 : ((3 : ℕ) : ZMod 29201) ^ ((29201-1)/73) ≠ 1 := by
     rw [power_value 29201 3 ((29201-1)/73) 24248 (by decide) (by decide)] <;> decide
   exact lucas_checked 29201 3 (power_value 29201 3 (29201-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime5 h5 (.mul prime5 h5 (.mul prime73 h73 .one)))))))
 
 private theorem prime94085623 : Nat.Prime 94085623 := by
-  have h2 : (3 : ZMod 94085623) ^ ((94085623-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 94085623) ^ ((94085623-1)/2) ≠ 1 := by
     rw [power_value 94085623 3 ((94085623-1)/2) 94085622 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 94085623) ^ ((94085623-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 94085623) ^ ((94085623-1)/3) ≠ 1 := by
     rw [power_value 94085623 3 ((94085623-1)/3) 9052945 (by decide) (by decide)] <;> decide
-  have h179 : (3 : ZMod 94085623) ^ ((94085623-1)/179) ≠ 1 := by
+  have h179 : ((3 : ℕ) : ZMod 94085623) ^ ((94085623-1)/179) ≠ 1 := by
     rw [power_value 94085623 3 ((94085623-1)/179) 37537675 (by decide) (by decide)] <;> decide
-  have h29201 : (3 : ZMod 94085623) ^ ((94085623-1)/29201) ≠ 1 := by
+  have h29201 : ((3 : ℕ) : ZMod 94085623) ^ ((94085623-1)/29201) ≠ 1 := by
     rw [power_value 94085623 3 ((94085623-1)/29201) 88484702 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085623 3 (power_value 94085623 3 (94085623-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime179 h179 (.mul prime29201 h29201 .one)))))
 
 private theorem prime448027 : Nat.Prime 448027 := by
-  have h2 : (3 : ZMod 448027) ^ ((448027-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 448027) ^ ((448027-1)/2) ≠ 1 := by
     rw [power_value 448027 3 ((448027-1)/2) 448026 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 448027) ^ ((448027-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 448027) ^ ((448027-1)/3) ≠ 1 := by
     rw [power_value 448027 3 ((448027-1)/3) 9995 (by decide) (by decide)] <;> decide
-  have h89 : (3 : ZMod 448027) ^ ((448027-1)/89) ≠ 1 := by
+  have h89 : ((3 : ℕ) : ZMod 448027) ^ ((448027-1)/89) ≠ 1 := by
     rw [power_value 448027 3 ((448027-1)/89) 446028 (by decide) (by decide)] <;> decide
-  have h839 : (3 : ZMod 448027) ^ ((448027-1)/839) ≠ 1 := by
+  have h839 : ((3 : ℕ) : ZMod 448027) ^ ((448027-1)/839) ≠ 1 := by
     rw [power_value 448027 3 ((448027-1)/839) 112181 (by decide) (by decide)] <;> decide
   exact lucas_checked 448027 3 (power_value 448027 3 (448027-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime89 h89 (.mul prime839 h839 .one))))
 
 private theorem prime94085671 : Nat.Prime 94085671 := by
-  have h2 : (6 : ZMod 94085671) ^ ((94085671-1)/2) ≠ 1 := by
+  have h2 : ((6 : ℕ) : ZMod 94085671) ^ ((94085671-1)/2) ≠ 1 := by
     rw [power_value 94085671 6 ((94085671-1)/2) 94085670 (by decide) (by decide)] <;> decide
-  have h3 : (6 : ZMod 94085671) ^ ((94085671-1)/3) ≠ 1 := by
+  have h3 : ((6 : ℕ) : ZMod 94085671) ^ ((94085671-1)/3) ≠ 1 := by
     rw [power_value 94085671 6 ((94085671-1)/3) 72574979 (by decide) (by decide)] <;> decide
-  have h5 : (6 : ZMod 94085671) ^ ((94085671-1)/5) ≠ 1 := by
+  have h5 : ((6 : ℕ) : ZMod 94085671) ^ ((94085671-1)/5) ≠ 1 := by
     rw [power_value 94085671 6 ((94085671-1)/5) 7335257 (by decide) (by decide)] <;> decide
-  have h7 : (6 : ZMod 94085671) ^ ((94085671-1)/7) ≠ 1 := by
+  have h7 : ((6 : ℕ) : ZMod 94085671) ^ ((94085671-1)/7) ≠ 1 := by
     rw [power_value 94085671 6 ((94085671-1)/7) 44399564 (by decide) (by decide)] <;> decide
-  have h448027 : (6 : ZMod 94085671) ^ ((94085671-1)/448027) ≠ 1 := by
+  have h448027 : ((6 : ℕ) : ZMod 94085671) ^ ((94085671-1)/448027) ≠ 1 := by
     rw [power_value 94085671 6 ((94085671-1)/448027) 65868546 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085671 6 (power_value 94085671 6 (94085671-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime7 h7 (.mul prime448027 h448027 .one)))))
 
 private theorem prime79 : Nat.Prime 79 := by
-  have h2 : (3 : ZMod 79) ^ ((79-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 79) ^ ((79-1)/2) ≠ 1 := by
     rw [power_value 79 3 ((79-1)/2) 78 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 79) ^ ((79-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 79) ^ ((79-1)/3) ≠ 1 := by
     rw [power_value 79 3 ((79-1)/3) 23 (by decide) (by decide)] <;> decide
-  have h13 : (3 : ZMod 79) ^ ((79-1)/13) ≠ 1 := by
+  have h13 : ((3 : ℕ) : ZMod 79) ^ ((79-1)/13) ≠ 1 := by
     rw [power_value 79 3 ((79-1)/13) 18 (by decide) (by decide)] <;> decide
   exact lucas_checked 79 3 (power_value 79 3 (79-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime13 h13 .one)))
 
 private theorem prime337 : Nat.Prime 337 := by
-  have h2 : (10 : ZMod 337) ^ ((337-1)/2) ≠ 1 := by
+  have h2 : ((10 : ℕ) : ZMod 337) ^ ((337-1)/2) ≠ 1 := by
     rw [power_value 337 10 ((337-1)/2) 336 (by decide) (by decide)] <;> decide
-  have h3 : (10 : ZMod 337) ^ ((337-1)/3) ≠ 1 := by
+  have h3 : ((10 : ℕ) : ZMod 337) ^ ((337-1)/3) ≠ 1 := by
     rw [power_value 337 10 ((337-1)/3) 128 (by decide) (by decide)] <;> decide
-  have h7 : (10 : ZMod 337) ^ ((337-1)/7) ≠ 1 := by
+  have h7 : ((10 : ℕ) : ZMod 337) ^ ((337-1)/7) ≠ 1 := by
     rw [power_value 337 10 ((337-1)/7) 175 (by decide) (by decide)] <;> decide
   exact lucas_checked 337 10 (power_value 337 10 (337-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime7 h7 .one))))))
 
 private theorem prime94085683 : Nat.Prime 94085683 := by
-  have h2 : (2 : ZMod 94085683) ^ ((94085683-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 94085683) ^ ((94085683-1)/2) ≠ 1 := by
     rw [power_value 94085683 2 ((94085683-1)/2) 94085682 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 94085683) ^ ((94085683-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 94085683) ^ ((94085683-1)/3) ≠ 1 := by
     rw [power_value 94085683 2 ((94085683-1)/3) 72147717 (by decide) (by decide)] <;> decide
-  have h19 : (2 : ZMod 94085683) ^ ((94085683-1)/19) ≠ 1 := by
+  have h19 : ((2 : ℕ) : ZMod 94085683) ^ ((94085683-1)/19) ≠ 1 := by
     rw [power_value 94085683 2 ((94085683-1)/19) 922930 (by decide) (by decide)] <;> decide
-  have h31 : (2 : ZMod 94085683) ^ ((94085683-1)/31) ≠ 1 := by
+  have h31 : ((2 : ℕ) : ZMod 94085683) ^ ((94085683-1)/31) ≠ 1 := by
     rw [power_value 94085683 2 ((94085683-1)/31) 44446086 (by decide) (by decide)] <;> decide
-  have h79 : (2 : ZMod 94085683) ^ ((94085683-1)/79) ≠ 1 := by
+  have h79 : ((2 : ℕ) : ZMod 94085683) ^ ((94085683-1)/79) ≠ 1 := by
     rw [power_value 94085683 2 ((94085683-1)/79) 64558320 (by decide) (by decide)] <;> decide
-  have h337 : (2 : ZMod 94085683) ^ ((94085683-1)/337) ≠ 1 := by
+  have h337 : ((2 : ℕ) : ZMod 94085683) ^ ((94085683-1)/337) ≠ 1 := by
     rw [power_value 94085683 2 ((94085683-1)/337) 61219640 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085683 2 (power_value 94085683 2 (94085683-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime19 h19 (.mul prime31 h31 (.mul prime79 h79 (.mul prime337 h337 .one))))))
 
 private theorem prime233 : Nat.Prime 233 := by
-  have h2 : (3 : ZMod 233) ^ ((233-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 233) ^ ((233-1)/2) ≠ 1 := by
     rw [power_value 233 3 ((233-1)/2) 232 (by decide) (by decide)] <;> decide
-  have h29 : (3 : ZMod 233) ^ ((233-1)/29) ≠ 1 := by
+  have h29 : ((3 : ℕ) : ZMod 233) ^ ((233-1)/29) ≠ 1 := by
     rw [power_value 233 3 ((233-1)/29) 37 (by decide) (by decide)] <;> decide
   exact lucas_checked 233 3 (power_value 233 3 (233-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime29 h29 .one))))
 
 private theorem prime673 : Nat.Prime 673 := by
-  have h2 : (5 : ZMod 673) ^ ((673-1)/2) ≠ 1 := by
+  have h2 : ((5 : ℕ) : ZMod 673) ^ ((673-1)/2) ≠ 1 := by
     rw [power_value 673 5 ((673-1)/2) 672 (by decide) (by decide)] <;> decide
-  have h3 : (5 : ZMod 673) ^ ((673-1)/3) ≠ 1 := by
+  have h3 : ((5 : ℕ) : ZMod 673) ^ ((673-1)/3) ≠ 1 := by
     rw [power_value 673 5 ((673-1)/3) 255 (by decide) (by decide)] <;> decide
-  have h7 : (5 : ZMod 673) ^ ((673-1)/7) ≠ 1 := by
+  have h7 : ((5 : ℕ) : ZMod 673) ^ ((673-1)/7) ≠ 1 := by
     rw [power_value 673 5 ((673-1)/7) 620 (by decide) (by decide)] <;> decide
   exact lucas_checked 673 5 (power_value 673 5 (673-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime7 h7 .one)))))))
 
 private theorem prime313619 : Nat.Prime 313619 := by
-  have h2 : (2 : ZMod 313619) ^ ((313619-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 313619) ^ ((313619-1)/2) ≠ 1 := by
     rw [power_value 313619 2 ((313619-1)/2) 313618 (by decide) (by decide)] <;> decide
-  have h233 : (2 : ZMod 313619) ^ ((313619-1)/233) ≠ 1 := by
+  have h233 : ((2 : ℕ) : ZMod 313619) ^ ((313619-1)/233) ≠ 1 := by
     rw [power_value 313619 2 ((313619-1)/233) 291240 (by decide) (by decide)] <;> decide
-  have h673 : (2 : ZMod 313619) ^ ((313619-1)/673) ≠ 1 := by
+  have h673 : ((2 : ℕ) : ZMod 313619) ^ ((313619-1)/673) ≠ 1 := by
     rw [power_value 313619 2 ((313619-1)/673) 183410 (by decide) (by decide)] <;> decide
   exact lucas_checked 313619 2 (power_value 313619 2 (313619-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime233 h233 (.mul prime673 h673 .one)))
 
 private theorem prime9408571 : Nat.Prime 9408571 := by
-  have h2 : (2 : ZMod 9408571) ^ ((9408571-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 9408571) ^ ((9408571-1)/2) ≠ 1 := by
     rw [power_value 9408571 2 ((9408571-1)/2) 9408570 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 9408571) ^ ((9408571-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 9408571) ^ ((9408571-1)/3) ≠ 1 := by
     rw [power_value 9408571 2 ((9408571-1)/3) 7375290 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 9408571) ^ ((9408571-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 9408571) ^ ((9408571-1)/5) ≠ 1 := by
     rw [power_value 9408571 2 ((9408571-1)/5) 9137678 (by decide) (by decide)] <;> decide
-  have h313619 : (2 : ZMod 9408571) ^ ((9408571-1)/313619) ≠ 1 := by
+  have h313619 : ((2 : ℕ) : ZMod 9408571) ^ ((9408571-1)/313619) ≠ 1 := by
     rw [power_value 9408571 2 ((9408571-1)/313619) 1164730 (by decide) (by decide)] <;> decide
   exact lucas_checked 9408571 2 (power_value 9408571 2 (9408571-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime313619 h313619 .one))))
 
 private theorem prime94085711 : Nat.Prime 94085711 := by
-  have h2 : (11 : ZMod 94085711) ^ ((94085711-1)/2) ≠ 1 := by
+  have h2 : ((11 : ℕ) : ZMod 94085711) ^ ((94085711-1)/2) ≠ 1 := by
     rw [power_value 94085711 11 ((94085711-1)/2) 94085710 (by decide) (by decide)] <;> decide
-  have h5 : (11 : ZMod 94085711) ^ ((94085711-1)/5) ≠ 1 := by
+  have h5 : ((11 : ℕ) : ZMod 94085711) ^ ((94085711-1)/5) ≠ 1 := by
     rw [power_value 94085711 11 ((94085711-1)/5) 17050561 (by decide) (by decide)] <;> decide
-  have h9408571 : (11 : ZMod 94085711) ^ ((94085711-1)/9408571) ≠ 1 := by
+  have h9408571 : ((11 : ℕ) : ZMod 94085711) ^ ((94085711-1)/9408571) ≠ 1 := by
     rw [power_value 94085711 11 ((94085711-1)/9408571) 63854076 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085711 11 (power_value 94085711 11 (94085711-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime5 h5 (.mul prime9408571 h9408571 .one)))
 
 private theorem prime359 : Nat.Prime 359 := by
-  have h2 : (7 : ZMod 359) ^ ((359-1)/2) ≠ 1 := by
+  have h2 : ((7 : ℕ) : ZMod 359) ^ ((359-1)/2) ≠ 1 := by
     rw [power_value 359 7 ((359-1)/2) 358 (by decide) (by decide)] <;> decide
-  have h179 : (7 : ZMod 359) ^ ((359-1)/179) ≠ 1 := by
+  have h179 : ((7 : ℕ) : ZMod 359) ^ ((359-1)/179) ≠ 1 := by
     rw [power_value 359 7 ((359-1)/179) 49 (by decide) (by decide)] <;> decide
   exact lucas_checked 359 7 (power_value 359 7 (359-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime179 h179 .one))
 
 private theorem prime719 : Nat.Prime 719 := by
-  have h2 : (11 : ZMod 719) ^ ((719-1)/2) ≠ 1 := by
+  have h2 : ((11 : ℕ) : ZMod 719) ^ ((719-1)/2) ≠ 1 := by
     rw [power_value 719 11 ((719-1)/2) 718 (by decide) (by decide)] <;> decide
-  have h359 : (11 : ZMod 719) ^ ((719-1)/359) ≠ 1 := by
+  have h359 : ((11 : ℕ) : ZMod 719) ^ ((719-1)/359) ≠ 1 := by
     rw [power_value 719 11 ((719-1)/359) 121 (by decide) (by decide)] <;> decide
   exact lucas_checked 719 11 (power_value 719 11 (719-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime359 h359 .one))
 
 private theorem prime1439 : Nat.Prime 1439 := by
-  have h2 : (7 : ZMod 1439) ^ ((1439-1)/2) ≠ 1 := by
+  have h2 : ((7 : ℕ) : ZMod 1439) ^ ((1439-1)/2) ≠ 1 := by
     rw [power_value 1439 7 ((1439-1)/2) 1438 (by decide) (by decide)] <;> decide
-  have h719 : (7 : ZMod 1439) ^ ((1439-1)/719) ≠ 1 := by
+  have h719 : ((7 : ℕ) : ZMod 1439) ^ ((1439-1)/719) ≠ 1 := by
     rw [power_value 1439 7 ((1439-1)/719) 49 (by decide) (by decide)] <;> decide
   exact lucas_checked 1439 7 (power_value 1439 7 (1439-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime719 h719 .one))
 
 private theorem prime2879 : Nat.Prime 2879 := by
-  have h2 : (7 : ZMod 2879) ^ ((2879-1)/2) ≠ 1 := by
+  have h2 : ((7 : ℕ) : ZMod 2879) ^ ((2879-1)/2) ≠ 1 := by
     rw [power_value 2879 7 ((2879-1)/2) 2878 (by decide) (by decide)] <;> decide
-  have h1439 : (7 : ZMod 2879) ^ ((2879-1)/1439) ≠ 1 := by
+  have h1439 : ((7 : ℕ) : ZMod 2879) ^ ((2879-1)/1439) ≠ 1 := by
     rw [power_value 2879 7 ((2879-1)/1439) 49 (by decide) (by decide)] <;> decide
   exact lucas_checked 2879 7 (power_value 2879 7 (2879-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime1439 h1439 .one))
 
 private theorem prime47042861 : Nat.Prime 47042861 := by
-  have h2 : (2 : ZMod 47042861) ^ ((47042861-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 47042861) ^ ((47042861-1)/2) ≠ 1 := by
     rw [power_value 47042861 2 ((47042861-1)/2) 47042860 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 47042861) ^ ((47042861-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 47042861) ^ ((47042861-1)/5) ≠ 1 := by
     rw [power_value 47042861 2 ((47042861-1)/5) 19041306 (by decide) (by decide)] <;> decide
-  have h19 : (2 : ZMod 47042861) ^ ((47042861-1)/19) ≠ 1 := by
+  have h19 : ((2 : ℕ) : ZMod 47042861) ^ ((47042861-1)/19) ≠ 1 := by
     rw [power_value 47042861 2 ((47042861-1)/19) 36285375 (by decide) (by decide)] <;> decide
-  have h43 : (2 : ZMod 47042861) ^ ((47042861-1)/43) ≠ 1 := by
+  have h43 : ((2 : ℕ) : ZMod 47042861) ^ ((47042861-1)/43) ≠ 1 := by
     rw [power_value 47042861 2 ((47042861-1)/43) 12056230 (by decide) (by decide)] <;> decide
-  have h2879 : (2 : ZMod 47042861) ^ ((47042861-1)/2879) ≠ 1 := by
+  have h2879 : ((2 : ℕ) : ZMod 47042861) ^ ((47042861-1)/2879) ≠ 1 := by
     rw [power_value 47042861 2 ((47042861-1)/2879) 24400405 (by decide) (by decide)] <;> decide
   exact lucas_checked 47042861 2 (power_value 47042861 2 (47042861-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime5 h5 (.mul prime19 h19 (.mul prime43 h43 (.mul prime2879 h2879 .one))))))
 
 private theorem prime94085723 : Nat.Prime 94085723 := by
-  have h2 : (2 : ZMod 94085723) ^ ((94085723-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 94085723) ^ ((94085723-1)/2) ≠ 1 := by
     rw [power_value 94085723 2 ((94085723-1)/2) 94085722 (by decide) (by decide)] <;> decide
-  have h47042861 : (2 : ZMod 94085723) ^ ((94085723-1)/47042861) ≠ 1 := by
+  have h47042861 : ((2 : ℕ) : ZMod 94085723) ^ ((94085723-1)/47042861) ≠ 1 := by
     rw [power_value 94085723 2 ((94085723-1)/47042861) 4 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085723 2 (power_value 94085723 2 (94085723-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime47042861 h47042861 .one))
 
 private theorem prime1033 : Nat.Prime 1033 := by
-  have h2 : (5 : ZMod 1033) ^ ((1033-1)/2) ≠ 1 := by
+  have h2 : ((5 : ℕ) : ZMod 1033) ^ ((1033-1)/2) ≠ 1 := by
     rw [power_value 1033 5 ((1033-1)/2) 1032 (by decide) (by decide)] <;> decide
-  have h3 : (5 : ZMod 1033) ^ ((1033-1)/3) ≠ 1 := by
+  have h3 : ((5 : ℕ) : ZMod 1033) ^ ((1033-1)/3) ≠ 1 := by
     rw [power_value 1033 5 ((1033-1)/3) 837 (by decide) (by decide)] <;> decide
-  have h43 : (5 : ZMod 1033) ^ ((1033-1)/43) ≠ 1 := by
+  have h43 : ((5 : ℕ) : ZMod 1033) ^ ((1033-1)/43) ≠ 1 := by
     rw [power_value 1033 5 ((1033-1)/43) 995 (by decide) (by decide)] <;> decide
   exact lucas_checked 1033 5 (power_value 1033 5 (1033-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime43 h43 .one)))))
 
 private theorem prime1045397 : Nat.Prime 1045397 := by
-  have h2 : (2 : ZMod 1045397) ^ ((1045397-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 1045397) ^ ((1045397-1)/2) ≠ 1 := by
     rw [power_value 1045397 2 ((1045397-1)/2) 1045396 (by decide) (by decide)] <;> decide
-  have h11 : (2 : ZMod 1045397) ^ ((1045397-1)/11) ≠ 1 := by
+  have h11 : ((2 : ℕ) : ZMod 1045397) ^ ((1045397-1)/11) ≠ 1 := by
     rw [power_value 1045397 2 ((1045397-1)/11) 746657 (by decide) (by decide)] <;> decide
-  have h23 : (2 : ZMod 1045397) ^ ((1045397-1)/23) ≠ 1 := by
+  have h23 : ((2 : ℕ) : ZMod 1045397) ^ ((1045397-1)/23) ≠ 1 := by
     rw [power_value 1045397 2 ((1045397-1)/23) 192645 (by decide) (by decide)] <;> decide
-  have h1033 : (2 : ZMod 1045397) ^ ((1045397-1)/1033) ≠ 1 := by
+  have h1033 : ((2 : ℕ) : ZMod 1045397) ^ ((1045397-1)/1033) ≠ 1 := by
     rw [power_value 1045397 2 ((1045397-1)/1033) 668508 (by decide) (by decide)] <;> decide
   exact lucas_checked 1045397 2 (power_value 1045397 2 (1045397-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime11 h11 (.mul prime23 h23 (.mul prime1033 h1033 .one)))))
 
 private theorem prime94085731 : Nat.Prime 94085731 := by
-  have h2 : (2 : ZMod 94085731) ^ ((94085731-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 94085731) ^ ((94085731-1)/2) ≠ 1 := by
     rw [power_value 94085731 2 ((94085731-1)/2) 94085730 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 94085731) ^ ((94085731-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 94085731) ^ ((94085731-1)/3) ≠ 1 := by
     rw [power_value 94085731 2 ((94085731-1)/3) 83884702 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 94085731) ^ ((94085731-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 94085731) ^ ((94085731-1)/5) ≠ 1 := by
     rw [power_value 94085731 2 ((94085731-1)/5) 59844952 (by decide) (by decide)] <;> decide
-  have h1045397 : (2 : ZMod 94085731) ^ ((94085731-1)/1045397) ≠ 1 := by
+  have h1045397 : ((2 : ℕ) : ZMod 94085731) ^ ((94085731-1)/1045397) ≠ 1 := by
     rw [power_value 94085731 2 ((94085731-1)/1045397) 54720782 (by decide) (by decide)] <;> decide
   exact lucas_checked 94085731 2 (power_value 94085731 2 (94085731-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime5 h5 (.mul prime1045397 h1045397 .one)))))
 
 private theorem prime2093041 : Nat.Prime 2093041 := by
-  have h2 : (13 : ZMod 2093041) ^ ((2093041-1)/2) ≠ 1 := by
+  have h2 : ((13 : ℕ) : ZMod 2093041) ^ ((2093041-1)/2) ≠ 1 := by
     rw [power_value 2093041 13 ((2093041-1)/2) 2093040 (by decide) (by decide)] <;> decide
-  have h3 : (13 : ZMod 2093041) ^ ((2093041-1)/3) ≠ 1 := by
+  have h3 : ((13 : ℕ) : ZMod 2093041) ^ ((2093041-1)/3) ≠ 1 := by
     rw [power_value 2093041 13 ((2093041-1)/3) 1486341 (by decide) (by decide)] <;> decide
-  have h5 : (13 : ZMod 2093041) ^ ((2093041-1)/5) ≠ 1 := by
+  have h5 : ((13 : ℕ) : ZMod 2093041) ^ ((2093041-1)/5) ≠ 1 := by
     rw [power_value 2093041 13 ((2093041-1)/5) 1811161 (by decide) (by decide)] <;> decide
-  have h17 : (13 : ZMod 2093041) ^ ((2093041-1)/17) ≠ 1 := by
+  have h17 : ((13 : ℕ) : ZMod 2093041) ^ ((2093041-1)/17) ≠ 1 := by
     rw [power_value 2093041 13 ((2093041-1)/17) 1729114 (by decide) (by decide)] <;> decide
-  have h19 : (13 : ZMod 2093041) ^ ((2093041-1)/19) ≠ 1 := by
+  have h19 : ((13 : ℕ) : ZMod 2093041) ^ ((2093041-1)/19) ≠ 1 := by
     rw [power_value 2093041 13 ((2093041-1)/19) 1540522 (by decide) (by decide)] <;> decide
   exact lucas_checked 2093041 13 (power_value 2093041 13 (2093041-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime3 h3 (.mul prime3 h3 (.mul prime5 h5 (.mul prime17 h17 (.mul prime19 h19 .one)))))))))))
 
 private theorem prime590237563 : Nat.Prime 590237563 := by
-  have h2 : (3 : ZMod 590237563) ^ ((590237563-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 590237563) ^ ((590237563-1)/2) ≠ 1 := by
     rw [power_value 590237563 3 ((590237563-1)/2) 590237562 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 590237563) ^ ((590237563-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 590237563) ^ ((590237563-1)/3) ≠ 1 := by
     rw [power_value 590237563 3 ((590237563-1)/3) 66669155 (by decide) (by decide)] <;> decide
-  have h47 : (3 : ZMod 590237563) ^ ((590237563-1)/47) ≠ 1 := by
+  have h47 : ((3 : ℕ) : ZMod 590237563) ^ ((590237563-1)/47) ≠ 1 := by
     rw [power_value 590237563 3 ((590237563-1)/47) 546545904 (by decide) (by decide)] <;> decide
-  have h2093041 : (3 : ZMod 590237563) ^ ((590237563-1)/2093041) ≠ 1 := by
+  have h2093041 : ((3 : ℕ) : ZMod 590237563) ^ ((590237563-1)/2093041) ≠ 1 := by
     rw [power_value 590237563 3 ((590237563-1)/2093041) 576386206 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237563 3 (power_value 590237563 3 (590237563-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime47 h47 (.mul prime2093041 h2093041 .one))))
 
 private theorem prime2671 : Nat.Prime 2671 := by
-  have h2 : (7 : ZMod 2671) ^ ((2671-1)/2) ≠ 1 := by
+  have h2 : ((7 : ℕ) : ZMod 2671) ^ ((2671-1)/2) ≠ 1 := by
     rw [power_value 2671 7 ((2671-1)/2) 2670 (by decide) (by decide)] <;> decide
-  have h3 : (7 : ZMod 2671) ^ ((2671-1)/3) ≠ 1 := by
+  have h3 : ((7 : ℕ) : ZMod 2671) ^ ((2671-1)/3) ≠ 1 := by
     rw [power_value 2671 7 ((2671-1)/3) 2126 (by decide) (by decide)] <;> decide
-  have h5 : (7 : ZMod 2671) ^ ((2671-1)/5) ≠ 1 := by
+  have h5 : ((7 : ℕ) : ZMod 2671) ^ ((2671-1)/5) ≠ 1 := by
     rw [power_value 2671 7 ((2671-1)/5) 1203 (by decide) (by decide)] <;> decide
-  have h89 : (7 : ZMod 2671) ^ ((2671-1)/89) ≠ 1 := by
+  have h89 : ((7 : ℕ) : ZMod 2671) ^ ((2671-1)/89) ≠ 1 := by
     rw [power_value 2671 7 ((2671-1)/89) 850 (by decide) (by decide)] <;> decide
   exact lucas_checked 2671 7 (power_value 2671 7 (2671-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime89 h89 .one))))
 
 private theorem prime590237581 : Nat.Prime 590237581 := by
-  have h2 : (13 : ZMod 590237581) ^ ((590237581-1)/2) ≠ 1 := by
+  have h2 : ((13 : ℕ) : ZMod 590237581) ^ ((590237581-1)/2) ≠ 1 := by
     rw [power_value 590237581 13 ((590237581-1)/2) 590237580 (by decide) (by decide)] <;> decide
-  have h3 : (13 : ZMod 590237581) ^ ((590237581-1)/3) ≠ 1 := by
+  have h3 : ((13 : ℕ) : ZMod 590237581) ^ ((590237581-1)/3) ≠ 1 := by
     rw [power_value 590237581 13 ((590237581-1)/3) 32685742 (by decide) (by decide)] <;> decide
-  have h5 : (13 : ZMod 590237581) ^ ((590237581-1)/5) ≠ 1 := by
+  have h5 : ((13 : ℕ) : ZMod 590237581) ^ ((590237581-1)/5) ≠ 1 := by
     rw [power_value 590237581 13 ((590237581-1)/5) 210416338 (by decide) (by decide)] <;> decide
-  have h29 : (13 : ZMod 590237581) ^ ((590237581-1)/29) ≠ 1 := by
+  have h29 : ((13 : ℕ) : ZMod 590237581) ^ ((590237581-1)/29) ≠ 1 := by
     rw [power_value 590237581 13 ((590237581-1)/29) 586296802 (by decide) (by decide)] <;> decide
-  have h127 : (13 : ZMod 590237581) ^ ((590237581-1)/127) ≠ 1 := by
+  have h127 : ((13 : ℕ) : ZMod 590237581) ^ ((590237581-1)/127) ≠ 1 := by
     rw [power_value 590237581 13 ((590237581-1)/127) 311094143 (by decide) (by decide)] <;> decide
-  have h2671 : (13 : ZMod 590237581) ^ ((590237581-1)/2671) ≠ 1 := by
+  have h2671 : ((13 : ℕ) : ZMod 590237581) ^ ((590237581-1)/2671) ≠ 1 := by
     rw [power_value 590237581 13 ((590237581-1)/2671) 437070974 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237581 13 (power_value 590237581 13 (590237581-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime29 h29 (.mul prime127 h127 (.mul prime2671 h2671 .one)))))))
 
 private theorem prime59023759 : Nat.Prime 59023759 := by
-  have h2 : (3 : ZMod 59023759) ^ ((59023759-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 59023759) ^ ((59023759-1)/2) ≠ 1 := by
     rw [power_value 59023759 3 ((59023759-1)/2) 59023758 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 59023759) ^ ((59023759-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 59023759) ^ ((59023759-1)/3) ≠ 1 := by
     rw [power_value 59023759 3 ((59023759-1)/3) 34843082 (by decide) (by decide)] <;> decide
-  have h29 : (3 : ZMod 59023759) ^ ((59023759-1)/29) ≠ 1 := by
+  have h29 : ((3 : ℕ) : ZMod 59023759) ^ ((59023759-1)/29) ≠ 1 := by
     rw [power_value 59023759 3 ((59023759-1)/29) 15329691 (by decide) (by decide)] <;> decide
-  have h127 : (3 : ZMod 59023759) ^ ((59023759-1)/127) ≠ 1 := by
+  have h127 : ((3 : ℕ) : ZMod 59023759) ^ ((59023759-1)/127) ≠ 1 := by
     rw [power_value 59023759 3 ((59023759-1)/127) 53879749 (by decide) (by decide)] <;> decide
-  have h2671 : (3 : ZMod 59023759) ^ ((59023759-1)/2671) ≠ 1 := by
+  have h2671 : ((3 : ℕ) : ZMod 59023759) ^ ((59023759-1)/2671) ≠ 1 := by
     rw [power_value 59023759 3 ((59023759-1)/2671) 16158973 (by decide) (by decide)] <;> decide
   exact lucas_checked 59023759 3 (power_value 59023759 3 (59023759-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime29 h29 (.mul prime127 h127 (.mul prime2671 h2671 .one)))))
 
 private theorem prime590237591 : Nat.Prime 590237591 := by
-  have h2 : (11 : ZMod 590237591) ^ ((590237591-1)/2) ≠ 1 := by
+  have h2 : ((11 : ℕ) : ZMod 590237591) ^ ((590237591-1)/2) ≠ 1 := by
     rw [power_value 590237591 11 ((590237591-1)/2) 590237590 (by decide) (by decide)] <;> decide
-  have h5 : (11 : ZMod 590237591) ^ ((590237591-1)/5) ≠ 1 := by
+  have h5 : ((11 : ℕ) : ZMod 590237591) ^ ((590237591-1)/5) ≠ 1 := by
     rw [power_value 590237591 11 ((590237591-1)/5) 350404240 (by decide) (by decide)] <;> decide
-  have h59023759 : (11 : ZMod 590237591) ^ ((590237591-1)/59023759) ≠ 1 := by
+  have h59023759 : ((11 : ℕ) : ZMod 590237591) ^ ((590237591-1)/59023759) ≠ 1 := by
     rw [power_value 590237591 11 ((590237591-1)/59023759) 557208188 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237591 11 (power_value 590237591 11 (590237591-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime5 h5 (.mul prime59023759 h59023759 .one)))
 
 private theorem prime197 : Nat.Prime 197 := by
-  have h2 : (2 : ZMod 197) ^ ((197-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 197) ^ ((197-1)/2) ≠ 1 := by
     rw [power_value 197 2 ((197-1)/2) 196 (by decide) (by decide)] <;> decide
-  have h7 : (2 : ZMod 197) ^ ((197-1)/7) ≠ 1 := by
+  have h7 : ((2 : ℕ) : ZMod 197) ^ ((197-1)/7) ≠ 1 := by
     rw [power_value 197 2 ((197-1)/7) 104 (by decide) (by decide)] <;> decide
   exact lucas_checked 197 2 (power_value 197 2 (197-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime7 h7 (.mul prime7 h7 .one))))
 
 private theorem prime3329 : Nat.Prime 3329 := by
-  have h2 : (3 : ZMod 3329) ^ ((3329-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 3329) ^ ((3329-1)/2) ≠ 1 := by
     rw [power_value 3329 3 ((3329-1)/2) 3328 (by decide) (by decide)] <;> decide
-  have h13 : (3 : ZMod 3329) ^ ((3329-1)/13) ≠ 1 := by
+  have h13 : ((3 : ℕ) : ZMod 3329) ^ ((3329-1)/13) ≠ 1 := by
     rw [power_value 3329 3 ((3329-1)/13) 2970 (by decide) (by decide)] <;> decide
   exact lucas_checked 3329 3 (power_value 3329 3 (3329-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime13 h13 .one)))))))))
 
 private theorem prime99871 : Nat.Prime 99871 := by
-  have h2 : (3 : ZMod 99871) ^ ((99871-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 99871) ^ ((99871-1)/2) ≠ 1 := by
     rw [power_value 99871 3 ((99871-1)/2) 99870 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 99871) ^ ((99871-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 99871) ^ ((99871-1)/3) ≠ 1 := by
     rw [power_value 99871 3 ((99871-1)/3) 90374 (by decide) (by decide)] <;> decide
-  have h5 : (3 : ZMod 99871) ^ ((99871-1)/5) ≠ 1 := by
+  have h5 : ((3 : ℕ) : ZMod 99871) ^ ((99871-1)/5) ≠ 1 := by
     rw [power_value 99871 3 ((99871-1)/5) 88492 (by decide) (by decide)] <;> decide
-  have h3329 : (3 : ZMod 99871) ^ ((99871-1)/3329) ≠ 1 := by
+  have h3329 : ((3 : ℕ) : ZMod 99871) ^ ((99871-1)/3329) ≠ 1 := by
     rw [power_value 99871 3 ((99871-1)/3329) 21012 (by decide) (by decide)] <;> decide
   exact lucas_checked 99871 3 (power_value 99871 3 (99871-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime3329 h3329 .one))))
 
 private theorem prime590237611 : Nat.Prime 590237611 := by
-  have h2 : (10 : ZMod 590237611) ^ ((590237611-1)/2) ≠ 1 := by
+  have h2 : ((10 : ℕ) : ZMod 590237611) ^ ((590237611-1)/2) ≠ 1 := by
     rw [power_value 590237611 10 ((590237611-1)/2) 590237610 (by decide) (by decide)] <;> decide
-  have h3 : (10 : ZMod 590237611) ^ ((590237611-1)/3) ≠ 1 := by
+  have h3 : ((10 : ℕ) : ZMod 590237611) ^ ((590237611-1)/3) ≠ 1 := by
     rw [power_value 590237611 10 ((590237611-1)/3) 69014942 (by decide) (by decide)] <;> decide
-  have h5 : (10 : ZMod 590237611) ^ ((590237611-1)/5) ≠ 1 := by
+  have h5 : ((10 : ℕ) : ZMod 590237611) ^ ((590237611-1)/5) ≠ 1 := by
     rw [power_value 590237611 10 ((590237611-1)/5) 137180262 (by decide) (by decide)] <;> decide
-  have h197 : (10 : ZMod 590237611) ^ ((590237611-1)/197) ≠ 1 := by
+  have h197 : ((10 : ℕ) : ZMod 590237611) ^ ((590237611-1)/197) ≠ 1 := by
     rw [power_value 590237611 10 ((590237611-1)/197) 7444536 (by decide) (by decide)] <;> decide
-  have h99871 : (10 : ZMod 590237611) ^ ((590237611-1)/99871) ≠ 1 := by
+  have h99871 : ((10 : ℕ) : ZMod 590237611) ^ ((590237611-1)/99871) ≠ 1 := by
     rw [power_value 590237611 10 ((590237611-1)/99871) 342662049 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237611 10 (power_value 590237611 10 (590237611-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime197 h197 (.mul prime99871 h99871 .one)))))
 
 private theorem prime109 : Nat.Prime 109 := by
-  have h2 : (6 : ZMod 109) ^ ((109-1)/2) ≠ 1 := by
+  have h2 : ((6 : ℕ) : ZMod 109) ^ ((109-1)/2) ≠ 1 := by
     rw [power_value 109 6 ((109-1)/2) 108 (by decide) (by decide)] <;> decide
-  have h3 : (6 : ZMod 109) ^ ((109-1)/3) ≠ 1 := by
+  have h3 : ((6 : ℕ) : ZMod 109) ^ ((109-1)/3) ≠ 1 := by
     rw [power_value 109 6 ((109-1)/3) 63 (by decide) (by decide)] <;> decide
   exact lucas_checked 109 6 (power_value 109 6 (109-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime3 h3 .one)))))
 
 private theorem prime3049 : Nat.Prime 3049 := by
-  have h2 : (11 : ZMod 3049) ^ ((3049-1)/2) ≠ 1 := by
+  have h2 : ((11 : ℕ) : ZMod 3049) ^ ((3049-1)/2) ≠ 1 := by
     rw [power_value 3049 11 ((3049-1)/2) 3048 (by decide) (by decide)] <;> decide
-  have h3 : (11 : ZMod 3049) ^ ((3049-1)/3) ≠ 1 := by
+  have h3 : ((11 : ℕ) : ZMod 3049) ^ ((3049-1)/3) ≠ 1 := by
     rw [power_value 3049 11 ((3049-1)/3) 2516 (by decide) (by decide)] <;> decide
-  have h127 : (11 : ZMod 3049) ^ ((3049-1)/127) ≠ 1 := by
+  have h127 : ((11 : ℕ) : ZMod 3049) ^ ((3049-1)/127) ≠ 1 := by
     rw [power_value 3049 11 ((3049-1)/127) 3041 (by decide) (by decide)] <;> decide
   exact lucas_checked 3049 11 (power_value 3049 11 (3049-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime127 h127 .one)))))
 
 private theorem prime590237617 : Nat.Prime 590237617 := by
-  have h2 : (11 : ZMod 590237617) ^ ((590237617-1)/2) ≠ 1 := by
+  have h2 : ((11 : ℕ) : ZMod 590237617) ^ ((590237617-1)/2) ≠ 1 := by
     rw [power_value 590237617 11 ((590237617-1)/2) 590237616 (by decide) (by decide)] <;> decide
-  have h3 : (11 : ZMod 590237617) ^ ((590237617-1)/3) ≠ 1 := by
+  have h3 : ((11 : ℕ) : ZMod 590237617) ^ ((590237617-1)/3) ≠ 1 := by
     rw [power_value 590237617 11 ((590237617-1)/3) 136959632 (by decide) (by decide)] <;> decide
-  have h37 : (11 : ZMod 590237617) ^ ((590237617-1)/37) ≠ 1 := by
+  have h37 : ((11 : ℕ) : ZMod 590237617) ^ ((590237617-1)/37) ≠ 1 := by
     rw [power_value 590237617 11 ((590237617-1)/37) 489366278 (by decide) (by decide)] <;> decide
-  have h109 : (11 : ZMod 590237617) ^ ((590237617-1)/109) ≠ 1 := by
+  have h109 : ((11 : ℕ) : ZMod 590237617) ^ ((590237617-1)/109) ≠ 1 := by
     rw [power_value 590237617 11 ((590237617-1)/109) 552055596 (by decide) (by decide)] <;> decide
-  have h3049 : (11 : ZMod 590237617) ^ ((590237617-1)/3049) ≠ 1 := by
+  have h3049 : ((11 : ℕ) : ZMod 590237617) ^ ((590237617-1)/3049) ≠ 1 := by
     rw [power_value 590237617 11 ((590237617-1)/3049) 12023208 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237617 11 (power_value 590237617 11 (590237617-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime37 h37 (.mul prime109 h109 (.mul prime3049 h3049 .one))))))))
 
 private theorem prime10333 : Nat.Prime 10333 := by
-  have h2 : (5 : ZMod 10333) ^ ((10333-1)/2) ≠ 1 := by
+  have h2 : ((5 : ℕ) : ZMod 10333) ^ ((10333-1)/2) ≠ 1 := by
     rw [power_value 10333 5 ((10333-1)/2) 10332 (by decide) (by decide)] <;> decide
-  have h3 : (5 : ZMod 10333) ^ ((10333-1)/3) ≠ 1 := by
+  have h3 : ((5 : ℕ) : ZMod 10333) ^ ((10333-1)/3) ≠ 1 := by
     rw [power_value 10333 5 ((10333-1)/3) 6766 (by decide) (by decide)] <;> decide
-  have h7 : (5 : ZMod 10333) ^ ((10333-1)/7) ≠ 1 := by
+  have h7 : ((5 : ℕ) : ZMod 10333) ^ ((10333-1)/7) ≠ 1 := by
     rw [power_value 10333 5 ((10333-1)/7) 509 (by decide) (by decide)] <;> decide
-  have h41 : (5 : ZMod 10333) ^ ((10333-1)/41) ≠ 1 := by
+  have h41 : ((5 : ℕ) : ZMod 10333) ^ ((10333-1)/41) ≠ 1 := by
     rw [power_value 10333 5 ((10333-1)/41) 3932 (by decide) (by decide)] <;> decide
   exact lucas_checked 10333 5 (power_value 10333 5 (10333-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime7 h7 (.mul prime41 h41 .one))))))
 
 private theorem prime41333 : Nat.Prime 41333 := by
-  have h2 : (2 : ZMod 41333) ^ ((41333-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 41333) ^ ((41333-1)/2) ≠ 1 := by
     rw [power_value 41333 2 ((41333-1)/2) 41332 (by decide) (by decide)] <;> decide
-  have h10333 : (2 : ZMod 41333) ^ ((41333-1)/10333) ≠ 1 := by
+  have h10333 : ((2 : ℕ) : ZMod 41333) ^ ((41333-1)/10333) ≠ 1 := by
     rw [power_value 41333 2 ((41333-1)/10333) 16 (by decide) (by decide)] <;> decide
   exact lucas_checked 41333 2 (power_value 41333 2 (41333-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime10333 h10333 .one)))
 
 private theorem prime247999 : Nat.Prime 247999 := by
-  have h2 : (3 : ZMod 247999) ^ ((247999-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 247999) ^ ((247999-1)/2) ≠ 1 := by
     rw [power_value 247999 3 ((247999-1)/2) 247998 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 247999) ^ ((247999-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 247999) ^ ((247999-1)/3) ≠ 1 := by
     rw [power_value 247999 3 ((247999-1)/3) 180284 (by decide) (by decide)] <;> decide
-  have h41333 : (3 : ZMod 247999) ^ ((247999-1)/41333) ≠ 1 := by
+  have h41333 : ((3 : ℕ) : ZMod 247999) ^ ((247999-1)/41333) ≠ 1 := by
     rw [power_value 247999 3 ((247999-1)/41333) 729 (by decide) (by decide)] <;> decide
   exact lucas_checked 247999 3 (power_value 247999 3 (247999-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime41333 h41333 .one)))
 
 private theorem prime590237621 : Nat.Prime 590237621 := by
-  have h2 : (3 : ZMod 590237621) ^ ((590237621-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 590237621) ^ ((590237621-1)/2) ≠ 1 := by
     rw [power_value 590237621 3 ((590237621-1)/2) 590237620 (by decide) (by decide)] <;> decide
-  have h5 : (3 : ZMod 590237621) ^ ((590237621-1)/5) ≠ 1 := by
+  have h5 : ((3 : ℕ) : ZMod 590237621) ^ ((590237621-1)/5) ≠ 1 := by
     rw [power_value 590237621 3 ((590237621-1)/5) 10964887 (by decide) (by decide)] <;> decide
-  have h7 : (3 : ZMod 590237621) ^ ((590237621-1)/7) ≠ 1 := by
+  have h7 : ((3 : ℕ) : ZMod 590237621) ^ ((590237621-1)/7) ≠ 1 := by
     rw [power_value 590237621 3 ((590237621-1)/7) 222195598 (by decide) (by decide)] <;> decide
-  have h17 : (3 : ZMod 590237621) ^ ((590237621-1)/17) ≠ 1 := by
+  have h17 : ((3 : ℕ) : ZMod 590237621) ^ ((590237621-1)/17) ≠ 1 := by
     rw [power_value 590237621 3 ((590237621-1)/17) 67490498 (by decide) (by decide)] <;> decide
-  have h247999 : (3 : ZMod 590237621) ^ ((590237621-1)/247999) ≠ 1 := by
+  have h247999 : ((3 : ℕ) : ZMod 590237621) ^ ((590237621-1)/247999) ≠ 1 := by
     rw [power_value 590237621 3 ((590237621-1)/247999) 351915158 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237621 3 (power_value 590237621 3 (590237621-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime5 h5 (.mul prime7 h7 (.mul prime17 h17 (.mul prime247999 h247999 .one))))))
 
 private theorem prime132757 : Nat.Prime 132757 := by
-  have h2 : (6 : ZMod 132757) ^ ((132757-1)/2) ≠ 1 := by
+  have h2 : ((6 : ℕ) : ZMod 132757) ^ ((132757-1)/2) ≠ 1 := by
     rw [power_value 132757 6 ((132757-1)/2) 132756 (by decide) (by decide)] <;> decide
-  have h3 : (6 : ZMod 132757) ^ ((132757-1)/3) ≠ 1 := by
+  have h3 : ((6 : ℕ) : ZMod 132757) ^ ((132757-1)/3) ≠ 1 := by
     rw [power_value 132757 6 ((132757-1)/3) 65896 (by decide) (by decide)] <;> decide
-  have h13 : (6 : ZMod 132757) ^ ((132757-1)/13) ≠ 1 := by
+  have h13 : ((6 : ℕ) : ZMod 132757) ^ ((132757-1)/13) ≠ 1 := by
     rw [power_value 132757 6 ((132757-1)/13) 104597 (by decide) (by decide)] <;> decide
-  have h23 : (6 : ZMod 132757) ^ ((132757-1)/23) ≠ 1 := by
+  have h23 : ((6 : ℕ) : ZMod 132757) ^ ((132757-1)/23) ≠ 1 := by
     rw [power_value 132757 6 ((132757-1)/23) 115057 (by decide) (by decide)] <;> decide
-  have h37 : (6 : ZMod 132757) ^ ((132757-1)/37) ≠ 1 := by
+  have h37 : ((6 : ℕ) : ZMod 132757) ^ ((132757-1)/37) ≠ 1 := by
     rw [power_value 132757 6 ((132757-1)/37) 83057 (by decide) (by decide)] <;> decide
   exact lucas_checked 132757 6 (power_value 132757 6 (132757-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime13 h13 (.mul prime23 h23 (.mul prime37 h37 .one))))))
 
 private theorem prime590237623 : Nat.Prime 590237623 := by
-  have h2 : (17 : ZMod 590237623) ^ ((590237623-1)/2) ≠ 1 := by
+  have h2 : ((17 : ℕ) : ZMod 590237623) ^ ((590237623-1)/2) ≠ 1 := by
     rw [power_value 590237623 17 ((590237623-1)/2) 590237622 (by decide) (by decide)] <;> decide
-  have h3 : (17 : ZMod 590237623) ^ ((590237623-1)/3) ≠ 1 := by
+  have h3 : ((17 : ℕ) : ZMod 590237623) ^ ((590237623-1)/3) ≠ 1 := by
     rw [power_value 590237623 17 ((590237623-1)/3) 208381339 (by decide) (by decide)] <;> decide
-  have h13 : (17 : ZMod 590237623) ^ ((590237623-1)/13) ≠ 1 := by
+  have h13 : ((17 : ℕ) : ZMod 590237623) ^ ((590237623-1)/13) ≠ 1 := by
     rw [power_value 590237623 17 ((590237623-1)/13) 172909177 (by decide) (by decide)] <;> decide
-  have h19 : (17 : ZMod 590237623) ^ ((590237623-1)/19) ≠ 1 := by
+  have h19 : ((17 : ℕ) : ZMod 590237623) ^ ((590237623-1)/19) ≠ 1 := by
     rw [power_value 590237623 17 ((590237623-1)/19) 345557470 (by decide) (by decide)] <;> decide
-  have h132757 : (17 : ZMod 590237623) ^ ((590237623-1)/132757) ≠ 1 := by
+  have h132757 : ((17 : ℕ) : ZMod 590237623) ^ ((590237623-1)/132757) ≠ 1 := by
     rw [power_value 590237623 17 ((590237623-1)/132757) 251709531 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237623 17 (power_value 590237623 17 (590237623-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime13 h13 (.mul prime19 h19 (.mul prime132757 h132757 .one))))))
 
 private theorem prime97 : Nat.Prime 97 := by
-  have h2 : (5 : ZMod 97) ^ ((97-1)/2) ≠ 1 := by
+  have h2 : ((5 : ℕ) : ZMod 97) ^ ((97-1)/2) ≠ 1 := by
     rw [power_value 97 5 ((97-1)/2) 96 (by decide) (by decide)] <;> decide
-  have h3 : (5 : ZMod 97) ^ ((97-1)/3) ≠ 1 := by
+  have h3 : ((5 : ℕ) : ZMod 97) ^ ((97-1)/3) ≠ 1 := by
     rw [power_value 97 5 ((97-1)/3) 35 (by decide) (by decide)] <;> decide
   exact lucas_checked 97 5 (power_value 97 5 (97-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 .one))))))
 
 private theorem prime7457 : Nat.Prime 7457 := by
-  have h2 : (3 : ZMod 7457) ^ ((7457-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 7457) ^ ((7457-1)/2) ≠ 1 := by
     rw [power_value 7457 3 ((7457-1)/2) 7456 (by decide) (by decide)] <;> decide
-  have h233 : (3 : ZMod 7457) ^ ((7457-1)/233) ≠ 1 := by
+  have h233 : ((3 : ℕ) : ZMod 7457) ^ ((7457-1)/233) ≠ 1 := by
     rw [power_value 7457 3 ((7457-1)/233) 1295 (by decide) (by decide)] <;> decide
   exact lucas_checked 7457 3 (power_value 7457 3 (7457-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime233 h233 .one))))))
 
 private theorem prime507077 : Nat.Prime 507077 := by
-  have h2 : (2 : ZMod 507077) ^ ((507077-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 507077) ^ ((507077-1)/2) ≠ 1 := by
     rw [power_value 507077 2 ((507077-1)/2) 507076 (by decide) (by decide)] <;> decide
-  have h17 : (2 : ZMod 507077) ^ ((507077-1)/17) ≠ 1 := by
+  have h17 : ((2 : ℕ) : ZMod 507077) ^ ((507077-1)/17) ≠ 1 := by
     rw [power_value 507077 2 ((507077-1)/17) 464536 (by decide) (by decide)] <;> decide
-  have h7457 : (2 : ZMod 507077) ^ ((507077-1)/7457) ≠ 1 := by
+  have h7457 : ((2 : ℕ) : ZMod 507077) ^ ((507077-1)/7457) ≠ 1 := by
     rw [power_value 507077 2 ((507077-1)/7457) 232400 (by decide) (by decide)] <;> decide
   exact lucas_checked 507077 2 (power_value 507077 2 (507077-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime17 h17 (.mul prime7457 h7457 .one))))
 
 private theorem prime590237629 : Nat.Prime 590237629 := by
-  have h2 : (2 : ZMod 590237629) ^ ((590237629-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 590237629) ^ ((590237629-1)/2) ≠ 1 := by
     rw [power_value 590237629 2 ((590237629-1)/2) 590237628 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 590237629) ^ ((590237629-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 590237629) ^ ((590237629-1)/3) ≠ 1 := by
     rw [power_value 590237629 2 ((590237629-1)/3) 580258021 (by decide) (by decide)] <;> decide
-  have h97 : (2 : ZMod 590237629) ^ ((590237629-1)/97) ≠ 1 := by
+  have h97 : ((2 : ℕ) : ZMod 590237629) ^ ((590237629-1)/97) ≠ 1 := by
     rw [power_value 590237629 2 ((590237629-1)/97) 105805617 (by decide) (by decide)] <;> decide
-  have h507077 : (2 : ZMod 590237629) ^ ((590237629-1)/507077) ≠ 1 := by
+  have h507077 : ((2 : ℕ) : ZMod 590237629) ^ ((590237629-1)/507077) ≠ 1 := by
     rw [power_value 590237629 2 ((590237629-1)/507077) 243990040 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237629 2 (power_value 590237629 2 (590237629-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime97 h97 (.mul prime507077 h507077 .one)))))
 
 private theorem prime1423 : Nat.Prime 1423 := by
-  have h2 : (3 : ZMod 1423) ^ ((1423-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 1423) ^ ((1423-1)/2) ≠ 1 := by
     rw [power_value 1423 3 ((1423-1)/2) 1422 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 1423) ^ ((1423-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 1423) ^ ((1423-1)/3) ≠ 1 := by
     rw [power_value 1423 3 ((1423-1)/3) 779 (by decide) (by decide)] <;> decide
-  have h79 : (3 : ZMod 1423) ^ ((1423-1)/79) ≠ 1 := by
+  have h79 : ((3 : ℕ) : ZMod 1423) ^ ((1423-1)/79) ≠ 1 := by
     rw [power_value 1423 3 ((1423-1)/79) 201 (by decide) (by decide)] <;> decide
   exact lucas_checked 1423 3 (power_value 1423 3 (1423-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime79 h79 .one))))
 
 private theorem prime6481 : Nat.Prime 6481 := by
-  have h2 : (7 : ZMod 6481) ^ ((6481-1)/2) ≠ 1 := by
+  have h2 : ((7 : ℕ) : ZMod 6481) ^ ((6481-1)/2) ≠ 1 := by
     rw [power_value 6481 7 ((6481-1)/2) 6480 (by decide) (by decide)] <;> decide
-  have h3 : (7 : ZMod 6481) ^ ((6481-1)/3) ≠ 1 := by
+  have h3 : ((7 : ℕ) : ZMod 6481) ^ ((6481-1)/3) ≠ 1 := by
     rw [power_value 6481 7 ((6481-1)/3) 80 (by decide) (by decide)] <;> decide
-  have h5 : (7 : ZMod 6481) ^ ((6481-1)/5) ≠ 1 := by
+  have h5 : ((7 : ℕ) : ZMod 6481) ^ ((6481-1)/5) ≠ 1 := by
     rw [power_value 6481 7 ((6481-1)/5) 5880 (by decide) (by decide)] <;> decide
   exact lucas_checked 6481 7 (power_value 6481 7 (6481-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime3 h3 (.mul prime3 h3 (.mul prime5 h5 .one)))))))))
 
 private theorem prime590237633 : Nat.Prime 590237633 := by
-  have h2 : (3 : ZMod 590237633) ^ ((590237633-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 590237633) ^ ((590237633-1)/2) ≠ 1 := by
     rw [power_value 590237633 3 ((590237633-1)/2) 590237632 (by decide) (by decide)] <;> decide
-  have h1423 : (3 : ZMod 590237633) ^ ((590237633-1)/1423) ≠ 1 := by
+  have h1423 : ((3 : ℕ) : ZMod 590237633) ^ ((590237633-1)/1423) ≠ 1 := by
     rw [power_value 590237633 3 ((590237633-1)/1423) 14218858 (by decide) (by decide)] <;> decide
-  have h6481 : (3 : ZMod 590237633) ^ ((590237633-1)/6481) ≠ 1 := by
+  have h6481 : ((3 : ℕ) : ZMod 590237633) ^ ((590237633-1)/6481) ≠ 1 := by
     rw [power_value 590237633 3 ((590237633-1)/6481) 535206992 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237633 3 (power_value 590237633 3 (590237633-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime1423 h1423 (.mul prime6481 h6481 .one))))))))
 
 private theorem prime1217 : Nat.Prime 1217 := by
-  have h2 : (3 : ZMod 1217) ^ ((1217-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 1217) ^ ((1217-1)/2) ≠ 1 := by
     rw [power_value 1217 3 ((1217-1)/2) 1216 (by decide) (by decide)] <;> decide
-  have h19 : (3 : ZMod 1217) ^ ((1217-1)/19) ≠ 1 := by
+  have h19 : ((3 : ℕ) : ZMod 1217) ^ ((1217-1)/19) ≠ 1 := by
     rw [power_value 1217 3 ((1217-1)/19) 478 (by decide) (by decide)] <;> decide
   exact lucas_checked 1217 3 (power_value 1217 3 (1217-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime19 h19 .one)))))))
 
 private theorem prime59 : Nat.Prime 59 := by
-  have h2 : (2 : ZMod 59) ^ ((59-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 59) ^ ((59-1)/2) ≠ 1 := by
     rw [power_value 59 2 ((59-1)/2) 58 (by decide) (by decide)] <;> decide
-  have h29 : (2 : ZMod 59) ^ ((59-1)/29) ≠ 1 := by
+  have h29 : ((2 : ℕ) : ZMod 59) ^ ((59-1)/29) ≠ 1 := by
     rw [power_value 59 2 ((59-1)/29) 4 (by decide) (by decide)] <;> decide
   exact lucas_checked 59 2 (power_value 59 2 (59-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime29 h29 .one))
 
 private theorem prime709 : Nat.Prime 709 := by
-  have h2 : (2 : ZMod 709) ^ ((709-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 709) ^ ((709-1)/2) ≠ 1 := by
     rw [power_value 709 2 ((709-1)/2) 708 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 709) ^ ((709-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 709) ^ ((709-1)/3) ≠ 1 := by
     rw [power_value 709 2 ((709-1)/3) 227 (by decide) (by decide)] <;> decide
-  have h59 : (2 : ZMod 709) ^ ((709-1)/59) ≠ 1 := by
+  have h59 : ((2 : ℕ) : ZMod 709) ^ ((709-1)/59) ≠ 1 := by
     rw [power_value 709 2 ((709-1)/59) 551 (by decide) (by decide)] <;> decide
   exact lucas_checked 709 2 (power_value 709 2 (709-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime59 h59 .one))))
 
 private theorem prime12763 : Nat.Prime 12763 := by
-  have h2 : (2 : ZMod 12763) ^ ((12763-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 12763) ^ ((12763-1)/2) ≠ 1 := by
     rw [power_value 12763 2 ((12763-1)/2) 12762 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 12763) ^ ((12763-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 12763) ^ ((12763-1)/3) ≠ 1 := by
     rw [power_value 12763 2 ((12763-1)/3) 3033 (by decide) (by decide)] <;> decide
-  have h709 : (2 : ZMod 12763) ^ ((12763-1)/709) ≠ 1 := by
+  have h709 : ((2 : ℕ) : ZMod 12763) ^ ((12763-1)/709) ≠ 1 := by
     rw [power_value 12763 2 ((12763-1)/709) 6884 (by decide) (by decide)] <;> decide
   exact lucas_checked 12763 2 (power_value 12763 2 (12763-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime709 h709 .one))))
 
 private theorem prime590237699 : Nat.Prime 590237699 := by
-  have h2 : (2 : ZMod 590237699) ^ ((590237699-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 590237699) ^ ((590237699-1)/2) ≠ 1 := by
     rw [power_value 590237699 2 ((590237699-1)/2) 590237698 (by decide) (by decide)] <;> decide
-  have h19 : (2 : ZMod 590237699) ^ ((590237699-1)/19) ≠ 1 := by
+  have h19 : ((2 : ℕ) : ZMod 590237699) ^ ((590237699-1)/19) ≠ 1 := by
     rw [power_value 590237699 2 ((590237699-1)/19) 344055596 (by decide) (by decide)] <;> decide
-  have h1217 : (2 : ZMod 590237699) ^ ((590237699-1)/1217) ≠ 1 := by
+  have h1217 : ((2 : ℕ) : ZMod 590237699) ^ ((590237699-1)/1217) ≠ 1 := by
     rw [power_value 590237699 2 ((590237699-1)/1217) 540482967 (by decide) (by decide)] <;> decide
-  have h12763 : (2 : ZMod 590237699) ^ ((590237699-1)/12763) ≠ 1 := by
+  have h12763 : ((2 : ℕ) : ZMod 590237699) ^ ((590237699-1)/12763) ≠ 1 := by
     rw [power_value 590237699 2 ((590237699-1)/12763) 491471626 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237699 2 (power_value 590237699 2 (590237699-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime19 h19 (.mul prime1217 h1217 (.mul prime12763 h12763 .one))))
 
 private theorem prime61 : Nat.Prime 61 := by
-  have h2 : (2 : ZMod 61) ^ ((61-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 61) ^ ((61-1)/2) ≠ 1 := by
     rw [power_value 61 2 ((61-1)/2) 60 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 61) ^ ((61-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 61) ^ ((61-1)/3) ≠ 1 := by
     rw [power_value 61 2 ((61-1)/3) 47 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 61) ^ ((61-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 61) ^ ((61-1)/5) ≠ 1 := by
     rw [power_value 61 2 ((61-1)/5) 9 (by decide) (by decide)] <;> decide
   exact lucas_checked 61 2 (power_value 61 2 (61-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 .one))))
 
 private theorem prime2441 : Nat.Prime 2441 := by
-  have h2 : (6 : ZMod 2441) ^ ((2441-1)/2) ≠ 1 := by
+  have h2 : ((6 : ℕ) : ZMod 2441) ^ ((2441-1)/2) ≠ 1 := by
     rw [power_value 2441 6 ((2441-1)/2) 2440 (by decide) (by decide)] <;> decide
-  have h5 : (6 : ZMod 2441) ^ ((2441-1)/5) ≠ 1 := by
+  have h5 : ((6 : ℕ) : ZMod 2441) ^ ((2441-1)/5) ≠ 1 := by
     rw [power_value 2441 6 ((2441-1)/5) 590 (by decide) (by decide)] <;> decide
-  have h61 : (6 : ZMod 2441) ^ ((2441-1)/61) ≠ 1 := by
+  have h61 : ((6 : ℕ) : ZMod 2441) ^ ((2441-1)/61) ≠ 1 := by
     rw [power_value 2441 6 ((2441-1)/61) 739 (by decide) (by decide)] <;> decide
   exact lucas_checked 2441 6 (power_value 2441 6 (2441-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime5 h5 (.mul prime61 h61 .one)))))
 
 private theorem prime151343 : Nat.Prime 151343 := by
-  have h2 : (5 : ZMod 151343) ^ ((151343-1)/2) ≠ 1 := by
+  have h2 : ((5 : ℕ) : ZMod 151343) ^ ((151343-1)/2) ≠ 1 := by
     rw [power_value 151343 5 ((151343-1)/2) 151342 (by decide) (by decide)] <;> decide
-  have h31 : (5 : ZMod 151343) ^ ((151343-1)/31) ≠ 1 := by
+  have h31 : ((5 : ℕ) : ZMod 151343) ^ ((151343-1)/31) ≠ 1 := by
     rw [power_value 151343 5 ((151343-1)/31) 12491 (by decide) (by decide)] <;> decide
-  have h2441 : (5 : ZMod 151343) ^ ((151343-1)/2441) ≠ 1 := by
+  have h2441 : ((5 : ℕ) : ZMod 151343) ^ ((151343-1)/2441) ≠ 1 := by
     rw [power_value 151343 5 ((151343-1)/2441) 9524 (by decide) (by decide)] <;> decide
   exact lucas_checked 151343 5 (power_value 151343 5 (151343-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime31 h31 (.mul prime2441 h2441 .one)))
 
 private theorem prime590237701 : Nat.Prime 590237701 := by
-  have h2 : (2 : ZMod 590237701) ^ ((590237701-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 590237701) ^ ((590237701-1)/2) ≠ 1 := by
     rw [power_value 590237701 2 ((590237701-1)/2) 590237700 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 590237701) ^ ((590237701-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 590237701) ^ ((590237701-1)/3) ≠ 1 := by
     rw [power_value 590237701 2 ((590237701-1)/3) 103537765 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 590237701) ^ ((590237701-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 590237701) ^ ((590237701-1)/5) ≠ 1 := by
     rw [power_value 590237701 2 ((590237701-1)/5) 528682531 (by decide) (by decide)] <;> decide
-  have h13 : (2 : ZMod 590237701) ^ ((590237701-1)/13) ≠ 1 := by
+  have h13 : ((2 : ℕ) : ZMod 590237701) ^ ((590237701-1)/13) ≠ 1 := by
     rw [power_value 590237701 2 ((590237701-1)/13) 436887029 (by decide) (by decide)] <;> decide
-  have h151343 : (2 : ZMod 590237701) ^ ((590237701-1)/151343) ≠ 1 := by
+  have h151343 : ((2 : ℕ) : ZMod 590237701) ^ ((590237701-1)/151343) ≠ 1 := by
     rw [power_value 590237701 2 ((590237701-1)/151343) 215136669 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237701 2 (power_value 590237701 2 (590237701-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime5 h5 (.mul prime13 h13 (.mul prime151343 h151343 .one)))))))
 
 private theorem prime26317 : Nat.Prime 26317 := by
-  have h2 : (6 : ZMod 26317) ^ ((26317-1)/2) ≠ 1 := by
+  have h2 : ((6 : ℕ) : ZMod 26317) ^ ((26317-1)/2) ≠ 1 := by
     rw [power_value 26317 6 ((26317-1)/2) 26316 (by decide) (by decide)] <;> decide
-  have h3 : (6 : ZMod 26317) ^ ((26317-1)/3) ≠ 1 := by
+  have h3 : ((6 : ℕ) : ZMod 26317) ^ ((26317-1)/3) ≠ 1 := by
     rw [power_value 26317 6 ((26317-1)/3) 9710 (by decide) (by decide)] <;> decide
-  have h17 : (6 : ZMod 26317) ^ ((26317-1)/17) ≠ 1 := by
+  have h17 : ((6 : ℕ) : ZMod 26317) ^ ((26317-1)/17) ≠ 1 := by
     rw [power_value 26317 6 ((26317-1)/17) 16416 (by decide) (by decide)] <;> decide
-  have h43 : (6 : ZMod 26317) ^ ((26317-1)/43) ≠ 1 := by
+  have h43 : ((6 : ℕ) : ZMod 26317) ^ ((26317-1)/43) ≠ 1 := by
     rw [power_value 26317 6 ((26317-1)/43) 20346 (by decide) (by decide)] <;> decide
   exact lucas_checked 26317 6 (power_value 26317 6 (26317-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime17 h17 (.mul prime43 h43 .one))))))
 
 private theorem prime14053279 : Nat.Prime 14053279 := by
-  have h2 : (3 : ZMod 14053279) ^ ((14053279-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 14053279) ^ ((14053279-1)/2) ≠ 1 := by
     rw [power_value 14053279 3 ((14053279-1)/2) 14053278 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 14053279) ^ ((14053279-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 14053279) ^ ((14053279-1)/3) ≠ 1 := by
     rw [power_value 14053279 3 ((14053279-1)/3) 7264154 (by decide) (by decide)] <;> decide
-  have h89 : (3 : ZMod 14053279) ^ ((14053279-1)/89) ≠ 1 := by
+  have h89 : ((3 : ℕ) : ZMod 14053279) ^ ((14053279-1)/89) ≠ 1 := by
     rw [power_value 14053279 3 ((14053279-1)/89) 9076865 (by decide) (by decide)] <;> decide
-  have h26317 : (3 : ZMod 14053279) ^ ((14053279-1)/26317) ≠ 1 := by
+  have h26317 : ((3 : ℕ) : ZMod 14053279) ^ ((14053279-1)/26317) ≠ 1 := by
     rw [power_value 14053279 3 ((14053279-1)/26317) 202174 (by decide) (by decide)] <;> decide
   exact lucas_checked 14053279 3 (power_value 14053279 3 (14053279-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime89 h89 (.mul prime26317 h26317 .one))))
 
 private theorem prime590237719 : Nat.Prime 590237719 := by
-  have h2 : (11 : ZMod 590237719) ^ ((590237719-1)/2) ≠ 1 := by
+  have h2 : ((11 : ℕ) : ZMod 590237719) ^ ((590237719-1)/2) ≠ 1 := by
     rw [power_value 590237719 11 ((590237719-1)/2) 590237718 (by decide) (by decide)] <;> decide
-  have h3 : (11 : ZMod 590237719) ^ ((590237719-1)/3) ≠ 1 := by
+  have h3 : ((11 : ℕ) : ZMod 590237719) ^ ((590237719-1)/3) ≠ 1 := by
     rw [power_value 590237719 11 ((590237719-1)/3) 6968291 (by decide) (by decide)] <;> decide
-  have h7 : (11 : ZMod 590237719) ^ ((590237719-1)/7) ≠ 1 := by
+  have h7 : ((11 : ℕ) : ZMod 590237719) ^ ((590237719-1)/7) ≠ 1 := by
     rw [power_value 590237719 11 ((590237719-1)/7) 81231631 (by decide) (by decide)] <;> decide
-  have h14053279 : (11 : ZMod 590237719) ^ ((590237719-1)/14053279) ≠ 1 := by
+  have h14053279 : ((11 : ℕ) : ZMod 590237719) ^ ((590237719-1)/14053279) ≠ 1 := by
     rw [power_value 590237719 11 ((590237719-1)/14053279) 237432115 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237719 11 (power_value 590237719 11 (590237719-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime7 h7 (.mul prime14053279 h14053279 .one))))
 
 private theorem prime1481 : Nat.Prime 1481 := by
-  have h2 : (3 : ZMod 1481) ^ ((1481-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 1481) ^ ((1481-1)/2) ≠ 1 := by
     rw [power_value 1481 3 ((1481-1)/2) 1480 (by decide) (by decide)] <;> decide
-  have h5 : (3 : ZMod 1481) ^ ((1481-1)/5) ≠ 1 := by
+  have h5 : ((3 : ℕ) : ZMod 1481) ^ ((1481-1)/5) ≠ 1 := by
     rw [power_value 1481 3 ((1481-1)/5) 1383 (by decide) (by decide)] <;> decide
-  have h37 : (3 : ZMod 1481) ^ ((1481-1)/37) ≠ 1 := by
+  have h37 : ((3 : ℕ) : ZMod 1481) ^ ((1481-1)/37) ≠ 1 := by
     rw [power_value 1481 3 ((1481-1)/37) 1217 (by decide) (by decide)] <;> decide
   exact lucas_checked 1481 3 (power_value 1481 3 (1481-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime5 h5 (.mul prime37 h37 .one)))))
 
 private theorem prime19927 : Nat.Prime 19927 := by
-  have h2 : (6 : ZMod 19927) ^ ((19927-1)/2) ≠ 1 := by
+  have h2 : ((6 : ℕ) : ZMod 19927) ^ ((19927-1)/2) ≠ 1 := by
     rw [power_value 19927 6 ((19927-1)/2) 19926 (by decide) (by decide)] <;> decide
-  have h3 : (6 : ZMod 19927) ^ ((19927-1)/3) ≠ 1 := by
+  have h3 : ((6 : ℕ) : ZMod 19927) ^ ((19927-1)/3) ≠ 1 := by
     rw [power_value 19927 6 ((19927-1)/3) 19682 (by decide) (by decide)] <;> decide
-  have h41 : (6 : ZMod 19927) ^ ((19927-1)/41) ≠ 1 := by
+  have h41 : ((6 : ℕ) : ZMod 19927) ^ ((19927-1)/41) ≠ 1 := by
     rw [power_value 19927 6 ((19927-1)/41) 15239 (by decide) (by decide)] <;> decide
   exact lucas_checked 19927 6 (power_value 19927 6 (19927-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime3 h3 (.mul prime3 h3 (.mul prime3 h3 (.mul prime41 h41 .one)))))))
 
 private theorem prime590237741 : Nat.Prime 590237741 := by
-  have h2 : (2 : ZMod 590237741) ^ ((590237741-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 590237741) ^ ((590237741-1)/2) ≠ 1 := by
     rw [power_value 590237741 2 ((590237741-1)/2) 590237740 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 590237741) ^ ((590237741-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 590237741) ^ ((590237741-1)/5) ≠ 1 := by
     rw [power_value 590237741 2 ((590237741-1)/5) 171549437 (by decide) (by decide)] <;> decide
-  have h1481 : (2 : ZMod 590237741) ^ ((590237741-1)/1481) ≠ 1 := by
+  have h1481 : ((2 : ℕ) : ZMod 590237741) ^ ((590237741-1)/1481) ≠ 1 := by
     rw [power_value 590237741 2 ((590237741-1)/1481) 487420327 (by decide) (by decide)] <;> decide
-  have h19927 : (2 : ZMod 590237741) ^ ((590237741-1)/19927) ≠ 1 := by
+  have h19927 : ((2 : ℕ) : ZMod 590237741) ^ ((590237741-1)/19927) ≠ 1 := by
     rw [power_value 590237741 2 ((590237741-1)/19927) 433309284 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237741 2 (power_value 590237741 2 (590237741-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime5 h5 (.mul prime1481 h1481 (.mul prime19927 h19927 .one)))))
 
 private theorem prime181 : Nat.Prime 181 := by
-  have h2 : (2 : ZMod 181) ^ ((181-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 181) ^ ((181-1)/2) ≠ 1 := by
     rw [power_value 181 2 ((181-1)/2) 180 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 181) ^ ((181-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 181) ^ ((181-1)/3) ≠ 1 := by
     rw [power_value 181 2 ((181-1)/3) 48 (by decide) (by decide)] <;> decide
-  have h5 : (2 : ZMod 181) ^ ((181-1)/5) ≠ 1 := by
+  have h5 : ((2 : ℕ) : ZMod 181) ^ ((181-1)/5) ≠ 1 := by
     rw [power_value 181 2 ((181-1)/5) 59 (by decide) (by decide)] <;> decide
   exact lucas_checked 181 2 (power_value 181 2 (181-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime5 h5 .one)))))
 
 private theorem prime1657 : Nat.Prime 1657 := by
-  have h2 : (11 : ZMod 1657) ^ ((1657-1)/2) ≠ 1 := by
+  have h2 : ((11 : ℕ) : ZMod 1657) ^ ((1657-1)/2) ≠ 1 := by
     rw [power_value 1657 11 ((1657-1)/2) 1656 (by decide) (by decide)] <;> decide
-  have h3 : (11 : ZMod 1657) ^ ((1657-1)/3) ≠ 1 := by
+  have h3 : ((11 : ℕ) : ZMod 1657) ^ ((1657-1)/3) ≠ 1 := by
     rw [power_value 1657 11 ((1657-1)/3) 70 (by decide) (by decide)] <;> decide
-  have h23 : (11 : ZMod 1657) ^ ((1657-1)/23) ≠ 1 := by
+  have h23 : ((11 : ℕ) : ZMod 1657) ^ ((1657-1)/23) ≠ 1 := by
     rw [power_value 1657 11 ((1657-1)/23) 1220 (by decide) (by decide)] <;> decide
   exact lucas_checked 1657 11 (power_value 1657 11 (1657-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime23 h23 .one))))))
 
 private theorem prime543497 : Nat.Prime 543497 := by
-  have h2 : (3 : ZMod 543497) ^ ((543497-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 543497) ^ ((543497-1)/2) ≠ 1 := by
     rw [power_value 543497 3 ((543497-1)/2) 543496 (by decide) (by decide)] <;> decide
-  have h41 : (3 : ZMod 543497) ^ ((543497-1)/41) ≠ 1 := by
+  have h41 : ((3 : ℕ) : ZMod 543497) ^ ((543497-1)/41) ≠ 1 := by
     rw [power_value 543497 3 ((543497-1)/41) 271286 (by decide) (by decide)] <;> decide
-  have h1657 : (3 : ZMod 543497) ^ ((543497-1)/1657) ≠ 1 := by
+  have h1657 : ((3 : ℕ) : ZMod 543497) ^ ((543497-1)/1657) ≠ 1 := by
     rw [power_value 543497 3 ((543497-1)/1657) 425133 (by decide) (by decide)] <;> decide
   exact lucas_checked 543497 3 (power_value 543497 3 (543497-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime41 h41 (.mul prime1657 h1657 .one)))))
 
 private theorem prime590237743 : Nat.Prime 590237743 := by
-  have h2 : (5 : ZMod 590237743) ^ ((590237743-1)/2) ≠ 1 := by
+  have h2 : ((5 : ℕ) : ZMod 590237743) ^ ((590237743-1)/2) ≠ 1 := by
     rw [power_value 590237743 5 ((590237743-1)/2) 590237742 (by decide) (by decide)] <;> decide
-  have h3 : (5 : ZMod 590237743) ^ ((590237743-1)/3) ≠ 1 := by
+  have h3 : ((5 : ℕ) : ZMod 590237743) ^ ((590237743-1)/3) ≠ 1 := by
     rw [power_value 590237743 5 ((590237743-1)/3) 207431362 (by decide) (by decide)] <;> decide
-  have h181 : (5 : ZMod 590237743) ^ ((590237743-1)/181) ≠ 1 := by
+  have h181 : ((5 : ℕ) : ZMod 590237743) ^ ((590237743-1)/181) ≠ 1 := by
     rw [power_value 590237743 5 ((590237743-1)/181) 573454413 (by decide) (by decide)] <;> decide
-  have h543497 : (5 : ZMod 590237743) ^ ((590237743-1)/543497) ≠ 1 := by
+  have h543497 : ((5 : ℕ) : ZMod 590237743) ^ ((590237743-1)/543497) ≠ 1 := by
     rw [power_value 590237743 5 ((590237743-1)/543497) 61684112 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237743 5 (power_value 590237743 5 (590237743-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime181 h181 (.mul prime543497 h543497 .one))))
 
 private theorem prime1366291 : Nat.Prime 1366291 := by
-  have h2 : (3 : ZMod 1366291) ^ ((1366291-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 1366291) ^ ((1366291-1)/2) ≠ 1 := by
     rw [power_value 1366291 3 ((1366291-1)/2) 1366290 (by decide) (by decide)] <;> decide
-  have h3 : (3 : ZMod 1366291) ^ ((1366291-1)/3) ≠ 1 := by
+  have h3 : ((3 : ℕ) : ZMod 1366291) ^ ((1366291-1)/3) ≠ 1 := by
     rw [power_value 1366291 3 ((1366291-1)/3) 1091961 (by decide) (by decide)] <;> decide
-  have h5 : (3 : ZMod 1366291) ^ ((1366291-1)/5) ≠ 1 := by
+  have h5 : ((3 : ℕ) : ZMod 1366291) ^ ((1366291-1)/5) ≠ 1 := by
     rw [power_value 1366291 3 ((1366291-1)/5) 712054 (by decide) (by decide)] <;> decide
-  have h17 : (3 : ZMod 1366291) ^ ((1366291-1)/17) ≠ 1 := by
+  have h17 : ((3 : ℕ) : ZMod 1366291) ^ ((1366291-1)/17) ≠ 1 := by
     rw [power_value 1366291 3 ((1366291-1)/17) 25769 (by decide) (by decide)] <;> decide
-  have h19 : (3 : ZMod 1366291) ^ ((1366291-1)/19) ≠ 1 := by
+  have h19 : ((3 : ℕ) : ZMod 1366291) ^ ((1366291-1)/19) ≠ 1 := by
     rw [power_value 1366291 3 ((1366291-1)/19) 546766 (by decide) (by decide)] <;> decide
-  have h47 : (3 : ZMod 1366291) ^ ((1366291-1)/47) ≠ 1 := by
+  have h47 : ((3 : ℕ) : ZMod 1366291) ^ ((1366291-1)/47) ≠ 1 := by
     rw [power_value 1366291 3 ((1366291-1)/47) 938827 (by decide) (by decide)] <;> decide
   exact lucas_checked 1366291 3 (power_value 1366291 3 (1366291-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime5 h5 (.mul prime17 h17 (.mul prime19 h19 (.mul prime47 h47 .one)))))))
 
 private theorem prime16395493 : Nat.Prime 16395493 := by
-  have h2 : (2 : ZMod 16395493) ^ ((16395493-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 16395493) ^ ((16395493-1)/2) ≠ 1 := by
     rw [power_value 16395493 2 ((16395493-1)/2) 16395492 (by decide) (by decide)] <;> decide
-  have h3 : (2 : ZMod 16395493) ^ ((16395493-1)/3) ≠ 1 := by
+  have h3 : ((2 : ℕ) : ZMod 16395493) ^ ((16395493-1)/3) ≠ 1 := by
     rw [power_value 16395493 2 ((16395493-1)/3) 539447 (by decide) (by decide)] <;> decide
-  have h1366291 : (2 : ZMod 16395493) ^ ((16395493-1)/1366291) ≠ 1 := by
+  have h1366291 : ((2 : ℕ) : ZMod 16395493) ^ ((16395493-1)/1366291) ≠ 1 := by
     rw [power_value 16395493 2 ((16395493-1)/1366291) 4096 (by decide) (by decide)] <;> decide
   exact lucas_checked 16395493 2 (power_value 16395493 2 (16395493-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime1366291 h1366291 .one))))
 
 private theorem prime590237749 : Nat.Prime 590237749 := by
-  have h2 : (6 : ZMod 590237749) ^ ((590237749-1)/2) ≠ 1 := by
+  have h2 : ((6 : ℕ) : ZMod 590237749) ^ ((590237749-1)/2) ≠ 1 := by
     rw [power_value 590237749 6 ((590237749-1)/2) 590237748 (by decide) (by decide)] <;> decide
-  have h3 : (6 : ZMod 590237749) ^ ((590237749-1)/3) ≠ 1 := by
+  have h3 : ((6 : ℕ) : ZMod 590237749) ^ ((590237749-1)/3) ≠ 1 := by
     rw [power_value 590237749 6 ((590237749-1)/3) 36969587 (by decide) (by decide)] <;> decide
-  have h16395493 : (6 : ZMod 590237749) ^ ((590237749-1)/16395493) ≠ 1 := by
+  have h16395493 : ((6 : ℕ) : ZMod 590237749) ^ ((590237749-1)/16395493) ≠ 1 := by
     rw [power_value 590237749 6 ((590237749-1)/16395493) 313005910 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237749 6 (power_value 590237749 6 (590237749-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime3 h3 (.mul prime16395493 h16395493 .one)))))
 
 private theorem prime83 : Nat.Prime 83 := by
-  have h2 : (2 : ZMod 83) ^ ((83-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 83) ^ ((83-1)/2) ≠ 1 := by
     rw [power_value 83 2 ((83-1)/2) 82 (by decide) (by decide)] <;> decide
-  have h41 : (2 : ZMod 83) ^ ((83-1)/41) ≠ 1 := by
+  have h41 : ((2 : ℕ) : ZMod 83) ^ ((83-1)/41) ≠ 1 := by
     rw [power_value 83 2 ((83-1)/41) 4 (by decide) (by decide)] <;> decide
   exact lucas_checked 83 2 (power_value 83 2 (83-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime41 h41 .one))
 
 private theorem prime499 : Nat.Prime 499 := by
-  have h2 : (7 : ZMod 499) ^ ((499-1)/2) ≠ 1 := by
+  have h2 : ((7 : ℕ) : ZMod 499) ^ ((499-1)/2) ≠ 1 := by
     rw [power_value 499 7 ((499-1)/2) 498 (by decide) (by decide)] <;> decide
-  have h3 : (7 : ZMod 499) ^ ((499-1)/3) ≠ 1 := by
+  have h3 : ((7 : ℕ) : ZMod 499) ^ ((499-1)/3) ≠ 1 := by
     rw [power_value 499 7 ((499-1)/3) 139 (by decide) (by decide)] <;> decide
-  have h83 : (7 : ZMod 499) ^ ((499-1)/83) ≠ 1 := by
+  have h83 : ((7 : ℕ) : ZMod 499) ^ ((499-1)/83) ≠ 1 := by
     rw [power_value 499 7 ((499-1)/83) 384 (by decide) (by decide)] <;> decide
   exact lucas_checked 499 7 (power_value 499 7 (499-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime3 h3 (.mul prime83 h83 .one)))
 
 private theorem prime10979 : Nat.Prime 10979 := by
-  have h2 : (2 : ZMod 10979) ^ ((10979-1)/2) ≠ 1 := by
+  have h2 : ((2 : ℕ) : ZMod 10979) ^ ((10979-1)/2) ≠ 1 := by
     rw [power_value 10979 2 ((10979-1)/2) 10978 (by decide) (by decide)] <;> decide
-  have h11 : (2 : ZMod 10979) ^ ((10979-1)/11) ≠ 1 := by
+  have h11 : ((2 : ℕ) : ZMod 10979) ^ ((10979-1)/11) ≠ 1 := by
     rw [power_value 10979 2 ((10979-1)/11) 5271 (by decide) (by decide)] <;> decide
-  have h499 : (2 : ZMod 10979) ^ ((10979-1)/499) ≠ 1 := by
+  have h499 : ((2 : ℕ) : ZMod 10979) ^ ((10979-1)/499) ≠ 1 := by
     rw [power_value 10979 2 ((10979-1)/499) 326 (by decide) (by decide)] <;> decide
   exact lucas_checked 10979 2 (power_value 10979 2 (10979-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime11 h11 (.mul prime499 h499 .one)))
 
 private theorem prime87833 : Nat.Prime 87833 := by
-  have h2 : (3 : ZMod 87833) ^ ((87833-1)/2) ≠ 1 := by
+  have h2 : ((3 : ℕ) : ZMod 87833) ^ ((87833-1)/2) ≠ 1 := by
     rw [power_value 87833 3 ((87833-1)/2) 87832 (by decide) (by decide)] <;> decide
-  have h10979 : (3 : ZMod 87833) ^ ((87833-1)/10979) ≠ 1 := by
+  have h10979 : ((3 : ℕ) : ZMod 87833) ^ ((87833-1)/10979) ≠ 1 := by
     rw [power_value 87833 3 ((87833-1)/10979) 6561 (by decide) (by decide)] <;> decide
   exact lucas_checked 87833 3 (power_value 87833 3 (87833-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime10979 h10979 .one))))
 
 private theorem prime590237761 : Nat.Prime 590237761 := by
-  have h2 : (17 : ZMod 590237761) ^ ((590237761-1)/2) ≠ 1 := by
+  have h2 : ((17 : ℕ) : ZMod 590237761) ^ ((590237761-1)/2) ≠ 1 := by
     rw [power_value 590237761 17 ((590237761-1)/2) 590237760 (by decide) (by decide)] <;> decide
-  have h3 : (17 : ZMod 590237761) ^ ((590237761-1)/3) ≠ 1 := by
+  have h3 : ((17 : ℕ) : ZMod 590237761) ^ ((590237761-1)/3) ≠ 1 := by
     rw [power_value 590237761 17 ((590237761-1)/3) 230577627 (by decide) (by decide)] <;> decide
-  have h5 : (17 : ZMod 590237761) ^ ((590237761-1)/5) ≠ 1 := by
+  have h5 : ((17 : ℕ) : ZMod 590237761) ^ ((590237761-1)/5) ≠ 1 := by
     rw [power_value 590237761 17 ((590237761-1)/5) 43891449 (by decide) (by decide)] <;> decide
-  have h7 : (17 : ZMod 590237761) ^ ((590237761-1)/7) ≠ 1 := by
+  have h7 : ((17 : ℕ) : ZMod 590237761) ^ ((590237761-1)/7) ≠ 1 := by
     rw [power_value 590237761 17 ((590237761-1)/7) 215505615 (by decide) (by decide)] <;> decide
-  have h87833 : (17 : ZMod 590237761) ^ ((590237761-1)/87833) ≠ 1 := by
+  have h87833 : ((17 : ℕ) : ZMod 590237761) ^ ((590237761-1)/87833) ≠ 1 := by
     rw [power_value 590237761 17 ((590237761-1)/87833) 62278711 (by decide) (by decide)] <;> decide
   exact lucas_checked 590237761 17 (power_value 590237761 17 (590237761-1) 1 (by decide) (by decide))
     (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime2 h2 (.mul prime3 h3 (.mul prime5 h5 (.mul prime7 h7 (.mul prime87833 h87833 .one))))))))))

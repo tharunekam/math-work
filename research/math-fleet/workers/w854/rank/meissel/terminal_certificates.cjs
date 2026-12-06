@@ -37,7 +37,7 @@ function primeText(c) {
   if(c.p===2)return "private theorem prime2 : Nat.Prime 2 := Nat.prime_two\n";
   const p=c.p,a=c.a,lines=["private theorem prime"+p+" : Nat.Prime "+p+" := by"];
   for(const {q,e,r} of c.powers){
-    lines.push("  have h"+q+" : ("+a+" : ZMod "+p+") ^ (("+p+"-1)/"+q+") ≠ 1 := by");
+    lines.push("  have h"+q+" : (("+a+" : ℕ) : ZMod "+p+") ^ (("+p+"-1)/"+q+") ≠ 1 := by");
     lines.push("    rw [power_value "+p+" "+a+" (("+p+"-1)/"+q+") "+r+" (by decide) (by decide)] <;> decide");
   }
   const chain=c.factors.reduceRight((s,q)=>"(.mul prime"+q+" h"+q+" "+s+")",".one");
