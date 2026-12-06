@@ -14,8 +14,8 @@ module=sys.argv[1] if len(sys.argv)>1 else "W51SingletonBlackRun"
 targets={
     "W51SingletonBlackRun":("W51ForcedPhysicalBlackRun","canonical-black-run",
         ["W51.SingletonBlackRun.center_clock","W51.SingletonBlackRun.center_row_after_run"]),
-    "W51ScreenedReduction":("W51WallR2Representatives","canonical-screened",
-        ["W51.ScreenedReduction.arithmetic_of_histories","W51.ScreenedReduction.root_of_histories"]),
+    "W51ScreenedReduction":("W51WallR2ClassClock","canonical-screened",
+        ["W51.ScreenedReduction.arithmetic_of_histories","W51.ScreenedReduction.root_of_histories","W51.ScreenedReduction.root_of_class_clocks"]),
     "W51ReachableReduction":("W51WallGridCertificate","canonical-reachable",
         ["W51.ReachableReduction."+n for n in ("physical_seed","no_white_tail","western_in_cover","root_of_reachable","root_of_cover","western_in_grid","root_of_grid")]),
 }

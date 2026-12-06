@@ -1,5 +1,5 @@
 import W51ReachableReduction
-import W51WallR2Representatives
+import W51WallR2ClassClock
 
 /-! Apply Hee-San's black-time reduction to the singleton after
 screening candidate observation histories by the exact persistent
@@ -33,6 +33,19 @@ theorem root_of_histories (screened : ScreenedArithmetic) :
   intro _ x _ p z positive nonzero size
   exact arithmetic_of_histories screened p z x positive nonzero size
 
+/-- Every remaining hypothesis is an eventual parity discrepancy on an
+explicit legal diagonal word. The root statement has the pinned exact
+singleton signature. -/
+theorem root_of_class_clocks
+    (test : ∀ p z : Nat, 0<p → 0<z → z<2^p → W51.WallR2ClassClock.ClassObstruction (digit p z)) :
+    type_of% @Rule30.centerColumn_not_eventually_periodic := by
+  apply root_of_histories
+  intro p z hp hz bound
+  refine ⟨0,?_⟩
+  intro u finite _
+  exact (W51.WallR2ClassClock.class_iff (digit p z)).mp (test p z hp hz bound) u finite
+
+#print axioms root_of_class_clocks
 #print axioms arithmetic_of_histories
 #print axioms root_of_histories
 end W51.ScreenedReduction
