@@ -1,0 +1,83 @@
+name: W843 cutoff 137 original Lean roots on four compact odd profiles
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-compact137.yml'
+      - 'research/math-fleet/workers/w843/finite137/check_phase.py'
+      - 'research/math-fleet/workers/w843/finite137/compact/receipts/*.json'
+permissions:
+  contents: read
+jobs:
+  select:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    outputs:
+      labels: ${{ steps.changed.outputs.labels }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/finite137/compact/receipts/
+      - id: changed
+        name: Select newly checked profiles, or all available roots after a generator change
+        run: |
+          python3 -I - <<'PY'
+          import json, os, pathlib, subprocess
+          folder = pathlib.Path("research/math-fleet/workers/w843/finite137/compact/receipts")
+          available = {p.stem for p in folder.glob("*.json")}
+          changed = subprocess.check_output(["git","diff","--name-only","HEAD^","HEAD"],text=True).splitlines()
+          all_roots = any(p.endswith("/check_phase.py") or p==".github/workflows/w843-compact137.yml" for p in changed)
+          selected = sorted(available if all_roots else {pathlib.Path(p).stem for p in changed if pathlib.Path(p).parent == folder})
+          if not selected or not set(selected) <= {"00","01","02","03"}:
+              raise ValueError("no recognized new phase")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as output:
+              print("labels="+json.dumps(selected,separators=(",",":")),file=output)
+          PY
+  kernel:
+    needs: select
+    runs-on: windows-2025
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: ${{ fromJSON(needs.select.outputs.labels) }}
+    steps:
+      - shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/finite137/check_phase.py
+            /research/math-fleet/workers/w843/finite137/witness137.json
+            /research/math-fleet/workers/w843/finite137/compact/receipts/${{ matrix.phase }}.json
+            /research/math-fleet/workers/w843/finite137/compact/profiles/${{ matrix.phase }}.json
+            /research/math-fleet/workers/w843/finite-next/WeightedCover.lean
+            /research/math-fleet/workers/w843/finite-next/check.py
+            /research/math-fleet/workers/w843/exact61/export_lean.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+      - name: Twice generate the identical phase and check every leaf and dependency-sized branch
+        shell: pwsh
+        env:
+          PROFILE: ${{ matrix.phase }}
+        run: |
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/finite137/check_phase.py $env:PROFILE
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-compact137-${{ matrix.phase }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: phase-evidence/
+          if-no-files-found: warn
