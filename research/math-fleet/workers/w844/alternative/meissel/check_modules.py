@@ -12,6 +12,7 @@ BASIC = {"propext", "Classical.choice", "Quot.sound"}
 TARGETS = {
     "BoundedMeissel": ["W844.BoundedMeissel." + name for name in
                        ("bounded_correct", "rough_count_eq_eval", "prime_count_balance")],
+    "RoughRank": ["W844.RoughRank." + name for name in ("label_iff", "rough_card", "branch")],
     "Wheel30030": [],
     "InitialRoughRows": [f"W844.BoundedMeissel.InitialRows.Endpoint{i}.rough89" for i in (1, 2)],
 }
@@ -25,7 +26,9 @@ def main():
     summary = {"source_commit": os.environ["SOURCE_COMMIT"], "formal_conjectures": os.environ["FCPIN"],
                "mathlib": os.environ["MATHPIN"], "toolchain_sha256": os.environ["LEAN_ARCHIVE_SHA"],
                "lean": subprocess.check_output(["lean", "--version"], text=True).strip(), "modules": []}
-    for module, declarations in TARGETS.items():
+    selected = sys.argv[2:] or list(TARGETS)
+    for module in selected:
+        declarations = TARGETS[module]
         source = Path(module + ".lean")
         cmd = ["lean", "-j1", "-M", "5200", "-DwarningAsError=true", "-o", module + ".olean", str(source)]
         start = time.monotonic()
@@ -43,9 +46,12 @@ def main():
             return rc
         for name in declarations:
             match = re.search(re.escape("'" + name + "'") + r" depends on axioms:\s*\[([^]]*)\]", stdout)
-            if not match:
+            if match:
+                axioms = {i.strip() for i in match[1].split(",") if i.strip()}
+            elif f"'{name}' does not depend on any axioms" in stdout:
+                axioms = set()
+            else:
                 raise ValueError(f"missing axiom report for {name}")
-            axioms = {i.strip() for i in match[1].split(",") if i.strip()}
             if not axioms <= BASIC:
                 raise ValueError(f"unexpected axioms for {name}: {sorted(axioms - BASIC)}")
             record["axioms"][name] = sorted(axioms)
