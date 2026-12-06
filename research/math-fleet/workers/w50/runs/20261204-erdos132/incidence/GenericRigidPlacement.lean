@@ -54,7 +54,8 @@ theorem small_integer_outside (F : Finset ℝ) : ∃ t : ℕ, t≤F.card ∧ (t:
   have bound := card_le_card inside
   have injective : Function.Injective (fun k : ℕ => (k:ℝ)) := by
     intro a b eq
-    exact_mod_cast eq
+    change (a : ℝ) = (b : ℝ) at eq
+    exact Nat.cast_injective eq
   rw [card_image_of_injective _ injective,card_range] at bound
   omega
 

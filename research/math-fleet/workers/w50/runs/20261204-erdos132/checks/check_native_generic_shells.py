@@ -44,6 +44,8 @@ entries=[
   "evidence:incidence/RadialShellBudget",
   "evidence:incidence/RadialShellRarity"
 ]
+if len(sys.argv) == 2:
+    entries = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 sources={}
 for spec in entries:
     checkout,relative=spec.split(":")
