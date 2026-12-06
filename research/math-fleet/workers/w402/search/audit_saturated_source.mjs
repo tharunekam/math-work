@@ -353,6 +353,7 @@ export function auditLean(source, supplied = {}) {
         vertexWork.pairwise_comparisons += ring.length * (ring.length-1) / 2;
       }
       required(ring[0]===p&&ring.at(-1)===j&&validWalk(host,[...ring,p]),"cycle edges");
+      supplied.onRing?.(i,host,p,j,ring);
       add("cycle_"+ring.length);
     }
     required(word===0n,"trailing row data");
