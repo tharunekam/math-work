@@ -67,10 +67,10 @@ theorem block_upper {width board start length word : Nat} {cap : Nat → Nat} {s
     (small : length ≤ width)
     (supported : ∀ i, start ≤ i → i < start+length → s i = true → word.testBit i = true) :
     count s start length ≤ cap (block word start length) := by
-  apply block_of_local (width := width) _ free inside small supported
-  apply oracle
-  exact Nat.lt_of_lt_of_le (Nat.mod_lt _ (Nat.pow_pos (by decide : 0 < 2) _))
-    (Nat.pow_le_pow_right Nat.zero_lt_two small)
+  have inRange : block word start length < 2^width :=
+    Nat.lt_of_lt_of_le (Nat.mod_lt _ (Nat.pow_pos (by decide : 0 < 2) _))
+      (Nat.pow_le_pow_right Nat.zero_lt_two small)
+  exact block_of_local (oracle _ inRange) free inside small supported
 
 theorem by_population {n m b : Nat} (size : count m.testBit 0 n ≤ b) : Local n m b := by
   intro s _ supported
