@@ -75,7 +75,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && !contains(github.event.head_commit.message, '[canonical-closure]') && !contains(github.event.head_commit.message, '[publish-priority]') && !contains(github.event.head_commit.message, '[private-optimal]') && !contains(github.event.head_commit.message, '[early-stock]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && !contains(github.event.head_commit.message, '[canonical-closure]') && !contains(github.event.head_commit.message, '[publish-priority]') && !contains(github.event.head_commit.message, '[private-optimal]') && !contains(github.event.head_commit.message, '[early-stock]') && !contains(github.event.head_commit.message, '[archive-proven]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -1907,4 +1907,84 @@ jobs:
         with:
           name: w406-ready-priority-${{ github.run_id }}
           path: publish-priority.json
+          if-no-files-found: warn
+
+  archive_verified_graph:
+    if: contains(github.event.head_commit.message, '[archive-proven]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+    env:
+      SRC: research/math-fleet/workers/w406/positive
+      BRANCH: research/math-fleet/w406
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: publisher
+          sparse-checkout: |
+            research/math-fleet/workers/w406/positive/integration/archive_verified_sources.py
+            research/math-fleet/workers/w406/positive/integration/receipts/registered-47608470299-1.json
+            research/math-fleet/workers/w406/positive/integration/source-bundles
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d43e1deada5af968e65c07429d9a9dfaccb30c1c
+          path: work
+          sparse-checkout: |
+            research/math-fleet/workers/w406/positive
+            research/math-fleet/workers/w406/zero/modules
+            research/math-fleet/workers/w406/zero/frontier/reflection
+            research/math-fleet/workers/w406/zero/frontier/receipts
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 65636a5254d440b7e5af90fe02a3531c0cb5b653
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w114
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 529b1226143edebb9519ae4192e35a5803e28f88
+          path: archived
+          sparse-checkout: research/math-fleet/workers/w406/positive
+          persist-credentials: false
+      - name: Rebuild the immutable source graph and verify all original kernel source digests
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp -a evidence prepared
+          W406_REFLECTION=true python3 "work/$SRC/prepare.py" prepared
+          python3 "work/$SRC/integration/stage_registered.py" work archived evidence prepared native
+          python3 "publisher/$SRC/integration/archive_verified_sources.py" "$GITHUB_WORKSPACE" \
+            "publisher/$SRC/integration/receipts/registered-47608470299-1.json" packed
+      - name: Commit the exact Lean sources and content hash to the worker branch
+        shell: bash
+        working-directory: publisher
+        run: |
+          set -euo pipefail
+          git config user.name 'math-fleet Lean source archive'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          target="$SRC/integration/source-bundles"
+          for attempt in 1 2 3 4 5; do
+            git fetch --quiet --depth=1 origin "refs/heads/$BRANCH"
+            git checkout --quiet --detach FETCH_HEAD
+            mkdir -p "$target"
+            cp ../packed/registered-sources-47608470299.* "$target/"
+            git add --force --sparse -- "$target/registered-sources-47608470299.json" "$target/registered-sources-47608470299.tar.gz"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -qm 'Erdos1052: preserve all 3,060 kernel-verified Lean source files with their exact SHA-256 checks (0 sorry)'
+            if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w406-registered-source-archive-47608470299
+          path: packed/
           if-no-files-found: warn
