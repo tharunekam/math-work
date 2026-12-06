@@ -15,4 +15,14 @@ for(const a of laws)for(const b of laws){mixedPairs++;
   if((e-h)!==W*(1-2*A)*(1-2*B)+q*(1-2*B)+t*(1-2*A))throw Error('opposite-pair independence');
   if(h<W*Math.max(0,2*A-1)*Math.max(0,2*B-1))throw Error('full lower bound');momentTests++;
  }}
-console.log(JSON.stringify({mixedPairs,momentTests},null,2));
+let conditionalMoments=0;
+for(let v=0;v<=3;v++)for(let one=0;one<=3;one++)for(let adj=0;adj<=3;adj++)
+for(let par=0;par<=3;par++)for(let triple=0;triple<=3;triple++){
+ const e=[0,0,0],masses=[0,0,0];let total=0;
+ for(let m=0;m<15;m++){const t=pc(m),w=t===0?v:t===1?one:t===3?triple:(m===3||m===12)?par:adj;
+  const u=pc(m&3);e[u]+=w*(2*((m>>2)&1)-1);masses[u]+=w;total+=w;}
+ if(!total)continue;
+ if(e[0]!==par-v||e[1]!==2*(triple-one)||e[2]!==-par)throw Error("conditional signed mean");
+ if(2*masses[1]<total-v-2*par)throw Error("singleton bundle mass");conditionalMoments++;
+}
+console.log(JSON.stringify({mixedPairs,momentTests,conditionalMoments},null,2));

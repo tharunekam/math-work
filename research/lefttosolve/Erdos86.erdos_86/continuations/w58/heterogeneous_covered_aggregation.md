@@ -32,3 +32,16 @@ The fourth-order term cancels in inclusion-exclusion for empty minus full. The f
  (1-2a)(1-2b)+q_i(1-2b)+q_j(1-2a)+O(8t),
 \]
 where the error has absolute value at most \(8t\). At output mean tending to one-half, the positive-part bound gives means tending to one-half in weighted \(L^1\). This proves both conclusions. These statements include inputs with vacancy identically zero and different column laws; they concern approximate full-square frequency and require no coupling between the source graphs themselves.
+
+
+A direct finite covariance calculation improves the modulus. Put \(s=2C-1\) and sort by \(|(A,B)|\). Given that exactly one is present, the conditional mean is unchanged by exchanging \(A,B\). The three unnormalized first moments \(\mathbb E[s;\ |(A,B)|=u]\), for \(u=0,1,2\), are respectively
+\[
+ o/2-v,\qquad (f_3-f_1)/2=(2p-1)+v,\qquad -o/2.
+\]
+The singleton-pair state has probability at least \((1-v-o)/2\). In each other state the square of its unnormalized moment divided by its probability is at most that moment's absolute value. Therefore, omitting any state of zero probability, one can use
+\[
+ \rho_\ell^2\le
+ \frac{v_\ell+o_\ell+2(2p_\ell-1+v_\ell)^2/(1-v_\ell-o_\ell)}
+ {4p_\ell(1-p_\ell)} .
+\]
+In particular \(t=O(\sqrt{\max_\ell v_\ell+1/n})\) as \(\max_\ell v_\ell+1/n\to0\), by the signed Gram bound above. This computation avoids a square-root loss from the total-variation estimate.
