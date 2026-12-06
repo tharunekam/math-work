@@ -21,7 +21,7 @@ theorem hits_card_le {α : Type*} [DecidableEq α]
     _ ≤ ∑ t ∈ fam, (caps.filter (fun q => t ⊆ q)).card := by
       apply Finset.card_biUnion_le
     _ ≤ ∑ _t ∈ fam, b := Finset.sum_le_sum h
-    _ = _ := by simp [nsmul_eq_mul]
+    _ = _ := by simp
 
 theorem cover_union_bound {α : Type*} [DecidableEq α]
     (caps links extras : Finset (Finset α))
@@ -65,5 +65,25 @@ theorem extra_budget_seven_to_nine {α : Type*} [DecidableEq α]
   have hmax : extras.card ≤ 16 := by omega
   have hsharper := hten hle
   omega
+
+/-- A joint exclusion for eleven pairs and fourteen old extras improves
+the seven/eight-defect budget by one. The joint exclusion itself is
+an explicit finite premise, not proved by this arithmetic transfer. -/
+theorem extra_budget_seven_eight_joint {α : Type*} [DecidableEq α]
+    (caps links extras : Finset (Finset α)) (d total : ℕ)
+    (hd : d ≤ 8)
+    (hcount : total + d = 52 + extras.card + links.card)
+    (hsmall : total ≤ 69)
+    (hprevious : extras.card ≤ d + 6)
+    (hcover : ∀ q ∈ caps,
+      (∃ p ∈ links, p ⊆ q) ∨ (∃ t ∈ extras, t ⊆ q))
+    (hjoint : links.card ≤ 11 → extras.card ≤ 14 →
+      ¬ (∀ q ∈ caps,
+        (∃ p ∈ links, p ⊆ q) ∨ (∃ t ∈ extras, t ⊆ q))) :
+    extras.card ≤ d + 5 := by
+  by_contra hn
+  have hl : links.card ≤ 11 := by omega
+  have he : extras.card ≤ 14 := by omega
+  exact hjoint hl he hcover
 
 end FleetHelpers.FiveCoverPGPairOverlap
