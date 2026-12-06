@@ -10,7 +10,7 @@ from unrestricted_kernel import compile_stages, environment, sha
 
 
 def main(worker, mathlib, work, manifest_name='tight-reduction.json'):
-    if manifest_name not in ('tight-reduction.json', 'growth-kernel-pilot.json'):
+    if manifest_name not in ('tight-reduction.json', 'growth-kernel-pilot.json', 'partial-order-kernel.json'):
         raise ValueError('unknown graph kernel manifest')
     data, out = work / "kernel", work / "receipts"
     data.mkdir(parents=True, exist_ok=True)
