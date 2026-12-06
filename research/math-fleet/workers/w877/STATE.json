@@ -1,0 +1,57 @@
+{
+  "worker": "w877",
+  "worker_branch": "research/math-fleet/w877",
+  "run_id": "w877-erdos159-20261206",
+  "problem_id": "Erdos159.erdos_159",
+  "url": "https://lefttosolve.com/p/Erdos159.erdos_159",
+  "generation_at_checkpoint": 7,
+  "status": "IN_PROGRESS",
+  "root_proved": false,
+  "remaining_root_goals": 1,
+  "official_checked": false,
+  "ready_for_publish": false,
+  "updated_at": "2026-12-06T22:48:54.524088+00:00",
+  "predecessor": {
+    "worker": "w41",
+    "worker_commit": "161cb79e71fd63fb864c3c93bf0600bb1512dfc4",
+    "registry_checkpoint": "1f7bfb82a03dff3b7088fd9f03f7867f47ef61ff"
+  },
+  "research_commit": "ab91f092f9591dd478c847815d6d9bd661c9dbd0",
+  "original_statement": "There are positive c and a constant C such that R(C4, K_n) ≤ C n^(2-c) for every n ≥ 1.",
+  "hand_proofs": {
+    "research/anticomplete-packing.md": "For independence number a and maximum anticomplete pentagon packing b, the order is at most 400b² + 4a(floor(sqrt(2a−1))+2).",
+    "research/near-saturated-packing.md": "For D=a−2b the order is at most 10b + max(64D²,11a b^(1/3) D^(2/3)). An unresolved near-quadratic family must have both b and D equal to a^(1−o(1)).",
+    "research/local-lemma-base.md": "A local-lemma base and the W41 lift give connected examples of order N, with alpha of order N^(3/4) log N, degree of order N^(1/4), and polynomially many anticomplete pentagons whose deletion preserves alpha.",
+    "research/packing-obstruction.md": "Maximum independent sets of the intact projective-plane lift are indexed by independent subsets of C5. Arbitrary deletions of point vertices remove exactly the choices using hit layers."
+  },
+  "finite_verification": {
+    "command": "python3 -I verify_plane.py",
+    "source": "research/verify_plane.py",
+    "receipt": "research/plane-replay.txt",
+    "source_sha256": "b9cb5e745de17b645cb388fb2b412767dad68eb2685536895954961f3164d5ac",
+    "orders": [
+      2,
+      3,
+      5
+    ],
+    "matching_certificates": 1179,
+    "result": "PASS"
+  },
+  "lean": {
+    "pinned_upstream": "759dc04327bb6070792d5a507e4486d543b44071",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "combined_checker_commit": "1c3dce04e42e42b5f23777c06cb49ef47541f184",
+    "combined_run": "https://github.com/tharunekam/math-work/actions/runs/47712148883",
+    "first_run": "https://github.com/tharunekam/math-work/actions/runs/47710444245",
+    "status_at_checkpoint": "queued",
+    "module_scope": {
+      "PentagonCorona": "Pendant-edge construction, independence number and classification of four- and five-cycles.",
+      "PackingLemmas": "Induced packing remainder, maximality characterization and strict Hall layer comparison.",
+      "Erdos159DegreeRescale": "From the explicit R2.H1 hypothesis to the original root via a degree rescaling. The hypothesis remains open."
+    }
+  },
+  "next_obligation": "Derive a uniform order bound with exponent below two for triangle-free, C4-free graphs with no independent n-set. Rescaling R2.H1 imposes no additional restriction. Account for the regime in which b and a−2b are both comparable to a. Replay any compiler diagnostics on these exact files before describing them as verified.",
+  "prior_submission_cleanup": "Both December 6 upstream merges #179759 and #180582 were already reconciled in math-work main commit ef791dfd84f8dd144ca50fdada8c515cfacf2455."
+}
