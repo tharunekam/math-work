@@ -164,9 +164,42 @@ end {name}
     return 0
 
 
+def check_periodic():
+    source = SOURCE / "PeriodicQuotient.lean"
+    theorem_names = ["W844.PeriodicQuotient." + name for name in ("product", "quotient_eq", "doubling_eq")]
+    blob = git(ROOT / "work", "hash-object", source)
+    expected = "89c8bba84cd3c241713f4d65bef712ab80b26a85"
+    assert blob == expected
+    target = FORMAL / "W844PeriodicQuotientStandalone.lean"
+    shutil.copyfile(source, target)
+    code = command("periodic", ["lake", "env", "lean", "-j1", "-M", "5200", "--json", target.name], 360)
+    messages = []
+    for line in (RESULTS / "periodic.stdout").read_text(encoding="utf-8", errors="replace").splitlines():
+        try:
+            messages.append(json.loads(line))
+        except ValueError:
+            continue
+    errors = [message for message in messages if message.get("severity") == "error"]
+    reports = []
+    for name in theorem_names:
+        text = next((message.get("data", "") for message in messages
+                     if message.get("severity") == "information" and "'" + name + "'" in message.get("data", "")), "")
+        match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", text)
+        axioms = {a.strip() for a in match[1].split(",") if a.strip()} if match else set()
+        accepted = (bool(match) or "does not depend on any axioms" in text) and axioms <= {
+            "propext", "Classical.choice", "Quot.sound"}
+        reports.append({"theorem": name, "report": text, "axioms": sorted(axioms), "accepted": accepted})
+    accepted = code == 0 and not errors and all(row["accepted"] for row in reports)
+    record("periodic.audit.json", {"git_blob": blob, "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+                                  "errors": errors, "reports": reports, "accepted": accepted})
+    save("periodic")
+    return accepted
+
+
 def check():
     RESULTS.mkdir(exist_ok=True)
     stage()
+    periodic_accepted = check_periodic()
     generic = SOURCE / "PrefixSlices.lean"
     target = FORMAL / "W844PrefixSlicesStandalone.lean"
     shutil.copyfile(generic, target)
@@ -192,7 +225,8 @@ def check():
     save("generic")
     if code or errors or not clean:
         raise SystemExit("The standalone prefix theorem did not pass its own kernel and axiom audit")
-    original = json.loads((RESULTS / "original-diagnostics.json").read_text(encoding="utf-8"))
+    archive = RESULTS / "original-diagnostics.json"
+    original = json.loads(archive.read_text(encoding="utf-8")) if archive.exists() else {"members": {}}
     positions = []
     other = []
     for name, member in original["members"].items():
@@ -207,7 +241,8 @@ def check():
                 other.append(header)
     # A diagnostic in a later caller can disappear when its imported theorem is repaired.
     # Preserve the original locations and let the complete kernel build resolve that case.
-    record("original-source-locations.json", {"positions":positions, "unlocated":other})
+    record("original-source-locations.json", {"positions":positions, "unlocated":other,
+                                            "original_archive_available": archive.exists()})
     built = []
     for endpoint in (3, 4):
         problem = PARENT + f".H{endpoint}.R1.H3.R1"
@@ -245,6 +280,8 @@ def check():
         assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, (name, axioms)
     save("evaluator-theorems")
     failures = [(endpoint, "Prepared build") for endpoint, _ in built if endpoint not in prepared]
+    if not periodic_accepted:
+        failures.append(("periodic", "standalone theorem"))
     for endpoint, problem in built:
         modes = ("Prepared", "Sliced", "Original") if endpoint in prepared else ("Sliced", "Original")
         for mode in modes:

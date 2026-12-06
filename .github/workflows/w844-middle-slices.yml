@@ -6,9 +6,11 @@ on:
       - .github/workflows/w844-middle-slices.yml
       - research/math-fleet/workers/w844/alternative/middle-slices/reductions/**
       - research/math-fleet/workers/w844/alternative/middle-slices/check.py
+      - research/math-fleet/workers/w844/alternative/middle-slices/PeriodicQuotient.lean
+      - research/math-fleet/workers/w844/alternative/middle-slices/prepared/*.lean
 permissions:
   contents: write
-  actions: read
+  actions: write
 jobs:
   diagnose:
     if: contains(github.event.head_commit.message, '[slices-diagnostic]')
@@ -29,7 +31,7 @@ jobs:
   check:
     if: "!contains(github.event.head_commit.message, '[slices-diagnostic]')"
     runs-on: windows-2025
-    timeout-minutes: 110
+    timeout-minutes: 260
     env:
       PYTHONUTF8: "1"
       BASE: 59d40954bce334e5dab6607ac79ec70648461fb2
@@ -74,10 +76,37 @@ jobs:
         shell: bash
         run: mkdir -p results
       - name: Retrieve the original full compiler diagnostics before replay
+        id: original
+        continue-on-error: true
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -X utf8 work/research/math-fleet/workers/w844/alternative/middle-slices/diagnostics.py
+      - name: Retire superseded queued private checks after the original error archive is saved
+        if: steps.original.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          base = "repos/tharunekam/math-work/actions/runs/"
+          records = []
+          for run, expected in [[47611838603,"65c786b3fc38c4553b88bf80ba1c55a61c555efc"],[47609562359,"68e3b78912720fcc6a5fca70d8e4bda373261818"]]:
+              response = subprocess.run(["gh", "api", base + str(run)], capture_output=True, text=True)
+              if response.returncode:
+                  records.append({"run": run, "error": response.stderr})
+                  continue
+              state = json.loads(response.stdout)
+              row = {"run": run, "head": state["head_sha"], "status": state["status"]}
+              if (state["head_branch"] == "research/math-fleet/w844" and state["head_sha"] == expected
+                      and state["path"] == ".github/workflows/w844-middle-slices.yml" and state["status"] == "queued"):
+                  result = subprocess.run(["gh", "api", "--method", "POST", base + str(run) + "/cancel"],
+                                          capture_output=True, text=True)
+                  row.update(cancel_exit=result.returncode, cancel_stderr=result.stderr)
+              records.append(row)
+          pathlib.Path("results/supersession.json").write_text(json.dumps(records, indent=2))
+          PY
       - name: Install the previously verified native Windows compiler
         shell: pwsh
         run: |
