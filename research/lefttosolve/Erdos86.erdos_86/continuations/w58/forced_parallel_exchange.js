@@ -340,5 +340,59 @@ function quadraticTranslationChecks(n) {
   return {n,sources,maps,children,multiplicities,pairBudgets,strictDrops};
 }
 
+
+function sharpMixedPairCheck() {
+  const n=11, vertices=1<<n;
+  function kept(x,i) {
+    const b=k=>(x>>k)&1;
+    if(i===0) return (b(2)&b(1))^(b(3)&b(4));
+    if(i===1) return (b(5)&b(6))^(b(7)&b(8))^(b(9)&b(10))^(b(3)&b(0))^b(2);
+    return bitcount(x&~(1<<i))&1;
+  }
+  let faces=0, markedFaces=0, markedVacancies=0;
+  const retained=[0,0];
+  for(let x=0;x<vertices;x++) {
+    for(let i=0;i<2;i++) if(!(x&(1<<i))) retained[i]+=kept(x,i);
+    for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) {
+      if(x&((1<<i)|(1<<j))) continue;
+      const edges=kept(x,i)+kept(x^(1<<j),i)+kept(x,j)+kept(x^(1<<i),j);
+      assert(edges<4,'sharp mixed witness square');
+      faces++;
+      if(i===0&&j===1){markedFaces++; if(!edges)markedVacancies++;}
+    }
+  }
+  assert(retained[0]*8===3*vertices/2&&retained[1]*2===vertices/2,'marked densities');
+  assert(64*markedVacancies===9*markedFaces,'sharp mixed pair vacancy');
+  return {dimension:n,faces,markedFaces,markedVacancies,retained};
+}
+
+
+function subhalfSlotChecks() {
+  let tables=0,offsetPairs=0,childFaces=0;
+  for(let q=1;q<=8;q++) {
+    const countOptions=Array.from({length:1+Math.floor(q/2)},(_,i)=>i);
+    for(const a of countOptions)for(const b of countOptions)
+    for(const c of countOptions)for(const d of countOptions) {
+      let vacant=0;
+      for(let i=0;i<q;i++)for(let j=0;j<q;j++) {
+        const sideCounts=[0,0,0,0];
+        for(let w=0;w<q;w++) {
+          const x=(w+i)%q,y=(w+j)%q;
+          const flags=[x<a,x>=q-b,y<c,y>=q-d];
+          assert(!(flags[0]&&flags[1])&&!(flags[2]&&flags[3]),'parallel disjointness');
+          flags.forEach((f,k)=>{sideCounts[k]+=Number(f);});
+          if(!flags.some(Boolean))vacant++;
+          childFaces++;
+        }
+        assert(sideCounts.every((z,k)=>z===[a,b,c,d][k]),'schedule multiplicity');
+        offsetPairs++;
+      }
+      assert(vacant===q*(q-a-b)*(q-c-d),'product vacancy expectation');
+      tables++;
+    }
+  }
+  return {tables,offsetPairs,childFaces};
+}
+
 console.log(JSON.stringify({format:'forced-parallel-exchange-v1',
-  cases:[census(2),census(3),census(4,[fullThreeSeed()])],complementaryColorings:[complementaryCutCensus(2),complementaryCutCensus(3)],faceOverlap:faceOverlapChecks(),manyCopyAllocation:growingCopyChecks(),quadraticTranslations:[quadraticTranslationChecks(2),quadraticTranslationChecks(3)]},null,2));
+  cases:[census(2),census(3),census(4,[fullThreeSeed()])],complementaryColorings:[complementaryCutCensus(2),complementaryCutCensus(3)],faceOverlap:faceOverlapChecks(),manyCopyAllocation:growingCopyChecks(),quadraticTranslations:[quadraticTranslationChecks(2),quadraticTranslationChecks(3)],sharpMixedPair:sharpMixedPairCheck(),subhalfSlots:subhalfSlotChecks()},null,2));
