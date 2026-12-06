@@ -43,6 +43,11 @@ def write_json(path, value):
 def selected_sources(workspace, mode):
     if mode == "compact":
         return [(workspace / "candidate", "compact-release", "proofs/" + ROOT_ID + ".lean")]
+    if mode == "finite47":
+        return [
+            (workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
+            (workspace / "work", "fallback", "proofs/" + FIRST + ".H1.lean"),
+        ]
     chain = [
         (workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
         (workspace / "work", "prime47", "reductions/" + SECOND + ".lean"),
@@ -59,7 +64,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "prime61", *ARM_BLOBS}:
+    if mode not in {"compact", "finite47", "prime61", *ARM_BLOBS}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -97,7 +102,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode != "compact":
+    if mode not in {"compact", "finite47"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         subprocess.run([
             "node", str(generator / "render.mjs"),
@@ -119,6 +124,12 @@ def stage(workspace):
                 COMPACT_REVISION, COMPACT_BLOB, COMPACT_SHA256, 522161
             ):
                 raise ValueError("the original complete candidate bytes differ")
+        if mode == "finite47" and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != (
+                "753f1d4c1769da80f90be679dff6c87f8c133cd5",
+                "57bc6fe34b7d02f2b189bc4ea370011fc2a1899f7a2542ef95f9bfa3546be5f1", 493302,
+            ):
+                raise ValueError("The full direct finite-47 source differs")
         if name == "reductions/" + THIRD + ".lean" and generated.read_bytes() != data:
             raise ValueError("prime61 renderer and submitted source differ")
         if mode in ARM_BLOBS and name.startswith("proofs/"):
