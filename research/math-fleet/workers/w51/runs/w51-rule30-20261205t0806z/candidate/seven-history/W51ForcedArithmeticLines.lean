@@ -47,7 +47,7 @@ def total (f : Nat → Nat) : Nat → Nat
   | 0 => 0
   | k+1 => total f k+f k
 
-private theorem total_add (f : Nat → Nat) (b k : Nat) :
+theorem total_add (f : Nat → Nat) (b k : Nat) :
     total f (b+k)=total f b+total (fun i => f (b+i)) k := by
   induction k with
   | zero => simp [total]
@@ -55,7 +55,7 @@ private theorem total_add (f : Nat → Nat) (b k : Nat) :
     change total f (b+k)+f (b+k)=total f b+(total (fun i => f (b+i)) k+f (b+k))
     rw [ih,Nat.add_assoc]
 
-private theorem total_pairs (f g v : Nat → Nat) (b k : Nat)
+theorem total_pairs (f g v : Nat → Nat) (b k : Nat)
     (eq : ∀ i, i<k → f i+g i=b*v i) :
     total f k+total g k=b*total v k := by
   induction k with
@@ -168,6 +168,8 @@ theorem uniform_fraction (w : Nat → Bool) (p a e m h : Nat) (positive : 0<p)
   exact W51.ForcedDensity.fraction_bound (fun t => w (e+t)) p positive shifted
     ⟨s+e*p-e,again⟩ h
 
+#print axioms total_add
+#print axioms total_pairs
 #print axioms first_on_line
 #print axioms keep_true_iff
 #print axioms uniform_fraction
