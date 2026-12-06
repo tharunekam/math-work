@@ -40,7 +40,7 @@ theorem transported (w : ℕ) (σ : Equiv.Perm Vertex) (e : Edge) :
     simp only [edge, dif_neg h, code, colour, Erdos132.ThirteenCuts.colour,
       min_eq_right h', max_eq_left h']
 
-theorem matches {w r : ℕ} {c : Certificate} (h : Checked w r c) :
+theorem «matches» {w r : ℕ} {c : Certificate} (h : Checked w r c) :
     Matches r w (permutation h) := by
   have digit (e : Edge) : code w (edge (permutation h) e) = label c (code r e) := by
     rw [transported]
@@ -61,7 +61,7 @@ theorem measured_representative {w : ℕ} (covered : Covered w) (f : Vertex ↪ 
       ∀ e g : Edge, code (representative i) e = code (representative i) g ↔
         radius (σ.toEmbedding.trans f) e = radius (σ.toEmbedding.trans f) g := by
   obtain ⟨i,c,h⟩ := covered
-  exact ⟨i,permutation h,matches h,Erdos132.ReindexedPattern.reindexed _ (matches h) f physical⟩
+  exact ⟨i,permutation h,«matches» h,Erdos132.ReindexedPattern.reindexed _ («matches» h) f physical⟩
 
 end Erdos132.ThirteenWordOrbit
 #print axioms Erdos132.ThirteenWordOrbit.matches

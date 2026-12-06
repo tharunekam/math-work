@@ -14,7 +14,7 @@ theorem collision_degree (u v : Plane) : (law u-law v).natDegree ≤ 2 := by
   have a : (2:ℕ) ≠ i := by omega
   have b : (1:ℕ) ≠ i := by omega
   have c : (0:ℕ) ≠ i := by omega
-  simp [law,coeff_sub,coeff_add,coeff_monomial,a,b,c]
+  simp only [law,coeff_sub,coeff_add,coeff_monomial,if_neg a,if_neg b,if_neg c,add_zero,sub_self]
 
 theorem exclusion_degree (u : Plane) (c : ℝ) : (law u-C c).natDegree ≤ 4 := by
   rw [natDegree_le_iff_coeff_eq_zero]
@@ -24,7 +24,7 @@ theorem exclusion_degree (u : Plane) (c : ℝ) : (law u-C c).natDegree ≤ 4 := 
   have e : (1:ℕ) ≠ i := by omega
   have f : (0:ℕ) ≠ i := by omega
   have g : i ≠ 0 := by omega
-  simp [law,coeff_sub,coeff_add,coeff_monomial,coeff_C,a,b,e,f,g]
+  simp only [law,coeff_sub,coeff_add,coeff_monomial,coeff_C,if_neg a,if_neg b,if_neg e,if_neg f,if_neg g,add_zero,sub_zero]
 
 private theorem roots_le (p : ℝ[X]) : p.roots.toFinset.card ≤ p.natDegree :=
   (Multiset.toFinset_card_le _).trans (Polynomial.card_roots' p)

@@ -19,12 +19,12 @@ floor(m/2) distances, including the single possible antipodal chord. -/
 theorem inner_spectrum_twice (m : ℕ) [NeZero m] (c a : ℂ) (ha : a ≠ 0) :
     2*(spectrum (polygon m c a ha)).card ≤ m := by
   classical
-  have sub : spectrum (polygon m c a ha) ⊆ (offsets m).image (fun p => chord a (p : ℂˣ)) := by
+  have sub : spectrum (polygon m c a ha) ⊆ (offsets m).image (fun p : rootsOfUnity m ℂ => chord a p.val) := by
     intro d hd
     obtain ⟨p,hp,eq⟩ := mem_image.mp (Erdos132.RegularRingCoordinates.internal_spectrum_subset m c a ha hd)
     exact mem_image.mpr ⟨p,mem_erase.mpr ⟨(mem_erase.mp hp).1,mem_univ _⟩,eq⟩
   apply (Nat.mul_le_mul_left 2 (card_le_card sub)).trans
-  exact Erdos132.RingChordSpectrum.twice_card (chord a) (fun p _ =>
+  exact Erdos132.RingChordSpectrum.twice_card (m:=m) (chord a) (fun p _ =>
     Erdos132.RegularRingCoordinates.chord_inverse a
       (Complex.norm_eq_one_of_mem_rootsOfUnity p.property))
 
