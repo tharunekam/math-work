@@ -1,0 +1,41 @@
+{
+  "kernel_status": "pending original hosted checker",
+  "listed_singleton_center_closed": false,
+  "independent_experiment": {
+    "initial_rows": 384,
+    "edge_values": 17664,
+    "exterior_values": 88320,
+    "site_window_pairs": 722304,
+    "center_defects": 550557,
+    "masked_east_defects": 171747,
+    "largest_observed_first_witness": 15,
+    "sharp_radius_witnesses": 21260
+  },
+  "command": "node audit_left_edge_periods.mjs",
+  "experiment_scope": "Local moving-edge prediction, exterior whiteness and masked pair discrepancies for 384 finite or right-infinite periodic-tail initial configurations. The experiment does not test the universal period implication.",
+  "source_sha256": {
+    "W51ForcedEcho": "e43126ae0a27b335c50bf4046294a1a486e8f07329232a7a4fec11aec7e376b7",
+    "W51WhitePhaseCount": "d897aae289661e3d696a320e8dd805ff6bc54b58d90d0c843d106db30bf61a19",
+    "W51LeftEdgePeriods": "ce586d2bdf736a85d306291525c5d892ee2f09dd0f953c11be76790ecfacd9dd",
+    "audit": "55d307ced275434bed613a5c9dfd5d822b91bb7c5e549feaf63a4f567e73dbf6"
+  },
+  "prior_art": {
+    "repository": "WolframInstitute/Rule30PrizeKit",
+    "commit": "7523eff8b196afe2895f45ec5182b4565d6db7f0",
+    "modules": [
+      {
+        "module": "Rule30FiniteMaskedJen",
+        "git_blob": "a1582ae76f083f9c54996f25f68ba77e6207e47c"
+      },
+      {
+        "module": "Rule30FiniteBlackRuns",
+        "git_blob": "718a2b74665fb652b3f83b60fd602b7df390da1b"
+      },
+      {
+        "module": "Rule30SparseWhitePeriods",
+        "git_blob": "51a2cdb58f3af4e3e864a81e803c7e029f9c76c9"
+      }
+    ],
+    "comparison": "Rule30FiniteMaskedJen proves masked Jen and its finite interior-window argument at all columns for every initial row with a leftmost black cell. Rule30FiniteBlackRuns already transfers black-run obstructions to those same configurations. Rule30SparseWhitePeriods supplies the all-k backward scan with the 7j+2 cost for the singleton center. This proof uses that scan at every fixed site with W51's 7j-floor(j/5)+2 certificate."
+  }
+}

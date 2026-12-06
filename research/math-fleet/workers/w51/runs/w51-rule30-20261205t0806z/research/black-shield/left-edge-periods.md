@@ -1,0 +1,7 @@
+# Sparse-white periods at arbitrary sites
+
+Let an initial Rule 30 row have its first black cell at an integer position b. The entire row to the east may be arbitrary. At any fixed site c, suppose the observations are periodic from time T with positive period P, and let k be the number of white observations in one period. The sharp-envelope corollary gives P ≤ G(k), where G(0)=0 and G(k+1)=G(k)+7j−⌊j/5⌋+2 for j=⌊G(k)/4⌋+1. In particular, 10^k (17 P+96) ≤ 96·27^k.
+
+The left edge moves west one cell per step. For two times T<U, put D=|c−b+U|. Either the central observations differ by relative tick D inclusive, or the right observations disagree at a white central phase strictly before D. The interior-window reconstruction and its masked Jen implication are established in the sponsor’s Rule30FiniteMaskedJen, following E. Jen, *J. Stat. Phys.* 43 (1986), 219–242. The case where the later edge has yet to reach the observer uses its first arrival directly. Rule30FiniteBlackRuns already transfers black-run exclusions to arbitrary sites in this class of initial rows. The backward count follows Rule30SparseWhitePeriods. The changed quantitative input is the 262,144-state certified shield with cost 7j−⌊j/5⌋+2.
+
+The numerical replay covered 722,304 site/window pairs. It tested the finite discrepancy and moving-edge claims. The precise source and comparisons are in the accompanying JSON. This package is staged for ordinary Lean kernel checking and leaves the listed singleton-center conjecture open.

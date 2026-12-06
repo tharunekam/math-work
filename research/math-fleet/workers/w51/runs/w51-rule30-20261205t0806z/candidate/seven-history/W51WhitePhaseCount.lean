@@ -71,12 +71,11 @@ theorem different_white (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide 
     · intro t ht
       exact clock t (by omega)
 
-private theorem uncovered (cost : Nat → Nat) (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide (i=0))
-    (update : Evolves s) (T P : Nat) (positive : 0<P)
-    (clock : ∀ t, T≤t → s (t+P) 0=s t 0) (agreement : RunAgreement s cost) :
+private theorem uncovered (cost : Nat → Nat) (s : Nat → Int → Bool) (T P : Nat)
+    (clock : ∀ t, T≤t → s (t+P) 0=s t 0)
+    (found : ∃ v, T+P≤v ∧ s v 0=false ∧ s (v+P) 1≠s v 1) (agreement : RunAgreement s cost) :
     ∃ v, T+P≤v ∧ s v 0=false ∧ ∀ a r j, T≤a → EndRun s a r 0 →
       cost j≤r → a+r≤v → a+r+4*j≤v := by
-  have found := different_white s start update T P positive clock
   obtain ⟨v,late,white,miss⟩ := found
   refine ⟨v,late,white,?_⟩
   intro a r j beginning source ready after
@@ -140,12 +139,11 @@ private theorem scan (cost : Nat → Nat) (mono : ∀ a b, a≤b → cost a≤co
           exact color
         · exact black t (by omega) hi
 
-theorem period_le_span (cost : Nat → Nat) (mono : ∀ a b, a≤b → cost a≤cost b)
-    (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide (i=0))
-    (update : Evolves s) (T P : Nat) (positive : 0<P)
-    (clock : ∀ t, T≤t → s (t+P) 0=s t 0) (agreement : RunAgreement s cost) :
+theorem period_le_of_defect (cost : Nat → Nat) (mono : ∀ a b, a≤b → cost a≤cost b)
+    (s : Nat → Int → Bool) (T P : Nat) (clock : ∀ t, T≤t → s (t+P) 0=s t 0)
+    (found : ∃ v, T+P≤v ∧ s v 0=false ∧ s (v+P) 1≠s v 1) (agreement : RunAgreement s cost) :
     P≤spanWith cost (count (fun t => s t 0) T P) := by
-  obtain ⟨v,late,white,free⟩ := uncovered cost s start update T P positive clock agreement
+  obtain ⟨v,late,white,free⟩ := uncovered cost s T P clock found agreement
   have prev := clock (v-P) (by omega)
   rw [show v-P+P=v by omega,white] at prev
   obtain ⟨l,inside,bound,_,black⟩ := scan cost mono s T v white free P (by omega)
@@ -158,6 +156,14 @@ theorem period_le_span (cost : Nat → Nat) (mono : ∀ a b, a≤b → cost a≤
     rw [←prev] at hit
     contradiction
 
+theorem period_le_span (cost : Nat → Nat) (mono : ∀ a b, a≤b → cost a≤cost b)
+    (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide (i=0))
+    (update : Evolves s) (T P : Nat) (positive : 0<P)
+    (clock : ∀ t, T≤t → s (t+P) 0=s t 0) (agreement : RunAgreement s cost) :
+    P≤spanWith cost (count (fun t => s t 0) T P) :=
+  period_le_of_defect cost mono s T P clock (different_white s start update T P positive clock) agreement
+
+#print axioms period_le_of_defect
 #print axioms count_period
 #print axioms different_white
 #print axioms period_le_span

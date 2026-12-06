@@ -116,36 +116,35 @@ theorem masked_readout {w v X Y} (ex : Evolves w X) (ey : Evolves v Y) (T U D : 
   | true => rfl
   | false => rw [input i hi atBoundary]
 
-private theorem left_geometry (s : Nat → Int → Bool) (update : W51.SevenHistory.Evolves s)
-    (start : ∀ x, s 0 x=decide (x=0)) (t : Nat) :
-    s t (-(t:Int))=true ∧ ∀ x, x < -(t:Int) → s t x=false := by
+def LeftEdge (s : Nat → Int → Bool) (time : Nat) (b : Int) : Prop :=
+  s time b=true ∧ ∀ x, x<b → s time x=false
+
+/-- Rule 30 transports the first black cell west at speed one. -/
+theorem moving_edge {s : Nat → Int → Bool} (update : W51.SevenHistory.Evolves s) (b : Int)
+    (initial : LeftEdge s 0 b) (t : Nat) : LeftEdge s t (b-(t:Int)) := by
   induction t with
-  | zero =>
-    constructor
-    · simpa using start 0
-    · intro x hx
-      rw [start]
-      exact decide_eq_false (by omega)
+  | zero => simpa [LeftEdge] using initial
   | succ t ih =>
     constructor
     · rw [update,ih.2 _ (by omega),ih.2 _ (by omega),
-        show -((t+1:Nat):Int)+1=-(t:Int) by omega,ih.1]
+        show b-((t+1:Nat):Int)+1=b-(t:Int) by omega,ih.1]
       rfl
-    · intro x hx
+    · intro x left
       rw [update,ih.2 _ (by omega),ih.2 _ (by omega),ih.2 _ (by omega)]
       rfl
 
-/-- At an arbitrary integral location c, only eastern observations at
-white central phases are needed. The radius |c+U| covers both a tip
-west of c and a later observation whose left edge has yet to arrive.
-The case c=0 is precisely the bound in upstream R1 maskedDefect. -/
-theorem singleton_masked_pair (s : Nat → Int → Bool) (update : W51.SevenHistory.Evolves s)
-    (start : ∀ x, s 0 x=decide (x=0)) (c : Int) (T U : Nat) (later : T<U) :
-    (∃ i, i<(c+(U:Int)).natAbs ∧ s (T+i) c=false ∧ s (T+i) (c+1)≠s (U+i) (c+1)) ∨
-      ∃ i, i≤(c+(U:Int)).natAbs ∧ s (T+i) c≠s (U+i) c := by
-  let D := (c+(U:Int)).natAbs
-  by_cases inside : 0≤c+(U:Int)
-  · have right : (D:Int)=c+(U:Int) := Int.natAbs_of_nonneg inside
+/-- Finite masked Jen at any cut of an initially left-bounded row.
+When the later tip is west of the observation, the paired readout
+bound is the distance to that tip. Before the later tip arrives, its
+first arrival supplies a direct central discrepancy. The finite
+reconstruction argument is the sponsor's Rule30FiniteMaskedJen. -/
+theorem left_edge_masked_pair (s : Nat → Int → Bool) (update : W51.SevenHistory.Evolves s)
+    (b c : Int) (initial : LeftEdge s 0 b) (T U : Nat) (later : T<U) :
+    (∃ i, i<(c-b+(U:Int)).natAbs ∧ s (T+i) c=false ∧ s (T+i) (c+1)≠s (U+i) (c+1)) ∨
+      ∃ i, i≤(c-b+(U:Int)).natAbs ∧ s (T+i) c≠s (U+i) c := by
+  let D := (c-b+(U:Int)).natAbs
+  by_cases inside : 0≤c-b+(U:Int)
+  · have right : (D:Int)=c-b+(U:Int) := Int.natAbs_of_nonneg inside
     classical
     apply Classical.byContradiction
     intro no
@@ -161,16 +160,29 @@ theorem singleton_masked_pair (s : Nat → Int → Bool) (update : W51.SevenHist
       simpa using output i hi
     have tip := masked_readout (cut s update c) (cut s update c) T U D inp out D (Nat.le_refl _)
     change s T (c-(D:Int))=s U (c-(D:Int)) at tip
-    rw [show c-(D:Int)=-(U:Int) by omega,
-      (left_geometry s update start T).2 _ (by omega),(left_geometry s update start U).1] at tip
+    rw [show c-(D:Int)=b-(U:Int) by omega,
+      (moving_edge update b initial T).2 _ (by omega),(moving_edge update b initial U).1] at tip
     exact Bool.noConfusion tip
-  · have west : (D:Int)=-(c+(U:Int)) := Int.ofNat_natAbs_of_nonpos (by omega)
-    have atEdge : c=-((U+D:Nat):Int) := by omega
+  · have west : (D:Int)=-(c-b+(U:Int)) := Int.ofNat_natAbs_of_nonpos (by omega)
+    have atEdge : c=b-((U+D:Nat):Int) := by omega
     refine Or.inr ⟨D,Nat.le_refl _,?_⟩
-    have white := (left_geometry s update start (T+D)).2 c (by omega)
-    have black : s (U+D) c=true := by rw [atEdge]; exact (left_geometry s update start (U+D)).1
+    have white := (moving_edge update b initial (T+D)).2 c (by omega)
+    have black : s (U+D) c=true := by rw [atEdge]; exact (moving_edge update b initial (U+D)).1
     rw [white,black]
     decide
+
+
+/-- The singleton specialization of the left-edge discrepancy estimate. -/
+theorem singleton_masked_pair (s : Nat → Int → Bool) (update : W51.SevenHistory.Evolves s)
+    (start : ∀ x, s 0 x=decide (x=0)) (c : Int) (T U : Nat) (later : T<U) :
+    (∃ i, i<(c+(U:Int)).natAbs ∧ s (T+i) c=false ∧ s (T+i) (c+1)≠s (U+i) (c+1)) ∨
+      ∃ i, i≤(c+(U:Int)).natAbs ∧ s (T+i) c≠s (U+i) c := by
+  have edge : LeftEdge s 0 0 := by
+    refine ⟨by simpa using start 0,?_⟩
+    intro x hx
+    rw [start]
+    exact decide_eq_false (by omega)
+  simpa using left_edge_masked_pair s update 0 c edge T U later
 
 /-- For a positive finite seed, two parity windows starting at T<U
 disagree by relative tick log₂(n)+U. -/
@@ -228,6 +240,8 @@ theorem sharp_at_one (k : Nat) :
   rw [show 2*k+2=1+(2*k+1) by omega,←same]
   exact first.1 _ (by omega)
 
+#print axioms moving_edge
+#print axioms left_edge_masked_pair
 #print axioms finite_readout
 #print axioms advancing_edge
 #print axioms pair_defect
