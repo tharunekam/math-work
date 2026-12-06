@@ -1,0 +1,37 @@
+{
+  "scope": "The standalone disjoint prefix-count identity for all masks, lengths and term lists",
+  "run": 47611838603,
+  "job": 145963046549,
+  "original_receipt": "97be546b2c39f90ae4567994245d3dc602c116e7",
+  "original_source": {
+    "git_blob": "504dea5f2724e77ddf1897d7ac5c926f2c64d7a5",
+    "sha256": "621683ffe4ce38e67be1850c8138437b4e1f8d569884f0939bc15c78cccbc243"
+  },
+  "result": {
+    "exit": 0,
+    "elapsed_seconds": 20.187
+  },
+  "audit": {
+    "theorem": "W844.PrefixSlices.weighted_correct",
+    "axioms": "'W844.PrefixSlices.weighted_correct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "errors": [],
+    "accepted": true
+  },
+  "stderr": "",
+  "warnings": [
+    {
+      "line": 21,
+      "column": 75,
+      "kind": "linter.unreachableTactic",
+      "message": "this tactic is never executed"
+    },
+    {
+      "line": 21,
+      "column": 75,
+      "kind": "linter.unusedTactic",
+      "message": "Unused tactic linter: `simp [Nat.add_comm]` does nothing"
+    }
+  ],
+  "change": "Lean confirms the second tactic on line 21 is never executed; remove it in the standalone source and both private endpoint copies. The accepting proof term uses only the first simp. Full registered middle reductions and their interval proofs remain under their stock checks.",
+  "first_diagnostics": "53f9166f6ab809a5bfad3c4f69c18a213acb9fec"
+}

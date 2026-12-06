@@ -18,7 +18,7 @@ def rank (mask length : ℕ) : ℕ :=
 
 theorem rank_add (mask start width : ℕ) :
     rank mask (start + width) = rank mask start + rank (mask >>> start) width := by
-  simp only [rank, card_filter, sum_range_add, Nat.testBit_shiftRight] <;> simp [Nat.add_comm]
+  simp only [rank, card_filter, sum_range_add, Nat.testBit_shiftRight]
 
 section
 
