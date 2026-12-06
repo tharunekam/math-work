@@ -1,4 +1,7 @@
 """Read both official priority services for each published fleet intake and compare signed envelopes."""
+import base64
+import hashlib
+import tempfile
 import datetime
 import json
 from pathlib import Path
@@ -30,6 +33,30 @@ def get(path, **query):
             if attempt == 2:
                 raise
             time.sleep(2 ** attempt)
+
+
+def authenticate_owner(batch, prior):
+    key = prior['public_signing_key']
+    fingerprint = 'SHA256:' + base64.b64encode(hashlib.sha256(base64.b64decode(key.split()[1], validate=True)).digest()).decode().rstrip('=')
+    assert fingerprint == prior['ssh_key_fingerprint'] == 'SHA256:BPZ5tShDqMW9LvLWz0IW851Kb0ov3jOdU8JFh5Et+Mc'
+    assert batch['handle'] == 'tharunekam' and batch['accepted'] == len(batch['receipts'])
+    with tempfile.TemporaryDirectory() as directory:
+        signers = Path(directory)/'allowed'
+        sigfile = Path(directory)/'signature'
+        signers.write_text('tharunekam '+key+'\n')
+        sigfile.write_text(batch['signature'])
+        subprocess.run(['ssh-keygen','-Y','verify','-f',str(signers),'-I','tharunekam','-n','lefttosolve-submit','-s',str(sigfile)],input=batch['manifest'].encode(),check=True,stdout=subprocess.DEVNULL)
+    sig = base64.b64decode(''.join(s for s in batch['signature'].splitlines() if not s.startswith('-----')),validate=True)
+    digest = hashlib.sha256(sig).hexdigest()
+    previous = None
+    for row in batch['receipts']:
+        assert row['submission'] == batch['id'] and row['handle'] == batch['handle'] and row['sigDigest'] == digest
+        line = ' '.join(str(v) for v in ('r1',row['seq'],row['receivedAt'],row['handle'],row['path'],row['gitBlob'],row['sha256'],batch['id'],digest,row['prevHash']))
+        assert hashlib.sha256(line.encode()).hexdigest() == row['entryHash']
+        if previous and previous['seq'] + 1 == row['seq']:
+            assert previous['entryHash'] == row['prevHash']
+        assert ' '.join(['file',row['path'],row['gitBlob'],row['sha256']]) in batch['manifest'].splitlines()
+        previous = row
 
 def run():
     prior = json.loads((SOURCE/'signed-intake-65-at-23134bd9.json').read_text())
@@ -66,16 +93,33 @@ def run():
             if i == 0:
                 print('PRIORITY_FOCUS',api,json.dumps(rows),flush=True)
     discovered = set()
+    links = {}
+    known = {r['seq'] for batch in old.values() for r in batch['receipts']}
     for group in output['queries']:
-        for row in group['response']['earliest'].values():
-            if isinstance(row, dict):
-                for key in ['submission','submissionId','submission_id']:
-                    fid = row.get(key)
-                    if isinstance(fid,str) and re.fullmatch('[0-9a-f]{24}',fid):
-                        discovered.add(fid)
+        if group['api'] != 'queue':
+            continue
+        for path, row in group['response']['earliest'].items():
+            if row['handle'] != 'tharunekam' or row['seq'] in known:
+                continue
+            seq = row['seq']
+            page = get('/api/receipts', after=seq-2, limit=3)
+            rows = page['receipts']
+            rec = next(r for r in rows if r['seq']==seq)
+            parts = rec['line'].split(' ')
+            assert len(parts)==10 and parts[:5]==['r1',str(seq),row['receivedAt'],'tharunekam',path]
+            for position, entry in enumerate(rows):
+                assert hashlib.sha256(entry['line'].encode()).hexdigest()==entry['entryHash']
+                if position:
+                    assert entry['seq']==rows[position-1]['seq']+1 and entry['line'].split(' ')[-1]==rows[position-1]['entryHash']
+            assert re.fullmatch('[0-9a-f]{24}',parts[7])
+            discovered.add(parts[7])
+            links[seq]={'path':path,'blob':parts[5],'sha256':parts[6],'batch':parts[7],'entryHash':rec['entryHash']}
+            output.setdefault('public_chain_witnesses',{})[str(seq)]=page
+            checkpoint()
     for fid in sorted(set(old)|discovered):
         body=get('/api/submissions/'+fid)
         assert body['id']==fid and isinstance(body['receipts'],list)
+        authenticate_owner(body,prior)
         if fid in old:
             assert body['handle']==old[fid]['handle'] and body['manifest']==old[fid]['manifest'] and body['signature']==old[fid]['signature']
             old_rows={row['path']:row for row in old[fid]['receipts']}
@@ -84,6 +128,11 @@ def run():
                 assert all(row[k]==old_rows[row['path']][k] for k in ['seq','gitBlob','sha256','submission','entryHash'])
         output['submissions'][fid]=body
         checkpoint()
+    for seq, link in links.items():
+        row = next(r for r in output['submissions'][link['batch']]['receipts'] if r['seq']==seq)
+        assert [row['path'],row['gitBlob'],row['sha256'],row['entryHash']]==[link['path'],link['blob'],link['sha256'],link['entryHash']]
+    expected={x['path']:(x['blob'],x['sha256']) for x in manifest['files']}
+    output['exact_source_matches']={str(seq): expected.get(link['path'])==(link['blob'],link['sha256']) for seq,link in links.items()}
     output['complete']=True
     output['finished_at']=datetime.datetime.now(datetime.timezone.utc).isoformat()
     focus_rows=[r for record in output['submissions'].values() for r in record['receipts'] if r['path'] in [FOCUS,*five]]
