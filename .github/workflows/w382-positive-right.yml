@@ -4,7 +4,7 @@ on:
     branches: [research/math-fleet/w382]
     paths:
       - '.github/workflows/w382-positive-right.yml'
-      - 'research/math-fleet/workers/w382/boundary/check_positive_right.py'
+      - 'research/math-fleet/workers/w382/boundary/check_tiled_positive_right.py'
       - 'research/math-fleet/workers/w382/boundary/direct/positive-kernel.json'
       - 'research/math-fleet/workers/w382/census/PositiveContinuation.lean'
       - 'research/math-fleet/workers/w382/census/dense_scores.py'
@@ -64,7 +64,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python current/research/math-fleet/workers/w382/boundary/check_positive_right.py build prior/research/math-fleet/workers/w128 "$env:W382_LEAN"
+          python current/research/math-fleet/workers/w382/boundary/check_tiled_positive_right.py build prior/research/math-fleet/workers/w128 "$env:W382_LEAN"
           if ($LASTEXITCODE -ne 0) { throw 'positive-continuation kernel proof failed' }
       - name: Preserve the exact commands, proof source, and axiom reports
         if: always()
