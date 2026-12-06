@@ -52,6 +52,12 @@ jobs:
         ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
         path: formal
         persist-credentials: false
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: 3ab7f0fbd54f4be3f1a382844b54e1909207a270
+        path: unrestricted
+        persist-credentials: false
+        sparse-checkout: research/math-fleet/workers/w113/release/all-weightings
     - name: Restore upstream Mathlib
       run: lake exe cache get
       working-directory: formal
@@ -62,6 +68,22 @@ jobs:
         native=parent/research/math-fleet/workers/w110/native
         echo "0b3664e4574f2834936457475a384b210b70d0b0f5796f5240fce17fc4e1155f  $native/verify_parent.py" | sha256sum --check
         python3 -S "$native/verify_parent.py" "$native/parent/request.json"
+    - name: Compile the unrestricted original weighting and the finite graph lift in the same authenticated tree
+      run: |
+        native=parent/research/math-fleet/workers/w110/native
+        checked=unrestricted/research/math-fleet/workers/w113/release/all-weightings
+        cp "$native/check_all_weightings.py" "$checked/check_all_weightings.py"
+        echo "244971806bd11a87a5ce6f7409ba17e1575100e6483a1ca1d0b9cb0126d3c06b  $checked/check_all_weightings.py" | sha256sum --check
+        python3 -S -m py_compile "$checked/check_all_weightings.py" "$checked/check_strengthened.py"
+        python3 -S "$checked/check_all_weightings.py" --formal formal --parent-dir parent-verdict --output all-weightings-verdict
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: unrestricted-weighted-vega13-and-all-graphs-${{ github.sha }}
+        path: all-weightings-verdict/
+        if-no-files-found: warn
+        compression-level: 0
+        retention-days: 30
     - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
       if: always()
       with:
