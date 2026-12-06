@@ -495,3 +495,7 @@ Run 47600008178 compiled 17 modules and audited 57 declarations, including the s
 ## A barrier at every fixed radius and an exact increasing-radius criterion
 
 For all r, parity projection onto regular power-of-four seeds and a star in each coordinate block give a genuine square-free graph with every degree in an r-ball >N/2 by an explicit order N/r. No universal nonnegative normalized average of the degrees of such a fixed ball can certify the half bound. Conversely, an integer edge double count shows that rooted binomial layer means on any arbitrarily slowly growing radius have limiting optimum exactly the unrestricted Turán density. The executable checks the regular Q16 seed at all vertices and all 1,966,080 squares, 92,864 Q3 rooted identities, and subdivided finite models. The missing uniform half bound is explicitly not asserted.
+
+## Stronger all-radius obstruction by a balanced tournament
+
+Instead of a star inside each coordinate block, retain all root edges and orient singleton-to-pair edges by a balanced tournament. The block stays square-free and every singleton retains at least half the block directions. The total loss in a radius-r ball is now at most r/2 old directions. Optimizing the dyadic seed improves the limiting local excess to 1/(9r) and the finite guarantee to 1/(18r) for N≥162r³. Verified all inner tournament sizes through 250 and the full geometric replay. Native run 47607812101 and canonical harmonic/Q9 run 47607831360 are both visible and queued.

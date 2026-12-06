@@ -23,12 +23,19 @@ function radialIdentity(g,e,x){
  for(let r=0;r<=n;r++)check(rowTotal[r]===2*edgeTotals[r]+(edgeTotals[r+1]||0),"rooted face identity");
  return n+1;
 }
-function cloneStar(g,e,h){const group=h.axes.map(i=>i%g.n);
- const repr=Array.from({length:h.sites.length},(_,x)=>h.sites[x].reduce((a,i)=>a^(1<<group[i]),0));
- const blocks=Array.from({length:g.n},(_,i)=>h.axes.reduce((v,j)=>v|(group[j]===i?1<<j:0),0));
- // slots contain the endpoint with the edge's bit removed. Inside a block
- // this endpoint must be its center for the edge to belong to its star.
- return Uint8Array.from(h.slots,([x,i])=>!(x&blocks[group[i]])&&e[g.ix[repr[x]][group[i]]]);
+function cloneBalanced(g,e,h){
+ const group=h.axes.map(i=>i%g.n), labels=g.axes.map(k=>h.axes.filter(i=>group[i]===k));
+ const repr=h.sites.map(s=>s.reduce((a,i)=>a^(1<<group[i]),0));
+ const masks=labels.map(xs=>xs.reduce((s,j)=>s|(1<<j),0));
+ function present(x,i){
+   const t=group[i], block=labels[t], face=x&masks[t], sm=pc(face);
+   if(sm===0)return true;
+   if(sm!==1)return false;
+   const prev=31-Math.clz32(face),p=block.indexOf(prev),q=block.indexOf(i),m=block.length;
+   const odd=m%2?m:m+1; // On even blocks delete the last vertex of an odd cyclic tournament.
+   return (q-p+odd)%odd<=(odd-1)/2;
+ }
+ return Uint8Array.from(h.slots,([x,i])=>present(x,i)&&e[g.ix[repr[x]][group[i]]]);
 }
 function closed(g,e,r){let d=g.n;for(let x=0;x<g.sites.length;x++)if(g.sites[x].length<=r)d=Math.min(d,g.ix[x].reduce((s,id)=>s+e[id],0));return d;}
 const q4=cube(4),seed=Uint8Array.from(q4.slots,(_,id)=>Number((0xe7dbe77en>>BigInt(id))&1n));
@@ -47,11 +54,17 @@ for(let n=1;n<=4;n++){
  const masks=n<=3?Array.from({length:2**g.slots.length},(_,x)=>BigInt(x)):[0n,0xe7dbe77en,0x6bd69bcdn,0x15031044n,0x300c3068n,0x6f9f54fcn];
  for(const mask of masks){const e=Uint8Array.from(g.slots,(_,id)=>Number(mask>>BigInt(id)&1n));if(!free(g,e))continue;++cnt;
   for(let x=0;x<g.sites.length;x++)num+=radialIdentity(g,e,x);
-  const u=cloneStar(g,e,h);check(free(h,u),"star clone must be square-free");squares+=h.faces.length;
-  for(let r=0;r<=n;r++){check(closed(h,u,r)>=2*(closed(g,e,r)-r),"radius preservation");profiles++;}
+  const u=cloneBalanced(g,e,h);check(free(h,u),"balanced clone must be square-free");squares+=h.faces.length;
+  for(let r=0;r<=n;r++){check(2*closed(h,u,r)>=Math.floor(h.n/g.n)*(2*closed(g,e,r)-r),"radius preservation");profiles++;}
  }
- report.cases.push({n,graphs:cnt,finiteRootedLayerIdentities:num,starCloneSquares:squares,radiusChecks:profiles});
+ report.cases.push({n,graphs:cnt,finiteRootedLayerIdentities:num,balancedCloneSquares:squares,radiusChecks:profiles});
 }
-for(let r=1;r<=10000;r++){let t=1;while(t<3*r)t*=2;check(t<6*r&&18*r*(t-2*r)>=2*t*t,"dyadic inequality");}
+for(let r=1;r<=10000;r++){let t=1;while(2*t<3*r)t*=2;check(t<3*r&&9*r*(t-r)>=2*t*t,"dyadic inequality");}
 report.dyadicIntegerChecks=10000;
+report.innerTournamentSizesChecked=0;
+for(let m=1;m<=250;m++){
+ const odd=m%2?m:m+1, arc=(i,j)=>i!==j&&(j-i+odd)%odd<=(odd-1)/2;
+ for(let i=0;i<m;i++){let d=1;for(let j=0;j<m;j++)if(i!==j){check(arc(i,j)!==arc(j,i),"tournament");d+=+arc(i,j);}
+ check(2*d>=m,"singleton lower bound");}report.innerTournamentSizesChecked++;
+}
 process.stdout.write(JSON.stringify(report,null,2)+"\n");
