@@ -1,0 +1,200 @@
+'use strict';
+
+// Run with node degree_sampling_and_face_overlap_checks.js.
+const checks = {};
+function assert(ok, key) {
+  if (!ok) throw new Error(key);
+  checks[key] = (checks[key] || 0) + 1;
+}
+function pop(x) {
+  let k = 0;
+  while (x) { x &= x - 1; ++k; }
+  return k;
+}
+function permutations(n) {
+  if (!n) return [[]];
+  return permutations(n-1).flatMap(p =>
+    Array.from({length:n},(_,i)=>p.slice(0,i).concat(n-1,p.slice(i))));
+}
+function permute(x,p) {
+  let y=0;
+  for(let i=0;i<p.length;++i) if(x & (1<<i)) y|=1<<p[i];
+  return y;
+}
+function pairs(m,n) {
+  const r=[];
+  for(let i=0;i<n;++i) for(let j=i+1;j<n;++j)
+    if((m & ((1<<i)|(1<<j)))===((1<<i)|(1<<j))) r.push((1<<i)|(1<<j));
+  return r;
+}
+function digits(x,n,base) {
+  return Array.from({length:n},()=>{const a=x%base;x=Math.floor(x/base);return a;});
+}
+function facts(n) {let f=1;for(let i=1;i<=n;++i) f*=i; return f;}
+function sampleProjection() {
+  for(let n=1;n<=6;++n) {
+    const subsets=Array.from({length:n+1},()=>[]);
+    for(let x=0;x<2**n;++x) subsets[pop(x)].push(x);
+    for(let code=0;code<3**n;++code) {
+      const w=digits(code,n,3);
+      for(let d=0;d<=n;++d) {
+        const slice=subsets[d];
+        let sum=0;
+        for(const x of slice) {
+          let prod=1;
+          for(let i=0;i<n;++i) if(x & (1<<i)) prod*=1+w[i];
+          sum+=prod;
+        }
+        const rhs=w.reduce((acc,v)=>acc*(n+d*v),slice.length);
+        assert(sum*n**n<=rhs,'fixed_population_product');
+      }
+    }
+    const pp=permutations(n);
+    for(let code=0;code<Math.min(40,3**n);++code) {
+      const z=digits((code*47+3)%(3**n),n,3);
+      const u=Array.from({length:n},(_,i)=>(code+5*i)%7-3);
+      const total=z.reduce((a,b)=>a+b,0), us=u.reduce((a,b)=>a+b,0);
+      let first=0,second=0;
+      for(const p of pp) {
+        const v=u.reduce((a,b,i)=>a+b*z[p[i]],0);
+        const layer=[1,2].reduce((a,t)=>a+u.reduce((b,c,i)=>b+c*Number(z[p[i]]>=t),0),0);
+        assert(v===layer,'fractional_layer_cake');
+        const centered=n*v-us*total; first+=centered;second+=centered*centered;
+      }
+      assert(first===0,'permutation_mean');
+      if(n>1) {
+        const sz=z.reduce((a,b)=>a+(n*b-total)**2,0);
+        const su=u.reduce((a,b)=>a+(n*b-us)**2,0);
+        assert(second*n*n*(n-1)===pp.length*sz*su,'permutation_projection_variance');
+      }
+    }
+  }
+}
+function faceSeparation() {
+  for(let n=2;n<=5;++n) {
+    const N=2**n, all=N-1, pp=permutations(n), aa=pairs(all,n);
+    for(const p of pp) {
+      const image=Array.from({length:N},(_,x)=>x^permute(x,p));
+      const values=new Set(image);
+      const rank=Math.log2(values.size);
+      let support=0, cycles=0;const seen=new Set();
+      for(let i=0;i<n;++i) if(p[i]!==i) {
+        support|=1<<i;
+        if(!seen.has(i)) {++cycles;for(let j=i;!seen.has(j);j=p[j]) seen.add(j);}
+      }
+      assert(rank===pop(support)-cycles,'direction_rank_formula');
+      assert(2*rank>=pop(support),'direction_rank_moved_labels');
+      for(const A of aa) {
+        const B=permute(A,p),U=A|B;
+        for(let b=0;b<N;++b) {
+          let count=0;
+          for(let x=0;x<N;++x) {
+            const y=permute(x,p)^b;
+            const hit=((x^y)&~U)===0;
+            const a0=A & -A,b0=B & -B;
+            const actual=[x,x^a0,x^(A^a0),x^A].some(
+              v=>v===y||v===(y^b0)||v===(y^(B^b0))||v===(y^B));
+            assert(hit===actual,'affine_intersection_identity');
+            if(hit) ++count;
+            if(hit && !(A&support))
+              assert(A===B && ((x^y)&~A)===0,'fixed_labels_identical_or_disjoint');
+          }
+          assert(count*values.size<=N*2**pop(U),'affine_hit_rank_bound');
+        }
+      }
+    }
+  }
+}
+function forestTests() {
+  const n=6,N=2**n, pp=permutations(n);
+  for(let trial=0;trial<300;++trial) {
+    const maps=Array.from({length:6},(_,j)=>pp[(trial*(j+1)*19+j*71)%pp.length].slice());
+    if(trial%2===0) {
+      maps[1]=maps[0].slice();[maps[1][0],maps[1][1]]=[maps[1][1],maps[1][0]];
+      maps[2]=maps[1].slice();[maps[2][1],maps[2][2]]=[maps[2][2],maps[2][1]];
+    }
+    const parent=maps.map((_,i)=>i);
+    const root=i=>parent[i]===i?i:root(parent[i]);
+    const K=2;let J=N-1, forest=0;
+    for(let i=0;i<maps.length;++i) for(let k=i+1;k<maps.length;++k) {
+      let diff=0;for(let h=0;h<n;++h) if(maps[i][h]!==maps[k][h]) diff|=1<<h;
+      if(pop(diff)<=K&&root(i)!==root(k)) {
+        parent[root(i)]=root(k);J&=~diff;++forest;
+      }
+    }
+    assert(n-pop(J)<=K*forest,'forest_lost_labels');
+    for(let i=0;i<maps.length;++i) for(let k=i+1;k<maps.length;++k)
+      if(root(i)===root(k)) for(const A of pairs(J,n))
+        assert(permute(A,maps[i])===permute(A,maps[k]),'forest_common_labels');
+  }
+}
+function makeCube(n) {
+  const N=2**n, edges=[],edge=new Map();
+  for(let i=0;i<n;++i) for(let x=0;x<N;++x) if(!(x&(1<<i))) {
+    edge.set(x+':'+i,edges.length);edges.push({i,x,y:x^(1<<i)});
+  }
+  const get=(x,i)=>edge.get((x&~(1<<i))+':'+i);
+  const faces=[];
+  for(let i=0;i<n;++i) for(let j=i+1;j<n;++j) for(let x=0;x<N;++x)
+    if(!(x&((1<<i)|(1<<j)))) {
+      const vi=x^(1<<i),vj=x^(1<<j),end=vi^(1<<j);
+      faces.push({i,j,vs:[x,vi,end,vj],es:[get(x,i),get(vi,j),get(vj,i),get(x,j)]});
+    }
+  return {edges,faces};
+}
+function faceWitnesses() {
+  for(const n of [2,3,4]) {
+    const {edges,faces}=makeCube(n);
+    const ref=edges.map(({x,i})=>pop(x & ((1<<i)-1))%2);
+    const limit=faces.length;
+    for(let a=0;a<limit;++a) for(let b=0;b<limit;++b) for(let c=0;c<limit;++c) {
+      const pulls=[a,b,c],distinct=[...new Set(pulls)];
+      const bad=new Set();
+      for(const i of distinct) for(const j of distinct) if(i<j&&faces[i].vs.some(x=>faces[j].vs.includes(x))) {
+        bad.add(i);bad.add(j);
+      }
+      const gauge=Array.from({length:2**n},(_,x)=>(x+a+b+c)%2);
+      const deleted=new Set();
+      for(const i of distinct) {
+        const {vs,es}=faces[i];
+        if(bad.has(i)) {for(const e of es) deleted.add(e);continue;}
+        gauge[vs[0]]=0;
+        for(let l=0;l<3;++l) gauge[vs[l+1]]=gauge[vs[l]]^ref[es[l]]^Number(l===0);
+        assert((ref[es[3]]^gauge[vs[0]]^gauge[vs[3]])===0,'isolated_gauge_consistency');
+      }
+      if(!bad.size) deleted.add(faces[a].es[0]);
+      const take=e=>{const {x,y}=edges[e];return !deleted.has(e)&&(ref[e]^gauge[x]^gauge[y]);};
+      const total=pulls.reduce((s,i)=>s+faces[i].es.filter(take).length,0);
+      assert(total<pulls.length,'physical_deficit_with_repeats');
+      assert(deleted.size<=4*bad.size+1,'witness_deletion_count');
+    }
+  }
+}
+function degreeChecks() {
+  const n=3,N=2**n,{edges,faces}=makeCube(n);
+  let nonconstant=0,balanced=0;
+  for(let H=0;H<2**edges.length;++H) {
+    const counts=faces.map(f=>f.es.reduce((s,e)=>s+((H>>e)&1),0));
+    if(counts.includes(4)) continue;
+    const d=Array(N).fill(0),axis=Array(n).fill(0);
+    for(let e=0;e<edges.length;++e) if(H&(1<<e)) {
+      const {x,y,i}=edges[e];++d[x];++d[y];++axis[i];
+    }
+    const shore=Array.from({length:N},(_,x)=>x).filter(x=>pop(x)%2===1);
+    if(axis.every(a=>a===N/4)) ++balanced;
+    if(shore.some(x=>d[x]!==d[shore[0]])&&[1,2,3,4,5,6,7].some(h=>
+      shore.every(x=>2*(d[x]+d[x^h])===pop(H)))) ++nonconstant;
+    for(let J=0;J<N;++J) if(pop(J)>=2) {
+      const selected=faces.map((f,i)=>[f,counts[i]]).filter(([f])=>(J&(1<<f.i))&&(J&(1<<f.j)));
+      const s=selected.reduce((v,[,m])=>v+m,0),active=axis.reduce((v,h,i)=>v+((J>>i)&1)*h,0);
+      assert(s*pop(J)*(N/2)===4*selected.length*active,'restricted_axis_face_average');
+    }
+  }
+  assert(nonconstant>0,'nonconstant_antithetic_examples_exist');
+  return {nonconstant_antithetic_odd_shore:nonconstant,directionally_balanced_Q3:balanced};
+}
+function main() {
+  sampleProjection();faceSeparation();forestTests();faceWitnesses();
+  return {scope:'finite controls; asymptotic statements have separate proofs',degree:degreeChecks(),checks};
+}
+console.log(JSON.stringify(main(),null,2));
