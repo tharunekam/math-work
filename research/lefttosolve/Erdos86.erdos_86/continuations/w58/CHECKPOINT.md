@@ -551,3 +551,7 @@ Coordinate injections now have formal source for exact empty-face and occupied-e
 ### Stability at the signed-fiber optimum
 
 A missed output incurs its entire price in the weighted deficit. At generic prices every exact maximizer in the unit signed-fiber class is globally bijective; in odd dimension at uniform prices there are at most four missing outputs per edge of deficit. Two-axis output moments exactly equal the empty fraction plus the full fraction minus the opposite-pair fraction. In the 0/1/3 class, generic-price maximizers therefore have every face covered. The replay passed 126,480 omitted-pattern bounds and 12,304 geometric moment identities. Native run 47614059154 checks the signed-fiber graph theorem, sharp localization and actual face restrictions at stage 5a09f85657df61007ad84722adb516b7fd6a00d6.
+
+### Verified single-writer handoff
+
+The successor receipt records the completed native kernel audit, nine live verification runs and their outstanding research dependencies. Generation six remains assigned to W58 through 06:18:32 UTC. The worker is released to the designated successor; the unrestricted sparse-witness theorem still has one proof obligation.
