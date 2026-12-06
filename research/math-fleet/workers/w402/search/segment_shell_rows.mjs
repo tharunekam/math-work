@@ -36,9 +36,9 @@ function separateSegments(source,maximumRows) {
   return {source:source.slice(0,first)+output.join("")+source.slice(end),intervals};
 }
 
-const [worker, directory] = process.argv.slice(2);
+const [worker, directory, manifest] = process.argv.slice(2);
 if (!worker || !directory) throw Error("usage: node segment_shell_rows.mjs WORKER OUTPUT");
-const expected = JSON.parse(readFileSync(join(worker, "checker/distance-five-segments.json"), "utf8"));
+const expected = JSON.parse(readFileSync(manifest || join(worker, "checker/distance-five-segments.json"), "utf8"));
 const file = join(directory, expected.path);
 const input = readFileSync(file, "utf8");
 const sha = text => createHash("sha256").update(text, "utf8").digest("hex");
