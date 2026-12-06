@@ -4,11 +4,14 @@ on:
     branches: [research/math-fleet/w382]
     paths:
       - 'research/math-fleet/workers/w382/span/checkpoint-plan.json'
+concurrency:
+  group: w382-guarded-worker-checkpoint
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
   checkpoint:
-    runs-on: ubuntu-24.04
+    runs-on: windows-latest
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -20,5 +23,6 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Validate both registry snapshots and publish the guarded heartbeat
         env:
+          PYTHONUTF8: "1"
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 research/math-fleet/workers/w382/span/checkpoint.py
+        run: python research/math-fleet/workers/w382/span/checkpoint.py

@@ -1,0 +1,919 @@
+﻿2026-12-06T02:46:49.1488147Z Current runner version: '2.338.2'
+2026-12-06T02:46:49.1512476Z ##[group]Runner Image Provisioner
+2026-12-06T02:46:49.1513311Z Hosted Compute Agent
+2026-12-06T02:46:49.1513865Z Version: 20261111.635
+2026-12-06T02:46:49.1514465Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T02:46:49.1515158Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T02:46:49.1515793Z Worker ID: {cd99fec6-dfbd-4f76-856e-8cdc44b91f2f}
+2026-12-06T02:46:49.1516541Z Region: southcentralus
+2026-12-06T02:46:49.1517057Z Cloud: Azure
+2026-12-06T02:46:49.1517550Z ##[endgroup]
+2026-12-06T02:46:49.1519383Z ##[group]Operating System
+2026-12-06T02:46:49.1520049Z Microsoft Windows Server 2025
+2026-12-06T02:46:49.1520670Z 10.0.26100
+2026-12-06T02:46:49.1521134Z Datacenter
+2026-12-06T02:46:49.1521601Z ##[endgroup]
+2026-12-06T02:46:49.1522144Z ##[group]Runner Image
+2026-12-06T02:46:49.1522668Z Image: windows-2025-vs2026
+2026-12-06T02:46:49.1523228Z Version: 20261129.326.1
+2026-12-06T02:46:49.1524590Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-06T02:46:49.1526213Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-06T02:46:49.1527136Z ##[endgroup]
+2026-12-06T02:46:49.1528172Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T02:46:49.1529946Z Contents: read
+2026-12-06T02:46:49.1530563Z Metadata: read
+2026-12-06T02:46:49.1531072Z ##[endgroup]
+2026-12-06T02:46:49.1533044Z Secret source: Actions
+2026-12-06T02:46:49.1533934Z Cache mode: write
+2026-12-06T02:46:49.1534597Z Prepare workflow directory
+2026-12-06T02:46:49.1971917Z Prepare all required actions
+2026-12-06T02:46:49.2041771Z Getting action download info
+2026-12-06T02:46:49.4541496Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T02:46:49.5850750Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T02:46:49.9280287Z Complete job name: capacities
+2026-12-06T02:46:50.0788775Z ##[group]Run git config --global core.autocrlf false
+2026-12-06T02:46:50.0789742Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-06T02:46:50.1478332Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T02:46:50.1479436Z env:
+2026-12-06T02:46:50.1479895Z   PYTHONUTF8: 1
+2026-12-06T02:46:50.1480371Z ##[endgroup]
+2026-12-06T02:46:51.0806661Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:46:51.0808252Z with:
+2026-12-06T02:46:51.0809061Z   path: current
+2026-12-06T02:46:51.0809967Z   persist-credentials: false
+2026-12-06T02:46:51.0811814Z   sparse-checkout: research/math-fleet/workers/w382/census
+research/math-fleet/workers/w382/extrema
+
+2026-12-06T02:46:51.0813809Z   repository: tharunekam/math-work
+2026-12-06T02:46:51.0822797Z   token: ***
+2026-12-06T02:46:51.0823642Z   ssh-strict: true
+2026-12-06T02:46:51.0824759Z   ssh-user: git
+2026-12-06T02:46:51.0825603Z   clean: true
+2026-12-06T02:46:51.0826664Z   sparse-checkout-cone-mode: true
+2026-12-06T02:46:51.0827712Z   fetch-depth: 1
+2026-12-06T02:46:51.0828561Z   fetch-tags: false
+2026-12-06T02:46:51.0829432Z   show-progress: true
+2026-12-06T02:46:51.0830312Z   lfs: false
+2026-12-06T02:46:51.0831135Z   submodules: false
+2026-12-06T02:46:51.0832017Z   set-safe-directory: true
+2026-12-06T02:46:51.0833081Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:46:51.0834125Z env:
+2026-12-06T02:46:51.0834889Z   PYTHONUTF8: 1
+2026-12-06T02:46:51.0835716Z ##[endgroup]
+2026-12-06T02:46:51.2231678Z Syncing repository: tharunekam/math-work
+2026-12-06T02:46:51.2235136Z ##[group]Getting Git version info
+2026-12-06T02:46:51.2236553Z Working directory is 'D:\a\math-work\math-work\current'
+2026-12-06T02:46:51.3140469Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T02:46:51.3506672Z git version 2.56.1.windows.1
+2026-12-06T02:46:51.3549822Z ##[endgroup]
+2026-12-06T02:46:51.3564029Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\c9675213-cb5b-4aa5-9470-2307c3b6a62d\.gitconfig'
+2026-12-06T02:46:51.3585485Z Temporarily overriding HOME='D:\a\_temp\c9675213-cb5b-4aa5-9470-2307c3b6a62d' before making global git config changes
+2026-12-06T02:46:51.3588236Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:46:51.3595387Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\current
+2026-12-06T02:46:51.3962114Z ##[group]Initializing the repository
+2026-12-06T02:46:51.3971365Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\current
+2026-12-06T02:46:51.4822137Z Initialized empty Git repository in D:/a/math-work/math-work/current/.git/
+2026-12-06T02:46:51.4865354Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T02:46:51.5502553Z ##[endgroup]
+2026-12-06T02:46:51.5504343Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:46:51.5511823Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T02:46:51.5918166Z ##[endgroup]
+2026-12-06T02:46:51.5920499Z ##[group]Setting up auth
+2026-12-06T02:46:51.5930898Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:46:51.6305477Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:46:53.0068998Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:46:53.0477911Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:46:53.6157689Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:46:53.6528492Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:46:54.1819433Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T02:46:54.2199450Z ##[endgroup]
+2026-12-06T02:46:54.2200113Z ##[group]Fetching the repository
+2026-12-06T02:46:54.2211566Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +7d141bd4fa3c7aec925b70ccbafdabbbe1900ac1:refs/remotes/origin/research/math-fleet/w382
+2026-12-06T02:46:55.2786406Z From https://github.com/tharunekam/math-work
+2026-12-06T02:46:55.2787495Z  * [new ref]         7d141bd4fa3c7aec925b70ccbafdabbbe1900ac1 -> origin/research/math-fleet/w382
+2026-12-06T02:46:55.2825006Z ##[endgroup]
+2026-12-06T02:46:55.2825666Z ##[group]Determining the checkout info
+2026-12-06T02:46:55.2828370Z ##[endgroup]
+2026-12-06T02:46:55.2829006Z ##[group]Setting up sparse checkout
+2026-12-06T02:46:55.2839169Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w382/census research/math-fleet/workers/w382/extrema
+2026-12-06T02:46:55.3325292Z ##[endgroup]
+2026-12-06T02:46:55.3325706Z ##[group]Checking out the ref
+2026-12-06T02:46:55.3334947Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B research/math-fleet/w382 refs/remotes/origin/research/math-fleet/w382
+2026-12-06T02:46:56.0148012Z Switched to a new branch 'research/math-fleet/w382'
+2026-12-06T02:46:56.0182560Z branch 'research/math-fleet/w382' set up to track 'origin/research/math-fleet/w382'.
+2026-12-06T02:46:56.0236618Z ##[endgroup]
+2026-12-06T02:46:56.0689596Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T02:46:56.1025017Z 7d141bd4fa3c7aec925b70ccbafdabbbe1900ac1
+2026-12-06T02:46:56.1060951Z ##[group]Removing auth
+2026-12-06T02:46:56.1068994Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:46:56.1443014Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:46:56.6801180Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:46:56.7141016Z http.https://github.com/.extraheader
+2026-12-06T02:46:56.7184689Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:46:56.7551187Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:46:57.3027031Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:46:57.3474981Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:46:57.8878009Z ##[endgroup]
+2026-12-06T02:46:57.9277672Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:46:57.9278117Z with:
+2026-12-06T02:46:57.9278300Z   path: prior
+2026-12-06T02:46:57.9278889Z   ref: ea256c557a19175ef7970286c71faa34f7479641
+2026-12-06T02:46:57.9279226Z   persist-credentials: false
+2026-12-06T02:46:57.9279509Z   sparse-checkout: research/math-fleet/workers/w128
+2026-12-06T02:46:57.9279810Z   repository: tharunekam/math-work
+2026-12-06T02:46:57.9282381Z   token: ***
+2026-12-06T02:46:57.9282564Z   ssh-strict: true
+2026-12-06T02:46:57.9282745Z   ssh-user: git
+2026-12-06T02:46:57.9282914Z   clean: true
+2026-12-06T02:46:57.9283105Z   sparse-checkout-cone-mode: true
+2026-12-06T02:46:57.9283342Z   fetch-depth: 1
+2026-12-06T02:46:57.9283517Z   fetch-tags: false
+2026-12-06T02:46:57.9283709Z   show-progress: true
+2026-12-06T02:46:57.9283890Z   lfs: false
+2026-12-06T02:46:57.9284049Z   submodules: false
+2026-12-06T02:46:57.9284233Z   set-safe-directory: true
+2026-12-06T02:46:57.9284478Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:46:57.9284694Z env:
+2026-12-06T02:46:57.9284847Z   PYTHONUTF8: 1
+2026-12-06T02:46:57.9285015Z ##[endgroup]
+2026-12-06T02:46:58.0377029Z Syncing repository: tharunekam/math-work
+2026-12-06T02:46:58.0384864Z ##[group]Getting Git version info
+2026-12-06T02:46:58.0385746Z Working directory is 'D:\a\math-work\math-work\prior'
+2026-12-06T02:46:58.1199551Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T02:46:58.1548972Z git version 2.56.1.windows.1
+2026-12-06T02:46:58.1596127Z ##[endgroup]
+2026-12-06T02:46:58.1608182Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\e631ae74-c67d-435d-90ad-cee7fde44a01\.gitconfig'
+2026-12-06T02:46:58.1628604Z Temporarily overriding HOME='D:\a\_temp\e631ae74-c67d-435d-90ad-cee7fde44a01' before making global git config changes
+2026-12-06T02:46:58.1629326Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:46:58.1638794Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\prior
+2026-12-06T02:46:58.2000693Z ##[group]Initializing the repository
+2026-12-06T02:46:58.2009376Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\prior
+2026-12-06T02:46:58.2503846Z Initialized empty Git repository in D:/a/math-work/math-work/prior/.git/
+2026-12-06T02:46:58.2558303Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T02:46:58.2961749Z ##[endgroup]
+2026-12-06T02:46:58.2962411Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:46:58.2973109Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T02:46:58.3364640Z ##[endgroup]
+2026-12-06T02:46:58.3365197Z ##[group]Setting up auth
+2026-12-06T02:46:58.3379489Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:46:58.3799576Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:46:58.9175695Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:46:58.9543868Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:46:59.5201137Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:46:59.5579569Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:47:00.0926821Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T02:47:00.1310109Z ##[endgroup]
+2026-12-06T02:47:00.1310882Z ##[group]Fetching the repository
+2026-12-06T02:47:00.1321248Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin ea256c557a19175ef7970286c71faa34f7479641
+2026-12-06T02:47:00.6383800Z From https://github.com/tharunekam/math-work
+2026-12-06T02:47:00.6384555Z  * branch            ea256c557a19175ef7970286c71faa34f7479641 -> FETCH_HEAD
+2026-12-06T02:47:00.6429292Z ##[endgroup]
+2026-12-06T02:47:00.6430274Z ##[group]Determining the checkout info
+2026-12-06T02:47:00.6433051Z ##[endgroup]
+2026-12-06T02:47:00.6433566Z ##[group]Setting up sparse checkout
+2026-12-06T02:47:00.6446134Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w128
+2026-12-06T02:47:00.6855431Z ##[endgroup]
+2026-12-06T02:47:00.6855775Z ##[group]Checking out the ref
+2026-12-06T02:47:00.6865087Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force ea256c557a19175ef7970286c71faa34f7479641
+2026-12-06T02:47:01.5827211Z Note: switching to 'ea256c557a19175ef7970286c71faa34f7479641'.
+2026-12-06T02:47:01.5827727Z 
+2026-12-06T02:47:01.5828101Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T02:47:01.5828978Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T02:47:01.5829881Z state without impacting any branches by switching back to a branch.
+2026-12-06T02:47:01.5830405Z 
+2026-12-06T02:47:01.5830725Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T02:47:01.5831519Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T02:47:01.5831975Z 
+2026-12-06T02:47:01.5832162Z   git switch -c <new-branch-name>
+2026-12-06T02:47:01.5832473Z 
+2026-12-06T02:47:01.5832643Z Or undo this operation with:
+2026-12-06T02:47:01.5832914Z 
+2026-12-06T02:47:01.5833061Z   git switch -
+2026-12-06T02:47:01.5833235Z 
+2026-12-06T02:47:01.5833606Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T02:47:01.5834187Z 
+2026-12-06T02:47:01.5834802Z HEAD is now at ea256c5 Verify the next endpoint plateau: every 4-AP-free selector has at most 21 points in width 38
+2026-12-06T02:47:01.5896012Z ##[endgroup]
+2026-12-06T02:47:01.6290934Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T02:47:01.6622372Z ea256c557a19175ef7970286c71faa34f7479641
+2026-12-06T02:47:01.6661197Z ##[group]Removing auth
+2026-12-06T02:47:01.6668893Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:47:01.7043190Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:47:02.2304352Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:47:02.2640839Z http.https://github.com/.extraheader
+2026-12-06T02:47:02.2686212Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:47:02.3086001Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:47:02.8534551Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:47:02.8905505Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:47:03.4613854Z ##[endgroup]
+2026-12-06T02:47:03.4891152Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-06T02:47:03.4891566Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-06T02:47:03.4892065Z [36;1mif ((git -C current rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'worker head mismatch' }[0m
+2026-12-06T02:47:03.4892828Z [36;1mif ((git -C prior rev-parse HEAD).Trim() -ne 'ea256c557a19175ef7970286c71faa34f7479641') { throw 'prior head mismatch' }[0m
+2026-12-06T02:47:03.4893769Z [36;1mcurl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip[0m
+2026-12-06T02:47:03.4894949Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }[0m
+2026-12-06T02:47:03.4895449Z [36;1m$digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()[0m
+2026-12-06T02:47:03.4896152Z [36;1mif ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }[0m
+2026-12-06T02:47:03.4896806Z [36;1m7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'[0m
+2026-12-06T02:47:03.4897205Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }[0m
+2026-12-06T02:47:03.4897774Z [36;1m$compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName[0m
+2026-12-06T02:47:03.4898318Z [36;1mif (-not $compiler) { throw 'missing native compiler' }[0m
+2026-12-06T02:47:03.4898779Z [36;1m"W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append[0m
+2026-12-06T02:47:03.4899191Z [36;1m& $compiler --version[0m
+2026-12-06T02:47:03.4899517Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }[0m
+2026-12-06T02:47:03.4968561Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T02:47:03.4968889Z env:
+2026-12-06T02:47:03.4969052Z   PYTHONUTF8: 1
+2026-12-06T02:47:03.4969238Z ##[endgroup]
+2026-12-06T02:47:04.0513310Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-06T02:47:04.0514891Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-06T02:47:04.0515311Z 
+2026-12-06T02:47:04.1893324Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T02:47:04.1894638Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T02:47:04.1897402Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T02:47:04.4643424Z 
+2026-12-06T02:47:05.5187598Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T02:47:06.5178308Z   9 803.4M   9 80.01M   0      0 50.38M      0   00:15   00:01   00:14 75.89M
+2026-12-06T02:47:07.5443037Z  21 803.4M  21 168.8M   0      0 65.27M      0   00:12   00:02   00:10 82.24M
+2026-12-06T02:47:08.5442657Z  31 803.4M  31 250.0M   0      0 69.19M      0   00:11   00:03   00:08 81.18M
+2026-12-06T02:47:09.5433981Z  44 803.4M  44 358.6M   0      0 77.74M      0   00:10   00:04   00:06 87.91M
+2026-12-06T02:47:10.5424055Z  58 803.4M  58 472.2M   0      0 84.14M      0   00:09   00:05   00:04 92.98M
+2026-12-06T02:47:11.5425059Z  71 803.4M  71 574.6M   0      0 86.90M      0   00:09   00:06   00:03 98.45M
+2026-12-06T02:47:12.5419835Z  83 803.4M  83 668.7M   0      0 87.85M      0   00:09   00:07   00:02 99.48M
+2026-12-06T02:47:13.3634350Z  89 803.4M  89 721.9M   0      0 83.84M      0   00:09   00:08   00:01 94.43M
+2026-12-06T02:47:13.3635088Z 100 803.4M 100 803.4M   0      0 85.17M      0   00:09   00:09         94.43M
+2026-12-06T02:47:13.3635973Z 100 803.4M 100 803.4M   0      0 85.17M      0   00:09   00:09         94.43M
+2026-12-06T02:47:13.3637445Z 100 803.4M 100 803.4M   0      0 85.17M      0   00:09   00:09         94.43M
+2026-12-06T02:47:39.5098648Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T02:47:39.5543503Z ##[group]Run python current/research/math-fleet/workers/w382/census/check_forward_caps.py build prior/research/math-fleet/workers/w128 "$env:W382_LEAN"
+2026-12-06T02:47:39.5544651Z [36;1mpython current/research/math-fleet/workers/w382/census/check_forward_caps.py build prior/research/math-fleet/workers/w128 "$env:W382_LEAN"[0m
+2026-12-06T02:47:39.5545401Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'ordinary kernel check failed' }[0m
+2026-12-06T02:47:39.5613205Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T02:47:39.5613547Z env:
+2026-12-06T02:47:39.5613720Z   PYTHONUTF8: 1
+2026-12-06T02:47:39.5614059Z   W382_LEAN: D:\a\math-work\math-work\lean-native\lean-4.33.1-windows\bin\lean.exe
+2026-12-06T02:47:39.5614436Z ##[endgroup]
+2026-12-06T02:47:48.9492103Z {"width": 1, "upper": 1, "exit_status": 0, "seconds": 1.0459999999999923}
+2026-12-06T02:47:50.0105735Z {"width": 2, "upper": 2, "exit_status": 0, "seconds": 1.0470000000000255}
+2026-12-06T02:47:51.0600871Z {"width": 3, "upper": 3, "exit_status": 0, "seconds": 1.0629999999999882}
+2026-12-06T02:47:52.1489263Z {"width": 4, "upper": 3, "exit_status": 0, "seconds": 1.0779999999999745}
+2026-12-06T02:47:53.1964211Z {"width": 5, "upper": 4, "exit_status": 0, "seconds": 1.0470000000000255}
+2026-12-06T02:47:54.2489227Z {"width": 6, "upper": 5, "exit_status": 0, "seconds": 1.0620000000000118}
+2026-12-06T02:47:55.3903177Z {"width": 7, "upper": 5, "exit_status": 0, "seconds": 1.1409999999999627}
+2026-12-06T02:47:56.4277905Z {"width": 8, "upper": 6, "exit_status": 0, "seconds": 1.031000000000006}
+2026-12-06T02:47:57.4818865Z {"width": 9, "upper": 7, "exit_status": 0, "seconds": 1.0629999999999882}
+2026-12-06T02:47:58.5356728Z {"width": 10, "upper": 8, "exit_status": 0, "seconds": 1.0470000000000255}
+2026-12-06T02:47:59.7521637Z {"width": 11, "upper": 8, "exit_status": 0, "seconds": 1.2180000000000177}
+2026-12-06T02:48:01.0096385Z {"width": 12, "upper": 8, "exit_status": 0, "seconds": 1.25}
+2026-12-06T02:48:02.4773766Z {"width": 13, "upper": 9, "exit_status": 0, "seconds": 1.468999999999994}
+2026-12-06T02:48:03.8528140Z {"width": 14, "upper": 9, "exit_status": 0, "seconds": 1.375}
+2026-12-06T02:48:05.0336024Z {"width": 15, "upper": 10, "exit_status": 0, "seconds": 1.1879999999999882}
+2026-12-06T02:48:06.5318341Z {"width": 16, "upper": 10, "exit_status": 0, "seconds": 1.5}
+2026-12-06T02:48:07.6337301Z {"width": 17, "upper": 11, "exit_status": 0, "seconds": 1.0930000000000177}
+2026-12-06T02:48:09.1086746Z {"width": 18, "upper": 11, "exit_status": 0, "seconds": 1.4849999999999568}
+2026-12-06T02:48:10.2377213Z {"width": 19, "upper": 12, "exit_status": 0, "seconds": 1.125}
+2026-12-06T02:48:11.8846145Z {"width": 20, "upper": 12, "exit_status": 0, "seconds": 1.6400000000000432}
+2026-12-06T02:48:13.0081373Z {"width": 21, "upper": 13, "exit_status": 0, "seconds": 1.125}
+2026-12-06T02:48:14.9678646Z {"width": 22, "upper": 13, "exit_status": 0, "seconds": 1.968999999999994}
+2026-12-06T02:48:16.3363626Z {"width": 23, "upper": 14, "exit_status": 0, "seconds": 1.3589999999999804}
+2026-12-06T02:48:18.7258810Z {"width": 24, "upper": 14, "exit_status": 0, "seconds": 2.3910000000000196}
+2026-12-06T02:48:19.8466695Z {"width": 25, "upper": 15, "exit_status": 0, "seconds": 1.125}
+2026-12-06T02:48:22.2504936Z {"width": 26, "upper": 15, "exit_status": 0, "seconds": 2.406000000000006}
+2026-12-06T02:48:23.4042421Z {"width": 27, "upper": 16, "exit_status": 0, "seconds": 1.1569999999999823}
+2026-12-06T02:48:24.5070043Z {"width": 28, "upper": 17, "exit_status": 0, "seconds": 1.0930000000000177}
+2026-12-06T02:48:26.4088653Z {"width": 29, "upper": 17, "exit_status": 0, "seconds": 1.9069999999999823}
+2026-12-06T02:48:27.5320947Z {"width": 30, "upper": 18, "exit_status": 0, "seconds": 1.125}
+2026-12-06T02:48:29.5346496Z {"width": 31, "upper": 18, "exit_status": 0, "seconds": 2.0}
+2026-12-06T02:48:32.9241631Z {"width": 32, "upper": 18, "exit_status": 0, "seconds": 3.3899999999999864}
+2026-12-06T02:48:34.0207304Z {"width": 33, "upper": 19, "exit_status": 0, "seconds": 1.093999999999994}
+2026-12-06T02:48:35.1182989Z {"width": 34, "upper": 20, "exit_status": 0, "seconds": 1.093999999999994}
+2026-12-06T02:48:37.4109278Z {"width": 35, "upper": 20, "exit_status": 0, "seconds": 2.2970000000000255}
+2026-12-06T02:48:41.5913977Z {"width": 36, "upper": 20, "exit_status": 0, "seconds": 4.187000000000012}
+2026-12-06T02:48:42.7016826Z {"width": 37, "upper": 21, "exit_status": 0, "seconds": 1.1090000000000373}
+2026-12-06T02:48:47.0851027Z {"width": 38, "upper": 21, "exit_status": 0, "seconds": 4.375}
+2026-12-06T02:49:09.9571843Z {"width": 39, "upper": 21, "exit_status": 0, "seconds": 22.875}
+2026-12-06T02:49:11.1047117Z {"width": 40, "upper": 22, "exit_status": 0, "seconds": 1.1409999999999627}
+2026-12-06T02:49:32.0075470Z {"width": 41, "upper": 22, "exit_status": 0, "seconds": 20.90599999999995}
+2026-12-06T02:51:34.7230527Z {"width": 42, "upper": 22, "exit_status": 0, "seconds": 122.71900000000005}
+2026-12-06T02:51:36.0229769Z {"width": 43, "upper": 23, "exit_status": 0, "seconds": 1.2970000000000255}
+2026-12-06T02:53:17.1612043Z {"width": 44, "upper": 23, "exit_status": 0, "seconds": 101.14099999999996}
+2026-12-06T02:53:18.3534754Z {"width": 45, "upper": 24, "exit_status": 0, "seconds": 1.1870000000000118}
+2026-12-06T02:53:19.4741556Z {
+2026-12-06T02:53:19.4742538Z   "worker": "7d141bd4fa3c7aec925b70ccbafdabbbe1900ac1",
+2026-12-06T02:53:19.4743493Z   "prior_source": "ea256c557a19175ef7970286c71faa34f7479641",
+2026-12-06T02:53:19.4744752Z   "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+2026-12-06T02:53:19.4746413Z   "executable": "D:\\a\\math-work\\math-work\\lean-native\\lean-4.33.1-windows\\bin\\lean.exe",
+2026-12-06T02:53:19.4747208Z   "capacities": [
+2026-12-06T02:53:19.4747577Z     0,
+2026-12-06T02:53:19.4747917Z     1,
+2026-12-06T02:53:19.4748297Z     2,
+2026-12-06T02:53:19.4748664Z     3,
+2026-12-06T02:53:19.4749026Z     3,
+2026-12-06T02:53:19.4749410Z     4,
+2026-12-06T02:53:19.4749805Z     5,
+2026-12-06T02:53:19.4750127Z     5,
+2026-12-06T02:53:19.4750481Z     6,
+2026-12-06T02:53:19.4750800Z     7,
+2026-12-06T02:53:19.4751131Z     8,
+2026-12-06T02:53:19.4751466Z     8,
+2026-12-06T02:53:19.4751803Z     8,
+2026-12-06T02:53:19.4752142Z     9,
+2026-12-06T02:53:19.4752489Z     9,
+2026-12-06T02:53:19.4752829Z     10,
+2026-12-06T02:53:19.4753157Z     10,
+2026-12-06T02:53:19.4753496Z     11,
+2026-12-06T02:53:19.4753827Z     11,
+2026-12-06T02:53:19.4754148Z     12,
+2026-12-06T02:53:19.4754523Z     12,
+2026-12-06T02:53:19.4754835Z     13,
+2026-12-06T02:53:19.4755165Z     13,
+2026-12-06T02:53:19.4755915Z     14,
+2026-12-06T02:53:19.4756267Z     14,
+2026-12-06T02:53:19.4756621Z     15,
+2026-12-06T02:53:19.4757304Z     15,
+2026-12-06T02:53:19.4757897Z     16,
+2026-12-06T02:53:19.4758584Z     17,
+2026-12-06T02:53:19.4758902Z     17,
+2026-12-06T02:53:19.4759204Z     18,
+2026-12-06T02:53:19.4759517Z     18,
+2026-12-06T02:53:19.4759845Z     18,
+2026-12-06T02:53:19.4760155Z     19,
+2026-12-06T02:53:19.4760460Z     20,
+2026-12-06T02:53:19.4760767Z     20,
+2026-12-06T02:53:19.4761068Z     20,
+2026-12-06T02:53:19.4761373Z     21,
+2026-12-06T02:53:19.4761686Z     21,
+2026-12-06T02:53:19.4762001Z     21,
+2026-12-06T02:53:19.4762336Z     22,
+2026-12-06T02:53:19.4762642Z     22,
+2026-12-06T02:53:19.4762970Z     22,
+2026-12-06T02:53:19.4763271Z     23,
+2026-12-06T02:53:19.4763576Z     23,
+2026-12-06T02:53:19.4763877Z     24
+2026-12-06T02:53:19.4764181Z   ],
+2026-12-06T02:53:19.4764520Z   "generated_modules": 45,
+2026-12-06T02:53:19.4764928Z   "timings": [
+2026-12-06T02:53:19.4765273Z     {
+2026-12-06T02:53:19.4765598Z       "width": 1,
+2026-12-06T02:53:19.4765938Z       "upper": 1,
+2026-12-06T02:53:19.4766284Z       "exit_status": 0,
+2026-12-06T02:53:19.4766704Z       "seconds": 1.0459999999999923
+2026-12-06T02:53:19.4767115Z     },
+2026-12-06T02:53:19.4767426Z     {
+2026-12-06T02:53:19.4767734Z       "width": 2,
+2026-12-06T02:53:19.4769066Z       "upper": 2,
+2026-12-06T02:53:19.4769485Z       "exit_status": 0,
+2026-12-06T02:53:19.4769887Z       "seconds": 1.0470000000000255
+2026-12-06T02:53:19.4770318Z     },
+2026-12-06T02:53:19.4770622Z     {
+2026-12-06T02:53:19.4770939Z       "width": 3,
+2026-12-06T02:53:19.4771270Z       "upper": 3,
+2026-12-06T02:53:19.4771610Z       "exit_status": 0,
+2026-12-06T02:53:19.4772012Z       "seconds": 1.0629999999999882
+2026-12-06T02:53:19.4772414Z     },
+2026-12-06T02:53:19.4772719Z     {
+2026-12-06T02:53:19.4773035Z       "width": 4,
+2026-12-06T02:53:19.4773380Z       "upper": 3,
+2026-12-06T02:53:19.4773718Z       "exit_status": 0,
+2026-12-06T02:53:19.4774106Z       "seconds": 1.0779999999999745
+2026-12-06T02:53:19.4774519Z     },
+2026-12-06T02:53:19.4774814Z     {
+2026-12-06T02:53:19.4775112Z       "width": 5,
+2026-12-06T02:53:19.4775446Z       "upper": 4,
+2026-12-06T02:53:19.4775792Z       "exit_status": 0,
+2026-12-06T02:53:19.4776204Z       "seconds": 1.0470000000000255
+2026-12-06T02:53:19.4776605Z     },
+2026-12-06T02:53:19.4777226Z     {
+2026-12-06T02:53:19.4777592Z       "width": 6,
+2026-12-06T02:53:19.4778007Z       "upper": 5,
+2026-12-06T02:53:19.4778395Z       "exit_status": 0,
+2026-12-06T02:53:19.4778823Z       "seconds": 1.0620000000000118
+2026-12-06T02:53:19.4779245Z     },
+2026-12-06T02:53:19.4779630Z     {
+2026-12-06T02:53:19.4780006Z       "width": 7,
+2026-12-06T02:53:19.4780388Z       "upper": 5,
+2026-12-06T02:53:19.4780778Z       "exit_status": 0,
+2026-12-06T02:53:19.4781199Z       "seconds": 1.1409999999999627
+2026-12-06T02:53:19.4781627Z     },
+2026-12-06T02:53:19.4781946Z     {
+2026-12-06T02:53:19.4782293Z       "width": 8,
+2026-12-06T02:53:19.4782659Z       "upper": 6,
+2026-12-06T02:53:19.4783011Z       "exit_status": 0,
+2026-12-06T02:53:19.4783428Z       "seconds": 1.031000000000006
+2026-12-06T02:53:19.4783794Z     },
+2026-12-06T02:53:19.4784058Z     {
+2026-12-06T02:53:19.4784368Z       "width": 9,
+2026-12-06T02:53:19.4784716Z       "upper": 7,
+2026-12-06T02:53:19.4785079Z       "exit_status": 0,
+2026-12-06T02:53:19.4785470Z       "seconds": 1.0629999999999882
+2026-12-06T02:53:19.4785908Z     },
+2026-12-06T02:53:19.4786225Z     {
+2026-12-06T02:53:19.4786571Z       "width": 10,
+2026-12-06T02:53:19.4786938Z       "upper": 8,
+2026-12-06T02:53:19.4787317Z       "exit_status": 0,
+2026-12-06T02:53:19.4787771Z       "seconds": 1.0470000000000255
+2026-12-06T02:53:19.4788230Z     },
+2026-12-06T02:53:19.4788562Z     {
+2026-12-06T02:53:19.4788897Z       "width": 11,
+2026-12-06T02:53:19.4789277Z       "upper": 8,
+2026-12-06T02:53:19.4789666Z       "exit_status": 0,
+2026-12-06T02:53:19.4790324Z       "seconds": 1.2180000000000177
+2026-12-06T02:53:19.4790785Z     },
+2026-12-06T02:53:19.4791123Z     {
+2026-12-06T02:53:19.4791460Z       "width": 12,
+2026-12-06T02:53:19.4791822Z       "upper": 8,
+2026-12-06T02:53:19.4792179Z       "exit_status": 0,
+2026-12-06T02:53:19.4792616Z       "seconds": 1.25
+2026-12-06T02:53:19.4793001Z     },
+2026-12-06T02:53:19.4793317Z     {
+2026-12-06T02:53:19.4793631Z       "width": 13,
+2026-12-06T02:53:19.4793976Z       "upper": 9,
+2026-12-06T02:53:19.4794345Z       "exit_status": 0,
+2026-12-06T02:53:19.4794761Z       "seconds": 1.468999999999994
+2026-12-06T02:53:19.4795223Z     },
+2026-12-06T02:53:19.4795571Z     {
+2026-12-06T02:53:19.4795877Z       "width": 14,
+2026-12-06T02:53:19.4796214Z       "upper": 9,
+2026-12-06T02:53:19.4796575Z       "exit_status": 0,
+2026-12-06T02:53:19.4797021Z       "seconds": 1.375
+2026-12-06T02:53:19.4797793Z     },
+2026-12-06T02:53:19.4798170Z     {
+2026-12-06T02:53:19.4798529Z       "width": 15,
+2026-12-06T02:53:19.4798935Z       "upper": 10,
+2026-12-06T02:53:19.4799341Z       "exit_status": 0,
+2026-12-06T02:53:19.4799772Z       "seconds": 1.1879999999999882
+2026-12-06T02:53:19.4800206Z     },
+2026-12-06T02:53:19.4800505Z     {
+2026-12-06T02:53:19.4800801Z       "width": 16,
+2026-12-06T02:53:19.4801130Z       "upper": 10,
+2026-12-06T02:53:19.4801607Z       "exit_status": 0,
+2026-12-06T02:53:19.4802000Z       "seconds": 1.5
+2026-12-06T02:53:19.4802411Z     },
+2026-12-06T02:53:19.4802738Z     {
+2026-12-06T02:53:19.4803070Z       "width": 17,
+2026-12-06T02:53:19.4803442Z       "upper": 11,
+2026-12-06T02:53:19.4803810Z       "exit_status": 0,
+2026-12-06T02:53:19.4804218Z       "seconds": 1.0930000000000177
+2026-12-06T02:53:19.4804660Z     },
+2026-12-06T02:53:19.4804978Z     {
+2026-12-06T02:53:19.4805299Z       "width": 18,
+2026-12-06T02:53:19.4805661Z       "upper": 11,
+2026-12-06T02:53:19.4806024Z       "exit_status": 0,
+2026-12-06T02:53:19.4806424Z       "seconds": 1.4849999999999568
+2026-12-06T02:53:19.4806902Z     },
+2026-12-06T02:53:19.4807233Z     {
+2026-12-06T02:53:19.4807565Z       "width": 19,
+2026-12-06T02:53:19.4807933Z       "upper": 12,
+2026-12-06T02:53:19.4808313Z       "exit_status": 0,
+2026-12-06T02:53:19.4808708Z       "seconds": 1.125
+2026-12-06T02:53:19.4809080Z     },
+2026-12-06T02:53:19.4809414Z     {
+2026-12-06T02:53:19.4809758Z       "width": 20,
+2026-12-06T02:53:19.4810128Z       "upper": 12,
+2026-12-06T02:53:19.4810511Z       "exit_status": 0,
+2026-12-06T02:53:19.4810924Z       "seconds": 1.6400000000000432
+2026-12-06T02:53:19.4811395Z     },
+2026-12-06T02:53:19.4811718Z     {
+2026-12-06T02:53:19.4812045Z       "width": 21,
+2026-12-06T02:53:19.4812410Z       "upper": 13,
+2026-12-06T02:53:19.4812786Z       "exit_status": 0,
+2026-12-06T02:53:19.4813187Z       "seconds": 1.125
+2026-12-06T02:53:19.4813576Z     },
+2026-12-06T02:53:19.4813910Z     {
+2026-12-06T02:53:19.4814248Z       "width": 22,
+2026-12-06T02:53:19.4814626Z       "upper": 13,
+2026-12-06T02:53:19.4815593Z       "exit_status": 0,
+2026-12-06T02:53:19.4816078Z       "seconds": 1.968999999999994
+2026-12-06T02:53:19.4816553Z     },
+2026-12-06T02:53:19.4816876Z     {
+2026-12-06T02:53:19.4817212Z       "width": 23,
+2026-12-06T02:53:19.4817584Z       "upper": 14,
+2026-12-06T02:53:19.4817962Z       "exit_status": 0,
+2026-12-06T02:53:19.4818399Z       "seconds": 1.3589999999999804
+2026-12-06T02:53:19.4818851Z     },
+2026-12-06T02:53:19.4819181Z     {
+2026-12-06T02:53:19.4819506Z       "width": 24,
+2026-12-06T02:53:19.4819879Z       "upper": 14,
+2026-12-06T02:53:19.4820264Z       "exit_status": 0,
+2026-12-06T02:53:19.4820664Z       "seconds": 2.3910000000000196
+2026-12-06T02:53:19.4821142Z     },
+2026-12-06T02:53:19.4821465Z     {
+2026-12-06T02:53:19.4821804Z       "width": 25,
+2026-12-06T02:53:19.4822179Z       "upper": 15,
+2026-12-06T02:53:19.4822552Z       "exit_status": 0,
+2026-12-06T02:53:19.4822944Z       "seconds": 1.125
+2026-12-06T02:53:19.4823336Z     },
+2026-12-06T02:53:19.4824820Z     {
+2026-12-06T02:53:19.4825164Z       "width": 26,
+2026-12-06T02:53:19.4825545Z       "upper": 15,
+2026-12-06T02:53:19.4825915Z       "exit_status": 0,
+2026-12-06T02:53:19.4826423Z       "seconds": 2.406000000000006
+2026-12-06T02:53:19.4826874Z     },
+2026-12-06T02:53:19.4827261Z     {
+2026-12-06T02:53:19.4827610Z       "width": 27,
+2026-12-06T02:53:19.4828012Z       "upper": 16,
+2026-12-06T02:53:19.4828412Z       "exit_status": 0,
+2026-12-06T02:53:19.4828848Z       "seconds": 1.1569999999999823
+2026-12-06T02:53:19.4829311Z     },
+2026-12-06T02:53:19.4829648Z     {
+2026-12-06T02:53:19.4829983Z       "width": 28,
+2026-12-06T02:53:19.4830353Z       "upper": 17,
+2026-12-06T02:53:19.4830744Z       "exit_status": 0,
+2026-12-06T02:53:19.4831160Z       "seconds": 1.0930000000000177
+2026-12-06T02:53:19.4831597Z     },
+2026-12-06T02:53:19.4831978Z     {
+2026-12-06T02:53:19.4832322Z       "width": 29,
+2026-12-06T02:53:19.4832723Z       "upper": 17,
+2026-12-06T02:53:19.4833105Z       "exit_status": 0,
+2026-12-06T02:53:19.4833522Z       "seconds": 1.9069999999999823
+2026-12-06T02:53:19.4833982Z     },
+2026-12-06T02:53:19.4834340Z     {
+2026-12-06T02:53:19.4834674Z       "width": 30,
+2026-12-06T02:53:19.4835395Z       "upper": 18,
+2026-12-06T02:53:19.4835811Z       "exit_status": 0,
+2026-12-06T02:53:19.4836239Z       "seconds": 1.125
+2026-12-06T02:53:19.4836817Z     },
+2026-12-06T02:53:19.4837150Z     {
+2026-12-06T02:53:19.4837473Z       "width": 31,
+2026-12-06T02:53:19.4837827Z       "upper": 18,
+2026-12-06T02:53:19.4838183Z       "exit_status": 0,
+2026-12-06T02:53:19.4838581Z       "seconds": 2.0
+2026-12-06T02:53:19.4838950Z     },
+2026-12-06T02:53:19.4839298Z     {
+2026-12-06T02:53:19.4839602Z       "width": 32,
+2026-12-06T02:53:19.4839949Z       "upper": 18,
+2026-12-06T02:53:19.4840308Z       "exit_status": 0,
+2026-12-06T02:53:19.4840692Z       "seconds": 3.3899999999999864
+2026-12-06T02:53:19.4841139Z     },
+2026-12-06T02:53:19.4841475Z     {
+2026-12-06T02:53:19.4841853Z       "width": 33,
+2026-12-06T02:53:19.4842228Z       "upper": 19,
+2026-12-06T02:53:19.4842588Z       "exit_status": 0,
+2026-12-06T02:53:19.4842992Z       "seconds": 1.093999999999994
+2026-12-06T02:53:19.4843448Z     },
+2026-12-06T02:53:19.4843786Z     {
+2026-12-06T02:53:19.4844109Z       "width": 34,
+2026-12-06T02:53:19.4844430Z       "upper": 20,
+2026-12-06T02:53:19.4844747Z       "exit_status": 0,
+2026-12-06T02:53:19.4845095Z       "seconds": 1.093999999999994
+2026-12-06T02:53:19.4845471Z     },
+2026-12-06T02:53:19.4845756Z     {
+2026-12-06T02:53:19.4846075Z       "width": 35,
+2026-12-06T02:53:19.4846479Z       "upper": 20,
+2026-12-06T02:53:19.4846854Z       "exit_status": 0,
+2026-12-06T02:53:19.4847244Z       "seconds": 2.2970000000000255
+2026-12-06T02:53:19.4847663Z     },
+2026-12-06T02:53:19.4848038Z     {
+2026-12-06T02:53:19.4848387Z       "width": 36,
+2026-12-06T02:53:19.4849097Z       "upper": 20,
+2026-12-06T02:53:19.4849397Z       "exit_status": 0,
+2026-12-06T02:53:19.4849699Z       "seconds": 4.187000000000012
+2026-12-06T02:53:19.4849993Z     },
+2026-12-06T02:53:19.4850217Z     {
+2026-12-06T02:53:19.4850439Z       "width": 37,
+2026-12-06T02:53:19.4850713Z       "upper": 21,
+2026-12-06T02:53:19.4850958Z       "exit_status": 0,
+2026-12-06T02:53:19.4851224Z       "seconds": 1.1090000000000373
+2026-12-06T02:53:19.4851513Z     },
+2026-12-06T02:53:19.4851730Z     {
+2026-12-06T02:53:19.4851951Z       "width": 38,
+2026-12-06T02:53:19.4852192Z       "upper": 21,
+2026-12-06T02:53:19.4852446Z       "exit_status": 0,
+2026-12-06T02:53:19.4852712Z       "seconds": 4.375
+2026-12-06T02:53:19.4852957Z     },
+2026-12-06T02:53:19.4853171Z     {
+2026-12-06T02:53:19.4853391Z       "width": 39,
+2026-12-06T02:53:19.4853669Z       "upper": 21,
+2026-12-06T02:53:19.4853917Z       "exit_status": 0,
+2026-12-06T02:53:19.4854168Z       "seconds": 22.875
+2026-12-06T02:53:19.4854412Z     },
+2026-12-06T02:53:19.4854624Z     {
+2026-12-06T02:53:19.4854857Z       "width": 40,
+2026-12-06T02:53:19.4855304Z       "upper": 22,
+2026-12-06T02:53:19.4855905Z       "exit_status": 0,
+2026-12-06T02:53:19.4856177Z       "seconds": 1.1409999999999627
+2026-12-06T02:53:19.4856464Z     },
+2026-12-06T02:53:19.4856680Z     {
+2026-12-06T02:53:19.4856896Z       "width": 41,
+2026-12-06T02:53:19.4857134Z       "upper": 22,
+2026-12-06T02:53:19.4857381Z       "exit_status": 0,
+2026-12-06T02:53:19.4857647Z       "seconds": 20.90599999999995
+2026-12-06T02:53:19.4857930Z     },
+2026-12-06T02:53:19.4858148Z     {
+2026-12-06T02:53:19.4858366Z       "width": 42,
+2026-12-06T02:53:19.4858638Z       "upper": 22,
+2026-12-06T02:53:19.4858881Z       "exit_status": 0,
+2026-12-06T02:53:19.4859140Z       "seconds": 122.71900000000005
+2026-12-06T02:53:19.4859424Z     },
+2026-12-06T02:53:19.4859640Z     {
+2026-12-06T02:53:19.4859856Z       "width": 43,
+2026-12-06T02:53:19.4860090Z       "upper": 23,
+2026-12-06T02:53:19.4860328Z       "exit_status": 0,
+2026-12-06T02:53:19.4860580Z       "seconds": 1.2970000000000255
+2026-12-06T02:53:19.4860856Z     },
+2026-12-06T02:53:19.4861071Z     {
+2026-12-06T02:53:19.4861290Z       "width": 44,
+2026-12-06T02:53:19.4861552Z       "upper": 23,
+2026-12-06T02:53:19.4861794Z       "exit_status": 0,
+2026-12-06T02:53:19.4862050Z       "seconds": 101.14099999999996
+2026-12-06T02:53:19.4862325Z     },
+2026-12-06T02:53:19.4863186Z     {
+2026-12-06T02:53:19.4863452Z       "width": 45,
+2026-12-06T02:53:19.4863700Z       "upper": 24,
+2026-12-06T02:53:19.4863951Z       "exit_status": 0,
+2026-12-06T02:53:19.4864222Z       "seconds": 1.1870000000000118
+2026-12-06T02:53:19.4864510Z     }
+2026-12-06T02:53:19.4864720Z   ],
+2026-12-06T02:53:19.4864940Z   "exports": {
+2026-12-06T02:53:19.4865284Z     "FourTermInterval.ForwardCapped.Rule.forward": [
+2026-12-06T02:53:19.4865672Z       "Classical.choice",
+2026-12-06T02:53:19.4865954Z       "Quot.sound",
+2026-12-06T02:53:19.4866201Z       "propext"
+2026-12-06T02:53:19.4866436Z     ],
+2026-12-06T02:53:19.4866884Z     "FourTermInterval.ForwardCapped.Rule.cached": [
+2026-12-06T02:53:19.4867972Z       "propext"
+2026-12-06T02:53:19.4868350Z     ],
+2026-12-06T02:53:19.4868829Z     "FourTermInterval.ForwardCapped.applyRule_sound": [
+2026-12-06T02:53:19.4869430Z       "Quot.sound",
+2026-12-06T02:53:19.4869806Z       "propext"
+2026-12-06T02:53:19.4870196Z     ],
+2026-12-06T02:53:19.4870639Z     "FourTermInterval.ForwardCapped.propagate_sound": [
+2026-12-06T02:53:19.4871223Z       "Quot.sound",
+2026-12-06T02:53:19.4871591Z       "propext"
+2026-12-06T02:53:19.4871937Z     ],
+2026-12-06T02:53:19.4872365Z     "FourTermInterval.ForwardCapped.reject_split": [
+2026-12-06T02:53:19.4872924Z       "propext"
+2026-12-06T02:53:19.4873261Z     ],
+2026-12-06T02:53:19.4873706Z     "FourTermInterval.ForwardCapped.reject_blocked": [
+2026-12-06T02:53:19.4874259Z       "propext"
+2026-12-06T02:53:19.4874596Z     ],
+2026-12-06T02:53:19.4875014Z     "FourTermInterval.ForwardCapped.complete": [
+2026-12-06T02:53:19.4875926Z       "Quot.sound",
+2026-12-06T02:53:19.4876344Z       "propext"
+2026-12-06T02:53:19.4876679Z     ],
+2026-12-06T02:53:19.4877086Z     "FourTermInterval.ForwardCapped.upper": [
+2026-12-06T02:53:19.4877603Z       "Quot.sound",
+2026-12-06T02:53:19.4877947Z       "propext"
+2026-12-06T02:53:19.4878273Z     ],
+2026-12-06T02:53:19.4878746Z     "FourTermInterval.Capped.ForwardCap45.upper_bound": [
+2026-12-06T02:53:19.4879361Z       "Classical.choice",
+2026-12-06T02:53:19.4879769Z       "Quot.sound",
+2026-12-06T02:53:19.4880130Z       "propext"
+2026-12-06T02:53:19.4880461Z     ],
+2026-12-06T02:53:19.4880888Z     "FourTermInterval.Capped.ForwardCap45.all": [
+2026-12-06T02:53:19.4881460Z       "Classical.choice",
+2026-12-06T02:53:19.4881861Z       "Quot.sound",
+2026-12-06T02:53:19.4882220Z       "propext"
+2026-12-06T02:53:19.4882555Z     ]
+2026-12-06T02:53:19.4882868Z   },
+2026-12-06T02:53:19.4883196Z   "exit_status": 0,
+2026-12-06T02:53:19.4883553Z   "sources": {
+2026-12-06T02:53:19.4884267Z     "AuditForwardCaps.lean": "977e3ac4e5905ab4a9d331e567de2e303712adef45afda68bc7640c30c8d23c0",
+2026-12-06T02:53:19.4885715Z     "AuditForwardCore.lean": "0b3584f0e3b185c287a860ba6266694c81b23d03fe15f3eba4554c4397edcfa5",
+2026-12-06T02:53:19.4886938Z     "CappedSearch.lean": "3591f2e9bc9df73a3bdb5a409ed21dcf921ffeb70d1f5477faf3c1bf49ad4952",
+2026-12-06T02:53:19.4888080Z     "ForwardCap01.lean": "13fa2332c509612118351140d86df59f01bf5e095a529f886cb97334c1739f2c",
+2026-12-06T02:53:19.4889195Z     "ForwardCap02.lean": "8750afb4957142e78ccec23441cb8eb8fee3588669572fdbd2e8a84552c58a04",
+2026-12-06T02:53:19.4890072Z     "ForwardCap03.lean": "9b18b0ef315b401af64e47aade6ad6d005e1149a00599b828b44e318bb094180",
+2026-12-06T02:53:19.4890738Z     "ForwardCap04.lean": "e511931f95c824b3baf91c9d60fe09ce363323d7b166cf007dd9d8972d24a7e6",
+2026-12-06T02:53:19.4891396Z     "ForwardCap05.lean": "dce3651a54739ecfe931a496748739e6797200579e99468cbf4b76ba20f2be63",
+2026-12-06T02:53:19.4892037Z     "ForwardCap06.lean": "c053a2ba3aee6c7e0c4d3f71796a5a007b8f7f6cd64496cb425a504d5f2370f4",
+2026-12-06T02:53:19.4892697Z     "ForwardCap07.lean": "4fa19d3a923a8ff4809c455030b16d554b4bff58fc58439efab522348da62616",
+2026-12-06T02:53:19.4893379Z     "ForwardCap08.lean": "09fe018e195f22b458a806c6f067b45bdb51e45e561ba11bcb18a0c92be4bb6e",
+2026-12-06T02:53:19.4894513Z     "ForwardCap09.lean": "bb39f47ca22f1416bc9ad8dc567cb7d3546e2c62dfaaf87b7425dc548edf4a28",
+2026-12-06T02:53:19.4895193Z     "ForwardCap10.lean": "2addf68292290ac137e42767df5a0b94a45398f1d174a72f58c0849a8f74c99c",
+2026-12-06T02:53:19.4896062Z     "ForwardCap11.lean": "c5ff65d6e1b3431e5a04ca1992a816db6452102ff0430b923ac0d093ecdbaa1b",
+2026-12-06T02:53:19.4896940Z     "ForwardCap12.lean": "7a6c9cbeed7a9e384e9cc7262b2151dc86406c0bc3f3aef15887a18b1d67a94a",
+2026-12-06T02:53:19.4897579Z     "ForwardCap13.lean": "81ad5eb8528612d9c1b572c6354df708cfb1d3e1ae65168b3e4c549cbe2a9823",
+2026-12-06T02:53:19.4898202Z     "ForwardCap14.lean": "d51d8297e40cedc3b17a196353b51dd5c83253344e1496372d316e0db25a0c42",
+2026-12-06T02:53:19.4898854Z     "ForwardCap15.lean": "42b9d6a7c6815d817211f10e7419420480ab5ba90d716f75e5a82edf56a095b1",
+2026-12-06T02:53:19.4899484Z     "ForwardCap16.lean": "370ef85a3e8b0b57c9df5c27eaaddc10043a24adfae2ec92c532e971135fa5fe",
+2026-12-06T02:53:19.4900197Z     "ForwardCap17.lean": "1f824fbd61975b93edef432dea3a464a1f264ee2a071fe7a48b70d1375e9847a",
+2026-12-06T02:53:19.4900844Z     "ForwardCap18.lean": "37e49e3be7364551e1c087b2da4279242715718a9510199a79ee512abe41df87",
+2026-12-06T02:53:19.4901466Z     "ForwardCap19.lean": "873252f65e8852f24351807c9a13ac5522da76b880c8de85c43698c297bb0a76",
+2026-12-06T02:53:19.4902084Z     "ForwardCap20.lean": "78a6834ee3d202513f027602488355d426c7fc772922eb24876643ff5a70f145",
+2026-12-06T02:53:19.4902709Z     "ForwardCap21.lean": "a2dc0ab8e2d3f5d7c269884571ac0071523cbaf107a5fb7f8f831d8371fc0b49",
+2026-12-06T02:53:19.4903332Z     "ForwardCap22.lean": "b965614e0c8dfe6566399ed85511a15c507036b2d2de50fdd54b44b642dafab8",
+2026-12-06T02:53:19.4903954Z     "ForwardCap23.lean": "c756ffbef5f6a758b9d8467fe37a27a9dc994996181a13cb397956602c61cb52",
+2026-12-06T02:53:19.4904608Z     "ForwardCap24.lean": "0a522f2910c7636130338e084d8c2ec39e0a0ded23c1aa475159200d6984c01a",
+2026-12-06T02:53:19.4905222Z     "ForwardCap25.lean": "07f42e2d068d0d51488c1033288e939124c40f78a373b6d413671dfc43d1304c",
+2026-12-06T02:53:19.4905838Z     "ForwardCap26.lean": "68fb9e9942168be2c7ffff9197c20c48647525ed67b8b270a41c65a101efdc3b",
+2026-12-06T02:53:19.4906466Z     "ForwardCap27.lean": "df03c26ea41859879697a223bb0daae2c922f9b9d081ccb8906af9f45262fbc7",
+2026-12-06T02:53:19.4907089Z     "ForwardCap28.lean": "b6c53e9419b5141600635490dab1920a0eb52dd13c4738e0d6fbe67d5e765782",
+2026-12-06T02:53:19.4907714Z     "ForwardCap29.lean": "6932da97c0a1bc231ea537d4e7d295ae2ff1d653fcb2e71d47db6e5130a0752f",
+2026-12-06T02:53:19.4908347Z     "ForwardCap30.lean": "4c6a0e1ea31907bdcbf731ca44f1e1edcd05fac8bc8bc4408a69740827cb4d4f",
+2026-12-06T02:53:19.4908975Z     "ForwardCap31.lean": "2e841c284754e2e70c36f16d9dc447767ec704c88b87589111008147ff67198c",
+2026-12-06T02:53:19.4909760Z     "ForwardCap32.lean": "1cf90732d9ee3d99174d2f5eada14d4830203e7c6920659d65aab2efd5d43d36",
+2026-12-06T02:53:19.4910386Z     "ForwardCap33.lean": "569fc6030f0f94a10f12b4961d91c8babf04fa3723274f6c394982c37d65a75c",
+2026-12-06T02:53:19.4911013Z     "ForwardCap34.lean": "e3de23d2a66a27cd71cbbb1072dc20d61f361f2ef0e49421bffb42b29b1f57c7",
+2026-12-06T02:53:19.4911643Z     "ForwardCap35.lean": "165cba9154ee3361d9b70f9279db56edcefb99596c59df9e7b4697ec3364baca",
+2026-12-06T02:53:19.4912704Z     "ForwardCap36.lean": "2031a562ae60c44fe44e71cf576a3c305f0a7949d15f9d66550f008db7c69fe3",
+2026-12-06T02:53:19.4913370Z     "ForwardCap37.lean": "b3bada8020cd2fb7896474c24c266b238c4b3d7adc7c9fc15d40d0e14678dd13",
+2026-12-06T02:53:19.4914025Z     "ForwardCap38.lean": "c2d66945d79cc98c97a621d0aab0f5aaaf2cb01db4561e06923997d676e08325",
+2026-12-06T02:53:19.4914731Z     "ForwardCap39.lean": "1a61c51451f946fab1ed5f23a70371a1bad6983cb3ec652ed71083ac37eea6df",
+2026-12-06T02:53:19.4915416Z     "ForwardCap39Case000.lean": "9e7e4f7679b13dcd9fd08437cde793f9de0b2f15d7fbca5d17ea953390a1f3f5",
+2026-12-06T02:53:19.4916326Z     "ForwardCap39Case001.lean": "4bed01a615c34bf70c67f9aff340999cc6cdb235d53346b99c466ba72ff9643d",
+2026-12-06T02:53:19.4917362Z     "ForwardCap39Case002.lean": "2b5aa92861f84f44654b6da86a60d4360457d6e9705384f96584561025a58e6f",
+2026-12-06T02:53:19.4918054Z     "ForwardCap39Case003.lean": "a0a88ab3311d09941f965d677ca63c8f16e06ec263bf313b3b4bba8962c101ba",
+2026-12-06T02:53:19.4918735Z     "ForwardCap39Case004.lean": "c2197f31913427cba6a665ec9b2254f3a174f24b97d113e2a6822f041273499a",
+2026-12-06T02:53:19.4919405Z     "ForwardCap39Case005.lean": "151d17f1b378ee693754b35c71cff9d1c57b7a3570141b4f49f36c1b7759dde3",
+2026-12-06T02:53:19.4920106Z     "ForwardCap39Case006.lean": "7195598a413541b46918057abbb424c47d9da02879a8c1c4c89035bcc4e2eea4",
+2026-12-06T02:53:19.4920778Z     "ForwardCap39Case007.lean": "6eca7728cfed4685e1475438c12bef8b163856230d84a0b91140f08917585d76",
+2026-12-06T02:53:19.4921455Z     "ForwardCap39Case008.lean": "7a07a0f56d1b390f6eeb870ee998c16f7895616e3ffefd01769877f0dee05d0f",
+2026-12-06T02:53:19.4922127Z     "ForwardCap39Case009.lean": "e86ecdfea231d351502257614b567d09607180b7685944a28a530acba058ddaf",
+2026-12-06T02:53:19.4922808Z     "ForwardCap39Case010.lean": "5a63eb210d9e5ba2dcbcf5c1c22f0dc0857f7ca4c08309f1fbf1bf464b1aa39b",
+2026-12-06T02:53:19.4923498Z     "ForwardCap39Data.lean": "b36bf50860eb8fa9169accc0ece9c634a8eb83e758a8a64250df6ed3637325aa",
+2026-12-06T02:53:19.4924169Z     "ForwardCap39Join.lean": "12c598c8c5b3d172220b2df8a83a49f913dea99763a49c0ba61893b69112b8c8",
+2026-12-06T02:53:19.4924846Z     "ForwardCap40.lean": "5bf11e251f45f8c9d6adbb4b543bb4e46c63c8783734a7c8595ff8079cd238b6",
+2026-12-06T02:53:19.4925484Z     "ForwardCap41.lean": "3f28b3add0f5291cbc4e49d92af5f882bce4a2c1c62a78993447e52dacdbfdfe",
+2026-12-06T02:53:19.4926159Z     "ForwardCap41Case000.lean": "f51aef412daee9b2f447881bffb83a1bcd2ed9656a880d48fc5233da9d3793c5",
+2026-12-06T02:53:19.4926864Z     "ForwardCap41Case001.lean": "f849b6aeb1a00b45000a96a92187fc9d18ccdfeccc5f71506cc62c741bf83114",
+2026-12-06T02:53:19.4927550Z     "ForwardCap41Case002.lean": "33759915bac0841447475d3bb304e5a22965b9ddb9f2582bbd60f8d61ce98075",
+2026-12-06T02:53:19.4928253Z     "ForwardCap41Case003.lean": "ca1a856a2b1d2bc950be48ca8cc1f946ac2dc0d01f0f7607d24fede0780aada5",
+2026-12-06T02:53:19.4928935Z     "ForwardCap41Case004.lean": "6fde6cc69114df1a4602131d3175977356ed974b9522a2ddb58a05b365697a91",
+2026-12-06T02:53:19.4929682Z     "ForwardCap41Case005.lean": "171a7818d54dfcd1c8e8e2b3bdb3ff7eb88ae4277cd9f5b4ef025eba3d1aad90",
+2026-12-06T02:53:19.4930368Z     "ForwardCap41Case006.lean": "b61f698bd1ff168dac880f568c9065af129e1406582cd0c9f841ba8833a5fb44",
+2026-12-06T02:53:19.4931053Z     "ForwardCap41Case007.lean": "775dc1f2ae5a748f153be97b153e586194df2da0bdbb74161a07a8e82656e130",
+2026-12-06T02:53:19.4931729Z     "ForwardCap41Case008.lean": "5e93f391dc85ecb3a1ed8b0ec4395f198cc5db525456c5c8455aa7260920c5bb",
+2026-12-06T02:53:19.4932507Z     "ForwardCap41Data.lean": "79a79dcd3511dd178ff8cec19999f2d15d57a7de9eeaf6011085b66cb4e45b84",
+2026-12-06T02:53:19.4933163Z     "ForwardCap41Join.lean": "1b0036b9c957f4545c697f686f41522755c29786a0386654654ca2b369707e71",
+2026-12-06T02:53:19.4933795Z     "ForwardCap42.lean": "0e8b03f2d79c40d1670280025f9a910b2f7ae6f2a91204e08ce2d4104b0e5020",
+2026-12-06T02:53:19.4934450Z     "ForwardCap42Case000.lean": "ddf99561c12a51729bb9e23f39c9cb4c1727832d76dd370b631d5c1f6f6e723d",
+2026-12-06T02:53:19.4935155Z     "ForwardCap42Case001.lean": "3aaa3e4301d58d3ec5390c32f37421940ca657f08806d750018c176e0e5ba485",
+2026-12-06T02:53:19.4935819Z     "ForwardCap42Case002.lean": "469e3543f5b542e57770d74c1e7121e70781f224805286835e489800c2bc3f7b",
+2026-12-06T02:53:19.4936876Z     "ForwardCap42Case003.lean": "5bde1ce1fd501f3a82e984a3a04955b66dc922b07b390b80735d492ce345896a",
+2026-12-06T02:53:19.4937569Z     "ForwardCap42Case004.lean": "92045b9b1845dc221384ae0e1d555447fd42d8e74a48d12dbf95fdec4bdbf80b",
+2026-12-06T02:53:19.4938267Z     "ForwardCap42Case005.lean": "bdcc74ef4bf5dbdc79fb22ad4ce5f21da61eec123b7c8927ca3a8cf68911c9ac",
+2026-12-06T02:53:19.4938964Z     "ForwardCap42Case006.lean": "e3f6755a2a4edfc2f7e142325a79df96f0632d80d20c8fcfc42dbf23f27a8e3b",
+2026-12-06T02:53:19.4939748Z     "ForwardCap42Case007.lean": "b9399090c485608c7189ca2d12d53d81103ac0626080cb729b73e9755995f93e",
+2026-12-06T02:53:19.4940467Z     "ForwardCap42Case008.lean": "699c942ee2cbeed348ea47ea43b3c2674aac1bc6cf01227deef505bc6eda30ed",
+2026-12-06T02:53:19.4941146Z     "ForwardCap42Case009.lean": "4c132969167fb1d17a3b8be717da16b9447a415c181854a1746acf980173f55b",
+2026-12-06T02:53:19.4941812Z     "ForwardCap42Case010.lean": "02371b8d65462f985cee950448be25f23b4bb8f8f7f7cedc157b7f9248813ca6",
+2026-12-06T02:53:19.4942486Z     "ForwardCap42Case011.lean": "f07a7a53910b3b1f49fed16d6e48d147d100a8894d61ab5aeb355a3998092916",
+2026-12-06T02:53:19.4943157Z     "ForwardCap42Case012.lean": "b518721ed3a3b7475630cb93a22c56f75e0e3172dcba114a8f7a712ffbd8e0b8",
+2026-12-06T02:53:19.4943843Z     "ForwardCap42Case013.lean": "3ea278554db244a970b03ddde812efbe36ba7ecde744fcdf812bc1e05d2e5ae2",
+2026-12-06T02:53:19.4944517Z     "ForwardCap42Case014.lean": "757a867b01141ffa75a405d3ef94e3d0b201e7869f83380def59e2926935aa7e",
+2026-12-06T02:53:19.4945220Z     "ForwardCap42Case015.lean": "f18df20f9f3576c7f5c6dd99620e386dda7d33f8354af424f9b5e5f1807d2c2b",
+2026-12-06T02:53:19.4945904Z     "ForwardCap42Case016.lean": "4a6240062e7b60c34bdf2b19de707fb4e5ea96f84e66a79db77cccf9e9b9c8be",
+2026-12-06T02:53:19.4946584Z     "ForwardCap42Case017.lean": "6c5173b5a3a6ad3cbdde6d3826335094937d17f1dde83f67f04ab6edd8dce71a",
+2026-12-06T02:53:19.4947263Z     "ForwardCap42Case018.lean": "1521d3ce5ba21f9f35b2cd0fee25ce48066b1d2b42f20dc0c31739730873862a",
+2026-12-06T02:53:19.4947942Z     "ForwardCap42Case019.lean": "3aea1d41b97583788f7d2fecc0bb5101376960ead632aa2e7028fe43d1910de8",
+2026-12-06T02:53:19.4948623Z     "ForwardCap42Case020.lean": "5a6b51aa5ca62cdd9be6e47228de926f7d4fa35f4d59de05e4e9f7a97a5dc38c",
+2026-12-06T02:53:19.4949309Z     "ForwardCap42Case021.lean": "963213b21daa19493897d183bbcd92ea8e12cefafd52cf21c2c96b3f45a56a90",
+2026-12-06T02:53:19.4950012Z     "ForwardCap42Case022.lean": "56abe1f4235019940f96d1634201477480c9a8a8eb09b81f7d1e145cbf370988",
+2026-12-06T02:53:19.4950690Z     "ForwardCap42Case023.lean": "5b18baec7d61cceafb4cf147a6ff5030c14de4370643d43405eb15275befd97b",
+2026-12-06T02:53:19.4951378Z     "ForwardCap42Case024.lean": "cc5a5c8256debc22ff88d3c102793539bfabc17eb580d72a1e1bce94bdb52143",
+2026-12-06T02:53:19.4952059Z     "ForwardCap42Case025.lean": "fb3a8ba9552afd8368912b82dbe0df7f9801339d1e543708ab0703704cb0b278",
+2026-12-06T02:53:19.4952732Z     "ForwardCap42Case026.lean": "5c23ada120baab3490865862989215bb1b1f40370bc2f3bd46765da271d37cea",
+2026-12-06T02:53:19.4953411Z     "ForwardCap42Case027.lean": "9d7873809156d39cd5fedb3d810b9af891ff6ac1d440e4bea2c3c5d9b2c64828",
+2026-12-06T02:53:19.4954094Z     "ForwardCap42Case028.lean": "b6e96af0d734a68690c30a9ff4c7d8bf57414ed249e0585516fdfe89f2e89525",
+2026-12-06T02:53:19.4954898Z     "ForwardCap42Case029.lean": "c6c5df186645292eba979dfbad5d13da19f8fa37609f95573c6047b0c4a3b42f",
+2026-12-06T02:53:19.4955576Z     "ForwardCap42Case030.lean": "4c58c9568c00c116e3761c924d3f081e25a61955203e4993eba33cd27e22ee67",
+2026-12-06T02:53:19.4956476Z     "ForwardCap42Case031.lean": "a535049922296b7f4858f926bd905a79b2ed2fd28e713311d071b9e6be273eca",
+2026-12-06T02:53:19.4957400Z     "ForwardCap42Case032.lean": "0f401c98d0308dac53b7342d747fdf7fbd56dfeef46134677c8d5f1fff2ca9d5",
+2026-12-06T02:53:19.4958077Z     "ForwardCap42Case033.lean": "d1632c1086830ec16035d069c2dbfd97898b5298f50980723a9f22b5fba06990",
+2026-12-06T02:53:19.4958749Z     "ForwardCap42Case034.lean": "ae0e6f0851e4f9676ba5e5d7820adfeb018d4643d305f83d5060340df4c59fe6",
+2026-12-06T02:53:19.4959426Z     "ForwardCap42Case035.lean": "66d61e4e29b2f1eba5b8990704678327e53cc90f33b03349ba154e20230e19a8",
+2026-12-06T02:53:19.4960134Z     "ForwardCap42Case036.lean": "e71c881c17d9ee2129f9ee0ee9ebf4e8c9b280a00ac0ddc69674d9a43cf75400",
+2026-12-06T02:53:19.4960825Z     "ForwardCap42Case037.lean": "886d374bcd6d946ddea2fd191c337beeac22e5531481b6d137588d5f9f53cf90",
+2026-12-06T02:53:19.4961515Z     "ForwardCap42Case038.lean": "d806af831ace7ade71218fbefaf709a5a1ea76169140b8403bd1c034e28a914f",
+2026-12-06T02:53:19.4962848Z     "ForwardCap42Case039.lean": "362c3bf3e7e88c99f34938f3464b118bde3b97fe70de9c5b1930ef6331eb6c46",
+2026-12-06T02:53:19.4963622Z     "ForwardCap42Case040.lean": "1c6b39a5fc54c2be2ffa6a31d9f54afe35971ac48d7d3ee22b703e398f66763b",
+2026-12-06T02:53:19.4964333Z     "ForwardCap42Case041.lean": "f481ac99c318617b52b1d1f37aaa9867a35d3faaa0ea9f5f16924080d8c1ed2f",
+2026-12-06T02:53:19.4965086Z     "ForwardCap42Case042.lean": "2152d5e587aacda7e89cdc2e4e83d227e9d8163a3cd331e7464df62ea20d451e",
+2026-12-06T02:53:19.4965796Z     "ForwardCap42Case043.lean": "13487b960489f5b8df50391fbdb66b14972c1915842e8f789db74cb7b694b8d6",
+2026-12-06T02:53:19.4966477Z     "ForwardCap42Case044.lean": "411da01268db1f9445dd333c6b5782ceb2bfadae43053d0ef8d6bd5d2f9feaa7",
+2026-12-06T02:53:19.4967183Z     "ForwardCap42Case045.lean": "de63594d2b49184aab723c4af001c64ebadab3fca99af1f3c29e5fcb1beaa107",
+2026-12-06T02:53:19.4967879Z     "ForwardCap42Case046.lean": "5492a4e2aac540a081b7060c2f95c7a21b3ce6974a2826d355740fdad9a04e7a",
+2026-12-06T02:53:19.4968565Z     "ForwardCap42Case047.lean": "1698668dfffa867248bfaa2cb7f4f6b529b2603b9c8ee4f48b326356fd2c5c27",
+2026-12-06T02:53:19.4969244Z     "ForwardCap42Case048.lean": "f3dab073411773a775b43a57c77fe310492db412bd0859cdc1046d4f9d2c476b",
+2026-12-06T02:53:19.4969921Z     "ForwardCap42Case049.lean": "900c238f643f20dd2ae393b504012c72bf75766a671e1c21b1c7fd35b465a70f",
+2026-12-06T02:53:19.4970629Z     "ForwardCap42Case050.lean": "95ed7482c3976581c92d4d87b499a4ba6cffff20d4ead324d8a073e0c0dc5717",
+2026-12-06T02:53:19.4971306Z     "ForwardCap42Case051.lean": "00c287274fcb43e3c45d61d94308a963211bb2d1a011c46e916bce2f8e7bb34d",
+2026-12-06T02:53:19.4971983Z     "ForwardCap42Case052.lean": "708e8c4efcb84243f6b14a8337fa879e3a0315b3659985ee4dfdbe528f3cc44f",
+2026-12-06T02:53:19.4972662Z     "ForwardCap42Case053.lean": "23c4b77740b127816fce11b5a0a51a3d6d20ddad78c538cecfe2b751ff4947c2",
+2026-12-06T02:53:19.4973345Z     "ForwardCap42Case054.lean": "b5d3e6b4c0d2a9624022fa69edb905d7a000ae390919128e6d3b6b00a4e7e3be",
+2026-12-06T02:53:19.4974673Z     "ForwardCap42Case055.lean": "6616a3dc4142cafe70a98e60c377b1790a4163e602583d134b599f8a10a75f16",
+2026-12-06T02:53:19.4975382Z     "ForwardCap42Case056.lean": "acc9c18bc4f9714b5bc1e655578a0b9a650b385eb2c2f07e84c9b6f66b4472c2",
+2026-12-06T02:53:19.4976098Z     "ForwardCap42Data.lean": "07c87be0f218071b1e3cbc817f92c40d4c15c477a7924bf2d53680a2dee7f8db",
+2026-12-06T02:53:19.4976768Z     "ForwardCap42Join.lean": "1fe5ca68858a7e0d8b6590ccf47bc34756e94152fa86c7b4db13ffd32ff2e49b",
+2026-12-06T02:53:19.4977429Z     "ForwardCap43.lean": "fdac2ecd62d84e40d069c3fafc1c8544ef27245fd000b97454159a166c5e19d0",
+2026-12-06T02:53:19.4978236Z     "ForwardCap44.lean": "51e89f55fd50775fb9fb3ea9ef6b9c4d58e3de887b0e3896f5caa572648e0897",
+2026-12-06T02:53:19.4978902Z     "ForwardCap44Case000.lean": "1c5af60bc0b15555ed3202fd95cd7cdea0e9c8a4afa340132526a0fc8517ec01",
+2026-12-06T02:53:19.4979602Z     "ForwardCap44Case001.lean": "65fae3b35dac07598bf3966e78e4f4cc049836e6b503032b5d71f10ccf2aaaa2",
+2026-12-06T02:53:19.4980285Z     "ForwardCap44Case002.lean": "02aba5ad620844ae54c3f390b48ef1f20ad876662bef8c96c1a632dc739af701",
+2026-12-06T02:53:19.4980994Z     "ForwardCap44Case003.lean": "f7d77115e3573ce6cbebe285979b88ff06877f324b40d0549bed17451f964139",
+2026-12-06T02:53:19.4981673Z     "ForwardCap44Case004.lean": "79b681d2731e45bfc8d9a0e2a5c9d6245e8bbce7df16452ab099602f2a5403fc",
+2026-12-06T02:53:19.4982342Z     "ForwardCap44Case005.lean": "33d1222928dba8596ba997d85609cb38a18d37f7212d628433799f4819ca20cc",
+2026-12-06T02:53:19.4983002Z     "ForwardCap44Case006.lean": "399d31a91f97124235e3bac2132c33427ff6eed794e944bf60b0c546430c49aa",
+2026-12-06T02:53:19.4983670Z     "ForwardCap44Case007.lean": "8785f7a139094a33cb70bd867096bb8319155ca9144ae003c1605b88c07f48ad",
+2026-12-06T02:53:19.4984335Z     "ForwardCap44Case008.lean": "aae424a216d900a089f78689604310b3c55038b92c91fdc6df6338b85def5889",
+2026-12-06T02:53:19.4985088Z     "ForwardCap44Case009.lean": "2969769e63c2a5a42057482acc9b560a5358b296af930f03b08083c02a03a28a",
+2026-12-06T02:53:19.4985800Z     "ForwardCap44Case010.lean": "bdcae16d66e6278339038617867b9c41e89eb35b331cda0a5a7afe6f4b81ec6e",
+2026-12-06T02:53:19.4986493Z     "ForwardCap44Case011.lean": "f88d92e8b3088d1b18fc7e2694c1ee619e0e0ff4bd6583116e4199d483509243",
+2026-12-06T02:53:19.4987175Z     "ForwardCap44Case012.lean": "6fffa4a6eda914abb10500d242b635c731252fdb9307202dbb76983b53a60211",
+2026-12-06T02:53:19.4987853Z     "ForwardCap44Case013.lean": "70b9420f62bc3b5fa432435203ccd453af5884a537a124a02592cdf364b88303",
+2026-12-06T02:53:19.4988529Z     "ForwardCap44Case014.lean": "576476ce3c5b3a326865462d1c05a0394c42e3bc5cd90494f0f9837f9081f738",
+2026-12-06T02:53:19.4989209Z     "ForwardCap44Case015.lean": "22984f6296b1c56bc318d413cebcb8de741afa83d7bfcedf36c3d0f8328d1727",
+2026-12-06T02:53:19.4989887Z     "ForwardCap44Case016.lean": "5569cd82a9091e01d9902fd6328519cc37f01bf338649656ecd5d89557b97099",
+2026-12-06T02:53:19.4990599Z     "ForwardCap44Case017.lean": "613fc948e5844d37e6e7cbff58e9b7410cac0310b6ca2fc10bc64bb3fad875f4",
+2026-12-06T02:53:19.4991275Z     "ForwardCap44Case018.lean": "7f2784339641c08a6d4996455542642249c1b2e112a038ca7be0bba337037458",
+2026-12-06T02:53:19.4991958Z     "ForwardCap44Case019.lean": "6cb27afdb90f4b2e3a558e3665cb9db8bd41ea8f82a432533e0ba5e97164e195",
+2026-12-06T02:53:19.4992643Z     "ForwardCap44Case020.lean": "0cb044d747d346fad5099b60984cb60da88948cd655d0fc519e9442aa64797b2",
+2026-12-06T02:53:19.4993323Z     "ForwardCap44Case021.lean": "4cea11dc87785d21d6db02b64eaa9f3b7222b6dd95ff42e6703ff691d4fed178",
+2026-12-06T02:53:19.4994197Z     "ForwardCap44Case022.lean": "b80d103d46623544bd8214e3d573ef00a677baae7745b069623579605c1f1afe",
+2026-12-06T02:53:19.4995094Z     "ForwardCap44Case023.lean": "1f13e0ced1e65b0a84a8a20c891e8de325c4d67437be7a97f4e94aa3f2a9c0f3",
+2026-12-06T02:53:19.4995814Z     "ForwardCap44Case024.lean": "f898ebf12715f3644ebf5419888bbf79a3f682ec5920c05b3c5d004a50f5fc37",
+2026-12-06T02:53:19.4996494Z     "ForwardCap44Case025.lean": "998032d74de18bc4a10acd4a42f69e830fe2fc110afa2aa6316d661bd815a88b",
+2026-12-06T02:53:19.4997172Z     "ForwardCap44Case026.lean": "de1141468684e5719b73b4f918ce72d61578787bd8ead7f11362305fe6b8d351",
+2026-12-06T02:53:19.4997853Z     "ForwardCap44Case027.lean": "cf093d273feba38db73e3df3067534fda3d48c18d8f06633dae4d81b07f53b50",
+2026-12-06T02:53:19.4998534Z     "ForwardCap44Case028.lean": "a4f9a42c71b77d50384a9f84e14c2f9dc9b8f8f28113bacb4209d9724cb7abae",
+2026-12-06T02:53:19.4999213Z     "ForwardCap44Case029.lean": "6d73b9cbff5e0945e8195998d02a5544a60d2ad5018ab96c09fe10616c3620c6",
+2026-12-06T02:53:19.4999891Z     "ForwardCap44Case030.lean": "e7befcec1e861873d5718d364521272275d7c8c5fd62cc0cc702c3f5b22489b9",
+2026-12-06T02:53:19.5000731Z     "ForwardCap44Case031.lean": "870f2a6a444063161c24730e5b232cf50b3bd3d60156b6209ab3a7e2494b03da",
+2026-12-06T02:53:19.5001421Z     "ForwardCap44Case032.lean": "cdb4ef526200b7bba9c357703e101b491d39abee01959569e4cc60cb7d36298e",
+2026-12-06T02:53:19.5002104Z     "ForwardCap44Case033.lean": "56958927d71b593dbf912abfd9891915457217ed3d7053fcd570e882abd7ef78",
+2026-12-06T02:53:19.5002775Z     "ForwardCap44Case034.lean": "48153cb5749457bfdc6889dfc19a8ad634b87729d5586e69b720917927c531bd",
+2026-12-06T02:53:19.5003446Z     "ForwardCap44Case035.lean": "14c4c9d1e76c7923ac83b405ebe9bc506080df9a690f7bfdd02717220c14659d",
+2026-12-06T02:53:19.5004126Z     "ForwardCap44Case036.lean": "8851a468afdc048f45be2c210c266960e09f312ad143b08094f85b876ad39f90",
+2026-12-06T02:53:19.5004804Z     "ForwardCap44Case037.lean": "d92f97ddf840eee65df422730794df97e7ca5867fa47639365fc1f39180326f4",
+2026-12-06T02:53:19.5005519Z     "ForwardCap44Case038.lean": "00dc4c5bd6769fa1a36d64bdb7bc0c3a8d7e878763cf27ea454a066921cd0bce",
+2026-12-06T02:53:19.5006200Z     "ForwardCap44Case039.lean": "6f9973257fcc042b38b533411f024a71e6787dce8058c8b3b1e0e0a0ad2db14f",
+2026-12-06T02:53:19.5006882Z     "ForwardCap44Case040.lean": "6014ebaded29effa2dbe554a6c5f5445a814dafd3ea9903df9368848a487411b",
+2026-12-06T02:53:19.5007657Z     "ForwardCap44Case041.lean": "94b4850fca22efd4740ea8e70a24dddde27372475523409d67b731e0b006009f",
+2026-12-06T02:53:19.5008363Z     "ForwardCap44Case042.lean": "2f3389256572f6ed0f7f15f4faa468345249234ae38fb8361a7d7330d56b2bbe",
+2026-12-06T02:53:19.5009068Z     "ForwardCap44Case043.lean": "9f234cb10a2dd73a3b2ddb80e04e5187c0cb3c5de7b44601aa9b32f68b4f1a9a",
+2026-12-06T02:53:19.5009765Z     "ForwardCap44Case044.lean": "2beab9267f6c1d98e4bce1e07681109bf303f8bc2e1bdf903a7b94741954a08a",
+2026-12-06T02:53:19.5010455Z     "ForwardCap44Case045.lean": "181b1fae57ab1332becf3e9adca6b733d8045034a852a425a152128c256f5b91",
+2026-12-06T02:53:19.5011170Z     "ForwardCap44Case046.lean": "190093a2d19cefe8facb24f9931c5049f6a84eb8c6ed38acd661c0886f273db8",
+2026-12-06T02:53:19.5011852Z     "ForwardCap44Data.lean": "4df5d8b4c5588914625f2e90e1d3fb17f43bc456beb141e023b90dbe0ec06098",
+2026-12-06T02:53:19.5012527Z     "ForwardCap44Join.lean": "c4f6b82eeed030c10de2679a4b9a2790aa0ded99838fa960d7afd30be674d209",
+2026-12-06T02:53:19.5013194Z     "ForwardCap45.lean": "2f96f13d690d567ce2a53e8842d38d43f90452b4316ebba73ac0e3ceb307703d",
+2026-12-06T02:53:19.5013867Z     "ForwardCappedSearch.lean": "47469ad6cd9d01c05206b734d56ce8a1aff1f8c69c7bb6de36c2151796171422",
+2026-12-06T02:53:19.5014925Z     "IntervalSearch.lean": "6066b642d33231eb77bc2e019f324bfe55d0a68ef4f9f44e88a8a1c6f47dce9f",
+2026-12-06T02:53:19.5015624Z     "SpanBounds.lean": "f0a76c469740f89d6ea3cb03ddb043b1b86e77ded9164d5994c0f11a96e7b19c"
+2026-12-06T02:53:19.5016117Z   }
+2026-12-06T02:53:19.5016350Z }
+2026-12-06T02:53:19.6225724Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T02:53:19.6226233Z with:
+2026-12-06T02:53:19.6226541Z   name: native-forward-caps-7d141bd4fa3c7aec925b70ccbafdabbbe1900ac1
+2026-12-06T02:53:19.6227593Z   path: build/*.lean
+build/*.log
+build/*.command
+build/*.jsonl
+build/*.olean
+build/forward-core.receipt.json
+build/forward-caps.progress.json
+build/forward-parts-*.json
+build/forward-caps.receipt.json
+
+2026-12-06T02:53:19.6228434Z   retention-days: 30
+2026-12-06T02:53:19.6228634Z   if-no-files-found: warn
+2026-12-06T02:53:19.6228841Z   compression-level: 6
+2026-12-06T02:53:19.6229031Z   overwrite: false
+2026-12-06T02:53:19.6229218Z   include-hidden-files: false
+2026-12-06T02:53:19.6229423Z env:
+2026-12-06T02:53:19.6229575Z   PYTHONUTF8: 1
+2026-12-06T02:53:19.6229888Z   W382_LEAN: D:\a\math-work\math-work\lean-native\lean-4.33.1-windows\bin\lean.exe
+2026-12-06T02:53:19.6230251Z ##[endgroup]
+2026-12-06T02:53:19.8085624Z (node:2672) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:53:19.8088213Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:53:20.0640099Z With the provided path, there will be 737 files uploaded
+2026-12-06T02:53:20.0646876Z Artifact name is valid!
+2026-12-06T02:53:20.0648282Z Root directory input is valid!
+2026-12-06T02:53:20.3782783Z Beginning upload of artifact content to blob storage
+2026-12-06T02:53:21.4547075Z (node:2672) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:53:22.0863058Z Uploaded bytes 4921986
+2026-12-06T02:53:22.1354546Z Finished uploading artifact content to blob storage!
+2026-12-06T02:53:22.1356247Z SHA256 digest of uploaded artifact zip is 78f9685c06e90293f1f3eecbda3e10ae775300219a1e6cedd95bc90170cdec51
+2026-12-06T02:53:22.1358716Z Finalizing artifact upload
+2026-12-06T02:53:22.4915466Z Artifact native-forward-caps-7d141bd4fa3c7aec925b70ccbafdabbbe1900ac1.zip successfully finalized. Artifact ID 15966876837
+2026-12-06T02:53:22.4917226Z Artifact native-forward-caps-7d141bd4fa3c7aec925b70ccbafdabbbe1900ac1 has been successfully uploaded! Final size is 4921986 bytes. Artifact ID is 15966876837
+2026-12-06T02:53:22.4927090Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47599167474/artifacts/15966876837
+2026-12-06T02:53:22.5357432Z Post job cleanup.
+2026-12-06T02:53:22.7344399Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T02:53:22.7722622Z git version 2.56.1.windows.1
+2026-12-06T02:53:22.7778769Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\ebd253a9-c9d3-4e72-8925-d7fcffe1bd6c\.gitconfig'
+2026-12-06T02:53:22.7800328Z Temporarily overriding HOME='D:\a\_temp\ebd253a9-c9d3-4e72-8925-d7fcffe1bd6c' before making global git config changes
+2026-12-06T02:53:22.7801525Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:53:22.7812556Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\prior
+2026-12-06T02:53:22.8186052Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:53:22.8558296Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:53:23.4275837Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:53:23.4652870Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:53:24.0153188Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:53:24.0522628Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:53:24.6362926Z Post job cleanup.
+2026-12-06T02:53:24.8186596Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T02:53:24.8566891Z git version 2.56.1.windows.1
+2026-12-06T02:53:24.8633801Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\5aa03e0d-d125-406a-ba4b-67d5b11b9281\.gitconfig'
+2026-12-06T02:53:24.8656492Z Temporarily overriding HOME='D:\a\_temp\5aa03e0d-d125-406a-ba4b-67d5b11b9281' before making global git config changes
+2026-12-06T02:53:24.8657964Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:53:24.8671160Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\current
+2026-12-06T02:53:24.9073694Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:53:24.9443842Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T02:53:25.4951310Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:53:25.5329319Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T02:53:26.0738725Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:53:26.1100573Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T02:53:26.6842185Z Cleaning up orphan processes
+2026-12-06T02:53:26.7327440Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
