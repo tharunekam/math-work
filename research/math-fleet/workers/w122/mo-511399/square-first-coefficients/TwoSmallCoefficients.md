@@ -1,0 +1,7 @@
+# Complete coefficient intervals at two small marks
+
+For each of the twenty first coefficient pairs listed in the receipt, each 1≤x<y≤96, and every integer 10^12<c≤10^150, solve the two original square requirements exactly. Define d=sf((1+ax)(1+bx)), e=sf((1+ay)(1+by)). Then 1+cx=d s² and 1+cy=e t². Their difference gives y d s²−x e t²=y−x. With H=y d s, this becomes H²−x y d e t²=y d(y−x). Remove a square factor of the radicand and enumerate the reduced norm branches by Legendre's criterion as in WeightedConstants.md. Prime factors of the norm come directly from y,d,y−x. The split case uses both factors of the norm, and every projected coefficient is checked against the original requirements.
+
+There are 91,200 prescribed pairs with first coefficients counted, giving 44,397 distinct triples. The initial pairs and any positive integral regular input yield 18,874 two-mark and 25,523 three-mark sources after the specified follow-up. The 25,523 sources with at least three constructed marks were also tested at every x≤131072. No fourth mark arose in this follow-up. The coefficient enumeration is complete for the stated mark pairs and coefficient interval; the follow-up is bounded.
+
+Reproduce a single pair with `node two-small-coefficients.mjs 1 2 96 150 1000000000000 131072`. The controls mode compares 1224 coefficient fibers to a direct scan and recovers all 87 coefficient incidences.

@@ -2,6 +2,8 @@
 
 For integers 0<a<b and a positive integer x with A²=1+ax and U²=1+bx, the following construction produces a third coefficient together with another positive input. Both quantities must pass the indicated integrality conditions. The specializations below give infinite primitive four-input families, including two previously published five-input curves.
 
+Andrej Dujella's 2026 problem list already records infinite four-input families with coefficient pairs (1,8) and (k²−2,k²−1). Those pairs also occur in the constructions below. The problem list credits the five-input triple (1,8,28440881) to Dujella and (5,24,3749) to Vinko Petričević. The calculations here provide the shared secant formulas, the fixed-height classification and the unbounded-height specialization. [Problem 1.5, page 2](https://web.math.pmf.unizg.hr/~duje/pdf/open2.pdf) and [MathOverflow 511399](https://mathoverflow.net/questions/511399).
+
 ## Two elementary square identities
 
 Let p,q be relatively prime positive integers and S=qU+pA. Put ℓ=bq²−ap² and suppose ℓ≠0. Define
