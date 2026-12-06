@@ -53,7 +53,7 @@ The number of uncovered sites is at least $H/(2x)-2B^{34}$. At $H=4xB^{34}+1$ th
 
 ## Stronger order with the same method
 
-Using the tilt $\prod(1+3/p)\le e^6<729$ gives $3^s e_s\le729$. With even order $r_j=10+2j$ and $q_j\ge1/81$, the relative loss is at most $(1/3)(1/9)^j$. Its sum is at most $3/8$. The modulus exponent becomes $\sum (11+2j)/2^j=26$, giving $Y(x)\le 2^{54}x^{53}$. This adjustment has an elementary proof; the first full Lean source requests the exponent 69.
+Using the tilt $\prod(1+3/p)\le e^6<729$ gives $3^s e_s\le729$. With even order $r_j=10+2j$ and $q_j\ge1/81$, the relative loss is at most $(1/3)(1/9)^j$. Its sum is at most $3/8$. The modulus exponent becomes $\sum (11+2j)/2^j=26$, giving $Y(x)\le 2^{54}x^{53}$. `BlockImproved.lean` now composes this bound from the original canonical covering length, the common sparse support and three-weight moments. Both complete Lean sources await their end-to-end kernel runs. The secondary integer replay uses the exact formal dyadic cutoff choice, checks all 1,003 finite inputs and tests the stronger $3/8$ relative error budget.
 
 ## Arithmetic checks
 

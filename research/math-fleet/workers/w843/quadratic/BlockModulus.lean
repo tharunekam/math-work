@@ -49,13 +49,13 @@ theorem accumulated_modulus (p : ℕ) (Q : ℕ → Finset ℕ) (k D : ℕ → �
         · exact val.2.1 _ hx
       have no : Disjoint X Y := Finset.disjoint_left.mpr fun _ hx hy =>
         Finset.disjoint_left.mp sep (left hx) (right hy)
-      have local : (∏ q ∈ Y, q) ≤ (D n)^(2*k n+1) := by
+      have local_product : (∏ q ∈ Y, q) ≤ (D n)^(2*k n+1) := by
         calc
           _ ≤ ∏ _q ∈ Y, D n := Finset.prod_le_prod' (fun q hq => size n (by omega) q (right hq))
           _ = (D n)^Y.card := by simp
           _ ≤ _ := Nat.pow_le_pow_right (base n (by omega)) card
       rw [prod_union no, prod_range_succ, ← Nat.mul_assoc]
-      exact Nat.mul_le_mul (inherited _ previous) local
+      exact Nat.mul_le_mul (inherited _ previous) local_product
     intro T membership
     change T ∈ joinFamilies s.core A ∪ (joinFamilies s.extra A ∪ joinFamilies s.core B) at membership
     rcases mem_union.mp membership with good | extra

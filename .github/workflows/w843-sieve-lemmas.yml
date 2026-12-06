@@ -201,10 +201,12 @@ jobs:
           src="$PWD/evidence/$WORKER/quadratic"
           out="$PWD/results/polynomial"
           mkdir -p "$out"
+          node "$src/block-sieve.mjs" --53 > "$out/short-orders.json"
+          cmp "$src/block-sieve-53.json" "$out/short-orders.json"
           cd formal
           lake build FormalConjectures/ErdosProblems/687.lean > "$out/import-build.log" 2>&1
           failed=0
-          modules=(QuadraticResidual AffineCapacity DyadicWheel Bonferroni IntersectionCounts EulerBounds Quasipolynomial BlockProduct BlockMoments BlockShell BlockPartition BlockSupport BlockRounding BlockEnvelope BlockConvolution BlockExtension BlockState BlockIteration BlockModulus BlockCanonical BlockPolynomial)
+          modules=(QuadraticResidual AffineCapacity DyadicWheel Bonferroni IntersectionCounts EulerBounds Quasipolynomial BlockProduct BlockMoments BlockShell BlockPartition BlockSupport BlockRounding BlockEnvelope BlockConvolution BlockExtension BlockState BlockIteration BlockModulus BlockCanonical BlockOrders BlockWindow BlockPolynomial BlockImproved)
           for module in "${modules[@]}"; do
             if ! lake env python3 -I "$src/check.py" "$src/$module.lean" "$out"; then failed=1; fi
           done

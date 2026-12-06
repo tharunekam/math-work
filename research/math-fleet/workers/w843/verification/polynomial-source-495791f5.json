@@ -1,0 +1,302 @@
+{
+  "source_commit": "495791f530cc382c7285653f106172c48076b2e4",
+  "canonical": "Erdos687.Y",
+  "end_declaration": "Fleet687.Bonferroni.Y_polynomial",
+  "status": "source and import-order reproducibility; original kernel pending",
+  "modules": [
+    {
+      "module": "QuadraticResidual",
+      "blob": "8eefcfec8f8faebb64e6dc23d6744f98a92271a1",
+      "sha256": "7f883923d15557313491814c229cc4831ef73d4fec1e05968bfe400463a0c331",
+      "imports": [
+        "Mathlib"
+      ],
+      "named_axiom_reports": [
+        "residual_iff_eventual",
+        "residual_of_little_o"
+      ]
+    },
+    {
+      "module": "AffineCapacity",
+      "blob": "f065ab138dfbd8171d4c7ea47bdc33db70188662",
+      "sha256": "e0a3f30eac930be7b7c38c6877b2646113ef3b697c8cd36333299ced2bf7fd94",
+      "imports": [
+        "QuadraticResidual",
+        "Mathlib"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.AffineCapacity.interval_capacity",
+        "Fleet687.AffineCapacity.covered_lt_wheel_window",
+        "Fleet687.AffineCapacity.Y_lt_wheel_window",
+        "Fleet687.AffineCapacity.Y_lt_wheel_window_of_le",
+        "Fleet687.AffineCapacity.capacity_budget_of_inverse_sum",
+        "Fleet687.AffineCapacity.Y_lt_reciprocal_wheel"
+      ]
+    },
+    {
+      "module": "DyadicWheel",
+      "blob": "5be92bd8b857872ac2e307ad983e5a34dd53477b",
+      "sha256": "6cf77ac959e0969ac7b9d1f50da6102c08c7d21ff5b9b242b68c89d3e0da5e73",
+      "imports": [
+        "AffineCapacity",
+        "Mathlib.Data.Nat.Choose.Bounds"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.DyadicWheel.dyadic_tail_card",
+        "Fleet687.DyadicWheel.mass_le_card_div",
+        "Fleet687.DyadicWheel.mass_four_fifths",
+        "Fleet687.DyadicWheel.Y_below_dyadic_window",
+        "Fleet687.DyadicWheel.Y_subexponential_all_cutoffs",
+        "Fleet687.DyadicWheel.shell_mass",
+        "Fleet687.DyadicWheel.doubling_shell_mass"
+      ]
+    },
+    {
+      "module": "Bonferroni",
+      "blob": "e4a0827fc1df77ef3a888bf2467e27efc52e7027",
+      "sha256": "df62f59ba63af0d980db4b7316806ffee641423fc0cac22518ce40e84289ab6a",
+      "imports": [
+        "QuadraticResidual",
+        "Mathlib.Data.Nat.Choose.Sum"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.truncation_error",
+        "Fleet687.Bonferroni.interval_sandwich",
+        "Fleet687.Bonferroni.Y_lt_of_positive_truncation"
+      ]
+    },
+    {
+      "module": "IntersectionCounts",
+      "blob": "c4c1ff0dc54d8ef565dc8eb5ea60eebda8971b1c",
+      "sha256": "7be098d44021501c25683916ae0fca59c9558a8b2f1ba34fa0364078dd20d242",
+      "imports": [
+        "Bonferroni",
+        "Mathlib"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.moment_eq_intersections",
+        "Fleet687.Bonferroni.intersection_is_class",
+        "Fleet687.Bonferroni.class_count_bounds",
+        "Fleet687.Bonferroni.assignment_intersection_bounds",
+        "Fleet687.Bonferroni.moment_bounds",
+        "Fleet687.Bonferroni.Y_lt_of_prime_products"
+      ]
+    },
+    {
+      "module": "EulerBounds",
+      "blob": "85a9143569460fdd0a3f28aa9e33e44c7799074d",
+      "sha256": "0ebd86a8f33ff1a3414ae92697e092c25d19b7d9e5d5519a94c14fa455fb02d7",
+      "imports": [
+        "IntersectionCounts",
+        "Mathlib"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.two_euler_products",
+        "Fleet687.Bonferroni.omitted_mass",
+        "Fleet687.Bonferroni.signed_subset_sum",
+        "Fleet687.Bonferroni.lower_truncated_density",
+        "Fleet687.Bonferroni.half_density"
+      ]
+    },
+    {
+      "module": "Quasipolynomial",
+      "blob": "01de1d17e628f8269ac49a11ac95fd5622be24cd",
+      "sha256": "b3affeb33f703a91cfcbfcec89a5a7d3d107813439503160e86511680c3e67cb",
+      "imports": [
+        "EulerBounds"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.sum_by_card",
+        "Fleet687.Bonferroni.Y_lt_by_truncated_sieve",
+        "Fleet687.Bonferroni.term_count",
+        "Fleet687.Bonferroni.Y_quasipolynomial"
+      ]
+    },
+    {
+      "module": "BlockProduct",
+      "blob": "b58dae40455c705bd5fe6bebada923f70121e87f",
+      "sha256": "4de1ef405b41859f6deedcd8c4d3f4da719d6b163b40a191be2f3e2c21d41e38",
+      "imports": [
+        "Mathlib"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.product_lower_of_factor_bounds"
+      ]
+    },
+    {
+      "module": "BlockMoments",
+      "blob": "0cadf3993fc8efdece9cdd6a26c582b154afcc3a",
+      "sha256": "647ed6fba836d1367afc1855cb1aabdc2a1d44e537f371549a182846a5e8e804",
+      "imports": [
+        "BlockProduct",
+        "Mathlib"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.block_weight_bounds",
+        "Fleet687.Bonferroni.retain_half",
+        "Fleet687.Bonferroni.geometric_error_budget"
+      ]
+    },
+    {
+      "module": "BlockShell",
+      "blob": "b7aeeaef14d1dddfc87f29b9f88adea7f9c8b3c2",
+      "sha256": "ce3c30a95188029d6546975c4bfb7c6ed10eb80f322be124660b352d55ed0271",
+      "imports": [
+        "DyadicWheel",
+        "BlockMoments"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.dyadic_block_estimates"
+      ]
+    },
+    {
+      "module": "BlockPartition",
+      "blob": "17a170a576212e0f7be3463c1b766f85e271971c",
+      "sha256": "cfbbb9ac9ccd2e591649a0b5ff6c79537d13ea191a20d325b6370d0420635518",
+      "imports": [
+        "BlockShell"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.mem_scaleBlock",
+        "Fleet687.Bonferroni.prime_block_partition",
+        "Fleet687.Bonferroni.scaleBlock_disjoint",
+        "Fleet687.Bonferroni.canonical_block_window"
+      ]
+    },
+    {
+      "module": "BlockSupport",
+      "blob": "d6064618ae13f1b9917534bb579fb6fb5a184251",
+      "sha256": "b54941ab9fdaf91819c23c8af9a9a6b8e033fbd2f4de8add47c669bf1936b542",
+      "imports": [
+        "Mathlib"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.recover_prime_subset",
+        "Fleet687.Bonferroni.prime_support_card_le",
+        "Fleet687.Bonferroni.block_exponent_sum",
+        "Fleet687.Bonferroni.block_product_size"
+      ]
+    },
+    {
+      "module": "BlockRounding",
+      "blob": "41084cf3152fcbe30c2a27666f9a60be05ae00bb",
+      "sha256": "e95d03af884166218f44aa651ec67877fcbfa031733320542c7a5fb2f4fdff46",
+      "imports": [
+        "Quasipolynomial",
+        "BlockSupport"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.intersection_discrepancy",
+        "Fleet687.Bonferroni.signed_support_rounding",
+        "Fleet687.Bonferroni.Y_lt_of_signed_support"
+      ]
+    },
+    {
+      "module": "BlockEnvelope",
+      "blob": "daf13707d48efbb57f33a0be8ab9d86e178a3f73",
+      "sha256": "2b691af28636518e9c4968e9b12c458a0894972f65a7ec46306b79164299bd7e",
+      "imports": [
+        "Mathlib"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.block_trunc_envelopes",
+        "Fleet687.Bonferroni.block_trunc_gap"
+      ]
+    },
+    {
+      "module": "BlockConvolution",
+      "blob": "ae0fabebf0b32d126504bbf71d0aa834b8fd97e2",
+      "sha256": "0162b13c214605f7ac8774d67cfb98b2603a2b623c8c807edcdf68562f69d171",
+      "imports": [
+        "Mathlib"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.recover_join_factors",
+        "Fleet687.Bonferroni.familySum_join",
+        "Fleet687.Bonferroni.familySum_indicators"
+      ]
+    },
+    {
+      "module": "BlockExtension",
+      "blob": "1af9a08dd10cd0b534c9fb11b032dfc3cca6b557",
+      "sha256": "11579246d3556dd62993b707e5a70b2510cc89c1916b9d9881420a75d945364f",
+      "imports": [
+        "BlockConvolution",
+        "BlockEnvelope"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.mem_joinFamilies_iff",
+        "Fleet687.Bonferroni.extend_block_family"
+      ]
+    },
+    {
+      "module": "BlockState",
+      "blob": "844235893d7425a40c42b18dcf9c57853eb097f2",
+      "sha256": "96f56398e85701660608c1afade494c3a3baa3e4000d7b1d4c62a957ec093eba",
+      "imports": [
+        "BlockExtension"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.sieve_seed_valid",
+        "Fleet687.Bonferroni.sieve_next_valid",
+        "Fleet687.Bonferroni.sieve_step_sandwich",
+        "Fleet687.Bonferroni.sieve_step_relative",
+        "Fleet687.Bonferroni.sieve_seed_evaluation",
+        "Fleet687.Bonferroni.sieve_next_evaluation"
+      ]
+    },
+    {
+      "module": "BlockIteration",
+      "blob": "19d625b2e1752f13ad926efaa15075648ad5ecda",
+      "sha256": "b1335732fa5ab2c48a37520c4abba14d371712ef5546d2c4030f98e922f4f41d",
+      "imports": [
+        "BlockState"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.accumulated_valid",
+        "Fleet687.Bonferroni.accumulated_sandwich",
+        "Fleet687.Bonferroni.accumulated_relative",
+        "Fleet687.Bonferroni.accumulated_half"
+      ]
+    },
+    {
+      "module": "BlockModulus",
+      "blob": "dec44b8ab9a2ce9a6a6f0aaa29ff1d2613fcc2b9",
+      "sha256": "5476ac7d6a75721bc84844996dd50feb6283b3e80b6319c6fa6e1d0ea9d61713",
+      "imports": [
+        "BlockIteration",
+        "BlockSupport"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.accumulated_carrier",
+        "Fleet687.Bonferroni.accumulated_modulus"
+      ]
+    },
+    {
+      "module": "BlockCanonical",
+      "blob": "a4d3663b0b325dded908cc02972de1bd84774b7b",
+      "sha256": "a7fb087dd7d1027fb1d2512b90d080f2ac8ee759e326e66ee9c37923d305c3ac",
+      "imports": [
+        "BlockIteration",
+        "BlockRounding"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.Y_lt_of_accumulated"
+      ]
+    },
+    {
+      "module": "BlockPolynomial",
+      "blob": "75a381cfe71783d549dfe05a22b15854d5184027",
+      "sha256": "c1f6f0a371b5486f5ad35d6376d8796f59fa1381f7b6f1f764a0b66667b5ef09",
+      "imports": [
+        "BlockPartition",
+        "BlockModulus",
+        "BlockCanonical"
+      ],
+      "named_axiom_reports": [
+        "Fleet687.Bonferroni.Y_polynomial"
+      ]
+    }
+  ],
+  "requested_reports": 70
+}
