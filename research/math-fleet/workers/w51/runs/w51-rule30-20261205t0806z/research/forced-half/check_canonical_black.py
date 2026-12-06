@@ -6,27 +6,36 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 
 out=Path(os.environ["GITHUB_WORKSPACE"])/"results"
 evidence=out.parent/"evidence"
-path=Path("research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/canonical-black-run/W51SingletonBlackRun.lean")
+module=sys.argv[1] if len(sys.argv)>1 else "W51SingletonBlackRun"
+targets={
+    "W51SingletonBlackRun":("W51ForcedPhysicalBlackRun","canonical-black-run",
+        ["W51.SingletonBlackRun.center_clock","W51.SingletonBlackRun.center_row_after_run"]),
+    "W51ReachableReduction":("W51WallControlledPairs","canonical-reachable",
+        ["W51.ReachableReduction."+n for n in ("physical_seed","no_white_tail","western_in_cover","root_of_reachable")]),
+}
+required,result_name,exports=targets[module]
+path=Path("research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/canonical-black-run")/(module+".lean")
 commit=os.environ["GITHUB_SHA"]
 source=(evidence/path).read_bytes()
 oid=sha1(b"blob "+str(len(source)).encode()+b"\0"+source).hexdigest()
 assert subprocess.check_output(["git","-C",str(evidence),"rev-parse",commit+":"+str(path)],text=True).strip()==oid
 assert not re.search(rb"\b(?:sorry|admit|axiom|sorryAx|native_decide)\b",source)
 core=json.loads((out/"core/receipt.json").read_bytes())
-assert core["passed"] and core["source_commit"]==commit and "W51ForcedPhysicalBlackRun" in core["files"]
+assert core["passed"] and core["source_commit"]==commit and required in core["files"]
 target=Path(".lake/build/lib/lean")
 target.mkdir(parents=True,exist_ok=True)
 for name,entry in core["files"].items():
     old=out/"core/compiled"/(name+".olean")
     assert entry["passed"] and entry["exit"]==0 and not entry["diagnostics"]
     assert sha256(old.read_bytes()).hexdigest()==entry["olean_sha256"]
-    assert not (target/old.name).exists()
-    shutil.copyfile(old,target/old.name)
-module="W51SingletonBlackRun"
-exports=["W51.SingletonBlackRun.center_clock","W51.SingletonBlackRun.center_row_after_run"]
+    if (target/old.name).exists():
+        assert sha256((target/old.name).read_bytes()).hexdigest()==entry["olean_sha256"]
+    else:
+        shutil.copyfile(old,target/old.name)
 prefix=source+b"\n"
 start=prefix.count(b"\n")+1
 body=prefix+"".join("#print axioms _root_."+d+"\n" for d in exports).encode()
@@ -67,6 +76,6 @@ receipt={"run":os.environ["GITHUB_RUN_ID"],"source_commit":commit,"git_blob":oid
     "lean":(out/"lean-version.txt").read_text().strip(),"source_sha256":sha256(source).hexdigest(),
     "command":cmd,"exit":proc.returncode,"axioms":reports,"diagnostics":diagnostics,"passed":passed,
     "olean_sha256":sha256(obj.read_bytes()).hexdigest() if obj.is_file() else None,"root_proved":False}
-(out/"canonical-black-run.json").write_text(json.dumps(receipt,indent=2)+"\n")
+(out/(result_name+".json")).write_text(json.dumps(receipt,indent=2)+"\n")
 print(json.dumps(receipt,sort_keys=True))
 raise SystemExit(0 if passed else 1)

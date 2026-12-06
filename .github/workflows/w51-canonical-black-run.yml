@@ -1,10 +1,13 @@
-name: W51 canonical physical black-run jump
+name: W51 canonical western row and reachable-seed reduction
 'on':
   push:
     branches: [research/math-fleet/w51]
     paths:
       - .github/workflows/w51-canonical-black-run.yml
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/canonical-black-run/W51SingletonBlackRun.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/canonical-black-run/W51ReachableReduction.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51WallControlledRows.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51WallControlledPairs.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/check_canonical_black.py
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedPhysicalBlackRun.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedRunJump.lean
@@ -17,8 +20,8 @@ name: W51 canonical physical black-run jump
 permissions:
   contents: read
 concurrency:
-  group: w51-canonical-black-run
-  cancel-in-progress: true
+  group: w51-canonical-black-run-${{ github.sha }}
+  cancel-in-progress: false
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
@@ -85,10 +88,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -I "evidence/$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/results/core" W51ForcedPhysicalBlackRun
+          python3 -I "evidence/$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/results/core" W51ForcedPhysicalBlackRun W51WallControlledPairs
       - name: Verify the exact singleton-center statements against canonical Rule 30
         working-directory: formal
-        run: python3 -I "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/check_canonical_black.py"
+        run: |
+          set -euo pipefail
+          driver="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/check_canonical_black.py"
+          python3 -I "$driver" W51SingletonBlackRun
+          python3 -I "$driver" W51ReachableReduction
       - name: Preserve original compiler streams, pin checks and audited sources
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
