@@ -1,6 +1,7 @@
 import Final138
 import Floor84
 
+/-! Restrict the original Green17 residual to red counts between 22 and 84. -/
 namespace Green17Dyadic
 
 theorem h4_iff_range_22_to_84 :
