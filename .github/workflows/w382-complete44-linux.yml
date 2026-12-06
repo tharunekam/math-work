@@ -1,0 +1,163 @@
+name: Compose the full catalogue and normalized density cases with Linux Lean
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-complete44-linux.yml'
+      - 'research/math-fleet/workers/w382/joins/Combined44.lean'
+      - 'research/math-fleet/workers/w382/joins/RemainingCases.lean'
+      - 'research/math-fleet/workers/w382/joins/compose_complete.py'
+      - 'research/math-fleet/workers/w382/joins/wait_resolution.py'
+      - 'research/math-fleet/workers/w382/joins/OriginCases.lean'
+      - 'research/math-fleet/workers/w382/joins/compose_origin.py'
+      - 'research/math-fleet/workers/w382/census/NormalizeOrigin.lean'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+      PRIOR: prior/research/math-fleet/workers/w128
+      SOURCE: current/research/math-fleet/workers/w382
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          path: prior
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Install pinned Elan and the exact Linux Lean toolchain
+        run: |
+          set -euo pipefail
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641
+          curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz --output elan.tar.gz
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 elan.tar.gz | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" +leanprover/lean4:v4.33.1 --version
+          printf '%s\n' "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load or reproduce the original extension and sharp-prefix declarations
+        run: |
+          set -euo pipefail
+          mkdir -p collection/extension collection/adjacent downloads
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47552284889" --jq '.conclusion // ""')
+          if test "$conclusion" = success; then
+            gh run download 47552284889 --repo "$GITHUB_REPOSITORY" --pattern 'extension-closure-*' --dir downloads
+            archive=$(find downloads -name extension-closure.tar.gz -print -quit)
+            test -n "$archive"
+            tar -xzf "$archive" -C collection/extension
+          else
+            python3 "$SOURCE/extensions/hosted.py" "$PRIOR" collection/extension
+          fi
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 47539218474
+          github-token: ${{ github.token }}
+          name: adjacent-base
+          path: downloads
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 47539218474
+          github-token: ${{ github.token }}
+          pattern: adjacent-shard-*
+          merge-multiple: true
+          path: downloads
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 47539218474
+          github-token: ${{ github.token }}
+          name: contiguous-prefixes-fc105956bbf4a0a863ba88fad6ab32f2a39f6081
+          path: collection/adjacent
+      - name: Compile the catalogue permutation and its complete two-half implication
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' b528043a918fabe178ecba93f395b82407e0d922fc5eeaf8587e8dd6f7f2b1a5 downloads/adjacent-base.tar.gz | sha256sum -c -
+          tar -xzf downloads/adjacent-base.tar.gz -C collection/adjacent
+          for i in {0..23}; do
+            name=$(printf 'downloads/adjacent-lane-%02d.tar.gz' "$i")
+            tar -xzf "$name" -C collection/adjacent
+          done
+          python3 "$SOURCE/joins/check44.py" collection | tee collection/conditional.stdout
+          tar -czf ready44.tar.gz -C collection/merged .
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: original
+          ref: 94590ed649c6422c851c0c0df73d239cf5d10e14
+          sparse-checkout: research/math-fleet/workers/w382
+      - name: Wait for every original disjoint resolution interval
+        run: |
+          set -euo pipefail
+          python3 "$SOURCE/joins/wait_resolution.py"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 47539933452
+          github-token: ${{ github.token }}
+          name: global-database
+          path: resolution-download
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 47539933452
+          github-token: ${{ github.token }}
+          pattern: certified-interval-*
+          merge-multiple: true
+          path: resolution-download
+      - name: Compose the whole catalogue and prove the unconditional 44 bound
+        run: |
+          set -euo pipefail
+          mkdir collection/resolution
+          tar -xzf resolution-download/global-database.tar.gz -C collection/resolution
+          for i in {0..27}; do
+            name=$(printf 'resolution-download/resolution-lane-%02d.tar.gz' "$i")
+            tar -xzf "$name" -C collection/resolution
+          done
+          python3 "$SOURCE/joins/compose_complete.py" original collection | tee collection/complete.stdout
+          python3 "$SOURCE/joins/compose_origin.py" original collection | tee collection/origin.stdout
+          tar -czf complete44.tar.gz -C collection/complete .
+      - name: Preserve the complete kernel import tree and exact remaining obligations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linux-normalized-contiguous-44-${{ github.sha }}
+          path: |
+            complete44.tar.gz
+            collection/complete.stdout
+            collection/origin.stdout
+            collection/complete/NormalizeOrigin.*
+            collection/complete/OriginCases.*
+            collection/complete/AuditOriginCases.*
+            collection/complete/origin-case-reduction.receipt.json
+            collection/original-intervals.json
+            collection/resolution/checker-result.json
+            collection/resolution/Archive45Sources900.*
+            collection/resolution/Archive45Steps900.*
+            collection/resolution/Archive45Coverage.*
+            collection/resolution/AuditCompleteCatalogue.*
+            collection/complete/complete44.receipt.json
+            collection/complete/Combined44.*
+            collection/complete/RemainingCases.*
+            collection/complete/AuditDenseReduction.*
+            collection/conditional.stdout
+            collection/extension/*.log
+            collection/extension/checker-result.json
+            collection/merged/Conditional44.*
+            collection/merged/AuditConditional44.*
+            collection/merged/conditional44.receipt.json
+          retention-days: 30

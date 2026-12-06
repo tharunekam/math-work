@@ -1,0 +1,75 @@
+name: Check normalized and cached interval proofs on native Linux
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-linux-core.yml'
+      - 'research/math-fleet/workers/w382/census/NormalizeOrigin.lean'
+      - 'research/math-fleet/workers/w382/census/check_origin.py'
+      - 'research/math-fleet/workers/w382/forest/PackedForest.lean'
+      - 'research/math-fleet/workers/w382/forest/check_domains.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/extrema
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the exact Linux compiler archive
+        run: |
+          set -euo pipefail
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Check the count-preserving origin normalization
+        run: |
+          set -euo pipefail
+          python3 current/research/math-fleet/workers/w382/census/check_origin.py origin prior/research/math-fleet/workers/w128 "$W382_LEAN"
+      - name: Check the reusable geometric proof constructors
+        run: |
+          set -euo pipefail
+          python3 current/research/math-fleet/workers/w382/forest/check_domains.py packed "$W382_LEAN" --helper-only
+      - name: Preserve exact proof sources and compiler receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linux-interval-core-${{ github.sha }}
+          path: |
+            origin/*.lean
+            origin/*.log
+            origin/*.command
+            origin/*.jsonl
+            origin/*.json
+            packed/*.lean
+            packed/*.log
+            packed/*.command
+            packed/*.jsonl
+            packed/packed-forest-core.json
+            packed/original-compressed21.zip
+          retention-days: 30

@@ -181,6 +181,23 @@ def main():
         for name in ("Dual.sound", "sound", "family")
     ])
 
+    helper_result = {
+        "worker": os.environ["GITHUB_SHA"],
+        "compiler": version,
+        "original_zip_sha256": ARCHIVE_SHA256,
+        "axioms": helper_axioms,
+        "exit_status": 0,
+        "scope": "Soundness of cached geometric duals and their finite split families.",
+        "sources": {
+            path.name: digest(path.read_bytes())
+            for path in sorted(build.glob("*.lean"))
+        },
+    }
+    (build / "packed-forest-core.json").write_text(json.dumps(helper_result, indent=2) + "\n", encoding="utf-8")
+    if sys.argv[3:] == ["--helper-only"]:
+        print(json.dumps({key: value for key, value in helper_result.items() if key != "sources"}, indent=2), flush=True)
+        return
+
     rows = geometry()
 
     def keys(tree):
