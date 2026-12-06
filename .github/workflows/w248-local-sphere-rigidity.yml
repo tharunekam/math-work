@@ -4,6 +4,8 @@ on:
     branches: [research/math-fleet/w248]
     paths:
       - 'research/math-fleet/workers/w248/structure/congruence-counting/TwoBallTerminal.lean'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/RectangularProfile.lean'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-rectangular-profile.cjs'
       - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-two-ball-terminal.cjs'
       - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-normalizer-ball.cjs'
       - '.github/workflows/w248-local-sphere-rigidity.yml'
@@ -26,9 +28,10 @@ jobs:
           set -euo pipefail
           src=research/math-fleet/workers/w248/structure/congruence-counting
           mkdir -p receipt
-          cp "$src/TwoBallTerminal.lean" receipt/
+          cp "$src/TwoBallTerminal.lean" "$src/RectangularProfile.lean" receipt/
           node "$src/verify-normalizer-ball.cjs" | tee receipt/single-ball.log
           node "$src/verify-two-ball-terminal.cjs" | tee receipt/two-ball.log
+          node "$src/verify-rectangular-profile.cjs" | tee receipt/rectangular-profile.log
       - name: Compile terminal transfers and the integral conjugacy obstruction
         shell: bash
         run: |
@@ -43,6 +46,10 @@ jobs:
           test -s receipt/TwoBallTerminal.olean
           test "$(grep -Ec 'depends on axioms|does not depend on any axioms' receipt/lean.log)" -eq 5
           if grep -F sorryAx receipt/lean.log; then exit 1; fi
+          "$leanbin" -j1 -R receipt -o receipt/RectangularProfile.olean receipt/RectangularProfile.lean 2>&1 | tee receipt/rectangular-lean.log
+          test -s receipt/RectangularProfile.olean
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' receipt/rectangular-lean.log)" -eq 2
+          if grep -F sorryAx receipt/rectangular-lean.log; then exit 1; fi
           sha256sum receipt/*.lean receipt/*.olean > receipt/hashes.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

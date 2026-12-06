@@ -7,11 +7,15 @@ namespace MO515077.TwoBallTerminal
 theorem two_cluster_score (a b covered : Nat)
     (escape : 7*(a+b)+4*b ≤ 4*covered)
     (other : 11*a ≤ 4*covered) :
-    121*(a+b) ≤ 60*covered := by omega
+    121*(a+b) ≤ 60*covered := by
+  have weighted := Nat.add_le_add (Nat.mul_le_mul_left 11 escape) (Nat.mul_le_mul_left 4 other)
+  omega
 
 theorem terminal_predecessor (m previous covered : Nat)
     (bound : 121*m ≤ 60*covered) (last : covered ≤ m+previous) :
-    61*m ≤ 60*previous := by omega
+    61*m ≤ 60*previous := by
+  have paid := Nat.mul_le_mul_left 60 last
+  omega
 
 /-- The two signs of S cover both lifts above every occupied projective site. -/
 theorem cusp_exposure (pairs singles covered : Nat)
