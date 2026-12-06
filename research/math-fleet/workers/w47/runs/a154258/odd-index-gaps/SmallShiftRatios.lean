@@ -114,7 +114,9 @@ private theorem table : ∀ (a b : Fin 146),
     have small : z < 146 := of_decide_eq_true (List.all_eq_true.mp allSmall z hz)
     exact decide_eq_true (adjacent ⟨z,small⟩ hz)
   apply of_decide_eq_true
-  simpa only [checkPair,if_pos ⟨lt,ratio,middle⟩] using pair
+  have condition : a.val < b.val ∧ 7*a.val < 6*b.val ∧
+      values.all (fun z => decide (z ≤ a.val ∨ b.val ≤ z)) = true := ⟨lt,ratio,middle⟩
+  simpa only [checkPair,if_pos condition] using pair
 
 private theorem true_even {a b : ℕ} (h : FiniteEven a b) : EvenGap a b := by
   rcases h with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩

@@ -58,7 +58,7 @@ theorem represent (m B : Nat) (i : Int) (hm : 0<m) :
   have many (k : Nat) : E m (i+((k*T:Nat):Int)) i := by
     induction k with
     | zero =>
-      simpa [E] using (Int.ModEq.refl (Int.fib i) : Int.ModEq (m:Int) (Int.fib i) (Int.fib i))
+      simp [E]
     | succ k ih =>
       rw [Nat.succ_mul,Nat.cast_add,←add_assoc]
       exact Int.ModEq.trans (step _) ih
@@ -66,7 +66,15 @@ theorem represent (m B : Nat) (i : Int) (hm : 0<m) :
   have scale : k≤k*T := by
     simpa only [Nat.mul_one] using Nat.mul_le_mul_left k (show 1≤T by omega)
   let j : Int := i+((k*T:Nat):Int)
-  have large : (B:Int)<j := by dsimp [j,k] at *; omega
+  have negbound : -i ≤ ((-i).toNat : Int) := by
+    cases (-i) with
+    | ofNat n => exact le_rfl
+    | negSucc n => simp
+  have scaleInt : (B:Int) + ((-i).toNat : Int) + 2 ≤ ((k*T:Nat):Int) := by
+    exact_mod_cast (show B + (-i).toNat + 2 ≤ k*T from scale)
+  have large : (B:Int)<j := by
+    dsimp only [j]
+    omega
   have nonneg : 0≤j := by omega
   refine ⟨j.toNat,by omega,?_⟩
   have lifted : Int.fib j=(Nat.fib j.toNat : Int) := Int.fib_of_nonneg nonneg
@@ -85,7 +93,7 @@ theorem shadow (m B d : Nat) (s t b u : Int) (hm : 0<m)
   let M := 2*m
   have pos : 0<M := by dsimp [M]; omega
   have dm : (m:Int)∣(M:Int) := ⟨2,by dsimp [M]; push_cast; ring⟩
-  have dt : (2:Int)∣(M:Int) := ⟨(m:Int),by dsimp [M]; push_cast; ring⟩
+  have dt : (2:Int)∣(M:Int) := ⟨(m:Int),by dsimp [M]; push_cast⟩
   obtain ⟨i,hi,ei⟩ := represent M 1 s pos
   obtain ⟨j,hj,ej⟩ := represent M 1 t pos
   obtain ⟨k,hk,ek⟩ := represent M 1 b pos

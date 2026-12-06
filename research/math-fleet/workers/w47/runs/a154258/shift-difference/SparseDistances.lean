@@ -12,7 +12,7 @@ noncomputable def attainedUpTo (H : Nat) : Finset Nat := by
   classical
   exact (Finset.range (H+1)).filter fun d => 0<d ∧ Attained d
 
-private theorem mem_attained {H d : Nat} :
+theorem mem_attained {H d : Nat} :
     d∈attainedUpTo H ↔ d≤H ∧ 0<d ∧ Attained d := by
   classical
   simp only [attainedUpTo,Finset.mem_filter,Finset.mem_range,Nat.lt_succ_iff]

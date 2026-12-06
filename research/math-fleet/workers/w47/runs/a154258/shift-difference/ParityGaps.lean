@@ -55,14 +55,11 @@ theorem missing {p : Nat} (hp : p≤1) : ¬AttainedAt p (distance p) := by
       nonfib hs hb eq
   have low : shift x y%2=p := by simpa only [shift_parity,first] using lo
   have high : shift z w%2=p := by
-    by_cases h : p=0
-    · subst p
-      change shift x y+48=shift z w at e
-      omega
-    · have h1 : p=1 := by omega
-      subst p
-      change shift x y+46=shift z w at e
-      omega
+    have evenD : distance p % 2 = 0 := by unfold distance; split <;> decide
+    calc
+      shift z w % 2 = (shift x y + distance p) % 2 := congrArg (· % 2) e.symm
+      _ = p := by
+        rw [Nat.add_mod,low,evenD,Nat.add_zero,Nat.mod_eq_of_lt (by omega : p<2)]
   apply separates hp hx.2.1 hx.2.2 hz.2.1 hz.2.2
     ((rect_eligible x y).mpr hx.1) ((rect_eligible z w).mpr hz.1)
     (by simpa only [rect_value] using low) (by simpa only [rect_value] using high)

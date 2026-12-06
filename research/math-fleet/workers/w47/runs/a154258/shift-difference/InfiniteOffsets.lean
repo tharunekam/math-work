@@ -91,8 +91,7 @@ private def separated (x y : Nat) : Prop :=
 private theorem value_in_window {d H : Nat} (h : Attained d) (pos : 0<d) (bd : d≤H) :
     d∈attainedUpTo H := by
   classical
-  simp only [attainedUpTo, Finset.mem_filter, Finset.mem_range, Nat.lt_succ_iff]
-  exact ⟨bd,pos,h⟩
+  exact (mem_attained (H:=H) (d:=d)).mpr ⟨bd,pos,h⟩
 
 private theorem outside_separated {A : Finset Nat} {H x y : Nat}
     (out : x∉forbidden A H) (hx : x≤H) (hy : y≤H) (old : y∈A) :
@@ -131,7 +130,7 @@ private theorem augmentation {i : Nat} (S : Stage i) :
     dsimp [H,horizon]
     have mono : i≤i*(scale i)^4 := by
       simpa only [Nat.mul_one] using Nat.mul_le_mul_left i (show 1≤(scale i)^4 by omega)
-    ring_nf at mono ⊢ <;> omega
+    ring_nf at mono ⊢; omega
   have few : (forbidden S.points H).card<H+1 := by omega
   have exist : ∃ x∈Finset.range (H+1), x∉forbidden S.points H := by
     by_contra missing
