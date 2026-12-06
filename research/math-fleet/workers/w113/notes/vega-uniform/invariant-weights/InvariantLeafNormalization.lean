@@ -77,8 +77,11 @@ theorem selector_units {w : Mass} {d m p : Nat}
       _ = ∑ i : V, (2*choose (bit m i.val) (weight w i.val) +
             (if i=pivot then residual else 0)) := Finset.sum_congr rfl (fun i _ => one i)
       _ = 2*VegaInvariantSubdivision.mass w m + residual := by
-        rw [Finset.sum_add_distrib,← Finset.mul_sum,tabulated_sum]
-        simp [VegaInvariantSubdivision.mass]
+        have hm : (∑ i : V, choose (bit m i.val) (weight w i.val)) =
+            VegaInvariantSubdivision.mass w m :=
+          tabulated_sum 13 (fun k => choose (bit m k) (weight w k))
+        rw [Finset.sum_add_distrib, ← Finset.mul_sum, hm]
+        simp
       _ = d := by dsimp [residual]; omega
   · intro i
     by_cases eq : i.val=p

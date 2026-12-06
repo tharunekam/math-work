@@ -6,7 +6,7 @@ open VegaInvariantSubdivision
 
 noncomputable section
 
-def entry (v : Mass) (k : Fin 4) : ℝ := (atIndex v k.val : ℝ)
+def entry (v : Mass) (k : Fin 4) : ℝ := ((atIndex v k.val : Nat) : ℝ)
 
 def orbitMass (v : Mass) : Nat := 4*v.a + 4*v.b + v.c + 4*v.d
 

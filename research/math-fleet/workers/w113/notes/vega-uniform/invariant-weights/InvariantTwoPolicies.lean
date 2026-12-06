@@ -144,6 +144,34 @@ private theorem lift_pair (w x : V → ℝ) (E : ℝ) (fit : ∀ i, 0 ≤ x i �
   rw [FlatTransport.energy_transport FlatVega.flatten Adj graph FlatVega.graph_agrees x]
   exact value
 
+private theorem flag16_value : ∀ i : V, flag 16 i = (match i.val with
+    | 4 => 1
+    | _ => 0) := by decide +kernel
+
+private theorem flag352_value : ∀ i : V, flag 352 i = (match i.val with
+    | 5 | 6 | 8 => 1
+    | _ => 0) := by decide +kernel
+
+private theorem flag512_value : ∀ i : V, flag 512 i = (match i.val with
+    | 9 => 1
+    | _ => 0) := by decide +kernel
+
+private theorem flag8_value : ∀ i : V, flag 8 i = (match i.val with
+    | 3 => 1
+    | _ => 0) := by decide +kernel
+
+private theorem flag132_value : ∀ i : V, flag 132 i = (match i.val with
+    | 2 | 7 => 1
+    | _ => 0) := by decide +kernel
+
+private theorem flag288_value : ∀ i : V, flag 288 i = (match i.val with
+    | 5 | 8 => 1
+    | _ => 0) := by decide +kernel
+
+private theorem flag1024_value : ∀ i : V, flag 1024 i = (match i.val with
+    | 10 => 1
+    | _ => 0) := by decide +kernel
+
 theorem two_original_policies (a b c d : ℝ) (ha : 0≤a) (hb : 0≤b) (hc : 0≤c) (hd : 0≤d)
     (hp : 0≤residualP c d ∧ residualP c d≤d)
     (hq : 0≤residualQ a b d ∧ residualQ a b d≤b) :
@@ -156,11 +184,11 @@ theorem two_original_policies (a b c d : ℝ) (ha : 0≤a) (hb : 0≤b) (hc : 0�
   constructor
   · refine lift_pair _ _ _ ?_ hm hE
     intro i
-    fin_cases i <;> constructor <;> norm_num [first,part,flag,capacity,Pi.add_apply,Nat.testBit] <;>
+    fin_cases i <;> constructor <;> norm_num [first,part,flag16_value,flag352_value,flag512_value,capacity,Pi.add_apply] <;>
       linarith only [ha,hb,hc,hd,hp.1,hp.2]
   · refine lift_pair _ _ _ ?_ kn kE
     intro i
-    fin_cases i <;> constructor <;> norm_num [second,part,flag,capacity,Pi.add_apply,Nat.testBit] <;>
+    fin_cases i <;> constructor <;> norm_num [second,part,flag8_value,flag132_value,flag288_value,flag1024_value,capacity,Pi.add_apply] <;>
       linarith only [ha,hb,hc,hd,hq.1,hq.2]
 
 theorem weighted_average (a b c d : ℝ) (total : 4*a+4*b+c+4*d=1) :

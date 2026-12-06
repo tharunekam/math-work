@@ -71,6 +71,62 @@ def original_inputs(it, native, request):
     return out
 
 
+def restore_partial(it, native, req, sources, deps, claims):
+    spec = req['prior_invariant']
+    art = it.api('/actions/artifacts/' + str(spec['id']))
+    assert (art['workflow_run']['id'], art['workflow_run']['head_sha']) == (spec['run'], spec['head'])
+    assert art['size_in_bytes'] == spec['bytes'] and art['name'] == spec['name']
+    assert art['digest'] == 'sha256:' + spec['sha256'] and not art['expired']
+    archive = rt.ROOT / 'original-invariant-partial.zip'
+    it.get_zip(art, archive)
+    assert archive.stat().st_size == spec['bytes'] and native.sha(archive) == spec['sha256']
+    with zipfile.ZipFile(archive) as z:
+        assert len(z.namelist()) == len(set(z.namelist()))
+        prior_request = json.loads(z.read('physical-native-request.json'))
+        for key in ('formal', 'mathlib', 'registered_source_sha256', 'registered_object_sha256',
+                    'trace_sha256', 'partition_registry_sha256', 'original_tubes'):
+            assert prior_request[key] == req[key], key
+        table = json.loads(z.read('modules.json'))
+        roots = sorted(k for k, v in table['errors'].items() if 'diagnostic' in v)
+        assert roots == spec['errors'] and sorted(table['accepted']) == spec['accepted']
+        for name, row in table['accepted'].items():
+            assert not (deps[name] & set(sources)) - set(table['accepted'])
+            assert row == json.loads(z.read(name + '.json')) and row['exit'] == 0
+            assert set(row['axioms']) == set(claims[name])
+            assert all(set(ax) <= AXIOMS for ax in row['axioms'].values())
+            source = z.read(name + '.lean')
+            obj = z.read(name + '.olean')
+            log = z.read(name + '.log')
+            assert source == sources[name].read_bytes() and digest(source) == row['source_sha256']
+            assert digest(obj) == row['olean_sha256'] and digest(log) == row['stdout_sha256']
+            (rt.FORMAL / (name + '.olean')).write_bytes(obj)
+            for ext in ('lean', 'olean', 'json', 'log'):
+                (OUT / (name + '.' + ext)).write_bytes(z.read(name + '.' + ext))
+        evidence = OUT / 'original-diagnostics'
+        evidence.mkdir()
+        for name in roots:
+            for suffix in ('.log', '-failed.json'):
+                (evidence / (name + suffix)).write_bytes(z.read(name + suffix))
+    save(OUT / 'prior-native-reuse.json', {'original': spec, 'reused': table['accepted']})
+    return table['accepted']
+
+
+def close_literal_shard(name, source, expected=None):
+    """Change only the evaluation proof of a closed Boolean in an original generated leaf."""
+    assert re.fullmatch(r'InvariantSub\d{3}', name)
+    original = source.read_text()
+    actual = original.replace('import ', 'import Lean.Elab.Tactic.Cbv\nimport ', 1)
+    actual = actual.replace('set_option maxRecDepth 65536', 'set_option maxRecDepth 1048576', 1)
+    actual, count = re.subn(r'^(  Covered\.leaf _ .*?) rfl$', r'\1 (by first | decide +kernel | decide_cbv)',
+                            actual, flags=re.M)
+    assert count and actual.count('Covered.leaf _') == count
+    receipt = dict(generated_sha256=digest(original.encode()), actual_sha256=digest(actual.encode()))
+    if expected is not None:
+        assert receipt == expected, name
+    (rt.FORMAL / (name + '.lean')).write_text(actual)
+    save(OUT / (name + '-evaluation.json'), dict(receipt, changed_leaf_proofs=count))
+
+
 def main():
     OUT.mkdir()
     reqpath = HERE / 'physical-native-request.json'
@@ -122,13 +178,25 @@ def main():
     supplements = rt.complete_mathlib(env,needed | inherited)
     for name, path in sources.items():
         shutil.copyfile(path,rt.FORMAL / path.name)
-    pending = set(sources)
-    accepted, errors = {}, {}
+    accepted = restore_partial(it, native, req, sources, dep, claims)
+    pending = set(sources) - set(accepted)
+    errors = {}
 
     def check(name):
         try:
             print('Checking',name,flush=True)
-            rec = native.compile_module(env,name,claims[name])
+            if name in req['failed_shard_sources']:
+                close_literal_shard(name, sources[name], req['failed_shard_sources'][name])
+            try:
+                rec = native.compile_module(env,name,claims[name])
+            except RuntimeError:
+                log = OUT / (name + '.log')
+                if (name in req['failed_shard_sources'] or not re.fullmatch(r'InvariantSub\d{3}', name)
+                        or not log.exists() or 'maximum recursion depth' not in log.read_text()):
+                    raise
+                shutil.copyfile(log, OUT / (name + '-literal-original.log'))
+                close_literal_shard(name, sources[name])
+                rec = native.compile_module(env,name,claims[name])
             shutil.copyfile(rt.FORMAL / (name + '.olean'),OUT / (name + '.olean'))
             return name,rec,None
         except (OSError,RuntimeError,ValueError,subprocess.SubprocessError) as exc:
@@ -163,7 +231,8 @@ def main():
     save(OUT / 'accepted-original-invariant-upper.json',{
         'native_exit':0,'workflow_commit':os.environ['GITHUB_SHA'],'theorem':req['theorem'],
         'root':accepted['InvariantPhysicalUpper'],'typed_partition':accepted['InvariantOriginalPartition'],
-        'native_modules':len(accepted),'restored_original_modules':len(donors),'finite_partition':finite,
+        'native_modules':len(accepted),'reused_exact_partition_objects':len(req['prior_invariant']['accepted']),
+        'restored_original_modules':len(donors),'finite_partition':finite,
         'formal':it.FORMAL_REV,'mathlib':it.MATHLIB,'original_bridge':req['registered_object_sha256'],
         'supplements':supplements,'lower_attainment_on_the_segment':'separate finite proof'})
 
