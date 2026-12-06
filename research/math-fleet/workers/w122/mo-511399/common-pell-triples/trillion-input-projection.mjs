@@ -60,6 +60,20 @@ export function completeBoundedClasses(abcText,inputLimit){
   return {abc:abc.map(String),classes:ds.length,nonemptyClasses,squareParts,modularSurvivors,marks:sorted};
 }
 
+
+function mixedProjectionModels(receipt){
+  const models=new Map,gcd=(a,b)=>b?gcd(b,a%b):a;
+  for(const q of receipt.rows) {
+    for(const [a,b,c] of q.triples){
+      const g=gcd(gcd(a,b),c),key=[a/g,b/g,c/g].join(',');
+      if(!models.has(key))models.set(key,new Set);
+      models.get(key).add(String(q.u*g));models.get(key).add(String(q.v*g));
+    }
+    for(const [abc,x] of q.extras)models.get(abc.join(',')).add(String(x));
+  }
+  return [...models].map(([key,marks])=>({abc:key.split(','),marks:[...marks].map(x=>[x])}));
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [first=0,count=100000,maxInput=1000000000000]=process.argv.slice(2).map(Number);
   const read=n=>JSON.parse(readFileSync(new URL(n,import.meta.url),'utf8'));
@@ -67,7 +81,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   for(const m of read('../sadowski-special-fibers/census-positive-inputs.json').models)known.add(m.coefficients.join(','));
   for(const f of ['further-four-complete.json','five-incidence-complete.json','five-wide-complete.json'])
     for(const m of read(f).curves)known.add(m.abc.join(','));
-  const sources=[...read('dense-256-inputs.json').models,...read('sparse-703-inputs.json').models,
+  const mode=process.argv[5]??'strong';
+  if(!['strong','mixed'].includes(mode))throw Error('Expected strong or mixed');
+  const sources=mode==='mixed'?mixedProjectionModels(read('million-mixed-results.json')):[...read('dense-256-inputs.json').models,...read('sparse-703-inputs.json').models,
     ...read('wide-1024-results.json').models,...read('sparse-additional-seven.json').flatMap(r=>r.models)];
   const all=new Map();
   for(const row of sources){const key=row.abc.join(',');if(!known.has(key))all.set(key,row);}
