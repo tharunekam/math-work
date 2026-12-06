@@ -1,0 +1,11 @@
+# Ordinary saturation and directed-row repair
+
+Let H be a finite family of ordinary triples and A an admissible oriented arc set. Each ordinary triangle forbids an outgoing fork. An unordered triple has at most one possible fork source because two competing sources would require opposite arcs. On adding an ordinary edge, delete one arc of its fork if a fork exists. All other old ordinary edges remain legal.
+
+For any ordinary superfamily K there is therefore an admissible B⊆A with |A|≤|B|+|K−H|. The unweighted objective 2|H|+|A| increases by at least |K−H| on extending H to K with these repairs. As a consequence, every unweighted maximizing tetrahedron-free template has an inclusion-maximal ordinary graph. In the sixteen-vertex case, an extendible 334-edge family admits at most 86 directed arcs because any 335-edge family admits at most 85.
+
+For weights x,y,z at the fork source and its two destinations, the added ordinary edge contributes 6xyz. Erasing the cheaper of the two arcs costs 3x²min(y,z), at most 6xyz whenever x≤2max(y,z). In particular, ordinary insertions preserve or improve the total cubic score whenever all vertex weights are within a factor of two. The weighted theorem uses sums of the true ordinary and directed monomials.
+
+For one-vertex extensions, every old missing triple lacking an old fourth-vertex obstruction must have all three link pairs at the new vertex. Every omitted pair in the new link must have an old triangle through it whose other two pairs occur in the link. These conditions characterize saturation of the lifted graph. Equivalently, the complement of the new link is an inclusion-minimal hitting set of the old ordinary triangles, and the three pairs of each addable old triple are forced present in the new link.
+
+The local native verifier enumerates all 59,049 orientations on five labels and all possible additions at fork supports, then checks both arc legality and the eight assignments of masses one or two at each of the fork’s vertices. It independently checks the saturation criterion on every tetrahedron-free five-vertex lift of a four-vertex parent. Compile the C++20 source and compare the output with receipt.json. The checker request separately targets the universal Lean proofs.

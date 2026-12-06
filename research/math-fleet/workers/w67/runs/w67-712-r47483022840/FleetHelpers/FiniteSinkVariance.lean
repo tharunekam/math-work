@@ -8,18 +8,19 @@ variable {I : Type*} [Fintype I] [DecidableEq I]
 
 private def coeff : ℕ → ℝ
   | 0 => 100
-  | 1 => 961/1000
-  | 2 => 607/1000
-  | 3 => 505/1000
-  | 4 => 458/1000
-  | 5 => 431/1000
-  | 6 => 413/1000
-  | 7 => 401/1000
-  | 8 => 392/1000
-  | 9 => 385/1000
-  | _ => 379/1000
+  | 1 => 96150/100000
+  | 2 => 60746/100000
+  | 3 => 50615/100000
+  | 4 => 45898/100000
+  | 5 => 43186/100000
+  | 6 => 41429/100000
+  | 7 => 40200/100000
+  | 8 => 39293/100000
+  | 9 => 38596/100000
+  | 10 => 38044/100000
+  | _ => 37597/100000
 
-private theorem step_bounds (n : ℕ) (hn : n < 10) :
+private theorem step_bounds (n : ℕ) (hn : n < 11) :
     0 ≤ coeff n ∧ 0 ≤ coeff (n+1) ∧ coeff (n+1) < 1 ∧
       4 ≤ 27*coeff n*(1-coeff (n+1))^2 := by
   interval_cases n <;> norm_num [coeff]
@@ -59,7 +60,7 @@ private theorem rectangle (a c e w o : ℝ) (ha : 0 ≤ a) (hc : c < 1)
 
 private theorem tail (r : I → I → Prop) (x : I → ℝ) (xn : ∀ i, 0 ≤ x i)
     (total : ∑ i,x i=1) (irr : ∀ i, ¬ r i i) (L : List I) (uniq : L.Nodup)
-    (ord : Reverse r L) (short : L.length ≤ 10) :
+    (ord : Reverse r L) (short : L.length ≤ 11) :
     coeff L.length*(max (1/3-(1-weight x L.toFinset)) 0)^3 ≤
       ∑ i ∈ L.toFinset,x i*(outMass r x i-1/3)^2 := by
   classical
@@ -68,7 +69,7 @@ private theorem tail (r : I → I → Prop) (x : I → ℝ) (xn : ∀ i, 0 ≤ x
   | cons i l ih =>
     obtain ⟨fresh,hn⟩ := List.nodup_cons.mp uniq
     have off : i ∉ l.toFinset := by simpa using fresh
-    have len : l.length < 10 := by
+    have len : l.length < 11 := by
       simp only [List.length_cons] at short
       omega
     have htail := ih hn ord.2 len.le
@@ -88,11 +89,11 @@ private theorem tail (r : I → I → Prop) (x : I → ℝ) (xn : ∀ i, 0 ≤ x
     rw [join,List.toFinset_cons,sum_insert off,List.length_cons]
     linarith only [rec,htail]
 
-/-- An acyclic list of at most ten colours and mass 2/3+q supplies
+/-- An acyclic list of at most eleven colours and mass 2/3+q supplies
 a finite variance constant of at least three eighths. -/
-theorem variance (r : I → I → Prop) (x : I → ℝ) (xn : ∀ i, 0 ≤ x i)
+theorem variance_eleven (r : I → I → Prop) (x : I → ℝ) (xn : ∀ i, 0 ≤ x i)
     (total : ∑ i,x i=1) (irr : ∀ i, ¬r i i) (L : List I) (uniq : L.Nodup)
-    (ord : Reverse r L) (short : L.length ≤ 10) (q : ℝ) (hq : 0 ≤ q)
+    (ord : Reverse r L) (short : L.length ≤ 11) (q : ℝ) (hq : 0 ≤ q)
     (included : weight x L.toFinset = 2/3+q) :
     (3/8)*q^3 ≤ ∑ i,x i*(outMass r x i-1/3)^2 := by
   have h := tail r x xn total irr L uniq ord short
@@ -103,5 +104,12 @@ theorem variance (r : I → I → Prop) (x : I → ℝ) (xn : ∀ i, 0 ≤ x i)
   have trunc := sum_le_sum_of_subset_of_nonneg (f:=fun i=>x i*(outMass r x i-1/3)^2)
     (subset_univ L.toFinset) (fun i _ _=>mul_nonneg (xn i) (sq_nonneg _))
   linarith only [mul_le_mul_of_nonneg_right hc (pow_nonneg hq 3),h,trunc]
+
+theorem variance (r : I → I → Prop) (x : I → ℝ) (xn : ∀ i, 0 ≤ x i)
+    (total : ∑ i,x i=1) (irr : ∀ i, ¬r i i) (L : List I) (uniq : L.Nodup)
+    (ord : Reverse r L) (short : L.length ≤ 10) (q : ℝ) (hq : 0 ≤ q)
+    (included : weight x L.toFinset = 2/3+q) :
+    (3/8)*q^3 ≤ ∑ i,x i*(outMass r x i-1/3)^2 :=
+  variance_eleven r x xn total irr L uniq ord (by omega) q hq included
 
 end FleetHelpers.FiniteSinkVariance

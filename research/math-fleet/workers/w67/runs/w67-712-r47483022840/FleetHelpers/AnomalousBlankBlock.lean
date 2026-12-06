@@ -67,6 +67,25 @@ theorem heavy (a b c u v V D : ℝ) (mass : a+b+c=1) (hc : 1/3 ≤ c)
 
 /-- The heavier complete block is labelled a. An acyclic order on its union
 with the anomalous block is needed only when that anomalous block is heavy. -/
+theorem ordered_upper_eleven (r : I → I → Prop) (x : I → ℝ) (xn : ∀ i,0 ≤ x i)
+    (total : ∑ i,x i=1) (irr : ∀ i,¬r i i) (a b c u v D : ℝ)
+    (mass : a+b+c=1) (hb : b ≤ a) (hu : 0 ≤ u) (hv : 0 ≤ v)
+    (pair : ∃ L : List I,L.Nodup ∧ Reverse r L ∧ L.length ≤ 11 ∧ weight x L.toFinset=a+b)
+    (heavyPair : 1/3 < c → ∃ L : List I,L.Nodup ∧ Reverse r L ∧ L.length ≤ 11 ∧ weight x L.toFinset=a+c)
+    (gap : 5/9-D=3*((∑ i,x i*(outMass r x i-1/3)^2)+(a-1/3)*(b-1/3)*(c-1/3)+
+      u*v*(2/3-2*c+u+v))) : D ≤ 5/9 := by
+  by_cases hc : c ≤ 1/3
+  · obtain ⟨L,hL,hO,hS,hM⟩ := pair
+    apply light a b c u v _ D mass hc hu hv _ gap
+    exact FiniteSinkVariance.variance_eleven r x xn total irr L hL hO hS _ (by linarith only [hc])
+      (by linarith only [mass,hM])
+  · have hc' := lt_of_not_ge hc
+    obtain ⟨L,hL,hO,hS,hM⟩ := heavyPair hc'
+    have variance := FiniteSinkVariance.variance_eleven r x xn total irr L hL hO hS (1/3-b)
+      (by linarith only [hc',mass,hb]) (by linarith only [mass,hM])
+    have k := heavy a b c u v _ D mass hc'.le hb hu hv variance gap
+    nlinarith only [k,pow_nonneg (sub_nonneg.mpr hc'.le) 3]
+
 theorem ordered_upper (r : I → I → Prop) (x : I → ℝ) (xn : ∀ i,0 ≤ x i)
     (total : ∑ i,x i=1) (irr : ∀ i,¬r i i) (a b c u v D : ℝ)
     (mass : a+b+c=1) (hb : b ≤ a) (hu : 0 ≤ u) (hv : 0 ≤ v)
@@ -74,16 +93,11 @@ theorem ordered_upper (r : I → I → Prop) (x : I → ℝ) (xn : ∀ i,0 ≤ x
     (heavyPair : 1/3 < c → ∃ L : List I,L.Nodup ∧ Reverse r L ∧ L.length ≤ 10 ∧ weight x L.toFinset=a+c)
     (gap : 5/9-D=3*((∑ i,x i*(outMass r x i-1/3)^2)+(a-1/3)*(b-1/3)*(c-1/3)+
       u*v*(2/3-2*c+u+v))) : D ≤ 5/9 := by
-  by_cases hc : c ≤ 1/3
-  · obtain ⟨L,hL,hO,hS,hM⟩ := pair
-    apply light a b c u v _ D mass hc hu hv _ gap
-    exact FiniteSinkVariance.variance r x xn total irr L hL hO hS _ (by linarith only [hc])
-      (by linarith only [mass,hM])
-  · have hc' := lt_of_not_ge hc
-    obtain ⟨L,hL,hO,hS,hM⟩ := heavyPair hc'
-    have variance := FiniteSinkVariance.variance r x xn total irr L hL hO hS (1/3-b)
-      (by linarith only [hc',mass,hb]) (by linarith only [mass,hM])
-    have k := heavy a b c u v _ D mass hc'.le hb hu hv variance gap
-    nlinarith only [k,pow_nonneg (sub_nonneg.mpr hc'.le) 3]
+  apply ordered_upper_eleven r x xn total irr a b c u v D mass hb hu hv _ _ gap
+  · obtain ⟨L,nod,reverse,size,w⟩ := pair
+    exact ⟨L,nod,reverse,by omega,w⟩
+  · intro hi
+    obtain ⟨L,nod,reverse,size,w⟩ := heavyPair hi
+    exact ⟨L,nod,reverse,by omega,w⟩
 
 end FleetHelpers.AnomalousBlankBlock
