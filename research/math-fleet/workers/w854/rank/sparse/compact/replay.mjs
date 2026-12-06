@@ -78,6 +78,20 @@ theorem readRow`)
   for(const [,name,anchor,row] of windows)transfers.push(`private abbrev ${name} := fromUpper ${anchor} ${row}`);
   modules.SparseAllTrajectories=(trajectory.slice(0,begin)+relative+transfers.join('\n')+'\n\n'+trajectory.slice(finish))
     .replace(/^(private (?:def values|theorem counts)|theorem slope)(?=\d+)/gm,deep+'$1');
+  // Keeping the relative origin symbolic prevents simplification from evaluating
+  // an absolute prefix with tens of millions of odd positions.
+  const zeroRow = `theorem zeroRow (x : ℕ) : Fc 8192 x = Fc 8192 x + 0 :=
+  (Nat.add_zero _).symm
+
+`;
+  let starts = 0, endpoints = 0;
+  modules.SparseAllWindows = modules.SparseAllWindows
+    .replace('private theorem seal',zeroRow+'private theorem seal')
+    .replace(/(seal \d+ 0 r\d+) \(by simp\)/g,(_,call)=>{starts++;return call+' (zeroRow _)';});
+  modules.SparseAllTrajectories = modules.SparseAllTrajectories
+    .replace(/(w\d+ \d+ 0) \(by simp\)/g,(_,call)=>{endpoints++;return call+' (zeroRow _)';});
+  if(starts!==packet.windows.length || endpoints!==packet.windows.filter(w=>w.anchor!==null).length)
+    throw Error('Relative sieve origin count mismatch: '+starts+', '+endpoints);
   const imports=new Set(['OMAReductions.R_OeisA247824_conjecture_2_R2_H2_R1','Mathlib']);
   const sections=order.map(n=>{
     const body=modules[n].replace(/^import (\S+)\n/gm,(_,i)=>{if(!Object.hasOwn(modules,i))imports.add(i);return ''}).replace(/^#print axioms .*\n?/gm,'').trim();

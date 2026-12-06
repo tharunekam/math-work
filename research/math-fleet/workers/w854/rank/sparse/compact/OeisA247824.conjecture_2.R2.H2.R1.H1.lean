@@ -4856,6 +4856,9 @@ namespace W854.SparseAllWindows
 open H2SegT W854.SparseWindows
 
 
+theorem zeroRow (x : ℕ) : Fc 8192 x = Fc 8192 x + 0 :=
+  (Nat.add_zero _).symm
+
 private theorem seal {origin start : ℕ} (len initial : ℕ) (rows : List (ℕ × ℕ))
     (prev : Fc 8192 start = Fc 8192 origin + initial)
     (ok : checkRows (segTab start len smallPrimes) len initial rows = true := by decide +kernel)
@@ -4871,7 +4874,7 @@ def r0 : List (ℕ × ℕ) := [(524286,80997)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c0 : Valid 0 0 r0 :=
-  seal 524286 0 r0 (by simp)
+  seal 524286 0 r0 (zeroRow _)
 
 def r1 : List (ℕ × ℕ) := [(62301,89964),(279880,120706),(346725,130012),(524286,154584)]
 set_option maxRecDepth 100000 in
@@ -5255,7 +5258,7 @@ def r64 : List (ℕ × ℕ) := [(223128,24746),(524286,58110)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c64 : Valid 34100040 34100040 r64 :=
-  seal 524286 0 r64 (by simp)
+  seal 524286 0 r64 (zeroRow _)
 
 def r65 : List (ℕ × ℕ) := [(297106,91312),(524286,116515)]
 set_option maxRecDepth 100000 in
@@ -5405,13 +5408,13 @@ def r89 : List (ℕ × ℕ) := [(9,2),(26,5),(51,9),(85,12),(111,13),(119,14),(1
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c89 : Valid 47042525 47042525 r89 :=
-  seal 341 0 r89 (by simp)
+  seal 341 0 r89 (zeroRow _)
 
 def r90 : List (ℕ × ℕ) := [(524286,59356)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c90 : Valid 47273115 47273115 r90 :=
-  seal 524286 0 r90 (by simp)
+  seal 524286 0 r90 (zeroRow _)
 
 def r91 : List (ℕ × ℕ) := [(524286,118522)]
 set_option maxRecDepth 100000 in
@@ -5459,7 +5462,7 @@ def r98 : List (ℕ × ℕ) := [(524286,59549)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c98 : Valid 52041126 52041126 r98 :=
-  seal 524286 0 r98 (by simp)
+  seal 524286 0 r98 (zeroRow _)
 
 def r99 : List (ℕ × ℕ) := [(524286,119022)]
 set_option maxRecDepth 100000 in
@@ -5495,7 +5498,7 @@ def r104 : List (ℕ × ℕ) := [(524286,59622)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c104 : Valid 56928198 56928198 r104 :=
-  seal 524286 0 r104 (by simp)
+  seal 524286 0 r104 (zeroRow _)
 
 def r105 : List (ℕ × ℕ) := [(445734,110418)]
 set_option maxRecDepth 100000 in
@@ -5507,13 +5510,13 @@ def r106 : List (ℕ × ℕ) := [(441066,50330)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c106 : Valid 58827451 58827451 r106 :=
-  seal 441066 0 r106 (by simp)
+  seal 441066 0 r106 (zeroRow _)
 
 def r107 : List (ℕ × ℕ) := [(524286,59788)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c107 : Valid 60011346 60011346 r107 :=
-  seal 524286 0 r107 (by simp)
+  seal 524286 0 r107 (zeroRow _)
 
 def r108 : List (ℕ × ℕ) := [(469476,113420)]
 set_option maxRecDepth 100000 in
@@ -5525,7 +5528,7 @@ def r109 : List (ℕ × ℕ) := [(524286,60088)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c109 : Valid 62990796 62990796 r109 :=
-  seal 524286 0 r109 (by simp)
+  seal 524286 0 r109 (zeroRow _)
 
 def r110 : List (ℕ × ℕ) := [(496494,116943)]
 set_option maxRecDepth 100000 in
@@ -5537,13 +5540,13 @@ def r111 : List (ℕ × ℕ) := [(34623,3913),(512758,58664)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c111 : Valid 65863308 65863308 r111 :=
-  seal 512758 0 r111 (by simp)
+  seal 512758 0 r111 (zeroRow _)
 
 def r112 : List (ℕ × ℕ) := [(524286,60169)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c112 : Valid 68665332 68665332 r112 :=
-  seal 524286 0 r112 (by simp)
+  seal 524286 0 r112 (zeroRow _)
 
 def r113 : List (ℕ × ℕ) := [(522306,120193)]
 set_option maxRecDepth 100000 in
@@ -5555,7 +5558,7 @@ def r114 : List (ℕ × ℕ) := [(524286,60447)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c114 : Valid 71316291 71316291 r114 :=
-  seal 524286 0 r114 (by simp)
+  seal 524286 0 r114 (zeroRow _)
 
 def r115 : List (ℕ × ℕ) := [(524286,120920)]
 set_option maxRecDepth 100000 in
@@ -5573,7 +5576,7 @@ def r117 : List (ℕ × ℕ) := [(524286,60412)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c117 : Valid 73096926 73096926 r117 :=
-  seal 524286 0 r117 (by simp)
+  seal 524286 0 r117 (zeroRow _)
 
 def r118 : List (ℕ × ℕ) := [(232071,87106),(524286,120775)]
 set_option maxRecDepth 100000 in
@@ -5597,7 +5600,7 @@ def r121 : List (ℕ × ℕ) := [(524286,60539)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c121 : Valid 76277793 76277793 r121 :=
-  seal 524286 0 r121 (by simp)
+  seal 524286 0 r121 (zeroRow _)
 
 def r122 : List (ℕ × ℕ) := [(524286,121098)]
 set_option maxRecDepth 100000 in
@@ -5615,7 +5618,7 @@ def r124 : List (ℕ × ℕ) := [(524286,60543)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c124 : Valid 78586194 78586194 r124 :=
-  seal 524286 0 r124 (by simp)
+  seal 524286 0 r124 (zeroRow _)
 
 def r125 : List (ℕ × ℕ) := [(524286,120966)]
 set_option maxRecDepth 100000 in
@@ -5633,7 +5636,7 @@ def r127 : List (ℕ × ℕ) := [(517003,59738),(524286,60571)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c127 : Valid 80267621 80267621 r127 :=
-  seal 524286 0 r127 (by simp)
+  seal 524286 0 r127 (zeroRow _)
 
 def r128 : List (ℕ × ℕ) := [(524286,121100)]
 set_option maxRecDepth 100000 in
@@ -5681,7 +5684,7 @@ def r135 : List (ℕ × ℕ) := [(524286,60792)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c135 : Valid 84648837 84648837 r135 :=
-  seal 524286 0 r135 (by simp)
+  seal 524286 0 r135 (zeroRow _)
 
 def r136 : List (ℕ × ℕ) := [(524286,121554)]
 set_option maxRecDepth 100000 in
@@ -5699,7 +5702,7 @@ def r138 : List (ℕ × ℕ) := [(524286,60859)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c138 : Valid 86514015 86514015 r138 :=
-  seal 524286 0 r138 (by simp)
+  seal 524286 0 r138 (zeroRow _)
 
 def r139 : List (ℕ × ℕ) := [(245697,89256),(524286,121541)]
 set_option maxRecDepth 100000 in
@@ -5723,13 +5726,13 @@ def r142 : List (ℕ × ℕ) := [(307328,35670)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c142 : Valid 94608394 94608394 r142 :=
-  seal 307328 0 r142 (by simp)
+  seal 307328 0 r142 (zeroRow _)
 
 def r143 : List (ℕ × ℕ) := [(524286,61149)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c143 : Valid 96384342 96384342 r143 :=
-  seal 524286 0 r143 (by simp)
+  seal 524286 0 r143 (zeroRow _)
 
 def r144 : List (ℕ × ℕ) := [(524286,122184)]
 set_option maxRecDepth 100000 in
@@ -5747,13 +5750,13 @@ def r146 : List (ℕ × ℕ) := [(151002,17517)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c146 : Valid 98925015 98925015 r146 :=
-  seal 151002 0 r146 (by simp)
+  seal 151002 0 r146 (zeroRow _)
 
 def r147 : List (ℕ × ℕ) := [(19629,2298),(40311,4713),(62046,7270),(85059,9963),(109296,12784),(134685,15718),(161091,18829),(189090,22059),(218160,25455),(248724,28995),(280584,32741),(314298,36637),(349362,40754),(386415,45065),(425214,49594),(465975,54292),(508257,59251),(524286,61099)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c147 : Valid 100304724 100304724 r147 :=
-  seal 524286 0 r147 (by simp)
+  seal 524286 0 r147 (zeroRow _)
 
 def r148 : List (ℕ × ℕ) := [(28602,64435),(75258,69877),(124236,75594),(175689,81643),(230130,87967),(287046,94591),(346662,101535),(409158,108778),(474345,116387),(524286,122185)]
 set_option maxRecDepth 100000 in
@@ -5873,7 +5876,7 @@ def r167 : List (ℕ × ℕ) := [(837,102),(1755,196),(2601,299),(3528,420),(461
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c167 : Valid 111043191 111043191 r167 :=
-  seal 524286 0 r167 (by simp)
+  seal 524286 0 r167 (zeroRow _)
 
 def r168 : List (ℕ × ℕ) := [(8460,62398),(38133,65905),(69696,69634),(103257,73572),(138699,77737),(176184,82163),(216018,86881),(258480,91886),(303525,97143),(350838,102621),(400140,108358),(451773,114372),(505899,120719),(524286,122865)]
 set_option maxRecDepth 100000 in
@@ -5927,7 +5930,7 @@ def r176 : List (ℕ × ℕ) := [(82998,9742),(170676,20060),(263538,30917),(361
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c176 : Valid 115531653 115531653 r176 :=
-  seal 524286 0 r176 (by simp)
+  seal 524286 0 r176 (zeroRow _)
 
 def r177 : List (ℕ × ℕ) := [(48870,67171),(163251,80515),(283347,94534),(409518,109400),(524286,122802)]
 set_option maxRecDepth 100000 in
@@ -5945,7 +5948,7 @@ def r179 : List (ℕ × ℕ) := [(49662,5849),(102303,12000),(157662,18426),(215
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c179 : Valid 116739876 116739876 r179 :=
-  seal 524286 0 r179 (by simp)
+  seal 524286 0 r179 (zeroRow _)
 
 def r180 : List (ℕ × ℕ) := [(28854,64714),(107802,74023),(170109,81420)]
 set_option maxRecDepth 100000 in
@@ -5957,7 +5960,7 @@ def r181 : List (ℕ × ℕ) := [(2493,282),(5031,600),(7893,940),(10953,1281),(
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c181 : Valid 117522318 117522318 r181 :=
-  seal 524286 0 r181 (by simp)
+  seal 524286 0 r181 (zeroRow _)
 
 def r182 : List (ℕ × ℕ) := [(5004,62030),(36477,65748),(69939,69741),(105876,73934),(133695,77178)]
 set_option maxRecDepth 100000 in
@@ -5969,139 +5972,139 @@ def r183 : List (ℕ × ℕ) := [(13707,1593),(28044,3293),(43344,5033),(59004,6
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c183 : Valid 118219413 118219413 r183 :=
-  seal 183591 0 r183 (by simp)
+  seal 183591 0 r183 (zeroRow _)
 
 def r184 : List (ℕ × ℕ) := [(7983,935),(16398,1927),(25326,2986),(34857,4105),(44928,5295),(55638,6595),(67338,7987),(79866,9434),(92889,10963),(106650,12574),(121149,14265),(124461,14647)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c184 : Valid 118419420 118419420 r184 :=
-  seal 124461 0 r184 (by simp)
+  seal 124461 0 r184 (zeroRow _)
 
 def r185 : List (ℕ × ℕ) := [(4995,570),(10125,1192),(15723,1872),(21843,2600),(28395,3363),(35262,4178),(42597,5055),(50490,5958),(58617,6946),(67509,7987),(76878,9068),(77508,9136)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c185 : Valid 118555788 118555788 r185 :=
-  seal 77508 0 r185 (by simp)
+  seal 77508 0 r185 (zeroRow _)
 
 def r186 : List (ℕ × ℕ) := [(3564,399),(7155,817),(10917,1265),(14949,1742),(19242,2248),(23796,2774),(28530,3333),(33561,3944),(39060,4600),(44964,5255),(46557,5418)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c186 : Valid 118642395 118642395 r186 :=
-  seal 46557 0 r186 (by simp)
+  seal 46557 0 r186 (zeroRow _)
 
 def r187 : List (ℕ × ℕ) := [(1953,227),(3996,489),(6354,770),(8883,1054),(11439,1362),(14211,1695),(17208,2038),(20295,2390),(23463,2752),(26721,3149),(30132,3535)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c187 : Valid 118693254 118693254 r187 :=
-  seal 30132 0 r187 (by simp)
+  seal 30132 0 r187 (zeroRow _)
 
 def r188 : List (ℕ × ℕ) := [(1197,138),(2439,287),(3780,434),(5103,581),(6426,744),(7893,913),(9414,1105),(11142,1320),(13077,1535),(15012,1752),(16668,1955)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c188 : Valid 118727022 118727022 r188 :=
-  seal 16668 0 r188 (by simp)
+  seal 16668 0 r188 (zeroRow _)
 
 def r189 : List (ℕ × ℕ) := [(864,103),(1791,212),(2772,328),(3816,439),(4815,564),(5940,697),(7137,835),(8379,976),(9648,1130),(10440,1214)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c189 : Valid 118745814 118745814 r189 :=
-  seal 10440 0 r189 (by simp)
+  seal 10440 0 r189 (zeroRow _)
 
 def r190 : List (ℕ × ℕ) := [(387,54),(873,111),(1386,168),(1899,235),(2502,310),(3177,395),(3942,482),(4725,579),(5598,672),(6435,775),(7245,866)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c190 : Valid 118757604 118757604 r190 :=
-  seal 7245 0 r190 (by simp)
+  seal 7245 0 r190 (zeroRow _)
 
 def r191 : List (ℕ × ℕ) := [(378,44),(774,92),(1206,144),(1674,197),(2151,257),(2691,316),(3222,381),(3807,451),(4437,532),(5121,615)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c191 : Valid 118765785 118765785 r191 :=
-  seal 5121 0 r191 (by simp)
+  seal 5121 0 r191 (zeroRow _)
 
 def r192 : List (ℕ × ℕ) := [(342,39),(693,84),(1098,127),(1485,167),(1845,213),(2259,264),(2718,320),(3222,376),(3726,435),(3888,455)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c192 : Valid 118771698 118771698 r192 :=
-  seal 3888 0 r192 (by simp)
+  seal 3888 0 r192 (zeroRow _)
 
 def r193 : List (ℕ × ℕ) := [(144,17),(297,45),(549,73),(801,102),(1062,133),(1341,164),(1620,191),(1863,221),(2133,248),(2376,270),(2547,292)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c193 : Valid 118776135 118776135 r193 :=
-  seal 2547 0 r193 (by simp)
+  seal 2547 0 r193 (zeroRow _)
 
 def r194 : List (ℕ × ℕ) := [(81,8),(153,15),(216,20),(261,23),(288,28),(333,33),(378,36),(405,40),(441,47),(504,54),(567,62),(639,67),(684,76),(765,86),(855,95),(936,103),(1008,109),(1062,115)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c194 : Valid 118778907 118778907 r194 :=
-  seal 1062 0 r194 (by simp)
+  seal 1062 0 r194 (zeroRow _)
 
 def r195 : List (ℕ × ℕ) := [(9,1),(18,2),(27,3),(36,5),(54,10),(99,14),(135,17),(162,21),(198,24)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c195 : Valid 118780023 118780023 r195 :=
-  seal 198 0 r195 (by simp)
+  seal 198 0 r195 (zeroRow _)
 
 def r196 : List (ℕ × ℕ) := [(9,2),(27,3),(36,5)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c196 : Valid 118780248 118780248 r196 :=
-  seal 36 0 r196 (by simp)
+  seal 36 0 r196 (zeroRow _)
 
 def r197 : List (ℕ × ℕ) := [(9,1),(18,3),(36,5),(54,7),(72,8),(81,10),(99,13),(126,16)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c197 : Valid 118780302 118780302 r197 :=
-  seal 126 0 r197 (by simp)
+  seal 126 0 r197 (zeroRow _)
 
 def r198 : List (ℕ × ℕ) := [(36,4),(72,6),(90,9),(117,14),(162,23)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c198 : Valid 118780455 118780455 r198 :=
-  seal 162 0 r198 (by simp)
+  seal 162 0 r198 (zeroRow _)
 
 def r199 : List (ℕ × ℕ) := [(36,4),(72,11),(135,19),(207,24),(252,29),(297,32),(324,35),(351,38),(378,40),(396,43),(423,46),(450,52),(504,60),(576,69),(657,80),(756,94),(792,98)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c199 : Valid 118780698 118780698 r199 :=
-  seal 792 0 r199 (by simp)
+  seal 792 0 r199 (zeroRow _)
 
 def r200 : List (ℕ × ℕ) := [(81,12),(189,30),(351,51),(540,68),(648,78)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c200 : Valid 118781580 118781580 r200 :=
-  seal 648 0 r200 (by simp)
+  seal 648 0 r200 (zeroRow _)
 
 def r201 : List (ℕ × ℕ) := [(63,7),(126,15),(198,25),(288,35),(378,50),(513,72),(711,97),(873,121)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c201 : Valid 118782363 118782363 r201 :=
-  seal 873 0 r201 (by simp)
+  seal 873 0 r201 (zeroRow _)
 
 def r202 : List (ℕ × ℕ) := [(153,15),(288,30),(423,45),(558,58),(675,71),(792,85),(846,93)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c202 : Valid 118783515 118783515 r202 :=
-  seal 846 0 r202 (by simp)
+  seal 846 0 r202 (zeroRow _)
 
 def r203 : List (ℕ × ℕ) := [(9,2),(27,4),(45,7),(72,12),(117,21),(198,33),(306,43),(396,54),(495,67),(612,83),(657,92)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c203 : Valid 118784505 118784505 r203 :=
-  seal 657 0 r203 (by simp)
+  seal 657 0 r203 (zeroRow _)
 
 def r204 : List (ℕ × ℕ) := [(99,10),(189,20),(279,30),(369,36),(423,39),(432,39)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c204 : Valid 118785342 118785342 r204 :=
-  seal 432 0 r204 (by simp)
+  seal 432 0 r204 (zeroRow _)
 
 def r205 : List (ℕ × ℕ) := [(524286,61431)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c205 : Valid 122529758 122529758 r205 :=
-  seal 524286 0 r205 (by simp)
+  seal 524286 0 r205 (zeroRow _)
 
 def r206 : List (ℕ × ℕ) := [(524286,122934)]
 set_option maxRecDepth 100000 in
@@ -6131,7 +6134,7 @@ def r210 : List (ℕ × ℕ) := [(524286,61637)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c210 : Valid 129328167 129328167 r210 :=
-  seal 524286 0 r210 (by simp)
+  seal 524286 0 r210 (zeroRow _)
 
 def r211 : List (ℕ × ℕ) := [(524286,123159)]
 set_option maxRecDepth 100000 in
@@ -6167,7 +6170,7 @@ def r216 : List (ℕ × ℕ) := [(524286,61737)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c216 : Valid 135955348 135955348 r216 :=
-  seal 524286 0 r216 (by simp)
+  seal 524286 0 r216 (zeroRow _)
 
 def r217 : List (ℕ × ℕ) := [(524286,123617)]
 set_option maxRecDepth 100000 in
@@ -6203,7 +6206,7 @@ def r222 : List (ℕ × ℕ) := [(524286,61701)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c222 : Valid 142386573 142386573 r222 :=
-  seal 524286 0 r222 (by simp)
+  seal 524286 0 r222 (zeroRow _)
 
 def r223 : List (ℕ × ℕ) := [(524286,123521)]
 set_option maxRecDepth 100000 in
@@ -6245,7 +6248,7 @@ def r229 : List (ℕ × ℕ) := [(524286,61847)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c229 : Valid 148605339 148605339 r229 :=
-  seal 524286 0 r229 (by simp)
+  seal 524286 0 r229 (zeroRow _)
 
 def r230 : List (ℕ × ℕ) := [(524286,123723)]
 set_option maxRecDepth 100000 in
@@ -6293,7 +6296,7 @@ def r237 : List (ℕ × ℕ) := [(524286,61996)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c237 : Valid 154594405 154594405 r237 :=
-  seal 524286 0 r237 (by simp)
+  seal 524286 0 r237 (zeroRow _)
 
 def r238 : List (ℕ × ℕ) := [(524286,123901)]
 set_option maxRecDepth 100000 in
@@ -6347,7 +6350,7 @@ def r246 : List (ℕ × ℕ) := [(524286,61990)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c246 : Valid 160338751 160338751 r246 :=
-  seal 524286 0 r246 (by simp)
+  seal 524286 0 r246 (zeroRow _)
 
 def r247 : List (ℕ × ℕ) := [(524286,124083)]
 set_option maxRecDepth 100000 in
@@ -6407,7 +6410,7 @@ def r256 : List (ℕ × ℕ) := [(140400,16823),(300219,36077),(483132,58011),(5
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c256 : Valid 274056250 274056250 r256 :=
-  seal 524286 0 r256 (by simp)
+  seal 524286 0 r256 (zeroRow _)
 
 def r257 : List (ℕ × ℕ) := [(167219,83073),(405308,111727),(524286,126055)]
 set_option maxRecDepth 100000 in
@@ -6473,7 +6476,7 @@ def r267 : List (ℕ × ℕ) := [(86953,10524),(186931,22471),(300428,36070),(42
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c267 : Valid 280304799 280304799 r267 :=
-  seal 524286 0 r267 (by simp)
+  seal 524286 0 r267 (zeroRow _)
 
 def r268 : List (ℕ × ℕ) := [(51765,69123),(219336,89377),(411749,112491),(524286,126009)]
 set_option maxRecDepth 100000 in
@@ -6521,7 +6524,7 @@ def r275 : List (ℕ × ℕ) := [(60277,7238),(129038,15455),(207100,24767),(295
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c275 : Valid 284789274 284789274 r275 :=
-  seal 524286 0 r275 (by simp)
+  seal 524286 0 r275 (zeroRow _)
 
 def r276 : List (ℕ × ℕ) := [(118560,77099),(268432,95158),(439992,115764),(524286,125900)]
 set_option maxRecDepth 100000 in
@@ -6557,7 +6560,7 @@ def r281 : List (ℕ × ℕ) := [(45667,5481),(97736,11720),(157007,18811),(2243
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c281 : Valid 287952232 287952232 r281 :=
-  seal 524286 0 r281 (by simp)
+  seal 524286 0 r281 (zeroRow _)
 
 def r282 : List (ℕ × ℕ) := [(83021,73043),(215289,89029),(367156,107219),(524286,126077)]
 set_option maxRecDepth 100000 in
@@ -6581,7 +6584,7 @@ def r285 : List (ℕ × ℕ) := [(31255,3824),(67583,8152),(108699,13099),(15569
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c285 : Valid 290131656 290131656 r285 :=
-  seal 524286 0 r285 (by simp)
+  seal 524286 0 r285 (zeroRow _)
 
 def r286 : List (ℕ × ℕ) := [(89965,73832),(208373,88137),(344270,104433),(499082,123059),(524286,126103)]
 set_option maxRecDepth 100000 in
@@ -6599,7 +6602,7 @@ def r288 : List (ℕ × ℕ) := [(20197,2468),(43643,5316),(70699,8568),(101593,
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c288 : Valid 291651656 291651656 r288 :=
-  seal 524286 0 r288 (by simp)
+  seal 524286 0 r288 (zeroRow _)
 
 def r289 : List (ℕ × ℕ) := [(59527,70270),(163476,82802),(282530,97095),(387619,109695)]
 set_option maxRecDepth 100000 in
@@ -6611,7 +6614,7 @@ def r290 : List (ℕ × ℕ) := [(15048,1823),(32367,3932),(52402,6352),(75392,9
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c290 : Valid 292713955 292713955 r290 :=
-  seal 524286 0 r290 (by simp)
+  seal 524286 0 r290 (zeroRow _)
 
 def r291 : List (ℕ × ℕ) := [(63916,70738),(103370,75507)]
 set_option maxRecDepth 100000 in
@@ -6623,133 +6626,133 @@ def r292 : List (ℕ × ℕ) := [(9576,1157),(20567,2491),(33240,3993),(47509,56
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c292 : Valid 293446320 293446320 r292 :=
-  seal 435613 0 r292 (by simp)
+  seal 435613 0 r292 (zeroRow _)
 
 def r293 : List (ℕ × ℕ) := [(7809,947),(16806,1992),(26733,3212),(38323,4608),(51585,6204),(66747,7954),(83372,9984),(102657,12263),(124308,14905),(149407,17900),(177859,21314),(210292,25224),(247437,29659),(289570,34744),(298633,35826)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c293 : Valid 293953971 293953971 r293 :=
-  seal 298633 0 r293 (by simp)
+  seal 298633 0 r293 (zeroRow _)
 
 def r294 : List (ℕ × ℕ) := [(4684,541),(9823,1145),(15561,1833),(22097,2625),(29621,3492),(37858,4492),(47358,5637),(58235,6954),(70747,8436),(84826,10162),(101223,12172),(120318,14461),(142063,17096),(167096,20123),(195852,23616),(202360,24435)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c294 : Valid 294302127 294302127 r294 :=
-  seal 202360 0 r294 (by simp)
+  seal 202360 0 r294 (zeroRow _)
 
 def r295 : List (ℕ × ℕ) := [(3610,425),(7648,905),(12208,1458),(17461,2082),(23389,2794),(30153,3603),(37839,4525),(46598,5587),(56687,6822),(68419,8248),(81966,9847),(97157,11681),(114580,13776),(134482,16136),(146424,17587)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c295 : Valid 294538943 294538943 r295 :=
-  seal 146424 0 r295 (by simp)
+  seal 146424 0 r295 (zeroRow _)
 
 def r296 : List (ℕ × ℕ) := [(2574,301),(5434,637),(8626,1013),(12198,1457),(16416,1975),(21337,2574),(27027,3267),(33611,4055),(41097,4925),(49362,5931),(58919,7043),(69483,8340),(81804,9806),(95731,11482),(102885,12336)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c296 : Valid 294709630 294709630 r296 :=
-  seal 102885 0 r296 (by simp)
+  seal 102885 0 r296 (zeroRow _)
 
 def r297 : List (ℕ × ℕ) := [(1625,198),(3506,412),(5539,682),(8104,998),(11106,1354),(14488,1749),(18240,2181),(22344,2702),(27294,3285),(32832,3967),(39311,4717),(46436,5584),(54673,6601),(64334,7733),(71307,8583)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c297 : Valid 294829396 294829396 r297 :=
-  seal 71307 0 r297 (by simp)
+  seal 71307 0 r297 (zeroRow _)
 
 def r298 : List (ℕ × ℕ) := [(656,79),(1406,167),(2242,276),(3278,391),(4370,532),(5710,700),(7306,909),(9291,1157),(11647,1429),(14231,1749),(17271,2134),(20929,2576),(25128,3115),(30248,3709),(35891,4374),(42209,5153),(49609,6042),(52260,6357)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c298 : Valid 294912559 294912559 r298 :=
-  seal 52260 0 r298 (by simp)
+  seal 52260 0 r298 (zeroRow _)
 
 def r299 : List (ℕ × ℕ) := [(1064,124),(2242,270),(3629,442),(5263,638),(7125,848),(9120,1080),(11324,1348),(13870,1664),(16872,2025),(20302,2443),(24273,2914),(28747,3468),(34010,4109),(37763,4535)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c299 : Valid 294973606 294973606 r299 :=
-  seal 37763 0 r299 (by simp)
+  seal 37763 0 r299 (zeroRow _)
 
 def r300 : List (ℕ × ℕ) := [(541,67),(1178,133),(1805,199),(2432,288),(3277,386),(4208,493),(5225,621),(6441,753),(7695,913),(9215,1091),(10906,1304),(12929,1550),(15266,1840),(18021,2166),(21118,2549),(24757,2998),(26277,3180)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c300 : Valid 295017753 295017753 r300 :=
-  seal 26277 0 r300 (by simp)
+  seal 26277 0 r300 (zeroRow _)
 
 def r301 : List (ℕ × ℕ) := [(124,15),(266,30),(409,47),(570,67),(760,83),(912,101),(1083,123),(1292,157),(1615,189),(1919,221),(2223,265),(2641,308),(3050,345),(3401,390),(3829,434),(4247,479),(4674,526),(5121,573),(5567,630),(6109,692),(6698,769),(7429,854),(8237,948),(9130,1059),(10184,1184),(11372,1342),(12873,1508),(14450,1697),(16245,1912),(18288,2166),(20701,2461),(20872,2476)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c301 : Valid 295048504 295048504 r301 :=
-  seal 20872 0 r301 (by simp)
+  seal 20872 0 r301 (zeroRow _)
 
 def r302 : List (ℕ × ℕ) := [(66,9),(152,21),(266,33),(380,50),(541,68),(712,88),(902,110),(1111,127),(1273,142),(1415,163),(1615,184),(1814,211),(2071,238),(2327,271),(2641,306),(2973,347),(3363,394),(3809,455),(4389,521),(5016,595),(5719,684),(6564,776),(7438,889),(8512,1031),(9861,1191),(11381,1367),(13053,1563),(13414,1601)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c302 : Valid 295072150 295072150 r302 :=
-  seal 13414 0 r302 (by simp)
+  seal 13414 0 r302 (zeroRow _)
 
 def r303 : List (ℕ × ℕ) := [(114,16),(266,38),(475,65),(731,95),(1016,128),(1330,159),(1624,193),(1947,235),(2346,279),(2764,334),(3287,388),(3800,449),(4379,526),(5111,614),(5947,713),(6887,827),(7704,940)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c303 : Valid 295087426 295087426 r303 :=
-  seal 7704 0 r303 (by simp)
+  seal 7704 0 r303 (zeroRow _)
 
 def r304 : List (ℕ × ℕ) := [(180,25),(418,54),(693,87),(1007,130),(1415,173),(1824,213),(2204,260),(2650,317),(3192,377),(3762,445),(4408,526),(5073,609)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c304 : Valid 295096470 295096470 r304 :=
-  seal 5073 0 r304 (by simp)
+  seal 5073 0 r304 (zeroRow _)
 
 def r305 : List (ℕ × ℕ) := [(152,21),(351,44),(570,71),(826,101),(1111,136),(1444,177),(1833,222),(2261,278),(2793,346),(3439,419),(4132,497),(4256,509)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c305 : Valid 295102436 295102436 r305 :=
-  seal 4256 0 r305 (by simp)
+  seal 4256 0 r305 (zeroRow _)
 
 def r306 : List (ℕ × ℕ) := [(57,11),(162,31),(352,56),(589,87),(884,125),(1245,161),(1587,209),(2043,272),(2641,339),(2869,367)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c306 : Valid 295107423 295107423 r306 :=
-  seal 2869 0 r306 (by simp)
+  seal 2869 0 r306 (zeroRow _)
 
 def r307 : List (ℕ × ℕ) := [(28,4),(66,9),(114,16),(180,22),(237,32),(332,46),(465,60),(598,75),(741,91),(893,104),(1016,115),(1121,128),(1244,139),(1349,150),(1453,159),(1539,172),(1662,189),(1824,207),(1995,230),(2213,257),(2470,292),(2802,328),(2878,338)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c307 : Valid 295110967 295110967 r307 :=
-  seal 2878 0 r307 (by simp)
+  seal 2878 0 r307 (zeroRow _)
 
 def r308 : List (ℕ × ℕ) := [(86,9),(171,17),(247,27),(342,41),(475,56),(618,73),(779,90),(941,103),(1064,119),(1216,136),(1378,155),(1558,175),(1615,180)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c308 : Valid 295114206 295114206 r308 :=
-  seal 1615 0 r308 (by simp)
+  seal 1615 0 r308 (zeroRow _)
 
 def r309 : List (ℕ × ℕ) := [(38,6),(95,14),(171,23),(256,29),(313,36),(380,44),(456,52),(532,62),(627,74),(741,87),(845,99)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c309 : Valid 295116002 295116002 r309 :=
-  seal 845 0 r309 (by simp)
+  seal 845 0 r309 (zeroRow _)
 
 def r310 : List (ℕ × ℕ) := [(38,2),(57,3),(67,5),(86,6),(95,7),(105,9),(124,13),(162,16),(190,20),(228,23),(257,29),(314,37),(390,45),(466,56),(570,73),(599,77)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c310 : Valid 295116980 295116980 r310 :=
-  seal 599 0 r310 (by simp)
+  seal 599 0 r310 (zeroRow _)
 
 def r311 : List (ℕ × ℕ) := [(47,8),(123,16),(199,24),(275,33),(361,39),(418,45),(475,51),(532,58),(598,67),(646,76)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c311 : Valid 295117712 295117712 r311 :=
-  seal 646 0 r311 (by simp)
+  seal 646 0 r311 (zeroRow _)
 
 def r312 : List (ℕ × ℕ) := [(19,2),(38,4),(57,7),(86,11),(124,15),(162,18),(190,21),(219,23),(238,26)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c312 : Valid 295118481 295118481 r312 :=
-  seal 238 0 r312 (by simp)
+  seal 238 0 r312 (zeroRow _)
 
 def r313 : List (ℕ × ℕ) := [(115,16)]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 6000000 in
 theorem c313 : Valid 295118766 295118766 r313 :=
-  seal 115 0 r313 (by simp)
+  seal 115 0 r313 (zeroRow _)
 
 end W854.SparseAllWindows
 
@@ -7469,7 +7472,7 @@ private theorem counts17 : AllRanks (requirements 17 1 values17) :=
    w1 94084898 1450751 (readRow c88 161),
    w1 94084949 1450755 (readRow c88 162),
    later 94085017 rank94085016,
-   w2 94085051 0 (by simp),
+   w2 94085051 0 (zeroRow _),
    w2 94085068 2 (readRow c89 0),
    w2 94085102 5 (readRow c89 1),
    w2 94085153 9 (readRow c89 2),
@@ -7506,36 +7509,36 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    early 47236812 2844033 (readRow c45 0),
    early 54141576 3233120 (readRow c51 1),
    early 61145142 3625061 (readRow c58 0),
-   w1 68200081 0 (by simp),
+   w1 68200081 0 (zeroRow _),
    w1 74733397 363689 (readRow c70 0),
    w1 81279799 730173 (readRow c76 0),
    w1 87876511 1100713 (readRow c82 3),
-   w3 94546231 0 (by simp),
+   w3 94546231 0 (zeroRow _),
    w3 100965643 362906 (readRow c96 0),
    w4 107497951 194011 (readRow c101 0),
-   w5 113856397 0 (by simp),
-   w7 120022693 0 (by simp),
-   w8 125981593 0 (by simp),
-   w9 131726617 0 (by simp),
-   w10 137330665 0 (by simp),
-   w11 142632583 0 (by simp),
+   w5 113856397 0 (zeroRow _),
+   w7 120022693 0 (zeroRow _),
+   w8 125981593 0 (zeroRow _),
+   w9 131726617 0 (zeroRow _),
+   w10 137330665 0 (zeroRow _),
+   w11 142632583 0 (zeroRow _),
    w12 147706567 87106 (readRow c118 0),
-   w13 152555587 0 (by simp),
-   w14 157172389 0 (by simp),
+   w13 152555587 0 (zeroRow _),
+   w14 157172389 0 (zeroRow _),
    w15 161569249 59738 (readRow c127 0),
    w15 165357151 278656 (readRow c131 0),
-   w16 169297675 0 (by simp),
-   w17 173028031 0 (by simp),
+   w16 169297675 0 (zeroRow _),
+   w17 173028031 0 (zeroRow _),
    later 176553061 rank176289900,
    later 179957221 rank179957220,
    later 183436297 rank183436296,
    later 186720289 rank186720288,
    later 189831445 rank189831444,
-   w19 192768685 0 (by simp),
+   w19 192768685 0 (zeroRow _),
    w19 195248563 144526 (readRow c145 0),
-   w20 197850031 0 (by simp),
+   w20 197850031 0 (zeroRow _),
    later 200294143 rank198152034,
-   w21 200609449 0 (by simp),
+   w21 200609449 0 (zeroRow _),
    w21 200648707 2298 (readRow c147 0),
    w21 200690071 4713 (readRow c147 1),
    w21 200733541 7270 (readRow c147 2),
@@ -7604,7 +7607,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w21 219183631 1083993 (readRow c164 0),
    w21 220160581 1141034 (readRow c165 0),
    later 221187319 rank221015415,
-   w22 222086383 0 (by simp),
+   w22 222086383 0 (zeroRow _),
    w22 222088057 102 (readRow c167 0),
    w22 222089893 196 (readRow c167 1),
    w22 222091585 299 (readRow c167 2),
@@ -7710,7 +7713,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w22 229799185 451318 (readRow c174 0),
    w22 230211781 475510 (readRow c174 1),
    later 230647237 rank230605566,
-   w23 231063307 0 (by simp),
+   w23 231063307 0 (zeroRow _),
    w23 231229303 9742 (readRow c176 0),
    w23 231404659 20060 (readRow c176 1),
    w23 231590383 30917 (readRow c176 2),
@@ -7721,7 +7724,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w23 232678573 94534 (readRow c177 2),
    w23 232930915 109400 (readRow c177 3),
    w23 233198503 125025 (readRow c178 0),
-   w24 233479753 0 (by simp),
+   w24 233479753 0 (zeroRow _),
    w24 233579077 5849 (readRow c179 0),
    w24 233684359 12000 (readRow c179 1),
    w24 233795077 18426 (readRow c179 2),
@@ -7733,7 +7736,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w24 234586033 64714 (readRow c180 0),
    w24 234743929 74023 (readRow c180 1),
    later 234911491 rank234868542,
-   w25 235044637 0 (by simp),
+   w25 235044637 0 (zeroRow _),
    w25 235049623 282 (readRow c181 0),
    w25 235054699 600 (readRow c181 1),
    w25 235060423 940 (readRow c181 2),
@@ -7785,7 +7788,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w25 236233087 69741 (readRow c182 2),
    w25 236304961 73934 (readRow c182 3),
    later 236380435 rank236360598,
-   w26 236438827 0 (by simp),
+   w26 236438827 0 (zeroRow _),
    w26 236466241 1593 (readRow c183 0),
    w26 236494915 3293 (readRow c183 1),
    w26 236525515 5033 (readRow c183 2),
@@ -7796,7 +7799,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w26 236705713 15642 (readRow c183 7),
    w26 236747797 18080 (readRow c183 8),
    w26 236791681 20700 (readRow c183 9),
-   w27 236838841 0 (by simp),
+   w27 236838841 0 (zeroRow _),
    w27 236854807 935 (readRow c184 0),
    w27 236871637 1927 (readRow c184 1),
    w27 236889493 2986 (readRow c184 2),
@@ -7808,7 +7811,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w27 237024619 10963 (readRow c184 8),
    w27 237052141 12574 (readRow c184 9),
    w27 237081139 14265 (readRow c184 10),
-   w28 237111577 0 (by simp),
+   w28 237111577 0 (zeroRow _),
    w28 237121567 570 (readRow c185 0),
    w28 237131827 1192 (readRow c185 1),
    w28 237143023 1872 (readRow c185 2),
@@ -7820,7 +7823,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w28 237228811 6946 (readRow c185 8),
    w28 237246595 7987 (readRow c185 9),
    w28 237265333 9068 (readRow c185 10),
-   w29 237284791 0 (by simp),
+   w29 237284791 0 (zeroRow _),
    w29 237291919 399 (readRow c186 0),
    w29 237299101 817 (readRow c186 1),
    w29 237306625 1265 (readRow c186 2),
@@ -7831,7 +7834,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w29 237351913 3944 (readRow c186 7),
    w29 237362911 4600 (readRow c186 8),
    w29 237374719 5255 (readRow c186 9),
-   w30 237386509 0 (by simp),
+   w30 237386509 0 (zeroRow _),
    w30 237390415 227 (readRow c187 0),
    w30 237394501 489 (readRow c187 1),
    w30 237399217 770 (readRow c187 2),
@@ -7843,7 +7846,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w30 237433435 2752 (readRow c187 8),
    w30 237439951 3149 (readRow c187 9),
    later 237447097 rank237446772,
-   w31 237454045 0 (by simp),
+   w31 237454045 0 (zeroRow _),
    w31 237456439 138 (readRow c188 0),
    w31 237458923 287 (readRow c188 1),
    w31 237461605 434 (readRow c188 2),
@@ -7855,7 +7858,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w31 237480199 1535 (readRow c188 8),
    w31 237484069 1752 (readRow c188 9),
    later 237487975 rank237487380,
-   w32 237491629 0 (by simp),
+   w32 237491629 0 (zeroRow _),
    w32 237493357 103 (readRow c189 0),
    w32 237495211 212 (readRow c189 1),
    w32 237497173 328 (readRow c189 2),
@@ -7866,7 +7869,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w32 237508387 976 (readRow c189 7),
    w32 237510925 1130 (readRow c189 8),
    later 237513697 rank237512508,
-   w33 237515209 0 (by simp),
+   w33 237515209 0 (zeroRow _),
    w33 237515983 54 (readRow c190 0),
    w33 237516955 111 (readRow c190 1),
    w33 237517981 168 (readRow c190 2),
@@ -7878,7 +7881,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w33 237526405 672 (readRow c190 8),
    w33 237528079 775 (readRow c190 9),
    later 237529933 rank237529698,
-   w34 237531571 0 (by simp),
+   w34 237531571 0 (zeroRow _),
    w34 237532327 44 (readRow c191 0),
    w34 237533119 92 (readRow c191 1),
    w34 237533983 144 (readRow c191 2),
@@ -7889,7 +7892,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w34 237539185 451 (readRow c191 7),
    w34 237540445 532 (readRow c191 8),
    later 237541903 rank237541812,
-   w35 237543397 0 (by simp),
+   w35 237543397 0 (zeroRow _),
    w35 237544081 39 (readRow c192 0),
    w35 237544783 84 (readRow c192 1),
    w35 237545593 127 (readRow c192 2),
@@ -7900,7 +7903,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w35 237549841 376 (readRow c192 7),
    w35 237550849 435 (readRow c192 8),
    later 237551911 rank237551172,
-   w36 237552271 0 (by simp),
+   w36 237552271 0 (zeroRow _),
    w36 237552559 17 (readRow c193 0),
    w36 237552865 45 (readRow c193 1),
    w36 237553369 73 (readRow c193 2),
@@ -7912,7 +7915,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w36 237556537 248 (readRow c193 8),
    w36 237557023 270 (readRow c193 9),
    later 237557419 rank237557364,
-   w37 237557815 0 (by simp),
+   w37 237557815 0 (zeroRow _),
    w37 237557977 8 (readRow c194 0),
    w37 237558121 15 (readRow c194 1),
    w37 237558247 20 (readRow c194 2),
@@ -7931,7 +7934,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w37 237559687 103 (readRow c194 15),
    w37 237559831 109 (readRow c194 16),
    later 237559939 rank237559938,
-   w38 237560047 0 (by simp),
+   w38 237560047 0 (zeroRow _),
    w38 237560065 1 (readRow c195 0),
    w38 237560083 2 (readRow c195 1),
    w38 237560101 3 (readRow c195 2),
@@ -7941,11 +7944,11 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w38 237560317 17 (readRow c195 6),
    w38 237560371 21 (readRow c195 7),
    later 237560443 rank237560442,
-   w39 237560497 0 (by simp),
+   w39 237560497 0 (zeroRow _),
    w39 237560515 2 (readRow c196 0),
    w39 237560551 3 (readRow c196 1),
    later 237560569 rank237560568,
-   w40 237560605 0 (by simp),
+   w40 237560605 0 (zeroRow _),
    w40 237560623 1 (readRow c197 0),
    w40 237560641 3 (readRow c197 1),
    w40 237560677 5 (readRow c197 2),
@@ -7954,13 +7957,13 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w40 237560767 10 (readRow c197 5),
    w40 237560803 13 (readRow c197 6),
    later 237560857 rank237560856,
-   w41 237560911 0 (by simp),
+   w41 237560911 0 (zeroRow _),
    w41 237560983 4 (readRow c198 0),
    w41 237561055 6 (readRow c198 1),
    w41 237561091 9 (readRow c198 2),
    w41 237561145 14 (readRow c198 3),
    later 237561235 rank237561234,
-   w42 237561397 0 (by simp),
+   w42 237561397 0 (zeroRow _),
    w42 237561469 4 (readRow c199 0),
    w42 237561541 11 (readRow c199 1),
    w42 237561667 19 (readRow c199 2),
@@ -7977,13 +7980,13 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w42 237562549 69 (readRow c199 13),
    w42 237562711 80 (readRow c199 14),
    w42 237562909 94 (readRow c199 15),
-   w43 237563161 0 (by simp),
+   w43 237563161 0 (zeroRow _),
    w43 237563323 12 (readRow c200 0),
    w43 237563539 30 (readRow c200 1),
    w43 237563863 51 (readRow c200 2),
    w43 237564241 68 (readRow c200 3),
    later 237564547 rank237564456,
-   w44 237564727 0 (by simp),
+   w44 237564727 0 (zeroRow _),
    w44 237564853 7 (readRow c201 0),
    w44 237564979 15 (readRow c201 1),
    w44 237565123 25 (readRow c201 2),
@@ -7992,7 +7995,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w44 237565753 72 (readRow c201 5),
    w44 237566149 97 (readRow c201 6),
    later 237566599 rank237566472,
-   w45 237567031 0 (by simp),
+   w45 237567031 0 (zeroRow _),
    w45 237567337 15 (readRow c202 0),
    w45 237567607 30 (readRow c202 1),
    w45 237567877 45 (readRow c202 2),
@@ -8000,7 +8003,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w45 237568381 71 (readRow c202 4),
    w45 237568615 85 (readRow c202 5),
    later 237568867 rank237568722,
-   w46 237569011 0 (by simp),
+   w46 237569011 0 (zeroRow _),
    w46 237569029 2 (readRow c203 0),
    w46 237569065 4 (readRow c203 1),
    w46 237569101 7 (readRow c203 2),
@@ -8012,7 +8015,7 @@ private theorem counts18 : AllRanks (requirements 18 1 values18) :=
    w46 237570001 67 (readRow c203 8),
    w46 237570235 83 (readRow c203 9),
    later 237570523 rank237570324,
-   w47 237570685 0 (by simp),
+   w47 237570685 0 (zeroRow _),
    w47 237570883 10 (readRow c204 0),
    w47 237571063 20 (readRow c204 1),
    w47 237571243 30 (readRow c204 2),
@@ -8042,23 +8045,23 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    early 66065912 3898814 (readRow c63 0),
    w1 78349641 565791 (readRow c73 1),
    w1 90794641 1265139 (readRow c85 4),
-   w4 104082253 0 (by simp),
-   w6 117654903 0 (by simp),
+   w4 104082253 0 (zeroRow _),
+   w6 117654903 0 (zeroRow _),
    w9 131795862 3913 (readRow c111 0),
-   w12 146193853 0 (by simp),
-   w15 160535243 0 (by simp),
+   w12 146193853 0 (zeroRow _),
+   w15 160535243 0 (zeroRow _),
    w17 174567997 89256 (readRow c139 0),
-   w18 189216788 0 (by simp),
+   w18 189216788 0 (zeroRow _),
    w21 203959686 195332 (readRow c150 1),
    w21 216666525 936979 (readRow c162 1),
    later 230757818 rank230605566,
-   w48 245059517 0 (by simp),
-   w49 258656335 0 (by simp),
-   w50 271910697 0 (by simp),
-   w51 284773146 0 (by simp),
-   w52 297210679 0 (by simp),
-   w53 309188811 0 (by simp),
-   w54 320677503 0 (by simp),
+   w48 245059517 0 (zeroRow _),
+   w49 258656335 0 (zeroRow _),
+   w50 271910697 0 (zeroRow _),
+   w51 284773146 0 (zeroRow _),
+   w52 297210679 0 (zeroRow _),
+   w53 309188811 0 (zeroRow _),
+   w54 320677503 0 (zeroRow _),
    later 331635810 rank330342688,
    later 342505159 rank342505158,
    later 354277141 rank354277140,
@@ -8092,7 +8095,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    later 539968530 rank539968529,
    later 542842603 rank542842602,
    later 545554663 rank545554662,
-   w55 548112500 0 (by simp),
+   w55 548112500 0 (zeroRow _),
    w55 548393301 16823 (readRow c256 0),
    w55 548712938 36077 (readRow c256 1),
    w55 549078764 58011 (readRow c256 2),
@@ -8107,7 +8110,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w55 555858876 465495 (readRow c263 0),
    w55 557237706 548355 (readRow c264 0),
    w55 558812046 642963 (readRow c266 0),
-   w56 560609598 0 (by simp),
+   w56 560609598 0 (zeroRow _),
    w56 560783505 10524 (readRow c267 0),
    w56 560983461 22471 (readRow c267 1),
    w56 561210454 36070 (readRow c267 2),
@@ -8123,7 +8126,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w56 566237455 338157 (readRow c272 0),
    w56 567208488 396383 (readRow c273 0),
    w56 568314782 462897 (readRow c274 0),
-   w57 569578548 0 (by simp),
+   w57 569578548 0 (zeroRow _),
    w57 569699103 7238 (readRow c275 0),
    w57 569836625 15455 (readRow c275 1),
    w57 569992748 24767 (readRow c275 2),
@@ -8140,7 +8143,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w57 574107293 272117 (readRow c279 0),
    w57 574869326 317946 (readRow c280 0),
    later 575740077 rank575012566,
-   w58 575904465 0 (by simp),
+   w58 575904465 0 (zeroRow _),
    w58 575995798 5481 (readRow c281 0),
    w58 576099937 11720 (readRow c281 1),
    w58 576218478 18811 (readRow c281 2),
@@ -8156,7 +8159,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w58 578876882 178630 (readRow c283 2),
    w58 579389768 209607 (readRow c284 0),
    later 579978331 rank579640092,
-   w59 580263312 0 (by simp),
+   w59 580263312 0 (zeroRow _),
    w59 580325822 3824 (readRow c285 0),
    w59 580398478 8152 (readRow c285 1),
    w59 580480710 13099 (readRow c285 2),
@@ -8172,7 +8175,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w59 582310049 123059 (readRow c286 3),
    w59 582663943 144383 (readRow c287 0),
    later 583069099 rank582868458,
-   w60 583303312 0 (by simp),
+   w60 583303312 0 (zeroRow _),
    w60 583343706 2468 (readRow c288 0),
    w60 583390598 5316 (readRow c288 1),
    w60 583444710 8568 (readRow c288 2),
@@ -8188,7 +8191,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w60 584678836 82802 (readRow c289 1),
    w60 584916944 97095 (readRow c289 2),
    later 585188511 rank585127121,
-   w61 585427911 0 (by simp),
+   w61 585427911 0 (zeroRow _),
    w61 585458007 1823 (readRow c290 0),
    w61 585492644 3932 (readRow c290 1),
    w61 585532715 6352 (readRow c290 2),
@@ -8204,7 +8207,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w61 586432422 60332 (readRow c290 12),
    w61 586604315 70738 (readRow c291 0),
    later 586802029 rank586683221,
-   w62 586892640 0 (by simp),
+   w62 586892640 0 (zeroRow _),
    w62 586911792 1157 (readRow c292 0),
    w62 586933775 2491 (readRow c292 1),
    w62 586959121 3993 (readRow c292 2),
@@ -8221,7 +8224,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w62 587621651 43870 (readRow c292 13),
    w62 587745322 51308 (readRow c292 14),
    later 587886644 rank587763865,
-   w63 587907943 0 (by simp),
+   w63 587907943 0 (zeroRow _),
    w63 587923561 947 (readRow c293 0),
    w63 587941554 1992 (readRow c293 1),
    w63 587961409 3212 (readRow c293 2),
@@ -8237,7 +8240,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w63 588402817 29659 (readRow c293 12),
    w63 588487082 34744 (readRow c293 13),
    later 588583697 rank588505207,
-   w64 588604255 0 (by simp),
+   w64 588604255 0 (zeroRow _),
    w64 588613622 541 (readRow c294 0),
    w64 588623901 1145 (readRow c294 1),
    w64 588635377 1833 (readRow c294 2),
@@ -8254,7 +8257,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w64 588938446 20123 (readRow c294 13),
    w64 588995959 23616 (readRow c294 14),
    later 589062326 rank589008973,
-   w65 589077887 0 (by simp),
+   w65 589077887 0 (zeroRow _),
    w65 589085107 425 (readRow c295 0),
    w65 589093182 905 (readRow c295 1),
    w65 589102302 1458 (readRow c295 2),
@@ -8270,7 +8273,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w65 589307046 13776 (readRow c295 12),
    w65 589346851 16136 (readRow c295 13),
    later 589391691 rank589370733,
-   w66 589419260 0 (by simp),
+   w66 589419260 0 (zeroRow _),
    w66 589424409 301 (readRow c296 0),
    w66 589430128 637 (readRow c296 1),
    w66 589436512 1013 (readRow c296 2),
@@ -8286,7 +8289,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w66 589582869 9806 (readRow c296 12),
    w66 589610723 11482 (readRow c296 13),
    later 589642567 rank589625029,
-   w67 589658793 0 (by simp),
+   w67 589658793 0 (zeroRow _),
    w67 589662042 198 (readRow c297 0),
    w67 589665804 412 (readRow c297 1),
    w67 589669870 682 (readRow c297 2),
@@ -8302,7 +8305,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w67 589768138 6601 (readRow c297 12),
    w67 589787461 7733 (readRow c297 13),
    later 589808969 rank589801406,
-   w68 589825119 0 (by simp),
+   w68 589825119 0 (zeroRow _),
    w68 589826430 79 (readRow c298 0),
    w68 589827931 167 (readRow c298 1),
    w68 589829603 276 (readRow c298 2),
@@ -8321,7 +8324,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w68 589909536 5153 (readRow c298 15),
    w68 589924337 6042 (readRow c298 16),
    later 589941228 rank589929637,
-   w69 589947213 0 (by simp),
+   w69 589947213 0 (zeroRow _),
    w69 589949341 124 (readRow c299 0),
    w69 589951697 270 (readRow c299 1),
    w69 589954471 442 (readRow c299 2),
@@ -8336,7 +8339,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w69 590004707 3468 (readRow c299 11),
    w69 590015233 4109 (readRow c299 12),
    later 590027412 rank590022737,
-   w70 590035506 0 (by simp),
+   w70 590035506 0 (zeroRow _),
    w70 590036589 67 (readRow c300 0),
    w70 590037862 133 (readRow c300 1),
    w70 590039116 199 (readRow c300 2),
@@ -8354,7 +8357,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w70 590077743 2549 (readRow c300 14),
    w70 590085020 2998 (readRow c300 15),
    later 590093551 rank590088059,
-   w71 590097009 0 (by simp),
+   w71 590097009 0 (zeroRow _),
    w71 590097256 15 (readRow c301 0),
    w71 590097541 30 (readRow c301 1),
    w71 590097826 47 (readRow c301 2),
@@ -8387,7 +8390,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w71 590133584 2166 (readRow c301 29),
    w71 590138410 2461 (readRow c301 30),
    later 590144015 rank590138751,
-   w72 590144300 0 (by simp),
+   w72 590144300 0 (zeroRow _),
    w72 590144433 9 (readRow c302 0),
    w72 590144604 21 (readRow c302 1),
    w72 590144832 33 (readRow c302 2),
@@ -8416,7 +8419,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w72 590167062 1367 (readRow c302 25),
    w72 590170406 1563 (readRow c302 26),
    later 590174130 rank590171127,
-   w73 590174852 0 (by simp),
+   w73 590174852 0 (zeroRow _),
    w73 590175080 16 (readRow c303 0),
    w73 590175384 38 (readRow c303 1),
    w73 590175802 65 (readRow c303 2),
@@ -8434,7 +8437,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w73 590186746 713 (readRow c303 14),
    w73 590188627 827 (readRow c303 15),
    later 590190793 rank590190260,
-   w74 590192940 0 (by simp),
+   w74 590192940 0 (zeroRow _),
    w74 590193301 25 (readRow c304 0),
    w74 590193776 54 (readRow c304 1),
    w74 590194327 87 (readRow c304 2),
@@ -8447,7 +8450,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w74 590200464 445 (readRow c304 9),
    w74 590201756 526 (readRow c304 10),
    later 590203295 rank590203085,
-   w75 590204872 0 (by simp),
+   w75 590204872 0 (zeroRow _),
    w75 590205176 21 (readRow c305 0),
    w75 590205575 44 (readRow c305 1),
    w75 590206012 71 (readRow c305 2),
@@ -8460,7 +8463,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w75 590211750 419 (readRow c305 9),
    w75 590213137 497 (readRow c305 10),
    later 590214619 rank590213383,
-   w76 590214847 0 (by simp),
+   w76 590214847 0 (zeroRow _),
    w76 590214961 11 (readRow c306 0),
    w76 590215170 31 (readRow c306 1),
    w76 590215550 56 (readRow c306 2),
@@ -8471,7 +8474,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w76 590218932 272 (readRow c306 7),
    w76 590220129 339 (readRow c306 8),
    later 590221402 rank590220584,
-   w77 590221934 0 (by simp),
+   w77 590221934 0 (zeroRow _),
    w77 590221991 4 (readRow c307 0),
    w77 590222067 9 (readRow c307 1),
    w77 590222162 16 (readRow c307 2),
@@ -8495,7 +8498,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w77 590226874 292 (readRow c307 20),
    w77 590227539 328 (readRow c307 21),
    later 590228223 rank590227690,
-   w78 590228413 0 (by simp),
+   w78 590228413 0 (zeroRow _),
    w78 590228584 9 (readRow c308 0),
    w78 590228755 17 (readRow c308 1),
    w78 590228907 27 (readRow c308 2),
@@ -8509,7 +8512,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w78 590231168 155 (readRow c308 10),
    w78 590231529 175 (readRow c308 11),
    later 590231909 rank590231642,
-   w79 590232004 0 (by simp),
+   w79 590232004 0 (zeroRow _),
    w79 590232080 6 (readRow c309 0),
    w79 590232194 14 (readRow c309 1),
    w79 590232346 23 (readRow c309 2),
@@ -8521,7 +8524,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w79 590233258 74 (readRow c309 8),
    w79 590233486 87 (readRow c309 9),
    later 590233733 rank590233694,
-   w80 590233961 0 (by simp),
+   w80 590233961 0 (zeroRow _),
    w80 590234037 2 (readRow c310 0),
    w80 590234075 3 (readRow c310 1),
    w80 590234094 5 (readRow c310 2),
@@ -8537,7 +8540,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w80 590234740 45 (readRow c310 12),
    w80 590234892 56 (readRow c310 13),
    w80 590235101 73 (readRow c310 14),
-   w81 590235424 0 (by simp),
+   w81 590235424 0 (zeroRow _),
    w81 590235519 8 (readRow c311 0),
    w81 590235671 16 (readRow c311 1),
    w81 590235823 24 (readRow c311 2),
@@ -8548,7 +8551,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w81 590236488 58 (readRow c311 7),
    w81 590236621 67 (readRow c311 8),
    later 590236792 rank590236715,
-   w82 590236963 0 (by simp),
+   w82 590236963 0 (zeroRow _),
    w82 590237001 2 (readRow c312 0),
    w82 590237039 4 (readRow c312 1),
    w82 590237077 7 (readRow c312 2),
@@ -8559,7 +8562,7 @@ private theorem counts19 : AllRanks (requirements 19 1 values19) :=
    w82 590237400 23 (readRow c312 7),
    later 590237438 rank590237437,
    later 590237495 rank590237494,
-   w83 590237533 0 (by simp), trivial⟩
+   w83 590237533 0 (zeroRow _), trivial⟩
 
 set_option maxRecDepth 250000 in
 set_option maxHeartbeats 0 in
