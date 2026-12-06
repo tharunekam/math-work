@@ -140,6 +140,8 @@ def run_phase(tiles, first, args, report, partial):
     model, coordinates, options = make_model(tiles, [196], True, allow_partial=partial)
     hints = report.get("best", {}).get("pieces", [])
     cells = verify(tiles, [196], hints, allow_partial=True)
+    if not partial and report.get("full_layout_hint"):
+        hints = report["full_layout_hint"]["pieces"]
     hint_placements(model, coordinates, options, hints, partial)
     if partial and cells:
         model.add(sum(k * (k + 1) * active for (k, _, _, _), active in options.items()) >= cells)
@@ -148,8 +150,13 @@ def run_phase(tiles, first, args, report, partial):
         raise ValueError(error)
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = args.seconds if partial else args.repair_seconds
+    if not partial and report.get("full_layout_hint"):
+        solver.parameters.repair_hint = True
+        solver.parameters.hint_conflict_limit = 20000
     solver.parameters.random_seed = args.seed + args.case
-    solver.parameters.num_search_workers = min(4, len(os.sched_getaffinity(0)))
+    available_workers = (len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity")
+                         else (os.cpu_count() or 1))
+    solver.parameters.num_search_workers = min(4, available_workers)
     solver.parameters.use_energetic_reasoning_in_no_overlap_2d = True
     solver.parameters.use_timetabling_in_no_overlap_2d = True
     callback = RecordPacking(tiles, first, coordinates, options, args.output, report, phase)
@@ -211,6 +218,22 @@ def main():
                               missing_tiles=seed["missing"], pieces=normalized,
                               phase="verified_geometric_seed", complete=False)
         report["seed_receipt"] = "809db875d7eaa4d97f6acf4e88705950f3e7ec28"
+    layout_name = f"floorplan/{report['first_square_mask']}-288000.json"
+    layout_file = HERE / layout_name
+    if layout_file.exists():
+        layout = json.loads(layout_file.read_text())
+        width, height = layout["bestBox"]
+        pieces = [dict(k=k, board=0, x=x, y=y, width=w, height=h)
+                  for k, x, y, w, h in layout["coordinates"]]
+        if sorted(p["k"] for p in pieces) != tiles or any(
+                p["x"] + p["width"] > width or p["y"] + p["height"] > height for p in pieces):
+            raise ValueError("The full packing does not match the complementary labels and box")
+        if verify(tiles, [max(width, height)], pieces, allow_partial=True) != 196 * 196:
+            raise ValueError("The full packing failed its independent cell check")
+        projected = [dict(p, x=min(p["x"], 196 - p["width"]), y=min(p["y"], 196 - p["height"]))
+                     for p in pieces]
+        report["full_layout_hint"] = dict(input=layout_name, verified_box=[width, height],
+                                        pieces=normalize_corners(projected, 196))
     save(args.output, report)
     status, complete = run_phase(tiles, first, args, report, partial=True)
     if status == cp_model.INFEASIBLE and "seed_receipt" in report:
