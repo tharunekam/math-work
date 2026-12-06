@@ -451,7 +451,7 @@ set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
 /-- Keep exactly those forbidden palette sizes strictly below c. -/
 def rowMask (c : Nat) : Nat :=
-  baseMask (gaps.contains (c-1)) (gaps.contains (c-2)) % (2^c)
+  baseMask (gaps.contains (c-1)) (gaps.contains (c-2)) % ((1 : Nat) <<< c)
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
@@ -4660,7 +4660,6 @@ open EricksonSevenFinite EricksonFamily.FourSix
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
-set_option exponentiation.threshold 4096 in
 def witnessRows : List WitnessRow := [
   ⟨3, empty 3⟩,
   ⟨4, empty 4⟩,
@@ -5665,11 +5664,10 @@ open EricksonFamily.FourSix EricksonSevenFinite
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
 private theorem failed_shift {c m h : Nat} (no : ¬(m-h∈gaps ∧ c-h∉gaps)) :
-    (!gaps.contains (m-h) || gaps.contains (c-h)) = true := by
+    m-h ∉ gaps ∨ c-h ∈ gaps := by
   by_cases gap : m-h∈gaps
-  · have full : c-h∈gaps := Classical.byContradiction (fun miss => no ⟨gap,miss⟩)
-    simp [full]
-  · simp [gap]
+  · exact Or.inr (Classical.byContradiction (fun miss => no ⟨gap,miss⟩))
+  · exact Or.inl gap
 
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
@@ -5713,10 +5711,11 @@ theorem dispatch {Q : Nat → Nat → Prop}
   by_cases two : m-2∈gaps ∧ c-2∉gaps
   · exact shift (h:=2) (by omega) low mc (Or.inr rfl) two.2 two.1
   have needed : requiredAt m (gaps.contains (c-1)) (gaps.contains (c-2)) = true := by
-    simp [requiredAt,prior,eq,failed_shift one,failed_shift two]
+    simp [requiredAt,prior,eq]
+    exact ⟨failed_shift one, failed_shift two⟩
   have bit : (rowMask c).testBit m = true := by
-    rw [rowMask,Nat.testBit_mod_two_pow,mask_bit hm]
-    simp [mc,needed]
+    rw [rowMask,Nat.shiftLeft_eq,Nat.one_mul,Nat.testBit_mod_two_pow,mask_bit hm]
+    exact Bool.and_eq_true_iff.mpr ⟨decide_eq_true mc, needed⟩
   obtain ⟨w,hw⟩ := sparse_cover (sparse_key hm mc one two) m bit
   exact hom hw
 
@@ -5917,6 +5916,7 @@ open Finset
 
 namespace EricksonUpper.Anchors
 
+set_option maxHeartbeats 2000000 in
 /-- Convert a finite anchor coloring that never sees exactly d internal colors
 into an infinite example. The shift b specifies whether the edges from an
 anchor to the infinite tail have a separate shared color. -/
@@ -5949,8 +5949,20 @@ theorem avoid_from_anchors {n k d b : Nat} (budget : n≤2*(k+b+1)) (nb : 0<n)
     (((U ×ˢ U).filter fun p => p.1≠p.2).image fun p => edge p.1 p.2)
   have pm (U : Finset (Option (Fin n))) (z : Fin (k+b+1)) :
       z∈pal U ↔ z=base ∨ ∃ u∈U, ∃ v∈U, u≠v ∧ edge u v=z := by
-    simp only [pal,mem_insert,mem_image,mem_filter,mem_product,Prod.exists]
-    aesop
+    constructor
+    · intro hz
+      rcases Finset.mem_insert.mp hz with hb | hi
+      · exact Or.inl hb
+      · obtain ⟨⟨u,v⟩, huv, he⟩ := Finset.mem_image.mp hi
+        obtain ⟨hm,hne⟩ := Finset.mem_filter.mp huv
+        obtain ⟨hu,hv⟩ := Finset.mem_product.mp hm
+        exact Or.inr ⟨u,hu,v,hv,hne,he⟩
+    · rintro (hb | ⟨u,hu,v,hv,hne,he⟩)
+      · exact Finset.mem_insert.mpr (Or.inl hb)
+      · apply Finset.mem_insert.mpr
+        right
+        apply Finset.mem_image.mpr
+        exact ⟨(u,v),Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hu,hv⟩,hne⟩,he⟩
   let core (U : Finset (Option (Fin n))) := (univ : Finset (Fin k)).filter
     (fun z => ∃ i, some i∈U ∧ ∃ j, some j∈U ∧ i≠j ∧ shade i j=z)
   have cm (U : Finset (Option (Fin n))) (z : Fin k) :
@@ -6509,9 +6521,12 @@ theorem layout_join {n k m l : Nat} (h : Layout n k) (h' : Layout m l) :
 /-- A block of order at most six has no surviving seven- or eight-point piece. -/
 theorem small_layout {n k : Nat} (h : Spec n k) (small : n≤6) : Layout n k := by
   obtain ⟨a,b,e,d,cap,eq⟩ := h
+  have he : e = 0 := by omega
+  have hd : d = 0 := by omega
+  subst e
+  subst d
   refine ⟨a,b,by omega,?_⟩
-  unfold triangle
-  omega
+  simpa [triangle] using eq
 
 private theorem refine_block {n k : Nat} (h : Nonempty (Pattern (Fin n) (Fin k)))
     (small : n≤6) : Indexed.Realized Layout n k := by
@@ -6593,12 +6608,12 @@ private theorem monochrome_triple : Indexed.Realized Layout 3 1 := by
     · intro mem
       have big : 2≤S.card := by
         by_contra h
-        simpa [pal,h] using mem
+        simp [pal,h] at mem
       obtain ⟨u,hu,v,hv,ne⟩ := Finset.one_lt_card.mp big
       exact ⟨u,hu,v,hv,ne,congrArg some (Subsingleton.elim (0 : Fin 1) z)⟩
     · rintro ⟨u,hu,v,hv,ne,_⟩
       have big : 2≤S.card := Finset.one_lt_card.mpr ⟨u,hu,v,hv,ne⟩
-      simp [pal,big]
+      simpa only [pal, if_pos big] using (Finset.mem_univ z)
   · simp [pal]
   · intro S
     have size : S.card≤3 := by simpa using Finset.card_le_univ S
@@ -6672,7 +6687,7 @@ private theorem base {s : Nat} (bound : s<26) (ne : s≠1) : Deficit (cap s) s :
   · exact (ne eq).elim
   · exact ⟨_,_,_,h⟩
 
-private theorem large_deficit (s : Nat) (lo : 18≤s) : Deficit s s := by
+private theorem large_deficit (s : Nat) (lo : 18 ≤ s) : Deficit s s := by
   induction s using Nat.strongRecOn with
   | ind s ih =>
     by_cases small : s<26
@@ -6772,8 +6787,8 @@ theorem not_bad {k : Nat} (ok : Realizable k) : k∉bad := by
     unfold triangle at total
     omega
   have check : ∀ i : Fin 18, ∀ u : Fin 6, ∀ v : Fin 5, ∀ w : Fin 3,
-      3*u.val+4*v.val+6*w.val≤i.val →
-      triangle i.val-(2*u.val+3*v.val+8*w.val) ∉ bad := by decide +kernel
+      (3 * u.val + 4 * v.val + 6 * w.val ≤ i.val) →
+      triangle i.val - (2 * u.val + 3 * v.val + 8 * w.val) ∉ bad := by decide +kernel
   have hk := check ⟨n,bound⟩ ⟨a,by omega⟩ ⟨b,by omega⟩ ⟨d,by omega⟩ room
   change triangle n-(2*a+3*b+8*d) ∉ bad at hk
   have eq : triangle n-(2*a+3*b+8*d) = k := by omega

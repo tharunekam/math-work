@@ -1,4 +1,4 @@
-"""Check the two repaired children against the indivisible, already accepted parent bytes."""
+"""Check the repaired far-range uniform child against the retained parent."""
 import hashlib
 import os
 import shutil
@@ -12,7 +12,6 @@ base = "opg-exact-colorings-of-graphs.R2.H2.R1"
 parent = "OMA.R_opg_exact_colorings_of_graphs_R2.H2"
 ns = "OMA.R_opg_exact_colorings_of_graphs_R2_H2_R1"
 targets = [
-    ("adjacent", "proofs/"+base+".H1.lean", ns+".H1", "OMA.solution", "step"),
     ("uniform", "proofs/"+base+".H2.lean", ns+".H2", "OMA.solution", "step"),
 ]
 parent_bytes = (root / ("reductions/"+base+".lean")).read_bytes()

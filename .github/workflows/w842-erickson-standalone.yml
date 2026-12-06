@@ -1,4 +1,4 @@
-name: Check the two repaired Erickson upper-range children against the accepted reduction
+name: Check the repaired uniform Erickson upper-range proof
 on:
   push:
     branches: [verification/w842-upper-two-child-repair]
@@ -55,14 +55,36 @@ jobs:
           jq -r '.packages[] | [.name, .rev] | @tsv' formal/lake-manifest.json >result/package-pins.tsv
       - name: Observe live public priority without mutation
         run: python3 -I evidence/research/math-fleet/workers/w842/delivery/verification/observe_priority.py
+      - name: Retain the original complete stock archive from the adjacent-strip acceptance
+        continue-on-error: true
+        run: |
+          python3 -I - <<'PY'
+          import base64, hashlib, io, pathlib, urllib.request, zipfile
+          name = "erickson-upper-standalone-3e7a707976d572d75aae75aee8fb41b9c21d9eff-1.zip"
+          url = "https://nightly.link/tharunekam/math-work/actions/runs/47601860611/" + name
+          with urllib.request.urlopen(url,timeout=50) as response:
+              body=response.read()
+          assert len(body)==179178
+          assert hashlib.sha256(body).hexdigest()=="8d32c6b213a3bdc8af4b90a9519dc81eb38baabfdcf3a3af6f461a21c0598161"
+          archive=zipfile.ZipFile(io.BytesIO(body))
+          assert archive.testzip() is None
+          for line in archive.read("SHA256SUMS").decode().splitlines():
+              digest,member=line.split("  ",1)
+              assert hashlib.sha256(archive.read(member.removeprefix("./"))).hexdigest()==digest
+          assert hashlib.sha256(archive.read("adjacent-verdict.json")).hexdigest()=="ec0c3318700d1acb2759b8c9b790e12fbbfb72bac8b9f9883475f33a549b25c5"
+          assert hashlib.sha256(archive.read("retained-parent-verdict.json")).hexdigest()=="4fde97951ed115bafcc1fbbb7c4c1ae6a76282c6332252a1f1314794b577c41f"
+          out=pathlib.Path("result/retained-original");out.mkdir(parents=True,exist_ok=True)
+          (out/name).write_bytes(body)
+          print("ORIGINAL_UPPER_ZIP_BASE64 " + base64.b64encode(body).decode(),flush=True)
+          PY
       - name: Replay the independent finite graph certificates
         run: |
           set -euo pipefail
           python3 -I evidence/research/math-fleet/workers/w842/extensions/verify.py | tee result/finite-witnesses.txt
-      - name: Record stock admission checks for the three staged files
+      - name: Record the stock lint for the uniform H2 proof
         run: |
           set -euo pipefail
-          for relative in "reductions/$TARGET.lean" "proofs/$TARGET.H1.lean" "proofs/$TARGET.H2.lean"; do
+          for relative in "proofs/$TARGET.H2.lean"; do
             name=$(basename "$relative" .lean)
             (cd canonical && python3 -I tools/lint.py "$relative" data/catalog.json) >"result/$name-lint.json" || true
           done
@@ -86,7 +108,7 @@ jobs:
             test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
           done < result/package-pins.tsv
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
-      - name: Check the two repaired child proof files in stock isolation
+      - name: Check the repaired uniform H2 proof in stock isolation
         run: |
           set -euo pipefail
           lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
