@@ -6,7 +6,7 @@ mkdir -p "$out"
 export LEAN_PATH="$out${LEAN_PATH:+:$LEAN_PATH}"
 printf 'source=%s\n' "$(git -C "$src" rev-parse HEAD)"
 lean --version
-for module in FiveCensus FiveFinite FourFinite FiveSeparation FiveOffsets FivePacking NearDifference PatternReduction FourLarge; do
+for module in FiveCensus FiveFinite FourFinite FiveSeparation FiveOffsets FivePacking NearDifference PatternReduction FourLarge FourClassification; do
   case "$module" in
     NearDifference) dir="$src/../../shift-difference" ;;
     PatternReduction) dir="$src/.." ;;
