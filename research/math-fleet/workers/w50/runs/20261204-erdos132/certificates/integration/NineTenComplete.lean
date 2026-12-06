@@ -1,9 +1,7 @@
-module
-public import RetainedRootAssembly
-public import RetainedSixPublicClassification
-public import AllSixRootObstructions
+import RetainedRootAssembly
+import RetainedSixPublicClassification
+import AllSixRootObstructions
 
-public section
 
 namespace Erdos132.NineTenComplete
 
