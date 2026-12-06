@@ -26,24 +26,62 @@ function enumerateCandidates(K,collect=false){
  const inv=a=>canonical([a[3],-a[1],-a[2],a[0]]),letters=[S,T,V],key=a=>a.join(),delta=a=>canonical([a[0],-a[1],-a[2],a[3]]);
  function neigh(A){let map=new Map;for(let x of A){map.set(key(x),x);for(let t of letters){let y=mul(x,t);map.set(key(y),y);}}return [...map.values()];}
  const branchCache=new Map;
- function cases(s,k,c,sign){
-  if(!k)return [[]];const ck=[s,k,c,sign].join();if(branchCache.has(ck))return branchCache.get(ck);
-  const [a,b]=Q.states[s],t=sign===1?T:V,child0=mul(S,t),child1=mul(mul(child0,S),t),out=[];
-  for(let[q,l,i,z,r,j,w]of Q.options(s,k,c))for(let A of cases(l,i,z,-sign))for(let B of cases(r,j,w,-sign)){let row=[];if(a)row.push(I);if(b)row.push(canonical(S));for(let x of A)row.push(mul(child0,x));for(let y of B)row.push(mul(child1,y));out.push(row);}
-  branchCache.set(ck,out);return out;
+ // Cache small branches. Stream large ones so independent rooted shapes need not coexist in memory.
+ function* cases(s,k,c,sign){
+  if(!k){yield [];return;}
+  const cacheKey=[s,k,c,sign].join();
+  if(k<=9&&branchCache.has(cacheKey)){yield* branchCache.get(cacheKey);return;}
+  const [a,b]=Q.states[s],t=sign===1?T:V,child0=mul(S,t),child1=mul(mul(child0,S),t),saved=[];
+  for(const [,l,i,z,r,j,w] of Q.options(s,k,c)){
+   for(const A of cases(l,i,z,-sign))for(const B of cases(r,j,w,-sign)){
+    const row=[];
+    if(a)row.push(I);if(b)row.push(canonical(S));
+    for(const x of A)row.push(mul(child0,x));for(const y of B)row.push(mul(child1,y));
+    if(k<=9)saved.push(row);
+    yield row;
+   }
+  }
+  if(k<=9)branchCache.set(cacheKey,saved);
  }
- function chartkey(A){let v=null;for(let x of A){const h=inv(x),arr=A.map(y=>mul(h,y));for(let D of [false,true]){let code=arr.map(y=>key(D?delta(y):y)).sort().join(';');if(v===null||code<v)v=code;}}return v;}
+ // The sum over y of ||x^-1 y||_F^2 distinguishes a short list of intrinsic anchors.
+ // Conjugation by diag(1,-1) is orthogonal. All comparisons here are exact integers.
+ const symbols=new Map();
+ function encoded(a){const k=key(a);if(!symbols.has(k))symbols.set(k,symbols.size+1);const n=symbols.get(k);return String.fromCharCode(n>>>16,n&65535);}
+ function chartkey(A){
+  let B11=0,B12=0,B22=0;
+  for(const [a,b,c,d] of A){B11+=a*a+b*b;B12+=a*c+b*d;B22+=c*c+d*d;}
+  const scores=A.map(([a,b,c,d])=>{
+   const h=(d*d+c*c)*B11,j=2*(d*b+c*a)*B12,k=(b*b+a*a)*B22;
+   if(!Number.isSafeInteger(Math.abs(h)+Math.abs(j)+Math.abs(k)))throw Error('anchor precision');
+   return h-j+k;
+  }),best=Math.min(...scores);
+  let v=null;
+  for(let i=0;i<A.length;i++)if(scores[i]===best){
+   const h=inv(A[i]),arr=A.map(y=>mul(h,y));
+   for(const D of [false,true]){
+    const code=arr.map(y=>encoded(D?delta(y):y)).sort().join('');
+    if(v===null||code<v)v=code;
+   }
+  }
+  return v;
+ }
  const localB=[I];let prev=[I],had=new Set([key(I)]);for(let i=1;i<=3;i++){let nx=[];for(let x of prev)for(let t of letters){let y=mul(x,t);if(!had.has(key(y))){had.add(key(y));nx.push(y);}}localB.push(...nx);prev=nx;}
  const far=prev,near=localB.slice(0,localB.length-far.length);
- let ma=0,mtr=0,mc=0,mp=0,both=0;const seen=new Set,bad=[];let count=0,exp=0,valid=0,least=2*K;
+ let ma=0,mtr=0,mc=0,mp=0,both=0,comparisons=0;const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);const seen=new Set,bad=[];let count=0,exp=0,valid=0,least=2*K;
  for(let [s,kk,c,n]of Q.roots(K))for(let X of cases(s,kk,c,1)){
  count++;let ck=chartkey(X);if(seen.has(ck))continue;seen.add(ck);let A=X,invA=A.map(inv),N=neigh(A),Nk=new Set(N.map(key));if(A.length!==K||N.length!==c+Q.states[s][0]+Q.states[s][1])throw Error('unexpected geometry');let A2=new Set(A.flatMap(x=>near.map(h=>key(mul(x,h)))));if(!A.every(x=>far.some(z=>!A2.has(key(mul(x,z))))))continue;exp++;for(let a of N)ma=Math.max(ma,...a.map(Math.abs));
  let U=new Map,W=new Map;for(let b of N)for(let ai of invA){let x=mul(b,ai),tr=x[0]+x[3];mtr=Math.max(mtr,Math.abs(tr));if(!tr)U.set(key(x),x);else if(Math.abs(tr)===2&&key(x)!==key(I))W.set(key(x),x);}
- function extra(hs){let ext=new Set;for(let x of A)for(let h of hs){let a=mul(h,x);mc=Math.max(mc,...a.map(Math.abs));let k=key(a);if(!Nk.has(k)){ext.add(k);if(ext.size+N.length>=2*K)return null}}return ext;}
+ function extra(hs){let ext=new Set;for(let x of A)for(let h of hs){let a=mul(h,x);const height=Math.max(...a.map(Math.abs));mc=Math.max(mc,height);
+ if(height+ma>=1025)for(const b of N)for(const sg of [-1,1]){
+  let g=0;for(let i=0;i<4;i++){g=gcd(g,Math.abs(a[i]-sg*b[i]));if(g>0&&g<1025)break;}
+  if(g>=1025)throw Error('possible additional congruence divisor '+g);
+  comparisons++;
+ }
+ let k=key(a);if(!Nk.has(k)){ext.add(k);if(ext.size+N.length>=2*K)return null}}return ext;}
  let us=[...U.values()].map(u=>[u,extra([u])]).filter(([,a])=>a),vs=[...W.values()].map(v=>[v,extra([v])]).filter(([,a])=>a);
  both+=us.length*vs.length;for(let [u,e]of us)for(let [v,d]of vs){let uv=mul(u,v);mp=Math.max(mp,Math.abs(uv[0]+uv[3]));if(Math.abs(uv[0]+uv[3])!==1)continue;let sz=new Set([...e,...d]).size+N.length;if(sz<2*K){valid++;least=Math.min(least,sz);if(collect)bad.push({A,u,v,sz});}}
  }
- return {both,ma,mtr,mc,mp,K,count,unique:seen.size,exposed:exp,valid,least,bad};
+ return {comparisons,both,ma,mtr,mc,mp,K,count,unique:seen.size,exposed:exp,valid,least,bad};
 }
 function shearLength(A,cap=100000){
  const [a,b,c,d]=A,opts=[A,[b,-a,d,-c],[-c,-d,a,b],[-d,c,b,-a]];
