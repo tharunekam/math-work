@@ -1,0 +1,41 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "b8b32a3a64e8198eaaa4c222ffbc71d27844b626",
+  "source_commit": "07a2eeb1d9fdfce0c38882110e66cfc796e6cc63",
+  "run_id": "47578562770",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyMinimalSignedCore",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/MinimalSignedCore.lean",
+      "sha256": "715da78fa95bd347a11e3363f6dcf39d2c8a3e7b7955d1a3dad8220a9ad51be6",
+      "bytes": 3987
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyMinimalSignedCore.olean",
+        "RamseyMinimalSignedCore.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 1,
+  "compiler_log_sha256": "e628abb0cd3523594ea297cc7786ffb44057ff87b5f738e6bcda84f76a056ec7"
+}
