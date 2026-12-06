@@ -8246,7 +8246,7 @@ theorem apollonius_bin_count (m : ℕ) :
     cases m with
     | zero => decide
     | succ m =>
-      simp only [Nat.succ_sub_one, Nat.succ_eq_add_one]
+      simp only [Nat.succ_sub_one]
       nlinarith [Nat.zero_le m, Nat.zero_le (m*m)]
 
 theorem apollonius_bin_sum {α : Type*} (s : Finset α) (f : α → ℕ) :
