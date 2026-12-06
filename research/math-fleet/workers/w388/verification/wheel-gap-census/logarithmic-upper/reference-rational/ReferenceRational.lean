@@ -26,10 +26,12 @@ private theorem harmonic_upper (n : ℕ) :
     have tm : (grid:ℝ) < ((grid / (n+1) + 1 : ℕ):ℝ) * ((n+1:ℕ):ℝ) := by
       exact_mod_cast divNat
     have hterm := (div_lt_iff₀ hp).2 tm
+    have summand : ((n+1:ℕ):ℝ)⁻¹*(grid:ℝ) ≤ ((grid/(n+1)+1:ℕ):ℝ) := by
+      rw [mul_comm, ← div_eq_mul_inv]
+      exact hterm.le
     rw [harmonic_succ, Rat.cast_add, Rat.cast_inv, Rat.cast_natCast, add_mul]
     change _ ≤ ((ceilingSum n + (grid / (n+1) + 1) : ℕ):ℝ)
-    rw [Nat.cast_add]
-    exact add_le_add ih (by simpa only [div_eq_mul_inv, mul_comm] using hterm.le)
+    simpa only [Nat.cast_add, Nat.cast_one] using add_le_add ih summand
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 5000000 in
@@ -38,8 +40,8 @@ private theorem grid_check : ceilingSum 1024 * 50000 < 375459 * grid := by decid
 private theorem harmonic_1024 : (harmonic 1024 : ℝ) < 375459/50000 := by
   have c : (ceilingSum 1024:ℝ)*50000 < 375459*(grid:ℝ) := by exact_mod_cast grid_check
   have maj := harmonic_upper 1024
-  have gp : (0:ℝ) < (grid:ℝ) := by norm_num [grid]
-  apply (mul_lt_mul_right gp).mp
+  have eqGrid : (grid:ℝ) = 1000000000000 := by norm_num [grid]
+  rw [eqGrid] at c maj
   linarith
 
 private theorem log_lower : (57771/100000:ℝ) < Real.log (891/500) := by
@@ -55,11 +57,10 @@ theorem exp_gamma_upper : Real.exp Real.eulerMascheroniConstant < 891/500 := by
   apply (Real.lt_log_iff_exp_lt (by norm_num)).mp
   apply lt_trans _ log_lower
   have hi := Real.eulerMascheroniConstant_lt_eulerMascheroniSeq' 1024
-  rw [Real.eulerMascheroniSeq', if_neg (by decide)] at hi
+  change Real.eulerMascheroniConstant < (harmonic 1024:ℝ)-Real.log (1024:ℝ) at hi
   have lp : Real.log (1024:ℝ) = 10*Real.log 2 := by
     rw [show (1024:ℝ)=(2:ℝ)^10 by norm_num, Real.log_pow]
     norm_num
-  norm_num only [Nat.cast_ofNat] at hi
   rw [lp] at hi
   linarith [harmonic_1024, Real.log_two_gt_d9]
 
