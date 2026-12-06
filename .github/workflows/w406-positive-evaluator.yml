@@ -6,16 +6,38 @@ on:
       - .github/workflows/w406-positive-evaluator.yml
       - research/math-fleet/workers/w406/positive/evaluator/*
 permissions:
-  contents: read
+  contents: write
+  actions: write
 jobs:
   evaluator:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 45
+    if: contains(github.event.head_commit.message, '[evaluator-stock]')
+    concurrency:
+      group: math-fleet-w406-positive-source-and-leaf
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
     env:
+      BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
+      WORKER: research/math-fleet/workers/w406/positive/fallback
+      REFLECTED_61: 'yes'
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       ELAN_HOME: ${{ github.workspace }}/elan
     steps:
+      - name: Retire only unallocated comparison runs superseded by the full regression
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for entry in '47666293816 73e36269a5b72fd9dcad0c5b57da028ae3eb4ecf 146134923870' '47669072755 2f9ddf02025632ae88b037231108ced2c38d934d 146143710882'; do
+            read -r run sha job <<< "$entry"
+            old="repos/$GITHUB_REPOSITORY/actions/runs/$run"
+            gh api "$old" | jq -e --arg sha "$sha" '.head_sha == $sha and .head_branch == "research/math-fleet/w406"' > /dev/null
+            gh api "$old/jobs?per_page=100" > older.json
+            if jq -e --argjson job "$job" 'any(.jobs[]; .id == $job and .name == "evaluator" and .status == "queued" and (.runner_id // 0) == 0) and all(.jobs[]; (.runner_id // 0) == 0 and .status != "in_progress")' older.json > /dev/null; then
+              gh api --method POST "$old/cancel" --silent
+            fi
+          done
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: work
@@ -23,6 +45,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w406/positive/evaluator/
+            /research/math-fleet/workers/w406/positive/fallback/
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - name: Read the shared official signed queue during checker setup
         continue-on-error: true
@@ -36,6 +59,27 @@ jobs:
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
+      - name: Read the upstream checker and the registered reduction chain
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean
       - name: Install Lean 4.33.1 and read the pinned Mathlib cache
         run: |
           set -euo pipefail
@@ -56,17 +100,29 @@ jobs:
           set -uo pipefail
           cd formal
           status=0
-          for probe in FromStd FromMathlib; do
+          for probe in FromStd FromMathlib FromMathlibSpaced; do
             cp "../work/research/math-fleet/workers/w406/positive/evaluator/$probe.lean" "$probe.lean"
             sha256sum "$probe.lean" | tee -a ../results/source-sha256.txt
             timeout 480 lake env lean "$probe.lean" > "../results/$probe.log" 2>&1
             code=$?
             echo "$code" > "../results/$probe.exit"
             cat "../results/$probe.log"
-            if [ "$code" != 0 ]; then status=1; fi
+            if [ "$probe" = FromMathlib ]; then
+              if [ "$code" = 0 ] || ! grep -Fq "unexpected token '∧'" "../results/$probe.log"; then status=1; fi
+            elif [ "$code" != 0 ]; then status=1; fi
           done
           exit "$status"
-      - name: Retain both full error traces and the live queue response
+      - name: Stage the exact 172916-byte registered child after its signed prerequisite
+        if: ${{ !cancelled() }}
+        run: |
+          python3 "work/$WORKER/per_file_stock.py" stage "$GITHUB_WORKSPACE"
+          python3 "work/$WORKER/warm_imports.py" "$GITHUB_WORKSPACE"
+      - name: Check the registered prime-61 child with the upstream checker
+        if: ${{ !cancelled() && hashFiles('results/original-imports/builds.json') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "work/$WORKER/per_file_stock.py" check "$GITHUB_WORKSPACE"
+      - name: Retain complete diagnostics, checker receipts and signed queue response
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

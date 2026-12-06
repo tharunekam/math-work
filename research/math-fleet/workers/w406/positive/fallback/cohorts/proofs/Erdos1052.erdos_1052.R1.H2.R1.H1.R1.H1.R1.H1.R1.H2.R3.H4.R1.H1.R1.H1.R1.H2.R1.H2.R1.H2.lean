@@ -94,7 +94,7 @@ def check (comp : Nat → Bool) (b c D : Nat) (xs : List Nat) (p : Prices) : Boo
   let H := p.horizon
   let m := p.denominator
   let K := 3^(c+1)*xs.prod
-  decide (xs.Nodup ∧ xs.length=p.numerators.length ∧ 0<m ∧ 2≤p.exponent ∧ 2≤H ∧ D≤2*K ∧
+  decide (xs.Nodup ∧ xs.length=p.numerators.length ∧ 0 < m ∧ 2≤p.exponent ∧ 2≤H ∧ D≤2*K ∧
     44≤z ∧ p.exponent=exponentAt z ∧ 2*m≤p.rateNum*(H-1)) &&
   xs.all (fun f => decide (0<f)) &&
   p.numerators.all (fun a => decide (2*m≤a*(H-1))) &&
