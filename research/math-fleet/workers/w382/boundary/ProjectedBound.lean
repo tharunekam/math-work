@@ -10,6 +10,18 @@ def excluded (a : Nat) := (2^22-1) ^^^ (a % 2^22)
 def Upper (a b : Nat) : Prop := ∀ u : Nat → Bool, Free u 45 →
   (∀ i < 22, u i = true → a.testBit i = true) → count u 0 45 ≤ b
 
+theorem excluded_absent {u : Nat → Bool} {a : Nat}
+    (supported : ∀ i < 22, u i = true → a.testBit i = true) :
+    ∀ i, (excluded a).testBit i = true → u i = false := by
+  intro i bit
+  apply Bool.eq_false_iff.mpr
+  intro chosen
+  by_cases early : i < 22
+  · have permitted := supported i early chosen
+    simp [excluded,Nat.testBit_xor,Nat.testBit_two_pow_sub_one,Nat.testBit_mod_two_pow,
+      early,permitted] at bit
+  · simp [excluded,Nat.testBit_xor,Nat.testBit_two_pow_sub_one,Nat.testBit_mod_two_pow,early] at bit
+
 theorem from_rejection {cs : List Nat} {a b : Nat} (known : CapsValid cs)
     (table : Nat → List (ForwardCapped.Rule 45))
     (rejected : ForwardCapped.search (bound cs) table 45 0 0 (excluded a) (b+1) = false) :
@@ -17,16 +29,8 @@ theorem from_rejection {cs : List Nat} {a b : Nat} (known : CapsValid cs)
   intro u free supported
   apply Nat.le_of_not_lt
   intro many
-  have absent (i : Nat) (bit : (excluded a).testBit i = true) : u i = false := by
-    apply Bool.eq_false_iff.mpr
-    intro chosen
-    by_cases early : i < 22
-    · have permitted := supported i early chosen
-      simp [excluded,Nat.testBit_xor,Nat.testBit_two_pow_sub_one,Nat.testBit_mod_two_pow,
-        early,permitted] at bit
-    · simp [excluded,Nat.testBit_xor,Nat.testBit_two_pow_sub_one,Nat.testBit_mod_two_pow,early] at bit
   have found := ForwardCapped.complete table free (bound_sound known free)
-    45 0 0 (excluded a) (b+1) (by decide) (by simp) absent (by omega)
+    45 0 0 (excluded a) (b+1) (by decide) (by simp) (excluded_absent supported) (by omega)
   rw [rejected] at found
   contradiction
 
