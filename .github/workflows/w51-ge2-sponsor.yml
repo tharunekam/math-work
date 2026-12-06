@@ -1,4 +1,4 @@
-name: W51 sponsor GE2 mass-function equivalence
+name: W51 sponsor GE2 mass bounds and free gap coding
 'on':
   push:
     branches: [research/math-fleet/w51]
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   stock:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -50,6 +50,15 @@ jobs:
       - name: Check the converse and both equivalences against the actual sponsor declarations
         shell: bash
         run: python -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ge2/check.py
+      - name: Compile the sponsor's two refined languages at their pinned commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd sponsor/lean
+          lake build +Ruliology.CellularAutomata.Rule30PeriodTwoGE6Exclusions +Ruliology.CellularAutomata.Rule30PeriodTwoPure35Exclusions 2>&1 | tee ../../ge2-receipt/refinement-build.log
+      - name: Check the seed count and membership in both actual refined languages
+        shell: bash
+        run: python -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ge2/check.py refinements
       - name: Preserve original sources, diagnostics, commands and axiom reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

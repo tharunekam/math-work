@@ -28,7 +28,26 @@ allowed={"propext","Classical.choice","Quot.sound"}
 receipt={"worker":os.environ["GITHUB_SHA"],"sponsor":sponsor_sha,"sponsor_module_blob":blob,"lean":version,
          "release_sha256":"7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
          "root_proved":False,"files":{}}
-for path in [worker/"candidate/seven-history/W51FinitePopulation.lean",worker/"research/sponsor-ge2/W51SponsorGE2.lean"]:
+folder = worker / "research/sponsor-ge2"
+if sys.argv[1:] == []:
+    targets = [worker / "candidate/seven-history/W51FinitePopulation.lean",
+               folder / "W51SponsorGE2.lean", folder / "W51SponsorGapCore.lean"]
+elif sys.argv[1:] == ["refinements"]:
+    previous = json.loads((out / "scope.json").read_bytes())
+    assert {k:v for k,v in previous.items() if k != "files"} == {k:v for k,v in receipt.items() if k != "files"}
+    receipt = previous
+    core = receipt["files"]["W51SponsorGapCore.lean"]
+    assert core["passed"]
+    assert sha256((build/"W51SponsorGapCore.olean").read_bytes()).hexdigest() == core["olean_sha256"]
+    reference_blobs = {"Rule30PeriodTwoGE6Exclusions":"7909ccd905488c011f1261d9c69ee0833bfe2678","Rule30PeriodTwoPure35Exclusions":"617a5b575d0852ee5e6992b7cca3919496c68035"}
+    for module, expected in reference_blobs.items():
+        path = "lean/Ruliology/CellularAutomata/" + module + ".lean"
+        assert subprocess.check_output(["git","rev-parse",sponsor_sha+":"+path],cwd=sponsor,text=True).strip() == expected
+    receipt["refinement_module_blobs"] = reference_blobs
+    targets = [folder / "W51SponsorGapCoding.lean"]
+else:
+    raise ValueError("unknown checking stage")
+for path in targets:
     base=path.read_bytes()
     assert not re.search(rb"\b(?:sorry|admit|axiom|sorryAx|native_decide)\b",base)
     (out/(path.stem+".source.lean")).write_bytes(base)
