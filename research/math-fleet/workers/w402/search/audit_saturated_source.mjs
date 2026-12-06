@@ -119,6 +119,7 @@ export function auditLean(source, supplied = {}) {
     required(nat(child,0,limit),"reference must decrease");
     const target=rows[child];
     if (limit < total) supplied.onReference?.(limit,child,host.length,host);
+    if (limit < total && !identity) supplied.onEmbedding?.(limit,child,host,labels,target.edges);
     if(identity) required(host.length===target.order,"identity order");
     required(labels.length===target.order&&labels[0]===0&&labels[1]===1,"marked image");
     required(new Set(labels).size===labels.length&&labels.every(v=>nat(v,0,host.length)),"injective image");
