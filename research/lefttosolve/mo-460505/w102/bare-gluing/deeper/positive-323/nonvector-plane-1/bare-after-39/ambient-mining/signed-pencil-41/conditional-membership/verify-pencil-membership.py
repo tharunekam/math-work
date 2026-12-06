@@ -47,7 +47,7 @@ def main():
             while k in parent:
                 k=parent[k]
             return k
-        begin,end=case["endpoints"];assert flags[begin]==1 and flags[end]==2
+        assert ("endpoints" in case) != ("translated_planes" in case)
         for f,x,y,z,e,total in case["steps"]:
             assert 0<=f<3481 and len({x,y,z})==3 and all(0<=v<N for v in [x,y,z])
             assert axis(x,y)==e and signs[e]==total and plus(x,plus(y,z))==total
@@ -57,7 +57,28 @@ def main():
             if a1!=b1:
                 truth[a1]=truth.get(a1,base.get(a1,0))|truth.get(b1,base.get(b1,0))
                 parent[b1]=a1
-        assert lookup(ids[begin])==lookup(ids[end]), "opposite flags not identified"
+        if "endpoints" in case:
+            begin,end=case["endpoints"];assert flags[begin]==1 and flags[end]==2
+            assert lookup(ids[begin])==lookup(ids[end]), "opposite flags not identified"
+        else:
+            g=case["translated_planes"];L,R,s=g["left"],g["right"],g["translation"]
+            assert 0<=L<3481 and 0<=R<3481 and 0<=s<N and (L!=R or s)
+            def flag(f,x):
+                k=lookup(ids[f*N+x]);return truth.get(k,base.get(k,0))
+            def left(x):return flag(L,x)
+            def right(x):return flag(R,plus(x,neg(s)))
+            sh=g["shared"];assert len(set(sh))==len(sh) and all(0<=x<N and left(x)&1 and right(x)&1 for x in sh)
+            if g["equality_reason"]=="four-shared":assert len(sh)==4
+            else:
+                assert g["equality_reason"]=="noncollinear" and len(sh)==3
+                x,y,z=sh;hv=signs[axis(x,y)]
+                assert hv!=plus(x,plus(y,z))
+            reason,argument=g["contradiction"]
+            if reason=="outside-left":assert left(argument)&2 and right(argument)&1
+            elif reason=="outside-right":assert right(argument)&2 and left(argument)&1
+            else:
+                assert reason=="capacity" and len(set(argument))==len(argument)==28
+                assert all(0<=x<N and (left(x)&1 or right(x)&1) for x in argument)
         out.append([d,t,len(case["steps"])])
     print(json.dumps({"verified":out,"physical_lines":sum(q[2] for q in out),
                       "receipt_sha256":sha256(a.receipt.read_bytes()).hexdigest()}))
