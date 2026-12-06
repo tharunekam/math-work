@@ -33,8 +33,11 @@ theorem integer_wedge (A : Finset Plane) (d : ℝ) (q : ℕ) :
     nlinarith only [eq,discrete_tangent S.card q]
   have summed : (2*q)*(∑ x ∈ A, deg A x d) ≤
       (∑ x ∈ A, (neighbors A x d).offDiag.card) + A.card*(q*(q+1)) := by
-    simpa only [Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul] using
-      (Finset.sum_le_sum (s := A) (fun x _ => localBound x))
+    calc
+      _ = ∑ x ∈ A, (2*q)*deg A x d := by rw [Finset.mul_sum]
+      _ ≤ ∑ x ∈ A, ((neighbors A x d).offDiag.card + q*(q+1)) :=
+        Finset.sum_le_sum fun x _ => localBound x
+      _ = _ := by simp [Finset.sum_add_distrib, nsmul_eq_mul]
   have degreeSum := (column A d).trans (twice_multiplicity A d)
   have offDiag : A.offDiag.card = A.card*(A.card-1) := by
     rw [offDiag_card,Nat.mul_sub]
