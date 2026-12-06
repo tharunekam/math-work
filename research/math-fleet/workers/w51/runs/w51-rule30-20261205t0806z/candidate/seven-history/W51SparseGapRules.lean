@@ -46,6 +46,13 @@ theorem repeated_three (a b c : Nat) (bit : Bool) (forced : Forces (word a [b,c,
   rw [←more_append]
   exact ⟨bit,extend [false] (word a [b,c,a,b,c]) bit forced⟩
 
+theorem twice_from_word (a : Nat) (rs : List Nat) (bit : Bool)
+    (forced : Forces (word a (rs++a::rs)) bit) :
+    Known (cycle (a::rs)++cycle (a::rs)) := by
+  change Known (more (a::rs)++more (a::rs))
+  rw [←more_append]
+  exact ⟨bit,extend [false] (word a (rs++a::rs)) bit forced⟩
+
 theorem two_gaps (xs : List Nat) (eq : xs.length=2) : ∃ a b, xs=[a,b] := by
   cases xs with
   | nil => simp at eq
@@ -76,6 +83,7 @@ theorem three_gaps (xs : List Nat) (eq : xs.length=3) : ∃ a b c, xs=[a,b,c] :=
 #print axioms from_run
 #print axioms prepend_gap
 #print axioms twice
+#print axioms twice_from_word
 #print axioms repeated_three
 #print axioms two_gaps
 #print axioms three_gaps

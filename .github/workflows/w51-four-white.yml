@@ -1,0 +1,66 @@
+name: W51 exact four-white period bound
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - .github/workflows/w51-four-white.yml
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/black-shield/four-strip-manifest.json
+permissions:
+  contents: read
+concurrency:
+  group: w51-four-white
+  cancel-in-progress: true
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 360
+    env:
+      PYTHONUTF8: '1'
+      FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+      LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p spatial-results
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$archive" | sha256sum --check --strict | tee spatial-results/release-check.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Reconstruct both finite certificate packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          trees="$FOLDER/../research/black-shield"
+          node "$trees/make_strip_templates.mjs" "$FOLDER/seven-history" > spatial-results/forest-stats.json
+          python3 -I "$trees/check_strip_template_sources.py" "$trees/strip-template-manifest.json" "$FOLDER/seven-history" spatial-results/forest-stats.json
+          node "$trees/make_four_strips.mjs" "$FOLDER/seven-history" > spatial-results/four-stats.json
+          python3 -I "$trees/check_four_strip_sources.py" "$trees/four-strip-manifest.json" "$FOLDER/seven-history" spatial-results/four-stats.json
+      - name: Check the physical 27-tick warmup and variable-width strip
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/preflight W51StripWarmup
+      - name: Compile all 3,167 finite driver certificates and the complete four-white bound
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/complete W51FourStripComplete
+      - name: Preserve original sources, kernel output and axiom audits
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-four-white-${{ github.sha }}-${{ github.run_attempt }}
+          path: spatial-results/
+          if-no-files-found: error
+          retention-days: 30
