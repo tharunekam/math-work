@@ -1,0 +1,18 @@
+name: W843 independent complete cutoff-127 certificate
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-replay127.yml'
+      - '.github/workflows/w843-replay-expanded.yml'
+      - 'research/math-fleet/workers/w843/finite127/manifest.json'
+      - 'research/math-fleet/workers/w843/finite127/verified127-bigint.json'
+      - 'research/math-fleet/workers/w843/finite-next/assemble-transport.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integer:
+    uses: ./.github/workflows/w843-replay-expanded.yml
+    with:
+      cutoff: 127

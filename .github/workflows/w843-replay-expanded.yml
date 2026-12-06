@@ -1,0 +1,49 @@
+name: W843 independent integer replay for transported primorial certificates
+on:
+  workflow_call:
+    inputs:
+      cutoff:
+        required: true
+        type: number
+permissions:
+  contents: read
+jobs:
+  replay:
+    env:
+      CUTOFF: ${{ inputs.cutoff }}
+    runs-on: ubuntu-slim
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/finite${{ inputs.cutoff }}
+            research/math-fleet/workers/w843/finite-next
+      - name: Reconstruct every residue tree and verify both integer checkers against the complete CRT lower witness
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w843/finite-next
+          data=research/math-fleet/workers/w843/finite$CUTOFF
+          mkdir -p results
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I "$src/assemble-transport.py" "$data/manifest.json" "$data/alignment.json" results/expanded.json > results/digest.txt
+          node "$src/replay-pair.mjs" results/expanded.json "$data/witness$CUTOFF.json" > results/bigint.json
+          cmp results/bigint.json "$data/verified$CUTOFF-bigint.json"
+          python3 -I "$src/replay-pair.py" results/expanded.json "$data/witness$CUTOFF.json" > results/integers.json
+          python3 - results/bigint.json results/integers.json "$data/manifest.json" <<'PY'
+          import json, pathlib, sys
+          a,b,m=(json.loads(pathlib.Path(p).read_bytes()) for p in sys.argv[1:])
+          a["primorial"]=int(a["primorial"])
+          a["consecutive_units"]=list(map(int,a["consecutive_units"]))
+          assert b.pop("certificate_sha256")==m["expanded_sha256"] and a==b
+          assert a["proof"]["leaves"]==m["expanded_leaves"] and a["uncoverable_length"]==m["length"] and a["Y"]==m["length"]-1
+          print("COMPLETE_INTEGER_REPLAY", a["Y"], a["proof"])
+          PY
+          rm results/expanded.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-integer-${{ inputs.cutoff }}-${{ github.sha }}
+          path: results/
