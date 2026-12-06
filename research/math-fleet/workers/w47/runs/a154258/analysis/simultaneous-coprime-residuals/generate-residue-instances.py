@@ -70,8 +70,11 @@ def emit(k, parity, graph, destination):
     row_proofs, row_result = range_certificate("rows", "validRow", count, 4)
     node_proofs, node_result = range_certificate("steps", "validNode", size, 16)
     ns = f"Catalog{k}Parity{parity}"
-    destination.write_text(f"""import ResidualCatalog
-import CheckedRanges
+    destination.with_name(ns + "Graph.lean").write_text(f"""module
+
+prelude
+public import CheckedRanges
+@[expose] public section
 
 set_option autoImplicit false
 set_option maxRecDepth 32768
@@ -80,31 +83,49 @@ namespace A154258.ResidueCertificate.{ns}
 open A154258.ResidueCertificate
 
 def atoms : Array Condition := {conditions}
-def tuples : Array (Array CandidateStamp) := {tuples}
 def rejected : Array (List Nat) := {forbidden}
 def states : Array (List Nat × Nat × List Nat) := {states}
 
 def rowId (i : Nat) : Fin {count} := ⟨i % {count}, Nat.mod_lt _ (by decide)⟩
-def stamp (j : Fin {count}) (i : Fin {k}) : CandidateStamp := (tuples[j.val]!)[i.val]!
 def conflicts (j : Fin {count}) : List Condition := rejected[j.val]!.map fun i => atoms[i]!
 def node (i : Nat) : Node :=
   let v := states[i]!
   ⟨v.1.map (fun a => atoms[a]!), v.2.1, v.2.2⟩
 def validNode (i : Nat) : Bool := verifyNode node (fun a => conflicts (rowId a)) i
+{node_proofs}
+theorem allNodes (i : Nat) (bound : i ≤ {root}) : validNode i = true :=
+  {node_result} i (Nat.zero_le _) (by omega)
+
+theorem rootEmpty : (node {root}).assumptions = [] := by decide +kernel
+
+theorem covered (n : Nat) : ∃ i, ∀ a ∈ conflicts (rowId i), ¬holds n a :=
+  accepted_covers node (fun a => conflicts (rowId a)) {root} allNodes rootEmpty n
+
+#print axioms covered
+end A154258.ResidueCertificate.{ns}
+""", encoding="utf-8")
+    destination.write_text(f"""import ResidualCatalog
+import {ns}Graph
+
+set_option autoImplicit false
+set_option maxRecDepth 32768
+set_option maxHeartbeats 8000000
+namespace A154258.ResidueCertificate.{ns}
+open A154258.ResidueCertificate
+
+def tuples : Array (Array CandidateStamp) := {tuples}
+def stamp (j : Fin {count}) (i : Fin {k}) : CandidateStamp := (tuples[j.val]!)[i.val]!
 def validRow (i : Nat) : Bool := decide (RowFacts {k} {parity} {limit} (stamp (rowId i)) (conflicts (rowId i)))
 {row_proofs}
-{node_proofs}
 theorem conclusion (n : Nat) (size : {limit}+3≤n) (parity : n%2={parity}) :
     CandidateConclusion {k} {limit} n := by
-  apply from_accepted_catalog rowId stamp conflicts node {root} _ _ _ size parity
-  · intro i h
-    exact {node_result} i (Nat.zero_le _) (by omega)
-  · decide +kernel
-  · intro j
-    have h := {row_result} j.val (Nat.zero_le _) j.isLt
-    have facts := of_decide_eq_true h
-    have same : rowId j.val = j := Fin.ext (Nat.mod_eq_of_lt j.isLt)
-    simpa only [same] using facts
+  apply from_accepted_catalog rowId stamp conflicts node {root} allNodes rootEmpty _ size parity
+  intro j
+  have h := {row_result} j.val (Nat.zero_le _) j.isLt
+  have facts : RowFacts {k} {parity} {limit} (stamp (rowId j.val)) (conflicts (rowId j.val)) :=
+    of_decide_eq_true h
+  have same : rowId j.val = j := Fin.ext (Nat.mod_eq_of_lt j.isLt)
+  simpa only [same] using facts
 
 #print axioms conclusion
 end A154258.ResidueCertificate.{ns}

@@ -1,4 +1,12 @@
-import ResidueCoverKernel
+module
+
+prelude
+public import CoreResidueCover
+public import Init.Data.Array.Basic
+public import Init.Data.List.Nat.Range
+import Init.RCases
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,7 +19,7 @@ def CheckedRange (p : Nat → Prop) (lo hi : Nat) : Prop :=
 theorem CheckedRange.merge {p : Nat → Prop} {lo mid hi : Nat}
     (left : CheckedRange p lo mid) (right : CheckedRange p mid hi) : CheckedRange p lo hi := by
   intro i lower upper
-  by_cases h : i < mid
+  rcases Classical.em (i < mid) with h | h
   · exact left i lower h
   · exact right i (by omega) upper
 
