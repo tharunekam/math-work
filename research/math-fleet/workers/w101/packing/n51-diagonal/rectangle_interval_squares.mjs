@@ -47,7 +47,10 @@ let lastWidthTables = null;
 // Reflections within the squares make the largest rectangle vertical. Board interchange
 // puts this domino in the first square. Its coordinates remain unrestricted.
 export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind = "domino",
-    firstRowStart = 0, firstRowCount = Infinity, singleRectangle = false, gateFactory = null) {
+    firstRowStart = 0, firstRowCount = Infinity, singleRectangle = false, gateFactory = null, acceptSubset = null) {
+  if (acceptSubset !== null && (typeof acceptSubset !== "function" || !singleRectangle || gateFactory)) {
+    throw Error("Subset search requires a single rectangle and an acceptance callback");
+  }
   if (!Number.isSafeInteger(firstRowStart) || firstRowStart < 0 ||
       (firstRowCount !== Infinity && (!Number.isSafeInteger(firstRowCount) || firstRowCount < 0)) ||
       (firstRowCount !== Infinity && !Number.isSafeInteger(firstRowStart + firstRowCount))) {
@@ -71,7 +74,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
   }
   if (labels.length > 40) throw new Error("The subset tables support at most 40 rectangles");
   const area = labels.reduce((total, label) => total + label * longSide(label), 0);
-  if (!Number.isSafeInteger(area) || area !== width * height) throw new Error("Area mismatch");
+  if (!Number.isSafeInteger(area) || (acceptSubset ? area < width * height : area !== width * height)) throw new Error("Area mismatch");
   if (labels.some(k=>k>Math.min(width,height)||longSide(k)>Math.max(width,height)||
       (!singleRectangle&&longSide(k)>width))) throw new Error("Tile exceeds the board dimensions");
   labels.reverse();
@@ -259,12 +262,12 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
     let next = y + 1;
     while (next < height && !ends[next]) next++;
     if (next === height) {
-      if (remaining || ends[height] !== width) return false;
+      if ((!acceptSubset && remaining) || ends[height] !== width) return false;
       complete++;
       geometryTests++;
       const [placement, nodes] = recoverCoordinates(width, height, schedule);
       geometryNodes += nodes;
-      if (placement) {
+      if (placement && (!acceptSubset || acceptSubset(placement))) {
         solution = placement;
         return true;
       }
@@ -284,7 +287,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
     const low = remaining >>> 0;
     const high = Math.floor(remaining / 4294967296);
     const first = low ? 31 - Math.clz32(low & -low) : 63 - Math.clz32(high & -high);
-    if (labels[first] > height - next) {
+    if (!acceptSubset && labels[first] > height - next) {
       pruned++;
       return false;
     }
@@ -332,7 +335,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
     partialFirstRow: budgetStopped ? currentFirstRow : null,
     rangeFinished, rootEnumerationComplete, completeRootCoverage,
     visits, roots: firstRows, pruned, maxTilesInSomeSchedule: maximumPlaced,
-    complete, geoNodes: geometryNodes, solution,...(gate?{gateRejected}: {})
+    complete, geoNodes: geometryNodes, solution,...(acceptSubset?{optionalInventory:true}:{}),...(gate?{gateRejected}: {})
   };
 }
 
