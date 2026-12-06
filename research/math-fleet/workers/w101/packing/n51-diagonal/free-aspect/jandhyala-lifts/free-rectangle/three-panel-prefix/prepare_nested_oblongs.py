@@ -31,7 +31,7 @@ def area(mask):
     return total
 
 
-def prepare(extended=False, triples=False):
+def prepare(extended=False, triples=False, all_boards=False):
     source = json.loads((HERE / "corpus-1445768.json").read_text())
     squares, _ = load_corpus(source, REPO)
     extension = json.loads((HERE / "two-square-1452589.json").read_text())
@@ -47,6 +47,9 @@ def prepare(extended=False, triples=False):
     old = json.loads((HERE / "independent-oblong-refinements-280.json").read_text())
     cases = [row for row in old["coverage"] if extended or row["n"] <= 52]
     roots = {side: [] for row in cases for side in row["sides"]}
+    if all_boards:
+        for side in range(2, math.isqrt(52*53*54//3)+1, 2):
+            roots.setdefault(side, [])
     triple_cases = {}
     if triples:
         for n in range(2, 53):
@@ -108,4 +111,4 @@ def prepare(extended=False, triples=False):
 
 
 if __name__ == "__main__":
-    Path(sys.argv[1]).write_text(json.dumps(prepare("--extended" in sys.argv[2:] or "--three" in sys.argv[2:], "--three" in sys.argv[2:]), separators=(",", ":")))
+    Path(sys.argv[1]).write_text(json.dumps(prepare(any(v in sys.argv[2:] for v in ("--extended", "--three", "--all")), "--three" in sys.argv[2:], "--all" in sys.argv[2:]), separators=(",", ":")))
