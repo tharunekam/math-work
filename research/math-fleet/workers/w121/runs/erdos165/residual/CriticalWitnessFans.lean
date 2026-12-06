@@ -256,6 +256,107 @@ theorem arbitrary_fan_capacity {ι : Type*} [DecidableEq ι]
         _ = S.card := by simp
     omega
 
+
+/-- An induced matching anticomplete to a fixed independent set can be
+transversed independently while avoiding any additional vertex, because
+a triangle-free graph cannot join that vertex to both ends of a matching edge.
+This is the matching extension used in the exact residual-fan proof. -/
+theorem induced_matching_extension {ι : Type*} [DecidableEq ι]
+    (E : V → V → Prop) (S : Finset ι) (p q : ι → V)
+    (U : Finset V) (z : V)
+    (symm : ∀ x y, E x y → E y x)
+    (loopless : ∀ x, ¬ E x x)
+    (triangle : ∀ x y w, ¬ (E x y ∧ E y w ∧ E w x))
+    (hU : Independent E U) (hzU : z ∉ U)
+    (hzu : ∀ u ∈ U, ¬ E z u)
+    (hedge : ∀ i ∈ S, E (p i) (q i))
+    (hsep : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      ∀ x, (x = p i ∨ x = q i) →
+      ∀ y, (y = p j ∨ y = q j) → x ≠ y ∧ ¬ E x y)
+    (houtside : ∀ i ∈ S, ∀ x, (x = p i ∨ x = q i) →
+      x ∉ U ∧ x ≠ z ∧ ∀ u ∈ U, ¬ E x u) :
+    ∃ I : Finset V, Independent E I ∧ I.card = U.card + S.card + 1 := by
+  classical
+  let f : {i // i ∈ S} → V :=
+    fun i => if E z (p i.1) then q i.1 else p i.1
+  have hsel (i : {i // i ∈ S}) : f i = p i.1 ∨ f i = q i.1 := by
+    dsimp [f]
+    split
+    · exact Or.inr rfl
+    · exact Or.inl rfl
+  have hav (i : {i // i ∈ S}) : ¬ E z (f i) := by
+    dsimp [f]
+    split
+    · rename_i he
+      intro h
+      exact triangle z (p i.1) (q i.1)
+        ⟨he, hedge i.1 i.2, symm _ _ h⟩
+    · rename_i he
+      exact he
+  have hf : Function.Injective f := by
+    intro i j hij
+    apply Subtype.ext
+    by_contra hne
+    exact (hsep i.1 i.2 j.1 j.2 hne (f i) (hsel i)
+      (f j) (hsel j)).1 hij
+  let X : Finset V := Finset.univ.image f
+  have hcard : X.card = S.card := by
+    dsimp [X]
+    rw [Finset.card_image_of_injective _ hf]
+    simp
+  have hout : ∀ x ∈ X, x ∉ U ∧ x ≠ z ∧ ∀ u ∈ U, ¬ E x u := by
+    intro x hx
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hx
+    exact houtside i.1 i.2 (f i) (hsel i)
+  have hzX : ∀ x ∈ X, ¬ E z x := by
+    intro x hx
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hx
+    exact hav i
+  have hX : Independent E X := by
+    intro x hx y hy
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hy
+    by_cases hij : i = j
+    · subst j
+      exact loopless _
+    · exact (hsep i.1 i.2 j.1 j.2
+        (fun h => hij (Subtype.ext h)) (f i) (hsel i)
+        (f j) (hsel j)).2
+  have hJ : Independent E (U ∪ X) := by
+    intro x hx y hy
+    rcases Finset.mem_union.mp hx with hx | hx <;>
+      rcases Finset.mem_union.mp hy with hy | hy
+    · exact hU x hx y hy
+    · intro he
+      exact (hout y hy).2.2 x hx (symm _ _ he)
+    · exact (hout x hx).2.2 y hy
+    · exact hX x hx y hy
+  have hzJ : z ∉ U ∪ X := by
+    intro h
+    rcases Finset.mem_union.mp h with h | h
+    · exact hzU h
+    · exact (hout z h).2.1 rfl
+  have hzavoid : ∀ x ∈ U ∪ X, ¬ E z x := by
+    intro x hx
+    rcases Finset.mem_union.mp hx with hx | hx
+    · exact hzu x hx
+    · exact hzX x hx
+  have hI : Independent E (insert z (U ∪ X)) := by
+    intro x hx y hy
+    rcases Finset.mem_insert.mp hx with rfl | hx <;>
+      rcases Finset.mem_insert.mp hy with rfl | hy
+    · exact loopless z
+    · exact hzavoid y hy
+    · intro he
+      exact hzavoid x hx (symm _ _ he)
+    · exact hJ x hx y hy
+  have hd : Disjoint U X := by
+    rw [Finset.disjoint_left]
+    intro x hx hx'
+    exact (hout x hx').1 hx
+  refine ⟨insert z (U ∪ X), hI, ?_⟩
+  rw [Finset.card_insert_of_notMem hzJ, Finset.card_union_of_disjoint hd, hcard]
+
 end Erdos165.CriticalWitnessFans
 
 #print axioms Erdos165.CriticalWitnessFans.replacement_slack
@@ -265,3 +366,5 @@ end Erdos165.CriticalWitnessFans
 
 #print axioms Erdos165.CriticalWitnessFans.sum_slots_filter
 #print axioms Erdos165.CriticalWitnessFans.arbitrary_fan_capacity
+
+#print axioms Erdos165.CriticalWitnessFans.induced_matching_extension
