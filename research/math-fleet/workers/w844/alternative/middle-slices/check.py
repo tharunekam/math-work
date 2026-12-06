@@ -214,13 +214,15 @@ def check_periodic():
     return accepted
 
 
-def check_survivor_tail():
-    source = SOURCE / "survivor-tail" / "SurvivorTail.lean"
-    target = FORMAL / "W844SurvivorTail.lean"
-    shutil.copyfile(source, target)
-    names = ["W844.SurvivorTail.no_factor_between", "W844.SurvivorTail.clear_eq"]
-    code = command("survivor-tail", ["lake", "env", "lean", "-j1", "-M", "5200", "--json", target.name], 360)
-    messages = [json.loads(line) for line in (RESULTS / "survivor-tail.stdout").read_text(encoding="utf-8").splitlines()
+def check_standalone(label, source, names):
+    target = FORMAL / ("W844Standalone" + source.name)
+    body = source.read_text(encoding="utf-8")
+    for name in names:
+        if "#print axioms " + name not in body:
+            body += "\n#print axioms " + name + "\n"
+    target.write_text(body, encoding="utf-8")
+    code = command(label, ["lake", "env", "lean", "-j1", "-M", "5200", "--json", target.name], 360)
+    messages = [json.loads(line) for line in (RESULTS / (label + ".stdout")).read_text(encoding="utf-8").splitlines()
                 if line.startswith("{")]
     allowed = {"propext", "Classical.choice", "Quot.sound"}
     reports = {name: next((msg["data"] for msg in messages if msg.get("severity") == "information"
@@ -230,9 +232,9 @@ def check_survivor_tail():
         return (set(x.strip() for x in found[1].split(",") if x.strip()) <= allowed if found
                 else "does not depend on any axioms" in text)
     valid = code == 0 and all(acceptable(text) for text in reports.values())
-    record("survivor-tail.audit.json", {"verified": valid, "reports": reports,
+    record(label + ".audit.json", {"verified": valid, "reports": reports,
                                       "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest()})
-    save("survivor-tail")
+    save(label)
     return valid
 
 
@@ -245,8 +247,12 @@ def check():
     low_bits_accepted = benchmark_low_bits(WORKER, FORMAL, RESULTS, command, record, save)
     if os.environ.get("W844_REPAIRED_HELPERS") == "1":
         bridge = public_bridge(WORKER, FORMAL, RESULTS, command, record, save)
-        tail = check_survivor_tail()
-        if not (low_bits_accepted and bridge and tail):
+        tail = check_standalone("survivor-tail", SOURCE / "survivor-tail" / "SurvivorTail.lean",
+                                ["W844.SurvivorTail.no_factor_between", "W844.SurvivorTail.clear_eq"])
+        packed = check_standalone("packed-count", SOURCE / "packed-count" / "PackedCount.lean",
+                                  ["W844.PackedCount.quotient_mask", "W844.PackedCount.pair_digits",
+                                   "W844.PackedCount.count_eq"])
+        if not (low_bits_accepted and bridge and tail and packed):
             raise SystemExit(1)
         return
     periodic_accepted = True if prior_running else check_periodic()

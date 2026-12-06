@@ -95,7 +95,7 @@ jobs:
           import json, pathlib, subprocess
           base = "repos/tharunekam/math-work/actions/runs/"
           records = []
-          for run, expected in [[47638265748,"779e7227de5388bf50a1c00f04d1a1f8cb3a238a"],[47624720157,"0b5b7a95b975ade1d2510f1ff6a7e4428cb586b7"],[47620897821,"d8520570a03f0bf51ce2a33b62d60b1bbdd06aaa"],[47620026577,"458e62c5671506a6b46802fc03212bb9c795e810"],[47616582404,"543d3cfe34305762c2f18a2ba156f944832fd4e6"],[47614449797,"d3907fc288bd77d7d707ab9d803fb0177622bde9"],[47611838603,"65c786b3fc38c4553b88bf80ba1c55a61c555efc"],[47609562359,"68e3b78912720fcc6a5fca70d8e4bda373261818"]]:
+          for run, expected in [[47646160343,"6978cdac2088c04cbb5166a27ed9e53fcd468231"],[47638265748,"779e7227de5388bf50a1c00f04d1a1f8cb3a238a"],[47624720157,"0b5b7a95b975ade1d2510f1ff6a7e4428cb586b7"],[47620897821,"d8520570a03f0bf51ce2a33b62d60b1bbdd06aaa"],[47620026577,"458e62c5671506a6b46802fc03212bb9c795e810"],[47616582404,"543d3cfe34305762c2f18a2ba156f944832fd4e6"],[47614449797,"d3907fc288bd77d7d707ab9d803fb0177622bde9"],[47611838603,"65c786b3fc38c4553b88bf80ba1c55a61c555efc"],[47609562359,"68e3b78912720fcc6a5fca70d8e4bda373261818"]]:
               response = subprocess.run(["gh", "api", base + str(run)], capture_output=True, text=True)
               if response.returncode:
                   records.append({"run": run, "error": response.stderr})
