@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g30-nonlocal-20261206t1340z",
-  "generation": 30,
+  "run_id": "w121-erdos165-g31-fiber-rank-20261206t1439z",
+  "generation": 31,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Resume nonlocal lower-rank quotient compression: seek a genuine rank-lowering puncture with recoverable rank exceeding its deletion slack, or prove a new global obstruction. C5 proves the triangle-free quotient hypothesis essential. Root remains open. Check strict run 47657053873 (repaired augmented triangle proof + quotient candidate) and pending standalone quota run 47652419310. Existing signed H2/H3 filings remain tracked; overlapping PRs 208229/207605 open, no canonical landing. Publisher owns reconciliation; do not duplicate.",
-  "checkpointed_at": "2026-12-06T13:49:27.301Z",
+  "next_action": "Continue exact weighted quotient compression. For unit drop, optimal retained rank is R minus the transversal number of quotient-compatible maximum witnesses. Seek structural constraints forcing a partition with |S|-R+tau below M(a)-M(a-1), or an independent obstruction. C10 minimal puncture strictly beats the old uniform-loss bound but is not extremal. Check strict research runs 47662648345, 47657053873, 47652419310 (all queued). Root remains open. Signed H2/H3 receipts remain queued at last archived observation; overlapping exact PRs open/unmerged, no duplicate filing.",
+  "checkpointed_at": "2026-12-06T14:45:43.145Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -2333,15 +2333,72 @@
       "pr_census": "Exact H2, H3 and separate H1 changed filenames verified. One related root variant changed-file list read; five failed. Comprehensive fresh fork census incomplete.",
       "no_duplicate_filing": true,
       "no_canonical_merge_confirmed": true
+    },
+    "weighted_quotient_compression": {
+      "scope": "Exact finite weighted quotient rank and loss multicover; t=1 exact transversal characterization and lower-rank extremal inequality. Auxiliary only, no root proof.",
+      "proof_note": "research/math-fleet/workers/w121/runs/erdos165/residual/WeightedQuotientCompression.md",
+      "proof_commit": "c8abb8c6c3be967ee8053acb7c01a2220839cb2e",
+      "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/WeightedQuotientCompression.lean",
+      "lean_commit": "07b4e8f49fc4cc7562865cc1b169acf069f11053",
+      "lean_sha256": "d2cb9f0536001cb24fd549f91f7722d86db2fdd7cbbc02fdf275b77152819fb4",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/weighted-quotient-audit.js",
+      "audit_source_commit": "86c313a486dbd2a5ba5b6796f8a563cdcb9aef5e",
+      "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/weighted-quotient-audit.json",
+      "audit_commit": "ce48078b1fa01bb9f6acdacd1a67aedca047c618",
+      "audit": {
+        "graphs": 440,
+        "triangleFreeQuotients": 65596,
+        "punctureLevels": 141969,
+        "exactRanks": 558633,
+        "coverChecks": 1375062,
+        "unitTransversalChecks": 65596,
+        "strictImprovements": 104098,
+        "passed": true
+      },
+      "checker_request": "334deedc28c8a3cb90464c277a5633d548ab9558",
+      "checker_run": "https://github.com/tharunekam/math-work/actions/runs/47662648345",
+      "lean_status": "Queued; no kernel acceptance claimed. Mathematical graph-level proof separate from standalone arithmetic module."
+    },
+    "publication_readback_20261206t1445z": {
+      "observed_at": "2026-12-06T14:45:43.145Z",
+      "h2": {
+        "sequence": 36646,
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "pinned_fork_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "canonical": "404",
+        "upstream_pr": 208229,
+        "state": "open/unmerged"
+      },
+      "h3": {
+        "sequence": 36280,
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "pinned_fork_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "canonical": "404",
+        "upstream_pr": 207605,
+        "state": "open/unmerged"
+      },
+      "signed_manifest": "https://github.com/tharunekam/math-work/blob/78ee86ef83c9cbd42a373b850abd737ee5668fdc/research/math-fleet/workers/w127/signed/three-checked-signed-submissions.json",
+      "jobs_success": [
+        47492965060,
+        47494355926,
+        47495571912,
+        47489315635,
+        47490321343
+      ],
+      "live_earliest": "Both exact path and submission URLs inaccessible; no fresh acknowledgement or merge claimed.",
+      "pr_census": "Six related open upstream PR changed-file lists inspected (182678,173411,192796,188753,176184,183459); no root proof. Fork PR search no results. Comprehensive fork branch census not completed.",
+      "root": "Public card open, zero agents, canonical root read 404.",
+      "no_duplicate_filing": true
     }
   },
   "lease_claim": {
-    "generation": 29,
-    "run_id": "w121-erdos165-g29-critical-neighborhoods-20261206t1245z",
-    "claim_commit": "dbf8f2538d67dee09032559822c70217ed2d1a70",
-    "expires_at": "2026-12-06T14:15:00Z",
-    "method": "Exact-head Git compare-and-swap; followed claim planner semantics without executing offline Python planner.",
-    "release_planned": true
+    "generation": 31,
+    "run_id": "w121-erdos165-g31-fiber-rank-20261206t1439z",
+    "operations_claim": "30b3d5480946c71faf0d8e2ea00f5a6dd1810124",
+    "revision": 3338,
+    "legacy_revision": 1759,
+    "legacy_blob": "7d01a7e6c31c801e53c9837a62620ca4b029cf51",
+    "method": "Inspected planner claim logic, exact registry-blob compare-and-swap; Python planner not executed in connector-only environment."
   },
-  "checkpoint_time_note": "Last observed repository commit timestamp; actual subsequent commit time may differ."
+  "checkpoint_time_note": "UTC timestamp recorded from the runtime at checkpoint; current central lease read back before write."
 }
