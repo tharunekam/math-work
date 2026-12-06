@@ -6,6 +6,8 @@ Let $h$ be a homogeneous cubic on a finite-dimensional Hermitian space $V$, with
 
 **The full real problem under two hypotheses.** Suppose the complex polynomial $det(H')$ is nonzero, and the complex trilinear centroid of $h$ consists only of scalar multiples of the identity. Then every real-linear operator solving the two equations is $M=tJ$ for a real $t$, with $D=-MC/3$. The cubic may be projectively singular. The explicit ternary example below has a node.
 
+The [full joint-kernel theorem](HolomorphicJointKernel.md) removes the skew assumption in the first statement and the scalar-centroid assumption in the second. It also gives an explicit non-skew scalar solution with no joint partner.
+
 ## Separating the real-linear modes
 
 The scalar equation is $dP(z)[Mz]=5〈MF(z),F(z)〉$ for $P=‖H‖²$, with the real Euclidean pairing. Write $Mz=Lz+A\bar z$ for complex matrices $L,A$ in an orthonormal basis. Under the phase $z↦e^{iθ}z$, the complex-linear terms have frequency zero, the derivative in direction $A\bar z$ has frequencies $±2$, and the right-hand term from $A\overline{F(z)}$ has frequencies $±4$. Hence the complex-linear part satisfies the scalar equation separately, and the two other real terms vanish separately.
