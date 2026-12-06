@@ -1,0 +1,11 @@
+# A sixteen-hole bound excludes E334/A90
+
+Every induced restriction of a sixteen-colour oriented template with at most thirty blank pairs and sixteen exceptional nonfork holes inherits both bounds. The ordinary size of every fourteen-point restriction is at most 217.
+
+A largest thirteen-point deletion of a hypothetical ordinary size-218 fourteen-set has at least 172 edges, since 218·11/14 exceeds 171. The complete high-ordinary cut (prior tree db79d58acc07496716d512c46ecf2a182a0a2550) leaves E172 and E173. The new thirteen-point enumeration obtains 156,674 complete eligible E172 classes. The E173 frontier consists of 1,461 complete types, represented by precisely 10,266 eligible oriented assignments, independently enumerated in the row packet whose manifest is bb189e26b274f866273df5e106a8f6c5cb1bd552. The direct oriented extension checker exhausts these assignments in 413,848,362 exceptional-pair repairs and obtains no fourteen-point extension.
+
+The E172 ordinary-extension pass considered every one of the 156,674 parent classes, 907,085,967 ordinary search nodes and 2,562,198 labelled fourteen-point children. Each child was tested for at least 61 arcs and at most sixteen holes. None passed. All higher fourteen-point ordinary cases, 219 and 220, fail the same hole cap even without an arc threshold, as checked on their complete supplied ordinary rosters. The unrestricted ordinary fourteen-point cap is 220.
+
+Since each ordinary triple appears in n−3 single deletions, the fourteen-point cap implies floor(15·217/12)=271 at fifteen points and floor(16·271/13)=333 at sixteen points under the same two hereditary budgets. At 334 ordinary triples and at least 90 arcs there are at most thirty blank pairs. Integer convexity minimizes Σchoose(d,2) at ten sixes and six fives for 90 arcs, with 210 forks. There are at most 560−334−210=16 nonfork missing triples. This contradicts the sixteen-point cap.
+
+Run JOBS=4 python3 -u verify.py in a writable checkout. The complete E172 and E218 labelled batch digests are checked, followed by isomorphism classification. The E173 direct search is rerun. The high-ordinary inputs are identical to the previous complete census packets. The computation uses native C/C++ and Python. This finite conclusion leaves the full Turán density and the exact sixteen-colour uniform optimum open.
