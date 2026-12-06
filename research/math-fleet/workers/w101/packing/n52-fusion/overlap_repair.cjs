@@ -1,3 +1,4 @@
+const {makeSpanFilter}=require("./span_repair_filter.cjs");
 const {makeCornerFilter}=require("../n48-28-196/corner_repair_filter.cjs");
 const {prepareRepair,validate}=require("../n48-28-196/exact_local_repair.cjs");
 
@@ -38,7 +39,7 @@ function exhaust(side,base,radius,options={}){
   const first=options.firstFamily??0,after=options.afterFamily??families.length;
   if(!Number.isInteger(first)||!Number.isInteger(after)||first<0||after>families.length||first>after)
     throw Error("Invalid half-open family range");
-  let checked=0,geometries=0,nodes=0,expected=0,best=null;
+  let checked=0,cornerRejected=0,spanRejected=0,geometries=0,nodes=0,expected=0,best=null;
   for(const family of families.slice(first,after)){
     const {removed,fixed}=family,needed=radius-removed.size;
     const eligible=labels.filter(k=>!removed.has(k)&&!fixed.has(k));
@@ -47,11 +48,13 @@ function exhaust(side,base,radius,options={}){
     const pieces=base.filter(p=>!removed.has(p.k));
     const solve=prepareRepair(side,labels,pieces);
     const filter=options.corner===false?null:makeCornerFilter({side,tiles:labels,pieces});
+    const spans=options.spans===false?null:makeSpanFilter(side,labels,pieces);
     const extra=new Set();
     function visit(start,left){
       if(left===0){
         checked++;
-        if(filter&&!filter.permits(extra))return false;
+        if(filter&&!filter.permits(extra)){cornerRejected++;return false;}
+        if(spans&&!spans(extra)){spanRejected++;return false;}
         geometries++;
         const result=solve(extra);nodes+=result.nodes;
         if(result.witness){
@@ -72,7 +75,7 @@ function exhaust(side,base,radius,options={}){
   if(!best&&expected!==checked)throw Error("Overlapping or incomplete family enumeration");
   return {side,radius,total_subsets:choose(labels.length,radius),overlap_edges:pairs,
     vertex_cover_families:families.length,expected_vertex_covers:expected,
-    first_family:first,after_family:after,checked_covers:checked,corner_rejections:checked-geometries,
+    first_family:first,after_family:after,checked_covers:checked,corner_rejections:cornerRejected,span_rejections:spanRejected,
     exact_geometries:geometries,geometry_nodes:nodes,exhausted:!best,best};
 }
 
