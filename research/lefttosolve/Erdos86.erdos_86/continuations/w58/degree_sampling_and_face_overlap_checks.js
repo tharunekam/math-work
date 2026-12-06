@@ -193,8 +193,94 @@ function degreeChecks() {
   assert(nonconstant>0,'nonconstant_antithetic_examples_exist');
   return {nonconstant_antithetic_odd_shore:nonconstant,directionally_balanced_Q3:balanced};
 }
+
+function orderedGaugeControls() {
+  const summary={};
+  for(const n of [2,3,4]) {
+    const {edges,faces}=makeCube(n), N=2**n,G=2**N,D=Math.ceil(G/32), mask=G>=32?0xffffffff:(2**G-1);
+    const edgeAbsent=edges.map(()=>new Uint32Array(D));
+    const single=faces.map(()=>new Uint32Array(D));
+    const ref=edges.map(({x,i})=>pop(x&((1<<i)-1))&1);
+    for(let g=0;g<G;++g) {
+      const values=edges.map(({x,y},i)=>ref[i]^((g>>x)&1)^((g>>y)&1));
+      values.forEach((v,i)=>{if(!v) edgeAbsent[i][g>>>5]|=1<<(g&31);});
+      faces.forEach(({es},f)=>{if(es.reduce((a,e)=>a+values[e],0)===1) single[f][g>>>5]|=1<<(g&31);});
+    }
+    function bitcount(x) { x>>>=0;let k=0;while(x){x=(x&(x-1))>>>0;++k;}return k;}
+    let tested=0, admissible=0;
+    function test(ids,signs) {
+      ++tested;
+      const bad=new Set();
+      const axes=ids.map((f,j)=>signs&(1<<j)?[faces[f].j,faces[f].i]:[faces[f].i,faces[f].j]);
+      for(let a=0;a<ids.length;++a) for(let b=0;b<a;++b) {
+        if(axes[a][0]===axes[b][0]||axes[a][1]===axes[b][1]) continue;
+        if(faces[ids[a]].vs.some(v=>faces[ids[b]].vs.includes(v))) {bad.add(ids[a]);bad.add(ids[b]);}
+      }
+      if(!bad.size) ++admissible;
+      const clean=ids.filter(f=>!bad.has(f));
+      const multiplicity=edges.map(()=>0);
+      for(const i of clean) for(const e of faces[i].es) ++multiplicity[e];
+      const heavy=edges.map((_,i)=>i).filter(i=>multiplicity[i]>=2);
+      const active=new Set();
+      for(const i of heavy) {
+        const {x,y}=edges[i];assert(!active.has(x)&&!active.has(y),'ordered_heavy_matching');
+        active.add(x);active.add(y);
+      }
+      const h=[0,0,0];
+      for(const i of clean) {
+        const f=faces[i];
+        for(const x of f.vs) if(clean.some(j=>j!==i&&faces[j].vs.includes(x)))
+          assert(active.has(x),'ordered_shared_vertex_heavy');
+        const H=f.es.filter(e=>multiplicity[e]>=2);
+        assert(H.length<=2,'ordered_at_most_two_heavy');++h[H.length];
+      }
+      const truths=[...heavy.map(e=>edgeAbsent[e]),...clean.map(f=>single[f])];
+      let actual=0;
+      for(let w=0;w<D;++w){
+        let bits=mask;for(const arr of truths) bits&=arr[w];actual+=bitcount(bits);
+      }
+      assert(actual*2**(heavy.length+2*h[1]+h[0])===G*3**h[1],'exact_singleton_probability');
+      assert(actual*2**clean.length>=G,'singletons_at_least_two_to_minus_squares');
+    }
+    if(n<4) {
+      for(let code=0;code<3**faces.length;++code) {
+        const pattern=digits(code,faces.length,3), ids=[];
+        let sign=0;
+        for(let i=0;i<faces.length;++i) if(pattern[i]){
+          if(pattern[i]===2) sign|=1<<ids.length;ids.push(i);
+        }
+        test(ids,sign);
+      }
+    } else {
+      for(let a=0;a<faces.length;++a) for(let b=a+1;b<faces.length;++b)
+        for(let c=b+1;c<faces.length;++c) for(let s=0;s<8;++s) test([a,b,c],s);
+      for(let t=0;t<1000;++t){
+        const ids=[...new Set(Array.from({length:8},(_,i)=>(i*i*(t+1)+11*i+((t>>>1)^i))%faces.length))];
+        test(ids,t);
+      }
+    }
+    summary['Q'+n]={ordered_families:tested,with_no_bad_pairs:admissible};
+  }
+  return summary;
+}
+function momentBoundControls(){
+  // Enumerate finite square-size histograms with mean exactly two.
+  for(let m=1;m<=35;++m) for(let e=0;e<=m;++e) for(let a=0;a<=m;++a) {
+    const b=m-3*e-2*a,c=2*e+a;
+    if(b<0) continue;
+    for(let j=1;j<8;++j) {
+      // Evaluations at j/8, with the positive 8^3*m common denominator.
+      const left=e*512+a*j*64+b*j*j*8+c*j*j*j;
+      const max2=2*e*512+(m-3*e)*j*64+(m+e)*j*j*j;
+      assert(2*left<=max2,'face_moment_vacancy_bound');
+      assert(3*left<=m*(512+2*j**3),'face_moment_unconditional_chord');
+    }
+  }
+}
+
 function main() {
   sampleProjection();faceSeparation();forestTests();faceWitnesses();
-  return {scope:'finite controls; asymptotic statements have separate proofs',degree:degreeChecks(),checks};
+  const ordered=orderedGaugeControls(); momentBoundControls();
+  return {scope:'finite controls; asymptotic statements have separate proofs',degree:degreeChecks(),checks,ordered};
 }
 console.log(JSON.stringify(main(),null,2));
