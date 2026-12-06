@@ -48,3 +48,7 @@ The other 29 targets have no integer pairs. The first four returned pairs have v
 The same list solves the quartic for **all** integers w,z. The equation forces w odd modulo 4. Then u=(3w²−11)/8 is an integer and 3u²−11z²=1. Odd u would give z²≡2 mod 4, so u is even and t=u/2 is integral. For |w|=1 this is impossible, while |w|≥3 yields t>0 and the preceding descent applies to |w|. Thus the complete solution set of 27w⁴−198w²+299=704z² is (±3,±1), with independent signs. No positive parameter in this B=6 linear-section family admits the extra input x=4.
 
 All 32 native rows and a second exact substitution for every pair are recorded in [certified-result.json](certified-result.json). [Native solver run](https://github.com/tharunekam/math-work/actions/runs/47597622548/job/145918219270)
+
+### Rational rescalings of the five marked sections
+
+Start with a positive rational parameter q in (8,q,c(q)) and multiply all three coefficients by a positive rational r, dividing the marked inputs by r. Suppose the coefficients of the rescaled triple are integral and both 3/r and 4/r are integers. Their difference gives 1/r∈ℤ, and the integral coefficient rq then gives q=(rq)(1/r)∈ℤ. The product at the rescaled linear section is unchanged by rescaling. Its squarefree part is that of 192q+81, hence its being square forces 192q+81=9w² with w an integer. The condition at 4/r yields exactly the already solved quartic. Therefore no positive rational chart scaling can realize all five specified marked inputs on an integral triple in this B=6 family.
