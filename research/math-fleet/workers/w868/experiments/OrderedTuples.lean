@@ -16,6 +16,7 @@ private theorem iffOfDecide {p q : Prop} [Decidable p] [Decidable q]
     (h : decide p = decide q) : p ↔ q := by
   by_cases hp : p <;> by_cases hq : q <;> simp_all
 
+omit [LinearOrder X] in
 private theorem signs {v : X → Fin k → L} {a b c d : X}
     (h : pairType v a b = pairType v c d) (i j : Fin k) :
     (v a i ≤ v b j ↔ v c i ≤ v d j) ∧ (v b j ≤ v a i ↔ v d j ≤ v c i) := by
@@ -34,6 +35,7 @@ private theorem betweenSigns {a d b c : L}
     exact ⟨⟨fun dc => t.1.mpr (bd.trans dc), fun ac => da.trans ac⟩,
       ⟨fun cd => cd.trans da, fun ca => (t.2.mp ca).trans bd⟩⟩
 
+omit [LinearOrder X] in
 /-- Inserting a tuple between two others does not change how its coordinates
 compare to an exterior tuple when both of the exterior comparison patterns agree. -/
 theorem insertion {v : X → Fin k → L} {a d b c : X}
@@ -48,6 +50,7 @@ def hasMiddle (v : X → Fin k → L) (a b : X) : Prop :=
   ∃ d, a < d ∧ d < b ∧ pairType v a d = pairType v a b ∧
     pairType v d b = pairType v a b
 
+omit [LinearOrder X] in
 private theorem forbidFour {G : SimpleGraph X} (hG : G.CliqueFree 4) {a b c d : X}
     (ab : G.Adj a b) (ac : G.Adj a c) (ad : G.Adj a d)
     (bc : G.Adj b c) (bd : G.Adj b d) (cd : G.Adj c d) : False := by
@@ -64,7 +67,7 @@ private theorem forbidFour {G : SimpleGraph X} (hG : G.CliqueFree 4) {a b c d : 
   have inj : Function.Injective v := fun i j e => by
     by_contra ne
     exact (adj i j ne).ne e
-  exact (cliqueFree_iff.mp hG).false (h.toCopy inj)
+  exact ((SimpleGraph.not_cliqueFree_iff_top_isContained 4).mpr ⟨h.toCopy inj⟩) hG
 
 /-- A finite palette for every K₄-free graph on an arbitrary family of tuples
 whose edge relation depends only on its oriented pair pattern. Neither
@@ -145,13 +148,13 @@ open SimpleGraph Erdos595Research.TupleType
 
 variable {X L : Type*} [LinearOrder X] [LinearOrder L]
 
-def prefix (v : X → ℕ → L) (n : ℕ) (a : X) (i : Fin n) : L := v a i.val
+def tuplePrefix (v : X → ℕ → L) (n : ℕ) (a : X) (i : Fin n) : L := v a i.val
 
 /-- Each positive edge has a finite prefix certificate. The length can vary
 with the edge and the condition asks nothing about nonedges. -/
 def HasFiniteCertificates (v : X → ℕ → L) (G : SimpleGraph X) : Prop :=
   ∀ a b, a < b → G.Adj a b → ∃ n : ℕ, ∀ c d, c < d →
-    pairType (prefix v n) c d = pairType (prefix v n) a b → G.Adj c d
+    pairType (tuplePrefix v n) c d = pairType (tuplePrefix v n) a b → G.Adj c d
 
 /-- A countable union of countably triangle-free-coverable graphs has a
 countable triangle-free cover on the same vertex set. -/
@@ -182,8 +185,8 @@ positive finite certificates cannot witness Erdős 595. -/
 theorem countableCover (v : X → ℕ → L) (G : SimpleGraph X) (free : G.CliqueFree 4)
     (cert : HasFiniteCertificates v G) : Erdos595.IsCountableUnionOfTriangleFree G := by
   let good (n : ℕ) (p : Pattern n) := ∀ a b : X, a < b →
-    pairType (prefix v n) a b = p → G.Adj a b
-  let oriented (n : ℕ) (a b : X) := a < b ∧ good n (pairType (prefix v n) a b)
+    pairType (tuplePrefix v n) a b = p → G.Adj a b
+  let oriented (n : ℕ) (a b : X) := a < b ∧ good n (pairType (tuplePrefix v n) a b)
   let F (n : ℕ) : SimpleGraph X := {
     Adj := fun a b => oriented n a b ∨ oriented n b a
     symm := ⟨fun _ _ h => h.symm⟩
@@ -202,7 +205,7 @@ theorem countableCover (v : X → ℕ → L) (G : SimpleGraph X) (free : G.Cliqu
     · obtain ⟨n,h⟩ := cert b a lt edge.symm
       exact ⟨n,Or.inr ⟨lt,h⟩⟩
   · intro n
-    apply TupleType.countableCover (prefix v n) (F n) (free.anti (sub n))
+    apply TupleType.countableCover (tuplePrefix v n) (F n) (free.anti (sub n))
     intro a b c d ab cd eq edge
     rcases edge with h | h
     · exact Or.inl ⟨cd,eq ▸ h.2⟩
@@ -213,7 +216,7 @@ on finite pair patterns. A separate predicate may be chosen at each length. -/
 theorem coverOfPatternUnion (v : X → ℕ → L) (G : SimpleGraph X) (free : G.CliqueFree 4)
     (accept : (n : ℕ) → Pattern n → Prop)
     (edges : ∀ a b : X, a < b → (G.Adj a b ↔
-      ∃ n : ℕ, accept n (pairType (prefix v n) a b))) :
+      ∃ n : ℕ, accept n (pairType (tuplePrefix v n) a b))) :
     Erdos595.IsCountableUnionOfTriangleFree G := by
   apply countableCover v G free
   intro a b ab edge
@@ -222,7 +225,21 @@ theorem coverOfPatternUnion (v : X → ℕ → L) (G : SimpleGraph X) (free : G.
   rw [eq]
   exact h
 
+/-- In any prize witness, every attempted sequence coding must have an edge
+indistinguishable from a nonedge at every finite prefix length. The nonedge
+may vary with the length, while the edge is fixed. -/
+theorem nonedgeAtEveryPrefix (v : X → ℕ → L) (G : SimpleGraph X) (free : G.CliqueFree 4)
+    (bad : ¬ Erdos595.IsCountableUnionOfTriangleFree G) :
+    ∃ a b, a < b ∧ G.Adj a b ∧ ∀ n : ℕ, ∃ c d, c < d ∧
+      pairType (tuplePrefix v n) c d = pairType (tuplePrefix v n) a b ∧ ¬ G.Adj c d := by
+  classical
+  have h : ¬ HasFiniteCertificates v G := fun cert => bad (countableCover v G free cert)
+  unfold HasFiniteCertificates at h
+  push Not at h
+  exact h
+
 end Erdos595Research.OpenTuple
 
 #print axioms Erdos595Research.OpenTuple.countableCover
 #print axioms Erdos595Research.OpenTuple.coverOfPatternUnion
+#print axioms Erdos595Research.OpenTuple.nonedgeAtEveryPrefix
