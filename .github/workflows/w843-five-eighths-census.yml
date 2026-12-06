@@ -1,0 +1,53 @@
+name: W843 complete live ownership and filing census for the exact five-eighths step
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-five-eighths-census.yml'
+      - 'research/math-fleet/workers/w843/research/five-eighths-census/**'
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  read:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {mode: site, runner: ubuntu-slim}
+          - {mode: workers, runner: ubuntu-24.04}
+          - {mode: fork, runner: ubuntu-24.04-arm}
+          - {mode: lefttosolve2, runner: windows-2025}
+          - {mode: tharunekam, runner: ubuntu-slim}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    env:
+      MODE: ${{ matrix.mode }}
+      SOURCE: research/math-fleet/workers/w843/research/five-eighths-census
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/research/five-eighths-census
+      - name: Read all fleet claim blobs or submission-fork directory trees
+        if: matrix.mode == 'workers' || matrix.mode == 'fork'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$SOURCE/branches.py" "$MODE"
+      - name: Read exact live step status or global open and recently merged PR head objects
+        if: matrix.mode != 'workers' && matrix.mode != 'fork'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -I "$SOURCE/pulls.py" "$MODE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-five-eighths-census-${{ matrix.mode }}-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
