@@ -88,7 +88,9 @@ export function auditLean(source, supplied = {}) {
   let currentNeighbor=0;
   const listVisits={indexed:0,sequential:0};
   let hostMask=0n;
-  const maskWork={identity:0,embeddings:0,selected_image_edges:0};
+  const maskWork={identity:0,embeddings:0,selected_image_edges:0,original_image_log_halvings:0,low_edges:0,path_choices:0,path_log_halvings:0};
+  const table = Array(211).fill(0);
+  for (let i = 0, residue = 1; i < 210; i++, residue = 2 * residue % 211) table[residue] = i;
   const coordinates=[];
   if (supplied.checkMaskActions) for (let v=1;v<21;v++) for(let u=0;u<v;u++) coordinates.push([v,u]);
   let checkedPairs = 0, comparisons = 0, measure = null; const effort={neighborhood_list_pair_comparisons:0,neighborhood_mask_bit_tests:0,rank_range_candidates:0,rank_neighbor_candidates:0,rank_steps:0};
@@ -115,13 +117,23 @@ export function auditLean(source, supplied = {}) {
         required((target.graphMask & hostMask) === target.graphMask, "identity edge subset");
         maskWork.identity++;
       } else {
+        let lowBits=target.graphMask;
+        while(lowBits) {
+          const remainder=lowBits & (lowBits-1n);
+          const position=table[Number((lowBits-remainder)%211n)];
+          required((remainder | (1n << BigInt(position)))===lowBits,"low-edge reconstruction");
+          const [v,u]=coordinates[position];
+          required((host[labels[v]] >> labels[u]) & 1,"low-bit sparse image edge");
+          maskWork.low_edges++;
+          lowBits=remainder;
+        }
         let bits=target.graphMask;
         while (bits) {
           const high=bits.toString(2).length-1;
           const [v,u]=coordinates[high];
           required((host[labels[v]] >> labels[u]) & 1, "sparse image edge");
           bits %= 1n << BigInt(high);
-          maskWork.selected_image_edges++;
+          maskWork.selected_image_edges++; maskWork.original_image_log_halvings+=high;
         }
         maskWork.embeddings++;
       }
@@ -198,6 +210,11 @@ export function auditLean(source, supplied = {}) {
         effort.reversed_path_nodes++;
         if(left===0)return Boolean((old[u]>>pivot)&1);
         for(let m=old[u]&sharedLayers[left]&~seen;m;m&=m-1){const bit=m&-m,v=31-Math.clz32(bit);
+          if (supplied.checkMaskActions) {
+            required(table[bit % 211] === v, "low path selection");
+            maskWork.path_choices++;
+            maskWork.path_log_halvings += v;
+          }
           if(v===pivot)continue;path.push(v);if(walk(v,left-1,seen|bit))return true;path.pop();
         }
         return false;
