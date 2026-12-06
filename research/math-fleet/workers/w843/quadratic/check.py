@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -13,6 +14,10 @@ def main():
     modules = {
         "TailMatching": ("Fleet687.Tail", ["cover_iff_rainbow", "maximum_coverage", "three_span"]),
         "QuadraticResidual": ("Fleet687.Quadratic", ["residual_iff_eventual", "residual_of_little_o"]),
+        "PrimeCountBridge": ("Fleet687.PrimeCount", [
+            "covered_lt_window", "prime_count_majorant", "eventually_log_square",
+            "little_o_of_quadratic", "residual_of_quadratic",
+        ]),
     }
     module = source.stem
     namespace, theorems = modules[module]
@@ -21,7 +26,9 @@ def main():
         raise ValueError(f"invalid declaration in {source.name}")
     obj = report / (module + ".olean")
     args = ["lean", "-j1", "-DwarningAsError=true", "--root=" + str(source.parent), "-o", str(obj), str(source)]
-    result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    env = os.environ.copy()
+    env["LEAN_PATH"] = os.pathsep.join([str(report.resolve()), env.get("LEAN_PATH", "")])
+    result = subprocess.run(args, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     output = result.stdout.decode()
     (report / (module + ".log")).write_text(output)
     print(output, end="")

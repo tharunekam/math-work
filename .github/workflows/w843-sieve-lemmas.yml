@@ -75,6 +75,16 @@ jobs:
           results="$PWD/results"
           cd formal
           lake env python3 -I "$src/quadratic/check.py" "$src/quadratic/QuadraticResidual.lean" "$results"
+      - name: Check the quantitative prime-count bridge
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          src="$PWD/evidence/$WORKER"
+          results="$PWD/results"
+          test -s "$results/QuadraticResidual.olean"
+          cd formal
+          lake env python3 -I "$src/quadratic/check.py" "$src/quadratic/PrimeCountBridge.lean" "$results"
       - name: Archive compiler output and source digests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

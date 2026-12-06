@@ -73,7 +73,8 @@ def H1 : Prop :=
         ∀ m ∈ Finset.Icc 1 y, ∃ p ∈ S, m % p = a p % p) →
     y ≤ x ^ 2
 
-private theorem attained (x : ℕ) : Green46.IsCoveredByResidues x (Erdos687.Y x) := by
+/-- The supremum defining the canonical covering length is attained. -/
+theorem attained (x : ℕ) : Green46.IsCoveredByResidues x (Erdos687.Y x) := by
   let A := {y : ℕ | Green46.IsCoveredByResidues x y}
   change sSup A ∈ A
   apply Nat.sSup_mem
