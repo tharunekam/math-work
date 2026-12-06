@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 import {readFileSync} from 'node:fs';
 import {solve,checkAll} from './complete-three-fibers.mjs';
 import {firstSieve} from './single-orbit-exponent-sieve.mjs';
@@ -31,44 +32,48 @@ function rigid(models,configs,rows){
   }
   return {checked,repeated};
 }
-const read=name=>JSON.parse(readFileSync(new URL(name,import.meta.url),'utf8'));
-const models=read('models.json').concat(read('fourmarks-projective-three-src.json'));
-if(models.length!==95)throw Error('Unexpected source count');
-for(const model of models){
-  if(model.abc.length!==3||new Set(model.abc).size!==3||model.abc.some(a=>!Number.isSafeInteger(a)||a<=0))throw Error('Invalid source coefficients');
-  for(const x of model.marks){
-    const y=model.abc.reduce((z,a)=>z*(1n+Z(a)*Z(x)),1n);
-    if(!Number.isSafeInteger(x)||x<=0||root(y)**2n!==y)throw Error('Invalid source input');
+export {fac};
+
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+  const read=name=>JSON.parse(readFileSync(new URL(name,import.meta.url),'utf8'));
+  const models=read('models.json').concat(read('fourmarks-projective-three-src.json'));
+  if(models.length!==95)throw Error('Unexpected source count');
+  for(const model of models){
+    if(model.abc.length!==3||new Set(model.abc).size!==3||model.abc.some(a=>!Number.isSafeInteger(a)||a<=0))throw Error('Invalid source coefficients');
+    for(const x of model.marks){
+      const y=model.abc.reduce((z,a)=>z*(1n+Z(a)*Z(x)),1n);
+      if(!Number.isSafeInteger(x)||x<=0||root(y)**2n!==y)throw Error('Invalid source input');
+    }
   }
+  const configs=transSpecifications(models,3000);
+  const result=run(configs,3000);
+  const paired=result.rows.filter(r=>r.status==='closed');
+  const pairs=paired.reduce((n,r)=>n+r.pairs,0);
+  let singleCount=0, oneFieldOrbits=0, modularTests=0, highestStage=0;
+  for(const [i,record] of result.rows.entries()){
+    if(record.status==='closed')continue;
+    if(record.status!=='large periods')throw Error(record.status);
+    const config=configs[i];
+    const checked=firstSieve(config);
+    if(checked.status!=='closed'||!checked.solutions.includes(String(config.c)))throw Error('Incomplete single-field replay');
+    if(checked.solutions.some(s=>s!==String(config.c)))throw Error('Unexpected extra coefficient in the single-field projections');
+    result.rows[i]={status:'closed',method:'single-orbit sieve',sol:checked.solutions,
+      orbits:checked.orbits,work:checked.work,stage:checked.at,exponent_bound:checked.bound,
+      final_modulus:checked.L,indices:checked.indices};
+    singleCount++;
+    oneFieldOrbits+=checked.orbits;
+    modularTests+=checked.work;
+    highestStage=Math.max(highestStage,checked.at);
+  }
+  const summary=rigid(models,configs,result.rows);
+  if(configs.length!==1338||paired.length!==1237||pairs!==88900||singleCount!==101||
+      oneFieldOrbits!==1871||modularTests!==4826124||highestStage!==439||
+      summary.checked.length!==417||summary.repeated.length!==8||result.extra.length!==7)throw Error('Receipt changed');
+  const out={sources:models.length,prescribed_triples:configs.length,complete_triples:result.rows.length,
+    paired_projections:paired.length,orbit_pairs:pairs,single_field_projections:singleCount,
+    single_field_orbits:oneFieldOrbits,modular_tests:modularTests,largest_stage:highestStage,
+    retained_four_cases:summary.checked.length,repeated_coefficient_cases:summary.repeated,
+    proper_three_mark_replacements:result.extra};
+  if(process.argv.includes('--rows'))Object.assign(out,{configs,rows:result.rows,four:summary.checked});
+  console.log(JSON.stringify(out));
 }
-const configs=transSpecifications(models,3000);
-const result=run(configs,3000);
-const paired=result.rows.filter(r=>r.status==='closed');
-const pairs=paired.reduce((n,r)=>n+r.pairs,0);
-let singleCount=0, oneFieldOrbits=0, modularTests=0, highestStage=0;
-for(const [i,record] of result.rows.entries()){
-  if(record.status==='closed')continue;
-  if(record.status!=='large periods')throw Error(record.status);
-  const config=configs[i];
-  const checked=firstSieve(config);
-  if(checked.status!=='closed'||!checked.solutions.includes(String(config.c)))throw Error('Incomplete single-field replay');
-  if(checked.solutions.some(s=>s!==String(config.c)))throw Error('Unexpected extra coefficient in the single-field projections');
-  result.rows[i]={status:'closed',method:'single-orbit sieve',sol:checked.solutions,
-    orbits:checked.orbits,work:checked.work,stage:checked.at,exponent_bound:checked.bound,
-    final_modulus:checked.L,indices:checked.indices};
-  singleCount++;
-  oneFieldOrbits+=checked.orbits;
-  modularTests+=checked.work;
-  highestStage=Math.max(highestStage,checked.at);
-}
-const summary=rigid(models,configs,result.rows);
-if(configs.length!==1338||paired.length!==1237||pairs!==88900||singleCount!==101||
-    oneFieldOrbits!==1871||modularTests!==4826124||highestStage!==439||
-    summary.checked.length!==417||summary.repeated.length!==8||result.extra.length!==7)throw Error('Receipt changed');
-const out={sources:models.length,prescribed_triples:configs.length,complete_triples:result.rows.length,
-  paired_projections:paired.length,orbit_pairs:pairs,single_field_projections:singleCount,
-  single_field_orbits:oneFieldOrbits,modular_tests:modularTests,largest_stage:highestStage,
-  retained_four_cases:summary.checked.length,repeated_coefficient_cases:summary.repeated,
-  proper_three_mark_replacements:result.extra};
-if(process.argv.includes('--rows'))Object.assign(out,{configs,rows:result.rows,four:summary.checked});
-console.log(JSON.stringify(out));

@@ -40,4 +40,12 @@ Then $X=297w^2$ and $Y=26136wz$ satisfy $Y^2=X^3-2178X^2+976833X$. The integral 
 
 Cremona's curve 325611h2 has rank two and recorded integral abscissas $-118,-26,212,239,487,784,3359,9650$. A positive parameter in the quadratic family requires $w\ge29$, hence $x\ge62263$. The table contains no such abscissa. Its documentation describes the list as expected to be complete. An independent proof of the full quartic exclusion requires a separate certificate. [Cremona elliptic curve data](https://johncremona.github.io/ecdata/)
 
-The polynomial identities and transformations are stated in [ChebyshevSix.lean](../ChebyshevSix.lean). The finite divisor enumerations and the tabulated curve and basis are recorded in [b6-line-receipt.json](b6-line-receipt.json).
+The stock Lean 4.33.1 compiler accepted and reimported all 15 identities in this module and all 15 in the general family module. Each theorem’s reported axioms were checked individually in run 47597140354. [Kernel receipt](b6-chebyshev-kernel-receipt.json) [ChebyshevSix.lean](../ChebyshevSix.lean) The finite divisor enumerations and the tabulated curve and basis are recorded in [b6-line-receipt.json](b6-line-receipt.json).
+
+## Finite searches for a fifth input
+
+For each sign, the search checked every $1\le k\le100000$ and every primitive input $1\le x\le8192$. It recovered each constructed moving input inside the interval. No additional input survived exact checking. The 200,000 distinct parameters supplied 1,638,000,000 input tests outside the two fixed marks. [Quadratic parameter receipt](b6-quadratic-parameter-receipt.json)
+
+Across the 21 four-input curves from the larger free-parameter search, a separate calculation tested all 229 square classes already represented by a known input under each of the three coefficient choices. It tested positive square parts through 250,000. The only additional input was 237629 for $(1,11,316075)$, with square root 215993943360. This fifth input had previously been classified independently. [Retained square-class calculations](free-b-retained-squareclasses.json)
+
+The certified Thue descent subsequently classified the full intersection quartic. Its only integer solutions have $w=\pm3$ and $z=\pm1$, so every positive parameter in the fourth-input family lacks the optional input 4. The proof accounts for all 32 Thue targets. [Descent and certificate](../b6-thue/Descent.md) [Exact output](../b6-thue/certified-result.json)
