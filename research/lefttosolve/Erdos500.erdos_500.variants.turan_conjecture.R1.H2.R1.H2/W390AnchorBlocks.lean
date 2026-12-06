@@ -39,7 +39,8 @@ theorem block_of_centers {n m d L : ℕ} (rows : Fin n → Finset (Fin n))
   let idx (c : C) : Fin m := ⟨(code c).val, lt_of_lt_of_le (code c).isLt hC⟩
   have idx_inj : Function.Injective idx := by
     intro c c' h
-    exact code.injective (Fin.ext (congrArg Fin.val h))
+    have hval : (idx c).val = (idx c').val := congrArg (fun i : Fin m => i.val) h
+    exact code.injective (Fin.ext hval)
   let profile (b : Fin n) (i : Fin m) := decide (∃ c : C, idx c = i ∧ b ∈ rows c)
   have profile_idx (b : Fin n) (c : C) : profile b (idx c) = decide (b ∈ rows c) := by
     have iff' : (∃ z : C, idx z = idx c ∧ b ∈ rows z) ↔ b ∈ rows c := by
@@ -95,7 +96,7 @@ private theorem primary_congr {X Y : Type*} (f : X → ℕ) (g : Y → ℕ) (k :
     ∀ (s : Fin k → X) (t : Fin k → Y), (∀ i, f (s i) = g (t i)) →
       W390Landmark.firstForce f (List.ofFn s) = W390Landmark.firstForce g (List.ofFn t) := by
   induction k with
-  | zero => intro s t _; simp
+  | zero => intro s t _; simp [W390Landmark.firstForce]
   | succ k ih =>
     intro s t he
     have tail := ih (fun i => s i.succ) (fun i => t i.succ) (fun i => he i.succ)
@@ -317,7 +318,7 @@ theorem expected_graphPredict_error [Fintype V] [DecidableEq V]
     rw [rowError_card]
     apply congrArg Finset.card
     ext c
-    simp only [M, W390Landmark.mistakes, Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [W390Landmark.mistakes, Finset.mem_filter, Finset.mem_univ, true_and]
     change e a b c ≠ graphPredict _ _ _ _ a b c ↔ _ ≠ e a b c
     rw [← predict_edges e dflt s t a b c]
     exact ne_comm

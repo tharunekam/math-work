@@ -56,12 +56,10 @@ private theorem reject {e : Vertex → Vertex → Vertex → Fin 2}
   exact bad.elim legal.1 legal.2
 
 private theorem zero_of_not_one {b : Fin 2} (h : (b : ℕ) = 1 → False) : (b : ℕ) = 0 := by
-  have hb := b.isLt
-  omega
+  fin_cases b <;> simp_all
 
 private theorem one_of_not_zero {b : Fin 2} (h : (b : ℕ) = 0 → False) : (b : ℕ) = 1 := by
-  have hb := b.isLt
-  omega
+  fin_cases b <;> simp_all
 
 private theorem split_face (b : Fin 2) (z : (b : ℕ) = 0 → False)
     (o : (b : ℕ) = 1 → False) : False := o (one_of_not_zero z)

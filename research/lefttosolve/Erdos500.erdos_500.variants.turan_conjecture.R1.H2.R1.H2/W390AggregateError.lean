@@ -91,6 +91,7 @@ theorem sum_over_labelCells (c : V → I) (D : Finset (LabelTriple I)) (f : Labe
         ∑ t ∈ (Finset.univ : Finset (LabelTriple V)).filter (fun t => labels c t = p), f t
       rw [Finset.sum_filter]
 
+omit [DecidableEq V] in
 theorem originalTableError_eq (c : V → I) (hpos : ∀ i, 0 < Fintype.card (Fiber c i))
     (signal : V → V → V → ℝ) (table : I → I → I → ℝ) :
     originalTableError c signal table =

@@ -36,7 +36,7 @@ theorem sum_weightedSlice (c : V → I) (D : Finset (Finset V)) :
     by_cases hi : Set.InjOn c (↑e : Set V)
     · rw [if_pos hi]
       exact card_containing_mul_fibers c e hi
-    · rw [if_neg hi, card_containing_of_collision c e hi, zero_mul]
+    · simp only [if_neg hi, card_containing_of_collision c e hi, Nat.cast_zero, zero_mul]
   unfold weightedSlice
   rw [Finset.sum_comm]
   calc
@@ -44,7 +44,7 @@ theorem sum_weightedSlice (c : V → I) (D : Finset (Finset V)) :
       Finset.sum_congr rfl (fun e _ => count e)
     _ = _ := by
       unfold crossing
-      rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
+      rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul, Nat.cast_id]
 
 /-- A lower bound on the weight of every transversal also bounds the total
 number of crossing members of D. All vertex classes must be occupied. -/

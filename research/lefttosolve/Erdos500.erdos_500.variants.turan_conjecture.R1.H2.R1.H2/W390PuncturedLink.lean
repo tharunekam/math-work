@@ -67,20 +67,24 @@ theorem family_card_le_eight : (linkFamily witness 0).card ≤ 8 := by
     _ ≤ ((Finset.univ : Finset Vertex).erase 0).card := Finset.card_image_le
     _ = 8 := by decide
 
-theorem vcDim_le_three : (linkFamily witness 0).vcDim ≤ 3 := by
-  change (linkFamily witness 0).shatterer.sup Finset.card ≤ 3
+private theorem vcDim_le_three_of_card_le_eight (F : Graph) (hF : F.card ≤ 8) :
+    F.vcDim ≤ 3 := by
+  change F.shatterer.sup Finset.card ≤ 3
   apply Finset.sup_le
   intro S hS
   have traced := Finset.shatters_iff.mp (Finset.mem_shatterer.mp hS)
   have bound : 2 ^ S.card ≤ 8 := by
     rw [← Finset.card_powerset, ← traced]
-    exact Finset.card_image_le.trans family_card_le_eight
+    exact Finset.card_image_le.trans hF
   by_contra hlarge
   have four : 4 ≤ S.card := by omega
   have positive : 1 ≤ (2 : ℕ) ^ (S.card - 4) := by positivity
   have decompose : S.card = (S.card - 4) + 4 := (Nat.sub_add_cancel four).symm
   rw [decompose, pow_add, show (2 : ℕ)^4 = 16 by decide] at bound
   omega
+
+theorem vcDim_le_three : (linkFamily witness 0).vcDim ≤ 3 :=
+  vcDim_le_three_of_card_le_eight _ family_card_le_eight
 
 theorem vcDim_eq_three : (linkFamily witness 0).vcDim = 3 :=
   Nat.le_antisymm vcDim_le_three three_le_vcDim

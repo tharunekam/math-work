@@ -24,6 +24,7 @@ private theorem bit_value {e : V → V → V → Fin 2} {p u v : V} {b : Bool}
   cases b with
   | true => exact of_decide_eq_true h
   | false =>
+    change (e p u v : ℕ) = 0
     have hn : (e p u v : ℕ) ≠ 1 := of_decide_eq_false h
     have bound := (e p u v).isLt
     omega

@@ -47,11 +47,12 @@ theorem total_pivot_bound_of_ordered_bad_four {n : ℕ}
     apply Finset.card_le_card_of_injOn assign _ assign_injective.injOn
     intro x hx
     obtain ⟨e, he⟩ := hbad x hx
-    refine Finset.mem_biUnion.mpr
-      ⟨_, he, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩⟩
-    intro v hv
-    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hv
-    exact Finset.mem_image_of_mem (assign x) (Finset.mem_univ (e i))
+    refine Finset.mem_biUnion.mpr ⟨_, he, Finset.mem_filter.mpr ⟨?_, ?_⟩⟩
+    · letI : DecidableEq (PivotSlots m q) := fun a b => Classical.propDecidable (a = b)
+      exact Finset.mem_univ _
+    · intro v hv
+      obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hv
+      exact Finset.mem_image_of_mem (assign x) (Finset.mem_univ (e i))
   have hslots : Fintype.card (PivotSlots m q) = m + q + 1 := by simp [PivotSlots]
   have hup : hits.card ≤ B.card * (m + q + 1) ^ 4 * n ^ (m + q + 1 - 4) := by
     simpa only [hslots, Fintype.card_fin] using

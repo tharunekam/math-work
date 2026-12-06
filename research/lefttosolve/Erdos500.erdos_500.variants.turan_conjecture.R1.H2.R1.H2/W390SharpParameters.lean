@@ -28,7 +28,7 @@ theorem blockWidth_le {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1) :
   calc
     (blockWidth ρ : ℝ) ≤ 1 / ρ + 1 :=
       (Nat.ceil_lt_add_one (by positivity : 0 ≤ 1 / ρ)).le
-    _ ≤ 1 / ρ + 1 / ρ := add_le_add_left hunit _
+    _ ≤ 1 / ρ + 1 / ρ := add_le_add le_rfl hunit
     _ = 2 / ρ := by ring
 
 theorem logarithm_ge_four (ρ : ℝ) : 4 ≤ logarithm ρ := by
