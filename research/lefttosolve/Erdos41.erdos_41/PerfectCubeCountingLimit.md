@@ -9,3 +9,5 @@ For r≤i<2r and 2r≤j<3r, choose x in cell i, y in cell j and z in cell i+j. T
 The proof's convergent-count premise is stronger than the negation of the upstream conjecture. The finite signed-packing bound, in contrast, applies to arbitrary B₃ sets.
 
 The Lean statement `CubicLimitZero.tangent_zero` uses an arbitrary nontrivial filter refining atTop. It therefore also excludes a nonzero homogeneous limiting profile along an arbitrary subsequence across every fixed integer dilation, without assuming convergence of the full sequence.
+
+Martin Helm proved in 1996 that an infinite B₃ sequence cannot satisfy C(N)∼αN^(1/3) for a positive constant α. The convergent-profile conclusion above recovers that published result. The finite packet, fixed-dilation, and bilateral-frequency criteria have their precise assumptions recorded in the corresponding worker modules. [Martin Helm, “On the Distribution of B₃-Sequences,” Journal of Number Theory 58 (1996), 124–129.](https://doi.org/10.1006/jnth.1996.0069)
