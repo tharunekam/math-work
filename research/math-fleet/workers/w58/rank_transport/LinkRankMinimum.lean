@@ -13,7 +13,8 @@ namespace MathFleet.W58.LinkRankTransport
 private def upperCode (n d : ℕ) (hd : d ≤ n) :
     {i : Fin n // n-d ≤ i.val} ≃ Fin d where
   toFun i := ⟨i.val.val-(n-d), by have := i.val.isLt; have := i.property; omega⟩
-  invFun i := ⟨⟨n-d+i.val, by have := i.isLt; omega⟩, by omega⟩
+  invFun i := ⟨⟨n-d+i.val, by have := i.isLt; omega⟩,
+    by change n-d ≤ n-d+i.val; omega⟩
   left_inv i := by
     apply Subtype.ext
     apply Fin.ext
@@ -50,10 +51,12 @@ theorem suffix_exists {n : ℕ} (G : SimpleGraph (Cube n)) (x : Cube n) :
   let r := (Equiv.sumCompl p).symm.trans ((Equiv.sumCongr yes no).trans (Equiv.sumCompl q))
   have hyes (z : {i // p i}) : r z.val = (yes z).val := by
     change Equiv.sumCompl q ((Equiv.sumCongr yes no) ((Equiv.sumCompl p).symm z.val)) = _
-    rw [Equiv.sumCompl_symm_apply_pos] <;> rfl
+    rw [Equiv.sumCompl_symm_apply_pos]
+    rfl
   have hno (z : {i // ¬p i}) : r z.val = (no z).val := by
     change Equiv.sumCompl q ((Equiv.sumCongr yes no) ((Equiv.sumCompl p).symm z.val)) = _
-    rw [Equiv.sumCompl_symm_apply_neg] <;> rfl
+    rw [Equiv.sumCompl_symm_apply_neg]
+    rfl
   refine ⟨r, ?_⟩
   intro i
   change p i ↔ q (r i)

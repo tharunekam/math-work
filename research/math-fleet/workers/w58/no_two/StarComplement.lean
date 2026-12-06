@@ -44,21 +44,32 @@ private lemma edge_identity {n : ℕ} (H : SimpleGraph (Cube n))
   classical
   have hne : flip x i ≠ x :=
     OMA.R_Erdos86_erdos_86_R2.flip_ne_self x i
+  have center : NoTwoDegree.edge (graph H x) x i + NoTwoDegree.edge H x i = 1 := by
+    have changed : (graph H x).Adj x (flip x i) ↔ ¬ H.Adj x (flip x i) :=
+      ⟨fun hh ho => (hh.2.mp ho).1 rfl, fun hn =>
+        ⟨cube_edge x i, ⟨fun ho => (hn ho).elim, fun he => (he.1 rfl).elim⟩⟩⟩
+    unfold NoTwoDegree.edge
+    rw [changed]
+    by_cases ho : H.Adj x (flip x i) <;> simp [ho]
   by_cases hv : v = x
   · subst v
-    by_cases h : H.Adj x (flip x i) <;>
-      simp [edge, graph, cube_edge, h, hne, Ne.symm hne]
+    simp only [if_pos rfl, if_neg (Ne.symm hne)]
+    omega
   · by_cases hv' : v = flip x i
     · subst v
-      by_cases h : H.Adj x (flip x i) <;>
-        simp [edge, graph, cube_edge, flip_twice, SimpleGraph.adj_comm,
-          h, hne, Ne.symm hne]
+      simp only [if_neg hne, if_pos rfl, edge_flip]
+      omega
     · have hf : flip v i ≠ x := by
         intro he
         apply hv'
         have hh := congrArg (fun z : Cube n => flip z i) he
         simpa only [flip_twice] using hh
-      simp [edge, graph, cube_edge, hv, hv', hf]
+      have unchanged : (graph H x).Adj v (flip v i) ↔ H.Adj v (flip v i) :=
+        ⟨fun hh => hh.2.mpr ⟨hv, hf⟩, fun ho =>
+          ⟨cube_edge v i, ⟨fun _ => ⟨hv, hf⟩, fun _ => ho⟩⟩⟩
+      simp only [if_neg hv, if_neg hv', Nat.add_zero]
+      unfold NoTwoDegree.edge
+      rw [unchanged]
 
 /-- Exact edge count for star complementation, in subtraction-free form. -/
 theorem edge_count {n : ℕ} (H : SimpleGraph (Cube n))
@@ -78,11 +89,11 @@ theorem edge_count {n : ℕ} (H : SimpleGraph (Cube n))
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum, edge_sum H hH] at h
   have hnew : (∑ i : Fin n, ∑ v : Cube n, edge (graph H x) v i) =
       2 * (graph H x).edgeSet.ncard := by
-    simpa only [edge] using
+    simpa only [NoTwoDegree.edge] using
       OMA.R_Erdos86_erdos_86_R2.sum_adj_dir_eq_sum_degree (graph H x) (graph_le H x)
   have hold : (∑ i : Fin n, ∑ v : Cube n, edge H v i) =
       2 * H.edgeSet.ncard := by
-    simpa only [edge] using
+    simpa only [NoTwoDegree.edge] using
       OMA.R_Erdos86_erdos_86_R2.sum_adj_dir_eq_sum_degree H hH
   rw [hnew, hold] at h
   have hconst : (∑ _i : Fin n, (2 : ℕ)) = 2 * n := by simp [Nat.mul_comm]
@@ -106,7 +117,7 @@ theorem square_free {n : ℕ} (H : SimpleGraph (Cube n))
       (if v ≠ x ∧ flip v j ≠ x then 1 else 0) +
       (if flip v i ≠ x ∧ flip (flip v i) j ≠ x then 1 else 0) +
       (if flip v j ≠ x ∧ flip (flip v j) i ≠ x then 1 else 0) := by
-    unfold face edge
+    unfold face NoTwoDegree.edge
     rw [hab.2, had.2, hbc.2, hdc.2]
   have hvi : flip v i ≠ v :=
     OMA.R_Erdos86_erdos_86_R2.flip_ne_self v i
