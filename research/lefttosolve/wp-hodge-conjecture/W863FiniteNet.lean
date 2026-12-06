@@ -96,4 +96,19 @@ theorem pair_dist_lt (hδ : 0 < δ) (x : X) (i j : ↥P.centers)
     _ = _ := by linarith
 
 end Net
+
+/-- Choose a center within half the radius for every point of a nonempty set. -/
+theorem quantizer {X : Set E} {δ : ℝ}
+    (P : Net X δ) (hne : X.Nonempty) :
+    ∃ Q : E → ↥P.centers, ∀ x ∈ X, dist (Q x).val x < δ / 2 := by
+  classical
+  have select (x : E) (hx : x ∈ X) : ∃ i : ↥P.centers, dist i.val x < δ / 2 := by
+    obtain ⟨a, ha, near⟩ := P.near x hx
+    exact ⟨⟨a, ha⟩, (dist_comm a x).trans_lt near⟩
+  obtain ⟨v, hv⟩ := P.centers_nonempty_iff.mpr hne
+  let Q : E → ↥P.centers := fun x =>
+    if hx : x ∈ X then Classical.choose (select x hx) else ⟨v, hv⟩
+  refine ⟨Q, fun x hx => ?_⟩
+  simpa only [Q, dif_pos hx] using Classical.choose_spec (select x hx)
+
 end W863FiniteNet

@@ -45,7 +45,10 @@ def verify():
     for name, decls in modules.items():
         imports = re.findall(r"^import (W863[A-Za-z0-9]+)\s*$",
                              (source / (name + ".lean")).read_text(encoding="utf-8"), flags=re.MULTILINE)
-        namespaces = {name, *imports}
+        # Extracted ordinary modules retain their original public Lean namespaces.
+        module_source = (source / (name + ".lean")).read_text(encoding="utf-8")
+        declared_roots = re.findall(r"^namespace (W863[A-Za-z0-9]+)(?=\.|\s*$)", module_source, re.MULTILINE)
+        namespaces = {name, *imports, *declared_roots}
         if (not re.fullmatch(r"W863[A-Za-z0-9]+", name) or not decls
                 or len(set(decls)) != len(decls)
                 or any(not re.fullmatch(r"W863[A-Za-z0-9]+(?:\.[^\W\d][\w']*)+", d)

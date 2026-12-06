@@ -19,16 +19,8 @@ open W863RegisteredSubdivision W863PrismCoordinates W863SmallRepresentatives
 
 theorem quantizer {E : Type} [PseudoMetricSpace E] {X : Set E} {δ : ℝ}
     (P : Net X δ) (hne : X.Nonempty) :
-    ∃ Q : E → ↥P.centers, ∀ x ∈ X, dist (Q x).val x < δ / 2 := by
-  classical
-  have select (x : E) (hx : x ∈ X) : ∃ i : ↥P.centers, dist i.val x < δ / 2 := by
-    obtain ⟨a, ha, near⟩ := P.near x hx
-    exact ⟨⟨a, ha⟩, (dist_comm a x).trans_lt near⟩
-  obtain ⟨v, hv⟩ := P.centers_nonempty_iff.mpr hne
-  let Q : E → ↥P.centers := fun x =>
-    if hx : x ∈ X then Classical.choose (select x hx) else ⟨v, hv⟩
-  refine ⟨Q, fun x hx => ?_⟩
-  simpa only [Q, dif_pos hx] using Classical.choose_spec (select x hx)
+    ∃ Q : E → ↥P.centers, ∀ x ∈ X, dist (Q x).val x < δ / 2 :=
+  W863FiniteNet.quantizer P hne
 
 theorem exists_supportedClass {E : Type} [TopologicalSpace E] (X : Set E) (j : ℕ)
     (q : rationalHomology j X) :

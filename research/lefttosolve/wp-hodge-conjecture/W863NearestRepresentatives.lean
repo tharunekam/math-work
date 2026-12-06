@@ -1,7 +1,10 @@
 import W863ClosestTube
 import W863CertifiedSupports
-import W863ProjectiveBetti
-import W863SmallRepresentatives
+import W863FiniteNet
+import W863OrdinaryRounding
+import W863SmallChains
+import W863SubdivisionInvariance
+import W863ProjectiveCompact
 
 /-! Representative simplices characterized by polynomial minimization.
 One finite set of centers and one real polynomial system work in every
@@ -39,7 +42,7 @@ theorem finite_words_controlled (hX : SmoothProj n d X) :
   classical
   obtain ⟨P,R,δ,hδ,locus,fixed,minimizes,lip⟩ := W863ClosestTube.exists_retraction_controlled hX
   obtain ⟨net⟩ := exists_net (W863ProjectiveCompact.smoothProj_compact hX) hδ
-  obtain ⟨Q,near⟩ := W863ProjectiveBetti.quantizer net hX.2.1.nonempty
+  obtain ⟨Q,near⟩ := W863FiniteNet.quantizer net hX.2.1.nonempty
   let center : ↥net.centers → HSpace n := fun v => v.val
   have tube (x : HSpace n) (hx : x ∈ X) (y : HSpace n) (hy : dist y x < δ)
       (t : ℝ) (ht : t ∈ Set.Icc (0:ℝ) 1) : R (blend t x y) ∈ X :=
