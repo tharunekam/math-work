@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
+import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import verifier from '../../../zero/direct/verify_847.cjs';
 
@@ -8,10 +9,9 @@ import verifier from '../../../zero/direct/verify_847.cjs';
 // set containing at least three factors, each f contributes at least one
 // third of 2/(q-1), using the other two smallest available factors and q>b.
 // Proposals exit only after the original full subset checker accepts them.
-function evaluateBoundaries(records, arithmetic) {
+export function pricingRule(arithmetic) {
   const denominator = 1n << 112n;
   const unit100 = 1n << 100n;
-  const scales = [1n, 4n, 16n, 64n, 256n, 1024n, 4096n, 16384n, 65536n, 262144n];
   const ceil = (a, b) => (a + b - 1n) / b;
   const max = (a, b) => a > b ? a : b;
   const sum = values => values.reduce((a, b) => a + b, 0n);
@@ -101,6 +101,12 @@ function evaluateBoundaries(records, arithmetic) {
       e: String(exponent), z: String(z)};
   }
 
+  return tryPrices;
+}
+
+export function evaluateBoundaries(records, arithmetic) {
+  const tryPrices = pricingRule(arithmetic);
+  const scales = [1n, 4n, 16n, 64n, 256n, 1024n, 4096n, 16384n, 65536n, 262144n];
   const found = [], stats = {base: 0, single_bound: 0, multi_bound: 0, saved_nodes: 0, unclosed: 0};
   for (const [index, row] of records.entries()) {
     let result;
@@ -117,17 +123,19 @@ function evaluateBoundaries(records, arithmetic) {
   return {stats, found, metrics: arithmetic.metrics};
 }
 
-if (process.argv.length !== 4) {
-  throw Error('Usage: node scan.mjs ORIGINAL_47_BOUNDARIES.jsonl.gz CORRECTED_COMPLETE_SOURCE.lean');
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv.length !== 4) {
+    throw Error('Usage: node scan.mjs ORIGINAL_47_BOUNDARIES.jsonl.gz CORRECTED_COMPLETE_SOURCE.lean');
+  }
+  const input = readFileSync(process.argv[2]);
+  const source = readFileSync(process.argv[3]);
+  const blob = data => createHash('sha1').update('blob ' + data.length + '\0').update(data).digest('hex');
+  if (blob(input) !== '350c28f5c300e217bc5a2e1af6e0a35f9ad192ca' ||
+      blob(source) !== '1b3985e50498631e397e37f39416d84b1b78d6ef') throw Error('Input revision mismatch');
+  const records = gunzipSync(input).toString('utf8').trim().split('\n').map(line => JSON.parse(line));
+  const out = evaluateBoundaries(records, verifier.arithmetic(source.toString('utf8')));
+  console.log(JSON.stringify({
+    stats: out.stats, metrics: out.metrics, multi: out.found.filter(row => row.original_rows > 1),
+    all_proposals_sha256: createHash('sha256').update(JSON.stringify(out.found)).digest('hex'),
+  }, null, 2));
 }
-const input = readFileSync(process.argv[2]);
-const source = readFileSync(process.argv[3]);
-const blob = data => createHash('sha1').update('blob ' + data.length + '\0').update(data).digest('hex');
-if (blob(input) !== '350c28f5c300e217bc5a2e1af6e0a35f9ad192ca' ||
-    blob(source) !== '1b3985e50498631e397e37f39416d84b1b78d6ef') throw Error('Input revision mismatch');
-const records = gunzipSync(input).toString('utf8').trim().split('\n').map(line => JSON.parse(line));
-const out = evaluateBoundaries(records, verifier.arithmetic(source.toString('utf8')));
-console.log(JSON.stringify({
-  stats: out.stats, metrics: out.metrics, multi: out.found.filter(row => row.original_rows > 1),
-  all_proposals_sha256: createHash('sha256').update(JSON.stringify(out.found)).digest('hex'),
-}, null, 2));
