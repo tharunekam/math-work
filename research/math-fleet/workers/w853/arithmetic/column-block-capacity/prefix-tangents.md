@@ -1,0 +1,13 @@
+# Certifying an entire partial band assignment with four column blocks
+
+Let g_d be arbitrary positive reference weights at positive distances and let g₀=0. Use the repaired assignment law Q′ constructed in README.md at the reference profile g. Write c_d for its expected number of edges of distance d. These are exact nonnegative rational numbers summing to n. The base lower bound B is the product of the block coefficient, the factorial factors, and 1−δ from that proof, after dividing out the column weights. For every positive band assignment f with f₀=0,
+
+    log(per A_f/per D) ≥ log(B/per D) + Σ_d c_d log(f_d/g_d).
+
+Indeed the same law Q′ has every expected column count equal to one. In the Gibbs bound for the block-restricted product, replacing g with f therefore adds exactly the row-marginal expectations of log(f_d/g_d). The variational entropy cost stays equal. Then apply the blockwise stable-capacity bound from README.md. This derives a supporting affine lower bound without differentiating the repaired optimization problem. It need not touch the actual permanent at g.
+
+For a partial assignment, place the remaining labels in increasing order on the decreasing coefficients. This minimizes the affine lower bound by rearrangement. The implementation rounds the slopes down before sorting, subtracts directed upper terms from the reference logs, and uses certified lower logs at new labels. All label logs are nonnegative, including log(1)=0. Integer counts implement all comparisons, including negative intercepts. The log series uses 41 terms at absolute argument at most 1/3 after dyadic normalization. Floating-point scaling and a Frank–Wolfe iteration merely propose integer profiles and column weights. The verifier takes the integers from the packet and needs neither iteration.
+
+A second exact plane can use the natural permanent and its recorded occupancies. When the identity is the minimizing sorted completion, strict ordering of the free slopes gives uniqueness. A prefix trie and an integer factorial sum verify disjoint exhaustive coverage of each fixed location for label one. The independent small test compares the bound against a direct positive-integer subset permanent 17,730 times and separately checks each prefix bound against its completion.
+
+At order 22 the first-4-to-21 receipt covers every relabelling in which label 1 is assigned to a distance from 4 through 21, all strictly. This is eighteen disjoint sets of 20! permutations. Each can be independently checked with `node verify-prefix-shard.js order22/first-4.json`, replacing the index as appropriate. The three remaining first distances are tracked separately.

@@ -5,9 +5,9 @@ function factorial(k){let t=1n;for(let i=2;i<=k;i++)t*=BigInt(i);return t;}
 function columnWeights(f){const n=f.length,x=Array(n).fill(1);for(let iter=0;iter<85;iter++){
  const next=[];for(let i=0;i<n;i++){let s=0;for(let j=0;j<n;j++)s+=f[Math.abs(i-j)]*x[j];next.push(Math.sqrt(x[i]/s));}x.splice(0,n,...next);
  }return x.map(v=>Math.max(1,Math.round(v*n*10000)));}
-function certify(f,column,groups,natural){
+function blockData(f,column,groups,natural,tangent=false){
  const n=f.length,k=groups.slice(),G=k.length;
- if([...f].sort((a,b)=>a-b).some((x,i)=>x!==i)||f[0]!==0||column.length!==n||!column.every(w=>Number.isSafeInteger(w)&&w>0)||k.some(d=>!Number.isInteger(d)||d<=0)||k.reduce((a,b)=>a+b,0)!==n)throw Error("inputs");
+ if((tangent ? !f.slice(1).every(x=>Number.isSafeInteger(x)&&x>0) : [...f].sort((a,b)=>a-b).some((x,i)=>x!==i))||f[0]!==0||column.length!==n||!column.every(w=>Number.isSafeInteger(w)&&w>0)||k.some(d=>!Number.isInteger(d)||d<=0)||k.reduce((a,b)=>a+b,0)!==n)throw Error("inputs");
  const cs=k.flatMap((v,g)=>Array(v).fill(g)),inds=k.map((_,i)=>i).sort((a,b)=>k[a]-k[b]),last=inds.pop(),stride=[],shape=inds.map(g=>k[g]+1);
  let size=1;for(let a of shape){stride.push(size);size*=a;}
  const used=new Int16Array(size),can=inds.map(()=>new Uint8Array(size));
@@ -26,12 +26,29 @@ function certify(f,column,groups,natural){
  F[i]=d;adj=next;}
  const e=column.map((_,j)=>Z-M.reduce((s,row,i)=>s+row[j]*F[i][cs[j]],0n));
  let loss=[0n,1n];
+ const contributions=Array.from({length:n},()=>[0n,1n]);
  for(let g=0;g<G;g++){
   let J=f.flatMap((_,j)=>cs[j]===g?[j]:[]);if(J.reduce((s,j)=>s+e[j],0n)!==0n)throw Error("block marginal");
   const L=F.reduce((s,d,i)=>s+d[g]*J.reduce((v,j)=>v<M[i][j]?v:M[i][j],M[i][J[0]]),0n);
-  if(!L){if(J.some(j=>e[j]!==0n))return {status:"no feasible repair"};continue;}
+  if(!L&&J.some(j=>e[j]!==0n))return {status:"no feasible repair"};
+  if(tangent){
+   const sums=Array(n).fill(0n),den=L||1n;
+   for(let i=0;i<n;i++){
+    const low=F[i][g]*J.reduce((v,j)=>v<M[i][j]?v:M[i][j],M[i][J[0]]);
+    for(const j of J)sums[Math.abs(i-j)]+=M[i][j]*F[i][g]*den+low*e[j];
+   }
+   for(let d=0;d<n;d++)contributions[d]=add(contributions[d],[sums[d],Z*den]);
+  }
+  if(!L)continue;
   if(J.some(j=>e[j]<-L))return {status:"repair sign"};
   loss=add(loss,[J.reduce((s,j)=>s+e[j]**2n,0n),Z*L]);
+ }
+ if(tangent){
+  if(loss[0]>=loss[1]||contributions.some(x=>x[0]<0n))return {status:"outside comparison"};
+  const mass=contributions.reduce(add,[0n,1n]);if(mass[0]!==BigInt(n)*mass[1]||contributions[0][0]!==0n)throw Error("tangent mass");
+  const numerator=Z*(loss[1]-loss[0])*k.reduce((t,m)=>t*factorial(m),1n);
+  const denominator=BigInt(natural)*column.reduce((t,v)=>t*BigInt(v),1n)*k.reduce((t,m)=>t*BigInt(m)**BigInt(m),1n)*loss[1];
+  return {status:"bound",base:[numerator,denominator],contributions};
  }
  const Delta=f.reduce((d,v,i)=>d+BigInt((v-i)**2),0n),scale=256n*BigInt(n)**2n;
  let nn=Z*(loss[1]-loss[0])*(scale-Delta)*k.reduce((t,m)=>t*factorial(m),1n);
@@ -39,4 +56,6 @@ function certify(f,column,groups,natural){
  if(scale<=Delta||loss[0]>=loss[1])return {status:"outside comparison"};
  return {status:nn>dd?"strict":"inconclusive",lowerBillionths:String(nn*1000000000n/dd),repairUpperBillionths:String((loss[0]*1000000000n+loss[1]-1n)/loss[1]),squaredDisplacement:String(Delta)};
 }
-module.exports={certify,columnWeights};
+function certify(f,column,groups,natural){return blockData(f,column,groups,natural);}
+function tangent(f,column,groups,natural){return blockData(f,column,groups,natural,true);}
+module.exports={certify,columnWeights,tangent};
