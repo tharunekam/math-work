@@ -24,15 +24,19 @@ for(let k=j+1;k<e;k++)pending.push([[...S,k],[...T,k],k,add(A,k),add(B,k)]);
 }
 return {visited,max,open,hits,pending:pending.map(([s,t,j])=>[s,t,j])}}
 
-const fs=require('node:fs');
-const assert=require('node:assert/strict');
-const maximum=Number(process.argv[2]||301);
-const data=JSON.parse(fs.readFileSync(__dirname+'/fixed-cardinality-'+maximum+'.json','utf8'));
-let total=0,largest=0;
-for(const [s,t,minimum,difference] of data.rows){
-  let state=null;
-  do {state=censusCase(s,t,minimum,difference,12000,state);} while(state.pending.length);
-  assert.equal(state.open.length,0);assert.equal(state.hits.length,0);
-  total+=state.visited;largest=Math.max(largest,state.max);
+module.exports = {censusCase};
+
+if (require.main === module) {
+  const fs=require('node:fs');
+  const assert=require('node:assert/strict');
+  const maximum=Number(process.argv[2]||301);
+  const data=JSON.parse(fs.readFileSync(__dirname+'/fixed-cardinality-'+maximum+'.json','utf8'));
+  let total=0,largest=0;
+  for(const [s,t,minimum,difference] of data.rows){
+    let state=null;
+    do {state=censusCase(s,t,minimum,difference,12000,state);} while(state.pending.length);
+    assert.equal(state.open.length,0);assert.equal(state.hits.length,0);
+    total+=state.visited;largest=Math.max(largest,state.max);
+  }
+  console.log(JSON.stringify({maximum,cases:data.rows.length,total,largest}));
 }
-console.log(JSON.stringify({maximum,cases:data.rows.length,total,largest}));
