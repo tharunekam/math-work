@@ -24,7 +24,8 @@ def Maximal (P : ι → ℂ) (D : ℝ) : Prop :=
     (pairsAt Q 1).card ≤ (pairsAt P 1).card ∧
     ((pairsAt Q 1).card = (pairsAt P 1).card → (pairsAt Q D).card ≤ (pairsAt P D).card)
 
-private theorem exists_max_choice {α : Type*} (P : α → Prop) (f : α → ℕ) (N : ℕ)
+/-- Maximize a bounded natural-valued statistic over any nonempty admissible class. -/
+theorem exists_max_choice {α : Type*} (P : α → Prop) (f : α → ℕ) (N : ℕ)
     (hex : ∃ a, P a) (hb : ∀ a, P a → f a ≤ N) :
     ∃ a, P a ∧ ∀ b, P b → f b ≤ f a := by
   classical
