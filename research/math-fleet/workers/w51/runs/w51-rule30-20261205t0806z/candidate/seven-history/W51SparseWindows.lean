@@ -102,11 +102,17 @@ theorem prefix_known (u v : List Bool) (known : Known v) : Known (u++v) := by
   obtain ⟨bit,force⟩ := known
   exact ⟨bit,extend u v bit force⟩
 
+private theorem split_black (m n : Nat) :
+    List.replicate (m+n) true=List.replicate m true++List.replicate n true := by
+  induction m with
+  | zero => simp
+  | succ m ih => simp [Nat.succ_add,List.replicate_succ,ih]
+
 theorem longer (a b : Nat) (tail : List Nat) (bit : Bool)
     (before : a≤b) (base : Forces (word a tail) bit) : Forces (word b tail) bit := by
   have ext := extend (List.replicate (b-a) true) (word a tail) bit base
   have eq : List.replicate (b-a) true++word a tail=word b tail := by
-    simp only [word,←List.append_assoc,←List.replicate_add,show b-a+a=b by omega]
+    simp only [word,←List.append_assoc,←split_black,show b-a+a=b by omega]
   rwa [eq] at ext
 
 abbrev cycle (rs : List Nat) : List Bool := word 0 rs

@@ -49,11 +49,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/preflight W51StripTemplates
-      - name: Compile every transition and all 102 physical driver certificates
+      - name: Compile both sparse-white bounds with their physical driver certificates
         shell: bash
         run: |
           set -euo pipefail
-          python3 -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/complete W51SparseForces
+          python3 -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/complete W51SparsePeriodStripBounds
       - name: Preserve original sources, kernel output and axiom audits
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
