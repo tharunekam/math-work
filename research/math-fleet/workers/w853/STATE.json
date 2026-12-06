@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T10:39:22Z",
+  "updated_at": "2026-12-06T10:42:26Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -363,15 +363,15 @@
     "sharper_proof": "research-notes/asymptotic/sharper-effective-cutoff.md",
     "sharper_review": "research-notes/asymptotic/sharper-cutoff-independent-review.md",
     "constant_ledger": "research-notes/asymptotic/sharper-cutoff-constant-ledger.json",
-    "scope": "For all n≥28,000,000 and every permutation, log(per(A)/per(D))≥L/(256n²). Every nonidentity permutation strictly increases the permanent. All-order root remains open.",
-    "best_endpoint": "28000000",
+    "scope": "All band permutations satisfy log(per(A)/per(D))≥L/(256n²) for n≥425000, by the fifth-minor estimate. The all-order claim remains open.",
+    "best_endpoint": "425000",
     "best_gap": "L/(256n^2)",
-    "best_proof": "research-notes/asymptotic/cutoff-28000000.md",
+    "best_proof": "research-notes/asymptotic/cutoff-425000.md",
     "natural_bound": "research-notes/asymptotic/natural-scaling-and-gaussian-bound.md",
     "centered_minors": "research-notes/asymptotic/centered-omitted-minors.md",
-    "constants": "research-notes/asymptotic/cutoff-28000000-constants.js",
-    "review_status": "Paper derivation and independent exact rational replay of its finite constants. No all-order Lean verdict.",
-    "best_review": "research-notes/asymptotic/cutoff-28000000-constants.json",
+    "constants": "research-notes/asymptotic/cutoff-425000-constants.js",
+    "review_status": "Reviewed paper derivation and replayed scalar ledger. No original-root checker acceptance.",
+    "best_review": "research-notes/asymptotic/cutoff-425000-constants.json",
     "natural_profile": {
       "source": "research-notes/asymptotic/natural-profile/proof.md",
       "receipt": "research-notes/asymptotic/natural-profile/receipt.json",
@@ -481,5 +481,14 @@
     "first_band_shards": 20,
     "original_root_verdict": null,
     "partial_verified_shards": []
+  },
+  "adjacent_all_bands": {
+    "threshold": 1000,
+    "scope": "Every individual adjacent transposition based at the natural order, with strictly positive derivative throughout its straight interpolation.",
+    "paper": "proofs/adjacent-exchanges/scaled-1000.md",
+    "independent_profile": "research-notes/asymptotic/natural-profile/small-grid.md",
+    "rational_checker": "proofs/adjacent-exchanges/scaled-1000.js",
+    "receipt": "proofs/adjacent-exchanges/scaled-1000.json",
+    "official_root_verdict": null
   }
 }
