@@ -1,0 +1,362 @@
+{
+  "F3": {
+    "bytes": 1018090,
+    "head": "30768754aebee75e7b26659bcdede7a4fcc88705",
+    "id": 15977777214,
+    "run": 47618035316,
+    "sha256": "8f4e80aa395ffdaca99d3b3c82265aee793991abc98bf16e36b90757235a90e0"
+  },
+  "cyclic_modules": {
+    "BalancedFiveCollapse": {
+      "imports": [
+        "C5Polynomial",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases",
+        "Transport"
+      ],
+      "original_object": "6452b153e270a60f8a8a8e5ea7d727383f81c5a990ea55d5116108b110f124eb",
+      "sha256": "31389c52587c263e6ecc438f3c2ba5cfe3ce36c989c5923998ce572bdea4af08",
+      "theorems": [
+        "VegaBalancedCollapse.form_fiber",
+        "VegaBalancedCollapse.half_lower",
+        "VegaBalancedCollapse.lift_half",
+        "VegaBalancedCollapse.half_attained",
+        "VegaBalancedCollapse.minimum_unordered"
+      ]
+    },
+    "CyclicFibreKernel": {
+      "imports": [
+        "C00PrimitiveGuard",
+        "Init.Data.List.Lemmas",
+        "Init.Data.Nat.Lemmas"
+      ],
+      "original_object": "b8657bd6bb41c54fc291ada06041fa74aa20df18e66c32cca6b7b5587a7fc9b0",
+      "sha256": "beabfe4edc67e15ac8acede985c9599280dece883443fb9c610fc25c9468d8e7",
+      "theorems": [
+        "VegaCyclicFibres.all_verified",
+        "VegaCyclicFibres.edge_agreement"
+      ]
+    },
+    "CyclicFibrePhysical": {
+      "imports": [
+        "BalancedFiveCollapse",
+        "CyclicFibreKernel",
+        "H1Bridge",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ],
+      "original_object": "1736fd4f6596a0a218a4f74bf1dd7948a51de56d958f7eeed5ad4b916f4f527a",
+      "sha256": "27fac4292b688c51b211b5262286fc88bd3d523cbf65eae58bf7866b1d720f4e",
+      "theorems": [
+        "VegaCyclicFibres.Physical.original_balanced_minimum"
+      ]
+    }
+  },
+  "f3_modules": {
+    "AndrasfaiEightDefect": {
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "original_object": "a8a0339d86c0547e364188adaa6ec16ed29eae527c660b20a73c4c744b48d12f",
+      "sha256": "d95d21a1d8dad2a05f405fd4034c1ce7b1d1d194c1f94aac09859f9edf1be428",
+      "theorems": [
+        "VegaAndrasfaiEight.energy_registered",
+        "VegaAndrasfaiEight.shape_energy",
+        "VegaAndrasfaiEight.large_endpoint",
+        "VegaAndrasfaiEight.sparse_half",
+        "VegaAndrasfaiEight.positive_sparse_half"
+      ]
+    },
+    "AndrasfaiOriginalMaps": {
+      "imports": [
+        "AndrasfaiEightDefect",
+        "C00PrimitiveGuard"
+      ],
+      "original_object": "1b24bcbbd00357515f05ab23aa3499b190dde2c565f3cd683a78349bb9fc6f0e",
+      "sha256": "e94dca2852278429bdd8b5fbc160e635c69134015ebbf7f055cd0f3f0be7b4fe",
+      "theorems": [
+        "VegaAndrasfaiMaps.edge_forward",
+        "VegaAndrasfaiMaps.proper_image_map"
+      ]
+    }
+  },
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "loader": "ada8b001dcb0a9ec00e4f39b109b3f9818fc7506b121ee7da47334d5b6ad87de",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "AndrasfaiOriginalLift": {
+      "imports": [
+        "AndrasfaiOriginalMaps",
+        "CycleHomLift",
+        "H1Bridge"
+      ],
+      "path": "notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/AndrasfaiOriginalLift.lean",
+      "sha256": "80a059da76376b793b8821adfc41e545ad510c409a034c6d181a3183be85fe4c",
+      "theorems": [
+        "VegaAndrasfaiPhysical.forward",
+        "VegaAndrasfaiPhysical.delete_forward",
+        "VegaAndrasfaiPhysical.every_class",
+        "VegaAndrasfaiPhysical.mapped_sparse_half",
+        "VegaAndrasfaiPhysical.extra_support_gap"
+      ]
+    },
+    "CycleHomLift": {
+      "imports": [
+        "GeneralFibreLift"
+      ],
+      "path": "notes/vega-uniform/cycle-homomorphisms/CycleHomLift.lean",
+      "sha256": "3df8842bf89fa24ea2d8449b168d4f45c98b0bd06a16de8ca017c29029d9a925",
+      "theorems": [
+        "VegaHomLift.form_le",
+        "VegaHomLift.lift_le",
+        "VegaHomLift.form_le_sub_pair",
+        "VegaHomLift.balanced_missing_edge",
+        "VegaHomLift.balanced_missing_edge_strict"
+      ]
+    },
+    "HomOriginalSharp": {
+      "imports": [
+        "CycleHomLift",
+        "HomSupportOriginal",
+        "WeightedFiveStability"
+      ],
+      "path": "notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/HomOriginalSharp.lean",
+      "sha256": "438a1095a554eba5175ac0ff87181c39bbcbcbb8764d7d7bd2483ce659b137b0",
+      "theorems": [
+        "VegaHomSupports.Physical.original_sparse_upper",
+        "VegaHomSupports.Physical.original_sharp_iff"
+      ]
+    }
+  },
+  "order": [
+    "CycleHomLift",
+    "AndrasfaiOriginalLift",
+    "HomOriginalSharp"
+  ],
+  "ray_modules": {
+    "BoxEndpoint": {
+      "imports": [
+        "OMAReductions.R_Erdos128_erdos_128_R2_H2_R2_H2_R1"
+      ],
+      "original_object": "bacba480301201a44a731a2f30504790d122b89360f7b1eb8d5b631b38de8a9b",
+      "sha256": "affe49c3263c4866e7852b81318d511d6169e61e51e19208f501b99280df2be0",
+      "theorems": [
+        "VegaBox.exists_endpoint",
+        "VegaBox.lower_bound_of_endpoints"
+      ]
+    },
+    "BoxPolicy": {
+      "imports": [
+        "BoxEndpoint"
+      ],
+      "original_object": "d6be638b2181dfd0a510aacd4f96d9a70cb97ebce79447339a290ba00943662f",
+      "sha256": "e9891ca2c6ed5d60f1a8dd32946dcc4d4a46ce569d5e69b0390f918d3e65762c",
+      "theorems": [
+        "VegaBox.endpoint_realization",
+        "VegaBox.exists_policy_no_larger"
+      ]
+    },
+    "C00PrimitiveGuard": {
+      "imports": [
+        "Init.Prelude"
+      ],
+      "original_object": "8e4130e37fed59dfbff6c930ab4e19094160760cfda8183fa8d8f4d5cf8e5102",
+      "sha256": "680f3e5fcf2698f80a6c54912f2a59456f084c0c6ee78410326302b82b34324b",
+      "theorems": [
+        "VegaC00Primitive.original_adjacency_table",
+        "VegaC00Primitive.all_base_and_low_guards",
+        "VegaC00Primitive.endpoint_capacity",
+        "VegaC00Primitive.endpoint_masses",
+        "VegaC00Primitive.uniform_mass",
+        "VegaC00Primitive.first_half_mass",
+        "VegaC00Primitive.second_half_mass",
+        "VegaC00Primitive.full_cc",
+        "VegaC00Primitive.full_cu",
+        "VegaC00Primitive.full_uc",
+        "VegaC00Primitive.full_uu",
+        "VegaC00Primitive.half_cc",
+        "VegaC00Primitive.half_cu",
+        "VegaC00Primitive.half_uc",
+        "VegaC00Primitive.half_uu",
+        "VegaC00Primitive.count_independent",
+        "VegaC00Primitive.no_bad_independent"
+      ]
+    },
+    "C5Polynomial": {
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "original_object": "62f7741b8ff25071c9337a3df2333abb51f02a72e039068a2b2d47f8ede8c231",
+      "sha256": "58ef1b0c73628e801c48c05edf1a3f628455249d202f41ba53adc7d420c7f40f",
+      "theorems": [
+        "VegaC00Sharp.balanced_cycle_half_lower"
+      ]
+    },
+    "Transport": {
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "original_object": "25f0864c7944dd1a4e5654fa16cc130762e27e359257dd2dadf8bc8204af15fd",
+      "sha256": "c551647ca899e6d2e89911b2c1fd73301c70fc53ef974f6f18830dcb1e585a63",
+      "theorems": [
+        "VegaTransport.transfer"
+      ]
+    }
+  },
+  "ray_zip": "92576bc05c29097cb325d74c2cf9ecd29c7c734f875928d07259a770fc8530de",
+  "source_commit": "0f85857e2bae5c2ab869c559ea43cff40262464f",
+  "support": {
+    "head": "0f85857e2bae5c2ab869c559ea43cff40262464f",
+    "run": 47710370544
+  },
+  "support_driver": "3631479ecdc8838cf98a8391bde1942e8281788303dd52b767f25b04d472d6ae",
+  "support_modules": {
+    "HomSupportKernel": {
+      "imports": [
+        "Batteries.Tactic.OpenPrivate",
+        "CyclicFibreKernel"
+      ],
+      "sha256": "8bb36a96e28695cc96d17b50cce3aff738cad7db64150f1f843d9ae6ec291c82",
+      "theorems": [
+        "VegaHomSupports.full_list",
+        "VegaHomSupports.edge_forward"
+      ]
+    },
+    "HomSupportOriginal": {
+      "imports": [
+        "Batteries.Tactic.OpenPrivate",
+        "CyclicFibrePhysical",
+        "HomSupportKernel"
+      ],
+      "sha256": "85baf7fd318e02693e9ccdd0ac0877a20ebfef2175d873960f6c507261437efd",
+      "theorems": [
+        "VegaHomSupports.Physical.original_forward"
+      ]
+    }
+  },
+  "weighted": {
+    "head": "db8d456069ca6958060f3291472f4c2c9eb9bdf1",
+    "recipe": "7bdba3f3f5c402fc9ff9524a62b809f44e595d06",
+    "run": 47710488940
+  },
+  "weighted_modules": {
+    "GeneralFibreLift": {
+      "imports": [
+        "BalancedFiveCollapse"
+      ],
+      "sha256": "31770825f29aa58bef9981713651a2a7f389ac45d2e3f45de6e9606b97bab869",
+      "theorems": [
+        "VegaFibreLift.project_conditional_lift",
+        "VegaFibreLift.conditional_lift_box",
+        "VegaFibreLift.feasible_energy_sets"
+      ]
+    },
+    "WeightedFiveDefs": {
+      "imports": [
+        "BoxPolicy",
+        "BalancedFiveCollapse",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "sha256": "b047eef4b8ed2558060aee88576f2f49f94630bcc844165c902db25c4d77aede",
+      "theorems": []
+    },
+    "WeightedFiveExact": {
+      "imports": [
+        "WeightedFiveLower",
+        "GeneralFibreLift",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Tactic.Push"
+      ],
+      "sha256": "5c4bd0db1cd434b103356c018e9fa87e653cd5f7ec943bbd6d7fffcecaf060b0",
+      "theorems": [
+        "VegaWeightedFive.exact_cycle_minimum"
+      ]
+    },
+    "WeightedFiveLower": {
+      "imports": [
+        "WeightedFivePivot0",
+        "WeightedFivePivot1",
+        "WeightedFivePivot2",
+        "WeightedFivePivot3",
+        "WeightedFivePivot4"
+      ],
+      "sha256": "e6cd5444cc2e784af9c392f73a3c7f1c18914fe4b8ab8a4c84c8a9ed57f3572a",
+      "theorems": [
+        "VegaWeightedFive.all_real_halves_lower"
+      ]
+    },
+    "WeightedFivePivot0": {
+      "imports": [
+        "WeightedFiveDefs"
+      ],
+      "sha256": "6d02c16486a3b106aaaeef53680e58de9a9de9e87ab966008a677bdb91c3b6cc",
+      "theorems": [
+        "VegaWeightedFive.pivot0_lower"
+      ]
+    },
+    "WeightedFivePivot1": {
+      "imports": [
+        "WeightedFiveDefs"
+      ],
+      "sha256": "cf3558f37bde33d7aa048f5f85466cd92966dac5e163505114214e05d61061cb",
+      "theorems": [
+        "VegaWeightedFive.pivot1_lower"
+      ]
+    },
+    "WeightedFivePivot2": {
+      "imports": [
+        "WeightedFiveDefs"
+      ],
+      "sha256": "a391bc720d1f4f6afd08703c4223fa15ddb5a773b3865ba2f593b5e265ffd57b",
+      "theorems": [
+        "VegaWeightedFive.pivot2_lower"
+      ]
+    },
+    "WeightedFivePivot3": {
+      "imports": [
+        "WeightedFiveDefs"
+      ],
+      "sha256": "7f4ac1b8eaf2c8c4e9147768b46452e5d963491bff20e35be9ec7de496f802c2",
+      "theorems": [
+        "VegaWeightedFive.pivot3_lower"
+      ]
+    },
+    "WeightedFivePivot4": {
+      "imports": [
+        "WeightedFiveDefs"
+      ],
+      "sha256": "01b86591fb5a123c6350d75bcd329d762c728908a95147ec2d130fa5c7dd09f9",
+      "theorems": [
+        "VegaWeightedFive.pivot4_lower"
+      ]
+    },
+    "WeightedFiveStability": {
+      "imports": [
+        "WeightedFiveExact"
+      ],
+      "sha256": "8d496e2be60b45cc1b76fe4080916d602700c67fdbfdcedddd4abb4b1a27f64f",
+      "theorems": [
+        "VegaWeightedFive.quantitative_bound",
+        "VegaWeightedFive.optimum_eq_iff"
+      ]
+    }
+  }
+}

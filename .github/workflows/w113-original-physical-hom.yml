@@ -1,0 +1,52 @@
+name: W113 physical five-cycle and Andrasfai lifts
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/native-physical/request.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: control
+          sparse-checkout: research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/native-physical
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: proof
+          ref: 0f85857e2bae5c2ab869c559ea43cff40262464f
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/*.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/native-original/
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-homomorphisms/CycleHomLift.lean
+            /research/math-fleet/workers/w113/checks/original-ray-minimum/47652758048/15996190138-original.zip
+            /research/math-fleet/workers/w113/checks/native-runtime-preservation/restore_verified_runtime.py
+            /research/math-fleet/workers/w113/notes/vega-uniform/regular-center/check_real_minima.py
+            /research/math-fleet/workers/w113/notes/vega-uniform/check_registered_ray.py
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: evidence
+          ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/release/final/integrated.py
+            /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - name: Authenticate directed map objects and check the three original real theorems
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -u control/research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/five-cycle-homomorphisms/native-physical/check_physical.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-hom-physical-lifts
+          path: hom-physical-verdict
+          retention-days: 30
+          if-no-files-found: warn
