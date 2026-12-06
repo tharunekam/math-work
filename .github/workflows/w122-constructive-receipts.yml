@@ -1,0 +1,57 @@
+name: W122 replay complete input-pair and curve receipts
+on:
+  push:
+    branches: [research/math-fleet/w122]
+    paths:
+      - '.github/workflows/w122-constructive-receipts.yml'
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/general-input-pairs.mjs'
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/verify.mjs'
+      - 'research/math-fleet/workers/w122/mo-511399/projective-grids/odd-chebyshev-rectangle.mjs'
+      - 'research/math-fleet/workers/w122/mo-511399/projective-grids/verify-squareclasses.mjs'
+      - 'research/math-fleet/workers/w122/mo-511399/projective-grids/verify-full-torsion-record-origins.mjs'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: windows-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {label: input-pairs, script: common-pell-triples/general-input-pairs.mjs}
+          - {label: odd, script: projective-grids/odd-chebyshev-rectangle.mjs}
+          - {label: squareclasses, script: projective-grids/verify-squareclasses.mjs}
+          - {label: historical-records, script: projective-grids/verify-full-torsion-record-origins.mjs}
+          - {label: retained, script: projective-grids/retained-mark-completions.mjs}
+    steps:
+      - name: Preserve exact source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399
+      - name: Run the checked entrypoint
+        shell: python
+        run: |
+          import hashlib, json, pathlib, subprocess
+          path = pathlib.Path("research/math-fleet/workers/w122/mo-511399/") / "${{ matrix.script }}"
+          result = subprocess.run(["node", str(path)], capture_output=True, text=True, timeout=4200)
+          pathlib.Path("replay.stderr").write_text(result.stderr, encoding="utf-8")
+          assert result.returncode == 0, result.stderr
+          data = json.loads(result.stdout)
+          receipt = {"source": "${{ github.sha }}", "script": str(path),
+                     "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "result": data}
+          pathlib.Path("replay.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
+          print(json.dumps(receipt))
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w122-replay-${{ matrix.label }}-${{ github.sha }}
+          path: |
+            replay.json
+            replay.stderr
+          retention-days: 30

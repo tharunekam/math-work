@@ -1,3 +1,5 @@
+import {pathToFileURL} from 'node:url';
+
 /*
 Exact finite search over triples in the common Pell sequence.
 
@@ -14,7 +16,7 @@ function requireCondition(condition, message) {
   }
 }
 
-function integerSquareRoot(value) {
+export function integerSquareRoot(value) {
   requireCondition(value >= 0n, "Square root requires a nonnegative integer");
   if (value < 2n) {
     return value;
@@ -212,9 +214,23 @@ function greatestCommonDivisor(first, second) {
   return first;
 }
 
-function runPrimitiveSearch() {
-  const coefficients = buildCoefficients(30);
-  const maximumInput = 20000;
+function* chooseAllTriples(count) {
+  for(let first=0;first<count;first++) {
+    for(let second=first+1;second<count;second++) {
+      for(let third=second+1;third<count;third++) yield [first,second,third];
+    }
+  }
+}
+
+export function runPrimitiveSearch(coefficients=buildCoefficients(30),maximumInput=20000,commonInputs=[2n,6n],requestedTriples=null) {
+  requireCondition(commonInputs.length===2 && commonInputs.every(input=>typeof input==='bigint'&&input>0n) &&
+    commonInputs[0]!==commonInputs[1], "Expected two distinct positive common inputs");
+  requireCondition(coefficients.length>=3 && Number.isSafeInteger(maximumInput) && maximumInput>=1,
+    "Expected at least three coefficients and a positive integral input limit");
+  for(const [index,coefficient] of coefficients.entries()){
+    requireCondition(coefficient>0n && (index===0 || coefficient>coefficients[index-1]), "Expected increasing positive coefficients");
+    if(requestedTriples===null) for(const input of commonInputs) requireCondition(isSquare(coefficient*input+1n),"Invalid common factor");
+  }
   const primes = [
     3, 5, 7, 11, 13, 17, 19, 23, 29, 31,
     37, 41, 43, 47, 53, 59, 61, 67, 71, 73,
@@ -224,39 +240,43 @@ function runPrimitiveSearch() {
   const groupsByDivisor = new Map();
   let normalizedTriples = 0;
 
-  for (let first = 0; first < coefficients.length; first++) {
-    for (let second = first + 1; second < coefficients.length; second++) {
-      for (let third = second + 1; third < coefficients.length; third++) {
-        const divisor = greatestCommonDivisor(
-          greatestCommonDivisor(coefficients[first], coefficients[second]),
-          coefficients[third]
-        );
-        const key = divisor.toString();
-        if (!groupsByDivisor.has(key)) {
-          groupsByDivisor.set(key, {
-            divisor,
-            indices: new Set(),
-            triples: []
-          });
-        }
-        const group = groupsByDivisor.get(key);
-        group.indices.add(first);
-        group.indices.add(second);
-        group.indices.add(third);
-        group.triples.push([first, second, third]);
-        const reduced = [first, second, third].map(index =>
-          coefficients[index] / divisor
-        );
-        requireCondition(
-          greatestCommonDivisor(
-            greatestCommonDivisor(reduced[0], reduced[1]),
-            reduced[2]
-          ) === 1n,
-          "Primitive normalization left a common divisor"
-        );
-        normalizedTriples++;
-      }
+  const prescribedKeys=new Set();
+  for (const [first,second,third] of requestedTriples ?? chooseAllTriples(coefficients.length)) {
+    if(requestedTriples!==null) {
+      requireCondition([first,second,third].every(Number.isSafeInteger)&&first>=0&&
+        first<second&&second<third&&third<coefficients.length,"Invalid prescribed triple");
+      const key=[first,second,third].join(',');
+      requireCondition(!prescribedKeys.has(key),"Repeated prescribed triple");
+      prescribedKeys.add(key);
     }
+    const divisor = greatestCommonDivisor(
+      greatestCommonDivisor(coefficients[first], coefficients[second]),
+      coefficients[third]
+    );
+    const key = divisor.toString();
+    if (!groupsByDivisor.has(key)) {
+      groupsByDivisor.set(key, {
+        divisor,
+        indices: new Set(),
+        triples: []
+      });
+    }
+    const group = groupsByDivisor.get(key);
+    group.indices.add(first);
+    group.indices.add(second);
+    group.indices.add(third);
+    group.triples.push([first, second, third]);
+    const reduced = [first, second, third].map(index =>
+      coefficients[index] / divisor
+    );
+    requireCondition(
+      greatestCommonDivisor(
+        greatestCommonDivisor(reduced[0], reduced[1]),
+        reduced[2]
+      ) === 1n,
+      "Primitive normalization left a common divisor"
+    );
+    normalizedTriples++;
   }
 
   let testedTriples = 0;
@@ -274,7 +294,7 @@ function runPrimitiveSearch() {
     const reducedCoefficients = localCoefficients.map(coefficient =>
       primes.map(prime => Number(coefficient % BigInt(prime)))
     );
-    const knownInputs = [2n * group.divisor, 6n * group.divisor];
+    const knownInputs = commonInputs.map(input=>input*group.divisor);
     groupCounts.push({
       divisor: group.divisor.toString(),
       coefficient_count: indices.length,
@@ -359,12 +379,12 @@ function runPrimitiveSearch() {
     }
   }
 
-  requireCondition(normalizedTriples === 4060, "Incomplete normalization census");
-  requireCondition(groupsByDivisor.size === 23, "Normalization groups changed");
-  requireCondition(knownProductChecks === 8120, "Missing normalized controls");
-  requireCondition(testedTriples === 81192258, "Primitive search interval changed");
-  requireCondition(candidates.length === 16, "Primitive candidate census changed");
-  requireCondition(extraInputs.length === 5, "Primitive positive census changed");
+  const n=coefficients.length;
+  requireCondition(normalizedTriples===(requestedTriples===null?n*(n-1)*(n-2)/6:requestedTriples.length),"Incomplete normalization census");
+  requireCondition(knownProductChecks===normalizedTriples*commonInputs.length,"Missing normalized controls");
+  const expectedNoncontrol=groupCounts.reduce((sum,group)=>sum+group.triple_count*
+    (maximumInput-group.known_positive_inputs.filter(x=>BigInt(x)<=BigInt(maximumInput)).length),0);
+  requireCondition(testedTriples===expectedNoncontrol,"Incomplete primitive input interval");
 
   return {
     normalized_triple_count: normalizedTriples,
@@ -378,4 +398,11 @@ function runPrimitiveSearch() {
   };
 }
 
-console.log(JSON.stringify({raw: runSearch(), primitive: runPrimitiveSearch()}, null, 2));
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+  const raw=runSearch(),primitive=runPrimitiveSearch();
+  requireCondition(primitive.normalized_triple_count===4060 && primitive.gcd_groups.length===23 &&
+    primitive.known_positive_product_checks===8120 && primitive.tested_noncontrol_triples===81192258 &&
+    primitive.exact_candidate_count===16 && primitive.additional_positive_inputs.length===5,
+    "Original B=4 primitive search checkpoint changed");
+  console.log(JSON.stringify({raw,primitive},null,2));
+}
