@@ -49,7 +49,9 @@ jobs:
           worker=evidence/research/math-fleet/workers/w402
           test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
-          python3 "$worker/search/prepare_packet.py" "$worker" canonical packet
+          mkdir -p packet
+          printf '%s\n' "$GITHUB_SHA" "$CANONICAL" > packet/revisions.txt
+          python3 "$worker/search/prepare_packet.py" "$worker" canonical packet 2>&1 | tee packet/prepare.log
       - name: Preserve sources and outcome of every static check
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

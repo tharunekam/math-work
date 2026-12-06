@@ -1218,15 +1218,15 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1
     · by_cases h2 : outside 2 = outside 3
       · by_cases h4 : outside 4 = outside 5
         · exact case2 V G b a conn ((SimpleGraph.dist_comm (G := G) (u := b) (v := a)).trans distance) cap floor (fun z zb za => ordinary z za zb) atB atA (fun c h => near c (h.elim Or.inr Or.inl))
-            (Or.inl (shape5 rp re rl rr rs rd rsep ra rc h4.symm h2.symm h0.symm))
+            (Or.inl (shape5 rp re rl rr rs rd rsep ra rc h4.symm h2.symm (Ne.symm h0)))
         · exact case1 V G a b conn distance cap floor ordinary atA atB near
             (Or.inr (Or.inr (shape4 path outside left right step distinct separate attached close h0 h1 h2 h4)))
       · by_cases h3 : outside 3 = outside 4
         · exact case1 V G b a conn ((SimpleGraph.dist_comm (G := G) (u := b) (v := a)).trans distance) cap floor (fun z zb za => ordinary z za zb) atB atA (fun c h => near c (h.elim Or.inr Or.inl))
-            (Or.inr (Or.inl (shape2 rp re rl rr rs rd rsep ra rc (fun eq => (by have bound := (close 3 (by decide) 5 (by decide) (h3.trans eq.symm)).2; omega)) h3.symm h1.symm h0.symm)))
+            (Or.inr (Or.inl (shape2 rp re rl rr rs rd rsep ra rc (fun eq => (by have bound := (close 3 (by decide) 5 (by decide) (h3.trans eq.symm)).2; omega)) h3.symm (Ne.symm h1) (Ne.symm h0))))
         · by_cases h4 : outside 4 = outside 5
           · exact case1 V G b a conn ((SimpleGraph.dist_comm (G := G) (u := b) (v := a)).trans distance) cap floor (fun z zb za => ordinary z za zb) atB atA (fun c h => near c (h.elim Or.inr Or.inl))
-              (Or.inl (shape1 rp re rl rr rs rd rsep ra rc h4.symm h2.symm h1.symm h0.symm))
+              (Or.inl (shape1 rp re rl rr rs rd rsep ra rc h4.symm (Ne.symm h2) (Ne.symm h1) (Ne.symm h0)))
           · exact case0 V G a b conn distance cap floor ordinary atA atB near
               (shape0 path outside left right step distinct separate attached close h0 h1 h2 h3 h4)
 

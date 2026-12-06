@@ -663,10 +663,10 @@ theorem main : H1 → H2 → H3 → OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_
           (Or.inr (shape2 path outside left right step distinct separate attached close h0 h1 h3))
     · by_cases h2 : outside 2 = outside 3
       · exact case1 V G b a conn ((SimpleGraph.dist_comm (G := G) (u := b) (v := a)).trans distance) cap floor (fun z zb za => ordinary z za zb) atB atA (fun c h => near c (h.elim Or.inr Or.inl))
-          (Or.inr (shape2 rp re rl rr rs rd rsep ra rc (fun eq => (by have bound := (close 2 (by decide) 4 (by decide) (h2.trans eq.symm)).2; omega)) h2.symm h0.symm))
+          (Or.inr (shape2 rp re rl rr rs rd rsep ra rc (fun eq => (by have bound := (close 2 (by decide) 4 (by decide) (h2.trans eq.symm)).2; omega)) h2.symm (Ne.symm h0)))
       · by_cases h3 : outside 3 = outside 4
         · exact case1 V G b a conn ((SimpleGraph.dist_comm (G := G) (u := b) (v := a)).trans distance) cap floor (fun z zb za => ordinary z za zb) atB atA (fun c h => near c (h.elim Or.inr Or.inl))
-            (Or.inl (shape1 rp re rl rr rs rd rsep ra rc h3.symm h1.symm h0.symm))
+            (Or.inl (shape1 rp re rl rr rs rd rsep ra rc h3.symm (Ne.symm h1) (Ne.symm h0)))
         · exact case0 V G a b conn distance cap floor ordinary atA atB near
             (shape0 path outside left right step distinct separate attached close h0 h1 h2 h3)
 

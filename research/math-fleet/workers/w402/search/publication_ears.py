@@ -205,7 +205,7 @@ def geometric_partition(step,d,source):
                 j=d-i-1
                 if j in actual:
                     assert actual[j]==truth
-                    args.append(f"h{j}.symm")
+                    args.append(f"h{j}.symm" if truth else f"(Ne.symm h{j})")
                 else:
                     assert j>0 and actual[j-1] and not truth
                     args.append(f"(fun eq => (by have bound := (close {j-1} (by decide) {j+1} (by decide) (h{j-1}.trans eq.symm)).2; omega))")
