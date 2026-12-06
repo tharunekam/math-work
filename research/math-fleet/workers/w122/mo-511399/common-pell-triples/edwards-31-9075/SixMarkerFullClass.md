@@ -1,0 +1,19 @@
+# Six Edwards indices at d = 31/9075 and all positive integral charts
+
+The indices 18, 20, 26, 33, 55 and 120 on this Edwards source give rational points on the full-split curve Y² = X(X−93)(X−27225), with X = 27225/k². There are zero positive target inputs over all rational origins and all charts with three positive integral coefficients on its full-split isogeny class.
+
+## The rational group
+
+Use weighted coordinates (A,B,C) for (A/C²,B/C³). The free basis consists of (3025,977075,6), (1089,434511,4) and (27225,133538625,26), in that order. Write the basis as P, Q, R and put T = (27225,0). The six points in increasing order of k are P, Q, R, T−Q, T−P and −P−Q−R. Full two-descent at 2, 3, 5, 7, 11, 17, 19 and 31 bounds the rank by three. The certified height pairing has smallest eigenvalue at least 0.772. All mod-two translates pass the exact saturation test. Good reduction point counts 16, 24, 40, 32, 48 and 52 at 13, 23, 29, 37, 41 and 43 bound the torsion order by four. The rational branch points supply the full two-torsion.
+
+For a nontorsion rational point S we have ĥ(S) > 1/4. At the odd primes with a single collision, its depth is two at 5 and 11 and one at 7, 17, 19 and 31. The local duplication valuation on 4S vanishes at these primes by the single-collision recurrence in the [rank-three saturation notes](../../projective-grids/record-quotients/). At 3 the three roots have pairwise difference valuations 1, 2 and 1. Write v for the 3-adic valuation. If v(x) ≤ 0, the homogeneous duplication forms have no common factor of 3 and v(x(2S)) ≤ 0. If v(x)=1 then v(x−93) is even and at least 2. The duplication numerator (x²−93·27225)² has valuation 4 and the denominator has valuation at least 4. If v(x)=2 then v(x−27225) is odd and at least 3. For v(x)≥2 the numerator has valuation 6 and the denominator valuation at least 6. In every case the correction on 4S and every subsequent double is zero.
+
+At 2 shift the origin of the duplication forms to the root 93. In both primitive projective charts, simultaneous divisibility of numerator and denominator by 32 has no solution, as checked by exhaustive lifting through five levels. The local canonical-height cost is at most (2/3)log 2, including the factor one half in the abscissa normalization. All real abscissas along the doubling sequence of 4S are at least 27225. In the original coordinate the real correction costs at most (1/3)log(27225/27132). Translation by 93 preserves the finite common valuation of the homogeneous forms. Consequently 16 ĥ(S) ≥ log 165 − (2/3)log 2 − (1/3)log(27225/27132) > 6 log 2 > 4.
+
+Balls of radius half the minimum lattice length and Hadamard’s determinant inequality bound the square of the subgroup index by 4·2.049·1.848·4.137·4³ < 64². The JSON certificate gives 51 independently recounted good-prime reductions for the 17 odd primes through 61. Their rows have full rank at each prime. This proves saturation and the stated basis.
+
+## Exhaustion
+
+Directed height bounds reduce the maximum coefficient from 48 to 13. The enumeration examines 9,842 words up to sign and prunes 9,783. The remaining 235 finite translated coordinates yield zero eligible destinations. This covers unbounded inputs and arbitrary rational origins. The three two-isogeny neighbors are nonsplit. A rational odd-prime isogeny on a full-split curve would yield a rational cyclic isogeny of four times that degree on a neighbor. The rational cyclic-isogeny classification leaves only 3. At 29 the trace is −10 and its characteristic discriminant is 2 modulo 3, excluding a rational 3-isogeny. [Isogeny classification, Theorem 1.1](https://par.nsf.gov/servlets/purl/10563321)
+
+Run `node verify-six-marker-full-class.mjs` from this directory. The verifier replays rank, heights, finite reductions, translations and all origin tests using the existing repository routines.
