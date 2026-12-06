@@ -21,6 +21,7 @@ using Sets = std::array<std::unordered_set<Word>,8>;
 struct Search {
   Matrix edges{};
   Sets kept;
+  std::unordered_set<Word> sevenObstructions;
   std::vector<Matrix> roots;
   std::array<std::array<std::vector<Sites>,8>,9> subsets;
   std::array<unsigned long long,10> completed{},visited{};
@@ -48,15 +49,20 @@ struct Search {
     if(!in)throw std::runtime_error("missing selected catalogue");
     int s;std::string word;
     while(in>>s>>word) {
+      bool explicitlyForbidden = s < 0;
+      if(explicitlyForbidden)s = -s;
       Matrix e{};
       int p=0,largest=0;
       for(int i=0;i<s;i++)for(int j=i+1;j<s;j++) {
         int c=word.at(p++)-'0';e[i][j]=e[j][i]=c;largest=std::max(largest,c);
       }
       if(s==6&&largest<4)roots.push_back(e);
-      if(s==7&&largest==4)continue;
+      if(s==7&&largest==4&&!explicitlyForbidden)continue;
       Sites sites{};std::iota(sites.begin(),sites.end(),0);
-      do { kept[s].insert(encode(e,sites,s).first); }
+      do {
+        Word code=encode(e,sites,s).first;
+        if(explicitlyForbidden)sevenObstructions.insert(code);else kept[s].insert(code);
+      }
       while(std::next_permutation(sites.begin(),sites.begin()+s));
     }
     if(roots.size()!=111)throw std::runtime_error("wrong count of previously classified six-site roots");
@@ -78,7 +84,8 @@ struct Search {
       for(Sites subset:subsets[j][s]){
         subset[s-1]=v;
         auto [word,cols]=encode(edges,subset,s);
-        if(s==7&&cols==5)continue;
+        if(s==4){if(cols==1)return false;continue;}
+        if(s==7&&cols==5){if(method!=0&&sevenObstructions.count(word))return false;continue;}
         if(kept[s].count(word))continue;
         if(s==6&&cols==5){
           if(method==2&&cutsSix.count(word))return false;
@@ -136,6 +143,7 @@ struct Search {
       edges=roots[id];mass.fill(0);
       for(int i=0;i<6;i++)for(int j=i+1;j<6;j++)++mass[edges[i][j]];
       walk(6,0);
+      if(id%10==9)std::cerr<<"Completed through root "<<id<<" with "<<bad<<" unmatched profiles and "<<representatives.size()<<" selected six-site obstructions"<<std::endl;
       if(bad>=limit)break;
     }
     std::cout << "bad " << bad << " distinct_six_cut_words " << usedSix.size()

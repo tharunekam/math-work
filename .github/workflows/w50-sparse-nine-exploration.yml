@@ -1,0 +1,45 @@
+name: Test sparse nine-site rare-distance obstructions on all 111 roots
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - .github/workflows/w50-sparse-nine-exploration.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/rare_nine_prefix_probe.cpp
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/seven-site-five-obstruction-words.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/run_sparse_nine.py
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { mode: 0, first: 0, last: 111 }
+          - { mode: 3, first: 0, last: 111 }
+          - { mode: 2, first: 0, last: 28 }
+          - { mode: 2, first: 28, last: 56 }
+          - { mode: 2, first: 56, last: 84 }
+          - { mode: 2, first: 84, last: 111 }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: f60293a1805d5574a842e128c09d9d1d884dc78c
+          path: published
+          persist-credentials: false
+          sparse-checkout: seven-distances/certificates
+      - run: python driver/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/run_sparse_nine.py ${{ matrix.mode }} ${{ matrix.first }} ${{ matrix.last }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-sparse-nine-mode-${{ matrix.mode }}-from-${{ matrix.first }}
+          path: selected/
+          if-no-files-found: error
+          retention-days: 90
