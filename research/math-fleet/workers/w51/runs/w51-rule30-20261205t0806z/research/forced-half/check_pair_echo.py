@@ -15,20 +15,25 @@ def prefix(x, driver, length):
 
 
 def check():
-    windows = independent_exteriors = 0
+    windows = independent_exteriors = masked_windows = 0
     for depth in range(8):
         size = 1 << (depth + 1)
+        signatures = {}
         for driver in range(1 << depth):
             inverse = {}
             for n in range(size):
                 output = prefix(n, driver, depth + 1)
                 assert output not in inverse
                 inverse[output] = n
+                key = (output, driver & ~output)
+                assert signatures.setdefault(key, n) == n
                 windows += 1
                 for exterior in range(1, 4):
                     assert prefix(n + size * exterior, driver, depth + 1) == output
                     independent_exteriors += 1
             assert len(inverse) == size
+        assert len(signatures) == 2 * 3**depth
+        masked_windows += len(signatures)
 
     comparisons = sharp = largest = 0
     for n in range(1, 1024):
@@ -51,17 +56,18 @@ def check():
                 comparisons += 1
 
     rows = [1]
-    for _ in range(76):
+    for _ in range(90):
         x = rows[-1]
         rows.append((x << 2) ^ ((x << 1) | x))
     def physical(t, x):
-        return (rows[t] >> (t+x)) & 1
+        return 0 if t+x < 0 else (rows[t] >> (t+x)) & 1
     physical_windows = 0
-    for c in range(17):
+    for c in range(-40, 31):
         for t in range(12):
             for u in range(t+1, 25):
-                D = c+u
-                assert any(physical(t+i, c+1) != physical(u+i, c+1) for i in range(D)) or any(
+                D = abs(c+u)
+                assert any(physical(t+i, c) == 0 and physical(t+i, c+1) != physical(u+i, c+1)
+                           for i in range(D)) or any(
                     physical(t+i, c) != physical(u+i, c) for i in range(D+1))
                 physical_windows += 1
 
@@ -70,7 +76,7 @@ def check():
         assert 3*n+1 == 1 << (2*k+2) and n.bit_length()-1 == 2*k
         assert prefix(n, 0, 2*k+3) == (1 << (2*k+2)) - 1
         n = 4*n+1
-    return {"readout_windows": windows, "independent_exteriors": independent_exteriors,
+    return {"readout_windows": windows, "masked_signatures": masked_windows, "independent_exteriors": independent_exteriors,
             "positive_integer_seeds": 1023, "parity_shift_pairs": comparisons,
             "largest_observed_disagreement_age": largest, "saturated_comparisons": sharp,
             "singleton_pair_windows": physical_windows, "alternating_extremal_seeds": 128, "release": "4.33.1", "root_proved": False}

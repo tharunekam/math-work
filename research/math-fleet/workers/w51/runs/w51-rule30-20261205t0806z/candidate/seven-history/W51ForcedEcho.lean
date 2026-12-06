@@ -96,6 +96,82 @@ theorem singleton_pair (s : Nat → Int → Bool) (update : W51.SevenHistory.Evo
     exact decide_eq_false (by omega)
   simpa using pair_defect (cut s update (c:Int)) c on outside T U later
 
+/-- Only driver readings exposed by a white boundary can affect the
+first western prefix. For the singleton center, this is the masking
+used in desenyon's upstream R1 lemma maskedDefect. -/
+theorem masked_readout {w v X Y} (ex : Evolves w X) (ey : Evolves v Y) (T U D : Nat)
+    (input : ∀ i, i<D → X (T+i) 0=false → w (T+i)=v (U+i))
+    (output : ∀ i, i≤D → X (T+i) 0=Y (U+i) 0) :
+    ∀ j, j≤D → X T j=Y U j := by
+  have effective {d Z} (e : Evolves d Z) : Evolves (fun t => Z t 0 || d t) Z := by
+    refine ⟨?_,e.2⟩
+    intro t
+    rw [e.1]
+    cases Z t 0 <;> rfl
+  refine finite_readout (effective ex) (effective ey) T U D ?_ output
+  intro i hi
+  change (X (T+i) 0 || w (T+i))=(Y (U+i) 0 || v (U+i))
+  rw [←output i (by omega)]
+  cases atBoundary : X (T+i) 0 with
+  | true => rfl
+  | false => rw [input i hi atBoundary]
+
+private theorem left_geometry (s : Nat → Int → Bool) (update : W51.SevenHistory.Evolves s)
+    (start : ∀ x, s 0 x=decide (x=0)) (t : Nat) :
+    s t (-(t:Int))=true ∧ ∀ x, x < -(t:Int) → s t x=false := by
+  induction t with
+  | zero =>
+    constructor
+    · simpa using start 0
+    · intro x hx
+      rw [start]
+      exact decide_eq_false (by omega)
+  | succ t ih =>
+    constructor
+    · rw [update,ih.2 _ (by omega),ih.2 _ (by omega),
+        show -((t+1:Nat):Int)+1=-(t:Int) by omega,ih.1]
+      rfl
+    · intro x hx
+      rw [update,ih.2 _ (by omega),ih.2 _ (by omega),ih.2 _ (by omega)]
+      rfl
+
+/-- At an arbitrary integral location c, only eastern observations at
+white central phases are needed. The radius |c+U| covers both a tip
+west of c and a later observation whose left edge has yet to arrive.
+The case c=0 is precisely the bound in upstream R1 maskedDefect. -/
+theorem singleton_masked_pair (s : Nat → Int → Bool) (update : W51.SevenHistory.Evolves s)
+    (start : ∀ x, s 0 x=decide (x=0)) (c : Int) (T U : Nat) (later : T<U) :
+    (∃ i, i<(c+(U:Int)).natAbs ∧ s (T+i) c=false ∧ s (T+i) (c+1)≠s (U+i) (c+1)) ∨
+      ∃ i, i≤(c+(U:Int)).natAbs ∧ s (T+i) c≠s (U+i) c := by
+  let D := (c+(U:Int)).natAbs
+  by_cases inside : 0≤c+(U:Int)
+  · have right : (D:Int)=c+(U:Int) := Int.natAbs_of_nonneg inside
+    classical
+    apply Classical.byContradiction
+    intro no
+    have input (i : Nat) (hi : i<D) (off : s (T+i) c=false) :
+        s (T+i) (c+1)=s (U+i) (c+1) :=
+      Classical.byContradiction (fun bad => no (Or.inl ⟨i,hi,off,bad⟩))
+    have output (i : Nat) (hi : i≤D) : s (T+i) c=s (U+i) c :=
+      Classical.byContradiction (fun bad => no (Or.inr ⟨i,hi,bad⟩))
+    have inp (i : Nat) (hi : i<D) (off : s (T+i) (c-((0:Nat):Int))=false) :=
+      input i hi (by simpa using off)
+    have out (i : Nat) (hi : i≤D) :
+        s (T+i) (c-((0:Nat):Int))=s (U+i) (c-((0:Nat):Int)) := by
+      simpa using output i hi
+    have tip := masked_readout (cut s update c) (cut s update c) T U D inp out D (Nat.le_refl _)
+    change s T (c-(D:Int))=s U (c-(D:Int)) at tip
+    rw [show c-(D:Int)=-(U:Int) by omega,
+      (left_geometry s update start T).2 _ (by omega),(left_geometry s update start U).1] at tip
+    exact Bool.noConfusion tip
+  · have west : (D:Int)=-(c+(U:Int)) := Int.ofNat_natAbs_of_nonpos (by omega)
+    have atEdge : c=-((U+D:Nat):Int) := by omega
+    refine Or.inr ⟨D,Nat.le_refl _,?_⟩
+    have white := (left_geometry s update start (T+D)).2 c (by omega)
+    have black : s (U+D) c=true := by rw [atEdge]; exact (left_geometry s update start (U+D)).1
+    rw [white,black]
+    decide
+
 /-- For a positive finite seed, two parity windows starting at T<U
 disagree by relative tick log₂(n)+U. -/
 theorem integer_defect (n T U : Nat) (positive : 0<n) (later : T<U) :
@@ -156,6 +232,8 @@ theorem sharp_at_one (k : Nat) :
 #print axioms advancing_edge
 #print axioms pair_defect
 #print axioms singleton_pair
+#print axioms masked_readout
+#print axioms singleton_masked_pair
 #print axioms integer_defect
 #print axioms sharp_at_one
 end W51.PairEcho
