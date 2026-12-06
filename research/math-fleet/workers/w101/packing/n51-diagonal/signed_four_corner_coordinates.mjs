@@ -10,10 +10,36 @@ export function fourCornerSearch(side,K,hrows,vrows,opt){
     throw Error("Empty-board mode expects one unrestricted coordinate search");
   // Fixed coordinates break transpose symmetry unless the fixed layout is
   // transformed as well. Keeping both largest-tile orientations is exact.
-  const fixedGeometry=fromEmpty && Boolean(opt.fixed?.length);
+  const preferred = opt.preferred ?? [];
+  if(preferred.length && (!fromEmpty || opt.fixed?.length || !Number.isInteger(opt.maxMoved) || opt.maxMoved<0))
+    throw Error("Preferred-coordinate radius expects a fresh board and a nonnegative radius");
+  const fixedGeometry=fromEmpty && Boolean(opt.fixed?.length || preferred.length);
   const n=K.length,full=(1<<n)-1,square=(1n<<BigInt(side))-1n;
   const bitIndex=x=>31-Math.clz32(x), columnBits=Array.from({length:side+1},(_,i)=>1n<<BigInt(i));
   const masks=Array.from({length:side+1},(_,x)=>Array.from({length:K.at(-1)+2},(_,w)=>((1n<<BigInt(w))-1n)<<BigInt(x)));
+  const preferredRows=preferred.map(([k,x,y,w,h])=>{
+    const j=K.indexOf(k);
+    if(j<0 || Math.min(w,h)!==k || Math.max(w,h)!==k+1 || x<0 || y<0 || x+w>side || y+h>side)
+      throw Error("Invalid preferred coordinate");
+    return {j,x,y,w,h,bit:1<<j};
+  });
+  if(new Set(preferredRows.map(t=>t.j)).size!==preferredRows.length)throw Error("Repeated preference");
+  const moveCache=new Map();
+  function moves(j,x,y,w,h){
+    const key=(((j*side+x)*side+y)*2)+(w>K[j]);
+    let mask=moveCache.get(key);if(mask!==undefined)return mask;
+    mask=0;
+    for(const t of preferredRows){
+      const moved=t.j===j ? (x!==t.x||y!==t.y||w!==t.w||h!==t.h) :
+        (x<t.x+t.w&&t.x<x+w&&y<t.y+t.h&&t.y<y+h);
+      if(moved)mask|=t.bit;
+    }
+    moveCache.set(key,mask);return mask;
+  }
+  function overRadius(mask){
+    for(let i=0;i<opt.maxMoved&&mask;i++)mask&=mask-1;
+    return mask!==0;
+  }
   let state=opt.seed>>>0;function rand(){state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;}
   const stats={draws:0,compatible:0,exhausted:0,limited:0,nodes:0,cutFails:0,stripeFails:0,cornerFails:0,minRemaining:n};
   let witness=null,near=null,projections=new Map(),traces=new Map();
@@ -96,7 +122,7 @@ export function fourCornerSearch(side,K,hrows,vrows,opt){
       }}
     if(!L.length||!R.length||!T.length)continue;
     let work=0,cut=false;
-    function dfs(rem,le,ri,to,ax,ay){
+    function dfs(rem,le,ri,to,ax,ay,displaced=0){
       if(++work>opt.cap){cut=true;return false;}
       stats.nodes++;stats.minRemaining=Math.min(stats.minRemaining,n-placed.length);
       if(!rem){witness=placed.map(t=>t.slice());return true;}
@@ -174,6 +200,7 @@ export function fourCornerSearch(side,K,hrows,vrows,opt){
                   const k=K[j],w=k+f,h=k+1-f,x=dx===1?xx:xx-w+1,yy=dy===1?y:y-h+1;
                   const bit=1<<j;
                   if(!(bm[yy===0?1+(w>k):0]&bit) || !(lm[x===0?1+(h>k):0]&bit) || !(rm[x+w===side?1+(h>k):0]&bit) || !(tm[yy+h===side?1+(w>k):0]&bit))continue;
+                  if(preferredRows.length&&overRadius(displaced|moves(j,x,yy,w,h)))continue;
                   opts.push([j,x,yy,w,h]);
                 }
               }
@@ -194,7 +221,7 @@ export function fourCornerSearch(side,K,hrows,vrows,opt){
         const er=filter(ri,bit,vl,x+w===side);if(!er.length)continue;
         const et=filter(to,bit,hl,y+h===side);if(!et.length)continue;
         placed.push([k,x,y,w,h]);toggle(x,y,w,h);const s=stripe(k,x,y,w,h);
-        markColor(j,x,y,h,1);if(dfs(rem^bit,el,er,et,ax+s[0],ay+s[1]))return true;markColor(j,x,y,h,-1);
+        markColor(j,x,y,h,1);if(dfs(rem^bit,el,er,et,ax+s[0],ay+s[1],preferredRows.length?displaced|moves(j,x,y,w,h):0))return true;markColor(j,x,y,h,-1);
         toggle(x,y,w,h);placed.pop();if(cut)break;
       }
       return false;
