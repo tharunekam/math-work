@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "New 4-crossing theorem: for each fixed quotient-edge slice, conditioning on actual previous columns preserves row independence. Exact positive bit minima for 0,1,2 prior slice coordinates are 127/448,4/33,2/23; after 3 some outcomes forced. Four-column safe factor <= product(1-2*a_j^2*(1-a_j)^2) - 288/484^4 = 0.8853597297706364. Uniform asymptotic deficit >=0.158830649514146. Next: couple distinct quotient-edge slices without unjustified independence, or seek structural obstruction to low-entropy constructions. The prior offline three-graph symmetry and quadratic syndrome-density lower bound are now integrated; their cross-fiber factors are not multiplied into this estimate. Root remains open.",
+  "next_work": "Weighted Gibbs tilt on nonpencil deviations improves the uniform normalized-edge entropy deficit to a certified 49/300 (0.1633333), with exact affine-bound intersection ~0.163563. Same tilted row law, not unweighted penalty multiplied into weighted count. Next: separate state-dependent weights or joint full-three-slice tilted partition function; seek structural obstruction to exceptional low-entropy constructions. Root remains open.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -303,7 +303,7 @@
       "status": "Hosted repair run 47620180796 observed completed success; artifact metadata in latest_verification_observation."
     }
   },
-  "public_observation": "2026-12-06: public exact root remains open; Brave context unavailable. W72 receipts 36121/36124 and solved-elsewhere API inaccessible in public read. No duplicate delivery or change to W99 exclusions or W120. Git transport DNS and local Lean unavailable.",
+  "public_observation": "2026-12-06: direct public problem page confirms exact root open; Brave context unavailable. W72 signed receipts 36121/36124 and solved-elsewhere endpoint inaccessible in web. No duplicate delivery or change to W99 exclusions or W120. Local Lean executable absent.",
   "anchor_suppression": {
     "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/ANCHOR_SUPPRESSION.md",
     "result": "For any H, deterministic lift makes every affine plane meeting H but not contained in H nonconstant in graph triangle parity. For compatible H every mixed split has r_s≤2 on H and sum of common-fiber products ≤2|H|; arbitrary H has single-fiber overlap rigidity.",
@@ -664,7 +664,7 @@
     "lean_status": "Seven candidates; queued pinned verification; full analytic/computational theorem not kernel formalized; no official root checker.",
     "prior_method": "Standard AM-GM and entropy subadditivity; prior exact local counts; no external originality claim."
   },
-  "latest_verification_observation": "2026-12-06: independently observed original run 47511497103 success (job 145647556588). Corrective collision-grid run 47620180796 success (job 145989266718, artifact 15982561991, sha256:cb11e5f63766b77504033c22b70e6f4fed99794a6c9c7c83dc101a1fe4332e33); suppression entropy run 47620121019 success (job 145989077718, artifact 15982420169, sha256:94b299817159d2d303ab01a77559b9d74b41d57fcce365b1b23e398ea25667d8); partition rank run 47616970077 success (job 145979209611, artifact 15980293255, sha256:bf74134a59620d168907042405604e2e31279c1097907b4111ed831b9e06f831). Only hosted job conclusion and artifact metadata independently inspected this turn, not declaration log. Runs 47630127120,47627440513,47639797018 queued at observation.",
+  "latest_verification_observation": "2026-12-06: independently rechecked original run 47511497103, job 145647556588 completed success. Runs 47639797018,47630127120,47627440513 and 47645173107 observed queued. Earlier recorded receipts preserved; no new declaration-level kernel claim.",
   "four_crossing": {
     "proof": "research/math-fleet/workers/w163/affine/four-crossing/FOUR_CROSSING.md",
     "proof_commit": "66d206b7726c21487b8f1a3070575b472cb8bb07",
@@ -707,5 +707,48 @@
     "proof_commit": "33898931393f00dbf285ea9b16e4e7c8d76dd467",
     "audit_commit": "1276ed823bb42a49e6c6bf6dd786656db812e258",
     "result": "Reconciled offline work: S3 symmetry of three switching classes in arbitrary dimension; nine exact conditional cross-matrix counts for |H|=4, maximum 14118 requires zero syndrome and homogeneous internal signs. Nonzero syndrome density >14/(9(k-2)^2) under no compatible k-set and ambient size assumption. Independent direct and IE audit 589824 matrices, 36864 systems. Conditional tensor not multiplied into four-crossing bound. No kernel proof or external claim."
+  },
+  "weighted_entropy": {
+    "proof": "research/math-fleet/workers/w163/affine/weighted-entropy/WEIGHTED_ENTROPY.md",
+    "proof_commit": "ce57a76e63851f32f3615391bdcb1dfaca978057",
+    "audit_commit": "e63fe9375fc7d3de2780ca77a15af9c94ff9ec3e",
+    "receipt_commit": "a29cbc0a9f0dfd5953b865d9d0ee2b2291dc99b9",
+    "lean_candidate_commit": "aadb8fa93930202240002a13a9b6289415fb1e9a",
+    "workflow_commit": "fd0962f37178ed3c98cf301d472299c6ffe4b525",
+    "hosted_run": 47645173107,
+    "hosted_status": "queued",
+    "result": "Use weighted local counts C*=sum 3^d4^(4-d) on the four nonpencil blocks; J*70^r<=127714^7*57^r. Tilted crossing factor F*<901/1000 from exact conditional marginals and fourth-column support. Gibbs inequality and uniform flag averaging give simultaneous weighted and unweighted affine entropy bounds. Split at delta=163/200; exact exponent comparisons show h<=p_H log2 7+3(B-p_H)*251/300. Deficit >=49/300 asymptotically, not a root solution.",
+    "audit": {
+      "anchoredAssignments": 2470629,
+      "admissibleProductChecks": 968547,
+      "conditionalTests": [
+        24696,
+        148176,
+        296352,
+        197568
+      ],
+      "weightedMinima": [
+        [
+          22797,
+          87538
+        ],
+        [
+          2592,
+          24102
+        ],
+        [
+          1296,
+          17289
+        ]
+      ],
+      "positiveSliceMin": [
+        162,
+        93066
+      ],
+      "minHalf": 6,
+      "independentAllGraphEnumerations": "Local separate 2^21 bit-mask enumeration reproduced weighted maxima for both syndrome representatives and exact tilted slice minima; remote block-first audit independent."
+    },
+    "lean_status": "Seven helper candidates; no local Lean; pinned run queued; no root checker or submission.",
+    "prior_method": "Gibbs relative entropy (nonnegative KL), prior quotient geometry and row mismatch; no external novelty claim."
   }
 }
