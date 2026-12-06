@@ -39,6 +39,12 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/lean-4.35.0-linux/bin/lean" --version | tee ge2-receipt/version.txt
+      - name: Reproduce the independent temporal and integer witnesses
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ge2/audit_gap_coding.py sponsor > ge2-receipt/gap-coding.json
+          python -c "import json; assert json.load(open('ge2-receipt/gap-coding.json')) == json.load(open('research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-ge2/guarded-witnesses.json'))"
       - name: Build the original period-two library target
         shell: bash
         run: |

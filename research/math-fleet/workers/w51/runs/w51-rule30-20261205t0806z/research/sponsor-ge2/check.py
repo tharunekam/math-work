@@ -44,7 +44,7 @@ elif sys.argv[1:] == ["refinements"]:
         path = "lean/Ruliology/CellularAutomata/" + module + ".lean"
         assert subprocess.check_output(["git","rev-parse",sponsor_sha+":"+path],cwd=sponsor,text=True).strip() == expected
     receipt["refinement_module_blobs"] = reference_blobs
-    targets = [folder / "W51SponsorGapCoding.lean"]
+    targets = [folder / "W51SponsorGapCoding.lean", folder / "W51SponsorGuardedWords.lean"]
 else:
     raise ValueError("unknown checking stage")
 for path in targets:
