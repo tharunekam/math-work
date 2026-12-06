@@ -1,0 +1,2499 @@
+﻿2026-12-06T02:10:36.7110304Z Current runner version: '2.338.2'
+2026-12-06T02:10:36.7135354Z ##[group]Runner Image Provisioner
+2026-12-06T02:10:36.7136231Z Hosted Compute Agent
+2026-12-06T02:10:36.7137177Z Version: 20261111.635
+2026-12-06T02:10:36.7137824Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T02:10:36.7138635Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T02:10:36.7139339Z Worker ID: {165c7b73-47df-491c-b928-20aca0f9a28a}
+2026-12-06T02:10:36.7140043Z Region: westus
+2026-12-06T02:10:36.7140636Z Cloud: Azure
+2026-12-06T02:10:36.7141238Z ##[endgroup]
+2026-12-06T02:10:36.7142770Z ##[group]Operating System
+2026-12-06T02:10:36.7143450Z Ubuntu
+2026-12-06T02:10:36.7143981Z 26.04.1
+2026-12-06T02:10:36.7144908Z LTS
+2026-12-06T02:10:36.7145488Z ##[endgroup]
+2026-12-06T02:10:36.7146026Z ##[group]Runner Image
+2026-12-06T02:10:36.7147056Z Image: ubuntu-26.04
+2026-12-06T02:10:36.7147648Z Version: 20261129.15.1
+2026-12-06T02:10:36.7149030Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T02:10:36.7150595Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T02:10:36.7151649Z ##[endgroup]
+2026-12-06T02:10:36.7152844Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T02:10:36.7155068Z Actions: read
+2026-12-06T02:10:36.7155768Z Contents: read
+2026-12-06T02:10:36.7156585Z Metadata: read
+2026-12-06T02:10:36.7157167Z ##[endgroup]
+2026-12-06T02:10:36.7159580Z Secret source: Actions
+2026-12-06T02:10:36.7160663Z Cache mode: write
+2026-12-06T02:10:36.7161421Z Prepare workflow directory
+2026-12-06T02:10:36.7508252Z Prepare all required actions
+2026-12-06T02:10:36.7579800Z Getting action download info
+2026-12-06T02:10:37.0759656Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T02:10:37.1650216Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T02:10:37.3663393Z Complete job name: verify
+2026-12-06T02:10:37.4567004Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:10:37.4568141Z with:
+2026-12-06T02:10:37.4568575Z   path: research
+2026-12-06T02:10:37.4569049Z   persist-credentials: false
+2026-12-06T02:10:37.4569585Z   sparse-checkout-cone-mode: false
+2026-12-06T02:10:37.4570709Z   sparse-checkout: /research/math-fleet/workers/w103-field-square/
+/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+
+2026-12-06T02:10:37.4571942Z   repository: tharunekam/math-work
+2026-12-06T02:10:37.4575467Z   token: ***
+2026-12-06T02:10:37.4575905Z   ssh-strict: true
+2026-12-06T02:10:37.4576491Z   ssh-user: git
+2026-12-06T02:10:37.4576935Z   clean: true
+2026-12-06T02:10:37.4577353Z   fetch-depth: 1
+2026-12-06T02:10:37.4577792Z   fetch-tags: false
+2026-12-06T02:10:37.4578236Z   show-progress: true
+2026-12-06T02:10:37.4578687Z   lfs: false
+2026-12-06T02:10:37.4579096Z   submodules: false
+2026-12-06T02:10:37.4579558Z   set-safe-directory: true
+2026-12-06T02:10:37.4580101Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:10:37.4580894Z ##[endgroup]
+2026-12-06T02:10:37.7251168Z Syncing repository: tharunekam/math-work
+2026-12-06T02:10:37.7253137Z ##[group]Getting Git version info
+2026-12-06T02:10:37.7254162Z Working directory is '/home/runner/work/math-work/math-work/research'
+2026-12-06T02:10:37.7255475Z [command]/usr/bin/git version
+2026-12-06T02:10:37.7283435Z git version 2.56.1
+2026-12-06T02:10:37.7304819Z ##[endgroup]
+2026-12-06T02:10:37.7318839Z Temporarily overriding HOME='/home/runner/work/_temp/935a2ef7-54a1-463e-9bf2-b4132c642a6e' before making global git config changes
+2026-12-06T02:10:37.7323615Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:10:37.7325787Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/research
+2026-12-06T02:10:37.7386533Z ##[group]Initializing the repository
+2026-12-06T02:10:37.7391378Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/research
+2026-12-06T02:10:37.7507806Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T02:10:37.7509521Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T02:10:37.7510713Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T02:10:37.7511672Z hint: call:
+2026-12-06T02:10:37.7512255Z hint:
+2026-12-06T02:10:37.7512956Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T02:10:37.7513789Z hint:
+2026-12-06T02:10:37.7514548Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T02:10:37.7515723Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T02:10:37.7516899Z hint:
+2026-12-06T02:10:37.7517473Z hint: 	git branch -m <name>
+2026-12-06T02:10:37.7518107Z hint:
+2026-12-06T02:10:37.7518870Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T02:10:37.7523190Z Initialized empty Git repository in /home/runner/work/math-work/math-work/research/.git/
+2026-12-06T02:10:37.7535344Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T02:10:37.7585652Z ##[endgroup]
+2026-12-06T02:10:37.7587025Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:10:37.7589457Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T02:10:37.7620446Z ##[endgroup]
+2026-12-06T02:10:37.7621305Z ##[group]Setting up auth
+2026-12-06T02:10:37.7626980Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:10:37.7661488Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:10:37.8120564Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:10:37.8168064Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:10:37.8459116Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:10:37.8494006Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:10:37.8768386Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T02:10:37.8806947Z ##[endgroup]
+2026-12-06T02:10:37.8808576Z ##[group]Fetching the repository
+2026-12-06T02:10:37.8820903Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +438dbb002c2c4412e7c759fbd80354403ece8d64:refs/remotes/origin/verification/w103-prime-power-square
+2026-12-06T02:10:38.2768556Z From https://github.com/tharunekam/math-work
+2026-12-06T02:10:38.2771676Z  * [new ref]         438dbb002c2c4412e7c759fbd80354403ece8d64 -> origin/verification/w103-prime-power-square
+2026-12-06T02:10:38.2777389Z ##[endgroup]
+2026-12-06T02:10:38.2779495Z ##[group]Determining the checkout info
+2026-12-06T02:10:38.2781706Z ##[endgroup]
+2026-12-06T02:10:38.2783844Z ##[group]Setting up sparse checkout
+2026-12-06T02:10:38.2785450Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-06T02:10:38.2813946Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-06T02:10:38.2837294Z .git/info/sparse-checkout
+2026-12-06T02:10:38.2845391Z ##[endgroup]
+2026-12-06T02:10:38.2847715Z ##[group]Checking out the ref
+2026-12-06T02:10:38.2858513Z [command]/usr/bin/git checkout --progress --force -B verification/w103-prime-power-square refs/remotes/origin/verification/w103-prime-power-square
+2026-12-06T02:10:38.5838963Z Switched to a new branch 'verification/w103-prime-power-square'
+2026-12-06T02:10:38.5843429Z branch 'verification/w103-prime-power-square' set up to track 'origin/verification/w103-prime-power-square'.
+2026-12-06T02:10:38.5850993Z ##[endgroup]
+2026-12-06T02:10:38.5899989Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T02:10:38.5932063Z 438dbb002c2c4412e7c759fbd80354403ece8d64
+2026-12-06T02:10:38.5942107Z ##[group]Removing auth
+2026-12-06T02:10:38.5945705Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:10:38.5979720Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:10:38.6264953Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:10:38.6292589Z http.https://github.com/.extraheader
+2026-12-06T02:10:38.6305911Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:10:38.6352327Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:10:38.6647474Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:10:38.6682136Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:10:38.6964746Z ##[endgroup]
+2026-12-06T02:10:38.7474483Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:10:38.7476130Z with:
+2026-12-06T02:10:38.7477271Z   repository: leanprover-community/mathlib4
+2026-12-06T02:10:38.7478662Z   ref: 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:10:38.7479959Z   path: mathlib
+2026-12-06T02:10:38.7480917Z   persist-credentials: false
+2026-12-06T02:10:38.7490463Z   token: ***
+2026-12-06T02:10:38.7491380Z   ssh-strict: true
+2026-12-06T02:10:38.7492308Z   ssh-user: git
+2026-12-06T02:10:38.7493248Z   clean: true
+2026-12-06T02:10:38.7494234Z   sparse-checkout-cone-mode: true
+2026-12-06T02:10:38.7495379Z   fetch-depth: 1
+2026-12-06T02:10:38.7496562Z   fetch-tags: false
+2026-12-06T02:10:38.7497537Z   show-progress: true
+2026-12-06T02:10:38.7498495Z   lfs: false
+2026-12-06T02:10:38.7499365Z   submodules: false
+2026-12-06T02:10:38.7500339Z   set-safe-directory: true
+2026-12-06T02:10:38.7501446Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:10:38.7502641Z ##[endgroup]
+2026-12-06T02:10:38.8398132Z Syncing repository: leanprover-community/mathlib4
+2026-12-06T02:10:38.8404074Z ##[group]Getting Git version info
+2026-12-06T02:10:38.8405766Z Working directory is '/home/runner/work/math-work/math-work/mathlib'
+2026-12-06T02:10:38.8441177Z [command]/usr/bin/git version
+2026-12-06T02:10:38.8480840Z git version 2.56.1
+2026-12-06T02:10:38.8502744Z ##[endgroup]
+2026-12-06T02:10:38.8520153Z Temporarily overriding HOME='/home/runner/work/_temp/dc477403-8bf8-4d50-88f2-a2a7b2c35426' before making global git config changes
+2026-12-06T02:10:38.8524903Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:10:38.8528740Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/mathlib
+2026-12-06T02:10:38.8562702Z ##[group]Initializing the repository
+2026-12-06T02:10:38.8567312Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/mathlib
+2026-12-06T02:10:38.8610768Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T02:10:38.8613795Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T02:10:38.8617781Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T02:10:38.8620702Z hint: call:
+2026-12-06T02:10:38.8622191Z hint:
+2026-12-06T02:10:38.8624067Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T02:10:38.8626512Z hint:
+2026-12-06T02:10:38.8628597Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T02:10:38.8632384Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T02:10:38.8634105Z hint:
+2026-12-06T02:10:38.8634980Z hint: 	git branch -m <name>
+2026-12-06T02:10:38.8635996Z hint:
+2026-12-06T02:10:38.8637793Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T02:10:38.8641474Z Initialized empty Git repository in /home/runner/work/math-work/math-work/mathlib/.git/
+2026-12-06T02:10:38.8645386Z [command]/usr/bin/git remote add origin https://github.com/leanprover-community/mathlib4
+2026-12-06T02:10:38.8694502Z ##[endgroup]
+2026-12-06T02:10:38.8697579Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:10:38.8700044Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T02:10:38.8732391Z ##[endgroup]
+2026-12-06T02:10:38.8734958Z ##[group]Setting up auth
+2026-12-06T02:10:38.8739416Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:10:38.8775891Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:10:38.9051268Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:10:38.9088239Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:10:38.9360025Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:10:38.9395637Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:10:38.9671739Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T02:10:38.9711290Z ##[endgroup]
+2026-12-06T02:10:38.9719746Z ##[group]Fetching the repository
+2026-12-06T02:10:38.9722475Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:10:46.3678006Z From https://github.com/leanprover-community/mathlib4
+2026-12-06T02:10:46.3679073Z  * branch            0df444a360eaa60ab8c11dca51a86af692955474 -> FETCH_HEAD
+2026-12-06T02:10:46.3687787Z ##[endgroup]
+2026-12-06T02:10:46.3688711Z ##[group]Determining the checkout info
+2026-12-06T02:10:46.3689665Z ##[endgroup]
+2026-12-06T02:10:46.3709037Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T02:10:46.3743140Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T02:10:46.3774870Z ##[group]Checking out the ref
+2026-12-06T02:10:46.3796051Z [command]/usr/bin/git checkout --progress --force 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:10:47.1008062Z Note: switching to '0df444a360eaa60ab8c11dca51a86af692955474'.
+2026-12-06T02:10:47.1008546Z 
+2026-12-06T02:10:47.1008807Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T02:10:47.1009422Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T02:10:47.1010000Z state without impacting any branches by switching back to a branch.
+2026-12-06T02:10:47.1010592Z 
+2026-12-06T02:10:47.1011039Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T02:10:47.1011637Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T02:10:47.1012113Z 
+2026-12-06T02:10:47.1012636Z   git switch -c <new-branch-name>
+2026-12-06T02:10:47.1012959Z 
+2026-12-06T02:10:47.1013144Z Or undo this operation with:
+2026-12-06T02:10:47.1013441Z 
+2026-12-06T02:10:47.1013582Z   git switch -
+2026-12-06T02:10:47.1013864Z 
+2026-12-06T02:10:47.1014230Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T02:10:47.1014802Z 
+2026-12-06T02:10:47.1015526Z HEAD is now at 0df444a chore: bump toolchain to v4.33.1
+2026-12-06T02:10:47.1028572Z ##[endgroup]
+2026-12-06T02:10:47.1070650Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T02:10:47.1094536Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T02:10:47.1104085Z ##[group]Removing auth
+2026-12-06T02:10:47.1108561Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:10:47.1144046Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:10:47.1429269Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:10:47.1452364Z http.https://github.com/.extraheader
+2026-12-06T02:10:47.1459866Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:10:47.1491318Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:10:47.1783614Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:10:47.1815978Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:10:47.2108995Z ##[endgroup]
+2026-12-06T02:10:47.2272700Z ##[group]Run set -euo pipefail
+2026-12-06T02:10:47.2273117Z [36;1mset -euo pipefail[0m
+2026-12-06T02:10:47.2273601Z [36;1minstaller=research/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-06T02:10:47.2274379Z [36;1mprintf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -[0m
+2026-12-06T02:10:47.2275035Z [36;1msh "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-06T02:10:47.2275450Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-06T02:10:47.2312116Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:10:47.2312402Z ##[endgroup]
+2026-12-06T02:10:47.2416084Z research/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-06T02:10:47.2590120Z info: downloading installer
+2026-12-06T02:10:47.4839704Z ##[group]Run set -euo pipefail
+2026-12-06T02:10:47.4840045Z [36;1mset -euo pipefail[0m
+2026-12-06T02:10:47.4840643Z [36;1mpython3 -I research/research/math-fleet/workers/w103-field-square/check.py "$PWD/research" "$PWD/mathlib" "$PWD/receipt"[0m
+2026-12-06T02:10:47.4876455Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:10:47.4876733Z env:
+2026-12-06T02:10:47.4879195Z   GH_TOKEN: ***
+2026-12-06T02:10:47.4879422Z ##[endgroup]
+2026-12-06T02:12:59.6508495Z {
+2026-12-06T02:12:59.6508858Z   "verification": "accepted",
+2026-12-06T02:12:59.6509310Z   "theorems": {
+2026-12-06T02:12:59.6509726Z     "Ramsey552.FiniteFieldPolarity.at_order": [
+2026-12-06T02:12:59.6510287Z       "Classical.choice",
+2026-12-06T02:12:59.6510729Z       "Quot.sound",
+2026-12-06T02:12:59.6511038Z       "propext"
+2026-12-06T02:12:59.6511261Z     ],
+2026-12-06T02:12:59.6511524Z     "Ramsey552.FiniteFieldPolarity.square": [
+2026-12-06T02:12:59.6511877Z       "Classical.choice",
+2026-12-06T02:12:59.6512197Z       "Quot.sound",
+2026-12-06T02:12:59.6512430Z       "propext"
+2026-12-06T02:12:59.6512656Z     ],
+2026-12-06T02:12:59.6512949Z     "Ramsey552.FiniteFieldPolarity.prime_power_square": [
+2026-12-06T02:12:59.6513343Z       "Classical.choice",
+2026-12-06T02:12:59.6513598Z       "Quot.sound",
+2026-12-06T02:12:59.6513830Z       "propext"
+2026-12-06T02:12:59.6514045Z     ]
+2026-12-06T02:12:59.6514245Z   },
+2026-12-06T02:12:59.6514470Z   "dependency_modules": 76
+2026-12-06T02:12:59.6514733Z }
+2026-12-06T02:12:59.6621398Z ##[group]Run python3 - <<'PY'
+2026-12-06T02:12:59.6621741Z [36;1mpython3 - <<'PY'[0m
+2026-12-06T02:12:59.6621985Z [36;1mimport json[0m
+2026-12-06T02:12:59.6622228Z [36;1mfrom pathlib import Path[0m
+2026-12-06T02:12:59.6622686Z [36;1mroot = Path("receipt")[0m
+2026-12-06T02:12:59.6623016Z [36;1mroot.mkdir(exist_ok=True)[0m
+2026-12-06T02:12:59.6623313Z [36;1mfor path in sorted(root.rglob("*")):[0m
+2026-12-06T02:12:59.6624055Z [36;1m    if path.is_file() and (path.suffix in (".txt", ".log", ".stdout", ".stderr") or path.name in ("verification.json", "verdict.json", "checks.json", "kernel.json", "symmetry.json")):[0m
+2026-12-06T02:12:59.6624867Z [36;1m        print("BEGIN RAW NATIVE FILE " + str(path), flush=True)[0m
+2026-12-06T02:12:59.6625298Z [36;1m        print(path.read_text(errors="replace"), flush=True)[0m
+2026-12-06T02:12:59.6625709Z [36;1m        print("END RAW NATIVE FILE " + str(path), flush=True)[0m
+2026-12-06T02:12:59.6626514Z [36;1mrecovery = Path("research/research/math-fleet/workers/w103-field-square/runner-recovery.json")[0m
+2026-12-06T02:12:59.6627276Z [36;1m(root / "runner-recovery.json").write_bytes(recovery.read_bytes())[0m
+2026-12-06T02:12:59.6627665Z [36;1mPY[0m
+2026-12-06T02:12:59.6661225Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:12:59.6661493Z ##[endgroup]
+2026-12-06T02:12:59.6931666Z BEGIN RAW NATIVE FILE receipt/logs/ApexAmbient.txt
+2026-12-06T02:12:59.6932685Z 'Ramsey552.ApexAmbient.block_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6933905Z 'Ramsey552.ApexAmbient.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6934663Z 
+2026-12-06T02:12:59.6934900Z END RAW NATIVE FILE receipt/logs/ApexAmbient.txt
+2026-12-06T02:12:59.6935525Z BEGIN RAW NATIVE FILE receipt/logs/ApexDegree.txt
+2026-12-06T02:12:59.6936615Z 'Ramsey552.ApexDegree.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6937304Z 
+2026-12-06T02:12:59.6937561Z END RAW NATIVE FILE receipt/logs/ApexDegree.txt
+2026-12-06T02:12:59.6938257Z BEGIN RAW NATIVE FILE receipt/logs/ApexEndpointNeighbors.txt
+2026-12-06T02:12:59.6939230Z 'Ramsey552.ApexEndpointNeighbors.minimum' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.6939915Z 
+2026-12-06T02:12:59.6940201Z END RAW NATIVE FILE receipt/logs/ApexEndpointNeighbors.txt
+2026-12-06T02:12:59.6940923Z BEGIN RAW NATIVE FILE receipt/logs/ApexEndpointOrder.txt
+2026-12-06T02:12:59.6941905Z 'Ramsey552.ApexEndpointOrder.at_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6943234Z 'Ramsey552.ApexEndpointOrder.excludes_blue_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6944587Z 'Ramsey552.ApexEndpointOrder.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6945315Z 
+2026-12-06T02:12:59.6945583Z END RAW NATIVE FILE receipt/logs/ApexEndpointOrder.txt
+2026-12-06T02:12:59.6946445Z BEGIN RAW NATIVE FILE receipt/logs/ApexExtremal.txt
+2026-12-06T02:12:59.6947374Z 'Ramsey552.ApexExtremal.even_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6948601Z 'Ramsey552.ApexExtremal.degree_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6949867Z 'Ramsey552.ApexExtremal.maximum_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6951144Z 'Ramsey552.ApexExtremal.exact_directed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6951878Z 
+2026-12-06T02:12:59.6952117Z END RAW NATIVE FILE receipt/logs/ApexExtremal.txt
+2026-12-06T02:12:59.6952756Z BEGIN RAW NATIVE FILE receipt/logs/ApexMinimum.txt
+2026-12-06T02:12:59.6953681Z 'Ramsey552.ApexMinimum.directed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6954861Z 'Ramsey552.ApexMinimum.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6956589Z 'Ramsey552.ApexMinimum.forces_low_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6957395Z 
+2026-12-06T02:12:59.6957630Z END RAW NATIVE FILE receipt/logs/ApexMinimum.txt
+2026-12-06T02:12:59.6958253Z BEGIN RAW NATIVE FILE receipt/logs/ApexOrders.txt
+2026-12-06T02:12:59.6959442Z 'Ramsey552.ApexOrders.full_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6960735Z 'Ramsey552.ApexOrders.consecutive_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6961587Z 
+2026-12-06T02:12:59.6961810Z END RAW NATIVE FILE receipt/logs/ApexOrders.txt
+2026-12-06T02:12:59.6962420Z BEGIN RAW NATIVE FILE receipt/logs/ApexPorts.txt
+2026-12-06T02:12:59.6963172Z 'Ramsey552.ApexPorts.adjacent' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.6964100Z 'Ramsey552.ApexPorts.donor_inj' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.6965040Z 'Ramsey552.ApexPorts.source_inj' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.6965964Z 'Ramsey552.ApexPorts.no_back' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.6966807Z 
+2026-12-06T02:12:59.6967044Z END RAW NATIVE FILE receipt/logs/ApexPorts.txt
+2026-12-06T02:12:59.6967666Z BEGIN RAW NATIVE FILE receipt/logs/ApexSystem.txt
+2026-12-06T02:12:59.6968596Z 'Ramsey552.ApexSystem.from_matchings' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6969324Z 
+2026-12-06T02:12:59.6969547Z END RAW NATIVE FILE receipt/logs/ApexSystem.txt
+2026-12-06T02:12:59.6970189Z BEGIN RAW NATIVE FILE receipt/logs/CanonicalCount.txt
+2026-12-06T02:12:59.6971056Z 'Ramsey552.CanonicalCount.canonicalCode' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.6972191Z 'Ramsey552.CanonicalCount.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6972885Z 
+2026-12-06T02:12:59.6973128Z END RAW NATIVE FILE receipt/logs/CanonicalCount.txt
+2026-12-06T02:12:59.6973816Z BEGIN RAW NATIVE FILE receipt/logs/CountInvariance.txt
+2026-12-06T02:12:59.6974824Z 'Ramsey552.CountInvariance.enumerationSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6976201Z 'Ramsey552.CountInvariance.labelInvariant' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.6977629Z 'Ramsey552.CountInvariance.countInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6978423Z 
+2026-12-06T02:12:59.6978687Z END RAW NATIVE FILE receipt/logs/CountInvariance.txt
+2026-12-06T02:12:59.6979358Z BEGIN RAW NATIVE FILE receipt/logs/CountIsomorphism.txt
+2026-12-06T02:12:59.6980381Z 'Ramsey552.CountIsomorphism.lengthInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6981543Z 'Ramsey552.CountIsomorphism.mappedWalk' does not depend on any axioms
+2026-12-06T02:12:59.6982699Z 'Ramsey552.CountIsomorphism.oddIsomorphism' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6983490Z 
+2026-12-06T02:12:59.6983744Z END RAW NATIVE FILE receipt/logs/CountIsomorphism.txt
+2026-12-06T02:12:59.6984419Z BEGIN RAW NATIVE FILE receipt/logs/CutIncidence.txt
+2026-12-06T02:12:59.6985387Z 'Ramsey552.CutIncidence.graphExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6986843Z 'Ramsey552.CutIncidence.graphCutBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6988015Z 'Ramsey552.CutIncidence.graphRectangleFree' does not depend on any axioms
+2026-12-06T02:12:59.6989228Z 'Ramsey552.CutIncidence.neighborhoodExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6990587Z 'Ramsey552.CutIncidence.edgeQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6991844Z 'Ramsey552.CutIncidence.secondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6992584Z 
+2026-12-06T02:12:59.6992823Z END RAW NATIVE FILE receipt/logs/CutIncidence.txt
+2026-12-06T02:12:59.6993568Z BEGIN RAW NATIVE FILE receipt/logs/CycleCopies.txt
+2026-12-06T02:12:59.6994718Z 'Ramsey552.CycleCopies.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6995431Z 
+2026-12-06T02:12:59.6995669Z END RAW NATIVE FILE receipt/logs/CycleCopies.txt
+2026-12-06T02:12:59.6996494Z BEGIN RAW NATIVE FILE receipt/logs/CycleTransport.txt
+2026-12-06T02:12:59.6997805Z 'Ramsey552.CycleTransport.all_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.6999230Z 'Ramsey552.CycleTransport.period_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7000563Z 'Ramsey552.CycleTransport.period_from_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7001859Z 'Ramsey552.CycleTransport.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7002569Z 
+2026-12-06T02:12:59.7002811Z END RAW NATIVE FILE receipt/logs/CycleTransport.txt
+2026-12-06T02:12:59.7003438Z BEGIN RAW NATIVE FILE receipt/logs/CyclicDegree.txt
+2026-12-06T02:12:59.7004361Z 'Ramsey552.CyclicDegree.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7005067Z 
+2026-12-06T02:12:59.7005298Z END RAW NATIVE FILE receipt/logs/CyclicDegree.txt
+2026-12-06T02:12:59.7005898Z BEGIN RAW NATIVE FILE receipt/logs/CyclicRuler.txt
+2026-12-06T02:12:59.7006882Z 'Ramsey552.CyclicRuler.rectangle_sums' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7007872Z 'Ramsey552.CyclicRuler.rectangle' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7008789Z 'Ramsey552.CyclicRuler.graph' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7009723Z 'Ramsey552.CyclicRuler.left_neighbors' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7010722Z 'Ramsey552.CyclicRuler.right_neighbors' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7011324Z 
+2026-12-06T02:12:59.7011568Z END RAW NATIVE FILE receipt/logs/CyclicRuler.txt
+2026-12-06T02:12:59.7012190Z BEGIN RAW NATIVE FILE receipt/logs/EdgePentagons.txt
+2026-12-06T02:12:59.7012966Z 'Ramsey552.EdgePentagons.opposite_unique' does not depend on any axioms
+2026-12-06T02:12:59.7013852Z 'Ramsey552.EdgePentagons.distinct_paths' does not depend on any axioms
+2026-12-06T02:12:59.7014748Z 'Ramsey552.EdgePentagons.opposite_nonadjacent' does not depend on any axioms
+2026-12-06T02:12:59.7015861Z 'Ramsey552.EdgePentagons.band_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7017335Z 'Ramsey552.EdgePentagons.front_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7018475Z 'Ramsey552.EdgePentagons.many_pentagons' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7019162Z 
+2026-12-06T02:12:59.7019385Z END RAW NATIVE FILE receipt/logs/EdgePentagons.txt
+2026-12-06T02:12:59.7020069Z BEGIN RAW NATIVE FILE receipt/logs/EndpointFriendshipCore.txt
+2026-12-06T02:12:59.7020782Z EndpointFriendshipCore.lean:17:2: warning: Try this: 
+2026-12-06T02:12:59.7021731Z   letI̵
+2026-12-06T02:12:59.7021945Z 
+2026-12-06T02:12:59.7022264Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T02:12:59.7023101Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T02:12:59.7023938Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T02:12:59.7024421Z 
+2026-12-06T02:12:59.7024817Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T02:12:59.7025930Z 'Ramsey552.EndpointFriendship.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7026762Z 
+2026-12-06T02:12:59.7027021Z END RAW NATIVE FILE receipt/logs/EndpointFriendshipCore.txt
+2026-12-06T02:12:59.7027718Z BEGIN RAW NATIVE FILE receipt/logs/EndpointLeave.txt
+2026-12-06T02:12:59.7028526Z 'Ramsey552.EndpointLeave.no_leave' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7029154Z 
+2026-12-06T02:12:59.7029375Z END RAW NATIVE FILE receipt/logs/EndpointLeave.txt
+2026-12-06T02:12:59.7030345Z BEGIN RAW NATIVE FILE receipt/logs/FiniteFieldPolarity.txt
+2026-12-06T02:12:59.7031183Z FiniteFieldPolarity.lean:66:4: warning: Unused tactic linter: `all_goals
+2026-12-06T02:12:59.7031874Z   first
+2026-12-06T02:12:59.7032193Z   | contradiction
+2026-12-06T02:12:59.7032754Z   | skip` does nothing
+2026-12-06T02:12:59.7033004Z 
+2026-12-06T02:12:59.7033346Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-06T02:12:59.7033896Z 
+2026-12-06T02:12:59.7034137Z END RAW NATIVE FILE receipt/logs/FiniteFieldPolarity.txt
+2026-12-06T02:12:59.7034814Z BEGIN RAW NATIVE FILE receipt/logs/FiniteRestore.txt
+2026-12-06T02:12:59.7035550Z 'Ramsey552.FiniteRestore.restoreCode' depends on axioms: [propext]
+2026-12-06T02:12:59.7036726Z 'Ramsey552.FiniteRestore.oddDeficiencyRestore' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7037420Z 
+2026-12-06T02:12:59.7037643Z END RAW NATIVE FILE receipt/logs/FiniteRestore.txt
+2026-12-06T02:12:59.7038604Z BEGIN RAW NATIVE FILE receipt/logs/FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring.txt
+2026-12-06T02:12:59.7039469Z 
+2026-12-06T02:12:59.7040129Z END RAW NATIVE FILE receipt/logs/FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring.txt
+2026-12-06T02:12:59.7041586Z BEGIN RAW NATIVE FILE receipt/logs/FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey.txt
+2026-12-06T02:12:59.7042395Z 
+2026-12-06T02:12:59.7042998Z END RAW NATIVE FILE receipt/logs/FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey.txt
+2026-12-06T02:12:59.7044048Z BEGIN RAW NATIVE FILE receipt/logs/GadgetCardinality.txt
+2026-12-06T02:12:59.7045053Z 'Ramsey552.GadgetCardinality.selectLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7046478Z 'Ramsey552.GadgetCardinality.ownerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7047815Z 'Ramsey552.GadgetCardinality.tokenCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7048548Z 
+2026-12-06T02:12:59.7048788Z END RAW NATIVE FILE receipt/logs/GadgetCardinality.txt
+2026-12-06T02:12:59.7049409Z BEGIN RAW NATIVE FILE receipt/logs/GraphCut.txt
+2026-12-06T02:12:59.7050326Z 'Ramsey552.GraphCut.filtered_codegree_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7051644Z 'Ramsey552.GraphCut.rectangle_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7052771Z 'Ramsey552.GraphCut.cut_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7054098Z 'Ramsey552.GraphCut.neighbor_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7054836Z 
+2026-12-06T02:12:59.7055051Z END RAW NATIVE FILE receipt/logs/GraphCut.txt
+2026-12-06T02:12:59.7079730Z BEGIN RAW NATIVE FILE receipt/logs/GraphOrderConstruction.txt
+2026-12-06T02:12:59.7080689Z 'Ramsey552.GraphOrderConstruction.no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7081893Z 'Ramsey552.GraphOrderConstruction.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7083131Z 'Ramsey552.GraphOrderConstruction.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7083577Z 
+2026-12-06T02:12:59.7083750Z END RAW NATIVE FILE receipt/logs/GraphOrderConstruction.txt
+2026-12-06T02:12:59.7084139Z BEGIN RAW NATIVE FILE receipt/logs/HostDegrees.txt
+2026-12-06T02:12:59.7084628Z 'Ramsey552.HostDegrees.degree_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7085285Z 'Ramsey552.HostDegrees.degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7085984Z 'Ramsey552.HostDegrees.affine_regular_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7086666Z 
+2026-12-06T02:12:59.7086800Z END RAW NATIVE FILE receipt/logs/HostDegrees.txt
+2026-12-06T02:12:59.7087153Z BEGIN RAW NATIVE FILE receipt/logs/HostDeletion.txt
+2026-12-06T02:12:59.7087840Z 'Ramsey552.HostDeletion.small_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7088527Z 'Ramsey552.HostDeletion.affine_host_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7089268Z 'Ramsey552.HostDeletion.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7089889Z 'Ramsey552.HostDeletion.fixed_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7090538Z 'Ramsey552.HostDeletion.deletion_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7090917Z 
+2026-12-06T02:12:59.7091050Z END RAW NATIVE FILE receipt/logs/HostDeletion.txt
+2026-12-06T02:12:59.7091414Z BEGIN RAW NATIVE FILE receipt/logs/InfinityAmbient.txt
+2026-12-06T02:12:59.7091910Z 'Ramsey552.InfinityAmbient.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7092279Z 
+2026-12-06T02:12:59.7092420Z END RAW NATIVE FILE receipt/logs/InfinityAmbient.txt
+2026-12-06T02:12:59.7092773Z BEGIN RAW NATIVE FILE receipt/logs/InfinityOrders.txt
+2026-12-06T02:12:59.7093303Z 'Ramsey552.InfinityOrders.projective_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7094044Z 'Ramsey552.InfinityOrders.consecutive_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7094471Z 
+2026-12-06T02:12:59.7094611Z END RAW NATIVE FILE receipt/logs/InfinityOrders.txt
+2026-12-06T02:12:59.7094975Z BEGIN RAW NATIVE FILE receipt/logs/InteriorOrders.txt
+2026-12-06T02:12:59.7095455Z 'Ramsey552.InteriorOrders.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7096128Z 'Ramsey552.InteriorOrders.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7096709Z 
+2026-12-06T02:12:59.7096843Z END RAW NATIVE FILE receipt/logs/InteriorOrders.txt
+2026-12-06T02:12:59.7097195Z BEGIN RAW NATIVE FILE receipt/logs/LeaveDegree.txt
+2026-12-06T02:12:59.7097733Z 'Ramsey552.LeaveDegree.exactly_two_of_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7098432Z 'Ramsey552.LeaveDegree.leave_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7099077Z 'Ramsey552.LeaveDegree.exactly_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7099455Z 
+2026-12-06T02:12:59.7099577Z END RAW NATIVE FILE receipt/logs/LeaveDegree.txt
+2026-12-06T02:12:59.7099915Z BEGIN RAW NATIVE FILE receipt/logs/LeaveMatrix.txt
+2026-12-06T02:12:59.7100391Z 'Ramsey552.LeaveMatrix.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7101002Z 'Ramsey552.LeaveMatrix.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7101354Z 
+2026-12-06T02:12:59.7101478Z END RAW NATIVE FILE receipt/logs/LeaveMatrix.txt
+2026-12-06T02:12:59.7101806Z BEGIN RAW NATIVE FILE receipt/logs/LiteralFour.txt
+2026-12-06T02:12:59.7102186Z 'Ramsey552.LiteralFour.no_four' does not depend on any axioms
+2026-12-06T02:12:59.7102722Z 'Ramsey552.LiteralFour.unique_of_no_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7103394Z 'Ramsey552.LiteralFour.representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7103786Z 
+2026-12-06T02:12:59.7103912Z END RAW NATIVE FILE receipt/logs/LiteralFour.txt
+2026-12-06T02:12:59.7104269Z BEGIN RAW NATIVE FILE receipt/logs/MarkedWithinClass.txt
+2026-12-06T02:12:59.7104743Z 'Ramsey552.MarkedWithinClass.matching' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7105303Z 'Ramsey552.MarkedWithinClass.contains' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7105913Z 'Ramsey552.MarkedWithinClass.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7106504Z 
+2026-12-06T02:12:59.7106672Z END RAW NATIVE FILE receipt/logs/MarkedWithinClass.txt
+2026-12-06T02:12:59.7107212Z BEGIN RAW NATIVE FILE receipt/logs/ObstructionPrimeGap.txt
+2026-12-06T02:12:59.7107772Z 'Ramsey552.ObstructionPrimeGap.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7108503Z 'Ramsey552.ObstructionPrimeGap.missing_forces_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7109386Z 'Ramsey552.ObstructionPrimeGap.additive_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7109814Z 
+2026-12-06T02:12:59.7109968Z END RAW NATIVE FILE receipt/logs/ObstructionPrimeGap.txt
+2026-12-06T02:12:59.7110361Z BEGIN RAW NATIVE FILE receipt/logs/PartialOrderBounds.txt
+2026-12-06T02:12:59.7110899Z 'Ramsey552.PartialOrderBounds.find_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7111586Z 'Ramsey552.PartialOrderBounds.all_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7112277Z 'Ramsey552.PartialOrderBounds.square_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7112690Z 
+2026-12-06T02:12:59.7112838Z END RAW NATIVE FILE receipt/logs/PartialOrderBounds.txt
+2026-12-06T02:12:59.7113200Z BEGIN RAW NATIVE FILE receipt/logs/PartialSwitch.txt
+2026-12-06T02:12:59.7113585Z 'Ramsey552.PartialSwitch.graph' does not depend on any axioms
+2026-12-06T02:12:59.7114106Z 'Ramsey552.PartialSwitch.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7114481Z 
+2026-12-06T02:12:59.7114608Z END RAW NATIVE FILE receipt/logs/PartialSwitch.txt
+2026-12-06T02:12:59.7114964Z BEGIN RAW NATIVE FILE receipt/logs/PlatformRamsey.txt
+2026-12-06T02:12:59.7115469Z 'Ramsey552.PlatformRamsey.prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7115856Z 
+2026-12-06T02:12:59.7115990Z END RAW NATIVE FILE receipt/logs/PlatformRamsey.txt
+2026-12-06T02:12:59.7116613Z BEGIN RAW NATIVE FILE receipt/logs/PrimeBandArithmetic.txt
+2026-12-06T02:12:59.7117207Z 'Ramsey552.PrimeBandArithmetic.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7117893Z 'Ramsey552.PrimeBandArithmetic.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7118284Z 
+2026-12-06T02:12:59.7118430Z END RAW NATIVE FILE receipt/logs/PrimeBandArithmetic.txt
+2026-12-06T02:12:59.7118798Z BEGIN RAW NATIVE FILE receipt/logs/PrimeCheck.txt
+2026-12-06T02:12:59.7119264Z 'Ramsey552.PrimeCheck.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7119623Z 
+2026-12-06T02:12:59.7119743Z END RAW NATIVE FILE receipt/logs/PrimeCheck.txt
+2026-12-06T02:12:59.7120081Z BEGIN RAW NATIVE FILE receipt/logs/PrimeFiber.txt
+2026-12-06T02:12:59.7120531Z 'Ramsey552.PrimeFiber.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7121138Z 'Ramsey552.PrimeFiber.class_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7121755Z 'Ramsey552.PrimeFiber.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7122118Z 
+2026-12-06T02:12:59.7122240Z END RAW NATIVE FILE receipt/logs/PrimeFiber.txt
+2026-12-06T02:12:59.7122595Z BEGIN RAW NATIVE FILE receipt/logs/PrimeFiberOrders.txt
+2026-12-06T02:12:59.7123113Z 'Ramsey552.PrimeFiberOrders.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7123506Z 
+2026-12-06T02:12:59.7123647Z END RAW NATIVE FILE receipt/logs/PrimeFiberOrders.txt
+2026-12-06T02:12:59.7124020Z BEGIN RAW NATIVE FILE receipt/logs/PrimeInverseLabels.txt
+2026-12-06T02:12:59.7124579Z 'Ramsey552.PrimeInverseLabels.inverse_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7125282Z 'Ramsey552.PrimeInverseLabels.labeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7125685Z 
+2026-12-06T02:12:59.7125824Z END RAW NATIVE FILE receipt/logs/PrimeInverseLabels.txt
+2026-12-06T02:12:59.7126192Z BEGIN RAW NATIVE FILE receipt/logs/PrimeOrderBounds.txt
+2026-12-06T02:12:59.7127073Z 'Ramsey552.PrimeOrderBounds.fixed_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7127766Z 'Ramsey552.PrimeOrderBounds.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7128157Z 
+2026-12-06T02:12:59.7128301Z END RAW NATIVE FILE receipt/logs/PrimeOrderBounds.txt
+2026-12-06T02:12:59.7128784Z BEGIN RAW NATIVE FILE receipt/logs/PrimeOrders.txt
+2026-12-06T02:12:59.7129278Z 'Ramsey552.PrimeOrders.every_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7129970Z 'Ramsey552.PrimeOrders.arbitrarily_large_in_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7130394Z 
+2026-12-06T02:12:59.7130518Z END RAW NATIVE FILE receipt/logs/PrimeOrders.txt
+2026-12-06T02:12:59.7130867Z BEGIN RAW NATIVE FILE receipt/logs/PrimePartial.txt
+2026-12-06T02:12:59.7131361Z 'Ramsey552.PrimePartial.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7131732Z 
+2026-12-06T02:12:59.7131869Z END RAW NATIVE FILE receipt/logs/PrimePartial.txt
+2026-12-06T02:12:59.7132228Z BEGIN RAW NATIVE FILE receipt/logs/PrimePartialBase.txt
+2026-12-06T02:12:59.7132732Z 'Ramsey552.PrimePartialBase.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7133386Z 'Ramsey552.PrimePartialBase.ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7134037Z 'Ramsey552.PrimePartialBase.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7134685Z 'Ramsey552.PrimePartialBase.paired' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7135015Z 
+2026-12-06T02:12:59.7135153Z END RAW NATIVE FILE receipt/logs/PrimePartialBase.txt
+2026-12-06T02:12:59.7135549Z BEGIN RAW NATIVE FILE receipt/logs/PrimePartialCoordinates.txt
+2026-12-06T02:12:59.7136090Z 'Ramsey552.PrimePartialCoordinates.paired_product' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7136913Z 'Ramsey552.PrimePartialCoordinates.matched_block' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7137288Z 
+2026-12-06T02:12:59.7137454Z END RAW NATIVE FILE receipt/logs/PrimePartialCoordinates.txt
+2026-12-06T02:12:59.7137868Z BEGIN RAW NATIVE FILE receipt/logs/PrimePartialInterval.txt
+2026-12-06T02:12:59.7138419Z 'Ramsey552.PrimePartialInterval.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7138832Z 
+2026-12-06T02:12:59.7138981Z END RAW NATIVE FILE receipt/logs/PrimePartialInterval.txt
+2026-12-06T02:12:59.7139364Z BEGIN RAW NATIVE FILE receipt/logs/PrimePartialLabels.txt
+2026-12-06T02:12:59.7139841Z 'Ramsey552.PrimePartialLabels.injective' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7140410Z 'Ramsey552.PrimePartialLabels.commutes' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7140738Z 
+2026-12-06T02:12:59.7140884Z END RAW NATIVE FILE receipt/logs/PrimePartialLabels.txt
+2026-12-06T02:12:59.7141258Z BEGIN RAW NATIVE FILE receipt/logs/PrimePartialShell.txt
+2026-12-06T02:12:59.7141829Z 'Ramsey552.PrimePartialShell.possible_of_labeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7142268Z 
+2026-12-06T02:12:59.7142419Z END RAW NATIVE FILE receipt/logs/PrimePartialShell.txt
+2026-12-06T02:12:59.7142784Z BEGIN RAW NATIVE FILE receipt/logs/PrimePowerSquare.txt
+2026-12-06T02:12:59.7143144Z PrimePowerSquare.lean:12:2: warning: Try this: 
+2026-12-06T02:12:59.7143569Z   letI̵
+2026-12-06T02:12:59.7143676Z 
+2026-12-06T02:12:59.7143862Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T02:12:59.7144305Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T02:12:59.7144763Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T02:12:59.7145020Z 
+2026-12-06T02:12:59.7145243Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T02:12:59.7145675Z PrimePowerSquare.lean:13:2: warning: Try this: 
+2026-12-06T02:12:59.7145977Z   letI̵
+2026-12-06T02:12:59.7146086Z 
+2026-12-06T02:12:59.7146560Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-06T02:12:59.7147064Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-06T02:12:59.7147528Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-06T02:12:59.7147927Z 
+2026-12-06T02:12:59.7148155Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-06T02:12:59.7148469Z 
+2026-12-06T02:12:59.7148616Z END RAW NATIVE FILE receipt/logs/PrimePowerSquare.txt
+2026-12-06T02:12:59.7148969Z BEGIN RAW NATIVE FILE receipt/logs/PrimeRuler.txt
+2026-12-06T02:12:59.7149454Z 'Ramsey552.PrimeRuler.unordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7150074Z 'Ramsey552.PrimeRuler.ruler' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7150429Z 
+2026-12-06T02:12:59.7150550Z END RAW NATIVE FILE receipt/logs/PrimeRuler.txt
+2026-12-06T02:12:59.7150926Z BEGIN RAW NATIVE FILE receipt/logs/PrimeRulerDivisors.txt
+2026-12-06T02:12:59.7151490Z 'Ramsey552.PrimeRuler.primeDivisor_of_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7152183Z 'Ramsey552.PrimeRuler.ofDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7152558Z 
+2026-12-06T02:12:59.7152708Z END RAW NATIVE FILE receipt/logs/PrimeRulerDivisors.txt
+2026-12-06T02:12:59.7153094Z BEGIN RAW NATIVE FILE receipt/logs/PrimeRulerMathlib.txt
+2026-12-06T02:12:59.7153657Z 'Ramsey552.PrimeRuler.primeDivisor_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7154331Z 'Ramsey552.PrimeRuler.ofPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7154969Z 'Ramsey552.PrimeRuler.exists_ruler' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7155633Z 'Ramsey552.PrimeRuler.all_even_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7156019Z 
+2026-12-06T02:12:59.7156170Z END RAW NATIVE FILE receipt/logs/PrimeRulerMathlib.txt
+2026-12-06T02:12:59.7156784Z BEGIN RAW NATIVE FILE receipt/logs/PrimeRulerOrders.txt
+2026-12-06T02:12:59.7157317Z 'Ramsey552.PrimeRuler.ruler_of_bertrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7158021Z 'Ramsey552.PrimeRuler.quadratic_even_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7158429Z 
+2026-12-06T02:12:59.7158567Z END RAW NATIVE FILE receipt/logs/PrimeRulerOrders.txt
+2026-12-06T02:12:59.7158920Z BEGIN RAW NATIVE FILE receipt/logs/PrimeTruncate.txt
+2026-12-06T02:12:59.7159406Z 'Ramsey552.PrimeTruncate.on_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7160035Z 'Ramsey552.PrimeTruncate.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7160407Z 
+2026-12-06T02:12:59.7160539Z END RAW NATIVE FILE receipt/logs/PrimeTruncate.txt
+2026-12-06T02:12:59.7160901Z BEGIN RAW NATIVE FILE receipt/logs/QuadraticTail.txt
+2026-12-06T02:12:59.7161347Z 'Ramsey552.QuadraticTail.even_orders' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7161886Z 'Ramsey552.QuadraticTail.all_after_odd' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7162398Z 'Ramsey552.QuadraticTail.anchor_bound' depends on axioms: [propext]
+2026-12-06T02:12:59.7162894Z 'Ramsey552.QuadraticTail.all_orders' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7163210Z 
+2026-12-06T02:12:59.7163340Z END RAW NATIVE FILE receipt/logs/QuadraticTail.txt
+2026-12-06T02:12:59.7163692Z BEGIN RAW NATIVE FILE receipt/logs/QuotientMoments.txt
+2026-12-06T02:12:59.7164192Z 'Ramsey552.QuotientMoments.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7164864Z 'Ramsey552.QuotientMoments.leave_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7165736Z 'Ramsey552.QuotientMoments.degree_eight_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7166588Z 'Ramsey552.QuotientMoments.degree_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7167193Z 'Ramsey552.QuotientMoments.square_row' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7168007Z 'Ramsey552.QuotientMoments.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7168389Z 
+2026-12-06T02:12:59.7168524Z END RAW NATIVE FILE receipt/logs/QuotientMoments.txt
+2026-12-06T02:12:59.7168883Z BEGIN RAW NATIVE FILE receipt/logs/RamseyColorings.txt
+2026-12-06T02:12:59.7169371Z 'Ramsey552.RamseyColorings.no_blue' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7170048Z 'Ramsey552.RamseyColorings.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7170704Z 'Ramsey552.RamseyColorings.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7171371Z 'Ramsey552.RamseyColorings.every_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7171763Z 
+2026-12-06T02:12:59.7171897Z END RAW NATIVE FILE receipt/logs/RamseyColorings.txt
+2026-12-06T02:12:59.7172260Z BEGIN RAW NATIVE FILE receipt/logs/RamseyThreshold.txt
+2026-12-06T02:12:59.7172767Z 'Ramsey552.RamseyThreshold.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7173411Z 'Ramsey552.RamseyThreshold.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7174067Z 'Ramsey552.RamseyThreshold.prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7174457Z 
+2026-12-06T02:12:59.7174588Z END RAW NATIVE FILE receipt/logs/RamseyThreshold.txt
+2026-12-06T02:12:59.7174937Z BEGIN RAW NATIVE FILE receipt/logs/RamseyWitness.txt
+2026-12-06T02:12:59.7175419Z 'Ramsey552.RamseyWitness.at_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7176052Z 'Ramsey552.RamseyWitness.order_101' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7176806Z 'Ramsey552.RamseyWitness.every_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7177484Z 'Ramsey552.RamseyWitness.excludes_blue_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7178164Z 'Ramsey552.RamseyWitness.from_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7178535Z 
+2026-12-06T02:12:59.7178671Z END RAW NATIVE FILE receipt/logs/RamseyWitness.txt
+2026-12-06T02:12:59.7179018Z BEGIN RAW NATIVE FILE receipt/logs/RegularOrders.txt
+2026-12-06T02:12:59.7179464Z 'Ramsey552.RegularOrders.union_degree' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7179997Z 'Ramsey552.RegularOrders.transport_degree' depends on axioms: [propext]
+2026-12-06T02:12:59.7180490Z 'Ramsey552.RegularOrders.add' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7180996Z 'Ramsey552.RegularOrders.ruler_order' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7181321Z 
+2026-12-06T02:12:59.7181451Z END RAW NATIVE FILE receipt/logs/RegularOrders.txt
+2026-12-06T02:12:59.7181825Z BEGIN RAW NATIVE FILE receipt/logs/RelativePrimeOrders.txt
+2026-12-06T02:12:59.7182383Z 'Ramsey552.RelativePrimeOrders.degree_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7183116Z 'Ramsey552.RelativePrimeOrders.dense_at_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7183858Z 'Ramsey552.RelativePrimeOrders.every_large_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7184288Z 
+2026-12-06T02:12:59.7184439Z END RAW NATIVE FILE receipt/logs/RelativePrimeOrders.txt
+2026-12-06T02:12:59.7184824Z BEGIN RAW NATIVE FILE receipt/logs/RestoreComponent.txt
+2026-12-06T02:12:59.7185295Z 'Ramsey552.RestoreComponent.restoredReachability' does not depend on any axioms
+2026-12-06T02:12:59.7186021Z 'Ramsey552.RestoreComponent.deficiencyMonotone' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7186677Z 
+2026-12-06T02:12:59.7186836Z END RAW NATIVE FILE receipt/logs/RestoreComponent.txt
+2026-12-06T02:12:59.7187212Z BEGIN RAW NATIVE FILE receipt/logs/RulerArithmetic.txt
+2026-12-06T02:12:59.7187733Z 'Ramsey552.RulerArithmetic.two_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7188470Z 'Ramsey552.RulerArithmetic.base_split' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7189068Z 'Ramsey552.RulerArithmetic.ruler' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7189432Z 
+2026-12-06T02:12:59.7189569Z END RAW NATIVE FILE receipt/logs/RulerArithmetic.txt
+2026-12-06T02:12:59.7189929Z BEGIN RAW NATIVE FILE receipt/logs/SimpleEdgeCount.txt
+2026-12-06T02:12:59.7190334Z SimpleEdgeCount.lean:18:4: warning: try 'simp' instead of 'simpa'
+2026-12-06T02:12:59.7190604Z 
+2026-12-06T02:12:59.7190832Z Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+2026-12-06T02:12:59.7191434Z 'Ramsey552.SimpleEdgeCount.degree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7192130Z 'Ramsey552.SimpleEdgeCount.directed_eq_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7192543Z 
+2026-12-06T02:12:59.7192685Z END RAW NATIVE FILE receipt/logs/SimpleEdgeCount.txt
+2026-12-06T02:12:59.7193034Z BEGIN RAW NATIVE FILE receipt/logs/SimpleFour.txt
+2026-12-06T02:12:59.7193519Z 'Ramsey552.SimpleFour.equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7194176Z 'Ramsey552.SimpleFour.representable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7194558Z 
+2026-12-06T02:12:59.7194682Z END RAW NATIVE FILE receipt/logs/SimpleFour.txt
+2026-12-06T02:12:59.7195044Z BEGIN RAW NATIVE FILE receipt/logs/SquarePlatformUpper.txt
+2026-12-06T02:12:59.7195580Z 'Ramsey552.SquarePlatformRamsey.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7195970Z 
+2026-12-06T02:12:59.7196121Z END RAW NATIVE FILE receipt/logs/SquarePlatformUpper.txt
+2026-12-06T02:12:59.7196765Z BEGIN RAW NATIVE FILE receipt/logs/SquareRamseyWitness.txt
+2026-12-06T02:12:59.7197370Z 'Ramsey552.SquareRamseyWitness.universal_from_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7198100Z 'Ramsey552.SquareRamseyWitness.constant_at_equality' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7198764Z 'Ramsey552.SquareRamseyWitness.at_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7199447Z 'Ramsey552.SquareRamseyWitness.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7200131Z 'Ramsey552.SquareRamseyWitness.upper_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7200528Z 
+2026-12-06T02:12:59.7200675Z END RAW NATIVE FILE receipt/logs/SquareRamseyWitness.txt
+2026-12-06T02:12:59.7201063Z BEGIN RAW NATIVE FILE receipt/logs/TerminalCounting.txt
+2026-12-06T02:12:59.7201594Z 'Ramsey552.TerminalCounting.fibreLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7202270Z 'Ramsey552.TerminalCounting.sumImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7202658Z 
+2026-12-06T02:12:59.7202799Z END RAW NATIVE FILE receipt/logs/TerminalCounting.txt
+2026-12-06T02:12:59.7203158Z BEGIN RAW NATIVE FILE receipt/logs/TruncatedOrders.txt
+2026-12-06T02:12:59.7203663Z 'Ramsey552.TruncatedOrders.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7204317Z 'Ramsey552.TruncatedOrders.prime_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7204977Z 'Ramsey552.TruncatedOrders.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7205683Z 'Ramsey552.TruncatedOrders.asymptotic_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7206094Z 
+2026-12-06T02:12:59.7206488Z END RAW NATIVE FILE receipt/logs/TruncatedOrders.txt
+2026-12-06T02:12:59.7206877Z BEGIN RAW NATIVE FILE receipt/logs/TuranComparison.txt
+2026-12-06T02:12:59.7207410Z 'Ramsey552.TuranComparison.regular_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7208185Z 'Ramsey552.TuranComparison.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7208868Z 'Ramsey552.TuranComparison.finite_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7209553Z 'Ramsey552.TuranComparison.all_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7209938Z 
+2026-12-06T02:12:59.7210078Z END RAW NATIVE FILE receipt/logs/TuranComparison.txt
+2026-12-06T02:12:59.7210429Z BEGIN RAW NATIVE FILE receipt/logs/TuranExtrema.txt
+2026-12-06T02:12:59.7210923Z 'Ramsey552.TuranExtrema.extremizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7211580Z 'Ramsey552.TuranExtrema.ratio_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7211962Z 
+2026-12-06T02:12:59.7212087Z END RAW NATIVE FILE receipt/logs/TuranExtrema.txt
+2026-12-06T02:12:59.7212433Z BEGIN RAW NATIVE FILE receipt/logs/UnorderedCount.txt
+2026-12-06T02:12:59.7212889Z 'Ramsey552.UnorderedCount.twice_upper' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7213511Z 'Ramsey552.UnorderedCount.directed_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7213913Z 
+2026-12-06T02:12:59.7214047Z END RAW NATIVE FILE receipt/logs/UnorderedCount.txt
+2026-12-06T02:12:59.7214393Z BEGIN RAW NATIVE FILE receipt/logs/WithinClass.txt
+2026-12-06T02:12:59.7214813Z 'Ramsey552.WithinClass.matching' depends on axioms: [propext, Quot.sound]
+2026-12-06T02:12:59.7215112Z 
+2026-12-06T02:12:59.7215238Z END RAW NATIVE FILE receipt/logs/WithinClass.txt
+2026-12-06T02:12:59.7215724Z BEGIN RAW NATIVE FILE receipt/logs/archive-Archive.Wiedijk100Theorems.FriendshipGraphs.txt
+2026-12-06T02:12:59.7216725Z ✔ [1954/1954] Built Archive.Wiedijk100Theorems.FriendshipGraphs (2.0s)
+2026-12-06T02:12:59.7217142Z Build completed successfully (1954 jobs).
+2026-12-06T02:12:59.7217338Z 
+2026-12-06T02:12:59.7217615Z END RAW NATIVE FILE receipt/logs/archive-Archive.Wiedijk100Theorems.FriendshipGraphs.txt
+2026-12-06T02:12:59.7218118Z BEGIN RAW NATIVE FILE receipt/logs/cache.txt
+2026-12-06T02:12:59.7218403Z Current branch: HEAD
+2026-12-06T02:12:59.7218698Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-06T02:12:59.7219404Z Attempting to download 2623 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-06T02:12:59.7220038Z Decompressed 2623 file(s)
+2026-12-06T02:12:59.7220284Z Already decompressed 2623 file(s)
+2026-12-06T02:12:59.7220664Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-06T02:12:59.7221201Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-06T02:12:59.7221788Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-06T02:12:59.7222383Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-06T02:12:59.7222964Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-06T02:12:59.7223514Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-06T02:12:59.7224068Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-06T02:12:59.7224633Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-06T02:12:59.7225145Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-06T02:12:59.7225639Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-06T02:12:59.7226114Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-06T02:12:59.7226993Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-06T02:12:59.7227505Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-06T02:12:59.7228022Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-06T02:12:59.7228603Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-06T02:12:59.7229043Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-06T02:12:59.7229483Z ✔ [4/26] Built Cache.Cli (344ms)
+2026-12-06T02:12:59.7229775Z ✔ [5/26] Built Cache.Lean (448ms)
+2026-12-06T02:12:59.7230079Z ✔ [6/26] Built Cache.Cli:c.o (200ms)
+2026-12-06T02:12:59.7230386Z ✔ [7/26] Built Cache.Lean:c.o (225ms)
+2026-12-06T02:12:59.7230686Z ✔ [8/26] Built Cache.Infra (506ms)
+2026-12-06T02:12:59.7230990Z ✔ [9/26] Built Cache.Infra:c.o (290ms)
+2026-12-06T02:12:59.7231344Z ✔ [10/26] Built Batteries.Tactic.OpenPrivate (1.2s)
+2026-12-06T02:12:59.7231774Z ✔ [11/26] Built Batteries.Tactic.OpenPrivate:c.o (1.4s)
+2026-12-06T02:12:59.7232132Z ✔ [12/26] Built Cache.IO (1.5s)
+2026-12-06T02:12:59.7232419Z ✔ [13/26] Built Cache.Hashing (786ms)
+2026-12-06T02:12:59.7232731Z ✔ [14/26] Built Cache.Hashing:c.o (660ms)
+2026-12-06T02:12:59.7233064Z ✔ [15/26] Built Cache.IO:c.o (1.7s)
+2026-12-06T02:12:59.7233380Z ✔ [16/26] Built Cache.Requests (2.2s)
+2026-12-06T02:12:59.7233679Z ✔ [17/26] Built Cache.Marker (547ms)
+2026-12-06T02:12:59.7233979Z ✔ [18/26] Built Cache.Marker:c.o (137ms)
+2026-12-06T02:12:59.7234282Z ✔ [19/26] Built Cache.Query (725ms)
+2026-12-06T02:12:59.7234621Z ✔ [20/26] Built Cache.Query:c.o (479ms)
+2026-12-06T02:12:59.7234927Z ✔ [21/26] Built Cache.Warning (844ms)
+2026-12-06T02:12:59.7235234Z ✔ [22/26] Built Cache.Warning:c.o (419ms)
+2026-12-06T02:12:59.7235548Z ✔ [23/26] Built Cache.Requests:c.o (3.1s)
+2026-12-06T02:12:59.7235853Z ✔ [24/26] Built Cache.Main (1.3s)
+2026-12-06T02:12:59.7236146Z ✔ [25/26] Built Cache.Main:c.o (986ms)
+2026-12-06T02:12:59.7236701Z ✔ [26/26] Built cache:exe (745ms)
+2026-12-06T02:12:59.7236888Z 
+2026-12-06T02:12:59.7237085Z Downloaded: 1 file(s) [attempted 1/2623 = 0%, 109 KB/s], Decompressed: 0
+2026-12-06T02:12:59.7237563Z Downloaded: 49 file(s) [attempted 49/2623 = 1%, 225 KB/s], Decompressed: 19
+2026-12-06T02:12:59.7238045Z Downloaded: 134 file(s) [attempted 134/2623 = 5%, 1390 KB/s], Decompressed: 36
+2026-12-06T02:12:59.7238539Z Downloaded: 232 file(s) [attempted 232/2623 = 8%, 2565 KB/s], Decompressed: 69
+2026-12-06T02:12:59.7239017Z Downloaded: 333 file(s) [attempted 333/2623 = 12%, 435 KB/s], Decompressed: 69
+2026-12-06T02:12:59.7239490Z Downloaded: 401 file(s) [attempted 401/2623 = 15%, 684 KB/s], Decompressed: 69
+2026-12-06T02:12:59.7239998Z Downloaded: 495 file(s) [attempted 495/2623 = 18%, 3516 KB/s], Decompressed: 163
+2026-12-06T02:12:59.7240496Z Downloaded: 602 file(s) [attempted 602/2623 = 22%, 176 KB/s], Decompressed: 163
+2026-12-06T02:12:59.7240981Z Downloaded: 709 file(s) [attempted 709/2623 = 27%, 259 KB/s], Decompressed: 163
+2026-12-06T02:12:59.7241470Z Downloaded: 787 file(s) [attempted 787/2623 = 30%, 934 KB/s], Decompressed: 163
+2026-12-06T02:12:59.7241954Z Downloaded: 866 file(s) [attempted 866/2623 = 33%, 366 KB/s], Decompressed: 163
+2026-12-06T02:12:59.7242445Z Downloaded: 969 file(s) [attempted 969/2623 = 36%, 1872 KB/s], Decompressed: 163
+2026-12-06T02:12:59.7242966Z Downloaded: 1082 file(s) [attempted 1082/2623 = 41%, 3053 KB/s], Decompressed: 163
+2026-12-06T02:12:59.7243476Z Downloaded: 1186 file(s) [attempted 1186/2623 = 45%, 1370 KB/s], Decompressed: 163
+2026-12-06T02:12:59.7243983Z Downloaded: 1248 file(s) [attempted 1248/2623 = 47%, 274 KB/s], Decompressed: 163
+2026-12-06T02:12:59.7244483Z Downloaded: 1346 file(s) [attempted 1346/2623 = 51%, 2729 KB/s], Decompressed: 163
+2026-12-06T02:12:59.7244984Z Downloaded: 1450 file(s) [attempted 1450/2623 = 55%, 2035 KB/s], Decompressed: 163
+2026-12-06T02:12:59.7245481Z Downloaded: 1555 file(s) [attempted 1555/2623 = 59%, 1466 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7246109Z Downloaded: 1642 file(s) [attempted 1642/2623 = 62%, 1059 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7246764Z Downloaded: 1712 file(s) [attempted 1712/2623 = 65%, 1054 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7247259Z Downloaded: 1765 file(s) [attempted 1765/2623 = 67%, 355 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7247873Z Downloaded: 1862 file(s) [attempted 1862/2623 = 70%, 104 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7248376Z Downloaded: 1964 file(s) [attempted 1964/2623 = 74%, 457 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7248864Z Downloaded: 2015 file(s) [attempted 2015/2623 = 76%, 1327 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7249358Z Downloaded: 2108 file(s) [attempted 2108/2623 = 80%, 912 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7249848Z Downloaded: 2200 file(s) [attempted 2200/2623 = 83%, 179 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7250334Z Downloaded: 2297 file(s) [attempted 2297/2623 = 87%, 666 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7250836Z Downloaded: 2390 file(s) [attempted 2390/2623 = 91%, 317 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7251329Z Downloaded: 2504 file(s) [attempted 2504/2623 = 95%, 107 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7251822Z Downloaded: 2606 file(s) [attempted 2606/2623 = 99%, 164 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7252322Z Downloaded: 2623 file(s) [attempted 2623/2623 = 100%, 164 KB/s], Decompressed: 493
+2026-12-06T02:12:59.7252628Z 
+2026-12-06T02:12:59.7252741Z END RAW NATIVE FILE receipt/logs/cache.txt
+2026-12-06T02:12:59.7253057Z BEGIN RAW NATIVE FILE receipt/logs/compiler.txt
+2026-12-06T02:12:59.7253573Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T02:12:59.7254243Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-06T02:12:59.7254810Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-06T02:12:59.7255115Z 
+2026-12-06T02:12:59.7255239Z END RAW NATIVE FILE receipt/logs/compiler.txt
+2026-12-06T02:12:59.7255626Z BEGIN RAW NATIVE FILE receipt/logs/fresh-FiniteFieldPolarity.txt
+2026-12-06T02:12:59.7256417Z Ramsey552.FiniteFieldPolarity.at_order (F : Type) [Field F] [Fintype F] {q : ℕ} (size : Fintype.card F = q) :
+2026-12-06T02:12:59.7257009Z   ∃ g, Ramsey552.ApexEndpointOrder.Minimum g q
+2026-12-06T02:12:59.7257535Z 'Ramsey552.FiniteFieldPolarity.at_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7258333Z Ramsey552.FiniteFieldPolarity.square (F : Type) [Field F] [Fintype F] {q : ℕ} (size : Fintype.card F = q) :
+2026-12-06T02:12:59.7259056Z   (SimpleGraph.cycleGraph 4).graphRamsey (completeBipartiteGraph (Fin 1) (Fin (q * q))) = q * q + q + 1
+2026-12-06T02:12:59.7259757Z 'Ramsey552.FiniteFieldPolarity.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7260155Z 
+2026-12-06T02:12:59.7260332Z END RAW NATIVE FILE receipt/logs/fresh-FiniteFieldPolarity.txt
+2026-12-06T02:12:59.7260762Z BEGIN RAW NATIVE FILE receipt/logs/fresh-PrimePowerSquare.txt
+2026-12-06T02:12:59.7261414Z Ramsey552.FiniteFieldPolarity.prime_power_square {p n : ℕ} (prime : Nat.Prime p) (positive : n ≠ 0) :
+2026-12-06T02:12:59.7262102Z   (SimpleGraph.cycleGraph 4).graphRamsey (completeBipartiteGraph (Fin 1) (Fin (p ^ n * p ^ n))) =
+2026-12-06T02:12:59.7262583Z     p ^ n * p ^ n + p ^ n + 1
+2026-12-06T02:12:59.7263078Z 'Ramsey552.FiniteFieldPolarity.prime_power_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T02:12:59.7263518Z 
+2026-12-06T02:12:59.7263684Z END RAW NATIVE FILE receipt/logs/fresh-PrimePowerSquare.txt
+2026-12-06T02:12:59.7264061Z BEGIN RAW NATIVE FILE receipt/verification.json
+2026-12-06T02:12:59.7264356Z {
+2026-12-06T02:12:59.7265407Z   "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\ninfo: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst\ninfo: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1",
+2026-12-06T02:12:59.7267043Z   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-06T02:12:59.7267570Z   "original_archive_sha256": "7c72f8a6762953887a0ce0de4c38f4ec45e61e763f5bebd30c19305dd3f52aac",
+2026-12-06T02:12:59.7268041Z   "original_run": 47550458001,
+2026-12-06T02:12:59.7268418Z   "original_verified_members": 218,
+2026-12-06T02:12:59.7268738Z   "source_commit": "438dbb002c2c4412e7c759fbd80354403ece8d64",
+2026-12-06T02:12:59.7269065Z   "source_order": [
+2026-12-06T02:12:59.7269280Z     "RestoreComponent",
+2026-12-06T02:12:59.7269503Z     "FiniteRestore",
+2026-12-06T02:12:59.7269719Z     "CountInvariance",
+2026-12-06T02:12:59.7269934Z     "CanonicalCount",
+2026-12-06T02:12:59.7270151Z     "CountIsomorphism",
+2026-12-06T02:12:59.7270373Z     "TerminalCounting",
+2026-12-06T02:12:59.7270594Z     "GadgetCardinality",
+2026-12-06T02:12:59.7270821Z     "EdgePentagons",
+2026-12-06T02:12:59.7271039Z     "CyclicRuler",
+2026-12-06T02:12:59.7271251Z     "RulerArithmetic",
+2026-12-06T02:12:59.7271467Z     "PrimeRuler",
+2026-12-06T02:12:59.7271673Z     "RegularOrders",
+2026-12-06T02:12:59.7271877Z     "PrimeFiber",
+2026-12-06T02:12:59.7272077Z     "ApexAmbient",
+2026-12-06T02:12:59.7272296Z     "ApexEndpointNeighbors",
+2026-12-06T02:12:59.7272540Z     "PartialSwitch",
+2026-12-06T02:12:59.7272762Z     "PrimeFiberOrders",
+2026-12-06T02:12:59.7272993Z     "PrimePartialLabels",
+2026-12-06T02:12:59.7273243Z     "PrimePartialCoordinates",
+2026-12-06T02:12:59.7273488Z     "PrimeTruncate",
+2026-12-06T02:12:59.7273712Z     "PrimePartialBase",
+2026-12-06T02:12:59.7273939Z     "PrimePartialShell",
+2026-12-06T02:12:59.7274177Z     "PrimePartialInterval",
+2026-12-06T02:12:59.7274421Z     "PrimeInverseLabels",
+2026-12-06T02:12:59.7274647Z     "PrimePartial",
+2026-12-06T02:12:59.7274864Z     "PrimeRulerDivisors",
+2026-12-06T02:12:59.7275091Z     "PrimeCheck",
+2026-12-06T02:12:59.7275291Z     "QuadraticTail",
+2026-12-06T02:12:59.7275504Z     "PrimeRulerOrders",
+2026-12-06T02:12:59.7275725Z     "InteriorOrders",
+2026-12-06T02:12:59.7275947Z     "PrimeOrderBounds",
+2026-12-06T02:12:59.7276176Z     "PrimeBandArithmetic",
+2026-12-06T02:12:59.7276661Z     "PartialOrderBounds",
+2026-12-06T02:12:59.7276901Z     "ObstructionPrimeGap",
+2026-12-06T02:12:59.7277142Z     "RelativePrimeOrders",
+2026-12-06T02:12:59.7277392Z     "TruncatedOrders",
+2026-12-06T02:12:59.7277609Z     "RamseyWitness",
+2026-12-06T02:12:59.7277825Z     "ApexEndpointOrder",
+2026-12-06T02:12:59.7278052Z     "CutIncidence",
+2026-12-06T02:12:59.7278250Z     "HostDeletion",
+2026-12-06T02:12:59.7278448Z     "HostDegrees",
+2026-12-06T02:12:59.7278650Z     "TuranComparison",
+2026-12-06T02:12:59.7278862Z     "ApexMinimum",
+2026-12-06T02:12:59.7279076Z     "SquareRamseyWitness",
+2026-12-06T02:12:59.7279302Z     "GraphCut",
+2026-12-06T02:12:59.7279498Z     "LiteralFour",
+2026-12-06T02:12:59.7279695Z     "SimpleFour",
+2026-12-06T02:12:59.7279890Z     "CycleCopies",
+2026-12-06T02:12:59.7280090Z     "RamseyColorings",
+2026-12-06T02:12:59.7280305Z     "RamseyThreshold",
+2026-12-06T02:12:59.7280692Z     "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring",
+2026-12-06T02:12:59.7281259Z     "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+2026-12-06T02:12:59.7281677Z     "PlatformRamsey",
+2026-12-06T02:12:59.7281900Z     "SimpleEdgeCount",
+2026-12-06T02:12:59.7282127Z     "CycleTransport",
+2026-12-06T02:12:59.7282337Z     "CyclicDegree",
+2026-12-06T02:12:59.7282537Z     "LeaveMatrix",
+2026-12-06T02:12:59.7282738Z     "QuotientMoments",
+2026-12-06T02:12:59.7282946Z     "LeaveDegree",
+2026-12-06T02:12:59.7283144Z     "EndpointLeave",
+2026-12-06T02:12:59.7283362Z     "PrimeRulerMathlib",
+2026-12-06T02:12:59.7283585Z     "PrimeOrders",
+2026-12-06T02:12:59.7283811Z     "GraphOrderConstruction",
+2026-12-06T02:12:59.7284051Z     "ApexDegree",
+2026-12-06T02:12:59.7284248Z     "ApexPorts",
+2026-12-06T02:12:59.7284450Z     "WithinClass",
+2026-12-06T02:12:59.7284652Z     "ApexSystem",
+2026-12-06T02:12:59.7284851Z     "ApexOrders",
+2026-12-06T02:12:59.7285056Z     "MarkedWithinClass",
+2026-12-06T02:12:59.7285416Z     "InfinityAmbient",
+2026-12-06T02:12:59.7285644Z     "InfinityOrders",
+2026-12-06T02:12:59.7285863Z     "UnorderedCount",
+2026-12-06T02:12:59.7286081Z     "TuranExtrema",
+2026-12-06T02:12:59.7286418Z     "ApexExtremal",
+2026-12-06T02:12:59.7286766Z     "EndpointFriendshipCore",
+2026-12-06T02:12:59.7287021Z     "SquarePlatformUpper",
+2026-12-06T02:12:59.7287265Z     "FiniteFieldPolarity",
+2026-12-06T02:12:59.7287502Z     "PrimePowerSquare"
+2026-12-06T02:12:59.7287716Z   ],
+2026-12-06T02:12:59.7287904Z   "sources": {
+2026-12-06T02:12:59.7288105Z     "ApexAmbient": {
+2026-12-06T02:12:59.7288371Z       "git_blob": "9fe3c0094d3d7554babccfe8197518de1f045209",
+2026-12-06T02:12:59.7288854Z       "object_sha256": "91245c8f1fda2c1b7b363748bc7fb3b7329fef496b151d2ef5af8c7ebd0fe0b3",
+2026-12-06T02:12:59.7289430Z       "sha256": "aaffb33b5a4c1157918daeca365612fdc6130babccdeead6e001dafc4c5c4d4c"
+2026-12-06T02:12:59.7289833Z     },
+2026-12-06T02:12:59.7290019Z     "ApexDegree": {
+2026-12-06T02:12:59.7290287Z       "git_blob": "e7054a33162dd5885414f86c5390bcccd769529f",
+2026-12-06T02:12:59.7290757Z       "object_sha256": "1f5342ff727d2cd8b418d000300ec12d4ddcd48ceb616ed59fd19c102a91ad1d",
+2026-12-06T02:12:59.7291315Z       "sha256": "3a6943a444e86d034bd58195654e8d14bba406eefdcbb80f78403beaaf8a6a13"
+2026-12-06T02:12:59.7291708Z     },
+2026-12-06T02:12:59.7291911Z     "ApexEndpointNeighbors": {
+2026-12-06T02:12:59.7292211Z       "git_blob": "09924cfc4e734bd0169a05d0b42f259bab1823ce",
+2026-12-06T02:12:59.7292684Z       "object_sha256": "8473c6ce2652772faab5b04456c88c70647c094b0dc445ca4de5932d1d6a4c36",
+2026-12-06T02:12:59.7293236Z       "sha256": "9e86adee7e7109f31f84ed3e77556d9c5f03ca2fa846c702098e8852959f3388"
+2026-12-06T02:12:59.7293624Z     },
+2026-12-06T02:12:59.7293821Z     "ApexEndpointOrder": {
+2026-12-06T02:12:59.7294139Z       "git_blob": "53eb5425e84e20fb7938f3d9c05c5b013fe4b8fe",
+2026-12-06T02:12:59.7294606Z       "object_sha256": "0ba1851c6719e8c6cb190077aa8b44e74967d0852a6171175c2cd39fc38ecea0",
+2026-12-06T02:12:59.7295159Z       "sha256": "bc8f2314baab6ccf56d3467043ab300cd11fbba8528106a43b22afa8a3eb24d8"
+2026-12-06T02:12:59.7295546Z     },
+2026-12-06T02:12:59.7295730Z     "ApexExtremal": {
+2026-12-06T02:12:59.7296000Z       "git_blob": "4bb9ef25c676a26f0a07647d59bdf4d69338e3fa",
+2026-12-06T02:12:59.7296571Z       "object_sha256": "6a1b99352671388d07179fcd543d1ee262738040e9c73f29fb791ddc6eb8829b",
+2026-12-06T02:12:59.7297108Z       "sha256": "ead7c791717cd3d8ddf7cf4b652d7010a0c192836ecb07895620d9357797f08e"
+2026-12-06T02:12:59.7297492Z     },
+2026-12-06T02:12:59.7297676Z     "ApexMinimum": {
+2026-12-06T02:12:59.7297957Z       "git_blob": "743afbd87e1bb3ad39e0b0f187ebeab84b78268c",
+2026-12-06T02:12:59.7298432Z       "object_sha256": "a73a4b3624da1b7c2376cefd7cf2a060a46731c8956bd64568120cc9e33e25a4",
+2026-12-06T02:12:59.7298977Z       "sha256": "4af3421d81d2a636e3df2070d529219e48ac3569aa50a92eff632854b7b673c2"
+2026-12-06T02:12:59.7299353Z     },
+2026-12-06T02:12:59.7299546Z     "ApexOrders": {
+2026-12-06T02:12:59.7299811Z       "git_blob": "1a9231ba5f888feafb3dc88e5c290db5e6038ae2",
+2026-12-06T02:12:59.7300285Z       "object_sha256": "d9208ed7cc0f8e4a5b645fc6afe4a7edfc35d375aa8a53f872d6a0965b7a1cb1",
+2026-12-06T02:12:59.7300838Z       "sha256": "18ee5b7ec466730c5f9d75d0214414556740b2b108becfb6be5734ae8547f506"
+2026-12-06T02:12:59.7301227Z     },
+2026-12-06T02:12:59.7301410Z     "ApexPorts": {
+2026-12-06T02:12:59.7301678Z       "git_blob": "910cc9318bce0e4fc58f000c5049d8c9a18d27ae",
+2026-12-06T02:12:59.7302147Z       "object_sha256": "a8c50d6f29f5bc0eea97b6f16fd3058a23cf09011e427c70ef1cad4f7e35bc0b",
+2026-12-06T02:12:59.7302697Z       "sha256": "2c48e68fb4ca102f254fc251f57f5b07047c306cea857c0f55302c9b707ca057"
+2026-12-06T02:12:59.7303078Z     },
+2026-12-06T02:12:59.7303266Z     "ApexSystem": {
+2026-12-06T02:12:59.7303521Z       "git_blob": "4f8bfb475401704b29046edf23611c3a6a407ced",
+2026-12-06T02:12:59.7303974Z       "object_sha256": "4c3911807ab8c8e2d0f2e8edae68650a58962dbc946076fb8de2d9e47f7c8f8e",
+2026-12-06T02:12:59.7304622Z       "sha256": "983af8f62055a8d720c333256207c1224eac22456a5f7b9d433a74de98f52f28"
+2026-12-06T02:12:59.7305002Z     },
+2026-12-06T02:12:59.7305193Z     "CanonicalCount": {
+2026-12-06T02:12:59.7305470Z       "git_blob": "507adb5fbb49e3bf6a3025dc18a0b26e758cff7f",
+2026-12-06T02:12:59.7306083Z       "object_sha256": "de8ae407e800b3b937cf9285d93046051a940c76881e22db742ea5679dee4f2a",
+2026-12-06T02:12:59.7306899Z       "sha256": "590490e40ee1b0ae3a3daee569deb23402722883d148d2340d0ceed170fe79d0"
+2026-12-06T02:12:59.7307291Z     },
+2026-12-06T02:12:59.7307488Z     "CountInvariance": {
+2026-12-06T02:12:59.7307773Z       "git_blob": "ad9a4c1f53b103b5903b4eed4676129f91d7e3d1",
+2026-12-06T02:12:59.7308244Z       "object_sha256": "5377286ec989070f69d680a4a3013b43dea9b2de3ea8be5c3de366ba45b37a06",
+2026-12-06T02:12:59.7308787Z       "sha256": "8818e5ebefbb5e33ca987405305e50554c3e349e25809618560186bb604519e6"
+2026-12-06T02:12:59.7309171Z     },
+2026-12-06T02:12:59.7309368Z     "CountIsomorphism": {
+2026-12-06T02:12:59.7309659Z       "git_blob": "bbb5d940cc3a2e20c0d77545a32db63f03a7cf94",
+2026-12-06T02:12:59.7310134Z       "object_sha256": "847ae50fd182d7aed08c6209e92dffa8fed9255227ae583c0ffcdbdc081ddaee",
+2026-12-06T02:12:59.7310693Z       "sha256": "d782aabce5955af5511a69db98e5787c2ec1c57a3bfe186f3098779d9bb31758"
+2026-12-06T02:12:59.7311093Z     },
+2026-12-06T02:12:59.7311275Z     "CutIncidence": {
+2026-12-06T02:12:59.7311541Z       "git_blob": "50f84d1df61083e8d53d6fb06b7a8d64ccb06185",
+2026-12-06T02:12:59.7311997Z       "object_sha256": "5bc5ad259ad491195693097d155b7855fe5eb09a349fac3fa2de60a59457249d",
+2026-12-06T02:12:59.7312539Z       "sha256": "2c9d8b739abd8222ee69901e8f4380c031ae3537f6e469451e872825c48f93c2"
+2026-12-06T02:12:59.7312916Z     },
+2026-12-06T02:12:59.7313101Z     "CycleCopies": {
+2026-12-06T02:12:59.7313360Z       "git_blob": "e09261c6a14a69c00576a796875b8b289af59933",
+2026-12-06T02:12:59.7313806Z       "object_sha256": "d7839ef9800e2e37299484b64c89cb566d701173bf0ffe1197294523f2b5e381",
+2026-12-06T02:12:59.7314346Z       "sha256": "e938828d4953e38d8e93e54161e8a259b1bc2c5bc7069c4bd03a3925f5604db5"
+2026-12-06T02:12:59.7314724Z     },
+2026-12-06T02:12:59.7314913Z     "CycleTransport": {
+2026-12-06T02:12:59.7315186Z       "git_blob": "fe86a49e768ac9fbd5337f12c25abacd57b74c0c",
+2026-12-06T02:12:59.7315659Z       "object_sha256": "387b5e6d11576f4e567ade5c6b0b8b9b1b99684c014dec8cc1ffa0c80c773eaf",
+2026-12-06T02:12:59.7316218Z       "sha256": "65f55d2144a0016f1d9784db8e42df9024ae94af12b40cf04763e790eacc428b"
+2026-12-06T02:12:59.7316838Z     },
+2026-12-06T02:12:59.7317023Z     "CyclicDegree": {
+2026-12-06T02:12:59.7317293Z       "git_blob": "348ca1c67a995fd240fd9aa3bb62e702254de6aa",
+2026-12-06T02:12:59.7317748Z       "object_sha256": "9f7497bc1f1b24f227016775ec3519fd68d2c4f2319d570ef208d58768098ee7",
+2026-12-06T02:12:59.7318298Z       "sha256": "4eeeeb6b2f1de2852b083a1b91020403caca2ae9b61d934da62d9636b893f068"
+2026-12-06T02:12:59.7318690Z     },
+2026-12-06T02:12:59.7318876Z     "CyclicRuler": {
+2026-12-06T02:12:59.7319136Z       "git_blob": "99645282101bad246f6160b0bfd187471a21a060",
+2026-12-06T02:12:59.7319598Z       "object_sha256": "2b889c1c6666fdc500b0f0e32a10319cf613de77f18b1a04c374c720d4ce7e5e",
+2026-12-06T02:12:59.7320141Z       "sha256": "7dbe9bb79edcb3318e4e1e6ec72e4b2c766784747b323248b95af554d1b54ca0"
+2026-12-06T02:12:59.7320546Z     },
+2026-12-06T02:12:59.7320731Z     "EdgePentagons": {
+2026-12-06T02:12:59.7321007Z       "git_blob": "158b999f6389943f87e2dbbe0f7cb2cec982753d",
+2026-12-06T02:12:59.7321461Z       "object_sha256": "88db05ca45f1a18872fc7f886266b9c014da504d44b31e6043b81dc9a592895b",
+2026-12-06T02:12:59.7322000Z       "sha256": "ea47e77653d13f352c482a32fd6c243c5aa894c2cae02ff97b54c8bb10b154b1"
+2026-12-06T02:12:59.7322381Z     },
+2026-12-06T02:12:59.7322586Z     "EndpointFriendshipCore": {
+2026-12-06T02:12:59.7322885Z       "git_blob": "59c84959e3f2105cb10d6e21766c59809a5d1067",
+2026-12-06T02:12:59.7323491Z       "object_sha256": "3edd44df063467a476401a0867e14df95fa8b171e68aba3d22b5bec7d8926f41",
+2026-12-06T02:12:59.7324039Z       "sha256": "af9ee292455f18b0f13c47e683326c998ff1469d2539b870916a80e12475b23c"
+2026-12-06T02:12:59.7324414Z     },
+2026-12-06T02:12:59.7324599Z     "EndpointLeave": {
+2026-12-06T02:12:59.7324872Z       "git_blob": "ac3b145ab057d73f969e53c55cdce054ea230a6b",
+2026-12-06T02:12:59.7325475Z       "object_sha256": "14f1cbe05e717d28921f7e9ec775ace41afe28e8cc574b7d1787fe2773ce03aa",
+2026-12-06T02:12:59.7326027Z       "sha256": "d2ca293f20a64c2ef02153e2992947fc28fd9a7dbeefd6e5af55e50e93d2968e"
+2026-12-06T02:12:59.7326558Z     },
+2026-12-06T02:12:59.7326757Z     "FiniteFieldPolarity": {
+2026-12-06T02:12:59.7327064Z       "git_blob": "3c2c6ff28f75dcf1d4e2d7c75bda6be0be74077f",
+2026-12-06T02:12:59.7327529Z       "object_sha256": "f11d18952618e8d99d4eefb321e1c30936f350147a978e5abb3a95e3863b0da2",
+2026-12-06T02:12:59.7328067Z       "sha256": "f82daabf34359961d752c373a2e46dd3370c42b6e5c14c5ee262531763d3a34d"
+2026-12-06T02:12:59.7328447Z     },
+2026-12-06T02:12:59.7328636Z     "FiniteRestore": {
+2026-12-06T02:12:59.7328911Z       "git_blob": "fae04cd5f2b1ac60197aa3a5eefac3c914fac574",
+2026-12-06T02:12:59.7329387Z       "object_sha256": "9b32ea1fd460d41b8d3dc02c681060bddd8b11182faccaa47b15c037f53eb934",
+2026-12-06T02:12:59.7329937Z       "sha256": "3f383442de9e71c96b890206aa5b52d9b330c66ae900262591e7c846ac2357c9"
+2026-12-06T02:12:59.7330315Z     },
+2026-12-06T02:12:59.7330678Z     "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring": {
+2026-12-06T02:12:59.7331177Z       "git_blob": "4f63e2bba8b49db28daab9c60baa14dd1fd7af67",
+2026-12-06T02:12:59.7331650Z       "object_sha256": "a1e9ff708e2067defefc64a5219b7c71decc283731704c1edd35e403022268de",
+2026-12-06T02:12:59.7332206Z       "sha256": "3cfb94cb7964f8a6b39398e0ccd20c73eb77461f666f4e40a3c72b791669c1eb"
+2026-12-06T02:12:59.7332592Z     },
+2026-12-06T02:12:59.7332916Z     "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey": {
+2026-12-06T02:12:59.7333381Z       "git_blob": "9ad9e73d898e9b0cca1db96f1c537466bc07f385",
+2026-12-06T02:12:59.7333847Z       "object_sha256": "1d94c00e136eb0c03807dddf9b3072b4fbd71eef2f0b3572e0f027614afd682c",
+2026-12-06T02:12:59.7334408Z       "sha256": "6e52e0b8c4bb54f0a6dc53035577f48d4866008c7c23151f0ded8f17d4a82a91"
+2026-12-06T02:12:59.7334831Z     },
+2026-12-06T02:12:59.7335031Z     "GadgetCardinality": {
+2026-12-06T02:12:59.7335314Z       "git_blob": "9de77e37c1b01c6c265018cc5b4f025f512833fa",
+2026-12-06T02:12:59.7335776Z       "object_sha256": "d6d58725645eaa7cec821f52833fe97078bde620fe96ed24b452171536e1508e",
+2026-12-06T02:12:59.7336410Z       "sha256": "82b148a253f599ec63d85d55091a59c110d0c6475ed552464ab55e2bd79b1853"
+2026-12-06T02:12:59.7336786Z     },
+2026-12-06T02:12:59.7336966Z     "GraphCut": {
+2026-12-06T02:12:59.7337221Z       "git_blob": "65e485e4df34f8142778c3dfbe71e2fca98c5d3d",
+2026-12-06T02:12:59.7337678Z       "object_sha256": "9cd0b2e26008a7a0ac0c4a88b9f21b4f0367701df6cdc873de386923e4b8c859",
+2026-12-06T02:12:59.7338230Z       "sha256": "b8aae88e60551487dece0fd461f1b25464998a5e4de2010779bd03e08134980e"
+2026-12-06T02:12:59.7338610Z     },
+2026-12-06T02:12:59.7338809Z     "GraphOrderConstruction": {
+2026-12-06T02:12:59.7339109Z       "git_blob": "d0b9176e78262a03f3922312d7985ae2cc472289",
+2026-12-06T02:12:59.7339552Z       "object_sha256": "d4b692a1ed098774e62539286462d5f2787c98286879a2b4132a22c8979b9b20",
+2026-12-06T02:12:59.7340089Z       "sha256": "e576f61beaa3217a891e46382ff325068c477b7b1e5443c4ae83df2609ce0f9e"
+2026-12-06T02:12:59.7340468Z     },
+2026-12-06T02:12:59.7340656Z     "HostDegrees": {
+2026-12-06T02:12:59.7340924Z       "git_blob": "36ba6fe16cc6800e3ada58f2d2badec49bb6e571",
+2026-12-06T02:12:59.7341393Z       "object_sha256": "7fcb9c6ddc35ccd6434418e501723b443a237b273b5714e03e7daf144005b5e7",
+2026-12-06T02:12:59.7341936Z       "sha256": "e62c544dec669fe7b081226e6847d57a993ec20e8bcb071795ce1c90d7ee5bb3"
+2026-12-06T02:12:59.7342320Z     },
+2026-12-06T02:12:59.7342504Z     "HostDeletion": {
+2026-12-06T02:12:59.7342881Z       "git_blob": "8b5bc6c33f656254615728b9e98a543a4061fa3c",
+2026-12-06T02:12:59.7343338Z       "object_sha256": "635cc4c047a0d105f8bbd1d1004839e58bbf61b73f75f414a0f2133c4373138a",
+2026-12-06T02:12:59.7343880Z       "sha256": "d962452b3fd8e78660b3e20ba01edc025a3ecd2401e3246fee1ec0ed15b772f8"
+2026-12-06T02:12:59.7344366Z     },
+2026-12-06T02:12:59.7344556Z     "InfinityAmbient": {
+2026-12-06T02:12:59.7344833Z       "git_blob": "7027b385080f145feae8bf1daa59d9be8f221a4e",
+2026-12-06T02:12:59.7345298Z       "object_sha256": "83cf8e2eb66d022d644a0aa63feaa64e8d380fc388fdde1254e971794b179268",
+2026-12-06T02:12:59.7345836Z       "sha256": "bf4256037e983b74ea7c10822d69b865d021995a1e1342c27dc5222d0c99d657"
+2026-12-06T02:12:59.7346211Z     },
+2026-12-06T02:12:59.7346502Z     "InfinityOrders": {
+2026-12-06T02:12:59.7346774Z       "git_blob": "6d5412a8a16a20be4e2dca7185fb01ce58c00acc",
+2026-12-06T02:12:59.7347228Z       "object_sha256": "87b750697d3857078928044afee7d4a58ddd27016246be57636a4e9cdea0231b",
+2026-12-06T02:12:59.7347769Z       "sha256": "520ad75572ea2fb816e70ff5867f60798f1bac2cdd90ec1a96114e02df5686a7"
+2026-12-06T02:12:59.7348159Z     },
+2026-12-06T02:12:59.7348345Z     "InteriorOrders": {
+2026-12-06T02:12:59.7348628Z       "git_blob": "33eaecfe5c7523f6a8d7487ffaa081da39bc246b",
+2026-12-06T02:12:59.7349089Z       "object_sha256": "16eee707343456177b8a61a866100313b74d750c1e3a77c3e02a51eef20cd675",
+2026-12-06T02:12:59.7349632Z       "sha256": "ed9e8916f582b660f4c9144a8bb1fbfdb9173c16bc19a49c4d0abd0415131f58"
+2026-12-06T02:12:59.7350020Z     },
+2026-12-06T02:12:59.7350205Z     "LeaveDegree": {
+2026-12-06T02:12:59.7350463Z       "git_blob": "f197b26cc90fc9755222f6568244765e8d864788",
+2026-12-06T02:12:59.7350917Z       "object_sha256": "be396a761fc4cca15440ff548c31113e8687c26cdeac5841f865645203e27ffd",
+2026-12-06T02:12:59.7351459Z       "sha256": "e260df52b510650f3887f3be9809ebd1a397a3841e35ec22301991f514726adc"
+2026-12-06T02:12:59.7351834Z     },
+2026-12-06T02:12:59.7352020Z     "LeaveMatrix": {
+2026-12-06T02:12:59.7352296Z       "git_blob": "eb13bcdb7be3b8f22e19939021a7f8d62e035eea",
+2026-12-06T02:12:59.7352765Z       "object_sha256": "6a4c7b92d4a112cc9891c0fce46c813dfb404a86869af29b4e21c8670c22b326",
+2026-12-06T02:12:59.7353303Z       "sha256": "8c2c0f38aa163e8688478381c6d7d86835bd12c0c968e2750b0231f9289f4591"
+2026-12-06T02:12:59.7353680Z     },
+2026-12-06T02:12:59.7353860Z     "LiteralFour": {
+2026-12-06T02:12:59.7354119Z       "git_blob": "b231fcb0719c810aada06584d9749fe0edab12b5",
+2026-12-06T02:12:59.7354585Z       "object_sha256": "b92605baed4a1d27dc5c5c334468a6fe9d7b12bb4fa3c0e01825b8e5815f3941",
+2026-12-06T02:12:59.7355134Z       "sha256": "a9489188c44733cd66584a273fbdc584f5b6b6478a49b36d38414c0a92fcef76"
+2026-12-06T02:12:59.7355513Z     },
+2026-12-06T02:12:59.7355704Z     "MarkedWithinClass": {
+2026-12-06T02:12:59.7355986Z       "git_blob": "34d15cf2ff8c45689b380deac7245b653123b6c0",
+2026-12-06T02:12:59.7356555Z       "object_sha256": "8cc4ba2bb8602bae61c3ec6fe28d05be69edf6cb2cf74ce1d6a31cfcaca8869e",
+2026-12-06T02:12:59.7357122Z       "sha256": "864e8d6e46dcc03ddb027d41c781e3d50d87a9385402339f44c07880dcb6e6c6"
+2026-12-06T02:12:59.7357504Z     },
+2026-12-06T02:12:59.7357701Z     "ObstructionPrimeGap": {
+2026-12-06T02:12:59.7357990Z       "git_blob": "c93424b54785b45d6c2daf67b3a899279eb4e406",
+2026-12-06T02:12:59.7358454Z       "object_sha256": "19d4c8d7531ad62370cb7cb379c0781b0ff19d0b155ef6ae3f2f795bdf80d651",
+2026-12-06T02:12:59.7359009Z       "sha256": "e0bd31a3503ec6369749c2363cc5f636928e2be8ba9a07c26588b9adfee4c813"
+2026-12-06T02:12:59.7359390Z     },
+2026-12-06T02:12:59.7359587Z     "PartialOrderBounds": {
+2026-12-06T02:12:59.7359874Z       "git_blob": "8b40bdb2f28f54810185f165adf559721cade19b",
+2026-12-06T02:12:59.7360338Z       "object_sha256": "f4ecf3809ba3b3f2f95032606a109eb3cfe7c56efc2ba1197b0de6095024a8a7",
+2026-12-06T02:12:59.7360882Z       "sha256": "318a8c2deb2a04bbad0f905262e466e0349a986b8f6462556997bff2417ac245"
+2026-12-06T02:12:59.7361266Z     },
+2026-12-06T02:12:59.7361455Z     "PartialSwitch": {
+2026-12-06T02:12:59.7361848Z       "git_blob": "6eef2fa4eeee42d769eeebccae592fde632b43ca",
+2026-12-06T02:12:59.7362319Z       "object_sha256": "89b2b5d2fd318e4152e39d8659cc128771bd983146d0bf0d990b4af03061fcf7",
+2026-12-06T02:12:59.7363139Z       "sha256": "a7247c0c5ef77e674f8c3ab1cfb8d769c0eb9be6939ffc6ad00bdc9d54f7bb63"
+2026-12-06T02:12:59.7364310Z     },
+2026-12-06T02:12:59.7364805Z     "PlatformRamsey": {
+2026-12-06T02:12:59.7365425Z       "git_blob": "04d20988eeab25fe14da3cbee80771a6bebb8ed1",
+2026-12-06T02:12:59.7366830Z       "object_sha256": "ffa20416254a33cef180252796e7cf91d49b9ca5d6ef28d334d5862d98890490",
+2026-12-06T02:12:59.7367904Z       "sha256": "6280eea53f1fe62c24c26a03c55d914d0ec11f7ef786d5dbc6cecbdeb64cb428"
+2026-12-06T02:12:59.7368477Z     },
+2026-12-06T02:12:59.7368801Z     "PrimeBandArithmetic": {
+2026-12-06T02:12:59.7369195Z       "git_blob": "e4b2008a0614cc434e0345d682d5252252877aa8",
+2026-12-06T02:12:59.7369846Z       "object_sha256": "79443fd0988f19af9b6ac7c6c6be6dc393add945b75453ce7da3cbcdae327735",
+2026-12-06T02:12:59.7370504Z       "sha256": "d4a2c399b845001e616493c31a3d3550235f19b0b0b391415910691fadfc57a0"
+2026-12-06T02:12:59.7370958Z     },
+2026-12-06T02:12:59.7371331Z     "PrimeCheck": {
+2026-12-06T02:12:59.7371823Z       "git_blob": "18988f7e99a9ba411a704b01f20b1714f68a9199",
+2026-12-06T02:12:59.7372860Z       "object_sha256": "b17988432339072a95ecf598afad06ab4c507dcda642899edd624b8439422b8f",
+2026-12-06T02:12:59.7373521Z       "sha256": "c5de40000ed9de81c035e858663d1c8046c6406381bae6df3637f607f821b814"
+2026-12-06T02:12:59.7373978Z     },
+2026-12-06T02:12:59.7374318Z     "PrimeFiber": {
+2026-12-06T02:12:59.7374678Z       "git_blob": "2b357900aef3f308f2b47e4ad4ca22d4994858ac",
+2026-12-06T02:12:59.7385898Z       "object_sha256": "367903dc3d400c12ffd0a2ffc67a20ef381fc1fe65feddf89f18b53f2eb99f78",
+2026-12-06T02:12:59.7387194Z       "sha256": "9f8bb0d5d88410986fb082f6bfab55b3412469a808a51ca18bdbdfb8a67c64b7"
+2026-12-06T02:12:59.7387937Z     },
+2026-12-06T02:12:59.7388293Z     "PrimeFiberOrders": {
+2026-12-06T02:12:59.7388829Z       "git_blob": "9aacc217bdf75634acfe1057b4cd4344cb62a448",
+2026-12-06T02:12:59.7389342Z       "object_sha256": "744da619721dc59d1aa404a653c9be7e3a3141f7cd59a5ec6fcf0df47c8aa5bd",
+2026-12-06T02:12:59.7389919Z       "sha256": "b2659aaec39b594e3ddc657f62f88b26e99c861c3de7679bba9223e07fbabf56"
+2026-12-06T02:12:59.7390323Z     },
+2026-12-06T02:12:59.7390526Z     "PrimeInverseLabels": {
+2026-12-06T02:12:59.7390837Z       "git_blob": "37dc62f0cadf6410bbc99ade623de1bb0860693d",
+2026-12-06T02:12:59.7391932Z       "object_sha256": "f73c11f71b16d47b09453c810dbb6545b713d230ed528e1c013b7f0d8238c745",
+2026-12-06T02:12:59.7392652Z       "sha256": "b46ae96d259c95aded35f760df43233196e252ae4e0cb3dcec0a948dd0652002"
+2026-12-06T02:12:59.7393051Z     },
+2026-12-06T02:12:59.7393254Z     "PrimeOrderBounds": {
+2026-12-06T02:12:59.7393648Z       "git_blob": "a1a8d3d3eff325f292c891705ed9d998941e7e41",
+2026-12-06T02:12:59.7394427Z       "object_sha256": "c43ad469caf098f55e02eb40ed831881f76e86e0aaa3ce902af8b7454a2dea39",
+2026-12-06T02:12:59.7395441Z       "sha256": "a8a845e06d2b480f26c466731bbcf2a5d63171e7594bf2dbe5b3cb1329a1ed0a"
+2026-12-06T02:12:59.7396125Z     },
+2026-12-06T02:12:59.7396607Z     "PrimeOrders": {
+2026-12-06T02:12:59.7397018Z       "git_blob": "ec4c5f935beb8236c4278cfe53714b812692ef63",
+2026-12-06T02:12:59.7397741Z       "object_sha256": "336658301a598bb13231bbd3d2d53a0111cf07c96434d6da7e44ae365c0c1b0a",
+2026-12-06T02:12:59.7398665Z       "sha256": "557ba1fdaf7d5a3116a1ddb52d8900c18b04a5c678fe2b5afbaadf5de8638312"
+2026-12-06T02:12:59.7399375Z     },
+2026-12-06T02:12:59.7399669Z     "PrimePartial": {
+2026-12-06T02:12:59.7400083Z       "git_blob": "b8b4776ae263892e48c261edd994196c3c678005",
+2026-12-06T02:12:59.7400824Z       "object_sha256": "c863bd38b43fdd9a5725bb61390892a0567d935279adb090f6b1f72422cf24b8",
+2026-12-06T02:12:59.7401703Z       "sha256": "a156c3e659beb4b38bb65999aed899476c2a7f6ab355fa8db32ec2e38e141d0c"
+2026-12-06T02:12:59.7402354Z     },
+2026-12-06T02:12:59.7402680Z     "PrimePartialBase": {
+2026-12-06T02:12:59.7403368Z       "git_blob": "780d39e5df5fbe8ca2b72584ee4c933518f6218b",
+2026-12-06T02:12:59.7404220Z       "object_sha256": "8ae467776bd536efee070bbcb53e0929829c9f599c82205e691979fde75cc566",
+2026-12-06T02:12:59.7404912Z       "sha256": "1ba03ab76221c95637bf3aa451ad3c5f2f96b1666d9eddf14e92cc9cfcda7c26"
+2026-12-06T02:12:59.7405689Z     },
+2026-12-06T02:12:59.7405907Z     "PrimePartialCoordinates": {
+2026-12-06T02:12:59.7406448Z       "git_blob": "6dd9635bae4e1bc9af8a512471f790f8a3cc73e9",
+2026-12-06T02:12:59.7407051Z       "object_sha256": "1ade6a277100255870ef67f2c2b7389d8a6246d66c7fa71082f99b24ef64b20f",
+2026-12-06T02:12:59.7407854Z       "sha256": "f72e83e45ba127134211f1abcb06e0adcd51988683457f10349021ca6e73058d"
+2026-12-06T02:12:59.7408267Z     },
+2026-12-06T02:12:59.7408474Z     "PrimePartialInterval": {
+2026-12-06T02:12:59.7408833Z       "git_blob": "c18b811b3c0962fcb37b4c81a110d4a2d832bdc4",
+2026-12-06T02:12:59.7409386Z       "object_sha256": "19b90e39f574c5842bc5d5ee981efedce6aba5e10becda315741fb4c350f81de",
+2026-12-06T02:12:59.7409967Z       "sha256": "4d3c5818ead17a9bf36659ee0dbf4dd8cc40d2238982137a1fcb2d3c19eca712"
+2026-12-06T02:12:59.7410362Z     },
+2026-12-06T02:12:59.7410571Z     "PrimePartialLabels": {
+2026-12-06T02:12:59.7410867Z       "git_blob": "3581711c2791327a0dd8779a3bee3d54584f17ae",
+2026-12-06T02:12:59.7411337Z       "object_sha256": "8221a23e90fcbc16daa199c000bcf7922d185d490334f703cb0e8a96668718a6",
+2026-12-06T02:12:59.7411900Z       "sha256": "f4015bcb7ab1b9c85dea190c691b1e11b2c7e9f04181454cb5015a40bb203d4a"
+2026-12-06T02:12:59.7412297Z     },
+2026-12-06T02:12:59.7412498Z     "PrimePartialShell": {
+2026-12-06T02:12:59.7412787Z       "git_blob": "1b16aa634602ed84fad647f41fa47e7a558166ca",
+2026-12-06T02:12:59.7413251Z       "object_sha256": "a434f7cd09a4f85d0b41b69497e07a591cd3b2a360f9d626a0969a951be90f92",
+2026-12-06T02:12:59.7413803Z       "sha256": "cccf30a2a688b4a21effc6364d72baf2760a578757f4f487929cdbf61412c657"
+2026-12-06T02:12:59.7414192Z     },
+2026-12-06T02:12:59.7414397Z     "PrimePowerSquare": {
+2026-12-06T02:12:59.7414678Z       "git_blob": "221a34e7e327fa2ef4126ae8eda95d5c7835aa6b",
+2026-12-06T02:12:59.7415274Z       "object_sha256": "88fb084d8368971e38dfbc4fbda212490eeb81a807ba55fc18c00887a966d454",
+2026-12-06T02:12:59.7415835Z       "sha256": "da99c0c11f0c5deb8bf605f5dafbc5608469b2ef07a96aebf8c69132b8af0459"
+2026-12-06T02:12:59.7416222Z     },
+2026-12-06T02:12:59.7416623Z     "PrimeRuler": {
+2026-12-06T02:12:59.7416895Z       "git_blob": "01fac38b23e6a5e708cf7319f0e68f343b24ddf0",
+2026-12-06T02:12:59.7417345Z       "object_sha256": "c904a97636405fc01f8c8d7b7fbfc15f951067598a8b77289a74b738214f5e7b",
+2026-12-06T02:12:59.7417889Z       "sha256": "fa46c3743fba3df661d10d0df44cbeca0bfe1cf7aab47eb4385ed0a53d6a2874"
+2026-12-06T02:12:59.7418277Z     },
+2026-12-06T02:12:59.7418477Z     "PrimeRulerDivisors": {
+2026-12-06T02:12:59.7418774Z       "git_blob": "31f8e9bcb39cbc899ed83f97316aa9e3149dc0c8",
+2026-12-06T02:12:59.7419244Z       "object_sha256": "4e57f5e9c242b19370c62e92aec317c480dd2a01832076fe02085459c869e69a",
+2026-12-06T02:12:59.7419784Z       "sha256": "7bd79adcf1a4cf483f4a9743e13682290ea1413fff978f4e5b5217af95a00f40"
+2026-12-06T02:12:59.7420166Z     },
+2026-12-06T02:12:59.7420362Z     "PrimeRulerMathlib": {
+2026-12-06T02:12:59.7420663Z       "git_blob": "1dbdd090877a052586c9aa7406d2c3f0cf9c6f10",
+2026-12-06T02:12:59.7421127Z       "object_sha256": "121633d6a1ff72cd438668fbf5c993d5dfd3beaa599c742d93652cef5b184a15",
+2026-12-06T02:12:59.7421681Z       "sha256": "d326399aa433f4a5469a01a55184e0a87c36a806f00ad7d27d792de50a9086c0"
+2026-12-06T02:12:59.7422061Z     },
+2026-12-06T02:12:59.7422275Z     "PrimeRulerOrders": {
+2026-12-06T02:12:59.7422566Z       "git_blob": "ddf8ebdf66e98ee5ca16fca41e4521a2c42556be",
+2026-12-06T02:12:59.7423038Z       "object_sha256": "0e75f7c6d2b06e4c8e3c29ffef50e34f965c1c0b3aed17c973ff77710a2e768a",
+2026-12-06T02:12:59.7423579Z       "sha256": "315b3570774f662c4cbac390848a0cfca0087d2d5071aa97a13df36b4ba3ef00"
+2026-12-06T02:12:59.7423958Z     },
+2026-12-06T02:12:59.7424389Z     "PrimeTruncate": {
+2026-12-06T02:12:59.7424675Z       "git_blob": "8ab0bf16015284f1fe7c7bddce1614adc23f9580",
+2026-12-06T02:12:59.7425138Z       "object_sha256": "0894b85f670dd3ec6f52179ddd206a7537aaaadc4b0a76a730587bad0f99db8f",
+2026-12-06T02:12:59.7426085Z       "sha256": "ea20eaed2a300dcae05a30565ce8d8e38f59593a8c7c7fba731fc623431f637c"
+2026-12-06T02:12:59.7426947Z     },
+2026-12-06T02:12:59.7427269Z     "QuadraticTail": {
+2026-12-06T02:12:59.7427731Z       "git_blob": "11a2992e5c814570234a90ca79e0f4743781f32b",
+2026-12-06T02:12:59.7428211Z       "object_sha256": "8fad6e6c7ca2d77655dc600b4f6e1b71da77cfb7b12a3fcc3f5b837822fd5c69",
+2026-12-06T02:12:59.7429237Z       "sha256": "333da81566aab2d6aaff5e716482fddfabc70b79bc5e42fecbe9eb4730854e87"
+2026-12-06T02:12:59.7430011Z     },
+2026-12-06T02:12:59.7430361Z     "QuotientMoments": {
+2026-12-06T02:12:59.7430882Z       "git_blob": "9e6c6556d7ab19547b0969982b968aa90ae64230",
+2026-12-06T02:12:59.7432000Z       "object_sha256": "4329607fc380e67476e5c0e2b3e1c0671867446fe723fecd0f539ced21f9ae98",
+2026-12-06T02:12:59.7433010Z       "sha256": "741c36c7a5caa41271f55b54104da8ce7df2784e786236d05ecea96449826093"
+2026-12-06T02:12:59.7433781Z     },
+2026-12-06T02:12:59.7434145Z     "RamseyColorings": {
+2026-12-06T02:12:59.7434761Z       "git_blob": "03c3c3b76eb7ff2a88e7d0f6475df31c9cd1403d",
+2026-12-06T02:12:59.7435444Z       "object_sha256": "2814204a53f0513583c58d2eb497daaca7d1d518a007511a21ac32821c99c8f0",
+2026-12-06T02:12:59.7435989Z       "sha256": "992d76862907fa040e9f5a5c6037191f0c8f9d0866c866d1b013831306af7d44"
+2026-12-06T02:12:59.7436579Z     },
+2026-12-06T02:12:59.7436782Z     "RamseyThreshold": {
+2026-12-06T02:12:59.7437076Z       "git_blob": "84f9ef0451939caa32c300f81b386b7f3bacef5b",
+2026-12-06T02:12:59.7437934Z       "object_sha256": "f997c680614248596c29fd2c9be5a1b6bd79cf819963757db32769922ff2dde9",
+2026-12-06T02:12:59.7438580Z       "sha256": "c1f4e7527e7f2f91722e87c465f04f68fbfe8065da9ed6ef8abd7ee0a302df92"
+2026-12-06T02:12:59.7438979Z     },
+2026-12-06T02:12:59.7439174Z     "RamseyWitness": {
+2026-12-06T02:12:59.7439452Z       "git_blob": "d4890eaf500dd728c9a5acb8e611a4febd20b2b2",
+2026-12-06T02:12:59.7440085Z       "object_sha256": "fa007d4062f35e71546c9cea8fc52a2a396c647098c5d3e2a41abad410d8a4c9",
+2026-12-06T02:12:59.7440784Z       "sha256": "2ca159fff597dc8215be6f357c3a5209724d72d6573d28f1ee9c148c4baf7824"
+2026-12-06T02:12:59.7441382Z     },
+2026-12-06T02:12:59.7441694Z     "RegularOrders": {
+2026-12-06T02:12:59.7442149Z       "git_blob": "6c686cf4b6478a9c5b987a28db91dcbbc34939d7",
+2026-12-06T02:12:59.7442981Z       "object_sha256": "1005cbc46be34f4dc7318bf9d29c2cb3be7f70f0ff42a6bcd6fc137843157476",
+2026-12-06T02:12:59.7443744Z       "sha256": "8703cfcbdb520aef70ce4a97e609a0ee99b7594df4762208ac6af7102136631e"
+2026-12-06T02:12:59.7444141Z     },
+2026-12-06T02:12:59.7444346Z     "RelativePrimeOrders": {
+2026-12-06T02:12:59.7444655Z       "git_blob": "522b33a833f6f11a5cd8d72ee7863a062e8a5189",
+2026-12-06T02:12:59.7445134Z       "object_sha256": "01ea0216c762d6bdcb3cfad20d521665d27fbb391906efb800dad1dd0f3e950d",
+2026-12-06T02:12:59.7445694Z       "sha256": "bfb593bf391dc5d1715b8c1b2774d2dc87db240717d50cc9ada7bab04626c71d"
+2026-12-06T02:12:59.7446080Z     },
+2026-12-06T02:12:59.7446506Z     "RestoreComponent": {
+2026-12-06T02:12:59.7446920Z       "git_blob": "afbe6f1264942adccb590d9573f70db751130a49",
+2026-12-06T02:12:59.7447398Z       "object_sha256": "43a7cafc067d124cdcb4651f397053c482c396d1cdbe33d8d33a7efc6961db5e",
+2026-12-06T02:12:59.7447949Z       "sha256": "382b9c9d5f5da87504a89dfd5c313109382ffe9071bcba592f8236b2ad0331b8"
+2026-12-06T02:12:59.7448330Z     },
+2026-12-06T02:12:59.7448524Z     "RulerArithmetic": {
+2026-12-06T02:12:59.7448804Z       "git_blob": "0bae1cc80b5c6643d9390b78f74ccb27292bd592",
+2026-12-06T02:12:59.7449261Z       "object_sha256": "475fb50a64452604631c83a888cf7a8eb0ac81a757eb6fb2e76d8971b0832b7d",
+2026-12-06T02:12:59.7449802Z       "sha256": "e0149ec981220dc1ed76122fd0a7973e34f0981d9797930f0e0cff3a5ae9662f"
+2026-12-06T02:12:59.7450374Z     },
+2026-12-06T02:12:59.7450583Z     "SimpleEdgeCount": {
+2026-12-06T02:12:59.7450866Z       "git_blob": "b4e00012ae02b4f1943e06dd8c7af0d2975cf9a5",
+2026-12-06T02:12:59.7451337Z       "object_sha256": "fde2d9791f047d5f5f859057bd12a59405d8803dd7bb3af8e3418e97d3a0a8a9",
+2026-12-06T02:12:59.7451999Z       "sha256": "eb18c7628ca12c16f300107acfcc89d378c9a67b4e142593a16eb6f259a3c39d"
+2026-12-06T02:12:59.7452377Z     },
+2026-12-06T02:12:59.7452561Z     "SimpleFour": {
+2026-12-06T02:12:59.7452823Z       "git_blob": "91ccc7c56d71e457c3e934746bd3a8952ae2a5fb",
+2026-12-06T02:12:59.7453275Z       "object_sha256": "0c2193a84536dbc11d375e8442d938f9f1358f20c5d80edf2442ed6200b97afd",
+2026-12-06T02:12:59.7453824Z       "sha256": "f61c0afed8f5725a8d319c659bdccbdf8f5cef29b57b1b18fbd9d8523948b58f"
+2026-12-06T02:12:59.7454209Z     },
+2026-12-06T02:12:59.7454432Z     "SquarePlatformUpper": {
+2026-12-06T02:12:59.7454719Z       "git_blob": "26d3965865456dbf19745cc6aaf4769f9598f9aa",
+2026-12-06T02:12:59.7455189Z       "object_sha256": "c0e245aaf1e8f3e4fde8d878d7f418f8b96ba4649e09cf74d13b512372ddd151",
+2026-12-06T02:12:59.7455751Z       "sha256": "9d8c4b0f8cd3865ab25988b51bf6e8ce3febdf630c2fdbe23b9ab1c9f188d798"
+2026-12-06T02:12:59.7456137Z     },
+2026-12-06T02:12:59.7456570Z     "SquareRamseyWitness": {
+2026-12-06T02:12:59.7456874Z       "git_blob": "d233fcfac31c0adda44215c938274f5dfd399893",
+2026-12-06T02:12:59.7457331Z       "object_sha256": "17a83a2b719c62fe5383f5e43366c46a2a9d05bf6f01c555508fd7f09ec5cdd9",
+2026-12-06T02:12:59.7457869Z       "sha256": "71650200f25c9aba2a52b2523a83abf02cd1d55a82e3892e6b0c38fdad13460d"
+2026-12-06T02:12:59.7458255Z     },
+2026-12-06T02:12:59.7458486Z     "TerminalCounting": {
+2026-12-06T02:12:59.7458775Z       "git_blob": "baa25506bc50eb81ab2b98f8beff4190b5397442",
+2026-12-06T02:12:59.7459243Z       "object_sha256": "972e475eba75562f3a8d9601ff4bc1dcbe7deb1c08fe25bb3da5516286b8990d",
+2026-12-06T02:12:59.7459780Z       "sha256": "f3ca204e778a390e2e81633bbc93758415f442f88c630a69064061ff29320d49"
+2026-12-06T02:12:59.7460160Z     },
+2026-12-06T02:12:59.7460348Z     "TruncatedOrders": {
+2026-12-06T02:12:59.7460610Z       "git_blob": "54078b8857932a403540f9398209416048169b4b",
+2026-12-06T02:12:59.7461066Z       "object_sha256": "7215cbe238bdb669769ffd996157f834eafa699693d31bd6149bed7e5297be78",
+2026-12-06T02:12:59.7461605Z       "sha256": "796530ac98313f5a0c859628b44e808fb653824ca316d3249aaa27f7560b97a4"
+2026-12-06T02:12:59.7461972Z     },
+2026-12-06T02:12:59.7462160Z     "TuranComparison": {
+2026-12-06T02:12:59.7462429Z       "git_blob": "1e2699a0446fe3f2c2225f668caf167ed8ee0f08",
+2026-12-06T02:12:59.7462865Z       "object_sha256": "6578854701209503173a5c5400350d1b28679778b17b8c57e053acc923b04cde",
+2026-12-06T02:12:59.7463370Z       "sha256": "22254525f56ad83748b2761470ea31f2129f344050fa35f2cf72487f181720f5"
+2026-12-06T02:12:59.7463737Z     },
+2026-12-06T02:12:59.7463917Z     "TuranExtrema": {
+2026-12-06T02:12:59.7464181Z       "git_blob": "0f3af9acafac525c95a0317a6322d307114a2eeb",
+2026-12-06T02:12:59.7464636Z       "object_sha256": "0f3b3b0f3705102b26190a2668833e2a85d7c6fa91c5e354d617867c9e6035de",
+2026-12-06T02:12:59.7465166Z       "sha256": "ec9395fdfd173bac231d6a7115eb25cd98c0f23c645d0427235845daece1c685"
+2026-12-06T02:12:59.7465544Z     },
+2026-12-06T02:12:59.7465737Z     "UnorderedCount": {
+2026-12-06T02:12:59.7466004Z       "git_blob": "f82c10ee81211e516dc6009ae84e24b88196164e",
+2026-12-06T02:12:59.7466632Z       "object_sha256": "ea06d7d9251313b82b41f85f422660e2fd2bb800412981c1658be17799ee001c",
+2026-12-06T02:12:59.7467162Z       "sha256": "451f0884571538781b0e2bf9ddafb85321d977d1b5cc4585843c91efb5949c70"
+2026-12-06T02:12:59.7467530Z     },
+2026-12-06T02:12:59.7467713Z     "WithinClass": {
+2026-12-06T02:12:59.7467974Z       "git_blob": "ada4e698f239c30025bd398c5c2fcf04d47162ef",
+2026-12-06T02:12:59.7468426Z       "object_sha256": "1fa93105393c54741387beb920a55ec4e5a4594d2548752c908c627cfc0bbe90",
+2026-12-06T02:12:59.7469091Z       "sha256": "9b2dc1881212e9d4ca017aa705ddfa5951a5fdf5cd4381ee570fd2544abd73f4"
+2026-12-06T02:12:59.7469479Z     }
+2026-12-06T02:12:59.7469651Z   },
+2026-12-06T02:12:59.7469827Z   "steps": {
+2026-12-06T02:12:59.7470029Z     "ApexAmbient": {
+2026-12-06T02:12:59.7470236Z       "command": [
+2026-12-06T02:12:59.7470559Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7471058Z         "-j1",
+2026-12-06T02:12:59.7471251Z         "-M5000",
+2026-12-06T02:12:59.7471450Z         "-o",
+2026-12-06T02:12:59.7471768Z         "/home/runner/work/math-work/math-work/receipt/objects/ApexAmbient.olean",
+2026-12-06T02:12:59.7472164Z         "ApexAmbient.lean"
+2026-12-06T02:12:59.7472384Z       ],
+2026-12-06T02:12:59.7472565Z       "exit": 0,
+2026-12-06T02:12:59.7472764Z       "seconds": 0.733,
+2026-12-06T02:12:59.7473098Z       "sha256": "176273229ab7e2433cfa3f461a0b9c1bba2515b4b387254ca24ab6953211737f"
+2026-12-06T02:12:59.7473471Z     },
+2026-12-06T02:12:59.7473652Z     "ApexDegree": {
+2026-12-06T02:12:59.7473854Z       "command": [
+2026-12-06T02:12:59.7474169Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7474540Z         "-j1",
+2026-12-06T02:12:59.7474723Z         "-M5000",
+2026-12-06T02:12:59.7474911Z         "-o",
+2026-12-06T02:12:59.7475226Z         "/home/runner/work/math-work/math-work/receipt/objects/ApexDegree.olean",
+2026-12-06T02:12:59.7475620Z         "ApexDegree.lean"
+2026-12-06T02:12:59.7475837Z       ],
+2026-12-06T02:12:59.7476015Z       "exit": 0,
+2026-12-06T02:12:59.7476211Z       "seconds": 0.618,
+2026-12-06T02:12:59.7476872Z       "sha256": "0767ba6dab49a59bc88840f000b5e53f3db795941fbb653f8b5770d74cbfc6e7"
+2026-12-06T02:12:59.7477270Z     },
+2026-12-06T02:12:59.7477480Z     "ApexEndpointNeighbors": {
+2026-12-06T02:12:59.7477736Z       "command": [
+2026-12-06T02:12:59.7478050Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7478425Z         "-j1",
+2026-12-06T02:12:59.7478615Z         "-M5000",
+2026-12-06T02:12:59.7478808Z         "-o",
+2026-12-06T02:12:59.7479072Z         "/home/runner/work/math-work/math-work/receipt/objects/ApexEndpointNeighbors.olean",
+2026-12-06T02:12:59.7479183Z         "ApexEndpointNeighbors.lean"
+2026-12-06T02:12:59.7479261Z       ],
+2026-12-06T02:12:59.7479336Z       "exit": 0,
+2026-12-06T02:12:59.7479431Z       "seconds": 0.622,
+2026-12-06T02:12:59.7479648Z       "sha256": "b6d5e1d1008a92e364a93c79d1af5def0ec45bc73cd52d0ed4e3849a4a6da616"
+2026-12-06T02:12:59.7479725Z     },
+2026-12-06T02:12:59.7479820Z     "ApexEndpointOrder": {
+2026-12-06T02:12:59.7479908Z       "command": [
+2026-12-06T02:12:59.7480106Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7480182Z         "-j1",
+2026-12-06T02:12:59.7480266Z         "-M5000",
+2026-12-06T02:12:59.7480341Z         "-o",
+2026-12-06T02:12:59.7480583Z         "/home/runner/work/math-work/math-work/receipt/objects/ApexEndpointOrder.olean",
+2026-12-06T02:12:59.7480683Z         "ApexEndpointOrder.lean"
+2026-12-06T02:12:59.7480770Z       ],
+2026-12-06T02:12:59.7480850Z       "exit": 0,
+2026-12-06T02:12:59.7480937Z       "seconds": 0.885,
+2026-12-06T02:12:59.7481151Z       "sha256": "7f3c9b9e8b8f40c3fe9e4ead7f45001eaca3b6b42825065dcb92d578543ce49a"
+2026-12-06T02:12:59.7481224Z     },
+2026-12-06T02:12:59.7481320Z     "ApexExtremal": {
+2026-12-06T02:12:59.7481402Z       "command": [
+2026-12-06T02:12:59.7481595Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7481672Z         "-j1",
+2026-12-06T02:12:59.7481753Z         "-M5000",
+2026-12-06T02:12:59.7481835Z         "-o",
+2026-12-06T02:12:59.7482047Z         "/home/runner/work/math-work/math-work/receipt/objects/ApexExtremal.olean",
+2026-12-06T02:12:59.7482144Z         "ApexExtremal.lean"
+2026-12-06T02:12:59.7482217Z       ],
+2026-12-06T02:12:59.7482300Z       "exit": 0,
+2026-12-06T02:12:59.7482380Z       "seconds": 0.88,
+2026-12-06T02:12:59.7482587Z       "sha256": "160a0f990735fe82bbdcc1893c703360d82371f9bd51f2860d4c605ebb07f7fd"
+2026-12-06T02:12:59.7482795Z     },
+2026-12-06T02:12:59.7482894Z     "ApexMinimum": {
+2026-12-06T02:12:59.7482977Z       "command": [
+2026-12-06T02:12:59.7483159Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7483341Z         "-j1",
+2026-12-06T02:12:59.7483416Z         "-M5000",
+2026-12-06T02:12:59.7483496Z         "-o",
+2026-12-06T02:12:59.7483698Z         "/home/runner/work/math-work/math-work/receipt/objects/ApexMinimum.olean",
+2026-12-06T02:12:59.7483798Z         "ApexMinimum.lean"
+2026-12-06T02:12:59.7483871Z       ],
+2026-12-06T02:12:59.7483955Z       "exit": 0,
+2026-12-06T02:12:59.7484040Z       "seconds": 0.686,
+2026-12-06T02:12:59.7484247Z       "sha256": "2725c78f266f8901f24fba08492147293a6963ab55e83c4d402c941d4d1e6119"
+2026-12-06T02:12:59.7484328Z     },
+2026-12-06T02:12:59.7484414Z     "ApexOrders": {
+2026-12-06T02:12:59.7484497Z       "command": [
+2026-12-06T02:12:59.7484693Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7484781Z         "-j1",
+2026-12-06T02:12:59.7484861Z         "-M5000",
+2026-12-06T02:12:59.7484936Z         "-o",
+2026-12-06T02:12:59.7485145Z         "/home/runner/work/math-work/math-work/receipt/objects/ApexOrders.olean",
+2026-12-06T02:12:59.7485239Z         "ApexOrders.lean"
+2026-12-06T02:12:59.7485317Z       ],
+2026-12-06T02:12:59.7485394Z       "exit": 0,
+2026-12-06T02:12:59.7485482Z       "seconds": 0.724,
+2026-12-06T02:12:59.7485697Z       "sha256": "bd0b5b01f4162e4ab3bbf43d03527e13f1ff37b47b3f5866a5ef7b8ec957cd3e"
+2026-12-06T02:12:59.7485779Z     },
+2026-12-06T02:12:59.7485867Z     "ApexPorts": {
+2026-12-06T02:12:59.7485947Z       "command": [
+2026-12-06T02:12:59.7486138Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7486212Z         "-j1",
+2026-12-06T02:12:59.7486503Z         "-M5000",
+2026-12-06T02:12:59.7486609Z         "-o",
+2026-12-06T02:12:59.7486838Z         "/home/runner/work/math-work/math-work/receipt/objects/ApexPorts.olean",
+2026-12-06T02:12:59.7486928Z         "ApexPorts.lean"
+2026-12-06T02:12:59.7487007Z       ],
+2026-12-06T02:12:59.7487087Z       "exit": 0,
+2026-12-06T02:12:59.7487169Z       "seconds": 0.713,
+2026-12-06T02:12:59.7487386Z       "sha256": "6cb0dca533efc26d95c24134942f0766a0a5251ef43f08eaf639dedc6c1b054b"
+2026-12-06T02:12:59.7487464Z     },
+2026-12-06T02:12:59.7487552Z     "ApexSystem": {
+2026-12-06T02:12:59.7487630Z       "command": [
+2026-12-06T02:12:59.7487830Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7487911Z         "-j1",
+2026-12-06T02:12:59.7487997Z         "-M5000",
+2026-12-06T02:12:59.7488075Z         "-o",
+2026-12-06T02:12:59.7488288Z         "/home/runner/work/math-work/math-work/receipt/objects/ApexSystem.olean",
+2026-12-06T02:12:59.7488379Z         "ApexSystem.lean"
+2026-12-06T02:12:59.7488450Z       ],
+2026-12-06T02:12:59.7488533Z       "exit": 0,
+2026-12-06T02:12:59.7488615Z       "seconds": 0.634,
+2026-12-06T02:12:59.7488838Z       "sha256": "ceb7c8bf1aeaf165fd122d0f2774047d532a0e03ce130757bae7d4e5ee7e6f01"
+2026-12-06T02:12:59.7488915Z     },
+2026-12-06T02:12:59.7489010Z     "CanonicalCount": {
+2026-12-06T02:12:59.7489099Z       "command": [
+2026-12-06T02:12:59.7489285Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7489370Z         "-j1",
+2026-12-06T02:12:59.7489446Z         "-M5000",
+2026-12-06T02:12:59.7489526Z         "-o",
+2026-12-06T02:12:59.7489746Z         "/home/runner/work/math-work/math-work/receipt/objects/CanonicalCount.olean",
+2026-12-06T02:12:59.7489845Z         "CanonicalCount.lean"
+2026-12-06T02:12:59.7489923Z       ],
+2026-12-06T02:12:59.7489999Z       "exit": 0,
+2026-12-06T02:12:59.7490086Z       "seconds": 0.709,
+2026-12-06T02:12:59.7490279Z       "sha256": "80554df57955f729de2e86502a425ef75c87338909605559ecea0984703713d3"
+2026-12-06T02:12:59.7490357Z     },
+2026-12-06T02:12:59.7490446Z     "CountInvariance": {
+2026-12-06T02:12:59.7490531Z       "command": [
+2026-12-06T02:12:59.7490852Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7490935Z         "-j1",
+2026-12-06T02:12:59.7491016Z         "-M5000",
+2026-12-06T02:12:59.7491094Z         "-o",
+2026-12-06T02:12:59.7491424Z         "/home/runner/work/math-work/math-work/receipt/objects/CountInvariance.olean",
+2026-12-06T02:12:59.7491519Z         "CountInvariance.lean"
+2026-12-06T02:12:59.7491598Z       ],
+2026-12-06T02:12:59.7491673Z       "exit": 0,
+2026-12-06T02:12:59.7491760Z       "seconds": 0.737,
+2026-12-06T02:12:59.7491983Z       "sha256": "bcb95c18acdcec8a8e3e1a279ce3db7bd5721abf9c6bc980bbc22a438725e7e3"
+2026-12-06T02:12:59.7492057Z     },
+2026-12-06T02:12:59.7492153Z     "CountIsomorphism": {
+2026-12-06T02:12:59.7492231Z       "command": [
+2026-12-06T02:12:59.7492421Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7492495Z         "-j1",
+2026-12-06T02:12:59.7492573Z         "-M5000",
+2026-12-06T02:12:59.7492657Z         "-o",
+2026-12-06T02:12:59.7492882Z         "/home/runner/work/math-work/math-work/receipt/objects/CountIsomorphism.olean",
+2026-12-06T02:12:59.7492984Z         "CountIsomorphism.lean"
+2026-12-06T02:12:59.7493058Z       ],
+2026-12-06T02:12:59.7493144Z       "exit": 0,
+2026-12-06T02:12:59.7493227Z       "seconds": 0.502,
+2026-12-06T02:12:59.7493435Z       "sha256": "99cedd56050926ac3794ea0ce111ae055b4e1635c347011c3c7e55f5f7882c68"
+2026-12-06T02:12:59.7493510Z     },
+2026-12-06T02:12:59.7493597Z     "CutIncidence": {
+2026-12-06T02:12:59.7493679Z       "command": [
+2026-12-06T02:12:59.7493863Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7493944Z         "-j1",
+2026-12-06T02:12:59.7494017Z         "-M5000",
+2026-12-06T02:12:59.7494095Z         "-o",
+2026-12-06T02:12:59.7494301Z         "/home/runner/work/math-work/math-work/receipt/objects/CutIncidence.olean",
+2026-12-06T02:12:59.7494398Z         "CutIncidence.lean"
+2026-12-06T02:12:59.7494473Z       ],
+2026-12-06T02:12:59.7494559Z       "exit": 0,
+2026-12-06T02:12:59.7494647Z       "seconds": 1.267,
+2026-12-06T02:12:59.7494849Z       "sha256": "9a4a19582ada1a43c14b20dc9ca1ed194f34517c1edc183d17a67d837cb2f1c2"
+2026-12-06T02:12:59.7494924Z     },
+2026-12-06T02:12:59.7495015Z     "CycleCopies": {
+2026-12-06T02:12:59.7495095Z       "command": [
+2026-12-06T02:12:59.7495276Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7495355Z         "-j1",
+2026-12-06T02:12:59.7495436Z         "-M5000",
+2026-12-06T02:12:59.7495518Z         "-o",
+2026-12-06T02:12:59.7495724Z         "/home/runner/work/math-work/math-work/receipt/objects/CycleCopies.olean",
+2026-12-06T02:12:59.7495813Z         "CycleCopies.lean"
+2026-12-06T02:12:59.7495890Z       ],
+2026-12-06T02:12:59.7495967Z       "exit": 0,
+2026-12-06T02:12:59.7496050Z       "seconds": 1.254,
+2026-12-06T02:12:59.7496389Z       "sha256": "69d4c6d96591798b311e4aacc5a032b0b8174d33532ba8719846b76c590b3031"
+2026-12-06T02:12:59.7496475Z     },
+2026-12-06T02:12:59.7496567Z     "CycleTransport": {
+2026-12-06T02:12:59.7496647Z       "command": [
+2026-12-06T02:12:59.7496837Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7496910Z         "-j1",
+2026-12-06T02:12:59.7496991Z         "-M5000",
+2026-12-06T02:12:59.7497062Z         "-o",
+2026-12-06T02:12:59.7497280Z         "/home/runner/work/math-work/math-work/receipt/objects/CycleTransport.olean",
+2026-12-06T02:12:59.7497378Z         "CycleTransport.lean"
+2026-12-06T02:12:59.7497449Z       ],
+2026-12-06T02:12:59.7497530Z       "exit": 0,
+2026-12-06T02:12:59.7497610Z       "seconds": 0.929,
+2026-12-06T02:12:59.7497827Z       "sha256": "05f33bddad84f71172e37e86a4fcfbd72a2c1e320cfbeeb608c765c9434355d8"
+2026-12-06T02:12:59.7497900Z     },
+2026-12-06T02:12:59.7497987Z     "CyclicDegree": {
+2026-12-06T02:12:59.7498064Z       "command": [
+2026-12-06T02:12:59.7498251Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7498448Z         "-j1",
+2026-12-06T02:12:59.7498528Z         "-M5000",
+2026-12-06T02:12:59.7498607Z         "-o",
+2026-12-06T02:12:59.7498814Z         "/home/runner/work/math-work/math-work/receipt/objects/CyclicDegree.olean",
+2026-12-06T02:12:59.7499008Z         "CyclicDegree.lean"
+2026-12-06T02:12:59.7499080Z       ],
+2026-12-06T02:12:59.7499162Z       "exit": 0,
+2026-12-06T02:12:59.7499244Z       "seconds": 0.722,
+2026-12-06T02:12:59.7499452Z       "sha256": "1e5fd198b278e3423b5976eb9ec249fdd598e123c221ab7992c464e19ea04620"
+2026-12-06T02:12:59.7499530Z     },
+2026-12-06T02:12:59.7499612Z     "CyclicRuler": {
+2026-12-06T02:12:59.7499695Z       "command": [
+2026-12-06T02:12:59.7499874Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7499955Z         "-j1",
+2026-12-06T02:12:59.7500029Z         "-M5000",
+2026-12-06T02:12:59.7500109Z         "-o",
+2026-12-06T02:12:59.7500311Z         "/home/runner/work/math-work/math-work/receipt/objects/CyclicRuler.olean",
+2026-12-06T02:12:59.7500397Z         "CyclicRuler.lean"
+2026-12-06T02:12:59.7500481Z       ],
+2026-12-06T02:12:59.7500562Z       "exit": 0,
+2026-12-06T02:12:59.7500648Z       "seconds": 1.565,
+2026-12-06T02:12:59.7500844Z       "sha256": "2216c4cb0393a1748a3723b7ceae871850dcd5d704050c8f94007b8331a60650"
+2026-12-06T02:12:59.7500929Z     },
+2026-12-06T02:12:59.7501014Z     "EdgePentagons": {
+2026-12-06T02:12:59.7501097Z       "command": [
+2026-12-06T02:12:59.7501285Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7501359Z         "-j1",
+2026-12-06T02:12:59.7501440Z         "-M5000",
+2026-12-06T02:12:59.7501515Z         "-o",
+2026-12-06T02:12:59.7501728Z         "/home/runner/work/math-work/math-work/receipt/objects/EdgePentagons.olean",
+2026-12-06T02:12:59.7501822Z         "EdgePentagons.lean"
+2026-12-06T02:12:59.7501900Z       ],
+2026-12-06T02:12:59.7501977Z       "exit": 0,
+2026-12-06T02:12:59.7502064Z       "seconds": 1.156,
+2026-12-06T02:12:59.7502276Z       "sha256": "bd513ee39e2fb7d37f07c0e10dc473596a1037ba6d678570bae1e259240de9ca"
+2026-12-06T02:12:59.7502349Z     },
+2026-12-06T02:12:59.7502456Z     "EndpointFriendshipCore": {
+2026-12-06T02:12:59.7502536Z       "command": [
+2026-12-06T02:12:59.7502728Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7502802Z         "-j1",
+2026-12-06T02:12:59.7502883Z         "-M5000",
+2026-12-06T02:12:59.7502963Z         "-o",
+2026-12-06T02:12:59.7503217Z         "/home/runner/work/math-work/math-work/receipt/objects/EndpointFriendshipCore.olean",
+2026-12-06T02:12:59.7503332Z         "EndpointFriendshipCore.lean"
+2026-12-06T02:12:59.7503403Z       ],
+2026-12-06T02:12:59.7503485Z       "exit": 0,
+2026-12-06T02:12:59.7503566Z       "seconds": 1.984,
+2026-12-06T02:12:59.7503772Z       "sha256": "f85c92c993c2893db4b05969dbe370a72bab8fce63a0368fd133577091b87a72"
+2026-12-06T02:12:59.7503843Z     },
+2026-12-06T02:12:59.7503932Z     "EndpointLeave": {
+2026-12-06T02:12:59.7504018Z       "command": [
+2026-12-06T02:12:59.7504202Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7504282Z         "-j1",
+2026-12-06T02:12:59.7504355Z         "-M5000",
+2026-12-06T02:12:59.7504438Z         "-o",
+2026-12-06T02:12:59.7504645Z         "/home/runner/work/math-work/math-work/receipt/objects/EndpointLeave.olean",
+2026-12-06T02:12:59.7504744Z         "EndpointLeave.lean"
+2026-12-06T02:12:59.7504822Z       ],
+2026-12-06T02:12:59.7504899Z       "exit": 0,
+2026-12-06T02:12:59.7504985Z       "seconds": 0.532,
+2026-12-06T02:12:59.7505191Z       "sha256": "78f3eb9a9afd857014f636c8a49f2e710e7f3d5b814d08a8b86ea3bba70a0a35"
+2026-12-06T02:12:59.7505272Z     },
+2026-12-06T02:12:59.7505367Z     "FiniteFieldPolarity": {
+2026-12-06T02:12:59.7505450Z       "command": [
+2026-12-06T02:12:59.7505647Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7505730Z         "-j1",
+2026-12-06T02:12:59.7505946Z         "-M5000",
+2026-12-06T02:12:59.7506023Z         "-o",
+2026-12-06T02:12:59.7506375Z         "/home/runner/work/math-work/math-work/receipt/objects/FiniteFieldPolarity.olean",
+2026-12-06T02:12:59.7506480Z         "FiniteFieldPolarity.lean"
+2026-12-06T02:12:59.7506671Z       ],
+2026-12-06T02:12:59.7506749Z       "exit": 0,
+2026-12-06T02:12:59.7506838Z       "seconds": 2.397,
+2026-12-06T02:12:59.7507054Z       "sha256": "ef825d21de41816545274bf4a1ebc98caa8622723d798c7cabdcc816e11c7915"
+2026-12-06T02:12:59.7507134Z     },
+2026-12-06T02:12:59.7507224Z     "FiniteRestore": {
+2026-12-06T02:12:59.7507302Z       "command": [
+2026-12-06T02:12:59.7507494Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7507568Z         "-j1",
+2026-12-06T02:12:59.7507647Z         "-M5000",
+2026-12-06T02:12:59.7507722Z         "-o",
+2026-12-06T02:12:59.7507939Z         "/home/runner/work/math-work/math-work/receipt/objects/FiniteRestore.olean",
+2026-12-06T02:12:59.7508039Z         "FiniteRestore.lean"
+2026-12-06T02:12:59.7508112Z       ],
+2026-12-06T02:12:59.7508202Z       "exit": 0,
+2026-12-06T02:12:59.7508285Z       "seconds": 0.868,
+2026-12-06T02:12:59.7508500Z       "sha256": "3f6c7319b98f3cd68fdd21438b8b5431f159e27edeac2d88a851dac8fd330f84"
+2026-12-06T02:12:59.7508578Z     },
+2026-12-06T02:12:59.7508836Z     "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring": {
+2026-12-06T02:12:59.7508914Z       "command": [
+2026-12-06T02:12:59.7509105Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7509189Z         "-j1",
+2026-12-06T02:12:59.7509265Z         "-M5000",
+2026-12-06T02:12:59.7509344Z         "-o",
+2026-12-06T02:12:59.7509780Z         "/home/runner/work/math-work/math-work/receipt/objects/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/EdgeColouring.olean",
+2026-12-06T02:12:59.7510008Z         "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/EdgeColouring.lean"
+2026-12-06T02:12:59.7510082Z       ],
+2026-12-06T02:12:59.7510170Z       "exit": 0,
+2026-12-06T02:12:59.7510255Z       "seconds": 0.889,
+2026-12-06T02:12:59.7510462Z       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-06T02:12:59.7510541Z     },
+2026-12-06T02:12:59.7510764Z     "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey": {
+2026-12-06T02:12:59.7510851Z       "command": [
+2026-12-06T02:12:59.7511035Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7511121Z         "-j1",
+2026-12-06T02:12:59.7511202Z         "-M5000",
+2026-12-06T02:12:59.7511277Z         "-o",
+2026-12-06T02:12:59.7511693Z         "/home/runner/work/math-work/math-work/receipt/objects/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.olean",
+2026-12-06T02:12:59.7511896Z         "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean"
+2026-12-06T02:12:59.7511975Z       ],
+2026-12-06T02:12:59.7512052Z       "exit": 0,
+2026-12-06T02:12:59.7512139Z       "seconds": 0.91,
+2026-12-06T02:12:59.7512351Z       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+2026-12-06T02:12:59.7512430Z     },
+2026-12-06T02:12:59.7512530Z     "GadgetCardinality": {
+2026-12-06T02:12:59.7512609Z       "command": [
+2026-12-06T02:12:59.7512810Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7512884Z         "-j1",
+2026-12-06T02:12:59.7512966Z         "-M5000",
+2026-12-06T02:12:59.7513040Z         "-o",
+2026-12-06T02:12:59.7513283Z         "/home/runner/work/math-work/math-work/receipt/objects/GadgetCardinality.olean",
+2026-12-06T02:12:59.7513387Z         "GadgetCardinality.lean"
+2026-12-06T02:12:59.7513459Z       ],
+2026-12-06T02:12:59.7513542Z       "exit": 0,
+2026-12-06T02:12:59.7513621Z       "seconds": 0.662,
+2026-12-06T02:12:59.7513827Z       "sha256": "7b3cbf92804f45fe2d4e15796627b46650e4012c7e0e16d852f4141e21c6fc52"
+2026-12-06T02:12:59.7513898Z     },
+2026-12-06T02:12:59.7513984Z     "GraphCut": {
+2026-12-06T02:12:59.7514178Z       "command": [
+2026-12-06T02:12:59.7514376Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7514459Z         "-j1",
+2026-12-06T02:12:59.7514533Z         "-M5000",
+2026-12-06T02:12:59.7514609Z         "-o",
+2026-12-06T02:12:59.7514887Z         "/home/runner/work/math-work/math-work/receipt/objects/GraphCut.olean",
+2026-12-06T02:12:59.7514974Z         "GraphCut.lean"
+2026-12-06T02:12:59.7515047Z       ],
+2026-12-06T02:12:59.7515131Z       "exit": 0,
+2026-12-06T02:12:59.7515211Z       "seconds": 2.049,
+2026-12-06T02:12:59.7515428Z       "sha256": "6cf75f89c336c76cb723eedcc9a7c8273bb3d4a540965ff4dcf0033ebb499444"
+2026-12-06T02:12:59.7515506Z     },
+2026-12-06T02:12:59.7515606Z     "GraphOrderConstruction": {
+2026-12-06T02:12:59.7515692Z       "command": [
+2026-12-06T02:12:59.7515876Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7515956Z         "-j1",
+2026-12-06T02:12:59.7516032Z         "-M5000",
+2026-12-06T02:12:59.7516118Z         "-o",
+2026-12-06T02:12:59.7516642Z         "/home/runner/work/math-work/math-work/receipt/objects/GraphOrderConstruction.olean",
+2026-12-06T02:12:59.7516757Z         "GraphOrderConstruction.lean"
+2026-12-06T02:12:59.7516840Z       ],
+2026-12-06T02:12:59.7516917Z       "exit": 0,
+2026-12-06T02:12:59.7517005Z       "seconds": 1.869,
+2026-12-06T02:12:59.7517219Z       "sha256": "7a20994cdf49742769b787bcc69a03ae6a8f8703c915d77dbc4fca47501be8e6"
+2026-12-06T02:12:59.7517298Z     },
+2026-12-06T02:12:59.7517381Z     "HostDegrees": {
+2026-12-06T02:12:59.7517479Z       "command": [
+2026-12-06T02:12:59.7517678Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7517756Z         "-j1",
+2026-12-06T02:12:59.7517837Z         "-M5000",
+2026-12-06T02:12:59.7517915Z         "-o",
+2026-12-06T02:12:59.7518129Z         "/home/runner/work/math-work/math-work/receipt/objects/HostDegrees.olean",
+2026-12-06T02:12:59.7518218Z         "HostDegrees.lean"
+2026-12-06T02:12:59.7518301Z       ],
+2026-12-06T02:12:59.7518384Z       "exit": 0,
+2026-12-06T02:12:59.7518468Z       "seconds": 0.803,
+2026-12-06T02:12:59.7518676Z       "sha256": "2f18941073ce0be62d3cb358308412c8536724a0acebe7e8cc32e6ab3a2c08e5"
+2026-12-06T02:12:59.7518752Z     },
+2026-12-06T02:12:59.7518844Z     "HostDeletion": {
+2026-12-06T02:12:59.7518922Z       "command": [
+2026-12-06T02:12:59.7519114Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7519189Z         "-j1",
+2026-12-06T02:12:59.7519272Z         "-M5000",
+2026-12-06T02:12:59.7519351Z         "-o",
+2026-12-06T02:12:59.7519560Z         "/home/runner/work/math-work/math-work/receipt/objects/HostDeletion.olean",
+2026-12-06T02:12:59.7519657Z         "HostDeletion.lean"
+2026-12-06T02:12:59.7519730Z       ],
+2026-12-06T02:12:59.7519811Z       "exit": 0,
+2026-12-06T02:12:59.7519891Z       "seconds": 1.357,
+2026-12-06T02:12:59.7520097Z       "sha256": "2256d2098c76ad018ae10156587190278b29da7c98521a91fe84141f1eef52f6"
+2026-12-06T02:12:59.7520170Z     },
+2026-12-06T02:12:59.7520264Z     "InfinityAmbient": {
+2026-12-06T02:12:59.7520349Z       "command": [
+2026-12-06T02:12:59.7520532Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7520617Z         "-j1",
+2026-12-06T02:12:59.7520695Z         "-M5000",
+2026-12-06T02:12:59.7520775Z         "-o",
+2026-12-06T02:12:59.7520997Z         "/home/runner/work/math-work/math-work/receipt/objects/InfinityAmbient.olean",
+2026-12-06T02:12:59.7521097Z         "InfinityAmbient.lean"
+2026-12-06T02:12:59.7521177Z       ],
+2026-12-06T02:12:59.7521253Z       "exit": 0,
+2026-12-06T02:12:59.7521340Z       "seconds": 0.495,
+2026-12-06T02:12:59.7521547Z       "sha256": "a9deb8a2638cdf1785af670ca05e371407c0b6948fe504d40a19c28de013ba85"
+2026-12-06T02:12:59.7521626Z     },
+2026-12-06T02:12:59.7521716Z     "InfinityOrders": {
+2026-12-06T02:12:59.7521800Z       "command": [
+2026-12-06T02:12:59.7522114Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7522201Z         "-j1",
+2026-12-06T02:12:59.7522283Z         "-M5000",
+2026-12-06T02:12:59.7522359Z         "-o",
+2026-12-06T02:12:59.7522583Z         "/home/runner/work/math-work/math-work/receipt/objects/InfinityOrders.olean",
+2026-12-06T02:12:59.7522779Z         "InfinityOrders.lean"
+2026-12-06T02:12:59.7522858Z       ],
+2026-12-06T02:12:59.7522934Z       "exit": 0,
+2026-12-06T02:12:59.7523025Z       "seconds": 0.855,
+2026-12-06T02:12:59.7523230Z       "sha256": "438eec22a33c6595f548c9ff02e74f0573816cfe54ff11a044141fe70268c091"
+2026-12-06T02:12:59.7523302Z     },
+2026-12-06T02:12:59.7523392Z     "InteriorOrders": {
+2026-12-06T02:12:59.7523469Z       "command": [
+2026-12-06T02:12:59.7523657Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7523732Z         "-j1",
+2026-12-06T02:12:59.7523810Z         "-M5000",
+2026-12-06T02:12:59.7523883Z         "-o",
+2026-12-06T02:12:59.7524104Z         "/home/runner/work/math-work/math-work/receipt/objects/InteriorOrders.olean",
+2026-12-06T02:12:59.7524200Z         "InteriorOrders.lean"
+2026-12-06T02:12:59.7524273Z       ],
+2026-12-06T02:12:59.7524353Z       "exit": 0,
+2026-12-06T02:12:59.7524436Z       "seconds": 0.55,
+2026-12-06T02:12:59.7524647Z       "sha256": "1680456b025ee3ea8dfc8f2c7369baac5f3a8141394b2aa4ff4c2d71128ffe83"
+2026-12-06T02:12:59.7524719Z     },
+2026-12-06T02:12:59.7524805Z     "LeaveDegree": {
+2026-12-06T02:12:59.7524882Z       "command": [
+2026-12-06T02:12:59.7525069Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7525148Z         "-j1",
+2026-12-06T02:12:59.7525221Z         "-M5000",
+2026-12-06T02:12:59.7525299Z         "-o",
+2026-12-06T02:12:59.7525496Z         "/home/runner/work/math-work/math-work/receipt/objects/LeaveDegree.olean",
+2026-12-06T02:12:59.7525587Z         "LeaveDegree.lean"
+2026-12-06T02:12:59.7525660Z       ],
+2026-12-06T02:12:59.7525742Z       "exit": 0,
+2026-12-06T02:12:59.7525831Z       "seconds": 0.743,
+2026-12-06T02:12:59.7526032Z       "sha256": "6a49d7b9a2059ae18fef3013d0caa69728898764277d613a74669a4f260f4084"
+2026-12-06T02:12:59.7526109Z     },
+2026-12-06T02:12:59.7526191Z     "LeaveMatrix": {
+2026-12-06T02:12:59.7526467Z       "command": [
+2026-12-06T02:12:59.7526666Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7526746Z         "-j1",
+2026-12-06T02:12:59.7526830Z         "-M5000",
+2026-12-06T02:12:59.7526924Z         "-o",
+2026-12-06T02:12:59.7527132Z         "/home/runner/work/math-work/math-work/receipt/objects/LeaveMatrix.olean",
+2026-12-06T02:12:59.7527218Z         "LeaveMatrix.lean"
+2026-12-06T02:12:59.7527297Z       ],
+2026-12-06T02:12:59.7527374Z       "exit": 0,
+2026-12-06T02:12:59.7527459Z       "seconds": 0.908,
+2026-12-06T02:12:59.7527663Z       "sha256": "c058a84e14e606fc4297baa384d2b92f150c20015bdc4de0d750e7fa3548c6b3"
+2026-12-06T02:12:59.7527741Z     },
+2026-12-06T02:12:59.7527823Z     "LiteralFour": {
+2026-12-06T02:12:59.7527912Z       "command": [
+2026-12-06T02:12:59.7528106Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7528181Z         "-j1",
+2026-12-06T02:12:59.7528259Z         "-M5000",
+2026-12-06T02:12:59.7528337Z         "-o",
+2026-12-06T02:12:59.7528548Z         "/home/runner/work/math-work/math-work/receipt/objects/LiteralFour.olean",
+2026-12-06T02:12:59.7528635Z         "LiteralFour.lean"
+2026-12-06T02:12:59.7528713Z       ],
+2026-12-06T02:12:59.7528794Z       "exit": 0,
+2026-12-06T02:12:59.7528875Z       "seconds": 0.465,
+2026-12-06T02:12:59.7529077Z       "sha256": "16502dca7814a8d61601f7014e38293c40e1828bdaa5973142ff506dfeba70ce"
+2026-12-06T02:12:59.7529151Z     },
+2026-12-06T02:12:59.7529247Z     "MarkedWithinClass": {
+2026-12-06T02:12:59.7529326Z       "command": [
+2026-12-06T02:12:59.7529519Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7529594Z         "-j1",
+2026-12-06T02:12:59.7529794Z         "-M5000",
+2026-12-06T02:12:59.7529877Z         "-o",
+2026-12-06T02:12:59.7530108Z         "/home/runner/work/math-work/math-work/receipt/objects/MarkedWithinClass.olean",
+2026-12-06T02:12:59.7530212Z         "MarkedWithinClass.lean"
+2026-12-06T02:12:59.7530383Z       ],
+2026-12-06T02:12:59.7530467Z       "exit": 0,
+2026-12-06T02:12:59.7530550Z       "seconds": 1.345,
+2026-12-06T02:12:59.7530776Z       "sha256": "95ddcaf0ed1bc718d3fbe7d67de8f8bd49b2c9b7e0a1e08aea80a8cee156dbe3"
+2026-12-06T02:12:59.7530853Z     },
+2026-12-06T02:12:59.7530949Z     "ObstructionPrimeGap": {
+2026-12-06T02:12:59.7531029Z       "command": [
+2026-12-06T02:12:59.7531213Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7531290Z         "-j1",
+2026-12-06T02:12:59.7531364Z         "-M5000",
+2026-12-06T02:12:59.7531445Z         "-o",
+2026-12-06T02:12:59.7531684Z         "/home/runner/work/math-work/math-work/receipt/objects/ObstructionPrimeGap.olean",
+2026-12-06T02:12:59.7531797Z         "ObstructionPrimeGap.lean"
+2026-12-06T02:12:59.7531874Z       ],
+2026-12-06T02:12:59.7531950Z       "exit": 0,
+2026-12-06T02:12:59.7532037Z       "seconds": 0.676,
+2026-12-06T02:12:59.7532247Z       "sha256": "a70d567d954e6c1362fdbca5ac36a646f2a10f9d2cc2c6265afc8a5b0d62cfa4"
+2026-12-06T02:12:59.7532329Z     },
+2026-12-06T02:12:59.7532424Z     "PartialOrderBounds": {
+2026-12-06T02:12:59.7532506Z       "command": [
+2026-12-06T02:12:59.7532691Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7532771Z         "-j1",
+2026-12-06T02:12:59.7532850Z         "-M5000",
+2026-12-06T02:12:59.7532924Z         "-o",
+2026-12-06T02:12:59.7533164Z         "/home/runner/work/math-work/math-work/receipt/objects/PartialOrderBounds.olean",
+2026-12-06T02:12:59.7533265Z         "PartialOrderBounds.lean"
+2026-12-06T02:12:59.7533342Z       ],
+2026-12-06T02:12:59.7533418Z       "exit": 0,
+2026-12-06T02:12:59.7533504Z       "seconds": 0.75,
+2026-12-06T02:12:59.7533720Z       "sha256": "e77f0e6f32281f4cd3670fb69168aff2d1ded1ae388e0c2babd4fba5d22d7132"
+2026-12-06T02:12:59.7533794Z     },
+2026-12-06T02:12:59.7533883Z     "PartialSwitch": {
+2026-12-06T02:12:59.7533963Z       "command": [
+2026-12-06T02:12:59.7534151Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7534231Z         "-j1",
+2026-12-06T02:12:59.7534307Z         "-M5000",
+2026-12-06T02:12:59.7534380Z         "-o",
+2026-12-06T02:12:59.7534634Z         "/home/runner/work/math-work/math-work/receipt/objects/PartialSwitch.olean",
+2026-12-06T02:12:59.7534733Z         "PartialSwitch.lean"
+2026-12-06T02:12:59.7534806Z       ],
+2026-12-06T02:12:59.7534886Z       "exit": 0,
+2026-12-06T02:12:59.7534965Z       "seconds": 0.612,
+2026-12-06T02:12:59.7535162Z       "sha256": "42794e5673179354c305104c4e652d1a731c66f79121bb676ad22ecb0e9b0fc7"
+2026-12-06T02:12:59.7535233Z     },
+2026-12-06T02:12:59.7535325Z     "PlatformRamsey": {
+2026-12-06T02:12:59.7535399Z       "command": [
+2026-12-06T02:12:59.7535591Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7535669Z         "-j1",
+2026-12-06T02:12:59.7535745Z         "-M5000",
+2026-12-06T02:12:59.7535824Z         "-o",
+2026-12-06T02:12:59.7536039Z         "/home/runner/work/math-work/math-work/receipt/objects/PlatformRamsey.olean",
+2026-12-06T02:12:59.7536142Z         "PlatformRamsey.lean"
+2026-12-06T02:12:59.7536215Z       ],
+2026-12-06T02:12:59.7536432Z       "exit": 0,
+2026-12-06T02:12:59.7536521Z       "seconds": 1.275,
+2026-12-06T02:12:59.7536719Z       "sha256": "69222b18a0811e6e851789213567068d10946a0deed0ee8017b687fce4aea3ac"
+2026-12-06T02:12:59.7536798Z     },
+2026-12-06T02:12:59.7536896Z     "PrimeBandArithmetic": {
+2026-12-06T02:12:59.7536979Z       "command": [
+2026-12-06T02:12:59.7537165Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7537248Z         "-j1",
+2026-12-06T02:12:59.7537324Z         "-M5000",
+2026-12-06T02:12:59.7537526Z         "-o",
+2026-12-06T02:12:59.7537775Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimeBandArithmetic.olean",
+2026-12-06T02:12:59.7537876Z         "PrimeBandArithmetic.lean"
+2026-12-06T02:12:59.7537955Z       ],
+2026-12-06T02:12:59.7538034Z       "exit": 0,
+2026-12-06T02:12:59.7538220Z       "seconds": 0.737,
+2026-12-06T02:12:59.7538433Z       "sha256": "3f1f4a9e7b82d7ce0ffeca1d66dd51568db6beb686ef32cfba53530c4b33cb84"
+2026-12-06T02:12:59.7538510Z     },
+2026-12-06T02:12:59.7538597Z     "PrimeCheck": {
+2026-12-06T02:12:59.7538675Z       "command": [
+2026-12-06T02:12:59.7538865Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7538941Z         "-j1",
+2026-12-06T02:12:59.7539024Z         "-M5000",
+2026-12-06T02:12:59.7539098Z         "-o",
+2026-12-06T02:12:59.7539304Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimeCheck.olean",
+2026-12-06T02:12:59.7539393Z         "PrimeCheck.lean"
+2026-12-06T02:12:59.7539472Z       ],
+2026-12-06T02:12:59.7539557Z       "exit": 0,
+2026-12-06T02:12:59.7539647Z       "seconds": 0.479,
+2026-12-06T02:12:59.7539856Z       "sha256": "5f9f3208221ce1eb645a5f6ae54c19ca6ab575e425ac8114d4e84c207d7b2705"
+2026-12-06T02:12:59.7539930Z     },
+2026-12-06T02:12:59.7540024Z     "PrimeFiber": {
+2026-12-06T02:12:59.7540103Z       "command": [
+2026-12-06T02:12:59.7540300Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7540375Z         "-j1",
+2026-12-06T02:12:59.7540458Z         "-M5000",
+2026-12-06T02:12:59.7540539Z         "-o",
+2026-12-06T02:12:59.7540739Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimeFiber.olean",
+2026-12-06T02:12:59.7540834Z         "PrimeFiber.lean"
+2026-12-06T02:12:59.7540907Z       ],
+2026-12-06T02:12:59.7540990Z       "exit": 0,
+2026-12-06T02:12:59.7541073Z       "seconds": 0.969,
+2026-12-06T02:12:59.7541284Z       "sha256": "eb6a6c2f8346cd95600aa647e5e0b9828b8ac449420d2278fafa6e4d9a3b6e34"
+2026-12-06T02:12:59.7541365Z     },
+2026-12-06T02:12:59.7541455Z     "PrimeFiberOrders": {
+2026-12-06T02:12:59.7541537Z       "command": [
+2026-12-06T02:12:59.7541721Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7541802Z         "-j1",
+2026-12-06T02:12:59.7541881Z         "-M5000",
+2026-12-06T02:12:59.7541961Z         "-o",
+2026-12-06T02:12:59.7542185Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimeFiberOrders.olean",
+2026-12-06T02:12:59.7542290Z         "PrimeFiberOrders.lean"
+2026-12-06T02:12:59.7542369Z       ],
+2026-12-06T02:12:59.7542446Z       "exit": 0,
+2026-12-06T02:12:59.7542532Z       "seconds": 0.994,
+2026-12-06T02:12:59.7542732Z       "sha256": "0e834511de32a184f022f5115c2c52d7af3beaa397554e366ca6981fe392026b"
+2026-12-06T02:12:59.7542809Z     },
+2026-12-06T02:12:59.7542904Z     "PrimeInverseLabels": {
+2026-12-06T02:12:59.7542987Z       "command": [
+2026-12-06T02:12:59.7543175Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7543253Z         "-j1",
+2026-12-06T02:12:59.7543332Z         "-M5000",
+2026-12-06T02:12:59.7543406Z         "-o",
+2026-12-06T02:12:59.7543643Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimeInverseLabels.olean",
+2026-12-06T02:12:59.7543744Z         "PrimeInverseLabels.lean"
+2026-12-06T02:12:59.7543822Z       ],
+2026-12-06T02:12:59.7543898Z       "exit": 0,
+2026-12-06T02:12:59.7543984Z       "seconds": 1.476,
+2026-12-06T02:12:59.7544195Z       "sha256": "6e37d5dbe6ca9b6eb0241166d461b3bc9b9c660bf7a254b5a67c34de9808e9b1"
+2026-12-06T02:12:59.7544266Z     },
+2026-12-06T02:12:59.7544359Z     "PrimeOrderBounds": {
+2026-12-06T02:12:59.7544437Z       "command": [
+2026-12-06T02:12:59.7544625Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7544700Z         "-j1",
+2026-12-06T02:12:59.7544778Z         "-M5000",
+2026-12-06T02:12:59.7544852Z         "-o",
+2026-12-06T02:12:59.7545167Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimeOrderBounds.olean",
+2026-12-06T02:12:59.7545269Z         "PrimeOrderBounds.lean"
+2026-12-06T02:12:59.7545342Z       ],
+2026-12-06T02:12:59.7545423Z       "exit": 0,
+2026-12-06T02:12:59.7545508Z       "seconds": 0.54,
+2026-12-06T02:12:59.7545790Z       "sha256": "1e5c553a7520b24eaeb975a7b58b3c0cab25cf31aec304a52861f85365fbb9b6"
+2026-12-06T02:12:59.7545863Z     },
+2026-12-06T02:12:59.7545952Z     "PrimeOrders": {
+2026-12-06T02:12:59.7546036Z       "command": [
+2026-12-06T02:12:59.7546221Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7546403Z         "-j1",
+2026-12-06T02:12:59.7546479Z         "-M5000",
+2026-12-06T02:12:59.7546559Z         "-o",
+2026-12-06T02:12:59.7546758Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimeOrders.olean",
+2026-12-06T02:12:59.7546852Z         "PrimeOrders.lean"
+2026-12-06T02:12:59.7546925Z       ],
+2026-12-06T02:12:59.7547007Z       "exit": 0,
+2026-12-06T02:12:59.7547094Z       "seconds": 2.063,
+2026-12-06T02:12:59.7547306Z       "sha256": "ae6be452474ffa2a35bdd82a8f5b1bf2175f533f1d0e1770ae407fc3420e302a"
+2026-12-06T02:12:59.7547386Z     },
+2026-12-06T02:12:59.7547473Z     "PrimePartial": {
+2026-12-06T02:12:59.7547556Z       "command": [
+2026-12-06T02:12:59.7547745Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7547829Z         "-j1",
+2026-12-06T02:12:59.7547904Z         "-M5000",
+2026-12-06T02:12:59.7547984Z         "-o",
+2026-12-06T02:12:59.7548198Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimePartial.olean",
+2026-12-06T02:12:59.7548289Z         "PrimePartial.lean"
+2026-12-06T02:12:59.7548366Z       ],
+2026-12-06T02:12:59.7548442Z       "exit": 0,
+2026-12-06T02:12:59.7548530Z       "seconds": 0.478,
+2026-12-06T02:12:59.7548728Z       "sha256": "3a1c1b120430528f3ca5008fdf39054a9f650c1410abaecb7b682709412a021c"
+2026-12-06T02:12:59.7548809Z     },
+2026-12-06T02:12:59.7548904Z     "PrimePartialBase": {
+2026-12-06T02:12:59.7548985Z       "command": [
+2026-12-06T02:12:59.7549175Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7549251Z         "-j1",
+2026-12-06T02:12:59.7549331Z         "-M5000",
+2026-12-06T02:12:59.7549403Z         "-o",
+2026-12-06T02:12:59.7549635Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimePartialBase.olean",
+2026-12-06T02:12:59.7549730Z         "PrimePartialBase.lean"
+2026-12-06T02:12:59.7549809Z       ],
+2026-12-06T02:12:59.7549894Z       "exit": 0,
+2026-12-06T02:12:59.7549976Z       "seconds": 0.574,
+2026-12-06T02:12:59.7550190Z       "sha256": "79c83a3bb8f964cdce56be262cdc2e51dc3315797b4059fd00738d8b4aacf50b"
+2026-12-06T02:12:59.7550265Z     },
+2026-12-06T02:12:59.7550371Z     "PrimePartialCoordinates": {
+2026-12-06T02:12:59.7550449Z       "command": [
+2026-12-06T02:12:59.7550640Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7550720Z         "-j1",
+2026-12-06T02:12:59.7550800Z         "-M5000",
+2026-12-06T02:12:59.7550881Z         "-o",
+2026-12-06T02:12:59.7551141Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimePartialCoordinates.olean",
+2026-12-06T02:12:59.7551258Z         "PrimePartialCoordinates.lean"
+2026-12-06T02:12:59.7551335Z       ],
+2026-12-06T02:12:59.7551416Z       "exit": 0,
+2026-12-06T02:12:59.7551498Z       "seconds": 1.239,
+2026-12-06T02:12:59.7551709Z       "sha256": "c90dc05cf5ce38a8aff85bb78902e2932387665dffaaf6e9f73774bbb01a22b3"
+2026-12-06T02:12:59.7551787Z     },
+2026-12-06T02:12:59.7551882Z     "PrimePartialInterval": {
+2026-12-06T02:12:59.7551964Z       "command": [
+2026-12-06T02:12:59.7552145Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7552226Z         "-j1",
+2026-12-06T02:12:59.7552302Z         "-M5000",
+2026-12-06T02:12:59.7552383Z         "-o",
+2026-12-06T02:12:59.7552631Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimePartialInterval.olean",
+2026-12-06T02:12:59.7552852Z         "PrimePartialInterval.lean"
+2026-12-06T02:12:59.7552933Z       ],
+2026-12-06T02:12:59.7553011Z       "exit": 0,
+2026-12-06T02:12:59.7553095Z       "seconds": 0.528,
+2026-12-06T02:12:59.7553298Z       "sha256": "9574cbf11dece7226729357866211ab4ecda67cf56ecca38bd7289cb48c0d533"
+2026-12-06T02:12:59.7553473Z     },
+2026-12-06T02:12:59.7553566Z     "PrimePartialLabels": {
+2026-12-06T02:12:59.7553648Z       "command": [
+2026-12-06T02:12:59.7553837Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7553911Z         "-j1",
+2026-12-06T02:12:59.7553992Z         "-M5000",
+2026-12-06T02:12:59.7554066Z         "-o",
+2026-12-06T02:12:59.7554305Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimePartialLabels.olean",
+2026-12-06T02:12:59.7554404Z         "PrimePartialLabels.lean"
+2026-12-06T02:12:59.7554482Z       ],
+2026-12-06T02:12:59.7554557Z       "exit": 0,
+2026-12-06T02:12:59.7554645Z       "seconds": 1.848,
+2026-12-06T02:12:59.7554860Z       "sha256": "b89d1b783bed28a60e3bb6f7cf9548a70b7ed0f0bca06559095a6592ab141e55"
+2026-12-06T02:12:59.7554934Z     },
+2026-12-06T02:12:59.7555032Z     "PrimePartialShell": {
+2026-12-06T02:12:59.7555111Z       "command": [
+2026-12-06T02:12:59.7555303Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7555383Z         "-j1",
+2026-12-06T02:12:59.7555470Z         "-M5000",
+2026-12-06T02:12:59.7555552Z         "-o",
+2026-12-06T02:12:59.7555785Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimePartialShell.olean",
+2026-12-06T02:12:59.7555889Z         "PrimePartialShell.lean"
+2026-12-06T02:12:59.7555964Z       ],
+2026-12-06T02:12:59.7556049Z       "exit": 0,
+2026-12-06T02:12:59.7556134Z       "seconds": 0.595,
+2026-12-06T02:12:59.7556442Z       "sha256": "3a89adc6a9a70c05cac3ba3264945e82055600d3789a32ffa70a31c349d8c903"
+2026-12-06T02:12:59.7556518Z     },
+2026-12-06T02:12:59.7556616Z     "PrimePowerSquare": {
+2026-12-06T02:12:59.7556703Z       "command": [
+2026-12-06T02:12:59.7556889Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7556970Z         "-j1",
+2026-12-06T02:12:59.7557046Z         "-M5000",
+2026-12-06T02:12:59.7557126Z         "-o",
+2026-12-06T02:12:59.7557349Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimePowerSquare.olean",
+2026-12-06T02:12:59.7557451Z         "PrimePowerSquare.lean"
+2026-12-06T02:12:59.7557530Z       ],
+2026-12-06T02:12:59.7557607Z       "exit": 0,
+2026-12-06T02:12:59.7557695Z       "seconds": 1.939,
+2026-12-06T02:12:59.7557903Z       "sha256": "f26c26af4db3322043ccb2e1a1f7bc94a04468d632abe07ed4a03f994bbeb91e"
+2026-12-06T02:12:59.7557983Z     },
+2026-12-06T02:12:59.7558066Z     "PrimeRuler": {
+2026-12-06T02:12:59.7558149Z       "command": [
+2026-12-06T02:12:59.7558334Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7558413Z         "-j1",
+2026-12-06T02:12:59.7558496Z         "-M5000",
+2026-12-06T02:12:59.7558573Z         "-o",
+2026-12-06T02:12:59.7558782Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimeRuler.olean",
+2026-12-06T02:12:59.7558870Z         "PrimeRuler.lean"
+2026-12-06T02:12:59.7558949Z       ],
+2026-12-06T02:12:59.7559026Z       "exit": 0,
+2026-12-06T02:12:59.7559117Z       "seconds": 0.837,
+2026-12-06T02:12:59.7559324Z       "sha256": "afce48999c2a5b1d3f254a79f58c86e8b8a94f25abdd8752be998703f451922b"
+2026-12-06T02:12:59.7559407Z     },
+2026-12-06T02:12:59.7559509Z     "PrimeRulerDivisors": {
+2026-12-06T02:12:59.7559590Z       "command": [
+2026-12-06T02:12:59.7559778Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7559854Z         "-j1",
+2026-12-06T02:12:59.7559937Z         "-M5000",
+2026-12-06T02:12:59.7560011Z         "-o",
+2026-12-06T02:12:59.7560248Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimeRulerDivisors.olean",
+2026-12-06T02:12:59.7560356Z         "PrimeRulerDivisors.lean"
+2026-12-06T02:12:59.7560544Z       ],
+2026-12-06T02:12:59.7560630Z       "exit": 0,
+2026-12-06T02:12:59.7560712Z       "seconds": 0.453,
+2026-12-06T02:12:59.7560916Z       "sha256": "80447386dcb888b154fb969a008f98d3e019bb76a04d6a6a87c8302e35cec4bc"
+2026-12-06T02:12:59.7560990Z     },
+2026-12-06T02:12:59.7561225Z     "PrimeRulerMathlib": {
+2026-12-06T02:12:59.7561303Z       "command": [
+2026-12-06T02:12:59.7561492Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7561573Z         "-j1",
+2026-12-06T02:12:59.7561646Z         "-M5000",
+2026-12-06T02:12:59.7561724Z         "-o",
+2026-12-06T02:12:59.7561953Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimeRulerMathlib.olean",
+2026-12-06T02:12:59.7562054Z         "PrimeRulerMathlib.lean"
+2026-12-06T02:12:59.7562126Z       ],
+2026-12-06T02:12:59.7562209Z       "exit": 0,
+2026-12-06T02:12:59.7562288Z       "seconds": 1.808,
+2026-12-06T02:12:59.7562507Z       "sha256": "84176a3c62fcc2aa3404f2c3b4875fb5ccc3a9649442ae8c1e9889a82e89607b"
+2026-12-06T02:12:59.7562585Z     },
+2026-12-06T02:12:59.7562674Z     "PrimeRulerOrders": {
+2026-12-06T02:12:59.7562760Z       "command": [
+2026-12-06T02:12:59.7562942Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7563026Z         "-j1",
+2026-12-06T02:12:59.7563101Z         "-M5000",
+2026-12-06T02:12:59.7563180Z         "-o",
+2026-12-06T02:12:59.7563404Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimeRulerOrders.olean",
+2026-12-06T02:12:59.7563498Z         "PrimeRulerOrders.lean"
+2026-12-06T02:12:59.7563577Z       ],
+2026-12-06T02:12:59.7563654Z       "exit": 0,
+2026-12-06T02:12:59.7563741Z       "seconds": 0.546,
+2026-12-06T02:12:59.7563942Z       "sha256": "dae928080ee6e4c35a4782cf2fa27c39b3542a76ee503757874178d8dbde7295"
+2026-12-06T02:12:59.7564022Z     },
+2026-12-06T02:12:59.7564108Z     "PrimeTruncate": {
+2026-12-06T02:12:59.7564191Z       "command": [
+2026-12-06T02:12:59.7564382Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7564457Z         "-j1",
+2026-12-06T02:12:59.7564537Z         "-M5000",
+2026-12-06T02:12:59.7564610Z         "-o",
+2026-12-06T02:12:59.7564827Z         "/home/runner/work/math-work/math-work/receipt/objects/PrimeTruncate.olean",
+2026-12-06T02:12:59.7564922Z         "PrimeTruncate.lean"
+2026-12-06T02:12:59.7565000Z       ],
+2026-12-06T02:12:59.7565080Z       "exit": 0,
+2026-12-06T02:12:59.7565164Z       "seconds": 0.707,
+2026-12-06T02:12:59.7565375Z       "sha256": "9a1da0e116ad581a29b1f70924a268b6c39d07e3d983156ce138e85f5d1bd134"
+2026-12-06T02:12:59.7565449Z     },
+2026-12-06T02:12:59.7565539Z     "QuadraticTail": {
+2026-12-06T02:12:59.7565617Z       "command": [
+2026-12-06T02:12:59.7565804Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7565880Z         "-j1",
+2026-12-06T02:12:59.7565960Z         "-M5000",
+2026-12-06T02:12:59.7566038Z         "-o",
+2026-12-06T02:12:59.7566374Z         "/home/runner/work/math-work/math-work/receipt/objects/QuadraticTail.olean",
+2026-12-06T02:12:59.7566472Z         "QuadraticTail.lean"
+2026-12-06T02:12:59.7566545Z       ],
+2026-12-06T02:12:59.7566627Z       "exit": 0,
+2026-12-06T02:12:59.7566708Z       "seconds": 0.74,
+2026-12-06T02:12:59.7566922Z       "sha256": "4d86d44b5d51af9fce7aae05449a49f7905a08298f212884d6977c1c8f93236e"
+2026-12-06T02:12:59.7566997Z     },
+2026-12-06T02:12:59.7567091Z     "QuotientMoments": {
+2026-12-06T02:12:59.7567175Z       "command": [
+2026-12-06T02:12:59.7567357Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7567434Z         "-j1",
+2026-12-06T02:12:59.7567508Z         "-M5000",
+2026-12-06T02:12:59.7567585Z         "-o",
+2026-12-06T02:12:59.7567802Z         "/home/runner/work/math-work/math-work/receipt/objects/QuotientMoments.olean",
+2026-12-06T02:12:59.7567901Z         "QuotientMoments.lean"
+2026-12-06T02:12:59.7567980Z       ],
+2026-12-06T02:12:59.7568056Z       "exit": 0,
+2026-12-06T02:12:59.7568260Z       "seconds": 0.704,
+2026-12-06T02:12:59.7568465Z       "sha256": "337d2887ace24e1a95f0216f6d39e729dd4b30c4b1b9c82230b289579e813d0f"
+2026-12-06T02:12:59.7568547Z     },
+2026-12-06T02:12:59.7568637Z     "RamseyColorings": {
+2026-12-06T02:12:59.7568825Z       "command": [
+2026-12-06T02:12:59.7569010Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7569093Z         "-j1",
+2026-12-06T02:12:59.7569174Z         "-M5000",
+2026-12-06T02:12:59.7569248Z         "-o",
+2026-12-06T02:12:59.7569472Z         "/home/runner/work/math-work/math-work/receipt/objects/RamseyColorings.olean",
+2026-12-06T02:12:59.7569565Z         "RamseyColorings.lean"
+2026-12-06T02:12:59.7569645Z       ],
+2026-12-06T02:12:59.7569722Z       "exit": 0,
+2026-12-06T02:12:59.7569809Z       "seconds": 1.336,
+2026-12-06T02:12:59.7570018Z       "sha256": "3ee41ee6d8550602ae2075845647987d5dbfb2eef906dda57c58effb6dab8b89"
+2026-12-06T02:12:59.7570091Z     },
+2026-12-06T02:12:59.7570188Z     "RamseyThreshold": {
+2026-12-06T02:12:59.7570267Z       "command": [
+2026-12-06T02:12:59.7570456Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7570534Z         "-j1",
+2026-12-06T02:12:59.7570614Z         "-M5000",
+2026-12-06T02:12:59.7570691Z         "-o",
+2026-12-06T02:12:59.7570910Z         "/home/runner/work/math-work/math-work/receipt/objects/RamseyThreshold.olean",
+2026-12-06T02:12:59.7571008Z         "RamseyThreshold.lean"
+2026-12-06T02:12:59.7571081Z       ],
+2026-12-06T02:12:59.7571161Z       "exit": 0,
+2026-12-06T02:12:59.7571244Z       "seconds": 1.583,
+2026-12-06T02:12:59.7571450Z       "sha256": "d713040ea83d0498b8734caa7834fa91bb79587a6e96c13b291c84de5a89591a"
+2026-12-06T02:12:59.7571521Z     },
+2026-12-06T02:12:59.7571610Z     "RamseyWitness": {
+2026-12-06T02:12:59.7571685Z       "command": [
+2026-12-06T02:12:59.7571873Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7571952Z         "-j1",
+2026-12-06T02:12:59.7572031Z         "-M5000",
+2026-12-06T02:12:59.7572109Z         "-o",
+2026-12-06T02:12:59.7572318Z         "/home/runner/work/math-work/math-work/receipt/objects/RamseyWitness.olean",
+2026-12-06T02:12:59.7572413Z         "RamseyWitness.lean"
+2026-12-06T02:12:59.7572489Z       ],
+2026-12-06T02:12:59.7572571Z       "exit": 0,
+2026-12-06T02:12:59.7572657Z       "seconds": 1.307,
+2026-12-06T02:12:59.7572861Z       "sha256": "0bb30770f82acd11c4f2de402550371277245ccae49bcdfe2ab4cedd69a8ae1d"
+2026-12-06T02:12:59.7572937Z     },
+2026-12-06T02:12:59.7573020Z     "RegularOrders": {
+2026-12-06T02:12:59.7573103Z       "command": [
+2026-12-06T02:12:59.7573286Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7573367Z         "-j1",
+2026-12-06T02:12:59.7573442Z         "-M5000",
+2026-12-06T02:12:59.7573522Z         "-o",
+2026-12-06T02:12:59.7573736Z         "/home/runner/work/math-work/math-work/receipt/objects/RegularOrders.olean",
+2026-12-06T02:12:59.7573827Z         "RegularOrders.lean"
+2026-12-06T02:12:59.7573905Z       ],
+2026-12-06T02:12:59.7573982Z       "exit": 0,
+2026-12-06T02:12:59.7574069Z       "seconds": 0.745,
+2026-12-06T02:12:59.7574277Z       "sha256": "2829ba1acf6dada8b37ce6a1871efa8cbfb7534b51a40a0045b08b8a94897cdc"
+2026-12-06T02:12:59.7574360Z     },
+2026-12-06T02:12:59.7574454Z     "RelativePrimeOrders": {
+2026-12-06T02:12:59.7574537Z       "command": [
+2026-12-06T02:12:59.7574728Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7574806Z         "-j1",
+2026-12-06T02:12:59.7574887Z         "-M5000",
+2026-12-06T02:12:59.7574962Z         "-o",
+2026-12-06T02:12:59.7575207Z         "/home/runner/work/math-work/math-work/receipt/objects/RelativePrimeOrders.olean",
+2026-12-06T02:12:59.7575309Z         "RelativePrimeOrders.lean"
+2026-12-06T02:12:59.7575390Z       ],
+2026-12-06T02:12:59.7575472Z       "exit": 0,
+2026-12-06T02:12:59.7575552Z       "seconds": 0.867,
+2026-12-06T02:12:59.7575854Z       "sha256": "b0e86905687b0ca389bf69fbf66a4a11bafadd935dccc5c0af65a6dd220d2977"
+2026-12-06T02:12:59.7575929Z     },
+2026-12-06T02:12:59.7576027Z     "RestoreComponent": {
+2026-12-06T02:12:59.7576107Z       "command": [
+2026-12-06T02:12:59.7576394Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7576586Z         "-j1",
+2026-12-06T02:12:59.7576667Z         "-M5000",
+2026-12-06T02:12:59.7576747Z         "-o",
+2026-12-06T02:12:59.7576970Z         "/home/runner/work/math-work/math-work/receipt/objects/RestoreComponent.olean",
+2026-12-06T02:12:59.7577070Z         "RestoreComponent.lean"
+2026-12-06T02:12:59.7577142Z       ],
+2026-12-06T02:12:59.7577225Z       "exit": 0,
+2026-12-06T02:12:59.7577305Z       "seconds": 0.706,
+2026-12-06T02:12:59.7577518Z       "sha256": "bee513e2e4d21d48f24c6255d63eb808ed98ea532a130a954ce9ffefc5231616"
+2026-12-06T02:12:59.7577602Z     },
+2026-12-06T02:12:59.7577690Z     "RulerArithmetic": {
+2026-12-06T02:12:59.7577776Z       "command": [
+2026-12-06T02:12:59.7577965Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7578045Z         "-j1",
+2026-12-06T02:12:59.7578121Z         "-M5000",
+2026-12-06T02:12:59.7578202Z         "-o",
+2026-12-06T02:12:59.7578423Z         "/home/runner/work/math-work/math-work/receipt/objects/RulerArithmetic.olean",
+2026-12-06T02:12:59.7578526Z         "RulerArithmetic.lean"
+2026-12-06T02:12:59.7578605Z       ],
+2026-12-06T02:12:59.7578682Z       "exit": 0,
+2026-12-06T02:12:59.7578771Z       "seconds": 0.79,
+2026-12-06T02:12:59.7578973Z       "sha256": "f014ab44a69797a87ca8da38084b498bcbb3374e157a414ccd5349988fa83588"
+2026-12-06T02:12:59.7579051Z     },
+2026-12-06T02:12:59.7579142Z     "SimpleEdgeCount": {
+2026-12-06T02:12:59.7579228Z       "command": [
+2026-12-06T02:12:59.7579413Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7579494Z         "-j1",
+2026-12-06T02:12:59.7579576Z         "-M5000",
+2026-12-06T02:12:59.7579656Z         "-o",
+2026-12-06T02:12:59.7579882Z         "/home/runner/work/math-work/math-work/receipt/objects/SimpleEdgeCount.olean",
+2026-12-06T02:12:59.7579975Z         "SimpleEdgeCount.lean"
+2026-12-06T02:12:59.7580056Z       ],
+2026-12-06T02:12:59.7580132Z       "exit": 0,
+2026-12-06T02:12:59.7580223Z       "seconds": 1.385,
+2026-12-06T02:12:59.7580433Z       "sha256": "a830dfa413689857f24b753a551cfebad1a0a9e86df5763d40c7cab38f9ecba8"
+2026-12-06T02:12:59.7580506Z     },
+2026-12-06T02:12:59.7580593Z     "SimpleFour": {
+2026-12-06T02:12:59.7580670Z       "command": [
+2026-12-06T02:12:59.7580858Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7580935Z         "-j1",
+2026-12-06T02:12:59.7581015Z         "-M5000",
+2026-12-06T02:12:59.7581089Z         "-o",
+2026-12-06T02:12:59.7581297Z         "/home/runner/work/math-work/math-work/receipt/objects/SimpleFour.olean",
+2026-12-06T02:12:59.7581394Z         "SimpleFour.lean"
+2026-12-06T02:12:59.7581469Z       ],
+2026-12-06T02:12:59.7581636Z       "exit": 0,
+2026-12-06T02:12:59.7581751Z       "seconds": 1.177,
+2026-12-06T02:12:59.7582029Z       "sha256": "fe025fa302e4282e6b1b735410aeaea25c7073b72c8bed7ff9fc3f3b7f5cf69a"
+2026-12-06T02:12:59.7582136Z     },
+2026-12-06T02:12:59.7591146Z     "SquarePlatformUpper": {
+2026-12-06T02:12:59.7591266Z       "command": [
+2026-12-06T02:12:59.7591501Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7591580Z         "-j1",
+2026-12-06T02:12:59.7591668Z         "-M5000",
+2026-12-06T02:12:59.7591750Z         "-o",
+2026-12-06T02:12:59.7592013Z         "/home/runner/work/math-work/math-work/receipt/objects/SquarePlatformUpper.olean",
+2026-12-06T02:12:59.7592125Z         "SquarePlatformUpper.lean"
+2026-12-06T02:12:59.7592199Z       ],
+2026-12-06T02:12:59.7592285Z       "exit": 0,
+2026-12-06T02:12:59.7592369Z       "seconds": 2.063,
+2026-12-06T02:12:59.7592595Z       "sha256": "ddcf048563f898a3123dd3d2f50058890d03ad2cba06ab177be5f6a81bc2eeb9"
+2026-12-06T02:12:59.7592849Z     },
+2026-12-06T02:12:59.7592965Z     "SquareRamseyWitness": {
+2026-12-06T02:12:59.7593052Z       "command": [
+2026-12-06T02:12:59.7593250Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7593441Z         "-j1",
+2026-12-06T02:12:59.7593517Z         "-M5000",
+2026-12-06T02:12:59.7593597Z         "-o",
+2026-12-06T02:12:59.7593841Z         "/home/runner/work/math-work/math-work/receipt/objects/SquareRamseyWitness.olean",
+2026-12-06T02:12:59.7593946Z         "SquareRamseyWitness.lean"
+2026-12-06T02:12:59.7594025Z       ],
+2026-12-06T02:12:59.7594105Z       "exit": 0,
+2026-12-06T02:12:59.7594193Z       "seconds": 0.98,
+2026-12-06T02:12:59.7594412Z       "sha256": "4d41cfdc9fcc527c8c43c483d5b2b379e9dd0fd5f966ce69e7213cedd1b57b35"
+2026-12-06T02:12:59.7594494Z     },
+2026-12-06T02:12:59.7594586Z     "TerminalCounting": {
+2026-12-06T02:12:59.7594672Z       "command": [
+2026-12-06T02:12:59.7594867Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7594950Z         "-j1",
+2026-12-06T02:12:59.7595035Z         "-M5000",
+2026-12-06T02:12:59.7595110Z         "-o",
+2026-12-06T02:12:59.7595343Z         "/home/runner/work/math-work/math-work/receipt/objects/TerminalCounting.olean",
+2026-12-06T02:12:59.7595443Z         "TerminalCounting.lean"
+2026-12-06T02:12:59.7595523Z       ],
+2026-12-06T02:12:59.7595599Z       "exit": 0,
+2026-12-06T02:12:59.7595686Z       "seconds": 0.625,
+2026-12-06T02:12:59.7595902Z       "sha256": "58e07baad8e10de7aa8d575b85858b94789445dafa928bef56fcaeb9deecbcf5"
+2026-12-06T02:12:59.7595975Z     },
+2026-12-06T02:12:59.7596071Z     "TruncatedOrders": {
+2026-12-06T02:12:59.7596151Z       "command": [
+2026-12-06T02:12:59.7596585Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7596672Z         "-j1",
+2026-12-06T02:12:59.7596754Z         "-M5000",
+2026-12-06T02:12:59.7596828Z         "-o",
+2026-12-06T02:12:59.7597080Z         "/home/runner/work/math-work/math-work/receipt/objects/TruncatedOrders.olean",
+2026-12-06T02:12:59.7597182Z         "TruncatedOrders.lean"
+2026-12-06T02:12:59.7597258Z       ],
+2026-12-06T02:12:59.7597341Z       "exit": 0,
+2026-12-06T02:12:59.7597424Z       "seconds": 0.635,
+2026-12-06T02:12:59.7597647Z       "sha256": "bec0513b827909d38a770a2ba38de1015c83084cf870934314cfb227fccc4f8f"
+2026-12-06T02:12:59.7597721Z     },
+2026-12-06T02:12:59.7597819Z     "TuranComparison": {
+2026-12-06T02:12:59.7597897Z       "command": [
+2026-12-06T02:12:59.7598100Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7598179Z         "-j1",
+2026-12-06T02:12:59.7598254Z         "-M5000",
+2026-12-06T02:12:59.7598336Z         "-o",
+2026-12-06T02:12:59.7598568Z         "/home/runner/work/math-work/math-work/receipt/objects/TuranComparison.olean",
+2026-12-06T02:12:59.7598668Z         "TuranComparison.lean"
+2026-12-06T02:12:59.7598743Z       ],
+2026-12-06T02:12:59.7598827Z       "exit": 0,
+2026-12-06T02:12:59.7598920Z       "seconds": 0.924,
+2026-12-06T02:12:59.7599130Z       "sha256": "1c8bda8090e7c75117b7e6d3bb7261d491e86579e9b0f5230a4cb88de4ddf2a4"
+2026-12-06T02:12:59.7599211Z     },
+2026-12-06T02:12:59.7599296Z     "TuranExtrema": {
+2026-12-06T02:12:59.7599382Z       "command": [
+2026-12-06T02:12:59.7599572Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7599653Z         "-j1",
+2026-12-06T02:12:59.7599732Z         "-M5000",
+2026-12-06T02:12:59.7599812Z         "-o",
+2026-12-06T02:12:59.7600028Z         "/home/runner/work/math-work/math-work/receipt/objects/TuranExtrema.olean",
+2026-12-06T02:12:59.7600118Z         "TuranExtrema.lean"
+2026-12-06T02:12:59.7600195Z       ],
+2026-12-06T02:12:59.7600272Z       "exit": 0,
+2026-12-06T02:12:59.7600357Z       "seconds": 0.726,
+2026-12-06T02:12:59.7600557Z       "sha256": "5e26307209f0dc42e560865404fd113e90e9fb486d04eba662773861183e7bf9"
+2026-12-06T02:12:59.7600636Z     },
+2026-12-06T02:12:59.7600846Z     "UnorderedCount": {
+2026-12-06T02:12:59.7600937Z       "command": [
+2026-12-06T02:12:59.7601125Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7601199Z         "-j1",
+2026-12-06T02:12:59.7601276Z         "-M5000",
+2026-12-06T02:12:59.7601462Z         "-o",
+2026-12-06T02:12:59.7601684Z         "/home/runner/work/math-work/math-work/receipt/objects/UnorderedCount.olean",
+2026-12-06T02:12:59.7601781Z         "UnorderedCount.lean"
+2026-12-06T02:12:59.7601858Z       ],
+2026-12-06T02:12:59.7601939Z       "exit": 0,
+2026-12-06T02:12:59.7602020Z       "seconds": 0.564,
+2026-12-06T02:12:59.7602227Z       "sha256": "a572fdd08910e9e631dc0f774c98f0b7603c770e69c640e7a01a1223b16e66dd"
+2026-12-06T02:12:59.7602301Z     },
+2026-12-06T02:12:59.7602389Z     "WithinClass": {
+2026-12-06T02:12:59.7602468Z       "command": [
+2026-12-06T02:12:59.7602656Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7602731Z         "-j1",
+2026-12-06T02:12:59.7602817Z         "-M5000",
+2026-12-06T02:12:59.7602897Z         "-o",
+2026-12-06T02:12:59.7603096Z         "/home/runner/work/math-work/math-work/receipt/objects/WithinClass.olean",
+2026-12-06T02:12:59.7603188Z         "WithinClass.lean"
+2026-12-06T02:12:59.7603266Z       ],
+2026-12-06T02:12:59.7603347Z       "exit": 0,
+2026-12-06T02:12:59.7603428Z       "seconds": 0.883,
+2026-12-06T02:12:59.7603643Z       "sha256": "1285cffe0793c1e00c9c0a406f7cf79434de27a217dd26ef6af10b105e3f1140"
+2026-12-06T02:12:59.7603723Z     },
+2026-12-06T02:12:59.7603903Z     "archive-Archive.Wiedijk100Theorems.FriendshipGraphs": {
+2026-12-06T02:12:59.7603990Z       "command": [
+2026-12-06T02:12:59.7604066Z         "lake",
+2026-12-06T02:12:59.7604148Z         "build",
+2026-12-06T02:12:59.7604291Z         "Archive.Wiedijk100Theorems.FriendshipGraphs"
+2026-12-06T02:12:59.7604370Z       ],
+2026-12-06T02:12:59.7604445Z       "exit": 0,
+2026-12-06T02:12:59.7604536Z       "seconds": 3.148,
+2026-12-06T02:12:59.7604763Z       "sha256": "1a73cd56a8a64b4cd2ab6ff88792d7eae11a7f64a2b28dbd0eba52137d1c7d3a"
+2026-12-06T02:12:59.7604836Z     },
+2026-12-06T02:12:59.7604919Z     "cache": {
+2026-12-06T02:12:59.7604997Z       "command": [
+2026-12-06T02:12:59.7605079Z         "lake",
+2026-12-06T02:12:59.7605157Z         "exe",
+2026-12-06T02:12:59.7605240Z         "cache",
+2026-12-06T02:12:59.7605313Z         "get",
+2026-12-06T02:12:59.7605436Z         "Mathlib/Algebra/BigOperators/Fin.lean",
+2026-12-06T02:12:59.7605579Z         "Mathlib/Algebra/BigOperators/Ring/Finset.lean",
+2026-12-06T02:12:59.7605724Z         "Mathlib/Combinatorics/SimpleGraph/AdjMatrix.lean",
+2026-12-06T02:12:59.7605860Z         "Mathlib/Combinatorics/SimpleGraph/Basic.lean",
+2026-12-06T02:12:59.7605990Z         "Mathlib/Combinatorics/SimpleGraph/Clique.lean",
+2026-12-06T02:12:59.7606178Z         "Mathlib/Combinatorics/SimpleGraph/Coloring/EdgeLabeling.lean",
+2026-12-06T02:12:59.7606420Z         "Mathlib/Combinatorics/SimpleGraph/Copy.lean",
+2026-12-06T02:12:59.7606571Z         "Mathlib/Combinatorics/SimpleGraph/CycleGraph.lean",
+2026-12-06T02:12:59.7606713Z         "Mathlib/Combinatorics/SimpleGraph/DegreeSum.lean",
+2026-12-06T02:12:59.7606840Z         "Mathlib/Combinatorics/SimpleGraph/Finite.lean",
+2026-12-06T02:12:59.7606954Z         "Mathlib/Data/Fin/VecNotation.lean",
+2026-12-06T02:12:59.7607079Z         "Mathlib/Data/Fintype/EquivFin.lean",
+2026-12-06T02:12:59.7607192Z         "Mathlib/Data/Fintype/Prod.lean",
+2026-12-06T02:12:59.7607292Z         "Mathlib/Data/Fintype/Sum.lean",
+2026-12-06T02:12:59.7607409Z         "Mathlib/Data/Nat/Prime/Infinite.lean",
+2026-12-06T02:12:59.7607513Z         "Mathlib/Data/Nat/Prime/Int.lean",
+2026-12-06T02:12:59.7607609Z         "Mathlib/Data/Real/Basic.lean",
+2026-12-06T02:12:59.7607708Z         "Mathlib/Data/Set/Card.lean",
+2026-12-06T02:12:59.7607831Z         "Mathlib/FieldTheory/Finite/GaloisField.lean",
+2026-12-06T02:12:59.7607998Z         "Mathlib/LinearAlgebra/Matrix/Charpoly/FiniteField.lean",
+2026-12-06T02:12:59.7608218Z         "Mathlib/NumberTheory/Bertrand.lean",
+2026-12-06T02:12:59.7608334Z         "Mathlib/Order/Lattice/Nat.lean",
+2026-12-06T02:12:59.7608436Z         "Mathlib/Tactic/FinCases.lean",
+2026-12-06T02:12:59.7608530Z         "Mathlib/Tactic/Ring.lean"
+2026-12-06T02:12:59.7608712Z       ],
+2026-12-06T02:12:59.7608789Z       "exit": 0,
+2026-12-06T02:12:59.7608881Z       "seconds": 32.338,
+2026-12-06T02:12:59.7609088Z       "sha256": "cc507f48c75fa84b42335d7c3327d324271b8c625091add9da340e14131d0997"
+2026-12-06T02:12:59.7609166Z     },
+2026-12-06T02:12:59.7609247Z     "compiler": {
+2026-12-06T02:12:59.7609331Z       "command": [
+2026-12-06T02:12:59.7609411Z         "lean",
+2026-12-06T02:12:59.7609491Z         "--version"
+2026-12-06T02:12:59.7609571Z       ],
+2026-12-06T02:12:59.7609648Z       "exit": 0,
+2026-12-06T02:12:59.7609735Z       "seconds": 12.4,
+2026-12-06T02:12:59.7609941Z       "sha256": "16d48ec6c0b9dea790fa4fc7fbbf09ad8214753343f543382c0b75378b31bc3c"
+2026-12-06T02:12:59.7610018Z     },
+2026-12-06T02:12:59.7610124Z     "fresh-FiniteFieldPolarity": {
+2026-12-06T02:12:59.7610209Z       "command": [
+2026-12-06T02:12:59.7610405Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7610486Z         "-j1",
+2026-12-06T02:12:59.7610570Z         "-M5000",
+2026-12-06T02:12:59.7610683Z         "FreshFiniteFieldPolarity.lean"
+2026-12-06T02:12:59.7610761Z       ],
+2026-12-06T02:12:59.7610837Z       "exit": 0,
+2026-12-06T02:12:59.7610925Z       "seconds": 1.842,
+2026-12-06T02:12:59.7611125Z       "sha256": "ca62e9a444472a9e3427298c73881858746d0cb58ffafe107330af072737dadd"
+2026-12-06T02:12:59.7611204Z     },
+2026-12-06T02:12:59.7611311Z     "fresh-PrimePowerSquare": {
+2026-12-06T02:12:59.7611389Z       "command": [
+2026-12-06T02:12:59.7611580Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-06T02:12:59.7611656Z         "-j1",
+2026-12-06T02:12:59.7611736Z         "-M5000",
+2026-12-06T02:12:59.7611837Z         "FreshPrimePowerSquare.lean"
+2026-12-06T02:12:59.7611919Z       ],
+2026-12-06T02:12:59.7612004Z       "exit": 0,
+2026-12-06T02:12:59.7612086Z       "seconds": 1.85,
+2026-12-06T02:12:59.7612302Z       "sha256": "c8b9c57280afa3c7dd48b61fce98ec877bb764c7c482adad9ac5cc07c5f8a299"
+2026-12-06T02:12:59.7612377Z     }
+2026-12-06T02:12:59.7612458Z   },
+2026-12-06T02:12:59.7612537Z   "theorems": {
+2026-12-06T02:12:59.7612665Z     "Ramsey552.FiniteFieldPolarity.at_order": [
+2026-12-06T02:12:59.7612754Z       "Classical.choice",
+2026-12-06T02:12:59.7612837Z       "Quot.sound",
+2026-12-06T02:12:59.7612926Z       "propext"
+2026-12-06T02:12:59.7613002Z     ],
+2026-12-06T02:12:59.7613158Z     "Ramsey552.FiniteFieldPolarity.prime_power_square": [
+2026-12-06T02:12:59.7613247Z       "Classical.choice",
+2026-12-06T02:12:59.7613331Z       "Quot.sound",
+2026-12-06T02:12:59.7613407Z       "propext"
+2026-12-06T02:12:59.7613486Z     ],
+2026-12-06T02:12:59.7613603Z     "Ramsey552.FiniteFieldPolarity.square": [
+2026-12-06T02:12:59.7613695Z       "Classical.choice",
+2026-12-06T02:12:59.7613781Z       "Quot.sound",
+2026-12-06T02:12:59.7613859Z       "propext"
+2026-12-06T02:12:59.7613938Z     ]
+2026-12-06T02:12:59.7614011Z   },
+2026-12-06T02:12:59.7614110Z   "verification": "accepted"
+2026-12-06T02:12:59.7614189Z }
+2026-12-06T02:12:59.7614199Z 
+2026-12-06T02:12:59.7614328Z END RAW NATIVE FILE receipt/verification.json
+2026-12-06T02:12:59.7644024Z ##[group]Run mkdir -p receipt
+2026-12-06T02:12:59.7644190Z [36;1mmkdir -p receipt[0m
+2026-12-06T02:12:59.7644480Z [36;1mcp -a research/research/math-fleet/workers/w103-field-square receipt/research-inputs[0m
+2026-12-06T02:12:59.7644662Z [36;1mif [ -d receipt/objects ]; then rm -r receipt/objects; fi[0m
+2026-12-06T02:12:59.7644746Z [36;1mcd receipt[0m
+2026-12-06T02:12:59.7644847Z [36;1mpython3 - <<'PY'[0m
+2026-12-06T02:12:59.7644934Z [36;1mimport hashlib[0m
+2026-12-06T02:12:59.7645039Z [36;1mfrom pathlib import Path[0m
+2026-12-06T02:12:59.7645283Z [36;1mfiles=sorted(p for p in Path('.').rglob('*') if p.is_file() and p.name!='SHA256SUMS')[0m
+2026-12-06T02:12:59.7645657Z [36;1mPath('SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p)+'\n' for p in files))[0m
+2026-12-06T02:12:59.7645740Z [36;1mPY[0m
+2026-12-06T02:12:59.7678690Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:12:59.7678922Z ##[endgroup]
+2026-12-06T02:12:59.8238771Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T02:12:59.8238879Z with:
+2026-12-06T02:12:59.8239112Z   name: w103-prime-power-square-438dbb002c2c4412e7c759fbd80354403ece8d64-1
+2026-12-06T02:12:59.8239194Z   path: receipt/
+2026-12-06T02:12:59.8239290Z   if-no-files-found: error
+2026-12-06T02:12:59.8239375Z   compression-level: 6
+2026-12-06T02:12:59.8239467Z   overwrite: false
+2026-12-06T02:12:59.8239564Z   include-hidden-files: false
+2026-12-06T02:12:59.8239642Z ##[endgroup]
+2026-12-06T02:12:59.9954555Z (node:3693) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:12:59.9955278Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:13:00.0277973Z With the provided path, there will be 176 files uploaded
+2026-12-06T02:13:00.0283855Z Artifact name is valid!
+2026-12-06T02:13:00.0284472Z Root directory input is valid!
+2026-12-06T02:13:00.4195986Z Beginning upload of artifact content to blob storage
+2026-12-06T02:13:00.5994768Z (node:3693) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:13:01.1419232Z Uploaded bytes 368057
+2026-12-06T02:13:01.2198402Z Finished uploading artifact content to blob storage!
+2026-12-06T02:13:01.2199430Z SHA256 digest of uploaded artifact zip is 022acfc9d1e342f9c31d3e8f33633996eb3e0d5d916b7bedf871a60c15ba79dd
+2026-12-06T02:13:01.2202020Z Finalizing artifact upload
+2026-12-06T02:13:01.5794510Z Artifact w103-prime-power-square-438dbb002c2c4412e7c759fbd80354403ece8d64-1.zip successfully finalized. Artifact ID 15965276570
+2026-12-06T02:13:01.5796792Z Artifact w103-prime-power-square-438dbb002c2c4412e7c759fbd80354403ece8d64-1 has been successfully uploaded! Final size is 368057 bytes. Artifact ID is 15965276570
+2026-12-06T02:13:01.5803010Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47585475137/artifacts/15965276570
+2026-12-06T02:13:01.6012626Z Post job cleanup.
+2026-12-06T02:13:01.6863863Z [command]/usr/bin/git version
+2026-12-06T02:13:01.6901944Z git version 2.56.1
+2026-12-06T02:13:01.6971963Z Temporarily overriding HOME='/home/runner/work/_temp/e4ba7127-2f7f-40d5-9ef1-50c7a29626eb' before making global git config changes
+2026-12-06T02:13:01.6973288Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:13:01.6976994Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/mathlib
+2026-12-06T02:13:01.7015688Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:13:01.7049203Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:13:01.7334225Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:13:01.7368240Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:13:01.7651158Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:13:01.7682895Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:13:01.8209028Z Post job cleanup.
+2026-12-06T02:13:01.9089173Z [command]/usr/bin/git version
+2026-12-06T02:13:01.9128918Z git version 2.56.1
+2026-12-06T02:13:01.9197553Z Temporarily overriding HOME='/home/runner/work/_temp/43e0f8e1-b322-4697-836b-e959d36c6e94' before making global git config changes
+2026-12-06T02:13:01.9199023Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:13:01.9202856Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/research
+2026-12-06T02:13:01.9239537Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:13:01.9275865Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:13:01.9562793Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:13:01.9598993Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:13:01.9884600Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:13:01.9918913Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:13:02.0346225Z Cleaning up orphan processes
+2026-12-06T02:13:02.0855260Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
