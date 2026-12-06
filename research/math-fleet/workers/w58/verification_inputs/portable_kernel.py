@@ -31,9 +31,25 @@ TOOLCHAIN = "leanprover/lean4:v4.33.1"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 PINNED = {
-    "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean": "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",
-    "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean": "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
-    "research/math-fleet/workers/w58/no_two/MatchingReserve.lean": "5273e20474ec44a1aad6427a10042217e3eb0b65"
+    "research/math-fleet/workers/w58/certificates/q5/CubeSatAxes.lean": "8279ea481b5c9816b6e7742ff9576cfcddf8fbbf",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/NoTwoIncidenceCNF.lean": "bc929cdd0939c4a149d31e5d13a674046002f00b",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismCertificate.lean": "b1b5974026e01327a73c1c839a9f7753b8eb5863",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismGraph.lean": "aa03a325d60b6c7b886cd7ac6127d73b1d011b55",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismMask.lean": "06de846fe636f91403da6119bb03109a0cf7f50b",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismRelative.lean": "cd4e2f8a22ad1c88b4b722367aa32e68fd45d83e",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismLayer.lean": "b7989426df0c1870b3e5b4a198d58db7153af230",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismStars.lean": "a2c0b21f76afd1ab3fa8f4a0921963d836be583f",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/FourFacetGeometry.lean": "4d77d54440087e3314fb3d40582ea00814c0abd6",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/FaceLocalization.lean": "3ddfc1aacde219bf183605709399ee0f08a7ea33",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/FaceDirection.lean": "51f8d2cf077bae2993c42d76f108c564ed743e3f",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/SharpFaceLocalization.lean": "367d6551cd5ae09fb982f7935740ed9be6d207b9",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinateFaceGraph.lean": "e7aaf91a81333d01279da300c752dada44cf2dba",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinateFaceEdges.lean": "0272c3086df022d33244724d4cae7edd980413e2",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinateThree.lean": "25762b6115cc1beb1f9ef2acdc728f71b6c6fb25",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinatePrisms.lean": "adc355836b893368ed206011ed808f910fc43deb",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinateFour.lean": "7e2d9f6f46c3d9f9011b2e27c7d7d50c2b5d25dc",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/CommonEmptyDirection.lean": "a93d9bcd8ce31920604164d9f9aa1f50ab59e29f",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/FourFacetGraph.lean": "a40d05d78315f53517f46b82be8824cb8904f3ec"
 }
 
 BOOTSTRAP = {

@@ -17,7 +17,7 @@ theorem bits_lookup (bs : List Bool) (i : Nat) :
   | cons b bs ih =>
     change (2 * bits bs + (if b then 1 else 0)).testBit i = _
     cases i with
-    | zero => cases b <;> simp [Nat.testBit_zero] <;> omega
+    | zero => cases b <;> simp [Nat.testBit_zero]
     | succ i =>
       rw [Nat.testBit_succ]
       have h : (2 * bits bs + (if b then 1 else 0)) / 2 = bits bs := by
