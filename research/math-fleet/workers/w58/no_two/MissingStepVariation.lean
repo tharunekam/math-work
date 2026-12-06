@@ -44,13 +44,13 @@ theorem four_sides {n : ℕ} (H : SimpleGraph (Vertex n)) (x : Vertex n)
     (edge_le_one H (flip x i) j) (edge_le_one H (flip x j) i)
 
 private lemma sum_flip {n : ℕ} (f : Vertex n → ℕ) (i : Fin n) :
-    (∑ x, f (flip x i)) = ∑ x, f x := by
+    (∑ x, f (NoTwoDegree.flip x i)) = ∑ x, f x := by
   let e : Equiv.Perm (Vertex n) :=
-    { toFun := fun x => flip x i
-      invFun := fun x => flip x i
+    { toFun := fun x => NoTwoDegree.flip x i
+      invFun := fun x => NoTwoDegree.flip x i
       left_inv := fun x => flip_twice x i
       right_inv := fun x => flip_twice x i }
-  exact e.sum_comp f
+  exact Equiv.sum_comp e f
 
 /-- Summed over an ordered pair and its reverse, missing-step changes count
 the singleton and adjacent-two square events with their actual multiplicity. -/

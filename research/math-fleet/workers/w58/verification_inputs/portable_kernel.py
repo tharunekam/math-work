@@ -31,8 +31,16 @@ TOOLCHAIN = "leanprover/lean4:v4.33.1"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 PINNED = {
-    "research/math-fleet/workers/w58/certificates/far_corner/BoundaryOrientation.lean": "7cfd89dbe86ff8a9af7c3fa2e9f9627bccbc05a3",
-    "research/math-fleet/workers/w58/no_two/OneRowClosure.lean": "6e88a2d2600c16fd8d24f509e350ae1db5459d60"
+    "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean": "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",
+    "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean": "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
+    "research/math-fleet/workers/w58/no_two/FaceDerivativePrediction.lean": "0b34454b0f21fb34f89dad241227e06ee60ea442",
+    "research/math-fleet/workers/w58/no_two/VacancyDirectionGram.lean": "da0fcfe89e16a8f944b05b1712ed303ab6d68d55",
+    "research/math-fleet/workers/w58/no_two/MissingStepVariation.lean": "2186fbe48eb8571494b85c6cc3a9c1f454de47f7",
+    "research/math-fleet/workers/w58/certificates/q5/CubeSatAxes.lean": "8279ea481b5c9816b6e7742ff9576cfcddf8fbbf",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/LocalRup.lean": "012cca2929c0e9196ac566630fac310e40795322",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/NoTwoIncidenceCNF.lean": "bc929cdd0939c4a149d31e5d13a674046002f00b",
+    "research/math-fleet/workers/w58/certificates/far_corner/FarCornerRup.lean": "fbe5983076f2e1b489ab5f4390b1ee236f570b6c",
+    "research/math-fleet/workers/w58/certificates/far_corner/FarCornerFive.lean": "69626b32092294120bcd040fe057e5f64ee37616"
 }
 
 BOOTSTRAP = {
