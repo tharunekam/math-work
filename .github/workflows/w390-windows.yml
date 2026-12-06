@@ -135,7 +135,7 @@ jobs:
         run: |
           set -euo pipefail
           python -I -X utf8 "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/linear "$GITHUB_SHA" \
-            --roots W390LinearStability W390ParitySix W390LinearDensity
+            --roots W390LinearStability W390ParitySix W390LinearDensity W390PairDegree
           jq -e '.scope == "selected" and .passed == true' ../results/linear/helper-receipt.json
       - name: Preserve the linear repair receipt before the larger finite computations
         id: linear_receipt
