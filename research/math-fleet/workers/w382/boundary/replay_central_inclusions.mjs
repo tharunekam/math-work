@@ -4,8 +4,9 @@ import {readFileSync} from 'node:fs';
 import {physicalWords} from '../census/physical_words.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL(name,import.meta.url),'utf8'));
-const summary=read('matrix/central-compatibility/physical-12-16-18.json');
-for(const width of [12,16,18]){
+const summary = {...read('matrix/central-compatibility/physical-12-16-18.json'),
+  20: read('matrix/central-compatibility/physical-20.json')};
+for(const width of [12,16,18,20]){
   const data=read('matrix/central-compatibility/'+width+'.json');
   const bound=2**width, full=bound-1, negative=new Uint8Array(bound), positive=new Uint8Array(bound);
   const check=(left,right)=>{

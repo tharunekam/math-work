@@ -1,20 +1,17 @@
 /** List every exact left completion of each of the twelve fixed central right supports. */
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {exactCap23} from './raw_split.mjs';
 import {makeCoreOracle} from './check_sparse_cores.mjs';
 
-const fixture = new URL('matrix/central-compatibility/small-left-fibres.json', import.meta.url);
-const record = JSON.parse(readFileSync(fixture));
-const cap = exactCap23().subarray(0, 2**20);
-const reverseTest = makeCoreOracle(cap, 21);
 const reflect = mask => {
   let result = 0;
   for (let i = 0; i < 45; i++) result = 2*result + Math.floor(mask / 2**i) % 2;
   return result;
 };
 
-function enumerate(core, need) {
+function enumerate(core, need, cap) {
   const rules = Array.from({length: 45}, () => []);
   let initial = 0n;
   for (let start = 0; start < 45; start++) {
@@ -72,22 +69,30 @@ function enumerate(core, need) {
   return {nodes, selections};
 }
 
-const reviewed = new Map();
-for (const group of record.groups) {
-  const result = enumerate(group.key, 20);
-  assert.equal(result.nodes, group.enumeration_states);
-  assert.deepEqual(result.selections, group.left_words);
-  for (const left of result.selections) {
-    if (reviewed.has(left)) continue;
-    assert.equal(left.toString(2).replaceAll('0','').length,20);
-    const board = BigInt(left) | (BigInt(group.key) << 45n);
-    for (let d=1n; 3n*d<90n; d++) assert.equal(board&(board>>d)&(board>>(2n*d))&(board>>(3n*d)),0n);
-    const reflected = reflect(left);
-    const result = reverseTest(reflected);
-    assert.equal(result.left, null);
-    reviewed.set(left, {left, reflected, states: result.nodes});
+export {enumerate, reflect};
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const fixture = new URL('matrix/central-compatibility/small-left-fibres.json', import.meta.url);
+  const record = JSON.parse(readFileSync(fixture));
+  const cap = exactCap23().subarray(0, 2**20);
+  const reverseTest = makeCoreOracle(cap, 21);
+  const reviewed = new Map();
+  for (const group of record.groups) {
+    const result = enumerate(group.key, 20, cap);
+    assert.equal(result.nodes, group.enumeration_states);
+    assert.deepEqual(result.selections, group.left_words);
+    for (const left of result.selections) {
+      if (reviewed.has(left)) continue;
+      assert.equal(left.toString(2).replaceAll('0','').length,20);
+      const board = BigInt(left) | (BigInt(group.key) << 45n);
+      for (let d=1n; 3n*d<90n; d++) assert.equal(board&(board>>d)&(board>>(2n*d))&(board>>(3n*d)),0n);
+      const reflected = reflect(left);
+      const result = reverseTest(reflected);
+      assert.equal(result.left, null);
+      reviewed.set(left, {left, reflected, states: result.nodes});
+    }
   }
+  assert.deepEqual([...reviewed.values()].sort((a,b)=>a.left-b.left), record.right_exclusions);
+  console.log(JSON.stringify({classes:record.groups.length, distinct_left:reviewed.size,
+    physical_21_profiles:record.profile_counts.all_twelve_supports}));
 }
-assert.deepEqual([...reviewed.values()].sort((a,b)=>a.left-b.left), record.right_exclusions);
-console.log(JSON.stringify({classes:record.groups.length, distinct_left:reviewed.size,
-  physical_21_profiles:record.profile_counts.all_twelve_supports}));
