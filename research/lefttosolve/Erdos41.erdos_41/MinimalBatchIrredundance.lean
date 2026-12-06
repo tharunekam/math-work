@@ -1,7 +1,7 @@
 module
 prelude
 public import MinimalBatchWitnesses
-public import SortedTripleMask
+public import HashedTripleMask
 public import SixSiteLocality
 
 @[expose] public section
@@ -10,7 +10,7 @@ open MinimalBatchCatalogue MinimalBatchWitnesses PrefixTransplant
 
 def row (w : Example) := w.old++w.fresh
 
-def omit (w : Example) (x : Nat) := w.old ++ w.fresh.filter fun y => decide (y≠x)
+def withoutSite (w : Example) (x : Nat) := w.old ++ w.fresh.filter fun y => decide (y≠x)
 
 def sites (t : Triple) : List Nat := [t.a,t.b,t.c]
 
@@ -24,8 +24,19 @@ def reject (w : Example) : Bool :=
   let sorted := sortedTriples (triples r)
   (adjacent sorted).any (disjointWitness r)
 
+/-- This small modulus separates all unequal sums in the omission certificates.
+Injectivity of the hash is checked separately on each concrete row. -/
+def pass (r : List Nat) : Bool :=
+  (SortedTripleMask.run 0 ((SortedTripleMask.triples r).map (fun t => t.sum % 3020))).isSome
+
+theorem pass_sound (r : List Nat) (ok : pass r=true) : B3 (fun a => a∈r) := by
+  cases result : SortedTripleMask.run 0 ((SortedTripleMask.triples r).map (fun t => t.sum % 3020)) with
+  | none =>
+    simp [pass,result] at ok
+  | some t => exact HashedTripleMask.b3_of_coded_run r (· % 3020) result
+
 def allOmissions (w : Example) : Bool :=
-  w.fresh.all fun x => decide (((SortedTripleMask.triples (omit w x)).map List.sum).Nodup)
+  w.fresh.all fun x => pass (withoutSite w x)
 
 def certified (xs : List Example) := xs.all fun w => reject w && allOmissions w
 
@@ -46,8 +57,8 @@ theorem reject_sound (w : Example) (bad : reject w=true) : ¬B3 (fun x => x∈ro
   exact none mem
 
 theorem omission_sound (w : Example) (ok : allOmissions w=true) (x : Nat) (hx : x∈w.fresh) :
-    B3 (fun a => a∈omit w x) :=
-  SortedTripleMask.b3_of_nodup _ (of_decide_eq_true (List.all_eq_true.mp ok x hx))
+    B3 (fun a => a∈withoutSite w x) :=
+  pass_sound _ (List.all_eq_true.mp ok x hx)
 
 theorem proper_subset (w : Example) (ok : allOmissions w=true) (X : Nat → Prop)
     (inside : ∀a,X a → a∈w.fresh) (x : Nat) (hx : x∈w.fresh) (missing : ¬X x) :
