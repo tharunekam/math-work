@@ -42,7 +42,7 @@ theorem orbit124 (f : Vertex ↪ Plane) (v : ℕ→ℝ) (real : Realizes word124
   have p6 : v 6=(2:ℝ)*v 0+(1:ℝ)*v 3 := by
     linear_combination (-1:ℝ)*h1 + (-1:ℝ)*h3
   have gram := Erdos132.PlanarGram.gram_eq_zero (f 0) (f 1) (f 2) (f 3)
-  simp only [Erdos132.PlanarGram.sqDist,real] at gram
+  simp only [Erdos132.PlanarGram.sqDist,real 0 1,real 0 2,real 0 3,real 1 2,real 1 3,real 2 3] at gram
   change gramPolynomial (v 0) (v 0) (v 1) (v 0) (v 3) (v 2)=0 at gram
   unfold gramPolynomial at gram
   simp only [p1,p2,p4,p5,p6] at gram
@@ -91,7 +91,7 @@ theorem orbit151 (f : Vertex ↪ Plane) (v : ℕ→ℝ) (real : Realizes word151
   have p5 : v 5=(4:ℝ)*v 4+(0:ℝ)*v 3 := by
     linear_combination (-1:ℝ)*h0 + (-1:ℝ)*h3
   have gram := Erdos132.PlanarGram.gram_eq_zero (f 0) (f 1) (f 3) (f 9)
-  simp only [Erdos132.PlanarGram.sqDist,real] at gram
+  simp only [Erdos132.PlanarGram.sqDist,real 0 1,real 0 3,real 0 9,real 1 3,real 1 9,real 3 9] at gram
   change gramPolynomial (v 0) (v 1) (v 4) (v 3) (v 4) (v 4)=0 at gram
   unfold gramPolynomial at gram
   simp only [p0,p1,p2,p5] at gram

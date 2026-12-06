@@ -12,7 +12,8 @@ abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
 private theorem distance_sq (p q : Plane) :
     (dist p q)^2=(p 0-q 0)^2+(p 1-q 1)^2 := by
-  rw [dist_eq_norm,EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_two] <;> rfl
+  rw [dist_eq_norm,EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_two]
+  rfl
 
 private theorem zero_from_two_squares (x y : ℝ) (h : x^2+y^2=0) : x=0 ∧ y=0 := by
   have xx : x^2=0 := by linarith [sq_nonneg x,sq_nonneg y]
@@ -134,7 +135,8 @@ theorem row {w : ℕ} {f : Vertex ↪ Plane} {v : ℕ→ℝ} (real : Realizes w 
     simpa only [Real.sqrt_sq dist_nonneg] using congrArg Real.sqrt eq
   have midpoint := same_midpoint (fun eq => ab (f.injective eq)) (fun eq => cd (f.injective eq))
     rfl (agree cb) (agree da) (agree db)
-  simpa only [real] using polarization midpoint (f q.pin) (f 0)
+  simpa only [real q.a q.pin,real q.b q.pin,real q.c q.pin,real q.d q.pin,
+    real q.a 0,real q.b 0,real q.c 0,real q.d 0] using polarization midpoint (f q.pin) (f 0)
 
 def Agrees (v : ℕ→ℝ) (ratios : List ℕ) : Prop :=
   ∀ c : Fin ratios.length, (ratios.getD 0 0 : ℝ)*v c.val=(ratios.getD c.val 0 : ℝ)*v 0
