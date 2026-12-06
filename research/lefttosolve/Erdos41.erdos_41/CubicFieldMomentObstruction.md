@@ -1,0 +1,23 @@
+# Cubic fields force a deeper trough in all affine moment encodings
+
+For B₃ grafts based on F_{p³}, no choice of invertible prime-field affine coordinates for the high moments (a,a²) can improve on the ordinary exponent 1/7. Thus the improvement to 2/11 obtained over quadratic fields genuinely uses the intermediate subfield structure of the corresponding physical scale. Both statements here concern these constructions.
+
+Let p>5 be prime, K=F_{p³}, and choose an arbitrary F_p-affine isomorphism of K² to F_p⁶. Apply it to (a,a²). Encode the resulting six coordinates in their ordinary representatives in any order in base b comparable to p, with b≥p. As before, sites have form C+L H(a)+z(a), where L is comparable to p³ and 0≤z(a)<L. Then every interval of length X meets at most
+
+    O(p) · (2+X/(L b⁴))
+
+new sites, with an absolute constant. Fix the four low high digits free, so the two most significant coordinates are prescribed. They are independent affine-linear measurements of (a,a²) over F_p.
+
+### Joint fibres
+
+Every such measurement has shape c+Tr(u a²+v a), using nondegeneracy of the trace pairing. If its quadratic part is nonzero, that homogeneous quadratic has rank three over F_p: its polar form is 2Tr(u a b), nondegenerate since u≠0 and p is odd. Rank stays three after algebraic closure. Consequently any level polynomial of the measurement is absolutely irreducible, since a product of two affine linear factors has homogeneous quadratic rank at most two. If the two measurements are linear, each common fibre has p points. Otherwise one of the two level polynomials is an irreducible quadratic. The second shares no irreducible factor with it: a common factor would force proportional quadratics, contradicting independence of the two measurements on K². Indeed any polynomial identity of degree at most two evaluated at (a,a²) forces both its trace coefficients to vanish, by its quadratic polar form and then the trace pairing.
+
+Here is an elementary uniform point count for the two coprime level polynomials. Choose a prime-field direction w on which both top homogeneous parts are nonzero. The union of their zero sets has cardinality at most 4p² by the elementary polynomial zero bound. Make w the last coordinate direction. After scaling by constants both polynomials are monic in that coordinate Z. Their univariate resultant is a nonzero polynomial in the first two coordinates, by coprimality and Gauss's lemma. Its total degree is at most 8 from the at-most 4×4 Sylvester determinant with entries of degree at most two. It has at most 8p zeros over F_p². Each zero permits at most two values of Z. Thus the fibre has at most 16p points. Finally each interval of length X meets at most 2+X/(L b⁴) choices of its two fixed high digits, proving the interval estimate.
+
+### Exact growth exponent for the cubic-field family
+
+Use successive endpoints R comparable to p³ and new endpoint comparable to p⁹, as obtained by choosing p near the cube root of R. At X=p⁷ the new contribution is O(p). The old B₃ seed also has O(p) sites, by counting its triple sums. Therefore the lower logarithmic exponent of any such infinite graft is at most 1/7. This conclusion remains valid for thinned blocks, unrestricted low payloads and a common translation when every stage lies above the preceding endpoint and the physical endpoint assumptions hold.
+
+The elementary ordering attains 1/7. Take a cubic-field basis, put all three coefficients of a² in the least significant high digits, and all three coefficients of a in the three most significant high digits. In the low part put the coefficients of a³ as three base-3p digits and the fresh-count marker as in SubfieldMomentGrowth.md (here U=b³ and L,T are each comparable to p³). The count marker and Newton proof work over any extension of characteristic >3. The p³ fresh sites reach maximum comparable to p⁹, so the preceding dense endpoint supplies Θ(p) old sites. Enumerate a by the ordinary base-p index t of its three linear coefficients. The encoded site is at most C p⁶(t+1), since replacing each of the three base-p places by the corresponding base-3p place increases their weights by at most a constant. Thus beyond height C p⁷ the new row supplies ≫min(p³,X/p⁶) sites, which suffices for X^{1/7} through the new endpoint; below that height the old p sites suffice. Together with the trough above this gives the exact lower logarithmic exponent and a positive critical upper density.
+
+The quadratic-field all-affine-coordinate obstruction and higher-exponent matching construction appear in [SubfieldMomentOptimality.md](SubfieldMomentOptimality.md) and [SubfieldMomentGrowth.md](SubfieldMomentGrowth.md).
