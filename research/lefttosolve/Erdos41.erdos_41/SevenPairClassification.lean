@@ -147,7 +147,7 @@ theorem iff_no_obstruction (row : List Nat) (s x y : Nat) (hs : s∈row)
       intro a ha
       rcases List.mem_cons.mp ha with rfl|ha
       · exact xy
-      · exact (lower a ha).trans xy
+      · exact (Nat.lt_trans (lower a ha) xy)
     apply (FrontierInsertionIff.insert_iff (x::row) y x (by simp) one hp).mpr
     constructor
     · cases bit : (FrontierBitset.blocked (x::row)).testBit y with

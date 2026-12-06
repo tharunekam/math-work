@@ -38,7 +38,7 @@ theorem collide {Q : Nat → Prop} (B : B3 Q) (a b c d e f : Nat)
     simp only [List.sum_cons,List.sum_nil,Nat.add_zero]
     omega)
   have mem := p.mem_iff.mp (show a∈[a,b,c] by simp)
-  simpa [ad,ae,af] using mem
+  simp [ad,ae,af] at mem
 
 /-- A certified pair obstruction excludes the simultaneous selection of the
 two candidates in every B3 extension. Only x needs to be fresh here. -/

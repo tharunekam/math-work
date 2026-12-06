@@ -81,7 +81,7 @@ open PrefixTransplant
 open SevenPairClassification (choose encode)
 
 private theorem lift_minus2_minus1_plus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a)
     (eq : v5+v4+a=v2+v2+v3) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -92,7 +92,7 @@ private theorem lift_minus2_minus1_plus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4
   · exact .plus1_minus2_minus1_plus1_plus1 (by omega)
 
 private theorem lift_minus2_plus1_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a)
     (eq : v5+v3+a=v2+v2+v4) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -103,7 +103,7 @@ private theorem lift_minus2_plus1_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4
   · exact .plus1_minus2_plus1_minus1_plus1 (by omega)
 
 private theorem lift_minus1_minus2_plus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a)
     (eq : v5+v4+a=v2+v3+v3) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -114,7 +114,7 @@ private theorem lift_minus1_minus2_plus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4
   · exact .plus1_minus1_minus2_plus1_plus1 (by omega)
 
 private theorem lift_minus1_minus1_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a b : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a) (hb : b=v1 ∨ A b)
     (eq : v5+a+b=v2+v3+v4) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -129,7 +129,7 @@ private theorem lift_minus1_minus1_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v
   · exact .plus2_minus1_minus1_minus1_plus1 (by omega)
 
 private theorem lift_minus1_minus1_minus1_plus2 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a)
     (eq : v5+v5+a=v2+v3+v4) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -140,7 +140,7 @@ private theorem lift_minus1_minus1_minus1_plus2 {A : Nat → Prop} (s v1 v2 v3 v
   · exact .plus1_minus1_minus1_minus1_plus2 (by omega)
 
 private theorem lift_minus1_minus1_plus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a b : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a) (hb : b=v1 ∨ A b)
     (eq : v5+v4+a=v2+v3+b) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -155,7 +155,7 @@ private theorem lift_minus1_minus1_plus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4
   · exact False.elim (smaller (.minus1_minus1_plus1_plus1 s s hs hs (by omega)))
 
 private theorem lift_minus1_plus1_minus2_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a)
     (eq : v5+v3+a=v2+v4+v4) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -166,7 +166,7 @@ private theorem lift_minus1_plus1_minus2_plus1 {A : Nat → Prop} (s v1 v2 v3 v4
   · exact .plus1_minus1_plus1_minus2_plus1 (by omega)
 
 private theorem lift_minus1_plus1_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a b : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (h23 : v2<v3) (_h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a) (hb : b=v1 ∨ A b)
     (eq : v5+v3+a=v2+v4+b) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -180,22 +180,22 @@ private theorem lift_minus1_plus1_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4
   · omega
   · exact False.elim (smaller (.minus1_plus1_minus1_plus1 s s hs hs (by omega)))
 
-private theorem lift_minus1_plus2_minus2_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+private theorem lift_minus1_plus2_minus2_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (_hs : A s)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (_below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
 
     (eq : v5+v3+v3=v2+v4+v4) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
   exact False.elim (smaller (.minus1_plus2_minus2_plus1 (by omega)))
 
-private theorem lift_plus1_minus3_plus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+private theorem lift_plus1_minus3_plus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (_hs : A s)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (_below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
 
     (eq : v5+v4+v2=v3+v3+v3) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
   exact False.elim (smaller (.plus1_minus3_plus1_plus1 (by omega)))
 
 private theorem lift_plus1_minus2_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a)
     (eq : v5+v2+a=v3+v3+v4) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -205,15 +205,15 @@ private theorem lift_plus1_minus2_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4
   · exact False.elim (smaller (.plus1_minus2_minus1_plus1 a₀ ha₀ (by omega)))
   · exact .plus1_plus1_minus2_minus1_plus1 (by omega)
 
-private theorem lift_plus1_minus2_minus1_plus2 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+private theorem lift_plus1_minus2_minus1_plus2 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (_hs : A s)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (_below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
 
     (eq : v5+v5+v2=v3+v3+v4) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
   exact False.elim (smaller (.plus1_minus2_minus1_plus2 (by omega)))
 
 private theorem lift_plus1_minus1_minus2_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a)
     (eq : v5+v2+a=v3+v4+v4) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -223,15 +223,15 @@ private theorem lift_plus1_minus1_minus2_plus1 {A : Nat → Prop} (s v1 v2 v3 v4
   · exact False.elim (smaller (.plus1_minus1_minus2_plus1 a₀ ha₀ (by omega)))
   · exact .plus1_plus1_minus1_minus2_plus1 (by omega)
 
-private theorem lift_plus1_minus1_minus2_plus2 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+private theorem lift_plus1_minus1_minus2_plus2 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (_hs : A s)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (_below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
 
     (eq : v5+v5+v2=v3+v4+v4) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
   exact False.elim (smaller (.plus1_minus1_minus2_plus2 (by omega)))
 
 private theorem lift_plus1_minus1_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a b : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a) (hb : b=v1 ∨ A b)
     (eq : v5+v2+a=v3+v4+b) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -245,15 +245,15 @@ private theorem lift_plus1_minus1_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4
   · exact .plus1_plus1_minus1_minus1_plus1 b₀ hb₀ (by omega)
   · exact False.elim (smaller (.plus1_minus1_minus1_plus1 s s hs hs (by omega)))
 
-private theorem lift_plus1_plus1_minus3_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+private theorem lift_plus1_plus1_minus3_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (_hs : A s)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (_below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
 
     (eq : v5+v3+v2=v4+v4+v4) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
   exact False.elim (smaller (.plus1_plus1_minus3_plus1 (by omega)))
 
 private theorem lift_plus1_plus1_minus2_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a)
     (eq : v5+v3+v2=v4+v4+a) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -263,22 +263,22 @@ private theorem lift_plus1_plus1_minus2_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 
   · exact False.elim (smaller (.plus1_plus1_minus2_plus1 a₀ ha₀ (by omega)))
   · exact .minus1_plus1_plus1_minus2_plus1 (by omega)
 
-private theorem lift_plus2_minus2_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+private theorem lift_plus2_minus2_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (_hs : A s)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (_below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
 
     (eq : v5+v2+v2=v3+v3+v4) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
   exact False.elim (smaller (.plus2_minus2_minus1_plus1 (by omega)))
 
-private theorem lift_plus2_minus1_minus2_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+private theorem lift_plus2_minus1_minus2_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 : Nat) (_hs : A s)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (_below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
 
     (eq : v5+v2+v2=v3+v4+v4) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
   exact False.elim (smaller (.plus2_minus1_minus2_plus1 (by omega)))
 
 private theorem lift_plus2_minus1_minus1_plus1 {A : Nat → Prop} (s v1 v2 v3 v4 v5 a : Nat) (hs : A s)
-    (h12 : v1<v2) (h23 : v2<v3) (h34 : v3<v4) (h45 : v4<v5) (below : ∀a,A a → a<v1)
+    (_h12 : v1<v2) (_h23 : v2<v3) (_h34 : v3<v4) (_h45 : v4<v5) (below : ∀a,A a → a<v1)
     (smaller : ¬FourSiteObstructions.Obstruction A v2 v3 v4 v5)
     (ha : a=v1 ∨ A a)
     (eq : v5+v2+v2=v3+v4+a) : FiveSiteObstructions.Obstruction A v1 v2 v3 v4 v5 := by
@@ -301,19 +301,19 @@ theorem iff_no_obstruction (row : List Nat) (s v1 v2 v3 v4 v5 : Nat) (hs : s∈r
   constructor
   · intro full ob
     exact FiveSiteObstructions.excludes full (fun _ h => List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (h))))))
-      (fun a ha => Nat.ne_of_gt ((below a ha).trans ((((h12).trans h23).trans h34).trans h45)))
-      (Nat.ne_of_gt ((((h12).trans h23).trans h34).trans h45)) (Nat.ne_of_gt (((h23).trans h34).trans h45)) (Nat.ne_of_gt ((h34).trans h45)) (Nat.ne_of_gt (h45))
+      (fun a ha => Nat.ne_of_gt ((Nat.lt_trans (below a ha) ((Nat.lt_trans ((Nat.lt_trans ((Nat.lt_trans (h12) h23)) h34)) h45)))))
+      (Nat.ne_of_gt ((Nat.lt_trans ((Nat.lt_trans ((Nat.lt_trans (h12) h23)) h34)) h45))) (Nat.ne_of_gt ((Nat.lt_trans ((Nat.lt_trans (h23) h34)) h45))) (Nat.ne_of_gt ((Nat.lt_trans (h34) h45))) (Nat.ne_of_gt (h45))
       (by simp) (by simp) (by simp) (by simp) (by simp) ob
   · intro clean
     have older : ∀a∈v1::row,a<v2 := by
       intro a ha
       rcases List.mem_cons.mp ha with rfl|ha
       · exact h12
-      · exact (below a ha).trans h12
+      · exact (Nat.lt_trans (below a ha) h12)
     have smaller : ¬FourSiteObstructions.Obstruction (fun a => a∈row) v2 v3 v4 v5 :=
       FourSiteObstructions.excludes omit1 (fun _ h => List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (h)))))
-        (fun a ha => Nat.ne_of_gt ((below a ha).trans ((((h12).trans h23).trans h34).trans h45)))
-        (Nat.ne_of_gt (((h23).trans h34).trans h45)) (Nat.ne_of_gt ((h34).trans h45)) (Nat.ne_of_gt (h45))
+        (fun a ha => Nat.ne_of_gt ((Nat.lt_trans (below a ha) ((Nat.lt_trans ((Nat.lt_trans ((Nat.lt_trans (h12) h23)) h34)) h45)))))
+        (Nat.ne_of_gt ((Nat.lt_trans ((Nat.lt_trans (h23) h34)) h45))) (Nat.ne_of_gt ((Nat.lt_trans (h34) h45))) (Nat.ne_of_gt (h45))
         (by simp) (by simp) (by simp) (by simp)
     apply (FourSiteClassification.iff_no_obstruction (v1::row) v1 v2 v3 v4 v5 (by simp)
       older h23 h34 h45 omit5 omit4 omit3 omit2).mpr

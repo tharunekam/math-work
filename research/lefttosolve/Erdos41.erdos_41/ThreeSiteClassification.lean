@@ -41,7 +41,7 @@ private theorem lift_together {A : Nat → Prop} (s x y z a b c d : Nat) (hs : A
   · exact .minus2_plus1_plus1 s s hs hs (by omega)
 
 private theorem lift_unit {A : Nat → Prop} (s x y z a b c d : Nat) (hs : A s)
-    (xy : x<y) (yz : y<z) (below : ∀a,A a → a<x)
+    (_xy : x<y) (yz : y<z) (below : ∀a,A a → a<x)
     (pair : ¬SevenPairObstructions.Obstruction A y z)
     (ha : a=x ∨ A a) (hb : b=x ∨ A b) (hc : c=x ∨ A c) (hd : d=x ∨ A d)
     (eq : y+a+b=z+c+d) :
@@ -73,7 +73,7 @@ private theorem lift_unit {A : Nat → Prop} (s x y z a b c d : Nat) (hs : A s)
   · exact False.elim (pair (.unit s s s s hs hs hs hs (by omega)))
 
 private theorem lift_twoOne {A : Nat → Prop} (s x y z a b c : Nat) (hs : A s)
-    (xy : x<y) (yz : y<z) (below : ∀a,A a → a<x)
+    (_xy : x<y) (_yz : y<z) (below : ∀a,A a → a<x)
     (pair : ¬SevenPairObstructions.Obstruction A y z)
     (ha : a=x ∨ A a) (hb : b=x ∨ A b) (hc : c=x ∨ A c)
     (eq : y+y+c=z+a+b) :
@@ -95,7 +95,7 @@ private theorem lift_twoOne {A : Nat → Prop} (s x y z a b c : Nat) (hs : A s)
   · exact .plus1_minus2_plus1 s s hs hs (by omega)
 
 private theorem lift_threeOne {A : Nat → Prop} (s x y z a b : Nat) (hs : A s)
-    (xy : x<y) (yz : y<z) (below : ∀a,A a → a<x)
+    (_xy : x<y) (_yz : y<z) (below : ∀a,A a → a<x)
     (pair : ¬SevenPairObstructions.Obstruction A y z)
     (ha : a=x ∨ A a) (hb : b=x ∨ A b)
     (eq : y+y+y=z+a+b) :
@@ -133,7 +133,7 @@ private theorem lift_oneTwo {A : Nat → Prop} (s x y z a b c : Nat) (hs : A s)
   · exact .minus1_minus1_plus2 s s hs hs (by omega)
 
 private theorem lift_twoTwo {A : Nat → Prop} (s x y z a b : Nat) (hs : A s)
-    (xy : x<y) (yz : y<z) (below : ∀a,A a → a<x)
+    (_xy : x<y) (yz : y<z) (below : ∀a,A a → a<x)
     (pair : ¬SevenPairObstructions.Obstruction A y z)
     (ha : a=x ∨ A a) (hb : b=x ∨ A b)
     (eq : y+y+a=z+z+b) :
@@ -149,7 +149,7 @@ private theorem lift_twoTwo {A : Nat → Prop} (s x y z a b : Nat) (hs : A s)
   · exact False.elim (pair (.twoTwo s s hs hs (by omega)))
 
 private theorem lift_threeTwo {A : Nat → Prop} (s x y z a : Nat) (hs : A s)
-    (xy : x<y) (yz : y<z) (below : ∀a,A a → a<x)
+    (_xy : x<y) (_yz : y<z) (below : ∀a,A a → a<x)
     (pair : ¬SevenPairObstructions.Obstruction A y z)
     (ha : a=x ∨ A a)
     (eq : y+y+y=z+z+a) :
@@ -171,12 +171,12 @@ theorem iff_no_obstruction (row : List Nat) (s x y z : Nat) (hs : s∈row)
     B3 (fun a => a∈z::y::x::row) ↔ ¬ThreeSiteObstructions.Obstruction (fun a => a∈row) x y z := by
   constructor
   · intro full ob
-    apply ThreeSiteObstructions.excludes full _ _ (Nat.ne_of_gt (xy.trans yz))
+    apply ThreeSiteObstructions.excludes full _ _ (Nat.ne_of_gt ((Nat.lt_trans xy yz)))
       (Nat.ne_of_gt yz) _ _ _ ob
     · intro a ha
       exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ ha))
     · intro a ha
-      exact Nat.ne_of_gt ((below a ha).trans (xy.trans yz))
+      exact Nat.ne_of_gt ((Nat.lt_trans (below a ha) ((Nat.lt_trans xy yz))))
     · simp
     · simp
     · simp
@@ -185,10 +185,10 @@ theorem iff_no_obstruction (row : List Nat) (s x y z : Nat) (hs : s∈row)
       intro a ha
       rcases List.mem_cons.mp ha with rfl|ha
       · exact xy
-      · exact (below a ha).trans xy
+      · exact (Nat.lt_trans (below a ha) xy)
     have pair : ¬SevenPairObstructions.Obstruction (fun a => a∈row) y z :=
       SevenPairObstructions.excludes pairYZ (fun _ h => List.mem_cons_of_mem _ (List.mem_cons_of_mem _ h))
-        (fun a ha => Nat.ne_of_gt ((below a ha).trans xy)) (Nat.ne_of_lt yz) (by simp) (by simp)
+        (fun a ha => Nat.ne_of_gt ((Nat.lt_trans (below a ha) xy))) (Nat.ne_of_lt yz) (by simp) (by simp)
     apply (SevenPairClassification.iff_no_obstruction (x::row) x y z (by simp) older yz pairXY pairXZ).mpr
     intro ob
     apply clean

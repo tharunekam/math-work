@@ -18,7 +18,7 @@ theorem mem_insert (x z : Nat) (xs : List Nat) : z∈insert x xs ↔ z=x ∨ z�
     · by_cases e : x=y
       · subst x
         simp [insert]
-      · simp [insert,h,e,ih,or_comm,or_left_comm,or_assoc]
+      · simp [insert,h,e,ih,or_left_comm]
 
 theorem insert_length (x : Nat) (xs : List Nat) : (insert x xs).length≤xs.length+1 := by
   induction xs with
@@ -27,7 +27,7 @@ theorem insert_length (x : Nat) (xs : List Nat) : (insert x xs).length≤xs.leng
     by_cases h : y<x
     · simp [insert,h]
     · by_cases e : x=y
-      · simp [insert,h,e]
+      · simp [insert,e]
       · simp only [insert,h,if_false,e,List.length_cons]
         omega
 
@@ -44,7 +44,7 @@ theorem insert_strict (x : Nat) (xs : List Nat) (order : xs.Pairwise (· > ·)) 
       intro z hz
       rcases List.mem_cons.mp hz with rfl|hz
       · exact h
-      · exact (first z hz).trans h
+      · exact (Nat.lt_trans (first z hz) h)
     · by_cases e : x=y
       · rw [insert,if_neg h,if_pos e]
         exact List.pairwise_cons.mpr ⟨first,rest⟩

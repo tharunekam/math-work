@@ -20,7 +20,7 @@ private theorem singleton (x : Nat) : B3 (fun a => a∈[x]) := by
 private theorem two (x y : Nat) (h : x<y) : B3 (fun a => a∈[y,x]) := by
   apply SortedTripleMask.b3_of_nodup
   have no : ¬y≤x := Nat.not_le_of_gt h
-  simp [SortedTripleMask.triples,SortedTripleMask.block,h.le,no,List.nodup_cons] <;> omega
+  simp [SortedTripleMask.triples,SortedTripleMask.block,Nat.le_of_lt h,no,List.nodup_cons] <;> omega
 
 private theorem ordered_3 {P : Nat → Prop} (avoid : ¬Forbidden P) (x1 x2 x3 : Nat)
     (px1 : P x1) (px2 : P x2) (px3 : P x3)
@@ -32,7 +32,7 @@ private theorem ordered_3 {P : Nat → Prop} (avoid : ¬Forbidden P) (x1 x2 x3 :
     exact h12
   apply (SevenPairClassification.iff_no_obstruction [x1] x1 x2 x3 (by simp) below h23
       (two x1 x2 (h12))
-      (two x1 x3 ((h12).trans h23))
+      (two x1 x3 (Nat.lt_trans h12 h23))
     ).mpr
   exact fun bad => avoid (SingletonBatchPatterns.from_3 x1 x2 x3 px1 px2 px3 h12 h23 bad)
 
@@ -46,8 +46,8 @@ private theorem ordered_4 {P : Nat → Prop} (avoid : ¬Forbidden P) (x1 x2 x3 x
     exact h12
   apply (ThreeSiteClassification.iff_no_obstruction [x1] x1 x2 x3 x4 (by simp) below h23 h34
       (ordered_3 avoid x1 x2 x3 px1 px2 px3 (h12) (h23))
-      (ordered_3 avoid x1 x2 x4 px1 px2 px4 (h12) ((h23).trans h34))
-      (ordered_3 avoid x1 x3 x4 px1 px3 px4 ((h12).trans h23) (h34))
+      (ordered_3 avoid x1 x2 x4 px1 px2 px4 (h12) (Nat.lt_trans h23 h34))
+      (ordered_3 avoid x1 x3 x4 px1 px3 px4 (Nat.lt_trans h12 h23) (h34))
     ).mpr
   exact fun bad => avoid (SingletonBatchPatterns.from_4 x1 x2 x3 x4 px1 px2 px3 px4 h12 h23 h34 bad)
 
@@ -61,9 +61,9 @@ private theorem ordered_5 {P : Nat → Prop} (avoid : ¬Forbidden P) (x1 x2 x3 x
     exact h12
   apply (FourSiteClassification.iff_no_obstruction [x1] x1 x2 x3 x4 x5 (by simp) below h23 h34 h45
       (ordered_4 avoid x1 x2 x3 x4 px1 px2 px3 px4 (h12) (h23) (h34))
-      (ordered_4 avoid x1 x2 x3 x5 px1 px2 px3 px5 (h12) (h23) ((h34).trans h45))
-      (ordered_4 avoid x1 x2 x4 x5 px1 px2 px4 px5 (h12) ((h23).trans h34) (h45))
-      (ordered_4 avoid x1 x3 x4 x5 px1 px3 px4 px5 ((h12).trans h23) (h34) (h45))
+      (ordered_4 avoid x1 x2 x3 x5 px1 px2 px3 px5 (h12) (h23) (Nat.lt_trans h34 h45))
+      (ordered_4 avoid x1 x2 x4 x5 px1 px2 px4 px5 (h12) (Nat.lt_trans h23 h34) (h45))
+      (ordered_4 avoid x1 x3 x4 x5 px1 px3 px4 px5 (Nat.lt_trans h12 h23) (h34) (h45))
     ).mpr
   exact fun bad => avoid (SingletonBatchPatterns.from_5 x1 x2 x3 x4 x5 px1 px2 px3 px4 px5 h12 h23 h34 h45 bad)
 
@@ -77,10 +77,10 @@ private theorem ordered_6 {P : Nat → Prop} (avoid : ¬Forbidden P) (x1 x2 x3 x
     exact h12
   apply (FiveSiteClassification.iff_no_obstruction [x1] x1 x2 x3 x4 x5 x6 (by simp) below h23 h34 h45 h56
       (ordered_5 avoid x1 x2 x3 x4 x5 px1 px2 px3 px4 px5 (h12) (h23) (h34) (h45))
-      (ordered_5 avoid x1 x2 x3 x4 x6 px1 px2 px3 px4 px6 (h12) (h23) (h34) ((h45).trans h56))
-      (ordered_5 avoid x1 x2 x3 x5 x6 px1 px2 px3 px5 px6 (h12) (h23) ((h34).trans h45) (h56))
-      (ordered_5 avoid x1 x2 x4 x5 x6 px1 px2 px4 px5 px6 (h12) ((h23).trans h34) (h45) (h56))
-      (ordered_5 avoid x1 x3 x4 x5 x6 px1 px3 px4 px5 px6 ((h12).trans h23) (h34) (h45) (h56))
+      (ordered_5 avoid x1 x2 x3 x4 x6 px1 px2 px3 px4 px6 (h12) (h23) (h34) (Nat.lt_trans h45 h56))
+      (ordered_5 avoid x1 x2 x3 x5 x6 px1 px2 px3 px5 px6 (h12) (h23) (Nat.lt_trans h34 h45) (h56))
+      (ordered_5 avoid x1 x2 x4 x5 x6 px1 px2 px4 px5 px6 (h12) (Nat.lt_trans h23 h34) (h45) (h56))
+      (ordered_5 avoid x1 x3 x4 x5 x6 px1 px3 px4 px5 px6 (Nat.lt_trans h12 h23) (h34) (h45) (h56))
     ).mpr
   exact fun bad => avoid (SingletonBatchPatterns.from_6 x1 x2 x3 x4 x5 x6 px1 px2 px3 px4 px5 px6 h12 h23 h34 h45 h56 bad)
 
@@ -153,7 +153,7 @@ theorem iff_avoids (P : Nat → Prop) : B3 P ↔ ¬Forbidden P := by
     have inside : Supported P r :=
       fun x hx => supported x ((FiniteSortedSupport.mem_sorted x q).mp hx)
     have pass := finite P avoid r inside (FiniteSortedSupport.sorted_strict q)
-      ((FiniteSortedSupport.sorted_length q).trans size)
+      (Nat.le_trans (FiniteSortedSupport.sorted_length q) size)
     apply SixSiteLocality.restrict pass
     intro x h
     rcases h with absurd|mem
