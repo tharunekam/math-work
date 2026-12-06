@@ -475,3 +475,7 @@ At every root of degree at least (2/3−10⁻⁵)n, the weighted degree deficit 
 ## A small geometric certificate for disjoint empty faces
 
 Under the zero/one/three square and at-most-two incident empty-face hypotheses, the Q4 exclusion now has a hand proof by dual signed coordinates. In Q5 each marked layer has just 45 possible dual cycles, produced independently by walks and by subsets. The 2,025 ordered pairs all fail a side-facet or parity constraint. A second execution matched the receipt exactly. This gives a geometrically interpretable alternative to the large Q5 RUP proof; it does not certify the unrestricted conjecture or preempt the pending modular Q4 Lean run.
+
+## The radius-two optimization problem has a limiting constant
+
+An exact parametrization by singleton arcs and independent choices at triples gives a finite linear program once the arcs are fixed. Its loss on rounding is bounded. Cloning coordinate labels proves existence of the asymptotic optimum for a radius-two ball; random restrictions give a computable error of order sqrt(log n / n) in the other direction. From all Q3 source masks the executable constructed 5,804 actual lifts and checked every one of 2,646,624 squares, plus all ball degrees. This identifies a local extremal problem with a controlled finite approximation; it does not determine its constant or prove Erdős 86.
