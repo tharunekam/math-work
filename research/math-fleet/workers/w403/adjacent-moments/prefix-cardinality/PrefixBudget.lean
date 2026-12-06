@@ -120,6 +120,7 @@ theorem list_prefix_budget (S T : List Nat) (R : Nat)
   have pow := Nat.pow_le_pow_right (by decide : 0<2) cost
   have small := Nat.le_trans (Nat.mul_le_mul_left S.length.factorial pow) lo
   have scaled := Nat.mul_le_mul_left (2^R-1) small
+  simp only [weights] at equal
   rw [equal] at scaled
   have prefixCount : P.length ≤ S.length := by
     calc

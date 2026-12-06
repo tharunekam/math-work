@@ -1,0 +1,183 @@
+name: W403 accepted reduction receipt and companion
+on:
+  push:
+    branches: [research/math-fleet/w403]
+    paths:
+      - '.github/workflows/w403-prefix-companion-receipt.yml'
+      - 'research/math-fleet/workers/w403/adjacent-moments/prefix-cardinality/PrefixBudget.lean'
+permissions:
+  contents: read
+jobs:
+  receipt:
+    name: Read the accepted stock receipt and public filing records
+    runs-on: windows-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Validate the original GitHub archive and emit its exact public evidence
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          url="https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15988042475/zip"
+          curl --fail --silent --show-error --location --header "Authorization: Bearer $GH_TOKEN" "$url" --output archive.zip
+          unset GH_TOKEN
+          python -X utf8 -I - <<'PY'
+          import base64, datetime, hashlib, json, pathlib, urllib.parse, urllib.request, zipfile
+
+          def emit(name, data):
+              encoded = base64.b64encode(data).decode("ascii")
+              digest = hashlib.sha256(data).hexdigest()
+              print("W403_META", name, len(data), digest)
+              for start in range(0, len(encoded), 2000):
+                  print("W403_DATA", name, start, encoded[start:start + 2000])
+
+          blob = pathlib.Path("archive.zip").read_bytes()
+          assert hashlib.sha256(blob).hexdigest() == "47ca10ae264bcf4923a2a97917f17ee576fad3c4491c06c77a3a253fe06b0778"
+          slug = "oeis-a359795.R1.H2.R3.H1"
+          target = "reductions/" + slug + ".R1.lean"
+          with zipfile.ZipFile("archive.zip") as z:
+              proof = z.read("candidate.lean")
+              assert len(proof) == 146345
+              assert hashlib.sha256(proof).hexdigest() == "e7f7d718cf93c71bf2e2cdd15da69a3edceee7bc7a6f0d2b3a0dfcee509d39f8"
+              pins = json.loads(z.read("pins.json"))
+              assert pins["work"] == "a4f2672231e2e32c6cc96c3438062a2762dee9c3"
+              assert pins["canonical"] == "c8ff8ad008ce21ed3ba4d6ef03170257e60b4aa7"
+              assert pins["formal"] == "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+              assert z.read("mathlib.sha").decode().strip() == "0df444a360eaa60ab8c11dca51a86af692955474"
+              assert z.read("check.exit").decode().strip() == "0"
+              verdict = json.loads(z.read("verdict.json"))
+              assert (verdict["ok"], verdict["verdict"], verdict["type"], verdict["file"]) == (True, "accepted", "reduction", target)
+              assert verdict["target"] == "OMA.R_oeis_a359795_R1_H2_R3.H1"
+              assert verdict["theorem"] == "OMA.R_oeis_a359795_R1_H2_R3_H1_R1.main"
+              assert verdict["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+              entries = json.loads(z.read("public-priority.json"))
+              assert len(entries) == 4 and all(x["http_status"] == 200 for x in entries)
+              for name in ("verdict.json", "pins.json", "public-priority.json", "lean-version.txt", "mathlib.sha"):
+                  emit(name, z.read(name))
+          base = "https://www.lefttosolve.com"
+          query = {"view": "earliest", "paths": ",".join(["proofs/oeis-a359795.lean", "proofs/oeis-a359795.R1.H2.lean", "proofs/" + slug + ".lean", target])}
+          routes = {"problem": "/api/problems/" + slug, "board": "/api/desk/board?" + urllib.parse.urlencode({"problem": slug}), "all_author_queue": "/api/queue?" + urllib.parse.urlencode(query), "own_pending": "/api/pending?" + urllib.parse.urlencode(dict(query, by="tharunekam"))}
+          records = []
+          for kind, route in routes.items():
+              entry = {"kind": kind, "url": base + route, "requested_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(base + route, headers={"User-Agent": "Mozilla/5.0"}), timeout=18) as response:
+                      entry.update(http_status=response.status, body=json.load(response))
+              except Exception as err:
+                  entry["error"] = str(err)
+              records.append(entry)
+          emit("fresh-priority.json", (json.dumps(records, indent=2) + "\n").encode())
+          PY
+  companion:
+    name: Compile the corrected research companion and its imports
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      PACK: research/math-fleet/workers/w403/adjacent-moments
+    steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Read the exact worker revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w403/adjacent-moments/
+      - name: Read the pinned formal-conjectures checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify companion source against the checked-in manifest
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python -X utf8 -I - <<'PY'
+          import hashlib, json, os, pathlib
+          root = pathlib.Path("work") / os.environ["PACK"]
+          manifest = json.loads((root / "registered-reduction-budget/package.json").read_text())
+          for e in manifest["dependencies"] + [manifest["module"]]:
+              data = (root / e["path"]).read_bytes()
+              assert len(data) == e["bytes"] and hashlib.sha256(data).hexdigest() == e["sha256"], e["path"]
+          PY
+      - name: Install the previously verified native Windows compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Install the catalog Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+      - name: Compile the exact companion and its finite-support imports
+        id: modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="work/$PACK"
+          cp "$packet/leading-term/LeadingMoment.lean" formal/
+          for module in RunMasks RangeMasks MaskSupport TwoExtraBits RunLeading SeparatedTheorem CatalogRuns; do
+            cp "$packet/run-separation/$module.lean" formal/
+          done
+          cp "$packet/run-separation-refinement/WeakRuns.lean" formal/
+          cp "$packet/prefix-cardinality/PrefixBudget.lean" formal/
+          cd formal
+          mkdir -p .lake/build/lib/lean
+          status=0
+          for module in LeadingMoment RunMasks RangeMasks MaskSupport TwoExtraBits RunLeading SeparatedTheorem CatalogRuns WeakRuns PrefixBudget; do
+            printf 'Checking %s\n' "$module"
+            if lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o ".lake/build/lib/lean/$module.olean" "$module.lean" > "../results/module-$module.log" 2>&1; then
+              printf '%s\n' "$module passed"
+            else
+              status=1
+              printf '%s\n' "$module failed"
+            fi
+            cat "../results/module-$module.log"
+          done
+          exit "$status"
