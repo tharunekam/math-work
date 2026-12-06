@@ -1,0 +1,83 @@
+name: Erdős 41 projective graft and gap kernel checks
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-projective-and-gap-core.yml
+      - research/lefttosolve/Erdos41.erdos_41/ProjectiveRadix*.lean
+      - research/lefttosolve/Erdos41.erdos_41/PositiveGapGeometry.lean
+      - research/lefttosolve/Erdos41.erdos_41/GapReconstruction.lean
+      - research/lefttosolve/Erdos41.erdos_41/GapCharacterization.lean
+      - research/lefttosolve/Erdos41.erdos_41/InfiniteGapInclusion.lean
+      - research/lefttosolve/Erdos41.erdos_41/OldGapThresholds.lean
+permissions:
+  contents: read
+concurrency:
+  group: w48-projective-and-gap-core
+  cancel-in-progress: false
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Compile source and display kernel axiom audits
+        shell: python
+        run: |
+          import os, pathlib, re, shutil, subprocess, sys
+          repo = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          roots = repo / "research/lefttosolve/Erdos41.erdos_41"
+          stage = pathlib.Path(os.environ["RUNNER_TEMP"]) / "projective-gap-core"
+          stage.mkdir()
+          lean = str(pathlib.Path.home() / ".elan/bin/lean")
+          env = dict(os.environ, ELAN_TOOLCHAIN="leanprover/lean4:v4.33.1", LEAN_PATH=str(stage))
+          print("source commit", os.environ["GITHUB_SHA"], flush=True)
+          subprocess.run([lean, "--version"], env=env, check=True)
+          targets = ["ProjectiveRadixBounds", "ProjectiveRadixExtension",
+                     "PositiveGapGeometry", "GapReconstruction", "GapCharacterization",
+                     "InfiniteGapInclusion", "OldGapThresholds"]
+          complete = {}
+          def check(name):
+              if name in complete:
+                  return complete[name]
+              source = roots / (name + ".lean")
+              if not source.exists():
+                  source = roots / "finite-packing" / (name + ".lean")
+              data = source.read_text()
+              imports = re.findall(r"^(?:public\s+)?import\s+([\w.]+)", data, re.M)
+              deps = [d for d in imports if d.split(".")[0] not in ("Init", "Std", "Lean")]
+              ready = all([check(d) for d in deps])
+              if not ready:
+                  print("BLOCKED BY DEPENDENCY", name, flush=True)
+                  complete[name] = False
+                  return False
+              shutil.copyfile(source, stage / (name + ".lean"))
+              command = [lean, "-j1", "-o", name + ".olean", name + ".lean"]
+              print("RUN", " ".join(command), flush=True)
+              result = subprocess.run(command, env=env, cwd=stage, text=True,
+                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              print(result.stdout, end="", flush=True)
+              print("EXIT", result.returncode, name, flush=True)
+              ok = result.returncode == 0
+              if name in targets:
+                  forbidden = re.search(r"\b(sorryAx|ofReduceBool|trustCompiler)\b", result.stdout)
+                  ok = ok and not forbidden and "warning:" not in result.stdout
+                  ok = ok and ("depends on axioms" in result.stdout or "does not depend on any axioms" in result.stdout)
+              complete[name] = bool(ok)
+              return complete[name]
+          for target in targets:
+              check(target)
+          print("KERNEL RESULTS", complete, flush=True)
+          sys.exit(0 if all(complete.values()) else 1)
