@@ -1,0 +1,46 @@
+{
+  "catalog_file": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean",
+  "failed_source": {
+    "path": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean",
+    "parent": "reductions/arxiv-2609.07551.R1.H2.R1.lean",
+    "utf8_bytes": 10306,
+    "sha256": "ac803722bed6da5aecc5b30e0b3316fe9f24c661d8e34608198ea761ddb4f254",
+    "git_blob": "28a18ee59b32187d326c63f606742c0ab5769f44",
+    "source_commit": "02fdb7c6c28d975f76d3501914d3b1231c741aa2",
+    "workflow_head": "6fb162f3f81a83b3d2d5e76013a7d88fc4a1f0a4",
+    "run": 47591274558,
+    "job": 145897971838,
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "reported_at": "2026-12-06T06:11:06.7939890Z",
+    "complete_compiler_log": "OMASubmission_6372.lean:117:29: error: unexpected token '('; expected ',' or binderPred\nOMASubmission_6372.lean:153:27: error: Function expected at\n  selectAxis\nbut this term has type\n  H3\n\nNote: Expected a function because this term is being applied to the argument\n  d\nOMASubmission_6372.lean:153:9: error: Tactic `rcases` failed: `x✝ : ?m.63` is not an inductive datatype\nOMA_AUDIT_c5ecd837a380fd98c0f164617b7d91e9\n'OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+    "artifact": 15973477023,
+    "artifact_sha256": "0343f2a9546e569b11a35ecf6d5e3ead42f58821868a041a85a518c6751cd187",
+    "dependent_targets_blocked": 8
+  },
+  "repair": {
+    "path": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.lean",
+    "parent": "reductions/arxiv-2609.07551.R1.H2.R1.lean",
+    "utf8_bytes": 10316,
+    "sha256": "f1a489757f969b2d1f0caa70382fca4e2051b1f2d0fb72060123e8733fddc12f",
+    "git_blob": "4be7256b0682cdaeefbea0d88b8a2f8d428781d6",
+    "source_commit": "255d55732cb5d2cb199fbd5fe2f71001a39199fd",
+    "before": "∃ V (e : E → E),",
+    "after": "∃ (V : Set E) (e : E → E),",
+    "manifest_sha256": "bca2e67bc2418f255a8f20bed586a4ce29a08192e4476fa261b3e065b23d3ea8",
+    "replay_head": "13dc15dedfb85adfd1d3ae8bdb7b2e1e09c1ba91",
+    "replay_run": 47616935331,
+    "replay_job": 145979101919,
+    "checker_commit": "9def5c1001c7316a3b3df59f6ed1259c15b8e12a",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  },
+  "binder_audit": {
+    "universal_grammar_source": "https://github.com/leanprover/lean4/blob/v4.33.1/src/Lean/Parser/Term.lean",
+    "universal_syntax": "many1 (ppSpace >> (binderIdent <|> bracketedBinder)) >> optType >> \", \" >> termParser",
+    "reviewed_universal": "∀ W (e : E → E) a,",
+    "review": "The pinned parser accepts interleaved bare and bracketed universal binders. The compiler diagnostic names the existential on line 117. The universal on line 112 remains as written.",
+    "source_files_read": 22,
+    "matching_mixed_universals": 11,
+    "remaining_bare_before_typed_existentials": 0
+  }
+}
