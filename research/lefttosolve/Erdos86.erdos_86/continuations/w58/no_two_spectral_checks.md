@@ -267,19 +267,19 @@ For the particular choice $u=\mathbf1$, feasibility implies $a\le\sqrt n$. If $n
 ### Spectral refinement and empty-face density
 
 The same localized transport bound also yields
-$
+$$
  M^2\ge n+2\rho(B),
-$
+$$
 where $\rho(B)$ is the spectral radius of the full empty-diagonal graph. Put $u_k=(I+B)^k b$. Positivity and commutation give
-$
+$$
  |Au_k|=|(I+B)^kBt|\le M(I+B)^k b=M u_k
-$
+$$
 coordinatewise. Since $B\ne0$, its top eigenvalue $\rho>0$ has a nonnegative eigenvector whose inner product with $b$ is positive. Thus $(1+\rho)^{-k}u_k$ converges to a nonzero vector $w$ in its top eigenspace. All other eigenvalue ratios have modulus less than one. Adding $I$ also handles bipartite components. Passing to the limit gives $\|Aw\|_2^2\le M^2\|w\|_2^2$, whereas $A^2=nI+2B$ gives $\|Aw\|_2^2=(n+2\rho)\|w\|_2^2$.
 
 Let $v$ be the fraction of geometric squares that are empty. The Rayleigh quotient of the all-one vector gives $\rho(B)\ge\sum_x b(x)/2^n=\binom n2 v$. Therefore
-$
+$$
  \boxed{\ M^2\ge n+n(n-1)v\ }.
-$
+$$
 The replay checks its integer form $M^2 2^n\ge n2^n+8E_0$ on every existing catalogue graph with an empty face. This necessary condition applies throughout the no-two class.
 
 ### Coverage of ordinarily saturated graphs through dimension seven
@@ -287,9 +287,9 @@ The replay checks its integer form $M^2 2^n\ge n2^n+8E_0$ on every existing cata
 In an ordinarily saturated cube graph, every missing edge belongs to a square whose other three edges are retained. In the no-two class, every vertex incident with an empty square must consequently have degree at least two. Degree zero cannot begin such a detour. If that vertex has only one retained direction $i$, both missing sides $j,k$ of its empty square must have their detours through $i$. This supplies retained $i$-rungs at the vertex, its $j$-translate and its $k$-translate, contradicting the two-rung bound over an empty square.
 
 Suppose now that an ordinarily saturated no-two graph has an empty square. The localized parameter therefore satisfies
-$
+$$
  2\le a\le n-4.
-$
+$$
 This is already impossible for $n\le5$. It gives $M\le2$ for $n=6$ and $M\le3$ for $n=7$. Both contradict the strict bound $M^2>n+2$. Hence every ordinarily saturated no-two graph in dimension at most seven has one or three retained edges in every square.
 
 This proof resolves the dimension-seven existence question independently of computation. The historical bounded Q7 constraint-solver field remains **UNKNOWN**, since that capped run did not exhaust its search. No claim about ordinary saturation in higher dimensions follows from this argument.
