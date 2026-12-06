@@ -1,0 +1,76 @@
+name: Verify both marked-graph proof interfaces and the full 1,049-row distance-six theorem
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-marked-shell-kernel.yml'
+      - 'research/math-fleet/workers/w402/search/run_marked_shell.py'
+      - 'research/math-fleet/workers/w402/checker/marked-shell-native.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: windows-latest
+    timeout-minutes: 200
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact UTF-8 checkout bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Read the exact worker source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Read the independently pinned exponent-pair proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: sibling
+          ref: 0e9db217a8865295c19e0fb7f6234ee7be9f0f4a
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/density-pairs
+      - name: Verify and unpack the pinned native Windows compiler
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "w402-lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --output $archive https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip
+          if ($LASTEXITCODE -ne 0) { throw "Lean archive download failed" }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($digest -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") {
+            throw "Native toolchain archive digest mismatch"
+          }
+          New-Item -ItemType Directory -Force "replay/receipts" | Out-Null
+          @{sha256=$digest; filename="lean-4.33.1-windows.zip"} | ConvertTo-Json | Set-Content -Encoding utf8 "replay/receipts/toolchain-archive.json"
+          $nativeRoot = Join-Path $env:RUNNER_TEMP "w402-pinned-lean"
+          New-Item -ItemType Directory -Force $nativeRoot | Out-Null
+          tar -xf $archive -C $nativeRoot
+          if ($LASTEXITCODE -ne 0) { throw "Native toolchain extraction failed" }
+          $compilers = @(Get-ChildItem -Path $nativeRoot -Filter lean.exe -File -Recurse)
+          if ($compilers.Count -ne 1) { throw "Native Lean compiler location is ambiguous" }
+          $leanBin = $compilers[0].Directory.FullName
+          "W402_LEAN_BIN=$leanBin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $leanBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Remove-Item $archive
+      - name: Read the pinned upstream Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Check both public soundness proofs, the complete distance-six theorem, and the independently pinned exponents
+        run: |
+          python research/math-fleet/workers/w402/search/run_marked_shell.py research/math-fleet/workers/w402 replay mathlib "$env:W402_LEAN_BIN" sibling
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve original receipts, sources, numerical audits and timings
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-marked-shell-kernel-${{ github.run_id }}
+          path: |
+            replay/receipts
+            replay/sources/*.lean
+          retention-days: 30
