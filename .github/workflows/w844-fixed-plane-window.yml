@@ -1,10 +1,10 @@
-name: Check the 31 E4 second-window prime-rank changes with fixed residue masks
+name: Stock-check the remaining E4 first interval with certified prime prefix ranks
 on:
   push:
     branches: [research/math-fleet/w844]
     paths:
       - .github/workflows/w844-fixed-plane-window.yml
-      - research/math-fleet/workers/w844/alternative/middle-slices/fixed-planes/check.py
+      - research/math-fleet/workers/w844/alternative/middle-slices/operand-prefix/check.py
 jobs:
   check:
     strategy:
@@ -16,18 +16,18 @@ jobs:
       actions: write
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w844'
     concurrency:
-      group: math-fleet-w844-fixed-planes-e4-second-window
+      group: math-fleet-w844-certified-operand-prefix-e4-first
       cancel-in-progress: false
     runs-on: ubuntu-26.04
     timeout-minutes: 90
     env:
-      MODE: exact-middle-${{ matrix.endpoint }}-H2
+      MODE: exact-middle-${{ matrix.endpoint }}-H1
       ENDPOINT: ${{ matrix.endpoint }}
       W844_PREWARM_INTERVAL: '1'
-      BASE: 6a6f65e8ee6aeaf588db508453df670cd7a30fc9
+      BASE: 55696c077d65aa4c97e9077641eb4ef2299e8b4d
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
-      PROOF: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H${{ matrix.endpoint }}.R1.H3.R1.H2.lean
+      PROOF: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H${{ matrix.endpoint }}.R1.H3.R1.H1.lean
       ELAN_HOME: ${{ github.workspace }}/elan
       OMA_FC: ${{ github.workspace }}/formal
       WS: ${{ github.workspace }}/canonical
@@ -83,7 +83,7 @@ jobs:
           persist-credentials: false
       - name: Construct exact single-file commits and return the worktree to the target parent
         if: steps.needed.outputs.work == 'true'
-        run: python3 work/research/math-fleet/workers/w844/alternative/middle-slices/fixed-planes/check.py stage "$GITHUB_WORKSPACE"
+        run: python3 work/research/math-fleet/workers/w844/alternative/middle-slices/operand-prefix/check.py stage "$GITHUB_WORKSPACE"
       - name: Reuse the canonical bubblewrap setup
         if: steps.needed.outputs.work == 'true'
         shell: bash
@@ -122,13 +122,13 @@ jobs:
         if: steps.needed.outputs.work == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 work/research/math-fleet/workers/w844/alternative/middle-slices/fixed-planes/check.py precheck "$GITHUB_WORKSPACE"
+        run: python3 work/research/math-fleet/workers/w844/alternative/middle-slices/operand-prefix/check.py precheck "$GITHUB_WORKSPACE"
       - name: Run the unchanged official commit-mode sandbox
         if: steps.needed.outputs.work == 'true'
         shell: bash
         run: |
           date -u +'%Y-%m-%d %H:%M:%S UTC' > results/stock-start.txt
-          python3 work/research/math-fleet/workers/w844/alternative/middle-slices/fixed-planes/check.py check "$GITHUB_WORKSPACE"
+          python3 work/research/math-fleet/workers/w844/alternative/middle-slices/operand-prefix/check.py check "$GITHUB_WORKSPACE"
       - name: Preserve final resource observations
         if: always() && steps.needed.outputs.work == 'true'
         shell: bash
@@ -145,7 +145,7 @@ jobs:
         if: always() && steps.needed.outputs.work == 'true' && hashFiles('results/ancestor-blobs.json') != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 work/research/math-fleet/workers/w844/alternative/middle-slices/fixed-planes/check.py save "$GITHUB_WORKSPACE"
+        run: python3 work/research/math-fleet/workers/w844/alternative/middle-slices/operand-prefix/check.py save "$GITHUB_WORKSPACE"
       - name: Retain source hashes and every checker diagnostic
         if: always() && steps.needed.outputs.work == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
