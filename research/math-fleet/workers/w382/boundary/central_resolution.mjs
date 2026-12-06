@@ -81,7 +81,10 @@ const directory=new URL('matrix/central-compatibility/resolution/',import.meta.u
 const key=Number(process.argv[2]);
 assert(Number.isInteger(key) && key>=0 && key<4096);
 const info=JSON.parse(readFileSync(new URL(key+'.json',directory)));
-const pieces=info.parts.map(name=>Buffer.from(readFileSync(new URL(name,directory),'utf8').trim(),'base64'));
+const pieces=info.parts.map(name=>{
+  const data=readFileSync(new URL(name,directory));
+  return name.endsWith('.b64')?Buffer.from(data.toString('ascii').trim(),'base64'):data;
+});
 const data=Buffer.concat(pieces);
 assert.equal(data.length,info.bytes);
 assert.equal(createHash('sha256').update(data).digest('hex'),info.sha256);
