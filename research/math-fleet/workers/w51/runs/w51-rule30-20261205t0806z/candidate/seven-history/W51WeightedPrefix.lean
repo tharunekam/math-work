@@ -49,6 +49,8 @@ private theorem next_value (D : Model) (word p k d node : Nat) (valid : node<D.s
     have bitEq : (after word d).testBit (k-d-2)=
         (after (extend p k (word.testBit k)) d).testBit (k-d-2) :=
       after_bit word p k d small same ready
+    change D.value (after word d) (D.advance node (k-d-2)
+      ((after (extend p k (word.testBit k)) d).testBit (k-d-2))) = D.value (after word d) node
     rw [←bitEq]
     exact D.advance_value _ _ _ valid
   · rfl
@@ -71,7 +73,7 @@ theorem merge (D : Model) {d f k p old next : Nat}
   by_cases good : D.a*d+D.upper next≤D.b+D.lower old
   · rw [tree,if_pos good]
   · rw [tree,if_neg good]
-    rw [left,right] <;> rfl
+    exact Bool.and_eq_true_iff.mpr ⟨left,right⟩
 
 theorem sound (D : Model) (d fuel k p old next word : Nat)
     (before : old<D.size) (following : next<D.size) (small : p<2^k)
@@ -85,6 +87,7 @@ theorem sound (D : Model) (d fuel k p old next word : Nat)
       have b := (D.value_range word old before).1
       omega
     · simp only [tree,decide_eq_false good] at ok
+      cases ok
   | succ fuel ih =>
     by_cases good : D.a*d+D.upper next≤D.b+D.lower old
     · have a := (D.value_range (after word d) next following).2

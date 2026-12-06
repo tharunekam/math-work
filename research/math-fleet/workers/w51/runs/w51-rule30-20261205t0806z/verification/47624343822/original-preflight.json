@@ -1,0 +1,88 @@
+{
+  "run": 47624343822,
+  "job": 146002304750,
+  "source": "ba6a65f2dd240a83d3f47b0d5f1745c23eedb6ab",
+  "artifact": 15983539968,
+  "artifact_bytes": 549117,
+  "artifact_sha256": "93a07f47b9464fe59ceda80712033bc852426d9cff57565cc1b936a958ed156d",
+  "preflight": [
+    {
+      "name": "W51SevenHistory",
+      "returned": 6,
+      "expected": 6,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51ResetLocality",
+      "returned": 5,
+      "expected": 5,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51BlackPairDelay",
+      "returned": 7,
+      "expected": 7,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51WeightedPrefix",
+      "returned": 8,
+      "expected": 8,
+      "exit": 1,
+      "passed": false
+    },
+    {
+      "name": "W51PairPotential",
+      "returned": 9,
+      "expected": 9,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51ShortScoreBounds",
+      "returned": 8,
+      "expected": 8,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51MovingPair",
+      "returned": 9,
+      "expected": 9,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51MovingPairGrowth",
+      "returned": 5,
+      "expected": 5,
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "name": "W51ShortPrefix",
+      "returned": 0,
+      "expected": 5,
+      "exit": 1,
+      "passed": false
+    }
+  ],
+  "first_diagnostic_module": "W51WeightedPrefix",
+  "causes": [
+    "rewrite under local bit abbreviation",
+    "rewrite under local child function",
+    "uneliminated false=true hypothesis"
+  ],
+  "dependent": "W51ShortPrefix could not import W51WeightedPrefix.olean",
+  "proof_source_before": "3c44baf8c8d8f72e4954357287a7556e2b6a3802",
+  "proof_source_repair": "43dac20396e6736769500d1430cd2a69f4ecb037",
+  "affected_models": [
+    "short",
+    "refined",
+    "strict"
+  ],
+  "scope": "The three dedicated forest profiles check their shared dependency. Their finite forest conclusions require future original receipts."
+}
