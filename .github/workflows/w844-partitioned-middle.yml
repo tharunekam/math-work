@@ -9,6 +9,7 @@ on:
       - research/math-fleet/workers/w844/components-partitioned/proofs/**
 permissions:
   contents: write
+  actions: write
 jobs:
   check:
     runs-on: ubuntu-26.04
@@ -24,6 +25,28 @@ jobs:
       WORKER: research/math-fleet/workers/w844/components-partitioned
       ENDPOINT: ${{ matrix.endpoint }}
     steps:
+      - name: Retire the superseded partition check after this replacement starts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p results
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          endpoint = "repos/tharunekam/math-work/actions/runs/47588188807"
+          prior = json.loads(subprocess.check_output(["gh", "api", endpoint]))
+          assert prior["head_branch"] == "research/math-fleet/w844"
+          assert prior["head_sha"] == "29c37b28903e427f875ca46f3d78f51a01d094ec"
+          record = {"run": prior["id"], "source": prior["head_sha"], "status": prior["status"],
+                    "replacement": "capacity-aware exact popcount with unchanged partition statements"}
+          if prior["status"] in ("queued", "in_progress"):
+              result = subprocess.run(["gh", "api", "--method", "POST", endpoint + "/cancel"],
+                                      capture_output=True, text=True)
+              record["cancellation_exit"] = result.returncode
+              record["cancellation_stderr"] = result.stderr
+          pathlib.Path("results/supersession.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record), flush=True)
+          PY
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: work

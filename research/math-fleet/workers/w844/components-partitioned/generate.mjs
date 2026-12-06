@@ -1,4 +1,8 @@
 export function partitionMiddle(source,endpoint,parts=4) {
+  const capacityDefinition = `def levels : List (ℕ × ℕ × ℕ × ℕ) :=\n  [(14,4,2,15), (62,6,4,63), (254,8,5,255), (1022,10,7,1023), (4094,12,9,4095),\n   (16382,14,11,16383), (16384,16,10,65535), (32768,16,11,65535),\n   (65534,16,12,65535), (65536,17,12,131071), (131072,18,13,262143),\n   (262144,19,14,524287), (524286,19,15,524287)]\n`;
+  const capacityPattern = /def levels : List \(ℕ × ℕ × ℕ × ℕ\) :=[\s\S]*?(?=def ecntL)/;
+  if (!capacityPattern.test(source)) throw Error('missing exact popcount capacity table');
+  source = source.replace(capacityPattern, capacityDefinition);
   const pattern=/theorem m(\d+) : At (\d+) \((-?\d+)\) := midAdvance (\d+) (\d+) \((-?\d+)\) (\w+)/g;
   const rows=[...source.matchAll(pattern)].map(m=>({name:'m'+m[1],A:BigInt(m[2]),value:BigInt(m[3]),S:m[4],n:m[5],delta:BigInt(m[6]),previous:m[7]}));
   if(!rows.length)throw Error('no rows');
