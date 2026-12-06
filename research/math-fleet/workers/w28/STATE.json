@@ -3,7 +3,7 @@
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
   "run_id": "w28-interactive-20261205t1605z",
-  "updated_at": "2026-12-06T00:09:28Z",
+  "updated_at": "2026-12-06T00:31:26Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -72,10 +72,10 @@
   "merged": false,
   "operations_heartbeat": {
     "checkpoint": {
-      "commit": "03105056671ca1766817c1d84efa40ffb3ee52e8",
+      "commit": "3661b1b224a460e9081aa9f26924144eb8735874",
       "path": "research/math-fleet/workers/w28/STATE.json"
     },
-    "expires_at": "2026-12-06T00:34:25Z",
+    "expires_at": "2026-12-06T02:00:42Z",
     "generation": 7,
     "opened_at": "2026-12-04T07:02:47Z",
     "phase": "work",
@@ -678,7 +678,15 @@
       "short_checker_run": 47556742771,
       "canonical_original_checker_run": 47555537894,
       "short_checker_status": "success at 2026-12-05T23:07:49Z",
-      "canonical_original_checker_status": "success at 2026-12-05T22:43:25Z"
+      "canonical_original_checker_status": "success at 2026-12-05T22:43:25Z",
+      "latest_path_observation": {
+        "observed_at": "2026-12-06T00:00:46Z",
+        "repository": "lefttosolve2/open-math-agents",
+        "ref": "main",
+        "path": "proofs/mo-259626.lean",
+        "result": "404; canonical proof absent",
+        "upstream_merged": false
+      }
     },
     "affine_obstruction": {
       "paper": "runs/20261205T1649Z-derivative-gauge/two-prime-affine-obstruction.md",
@@ -884,8 +892,9 @@
       "status": "IN_PROGRESS",
       "official_checked": false,
       "checkpoint": "0b04752997761f77388349d17e76ebc0e2fc4b1e",
-      "finite_construction_unshifted_through": 119,
-      "full_root_proved": false
+      "finite_construction_unshifted_through": 131,
+      "full_root_proved": false,
+      "pending_archive": true
     },
     "native_auxiliary_retry": {
       "run": 47578720674,
@@ -969,10 +978,11 @@
       ],
       "review": "Root compared each repaired source with its historical blob. Every difference is exactly the three listed minimal edits, with noncomputable already present in the two larger candidates.",
       "status": "pending_kernel_recheck",
-      "official_root_verdict": null
+      "official_root_verdict": null,
+      "linux_retry": 47586189438
     },
     "native_ordered_recheck": {
-      "status": "queued_by_this_push",
+      "status": "queued",
       "source_fix_commit": "cce080c63b7ccfe5b36df3a9b31d4b993a5670a9",
       "sources": [
         "OrderedEuler",
@@ -980,7 +990,25 @@
         "SharpTotientRank"
       ],
       "official_root_verdict": null,
-      "receipt_transport": "Every complete auxiliary receipt and all three Lean log files are printed in the hosted job log."
+      "receipt_transport": "Every complete auxiliary receipt and all three Lean log files are printed in the hosted job log.",
+      "run": 47586241761,
+      "head": "3661b1b224a460e9081aa9f26924144eb8735874"
+    },
+    "bounded_early_denominator_excess": {
+      "paper": "runs/20261205T1649Z-derivative-gauge/early-denominator-bounded-excess.md",
+      "kind": "paper",
+      "formal_lean_status": "unformalized",
+      "scope": "A hypothetical finite positive derivative at a nonattained rational forces strict bounded early-denominator excess in every fixed positive exponent window.",
+      "review": "Root checked simultaneous rational separation, conditional rank truncation, the marked-void transfer scope, and the bounded gap-square expectation estimate.",
+      "remaining": "An appropriate conditional upper estimate remains open."
+    },
+    "marked_process_countermodel": {
+      "paper": "runs/20261205T1649Z-derivative-gauge/marked-process-countermodel.md",
+      "kind": "point-process countermodel",
+      "formal_lean_status": "unformalized",
+      "scope": "A coupled Poisson cloud preserves all stated detected high-sector laws and upper configurations while satisfying the rational denominator floor and uniform integrability at exponent zero.",
+      "review": "Root checked the eventual triple-cell bound, measurable empty-annulus selection, cluster counts, mesh floor, integrability, pathwise simultaneous sector preservation and stated void bounds.",
+      "remaining": "Actual Euler-ratio realization, arithmetic successor identities and full cross-accuracy constraints require further analysis."
     }
   }
 }
