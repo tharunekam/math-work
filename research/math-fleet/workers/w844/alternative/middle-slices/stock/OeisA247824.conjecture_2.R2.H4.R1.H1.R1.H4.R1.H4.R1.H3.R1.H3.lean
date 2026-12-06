@@ -10,300 +10,8 @@ import Mathlib
 /-!
 # Exact middle interval from 26,214,400 through 226,492,416
 
-The signed-prefix calculation combines the two ordered cutoff lists and keeps the periodic sieve data for all segments of each width. The original prime sieve is due to @tushargupta-hy. @tharunekam specialized the signed intervals for @VestigeClub’s reduction of Khai-Hoan Nguyen-Dang’s counterexample.
+The two signed prefix sums use disjoint bit intervals and reuse the periodic sieve data for all segments of each width. The original prime sieve is due to @tushargupta-hy. @tharunekam specialized the signed intervals for @VestigeClub’s reduction of Khai-Hoan Nguyen-Dang’s counterexample.
 -/
-
-section
-/-!
-# Cumulative population counts for the W844 middle-sieve certificates
-
-The W844 proportional special-leaf counts use the segmented sieve formalized by
-@tushargupta-hy. This evaluator adds the bit count of the newly exposed interval
-at each requested prefix. An out-of-order request uses the original count.
--/
-
-namespace W844.PrefixSlices
-
-open Finset
-
-/-- Number of set bits of `mask` below `length`. -/
-def rank (mask length : ℕ) : ℕ :=
-  ((range length).filter fun i => mask.testBit i).card
-
-theorem rank_add (mask start width : ℕ) :
-    rank mask (start + width) = rank mask start + rank (mask >>> start) width := by
-  simp only [rank, card_filter, sum_range_add, Nat.testBit_shiftRight]
-
-section
-
-variable (chunk : ℕ → ℕ → ℕ) (limit : ℕ)
-
-/-- Advance one known prefix rank and fall back on the original oracle outside the certified interval. -/
-def advance (mask previous next count : ℕ) : ℕ :=
-  if previous ≤ next ∧ next ≤ limit then
-    count + chunk (mask >>> previous) (next - previous)
-  else
-    chunk mask next
-
-variable (spec : ∀ mask length, length ≤ limit → chunk mask length = rank mask length)
-
-include spec in
-theorem advance_correct (mask previous next count : ℕ) (hc : count = chunk mask previous) :
-    advance chunk limit mask previous next count = chunk mask next := by
-  unfold advance
-  split_ifs with h
-  · have hprev := h.1.trans h.2
-    have hwidth : next - previous ≤ limit := by omega
-    rw [hc, spec mask previous hprev, spec (mask >>> previous) (next - previous) hwidth,
-      spec mask next h.2, ← rank_add]
-    rw [show previous + (next - previous) = next by omega]
-  · rfl
-
-structure State where
-  length : ℕ
-  count : ℕ
-  total : ℕ
-
-/-- Sweep any ordering of requests. Consecutive increasing requests use disjoint bit slices. -/
-def sweep (mask : ℕ) (lengthOf : ℕ → ℕ) : List ℕ → State → State
-  | [], state => state
-  | term :: rest, state =>
-    let length := lengthOf term
-    let count := advance chunk limit mask state.length length state.count
-    sweep mask lengthOf rest ⟨length, count, state.total + count⟩
-
-include spec in
-theorem sweep_correct (mask : ℕ) (lengthOf : ℕ → ℕ) (terms : List ℕ) (state : State)
-    (hc : state.count = chunk mask state.length) :
-    let result := sweep chunk limit mask lengthOf terms state
-    result.count = chunk mask result.length ∧
-      result.total = state.total + (terms.map (fun n => chunk mask (lengthOf n))).sum := by
-  induction terms generalizing state with
-  | nil => simpa [sweep] using hc
-  | cons n terms ih =>
-    let length := lengthOf n
-    let count := advance chunk limit mask state.length length state.count
-    let next : State := ⟨length, count, state.total + count⟩
-    have hcount : count = chunk mask length := advance_correct chunk limit spec _ _ _ _ hc
-    have hnext : next.count = chunk mask next.length := hcount
-    obtain ⟨hr, ht⟩ := ih next hnext
-    exact ⟨hr, by
-      change (sweep chunk limit mask lengthOf terms next).total =
-        state.total + ((chunk mask length) + (terms.map (fun n => chunk mask (lengthOf n))).sum)
-      rw [ht]
-      change (state.total + count) + _ = _
-      rw [hcount, Nat.add_assoc]⟩
-
-/-- Sum the requested ranks, including a full segment repeated `weight` times. -/
-def weighted (mask width weight : ℕ) (lengthOf : ℕ → ℕ) (terms : List ℕ) : ℕ :=
-  let state := sweep chunk limit mask lengthOf terms.reverse ⟨0, chunk mask 0, 0⟩
-  if weight = 0 then state.total
-  else state.total + weight * advance chunk limit mask state.length width state.count
-
-include spec in
-theorem weighted_correct (mask width weight : ℕ) (lengthOf : ℕ → ℕ) (terms : List ℕ) :
-    weighted chunk limit mask width weight lengthOf terms =
-      weight * chunk mask width + (terms.map (fun n => chunk mask (lengthOf n))).sum := by
-  let init : State := ⟨0, chunk mask 0, 0⟩
-  let state := sweep chunk limit mask lengthOf terms.reverse init
-  obtain ⟨hr, ht⟩ := sweep_correct chunk limit spec mask lengthOf terms.reverse init rfl
-  have counted : state.count = chunk mask state.length := hr
-  have total : state.total = (terms.map (fun n => chunk mask (lengthOf n))).sum := by
-    simpa only [init, Nat.zero_add, List.map_reverse, List.sum_reverse] using ht
-  have full := advance_correct chunk limit spec mask state.length width state.count counted
-  change (if weight = 0 then state.total else
-      state.total + weight * advance chunk limit mask state.length width state.count) = _
-  split_ifs with h
-  · simp [h, total]
-  · rw [full, total, Nat.add_comm]
-
-end
-
-end W844.PrefixSlices
-end
-
-section
-/-!
-# Signed prefix events and the first nonempty rough rows
-
-A signed prefix whose exclusive endpoint is q contributes on all earlier cells.
-Sweeping the events in order makes the weight constant between consecutive
-endpoints. The telescoping identity holds for any prefix functional.
--/
-
-namespace W844.RowEvents
-
-def total : List (ℕ × ℤ) → ℤ
-  | [] => 0
-  | (_, c) :: tail => c + total tail
-
-def prefixSum (P : ℕ → ℤ) : List (ℕ × ℤ) → ℤ
-  | [] => 0
-  | (q, c) :: tail => c * P q + prefixSum P tail
-
-def sweep (P : ℕ → ℤ) (start : ℕ) (active : ℤ) : List (ℕ × ℤ) → ℤ
-  | [] => 0
-  | (q, c) :: tail => active * (P q - P start) + sweep P q (active-c) tail
-
-theorem sweep_correct (P : ℕ → ℤ) (events : List (ℕ × ℤ)) (start : ℕ) :
-    sweep P start (total events) events = prefixSum P events - total events * P start := by
-  induction events generalizing start with
-  | nil => simp [total, prefixSum, sweep]
-  | cons entry tail ih =>
-    rcases entry with ⟨q, c⟩
-    simp only [total, prefixSum, sweep]
-    rw [show c + total tail - c = total tail by ring, ih]
-    ring
-
-theorem from_zero (P : ℕ → ℤ) (zero : P 0 = 0) (events : List (ℕ × ℤ)) :
-    sweep P 0 (total events) events = prefixSum P events := by
-  simp [sweep_correct, zero]
-
-end W844.RowEvents
-end
-
-section
-/-! Integrate both signs of a special-leaf sum in a single pass over the mask. -/
-
-namespace W844.JoinedSlices
-open W844.RowEvents W844.PrefixSlices
-
-abbrev Event := ℕ × ℤ
-
-def mergeEvents : ℕ → List Event → List Event → List Event
-  | 0, xs, ys => xs ++ ys
-  | _+1, [], ys => ys
-  | _+1, x :: xs, [] => x :: xs
-  | n+1, x :: xs, y :: ys =>
-    if x.1 ≤ y.1 then x :: mergeEvents n xs (y :: ys)
-    else y :: mergeEvents n (x :: xs) ys
-
-theorem prefix_append (P : ℕ → ℤ) (xs ys : List Event) :
-    prefixSum P (xs ++ ys) = prefixSum P xs + prefixSum P ys := by
-  induction xs with
-  | nil => simp [prefixSum]
-  | cons x xs ih =>
-    obtain ⟨q,c⟩ := x
-    simp [prefixSum, ih, add_assoc]
-
-theorem prefix_merge (P : ℕ → ℤ) (fuel : ℕ) (xs ys : List Event) :
-    prefixSum P (mergeEvents fuel xs ys) = prefixSum P xs + prefixSum P ys := by
-  induction fuel generalizing xs ys with
-  | zero => exact prefix_append P xs ys
-  | succ n ih =>
-    cases xs with
-    | nil => simp [mergeEvents, prefixSum]
-    | cons x xs =>
-      rcases x with ⟨q,c⟩
-      cases ys with
-      | nil => simp [mergeEvents, prefixSum]
-      | cons y ys =>
-        rcases y with ⟨r,d⟩
-        by_cases h : q ≤ r
-        · simp [mergeEvents, h, prefixSum, ih, add_assoc]
-        · simp [mergeEvents, h, prefixSum, ih]; ring
-
-theorem constant_events (P : ℕ → ℤ) (c : ℤ) (xs : List ℕ) :
-    prefixSum P (xs.map (fun x => (x,c))) = c * (xs.map P).sum := by
-  induction xs with
-  | nil => simp [prefixSum]
-  | cons x xs ih => simp [prefixSum, ih, mul_add]
-
-variable (chunk : ℕ → ℕ → ℕ) (limit : ℕ)
-variable (spec : ∀ mask n, n ≤ limit → chunk mask n = rank mask n)
-
-/-- Only count a disjoint slice when the two endpoints are within its certified extent. -/
-def difference (mask a b : ℕ) : ℤ :=
-  if a ≤ b ∧ b ≤ limit then (chunk (mask >>> a) (b-a) : ℤ)
-  else (chunk mask b : ℤ) - chunk mask a
-
-include spec in
-theorem difference_eq (mask a b : ℕ) :
-    difference chunk limit mask a b = (chunk mask b : ℤ) - chunk mask a := by
-  by_cases h : a ≤ b ∧ b ≤ limit
-  · rw [difference, if_pos h]
-    have add := advance_correct chunk limit spec mask a b (chunk mask a) rfl
-    simp only [advance, if_pos h] at add
-    have castAdd := congrArg (fun n : ℕ => (n : ℤ)) add
-    push_cast at castAdd
-    omega
-  · simp [difference, h]
-
-/-- A zero net coefficient bypasses the population count on the entire current interval. -/
-def integrate (mask : ℕ) : List Event → ℕ → ℤ → ℤ
-  | [], _, _ => 0
-  | (finish,delta) :: rest, start, active =>
-    (if active = 0 then 0 else active * difference chunk limit mask start finish) +
-    integrate mask rest finish (active-delta)
-
-include spec in
-theorem integrate_eq (mask : ℕ) (events : List Event) (start : ℕ) (active : ℤ) :
-    integrate chunk limit mask events start active =
-      W844.RowEvents.sweep (fun q => (chunk mask q : ℤ)) start active events := by
-  induction events generalizing start active with
-  | nil => rfl
-  | cons e es ih =>
-    obtain ⟨q,c⟩ := e
-    simp only [integrate, W844.RowEvents.sweep]
-    rw [ih]
-    by_cases h : active = 0 <;> simp [h, difference_eq chunk limit spec]
-
-def signedEvents (width : ℕ) (whole : ℤ) (positive negative : List ℕ) : List Event :=
-  mergeEvents (positive.length + negative.length)
-    (positive.map (fun q => (q,1))) (negative.map (fun q => (q,-1))) ++ [(width,whole)]
-
-def joined (mask width : ℕ) (whole : ℤ) (positive negative : List ℕ) : ℤ :=
-  let events := signedEvents width whole positive negative
-  integrate chunk limit mask events 0 (total events)
-
-include spec in
-theorem joined_correct (mask width : ℕ) (whole : ℤ) (positive negative : List ℕ)
-    (zero : chunk mask 0 = 0) :
-    joined chunk limit mask width whole positive negative =
-      whole * (chunk mask width : ℤ) +
-        (positive.map (fun q => (chunk mask q : ℤ))).sum -
-        (negative.map (fun q => (chunk mask q : ℤ))).sum := by
-  let P : ℕ → ℤ := fun q => (chunk mask q : ℤ)
-  have p0 : P 0 = 0 := by simp [P,zero]
-  unfold joined
-  rw [integrate_eq chunk limit spec]
-  change W844.RowEvents.sweep P 0 _ _ = _
-  rw [from_zero P p0]
-  unfold signedEvents
-  rw [prefix_append, prefix_merge, constant_events, constant_events]
-  simp [prefixSum,P]; ring
-
-
-theorem cast_sum (f : ℕ → ℕ) (xs : List ℕ) :
-    (xs.map (fun n => (f n : ℤ))).sum = ((xs.map f).sum : ℤ) := by
-  induction xs with
-  | nil => simp
-  | cons n xs ih => simp [ih]
-
-theorem reversed_sum (mask : ℕ) (project : ℕ → ℕ) (xs : List ℕ) :
-    ((xs.reverse.map project).map (fun q => (chunk mask q : ℤ))).sum =
-      ((xs.map (fun n => chunk mask (project n))).sum : ℤ) := by
-  simp only [List.map_reverse, List.sum_reverse, List.map_map]
-  exact cast_sum (fun n => chunk mask (project n)) xs
-
-include spec in
-/-- Replace the two calls of the donor's weighted rank sweep, for any input ordering. -/
-theorem joined_weighted (mask width positiveCount negativeCount : ℕ)
-    (project : ℕ → ℕ) (positive negative : List ℕ) (zero : chunk mask 0 = 0) :
-    joined chunk limit mask width ((positiveCount : ℤ) - negativeCount)
-      (positive.reverse.map project) (negative.reverse.map project) =
-      (weighted chunk limit mask width positiveCount project positive : ℤ) -
-        weighted chunk limit mask width negativeCount project negative := by
-  rw [joined_correct chunk limit spec _ _ _ _ _ zero,
-      weighted_correct chunk limit spec mask width positiveCount project positive,
-      weighted_correct chunk limit spec mask width negativeCount project negative,
-      reversed_sum chunk, reversed_sum chunk]
-  push_cast
-  ring
-
-
-end W844.JoinedSlices
-end
 
 section
 -- Credit: @tharunekam computed the absolute prime-count certificates.
@@ -2486,73 +2194,6 @@ end W844MiddleSlice4_3.Prepared
 end
 
 section
-namespace W844MiddleSlice4_3.Joined
-
-open H2MiddleRange H2EasyI W844MiddleExact Prepared
-
-/-- Combine the two sign masks already cached in this prepared prime row. -/
-noncomputable def piece (mask positive negative w a b A S : ℕ) : ℤ :=
-  let u := cut w a b (A+S)
-  let v := cut w a b A
-  let project := fun n => target w n - A
-  W844.JoinedSlices.joined chunkExact 524286 mask S
-    ((cutCountE positive a u : ℤ) - cutCountE negative a u)
-    ((ivalA positive u v).reverse.map project) ((ivalA negative u v).reverse.map project)
-
-theorem piece_eq (mask positive negative w a b A S : ℕ) :
-    piece mask positive negative w a b A S =
-      (pieceSlices mask positive w a b A S : ℤ) - pieceSlices mask negative w a b A S := by
-  unfold piece pieceSlices
-  have spec (m n : ℕ) (bound : n ≤ 524286) :
-      chunkExact m n = W844.PrefixSlices.rank m n := chunk_rank m n bound
-  let u := cut w a b (A+S)
-  let v := cut w a b A
-  have transported := W844.JoinedSlices.joined_weighted chunkExact 524286 spec mask S
-    (cutCountE positive a u) (cutCountE negative a u) (fun n => target w n - A)
-    (ivalA positive u v) (ivalA negative u v) (chunkExact_zero mask)
-  simp only [W844.PrefixSlices.weighted_correct chunkExact 524286 spec] at transported
-  simp only [W844MiddleSlice4_3.Slices.weighted_correct chunkExact 524286 chunk_rank]
-  exact transported
-
-noncomputable def evaluate (y A S : ℕ) : List PrimeRow → ℕ → ℤ
-  | [], _ => 0
-  | row :: rest, mask =>
-    if Nat.ble (row.quotient / (2*A+1)) row.prime then 0 else
-      let part := if 17 ≤ row.prime then
-        piece mask row.positive row.negative row.quotient row.lower (y+1) A S else 0
-      let phase := (A + (row.prime+1)/2) % row.prime
-      part + evaluate y A S rest (mask &&& (row.pattern >>> phase))
-
-theorem evaluate_eq (y A S : ℕ) (rows : List PrimeRow) (mask : ℕ) :
-    evaluate y A S rows mask = Prepared.evaluate y A S rows mask := by
-  induction rows generalizing mask with
-  | nil => rfl
-  | cons row rest ih => simp only [evaluate, Prepared.evaluate, piece_eq, ih]
-
-noncomputable def many (y S : ℕ) (rows : List PrimeRow) (initial : ℕ) : ℕ → ℕ → ℤ
-  | 0, _ => 0
-  | n+1, A => evaluate y A S rows initial + many y S rows initial n (A+S)
-
-theorem many_eq (y S : ℕ) (rows : List PrimeRow) (initial n A : ℕ) :
-    many y S rows initial n A = Prepared.many y S rows initial n A := by
-  induction n generalizing A with
-  | zero => rfl
-  | succ n ih => simp only [many, Prepared.many, evaluate_eq, ih]
-
-open W844Large4
-
-noncomputable def run (S n A : ℕ) : ℤ :=
-  many 31110 S (Prepared.rows 30110134441897 31110 S PLm NLm MLm RLm) (2^S-1) n A
-
-theorem run_eq (S n A : ℕ) : run S n A = runL S n A := by
-  unfold run
-  rw [many_eq]
-  exact Prepared.run_eq S n A
-
-end W844MiddleSlice4_3.Joined
-end
-
-section
 namespace W844Interval4_3
 
 abbrev At (A : ℕ) (v : ℤ) : Prop := W844MiddleSlice4_3.H2MiddleChain.state 30110134441897 31110 2343 175 A = W844MiddleSlice4_3.H2MiddleChain.state 30110134441897 31110 2343 175 26214400 + v
@@ -2560,7 +2201,7 @@ abbrev At (A : ℕ) (v : ℤ) : Prop := W844MiddleSlice4_3.H2MiddleChain.state 3
 theorem initialState : At 26214400 0 := by simp [At]
 
 private theorem delta27262976 : W844MiddleSlice4_3.W844Large4.runL 131072 8 26214400 = (-10560245609 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 131072 8 26214400]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 131072 8 26214400]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2569,7 +2210,7 @@ theorem m27262976 : At 27262976 (-10560245609) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 26214400) 131072 8 (-10560245609) initialState
     (he := delta27262976) (hadd := by omega)
 private theorem delta28311552 : W844MiddleSlice4_3.W844Large4.runL 131072 8 27262976 = (-10183252582 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 131072 8 27262976]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 131072 8 27262976]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2578,7 +2219,7 @@ theorem m28311552 : At 28311552 (-20743498191) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 27262976) 131072 8 (-10183252582) m27262976
     (he := delta28311552) (hadd := by omega)
 private theorem delta29360128 : W844MiddleSlice4_3.W844Large4.runL 131072 8 28311552 = (-9830733087 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 131072 8 28311552]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 131072 8 28311552]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2587,7 +2228,7 @@ theorem m29360128 : At 29360128 (-30574231278) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 28311552) 131072 8 (-9830733087) m28311552
     (he := delta29360128) (hadd := by omega)
 private theorem delta30408704 : W844MiddleSlice4_3.W844Large4.runL 131072 8 29360128 = (-9500411805 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 131072 8 29360128]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 131072 8 29360128]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2596,7 +2237,7 @@ theorem m30408704 : At 30408704 (-40074643083) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 29360128) 131072 8 (-9500411805) m29360128
     (he := delta30408704) (hadd := by omega)
 private theorem delta31457280 : W844MiddleSlice4_3.W844Large4.runL 131072 8 30408704 = (-9186171469 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 131072 8 30408704]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 131072 8 30408704]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2605,7 +2246,7 @@ theorem m31457280 : At 31457280 (-49260814552) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 30408704) 131072 8 (-9186171469) m30408704
     (he := delta31457280) (hadd := by omega)
 private theorem delta32505856 : W844MiddleSlice4_3.W844Large4.runL 131072 8 31457280 = (-8898405087 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 131072 8 31457280]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 131072 8 31457280]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2614,7 +2255,7 @@ theorem m32505856 : At 32505856 (-58159219639) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 31457280) 131072 8 (-8898405087) m31457280
     (he := delta32505856) (hadd := by omega)
 private theorem delta33554432 : W844MiddleSlice4_3.W844Large4.runL 131072 8 32505856 = (-8624357882 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 131072 8 32505856]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 131072 8 32505856]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2623,7 +2264,7 @@ theorem m33554432 : At 33554432 (-66783577521) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 32505856) 131072 8 (-8624357882) m32505856
     (he := delta33554432) (hadd := by omega)
 private theorem delta41943040 : W844MiddleSlice4_3.W844Large4.runL 262144 32 33554432 = (-60702816131 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 33554432]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 33554432]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2632,7 +2273,7 @@ theorem m41943040 : At 41943040 (-127486393652) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 33554432) 262144 32 (-60702816131) m33554432
     (he := delta41943040) (hadd := by omega)
 private theorem delta50331648 : W844MiddleSlice4_3.W844Large4.runL 262144 32 41943040 = (-49554791380 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 41943040]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 41943040]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2641,7 +2282,7 @@ theorem m50331648 : At 50331648 (-177041185032) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 41943040) 262144 32 (-49554791380) m41943040
     (he := delta50331648) (hadd := by omega)
 private theorem delta58720256 : W844MiddleSlice4_3.W844Large4.runL 262144 32 50331648 = (-41719134777 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 50331648]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 50331648]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2650,7 +2291,7 @@ theorem m58720256 : At 58720256 (-218760319809) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 50331648) 262144 32 (-41719134777) m50331648
     (he := delta58720256) (hadd := by omega)
 private theorem delta67108864 : W844MiddleSlice4_3.W844Large4.runL 262144 32 58720256 = (-35856862705 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 58720256]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 58720256]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2659,7 +2300,7 @@ theorem m67108864 : At 67108864 (-254617182514) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 58720256) 262144 32 (-35856862705) m58720256
     (he := delta67108864) (hadd := by omega)
 private theorem delta75497472 : W844MiddleSlice4_3.W844Large4.runL 262144 32 67108864 = (-31308930296 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 67108864]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 67108864]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2668,7 +2309,7 @@ theorem m75497472 : At 75497472 (-285926112810) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 67108864) 262144 32 (-31308930296) m67108864
     (he := delta75497472) (hadd := by omega)
 private theorem delta83886080 : W844MiddleSlice4_3.W844Large4.runL 262144 32 75497472 = (-27691539419 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 75497472]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 75497472]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2677,7 +2318,7 @@ theorem m83886080 : At 83886080 (-313617652229) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 75497472) 262144 32 (-27691539419) m75497472
     (he := delta83886080) (hadd := by omega)
 private theorem delta92274688 : W844MiddleSlice4_3.W844Large4.runL 262144 32 83886080 = (-24746735807 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 83886080]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 83886080]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2686,7 +2327,7 @@ theorem m92274688 : At 92274688 (-338364388036) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 83886080) 262144 32 (-24746735807) m83886080
     (he := delta92274688) (hadd := by omega)
 private theorem delta100663296 : W844MiddleSlice4_3.W844Large4.runL 262144 32 92274688 = (-22219083175 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 92274688]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 92274688]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2695,7 +2336,7 @@ theorem m100663296 : At 100663296 (-360583471211) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 92274688) 262144 32 (-22219083175) m92274688
     (he := delta100663296) (hadd := by omega)
 private theorem delta109051904 : W844MiddleSlice4_3.W844Large4.runL 262144 32 100663296 = (-20108453310 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 100663296]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 100663296]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2704,7 +2345,7 @@ theorem m109051904 : At 109051904 (-380691924521) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 100663296) 262144 32 (-20108453310) m100663296
     (he := delta109051904) (hadd := by omega)
 private theorem delta117440512 : W844MiddleSlice4_3.W844Large4.runL 262144 32 109051904 = (-18330376050 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 109051904]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 109051904]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2713,7 +2354,7 @@ theorem m117440512 : At 117440512 (-399022300571) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 109051904) 262144 32 (-18330376050) m109051904
     (he := delta117440512) (hadd := by omega)
 private theorem delta125829120 : W844MiddleSlice4_3.W844Large4.runL 262144 32 117440512 = (-16763060667 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 117440512]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 117440512]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2722,7 +2363,7 @@ theorem m125829120 : At 125829120 (-415785361238) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 117440512) 262144 32 (-16763060667) m117440512
     (he := delta125829120) (hadd := by omega)
 private theorem delta134217728 : W844MiddleSlice4_3.W844Large4.runL 262144 32 125829120 = (-15400703430 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 125829120]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 125829120]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2731,7 +2372,7 @@ theorem m134217728 : At 134217728 (-431186064668) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 125829120) 262144 32 (-15400703430) m125829120
     (he := delta134217728) (hadd := by omega)
 private theorem delta142606336 : W844MiddleSlice4_3.W844Large4.runL 262144 32 134217728 = (-14167479288 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 134217728]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 134217728]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2740,7 +2381,7 @@ theorem m142606336 : At 142606336 (-445353543956) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 134217728) 262144 32 (-14167479288) m134217728
     (he := delta142606336) (hadd := by omega)
 private theorem delta150994944 : W844MiddleSlice4_3.W844Large4.runL 262144 32 142606336 = (-13061108519 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 142606336]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 142606336]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2749,7 +2390,7 @@ theorem m150994944 : At 150994944 (-458414652475) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 142606336) 262144 32 (-13061108519) m142606336
     (he := delta150994944) (hadd := by omega)
 private theorem delta159383552 : W844MiddleSlice4_3.W844Large4.runL 262144 32 150994944 = (-12088967815 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 150994944]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 150994944]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2758,7 +2399,7 @@ theorem m159383552 : At 159383552 (-470503620290) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 150994944) 262144 32 (-12088967815) m150994944
     (he := delta159383552) (hadd := by omega)
 private theorem delta167772160 : W844MiddleSlice4_3.W844Large4.runL 262144 32 159383552 = (-11210550450 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 159383552]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 159383552]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2767,7 +2408,7 @@ theorem m167772160 : At 167772160 (-481714170740) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 159383552) 262144 32 (-11210550450) m159383552
     (he := delta167772160) (hadd := by omega)
 private theorem delta176160768 : W844MiddleSlice4_3.W844Large4.runL 262144 32 167772160 = (-10443383548 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 167772160]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 167772160]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2776,7 +2417,7 @@ theorem m176160768 : At 176160768 (-492157554288) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 167772160) 262144 32 (-10443383548) m167772160
     (he := delta176160768) (hadd := by omega)
 private theorem delta184549376 : W844MiddleSlice4_3.W844Large4.runL 262144 32 176160768 = (-9681142140 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 176160768]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 176160768]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2785,7 +2426,7 @@ theorem m184549376 : At 184549376 (-501838696428) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 176160768) 262144 32 (-9681142140) m176160768
     (he := delta184549376) (hadd := by omega)
 private theorem delta192937984 : W844MiddleSlice4_3.W844Large4.runL 262144 32 184549376 = (-9026997219 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 184549376]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 184549376]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2794,7 +2435,7 @@ theorem m192937984 : At 192937984 (-510865693647) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 184549376) 262144 32 (-9026997219) m184549376
     (he := delta192937984) (hadd := by omega)
 private theorem delta201326592 : W844MiddleSlice4_3.W844Large4.runL 262144 32 192937984 = (-8414746252 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 192937984]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 192937984]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2803,7 +2444,7 @@ theorem m201326592 : At 201326592 (-519280439899) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 192937984) 262144 32 (-8414746252) m192937984
     (he := delta201326592) (hadd := by omega)
 private theorem delta209715200 : W844MiddleSlice4_3.W844Large4.runL 262144 32 201326592 = (-7861021352 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 201326592]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 201326592]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2812,7 +2453,7 @@ theorem m209715200 : At 209715200 (-527141461251) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 201326592) 262144 32 (-7861021352) m201326592
     (he := delta209715200) (hadd := by omega)
 private theorem delta218103808 : W844MiddleSlice4_3.W844Large4.runL 262144 32 209715200 = (-7373930605 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 209715200]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 209715200]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
@@ -2821,7 +2462,7 @@ theorem m218103808 : At 218103808 (-534515391856) :=
   W844MiddleSlice4_3.W844Large4.midAdvance (A := 209715200) 262144 32 (-7373930605) m209715200
     (he := delta218103808) (hadd := by omega)
 private theorem delta226492416 : W844MiddleSlice4_3.W844Large4.runL 262144 32 218103808 = (-6870900715 : ℤ) := by
-  rw [← W844MiddleSlice4_3.Joined.run_eq 262144 32 218103808]
+  rw [← W844MiddleSlice4_3.Prepared.run_eq 262144 32 218103808]
   set_option maxRecDepth 200000 in
     set_option maxHeartbeats 4000000 in
       decide +kernel
