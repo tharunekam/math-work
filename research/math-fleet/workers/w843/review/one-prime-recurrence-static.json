@@ -1,0 +1,16 @@
+{
+  "source_commit": "e9a4d77994ee9a15ed6233c83eb01e100115e4e6",
+  "reviewer": "Independent graph_kernel fleet agent",
+  "paths": [
+    "research/math-fleet/workers/w843/late-primes/FourTimesPrime.lean",
+    "research/math-fleet/workers/w843/late-primes/PacketTransfer.lean"
+  ],
+  "findings": [
+    "The FourTimesPrime argument obtains two successive 2*p advances and uses the finite modulo-3 cover.",
+    "Pinned Mathlib Nat.ModEq.cancel_right_of_coprime takes the gcd M step = 1 equation supplied by cop.gcd_eq_one.",
+    "The affine wrap maps residue zero to the positive index M.",
+    "The packet translation retains q dividing M and preserves the orientation of the modulo-q alignment.",
+    "The wrap contradiction establishes j + width <= M before the natural subtraction D = M - width - 1 is used."
+  ],
+  "result": "Static review found no scope, off-by-one or unused simp mismatch. Actual strict native checks remain pending."
+}
