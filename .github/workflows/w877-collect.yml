@@ -1,0 +1,27 @@
+name: Collect three W877 checker receipts
+'on':
+  push:
+    branches: [research/math-fleet/w877]
+    paths:
+      - .github/workflows/w877-collect.yml
+      - research/math-fleet/workers/w877/tools/collect_receipts.py
+permissions:
+  actions: read
+  contents: write
+jobs:
+  collect:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w877'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify the collector and archive the exact run receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          script="$RUNNER_TEMP/w877-collector.py"
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "/repos/tharunekam/math-work/contents/research/math-fleet/workers/w877/tools/collect_receipts.py?ref=$GITHUB_SHA" > "$script"
+          echo "d81b30f8187b02dc66bb3511517bc045fda3bf718f4bc1b4d5da980883a9e63e  $script" | sha256sum --check
+          python3 -I "$script"
