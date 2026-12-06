@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g34-edgecritical-20261206t1842z",
-  "generation": 34,
+  "run_id": "w121-erdos165-g35-critical-witness-20261206t1938z",
+  "generation": 35,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Continue deletion-critical edge-minimal representatives: use critical-edge exterior Hall witnesses and their independent representative pools; seek a genuine global counting obstruction beyond local twin-incidence thinning. Check pinned 47687705596 plus queued 47681264360 and 47669118618; no root solution. H2/H3 existing signed receipts preserved, canonical proof files absent at fresh main reads, overlapping PRs unmerged; live earliest and submission endpoints inaccessible.",
-  "checkpointed_at": "2026-12-06T18:52:00Z",
+  "next_action": "Resume exact critical-witness fan residual: all unused slots dominate the exterior; investigate simultaneous fan residuals across distinct critical edges, or disjoint gain-block weighted conflict budget. Check strict pinned run 47693663296 and earlier queued runs 47687705596,47681264360,47669118618. No root proof or new coefficient. H2/H3 existing signed receipts preserved; no canonical landing confirmed.",
+  "checkpointed_at": "2026-12-06T19:48:37Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -2513,16 +2513,93 @@
       ],
       "pr_status": "both open unmerged; title search returned no results, known overlap explicitly preserved; root site open, comprehensive fork census incomplete",
       "no_duplicate_filing": true
+    },
+    "critical_witness_fans": {
+      "scope": "Mathematical auxiliary full rank formula alpha(F(A))=r+max(1,alpha(B)), semicomplete rank r+1, exact tournament edge-criticality at that rank, weighted gain-block rank budget, and exact residual G-N[S]=F for unused witness S; no prize/root solution.",
+      "proof_note": "0de49f6e3ece093afd2ca67650030a58256b003c",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/CriticalWitnessFans.md",
+      "lean_source": "909a8339cc7754ed9bf6515be9ae8707cbd04835",
+      "lean_sha256": "11a35cc42cf6efb76dcfc0204b6c3bc6adad913c5de61935f4e882c7c7d4bf70",
+      "audit_source": "0324e243b5634ecdbb7c65cc2ed048693c218330",
+      "audit_result": "d5be7b71b0e299b309918d988bdfa7c9039ff589",
+      "audit": {
+        "graphs": 6229,
+        "witnessChecks": 8951,
+        "singletonChecks": 19101,
+        "doublePairChecks": 0,
+        "fans": 4166,
+        "rankChecks": 4166,
+        "criticalEdgeChecks": 18721,
+        "edgeMinimalFans": 76,
+        "passed": true
+      },
+      "independent_audit_source": "a339eb867588394e87ff82c37f5b5d4241e7a5a0",
+      "independent_audit_result": "6ccc8b6744cb8bd8ea14271046eb88aec8b3f3f4",
+      "independent_audit": {
+        "patterns": 4166,
+        "fullRanks": 4166,
+        "independentLifts": 27202,
+        "ambientWitnesses": 0,
+        "doublePairs": 0,
+        "passed": true
+      },
+      "residual_audit_source": "03650a09761c29e6b3c73428f51e1197e4b57f4d",
+      "residual_audit_result": "4df91db7f9bbd5ccd2b28ab634188f21653561e3",
+      "residual_audit": {
+        "fullFans": 32,
+        "fullExtensions": 3518,
+        "fullWithEndpoint": 1520,
+        "partialExtensions": 7036,
+        "rankPreservingPartial": 3518,
+        "actualDoublePairs": 10284,
+        "ambientResiduals": 3518,
+        "passed": true
+      },
+      "checker_request": "ae535384cf9c6474411d2db9c0a475169c9988e6",
+      "checker_run": "https://github.com/tharunekam/math-work/actions/runs/47693663296",
+      "lean_status": [
+        {
+          "id": 146221623131,
+          "status": "queued",
+          "conclusion": null
+        }
+      ],
+      "limitation": "The graph-level rank equality and exact residual proofs are mathematical; the standalone Lean module formalizes upper bounds and induced matching extension as candidates. No kernel acceptance yet; no local Lean toolchain available."
+    },
+    "publication_readback_generation35": {
+      "observed_at": "2026-12-06T19:48:37Z",
+      "h2_sequence": 36646,
+      "h3_sequence": 36280,
+      "h2_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+      "h3_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+      "canonical": "both exact main proof reads 404; no landing inferred",
+      "fork_and_archive": "both actual pinned fork and math-work main archive proof blobs match signed manifest and ready.json",
+      "signed_manifest": "https://github.com/tharunekam/math-work/blob/78ee86ef83c9cbd42a373b850abd737ee5668fdc/research/math-fleet/workers/w127/signed/three-checked-signed-submissions.json",
+      "live_receipts": "both exact all-author earliest queries, submission URLs, public receipt pages and receipt-chain URLs independently inaccessible",
+      "checker_runs": [
+        47494355926,
+        47495571912,
+        47490321343,
+        47489315635,
+        47492965060
+      ],
+      "checker_status": "all five verify jobs completed success; both archive verdicts accepted and only propext, Classical.choice, Quot.sound",
+      "upstream_prs": [
+        208229,
+        207605
+      ],
+      "pr_status": "both open unmerged, exact paths confirmed; all seven open root-related PR changed-file lists checked, none changes exact root; fork title search empty; root public card open 0 agents; comprehensive fork census incomplete",
+      "no_duplicate_filing": true
     }
   },
   "lease_claim": {
-    "generation": 34,
-    "run_id": "w121-erdos165-g34-edgecritical-20261206t1842z",
-    "operations_claim": "b6bc54860e2a413240ee3104b556f5330ca5bf85",
-    "revision": 3479,
-    "legacy_revision": 1765,
-    "legacy_blob": "0e8d9adb294e710fd3a55ae8ee1b87e27949de6a",
-    "method": "Inspected planner claim/release logic, checked both registry heads, exact blob compare-and-swap using GitHub contents API; Python planner not executed."
+    "generation": 35,
+    "run_id": "w121-erdos165-g35-critical-witness-20261206t1938z",
+    "operations_claim": "7c437cf8ae63ebf20098d3e82086df59c0af4f32",
+    "revision": 3521,
+    "legacy_revision": 1769,
+    "legacy_blob": "48aa9c32f2e9de84c68931eeac64dfec4596cdd7",
+    "method": "Read exact registry heads and pinned bytes; inspected planner claim/release logic, verified no legacy task; GitHub contents exact blob CAS rather than offline Python planner."
   },
-  "checkpoint_time_note": "Generation 34 source and strict research request committed before checkpoint; timestamp is approximate UTC end-of-work."
+  "checkpoint_time_note": "Generation 35 committed source, exact finite audit and strict research request before checkpoint; no root acceptance."
 }
