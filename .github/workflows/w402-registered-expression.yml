@@ -1,0 +1,59 @@
+name: Compare the compiled complete Erdős 64 theorem with the actual upstream declaration
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-registered-expression.yml'
+      - 'research/math-fleet/workers/w402/publication/CompareRegistered.lean'
+      - 'research/math-fleet/workers/w402/checker/compare_registered_object.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/publication
+            research/math-fleet/workers/w402/checker
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 0281fef4f7e05d7174d6a5e12872b1117cc1d402
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /reductions/Erdos64.erdos_64*.lean
+            /statements/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned stock compiler
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compare the original compiled theorem type with the registered definition body
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 evidence/research/math-fleet/workers/w402/checker/compare_registered_object.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-complete-registered-expression-${{ github.run_id }}
+          path: canonical-expression/
+          retention-days: 30
