@@ -1,0 +1,84 @@
+name: Index and physically replay every original population-21 certificate
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-index21.yml'
+      - 'research/math-fleet/workers/w382/forest/indexed21.mjs'
+      - 'research/math-fleet/workers/w382/forest/indexed21.py'
+      - 'research/math-fleet/workers/w382/forest/indexed21-pilot.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w382-index21
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w382/forest
+          persist-credentials: false
+      - name: Match independently checked 90-site inequalities and reject six invalid certificates
+        working-directory: research/math-fleet/workers/w382/forest
+        run: |
+          python3 -m py_compile indexed21.py
+          node indexed21.mjs pilot
+  lanes:
+    needs: pilot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/erasures/progress21
+          persist-credentials: false
+      - name: Verify and index the immutable range
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w382/forest
+          python3 "$worker/indexed21.py" fetch ${{ matrix.lane }} input
+          node --max-old-space-size=2048 "$worker/indexed21.mjs" lane input/original.jsonl.gz indexed ${{ matrix.lane }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: indexed21-lane-${{ matrix.lane }}
+          path: indexed/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+  join:
+    needs: lanes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/erasures/progress21
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: indexed21-lane-*
+          path: collection
+      - name: Compare every sorted root with the complete original catalogue digest
+        run: python3 research/math-fleet/workers/w382/forest/indexed21.py join collection
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: indexed21-complete-${{ github.sha }}
+          path: |
+            collection/indexed21-complete.json
+            collection/indexed21-lane-*/lane-*.json
+          if-no-files-found: error
+          retention-days: 30
