@@ -49,8 +49,8 @@ divides the new value. The absolute majorant rules out every nonzero multiple. -
 theorem integer_grid (f : Expr) (s : List ℕ) (ok : f.test s=true)
     (t : ℕ → ℕ) (small : ∀ i, t i ≤ f.degree) :
     f.integer (fun i => (t i : ℤ)) = 0 := by
-  obtain ⟨gap,zero⟩ := Bool.and_eq_true.mp ok
-  obtain ⟨wide,steps⟩ := Bool.and_eq_true.mp gap
+  obtain ⟨gap,zero⟩ := Bool.and_eq_true_iff.mp ok
+  obtain ⟨wide,steps⟩ := Bool.and_eq_true_iff.mp gap
   have wide' : f.width ≤ s.length := of_decide_eq_true wide
   have start : f.integer (fun i => (s.getD i 0 : ℤ)) = 0 := eq_of_beq zero
   let mix (j i : ℕ) : ℤ := if i<j then (s.getD i 0 : ℤ) else t i

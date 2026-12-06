@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 
-def check(row):
+def check(row, return_slots=False):
     n = row["n"]
     pattern = row["pattern"]
     k = max(pattern) + 1
@@ -62,6 +62,8 @@ def check(row):
         bound=evaluation(slots+[degree]*(k-j),False)
         slots.append(1+degree+bound)
     assert evaluation(slots,True)==0
+    if return_slots:
+        return slots[1:]
     return max(s.bit_length() for s in slots),degree
 
 

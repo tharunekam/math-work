@@ -76,8 +76,8 @@ theorem excludes {n k : ℕ} [NeZero n] [NeZero k] (hk : k ≤ 8) (s : Certifica
     (inj : Function.Injective x) (nz : ∀ c, x c ≠ 0)
     (h : ∀ i j, i < j → sqDist (p i) (p j) = x (colour s.word i j)) : False := by
   classical
-  obtain ⟨valid,identity⟩ := Bool.and_eq_true.mp good
-  obtain ⟨scale,factors⟩ := Bool.and_eq_true.mp valid
+  obtain ⟨valid,identity⟩ := Bool.and_eq_true_iff.mp good
+  obtain ⟨scale,factors⟩ := Bool.and_eq_true_iff.mp valid
   let pt := fun i : ℕ => p (Fin.ofNat n i)
   refine contradiction_of_identity s (assign x) primeKey (table n k s.word) pt ?_ identity
     (of_decide_eq_true scale) ?_

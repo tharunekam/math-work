@@ -70,6 +70,7 @@ theorem test_sound (f : Expr) (s : List ℕ) (ok : f.test s = true) (x : ℕ →
   have seed_inj : Function.Injective seed := by
     intro u v h
     apply Fin.ext
+    change (u.val : ℝ) = (v.val : ℝ) at h
     exact_mod_cast h
   have extend (j : ℕ) : ∀ a : ℕ → ℝ,
       (∀ i, j ≤ i → ∃ t, a i=seed t) → f.real a=0 := by

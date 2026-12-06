@@ -54,8 +54,8 @@ def label {n k : ℕ} [NeZero k] (word : ℕ) (i j : Fin n) : Fin k :=
 theorem excludes {n k : ℕ} [NeZero n] [NeZero k] (s : Certificate) (ok : checked n k s=true)
     (p : Fin n → Plane) (x : Fin k → ℝ) (inj : Function.Injective x) (nz : ∀ c, x c ≠ 0)
     (edge : ∀ i j, i < j → sqDist (p i) (p j) = x (label s.word i j)) : False := by
-  obtain ⟨valid,identity⟩ := Bool.and_eq_true.mp ok
-  obtain ⟨scale,factors⟩ := Bool.and_eq_true.mp valid
+  obtain ⟨valid,identity⟩ := Bool.and_eq_true_iff.mp ok
+  obtain ⟨scale,factors⟩ := Bool.and_eq_true_iff.mp valid
   let X := normalized x
   let c := (x 0)⁻¹
   have cne : c ≠ 0 := inv_ne_zero (nz 0)

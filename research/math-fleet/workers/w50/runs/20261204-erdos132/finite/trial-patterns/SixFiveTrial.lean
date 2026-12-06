@@ -1,0 +1,33 @@
+import IntegerCasesCore
+
+namespace Erdos132.IntegerGram.SixFiveTrial
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65000
+
+def row0 : CheckedCase 5 6 :=
+  ⟨{word:=330183816,scale:=2,factors:=[(2,0),(3,0),(0,6),(1,5)],terms:=[(69288464,[(5,1)]),(70337296,[(7,-1)]),(70402848,[(7,-1)]),(70402849,[(5,1)])]},
+    [0x15f45,0x20041415e65,0x2bfc8d5e66f1a9ea5fb62dbd1b27d2c6ff15,0x2993858a6072c106a7f7ef8c69206bc2d67726cede3512ea3efb9f16035b76f732658e044a79516c0eaf34bec4d9087198d1133a54e222ca04e071,0x1bdbc7a3df0d54143daf8b5078a441afc4be1459b6817308e43ac59706924d5071b2d77f9bd6999d55e0189d055b0949b8ef83ceecbdc1c25b8e208e62d780a9445a5c75840aad914ba281f39862bee285af7cb0822a386696632756ca2fe507b9b823dabf87396980028b2b722a611e633329546747adb005e1569a8c988a20346277af2261c9610a0e244bd1], by decide +kernel⟩
+
+def row1 : CheckedCase 5 6 :=
+  ⟨{word:=598779528,scale:=4,factors:=[(1,0),(0,6),(3,5)],terms:=[(52507152,[(1,1)]),(69288464,[(1,-1)]),(70337296,[(1,1)]),(70402848,[(1,1)]),(70402849,[(1,-1)]),(70332944,[(1,2)]),(70398480,[(1,-2)])]},
+    [0x517c,0x422ae130660c,0x235cd374ca0c90d7c658d265c70dd7aee3ec,0x1940531fd3fdc11bde6ca9918f568ce031195bb16e3f5b81aac6502272127fb9838f74f8a9e8ee813374,0xa4ce27782d91ab05424de67e2c60e1a2de9a551f3162f0d997e914170dd5b6e58e7ba9e1b851fc38693201d54b0f8f17ea7bcf14e6cd50d632bf062985c56bc964d07e7b5bab1d7dcef1c468625462e9705b7a10283a0815474], by decide +kernel⟩
+
+def row2 : CheckedCase 5 6 :=
+  ⟨{word:=464397960,scale:=2,factors:=[(2,0),(0,6),(1,5)],terms:=[(52507152,[(1,-1)]),(70332944,[(1,-2)]),(70398480,[(1,2)])]},
+    [0x2b24,0x246d5f7ac,0x5e688ad44b0116c917e0d11800,0x4c76312183508e4890d72a13ecb486673ba127bb0ce8,0x21b0306a091a858da3ac1fe6c572283d33389c44ef80f2fdf3e383db99cb6bc2c134653885a4a90751e1ca51fdbe0286a5b66ce87839631fe4], by decide +kernel⟩
+
+def row3 : CheckedCase 5 6 :=
+  ⟨{word:=766387848,scale:=4,factors:=[(5,0),(0,4),(1,5)],terms:=[(52507152,[(1,-1)]),(69288464,[(1,1)]),(70337296,[(1,-1)]),(70402848,[(1,-1)]),(70402849,[(1,1)]),(70332944,[(1,-2)]),(70398480,[(1,2)])]},
+    [0x517c,0xd631e6fa8,0x4af9ade767a5bdf1e8a11520bf30,0x1b8f0071f6959bbe9ffdc773aecafcf78b03d1cac3bcecac5fd719510af9c37dc8,0x6f36fdd8acb39bea25b9a3300adf7b621dd14230cc0d6c1db40befd4435bdd588b9a50ad74faabee8833117d969146ae9430360858e0545b480e2dceb7a4d01a9d8b8d1ac2a4f7da6b59ac0b8d050a4], by decide +kernel⟩
+
+def row4 : CheckedCase 5 6 :=
+  ⟨{word:=726484616,scale:=2,factors:=[(0,0),(1,0),(4,0),(5,0)],terms:=[(52507152,[(5,1),(13,-1)]),(69288464,[(5,1)]),(69284368,[(5,-2)])]},
+    [0x12a45,0x323d63d1725,0x24126ca827a406c71baab62305997c6eb3b85,0x1298831d67876dba17edae5f680cf85d9d103410c27b58e2f9ef8203270caab7591659a48a62709ac7636e8e5,0x263fdc89505af140e6229578c8441d4e62b2912c9811bb4b859cdd905e6f122300696797e48fecdeb27ea75cbfc19d56d39d824d5e1e70548a08035183a36735f6fffa704c07ad3278c3069bf5af71487b09be26bd8f7b0e02210b2d61e45235c862d34f43793fed9a879efb2dc49875], by decide +kernel⟩
+
+def bank : List (CheckedCase 5 6) := [row0,row1,row2,row3,row4]
+
+theorem size : bank.length=5 := by decide +kernel
+#print axioms bank
+#print axioms size
+end Erdos132.IntegerGram.SixFiveTrial

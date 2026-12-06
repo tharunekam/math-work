@@ -28,7 +28,9 @@ groups = {
         "PlanarGram",
         "MixedGram",
         "PatternSoundness",
-        "IntegerGramSoundness"
+        "IntegerGramSoundness",
+        "IntegerCasesCore",
+        "IntegerTrialCases"
       ]
     ],
     [
