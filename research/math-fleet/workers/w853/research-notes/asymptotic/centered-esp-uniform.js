@@ -19,7 +19,8 @@ function analyticTail(gamma){
   const upper=ceil(unit*4n*sqrtPi*exp*br*br*piDen**2n,sc**4n*pLow**2n);
   return {fromS:512,boundMillionths:Number(upper),radiusLowerTrillionths:String(R),momentUpperTrillionths:I.map(String)};
 }
-function verify(fullAmplitude=false) {
+function verify(fullAmplitude=false,onCell=null,lastS=512) {
+  if(!Number.isInteger(lastS)||lastS<1||lastS>512)throw Error("compact endpoint");
   const gamma=fullAmplitude?4n:2n;
   const sc=10n**12n,S=256,unitNum=Number(unit),ddiv=radiusScale*unitNum;
   const cs=cosines(),diff=new Uint32Array(points*offsets);
@@ -36,8 +37,8 @@ function verify(fullAmplitude=false) {
   const den=BigInt(points)*unit,prefBase=BigInt(S)*piDen;
   let worst=0n,where=null,boxes=0;
   const bands=[];
-  for(let lo=S/2;lo<512*S;){
-    const hi=Math.min(512*S,lo+Math.max(1,Math.floor(lo/128)));
+  for(let lo=S/2;lo<lastS*S;){
+    const hi=Math.min(lastS*S,lo+Math.max(1,Math.floor(lo/128)));
     const R=Number(sqrtFloor(gamma*BigInt(lo)*BigInt(radiusScale)**2n,BigInt(S)));
     const prod=R*argScale;if(!Number.isSafeInteger(prod*2000004))throw Error('grid overflow');
     let best=0,at=0;
@@ -50,6 +51,7 @@ function verify(fullAmplitude=false) {
       }
       if(sum>best){best=sum;at=h;}
     }
+    if(onCell)onCell(lo,hi,best,S);
     const pref=sqrtCeil(2n*pi*BigInt(hi)*sc*sc,prefBase);
     const exp=expUpper(BigInt(S),12n*BigInt(lo),sc);
     const z=ceil(unit*pref*exp*BigInt(best)**2n,den**2n*sc**2n);

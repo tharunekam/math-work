@@ -1,0 +1,3 @@
+# Degree-by-degree centered symmetric bounds
+
+Run `node centered-esp-by-degree.js 21 169`. For each n and k the certificate uses the full-amplitude angular average and the exact factorial prefactor nⁿ/[kᵏ(n−k)^(n−k)binom(n,k)]. Degrees 1–6 also use their individual homogeneous estimates from centered-esp-full-amplitude.md. Degrees 0 and n use AM–GM. Each table entry upper-bounds |e_k(z)|²/binom(n,k) in millionths. The corresponding Gaussian term is bounded by this entry divided by one million times h_k(|B|) for centered marginal covariance |B|. The actual order k matters when applying the low-degree estimates. The table covers all 149 orders and all their degrees.
