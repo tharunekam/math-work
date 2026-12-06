@@ -83,12 +83,34 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
       (!singleRectangle&&longSide(k)>width))) throw new Error("Tile exceeds the board dimensions");
   labels.reverse();
   const count = labels.length;
+  const firstFitting = acceptSubset ? Array.from({length:height+1}, (_,span) => {
+    const i = labels.findIndex(k=>k<=span);
+    return i < 0 ? labels.length : i;
+  }) : null;
   const gate=gateFactory?gateFactory(width,height,labels):null;let gateRejected=0;
   const wide = count > 52;
   const bits = labels.map((_,i) => wide ? (1n << BigInt(i)) : 2 ** i);
   const member = wide ? (m,b) => !!(m & b) : (m,b) => Math.floor(m/b) % 2 !== 0;
   const suffix = wide ? (m,i) => m & ~((1n << BigInt(i))-1n) : (m,i) => m - m % 2**i;
   const all = wide ? (1n << BigInt(count))-1n : 2 ** count - 1;
+  let placedArea = 0, areaPrunes = 0;
+  // On shallow top slivers few distinct labels fit. Exact subset-area sums
+  // over the smallest labels complement the width projections there.
+  const areaEntries = Math.min(18,count);
+  const areaIndex = count - areaEntries;
+  const areaDivisor = 2**areaIndex;
+  const halfArea = (width*height)/2;
+  const areaCap = acceptSubset ? (1n << BigInt(Math.floor(halfArea)+1))-1n : 0n;
+  const sums = new Map([[0,1n]]);
+  function smallAreaSums(m) {
+    const cached = sums.get(m);
+    if(cached!==undefined)return cached;
+    const bit=m&-m, i=31-Math.clz32(bit);
+    const sub=smallAreaSums(m-bit), k=labels[areaIndex+i];
+    const result=(sub | (sub << BigInt(k*longSide(k)/2))) & areaCap;
+    if(sums.size>12000){sums.clear();sums.set(0,1n);}
+    sums.set(m,result);return result;
+  }
   const half = count >> 1;
   const lowerRadix = 2 ** half;
   const lowerMask = lowerRadix - 1;
@@ -246,6 +268,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
         return false;
       }
     }
+    if (acceptSubset) start = Math.max(start, firstFitting[height-y]);
     const allowed = suffix(remaining,start);
     if (start >= count || !canFillWidth(allowed, gap)) return false;
 
@@ -274,7 +297,9 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
             (twoBoards && y < width && y + tileHeight > width)) continue;
         ends[y + tileHeight] += tileWidth;
         schedule.push([label, y, tileWidth, tileHeight]);
+        placedArea += tileWidth*tileHeight;
         if (fill(y, gap - tileWidth, remaining - bit, index + 1)) return true;
+        placedArea -= tileWidth*tileHeight;
         schedule.pop();
         ends[y + tileHeight] -= tileWidth;
         if (stopped) return false;
@@ -322,16 +347,25 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
       const first = low ? 31-Math.clz32(low & -low) : 63-Math.clz32(high & -high);
       if (labels[first] > height-next) { pruned++; return false; }
     }
+    const available = acceptSubset ? suffix(remaining,firstFitting[height-next]) : remaining;
+    if(acceptSubset && firstFitting[height-next] >= areaIndex) {
+      const small = wide ? Number(available >> BigInt(areaIndex)) : Math.floor(available / areaDivisor);
+      const missing = width*height-placedArea;
+      if((missing%2) || !(smallAreaSums(small) & (1n << BigInt(missing/2)))) {
+        areaPrunes++;
+        return false;
+      }
+    }
     let released = 0;
     for (let level = next; level < height; level++) {
       released += ends[level];
-      if (ends[level] && !canFillWidth(remaining, released)) {
+      if (ends[level] && !canFillWidth(available, released)) {
         pruned++;
         return false;
       }
     }
 
-    let key = remaining + ":" + next + ":";
+    let key = available + ":" + next + ":";
     for (let level = next; level <= height; level++) {
       if (ends[level]) key += level + "," + ends[level] + "/";
     }
@@ -366,7 +400,7 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
     partialFirstRow: budgetStopped ? currentFirstRow : null,
     rangeFinished, rootEnumerationComplete, completeRootCoverage,
     visits, roots: firstRows, pruned, maxTilesInSomeSchedule: maximumPlaced,
-    complete, geoNodes: geometryNodes, solution,...(acceptSubset?{optionalInventory:true}:{}),...(gate?{gateRejected}: {})
+    complete, geoNodes: geometryNodes, solution,...(acceptSubset?{optionalInventory:true,areaPrunes}:{}),...(gate?{gateRejected}: {})
   };
 }
 
