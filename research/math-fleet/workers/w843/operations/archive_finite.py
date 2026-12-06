@@ -88,7 +88,12 @@ def validate_71(archive, source, expected):
 
 
 def main():
-    for cutoff, run in ((61, 47554758448), (71, 47561594915)):
+    archives = [
+        (61, 47554758448, "canonical-61-original.zip"),
+        (71, 47561594915, "canonical-71-original.zip"),
+        (61, 47595344083, "canonical-61-strict-47595344083.zip"),
+    ]
+    for cutoff, run, filename in archives:
         file = Path(__file__).resolve().parents[1] / "verification" / f"exact{cutoff}-{run}.json"
         receipt = json.loads(file.read_bytes())
         archived = receipt["artifact"]
@@ -112,8 +117,16 @@ def main():
                 raise ValueError("incorrect Lean kernel")
             checker = validate_61 if cutoff == 61 else validate_71
             verification = checker(archive, source, expected)
+            if run == 47595344083:
+                commands = archive.read("commands.txt").decode().splitlines()
+                if any("-DwarningAsError=true" not in cmd for cmd in commands):
+                    raise ValueError("strict command flag missing")
+                for row in archive.read("source-sha256.txt").decode().splitlines():
+                    module = Path(row.split(maxsplit=1)[1]).stem
+                    if "warning:" in archive.read(module + ".log").decode():
+                        raise ValueError("strict module contains a warning: " + module)
         result = SHARED["preserve"](
-            packet, artifact, BASE + f"verification/canonical-{cutoff}-original.zip",
+            packet, artifact, BASE + "verification/" + filename,
             f"Archive original finite cutoff-{cutoff} kernel acceptance and source evidence; 0 sorry"
         )
         print(json.dumps({"cutoff": cutoff, **verification, **result}, sort_keys=True), flush=True)

@@ -1,4 +1,4 @@
-name: Preserve the accepted cutoff-61 and cutoff-71 archives
+name: Preserve the accepted finite archives and strict cutoff-61 replay
 on:
   push:
     branches: [research/math-fleet/w843]
@@ -21,7 +21,7 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w843/operations
             research/math-fleet/workers/w843/verification
-      - name: Validate the original kernel archives and append both exact ZIPs
+      - name: Validate the original kernel archives and preserve each exact ZIP
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
