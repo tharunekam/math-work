@@ -10,7 +10,7 @@ import time
 
 BRANCH = "research/math-fleet/w102"
 STUDY = Path("research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39")
-HOME = STUDY / "sixflat-work"
+WORK_AREA = STUDY / "sixflat-work"
 FROZEN = STUDY / "sixflat-314-first-combined-signed-frontier.json"
 
 
@@ -27,7 +27,7 @@ def git(*args, cwd=None, check=True):
 
 
 def blob(commit, path, cwd=None):
-    if git("cat-file", "-e", f"{commit}:{path}", cwd=cwd, check=False).returncode:
+    if not git("ls-tree", "-z", "--name-only", commit, "--", str(path), cwd=cwd).stdout:
         return None
     return git("show", f"{commit}:{path}", cwd=cwd).stdout
 
@@ -64,7 +64,7 @@ def main():
         raise RuntimeError("Wrong repository or branch")
     lane = int(sys.argv[1])
     event = os.environ["GITHUB_SHA"]
-    request_dir = str(HOME / "requests") + "/"
+    request_dir = str(WORK_AREA / "requests") + "/"
     edited = git("diff-tree", "--no-commit-id", "--name-only", "-r", event).stdout.decode().splitlines()
     requests = [name for name in edited if name.startswith(request_dir) and name.endswith(".json")]
     if len(requests) != 1:
@@ -97,7 +97,7 @@ def main():
                     if not old["pending"] or old["wave"] >= until or any(n.get("end", [None])[0] == "complete-internal-table" for n in old.get("nodes", []) if n.get("end")):
                         break
                     previous_digest = sha(prior)
-                    path = HOME / "checkpoints" / str(total) / (previous_digest + ".json")
+                    path = WORK_AREA / "checkpoints" / str(total) / (previous_digest + ".json")
                     tip = refresh(pub)
                     existing = blob(tip, path, cwd=pub)
                     if existing is None:
