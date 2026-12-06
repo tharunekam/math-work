@@ -13,6 +13,20 @@ RESULT=Path("results")
 RESULT.mkdir(exist_ok=True)
 W241="Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1"
 GROUP=["reductions/"+W241+".lean"]+["proofs/"+W241+".H"+str(i)+".lean" for i in range(1,5)]
+SIGNED = {
+    "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H1.lean": (43098, "1771c1d20078cb88a63d693afe0af518a74be9dc",
+        "f18785b40227179c83d89e415e21a53ba03d8fb745d1a759f8f7437074cbc487"),
+    "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.lean": (43099, "0fda006c37af70cc96cb890e7f39b4b1ce45525a",
+        "2c3a000a59b9449e1976af91aa4730b75a828e1d9ed4bb00da5bf39b54975f22"),
+    "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H3.lean": (43100, "13fb1f27017fdb0483d4ddc011bd0aaa0f560641",
+        "055b946d7683df21f39727fd8981c734e7470727df44a8aea4b8cd078373579e"),
+    "proofs/Erdos64.erdos_64.R4.H1.R1.H1.R1.H1.lean": (43101, "2745b3db942582a735056c3becf01ca8dd119faf",
+        "7b250e8625be9c1c7944151220f7e6f6f32be26a4171fbccaa6f67ae10ac13a3"),
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.lean": (43102, "3bf3c5790b884f280845617d5ad9b5bdeda866be",
+        "6405a2f55bd6905d9752090ce7a16b11fb419262f0363bcc54cbf52f7a8cb0f4"),
+    "reductions/Erdos1191.erdos_1191.parts.i.R2.H2.R2.H1.R1.H1.R1.lean": (43103, "e97401a9336e5597f5019c480df063656139e0d8",
+        "c3ad958a40a8ba4b17a0515c1be6806eb5eb981475a10929b7c7e349935fa360"),
+}
 TARGET="Erdos687.erdos_687.parts.iii.R5.H2.R1.H1"
 FAMILIES=("Erdos687.erdos_687.parts.iii","Erdos687.erdos_687.parts.ii.","Erdos970.erdos_970")
 
@@ -48,7 +62,7 @@ def main():
         for line in git("ls-tree","HEAD:"+directory).splitlines():
             meta,name=line.split("\t",1)
             if not name.endswith(".lean"):continue
-            if name.startswith(FAMILIES) or name in ("Erdos687.erdos_687.parts.ii.lean","Erdos687.erdos_687.variants.iwaniec.lean") or directory+"/"+name in GROUP:
+            if name.startswith(FAMILIES) or name in ("Erdos687.erdos_687.parts.ii.lean","Erdos687.erdos_687.variants.iwaniec.lean") or directory+"/"+name in GROUP or directory+"/"+name in SIGNED:
                 entries[directory+"/"+name]=meta.split()[-1]
     specs=[p for p in entries if p.startswith("reductions/") and (p.split("/")[-1].startswith(FAMILIES))]
     if not specs:raise ValueError("canonical reduction directory is unexpectedly empty")
@@ -73,7 +87,7 @@ def main():
     print("canonical",head,"family files",len(entries),"registered hypotheses",len(declarations),flush=True)
     open_family = sorted(step for step, row in declarations.items()
         if step.startswith("Erdos687.erdos_687.parts.iii.") and row["canonical_proof"] is None)
-    paths = list(dict.fromkeys(GROUP + ["proofs/" + TARGET + ".lean", "reductions/" + TARGET + ".R1.lean"]
+    paths = list(dict.fromkeys(GROUP + list(SIGNED) + ["proofs/" + TARGET + ".lean", "reductions/" + TARGET + ".R1.lean"]
         + ["proofs/" + step + ".lean" for step in open_family]
         + ["reductions/Erdos687.erdos_687.parts.iii.R3.H2.R2.H2.R" + str(i) + ".lean" for i in range(1, 6)]))
     print("FAMILY_PATHS_BEGIN", flush=True)
@@ -100,6 +114,30 @@ def main():
     packet=json.loads(req.stdout) if req.returncode==0 else {"curl_exit":req.returncode}
     save("signed-publication.json",{"observed":stamp(),"head":head,"paths":paths,"upstream":{p:entries.get(p) for p in paths},
         "path_indices":pending,"already_signed_packet":packet})
+    if packet.get("id") != "fe43ccb89e449221d4f9f600" or not isinstance(packet.get("receipts"), list):
+        raise ValueError("the live signed submission could not be read")
+    by_path = {row["path"]: row for row in packet["receipts"]}
+    if set(by_path) != set(SIGNED) or len(packet["receipts"]) != len(SIGNED):
+        raise ValueError("signed path set differs from the original six receipts")
+    comparisons = {}
+    for path, (seq, blob, digest) in SIGNED.items():
+        row = by_path[path]
+        if (row["seq"], row["gitBlob"], row["sha256"]) != (seq, blob, digest):
+            raise ValueError("original signed receipt identity differs: " + path)
+        current_blob = entries.get(path)
+        current_digest = None
+        if current_blob:
+            raw = subprocess.check_output(["git", "-C", str(ROOT), "show", head + ":" + path], timeout=120)
+            if hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() != current_blob:
+                raise ValueError("canonical source bytes do not reproduce Git blob " + path)
+            current_digest = hashlib.sha256(raw).hexdigest()
+        comparisons[path] = {"seq": seq, "signed_state": row["state"], "signed_sha256": digest,
+                             "canonical_blob": current_blob, "canonical_sha256": current_digest,
+                             "exact_on_canonical": current_blob == blob and current_digest == digest}
+    save("all-six-signed-paths.json", {"observed": stamp(), "canonical": head, "paths": comparisons})
+    print("SIGNED_SIX_BEGIN", flush=True)
+    print(json.dumps(comparisons, sort_keys=True), flush=True)
+    print("SIGNED_SIX_END", flush=True)
     for name,rec in pending.items():print(name,"indexed",len(rec.get("earliest",{})),"curl",rec.get("curl_exit",0),flush=True)
     print("PUBLICATION_RESPONSES_BEGIN", flush=True)
     print(json.dumps(log_summary({"canonical":head,"upstream":{p:entries.get(p) for p in paths},

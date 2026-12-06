@@ -56,7 +56,8 @@ def main():
     env = dict(os.environ)
     env["LEAN_PATH"] = os.pathsep.join((str(objects), env.get("LEAN_PATH", "")))
     compile_module = runpy.run_path(str(late / "admissible-transfer/check.py"))["compile_module"]
-    summary = {"source_commit": os.environ["GITHUB_SHA"], "complete": False, "modules": {}}
+    summary = {"source_commit": os.environ["GITHUB_SHA"], "complete": False, "modules": {},
+               "failures": {}, "blocked": {}}
     kernel = late / "admissible-components/kernel"
 
     def check(name, expected):
@@ -66,37 +67,61 @@ def main():
         started = time.monotonic()
         compile_module(name, source, objects, report, env, expected)
         receipt = json.loads((report / (name + ".json")).read_bytes())
+        declarations = {}
         for line in receipt["stdout"].splitlines():
-            found = re.fullmatch(r"'(.+)' depends on axioms: \[([^\]]*)\]", line)
+            found = re.fullmatch(r"'(.+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line)
             if found:
-                axioms = {item.strip() for item in found.group(2).split(",") if item.strip()}
-                if axioms - ALLOWED:
-                    raise ValueError("unexpected axiom in " + found.group(1))
+                axioms = {item.strip() for item in (found.group(2) or "").split(",") if item.strip()}
+                if axioms - ALLOWED or found.group(1) in declarations:
+                    raise ValueError("unexpected or duplicate axiom report for " + found.group(1))
+                declarations[found.group(1)] = sorted(axioms)
+        requested = len(re.findall(rb"^#print\s+axioms\s+\S+", data, re.MULTILINE))
+        if not requested or len(declarations) != requested or not set(expected) <= declarations.keys():
+            raise ValueError("incomplete declaration audit for " + name)
         summary["modules"][name] = {
             "source_sha256": sha256(data).hexdigest(),
             "seconds": round(time.monotonic() - started, 3),
             "exit": receipt["exit"],
-            "declarations": receipt["axioms"],
+            "declarations": declarations,
         }
+        save(report / "complete.json", summary)
+
+    def check_available(name, expected):
+        data = (source / (name + ".lean")).read_text(encoding="utf-8")
+        imports = re.findall(r"^import ([A-Za-z0-9_]+)$", data, re.MULTILINE)
+        unavailable = set(summary["failures"]) | set(summary["blocked"])
+        blocked = sorted(unavailable.intersection(imports))
+        if blocked:
+            summary["blocked"][name] = blocked
+            print(name, "blocked by rejected prerequisites", blocked, flush=True)
+        else:
+            try:
+                check(name, expected)
+            except ValueError as error:
+                summary["failures"][name] = str(error)
+                (objects / (name + ".olean")).unlink(missing_ok=True)
+                print(name, "failed:", error, flush=True)
         save(report / "complete.json", summary)
 
     for name in DEPENDENCIES:
         original = (kernel if name == "Component" else late) / (name + ".lean")
         shutil.copyfile(original, source / (name + ".lean"))
-        check(name, EXPECTED.get(name, []))
+        check_available(name, EXPECTED.get(name, []))
     for gap in range(1, 8):
         subprocess.run(["node", str(kernel / "export.mjs"), str(gap), str(source)], check=True)
         subprocess.run([
             "node", str(late / "admissible-transfer/export.mjs"), str(gap), str(source)
         ], check=True)
         prefix = "Fleet687.Component.Case" + str(gap) + "."
-        check("Case" + str(gap), [
+        check_available("Case" + str(gap), [
             prefix + name for name in ["upper_in_normalized_period", "upper", "attainable"]
         ])
-        check("Transfer" + str(gap), ["Fleet687.Progression.next_prime_bound_gap" + str(gap)])
-    summary["complete"] = True
-    summary["exit"] = 0
+        check_available("Transfer" + str(gap), ["Fleet687.Progression.next_prime_bound_gap" + str(gap)])
+    summary["complete"] = not summary["failures"] and not summary["blocked"] and len(summary["modules"]) == len(DEPENDENCIES) + 14
+    summary["exit"] = 0 if summary["complete"] else 1
     save(report / "complete.json", summary)
+    if summary["exit"]:
+        raise SystemExit(summary["exit"])
 
 
 if __name__ == "__main__":
