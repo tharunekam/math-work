@@ -26,7 +26,7 @@ def port (o : Bits T) (a : X) (b : Bool) : Vertex T o := Quotient.mk _ (a,b)
 
 private theorem glue {o : Bits T} {a b : X} {i j : Bool} (h : Link T o (a,i) (b,j)) :
     port T o a i = port T o b j :=
-  Quotient.sound (fun s e => e _ _ h)
+  Quotient.sound (fun _s e => e _ _ h)
 
 def graph (o : Bits T) : SimpleGraph (Vertex T o) where
   Adj u v := u ≠ v ∧ ∃ a : X,
@@ -40,8 +40,8 @@ def graph (o : Bits T) : SimpleGraph (Vertex T o) where
 def Realizable : Prop :=
   ∃ (n : ℕ) (G : SimpleGraph (Fin n)), G.CliqueFree 4 ∧
     ∃ e : X → G.edgeSet, ∀ a b c, T a b c →
-      ∃ x y z, (e a : Sym2 _) = s(x,y) ∧ (e b : Sym2 _) = s(y,z) ∧
-        (e c : Sym2 _) = s(z,x)
+      ∃ x y z : Fin n, (e a : Sym2 (Fin n)) = s(x,y) ∧
+        (e b : Sym2 (Fin n)) = s(y,z) ∧ (e c : Sym2 (Fin n)) = s(z,x)
 
 def GoodOrientation (o : Bits T) : Prop :=
   (∀ a, port T o a false ≠ port T o a true) ∧ (graph T o).CliqueFree 4
@@ -54,8 +54,8 @@ private theorem endpointChoice {W : Type*} {u v x y : W} (eq : s(u,v) = s(x,y)) 
 
 private theorem freeOfHom {A B : Type*} {H : SimpleGraph A} {G : SimpleGraph B}
     (free : G.CliqueFree 4) (f : H →g G) : H.CliqueFree 4 := by
-  rw [cliqueFree_iff, isEmpty_iff]
-  intro copy
+  by_contra bad
+  obtain ⟨copy⟩ := (not_cliqueFree_iff_top_isContained 4).mp bad
   let v : Fin 4 → B := fun i => f (copy i)
   have adj (i j : Fin 4) (h : i ≠ j) : G.Adj (v i) (v j) :=
     f.map_adj (copy.toHom.map_adj h)
@@ -63,7 +63,7 @@ private theorem freeOfHom {A B : Type*} {H : SimpleGraph A} {G : SimpleGraph B}
   have inj : Function.Injective v := fun i j eq => by
     by_contra ne
     exact (adj i j ne).ne eq
-  exact (cliqueFree_iff.mp free).false (g.toCopy inj)
+  exact (not_cliqueFree_iff_top_isContained 4).mpr ⟨g.toCopy inj⟩ free
 
 /-- An arbitrary host realization induces an orientation and a homomorphism
 of the generated quotient into the host. This preserves the absence of K₄. -/
@@ -71,7 +71,8 @@ theorem orientationOfRealization (given : Realizable T) : ∃ o : Bits T, GoodOr
   classical
   obtain ⟨n,G,free,e,realize⟩ := given
   have rep (a : X) : ∃ u v : Fin n, (e a : Sym2 _) = s(u,v) :=
-    Sym2.inductionOn (e a : Sym2 _) (fun x y => ⟨x,y,rfl⟩)
+    (show ∀ q : Sym2 (Fin n), ∃ x y : Fin n, q = s(x,y) from
+      fun q => Sym2.inductionOn q (fun x y => ⟨x,y,rfl⟩)) (e a)
   choose u v display using rep
   let f (p : X × Bool) := if p.2 then v p.1 else u p.1
   choose x y z A B C using fun t : Triple T => realize _ _ _ t.property
@@ -102,7 +103,7 @@ Each class of the quotient is an actual host vertex. -/
 theorem realizationOfOrientation [Finite X] {o : Bits T} (good : GoodOrientation T o) :
     Realizable T := by
   classical
-  letI := Fintype.ofFinite (Vertex T o)
+  let _ := Fintype.ofFinite (Vertex T o)
   let toFin := Fintype.equivFin (Vertex T o)
   let G := (graph T o).comap toFin.symm
   have free : G.CliqueFree 4 :=
@@ -142,7 +143,7 @@ theorem finiteRealizabilityIff [Finite X] :
 theorem vertexBound [Fintype X] (o : Bits T) :
     Nat.card (Vertex T o) ≤ 2 * Fintype.card X := by
   classical
-  letI := Fintype.ofFinite (Vertex T o)
+  let _ := Fintype.ofFinite (Vertex T o)
   have onto : Function.Surjective (Quotient.mk (generated T o)) := by
     intro q
     refine Quotient.inductionOn q (fun p => ?_)
