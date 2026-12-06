@@ -8,6 +8,7 @@ import shutil
 import tarfile
 import zipfile
 
+from priority_evidence import SOURCE as PRIORITY_SOURCE, check_root
 from make_zero_transport import CORE_SHA256, git_blob
 from stage_registered import digest, graph, put
 
@@ -59,29 +60,45 @@ def digest_lines(data):
 def inspect_archive(root, spec, cache_root, profile):
     kind = spec["kind"]
     pinned = KNOWN.get(kind)
-    if pinned is None and kind != "reflection":
+    if pinned is None and kind not in {"reflection", "priority"}:
         raise ValueError("Unknown boundary archive kind")
     identity = (spec["artifact_id"], spec["sha256"], spec["source_commit"])
     if pinned is not None and identity != pinned:
         raise ValueError("Archive does not match the original native receipt")
     if kind == "reflection" and spec["source_commit"] != "23307f8a60e05ceb8b28e91917fa3fc503b493ca":
         raise ValueError("The 110-root matrix has a different renderer pin")
+    if kind == "priority" and spec["source_commit"] != PRIORITY_SOURCE:
+        raise ValueError("Unknown priority root source revision")
     archive_path = Path(spec["zip"])
     if file_digest(archive_path) != spec["sha256"]:
         raise ValueError("Published artifact digest mismatch")
     record = {"kind": kind, "artifact_id": spec["artifact_id"], "sha256": spec["sha256"],
               "source_commit": spec["source_commit"], "sources": {}, "cached_oleans": {}}
-    is_reflected = kind in {"pilot", "reflection"}
+    is_reflected = kind in {"pilot", "reflection", "priority"}
     cached = cache_root / str(spec["artifact_id"]) if cache_root and is_reflected else None
     with zipfile.ZipFile(archive_path) as archive:
-        if archive.read("source-commit").decode().strip() != spec["source_commit"]:
-            raise ValueError("Source commit in the native archive does not match")
-        lean = archive.read("lean-version.txt").decode()
-        if "version 4.33.1," not in lean or LEAN_COMMIT not in lean:
-            raise ValueError("Unexpected Lean release " + lean)
-        hashes = digest_lines(archive.read("files.sha256" if is_reflected else "source.sha256"))
+        if kind == "priority":
+            receipt = json.loads(archive.read("receipt.json"))
+            row, hashes = check_root(receipt)
+            lean = receipt["lean_version"]
+            trees = json.loads(archive.read("trees.json").decode("utf-8-sig"))
+            if trees != [receipt["source_manifest"]["priority_root"]]:
+                raise ValueError("Priority archive and compiled tree inventory differ")
+            ids = {row["root"]}
+            expected = profile[row["root"]]
+            if (trees[0]["nodes"], trees[0]["terminal"]) != (expected["actual"], expected["terminal"]):
+                raise ValueError("Priority tree differs from the full frontier profile")
+            record.update(roots=[row["root"]], axiom_reports={row["root"]: row["axioms"]},
+                          trees=trees, native_run=row["run"])
+        else:
+            if archive.read("source-commit").decode().strip() != spec["source_commit"]:
+                raise ValueError("Source commit in the native archive does not match")
+            lean = archive.read("lean-version.txt").decode()
+            if "version 4.33.1," not in lean or LEAN_COMMIT not in lean:
+                raise ValueError("Unexpected Lean release " + lean)
+            hashes = digest_lines(archive.read("files.sha256" if is_reflected else "source.sha256"))
         record["lean_version"] = lean.strip()
-        if is_reflected:
+        if kind in {"pilot", "reflection"}:
             if archive.read("exit").strip() != b"0":
                 raise ValueError("Reflection archive has no successful native exit")
             trees = json.loads(archive.read("trees.json"))
@@ -111,7 +128,7 @@ def inspect_archive(root, spec, cache_root, profile):
                     if reports[row["root"]] != sorted(row["axioms"]):
                         raise ValueError("Actual and recorded axiom audits differ")
             record.update(roots=sorted(ids), axiom_reports=reports, trees=trees)
-        else:
+        elif not is_reflected:
             inventory = json.loads(archive.read("complete-inventory.json"))
             label, theorem = (("SmallFrontier", "supplySmallCuts") if kind == "small"
                               else ("AdaptiveFrontier", "provedAdaptiveCuts"))

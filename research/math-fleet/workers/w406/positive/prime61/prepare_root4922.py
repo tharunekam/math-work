@@ -5,6 +5,10 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "integration"))
+from priority_evidence import check_root
 
 SOURCE_PIN = "23307f8a60e05ceb8b28e91917fa3fc503b493ca"
 SOURCE_ROOT = "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development"
@@ -43,7 +47,7 @@ def body(text):
     ).strip() + "\n"
 
 
-def build(repo, native, results, output):
+def read_matrix_evidence(results):
     if (results / "source-commit").read_text().strip() != SOURCE_PIN:
         raise ValueError("native source revision mismatch")
     verified = json.loads((results / "verified-roots.json").read_text())
@@ -60,6 +64,16 @@ def build(repo, native, results, output):
     for line in (results / "files.sha256").read_text().splitlines():
         digest, path = line.split(maxsplit=1)
         hashes[path.removeprefix("native/")] = digest
+
+    return rows[0], hashes
+
+
+def build(repo, native, results, output):
+    priority = (results / "receipt.json").is_file()
+    if priority:
+        row, hashes = check_root(json.loads((results / "receipt.json").read_text()))
+    else:
+        row, hashes = read_matrix_evidence(results)
 
     def checked(path):
         data = (native / path).read_bytes()
@@ -87,7 +101,7 @@ def build(repo, native, results, output):
         name = path.relative_to(native).as_posix()
         pieces.append(body(checked(name)))
         source_inventory.append({"path": name, "sha256": hashes[name]})
-        if (results / "logs" / (path.stem + ".exit")).read_text().strip() != "0":
+        if not priority and (results / "logs" / (path.stem + ".exit")).read_text().strip() != "0":
             raise ValueError("a boundary module did not compile")
     if not pieces:
         raise ValueError("missing native boundary modules")
@@ -119,7 +133,7 @@ def build(repo, native, results, output):
     manifest = {
         "status": "ASSEMBLED_FOR_STOCK_CHECK", "target": TARGET,
         "source_commit": SOURCE_PIN, "original_blobs": ORIGINAL_BLOBS,
-        "native_boundary": rows[0], "native_sources": source_inventory,
+        "native_boundary": row, "native_sources": source_inventory,
         "target_bytes": len(data), "target_sha256": sha256(data),
         "target_git_blob": hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest(),
         "remaining_verification": "Canonical stock compilation and final OMA.solution axiom audit.",
