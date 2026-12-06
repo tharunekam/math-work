@@ -38,6 +38,8 @@ private def layoutOf (p : List ℕ) : Layout :=
   let index (a b c : ℕ) := edgeIndex p[a]! p[b]! p[c]!
   ⟨index 0 1 2, index 0 1 3, index 0 2 3, index 1 2 3, index 0 1 4, index 0 2 4, index 0 3 4, index 1 2 4, index 1 3 4, index 2 3 4, index 0 1 5, index 0 2 5, index 0 3 5, index 1 2 5, index 1 3 5, index 2 3 5⟩
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 0 in
 /-- Triple-index projections for the insertion-ordered permutations. The
 kernel checks this table against the original edge lookup before any use. -/
 private def layouts : List Layout := [
