@@ -1,0 +1,70 @@
+{
+  "id": 47641934673,
+  "head": "5534b29ba73c661df02d63aa13e9ea7f012a61f7",
+  "status": "in_progress",
+  "conclusion": null,
+  "jobs": [
+    {
+      "id": 146058039387,
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        [
+          "Set up job",
+          "success",
+          "2026-12-06T13:32:28Z"
+        ],
+        [
+          "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "success",
+          "2026-12-06T13:32:31Z"
+        ],
+        [
+          "Install the pinned Lean release",
+          "success",
+          "2026-12-06T13:32:41Z"
+        ],
+        [
+          "Reconstruct all 51 exact certificate sources",
+          "success",
+          "2026-12-06T13:32:41Z"
+        ],
+        [
+          "Check soundness and the three initial complete families",
+          "success",
+          "2026-12-06T13:33:39Z"
+        ],
+        [
+          "Compile every family and combine the full finite law",
+          "failure",
+          "2026-12-06T13:51:25Z"
+        ],
+        [
+          "Preserve original sources, kernel output and axiom audits",
+          "skipped",
+          "2026-12-06T13:51:25Z"
+        ],
+        [
+          "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "skipped",
+          "2026-12-06T13:51:26Z"
+        ],
+        [
+          "Complete job",
+          null,
+          null
+        ]
+      ]
+    }
+  ],
+  "artifacts": [],
+  "recorded_at": "2026-12-06T14:10:03Z",
+  "scope": "The immutable Linux run passed exact reconstruction of 51 source files and the soundness preflight. Its full family step reported failure, artifact upload was skipped, and the job was still finalizing with no retrievable original log. The complete 169/20 result remains unverified.",
+  "remedy": "Native Windows stock Lean 4.33.1 setup matching successful 29-cell run 47641934634. Source reconstruction and each ground/reflection audit are retained. Preflight is independently archived before attempting all families.",
+  "certificate": {
+    "families": 50,
+    "ground_terminals": 1711092,
+    "ground_fragments": 3460
+  },
+  "sources_manifest_sha256": "08b00b823e0ecd64e9b2b7b11adac17ef8e480e7d8663e3f88671eb8dae64868"
+}

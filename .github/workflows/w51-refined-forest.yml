@@ -13,51 +13,72 @@ permissions:
   contents: read
 concurrency:
   group: w51-refined-forest
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
-    runs-on: ubuntu-26.04
+    runs-on: windows-latest
     timeout-minutes: 360
     env:
       PYTHONUTF8: '1'
       FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
-      LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      LEAN_RELEASE_SHA256: c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
     steps:
+      - name: Preserve exact source bytes
+        shell: pwsh
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
-      - name: Install the pinned Lean release
-        shell: bash
+      - name: Install the pinned native stock compiler
+        shell: pwsh
         run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          mkdir -p spatial-results
-          archive="$RUNNER_TEMP/lean.tar.zst"
-          curl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
-          printf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$archive" | sha256sum --check --strict | tee spatial-results/release-check.txt
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"
-          rm "$archive"
-          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          if ((git rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw "Unexpected source revision" }
+          New-Item -ItemType Directory -Force spatial-results | Out-Null
+          $archive = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($digest -ne $env:LEAN_RELEASE_SHA256) { throw "Unexpected release digest" }
+          $digest | Out-File spatial-results/release.sha256 -Encoding ascii
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item $archive
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows/bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native/lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Reconstruct all 51 exact certificate sources
         shell: bash
         run: |
           set -euo pipefail
           trees="$FOLDER/../research/black-shield"
           node "$trees/make_refined_banks.mjs" "$FOLDER/seven-history/W51RefinedPairPotential.lean" "$FOLDER/seven-history/W51BlackPairDelay.lean" "$FOLDER/seven-history" > spatial-results/forest-stats.json
-          python3 -I "$trees/check_refined_sources.py" "$trees/refined-bank-manifest.json" "$FOLDER/seven-history" spatial-results/forest-stats.json
+          python -I "$trees/check_refined_sources.py" "$trees/refined-bank-manifest.json" "$FOLDER/seven-history" spatial-results/forest-stats.json
       - name: Check soundness and the three initial complete families
         shell: bash
         run: |
           set -euo pipefail
-          python3 -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/preflight W51RefinedPrefix
+          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/preflight W51RefinedPrefix
+      - name: Archive verified soundness prerequisites before the full family check
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-refined-preflight-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            spatial-results/preflight/
+            spatial-results/forest-stats.json
+            spatial-results/release.sha256
+          if-no-files-found: error
+          retention-days: 30
       - name: Compile every family and combine the full finite law
         shell: bash
         run: |
           set -euo pipefail
-          python3 -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/complete W51RefinedComplete
+          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/complete W51RefinedComplete
       - name: Preserve original sources, kernel output and axiom audits
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
