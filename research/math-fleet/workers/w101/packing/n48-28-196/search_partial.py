@@ -91,23 +91,58 @@ def controls():
                 duplicate_rejection=True, complete_cover_requirement=True)
 
 
+def normalize_corners(pieces, side):
+    """Choose a square symmetry satisfying the solver's corner constraints."""
+    for transpose in (False, True):
+        for flip_x in (False, True):
+            for flip_y in (False, True):
+                transformed = []
+                for piece in pieces:
+                    x, y, width, height = (piece[key] for key in ("x", "y", "width", "height"))
+                    if transpose:
+                        x, y, width, height = y, x, height, width
+                    if flip_x:
+                        x = side - x - width
+                    if flip_y:
+                        y = side - y - height
+                    transformed.append(dict(piece, board=0, x=x, y=y, width=width, height=height))
+                corners = [p for p in transformed
+                           if p["x"] in (0, side - p["width"])
+                           and p["y"] in (0, side - p["height"])]
+                if not corners:
+                    return transformed
+                largest = max(corners, key=lambda piece: piece["k"])
+                if largest["x"] == largest["y"] == 0 and largest["width"] <= largest["height"]:
+                    return transformed
+    raise ValueError("Square normalization failed for a valid packing")
+
+
+def hint_placements(model, coordinates, options, pieces, partial):
+    selected = {p["k"]: p for p in pieces}
+    for k, (x, y) in coordinates.items():
+        if k in selected:
+            model.add_hint(x, selected[k]["x"])
+            model.add_hint(y, selected[k]["y"])
+        elif partial:
+            model.add_hint(x, 0)
+            model.add_hint(y, 0)
+    for (k, board, width, height), active in options.items():
+        piece = selected.get(k)
+        if piece is not None:
+            matches = (board, width, height) == (piece["board"], piece["width"], piece["height"])
+            model.add_hint(active, int(matches))
+        elif partial:
+            model.add_hint(active, 0)
+
+
 def run_phase(tiles, first, args, report, partial):
     phase = "maximize_covered_area" if partial else "complete_with_hints"
     model, coordinates, options = make_model(tiles, [196], True, allow_partial=partial)
-    if not partial:
-        hints = report.get("best", {}).get("pieces", [])
-        verify(tiles, [196], hints, allow_partial=True)
-        for piece in hints:
-            k = piece["k"]
-            x, y = coordinates[k]
-            model.add_hint(x, piece["x"])
-            model.add_hint(y, piece["y"])
-            for (tile, board, width, height), active in options.items():
-                if tile == k:
-                    selected = (board, width, height) == (
-                        piece["board"], piece["width"], piece["height"]
-                    )
-                    model.add_hint(active, int(selected))
+    hints = report.get("best", {}).get("pieces", [])
+    cells = verify(tiles, [196], hints, allow_partial=True)
+    hint_placements(model, coordinates, options, hints, partial)
+    if partial and cells:
+        model.add(sum(k * (k + 1) * active for (k, _, _, _), active in options.items()) >= cells)
     error = model.validate()
     if error:
         raise ValueError(error)
@@ -163,9 +198,27 @@ def main():
     report = dict(N=48, sides=[28, 196], case=args.case,
                   first_square_mask=case["first_square"]["mask"],
                   controls=controls(), phases=[], improvements=[])
+    seed_file = HERE / "ejection-1500.json"
+    if seed_file.exists():
+        seed = json.loads(seed_file.read_text())["results"][args.case]
+        if seed["tiles"] != tiles or seed["first_mask"] != report["first_square_mask"]:
+            raise ValueError("Seed coordinates belong to a different fixed partition")
+        normalized = normalize_corners(seed["pieces"], 196)
+        cells = verify(tiles, [196], normalized, allow_partial=True)
+        if cells != seed["area"]:
+            raise ValueError("The seed placement's reported area differs from its verified cells")
+        report["best"] = dict(cells_verified=cells, placed_tiles=len(normalized),
+                              missing_tiles=seed["missing"], pieces=normalized,
+                              phase="verified_geometric_seed", complete=False)
+        report["seed_receipt"] = "809db875d7eaa4d97f6acf4e88705950f3e7ec28"
     save(args.output, report)
     status, complete = run_phase(tiles, first, args, report, partial=True)
+    if status == cp_model.INFEASIBLE and "seed_receipt" in report:
+        raise RuntimeError("The optional model rejected a verified geometric seed")
     if status == cp_model.OPTIMAL and not complete:
+        complete_score = 196 * 196 * (len(tiles) + 1) + len(tiles)
+        if report["phases"][-1]["objective_bound"] >= complete_score:
+            raise RuntimeError("Optimal result lacks a validated full witness or strict upper bound")
         report["computationally_excluded_fixed_partition"] = True
     elif not complete:
         run_phase(tiles, first, args, report, partial=False)
