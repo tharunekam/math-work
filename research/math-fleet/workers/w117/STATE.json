@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-06T10:51:08Z",
+  "timestamp": "2026-12-06T11:19:28Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -254,7 +254,7 @@
         }
       }
     },
-    "status_note": "V8 candidate union 680 including six exact independently replayed initial-case archives. Existing ownership recovery, parent assembly and archive reconciliation remain outstanding. No root proof.",
+    "status_note": "V8 candidate union remains 680. New standalone unconditional initial-case proof extension committed (1258 lifted plus one propagation step), independently replayed twice; four final assumption supports reduced. No whole H4 proof or kernel verdict.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -520,6 +520,38 @@
       "original_and_sparse_RUP_replayed": true,
       "kernel_verdict": null,
       "scope": "Six existing initial-case archives independently decoded and replayed against exact original CNF; distinct signed guards outside V7. No duplicate solver, not a global count or root proof. Foreground generation hit a tool cap; reproducible generator and disjoint six-shard ordinary Lean workflow committed."
+    },
+    "initial_lift_combined": {
+      "source_pin": "b4adb0c296546c1d96399726e9826862cc8e4dac",
+      "manifest_commit": "8717305cf2ce214279e93188ea1da8f8ab7f334f",
+      "manifest": "verification/initial-lift-combined/manifest.json",
+      "seed_steps": 522,
+      "initial_lifted_steps": 1258,
+      "extra_propagation_steps": 1,
+      "standalone_total_steps": 1781,
+      "standalone_baseline": 487,
+      "standalone_final_coverage": 494,
+      "additional_standalone_ids": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        30
+      ],
+      "additional_outside_v8": [],
+      "candidate_union": 680,
+      "remaining_outside_composition": 1511,
+      "reduced_support_ids": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "all_rows_replayed_twice": true,
+      "kernel_verdict": null,
+      "scope": "Dependency-specific discharge of all six previously replayed initial case assumptions. New unconditional RUP tape independently replayed against the exact original CNF, with explicit hints and source blobs. All seven new standalone closures already belong to V8; no increase in candidate union. Full cross-tape computation hit execution timeout without a result or commit. Existing recovery and verification jobs remain queued at latest observed check."
     }
   },
   "last_verified_canonical_reduction": {
