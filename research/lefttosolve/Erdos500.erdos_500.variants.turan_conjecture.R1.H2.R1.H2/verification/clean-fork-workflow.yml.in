@@ -60,8 +60,6 @@ jobs:
           path: formal
           persist-credentials: false
       - name: Bind the published fork commit to the upstream parent and worker proof
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p results
@@ -82,13 +80,26 @@ jobs:
           read -r live_ref live_name < results/current-main.tsv
           [[ "$live_ref" =~ ^[0-9a-f]{40}$ ]]
           test "$live_name" = refs/heads/main
-          if test "$live_ref" != "$CHECKER_REF"; then
-            gh api -X GET "repos/lefttosolve2/open-math-agents/compare/$CHECKER_REF...$live_ref" \
-              -f per_page=1 --jq '{base:.base_commit.sha,merge_base:.merge_base_commit.sha,status:.status}' \
-              > results/base-ancestry.json
-            jq -e --arg base "$CHECKER_REF" \
-              '.base == $base and .merge_base == $base and .status == "ahead"' results/base-ancestry.json
-          fi
+          history="$RUNNER_TEMP/w390-canonical-history.git"
+          git init --quiet --bare "$history"
+          upstream=https://github.com/lefttosolve2/open-math-agents.git
+          depth=128
+          while true; do
+            git -C "$history" fetch --quiet --no-tags --filter=tree:0 --depth="$depth" "$upstream" "$live_ref"
+            test "$(git -C "$history" rev-parse FETCH_HEAD)" = "$live_ref"
+            if git -C "$history" cat-file -e "$CHECKER_REF^{commit}" 2>/dev/null &&
+                git -C "$history" merge-base --is-ancestor "$CHECKER_REF" "$live_ref"; then
+              break
+            fi
+            if test "$(git -C "$history" rev-parse --is-shallow-repository)" = false; then
+              echo "The pinned checker base is absent from the full ancestry of the observed upstream main." >&2
+              exit 1
+            fi
+            depth=$((depth * 4))
+          done
+          jq -n --arg base "$CHECKER_REF" --arg tip "$live_ref" --argjson depth "$depth" \
+            '{base:$base, upstream_main:$tip, verified_by:"git merge-base --is-ancestor", fetch_depth:$depth}' \
+            > results/base-ancestry.json
           git -C checker ls-tree -z "$CHECKER_REF" -- "$ITEM" tools/step-disproofs-enabled \
             > results/occupied-base-slots.bin
           test ! -s results/occupied-base-slots.bin
