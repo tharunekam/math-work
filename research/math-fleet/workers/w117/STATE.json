@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-06T17:26:00Z",
+  "timestamp": "2026-12-06T19:19:33Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -199,16 +199,18 @@
   },
   "original_solver_state": "Prior W02 checkpoint has 352 outstanding outer-276 obligations and two open outer cubes in one frozen cover, plus 53 pending cubes in the independent search frontier.",
   "canonical_ownership": {
-    "registry_commit": "500b6f045e28fe445508ae39758a7c7353643e9f",
-    "registry_blob": "ab2443685ab1362a8757a640ba2876b863448ac6",
-    "generation": 6,
-    "expires_at": "2026-12-06T14:09:43.067058Z",
-    "run_id": "green17-h4-cont-3a5d",
+    "registry_commit": "ee60d1a6d8198ada3742186c9c719b730a412161",
+    "registry_blob": "afd2ebb9bee7d40a12a5be6bd5872939aa4968a9",
     "checkpoint": {
-      "commit": "281927920f334adb345f8658e50bd4fba9312824",
-      "path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/archive-next-kernels/standalone-01-propagation.json"
+      "commit": "7956ea0b67f21b6cc056fe07d5822eba90d96cf8",
+      "path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/v10-kernels/replay-manifest.json"
     },
-    "status_note": "Live agent-operations CONTROL revision 3434, commit 004c1825f9f6f7b46a8130a20d626d212d60dfbd, blob 0d1b4f5a189718c6d47bd857243ac06ff58fbd1c confirms generation 6 expired 2026-12-06T14:09:43.067058Z; existing original-planner checkpoint job 146103590107 remains queued. No competing recovery."
+    "expires_at": "2026-12-06T19:09:58.473726Z",
+    "generation": 7,
+    "opened_at": "2026-12-03T23:06:09Z",
+    "phase": "work",
+    "run_id": "green17-h4-cont-3a5d",
+    "status_note": "Generation 7 reclaim and heartbeat genuinely succeeded in 47656363215/job/146103590107. Latest registry entry read directly. Guarded original-planner renewal with new checkpoint is queued in 47691704853; no predicted renewal."
   },
   "current_scope": "Finish the concrete 2,191-terminal historical partition, reuse the 488 frozen cases inside that partition, and close the exact canonical H4 target.",
   "subtasks": {
@@ -254,7 +256,7 @@
         }
       }
     },
-    "status_note": "V14 archived 27 cases durably discharged to 5063 standalone original-CNF rows (132907 hints), 16 shorter supports. V15 combines 88 source-bound final archive blockers, 36 sparse helpers, and 430 independently replayed direct clauses; 5600 distinct lookahead probes over 100 guards not in prior probe cohorts yielded no new helper or closure. InitialCase27 independently ordinary Lean accepted; exact signed order agrees with historical guard 27, disjoint from V2 and terminal 1846. New composition source has numerical union 531, remaining 1660, ordinary kernel acceptance pending. Candidate union across all numerical sources remains 767, residual 1424.",
+    "status_note": "Actual ordinary Lean acceptance of InitialCase25, InitialCase26 and all five V10 helper groups. Exact component-supported terminal union 533. Propagation over 1658 complementary guards yielded 48 exclusions already in numerical candidate union 767; 47 strictly original-only, last (1839) discharged all helper and direct-clause dependencies into original-CNF RUP. All 48 new compact proofs replayed independently and source materialized. Candidate exact composition 581, remaining 1610, pending ordinary Lean. Global numerical candidate union remains 767, not additive with pinned 938 inventory. Original depth9/12 and initial conversion search jobs complete; no duplicate SAT search.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -556,7 +558,7 @@
       "generator_commit": "78dcca2e14abf6d02d9127b50b925b3e0046f086",
       "workflow_commit": "eefff8e2df204f4b5f926b901fef23391cb6e2b2",
       "workflow_run": 47641011660,
-      "workflow_status": "Generation success; shard 3 completed success; shard 0 in progress; other four queued. InitialCase27 ordinary Lean accepted, receipt self-published.",
+      "workflow_status": "Observed final run 47641011660: generation success, shards 1,2,3 success (cases 25,26,27); shards 0,4,5 failure, no acceptance for those. Source-bound 25/26 receipt audit committed.",
       "new_ids": [
         22,
         23,
@@ -622,6 +624,15 @@
         "receipt": "verification/initial-case-kernels/InitialCase27.receipt",
         "receipt_blob": "5345a04f74690804a3fd0991bf653a99aa94affa",
         "kernel_job": 146100924088
+      },
+      "accepted_cases_25_26": {
+        "commit": "0a3c7c4cd41e77be2f5ad652b76e53fba2396c68",
+        "path": "verification/composition/accepted-union-533.json",
+        "jobs": [
+          146100924191,
+          146100924193
+        ],
+        "kernel_verdict": "ordinary Lean 4.33.1 exit 0 standard axioms only"
       }
     },
     "initial_lift_combined": {
@@ -755,9 +766,15 @@
         "original_and_sparse_independent_replay": true,
         "kernel_workflow_commit": "01e2607ad97b52055ea6e521e31c2f9be8f191a3",
         "kernel_run": 47656363215,
-        "kernel_status": "queued",
-        "kernel_verdict": null,
-        "scope": "Generalized helper exclusions, not historical exact guards; proof sources generated and replayed independently in compact original-only representation."
+        "kernel_status": "completed success, all five module receipts present",
+        "kernel_verdict": "ordinary Lean 4.33.1 exit 0, all five source-bound standard-axiom receipts",
+        "scope": "Generalized helper exclusions, not historical exact guards; proof sources generated and replayed independently in compact original-only representation.",
+        "receipt_audit": {
+          "commit": "22fdb3b6e1c77cb0a42b0fd045a43fa2c645321f",
+          "path": "verification/v10-kernels/accepted-receipt-audit.json",
+          "run": 47656363215,
+          "job": 146103590422
+        }
       }
     },
     "v11_archive_discharge": {
@@ -935,7 +952,53 @@
       "scope": "Exact signed-list (not merely set) binding for two separately ordinary-Lean accepted modules plus prior V2 numerical union of accepted component groups; new composition source not yet kernel checked. No global inventory claim.",
       "workflow_commit": "195d136283ca0cabf8cc1ee439b934d7e14fb896",
       "workflow_run": 47679336639,
-      "workflow_status": "Queued on push, no new composition verdict; checks two source hashes and standard-only axioms, publishes receipt non-force."
+      "workflow_status": "Still queued at last observed check. Audit of workflow source found SHA256 postcheck writes HistoricalComposedV2 hashes rather than final HistoricalComposedAccepted531 hashes; do not use that receipt alone to establish final-source identity. No duplicate retry while pending."
+    },
+    "v16_compact_composition": {
+      "accepted_component_union": 533,
+      "accepted_component_audit": "0a3c7c4cd41e77be2f5ad652b76e53fba2396c68",
+      "helper_acceptance_audit": "22fdb3b6e1c77cb0a42b0fd045a43fa2c645321f",
+      "helper_count": 35,
+      "helper_subset_matches": 0,
+      "propagation_commit": "6b655f00aa23c5089d2c499844120685e4247439",
+      "propagation_tested": 1658,
+      "propagation_exclusions": 48,
+      "conditional_hints": 7189,
+      "strict_original_only": 47,
+      "unit_manifest": "14cf7fc0a01aac48e6fa23229b821e79452cd81e",
+      "unit_manifest_path": "verification/v16-unit-kernels/replay-manifest.json",
+      "unit_original_hints": 7064,
+      "unit_sliced_hints": 1627,
+      "unit_original_guard_literals": 2164,
+      "unit_sliced_guard_literals": 981,
+      "terminal1839_discharge": {
+        "commit": "82e7a72a99e189dee04628f1b79d8fccd1f442bd",
+        "original_steps": 4,
+        "original_hints": 179,
+        "sparse_steps": 5,
+        "sparse_hints": 233,
+        "original_origins": 149,
+        "source": "527d6e8a376a98a8d3d61acd8ce3064a2512b373"
+      },
+      "assembly_source": "a8fac3262dbe28ad37b28f7c3a2b16ebbfd920ed",
+      "composition_source": "e5b63d4e249d30cd4b28c6aa483180a820c86d13",
+      "exact_union_audit": "1d000725d64d679c484b08ac10bc70132b25e65f",
+      "candidate_composition": 581,
+      "remaining_in_composition": 1610,
+      "broader_candidate_union": 767,
+      "broader_remaining": 1424,
+      "kernel_workflow_commit": "8fba442847c0dbd7a9da8f6243fa335693e21e9e",
+      "kernel_run": 47691704853,
+      "kernel_status": "queued; checks 48 compact modules and their assembly, not pending 531 or new 581 composition theorem",
+      "kernel_verdict": null,
+      "root_proved": false
+    },
+    "historical_search_status": {
+      "depth9_12_run": 47501905923,
+      "all_eight_jobs": "completed success",
+      "initial_conversion_run": 47503063557,
+      "all_four_jobs": "completed success",
+      "scope": "Observed job status only, not a claim that all target guards were proved."
     }
   },
   "last_verified_canonical_reduction": {
