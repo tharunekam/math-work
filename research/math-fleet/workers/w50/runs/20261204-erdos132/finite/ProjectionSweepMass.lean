@@ -44,6 +44,10 @@ def prefixMass (d : Nat → Nat) : Nat → Nat
   | 0 => 0
   | k+1 => prefixMass d k+d k
 
+@[simp] theorem prefixMass_zero (d : Nat → Nat) : prefixMass d 0=0 := rfl
+
+@[simp] theorem prefixMass_succ (d : Nat → Nat) (k : Nat) : prefixMass d (k+1)=prefixMass d k+d k := rfl
+
 /-- Each move of depth d transports d sites from each side, hence at most 2d
 in total. A reversed final order changes the side of every site. -/
 theorem reversal_mass {α : Type u} (order : Nat → α → Bool) (xs : List α)

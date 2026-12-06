@@ -4,7 +4,7 @@ import ProjectionSweepPacking
 namespace Erdos132.ProjectionSweepCut
 
 open Finset
-open Erdos132.ProjectionSweep (prefixMass mass_le_event_count)
+open Erdos132.ProjectionSweep (prefixMass prefixMass_zero prefixMass_succ mass_le_event_count)
 open scoped Classical
 
 theorem leftSites_card {n : ℕ} {α : Type*} (P : Fin n ≃ α) {m : ℕ} (inside : m < n) :
@@ -38,9 +38,10 @@ theorem cut_mass {n : ℕ} {α : Type*} (P : ℕ → Fin n ≃ α) {m : ℕ} (in
   classical
   have bound (k : ℕ) : (exits (P 0) (P k) m).card ≤ prefixMass (transition P m) k := by
     induction k with
-    | zero => simp [exits,prefixMass]
+    | zero => simp [exits,prefixMass_zero,prefixMass_succ]
     | succ k ih =>
       have next := exits_triangle (P 0) (P k) (P (k+1)) m
+      rw [prefixMass_succ]
       exact next.trans (Nat.add_le_add_right ih _)
   have all : exits (P 0) (P D) m=leftSites (P 0) m := by
     ext x

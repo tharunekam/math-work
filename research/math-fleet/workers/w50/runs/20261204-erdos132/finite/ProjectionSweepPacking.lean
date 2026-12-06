@@ -16,22 +16,22 @@ theorem mass_le_event_count (D : Nat) (d : Nat → Nat)
       prefixMass d k=0 ∨ (∃ i, i<k ∧ 0<d i ∧ prefixMass d k=d i) ∨
         (∃ i, i<k ∧ 0<d i ∧ prefixMass d k≤i) := by
     induction k with
-    | zero => exact Or.inl rfl
+    | zero => exact Or.inl (prefixMass_zero d)
     | succ k ih =>
       have before := ih (by omega)
       by_cases empty : d k=0
-      · have eq : prefixMass d (k+1)=prefixMass d k := by simp [prefixMass,empty]
+      · have eq : prefixMass d (k+1)=prefixMass d k := by simp [prefixMass_zero,prefixMass_succ,empty]
         rcases before with no|⟨i,hi,pos,eqi⟩|⟨i,hi,pos,small⟩
         · exact Or.inl (eq.trans no)
         · exact Or.inr (Or.inl ⟨i,by omega,pos,eq.trans eqi⟩)
         · exact Or.inr (Or.inr ⟨i,by omega,pos,eq.symm ▸ small⟩)
       · have positive : 0<d k := by omega
         rcases before with no|⟨i,hi,pos,eqi⟩|⟨i,hi,pos,small⟩
-        · exact Or.inr (Or.inl ⟨k,by omega,positive,by simp [prefixMass,no]⟩)
+        · exact Or.inr (Or.inl ⟨k,by omega,positive,by simp [prefixMass_zero,prefixMass_succ,no]⟩)
         · have sep := apart i k hi (by omega) pos positive
-          exact Or.inr (Or.inr ⟨k,by omega,positive,by simp only [prefixMass]; omega⟩)
+          exact Or.inr (Or.inr ⟨k,by omega,positive,by simp only [prefixMass_zero,prefixMass_succ]; omega⟩)
         · have sep := apart i k hi (by omega) pos positive
-          exact Or.inr (Or.inr ⟨k,by omega,positive,by simp only [prefixMass]; omega⟩)
+          exact Or.inr (Or.inr ⟨k,by omega,positive,by simp only [prefixMass_zero,prefixMass_succ]; omega⟩)
   rcases scan D (by omega) with no|⟨i,hi,_,eq⟩|⟨i,hi,_,small⟩
   · omega
   · rw [eq]
