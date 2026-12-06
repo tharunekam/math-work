@@ -368,3 +368,12 @@ Both finite common-axis inputs now have independently checked DIMACS/RUP certifi
 A separately written checker regenerated the full cube encoding using direct coordinate-bit edge indexing and checked every RUP hint. All 610 Q4 hints and 48,873 Q5 hints passed. Deliberately corrupted inputs were rejected. The exact audit is `receipts/20261206T0123Z-common-axis-rup.json`. The producer source also checks encoding equivalence for every Q2 and Q3 edge assignment.
 
 Lean formalization of the finite semantic bridge and kernel replay is in progress. All certificates are stored as immutable source/data with exact hashes. The root remains unverified with one sorry.
+
+
+## 2026-12-06 01:34 UTC · Finite geometric kernel stage
+
+The two finite exclusions now have a generic Lean satisfying-extension proof and actual SimpleGraph readback. The separate certificate module derives the normalized Q4 and Q5 geometric exclusions from the standard-library RUP checker. An independent parse of every Lean action reconstructed the exact previously checked proof files, including all 5,231 Q5 actions.
+
+The focused three-module stage is `b39de8b01a95e4c3718fa23bca14cbaafc792097` on `verify/w58-incidence-kernel-20261206`. Run [47593689322](https://github.com/tharunekam/math-work/actions/runs/47593689322) is queued. The checker reuses the exact source-pinned native harness and records failed prerequisites before classifying dependent modules. The complete stage audit is `receipts/20261206T0134Z-incidence-kernel-stage.json`.
+
+Actual Lean elaboration and axiom receipts remain pending. The all-dimensional reduction remains a written mathematical proof, and the exact root retains one sorry.

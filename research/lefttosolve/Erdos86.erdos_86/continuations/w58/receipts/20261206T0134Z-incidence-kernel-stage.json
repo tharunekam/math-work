@@ -1,0 +1,76 @@
+{
+  "observed_at": "2026-12-06T01:34:22Z",
+  "problem": "Erdos86.erdos_86",
+  "root_verified": false,
+  "root_sorry_count": 1,
+  "verification": {
+    "branch": "verify/w58-incidence-kernel-20261206",
+    "commit": "b39de8b01a95e4c3718fa23bca14cbaafc792097",
+    "parent": "ca12937d20378d39ddd1b3253c5c39279bda4e21",
+    "tree": "6446e1fd5336c1d0e4afdb086070381d1e0518d3",
+    "files": [
+      [
+        "research/math-fleet/workers/w58/certificates/no_two_disjoint/NoTwoIncidenceCNF.lean",
+        "eb5d53f68adf56d3cbb5564794449721e04b465f"
+      ],
+      [
+        "research/math-fleet/workers/w58/certificates/no_two_disjoint/NoTwoDisjointCertificate.lean",
+        "9cb48f2df37564665cceb093dd7c99876134bfd3"
+      ],
+      [
+        "research/math-fleet/workers/w58/verification_inputs/no_two_kernel.py",
+        "df2048029292df0907f2bf2cdef17de58ef98a88"
+      ],
+      [
+        ".github/workflows/w58-incidence-kernel.yml",
+        "2f7086524a58a4718d9f4d25df49322fa78360ba"
+      ]
+    ],
+    "root_verified": false,
+    "kernel_verdict": "pending",
+    "run": 47593689322,
+    "status": "queued",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "runner": "windows-2025"
+  },
+  "source_checks": {
+    "source_hashes": {
+      "semantic": "eb5d53f68adf56d3cbb5564794449721e04b465f",
+      "certificate": "9cb48f2df37564665cceb093dd7c99876134bfd3"
+    },
+    "cases": [
+      {
+        "dimension": 4,
+        "blocks": 3,
+        "actions": 70,
+        "proof_hash": "eeadb46d455a751308313dfe4e1160aaa4863d22",
+        "exact_lrat_match": true
+      },
+      {
+        "dimension": 5,
+        "blocks": 164,
+        "actions": 5231,
+        "proof_hash": "2a0f4d29c8b7920648d0b879058a83442c28ad13",
+        "exact_lrat_match": true
+      }
+    ]
+  },
+  "semantic_scope": "GraphAllowed and GraphIncidenceAtMostTwo refer to actual SimpleGraph adjacency at all enumerated cube squares and corners. The satisfying-extension theorem computes auxiliary empty-face flags. Kernel layout checks tie numeric edge slots to cube endpoints in dimensions four and five.",
+  "targets": [
+    "MathFleet.W58.NoTwoIncidenceCNF.graph_satisfying_extension",
+    "MathFleet.W58.NoTwoDisjointCertificate.normalized_q4",
+    "MathFleet.W58.NoTwoDisjointCertificate.normalized_q5"
+  ],
+  "pending": [
+    "Pinned elaboration of CubeSatQ4 and the two new modules",
+    "Kernel evaluation of both certificates",
+    "Printed axiom lists with clean zero exits",
+    "All-dimensional common-axis reduction in Lean"
+  ],
+  "execution_gate": "The shared source-pinned checker records per-module exits, missing prerequisites, nonempty oleans, and complete axiom output. It rejects custom axioms and source placeholders.",
+  "local_execution": "The transient executor returned HTTP502. Independent exact source hashing and complete Lean-action-to-LRAT comparison ran in V8. The shared portable harness previously passed native CPython preflight. The new thin entrypoint has been statically inspected.",
+  "official_generation": 6,
+  "lease_expires_at": "2026-12-06T02:20:43Z"
+}
