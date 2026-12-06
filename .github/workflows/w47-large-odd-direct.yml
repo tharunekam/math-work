@@ -41,7 +41,7 @@ jobs:
           sha256sum results/witnesses.txt > results/witnesses.sha256
           gzip -9 results/witnesses.txt
           git rev-parse HEAD > results/source
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: w47-large-original-odd-${{ matrix.first }}
