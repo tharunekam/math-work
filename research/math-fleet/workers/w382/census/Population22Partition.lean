@@ -26,7 +26,7 @@ theorem goodWord_sound {word : Nat} (checked : goodWord word = true) :
     simp only [runMask, Nat.testBit_and, Nat.testBit_shiftRight, Nat.zero_testBit] at impossible
     have bad : true = false := by
       simpa only [show d+a = a+d by omega, show 2*d+a = a+2*d by omega,
-        show 3*d+a = a+3*d by omega, p0, p1, p2, p3] using impossible
+        show 3*d+a = a+3*d by omega, p0, p1, p2, p3, Bool.true_and] using impossible
     exact Bool.noConfusion bad
   · apply Nat.eq_of_testBit_eq
     intro point
@@ -82,7 +82,9 @@ def Slice.append {lower middle upper leftSize rightSize : Nat}
     Slice lower upper (leftSize+rightSize) where
   words := left.words ++ right.words
   cover := combine left.cover right.cover
-  valid := by simpa only [List.all_append, left.valid, right.valid] using (rfl : (true && true) = true)
+  valid := by
+    rw [List.all_append]
+    exact Bool.and_eq_true_iff.mpr ⟨left.valid, right.valid⟩
   length_eq := by rw [List.length_append, left.length_eq, right.length_eq]
 
 theorem complete {words : List Nat} (proof : Cover 0 1024 words)

@@ -52,8 +52,8 @@ theorem upper40_of_two (twentyOne : DenseCase 21) (twentyTwo : DenseCase 22) :
   by_cases left : 21≤count s 0 45
   · exact eliminate s free high left both.1
   · have right : 21≤count s 45 45 := by omega
-    have same := backwards_count s 0 90 (by decide)
-    have exchanged := backwards_count s 0 45 (by decide)
+    have same : count (backwards s) 0 90 = count s 0 90 := backwards_count s 0 90 (by decide)
+    have exchanged : count (backwards s) 0 45 = count s 45 45 := backwards_count s 0 45 (by decide)
     exact eliminate (backwards s) (backwards_free free) (by omega) (by omega) (by omega)
 
 theorem upper40_iff_two :
