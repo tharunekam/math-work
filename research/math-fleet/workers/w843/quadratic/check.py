@@ -42,6 +42,7 @@ def main():
             "Y_below_dyadic_window", "Y_subexponential_all_cutoffs",
         ]),
         "DyadicReal": ("Fleet687.DyadicWheel", ["log_Y_add_one_le", "Y_add_one_le_exp"]),
+        "Bonferroni": ("Fleet687.Bonferroni", ["truncation_error", "interval_sandwich", "Y_lt_of_positive_truncation"]),
         "PrimeCountBridge": ("Fleet687.PrimeCount", [
             "covered_lt_window", "prime_count_majorant", "eventually_log_square",
             "little_o_of_quadratic", "residual_of_quadratic",

@@ -13,6 +13,8 @@ on:
       - 'research/math-fleet/workers/w843/quadratic/AffineCapacity*.lean'
       - 'research/math-fleet/workers/w843/quadratic/wheel-bounds.*'
       - 'research/math-fleet/workers/w843/quadratic/Dyadic*.lean'
+      - 'research/math-fleet/workers/w843/quadratic/Bonferroni.lean'
+      - 'research/math-fleet/workers/w843/quadratic/bonferroni.*'
       - 'research/math-fleet/workers/w843/quadratic/dyadic-check.*'
       - 'research/math-fleet/workers/w843/quadratic/PrimeGrowth.lean'
       - 'research/math-fleet/workers/w843/quadratic/ParityQuotient.lean'
@@ -155,6 +157,18 @@ jobs:
           cd formal
           lake env python3 -I "$src/check.py" "$src/DyadicWheel.lean" "$results"
           lake env python3 -I "$src/check.py" "$src/DyadicReal.lean" "$results"
+      - name: Verify the odd-order sieve truncation and its canonical covering consequence
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          src="$PWD/evidence/$WORKER/quadratic"
+          results="$PWD/results"
+          node "$src/bonferroni.mjs" > "$results/bonferroni.json"
+          cmp "$src/bonferroni.json" "$results/bonferroni.json"
+          test -s "$results/QuadraticResidual.olean"
+          cd formal
+          lake env python3 -I "$src/check.py" "$src/Bonferroni.lean" "$results"
       - name: Archive compiler output and source digests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
