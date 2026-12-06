@@ -1,0 +1,7 @@
+# Exact physical costs at nine and ten resets
+
+Every nine-wait record totaling at least 79 has total deficit at most two from nine waits of length nine. This gives 55 possible records. The backward search over all 20-bit initial states eliminates 52. The words 998999899, 999898999 and 999899989 disappear at widths 26, 22 and 24, respectively. Every one of the 3,006,749 refined reset evaluations was independently recomputed with unbounded integers. Another 4,741 base evaluations were sampled with the same independent arithmetic. The seven-bit delay classification and one-bit-per-tick light cone justify the finite exterior enumeration. For a reset of delay d, only d+2 further eastern bits can influence the next prefix.
+
+The nine-wait cost is therefore at most 78. Initial word 654855055012659 realizes 78. A ten-wait block costs at most 78+9, and initial word 6229368305319923 realizes 87. The 18-bit abstraction had maxima 79 and 88 at these two lengths. Its physical upper bounds are attained at every length from one through eight.
+
+Run `node block-nine-lifts.mjs W51BlackPairDelay.lean` to regenerate the complete count table and both witnesses. The Lean source W51ResetLanguage proves the transfer from its explicit NineBarrier condition to nine and ten exact physical maxima. Kernel verification of the numerical graph exclusion is pending. The canonical center-column conjecture remains open.

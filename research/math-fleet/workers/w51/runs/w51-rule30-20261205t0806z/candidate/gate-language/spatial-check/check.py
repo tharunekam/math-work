@@ -110,7 +110,7 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
     targets=[]
     if 'seven-history' in groups:
         seven={Path(p).stem for p in changed if '/candidate/seven-history/' in p and p.endswith('.lean')}
-        for target in ('W51ExtremalWave','W51ResetSmallMaxima','W51RefinedPairCycle','W51RefinedPairArithmetic','W51RefinedPairTransfer','W51ResetExtremalCost','W51ResetCycleMean','W51ObservationGrowth','W51DelayObservation','W51SecondDelayDecode','W51ResetPathWitness','W51ResetPathExact','W51AdaptivePairPotential','W51AdaptivePairArithmetic','W51AdaptivePairCycle','W51AdaptivePairTransfer','W51WeightedPrefix','W51StrictScoreBounds','W51StrictPrefix','W51StrictPairPotential','W51StrictPairArithmetic','W51StrictPairTransfer','W51SharpPairCycle','W51SharpPairPotential','W51SharpPairArithmetic','W51SharpPairTransfer','W51SharpForbidden','W51SharpFinite','W51SharpScoreBounds'):
+        for target in ('W51ResetLanguage','W51ExtremalWave','W51ResetSmallMaxima','W51RefinedPairCycle','W51RefinedPairArithmetic','W51RefinedPairTransfer','W51ResetExtremalCost','W51ResetCycleMean','W51ObservationGrowth','W51DelayObservation','W51SecondDelayDecode','W51ResetPathWitness','W51ResetPathExact','W51AdaptivePairPotential','W51AdaptivePairArithmetic','W51AdaptivePairCycle','W51AdaptivePairTransfer','W51WeightedPrefix','W51StrictScoreBounds','W51StrictPrefix','W51StrictPairPotential','W51StrictPairArithmetic','W51StrictPairTransfer','W51SharpPairCycle','W51SharpPairPotential','W51SharpPairArithmetic','W51SharpPairTransfer','W51SharpForbidden','W51SharpFinite','W51SharpScoreBounds'):
             if target in seven:
                 targets.append(target)
         if seven & {'W51Triangle','W51ForbiddenRelay'}:
