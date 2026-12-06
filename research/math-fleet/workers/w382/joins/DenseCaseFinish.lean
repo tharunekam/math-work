@@ -1,8 +1,9 @@
+import WindowBound90
 import Orientation
 import ForwardCap45
 
 namespace Erdos142Interval90.DenseFinish
-open FourTermInterval FourTermInterval.Extrema FourTermInterval.Capped
+open FourTermInterval FourTermInterval.Capped
 
 def AtPopulation (n : Nat) : Prop :=
   ∀ s : Nat → Bool, Free s 90 → count s 0 45 = n → count s 0 90 ≤ 40

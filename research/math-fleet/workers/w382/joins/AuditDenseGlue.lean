@@ -1,0 +1,5 @@
+import ThinDenseHalf
+import DenseCaseFinish
+#print axioms Erdos142Interval90.DenseHalves.thin_left
+#print axioms Erdos142Interval90.DenseHalves.upper42_of_thinning
+#print axioms Erdos142Interval90.DenseFinish.upper_of_dense
