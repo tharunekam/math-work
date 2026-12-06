@@ -93,7 +93,11 @@ theorem eq_of_forward {u v : V} (nz : v≠0) (same : u=v ∨ u= -v)
   · exact eq
   · rw [eq] at flag
     have iff : (0< -v.1 ∨ -v.1=0 ∧ 0< -v.2) ↔ (0<v.1 ∨ v.1=0 ∧ 0<v.2) := by
-      simpa [forward] using flag
+      constructor
+      · intro h
+        exact of_decide_eq_true (flag.symm.trans (decide_eq_true h))
+      · intro h
+        exact of_decide_eq_true (flag.trans (decide_eq_true h))
     have z : v=0 := Prod.ext (show v.1=0 by omega) (show v.2=0 by omega)
     exact (nz z).elim
 
@@ -102,3 +106,4 @@ end Erdos132.FoldedVector
 #print axioms Erdos132.FoldedVector.same_or_opposite
 #print axioms Erdos132.FoldedVector.same_fold
 #print axioms Erdos132.FoldedVector.double_fold
+#print axioms Erdos132.FoldedVector.eq_of_forward

@@ -56,9 +56,12 @@ theorem closed_locus (K : Subfield ℝ) : Closed (locus K) := by
     apply ab
     ext i
     fin_cases i
-    · linarith only [h₀]
-    · linarith only [h₁]
-  have two : (2 : ℝ) ∈ K := K.natCast_mem 2
+    · change a 0 = b 0
+      linarith only [h₀]
+    · change a 1 = b 1
+      linarith only [h₁]
+  have two : (2 : ℝ) ∈ K := by
+    convert K.add_mem K.one_mem K.one_mem using 1 <;> norm_num
   apply CircumcenterFieldLinear.unique_solution K
     (K.mul_mem two (K.sub_mem bk.1 ak.1)) (K.mul_mem two (K.sub_mem bk.2 ak.2))
     (K.mul_mem two (K.sub_mem ck.1 ak.1)) (K.mul_mem two (K.sub_mem ck.2 ak.2))

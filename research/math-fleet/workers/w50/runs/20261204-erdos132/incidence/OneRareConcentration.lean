@@ -1,3 +1,4 @@
+import CollinearRare
 import DiameterDegree
 import CircumcenterConcentration
 
@@ -30,7 +31,7 @@ theorem one_rare (A : Finset Plane) (few : (rareDistances A).card ≤ 1) :
     · simpa only [same, dist_self] using positive.le
     · exact le_max' (spectrum A) _ (mem_image.mpr ⟨(x,y),mem_offDiag.mpr ⟨hx,hy,same⟩,rfl⟩)
   have rare : D ∈ rareDistances A := mem_filter.mpr
-    ⟨hD,positive,Nat.div_le_of_le_mul (Erdos132.DiameterArc.diameter_edges A D positive upper)⟩
+    ⟨hD,Erdos132.CollinearRare.realized_pos hD,Nat.div_le_of_le_mul (Erdos132.DiameterArc.diameter_edges A D positive upper)⟩
   have contain : ({D} : Finset ℝ) ⊆ rareDistances A := singleton_subset_iff.mpr rare
   have only : rareDistances A = {D} := (eq_of_subset_of_card_le contain (by simpa using few)).symm
   have pins : centers A (rareDistances A) = A.filter (fun x => 2 < deg A x D) := by

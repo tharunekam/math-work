@@ -82,12 +82,14 @@ theorem odd_palette_boundary {A : Finset Plane} (T : Finset ℝ) {m : ℕ} (hm :
     ((∑ d ∈ T,pairMultiplicity A d)=m+2 ∧ Nonempty ((graph A T)ᶜ ≃g turanGraph (2*m+1) m)) := by
   classical
   have size : Fintype.card A=2*m+1 := (Fintype.card_coe A).trans sites
+  have sameEdges : (graph A T)ᶜᶜ.edgeFinset = (graph A T).edgeFinset :=
+    SimpleGraph.edgeFinset_inj.mpr (compl_compl _)
   have budget : (graph A T)ᶜᶜ.edgeFinset.card ≤ m+2 := by
-    rw [show (graph A T)ᶜᶜ=graph A T from compl_compl _,count]
+    rw [sameEdges,count]
     exact mass
   rcases Erdos132.RareGraphTuran.odd_boundary (graph A T)ᶜ hm size budget with ⟨K,hK⟩|⟨full,iso⟩
   · exact Or.inl (core_from_clique hK)
-  · rw [show (graph A T)ᶜᶜ=graph A T from compl_compl _,count] at full
+  · rw [sameEdges,count] at full
     exact Or.inr ⟨full,iso⟩
 
 end Erdos132.PaletteGraph

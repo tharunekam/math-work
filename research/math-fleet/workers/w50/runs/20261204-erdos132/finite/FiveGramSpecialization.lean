@@ -28,7 +28,9 @@ theorem physical (o a b c d : Plane) : minor (sqDist o a) (sqDist o b) (sqDist o
 private theorem map_minor {R K : Type*} [CommRing R] [CommRing K] (f : R →+* K)
     (a b c d ab ac ad bc bd cd : R) : f (minor a b c d ab ac ad bc bd cd) =
     minor (f a) (f b) (f c) (f d) (f ab) (f ac) (f ad) (f bc) (f bd) (f cd) := by
-  simp [minor]
+  have two : f (2 : R) = (2 : K) := by
+    convert map_add f (1 : R) 1 using 1 <;> norm_num
+  simp [minor, two]
 
 private theorem homogeneous (s a b c d ab ac ad bc bd cd : ℝ) :
     minor (s*a) (s*b) (s*c) (s*d) (s*ab) (s*ac) (s*ad) (s*bc) (s*bd) (s*cd) =
