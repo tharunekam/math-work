@@ -1,0 +1,88 @@
+"""Prepare the exact square roots and physical oblong replacements for MO314229."""
+import base64
+import hashlib
+import json
+import math
+from pathlib import Path
+import subprocess
+import sys
+import zlib
+
+from load_corpus import load_corpus
+
+HERE = Path(__file__).resolve().parent
+REPO = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
+
+
+def blob(sha):
+    raw = subprocess.check_output(["git", "-C", str(REPO), "cat-file", "blob", sha])
+    if hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() != sha:
+        raise ValueError(f"incorrect source blob: {sha}")
+    return raw
+
+
+def area(mask):
+    total = 0
+    while mask:
+        low = mask & -mask
+        label = low.bit_length()
+        total += label * (label + 1)
+        mask -= low
+    return total
+
+
+def prepare():
+    source = json.loads((HERE / "corpus-1445768.json").read_text())
+    squares, _ = load_corpus(source, REPO)
+    extension = json.loads((HERE / "two-square-1452589.json").read_text())
+    for part in extension["independent_extension"]["source"]:
+        for entry in json.loads(blob(part["blob"]))["squares"]:
+            width, height, mask = entry[0].split("/")
+            if width != height:
+                raise ValueError("unexpected oblong in square extension")
+            squares.add(int(mask, 16))
+    if len(squares) != 1452589:
+        raise ValueError(f"incorrect root count: {len(squares)}")
+
+    old = json.loads((HERE / "independent-oblong-refinements-280.json").read_text())
+    cases = [row for row in old["coverage"] if row["n"] <= 52]
+    roots = {side: [] for row in cases for side in row["sides"]}
+    for mask in squares:
+        area_value = area(mask)
+        side = math.isqrt(area_value)
+        if side * side != area_value:
+            raise ValueError("square inventory with nonsquare area")
+        if side in roots:
+            roots[side].append(format(mask, "x"))
+    for row in cases:
+        for side, previous in zip(row["sides"], [row["left"], row["right"]]):
+            if len(roots[side]) != previous["total"]:
+                raise ValueError(f"incorrect count of roots of side {side}")
+
+    rectangles = old["rectangles"]
+    domains = {k: set() for k, _ in rectangles["oblong_shapes"]}
+    for k in range(1, 53):
+        domains[k].add(1 << (k - 1))
+    for _, sha, expected in rectangles["shards"]:
+        lines = zlib.decompress(base64.b64decode(blob(sha)), -15).splitlines()
+        if len(lines) != expected:
+            raise ValueError(f"incorrect rectangular shard: {sha}")
+        for line in lines:
+            w, h, mask = line.split()
+            k = int(w)
+            if int(h) == k + 1:
+                domains[k].add(int(mask, 16))
+    extra = json.loads(blob("10760de4a67a426f6181e36bc260de681f6ad4a8"))
+    for w, h, mask, *_ in extra["rows"]:
+        if h == w + 1:
+            domains[w].add(int(mask, 16))
+    for k, expected in rectangles["oblong_shapes"]:
+        if len(domains[k]) != expected or any(area(m) != k*(k+1) for m in domains[k]):
+            raise ValueError(f"incorrect physical oblong domain for {k}")
+    return {"catalogue": len(squares), "raw_oblongs": sum(map(len,domains.values())),
+            "cases": [[row["n"], *row["sides"]] for row in cases], "roots": roots,
+            "rules": [[k, sorted(format(m,"x") for m in choices)] for k, choices in domains.items()]}
+
+
+if __name__ == "__main__":
+    Path(sys.argv[1]).write_text(json.dumps(prepare(), separators=(",", ":")))
