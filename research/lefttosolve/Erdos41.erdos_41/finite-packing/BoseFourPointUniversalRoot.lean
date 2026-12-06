@@ -17,11 +17,11 @@ def cubicValue : Poly :=
   add (add (mul D (power root 3)) (mul c2 (power root 2)))
     (add (mul c1 root) c0)
 
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
 /-- The degree-12 polynomial M(S,root(S)) belongs to the ideal of the
 three normalized collinearity minors over the integers. The three
 multipliers have degrees 146, 58, and 167. -/
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
 theorem root_identity :
     normalize cubicValue =
     normalize (add

@@ -25,16 +25,27 @@ private theorem mark_le (d : Direction) (p : Point) : mark d p≤mark last p := 
   cases p with | mk x y =>
     cases d <;> simp [mark,project,residue] <;> omega
 
-private theorem one_digit (p : Point) (k : Nat) : digit p k≤1 := by
-  simp only [digit,bit,mark,residue]
-  repeat' split
-  all_goals omega
+private theorem mark_agrees (c d : Direction) (p : Point) (v : Nat) :
+    (4*v+residue d=mark c p) ↔ (d=c ∧ project d p=v) := by
+  cases c <;> cases d <;> simp [mark,residue] <;> omega
 
 private theorem at_residue (p : Point) (d : Direction) (v : Nat) :
     digit p (4*v+residue d) = if project d p=v then 1 else 0 := by
-  cases d <;> simp only [digit,bit,mark,residue]
-  all_goals repeat' split
-  all_goals omega
+  cases d <;> simp [digit,bit,mark_agrees]
+
+private theorem one_digit (p : Point) (k : Nat) : digit p k≤1 := by
+  have m := Nat.mod_lt k (by decide : 0<4)
+  have div := Nat.mod_add_div k 4
+  have bounded (d : Direction) (hd : k%4=residue d) : digit p k≤1 := by
+    have ne : k=4*(k/4)+residue d := by omega
+    rw [ne,at_residue]
+    split <;> decide
+  have choices : k%4=0 ∨ k%4=1 ∨ k%4=2 ∨ k%4=3 := by omega
+  rcases choices with h | h | h | h
+  · exact bounded first h
+  · exact bounded diagonal h
+  · exact bounded steep h
+  · exact bounded last h
 
 def horner : Nat → (Nat → Nat) → Nat
   | 0, _ => 0
@@ -60,8 +71,7 @@ private theorem hor_bit (n e : Nat) : horner n (bit e) = if e<n then 4^e else 0 
   | succ n ih =>
     cases e with
     | zero =>
-      have z : (fun k=>bit 0 (k+1))=(fun _ : Nat => 0) := by funext k; simp [bit]
-      simp [horner,z,hor_zero,bit]
+      simp [horner,hor_zero,bit]
     | succ e =>
       have z : (fun k=>bit (e+1) (k+1))=bit e := by funext k; simp [bit]
       simp only [horner,z,ih,Nat.succ_lt_succ_iff]
