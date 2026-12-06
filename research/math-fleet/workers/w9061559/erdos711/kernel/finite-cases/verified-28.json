@@ -1,0 +1,77 @@
+{
+  "type": "standalone Lean kernel verification of a finite Erdos 711 lower bound",
+  "official_catalog_checker": false,
+  "lean": {
+    "command": [
+      "/dev/shm/w102-public-lean4331-core/lean-4.33.1-linux/bin/lean",
+      "--version"
+    ],
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "input_json_sha256": "4cff633ef3a8c86a756694501f9bacae239b8b499c1b36cca5c77229cee47270",
+  "sources": {
+    "HallCertificate.lean": "c8a1ca6e9335205b04fc0728329f0baefcdc6411a6c1da21e3106af4336d1e10",
+    "ProgressionCertificate.lean": "52a5287f342f9fdc0b0a0b0b5bf613aa08c557f3710a7f27e45c3a3dee11b9fe",
+    "Hall28.lean": "63248894b956c34f4db155e419c74ee2e5d550654a244c21073643a9edffd841"
+  },
+  "runs": [
+    {
+      "command": [
+        "/dev/shm/w102-public-lean4331-core/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M700",
+        "-o",
+        "HallCertificate.olean",
+        "HallCertificate.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/dev/shm/w102-public-lean4331-core/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M700",
+        "-o",
+        "ProgressionCertificate.olean",
+        "ProgressionCertificate.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/dev/shm/w102-public-lean4331-core/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M700",
+        "-o",
+        "Hall28.olean",
+        "Hall28.lean"
+      ],
+      "stdout": "'WindowCertificate.Case28.no_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WindowCertificate.Case28.minimum_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "audit": {
+    "command": [
+      "/dev/shm/w102-public-lean4331-core/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M700",
+      "Audit.lean"
+    ],
+    "stdout": "'WindowCertificate.noTupleOfCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WindowCertificate.coverProgression' depends on axioms: [propext, Quot.sound]\n'WindowCertificate.Case28.no_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WindowCertificate.Case28.minimum_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "n": 28,
+  "m": "421828",
+  "failed_open_length": 66,
+  "minimum_open_length_at_least": 67,
+  "rows": 6,
+  "positions": 5
+}
