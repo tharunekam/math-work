@@ -208,7 +208,7 @@ def publish_checked(archive, record, mode):
     # The original population-22 publisher stores checked ranges on this worker's
     # branch using a fresh parent, a non-force ref update and immutable readback.
     sys.path.insert(0, str(HERE.parent / "forest"))
-    from compress_catalogue import persist
+    from publication import publish_verified
     destination = archive.parent / "durable"
     destination.mkdir(exist_ok=True)
     stem = f"census22-{os.environ['GITHUB_RUN_ID']}-{mode}"
@@ -225,9 +225,10 @@ def publish_checked(archive, record, mode):
                "receipt": record}
     manifest = destination / (stem + ".json")
     manifest.write_text(json.dumps(summary, indent=2) + "\n")
-    commit = persist([*files, manifest],
-        f"W382 Erdos142: preserve verified population22 {mode}; 0 sorry in checked sources")
-    print(json.dumps({"durable_commit": commit, "manifest": manifest.name}), flush=True)
+    commit = publish_verified([*files, manifest],
+        f"W382 Erdos142: preserve verified population22 {mode}; 0 sorry in checked sources", destination)
+    if commit is not None:
+        print(json.dumps({"durable_commit": commit, "manifest": manifest.name}), flush=True)
 
 
 def run(mode, build, executable, base, output, index=0):
