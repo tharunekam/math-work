@@ -1,0 +1,31 @@
+name: W843 checked original claim archives and corrected public five-eighths eligibility
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-five-eighths-readback.yml'
+      - 'research/math-fleet/workers/w843/research/eligibility-readback/read.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/research/eligibility-readback
+      - name: Verify all original ZIPs and retain the original site responses
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w843/research/eligibility-readback/read.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-pinned-claim-and-site-readback-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
