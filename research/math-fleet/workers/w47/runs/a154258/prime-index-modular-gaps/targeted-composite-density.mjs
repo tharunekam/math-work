@@ -12,10 +12,10 @@ function setup(T,cap,filter=null){
  return {T,W,ps,mask,tables};
 }
 function count32(x){x-=(x>>>1)&0x55555555;x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0f0f0f0f)*0x01010101)>>>24;}
-function count(data,k,b){
+function count(data,k,b,requireOddShift=false){
  const {T,W,mask,tables}=data;const npar=+(b%3!==0),res=tables.map(q=>(q.f[(12*k)%T]+q.f[b%T]**2)%q.p);
  let good=0,odd=0;const temp=new Uint32Array(W);
- for(let s=0;s<T;s++){const tpar=npar^+(s%3!==0)^1;temp.set(mask[tpar]);odd+=tpar?2*T/3:T/3;
+ for(let s=0;s<T;s++){if(requireOddShift&&npar&&s%3===0)continue;const tpar=npar^+(s%3!==0)^1;temp.set(mask[tpar]);odd+=tpar?2*T/3:T/3;
    for(let i=0;i<tables.length;i++){const q=tables[i],m=q.bits.get((res[i]+q.p-q.f[s])%q.p);if(m)for(let w=0;w<W;w++)temp[w]&=~m[w];}
    for(let w=0;w<W;w++)good+=count32(temp[w]);
  }
@@ -34,11 +34,11 @@ function extraTables(T,k,b,ps){
  }
  return {used,scale,E};
 }
-function extended(data,k,b,ps){
+function extended(data,k,b,ps,requireOddShift=false){
  const {T,W,mask,tables}=data;const npar=+(b%3!==0),res=tables.map(q=>(q.f[(12*k)%T]+q.f[b%T]**2)%q.p);
  const {used,scale,E}=extraTables(T,k,b,ps);let good=0n,baseGood=0,odd=0;
  const temp=new Uint32Array(W);
- for(let s=0;s<T;s++){const tpar=npar^+(s%3!==0)^1;temp.set(mask[tpar]);odd+=tpar?2*T/3:T/3;
+ for(let s=0;s<T;s++){if(requireOddShift&&npar&&s%3===0)continue;const tpar=npar^+(s%3!==0)^1;temp.set(mask[tpar]);odd+=tpar?2*T/3:T/3;
    for(let i=0;i<tables.length;i++){const q=tables[i],m=q.bits.get((res[i]+q.p-q.f[s])%q.p);if(m)for(let w=0;w<W;w++)temp[w]&=~m[w];}
    const pre=used.map(q=>q.weight.slice((s%q.g)*q.g,(s%q.g+1)*q.g));
    for(let w=0;w<W;w++){let a=temp[w];while(a){const bit=(a&-a)>>>0,t=(w<<5)+31-Math.clz32(bit);a=(a&~bit)>>>0;baseGood++;
@@ -50,13 +50,15 @@ function extended(data,k,b,ps){
 }
 const base=setup(5040,10000);
 const k=202,b=616;
-const result=extended(base,k,b,[37,43,47,53,59,67,73,79,97,101]);
-if(result.good!=="288693664379973049204402560"||result.odd!=="1528634724414854148892800000")throw Error("final counts");
+const oeis=process.argv.includes('--oeis');
+const result=extended(base,k,b,[37,43,47,53,59,67,73,79,97,101],oeis);
+const expected=oeis?["231927800198855703297333120","1222907779531883319114240000"]:["288693664379973049204402560","1528634724414854148892800000"];
+if(result.good!==expected[0]||result.odd!==expected[1])throw Error("final counts");
 const independent=[];
 for(const [prime,extension] of [[47,2],[53,3]]){
- const prediction=extended(base,k,b,[prime]);
- const expanded=count(setup(5040*extension,10000,[...base.ps,prime]),k,b);
+ const prediction=extended(base,k,b,[prime],oeis);
+ const expanded=count(setup(5040*extension,10000,[...base.ps,prime]),k,b,oeis);
  if(BigInt(prediction.good)!==BigInt(expanded.good)||BigInt(prediction.odd)!==BigInt(expanded.odd))throw Error("explicit expansion");
  independent.push({q:prime,e:extension,good:expanded.good,odd:expanded.odd});
 }
-console.log(JSON.stringify({base:count(base,k,b),extended:result,independent},null,2));
+console.log(JSON.stringify({base:count(base,k,b,oeis),extended:result,independent},null,2));

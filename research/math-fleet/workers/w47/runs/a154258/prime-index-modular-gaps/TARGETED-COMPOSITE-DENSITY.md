@@ -50,3 +50,15 @@ of its E² lifts survive all ten additional primes. Summing these integer produc
 The full table is periodic in both s and t, and the target has the same residues for every k in the displayed progression. Write v=12k=2h. For fixed b and sufficiently large k, the positive-residual domain contains the rectangular integer box [0,v−2]×[0,h−1], because F_(h−1)²<F_(v−1) and F_(v−2)+F_(v−1)=F_v. It is contained in [0,v]×[0,h+1]. Indeed F_(v+1)−F_v=F_(v−1)>F_b² eventually. Also the doubling identity gives F_(2h)≤2F_h F_(h+1), and (F_h+F_(h+1))²>2F_h F_(h+1)+F_b² eventually. The two boxes differ by only O(k) points. A periodic table has its full-period density in either growing box, with O_T(k) error; the parity-eligible denominator grows as a positive constant times k². For each of the 40 fixed test primes q, the exceptional equality n−F_s−F_t²=q permits only O(k) pairs, since for each t there are at most two s achieving a given Fibonacci value. Removing these exceptions proves actual compositeness at the asserted limiting lower density. Restricting t to t≥2 changes only O(k) pairs.
 
 There is also a closed one-prime check. The sequence F_s modulo 3 has period eight with frequencies 1/4 for 0 and 3/8 each for 1 and 2. The value F_t² modulo 3 is zero with frequency 1/4 and one with frequency 3/4, and the parity test is independent because it uses indices modulo 3. Thus 3 divides the residual for precisely 11/32 of all odd candidates if 4|b and 9/32 otherwise. This includes cancellations where 3 divides the sum without dividing the two constituent differences individually.
+
+## Exact upstream parity restriction
+
+The upstream reduction at lefttosolve2/open-math-agents commit 59d40954bce334e5dab6607ac79ec70648461fb2 includes 1<s, 1<t, and Odd(F_s) or Odd(F_t), in addition to the odd-prime residual. The pair statistics above allowed every positive odd residual. On this specific target n is odd because 3∤616. The additional parity hypothesis retains precisely s,t both nonmultiples of 3. Rerunning the complete exact sieve with this extra condition gives
+
+    990,979,979,333,027,615,816,906,880
+    / 1,222,907,779,531,883,319,114,240,000
+    = 0.8103472689595324…
+
+of all **upstream parity-eligible** positive-residual pairs certified composite, up to o(1). The 5,040 table contains 11,289,600 such pairs with 2,425,524 survivors of the base primes. The complete 40-prime survivor numerator is 231,927,800,198,855,703,297,333,120. Direct expanding checks on q=47 and q=53 give 9,702,096/45,158,400 and 21,545,252/101,606,400 survivors respectively. Run `node targeted-composite-density.mjs --oeis` for this exact condition. Dropping s=0 or 1 and t=0 or 1 changes O(k) pairs in the transfer argument.
+
+The eight-prime uniform bounds of 48.07908% for every specialized n and 46.64540% for every n hold unchanged under the full upstream parity requirement: the conditional classes depend only on (s,t) modulo 3, independent of the eight-prime period 560. The sufficient-and-necessary shared-factor criterion on its stated sector likewise applies to any further subset of parity-eligible pairs.
