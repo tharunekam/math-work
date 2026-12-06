@@ -1,5 +1,6 @@
 import { congruenceLines } from '../projective-grids/balanced-pell-orbits.mjs';
 
+
 function finitePellData(d0,k0,lines,M){
   const d=BigInt(d0),K=BigInt(k0),k=Number(K);let sb=1n<<BigInt(Math.ceil(d.toString(2).length/2));
   for(;;){const v=(sb+d/sb)>>1n;if(v>=sb)break;sb=v}
@@ -52,10 +53,12 @@ function finitePellData(d0,k0,lines,M){
   return {M,P,Q,unitSteps:n,limitBits,meta,reps};
 }
 
+
 function projectMany(row,ref,allowed,moduli){
  const d=BigInt(row.D[0]),K=BigInt(row.X[1]-row.X[0]);
  function root(v){if(v<2n)return v;let s=1n<<BigInt(Math.ceil(v.toString(2).length/2));for(;;){const q=(s+v/s)>>1n;if(q>=s)return s;s=q;}}
  const rt=root(d),S=Number(rt),block=Math.min(4194304,2**Math.max(1,48-rt.toString(2).length));
+ if(moduli.some(m=>!Number.isSafeInteger(m)||m<2||2*m*m>=2**53))throw Error("Modulus bound");
  const results=moduli.map(M=>({M,P:0,Q:0,reps:[]}));
  function walk(line,den,z,indices){
    const g=K/root(den),epochs=indices.slice().sort((a,b)=>a-b),stop=epochs.at(-1);
@@ -97,11 +100,13 @@ function projectMany(row,ref,allowed,moduli){
  const groups=new Map;
  for(const r of allowed){
   if(r.line===-1){for(const res of results)res.reps.push({line:-1,step:0,H:Number(K%BigInt(res.M)),V:0});continue;}
+  if(r.line>=0 && BigInt(ref.lines[r.line][0])===1n && BigInt(ref.lines[r.line][1])===0n && r.step===ref.unitSteps){for(const res of results){const M=BigInt(res.M);res.reps.push({line:0,step:r.step,H:Number(K*BigInt(res.P)%M),V:Number(K*BigInt(res.Q)%M)});}continue;}
   if(!groups.has(r.line))groups.set(r.line,[]);groups.get(r.line).push(r.step);
  }
  for(const [line,steps]of groups)walk(line,BigInt(ref.lines[line][0]),BigInt(ref.lines[line][1]),steps);
  return results;
 }
+
 function projectMod(row,data,components){
   const {M,P,Q}=data,mod=BigInt(M),d=Number(BigInt(row.D[0])%mod),a=row.X[0]%M,b=row.X[1]%M;
   const good=new Uint8Array(M);
@@ -149,6 +154,8 @@ function residueCompatibility(spectra,seed){
 }
 
 const hardFibers={
+  35:[{"squarefree":["2016723","3759128047","7581119992329981"],"local":[167281],"groups":[[23,19,103]]},{"squarefree":["613756033","1501849","921768884405017"],"local":[167281],"groups":[[23,67]]},{"squarefree":["824839707","3759128047","3100678076862962229"],"local":[8,9,5,7,11,13],"groups":[]},{"squarefree":["753078652491","2259235956247","1701382369589706593561277"],"local":[8,9,5,7,11,13],"groups":[[19,37]]},{"squarefree":["1236251199","1384911641179411","4556253115390318581"],"local":[8,9,5,7,11,13],"groups":[]},{"squarefree":["376232448229","553300695637","553983099527415217"],"local":[8,9,5,7,11,13],"groups":[]},{"squarefree":["1128697344687","2304345492811","6921562552997272653"],"local":[8,9,5,7,11,13],"groups":[[19,29,41,67],[97]],"ord":[1,2,0],"field":2},{"squarefree":["505626740391","1384911641179411","1863507524194640299629"],"local":[8,9,5,7,11,13],"groups":[[79,103]]},{"squarefree":["153879071325661","553300695637","226579087706712823753"],"local":[8,9,5,7,11,13],"groups":[]},{"squarefree":["461637213976983","2304345492811","2830919084175884515077"],"local":[8,9,5,7,11,13],"groups":[[31,37,41,73],[79,81,89],[97]]}],
+  45:[{"squarefree":["16848360958273","4102649","69122911237097765177"],"local":[8,9,5,7,11,13],"groups":[]},{"squarefree":["16848360958273","92067546209","1551187251071710948337057"],"local":[8,9,5,7,11,13],"groups":[[29,53]]}],
   39:[{"squarefree":["5362572432086","8887048761426","20573180169009196179"],"ord":[0,2,1],"field":1,"local":[8,9,5,7,11,13],"groups":[]},{"squarefree":["5366095804249","2314961","12422302509100069289"],"ord":[0,1,2],"field":0,"local":[2319529],"groups":[[23,53]]},{"squarefree":["5366095804249","176941201","949483436284878963049"],"ord":[0,1,2],"field":0,"local":[2319529],"groups":[]},{"squarefree":["8167197814066978","247490842780318","872575277945803767042031"],"ord":[0,2,1],"field":1,"local":[8,9,5,7,11,13],"groups":[]}],
   25:{squarefree:['898049163','153566406247','137910182595036321261'],local:[8,9,5,7,11],groups:[]},
   42:{squarefree:['9704623683634','3113459','30214947949423430006'],local:[8,9,5,7,11,13],groups:[]},
