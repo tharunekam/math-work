@@ -20,11 +20,13 @@ theorem integral_bezout (θ : ℝ) (hθ : IsIntegral ℤ θ) (g : ℤ[X])
     ((minpoly.monic hθ).irreducible_iff_irreducible_map_fraction_map).1
       (minpoly.irreducible hθ)
   have hFzero : aeval θ F = 0 := by
-    rw [F, ← Polynomial.aeval_eq_aeval_map
+    change aeval θ (f.map (algebraMap ℤ ℚ)) = 0
+    rw [← Polynomial.aeval_eq_aeval_map
       (IsScalarTower.algebraMap_eq ℤ ℚ ℝ).symm f θ]
     exact minpoly.aeval ℤ θ
   have hGnz : aeval θ G ≠ 0 := by
-    rw [G, ← Polynomial.aeval_eq_aeval_map
+    change aeval θ (g.map (algebraMap ℤ ℚ)) ≠ 0
+    rw [← Polynomial.aeval_eq_aeval_map
       (IsScalarTower.algebraMap_eq ℤ ℚ ℝ).symm g θ]
     exact hg
   have hnot : ¬ F ∣ G := by
@@ -42,8 +44,7 @@ theorem integral_bezout (θ : ℝ) (hθ : IsIntegral ℤ θ) (g : ℤ[X])
   simp only [Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C,hA,hB,map_mul]
   change C (algebraMap ℤ ℚ e) * (C (algebraMap ℤ ℚ d)*a) * F +
     C (algebraMap ℤ ℚ d) * (C (algebraMap ℤ ℚ e)*b) * G =
-    C (algebraMap ℤ ℚ d * algebraMap ℤ ℚ e)
-  rw [Polynomial.C_mul]
+    C (algebraMap ℤ ℚ d) * C (algebraMap ℤ ℚ e)
   linear_combination C (algebraMap ℤ ℚ d) * C (algebraMap ℤ ℚ e) * hab
 
 /-- Every pair of unequal labels has a certificate. For a common large
@@ -110,6 +111,7 @@ is made in positive characteristic. -/
 theorem all_large_prime_realization {I : Type*} [Fintype I]
     (θ : ℝ) (hθ : IsIntegral ℤ θ) (P : I → ℤ[X]) :
     ∃ T : ℕ, ∀ p : ℕ, T ≤ p → ∀ hp : p.Prime,
+      letI : Fact p.Prime := ⟨hp⟩
       ∃ z : AlgebraicClosure (ZMod p),
         aeval z (minpoly ℤ θ) = 0 ∧
         ∀ i j : I, aeval z (P i) = aeval z (P j) ↔
@@ -117,11 +119,15 @@ theorem all_large_prime_realization {I : Type*} [Fintype I]
   obtain ⟨T,hT⟩ := profile_at_all_roots θ hθ P
   refine ⟨T,?_⟩
   intro p hpT hp
-  letI : Fact p.Prime := ⟨hp⟩
+  let _ : Fact p.Prime := ⟨hp⟩
   let K := AlgebraicClosure (ZMod p)
   let f := minpoly ℤ θ
   have hm : f.Monic := minpoly.monic hθ
-  have hf1 : f ≠ 1 := fun h => (minpoly.irreducible hθ).not_unit (h ▸ isUnit_one)
+  have hf1 : f ≠ 1 := by
+    intro h
+    have hzero : aeval θ f = 0 := minpoly.aeval ℤ θ
+    rw [h, map_one] at hzero
+    exact one_ne_zero hzero
   have hdeg : 0 < f.natDegree := hm.natDegree_pos.mpr hf1
   have hdeg' : 0 < (f.map (algebraMap ℤ K)).natDegree := by
     rw [hm.natDegree_map]
