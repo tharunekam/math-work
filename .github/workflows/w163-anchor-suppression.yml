@@ -26,7 +26,7 @@ jobs:
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
           bash "$installer" -y --no-modify-path --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Check descent identities and independent rank audit
+      - name: Check quotient graph identities and independent plane audit
         run: |
           set -euo pipefail
           mkdir -p results
@@ -36,8 +36,8 @@ jobs:
           elan run leanprover/lean4:v4.33.1 lean --version | tee results/lean-version.txt
           grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/lean-version.txt
           node --version > results/node-version.txt
-          sha256sum "$root/AnchorSuppression.lean" "$root/audit.js" "$root/equality_audit.js" "$root/slack_audit.js" "$root/ANCHOR_SUPPRESSION.md" "$root/EQUALITY_CLASSIFICATION.md" "$root/PARTIAL_FIBER_SLACK.md" > results/sources.sha256
-          printf '%s\n' "elan run leanprover/lean4:v4.33.1 lean -j1 $root/AnchorSuppression.lean" "node $root/audit.js" "node $root/equality_audit.js" "node $root/slack_audit.js" > results/commands.txt
+          sha256sum "$root/AnchorSuppression.lean" "$root/audit.js" "$root/ANCHOR_SUPPRESSION.md" > results/sources.sha256
+          printf '%s\n' "elan run leanprover/lean4:v4.33.1 lean -j1 $root/AnchorSuppression.lean" "node $root/audit.js" > results/commands.txt
           rc=0
           elan run leanprover/lean4:v4.33.1 lean -j1 "$root/AnchorSuppression.lean" > results/lean.stdout 2> results/lean.stderr || rc=$?
           echo "$rc" > results/lean.exit
@@ -46,17 +46,11 @@ jobs:
           node "$root/audit.js" > results/audit.stdout 2> results/audit.stderr || rc=$?
           echo "$rc" > results/audit.exit
           cat results/audit.stdout results/audit.stderr
-          for script in equality_audit slack_audit; do
-            rc=0
-            node "$root/$script.js" > "results/$script.stdout" 2> "results/$script.stderr" || rc=$?
-            echo "$rc" > "results/$script.exit"
-            cat "results/$script.stdout" "results/$script.stderr"
-          done
           python3 - <<'PY'
           from pathlib import Path
           import json,re
           p=Path("results")
-          for name in ("lean","audit","equality_audit","slack_audit"):
+          for name in ("lean","audit"):
               assert (p/(name+".exit")).read_text().strip()=="0",name
           allowed={"propext","Classical.choice","Quot.sound"}
           seen=[]
@@ -66,10 +60,8 @@ jobs:
                   m=re.search(r"depends on axioms: \[([^\]]*)\]$",line)
                   assert m and set(m.group(1).split(", "))<=allowed,line
                   seen.append(line)
-          assert len(seen)==5,seen
+          assert len(seen)==9,seen
           assert json.loads((p/"audit.stdout").read_text())=={"templates":100,"planesMeetingAnchor":160524,"oneAnchor":53508,"twoAnchors":53508,"fourAnchors":53508,"overlapTriples":2457680,"compatibleAnchorTriples":1228840}
-          assert json.loads((p/"equality_audit.stdout").read_text())==json.loads('{"exhaustive":65025,"random":6000,"equality":10196,"quotientInjective":9018,"spanAStabilizesB":3392,"spanBStabilizesA":3384,"equalityAperiodicCollision":1110,"strict":60829}')
-          assert json.loads((p/"slack_audit.stdout").read_text())==json.loads('{"cases":13500,"commonDirections":57408,"nonzeroBound":54410,"exactSlack":18379,"strictPositiveBound":54410,"quotientPairs":509960}')
           print("Anchor suppression helpers and audit pass; not an official root checker.")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
