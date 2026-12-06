@@ -1,0 +1,120 @@
+{
+  "theorem": "Every signing flat through unshifted degree136 has at least FIVE odd-row disagreements, at weighted degrees ≤105, with the explicit degree-135 witness.",
+  "centre": "3e9fd0ff2e81227d446a0685364e9add423ff245",
+  "prior": "f4ccd2e3147a61d51d81093800b775bdec590455",
+  "other_prerequisites": [
+    "bdd1e48a625ff2d7943f5b9271514d1666151718",
+    "14ccc796ee2398805b8dea85ee23785213dcbb6c"
+  ],
+  "unrestricted_sphere": "29fefe7ca62a1ef142e28b74326ece3bea561ae7",
+  "sphere_source": "5b7aa079fd1605c83c32229f48361587688e5440",
+  "calibration_receipts": [
+    "f6be809f1eb60a1f0ac033913a2df85ee9d941a9",
+    "1db5665584d53f37addce79c67a0daf20a687da5",
+    "4cfd3b904b893d0fe8d7bed0fb809700c7f408b2"
+  ],
+  "tail_driver": "0cdfefd62c8e5df9adf27604b6029a5cf6bd9793",
+  "dependencies": "ba41ba091e00e832cd0f4b8daf1183f629f451fd",
+  "requests": {
+    "sphere": {
+      "held": 105,
+      "cut": 105,
+      "changes": 4
+    },
+    "tails": {
+      "held": 105,
+      "target": 136,
+      "budget": 40000
+    }
+  },
+  "argument": "Sort the candidate sign changes by increasing weighted degree. At any node compute the five-odd product Q, with unselected signs equal to the centre. For each possible flat even coefficient c[2m], recursively solve for g[m] from Q(x)G(x²)=C(x) and test the forced odd coefficient against the partition parity. Enforce |g[m]|≤p4(m) as required for a true product of the four even factors. If all states fail by odd degree h, any completion with the next change above h leaves this failed prefix untouched. The resulting binomial subtrees, plus tested leaves, count all C(187,4)=49,332,470 change sets, including possible changes at degree one. Exactly 580 sets remain potentially viable through105. The existing degree91 and degree79 obstructions leave only 35 with at least 3 changes by91 and at least one by79. For each, independently enumerate every flat output by the mod4 and integer determinant solver, every even-factor lifting, and every still-free future sign. The accumulated full integer tail search closes without any budget stops.",
+  "totals": {
+    "families": 35,
+    "lifts": 11573,
+    "closed": 11573,
+    "capped": 0,
+    "visits": 21071
+  },
+  "receipts": [
+    {
+      "sha": "e0ccadef25750e01c502cbb945752ca03b29c4fb",
+      "indices": [
+        0,
+        3,
+        6,
+        38
+      ]
+    },
+    {
+      "sha": "df40007fb2dc7d7c071ddf417840b2a9a359f227",
+      "indices": [
+        1,
+        4,
+        36,
+        39
+      ]
+    },
+    {
+      "sha": "f6dcd111d738a56323b691fe16ec94f0b5ea03fd",
+      "indices": [
+        2,
+        5,
+        37,
+        40
+      ]
+    },
+    {
+      "sha": "c61ee6635d64493a34bce43eb4acd24b823fa3a4",
+      "indices": [
+        41,
+        76,
+        113,
+        116
+      ]
+    },
+    {
+      "sha": "a5ad98b9fbd70ac685cddd1107e7660d0340c6cd",
+      "indices": [
+        74,
+        77,
+        114,
+        146
+      ]
+    },
+    {
+      "sha": "d41b378ca9811d2c0620b0f2dd270429218e6305",
+      "indices": [
+        75,
+        78,
+        115,
+        160
+      ]
+    },
+    {
+      "sha": "2df1e707c90eb0d73de3129d779796c737c5352b",
+      "indices": [
+        163,
+        195,
+        227
+      ]
+    },
+    {
+      "sha": "365380e1d1261a9c13c4a0ce0a46a594926020f2",
+      "indices": [
+        161,
+        193,
+        196,
+        228
+      ]
+    },
+    {
+      "sha": "5af69beb647d5f0767948b7157234017730dad25",
+      "indices": [
+        162,
+        194,
+        226,
+        229
+      ]
+    }
+  ]
+}
