@@ -1,0 +1,31 @@
+name: W248 exact diagnostics from immutable native archives
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths: ['.github/workflows/w248-read-native-diagnostics.yml']
+permissions:
+  actions: read
+jobs:
+  raw-diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read the three original archives and emit their content-bound compiler diagnostics
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64,hashlib,io,json,os,subprocess,zipfile
+          jobs=[["contour",15959251720,"20398e3a7556ae725418d881c1372ab3c4fef779cd7e161d8736a81178013af0"],["run47572456352",15965549013,"d538c183b9db17d3591a57448210f474375189e7b7351995330c1802f3b230d4"],["run47573743229",15965709127,"d41bcde303029ec1a630b9617c26f9e619731040316241b351dd55f462ccc993"]]
+          for name,artifact,digest in jobs:
+              raw=subprocess.check_output(["gh","api",f"/repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{artifact}/zip"])
+              assert hashlib.sha256(raw).hexdigest()==digest
+              with zipfile.ZipFile(io.BytesIO(raw)) as files:
+                  found=[p for p in files.namelist() if p.rsplit("/",1)[-1]=="compiler.log"]
+                  assert len(found)==1,(artifact,files.namelist())
+                  log=files.read(found[0])
+              print("W248_ORIGINAL_ARCHIVE",artifact,len(raw),digest,base64.b64encode(raw).decode(),flush=True)
+              print("W248_ORIGINAL_COMPILER",artifact,len(log),hashlib.sha256(log).hexdigest(),base64.b64encode(log).decode(),flush=True)
+          PY
