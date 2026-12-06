@@ -9,7 +9,7 @@ theorem MathFleet.W853.adjacent_band_average
     (right : ∀ i < n, b i ≤ a (i + 1)) :
     ((n : ℝ) + 1) * (∑ i ∈ Finset.range n, b i) ≤
       (n : ℝ) * (∑ i ∈ Finset.range (n + 1), a i) := by
-  have omit : ∀ m : ℕ, m ≤ n → ∀ j ≤ m,
+  have sumOmittingOne : ∀ m : ℕ, m ≤ n → ∀ j ≤ m,
       (∑ i ∈ Finset.range m, b i) + a j ≤ ∑ i ∈ Finset.range (m + 1), a i := by
     intro m
     induction m with
@@ -47,7 +47,7 @@ theorem MathFleet.W853.adjacent_band_average
   let A : ℝ := ∑ i ∈ Finset.range (n + 1), a i
   have all : ∀ j ∈ Finset.range (n + 1), B + a j ≤ A := by
     intro j hj
-    exact omit n le_rfl j (by have := Finset.mem_range.mp hj; omega)
+    exact sumOmittingOne n le_rfl j (by have := Finset.mem_range.mp hj; omega)
   have total := Finset.sum_le_sum all
   simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range,
     nsmul_eq_mul, Nat.cast_add, Nat.cast_one] at total

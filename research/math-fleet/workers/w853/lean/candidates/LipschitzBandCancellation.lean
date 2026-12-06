@@ -13,7 +13,7 @@ theorem MathFleet.W853.lipschitz_band_cancellation
   let d : Fin n → ℝ := fun i => x (σ i) - x i
   change |∑ i, d i * q i| ≤ K / 2 * ∑ i, (d i) ^ 2
   have squares : (∑ i, (x (σ i)) ^ 2) = ∑ i, (x i) ^ 2 :=
-    σ.sum_comp (fun i => (x i) ^ 2)
+    Equiv.sum_comp σ (fun i => (x i) ^ 2)
   have quadratic : (∑ i, (d i) ^ 2) = -(2 * ∑ i, d i * x i) := by
     calc
       _ = ∑ i, ((x (σ i)) ^ 2 - (x i) ^ 2) - 2 * (d i * x i) := by

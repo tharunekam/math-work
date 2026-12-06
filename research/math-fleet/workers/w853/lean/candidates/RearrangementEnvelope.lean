@@ -13,7 +13,7 @@ theorem MathFleet.W853.rearrangement_with_error
   let d : Fin n → ℝ := fun i => x i - x (σ i)
   change c / 2 * (∑ i, (d i) ^ 2) - E * (∑ i, |d i|) ≤ ∑ i, d i * h i
   have hsq : (∑ i, (x (σ i)) ^ 2) = ∑ i, (x i) ^ 2 :=
-    σ.sum_comp (fun i => (x i) ^ 2)
+    Equiv.sum_comp σ (fun i => (x i) ^ 2)
   have hquad : (∑ i, (d i) ^ 2) = 2 * ∑ i, d i * x i := by
     calc
       _ = ∑ i, (2 * (d i * x i) + ((x (σ i)) ^ 2 - (x i) ^ 2)) := by
