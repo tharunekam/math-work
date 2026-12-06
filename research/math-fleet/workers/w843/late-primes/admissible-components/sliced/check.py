@@ -101,8 +101,6 @@ def main():
     spec = importlib.util.spec_from_file_location("w843_native_loader", LOADER)
     loader = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(loader)
-    loader.TEMP = BUILD.parent / (BUILD.name + "-toolchain")
-    loader.TEMP.mkdir()
     manifest_bytes = (HERE / "generated" / "manifest.json").read_bytes()
     manifest = json.loads(manifest_bytes)
     if blob((KERNEL_SOURCES / "Component.lean").read_bytes()) != manifest["core_blob"]:
@@ -125,12 +123,24 @@ def main():
                 raise ValueError("exact generated source differs for " + item["name"])
     save("partition-manifest.json", manifest)
     report = {"worker_commit": head, "gap": gap, "platform": platform.platform(),
-              "machine": platform.machine(), "kernel": KERNEL, "official_asset": loader.ASSET,
+              "machine": platform.machine(), "kernel": KERNEL,
               "generator_sha256": digest(HERE / "generate.mjs"),
               "manifest_sha256": sha256(manifest_bytes).hexdigest(),
               "fresh_replay": "byte-identical", "complete": False, "modules": {}}
     try:
-        lean = loader.toolchain()
+        if platform.system() == "Windows":
+            loader.TEMP = BUILD.parent / (BUILD.name + "-toolchain")
+            loader.TEMP.mkdir()
+            lean = loader.toolchain()
+            report["official_asset"] = loader.ASSET
+        elif platform.system() == "Linux":
+            if os.environ.get("ELAN_TOOLCHAIN") != "leanprover/lean4:v4.33.1":
+                raise ValueError("Linux toolchain selection differs")
+            lean = Path(subprocess.check_output(["elan", "which", "lean"], text=True).strip())
+            report["toolchain"] = os.environ["ELAN_TOOLCHAIN"]
+        else:
+            raise ValueError("unsupported target platform")
+        report["compiler_sha256"] = digest(lean)
         version = subprocess.check_output([str(lean), "--version"], text=True, encoding="utf-8").strip()
         report["lean_version"] = version
         print(version, flush=True)
