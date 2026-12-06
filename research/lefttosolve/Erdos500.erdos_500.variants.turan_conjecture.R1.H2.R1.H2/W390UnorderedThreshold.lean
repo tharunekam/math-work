@@ -51,9 +51,15 @@ theorem edge_density_bound {n : ℕ} (hn : 4 ≤ n) (G : Finset (Finset (Fin n))
   have lo := ordered_defect_lower hpos (by norm_num : (0 : ℝ) ≤ 28 / 135) large
   have hi := W390SevenDensity.high_defect_bound hpos G hG hf
   have ordered : orderedEdgeProbability G ≤ 5 / 9 + (112 / 255 : ℝ) / n := by
-    nlinarith only [lo, hi, sq_nonneg (orderedEdgeProbability G - 5 / 9)]
+    have h := lo.trans hi
+    rw [div_eq_mul_inv (6 * (28 / 135 : ℝ)) (n : ℝ)] at h
+    rw [div_eq_mul_inv (112 / 255 : ℝ) (n : ℝ)]
+    nlinarith only [h, sq_nonneg (orderedEdgeProbability G - 5 / 9)]
   have collision := (edgeDensity_sub_orderedEdgeProbability (by omega : 3 ≤ n) hG).2
-  linarith only [ordered, collision]
+  calc
+    edgeDensity G ≤ orderedEdgeProbability G + 3 / (n : ℝ) := by linarith only [collision]
+    _ ≤ (5 / 9 + (112 / 255 : ℝ) / n) + 3 / (n : ℝ) := add_le_add_right ordered _
+    _ = _ := by ring
 
 /-- The H3 implication on its closed high-defect range. The cardinalities,
 quantifier order and normalization are those of the registered H3. -/

@@ -33,6 +33,7 @@ private theorem rotate (a b c : V) : ({a,b,c} : Finset V) = {b,c,a} := by
   simp only [Finset.mem_insert, Finset.mem_singleton]
   tauto
 
+omit [DecidableEq I] in
 private theorem replace_three (c : V → I) (H : Finset (Finset V))
     (hH : H ⊆ Finset.univ.powersetCard 3)
     (cross : ∀ e ∈ H, Set.InjOn c (↑e : Set V)) (clean : CleanOn H Finset.univ)
