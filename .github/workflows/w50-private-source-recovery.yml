@@ -1,0 +1,50 @@
+name: Verify the complete literal Lean sources of all 111 geometrically retained six-site roots
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - .github/workflows/w50-private-source-recovery.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/recover_retained_sources.py
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/recover_retained_sources.py
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/receipts/traditional-private-source-sha256.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 385499fdce772ede8df7d08b1eae1c8d809a4dc8
+          persist-credentials: false
+          path: producer
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/kept-six-binding-release.json
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/archives/retained-*-original.zip*
+      - name: Check every literal Lean source against its Git package and the earlier kernel's source SHA-256
+        run: |
+          set -euo pipefail
+          python driver/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/recover_retained_sources.py producer recovered
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path("recovered/source-recovery.json").read_bytes())
+          assert r["private_source_count"] == 1955
+          assert all(Path(f"recovered/ProjectionR{i}.lean").is_file() for i in range(5359,5470))
+          print(r["all_source_count"], "literal Lean files and", r["all_lean_utf8_bytes"], "bytes")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-numerical-sources-and-1955-kernel-hashes
+          path: recovered/
+          if-no-files-found: error
+          retention-days: 90
