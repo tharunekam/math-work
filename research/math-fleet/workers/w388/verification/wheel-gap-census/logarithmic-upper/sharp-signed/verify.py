@@ -89,9 +89,22 @@ def visit(name,src):
 visit("SharpSigned",sources/"SharpSigned.lean")
 (out/"closure.json").write_text(json.dumps({"external":sorted(external),"order":[
     {"name":name,"source_blob":git_blob(src),"sha256":hash_file(src)} for name,src in ordered]},indent=2)+"\n")
+# The published aggregate carries these dependencies as exact Git patches.
+# A plain Lake cache restore fetches the bases but does not run the post-update hook.
+# Apply only the two native inputs used by the OAI Jacobsthal closure and verify byte-level reversal.
+for package in ["PrimeNumberTheoremAnd","StrongPNT"]:
+    pkg = project/".lake"/"packages"/package
+    patch = project/"patches"/(package+"-lean4341.patch")
+    args = ["git","apply","--reverse","--check",str(patch)]
+    if subprocess.run(args,cwd=pkg,capture_output=True).returncode:
+        checked(["git","apply","--check",str(patch)],package+"-forward-check",pkg)
+        checked(["git","apply",str(patch)],package+"-apply",pkg)
+    checked(args,package+"-reverse-check",pkg)
+    pins[package] = {"base":output(["git","rev-parse","HEAD"],pkg),"patch_sha256":hash_file(patch)}
+(out/"pins.json").write_text(json.dumps(pins,indent=2)+"\n")
 checked(["lake","build",*sorted(external)],"OAI-dependencies",project)
 lean_path=output(["lake","env","printenv","LEAN_PATH"],project)
-env=dict(os.environ,LEAN_PATH=os.pathsep.join([str(private),lean_path]))
+env=dict(os.environ,LEAN_PATH=os.pathsep.join([str(private),*[str((project/p).resolve()) for p in lean_path.split(os.pathsep)]]))
 lean=shutil.which("lean")
 for name,src in ordered:
     target=private/(name+".lean")
