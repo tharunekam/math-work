@@ -1,0 +1,73 @@
+{
+  "run": 47674094712,
+  "job": 146159728020,
+  "worker": "483ea22dcbc5bd3d57a40090ebd6cc64f84d2c93",
+  "failed": {
+    "command": [
+      "lean",
+      "-j1",
+      "-M",
+      "5200",
+      "-o",
+      "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankIndex.olean",
+      "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankIndex.lean"
+    ],
+    "seconds": 18.359,
+    "exit": 1,
+    "stdout": "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankIndex.lean:100:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  complete (index k z) (n / 32)\nin the target expression\n  (have blocks := n / 32;\n    complete (index k z) blocks + digitSum 1 (n % 32) (z >>> (32 * blocks))) =\n    digitSum 1 n z\n\nk z n : ℕ\ncover : n ≤ 32 * k\nsize : 32 * k < 4294967295\n⊢ (have blocks := n / 32;\n    complete (index k z) blocks + digitSum 1 (n % 32) (z >>> (32 * blocks))) =\n    digitSum 1 n z\n'W844.PackedCount.RankWord.complete_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W844.PackedCount.RankWord.rank_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "positive_or_failed_axiom_reports": [
+    {
+      "time": "2026-12-06T20:17:02.0459101Z",
+      "module": "W844PackedCountAudit.lean",
+      "exit": 0,
+      "stdout": "'W844.PackedCount.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "time": "2026-12-06T20:17:38.0145808Z",
+      "module": "W844PackedSharedAudit.lean",
+      "exit": 0,
+      "stdout": "'W844.PackedCount.shared_eq' depends on axioms: [propext, Quot.sound]\n'W844.PackedCount.shared_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "time": "2026-12-06T20:17:56.8585775Z",
+      "module": "W844PackedAdaptive.lean",
+      "exit": 0,
+      "stdout": "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedAdaptive.lean:20:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'W844.PackedCount.adaptive_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "time": "2026-12-06T20:18:14.5024336Z",
+      "module": "W844PackedAdaptiveAudit.lean",
+      "exit": 0,
+      "stdout": "'W844.PackedCount.adaptive_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "time": "2026-12-06T20:18:33.0466381Z",
+      "module": "W844PackedRankWord.lean",
+      "exit": 0,
+      "stdout": "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankWord.lean:21:35: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nD:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankWord.lean:49:28: warning: Variable name `hw` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hw\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'W844.PackedCount.RankWord.quotient_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "time": "2026-12-06T20:18:50.8004258Z",
+      "module": "W844PackedRankWordAudit.lean",
+      "exit": 0,
+      "stdout": "'W844.PackedCount.RankWord.quotient_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "time": "2026-12-06T20:19:09.1539691Z",
+      "module": "W844PackedRankIndex.lean",
+      "exit": 1,
+      "stdout": "D:\\a\\math-work\\math-work\\formal\\OMAReductions\\W844PackedRankIndex.lean:100:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  complete (index k z) (n / 32)\nin the target expression\n  (have blocks := n / 32;\n    complete (index k z) blocks + digitSum 1 (n % 32) (z >>> (32 * blocks))) =\n    digitSum 1 n z\n\nk z n : ℕ\ncover : n ≤ 32 * k\nsize : 32 * k < 4294967295\n⊢ (have blocks := n / 32;\n    complete (index k z) blocks + digitSum 1 (n % 32) (z >>> (32 * blocks))) =\n    digitSum 1 n z\n'W844.PackedCount.RankWord.complete_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W844.PackedCount.RankWord.rank_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "time": "2026-12-06T20:19:46.1984372Z",
+      "module": "W854Prefix128Audit.lean",
+      "exit": 0,
+      "stdout": "'W854.Prefix128.rank_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "repair": "State the zeta-reduced rank goal explicitly before rewriting complete_eq, exposing (n/32) as a concrete occurrence instead of a local let-bound blocks variable.",
+  "source_before": "4b49787d7cc3f29059db67503476d2b92fbfd3a2",
+  "pending": "New native check required. No previously failed rank_eq is credited as a theorem."
+}

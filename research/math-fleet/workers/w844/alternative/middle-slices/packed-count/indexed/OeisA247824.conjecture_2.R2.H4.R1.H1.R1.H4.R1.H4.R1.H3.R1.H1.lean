@@ -2578,7 +2578,7 @@ def rank (table : Index) (z n : ℕ) : ℕ :=
 theorem rank_eq (k z n : ℕ) (cover : n ≤ 32*k) (size : 32*k < 4294967295) :
     rank (index k z) z n = ∑ i ∈ Finset.range n, (z.testBit i).toNat := by
   rw [← bit_sum]
-  unfold rank
+  change complete (index k z) (n/32) + digitSum 1 (n%32) (z >>> (32*(n/32))) = digitSum 1 n z
   rw [complete_eq k (n/32) z (by omega) size, Nat.shiftRight_eq_div_pow]
   have split := append_digits 1 (32*(n/32)) (n%32) z
   rw [show 32*(n/32) + n%32 = n by omega] at split
