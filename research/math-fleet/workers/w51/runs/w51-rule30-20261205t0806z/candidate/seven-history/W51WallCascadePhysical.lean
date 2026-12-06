@@ -67,22 +67,29 @@ private theorem matching (x y : Nat → Bool) (d n : Nat)
 
 /-- Two evolutions with unrelated driving histories and equal terminal
 tails have equal k-row towers beyond any common reset word. -/
-theorem tower_agreement {w v X Y} (ex : Evolves w X) (ey : Evolves v Y) (a b k d : Nat)
-    (word : read (X (a+k)) d (5*k)=reset k)
+theorem tower_agreement_of_reset {w v X Y} (ex : Evolves w X) (ey : Evolves v Y) (a b k d L : Nat) (wordBits : List Bool)
+    (closes : ∀ s t : List Pair, s.length=k → t.length=k → run wordBits s=run wordBits t)
+    (word : read (X (a+k)) d (L)=wordBits)
     (same : ∀ j, d≤j → X (a+k) j=Y (b+k) j) (h : Nat) :
-    tower w X a (d+5*k+h) k=tower v Y b (d+5*k+h) k := by
-  have readY : read (Y (b+k)) d (5*k)=reset k :=
-    (matching _ _ d (5*k) (fun i _ => same (d+i) (by omega))).symm.trans word
-  have eq0 := synchronizes k (tower w X a d k) (tower v Y b d k)
+    tower w X a (d+L+h) k=tower v Y b (d+L+h) k := by
+  have readY : read (Y (b+k)) d (L)=wordBits :=
+    (matching _ _ d (L) (fun i _ => same (d+i) (by omega))).symm.trans word
+  have eq0 := closes (tower w X a d k) (tower v Y b d k)
     (tower_length _ _ _ _ _) (tower_length _ _ _ _ _)
   rw [← word,scans ex] at eq0
-  have eqY : run (read (X (a+k)) d (5*k)) (tower v Y b d k)=tower v Y b (d+5*k) k := by
+  have eqY : run (read (X (a+k)) d (L)) (tower v Y b d k)=tower v Y b (d+L) k := by
     rw [word,← readY,scans ey]
   rw [eqY] at eq0
   induction h with
   | zero => exact eq0
   | succ h ih =>
-    rw [show d+5*k+(h+1)=d+5*k+h+1 by omega,← advances ex,← advances ey,ih,same _ (by omega)]
+    rw [show d+L+(h+1)=d+L+h+1 by omega,← advances ex,← advances ey,ih,same _ (by omega)]
+
+theorem tower_agreement {w v X Y} (ex : Evolves w X) (ey : Evolves v Y) (a b k d : Nat)
+    (word : read (X (a+k)) d (5*k)=reset k)
+    (same : ∀ j, d≤j → X (a+k) j=Y (b+k) j) (h : Nat) :
+    tower w X a (d+5*k+h) k=tower v Y b (d+5*k+h) k :=
+  tower_agreement_of_reset ex ey a b k d (5*k) (reset k) (synchronizes k) word same h
 
 private theorem select_time (w v X Y) (a b j : Nat) (k : Nat)
     (eq : tower w X a j k=tower v Y b j k) (t : Nat) (ht : t<k) :
@@ -96,6 +103,13 @@ private theorem select_time (w v X Y) (a b j : Nat) (k : Nat)
       exact congrArg Prod.snd parts.1
     · exact ih parts.2 (by omega)
 
+theorem row_agreement_of_reset {w v X Y} (ex : Evolves w X) (ey : Evolves v Y) (a b k d L : Nat) (wordBits : List Bool)
+    (closes : ∀ s t : List Pair, s.length=k → t.length=k → run wordBits s=run wordBits t)
+    (word : read (X (a+k)) d (L)=wordBits)
+    (same : ∀ j, d≤j → X (a+k) j=Y (b+k) j) (h t : Nat) (ht : t<k) :
+    X (a+t) (d+L+h)=Y (b+t) (d+L+h) :=
+  select_time _ _ _ _ _ _ _ _ (tower_agreement_of_reset ex ey a b k d L wordBits closes word same h) t ht
+
 /-- Arbitrarily many earlier physical rows agree on the entire
 remaining western ray after this linear-sized observed word. -/
 theorem row_agreement {w v X Y} (ex : Evolves w X) (ey : Evolves v Y) (a b k d : Nat)
@@ -106,6 +120,8 @@ theorem row_agreement {w v X Y} (ex : Evolves w X) (ey : Evolves v Y) (a b k d :
 
 #print axioms advances
 #print axioms scans
+#print axioms tower_agreement_of_reset
+#print axioms row_agreement_of_reset
 #print axioms tower_agreement
 #print axioms row_agreement
 end W51.WallCascadePhysical
