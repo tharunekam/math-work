@@ -56,7 +56,7 @@ theorem signed_two_child_and_occupation (x y X Y dx dy p : Int)
     x ≤ 2*y ∧ 3*x ≤ 2*p := by omega
 
 theorem colex_deficit (x y z xt xs yt ys : Int)
-    (now : x=xt+xs) (prev : y=yt+ys) :
+    (now : x=xt+xs) (_prev : y=yt+ys) :
     y+z-x = (y-xt)+(yt-xs)+(z-yt) := by omega
 
 theorem signed_fibonacci_and_two_back (x y z X Y Z dx dy dz q : Int)

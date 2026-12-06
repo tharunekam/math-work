@@ -63,14 +63,8 @@ theorem crossing_balance {α : Type} (xs : List α) (height : α → Nat)
 
 private theorem disjoint_at_middle (u v d : Nat) (h : u≤v+1) (j : v≤u+1) :
     inflow u v (d+1) + outflow u v d ≤ ind (u=d) := by
-  by_cases up : ¬d+1≤u ∧ d+1≤v
-  · have me : u=d := by omega
-    have no : ¬(d≤u ∧ ¬d≤v) := by omega
-    simp [inflow,outflow,ind,up,no,me] at * <;> omega
-  · by_cases down : d≤u ∧ ¬d≤v
-    · have me : u=d := by omega
-      simp [inflow,outflow,ind,up,down,me] at * <;> omega
-    · simp [inflow,outflow,ind,up,down]
+  unfold inflow outflow ind
+  split <;> split <;> split <;> omega
 
 theorem neighboring_exits {α : Type} (xs : List α) (height : α → Nat)
     (a : α → α) (perm : (xs.map a).Perm xs) (d : Nat)
