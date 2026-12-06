@@ -85,7 +85,39 @@ function checkRow(target,chosen,blockSize=65504) {
   return {x:target.x,rank:chosen,prime:index.primes[chosen-1],block_size:blockSize,odd_positions:count,
           nonzero_odd_prefix_queries:distinct,intersections,max_weight:maxWeight,weighted_sum:sum,blocks};
 }
-module.exports={checkRow};
+// Emit one literal challenge used by the Lean algebra proof. Offsets in the
+// challenge are zero based among odd numbers 2*(base+j)+1.
+function extractBlock(target,chosen,base,length) {
+  const index=makeRoughIndex(target.z), queries=queriesForRank(target,chosen,index);
+  const stops=new Int32Array(length+1);
+  let total=0;
+  for(const [k,c] of queries) if(k>base) {
+    total+=c;
+    if(k<=base+length) stops[k-base]+=c;
+  }
+  const masks=[[],[]],weights=[], primes=index.primes.slice(0,chosen);
+  let survivorMask=0n,weightedSum=0;
+  for(let j=0;j<length;j++) {
+    const v=2*(base+j)+1, bit=1n<<BigInt(j);
+    if(primes.every(p=>v%p!==0)) {
+      survivorMask|=bit; weightedSum+=total;
+    }
+    let m=Math.abs(total),sign=Number(total<0);
+    while(m) {
+      const i=31-Math.clz32(m&-m);
+      masks[sign][i]=(masks[sign][i]??0n)|bit;
+      m=(m&(m-1))>>>0;
+    }
+    weights.push(total);
+    total-=stops[j+1];
+  }
+  const planes=[];
+  for(const [s,side] of masks.entries()) for(const [j,mask] of side.entries())
+    if(mask) planes.push([(s?-1:1)*2**j,"0x"+mask.toString(16)]);
+  return {x:target.x,rank:chosen,prime:primes.at(-1),base,length,weights,
+    survivor_mask:"0x"+survivorMask.toString(16),planes,weighted_sum:weightedSum};
+}
+module.exports={checkRow,extractBlock};
 if(require.main===module) {
   const fs=require("node:fs");
   const [spec,which,rank]=process.argv.slice(2);
