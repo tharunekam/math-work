@@ -355,3 +355,5 @@ Completed the other eight disjoint high-plateau phases. All twelve residue class
 - 2026-12-06 g13: derived quantitative clustered distinct-prime support for arbitrary dense moving Catalan families, sharpened central necessary prefix scale to u/log u, and proved a sparse support with divergent mean for K=u^a (1/2<a<1). Written deduction, not Lean or full proof. See theory/short-fibonacci-prefix/generation13/README.md.
 
 - 2026-12-06 g13: two exhaustive coverage algorithms verified at least four distinct prime summands on 134217728 new consecutive integers [50013958643713,50014092861440]; third exact trial-division audit verified 30752 fallback prime occurrences. See search/contiguous-four-20261206-g13/RECEIPT.json. No counterexample or universal proof.
+
+- Generation 14: 512 targeted disjoint CRT classes above 10^16, 7,044,268 targets, each has >=3 distinct primes. Independent inventory and deterministic twelve-base audit verified 21,132,804 witness occurrences; no low target. See `search/targeted-1e16-g14/RECEIPT.json`. Full conjecture unresolved.
