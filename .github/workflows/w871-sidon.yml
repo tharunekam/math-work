@@ -67,6 +67,8 @@ jobs:
             if [[ "$(basename "$source")" = DifferenceAvoidance.lean ]]; then
               echo '#print axioms Erdos39.positiveDifference_unique' >> WorkerCheck.lean
               echo '#print axioms Erdos39.avoid_finite_differences' >> WorkerCheck.lean
+            elif [[ "$(basename "$source")" = SeparatedUnion.lean ]]; then
+              echo '#print axioms Erdos39.isSidon_separated_union' >> WorkerCheck.lean
             fi
             echo 'lake env lean -DwarningAsError=true WorkerCheck.lean'
             lake env lean -DwarningAsError=true WorkerCheck.lean
