@@ -1,0 +1,21 @@
+# Fixed signed indices in the square-height construction
+
+In the primitive family take odd A>0, integer h≥3, B=4(Ah²+1), and N=2Ah²+1. The two raw coefficients are a=hA and b=hB, with ab+1=N². We require the integer square z²=1+Bh². Starting from (1,1), let the signed Pell matrix with rows (N,a) and (b,N) to the power j give roots P,Q. Then u=(P²−1)/a and its successor v are integers, with w=Nu+PQ and uv+1=w². The third raw coefficient is c=u+v+2w=a+b+2(N+1)w. The four prescribed primitive inputs are h²,hu,hv and (c/h−A−B)/(AB) whenever the last is integral and the four are distinct and positive. The standard orbit and integrality identities are derived in this directory's earlier fixed-height construction.
+
+The regular divisibility condition is hA | 4h j(j+1)+2j+1. Put K=2j+1. Equivalently h divides K and A divides K²−1+K/h. For the nondegenerate indices considered here this second integer is positive. This reduces an unbounded coefficient and parameter search to factoring two explicit positive integers per signed index. Even h is automatically excluded in this zero-orbit calculation. Cases j=0,−1 are omitted, and h=1 belongs to the previously investigated pronic construction.
+
+For every nondegenerate integer |j|≤50,000 and every h≥3 the verifier enumerated 552,675 (j,h) choices, tested 5,305,692 positive odd divisor candidates and checked each surviving square by integer square root. The universal A=1 contributed once per (j,h). The other 9,021 indexed models represent 5,237 different (h,A) pairs. Among those indexed models 312 have A<h² and 2,967 have z≡1+2h² modulo 4h⁴. The latter count refers specifically to that residue class. On every one of the 9,021 models the only positive input ≤1,048,576 was the fixed input h². This finite input scan encompassed 9,459,204,096 model-input pairs.
+
+## Replacing the coefficient pair
+
+The four integers a,b,u,v have all six pair products one less than a square. Choose any two entries S,T to become source inputs. Take the other pair D,E as coefficients and either sign of the chosen square root w of ST+1. We tried third coefficients
+
+$$
+c_1=S+T\pm2w,\qquad c_2=(4w^2-2)c_1+2(S+T).
+$$
+
+Both preserve the squares at S and T by the binary Pell recurrence. All pairs were normalized by their exact common gcd g, producing coefficients (D/g,E/g,c_i/g) and source inputs gS,gT. Although u and v can have many digits, any common divisor of u,v divides (b−a)²−4. Indeed v=(2N²−1)u+(a+b)+2NPQ and (PQ)²≡1 mod gcd(u,v). This computes the exact gcd from modular powers of the Pell matrix. All three coefficients of every alternative sector were distinguished by direct modular comparison. The two input entries are distinct and differ by more than two in these models, so S+T−2|w| is positive. They lie among a,b,u,v with b−a>2 and the two large neighboring u,v separated from a,b and one another. In either direction the recurrence u_{j+1}+u_{j−1}=(4N²−2)u_j+2(a+b), with u₀=0 and u_{±1}=a+b±2N>0, shows that from |j|=2 onward the values exceed b+2 and the adjacent differences exceed two. The verifier also checks that both large source inputs lie above each search cutoff.
+
+There were 23 alternative signed sectors per source model after excluding only the original choice. For all 207,483 indexed alternatives the scan tested every 1≤x≤16,384. There were 3,399,401,472 tests, 51,762 prescribed inputs in this interval, and every other candidate failed an exact modular square test. The 162 source models with |j|≤1,000 additionally gave 3,726 indexed alternatives scanned through 65,536 (244,187,136 tests). On these 3,726 we also tested the regular candidate (c−a−b)/(ab) for sorted primitive coefficients and both positive fixed candidates gD/(2(M+1)),gE/(2(M+1)), where M²=DE+1, on first-step sectors. None added a new positive input. These counts are indexed sectors, with no deduplication claim between sectors or sources.
+
+Run `node signed-index-transpositions.mjs` and compare its JSON to the included receipt. The bit masks encode exact quadratic residue necessities, keep zeros, and are followed by further prime tests or exact arithmetic. The coefficient census is complete in the stated index range. Input tests have the stated finite height cutoffs.
