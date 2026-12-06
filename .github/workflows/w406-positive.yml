@@ -1542,7 +1542,7 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 160
     concurrency:
-      group: ${{ contains(github.event.head_commit.message, '[merged-rule]') && 'math-fleet-w406-merged-successor-rule' || 'math-fleet-w406-early-stock-native-path' }}
+      group: ${{ contains(github.event.head_commit.message, '[warm-imports]') && 'math-fleet-w406-prebuilt-merged-successor-rule' || contains(github.event.head_commit.message, '[merged-rule]') && 'math-fleet-w406-merged-successor-rule' || 'math-fleet-w406-early-stock-native-path' }}
       cancel-in-progress: ${{ contains(github.event.head_commit.message, '[finite-product]') }}
     env:
       BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
@@ -1550,6 +1550,7 @@ jobs:
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       WORKER: research/math-fleet/workers/w406/positive/fallback
       PYTHONUTF8: '1'
+      WARM_FULL: ${{ contains(github.event.head_commit.message, '[warm-imports]') && 'yes' || 'no' }}
       MERGED_RULE: ${{ contains(github.event.head_commit.message, '[merged-rule]') && 'yes' || 'no' }}
       SHORT_SIBLINGS: ${{ contains(github.event.head_commit.message, '[short-siblings]') && 'yes' || 'no' }}
     steps:
@@ -1560,6 +1561,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$WARM_FULL" == yes ]]; then
+            previous="repos/$GITHUB_REPOSITORY/actions/runs/47625545992"
+            gh api "$previous" | jq -e '.head_sha == "0f35cb1cda9985380248f29e39a60067631370ec" and .head_branch == "research/math-fleet/w406"' >/dev/null
+            gh api "$previous/jobs?per_page=100" > previous-cold-jobs.json
+            if jq -e '([.jobs[] | select(.id == 146006096498 and .name == "early_stock" and .status == "queued" and (.runner_id // 0) == 0)] | length == 1) and ([.jobs[] | select((.runner_id // 0) != 0 or .status == "in_progress")] | length == 0)' previous-cold-jobs.json >/dev/null; then
+              gh api --method POST "$previous/cancel" --silent
+            fi
+          fi
           if [[ "$MERGED_RULE" == yes ]]; then
             current="repos/$GITHUB_REPOSITORY/contents/$WORKER/verification/47618203174-1-0.json?ref=research/math-fleet/w406"
             if gh api "$current" > product-receipt.json 2> product-status.txt; then
@@ -1691,6 +1700,10 @@ jobs:
           lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Build and record the ten unchanged upstream dependencies
+        if: steps.priority.outputs.proceed == 'true' && env.WARM_FULL == 'yes'
+        shell: bash
+        run: python3 "work/$WORKER/warm_imports.py" "$GITHUB_WORKSPACE"
       - name: Check each exact file and immediately record its original stock verdict
         if: steps.priority.outputs.proceed == 'true'
         shell: bash

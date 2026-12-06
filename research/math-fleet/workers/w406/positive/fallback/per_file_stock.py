@@ -46,6 +46,10 @@ def publish(relative, payload):
 
 def plan():
     root = FILES[0]
+    if os.environ.get("WARM_FULL") == "yes":
+        sources = {**SHORT, root: "canonical-rule/" + root}
+        expected = {**EXPECTED, root: "03028ad6c242307fcda2187f1d7daf46ef80f05f"}
+        return FILES, FILES, sources, expected
     if os.environ.get("MERGED_RULE") == "yes":
         return [root], [root], {root: "canonical-rule/" + root}, {root: "03028ad6c242307fcda2187f1d7daf46ef80f05f"}
     if os.environ.get("SHORT_SIBLINGS") == "yes":
