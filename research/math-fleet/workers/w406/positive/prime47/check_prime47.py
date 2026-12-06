@@ -104,7 +104,23 @@ def check(workspace):
     env = {key: value for key, value in os.environ.items() if key not in {"GH_TOKEN", "GITHUB_TOKEN"}}
     env["OMA_FC"] = str(workspace / "formal")
     outcomes = [original]
-    for index, name in enumerate(FILES[1:], start=1):
+    start = 1
+    short = os.environ.get("SHORT_CHILDREN") == "yes"
+    if short:
+        parent = FILES[1]
+        prior = Path(__file__).parent / "verification/47651408452-1-file-1.json"
+        if git(workspace / "work", "hash-object", str(prior)) != "6658a48c08af744eb43651ac289d5ce11fb96124":
+            raise ValueError("unexpected original prime-47 receipt")
+        checked = json.loads(prior.read_text(encoding="utf-8"))
+        if (checked["file"] != parent or checked["source_blob"] != git(canonical, "rev-parse", "HEAD:" + parent)
+                or checked["canonical"] != os.environ["BASE"] or checked["formal"] != os.environ["FCPIN"]
+                or checked["mathlib"] != os.environ["MATHPIN"] or checked["exit"] != 0
+                or checked["verdict"].get("verdict") != "accepted"):
+            raise ValueError("the prime-47 prerequisite differs from its official stock acceptance")
+        outcomes.append({"file": parent, "exit": checked["exit"], "verdict": checked["verdict"]})
+        start = 2
+    for index, name in enumerate(FILES[start:], start=start):
+        relative_source = Path("short", name) if short and name.startswith("proofs/") else Path(name)
         basename = Path(name).name
         verdict = results/("verdict-"+basename+".json")
         args = ["bash","tools/check.sh",name,str(verdict)]
@@ -118,7 +134,8 @@ def check(workspace):
         outcomes.append({"file":name,"exit":proc.returncode,"verdict":data})
         payload = {
             "file": name, "source_blob": git(canonical, "rev-parse", "HEAD:" + name),
-            "source_commit": os.environ["GITHUB_SHA"], "source_path": os.environ["WORKER"] + "/" +\n                ("short/" if os.environ.get("SHORT_CHILDREN") == "yes" and name.startswith("proofs/") else "") + name,
+            "source_commit": os.environ["GITHUB_SHA"],
+            "source_path": (Path(os.environ["WORKER"]) / relative_source).as_posix(),
             "candidate_commit": git(canonical, "rev-parse", "HEAD"),
             "candidate_tree": git(canonical, "rev-parse", "HEAD^{tree}"),
             "canonical": os.environ["BASE"], "formal": os.environ["FCPIN"], "mathlib": os.environ["MATHPIN"],
