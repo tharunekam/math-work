@@ -1,0 +1,13 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+if(!Uint8Array.fromBase64)Uint8Array.fromBase64=s=>Uint8Array.from(Buffer.from(s,'base64'));
+const [catalogue,bank,host,models,out]=process.argv.slice(2);
+const cat=JSON.parse(readFileSync(catalogue,'utf8')).coordinate_catalogue;
+const q=JSON.parse(readFileSync(bank,'utf8'));
+const {sampleNativeData}=await import(pathToFileURL(resolve(host)));
+const {rebuildScopedNativeTables}=await import(pathToFileURL(resolve(models)));
+const g=sampleNativeData(cat,[]),H=rebuildScopedNativeTables(g,cat,q.signed_domains).flat();
+const original=[[1,0],...g.initial.flatMap(s=>s.axes.map(d=>[d,s.t]))];
+if(original.length!==109||H.length!==q.final_native_rows)throw Error('incorrect scoped data');
+writeFileSync(out,[original.length,...original.map(p=>p.join(' ')),H.length,...H.map(r=>[r.support,r.id,...r.cells.flat()].join(' '))].join('\n')+'\n');
