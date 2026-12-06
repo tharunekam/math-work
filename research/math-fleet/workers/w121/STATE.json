@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g28-rectangular-rank-20261206t1136z",
-  "generation": 28,
+  "run_id": "w121-erdos165-g29-critical-neighborhoods-20261206t1245z",
+  "generation": 29,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Continue from exact pure rectangular rank classification: all asymmetric K_{p,q} are locally safe, even when sides differ by one, and the only exceptional pure rectangles are balanced orders 1,2,3 (minimum rank m+1). Seek constraints from global deletion-critical signed degree quotas or genuinely independent surgery; local templates alone do not settle root. Inspect standalone rectangular strict request 06b7399caccb83ca0549cd4a345bf568c294258b and earlier seven-module replay 47640279334. PRIORITY: upstream PR 207605 by Cameron-Lyons adds exact H3 with different proof blob; earlier tharunekam all-author receipt 36280 preserved; no duplicate filing. Existing signed publisher should adjudicate current receipts and attribution; neutral PR comment attempt returned 403.",
-  "checkpointed_at": "2026-12-06T11:40:34Z",
+  "next_action": "Resume deletion-critical signed degree quota obstructions. Exact optimal pure rectangle rank under two-sided quotas is now classified; seek nonlocal or actual extremal-neighborhood hypotheses, not another unconditional local template. Root remains open. Check standalone three-module strict run 47652419310 and repaired seven-module run 47640279334. PUBLICATION: both exact H2 (PR 208229) and H3 (PR 207605) now have overlapping open PRs from Cameron-Lyons, different proof blobs; original signed sequences 36646 and 36280 respectively preserved. Existing authenticated publisher should reconcile signed receipt order and attribution; neutral comment attempts returned HTTP 403. No duplicate filing.",
+  "checkpointed_at": "2026-12-06T13:00:20Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -2195,15 +2195,83 @@
         47619832917
       ],
       "failure": "Earlier CrossAugmentedSplitting Boolean triangle case, already repaired at dad71468bc1dd0de8b8b039ece20ed89dd6e429f; repair replay 47640279334 queued at read."
+    },
+    "quota_rectangle_classification": {
+      "scope": "Mathematical auxiliary theorem, not a solution of the root.",
+      "statement": "For p split rows and q exterior columns of a pure complete bipartite rectangle, each row weight in [b,q-b], 0<=2b<=q, optimal augmented rank is max(p,q)+epsilon. Epsilon=1 iff (q>0,p>q,2b=q) or (p=q>0 and (q<=3 or q-2b<=1)); otherwise zero.",
+      "proof_commit": "3aec695773aef2ed87da96661c22352908b4e05e",
+      "proof_path": "research/math-fleet/workers/w121/runs/erdos165/residual/QuotaRectangleClassification.md",
+      "lean_candidates": [
+        {
+          "commit": "18cf5cc0d07c27a4431d357cd4c16907fbe03e99",
+          "file": "QuotaRectangleClassification.lean",
+          "sha256": "b19955b9224037ac9599f5683af2a6e5ca2be04c551378ca1aa77a9441fec21a"
+        },
+        {
+          "commit": "a067f9b0cdecb268019d288e865f201263177a2d",
+          "file": "RectangleLeafExtension.lean",
+          "sha256": "7b230c3f9def23123e8836561774632816c0b3620db2df629912d1a7f4b9d0a1"
+        }
+      ],
+      "audit": {
+        "source_commit": "8762c3817b5c5f2edb0e9fe160518a039d5058d6",
+        "structural_source_commit": "c2b461471599ebb0084c9fa2e9aa81736b6481fc",
+        "result_commit": "3d0bb43fd1f837c73556a89aea5ca10f160b03bc",
+        "quota_scenarios": 54,
+        "row_multisets": 34362,
+        "explicit_templates": 546,
+        "unit_bounds": 1178,
+        "width_one_covers": 683,
+        "leaf_extensions": 6572,
+        "cyclic_containments": 81858,
+        "status": "passed, exact local execution and source readback"
+      },
+      "checker": {
+        "request_commit": "0b573b9ea4c0e51a6e5f76eb3bdfa1b12221ddbe",
+        "run": 47652419310,
+        "status": "queued; source hashes verified, no kernel acceptance yet"
+      },
+      "limitation": "Common full surviving neighborhoods of size 2b+1 and balanced split rows force an extra independent vertex under the degree quota; no proof such neighborhoods occur with sufficient deletion margin in a genuine counterexample."
+    },
+    "publication_readback_20261206t1300z": {
+      "original_signed_sequences": {
+        "H2": 36646,
+        "H3": 36280
+      },
+      "actual_archived_and_pinned_fork_blobs_match": true,
+      "successful_official_and_clean_runs": [
+        47492965060,
+        47494355926,
+        47495571912,
+        47489315635,
+        47490321343
+      ],
+      "canonical": "Both exact paths 404 on main; no merge confirmed.",
+      "live_signed_endpoints": "inaccessible independently; prior archived verification available",
+      "overlap_H2": {
+        "pr": 208229,
+        "author": "Cameron-Lyons",
+        "created_at": "2026-12-06T12:31:34Z",
+        "proof_blob": "6d15a53cf57c0130a64b54dcd8fc7a5235cbb6a1",
+        "status": "open/unmerged; no CI run returned; signed receipt time unknown",
+        "alert_commit": "c11acdb05b9fd9fb97da98075f29db64a2b9b367",
+        "comment": "403, not posted"
+      },
+      "overlap_H3": {
+        "pr": 207605,
+        "status": "open/unmerged"
+      },
+      "no_duplicate_filing": true,
+      "root_pr_census": "Three related changed-file lists read, four failed; comprehensive fork census incomplete."
     }
   },
   "lease_claim": {
-    "generation": 28,
-    "run_id": "w121-erdos165-g28-rectangular-rank-20261206t1136z",
-    "claim_commit": "97df7dc9444e8b5eff8f6244c9928e0cd8162301",
-    "expires_at": "2026-12-06T13:05:00Z",
-    "method": "Exact-blob compare-and-swap on central registry; offline planner and exact-head Git CAS not executed.",
+    "generation": 29,
+    "run_id": "w121-erdos165-g29-critical-neighborhoods-20261206t1245z",
+    "claim_commit": "dbf8f2538d67dee09032559822c70217ed2d1a70",
+    "expires_at": "2026-12-06T14:15:00Z",
+    "method": "Exact-head Git compare-and-swap; followed claim planner semantics without executing offline Python planner.",
     "release_planned": true
   },
-  "checkpoint_time_note": "Checkpoint after the observed overlapping PR creation time; exact wall-clock checkpoint time not independently captured."
+  "checkpoint_time_note": "Last observed repository commit timestamp; actual subsequent commit time may differ."
 }
