@@ -61,3 +61,5 @@ A cyclic Sidon ruler and an independent-set estimate extend the existence certif
 ## Lean 4.33.1 core proofs
 
 The pinned kernel checks the predecessor-window bound for sparse anchors, uniqueness of the alternating dyadic labels, and a capacity bound for disjoint binary branching levels. The binary theorem already rules out the modeled 29-scale configuration. The infinite construction remains open. [Sparse anchors](SparseAnchor.lean) · [Signed labels](SignedDyadicTags.lean) · [Binary capacity proof and verification](valuation-kernel.json)
+
+Lean checks the 123 exact dyadic quotas, 30 cyclic supply bounds and their scale permutation, five square-root intervals, 23 short-window bounds, and 25 final supply bounds. The smallest spare supply in the final windows is 380,746,982,823 at scale 116. The quotas sum to 533,499,700,275,615. This checks the arithmetic component of the finite construction. [Arithmetic certificate](Arc122Arithmetic.lean) · [Combinatorial construction](arc-horizon.md)
