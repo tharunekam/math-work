@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 const read=x=>fs.readFileSync(new URL(x,import.meta.url),'utf8');
 const src=read('SharpDensity.lean');
 const c=JSON.parse(read('minimum-exact.json'));
+const stronger=JSON.parse(read('stability-27.json'));
 function expand(c,s){
  const rs=c[s].signed_rows;const V=c.upper.map((_,i)=>i),set=new Set(c.distinguished),sgn=s==='low'?1:-1;
  const base=[...V.map(j=>V.map(i=>+(i===j))),...c.masks.map(m=>V.map(i=>2-5*(m>>i&1))),V.map(i=>sgn*(set.has(i)?-3:1))],ridx=new Map(base.map((v,i)=>[v.toString(),i])),pairs=new Map();
@@ -36,4 +37,9 @@ for(let j=0;j<16;j++)for(let i=0;i<16;i++){
 }
 for(const needle of ['1197468 * ((if i=j then (30 : Int) else 0)','0 ≤ evalRow w false 46',
  'then -guardCoeff z else guardCoeff z','[8,9,11,12]','[4,5,6,14]','≤ 12',' = 222','(37 : ℝ)/150 < energy w'])assert.ok(src.includes(needle));
-console.log(JSON.stringify({low_terms:low.terms.length,high_terms:expand(c,'high').terms.length,rank_rows:pick.length,coordinate_identities:checks,theorems:['minimum_bound','attaining_weights','extremal_admissible','extremal_energy','strict_independence_bound'],lean_elaboration:'pending'},null,2));
+const extra=expand({...c,low:stronger},'low');
+assert.deepEqual(linesAfter('private def strongerRows').map(x=>JSON.parse(x.slice(1))),extra.rows);
+assert.deepEqual(linesAfter('private def strongerTerms').map(x=>{const [a,b,t]=x.slice(1,-1).split(',');return [+a,+b,t];}),extra.terms);
+const D=BigInt(stronger.denominator),B=BigInt(stronger.beta_denominator),P=BigInt(stronger.beta_numerator),lo=37n*D/150n;
+for(const val of [900n*B*D,900n*B*lo,D*P,900n*B,D,lo])assert.ok(src.includes(String(val)));
+console.log(JSON.stringify({stability_terms:extra.terms.length,stability_signed_rows:extra.rows.length,low_terms:low.terms.length,high_terms:expand(c,'high').terms.length,rank_rows:pick.length,coordinate_identities:checks,theorems:['minimum_bound','attaining_weights','extremal_admissible','extremal_energy','strict_independence_bound','stability_27'],lean_elaboration:'pending'},null,2));
