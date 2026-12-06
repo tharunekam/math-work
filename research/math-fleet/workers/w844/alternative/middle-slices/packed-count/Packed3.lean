@@ -1,4 +1,5 @@
 import OMAReductions.W844PackedCountFilter
+import OMAReductions.W844PackedShared
 import OMAReductions.W844Prepared3
 
 /-!
@@ -15,14 +16,15 @@ open W844MiddleExact H2EasyI H2MiddleRange Prepared
 
 /-- Packed addition counts every bounded physical word. The original evaluator handles larger inputs. -/
 noncomputable def population (z length : ℕ) : ℕ :=
-  if length ≤ 524286 then W844.PackedCount.count ((length+31)/32) z
+  if length ≤ 524286 then W844.PackedCount.shared32 ((length+31)/32) z % 4294967295
   else H1P2E.ecnt z length
 
 theorem population_eq {z length : ℕ} (hz : z < 2^length) :
     population z length = H1P2E.ecnt z length := by
   unfold population
   split_ifs with hs
-  · exact (W844.PackedCount.count_filter hz hs).trans (H1P2E.ecnt_spec hz hs le_rfl).symm
+  · rw [W844.PackedCount.shared_eq]
+    exact (W844.PackedCount.count_filter hz hs).trans (H1P2E.ecnt_spec hz hs le_rfl).symm
   · rfl
 
 noncomputable def count (mask length : ℕ) : ℕ :=

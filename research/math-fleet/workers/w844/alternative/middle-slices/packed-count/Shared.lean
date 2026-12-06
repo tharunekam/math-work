@@ -23,8 +23,7 @@ theorem shared_eq (k z : ℕ) : shared32 k z = packed32 k z := by
   unfold packed32 shared32
   rw [equiv 16 k _ (by omega), equiv 8 (2*k) _ (by omega),
     equiv 4 (4*k) _ (by omega), equiv 2 (8*k) _ (by omega),
-    equiv 1 (16*k) _ (by omega)]
-  rfl
+    equiv 1 (16*k) _ (by omega)] <;> rfl
 
 theorem shared_count (k z : ℕ) (size : 32*k < 4294967295) :
     shared32 k z % 4294967295 = ∑ i ∈ Finset.range (32*k), (z.testBit i).toNat := by
