@@ -2,7 +2,7 @@ import W101Tables
 
 /-! Affine families of square tilings by sixteen distinct oblongs.
 The two wall patterns come from Erich Friedman's dissection 0602/10,26.gif.
-At parameter t the square has side 78 + 26*t. -/
+At parameter t the square has side 52 + 26*t. -/
 
 namespace W101.AffineOblongs
 
@@ -101,7 +101,7 @@ private noncomputable def packing {n s ds : ℕ} {rows : Fin (n+1) → Row}
     · exact Or.inr (Or.inr (Or.inl (before_at h t)))
     · exact Or.inr (Or.inr (Or.inr (before_at h t)))
   · unfold inventory
-    rw [Finset.sum_image (fun a _ b _ eq => inj eq)]
+    rw [Finset.sum_image (fun _ _ _ _ eq => inj eq)]
     calc
       _ = ∑ i, ((rows i).label * ((rows i).label+1) +
           ((rows i).growth * (2*(rows i).label+1)) * t +
@@ -123,62 +123,60 @@ private theorem tiles_of_cert {n s ds : ℕ} {rows : Fin (n+1) → Row}
     (inventory rows t) _ _ _ p.bounds p.sep p.area
 
 def first : Fin 16 → Row := ![
-  ⟨29, 10, 0, 0, 49, 16, false⟩,
-  ⟨30, 10, 0, 0, 18, 6, true⟩,
-  ⟨26, 9, 51, 17, 0, 0, false⟩,
-  ⟨27, 9, 51, 17, 26, 9, true⟩,
-  ⟨24, 8, 53, 18, 54, 18, false⟩,
-  ⟨23, 8, 30, 10, 54, 18, true⟩,
-  ⟨21, 7, 30, 10, 32, 11, true⟩,
-  ⟨18, 6, 0, 0, 0, 0, false⟩,
-  ⟨17, 6, 19, 6, 0, 0, true⟩,
-  ⟨14, 5, 36, 12, 0, 0, false⟩,
-  ⟨11, 4, 30, 10, 21, 7, false⟩,
-  ⟨8, 3, 42, 14, 14, 5, false⟩,
-  ⟨9, 3, 42, 14, 22, 8, true⟩,
-  ⟨6, 2, 36, 12, 14, 5, true⟩,
-  ⟨3, 1, 32, 11, 18, 6, false⟩,
-  ⟨2, 1, 30, 10, 18, 6, true⟩
+  ⟨19, 10, 0, 0, 33, 16, false⟩,
+  ⟨20, 10, 0, 0, 12, 6, true⟩,
+  ⟨17, 9, 34, 17, 0, 0, false⟩,
+  ⟨18, 9, 34, 17, 17, 9, true⟩,
+  ⟨16, 8, 35, 18, 36, 18, false⟩,
+  ⟨15, 8, 20, 10, 36, 18, true⟩,
+  ⟨14, 7, 20, 10, 21, 11, true⟩,
+  ⟨12, 6, 0, 0, 0, 0, false⟩,
+  ⟨11, 6, 13, 6, 0, 0, true⟩,
+  ⟨9, 5, 24, 12, 0, 0, false⟩,
+  ⟨7, 4, 20, 10, 14, 7, false⟩,
+  ⟨5, 3, 28, 14, 9, 5, false⟩,
+  ⟨6, 3, 28, 14, 14, 8, true⟩,
+  ⟨4, 2, 24, 12, 9, 5, true⟩,
+  ⟨2, 1, 21, 11, 12, 6, false⟩,
+  ⟨1, 1, 20, 10, 12, 6, true⟩
 ]
 
-private theorem first_certificate : Certificate first 78 26 := by decide +kernel
+private theorem first_certificate : Certificate first 52 26 := by decide +kernel
 
 theorem first_tiles (t : ℕ) : Tiles (inventory first t) :=
   tiles_of_cert first_certificate (by decide) t
 
 theorem first_card (t : ℕ) : (inventory first t).card = 16 := by
   unfold inventory
-  rw [Finset.card_image_of_injective _ (key_injective first_certificate t)]
-  simp
+  rw [Finset.card_image_of_injective _ (key_injective first_certificate t)] <;> simp
 
 def second : Fin 16 → Row := ![
-  ⟨29, 10, 0, 0, 49, 16, false⟩,
-  ⟨30, 10, 0, 0, 18, 6, true⟩,
-  ⟨26, 9, 51, 17, 0, 0, false⟩,
-  ⟨27, 9, 51, 17, 26, 9, true⟩,
-  ⟨24, 8, 53, 18, 54, 18, false⟩,
-  ⟨23, 8, 30, 10, 54, 18, true⟩,
-  ⟨20, 7, 30, 10, 34, 11, false⟩,
-  ⟨18, 6, 0, 0, 0, 0, false⟩,
-  ⟨17, 6, 19, 6, 0, 0, true⟩,
-  ⟨15, 5, 36, 12, 0, 0, true⟩,
-  ⟨12, 4, 30, 10, 21, 7, true⟩,
-  ⟨8, 3, 42, 14, 16, 5, false⟩,
-  ⟨9, 3, 42, 14, 24, 8, true⟩,
-  ⟨5, 2, 36, 12, 16, 5, false⟩,
-  ⟨3, 1, 32, 11, 18, 6, false⟩,
-  ⟨2, 1, 30, 10, 18, 6, true⟩
+  ⟨19, 10, 0, 0, 33, 16, false⟩,
+  ⟨20, 10, 0, 0, 12, 6, true⟩,
+  ⟨17, 9, 34, 17, 0, 0, false⟩,
+  ⟨18, 9, 34, 17, 17, 9, true⟩,
+  ⟨16, 8, 35, 18, 36, 18, false⟩,
+  ⟨15, 8, 20, 10, 36, 18, true⟩,
+  ⟨13, 7, 20, 10, 23, 11, false⟩,
+  ⟨12, 6, 0, 0, 0, 0, false⟩,
+  ⟨11, 6, 13, 6, 0, 0, true⟩,
+  ⟨10, 5, 24, 12, 0, 0, true⟩,
+  ⟨8, 4, 20, 10, 14, 7, true⟩,
+  ⟨5, 3, 28, 14, 11, 5, false⟩,
+  ⟨6, 3, 28, 14, 16, 8, true⟩,
+  ⟨3, 2, 24, 12, 11, 5, false⟩,
+  ⟨2, 1, 21, 11, 12, 6, false⟩,
+  ⟨1, 1, 20, 10, 12, 6, true⟩
 ]
 
-private theorem second_certificate : Certificate second 78 26 := by decide +kernel
+private theorem second_certificate : Certificate second 52 26 := by decide +kernel
 
 theorem second_tiles (t : ℕ) : Tiles (inventory second t) :=
   tiles_of_cert second_certificate (by decide) t
 
 theorem second_card (t : ℕ) : (inventory second t).card = 16 := by
   unfold inventory
-  rw [Finset.card_image_of_injective _ (key_injective second_certificate t)]
-  simp
+  rw [Finset.card_image_of_injective _ (key_injective second_certificate t)] <;> simp
 
 
 end W101.AffineOblongs
