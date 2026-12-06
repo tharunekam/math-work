@@ -38,7 +38,6 @@ theorem uniform_of_period {k D : ℕ} (Dpos : 0 < D)
   have residue (j : Fin (k+1)) : (D : ℤ) ∣ site j-1 := by
     have position : site j - 1 = (a + (t : ℤ) - 1) + (j.val : ℤ) * (D : ℤ) := by
       dsimp [site, index]
-      push_cast
       ring
     rw [position]
     exact dvd_add base (dvd_mul_left (D : ℤ) (j.val : ℤ))
