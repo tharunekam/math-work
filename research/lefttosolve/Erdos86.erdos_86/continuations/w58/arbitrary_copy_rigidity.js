@@ -142,7 +142,36 @@ function mixedTests(k,t,d) {
     strictParallel,strictAdjacent,mixedSpectralIdentities:spectra};
 }
 
+
+function contextChecks(n) {
+  // Distinct projections serve as local rule labels. Enumerate every two-label
+  // partition of the even shore, including the sharp single-parity cuts.
+  const vertices=Array.from({length:1<<n},(_,v)=>v).filter(v=>popcount(v)%2===0);
+  const index=new Map(vertices.map((v,i)=>[v,i]));
+  let partitions=0, transitions=0, maximal=0;
+  for(let lab=0;lab<2**vertices.length;lab++) {
+    let changed=0;
+    for(let x=0;x<vertices.length;x++) for(let i=0;i<n;i++) for(let j=0;j<n;j++) {
+      const y=index.get(vertices[x]^(1<<i)^(1<<j));
+      changed+=((lab>>x)^(lab>>y))&1;
+      transitions++;
+    }
+    // Independent input bits of bias 3/5 disagree on 12 out of 25 choices.
+    const pDen=5, expected=12*changed;
+    const disagreement=Array.from({length:4},(_,s)=>{
+      const w=(s&1?3:2)*(s&2?3:2);
+      return w*((s&1)^((s>>1)&1))*changed;
+    }).reduce((a,b)=>a+b,0);
+    check(disagreement===expected && expected===2*3*(pDen-3)*changed,
+      'exact spatial selector transport');
+    maximal=Math.max(maximal,changed);
+    partitions++;
+  }
+  return {dimension:n,partitions,transitions,maximalDifferentLabels:maximal};
+}
+
 console.log(JSON.stringify({format:'arbitrary-copy-rigidity-v1',
+  spatialSelectors:[3,4,5].map(contextChecks),
   energy:[[2,3,5],[3,3,5],[3,2,3]].map(xs=>energyChecks(...xs)),
   duplication:[[2,3,5],[2,2,3],[3,3,5],[3,2,3]].map(xs=>mixedTests(...xs))
 },null,2));

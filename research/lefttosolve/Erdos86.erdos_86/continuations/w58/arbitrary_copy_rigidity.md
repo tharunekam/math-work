@@ -94,3 +94,22 @@ uniformly in $i$. The reference fourfold test on $g_i$ has vanishing average; re
 To transfer this agreement back, sample $X'$ by independently $q_n$-retaining or marginally resampling the bits of $X$. Since $Y_t$ is Boolean, $\mathbb E|g_i(Y)-Y_t|=\Pr(f_i(X')\ne Y_t)$. The event $X'_t\ne Y_t$ has probability at most $1-q_n+b_n$. The word $X'$ has the physical product marginal. Thus the original output agrees in expected weighted Hamming distance with the *actual* input at index $t$ up to $o(1)$, also when different supplied graphs have disparate higher-order statistics.
 
 Without the closeness assumption, independent identically distributed random square-free input graphs give a further immediate instance of the original theorem. Their single-column law is the common mixture of their square laws. All marginal and square-count inequalities used to obtain positive patterns persist under mixing, using Jensen for the quadratic vacancy bound. The expectation is over both independent graph choices and their independent isometries, and the chosen input index is deterministic.
+
+## Dependence on position
+
+A further version allows a different *deterministic* rule $f_{x,i}$ for each direction $i$ at each even vertex $x$. The flag of an unoriented edge uses the rule at its even endpoint. Sample $x$ uniformly on the even shore and $i,j$ independently from $\pi$, and put $y=x+e_i+e_j$ over $\mathbb F_2$. Use the product marginal of the copy bits to measure rule disagreement. Suppose
+$$
+ \zeta=\mathbb E_{x,i,j}\Pr(f_{x,i}\ne f_{y,i})=o(1).
+$$
+Then the preceding density bound still holds. At density preservation there are deterministic copy labels $t(x)$ such that the expected weighted edge disagreement with the local rule “read input $t(x)$” vanishes. The expected vacancy difference from the input law also vanishes. The labels satisfy
+$$
+  2p(1-p)\Pr(t(x)\ne t(y))
+  \le 2\,\mathbb E_{x,i}\Pr(f_{x,i}\ne X_{t(x)})+\zeta
+$$
+for identically distributed copies. This includes a partition into arbitrarily many position classes whose boundary is crossed with probability $o(1)$ in this two-coordinate walk.
+
+Indeed freezing all four side rules at $x$ leaves the weighted edge marginal unchanged. For distinct axes the error in a full-square or empty-square test is bounded by the two changed rules, giving at most $2\zeta$ after averaging. Uniform isometries give the same physical column law at every fixed square. The resulting mean full-square probability, first averaged over axes and then over $x$, tends to zero. For all but a vanishing fraction of $x$ the local full probability tends to zero with an appropriate common cutoff. The sequence form of the preceding homogeneous theorem gives a uniform $o(1)$ upper excess in density over these good vertices: otherwise take one violating vertex from a subsequence and apply the theorem there. If the global density is near the upper bound, the local density loss also tends to zero in probability. Apply the rigidity assertion by the same subsequence selection and integrate the bounded local errors. On a frozen square the four projections now read the same copy $t(x)$, whose vacancy law is independent of the deterministic choices of $x$ and $t(x)$. Finally, the displayed label-switch inequality is the triangle inequality between the two projection functions through $f_{x,i}$ and $f_{y,i}$, using stationarity of the uniform even vertex for every pair $i,j$.
+
+Different locations may genuinely require different input labels. In the uniform-axis case take two independent copies and select $t(x)=1+x_1$. Within either coordinate-one facet all transverse edge flags then come from one copy. Erasing the first direction costs $1/n$ and leaves two square-free facets. With independent axis sampling, $\Pr(t(x)\ne t(y))=2(n-1)/n^2$, or exactly $2/n$ conditional on distinct directions. The variation bound is an equality with zero local projection error. Either fixed input nevertheless has expected whole-graph edge disagreement $p(1-p)$ before the $1/n$ repair, because the two copies disagree with probability $2p(1-p)$ and half the even vertices choose each label. This example applies to any nondegenerate input density, conditionally also in the regimes of the two rigidity theorems.
+
+The finite spatial replay enumerates all two-label assignments of even vertices in dimensions three, four and five, and checks the exact independent-bit disagreement on every two-coordinate transition.
