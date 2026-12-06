@@ -1176,6 +1176,67 @@ jobs:
       CHECK_MEM: "6G"
     steps: *w406_bounded_steps
 
+  tail103_arm_guard:
+    permissions:
+      actions: write
+    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[tail103-arm]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.reconcile.outputs.run }}
+    steps:
+      - name: Preserve any started original and transfer only the unallocated twelve-state proof
+        id: reconcile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          route="repos/$GITHUB_REPOSITORY/actions/runs/47698897927"
+          gh api "$route" > original-run.json
+          jq -e '.head_branch == "research/math-fleet/w406" and .head_sha == "bdcf5e88c7f01ce1a7fb24b3228aff1349a0d348"' original-run.json >/dev/null
+          gh api "$route/jobs?per_page=100" > original-jobs.json
+          if jq -e '.status == "queued"' original-run.json >/dev/null && jq -e 'any(.jobs[]; .id==146238146342 and .name=="bounded_tail103" and .status=="queued" and (.runner_id // 0)==0) and all(.jobs[]; (.runner_id // 0)==0 and .status!="in_progress")' original-jobs.json >/dev/null; then
+            gh api --method POST "$route/cancel" --silent
+            for i in {1..30}; do
+              verdict=$(gh api "$route" --jq '[.status,.conclusion]|join("/")')
+              if [[ "$verdict" == "completed/cancelled" ]]; then
+                echo 'run=true' >> "$GITHUB_OUTPUT"
+                echo "Transferred the exact unallocated proof to the ARM Linux stock checker." >> "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+              sleep 3
+            done
+            echo "The cancellation was requested but remained unconfirmed. No parallel stock check was started." >> "$GITHUB_STEP_SUMMARY"
+          else
+            jq -c '{status,conclusion,head_sha}' original-run.json >> "$GITHUB_STEP_SUMMARY"
+            echo "Preserved the original proof checker." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo 'run=false' >> "$GITHUB_OUTPUT"
+
+  bounded_tail103_arm:
+    needs: tail103_arm_guard
+    permissions:
+      contents: write
+    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[tail103-arm]') && needs.tail103_arm_guard.outputs.run == 'true' && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    concurrency:
+      group: math-fleet-w406-bounded-tail103-arm
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 100
+    env:
+      MODE: tail103
+      BASE: 9b3bb3ce5f36e2700445555587a7e605b9609dbb
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean
+      ELAN_HOME: ${{ github.workspace }}/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      CHECK_MEM: "6G"
+    steps: *w406_bounded_steps
+
   bounded_prime127_children:
     permissions:
       contents: write
