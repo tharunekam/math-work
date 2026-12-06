@@ -5,6 +5,7 @@ import ProjectionSweepCut
 namespace Erdos132.ProjectionSweepSchedule
 open Finset
 open Erdos132.ProjectionSweepCoordinates
+open Erdos132.ProjectionSweepOrder
 open Erdos132.ProjectionSweepCut
 open scoped Classical
 
