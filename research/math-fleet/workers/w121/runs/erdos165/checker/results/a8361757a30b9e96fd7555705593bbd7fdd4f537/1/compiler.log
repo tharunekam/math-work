@@ -1,0 +1,215 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (870ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (904ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (993ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.2s)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseySignedPartialSplitting.olean RamseySignedPartialSplitting.lean
+RamseySignedPartialSplitting.lean:31:0: warning: automatically included section variable(s) unused in theorem `Erdos165.SignedPartialSplitting.split_symm`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseySignedPartialSplitting.lean:44:0: warning: automatically included section variable(s) unused in theorem `Erdos165.SignedPartialSplitting.fiber_no_common`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseySignedPartialSplitting.lean:163:0: warning: automatically included section variable(s) unused in theorem `Erdos165.SignedPartialSplitting.projected_sign`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos165.SignedPartialSplitting.split_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.fiber_no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.split_triangleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.splitVertices_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.projection_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.unsplit_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.projection_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.projected_unsplit_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos165.SignedPartialSplitting.projected_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SignedPartialSplitting.oversized_split_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean -o .lake/build/lib/lean/RamseyCrossAugmentedSplitting.olean RamseyCrossAugmentedSplitting.lean
+RamseyCrossAugmentedSplitting.lean:49:4: error: unsolved goals
+case pos.false.false.false
+V : Type u_1
+inst✝ : DecidableEq V
+E : V → V → Prop
+X : Finset V
+c : V → V → Bool
+hE : TriangleFree E
+p q r : V × Bool
+hp : p.1 ∈ X
+hq : q.1 ∈ X
+hr : r.1 ∈ X
+hpq : ∀ x ∉ X, E p.1 x → E q.1 x → p.2 = c p.1 x → ¬q.2 = c q.1 x
+hqr : ∀ x ∉ X, E q.1 x → E r.1 x → q.2 = c q.1 x → ¬r.2 = c r.1 x
+hrp : ∀ x ∉ X, E r.1 x → E p.1 x → r.2 = c r.1 x → ¬p.2 = c p.1 x
+h1 : ¬p.2 = q.2
+h2 : ¬q.2 = r.2
+h3 : ¬r.2 = p.2
+⊢ False
+
+case pos.false.false.true
+V : Type u_1
+inst✝ : DecidableEq V
+E : V → V → Prop
+X : Finset V
+c : V → V → Bool
+hE : TriangleFree E
+p q r : V × Bool
+hp : p.1 ∈ X
+hq : q.1 ∈ X
+hr : r.1 ∈ X
+hpq : ∀ x ∉ X, E p.1 x → E q.1 x → p.2 = c p.1 x → ¬q.2 = c q.1 x
+hqr : ∀ x ∉ X, E q.1 x → E r.1 x → q.2 = c q.1 x → ¬r.2 = c r.1 x
+hrp : ∀ x ∉ X, E r.1 x → E p.1 x → r.2 = c r.1 x → ¬p.2 = c p.1 x
+h1 : ¬p.2 = q.2
+h2 : ¬q.2 = r.2
+h3 : ¬r.2 = p.2
+⊢ False
+
+case pos.false.true.false
+V : Type u_1
+inst✝ : DecidableEq V
+E : V → V → Prop
+X : Finset V
+c : V → V → Bool
+hE : TriangleFree E
+p q r : V × Bool
+hp : p.1 ∈ X
+hq : q.1 ∈ X
+hr : r.1 ∈ X
+hpq : ∀ x ∉ X, E p.1 x → E q.1 x → p.2 = c p.1 x → ¬q.2 = c q.1 x
+hqr : ∀ x ∉ X, E q.1 x → E r.1 x → q.2 = c q.1 x → ¬r.2 = c r.1 x
+hrp : ∀ x ∉ X, E r.1 x → E p.1 x → r.2 = c r.1 x → ¬p.2 = c p.1 x
+h1 : ¬p.2 = q.2
+h2 : ¬q.2 = r.2
+h3 : ¬r.2 = p.2
+⊢ False
+
+case pos.false.true.true
+V : Type u_1
+inst✝ : DecidableEq V
+E : V → V → Prop
+X : Finset V
+c : V → V → Bool
+hE : TriangleFree E
+p q r : V × Bool
+hp : p.1 ∈ X
+hq : q.1 ∈ X
+hr : r.1 ∈ X
+hpq : ∀ x ∉ X, E p.1 x → E q.1 x → p.2 = c p.1 x → ¬q.2 = c q.1 x
+hqr : ∀ x ∉ X, E q.1 x → E r.1 x → q.2 = c q.1 x → ¬r.2 = c r.1 x
+hrp : ∀ x ∉ X, E r.1 x → E p.1 x → r.2 = c r.1 x → ¬p.2 = c p.1 x
+h1 : ¬p.2 = q.2
+h2 : ¬q.2 = r.2
+h3 : ¬r.2 = p.2
+⊢ False
+
+case pos.true.false.false
+V : Type u_1
+inst✝ : DecidableEq V
+E : V → V → Prop
+X : Finset V
+c : V → V → Bool
+hE : TriangleFree E
+p q r : V × Bool
+hp : p.1 ∈ X
+hq : q.1 ∈ X
+hr : r.1 ∈ X
+hpq : ∀ x ∉ X, E p.1 x → E q.1 x → p.2 = c p.1 x → ¬q.2 = c q.1 x
+hqr : ∀ x ∉ X, E q.1 x → E r.1 x → q.2 = c q.1 x → ¬r.2 = c r.1 x
+hrp : ∀ x ∉ X, E r.1 x → E p.1 x → r.2 = c r.1 x → ¬p.2 = c p.1 x
+h1 : ¬p.2 = q.2
+h2 : ¬q.2 = r.2
+h3 : ¬r.2 = p.2
+⊢ False
+
+case pos.true.false.true
+V : Type u_1
+inst✝ : DecidableEq V
+E : V → V → Prop
+X : Finset V
+c : V → V → Bool
+hE : TriangleFree E
+p q r : V × Bool
+hp : p.1 ∈ X
+hq : q.1 ∈ X
+hr : r.1 ∈ X
+hpq : ∀ x ∉ X, E p.1 x → E q.1 x → p.2 = c p.1 x → ¬q.2 = c q.1 x
+hqr : ∀ x ∉ X, E q.1 x → E r.1 x → q.2 = c q.1 x → ¬r.2 = c r.1 x
+hrp : ∀ x ∉ X, E r.1 x → E p.1 x → r.2 = c r.1 x → ¬p.2 = c p.1 x
+h1 : ¬p.2 = q.2
+h2 : ¬q.2 = r.2
+h3 : ¬r.2 = p.2
+⊢ False
+
+case pos.true.true.false
+V : Type u_1
+inst✝ : DecidableEq V
+E : V → V → Prop
+X : Finset V
+c : V → V → Bool
+hE : TriangleFree E
+p q r : V × Bool
+hp : p.1 ∈ X
+hq : q.1 ∈ X
+hr : r.1 ∈ X
+hpq : ∀ x ∉ X, E p.1 x → E q.1 x → p.2 = c p.1 x → ¬q.2 = c q.1 x
+hqr : ∀ x ∉ X, E q.1 x → E r.1 x → q.2 = c q.1 x → ¬r.2 = c r.1 x
+hrp : ∀ x ∉ X, E r.1 x → E p.1 x → r.2 = c r.1 x → ¬p.2 = c p.1 x
+h1 : ¬p.2 = q.2
+h2 : ¬q.2 = r.2
+h3 : ¬r.2 = p.2
+⊢ False
+
+case pos.true.true.true
+V : Type u_1
+inst✝ : DecidableEq V
+E : V → V → Prop
+X : Finset V
+c : V → V → Bool
+hE : TriangleFree E
+p q r : V × Bool
+hp : p.1 ∈ X
+hq : q.1 ∈ X
+hr : r.1 ∈ X
+hpq : ∀ x ∉ X, E p.1 x → E q.1 x → p.2 = c p.1 x → ¬q.2 = c q.1 x
+hqr : ∀ x ∉ X, E q.1 x → E r.1 x → q.2 = c q.1 x → ¬r.2 = c r.1 x
+hrp : ∀ x ∉ X, E r.1 x → E p.1 x → r.2 = c r.1 x → ¬p.2 = c p.1 x
+h1 : ¬p.2 = q.2
+h2 : ¬q.2 = r.2
+h3 : ¬r.2 = p.2
+⊢ False
+RamseyCrossAugmentedSplitting.lean:192:32: warning: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [augRel, hxX, hyX, if_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Erdos165.CrossAugmentedSplitting.aug_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CrossAugmentedSplitting.aug_triangleFree' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos165.CrossAugmentedSplitting.fiber_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CrossAugmentedSplitting.aug_projection_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CrossAugmentedSplitting.aug_unsplit_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CrossAugmentedSplitting.global_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CrossAugmentedSplitting.global_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CrossAugmentedSplitting.global_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CrossAugmentedSplitting.global_rankLE_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CrossAugmentedSplitting.nonempty_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.CrossAugmentedSplitting.oversized_global_witness' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Command '['lake', 'env', 'lean', '-o', '.lake/build/lib/lean/RamseyCrossAugmentedSplitting.olean', 'RamseyCrossAugmentedSplitting.lean']' returned non-zero exit status 1.
