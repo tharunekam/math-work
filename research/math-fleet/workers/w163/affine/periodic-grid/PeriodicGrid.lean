@@ -43,22 +43,43 @@ theorem profileAgree (p q c d : Bool)
     (h : ((p ^^ c) ^^ d) = ((q ^^ c) ^^ d)) : p = q := by
   exact xorCancelRight p q c (xorCancelRight (p ^^ c) (q ^^ c) d h)
 
+theorem offsetParity (a b c d : Bool)
+    (h : (a ^^ b) = (c ^^ d)) : (a ^^ c) = (b ^^ d) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> simp_all
+
 -- Offsets between two functions whose pair derivatives agree are constant.
 theorem derivativeOffset {V : Type} (p q : V → Bool) (o : V)
     (h : ∀ x y, (p x ^^ p y) = (q x ^^ q y)) :
     ∀ x, (p x ^^ q x) = (p o ^^ q o) := by
   intro x
-  have hx := h x o
-  generalize hpx : p x = a at hx ⊢
-  generalize hpo : p o = b at hx ⊢
-  generalize hqx : q x = c at hx ⊢
-  generalize hqo : q o = d at hx ⊢
-  cases a <;> cases b <;> cases c <;> cases d <;> simp_all
+  exact offsetParity (p x) (p o) (q x) (q o) (h x o)
+
+-- The derivative cocycle is trivialized by switching separately on each orbit.
+theorem orbitSwitch {H : Type} (add : H → H → H) (r : H) (p : H → H → Bool)
+    (cocycle : ∀ k l x, p (add k l) x = (p k x ^^ p l (add x k))) :
+    ∀ u k, p (add u k) r = (p u r ^^ p k (add r u)) := by
+  intro u k
+  exact cocycle u k r
+
+theorem normalizedProfile (p a b t : Bool)
+    (h : ((p ^^ a) ^^ b) = t) : (a ^^ b) = (t ^^ p) := by
+  cases p <;> cases a <;> cases b <;> cases t <;> simp_all
+
+-- Common old triangle signs make the horizontal/vertical normalized profiles
+-- equal after adding the intra-fiber character p ^^ q.
+theorem normalizedProfiles (p q a0 a1 b0 b1 t : Bool)
+    (hA : ((p ^^ a0) ^^ a1) = t)
+    (hB : ((q ^^ b0) ^^ b1) = t) :
+    ((a0 ^^ a1) ^^ (p ^^ q)) = (b0 ^^ b1) := by
+  rw [normalizedProfile p a0 a1 t hA, normalizedProfile q b0 b1 t hB]
+  cases p <;> cases q <;> cases t <;> decide
 
 #print axioms cutUnique
 #print axioms potentialDescent
 #print axioms characterAdd
 #print axioms profileAgree
 #print axioms derivativeOffset
+#print axioms orbitSwitch
+#print axioms normalizedProfiles
 
 end W163.PeriodicGrid
