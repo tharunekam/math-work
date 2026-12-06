@@ -6,7 +6,9 @@
     "cyclic": "dc9643f8aaebcc1557968fb9e5cc464a97544b40",
     "regular_kernel_parse_repair": "932b5a8e3cb752c8e9e0f3d837942e1c23bdf333",
     "regular_mask_repair": "d84ff29c33fd899fe4f6df56b21586264afc3662",
-    "cyclic_witness_repair": "7682de629027da9b8da3df8ffa37bc2eb560ffcf"
+    "cyclic_witness_repair": "7682de629027da9b8da3df8ffa37bc2eb560ffcf",
+    "regular_energy_repair": "22accd08fc1c26ab308728884d6d45f2689a0d7a",
+    "cyclic_box_repair": "aa8b181d4f957b2677a9549a2bd8edad8b64c948"
   },
   "producer": {
     "id": 47582979398,
@@ -131,7 +133,7 @@
       "group": "regular",
       "name": "RegularPolicyCut",
       "source": "notes/vega-uniform/regular-center/RegularPolicyCut.lean",
-      "sha256": "d1e34d63a35e5d0c0245a01bbbb510084e1e149cafb474f2f74dee311760200a",
+      "sha256": "ac7061898c5d1649913f97e453d77492f364ad6642d5141876e35d546ecd0f7a",
       "imports": [
         "RegularPolicyData",
         "RegularEdgeBound",
@@ -176,7 +178,7 @@
       "group": "cyclic",
       "name": "BalancedFiveCollapse",
       "source": "notes/vega-uniform/cycle-envelope/three-pentagon-halves/BalancedFiveCollapse.lean",
-      "sha256": "452b49e3ae2179bb6ec35c66d67df0ae8987e6bf402103d3bd5115974572a75b",
+      "sha256": "31389c52587c263e6ecc438f3c2ba5cfe3ce36c989c5923998ce572bdea4af08",
       "imports": [
         "Transport",
         "C5Polynomial",
@@ -298,7 +300,7 @@
   },
   "control": {
     "validated_source_tree": "dc9643f8aaebcc1557968fb9e5cc464a97544b40",
-    "checker_sha256": "fab0689608564479cd5c16f4b740f76e0d73b9658e87ba43f82621aa5dc71038",
+    "checker_sha256": "18890930e171b7888da5856ee093371777635572a3ab5624fc7750fcd9d6f791",
     "workflow_sha256": "e80f9ed88930d0ac80ac664f27156b5a23dffb0ad9be9136bf33c0cedd2f22b2",
     "cache_helper_sha256": "16d019b2de583f880ab789b0ce88dbfbd08832ebe1671a311e2c236e537fed95",
     "syntax_check": {
@@ -310,16 +312,37 @@
       "original_invalid_source_sha256": "ea1675be25c4fec1bd355e0bc88800da08db09ec5c767c2f0c1c2cf5cee40af1",
       "original_parse_diagnostic": "SyntaxError: bad input on line 204",
       "compiled_code_bytes": 364389
-    }
+    },
+    "native_evidence_reader_sha256": "90e3bfb5b61ebed2fa3acea2d50be10bd71a8d32edb0f8c7c6a91eaf44ed3db9"
   },
   "prior_attempt": {
-    "run": 47607489896,
-    "head": "e03694e672600114bade013f7e44661d375cb89f",
+    "run": 47652758568,
+    "head": "e776dabdc1514a6eedde56f883d9e05407574498",
     "workflow": ".github/workflows/w113-original-regular-cyclic-minima.yml",
-    "job": 145949333057,
-    "artifact": 15977932747,
-    "name": "w113-original-regular-and-cyclic-minima-e03694e672600114bade013f7e44661d375cb89f",
-    "bytes": 341750,
-    "sha256": "741d23672f3e09f86f1d4d381fd6e46bf09ad65faca7c170c9402d756eb90389"
+    "job": 146092283641,
+    "artifact": 15995449728,
+    "name": "w113-original-regular-and-cyclic-minima-e776dabdc1514a6eedde56f883d9e05407574498",
+    "bytes": 755078,
+    "sha256": "3fab65ae15a602cc3c4d437390bbd590a6e89ec7381b71c70f06c348e51712b5"
+  },
+  "earlier_attempts": [
+    {
+      "run": 47607489896,
+      "head": "e03694e672600114bade013f7e44661d375cb89f",
+      "workflow": ".github/workflows/w113-original-regular-cyclic-minima.yml",
+      "job": 145949333057,
+      "artifact": 15977932747,
+      "name": "w113-original-regular-and-cyclic-minima-e03694e672600114bade013f7e44661d375cb89f",
+      "bytes": 341750,
+      "sha256": "741d23672f3e09f86f1d4d381fd6e46bf09ad65faca7c170c9402d756eb90389"
+    }
+  ],
+  "independent_quantified_tubes": {
+    "source_commit": "22accd08fc1c26ab308728884d6d45f2689a0d7a",
+    "source_sha256": "dd324a7f07fabb986b07fb15a67015d5327e0315ce5fdd0925ab2884890d2d38",
+    "checker_sha256": "6af26116e5d447a299cee08345d93a65a5e88a3f936b93e3d5fcee097463174a",
+    "reused_native_modules": 25,
+    "source_cycles": 66,
+    "source_intervals": 194
   }
 }

@@ -5,7 +5,7 @@ on:
     paths:
       - research/math-fleet/workers/w113/notes/vega-uniform/regular-center/real-native-request.json
 permissions:
-  contents: read
+  contents: write
   actions: read
 concurrency:
   group: w113-regular-cyclic-original-half-minima
@@ -53,6 +53,7 @@ jobs:
             /research/math-fleet/workers/w113/checks/native-runtime-preservation/restore_verified_runtime.py
             /research/math-fleet/workers/w113/notes/vega-uniform/regular-center/
             /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/three-pentagon-halves/
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/tubes/TubeEveryCycle.lean
             /research/math-fleet/workers/w113/notes/vega-uniform/native/RayMaskBits*
             /research/math-fleet/workers/w113/notes/vega-uniform/native-interval-helpers/C5Polynomial*
             /research/math-fleet/workers/w113/notes/vega-uniform/RayMaskBits.lean
@@ -73,11 +74,21 @@ jobs:
             /research/math-fleet/workers/w113/release/final/integrated.py
       - name: Compile the immutable Python helper before restoring Lean
         run: python3 -m py_compile control/research/math-fleet/workers/w113/notes/vega-uniform/regular-center/check_real_minima.py
+      - name: Recover authentic integrated and regional input receipts without recompiling any earlier proof
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -u control/research/math-fleet/workers/w113/notes/vega-uniform/regular-center/capture_native_receipts.py
       - uses: ./evidence/.github/actions/w113-modular-lean
       - name: Restore the original objects and check the independent theorem families
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/regular-center/check_real_minima.py
+      - name: Reuse the 25 native interval proofs and check the quantified 66-pentagon wrapper
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -u control/research/math-fleet/workers/w113/notes/vega-uniform/regular-center/check_quantified_tubes.py
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

@@ -178,9 +178,9 @@ def restore_predecessor(it, plan, box):
     with zipfile.ZipFile(packet) as z:
         assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
         state=json.loads(z.read('module-status.json'))
-        assert set(state['accepted'])=={'BoxPolicy','BoxEndpoint','RegularEdgeBound','CyclicFibreKernel'}
+        assert set(state['accepted'])=={'BoxPolicy','BoxEndpoint','RegularEdgeBound','CyclicFibreKernel','RegularPolicyData'}
         roots={name for name,val in state['errors'].items() if 'diagnostic' in val}
-        assert roots=={'RegularPolicyData','BalancedFiveCollapse'}
+        assert roots=={'RegularPolicyCut','BalancedFiveCollapse'}
         for name in roots:
             raw=z.read(name+'.log')
             (OUT/('previous-'+name+'.log')).write_bytes(raw)
