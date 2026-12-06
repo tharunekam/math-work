@@ -73,8 +73,10 @@ private theorem cart_distinct {α β : Type} {xs : List α} {ys : List β}
     · intro a ha b hb same
       obtain ⟨y,_,rfl⟩ := List.mem_map.mp ha
       have h := (cart_parts hb).1
-      have e := congrArg Prod.fst same
-      exact absent (e.symm ▸ h)
+      have e : x = b.1 := congrArg Prod.fst same
+      apply absent
+      rw [e]
+      exact h
 
 private def ticket (v : Nat×Nat×Nat) : Row := ⟨v.1,v.2.2,v.2.1⟩
 
@@ -105,6 +107,7 @@ theorem three_pool_bound {P : Nat → Prop} (uniq : ListTripleBridge.Unique P)
     obtain ⟨hl,hm,hr⟩ := parts v hv
     have h₁ := lm _ hl _ hm
     have h₂ := mr _ hm _ hr
+    change P v.1 ∧ P v.2.2 ∧ P v.2.1 ∧ v.1 ≤ v.2.2 ∧ v.2.1 ≠ v.1 ∧ v.2.1 ≠ v.2.2
     exact ⟨ol _ hl,orr _ hr,om _ hm,by omega,by omega,by omega⟩
   let label (v : Nat×Nat×Nat) := (ticket v).signedValue
   have uniqueLabels : (rows.map label).Nodup := by
