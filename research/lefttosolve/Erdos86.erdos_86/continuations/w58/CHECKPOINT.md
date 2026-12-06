@@ -459,3 +459,7 @@ The exact one-neighborhood bound is no longer asymptotically attainable even loc
 ## Replacement and four-layer padding: pinned diagnostics and repairs
 
 Run 47578704337 checked the canonical graph and vacancy polynomial, but three direct modules failed. RowReplacementEdges now splits on the shared color proposition instead of treating the two decidability instances as definitionally equal. PairPaddingEdges explicitly applies both handshake identities, and PairPaddingVacancies transports the two old-direction inequalities. The raw log and catalogue of acceptable/rejected axiom lists are archived. The main theorem remains open (one `sorry`); repaired modules await a pinned rerun.
+
+## Geometric SAT semantics and modular Q4 certificate
+
+The previous checker consumed its memory before reaching the geometry. CubeSatAxes now contains numbering only; CubeSatRup contains the repaired generic soundness proof; NoTwoIncidenceCNF imports only the numbering. Q4 has a separate kernel checker target: 57 independently validated local deductions and 599 reason references over 92 of the 610 original clauses. The generator, exact trimmed proof and original geometric statement are reproducible. The next pinned run also checks the neighbor-capacity Lean module on its actual graph dependencies. Q5 is not certified and is omitted from this run.

@@ -1,22 +1,9 @@
-import Mathlib
-import Std.Tactic.BVDecide.LRAT.Checker
+import CubeSatRup
 
-/-! A satisfying extension for the unary prefix counter associated to missing
-cube edges. Edges are numbered by axis and then by the binary index obtained
-by deleting that coordinate from the lower endpoint. All indices in the CNF
-are zero-based. LRAT clause IDs and signed DIMACS literals start at one. -/
+/-! Unary-counter encoding for the Q4 empty-square extremal bound.
+Its large finite certificate is confined to this module. -/
 namespace MathFleet.W58.CubeSat
-open Std.Sat
-open Std.Tactic.BVDecide
-
-def edges (n : Nat) := n * 2 ^ (n - 1)
-def edge (n i x : Nat) := i * 2 ^ (n - 1) + x % 2^i + (x / 2^(i+1)) * 2^i
-
-def face (n i j x : Nat) : List Nat :=
-  [edge n i x, edge n j x, edge n j (x+2^i), edge n i (x+2^j)]
-
-def legal (n i j x : Nat) : Bool :=
-  decide (i < j ∧ j < n ∧ x < 2^n) && !x.testBit i && !x.testBit j
+open Std.Sat Std.Tactic.BVDecide
 
 def SquareFree (n : Nat) (missing : Nat → Bool) : Prop :=
   ∀ i j x, legal n i j x = true → (face n i j x).any missing = true
@@ -73,10 +60,13 @@ theorem rule_holds (n target : Nat) (missing : Nat → Bool)
   | newMissing i =>
       cases h : missing i <;> simp [Rule.clause, Slot.value, prefixCount, h]
   | carry i t =>
-      cases h : missing i <;> simp [Rule.clause, Slot.value, prefixCount, h] <;> omega
+      cases h : missing i <;> simp [Rule.clause, Slot.value, prefixCount, h]
+      omega
   | increment i t =>
       cases h : missing i <;> simp [Rule.clause, Slot.value, prefixCount, h]
-  | limit => simp [Rule.clause, Slot.value] <;> omega
+  | limit =>
+      simp [Rule.clause, Slot.value]
+      omega
 
 /-- The prefix slots of length `i` follow the slots of all smaller lengths. -/
 def offset (k : Nat) : Nat → Nat
@@ -129,7 +119,7 @@ theorem satisfying_extension (n target : Nat) (missing : Nat → Bool)
   obtain ⟨r, hr, rfl⟩ : ∃ r ∈ rules n target, (r.clause n target).map (literal n target) = c :=
     by simpa [cnf] using hc
   have hrow := List.all_eq_true.mp hok r hr
-  obtain ⟨hrule, hslots⟩ := Bool.and_eq_true.mp hrow
+  obtain ⟨hrule, hslots⟩ := Bool.and_eq_true_iff.mp hrow
   obtain ⟨l, hl, hv⟩ := List.any_eq_true.mp (rule_holds n target missing hs he hb r hrule)
   have hslot : (slots n target)[number n target l.1]? = some l.1 :=
     of_decide_eq_true (List.all_eq_true.mp hslots l hl)
@@ -148,85 +138,7 @@ theorem retained_lt_of_unsat (n target : Nat) (ht : 0 < target)
   rw [hv] at hfalse
   contradiction
 
-/-! The RUP proof checker uses lists when constructing default clauses.
-This avoids the platform-sized index of the hash table used by the LRAT parser.
-The generic proof checker and its soundness theorem come from Lean's standard library. -/
-namespace KernelRup
-open LRAT.Internal
 
-private def checkedClause (c : CNF.Clause (PosFin n)) : Option (DefaultClause n) :=
-  if h : c.Nodup ∧ (c.all fun l => !(c.contains (l.1, !l.2))) = true then
-    some { clause := c, nodup := h.1, nodupkey := by
-      intro i
-      by_cases hi : (i, true) ∈ c
-      · right
-        have hn := List.all_eq_true.mp h.2 (i, true) hi
-        simpa using hn
-      · exact Or.inl hi }
-  else none
-
-private theorem checkedClause_sat {v : PosFin n → Bool} {c : CNF.Clause (PosFin n)}
-    {d : DefaultClause n} (hc : checkedClause c = some d)
-    (hv : CNF.Clause.eval v c = true) : v ⊨ d := by
-  have hd : d.clause = c := by
-    unfold checkedClause at hc
-    split at hc
-    · cases hc
-      rfl
-    · contradiction
-  change (c.any fun l => v l.1 == l.2) = true at hv
-  obtain ⟨l, hl, he⟩ := List.any_eq_true.mp hv
-  simp only [(· ⊨ ·), Clause.eval, List.any_eq_true, decide_eq_true_eq]
-  refine ⟨l, ?_, ?_⟩
-  · change l ∈ d.clause
-    simpa only [hd] using hl
-  · simpa using he
-
-private def action (n : Nat) : LRAT.IntAction →
-    Option {a : DefaultClauseAction n // WellFormedAction a}
-  | .addEmpty i hs => some ⟨.addEmpty i hs, trivial⟩
-  | .del ids => some ⟨.del ids, trivial⟩
-  | .addRup i ls hs => do
-      let lits ← ls.toList.mapM (intToLiteral (n := n))
-      let c ← checkedClause lits
-      return ⟨.addRup i c hs, trivial⟩
-  | .addRat .. => none
-
-private def initial (f : CNF Nat) :=
-  (CNF.lift f).clauses.toList.map checkedClause
-
-private def proofActions (f : CNF Nat) (ops : Array LRAT.IntAction) :=
-  ops.toList.filterMap (action (f.numLiterals + 1))
-
-def check (ops : Array LRAT.IntAction) (f : CNF Nat) : Result :=
-  lratChecker (DefaultFormula.ofArray (none :: initial f).toArray)
-    ((proofActions f ops).map Subtype.val)
-
-theorem sound (ops : Array LRAT.IntAction) (f : CNF Nat) (h : check ops f = .success) :
-    f.Unsat := by
-  have hw : ∀ a ∈ (proofActions f ops).map Subtype.val, WellFormedAction a := by
-    intro a ha
-    obtain ⟨w, _, rfl⟩ := List.mem_map.mp ha
-    exact w.property
-  have hu := lratCheckerSound (DefaultFormula.ofArray (none :: initial f).toArray)
-    (by apply DefaultFormula.readyForRupAdd_ofArray)
-    (by apply DefaultFormula.readyForRatAdd_ofArray) _ hw h
-  apply CNF.unsat_of_lift_unsat
-  intro v
-  apply eq_false_of_ne_true
-  intro hv
-  apply (unsat_of_cons_none_unsat _ hu) v
-  simp only [Formula.formulaEntails_def, List.all_eq_true, decide_eq_true_eq]
-  intro d hd
-  have hd' : d ∈ (initial f).filterMap id := by
-    simpa [Formula.toList, DefaultFormula.toList, DefaultFormula.ofArray] using hd
-  obtain ⟨o, ho, hod⟩ := List.mem_filterMap.mp hd'
-  obtain ⟨c, hc, rfl⟩ := List.mem_map.mp ho
-  apply checkedClause_sat hod
-  exact (Array.all_eq_true_iff_forall_mem (xs := (CNF.lift f).clauses)
-    (p := fun c => CNF.Clause.eval v c)).mp hv c (by simpa using hc)
-
-end KernelRup
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

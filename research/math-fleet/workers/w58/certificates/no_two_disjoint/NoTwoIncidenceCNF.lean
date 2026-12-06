@@ -1,4 +1,4 @@
-import CubeSatQ4
+import CubeSatAxes
 
 /-!
 A semantic bridge for the finite no-two / empty-incidence CNFs.
@@ -140,7 +140,7 @@ theorem rule_holds (n : Nat) (selected : List Nat) (kept : Nat → Bool)
     ((r.clause n).any fun l => l.1.value n kept == l.2) = true := by
   cases r with
   | forbid f m =>
-      obtain ⟨hf, hm⟩ := Bool.and_eq_true.mp hr
+      obtain ⟨hf, hm⟩ := Bool.and_eq_true_iff.mp hr
       have hcount := ha f (of_decide_eq_true hf)
       let q := squareAt n f
       have hv := forbid_values
@@ -220,7 +220,7 @@ theorem satisfying_extension (n : Nat) (selected : List Nat) (kept : Nat → Boo
       ∃ r ∈ rules n selected, (r.clause n).map (literal n) = c := by
     simpa [cnf] using hc
   have hrow := List.all_eq_true.mp hl r hr
-  obtain ⟨hrule, hslots⟩ := Bool.and_eq_true.mp hrow
+  obtain ⟨hrule, hslots⟩ := Bool.and_eq_true_iff.mp hrow
   obtain ⟨l, hlit, hv⟩ :=
     List.any_eq_true.mp (rule_holds n selected kept ha hi hp r hrule)
   have hslot : inverseSlot n (number n l.1) = l.1 :=

@@ -1,4 +1,5 @@
 import NoTwoIncidenceCNF
+import CubeSatRup
 
 /-!
 Exact RUP certificates for the two normalized disjoint-empty-face exclusions.
