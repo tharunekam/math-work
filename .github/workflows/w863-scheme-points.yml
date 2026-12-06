@@ -4,19 +4,7 @@ name: Check the complex projective point comparison
     branches: ['research/math-fleet/w863']
     paths:
       - 'research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/**'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863LinearPlanes.lean'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863PlanePresentation.lean'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863PlaneTopology.lean'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863SingularSimplex.lean'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863SingularChains.lean'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863SingularHomology.lean'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863SubtypeChains.lean'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863SupportClasses.lean'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863IntrinsicSupport.lean'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863SingularInclusion.lean'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863ModuleClasses.lean'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863SingularClasses.lean'
-      - 'research/lefttosolve/wp-hodge-conjecture/W863HomologyImage.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863*.lean'
       - 'research/lefttosolve/wp-hodge-conjecture/modules.json'
       - '.github/workflows/w863-scheme-points.yml'
 permissions:
@@ -27,7 +15,7 @@ concurrency:
 jobs:
   compare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 115
+    timeout-minutes: 180
     env:
       DONOR: c7d5c94b44882a3b58e598a0bd22741e3b11eb8c
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474

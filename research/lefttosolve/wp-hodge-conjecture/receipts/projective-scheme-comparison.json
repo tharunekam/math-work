@@ -138,16 +138,57 @@
         "W863RegisteredSchemeHomology.image_iff",
         "W863RegisteredSchemeHomology.registered_support_image"
       ]
+    },
+    "W863ComplexSmoothLocus": {
+      "blob": "bdc51c3b17820cacb51da02714d9ea97f897b256",
+      "bytes": 2254,
+      "declarations": [
+        "AlgebraicGeometry.ComplexPoint.exists_underlying_mem_iff",
+        "AlgebraicGeometry.ComplexPoint.open_eq_top_iff_complexPoints",
+        "AlgebraicGeometry.ComplexPoint.smooth_iff_formallySmooth_on_complexPoints"
+      ]
+    },
+    "W863DonorPeriods": {
+      "blob": "ae1a7f3e6807ac942364e442276a1cb242d9ad30",
+      "bytes": 1946,
+      "declarations": [
+        "W863DonorPeriods.ofFunctional",
+        "W863DonorPeriods.ofFunctional_apply",
+        "W863DonorPeriods.eq_of_eval_eq",
+        "W863DonorPeriods.existsUnique_class"
+      ]
+    },
+    "W863ProjectiveDimension": {
+      "blob": "7e760930101887fbe58a4bb08cb978c4452b13ab",
+      "bytes": 7812,
+      "declarations": [
+        "AlgebraicGeometry.ComplexSchemeLocus.projectivePrime_lt_origin",
+        "AlgebraicGeometry.ComplexSchemeLocus.scheme_dimension_of_vertex",
+        "AlgebraicGeometry.ComplexSchemeLocus.smallSupport_scheme_dimension",
+        "AlgebraicGeometry.ComplexSchemeLocus.smallSupport_component_dimension"
+      ]
+    },
+    "W863RegisteredPeriodClass": {
+      "blob": "5d9f7188830b137986a9fbbafa076cdcd7bdeeec",
+      "bytes": 3243,
+      "declarations": [
+        "W863RegisteredPeriodClass.ofTest",
+        "W863RegisteredPeriodClass.evaluate",
+        "W863RegisteredPeriodClass.evaluate_chain",
+        "W863RegisteredPeriodClass.existsUnique_on_smooth_cycles",
+        "W863RegisteredPeriodClass.onScheme",
+        "W863RegisteredPeriodClass.onScheme_evaluate"
+      ]
     }
   },
   "endpoint": "W863RegisteredScheme.exists_projective_scheme",
   "conclusion": "ProjAlg n Y implies existence of a reduced complex projective scheme whose analytically topologized complex points are homeomorphic to Y. The map to HSpace n has the registered projector coordinates.",
   "native_status": "pending",
   "remaining": [
-    "scheme smoothness, dimension and integrality for SmoothProj",
-    "period comparison and Poincare duality",
-    "agreement of actual divisor classes and registered supported cycles",
-    "weight image and a type-preserving lift for possibly singular supports"
+    "smoothness and the exact relative dimension of the projective scheme for SmoothProj",
+    "comparison of the type of a registered differential form with the de Rham and Hodge filtrations",
+    "Poincare duality and realization of divisor classes by registered supported chains",
+    "weight image and rational type-preserving lifts for singular supports"
   ],
   "connected_endpoint": "W863ConnectedScheme.exists_connected_projective_scheme",
   "pair_endpoint": "W863RegisteredSchemePairs.exists_closed_immersion",
@@ -205,8 +246,297 @@
     {
       "module": "W863HomologyImage",
       "blob": "faa6b7dc10e64d5213a1e0aed224acdc169ad1c7"
+    },
+    {
+      "module": "W863SegreCalculus",
+      "blob": "a60dfb33b128e07dc7e7de68eed6217272bddd69"
+    },
+    {
+      "module": "W863SegreProduct",
+      "blob": "a7a29e09174ac487d61d8913db82a506b677fdb0"
+    },
+    {
+      "module": "W863SegreFactors",
+      "blob": "3b90a6a801a5a8e923fa93cf592d66fdc8243d1d"
+    },
+    {
+      "module": "W863SegreEquations",
+      "blob": "7b717a7599357ca1d2507e1a0303e6c38d09664b"
+    },
+    {
+      "module": "W863SegreAvoidance",
+      "blob": "a660612250b9a583c0d8e29e3deebc1fb1640ffd"
+    },
+    {
+      "module": "W863SegreClosed",
+      "blob": "2e1d077563cf475e3f913262e8ec581952eb60f8"
+    },
+    {
+      "module": "W863Macaulay",
+      "blob": "62bf73b6c3ecb5ef6862128efde0dc4570fdd5d4"
+    },
+    {
+      "module": "W863ConeLines",
+      "blob": "e470936cda36406e8f19ddc4f49d9c55ab6bac19"
+    },
+    {
+      "module": "W863ConeVertex",
+      "blob": "143e9ac2adecda3f54000a73c3b162eb1263e087"
+    },
+    {
+      "module": "W863LinearSections",
+      "blob": "ce5e3ad6774d2d10b72e6331be8d206ed9d8f9db"
+    },
+    {
+      "module": "W863HomogeneousDetectors",
+      "blob": "8c9805b3a0554259fbb3c21ab2f84f8c97d19931"
+    },
+    {
+      "module": "W863SimplexInterior",
+      "blob": "f709353d4379b63fcea4d5f1e7ef22e0f1c64c04"
+    },
+    {
+      "module": "W863SimplexFaces",
+      "blob": "a40ec20530f984aa5d0174378261fff6d057edd2"
+    },
+    {
+      "module": "W863Bernstein",
+      "blob": "aea13668ccf4e739f3be37f69334e94fb65b4fdb"
+    },
+    {
+      "module": "W863ConeCoordinates",
+      "blob": "dbdf2a282ddb9fdd09354ce156b768125c7a8b28"
+    },
+    {
+      "module": "W863FacetOrientation",
+      "blob": "716b05b9b65a33e9d35c2ba3661ec8e4cb81ba13"
+    },
+    {
+      "module": "W863FacetDerivative",
+      "blob": "5c61d8f7d0274870687e7c299102739c326c38a3"
+    },
+    {
+      "module": "W863SimplexSlice",
+      "blob": "7e05668fd4a05a916e1f58441c9d3767272e2b63"
+    },
+    {
+      "module": "W863CoordinateExterior",
+      "blob": "96d410f12ef0133aaccb79465acf9591c1746773"
+    },
+    {
+      "module": "W863SmoothFacePeriod",
+      "blob": "f9cf2fb3069175bb938086fba4f7a7c29c804126"
+    },
+    {
+      "module": "W863SmoothCone",
+      "blob": "1651edb58cafee16be2b258dbf312cb4214c9b5d"
+    },
+    {
+      "module": "W863ConeChains",
+      "blob": "bba905ab0ebd31df517c9cd7afe20e4d8c5cb02f"
+    },
+    {
+      "module": "W863Avoidance",
+      "blob": "c29b72bdfefe1d90bab402fbc5d622a6e391a075"
+    },
+    {
+      "module": "W863PowerAvoidance",
+      "blob": "f5e59377e63b7c20b3b18afa0fba35168d09c208"
+    },
+    {
+      "module": "W863SpanningDeterminant",
+      "blob": "1d4ad6cfbef8ec0be15feb059158ca1a8fc25fdd"
+    },
+    {
+      "module": "W863MacaulayDeterminant",
+      "blob": "1a20c28a1cd31546757562dbaf3c9cb9021b6339"
+    },
+    {
+      "module": "W863CertifiedSupports",
+      "blob": "479a16b1596141bbec1c6cbbae983702ba37b8f8"
+    },
+    {
+      "module": "W863AlgebraicClasses",
+      "blob": "cb542c33429271fce13204f2a19e18a25089ae0b"
+    },
+    {
+      "module": "W863Periods",
+      "blob": "4aa43c4bb6d1f6f42fb7bc9262b5161779c5d4bd"
+    },
+    {
+      "module": "W863HodgeClassImage",
+      "blob": "cf732956d74a04ace448a6729a75a1ec43dc9423"
+    },
+    {
+      "module": "W863SmoothSupport",
+      "blob": "92c5e99e81a6a032ccaf1bf51deb1a03ecf32db7"
+    },
+    {
+      "module": "W863SmoothComparison",
+      "blob": "72f60fbf501cc4aa3d858005d5652834260576a9"
+    },
+    {
+      "module": "W863ConvexFilling",
+      "blob": "381435f6194f60d32493838242a144e550b3b34c"
+    },
+    {
+      "module": "W863ChartTransport",
+      "blob": "3a6f5ff1283fdc1cf263e44d9e6b1776c79cc19f"
+    },
+    {
+      "module": "W863BernsteinChains",
+      "blob": "5dcbe8761c6f9f312ff35fa22203334c9d36e586"
+    },
+    {
+      "module": "W863BernsteinMoments",
+      "blob": "314038456326c9cedc4a114abbde424b24b6ef8c"
+    },
+    {
+      "module": "W863BernsteinConcentration",
+      "blob": "95dc5c5c2f5ad35eb52cdcb1c83c2c25dd09bad2"
+    },
+    {
+      "module": "W863BernsteinConvergence",
+      "blob": "814107fd154f0c5cd2f4dcc4974059945170cbd0"
+    },
+    {
+      "module": "W863CompactRetraction",
+      "blob": "0d6069355f4ae6418bf3e9f6938f9df55c46886c"
+    },
+    {
+      "module": "W863SmoothChartLift",
+      "blob": "fe64095002e1c2b19a863c214328233d5034460f"
+    },
+    {
+      "module": "W863ProjectiveCompact",
+      "blob": "176c13286113b8ec9f946615ef6d2d5f1065f09a"
+    },
+    {
+      "module": "W863CoordinateCauchy",
+      "blob": "8e0ee601782b66400e4feb3dc22fef1e488a387f"
+    },
+    {
+      "module": "W863HolomorphicC1",
+      "blob": "a4cc0664c33c885f4d166ba07c2d321d703c6e6a"
+    },
+    {
+      "module": "W863HolomorphicDerivative",
+      "blob": "c3e80f1609aa0e3f0df4920065a92a583cf10589"
+    },
+    {
+      "module": "W863HolomorphicCharts",
+      "blob": "5ec8550013be59f24d4cfd5d1d42bce17f9abfcb"
+    },
+    {
+      "module": "W863ProjectiveAtlas",
+      "blob": "8fb0a6b6910e809b613b1d51a319e09acddd8e70"
+    },
+    {
+      "module": "W863LocalExtension",
+      "blob": "f0f1cc0e91846da16699724605d154264d1b5d42"
+    },
+    {
+      "module": "W863ChartInverse",
+      "blob": "c1227842293d338e0167407d7d6a7fbd534ad416"
+    },
+    {
+      "module": "W863ProjectiveRetraction",
+      "blob": "7eeec79b75b5df4e7a25e2fc9f495362427b7574"
+    },
+    {
+      "module": "W863PrismCoordinates",
+      "blob": "d2c3951c48ebb3f68a6e0cbb0c1784b0b3c69e9c"
+    },
+    {
+      "module": "W863CommonDegree",
+      "blob": "fe3789b782a086efa3bae8892164d5547cf572d1"
+    },
+    {
+      "module": "W863PrismTransport",
+      "blob": "0c24f03829b6c1f2f687fe5d8a80b98c7ed0f070"
+    },
+    {
+      "module": "W863BernsteinNatural",
+      "blob": "c57f36f8bc578b57e333dfa2dfec038ba2d82d77"
+    },
+    {
+      "module": "W863NaturalCylinder",
+      "blob": "dbc2e814eaf185066b2733f50855d0366f6f46a8"
+    },
+    {
+      "module": "W863PrismCylinder",
+      "blob": "a479214c4e0a056b11c10b55b4f6f45500f2a539"
+    },
+    {
+      "module": "W863OrdinaryPrismSupport",
+      "blob": "a64826ea28f6efceeb60e084a97f1da283d382e8"
+    },
+    {
+      "module": "W863PrismSupport",
+      "blob": "821ddd31f46896c632832341ba4f567f56c5a645"
+    },
+    {
+      "module": "W863SmoothRepresentatives",
+      "blob": "d2ee0a2aa9ce65b4c6e14e75f8c3ab9797be5106"
+    },
+    {
+      "module": "W863GlobalSmoothing",
+      "blob": "5b2422545debdf2b27e1e8836fa7155b9de1add6"
+    },
+    {
+      "module": "W863SimplexFTC",
+      "blob": "f3f8160ab15552e36ce1215dccd2ff6b455cee31"
+    },
+    {
+      "module": "W863SimplexReindex",
+      "blob": "12c21964836f5582d301bb0ee62a0d8e594accb8"
+    },
+    {
+      "module": "W863FacetEvaluation",
+      "blob": "18e332eb1f45c389ca62690fadfdfb04766dc5a7"
+    },
+    {
+      "module": "W863AffineStokes",
+      "blob": "e22509e3814c4cebafc8f0c2a21aea7946a29006"
+    },
+    {
+      "module": "W863PullbackRegularity",
+      "blob": "7f914b452775cb0ea471f6e144499919839f4e77"
+    },
+    {
+      "module": "W863RegisteredStokes",
+      "blob": "9d936d6d3ff15f7571141ed86bdbafcfa70a9cfa"
+    },
+    {
+      "module": "W863TangentFactorization",
+      "blob": "c7c8fdd1cefc9a0b3117dc15833e489f1fa29344"
+    },
+    {
+      "module": "W863TangentPeriods",
+      "blob": "c7b909020531cf2d55d9eb5517d7d1ffb5566d87"
+    },
+    {
+      "module": "W863SmoothPeriods",
+      "blob": "286d178d5931b03a9dde68a9aa55489d32a96336"
+    },
+    {
+      "module": "W863OrdinaryPeriods",
+      "blob": "bcf4ddbcefde0513453107d86b62037fa5ee2c20"
+    },
+    {
+      "module": "W863HomologySeparation",
+      "blob": "73198ec8007f70204f9cd6139d15cfe3e3173672"
+    },
+    {
+      "module": "W863OrdinaryHodge",
+      "blob": "78429145fdd95980ba89b2c876a1c3fa65214a8d"
     }
   ],
   "homology_endpoint": "W863RegisteredSchemeHomology.registered_support_image",
-  "homology_conclusion": "The fixed-support representative and registered filling are equivalent in every degree to membership in the range of AlgebraicTopology.Singular.homologyMap over the rationals for the realized closed immersion. This uses the donor's literal singular homology functor."
+  "homology_conclusion": "The fixed-support representative and registered filling are equivalent in every degree to membership in the range of AlgebraicTopology.Singular.homologyMap over the rationals for the realized closed immersion. This uses the donor's literal singular homology functor.",
+  "dimension_endpoint": "AlgebraicGeometry.ComplexSchemeLocus.smallSupport_component_dimension",
+  "dimension_conclusion": "The registered vertex height bounds the Krull dimension of the associated projective scheme and each irreducible component, including empty projective presentations.",
+  "smooth_locus_endpoint": "AlgebraicGeometry.ComplexPoint.smooth_iff_formallySmooth_on_complexPoints",
+  "period_endpoint": "W863RegisteredPeriodClass.existsUnique_on_smooth_cycles",
+  "period_conclusion": "Each registered off-diagonal period is represented by a unique complex singular cohomology class. The evaluation on each smooth registered cycle is the defining integral."
 }
