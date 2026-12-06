@@ -10300,9 +10300,11 @@ theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H4 := by
       intro q hq l
       have ten (z : OMA.S_arxiv_2609_07551.Space d) : (10 : ℝ) • z = (10 : ℕ) • z := by
         simpa only [Nat.cast_ofNat] using (Nat.cast_smul_eq_nsmul ℝ 10 z)
+      have twoSmul (z : OMA.S_arxiv_2609_07551.Space d) : (2 : ℝ) • z = (2 : ℕ) • z := by
+        simpa only [Nat.cast_ofNat] using (Nat.cast_smul_eq_nsmul ℝ 2 z)
       change fderiv ℝ e q (EuclideanMidpointRigidity.Horizontal.transport (C q) (e q) (sectionValue C e q) l) = 0
       simpa only [EuclideanMidpointRigidity.Horizontal.transport, EuclideanMidpointRigidity.Horizontal.tenShift,
-        EuclideanMidpointRigidity.Horizontal.doubleShift, val q hq, K, agree q (subV hq), ten]
+        EuclideanMidpointRigidity.Horizontal.doubleShift, val q hq, K, agree q (subV hq), ten, twoSmul]
         using (axis q hq).2.2.2.2 l }
   obtain ⟨p,hp,r,hr,inside,along⟩ := line
   have idp : S.idempotent p = a⁻¹ • e p := by

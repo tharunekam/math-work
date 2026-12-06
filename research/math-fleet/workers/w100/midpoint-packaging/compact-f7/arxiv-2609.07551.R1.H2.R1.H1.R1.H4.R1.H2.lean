@@ -9221,50 +9221,38 @@ def sixthTensor {d : ℕ}
     (p h : OMA.S_arxiv_2609_07551.Space d) : OMA.S_arxiv_2609_07551.Space d :=
   sixthValue (fun dirs u v ↦ symmetricJet B p dirs u v) h
 
-private def registeredRows {E : Type*} [AddCommGroup E] [Module ℝ E]
-    (node : List E → E → E → E) (h : E) : E :=
-  let K := node []
-  let J := fun p ↦ node [p]
-  let H := fun p q ↦ node [p,q]
-  let T3 := fun p q r ↦ node [p,q,r]
-  let A : List (ℚ × E) :=
-    let k := K h h
-    let l := K h k
-    let m := K h l
-    let n := K k k
-    let L := K h
-    let U := J h k h
-    let V := J k h h
-    let T := J h h h
-    [    (-12,L (L (L T))), (16,L (L U)), (-26,L (L V)),
-      (2,L (K k T)), (4,L (J h l h)), (12,L (J h k k)),
-      (-18,L (J k k h)), (-6,L (J l h h)),
-      (12,K k (L T)), (-16,K k U), (26,K k V), (-12,K l T),
-      (24,J h m h), (-8,J h n h), (-4,J h l k),
-      (-32,J k l h), (9,J k k k), (12,J l k h),
-      (-22,J m h h), (14,J n h h)]
-  let D : List (ℚ × E) :=
-    let k := K h h
-    let U := J h h h
-    let V := H h h h h
-    let W := T3 h h h h h
-    [    (1/90,K h W), (-1/45,J h h V), (7/180,J V h h),
-      (-1/180,H h h h U), (1/60,H h U h h),
-      (-1/45,T3 h h h h k), (1/40,T3 h h k h h)]
-  ((1 / 180 : ℚ) : ℝ) • (A.map (fun q ↦ (q.1 : ℝ) • q.2)).sum +
-    (D.map (fun q ↦ (q.1 : ℝ) • q.2)).sum
+private theorem axialRows_iff {d : ℕ}
+    (X : List (Space d) → ConnectionTensor d) (h : Space d) :
+    (
+      let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]
+      let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h
+      let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h
+      let sum (r:List (ℚ × Space d)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum
+      ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),
+        (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),
+        (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),
+        (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +
+      sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),
+        (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0) ↔ sixthValue (fun s v w ↦ X s v w) h = 0 := Iff.rfl
 
-private theorem registeredRows_eq {E : Type*} [AddCommGroup E] [Module ℝ E]
-    (node : List E → E → E → E) (h : E) : registeredRows node h = sixthValue node h := rfl
-
-private def registeredJet {d : ℕ} (B : Space d → ConnectionTensor d) (p : Space d)
-    (s : List (Space d)) : ConnectionTensor d :=
-  (Fintype.card (Equiv.Perm (Fin s.length)) : ℝ)⁻¹ •
-    ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)
-
-private theorem registeredSixth_eq {d : ℕ} (B : Space d → ConnectionTensor d) (p h : Space d) :
-    registeredRows (fun s v w ↦ registeredJet B p s v w) h = sixthTensor B p h :=
-  registeredRows_eq (fun s v w ↦ registeredJet B p s v w) h
+private theorem axialLiteralSixth_iff {d : ℕ}
+    (B : Space d → ConnectionTensor d) (p h : Space d) :
+    (
+      let X (s:List (Space d)):=(Fintype.card (Equiv.Perm (Fin s.length)):ℝ)⁻¹ •
+        ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)
+      let K:=X []; let J a:=X [a]; let H a b:=X [a,b]; let T a b c:=X [a,b,c]
+      let k:=K h h; let l:=K h k; let m:=K h l; let n:=K k k; let L:=K h
+      let U:=J h k h; let V:=J k h h; let t:=J h h h; let v:=H h h h h; let w:=T h h h h h
+      let sum (r:List (ℚ × Space d)):=(r.map fun i ↦ (i.1:ℝ) • i.2).sum
+      ((1/180:ℚ):ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),(2,L (K k t)),
+        (4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),(12,K k (L t)),
+        (-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),(-4,J h l k),
+        (-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +
+      sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),
+        (1/60,H h t h h),(-1/45,T h h h h k),(1/40,T h h k h h)]=0) ↔ sixthTensor B p h = 0 :=
+  axialRows_iff (fun s : List (Space d) ↦
+    (Fintype.card (Equiv.Perm (Fin s.length)) : ℝ)⁻¹ •
+      ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)) h
 
 def quarticTensor {d : ℕ} (B : Space d → ConnectionTensor d) (p h : Space d) : Space d :=
   2 • B p h ((fderiv ℝ B p h) h h) + 5 • (fderiv ℝ B p (B p h h)) h h -
@@ -9374,14 +9362,22 @@ private theorem checkedNativeNode_map
     (evaluate : ∀ c u v, L c u v = K c u v)
     (F : Space d → Cubic d) (p : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
     checkedNativeNode F p = checkedCatalogNode (L ∘ F) p := by
-  unfold checkedNativeNode checkedCatalogNode
-  exact native_catalog_node_eq (E := Space d) (V := Cubic d)
-    (W := OMA.S_arxiv_2609_07551.ConnectionTensor d)
-    (fun (c : Cubic d) (u v : Space d) ↦ K c u v)
-    (fun (c : OMA.S_arxiv_2609_07551.ConnectionTensor d) (u v : Space d) ↦ c u v)
-    L evaluate F p smooth
-    (fun ds : List (Space d) ↦ listForm (fieldDerivatives F p) ds)
-    (listForm_eq_symmetricJet F p)
+  funext ds u v
+  let n : Cubic d := listForm (fieldDerivatives F p) ds
+  let s : Cubic d := MidpointCatalogJets.symmetricJet F p ds
+  let c : OMA.S_arxiv_2609_07551.ConnectionTensor d :=
+    MidpointCatalogJets.symmetricJet (L ∘ F) p ds
+  change K n u v = c u v
+  have hn : n = s := listForm_eq_symmetricJet F p ds
+  have hc : c = L s :=
+    @MidpointCatalogJets.symmetricJet_map (Space d) (Cubic d)
+      (OMA.S_arxiv_2609_07551.ConnectionTensor d) _ _
+      (EuclideanMidpointRigidity.cubicNormedAddCommGroup d)
+      (EuclideanMidpointRigidity.cubicNormedSpace d) _ _ L F p smooth ds
+  exact @Eq.trans (Space d) (K n u v) (K s u v) (c u v)
+    (congrArg (fun z : Cubic d ↦ K z u v) hn)
+    (@Eq.trans (Space d) (K s u v) (L s u v) (c u v) (evaluate s u v).symm
+      (congrArg (fun z : OMA.S_arxiv_2609_07551.ConnectionTensor d ↦ z u v) hc.symm))
 
 private theorem checkedNativeEndpoint (F : Space d → Cubic d) (p h : Space d) :
     value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
@@ -9504,12 +9500,8 @@ theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H2 := by
     simp only [MidpointCatalogJets.quarticTensor, ← coeff q hq, ← agree q hq] at eq
     exact eq
   have jets : MidpointJetEquations Ω C := ⟨fourth, fun {q} hq h ↦ by
-    have registered :
-        MidpointCatalogJets.registeredRows
-          (fun s u v ↦ MidpointCatalogJets.registeredJet B q s u v) h = 0 :=
-      (ambient q hq h).2
     have catalogSixth : MidpointCatalogJets.sixthTensor B q h = 0 :=
-      (MidpointCatalogJets.registeredSixth_eq B q h).symm.trans registered
+      (MidpointCatalogJets.axialLiteralSixth_iff B q h).mp (ambient q hq h).2
     exact (EuclideanMidpointRigidity.Jet.sixth_value_as_catalog_tensor L (fun _ _ _ ↦ rfl)
       C q h (smoothC.contDiffAt (openΩ.mem_nhds hq))).trans
         ((MidpointCatalogJets.sixthTensor_congr (germ q hq) h).trans catalogSixth)⟩
@@ -9547,9 +9539,11 @@ theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H2 := by
       intro q hq l
       have ten (z : OMA.S_arxiv_2609_07551.Space d) : (10 : ℝ) • z = (10 : ℕ) • z := by
         simpa only [Nat.cast_ofNat] using (Nat.cast_smul_eq_nsmul ℝ 10 z)
+      have twoSmul (z : OMA.S_arxiv_2609_07551.Space d) : (2 : ℝ) • z = (2 : ℕ) • z := by
+        simpa only [Nat.cast_ofNat] using (Nat.cast_smul_eq_nsmul ℝ 2 z)
       change fderiv ℝ e q (EuclideanMidpointRigidity.Horizontal.transport (C q) (e q) (sectionValue C e q) l) = 0
       simpa only [EuclideanMidpointRigidity.Horizontal.transport, EuclideanMidpointRigidity.Horizontal.tenShift,
-        EuclideanMidpointRigidity.Horizontal.doubleShift, val q hq, K, agree q (subV hq), ten]
+        EuclideanMidpointRigidity.Horizontal.doubleShift, val q hq, K, agree q (subV hq), ten, twoSmul]
         using (axis q hq).2.2.2.2 l,
     rawAxial := fun q hq ↦ (zero_iff q hq (e q)).2 (low q hq),
     firstJet := fun v q hq ↦ (zero_iff q hq (fderiv ℝ e q v)).2 (one v q hq) }

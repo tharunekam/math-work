@@ -7521,14 +7521,14 @@ noncomputable section
 open Set Filter Polynomial
 open scoped ContDiff InnerProductSpace Topology
 namespace EuclideanMidpointRigidity
-open Endpoint Quartic
+open Quartic
 variable {d : ℕ}
 
 def entryFunctional (x y z : (Space d)) : Cubic d →L[ℝ] ℝ :=
   (innerSL ℝ z).comp ((ContinuousLinearMap.apply ℝ (Space d) y).comp
     ((ContinuousLinearMap.apply ℝ ((Space d) →L[ℝ] (Space d)) x).comp (cubicSubspace d).subtypeL))
 
-theorem entryFunctional_eq (x y z : (Space d)) (A : Cubic d) : entryFunctional x y z A=cubicEntry A x y z := by
+theorem entryFunctional_eq (x y z : (Space d)) (A : Cubic d) : entryFunctional x y z A=EuclideanMidpointRigidity.Quartic.cubicEntry A x y z := by
   change ⟪z,K A x y⟫_ℝ =⟪K A x y,z⟫_ℝ
   exact real_inner_comm _ _
 
@@ -8888,9 +8888,11 @@ theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H3 := by
       intro q hq l
       have ten (z : OMA.S_arxiv_2609_07551.Space d) : (10 : ℝ) • z = (10 : ℕ) • z := by
         simpa only [Nat.cast_ofNat] using (Nat.cast_smul_eq_nsmul ℝ 10 z)
+      have twoSmul (z : OMA.S_arxiv_2609_07551.Space d) : (2 : ℝ) • z = (2 : ℕ) • z := by
+        simpa only [Nat.cast_ofNat] using (Nat.cast_smul_eq_nsmul ℝ 2 z)
       change fderiv ℝ e q (EuclideanMidpointRigidity.Horizontal.transport (C q) (e q) (sectionValue C e q) l) = 0
       simpa only [EuclideanMidpointRigidity.Horizontal.transport, EuclideanMidpointRigidity.Horizontal.tenShift,
-        EuclideanMidpointRigidity.Horizontal.doubleShift, val q hq, K, agree q (subV hq), ten]
+        EuclideanMidpointRigidity.Horizontal.doubleShift, val q hq, K, agree q (subV hq), ten, twoSmul]
         using (axis q hq).2.2.2.2 l }
   have initial : EuclideanMidpointRigidity.HorizontalPatch.InactiveThrough S 2 :=
     (axial_inactive_two_iff_raw S).2 ⟨fun q hq ↦ (zero_iff q hq _).2 (low q hq),
