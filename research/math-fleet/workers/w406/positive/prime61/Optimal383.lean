@@ -51,23 +51,85 @@ private def originalCost (f : ℕ) : ℚ :=
   (if f=13 then 5168433 else if f=43 then 1561239 else if f=61 then 4405095
    else if f=151 then 1778455 else if f=383 then 87612 else 30664)/4294967296
 
+private theorem fromFinite {m n : ℕ} (S : Finset (Finset ℕ))
+    (P : Fin m → Fin n → Finset ℕ → Prop)
+    (d : ∀ k j U, Decidable (P k j U))
+    (empty : ((((Finset.univ : Finset (Fin m)).product
+      (Finset.univ : Finset (Fin n))).product S).filter
+        (fun t => @decide (P t.1.1 t.1.2 t.2) (d t.1.1 t.1.2 t.2) = false)).card = 0) :
+    ∀ k j U, U ∈ S → P k j U := by
+  intro k j U member
+  haveI : Decidable (P k j U) := d k j U
+  by_cases good : P k j U
+  · exact good
+  · have failed : @decide (P k j U) (d k j U) = false := by simp [good]
+    have found : ((k,j),U) ∈ (((Finset.univ : Finset (Fin m)).product
+        (Finset.univ : Finset (Fin n))).product S).filter
+          (fun t => @decide (P t.1.1 t.1.2 t.2) (d t.1.1 t.1.2 t.2) = false) :=
+      Finset.mem_filter.mpr ⟨Finset.mem_product.mpr
+        ⟨Finset.mem_product.mpr ⟨Finset.mem_univ _,Finset.mem_univ _⟩,member⟩,failed⟩
+    exact False.elim ((Nat.ne_of_gt (Finset.card_pos.mpr ⟨_,found⟩)) empty)
+
+private def hasDivisor (n : ℕ) : Bool :=
+  [3,5,7,11,17,31,43,53,127].any fun d => decide (1 < d ∧ d < n ∧ n % d = 0)
+
+private theorem composite_of_divisor {n : ℕ} (h : hasDivisor n = true) : ¬n.Prime := by
+  unfold hasDivisor at h
+  obtain ⟨d,_,hd⟩ := List.any_eq_true.mp h
+  obtain ⟨big,small,divides⟩ : 1 < d ∧ d < n ∧ n % d = 0 := of_decide_eq_true hd
+  intro prime
+  rcases (Nat.dvd_prime prime).1 (Nat.dvd_of_mod_eq_zero divides) with h | h <;> omega
+
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 10000000 in
 theorem original_row : Bounds 383 0 D X 1532 280140 13 originalCost (30664/4294967296) := by
-  exact ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,
-    by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel⟩
-
-private theorem fromFinset {α : Type} (s : Finset α) (P : α→Prop)
-    (h : ∀ a:s, P a) : ∀ a∈s,P a := fun a ha => h ⟨a,ha⟩
+  refine ⟨by decide +kernel,by decide +kernel,by decide +kernel,by decide +kernel,
+    by decide +kernel,by decide +kernel,by decide +kernel,?_,by decide +kernel⟩
+  have priced : ∀ k : Fin ((280140+1).log2+1), ∀ j : Fin (0+1), ∀ U∈X.powerset,
+      let q := candidate k j U
+      1 ≤ k.val → 1532 ≤ q → q ≤ 280140 → j.val ≠ 0 ∨ U.Nonempty →
+      2/((q:ℚ)-1) ≤ (j.val:ℚ)*(30664/4294967296) + ∑f∈U,originalCost f ∨ hasDivisor q = true := by
+    refine fromFinite _ _ (fun k j U => ?_) ?_
+    · infer_instance
+    · decide +kernel
+  intro k j U hU
+  dsimp only
+  intro hk hlo hhi hprime used
+  rcases priced k j U hU hk hlo hhi used with ok | bad
+  · exact ok
+  · exact False.elim (composite_of_divisor bad hprime)
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 10000000 in
-set_option synthInstance.maxSize 8192 in
 private theorem original_edges : Edges (fun b c d fs => (⟨b,c,d,fs⟩ : State)∈successors) 383 0 D X 1532 := by
-  intro k j
-  apply fromFinset
-  revert k j
-  decide +kernel
+  intro k j U hU
+  dsimp only
+  intro hk hlo hhi hprime allowed
+  have alternatives : (candidate k.val j.val U = 487 ∧ 0-j.val=0 ∧ D*2^k.val=562949953421312 ∧
+        insert (candidate k.val j.val U) (X \ U)={13,43,47,127,151,383,487}) ∨
+      (candidate k.val j.val U = 751 ∧ 0-j.val=0 ∧ D*2^k.val=1125899906842624 ∧
+        insert (candidate k.val j.val U) (X \ U)={13,43,61,127,151,383,751}) ∨
+      (candidate k.val j.val U = 1117 ∧ 0-j.val=0 ∧ D*2^k.val=140737488355328 ∧
+        insert (candidate k.val j.val U) (X \ U)={47,61,127,151,383,1117}) ∨
+      (candidate k.val j.val U = 1531 ∧ 0-j.val=0 ∧ D*2^k.val=281474976710656 ∧
+        insert (candidate k.val j.val U) (X \ U)={13,43,47,61,127,151,1531}) := by
+    revert k j U hU hk hlo hhi hprime allowed
+    refine fromFinite _ _ (fun k j U => ?_) ?_
+    · infer_instance
+    · decide +kernel
+  rcases alternatives with ⟨hq,hc,hd,hx⟩ | ⟨hq,hc,hd,hx⟩ | ⟨hq,hc,hd,hx⟩ | ⟨hq,hc,hd,hx⟩
+  · rw [hx,hq,hc,hd]
+    change s487 ∈ successors
+    simp [successors]
+  · rw [hx,hq,hc,hd]
+    change s751 ∈ successors
+    simp [successors]
+  · rw [hx,hq,hc,hd]
+    change s1117 ∈ successors
+    simp [successors]
+  · rw [hx,hq,hc,hd]
+    change s1531 ∈ successors
+    simp [successors]
 
 theorem all_four_iff {l : ℕ} :
     Derives (l+1) 383 0 D X ↔

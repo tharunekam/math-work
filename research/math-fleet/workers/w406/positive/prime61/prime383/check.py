@@ -87,6 +87,10 @@ horizon = source("MathFleet/W406/Horizon383", (SOURCE / "prime383/Horizon383.lea
 if horizon:
     audit("MathFleet/W406/Horizon383", ["MathFleet.W406.Prime383Horizon.attainable",
                                         "MathFleet.W406.Prime383Horizon.lower_bound"])
+minima = source("MathFleet/W406/ChildCutoffMinima", (SOURCE / "prime383/ChildCutoffMinima.lean").read_bytes())
+if minima:
+    audit("MathFleet/W406/ChildCutoffMinima",
+          ["MathFleet.W406.Prime383Children.cutoff_" + str(n) for n in (487, 751, 1117, 1531)])
 parent = (SOURCE / "next-frontiers/reductions" / (PARENT + ".lean")).read_bytes()
 assert sha1(b"blob " + str(len(parent)).encode() + b"\0" + parent).hexdigest() == "512b1e587343b3b3c0e9f514e57f17aa3b7cd7df"
 text = parent.decode("utf-8")
@@ -113,7 +117,7 @@ if good:
         if ok:
             audit(module, ["OMA.solution"])
         arms.append(ok)
-REPORT["results"] = {"sharp_horizon": horizon, "reduction": good, "H3_H4": arms}
+REPORT["results"] = {"sharp_horizon": horizon, "child_cutoff_minima": minima, "reduction": good, "H3_H4": arms}
 save()
-if not horizon or not good or arms != [True, True]:
+if not horizon or not minima or not good or arms != [True, True]:
     raise SystemExit(1)
