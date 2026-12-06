@@ -67,3 +67,5 @@ Write $Y_P=-3840+\sum w(L)$ over the 312 line intersections described above. A p
 $$13{,}632H\ge\sum_PY_P=8{,}988{,}672+1{,}056n.$$
 
 In particular $H\ge660$. The proof retains the separate upper cap on each individual line weight, since the noncyclic model also has lines of weight 80.
+
+[JointProfileCertificate.lean](JointProfileCertificate.lean) gives a stand-alone candidate proof of the integer profile inequalities conditional on the stated geometric marginals. The local core Lean process was interrupted under host resource pressure before it emitted an acceptance or diagnostic. The exact arithmetic in the [checked JavaScript certificate](joint-profiles.cjs) remains reproducible independently.

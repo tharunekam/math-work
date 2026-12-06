@@ -47,3 +47,31 @@ In particular $l\ge2,5,8$ for $s=7,8,9$ respectively. At nine the complement of 
 At nine the number $k$ is exactly two. Each missing $b$ lies on three $V$-lines with two common points: the other three missing points occur on three distinct lines through $b$. Each gives a forced $U$-secant through $b$. Any further $U$-secant containing $b$ must contain exactly one common point and two points of $U\setminus V$ (that complement contains no line). It thereby contains two points of $V\setminus U$, since it meets $V$ in a local triple. The total number of $U$-secant incidences on the four missing $b$ therefore has the form $12+2q$. Every $U$-empty block meeting $V$ contains exactly one missing $b$, since $r_B=0$. Hence $26-k=2(12+2q)$. This forces $q=0$ and $k=2$.
 
 It follows that the previous rooted inequality strengthens to $26F+8(H_{=}+H_{\ne})\le12M(z)$. The earlier finite census describes the constraints from the two local STS(13) models, and the empty-block argument supplies the additional obstruction from the ambient direction design.
+
+
+## The seventeen directions in a nine-overlap
+
+Put $A=U\setminus V$, $B=V\setminus U$ and $D=A\cup B$. The eight directions in $D$ form a cap: every direction block contains at most two of them. The entire 17-point configuration has the following intersection profile.
+
+| Size of the block intersection with $U\cup V$ | 0 | 1 | 2 | 3 | 4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Number of direction blocks | 2 | 105 | 4 | 20 | 12 |
+
+The eight internal lines of the common nine form blocks meeting the union in three shared directions. The other twelve pairs of shared points yield blocks with two shared points, one point of $A$ and one of $B$. Distinct such blocks have different ordered pairs in $A\times B$. Each point of $A$ or $B$ occurs in three of these pairs, since the other three points of its missing four-set lie on different local lines through it. The four unused pairs of $A\times B$ are consequently a perfect matching.
+
+Each of the six pairs within $A$ is on a local line with a shared point, and that block contains no member of $B$ by the absence of additional secant incidences proved above. The same holds for the six pairs within $B$. A block on one of the four unused $A\times B$ pairs cannot have a shared point: it would either contain a forced pair of shared points or coincide with one of the forbidden secants containing two $A$ points and two $B$ points. It cannot have a second point of $A$ or $B$, since either would force a local triple. This accounts for all blocks meeting the union at least twice and proves the cap property. The two empty blocks are already known, leaving 105 singleton intersections.
+
+The twelve nonmatching $A\times B$ pairs each have two shared points on their secant, and the twelve within-side pairs each have one. These are 36 incidences of the nine shared directions with secants of the eight-cap. A shared direction can be on at most four cap secants, since these pair off disjoint cap points. Thus every shared direction lies on exactly four secants, and their pairs partition all eight points.
+
+
+## Other directions and triangles of supports
+
+Let $X=U\cap V$ have size nine. For a direction $y$ outside $U\cup V$, write $j=m_U(y)+m_V(y)$ using the [exterior secant degrees](exterior-secants.md). Let $k_y$ be the number of the two common empty blocks through $y$. Of the thirteen blocks through $y$, exactly $13-2j+k_y$ meet both supports, by inclusion-exclusion. At least three of these blocks are needed to contain the nine points of $X$, since each contains at most three. Consequently $j\le5$ except possibly at the intersection of the two common empty blocks. There $j=6$ forces exactly three blocks through $y$ to meet both supports. Each contains a triple of $X$ and the three triples partition $X$.
+
+The graph whose vertices are the distinct projected supports at $z$, with edges joining pairs having nine common directions, is triangle-free. To prove this, suppose $U,V,W$ form a triangle and put $t=|U\cap V\cap W|$. Inside $U$, the two sets of nine directions have at least five common directions. There are $t-5$ directions in $U\setminus(V\cup W)$. Each has secant degree three against $V$ and against $W$. By the preceding paragraph at most one direction outside $V\cup W$ can attain total degree six, so $5\le t\le6$.
+
+If $t=5$, the eight directions in $V\mathbin{\triangle}W$ all belong to $U$. They form an eight-cap in the ambient direction design, hence also in the local STS(13) on $U$. Even a seven-cap is impossible there: its 21 pairs require their third points among the six complementary points, and each complementary point pairs at most three of the seven.
+
+If $t=6$, let $u$ be the unique point of $U$ outside $V\cup W$. Exactly three blocks through $u$ meet both $V$ and $W$, and they partition the nine directions of $V\cap W$ into triples. Together they cover the six triple-common directions, with at most two on any one block because $u$ is already in $U$. Thus each contains two triple-common directions and gives a line of $U$ through $u$. The other three local lines of $U$ through $u$ pair the six remaining directions, three from $U\cap(V\setminus W)$ and three from $U\cap(W\setminus V)$. A mixed pair would produce a fourth block through $u$ meeting both $V$ and $W$. The two three-sets cannot each be partitioned into pairs. This rules out $t=6$ as well.
+
+In particular a fixed nine-set lies in at most two distinct projected supports. The argument allows several physical planes to have the same full projection.
