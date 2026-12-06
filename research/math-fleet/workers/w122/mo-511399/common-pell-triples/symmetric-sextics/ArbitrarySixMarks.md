@@ -1,0 +1,20 @@
+# Rational sextic roots prescribed at one of six arbitrary integer marks
+
+For every primitive six-element subset 0=x₁<…<x₆≤45 up to translation and reflection, fit the square-part cubic with a rational two-torsion root at a prescribed mark. For each of the 327 smooth resulting curves that splits over Q or has a split quotient by its rational two-isogeny, the marked rational group search below produced nineteen positive primitive charts with at least two distinct positive inputs. On all nineteen primitive triples the complete positive-input calculation gives seventeen pairs, one triple and one quadruple. The largest is (1,7,22) with inputs 2,17,23,24. This calculation concerns this family, the stated generators and their bounded words, together with a separate all-height theorem on each retained primitive chart.
+
+## Cubics with a prescribed rational root
+
+Normalize the marks to zᵢ=6xᵢ−∑xⱼ so that their sum vanishes. Let W=∏(z−zᵢ)=z⁶+w₄z⁴+w₃z³+w₂z²+w₁z+w₀ and write
+
+    U=2z³+w₄z+w₃,
+    4W−U²=A z²+B z+C.
+
+For a parameter τ the cubic is F=[4(z−τ)U+A]²−64(z−τ)²W. All six zᵢ and τ give rational squares. If A=0 this expression has a repeated quadratic factor and affords no smooth cubic. For A≠0 every rational root r has W(r)=w² and τ=r+A/[4(U(r)−2w)], and conversely whenever the denominator is nonzero. The included native census uses the six roots with w=0. A cubic with one known rational root r splits precisely when its remaining quadratic discriminant is square. If it has just one two-torsion point and L is its leading coefficient, its two-isogenous neighbor splits precisely when LF′(r) is square. The construction searches both alternatives and verifies each newly recovered root directly in the cubic. As in the Campbell calculation, failure of both tests rules out a split curve anywhere in the rational isogeny class.
+
+The 597,595 shapes gave 3,584,628 rational root incidences on nondegenerate sextics and 3,583,826 distinct smooth cubic parameters counted per shape. Exactly 64 split directly and 263 have a split two-isogenous neighbor. In the latter case the source root goes to infinity, and the other marked points map by the standard degree-two formulas. The input box includes shapes whose additional marked coordinate coincides with one of the six, so distinctness is checked at the curve level.
+
+## All possible origins on the bounded marked pools
+
+Use all signed words of sum of absolute coefficients at most four on the seven algebraic marks (omitting a kernel point mapped to infinity) and their four rational two-torsion translates. Each point ordinate is checked on its cubic before the common-origin sieve. There were 229,588 nonzero word visits and 256,534 distinct finite abscissas counted per curve. On the normalized root line 0,p,q, write the origin O>q. If two distinct abscissas Z,Z′ give positive integral marks, then O divides both rational numbers Z and Z′, in the sense that both quotients are integers. Similarly O−p divides both Z−p and Z′−p. With G=gcd_Q(Z,Z′) and H=gcd_Q(Z−p,Z′−p), enumerate O=G/k for 1≤k<G/q, or O=p+H/k for 1≤k<H/(q−p), taking the shorter complete list. This is finite independently of any ordering of rational points on the source. The preliminary individual inequalities used by common-origin-gcd.cjs are proved in the earlier MarkedPools.md and MinimalDenominators.md.
+
+Write O=u/v in lowest terms. The minimal admissible scale is lcm(u,u−pv,u−qv)/v. Larger integral multiples correspond to a nonprimitive simultaneous multiple of the coefficients, so the minimal scale gives the primitive triple. Every resulting integer input is retained only after an exact successful square-root check on the three original factors. Across the 327 models, 179 pairs required 567 quotient tests and 466 distinct rational-origin tests counted by curve. The 21 positive occurrences give 19 distinct primitive triples, all solved independently at every positive height by the archived complete generalized-Pell routine across a total of 54 square-class rows. The full per-curve data, roots, parameters, intersection results and all ordinates are in the companion files.
