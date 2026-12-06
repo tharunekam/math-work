@@ -5,18 +5,18 @@
   "problem_id": "Erdos159.erdos_159",
   "url": "https://lefttosolve.com/p/Erdos159.erdos_159",
   "generation_at_checkpoint": 7,
-  "status": "IN_PROGRESS",
+  "status": "CHECKPOINTED",
   "root_proved": false,
   "remaining_root_goals": 1,
   "official_checked": false,
   "ready_for_publish": false,
-  "updated_at": "2026-12-06T23:07:46.961886+00:00",
+  "updated_at": "2026-12-06T23:15:16.668646+00:00",
   "predecessor": {
     "worker": "w41",
     "worker_commit": "161cb79e71fd63fb864c3c93bf0600bb1512dfc4",
     "registry_checkpoint": "1f7bfb82a03dff3b7088fd9f03f7867f47ef61ff"
   },
-  "research_commit": "ece38c2f02c2de6044310519f8ef00e24942103a",
+  "research_commit": "1ddbb4a70a5c066baf5f5c34fdb4a9c7c735af3c",
   "original_statement": "There are positive c and a constant C such that R(C4, K_n) ≤ C n^(2-c) for every n ≥ 1.",
   "hand_proofs": {
     "research/anticomplete-packing.md": "For independence number a and maximum anticomplete pentagon packing b, the order is at most 400b² + 4a(floor(sqrt(2a−1))+2).",
@@ -24,7 +24,8 @@
     "research/local-lemma-base.md": "A local-lemma base and the W41 lift give connected examples of order N, with alpha of order N^(3/4) log N, degree of order N^(1/4), and polynomially many anticomplete pentagons whose deletion preserves alpha.",
     "research/packing-obstruction.md": "Maximum independent sets of the intact projective-plane lift are indexed by independent subsets of C5. Arbitrary deletions of point vertices remove exactly the choices using hit layers.",
     "research/local-sharpness.md": "Connected triangle-free, C4-free examples attain the packed-position load b^(1/3)D^(2/3) up to absolute constants.",
-    "research/fixed-deficit.md": "For triangle-free C4-free graphs with a packing of b pairwise anticomplete pentagons and any fixed D=a−2b≥2, the maximum order outside the packing is Θ_D(b^(1/3)). Examples realize all sufficiently large b, even with a maximum packing and connectedness. Exact outside maxima are 0 and 2 for D=0 and D=1, respectively."
+    "research/fixed-deficit.md": "For triangle-free C4-free graphs with a packing of b pairwise anticomplete pentagons and any fixed D=a−2b≥2, the maximum order outside the packing is Θ_D(b^(1/3)). Examples realize all sufficiently large b, even with a maximum packing and connectedness. Exact outside maxima are 0 and 2 for D=0 and D=1, respectively.",
+    "research/balanced-packing.md": "For every rational r>2 and fixed ε>0, the uniform order problem with exponent s is equivalent, up to its constant, to the same problem on 2-connected graphs with a=rb and Δ≤εa. The construction embeds the input as an induced subgraph. At r=4 one can take α(H)=12a, b(H)=3a, and |H|=|G|+25a−b."
   },
   "finite_verification": {
     "command": "python3 -I verify_plane.py",
@@ -87,7 +88,7 @@
     "public_worker_axiom_audits": 22,
     "pinned_predecessor_modules": 19
   },
-  "next_obligation": "For triangle-free C4-free graphs where both b and D=a−2b grow nearly linearly with a, derive a uniform order bound with a fixed exponent below two. The fixed-deficit theorem settles the outside order for constant D. The exact registered R2.H1 remains open. Collect the authentic stdout, stderr, exit codes and axiom reports from the pinned runner before reporting any kernel verification.",
+  "next_obligation": "Prove the subquadratic order bound for 2-connected triangle-free C4-free graphs with a=4b. The exact ratio and arbitrarily small fixed degree fraction are equivalent to the unrestricted order problem through the hand proof in research/balanced-packing.md. A polynomial restriction on b or on D=a−2b alone cannot settle this case. Resolve any actual Lean diagnostics before promoting a worker result.",
   "prior_submission_cleanup": "Both December 6 upstream merges #179759 and #180582 were already reconciled in math-work main commit ef791dfd84f8dd144ca50fdada8c515cfacf2455.",
   "finite_replays": [
     {
@@ -105,6 +106,15 @@
       "output_sha256": "f71957b4ce1f8a8c4f14e1e6c5f4800f98df0524966f017b9c2a4bae7d07a86a",
       "cases": 11,
       "result": "pass"
+    },
+    {
+      "source": "research/balanced_replay.py",
+      "sha256": "9dd5961f68f83dfcd8548d4a235c8feacaa8e3db7e945f4bac4cbaa6b0d556db",
+      "receipt": "research/balanced-replay.txt",
+      "output_sha256": "bc57b1b98a6bd5e6d8f0dd78aca7e6406a64e8345960c0fe41f2e81428ca34ec",
+      "cases": 74,
+      "result": "pass",
+      "coverage": "All 65 labeled C4-free inputs on 1–4 vertices, nine additional cases testing multiple rational ratios; checks single-vertex deletions, cycles, maximum packing, and exact independence by variable elimination."
     }
   ],
   "cleanup_audit": {
@@ -115,5 +125,13 @@
     "clean_apply": true,
     "requested_changes": 0,
     "failing_status": 0
+  },
+  "worker_activity": "Substantive research checkpoint; consult the agent-operations registry for current ownership. No verified full proof or submission.",
+  "receipt_collection": {
+    "workflow": ".github/workflows/w877-collect.yml",
+    "collector": "tools/collect_receipts.py",
+    "path": "verification/actions/",
+    "scope": "One collection attempt for the three exact run IDs. Results are checked for up to 40 minutes once the collector gets a GitHub runner. Compilations that remain queued are reported in the collector log.",
+    "verdict": "pending"
   }
 }
