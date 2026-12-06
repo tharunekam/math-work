@@ -12,7 +12,9 @@ The final assembly at `3fc00dd6f137b9b321441f6398ab1ba6149a559f` imports 991 ord
 | Chart proofs on a proper subcell | 4 | Four complete policy trees with exact conic substitutions |
 | Stored direct split proof | 1 | Root552.lean, proved from cells 586, 591, and 592 |
 
-The last 94 cells expand to 350 module occurrences. Four conic proofs share 14 files for subcells of root 629. All 42 repeat occurrences have identical bytes. The resulting 308 distinct files import 293 distinct earlier root modules and three shared abstractions. Across the entire assembly there are 1,205 root and helper files plus eight core files. The import graph has a topological order in `modules.json`. Secondary-graph modules such as `H16Root289` do not occur in that order.
+The last 94 cells expand to 350 module occurrences. Four conic proofs share 14 files for subcells of root 629. All 42 repeat occurrences have identical bytes. The resulting 308 distinct files import 293 distinct earlier root modules and three shared abstractions. Across the entire assembly there are 1,205 root and helper files plus eight core files. The import graph has a topological order in `modules.json`. A separate literal-endpoint check read the exact array named in each exported theorem. All 9,910 packed endpoint vectors agree, in their original order, with the ten vertices assigned to each root by the archived triangulation. The source terms use 741 cell arrays, 221 terminal weight arrays, 15 symmetry arrays, 13 qualified chart arrays, and one private root array. Run `node "$packet/check-vertices.mjs" "$PWD" "$PWD/generated-w160"` after materialization to check these bindings.
+
+Secondary-graph modules such as `H16Root289` do not occur in that order.
 
 ## Reproduction
 
