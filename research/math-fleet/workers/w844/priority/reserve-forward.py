@@ -59,48 +59,91 @@ cached_paths = {(row["number"], row["before"]["head"], row["before"]["base"]): r
                 for row in archived["results"] if row["complete"]}
 assert len(cached_paths) == 88
 
+secondary = json.loads((folder / "eight-components-post0155-delta.json").read_text(encoding="utf-8"))
+assert secondary["search_complete"] and len(secondary["results"]) == 24
+for row in secondary["results"]:
+    assert row["complete"]
+    cached_paths[(row["number"], row["before"]["head"], row["before"]["base"])] = row["paths"]
+
+def inspect_head_tree(pr, reason):
+    """Resolve a failing GitHub file list against its immutable commit's entire target directories."""
+    worktree = Path("updated-batch-heads.git")
+    if not worktree.exists():
+        subprocess.run(["git", "init", "--quiet", "--bare", str(worktree)], check=True)
+        subprocess.run(["git", "-C", str(worktree), "remote", "add", "origin",
+                        "https://github.com/lefttosolve2/open-math-agents.git"], check=True)
+    sha = pr["headRefOid"]
+    if not re.fullmatch("[a-f0-9]{40}", sha or ""):
+        raise ValueError("missing immutable PR head " + str(pr["number"]))
+    prefix = ["git", "-C", str(worktree)]
+    for attempt in range(3):
+        received = subprocess.run([*prefix, "fetch", "--quiet", "--no-tags", "--depth=1",
+                                   "--filter=blob:none", "origin", sha], capture_output=True, text=True)
+        if received.returncode == 0:
+            break
+        if attempt == 2:
+            raise RuntimeError("cannot fetch PR " + str(pr["number"]) + " at " + sha + ": " + received.stderr[-600:])
+        time.sleep(1 + attempt)
+    verified = subprocess.check_output([*prefix, "rev-parse", "FETCH_HEAD"], text=True).strip()
+    assert verified == sha, (pr["number"], sha, verified)
+    tree = subprocess.check_output([*prefix, "rev-parse", sha + "^{tree}"], text=True).strip()
+    names = subprocess.check_output([*prefix, "ls-tree", "-r", "-z", "--name-only", sha, "--", "proofs", "reductions"])
+    paths = [p.decode("utf-8", errors="surrogateescape") for p in names.split(bytes([0])) if p]
+    hits = helpers["relevant"](paths)
+    assert not hits, (pr["number"], sha, hits)
+    return {"number": pr["number"], "head": sha, "base": pr["baseRefOid"],
+            "tree": tree, "observed_paths": len(paths), "matches": hits, "reason": reason}
+
+
 def fresh_changes():
     query = """query($cursor:String){repository(owner:"lefttosolve2",name:"open-math-agents"){
       pullRequests(states:[OPEN,MERGED],first:100,after:$cursor,orderBy:{field:UPDATED_AT,direction:DESC}){
-      pageInfo{hasNextPage endCursor} nodes{number updatedAt title bodyText headRefOid baseRefOid}}}}"""
+      pageInfo{hasNextPage endCursor} nodes{number updatedAt title bodyText headRefOid baseRefOid changedFiles}}}}"""
     cutoff = datetime.datetime.fromisoformat(since)
     after = None
-    changed = 0
-    batches = 0
-    reused = 0
+    summary = {"updated_prs": 0, "batch_file_lists": 0, "reused_immutable_versions": 0, "tree_recoveries": []}
     while True:
         response = helpers["gql"](query, cursor=after)
         page = response["data"]["repository"]["pullRequests"]
         for pr in page["nodes"]:
             if datetime.datetime.fromisoformat(pr["updatedAt"].replace("Z", "+00:00")) < cutoff:
-                return {"updated_prs": changed, "batch_file_lists": batches, "reused_immutable_versions": reused}
+                return summary
             assert not helpers["pattern"].search(pr["title"] + " " + pr["bodyText"]), pr["number"]
-            if re.search(r"\[batch\]", pr["title"], re.I):
-                key = (pr["number"], pr["headRefOid"], pr["baseRefOid"])
-                if key in cached_paths:
-                    names = [path for pair in cached_paths[key] for path in pair]
-                    assert not helpers["relevant"](names), pr["number"]
-                    reused += 1
-                    batches += 1
-                    changed += 1
-                    continue
-                records = []
-                for number in range(1, 601):
-                    block = helpers["github"](
-                        "/repos/lefttosolve2/open-math-agents/pulls/" + str(pr["number"]) + "/files",
-                        {"per_page": 5, "page": number})
-                    records.extend(block)
-                    if len(block) < 5:
-                        break
-                else:
-                    raise RuntimeError("batch file list exceeded GitHub's complete 3000-file limit")
-                names = [name for row in records
-                         for name in (row["filename"], row.get("previous_filename")) if name]
+            summary["updated_prs"] += 1
+            if not re.search(r"\[batch\]", pr["title"], re.I):
+                continue
+            key = (pr["number"], pr["headRefOid"], pr["baseRefOid"])
+            if key in cached_paths:
+                names = [path for pair in cached_paths[key] for path in pair]
                 assert not helpers["relevant"](names), pr["number"]
-                batches += 1
-            changed += 1
+                summary["reused_immutable_versions"] += 1
+            else:
+                records = []
+                try:
+                    if pr["changedFiles"] > 100:
+                        raise RuntimeError("large immutable tree checked directly")
+                    for number in range(1, 22):
+                        block = helpers["github"](
+                            "/repos/lefttosolve2/open-math-agents/pulls/" + str(pr["number"]) + "/files",
+                            {"per_page": 5, "page": number})
+                        records.extend(block)
+                        if len(block) < 5:
+                            break
+                    if len(records) != pr["changedFiles"]:
+                        raise RuntimeError("changed-file count differs")
+                    detail = helpers["github"]("/repos/lefttosolve2/open-math-agents/pulls/" + str(pr["number"]))
+                    if (detail["head"]["sha"], detail["base"]["sha"]) != (key[1], key[2]):
+                        raise RuntimeError("PR changed during file lookup")
+                except (helpers["urllib"].error.URLError, RuntimeError, TimeoutError) as exc:
+                    record = inspect_head_tree(pr, str(exc)[:120])
+                    summary["tree_recoveries"].append(record)
+                    print("IMMUTABLE_BATCH_TREE", json.dumps(record), flush=True)
+                else:
+                    names = [name for row in records for name in (row["filename"], row.get("previous_filename")) if name]
+                    assert not helpers["relevant"](names), pr["number"]
+            summary["batch_file_lists"] += 1
         if not page["pageInfo"]["hasNextPage"]:
-            return {"updated_prs": changed, "batch_file_lists": batches, "reused_immutable_versions": reused}
+            return summary
         after = page["pageInfo"]["endCursor"]
         assert after
 
