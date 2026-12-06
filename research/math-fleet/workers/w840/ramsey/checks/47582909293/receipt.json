@@ -1,0 +1,140 @@
+{
+  "action": 47582909293,
+  "sha": "dcc320bc6b4b8ea299bf4ab59fe0da11fa3d32eb",
+  "art": [
+    [
+      15962049046,
+      "weighted-ramsey-191-dcc320bc6b4b8ea299bf4ab59fe0da11fa3d32eb",
+      "sha256:b82e258209f860a6b0c59ea36a7db28b8138a617b7e94ec33c76582f671d823a",
+      2532079
+    ]
+  ],
+  "job": 145871619744,
+  "native_lean": "4.33.1",
+  "accepted": [
+    {
+      "module": "Support",
+      "audits": 4
+    },
+    {
+      "module": "RamseyCellDensity",
+      "audits": 3
+    },
+    {
+      "module": "RamseyWeightedIncidence",
+      "audits": 5
+    },
+    {
+      "module": "RamseyGridRules",
+      "audits": 5
+    },
+    {
+      "module": "RamseyCriticalRows",
+      "audits": 3
+    },
+    {
+      "module": "BinaryFibers",
+      "audits": 4
+    },
+    {
+      "module": "RamseyCubeWalk",
+      "audits": 2
+    },
+    {
+      "module": "RamseyTripleEnergy",
+      "audits": 3
+    },
+    {
+      "module": "RamseyCycleGap",
+      "audits": 1
+    },
+    {
+      "module": "BinaryGraphCaps",
+      "audits": 6
+    },
+    {
+      "module": "BinaryBent",
+      "audits": 5
+    },
+    {
+      "module": "BinaryTripleException",
+      "audits": 3
+    },
+    {
+      "module": "RamseySwitchRigidity",
+      "audits": 2
+    },
+    {
+      "module": "RamseySwitchGraph",
+      "audits": 4
+    },
+    {
+      "module": "RamseySwitchKernel",
+      "audits": 4
+    },
+    {
+      "module": "RamseyCubeFamily",
+      "audits": 1
+    },
+    {
+      "module": "RamseyCriticalDensity",
+      "audits": 4
+    },
+    {
+      "module": "RamseyCriticalNative",
+      "audits": 3
+    },
+    {
+      "module": "RamseySpliceTools",
+      "audits": 3
+    },
+    {
+      "module": "RamseyPivotSplice",
+      "audits": 3
+    },
+    {
+      "module": "RamseyPivotThreshold",
+      "audits": 3
+    },
+    {
+      "module": "RamseyNativeThreshold",
+      "audits": 3
+    },
+    {
+      "module": "RamseyGridPacking",
+      "audits": 6
+    },
+    {
+      "module": "RamseyGridBinomial",
+      "audits": 3
+    }
+  ],
+  "failed": [
+    {
+      "module": "RamseyWeightedArithmetic",
+      "diagnostics": [
+        "`dsimp` made no progress",
+        "(deterministic) timeout at `whnf`, maximum number of heartbeats (4000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+        "(deterministic) timeout at `whnf`, maximum number of heartbeats (4000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+      ]
+    },
+    {
+      "module": "ErdosGridRulesNative",
+      "diagnostics": [
+        "Type mismatch\n  fun x edge => ?m.16\nhas type\n  (x : ?m.13) → (edge : ?m.17 x) → ?m.18 x edge\nbut is expected to have type\n  Std.Irrefl fun x y => x ≠ y ∧ gridRule (colorOf G) (colorOf H) f x y = true",
+        "Invalid projection: Type of\n  edge\nis not known; cannot resolve projection `1`",
+        "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nV : Type u_1\nW : Type u_2\ninst✝¹ : DecidableEq V\ninst✝ : DecidableEq W\nG : SimpleGraph V\nH : SimpleGraph W\nf : Bool → Bool → Bool\n⊢ Std.Symm fun x y => x ≠ y ∧ gridRule (colorOf G) (colorOf H) f x y = true"
+      ]
+    },
+    {
+      "module": "RamseyDefectTuran",
+      "diagnostics": [
+        "Tactic `rewrite` failed: motive is not type correct:\n  fun _a => #_a.edgeFinset = (Fintype.card V).choose 2\nError: Application type mismatch: The argument\n  D.fintypeEdgeSetSup Dᶜ\nhas type\n  Fintype ↑(D ⊔ Dᶜ).edgeSet\nbut is expected to have type\n  Fintype ↑_a.edgeSet\nin the application\n  @edgeFinset V _a (D.fintypeEdgeSetSup Dᶜ)\n\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\n\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\n\nV : Type u_1\ninst✝² : Fintype V\ninst✝¹ : DecidableEq V\nD : SimpleGraph V\ninst✝ : DecidableRel D.Adj\ndis : Disjoint D.edgeFinset Dᶜ.edgeFinset\n⊢ #(D ⊔ Dᶜ).edgeFinset = (Fintype.card V).choose 2",
+        "Type mismatch: After simplification, term\n  IsIndepSet.card_le_indepNum one\n has type\n  1 ≤ D.indepNum\nbut is expected to have type\n  0 < r",
+        "Unknown constant `SimpleGraph.isNClique_compl.mp`",
+        "Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`"
+      ]
+    }
+  ],
+  "corrected_source": "c7efbe00e8d1dd21550675047e97fbdf68a2a908"
+}

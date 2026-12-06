@@ -19,9 +19,9 @@ theorem choose_forty_three (l : ℕ) : (43*l).choose (2*l) ≤ 3258^l := by
   let n := 43*l
   have term : (2:ℕ)^(2*l)*41^(n-2*l)*(n.choose (2*l)) ≤
       ∑ i ∈ range (n+1), (2:ℕ)^i * 41^(n-i) * n.choose i :=
-    single_le_sum (fun _ _ => Nat.zero_le _) (mem_range.mpr (by dsimp [n]; omega))
+    single_le_sum (fun _ _ => Nat.zero_le _) (mem_range.mpr (by try dsimp only [n]; omega))
   rw [← add_pow] at term
-  have cut : n-2*l = 41*l := by dsimp [n]; omega
+  have cut : n-2*l = 41*l := by try dsimp only [n]; omega
   have weight : (2:ℕ)^(2*l)*41^(41*l) = (4*41^41)^l := by
     rw [pow_mul, pow_mul, mul_pow, show (2:ℕ)^2=4 by decide]
   rw [cut, weight] at term
@@ -76,23 +76,25 @@ theorem weighted_exponential_certificate_26 {k q : ℕ} (big : 2^26 ≤ k) (few 
   let A := (k+39).choose 40
   let P := k+100
   change (4*q)^41*(A.choose 41)*(3258^l+40*(2*l)+A+82) ≤ 2^((k-6)/2)
-  have pp : 100 ≤ P := by dsimp [P]; omega
+  have pp : 100 ≤ P := by try dsimp only [P]; omega
   have ppos : 0 < P := by omega
-  have lp : l ≤ k := by dsimp [l]; omega
+  have lp : l ≤ k := by try dsimp only [l]; omega
   have ab : A ≤ P^40 :=
-    (Nat.choose_le_pow _ _).trans (Nat.pow_le_pow_left (by dsimp [P]; omega) _)
+    (Nat.choose_le_pow _ _).trans (Nat.pow_le_pow_left (by try dsimp only [P]; omega) _)
   have pc : A.choose 41 ≤ P^1640 := by
     calc
       A.choose 41 ≤ A^41 := Nat.choose_le_pow _ _
       _ ≤ (P^40)^41 := Nat.pow_le_pow_left ab _
       _ = P^1640 := (pow_mul P 40 41).symm
   have extra : 40*(2*l)+83 ≤ P^2 := by
-    have linear : 40*(2*l)+83 ≤ 100*P := by dsimp only [P]; omega
+    have linear : 40*(2*l)+83 ≤ 100*P := by try dsimp only [P]; omega
     exact linear.trans (by simpa only [pow_two] using Nat.mul_le_mul_right P pp)
   have sq : P^2 ≤ P^40 := Nat.pow_le_pow_right ppos (by decide)
   have two : 2*P^40 ≤ P^41 := by
-    rw [show (41:ℕ)=40+1 by decide, pow_succ, Nat.mul_comm 2]
-    exact Nat.mul_le_mul_left _ ((by decide : 2≤100).trans pp)
+    calc
+      2*P^40 ≤ P*P^40 := Nat.mul_le_mul_right _ ((by decide : 2≤100).trans pp)
+      _ = P^40*P := Nat.mul_comm _ _
+      _ = P^41 := (pow_succ P 40).symm
   have additive : 1+40*(2*l)+A+82 ≤ P^41 := by
     calc
       _ = (40*(2*l)+83)+A := by omega
@@ -105,7 +107,7 @@ theorem weighted_exponential_certificate_26 {k q : ℕ} (big : 2^26 ≤ k) (few 
     have grow : rest ≤ (3258:ℕ)^l*rest := by
       simpa only [one_mul] using Nat.mul_le_mul_right rest (show 1≤(3258:ℕ)^l from positive)
     calc
-      _ = 3258^l+rest := by dsimp only [rest]; omega
+      _ = 3258^l+rest := by try dsimp only [rest]; omega
       _ ≤ 3258^l+3258^l*rest := Nat.add_le_add_left grow _
       _ = 3258^l*(1+rest) := by rw [mul_add,mul_one]
       _ ≤ _ := Nat.mul_le_mul_left _ (by simpa only [rest,Nat.add_assoc] using additive)
@@ -125,7 +127,7 @@ theorem weighted_exponential_certificate_26 {k q : ℕ} (big : 2^26 ≤ k) (few 
   have poly : P^1681 ≤ 2^(k/1450) := polynomial_absorbed_26 big
   have huge : 67108864 ≤ k := big
   have reduced : 191*(2229*(l/191)+12*(l%191)) ≤ 2229*l+11970 := by omega
-  have ceilings : 41*l ≤ k+40 := by dsimp only [l]; omega
+  have ceilings : 41*l ≤ k+40 := by try dsimp only [l]; omega
   have bits : 82+41*(k/191)+(2229*(l/191)+12*(l%191))+k/1450 ≤ (k-6)/2 := by
     omega
   calc

@@ -23,10 +23,13 @@ theorem complement_edge_partition {V : Type*} [Fintype V] [DecidableEq V]
   classical
   have dis : Disjoint D.edgeFinset Dᶜ.edgeFinset :=
     SimpleGraph.disjoint_edgeFinset.mpr disjoint_compl_right
+  have full : (D ⊔ Dᶜ).edgeFinset = (⊤ : SimpleGraph V).edgeFinset := by
+    ext e
+    simp only [SimpleGraph.mem_edgeFinset, sup_compl_eq_top]
   calc
     _ = (D.edgeFinset ∪ Dᶜ.edgeFinset).card := (Finset.card_union_of_disjoint dis).symm
     _ = (D ⊔ Dᶜ).edgeFinset.card := by rw [SimpleGraph.edgeFinset_sup]
-    _ = _ := by rw [sup_compl_eq_top,SimpleGraph.card_edgeFinset_top_eq_card_choose_two]
+    _ = _ := by rw [full, SimpleGraph.card_edgeFinset_top_eq_card_choose_two]
 
 theorem independence_edge_bound {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V]
     (D : SimpleGraph V) [DecidableRel D.Adj] :
@@ -43,14 +46,19 @@ theorem independence_edge_bound {V : Type*} [Fintype V] [DecidableEq V] [Nonempt
       have xx := Finset.mem_singleton.mp (show x ∈ ({v} : Finset V) from hx)
       have yy := Finset.mem_singleton.mp (show y ∈ ({v} : Finset V) from hy)
       exact (ne (xx.trans yy.symm)).elim
-    simpa only [Finset.card_singleton] using one.card_le_indepNum
+    have bound := one.card_le_indepNum
+    simp only [Finset.card_singleton] at bound
+    change 0 < D.indepNum
+    omega
   have free : Dᶜ.CliqueFree (r+1) := by
     intro S hit
-    have bound := (SimpleGraph.isNClique_compl.mp hit).isIndepSet.card_le_indepNum
+    have independent : D.IsNIndepSet (r+1) S := by
+      simpa only [SimpleGraph.isNClique_compl] using hit
+    have bound := independent.isIndepSet.card_le_indepNum
     rw [hit.card_eq] at bound
     exact (Nat.not_succ_le_self r) bound
   obtain ⟨H, hd, maximum⟩ := SimpleGraph.exists_isTuranMaximal (V:=V) positive
-  letI := hd
+  let _ := hd
   have extremal : Dᶜ.edgeFinset.card ≤ H.edgeFinset.card := maximum.2 free
   have shape := (SimpleGraph.isTuranMaximal_iff_nonempty_iso_turanGraph positive).mp maximum
   rw [shape.some.card_edgeFinset_eq] at extremal
