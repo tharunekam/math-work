@@ -1,4 +1,4 @@
-name: Verify W844 signed prime operands, the first native checkpoint and packed-rank lemmas
+name: Verify W844 certified prime prefix ranks, original segment sum and packed-rank lemmas
 on:
   push:
     branches: [research/math-fleet/w844]
@@ -27,7 +27,7 @@ jobs:
           import json, os, subprocess
           repo=os.environ["GITHUB_REPOSITORY"]
           path=".github/workflows/w844-joined-slices.yml"
-          predecessors={47673325400:"0cf483b21ec7a7d2455305c404fe303e0516acc8",47674094712:"483ea22dcbc5bd3d57a40090ebd6cc64f84d2c93"}
+          predecessors={47673325400:"0cf483b21ec7a7d2455305c404fe303e0516acc8",47674094712:"483ea22dcbc5bd3d57a40090ebd6cc64f84d2c93",47686611769:"4830feb7a6214fbf971a3353683eb9ef01666c3c"}
           for number, head in predecessors.items():
               endpoint=f"repos/{repo}/actions/runs/{number}"
               run=json.loads(subprocess.check_output(["gh","api",endpoint]))

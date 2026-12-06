@@ -1,6 +1,16 @@
 {
-  "source_ref": "0ace7f9c510ae5bda533c85b1389f908b50ac30c",
+  "source_ref": "74fba9ec2f00ebac36ae69c4f90501e83ed59146",
   "modules": [
+    {
+      "source": "../operand-prefix/OperandRanks.lean",
+      "module": "W844OperandRanks",
+      "deps": [],
+      "declarations": [
+        "W844.OperandRanks.lookup_eq",
+        "W844.OperandRanks.weight_eq"
+      ],
+      "git_blob": "49d754b2ad3f08d4888f11cd91668f636ca3a599"
+    },
     {
       "source": "../prime-operands/PrimeSigns.lean",
       "module": "W844PrimeSigns",
@@ -80,20 +90,22 @@
       "git_blob": "1a99f725ca5c728988962bea55c4c0515c84c1d3"
     },
     {
-      "source": "../prime-operands/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean",
+      "source": "../operand-prefix/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean",
       "module": "W844PrimeOperandKernel",
       "transform": "discard_registered_solution_and_numeric_checkpoint_tail",
-      "deps": [],
+      "deps": [
+        "../operand-prefix/OperandRanks.lean"
+      ],
       "declarations": [
         "W844MiddleSlice4_1.PrimeOperands.run_eq"
       ],
-      "git_blob": "df179eb5ce3757a0dcd0c6cbe89b399034b2959f"
+      "git_blob": "5ab74f9d8c809d9d011773cbe907848e67005627"
     },
     {
       "source": "../prime-operands/FirstCheckpoint.lean",
       "module": "W844PrimeOperandFirst",
       "deps": [
-        "../prime-operands/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean"
+        "../operand-prefix/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean"
       ],
       "declarations": [
         "W844MiddleSlice4_1.PrimeOperands.first_two_segments"
