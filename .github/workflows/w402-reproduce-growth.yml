@@ -1,0 +1,57 @@
+name: Reproduce five compact growth programs and lint the registered theorem sources
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-reproduce-growth.yml'
+      - 'research/math-fleet/workers/w402/search/pack_growth_bank.py'
+      - 'research/math-fleet/workers/w402/search/assemble_reduced_near.py'
+      - 'research/math-fleet/workers/w402/checker/reduced-near-manifest.json'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      WORKER: evidence/research/math-fleet/workers/w402
+      UPSTREAM_BASE: 2c1adc1217356d1e88456a10811a0f4776b4c5d3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM_BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+      - name: Check all root addresses, opcodes and translated child references
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          python3 "$WORKER/search/pack_growth_bank.py" "$WORKER" | tee result/growth-graph.json
+          python3 "$WORKER/search/assemble_reduced_near.py" "$WORKER" --output candidates | tee result/source-bytes.json
+      - name: Lint each immutable theorem with all required signed imports
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$UPSTREAM_BASE"
+          test "$(git -C canonical rev-parse HEAD:tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          test "$(git -C canonical rev-parse HEAD:reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean)" = 7c55faf79af5b591424c4fc75a9463b59bb2ccfa
+          mkdir -p canonical/proofs
+          python3 "$WORKER/checker/lint_reduced_near.py" "$WORKER" canonical candidates result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-reproduced-growth-${{ github.run_id }}
+          path: |
+            result/
+            candidates/
+          retention-days: 30
