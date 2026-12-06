@@ -1,0 +1,120 @@
+name: Verify the remaining W402 graph distances with the pinned native kernel
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-paired-remaining.yml'
+      - 'research/math-fleet/workers/w402/checker/paired-remaining.json'
+      - 'research/math-fleet/workers/w402/search/paired_distance.py'
+      - 'research/math-fleet/workers/w402/search/run_native_distance.py'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  kernel:
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - distance: 8
+            runner: windows-2025
+          - distance: 7
+            runner: windows-2022
+          - distance: 6
+            runner: macos-15
+          - distance: 5
+            runner: windows-2025
+          - distance: 4
+            runner: windows-2022
+          - distance: 3
+            runner: macos-15
+          - distance: 2
+            runner: windows-2025
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - name: Preserve exact UTF-8 checkout bytes on Windows
+        if: runner.os == 'Windows'
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Read the exact worker source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Retire superseded queued checks and preserve original accepted receipts
+        if: matrix.distance == 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python research/math-fleet/workers/w402/search/cancel_superseded_checks.py
+          python research/math-fleet/workers/w402/search/archive_checked_results.py replay/receipts
+          python research/math-fleet/workers/w402/search/observe_signed_receipts.py
+      - name: Read the pinned upstream Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Verify and unpack native Windows Lean
+        if: runner.os == 'Windows'
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "w402-lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --output $archive https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip
+          if ($LASTEXITCODE -ne 0) { throw "Lean archive download failed" }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($digest -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") {
+            throw "Native toolchain archive digest mismatch"
+          }
+          New-Item -ItemType Directory -Force "replay/receipts" | Out-Null
+          @{sha256=$digest; filename="lean-4.33.1-windows.zip"} | ConvertTo-Json | Set-Content -Encoding utf8 "replay/receipts/toolchain-archive.json"
+          $nativeRoot = Join-Path $env:RUNNER_TEMP "w402-pinned-lean"
+          New-Item -ItemType Directory -Force $nativeRoot | Out-Null
+          tar -xf $archive -C $nativeRoot
+          if ($LASTEXITCODE -ne 0) { throw "Native toolchain extraction failed" }
+          $compilers = @(Get-ChildItem -Path $nativeRoot -Filter lean.exe -File -Recurse)
+          if ($compilers.Count -ne 1) { throw "Native Lean compiler location is ambiguous" }
+          $leanBin = $compilers[0].Directory.FullName
+          "W402_LEAN_BIN=$leanBin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $leanBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Remove-Item $archive
+      - name: Verify and unpack native Darwin Lean
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          brew install zstd
+          mkdir -p replay/receipts
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$archive" | shasum -a 256 -c | tee replay/receipts/toolchain-archive.log
+          mkdir -p "$RUNNER_TEMP/w402-pinned-lean"
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP/w402-pinned-lean"
+          lean_bin="$RUNNER_TEMP/w402-pinned-lean/lean-4.33.1-darwin_aarch64/bin"
+          test -x "$lean_bin/lean"
+          printf 'W402_LEAN_BIN=%s\n' "$lean_bin" >> "$GITHUB_ENV"
+          printf '%s\n' "$lean_bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check the complete graph theorem on Windows
+        if: runner.os == 'Windows'
+        run: |
+          python research/math-fleet/workers/w402/search/run_native_distance.py research/math-fleet/workers/w402 replay mathlib $env:W402_LEAN_BIN ${{ matrix.distance }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check the complete graph theorem on Darwin
+        if: runner.os == 'macOS'
+        run: |
+          python3 research/math-fleet/workers/w402/search/run_native_distance.py research/math-fleet/workers/w402 replay mathlib "$W402_LEAN_BIN" ${{ matrix.distance }}
+      - name: Preserve original diagnostics, timings and exact generated proof sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-paired-distance${{ matrix.distance }}-${{ github.run_id }}
+          path: |
+            replay/receipts
+            replay/*.lean
+          retention-days: 30

@@ -40,6 +40,24 @@ SPECIFICATIONS = [
         "path": ".github/workflows/w402-masked-seven.yml",
         "replacement": 47580189211,
         "replacement_head": "9719bfced2e5ecea7368422d0d8d6781480724f2"
+    },
+    {
+        "id": 47585253730,
+        "head": "91b0bb72d4ca21194817c426c9fdb876bc91b8b4",
+        "path": ".github/workflows/w402-paired-nine-windows2022.yml",
+        "replacement": 47581557271,
+        "replacement_head": "dc215a4e332beaa649013e4d49ca10f51cd01646",
+        "replacement_path": ".github/workflows/w402-paired-nine-windows.yml",
+        "require_success": True
+    },
+    {
+        "id": 47588910515,
+        "head": "98ecf441ea3f343b0c7cee61230fa52833279988",
+        "path": ".github/workflows/w402-paired-nine-darwin.yml",
+        "replacement": 47581557271,
+        "replacement_head": "dc215a4e332beaa649013e4d49ca10f51cd01646",
+        "replacement_path": ".github/workflows/w402-paired-nine-windows.yml",
+        "require_success": True
     }
 ]
 
@@ -74,9 +92,11 @@ def main():
             if replacement_id not in replacements:
                 replacements[replacement_id] = api("actions/runs/" + str(replacement_id))
             newer = replacements[replacement_id]
-            eligible = (matches(newer,entry["replacement_head"],entry["path"])
+            eligible = (matches(newer,entry["replacement_head"],entry.get("replacement_path",entry["path"]))
                 and (newer["status"] in {"queued","pending","in_progress"}
                     or newer.get("conclusion") == "success"))
+            if entry.get("require_success",False):
+                eligible = eligible and newer.get("conclusion") == "success"
             current = api("actions/runs/" + str(entry["id"]))
             observed["before"] = {"status":current["status"],
                 "conclusion":current.get("conclusion"),"head":current["head_sha"]}

@@ -1,14 +1,6 @@
 name: Verify the W402 distance-nine proof on Windows Server 2022
 on:
-  push:
-    branches: [research/math-fleet/w402]
-    paths:
-      - '.github/workflows/w402-paired-nine-windows2022.yml'
-      - 'research/math-fleet/workers/w402/paired-nine/**'
-      - 'research/math-fleet/workers/w402/search/paired_nine.py'
-      - 'research/math-fleet/workers/w402/search/run_native_nine.py'
-      - 'research/math-fleet/workers/w402/search/cancel_superseded_checks.py'
-      - 'research/math-fleet/workers/w402/search/observe_signed_receipts.py'
+  workflow_dispatch:
 permissions:
   contents: read
   actions: write
