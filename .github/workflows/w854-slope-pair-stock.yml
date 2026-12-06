@@ -22,7 +22,7 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
     steps:
-      - name: Retire any queued replay of the already accepted smaller child
+      - name: Retire superseded unallocated slope-pair verifiers
         shell: bash
         continue-on-error: true
         env:
@@ -30,11 +30,12 @@ jobs:
         run: |
           python - <<'PY'
           import json,os,subprocess
-          e="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/47693995106"
-          r=json.loads(subprocess.check_output(["gh","api",e]))
-          if (r["head_sha"]=="05c32c2fa82b775f14b870d05db8f82b12bb323e" and r["head_branch"]=="research/math-fleet/w854"
-              and r["path"]==".github/workflows/w854-slope-pair-stock.yml" and r["status"]=="queued"):
-              subprocess.run(["gh","api","--method","POST",e+"/cancel"],check=False)
+          for n,h in ((47693995106,"05c32c2fa82b775f14b870d05db8f82b12bb323e"),(47694202930,"398d4a8a97887f809f697899ef6229ce39cb105b")):
+              e="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"+str(n)
+              r=json.loads(subprocess.check_output(["gh","api",e]))
+              if (r["head_sha"]==h and r["head_branch"]=="research/math-fleet/w854"
+                  and r["path"]==".github/workflows/w854-slope-pair-stock.yml" and r["status"]=="queued"):
+                  subprocess.run(["gh","api","--method","POST",e+"/cancel"],check=False)
           PY
       - name: Preserve original Git line endings
         shell: pwsh
@@ -68,14 +69,16 @@ jobs:
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
-      - name: Stage and lint exactly the two proposed additions on clean upstream
+      - name: Stage and lint the enrolled split and its remaining child on clean upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p results canonical/proofs
           (
             cd work
-            git fetch --no-tags --depth=1 origin a2fb49483b8c8f0af47dea80543a7c4aa3a288cb a33936b4333950a6dec8dd9bc82d524632f58ee5
+            git -c credential.helper= -c 'credential.https://github.com.helper=!gh auth git-credential' fetch --no-tags --depth=1 origin a2fb49483b8c8f0af47dea80543a7c4aa3a288cb a33936b4333950a6dec8dd9bc82d524632f58ee5
             node "$WORKER/rank/slope-pairs/assemble-large.cjs"
           )
           t=OeisA247824.conjecture_2.R2.H2.R1.H1.R2
