@@ -8,6 +8,7 @@ import Mathlib.Tactic
 namespace W863FiniteGrid
 
 open W863Avoidance
+open scoped BigOperators
 
 /-- A grid with more entries per coordinate than the total degree detects a
 nonzero polynomial. The estimate also covers zero variables and constants. -/

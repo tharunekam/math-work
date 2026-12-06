@@ -6,6 +6,7 @@ import Mathlib.Algebra.MvPolynomial.Funext
 namespace W863Avoidance
 
 open OMA.S_wp_hodge_conjecture
+open scoped BigOperators
 
 abbrev Coeffs (n k : ℕ) := Fin (k+1) × Fin (n+1)
 

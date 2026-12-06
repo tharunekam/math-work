@@ -68,6 +68,9 @@ def verify():
             result["modules"][name] = row
             if compiled["exit_code"] != 0 or "warning:" in compiled["stdout"] + compiled["stderr"]:
                 good = False
+                print("W863_MODULE " + json.dumps({
+                    "worker": worker, "module": name, **row
+                }, ensure_ascii=True, separators=(",", ":")), flush=True)
                 continue
             audit = Path("W863Audit.lean")
             audit.write_text("import " + name + "\n" + "".join("#print axioms " + d + "\n" for d in decls),
@@ -82,6 +85,9 @@ def verify():
             row["passed"] = (reply["exit_code"] == 0 and set(row["axioms"]) == set(decls)
                              and all(set(a) <= allowed for a in row["axioms"].values()))
             good &= row["passed"]
+            print("W863_MODULE " + json.dumps({
+                "worker": worker, "module": name, **row
+            }, ensure_ascii=True, separators=(",", ":")), flush=True)
     result["passed"] = good and len(result["modules"]) == len(modules)
     (output / "receipt.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n",
                                          encoding="utf-8")
