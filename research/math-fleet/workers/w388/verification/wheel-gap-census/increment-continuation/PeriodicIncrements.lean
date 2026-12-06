@@ -67,7 +67,11 @@ theorem exists_sparse_period (B : ℕ) : ∃ Q : ℕ, B * Q.totient < Q := by
     intro p hp q hq he
     have i := identity hp
     have j := identity hq
-    have fp : 0 < f p := by by_contra! h; have : f p = 0 := by omega; rw [this,zero_mul] at i; omega
+    have fp : 0 < f p := by
+      by_contra! h
+      have zero : f p = 0 := by omega
+      have forced : 0 = Q := by simpa only [zero,zero_mul] using i
+      omega
     rw [← he] at j
     exact Subtype.ext (Nat.eq_of_mul_eq_mul_left fp (i.trans j.symm))
   have subset : F.image f ⊆ Q.divisors := by
@@ -76,7 +80,7 @@ theorem exists_sparse_period (B : ℕ) : ∃ Q : ℕ, B * Q.totient < Q := by
     exact Nat.mem_divisors.mpr ⟨⟨p, (identity hp).symm⟩,pos.ne'⟩
   have natSum : ∑ p ∈ F, f p ≤ B * Q := by
     calc
-      ∑ p ∈ F, f p = ∑ d ∈ F.image f, d := (Finset.sum_image inj).symm
+      ∑ p ∈ F, f p = ∑ d ∈ F.image f, d := (Finset.sum_image (f := fun d : ℕ => d) inj).symm
       _ ≤ ∑ d ∈ Q.divisors, d := Finset.sum_le_sum_of_subset_of_nonneg subset (fun _ _ _ => Nat.zero_le _)
       _ ≤ ∑ d ∈ Q.divisors, B*d.totient := Finset.sum_le_sum fun d _ => uniform d
       _ = B * Q := by rw [← Finset.mul_sum,Nat.sum_totient]

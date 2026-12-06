@@ -35,7 +35,7 @@ theorem residual_add_card (a : ℕ → ℕ) (x n h t : ℕ) :
 theorem residual_block_quota (a : ℕ → ℕ) (x n : ℕ) (ms : List ℕ)
     (hx : ∀ m ∈ ms, m+1 ≤ x) : (residual a x n (width ms)).card ≤ ms.sum := by
   induction ms generalizing n with
-  | nil => simp [width,residual]
+  | nil => simp [width,WheelAdmissible.residual]
   | cons m ms ih =>
     rw [width,residual_add_card,List.sum_cons]
     apply Nat.add_le_add
@@ -115,7 +115,6 @@ theorem canonical_two_blocks_mod_three {x z m n : ℕ} {P : Finset ℕ}
   change N+u+v+1 ≤ Erdos687.Y z
   have allSmall : ∀ j ∈ [m,n], j+1≤x := by simpa using And.intro hm hn
   have base := baseline [m,n] xz cover (by simpa using room) fresh allSmall
-  have eqw : width [m,n] = u+v := by simp [width,u,v]
   by_contra fail
   have tight : Erdos687.Y z = N+u+v := by omega
   have excluded (l r : List ℕ) (sum : l.sum+r.sum=m+n) (w : width l+width r=u+v)
@@ -127,10 +126,10 @@ theorem canonical_two_blocks_mod_three {x z m n : ℕ} {P : Finset ℕ}
   have empty : ∀ j ∈ ([] : List ℕ), j+1≤x := by simp
   have sm : ∀ j ∈ [m], j+1≤x := by simpa using hm
   have sn : ∀ j ∈ [n], j+1≤x := by simpa using hn
-  have e0 := excluded [] [m,n] (by simp) (by simp [eqw,width,u,v]) empty allSmall
+  have e0 := excluded [] [m,n] (by simp) (by simp [width,u,v]) empty allSmall
   have e1 := excluded [m] [n] (by simp) (by simp [width,u,v]) sm sn
   have e2 := excluded [n] [m] (by simp [Nat.add_comm]) (by simp [width,u,v,Nat.add_comm]) sn sm
-  have e3 := excluded [m,n] [] (by simp) (by simp [eqw,width,u,v]) allSmall empty
+  have e3 := excluded [m,n] [] (by simp) (by simp [width,u,v]) allSmall empty
   have dis := hit_mod_three (d:=N+1) (b:=a 3) um vn
   simp only [width,Nat.add_zero] at e0 e1 e2 e3
   change (N+1)%3=a 3%3 ∨ (N+1+u)%3=a 3%3 ∨
