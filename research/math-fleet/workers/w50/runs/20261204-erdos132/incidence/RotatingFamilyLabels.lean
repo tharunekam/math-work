@@ -26,6 +26,7 @@ private theorem valid_rows (L : Finset Label) (nonzero : ∀ x∈L,x.2≠0) :
   intro h hh
   obtain ⟨⟨x,y⟩,edge,rfl⟩ := mem_image.mp hh
   obtain ⟨pair,ne⟩ := mem_filter.mp edge
+  change x.1 ≠ y.1 at ne
   obtain ⟨hx,hy⟩ := mem_product.mp pair
   by_cases fwd : x.1<y.1
   · rw [edgeRow,if_pos fwd]
