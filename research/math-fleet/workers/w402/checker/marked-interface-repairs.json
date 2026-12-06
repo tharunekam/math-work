@@ -1,0 +1,23 @@
+{
+  "source_run": 47659687177,
+  "source_job": 146114129113,
+  "rules": [
+    [
+      "/-- Any list of names shorter than the degree misses an actual neighbor.\nPreviously excluded names can be arbitrary and can repeat. -/\nexport",
+      "/- Any list of names shorter than the degree misses an actual neighbor.\nPreviously excluded names can be arbitrary and can repeat. -/\nexport"
+    ],
+    [
+      "exact Or.inl (eq ▸ edge.symm)",
+      "exact Or.inl ((congrArg (fun v => G.Adj v (labelEmbedding p y)) eq).mp edge.symm)"
+    ],
+    [
+      "exact Or.inr (eq ▸ edge.symm)",
+      "exact Or.inr ((congrArg (fun v => G.Adj v (labelEmbedding p y)) eq).mp edge.symm)"
+    ],
+    [
+      "      rcases mark with rfl | rfl\n      · exact le_antisymm atA (floor a)\n      · exact le_antisymm atB (floor b)",
+      "      rcases mark with ha | hb\n      · exact (congrArg G.degree ha).trans (le_antisymm atA (floor a))\n      · exact (congrArg G.degree hb).trans (le_antisymm atB (floor b))"
+    ]
+  ],
+  "allowed_changes": "Comments and proof terms only; theorem statements, degree and distance hypotheses, numerical row data and all root references remain byte-identical."
+}

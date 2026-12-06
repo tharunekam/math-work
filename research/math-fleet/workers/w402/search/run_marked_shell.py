@@ -21,6 +21,14 @@ def append_reports(text, names):
 
 def build_sources(worker, manifest):
     parent, short, shell, six = [source(worker, row) for row in manifest["original_public_sources"]]
+    repairs = json.loads((worker/"checker/marked-interface-repairs.json").read_bytes())["rules"]
+    def corrected(raw):
+        for old, new in repairs:
+            if raw.count(old) > 1:
+                raise ValueError("ambiguous original proof repair")
+            raw = raw.replace(old, new)
+        return raw
+    short, shell, six = map(corrected, (short, shell, six))
     marker = "\nnamespace OMA.R_"
     if marker not in parent:
         raise ValueError("the original prerequisite is missing")
