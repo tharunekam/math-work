@@ -170,7 +170,9 @@ def check_environment():
 def native_run_logged(command, name, seconds):
     # A pipe keeps the receipt log itself outside the Lean process. A timeout still
     # preserves whatever diagnostics were emitted and the other cases continue.
-    seconds = min(480, seconds)
+    # A cold trusted Mathlib import can exceed four minutes on Darwin.
+    # Candidate, sandbox and boundary probes retain their original caps.
+    seconds = min(1800 if name == "clean_host_mathlib" else 480, seconds)
     driver.record(**{name + "_command": [str(a) for a in command], name + "_timeout_seconds": seconds})
     with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True) as proc:
         try:
@@ -343,7 +345,8 @@ def preflight():
     try:
         for name, args in [("version", ["--version"]), ("std", ["StdProbe.lean"]), ("mathlib", ["MathlibProbe.lean"])]:
             cmd = native_command(TOOLCHAIN, [], lean, args, deps, "trusted_host_probe")
-            driver.require(native_run_logged(cmd, "clean_host_" + name, 240) == 0,
+            timeout = 1800 if name == "mathlib" else 240
+            driver.require(native_run_logged(cmd, "clean_host_" + name, timeout) == 0,
                            "clean host compiler baseline failed: " + name)
     finally:
         os.chdir(WORKSPACE)
