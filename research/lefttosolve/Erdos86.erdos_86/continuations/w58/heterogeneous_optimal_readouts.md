@@ -57,3 +57,31 @@ For clarity the moving-law comparison works directly for heterogeneous products.
 From an ideal site word \(Y\) form \(g(Y)=\mathbb E[T_s f(X)\mid Y]\). The binary product channel gives coefficients \(s^{|A|}\prod_{\ell\in A}\lambda_\ell\,\widehat f(A)\) between the respective biased and fair bases. Its conditional squared error \(\mathbb E|T_s f(X)-g(Y)|^2\) is at most \((1-\min_\ell\lambda_\ell^2)\sup_{d\ge1}d s^{2d}\). Choose \(s\to1\) slowly. Therefore the ideal fourfold test of the possibly fractional \(g_i\) tends to zero, with the true means preserved. At a threshold \(t\to0\) sufficiently slowly, \(h_i=1[g_i\ge t]\) have full ideal test tending to zero and mean at least the original mean minus \(t\). The heterogeneous opposite-pair estimate forces their mean to tend to one-half. Thresholding then gives \(\sum\pi_i\mathbb E|h_i-g_i|\to0\).
 
 The preceding Fourier classification has only the single mixed-coordinate alternative when \(J=O=\varnothing\). Thus all \(h_i\) approach positive or negative projections of one common letter. Closeness of \(g_i\) gives the maximal possible first-order Fourier coefficient on that letter in weighted mean; the formula for its multiplier sends the same conclusion to \(f_i\) under the original marginals and with the same phases. Indeed the two conditional expectations given one bit must then approach the corresponding opposite Boolean values, since both marginal atoms tend uniformly to one-half. For the converse each odd square stays odd after arbitrary flips of the two parallel bits, and an adjacent-two square keeps one retained bit in each pair. The exceptional physical mass tends to zero uniformly.
+
+
+## Arbitrarily weak mixing on the input coordinates
+
+The preceding stability statement extends to ideal columns with arbitrary \(\theta_\ell\in[0,1]\), including arrays with no uniform separation. The description then uses *nearly* pure letters and includes a necessary and sufficient stability condition on the total noise seen by a typical Fourier character.
+
+Choose a threshold \(d\downarrow0\) slowly compared with the repeated-label full probability plus \(|\bar m|\); it suffices that this sum is \(o(d^3)\). Let \(J=\{\theta_\ell\ge1-d\}\), \(O=\{\theta_\ell\le d\}\), and leave the other letters mixed. Coarsen the columns on \(J,O\) to their respective pure types. Every asymptotically optimal family is close in weighted Hamming distance to the displayed exact Boolean form for these coarsened columns. In addition, writing \(A\sim\eta\) for its original Fourier character law,
+\[
+ \mathbb E_A\left[1-\prod_{\ell\in A\cap J}\theta_\ell
+                       \prod_{\ell\in A\cap O}(1-\theta_\ell)\right]\longrightarrow0.       \tag{2}
+\]
+Conversely closeness to a coarsened optimal family and (2) imply vanishing true full and vacancy probabilities and density tending to one-half. This allows any number of columns close to either endpoint. Merely requiring each approximation error small separately would omit the accumulation over the significant Fourier supports.
+
+To transfer the character test, sample ideal coarsened shifts first. At each \(J\)-position replace its adjacent shift by a fresh odd shift with probability \(1-\theta_\ell\); at each \(O\)-position change its odd shift to the adjacent shift with probability \(\theta_\ell\). Condition on all coarsened shifts and fix \(A,B\). The induced independent corrections to \((A\cdot S,B\cdot T)\) each have probability at least \(1-d\) of being zero. Every one of their four unnormalized Fourier expectations is nonnegative (each sign is negative with probability at most \(d\)). Thus the probability their sum is zero is at least \(1/4\) by four-point Fourier inversion. Every character pair feasible in the coarsened model consequently costs at least \((d/2)^3/4\) in the true full test's character probability. The same grouping and rounding proof applies.
+
+Here are the further details proving (2). For \(A_J=A\cap J\), put \(u_A=\prod_{\ell\in A_J}\theta_\ell\). On \(J\) the true expectation of \(\chi_{A_J}(S)\chi_{B_J}(T)\), after extracting sign \((-1)^{|A_J|+|B_J|}\), is
+\[
+ c_{AB}=\prod_{\ell\in A_J\triangle B_J}\theta_\ell
+       \prod_{\ell\in A_J\cap B_J}(2\theta_\ell-1).
+\]
+It satisfies \(0\le u_Au_B-c_{AB}\le C d\) uniformly: replace successive \(2\theta_\ell-1\) by \(\theta_\ell^2\), a change \((1-\theta_\ell)^2\). All other intersection factors are at most their squared \(\theta\)'s. If \(D=\sum_{A_J\cap B_J}(1-\theta_\ell)\), summing costs at most \(dD\exp(-2D+2d)\).
+
+Ignore the already vanishing incompatible character mass. On a pair of universal characters (both have odd size and are supported on \(J\)), four times their simultaneous-even probability equals \(1-u_A-u_B+c_{AB}\), at least \((1-u_A)(1-u_B)-Cd\). Thus \(\mathbb E[1-u_A;\ A\ {\rm universal}]\to0\). For a pair in the other common class there are two possibilities.
+
+* For a single mixed outside letter of weight \(\theta\), both \(J\) phases are even. Four times the probability is \(1-\theta(u_A+u_B)+(2\theta-1)c_{AB}\). Up to \(Cd\) this exceeds \((1-u_A)(1-u_B)\), since the remaining term is \((1-\theta)[u_A(1-u_B)+u_B(1-u_A)]\). The mean \(J\)-loss on this class therefore vanishes.
+* For a common odd set \(L\subseteq O\), let \(g=\prod_{\ell\in L}(1-2\theta_\ell)\). The two single parity means have magnitudes at most \(d\), and the joint parity mean is \(-g c_{AB}\), since the two \(J\)-phases agree. Four times the probability is at least \(1-g u_Au_B-2d\). If the mass \(b\) of this class stays bounded below, averaging forces \(g\to1\) and \(\mathbb E[1-u_A\mid A\ {\rm in\ this\ class}]\to0\). In particular \(\prod_{\ell\in L}(1-\theta_\ell)\to1\). Along subsequences on which \(b\to0\) its weighted contribution is negligible.
+
+These alternatives prove (2). Finally, in the coarsening coupling each far word differs by an independent bit flip of probability \((1-\theta_\ell)/2\) on \(J\) or \(\theta_\ell/2\) on \(O\), and agrees elsewhere. Each coarsened far word is uniform independently of these correction bits, because the corresponding near word is independent and uniform. Hence the weighted squared sign difference on each far side equals exactly twice the left side of (2). The two near words are unchanged. This proves the converse by comparing the two squares directly.

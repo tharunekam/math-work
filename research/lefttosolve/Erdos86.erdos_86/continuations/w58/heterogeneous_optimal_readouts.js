@@ -65,4 +65,29 @@ for(let n=3;n<=8;n++){const L=1<<n,rows=Array(n).fill(0);
   requireTrue(odd%2===1&&p(x,i)!==p(x^(1<<j),i)&&p(x,j)!==p(x^(1<<i),j),"physical model");out.fullCubeFaces++;
  }
 }
+out.endpointCoarsenings=0;out.walshMismatchTests=0;
+function evenMass(A,B,params){
+ let ma=1,mb=1,both=1;for(let j=0;j<params.length;j++){
+  const a=(A>>j)&1,b=(B>>j)&1,t=params[j];
+  if(a)ma*=-t;if(b)mb*=-t;if(a||b)both*=a===b?2*t-1:-t;
+ }
+ return (1+ma+mb+both)/4;
+}
+for(let type=0;type<625;type++){
+ let c=type;const t=[];for(let j=0;j<4;j++){t.push([0.02,0.1,0.5,0.9,0.98][c%5]);c=Math.floor(c/5);}
+ const coarse=t.map(v=>v<=0.101?0:v>=0.899?1:v);
+ for(let A=0;A<16;A++)for(let B=0;B<16;B++){
+  requireTrue(evenMass(A,B,t)+1e-12>=evenMass(A,B,coarse)/4,"uniform coarsening comparison");out.endpointCoarsenings++;
+ }
+ for(let A=0;A<16;A++){
+  const d=t.map((x,j)=>Math.abs(x-coarse[j]));
+  const product=d.reduce((v,r,j)=>v*(((A>>j)&1)?1-r:1),1);let q=0;
+  for(let mask=0;mask<16;mask++){
+   const p=d.reduce((v,r,j)=>v*(((mask>>j)&1)?r/2:1-r/2),1);
+   if(pop(mask&A)%2)q+=p;
+  }
+  requireTrue(Math.abs(2*q-(1-product))<1e-11,"spectral edit cost");out.walshMismatchTests++;
+ }
+}
+
 console.log(JSON.stringify(out,null,2));

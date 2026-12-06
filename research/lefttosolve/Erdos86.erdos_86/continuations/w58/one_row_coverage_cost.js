@@ -183,4 +183,100 @@ function stack(g){
 
 const result={cubeGraphs,smallRowChecks,smallPriceChecks,smallGaps,examples:examples.map(g=>g.report),
   stacks:examples.filter(g=>g.n>=8).map(stack)};
+
+function saturatedExample(r,h,t){
+  const s=2**r-2,T=s+h,d=T+1+t,L=2**d,m=d+1,N=2**m,n=m+1,nAll=n+2;
+  const route=(1<<h)-1,b=(1<<r)-1,part=new Uint8Array(L),synd=new Uint8Array(L);
+  for(let z=0;z<L;z++){
+    let c=0;for(let j=0;j<s;j++)if((z>>j)&1)c^=j+1;
+    const y=(z>>s)&route;synd[z]=c;
+    if(y===0||(c===0&&pop(y^route)>=2))part[z]=1;
+    else if(y===route||(c===b&&pop(y)>=2))part[z]=2;
+  }
+  const z0=1+(3<<s),z1=1+(1<<s),toggle=1<<T;
+  assert(!part[z0]&&!part[z1],"new leaves");part[z0]=part[z1]=1;
+  const am=z=>z===z0?z1:z===z1?z0:z^toggle;
+  const cm=z=>z===(z0^toggle)?z1^toggle:z===(z1^toggle)?z0^toggle:z^toggle;
+  const iBit=z=>31-Math.clz32(z);
+  const representative=Int32Array.from({length:L},(_,i)=>i),tree=new Set();
+  function root(z){while(z!==representative[z]){representative[z]=representative[representative[z]];z=representative[z];}return z;}
+  function join(z,w){
+    const a=root(z),b=root(w);if(a===b)return false;
+    representative[a]=b;tree.add(key(z,iBit(z^w),d));return true;
+  }
+  const K=new Set(),ev=z=>(z<<1)|parity(z);let good=0,third=0,bridge=-1;
+  for(let z=0;z<L;z++)if(part[z]){
+    assert(part[am(z)]===part[z]&&am(am(z))===z,"prescribed matching in address parts");
+    join(z,am(z));K.add(key(ev(z),0,m));
+  }else {
+    third++;assert(!part[cm(z)]&&cm(cm(z))===z,"remaining part matching");
+    let a=-1,b=-1;for(let j=0;j<s+h;j++){const p=part[z^(1<<j)];if(p===1)a=j;if(p===2)b=j;}
+    if(a>=0&&b>=0){K.add(key(ev(z),a+1,m));K.add(key(ev(z)^1,b+1,m));good++;}
+  }
+  edges(d,(z,k,w)=>{
+    if(part[z]&&part[z]===part[w])join(z,w);
+    else if(part[z]&&part[w]){assert(bridge<0,"unique interface");bridge=key(z,k,d);}
+  });
+  assert(bridge>=0&&tree.size===L-third-2,"two spanning trees");
+  function read(x,i){
+    const slice=x>>n,z0=x&((1<<n)-1),u=z0>>1,z=u>>1,odd=parity(u);
+    if(i>=n)return (z0&1)^(i-n);
+    if(!i)return !slice?+(odd?part[z]!==1:part[z]!==2):odd;
+    const j=i-1,passive=j>T+1,k=key(u,j,m),w=j?z^(1<<(j-1)):z;
+    const ak=j?key(z,j-1,d):-1,across=parity(z0&~(1<<i));
+    if(!slice)return passive?(tree.has(ak)?0:across):+K.has(k);
+    if(slice===1||slice===2){
+      if(part[z]||part[w])return +(tree.has(ak)||ak===bridge);
+      return j===0?1:passive?across^1:0;
+    }
+    if(part[z]||part[w])return +(j===0);
+    return +(w===cm(z)||(passive&&across));
+  }
+  function saturate(dim,read,reverse=false){
+    const size=1<<dim,field=new Uint32Array(size);
+    edges(dim,(x,i,y)=>{if(read(x,i)){field[x]|=1<<i;field[y]|=1<<i;}});
+    function detour(x,i){
+      const e=1<<i,y=x^e;
+      let both=field[x]&field[y];while(both){const b=both&-both;both^=b;if(field[x^b]&e)return true;}return false;
+    }
+    let added=0,locked=0;
+    for(let u=0;u<size;u++){const x=reverse?size-u-1:u;
+      for(let k=0;k<dim;k++){const i=reverse?dim-k-1:k,e=1<<i;
+        if(!(x&e)&&!(field[x]&e)&&!detour(x,i)){field[x]|=e;field[x^e]|=e;added++;}
+      }}
+    const get=(x,i)=>(field[x]>>i)&1;
+    edges(dim,(x,i)=>{if(!get(x,i)){assert(detour(x,i),"saturation certificate");locked++;}});
+    return {get,added,locked};
+  }
+  const initial=graphStats(nAll,read),first=rowData(nAll,0,read);
+  assert(first.vacancies===1&&first.best(0)===first.retained,"one original vacancy and maximum");
+  const sat=saturate(nAll,read),after=graphStats(nAll,sat.get),second=rowData(nAll,0,sat.get);
+  const free=second.best(0),covered=second.best(second.N+1);
+  assert(free===first.retained&&second.retained===free&&second.vacancies===1&&free-covered>=good,"saturated one-row obstruction");
+  const report={n:nAll,originalMarkedSlots:N,good,free,covered,cost:free-covered,added:sat.added,
+    locked:sat.locked,initial,after};
+  const pDim=nAll-1,extra=pDim&1,old=pDim-extra,a=Math.max(4,Math.floor(old/4)),nx=2*a,ny=old-nx;
+  const yMask=((1<<ny)-1)<<nx;
+  assert(ny>=2,"guarded seed has room");
+  function paired(y,k){
+    const yp=parity(y&yMask);
+    if(k<6){const h=(1+(k>>1))%3;return yp^parity((y>>(2*h))&3)^(k&1);}
+    let count=0,lin=0;for(let h=0;h<a;h++){count+=parity((y>>(2*h))&3);lin^=(y>>(2*h+1))&1;}
+    if(k<nx)return (count&1)^parity((y>>(2*(k>>1)))&3)^(k&1);
+    if(k<old)return (((count*(count-1)/2)&1)^lin)^yp^((y>>k)&1);
+    return parity(y&((1<<old)-1));
+  }
+  function stacked(x,i){
+    const u=x&((1<<nAll)-1);
+    if(i===nAll)return parity(u);
+    if(!(x>>nAll))return sat.get(u,i);
+    return i===0?parity(u>>1):paired(u>>1,i-1);
+  }
+  const whole=saturate(nAll+1,stacked,true),st=graphStats(nAll+1,whole.get),row=rowData(nAll+1,0,whole.get);
+  const M=row.best(0),C=row.best(row.N+1);
+  assert(row.retained===M&&row.vacancies===1&&M-C>=good&&st.faces[0]>0,"saturated positive vacancy");
+  return {one:report,stack:{n:nAll+1,good,free:M,covered:C,cost:M-C,added:whole.added,locked:whole.locked,...st}};
+}
+
+result.saturated=[[2,4,0],[2,4,2],[3,4,0]].map(a=>saturatedExample(...a));
 console.log(JSON.stringify(result,null,2));
