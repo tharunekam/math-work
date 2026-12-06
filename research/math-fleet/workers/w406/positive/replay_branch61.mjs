@@ -11,7 +11,7 @@ const minimum = (x, y) => x < y ? x : y;
 const maximum = (x, y) => x > y ? x : y;
 const ceilDiv = (x, y) => (x + y - 1n) / y;
 
-function recoverPrices(factors, cutoff, horizon, denominator, mode, composite) {
+export function recoverPrices(factors, cutoff, horizon, denominator, mode, composite) {
   const target = 2n * denominator;
   const floor = ceilDiv(target, horizon - 1n);
   const prices = factors.map(() => floor);
@@ -57,7 +57,7 @@ function recoverPrices(factors, cutoff, horizon, denominator, mode, composite) {
   return prices;
 }
 
-function readCertificates(source) {
+export function readCertificates(source) {
   const module = source.split("namespace MathFleet.W114.ZeroThree.Branch61Compact")[1]
     .split("end MathFleet.W114.ZeroThree.Branch61Compact")[0];
   // The under-cap generator may remove namespace formatting. The historical
