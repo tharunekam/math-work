@@ -23,9 +23,9 @@ theorem powerTwo_eq (m e : Nat) : powerTwo m e = 2^e%m := by
       subst e
       simp
     · rename_i hz
-      have rec := ih (e/2) (by omega)
+      have halved := ih (e/2) (by omega)
       have doubled : (powerTwo m (e/2) * powerTwo m (e/2))%m = 2^(e/2+e/2)%m := by
-        rw [rec,pow_add,← Nat.mul_mod]
+        rw [halved,pow_add,← Nat.mul_mod]
       by_cases he : e%2=0
       · simp only [if_pos he,doubled]
         rw [show e/2+e/2=e by omega]
