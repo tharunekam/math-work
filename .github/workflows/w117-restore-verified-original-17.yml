@@ -1,0 +1,61 @@
+name: W117 restore seventeen previously verified original certificates
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-restore-verified-original-17.yml']
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e504705bdd8c0541f4c0b7af2f87196cc2fc8ebf
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted_original.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/ranked_original.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/verify_source.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/edge_order.cjs
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/broad_driver.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/verify_ordinal.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/collect.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/split_archives.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/recovery/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/checked/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/exact87/github_checkpoint.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0e7a7e9533adba39912e029481cc1165fa9cf616
+          path: roster
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json
+      - name: Recheck exact established source hashes and attach only reconstructed proofs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANE: "${{ matrix.lane }}"
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = e504705bdd8c0541f4c0b7af2f87196cc2fc8ebf
+          test "$(git -C roster rev-parse HEAD)" = 0e7a7e9533adba39912e029481cc1165fa9cf616
+          packet="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/"
+          export W117_PACKET="$packet"
+          mapfile -t ids < <(python3 -c 'import json,os; print(*json.load(open(os.environ["W117_PACKET"]+"/recovery/checked-original-17.json"))[int(os.environ["LANE"])::4],sep="\n")')
+          for i in "${ids[@]}"; do
+            python3 -u "$packet/recovery/restore_actual.py" "$packet" "$PWD/roster/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json" "$packet/checked/$i/source-replay.json" "$RUNNER_TEMP/work-$i" "$PWD/verified" "$i" --publish
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-verified-recovered-original-${{ matrix.lane }}
+          path: verified/
