@@ -34,11 +34,21 @@ def compare(row):
              "--head",row["before"],"--blob",row["old_blob"],"--legacy-state","legacy.json",
              "--legacy-head",row["legacy_head"],"--legacy-blob",row["legacy_blob"]]
         plan=json.loads(subprocess.check_output(cmd,cwd=dest))
-    if not (plan["changed"] and plan["status"]=="heartbeat" and plan["generation"]==5 and
-            plan["new_blob"]==row["new_blob"] and plan["content"].encode()==after):
-        raise ValueError("exact stock planner result differs")
-    return {"before":row["before"],"after":row["after"],"new_blob":plan["new_blob"],
-        "planner_blob":row["planner_blob"],"byte_count":len(after),"same_content":True,
+    if not (plan["changed"] and plan["status"] == "heartbeat" and plan["generation"] == 5):
+        raise ValueError("unexpected official planner result for " + row["after"])
+    expected = plan["content"].encode()
+    same_bytes = expected == after and plan["new_blob"] == row["new_blob"]
+    same_state = json.loads(expected) == json.loads(after)
+    if not same_bytes:
+        exception = row.get("historical_serialization")
+        known = (row["after"], row["new_blob"], plan["new_blob"])
+        if (not same_state or known != ("87c9df2b7b40d4e45e6a0c62904a238904098a6e",
+                "91e5fe6ef25124104f2515f4acf7aa03f2502453", "fb20f8e5e1e27bcce623c9ee2cb9c1a15fb96241")
+                or exception != "unrelated preexisting object key order"):
+            raise ValueError("unexpected original planner difference for " + row["after"])
+    return {"before":row["before"],"after":row["after"],"observed_blob":row["new_blob"],
+        "official_planner_blob":plan["new_blob"],"planner_source":row["planner_blob"],
+        "byte_count":len(after),"same_content":same_bytes,"same_decoded_state":same_state,
         "lease":plan["expires_at"],"command":cmd}
 
 

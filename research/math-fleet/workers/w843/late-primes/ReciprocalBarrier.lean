@@ -46,13 +46,9 @@ theorem no_strict_leaf (free : List Nat) (period weight : Nat) (bins : Nat → L
     simpa only [counts p hp, masses p hp] using
       sum_le_length_mul (bins p) (cap p) (capacities p hp)
   have products : period * weight ≤ period * (free.map cap).sum :=
-    (Nat.mul_le_mul_right weight reciprocals).trans
+    Nat.le_trans (Nat.mul_le_mul_right weight reciprocals)
       (sum_scaled_caps free period weight cap period_ok local_bound)
-  apply Classical.byContradiction
-  intro h
-  have smaller : (free.map cap).sum < weight := by omega
-  have contradiction := Nat.mul_lt_mul_of_pos_left smaller positive
-  omega
+  exact Nat.le_of_mul_le_mul_left products positive
 
 end Fleet687.ReciprocalBarrier
 
