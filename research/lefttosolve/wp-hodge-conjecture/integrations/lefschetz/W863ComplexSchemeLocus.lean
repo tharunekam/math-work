@@ -11,10 +11,10 @@ open ComplexProjectiveSpace ComplexChartLocus
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-abbrev ambient (n : ℕ) : Over (Spec (CommRingCat.of ℂ)) :=
+noncomputable abbrev ambient (n : ℕ) : Over (Spec (CommRingCat.of ℂ)) :=
   Over.mk (_root_.ProjectiveSpace.toBase (Fin (n + 1)) (Spec (CommRingCat.of ℂ)))
 
-private def coefficients : ULift ℤ →+* ℂ :=
+private noncomputable def coefficients : ULift ℤ →+* ℂ :=
   (Int.castRingHom ℂ).comp (ULift.ringEquiv (R := ℤ)).toRingHom
 
 private noncomputable abbrev integralProjection (n : ℕ) :=
