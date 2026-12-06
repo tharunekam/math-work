@@ -10,6 +10,6 @@ The primary agent independently reproduced all33,287,652 visits and the same neg
 node verify-complete64.js seed131-signs.json
 ```
 
-The complete original infinite statement remains open. A further search must change at least one sign whose weight is at most64. This finite exhaustion currently has executable integer verification. A Lean kernel certificate is pending.
+The complete original infinite statement remains open. A further search must change at least one sign whose weight is at most64. This finite exhaustion has executable integer verification. Its Lean formalization remains open. The separate degree-131 signing has a queued Lean check.
 
 The overlapping coefficient-CNF run was terminated without a solver verdict after this faster complete certificate became available. Its metadata and termination scope are saved separately.
