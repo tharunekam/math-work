@@ -7,6 +7,7 @@ on:
       - research/math-fleet/workers/w854/rank/meissel/wheel-primes/SmallWheel.lean
 permissions:
   contents: read
+  actions: write
 jobs:
   verify:
     runs-on: ubuntu-24.04-arm
@@ -15,6 +16,15 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
     steps:
+      - name: Retire only the superseded unallocated wheel check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          endpoint="repos/tharunekam/math-work/actions/runs/47670568056"
+          info=$(gh api "$endpoint" --jq '[.head_sha,.head_branch,.path,.status] | join(" ")') || exit 0
+          if [ "$info" = "9b25f934184a7f1dee473430be079c6f4a64f576 research/math-fleet/w854 .github/workflows/w854-small-wheel-prime-divisors.yml queued" ]; then
+            gh api --method POST "$endpoint/cancel" || true
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: work
@@ -75,6 +85,7 @@ jobs:
           set -euo pipefail
           cp work/research/math-fleet/workers/w854/rank/meissel/wheel-primes/SmallWheel.lean formal/ShortWheel.lean
           cd formal
+          mkdir -p .lake/build/lib/lean
           echo "c892dac733a82679f15cac3121fdebc4a9d3c73464de14128dee256f840d3e3c  ShortWheel.lean" | sha256sum --check
           set +e
           /usr/bin/time -v -o ../results/full.resources lake env lean -j 1 -M 5200 -o .lake/build/lib/lean/ShortWheel.olean ShortWheel.lean > ../results/full.log 2>&1
