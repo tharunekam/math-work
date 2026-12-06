@@ -39,8 +39,8 @@ jobs:
             test "$(git hash-object "$p")" = "$(git rev-parse "HEAD:$p")"
             printf '%s %s\n' "$(git hash-object "$p")" "$p"
           done | tee results/source-blobs.txt
-          test "$(git hash-object "$OLD/pr_head_paths.py")" = 9d4bbf1f5ae8dbc48774a59aa0e8a012460629c9
-          test "$(git hash-object "$OLD/check_pr_head_paths.py")" = 5850499c4bcd3ea651d044bc9a5f787cf2838bc9
+          test "$(git hash-object "$OLD/pr_head_paths.py")" = 6c5581274b616b0f85610ffb1176ed9c9d9ae045
+          test "$(git hash-object "$OLD/check_pr_head_paths.py")" = d051bccf6acde0690b4493dc38e9e3940fd2dbbf
           python3 -I "$OLD/check_pr_head_paths.py" "$OLD/pr_head_paths.py" | tee results/original-fixtures.log
           python3 -I "$CASH/check_cash_root_pr_paths.py" "$CASH/cash_root_pr_paths.py" "$OLD/pr_head_paths.py" 2>&1 | tee results/multi-fixtures.log
       - name: Read both exact paths across all titles and record each immutable version
