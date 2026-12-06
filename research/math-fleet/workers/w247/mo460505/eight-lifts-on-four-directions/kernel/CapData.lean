@@ -454,8 +454,8 @@ def rootGroup11 : List (List Nat) := [
 ]
 
 def rootGroups : List (List (List Nat)) := [rootGroup0, rootGroup1, rootGroup2, rootGroup3, rootGroup4, rootGroup5, rootGroup6, rootGroup7, rootGroup8, rootGroup9, rootGroup10, rootGroup11]
-def rootBlocks : List (List Nat) := rootGroups.flatten
-def rootPoints (rays : List Nat) : List Nat :=
+noncomputable def rootBlocks : List (List Nat) := rootGroups.flatten
+noncomputable def rootPoints (rays : List Nat) : List Nat :=
   0 :: rays.flatMap (fun d => [2*d+1, 2*d+2])
 
 def meetsRay (points : List Nat) (d : Nat) : Bool :=
@@ -473,7 +473,7 @@ def intersectionSize (a b : List Nat) : Nat :=
 def allowedIntersection (s : Nat) : Bool :=
   s == 0 || s == 1 || s == 3
 
-def goodRootBlock (rays : List Nat) : Bool :=
+noncomputable def goodRootBlock (rays : List Nat) : Bool :=
   rays.length == 6 && decide rays.Nodup && rays.all (fun d => d < 66) &&
     goodPlane (rootPoints rays) &&
     exteriorPlanes.all (fun points => allowedIntersection (intersectionSize points (rootPoints rays)))
@@ -489,7 +489,7 @@ def separatedExteriorPlanes : List (List Nat) → Bool
 def endpointWord (points : List Nat) : Nat :=
   (List.range 4).foldl (fun total d => total + (if points.contains (2*d+2) then 2^d else 0)) 0
 
-def rootedExteriorLines (points : List Nat) : Bool :=
+noncomputable def rootedExteriorLines (points : List Nat) : Bool :=
   points.all (fun a => points.all (fun b => a == b ||
     rootBlocks.any (fun B => B.contains ((a-1)/2) && B.contains ((b-1)/2))))
 
