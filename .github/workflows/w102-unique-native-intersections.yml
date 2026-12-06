@@ -1,0 +1,40 @@
+name: W102 unique native signed host intersections
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/requests/*.json'
+permissions:
+  contents: write
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && startsWith(github.event.head_commit.message, 'MO-460505 W102 run unique native intersections ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5]
+    concurrency:
+      group: w102-native-638148-unique-intersections-lane-${{ matrix.lane }}
+      cancel-in-progress: false
+    env:
+      LANE: ${{ matrix.lane }}
+      EXPERIMENT: 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/requests
+      - name: Verify and publish signed native intersections
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t candidates < <(git diff-tree --no-commit-id -r --name-only "$GITHUB_SHA" -- "$EXPERIMENT/requests/*.json")
+          test "${#candidates[@]}" -eq 1
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git show "$GITHUB_SHA:$EXPERIMENT/hosted.py" > "$RUNNER_TEMP/native-signed-controller.py"
+          python3 "$RUNNER_TEMP/native-signed-controller.py" "$LANE" "${candidates[0]}"
