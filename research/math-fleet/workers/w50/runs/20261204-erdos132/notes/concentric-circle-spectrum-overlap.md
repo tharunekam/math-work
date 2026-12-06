@@ -89,3 +89,27 @@ Thus \(R\) grows at least logarithmically along any unbounded such family. The c
 The additive input is the standard Plünnecke–Ruzsa inequality; for the precise formulation used above see Ben Green, *Additive Combinatorics*, Theorem 3.7, https://people.maths.ox.ac.uk/greenbj/papers/C3.10-Oxford-2025.pdf. The incidence argument can alternatively be based on G. Elekes, M. B. Nathanson and I. Z. Ruzsa, *Convexity and Sumsets*, Journal of Number Theory 83, 194–201, Theorem 1 and Corollary 3.1, https://doi.org/10.1006/jnth.1999.2386. Indeed, the function \(\arccos(a+b\cos\alpha)\) is strictly convex or concave on a uniformly bounded number of subintervals: its second derivative has the sign of \((1-a^2-b^2)\cos\alpha-ab(1+\cos^2\alpha)\). The direct gap proof above also supplies explicit constants without using that theorem. Consecutive-difference counting is a standard additive technique; see I. Ruzsa, G. Shakan, J. Solymosi and E. Szemerédi, *On distinct consecutive differences*, https://arxiv.org/abs/1910.02159.
 
 This is a mathematical proof note. Its finite sets, exact planar geometry, additive theorem and total constants are specified here. It does not constitute a Lean receipt for the concentric-circle theorem or a submission of the unrestricted Erdős problem.
+
+## A circle of positive density with arbitrary other sites
+
+Fix any circle containing \(m\ge\alpha n\) sites of \(A\), \(0<\alpha\le1\), and let \(S\) be their angles about its center. Assume \(K\le n\) as above. Then \(|S-S|\le 2K+1\le3n\), and writing \(Q=3/\alpha\) gives \(|S-S|\le Qm\) and \(|S+S|\le Q^2m\) by Plünnecke–Ruzsa.
+
+Choose one anchor on each of any \(T\) different positive radii about the chosen center. Each has at least \((m-1)/2\) distinct positive distances to the \(m\) circle sites. For two anchors on radii \(s\ne s'\), their pair families have different unordered radius pairs \(\{r,s\}\ne\{r,s'\}\). The gap multiplicity proof applies verbatim to their common lengths. A principal angle in the first pinned family reduces to either \(\theta-\gamma\) or \(\gamma-\theta\), where \(\theta\in S\) and \(\gamma\) is the first anchor angle. The same holds with the second anchor. Translating by lifts of \(S\) now gives real sumsets of cardinality at most \(M=2(|S+S|+|S-S|)\le4Q^2m\) in both coordinates. Therefore each overlap has at most
+\[
+ 1+100^{1/3}\,4^{4/3} Q^{8/3}m^{2/3}
+ \ \le\ 1+600\,\alpha^{-8/3}n^{2/3}
+\]
+lengths. One can improve the last \(\alpha\) exponent to \(-2\) by using the actual density \(m/n\) as \(\alpha\) throughout this computation.
+
+Take \(T=\lceil4/\alpha\rceil\le5/\alpha\). Using that refinement, if \(T\) distinct positive radii are present, inclusion–exclusion gives
+\[
+ K\ge T(m-1)/2-\tbinom{T}{2}(1+600\alpha^{-2}n^{2/3})
+ \ge 2n-2.5\alpha^{-1}-12.5\alpha^{-2}-7500\alpha^{-4}n^{2/3}.
+\]
+For \(n>(8000)^3\alpha^{-12}\) the right side exceeds \(n\). Thus fewer than \(5/\alpha\) distinct radii occur for such \(n\). Inserting this bound into the concentric-circle theorem proves, for an absolute numerical constant, that
+\[
+ R\ge n/2-(16000\cdot5^{15})\,\alpha^{-15}n^{2/3}.
+\]
+For \(n\le8000^3\alpha^{-12}\) the same displayed inequality is automatic since its right side is nonpositive. When \(K>n\) the global pair budget applies. Consequently the estimate holds at every \(n\ge2\) with no restrictions on sites off the designated circle. In particular any sequence with \(R=o(n)\) has largest cocircular subset \(O(n^{44/45})\), using the explicit powers here.
+
+Earlier W50 notes \(\mathtt{positive\textrm{-}circle\textrm{-}sharp.md}\) and \(\mathtt{concentric\textrm{-}axes.md}\) established qualitative sharp density and diameter-structure consequences using bounded-rank groups, Green–Ruzsa, unit equations and almost-symmetries. The bound above supplies an explicit error and density dependence using elementary angle counting and the Plünnecke–Ruzsa theorem alone. The earlier \(\mathtt{ChordSpectrum.lean}\) gives the fixed-gap obstruction when the two squared-radius sums differ; the quadratic argument here treats equal sums with unequal products as well.
