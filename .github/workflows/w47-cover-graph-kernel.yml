@@ -6,6 +6,7 @@ on:
       - .github/workflows/w47-cover-graph-kernel.yml
       - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/ResidueCoverKernel.lean
       - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/ResidualFactorKernel.lean
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/ResidualCatalog.lean
 permissions:
   contents: read
 jobs:
@@ -44,8 +45,10 @@ jobs:
           d="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/analysis/consecutive-shifts-lean"
           p="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals"
           set -o pipefail
-          for unit in ResidueCoverKernel ResidualFactorKernel; do
-            LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}" lake env lean -j1 -DautoImplicit=false --root="$p" -o "$RUNNER_TEMP/$unit.olean" "$p/$unit.lean" | tee -a "$RUNNER_TEMP/six-coprime.log"
+          export LEAN_PATH="$RUNNER_TEMP${LEAN_PATH:+:$LEAN_PATH}"
+          for unit in FiveCensus FiveFinite ResidueCoverKernel ResidualFactorKernel ResidualCatalog; do
+            case "$unit" in Five*) src="$d" ;; *) src="$p" ;; esac
+            lake env bash -c 'LEAN_PATH="$1:$LEAN_PATH" lean -j1 -DautoImplicit=false --root="$2" -o "$1/$3.olean" "$2/$3.lean"' _ "$RUNNER_TEMP" "$src" "$unit" | tee -a "$RUNNER_TEMP/six-coprime.log"
             test -s "$RUNNER_TEMP/$unit.olean"
           done
           if rg -n '(warning|error)(\([^)]*\))?:|sorryAx' "$RUNNER_TEMP/six-coprime.log"; then exit 1; fi
