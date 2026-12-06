@@ -1,10 +1,11 @@
-/** Check fixed physical right sites against every twenty-point left subset. */
+/** Check fixed physical right sites against every left subset of the requested size. */
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {exactCap23} from './raw_split.mjs';
 
-function makeCoreOracle(small) {
+function makeCoreOracle(small, demand = 20) {
+  assert(Number.isInteger(demand) && demand >= 1 && demand <= 45);
   const geometry = [];
   for (let a=0; a<45; a++) for(let d=1; a+3*d<90; d++) {
     const points=[a,a+d,a+2*d,a+3*d];
@@ -43,10 +44,10 @@ function makeCoreOracle(small) {
       for(const [required,top,ex] of groups[j])if((l&required)===required&&(h&top)===top)b|=ex;
       return go(j,next,b,need-1);
     }
-    go(45,0,initial,20);
+    go(45,0,initial,demand);
     if(left!==null){
       const full=BigInt(left)|(BigInt(core)<<45n);
-      if(BigInt(left).toString(2).replaceAll('0','').length!==20)throw Error('population');
+      if(BigInt(left).toString(2).replaceAll('0','').length!==demand)throw Error('population');
       for(let d=1n;3n*d<90n;d++)if(full&(full>>d)&(full>>(2n*d))&(full>>(3n*d)))throw Error('invalid survivor');
     }
     const r={nodes,left,initial:Number(initial)};cache.set(core,r);return r;

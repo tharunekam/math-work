@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {makeCoreOracle} from './check_sparse_cores.mjs';
 import {exactCap23} from './raw_split.mjs';
 
-function centralClassification(width, search) {
+function centralClassification(width, search, demand = 20) {
   const size=2**width, universe=size-1, free=new Uint8Array(size), reachable=new Int32Array(size);
   const minimal=[], examples=[], stateCounts={positive:0,negative:0},counts={};
   for(let w=0;w<size;w++){
@@ -14,7 +14,7 @@ function centralClassification(width, search) {
   }
   function mark(left){
     const id=examples.length+1, west=BigInt(left), edges=new Set();
-    if(west.toString(2).replaceAll('0','').length!==20)throw Error('physical left count');
+    if(west.toString(2).replaceAll('0','').length!==demand)throw Error('physical left count');
     for(let a=0;a<45;a++)for(let d=1;a+3*d<45+width;d++){
       const pts=[a,a+d,a+2*d,a+3*d];
       if(pts[3]<45||!pts.filter(p=>p<45).every(p=>west&(1n<<BigInt(p))))continue;
@@ -55,15 +55,19 @@ function centralClassification(width, search) {
     let enlarge=false;for(let bits=universe^w;bits;bits&=bits-1)if(reachable[w|(bits&-bits)]>0){enlarge=true;break;}
     if(!enlarge)maximal.push({word:w,left:examples[reachable[w]-1].left});
   }
-  return {width,left_demand:20,counts,minimal,maximal,examples,state_counts:stateCounts};
+  return {width,left_demand:demand,counts,minimal,maximal,examples,state_counts:stateCounts};
 }
 
 export {centralClassification};
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const width=Number(process.argv[2]);
   if(!Number.isInteger(width)||width<1||width>20)throw Error('expected width 1 through 20');
-  const result=centralClassification(width,makeCoreOracle(exactCap23().subarray(0,2**20)));
-  const expected=JSON.parse(readFileSync(new URL('matrix/central-compatibility/'+width+'.json',import.meta.url)));
+  const demand = Number(process.argv[3] ?? 20);
+  assert(Number.isInteger(demand) && demand >= 1 && demand <= 45);
+  const search = makeCoreOracle(exactCap23().subarray(0, 2**20), demand);
+  const result = centralClassification(width, search, demand);
+  const filename = demand === 20 ? width+'.json' : width+'-demand-'+demand+'.json';
+  const expected=JSON.parse(readFileSync(new URL('matrix/central-compatibility/'+filename,import.meta.url)));
   assert.deepEqual(result,expected);
   console.log(JSON.stringify({width,counts:result.counts,minimal:result.minimal.length,maximal:result.maximal.length}));
 }
