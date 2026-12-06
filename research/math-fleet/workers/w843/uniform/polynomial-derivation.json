@@ -1,0 +1,21 @@
+{
+  "target": "Erdos970.IsJacobsthalBound k (2^264*(k+1)^59)",
+  "motivation": "Transfer the W843 finite-support block sieve from the primorial to every positive integer with at most k distinct prime factors and any signed interval origin.",
+  "scope": "Auxiliary uniform bound in the existing W843 work. The Erdős 687 near-linear conjecture and the quadratic Erdős 970 conjecture are open here.",
+  "parameters": {
+    "s": "16*k+15",
+    "x": "s^2",
+    "D": "2^23*s^58",
+    "H": "16*s*(D+k+1)"
+  },
+  "proof": [
+    "For odd q, q*(1-1/q)^2=(q-2)+1/q. Skipping composite factors and telescoping from 3 gives 4*x*V(x)^2≥1 at every odd x≥3. In particular V(s²)≥1/(2s).",
+    "The signed small-prime minorant has density at least V(x)/4 and at most D squarefree moduli. The original CRT rounding bound gives at least H/(8s)−D surviving sites, uniformly over the residue assignment.",
+    "Every prime factor p>x covers at most floor(H/p)+1 sites. Their total is at most k*(H/x+1)≤H/(16s)+k because 16k≤s.",
+    "Subtracting those sites leaves at least H/(16s)−D−k=1. For any signed origin a, use the residue (1−a) mod p to obtain a surviving site of a,a+1,…,a+H−1.",
+    "Since k+1≤s^58, H≤2^28*s^59≤2^264*(k+1)^59."
+  ],
+  "integer_replay": "uniform/polynomial-check.json",
+  "density_source": "quadratic/SieveDensity.lean",
+  "status": "Mathematical derivation and independent integer tests complete. Lean sources under construction; no canonical acceptance or standalone upstream submission."
+}
