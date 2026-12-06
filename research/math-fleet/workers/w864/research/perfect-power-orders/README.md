@@ -1,0 +1,3 @@
+For the strongest power-of-two conclusion, read [powers-of-two.md](powers-of-two.md). It uses the general reciprocity theorem in [non-wieferich-exponents.md](non-wieferich-exponents.md) at valuation two. At valuations zero and one it rules out every exponent unconditionally by factoring the entire small-order part.
+
+Run `node check-symbols.js`, `node check-local.js local-certificates.json`, and `node check-powers-of-two.js powers-of-two-certificates.json`. The Pépin and Wieferich computations cited in the manuscripts are published external inputs. Replaying these three scripts verifies the new integer calculations and local primality certificates. The bounded conclusion covers every 1≤r<2³¹ for k=2ʳ. The general existence question is open.

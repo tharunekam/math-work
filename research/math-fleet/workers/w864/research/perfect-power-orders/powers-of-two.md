@@ -1,0 +1,20 @@
+# All odd and twice-odd exponents of two and a full interval of exponents
+
+For k=2^r, the registered composite base-three Fermat congruence fails for EVERY r with v2(r)=0 or 1. The conclusion includes all sizes and makes no assumptions about Wieferich primes. In addition it fails for EVERY r with 3<=v2(r)<=30, and for every 1<=r<2^31 without exceptions. The latter assertions use the published computations explicitly identified below.
+
+Proof of the first two assertions. Let N=2^(4r)+1, and suppose it passes 3^(2^(4r))=1 mod N. Every order of 3 modulo p^a exactly dividing N is then a power of 2 and equals its order modulo p, because the reduction kernel has odd cardinality p^(a-1). Fix a power of 2 denoted L. The entire p^a with order at most L lies in gcd(N,3^L-1) and any remaining p has order divisible by 2L, giving p=1 mod 2L. Therefore
+N = gcd(N,3^L-1) mod 2L.
+
+At t=v2(r)=0 take L=16. Any p|N satisfies v2(ord_p(2))=t+3=3: an exponent 4r sends 2 to -1 exactly when it is half the order times an odd integer. The positive odd part of 3^16-1 is precisely 5*17*41*193. Only 17 has the required valuation, and 17 divides N for all odd r. Hence the gcd is 17. For r>1, N=1 mod32 instead, a contradiction. At r=1 the value is the prime 17.
+
+At t=1 take L=256. The complete ascending-order list by cyclotomic factor block of the odd primes in 3^256-1, together with v2(ord_p(2)), is
+5:2, 41:2, 17:3, 193:5, 21523361:2, 926510094425921:2, 1716841910146256242328924544641:2, 257:4, 275201:7, 138424618868737:11, 3913786281514524929:5, 153849834853910661121:10.
+Each has multiplicity one, and only 257 has the needed valuation 4. We have 257|N by 4r being eight times an odd integer. Consequently the gcd is exactly 257, whereas N=1 mod512 for r>2. At r=2 the value is the prime 257. The signed certificate independently proves all primes by Lucas chains and multiplies out each complete odd part; the factor candidates for the 3^128+1 component may also be found in OEIS A341230, https://oeis.org/A341230 .
+
+For t=29,30 the new exact certificate proves that F_31, F_32, respectively, have a prime divisor with an odd factor in the order of 3. The primes and their residues 3^(2^v2(p-1)) are {"n":31,"p":"46931635677864055013377","v":"8589934592","r":"14507132290909995566724"}; {"n":32,"p":"25409026523137","v":"17179869184","r":"6732358956426"}. F_31 factor source: Crandall, Mayer and Papadopoulos, The Twenty-Fourth Fermat Number Is Composite, p.1555, https://www.reed.edu/physics/faculty/crandall/papers/F24.pdf ; F_32 factor source: Wilfrid Keller's tables, https://homes.cerias.purdue.edu/~ssw/keller.html . Both primes have been independently certified and both divisibilities checked here. For all t=3,...,28 the Pepin residues of F_5,...,F_30 in Catherine Cowie's Appendix 1 https://64ordle.au/fermat/historical/ imply the same bad order, as shown in f6df7f8d552ec86fff5d36dc34f8da89884807b5. In particular the two cases F_20 and F_24 need no known prime factor. No local re-computation of those large published residues is claimed.
+
+For t=2, the non-Wieferich reciprocity and its explicit exceptional-prime certificates in f6df7f8d552ec86fff5d36dc34f8da89884807b5 exclude all r up through 9.7*10^14, using Dorais and Klyve's published complete search for base-three Wieferich primes in that interval. They continue to exclude t=2 globally unless r has a base-three Wieferich prime divisor other than 11 and 1006003. Combining these disjoint cases, every 1<=r<2^31 is excluded without exceptions. The only nonlocal large computations used in this bounded corollary are the cited Pepin and base-three Wieferich results. This theorem leaves all general k outside its hypotheses unresolved.
+
+- Standalone verify.js 7c55fdf2d2cb2705c73ff50ea05f607e8e2c24d4; command node verify.js data.json.
+- data.json 1ba9a34f902f7e5a8d0eafa6ec361104fb277d5f.
+- Exact stdout: {"low":[{"L":"16","required":3,"eligible":["17"]},{"L":"256","required":4,"eligible":["257"]}],"additionalFermat":[31,32],"certifiedPrimes":54}.
