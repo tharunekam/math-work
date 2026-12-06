@@ -106,8 +106,8 @@ theorem path_pair_cover (x y z : Bool) (h : ¬ (x = true ∧ z = true)) :
 
 /-- Recovering gadget vertices is charged against the rank-extremal gap. -/
 theorem recovered_port_budget (n B gadget m : ℕ)
-    (hB : B≤n) (horder : n-B+gadget≤m) :
-    n+gadget≤m+B := by omega
+    (hB : B ≤ n) (horder : n - B + gadget ≤ m) :
+    n + gadget ≤ m + B := by omega
 
 end Erdos165.PortCompression
 
