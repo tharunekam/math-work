@@ -22,6 +22,8 @@ groups = {
         "BisectorCounting",
         "BisectorReflections",
         "ThirteenBisectors",
+        "TransposedPairs",
+        "ThirteenDistinctMirrors",
         "ThirteenDiameterMatching"
       ]
     ],
@@ -119,7 +121,7 @@ def visit(name):
             if required in sources:
                 visit(required)
         ordered.append(name)
-for name in ['BisectorCounting','BisectorReflections','ThirteenBisectors']:
+for name in ['BisectorCounting','BisectorReflections','ThirteenBisectors','TransposedPairs','ThirteenDistinctMirrors']:
     visit(name)
 env = os.environ.copy()
 env["LEAN_PATH"] = str(stage) + os.pathsep + env.get("LEAN_PATH", "")
