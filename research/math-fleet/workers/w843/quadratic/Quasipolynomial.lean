@@ -15,7 +15,7 @@ theorem sum_by_card {α R : Type*} [AddCommMonoid R] (P : Finset α) (d : ℕ) (
   rw [Finset.sum_comm]
   apply sum_congr rfl
   intro T _hT
-  simp [Nat.lt_succ_iff]
+  simp
 
 private theorem quotient_bounds (H D : ℕ) (hp : 0 < D) :
     (H : ℝ) / D - 1 ≤ (H / D : ℕ) ∧ ((H / D : ℕ) : ℝ) ≤ (H : ℝ) / D := by

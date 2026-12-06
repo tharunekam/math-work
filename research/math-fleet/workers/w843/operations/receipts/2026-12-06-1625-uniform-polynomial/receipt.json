@@ -1,0 +1,122 @@
+{
+  "run": 47654099658,
+  "job": 146096459218,
+  "completed": "2026-12-06T16:25:39Z",
+  "frozen_source": "323620b7d3f7e64c92760f78388ce4df44e781b0",
+  "job_conclusion": "failure",
+  "artifact": [
+    [
+      15997381585,
+      "w843-uniform-polynomial-323620b7d3f7e64c92760f78388ce4df44e781b0-1",
+      703524,
+      "sha256:c5a9ad7ec2c77f2ddcc81d8b47be6881dbbe9080c8d03c845fadcef702639867"
+    ]
+  ],
+  "original_log_sha256": "8c8f713fb580db4dece48cfe50da81b1bc5adea1eba0b6b4c8418fda0c7b8e4c",
+  "passed_modules": [
+    "QuadraticResidual",
+    "AffineCapacity",
+    "Bonferroni",
+    "IntersectionCounts",
+    "EulerBounds",
+    "BlockProduct",
+    "BlockEnvelope"
+  ],
+  "original_verified_exports": [
+    "Fleet687.Quadratic.residual_iff_eventual",
+    "Fleet687.Quadratic.residual_of_little_o",
+    "Fleet687.AffineCapacity.interval_capacity",
+    "Fleet687.AffineCapacity.covered_lt_wheel_window",
+    "Fleet687.AffineCapacity.Y_lt_wheel_window",
+    "Fleet687.AffineCapacity.Y_lt_wheel_window_of_le",
+    "Fleet687.AffineCapacity.capacity_budget_of_inverse_sum",
+    "Fleet687.AffineCapacity.Y_lt_reciprocal_wheel",
+    "Fleet687.Bonferroni.truncation_error",
+    "Fleet687.Bonferroni.interval_sandwich",
+    "Fleet687.Bonferroni.Y_lt_of_positive_truncation",
+    "Fleet687.Bonferroni.moment_eq_intersections",
+    "Fleet687.Bonferroni.intersection_is_class",
+    "Fleet687.Bonferroni.class_count_bounds",
+    "Fleet687.Bonferroni.assignment_intersection_bounds",
+    "Fleet687.Bonferroni.moment_bounds",
+    "Fleet687.Bonferroni.Y_lt_of_prime_products",
+    "Fleet687.Bonferroni.two_euler_products",
+    "Fleet687.Bonferroni.omitted_mass",
+    "Fleet687.Bonferroni.signed_subset_sum",
+    "Fleet687.Bonferroni.lower_truncated_density",
+    "Fleet687.Bonferroni.half_density",
+    "Fleet687.Bonferroni.product_lower_of_factor_bounds",
+    "Fleet687.Bonferroni.block_trunc_envelopes",
+    "Fleet687.Bonferroni.block_trunc_gap"
+  ],
+  "reached_diagnostics": [
+    {
+      "name": "DyadicWheel",
+      "path": "research/math-fleet/workers/w843/quadratic/DyadicWheel.lean",
+      "original": "abe051172b417f28a93c13ebb48bd4966aea85e8",
+      "previous_current": "abe051172b417f28a93c13ebb48bd4966aea85e8"
+    },
+    {
+      "name": "Quasipolynomial",
+      "path": "research/math-fleet/workers/w843/quadratic/Quasipolynomial.lean",
+      "original": "01de1d17e628f8269ac49a11ac95fd5622be24cd",
+      "previous_current": "01de1d17e628f8269ac49a11ac95fd5622be24cd"
+    },
+    {
+      "name": "BlockMoments",
+      "path": "research/math-fleet/workers/w843/quadratic/BlockMoments.lean",
+      "original": "0cadf3993fc8efdece9cdd6a26c582b154afcc3a",
+      "previous_current": "fba79f97e9c1c2767a6ca14219c4ea41a8ca5bb3"
+    },
+    {
+      "name": "BlockSupport",
+      "path": "research/math-fleet/workers/w843/quadratic/BlockSupport.lean",
+      "original": "d6064618ae13f1b9917534bb579fb6fb5a184251",
+      "previous_current": "f2743c04eb743c75053f63677b9688a59e259115"
+    },
+    {
+      "name": "BlockConvolution",
+      "path": "research/math-fleet/workers/w843/quadratic/BlockConvolution.lean",
+      "original": "ae0fabebf0b32d126504bbf71d0aa834b8fd97e2",
+      "previous_current": "ceaec596fdd2abdbb27b7a482d57c368a2f759bd"
+    },
+    {
+      "name": "BlockFactorial",
+      "path": "research/math-fleet/workers/w843/quadratic/BlockFactorial.lean",
+      "original": "829de1f8e679eaa4605150f5144a08f02d606027",
+      "previous_current": "7144014b3a0edfa75787b8847626b3e62ec9c510"
+    },
+    {
+      "name": "SieveDensity",
+      "path": "research/math-fleet/workers/w843/quadratic/SieveDensity.lean",
+      "original": "6a6c21b8d26a6368668b613394429c7e8f82d8ba",
+      "previous_current": "6a6c21b8d26a6368668b613394429c7e8f82d8ba"
+    }
+  ],
+  "repairs": [
+    {
+      "unit": "DyadicWheel",
+      "details": "Supply the precise binomial positivity inequality. Rename a reserved local identifier. Derive n < 2^n from Nat.pow_succ before applying Nat.find."
+    },
+    {
+      "unit": "Quasipolynomial",
+      "details": "Remove the extra simp argument from the sum-by-cardinality lemma, as required by warningAsError."
+    },
+    {
+      "unit": "SieveDensity",
+      "details": "Rewrite the natural endpoint before evaluating the base Euler product; explicitly take all four reciprocals in ℝ, including the square-density telescoping identity."
+    }
+  ],
+  "input_checks": {
+    "all_sources_rehashed": 31,
+    "expected_exports": 95,
+    "checker_sha256": "735198188f67c119b36cedec7a2321c580705872a22716bf00e26afa2c31dec0"
+  },
+  "previously_repaired": [
+    "BlockMoments",
+    "BlockSupport",
+    "BlockConvolution",
+    "BlockFactorial"
+  ],
+  "status": "Three newly reached modules repaired. The complete replacement ordinary-kernel verdict is pending."
+}

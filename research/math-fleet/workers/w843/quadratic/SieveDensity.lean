@@ -38,7 +38,7 @@ theorem odd_density_square (t : ℕ) (ht : 1 ≤ t) :
   induction t, ht using Nat.le_induction with
   | base =>
     have primes : primesLE 3 = {2, 3} := by decide
-    change 1 ≤ 4*(2*(1 : ℝ)+1) * (survivalDensity 3)^2
+    rw [show 2*(1 : ℕ)+1 = 3 by decide]
     norm_num [survivalDensity, primes]
   | succ t ht ih =>
     have composite : ¬(2*t+1+1).Prime := by
@@ -55,14 +55,16 @@ theorem odd_density_square (t : ℕ) (ht : 1 ≤ t) :
     by_cases prime : (2*t+1+1+1).Prime
     · rw [if_pos prime, real_idx]
       have pos : 0 < 2*(t : ℝ)+3 := by positivity
-      have identity : (2*(t : ℝ)+3)*(1-(2*t+3)⁻¹)^2 =
-          (2*t+1) + (2*t+3)⁻¹ := by field_simp [ne_of_gt pos] <;> ring
-      have gain : 2*(t : ℝ)+1 ≤ (2*t+3)*(1-(2*t+3)⁻¹)^2 := by
+      have identity : (2*(t : ℝ)+3)*(1-(2*(t : ℝ)+3)⁻¹)^2 =
+          (2*(t : ℝ)+1) + (2*(t : ℝ)+3)⁻¹ := by
+        field_simp [ne_of_gt pos]
+        ring
+      have gain : 2*(t : ℝ)+1 ≤ (2*(t : ℝ)+3)*(1-(2*(t : ℝ)+3)⁻¹)^2 := by
         rw [identity]
         exact le_add_of_nonneg_right (inv_nonneg.mpr pos.le)
       calc
         _ ≤ 4*(2*(t : ℝ)+1)*(survivalDensity (2*t+1))^2 := ih
-        _ ≤ 4*((2*(t : ℝ)+3)*(1-(2*t+3)⁻¹)^2)*(survivalDensity (2*t+1))^2 :=
+        _ ≤ 4*((2*(t : ℝ)+3)*(1-(2*(t : ℝ)+3)⁻¹)^2)*(survivalDensity (2*t+1))^2 :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left gain (by norm_num)) (sq_nonneg _)
         _ = _ := by ring
     · rw [if_neg prime, one_mul]

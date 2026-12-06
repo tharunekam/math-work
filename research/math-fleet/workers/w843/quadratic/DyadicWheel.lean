@@ -56,7 +56,7 @@ theorem dyadic_tail_card (m : ℕ) :
     calc
       _ = q ^ P.card := pow_mul _ _ _
       _ ≤ ∏ p ∈ P, p := lower
-      _ ≤ (q + q).choose q := Nat.le_of_dvd (Nat.choose_pos (by omega)) divides
+      _ ≤ (q + q).choose q := Nat.le_of_dvd (Nat.choose_pos (Nat.le_add_right q q)) divides
       _ ≤ _ := Nat.choose_le_two_pow _ _
   have exponents := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp powers
   simpa only [Nat.two_pow_succ, two_mul, P, q] using exponents
@@ -131,7 +131,7 @@ theorem mass_four_fifths (j : ℕ) (positive : 0 < j) :
         apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
         have scaled : 2 * (j : ℝ) * (K : ℝ) ≤ ((2 ^ m : ℕ) : ℝ) := by exact_mod_cast two
         nlinarith only [scaled]
-  have partial (k : ℕ) :
+  have partialSum (k : ℕ) :
       mass (2 ^ (4 * j)) (2 ^ (4 * j + k)) ≤ (k : ℝ) / (2 * (j : ℝ)) := by
     induction k with
     | zero => simp [mass_self]
@@ -146,7 +146,7 @@ theorem mass_four_fifths (j : ℕ) (positive : 0 < j) :
         _ = _ := by push_cast; ring
   rw [show 5 * j = 4 * j + j by omega]
   calc
-    _ ≤ (j : ℝ) / (2 * (j : ℝ)) := partial j
+    _ ≤ (j : ℝ) / (2 * (j : ℝ)) := partialSum j
     _ = 1 / 2 := (div_eq_div_iff (by positivity) (by norm_num)).mpr (by ring)
 
 /-- An unconditional uniform bound for all cutoffs in each interval [0,2^(5j)]. -/
@@ -168,8 +168,14 @@ power inequality places the exponent below sixteen times the four-fifths power
 of the cutoff, without introducing any real-valued rounding convention. -/
 theorem Y_subexponential_all_cutoffs (x : ℕ) (hx : 2 ≤ x) :
     ∃ z : ℕ, z ^ 5 < 2 ^ 20 * x ^ 4 ∧ Erdos687.Y x < (64 * x + 1) * 4 ^ z := by
+  have self_lt (k : ℕ) : k < 2 ^ k := by
+    induction k with
+    | zero => decide
+    | succ k ih =>
+      rw [Nat.pow_succ]
+      omega
   have exists_j : ∃ j : ℕ, x ≤ 2 ^ (5 * j) :=
-    ⟨x, (Nat.lt_two_pow x).le.trans (Nat.pow_le_pow_right (by decide) (by omega))⟩
+    ⟨x, (self_lt x).le.trans (Nat.pow_le_pow_right (by decide) (by omega))⟩
   let j := Nat.find exists_j
   have upper : x ≤ 2 ^ (5 * j) := Nat.find_spec exists_j
   have positive : 0 < j := by
