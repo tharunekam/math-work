@@ -82,7 +82,8 @@ theorem bounded_canonical
       have bound : n<2^12 := size
       exact Nat.lt_of_lt_of_le bound (Nat.pow_le_pow_of_le (by decide) (by omega))
   have two : 2≤p := by
-    by_contra short
+    apply Decidable.by_contra
+    intro short
     obtain ⟨a,on⟩ := black
     have one : p=1 := by omega
     have q := period a

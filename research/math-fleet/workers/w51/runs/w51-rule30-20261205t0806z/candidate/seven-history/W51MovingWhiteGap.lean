@@ -50,7 +50,8 @@ private theorem last_before (u : Nat → Bool) (limit : Nat)
     | false =>
       obtain ⟨j,hj,on⟩ := existsBlack
       have small : j<limit := by
-        by_contra outside
+        apply Decidable.by_contra
+        intro outside
         have e : j=limit := by omega
         rw [e,hb] at on
         contradiction
@@ -68,7 +69,8 @@ theorem edge_before_gap (u : Nat → Bool) (on : ∃ j, u j=true)
   obtain ⟨b,black⟩ := on
   obtain ⟨start,white⟩ := gaps (b+n+1)
   have earlier : b<start := by
-    by_contra late
+    apply Decidable.by_contra
+    intro late
     have bad := white b (by omega) (by omega)
     rw [black] at bad
     contradiction

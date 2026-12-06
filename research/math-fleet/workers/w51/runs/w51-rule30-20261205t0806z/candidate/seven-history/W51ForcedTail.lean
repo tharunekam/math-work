@@ -67,7 +67,7 @@ theorem rows_differ {w X} (ex : Evolves w X) (K p : Nat)
     · rw [finite j (by omega),finite_at ex K finite p j (by omega)]
   have shifted : Evolves w (fun t => X (p+t)) :=
     shift ex p w (fun t => by rw [Nat.add_comm p t,period])
-  have repeat (t j : Nat) : X (t+p) j=X t j := by
+  have row_period (t j : Nat) : X (t+p) j=X t j := by
     have d := determined ex shifted (fun i => by simpa only [Nat.add_zero] using eq i) t j
     simpa only [Nat.add_comm p t] using d.symm
   have empty (t j : Nat) (hj : K+p≤j) : X t j=false := by
@@ -76,7 +76,7 @@ theorem rows_differ {w X} (ex : Evolves w X) (K p : Nat)
       by_cases early : t<p
       · exact finite_at ex K finite t j (by omega)
       · have less : t-p<t := by omega
-        have back := repeat (t-p) j
+        have back := row_period (t-p) j
         rw [show t-p+p=t by omega] at back
         exact back.trans (ih (t-p) less)
   have blank := fixed_west ex (K+p) empty

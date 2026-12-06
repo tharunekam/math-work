@@ -110,7 +110,8 @@ theorem h2_iff_white_wall : H2 ↔ WhiteWall := by
     have zero := (same_driver hits).mp ex
     obtain ⟨a,on⟩ := black
     have two : 2≤p := by
-      by_contra short
+      apply Decidable.by_contra
+      intro short
       have one : p=1 := by omega
       have h := periodic a
       rw [one,isolated a on,on] at h
