@@ -225,14 +225,14 @@
     "request_path": "research/math-fleet/workers/w67/atomic/request.json",
     "upstream_cutoff": "2026-12-05T11:30:02Z"
   },
-  "expires_at": "2026-12-06T20:40:42Z",
+  "expires_at": "2026-12-06T21:30:00Z",
   "generation": 7,
   "last_request_commit": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
   "problem_id": "Erdos712.erdos_712",
   "run_id": "w67-712-r47483022840",
   "status": "IN_PROGRESS",
   "timestamp": "2026-12-05T12:09:53.872769Z",
-  "updated_at": "2026-12-06T19:10:42Z",
+  "updated_at": "2026-12-06T20:00:00Z",
   "url": "https://www.lefttosolve.com/p/Erdos712.erdos_712",
   "worker": "w67",
   "worker_branch": "research/math-fleet/w67",
@@ -248,13 +248,13 @@
     "final_ordinary_220_tree": "cd2e3863dbaaadd968f67032225cb932be7b015f",
     "ordinary_275_tree": "25e7cd4913893b3858d072c2c0aebe2640206d1c"
   },
-  "registry_commit": "980058458a8a6110d6f7b1696c596baca2138153",
+  "registry_commit": "f482911c9a27ed468ad905f0009c05c93ea958f7",
   "independent_pg_defect_research": {
     "n": 14,
     "r": 3,
     "k": 5,
     "ordinary_lower": 294,
-    "scope": "Native exclusion at total ≤69 retaining at least 43 of 52 PG triples, conditional on preceding finite cap, joint cap and classification results. At ten defects, extra budget ≤15; 300 of 317 conservative orbit representatives excluded, 17 remain. No completed ten-defect exclusion, unrestricted upper bound, exact limiting density or root.",
+    "scope": "Conditional native exclusion at total ≤69 retaining at least 42 of 52 PG triples. Ten defects now complete natively, with all 14 terminal link cases independently certified by exact integer duals. Full geometric kernel registration, unrestricted bound, exact limiting density and root remain unresolved.",
     "one_defect": {
       "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-defect-one.md",
       "commit": "60aad716646744393caa8e37784524cee455ca2a",
@@ -534,7 +534,9 @@
         "blob": "10f768e0b51e1c764f618036db4ab16234e83488",
         "request": "37f661dd6b073693e3bf7024b7dbde6c7cf63c7f",
         "run": 47669560847,
-        "status": "queued"
+        "status": "kernel verified conditional",
+        "receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/pg-nine-budget-47669560847-kernel.json",
+        "receipt_commit": "7244a0f9a3a4b6dc2f282d00074f87051b8e503f"
       },
       "clean_replay": {
         "commit": "4234ee0d631698be6717a441accd62cb9b78de23",
@@ -753,6 +755,70 @@
         "run": 47690052979,
         "status": "queued",
         "scope": "Weighted cover lemma and one concrete 32-row seed pilot, not geometric table completeness or root."
+      }
+    },
+    "ten_defect": {
+      "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-defect-ten-complete.md",
+      "commit": "d7246c0e076b07c7b4f621dee1c5bc7bfe7920be",
+      "scope": "Complete conditional native ten-defect exclusion for a 14-point five-cover of size ≤69 containing exactly 42 PG triples; with preceding cases at least 42 retained implies at least 70 total. Not unrestricted, fully kernel-registered, limiting density or root.",
+      "old_row_resume": {
+        "commit": "5df153ba5f42519061201ebe9d516fc696efd7cc",
+        "source_blob": "910781d4ff75ffcd3d8af5662072d4bfb425e81b",
+        "stdout_blob": "881c6d53b6f9d09292b0790fcf76a81ad5075918",
+        "compile_exit": 0,
+        "execution_exit": 0,
+        "excluded": 15,
+        "excluded_labelled": 38844,
+        "feasible_relaxation": 2,
+        "unknown": 0,
+        "nodes": 606038,
+        "survivors": [
+          {
+            "seed": 13157600269,
+            "orbit": 156
+          },
+          {
+            "seed": 1100621056432,
+            "orbit": 702
+          }
+        ]
+      },
+      "prefix": {
+        "source_blob": "17ee44e1d5c3d3e380bfde26ccd29feab5679478",
+        "stdout_blob": "2458ab54de2ff2b0039926f98f56c9a79d5b57bf",
+        "compile_exit": 0,
+        "execution_exit": 0,
+        "stabilizers": [
+          36,
+          8
+        ],
+        "nodes": 4547,
+        "duplicates": 217,
+        "oracle_nodes": 268229,
+        "unknown": 0,
+        "terminal_classes": 14,
+        "terminal_size": 15,
+        "link_nodes": 7784,
+        "link_solutions": 0,
+        "resource_stops": 0
+      },
+      "link_duals": {
+        "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-ten-link-dual.md",
+        "commit": "fe4c7de92f1df39e0ac71e49489c3ea27d90e3ef",
+        "source_blob": "888e3fe7eac966c7eb59988e23922fb5bb354188",
+        "stdout_blob": "1e19f9054782975625d7c3edbbcfd162983f7291",
+        "prefix_stdout_blob": "dbe64d5adc5da5baee803daa13fbcbfabfbaa234",
+        "execution_exit": 0,
+        "certificates": 14,
+        "unknown": 0,
+        "lean": {
+          "module": "FleetHelpers.FiveCoverPGTenLinkDual",
+          "blob": "610c98f70be85bd610c97b18f7693d003d5c44d5",
+          "request": "edfe82c32f13c83497e6e33228a4285ce129c18d",
+          "run": 47694775406,
+          "status": "queued",
+          "scope": "All 14 weighted table checks and conditional cover contradiction; geometry and prefix roster completeness remain premises."
+        }
       }
     }
   }
