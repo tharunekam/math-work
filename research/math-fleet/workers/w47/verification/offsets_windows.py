@@ -24,14 +24,14 @@ INPUT = {
     "ModularDifference98": "826734a08aef198e243098c5ec89d1a33f80ccbf",
     "SharedRecurrence": "d9bdb728c066f07a9fa217b38d05e3dc53f8b580",
     "ProgressionLower": "5372a11a2ead2313fc5c590b508bc8f5c7318f1e",
-    "SparseDistances": "b4521c8e2b3fa257993b4e53f2eda3b5d9babb02",
+    "SparseDistances": "e5234393ccd08b6d48c48d195914fff09545376a",
     "SparseGoodStep": "2a298ef343a62dee6cda54ce3b15d34885d60292",
-    "InfiniteOffsets": "5f93e152334adad957c6e81704dc9dd742053940"
+    "InfiniteOffsets": "88f3f676dd4103d347267ab779a70f0def73ad2e"
 }
 FORMAL_PIN = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 LEAN_PIN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 MATHLIB_PIN = "0df444a360eaa60ab8c11dca51a86af692955474"
-SOURCE_PIN = "5831b71f0f3160de2f5ce0dffbc1857bf829ea0e"
+SOURCE_PIN = "b95bba76d76d582cb43b36cc5f51f753c89a9254"
 LOADER_PIN = "4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf"
 LOADER_BLOB = "8c0b8fb00eb8392100d37c716d3695d96b1bbb6f"
 EXPECTED = {
