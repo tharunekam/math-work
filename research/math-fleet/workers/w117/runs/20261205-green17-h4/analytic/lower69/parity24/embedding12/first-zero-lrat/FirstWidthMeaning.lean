@@ -58,7 +58,7 @@ theorem width_lower {width : Nat} {g : Nat → Bool} (within : width≤139)
     change c∈(((rowsAt width).map encode).filter keep).toArray at hm
     have h : c∈((rowsAt width).map encode).filter keep := by simpa using hm
     obtain ⟨row,m,rfl⟩:=List.mem_map.mp (List.mem_filter.mp h).1
-    simpa [encode,meets,List.any_map,Function.comp_def] using all row m
+    simpa [Std.Sat.CNF.Clause.eval,encode,meets,List.any_map,Function.comp_def] using all row m
   exact Bool.noConfusion ((numeric _).symm.trans value)
 
 #print axioms width_lower

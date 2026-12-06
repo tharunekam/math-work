@@ -88,7 +88,7 @@ private theorem in17 : ∀i∈pattern17,i<139 := by
 private theorem context_real {g : Nat → Bool} {second : Nat}
     (one : 1≤second) (bound : second≤17) (cap : population g 139≤12)
     (left : g 0=true) (last : g 138=false) (red : g second=true)
-    (prior : ∀i,0<i → i<second → g i=false)
+    (prior : ∀i,0< i → i<second → g i=false)
     (b16 : ¬∀i∈pattern16,g i=true) (b17 : ¬∀i∈pattern17,g i=true) :
     ∀c∈context second, meets g c := by
   intro c h
@@ -126,7 +126,7 @@ theorem catalogue_red_sets (numeric : ∀j : Nat,1≤j → j≤17 → (source j 
   have ex : ∃s : Nat,1≤s ∧ s≤17 ∧ g s=true := ⟨1+j,by omega,by omega,by simpa using hj⟩
   let second := Nat.find ex
   obtain ⟨one,bound,red⟩:=Nat.find_spec ex
-  have prior : ∀i,0<i → i<second → g i=false := by
+  have prior : ∀i,0< i → i<second → g i=false := by
     intro i ip ib
     cases e:g i with
     | false => rfl

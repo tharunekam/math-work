@@ -51,7 +51,7 @@ theorem classification (known : List Nat) (patterns : List (List Nat))
     change c∈(((physical known patterns).map encode).filter keep).toArray at hc
     have h : c∈((physical known patterns).map encode).filter keep := by simpa using hc
     obtain ⟨row,mem,rfl⟩:=List.mem_map.mp (List.mem_filter.mp h).1
-    simpa [encode,meets,List.any_map,Function.comp_def] using all row mem
+    simpa [Std.Sat.CNF.Clause.eval,encode,meets,List.any_map,Function.comp_def] using all row mem
   exact Bool.noConfusion ((closed _).symm.trans ok)
 
 #print axioms classification

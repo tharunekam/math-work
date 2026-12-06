@@ -32,7 +32,7 @@ theorem lower (n k : Nat) (fit : n≤139) (level : k≤13) (closed : (source n k
     change c∈(((formula n k).map encode).filter keep).toArray at hc
     have h : c∈((formula n k).map encode).filter keep := by simpa using hc
     obtain ⟨row,mem,rfl⟩:=List.mem_map.mp (List.mem_filter.mp h).1
-    simpa [encode,meets,List.any_map,Function.comp_def] using all row mem
+    simpa [Std.Sat.CNF.Clause.eval,encode,meets,List.any_map,Function.comp_def] using all row mem
   exact Bool.noConfusion ((closed _).symm.trans valid)
 
 def Forces (k n : Nat) := ∀g : Nat → Bool, FreeAt n g 2 true → FreeAt n g 16 false → k≤population g n

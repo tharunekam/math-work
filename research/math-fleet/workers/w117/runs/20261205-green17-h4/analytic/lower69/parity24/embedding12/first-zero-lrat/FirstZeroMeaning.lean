@@ -51,7 +51,7 @@ private theorem rules (a b z x : Bool) (eq : z=(a || (x && b))) :
   cases a <;> cases b <;> cases z <;> cases x <;> simp_all
 
 theorem transition_meets (g : Nat → Bool) {i k : Nat}
-    (ip : 0<i) (ib : i≤139) (kp : 0<k) (kb : k≤13) {c : Clause}
+    (ip : 0< i) (ib : i≤139) (kp : 0<k) (kb : k≤13) {c : Clause}
     (member : c∈transition i k) : meets g c := by
   let a := read g (address (.count (i-1) k))
   let b := read g (address (.count (i-1) (k-1)))
@@ -88,7 +88,7 @@ theorem realize (g : Nat → Bool) (second : Nat) (w : Bool)
   change c ∈ (((symbolic second w).map encode).filter keep).toArray at hm
   have h : c ∈ ((symbolic second w).map encode).filter keep := by simpa using hm
   obtain ⟨row,member,rfl⟩ := List.mem_map.mp (List.mem_filter.mp h).1
-  simpa [encode,meets,List.any_map,Function.comp_def] using all row member
+  simpa [Std.Sat.CNF.Clause.eval,encode,meets,List.any_map,Function.comp_def] using all row member
 
 theorem adjacent_lower {g : Nat → Bool} (numeric : (source 1 false).Unsat)
     (red : Free g 2 true) (blue : Free g 16 false)
