@@ -1,0 +1,27 @@
+name: W47 exact rank-six raw restoration
+on:
+  push:
+    branches: ['research/math-fleet/w47']
+    paths: ['.github/workflows/w47-rank-six-raw-restore.yml']
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+      - name: Reconstruct and independently verify all six historical tables
+        shell: bash
+        run: |
+          python3 -c 'import numpy' || python3 -m pip install numpy==2.3.5
+          bash research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/rank-six/restore_rank6_raw.sh "$RUNNER_TEMP/w47-rank6-raw"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-rank-six-raw
+          path: ${{ runner.temp }}/w47-rank6-raw
+      - name: Restore exact missing JSONs in six guarded chunks
+        shell: bash
+        run: bash research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/rank-six/publish_rank6_raw.sh "$RUNNER_TEMP/w47-rank6-raw"
