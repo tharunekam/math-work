@@ -2,14 +2,15 @@ import {readFileSync, writeFileSync, mkdirSync} from "node:fs";
 import {dirname, join} from "node:path";
 import {fileURLToPath} from "node:url";
 import {createHash} from "node:crypto";
+import {compactPrices} from "./compact-prices.mjs";
 
 const folder = dirname(fileURLToPath(import.meta.url));
 const worker = dirname(dirname(folder));
 const parent = "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1";
 const prime61 = parent + ".H1.R1.H1.R1";
 const expected = new Map([
-  [1, "770a8e25a5a91d79885bbbc07a8c2b14e04ad7b5"],
-  [3, "6683573f42b8455bd137e01d9161165c3b8772ba"],
+  [1, "6566716161425630603e5ebdc503c64c0fae24d2"],
+  [3, "512b1e587343b3b3c0e9f514e57f17aa3b7cd7df"],
 ]);
 const text = path => readFileSync(path, "utf8");
 function gitBlob(source) {
@@ -68,7 +69,8 @@ const factors = JSON.parse(text(join(folder, "proper-factor-certificates.json"))
 const output = process.argv[2] || join(folder, "reductions");
 mkdirSync(output, {recursive: true});
 for (const section of sections) {
-  const document = renderFrontier(section, prime61, registered, algebra, factors);
+  const rows = section.rows.map(row => ({...row, witness: compactPrices(row.state, row.witness)}));
+  const document = renderFrontier({...section, rows}, prime61, registered, algebra, factors);
   const digest = gitBlob(document.source);
   if (digest !== expected.get(section.arm)) throw new Error("Reconstructed source differs for arm " + section.arm);
   writeFileSync(join(output, document.id + ".lean"), document.source, "utf8");
