@@ -94,7 +94,9 @@ theorem tube_projection [FiniteDimensional ℝ E] (compact : IsCompact X) (nonem
     exact le_antisymm ((h.2 y hy).trans he.symm.le) (infDist_le_dist_of_mem h.1)
   have estimate (u x y : E) (h : Nearest X u x) (hy : y ∈ X) (near : infDist u X < δ) :
       ⟪u-x,y-x⟫_ℝ ≤ (1/4 : ℝ) * ‖y-x‖^2 := by
-    have localMap : ∀ᶠ z in 𝓝 x, r z ∈ X := (openU.mem_nhds (inside h.1)).mono fun _ hz => maps hz
+    have localMap : ∀ᶠ z in 𝓝 x, r z ∈ X := by
+      filter_upwards [openU.mem_nhds (inside h.1)] with z hz
+      exact maps hz
     have derivative := (smooth.differentiable (by decide) x).hasFDerivAt
     have normalAt := normal h (fixes x h.1) localMap derivative
     have error := taylor x (contains h.1) y (contains hy)

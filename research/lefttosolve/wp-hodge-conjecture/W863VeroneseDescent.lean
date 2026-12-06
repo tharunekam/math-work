@@ -101,8 +101,9 @@ theorem local_lift {X : Set (HSpace n)} (hX : ProjAlg n X) {U : Set (HChartSpace
     have db : DifferentiableAt ℝ big t :=
       (W863SegreDifferential.differentiableAt_projector _ (lift.2.2 t ht.1).1).comp t
         ((dg t ht.1).restrictScalars ℝ)
-    have germ : (fun s => projPt (col (g s) j)) =ᶠ[𝓝 t] (leftTraceMap n ∘ big) :=
-      (openV.mem_nhds ht).mono fun s hs => (facts s hs).2.1
+    have germ : (fun s => projPt (col (g s) j)) =ᶠ[𝓝 t] (leftTraceMap n ∘ big) := by
+      filter_upwards [openV.mem_nhds ht] with s hs
+      exact (facts s hs).2.1
     exact germ.fderiv_eq.trans (((leftTraceMap n).hasFDerivAt.comp t db.hasFDerivAt).fderiv)
 
 end W863VeroneseDescent
