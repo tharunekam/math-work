@@ -38,6 +38,22 @@ def compile_module(module, source):
             print((results / (module + "." + channel)).read_text(encoding="utf8", errors="replace")[-2200:], file=sys.stderr)
         raise SystemExit(proc.returncode)
 
+# The public commit contains the five new reductions. Stage and compile their exact
+# bytes if the twenty-file stock replay was already running on a different host.
+for item in index["files"]:
+    path = item["path"]
+    if path.startswith("reductions/"):
+        original = canonical / path
+        if hashlib.sha256(original.read_bytes()).hexdigest() != item["source_sha256"]:
+            raise ValueError("Changed reduction: " + path)
+        name = "R_" + original.stem.replace(".", "_") + ".lean"
+        shutil.copyfile(original, formal / "OMAReductions" / name)
+imports = [line.split(" ", 1)[1] for line in
+           (worker / "publication/ExactEndpointCounts.lean").read_text(encoding="utf8").splitlines()
+           if line.startswith("import ")]
+with (results / "reduction-build.stdout").open("wb") as out, (results / "reduction-build.stderr").open("wb") as err:
+    subprocess.run(["lake", "build", *imports], cwd=formal, stdout=out, stderr=err, check=True, timeout=1200)
+
 compile_module("W844EndpointCounts", (worker / "publication/ExactEndpointCounts.lean").read_text(encoding="utf8"))
 root = "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H3.R1"
 parts = ("H1", "H2", "H3.R1.H1", "H3.R1.H2", "H3.R1.H3", "H3.R1.H4", "H4")

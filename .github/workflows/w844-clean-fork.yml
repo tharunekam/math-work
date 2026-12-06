@@ -6,6 +6,7 @@ on:
       - .github/workflows/w844-clean-fork.yml
 permissions:
   contents: write
+  actions: write
 jobs:
   check:
     runs-on: windows-2025
@@ -21,6 +22,29 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
     steps:
+      - name: Preserve any allocated twenty-file replay and replace an unallocated copy
+        id: prior
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess
+          run="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/47696276399"
+          prior=json.loads(subprocess.check_output(["gh","api",run]))
+          assert prior["head_sha"]=="cc6317d0e8d222b2f3253da3d3b4b0e299c67698"
+          assert prior["path"]==".github/workflows/w844-clean-fork.yml" and prior["head_branch"]=="research/math-fleet/w844"
+          replay=prior["status"] in ("queued","requested","waiting")
+          if prior["status"]=="queued":
+              jobs=json.loads(subprocess.check_output(["gh","api",run+"/jobs"]))["jobs"]
+              if any(j["status"]=="in_progress" for j in jobs):
+                  replay=False
+              else:
+                  subprocess.run(["gh","api","--method","POST",run+"/cancel"],check=True)
+          if prior["status"]=="completed" and prior["conclusion"]!="success":
+              replay=True
+          with open(os.environ["GITHUB_OUTPUT"],"a") as output: print("replay="+str(replay).lower(),file=output)
+          PY
       - name: Preserve original Git line endings
         shell: pwsh
         run: git config --global core.autocrlf false
@@ -143,6 +167,7 @@ jobs:
         shell: bash
         run: python3 -X utf8 work/"$WORKER"/components-partitioned/prewarm.py
       - name: Run each stock check and preserve its original receipt immediately
+        if: steps.prior.outputs.replay == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -155,6 +180,10 @@ jobs:
           export WORKER_BASH="$(cygpath -w "$(type -P bash)")"
           export OMA_FC="$(pwd)/formal"
           python3 work/"$WORKER"/components-partitioned/check.py
+      - name: Derive the exact fourth prime count from seven individually verified public sources
+        if: ${{ !cancelled() && hashFiles('results/prewarm.json') != '' }}
+        shell: bash
+        run: python -X utf8 work/"$WORKER"/publication/check_exact_endpoint.py
       - name: Preserve complete diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
