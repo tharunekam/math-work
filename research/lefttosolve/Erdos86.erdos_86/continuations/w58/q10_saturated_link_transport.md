@@ -125,4 +125,84 @@ a construction, and K₃,₃ at one vertex is consistent with the six-axis
 local detour checks. Actual global consistency in Q₁₀ is not decided here.
 
 
+## A weighted degree-two bound
+
+For every x, Cauchy's inequality on its B-neighbor set gives
+(Bt)_x² ≤ b_x Σ_{y∼_B x}t_y². Summation, Ab=Bt, and A²=10I+2B give
+\[
+ \sum_x (Bb)_x t_x^2\ \ge\ 10\sum_x b_x^2+2b^{\mathsf T}Bb
+ \ \ge\ 28\sum_x b_x^2,\qquad
+ \sum_x (Bb)_x=\sum_x b_x^2 .
+\]
+Here the second inequality uses b≥9 at both ends of every B-edge.
+The signed degree has square 36 at degree two, 16 at degree three, and 4
+at degree four. The (Bb)-weighted fraction of degree-two vertices in S is
+therefore at least 3/5. Choose one detour label at x for each used direction.
+These labels properly color the link with at most d colors on at most
+10−d vertices. For d=2 its edge count is bounded by 4·4=16; for d=3,
+the largest complete tripartite edge count on seven vertices is
+3·2+3·2+2·2=16; at d=4 the link has nine edges. Hence
+81≤(Bb)_x≤256 on S. If N₂ is the degree-two population, the inequalities
+256N₂/(256N₂+81(|S|−N₂)) ≥ 3/5 imply N₂/|S|≥243/755.
+
+## Exact limitation of the degree/link pair-marginal method
+
+The companion integer checker gives a feasible solution of one explicit
+finite relaxation. Its six types and weights, before dividing by 613,
+are:
+
+| Type | d | b | used axes | weight |
+|---|---:|---:|---:|---:|
+| L2 | 2 | 9 | 6 | 292 |
+| L3 | 3 | 9 | 6 | 72 |
+| L4 | 4 | 9 | 6 | 61 |
+| H2 | 2 | 12 | 7 | 12 |
+| X6 | 6 | 0 | 0 | 144 |
+| X8 | 8 | 0 | 0 | 32 |
+
+The low labels use K₃,₃ and the high label uses the compatible local link
+type K₃,₄. These are population *weights*, not 613 purported vertices in
+a ten-cube. The three symmetric arrays R, M and B in the checker specify
+the directed endpoint incidence masses of retained edges, omitted host edges
+and empty diagonals. A diagonal entry is a directed endpoint count, not
+an unordered count. The source and the JSON receipt list every nonzero
+entry; unlisted entries are zero.
+
+In addition to nonnegativity and symmetry, every row has exactly its
+degree, omission and empty-incidence marginal. The exact integral row
+identities are
+\[
+ \sum_j(R_{ij}-M_{ij})b_j=\sum_j B_{ij}t_j,\qquad
+ \sum_j(R_{ij}-M_{ij})t_j=(10+2b_i)w_i .
+\]
+These are Ab=Bt and At=10+2b **summed over the root type**. The checker
+also enforces the distinct used missing neighbors in S; available detour
+slots at retained neighbors; the maximum detour class and both required
+color classes at a degree-two root; all exterior signed row inequalities
+used in the one-fifth proof; total two-path supply; and the global signed
+second moment. Both upper and lower Jensen estimates for the exact
+signed-square energy are imposed, including the degree-two fraction.
+For the upper Jensen check the two sides are 1,026,756 and 1,022,652.
+All calculations are on integers, with denominators cleared where needed.
+
+There is a concrete reason these tables cannot be an actual graph.
+The *pointwise* identity Ab=Bt in even dimension requires every vertex
+to have an even number of neighbors of odd b, because t is even and
+both signs are congruent to one modulo two. At an L3 root of this table
+all retained neighbors have odd b. All its nonodd neighbors are omitted
+edges to H2 or to an exterior vertex. Each L3 root has at most one exterior
+omission since six of its seven missing directions are used. Thus each
+exterior omission at L3 requires at least one H2 omission at that same
+root to restore even parity. The table has 24 exterior omissions and only
+12 H2 omissions at L3. Its summed row identities do not see this
+contradiction.
+
+This separates what the relaxation proves from what it leaves open:
+these pair marginals and moment inequalities alone are consistent, but
+per-vertex joint neighbor data already exclude this particular witness.
+Other information omitted from the relaxation includes actual four-corner
+face configurations, shared axes and detours across different roots,
+and realization on the 1,024 distinct vertices of Q₁₀. There is no
+inference about existence of a global graph.
+
 A concrete partial consistency check is the axis-major six-cube mask `9737c86897c837689737c868677c7cccabbabaaa011c1ccc`. It has face counts 9, 104, 0, 127, 0 at totals zero through four, a root link K3,3 on the two consecutive triples of coordinate axes, and the required cyclic detours beyond each root empty edge. Its other corners do not obey ordinary saturation. This witness tests the local equality case alone.
