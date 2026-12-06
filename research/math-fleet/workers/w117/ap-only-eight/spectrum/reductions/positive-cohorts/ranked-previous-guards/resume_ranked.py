@@ -20,7 +20,10 @@ def digest(data):
 def write(path,data):
     path.write_text(json.dumps(data,indent=2)+"\n")
 
-cohort=packet/"remaining-24"
+name=os.environ.get("W117_RANKED_COHORT","remaining-24")
+if name not in {"remaining-24","four-reductions"}:
+    raise ValueError("unrecognized source cohort")
+cohort=packet/name
 plan=json.loads((cohort/"remaining.json").read_bytes())
 prior=json.loads((cohort/"previous-run.json").read_bytes())
 past={(row["id"],row["choice"]):row for row in prior["previous"]}
