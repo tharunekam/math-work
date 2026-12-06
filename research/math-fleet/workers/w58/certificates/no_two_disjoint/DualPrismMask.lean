@@ -21,7 +21,8 @@ theorem bits_lookup (bs : List Bool) (i : Nat) :
     | succ i =>
       rw [Nat.testBit_succ]
       have h : (2 * bits bs + (if b then 1 else 0)) / 2 = bits bs := by
-        cases b <;> simp <;> omega
+        cases b <;> simp
+        omega
       rw [h, ih, List.getElem?_cons_succ]
 
 private theorem map_bit {α : Type} (l : List α) (f : α → Bool)
