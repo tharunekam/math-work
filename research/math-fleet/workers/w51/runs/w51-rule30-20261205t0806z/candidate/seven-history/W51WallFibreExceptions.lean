@@ -64,7 +64,7 @@ def missing (k : Nat) := W51.SevenHistory.pack (fun i => (reset k).getD i false)
 
 theorem missing_bound (k : Nat) : missing k<2^(5*k) := W51.SevenHistory.packed_bound _ _ _
 
-private theorem read_list (y : Nat → Bool) (d : Nat) (xs : List Bool)
+theorem read_list (y : Nat → Bool) (d : Nat) (xs : List Bool)
     (agree : ∀ i, i<xs.length → y (d+i)=xs.getD i false) : read y d xs.length=xs := by
   induction xs generalizing d with
   | nil => rfl
