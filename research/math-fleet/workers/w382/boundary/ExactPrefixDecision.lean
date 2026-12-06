@@ -42,7 +42,9 @@ theorem verify_sound {width fuel word b : Nat} (verified : verify width fuel wor
         rw [found] at verified
         simp only [Bool.and_eq_true,decide_eq_true_eq] at verified
         obtain ⟨⟨pos,inside⟩,one,two,three,four⟩ := verified
-        exact by_progression pos inside (ih one) (ih two) (ih three) (ih four)
+        exact by_progression pos inside (ih (word := word ^^^ 2^a) one)
+          (ih (word := word ^^^ 2^(a+d)) two) (ih (word := word ^^^ 2^(a+2*d)) three)
+          (ih (word := word ^^^ 2^(a+3*d)) four)
 
 def acceptsCut (cap : Nat → Nat) (limit cut left : Nat) : Bool :=
   decide (cut ≤ 45 ∧ cap (45-cut) ≤ limit) &&
@@ -62,5 +64,16 @@ theorem any_cut_upper {s : Nat → Bool} {cs : List Nat} {limit : Nat} (cuts : L
     count s 0 90 ≤ count s 0 45 + limit := by
   obtain ⟨_,_,checked⟩ := List.any_eq_true.mp hit
   exact cut_upper known free checked
+
+theorem count_from_mask {s : Nat → Bool} {n w k : Nat} (origin : mask s 0 n = w)
+    (fixed : count w.testBit 0 n = k) : count s 0 n = k := by
+  calc
+    count s 0 n = count w.testBit 0 n := by
+      apply GroupedMask.count_agree
+      intro i _ within
+      have bit := mask_testBit s 0 n i (by omega)
+      rw [origin,Nat.zero_add] at bit
+      exact bit.symm
+    _ = k := fixed
 
 end Erdos142Interval90.Boundary.ExactPrefix

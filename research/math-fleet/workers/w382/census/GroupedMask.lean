@@ -21,7 +21,7 @@ theorem from_checked {width : Nat} {cap reason : Nat → Nat}
     (checks : ∀ word, word < 2^width → valid width cap reason word = true) : Oracle width cap :=
   fun word inRange selection free supported => sound checks word inRange selection free supported
 
-private theorem count_agree {s t : Nat → Bool} (start length : Nat)
+theorem count_agree {s t : Nat → Bool} (start length : Nat)
     (agree : ∀ i, start ≤ i → i < start+length → s i = t i) :
     count s start length = count t start length := by
   induction length generalizing start with
