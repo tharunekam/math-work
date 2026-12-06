@@ -32,4 +32,16 @@ theorem all_orders (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1) :
   obtain ⟨hδ, repair⟩ := from_threshold η hη hη1
   exact W390Canonical.repair_all_orders_of_threshold η (density η) (threshold η) hη.le hδ repair
 
+/-- Clipping the tolerance at one gives an explicit positive density at every
+positive tolerance and every finite order. -/
+theorem all_positive_tolerances (η : ℝ) (hη : 0 < η) :
+    0 < allOrdersDensity (min η 1) ∧
+      ∀ n, W390Canonical.RepairAt η (allOrdersDensity (min η 1)) n := by
+  obtain ⟨hδ, repair⟩ := all_orders (min η 1) (lt_min hη zero_lt_one) (min_le_right _ _)
+  refine ⟨hδ, ?_⟩
+  intro n G hG hfree hbad
+  obtain ⟨H, hH, hf, hs, hedit⟩ := repair n G hG hfree hbad
+  exact ⟨H, hH, hf, hs,
+    hedit.trans (mul_le_mul_of_nonneg_right (min_le_left η 1) (Nat.cast_nonneg (n.choose 3)))⟩
+
 end W390ExplicitRemoval
