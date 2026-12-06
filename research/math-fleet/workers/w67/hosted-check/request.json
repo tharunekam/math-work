@@ -3,7 +3,8 @@
   "upstream": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
   "source_dir": "runs/w67-712-r47483022840",
   "imports": [
-    "Mathlib"
+    "Mathlib",
+    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite"
   ],
   "expected_environment": {
     "upstream": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
@@ -12,25 +13,24 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Disjoint five-clique case: exact integer box dual, complete binary-tree soundness, profile arithmetic, and an actual z=1,c=6,q=0 root-leaf pilot. No repeat of the earlier five-cover or foreground checks.",
+  "purpose": "Disjoint five-clique PG robust mixed-cap counting lemma and explicit fourteen-point witness; no prior dependency builds or foreground repetitions.",
   "helpers": [
     {
-      "module": "FleetHelpers.FiveCoverBoxDual",
-      "git_blob": "536ecda9f925ff8d50215d7c4b887655e20667e1",
+      "module": "FleetHelpers.FiveCoverMixedCap",
+      "git_blob": "b38210513886a659094ceb5523c058692b299f68",
       "exports": [
-        "FleetHelpers.FiveCoverBoxDual.box_lower",
-        "FleetHelpers.FiveCoverBoxDual.weighted_upper",
-        "FleetHelpers.FiveCoverBoxDual.impossible",
-        "FleetHelpers.FiveCoverBoxDual.sound",
-        "FleetHelpers.FiveCoverBoxDual.nine_high_profile"
+        "FleetHelpers.FiveCoverMixedCap.mixed_lower",
+        "FleetHelpers.FiveCoverMixedCap.seventy_of_mixed"
       ]
     },
     {
-      "module": "FleetHelpers.FiveCoverBoxPilot",
-      "git_blob": "2debef36c83308c0fede766cc7082dd555e350fa",
+      "module": "FleetHelpers.FourteenFiveWitness",
+      "git_blob": "1e83373211eb190368e5f61b1ff489bdadee6c69",
       "exports": [
-        "FleetHelpers.FiveCoverBoxPilot.pilot_valid",
-        "FleetHelpers.FiveCoverBoxPilot.pilot_impossible"
+        "FleetHelpers.FourteenFiveWitness.missing_card",
+        "FleetHelpers.FourteenFiveWitness.family_card",
+        "FleetHelpers.FourteenFiveWitness.family_free",
+        "FleetHelpers.FourteenFiveWitness.fourteen_lower"
       ]
     }
   ]
