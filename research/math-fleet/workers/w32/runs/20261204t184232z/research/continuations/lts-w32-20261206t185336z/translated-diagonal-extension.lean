@@ -5,7 +5,7 @@ namespace Fleet661
 theorem translated_diagonal_split_factor {R : Type*} [CommRing R]
     (r u x y : R) (hr : r^2 = -1) :
     (u+r*(x+y))*(u+r*(x-y)) = (u+r*x)^2+y^2 := by
-  linear_combination -y^2 * hr
+  linear_combination -(y^2) * hr
 
 theorem translated_diagonal_central (x y R : ℤ)
     (hx : x ≠ 0) (hy : y ≠ 0)
