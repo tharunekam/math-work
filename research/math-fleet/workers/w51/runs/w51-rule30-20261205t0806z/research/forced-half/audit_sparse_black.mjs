@@ -7,6 +7,9 @@ for(let n=0;n<262144;n++){
   let w=0;
   for(let j=n;j>0;j&=j-1)w++;
   const t=physical(BigInt(n),2*w+1);ticks+=t;
+  const extremal=(2n*((4n**BigInt(w))-1n))/3n;
+  assert.notEqual(t,2*w);
+  assert.equal(t>=2*w,BigInt(n)===extremal);
   if(t===2*w+1)extrema++;
   finiteRows++;
 }
