@@ -1,0 +1,57 @@
+name: Select and replay sparse four-colour obstructions for nine points
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine-ablation/learn_four_six.cpp'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine-ablation/bind_selected.py'
+      - '.github/workflows/w50-sparse-nine-learn-six.yml'
+permissions:
+  contents: read
+jobs:
+  minimal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine-ablation/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          path: catalogue
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+          sparse-checkout-cone-mode: false
+      - name: Discover sufficient checked exclusions and independently replay with them fixed
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir grade
+          src="$PWD/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-nine-ablation/"
+          data="$PWD/catalogue/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv"
+          cd grade
+          echo "896a69a6ea5656afd626777fe93ea8d0ee627d71abfeddba020c6e11465fce4e  $data" | sha256sum -c -
+          awk '$2=="K" && $3>=4 && $3<=7 {print $3,$4}' "$data" > kept.tsv
+          g++ -std=c++17 -O3 "$src/learn_four_six.cpp" -o search
+          ./search kept.tsv 6 0 111 1 learned.tsv 2>&1 | tee discover.log
+          grep '^bad 0 ' discover.log
+          python "$src/bind_selected.py" "$data" learned.tsv witnesses.json
+          ./search kept.tsv 7 0 111 1 new.tsv learned.tsv 2>&1 | tee replay.log
+          grep '^bad 0 ' replay.log
+          test ! -s new.tsv
+          sha256sum "$src/learn_four_six.cpp" "$src/bind_selected.py" *.tsv *.json *.log > hashes.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nine-site-small-six-obstruction-discovery
+          path: |
+            grade/*.log
+            grade/*.json
+            grade/*.txt
+            grade/*.tsv
+          if-no-files-found: ignore
+          retention-days: 55
