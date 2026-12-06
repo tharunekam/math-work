@@ -1,0 +1,90 @@
+{
+  "root": 512,
+  "input": {
+    "original_commit": "fd0c2ae1484a56fde8df752d56540048f8eb9a5e",
+    "original_512_git": "187ca4d66d8949408282d7c86a0cbf38cb77616d",
+    "polytope_git": "147a8b576d5cbc480925b2a558ae83a712ed0213",
+    "triangulation_git": "6d0564e4551d907108e911253a353e72c5e126cd",
+    "original_search_and_full_verifier_git": "8fc41182795da10d1dfcb72b112a30393c3e791a",
+    "donor_134_git": "caaad137241109be6dcb10ddc27a5a5f97ffeb18",
+    "donor_133_git": "3a790046165d4c1a69ab84ced77821f523104fda",
+    "donor_154_git": "63d8f556750cd46a17aaa7fc8b45280e5f5e080b"
+  },
+  "complete_tree": {
+    "blob": "5354194fd2f5861792822671d9d0c35ad89eb8a7",
+    "bytes": 210427,
+    "sha256": "84a483189fe6b76e9497d4882b574930b7ef22a3a255681e1e21fa831147c3c6"
+  },
+  "actual_readback_verifier": {
+    "root": 512,
+    "positive_leaves": 213,
+    "prior_leaves_revalidated": 60,
+    "new_leaves": 153,
+    "new_internal_splits": 98,
+    "policy_rows": 3369,
+    "weighted_cross_checks": 11715
+  },
+  "independent_bigint_verifier": {
+    "positive": 213,
+    "pending": 0,
+    "priorPositive": 60,
+    "newPositive": 153,
+    "rows": 3369,
+    "checks": 11715,
+    "newSplits": 98,
+    "depth": 11,
+    "positiveVolume": "2048",
+    "volumeDenominator": "2048"
+  },
+  "independent_checker": {
+    "blob": "9aa3222377dcce2b42efaabef0afdd3960d2412b",
+    "bytes": 4540,
+    "command": "node replay.mjs original-512.json candidate-512.json polytope.json triangulation.json"
+  },
+  "generation": {
+    "driver": "cc4ffabed83f54a16fd1eb670affec6347fba960",
+    "helpers": {
+      "reordered-donors.mjs": "2c4680d3d54c5242340779c4d53b43c22ed56488",
+      "partial-split-probe.mjs": "28dc5d0742905ee408e5c938ac80d7568f6627c6"
+    },
+    "command": "node generate512.mjs search-tight-fibers.mjs polytope.json triangulation.json original-512.json candidate-134.json candidate-133.json candidate-154.json candidate-512.json",
+    "trace": [
+      {
+        "round": 0,
+        "phase": "direct",
+        "queries": 55,
+        "positive": 0,
+        "pending": 55
+      },
+      {
+        "round": 0,
+        "phase": "half",
+        "queries": 55,
+        "positive": 49,
+        "pending": 43
+      },
+      {
+        "round": 0,
+        "phase": "half2",
+        "queries": 43,
+        "positive": 41,
+        "pending": 6
+      },
+      {
+        "round": 0,
+        "phase": "half3",
+        "queries": 6,
+        "positive": 6,
+        "pending": 2
+      },
+      {
+        "round": 0,
+        "phase": "half4",
+        "queries": 2,
+        "positive": 2,
+        "pending": 0
+      }
+    ],
+    "trace_note": "In a split phase, positive counts input cells replaced by a bisection with one or two independently checked positive children. pending is the count of unproved cells after the entire phase."
+  }
+}
