@@ -84,7 +84,7 @@ theorem single_card_perm (X : Finset (Finset (Fin 6))) (hX : X ⊆ Finset.univ.p
       (Finset.card_image_of_injective _ inj).symm
     _ = _ := congrArg Finset.card images
 
-private theorem pattern_complement (X : Finset (Finset (Fin 6))) (σ : Equiv.Perm (Fin 6)) :
+theorem pattern_complement (X : Finset (Finset (Fin 6))) (σ : Equiv.Perm (Fin 6)) :
     pattern (complement X) (σ : Fin 6 → Fin 6) = complement (pull σ X) := by
   ext Q
   have hcard := Finset.card_image_of_injective Q σ.injective
