@@ -1,0 +1,44 @@
+name: W117 replay 216 new original AP witnesses and stage their ten authentic Git blobs
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-archive-ranked-and-endpoint.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original:
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a4f11329114d9066bc3f1f5bcbfeb7a12e4aef99
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/checked-provider-objects/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/check_cases.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/verify_ordinal.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/exact87/github_checkpoint.py
+      - name: Replay each raw tree and verify the content-addressed Git object
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          packet="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/checked-provider-objects"
+          python3 "$packet/replay_assets.py" "$packet" "$PWD/receipts" "$LANE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-authenticated-source-blobs-${{ matrix.lane }}
+          path: receipts/checked-blobs.json
