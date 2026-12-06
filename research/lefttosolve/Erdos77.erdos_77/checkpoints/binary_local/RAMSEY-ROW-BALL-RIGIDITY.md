@@ -1,0 +1,13 @@
+# Equality and the range of the adjacency-profile bound
+
+Write C for the other vertices within external row distance D of a center v, and let u and w be the counts of its red and blue neighbors in C. Both row endpoints are omitted when distances are computed. Every cross pair charges one exterior difference to one of its endpoints, so uw≤D(u+w), hence min(u,w)≤2D. The constant 2 is attained at every positive D: take 2D red neighbors in a red clique and 2D blue neighbors in a blue clique, divide each group into two equal classes, and color a cross edge red exactly when the classes agree.
+
+Suppose both colors avoid a clique of size m+2 and m≥3. The two internal Turán inequalities and the oriented disagreement count give
+
+    (u+w)^2 + m u w ≤ m(D+1)(u+w) + 2 u w.
+
+At the extremal value u+w=m(D+1), this forces uw=0. In the red case, C itself is the set of close red neighbors. A red clique T of m vertices inside C is obtained greedily, since each selected vertex blocks at most D+1 candidates. Every other close vertex misses at least one vertex of T: it would otherwise extend T, and adjoining the center would then give a forbidden clique. The m blocks of missed vertices therefore cover C. Each block has at most D+1 elements, so equality forces disjointness and exact size D+1. Two points in the same block cannot form a red edge: they could replace its anchor in T and create the forbidden clique with the center. Each point has therefore used its whole missing-neighbor budget inside its own block and sees every other block in red. The complement gives the other case. In particular D≤m since a block is a blue clique. Conversely a universal center joined to a red complete m-partite graph with D+1 vertices per part attains equality whenever D≤m. These assertions concern only the subgraph induced by the ball and its center.
+
+The exhaustive replay checked 33,868 labeled simple graphs through order six, comprising 1,004,341 choices of graph, anchor and radius. All 370 equality cases with m≥3 had the predicted complete multipartite form. In addition 270 explicit equality constructions up to order 507 and 22 explicit minority examples passed direct pair-by-pair distance recomputation. The separate long-radius result combines the universal minority bound with the asymmetric Ramsey residual and an integer binomial estimate. For every k≥41 and t=floor((k−1)/10), D+1≥3·29^t ensures the punctured ball has size at most (k−t+1)(D+1)−3.
+
+The underlying finite evidence is reproducible with `node row-rigidity-census.mjs`. Lean native verification of the new structural family is tracked separately from the finite replay. These profile constraints give no estimate on the convergence rate or equality of the diagonal Ramsey-root endpoints.
