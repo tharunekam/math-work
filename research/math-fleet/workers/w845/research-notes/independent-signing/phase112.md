@@ -1,0 +1,5 @@
+# A degree-112 word from a geometric starting family
+
+Through weighted degree 46 choose the nonconstant coefficients of rows 2, 4, 5 and 7 all positive and choose rows 3, 6 and 8 alternating in their multiplicity index. Rows 1 and 9 were jointly enumerated from empty words under exact flatness. The selected finite member is phase46.json and contains no supplied nine-row donor. Above degree 46 all nine input rows are free.
+
+Run `node wide-112.js phase46.json` to reproduce phase112.json. The search scores the complete target horizon, including a shared covariance model of future quadratic signed monomials. Its updates to the actual product include the exact pair terms. The reported word was separately checked by integer convolution in BigInt. It differs from the 136 word in the output at degree 4. The unshifted horizon is 112 (official shifted degree 121). This is a constructive seed for longer searches, with no exclusion claim.
