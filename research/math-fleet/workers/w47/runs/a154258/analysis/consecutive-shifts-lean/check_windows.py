@@ -26,8 +26,10 @@ if key == "core":
     modules = ["FiveCensus"]
     data = {"source":head,"lean":version,"modules":{}}
 else:
-    assert key == "mathlib"
+    assert key in ("mathlib", "four")
     modules = ["FiveFinite","FiveSeparation","FiveOffsets","FivePacking","FiveGlobal"]
+    if key == "four":
+        modules = ["FiveFinite","FourFinite","FiveSeparation","FiveOffsets","FivePacking","NearDifference","PatternReduction","FourLarge","FourClassification","FiveGlobal","LargestWitnessRuns","FourTwinPrimes"]
     data = json.loads(receipt.read_text(encoding="utf-8"))
     assert data["source"] == head and data["modules"]["FiveCensus"]["clean"]
     mathlib = project / "formal/.lake/packages/mathlib"
@@ -37,6 +39,10 @@ else:
 os.environ["LEAN_PATH"] = str(out) + os.pathsep + os.environ.get("LEAN_PATH","")
 for name in modules:
     rel = prefix + name + ".lean"
+    if name == "NearDifference":
+        rel = "research/math-fleet/workers/w47/runs/a154258/shift-difference/NearDifference.lean"
+    elif name == "PatternReduction":
+        rel = "research/math-fleet/workers/w47/runs/a154258/analysis/PatternReduction.lean"
     sha = subprocess.check_output(["git","-C",str(repo),"rev-parse","HEAD:"+rel],text=True).strip()
     src = subprocess.check_output(["git","-C",str(repo),"cat-file","blob",sha])
     assert hashlib.sha1(b"blob "+str(len(src)).encode()+b"\0"+src).hexdigest() == sha
