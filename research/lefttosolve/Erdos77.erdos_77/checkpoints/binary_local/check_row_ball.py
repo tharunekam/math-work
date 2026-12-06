@@ -17,6 +17,7 @@ MODULES = {
     "RamseyRowTraceEntropy": 3,
     "RamseyRowCollisionRate": 2,
     "RamseyRowCollisionSlack": 3,
+    "RamseyRowGramBudget": 3,
     "RamseyRowCollisionCount": 2,
     "RamseyRowBallArithmetic": 3,
     "RamseyRowBallCounting": 5,
