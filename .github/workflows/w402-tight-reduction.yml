@@ -1,0 +1,50 @@
+name: Prove the degree-quota and connected-component reductions
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-tight-reduction.yml'
+      - 'research/math-fleet/workers/w402/edge-minimal/**'
+      - 'research/math-fleet/workers/w402/search/check_tight_reduction.py'
+      - 'research/math-fleet/workers/w402/checker/tight-reduction.json'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - name: Read immutable worker sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - name: Read the upstream Mathlib revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the original pinned Linux compiler
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prove and audit both spanning reductions and the component bridge
+        run: python3 evidence/research/math-fleet/workers/w402/search/check_tight_reduction.py evidence/research/math-fleet/workers/w402 mathlib tight
+      - name: Preserve the complete original verification record
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-tight-reduction-${{ github.run_id }}
+          path: tight/receipts
+          retention-days: 30
