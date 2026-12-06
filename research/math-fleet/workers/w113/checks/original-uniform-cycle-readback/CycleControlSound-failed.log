@@ -1,0 +1,32 @@
+CycleControlSound.lean:43:8: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CycleControlSound.lean:43:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CycleControlSound.lean:52:8: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CycleControlSound.lean:52:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+CycleControlSound.lean:63:23: error: Type mismatch: After simplification, term
+  h
+ has type
+  (x.a.mul (q.mul q)).add ((x.b.mul (p.mul q)).add (x.c.mul (p.mul p))) =
+    ((targetA x).mul (q.mul q)).add (((targetB x).mul (p.mul q)).add ((targetC x).mul (p.mul p))) + k
+but is expected to have type
+  x.a * (q * q) + (x.b * (p * q) + x.c * (p * p)) =
+    targetA x * (q * q) + (targetB x * (p * q) + (targetC x * (p * p) + k))
+CycleControlSound.lean:78:23: error: Type mismatch: After simplification, term
+  h
+ has type
+  ((Nat.mul 2 x.a).mul (x.q.mul x.s)).add
+      ((x.b.mul ((x.p.mul x.s).add (x.r.mul x.q))).add ((Nat.mul 2 x.c).mul (x.p.mul x.r))) =
+    ((Nat.mul 2 (targetA x)).mul (x.q.mul x.s)).add
+        (((targetB x).mul ((x.p.mul x.s).add (x.r.mul x.q))).add ((Nat.mul 2 (targetC x)).mul (x.p.mul x.r))) +
+      x.middle
+but is expected to have type
+  2 * x.a * (x.q * x.s) + (x.b * (x.p * x.s + x.r * x.q) + 2 * x.c * (x.p * x.r)) =
+    2 * targetA x * (x.q * x.s) + (targetB x * (x.p * x.s + x.r * x.q) + (2 * targetC x * (x.p * x.r) + x.middle))
+'VegaCycleControls.nonnegative_for_every_record' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,413 @@
+prelude
+import CycleControls00
+import CycleControls01
+import CycleControls02
+import CycleControls03
+import CycleControls04
+import CycleControls05
+import CycleControls06
+import CycleControls07
+import CycleControls08
+import CycleControls09
+
+namespace VegaCycleControls
+set_option maxRecDepth 32768
+
+def groups : List (List Row) :=
+List.cons (group000) (
+List.cons (group001) (
+List.cons (group002) (
+List.cons (group003) (
+List.cons (group004) (
+List.cons (group005) (
+List.cons (group006) (
+List.cons (group007) (
+List.cons (group008) (
+List.cons (group009) (
+List.cons (group010) (
+List.cons (group011) (
+List.cons (group012) (
+List.cons (group013) (
+List.cons (group014) (
+List.cons (group015) (
+List.cons (group016) (
+List.cons (group017) (
+List.cons (group018) (
+List.cons (group019) (
+List.cons (group020) (
+List.cons (group021) (
+List.cons (group022) (
+List.cons (group023) (
+List.cons (group024) (
+List.cons (group025) (
+List.cons (group026) (
+List.cons (group027) (
+List.cons (group028) (
+List.cons (group029) (
+List.cons (group030) (
+List.cons (group031) (
+List.cons (group032) (
+List.cons (group033) (
+List.cons (group034) (
+List.cons (group035) (
+List.cons (group036) (
+List.cons (group037) (
+List.cons (group038) (
+List.cons (group039) (
+List.cons (group040) (
+List.cons (group041) (
+List.cons (group042) (
+List.cons (group043) (
+List.cons (group044) (
+List.cons (group045) (
+List.cons (group046) (
+List.cons (group047) (
+List.cons (group048) (
+List.cons (group049) (
+List.cons (group050) (
+List.cons (group051) (
+List.cons (group052) (
+List.cons (group053) (
+List.cons (group054) (
+List.cons (group055) (
+List.cons (group056) (
+List.cons (group057) (
+List.cons (group058) (
+List.cons (group059) (
+List.cons (group060) (
+List.cons (group061) (
+List.cons (group062) (
+List.cons (group063) (
+List.cons (group064) (
+List.cons (group065) (
+List.cons (group066) (
+List.cons (group067) (
+List.cons (group068) (
+List.cons (group069) (
+List.cons (group070) (
+List.cons (group071) (
+List.cons (group072) (
+List.cons (group073) (
+List.cons (group074) (
+List.cons (group075) (
+List.cons (group076) (
+List.cons (group077) (
+List.cons (group078) (
+List.cons (group079) (
+List.cons (group080) (
+List.cons (group081) (
+List.cons (group082) (
+List.cons (group083) (
+List.cons (group084) (
+List.cons (group085) (
+List.cons (group086) (
+List.cons (group087) (
+List.cons (group088) (
+List.cons (group089) (
+List.cons (group090) (
+List.cons (group091) (
+List.cons (group092) (
+List.cons (group093) (
+List.cons (group094) (
+List.cons (group095) (
+List.cons (group096) (
+List.cons (group097) (
+List.cons (group098) (
+List.cons (group099) (
+List.cons (group100) (
+List.cons (group101) (
+List.cons (group102) (
+List.cons (group103) (
+List.cons (group104) (
+List.cons (group105) (
+List.cons (group106) (
+List.cons (group107) (
+List.cons (group108) (
+List.cons (group109) (
+List.cons (group110) (
+List.cons (group111) (
+List.cons (group112) (
+List.cons (group113) (
+List.cons (group114) (
+List.cons (group115) (
+List.cons (group116) (
+List.cons (group117) (
+List.cons (group118) (
+List.cons (group119) (
+List.cons (group120) (
+List.cons (group121) (
+List.cons (group122) (
+List.cons (group123) (
+List.cons (group124) (
+List.cons (group125) (
+List.cons (group126) (
+List.cons (group127) (
+List.cons (group128) (
+List.cons (group129) (
+List.cons (group130) (
+List.cons (group131) (
+List.cons (group132) (
+List.cons (group133) (
+List.cons (group134) (
+List.cons (group135) (
+List.cons (group136) (
+List.cons (group137) (
+List.cons (group138) (
+List.cons (group139) (
+List.cons (group140) (
+List.cons (group141) (
+List.cons (group142) (
+List.cons (group143) (
+List.cons (group144) (
+List.cons (group145) (
+List.cons (group146) (
+List.cons (group147) (
+List.cons (group148) (
+List.cons (group149) (
+List.cons (group150) (
+List.cons (group151) (
+List.cons (group152) (
+List.cons (group153) (
+List.cons (group154) (
+List.cons (group155) (
+List.cons (group156) (
+List.cons (group157) (
+List.cons (group158) (
+List.cons (group159) (
+List.cons (group160) (
+List.cons (group161) (
+List.cons (group162) (
+List.cons (group163) (
+List.cons (group164) (
+List.cons (group165) (
+List.cons (group166) (
+List.cons (group167) (
+List.cons (group168) (
+List.cons (group169) (
+List.cons (group170) (
+List.cons (group171) (
+List.cons (group172) (
+List.cons (group173) (
+List.cons (group174) (
+List.cons (group175) (
+List.cons (group176) (
+List.cons (group177) (
+List.cons (group178) (
+List.cons (group179) (
+List.cons (group180) (
+List.cons (group181) (
+List.cons (group182) (
+List.cons (group183) (
+List.cons (group184) (
+List.cons (group185) (
+List.cons (group186) (
+List.cons (group187) (
+List.cons (group188) (
+List.cons (group189) (
+List.cons (group190) (
+List.cons (group191) (
+List.cons (group192) (
+List.cons (group193) (
+List.nil))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
+theorem all_controls : Eq (allGroups groups) true :=
+  both_of_true group000_ok (
+  both_of_true group001_ok (
+  both_of_true group002_ok (
+  both_of_true group003_ok (
+  both_of_true group004_ok (
+  both_of_true group005_ok (
+  both_of_true group006_ok (
+  both_of_true group007_ok (
+  both_of_true group008_ok (
+  both_of_true group009_ok (
+  both_of_true group010_ok (
+  both_of_true group011_ok (
+  both_of_true group012_ok (
+  both_of_true group013_ok (
+  both_of_true group014_ok (
+  both_of_true group015_ok (
+  both_of_true group016_ok (
+  both_of_true group017_ok (
+  both_of_true group018_ok (
+  both_of_true group019_ok (
+  both_of_true group020_ok (
+  both_of_true group021_ok (
+  both_of_true group022_ok (
+  both_of_true group023_ok (
+  both_of_true group024_ok (
+  both_of_true group025_ok (
+  both_of_true group026_ok (
+  both_of_true group027_ok (
+  both_of_true group028_ok (
+  both_of_true group029_ok (
+  both_of_true group030_ok (
+  both_of_true group031_ok (
+  both_of_true group032_ok (
+  both_of_true group033_ok (
+  both_of_true group034_ok (
+  both_of_true group035_ok (
+  both_of_true group036_ok (
+  both_of_true group037_ok (
+  both_of_true group038_ok (
+  both_of_true group039_ok (
+  both_of_true group040_ok (
+  both_of_true group041_ok (
+  both_of_true group042_ok (
+  both_of_true group043_ok (
+  both_of_true group044_ok (
+  both_of_true group045_ok (
+  both_of_true group046_ok (
+  both_of_true group047_ok (
+  both_of_true group048_ok (
+  both_of_true group049_ok (
+  both_of_true group050_ok (
+  both_of_true group051_ok (
+  both_of_true group052_ok (
+  both_of_true group053_ok (
+  both_of_true group054_ok (
+  both_of_true group055_ok (
+  both_of_true group056_ok (
+  both_of_true group057_ok (
+  both_of_true group058_ok (
+  both_of_true group059_ok (
+  both_of_true group060_ok (
+  both_of_true group061_ok (
+  both_of_true group062_ok (
+  both_of_true group063_ok (
+  both_of_true group064_ok (
+  both_of_true group065_ok (
+  both_of_true group066_ok (
+  both_of_true group067_ok (
+  both_of_true group068_ok (
+  both_of_true group069_ok (
+  both_of_true group070_ok (
+  both_of_true group071_ok (
+  both_of_true group072_ok (
+  both_of_true group073_ok (
+  both_of_true group074_ok (
+  both_of_true group075_ok (
+  both_of_true group076_ok (
+  both_of_true group077_ok (
+  both_of_true group078_ok (
+  both_of_true group079_ok (
+  both_of_true group080_ok (
+  both_of_true group081_ok (
+  both_of_true group082_ok (
+  both_of_true group083_ok (
+  both_of_true group084_ok (
+  both_of_true group085_ok (
+  both_of_true group086_ok (
+  both_of_true group087_ok (
+  both_of_true group088_ok (
+  both_of_true group089_ok (
+  both_of_true group090_ok (
+  both_of_true group091_ok (
+  both_of_true group092_ok (
+  both_of_true group093_ok (
+  both_of_true group094_ok (
+  both_of_true group095_ok (
+  both_of_true group096_ok (
+  both_of_true group097_ok (
+  both_of_true group098_ok (
+  both_of_true group099_ok (
+  both_of_true group100_ok (
+  both_of_true group101_ok (
+  both_of_true group102_ok (
+  both_of_true group103_ok (
+  both_of_true group104_ok (
+  both_of_true group105_ok (
+  both_of_true group106_ok (
+  both_of_true group107_ok (
+  both_of_true group108_ok (
+  both_of_true group109_ok (
+  both_of_true group110_ok (
+  both_of_true group111_ok (
+  both_of_true group112_ok (
+  both_of_true group113_ok (
+  both_of_true group114_ok (
+  both_of_true group115_ok (
+  both_of_true group116_ok (
+  both_of_true group117_ok (
+  both_of_true group118_ok (
+  both_of_true group119_ok (
+  both_of_true group120_ok (
+  both_of_true group121_ok (
+  both_of_true group122_ok (
+  both_of_true group123_ok (
+  both_of_true group124_ok (
+  both_of_true group125_ok (
+  both_of_true group126_ok (
+  both_of_true group127_ok (
+  both_of_true group128_ok (
+  both_of_true group129_ok (
+  both_of_true group130_ok (
+  both_of_true group131_ok (
+  both_of_true group132_ok (
+  both_of_true group133_ok (
+  both_of_true group134_ok (
+  both_of_true group135_ok (
+  both_of_true group136_ok (
+  both_of_true group137_ok (
+  both_of_true group138_ok (
+  both_of_true group139_ok (
+  both_of_true group140_ok (
+  both_of_true group141_ok (
+  both_of_true group142_ok (
+  both_of_true group143_ok (
+  both_of_true group144_ok (
+  both_of_true group145_ok (
+  both_of_true group146_ok (
+  both_of_true group147_ok (
+  both_of_true group148_ok (
+  both_of_true group149_ok (
+  both_of_true group150_ok (
+  both_of_true group151_ok (
+  both_of_true group152_ok (
+  both_of_true group153_ok (
+  both_of_true group154_ok (
+  both_of_true group155_ok (
+  both_of_true group156_ok (
+  both_of_true group157_ok (
+  both_of_true group158_ok (
+  both_of_true group159_ok (
+  both_of_true group160_ok (
+  both_of_true group161_ok (
+  both_of_true group162_ok (
+  both_of_true group163_ok (
+  both_of_true group164_ok (
+  both_of_true group165_ok (
+  both_of_true group166_ok (
+  both_of_true group167_ok (
+  both_of_true group168_ok (
+  both_of_true group169_ok (
+  both_of_true group170_ok (
+  both_of_true group171_ok (
+  both_of_true group172_ok (
+  both_of_true group173_ok (
+  both_of_true group174_ok (
+  both_of_true group175_ok (
+  both_of_true group176_ok (
+  both_of_true group177_ok (
+  both_of_true group178_ok (
+  both_of_true group179_ok (
+  both_of_true group180_ok (
+  both_of_true group181_ok (
+  both_of_true group182_ok (
+  both_of_true group183_ok (
+  both_of_true group184_ok (
+  both_of_true group185_ok (
+  both_of_true group186_ok (
+  both_of_true group187_ok (
+  both_of_true group188_ok (
+  both_of_true group189_ok (
+  both_of_true group190_ok (
+  both_of_true group191_ok (
+  both_of_true group192_ok (
+  both_of_true group193_ok (
+  Eq.refl true))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
+theorem row_count : Eq (count groups) 6197 := rfl
+end VegaCycleControls
+#print axioms VegaCycleControls.all_controls
+#print axioms VegaCycleControls.row_count
