@@ -69,9 +69,18 @@ theorem old_gap_row {P : Nat → Prop} (hP : ListTripleBridge.Unique P)
   have xm : x ∈ ([a,b,y] : List Nat) := p.mem_iff.mpr (.tail _ (.tail _ (.head _)))
   have ym : y ∈ ([c,e,x] : List Nat) := p.mem_iff.mp (.tail _ (.tail _ (.head _)))
   simp only [List.mem_cons,List.not_mem_nil,or_false] at xm ym
-  by_cases ax : a=x
-  · exact ⟨b, by omega⟩
-  · exact ⟨a, by omega⟩
+  rcases xm with ax | bx | bad
+  · refine ⟨b, Or.inl ⟨ax.symm,rfl⟩, ?_⟩
+    rcases ym with cy | ey | bad
+    · exact Or.inl ⟨cy.symm, by omega⟩
+    · exact Or.inr ⟨ey.symm, by omega⟩
+    · exact (different bad.symm).elim
+  · refine ⟨a, Or.inr ⟨bx.symm,rfl⟩, ?_⟩
+    rcases ym with cy | ey | bad
+    · exact Or.inl ⟨cy.symm, by omega⟩
+    · exact Or.inr ⟨ey.symm, by omega⟩
+    · exact (different bad.symm).elim
+  · exact (different bad).elim
 
 end Erdos41.PairRowCharges
 
