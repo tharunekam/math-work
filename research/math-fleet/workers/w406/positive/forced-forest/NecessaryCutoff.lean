@@ -59,7 +59,7 @@ theorem cutoffFromBudget {b c D z H e q : ℕ} {X : Finset ℕ}
   by_contra! small
   obtain ⟨_,_,_,_,_,_,_,_,budget⟩ := row
   have scaleLe : max 2097153 (min H (6*z-1)) ≤ max 2097153 (6*q-1) :=
-    max_le_max (by rfl) (le_trans (min_le_right H _) (by omega))
+    max_le_max le_rfl (le_trans (min_le_right H _) (by omega))
   have pos : (0:ℚ) < (max 2097153 (min H (6*z-1)):ℕ) := by
     exact_mod_cast (show 0 < max 2097153 (min H (6*z-1)) from
       lt_of_lt_of_le (by decide : 0 < 2097153) (le_max_left _ _))

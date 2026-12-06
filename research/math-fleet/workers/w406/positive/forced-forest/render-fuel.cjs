@@ -1,7 +1,7 @@
 "use strict";
 const fs=require("node:fs");
 
-function renderFuel(path) {
+function renderFuel(path, usePrimeModule=false) {
  const head=String.raw`import MathFleet.W406.NecessaryCutoff
 import MathFleet.W114.WitnessDerives
 
@@ -86,8 +86,8 @@ private theorem edgeAt {F : Family} {b c D z k j p : ℕ} {X U : Finset ℕ}
      "    have a"+a.q+" := ForcedPrice.horizonFree (k:="+a.k+") (j:="+a.j+") (q:="+a.q+") (U:="+fin(a.U)+")",
      "      row (by decide) (by decide) (by decide) (by decide +kernel) (le_trans small (by decide))",
      "      p"+a.q+" "+(a.j?"(Or.inl (by decide))":"(Or.inr ⟨"+a.U[0]+",by decide⟩)"));
-   lines.push("    norm_num [Finset.sum_insert,Finset.prod_insert] "+(cs.length?"at "+cs.map(a=>"a"+a.q).join(" ")+" ⊢":""),
-     "    <;> linarith only ["+["rn",...s.X.map(f=>"h"+f),...cs.map(a=>"a"+a.q)].join(",")+"]",
+   lines.push("    norm_num [Finset.sum_insert] "+(cs.length?"at "+cs.map(a=>"a"+a.q).join(" ")+" ⊢":""),
+     "      <;> linarith only ["+["rn",...s.X.map(f=>"h"+f),...cs.map(a=>"a"+a.q)].join(",")+"]",
      "  have cut : "+q+" < z := cutoffFromBudget row tail charge (by decide +kernel)",
      "  have out := edgeAt (k:="+k+") (j:="+j+") (p:="+y.b+") (U:="+U+") edges",
      "    (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)",
@@ -101,7 +101,7 @@ private theorem edgeAt {F : Family} {b c D z k j p : ℕ} {X U : Finset ℕ}
    blocks.push("private theorem lower"+i+" {l : ℕ} (w : Derives l "+args(s)+") : "+n+" ≤ l := by\n"+
        "  cases l with\n  | zero => exact False.elim w\n  | succ t => "+(n===1?"omega":"exact Nat.succ_le_succ (lower"+(i+1)+" (step"+i+" w))")+"\n");
  }
- return head+"\n"+proofPrimes+"\n\n"+blocks.join("\n")+
+ return (usePrimeModule?"import MathFleet.W406.PathPrimes\n":"")+head+"\n"+(usePrimeModule?"open MathFleet.W406.PathPrimes":proofPrimes)+"\n\n"+blocks.join("\n")+
    "\ntheorem minimumFuel {l : ℕ} (w : HasWitness l "+args(path[0].state)+") : "+path.length+" ≤ l :=\n"+
    "  lower0 (hasWitness_derives w)\n\nend MathFleet.W406.UnavoidableDepth\n";
 }
