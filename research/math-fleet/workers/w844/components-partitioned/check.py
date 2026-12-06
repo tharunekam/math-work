@@ -21,6 +21,11 @@ target_id = (
 )
 targets = ["reductions/" + target_id + ".lean"]
 targets += ["proofs/" + target_id + ".H" + str(part) + ".lean" for part in ((2, 1, 3, 4) if endpoint == 4 else (1, 2, 3, 4))]
+selected_target = os.environ.get("W844_SINGLE_TARGET")
+if selected_target:
+    if selected_target not in targets:
+        raise ValueError("Selected file is outside this endpoint's registered targets")
+    targets = [selected_target]
 environment = dict(os.environ)
 environment.setdefault("OMA_FC", (workspace / "formal").as_posix())
 checker_shell = environment.get("WORKER_BASH", "bash")
@@ -102,6 +107,7 @@ for index, target in enumerate(targets):
         "formal_conjectures": os.environ["FCPIN"],
         "mathlib": os.environ["MATHPIN"],
         "target": target,
+        "source_path": os.environ.get("W844_SOURCE_PATH", worker + "/" + target),
         "workflow_run": os.environ["GITHUB_RUN_ID"],
         "workflow_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
         "accepted": accepted,
@@ -119,4 +125,4 @@ for index, target in enumerate(targets):
     if index == 0 and not accepted:
         break
 
-sys.exit(0 if len(summary) == 5 and all(item["accepted"] and item["saved"] for item in summary) else 1)
+sys.exit(0 if len(summary) == len(targets) and all(item["accepted"] and item["saved"] for item in summary) else 1)
