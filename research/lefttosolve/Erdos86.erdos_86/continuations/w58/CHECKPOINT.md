@@ -503,3 +503,7 @@ Instead of a star inside each coordinate block, retain all root edges and orient
 ## Verified direct handoff for uninterrupted work
 
 Exclusive worker and verifier writes are released for the already designated active successor. The generation-6 registry is live through 05:27:38Z. The successor receipt records all current jobs, immutable input/stage SHAs, approved modules, exact outstanding mathematical obligations, and the unchanged 04:45:17Z hourly recovery. Two late ARM failures tested older sources already corrected and verified on Windows; their raw logs are preserved without redundant patches. No upstream submission: one unrestricted root sorry remains.
+
+## Uniform rooted edge and empty-square prices
+
+For every increasing radius the rooted local objective converges to the unrestricted limiting edge-density-minus-vacancy objective uniformly in all real prices. For every fixed radius and fixed nonnegative price, the balanced block construction still yields a strictly superhalf local price throughout a ball. The finite coupling bound, its price-uniform tails, and the distinction between compatible and arbitrary direction weights are in [rooted_price_transfer.md](rooted_price_transfer.md). The exact replay passed all 185,728 Q3 marked cases, 21 signed price comparisons and every Q8–Q12 lifted local-square check. A proof that one fixed price caps the unrestricted limit at one half remains open.
