@@ -63,7 +63,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -908,3 +908,120 @@ jobs:
             if git push origin HEAD:refs/heads/research/math-fleet/w406; then exit 0; fi
           done
           exit 1
+
+  joined_native:
+    if: contains(github.event.head_commit.message, '[joined-native]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 105
+    permissions:
+      contents: write
+    env:
+      SRC: research/math-fleet/workers/w406/positive
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          sparse-checkout: |
+            research/math-fleet/workers/w406/positive
+            research/math-fleet/workers/w406/zero/modules
+            research/math-fleet/workers/w406/zero/frontier/reflection
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 65636a5254d440b7e5af90fe02a3531c0cb5b653
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w114
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 529b1226143edebb9519ae4192e35a5803e28f88
+          path: archived
+          sparse-checkout: research/math-fleet/workers/w406/positive
+          persist-credentials: false
+      - name: Verify the source graph and stage both independent conditional proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cp -a evidence prepared
+          W406_REFLECTION=true python3 "work/$SRC/prepare.py" prepared 2>&1 | tee results/prepare.log
+          python3 "work/$SRC/integration/stage_registered.py" work archived evidence prepared native 2>&1 | tee results/stage.log
+          cp native/*-source-manifest.json results/
+          python3 "work/$SRC/integration/prepare_development.py" native evidence results/joined-source-request.json \
+            MathFleet.W406.PositiveForest MathFleet.W406.Repaired43.Transport
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ec29fba61b5d836a4e258fa08e5c201d185081fa
+          path: submission
+          fetch-depth: 2
+          sparse-checkout: |
+            tools
+            data
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned ARM Lean release and its matching Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 lake-manifest.json | sha256sum --check
+          archive="$RUNNER_TEMP/lean-4.33.1-linux_aarch64.tar.zst"
+          curl -fsSL --retry 3 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst -o "$archive"
+          printf '%s  %s\n' f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee ../results/lean-version.txt
+          grep -F "$LEAN" ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Run the original strict checker through the historical catalogue and corrected finish43
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w114/checker/run_development.py check "$GITHUB_WORKSPACE"
+          jq -e '.exit == 0 and ([.modules[].name] | (index("MathFleet.W406.PositiveForest") != null and index("MathFleet.W406.Repaired43.Transport") != null))' results/development-receipt.json
+      - name: Preserve the actual source staging and native verdict
+        if: always() && hashFiles('results/development-receipt.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, json, os, pathlib, subprocess
+          folder = pathlib.Path("results")
+          record = json.loads((folder / "development-receipt.json").read_text())
+          report = {"workflow_run": int(os.environ["GITHUB_RUN_ID"]), "attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+                    "source_commit": os.environ["GITHUB_SHA"], "development": record,
+                    "source_request": json.loads((folder / "joined-source-request.json").read_text()),
+                    "nonempty_logs": {f.name: f.read_text() for f in folder.glob("*.stdout") if f.stat().st_size and f.name.startswith(("module-", "axioms-"))},
+                    "nonempty_errors": {f.name: f.read_text() for f in folder.glob("*.stderr") if f.stat().st_size}}
+          data = base64.b64encode((json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode()).decode()
+          local = f"research/math-fleet/workers/w406/positive/integration/receipts/{report['workflow_run']}-{report['attempt']}-joined.json"
+          body = {"branch": "research/math-fleet/w406", "content": data,
+                  "message": f"Erdos1052-43: preserve actual original and repaired conditional kernel receipt {report['workflow_run']}"}
+          subprocess.run(["gh", "api", "--method", "PUT", f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{local}", "--input", "-"],
+                         input=json.dumps(body), text=True, check=True, stdout=subprocess.DEVNULL)
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-joined-conditional-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
