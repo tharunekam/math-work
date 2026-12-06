@@ -7,6 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tarfile
 import zipfile
 
 repo, output = (Path(s).resolve() for s in sys.argv[1:])
@@ -32,6 +33,10 @@ for label,number,expected in [
 original=(root/"chunk-verification/verified/linked-eight/original/eight.zip").read_bytes()
 assert digest(original)=="c1af887febfca8d32cc60ca603e06960e08c4feb303a0950d6fef28f45faa755"
 with zipfile.ZipFile(io.BytesIO(original)) as archive:
-    (output/"KernelBridge.olean").write_bytes(archive.read("formal/KernelBridge.olean"))
+    for name in ("KernelBridge","OriginalBridge"):
+        (output/(name+".olean")).write_bytes(archive.read("formal/"+name+".olean"))
+    packed=archive.read("evidence/link-evidence/linked-cut-objects.tar.xz")
+    with tarfile.open(fileobj=io.BytesIO(packed),mode="r:xz") as inner:
+        (output/"PureCut.olean").write_bytes(inner.extractfile("PureCut.olean").read())
 shutil.copyfile(repo/prefix/"EndpointGuards.lean",output/"EndpointGuards.lean")
 subprocess.run([sys.executable,str(root/"ap-only-eight/compile_module.py"),"EndpointGuards"],cwd=output,check=True)
