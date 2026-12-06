@@ -1,3 +1,7 @@
+## A sharp nine-dimensional rank-three bound, 09:18 UTC
+
+The [exceptional-coset argument](rank_three_components.md) reduces the dimension-independent upper bound on total rank-three surplus from 15/8 to 7/4. With one direction of density 3/4 the bound is 3/2, and with two it is 5/4. In the nine-cube the exact maximum with three private linear parity probes per direction is 1,472 edges. Its [independent replay](rank_three_components.json) checked all 4,608 faces of the explicit construction and 2,342,400 legal five-cube triples in the row-space argument. These are mathematical and computational results; their main upper bound has not been kernel-checked.
+
 ## Coordinate-face pattern laws and verification, 09:09 UTC
 
 The [soft-cell construction](smooth_coordinate_cells.md) preserves the global law of each tagged pattern on every coordinate face with at least L²(log L)^6 free coordinates, even with m/64 additional affine equations on its root. A sequence with persistent vacancy can retain that vacancy on all such faces. The [finite replay](smooth_coordinate_cells.json) includes 19,200 prototype changes in a square-free six-cube example.
