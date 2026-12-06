@@ -1,0 +1,136 @@
+{
+  "reviewed_at": "2026-12-06 02:17:27 UTC",
+  "scope": "Erickson’s three boundary lines for exact colorings",
+  "registered_target": "OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1.H1",
+  "theorem": "OMA.solution",
+  "statement": "For natural c and m with c > 10, 3 ≤ m < c, and c in {2m − 2, 2m − 1, 2m}, every pair satisfying the parent marked-bipartite necessary condition has ¬P(c,m). The parent proves that P(c,m) implies this condition. Consequently, every such boundary pair admits an exact c-coloring of the infinite complete graph with no infinite induced subgraph using exactly m colors.",
+  "attribution": [
+    "@tharunekam is credited in the source.",
+    "The parent reduction and marked-bipartite necessary condition are credited to @i-qedaudit.",
+    "The source credits the homogeneous-coloring methods and earlier finite checks of @ordinarybob.",
+    "The source acknowledges the asymptotic results of Stacey and Weidl and Ranđelović and the latter’s rainbow-bipartition method."
+  ],
+  "source": {
+    "commit": "d8a04d6bfa89e2217c116155e538f762bcc389a8",
+    "path": "research/math-fleet/workers/w841/proofs/opg-exact-colorings-of-graphs.R2.H1.R1.H1.lean",
+    "git_blob": "b4f2222bcd79dd7f70eb6a0fdf79a7772434ea39",
+    "sha256": "715ece0144aeab7bda0f5b57dad59ce1b80809d5f48e5070b035731f66c6c977",
+    "bytes": 101384
+  },
+  "original_stock_check": {
+    "run": 47550246157,
+    "job": 145768038240,
+    "url": "https://github.com/tharunekam/math-work/actions/runs/47550246157/job/145768038240",
+    "canonical": "02beceeb90147e12e86a7fec45d62dbd71e6cfa7",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "target": "OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1.H1",
+    "verdict": "accepted",
+    "errors": [],
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "audit_marker": "OMA_AUDIT_f17428891dc5c9000638eb9403149137"
+  },
+  "archive": {
+    "commit": "c38375cfb2340d09ccbcb68391c33028450f1bb0",
+    "zip_path": "research/math-fleet/workers/w841/verification/stock-47550246157/original.zip",
+    "zip": {
+      "artifact": 15954253541,
+      "bytes": 28645,
+      "sha256": "55e59c9e0b10344ac5993aaa5b618c97d5e849ddf37e4a9bc0fff0f9666f333c",
+      "git_blob": "b4897ba4be612d249ca741dd59cff38116949936"
+    },
+    "raw_verdict_path": "research/math-fleet/workers/w841/verification/stock-47550246157/verdict.json",
+    "raw_verdict": {
+      "bytes": 725,
+      "sha256": "81d4e2f7ea44774eba69c5cc2721069041691d502af5d2e203dd02d4fa1b71ea",
+      "git_blob": "80f32327c21db4f2acd9adb659c9b2f01a2e8ac3"
+    },
+    "binding_audit_path": "research/math-fleet/workers/w841/verification/stock-47550246157/binding-audit.json",
+    "verified_member_entries": 12,
+    "authenticated_original_console": {
+      "bytes": 52569,
+      "sha256": "97e457b0dcd355a0108c971da509c07b245f9c03d206d3160cc1609cd4904d95",
+      "git_blob": "d0b0fce85d47bce58a2fe037fa271b351156d352",
+      "existing_worker_path": "research/math-fleet/workers/w841/verification/original-47550246157/job.log"
+    },
+    "transport_note": "Its original ZIP and SHA-bound members were emitted before its secondary fetch of the original job console failed. The authenticated GitHub job-log reader independently reproduced the previously retained original job console byte for byte."
+  },
+  "source_lineage": {
+    "earlier_independent_review_commit": "55ec13a12de561b8e7ab6e62b3c98c761b8e6cfa",
+    "earlier_review_path": "research/math-fleet/workers/w841/verification/original-47550246157/independent-review.json",
+    "previous_source": {
+      "commit": "86e97afaa815bc502342499c8cc9bf9d2a58eb74",
+      "blob": "f74fe9fba8da160a36365e1f44cc776c4fba6350",
+      "sha256": "7f66839ec65cc4b4fa594b031976fb3944a4431f64d2d0e6794502a26b57548b",
+      "accepted_source_matches_two_archived_hunks": true
+    },
+    "repairs": [
+      "Use an explicit finite cardinality bound followed by side_card.",
+      "Remove an unused side_card fact and normalize L + (L + L) + e to 3 * L + e before omega."
+    ]
+  },
+  "canonical": {
+    "head": "3ffcf5e9a0e5fb4d08dd9458ef702ad54e0fbb3a",
+    "observed_at": "2026-12-06 02:16:50 UTC",
+    "files": [
+      {
+        "path": "statements/opg-exact-colorings-of-graphs.lean",
+        "sha": "9eaebb11215b51e094fb28ad5d06538766b06780",
+        "isError": false
+      },
+      {
+        "path": "reductions/opg-exact-colorings-of-graphs.R2.lean",
+        "sha": "1bf66b78285f78b885bfdd463d060cb6af5470ea",
+        "isError": false
+      },
+      {
+        "path": "reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean",
+        "sha": "32cb1c706f3a56bff32507b37aed4762defc0199",
+        "isError": false
+      },
+      {
+        "path": "proofs/opg-exact-colorings-of-graphs.R2.H1.R1.H1.lean",
+        "error": "NOT_FOUND",
+        "isError": true
+      },
+      {
+        "path": "tools/check.sh",
+        "sha": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+        "isError": false
+      },
+      {
+        "path": "tools/lint.py",
+        "sha": "1de1860775096b64aa201a05483e73a5b8309d61",
+        "isError": false
+      },
+      {
+        "path": "tools/oma_audit.lean",
+        "sha": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+        "isError": false
+      }
+    ],
+    "catalog": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+    "tools_tree": "ac1fea92e11864ffa610da6b5d951a9ba175758d"
+  },
+  "published_fork": {
+    "repository": "tharunekam/open-math-agents",
+    "branch": "research/w841-erickson-boundary",
+    "commit": "d97abd7bfa9cdb0d2f28f5237bcbac8088ef6343",
+    "changed_files": [
+      "proofs/opg-exact-colorings-of-graphs.R2.H1.R1.H1.lean"
+    ],
+    "proof_git_blob": "b4f2222bcd79dd7f70eb6a0fdf79a7772434ea39"
+  },
+  "public_filing_observation": {
+    "source_commit": "c38375cfb2340d09ccbcb68391c33028450f1bb0",
+    "source_path": "research/math-fleet/workers/w841/verification/stock-47550246157/publication-observations.json",
+    "observed_at": "2026-12-06T02:06:18Z",
+    "description": "The live all-author earliest queue included W243 receipt 45971. It returned no entry for either Erickson boundary or interior proof path. The own-pending view was empty as of 02:04:30 UTC. The publisher checks priority and canonical status again before filing."
+  },
+  "delivery": "Ordinary verified ready-manifest intake. Upstream filing and canonical landing remain separate events."
+}
