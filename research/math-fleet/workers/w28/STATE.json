@@ -3,7 +3,7 @@
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
   "run_id": "w28-interactive-20261205t1605z",
-  "updated_at": "2026-12-06T02:18:09Z",
+  "updated_at": "2026-12-06T02:46:37.065Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -73,10 +73,10 @@
   "merged": false,
   "operations_heartbeat": {
     "checkpoint": {
-      "commit": "8f0a1c4eef16851a0ed6586736210a4940e4572c",
+      "commit": "dcb1fcb1fd42eac8a3fd7780a95ad76a7a822f23",
       "path": "research/math-fleet/workers/w28/STATE.json"
     },
-    "expires_at": "2026-12-06T03:03:07Z",
+    "expires_at": "2026-12-06T03:50:43Z",
     "generation": 7,
     "opened_at": "2026-12-04T07:02:47Z",
     "phase": "work",
@@ -825,6 +825,19 @@
         "our_length": 10007,
         "filed_length": 21510,
         "if_this_proof_lands_shorter_criterion": true
+      },
+      "signed_priority": {
+        "observed_at": "2026-12-06T02:27:23Z",
+        "earliest_handle": "AndrewG179",
+        "receipt_25004": {
+          "state": "queued",
+          "manifest": "3341e448fcb7deb1da85ef8f"
+        },
+        "receipt_25618": {
+          "state": "queued",
+          "manifest": "fd34d1862d74e57243c657be"
+        },
+        "audit": "runs/20261205T2053Z-mo259626-short/public-filing-audit-47574146166.json"
       }
     },
     "native_auxiliary_run": {
@@ -922,7 +935,7 @@
     "native_auxiliary_retry": {
       "run": 47578720674,
       "head": "03105056671ca1766817c1d84efa40ffb3ee52e8",
-      "status": "queued",
+      "status": "completed_environment_incomplete",
       "revised_sources": [
         "RankCompanionLimitTilt.lean",
         "SharpSixReal.lean"
@@ -938,7 +951,11 @@
         "FiveSupportActual.lean",
         "RankCompanionLimitTilt.lean",
         "SharpSixReal.lean"
-      ]
+      ],
+      "completed": "2026-12-06T02:36:19Z",
+      "baseline": "Unrestricted clean native Mathlib import hit the driver's 240-second timeout before all seven candidate checks.",
+      "candidate_verdict_count": 0,
+      "receipt": "erdos50/receipts/native-47578720674/environment-failure.json"
     },
     "rank_linux_retry": {
       "run": 47578649809,
@@ -1175,6 +1192,13 @@
       "kind": "paper",
       "lean_checked": false,
       "original_root_solved": false
+    },
+    "primorial_tail": {
+      "note": "runs/20261205T1649Z-derivative-gauge/primorial-tail-decoder.md",
+      "exact_decoder_at_H_equals_b_primorial": true,
+      "greedy_prefixes": "For x in a fixed compact subinterval of (0,1), 1/P < phi(m)/m-x <=3/P with all primes >log log P and m<=P^(59/19+o(1)).",
+      "fine_completion_mass": "open",
+      "lean_checked": false
     }
   }
 }
