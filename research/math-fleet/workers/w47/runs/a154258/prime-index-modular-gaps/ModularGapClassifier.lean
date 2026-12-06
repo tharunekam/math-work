@@ -63,7 +63,7 @@ theorem odd_window {M A1 A2 A3 A4 B0 B1 B2 L U x y v r : ℤ} (hm : 0<M)
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha1.1, hb1.2, hwindow.2]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha1.2, hb1.1, hwindow.1]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha1.1, hb1.2, hwindow.1]
-      · first | left; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3] | right; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3]
+      · right; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha1.1, hb1.2, hwindow.1]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha1.1, hb1.1, hwindow.1]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha1.1, hb1.1, hwindow.1]
@@ -76,7 +76,7 @@ theorem odd_window {M A1 A2 A3 A4 B0 B1 B2 L U x y v r : ℤ} (hm : 0<M)
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha1.1, hb2.2, hwindow.2]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha1.2, hb2.1, hwindow.1]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha1.1, hb2.2, hwindow.1]
-      · first | left; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3] | right; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3]
+      · left; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha1.1, hb2.2, hwindow.1]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha1.1, hb2.1, hwindow.1]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha1.1, hb2.1, hwindow.1]
@@ -109,7 +109,7 @@ theorem odd_window {M A1 A2 A3 A4 B0 B1 B2 L U x y v r : ℤ} (hm : 0<M)
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha2.1, hb0.1, hwindow.1]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha2.1, hb0.1, hwindow.1]
     · rcases hs with hv|hv|hv|hv <;> rcases hc with hr|hr|hr
-      · first | left; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3] | right; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3]
+      · right; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha2.1, hb1.1, hwindow.2]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha2.2, hb1.2, hwindow.1]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha2.2, hb1.1, hwindow.1]
@@ -122,7 +122,7 @@ theorem odd_window {M A1 A2 A3 A4 B0 B1 B2 L U x y v r : ℤ} (hm : 0<M)
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha2.2, hb1.2, hwindow.2]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha2.1, hb1.1, hwindow.1]
     · rcases hs with hv|hv|hv|hv <;> rcases hc with hr|hr|hr
-      · first | left; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3] | right; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3]
+      · left; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha2.1, hb2.1, hwindow.2]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha2.2, hb2.2, hwindow.1]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha2.2, hb2.1, hwindow.1]
@@ -159,7 +159,7 @@ theorem odd_window {M A1 A2 A3 A4 B0 B1 B2 L U x y v r : ℤ} (hm : 0<M)
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha3.2, hb0.1, hwindow.2]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha3.1, hb0.2, hwindow.1]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha3.1, hb0.1, hwindow.1]
-      · first | left; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3] | right; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3]
+      · right; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha3.1, hb0.1, hwindow.1]
     · rcases hs with hv|hv|hv|hv <;> rcases hc with hr|hr|hr
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha3.2, hb1.2, hwindow.1]
@@ -202,7 +202,7 @@ theorem odd_window {M A1 A2 A3 A4 B0 B1 B2 L U x y v r : ℤ} (hm : 0<M)
       · exfalso; linarith only [hm, hax, hv, hr, ha3.1, hby.1, hwindow.1]
   · rcases hb with hby|hby|hby|hby
     · rcases hs with hv|hv|hv|hv <;> rcases hc with hr|hr|hr
-      · first | left; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3] | right; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3]
+      · left; linarith only [hax, hby, hv, hr, hm12, hl4, hl2, hu2, hu3]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha4.1, hb0.1, hwindow.2]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha4.2, hb0.2, hwindow.1]
       · exfalso; linarith only [hm, hax, hby, hv, hr, ha4.2, hb0.1, hwindow.1]
@@ -329,11 +329,11 @@ theorem even_window {M A1 A2 A3 A4 B0 B1 B2 L U x y r : ℤ} (hm : 0<M)
       · exfalso; linarith only [hm, hax, hby, hr, ha1.1, hb0.1, hwindow.2]
       · exfalso; linarith only [hm, hax, hby, hr, ha1.2, hb0.2, hwindow.1]
     · rcases hc with hr|hr|hr
-      · first | left; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1] | right; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1]
+      · right; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1]
       · exfalso; linarith only [hm, hax, hby, hr, ha1.1, hb1.1, hwindow.2]
       · exfalso; linarith only [hm, hax, hby, hr, ha1.2, hb1.2, hwindow.1]
     · rcases hc with hr|hr|hr
-      · first | left; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1] | right; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1]
+      · left; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1]
       · exfalso; linarith only [hm, hax, hby, hr, ha1.1, hb2.1, hwindow.2]
       · exfalso; linarith only [hm, hax, hby, hr, ha1.2, hb2.2, hwindow.1]
     · rcases hc with hr|hr|hr
@@ -359,7 +359,7 @@ theorem even_window {M A1 A2 A3 A4 B0 B1 B2 L U x y r : ℤ} (hm : 0<M)
       · exfalso; linarith only [hm, hax, hr, ha2.2, hby.2, hwindow.1]
   · rcases hb with hby|hby|hby|hby
     · rcases hc with hr|hr|hr
-      · first | left; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1] | right; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1]
+      · left; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1]
       · exfalso; linarith only [hm, hax, hby, hr, ha3.1, hb0.1, hwindow.2]
       · exfalso; linarith only [hm, hax, hby, hr, ha3.2, hb0.2, hwindow.1]
     · rcases hc with hr|hr|hr
@@ -398,11 +398,11 @@ theorem even_window {M A1 A2 A3 A4 B0 B1 B2 L U x y r : ℤ} (hm : 0<M)
       · exfalso; linarith only [hm, hax, hby, hr, ha2.1, hb0.2, hwindow.1]
     · rcases hc with hr|hr|hr
       · exfalso; linarith only [hm, hax, hby, hr, ha2.1, hb1.2, hwindow.1]
-      · first | left; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1] | right; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1]
+      · right; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1]
       · exfalso; linarith only [hm, hax, hby, hr, ha2.1, hb1.2, hwindow.1]
     · rcases hc with hr|hr|hr
       · exfalso; linarith only [hm, hax, hby, hr, ha2.1, hb2.2, hwindow.1]
-      · first | left; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1] | right; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1]
+      · left; linarith only [hax, hby, hr, hm12, hl1, hl3, hu1]
       · exfalso; linarith only [hm, hax, hby, hr, ha2.1, hb2.2, hwindow.1]
     · rcases hc with hr|hr|hr
       · exfalso; linarith only [hm, hax, hr, ha2.1, hby.2, hwindow.1]

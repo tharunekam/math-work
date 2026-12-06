@@ -11,7 +11,7 @@ def inside (M z lo hi : ℕ) : Prop := lo*M ≤ 10000*z ∧ 10000*z ≤ hi*M
 
 theorem consecutive_ratio (n : ℕ) : inside (fib (n+11)) (fib (n+10)) 6179 6182 := by
   induction n with
-  | zero => decide
+  | zero => unfold inside; decide
   | succ n ih =>
     obtain ⟨hl,hu⟩ := ih
     have hf : fib (n+12)=fib (n+10)+fib (n+11) := Nat.fib_add_two

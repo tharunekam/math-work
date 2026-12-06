@@ -14,7 +14,9 @@ theorem translate_zero (R : Type*) [CommRing R] (l : ℕ) (hz : (fib l : R) = 0)
   | n+2 => by
     have h := cast_fib_succ_succ R (l+n)
     change (fib (l+n+2):R) = (fib (l+1):R)*(fib (n+2):R)
-    rw [h, translate_zero R l hz n, translate_zero R l hz (n+1), cast_fib_succ_succ R n]
+    have next := translate_zero R l hz (n+1)
+    change (fib (l+n+1):R) = (fib (l+1):R)*(fib (n+1):R) at next
+    rw [h, translate_zero R l hz n, next, cast_fib_succ_succ R n]
     ring
 
 /-- Backward Fibonacci recurrence at a zero of the sequence. -/
