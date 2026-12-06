@@ -32,7 +32,7 @@ theorem far_weight {d m : ℕ} (hm : 0 < m) (x : BarySimplex d) {δ : ℝ} (hδ 
   rw [← div_div]
   apply (le_div_iff₀ (sq_pos_of_pos hδ)).2
   calc
-    (∑ w ∈ far, weight x w) * δ^2 = ∑ w ∈ far, weight x w * δ^2 := Finset.sum_mul
+    (∑ w ∈ far, weight x w) * δ^2 = ∑ w ∈ far, weight x w * δ^2 := Finset.sum_mul _ _ _
     _ ≤ ∑ w ∈ far, weight x w * err w :=
       Finset.sum_le_sum fun w hw => mul_le_mul_of_nonneg_left (hfar hw) (weight_nonneg x w)
     _ ≤ ∑ w : Fin m → Fin (d+1), weight x w * err w :=
