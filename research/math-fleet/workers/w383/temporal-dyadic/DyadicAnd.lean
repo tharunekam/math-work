@@ -101,8 +101,7 @@ theorem signed_half_block (x : Orbit) (initial : Seed x) (law : Law x)
       cases a : x r 0 <;> cases b : gate x k r 0 <;> decide
     change sum (fun i=>sign (x i 0)) (2^k+r)+sign (x (2^k+r) 0)=_
     rw [ih (by omega),weight]
-    change _=_+(_+_)
-    omega
+    exact Int.add_assoc _ _ _
 
 end Rule30DyadicAnd
 #print axioms Rule30DyadicAnd.cone

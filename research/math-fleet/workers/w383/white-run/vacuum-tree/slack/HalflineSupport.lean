@@ -8,7 +8,7 @@ def leftSeed (x : Nat→Int→Bool) := x 0 0=true ∧ ∀z, z<0 → x 0 z=false
 theorem left_edge (x : Nat→Int→Bool) (seed : leftSeed x) (law : RuleLaw x) (a : Nat) :
     x a (-(a:Int))=true ∧ ∀z, z< -(a:Int) → x a z=false := by
   induction a with
-  | zero => simpa using seed
+  | zero => simpa [leftSeed] using seed
   | succ a ih =>
     constructor
     · rw [law,ih.2 _ (by omega),ih.2 _ (by omega),show -((a+1:Nat):Int)+1= -(a:Int) by omega,ih.1]

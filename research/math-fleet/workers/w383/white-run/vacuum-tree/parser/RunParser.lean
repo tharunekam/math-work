@@ -82,7 +82,7 @@ def parity : List Token→Bool
   | []=>false
   | t::ts=>flip t ^^ parity ts
 
-private theorem xor_assoc (a b c : Bool) : (a ^^ b) ^^ c=a ^^ (b ^^ c) := by
+private theorem xor_assoc (a b c : Bool) : ((a ^^ b) ^^ c) = (a ^^ (b ^^ c)) := by
   cases a <;> cases b <;> cases c <;> rfl
 
 theorem parse (ts : List Token) (q b : Bool) :
