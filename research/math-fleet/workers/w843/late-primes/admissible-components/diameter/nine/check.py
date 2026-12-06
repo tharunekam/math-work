@@ -10,9 +10,14 @@ import re
 import shutil
 import subprocess
 import time
+import sys
 
-root = Path(__file__).resolve().parent
-component = root.parent.parent
+gap = int(sys.argv[1]) if len(sys.argv) == 2 else 9
+if gap not in (9, 10):
+    raise ValueError("expected a checked component with gap nine or ten")
+case = f"Case{gap}"
+component = Path(__file__).resolve().parents[2]
+root = component / "diameter" / {9: "nine", 10: "ten"}[gap]
 witness = component / "witness-rows"
 out = Path("sharp-results").resolve()
 out.mkdir()
@@ -37,7 +42,7 @@ for packet in spec["archives"]:
     with ZipFile(BytesIO(binary)) as z:
         if z.testzip() is not None: raise ValueError("CRC failure")
         original = json.loads(z.read("kernel.json"))
-        assert original["worker_commit"]==packet["commit"] and original["gap"]==9
+        assert original["worker_commit"]==packet["commit"] and original["gap"]==gap
         if "prerequisite" in original:
             assert original["prerequisite"]["artifact"]==spec["archives"][0]["artifact"]
             assert "timed out" in original["error"]
@@ -60,12 +65,23 @@ for packet in spec["archives"]:
         if packet==spec["archives"][0]:
             compiler=original["compiler_sha256"]
             version=original["lean_version"]
-assert {"Component","Case9Data","Case9Normalized"}<=set(receipts["restored"])
-assert {"Fleet687.Component.Case9.upper_in_normalized_period"}==set(receipts["restored"]["Case9Normalized"]["axioms"])
+partition = json.loads((component / "sliced/generated/manifest.json").read_bytes())
+partition = next(row for row in partition["cases"] if row["gap"] == gap)
+joins = json.loads((component / "joins" / f"case{gap}-modules.json").read_bytes())
+required = {part["module"]: set(part["declarations"]) for part in partition["parts"]}
+required.update({row["module"]: set(row["declarations"]) for row in joins
+                 if row["module"].startswith(case + "Join") or row["module"] == case + "Normalized"})
+for module, expected in required.items():
+    if module not in receipts["restored"] or set(receipts["restored"][module]["axioms"]) != expected:
+        raise ValueError("incomplete original leaf, join or normalized theorem: " + module)
+assert {"Component",case + "Data",case + "Normalized"} <= set(receipts["restored"])
+assert {f"Fleet687.Component.{case}.upper_in_normalized_period"} == set(receipts["restored"][case + "Normalized"]["axioms"])
+receipts["fully_audited_frontier_modules"] = len(partition["parts"])
+receipts["fully_audited_internal_modules"] = partition["internal_nodes"]
 loader_path=Path("native-loader/research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py").resolve()
 loader_spec=importlib.util.spec_from_file_location("native_loader",loader_path)
 loader=importlib.util.module_from_spec(loader_spec);loader_spec.loader.exec_module(loader)
-loader.TEMP=Path(os.environ["RUNNER_TEMP"])/"w843-sharp-nine-toolchain"
+loader.TEMP=Path(os.environ["RUNNER_TEMP"])/f"w843-sharp-{gap}-toolchain"
 loader.TEMP.mkdir()
 lean=loader.toolchain()
 actual_version=subprocess.check_output([str(lean),"--version"],text=True,encoding="utf-8").strip()
@@ -73,18 +89,18 @@ assert actual_version==version and digest(lean.read_bytes())==compiler
 receipts.update(lean_version=version,compiler_sha256=compiler)
 print("Restored",len(receipts["restored"]),"fully checked source/object records",flush=True)
 save()
-subprocess.run(["node",str(witness/"build.mjs"),str(component/"sliced/generated/case9/Case9.lean"),"9",str(witness/"manifest.json"),str(build)],check=True)
+subprocess.run(["node",str(witness/"build.mjs"),str(component / "sliced/generated" / f"case{gap}" / (case + ".lean")),str(gap),str(witness/"manifest.json"),str(build)],check=True)
 plan=json.loads((witness/"manifest.json").read_bytes())
-for name,src in [("Case9Upper",root/"Case9Upper.lean"),("WitnessRows",witness/"WitnessRows.lean"),("Case9Sharp",root/"Case9Sharp.lean")]:
+for name,src in [(case+"Upper",root/(case+"Upper.lean")),("WitnessRows",witness/"WitnessRows.lean"),(case+"Sharp",root/(case+"Sharp.lean"))]:
     shutil.copyfile(src,build/(name+".lean"))
 core = receipts["restored"]["Component"]["source_sha256"]
 assert core==plan["core"]
-decs={"Case9Upper":["Fleet687.Component.Case9.upper"],
+decs={case+"Upper":[f"Fleet687.Component.{case}.upper"],
       "WitnessRows":["Fleet687.Component.WitnessRows."+s for s in ["missingIndex","missingOfDivisor","avoidsOddOfRows"]]}
-decs.update({k:v["reports"] for k,v in plan["cases"]["9"]["modules"].items()})
-decs["Case9Sharp"]=["Fleet687.Component.Case9.sharpDiameter"]
-hashes={"Case9Upper":spec["upper_sha256"],"WitnessRows":plan["logic"],"Case9Sharp":spec["sharp_sha256"]}
-hashes.update({n:v["sha256"] for n,v in plan["cases"]["9"]["modules"].items()})
+decs.update({k:v["reports"] for k,v in plan["cases"][str(gap)]["modules"].items()})
+decs[case+"Sharp"]=[f"Fleet687.Component.{case}.sharpDiameter"]
+hashes={case+"Upper":spec["upper_sha256"],"WitnessRows":plan["logic"],case+"Sharp":spec["sharp_sha256"]}
+hashes.update({n:v["sha256"] for n,v in plan["cases"][str(gap)]["modules"].items()})
 for name,decls in decs.items():
     raw=(build/(name+".lean")).read_bytes()
     assert digest(raw)==hashes[name]

@@ -1,11 +1,17 @@
-name: W843 complete the sharp admissible diameter for walks with gap nine
+name: W843 complete the sharp admissible diameters from checked leaves and explicit witnesses
 on:
   push:
     branches: [research/math-fleet/w843]
     paths:
       - '.github/workflows/w843-sharp-nine.yml'
-      - 'research/math-fleet/workers/w843/late-primes/admissible-components/diameter/nine/**'
+      - 'research/math-fleet/workers/w843/late-primes/admissible-components/diameter/nine/check.py'
+      - 'research/math-fleet/workers/w843/late-primes/admissible-components/diameter/ten/**'
   workflow_dispatch:
+    inputs:
+      gap:
+        type: choice
+        default: "10"
+        options: ["9", "10"]
 permissions:
   contents: read
   actions: read
@@ -13,6 +19,8 @@ jobs:
   kernel:
     runs-on: windows-2022
     timeout-minutes: 175
+    env:
+      COMPONENT_GAP: ${{ github.event.inputs.gap || '10' }}
     steps:
       - name: Preserve exact source line endings
         shell: pwsh
@@ -34,11 +42,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python -X utf8 -I evidence/research/math-fleet/workers/w843/late-primes/admissible-components/diameter/nine/check.py
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/late-primes/admissible-components/diameter/nine/check.py $env:COMPONENT_GAP
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w843-exact-nine-${{ github.sha }}
+          name: w843-exact-component-${{ env.COMPONENT_GAP }}-${{ github.sha }}
           path: sharp-results/
           retention-days: 60
