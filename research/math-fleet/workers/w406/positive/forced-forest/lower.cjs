@@ -1,5 +1,5 @@
 "use strict";
-function lowerForest(reader,math,cap,emit=()=>{},external=null) {
+function lowerForest(reader,math,cap,emit=()=>{},external=null,packing=null) {
  const s={cap:typeof cap==="bigint"?String(cap):cap,reference_depth:0,visited:0,reachable:0,priced:0,terminal:0,forced_edges:0,certificates:0,all_successors_forced:0,max_depth:0,depth:{}};
  const limit=external?0:Math.floor(Math.sqrt(cap)),sieve=new Uint8Array(limit+1),small=[],tested=new Map();
  for(let n=2;n<=limit;n++){if(sieve[n])continue;small.push(n);for(let j=n*n;j<=limit;j+=n)sieve[j]=1}
@@ -34,7 +34,15 @@ function lowerForest(reader,math,cap,emit=()=>{},external=null) {
    const t=(6n*q-1n)>2097153n?6n*q-1n:2097153n;
    const twice=2n*math.K(st),right=(twice-BigInt(st.D))*t*v*S;
    const left=twice*(v*S+(m?8n:0n)*t*S+sum*t*v+t*v);
-   if(left<right)return null;
+   if(left<right){
+    if(!packing)return null;
+    const better=packing(n,[...by.values()],S);
+    if(!better)return null;
+    const adjusted=twice*(v*S+(m?8n:0n)*t*S+better.lower*t*v+t*v);
+    if(adjusted<right)return null;
+    return {q:String(q),mersenne:m?.[0]??null,margin:String(adjusted-right),
+      weight_den:String(better.den),charges:better.take.map(x=>({q:String(x.q),k:x.k,j:x.j,U:x.U.map(String),shares:String(x.shares)}))};
+   }
    return {q:String(q),mersenne:m?.[0]??null,margin:String(left-right),charges:picked.map(x=>({q:String(x.q),k:x.k,j:x.j,U:x.U.map(String)}))};
  }
  const root={level:45,b:47,c:1,D:"268435456",X:[13,19,31,43,47]},stack=[[root,null,true]];
