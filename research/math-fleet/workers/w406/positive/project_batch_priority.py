@@ -155,11 +155,11 @@ def work():
                 after = request(route)
                 observed["after_request"] = after["status"]
                 observed["request_error"] = type(error).__name__ + " " + str(error)
-                if after["status"] not in ("completed", "queued"):
+                if predecessor.get("same_scope", True) and after["status"] not in ("completed", "queued"):
                     result.update(disposition="PREDECESSOR_ACTIVE", finished=now())
                     OUTPUT.write_text(json.dumps(result, indent=2) + "\n")
                     return
-        elif previous["status"] != "completed":
+        elif previous["status"] != "completed" and predecessor.get("same_scope", True):
             result.update(disposition="PREDECESSOR_ACTIVE", finished=now())
             OUTPUT.write_text(json.dumps(result, indent=2) + "\n")
             return

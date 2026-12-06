@@ -449,7 +449,13 @@ jobs:
           exit 1
   priority:
     if: contains(github.event.head_commit.message, '[priority]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
-    runs-on: ubuntu-24.04-arm
+    runs-on: ${{ contains(github.event.head_commit.message, '[projection]') && 'windows-latest' || 'ubuntu-24.04-arm' }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
     timeout-minutes: ${{ contains(github.event.head_commit.message, '[projection]') && 15 || 150 }}
     permissions:
       contents: write
@@ -472,7 +478,9 @@ jobs:
           set -euo pipefail
           src=research/math-fleet/workers/w406/positive
           if [[ "$MODE" == projection ]]; then
-            python3 "$src/project_batch_priority.py" "$RUNNER_TEMP/priority/$MODE.json"
+            tmpdir="$RUNNER_TEMP"
+            if [[ "$RUNNER_OS" == Windows ]]; then tmpdir="$(cygpath -u "$RUNNER_TEMP")"; fi
+            python "$src/project_batch_priority.py" "$tmpdir/priority/$MODE.json"
           elif [[ "$MODE" == descendants ]]; then
             python3 "$src/audit_registered_children.py" "$RUNNER_TEMP/priority/$MODE.json"
           else
@@ -488,7 +496,9 @@ jobs:
           MODE: ${{ matrix.mode }}
         run: |
           set -euo pipefail
-          receipt="$RUNNER_TEMP/priority/$MODE.json"
+          tmpdir="$RUNNER_TEMP"
+          if [[ "$RUNNER_OS" == Windows ]]; then tmpdir="$(cygpath -u "$RUNNER_TEMP")"; fi
+          receipt="$tmpdir/priority/$MODE.json"
           dest="research/math-fleet/workers/w406/positive/receipts/priority-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$MODE.json"
           git config user.name 'math-fleet priority audit'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
