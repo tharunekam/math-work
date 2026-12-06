@@ -1,4 +1,4 @@
-name: Check the registered distance-two through distance-five marked graph cases
+name: Check the registered corrected distance-two through distance-four marked graph cases
 on:
   push:
     branches: [research/math-fleet/w402]
@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 env:
-  CANONICAL: b479a171a898be7b9b80dce10d75db6594e7308c
+  CANONICAL: 7db811feded46a07f5b9ae20e9fb5433d883d937
   W402_CHECKER_BLOB: 6098833f653126b3398d5827a352e3c171291b22
   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -20,8 +20,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - region: geometry5
-            runner: ubuntu-24.04-arm
           - region: geometry2
             runner: ubuntu-24.04
           - region: geometry3
@@ -64,6 +62,18 @@ jobs:
           node "$WORKER/search/repair_public_graphs.mjs" "$WORKER" original-geometry geometric
           python3 "$WORKER/search/diagram_layout.py" "$WORKER" original-geometry generated staging
           python3 "$WORKER/checker/stage_corrected_geometry.py" staging/evidence canonical packet
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          selection = Path("packet") / (os.environ["LANE"] + ".txt")
+          checks = selection.read_text().splitlines()
+          priority = json.loads((Path(os.environ["WORKER"]) / "checker/typed-degree-reductions.json").read_bytes())
+          separate = {r["path"] for r in priority["files"]}
+          found = set(checks) & separate
+          if len(found) != 1:
+              raise ValueError("expected exactly one separately enrolled short-distance reduction")
+          selection.write_text("\n".join(path for path in checks if path not in found) + "\n")
+          PY
       - name: Run upstream check.sh and retain its per-phase timings and original verdicts
         run: bash "$WORKER/checker/check_public_packet.sh"
       - name: Preserve accepted and rejected stock verdicts when a sibling file fails

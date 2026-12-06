@@ -34,6 +34,12 @@ for d in range(2,6):
                 for graph in ['K','G']:
                     assert block.count('Dyadic '+graph)==1
                     block=block.replace('Dyadic '+graph,'(∃ e : ℕ, 2 ≤ e ∧ cycleGraph (2^e) ⊑ '+graph+')')
+                for label in ('a', 'b'):
+                    old = f'      · exact (congrArg G.degree h{label}).trans (le_antisymm at{label.upper()} (floor {label}))'
+                    new = f'      · rw [h{label}]\n        exact Nat.le_antisymm at{label.upper()} (floor {label})'
+                    if block.count(old) != 1:
+                        raise ValueError('unexpected marked degree endpoint: ' + label)
+                    block = block.replace(old, new)
             near.append(block)
     registeredImport,extraImports=imports.split('\n',1)
     if d<=4:
