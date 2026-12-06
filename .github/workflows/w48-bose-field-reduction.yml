@@ -35,6 +35,13 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/DepthNineteenCatalogUpper.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/MixedSignedLedger.lean
       - research/lefttosolve/Erdos41.erdos_41/finite-packing/MixedSignedMask.lean
+      - research/lefttosolve/Erdos41.erdos_41/CollisionFreeInsertion.lean
+      - research/lefttosolve/Erdos41.erdos_41/FrontierBitset.lean
+      - research/lefttosolve/Erdos41.erdos_41/FrontierExactBitset.lean
+      - research/lefttosolve/Erdos41.erdos_41/FrontierInsertionIff.lean
+      - research/lefttosolve/Erdos41.erdos_41/DepthSixteen395Upper.lean
+      - research/lefttosolve/Erdos41.erdos_41/DepthSixteenEndpointStop.lean
+      - research/lefttosolve/Erdos41.erdos_41/RankSeventeenOptimumFace.lean
 permissions:
   contents: write
 concurrency:
@@ -69,7 +76,7 @@ jobs:
           root=Path.cwd()
           folder=root/'finite-packing'
           receipt={'source_commit':os.environ['GITHUB_SHA'],'lean_version':Path('/tmp/lean-version').read_text().strip(),'modules':[]}
-          for source in ('PrefixTransplant','SortedTripleMask','DepthSeventeenCatalogUpper','DepthEighteenCatalogUpper','DepthNineteenCatalogUpper','QuarticChartResultant','ProjectiveChartTraces','ListTripleBridge','CubicWindowPacking'):
+          for source in ('PrefixTransplant','SortedTripleMask','DepthSeventeenCatalogUpper','DepthEighteenCatalogUpper','DepthNineteenCatalogUpper','QuarticChartResultant','ProjectiveChartTraces','ListTripleBridge', 'CubicWindowPacking','CollisionFreeInsertion','FrontierBitset','FrontierExactBitset','FrontierInsertionIff','DepthSixteen395Upper','DepthSixteenEndpointStop','RankSeventeenOptimumFace'):
               shutil.copyfile(root/(source+'.lean'),folder/(source+'.lean'))
           dependencies={
               'PrefixTransplant': [], 'SortedTripleMask': ['PrefixTransplant'],
@@ -97,6 +104,13 @@ jobs:
               'BoseFieldMinors': ['BosePowerRemainder'],
               'BoseFourPointUniversalRoot': ['BoseFourPointIdentity'],
               'BoseFieldObstruction': ['BoseFieldMinors','BoseFourPointUniversalRoot']}
+          dependencies["CollisionFreeInsertion"]=["PrefixTransplant"]
+          dependencies["FrontierBitset"]=["PrefixTransplant"]
+          dependencies["FrontierExactBitset"]=["FrontierBitset"]
+          dependencies["FrontierInsertionIff"]=["CollisionFreeInsertion","FrontierExactBitset"]
+          dependencies["DepthSixteen395Upper"]=["SortedTripleMask"]
+          dependencies["DepthSixteenEndpointStop"]=["DepthSixteen395Upper","FrontierInsertionIff"]
+          dependencies["RankSeventeenOptimumFace"]=[]
           passed=set()
           for module, prerequisites in dependencies.items():
               missing=set(prerequisites)-passed
