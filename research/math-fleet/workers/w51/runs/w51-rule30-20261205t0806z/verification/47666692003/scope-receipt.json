@@ -1,0 +1,44 @@
+{
+  "status": "failed_stock_checker",
+  "run": 47666692003,
+  "job": 146136169068,
+  "source": "8e3559fb78e05b536acbeaf4f4ea00bd091e9c06",
+  "original_log_sha256": {
+    "bytes": 48637,
+    "sha256": "53ba1e33a7d62146e6583a0b3304c117323412784e30c700685ecbab476e818f"
+  },
+  "unrepaired_diagnostics": [
+    "W51ShortBlackRelease {\"caption\": \"\", \"data\": \"unsolved goals\\ncase succ.zero\\ns : Nat → Int → Bool\\nev : Evolves s\\nT : Nat\\nc : Int\\nw r : Nat\\nblack : ∀ (t : Nat), t < r → s (T + t) c = true\\nf : Nat → Bool := fun i => s T (c + ↑(i + 1))\\nx : Nat := pack f w 0\\ninside : x < 2 ^ w\\nt : Nat\\nih :\\n  ∀ (j : Nat),\\n    t ≤ r → t + j < w → (plane w t j).testBit (pack (fun i => s T (c + ↑(i + 1))) w 0) = s (T + t) (c + ↑(j + 1))\\ntime : t + 1 ≤ r\\nearly : t + 1 + 0 < w\\nv : Int := c + ↑(0 + 1)\\nrule : s (T + t + 1) (c + 1) = (s (T + t) (c + 1 - 1) ^^ (s (T + t) (c + 1) || s (T + t) (c + 1 + 1)))\\n⊢ (true ^^ (s (T + t) (c + ↑(0 + 1)) || s (T + t) (c + ↑(1 + 1)))) =\\n    (true ^^ (s (T + t) (c + 1) || s (T + t) (c + 1 + 1)))\", \"endPos\": {\"column\": 81, \"line\": 46}, \"fileName\": \"W51ShortBlackRelease.lean\", \"isSilent\": false, \"keepFullRange\": false, \"kind\": \"Tactic.unsolvedGoals\", \"pos\": {\"column\": 11, \"line\": 42}, \"severity\": \"error\"}",
+    "W51ShortBlackRelease {\"caption\": \"\", \"data\": \"Unknown identifier `j`\", \"endPos\": {\"column\": 30, \"line\": 72}, \"fileName\": \"W51ShortBlackRelease.lean\", \"isSilent\": false, \"keepFullRange\": false, \"kind\": \"lean.unknownIdentifier._namedError\", \"pos\": {\"column\": 29, \"line\": 72}, \"severity\": \"error\"}",
+    "W51ShortBlackRelease {\"caption\": \"\", \"data\": \"unsolved goals\\ncase nil\\nw r x : Nat\\nyes : false = true\\n⊢ ∃ j, j ∈ [] ∧ (exactMask w r j).testBit x = true\", \"endPos\": {\"column\": 52, \"line\": 86}, \"fileName\": \"W51ShortBlackRelease.lean\", \"isSilent\": false, \"keepFullRange\": false, \"kind\": \"Tactic.unsolvedGoals\", \"pos\": {\"column\": 8, \"line\": 86}, \"severity\": \"error\"}",
+    "W51InitialValuation {\"caption\": \"\", \"data\": \"Tactic `rewrite` failed: Did not find an occurrence of the pattern\\n  stripe b (j + 1 + 1)\\nin the target expression\\n  (fun x => stripe b) (t✝ + 1) (j + 1) =\\n    ((fun x => stripe b) t✝ (j + 2) ^^ ((fun x => stripe b) t✝ (j + 1) || (fun x => stripe b) t✝ j))\\n\\ncase right\\nb : Bool\\nt✝ j : Nat\\n⊢ (fun x => stripe b) (t✝ + 1) (j + 1) =\\n    ((fun x => stripe b) t✝ (j + 2) ^^ ((fun x => stripe b) t✝ (j + 1) || (fun x => stripe b) t✝ j))\", \"endPos\": {\"column\": 27, \"line\": 27}, \"fileName\": \"W51InitialValuation.lean\", \"isSilent\": false, \"keepFullRange\": false, \"kind\": \"[anonymous]\", \"pos\": {\"column\": 8, \"line\": 27}, \"severity\": \"error\"}",
+    "W51ForcedRanks {\"caption\": \"\", \"data\": \"unsolved goals\\ncase zero\\nw : Nat → Bool\\na : Nat\\nle : a ≤ 0\\nzero : a = 0\\n⊢ whites w 0 ≤ whites w 0\", \"endPos\": {\"column\": 13, \"line\": 18}, \"fileName\": \"W51ForcedRanks.lean\", \"isSilent\": false, \"keepFullRange\": false, \"kind\": \"Tactic.unsolvedGoals\", \"pos\": {\"column\": 9, \"line\": 16}, \"severity\": \"error\"}",
+    "W51ForcedRanks {\"caption\": \"\", \"data\": \"unsolved goals\\ncase pos\\nw : Nat → Bool\\na b : Nat\\nih : a ≤ b → whites w a ≤ whites w b\\nle : a ≤ b + 1\\ntop : a = b + 1\\n⊢ whites w (b + 1) ≤ whites w (b + 1)\", \"endPos\": {\"column\": 14, \"line\": 21}, \"fileName\": \"W51ForcedRanks.lean\", \"isSilent\": false, \"keepFullRange\": false, \"kind\": \"Tactic.unsolvedGoals\", \"pos\": {\"column\": 4, \"line\": 21}, \"severity\": \"error\"}",
+    "W51ForcedRanks {\"caption\": \"\", \"data\": \"Type mismatch: After simplification, term\\n  le\\n has type\\n  whites w t + 1 ≤ whites w K\\nbut is expected to have type\\n  whites w t < whites w K\", \"endPos\": {\"column\": 64, \"line\": 28}, \"fileName\": \"W51ForcedRanks.lean\", \"isSilent\": false, \"keepFullRange\": false, \"kind\": \"[anonymous]\", \"pos\": {\"column\": 2, \"line\": 28}, \"severity\": \"error\"}",
+    "W51EvenWallSound {\"caption\": \"\", \"data\": \"Invalid field notation: Type of\\n  if t % 2 = 0 then ?m.177 else ?m.178\\nis not known; cannot resolve field `testBit`\\n\\nHint: Consider replacing the field projection `.testBit` with a call to the function `Nat.testBit`.\", \"endPos\": {\"column\": 52, \"line\": 107}, \"fileName\": \"W51EvenWallSound.lean\", \"isSilent\": false, \"keepFullRange\": false, \"kind\": \"lean.invalidField._namedError\", \"pos\": {\"column\": 15, \"line\": 107}, \"severity\": \"error\"}"
+  ],
+  "passing_modules": [
+    "W51SevenHistory: 6/6 exports, exit 0, passed True",
+    "W51BlackWave: 5/5 exports, exit 0, passed True",
+    "W51BitParallel: 7/7 exports, exit 0, passed True",
+    "W51ForcedHalf: 6/6 exports, exit 0, passed True",
+    "W51ForcedTail: 4/4 exports, exit 0, passed True",
+    "W51IsolatedDriver: 3/3 exports, exit 0, passed True",
+    "W51ForcedPacked: 4/4 exports, exit 0, passed True",
+    "W51WhiteWallInteger: 3/3 exports, exit 0, passed True",
+    "W51DriverExtension: 5/5 exports, exit 0, passed True",
+    "W51ForcedPrefixes: 9/9 exports, exit 0, passed True",
+    "W51ForcedCompanion: 4/4 exports, exit 0, passed True",
+    "W51ForcedWordReduction: 4/4 exports, exit 0, passed True",
+    "W51WhiteWallBlocks: 3/3 exports, exit 0, passed True",
+    "W51EvenWallCheck: 2/2 exports, exit 0, passed True",
+    "W51EvenWall60Calibration: 3/3 exports, exit 0, passed True",
+    "W51EvenWall60Blocks: 2/2 exports, exit 0, passed True",
+    "Rule30Gap16Packed: 2/2 exports, exit 0, passed True",
+    "Rule30Gap16Sound: 2/2 exports, exit 0, passed True",
+    "Rule30Gap16Orbit: 2/2 exports, exit 0, passed True",
+    "Rule30Gap16Spacetime: 2/2 exports, exit 0, passed True",
+    "W51SevenCatalogue: 7/7 exports, exit 0, passed True"
+  ],
+  "repairs": "W51InitialValuation exposes the precise second successor and time-independent stripe in the local Rule 30 update. W51ForcedRanks normalizes the white count, then discharges the remaining comparison. W51EvenWallSound's type annotation was already repaired at fcb2bc46. This preserves the failed original receipt and makes no claim of acceptance of the repaired revision."
+}

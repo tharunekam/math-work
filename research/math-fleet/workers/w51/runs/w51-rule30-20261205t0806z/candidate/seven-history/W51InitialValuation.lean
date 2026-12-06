@@ -24,6 +24,7 @@ private theorem stationary (b : Bool) : Evolves (fun _ => !b) (fun _ => stripe b
   · intro _
     cases b <;> rfl
   · intro _ j
+    change stripe b (j+1)=xor (stripe b ((j+1)+1)) (stripe b (j+1) || stripe b j)
     rw [stripe_next b (j+1),stripe_next (!b) j,stripe_next b j]
     unfold stripe
     cases b <;> cases alternating j <;> rfl

@@ -25,7 +25,8 @@ private theorem mono (w : Nat → Bool) (a b : Nat) (le : a≤b) : whites w a≤
 private theorem rank_lt (w : Nat → Bool) (t K : Nat) (inside : t<K) (white : w t=false) :
     whites w t<whites w K := by
   have le := mono w (t+1) K (by omega)
-  simpa only [whites,white,Bool.false_eq_true,if_false] using le
+  simp only [whites,white,Bool.false_eq_true,if_false] at le
+  omega
 
 private theorem locates (w : Nat → Bool) (K i : Nat) (small : i<whites w K) :
     ∃ t, t<K ∧ w t=false ∧ whites w t=i := by
