@@ -4,7 +4,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 namespace Erdos132.RotationFrequencies
 
-open Finset Erdos132.GenericRotationSpectrum (signature signatures)
+open Finset
+open Erdos132.GenericRotationSpectrum (signature signatures)
 open scoped Classical ComplexConjugate BigOperators
 
 /-- The squared distances realized between bodies for the selected pairs
