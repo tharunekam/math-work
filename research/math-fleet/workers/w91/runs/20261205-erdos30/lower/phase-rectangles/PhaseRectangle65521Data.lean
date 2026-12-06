@@ -7,7 +7,8 @@ open W91.BosePhaseLaps W91.BosePhaseRectangles W91.CertifiedPhasePrimeRows
 
 set_option maxRecDepth 16000
 
-local instance : Fact (Nat.Prime 65521) := ⟨by decide⟩
+-- Use the proof-producing primality extension instead of reducing trial division by decide.
+local instance : Fact (Nat.Prime 65521) := ⟨by norm_num⟩
 
 abbrev F := ZMod 65521
 abbrev Q := QuadraticAlgebra F (-47816) 20617
