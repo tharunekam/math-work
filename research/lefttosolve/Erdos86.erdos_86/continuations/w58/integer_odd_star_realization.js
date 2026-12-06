@@ -175,4 +175,41 @@ function parityAbsorption() {
   return {arbitrary,compatible,coveredSlots,oddSlots,edgeLoads};
 }
 
-console.log(JSON.stringify({format:'integer-odd-star-realization-v1',localGrid:localGrid(),cube:actualCube(),parityAbsorption:parityAbsorption()},null,2));
+function editEntropy() {
+  const binom=(n,k)=>{let b=1;for(let j=1;j<=k;++j)b=b*(n-j+1)/j;return b;};
+  let volumeTests=0,exactExceptions=0,matchingTuples=0;
+  for(let d=1;d<=6;++d) for(let B=0;B<=9;++B) {
+    const dp=Array(B+1).fill(0);dp[0]=1;
+    let dist=dp;
+    for(let j=0;j<d;++j) {
+      const next=Array(B+1).fill(0);
+      for(let s=0;s<=B;++s) for(let a=-B+s;a<=B-s;++a) next[s+Math.abs(a)]+=dist[s];
+      dist=next;
+    }
+    check(dist.reduce((a,b)=>a+b,0)<=2**d*binom(d+B,d),'integer l1 volume bound');++volumeTests;
+  }
+  // Q2: count each physical residual once even if different slots realize it.
+  const odd=Array.from({length:16},(_,i)=>i).filter(i=>pop(i)%2===1);
+  for(let q=2;q<=8;q+=2) for(let k=0;k<=q;k+=2) {
+    const mid=(q-k)/2;
+    for(let code=0;code<(k+1)**4;++code) {
+      let word=code;const demand=[];
+      for(let e=0;e<4;++e){demand.push(mid+word%(k+1));word=Math.floor(word/(k+1));}
+      const slots=[];
+      for(let j=0;j<mid;++j) slots.push(1,14);
+      for(let j=0;j<k;++j) slots.push(demand.reduce((s,v,e)=>s|((j<v-mid?1:0)<<e),0));
+      check(slots.every((g,i)=>i>=q-k||odd.includes(g)),'ordinary exceptional slot prefix');
+      for(let e=0;e<4;++e)check(slots.reduce((s,g)=>s+((g>>e)&1),0)===demand[e],'unrestricted exceptional integer load');
+      ++exactExceptions;
+    }
+  }
+  // Matchings in Q2, with axes alternating on the cycle.
+  const match=[0,1,2,4,8,5,10];
+  for(const g of odd) for(const plus of match) for(const minus of match) {
+    const h=(g|plus)&(~minus)&15;
+    check(pop(h^g)<=pop(plus)+pop(minus),'matching edit charge');++matchingTuples;
+  }
+  return {volumeTests,exactExceptions,matchingTuples};
+}
+
+console.log(JSON.stringify({format:'integer-odd-star-realization-v1',localGrid:localGrid(),cube:actualCube(),parityAbsorption:parityAbsorption(),editEntropy:editEntropy()},null,2));
