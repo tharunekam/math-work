@@ -13,19 +13,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Enumerate the 200 normalized row pairs
         run: |
           set -euo pipefail
           node 'research/math-fleet/workers/w247/mo460505/point-transitive-cyclic-reduction/cyclic-plane-structure/marked-plane-search/verify.cjs' > marked-plane-census.json
           node - <<'JS'
+          const fs=require('node:fs'), assert=require('node:assert/strict');
+          const root='research/math-fleet/workers/w247/mo460505/point-transitive-cyclic-reduction/cyclic-plane-structure/marked-plane-search';
           const r=require('./marked-plane-census.json').rows;
+          const files=fs.readdirSync(root+'/receipts').filter(n=>/^pairs-\d{3}-\d{3}\.json$/.test(n)).sort();
+          assert.equal(files.length,40);
+          assert.deepEqual(r,files.flatMap(n=>JSON.parse(fs.readFileSync(root+'/receipts/'+n,'utf8'))));
           if(r.length!==200)throw Error('incomplete census');
           for(const k of ['reps','baselive','G','SS','tests','vis','closed','shortok','bareFull']) console.log(k,r.reduce((a,b)=>a+b[k],0));
           console.log('cutoffs',r.reduce((a,b)=>a+b.cuts.length,0));
           console.log('surviving witnesses',r.reduce((a,b)=>a+b.witnesses.length,0));
           JS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: marked-plane-census
           path: marked-plane-census.json
