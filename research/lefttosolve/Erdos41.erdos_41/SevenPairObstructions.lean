@@ -31,7 +31,7 @@ private theorem list_support {Q : Nat → Prop} {a b c : Nat} (ha : Q a) (hb : Q
   simp only [List.mem_cons,List.not_mem_nil,or_false] at hz
   rcases hz with rfl|rfl|rfl <;> assumption
 
-private theorem collide {Q : Nat → Prop} (B : B3 Q) (a b c d e f : Nat)
+theorem collide {Q : Nat → Prop} (B : B3 Q) (a b c d e f : Nat)
     (ha : Q a) (hb : Q b) (hc : Q c) (hd : Q d) (he : Q e) (hf : Q f)
     (ad : a≠d) (ae : a≠e) (af : a≠f) (eq : a+b+c=d+e+f) : False := by
   have p := B [a,b,c] [d,e,f] (list_support ha hb hc) (list_support hd he hf) rfl rfl (by
