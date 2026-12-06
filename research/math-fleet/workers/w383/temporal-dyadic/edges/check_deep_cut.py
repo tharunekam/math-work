@@ -9,6 +9,7 @@ ap.add_argument("directory",type=Path)
 ap.add_argument("names",type=Path)
 ap.add_argument("--lean",default="lean")
 ap.add_argument("--until",type=int)
+ap.add_argument("--resource-retries",type=int,default=3)
 args=ap.parse_args()
 out=args.directory.resolve()
 names=json.loads(args.names.read_text())
@@ -23,10 +24,17 @@ for i,name in enumerate(names):
             continue
     cmd=[args.lean,"-j1","-M1200","-DwarningAsError=true","-o",olean.name,source.name]
     start=time.monotonic()
-    p=subprocess.run(cmd,cwd=out,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    attempts=[]
+    for trial in range(args.resource_retries+1):
+        begin=time.monotonic()
+        p=subprocess.run(cmd,cwd=out,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        attempts.append({"exit":p.returncode,"seconds":round(time.monotonic()-begin,3)})
+        if p.returncode!=-9 or trial==args.resource_retries: break
+        print(name,"resource kill; retry",trial+1,flush=True)
+        time.sleep(min(12,2*(trial+1)))
     diag=p.stdout.decode(errors="replace")
     row={"file":source.name,"source_sha256":sha(source),"command":cmd,"exit":p.returncode,
-         "wall_seconds":round(time.monotonic()-start,3),"stdout":diag}
+         "wall_seconds":round(time.monotonic()-start,3),"attempts":attempts,"stdout":diag}
     if not p.returncode:
         row["olean_sha256"]=sha(olean)
         assert "warning:" not in diag and "error:" not in diag, row

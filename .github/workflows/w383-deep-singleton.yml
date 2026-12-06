@@ -10,6 +10,9 @@ on:
       - 'research/math-fleet/workers/w383/temporal-dyadic/edges/generate_deep_cut.py'
       - 'research/math-fleet/workers/w383/temporal-dyadic/edges/check_deep_cut.py'
   workflow_dispatch:
+concurrency:
+  group: w383-full-singleton-kernel
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -23,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            research/math-fleet/workers/w383/temporal-dyadic/edges
+            research/math-fleet/workers/w383/temporal-dyadic
             research/math-fleet/workers/w383/left-edge/rowland-realization
             research/math-fleet/workers/w383/white-run
       - name: Install and check the canonical Lean release
@@ -42,14 +45,15 @@ jobs:
         run: |
           set -euo pipefail
           cp "$WORKER/temporal-dyadic/edges/DeepRun.lean" "$WORKER/white-run/PackedOrbit.lean" "$WORKER/left-edge/rowland-realization/LeftSeed.lean" results/
-          for i in PairFlux FluxCore Flux16 BoundedPairFlux ConcreteStrips ParityDegree SeedFluxLeft ActualSilentLeft; do
+          for i in PairFlux FluxCore Flux16 BoundedPairFlux ConcreteStrips ParityDegree SeedFluxBasics SeedFluxLeft ActualSilentLeft EdgeForcing InteriorCenter NewtonFrontier NewtonMasks NewtonOrbit NewtonPhysical ActualSilentRight; do
             cp "$WORKER/temporal-dyadic/edges/$i.lean" results/
           done
+          cp "$WORKER/temporal-dyadic/DyadicAnd.lean" results/
           printenv GITHUB_SHA > results/worker-commit
-          python -I "$WORKER/temporal-dyadic/edges/generate_deep_cut.py" results --chunk 512 > results/steps.json
+          python -I "$WORKER/temporal-dyadic/edges/generate_deep_cut.py" results --chunk 1024 > results/steps.json
           cd results
           export LEAN_PATH="$PWD"
-          for i in DeepRun PackedOrbit LeftSeed PairFlux FluxCore Flux16 BoundedPairFlux ConcreteStrips ParityDegree; do
+          for i in DeepRun PackedOrbit LeftSeed PairFlux FluxCore Flux16 BoundedPairFlux ConcreteStrips ParityDegree SeedFluxBasics SeedFluxLeft DyadicAnd EdgeForcing InteriorCenter NewtonFrontier NewtonMasks NewtonOrbit NewtonPhysical ActualSilentRight; do
             lean -j1 -DwarningAsError=true -o "$i.olean" "$i.lean" 2>&1 | tee "$i.log"
           done
       - name: Kernel-replay 71,609 singleton updates, exact return and all relative-to-absolute samples
@@ -57,7 +61,6 @@ jobs:
           set -euo pipefail
           export LEAN_PATH="$PWD/results"
           python -I "$WORKER/temporal-dyadic/edges/check_deep_cut.py" results results/steps.json
-          (cd results && lean -j1 -DwarningAsError=true -o SeedFluxLeft.olean SeedFluxLeft.lean) 2>&1 | tee results/SeedFluxLeft.log
           (cd results && lean -j1 -DwarningAsError=true -o ActualSilentLeft.olean ActualSilentLeft.lean) 2>&1 | tee results/ActualSilentLeft.log
           grep -F Rule30SeedFlux.actual_left results/ActualSilentLeft.log
           python - <<'PY'

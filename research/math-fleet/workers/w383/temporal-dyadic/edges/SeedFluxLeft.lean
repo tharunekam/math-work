@@ -1,35 +1,25 @@
+prelude
 import ConcreteStrips
-import LeftSeed
+import SeedFluxBasics
 
 namespace Rule30SeedFlux
 open Rule30LeftSeed
 open Rule30Packed (read)
 
-def col (j n : Nat) :=
-  physical 1 (71609+n) ((j:Int)-1-((71609+n:Nat):Int))
-
+def col (j n : Nat) := bit 1 (71609+n) ((j:Int)-1)
 def rel (s : Nat) := (s+7)%16
 def settled (j s : Nat) := col j (rel s)
 
 private theorem row_eq (row : Nat) (reach : run 53562 1 71609=row)
     (j n : Nat) (hj : j≤53562) :
-    col j n=read (run 53562 row n) ((j:Int)-1) := by
-  unfold col physical
-  rw [show (j:Int)-1-((71609+n:Nat):Int)+((71609+n:Nat):Int)=(j:Int)-1 by omega,
-    ←exact_prefix 53562 1 (71609+n) ((j:Int)-1) (by omega),run_add,reach]
+    col j n=read (run 53562 row n) ((j:Int)-1) :=
+  bit_row 53562 1 71609 row n reach _ (by omega)
 
 private theorem cotick (j n : Nat) :
     col (j+2) (n+1)=(col j n ^^ (col (j+1) n || col (j+2) n)) := by
-  let a := 71609+n
-  let z := ((j+2:Nat):Int)-1-((a+1:Nat):Int)
-  change physical 1 (a+1) z =
-    (physical 1 a ((j:Int)-1-(a:Int)) ^^
-    (physical 1 a (((j+1:Nat):Int)-1-(a:Int)) || physical 1 a (((j+2:Nat):Int)-1-(a:Int))))
-  rw [physical_rule]
-  have l := congrArg (physical 1 a) (show z-1=(j:Int)-1-(a:Int) by dsimp [z]; omega)
-  have m := congrArg (physical 1 a) (show z=((j+1:Nat):Int)-1-(a:Int) by dsimp [z]; omega)
-  have r := congrArg (physical 1 a) (show z+1=((j+2:Nat):Int)-1-(a:Int) by dsimp [z]; omega)
-  rw [l,m,r]
+  unfold col
+  rw [show 71609+(n+1)=71609+n+1 by omega,bit_tick,show ((j+2:Nat):Int)-1-2=(j:Int)-1 by omega,
+    show ((j+2:Nat):Int)-1-1=((j+1:Nat):Int)-1 by omega]
 
 private theorem wt : ∀ s : Fin 16, (65535:Nat).testBit s.val=true := by decide +kernel
 
@@ -65,13 +55,11 @@ theorem left (row : Nat) (reach : run 53562 1 71609=row)
     change (run 53562 row (rel s)).testBit 0=(65535:Nat).testBit (s%16)
     exact one.trans all.symm
   · funext s
-    change physical 1 (71609+rel s) ((53450:Int)-((71609+rel s:Nat):Int))=_
-    change physical 1 (71609+rel s) ((53450:Int)-((71609+rel s:Nat):Int))=(52512:Nat).testBit (s%16)
-    rw [inner0,show (71609+rel s)%16=s%16 by unfold rel; omega]
+    change bit 1 (71609+rel s) 53450=(52512:Nat).testBit (s%16)
+    rw [←physical_bit,inner0,show (71609+rel s)%16=s%16 by unfold rel; omega]
   · funext s
-    change physical 1 (71609+rel s) ((53451:Int)-((71609+rel s:Nat):Int))=_
-    change physical 1 (71609+rel s) ((53451:Int)-((71609+rel s:Nat):Int))=(27638:Nat).testBit (s%16)
-    rw [inner1,show (71609+rel s)%16=s%16 by unfold rel; omega]
+    change bit 1 (71609+rel s) 53451=(27638:Nat).testBit (s%16)
+    rw [←physical_bit,inner1,show (71609+rel s)%16=s%16 by unfold rel; omega]
 
 end Rule30SeedFlux
 #print axioms Rule30SeedFlux.left

@@ -83,10 +83,10 @@ theorem true_{j} (n : Nat) :
     rw [true_row]; exact loop
   have smp : ∀ i : Fin 16, (run {WIDTH} (run {WIDTH} 1 {START}) i.val).testBit {j} =
       ({word}:Nat).testBit i.val := by rw [true_row]; exact sample{j}
-  rw [repeat_trace_after {WIDTH} 1 {j} {START} 16 {word} (by decide) (by decide) cyc smp n]
+  have actual := repeat_trace_after {WIDTH} 1 {j} {START} 16 {word} (by decide) (by decide) cyc smp n
   have h:=align{j} ⟨n%16,Nat.mod_lt n (by decide)⟩
   have fix : ({START}+(n%16))%16=({START}+n)%16 := by omega
-  exact h.trans (congrArg (({absolute}:Nat).testBit) fix)
+  exact actual.trans (h.trans (congrArg (({absolute}:Nat).testBit) fix))
 
 """
     header+="end Rule30DeepCut\n#print axioms Rule30DeepCut.true_53450\n#print axioms Rule30DeepCut.true_53451\n"
