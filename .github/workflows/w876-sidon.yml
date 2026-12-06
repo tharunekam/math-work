@@ -1,0 +1,173 @@
+name: Check W876 valuation separation lemmas
+
+on:
+  push:
+    branches: [research/math-fleet/w876]
+    paths:
+      - .github/workflows/w876-sidon.yml
+      - research/math-fleet/workers/w876/ValuationSeparation.lean
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CANONICAL: 6844f13ce295ce0210b95de1690eb3bfbbe6f859
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      SOURCE: research/math-fleet/workers/w876/ValuationSeparation.lean
+      THEOREMS: |
+        SidonPacking.card_le_two_pow_of_separating_bits
+        SidonPacking.card_le_two_pow_of_first_difference
+        SidonPacking.prod_card_le_two_pow_of_disjoint_bits
+        SidonPacking.testBit_ne_of_exact_pow_dvd
+        SidonPacking.card_le_two_pow_of_difference_valuations
+    steps:
+      - name: Check out the worker commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w876
+
+      - name: Check out the canonical problem catalog
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /data/catalog.json
+          persist-credentials: false
+
+      - name: Check out the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Install the catalog toolchain and cache the module imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -er '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
+          test "$(git -C evidence hash-object "$SOURCE")" = "$(git -C evidence rev-parse "HEAD:$SOURCE")"
+          cp "evidence/$SOURCE" results/ValuationSeparation.lean
+          test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          test "$(jq -er '.packages[] | select(.name == "mathlib") | .rev' formal/lake-manifest.json)" = "$MATHLIB"
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | sha256sum --check
+          release="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --silent --show-error --retry 3 --retry-all-errors \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output "$release"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$release" | sha256sum --check
+          tar --zstd -xf "$release" -C "$RUNNER_TEMP"
+          rm "$release"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee results/lean-version.txt
+          grep -F "$LEAN_REV" results/lean-version.txt
+          mapfile -t imports < <(awk '$1 == "import" { for (i=2; i<=NF && $i !~ /^--/; i++) if ($i ~ /^Mathlib(\.[[:alnum:]_]+)*$/) print $i }' "evidence/$SOURCE" | sort -u)
+          cd formal
+          lake exe cache get "${imports[@]}"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Compile the source and audit each theorem
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          import tempfile
+          from pathlib import Path
+
+          env = os.environ
+          out = Path(env["GITHUB_WORKSPACE"]) / "results"
+          work = Path(tempfile.mkdtemp(dir=env["RUNNER_TEMP"]))
+          src = work / "ValuationSeparation.lean"
+          src.write_bytes((out / src.name).read_bytes())
+          os.environ["LEAN_PATH"] = str(work) + os.pathsep + env.get("LEAN_PATH", "")
+          declarations = env["THEOREMS"].split()
+          review = work / "Review.lean"
+          review.write_text("import ValuationSeparation\n" + "".join(f"#print axioms {d}\n" for d in declarations))
+          (out / review.name).write_bytes(review.read_bytes())
+          receipt = {
+              "scope": "standalone research lemmas for Erdős 1191(ii)",
+              "result": "failed",
+              "repository": env["GITHUB_REPOSITORY"],
+              "worker_commit": env["GITHUB_SHA"],
+              "catalog_commit": env["CANONICAL"],
+              "formal_conjectures_commit": env["FORMAL"],
+              "mathlib_commit": env["MATHLIB"],
+              "lean_version": (out / "lean-version.txt").read_text().strip(),
+              "source": env["SOURCE"],
+              "source_sha256": hashlib.sha256(src.read_bytes()).hexdigest(),
+              "run_id": env["GITHUB_RUN_ID"],
+              "run_attempt": env["GITHUB_RUN_ATTEMPT"],
+              "commands": [],
+              "axioms": {},
+          }
+
+          def run_lean(label, *args):
+              argv = ["lean", "-j1", "-DwarningAsError=true", "--root=" + str(work), *map(str, args)]
+              result = subprocess.run(argv, capture_output=True)
+              for stream in ("stdout", "stderr"):
+                  data = getattr(result, stream)
+                  (out / f"{label}.{stream}").write_bytes(data)
+                  if data:
+                      print(data.decode(errors="replace"), end="")
+              receipt["commands"].append({"argv": argv, "exit_status": result.returncode,
+                                          "stdout": f"{label}.stdout", "stderr": f"{label}.stderr"})
+              result.check_returncode()
+              return result.stdout.decode() + result.stderr.decode()
+
+          try:
+              run_lean("compile", "-o", work / "ValuationSeparation.olean", src)
+              output = run_lean("axioms", review)
+              reports = re.split(r"(?m)(?=^'[^'\n]+' (?:depends on axioms:|does not depend on any axioms))", output)
+              if reports[0].strip() or len(reports) != len(declarations) + 1:
+                  raise ValueError("Incomplete axiom audit")
+              for name, report in zip(declarations, reports[1:], strict=True):
+                  message = " ".join(report.split())
+                  if message == f"'{name}' does not depend on any axioms":
+                      axioms = []
+                  else:
+                      match = re.fullmatch(re.escape(f"'{name}' depends on axioms: ") + r"\[([^\]]*)\]", message)
+                      if not match:
+                          raise ValueError(f"Unexpected audit output for {name}: {message}")
+                      axioms = [x.strip() for x in match[1].split(",") if x.strip()]
+                  receipt["axioms"][name] = axioms
+                  if set(axioms) - {"propext", "Classical.choice", "Quot.sound"}:
+                      raise ValueError(f"Unexpected axiom for {name}: {axioms}")
+              receipt["result"] = "standalone_lemmas_verified"
+          finally:
+              (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+
+      - name: Preserve the module, logs and receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w876-valuation-separation-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: warn
