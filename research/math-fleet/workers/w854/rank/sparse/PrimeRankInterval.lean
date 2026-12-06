@@ -8,7 +8,6 @@ open Finset
 theorem interval_le_sieve {k a b : ℕ} (hk : 3 ≤ k) (hka : k ≤ a) (hab : a ≤ b) :
     Nat.primeCounting' b + H2SegT.Fc k (a / 2) ≤
       Nat.primeCounting' a + H2SegT.Fc k (b / 2) := by
-  classical
   let S (n : ℕ) := (Finset.Icc 1 (n-1)).filter (fun x => ∀ d < k, 2 ≤ d → ¬d ∣ x)
   have memS {n x : ℕ} : x ∈ S n ↔
       (1 ≤ x ∧ x ≤ n-1) ∧ (∀ d < k, 2 ≤ d → ¬d ∣ x) := by
