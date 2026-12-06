@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w872]
     paths:
       - .github/workflows/w872-development.yml
+      - research/math-fleet/workers/w872/checker/archive_development.py
       - research/math-fleet/workers/w872/checker/development-request.json
       - research/math-fleet/workers/w872/lean/**
 permissions:
@@ -16,6 +17,8 @@ jobs:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w872'
     runs-on: ubuntu-24.04
     timeout-minutes: 100
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
     env:
       FORMAL_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
@@ -106,9 +109,34 @@ jobs:
           find . -type f ! -name artifact.sha256 -print0 | sort -z | xargs -0 -r sha256sum > artifact.sha256
       - name: Preserve Lean sources, diagnostics, and development receipt
         if: always()
+        id: upload
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w872-development-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
           retention-days: 30
+
+  archive:
+    needs: check
+    if: needs.check.result == 'success' && github.event_name == 'push' && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w872'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w872/checker/archive_development.py
+            /research/math-fleet/workers/w872/checker/development-request.json
+            /research/math-fleet/workers/w34/checker/check_development.py
+      - name: Verify and archive the successful run's original artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          W872_ARTIFACT_ID: ${{ needs.check.outputs.artifact_id }}
+        run: python3 -I research/math-fleet/workers/w872/checker/archive_development.py
