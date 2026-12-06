@@ -33,7 +33,7 @@ theorem common_integer_multiple {I : Type*} [Fintype I]
   rw [eq]
   exact ik.mul (hm i)
 
-def sq {V : Type*} (P : V → Fin 2 → ℝ) (i j : V) : ℝ :=
+noncomputable def sq {V : Type*} (P : V → Fin 2 → ℝ) (i j : V) : ℝ :=
   (P i 0 - P j 0)^2 + (P i 1 - P j 1)^2
 
 theorem scale_sq {V : Type*} (P : V → Fin 2 → ℝ) (c : ℝ) (i j : V) :
