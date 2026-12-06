@@ -118,7 +118,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -I -X utf8 "evidence/$HELPERS/publish_receipt_blob.py" "results/registered/helper-receipt.json"
       - name: Upload the registered proof diagnostics before research checks
-        if: always()
+        if: always() && steps.registered.outcome != 'skipped'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w390-windows-registered-${{ github.sha }}-${{ github.run_attempt }}-${{ steps.registered_receipt.outputs.blob_oid || 'unpublished' }}
@@ -144,7 +144,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -I -X utf8 "evidence/$HELPERS/publish_receipt_blob.py" "results/check/helper-receipt.json"
       - name: Upload exact per-module receipts
-        if: always()
+        if: always() && steps.original.outcome != 'skipped'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w390-windows-modules-${{ github.sha }}-${{ github.run_attempt }}-${{ steps.all_receipt.outputs.blob_oid || 'unpublished' }}

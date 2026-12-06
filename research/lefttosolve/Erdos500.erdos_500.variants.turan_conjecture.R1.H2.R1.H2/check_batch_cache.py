@@ -148,12 +148,12 @@ class CacheTests(unittest.TestCase):
         replace = Path.replace
 
         def fail_replace(path, target):
-            if path == temporary:
+            if path.samefile(temporary) and Path(target).samefile(self.cache_path):
                 raise OSError("fixture: cache replace interrupted")
             return replace(path, target)
 
         with patch.object(Path, "replace", new=fail_replace):
-            with self.assertRaises(OSError):
+            with self.assertRaisesRegex(OSError, "fixture: cache replace interrupted"):
                 self.run_pass(NEW)
         self.assertFalse(self.last_result.exists())
         self.assertEqual(self.cache_path.read_bytes(), previous)

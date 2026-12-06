@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "repository": "tharunekam/math-work",
+  "workflow": "Verify W390 registered proof and research lemmas on native Windows",
+  "run_id": 47594141635,
+  "run_attempt": 1,
+  "job_id": 145913176760,
+  "head_sha": "b6aea57ac15c5f0c2db36d1bada3851593fd7b7f",
+  "head_branch": "research/math-fleet/w390",
+  "completed_utc": "2026-12-06T03:36:03Z",
+  "conclusion": "failure",
+  "job_log": {
+    "git_blob": "7423562544ea6d8502469a98493bd3fae6479e3e",
+    "sha256": "4ba3db90b074fd23afc63d967b0ffb0060561a58031ad5256a0ff0b91df7a3e9",
+    "bytes": 35581,
+    "encoding": "UTF-8 as returned by GitHub's decoded full job log, line endings preserved"
+  },
+  "cache_checker_blob": "dda07f1844816c1be755b1faef2ca7ba73866148",
+  "original_fixture_blob": "73a9ef49f9110f43677ffae9be85183e83c34c2b",
+  "tests": [
+    {
+      "name": "test_audit_exception_then_revert_rebuilds",
+      "status": "ok"
+    },
+    {
+      "name": "test_changed_object_rebuilds",
+      "status": "ok"
+    },
+    {
+      "name": "test_compile_exception_then_revert_rebuilds",
+      "status": "ok"
+    },
+    {
+      "name": "test_failed_audit_then_revert_rebuilds",
+      "status": "ok"
+    },
+    {
+      "name": "test_failed_cache_replace_preserves_old_json_and_rebuilds",
+      "status": "FAIL"
+    },
+    {
+      "name": "test_legacy_entry_rebuilds_once",
+      "status": "ok"
+    },
+    {
+      "name": "test_real_utf8_child_preserves_nonzero_exit",
+      "status": "ok"
+    },
+    {
+      "name": "test_unchanged_success_reuses_authenticated_object",
+      "status": "ok"
+    },
+    {
+      "name": "test_warning_stays_failed_on_cache_reuse",
+      "status": "ok"
+    }
+  ],
+  "first_failure": {
+    "file": "check_batch_cache.py",
+    "line": 156,
+    "assertion": "OSError not raised",
+    "step": "Test source-bound module cache reuse"
+  },
+  "real_lean_setup": "skipped",
+  "registered_lean_check": "skipped",
+  "research_lean_check": "skipped",
+  "artifacts": [],
+  "repair": {
+    "fixture_only": {
+      "git_blob": "9837330c99682385b2a097fd1a44752a6e24880f",
+      "sha256": "033fe0baab7889e3d454e6653494a2b7426df820e8b49754e4e3b234124fa500",
+      "bytes": 9198
+    },
+    "fault": "The fixture compared unevaluated path spellings while the checker resolves the objects directory.",
+    "change": "Use samefile on the existing cache temp and destination; require the injected OSError message.",
+    "checked_in_this_run": false
+  }
+}
