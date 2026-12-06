@@ -243,3 +243,5 @@ export function verify464() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(JSON.stringify(verify464(), null, 2));
 }
+
+export {starRequirements, capacity};
