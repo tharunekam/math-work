@@ -52,7 +52,9 @@ def packed_rows(source):
         header = block_length(block)
         width, sizes = header % 16, header // 16
         offset = block_start(block) + sum(field(sizes, j * width, width) for j in range(slot))
-        raw = field(blocks, offset, field(sizes, slot * width, width))
+        # rowBlock truncates the payload at the next block before finiteRowWord extracts a row.
+        remaining = max(0, block_start(block + 1) - offset)
+        raw = field(blocks, offset, min(field(sizes, slot * width, width), remaining))
         gap = (raw & -raw).bit_length() - 1
         order = 21 - gap
         changes, tail = variable(raw >> (gap + 1))

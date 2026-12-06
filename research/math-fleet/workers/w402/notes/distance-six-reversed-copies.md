@@ -1,0 +1,7 @@
+# Reversing the marked pair at distance six
+
+The two marked vertices have identical degree bounds. Their distance is symmetric, and the cubic-neighbor hypothesis uses the union of their neighborhoods. An embedding of an earlier positive-edge pattern can therefore exchange the two marked labels provided that the soundness induction also permits the opposite orientation.
+
+Six concrete injections suffice to reduce the reachable certificate from 1,049 branching rows and 16,960 extensions to 674 branching rows, six copies, and 10,851 extensions. Each target is a strictly earlier row. Every edge of each target maps to an existing edge, and the only required change to the hypotheses is the exchange of the two marked labels. The exact source, injections and live row ranges are in `checker/distance-six-reversed-copies.json`. Run `python3 search/marked_flip_quotient.py .` from the worker to verify them. This is a finite source-level measurement. The canonical Lean checker still has to verify the corresponding symmetric proof.
+
+The physical decoder now bounds each final row by its block end, as the Lean `rowBlock` definition does. Three trailing sequences had incorrectly borrowed bits from the next block in the research measurement. The correction changes the number of original child references from 1,774 to 1,771. All 1,049 row graphs, all 16,960 extensions and all six signed submissions are unchanged. The original registered candidate already had the correct block bound.
