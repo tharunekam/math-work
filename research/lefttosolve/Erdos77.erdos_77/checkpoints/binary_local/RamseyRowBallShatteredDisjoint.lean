@@ -1,4 +1,5 @@
 import RamseyRowBallShatteredPins
+import RamseyGraphVC
 
 namespace Erdos77RowBalls
 
@@ -49,25 +50,6 @@ theorem disjoint_shattering (G : SimpleGraph V) [DecidableRel G.Adj]
     exact Finset.mem_inter.mpr ⟨xm,SimpleGraph.mem_neighborFinset.mpr
       ((test x (Finset.mem_sdiff.mp xm).1).mpr (Or.inr xq))⟩
 
-/-- Disjoint witness and coordinate sets make ordinary red and blue
-shattering equivalent despite both loopless graph conventions. -/
-theorem compl_shatters_of_disjoint (G : SimpleGraph V) [DecidableRel G.Adj]
-    {S T : Finset V} (apart : Disjoint S T) (sh : (S.image G.neighborFinset).Shatters T) :
-    (S.image Gᶜ.neighborFinset).Shatters T := by
-  intro Q hQ
-  obtain ⟨row,hrow,pattern⟩:=sh (show T\Q⊆T from Finset.sdiff_subset)
-  obtain ⟨v,vS,rfl⟩:=Finset.mem_image.mp hrow
-  refine ⟨Gᶜ.neighborFinset v,Finset.mem_image.mpr ⟨v,vS,rfl⟩,?_⟩
-  ext x
-  by_cases xT : x∈T
-  · have ne : v≠x:=fun eq=> Finset.disjoint_left.mp apart vS (eq.symm ▸ xT)
-    have h : x∈T∩G.neighborFinset v ↔ x∈T\Q := by rw [pattern]
-    simp only [Finset.mem_inter,xT,true_and,SimpleGraph.mem_neighborFinset,Finset.mem_sdiff] at h
-    simp only [Finset.mem_inter,xT,true_and,SimpleGraph.mem_neighborFinset,SimpleGraph.compl_adj,ne]
-    tauto
-  · have xQ : x∉Q:=fun xp=>xT (hQ xp)
-    simp only [Finset.mem_inter,xT,false_and,xQ]
-
 /-- Coordinate reservation removes the additive s correction for either
 color of the Ramsey pin clique. -/
 theorem shattered_offdiag_disjoint_bound (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -88,5 +70,4 @@ theorem shattered_offdiag_disjoint_bound (G : SimpleGraph V) [DecidableRel G.Adj
 end Erdos77RowBalls
 
 #print axioms Erdos77RowBalls.disjoint_shattering
-#print axioms Erdos77RowBalls.compl_shatters_of_disjoint
 #print axioms Erdos77RowBalls.shattered_offdiag_disjoint_bound
