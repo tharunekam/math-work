@@ -1,0 +1,11 @@
+# Exact distance-label assignments at fixed squared displacement
+
+Consider a permutation π of 1,…,m with Σ(π(i)−i)²=L. If one step has length u, the other signed displacements sum to its opposite. Their squared sum is at least their absolute sum, which is at least u. Thus u²+u≤L. Choose the largest integer r obeying this inequality.
+
+At step i record the used columns between i−r and i+r−1, together with the accumulated energy. Columns before that interval must have been used, and no later column can yet have been used. The initial mask marks the r dummy columns to the left of 1. Choose an available column j between max(1,i−r) and min(m,i+r), add (j−i)², mark the chosen column, and require the outgoing leftmost bit to be occupied. A shift to the right then gives the next state.
+
+Among the unused columns already inside the window, match them in ascending order to the consecutive future rows. The rest of the sorted completion is the identity. This gives the minimum possible remaining squared displacement. Indeed crossing two sorted pairs increases their sum of squares by twice the product of their two positive gaps. Discard a transition if its total energy plus this lower bound exceeds L. At the last row retain only exact energy L.
+
+Every path gives a permutation in the domain and every such permutation has a unique path. A maximum or minimum additive score on the domain is therefore obtained by dynamic programming. The floating array stores exact integers only: every edge checks that its absolute integer cost times m is below the exact-integer limit. Each optimization entry independently uses that bound. The supplied test compares 522 exact maxima against exhaustive enumeration of 409,112 permutations on 2 through 9 labels, across 174 attainable energy layers with L≤70.
+
+For order 57 and L=70 the procedure spans 74,550 states and 233,885 transitions, with at most 1,507 states at one row. At L=72 the corresponding numbers are 81,343, 257,215 and 1,647. Future upper bounds computed on this same graph can be used to list every complete permutation satisfying simultaneous constraints. Dominance of one partial label over another is used only for coordinatewise monotone threshold questions.

@@ -1,0 +1,11 @@
+"use strict";
+const fs=require("node:fs"),assert=require("node:assert/strict");
+const capacity=JSON.parse(fs.readFileSync("high-capacity-58.json","utf8"));
+const c=capacity.shelves.find(v=>v.lo===52&&v.cap===60);
+assert(c&&Math.round(c.weightedCoefficientFloor*1e7)>=14270000&&170000>=52*57**2&&170000<53*57**2);
+let src=fs.readFileSync("cutoff-58-block.js","utf8");
+const table=/\[\[55,54,1406\].*?\[126,100,1408\]\]/;
+assert(table.test(src));src=src.replace(table,"[[53,0,1427],[54,53,1427]]").replace("ql=q(lo,1000)","ql=lo===0?q(170,57*57):q(lo,1000)").replace("for(const v of geom.rows){","for(const v of geom.rows.filter(w=>w.order===57)){").replace('return {orders:[first,last],interval:[".054",".126"],shelves};','return {orders:[57,57],interval:["170/3249",".054"],shelves};');
+assert(src.includes("ql=lo===0?q(170,57*57)")&&src.includes("w.order===57"));
+fs.writeFileSync("terminal-reflected57.js",src);
+const v=require("./terminal-reflected57").verify(require("./natural-profile/profile.json"),require("./interpolation-shape"));console.log(JSON.stringify(v));
