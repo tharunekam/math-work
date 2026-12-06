@@ -111,6 +111,29 @@ theorem cyclic_gap_sum (x : Int × Int) (rest : List (Int × Int)) (D : Int)
   change x.2+2*depthMass rest-x.2≤x.1+D-x.1 at h
   omega
 
+private theorem last_depth_le_mass (x : Int × Int) (rest : List (Int × Int))
+    (nonempty : rest≠[]) (nonnegative : ∀ y∈rest,0≤y.2) :
+    (lastEvent x rest).2≤depthMass rest := by
+  induction rest generalizing x with
+  | nil => exact (nonempty rfl).elim
+  | cons y ys ih =>
+    have head := nonnegative y (by simp)
+    by_cases empty : ys=[]
+    · subst ys
+      simp [lastEvent,depthMass]
+    · have tail := ih y empty (fun z hz => nonnegative z (by simp [hz]))
+      simp only [lastEvent,depthMass]
+      omega
+
+/-- On a single ordered interval, two or more positive crossing events already
+give the linear half-bound; joining the two ends of the sweep is unnecessary. -/
+theorem interval_gap_sum (x : Int × Int) (rest : List (Int × Int)) (nonempty : rest≠[])
+    (nonnegative : ∀ y∈rest,0≤y.2) (gaps : Separated x rest) :
+    x.2+depthMass rest≤(lastEvent x rest).1-x.1 := by
+  have telescope := gap_sum x rest gaps
+  have bound := last_depth_le_mass x rest nonempty nonnegative
+  omega
+
 end Erdos132.ProjectionSweep
 
 #print axioms Erdos132.ProjectionSweep.fixed_interior
@@ -119,3 +142,5 @@ end Erdos132.ProjectionSweep
 #print axioms Erdos132.ProjectionSweep.crossing_gap
 
 #print axioms Erdos132.ProjectionSweep.cyclic_gap_sum
+
+#print axioms Erdos132.ProjectionSweep.interval_gap_sum
