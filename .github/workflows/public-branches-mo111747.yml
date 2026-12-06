@@ -6,10 +6,86 @@ on:
 permissions: {}
 jobs:
   public-refs:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 35
+    permissions:
+      contents: read
+      actions: write
     steps:
+      - name: Preserve an active predecessor and retire only its queued copy
+        id: predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+
+          specification = {"id":47561750923,"head_sha":"d92ac0983ab6e9d52f51052550a3ad9721b31452","head_branch":"research/math-fleet/audit-mo111747-20261205-1945z","path":".github/workflows/public-branches-mo111747.yml","workflow_blob":"b5775a1f7fcad346b758dd553e95511b4ddd8620"}
+          repository = "tharunekam/math-work"
+          assert os.environ["GITHUB_REPOSITORY"] == repository
+          assert os.environ["GITHUB_REF_NAME"] == specification["head_branch"]
+
+          class RejectRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, request, response, code, message, headers, url):
+                  raise RuntimeError("Unexpected redirect from GitHub")
+
+          opener = urllib.request.build_opener(RejectRedirect())
+          headers = {
+              "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+              "Accept": "application/vnd.github+json",
+          }
+          base = "https://api.github.com/repos/" + repository
+          run_path = "/actions/runs/" + str(specification["id"])
+
+          def read(path):
+              request = urllib.request.Request(base + path, headers=headers)
+              with opener.open(request, timeout=20) as response:
+                  return json.loads(response.read())
+
+          def snapshot():
+              run = read(run_path)
+              for key in ("head_sha", "head_branch", "path"):
+                  assert run[key] == specification[key], "Predecessor identity mismatch"
+              return run
+
+          old_file = read("/contents/" + specification["path"] +
+                          "?ref=" + specification["head_sha"])
+          assert old_file["sha"] == specification["workflow_blob"]
+          run = snapshot()
+          if run["status"] == "queued":
+              run = snapshot()
+              if run["status"] == "queued":
+                  request = urllib.request.Request(
+                      base + run_path + "/cancel", data=b"",
+                      headers=headers, method="POST")
+                  try:
+                      with opener.open(request, timeout=20) as response:
+                          assert response.status == 202
+                  except urllib.error.HTTPError as error:
+                      if error.code != 409:
+                          raise
+                  for attempt in range(20):
+                      run = snapshot()
+                      if run["status"] == "completed":
+                          break
+                      time.sleep(2)
+          proceed = run["status"] == "completed" and run["conclusion"] != "success"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("proceed=" + str(proceed).lower() + "\n")
+          print(json.dumps({
+              "predecessor_run": specification["id"],
+              "status": run["status"],
+              "conclusion": run["conclusion"],
+              "run_replacement_audit": proceed,
+          }), flush=True)
+          PY
       - name: Scan public submission paths and published worker claims anonymously
+        if: steps.predecessor.outputs.proceed == 'true'
         shell: bash
         run: |
           python3 - <<'PY'
