@@ -78,7 +78,7 @@ theorem signedScore_eq_neg_score {n : ℕ} (w : Fin n → ℝ) (x : Cube n) :
   rw [← Finset.sum_neg_distrib]
   apply Finset.sum_congr rfl
   intro i _
-  cases h : x i <;> simp [WeightedSinkProfile.bitSign, h]
+  cases x i <;> simp [WeightedSinkProfile.bitSign]
 
 private theorem letters_of_signed {ws : List ℝ} {s : ℝ} (h : SignedSum ws s) :
     ∃ as : List FoldedDrift.Letter, as.map FoldedDrift.Letter.weight = ws ∧

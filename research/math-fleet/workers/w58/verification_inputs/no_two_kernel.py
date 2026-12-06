@@ -5,7 +5,7 @@ import importlib.util
 import pathlib
 import sys
 
-HARNESS = pathlib.Path(__file__).with_name("portable_kernel.py")
+HARNESS = pathlib.Path(__file__).with_name("portable_kernel_base.py")
 EXPECTED_HARNESS_SHA256 = "85aca2a49f27bbadafa5228ebaf787b664d27beb9f28c4ab7b59d76cf1c2bf82"
 if hashlib.sha256(HARNESS.read_bytes()).hexdigest() != EXPECTED_HARNESS_SHA256:
     raise SystemExit("unexpected shared checker source")

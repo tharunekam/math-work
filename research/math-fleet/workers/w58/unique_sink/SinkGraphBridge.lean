@@ -156,7 +156,7 @@ theorem signed_edge_count (F : Cube (Fin n) → Cube (Fin n)) (hF : Separates F)
       ∑ x : Cube (Fin n), (retainedDegree F x : ℤ) := by
     exact_mod_cast edge_count F hF
   have hconst : (∑ _x : Cube (Fin n), (n : ℤ)) = 2^n * (n : ℤ) := by
-    simp [Cube, Fintype.card_pi, nsmul_eq_mul]
+    simp [Cube, Fintype.card_pi]
   simp only [centeredDegree, Fintype.card_fin, Finset.sum_sub_distrib]
   rw [← Finset.mul_sum, hconst, ← hedges]
   ring

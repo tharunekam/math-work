@@ -487,3 +487,7 @@ Canonical Windows run 47601056914 certified EmptySquareRungs and NoTwoDegree wit
 ## Local radius-two constructions reach limiting degree 13/20
 
 At any prescribed center, a square-free graph exists with all geometric radius-two degrees ≥13n/20−3−√(2n log n). Two small tables choose compatible pair-to-triple edges; all five conditional pair probabilities exceed 13/20 and were checked by exact integer arithmetic. This bounds the new local limiting constant between 13/20 and 2/3−10⁻⁵. Almost all cube edges are absent in this construction, so it gives no global lower bound beyond one half. The repaired Q9 and unrestricted harmonic modules have verifier stage d0e5d94768d5ea098034ffc7c55298a7c6236460.
+
+## Kernel-certified separating threshold cube map and rank transport
+
+Run 47600008178 compiled 17 modules and audited 57 declarations, including the signed block reductions, finite separating threshold map with its exact parity, rank transport, and cube graph degree results. Four direct failures and three dependence blocks remained. The two single-name simplifier diagnostics and the link minimum/graph star proofs are repaired. Raw stdout/stderr and all 140 returned receipt members were rehashed. A fixed shared kernel harness is now distinct from the native 24-module pin file; this also resolves a real checksum mismatch spotted in the newly staged Q9 rerun. The final weighted edge theorem and the unrestricted problem remain unverified.
