@@ -1,0 +1,59 @@
+name: Reproduce higher prime-power Fibonacci conductor bounds
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - '.github/workflows/w47-prime-power-ternary.yml'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/PrimePowerTable.lean'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/check-47.mjs'
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    name: Exact period computation, shard ${{ matrix.part }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers
+      - name: Replay exact primitive products and the higher-order charges
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary
+        env:
+          SHARD: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          node -e "const d=require('./forty-seven-results.json'); console.log(d.filter((v,i)=>i%6===Number(process.env.SHARD)).map(x=>x.q).join(' '))" | while read -r primes; do
+            for q in $primes; do node check-47.mjs "$q"; done
+          done
+      - name: Verify the additional q=43 certificates
+        if: matrix.part == 0
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary
+        run: node check-43.mjs
+  stock:
+    name: Kernel-check both parity margins and finite prime coverage
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary
+      - name: Verify the pinned compiler and complete finite table
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary
+        run: |
+          set -euo pipefail
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$lean" --version
+          "$lean" -j1 -DautoImplicit=false -o PrimePowerTable.olean PrimePowerTable.lean
+          sha256sum PrimePowerTable.lean PrimePowerTable.olean
