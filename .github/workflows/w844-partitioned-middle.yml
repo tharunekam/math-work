@@ -51,16 +51,11 @@ jobs:
                   record.update(cancellation_exit=result.returncode, cancellation_stderr=result.stderr)
               records.append(record)
               return record
-          current = retire(47591787479, "21506c9c451e58289d18b66cf61886e8a5c814ed")
-          proceed = current["observed_status"] != "in_progress" and current["conclusion"] != "success"
-          if current["observed_status"] == "queued" and current.get("cancellation_exit") != 0:
-              refreshed = read(47591787479)
-              proceed = refreshed["status"] == "completed" and refreshed.get("conclusion") == "cancelled"
-          if proceed:
-              for run, expected in [[47573760240,"ab10b5c037f91eecb20b1a6cb0410573f83fcadb"],[47573316087,"872aef1beed15536e5c9533c897e11efdb701cde"],[47566550158,"d98ed893be00ba45908b1fb395809ca12df1f3fa"],[47559797629,"c8838f9bb739267fa964aa6bb41c7bf77e3a4b31"],[47559331803,"a510ebafa4de2534ab6c2aeb310d58dc36ed3e01"],[47558575725,"72ae653f3bb428e09bdb378ec00df9656fb3f206"],[47557741910,"41e0bf18ce3b2d1f49a0d6ef6b02f5d1d58bb6d4"],[47588188807,"29c37b28903e427f875ca46f3d78f51a01d094ec"]]:
-                  retire(run, expected)
-          record = {"replacement_reason": "Two pinned kernel checks acquired ubuntu-24.04-arm capacity at 01:29 and 01:39 UTC while the same-source ubuntu-26.04 partition run remained queued.",
-                    "proceed": proceed, "source_files_unchanged": True, "runs": records}
+          proceed = True
+          for run, expected in [[47573760240,"ab10b5c037f91eecb20b1a6cb0410573f83fcadb"],[47573316087,"872aef1beed15536e5c9533c897e11efdb701cde"],[47566550158,"d98ed893be00ba45908b1fb395809ca12df1f3fa"],[47559797629,"c8838f9bb739267fa964aa6bb41c7bf77e3a4b31"],[47559331803,"a510ebafa4de2534ab6c2aeb310d58dc36ed3e01"],[47558575725,"72ae653f3bb428e09bdb378ec00df9656fb3f206"],[47557741910,"41e0bf18ce3b2d1f49a0d6ef6b02f5d1d58bb6d4"],[47588188807,"29c37b28903e427f875ca46f3d78f51a01d094ec"],[47591787479,"21506c9c451e58289d18b66cf61886e8a5c814ed"],[47595185377,"55b2606bff3ea8ad849be1886f4c7aab72641a6e"]]:
+              retire(run, expected)
+          record = {"replacement_reason": "The partition reductions now apply arithmetic only to goals left open by rewriting. Earlier verification runs are retired only if still queued.",
+                    "proceed": proceed, "unchanged_checkpoint_files": 8, "runs": records}
           pathlib.Path("results/supersession.json").write_text(json.dumps(record, indent=2) + "\n")
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("proceed=" + str(proceed).lower() + "\n")

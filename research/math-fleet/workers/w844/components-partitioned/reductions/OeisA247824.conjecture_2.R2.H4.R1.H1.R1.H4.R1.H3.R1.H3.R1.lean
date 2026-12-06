@@ -1872,14 +1872,12 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_OeisA247824_conjecture_2_R2_H4_
   change W844MiddlePartitions3.H2MiddleChain.state 11092009835083 22301 1825 148 62914560 = W844MiddlePartitions3.H2MiddleChain.state 11092009835083 22301 1825 148 9043968 + (-196139578515 : ℤ) at h3
   change W844MiddlePartitions3.H2MiddleChain.state 11092009835083 22301 1825 148 248774656 = W844MiddlePartitions3.H2MiddleChain.state 11092009835083 22301 1825 148 62914560 + (-79344971941 : ℤ) at h4
   have finalState : W844MiddlePartitions3.H2MiddleChain.state 11092009835083 22301 1825 148 248774656 = (-528492510809 : ℤ) := by
-    rw [h4, h3, h2, h1, W844MiddlePartitions3.H2MiddleChain.start]
-    norm_num
+    rw [h4, h3, h2, h1, W844MiddlePartitions3.H2MiddleChain.start] <;> norm_num
   have complete := W844MiddlePartitions3.H2MiddleChain.finish (x := 11092009835083) (y := 22301) (Re := 1825) (s := 148) (d := 15) (A := 248774656) (M := 0)
     (by decide) (by decide) (by decide) (fun n hn => by nlinarith) (by decide) (by decide)
   have exactMiddle : W844MiddlePartitions3.H2Finish.mid 11092009835083 22301 1825 = (-528492510809 : ℤ) :=
     (Int.modEq_zero_iff.mp complete).trans finalState
   change W844MiddlePartitions3.H2Finish.mid 11092009835083 22301 1825 % 70368744177663 = 69840251666854
-  rw [exactMiddle]
-  decide
+  rw [exactMiddle] <;> decide
 
 end OMA.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H3_R1_H3_R1

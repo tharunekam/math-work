@@ -35,7 +35,7 @@ export function partitionMiddle(source,endpoint,parts=4) {
   reduction+='  intro '+blocks.map((_,i)=>'h'+(i+1)).join(' ')+'\n';
   blocks.forEach((b,i)=>{reduction+=`  change ${state(b.end)} = ${state(b.start)} + (${b.delta} : ℤ) at h${i+1}\n`;});
   reduction+=`  have finalState : ${state(priorA)} = (${priorV} : ℤ) := by\n`;
-  reduction+='    rw ['+blocks.map((_,i)=>'h'+(i+1)).reverse().join(', ')+', '+data+'.H2MiddleChain.start]\n    norm_num\n';
+  reduction+='    rw ['+blocks.map((_,i)=>'h'+(i+1)).reverse().join(', ')+', '+data+'.H2MiddleChain.start] <;> norm_num\n';
   const finish=source.slice(source.indexOf('theorem exactMiddle :'),source.indexOf('theorem middle :'));
   const d=finish.match(/\(d := (\d+)\)/)?.[1];
   if(!d)throw Error('missingdepth');
@@ -43,7 +43,7 @@ export function partitionMiddle(source,endpoint,parts=4) {
   reduction+=`  have exactMiddle : ${data}.H2Finish.mid ${x} ${y} ${Re} = (${priorV} : ℤ) :=\n    (Int.modEq_zero_iff.mp complete).trans finalState\n`;
   const residue=source.match(/theorem middle : H2Finish\.mid \d+ \d+ \d+ % (\d+) = (\d+) :=/);
   if(!residue)throw Error('residue');
-  reduction+=`  change ${data}.H2Finish.mid ${x} ${y} ${Re} % ${residue[1]} = ${residue[2]}\n  rw [exactMiddle]\n  decide\n\nend ${module}\n`;
+  reduction+=`  change ${data}.H2Finish.mid ${x} ${y} ${Re} % ${residue[1]} = ${residue[2]}\n  rw [exactMiddle] <;> decide\n\nend ${module}\n`;
   const files={['reductions/'+canonicalBase+'.R1.lean']:reduction};
   blocks.forEach((b,index)=>{
     const ns='W844MiddlePart'+endpoint+'_'+(index+1);
