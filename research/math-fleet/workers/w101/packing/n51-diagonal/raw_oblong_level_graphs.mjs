@@ -30,11 +30,11 @@ export function adjugate(matrix) {
 }
 
 /** Solve KCL for widths height+sign on this ordered graph. If S is the
- * square side, the interior heights are (slope*S + offset)/det.
+ * outer height (the outer width is S - frameGap), the interior heights are (slope*S + offset)/det.
  * The top equation then either selects a single S, contradicts, or permits
  * a one-parameter electrical family. Drawability is tested separately.
  */
-export function solveOblongGraph(levels,edges,maximumLabel,emit,stats) {
+export function solveOblongGraph(levels,edges,maximumLabel,emit,stats,frameGap=0,maximumWidth=null) {
   const count=edges.length,top=levels-1,h=top-1;
   const incoming=Array.from({length:levels},()=>[]),outgoing=Array.from({length:levels},()=>[]);
   const mat=Array.from({length:h},()=>Array(h).fill(0)),topEdges=Array(h).fill(0);
@@ -72,16 +72,17 @@ export function solveOblongGraph(levels,edges,maximumLabel,emit,stats) {
     }
     groups.push({edges:todo,choices:pinned?[pinned]:[-1,1]});
   }
-  const maxSide=maximumLabel===null?Infinity:Math.floor(Math.sqrt(count*maximumLabel*(maximumLabel+1)));
+  const areaBound=maximumLabel===null?Infinity:Math.floor((frameGap+Math.sqrt(frameGap**2+4*count*maximumLabel*(maximumLabel+1)))/2);
+  const maxSide=Math.min(areaBound,maximumWidth===null?Infinity:maximumWidth+frameGap);
   function solve(){
     stats.orientations++;
     const offset=force.map(row=>row.reduce((z,c,j)=>z+c*sign[j],0));
-    const rhs=incoming[top].reduce((z,e)=>z+offset[edges[e][0]]-det*sign[e],0);
+    const rhs=incoming[top].reduce((z,e)=>z+offset[edges[e][0]]-det*sign[e],-frameGap*det);
     if(!topCoefficient&&rhs)return;
     let first,last;
     if(!topCoefficient){
       stats.affineOrientations++;
-      let low=1,high=Infinity;
+      let low=1+frameGap,high=Infinity;
       function atLeast(m,c,threshold){
         if(m>0)low=Math.max(low,Math.ceil((threshold-c)/m));
         else if(m<0)high=Math.min(high,Math.floor((threshold-c)/m));
@@ -105,16 +106,16 @@ export function solveOblongGraph(levels,edges,maximumLabel,emit,stats) {
       // The global result retains the entire affine system as unresolved. A
       // numerical label cap is the separate finite, exactly enumerated mode.
       if(last===Infinity)return;
-    }else {first=last=rhs/topCoefficient;if(!Number.isInteger(first)||first<1||first>maxSide)return;}
+    }else {first=last=rhs/topCoefficient;if(!Number.isInteger(first)||first<1+frameGap||first>maxSide)return;}
     for(let side=first;side<=last;side++){
       const y=slope.map((m,j)=>(m*side+offset[j])/det);
       if(y.some((v,j)=>!Number.isInteger(v)||(j&&v<=y[j-1])))continue;
       const strips=edges.map(([u,v],e)=>{const h=y[v]-y[u],w=h+sign[e];return [Math.min(h,w),y[u],w,h]});
       const labels=strips.map(s=>s[0]);
       if(labels.some(k=>k<1||(maximumLabel!==null&&k>maximumLabel))||new Set(labels).size!==count)continue;
-      if(strips.reduce((a,r)=>a+r[2]*r[3],0)!==side*side)throw Error("KCL did not match area");
+      if(strips.reduce((a,r)=>a+r[2]*r[3],0)!==side*(side-frameGap))throw Error("KCL did not match area");
       stats.distinctIntegral++;
-      emit({side,levels:y,strips,affine:!topCoefficient});
+      emit({side:side-frameGap,height:side,levels:y,strips,affine:!topCoefficient});
     }
   }
   function choose(i){
@@ -127,7 +128,9 @@ export function solveOblongGraph(levels,edges,maximumLabel,emit,stats) {
   choose(0);
 }
 
-export function oblongCatalogue(order,maximumLabel,onlyLevel=null) {
+export function oblongCatalogue(order,maximumLabel,onlyLevel=null,frameGap=0,maximumWidth=null) {
+  if (frameGap !== 0 && frameGap !== 1) throw Error("Unsupported frame gap");
+  if (maximumWidth !== null && (!Number.isSafeInteger(maximumWidth) || maximumWidth < 1 || maximumWidth > 10000)) throw Error("Unsupported frame width");
   if(maximumLabel!==null&&(!Number.isSafeInteger(maximumLabel)||maximumLabel<1||maximumLabel>1000))throw Error("Unsupported label bound");
   const stats={graphs:0,degenerateGraphs:0,orientations:0,affineOrientations:0,
     distinctIntegral:0,drawingChecks:0,drawingNodes:0,unbounded:[],largestExceptional:0};
@@ -137,16 +140,16 @@ export function oblongCatalogue(order,maximumLabel,onlyLevel=null) {
     solveOblongGraph(levels,edges,maximumLabel,candidate=>{
       const mask=candidate.strips.reduce((a,r)=>a|(1n<<BigInt(r[0]-1)),0n).toString(16);
       if(positives.has(mask))return;
-      const [tiles,nodes]=recoverCoordinates(candidate.side,candidate.side,candidate.strips);
+      const [tiles,nodes]=recoverCoordinates(candidate.side,candidate.height,candidate.strips);
       stats.drawingChecks++;stats.drawingNodes+=nodes;
       if(tiles)positives.set(mask,{mask,side:candidate.side,tiles,affine:candidate.affine,levels:candidate.levels});
-    },stats);
+    },stats,frameGap,maximumWidth);
   },onlyLevel);
-  return {order,maximumLabel,complete:maximumLabel!==null||stats.unbounded.length===0,byLevels,stats,positives:[...positives.values()]};
+  return {order,maximumLabel,complete:maximumWidth!==null||maximumLabel!==null||stats.unbounded.length===0,byLevels,stats,positives:[...positives.values()]};
 }
 
 if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const [n,m,out,level]=process.argv.slice(2);
-  const r=oblongCatalogue(Number(n),m==="all"?null:Number(m),level===undefined?null:Number(level));
+  const [n,m,out,level,gap,width]=process.argv.slice(2);
+  const r=oblongCatalogue(Number(n),m==="all"?null:Number(m),level===undefined||level==="all"?null:Number(level),Number(gap??0),width===undefined?null:Number(width));
   fs.writeFileSync(out,JSON.stringify(r,null,2)+"\n");
 }
