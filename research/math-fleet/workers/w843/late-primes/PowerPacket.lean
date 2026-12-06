@@ -65,7 +65,6 @@ theorem power_packet {k L : ℕ} (logBound : k ≤ 2^L)
         ⟨by decide,Nat.mem_primesLE.mpr ⟨large,Nat.prime_three⟩⟩
     refine ⟨3,anySmall inside,?_⟩
     rw [powerResidue_small fresh large, same]
-    rfl
   let d : ℕ := if t < m then m - t else t - m
   have side : t=m+d ∨ m=t+d := by dsimp [d]; split <;> omega
   have radius : d ≤ k/2 := by dsimp [d,m]; split <;> omega
