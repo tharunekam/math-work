@@ -48,62 +48,27 @@ jobs:
           $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           & "$native/lean.exe" --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Check W402's exact two-file stock probe
-        continue-on-error: true
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          python -I "$FOLDER/../research/forced-half/check_w402_small_witnesses.py" spatial-results/w402
-      - name: Reproduce the finite scalar images and exact multiplicities
+      - name: Verify that all replayed numerical tables match the committed records
         shell: bash
         run: |
           set -euo pipefail
-          node "$FOLDER/../research/forced-half/audit_finite_image.mjs" > spatial-results/image-census.json
-          python -c 'import json,os; from pathlib import Path; assert json.load(open("spatial-results/image-census.json")) == json.load(open(Path(os.environ["FOLDER"]).parent/"research/forced-half/finite-image-counts.json"))'
-      - name: Check all physical inverse cascade sample transitions
-        shell: bash
-        run: |
-          set -euo pipefail
-          node "$FOLDER/../research/forced-half/audit_inverse_cascade.mjs" > spatial-results/cascade-census.json
-          python -c 'import json,os; from pathlib import Path; assert json.load(open("spatial-results/cascade-census.json")) == json.load(open(Path(os.environ["FOLDER"]).parent/"research/forced-half/inverse-cascade-receipt.json"))'
-      - name: Compile the universal reset word, physical ray equality and all finite boundary histories
-        shell: bash
-        run: |
-          set -euo pipefail
-          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/cascade W51WallFullFibre
-      - name: Replay the independent one-, two-, and three-step full image censuses
+          base="$FOLDER/../research/forced-half"
+          node "$base/audit_compact_cascade.mjs" > spatial-results/compact.json
+          node "$base/audit_controlled_pairs.mjs" > spatial-results/pairs.json
+          node "$base/audit_reachable_alternating.mjs" > spatial-results/alternating.json
+          python -c 'import json,os; from pathlib import Path; base=Path(os.environ["FOLDER"]).parent/"research/forced-half"; assert all(json.load(open("spatial-results/"+a+".json"))==json.load(open(base/b)) for a,b in [("compact","compact-cascade.json"),("pairs","controlled-pairs.json"),("alternating","reachable-alternating.json")])'
+      - name: Compile the physical four-tick-per-layer closure and boundary driver comparison
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
-          node "$FOLDER/../research/forced-half/audit_k_step_images.mjs" > spatial-results/k-step-census.json
-          python -c 'import json,os; from pathlib import Path; assert json.load(open("spatial-results/k-step-census.json")) == json.load(open(Path(os.environ["FOLDER"]).parent/"research/forced-half/k-step-image-counts.json"))'
-      - name: Check the finite output coding, arbitrary widths and uniform dyadic density
+          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/compact W51WallCompactPhysical W51WallR2Ambiguity
+      - name: Compile the adjacent-pair cover and cubic growth theorem
         if: ${{ !cancelled() }}
         shell: bash
         run: |
           set -euo pipefail
-          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/limit W51WallImageLimit
-      - name: Compile the inverse automaton and exact image counts
-        if: ${{ !cancelled() }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/count W51WallImageCount
-      - name: Compile the forbidden-prefix and finite-tree obstructions
-        if: ${{ !cancelled() }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/tree W51WallForbiddenPrefix W51WallExtremalTree
-      - name: Compile the stronger second-phase R2 deadline
-        if: ${{ !cancelled() }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/phase W51WallSecondPhase
+          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results/control W51WallControlledPairs
       - name: Preserve original sources, kernel output and axiom audits
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
