@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   reproduce:
     if: github.ref == 'refs/heads/research/formal-math-pr-paths-20261205'
@@ -19,8 +20,22 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Rebuild and bind the portable index to its digest
         working-directory: research/math-fleet/workers/w119/path-index/portable
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python pack_index.py source-shards.json "$RUNNER_TEMP/path-shards"
+          set -euo pipefail
+          archives="$RUNNER_TEMP/source-artifacts"
+          mkdir -p "$archives"
+          while read -r shard artifact; do
+            curl --fail --silent --show-error --location --retry 4 --retry-all-errors \
+              --connect-timeout 20 --max-time 300 \
+              --header "Authorization: Bearer $GH_TOKEN" \
+              --header "Accept: application/vnd.github+json" \
+              --output "$archives/$artifact.zip" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip"
+            python pack_index.py --archive-dir "$archives" source-shards.json "$RUNNER_TEMP/path-shards" "$shard"
+            rm -- "$archives/$artifact.zip"
+          done < <(jq -r '.shards | to_entries[] | "\(.key) \(.value.id)"' source-shards.json)
           python combine.py source-shards.json "$RUNNER_TEMP/path-shards" "$RUNNER_TEMP/rebuilt-paths.json.xz" > "$RUNNER_TEMP/receipt.json"
           python -c "import json,os; assert json.load(open('combined-receipt.json')) == json.load(open(os.environ['RUNNER_TEMP']+'/receipt.json'))"
           cmp actual-paths.json.xz "$RUNNER_TEMP/rebuilt-paths.json.xz"

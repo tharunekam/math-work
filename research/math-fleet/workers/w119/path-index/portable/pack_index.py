@@ -15,6 +15,7 @@ parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument("manifest",type=Path)
 parser.add_argument("output",type=Path)
 parser.add_argument("shards",type=int,nargs="*")
+parser.add_argument("--archive-dir", type=Path, help="Read original artifact ZIPs named <id>.zip from this directory.")
 args=parser.parse_args()
 args.output.mkdir(parents=True,exist_ok=True)
 manifest=json.loads(args.manifest.read_text())
@@ -22,6 +23,12 @@ items=manifest["shards"] if isinstance(manifest,dict) else manifest
 # The source writer emits ordinary Git paths in compact JSON. Reject unsupported names explicitly.
 tree=re.compile(rb'"(proofs|reductions)/([a-f0-9]{40})":\{')
 entry=re.compile(rb'"([^"\\]{1,900}\.lean)":\["([AMD])","([a-f0-9]{40})"')
+
+def open_archive(artifact_id):
+    if args.archive_dir is not None:
+        return (args.archive_dir / f"{artifact_id}.zip").open("rb")
+    url = f"https://nightly.link/tharunekam/math-work/actions/artifacts/{artifact_id}.zip"
+    return urlopen(Request(url, headers={"User-Agent": "Immutable formal-math PR-head index"}), timeout=90)
 
 def index_shard(item):
     output=args.output/(str(item['id'])+'.json.gz')
@@ -32,8 +39,7 @@ def index_shard(item):
             return
     start=time.monotonic()
     archive_digest=hashlib.sha256()
-    url='https://nightly.link/tharunekam/math-work/actions/artifacts/'+str(item['id'])+'.zip'
-    with tempfile.TemporaryFile() as tmp, urlopen(Request(url,headers={'User-Agent':'Immutable formal-math PR-head index'}),timeout=90) as response:
+    with tempfile.TemporaryFile() as tmp, open_archive(item["id"]) as response:
         while data:=response.read(1<<20):
             tmp.write(data);archive_digest.update(data)
         assert archive_digest.hexdigest()==item['sha256'] and tmp.tell()==item['bytes']
