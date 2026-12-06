@@ -15,7 +15,6 @@ FORMAL = ROOT / "formal"
 OUT = ROOT / "result"
 HERE = Path(__file__).resolve().parent
 P = json.loads((HERE / "request.json").read_text())
-HIST = CONTROL / P["original_input_dir"]
 assert P["roots"] and len(set(P["roots"])) == len(P["roots"])
 assert set(P["roots"]) == {int(k) for k in P["prior_failures"]}
 assert sorted(P["roots"]) == sorted(n for group in P["groups"] for n in group)
@@ -116,6 +115,30 @@ def perform():
         return good
     for name in P["core_order"]:
         if not build(name): raise RuntimeError("common module rejected: "+name)
+    if group_number==0 and "auxiliary" in P:
+        auxiliary_ok = True
+        for name,pin in P["auxiliary"]["sources"].items():
+            (SOURCES/(name+".lean")).write_bytes(check_bytes(CONTROL/pin["path"],pin))
+            if not build(name):
+                auxiliary_ok = False
+                break
+        if auxiliary_ok:
+            targets=P["auxiliary"]["targets"]
+            aux=SOURCES/"FreshSupportAdapter.lean"
+            aux.write_text("import TenSupportTable\n"+"".join("#check "+t+"\n#print axioms "+t+"\n" for t in targets))
+            code,body=command("fresh-SupportAdapter",["lean","-j1","--root="+str(SOURCES),str(aux)],FORMAL,env,timeout=300)
+            output=body.decode()
+            reports={}
+            for t in targets:
+                match=re.search(re.escape("'"+t+"'")+r" depends on axioms:\s*\[([^\]]*)\]",output)
+                axioms=[] if match is None else [a.strip() for a in match[1].split(",") if a.strip()]
+                no_axioms="'"+t+"' does not depend on any axioms" in output
+                allowed=(match is not None or no_axioms) and set(axioms)<={"propext","Classical.choice","Quot.sound"}
+                reports[t]={"ok":code==0 and t+" " in output and allowed,"axioms":axioms}
+            auxiliary_ok=all(r["ok"] for r in reports.values())
+            dump("support-axioms.json",reports)
+        dump("support-verdict.json",{"ok":auxiliary_ok,"targets":P["auxiliary"]["targets"]})
+        print("CONDITIONAL SUPPORT ADAPTER",auxiliary_ok,flush=True)
     for n in P["roots"]:
         name="Root"+str(n)
         target="W160Ten"+name+".sparse_root"
@@ -137,6 +160,7 @@ def perform():
         print("PER-ROOT", n, json.dumps(verdicts[str(n)]),flush=True)
         dump("roots.json",verdicts)
     assert len(verdicts)==len(P["roots"]) and all(v["ok"] for v in verdicts.values())
+    if group_number==0 and "auxiliary" in P: assert auxiliary_ok, "independent support adapter did not pass"
 try:
     perform()
     final=dict(ok=True,verdict="accepted")
