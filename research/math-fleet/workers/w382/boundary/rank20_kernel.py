@@ -84,9 +84,9 @@ def word_pages(words, population, fixed):
                           f"private theorem v{name} : enc.verify {lo} {name} = true :=",
                           f"  enc.verify_join v{a} (by decide +kernel) v{b}",
                           f"private theorem p{name} : {name}.all rightSize = true := by",
-                          f"  simp only [{name}, List.all_append, p{a}, p{b}]",
+                          f"  simp only [{name}, List.all_append, p{a}, p{b}, Bool.true_and]",
                           f"private theorem s{name} : {name}.all shares = true := by",
-                          f"  simp only [{name}, List.all_append, s{a}, s{b}]"])
+                          f"  simp only [{name}, List.all_append, s{a}, s{b}, Bool.true_and]"])
         return name
     root = emit(0, len(words))
     lines.extend([f"def originalWords := {root}",
