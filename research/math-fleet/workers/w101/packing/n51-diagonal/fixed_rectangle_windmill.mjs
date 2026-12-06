@@ -9,6 +9,9 @@ export function windmillTargets(pool,targets,initial,options={}){
  function append(dic,k,val){let a=dic.get(k);if(!a)dic.set(k,a=[]);a.push(val);}
  for(let id=0;id<states.length;id++){const p=states[id];for(const [w,h] of p.w===p.h?[[p.w,p.h]]:[[p.w,p.h],[p.h,p.w]]){
    let key=w*512+h,arr=dims.get(key);if(!arr){dims.set(key,arr=[]);append(byW,w,[w,h]);append(byH,h,[w,h]);}arr.push(id);}}
+ const dominoes=options.tileKind==="domino";
+ if(options.tileKind!=null&&!["domino","oblong"].includes(options.tileKind))throw Error("unsupported tile type");
+ const correctShape=(k,w,h)=>Math.min(w,h)===k&&Math.max(w,h)===(dominoes?2*k:k+1);
  const lim=options.cap??10000000;let joins=0,shapes=0,answers=0,limited=false;
  function layout(i){const p=states[i];let T;if(p.T)T=p.T;else{const [a,b,w,d]=p.parts;T=[];for(const [j,offset] of [[a,0],[b,d]])for(let [k,x,y,c,h] of layout(j)){if(states[j].w!==w)[x,y,c,h]=[y,x,h,c];T.push([k,x,y+offset,c,h]);}}
   return p.transposed?T.map(([k,x,y,w,h])=>[k,y,x,h,w]):T;}
@@ -23,7 +26,7 @@ export function windmillTargets(pool,targets,initial,options={}){
      const ind=[0,1,2,3,4].sort((a,b)=>row[a].length-row[b].length),sel=[];
      function join(depth,used){
       if(limited)return;if(depth===5){const tag=W+"/"+H+"/"+used.toString(16);if(out.has(tag))return;const T=[];for(let k=0;k<5;k++){let i=sel[k],[hash,w,x,y]=part[k];for(let [j,u,v,c,d] of layout(i)){if(states[i].w!==w)[u,v,c,d]=[v,u,d,c];T.push([j,x+u,y+v,c,d]);}}
-       let a=T.reduce((v,t)=>v+t[3]*t[4],0);if(a!==W*H||new Set(T.map(t=>t[0])).size!==T.length)throw Error("wrong area");for(let i=0;i<T.length;i++){let [k,x,y,w,h]=T[i];if(x<0||y<0||x+w>W||y+h>H||w*h!==k*(k+1))throw Error("bounds");for(let j=0;j<i;j++){let [,u,v,c,d]=T[j];if(x<u+c&&u<x+w&&y<v+d&&v<y+h)throw Error("overlap");}}
+       let a=T.reduce((v,t)=>v+t[3]*t[4],0);if(a!==W*H||new Set(T.map(t=>t[0])).size!==T.length)throw Error("wrong area");for(let i=0;i<T.length;i++){let [k,x,y,w,h]=T[i];if(x<0||y<0||x+w>W||y+h>H||!correctShape(k,w,h))throw Error("bounds");for(let j=0;j<i;j++){let [,u,v,c,d]=T[j];if(x<u+c&&u<x+w&&y<v+d&&v<y+h)throw Error("overlap");}}
        out.set(tag,{w:W,h:H,T,mask:used.toString(16)});answers++;return;}
       const j=ind[depth];for(const id of row[j]){if(++joins>lim){limited=true;return;}const m=states[id].mask;if(used&m)continue;const next=used|m;if(!isAllowed(next))continue;sel[j]=id;join(depth+1,next);if(limited)return;}
      }

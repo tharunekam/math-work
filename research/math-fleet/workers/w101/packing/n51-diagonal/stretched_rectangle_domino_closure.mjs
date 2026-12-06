@@ -100,6 +100,7 @@ export function macroDominoCatalogue(M,sourceRectangles,prior,rounds=1,cap=12000
    out.push(row.t?[k,y+v,x+u,h,w]:[k,x+u,y+v,w,h]);}
   return out;
  }
+ if (options.visitRectangles) options.visitRectangles(nodes,geometry,bound);
  const boards=[];
  for(const i of squareRows){const v=nodes[i],key=v.mask.toString(16);if(old.has(key))continue;const tiles=geometry(i),side=v.w,area=tiles.reduce((s,t)=>s+t[3]*t[4],0);
   if(area!==side*side||new Set(tiles.map(t=>t[0])).size!==tiles.length)throw Error("bad board");
