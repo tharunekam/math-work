@@ -14,10 +14,12 @@ ROOT_ID = "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.
 FIRST = ROOT_ID + ".R1"
 SECOND = FIRST + ".H1.R1"
 THIRD = SECOND + ".H1.R1"
+PRIME127 = THIRD + ".H3.R1"
 REDUCTION_BLOBS = {
     "reductions/" + FIRST + ".lean": "a85f570615805b4f734d39b1c2969d3d8f81d114",
     "reductions/" + SECOND + ".lean": "1ce2e027d15076584ddcfa6f388426afd6daffd3",
     "reductions/" + THIRD + ".lean": "d7c48970484c78e99cf8bd3caf66fddbaaeb9721",
+    "reductions/" + PRIME127 + ".lean": "512b1e587343b3b3c0e9f514e57f17aa3b7cd7df",
 }
 ARM_BLOBS = {
     "prime61-h1": ("H1", "2b844722af6310adfc12e9bbd9c28647f8cae1ac", 332108),
@@ -55,6 +57,11 @@ def selected_sources(workspace, mode):
         (workspace / "work", "prime47", "reductions/" + SECOND + ".lean"),
         (workspace / "work", "prime61/small-horizon", "reductions/" + THIRD + ".lean"),
     ]
+    if mode == "prime383":
+        chain.extend([
+            (workspace / "work", "prime61/next-frontiers", "reductions/" + PRIME127 + ".lean"),
+            (workspace / "work", "prime61/prime383/direct", "proofs/" + PRIME127 + ".H1.lean"),
+        ])
     if mode in ARM_BLOBS:
         child = ARM_BLOBS[mode][0]
         folder = "prime61/rescaled" if mode == "prime61-h2" else "prime61/reflected"
@@ -67,7 +74,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "finite47", "prime61", *ARM_BLOBS}:
+    if mode not in {"compact", "compact-cuts", "finite47", "prime61", "prime383", *ARM_BLOBS}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -121,7 +128,7 @@ def stage(workspace):
             "node", str(generator / "render.mjs"),
             str(prices), str(generated)
         ], check=True)
-    if mode in ARM_BLOBS:
+    if mode in ARM_BLOBS or mode == "prime383":
         parent_receipt = generator / "verification/original-47654748999" / (THIRD + ".json")
         original_verdict = parent_receipt.read_bytes()
         if hashlib.sha256(original_verdict).hexdigest() != "bcbfffb758b304dcebc3d719fce68cd52d818d733c2e8e350816f0edb4f8f04c":
@@ -157,6 +164,12 @@ def stage(workspace):
                 raise ValueError("The full direct finite-47 source differs")
         if name == "reductions/" + THIRD + ".lean" and generated.read_bytes() != data:
             raise ValueError("prime61 renderer and submitted source differ")
+        if mode == "prime383" and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != (
+                "5a2dab65b18b08b61f19ec0727acfac472434e3e",
+                "aa706ab1abf8fc23116f2ee7ee00d80019ad7d569241a25bfc6cf911eb1665b2", 493294,
+            ):
+                raise ValueError("Changed 152084-state prime383 source")
         if mode in ARM_BLOBS and name.startswith("proofs/"):
             child, expected_blob, expected_size = ARM_BLOBS[mode]
             if (name, blob, len(data)) != ("proofs/" + THIRD + "." + child + ".lean", expected_blob, expected_size):
@@ -309,12 +322,12 @@ def run_sandbox(command, cwd, env, results):
     return process
 
 
-def check(workspace):
-    results = workspace / "results"
+def check(workspace, results=None, work_name="target"):
+    results = workspace / "results" if results is None else results
     prepared = json.loads((results / "prepared.json").read_text())
     canonical = workspace / "canonical"
     batch = workspace / "batch"
-    work = batch / "target"
+    work = batch / work_name
     if git(canonical, "rev-parse", "HEAD") != prepared["candidate_parent"]:
         raise ValueError("checker worktree is not the exact candidate parent")
     env = dict(os.environ, WS=str(canonical), BC=str(batch),
@@ -354,6 +367,46 @@ def check(workspace):
     print(json.dumps({"target": prepared["target"], "process_exit": process.returncode,
                       "verdict": verdict.get("verdict"), "reason": verdict.get("reason")}), flush=True)
     raise SystemExit(0 if accepted else 1)
+
+
+def check_prime383(workspace):
+    """Preserve an independent stock verdict for the reduction before checking its first child."""
+    results = workspace / "results"
+    canonical = workspace / "canonical"
+    inventory = json.loads((results / "source-blobs.json").read_text())
+    leaf = json.loads((results / "prepared.json").read_text())
+    parent = inventory[-2]
+    if parent["path"] != "reductions/" + PRIME127 + ".lean" or parent["candidate_commit"] != leaf["candidate_parent"]:
+        raise ValueError("the first child does not follow its exact prime127 prerequisite")
+    parent_results = results / "prime127"
+    parent_results.mkdir(exist_ok=True)
+    prepared = dict(leaf, mode="prime127", target=parent["path"],
+                    candidate_commit=parent["candidate_commit"], candidate_parent=parent["candidate_parent"],
+                    candidate_tree=git(canonical, "rev-parse", parent["candidate_commit"] + "^{tree}"),
+                    parent_tree=git(canonical, "rev-parse", parent["candidate_parent"] + "^{tree}"),
+                    private_prerequisites=inventory[:-2], context_label="w406-private-prime127")
+    write_json(parent_results / "prepared.json", prepared)
+    git(canonical, "checkout", "--quiet", "--detach", parent["candidate_parent"])
+    try:
+        check(workspace, parent_results, "target-prime127")
+    except SystemExit as outcome:
+        parent_exit = outcome.code
+    finally:
+        git(canonical, "checkout", "--quiet", "--detach", leaf["candidate_parent"])
+    # The top-level receipt publisher preserves this subcheck even if the child fails later.
+    write_json(results / "prime127-stock.json", {
+        path.name: path.read_text(encoding="utf-8") for path in parent_results.iterdir() if path.is_file()
+    })
+    parent_outcomes = json.loads((parent_results / "outcomes.json").read_text())
+    if parent_exit:
+        write_json(results / "outcomes.json", parent_outcomes)
+        raise SystemExit(parent_exit)
+    try:
+        check(workspace)
+    finally:
+        target = results / "outcomes.json"
+        child_outcomes = json.loads(target.read_text()) if target.is_file() else []
+        write_json(target, parent_outcomes + child_outcomes)
 
 
 def windows_receipt(workspace):
@@ -430,4 +483,5 @@ def save(workspace):
 
 if __name__ == "__main__":
     action, workspace = sys.argv[1:]
-    {"stage": stage, "check": check, "save": save, "windows-receipt": windows_receipt}[action](Path(workspace).resolve())
+    stock_check = check_prime383 if os.environ.get("MODE") == "prime383" else check
+    {"stage": stage, "check": stock_check, "save": save, "windows-receipt": windows_receipt}[action](Path(workspace).resolve())
