@@ -122,6 +122,7 @@ theorem no_11011 {a b c d : Nat→Bool} {p : Nat} (four : p%4=0)
     funext i
     rw [hd,period,or_halves]
   rw [outer,show 4*p=2*(2*p) by omega,neg_even]
+  rw [show 2*(2*p)=4*p by omega]
   exact middle_even four ha hb hc
 
 end Rule30RightClocks
