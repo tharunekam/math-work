@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 def gp(command):
-    result = subprocess.run(["gp", "-fq"], input=command+"\nquit\n", text=True,
+    result = subprocess.run(["gp", "-s", "536870912", "-fq"], input=command+"\nquit\n", text=True,
                             capture_output=True, timeout=1800)
     if result.returncode or result.stderr.strip():
         raise RuntimeError((result.returncode,result.stderr,result.stdout))
