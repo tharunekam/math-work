@@ -9,7 +9,7 @@ open FourDigitProjections
 
 theorem number_injective (p q : Point) (eq : number p=number q) : p=q := by
   have rel : [p].Perm [q] :=
-    sum_unique [p] [q] (by decide) (by decide) (by simpa using eq)
+    sum_unique [p] [q] (by simp) (by simp) (by simpa using eq)
   simpa using rel.subset (List.mem_cons_self : p ∈ [p])
 
 private theorem preimage (u : List Nat) (h : ∀ x∈u, ∃ p, number p=x) :
