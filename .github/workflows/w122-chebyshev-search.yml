@@ -7,6 +7,9 @@ on:
       - 'research/math-fleet/workers/w122/mo-511399/projective-grids/primitive-chebyshev-input-sieve.mjs'
       - 'research/math-fleet/workers/w122/mo-511399/projective-grids/general-chebyshev-candidates.mjs'
       - 'research/math-fleet/workers/w122/mo-511399/projective-grids/verify-small-input-whole-curves.mjs'
+      - 'research/math-fleet/workers/w122/mo-511399/projective-grids/verify-chebyshev-whole-curves.mjs'
+      - 'research/math-fleet/workers/w122/mo-511399/projective-grids/verify-chebyshev-groups.mjs'
+      - 'research/math-fleet/workers/w122/mo-511399/projective-grids/two-marked-family.mjs'
 permissions:
   contents: read
 jobs:
@@ -47,10 +50,12 @@ jobs:
           assert whole["rawModels"] == 12 and whole["primitiveCurves"] == 11
           common, common_hash = run("five-whole-curves", "common-pell-triples/complete-five.mjs")
           assert common["completeCurves"] == 5
+          additional, additional_hash = run("two-whole-curves", "projective-grids/verify-chebyshev-whole-curves.mjs")
+          assert additional["completeCurves"] == 2
           receipt = {"source": "${{ github.sha }}", "candidate_curves": len(generated["rows"]),
                      "primitive_specializations": sum(row["specializations"] for row in primitive["results"]),
-                     "whole_curves": whole["primitiveCurves"] + common["completeCurves"],
-                     "script_sha256": [generator_hash, primitive_hash, whole_hash, common_hash]}
+                     "whole_curves": whole["primitiveCurves"] + common["completeCurves"] + additional["completeCurves"],
+                     "script_sha256": [generator_hash, primitive_hash, whole_hash, common_hash, additional_hash]}
           (results / "replay.json").write_text(json.dumps(receipt, indent=2))
           print(json.dumps(receipt))
       - if: always()
@@ -58,4 +63,43 @@ jobs:
         with:
           name: w122-constructive-replay-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
+          retention-days: 30
+  groups:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        first: [0, 19, 38, 57, 76]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399/projective-grids
+      - name: Replay signed point combinations
+        shell: python
+        run: |
+          import json, pathlib, subprocess
+          root = pathlib.Path("research/math-fleet/workers/w122/mo-511399/projective-grids")
+          result = subprocess.run(["node", str(root / "verify-chebyshev-groups.mjs"),
+                                   "${{ matrix.first }}", "19", "6"],
+                                  capture_output=True, text=True, timeout=5100)
+          pathlib.Path("group-search.log").write_text(result.stderr, encoding="utf-8")
+          assert result.returncode == 0, (result.returncode, result.stderr)
+          actual = json.loads(result.stdout)
+          expected = json.loads((root / "chebyshev-general-b-group-all.json").read_text())["results"]
+          first = int("${{ matrix.first }}")
+          assert actual["results"] == expected[first:first+19]
+          pathlib.Path("group-search.json").write_text(result.stdout, encoding="utf-8")
+          print(json.dumps({"first":first,"curves":len(actual["results"]),
+                            "maximum_inputs":max(len(row["marks"]) for row in actual["results"])}))
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w122-chebyshev-groups-${{ matrix.first }}-${{ github.sha }}
+          path: |
+            group-search.json
+            group-search.log
           retention-days: 30

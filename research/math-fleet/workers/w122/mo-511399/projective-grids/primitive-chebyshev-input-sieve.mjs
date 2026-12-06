@@ -110,7 +110,7 @@ export function primitivePellSieve(Bnumber, powerLimit=2000, inputLimit=8192) {
 }
 
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
-  const [first=3,last=16,powerLimit=2000,inputLimit=8192] = process.argv.slice(2).map(Number);
+  const [first=3,last=64,powerLimit=2000,inputLimit=8192] = process.argv.slice(2).map(Number);
   if (!Number.isSafeInteger(first) || !Number.isSafeInteger(last) || first<3 || last<first) {
     throw Error('Expected an increasing integer B range starting at 3 or greater');
   }

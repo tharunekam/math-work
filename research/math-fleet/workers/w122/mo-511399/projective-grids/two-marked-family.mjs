@@ -10,7 +10,24 @@ function pool(A,B,C,bases,rad){
 let ca=A*B*C,cb=A*B+B*C+C*A,cc=A+B+C;
 function plus(P,Q){if(!P)return Q;if(!Q)return P;let [x,y]=P,[u,v]=Q,m;if(!cmp(x,u)){if(cmp(y,v)||!y[0])return null;m=div(add(add(mul(R(3n*ca),sq(x)),mul(R(2n*cb),x)),R(cc)),mul(R(2n),y))}else m=div(sub(y,v),sub(x,u));let z=sub(sub(div(sub(sq(m),R(cb)),R(ca)),x),u);return [z,sub(mul(m,sub(x,z)),y)]}
 let roots=[A,B,C].map(a=>R(-1n,a)),gen=bases.map(n=>{let y=(1n+A*n)*(1n+B*n)*(1n+C*n),Y=root(y);if(Y*Y!==y)throw Error('base');return [R(n),R(Y)]});
-let pts=new Map;function visit(P,rem,first){if(P){pts.set(String(P[0]),P[0])}if(!rem)return;for(let i=first;i<gen.length;i++)for(let sg of (P?[1,-1]:[1])){let Q=gen[i];let S=plus(P,sg===1?Q:[Q[0],neg(Q[1])]);if(S)visit(S,rem-1,i)}}visit(null,rad,0);
+let pts=new Map;
+const multiples=gen.map(base=>{
+  const row=[null];
+  for(let n=1;n<=rad;n++)row.push(plus(row[n-1],base));
+  return row;
+});
+function visit(P,remaining,start){
+  if(P)pts.set(String(P[0]),P[0]);
+  for(let i=start;i<gen.length;i++){
+    for(let n=1;n<=remaining;n++){
+      const Q=multiples[i][n];
+      if(!Q)continue;
+      visit(plus(P,Q),remaining-n,i+1);
+      if(P)visit(plus(P,[Q[0],neg(Q[1])]),remaining-n,i+1);
+    }
+  }
+}
+visit(null,rad,0);
 let marks=new Set;function mark(x){if(x[1]!==1n||x[0]<=0n)return;let n=x[0],y=(1n+A*n)*(1n+B*n)*(1n+C*n);if(root(y)**2n!==y)throw Error('chord');marks.add(String(n))}
 for(let x of pts.values()){mark(x);for(let i=0;i<3;i++){let g=sub(x,roots[i]);if(!g[0])continue;let z=add(roots[i],div(mul(sub(roots[i],roots[(i+1)%3]),sub(roots[i],roots[(i+2)%3])),g));mark(z)}}return [...marks].sort((a,b)=>Z(a)<Z(b)?-1:1)}
 function paramBatch(Pmax,Imax,Jmax,N,rad,plo,phi){let count=0,qcount=0,hist={},hits=[],fa=[],seen=new Set;let simple=(a,b)=>gcd(Z(a),Z(b))===1n;for(let P=2;P<=Pmax;P++){if(P<plo||P>phi)continue;for(let Q=1;Q<P;Q++)if(simple(P,Q))for(let I=1;I<=Imax;I++)for(let J=1;J<=Jmax;J++)if(simple(I,J)){let f=familyParams(P,Q,I,J);if(!f)continue;let per=0,Ss=0;
@@ -21,7 +38,7 @@ function familyDirections(Pmax,Imax,Jmax){let n=0,good=0,multi=0,Zs=[];for(let P
 function midFamily(Pmax,cap,lo,hi){let passed=0,trials=0,bounds=0,good=[],fam=0;for(let q of [1,2])for(let m of(q===1?[1,2]:[1]))for(let p=Math.max(lo,q+1);p<=Math.min(hi,Pmax);p++){if(gcd(Z(p),Z(q))!==1n||((p+q)*m*q)%2)continue;let n=p-q,u=m*q*q,delta=2/(m*q),h=p+q,r0=0,step=0;for(let a=1;a<=2*n;a++){if((h*a+delta)%n)continue;if(!r0)r0=a;else {step=a-r0;break}}if(!r0||!step)continue;fam++;let A=Z(4*p),B=Z(m*q*(p+q)**2),C=Z(2*p),D=Z(m*p*p*(p+q));let row=mtables.map(([ell,sq])=>{let mod=Z(ell),a=Number((A+B*Z(r0))%mod),b=Number(B*Z(step)%mod),c=Number((C+D*Z(r0))%mod),d=Number(D*Z(step)%mod),valid=new Uint8Array(ell);for(let j=0;j<ell;j++)valid[j]=sq[2*((a+b*j)%ell)*((c+d*j)%ell)%ell];let words=new Uint32Array(ell);for(let w=0;w<ell;w++)for(let j=0;j<32;j++)if(valid[(w*32+j)%ell])words[w]|=1<<j;return{ell,words}});
 let pos=Array(row.length).fill(0),N=Math.floor((cap-r0)/step)+1;trials+=N;for(let w=0;32*w<N;w++){let bits=-1;for(let i=0;i<row.length;i++){bits&=row[i].words[pos[i]];if(++pos[i]===row[i].ell)pos[i]=0}while(bits){let low=bits&-bits,j=32*w+31-Math.clz32(low);bits=(bits^low)>>>0;if(j>=N)continue;let a=Z(r0+j*step),X=2n*(A+B*a)*(C+D*a);passed++;if(root(X)**2n!==X)continue;
 let b=(Z(h)*a+Z(delta))/Z(n),num=Z(h)*(1n+Z(p*m*q)*a)**2n-Z(n),den=Z(u*n);if(num%den)continue;let c=num/den,g=gcd(a,gcd(b,c)),abc=[a/g,b/g,c/g],base=[0n,Z(u)*g,Z(m*p*p)*g,Z((p+q)*m*q/2)*g],marks=pool(...abc,base,4);bounds++;good.push({p,q,m,a:String(a),abc:abc.map(String),marks})}}}return{fam,trials,passed,bounds,good}}
-export {pool};
+export {pool, R, add, mul, sub, div, neg, cmp, sq, root, lcm};
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
 const [p=250, a=30000000] = process.argv.slice(2).map(Number);
 console.log(JSON.stringify(midFamily(p,a,2,p)));
