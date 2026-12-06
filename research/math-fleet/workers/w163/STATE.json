@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Unconditional good-direction density at the random-old threshold is impossible even for fair random graphs (new graph-only threshold). Independent graph lifts in superquadratic regime m/q²→∞ still admit compatible lifted affine flats. Seek structured non-affine mixed witnesses and exceptional templates, or deterministic dimension raising; do not pursue the false unconditional positive-density route at the lower threshold.",
+  "next_work": "Generic diagonal and balanced transverse simplex witnesses do not fill the gap: their joint threshold is k²/6, worse than affine flats by a logarithmic factor. Seek intermediate additive structure, e.g. union of several affine cosets with affinely independent quotient representatives. Use existing exact common-period factorization and count actual supported planes and edge directions, not whole span constraints. Continue deterministic dimension-raising or exceptional old templates; random results alone cannot decide the root.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -306,7 +306,7 @@
       "status": "Hosted repair run 47620180796 observed completed success; artifact metadata in latest_verification_observation."
     }
   },
-  "public_observation": "2026-12-06: public exact Left to Solve page remains open, 0 active site agents. Brave requires originating browser context; public web read used. W72 receipts and solved-elsewhere API inaccessible via web. No duplicates or new filings; W99 exclusions and W120 ownership unchanged. Both exact W72 upstream paths returned 404 on canonical main; no landing confirmed.",
+  "public_observation": "Exact Left to Solve root page rechecked 2026-12-06: open. Brave unavailable in scheduled context; W72 signed receipt endpoints remain inaccessible; no credit claimed. Preserve W99 priority exclusions.",
   "anchor_suppression": {
     "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/ANCHOR_SUPPRESSION.md",
     "result": "For any H, deterministic lift makes every affine plane meeting H but not contained in H nonconstant in graph triangle parity. For compatible H every mixed split has r_s≤2 on H and sum of common-fiber products ≤2|H|; arbitrary H has single-fiber overlap rigidity.",
@@ -774,7 +774,7 @@
     "lean_candidate_commit": "aadb8fa93930202240002a13a9b6289415fb1e9a",
     "workflow_commit": "fd0962f37178ed3c98cf301d472299c6ffe4b525",
     "hosted_run": 47645173107,
-    "hosted_status": "original audit failed; all seven Lean declarations axiom-free; original source syntax error function(){; current source corrected and executed independently with exact receipt match; replay queued",
+    "hosted_status": "original audit failed due to JS syntax; repaired hosted replay completed success",
     "result": "Use weighted local counts C*=sum 3^d4^(4-d) on the four nonpencil blocks; J*70^r<=127714^7*57^r. Tilted crossing factor F*<901/1000 from exact conditional marginals and fourth-column support. Gibbs inequality and uniform flag averaging give simultaneous weighted and unweighted affine entropy bounds. Split at delta=163/200; exact exponent comparisons show h<=p_H log2 7+3(B-p_H)*251/300. Deficit >=49/300 asymptotically, not a root solution.",
     "audit": {
       "anchoredAssignments": 2470629,
@@ -806,7 +806,7 @@
       "minHalf": 6,
       "independentAllGraphEnumerations": "Local separate 2^21 bit-mask enumeration reproduced weighted maxima for both syndrome representatives and exact tilted slice minima; remote block-first audit independent."
     },
-    "lean_status": "Seven helper candidates; no local Lean; pinned run queued; no root checker or submission.",
+    "lean_status": "Seven Lean 4.33.1 helpers axiom-free; exact audit receipt matched; no stock root checker.",
     "prior_method": "Gibbs relative entropy (nonnegative KL), prior quotient geometry and row mismatch; no external novelty claim.",
     "repair": {
       "failed_run": 47645173107,
@@ -818,7 +818,24 @@
       "receipt_blob": "fe80eb26057a29fc8e648bdd5ae1d63ce269f449",
       "workflow_replay_commit": "f7ae2fe0abcb1bf84f885bb6b5f38e63992091c2",
       "replay_run": 47672215101,
-      "status": "queued"
+      "status": "completed success",
+      "receipt": {
+        "run": 47672215101,
+        "job": 146153727930,
+        "artifact_id": 16009327174,
+        "digest": "sha256:67775852f86c09c645c389727af87d5a4b31f2dc76605b327f9d3c598c46a772",
+        "declarations": [
+          "weightedTable",
+          "slopePositive",
+          "weightedFactor",
+          "unweightedFactor",
+          "tiltedLogComparison",
+          "originalLogComparison",
+          "deviationWeight"
+        ],
+        "axioms": [],
+        "audit": "Exact audit receipt matches."
+      }
     }
   },
   "state_tilt": {
@@ -910,9 +927,38 @@
     "lean_candidate_commit": "62ced148d705702bfc79b1bd45504330c352c664",
     "workflow_commit": "8fa7b38cca797831452bfbc320d59e9cb12bd50a",
     "hosted_run": 47672459488,
-    "hosted_status": "queued",
-    "lean_status": "Seven core helper candidates; local Lean absent; analytic main theorems not kernel-formalized; no root checker.",
-    "prior_method": "Earlier affine README establishes individual flat rank. Joint rank follows from restriction surjectivity; standard second moment, Gaussian counts, greedy packing and union bound. No external originality claim."
+    "hosted_status": "completed success",
+    "lean_status": "Pinned Lean 4.33.1 verified seven helpers with allowed axioms only; analytic main theorems not kernel-formalized; no root checker.",
+    "prior_method": "Earlier affine README establishes individual flat rank. Joint rank follows from restriction surjectivity; standard second moment, Gaussian counts, greedy packing and union bound. No external originality claim.",
+    "receipt": {
+      "run": 47672459488,
+      "job": 146154494574,
+      "artifact_id": 16006313946,
+      "digest": "sha256:bf9a85b780c1c9c704e6cbbdd8864ff23a2b682d222b9bce5e2f293b9c8df45c",
+      "declarations": {
+        "translateCollision": [],
+        "disjointTranslates": [],
+        "potentialDifference": [
+          "propext"
+        ],
+        "cutUnique": [
+          "propext"
+        ],
+        "rankSixFormula": [
+          "propext",
+          "Quot.sound"
+        ],
+        "rankSixStep": [
+          "propext",
+          "Quot.sound"
+        ],
+        "rankSixIncrement": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "audit": "Exact audit receipt matches."
+    }
   },
   "polynomial_lift": {
     "proof": "research/math-fleet/workers/w163/affine/polynomial-lift/POLYNOMIAL_LIFT.md",
@@ -1110,5 +1156,33 @@
       }
     ],
     "prior_method": "Gaussian incidence and first/second moments, previous exact old compatibility rank; internal deduction, no external novelty claim."
+  },
+  "simplex_threshold": {
+    "proof": "research/math-fleet/workers/w163/affine/simplex-threshold/SIMPLEX_THRESHOLD.md",
+    "proof_commit": "93004718e1d692ed2604868911b9b0473e9e5d7e",
+    "audit_commit": "93004718e1d692ed2604868911b9b0473e9e5d7e",
+    "lean_candidate_commit": "93004718e1d692ed2604868911b9b0473e9e5d7e",
+    "workflow_commit": "93004718e1d692ed2604868911b9b0473e9e5d7e",
+    "result": "Diagonal simplex and balanced transverse simplex splits of size k=2a have joint random old+graph threshold m~(2/3)a²=k²/6, and graph-only possible-pattern threshold m~a²/2. Exact diagonal cone normal form: each normalized edge between shared-index roots equals the old triple t_ijk; joint exponent D_a+3 binom(a,3), graph-only exponent 3 binom(a,3)-U_a. Transverse joint exponent D_a+D_b+ab(a+b-4)/2+1, leading (a+b)^3/6; balanced second moment controlled by common root-direction supports via equivalence blocks. Unlike generic simplex witnesses, intermediate common-period unions of cosets may still matter near the affine threshold.",
+    "audit": {
+      "single": 400,
+      "normalChecks": 200,
+      "graphProjection": 400,
+      "pairChecks": 400,
+      "rankChecks": 800,
+      "zero": 54,
+      "positive": 346,
+      "coincident": 92
+    },
+    "hosted_run": 47705893739,
+    "hosted_status": "queued",
+    "lean_status": "Seven core candidate helpers; local Lean and direct git transport unavailable; full analytic thresholds not kernel-formalized; no stock checker.",
+    "blobs": {
+      "SIMPLEX_THRESHOLD.md": "0486326a0d723c5ae3df51df1a7bc267891c32b8",
+      "audit.cjs": "9ac7afdf5722072083ed5661446cc1b6209d233c",
+      "audit-receipt.json": "793efae01b443b7d6f1d7639eb35232b1f563aac",
+      "SimplexThreshold.lean": "1dbb9a047df58c8fa3f2c41f07fca015a2e4c0e3",
+      "workflow": "9fb4b54b9d2f5dcc259b184064bc7c9225398ad0"
+    }
   }
 }
