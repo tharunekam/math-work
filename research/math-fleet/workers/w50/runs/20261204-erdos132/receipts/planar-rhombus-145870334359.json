@@ -1,0 +1,90 @@
+{
+  "run_id": 47582615043,
+  "job_id": 145870334359,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47582615043/job/145870334359",
+  "source_checkout": "d582555a409d58d3b84b267bf1e9fc095e3868a8",
+  "platform": "windows-2022; x86_64-w64-windows-gnu",
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "accepted_modules": 2,
+  "overall_verdict": "PARTIAL",
+  "modules": {
+    "ThirteenCutCore": {
+      "verdict": "PASS",
+      "source_sha256": "47fc64257fa7d6b4b272492ee8f42b7ce64cd3e5d38ebad3adfec03aadef1d10",
+      "command": "lean -j1 -o ThirteenCutCore.olean ThirteenCutCore.lean",
+      "exit_code": 0,
+      "axioms": {
+        "Erdos132.ThirteenCuts.of_member": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "diagnostics": []
+    },
+    "PlanarGram": {
+      "verdict": "PASS",
+      "source_sha256": "9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9",
+      "command": "lean -j1 -o PlanarGram.olean PlanarGram.lean",
+      "exit_code": 0,
+      "axioms": {
+        "Erdos132.PlanarGram.sqDist_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.PlanarGram.sqDist_coords": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.PlanarGram.gram_eq_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "diagnostics": []
+    },
+    "RhombusPolarization": {
+      "verdict": "FAIL",
+      "source_sha256": "f14b43971ac932ffb1df87b7e9228300ae8d64e636ae031487aa9b351f327cbc",
+      "command": "lean -j1 -o RhombusPolarization.olean RhombusPolarization.lean",
+      "exit_code": 1,
+      "axioms": {
+        "Erdos132.RhombusPolarization.same_midpoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.RhombusPolarization.polarization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.RhombusPolarization.diagonal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.RhombusPolarization.row": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "diagnostics": [
+        "RhombusPolarization.lean:137:2: error: Type mismatch: After simplification, term"
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15961123146,
+      "name": "native-gram-pencils-pencils",
+      "digest": "sha256:d8157ae5c5b5723db817a84cace43afe20fdcd2a3c971859161d8346e93d9132",
+      "size_in_bytes": 1845
+    }
+  ]
+}
