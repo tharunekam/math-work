@@ -10,7 +10,7 @@ Fix the ordinary cardinality \(m\). If \(W_1(S)=W_3(T)\), either of the followin
 * \(T\) consists of a fixed exceptional base \(B\) and at most four further elements. The four elements can have arbitrary spacings, order and distance from \(B\).
 * All the elements of \(T\) are free, and \(1\le |T|\le6\). In particular, at the registered odd order five the bound depends only on \(m\).
 
-The result allows every ordinary cardinality, with the bound depending on that cardinality. It imposes no adjacency or parity condition. It gives effective finiteness, leaving the finite candidate pairs to be tested. For example, when all five exceptional marks are free, the explicit bounds are 2,076,672 at \(m=3\), 81,900,000 at \(m=5\), and 1,144,790,653,440 at \(m=9\). The large constants come from a uniform determinant estimate.
+The result allows every ordinary cardinality, with the bound depending on that cardinality. It imposes no adjacency or parity condition. It gives effective finiteness, leaving the finite candidate pairs to be tested. For example, when all five exceptional marks are free, the explicit bounds are 2,076,672 at \(m=3\), 81,900,000 at \(m=5\), and 1,144,790,653,440 at \(m=9\). The large constants come from a uniform determinant estimate. The cited [2,001-cardinality theorem](../leading-term/Cardinality2001.md) and [near-diagonal result](../sparse-cardinalities/CompleteTwentyOrders.md) already exclude these small odd examples outright. The fixed-order height theorem also applies outside those ranges, and a [direct five-mark check](../five-mark-orders/FiveMarkOrders.md) proves full exclusions at much larger ordinary orders.
 
 ## Positive directions in an exact identity
 
