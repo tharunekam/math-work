@@ -47,7 +47,7 @@ theorem joint_reduction {ι : Type*} (s t : ι → Nat) (row col : ι) (K B : Na
   · left
     exact ⟨Nat.fib (s row),fun j => ⟨t j,ht j,by simp only [value,common j]⟩⟩
   right
-  push_neg at common
+  push Not at common
   obtain ⟨j,diff⟩ := common
   have sr := hs row
   have js := maxRow j
