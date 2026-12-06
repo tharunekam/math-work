@@ -95,4 +95,6 @@ assert.deepEqual(reflectedSearch(45,[],4),record.primary);
 for(const r of record.independent){assert.deepEqual(nearSkew(90,4,r.prefix,true,[]),r);assert.equal(r.list.length,0);}
 assert.deepEqual(record.independent.map(r=>r.prefix),[[[23,1]],[[23,2]]]);
 assert.equal(record.primary.found.length,0);
-console.log('Verified the lower bound of one full reflection pair in every 41-set.');
+assert.deepEqual(reflectedSearch(45,[],5),record.noForty);
+assert.equal(record.noForty.found.length,0);
+console.log('Verified that every 41-set has at least two full reflection pairs.');
