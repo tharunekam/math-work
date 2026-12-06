@@ -1,0 +1,494 @@
+﻿2026-12-06T22:03:27.1978812Z Current runner version: '2.338.2'
+2026-12-06T22:03:27.1993197Z ##[group]Runner Image Provisioner
+2026-12-06T22:03:27.1993841Z Hosted Compute Agent
+2026-12-06T22:03:27.1994293Z Version: 20261111.635
+2026-12-06T22:03:27.1994738Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T22:03:27.1995236Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T22:03:27.1995772Z Worker ID: {ba64b062-97ce-439b-a700-f5a7b37acf25}
+2026-12-06T22:03:27.1996285Z Region: westus2
+2026-12-06T22:03:27.1996687Z Cloud: Azure
+2026-12-06T22:03:27.1997066Z ##[endgroup]
+2026-12-06T22:03:27.1997964Z ##[group]Operating System
+2026-12-06T22:03:27.1998571Z Ubuntu
+2026-12-06T22:03:27.1998950Z 24.04.5
+2026-12-06T22:03:27.1999322Z LTS
+2026-12-06T22:03:27.1999691Z ##[endgroup]
+2026-12-06T22:03:27.2000072Z ##[group]Runner Image
+2026-12-06T22:03:27.2000513Z Image: ubuntu-24.04-arm
+2026-12-06T22:03:27.2000944Z Version: 20261129.199.1
+2026-12-06T22:03:27.2001845Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261129.199/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-06T22:03:27.2002930Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261129.199
+2026-12-06T22:03:27.2003624Z ##[endgroup]
+2026-12-06T22:03:27.2004396Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T22:03:27.2005625Z Contents: read
+2026-12-06T22:03:27.2006014Z Metadata: read
+2026-12-06T22:03:27.2006383Z ##[endgroup]
+2026-12-06T22:03:27.2007649Z Secret source: Actions
+2026-12-06T22:03:27.2008301Z Cache mode: write
+2026-12-06T22:03:27.2008857Z Prepare workflow directory
+2026-12-06T22:03:27.2206472Z Prepare all required actions
+2026-12-06T22:03:27.2252001Z Getting action download info
+2026-12-06T22:03:27.5374459Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T22:03:27.6581410Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T22:03:27.8007255Z Complete job name: verify
+2026-12-06T22:03:27.8494049Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T22:03:27.8494749Z with:
+2026-12-06T22:03:27.8495138Z   ref: b5292fd611c8c0b9515ba2582dc30755366540f9
+2026-12-06T22:03:27.8495639Z   path: worker
+2026-12-06T22:03:27.8496036Z   persist-credentials: false
+2026-12-06T22:03:27.8496623Z   sparse-checkout: /research/lefttosolve/mo-364725/order-seventeen-degree-five/
+2026-12-06T22:03:27.8497248Z   sparse-checkout-cone-mode: false
+2026-12-06T22:03:27.8497844Z   repository: tharunekam/math-work
+2026-12-06T22:03:27.8501048Z   token: ***
+2026-12-06T22:03:27.8501422Z   ssh-strict: true
+2026-12-06T22:03:27.8501851Z   ssh-user: git
+2026-12-06T22:03:27.8502213Z   clean: true
+2026-12-06T22:03:27.8502559Z   fetch-depth: 1
+2026-12-06T22:03:27.8502943Z   fetch-tags: false
+2026-12-06T22:03:27.8503328Z   show-progress: true
+2026-12-06T22:03:27.8503688Z   lfs: false
+2026-12-06T22:03:27.8504057Z   submodules: false
+2026-12-06T22:03:27.8504464Z   set-safe-directory: true
+2026-12-06T22:03:27.8504946Z   allow-unsafe-pr-checkout: false
+2026-12-06T22:03:27.8505487Z ##[endgroup]
+2026-12-06T22:03:27.9105264Z Syncing repository: tharunekam/math-work
+2026-12-06T22:03:27.9106515Z ##[group]Getting Git version info
+2026-12-06T22:03:27.9107084Z Working directory is '/home/runner/work/math-work/math-work/worker'
+2026-12-06T22:03:27.9108092Z [command]/usr/bin/git version
+2026-12-06T22:03:27.9142771Z git version 2.56.1
+2026-12-06T22:03:27.9153082Z ##[endgroup]
+2026-12-06T22:03:27.9158380Z Temporarily overriding HOME='/home/runner/work/_temp/83a9c5b8-1719-4390-b1ff-422ddf370a06' before making global git config changes
+2026-12-06T22:03:27.9159443Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T22:03:27.9160506Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/worker
+2026-12-06T22:03:27.9181207Z ##[group]Initializing the repository
+2026-12-06T22:03:27.9183312Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/worker
+2026-12-06T22:03:27.9240946Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T22:03:27.9241896Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T22:03:27.9242889Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T22:03:27.9243522Z hint: call:
+2026-12-06T22:03:27.9243956Z hint:
+2026-12-06T22:03:27.9244513Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T22:03:27.9245072Z hint:
+2026-12-06T22:03:27.9245618Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T22:03:27.9246395Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T22:03:27.9247043Z hint:
+2026-12-06T22:03:27.9247465Z hint: 	git branch -m <name>
+2026-12-06T22:03:27.9248071Z hint:
+2026-12-06T22:03:27.9248589Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T22:03:27.9249435Z Initialized empty Git repository in /home/runner/work/math-work/math-work/worker/.git/
+2026-12-06T22:03:27.9251596Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T22:03:27.9274701Z ##[endgroup]
+2026-12-06T22:03:27.9275333Z ##[group]Disabling automatic garbage collection
+2026-12-06T22:03:27.9277241Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T22:03:27.9299290Z ##[endgroup]
+2026-12-06T22:03:27.9299866Z ##[group]Setting up auth
+2026-12-06T22:03:27.9302609Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:03:27.9315938Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:03:27.9510410Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:03:27.9527189Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:03:27.9653432Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:03:27.9671092Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:03:27.9793943Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T22:03:27.9815543Z ##[endgroup]
+2026-12-06T22:03:27.9816179Z ##[group]Fetching the repository
+2026-12-06T22:03:27.9820387Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin b5292fd611c8c0b9515ba2582dc30755366540f9
+2026-12-06T22:03:28.2570236Z From https://github.com/tharunekam/math-work
+2026-12-06T22:03:28.2571140Z  * branch            b5292fd611c8c0b9515ba2582dc30755366540f9 -> FETCH_HEAD
+2026-12-06T22:03:28.2573050Z ##[endgroup]
+2026-12-06T22:03:28.2573845Z ##[group]Determining the checkout info
+2026-12-06T22:03:28.2574626Z ##[endgroup]
+2026-12-06T22:03:28.2575394Z ##[group]Setting up sparse checkout
+2026-12-06T22:03:28.2576296Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-06T22:03:28.2594744Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-06T22:03:28.2606657Z .git/info/sparse-checkout
+2026-12-06T22:03:28.2610693Z ##[endgroup]
+2026-12-06T22:03:28.2611336Z ##[group]Checking out the ref
+2026-12-06T22:03:28.2612948Z [command]/usr/bin/git checkout --progress --force b5292fd611c8c0b9515ba2582dc30755366540f9
+2026-12-06T22:03:28.4476917Z Note: switching to 'b5292fd611c8c0b9515ba2582dc30755366540f9'.
+2026-12-06T22:03:28.4477412Z 
+2026-12-06T22:03:28.4477964Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T22:03:28.4478750Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T22:03:28.4479749Z state without impacting any branches by switching back to a branch.
+2026-12-06T22:03:28.4480268Z 
+2026-12-06T22:03:28.4480570Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T22:03:28.4481276Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T22:03:28.4481688Z 
+2026-12-06T22:03:28.4481933Z   git switch -c <new-branch-name>
+2026-12-06T22:03:28.4482223Z 
+2026-12-06T22:03:28.4482438Z Or undo this operation with:
+2026-12-06T22:03:28.4482703Z 
+2026-12-06T22:03:28.4482891Z   git switch -
+2026-12-06T22:03:28.4483159Z 
+2026-12-06T22:03:28.4483536Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T22:03:28.4484000Z 
+2026-12-06T22:03:28.4484564Z HEAD is now at b5292fd Exclude degree-five order-seventeen incidence; record verified order-fifteen and sixteen Lean audits
+2026-12-06T22:03:28.4486290Z ##[endgroup]
+2026-12-06T22:03:28.4509236Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T22:03:28.4522332Z b5292fd611c8c0b9515ba2582dc30755366540f9
+2026-12-06T22:03:28.4528275Z ##[group]Removing auth
+2026-12-06T22:03:28.4530692Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:03:28.4548167Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:03:28.4684178Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:03:28.4697043Z http.https://github.com/.extraheader
+2026-12-06T22:03:28.4707803Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T22:03:28.4724777Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:03:28.4859575Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:03:28.4876320Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:03:28.5008355Z ##[endgroup]
+2026-12-06T22:03:28.5195973Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T22:03:28.5196986Z with:
+2026-12-06T22:03:28.5197491Z   ref: c64b6e141e4e73bdbc760ae10020d764f2b39ed6
+2026-12-06T22:03:28.5198093Z   path: installer
+2026-12-06T22:03:28.5198529Z   persist-credentials: false
+2026-12-06T22:03:28.5199148Z   sparse-checkout: /research/math-fleet/workers/w35/hosted/elan-init.sh
+2026-12-06T22:03:28.5199781Z   sparse-checkout-cone-mode: false
+2026-12-06T22:03:28.5200280Z   repository: tharunekam/math-work
+2026-12-06T22:03:28.5203755Z   token: ***
+2026-12-06T22:03:28.5204146Z   ssh-strict: true
+2026-12-06T22:03:28.5204575Z   ssh-user: git
+2026-12-06T22:03:28.5204970Z   clean: true
+2026-12-06T22:03:28.5205368Z   fetch-depth: 1
+2026-12-06T22:03:28.5205771Z   fetch-tags: false
+2026-12-06T22:03:28.5206203Z   show-progress: true
+2026-12-06T22:03:28.5206656Z   lfs: false
+2026-12-06T22:03:28.5207043Z   submodules: false
+2026-12-06T22:03:28.5207468Z   set-safe-directory: true
+2026-12-06T22:03:28.5208047Z   allow-unsafe-pr-checkout: false
+2026-12-06T22:03:28.5208529Z ##[endgroup]
+2026-12-06T22:03:28.5704572Z Syncing repository: tharunekam/math-work
+2026-12-06T22:03:28.5707059Z ##[group]Getting Git version info
+2026-12-06T22:03:28.5707824Z Working directory is '/home/runner/work/math-work/math-work/installer'
+2026-12-06T22:03:28.5724203Z [command]/usr/bin/git version
+2026-12-06T22:03:28.5745159Z git version 2.56.1
+2026-12-06T22:03:28.5755502Z ##[endgroup]
+2026-12-06T22:03:28.5760744Z Temporarily overriding HOME='/home/runner/work/_temp/a0fd4c60-d8ce-4f65-902e-af6a2c7e478f' before making global git config changes
+2026-12-06T22:03:28.5761894Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T22:03:28.5763350Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/installer
+2026-12-06T22:03:28.5783520Z ##[group]Initializing the repository
+2026-12-06T22:03:28.5786471Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/installer
+2026-12-06T22:03:28.5879957Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T22:03:28.5880857Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T22:03:28.5881637Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T22:03:28.5882349Z hint: call:
+2026-12-06T22:03:28.5882734Z hint:
+2026-12-06T22:03:28.5883210Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T22:03:28.5883752Z hint:
+2026-12-06T22:03:28.5884268Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T22:03:28.5885096Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T22:03:28.5885743Z hint:
+2026-12-06T22:03:28.5886146Z hint: 	git branch -m <name>
+2026-12-06T22:03:28.5886586Z hint:
+2026-12-06T22:03:28.5887136Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T22:03:28.5891204Z Initialized empty Git repository in /home/runner/work/math-work/math-work/installer/.git/
+2026-12-06T22:03:28.5893798Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T22:03:28.5914451Z ##[endgroup]
+2026-12-06T22:03:28.5915158Z ##[group]Disabling automatic garbage collection
+2026-12-06T22:03:28.5915763Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T22:03:28.5935011Z ##[endgroup]
+2026-12-06T22:03:28.5935750Z ##[group]Setting up auth
+2026-12-06T22:03:28.5937770Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:03:28.5954699Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:03:28.6081479Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:03:28.6098704Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:03:28.6223004Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:03:28.6240805Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:03:28.6364228Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T22:03:28.6387324Z ##[endgroup]
+2026-12-06T22:03:28.6388146Z ##[group]Fetching the repository
+2026-12-06T22:03:28.6391950Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin c64b6e141e4e73bdbc760ae10020d764f2b39ed6
+2026-12-06T22:03:28.8610682Z From https://github.com/tharunekam/math-work
+2026-12-06T22:03:28.8611438Z  * branch            c64b6e141e4e73bdbc760ae10020d764f2b39ed6 -> FETCH_HEAD
+2026-12-06T22:03:28.8613193Z ##[endgroup]
+2026-12-06T22:03:28.8613985Z ##[group]Determining the checkout info
+2026-12-06T22:03:28.8614757Z ##[endgroup]
+2026-12-06T22:03:28.8615499Z ##[group]Setting up sparse checkout
+2026-12-06T22:03:28.8616230Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-06T22:03:28.8636684Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-06T22:03:28.8647703Z .git/info/sparse-checkout
+2026-12-06T22:03:28.8651219Z ##[endgroup]
+2026-12-06T22:03:28.8651931Z ##[group]Checking out the ref
+2026-12-06T22:03:28.8653798Z [command]/usr/bin/git checkout --progress --force c64b6e141e4e73bdbc760ae10020d764f2b39ed6
+2026-12-06T22:03:29.0461711Z Note: switching to 'c64b6e141e4e73bdbc760ae10020d764f2b39ed6'.
+2026-12-06T22:03:29.0462851Z 
+2026-12-06T22:03:29.0463569Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T22:03:29.0465496Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T22:03:29.0469882Z state without impacting any branches by switching back to a branch.
+2026-12-06T22:03:29.0470932Z 
+2026-12-06T22:03:29.0471652Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T22:03:29.0473323Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T22:03:29.0474328Z 
+2026-12-06T22:03:29.0474754Z   git switch -c <new-branch-name>
+2026-12-06T22:03:29.0475411Z 
+2026-12-06T22:03:29.0475786Z Or undo this operation with:
+2026-12-06T22:03:29.0476380Z 
+2026-12-06T22:03:29.0476768Z   git switch -
+2026-12-06T22:03:29.0477242Z 
+2026-12-06T22:03:29.0478098Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T22:03:29.0479236Z 
+2026-12-06T22:03:29.0480527Z HEAD is now at c64b6e1 Check repaired V4 H1 bytes with unchanged official checker on current canonical prerequisite tree
+2026-12-06T22:03:29.0484229Z ##[endgroup]
+2026-12-06T22:03:29.0489521Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T22:03:29.0502805Z c64b6e141e4e73bdbc760ae10020d764f2b39ed6
+2026-12-06T22:03:29.0509894Z ##[group]Removing auth
+2026-12-06T22:03:29.0511295Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:03:29.0529169Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:03:29.0659735Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:03:29.0672639Z http.https://github.com/.extraheader
+2026-12-06T22:03:29.0676517Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T22:03:29.0695183Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:03:29.0821783Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:03:29.0837066Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:03:29.0960219Z ##[endgroup]
+2026-12-06T22:03:29.1160945Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T22:03:29.1161929Z with:
+2026-12-06T22:03:29.1162599Z   repository: google-deepmind/formal-conjectures
+2026-12-06T22:03:29.1163511Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T22:03:29.1164292Z   path: formal
+2026-12-06T22:03:29.1164919Z   persist-credentials: false
+2026-12-06T22:03:29.1171019Z   token: ***
+2026-12-06T22:03:29.1171620Z   ssh-strict: true
+2026-12-06T22:03:29.1172227Z   ssh-user: git
+2026-12-06T22:03:29.1172797Z   clean: true
+2026-12-06T22:03:29.1173424Z   sparse-checkout-cone-mode: true
+2026-12-06T22:03:29.1174128Z   fetch-depth: 1
+2026-12-06T22:03:29.1174767Z   fetch-tags: false
+2026-12-06T22:03:29.1175374Z   show-progress: true
+2026-12-06T22:03:29.1175981Z   lfs: false
+2026-12-06T22:03:29.1176562Z   submodules: false
+2026-12-06T22:03:29.1177177Z   set-safe-directory: true
+2026-12-06T22:03:29.1177910Z   allow-unsafe-pr-checkout: false
+2026-12-06T22:03:29.1178701Z ##[endgroup]
+2026-12-06T22:03:29.1714568Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-06T22:03:29.1716867Z ##[group]Getting Git version info
+2026-12-06T22:03:29.1717941Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-06T22:03:29.1732981Z [command]/usr/bin/git version
+2026-12-06T22:03:29.1754119Z git version 2.56.1
+2026-12-06T22:03:29.1764032Z ##[endgroup]
+2026-12-06T22:03:29.1770068Z Temporarily overriding HOME='/home/runner/work/_temp/374a783c-363e-45ef-9ce3-500594524cbd' before making global git config changes
+2026-12-06T22:03:29.1771890Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T22:03:29.1773466Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T22:03:29.1790173Z ##[group]Initializing the repository
+2026-12-06T22:03:29.1792533Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-06T22:03:29.1815602Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T22:03:29.1816860Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T22:03:29.1818351Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T22:03:29.1819445Z hint: call:
+2026-12-06T22:03:29.1820073Z hint:
+2026-12-06T22:03:29.1820813Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T22:03:29.1821697Z hint:
+2026-12-06T22:03:29.1822563Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T22:03:29.1823902Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T22:03:29.1824968Z hint:
+2026-12-06T22:03:29.1825568Z hint: 	git branch -m <name>
+2026-12-06T22:03:29.1826196Z hint:
+2026-12-06T22:03:29.1827057Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T22:03:29.1828454Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-06T22:03:29.1830689Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-06T22:03:29.1841067Z ##[endgroup]
+2026-12-06T22:03:29.1842071Z ##[group]Disabling automatic garbage collection
+2026-12-06T22:03:29.1843025Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T22:03:29.1860216Z ##[endgroup]
+2026-12-06T22:03:29.1861203Z ##[group]Setting up auth
+2026-12-06T22:03:29.1863086Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:03:29.1880650Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:03:29.2004656Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:03:29.2022231Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:03:29.2146774Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:03:29.2164137Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:03:29.2290640Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T22:03:29.2341596Z ##[endgroup]
+2026-12-06T22:03:29.2342516Z ##[group]Fetching the repository
+2026-12-06T22:03:29.2346936Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T22:03:30.3244938Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-06T22:03:30.3245942Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-06T22:03:30.3247829Z ##[endgroup]
+2026-12-06T22:03:30.3248185Z ##[group]Determining the checkout info
+2026-12-06T22:03:30.3249251Z ##[endgroup]
+2026-12-06T22:03:30.3253372Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T22:03:30.3317036Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T22:03:30.3410520Z ##[group]Checking out the ref
+2026-12-06T22:03:30.3412903Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T22:03:30.4111845Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-06T22:03:30.4112206Z 
+2026-12-06T22:03:30.4112462Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T22:03:30.4112982Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T22:03:30.4113485Z state without impacting any branches by switching back to a branch.
+2026-12-06T22:03:30.4113802Z 
+2026-12-06T22:03:30.4114040Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T22:03:30.4114520Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T22:03:30.4114825Z 
+2026-12-06T22:03:30.4115007Z   git switch -c <new-branch-name>
+2026-12-06T22:03:30.4115262Z 
+2026-12-06T22:03:30.4115418Z Or undo this operation with:
+2026-12-06T22:03:30.4115658Z 
+2026-12-06T22:03:30.4115826Z   git switch -
+2026-12-06T22:03:30.4115998Z 
+2026-12-06T22:03:30.4116313Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T22:03:30.4116665Z 
+2026-12-06T22:03:30.4117062Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-06T22:03:30.4118325Z ##[endgroup]
+2026-12-06T22:03:30.4138740Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T22:03:30.4152712Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T22:03:30.4158540Z ##[group]Removing auth
+2026-12-06T22:03:30.4160805Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:03:30.4178619Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:03:30.4305368Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:03:30.4318835Z http.https://github.com/.extraheader
+2026-12-06T22:03:30.4323375Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T22:03:30.4414176Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:03:30.4539509Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:03:30.4555609Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:03:30.4680274Z ##[endgroup]
+2026-12-06T22:03:30.4821092Z ##[group]Run set -euo pipefail
+2026-12-06T22:03:30.4821467Z [36;1mset -euo pipefail[0m
+2026-12-06T22:03:30.4821705Z [36;1mmkdir -p results[0m
+2026-12-06T22:03:30.4822020Z [36;1mcd worker/research/lefttosolve/mo-364725/order-seventeen-degree-five[0m
+2026-12-06T22:03:30.4822539Z [36;1mtest "$(git hash-object RankSeventeen.lean)" = da1b884657b1c514772e5a3a19158a54b4775747[0m
+2026-12-06T22:03:30.4823023Z [36;1mtest "$(git hash-object check17.js)" = c87afe4b83562a5f4fa8c5de057fc8b8536a745c[0m
+2026-12-06T22:03:30.4823609Z [36;1msha256sum RankSeventeen.lean check17.js ORDER-SEVENTEEN-DEGREE-FIVE.md CHECK.json > ../../../../../results/SHA256SUMS[0m
+2026-12-06T22:03:30.4824138Z [36;1mnode check17.js | tee ../../../../../results/local-check.txt[0m
+2026-12-06T22:03:30.4824869Z [36;1mgrep -Fx '{"pairs":7140,"distinctSix":6600,"common":540,"packingCases":240,"packingCharts":1440,"profiles":[{"c":10,"e":20,"l":0,"t":2,"h":0,"A":0,"B":6,"H":0}],"status":"passed"}' ../../../../../results/local-check.txt[0m
+2026-12-06T22:03:30.4825505Z [36;1mcd ../../../../..[0m
+2026-12-06T22:03:30.4825871Z [36;1mcp worker/research/lefttosolve/mo-364725/order-seventeen-degree-five/RankSeventeen.lean formal/[0m
+2026-12-06T22:03:30.4826377Z [36;1mgit -C worker rev-parse HEAD > results/source-commit.txt[0m
+2026-12-06T22:03:30.4826718Z [36;1mgit -C formal rev-parse HEAD > results/formal-commit.txt[0m
+2026-12-06T22:03:30.4827278Z [36;1mtest "$(cat results/source-commit.txt)" = b5292fd611c8c0b9515ba2582dc30755366540f9[0m
+2026-12-06T22:03:30.4827811Z [36;1mtest "$(cat results/formal-commit.txt)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-06T22:03:30.4828384Z [36;1mprintf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum -c[0m
+2026-12-06T22:03:30.4847405Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T22:03:30.4847787Z ##[endgroup]
+2026-12-06T22:03:32.5279862Z {"pairs":7140,"distinctSix":6600,"common":540,"packingCases":240,"packingCharts":1440,"profiles":[{"c":10,"e":20,"l":0,"t":2,"h":0,"A":0,"B":6,"H":0}],"status":"passed"}
+2026-12-06T22:03:32.5361013Z {"pairs":7140,"distinctSix":6600,"common":540,"packingCases":240,"packingCharts":1440,"profiles":[{"c":10,"e":20,"l":0,"t":2,"h":0,"A":0,"B":6,"H":0}],"status":"passed"}
+2026-12-06T22:03:32.5414506Z formal/lake-manifest.json: OK
+2026-12-06T22:03:32.5528008Z ##[group]Run set -euo pipefail
+2026-12-06T22:03:32.5528255Z [36;1mset -euo pipefail[0m
+2026-12-06T22:03:32.5528511Z [36;1mp="installer/research/math-fleet/workers/w35/hosted/elan-init.sh"[0m
+2026-12-06T22:03:32.5528997Z [36;1mprintf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$p" | sha256sum -c[0m
+2026-12-06T22:03:32.5529402Z [36;1msh "$p" -y --no-modify-path --default-toolchain none[0m
+2026-12-06T22:03:32.5529651Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-06T22:03:32.5529862Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-06T22:03:32.5530100Z [36;1melan toolchain install leanprover/lean4:v4.33.1[0m
+2026-12-06T22:03:32.5530309Z [36;1mcd formal[0m
+2026-12-06T22:03:32.5530490Z [36;1mlean --version | tee ../results/lean-version.txt[0m
+2026-12-06T22:03:32.5530825Z [36;1mgrep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt[0m
+2026-12-06T22:03:32.5531179Z [36;1mlake exe cache get >../results/cache.log 2>&1[0m
+2026-12-06T22:03:32.5531506Z [36;1mgit -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib-commit.txt[0m
+2026-12-06T22:03:32.5531928Z [36;1mgrep -Fx '0df444a360eaa60ab8c11dca51a86af692955474' ../results/mathlib-commit.txt[0m
+2026-12-06T22:03:32.5547955Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T22:03:32.5548189Z ##[endgroup]
+2026-12-06T22:03:32.5580919Z installer/research/math-fleet/workers/w35/hosted/elan-init.sh: OK
+2026-12-06T22:03:32.5624543Z info: downloading installer
+2026-12-06T22:03:33.4983443Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+2026-12-06T22:03:40.4091405Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-06T22:03:46.3963419Z 
+2026-12-06T22:03:46.4249052Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T22:03:46.4249469Z 
+2026-12-06T22:03:46.5758504Z Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T22:03:46.5783859Z Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T22:04:49.5926021Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T22:04:49.5932745Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T22:04:49.6127761Z ##[group]Run set -euo pipefail
+2026-12-06T22:04:49.6128015Z [36;1mset -euo pipefail[0m
+2026-12-06T22:04:49.6128182Z [36;1mpython3 - <<'PY'[0m
+2026-12-06T22:04:49.6128368Z [36;1mfrom pathlib import Path[0m
+2026-12-06T22:04:49.6128576Z [36;1mimport hashlib,json,re,subprocess,sys[0m
+2026-12-06T22:04:49.6128784Z [36;1mR=Path("../results")[0m
+2026-12-06T22:04:49.6128951Z [36;1mM="RankSeventeen"[0m
+2026-12-06T22:04:49.6129119Z [36;1msrc=Path(M+".lean").read_text()[0m
+2026-12-06T22:04:49.6129423Z [36;1massert not re.search(r"(?m)^\s*(?:axiom|opaque)\b|\b(?:sorry|admit|native_decide)\b",src)[0m
+2026-12-06T22:04:49.6130029Z [36;1mnames=["MO364725.Resume.RankSeventeen."+n for n in re.findall(r"(?m)^theorem ([A-Za-z_][A-Za-z_0-9']*)",src)][0m
+2026-12-06T22:04:49.6130404Z [36;1massert len(names)==len(set(names))==4[0m
+2026-12-06T22:04:49.6130604Z [36;1mdef run(label,argv):[0m
+2026-12-06T22:04:49.6130893Z [36;1m    p=subprocess.run(argv,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)[0m
+2026-12-06T22:04:49.6131208Z [36;1m    (R/(label+".log")).write_bytes(p.stdout)[0m
+2026-12-06T22:04:49.6131559Z [36;1m    rec=dict(argv=argv,exit_code=p.returncode,stdout_sha256=hashlib.sha256(p.stdout).hexdigest())[0m
+2026-12-06T22:04:49.6131954Z [36;1m    (R/(label+".json")).write_text(json.dumps(rec,indent=2)+"\n")[0m
+2026-12-06T22:04:49.6132297Z [36;1m    print(label,p.returncode,p.stdout.decode(errors="replace"),flush=True)[0m
+2026-12-06T22:04:49.6132588Z [36;1m    return p.returncode==0[0m
+2026-12-06T22:04:49.6132837Z [36;1mPath(".lake/build/lib/lean").mkdir(exist_ok=True,parents=True)[0m
+2026-12-06T22:04:49.6133269Z [36;1mok=run("compile",["lake","env","lean","-DwarningAsError=true","-o",f".lake/build/lib/lean/{M}.olean",M+".lean"])[0m
+2026-12-06T22:04:49.6133672Z [36;1maudit=Path("AuditRankSeventeen.lean")[0m
+2026-12-06T22:04:49.6133993Z [36;1maudit.write_text("import "+M+"\n"+"".join("#print axioms _root_."+d+"\n" for d in names))[0m
+2026-12-06T22:04:49.6134409Z [36;1mchecked=ok and run("axioms",["lake","env","lean","-DwarningAsError=true",audit.name])[0m
+2026-12-06T22:04:49.6134698Z [36;1mif checked:[0m
+2026-12-06T22:04:49.6134861Z [36;1m    output=(R/"axioms.log").read_text()[0m
+2026-12-06T22:04:49.6135063Z [36;1m    for d in names:[0m
+2026-12-06T22:04:49.6135421Z [36;1m        matches=list(re.finditer(r"'"+re.escape(d)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])",output))[0m
+2026-12-06T22:04:49.6136016Z [36;1m        if len(matches)!=1 or (matches[0][1] and not {v.strip() for v in matches[0][1].split(",")} <= {"propext","Classical.choice","Quot.sound"}):[0m
+2026-12-06T22:04:49.6136417Z [36;1m            checked=False[0m
+2026-12-06T22:04:49.6136789Z [36;1m(R/"results.json").write_text(json.dumps(dict(compile=ok,standard_axioms=checked,declarations=names),indent=2)+"\n")[0m
+2026-12-06T22:04:49.6137187Z [36;1msys.exit(0 if ok and checked else 1)[0m
+2026-12-06T22:04:49.6137374Z [36;1mPY[0m
+2026-12-06T22:04:49.6154366Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T22:04:49.6154611Z ##[endgroup]
+2026-12-06T22:04:53.1635936Z compile 0 'MO364725.Resume.RankSeventeen.degree_bound' depends on axioms: [propext, Quot.sound]
+2026-12-06T22:04:53.1636512Z 'MO364725.Resume.RankSeventeen.degree_five_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T22:04:53.1637057Z 'MO364725.Resume.RankSeventeen.endpoint_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T22:04:53.1637558Z 'MO364725.Resume.RankSeventeen.disjoint_coface_overlap' depends on axioms: [propext, Quot.sound]
+2026-12-06T22:04:53.1637907Z 
+2026-12-06T22:04:56.0173909Z axioms 0 'MO364725.Resume.RankSeventeen.degree_bound' depends on axioms: [propext, Quot.sound]
+2026-12-06T22:04:56.0174505Z 'MO364725.Resume.RankSeventeen.degree_five_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T22:04:56.0175395Z 'MO364725.Resume.RankSeventeen.endpoint_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T22:04:56.0175906Z 'MO364725.Resume.RankSeventeen.disjoint_coface_overlap' depends on axioms: [propext, Quot.sound]
+2026-12-06T22:04:56.0176186Z 
+2026-12-06T22:04:56.0417628Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T22:04:56.0418032Z with:
+2026-12-06T22:04:56.0418244Z   name: rank-seventeen-strict-receipts
+2026-12-06T22:04:56.0418432Z   path: results/
+2026-12-06T22:04:56.0418575Z   if-no-files-found: error
+2026-12-06T22:04:56.0418743Z   compression-level: 6
+2026-12-06T22:04:56.0418888Z   overwrite: false
+2026-12-06T22:04:56.0419154Z   include-hidden-files: false
+2026-12-06T22:04:56.0419318Z ##[endgroup]
+2026-12-06T22:04:56.1432385Z (node:3239) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T22:04:56.1432884Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T22:04:56.1468451Z With the provided path, there will be 12 files uploaded
+2026-12-06T22:04:56.1471316Z Artifact name is valid!
+2026-12-06T22:04:56.1471698Z Root directory input is valid!
+2026-12-06T22:04:56.5185548Z Beginning upload of artifact content to blob storage
+2026-12-06T22:04:56.5351752Z (node:3239) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T22:04:56.7868319Z Uploaded bytes 4868
+2026-12-06T22:04:56.8585221Z Finished uploading artifact content to blob storage!
+2026-12-06T22:04:56.8585683Z SHA256 digest of uploaded artifact zip is 7df229fbf1b5fa1a7ad25bdeb46ee2aa965f814086333cb64bbbf90be570482b
+2026-12-06T22:04:56.8586590Z Finalizing artifact upload
+2026-12-06T22:04:57.2580232Z Artifact rank-seventeen-strict-receipts.zip successfully finalized. Artifact ID 16011524301
+2026-12-06T22:04:57.2580913Z Artifact rank-seventeen-strict-receipts has been successfully uploaded! Final size is 4868 bytes. Artifact ID is 16011524301
+2026-12-06T22:04:57.2587149Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47689605991/artifacts/16011524301
+2026-12-06T22:04:57.2728436Z Post job cleanup.
+2026-12-06T22:04:57.3238554Z [command]/usr/bin/git version
+2026-12-06T22:04:57.3260591Z git version 2.56.1
+2026-12-06T22:04:57.3278995Z Temporarily overriding HOME='/home/runner/work/_temp/ffb6639a-9fb0-422c-990a-9ffd8ef491c3' before making global git config changes
+2026-12-06T22:04:57.3279552Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T22:04:57.3281612Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T22:04:57.3319105Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:04:57.3340766Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:04:57.3476333Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:04:57.3495925Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:04:57.3627649Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:04:57.3646019Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:04:57.3927453Z Post job cleanup.
+2026-12-06T22:04:57.4421656Z [command]/usr/bin/git version
+2026-12-06T22:04:57.4442598Z git version 2.56.1
+2026-12-06T22:04:57.4460525Z Temporarily overriding HOME='/home/runner/work/_temp/c209408e-c93d-4abf-a057-47891bd1443a' before making global git config changes
+2026-12-06T22:04:57.4462023Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T22:04:57.4463272Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/installer
+2026-12-06T22:04:57.4521426Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:04:57.4539779Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:04:57.4679768Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:04:57.4700445Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:04:57.4826313Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:04:57.4843817Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:04:57.5225922Z Post job cleanup.
+2026-12-06T22:04:57.5721458Z [command]/usr/bin/git version
+2026-12-06T22:04:57.5742351Z git version 2.56.1
+2026-12-06T22:04:57.5762127Z Temporarily overriding HOME='/home/runner/work/_temp/f62e27cb-805e-4add-98ba-618fc65ac1b0' before making global git config changes
+2026-12-06T22:04:57.5762668Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T22:04:57.5764887Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/worker
+2026-12-06T22:04:57.6127064Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T22:04:57.6140210Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T22:04:57.6285253Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T22:04:57.6304814Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T22:04:57.6451451Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T22:04:57.6469323Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T22:04:57.6696332Z Cleaning up orphan processes
+2026-12-06T22:04:57.6900479Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
