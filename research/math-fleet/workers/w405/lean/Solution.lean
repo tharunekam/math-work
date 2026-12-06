@@ -401,7 +401,7 @@ theorem extraction : OMA.R_Erdos64_erdos_64_R1_H1_R1_H2_R3.H1 := by
   change Dyadic G ∨ Marked G r
   by_cases hasCycle : Dyadic G
   · exact Or.inl hasCycle
-  have smaller (W : Set V) (hr : r ∉ W) : Fintype.card W < Fintype.card V := by
+  have smaller (W : Set V) [Fintype W] (hr : r ∉ W) : Fintype.card W < Fintype.card V := by
     apply Fintype.card_lt_of_injective_not_surjective (Subtype.val : W → V) Subtype.val_injective
     rintro surj
     obtain ⟨u,eq⟩ := surj r

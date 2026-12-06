@@ -9,7 +9,7 @@ permissions:
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 145
     env:
       TARGET: Erdos64.erdos_64.R1.H1.R1.H2.R3.H1
@@ -122,6 +122,18 @@ jobs:
           printf '%s\n' "${{ job.status }}" > result/job-state.txt
           printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
           (cd result && find . -path './objects' -prune -o -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Print the original native diagnostics
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ("lint.json", "checker.exit", "checker.log", "verdict.json", "inputs.json", "lean-version.txt"):
+              path = Path("result") / name
+              if path.is_file():
+                  print("BEGIN ORIGINAL " + name, flush=True)
+                  print(path.read_text(errors="replace"), end="", flush=True)
+                  print("\nEND ORIGINAL " + name, flush=True)
+          PY
       - name: Archive the exact checker outcome
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
