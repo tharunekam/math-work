@@ -1642,7 +1642,7 @@ jobs:
     runs-on: ${{ contains(github.event.head_commit.message, '[adaptive-61]') && 'ubuntu-26.04' || 'ubuntu-24.04' }}
     timeout-minutes: 160
     concurrency:
-      group: ${{ contains(github.event.head_commit.message, '[adaptive-61]') && 'math-fleet-w406-explicit-prime61' || contains(github.event.head_commit.message, '[verified-parent]') && 'math-fleet-w406-accepted-parent-siblings' || contains(github.event.head_commit.message, '[warm-imports]') && 'math-fleet-w406-prebuilt-merged-successor-rule' || contains(github.event.head_commit.message, '[merged-rule]') && 'math-fleet-w406-merged-successor-rule' || 'math-fleet-w406-early-stock-native-path' }}
+      group: ${{ contains(github.event.head_commit.message, '[direct-61]') && 'math-fleet-w406-direct-prime61' || contains(github.event.head_commit.message, '[adaptive-61]') && 'math-fleet-w406-explicit-prime61' || contains(github.event.head_commit.message, '[verified-parent]') && 'math-fleet-w406-accepted-parent-siblings' || contains(github.event.head_commit.message, '[warm-imports]') && 'math-fleet-w406-prebuilt-merged-successor-rule' || contains(github.event.head_commit.message, '[merged-rule]') && 'math-fleet-w406-merged-successor-rule' || 'math-fleet-w406-early-stock-native-path' }}
       cancel-in-progress: ${{ contains(github.event.head_commit.message, '[finite-product]') }}
     env:
       BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
@@ -1650,6 +1650,7 @@ jobs:
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       WORKER: research/math-fleet/workers/w406/positive/fallback
       PYTHONUTF8: '1'
+      DIRECT_61: ${{ contains(github.event.head_commit.message, '[direct-61]') && 'yes' || 'no' }}
       ADAPTIVE_61: ${{ contains(github.event.head_commit.message, '[adaptive-61]') && 'yes' || 'no' }}
       VERIFIED_PARENT: ${{ contains(github.event.head_commit.message, '[verified-parent]') && 'yes' || 'no' }}
       WARM_FULL: ${{ contains(github.event.head_commit.message, '[warm-imports]') && 'yes' || 'no' }}
