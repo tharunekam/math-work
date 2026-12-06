@@ -36,6 +36,7 @@ theorem conference_of_saturated_edges (B : ℕ) (hB : 0 < B)
       { toFun := fun x => ⟨x.1, by
           have hx := x.2
           change x.1 ∈ Gᶜ.neighborFinset v ∩ Gᶜ.neighborFinset w at hx
+          change Gᶜ.Adj v x.1 ∧ Gᶜ.Adj w x.1
           simpa only [Finset.mem_inter, mem_neighborFinset] using hx⟩
         invFun := fun x => ⟨x.1, by
           change x.1 ∈ Gᶜ.neighborFinset v ∩ Gᶜ.neighborFinset w

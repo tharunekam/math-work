@@ -49,7 +49,7 @@ theorem guaranteed_before_threshold {k : ℕ} (positive : 0<k) :
   have rp : 0<R:=positive.trans_le (le_diagonalRamsey k)
   have gap:=diagonal_strict_step (k-1)
   rw [show k-1+1=k by omega] at gap
-  have left : k-1≤guaranteed (R-1):=index_le_guaranteed.mpr (by change SimpleGraph.diagonalRamsey (k-1)≤R-1;omega)
+  have left : k-1≤guaranteed (R-1):=index_le_guaranteed.mpr (by omega)
   have right : guaranteed (R-1)<k:=by
     by_contra! no
     have z : R≤R-1:=index_le_guaranteed.mp no
