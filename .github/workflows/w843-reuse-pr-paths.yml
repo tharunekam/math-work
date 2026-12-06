@@ -1,0 +1,31 @@
+name: Reconcile immutable changed files and the W843 and W245 all-author rosters
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-reuse-pr-paths.yml'
+      - 'research/math-fleet/workers/w843/research/roster-overlap/**'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/research/roster-overlap/
+      - name: Verify all three original ZIPs and compare each immutable PR head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I 'research/math-fleet/workers/w843/research/roster-overlap/overlap.py' roster-overlap
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-reused-full-paths-${{ github.sha }}
+          path: roster-overlap/
+          if-no-files-found: error
+          retention-days: 30
