@@ -42,6 +42,11 @@ private theorem half (s : Nat → Int → Bool) (ev : W51.SevenHistory.Evolves s
     rw [l,r] at eq
     exact eq
 
+theorem west_rows (s : Nat → Int → Bool) (ev : W51.SevenHistory.Evolves s)
+    (T : Nat) (c : Int) (n : Nat) (init : ∀ j, west s T c 0 j=n.testBit j) :
+    ∀ t j, west s T c t j=cells (drive s T c) n t j :=
+  W51.ForcedWordReduction.from_initial _ _ _ (half s ev T c) init
+
 private theorem no_equal (a b v : Bool) (update : v=xor a (true || b)) : a≠v := by
   cases a <;> cases b <;> simp_all
 
@@ -112,6 +117,7 @@ theorem next_white_row (s : Nat → Int → Bool) (ev : W51.SevenHistory.Evolves
     simpa only [Nat.zero_add] using endState
   exact real.trans (congrArg (fun x : Nat => x.testBit j) eq)
 
+#print axioms west_rows
 #print axioms exact_clock
 #print axioms remainder
 #print axioms next_white_row
