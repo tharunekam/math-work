@@ -232,7 +232,7 @@
   "run_id": "w67-712-r47483022840",
   "status": "IN_PROGRESS",
   "timestamp": "2026-12-05T12:09:53.872769Z",
-  "updated_at": "2026-12-06T10:42:14Z",
+  "updated_at": "2026-12-06T10:50:30Z",
   "url": "https://www.lefttosolve.com/p/Erdos712.erdos_712",
   "worker": "w67",
   "worker_branch": "research/math-fleet/w67",
@@ -254,7 +254,7 @@
     "r": 3,
     "k": 5,
     "ordinary_lower": 294,
-    "scope": "Native exclusion at size ≤69 retaining at least 47 of 52 PG(2,3) triples; no global upper bound or root.",
+    "scope": "Native exclusion at total ≤69 retaining at least 46 of 52 PG triples, conditional on cap-incidence and cap-transversal minimum; no unrestricted upper bound or root.",
     "one_defect": {
       "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-defect-one.md",
       "commit": "60aad716646744393caa8e37784524cee455ca2a",
@@ -273,7 +273,11 @@
       "blob": "a03b6c80e89dc40420440f4fdf5f5b76bbe51eda",
       "request": "5b85bb2827586bce6ae098d5a35f8e5e6970bccb",
       "run": 47615108784,
-      "status": "queued"
+      "status": "failed; corrected request queued",
+      "retry": {
+        "run": 47634843081,
+        "commit": "b9db1bd5eab2b5986c271dd6d98c15d54751874d"
+      }
     },
     "box_dual_repair": {
       "failed_run": 47591022927,
@@ -366,6 +370,31 @@
       "unknown": 3345,
       "scope": "Partial native screen; no global bound.",
       "prefix_link_candidate": "e0372d6e7dd3c79108bd9ea5e09e8da58ddc4cba"
+    },
+    "six_defect": {
+      "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-defect-six-complete.md",
+      "commit": "9a4840a091bba15c808343d708d9e867f7db3072",
+      "screen_commit": "e0990b8cf8f601d2e04b93bffea8b4e388c65470",
+      "scope": "Native exclusion at total ≤69 retaining at least 46 of 52 PG triples, conditional on cap-incidence and cap-transversal minimum; no unrestricted upper bound or root.",
+      "missing_sextuples": 20358520,
+      "representatives": 4178,
+      "excluded_old_rows": 4174,
+      "eligible": 4,
+      "cutoff": 0,
+      "terminal_paths": 2131,
+      "compressed": 1845,
+      "residual_link_paths": 286,
+      "residual_link_nodes": 4702,
+      "link_solutions": 0,
+      "checker": {
+        "request": "48fdea36cc019dc658b2d3719b6818f7a7d952ca",
+        "run": 47640227037,
+        "status": "queued",
+        "modules": [
+          "FleetHelpers.FiveCoverPGPrefixLink",
+          "FleetHelpers.FiveCoverPGRowPacking"
+        ]
+      }
     }
   }
 }
