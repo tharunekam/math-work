@@ -1,0 +1,140 @@
+{
+  "modules": {
+    "CompactDonor": true,
+    "CompactBands": false,
+    "WideRanks": false,
+    "FixedMaskControls": false,
+    "SmallWheel": true,
+    "W854ShortPeriod": true,
+    "W854MeisselBridge": true,
+    "SharedRanks": true,
+    "FirstAnchor": false,
+    "IndexedPairs": false,
+    "IndexedTable": false,
+    "FixedPairControls": false
+  },
+  "manifest": {
+    "source_gate": "Each original Lean source is checked byte for byte against its UTF-8 digest. Each control command is derived from the 125-anchor candidate.",
+    "fixed_anchors_commit": "d8cfa850540e097d3689c224ba6205e3878d5080",
+    "modules": [
+      {
+        "name": "CompactDonor",
+        "path": "research/math-fleet/workers/w854/rank/compact/CompactDonor.lean",
+        "sha256": "b6fbd7ea1c989fbc3e6690614cff7104c68e36a2cb5470b1d2e0f4c53f2667d5",
+        "imports": [
+          "Mathlib.Data.Nat.BitIndices",
+          "Mathlib.Data.Nat.Bitwise",
+          "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+          "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
+          "Mathlib.NumberTheory.PrimeCounting",
+          "Mathlib.Tactic"
+        ]
+      },
+      {
+        "name": "CompactBands",
+        "path": "research/math-fleet/workers/w854/rank/compact/CompactBands.lean",
+        "sha256": "34a8e3505103779fa1d15e885c11c5ced973a9bd6222932731999f6855dc6c64",
+        "imports": [
+          "CompactDonor"
+        ]
+      },
+      {
+        "name": "WideRanks",
+        "path": "research/math-fleet/workers/w854/rank/wide/WideRanks.lean",
+        "sha256": "bac4a6dc1287241f4cb2e9aa9298f2ffd457d10ecf5f4179b544dde4d0aa067f",
+        "imports": [
+          "CompactBands"
+        ]
+      },
+      {
+        "name": "FixedMaskControls",
+        "path": "research/math-fleet/workers/w854/rank/fixed-cut/FixedMaskControls.lean",
+        "sha256": "bf1d5f2050ce8745cf97f6b2e735466d8cf468e7fdc13fbf36ee2db401c20cc9",
+        "imports": [
+          "WideRanks"
+        ]
+      },
+      {
+        "name": "SmallWheel",
+        "path": "research/math-fleet/workers/w854/rank/meissel/SmallWheel.lean",
+        "sha256": "ebfcb796ab763684e57c12dfda9acd3ffb79155ec769d0734625d20c4b6be812",
+        "imports": [
+          "Mathlib"
+        ]
+      },
+      {
+        "name": "W854ShortPeriod",
+        "path": "research/math-fleet/workers/w854/rank/meissel/W854ShortPeriod.lean",
+        "sha256": "aa9cd22b03c048a43b38818026894c7c7d477a5bc9d2836823dc9ba5ec31fb91",
+        "imports": [
+          "SmallWheel"
+        ]
+      },
+      {
+        "name": "W854MeisselBridge",
+        "path": "research/math-fleet/workers/w854/rank/meissel/W854MeisselBridge.lean",
+        "sha256": "433fc7b024c7b809e32c0380b67da51f2306572f449b300353a74dd688fdabfb",
+        "imports": [
+          "W854ShortPeriod"
+        ]
+      },
+      {
+        "name": "SharedRanks",
+        "path": "research/math-fleet/workers/w854/rank/fixed-cut/SharedRanks.lean",
+        "sha256": "b7297caa465f1a040f9326babc7ded12c5d2687dae5d957637834722f6e2ad66",
+        "imports": [
+          "CompactDonor",
+          "W854MeisselBridge"
+        ]
+      },
+      {
+        "name": "FirstAnchor",
+        "path": "research/math-fleet/workers/w854/rank/fixed-cut/FirstAnchor.lean",
+        "sha256": "0d06a7c440c7c89a829e9767763ec9235b5e688e6021f13ce9b1e6438a675337",
+        "imports": [
+          "SharedRanks"
+        ]
+      },
+      {
+        "name": "IndexedPairs",
+        "path": "research/math-fleet/workers/w854/rank/meissel/IndexedPairs.lean",
+        "sha256": "9c4a5627ebd4812ab59b7aed9c159b4477b404db92b3c07e750534cfe9bcbd6b",
+        "imports": [
+          "W854MeisselBridge"
+        ]
+      },
+      {
+        "name": "IndexedTable",
+        "path": "research/math-fleet/workers/w854/rank/meissel/IndexedTable.lean",
+        "sha256": "6560aa1dec205dad8785d3e695bd36006d3080725ed40e1816a7159f720f4a07",
+        "imports": [
+          "IndexedPairs"
+        ]
+      },
+      {
+        "name": "FixedPairControls",
+        "path": "research/math-fleet/workers/w854/rank/fixed-cut/FixedPairControls.lean",
+        "sha256": "8da7ed11a9297b6e367233e9da6edc739c623ae7c052c3e23fdc84c7ae1b3c72",
+        "imports": [
+          "IndexedTable"
+        ]
+      }
+    ],
+    "mask_blocks": [
+      0,
+      140,
+      56
+    ],
+    "semiprime_anchors": [
+      51187403,
+      330342688,
+      590237761
+    ]
+  },
+  "run": "47661180471",
+  "attempt": "1",
+  "worker": "657d784600e5b2db1c8f1cfede691af1779a89ef",
+  "base": "1f3de6581aad174c5a4a61ad2a747cef736f5e57",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+}
