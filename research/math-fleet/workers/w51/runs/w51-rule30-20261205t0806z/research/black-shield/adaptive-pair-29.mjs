@@ -1,5 +1,6 @@
 import {readFile,writeFile,mkdir} from "node:fs/promises";
 import {join} from "node:path";
+import {pathToFileURL} from "node:url";
 
 async function adaptiveGraph(delay,split,threshold,scales){
  const size=1048576,mask=size-1,idx=new Int32Array(size);idx.fill(-3);
@@ -65,9 +66,9 @@ function graphDiagram(base,extra,sets){
  return{terminals,root,nodes,examined,adaptive_leaves:base.length-split.size+extra.length};
 }
 
-async function oneAdaptiveCycle(base,entries,splits,delay){
- const mask=1048575,size=1048576,K=11,B=93,G=45,extra=new Map(entries),split=splits.map(s=>new Set(s.states)),status=new Map(),height=new Map();
- const profiles=[];for(let d=5;d<=9;d++)profiles[d]=[new Uint32Array(2**(18-d)),new Uint32Array(2**(18-d))];
+async function oneAdaptiveCycle(base,entries,splits,delay,K=11,B=93,G=45){
+ const mask=1048575,size=1048576,extra=new Map(entries),split=splits.map(s=>new Set(s.states)),status=new Map(),height=new Map();
+ const profiles=[];for(let d=5;d<=9;d++)profiles[d]=Array.from({length:Math.ceil((G+1)/32)},()=>new Uint32Array(2**(18-d)));
  function register(w,value){for(let d=5;d<=9;d++)profiles[d][value>>>5][w&(profiles[d][0].length-1)]|=1<<(value&31);}
  for(let w=0;w<size;w++)if(!split[0].has(w))register(w,base[w]);for(const [id,value]of entries){const k=Math.floor(Math.log2(id));register(id-2**k,value);}
  function reset(x,d){let l=x>>>0,h=Math.floor(x/4294967296);for(let i=0;i<d;i++){const n=(((l<<1)|1)^(l|(l>>>1)|(h<<31)))>>>0;h=(((h<<1)|(l>>>31))^(h|(h>>>1)))>>>0;l=n;}return ((l>>>2)|(h<<30))&536870911;}
@@ -88,7 +89,7 @@ async function oneAdaptiveCycle(base,entries,splits,delay){
   const [y,x]=cur.next[cur.position++];if(status.get(y)===2)continue;if(status.get(y)===1){const i=path.findIndex(f=>f.id===y),loop=path.slice(i);
    const cycle=loop.map((f,j)=>{const width=Math.floor(Math.log2(f.id)),from=f.id-2**width,to=loop[(j+1)%loop.length],input=j+1===loop.length?x:loop[j+1].parentWitness;
    const nw=Math.floor(Math.log2(to.id)),d=delay[from%128];let yy=BigInt(input);for(let k=0;k<d;k++)yy=(2n*yy+1n)^(yy|(yy>>1n));yy>>=2n;
-   if(Number(BigInt(input)%2n**BigInt(width))!==from||Number(yy%2n**BigInt(nw))!==to.id-2**nw||11*d+V(to.id)!==93+V(f.id))throw Error("bad cycle witness");
+   if(Number(BigInt(input)%2n**BigInt(width))!==from||Number(yy%2n**BigInt(nw))!==to.id-2**nw||K*d+V(to.id)!==B+V(f.id))throw Error("bad cycle witness");
    return{width,from,delay:d,score:V(f.id),input,next_width:nw,next:to.id-2**nw};});
    return{frames,probes,extended,cycle,total:cycle.reduce((n,v)=>n+v.delay,0)};
   }path.push(frame(y,x));if((frames&511)===0)await new Promise(r=>setTimeout(r,0));
@@ -181,6 +182,9 @@ end W51.StrictPairPotential
 `;
 }
 
+export {adaptiveGraph, graphDiagram, oneAdaptiveCycle, coverStats, makeAdaptiveCycle, leanWeighted};
+
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
 const [priorPath,delayPath,out]=process.argv.slice(2);
 if(!priorPath||!delayPath)throw Error("Supply strict-pair-29.json and W51BlackPairDelay.lean; optionally specify a directory for the generated Lean modules");
 const prior=JSON.parse(await readFile(priorPath,"utf8"));
@@ -198,3 +202,4 @@ if(cardinality!==50n*(1n<<33n))throw Error("wrong cylinder measure");
 if(out){await mkdir(out,{recursive:true});await writeFile(join(out,"W51AdaptivePairCycle.lean"),makeAdaptiveCycle(splits,closed.cycle));await writeFile(join(out,"W51AdaptivePairPotential.lean"),leanWeighted(score).replaceAll("StrictPairPotential","AdaptivePairPotential").replace("A 29-cell score for strict improvement on the 17/2 moving-pair bound.","An adaptive 29-cell score for the 93/11 moving-pair bound."));}
 const receipt={coefficient:[93,11],cap:45,partition_classes:score.adaptive_leaves,graph:search,score:{records:score.nodes.length,leaves:score.terminals,root:score.root,decoded:score.examined},lower_bound:closed,prefix_cover:{families,nodes:families.reduce((n,q)=>n+q.visits,0),terminal_prefixes:families.reduce((n,q)=>n+q.leaves,0),covered_high_delay_words:String(cardinality),total_40_bit_words:String(1n<<40n)},arrival:"floor((93*n+45)/11)",period_exclusion:"71*P+438 <= 115*r",arithmetic_boundary:{P:23,r:18,required:19},kernel_verified:false,physical_periodic_cycle_claimed:false,root_proved:false};
 console.log(JSON.stringify(receipt,null,2));
+}
