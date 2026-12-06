@@ -74,14 +74,14 @@ theorem nine_le_bNat {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
 
 /-- The two missing boundary directions must have different retained detour
 axes: otherwise three parallel rungs meet the same empty square. -/
-theorem two_retained_directions {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
-    (hface : FaceCondition H) (hsat : SaturatedDirections H)
+theorem boundary_two_directions {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
+    (hface : FaceCondition H) (hsat : BoundarySaturated H)
     (x : SaturatedEmptyLink.Cube n) {i j : Fin n} (hij : i ≠ j)
     (he : face H x i j = 0) :
     ∃ a b : Fin n, a ≠ b ∧ edge H x a = 1 ∧ edge H x b = 1 := by
-  obtain ⟨hi, hj, _, _⟩ := empty_sides H x i j he
-  obtain ⟨a, hia, ha, hai, _⟩ := hsat x i hi
-  obtain ⟨b, _, hb, hbj, _⟩ := hsat x j hj
+  have hj := (empty_sides H x i j he).2.1
+  obtain ⟨a, hia, ha, hai, _⟩ := hsat x i j hij he
+  obtain ⟨b, _, hb, hbj, _⟩ := hsat x j i hij.symm ((face_comm H x j i).trans he)
   have hja : j ≠ a := by
     rintro rfl
     omega
@@ -93,17 +93,29 @@ theorem two_retained_directions {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.C
     omega
   exact ⟨a, b, hab, ha, hb⟩
 
-theorem two_le_degree {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
-    (hH : H ≤ hypercube n) (hface : FaceCondition H) (hsat : SaturatedDirections H)
+theorem two_retained_directions {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
+    (hface : FaceCondition H) (hsat : SaturatedDirections H)
+    (x : SaturatedEmptyLink.Cube n) {i j : Fin n} (hij : i ≠ j)
+    (he : face H x i j = 0) :
+    ∃ a b : Fin n, a ≠ b ∧ edge H x a = 1 ∧ edge H x b = 1 :=
+  boundary_two_directions H hface (boundary_of_saturated H hsat) x hij he
+
+theorem boundary_two_le_degree {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
+    (hH : H ≤ hypercube n) (hface : FaceCondition H) (hsat : BoundarySaturated H)
     (x : SaturatedEmptyLink.Cube n) (hpos : 0 < bNat H x) : 2 ≤ H.degree x := by
   obtain ⟨i, j, hne, he⟩ := incident_of_bNat_pos H x hpos
-  obtain ⟨a, b, hab, ha, hb⟩ := two_retained_directions H hface hsat x hne he
+  obtain ⟨a, b, hab, ha, hb⟩ := boundary_two_directions H hface hsat x hne he
   calc
     2 = ∑ k ∈ ({a, b} : Finset (Fin n)), edge H x k := by simp [hab, ha, hb]
     _ ≤ ∑ k : Fin n, edge H x k :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
         (fun _ _ _ => Nat.zero_le _)
     _ = H.degree x := edge_sum H hH x
+
+theorem two_le_degree {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
+    (hH : H ≤ hypercube n) (hface : FaceCondition H) (hsat : SaturatedDirections H)
+    (x : SaturatedEmptyLink.Cube n) (hpos : 0 < bNat H x) : 2 ≤ H.degree x :=
+  boundary_two_le_degree H hH hface (boundary_of_saturated H hsat) x hpos
 
 theorem active_axis_absent {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
     (x : SaturatedEmptyLink.Cube n) {k : Fin n}
@@ -112,19 +124,25 @@ theorem active_axis_absent {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n
   obtain ⟨j, hj⟩ := ((emptyLink H x).degree_pos_iff_exists_adj k).mp hpos
   exact (empty_sides H x k j hj.2).1
 
-theorem six_le_active {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
-    (hface : FaceCondition H) (hsat : SaturatedDirections H)
+theorem boundary_six_le_active {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
+    (hface : FaceCondition H) (hsat : BoundarySaturated H)
     (x : SaturatedEmptyLink.Cube n) (hpos : 0 < bNat H x) :
     6 ≤ (EmptyLinkBounds.active (emptyLink H x)).card := by
   obtain ⟨i, j, hne, he⟩ := incident_of_bNat_pos H x hpos
   let L := emptyLink H x
-  let O := detour_orientation H hface hsat x
+  let O := boundary_orientation H hface hsat x
   have ha : L.Adj i j := ⟨hne, he⟩
   obtain ⟨r, hr, hcap⟩ := EmptyLinkBounds.exists_degree_add_three_le L O
     ⟨i, ha.degree_pos_left⟩
   have hm := EmptyLinkBounds.min_three L O r hr
   change 6 ≤ (EmptyLinkBounds.active L).card
   omega
+
+theorem six_le_active {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
+    (hface : FaceCondition H) (hsat : SaturatedDirections H)
+    (x : SaturatedEmptyLink.Cube n) (hpos : 0 < bNat H x) :
+    6 ≤ (EmptyLinkBounds.active (emptyLink H x)).card :=
+  boundary_six_le_active H hface (boundary_of_saturated H hsat) x hpos
 
 theorem degree_add_active_le {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
     (hH : H ≤ hypercube n) (x : SaturatedEmptyLink.Cube n) :
@@ -146,13 +164,19 @@ theorem degree_add_active_le {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube
   rw [Finset.sum_add_distrib, edge_sum H hH, hind] at hs
   simpa using hs
 
+theorem boundary_degree_add_six_le {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
+    (hH : H ≤ hypercube n) (hface : FaceCondition H) (hsat : BoundarySaturated H)
+    (x : SaturatedEmptyLink.Cube n) (hpos : 0 < bNat H x) :
+    H.degree x + 6 ≤ n := by
+  have ha := boundary_six_le_active H hface hsat x hpos
+  have hd := degree_add_active_le H hH x
+  omega
+
 theorem degree_add_six_le {n : Nat} (H : SimpleGraph (SaturatedEmptyLink.Cube n))
     (hH : H ≤ hypercube n) (hface : FaceCondition H) (hsat : SaturatedDirections H)
     (x : SaturatedEmptyLink.Cube n) (hpos : 0 < bNat H x) :
-    H.degree x + 6 ≤ n := by
-  have ha := six_le_active H hface hsat x hpos
-  have hd := degree_add_active_le H hH x
-  omega
+    H.degree x + 6 ≤ n :=
+  boundary_degree_add_six_le H hH hface (boundary_of_saturated H hsat) x hpos
 
 #print axioms bNat_eq_edge_card
 #print axioms nine_le_bNat

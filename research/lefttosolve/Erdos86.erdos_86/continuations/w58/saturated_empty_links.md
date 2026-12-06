@@ -50,3 +50,21 @@ The argument is analytic and uses no finite enumeration. The companion **saturat
 ## Persistence above a potential first example
 
 If an example with an empty face exists in some dimension, copy it into both facets of the next cube and retain a new-axis rung over exactly one old parity class. Every mixed face has one rung and either zero or two old edges, giving total one or three. Every old missing edge keeps a detour. Every missing rung has a detour through a retained old neighbor, since ordinary saturation of a positive-dimensional graph rules out isolated vertices. Thus ordinary saturation and the empty-incidence multiset are preserved, the latter with doubled multiplicities. A first example, if it exists, would have dimension at least ten and would extend to all larger dimensions.
+
+### Free edges on the boundary of an empty square
+
+In the finite theorem through dimension nine it suffices to require a three-edge detour for the sides of empty squares. Indeed the empty-link orientation uses the detour of the opposite side of the *same* empty square. The two retained directions at its corner come from detours of its two incident sides. These are all uses of saturation in the degree and signed-energy proof. Thus every square-free cube graph of dimension at most nine, having only 0-, 1-, or 3-edge squares and at least one empty square, has a missing edge on an empty square that can be added without creating a full square. The resulting square counts need not stay in the 0/1/3 class.
+
+This is encoded by `BoundarySaturated`, `no_empty_of_boundary_saturated` and its contrapositive `exists_free_boundary`. The ordinary saturation theorem is the direct specialization using `boundary_of_saturated`.
+
+For any square-free graph in dimension $n\ge9$, let $v,z$ denote the fractions of its squares with zero and two edges. For a missing edge $e$ let $J_e$ consist of axes on which the square containing $e$ is empty and let $D_e$ consist of axes along which its other three sides give a detour. The two sets are disjoint. Write $J=|J_e|$ and $D=|D_e|$. Conditional on retaining $e$ in a uniform coordinate nine-face, the other eight directions form a uniform subset of the $n-1$ remaining axes. The probability that $e$ is simultaneously free and incident with an empty square *within the restriction* is exactly
+$$
+q_e=\frac{\binom{n-1-D}{8}-\binom{n-1-D-J}{8}}{\binom{n-1}{8}}.
+$$
+Set $q_e=0$ for retained edges. With the convention that out-of-range binomial coefficients vanish, the same formula with $8$ replaced by $m-1$ applies to every uniform coordinate $m$-face.
+
+A nine-face containing any empty square has a two-edge square or a free boundary edge. The probability that a uniform nine-face contains an empty square is at least $v$, by first selecting a uniform two-face inside it. Bounding the probabilities of the two alternatives by their expected counts gives
+$$
+ v\le 4608z+2304\,\mathbb E_{e}q_e .
+$$
+The expectation is over all host edges. The factors are the counts of plane faces and edges in $Q_9$. Failing to see a detour on a nine-face does not rule out a detour on an axis outside it. This is a finite joint restriction on the empty and detour directions. It leaves the unrestricted density conjecture open.

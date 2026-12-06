@@ -82,16 +82,32 @@ theorem far_detour {n : ℕ} (H : SimpleGraph (Cube n)) (hface : FaceCondition H
   unfold face
   omega
 
+/-- Only missing edges on the boundary of an empty square need a detour. -/
+def BoundarySaturated {n : ℕ} (H : SimpleGraph (Cube n)) : Prop :=
+  ∀ (x : Cube n) (i j : Fin n), i ≠ j → face H x i j = 0 → ∃ r, Detour H x i r
+
+theorem boundary_of_saturated {n : ℕ} (H : SimpleGraph (Cube n))
+    (hsat : SaturatedDirections H) : BoundarySaturated H := by
+  intro x i j _ hempty
+  exact hsat x i (empty_sides H x i j hempty).1
+
+/-- Translating across an axis of a square preserves its edge count. -/
+private theorem face_flip_second {n : ℕ} (H : SimpleGraph (Cube n))
+    (x : Cube n) {i j : Fin n} (hij : i ≠ j) :
+    face H (flip x j) i j = face H x i j := by
+  simp only [face, edge_flip, flip_twice, edge_pair_flip H x hij.symm]
+  omega
+
 /-- The crossing-edge flags define an asymmetric detour relation on
 the neighbors of each direction in the actual empty link. -/
-noncomputable def detour_orientation {n : ℕ} (H : SimpleGraph (Cube n))
-    (hface : FaceCondition H) (hsat : SaturatedDirections H)
+noncomputable def boundary_orientation {n : ℕ} (H : SimpleGraph (Cube n))
+    (hface : FaceCondition H) (hsat : BoundarySaturated H)
     (x : Cube n) : EmptyLinkBounds.DetourOrientation (emptyLink H x) where
   arrow _ j r := edge H (flip x j) r = 1 ∧ edge H (flip x r) j = 0
   step := by
     intro i j hij
-    have hz := (empty_sides H x i j hij.2).2.2.2
-    obtain ⟨r, hd⟩ := hsat (flip x j) i hz
+    have hz := (face_flip_second H x hij.1).trans hij.2
+    obtain ⟨r, hd⟩ := hsat (flip x j) i j hij.1 hz
     obtain ⟨hr, hne, hpos, hneg⟩ := far_detour H hface x hij hd
     refine ⟨r, hr, hne.symm, ?_, hpos, hneg⟩
     intro hzero
@@ -101,17 +117,29 @@ noncomputable def detour_orientation {n : ℕ} (H : SimpleGraph (Cube n))
     intro i j r hforward hback
     exact (Nat.zero_ne_one (hforward.2.symm.trans hback.1))
 
+noncomputable def detour_orientation {n : ℕ} (H : SimpleGraph (Cube n))
+    (hface : FaceCondition H) (hsat : SaturatedDirections H)
+    (x : Cube n) : EmptyLinkBounds.DetourOrientation (emptyLink H x) :=
+  boundary_orientation H hface (boundary_of_saturated H hsat) x
+
 /-- Every vertex on an empty square of a saturated 0/1/3 graph is on at
 least nine empty squares, counted as unordered pairs of distinct axes. -/
-theorem nine_incident_empty_faces {n : ℕ} (H : SimpleGraph (Cube n))
-    (hface : FaceCondition H) (hsat : SaturatedDirections H)
+theorem boundary_nine_incident {n : ℕ} (H : SimpleGraph (Cube n))
+    (hface : FaceCondition H) (hsat : BoundarySaturated H)
     (x : Cube n) {i j : Fin n} (hij : i ≠ j) (hzero : face H x i j = 0) :
     9 ≤ (emptyLink H x).edgeFinset.card := by
   classical
   have ha : (emptyLink H x).Adj i j := ⟨hij, hzero⟩
   exact EmptyLinkBounds.nine_edges_of_orientation (emptyLink H x)
-    (detour_orientation H hface hsat x) ⟨i, ha.degree_pos_left⟩
+    (boundary_orientation H hface hsat x) ⟨i, ha.degree_pos_left⟩
 
+theorem nine_incident_empty_faces {n : ℕ} (H : SimpleGraph (Cube n))
+    (hface : FaceCondition H) (hsat : SaturatedDirections H)
+    (x : Cube n) {i j : Fin n} (hij : i ≠ j) (hzero : face H x i j = 0) :
+    9 ≤ (emptyLink H x).edgeFinset.card :=
+  boundary_nine_incident H hface (boundary_of_saturated H hsat) x hij hzero
+
+#print axioms boundary_orientation
 #print axioms far_detour
 #print axioms detour_orientation
 #print axioms nine_incident_empty_faces

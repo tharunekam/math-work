@@ -399,3 +399,7 @@ The new `q10_saturated_link_transport.md` proves necessary conditions in the unr
 ## Acyclic six-cube certificate repair, 2026-12-06T02:31Z
 
 Pinned run 47560988957 rejected the nonadjacent case of `arc_iff_height` at line 176. The repair eliminates the contradictory adjacency in both directions of the equivalence. All theorem statements and graph data are identical. Exact diagnostics and the source hash are in `receipts/47560988957-diagnostics.json`; the unchanged axiom requirements apply on recheck 47598709846 at d57d0a8297ac0e69662be9df9bc94a945b92910d. The earlier failed result does not verify the 113-edge graph in Lean.
+
+## Free boundary edges through Q9, 2026-12-06T02:35Z
+
+The degree and signed-energy proof requires retained detours only on the boundary of empty squares. The Lean energy proof is shared by the two results; ordinary saturation implies the new boundary predicate. The new contrapositive produces an actual free edge on an empty square. On a random nine-face the associated hypergeometric count gives the finite inequality in `saturated_empty_links.md`. Exact enumeration checked 4,549 direction-count/sample-size combinations through dimension thirteen. Source bytes and pending verification status are in `receipts/20261206T0235Z-boundary-saturation.json`. The prior ordinary-stage checker remains queued; its immutable inputs have not changed. The unrestricted root still has one proof hole.
