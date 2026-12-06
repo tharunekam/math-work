@@ -144,7 +144,17 @@ def main():
     print("canonical",head,"family files",len(entries),"registered hypotheses",len(declarations),flush=True)
     open_family = sorted(step for step, row in declarations.items()
         if step.startswith("Erdos687.erdos_687.parts.iii.") and row["canonical_proof"] is None)
-    paths = list(dict.fromkeys(GROUP + list(SIGNED) + ["proofs/" + TARGET + ".lean", "reductions/" + TARGET + ".R1.lean"]
+    analytic_target = "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1"
+    analytic_parent = declarations.get(analytic_target)
+    if analytic_parent is None:
+        raise ValueError("registered five-eighths target is absent from the canonical family")
+    analytic_paths = ["proofs/" + analytic_target + ".lean"] + [
+        "reductions/" + analytic_target + ".R" + str(index) + ".lean" for index in range(1, 5)]
+    analytic_paths.extend([
+        "reductions/Erdos687.erdos_687.parts.iii.R4.H2.R1.lean",
+        "reductions/Erdos687.erdos_687.parts.iii.R6.lean",
+    ])
+    paths = list(dict.fromkeys(GROUP + list(SIGNED) + analytic_paths + ["proofs/" + TARGET + ".lean", "reductions/" + TARGET + ".R1.lean"]
         + ["proofs/" + step + ".lean" for step in open_family]
         + ["reductions/Erdos687.erdos_687.parts.iii.R3.H2.R2.H2.R" + str(i) + ".lean" for i in range(1, 6)]))
     print("FAMILY_PATHS_BEGIN", flush=True)
@@ -166,6 +176,22 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         for kind,author,data in pool.map(fetch,[("queue",""),("pending",""),("pending","tharunekam"),("pending","lefttosolve2")]):
             pending[kind+(":"+author if author else "")]=data
+    analytic_positions = {}
+    for kind, index in pending.items():
+        if "earliest" in index:
+            analytic_positions[kind] = {
+                "path_states": {path: index["earliest"].get(path) for path in analytic_paths}
+            }
+        else:
+            analytic_positions[kind] = {"read_error": index}
+    analytic = {"observed": stamp(), "canonical": head, "registered_statement": analytic_parent,
+                "current_canonical_blobs": {path: entries.get(path) for path in analytic_paths},
+                "production_positions": analytic_positions,
+                "scope": "Exact primary-family probes; independent live branch and claim scans are still needed before claiming a target."}
+    save("five-eighths-positions.json", analytic)
+    print("FIVE_EIGHTHS_BEGIN", flush=True)
+    print(json.dumps(analytic, sort_keys=True), flush=True)
+    print("FIVE_EIGHTHS_END", flush=True)
     req=subprocess.run(["curl","-fsSL","--max-time","40","--retry","1",
         "https://www.lefttosolve.com/api/submissions/fe43ccb89e449221d4f9f600"],capture_output=True)
     packet=json.loads(req.stdout) if req.returncode==0 else {"curl_exit":req.returncode}
