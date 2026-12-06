@@ -48,22 +48,13 @@ structure Row where
   let v := mapSite r.sites
   let c := mapColour r.colours
   (∀ i j, v i = v j → i = j) ∧
-  match r.kind with
-  | 0 => Circle r.word v
-  | 1 => Fits r.word primary89 v c
-  | 2 => Fits r.word primary133 v c
-  | _ => False
+  ((r.kind = 0 ∧ Circle r.word v) ∨
+   (r.kind = 1 ∧ Fits r.word primary89 v c) ∨
+   (r.kind = 2 ∧ Fits r.word primary133 v c))
 
 instance (r : Row) : Decidable (Witness r) := by
-  unfold Witness
-  dsimp only
-  cases e : r.kind with
-  | zero => dsimp [Circle]; infer_instance
-  | succ k =>
-    cases k with
-    | zero => dsimp [Fits]; infer_instance
-    | succ k =>
-      cases k <;> dsimp [Fits] <;> infer_instance
+  unfold Witness Circle Fits
+  infer_instance
 
 @[expose] def check (rows : List Row) : Bool := rows.all (fun r => decide (Witness r))
 
