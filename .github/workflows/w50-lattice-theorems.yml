@@ -17,6 +17,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticDyadic.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticLatticeRare.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EisensteinTernary.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TernaryDiameterBudget.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EisensteinRare.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EisensteinRange.lean
 permissions:
@@ -79,7 +80,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in finite/PlanarGram incidence/GaussianDyadic incidence/BichromaticFiber incidence/BichromaticDiameter lines/CollinearRare incidence/DyadicRare incidence/GaussianLatticeRare incidence/RationalLatticeRare incidence/RationalRange incidence/QuadraticFormGrade incidence/QuadraticDyadic incidence/QuadraticLatticeRare incidence/EisensteinTernary incidence/EisensteinRare incidence/EisensteinRange; do
+          for module in finite/PlanarGram incidence/GaussianDyadic incidence/BichromaticFiber incidence/BichromaticDiameter lines/CollinearRare incidence/DyadicRare incidence/GaussianLatticeRare incidence/RationalLatticeRare incidence/RationalRange incidence/QuadraticFormGrade incidence/QuadraticDyadic incidence/QuadraticLatticeRare incidence/EisensteinTernary incidence/EisensteinRare incidence/EisensteinRange incidence/TernaryDiameterBudget; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
