@@ -31,6 +31,49 @@ def put(path, data):
 def git(*args, check=True):
     return subprocess.run(["git", "-C", "worker", *args], check=check)
 
+def core_only(row, raw, entries):
+    """Verify the standalone core Lean run using its own native receipt format."""
+    def txt(name):
+        return entries[name].decode().strip()
+    assert txt("commit.txt") == row["source_commit"]
+    assert "version 4.33.1," in txt("lean-version.txt") and LEAN in txt("lean-version.txt")
+    assert txt("exit.txt") == "0"
+    command = txt("command.txt").split()
+    module, spec = next(iter(row["modules"].items()))
+    assert list(row["modules"]) == ["ThirtyProfile"]
+    assert command == ["lean", "-j1", "-DElab.async=false", "-DwarningAsError=true",
+                       "--json", "-o", module + ".olean", module + ".lean"]
+    source = entries[module + ".lean"]
+    blob = hashlib.sha1(f"blob {len(source)}\0".encode() + source).hexdigest()
+    assert blob == spec["blob"]
+    inputs = dict(reversed(line.split(maxsplit=1)) for line in txt("inputs.sha256").splitlines())
+    for filename in (module + ".lean", "verify.py", "certificate.json"):
+        assert hashlib.sha256(entries[filename]).hexdigest() == inputs[filename]
+    outputs = dict(reversed(line.split(maxsplit=1)) for line in txt("outputs.sha256").splitlines())
+    assert re.fullmatch(r"[0-9a-f]{64}", outputs[module + ".olean"])
+    proofs = {}
+    for line in txt("lean.jsonl").splitlines():
+        diag = json.loads(line)
+        assert diag["severity"] == "information" and diag["fileName"] == module + ".lean"
+        m = re.fullmatch(r"'(.+)' depends on axioms: \[([^]]*)\]", diag["data"])
+        if m:
+            key, axs = m.groups()
+            axioms = [v.strip() for v in axs.split(",") if v.strip()]
+        else:
+            m = re.fullmatch(r"'(.+)' does not depend on any axioms", diag["data"])
+            assert m, diag
+            key, axioms = m.group(1), []
+        assert key not in proofs and set(axioms) <= ALLOWED
+        proofs[key] = axioms
+    assert set(proofs) == set(spec["declarations"])
+    return raw, dict(run=row["run"], job=row["job"], artifact=row["artifact"],
+                     source_commit=row["source_commit"], source_blob=blob,
+                     source_sha256=inputs[module + ".lean"], archive_sha256=row["sha256"],
+                     archive_git_blob=hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest(),
+                     archive_members=sorted(entries), bytes=len(raw), lean=txt("lean-version.txt"),
+                     command=" ".join(command), exit_code=0, olean_sha256=outputs[module + ".olean"],
+                     proofs=proofs, verdict="ACCEPTED")
+
 def authenticated_result(row):
     rid, jid, aid = row["run"], row["job"], row["artifact"]
     run = api(f"actions/runs/{rid}")
@@ -47,6 +90,8 @@ def authenticated_result(row):
         names = [i.filename for i in z.infolist() if not i.is_dir()]
         assert len(names) == len(set(names))
         entries = {name: z.read(name) for name in names}
+    if row["kind"] == "thirty-profile":
+        return core_only(row, raw, entries)
     def txt(name):
         return entries[name].decode().strip()
     assert txt("source-commit.txt") == row["source_commit"]
@@ -96,7 +141,7 @@ def authenticated_result(row):
 config = json.loads(Path(sys.argv[1]).read_text())
 paths = []
 for row in config["rows"]:
-    assert row["kind"] in {"canonical-symmetric", "centered-window", "finite-prime-marks"}
+    assert row["kind"] in {"canonical-symmetric", "centered-window", "finite-prime-marks", "thirty-profile"}
     out = TARGET / row["kind"] / str(int(row["run"]))
     raw, summary = authenticated_result(row)
     items = {out / "original.zip": raw,
