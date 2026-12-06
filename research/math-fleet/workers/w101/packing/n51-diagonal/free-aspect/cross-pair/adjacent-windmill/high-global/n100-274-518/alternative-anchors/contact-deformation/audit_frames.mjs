@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {gzipSync} from 'node:zlib';
 import {enumerateFrames} from './exact_frames.mjs';
 const [first,count,budget]=process.argv.slice(2).map(Number);
 if(!Number.isSafeInteger(first)||!Number.isSafeInteger(count)||!Number.isSafeInteger(budget)||first<0||count<1||budget<1)throw Error('usage: sortedOffset count pairLimit');
@@ -24,7 +25,7 @@ for(const [rep,[src,blob,loc,s,tiles]] of sorted){
   for(const row of report.rows)if(row[1]!==row[2])capped.push([rep,row[0],row[1],row[2]]);
 }
 const dir='orientation-results';fs.mkdirSync(dir,{recursive:true});
-const fname=path.join(dir,'scanned-'+String(first).padStart(4,'0')+'-'+count+'.json');
+const fname=path.join(dir,'scanned-'+String(first).padStart(4,'0')+'-'+count+'.json.gz');
 const cert={first,count,budget,checked:checks,controls,capped,panels:Object.fromEntries([...results].map(([s,m])=>[s,[...m.values()]]))};
-const temp=fname+'.tmp';fs.writeFileSync(temp,JSON.stringify(cert)+'\n');fs.renameSync(temp,fname);
+const temp=fname+'.tmp';fs.writeFileSync(temp,gzipSync(JSON.stringify(cert)+'\n',{level:3}));fs.renameSync(temp,fname);
 console.log(JSON.stringify({first,count:sorted.length,capped:capped.length,positiveInventories:Object.fromEntries([...results].map(([s,m])=>[s,m.size])),controlCount:controls.length}));
