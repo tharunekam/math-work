@@ -31,6 +31,14 @@ groups = {
         "CyclicRimGeometry",
         "ThirteenRegularExceptions"
       ]
+    ],
+    [
+      "evidence",
+      "finite",
+      [
+        "RegularRimRootSets",
+        "ThirteenRegularShapes"
+      ]
     ]
   ]
 }
