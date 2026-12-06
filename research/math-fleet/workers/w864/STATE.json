@@ -9,7 +9,7 @@
   "phase": "research",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T14:54:55.376Z",
+  "updated_at": "2026-12-06T15:00:33.029Z",
   "statement": "∃ k : ℕ, 0 < k ∧ ¬ (k ^ 4 + 1).Prime ∧ 3 ^ (k ^ 4) ≡ 1 [MOD k ^ 4 + 1]",
   "scope": "Resolve the full existence assertion (or its exact negation) for a composite k⁴+1 that is a base-3 Fermat pseudoprime.",
   "next_action": "Extend inverse divisor certificates and test structured constructions outside the excluded range.",
@@ -88,6 +88,22 @@
       "lower_passes": 667,
       "upper_passes": 0,
       "transcript": "arithmetic/vieta-factor-family.json"
+    },
+    "largest_prime": {
+      "paper": "research/vieta-largest-prime.md",
+      "bound": "ell^7 <= k^4",
+      "integer_replay": "arithmetic/vieta-largest-prime.json",
+      "auxiliary_lean": {
+        "mode": "lemma",
+        "target": "mse-3336724",
+        "source": "LucasFactors.lean",
+        "sha256": "66ec98cdb3dfbf38d72e31dec71f46a47a38c4c8ed17deaad7f6991a7142585e",
+        "goal": "LucasFactorsExpected.lean",
+        "goal_sha256": "85035ba7a1839f697ea3c8ff2d34d7246be3542d6367287d6ce7ed6128dd440c",
+        "declaration": "MathFleet.W864.lucas_factor_identities",
+        "universe_count": 0
+      },
+      "native_status": "submitted, awaiting verdict"
     }
   },
   "appended_prime": {
