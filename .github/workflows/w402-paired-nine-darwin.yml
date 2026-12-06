@@ -1,0 +1,69 @@
+name: Verify the W402 sequential graph certificate on native Darwin
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-paired-nine-darwin.yml'
+      - 'research/math-fleet/workers/w402/paired-nine/**'
+      - 'research/math-fleet/workers/w402/search/paired_nine.py'
+      - 'research/math-fleet/workers/w402/search/run_native_nine.py'
+      - 'research/math-fleet/workers/w402/search/archive_checked_results.py'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  kernel:
+    runs-on: macos-15
+    timeout-minutes: 100
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - name: Read the exact worker source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Retire superseded queued checks after exact revision guards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w402/search/cancel_superseded_checks.py
+      - name: Read the pinned upstream Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Verify and unpack the original native Lean release
+        run: |
+          set -euo pipefail
+          brew install zstd
+          mkdir -p replay/receipts
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$archive" | shasum -a 256 -c | tee replay/receipts/toolchain-archive.log
+          mkdir -p "$RUNNER_TEMP/w402-pinned-lean"
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP/w402-pinned-lean"
+          lean_bin="$RUNNER_TEMP/w402-pinned-lean/lean-4.33.1-darwin_aarch64/bin"
+          test -x "$lean_bin/lean"
+          printf 'W402_LEAN_BIN=%s\n' "$lean_bin" >> "$GITHUB_ENV"
+          printf '%s\n' "$lean_bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Preserve the completed stock verdicts and read the signed publication records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 research/math-fleet/workers/w402/search/archive_checked_results.py replay/receipts
+          python3 research/math-fleet/workers/w402/search/observe_signed_receipts.py
+      - name: Check the exact generic bridge and all 251 distance-nine graph rows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 research/math-fleet/workers/w402/search/run_native_nine.py research/math-fleet/workers/w402 replay mathlib "$W402_LEAN_BIN"
+      - name: Preserve complete kernel output and original checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-paired-nine-darwin-${{ github.run_id }}
+          path: replay/receipts
+          retention-days: 30
