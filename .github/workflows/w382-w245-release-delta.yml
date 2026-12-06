@@ -1,0 +1,36 @@
+name: Audit all changed upstream heads and fork tips before filing the W245 seven-sign proof
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths: ['.github/workflows/w382-w245-release-delta.yml', 'research/math-fleet/workers/w382/publication/w245_release_delta.py']
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: claim
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/publication
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a9d8d10317bdc0690c31934dffd90b634b6b21fd
+          path: census
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w840/priority
+      - name: Check every updated head, all current fork refs, and final race-window changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I -u claim/research/math-fleet/workers/w382/publication/w245_release_delta.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w245-live-release-${{ github.run_id }}
+          path: prize-601-evidence/
+          retention-days: 45
