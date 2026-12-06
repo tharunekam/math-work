@@ -84,8 +84,18 @@ private theorem coded (q : Quad) (sites : List Nat)
   change b∈sites at hb
   change c∈sites at hc
   change e∈sites at he
-  by_cases ac : a=c <;> by_cases ae : a=e <;> by_cases bc : b=c <;>
-    simp [encode,ac,ae,bc,mem_pairs,List.mem_range,ha,hb,hc,he]
+  unfold encode
+  split
+  · simp only [mem_pairs,List.mem_range]
+    exact ⟨by decide,hb,hc,he⟩
+  · split
+    · simp only [mem_pairs,List.mem_range]
+      exact ⟨by decide,hb,hc,he⟩
+    · split
+      · simp only [mem_pairs,List.mem_range]
+        exact ⟨by decide,ha,hc,he⟩
+      · simp only [mem_pairs,List.mem_range]
+        exact ⟨by decide,ha,hc,he⟩
 
 /-- The four possible shared cross-side coordinates give an injective code
 using one tag and just three vertex choices. -/

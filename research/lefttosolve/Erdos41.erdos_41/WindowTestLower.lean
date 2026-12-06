@@ -34,7 +34,7 @@ theorem complete_centers (centers : List Int) (H : Nat) (x : Int)
 /-- Every one-sided test contributes at least H copies of a prescribed
 nonnegative lower value. Ordering of physical values enters through
 the pointwise comparison inside each observed band. -/
-theorem local (centers : List Int) (H : Nat) (x : Int) (g : Int → Int) (lower : Int)
+theorem «local» (centers : List Int) (H : Nat) (x : Int) (g : Int → Int) (lower : Int)
     (positive : 0≤lower) (contains : ∀u : Nat,u<H → x-u∈centers)
     (bounded : ∀t∈centers, band H x t=true → lower≤g t) :
     (H:Int)*lower ≤ total (fun t => if band H x t then g t else 0) centers := by
@@ -46,7 +46,7 @@ theorem local (centers : List Int) (H : Nat) (x : Int) (g : Int → Int) (lower 
   apply total_mono
   intro t ht
   cases q : band H x t with
-  | false => simp [q]
+  | false => simp
   | true => simpa [q] using bounded t ht q
 
 /-- A complete list of one-sided centers proves the width-normalized test
@@ -71,7 +71,7 @@ theorem full {α : Type} (entries : List α) (value weight : α → Int)
     intro e he
     exact Int.mul_nonneg (wpos _ he) (Int.mul_nonneg (by omega) (pos _ he))
   have h := certified_test entries value weight width centers g target wpos
-    (fun e he => local centers width (value e) g (model e) (pos _ he)
+    (fun e he => «local» centers width (value e) g (model e) (pos _ he)
       (contains _ he) (bounded _ he)) positive
   have scale : total (fun e => weight e*target e) entries =
       (width:Int)*total (fun e => weight e*model e) entries := by
@@ -83,5 +83,5 @@ theorem full {α : Type} (entries : List α) (value weight : α → Int)
 
 end Erdos41.WindowTestLower
 #print axioms Erdos41.WindowTestLower.complete_centers
-#print axioms Erdos41.WindowTestLower.local
+#print axioms Erdos41.WindowTestLower.«local»
 #print axioms Erdos41.WindowTestLower.full

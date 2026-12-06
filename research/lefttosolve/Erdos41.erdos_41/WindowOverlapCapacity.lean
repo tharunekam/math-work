@@ -2,6 +2,8 @@ module
 
 prelude
 public import FiniteWindowDuality
+public import Init.Data.List.Pairwise
+public import Init.Data.List.Range
 public import Init.Data.List.Sublist
 public import Init.Data.List.Nat.Range
 public import Init.Data.List.Perm
@@ -47,7 +49,7 @@ private theorem constraints {centers : List Int} {H : Nat} {x y t : Int}
 
 private theorem hits_distinct (centers : List Int) (nd : centers.Nodup) (H : Nat) (x y : Int) :
     (hits centers H x y).Nodup :=
-  List.Nodup.sublist List.filter_sublist nd
+  List.Pairwise.sublist List.filter_sublist nd
 
 /-- At most one center corresponds to each offset of the first value. -/
 theorem single (centers : List Int) (nd : centers.Nodup) (H : Nat) (x y : Int) :
@@ -96,7 +98,7 @@ theorem paired (centers : List Int) (nd : centers.Nodup) (H : Nat) (x y : Int) :
     apply List.mem_filter.mpr
     constructor
     · apply grid_mem (List.range H) (List.range H) <;>
-        apply List.mem_range.mpr <;> dsimp only [code] <;> omega
+        apply List.mem_range.mpr <;> omega
     · apply decide_eq_true
       change x-y=((x-t).toNat:Int)-(y-t).toNat
       omega
@@ -107,7 +109,7 @@ theorem filter_count {α : Type} (xs : List α) (p : α → Bool) :
   induction xs with
   | nil => simp [total]
   | cons x xs ih =>
-    cases h : p x <;> simp [total,List.filter_cons,h,ih,Int.add_comm]
+    cases h : p x <;> simp [total,h,ih,Int.add_comm]
 
 theorem const_total {α : Type} (xs : List α) (c : Int) :
     total (fun _ => c) xs=(xs.length:Int)*c := by
@@ -130,7 +132,9 @@ theorem primitive {α : Type} (rows : List α) (x y w : α → Int) (centers : L
     intro r hr
     have h := paired centers nd H (x r) (y r)
     have hi : ((hits centers H (x r) (y r)).length:Int) ≤
-        ((pairs.filter (offsetMatches (x r) (y r))).length:Int) := by omega
+        ((pairs.filter (offsetMatches (x r) (y r))).length:Int) := by
+      dsimp only [pairs]
+      omega
     have point := Int.mul_le_mul_of_nonneg_left hi (pos r hr)
     rw [←filter_count] at point
     rw [←total_left] at point
