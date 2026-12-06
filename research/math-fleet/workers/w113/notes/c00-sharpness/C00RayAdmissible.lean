@@ -91,8 +91,11 @@ theorem pairs_strict (e : ℝ) (he : 0<e) (he1 : e≤1) (i : Fin 5) :
   obtain ⟨hcount,hcard⟩ := pair_cN i
   have hc : ((∑ z ∈ crownI (cellTemplate i), cN z : ℕ) : ℝ) ≤ 1 := by exact_mod_cast hcount
   rw [pairMass, sum_ray, hcard]
-  norm_num
-  nlinarith [mul_nonneg (sub_nonneg.mpr he1) (sub_nonneg.mpr hc)]
+  have one : 0 ≤ (1-e)/5 := by linarith
+  calc
+    _ ≤ ((1-e)/5)*1 + ((2 : ℕ) : ℝ)*(e/13) :=
+      add_le_add_right (mul_le_mul_of_nonneg_left hc one) _
+    _ < 11/50 := by norm_num <;> linarith
 
 theorem admissible (e : ℝ) (he : 0<e) (he1 : e≤1) : Admissible (ray e) := by
   refine ⟨fun z => (ray_positive e he he1 z).le, ?_, ray_positive e he he1 _, ?_, ?_, ?_, ?_, ?_, ?_⟩

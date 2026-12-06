@@ -90,9 +90,12 @@ theorem halfspace_spec (a b c d : Nat) :
         simp [value,Nat.cast_sub hba,Nat.cast_sub hcd.le]
       simp only [halfspace,le_true hba,le_false hdc]
       constructor
-      · exact ⟨by decide,den,by
-          rw [cutval]; change (0:ℝ)/1 ≤ _
-          simpa using (cut_bounds nonneg pos.le (by linarith)).1⟩
+      · refine ⟨?_,den,?_⟩
+        · change 0 < (1 : Nat)
+          decide
+        · change value zero ≤ value ⟨a-b,(a-b)+(d-c)⟩
+          rw [cutval, show value zero = 0 by norm_num [value,zero]]
+          exact (cut_bounds nonneg pos.le (by linarith)).1
       · intro t
         change (value zero ≤ t ∧ t ≤ value ⟨a-b,(a-b)+(d-c)⟩) ↔ _
         rw [cutval]
@@ -110,9 +113,12 @@ theorem halfspace_spec (a b c d : Nat) :
         simp [value,Nat.cast_sub hab.le,Nat.cast_sub hdc]
       simp only [halfspace,le_false hba,le_true hdc]
       constructor
-      · exact ⟨den,by decide,by
-          rw [cutval]; change _ ≤ (1:ℝ)/1
-          simpa using (cut_bounds pos.le nonneg (by linarith)).2⟩
+      · refine ⟨den,?_,?_⟩
+        · change 0 < (1 : Nat)
+          decide
+        · change value ⟨b-a,(b-a)+(c-d)⟩ ≤ value one
+          rw [cutval, show value one = 1 by norm_num [value,one]]
+          exact (cut_bounds pos.le nonneg (by linarith)).2
       · intro t
         change (value ⟨b-a,(b-a)+(c-d)⟩ ≤ t ∧ t ≤ value one) ↔ _
         rw [cutval]
@@ -237,6 +243,8 @@ theorem feasible_spec (s : Counts) (p : Nat) :
   have high : (((a+c:Nat):ℝ)-65)*(1-t)+(((b+10:Nat):ℝ)-65)*t =
       pivotCap p t-residual s t := by
     simp [a,b,c,pivotCap,residual,insideCap,outsideCap] <;> ring
+  have cast65 : ((65 : Nat) : ℝ) = 65 := by norm_num
+  simp only [cast65]
   rw [low,high]
   constructor
   · rintro ⟨⟨h0,h1,hl⟩,_,_,hu⟩
