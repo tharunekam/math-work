@@ -1,6 +1,6 @@
 # Trace projection and off-diagonal cap transfer without full shattering
 
-Independent W16 graph-support continuation of BoundaryTraceCollisions.md. This is an auxiliary written theorem for actual finite two-coloured graphs, not a proof of either Erdős 77 parent obligation. It uses the exact, now native-verified collision identity as the input, instead of requiring all traces to be present.
+Independent W16 graph-support continuation of BoundaryTraceCollisions.md. This is an auxiliary written theorem for actual finite two-coloured graphs, not a proof of either Erdős 77 parent obligation. It uses the written all-anchor collision identity as the input (its abstract weighted histogram identity has separately passed the native Lean gate), instead of requiring all traces to be present.
 
 ## 1. A sharp projection inequality
 
@@ -39,7 +39,7 @@ Combining (3) and (4) is an explicit new necessary inequality for the actual gra
 
 ## 3. Exact conference saturation and a growing-scale consequence
 
-At s=0 all signed degrees vanish and every distinct pair agrees on H=(n-3)/2 exterior coordinates. Set G=V(G), m=n-k, L=2^k. The exact collision identity, not merely its upper bound, gives
+At s=0 all signed degrees vanish and every distinct pair agrees on H=(n-3)/2 exterior coordinates. Set G equal to the entire vertex set, m=n-k, L=2^k. The exact collision identity, not merely its upper bound, gives
 
     E[V] = (L-1)*m + m*(m-1)*
                 (L*choose(H,k)/choose(n-2,k)-1).               (5)
@@ -64,6 +64,6 @@ There is also a near-saturation version of (6). It suffices that 2^(k+t)/n -> 0 
 
 ## 4. Exact replay and scope
 
-Run node check_trace_projection.js. The script enumerates all labeled graphs of orders 3 through 6 and Paley graphs of orders 5,13,17,29 (the order-5 Paley graph is a deliberate repeat of a labeled case). It enumerates all anchors up to size four, all nonempty pin subsets and all their patterns, using full rows plus deterministic low-degree subsets on the stated samples. It tests (1), (2), the averaged t=2 cap using actual codegree maxima, the exact saturated moment, and the k=6,t=3 bound on the three larger Paley examples using (5) and their actual same-color triangle codegrees. These are integer comparisons; the general proof is the argument above, not a numerical extrapolation. The receipt records the actual two identical JavaScript replays.
+Run node check_trace_projection.js. The script enumerates all labeled graphs of orders 3 through 6 and Paley graphs of orders 5,13,17,29 (the order-5 Paley graph is a deliberate repeat of a labeled case). It enumerates all anchors up to size four, all nonempty pin subsets and all their patterns, using full rows plus deterministic low-degree subsets on the stated samples. It tests (1), (2), the averaged t=2 cap using actual codegree maxima, the exact saturated moment, and the k=6,t=3 bound on the three larger Paley examples using (5) and their actual same-color triangle codegrees. These are integer comparisons; the general proof is the argument above, not a numerical extrapolation. The receipt records the actual two identical JavaScript replays; its source-blob pins refer to the initial source milestone.
 
 TraceProjection.lean formalizes the two-block scalar argument and the corresponding finite histogram partition inequality with explicit cardinality assumptions. Its native checker is pending, and it does not formalize (3)-(6), the graph collision identity, or the registered root. The near-conference hypothesis for general critical Ramsey graphs remains unproved; (6) is conditional and does not supply the separated-scale recurrence or either limit obligation. Existing W16 and W840 primary work, signed publisher packets, and earlier evidence are unchanged.
