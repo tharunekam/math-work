@@ -10,6 +10,9 @@ files.extend("proofs/" + p + ".R1.H" + str(i) + ".lean" for i in (2, 3, 4))
 base = "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1"
 files.extend(f"proofs/{base}.H{arm}.R1.H3.R1.H{child}.lean" for arm in (3,4) for child in range(1,5))
 files.append("proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean")
+files.extend(["reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.lean",
+              "proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H1.lean"])
+files.extend("proofs/" + p + ".R1.H1.R1.H" + str(i) + ".lean" for i in (2, 3, 4))
 observations = {"paths": files, "official": {}, "errors": {}}
 for label, route, handles in (("signed", "queue", {}),
                               ("ordinary_excluding_worker", "pending", {"by": "tharunekam"}),
