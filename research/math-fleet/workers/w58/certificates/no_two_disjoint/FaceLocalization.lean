@@ -37,6 +37,7 @@ def HasPartners (E : Finset (Face I)) : Prop :=
     Function.update f r (some (!v)) ∈ E ∨
     ∃ (a : I) (b : Bool), f a = none ∧ cross f r a b ∈ E
 
+omit [DecidableEq I] in
 @[simp] theorem in_gap (f g : Face I) (i : I) :
     i ∈ gap f g ↔ f i ≠ none ∧ g i ≠ none ∧ f i ≠ g i := by simp [gap]
 
