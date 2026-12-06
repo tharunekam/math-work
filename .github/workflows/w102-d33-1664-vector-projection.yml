@@ -58,7 +58,7 @@ jobs:
           import hashlib,json,os,pathlib
           q=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'w102-request.json').read_bytes())
           A=pathlib.Path(os.environ['AREA']);G=pathlib.Path(os.environ['STUDY'])
-          files=[A/'prepare.mjs',A/'intrinsic-templates.mjs',A/'physical-direction.mjs',A/'dual-census.py',A/'scalar-nonnative.cpp',A/'hosted-range.py',G/'host-sweep.cpp',G/'quotient-check.cpp',G/'signed-638103/export.mjs']
+          files=[A/'prepare-compact.mjs',A/'compact-primary.mjs',A/'intrinsic-templates.mjs',A/'physical-direction.mjs',A/'dual-census.py',A/'scalar-nonnative.cpp',A/'hosted-range.py',G/'host-sweep.cpp',G/'quotient-check.cpp',G/'signed-638103/export.mjs']
           assert set(q['sources'])=={str(p) for p in files}
           for p in files:assert hashlib.sha256(p.read_bytes()).hexdigest()==q['sources'][str(p)],str(p)
           PY
@@ -76,7 +76,7 @@ jobs:
           echo "af04632b58ff3bc9ce6e3101ae1f445db1650ce525e68c55a691f0c1f53760dc  $s/augmented.groups" | sha256sum -c -
           node "$STUDY/signed-638103/export.mjs" "$s/data"
           cp "$s/data/signed-rules.txt" "$s/absolute/signed-rules.txt"
-          node "$AREA/prepare.mjs" export 1664 "$s/data" "$w/input1664"
+          node "$AREA/prepare-compact.mjs" export 1664 "$s/data" "$w/input1664"
           echo "f971574c100dc2462e95ee2f2f72053bbf82f4bedf4f7ac3f583e59e78f5dcfc  $w/input1664/conditional.bin" | sha256sum -c -
           echo "eb755f40d1fe776689361dce7e8cc2f0332377eea202fc2efdd8592213d885d0  $w/input1664/forbidden.bin" | sha256sum -c -
           g++ -O3 -std=c++17 -Wall -Wextra -Werror "$STUDY/host-sweep.cpp" -o "$w/echelon"
