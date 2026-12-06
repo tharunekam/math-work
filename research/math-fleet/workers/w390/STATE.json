@@ -6,7 +6,7 @@
   "problem_url": "https://www.lefttosolve.com/p/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2",
   "timestamp": "2026-12-05T14:57:52Z",
   "status": "IN_PROGRESS",
-  "phase": "kernel_verification",
+  "phase": "clean_fork_verification",
   "target": "OMA.R_Erdos500_erdos_500_variants_turan_conjecture_R1_H2_R1.H2",
   "upstream_path": "proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean",
   "scope": "Prove the registered simultaneous induced-removal statement for a tetrahedron-free 3-graph with few one-edge four-sets. Both additions and deletions count against the edit budget. This is a sibling of W251 H1. The original prize applies to the unrestricted root.",
@@ -46,15 +46,37 @@
     "notes_at_claim": 0
   },
   "remaining": [
-    "Run the pinned kernel across the module graph, repair diagnostics and regenerate the binding.",
-    "Accept the exact assembled OMA.solution with the stock checker, verify the clean submission branch, and publish."
+    "Stage only the accepted proof on a clean fork branch directly based on fresh upstream main.",
+    "Check the exact published fork commit, submit upstream and reconcile its eventual merge."
   ],
   "direct_argument": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/DIRECT-REMOVAL.md",
-  "last_research_checkpoint_utc": "2026-12-06T06:22:00Z",
+  "last_research_checkpoint_utc": "2026-12-06T07:07:30Z",
   "candidate_assembly_sha256": "e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120",
   "reachable_modules": 32,
-  "static_lint": "pending for this revision",
-  "kernel_receipt": null,
+  "static_lint": "passed in the unchanged upstream stock checker",
+  "kernel_receipt": {
+    "worker": "db22c6e51faa9dafc600391b88aa96e45173e64e",
+    "source": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verified/proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean",
+    "source_blob": "f0a656fca1fac385d3a55379097b06f532c0a804",
+    "source_sha256": "e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120",
+    "source_bytes": 195797,
+    "receipt": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47596330639/stock-receipt.json",
+    "log": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47596330639/job.log",
+    "log_sha256": "cc79cae346338e3e321a610c6bfa2f748d227c28acfb948cbb3a19f15810abba",
+    "run": 47596330639,
+    "job": 145921730578,
+    "workflow_revision": "f099887aa3744156063ef7bc6d5d72ad86d50661",
+    "stock_step": "Recheck a changed proof revision on the pinned runner (third revision)",
+    "step_number": 13,
+    "actual_stock_timestamp_utc": "2026-12-06T07:07:30Z",
+    "stock_exit_code": 0,
+    "stock_verdict": "accepted",
+    "artifact": 15975323076,
+    "artifact_name": "w390-repair-db22c6e51faa9dafc600391b88aa96e45173e64e-3-1",
+    "artifact_sha256": "sha256:72edccb7f8a51cb061eb8a635338498cc4d4d36ce1eb9d702959050312c49c28",
+    "job_conclusion": "failure",
+    "reason_for_job_conclusion": "Step 15 preserves the failed triggering revision. Step 13 completed successfully and emitted the stock checker verdict for the distinct repaired worker revision. The repair-specific artifact was uploaded in step 14."
+  },
   "finite_cross_checks": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/pivot-landmark-binding.json",
   "registered_kernel_run": {
     "worker_commit": "4c950a69d779dafc0d7a34347406f1b5d30a9223",
@@ -87,7 +109,30 @@
         "status": "queued",
         "conclusion": null
       }
-    ]
+    ],
+    "accepted": {
+      "worker": "db22c6e51faa9dafc600391b88aa96e45173e64e",
+      "source": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verified/proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean",
+      "source_blob": "f0a656fca1fac385d3a55379097b06f532c0a804",
+      "source_sha256": "e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120",
+      "source_bytes": 195797,
+      "receipt": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47596330639/stock-receipt.json",
+      "log": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47596330639/job.log",
+      "log_sha256": "cc79cae346338e3e321a610c6bfa2f748d227c28acfb948cbb3a19f15810abba",
+      "run": 47596330639,
+      "job": 145921730578,
+      "workflow_revision": "f099887aa3744156063ef7bc6d5d72ad86d50661",
+      "stock_step": "Recheck a changed proof revision on the pinned runner (third revision)",
+      "step_number": 13,
+      "actual_stock_timestamp_utc": "2026-12-06T07:07:30Z",
+      "stock_exit_code": 0,
+      "stock_verdict": "accepted",
+      "artifact": 15975323076,
+      "artifact_name": "w390-repair-db22c6e51faa9dafc600391b88aa96e45173e64e-3-1",
+      "artifact_sha256": "sha256:72edccb7f8a51cb061eb8a635338498cc4d4d36ce1eb9d702959050312c49c28",
+      "job_conclusion": "failure",
+      "reason_for_job_conclusion": "Step 15 preserves the failed triggering revision. Step 13 completed successfully and emitted the stock checker verdict for the distinct repaired worker revision. The repair-specific artifact was uploaded in step 14."
+    }
   },
   "verification_fixtures": {
     "stock_adapter": {
@@ -222,14 +267,29 @@
     },
     "correction_registered_sha256": "e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120",
     "last_completed_stock_check": {
-      "run": 47599025454,
-      "job": 145922714833,
-      "commit": "f5c0db93095e725f3a449e7d1fae1f2172b88900",
-      "checked_commit": "8daf09900b8aa6fb8678db60e06c69c67dc24244",
-      "status": "rejected",
-      "errors": 2,
-      "warnings": 2,
-      "receipt": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47599025454/stock-verdict.json"
+      "worker": "db22c6e51faa9dafc600391b88aa96e45173e64e",
+      "source": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verified/proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean",
+      "source_blob": "f0a656fca1fac385d3a55379097b06f532c0a804",
+      "source_sha256": "e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120",
+      "source_bytes": 195797,
+      "receipt": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47596330639/stock-receipt.json",
+      "log": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47596330639/job.log",
+      "log_sha256": "cc79cae346338e3e321a610c6bfa2f748d227c28acfb948cbb3a19f15810abba",
+      "run": 47596330639,
+      "job": 145921730578,
+      "workflow_revision": "f099887aa3744156063ef7bc6d5d72ad86d50661",
+      "stock_step": "Recheck a changed proof revision on the pinned runner (third revision)",
+      "step_number": 13,
+      "actual_stock_timestamp_utc": "2026-12-06T07:07:30Z",
+      "stock_exit_code": 0,
+      "stock_verdict": "accepted",
+      "artifact": 15975323076,
+      "artifact_name": "w390-repair-db22c6e51faa9dafc600391b88aa96e45173e64e-3-1",
+      "artifact_sha256": "sha256:72edccb7f8a51cb061eb8a635338498cc4d4d36ce1eb9d702959050312c49c28",
+      "job_conclusion": "failure",
+      "reason_for_job_conclusion": "Step 15 preserves the failed triggering revision. Step 13 completed successfully and emitted the stock checker verdict for the distinct repaired worker revision. The repair-specific artifact was uploaded in step 14.",
+      "checked_commit": "32d981a17a97a111f0fe406a111720b7d3b3fa7b",
+      "canonical_base": "57007abd6621ae8eddf9e04ab1a387d3f6420bc1"
     },
     "source_matched_native_evidence": {
       "candidate_sha256": "e2d2bf8bf849dbaef0bbb7febb850a2b3026b0fe854528ca0a7cfbc1c0d02120",
@@ -238,11 +298,21 @@
       "without_matching_historical_acceptance": 10,
       "interpretation": "A 32-module source and dependency audit. The single-file submission still requires its own accepted stock verdict.",
       "receipt": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/registered-source-reuse.json"
+    },
+    "previous_stock_check": {
+      "run": 47599025454,
+      "job": 145922714833,
+      "commit": "f5c0db93095e725f3a449e7d1fae1f2172b88900",
+      "checked_commit": "8daf09900b8aa6fb8678db60e06c69c67dc24244",
+      "status": "rejected",
+      "errors": 2,
+      "warnings": 2,
+      "receipt": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47599025454/stock-verdict.json"
     }
   },
   "research_audit_manifest": {
-    "modules": 160,
-    "declarations": 828,
+    "modules": 163,
+    "declarations": 848,
     "scope": "All ordinary registered and research modules in helpers.json. The registered submission uses only its bound dependency closure."
   }
 }
