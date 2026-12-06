@@ -347,3 +347,5 @@ Generation 4 recovered through original pinned planner and exact CAS at 480ca0c3
 
 
 Completed the other eight disjoint high-plateau phases. All twelve residue classes have 20,359,124 targets with at least four different odd-prime witnesses; all 81,436,496 individual witnesses independently checked. The exact boundaries, phase summaries, and 162,872,992 reconstructed witness bytes are bound by SHA-256 in search/next-plateau-20261206/COMPLETE.json. No counterexample or universal proof.
+
+- 2026-12-06 g12: verified three distinct odd prime summands for every integer in [50013421772801,50013958643712] by two exhaustive implementations and 16266 exact fallback trial checks. See search/contiguous-three-20261206-g12/RECEIPT.json. Original conjecture remains open.

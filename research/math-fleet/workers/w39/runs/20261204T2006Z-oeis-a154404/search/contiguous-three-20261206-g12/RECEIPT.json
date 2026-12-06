@@ -1,0 +1,48 @@
+{
+  "run_id": "w39-recovery-20261206t1802z",
+  "generation": 12,
+  "claim_commit": "00f989f16a4b4b279170d7af7bc52aed9fcaf89a",
+  "base": "ccc61a47e72400fa2a9e337f4f542db26b90a19c",
+  "canonical_statement_blob": "0272067ceb5dbe22f40398c65439db9d639994f3",
+  "scope": "For every integer in the new inclusive interval, at least three distinct odd prime values occur in registered representations; no claim of exact representation counts or full conjecture.",
+  "lower": 50013421772801,
+  "upper": 50013958643712,
+  "count": 536870912,
+  "previous_contiguous_endpoint": 50013421772800,
+  "extension_beyond_published_limit": 13958643712,
+  "shards_each": 32,
+  "shard_size": 16777216,
+  "primary_fallback_targets": 1723,
+  "independent_fallback_targets": 3699,
+  "exact_trial_divisions": 16266,
+  "low_count_each": 0,
+  "environment": "g++ Debian 14.2.0-19, four threads, assertions enabled",
+  "commands": [
+    "g++ -std=c++20 -O3 -pthread -Wall -Wextra primary.cpp -o primary",
+    "g++ -std=c++20 -O3 -pthread -Wall -Wextra independent.cpp -o independent",
+    "g++ -std=c++20 -O3 -pthread -Wall -Wextra trial.cpp -o trial",
+    "./primary >primary.log",
+    "./independent >independent.log",
+    "python3 audit.py >audit.json"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "wall_seconds": {
+    "primary": 3.68,
+    "independent": 24.1,
+    "audit": 15.49
+  },
+  "sha256": {
+    "primary.cpp": "a7938baaa0fdea7587a34d561c33b3fa3b272f0fe16abcd8462752007ba1d1bb",
+    "independent.cpp": "354b26b0246c7a053fe8b0f68a8b0b5ee5d987ef23b2a4796243d848fdd039d3",
+    "trial.cpp": "d1077066f8b8de3621ba7e11b441fb169464ccb4c751e2f1070264878f1670db",
+    "audit.py": "4f42a15806f8a649639ad7c4ffa7cd2551f7909e4360dbb859e4a4bd8f6abd00",
+    "primary.log": "1c5931472d38a7fc5fd6843020fa7ec4be5eebb8523f60229405b0045e0ca87b",
+    "independent.log": "162268dc92d0b5adb53b9eaaca22465e45261302981b6ddcefec9fc1386da550",
+    "audit.json": "cd5deb48435ddbb064a4a01a9aae6f06f82a884593fc0f50c278d85466d6a3eb"
+  },
+  "limitations": "Raw fallback streams are reproducible from these exact sources; file hashes and normalized hashes in audit.json. Not all raw streams archived. No Lean verification of this finite interval."
+}
