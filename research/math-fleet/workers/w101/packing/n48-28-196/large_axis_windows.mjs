@@ -5,7 +5,7 @@ import {realizeAxis} from "../n51-diagonal/two_fixed_boundary_projections.mjs";
 
 // Enumerate all first-axis interval schedules whose starts lie in the given
 // windows. A separate skyline reconstruction leaves the other axis free.
-export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels=[],stripes=true}={}) {
+export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels=[],stripes=true,hintOrder=false,orderSeed=1}={}) {
   if(!Number.isSafeInteger(side)||side<1||!Number.isSafeInteger(radius)||radius<0||
       !["x","y"].includes(axis)||!Number.isSafeInteger(budget)||budget<1) throw Error("Invalid bounds");
   const sorted=tiles.slice().sort((a,b)=>b[0]-a[0]);
@@ -32,6 +32,17 @@ export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels
         guaranteed[y][t]|=bit;
     }
   }
+  // With an incomplete search budget, visit plausible starting rows first.
+  // The child retains only the as-yet unvisited labels, so each subset is still
+  // enumerated once even when different rows use a different permutation.
+  let state=orderSeed>>>0;
+  const random=()=>((state=(Math.imul(1664525,state)+1013904223)>>>0)/4294967296);
+  const orderAt=hintOrder?Array.from({length:side},(_,y)=>{
+    const keys=sorted.map((t,j)=>[j,Math.abs(t[at]-y)+random()*Math.max(3,radius*.55)]);
+    keys.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+    return keys.map(([j])=>bits[j]);
+  }):[];
+  const widthAt=sorted.map(t=>axis==="x"?t[4]:t[3]);
   const compatible=stripeMasks(labels);
   let stripeCuts=0;
   const profiles=new Map([[0n,{sums:1n,small:0,count:0}]]);
@@ -52,15 +63,22 @@ export function largeWindow(side,tiles,radius,{axis="y",budget=200000,freeLabels
     if(!gap)return event(y,remaining,fixedX,fixedY);
     const avail=start[y]&remaining&allowed,urgent=remaining&due[y];
     if((urgent&~avail)||profile(urgent).small>gap||!can(avail,gap))return false;
-    for(let scan=avail;scan;scan&=scan-1n){
-      const bit=scan&-scan,j=id.get(bit),k=labels[j];
-      for(const w of [k,k+1]){
+    let cursor=0;
+    for(let scan=avail;scan;){
+      let bit=scan&-scan;
+      if(hintOrder){
+        while(!(scan&orderAt[y][cursor]))cursor++;
+        bit=orderAt[y][cursor++];
+      }
+      scan ^= bit;
+      const j=id.get(bit),k=labels[j], preferred=hintOrder?widthAt[j]:k;
+      for(const w of [preferred,2*k+1-preferred]){
         const h=2*k+1-w;
         if(w>gap||y+h>side)continue;
         trace.push([k,y,w,h]);releases[y+h]+=w;
         const xCharge=(h%2===0)?fixedX|bit:fixedX;
         const yCharge=(h%2===1)?fixedY+(y%2?-w/2:w/2):fixedY;
-        if(fill(y,gap-w,remaining^bit,scan^bit,xCharge,yCharge))return true;
+        if(fill(y,gap-w,remaining^bit,scan,xCharge,yCharge))return true;
         releases[y+h]-=w;trace.pop();
         if(limited)return false;
       }
