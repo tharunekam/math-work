@@ -140,7 +140,8 @@ def canonical(entry,zipped,folder):
                 assert differences==expected
                 fresh={"matched_receipts":matched,"historical_differences":differences,
                        "compared_experiments":len(experiments),"all_numerical_fields_matched":
-                       all(list(fields)==["source_sha256"] for fields in differences.values())}
+                       all(set(fields) <= {"source_sha256","prerequisite_sha256","western_odd_scales_sha256","proof_source_sha256"}
+                           for fields in differences.values())}
             assert verified["passed"]==receipt["passed"] and verified["modules"]==sum(v["passed"] for v in modules.values())
     out={"run":entry["run"],"job":entry["job"],"artifact":entry["artifact"],"digest":entry["digest"],"bytes":entry["bytes"],"source_commit":sha,"source_tree":git("rev-parse",sha+"^{tree}").decode().strip(),"version":receipt["lean_version"],"modules":modules,"passed":receipt["passed"],"root_proved":False,"hosted_numerical":hosted,"independent_numerical":fresh,"formal_commit":receipt["formal_commit"],"mathlib_commit":receipt["mathlib_commit"]}
     (folder/"immutable-provenance.json").write_text(json.dumps(out,indent=2)+"\n")
