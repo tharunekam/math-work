@@ -1,13 +1,19 @@
-"""Check every worker's claim and state and all 143 released paths at one upstream commit."""
+"""Check every worker's claim and state and all released paths at one upstream commit."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+import hashlib
 import json
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
+import time
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote
+from urllib.request import Request, urlopen
 
 WORK = "https://github.com/tharunekam/math-work.git"
 UPSTREAM = "https://github.com/lefttosolve2/open-math-agents.git"
-TARGETS = ("oeis-a085807", "oeis-a392775", "mo-207565", "oeis-a234308", "oeis-a237016", "oeis-a253176", "mo-376777")
+TARGETS = ("mo-151173", "mo-259626", "Erdos50.erdos_50", "oeis-a085807", "oeis-a392775", "mo-207565", "oeis-a234308", "oeis-a237016", "oeis-a253176", "mo-376777")
 
 def git(repo, *args, payload=None):
     return subprocess.run(["git","-C",str(repo),*args],input=payload,check=True,
@@ -21,6 +27,29 @@ def lookup(repo, ref, paths):
             records[name.decode()] = meta.split()[2].decode()
     return records
 
+def read_pinned_blob(item):
+    """Read the exact file from its scanned commit and verify the Git blob identity."""
+    oid, (commit, path) = item
+    url = f"https://raw.githubusercontent.com/tharunekam/math-work/{commit}/{quote(path)}"
+    request = Request(url, headers={"User-Agent": "math-work-worker-audit"})
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=30) as response:
+                data = response.read()
+            break
+        except HTTPError as error:
+            if attempt == 2 or error.code not in (408, 429, 500, 502, 503, 504):
+                raise
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** attempt)
+    header = f"blob {len(data)}\0".encode()
+    if hashlib.sha1(header + data).hexdigest() != oid:
+        raise ValueError(f"Git blob mismatch at {commit}:{path}")
+    return oid, data.decode("utf-8")
+
+
 def main():
     with TemporaryDirectory() as tmp:
         repo=Path(tmp)
@@ -32,7 +61,7 @@ def main():
             "refs/heads/math-fleet-control:refs/scan/legacy")
         refs=git(repo,"for-each-ref","--format=%(refname:short) %(objectname)","refs/scan/workers").decode().splitlines()
         worker_files={}
-        blobs=set()
+        sources={}
         no_state=[]
         for entry in refs:
             ref, sha=entry.rsplit(" ",1)
@@ -42,22 +71,23 @@ def main():
             base=f"research/math-fleet/workers/{worker}/"
             items=lookup(repo,sha,[base+"CLAIM.json",base+"STATE.json"])
             worker_files[worker]={"head":sha,"files":items}
-            blobs.update(items.values())
+            for path, oid in items.items():
+                sources.setdefault(oid, (sha, path))
             if not items:
                 no_state.append(worker)
         paths={"refs/scan/intake":"verification/oma-publication/ready.json",
                "refs/scan/operations":"research/agent-operations/CONTROL.json",
                "refs/scan/legacy":"research/math-fleet/CONTROL.json"}
         registry_oids={ref:lookup(repo,ref,[path])[path] for ref,path in paths.items()}
-        blobs.update(registry_oids.values())
-        if blobs:
-            git(repo,"-c","protocol.version=2","fetch","--no-tags","--no-write-fetch-head","--stdin","work",
-                payload=("\n".join(sorted(blobs))+"\n").encode())
-        texts={oid:git(repo,"cat-file","blob",oid).decode() for oid in blobs}
-        live={target:{worker:[p for p,oid in data["files"].items() if target in texts[oid].lower()]
-                      for worker,data in worker_files.items() if any(target in texts[oid].lower() for oid in data["files"].values())}
+        for ref, oid in registry_oids.items():
+            commit = git(repo, "rev-parse", ref).decode().strip()
+            sources.setdefault(oid, (commit, paths[ref]))
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            texts = dict(pool.map(read_pinned_blob, sources.items()))
+        live={target:{worker:[p for p,oid in data["files"].items() if target.lower() in texts[oid].lower()]
+                      for worker,data in worker_files.items() if any(target.lower() in texts[oid].lower() for oid in data["files"].values())}
               for target in TARGETS}
-        registries={ref:{"blob":oid,"target_mentions":[target for target in TARGETS if target in texts[oid].lower()]} for ref,oid in registry_oids.items()}
+        registries={ref:{"blob":oid,"target_mentions":[target for target in TARGETS if target.lower() in texts[oid].lower()]} for ref,oid in registry_oids.items()}
         intake=json.loads(texts[registry_oids["refs/scan/intake"]])["files"]
         git(repo,"-c","protocol.version=2","fetch","--no-tags","--depth=1","--filter=blob:none",UPSTREAM,
             "refs/heads/main:refs/scan/upstream")
