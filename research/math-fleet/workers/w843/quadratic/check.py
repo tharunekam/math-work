@@ -14,6 +14,9 @@ def main():
     modules = {
         "TailMatching": ("Fleet687.Tail", ["cover_iff_rainbow", "maximum_coverage", "three_span"]),
         "QuadraticResidual": ("Fleet687.Quadratic", ["residual_iff_eventual", "residual_of_little_o"]),
+        "PrimeGrowth": ("Fleet687.PrimeGrowth", [
+            "extend_by_two", "growth_at_prime", "growth_between", "maximum_is_odd",
+        ]),
         "PrimeCountBridge": ("Fleet687.PrimeCount", [
             "covered_lt_window", "prime_count_majorant", "eventually_log_square",
             "little_o_of_quadratic", "residual_of_quadratic",
