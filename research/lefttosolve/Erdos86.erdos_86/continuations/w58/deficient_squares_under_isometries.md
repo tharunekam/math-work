@@ -91,3 +91,14 @@ Two tests are independent if their pulled-back vertex sets are disjoint. Their d
  \le \exp\big(-(1-e^{-1})\mu/L\big).
 \]
 The probability that the sum is below \(\mu/2\) is at most \(\exp[-(1-e^{-1}-1/2)\mu/L]\), again permitting the union bound over all candidate tuples. In an exact reassignment each \(qW_F\) missing occupancies require at least as many empty output incidences on that square. For an inexact one, extra occupancies can relieve at most their own number; summing over faces charges each edge \(n-1\) times, for a normalized charge at most \(4\eta\). Finally \(v_H\le C t\), since the initial graph is odd and the number of deletions is \(O(t)|E(Q_n)|\). Taking \(q=1\) also yields \(v_H\ge c' t\): for the identity tuple, the lower bound on the averaged \(W_F\) itself holds on the final source. In particular the relative estimate concerns an actual vacancy of order \(n^{-3/2}\).
+
+### Common empty faces on the same input
+
+For the construction with \(\theta=1/n\) the minimum number of coordinated isometries whose copies have *no single square empty in all of them* is \((2/3+o(1))n/\log_2 n\). This is a different obstruction than total occupancy: both sharp scales occur on the same directionally balanced graph.
+
+Indeed, for \(q=o(n)\) the expected number of bad pairs is \(o(1)\), and hence a \(1-o(1)\) fraction of the physical test faces have none. Given the local all-singleton event, mark the unique retained side in each occurrence. There are at most \(q\) different marks, so the conditional probability is at least \(t^q\). Each successful physical square is empty in *all* copies, and stays so after balancing. Therefore the disjoint-support packing and the same tuple union bound apply when
+\[
+ q\le\frac{n-C\log_2 n}{\log_2(1/t)+1}=
+       \frac{n-C\log_2 n}{(3/2)\log_2 n+5},
+\]
+for a sufficiently large absolute \(C\); the factor \((1-1/n)^{2q}\) is bounded below. These high-probability events coexist with the earlier total-load and degree assertions. Conversely, for independent uniform isometries the expected number of common empty squares is \(\binom n2 2^{n-2}v_H^q\). This is below one once \(q>(n+2\log_2 n)/((3/2)\log_2 n-O(1))\), by \(v_H=O(n^{-3/2})\). The two estimates differ by \(O(n/(\log n)^2)\).

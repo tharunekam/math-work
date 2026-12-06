@@ -168,5 +168,35 @@ function twoTranslate(m) {
   return {m,n,directionsBalanced:n, sourceFaceHistogram:hist,
     coveredCopies:2, oddCopies:N, exactPrescribedEdges:physical, oddSquareChecks:completeSquareChecks, fourierTests};
 }
-const receipt={schema:1,cases:[2,3,4,5,6].map(inspect), translatedFamily:[2,3,4,5].map(twoTranslate)};
+function tradesThree() {
+  const face=[];
+  const edge=(x,i)=>1<<(4*i + x%(1<<i) + ((x>>(i+1))<<i));
+  for(let x=0;x<8;x++)for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)if(!(x&((1<<i)|(1<<j)))) {
+    const a=edge(x,i), b=edge(x,j), c=edge(x^(1<<j),i), d=edge(x^(1<<i),j);
+    face.push([a|b|c|d,a|c,b|d]);
+  }
+  const holes=new Int8Array(4096),odd=[];
+  const pop=a=>{let s=0;for(;a;a&=a-1)s++;return s;};
+  for(let h=0;h<4096;h++){
+    let z=0,full=false,allOdd=true;
+    for(const [f]of face){const t=pop(h&f);if(t===0)z++;if(t===4)full=true;if(t%2===0)allOdd=false;}
+    holes[h]=full?-1:z;if(allOdd)odd.push(h);
+  }
+  let pairs=0,trades=0,affineTrades=0;
+  for(let m=0;m<odd.length;m++)for(let j=m;j<odd.length;j++){
+    const p=odd[m],q=odd[j],mask=p^q,d=pop(mask);pairs++;
+    const adj=face.reduce((s,[f,op1,op2])=>s+((pop(mask&f)===2 && (mask&f)!==op1 && (mask&f)!==op2)?1:0),0);
+    for(let flip=mask;;flip=(flip-1)&mask){
+      const a=p^flip,b=q^flip;
+      if(holes[a]>=0 && holes[b]>=0){
+        const diff=Math.max(0,holes[a]+holes[b]-adj);
+        check(4*diff*diff<=2*d*d);
+        trades++;if(adj===0)affineTrades++;
+      }
+      if(flip===0)break;
+    }
+  }
+  return {oddGraphs:odd.length,unorderedPairs:pairs,eligibleTrades:trades,zeroCurvatureTrades:affineTrades};
+}
+const receipt={schema:1,cases:[2,3,4,5,6].map(inspect),translatedFamily:[2,3,4,5].map(twoTranslate),oddTrades:tradesThree()};
 console.log(JSON.stringify(receipt,null,2));
