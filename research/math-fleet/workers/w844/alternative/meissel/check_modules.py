@@ -13,6 +13,9 @@ TARGETS = {
     "BoundedMeissel": ["W844.BoundedMeissel." + name for name in
                        ("bounded_correct", "rough_count_eq_eval", "prime_count_balance")],
     "RoughRank": ["W844.RoughRank." + name for name in ("label_iff", "rough_card", "branch")],
+    "PredecessorRanks": ["W844.PredecessorRanks." + name for name in
+                          ("predecessorSum", "endpoint1_predecessors", "endpoint2_predecessors",
+                           "endpoint1_of_rough", "endpoint2_of_rough")],
     "SegmentDonor": [],
     "SegmentedRank": ["W844.SegmentedRank." + name for name in
                       ("roughRank", "endpoint1_bounded_leaf", "endpoint2_bounded_leaf")],
