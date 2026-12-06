@@ -64,25 +64,25 @@ private theorem pow_coordinates (n : ℕ) (k : ℤ) :
     (((trn n)^k : SL(2,ZMod n)) : Matrix (Fin 2) (Fin 2) (ZMod n)) 1 0 = 0 := by
   rw [show (trn n)^k = Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod n)) (ModularGroup.T^k)
        from (map_zpow _ _ _).symm]
-  change (Int.castRingHom (ZMod n)) (((ModularGroup.T^k : SL(2,ℤ)) : Matrix _ _ ℤ) 0 0) = 1 ∧
-    (Int.castRingHom (ZMod n)) (((ModularGroup.T^k : SL(2,ℤ)) : Matrix _ _ ℤ) 1 0) = 0
+  change (Int.castRingHom (ZMod n)) (((ModularGroup.T^k : SL(2,ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 0) = 1 ∧
+    (Int.castRingHom (ZMod n)) (((ModularGroup.T^k : SL(2,ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 1 0) = 0
   rw [ModularGroup.coe_T_zpow]
   simp
 
 private theorem rotation_outside {n : ℕ} (hn : 2 < n) :
     rot n ∉ Subgroup.zpowers (trn n) := by
-  letI : Fact (1 < n) := ⟨by omega⟩
+  let : Fact (1 < n) := ⟨by omega⟩
   rintro ⟨k,hk⟩
   have eh := congrArg (fun g : SL(2,ZMod n) => (g : Matrix (Fin 2) (Fin 2) (ZMod n)) 1 0) hk
-  change (((trn n)^k : SL(2,ZMod n)) : Matrix _ _ (ZMod n)) 1 0 = (1 : ZMod n) at eh
+  change (((trn n)^k : SL(2,ZMod n)) : Matrix (Fin 2) (Fin 2) (ZMod n)) 1 0 = (1 : ZMod n) at eh
   exact zero_ne_one ((pow_coordinates n k).2.symm.trans eh)
 
 private theorem neg_one_outside {n : ℕ} (hn : 2 < n) :
     -(1 : SL(2,ZMod n)) ∉ Subgroup.zpowers (trn n) := by
-  letI : Fact (2 < n) := ⟨hn⟩
+  let : Fact (2 < n) := ⟨hn⟩
   rintro ⟨k,hk⟩
   have eh := congrArg (fun g : SL(2,ZMod n) => (g : Matrix (Fin 2) (Fin 2) (ZMod n)) 0 0) hk
-  have e1 : (((trn n)^k : SL(2,ZMod n)) : Matrix _ _ (ZMod n)) 0 0 = -1 := by simpa using eh
+  have e1 : (((trn n)^k : SL(2,ZMod n)) : Matrix (Fin 2) (Fin 2) (ZMod n)) 0 0 = -1 := by simpa using eh
   exact ZMod.neg_one_ne_one (e1.symm.trans (pow_coordinates n k).1)
 
 private theorem prepend {n d : ℕ} {g a : SL(2,ZMod n)} (ha : a ∈ generators n)
