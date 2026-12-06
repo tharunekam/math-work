@@ -91,7 +91,7 @@ def benchmark(source, packed, expected, plan, folder):
     new = "namespace Reduced\n" + packed + "end Reduced\n\n"
     ew = "def expectedWord (i : Nat) : Nat :=\n" + lookup(expected, constant, 0, 2) + "\n"
     body = (header + decoding + "\n\n" + keep + "\n\n" + old + new + ew
-            + "def matches (block : Nat → Nat × Nat) (i : Nat) : Bool :=\n"
+            + "def agreesAtRow (block : Nat → Nat × Nat) (i : Nat) : Bool :=\n"
             + "  if survivor i then finiteRowWord (block (i / 16)) (i % 16) == expectedWord i else true\n"
             + "end W402BlockBench\n")
     data = body.replace("ℕ", "Nat").replace("private def", "def")
@@ -99,7 +99,7 @@ def benchmark(source, packed, expected, plan, folder):
     for label in ("Original", "Reduced"):
         out = ("import BlockData\n\nnamespace W402BlockBench\n\nset_option maxRecDepth 100000 in\n"
                "set_option maxHeartbeats 0 in\n" + f"theorem checked{label} :\n"
-               + f"    (List.range {plan['source_rows']}).all (matches {label}.rowBlock) = true := by\n"
+               + f"    (List.range {plan['source_rows']}).all (agreesAtRow {label}.rowBlock) = true := by\n"
                + "  decide +kernel\n\n" + f"#print axioms checked{label}\nend W402BlockBench\n")
         (folder / (label + "Lookup.lean")).write_text(out, encoding="utf-8")
 
