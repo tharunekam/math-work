@@ -16,6 +16,8 @@ TARGETS = {
     "PredecessorRanks": ["W844.PredecessorRanks." + name for name in
                           ("predecessorSum", "endpoint1_predecessors", "endpoint2_predecessors",
                            "endpoint1_of_rough", "endpoint2_of_rough")],
+    "WeightedBlock": ["W844.WeightedBlock." + name for name in
+                      ("transposePrefixes", "onePlane", "score_exact", "segmentScore", "Endpoint1.read_matches", "Endpoint1.signed_block", "Endpoint2.read_matches", "Endpoint2.signed_block")],
     "SegmentDonor": [],
     "SegmentedRank": ["W844.SegmentedRank." + name for name in
                       ("roughRank", "endpoint1_bounded_leaf", "endpoint2_bounded_leaf")],
