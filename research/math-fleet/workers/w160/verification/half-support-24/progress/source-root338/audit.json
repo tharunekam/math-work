@@ -1,0 +1,121 @@
+{
+  "root": 338,
+  "input": {
+    "historical_338_git": "87d18f5cbb53524e84c6d95cb5667aae4f883d7a",
+    "historical_commit": "fd0c2ae1484a56fde8df752d56540048f8eb9a5e",
+    "frontier_451_git": "f76257df33f116312d54b582d429f66bdf283ad6",
+    "frontier_451_commit": "c81408cd9ae481ee9315b29d121d3a89578de2fa",
+    "fleet_replacement_candidates_git": "67f8974bc36823366ded1a448a9141b780a85e37",
+    "retained_23_direct_updates_git": "d65089f0d3d43781892bb5915b0efae1a0d53618",
+    "polytope_git": "147a8b576d5cbc480925b2a558ae83a712ed0213",
+    "triangulation_git": "6d0564e4551d907108e911253a353e72c5e126cd",
+    "original_search_full_verifier_git": "8fc41182795da10d1dfcb72b112a30393c3e791a",
+    "donor_134_git": "caaad137241109be6dcb10ddc27a5a5f97ffeb18",
+    "donor_133_git": "3a790046165d4c1a69ab84ced77821f523104fda",
+    "donor_154_git": "63d8f556750cd46a17aaa7fc8b45280e5f5e080b",
+    "donor_512_git": "5354194fd2f5861792822671d9d0c35ad89eb8a7"
+  },
+  "complete_tree": {
+    "blob": "ef5b769fb38513d0b249210693dd7899f38fc893",
+    "bytes": 613149,
+    "sha256": "3612dd2941905bac58bffd0e85251f9790bbae8bf4f7a90051b86567747264ec"
+  },
+  "actual_readback_verification": {
+    "strict_original": {
+      "root": 338,
+      "positive_leaves": 603,
+      "prior_leaves_revalidated": 44,
+      "new_leaves": 559,
+      "new_internal_splits": 517,
+      "policy_rows": 9703,
+      "weighted_cross_checks": 33165
+    },
+    "independent_original": {
+      "positive": 603,
+      "pending": 0,
+      "priorPositive": 44,
+      "newPositive": 559,
+      "rows": 9703,
+      "checks": 33165,
+      "newSplits": 517,
+      "depth": 16,
+      "positiveVolume": "65536",
+      "volumeDenominator": "65536"
+    },
+    "independent_prior451": {
+      "positive": 603,
+      "pending": 0,
+      "priorPositive": 451,
+      "newPositive": 152,
+      "rows": 9703,
+      "checks": 33165,
+      "newSplits": 79,
+      "depth": 16,
+      "positiveVolume": "65536",
+      "volumeDenominator": "65536"
+    },
+    "independent_prior474": {
+      "positive": 603,
+      "pending": 0,
+      "priorPositive": 474,
+      "newPositive": 129,
+      "rows": 9703,
+      "checks": 33165,
+      "newSplits": 79,
+      "depth": 16,
+      "positiveVolume": "65536",
+      "volumeDenominator": "65536"
+    }
+  },
+  "independent_checker": {
+    "blob": "f92eaf36832d381a7aee31942eee8621166706d0",
+    "bytes": 4540,
+    "command": "node replay.mjs original-338.json candidate-338.json polytope.json triangulation.json"
+  },
+  "generation": {
+    "driver": "6dd2eccc2b2d91e9facea7eedd226ed7f19de334",
+    "helpers": {
+      "reordered-donors.mjs": "2c4680d3d54c5242340779c4d53b43c22ed56488",
+      "partial-split-probe.mjs": "28dc5d0742905ee408e5c938ac80d7568f6627c6"
+    },
+    "command": "node generate338.mjs search-tight-fibers.mjs polytope.json triangulation.json original-338.json frontier-338.json replacements-338.json candidate-134.json candidate-133.json candidate-154.json candidate-512.json candidate-338.json",
+    "trace": [
+      {
+        "round": 0,
+        "phase": "fleet donor replacements",
+        "queries": 73,
+        "positive": 23,
+        "pending": 50
+      },
+      {
+        "round": 0,
+        "phase": "half",
+        "queries": 50,
+        "positive": 50,
+        "pending": 23
+      },
+      {
+        "round": 0,
+        "phase": "half2",
+        "queries": 23,
+        "positive": 23,
+        "pending": 5
+      },
+      {
+        "round": 0,
+        "phase": "half3",
+        "queries": 5,
+        "positive": 5,
+        "pending": 1
+      },
+      {
+        "round": 0,
+        "phase": "half4",
+        "queries": 1,
+        "positive": 1,
+        "pending": 0
+      }
+    ],
+    "trace_note": "positive counts covered input cells in the first stage and cells replaced by bisections with a positive child in subsequent stages. pending counts remaining unproved cells after the stage."
+  }
+}
