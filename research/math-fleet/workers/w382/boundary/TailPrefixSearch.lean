@@ -64,4 +64,36 @@ theorem from_classified {s : Nat → Bool} {left : Nat} {cs : List Nat}
   · exact originalCase free rfl (smallRoom_sound direct)
   · exact certified free (exceptions.contains_mem _ listed)
 
+/-- A finite prefix test shared by the outer first-half enumeration. -/
+def middleChecks (cs : List Nat) (rules : Nat → List (ForwardCapped.Rule 67))
+    (exceptions : ForwardCatalogue.MaskSet) (left : Nat) : Bool :=
+  (List.range 14).all fun k =>
+    decide (count left.testBit 0 45 + k + 14 ≤ 40) ||
+    ForwardCatalogue.classify (bound cs) (accepted exceptions) rules 22 45 left
+      (PrefixCatalogue.bans rules left 45) left k
+
+/-- An outer check over actual 45-site selections discharges an entire population
+without assuming a separate list of every first-half mask. -/
+theorem population_from_enumeration {cs : List Nat} {population : Nat}
+    (known : CapsValid cs) (front : Nat → List (ForwardCapped.Rule 45))
+    (middle : Nat → List (ForwardCapped.Rule 67)) (exceptions : ForwardCatalogue.MaskSet)
+    (certified : Family exceptions.words)
+    (checked : ForwardCatalogue.classify (bound cs) (middleChecks cs middle exceptions)
+      front 45 0 0 0 0 population = true)
+    {s : Nat → Bool} (free : Free s 90) (size : count s 0 45 = population)
+    (middleBound : count s 45 22 ≤ 13) (tailBound : count s 67 23 ≤ 14) :
+    count s 0 90 ≤ 40 := by
+  have ok : Free s 45 := by
+    intro a d pos within h0 h1 h2 h3
+    exact free a d pos (by omega) h0 h1 h2 h3
+  have hit := ForwardCatalogue.complete front ok (bound_sound known ok)
+    45 0 0 0 0 population (by decide) (by simp) (by simp) size.symm checked
+  have checks : middleChecks cs middle exceptions (mask s 0 45) = true := by simpa using hit
+  apply from_classified free rfl known middleBound tailBound middle exceptions certified
+  intro k within large
+  have pass := List.all_eq_true.mp checks k (List.mem_range.mpr (by omega : k < 14))
+  rcases Bool.or_eq_true_iff.mp pass with low | acceptedCase
+  · exact False.elim (Nat.not_le_of_gt large (of_decide_eq_true low))
+  · exact acceptedCase
+
 end Erdos142Interval90.Tail.PrefixSearch

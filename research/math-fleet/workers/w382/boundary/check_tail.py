@@ -18,7 +18,7 @@ def balance(items,join):
     mid=len(items)//2
     return join(balance(items[:mid],join),balance(items[mid:],join))
 
-def main(build,prior,compiler,mode):
+def main(build,prior,compiler,mode,custom=None):
     stock,version,restore=configure(build,prior,compiler)
     for directory,names in [
         ("lean",["TruthSelections","TruthColumns"]),
@@ -29,7 +29,12 @@ def main(build,prior,compiler,mode):
             shutil.copyfile(HERE.parent/directory/(name+".lean"),build/(name+".lean"))
     restore("TailOrigin")
     population = 21 if mode in ("pilot21", "all21") else 22
-    if population == 21:
+    if custom is not None:
+        population, raw, stem, ns = custom
+        assert mode == "middle" and population in (21,22)
+        all_cases = sorted((json.loads(line) for line in raw.splitlines()), key=lambda case: (case[1],case[0]))
+        assert all_cases
+    elif population == 21:
         plan = json.loads((HERE/"tail21/manifest.json").read_bytes())
         assert plan["certified_partition_count"] == plan["partition_count"] == 32
         assert plan["totals"]["closed"]["left_words"] == 8281508
@@ -58,8 +63,9 @@ def main(build,prior,compiler,mode):
                max(all_cases,key=lambda x:len(x[4]))]
     else:
         cases=all_cases
-    stem="Tail21" if population==21 else "Tail"
-    ns="Erdos142Interval90.Tail.Certified"+("21" if population==21 else "")
+    if custom is None:
+        stem="Tail21" if population==21 else "Tail"
+        ns="Erdos142Interval90.Tail.Certified"+("21" if population==21 else "")
     def compile_module(name,imports,lines):
         header=["import "+m for m in imports]+["","namespace "+ns,
             "open FourTermInterval FourTermInterval.Extrema Erdos142Interval90.Tail",
@@ -141,6 +147,7 @@ def main(build,prior,compiler,mode):
         "certificate_file_sha256":hashlib.sha256(raw).hexdigest(),"axioms":audited,"exit_status":0}
     (build/"tail-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
     print(json.dumps(receipt),flush=True)
+    return root, ns
 
 if __name__=="__main__":
     main(*(Path(arg).resolve() for arg in sys.argv[1:4]),sys.argv[4])
