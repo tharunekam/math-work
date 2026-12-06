@@ -45,6 +45,7 @@ jobs:
           rc=0
           node "$root/audit.js" > results/audit.stdout 2> results/audit.stderr || rc=$?
           echo "$rc" > results/audit.exit
+          cat results/audit.stdout results/audit.stderr
           python3 - <<'PY'
           import json, re
           from pathlib import Path
