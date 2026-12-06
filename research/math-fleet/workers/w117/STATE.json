@@ -199,16 +199,16 @@
   },
   "original_solver_state": "Prior W02 checkpoint has 352 outstanding outer-276 obligations and two open outer cubes in one frozen cover, plus 53 pending cubes in the independent search frontier.",
   "canonical_ownership": {
-    "registry_commit": "d38a19b66d0b6e89928cf7f604172d981f6b5389",
-    "registry_blob": "3f60fcce674b8991be14e3f013d57f1216997872",
-    "generation": 5,
-    "expires_at": "2026-12-06T07:58:12.618262Z",
+    "registry_commit": "500b6f045e28fe445508ae39758a7c7353643e9f",
+    "registry_blob": "ab2443685ab1362a8757a640ba2876b863448ac6",
+    "generation": 6,
+    "expires_at": "2026-12-06T14:09:43.067058Z",
     "run_id": "green17-h4-cont-3a5d",
     "checkpoint": {
-      "commit": "73a9307983abbb6d2cf3a86415774b73fc7c085e",
-      "path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/emit-parent-prefix-kernels.cjs"
+      "commit": "281927920f334adb345f8658e50bd4fba9312824",
+      "path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/archive-next-kernels/standalone-01-propagation.json"
     },
-    "status_note": "Original planner generation 5 recovered by claim job 145920255298 in run 47598249527, authenticated from logs and live registry. Expired before current run; new renewal on genuine replay checkpoint in run 47628408720 is queued, not yet accepted."
+    "status_note": "Original-planner generation 6 claim and heartbeat accepted in 47628408720/job/146015059046, confirmed by actual log push/readback and live CONTROL at 023e824064c3fc74dea5f35e93f6eed9f977b730, blob 7e29d4d7ab0996b98af03ee9c0a46d6e7ab71c04. New checkpoint for 35 independently replayed helper clauses queued in 47656363215, no predicted verdict."
   },
   "current_scope": "Finish the concrete 2,191-terminal historical partition, reuse the 488 frozen cases inside that partition, and close the exact canonical H4 target.",
   "subtasks": {
@@ -254,7 +254,7 @@
         }
       }
     },
-    "status_note": "V9 corrected candidate union 767, including 86 newly reconciled hosted archive certificates and one new exact original-only refutation (1846). An unshifted intermediate guard-index bug was discovered and corrected; 1069 is explicitly withdrawn. Ordinary kernel verification and original-planner renewal outstanding. No full H4 proof.",
+    "status_note": "V10: exact candidate union remains 767; 14 prior archive cases discharged to 1968 distinct new unconditional helper rows plus 430 original direct blockers; combined 4513-row original-only tape replayed, 35 new minimized failed-literal clauses with 26 strictly reduced supports and five compact Lean sources. No new historical terminal closure in 1424 residual. Generation 6 recovered; ordinary Lean verification pending, no whole H4 proof.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -468,7 +468,7 @@
       "additional_coverage": 0,
       "workflow_commit": "a56a83c4d3a0127e49007e72f0c23df6e153a331",
       "workflow_run": 47628408720,
-      "workflow_status": "claim job 146015059046 queued; ordinary kernel work not started"
+      "workflow_status": "Claim job 146015059046 completed success; generation 6 authenticated. Prove job 146085296101 queued."
     },
     "active_original_search_status": "47501905923 all eight jobs completed success; not a solver UNSAT verdict for all assigned terminals",
     "archive_beyond": {
@@ -602,6 +602,66 @@
       "candidate_union": 767,
       "remaining": 1424,
       "scope": "Numerical union only, 87 more distinct exact candidates relative to V8; not global inventory and not accepted combined Lean proof."
+    },
+    "v10_unconditional_helper_composition": {
+      "source_head": "01e2607ad97b52055ea6e521e31c2f9be8f191a3",
+      "prior_candidate_union": 767,
+      "candidate_union": 767,
+      "remaining": 1424,
+      "unprobed_240_audit": {
+        "source": "c766ded1f31673bddf76d5a4fd036d82b35af46a",
+        "receipt": "d1cef64908cdb16a6dd8eb7f1338fe8f68e18110",
+        "prior_rows_replayed": 2115,
+        "probes": 1920,
+        "new_rows": 0,
+        "new_ids": [],
+        "note": "Exact DFS order and leaf-first guard convention authenticated against terminal 1846; no SAT solver launched."
+      },
+      "archive_discharge": {
+        "source": "8dc64e387754c421f7b25c9a072e8f200903fa9a",
+        "manifest": "06b27176b553cae4fbaa04a264e6735280106dcd",
+        "direct_rows": 430,
+        "archive_cases": 14,
+        "new_archive_rows": 1968,
+        "total_rows": 2398,
+        "hints": 60150,
+        "reduced_guard_ids": [
+          753,
+          755,
+          762,
+          823,
+          827,
+          963
+        ],
+        "new_historical_ids": [],
+        "scope": "Previously known 14 sparse refutations discharged to unconditional original-formula clauses, local and original replays checked. Count is distinct within this standalone tape, not new terminal exclusions."
+      },
+      "combined": {
+        "generator": "824b61524f5d55eb0339903dd468bf986bb2210b",
+        "receipt": "84514e79f33c6320aff5966e60b2c359c147111c",
+        "seed_rows": 4513,
+        "new_unconditional_helpers": 35,
+        "hints": 1486,
+        "probes": 1885,
+        "strictly_reduced_assumption_supports": 26,
+        "final_rows": 4548,
+        "new_exact_ids": [],
+        "remaining": 1424
+      },
+      "compact_kernel_sources": {
+        "manifest": "7956ea0b67f21b6cc056fe07d5822eba90d96cf8",
+        "generator": "b52f87ed12b6267faddf1ce13edbd46e36ae39e4",
+        "modules": 5,
+        "helper_count": 35,
+        "sparse_steps": 88,
+        "sparse_hints": 4208,
+        "original_and_sparse_independent_replay": true,
+        "kernel_workflow_commit": "01e2607ad97b52055ea6e521e31c2f9be8f191a3",
+        "kernel_run": 47656363215,
+        "kernel_status": "queued",
+        "kernel_verdict": null,
+        "scope": "Generalized helper exclusions, not historical exact guards; proof sources generated and replayed independently in compact original-only representation."
+      }
     }
   },
   "last_verified_canonical_reduction": {
