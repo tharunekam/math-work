@@ -32,7 +32,7 @@ theorem transposePrefixes (sieve : Finset ℕ) (queries : Finset ℕ) (coefficie
   apply Finset.sum_congr rfl
   intro q _
   rw [← Finset.sum_filter]
-  simp [nsmul_eq_mul, mul_comm]
+  simp [mul_comm]
 
 theorem onePlane (mask bits n : ℕ) (c : ℤ) :
     (∑ i ∈ (range n).filter (fun i => mask.testBit i = true),
@@ -42,7 +42,7 @@ theorem onePlane (mask bits n : ℕ) (c : ℤ) :
     ext i
     simp only [mem_filter, Nat.testBit_and, Bool.and_eq_true, and_assoc]
   rw [← Finset.sum_filter, inter]
-  simp [cntBits, nsmul_eq_mul, mul_comm]
+  simp [cntBits, mul_comm]
 
 theorem score_exact {mask n : ℕ} (bound : mask < 2^n) (size : n ≤ 524286)
     (planes : List (ℤ × ℕ)) :
@@ -63,10 +63,13 @@ theorem survivors {k base n : ℕ} {primes : List ℕ}
   apply and_congr_right
   intro hi
   unfold segTab
-  rw [testBit_sieveSeg hi _ _ primePats_valid, Nat.testBit_two_pow_sub_one]
-  have hlow : decide (i < n) = true := decide_eq_true hi
-  simp only [hlow, true_and]
-  exact surv_iff hk (by omega) (primePats_complete valid hk)
+  rw [testBit_sieveSeg hi _ _ primePats_valid]
+  have fullMask : ((Nat.pow 2 n).sub 1).testBit i = true := by
+    change (2 ^ n - 1 : ℕ).testBit i = true
+    rw [Nat.testBit_two_pow_sub_one]
+    exact decide_eq_true hi
+  have criterion := surv_iff (n := 2*(base+i)+1) hk (by omega) (primePats_complete valid hk)
+  exact ⟨fun both => criterion.mp both.2, fun h => ⟨fullMask, criterion.mpr h⟩⟩
 
 theorem segmentScore {k base n : ℕ} {primes : List ℕ} (valid : PrimeList (k-1) primes)
     (hk : 3 ≤ k) (size : n ≤ 524286) (planes : List (ℤ × ℕ)) :

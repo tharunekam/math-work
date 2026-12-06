@@ -23,7 +23,8 @@ theorem label_iff {cap p : ℕ} (hp : p ≤ cap) (n : ℕ) :
     · intro _ q hq
       exact (Nat.prime_of_mem_primesLE hq).not_dvd_one
     · intro _
-      simpa only [label, if_pos rfl] using hc
+      change p < cap + 1
+      exact hc
   · rw [label, if_neg h]
     constructor
     · intro small q hq divides
@@ -73,22 +74,30 @@ theorem split_count (pivot threshold : ℕ) (xs : List ℕ) :
     below threshold xs =
       if threshold ≤ pivot then below threshold (lower pivot xs)
       else (lower pivot xs).length + below threshold (upper pivot xs) := by
-  induction xs with
-  | nil => simp [below, lower, upper]
-  | cons v xs ih =>
-    by_cases ht : threshold ≤ pivot <;> by_cases hl : v < pivot <;> by_cases hv : v < threshold <;>
-      simp_all [below, lower, upper] <;> omega
+  by_cases ht : threshold ≤ pivot
+  · rw [if_pos ht]
+    induction xs with
+    | nil => rfl
+    | cons v xs ih =>
+      by_cases hl : v < pivot <;> by_cases hv : v < threshold <;>
+        simp_all [below, lower] <;> omega
+  · rw [if_neg ht]
+    induction xs with
+    | nil => rfl
+    | cons v xs ih =>
+      by_cases hl : v < pivot <;> by_cases hv : v < threshold <;>
+        simp_all [below, lower, upper] <;> omega
 
 /-- A rank query counts labels strictly below its threshold in the first n positions. -/
 structure Rank (xs : List ℕ) where
   read : ℕ → ℕ → ℕ
   correct : ∀ threshold n, read threshold n = below threshold (xs.take n)
 
-def branch (pivot : ℕ) (xs : List ℕ) (prefix : ℕ → ℕ)
-    (prefix_ok : ∀ n, prefix n = (lower pivot (xs.take n)).length)
+def branch (pivot : ℕ) (xs : List ℕ) (lowCount : ℕ → ℕ)
+    (prefix_ok : ∀ n, lowCount n = (lower pivot (xs.take n)).length)
     (left : Rank (lower pivot xs)) (right : Rank (upper pivot xs)) : Rank xs where
   read threshold n :=
-    let lo := prefix n
+    let lo := lowCount n
     if threshold ≤ pivot then left.read threshold lo
     else lo + right.read threshold (min n xs.length - lo)
   correct threshold n := by
@@ -100,8 +109,8 @@ def branch (pivot : ℕ) (xs : List ℕ) (prefix : ℕ → ℕ)
     rw [List.length_take] at sizes
     have count : min n xs.length - (lower pivot (xs.take n)).length =
         (upper pivot (xs.take n)).length := by omega
-    change (if threshold ≤ pivot then left.read threshold (prefix n)
-      else prefix n + right.read threshold (min n xs.length - prefix n)) = _
+    change (if threshold ≤ pivot then left.read threshold (lowCount n)
+      else lowCount n + right.read threshold (min n xs.length - lowCount n)) = _
     rw [prefix_ok n]
     by_cases h : threshold ≤ pivot
     · rw [if_pos h, left.correct, ll]

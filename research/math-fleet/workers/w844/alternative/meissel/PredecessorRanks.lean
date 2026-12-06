@@ -16,63 +16,55 @@ section
 open Finset H2TargetOrd H2SegT H2Pop H2Primes H2Masks H2Phi
 namespace H2TargetRank
 set_option maxRecDepth 100000 in
-def size31110 : (primes 31110).length = 3350 := by decide +kernel
+theorem size31110 : (primes 31110).length = 3350 := by decide +kernel
 set_option maxRecDepth 100000 in
 theorem pi31110 : Nat.primeCounting 31110 = 3350 :=
   (primeCount_list (primes_ok (by decide) (by decide))).trans size31110 
 set_option maxRecDepth 100000 in
-def seg1703936 : (238579 + classSum (segTab 1665233 131072 (primes 2399) % 2^38703) 24 13 24) % 16777215 = 243713 := by decide +kernel
+theorem seg1703936 : (238579 + classSum (segTab 1665233 131072 (primes 2399) % 2^38703) 24 13 24) % 16777215 = 243713 := by decide +kernel
 set_option maxRecDepth 100000 in
 theorem fc1703936 : Fc 2400 1703936 = 243713 :=
   step (t := 38703) fc1665233 (by decide) (by decide) (by decide) seg1703936
 set_option maxRecDepth 100000 in
-def seg1835008 : (243713 + classSum (segTab 1703936 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 261022 := by decide +kernel
+theorem seg1835008 : (243713 + classSum (segTab 1703936 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 261022 := by decide +kernel
 set_option maxRecDepth 100000 in
 theorem fc1835008 : Fc 2400 1835008 = 261022 :=
   step (t := 131072) fc1703936 (by decide) (by decide) (by decide) seg1835008
 set_option maxRecDepth 100000 in
-def seg1966080 : (261022 + classSum (segTab 1835008 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 278381 := by decide +kernel
+theorem seg1966080 : (261022 + classSum (segTab 1835008 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 278381 := by decide +kernel
 set_option maxRecDepth 100000 in
 theorem fc1966080 : Fc 2400 1966080 = 278381 :=
   step (t := 131072) fc1835008 (by decide) (by decide) (by decide) seg1966080
 set_option maxRecDepth 100000 in
-def seg2097152 : (278381 + classSum (segTab 1966080 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 295591 := by decide +kernel
+theorem seg2097152 : (278381 + classSum (segTab 1966080 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 295591 := by decide +kernel
 set_option maxRecDepth 100000 in
 theorem fc2097152 : Fc 2400 2097152 = 295591 :=
   step (t := 131072) fc1966080 (by decide) (by decide) (by decide) seg2097152
 set_option maxRecDepth 100000 in
-def seg2228224 : (295591 + classSum (segTab 2097152 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 312729 := by decide +kernel
+theorem seg2228224 : (295591 + classSum (segTab 2097152 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 312729 := by decide +kernel
 set_option maxRecDepth 100000 in
 theorem fc2228224 : Fc 2400 2228224 = 312729 :=
   step (t := 131072) fc2097152 (by decide) (by decide) (by decide) seg2228224
 set_option maxRecDepth 100000 in
-def seg2359296 : (312729 + classSum (segTab 2228224 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 329821 := by decide +kernel
+theorem seg2359296 : (312729 + classSum (segTab 2228224 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 329821 := by decide +kernel
 set_option maxRecDepth 100000 in
 theorem fc2359296 : Fc 2400 2359296 = 329821 :=
   step (t := 131072) fc2228224 (by decide) (by decide) (by decide) seg2359296
 set_option maxRecDepth 100000 in
-def seg2490368 : (329821 + classSum (segTab 2359296 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 346903 := by decide +kernel
+theorem seg2490368 : (329821 + classSum (segTab 2359296 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 346903 := by decide +kernel
 set_option maxRecDepth 100000 in
 theorem fc2490368 : Fc 2400 2490368 = 346903 :=
   step (t := 131072) fc2359296 (by decide) (by decide) (by decide) seg2490368
 set_option maxRecDepth 100000 in
-def seg2621440 : (346903 + classSum (segTab 2490368 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 363839 := by decide +kernel
+theorem seg2621440 : (346903 + classSum (segTab 2490368 131072 (primes 2399) % 2^131072) 24 13 24) % 16777215 = 363839 := by decide +kernel
 set_option maxRecDepth 100000 in
 theorem fc2621440 : Fc 2400 2621440 = 363839 :=
   step (t := 131072) fc2490368 (by decide) (by decide) (by decide) seg2621440
 set_option maxRecDepth 100000 in
-def seg2743635 : (363839 + classSum (segTab 2621440 131072 (primes 2399) % 2^122195) 24 13 24) % 16777215 = 379618 := by decide +kernel
+theorem seg2743635 : (363839 + classSum (segTab 2621440 131072 (primes 2399) % 2^122195) 24 13 24) % 16777215 = 379618 := by decide +kernel
 set_option maxRecDepth 100000 in
 theorem fc2743635 : Fc 2400 2743635 = 379618 :=
   step (t := 122195) fc2621440 (by decide) (by decide) (by decide) seg2743635
-set_option maxRecDepth 100000 in
-theorem pi_from_fc {z k a b c n : ℕ} (hk : 3 ≤ k) (hz : z < k^2)
-    (hkz : k ≤ z+1) (ha : a = (z+1)/2) (hb : b = k-1)
-    (hf : Fc k a = c) (hp : Nat.primeCounting b = n) :
-    Nat.primeCounting z = c+n-1 := by
-  have h := phi_easy (by omega : 2 ≤ k) hz hkz
-  rw [phi_Fc hk, ← ha, ← hb, hf, hp] at h
-  omega
 set_option maxRecDepth 100000 in
 theorem pi5487270 : Nat.primeCounting 5487270 = 379974 :=
   pi_from_fc (z := 5487270) (by decide) (by decide) (by decide) (by decide) (by decide)
@@ -126,7 +118,6 @@ theorem endpoint1_predecessors :
     (∑ p ∈ (Ico (22301 + 1) (3330466 + 1)).filter Nat.Prime, Nat.primeCounting (p - 1)) = 28541728892 := by
   rw [predecessorSum (by decide : 22301 ≤ 3330466), H2TargetRank.pi3330466, H2TargetRank.pi22301,
     Nat.choose_two_right, Nat.choose_two_right]
-  decide +kernel
 
 /-- The quotient equality is the checked W844 H1 contribution at this endpoint. -/
 theorem endpoint1_of_rough
@@ -145,7 +136,6 @@ theorem endpoint2_predecessors :
     (∑ p ∈ (Ico (31110 + 1) (5487270 + 1)).filter Nat.Prime, Nat.primeCounting (p - 1)) = 72184320776 := by
   rw [predecessorSum (by decide : 31110 ≤ 5487270), H2TargetRank.pi5487270, H2TargetRank.pi31110,
     Nat.choose_two_right, Nat.choose_two_right]
-  decide +kernel
 
 /-- The quotient equality is the checked W844 H1 contribution at this endpoint. -/
 theorem endpoint2_of_rough
