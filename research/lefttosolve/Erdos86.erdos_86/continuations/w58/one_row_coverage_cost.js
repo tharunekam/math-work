@@ -184,7 +184,7 @@ function stack(g){
 const result={cubeGraphs,smallRowChecks,smallPriceChecks,smallGaps,examples:examples.map(g=>g.report),
   stacks:examples.filter(g=>g.n>=8).map(stack)};
 
-function saturatedExample(r,h,t){
+function saturatedExample(r,h,t,sharp=false){
   const s=2**r-2,T=s+h,d=T+1+t,L=2**d,m=d+1,N=2**m,n=m+1,nAll=n+2;
   const route=(1<<h)-1,b=(1<<r)-1,part=new Uint8Array(L),synd=new Uint8Array(L);
   for(let z=0;z<L;z++){
@@ -218,7 +218,7 @@ function saturatedExample(r,h,t){
     else if(part[z]&&part[w]){assert(bridge<0,"unique interface");bridge=key(z,k,d);}
   });
   assert(bridge>=0&&tree.size===L-third-2,"two spanning trees");
-  function read(x,i){
+  function independentBuffer(x,i){
     const slice=x>>n,z0=x&((1<<n)-1),u=z0>>1,z=u>>1,odd=parity(u);
     if(i>=n)return (z0&1)^(i-n);
     if(!i)return !slice?+(odd?part[z]!==1:part[z]!==2):odd;
@@ -232,6 +232,45 @@ function saturatedExample(r,h,t){
     if(part[z]||part[w])return +(j===0);
     return +(w===cm(z)||(passive&&across));
   }
+  const bt=bridge%d,bRoot=Math.floor(bridge/d),bTip=bRoot^(1<<bt);
+  const aEnd=part[bRoot]===1?bRoot:bTip,bEnd=aEnd^bRoot^bTip;
+  const aTip=ev(aEnd)^1,bTap=ev(bEnd),critBit=aTip&1;
+  assert((bTap&1)===critBit,"distinguished interface endpoints");
+  const guardCuts=new Set();
+  for(const e of tree){
+    const k=e%d,z=Math.floor(e/d),w=z^(1<<k);
+    if(k<=T)continue;
+    for(let j=0;j<d;j++)if(!part[z^(1<<j)]&&!part[w^(1<<j)])guardCuts.add(key(z^(1<<j),k,d));
+  }
+  let regular=0;
+  for(let z=0;z<L;z++)if(!part[z]){
+    let aa=-1,bb=-1;for(let k=0;k<s+h;k++){
+      if(part[z^(1<<k)]===1)aa=z^(1<<k);if(part[z^(1<<k)]===2)bb=z^(1<<k);
+    }
+    if(aa>=0&&bb>=0&&aa!==aEnd&&bb!==bEnd)regular++;
+  }
+  function joinedBuffer(x,i){
+    const slice=x>>n,x0=x&((1<<n)-1),u=x0>>1,z=u>>1,odd=parity(u)^parity(slice);
+    if(i>=n){
+      const k=i-n;
+      if(!part[z]||(!k&&(slice&2)))return 0;
+      if((u===aTip||u===bTap)&&(slice&~(1<<k))===0)return +((x0&1)===k);
+      return 1;
+    }
+    if(!i)return +(odd?part[z]!==1:part[z]!==2);
+    const j=i-1,passive=j>T+1,w=j?z^(1<<(j-1)):z,ak=j?key(z,j-1,d):-1;
+    const mid=slice===1||slice===2,across=parity(x0&~(1<<i));
+    if(passive&&!part[z]&&!part[w])return +(across&&!(mid&&guardCuts.has(ak)));
+    if(mid){
+      if(tree.has(ak))return 1;
+      if(ak===bridge)return +((x0&1)===slice-1);
+      return +!!(j&&K.has(key(u^1,j,m)));
+    }
+    if(slice===3&&ak===bridge&&(u&1)===critBit)return x0&1;
+    return +K.has(key(u,j,m));
+  }
+  const read=sharp?joinedBuffer:independentBuffer;
+  const certified=sharp?4*regular:good;
   function saturate(dim,read,reverse=false){
     const size=1<<dim,field=new Uint32Array(size);
     edges(dim,(x,i,y)=>{if(read(x,i)){field[x]|=1<<i;field[y]|=1<<i;}});
@@ -252,8 +291,8 @@ function saturatedExample(r,h,t){
   assert(first.vacancies===1&&first.best(0)===first.retained,"one original vacancy and maximum");
   const sat=saturate(nAll,read),after=graphStats(nAll,sat.get),second=rowData(nAll,0,sat.get);
   const free=second.best(0),covered=second.best(second.N+1);
-  assert(free===first.retained&&second.retained===free&&second.vacancies===1&&free-covered>=good,"saturated one-row obstruction");
-  const report={n:nAll,originalMarkedSlots:N,good,free,covered,cost:free-covered,added:sat.added,
+  assert(free===first.retained&&second.retained===free&&second.vacancies===1&&free-covered>=certified,"saturated one-row obstruction");
+  const report={n:nAll,originalMarkedSlots:N,good,...(sharp?{regular}:{}),free,covered,cost:free-covered,added:sat.added,
     locked:sat.locked,initial,after};
   const pDim=nAll-1,extra=pDim&1,old=pDim-extra,a=Math.max(4,Math.floor(old/4)),nx=2*a,ny=old-nx;
   const yMask=((1<<ny)-1)<<nx;
@@ -274,9 +313,10 @@ function saturatedExample(r,h,t){
   }
   const whole=saturate(nAll+1,stacked,true),st=graphStats(nAll+1,whole.get),row=rowData(nAll+1,0,whole.get);
   const M=row.best(0),C=row.best(row.N+1);
-  assert(row.retained===M&&row.vacancies===1&&M-C>=good&&st.faces[0]>0,"saturated positive vacancy");
-  return {one:report,stack:{n:nAll+1,good,free:M,covered:C,cost:M-C,added:whole.added,locked:whole.locked,...st}};
+  assert(row.retained===M&&row.vacancies===1&&M-C>=certified&&st.faces[0]>0,"saturated positive vacancy");
+  return {one:report,stack:{n:nAll+1,good,...(sharp?{regular}:{}),free:M,covered:C,cost:M-C,added:whole.added,locked:whole.locked,...st}};
 }
 
 result.saturated=[[2,4,0],[2,4,2],[3,4,0]].map(a=>saturatedExample(...a));
+result.saturatedSharp=[[2,4,0],[2,4,2],[3,4,0]].map(a=>saturatedExample(...a,true));
 console.log(JSON.stringify(result,null,2));
