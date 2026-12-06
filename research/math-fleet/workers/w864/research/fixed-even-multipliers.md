@@ -1,0 +1,17 @@
+# A common shifted divisor, and fixed multipliers
+
+Suppose k>1 and k^4+1 is a product of two factors 1+kA and 1+kB with A,B positive. Order the factors so A<=B. Then A<k: otherwise their product is at least (1+k^2)^2. As in the twice-prime argument, H=(A^2+k^2)/(Ak+1)=gcd(A,k)^2 by Vieta descent. Writing g=gcd(A,k), every such k is the term x_n (n>=2) in the recursion x_0=0, x_1=g, x_(n+1)=g^2 x_n-x_(n-1). Indeed the descent (A,k)->(HA-k,A) is deterministic, preserves H and gcd, and terminates at (0,g). Reversing steps yields precisely the recursion. If g=1 the sequence starts 0,1,1,0 and never reaches a positive k>1. Conversely for each g>=2 and n>=2, the invariant x_n^2+x_(n-1)^2=g^2(x_n x_(n-1)+1) gives (1+x_n x_(n-1))(1+x_n x_(n+1))=1+x_n^4. These factors need not be prime.
+
+The number of such positive k<=X is X^(1/3)+O(X^(1/5)). At n=2, k=g^3 gives all cubes with g>=2. At n=3, k=g^5-g contributes O(X^(1/5)). For n>=4, monotonicity gives x_n>=g(g^2-1)^(n-1)>=(3/4)^(n-1)g^(2n-1). Thus g<=(4/3)^(1/2) X^(1/(2n-1)), n=O(log X), and all n>=4 add O(X^(1/7)log X). Duplicate representations only decrease the upper bound.
+
+If a composite N=k^4+1 has all prime factors 1 modulo k, it has exactly two counting multiplicities. Four give product at least (k+1)^4. With three, writing 1+kA, 1+kB, 1+kC gives k|(A+B+C) and ABC<k. Each A>=2 since k+1 leaves remainder 2 on dividing k^4+1; likewise B,C. Then A+B+C<=ABC, a contradiction. In particular for squarefree k up to X, excluding O(X^(1/5)) integer values, every composite pseudoprime N must have a prime L|k and a prime p|N with L not dividing ord_p(3). Otherwise squarefree k divides ord_p(3), hence p-1, for every p, putting k in the factor family with n>=3. Cubes g^3 cannot be squarefree.
+
+## All fixed even multipliers eventually force a linear exponent
+
+For every fixed even positive integer u and sufficiently large prime L, the following implication holds. If N=(uL)^4+1 is a base-3 pseudoprime, then N=pq for two distinct odd primes p,q, both 1 modulo 8L and neither 1 modulo L^2, and N divides 3^(u^4 L)-1. The lower bound in "sufficiently large" is effective.
+
+Take L>3^(u^4)+u. The product D of the p^e||N for which L does not divide ord_{p^e}(3) divides 3^(u^4)-1. Every remaining p is 1 modulo L, so D is 1 modulo L since N is, and the bound forces D=1. Thus every p|N is 1 modulo L and is 1 modulo 8 by ord_p(uL)=8. Write the prime factors with multiplicity as 1+L a_i. Five or more have product exceeding N for L>u^4+1. With four factors we have product(a_i)<u^4 and L|sum a_i; the inequality sum a_i<=product(a_i)+3 rules it out for L>u^4+3. For three factors a<=b<=c, L|(a+b+c) implies c>=L/3. Since abc<u^4 L, we get ab<3u^4. But p=1+La divides both u^4 L^4+1 and a^4+u^4, the latter by multiplication by a^4 modulo p. This bounds L by (3u^4)^4+u^4, a constant.
+
+Consequently there are precisely two factors. They are distinct because (uL)^4+1 lies strictly between consecutive squares. If one is 1 modulo L^2 then so is the other. Writing p=1+L^2 a,q=1+L^2 b then gives ab<u^4 and L^2|(a+b), impossible for L^2>u^4+1. Both p-1,q-1 therefore have L-adic valuation one. As N-1=u^4 L^4, their gcd divides u^4 L (indeed it divides N-1). The two-prime order criterion gives N|3^(u^4 L)-1.
+
+The remaining semiprime divisibility is an open restriction; no finiteness of all such L follows. For fixed odd u, the independent odd-prime removal instead bounds L outright.
