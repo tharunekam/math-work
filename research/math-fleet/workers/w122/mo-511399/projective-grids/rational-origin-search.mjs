@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {R,add,mul,sub,div,neg,cmp,sq,root,lcm} from './two-marked-family.mjs';
 
-export function searchRationalOriginCharts(rootValues, coordinates, radius, extraCoordinates=[]) {
+export function buildRationalPointPool(rootValues, coordinates, radius, extraCoordinates=[]) {
   const roots = rootValues.map(BigInt);
   const a2 = -roots.reduce((sum,x) => sum+x,0n);
   const a4 = roots[0]*roots[1]+roots[0]*roots[2]+roots[1]*roots[2];
@@ -68,6 +68,11 @@ export function searchRationalOriginCharts(rootValues, coordinates, radius, extr
   for (const point of extras) record(point);
   visit(null,radius,0);
   const values = [...points.values()].sort(cmp);
+  return {roots,values,words,generatorCount:generators.length,extraCount:extras.length};
+}
+
+export function searchRationalOriginCharts(rootValues,coordinates,radius,extraCoordinates=[]) {
+  const {roots,values,words,generatorCount,extraCount} = buildRationalPointPool(rootValues,coordinates,radius,extraCoordinates);
   const largest = values.at(-1);
   const largestRoot = roots.reduce((a,b) => a>b ? a : b);
   const hits = [];
@@ -99,7 +104,7 @@ export function searchRationalOriginCharts(rootValues, coordinates, radius, extr
     if (marks.length>=2) hits.push({abc:coefficients.map(String),origin:origin.map(String),
       step:[String(step),String(v)],marks});
   }
-  return {generators:generators.length,radius,extraPoints:extras.length,words,
+  return {generators:generatorCount,radius,extraPoints:extraCount,words,
     rationalCoordinates:values.length,positiveOrigins,eligibleCharts,maximumInputs,hits};
 }
 
