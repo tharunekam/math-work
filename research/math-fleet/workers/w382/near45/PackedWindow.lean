@@ -36,9 +36,11 @@ def capped (m bound w : Nat) :=
   (List.range (2^m)).all (fun u => decide (count u.testBit 0 m ≤ bound) ||
     !(PackedFree.check (m+45) (u+2^m*w)))
 
+set_option maxHeartbeats 1400000 in
 theorem apply_cap {s : Nat → Bool} {m bound w : Nat} (free : Free s (m+45))
     (high : mask s m 45 = w) (checked : capped m bound w = true) : count s 0 m ≤ bound := by
   have ix := List.mem_range.mpr (mask_bounded s 0 m)
+  unfold capped at checked
   have test := List.all_eq_true.mp checked (mask s 0 m) ix
   have same := PrefixCatalogue.mask_append s 0 m 45
   change mask s 0 (m+45) = mask s 0 m + 2^m * mask s m 45 at same
@@ -56,8 +58,10 @@ theorem apply_cap {s : Nat → Bool} {m bound w : Nat} (free : Free s (m+45))
 def initial (m b : Nat) := (List.range (2^m)).all (fun u =>
   decide (count u.testBit 0 m ≤ b) || !(PackedFree.check m u))
 
+set_option maxHeartbeats 1400000 in
 theorem initial_upper {s : Nat → Bool} {m b : Nat} (free : Free s m) (ok : initial m b = true) :
     count s 0 m ≤ b := by
+  unfold initial at ok
   have test := List.all_eq_true.mp ok (mask s 0 m) (List.mem_range.mpr (mask_bounded s 0 m))
   rcases Bool.or_eq_true_iff.mp test with within | impossible
   · have bound := of_decide_eq_true within
