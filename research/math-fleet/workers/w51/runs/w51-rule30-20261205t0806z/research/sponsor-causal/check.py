@@ -30,11 +30,31 @@ receipt={"worker":os.environ["GITHUB_SHA"],"sponsor":sponsor_sha,"sponsor_module
          "root_proved":False,"files":{}}
 folder = worker / "research/sponsor-causal"
 width = sys.argv[1]
-assert width in ("12","17")
-manifest = json.loads((folder / "manifest.json").read_bytes())[width]
-targets = [folder / "W51SponsorCausalStrip.lean"] + [repo / "generated" / (f["name"]+".lean") for f in manifest["files"]]
-if width == "17":
-    targets.append(folder / "W51SponsorGapRigidity.lean")
+if width == "joint":
+    # Both certificate jobs used this exact source revision and compiler.
+    # Check the imported binary hashes against their individual compiler receipts.
+    for k in ("12","17"):
+        dep = repo / ("strip-"+k)
+        record = json.loads((dep / "scope.json").read_bytes())
+        assert (record["worker"],record["sponsor"],record["lean"]) == (receipt["worker"],sponsor_sha,version)
+        for src,checked in record["files"].items():
+            assert checked["passed"]
+            stem = Path(src).stem
+            body = (dep / "compiled" / (stem+".olean")).read_bytes()
+            assert sha256(body).hexdigest() == checked["olean_sha256"]
+            target = build / (stem+".olean")
+            if target.exists():
+                assert target.read_bytes() == body
+            else:
+                target.write_bytes(body)
+    targets = [worker / "research/sponsor-ge2" / (s+".lean") for s in ("W51SponsorGapCore","W51SponsorGapCoding")]
+    targets += [folder / "W51SponsorJointCausal.lean"]
+else:
+    assert width in ("12","17")
+    manifest = json.loads((folder / "manifest.json").read_bytes())[width]
+    targets = [folder / "W51SponsorCausalStrip.lean"] + [repo / "generated" / (f["name"]+".lean") for f in manifest["files"]]
+    if width == "17":
+        targets.append(folder / "W51SponsorGapRigidity.lean")
 for path in targets:
     base=path.read_bytes()
     assert not re.search(rb"\b(?:sorry|admit|axiom|sorryAx|native_decide)\b",base)

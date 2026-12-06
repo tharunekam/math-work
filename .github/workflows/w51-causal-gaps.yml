@@ -64,3 +64,58 @@ jobs:
           path: causal-receipt/
           retention-days: 30
           if-no-files-found: error
+
+  join:
+    needs: stock
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: WolframInstitute/Rule30PrizeKit
+          ref: 86e18fa1a764f0b208cb6de174422dfcc345dfdd
+          path: sponsor
+          persist-credentials: false
+          sparse-checkout: lean
+      - name: Install the sponsor's exact stock Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p causal-receipt
+          archive="$RUNNER_TEMP/lean-4.35.0-linux.tar.zst"
+          curl --fail --location --retry 3 --silent --show-error https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d "$archive" | sha256sum --check --strict | tee causal-receipt/release.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/lean-4.35.0-linux/bin/lean" --version | tee causal-receipt/version.txt
+      - name: Restore width 12 original checker outputs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w51-sponsor-causal-12-${{ github.sha }}-${{ github.run_attempt }}
+          path: strip-12
+      - name: Restore width 17 original checker outputs
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w51-sponsor-causal-17-${{ github.sha }}-${{ github.run_attempt }}
+          path: strip-17
+      - name: Check sponsor languages, finite-seed implication and strict aperiodic separation
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd sponsor/lean
+          lake build +Ruliology.CellularAutomata.Rule30PeriodTwoGE6Exclusions +Ruliology.CellularAutomata.Rule30PeriodTwoPure35Exclusions 2>&1 | tee ../../causal-receipt/joint-sponsor-build.log
+          cd ../..
+          python -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-causal/check.py joint
+      - name: Preserve all original commands and checked exports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-sponsor-causal-joint-${{ github.sha }}-${{ github.run_attempt }}
+          path: causal-receipt/
+          retention-days: 30
+          if-no-files-found: error
