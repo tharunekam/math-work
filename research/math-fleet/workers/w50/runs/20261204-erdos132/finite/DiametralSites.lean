@@ -1,11 +1,11 @@
-import DiameterMatchingOrder
+import DiameterCount
+import ScarceColourCover
 import PinnedIncidences
 
 namespace Erdos132.DiametralSites
 
 open Finset
 open Erdos132.ScarceColourCover (Plane spectrum)
-open Erdos132.DiameterMatchingCrossings (longitudinal side chart_polar chart_distance same_side_equal separate)
 open OMA.S_erdos_132 (pairMultiplicity rareDistances)
 open scoped Classical
 
@@ -16,75 +16,13 @@ theorem short_degree {A : Finset Plane} {D d : ℝ} (positive : 0<d) (short : d<
     {a : Plane} (ha : a∈A) : (A.filter (fun b => dist a b=d)).card ≤ 2 := by
   classical
   obtain ⟨z,hz,az⟩ := covered a ha
-  let X := longitudinal a z
-  let Y := side a z
-  let S := A.filter (fun b => dist a b=d)
-  let bin (p : Plane) : Bool := decide (0<Y p)
-  have D0 := positive.trans short
-  have pos (x : Plane) (hx : x∈A) (ne : x≠a) : 0<X x := by
-    have eq := chart_polar a z x
-    rw [az] at eq
-    have le := (sq_le_sq₀ dist_nonneg D0.le).mpr (upper x hx z hz)
-    exact (show 0 < longitudinal a z x by nlinarith only [eq,le,sq_pos_of_pos (dist_pos.mpr ne)])
-  have interior (x : Plane) (hx : x∈A) (ne : x≠z) : X x<D^2 := by
-    have eq := chart_polar a z x
-    rw [az] at eq
-    have le := (sq_le_sq₀ dist_nonneg D0.le).mpr (upper x hx a ha)
-    exact (show longitudinal a z x < D^2 by nlinarith only [eq,le,sq_pos_of_pos (dist_pos.mpr ne)])
-  have xz : X z=D^2 := by
-    change longitudinal a z z=D^2
-    rw [←az,Erdos132.DiameterArc.dist_sq_coords]
-    unfold longitudinal
-    ring
-  have yz : Y z=0 := by change side a z z=0; unfold side; ring
-  have info (x : Plane) (hx : x∈S) :
-      ∃ m∈A, dist x m=D ∧ 0<X x ∧ 0<X m ∧ Y x≠0 ∧ Y x*Y m≤0 := by
-    obtain ⟨inside,rad⟩ := mem_filter.mp hx
-    have na : x≠a := by rintro rfl; rw [dist_self] at rad; linarith only [rad,positive]
-    have nz : x≠z := by rintro rfl; linarith only [az,rad,short]
-    obtain ⟨m,hm,diam⟩ := covered x inside
-    have ma : m≠a := by
-      rintro rfl
-      rw [dist_comm x a,rad] at diam
-      linarith only [diam,short]
-    refine ⟨m,hm,diam,pos x inside na,pos m hm ma,?_⟩
-    by_cases mz : m=z
-    · subst m
-      rw [yz,mul_zero]
-      refine ⟨?_,le_rfl⟩
-      intro on
-      have eq := chart_distance a z x z
-      change (X x-X z)^2+(Y x-Y z)^2 = _ at eq
-      rw [xz,on,yz,az,diam] at eq
-      have low := pos x inside na
-      have high := interior x inside nz
-      have less := (sq_lt_sq₀ (sub_pos.mpr high).le (sq_nonneg D)).mpr
-        (show D^2-X x<D^2 by linarith only [low])
-      nlinarith only [eq,less]
-    · have opp := separate ha hz inside hm az diam na nz ma mz upper
-      change Y x*Y m<0 at opp
-      exact ⟨fun h => by rw [h,zero_mul] at opp; exact (lt_irrefl 0) opp,opp.le⟩
-  have one : Set.InjOn bin (S : Set Plane) := by
-    intro b hb c hc same
-    obtain ⟨bm,hbM,bD,b0,bm0,bn,bs⟩ := info b hb
-    obtain ⟨cm,hcM,cD,c0,cm0,cn,cs⟩ := info c hc
-    obtain ⟨bA,br⟩ := mem_filter.mp hb
-    obtain ⟨cA,cr⟩ := mem_filter.mp hc
-    have half : 0<Y b*Y c := by
-      by_cases bp : 0<Y b
-      · by_cases cp : 0<Y c
-        · exact mul_pos bp cp
-        · simp [bin,bp,cp] at same
-      · by_cases cp : 0<Y c
-        · simp [bin,bp,cp] at same
-        · exact mul_pos_of_neg_of_neg (lt_of_le_of_ne (le_of_not_gt bp) bn)
-            (lt_of_le_of_ne (le_of_not_gt cp) cn)
-    exact same_side_equal az D0 b0 c0 bm0 cm0 bD cD (upper c cA bm hbM)
-      (upper b bA cm hcM) bs cs half (br.trans cr.symm)
-  calc
-    S.card = (S.image bin).card := (card_image_of_injOn one).symm
-    _ ≤ (univ : Finset Bool).card := card_le_card (subset_univ _)
-    _ = 2 := by decide
+  have chart := Erdos132.DiameterArc.support_chart_of_diameter A a z D (positive.trans short)
+    az (fun p hp => upper p hp z hz)
+  have cap := Erdos132.DiameterArc.diameter_fiber_of_support_chart A a d D short upper chart
+  refine le_trans (card_le_card ?_) cap
+  intro b hb
+  obtain ⟨bA,rad⟩ := mem_filter.mp hb
+  exact mem_filter.mpr ⟨bA,rad,covered b bA⟩
 
 /-- Every realized distance among diameter endpoints is rare. -/
 theorem rare_eq_spectrum {A : Finset Plane} {D : ℝ}
