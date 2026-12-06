@@ -123,6 +123,13 @@ groups = {
         "PhysicalRareRanks",
         "ThirteenHighestDistances"
       ]
+    ],
+    [
+      "evidence",
+      "finite",
+      [
+        "ThirteenCensusHighest"
+      ]
     ]
   ]
 }
@@ -161,7 +168,18 @@ def visit(name):
 for name in sources:
     visit(name)
 env = os.environ.copy()
-env["LEAN_PATH"] = str(stage) + os.pathsep + env.get("LEAN_PATH", "")
+for folder in ("coverage", "frequency"):
+    artifact = workspace / folder
+    for row in (artifact / "SHA256SUMS").read_text(encoding="ascii").splitlines():
+        sha, filename = row.split("  ", 1)
+        path = artifact / filename
+        if path.parent != artifact or hashlib.sha256(path.read_bytes()).hexdigest() != sha:
+            raise ValueError("Archive member mismatch " + filename)
+for name in ("ThirteenOrbitRepresentatives", "ThirteenWordOrbitCore"):
+    copy = workspace / "coverage" / (name + ".lean")
+    if copy.read_bytes() != sources[name].read_bytes():
+        raise ValueError("The actual representative system differs from the coverage certificate")
+env["LEAN_PATH"] = os.pathsep.join([str(stage), str(workspace / "coverage"),str(workspace / "frequency"),env.get("LEAN_PATH","")])
 results = workspace / "results"
 results.mkdir(exist_ok=True)
 report = {
@@ -207,7 +225,14 @@ for name in ordered:
         accepted = accepted and extra.returncode == 0
     report["modules"][name] = {"status":"PASS" if accepted else "FAIL","command":command,
                                "source_sha256":sha,"exit_code":process.returncode,"axioms":declarations}
-    if not accepted:
+    if accepted:
+        root = results / "accepted"
+        root.mkdir(exist_ok=True)
+        for suffix in (".lean",".olean"):
+            target = root / local.with_suffix(suffix)
+            target.parent.mkdir(exist_ok=True,parents=True)
+            shutil.copyfile(local.with_suffix(suffix),target)
+    else:
         failed.add(name)
     (results / "receipt.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
     print("Lean exit " + str(process.returncode), flush=True)

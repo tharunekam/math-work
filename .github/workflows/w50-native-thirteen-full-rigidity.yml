@@ -14,6 +14,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ThirteenOrbitRepresentatives.lean
 permissions:
   contents: read
+  actions: read
 jobs:
   prove:
     runs-on: windows-2022
@@ -72,6 +73,27 @@ jobs:
           $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
           $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           & "$native\lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Restore both independently kernel-checked finite certificates
+        shell: pwsh
+        env:
+          ARCHIVE_TOKEN: ${{ github.token }}
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "coverage.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error --header "Authorization: Bearer $env:ARCHIVE_TOKEN" --header "Accept: application/vnd.github+json" "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/artifacts/15968833647/zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($digest -ne "5dbcbf3ff017d5042dbf570ca12bde80f018ad53cbc871942adb62724a3f1082") { throw "Invalid coverage digest" }
+          Write-Host "Verified coverage SHA256 $digest"
+          7z x -y "-ocoverage" $archive | Select-Object -Last 4
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $archive = Join-Path $env:RUNNER_TEMP "frequency.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error --header "Authorization: Bearer $env:ARCHIVE_TOKEN" --header "Accept: application/vnd.github+json" "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/artifacts/15958056537/zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($digest -ne "24b652dff601fddf27cc9b33d93b4bcef866ab55e88fd6c2710921538690b16d") { throw "Invalid frequency digest" }
+          Write-Host "Verified frequency SHA256 $digest"
+          7z x -y "-ofrequency" $archive | Select-Object -Last 4
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Restore the pinned imports
         working-directory: formal
