@@ -1,0 +1,29 @@
+name: W102 exact six-flat signed frontier
+on:
+  push:
+    branches:
+      - research/math-fleet/w102
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/sixflat-work/requests/*.json'
+permissions:
+  contents: write
+jobs:
+  advance:
+    if: github.repository == 'tharunekam/math-work' && startsWith(github.event.head_commit.message, 'mo-460505 W102 advance exact six-flat frontier ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3]
+    concurrency:
+      group: w102-sample-323-sixflat-signed-${{ matrix.lane }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Check the original signed certificates
+        run: node research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/verify-new-signed-closures.mjs research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining all
+      - name: Advance the assigned roots
+        run: python3 research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/sixflat-work/advance.py ${{ matrix.lane }}
