@@ -1,14 +1,19 @@
 import fs from "node:fs";
 import {fileURLToPath} from "node:url";
+import {recoverCoordinates} from "../n51-diagonal/rectangle_interval_squares.mjs";
 
 // Enumerate all ordered horizontal-level graphs with n tile edges. Every
 // internal level in a tiling receives and emits at least one tile. Parallel
 // tiles between the same two levels must have different orientations, since
 // otherwise their short sides coincide. Three such tiles are impossible.
-export function enumerateLevelGraphs(n,onGraph) {
+export function enumerateLevelGraphs(n,onGraph,onlyLevel = null) {
   if(!Number.isInteger(n)||n<1||n>12)throw Error("unsupported order");
+  if(onlyLevel !== null && (!Number.isInteger(onlyLevel) || onlyLevel < 2 || onlyLevel > n+1)) {
+    throw Error("unsupported level count");
+  }
   const stats=[];
   for(let levels=2;levels<=n+1;levels++){
+    if(onlyLevel !== null && levels !== onlyLevel)continue;
     const incoming=new Int16Array(levels),edges=[];
     let count=0;
     function floor(bottom,left){
@@ -117,6 +122,8 @@ export function squareNetworkCandidates(levels,edges) {
   for(let v=1;v<top;v++)if(incoming[v].length===1&&outgoing[v].length===1){
     different(incoming[v][0],outgoing[v][0]);
   }
+  // A unique bottom tile and unique top tile both span the full width.
+  // If distinct, their orientations must differ to avoid an equal short side.
   if(outgoing[0].length===1 && incoming[top].length===1 && outgoing[0][0]!==incoming[top][0]){
     different(outgoing[0][0],incoming[top][0]);
   }
@@ -149,15 +156,31 @@ export function squareNetworkCandidates(levels,edges) {
   return {stats,candidates};
 }
 
-if(process.argv[1]===fileURLToPath(import.meta.url)){
-  const [countText,out]=process.argv.slice(2),count=Number(countText);
-  if(!out)throw Error("Usage: node minimum_domino_order.mjs EDGE_COUNT OUTPUT");
-  const record={count,graphs:0,modularPrunes:0,patterns:0,square:0,strict_levels:0,distinct:0,candidates:[]};
+/** Classify a single edge count, optionally at one number of horizontal levels.
+ * All electrical cases are retained, including schedules that cannot be drawn.
+ */
+export function classifySquareNetworks(count, onlyLevel = null) {
+  const record={count,graphs:0,modularPrunes:0,rangePrunes:0,patterns:0,square:0,
+    strict_levels:0,distinct:0,realized:0,geometryNodes:0,candidates:[]};
   record.by_levels=enumerateLevelGraphs(count,(levels,edges)=>{
     const row=squareNetworkCandidates(levels,edges);
-    record.graphs++;record.modularPrunes+=Number(row.stats.modular_prune);
-    for(const k of ["patterns","square","strict_levels","distinct"])record[k]+=row.stats[k];
-    record.candidates.push(...row.candidates.map(candidate=>({...candidate,edges:edges.map(e=>e.slice())})));
-  });
+    record.graphs++;
+    record.modularPrunes+=Number(row.stats.modular_prune);
+    record.rangePrunes+=Number(Boolean(row.stats.range_prune));
+    for(const key of ["patterns","square","strict_levels","distinct"])record[key]+=row.stats[key];
+    for(const candidate of row.candidates){
+      const [placement,nodes]=recoverCoordinates(candidate.side,candidate.side,candidate.strips);
+      record.geometryNodes+=nodes;
+      if(placement)record.realized++;
+      record.candidates.push({...candidate,edges:edges.map(e=>e.slice()),placement,geometryNodes:nodes});
+    }
+  },onlyLevel);
+  return record;
+}
+
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+  const [countText,out,levelText]=process.argv.slice(2);
+  if(!out)throw Error("Usage: node minimum_domino_order.mjs EDGE_COUNT OUTPUT [LEVEL_COUNT]");
+  const record=classifySquareNetworks(Number(countText),levelText===undefined?null:Number(levelText));
   fs.writeFileSync(out,JSON.stringify(record,null,2)+"\n");
 }

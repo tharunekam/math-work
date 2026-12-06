@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 
-function recoverCoordinates(width, height, schedule) {
+export function recoverCoordinates(width, height, schedule) {
   const columns = new Uint32Array(width);
   const placements = [];
   const failed = new Set();
