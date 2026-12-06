@@ -1,0 +1,139 @@
+name: W122 native Windows PARI replay of the two queued rank checkpoints
+on:
+  push:
+    branches: [research/math-fleet/w122]
+    paths:
+      - '.github/workflows/w122-native-rank-recovery.yml'
+permissions:
+  contents: read
+jobs:
+  coordinate:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write
+    outputs:
+      general: ${{ steps.queued.outputs.general }}
+      five: ${{ steps.queued.outputs.five }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399/projective-grids/coordinate-rank-replay.py
+          sparse-checkout-cone-mode: false
+      - id: queued
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 -I research/math-fleet/workers/w122/mo-511399/projective-grids/coordinate-rank-replay.py --output "$env:GITHUB_OUTPUT"
+  general:
+    needs: coordinate
+    if: needs.coordinate.outputs.general == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [0, 4, 8]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d3e03364ab225e898a9fa33cb0859523372d8de1
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399/projective-grids
+      - name: Verify predecessor source revision
+        shell: pwsh
+        run: if ((git rev-parse HEAD) -ne 'd3e03364ab225e898a9fa33cb0859523372d8de1') { throw 'Wrong source revision' }
+      - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-pari mingw-w64-ucrt-x86_64-python
+      - name: Find independent rational points
+        shell: msys2 {0}
+        env:
+          PYTHONINTMAXSTRDIGITS: '0'
+        run: |
+          set -euo pipefail
+          mkdir results
+          python research/math-fleet/workers/w122/mo-511399/projective-grids/general-chebyshev-rank.py \
+            --first ${{ matrix.first }} --count 4 --timeout 180 --output results/points.json
+      - name: Search rational origins and signed point combinations
+        shell: bash
+        run: |
+          set -euo pipefail
+          node research/math-fleet/workers/w122/mo-511399/projective-grids/rational-origin-search.mjs \
+            results/points.json 4 > results/charts.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows = json.loads(Path("results/charts.json").read_text())["results"]
+          assert rows and any("maximumInputs" in row for row in rows), "No chart search reached exact PARI points"
+          print(json.dumps({
+              "curves": len(rows),
+              "maximum_inputs": max((row.get("maximumInputs", 0) for row in rows), default=0),
+              "six_input_charts": [
+                  hit for row in rows for hit in row.get("hits", []) if len(hit["marks"]) >= 6
+              ],
+          }))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w122-chebyshev-independent-points-${{ matrix.first }}-${{ github.sha }}
+          path: results/
+          retention-days: 30
+  five:
+    needs: coordinate
+    if: needs.coordinate.outputs.five == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7dbcf4071f1bdad2821f404f2de4bf3807a8d3e9
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399/projective-grids
+      - name: Verify predecessor source revision
+        shell: pwsh
+        run: if ((git rev-parse HEAD) -ne '7dbcf4071f1bdad2821f404f2de4bf3807a8d3e9') { throw 'Wrong source revision' }
+      - uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-pari mingw-w64-ucrt-x86_64-python
+      - name: Find independent rational points
+        shell: msys2 {0}
+        env:
+          PYTHONINTMAXSTRDIGITS: '0'
+        run: |
+          set -euo pipefail
+          mkdir results
+          python research/math-fleet/workers/w122/mo-511399/projective-grids/known-five-rank.py \
+            --output results/points.json
+      - name: Search rational origins and signed point combinations
+        shell: bash
+        run: |
+          set -euo pipefail
+          node research/math-fleet/workers/w122/mo-511399/projective-grids/rational-origin-search.mjs \
+            results/points.json 8 > results/charts.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          rows = json.loads(Path("results/charts.json").read_text())["results"]
+          assert rows and any("maximumInputs" in row for row in rows), "No chart search reached exact PARI points"
+          print(json.dumps({
+              "curves": len(rows),
+              "maximum_inputs": max((row.get("maximumInputs", 0) for row in rows), default=0),
+              "six_input_charts": [
+                  hit for row in rows for hit in row.get("hits", []) if len(hit["marks"]) >= 6
+              ],
+          }))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w122-known-five-basis-${{ github.sha }}
+          path: results/
+          retention-days: 30
