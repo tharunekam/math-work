@@ -4,6 +4,7 @@ name: W51 recurrent spatial observations
     branches: [research/math-fleet/w51]
     paths:
       - .github/workflows/w51-rule30-spatial.yml
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/checker-targets.json
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/dense-periods/*.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/*.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/gate-language/W51Spatial*.lean
@@ -16,7 +17,7 @@ jobs:
   check:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
     runs-on: ubuntu-slim
-    timeout-minutes: 15
+    timeout-minutes: ${{ (contains(github.event.head_commit.added, 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/checker-targets.json') || contains(github.event.head_commit.modified, 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/checker-targets.json')) && 90 || 15 }}
     env:
       FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
       W51_SCOPED_CHANGES: '1'

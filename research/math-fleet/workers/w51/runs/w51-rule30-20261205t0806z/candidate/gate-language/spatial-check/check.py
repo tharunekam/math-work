@@ -108,8 +108,19 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
     changed=subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],text=True).splitlines()
     groups={p.split('/candidate/',1)[1].split('/',1)[0] for p in changed if '/candidate/' in p and p.endswith('.lean')}
     targets=[]
+    forced_request='research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/checker-targets.json'
+    if forced_request in changed:
+        request=json.loads(subprocess.check_output(['git','show','HEAD:'+forced_request],text=True))
+        for name in request['kernel_targets']:
+            assert re.fullmatch(r'W51[A-Za-z0-9]+',name)
+            assert (base.parent/'seven-history'/(name+'.lean')).is_file()
+            targets.append(name)
     if 'seven-history' in groups:
         seven={Path(p).stem for p in changed if '/candidate/seven-history/' in p and p.endswith('.lean')}
+        direct={name for name in seven if name.startswith('W51Forced') or name in {
+            'W51IsolatedDriver','W51WhiteWallInteger','W51InitialValuation','W51MovingWhiteGap'}}
+        targets.extend(sorted(direct))
+        seven-=direct
         for target in ('W51FiniteClock','W51StrongClock','W51RoutedClock','W51ReturningFork','W51SparseContinuation','W51BoundedClockSharp','W51BoundedClock','W51PackedCone','W51StripProductCalibration','W51StripProductLayers','W51SparsePhaseModel','W51FiveStripSharpness','W51SparseRankObstruction','W51StripProduct','W51WideStrip','W51StripWarmup','W51SparseStripSharpness','W51SparseGapRules','W51SparseWindows','W51StripTemplates','W51FourteenStrip','W51LongerResetBlocks','W51SparseWhiteExtremal','W51SparseWhiteBounds','W51SmallBlockWave','W51CrossPrefix','W51BooleanPrefixModel','W51ResetDeficit','W51NineMasks','W51ResetLanguage','W51ExtremalWave','W51ResetSmallMaxima','W51RefinedPairCycle','W51RefinedPairArithmetic','W51RefinedPairTransfer','W51ResetExtremalCost','W51ResetCycleMean','W51ObservationGrowth','W51DelayObservation','W51SecondDelayDecode','W51ResetPathWitness','W51ResetPathExact','W51AdaptivePairPotential','W51AdaptivePairArithmetic','W51AdaptivePairCycle','W51AdaptivePairTransfer','W51WeightedPrefix','W51StrictScoreBounds','W51StrictPrefix','W51StrictPairPotential','W51StrictPairArithmetic','W51StrictPairTransfer','W51SharpPairCycle','W51SharpPairPotential','W51SharpPairArithmetic','W51SharpPairTransfer','W51SharpForbidden','W51SharpFinite','W51SharpScoreBounds'):
             if target in seven:
                 targets.append(target)
