@@ -18,7 +18,7 @@ def changes {α : Type u} (P Q : α → Bool) : List α → Nat
 theorem changes_triangle {α : Type u} (P Q R : α → Bool) (xs : List α) :
     changes P R xs≤changes P Q xs+changes Q R xs := by
   induction xs with
-  | nil => decide
+  | nil => simp [changes]
   | cons a as ih =>
     have tri := bit_triangle (P a) (Q a) (R a)
     simp only [changes]
