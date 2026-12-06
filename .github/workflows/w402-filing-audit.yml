@@ -1,0 +1,33 @@
+name: Verify filing order for the six bounded graph submissions
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - 'research/math-fleet/workers/w402/publication/filing-audit-request.json'
+      - 'research/math-fleet/workers/w402/checker/audit_graph_filing.py'
+      - '.github/workflows/w402-filing-audit.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  audit:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Read the current canonical tree, original public filing order and guarded superseded runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          worker=research/math-fleet/workers/w402
+          python3 "$worker/checker/audit_graph_filing.py" "$worker/publication/filing-audit-request.json" result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-filing-audit-${{ github.run_id }}
+          path: result/
+          retention-days: 30
