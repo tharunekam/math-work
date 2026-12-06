@@ -1,0 +1,38 @@
+name: Verify the five W245 signed receipts against the stock-accepted fork files
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-w245-signed-bytes.yml'
+      - 'research/math-fleet/workers/w382/publication/check_w245_signed.py'
+permissions:
+  contents: read
+jobs:
+  receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/publication
+            research/math-fleet/workers/w382/audit/w245-clean-fork.json
+            research/math-fleet/workers/w382/checker/w245-original-fork-verdicts.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 92babf7825092e4f6ffde5b3155dd4ac4d46304d
+          persist-credentials: false
+          path: helper
+          sparse-checkout: research/math-fleet/workers/w141/cert
+      - name: Check the signed manifest, registered SSH key, log hashes and file dispositions
+        run: python3 -I current/research/math-fleet/workers/w382/publication/check_w245_signed.py helper/research/math-fleet/workers/w141/cert/signed_receipt.py signed
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w245-original-receipts-${{ github.sha }}
+          path: signed/
+          if-no-files-found: error
+          retention-days: 30
