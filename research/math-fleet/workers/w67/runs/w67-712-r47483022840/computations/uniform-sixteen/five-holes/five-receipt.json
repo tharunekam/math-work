@@ -1,0 +1,34 @@
+{
+  "problem": "Erdos712.erdos_712",
+  "scope": "E=334, A=91, h=5, uniform sixteen-colour template",
+  "base_commit": "25174500cfd3efac9a034296e5beca34e645e89c",
+  "python": "Python 3.12.16",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "commands": [
+    {
+      "command": "python five_shapes.py > five-shapes.txt",
+      "exit": 0
+    },
+    {
+      "command": "g++ -O3 -std=c++20 -Wall -Wextra -pedantic five_search.cpp -o five-search",
+      "exit": 0
+    },
+    {
+      "command": "./five-search < five-shapes.txt > five-assignments.txt",
+      "exit": 0,
+      "stderr": "Shapes: 445; with eligible degrees: 25; degree assignments: 4826; survivors: 0"
+    },
+    {
+      "command": "python five_replay.py < five-assignments.txt",
+      "exit": 0,
+      "stdout": "Independent exact integer triangle DP excluded all 4826 degree assignments."
+    }
+  ],
+  "sha256": {
+    "five_shapes.py": "d6b322a149f4318bd017f1e7c27b2247c212ae325a5087feeb06f348e44c30f4",
+    "five_search.cpp": "a3d542d188e80451aed5805f394abe699bc5d0b6d2fe884c5669b05595bc02c4",
+    "five_replay.py": "a7158752572a78ceccd46d20e65af76b24155617317eaf5f6baa49ac0c30340e",
+    "five-shapes.txt": "d05ca902b9c34d15abbaad4812cf615709fcdc7c0eb8d72d839d5c81ef2367ce",
+    "five-assignments.txt": "03c69d2adb20bbd3d2c071c8a3c18d95a6efbeddbe704d6b45029105b195b782"
+  }
+}

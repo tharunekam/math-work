@@ -12,7 +12,7 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Verify the tetrahedron-free graph construction from arbitrary symmetric ternary colour rules, the exact independent-colouring double count, and the resulting limiting lower bound for integer clone multiplicities. Extend the construction to all real probability vectors and prove that uniform admissible-template values have the registered tetrahedron density as their least upper bound. Verify the residual endpoint identities and the exact half-step consequence of the published rational upper bound.",
+  "purpose": "Verify the additive 3m ordered words from a functional orientation, and the resulting exact improvement of 3/m² in the finite-construction lower bound on the registered tetrahedron density.",
   "helpers": [
     {
       "module": "FleetHelpers.SaturatedTemplate",
@@ -75,20 +75,17 @@
       ]
     },
     {
-      "module": "FleetHelpers.TemplateRealSampling",
-      "git_blob": "24016c41d08aec7a6f1276900301e59d2279c139",
+      "module": "FleetHelpers.ColourExtension",
+      "git_blob": "2241fb9de38c83d96a888987dce264cca932ed0b",
       "exports": [
-        "FleetHelpers.TemplateSampling.real_density"
+        "FleetHelpers.ColourExtension.valid_iff"
       ]
     },
     {
-      "module": "FleetHelpers.Codegree",
-      "git_blob": "c63ab0f3c0986131f72e1246d782209bcde6c7bb",
+      "module": "FleetHelpers.ColourExtensionWords",
+      "git_blob": "72c1913ae2e834212371738126550509bcda5227",
       "exports": [
-        "FleetHelpers.Codegree.complete_of_four_triples",
-        "FleetHelpers.Codegree.pairHit_le_one",
-        "FleetHelpers.Codegree.edge_codegree_sum_add_three_le",
-        "FleetHelpers.Codegree.edge_codegree_sum_fin"
+        "FleetHelpers.ColourExtension.valid_iff_free"
       ]
     },
     {
@@ -99,6 +96,26 @@
         "FleetHelpers.OrderedTripleCount.recover",
         "FleetHelpers.OrderedTripleCount.injective_on",
         "FleetHelpers.OrderedTripleCount.bound"
+      ]
+    },
+    {
+      "module": "FleetHelpers.RepeatedWords",
+      "git_blob": "c01ce9b6e754a56db18de2c26b5c5ca7379748d8",
+      "exports": [
+        "FleetHelpers.RepeatedWords.decode_word",
+        "FleetHelpers.RepeatedWords.distinct_record",
+        "FleetHelpers.RepeatedWords.word_not_distinct",
+        "FleetHelpers.RepeatedWords.augmented"
+      ]
+    },
+    {
+      "module": "FleetHelpers.Codegree",
+      "git_blob": "c63ab0f3c0986131f72e1246d782209bcde6c7bb",
+      "exports": [
+        "FleetHelpers.Codegree.complete_of_four_triples",
+        "FleetHelpers.Codegree.pairHit_le_one",
+        "FleetHelpers.Codegree.edge_codegree_sum_add_three_le",
+        "FleetHelpers.Codegree.edge_codegree_sum_fin"
       ]
     },
     {
@@ -113,19 +130,13 @@
       ]
     },
     {
-      "module": "FleetHelpers.TemplateSupremum",
-      "git_blob": "5d82f00da0fb56d509621cf1053cc1a017a63891",
+      "module": "FleetHelpers.TemplateAugmentation",
+      "git_blob": "5ffb4f674240f1fedc6c15f56d2a9076fb502b1e",
       "exports": [
-        "FleetHelpers.TemplateSampling.density_isLUB"
-      ]
-    },
-    {
-      "module": "FleetHelpers.ResidualCloneCuts",
-      "git_blob": "bc6f609b1a37eb4565403afbd0f55a360a4980c4",
-      "exports": [
-        "FleetHelpers.ResidualCloneCuts.endpoint_costs",
-        "FleetHelpers.ResidualCloneCuts.endpoint_cut",
-        "FleetHelpers.ResidualCloneCuts.half_step_cut"
+        "FleetHelpers.TemplateAugmentation.free",
+        "FleetHelpers.TemplateAugmentation.word_count",
+        "FleetHelpers.TemplateAugmentation.finite",
+        "FleetHelpers.TemplateAugmentation.density_lower"
       ]
     }
   ]

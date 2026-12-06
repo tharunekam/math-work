@@ -25,3 +25,5 @@ The global conclusions use the explicit ordinary input coverage assumptions reco
 The fourteen-vertex premise now has its own complete native predecessor enumeration. The numerical sixteen-vertex maximum and the covering inputs for larger ordinary skeletons retain the provenance described above.
 
 The ordinary maximum 335 now also has an independent native derivation in [ordinary336-exclusion](../sixteen/ordinary336-exclusion/RESULT16.md). The exhaustive sixteen-vertex orientation test at 335 continues to depend on completeness of the historical 958-type roster. The new numerical derivation does not classify those maximizers.
+
+Using the ordinary seventeen-vertex upper bound 405, the [five-hole obstruction](five-holes/FIVE-HOLES.md) improves the necessary range to **six through eleven**. An exact integer search and an independent dynamic program eliminate all 4,826 assignments from the five-hole census.
