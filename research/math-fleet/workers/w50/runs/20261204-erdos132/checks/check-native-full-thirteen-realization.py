@@ -107,6 +107,15 @@ groups = {
         "ThirteenCensusExistence",
         "ThirteenCensusRealized"
       ]
+    ],
+    [
+      "evidence",
+      "finite",
+      [
+        "ThirteenNineOrbit",
+        "NineCoreCanonicalCount",
+        "ThirteenRealizedNine"
+      ]
     ]
   ]
 }
@@ -145,7 +154,7 @@ def visit(name):
 for name in sources:
     visit(name)
 env = os.environ.copy()
-for folder in ("coverage", "frequency"):
+for folder in ("coverage", "frequency", "nine"):
     artifact = workspace / folder
     for row in (artifact / "SHA256SUMS").read_text(encoding="ascii").splitlines():
         sha, filename = row.split("  ", 1)
@@ -156,7 +165,7 @@ for name in ("ThirteenOrbitRepresentatives", "ThirteenWordOrbitCore"):
     copy = workspace / "coverage" / (name + ".lean")
     if copy.read_bytes() != sources[name].read_bytes():
         raise ValueError("The actual representative system differs from the coverage certificate")
-env["LEAN_PATH"] = os.pathsep.join([str(stage), str(workspace / "coverage"),str(workspace / "frequency"),env.get("LEAN_PATH","")])
+env["LEAN_PATH"] = os.pathsep.join([str(stage), str(workspace / "coverage"),str(workspace / "frequency"),str(workspace / "nine"),env.get("LEAN_PATH","")])
 results = workspace / "results"
 results.mkdir(exist_ok=True)
 report = {
