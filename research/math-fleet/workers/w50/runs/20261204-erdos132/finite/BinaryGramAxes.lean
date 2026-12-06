@@ -1,16 +1,19 @@
 import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 namespace Erdos132.BinaryGramAxes
 
 abbrev V := ℝ × ℝ
 
-def energy (x : V) : ℝ := x.1^2+x.2^2
+noncomputable def energy (x : V) : ℝ := x.1^2+x.2^2
 
-def gram (a b c : ℝ) (x : V) : ℝ :=
+noncomputable def gram (a b c : ℝ) (x : V) : ℝ :=
   a*x.1^2+b*x.1*x.2+c*x.2^2
 
-def frame (p q : ℝ) (x : V) : V :=
+noncomputable def frame (p q : ℝ) (x : V) : V :=
   (p*x.1+q*x.2,q*x.1-p*x.2)
 
 theorem injective {p q : ℝ} (nz : p^2+q^2 ≠ 0) : Function.Injective (frame p q) := by
