@@ -1,0 +1,41 @@
+{
+  "run": 47614784717,
+  "job": 145972341754,
+  "worker": "eae26e3c9a2812590ae77bbc0f1d583920ddd0d4",
+  "target": "OeisA247824.conjecture_2.R2.H2.R1.H1",
+  "status": "NOT_CLAIMED",
+  "recorded": "2026-12-06 07:09:02 UTC",
+  "rows": [
+    "2026-12-06T07:04:28.0110252Z CANONICAL {\"head\": \"b9a0b07f2c262e2b2283033819ec14a4aa085dfe\", \"paths\": {\"OeisA247824.conjecture_2.R2.H2.R1.H1\": {\"target\": \"proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean\", \"target_tree_entry\": \"\", \"prerequisite_candidate\": \"reductions/OeisA247824.conjecture_2.R2.H2.R1.lean\", \"prerequisite_entry\": \"100644 blob 3587af24ceed961c4b95d19f214bbf089f3fa1bb\\treductions/OeisA247824.conjecture_2.R2.H2.R1.lean\"}}}",
+    "2026-12-06T07:04:28.6496517Z DESK OeisA247824.conjecture_2.R2.H2.R1.H1 0 []",
+    "2026-12-06T07:04:28.6497675Z QUEUE {\"enabled\": true, \"live\": true, \"earliest\": {}} PENDING {\"asOf\": \"2026-12-06T06:53:35.177Z\", \"earliest\": {}} FAILURES {}",
+    "2026-12-06T07:04:50.7579551Z REGISTRY 266 1319 {\"OeisA247824.conjecture_2.R2.H2.R1.H1\": [0, 0]}",
+    "2026-12-06T07:06:06.2910114Z FORK Wrosoly 140 {\"OeisA247824.conjecture_2.R2.H2.R1.H1\": 0}",
+    "2026-12-06T07:06:28.9686103Z FORK tharunekam 213 {\"OeisA247824.conjecture_2.R2.H2.R1.H1\": 0}",
+    "2026-12-06T07:06:29.0658933Z Traceback (most recent call last):",
+    "2026-12-06T07:06:29.0927104Z   File \"D:\\a\\math-work\\math-work\\research\\math-fleet\\workers\\w844\\priority\\reserve-forward.py\", line 120, in fresh_changes",
+    "2026-12-06T07:06:29.0928097Z     response = helpers[\"gql\"](query, cursor=after)",
+    "2026-12-06T07:06:29.1088526Z urllib.error.HTTPError: HTTP Error 502: Bad Gateway"
+  ],
+  "fresh_checks": {
+    "upstream": "b9a0b07f2c262e2b2283033819ec14a4aa085dfe",
+    "registered_parent_blob": "3587af24ceed961c4b95d19f214bbf089f3fa1bb",
+    "desk_notes": 0,
+    "desk_team": [],
+    "signed": {},
+    "ordinary": {},
+    "workers": 266,
+    "distinct_trackers": 1319,
+    "worker_path_hits": 0,
+    "worker_claim_hits": 0,
+    "submission_fork_heads": 213,
+    "original_author_fork_heads": 140,
+    "fork_hits": 0
+  },
+  "error": "Original unpaged GraphQL priority read returned HTTP 502. The native transaction ended before the per-target ref and worker ref were created.",
+  "recovery": {
+    "source": "8daabb92e5d67cc6748ae788b96726900e14af57",
+    "run": 47615285885,
+    "logic": "Smaller GraphQL windows with a complete time-bounded paginated REST fallback, verifying returned totals and a terminal overlap."
+  }
+}
