@@ -26,6 +26,18 @@ The factor 2z(pᵀx) is a nonzero polynomial. Cancelling it shows that ∂_b|F|�
 
 In active dimension two the binary theorem gives the precise exception: the harmonic cubics have a one-dimensional coupled kernel and the other full-support binary cubics have none. With inactive directions, the radical splitting theorem describes the additional free components.
 
+## Complete ternary classification
+
+For any full-support real ternary cubic the joint kernel is zero except for the following orthogonal normal form:
+
+    f(x,y,z)=s z³ + Re(α(x+iy)³),       s∈ℝ∖{0}, α∈ℂ∖{0}.
+
+In that case its dimension is one. The generator acts by a right-angle rotation on the plane, by zero on its orthogonal line, and has partner D=−MC/3.
+
+For a projectively smooth cubic, the [smooth kernel theorem](SmoothNodalJointKernel.md) identifies all solutions with anticommuting operators. On an indecomposable factor a nonzero such map induces an orthogonal complex structure. Thus the only possible nonzero factor in real dimension three is a binary plane, with an orthogonal one-dimensional complement. The [binary classification](OrthogonalJointKernel.md) makes its cubic harmonic and gives exactly the displayed form. Conversely these forms have full support and are smooth over the complex numbers: the last component of their gradient forces z=0, and the two derivatives of a nonzero harmonic binary cubic have no common projective zero.
+
+A reducible ternary cubic has already been handled above. An irreducible singular plane cubic has a unique singular point: the line through two would have total intersection multiplicity at least four and would be a component. Conjugation therefore fixes the singular point, which has a real representative and is nonisotropic. A rank-two tangent cone gives an ordinary node, for which the nodal kernel theorem applies. At a rank-one tangent cone the explicit cuspidal calculation in [TernarySupportRigidity.md](../ternary-support/TernarySupportRigidity.md) already proves M=0 for every positive definite Euclidean metric. A zero tangent cone would make the cubic depend on only two coordinates. Thus every full-support singular ternary case has M=0, and full-support elimination gives D=0.
+
 ## Dependencies
 
 - [The linear-factor theorem and horizontal matrix identity](../midpoint-packaging/compact-f7/coupled-normal-quartic/linear-factor/LinearFactor.md)
