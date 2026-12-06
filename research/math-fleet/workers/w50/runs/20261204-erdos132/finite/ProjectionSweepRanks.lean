@@ -49,14 +49,14 @@ theorem moved_ties_neighbor {n : ℕ} {α β : Type*} [LinearOrder β]
   have unequal : j≠i := by
     intro eq
     exact moved (eq ▸ hit)
-  have inward : l≤i := by omega
-  have outward : i≤r := by omega
+  have inward : l ≤ i := by omega
+  have outward : i ≤ r := by omega
   rcases lt_or_gt_of_ne unequal with low|high
   · left
-    have before : j≤l := by omega
+    have before : j ≤ l := by omega
     exact le_antisymm (left inward) (same ▸ left before)
   · right
-    have after : r≤j := by omega
+    have after : r ≤ j := by omega
     exact le_antisymm (left outward) (same ▸ left after)
 
 end Erdos132.ProjectionSweepRanks
