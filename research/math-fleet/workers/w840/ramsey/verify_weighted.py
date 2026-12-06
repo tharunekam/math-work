@@ -26,7 +26,7 @@ def git(checkout, *args):
 def locate(name):
     if name in LOCAL:
         return "patch", W840 + name + ".lean"
-    if name in {"RamseyCellDensity", "RamseyCellGrid", "RamseyGridRules", "ErdosGridRulesNative", "RamseyCellExponent", "RamseyCellGraph"}:
+    if name in {"RamseyCellDensity", "RamseyCellGrid", "RamseyGridRules", "ErdosGridRulesNative", "RamseyCellExponent", "RamseyCellGraph", "RamseyCellSufficient"}:
         return "patch", W840 + "dependencies/" + name + ".lean"
     if name == "Support":
         return "pre", BASE + "Support.lean"
@@ -60,7 +60,8 @@ def stage():
                      "RamseyGridPacking": "88f90992f23fc0db394abacbb6e70aea0f91eb44",
                      "RamseyGridRules": "01e6c42bbe401a65b3f30d925696832bac2e1d54",
                      "RamseyCellGrid": "7e4a158fbf4e09e84d2924ea0baaf4d61a95594f"}
-        corrected.update({"ErdosGridRulesNative": "cd3dd24cfb6bc48185e2be9215f101c5c303d3bf",
+        corrected.update({"RamseyCellSufficient": "dbdf168fd0b5d2f01247b71c7c8aaff1657d18df",
+                          "ErdosGridRulesNative": "cd3dd24cfb6bc48185e2be9215f101c5c303d3bf",
                           "RamseyCellGraph": "1ee0b3ae777a436aa5a48a404005f4d7a75034c7",
                           "RamseyCellExponent": "a3b2cd4bfead659ffb50af64733cb2963c9c69f4"})
         if name in corrected:

@@ -33,9 +33,10 @@ theorem choose_forty_three (l : ℕ) : (43*l).choose (2*l) ≤ 3258^l := by
     simpa only [n, show (2:ℕ)+41=43 by decide, pow_mul] using term
   have base : (43:ℕ)^43 ≤ (4*41^41)*3258 := by decide
   have h := lhs.trans (Nat.pow_le_pow_left base l)
-  rw [mul_pow] at h
+  rw [mul_pow ((4:ℕ)*41^41) 3258 l] at h
+  have factor_pos : 0<((4:ℕ)*41^41)^l := Nat.pow_pos (by decide)
   by_contra! bad
-  exact (Nat.not_lt_of_ge h) (Nat.mul_lt_mul_of_pos_left bad (Nat.pow_pos (by decide)))
+  exact (Nat.not_lt_of_ge h) (Nat.mul_lt_mul_of_pos_left bad factor_pos)
 
 theorem polynomial_absorbed_26 {k : ℕ} (big : 2^26 ≤ k) :
     (k+100)^1681 ≤ 2^(k/1450) := by
