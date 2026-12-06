@@ -15,7 +15,16 @@ def ceil_div(numerator, denominator):
     return (numerator + denominator - 1) // denominator
 
 
+def verify_late_start_obstruction():
+    # Beyond 81 the exponential comparison only becomes stronger.
+    assert 2**82 > 25 * 84**12 and 85**12 < 2 * 84**12
+    for j in range(75, 82):
+        old_edges = sum(comb(required_count(i), 2) for i in range(j))
+        assert required_count(j) > ceil_div(1 << j, 2 * old_edges) + 1
+
+
 def certify():
+    verify_late_start_obstruction()
     primes = {}
     certificate(PRIME, primes)
     sizes = [required_count(j) for j in range(LAST + 1)]
