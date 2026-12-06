@@ -51,7 +51,7 @@ theorem eligible (c p : ℕ) (hc : 0 < c) (hp : p.Prime) (residue : p % (4*c) = 
   have sym : jacobiSym (c : ℤ) p = 1 := by
     rw [jacobiSym.mod_right' c odd, residue]
     exact residue_symbol c hc
-  obtain ⟨u, hu⟩ := jacobiSym.isSquare_of_jacobiSym_eq_one sym
+  obtain ⟨u, hu⟩ := ZMod.isSquare_of_jacobiSym_eq_one sym
   let r : ℤ := u.val
   have cast_r : (r : ZMod p) = u := by
     change (((u.val : ℕ) : ℤ) : ZMod p) = u

@@ -64,8 +64,10 @@ theorem integral_bound (a b c x y : ℤ) :
         (sq_nonneg x) (abs_nonneg a)
       have h₃ := mul_le_mul (le_abs_self c) (show y^2 ≤ x^2+y^2 by nlinarith [sq_nonneg x])
         (sq_nonneg y) (abs_nonneg c)
-      have h₂ := (le_abs_self (b*(x*y))).trans (by
-        rw [abs_mul]; exact mul_le_mul_of_nonneg_left q (abs_nonneg b))
+      have h₂ : b*(x*y) ≤ abs b*(x^2+y^2) := calc
+        _ ≤ abs (b*(x*y)) := le_abs_self _
+        _ = abs b*abs (x*y) := abs_mul b (x*y)
+        _ ≤ _ := mul_le_mul_of_nonneg_left q (abs_nonneg b)
       linarith only [h₁,h₂,h₃,mul_assoc b x y]
     _ = _ := by ring
 
@@ -97,11 +99,13 @@ theorem eventually_many (a b c : ℝ) (ha : 0 < a) (det : 0 < 4*a*c-b^2) (D m : 
     intro A large site scale sp metric spread
     have coeff : M ≤ (A.card:ℤ) := by
       have hn := (le_max_right K M.toNat).trans large
-      exact (Int.le_toNat _).trans (by exact_mod_cast hn)
+      have nonnegative : (0 : ℤ) ≤ M := by dsimp [M]; positivity
+      have lifted : (M.toNat : ℤ) ≤ (A.card : ℤ) := by exact_mod_cast hn
+      simpa only [Int.toNat_of_nonneg nonnegative] using lifted
     have identify (x : Plane) (hx : x∈A) (y : Plane) (hy : y∈A) :
         ((i*((site x).1-(site y).1)^2+j*((site x).1-(site y).1)*((site x).2-(site y).2)+
           k*((site x).2-(site y).2)^2:ℤ):ℝ)=(t*scale)*(dist x y)^2 := by
-      rw [mul_assoc,metric x hx y hy]
+      rw [mul_assoc t scale ((dist x y)^2), metric x hx y hy]
       simp only [quad,diff,Int.cast_add,Int.cast_mul,Int.cast_pow,Int.cast_sub,hi,hj,hk]
       ring
     apply applyK A ((le_max_left _ _).trans large) (fun x => (site x).1) (fun x => (site x).2)
