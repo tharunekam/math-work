@@ -32,3 +32,19 @@ This is a list of 32 positive targets. The monic polynomial F(x,1) is irreducibl
 Run python verify.py results with PARI/GP on the executable search path. The verifier uses thueinit(P,1) and thue(T,N) for every target. Flag 1 selects the unconditional number-field computation. The resulting JSON contains every returned pair, both signs, direct substitution checks and the complete list of positive admissible lifts. The argument addresses simultaneous membership of 4 and the linear section for this coefficient family. Other fifth inputs and the general six-input problem require separate arguments.
 
 PARI/GP reference: https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html#thue
+
+## Certified result
+
+PARI/GP 2.19.1 solved all 32 Thue equations with the unconditional flag on December 6, 2026 (UTC). Exactly three targets have solutions.
+
+| Target | All pairs (p,v) |
+| ---: | --- |
+| 1 | (−1,0), (1,0) |
+| 16 | (−2,0), (2,0) |
+| 173080336 | (−121,3), (121,−3) |
+
+The other 29 targets have no integer pairs. The first four returned pairs have v=0; the remaining two satisfy 3p+121v=0, hence B'=0 and b₀=0. This exhausts the descent's b₀≠0 case. The excluded case b₀=0 gives |w|=3, |z|=1, which solves the original quartic by substitution.
+
+The same list solves the quartic for **all** integers w,z. The equation forces w odd modulo 4. Then u=(3w²−11)/8 is an integer and 3u²−11z²=1. Odd u would give z²≡2 mod 4, so u is even and t=u/2 is integral. For |w|=1 this is impossible, while |w|≥3 yields t>0 and the preceding descent applies to |w|. Thus the complete solution set of 27w⁴−198w²+299=704z² is (±3,±1), with independent signs. No positive parameter in this B=6 linear-section family admits the extra input x=4.
+
+All 32 native rows and a second exact substitution for every pair are recorded in [certified-result.json](certified-result.json). [Native solver run](https://github.com/tharunekam/math-work/actions/runs/47597622548/job/145918219270)
