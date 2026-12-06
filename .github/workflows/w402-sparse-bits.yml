@@ -1,0 +1,74 @@
+name: Prove sparse-bit soundness and measure 64 graph masks
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-sparse-bits.yml'
+      - 'research/math-fleet/workers/w402/sparse-bits/**'
+      - 'research/math-fleet/workers/w402/search/bench_sparse_bits.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact UTF-8 checkout bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - name: Read the exact worker source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Reproduce the immutable protected checkpoint with the original repository planner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python research/math-fleet/workers/w402/checker/replay_claim.py research/math-fleet/workers/w402/checker/claim-9f300586.json replay/claim
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Replay every bit position from the original graph masks
+        run: |
+          node research/math-fleet/workers/w402/search/audit_sparse_bits.mjs research/math-fleet/workers/w402
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify and unpack the pinned native Windows compiler
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "w402-lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --output $archive https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip
+          if ($LASTEXITCODE -ne 0) { throw "Lean archive download failed" }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($digest -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") {
+            throw "Native toolchain archive digest mismatch"
+          }
+          New-Item -ItemType Directory -Force "replay/receipts" | Out-Null
+          @{sha256=$digest; filename="lean-4.33.1-windows.zip"} | ConvertTo-Json | Set-Content -Encoding utf8 "replay/receipts/toolchain-archive.json"
+          $nativeRoot = Join-Path $env:RUNNER_TEMP "w402-pinned-lean"
+          New-Item -ItemType Directory -Force $nativeRoot | Out-Null
+          tar -xf $archive -C $nativeRoot
+          if ($LASTEXITCODE -ne 0) { throw "Native toolchain extraction failed" }
+          $compilers = @(Get-ChildItem -Path $nativeRoot -Filter lean.exe -File -Recurse)
+          if ($compilers.Count -ne 1) { throw "Native Lean compiler location is ambiguous" }
+          $leanBin = $compilers[0].Directory.FullName
+          "W402_LEAN_BIN=$leanBin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $leanBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Remove-Item $archive
+      - name: Prove the generic sparse checker and compare the same 64 masks
+        run: |
+          python research/math-fleet/workers/w402/search/bench_sparse_bits.py research/math-fleet/workers/w402 replay/kernel "$env:W402_LEAN_BIN"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve numerical, kernel and planner receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-sparse-bits-${{ github.run_id }}
+          path: |
+            replay/receipts
+            replay/kernel
+            replay/claim/planner-receipt.json
+            replay/claim/planner.stderr
+          retention-days: 30

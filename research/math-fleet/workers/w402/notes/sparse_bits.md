@@ -1,0 +1,9 @@
+# Selecting graph edges without repeated logarithms
+
+Lean 4.33.1 reduces ordinary natural multiplication, division, powers, bitwise intersection, and shifts directly in its kernel. Its logical definition of the natural logarithm base two divides by two repeatedly. For the bounded graph, each selected edge position is an integer from 0 to 209. The powers of two have period 210 modulo 211. An eight-bit lookup indexed by that residue recovers the exponent of any single selected bit.
+
+The proposed generic lemma for a guarded logarithm lookup agrees with the ordinary logarithm on every natural number. For selecting edges, the checker clears the least significant bit, then verifies that restoring the proposed bit reconstructs the old mask. This reconstruction makes the soundness statement independent of any graph size assumption. Each selected bit must be either the one checked at the current step or a bit in the smaller remaining mask.
+
+The table was checked against every one of 1,648,322 edge positions occurring in the original 71,134 graph rows. The sum of those positions is 110,502,695, the number of successive divisions by two needed to compute the old highest-bit positions if evaluated separately. This sum is an operation count for the literal recurrence. Actual kernel memoization and timing are measured separately using the same 64 graph masks and 1,491 selected edges.
+
+The native test also replays the latest protected checkpoint through the original repository planner and compares the complete output bytes. [Pinned kernel implementation](https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/kernel/type_checker.cpp) [Logical logarithm definition](https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Data/Nat/Log2.lean)
