@@ -15,7 +15,7 @@ def main(workspace):
     modules = [(donor / (name + ".lean"), "MathFleet/W114/" + name)
                for name in ("LocalRule", "OneStep", "WitnessDerives")]
     modules.extend((worker / (name + ".lean"), "MathFleet/W406/" + name)
-                   for name in ("Forced383", "ForcedPath"))
+                   for name in ("Forced383", "ForcedPath", "HorizonFreePrice"))
     commands = []
     report = {"scope": "Necessary prime successors of the original public finite-43 target",
               "source_commit": os.environ["GITHUB_SHA"], "run": os.environ["GITHUB_RUN_ID"],
@@ -36,10 +36,11 @@ def main(workspace):
         output = ".lake/build/lib/lean/" + module + ".olean"
         (formal / output).parent.mkdir(parents=True, exist_ok=True)
         run(["lake", "env", "lean", "-DautoImplicit=false", "-DwarningAsError=true", "-o", output, module + ".lean"])
-    theorems = ["MathFleet.W406.ForcedBoundary.witness127_forces383",
+    theorems = ["MathFleet.W406.ForcedPrice.horizonFree",
+                "MathFleet.W406.ForcedBoundary.witness127_forces383",
                 "MathFleet.W406.ForcedPath.state61_forces_three",
                 "MathFleet.W406.ForcedPath.registered43_forces383"]
-    audit = "import MathFleet.W406.ForcedPath\n" + "".join("#print axioms " + name + "\n" for name in theorems)
+    audit = "import MathFleet.W406.ForcedPath\nimport MathFleet.W406.HorizonFreePrice\n" + "".join("#print axioms " + name + "\n" for name in theorems)
     (formal / "AuditW406Forced383.lean").write_text(audit, encoding="utf-8")
     stdout = run(["lake", "env", "lean", "-DwarningAsError=true", "AuditW406Forced383.lean"])
     checked = {}

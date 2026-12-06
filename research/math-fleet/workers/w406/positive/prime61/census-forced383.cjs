@@ -26,14 +26,15 @@ function primality(limit) {
   };
 }
 
-function forced(state, limit, isPrime) {
+function forced(state, limit, isPrime, allPrices) {
   const {b,D,X} = state;
   const denominator = 6n * X.reduce((a,p) => a*BigInt(p), 1n);
   const gap = denominator - D;
   if (gap <= 0n) return {terminal: true};
   // Each factor's cost is at least 2/(H-1), and the strict price budget is less than gap/denominator.
   const minimumH = 2n + 2n * BigInt(X.length) * denominator / gap;
-  const H = Number(minimumH < BigInt(limit) ? minimumH : BigInt(limit));
+  // For q > H, any one resource consumed by q already costs at least 2/(H-1) > 2/(q-1).
+  const H = allPrices ? limit : Number(minimumH < BigInt(limit) ? minimumH : BigInt(limit));
   if (X.length > 18) throw new Error("State exceeds the finite subset representation");
   const size = 1 << X.length, rows = [];
   for (let mask = 0; mask < size; ++mask) {
@@ -93,7 +94,7 @@ function forced(state, limit, isPrime) {
           priceCutoff, mersenneCutoff, minimumE, certificate, edges};
 }
 
-function census(limit) {
+function census(limit, allPrices = false) {
   if (!Number.isSafeInteger(limit) || limit < 2 || limit > 1000000000) throw new Error("Supported horizon: 2 through 10^9");
   const isPrime = primality(limit), seen = new Set(), pending = [{...ROOT, arm: "root"}];
   const byLevel = {}, byFirstChild = {};
@@ -104,7 +105,7 @@ function census(limit) {
     seen.add(key);
     byLevel[st.level] = (byLevel[st.level] || 0) + 1;
     byFirstChild[st.arm] = (byFirstChild[st.arm] || 0) + 1;
-    const result = forced(st, limit, isPrime);
+    const result = forced(st, limit, isPrime, allPrices);
     if (st.arm === "root") rootCertificate = result;
     if (result.terminal) { ++terminal; continue; }
     if (BigInt(result.minimumH) > BigInt(limit)) ++clippedHorizons;
@@ -119,10 +120,11 @@ function census(limit) {
     }
   }
   return {scope: "Numerical universal lower bound for every witness of original W114 zeroRoot4927",
-          root:{...ROOT,D:ROOT.D.toString()}, maximumHorizon:limit, distinctStates:seen.size, forcedEdges, terminal,
+          root:{...ROOT,D:ROOT.D.toString()}, maximumHorizon:limit, priceMode:allPrices ? "horizon-independent" : "guaranteed horizon",
+          distinctStates:seen.size, forcedEdges, terminal,
           leavesWithoutFurtherProof,clippedHorizons,largestPrime,byLevel,byFirstChild,rootCertificate,
           formalStatus:"The 127-to-383 parent implication has separate Lean source; this descendant census is an exact integer computation."};
 }
 
 module.exports = {census};
-if (require.main === module) console.log(JSON.stringify(census(Number(process.argv[2] || 1000000000)), null, 2));
+if (require.main === module) console.log(JSON.stringify(census(Number(process.argv[2] || 1000000000), process.argv[3] === "all-prices"), null, 2));

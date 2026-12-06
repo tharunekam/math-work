@@ -13,3 +13,9 @@ At the root, seven cost floors give $H\ge3832$. If $z\le1117$, the disjoint sets
 The $10^9$ horizon yields **63,462 distinct required states**, including the root, 20,041 states reached through its 487 child, 43,419 through its 751 child, and the 1117 child itself. In 19,361 reached states the terminal disjunct already holds. The remaining original W114 boundary proof has its own compiler run.
 
 Run `node census-forced383.cjs 1000000000` from this directory. The companion JSON records every depth count and the complete first price certificate. These counts come from exact integer computation. The separate Lean file proves the implication from the prime-127 arm to the prime-383 state.
+
+## Using prices beyond the witness horizon
+
+For $q>H$, the floor on any one consumed resource already gives $2/(H-1)>2/(q-1)$. Thus every candidate prime $q\ge z$ with a consumed resource has the same charge lower bound, regardless of $H$. The separate Lean lemma in `HorizonFreePrice.lean` states this consequence for arbitrary states and every allowed exponent or factor subset.
+
+Running `node census-forced383.cjs 1000000000 all-prices` increases the rigorous numerical lower bound to **69,171 distinct states**. They comprise the root, 22,649 states reached through 487, 46,516 through 751, one through 1117 and four through the newly forced 1531 successor. The root cutoff follows already from the four disjoint singleton charges at 1531, 1663, 1951 and 5503. Their factor indices are 383, 13, 61 and 43. All four prime candidates must be covered for any cutoff no greater than 1531. The JSON keeps the exact set selected by the deterministic search, which can also include redundant charges.
