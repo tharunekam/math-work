@@ -5,10 +5,11 @@ import {joinRectangles} from "./guillotine_rectangle_subassemblies.mjs";
 import {subrectangles} from "./exchange_rectangular_subassemblies.mjs";
 
 export function windmillTargets(pool,targets,initial,options={}){
+ const stride=1+Math.max(0,...pool.flatMap(b=>[b.w,b.h]),...targets.flatMap(t=>[t.W,t.H]));
  const states=pool.map(b=>({...b,mask:BigInt("0x"+b.m)})),undirected=new Map(),dims=new Map(),byW=new Map(),byH=new Map(),out=new Map();
  function append(dic,k,val){let a=dic.get(k);if(!a)dic.set(k,a=[]);a.push(val);}
  for(let id=0;id<states.length;id++){const p=states[id];for(const [w,h] of p.w===p.h?[[p.w,p.h]]:[[p.w,p.h],[p.h,p.w]]){
-   let key=w*512+h,arr=dims.get(key);if(!arr){dims.set(key,arr=[]);append(byW,w,[w,h]);append(byH,h,[w,h]);}arr.push(id);}}
+   let key=w*stride+h,arr=dims.get(key);if(!arr){dims.set(key,arr=[]);append(byW,w,[w,h]);append(byH,h,[w,h]);}arr.push(id);}}
  const dominoes=options.tileKind==="domino";
  if(options.tileKind!=null&&!["domino","oblong"].includes(options.tileKind))throw Error("unsupported tile type");
  const correctShape=(k,w,h)=>Math.min(w,h)===k&&Math.max(w,h)===(dominoes?2*k:k+1);
@@ -18,10 +19,10 @@ export function windmillTargets(pool,targets,initial,options={}){
  for(const target of targets){
   const {W,H,allow}=target;const allowed=allow.map(m=>BigInt("0x"+m));let local=0;
   const subsetCache=new Map(),isAllowed=m=>{if(allowed.length===1)return !(m&~allowed[0]);let h=subsetCache.get(m);if(h===undefined){h=allowed.some(a=>!(m&~a));if(subsetCache.size<200000)subsetCache.set(m,h);}return h;};
-  for(const [wk,topList] of dims){let aw=Math.floor(wk/512),t=wk%512,left=H-t,wr=W-aw;if(left<2||wr<1)continue;
+  for(const [wk,topList] of dims){let aw=Math.floor(wk/stride),t=wk%stride,left=H-t,wr=W-aw;if(left<2||wr<1)continue;
    for(const [cw,lh] of byH.get(left)??[]){let gap=aw-cw;if(gap<1)continue;
     for(const [g,q] of byW.get(gap)??[]){let bh=left-q;if(bh<=0)continue;
-     const part=[[wk,aw,0,left],[wr*512+t+q,wr,aw,bh],[(W-cw)*512+bh,W-cw,cw,0],[cw*512+left,cw,0,0],[gap*512+q,gap,cw,bh]];
+     const part=[[wk,aw,0,left],[wr*stride+t+q,wr,aw,bh],[(W-cw)*stride+bh,W-cw,cw,0],[cw*stride+left,cw,0,0],[gap*stride+q,gap,cw,bh]];
      let row=part.map(p=>dims.get(p[0]));if(row.some(a=>!a))continue;shapes++;
      const ind=[0,1,2,3,4].sort((a,b)=>row[a].length-row[b].length),sel=[];
      function join(depth,used){
