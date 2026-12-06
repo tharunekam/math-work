@@ -102,6 +102,29 @@ jobs:
             results/packages.tsv
           if-no-files-found: error
           retention-days: 14
+      - name: Check the explicit finite removal bounds in the existing Lean installation
+        id: quantitative
+        continue-on-error: true
+        if: ${{ !cancelled() && hashFiles('results/registered/helper-receipt.json') != '' }}
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          git -C ../evidence checkout --detach "$GITHUB_SHA"
+          test "$(git -C ../evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I -X utf8 "../evidence/$HELPERS/quantitative/check_overlay.py" \
+            "../evidence/$HELPERS" ../results/quantitative "$GITHUB_SHA"
+      - name: Retain the explicit parameter sources and kernel audit bindings
+        id: quantitative_artifact
+        continue-on-error: true
+        if: ${{ always() && hashFiles('results/quantitative/overlay-manifest.json') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-explicit-removal-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/quantitative/overlay-manifest.json
+            results/quantitative/helper-receipt.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Compile all research modules and inspect their axioms
         id: original
         continue-on-error: true
@@ -203,26 +226,6 @@ jobs:
             results/packages.tsv
           if-no-files-found: error
           retention-days: 14
-      - name: Check the explicit finite removal bounds in the existing Lean installation
-        id: quantitative
-        if: ${{ !cancelled() && hashFiles('results/registered/helper-receipt.json') != '' }}
-        working-directory: formal
-        run: |
-          set -euo pipefail
-          git -C ../evidence checkout --detach "$GITHUB_SHA"
-          test "$(git -C ../evidence rev-parse HEAD)" = "$GITHUB_SHA"
-          python3 -I -X utf8 "../evidence/$HELPERS/quantitative/check_overlay.py" \
-            "../evidence/$HELPERS" ../results/quantitative "$GITHUB_SHA"
-      - name: Retain the explicit parameter sources and kernel audit bindings
-        if: ${{ always() && hashFiles('results/quantitative/overlay-manifest.json') != '' }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: w390-explicit-removal-${{ github.sha }}-${{ github.run_attempt }}
-          path: |
-            results/quantitative/overlay-manifest.json
-            results/quantitative/helper-receipt.json
-          if-no-files-found: error
-          retention-days: 14
       - name: Preserve the result for the triggering revision
-        if: always() && (steps.registered.outcome == 'failure' || steps.original.outcome == 'failure')
+        if: always() && (steps.registered.outcome == 'failure' || steps.original.outcome == 'failure' || steps.quantitative.outcome == 'failure' || steps.quantitative_artifact.outcome == 'failure')
         run: exit 1

@@ -19,7 +19,7 @@ def main():
     assert re.fullmatch(r"[0-9a-f]{40}", previous)
     root = os.environ["HELPERS"]
     branch = "refs/heads/research/math-fleet/w390"
-    paths = [root + "/helpers.json", root + "/check_batch.py", root + "/W390*.lean"]
+    paths = [root + "/helpers.json", root + "/check_batch.py", root + "/W390*.lean", root + "/quantitative"]
     until = time.monotonic() + 12 * 60
     current = previous
     while time.monotonic() < until:

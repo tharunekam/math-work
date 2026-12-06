@@ -1,5 +1,7 @@
 """Check changed Lean modules on a pinned runner, reusing only verified dependency chains."""
 import argparse
+import base64
+import gzip
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -18,6 +20,34 @@ def command(argv):
 
 def digest(source):
     return hashlib.sha256(source).hexdigest()
+
+
+def warm_overlay(source, result, revision):
+    """Run the isolated quantitative checker before the full warm repair."""
+    target = result / "quantitative"
+    script = source / "quantitative" / "check_overlay.py"
+    argv = [sys.executable, "-I", "-X", "utf8", str(script), str(source),
+            str(target), revision, "--formal", str(Path.cwd())]
+    names = ("overlay-manifest.json", "helper-receipt.json")
+    target.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        (target / name).unlink(missing_ok=True)
+    status = subprocess.run(argv).returncode
+    # The original runner uploads just its top-level helper-receipt.json. Keep
+    # exact output bytes there and print bounded chunks before costly checks.
+    record = {"revision": revision, "exit": status, "encoding": "gzip+base64", "files": {}}
+    for name in names:
+        path = target / name
+        if path.is_file():
+            raw = path.read_bytes()
+            record["files"][name] = {
+                "bytes": len(raw), "sha256": digest(raw),
+                "data": base64.b64encode(gzip.compress(raw, mtime=0)).decode("ascii"),
+            }
+    encoded = json.dumps(record, ensure_ascii=True, separators=(",", ":"))
+    for offset in range(0, len(encoded), 3000):
+        print(f"W390_OVERLAY {revision} {offset}/{len(encoded)} {encoded[offset:offset+3000]}", flush=True)
+    return record
 
 
 def clean_audit(names, result):
@@ -76,6 +106,15 @@ def main():
                    "files": {}, "stock_check": stock}
         (args.result / "helper-receipt.json").write_text(
             json.dumps(partial, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    overlay = None
+    if (warm_repair and os.environ.get("GITHUB_REPOSITORY") == "tharunekam/math-work"
+            and os.environ.get("GITHUB_ACTIONS") == "true"
+            and (args.source / "quantitative" / "check_overlay.py").is_file()):
+        try:
+            overlay = warm_overlay(args.source.resolve(), args.result.resolve(), args.revision)
+        except OSError as error:
+            overlay = {"revision": args.revision, "infrastructure_error": str(error)}
+            print(f"Quantitative overlay infrastructure error: {error}", flush=True)
     objects = Path("W390Objects").resolve()
     objects.mkdir(exist_ok=True)
     audits = Path("W390Audits").resolve()
@@ -174,6 +213,8 @@ raise SystemExit(subprocess.call(["lean", *sys.argv[1:]]))
               "platform": {"system": platform.system(), "machine": platform.machine()},
               "formal_conjectures": os.environ["FORMAL"], "mathlib": os.environ["MATHLIB"],
               "files": {f: records[f] for f in manifest}, "passed": all(v["passed"] for v in records.values())}
+    if overlay is not None:
+        report["quantitative_overlay"] = overlay
     if stock is not None:
         report["stock_check"] = stock
     (args.result / "helper-receipt.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
