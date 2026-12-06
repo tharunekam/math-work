@@ -5,11 +5,12 @@ namespace W13.CofactorMultipleOffsets
 theorem strict_predecessor (tau : ℕ → ℕ) (B p T C d : ℕ)
     (hd : 0 < d) (hdB : d < B) (hp : C < p)
     (hmul : tau (p * (B - d)) ≤ 2 * tau (B - d))
-    (hcap : 2 * tau (B - d) ≤ T + C * d) :
+    (hcap : 2 * tau (B - d) < T + (C + 1) * d) :
     p * (B - d) + tau (p * (B - d)) < p * B + T := by
   have hsplit : p * (B - d) + p * d = p * B := by
     rw [← Nat.mul_add, Nat.sub_add_cancel (Nat.le_of_lt hdB)]
-  have hlt : C * d < p * d := Nat.mul_lt_mul_of_pos_right hp hd
+  have hCp : C + 1 ≤ p := by omega
+  have hlt : (C + 1) * d ≤ p * d := Nat.mul_le_mul_right d hCp
   omega
 
 theorem no_successor_multiple (B p T d : ℕ)
