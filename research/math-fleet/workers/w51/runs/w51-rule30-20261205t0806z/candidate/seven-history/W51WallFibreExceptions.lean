@@ -10,10 +10,12 @@ namespace W51.WallFibreExceptions
 
 open W51.ForcedHalf W51.WallFullFibre W51.WallCascade W51.WallCascadePhysical
 
-def exceptions (q missing : Nat) : Nat → List Nat
-  | 0 => [0]
-  | m+1 => (exceptions q missing m).flatMap (fun h =>
+def bank (q missing high : Nat) : Nat → List Nat
+  | 0 => List.range high
+  | m+1 => (bank q missing high m).flatMap (fun h =>
       ((List.range q).erase missing).map (fun d => q*h+d))
+
+def exceptions (q missing m : Nat) := bank q missing 1 m
 
 private theorem flat_length (q : Nat) (xs : List Nat) (f : Nat → List Nat)
     (len : ∀ x, (f x).length=q) : (xs.flatMap f).length=xs.length*q := by
@@ -23,22 +25,29 @@ private theorem flat_length (q : Nat) (xs : List Nat) (f : Nat → List Nat)
     rw [List.flatMap_cons,List.length_append,len,ih,List.length_cons,Nat.add_mul,Nat.one_mul]
     omega
 
+theorem bank_length (q missing high m : Nat) (hm : missing<q) :
+    (bank q missing high m).length=high*(q-1)^m := by
+  induction m with
+  | zero => simp [bank]
+  | succ m ih =>
+    rw [bank,flat_length (q-1) _ _ (fun _ => by
+      rw [List.length_map,List.length_erase_of_mem (List.mem_range.mpr hm),List.length_range]),
+      ih,Nat.pow_succ,Nat.mul_assoc]
+
 theorem exception_length (q missing m : Nat) (hm : missing<q) :
     (exceptions q missing m).length=(q-1)^m := by
-  induction m with
-  | zero => rfl
-  | succ m ih =>
-    rw [exceptions,flat_length (q-1) _ _ (fun _ => by
-      rw [List.length_map,List.length_erase_of_mem (List.mem_range.mpr hm),List.length_range]),ih,Nat.pow_succ]
+  simpa only [exceptions,Nat.one_mul] using bank_length q missing 1 m hm
 
-private theorem alternative (q missed m n : Nat) (hq : 0<q) (bound : n<q^m) :
-    n∈exceptions q missed m ∨ ∃ i, i<m ∧ (n/q^i)%q=missed := by
+theorem alternative (q missed high m n : Nat) (hq : 0<q) (bound : n<high*q^m) :
+    n∈bank q missed high m ∨ ∃ i, i<m ∧ (n/q^i)%q=missed := by
   induction m generalizing n with
   | zero =>
-    have eq : n=0 := by change n<1 at bound; omega
-    exact Or.inl (by simp [exceptions,eq])
+    apply Or.inl
+    apply List.mem_range.mpr
+    simpa only [Nat.pow_zero,Nat.mul_one] using bound
   | succ m ih =>
-    have smaller : n/q<q^m := (Nat.div_lt_iff_lt_mul hq).mpr (by simpa only [Nat.pow_succ] using bound)
+    have smaller : n/q<high*q^m := (Nat.div_lt_iff_lt_mul hq).mpr (by
+      simpa only [Nat.pow_succ,Nat.mul_assoc] using bound)
     by_cases first : n%q=missed
     · exact Or.inr ⟨0,by omega,by simpa only [Nat.pow_zero,Nat.div_one] using first⟩
     · rcases ih (n/q) smaller with past|⟨i,hi,found⟩
@@ -83,14 +92,14 @@ theorem occurrence (k i n : Nat) (found : (n/(2^(5*k))^i)%(2^(5*k))=missing k) :
 /-- Outside an exponentially shrinking exceptional fraction, a finite
 physical predecessor implies every one of the 2^k different histories.
 The word of k forcing bits may be changed independently. -/
-theorem complete_or_listed {w X} (ex : Evolves w X) (k m n : Nat) (positive : 0<k)
-    (bound : n<(2^(5*k))^m) (last : ∀ j, X k j=n.testBit j)
+theorem complete_or_bank {w X} (ex : Evolves w X) (k high m n : Nat) (positive : 0<k)
+    (bound : n<high*(2^(5*k))^m) (last : ∀ j, X k j=n.testBit j)
     (finite : ∃ K, ∀ j, K≤j → X 0 j=false) :
-    n∈exceptions (2^(5*k)) (missing k) m ∨ ∀ v b : Nat → Bool,
+    n∈bank (2^(5*k)) (missing k) high m ∨ ∀ v b : Nat → Bool,
       let u := lift v b k (X k)
       (∃ K, ∀ j, K≤j → u j=false) ∧ simulate v u k=X k ∧
         ∀ i, i<k → simulate v u i 0=b i := by
-  rcases alternative (2^(5*k)) (missing k) m n (Nat.two_pow_pos _) bound with listed|⟨i,_,hit⟩
+  rcases alternative (2^(5*k)) (missing k) high m n (Nat.two_pow_pos _) bound with listed|⟨i,_,hit⟩
   · exact Or.inl listed
   · right
     intro v b
@@ -99,7 +108,18 @@ theorem complete_or_listed {w X} (ex : Evolves w X) (k m n : Nat) (positive : 0<
     have full := all_histories ex k ((5*k)*i) positive finite word v b
     exact ⟨full.1,full.2.1,full.2.2.1⟩
 
+theorem complete_or_listed {w X} (ex : Evolves w X) (k m n : Nat) (positive : 0<k)
+    (bound : n<(2^(5*k))^m) (last : ∀ j, X k j=n.testBit j)
+    (finite : ∃ K, ∀ j, K≤j → X 0 j=false) :
+    n∈exceptions (2^(5*k)) (missing k) m ∨ ∀ v b : Nat → Bool,
+      let u := lift v b k (X k)
+      (∃ K, ∀ j, K≤j → u j=false) ∧ simulate v u k=X k ∧
+        ∀ i, i<k → simulate v u i 0=b i := by
+  exact complete_or_bank ex k 1 m n positive (by simpa only [Nat.one_mul] using bound) last finite
+
+#print axioms bank_length
 #print axioms exception_length
+#print axioms complete_or_bank
 #print axioms missing_bound
 #print axioms occurrence
 #print axioms complete_or_listed

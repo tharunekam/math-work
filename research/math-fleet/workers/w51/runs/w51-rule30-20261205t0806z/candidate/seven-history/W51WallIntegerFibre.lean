@@ -61,17 +61,17 @@ private theorem from_bits (w : Nat → Bool) (u : Nat → Bool) (z : Nat)
 /-- A single represented output outside the exceptional dictionary
 has every one of its 2^k packed codes, with exactly the original
 input width M. -/
-theorem all_codes (w : Nat → Bool) (M k m x : Nat) (positive : 0<k)
-    (width : M+k=5*k*m) (hx : x<2^M)
-    (outside : rows w x k∉exceptions (2^(5*k)) (missing k) m) (a : Nat) (ha : a<2^k) :
+theorem all_codes_bank (w : Nat → Bool) (M k m r x : Nat) (positive : 0<k)
+    (width : M+k=r+5*k*m) (hx : x<2^M)
+    (outside : rows w x k∉bank (2^(5*k)) (missing k) (2^r) m) (a : Nat) (ha : a<2^k) :
     ∃ z, z<2^M ∧ label w k z=(rows w x k,a) := by
   let X := cells w x
   have ex := physical w x
   have bx : Bounded (X 0) M := bits_bounded x M hx
-  have bn : rows w x k<(2^(5*k))^m := by
-    rw [← Nat.pow_mul,← width]
+  have bn : rows w x k<2^r*(2^(5*k))^m := by
+    rw [← Nat.pow_mul,← Nat.pow_add,← width]
     exact output_bound w M k x hx
-  have good := complete_or_listed ex k m (rows w x k) positive bn (fun _ => rfl) ⟨M,bx⟩
+  have good := complete_or_bank ex k (2^r) m (rows w x k) positive bn (fun _ => rfl) ⟨M,bx⟩
   have full := (good.resolve_left outside) w a.testBit
   let u := lift w a.testBit k (X k)
   have ey := simulate_evolves w u
@@ -94,8 +94,15 @@ theorem all_codes (w : Nat → Bool) (M k m x : Nat) (positive : 0<k)
     · rw [history,packed_value _ _ _ _ inside,Nat.zero_add,trajectory,full.2.2 i inside]
     · rw [bits_bounded _ k (history_bound _ _ _) i (by omega),bits_bounded a k ha i (by omega)]
 
+theorem all_codes (w : Nat → Bool) (M k m x : Nat) (positive : 0<k)
+    (width : M+k=5*k*m) (hx : x<2^M)
+    (outside : rows w x k∉exceptions (2^(5*k)) (missing k) m) (a : Nat) (ha : a<2^k) :
+    ∃ z, z<2^M ∧ label w k z=(rows w x k,a) := by
+  exact all_codes_bank w M k m 0 x positive (by simpa only [Nat.zero_add] using width) hx outside a ha
+
 #print axioms history_bound
 #print axioms output_bound
 #print axioms label_injective
+#print axioms all_codes_bank
 #print axioms all_codes
 end W51.WallIntegerFibre
