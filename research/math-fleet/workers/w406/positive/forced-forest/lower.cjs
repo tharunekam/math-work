@@ -1,14 +1,5 @@
 "use strict";
-function lowerForest(reader,math,cap,emit=()=>{},external=null,packing=null) {
- const s={cap:typeof cap==="bigint"?String(cap):cap,reference_depth:0,visited:0,reachable:0,priced:0,terminal:0,forced_edges:0,certificates:0,all_successors_forced:0,max_depth:0,depth:{}};
- const limit=external?0:Math.floor(Math.sqrt(cap)),sieve=new Uint8Array(limit+1),small=[],tested=new Map();
- for(let n=2;n<=limit;n++){if(sieve[n])continue;small.push(n);for(let j=n*n;j<=limit;j+=n)sieve[j]=1}
- function prime(q){
-   if(q<2n||q>BigInt(cap))return false;if(external){if(!tested.has(q))tested.set(q,external(q));return tested.get(q)}const n=Number(q);
-   if(tested.has(n))return tested.get(n);let value=true;
-   for(const p of small){if(p*p>n)break;if(n%p===0){value=false;break}}
-   tested.set(n,value);return value;
- }
+function makeCutoffChecker(math, prime, cap, packing) {
  const S=1n<<100n;const mers=[7,13,17,19,31,61,89].map(e=>[e,(1n<<BigInt(e))-1n]);
  for(const [_,q]of mers)if(q<=BigInt(cap)&&!prime(q))throw Error('Nonprime exponent obstruction');
  function certify(st,q,rows){
@@ -45,6 +36,19 @@ function lowerForest(reader,math,cap,emit=()=>{},external=null,packing=null) {
    }
    return {q:String(q),mersenne:m?.[0]??null,margin:String(left-right),charges:picked.map(x=>({q:String(x.q),k:x.k,j:x.j,U:x.U.map(String)}))};
  }
+ return certify;
+}
+function lowerForest(reader,math,cap,emit=()=>{},external=null,packing=null) {
+ const s={cap:typeof cap==="bigint"?String(cap):cap,reference_depth:0,visited:0,reachable:0,priced:0,terminal:0,forced_edges:0,certificates:0,all_successors_forced:0,max_depth:0,depth:{}};
+ const limit=external?0:Math.floor(Math.sqrt(cap)),sieve=new Uint8Array(limit+1),small=[],tested=new Map();
+ for(let n=2;n<=limit;n++){if(sieve[n])continue;small.push(n);for(let j=n*n;j<=limit;j+=n)sieve[j]=1}
+ function prime(q){
+   if(q<2n||q>BigInt(cap))return false;if(external){if(!tested.has(q))tested.set(q,external(q));return tested.get(q)}const n=Number(q);
+   if(tested.has(n))return tested.get(n);let value=true;
+   for(const p of small){if(p*p>n)break;if(n%p===0){value=false;break}}
+   tested.set(n,value);return value;
+ }
+ const certify=makeCutoffChecker(math,prime,cap,packing);
  const root={level:45,b:47,c:1,D:"268435456",X:[13,19,31,43,47]},stack=[[root,null,true]];
  let args;reader.observe=(_,__,a)=>{args=a};
  while(stack.length){
@@ -65,4 +69,4 @@ function lowerForest(reader,math,cap,emit=()=>{},external=null,packing=null) {
  if(s.visited!==369516||s.reachable!==s.forced_edges+1)throw Error('Incomplete reference forest or dependent closure');
  s.trial_primality_values=tested.size;return s;
 }
-module.exports={lowerForest};
+module.exports={lowerForest,makeCutoffChecker};
