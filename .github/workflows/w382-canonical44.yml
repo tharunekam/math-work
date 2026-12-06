@@ -1,0 +1,72 @@
+name: Audit the unconditional one-based 44-point bound in pinned Formal Conjectures
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-canonical44.yml'
+      - 'research/math-fleet/workers/w382/joins/Bounds90Finset44.lean'
+      - 'research/math-fleet/workers/w382/joins/canonical44.py'
+      - 'research/math-fleet/workers/w382/joins/canonical44-inputs.json'
+permissions:
+  contents: read
+  actions: read
+env:
+  ORIGINAL: prior/research/math-fleet/workers/w128
+  SCRIPTS: current/research/math-fleet/workers/w382/extrema
+  FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+jobs:
+  interval:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/joins
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Restore and authenticate all original components of the unconditional theorem
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 current/research/math-fleet/workers/w382/joins/canonical44.py restore build "$ORIGINAL"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - name: Restore the upstream environment and build the canonical progression predicate
+        run: |
+          set -euo pipefail
+          test "$(git -C formal rev-parse HEAD)" = "$FC"
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          cd formal
+          lake exe cache get > ../build/mathlib-cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../build/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../build/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean | tee ../build/formal-build.log
+      - name: Recompile the original 44 bound and transfer it to the exact one-based finite set predicate
+        run: |
+          set -euo pipefail
+          script="$PWD/current/research/math-fleet/workers/w382/joins/canonical44.py"
+          build="$PWD/build"
+          original="$PWD/$ORIGINAL"
+          cd formal
+          lake env python3 -I "$script" canonical "$build" "$original"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: canonical-interval90-le44-${{ github.sha }}
+          path: |
+            build/canonical44*.json
+            build/Combined44.lean
+            build/Bounds90Finset44.*
+            build/AuditCanonical44.lean
+            build/*.log
+            build/packages.tsv
+          retention-days: 30
