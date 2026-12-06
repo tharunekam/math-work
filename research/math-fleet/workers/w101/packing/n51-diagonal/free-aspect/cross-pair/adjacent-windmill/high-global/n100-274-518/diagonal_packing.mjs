@@ -2,10 +2,13 @@
  * diagonal start count, the uncovered cells of that diagonal determine
  * all lower-left positions, while orientations and labels remain free.
  * The four signed events maintain the exact coverage of future diagonals. */
-function diagonalPacking(side,source,{nodeLimit=50000,first=0,last=Infinity,hints=[],fixed=[]}={}) {
+function diagonalPacking(side,source,{nodeLimit=50000,first=0,last=Infinity,hints=[],fixed=[],gapFactory=null}={}) {
  const boxes=source.map(([id,w,h])=>({id,w,h,area:w*h})).sort((a,b)=>b.area-a.area||a.id-b.id);
  if(boxes.reduce((s,r)=>s+r.area,0)!==side*side||boxes.some(r=>r.w<1||r.h<1||r.w>side||r.h>side))throw Error('Invalid board');
  const end=2*side,need=new Int16Array(end+1),placed=[],used=boxes.map(()=>false);
+ const gap=gapFactory?gapFactory(side,boxes):null;
+ const tileBits=boxes.map((_,i)=>1n<<BigInt(i));
+ let unusedMask=(1n<<BigInt(boxes.length))-1n, gapRejected=0;
  need[0]=1;need[side]=-2;need[end]=1;
  const startMoment=2*side**3-boxes.reduce((s,r)=>s+r.area*(r.w+r.h),0);
  let nodes=0,geometryRejects=0,eventRejects=0,ordinal=0,capped=false,solution=null,areaBest=0,closest=[];
@@ -29,9 +32,9 @@ function diagonalPacking(side,source,{nodeLimit=50000,first=0,last=Infinity,hint
    if(!opts.length){geometryRejects++;return false;}
    if(hints.length)opts.sort((a,b)=>Number(hints.some(p=>p[0]===boxes[b[0]].id&&p[1]===x&&p[2]===y&&p[3]===b[1]))-Number(hints.some(p=>p[0]===boxes[a[0]].id&&p[1]===x&&p[2]===y&&p[3]===a[1])));
    for(const [i,w,h]of opts){if(placed.length===fixed.length){const rank=ordinal++;if(rank<first)continue;if(rank>=last)break;}
-     const r=boxes[i];used[i]=true;placed.push([r.id,x,y,w,h]);update(r,t,1);
+     const r=boxes[i];used[i]=true;unusedMask^=tileBits[i];placed.push([r.id,x,y,w,h]);update(r,t,1);
      if(assign(t,xs,pidx+1,left-1,area-r.area,moment-2*r.area*t))return true;
-     update(r,t,-1);placed.pop();used[i]=false;if(capped)return false;
+     update(r,t,-1);placed.pop();used[i]=false;unusedMask^=tileBits[i];if(capped)return false;
    }return false;
  }
  function sweep(t,left,area,moment) {
@@ -40,6 +43,7 @@ function diagonalPacking(side,source,{nodeLimit=50000,first=0,last=Infinity,hint
    while(t<=end&&!need[t])t++;if(t>end){if(left===0){solution=placed.map(p=>p.slice());return true;}return false;}
    if(!left||need[t]<0||need[t]>left||moment<2*area*t){eventRejects++;return false;}
    let pos=0;for(let j=t;j<=end;j++)if(need[j]>0)pos+=need[j];if(pos>2*left){eventRejects++;return false;}
+   if(gap&&!gap(unusedMask,placed)){gapRejected++;return false;}
    const cells=openCells(t);if(cells.length!==need[t])throw Error('Inconsistent second difference');
    return assign(t,cells,0,left,area,moment);
  }
@@ -49,10 +53,10 @@ function diagonalPacking(side,source,{nodeLimit=50000,first=0,last=Infinity,hint
    if(!r||used[index]||!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||
      !((r.w===w&&r.h===h)||(r.w===h&&r.h===w))||!fit(x,y,w,h))
      throw Error('Invalid prescribed rectangle placement');
-   placed.push(p.slice());used[index]=true;update(r,x+y,1);
+   placed.push(p.slice());used[index]=true;unusedMask^=tileBits[index];update(r,x+y,1);
    initialArea-=r.area;initialMoment-=2*r.area*(x+y);
  }
  sweep(0,boxes.length-fixed.length,initialArea,initialMoment);
- return {fixed:fixed.length,status:solution?'witness':capped?'partial':'exhausted-range',nodes,geometryRejects,eventRejects,first,last:Number.isFinite(last)?last:null,next:ordinal-(capped||solution?1:0),areaBest,closest,solution};
+ return {fixed:fixed.length,status:solution?'witness':capped?'partial':'exhausted-range',nodes,geometryRejects,eventRejects,gapRejected,first,last:Number.isFinite(last)?last:null,next:ordinal-(capped||solution?1:0),areaBest,closest,solution};
 }
 export {diagonalPacking};
