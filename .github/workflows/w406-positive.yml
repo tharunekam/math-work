@@ -1542,7 +1542,7 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 160
     concurrency:
-      group: math-fleet-w406-early-stock-native-path
+      group: ${{ contains(github.event.head_commit.message, '[merged-rule]') && 'math-fleet-w406-merged-successor-rule' || 'math-fleet-w406-early-stock-native-path' }}
       cancel-in-progress: ${{ contains(github.event.head_commit.message, '[finite-product]') }}
     env:
       BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
@@ -1550,6 +1550,7 @@ jobs:
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       WORKER: research/math-fleet/workers/w406/positive/fallback
       PYTHONUTF8: '1'
+      MERGED_RULE: ${{ contains(github.event.head_commit.message, '[merged-rule]') && 'yes' || 'no' }}
       SHORT_SIBLINGS: ${{ contains(github.event.head_commit.message, '[short-siblings]') && 'yes' || 'no' }}
     steps:
       - name: Give a started original finite-43 check precedence
@@ -1559,6 +1560,23 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$MERGED_RULE" == yes ]]; then
+            current="repos/$GITHUB_REPOSITORY/contents/$WORKER/verification/47618203174-1-0.json?ref=research/math-fleet/w406"
+            if gh api "$current" > product-receipt.json 2> product-status.txt; then
+              verdict="$(jq -r '.content|@base64d|fromjson|.verdict.verdict' product-receipt.json)"
+              if [[ "$verdict" == accepted ]]; then
+                echo 'The explicit product has an accepted stock receipt.'
+                echo 'proceed=false' >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            elif ! grep -q '404' product-status.txt; then
+              cat product-status.txt >&2
+              exit 1
+            fi
+            echo 'Check the independent finite-43 reduction using the merged parent rule.'
+            echo 'proceed=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [[ "$SHORT_SIBLINGS" == yes ]]; then
             echo 'Check only the two short direct proofs on this input.'
             echo 'proceed=true' >> "$GITHUB_OUTPUT"

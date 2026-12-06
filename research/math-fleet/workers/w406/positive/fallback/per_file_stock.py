@@ -44,6 +44,15 @@ def publish(relative, payload):
         time.sleep(2 ** attempt)
 
 
+def plan():
+    root = FILES[0]
+    if os.environ.get("MERGED_RULE") == "yes":
+        return [root], [root], {root: "canonical-rule/" + root}, {root: "03028ad6c242307fcda2187f1d7daf46ef80f05f"}
+    if os.environ.get("SHORT_SIBLINGS") == "yes":
+        return [root, *SHORT], list(SHORT), SHORT, EXPECTED
+    return FILES, FILES, SHORT, EXPECTED
+
+
 def check(workspace):
     results = workspace / "results"
     canonical = workspace / "canonical"
@@ -53,13 +62,12 @@ def check(workspace):
     env.pop("GH_TOKEN", None)
     env.pop("GITHUB_TOKEN", None)
     outcomes = []
-    short_only = os.environ.get("SHORT_SIBLINGS") == "yes"
-    selected = set(SHORT) if short_only else set(FILES)
+    staged, selected, sources, blobs = plan()
     for index, name in enumerate(FILES):
         if name not in selected:
             continue
-        pinned_blob = EXPECTED[name]
-        if git(source, "rev-parse", "HEAD:" + worker + "/" + SHORT.get(name, name)) != pinned_blob:
+        pinned_blob = blobs[name]
+        if git(source, "rev-parse", "HEAD:" + worker + "/" + sources.get(name, name)) != pinned_blob:
             raise ValueError("worker source changed for " + name)
         if git(canonical, "rev-parse", "HEAD:" + name) != pinned_blob:
             raise ValueError("staged source changed for " + name)
@@ -82,7 +90,7 @@ def check(workspace):
                    "clean_tree": git(canonical, "rev-parse", "HEAD^{tree}"),
                    "clean_diff": git(canonical, "diff", "--name-status", "HEAD^", "HEAD"),
                    "ancestors": (results / "ancestor-blobs.txt").read_text().splitlines(),
-                   "candidate_files": {n: EXPECTED[n] for n in FILES if n in selected or n == FILES[0]}, "run_id": int(os.environ["GITHUB_RUN_ID"]),
+                   "candidate_files": {n: blobs[n] for n in staged}, "run_id": int(os.environ["GITHUB_RUN_ID"]),
                    "job": os.environ["GITHUB_JOB"], "runner_os": os.environ["RUNNER_OS"],
                    "compiler": (results / "lean-version.txt").read_text(encoding="utf-8-sig").strip(),
                    "lean_archive_sha256": (results / "lean-archive.sha256").read_text(encoding="utf-8-sig").strip(),
@@ -103,8 +111,8 @@ def check(workspace):
 if __name__ == "__main__":
     root = Path(sys.argv[2]).resolve()
     if sys.argv[1] == "stage":
-        staged = [FILES[0], *SHORT] if os.environ.get("SHORT_SIBLINGS") == "yes" else FILES
-        stage(root, SHORT, staged)
+        staged, _, sources, _ = plan()
+        stage(root, sources, staged)
     elif sys.argv[1] == "check":
         sys.exit(check(root))
     else:
