@@ -12,124 +12,8 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Check the three diagnosed source repairs from run 47571383466 with all unchanged downstream dependencies, the strict warning setting and actual axiom exports.",
+  "purpose": "Check the repaired finite bichromatic order bound and derive sharp imbalance and minority-run penalties. Source closure is limited to these three modules.",
   "helpers": [
-    {
-      "module": "FleetHelpers.OrderedTripleCount",
-      "git_blob": "0f93d96a09053e7ec75510b7c47d21096e3a2893",
-      "exports": [
-        "FleetHelpers.OrderedTripleCount.bound"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteSix",
-      "git_blob": "5029a1a3bea485acd68b1b128881a86a62c538e6",
-      "exports": [
-        "FleetHelpers.WeakBipartiteSix.six"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteScalar",
-      "git_blob": "cec7b690addd0ebf1cbc6037e443df603b1eb9bf",
-      "exports": [
-        "FleetHelpers.WeakBipartiteScalar.bound"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteSampling",
-      "git_blob": "00bbcdf822c26c0b707bce0c0312e0033735dfb4",
-      "exports": [
-        "FleetHelpers.WeakBipartiteSampling.upper"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteOrdinary",
-      "git_blob": "ee3cffa870c2d27f528b95f5bf13fe7f389aec0a",
-      "exports": [
-        "FleetHelpers.WeakBipartiteOrdinary.count_bound",
-        "FleetHelpers.WeakBipartiteOrdinary.normalized"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteRegistered",
-      "git_blob": "27333033d2081224eed9afcaa8520bee4a355d03",
-      "exports": [
-        "FleetHelpers.WeakBipartiteRegistered.upper",
-        "FleetHelpers.WeakBipartiteRegistered.mixed_bound",
-        "FleetHelpers.WeakBipartiteRegistered.monochromatic_gap"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteQuadratic",
-      "git_blob": "6e3bdb64fbc1d7b2ffda9e59ad4a2975eb780ff0",
-      "exports": [
-        "FleetHelpers.WeakBipartiteQuadratic.copositive",
-        "FleetHelpers.WeakBipartiteQuadratic.envelope",
-        "FleetHelpers.WeakBipartiteQuadratic.mass"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteMasks",
-      "git_blob": "dd19917c81052d4b7e903ecd144b50900d3cbf79",
-      "exports": [
-        "FleetHelpers.WeakBipartiteMasks.expected_cap",
-        "FleetHelpers.WeakBipartiteMasks.expected_size"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteSeventeen",
-      "git_blob": "7f3ad16c4f997454d922833ff7de55b6764e371f",
-      "exports": [
-        "FleetHelpers.WeakBipartiteSeventeen.upper"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteFinal",
-      "git_blob": "76228a49f3b2f98cad736430884b5654d9e7e346",
-      "exports": [
-        "FleetHelpers.WeakBipartiteFinal.upper",
-        "FleetHelpers.WeakBipartiteFinal.mixed_bound",
-        "FleetHelpers.WeakBipartiteFinal.monochromatic_gap"
-      ]
-    },
-    {
-      "module": "FleetHelpers.SubsetSampling",
-      "git_blob": "56459ddda61a7a1c5aaeb0f9803d055b0d625f14",
-      "exports": [
-        "FleetHelpers.SubsetSampling.incidence",
-        "FleetHelpers.SubsetSampling.local_cap",
-        "FleetHelpers.SubsetSampling.count",
-        "FleetHelpers.SubsetSampling.normalize"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteTradeoff",
-      "git_blob": "f46f7c7381e281b147fe8c1a9e9c6075d192f57a",
-      "exports": [
-        "FleetHelpers.WeakBipartiteTradeoff.averaged",
-        "FleetHelpers.WeakBipartiteTradeoff.parabolas",
-        "FleetHelpers.WeakBipartiteTradeoff.profile_mono",
-        "FleetHelpers.WeakBipartiteTradeoff.rational_upper"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteRadical",
-      "git_blob": "caa03d942075d8c11ebd129018a85638eb2d82ce",
-      "exports": [
-        "FleetHelpers.WeakBipartiteRadical.tangent",
-        "FleetHelpers.WeakBipartiteRadical.balanced_scalar",
-        "FleetHelpers.WeakBipartiteRadical.upper"
-      ]
-    },
-    {
-      "module": "FleetHelpers.WeakBipartiteRadicalFinite",
-      "git_blob": "df6a12afc02c2c85f6078fd38c07db044c19619e",
-      "exports": [
-        "FleetHelpers.WeakBipartiteRadicalFinite.upper",
-        "FleetHelpers.WeakBipartiteRadicalFinite.mixed_bound",
-        "FleetHelpers.WeakBipartiteRadicalFinite.monochromatic_gap"
-      ]
-    },
     {
       "module": "FleetHelpers.BichromaticOrder",
       "git_blob": "66d4c249d906cbc11b9e8f9863c7a499e944d563",
@@ -141,37 +25,23 @@
       ]
     },
     {
-      "module": "FleetHelpers.BichromaticInterleaving",
-      "git_blob": "e1c3369e80376b090d57cacaef49c4ebe83bff4b",
+      "module": "FleetHelpers.BichromaticImbalance",
+      "git_blob": "76fe4e8a7789e5093d1c91ffe376a04b9bda885e",
       "exports": [
-        "FleetHelpers.BichromaticInterleaving.free",
-        "FleetHelpers.BichromaticInterleaving.local_identity",
-        "FleetHelpers.BichromaticInterleaving.mass_exact",
-        "FleetHelpers.BichromaticInterleaving.balanced_density"
+        "FleetHelpers.BichromaticImbalance.cubeMass_nonneg",
+        "FleetHelpers.BichromaticImbalance.signed_budget",
+        "FleetHelpers.BichromaticImbalance.score_gap",
+        "FleetHelpers.BichromaticImbalance.sharp_family"
       ]
     },
     {
-      "module": "FleetHelpers.UniformDeletionEquality",
-      "git_blob": "0a78caba65a9f07e7df83040765a58c0d512da2a",
+      "module": "FleetHelpers.BichromaticRunExtremum",
+      "git_blob": "e8ec53eb47bc487834734c0d459ea18221e45ee5",
       "exports": [
-        "FleetHelpers.UniformDeletionEquality.score_bound",
-        "FleetHelpers.UniformDeletionEquality.fifteen_equality",
-        "FleetHelpers.UniformDeletionEquality.fifteen_below",
-        "FleetHelpers.UniformDeletionEquality.sixteen_residual"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Score760Profile",
-      "git_blob": "f00107ed05a48d15559a6012b7a23bcb6493dc69",
-      "exports": [
-        "FleetHelpers.Score760Profile.fork_tangent",
-        "FleetHelpers.Score760Profile.fourteen_budget",
-        "FleetHelpers.Score760Profile.vertex_type",
-        "FleetHelpers.Score760Profile.blank_or_cover",
-        "FleetHelpers.Score760Profile.four_cover",
-        "FleetHelpers.Score760Profile.six_required_high_incidences",
-        "FleetHelpers.Score760Profile.missing_one",
-        "FleetHelpers.Score760Profile.tight_pair"
+        "FleetHelpers.BichromaticRunExtremum.right_cube",
+        "FleetHelpers.BichromaticRunExtremum.upper",
+        "FleetHelpers.BichromaticRunExtremum.optimal_parameters",
+        "FleetHelpers.BichromaticRunExtremum.attained"
       ]
     }
   ]
