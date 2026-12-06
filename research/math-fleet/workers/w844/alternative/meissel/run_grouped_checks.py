@@ -42,10 +42,16 @@ def acquire(ledger):
     for run, route in ROUTES.items():
         if ledger != (not route["modules"]):
             continue
-        taken, record = take_if_queued(run, route)
-        states[run] = {"taken": taken, "readback": record}
-        if taken:
-            modules.update(route["modules"])
+        try:
+            taken, record = take_if_queued(run, route)
+        except (OSError, ValueError, subprocess.CalledProcessError, RuntimeError) as exc:
+            states[run] = {"taken": False, "error": str(exc)}
+        else:
+            states[run] = {"taken": taken, "readback": record}
+            if taken:
+                modules.update(route["modules"])
+        journal = "ledger" if ledger else "modules"
+        (RESULT / ("takeover-progress-" + journal + ".json")).write_text(json.dumps(states, indent=2))
     receipt = {"predecessors": states, "modules": [m for m in ORDER if m in modules]}
     name = "ledger" if ledger else "modules"
     (RESULT / ("takeover-" + name + ".json")).write_text(json.dumps(receipt, indent=2))
