@@ -183,6 +183,17 @@ jobs:
           python3 -I "$code/upper/93/check93.py" "$PWD" "$root/results" link
           grep -F "'Green17Upper.Ends93.twenty_eight_in_93' depends on axioms:" "$root/results/Upper93.log"
           grep -F "'Green17Dyadic.h4_iff_range_21_to_83' depends on axioms:" "$root/results/Canonical83.log"
+          python3 -I "$code/lower69/parity24/assemble24.py" "$code" "$PWD" "$root/results"
+          cp "$code"/lower69/parity24/Canonical24.lean .
+          cp "$code"/upper/93/Final24To83.lean .
+          for m in Final24 Canonical24 Final24To83; do
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" 2>&1 | tee "$root/results/$m.log"
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log"; then exit 1; fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/module-checksums.txt"
+            cp "$m.lean" "$m.olean" "$root/results/"
+          done
+
+          grep -F "'Green17Dyadic.h4_iff_range_24_to_83' depends on axioms:" "$root/results/Final24To83.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

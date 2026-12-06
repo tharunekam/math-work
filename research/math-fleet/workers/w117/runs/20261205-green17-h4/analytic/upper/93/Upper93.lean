@@ -2,6 +2,7 @@ import Ends93Cover
 import Ends93Numbers
 import Final84
 
+/-! Join both physical 93-cell search problems with the saturation argument. -/
 namespace Green17Upper.Ends93
 
 theorem twenty_eight_in_93 : Segments.WindowBound 93 28 :=

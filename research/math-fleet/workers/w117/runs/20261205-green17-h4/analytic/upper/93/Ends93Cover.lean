@@ -26,6 +26,7 @@ theorem reverse93_tally (f : Nat → Bool) (i n : Nat) (inside : i+n ≤ 93) :
     simp [tally,Nat.add_comm]
 
 
+set_option maxHeartbeats 0 in
 theorem upper_of_two (short : Short46) (old : WindowBound 92 28)
     (a16 : halves 16 13=false) (a15 : halves 15 14=false) : WindowBound 93 28 := by
   intro f hf
@@ -64,11 +65,9 @@ theorem upper_of_two (short : Short46) (old : WindowBound 92 28)
     have R := small 47 (by decide)
     by_cases bigger : 16≤tally g 0 46
     · have good := forced_complete g free 16 13 first last bigger (by omega)
-      rw [a16] at good
-      contradiction
+      exact Bool.noConfusion (a16.symm.trans good)
     · have good := forced_complete g free 15 14 first last (by omega) (by omega)
-      rw [a15] at good
-      contradiction
+      exact Bool.noConfusion (a15.symm.trans good)
   by_cases order : tally f 47 46≤tally f 0 46
   · exact oriented f hf order
   · have left : tally (rev93 f) 0 46=tally f 47 46 := reverse93_tally f 0 46 (by decide)
