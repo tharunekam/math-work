@@ -1,0 +1,50 @@
+name: W47 exact four large Proth rectangles
+on:
+  push:
+    branches: [verification/w47-proth-rectangles]
+    paths: ['.github/workflows/w47-proth-rectangles.yml']
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 91dfab54811f26c25b604b0a0bd70dd7de46342b
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned toolchain and exact Mathlib imports
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake env lean --version
+          lake exe cache get Mathlib.NumberTheory.Fermat Mathlib.Data.Nat.Fib.Basic
+      - name: Check the general implication and all four numeric modules
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/hard-rectangle-proth/lean/"
+          out="$RUNNER_TEMP/rectangle_modules"
+          mkdir -p "$out"
+          cp "$src"/*.lean "$out/"
+          export LEAN_PATH="$out:$(lake env printenv LEAN_PATH | tr ':' '\n' | while IFS= read -r x; do realpath -m "$x"; done | paste -sd: -)"
+          cd "$out"
+          echo 'source=91dfab54811f26c25b604b0a0bd70dd7de46342b'
+          for f in RectangleArithmetic RectangleProof C0 C1 C2 C3 ExactRectangles; do
+            echo "BEGIN $f"
+            lean -j1 -DautoImplicit=false -o "$f.olean" "$f.lean" | tee "$f.log"
+            test -s "$f.olean"
+            if grep -E 'warning:|sorryAx|declaration uses .sorry.' "$f.log"; then exit 12; fi
+          done
+          echo 'checker_exit=0'
