@@ -24,6 +24,8 @@ def check(a, b):
     k = max_overlap(a, b)
     missing = sum(abs(x - y) not in allowed for x, y in combinations(b, 2))
     assert missing >= (m - k) * (k - 2), (a, b, k, missing)
+    if k < m:
+        assert missing >= m - 3
     if 8 * missing <= (m - 2) ** 2:
         defect = m - k
         assert 2 * defect <= m - 2
