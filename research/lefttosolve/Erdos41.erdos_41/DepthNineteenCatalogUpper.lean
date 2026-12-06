@@ -5,7 +5,7 @@ public import SortedTripleMask
 @[expose] public section
 namespace Erdos41.DepthNineteenCatalogUpper
 
-def row : List Nat := [0,3,18,26,43,107,161,263,496,619,883,1635,1800,2531,3075,3624,4317,5543,6330]
+def row : List Nat := [0,3,18,26,43,107,161,263,653,904,995,1586,2022,2378,3181,3578,4419,5048,6202]
 
 theorem row_b3 : PrefixTransplant.B3 (fun x => x∈row) :=
   SortedTripleMask.b3_of_pass row (by decide +kernel)
@@ -13,8 +13,8 @@ theorem row_b3 : PrefixTransplant.B3 (fun x => x∈row) :=
 theorem increasing : row.Pairwise (· < ·) ∧ row.length=19 := by decide
 
 theorem price : row.zipIdx.all (fun p =>
-    decide (5832*p.1 ≤ 5543*(p.2+1)^3)) = true ∧
-    row[17]? = some 5543 ∧ 5832*5543 = 5543*(18:Nat)^3 := by decide
+    decide (3375*p.1 ≤ 3181*(p.2+1)^3)) = true ∧
+    row[14]? = some 3181 ∧ 3375*3181 = 3181*(15:Nat)^3 := by decide
 
 end Erdos41.DepthNineteenCatalogUpper
 #print axioms Erdos41.DepthNineteenCatalogUpper.row_b3
