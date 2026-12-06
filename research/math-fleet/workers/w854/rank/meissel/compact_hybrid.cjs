@@ -18,7 +18,16 @@ function packHybrid(source, wide) {
   }
   add("sieve", strip(prior)+"\n\nend ForwardRanks854.Table");
   for(const name of ["SmallWheel","W854ShortPeriod","W854MeisselBridge","IndexedPairs"]) add(name,source[name]);
-  let table=source.IndexedTable;
+  // Normalize declaration-scoped limits before regrouping the indexed proofs.
+  function normalizeIndexedLimits(contents) {
+    const scoped = "set_option maxRecDepth 100000 in\nset_option maxHeartbeats 6000000 in\n";
+    const groupHeader = "set_option maxRecDepth 100000\nset_option maxHeartbeats 6000000\n";
+    const start = contents.indexOf(scoped);
+    if (start < 0) return contents;
+    return contents.slice(0, start) + groupHeader +
+      contents.slice(start + scoped.length).replaceAll(scoped, "");
+  }
+  let table=normalizeIndexedLimits(source.IndexedTable);
   const definitions=table.match(/^def b\d+ : List \(ℕ × ℕ\) := \[[^\n]*\]$/gm);
   if(definitions?.length!==23) throw Error("Expected 23 indexed lists");
   const encoder=`private def rankedFrom : ℕ → List ℕ → List (ℕ × ℕ)
@@ -41,7 +50,7 @@ theorem combine {table : ℕ → ℕ} {x y z : ℕ} {l r : List (ℕ × ℕ)} {u
 
 end W854.IndexedPairs`);
   for(let i=0;i<8;i++) {
-    const orig=source["IndexedGroup"+i],namespace="W854.IndexedGroup"+i;
+    const orig=normalizeIndexedLimits(source["IndexedGroup"+i]),namespace="W854.IndexedGroup"+i;
     let next=orig.slice(0,orig.indexOf("private theorem v"));
     const exported=[...orig.matchAll(/^theorem v(\d+) : semiprimePart table test (\d+) (\d+) 0 \((\d+)\+1\) = (\d+) :=\n  to_semiprime table test \d+ \d+ \d+ (\d+) \d+ \(by decide\) (eprefix\d+)/gm)];
     if(exported.length!==8)throw Error("Expected eight anchor groups");
@@ -86,7 +95,7 @@ theorem fromAnchor {n c : ℕ} (known : F (n/2) = c)
     c+2700-1 ≤ Nat.primeCounting' n := (read (n := n) known bounds).ge
 
 end W854.Hybrid`;
-  add("hybrid windows",h.slice(0,cutoff).replace(/\bwideSeal\b/g,"ForwardRanks854.Table.seal")+conversion);
+  add("hybrid windows",h.slice(0,cutoff).replace(/\bwideSeal\b/g,"ForwardRanks854.Table.certifyBlock")+conversion);
   add("rough counts",source.RoughAnchors);
   add("anchor counts",source.AnchorAssembly);
   add("semiprime assembly",source.IndexedAssembly);

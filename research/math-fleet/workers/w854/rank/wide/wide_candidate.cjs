@@ -6,7 +6,7 @@ function widen(whole, intervalData, maximumSegments) {
     return s.replace(from, () => to);
   }
   const cutByIndex = new Map(
-    [...whole.matchAll(/:= seal (\d+) (\d+) (\d+) (\d+) r(\d+) ok(\d+) \(by decide\)/g)]
+    [...whole.matchAll(/:= certifyBlock (\d+) (\d+) (\d+) (\d+) r(\d+) ok(\d+) \(by decide\)/g)]
       .map(m => [Number(m[5]), Number(m[3])]));
   if (cutByIndex.size !== intervalData.segments.length) throw Error("Incomplete compact cuts");
   const groups = [];
@@ -38,7 +38,7 @@ function widen(whole, intervalData, maximumSegments) {
   groups.forEach(checkGroup);
   const firstGeneric = whole.indexOf("theorem step {A S o t");
   const afterGeneric = whole.indexOf("/-- A physical prime-count query", firstGeneric);
-  const firstSeal = whole.indexOf("theorem seal (A S k c");
+  const firstSeal = whole.indexOf("theorem certifyBlock (A S k c");
   const afterSeal = whole.indexOf("set_option maxRecDepth", firstSeal);
   let generic = whole.slice(firstGeneric, afterGeneric);
   generic = replaceOne(generic, "(cap : S ≤ 524286) (hot", "(cap : t-o ≤ 524286) (hot");
@@ -47,16 +47,16 @@ function widen(whole, intervalData, maximumSegments) {
   generic = replaceOne(generic, "o ≤ t ∧ t ≤ S ∧ c +", "o ≤ t ∧ t ≤ S ∧ t-o ≤ 524286 ∧ c +");
   generic = replaceOne(generic, "(cap : S ≤ 524286) {o c", "{o c");
   generic = replaceOne(generic, "⟨⟨hot, ht, hc⟩, tail⟩", "⟨⟨hot, ht, cap, hc⟩, tail⟩");
-  let seal = whole.slice(firstSeal, afterSeal);
-  seal = replaceOne(seal, "3 ≤ k ∧ k ≤ 31111 ∧ S ≤ 524286 ∧", "3 ≤ k ∧");
-  seal = replaceOne(seal, "verify_correct primes bounds.1 bounds.2.2.2\n    bounds.2.2.1 rows",
+  let certifyBlock = whole.slice(firstSeal, afterSeal);
+  certifyBlock = replaceOne(certifyBlock, "3 ≤ k ∧ k ≤ 31111 ∧ S ≤ 524286 ∧", "3 ≤ k ∧");
+  certifyBlock = replaceOne(certifyBlock, "verify_correct primes bounds.1 bounds.2.2.2\n    bounds.2.2.1 rows",
     "verify_correct primes bounds.1 bounds.2 rows");
   const opt = "set_option maxRecDepth 250000 in\n", blocks = [];
   for (const g of groups) {
     const i = g.index, prev = i ? "e" + (i-1) : "initial";
     const pairs = g.rows.map(([o,c]) => "(" + o + "," + c + ")").join(",");
     blocks.push("def r" + i + " : List (ℕ × ℕ) := [" + pairs + "]",
-      opt + "theorem b" + i + " : Good " + g.A + " r" + i + " := seal " +
+      opt + "theorem b" + i + " : Good " + g.A + " r" + i + " := certifyBlock " +
       [g.A, g.S, g.cut, g.start, "r" + i, "ok" + g.cut, "(by decide)", prev, "(by decide +kernel)"].join(" "),
       opt + "theorem e" + i + " : F " + (g.A + g.S) + " = " + g.stop + " := b" + i + " (" + g.S + "," + g.stop + ") (by decide)", "");
   }
@@ -75,14 +75,14 @@ function widen(whole, intervalData, maximumSegments) {
     });
   if (count !== 817) throw Error("Not all 817 exact rank theorems were preserved");
   const source = whole.slice(0, firstGeneric) + generic + whole.slice(afterGeneric, firstSeal)
-    + seal + whole.slice(afterSeal, beforeBlocks) + blocks.join("\n") + "\n" + tail;
+    + certifyBlock + whole.slice(afterSeal, beforeBlocks) + blocks.join("\n") + "\n" + tail;
   const privateModule = "import CompactBands\n\n/-!\n# Bounded differences in a wider prime-sieve segment\n\n"
     + "Each adjacent interval has at most 524,286 odd positions. The Common sieve\n"
     + "for all these bounded differences can be wider. This reuses the exact sieve\n"
     + "and bit counter of @tushargupta-hy, and the W854 simultaneous rank lemma.\n-/\n\n"
     + "namespace ForwardRanks854.Wide\nopen H2Masks H2SegT H1P2E\n\n" + generic
     + "end ForwardRanks854.Wide\n\nnamespace ForwardRanks854.Table\nopen H2Masks H2SegT\n\n"
-    + seal.replace("theorem seal ", "theorem wideSeal ").replace("(ok : verify ", "(ok : Wide.verify ")
+    + certifyBlock.replace("theorem certifyBlock ", "theorem wideSeal ").replace("(ok : verify ", "(ok : Wide.verify ")
       .replace("  verify_correct primes", "  Wide.verify_correct primes")
     + "end ForwardRanks854.Table\n\n#print axioms ForwardRanks854.Wide.step\n"
     + "#print axioms ForwardRanks854.Wide.verify_correct\n#print axioms ForwardRanks854.Table.wideSeal\n";

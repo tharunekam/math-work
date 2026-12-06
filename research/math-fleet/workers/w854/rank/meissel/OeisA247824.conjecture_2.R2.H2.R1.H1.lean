@@ -1486,7 +1486,7 @@ open ForwardRanks854 H2SegT H2Masks ForwardRanks854.Bands
 abbrev F := Fc 24301
 abbrev Good (A : ℕ) (rows : List (ℕ × ℕ)) := ∀ p ∈ rows, F (A+p.1) = p.2
 set_option maxRecDepth 250000 in
-theorem seal (A S k c : ℕ) (rows : List (ℕ × ℕ)) {PL : List ℕ}
+theorem certifyBlock (A S k c : ℕ) (rows : List (ℕ × ℕ)) {PL : List ℕ}
     (primes : PrimeList (k-1) PL)
     (bounds : 3 ≤ k ∧ k ≤ 31111 ∧ S ≤ 524286 ∧
       (k = 24301 ∨ k ≤ 24301 ∧ 24301 ≤ 2*A+1 ∧ 2*(A+S) < k^2))

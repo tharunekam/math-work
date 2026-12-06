@@ -12,7 +12,7 @@ BASIC = {"propext", "Classical.choice", "Quot.sound"}
 TARGETS = {
     "CompactDonor": [],
     "CompactBands": ["ForwardRanks854.Bands.ok1536", "ForwardRanks854.Bands.ok24301",
-                     "ForwardRanks854.Table.seal", "ForwardRanks854.Table.primeCut"],
+                     "ForwardRanks854.Table.certifyBlock", "ForwardRanks854.Table.primeCut"],
     **{f"CompactBlock{i}": [f"ForwardRanks854.Table.auditBlock{i}"] for i in (0, 1, 100, 282, 562)},
 }
 

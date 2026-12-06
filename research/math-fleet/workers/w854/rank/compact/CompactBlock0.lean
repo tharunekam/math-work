@@ -7,7 +7,7 @@ def auditRows0 : List (ℕ × ℕ) := [(143083,22232),(342531,52739),(524286,793
 
 set_option maxRecDepth 250000 in
 theorem auditBlock0 : Good 0 auditRows0 :=
-  seal 0 524286 24301 0 auditRows0 ok24301 (by decide) initial (by decide +kernel)
+  certifyBlock 0 524286 24301 0 auditRows0 ok24301 (by decide) initial (by decide +kernel)
 
 end ForwardRanks854.Table
 

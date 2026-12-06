@@ -49,11 +49,11 @@ function compactCandidate(whole,intervals) {
   tail=replaceOne(tail,"(H2TargetRank.primeCount_list (H2FL.okF (k := 24301) (by decide) (by decide)))",
     "(H2TargetRank.primeCount_list ok"+top+")");
   let blocks=0;
-  tail=tail.replace(/:= seal (\d+) (\d+) (\d+) (\d+) r(\d+) \(by decide\)/g,(_,A,S,k,c,i)=>{
+  tail=tail.replace(/:= certifyBlock (\d+) (\d+) (\d+) (\d+) r(\d+) \(by decide\)/g,(_,A,S,k,c,i)=>{
     const row=segments[Number(i)],old=intervals.segments[Number(i)];
     if(!row||row.A!==Number(A)||row.S!==Number(S)||old.cut!==Number(k)||row.start!==Number(c))throw Error("Bad table row "+i);
     blocks++;
-    return ":= seal "+A+" "+S+" "+row.cut+" "+c+" r"+i+" ok"+row.cut+" (by decide)";
+    return ":= certifyBlock "+A+" "+S+" "+row.cut+" "+c+" r"+i+" ok"+row.cut+" (by decide)";
   });
   if(blocks!==segments.length||tail.includes("H2FL."))throw Error("Incomplete conversion");
   return {source:whole.slice(0,base)+trimmed.source+tail,donor:trimmed.source,band,kept:trimmed.kept,

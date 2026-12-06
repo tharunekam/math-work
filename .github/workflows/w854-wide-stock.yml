@@ -9,11 +9,11 @@ permissions:
   contents: read
 jobs:
   stock:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-22.04
     timeout-minutes: 95
     env:
       WORKER: research/math-fleet/workers/w854
-      BASE: 22131184efd1ed241c695c35caccee3ed426068e
+      BASE: db57a046e3d54f637d35d9d9bae73afc8a145fe0
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       PROOF: proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
@@ -58,7 +58,7 @@ jobs:
           cp "work/$WORKER/rank/wide/$(basename "$PROOF")" "canonical/$PROOF"
           cd canonical
           sha256sum "$PROOF" | tee ../results/source.sha256
-          echo "f6cfb04b9ac1ac452b074a9949fc7d57cbd2007ec8e81e3df6f3b6297afe8f80  $PROOF" | sha256sum --check
+          echo "576c3aac7e509d54f35a9338bc736e26d1a8170d10009d5d2cd91a3b0dfe0617  $PROOF" | sha256sum --check
           git add --sparse -- "$PROOF"
           git diff --cached --check
           test "$(git diff --cached --name-only)" = "$PROOF"
