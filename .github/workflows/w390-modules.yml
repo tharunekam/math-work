@@ -208,6 +208,9 @@ jobs:
         if: ${{ !cancelled() && hashFiles('results/registered/helper-receipt.json') != '' }}
         working-directory: formal
         run: |
+          set -euo pipefail
+          git -C ../evidence checkout --detach "$GITHUB_SHA"
+          test "$(git -C ../evidence rev-parse HEAD)" = "$GITHUB_SHA"
           python3 -I -X utf8 "../evidence/$HELPERS/quantitative/check_overlay.py" \
             "../evidence/$HELPERS" ../results/quantitative "$GITHUB_SHA"
       - name: Retain the explicit parameter sources and kernel audit bindings
