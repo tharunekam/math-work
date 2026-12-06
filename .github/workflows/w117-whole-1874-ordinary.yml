@@ -1,0 +1,188 @@
+name: W117 ordinary Lean proof of historical case 1874
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-whole-1874-ordinary.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  numbers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 67fda7d29f34f0ea6378a789d87988b2f93d94a4
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/compile_module.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/SignedReplay.lean
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/SignedOriginal.lean
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/exact87/generate.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/kernel-1874/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/historical-covers/TwoOriginalConsequences.lean
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/archives/1874/
+            /research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original/eight.zip
+            /research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original/signed.zip
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matching Lean and canonical Mathlib imports
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p ../derived
+          lean --version | tee ../derived/lean-version.txt
+          grep -F '4.33.1' ../derived/lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Compile the assigned signed original guards
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANE: "${{ matrix.lane }}"
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          test "$GITHUB_SHA" = "67fda7d29f34f0ea6378a789d87988b2f93d94a4"
+          cd formal
+          lake env python3 "$root/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/kernel-1874/ordinary1874.py" numbers "$root/source" "$root/verification" "$LANE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-whole-1874-original-${{ matrix.lane }}
+          path: verification/archives/
+      - name: Check two source-only forced cells on the remaining historical guards
+        if: matrix.lane == 0
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          test "$GITHUB_SHA" = "67fda7d29f34f0ea6378a789d87988b2f93d94a4"
+          cp "source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/historical-covers/TwoOriginalConsequences.lean" "verification/engine/TwoOriginalConsequences.lean"
+          cd formal
+          lake env python3 - "$root" <<'PY'
+          from pathlib import Path
+          import subprocess, sys
+          root = Path(sys.argv[1])
+          checker = root / "source/research/math-fleet/workers/w117/ap-only-eight/compile_module.py"
+          subprocess.run([sys.executable, str(checker), "TwoOriginalConsequences"], cwd=root/"verification/engine", check=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && matrix.lane == 0
+        with:
+          name: w117-source-only-463-and-980
+          path: verification/engine/TwoOriginalConsequences.*
+  link:
+    needs: numbers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 67fda7d29f34f0ea6378a789d87988b2f93d94a4
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/compile_module.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/SignedReplay.lean
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/SignedOriginal.lean
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/exact87/generate.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/kernel-1874/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/historical-covers/TwoOriginalConsequences.lean
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/archives/1874/
+            /research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original/eight.zip
+            /research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original/signed.zip
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matching Lean and canonical Mathlib imports
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p ../derived
+          lean --version | tee ../derived/lean-version.txt
+          grep -F '4.33.1' ../derived/lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Link all 24 original signed proofs to the exact canonical guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          test "$GITHUB_SHA" = "67fda7d29f34f0ea6378a789d87988b2f93d94a4"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'w117-whole-1874-original-*' --dir "$root/previous"
+          cd formal
+          lake env python3 "$root/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/kernel-1874/ordinary1874.py" link "$root/source" "$root/verification" "$root/previous"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-ordinary-canonical-1874
+          path: |
+            verification/complete.json
+            verification/engine/AllCanonical1874.*
+            verification/engine/Canonical1874Assemble.*
+  covers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 67fda7d29f34f0ea6378a789d87988b2f93d94a4
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/compile_module.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/historical-covers/SharedFrontiers.lean
+      - name: Check the five source-bound structural covers for 112 historical leaves
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          test "$GITHUB_SHA" = "67fda7d29f34f0ea6378a789d87988b2f93d94a4"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          mkdir -p covers
+          cp "source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/historical-covers/SharedFrontiers.lean" covers/
+          cd covers
+          lean --version | grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+          python3 "$root/source/research/math-fleet/workers/w117/ap-only-eight/compile_module.py" SharedFrontiers
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-112-structural-historical-covers
+          path: covers/
