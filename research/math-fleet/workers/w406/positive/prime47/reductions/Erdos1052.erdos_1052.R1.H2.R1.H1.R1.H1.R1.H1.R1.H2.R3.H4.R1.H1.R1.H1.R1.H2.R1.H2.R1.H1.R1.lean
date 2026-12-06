@@ -154,13 +154,8 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H
         (h113 : W 44 113 0 536870912 {13,31,43,47,113})
         (h127 : W 44 127 1 34359738368 {13,19,31,43,47,127}) :
         step W 44 47 1 268435456 {13,19,31,43,47} := by
-      refine Or.inr ⟨128,24685,13,
-        (fun f => if f=13 then (323028/268435456 : ℚ)
-          else if f=19 then (3579140/268435456 : ℚ)
-          else if f=31 then (542294/268435456 : ℚ)
-          else if f=43 then (240534/268435456 : ℚ)
-          else (715828/268435456 : ℚ)),
-        (2825637/268435456 : ℚ),
+      refine Or.inr ⟨128,681,13,
+        (fun f => if f=19 then (1/75 : ℚ) else (1/340 : ℚ)), (1/95 : ℚ),
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel,
         by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
