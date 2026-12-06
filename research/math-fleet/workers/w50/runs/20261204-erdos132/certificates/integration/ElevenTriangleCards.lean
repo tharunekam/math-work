@@ -34,7 +34,7 @@ theorem model_shape : ∀ (m : C) (v : V),
 private noncomputable def asPerm {n : ℕ} (f : Fin n ↪ Fin n) : Equiv.Perm (Fin n) :=
   Equiv.ofBijective f (Finite.injective_iff_bijective.mp f.injective)
 
-private theorem degree_transport {d e : Table} (h : Embedding d e) (x : V) (c : C) :
+theorem degree_transport {d e : Table} (h : Embedding d e) (x : V) (c : C) :
     degree d x c = degree e (h.site x) (h.colour c) := by
   let v := asPerm h.site
   let u := asPerm h.colour
@@ -46,7 +46,7 @@ private theorem degree_transport {d e : Table} (h : Embedding d e) (x : V) (c : 
   · simp [ax]
   · simp [ax, v.injective.ne ax, edge x a ax.symm]
 
-private theorem internal_transport {d e : Table} (h : Embedding d e) (x : V) (c : C) :
+theorem internal_transport {d e : Table} (h : Embedding d e) (x : V) (c : C) :
     internalCount d x c = internalCount e (h.site x) (h.colour c) := by
   let v := asPerm h.site
   let u := asPerm h.colour
