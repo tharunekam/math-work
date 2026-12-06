@@ -140,13 +140,15 @@ def build(worker, canonical, packet):
             results.append(dict(path=path,role=role,bytes=len(raw),sha256=sha(raw)))
         for entry in results:
             path=entry["path"]
-            run=subprocess.run([sys.executable,"-I","tools/lint.py",path,"data/catalog.json"],
+            run=subprocess.run([sys.executable,"-I","-X","utf8","tools/lint.py",path,"data/catalog.json"],
                                cwd=canonical,capture_output=True)
             receipt=packet / "lint" / (Path(path).name + ".json")
             receipt.parent.mkdir(exist_ok=True)
             receipt.write_bytes(run.stdout)
+            receipt.with_suffix(".stderr.log").write_bytes(run.stderr)
             if run.returncode or not json.loads(run.stdout)["ok"]:
-                raise ValueError("canonical lint rejected " + path + ": " + run.stdout.decode(errors="replace"))
+                message=(run.stdout + run.stderr).decode("utf-8",errors="replace")
+                raise ValueError(f"canonical lint exited {run.returncode} for {path}: {message}")
             role=entry["role"]
             if role in ("original problem","distance five or greater"):
                 continue
