@@ -29,7 +29,7 @@ else:
     assert key in ("mathlib", "four")
     modules = ["FiveFinite","FiveSeparation","FiveOffsets","FivePacking","FiveGlobal"]
     if key == "four":
-        modules = ["FiveFinite","FourFinite","FiveSeparation","FiveOffsets","FivePacking","NearDifference","PatternReduction","FourLarge","FourClassification","FiveGlobal","LargestWitnessRuns","FourTwinPrimes"]
+        modules = ["FiveFinite","FourFinite","FiveSeparation","FiveOffsets","FivePacking","NearDifference","PatternReduction","FourLarge","FourClassification","FiveGlobal","LargestWitnessRuns","FourTwinPrimes","FourPrimeFibers"]
     data = json.loads(receipt.read_text(encoding="utf-8"))
     assert data["source"] == head and data["modules"]["FiveCensus"]["clean"]
     mathlib = project / "formal/.lake/packages/mathlib"
