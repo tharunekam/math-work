@@ -7,8 +7,6 @@ permissions:
   contents: read
 jobs:
   original:
-    permissions:
-      contents: write
     strategy:
       fail-fast: false
       matrix:
@@ -18,12 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: e10b7d6373cd4de7d3b665ee0a85e03fa1a73f62
+          ref: 445e017803352e1dc3cb84dcdd9cee6144865a91
           path: source
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/resume_ranked.py
             /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/check_cases.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/remaining-24/previous-run.json
             /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/ranked_search.cjs
             /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/remaining-24/remaining.json
             /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/hit_original.c
@@ -40,16 +40,16 @@ jobs:
             /research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json
       - name: Verify each original child and only close its parent after every alternative passes
         env:
-          GH_TOKEN: ${{ github.token }}
-          W117_COHORT: remaining-24
           SHARD: ${{ matrix.shard }}
         run: |
           set -euo pipefail
           packet="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards"
           export GITHUB_SHA="$(git -C source rev-parse HEAD)"
-          python3 "$packet/check_cases.py" "$packet" "$PWD/roster/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json" "$PWD/evidence" "$SHARD" 6 2900000
+          python3 "$packet/resume_ranked.py" "$packet" "$PWD/roster/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json" "$PWD/evidence" "$SHARD" 6 2900000
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: w117-ranked-remaining-24-${{ matrix.shard }}
-          path: evidence/*.json
+          path: |
+            evidence/*.json
+            evidence/*.zip
