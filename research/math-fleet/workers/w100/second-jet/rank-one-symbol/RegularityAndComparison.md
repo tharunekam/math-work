@@ -68,4 +68,14 @@ If the angular derivative of \(A\) has the critical ball estimate \(\int_{B_s}\|
 
 Finally, at a coincidence point of **any two \(C^1\) quartic fields**, their differentials either agree or differ by rank at least two. No rank neighborhood is needed for this last statement. Both actual first derivatives vanish on three radical cubic slots at their common value by the four-normal and three-normal identities. If their difference had rank one, the real symbol theorem at that common value would put its nonzero cubic entirely in the radical, contradicting that vanishing.
 
+## Analytic Cauchy uniqueness on affine hyperplanes without rank hypotheses
+
+Let two analytic quartic fields agree on a nonempty relatively open part of an affine hyperplane with unit normal \(n\). They coincide on their whole connected common domain. Here neither field is required to have locally constant rank at a trace point.
+
+Write the defining coordinate \(t=n\cdot(x-p)\). If \(n\notin\operatorname{rad} B\) at one trace point, this remains true on an open trace patch. For \(C-B=t^m H\), the unrestricted first difference equation gives \(Q_B(n^*\otimes H)=0\) along the patch, and hence \(H=0\) there by the real rank-one classification. Smooth division and induction imply infinite-order contact, followed by analytic continuation.
+
+Otherwise \(n\) belongs to the radical along the patch. The common trace induces a cubic field on its affine tangent hyperplane. For a tangent input \(v\), the product \(B(v,v)\) stays tangent, so all spatial derivative directions in the quartic are tangent; projecting the identity gives the intrinsic quartic equation of the trace. In fact its extension \(\widetilde B(y+tn)=B(y)\), with \(y\) on the hyperplane, satisfies the full Euclidean quartic equation in a cylinder: the tensors and their tangential derivatives annihilate \(n\), and the normal derivative is zero. The common trace has some nonempty relatively open patch of constant flattening rank, obtained by taking a point of maximal rank within the original patch and retaining a nonzero minor. The extrusion has that same constant rank in the corresponding cylinder. Both original fields agree there with the extrusion on its central hyperplane, so the variable-background comparison proves infinite-order contact for each. Analyticity gives their equality and then continuation.
+
+This also gives a propagation rule for a single analytic solution. If a fixed normal \(n\) belongs to its radical on an open patch of an affine hyperplane perpendicular to \(n\), then both the slot contraction by \(n\) and the spatial directional derivative in direction \(n\) vanish throughout the connected domain. Along each connected normal line segment the field is constant.
+
 [Real characteristic and self-symbol calculations](RankOneSymbol.md) · [Constant-background contact and angular estimate](ConstantTrace.md)
