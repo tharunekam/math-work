@@ -24,7 +24,7 @@ private theorem transpose_le (i j : ℕ) : classicalRamsey i j ≤ classicalRams
 theorem ramsey_transpose (i j : ℕ) : classicalRamsey i j = classicalRamsey j i :=
   le_antisymm (transpose_le i j) (transpose_le j i)
 
-private theorem pascal {i j : ℕ} (ip : 0 < i) (jp : 0 < j) :
+theorem pascal {i j : ℕ} (ip : 0 < i) (jp : 0 < j) :
     classicalRamsey (i+1) (j+1) ≤ classicalRamsey i (j+1) + classicalRamsey (i+1) j := by
   let P := classicalRamsey i (j+1)
   let Q := classicalRamsey (i+1) j
