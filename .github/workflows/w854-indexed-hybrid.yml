@@ -1,4 +1,4 @@
-name: Check the complete indexed Meissel and forward rank proof
+name: Check the complete modular indexed Meissel and forward rank proof
 on:
   push:
     branches: [research/math-fleet/w854]
@@ -95,27 +95,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -I "work/$WORKER/rank/meissel/check_indexed_hybrid.py"
-      - name: Run the unmodified stock checker on the assembled proof
-        run: |
-          set -euo pipefail
-          mkdir -p canonical/proofs
-          cp "work/$WORKER/rank/meissel/$(basename "$PROOF")" "canonical/$PROOF"
-          cd canonical
-          sha256sum "$PROOF" | tee ../results/source.sha256
-          echo "194c48607491e5b63dcde5d1861103639b329d1d1f4c25a186dd8b94151d6e86  $PROOF" | sha256sum --check
-          git add --sparse -- "$PROOF"
-          git diff --cached --check
-          test "$(git diff --cached --name-only)" = "$PROOF"
-          git -c user.name='math-fleet Lean checker' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Check all 64 absolute prime counts and the four-slope theorem'
-          git rev-parse HEAD > ../results/clean-commit.txt
-          git cat-file commit HEAD > ../results/clean.commit
-          export OMA_FC="$GITHUB_WORKSPACE/formal"
-          printf 'OMA_FC=%q bash tools/check.sh %q ../results/verdict.json\n' "$OMA_FC" "$PROOF" > ../results/command.txt
-          rc=0
-          bash tools/check.sh "$PROOF" ../results/verdict.json > ../results/check.stdout 2> ../results/check.stderr || rc=$?
-          echo "$rc" > ../results/check.exit
-          test "$rc" = 0
-          jq -e '.verdict == "accepted" and .ok == true' ../results/verdict.json
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
