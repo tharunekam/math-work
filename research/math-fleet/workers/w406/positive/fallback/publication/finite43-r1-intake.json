@@ -1,0 +1,42 @@
+{
+  "status": "STOCK_VERIFIED_AWAITING_RECURSIVE_AND_LIVE_PRIORITY",
+  "target_repository": "lefttosolve2/open-math-agents",
+  "target_branch": "main",
+  "title": "[batch] Erdős 1052 finite prime-43 reduction to four exact witness states",
+  "body": "This proves the first reduction of the finite prime-43 case of Erdős 1052. The root witness has six possible prime successors. The proof checks the rational bounds at the root, closes the 113 and 127 successors, and combines arbitrary witnesses for the four remaining states at 47, 61, 71 and 103. Each hypothesis retains the original depth, scale and prime set.\n\nTheBarLab supplied the registered parent in #94062. W43 and W36 developed the trace, and W114 supplied the rational certificate. W406 formalized the four-way reduction and checked it against the original parent blob `bd7372a47655ec889d6718a5e4da5d66dc341ad2`.\n\nThe stock checker accepted `reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean` at canonical commit `ec29fba61b5d836a4e258fa08e5c201d185081fa` with Lean 4.33.1, Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Its axiom audit reports `propext`, `Classical.choice` and `Quot.sound`. The Lean output contains one style suggestion about `letI`. The command returned zero for this file. The run later received host shutdown code 143 while checking the next candidate.\n\n[Exact checker receipt](https://github.com/tharunekam/math-work/blob/06d8e2633af5ec9c501befb50e7685b43fdd76f4/research/math-fleet/workers/w406/positive/fallback/verification/original-47618053519/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.json) · [Original run](https://github.com/tharunekam/math-work/actions/runs/47618053519/job/145982621567) · [Independent arithmetic review](https://github.com/tharunekam/math-work/blob/cb09fed82765db8d6297c8258bfbf644f94f941b/research/math-fleet/workers/w406/positive/fallback/verification/independent-product-r1-47618053519.json)",
+  "ready_manifest_candidate": {
+    "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
+    "source": "verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
+    "sha256": "543d1364b0a4daab0a494fbdac997ac45070211c92eb01c2adbbc0e1f04d5d25",
+    "receipt": "verification/oma-publication/receipts/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.json",
+    "receipt_sha256": "2b3b6e8b1b9e3914043a3f6acf11cebbfadc5db11ac6a15f92fe88e74f9a79be",
+    "kind": "new reduction",
+    "blob": "a85f570615805b4f734d39b1c2969d3d8f81d114",
+    "source_commit": "907bf241e5aa09c7843cb4f8a1bbd2296dc4d238",
+    "source_branch": "research/math-fleet/w406",
+    "source_path": "research/math-fleet/workers/w406/positive/fallback/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
+    "checked_against": "ec29fba61b5d836a4e258fa08e5c201d185081fa",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checker_run": "https://github.com/tharunekam/math-work/actions/runs/47618053519/job/145982621567",
+    "author_worker": "w406",
+    "prerequisite_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean",
+    "prerequisite_blob": "bd7372a47655ec889d6718a5e4da5d66dc341ad2",
+    "receipt_source_commit": "06d8e2633af5ec9c501befb50e7685b43fdd76f4",
+    "receipt_source_path": "research/math-fleet/workers/w406/positive/fallback/verification/original-47618053519/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.json",
+    "receipt_source_blob": "fbe8bf2cc53c4b4b325c9d216e6b51e160529d3e",
+    "independent_review": "https://github.com/tharunekam/math-work/blob/cb09fed82765db8d6297c8258bfbf644f94f941b/research/math-fleet/workers/w406/positive/fallback/verification/independent-product-r1-47618053519.json"
+  },
+  "stock_command": [
+    "bash",
+    "tools/check.sh",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean",
+    "/home/runner/work/math-work/math-work/results/verdict-Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean.json"
+  ],
+  "current_evidence": {
+    "sibling_polarity_commit": "0c220f6473e377089a98a7180ee34613d09e4e62",
+    "latest_all_author_batch_delta": "56991a79b938aa4761cc6c340039cc5542c43135",
+    "through_utc": "2026-12-06T10:16:00Z"
+  },
+  "pending": "The production publisher can enroll this validated reduction once the remaining on-route recursive-closure and live signed/fork/claim checks clear. If the direct parent proof is already stock-accepted before enrollment it takes precedence."
+}
