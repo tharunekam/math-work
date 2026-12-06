@@ -275,14 +275,14 @@
       "request_path": "research/math-fleet/workers/w67/atomic/request.json",
       "upstream_cutoff": "2026-12-05T11:30:02Z"
     },
-    "expires_at": "2026-12-06T19:21:00Z",
+    "expires_at": "2026-12-06T20:40:42Z",
     "generation": 7,
     "last_request_commit": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
     "problem_id": "Erdos712.erdos_712",
     "run_id": "w67-712-r47483022840",
     "status": "IN_PROGRESS",
     "timestamp": "2026-12-05T12:09:53.872769Z",
-    "updated_at": "2026-12-06T17:51:00Z",
+    "updated_at": "2026-12-06T19:10:42Z",
     "url": "https://www.lefttosolve.com/p/Erdos712.erdos_712",
     "worker": "w67",
     "worker_branch": "research/math-fleet/w67",
@@ -290,7 +290,7 @@
       "commit": "96c50b023f0f935a23589ff32aa1892d29fbf4aa",
       "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fifteen/RESULT.md"
     },
-    "registry_commit": "60df07881414cfd17650a0085184d41045650bb8"
+    "registry_commit": "980058458a8a6110d6f7b1696c596baca2138153"
   },
   "newly_landed_fleet_work": {
     "canonical_main": "3bf18c2d22a8ab118badefe93d435c9c5a10e749",
@@ -402,7 +402,7 @@
     "old_sha": "36d66cd0e5a7eb060e859763f07dc4a046d1c18c",
     "readback_sha": "a9231a88cf5b497d02feb8c5de7419bd8d430865"
   },
-  "updated_at": "2026-12-06T17:58:20Z",
+  "updated_at": "2026-12-06T19:10:42Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -902,7 +902,7 @@
       "r": 3,
       "k": 5,
       "ordinary_lower": 294,
-      "scope": "Native exclusion at total ≤69 retaining at least 43 of 52 PG triples, conditional on preceding finite cap, joint cap and classification results. Ten-defect budget e≤15 established; no complete ten-defect exclusion, unrestricted upper bound, exact limiting density or root.",
+      "scope": "Native exclusion at total ≤69 retaining at least 43 of 52 PG triples, conditional on preceding finite cap, joint cap and classification results. At ten defects, extra budget ≤15; 300 of 317 conservative orbit representatives excluded, 17 remain. No completed ten-defect exclusion, unrestricted upper bound, exact limiting density or root.",
       "one_defect": {
         "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-defect-one.md",
         "commit": "60aad716646744393caa8e37784524cee455ca2a",
@@ -1081,7 +1081,9 @@
             "blob": "d56bffe41367d0bf113bbcc620c67c1fd7adedd4",
             "request": "b0c23e097881779149ace77789ea260b736f57aa",
             "run": 47662954326,
-            "status": "queued"
+            "status": "verified conditional helper exports",
+            "receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/pg-pair-overlap-repair-receipt.json",
+            "receipt_commit": "308c1cc99b81396335600bc98731353b624d6fcb"
           }
         }
       },
@@ -1337,6 +1339,69 @@
         "compile_exit": 0,
         "execution_exit": 0,
         "scope": "Conservative hereditary screen; keep every unknown. No completed ten-defect exclusion."
+      },
+      "ten_defect_screen": {
+        "hereditary": {
+          "commit": "93c3d3dd536aa3a2af1343044ec2ae90f79da195",
+          "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/ten-hereditary.cpp",
+          "source_blob": "8a7cf0798afd9ac9b4847b21a655ee5d9f31a1af",
+          "stdout": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-ten-hereditary.stdout.bz2",
+          "stdout_archive_blob": "f0d8984eb8edbb29387f1f072d2b65364a842885",
+          "stdout_blob": "292f6bf82754c5b778504ef4ce7f92271aba7040",
+          "stdout_sha256": "2cdcdc1b5a13f3197266d095aceb726259164148cd50968c39fc46e7401f335f",
+          "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-ten-hereditary.md",
+          "classes": 317,
+          "labelled": 1229098,
+          "compile_exit": 0,
+          "execution_exit": 0
+        },
+        "old_screen": {
+          "commit": "0ca4cc01b2ec2e5a2c344948c588273b0ced5238",
+          "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/ten-old-screen.cpp",
+          "source_blob": "bf4f81c1f041fc00dd445d1fc2b4de8b6f0c6194",
+          "stdout": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-ten-old-screen.stdout.bz2",
+          "stdout_archive_blob": "00debe4388f9cb570f794402c0dee0349a15604c",
+          "stdout_blob": "0a59927c412c8f8ab688578691437b1fe37d5991",
+          "stdout_sha256": "6817f7394b7d307d2e41b0efcae97019e47845f58016195362159698ac213e2e",
+          "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-ten-old-screen.md",
+          "excluded": 164,
+          "unknown": 153,
+          "unknown_labelled": 594672,
+          "max_rows": 130,
+          "bitset_width": 192,
+          "limit": 10000,
+          "compile_exit": 0,
+          "execution_exit": 0
+        },
+        "integer_dual": {
+          "commit": "f5aa803965f4662930d1565783be7ae7d8720eb1",
+          "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/ten-old-dual-compact.py",
+          "source_blob": "3722f6b53d899f203f79848796405ed1ef6efe4f",
+          "stdout": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-ten-old-dual-compact.stdout.bz2",
+          "stdout_archive_blob": "ca9a1ce4d7a9dc0ff1bce7a47fbce036d9c4b8a8",
+          "stdout_blob": "1f7c1d4e37b4f8e49454a533a31ad2d4afc9fdcc",
+          "stdout_sha256": "207c937b8fa880096ad75e093f74de116b613b47609371976ca396c15501d4bf",
+          "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-ten-old-dual-compact.md",
+          "excluded": 136,
+          "excluded_labelled": 554970,
+          "unknown": 17,
+          "unknown_labelled": 39702,
+          "execution_exit": 0
+        },
+        "total_excluded": 300,
+        "total_classes": 317,
+        "remaining_classes": 17,
+        "remaining_labelled": 39702,
+        "scope": "Native necessary-condition exclusion at budget 15. Unknown cases retained; no completed ten-defect exclusion.",
+        "lean": {
+          "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/FleetHelpers/FiveCoverPGWeightedDual.lean",
+          "blob": "60c2a44c3435c2058c753fab65249aa7a641e7bd",
+          "source_commit": "fa8b9659cdbe28e8664dee93aa5e0fc59cac6787",
+          "request": "cd8b1cedcc1650dcedfe06e261d9f476fbdbcab6",
+          "run": 47690052979,
+          "status": "queued",
+          "scope": "Weighted cover lemma and one concrete 32-row seed pilot, not geometric table completeness or root."
+        }
       }
     }
   }
