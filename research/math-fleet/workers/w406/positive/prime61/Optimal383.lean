@@ -59,7 +59,7 @@ private theorem fromFinite {m n : ℕ} (S : Finset (Finset ℕ))
         (fun t => @decide (P t.1.1 t.1.2 t.2) (d t.1.1 t.1.2 t.2) = false)).card = 0) :
     ∀ k j U, U ∈ S → P k j U := by
   intro k j U member
-  haveI : Decidable (P k j U) := d k j U
+  letI : Decidable (P k j U) := d k j U
   by_cases good : P k j U
   · exact good
   · have failed : @decide (P k j U) (d k j U) = false := by simp [good]

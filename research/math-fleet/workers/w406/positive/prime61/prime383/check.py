@@ -98,7 +98,7 @@ start = text.index("def H1 : Prop :=")
 end = text.index("/--", start)
 definition = text[start:end]
 assert definition.count("def ") == 1 and "theorem " not in definition
-contract = ("import MathFleet.W114.LocalRule\nopen Finset\nnamespace OMA." + P_MODULE + "\n" +
+contract = ("import MathFleet.W114.LocalRule\n\n/-! Exact predecessor declaration and its agreement with the historical witness. -/\nopen Finset\nnamespace OMA." + P_MODULE + "\n" +
             definition + "\ntheorem agrees_with_original : H1 = MathFleet.W114.HasWitness " +
             "41 383 0 70368744177664 {13,43,47,61,127,151,383} := rfl\nend OMA." + P_MODULE + "\n")
 if not source("OMAReductions/" + P_MODULE, contract.encode(), auto=True):

@@ -25,7 +25,7 @@ private theorem budget {b D z H e : ℕ} {X : Finset ℕ} {cost : ℕ → ℚ} {
     change 8191 < z ∨ ¬Nat.Prime 8191 ∨ 8191 ∈ ({23,137,547} : Finset ℕ) at test
     rcases test with small | composite | excluded
     · omega
-    · exact composite (by decide +kernel)
+    · exact composite (by norm_num)
     · exact (by decide : 8191 ∉ ({23,137,547} : Finset ℕ)) excluded
   have low : (4:ℚ) ≤ 2^e := calc
     (4:ℚ) = 2^2 := by norm_num
@@ -52,7 +52,7 @@ theorem cutoff_487 {z H e : ℕ} {cost : ℕ → ℚ} {rate : ℚ}
     (fun f hf _ => nonnegative row hf)
   have strict : 1-((562949953421312:ℚ)/(3^(0+1)*(∏f∈X487,f):ℕ))/2 <
       (8:ℚ)/24570 + 2/(3301-1) + 2/(4831-1) + 2/(5503-1) := by decide +kernel
-  have tight := lt_trans (lt_of_le_of_lt (add_le_add_left selected (8/24570 : ℚ)) bound) strict
+  have tight := lt_trans (lt_of_le_of_lt (add_le_add (le_refl (8/24570 : ℚ)) selected) bound) strict
   have p3301 := MathFleet.W406.ForcedPrice.horizonFree (k:=1) (j:=0) (q:=3301) (U:={13,127})
     row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
     (Or.inr ⟨13,by decide⟩)
@@ -76,7 +76,7 @@ theorem cutoff_751 {z H e : ℕ} {cost : ℕ → ℚ} {rate : ℚ}
     (fun f hf _ => nonnegative row hf)
   have strict : 1-((1125899906842624:ℚ)/(3^(0+1)*(∏f∈X751,f):ℕ))/2 <
       (8:ℚ)/24570 + 2/(1951-1) + 2/(3301-1) + 2/(4831-1) := by decide +kernel
-  have tight := lt_trans (lt_of_le_of_lt (add_le_add_left selected (8/24570 : ℚ)) bound) strict
+  have tight := lt_trans (lt_of_le_of_lt (add_le_add (le_refl (8/24570 : ℚ)) selected) bound) strict
   have p1951 := MathFleet.W406.ForcedPrice.horizonFree (k:=5) (j:=0) (q:=1951) (U:={61})
     row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
     (Or.inr ⟨61,by decide⟩)
@@ -100,7 +100,7 @@ theorem cutoff_1117 {z H e : ℕ} {cost : ℕ → ℚ} {rate : ℚ}
     (fun f hf _ => nonnegative row hf)
   have strict : 1-((140737488355328:ℚ)/(3^(0+1)*(∏f∈X1117,f):ℕ))/2 <
       (8:ℚ)/24570 + 2/(1531-1) + 2/(1951-1) + 2/(4831-1) := by decide +kernel
-  have tight := lt_trans (lt_of_le_of_lt (add_le_add_left selected (8/24570 : ℚ)) bound) strict
+  have tight := lt_trans (lt_of_le_of_lt (add_le_add (le_refl (8/24570 : ℚ)) selected) bound) strict
   have p1531 := MathFleet.W406.ForcedPrice.horizonFree (k:=2) (j:=0) (q:=1531) (U:={383})
     row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
     (Or.inr ⟨383,by decide⟩)
@@ -124,7 +124,7 @@ theorem cutoff_1531 {z H e : ℕ} {cost : ℕ → ℚ} {rate : ℚ}
     (fun f hf _ => nonnegative row hf)
   have strict : 1-((281474976710656:ℚ)/(3^(0+1)*(∏f∈X1531,f):ℕ))/2 <
       (8:ℚ)/24570 + 2/(1951-1) + 2/(3061-1) + 2/(3301-1) + 2/(4831-1) := by decide +kernel
-  have tight := lt_trans (lt_of_le_of_lt (add_le_add_left selected (8/24570 : ℚ)) bound) strict
+  have tight := lt_trans (lt_of_le_of_lt (add_le_add (le_refl (8/24570 : ℚ)) selected) bound) strict
   have p1951 := MathFleet.W406.ForcedPrice.horizonFree (k:=5) (j:=0) (q:=1951) (U:={61})
     row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
     (Or.inr ⟨61,by decide⟩)
