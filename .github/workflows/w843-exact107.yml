@@ -1,0 +1,17 @@
+name: W843 exact Y equals 299 from 107 through 108
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-exact107.yml'
+      - '.github/workflows/w843-exact-profile.yml'
+      - 'research/math-fleet/workers/w843/finite107/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    uses: ./.github/workflows/w843-exact-profile.yml
+    with:
+      cutoff: 107
+      leaves: 5469

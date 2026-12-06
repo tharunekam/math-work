@@ -1,0 +1,32 @@
+{
+  "status": "The complete integer upper bound and lower witness have both passed; canonical Lean pending.",
+  "upper": {
+    "generator": "node ../finite-next/make-dual-tree.mjs 107 300",
+    "normalized_profiles": 15,
+    "bytes": 2357930,
+    "sha256": "8f55e39749a70ef93656be4b056f72ec496efe8a32be03413f1b015cac835323",
+    "proof": {
+      "splits": 389,
+      "leaves": 5469,
+      "arms": 5843,
+      "total_mass": 2689895,
+      "least_margin": 1,
+      "max_weight": 1821,
+      "deepest_split": 9
+    }
+  },
+  "lower": {
+    "interiors": 299,
+    "unit_endpoints": [
+      "907780473117418352014965476968718126747251",
+      "907780473117418352014965476968718126747551"
+    ],
+    "source_line": 993,
+    "prime_index": 28
+  },
+  "replay": [
+    "python3 -I ../finite-next/assemble-profiles.py . /tmp/certificate107.json",
+    "node ../finite-next/replay-pair.mjs /tmp/certificate107.json witness107.json",
+    "python3 -I ../finite-next/replay-pair.py /tmp/certificate107.json witness107.json"
+  ]
+}
