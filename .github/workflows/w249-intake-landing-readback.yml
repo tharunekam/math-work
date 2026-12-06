@@ -1,4 +1,4 @@
-name: Reconcile the actual canonical tree and both publication ledgers
+name: Reconcile the expanded publisher inventory with canonical main and both live ledgers
 on:
   push:
     branches: [research/math-fleet/w249]
@@ -8,20 +8,35 @@ permissions:
   actions: write
 jobs:
   readback:
-    runs-on: ubuntu-26.04
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
     timeout-minutes: 20
     steps:
-      - name: Retire the earlier waiting instance after this runner starts
+      - name: Preserve exact bytes and move the queued pre-enrollment readback
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for previous in 47568141974 47571677515 47574640363; do
-            state=$(gh api repos/${{ github.repository }}/actions/runs/$previous --jq '.status')
-            if [ "$state" = queued ]; then
-              gh api --method POST repos/${{ github.repository }}/actions/runs/$previous/cancel >/dev/null || true
-            fi
-          done
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          python -X utf8 - <<'PY'
+          import json, os, urllib.request
+          root = "https://api.github.com/repos/tharunekam/math-work/actions/runs/47581302874"
+          auth = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept":"application/vnd.github+json"}
+          with urllib.request.urlopen(urllib.request.Request(root, headers=auth), timeout=25) as stream:
+              old = json.load(stream)
+          assert old["head_sha"] == "887871540444659ce4965d73011a5299e75e69fc" and old["head_branch"] == "research/math-fleet/w249"
+          if old["status"] == "queued" and old["run_attempt"] == 2:
+              with urllib.request.urlopen(urllib.request.Request(root + "/cancel", method="POST", headers=auth), timeout=25) as stream:
+                  print("Retired the queued older ledger comparison", stream.status)
+          else:
+              print("Preserved preceding observation", old["status"], old["run_attempt"])
+          PY
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 4471e73bcf5c4454e49475b4a6a491b02d50f7ac
@@ -44,13 +59,13 @@ jobs:
       - name: Compare Git blobs and prior filings
         run: |
           set -euo pipefail
-          python3 worker/research/math-fleet/workers/w249/checks/publication/audit_ready_landing.py queue canonical report.json
+          python -X utf8 worker/research/math-fleet/workers/w249/checks/publication/audit_ready_landing.py queue canonical report.json
       - name: Save the immutable comparison to the publication worker
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 - <<'PY'
+          python -X utf8 - <<'PY'
           import base64, json, os, pathlib, subprocess
           name = "research/math-fleet/workers/w249/checks/publication/current-ready-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + ".json"
           req = {"branch":"research/math-fleet/w249","message":"Publication recovery: record current canonical and signed dispositions for the live proof queue",
