@@ -58,7 +58,7 @@ Mingyu Jeong's December 3 preprint states a stronger unrestricted packing constr
 
 ## An exact finite certificate with no special functions
 
-At radius 50, take the center with lattice-basis coordinates $(1/2,1/2)$. The quadratic form of the lattice is $Q(u,v)=u^2+uv+v^2$. Exact integer enumeration gives 9,078 sites and maximum fourfold squared radius 9,997. Thus these sites have diameter at most $\sqrt{9997}<100$. For comparison the centered mean for radius 50 is $5000\pi/\sqrt3<27500000/3031<9074$, using $\pi<22/7$ and $\sqrt3>433/250$. The following finite arithmetic verifies the certificate. The bounds on i and j include every solution because $Q(u,v)\geq(u^2+v^2)/2$.
+At radius 50, take the center with lattice-basis coordinates $(1/2,1/2)$. The quadratic form of the lattice is $Q(u,v)=u^2+uv+v^2$. Exact integer enumeration gives 9,078 sites and maximum fourfold squared radius 9,997. Thus these sites have diameter at most $\sqrt{9997}<100$. For comparison the translation mean for radius 50 is $5000\pi/\sqrt3<27500000/3031<9074$, using $\pi<22/7$ and $\sqrt3>433/250$. The following finite arithmetic verifies the certificate. The bounds on i and j include every solution because $Q(u,v)\geq(u^2+v^2)/2$.
 
 ```python
 values = []
@@ -72,3 +72,47 @@ assert len(values) == 9078 and max(values) == 9997
 ```
 
 More generally $M(R)$ itself is computable by rational arithmetic when $R^2$ is rational. Translate a point of a maximizing cluster to the origin. Every site of the cluster then belongs to the finite set $V=\{v\in\Lambda:Q(v)\leq4R^2\}$. Enumerate centers at the sites of V, at midpoints of its pairs, and at circumcenters of its noncollinear triples. Count how many sites of V lie within squared distance $R^2$ of each center. The largest count equals $M(R)$. Indeed a smallest enclosing disk of the chosen cluster has such a center, has radius at most R, and encloses the cluster. Every counted disk is an admissible translate for the original maximum. The characterization of the smallest enclosing disk follows by separating its center from the convex hull of the sites on its boundary if that center could move inward. In the plane Carathéodory then leaves one point, a diameter pair, or a circumcircle triple. Circumcenters solve two linear equations with rational coefficients in lattice coordinates, so each comparison is exact.
+
+## An elementary uniform proof from the lattice rows
+
+The following separate proof gives
+$$
+ M(R)-\frac{2\pi}{\sqrt3}R^2\geq \frac{\sqrt{hR}}{5120000}
+ \quad\text{for }R\geq2000h,\qquad h=\sqrt3/2.
+$$
+It uses only elementary chord lengths, derivatives, and averaging. The constant is smaller than the Fourier constant.
+
+The triangular lattice has horizontal rows of spacing h and horizontal site period one in each row. Set $r=R/h$. For a vertical shift with phase $z\in[0,1]$, measured in rows inward from the top of the disk, average the number of occupied sites over one horizontal translation period. Each row contributes its chord length, so the conditional mean is
+$$
+ S(z)=2h\sum_{j\in\mathbb Z} f_r(z+j),\qquad
+ f_r(s)=\begin{cases}\sqrt{s(2r-s)},&0\leq s\leq 2r,\\0,&\text{otherwise}.\end{cases}
+$$
+The row staggering disappears under horizontal averaging. Then $S$ is one-periodic, $S(z)\leq M(R)$, and $\int_0^1S(z)\,dz=\pi R^2/h$.
+
+Use $\tau=1/256$ and the centered difference $\Delta_\tau g(s)=g(s+\tau)+g(s-\tau)-2g(s)$. Fix $0\leq z\leq\tau/100$. Single out the top row $j=0$ and the row $j_0$ nearest to the bottom tangency, choosing a nearest integer to $2r-z$. Put $g(s)=\sqrt{\max(s,0)}$. On this interval
+$$
+ \Delta_\tau g(z)\geq\sqrt\tau-2\sqrt{\tau/100}=\tfrac45\sqrt\tau.
+$$
+At every real b we have $\Delta_\tau g(b)\geq(\sqrt2-2)\sqrt\tau$. Indeed, scale to $\tau=1$. The second difference is nonnegative at $b\leq0$ and decreases on $[0,1]$ by direct differentiation. For $b>1$ its derivative is nonnegative by convexity of $s\mapsto1/\sqrt s$. Its minimum is attained at one. In particular the lower bound at the bottom row exceeds $-3\sqrt\tau/5$.
+
+For arguments $|s|\leq1$ the error of approximating $f_r(s)$ by $\sqrt{2r}\,g(s)$ is at most $1/\sqrt{2r}$, by rationalizing the square root for $s\geq0$. By symmetry this approximation holds at the bottom with $s$ replaced by $2r-s$. All three arguments at the top are within one of zero, and all three at the bottom are within one of $2r$. Thus the sum of the two singled-out row differences is at least $\sqrt{2r\tau}/5-8/\sqrt{2r}$.
+
+For the other rows, on $0<s<2r$ the exact curvature satisfies
+$$
+ |f_r''(s)|=\frac{r^2}{[s(2r-s)]^{3/2}}
+ \leq\frac{\sqrt r}{\min(s,2r-s)^{3/2}}.
+$$
+During each of these second differences, every contributing argument stays at least $1/4$ of a row from both endpoints. Indeed, shifting by at most $\tau$ keeps all rows other than $j_0$ at distance at least $1/2-\tau$ from the bottom tangency and all rows other than zero at distance at least $1-z-\tau$ from the top. At any intermediate shift, split the contributing rows at the midpoint of the disk. The distances on either half start at or above $1/4$ and differ by one. The sum of their inverse powers $3/2$ is at most
+$$
+ 2\sum_{m\geq0}(m+1/4)^{-3/2}
+ \leq 2\left(8+\int_0^\infty (t+1/4)^{-3/2}\,dt\right)=24.
+$$
+Integrating the second derivatives against the triangular kernel $\tau-|u|$ on $[-\tau,\tau]$ bounds the total loss from these rows by $24\sqrt r\,\tau^2$. Rows identically outside the disk throughout this interval contribute zero.
+
+Combining the inequalities, for $r\geq2000$,
+$$
+ \frac{\Delta_\tau S(z)}{2h}\geq
+ \frac{\sqrt{2r\tau}}5-24\sqrt r\,\tau^2-\frac8{\sqrt{2r}}
+ \geq \frac{\sqrt r}{200}.
+$$
+For example, after dividing by $\sqrt r$, the positive term exceeds $1/80$, the curvature loss is below $1/2000$, and the endpoint approximation loss is at most $1/250$. Since $S(z\pm\tau)\leq M(R)$, it follows that $M(R)-S(z)\geq h\sqrt r/200$ throughout an interval of length $1/25600$. Integrating the nonnegative function $M(R)-S(z)$ over one full period gives the displayed uniform lower bound.
