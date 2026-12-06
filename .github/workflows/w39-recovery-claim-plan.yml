@@ -22,7 +22,7 @@ jobs:
           head=$(git rev-parse refs/remotes/origin/agent-operations)
           legacy=$(git rev-parse refs/remotes/origin/math-fleet-control)
           worker=$(git rev-parse refs/remotes/origin/w39)
-          test "$worker" = 017cf353a99e432d1e423070d9b0c46962afcdcd
+          test "$worker" = 807ffa2e46bb07ba08840c7b2be53e4f4cf9529b
           git show "$head:research/agent-operations/CONTROL.json" > state.json
           git show "$legacy:research/math-fleet/CONTROL.json" > legacy.json
           git show b3d1c02df19ff611f09db16196e825ef6adc1072:tools/agent_claims.py > agent_claims.py
@@ -30,7 +30,7 @@ jobs:
           python3 - <<'PY'
           import datetime, json
           from pathlib import Path
-          action = {"op":"claim","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261205t2232z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          action = {"op":"claim","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261206t1842z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
           Path("action.json").write_text(json.dumps(action)+"\n")
           PY
           python3 agent_claims.py --state state.json --action action.json --head "$head" --blob "$(git hash-object state.json)" --legacy-state legacy.json --legacy-head "$legacy" --legacy-blob "$(git hash-object legacy.json)" > proposal.json
