@@ -9,12 +9,12 @@ open Erdos132.ExtensionCensus (Plane)
 open Erdos132.PackedTriangle (Edge)
 open Erdos132.EqualityPattern (code radius)
 open Erdos132.ReindexedPattern (Matches edge)
-open Erdos132.CircleChordProgressions (sq sq_mul sq_pos)
+open Erdos132.CircleChordProgressions (sq_mul sq_pos)
 open Erdos132.CyclicRimGeometry (complex complex_injective distance_coordinates)
 open Erdos132.ThirteenUnlabelledRigidity (sites SimilarSets)
 
 private theorem orientation_sq {ρ : ℂ →+* ℂ} (which : ρ=RingHom.id ℂ ∨ ρ=starRingEnd ℂ)
-    (z : ℂ) : sq (ρ z)=sq z := by
+    (z : ℂ) : Erdos132.CircleChordProgressions.sq (ρ z)=Erdos132.CircleChordProgressions.sq z := by
   rcases which with rfl|rfl
   · rfl
   · change z.re^2+(-z.im)^2=z.re^2+z.im^2
@@ -46,14 +46,14 @@ theorem matches_of_similar {w v : ℕ} (f g : Vertex ↪ Plane)
     rw [point i,point j,equal]
   let σ : Equiv.Perm Vertex := Equiv.ofBijective h ⟨inj,Finite.injective_iff_surjective.mp inj⟩
   have metric (i j : Vertex) :
-      (dist (f i) (f j))^2 = sq B*(dist (g (σ i)) (g (σ j)))^2 := by
+      (dist (f i) (f j))^2 = Erdos132.CircleChordProgressions.sq B*(dist (g (σ i)) (g (σ j)))^2 := by
     have diff : complex (f i)-complex (f j) = B*ρ (complex (g (σ i))-complex (g (σ j))) := by
       change complex (f i)-complex (f j)=B*ρ (complex (g (h i))-complex (g (h j)))
       rw [point i,point j,map_sub]
       ring
     rw [←distance_coordinates,←distance_coordinates,diff,sq_mul,orientation_sq orientation]
   have lengths (e : Edge) :
-      (radius f e)^2 = sq B*(radius (σ.toEmbedding.trans g) e)^2 := metric e.val.1 e.val.2
+      (radius f e)^2 = Erdos132.CircleChordProgressions.sq B*(radius (σ.toEmbedding.trans g) e)^2 := metric e.val.1 e.val.2
   have positive := sq_pos nonzero
   refine ⟨σ,?_⟩
   intro e d

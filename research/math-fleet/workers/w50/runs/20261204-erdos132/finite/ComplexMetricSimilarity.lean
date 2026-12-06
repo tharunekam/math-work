@@ -2,7 +2,7 @@ import CircleChordProgressions
 
 namespace Erdos132.ComplexMetricSimilarity
 
-open Erdos132.CircleChordProgressions (sq sq_mul sq_pos)
+open Erdos132.CircleChordProgressions (sq_mul sq_pos)
 
 /-- A Euclidean similarity in complex coordinates, allowing either orientation. -/
 def Similar {ι : Type*} (f g : ι → ℂ) : Prop :=
@@ -11,21 +11,21 @@ def Similar {ι : Type*} (f g : ι → ℂ) : Prop :=
 
 private theorem two_anchors {ι : Type*} (z w : ι → ℂ) (a b : ι)
     (za : z a = 0) (wa : w a = 0) (zb : z b = 1) (wb : w b = 1)
-    (lengths : ∀ i j, sq (z i-z j) = sq (w i-w j)) :
+    (lengths : ∀ i j, Erdos132.CircleChordProgressions.sq (z i-z j) = Erdos132.CircleChordProgressions.sq (w i-w j)) :
     (∀ i, z i = w i) ∨ ∀ i, z i = starRingEnd ℂ (w i) := by
-  have radial (i : ι) : sq (z i) = sq (w i) := by
+  have radial (i : ι) : Erdos132.CircleChordProgressions.sq (z i) = Erdos132.CircleChordProgressions.sq (w i) := by
     simpa only [za,wa,sub_zero] using lengths i a
   have horizontal (i : ι) : (z i).re = (w i).re := by
     have p := radial i
     have q := lengths i b
     rw [zb,wb] at q
-    simp only [sq,Complex.sub_re,Complex.sub_im,Complex.one_re,Complex.one_im,sub_zero] at p q
+    simp only [Erdos132.CircleChordProgressions.sq,Complex.sub_re,Complex.sub_im,Complex.one_re,Complex.one_im,sub_zero] at p q
     nlinarith only [p,q]
   have vertical (i j : ι) : (z i).im*(z j).im = (w i).im*(w j).im := by
     have p := radial i
     have q := radial j
     have d := lengths i j
-    simp only [sq,Complex.sub_re,Complex.sub_im,horizontal] at p q d
+    simp only [Erdos132.CircleChordProgressions.sq,Complex.sub_re,Complex.sub_im,horizontal] at p q d
     nlinarith only [p,q,d]
   by_cases all : ∀ i, (z i).im = (w i).im
   · exact Or.inl (fun i => Complex.ext (horizontal i) (all i))
@@ -53,7 +53,7 @@ private theorem two_anchors {ι : Type*} (z w : ι → ℂ) (a b : ι)
 ambient similarity. No noncollinearity or generic-position assumption is needed. -/
 theorem of_squared {ι : Type*} (f g : ι → ℂ) (a b : ι)
     (fne : f b ≠ f a) (gne : g b ≠ g a) (c : ℝ)
-    (metric : ∀ i j, sq (f i-f j) = c * sq (g i-g j)) :
+    (metric : ∀ i j, Erdos132.CircleChordProgressions.sq (f i-f j) = c * Erdos132.CircleChordProgressions.sq (g i-g j)) :
     Similar f g := by
   let u := f b-f a
   let v := g b-g a
@@ -67,14 +67,14 @@ theorem of_squared {ι : Type*} (f g : ι → ℂ) (a b : ι)
   have restoreG (i j : ι) : (w i-w j)*v = g i-g j := by
     dsimp only [w]
     field_simp [vn] <;> ring
-  have anch : sq u = c * sq v := metric b a
-  have equal (i j : ι) : sq (z i-z j)=sq (w i-w j) := by
+  have anch : Erdos132.CircleChordProgressions.sq u = c * Erdos132.CircleChordProgressions.sq v := metric b a
+  have equal (i j : ι) : Erdos132.CircleChordProgressions.sq (z i-z j)=Erdos132.CircleChordProgressions.sq (w i-w j) := by
     apply mul_right_cancel₀ (sq_pos un).ne'
     calc
-      sq (z i-z j)*sq u = sq (f i-f j) := (sq_mul _ _).symm.trans (congrArg sq (restoreF i j))
-      _ = c * sq (g i-g j) := metric i j
-      _ = c * (sq (w i-w j)*sq v) := by rw [←sq_mul,restoreG]
-      _ = sq (w i-w j)*sq u := by rw [anch]; ring
+      Erdos132.CircleChordProgressions.sq (z i-z j)*Erdos132.CircleChordProgressions.sq u = Erdos132.CircleChordProgressions.sq (f i-f j) := (sq_mul _ _).symm.trans (congrArg Erdos132.CircleChordProgressions.sq (restoreF i j))
+      _ = c * Erdos132.CircleChordProgressions.sq (g i-g j) := metric i j
+      _ = c * (Erdos132.CircleChordProgressions.sq (w i-w j)*Erdos132.CircleChordProgressions.sq v) := by rw [←sq_mul,restoreG]
+      _ = Erdos132.CircleChordProgressions.sq (w i-w j)*Erdos132.CircleChordProgressions.sq u := by rw [anch]; ring
   have za : z a=0 := by simp [z]
   have wa : w a=0 := by simp [w]
   have zb : z b=1 := div_self un

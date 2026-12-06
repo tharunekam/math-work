@@ -19,17 +19,17 @@ set_option maxRecDepth 40000
 set_option maxHeartbeats 6000000
 
 private def Ordered (word : ℕ) (marks : List ℕ) (v : ℕ→ℝ) : Prop :=
-  ∀ i j : Fin marks.length, 13<occurrences i.val 78 word → marks.getD i.val 0<marks.getD j.val 0 →
-    0<occurrences j.val 78 word → v i.val<v j.val
+  ∀ i j : Fin marks.length, 13 < occurrences i.val 78 word → marks.getD i.val 0 < marks.getD j.val 0 →
+    0 < occurrences j.val 78 word → v i.val < v j.val
 
 private theorem from_agreement {word : ℕ} {marks : List ℕ} {v : ℕ→ℝ}
-    (agree : Agrees v marks) (positive : 0<v 0) (den : 0<marks.getD 0 0) : Ordered word marks v := by
+    (agree : Agrees v marks) (positive : 0 < v 0) (den : 0 < marks.getD 0 0) : Ordered word marks v := by
   intro i j _ diff _
   have hi := agree i
   have hj := agree j
   have cast : (marks.getD i.val 0 : ℝ)<(marks.getD j.val 0 : ℝ) := by exact_mod_cast diff
   have larger := mul_lt_mul_of_pos_right cast positive
-  have denpos : (0:ℝ)<marks.getD 0 0 := by exact_mod_cast den
+  have denpos : (0:ℝ) < marks.getD 0 0 := by exact_mod_cast den
   by_contra! reversed
   have nonnegative := mul_nonneg denpos.le (sub_nonneg.mpr reversed)
   nlinarith only [hi,hj,larger,nonnegative]
@@ -46,7 +46,7 @@ private theorem for_named (i : Fin 325) (f : Vertex ↪ Plane) (v : ℕ→ℝ)
       have m := real 0 1
       have tag : key Erdos132.ThirteenExceptionalPencils.word124 0 1=0 := by decide
       rw [tag] at m
-      have pos : 0<v 0 := m ▸ sq_pos_of_pos (dist_pos.mpr (f.injective.ne (by decide)))
+      have pos : 0 < v 0 := m ▸ sq_pos_of_pos (dist_pos.mpr (f.injective.ne (by decide)))
       exact from_agreement (Erdos132.ThirteenExceptionalPencils.orbit124 f v real) pos (by decide)
   by_cases b : i=151
   · subst i
@@ -54,17 +54,17 @@ private theorem for_named (i : Fin 325) (f : Vertex ↪ Plane) (v : ℕ→ℝ)
     refine ⟨marks,by simp [records,marks],?_⟩
     change Realizes Erdos132.ThirteenExceptionalPencils.word151 f v at real
     obtain ⟨pos,h0,h1,_,h5,_⟩ := Erdos132.ThirteenExceptionalPencils.orbit151 f v real
-    have sole : ∀ c : Fin 6, 13<occurrences c.val 78 (representative 151) → c=4 := by decide
+    have sole : ∀ c : Fin 6, 13 < occurrences c.val 78 (representative 151) → c=4 := by decide
     have above : ∀ c : Fin 6, marks.getD 4 0 < marks.getD c.val 0 → c=0 ∨ c=1 ∨ c=5 := by decide
     intro c j heavy increase _
     have eq := sole c heavy
     subst c
     rcases above j increase with e|e|e <;> subst j
-    · change v 4<v 0
+    · change v 4 < v 0
       linarith
-    · change v 4<v 1
+    · change v 4 < v 1
       linarith
-    · change v 4<v 5
+    · change v 4 < v 5
       linarith
   by_cases c : i=213
   · subst i
@@ -92,23 +92,23 @@ distance with at most two larger realized lengths is rare. -/
 theorem top_three {word : ℕ} (covered : Covered word) (f : Vertex ↪ Plane)
     (physical : ∀ e g : Edge, code word e=code word g ↔ radius f e=radius f g)
     {d : ℝ} (live : d∈spectrum (univ.map f))
-    (rank : ((spectrum (univ.map f)).filter (fun t => d<t)).card≤2) :
+    (rank : ((spectrum (univ.map f)).filter (fun t => d < t)).card≤2) :
     d∈rareDistances (univ.map f) := by
   classical
   obtain ⟨i,σ,_,matching⟩ := Erdos132.ThirteenWordOrbit.measured_representative covered f physical
   let g := σ.toEmbedding.trans f
   obtain ⟨length,measured⟩ := Erdos132.EqualityPattern.palette_of_pattern (representative i) g matching
-  have metric (a b : Vertex) (ab : a<b) : dist (g a) (g b)=length (colour (representative i) a b) :=
+  have metric (a b : Vertex) (ab : a < b) : dist (g a) (g b)=length (colour (representative i) a b) :=
     measured ⟨(a,b),ab⟩
   obtain ⟨v,real,palette⟩ := Erdos132.RhombusPolarization.from_palette g length metric
   obtain ⟨marks,mem,order⟩ := for_named i g v real
   have width := Erdos132.RigidRareRanks.width mem
-  have measuredOrder (a b : Fin marks.length) (heavy : 13<occurrences a.val 78 (representative i))
-      (increase : marks.getD a.val 0<marks.getD b.val 0) (present : 0<occurrences b.val 78 (representative i)) :
+  have measuredOrder (a b : Fin marks.length) (heavy : 13 < occurrences a.val 78 (representative i))
+      (increase : marks.getD a.val 0 < marks.getD b.val 0) (present : 0 < occurrences b.val 78 (representative i)) :
       (length a.val)^2<(length b.val)^2 := by
     calc
       (length a.val)^2=v a.val := (palette _ (a.isLt.trans_le width)).symm
-      _<v b.val := order a b heavy increase present
+      _ < v b.val := order a b heavy increase present
       _=(length b.val)^2 := palette _ (b.isLt.trans_le width)
   have same : univ.map g=univ.map f := Erdos132.ReindexedPattern.same_sites σ f
   have rare : d∈rareDistances (univ.map g) :=
