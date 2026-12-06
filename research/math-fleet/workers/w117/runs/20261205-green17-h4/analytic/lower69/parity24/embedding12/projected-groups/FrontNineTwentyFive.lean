@@ -1,5 +1,4 @@
 import AllProfileMaps
-import MergeCatalogueRegions
 
 /-! Only the first nine sites of a sparse parity have to be classified to lift the original lower bound to 25. -/
 namespace Green17Projected.Registry
@@ -14,7 +13,8 @@ theorem twenty_five_from_front (groups : AllBuckets) (classifies : FrontNineComp
     (evenFloor : 12≤Green17Embed12.Catalogue.population (half f 0) 139)
     (oddFloor : 12≤Green17Embed12.Catalogue.population (half f 1) 139) :
     25≤Green17Embed12.Catalogue.population f 278 := by
-  by_contra tiny
+  apply Nat.le_of_not_gt
+  intro tiny
   have eqn:=pair_count f 139
   change Green17Embed12.Catalogue.population f 278=
     Green17Embed12.Catalogue.population (half f 0) 139+Green17Embed12.Catalogue.population (half f 1) 139 at eqn

@@ -36,7 +36,7 @@ jobs:
           code="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
           cd work
           export LEAN_PATH="$PWD"
-          cp "$code"/{SelectRaw,SelectMeaning,SelectRegistry,AllProfileMaps}.lean .
+          cp "$code"/{SelectRaw,SelectMeaning,SelectRegistry,AllProfileMaps,FrontNineTwentyFive,BoundaryParities}.lean .
           cp "$code"/../{Embed12Rules,Catalogue26}.lean .
           cp "$code"/profile-pages/*.lean .
           python3 -I - "$code" <<'PY'
@@ -55,7 +55,7 @@ jobs:
           PY
           function compile() {
             local m="$1"
-            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log"; return 1; }
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -DmaxHeartbeats=0 -DmaxRecDepth=100000 -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log"; return 1; }
             if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log";then return 1;fi
             sha256sum "$m.lean" "$m.olean" > "$root/results/$m.sha256"
           }
@@ -66,6 +66,8 @@ jobs:
           compile SelectRegistry
           seq -w 0 75 | xargs -P 2 -I '{}' bash -c 'compile "PhysicalMap0$1"' _ '{}'
           compile AllProfileMaps
+          compile FrontNineTwentyFive
+          compile BoundaryParities
           grep -F "'Green17Projected.Registry.every_shape' depends on axioms:" "$root/results/AllProfileMaps.log"
           tar -c -I 'xz -3 -T2' -f "$root/results/all-physical-profile-maps.tar.xz" *.lean *.olean
           sha256sum "$root/results/all-physical-profile-maps.tar.xz" | tee "$root/results/archive-sha256.txt"

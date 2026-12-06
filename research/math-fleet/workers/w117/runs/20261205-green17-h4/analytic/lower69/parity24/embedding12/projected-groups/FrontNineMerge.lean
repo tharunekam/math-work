@@ -1,4 +1,5 @@
 import FrontNineTwentyFive
+import MergeCatalogueRegions
 
 /-! Every source CNF is indexed by the actual first two reds; the first original progression only requires initial index below nine. -/
 namespace Green17Projected.Registry
