@@ -1,0 +1,9 @@
+# The unrestricted distance-band minimum from order 500
+
+Write A_ij=f(|i−j|), D_ij=|i−j|, and q=n⁻²Σ_d(f(d)−d)². For all n ≥ 500 and all permutations of the positive distance labels fixing 0, log(per(A)/per(D)) ≥ q/256. The identity is the unique minimizing labeling in these dimensions.
+
+The new interval consists of the 50 orders 500 through 549. For a nonidentity permutation with q ≤ .020, grouped-cauchy-500.js checks 210 contiguous cells using the first variation at the natural matrix, convex Gaussian pair terms and a complex-circle remainder. The smallest normalized log-budget margin is .1268766. For .020 ≤ q ≤ .171, row-square-medium-500.js checks 151 cells. Its least adjusted lower bound is 1.2002666, versus a natural upper of 1.194739570. The analytic improvement and its sign and norm estimates are in cutoff-500-fourier.md. In particular, the spectral absolute value of the symmetric displacement circulant has exactly the same row squared norms as that circulant.
+
+For q ≥ .171 the finite capacity ladder applies. At .470 the all-band scale floor .625 already gives the requested gap. Raw row overlaps at successive upper endpoints .470, .207, and .174 are at least .237513175, .295031749, and .304189792, respectively. These give verified scale floors .9335, 1.0179, and 1.0275. Keeping q/256 in the logarithm proves the comparison successively at .207, .174, and .171. The identity gives equality when q=0. Orders above this new interval are covered by cutoff-550.md.
+
+Reproduce the three computations from this directory with `node grouped-cauchy-500.js`, `node row-square-medium-500.js natural-profile/profile.json`, and `node capacity-500.js natural-profile/profile.json`. Finite-Schatten-Gram and natural-scale enclosures are linked in cutoff-500-fourier.md. The unrestricted finite interval remaining is 21 through 499. The full original Lean theorem has no checker verdict yet.
