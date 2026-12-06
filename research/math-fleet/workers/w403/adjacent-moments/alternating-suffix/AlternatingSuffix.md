@@ -72,4 +72,39 @@ high marks. This is at least \(m=L/2\) when \(m\ge1208\).
 
 The low ordinary prefix \(3X=V-3+2VU\) has exactly \(a\) marks. In the notation of the ordered run-start identity, the seed followed by singleton runs is a single core with \(g=m\) lost starts and no free singletons. Each forced high mark covers a distinct lost start, since its exponent is at least \(2R+2\) and each lost start is below \(2R\). With \(m\) high marks the ordinary size is at least \(n=a+m\), and the exponent sum exceeds the exceptional sum by at least \(n\). The leading comparison rules out equality when \(n\ge5\), regardless of parities. For \(m<1208\) the exceptional support has at most 1208 maximal runs. The earlier 468,747-run theorem already excludes it whenever both cardinalities are odd, including \(n=3\). [Run-start identity and leading comparison](../ordered-run-starts/OrderedRunStarts.md) · [Earlier bounded-run theorem](../leading-term/UnboundedRuns.md)
 
-The independent exact replay compares the residual expressions with elementary sums of the actual binary masks, and decodes the bitstream with denominator 945 at every breakpoint. It checks all coprime period numerators, 6,132 arbitrary-seed profiles and 210 initial-run profiles; the latter include 60 beyond or at the uniform cutoff. [Replay](verify_alternating_suffix.cjs) · [Exact output](alternating-suffix-check.json)
+## Excluding wide translations as well
+
+For every seed described above, when
+\[
+ m\ge4096(h+1),\qquad R\ge\lceil5m/4\rceil ,
+\]
+the same separation holds for every finite ordinary support. The exceptional width is \(h+2m-1\); this includes translations for which the source does not fit in the narrow window. The preceding theorem handles \(R\ge h+2m-1\), so suppose \(R<h+2m-1\). Our hypotheses give \(R\ge h+1\).
+
+If \(P<0\), the forced linear word modulo \(4M\) is \(4M-B+3A\). Every relative position in \([h,R+1]\) is occupied. These ordinary exponents total at least \(\tfrac32R(R-h)>\tfrac{37}{20}mR\).
+
+If \(P>0\), the forced linear word \(u=(3X)\bmod4M\) now equals \(P\). Write \(s=\min(L,R)\). The high mask through its first \(R+s\) bits is
+\[
+ \bigl(D+2^Re_0+2^{h+L-R}\bigr)\bmod 2^{R+s}.
+\]
+To verify the correction, let \(H_{\rm full}=60e_3(X)-6e_3(3X)\). In the universal four-block formula the actual coefficients are \(G=BU/M+D+2PBU\) and \(H=H_{\rm full}+6e_2(P)BU\). Substituting \(3X=P+BU\) into \(G+M(H-2PG)\) gives
+\[
+ D+ME+BU/M+MBU(2D+6e_2(P)-4P^2).
+\]
+The last term vanishes modulo \(2^{R+s}\), and \(M(E-e_0)\) vanishes there too. All these bits are inside the known four-block prefix since \(s\le R\).
+
+The additional power of two creates at most one extra boundary and adds an integer at that boundary, preserving each protected odd denominator. Thus \([0,s)\) has at most two denominator-15 pieces; \([R,R+s)\) has at most three pieces of denominator 189 or 945. Their state numerators remain below \(2^t\), \(t=3h+17\), by the same magnitude estimate, also allowing the unit correction. Let \(q_0,q_1\) denote their respective populations. Then
+\[
+ q_0\ge(s-2t-6)/4,\qquad q_1\ge7(s-3t-105)/18,\qquad
+ 2q_0+3q_1\ge5s/3-(9t+251)/2 .
+\]
+Here \(s\ge5m/4\), \(t\le m/200\), and \(m\ge8192\), giving \((9t+251)/2\le m/12\). Therefore these marks alone have exponent sum at least \(R(2q_0+3q_1)\ge2mR\).
+
+For comparison with the full source, \(n=m+|\operatorname{bits}(A)|\) satisfies \(n+2\le257m/256\). The suffix offsets average \(h+m-1\), and every seed offset is below \(h\), so \(\sum T\le n(R+h+m)\). Also \(\log_2(n+2)\le m/32\): for \(k=\lfloor m/32\rfloor\ge256\) one has \(2^k\ge64k+62\ge2m\) by induction, and \(n+2\le2m\). Consequently
+\[
+ \sum T+\log_2((n+2)!)
+ \le(257/256)m\bigl(R+(257/256)m+m/32\bigr)
+ \le\frac{30069}{16384}mR<\frac{37}{20}mR .
+\]
+In both signs of \(P\) a single forced ordinary monomial exceeds the exceptional leading upper bound.
+
+The independent exact replay compares the residual expressions with elementary sums of the actual binary masks, and decodes the bitstream with denominator 945 at every breakpoint. It checks all coprime period numerators, 6,132 arbitrary-seed profiles and 210 initial-run profiles; the latter include 60 beyond or at the uniform cutoff. A further 775 wide profiles test the truncated linear word, including 13 at the large-suffix and minimum-shift boundaries. [Replay](verify_alternating_suffix.cjs) · [Exact output](alternating-suffix-check.json)

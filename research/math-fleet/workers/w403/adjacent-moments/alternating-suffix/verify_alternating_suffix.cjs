@@ -85,6 +85,39 @@ function initialRun(a,m,R) {
   check(12*d.q>=7*L-2415);
   if(m>=1208) check(d.q>=m);
 }
+function wide(A,h,m,R) {
+  const B=1n<<BigInt(h), L=2*m, U=1n<<BigInt(L), M=1n<<BigInt(R), P=3n*A-B;
+  const s=Math.min(L,R), end=R+s, modword=1n<<BigInt(end);
+  const X=A+B*(U-1n)/3n, u=mod(3n*X,4n*M);
+  check(R>=h+1 && R<h+L-1);
+  if(P<0n) {
+    check(u===4n*M-B+3n*A && 3n*A<B);
+    const q=R-h+2, sum=q*(3*R+h+1)/2;
+    if(m>=4096*(h+1) && 4*R>=5*m) check(20*sum>=37*m*R);
+    return "negative";
+  }
+  check(P>0n && u===P && B*U%(4n*M)===0n);
+  const a2=sigma(A,2),p2=sigma(P,2),a3=sigma(A,3),p3=sigma(P,3);
+  const x2=a2+B**2n*(U**2n-1n)/15n,x3=a3+B**3n*(U**3n-1n)/63n;
+  const e2=(X**2n-x2)/2n,e3=(X**3n-3n*X*x2+2n*x3)/6n;
+  const pp2=(P**2n-p2)/2n,pp3=(P**3n-3n*P*p2+2n*p3)/6n;
+  const G=(3n*X-u)/M+12n*e2-2n*pp2,H=60n*e3-6n*pp3;
+  const Y=mod(G+M*(H-2n*u*G),modword);
+  const a0=Q*p2-6n*Q*a2+378n*B**2n-315n*P**2n;
+  const a1=-630n*P*B,aA=252n*B**2n;
+  const e0=35n*P**3n+1890n*P*a2+945n*P*p2-126n*P*B**2n+18900n*a3-1890n*p3-300n*B**3n;
+  const events=[[0,a0],[L,a1],[2*L,aA],[R,e0],[h+L-R,Q]];
+  const roll=ledger(events,[s,R],end);
+  check(roll.out===Y);
+  for(const row of roll.rows){
+    if(row.start<s) check(row.den===15);
+    if(row.start>=R) check([189,945].includes(row.den));
+  }
+  const low=count(Y% (1n<<BigInt(s))), high=count(Y>>BigInt(R)),t=3*h+17;
+  check(4*low>=s-2*(t+3) && 18*high>=7*(s-3*(t+35)));
+  if(m>=4096*(h+1) && 4*R>=5*m) check(2*low+3*high>=2*m);
+  return "positive";
+}
 function verify() {
   const periods=[3,7,15,21,35,105,189,945].map(period);
   let general=0,p0=0,n0=0,boundary=0;
@@ -104,7 +137,18 @@ function verify() {
     const w=a+2*m;
     for(const R of [w,w+a,2*w+2]){ initialRun(a,m,R); ++runs; if(m>=1208) ++large; }
   }
-  return {periods,arbitrarySeedChecks:general,positiveSeed:p0,negativeSeed:n0,exactUniformBoundary:boundary,
+  const wideChecks={positive:0,negative:0}; let largeWide=0;
+  for(let h=1;h<=7;++h) for(let A=1n;A<1n<<BigInt(h);A+=2n) {
+    for(const m of [10*h+24, 21*h+39]) {
+      const w=h+2*m-1;
+      for(const R of [Math.ceil(5*m/4), Math.floor(3*m/2), w-1]) ++wideChecks[wide(A,h,m,R)];
+    }
+    if(A===1n || A===(1n<<BigInt(h))-1n) {
+      const m=4096*(h+1);
+      ++wideChecks[wide(A,h,m,Math.ceil(5*m/4))]; ++largeWide;
+    }
+  }
+  return {wideChecks,largeWide,largeWideShift:"m >= 4096*(h+1), R >= ceil(5*m/4)",periods,arbitrarySeedChecks:general,positiveSeed:p0,negativeSeed:n0,exactUniformBoundary:boundary,
     varyingInitialRuns:runs,largeInitialRunChecks:large,arbitrarySeedThreshold:"m >= 15*h+171",
     uniformRunThreshold:1208};
 }
