@@ -50,7 +50,9 @@ theorem exact_third :
 
 private theorem read_initial (word j : Nat) :
     fromWord word 0 ((j+1 : Nat) : Int)=word.testBit j := by
-  simp [fromWord,W51.DriverExtension.east_value,W51.ShieldLightRay.black]
+  have coordinate := W51.DriverExtension.east_value
+    (W51.ShieldLightRay.black (fun p => word.testBit (p-1))) 0 (j+1)
+  simpa [fromWord,W51.ShieldLightRay.black] using coordinate
 
 def thirdWait (s : Nat → Int → Bool) : Nat := delay (sample s (arrival s 0 0 2) 4)
 

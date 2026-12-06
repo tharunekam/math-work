@@ -110,6 +110,7 @@ private theorem scan (cost : Nat → Nat) (mono : ∀ a b, a≤b → cost a≤co
   | succ n ih =>
     obtain ⟨l,prior,bound,off,black⟩ := ih (by omega)
     let f := fun t => s t 0
+    change l≤spanWith cost (count f (v-n) n) at bound
     have counts : count f (v-(n+1)) (n+1)=count f (v-n) n+(if f (v-(n+1)) then 0 else 1) := by
       rw [count,show v-(n+1)+1=v-n by omega]
     cases color : s (v-(n+1)) 0 with
