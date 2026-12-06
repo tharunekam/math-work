@@ -35,7 +35,7 @@ theorem exact_independent_mass (e : ℝ) (he : 0≤e) (he1 : e≤1) :
     rw [summed] at unif quarter
     have hcard : (I.card:ℝ) < 6 := by linarith
     have hcardN : I.card < 6 := by exact_mod_cast hcard
-    have hcycle : ((∑ z ∈ I, cN z : ℕ):ℝ) < 3 := by linarith [Nat.cast_nonneg (R := ℝ) I.card]
+    have hcycle : ((∑ z ∈ I, cN z : ℕ):ℝ) < 3 := by linarith [(Nat.cast_nonneg I.card : (0 : ℝ) ≤ (I.card : ℝ))]
     have hcycleN : (∑ z ∈ I, cN z) < 3 := by exact_mod_cast hcycle
     have h1 : I.card ≤ 5 := by omega
     have h2 : (∑ z ∈ I, cN z) ≤ 2 := by omega
