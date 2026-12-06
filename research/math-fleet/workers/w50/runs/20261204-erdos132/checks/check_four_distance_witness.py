@@ -23,7 +23,7 @@ def main():
     if "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" not in lean:
         raise ValueError("wrong stock compiler")
     records = {}
-    for name, checkout in [("TriangularModels","prior"),("NineTenModels","prior"),("FourDistanceWitness","evidence")]:
+    for name, checkout in [("TriangularModels","prior"),("NineTenModels","prior"),("FourDistanceWitness","evidence"),("TriangularRareExamples","evidence")]:
         file = name+".lean"
         shutil.copyfile(root/checkout/PACKET/"finite"/file,out/file)
         command = ["lean.exe","-j1","-o",name+".olean",file]
@@ -37,7 +37,7 @@ def main():
         records[name] = {"command":command,"source_sha256":sha(out/file),"object_sha256":sha(out/(name+".olean")),
                          "log_sha256":sha(out/(name+".log")),"exit":0}
     (out/"witness.json").write_text(json.dumps({"lean":lean,"modules":records,"exit":0},indent=2)+"\n")
-    print("Exact nine-site Euclidean witness and global upper-bound reduction passed, exit status 0",flush=True)
+    print("Nine-site four-distance witness and physical rare-distance witnesses at sizes nine and ten accepted, exit status 0",flush=True)
 
 
 if __name__ == "__main__":
