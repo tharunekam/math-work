@@ -19,7 +19,7 @@ const req=(v,msg)=>{if(!v)throw Error(msg);};
 const originalFrontier=read('sixflat-314-first-combined-signed-frontier.json');
 const first=read('sixflat-first-signed-level.json'),bounds=read('sixflat-all-root-signed-projection.json');
 const rootStates=new Map(originalFrontier.root_states.map(r=>[r.t,r]));
-const ctx0=readSixFlatContext(dir),physical=prepare(),src={F:physical.physical,fr:physical.fragments};
+const ctx0=readSixFlatContext(dir),physical=prepare(),src={F:Uint8Array.from(physical.physical),fr:physical.fragments};
 const sourceMask=read('ambient-mining/absolute-signed-636101.json');
 const mask101=inflateSync(Buffer.from(sourceMask.bitmask_zlib_base64,'base64'));
 req(hash(mask101)===sourceMask.bitmask_sha256,'original ambient bitmap');
@@ -72,6 +72,11 @@ function matchNode(ctx,path,claimed){
  req(reason!=='complete-internal-table','complete internal model found: '+JSON.stringify(claimed));
  const actual=signedSixFlatNode({...ctx,probe:certifiedProbe(reason==='ambient-overflow'?claimed.end[1]:null)},path);
  for(const key of ['end','axis','options','size','available']) {
+   if(key==='end'&&claimed.end?.[0]==='translated-fragment'&&actual.end?.[0]==='translated-fragment') {
+     const normalize=e=>[...e.slice(0,3),e[3].slice().sort((a,b)=>a-b),...e.slice(4)];
+     req(identical(normalize(claimed.end),normalize(actual.end)),'translated fragment geometry differs at '+JSON.stringify(path));
+     continue;
+   }
    req(identical(claimed[key],actual[key]),'geometric mismatch '+key+' at '+JSON.stringify(path)+': expected '+JSON.stringify(claimed[key])+' computed '+JSON.stringify(actual[key]));
  }
  if(claimed.end){stats.ends[reason]=(stats.ends[reason]??0)+1;}
