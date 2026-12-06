@@ -2,17 +2,29 @@
 from bisect import bisect_right
 from fractions import Fraction
 from hashlib import sha256
-from itertools import combinations_with_replacement
+from heapq import merge
+from itertools import islice
 import json
 import sys
+
+if not __debug__:
+    raise RuntimeError("Run without -O so certificate assertions remain active.")
 
 certificate = json.load(sys.stdin)
 blocks = certificate["coordinates"]
 points = sorted(x for block in blocks for x in block)
 assert all(2**j <= x < 2**(j + 1) for j, block in enumerate(blocks) for x in block)
 assert len(points) == len(set(points))
-sums = {a + b for a, b in combinations_with_replacement(points, 2)}
-assert len(sums) == len(points) * (len(points) + 1) // 2
+# Merge sorted rows a + points[i:]. Keeping only the preceding sum makes peak
+# memory linear in the witness size, including for the larger block-31 certificate.
+rows = [map(a.__add__, islice(points, i, None)) for i, a in enumerate(points)]
+previous = None
+pair_count = 0
+for value in merge(*rows):
+    assert previous is None or previous < value
+    previous = value
+    pair_count += 1
+assert pair_count == len(points) * (len(points) + 1) // 2
 
 def minimum_prefix_ratio(lo, stop):
     # A(x) and floor(log2 x) are constant between events. The ratio decreases there.
@@ -32,5 +44,5 @@ for lo in (2, 2**10, 2**20):
                        "minimizer": witness, "upper_exclusive": stop}
 print(json.dumps({
     "coordinates_sha256": sha256(json.dumps(blocks, separators=(",", ":")).encode()).hexdigest(),
-    "unique_unordered_pair_sums_including_doubles": len(sums),
+    "unique_unordered_pair_sums_including_doubles": pair_count,
     "global_points": len(points), "prefix_ranges": ranges}, indent=2))
