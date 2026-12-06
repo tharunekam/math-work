@@ -7,13 +7,13 @@ import {geometricDescendantBounds} from "../../siss22-high/geometric_descendant_
 /** Test each verified anchor and all its physical descendants in the chosen
  * interval. A capped search records a partial outcome. Exact-area tails
  * produce new placement problems with entirely specified inventories. */
-export function positiveWindmillPrefixes({history,extras,rules,boards,minimum,maximum}) {
- const full=(1n<<BigInt(maximum))-1n, low=(1n<<52n)-1n;
+export function positiveWindmillPrefixes({history,extras,rules,boards,minimum,maximum,anchorCap=52}) {
+ const full=(1n<<BigInt(maximum))-1n, low=(1n<<BigInt(anchorCap))-1n;
  const index=indexSeedClosure(history,[...extras,...boards],rules);
  const initialBounds=geometricDescendantBounds(rules,full);
  const eligible=index.filter(full).survivors.filter(initialBounds.possible);
  const smaller=indexSeedClosure(eligible,[],initialBounds.retained);
- const start=prepareRestrictedClosure(rules.filter(r=>r[0]<=52));
+ const start=prepareRestrictedClosure(rules.filter(r=>r[0]<=anchorCap));
  const anchors=start(boards.map(h=>BigInt("0x"+h)),low,low);
  const targets=[],seen=new Set(),stats={},rows=[];
  for(const m of anchors.positive){
