@@ -1,0 +1,112 @@
+prelude
+import Init.Data.Nat.Bitwise.Lemmas
+import Init.Data.Vector.Basic
+import W868Draft.FoldRefutation
+
+/-!
+A finite certificate for the 11-vertex graph on line 524 of Olivier Lalonde's
+edge-5-critical census (graph6 J?`DQnrNvx_). Its 29 edges are listed in
+lexicographic order. The source contains all data used by the kernel.
+-/
+namespace W868.SmallestNonfold.Data
+
+open W868.FoldCertificate
+
+private def rows : Vector Nat 11 := ⟨HOST_MASKS, rfl⟩
+
+def adjacency (x y : Fin 11) : Bool := (rows.get x).testBit y.val
+
+theorem adjacency_symm : ∀ x y, adjacency x y = adjacency y x := by decide
+
+theorem adjacency_diag : ∀ x, adjacency x x = false := by decide
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 4000000 in
+private theorem triangleCommon : ∀ a b c : Fin 11,
+    adjacency a b = true → adjacency a c = true → adjacency b c = true →
+    ((rows.get a &&& rows.get b) &&& rows.get c) = 0 := by decide
+
+theorem noFour : ∀ a b c d : Fin 11,
+    adjacency a b = true → adjacency a c = true → adjacency a d = true →
+    adjacency b c = true → adjacency b d = true → adjacency c d = true → False := by
+  intro a b c d ab ac ad bc bd cd
+  have bit := congrArg (fun n : Nat => n.testBit d.val) (triangleCommon a b c ab ac bc)
+  change (rows.get a).testBit d.val = true at ad
+  change (rows.get b).testBit d.val = true at bd
+  change (rows.get c).testBit d.val = true at cd
+  simp [ad, bd, cd] at bit
+
+private def endpointTable : Vector (Fin 11 × Fin 11) 29 := ⟨EDGE_ENDPOINTS, rfl⟩
+private def faceTable : Vector (Fin 29 × Fin 29 × Fin 29) 22 := ⟨FACES, rfl⟩
+
+def endpoints (i : Fin 29) : Fin 11 × Fin 11 := endpointTable.get i
+def face (i : Fin 22) : Fin 29 × Fin 29 × Fin 29 := faceTable.get i
+def Triangle (a b c : Fin 29) : Prop := ∃ i, face i = (a,b,c)
+
+theorem listedEdges : ∀ i, adjacency (endpoints i).1 (endpoints i).2 = true := by decide
+
+/-- The second edge starts at the end of the first. The last edge joins
+the first and last vertices in the canonical endpoint ordering. -/
+theorem triangleIncidences : ∀ t,
+    (endpoints (face t).2.1).1 = (endpoints (face t).1).2 ∧
+    (endpoints (face t).2.2).1 = (endpoints (face t).1).1 ∧
+    (endpoints (face t).2.2).2 = (endpoints (face t).2.1).2 := by decide
+
+private def side (t : Fin 29 × Fin 29 × Fin 29) (x y : Fin 29) : Bool :=
+  ((t.1 == x && t.2.1 == y) || (t.2.1 == x && t.2.2 == y) || (t.2.2 == x && t.1 == y))
+/-- For each ordered pair of labels choose a candidate face, stored as a
+five-bit index in the row of the first label. The conflict test checks the
+actual edges of that face, so soundness is independent of the lookup data. -/
+private def faceIndexRows : Vector Nat 29 := ⟨FACE_INDEX_ROWS, rfl⟩
+
+private def faceIndex (x y : Fin 29) : Fin 22 :=
+  let field := ((faceIndexRows.get x) >>> (5 * y.val)) &&& 31
+  ⟨field % 22, Nat.mod_lt _ (by decide)⟩
+
+private def conflict (x y : Fin 29) : Bool :=
+  let t := face (faceIndex x y)
+  side t x y || side t y x
+
+private theorem witnessed (x y : Fin 29) (h : conflict x y = true) :
+    ∃ i : Fin 22, side (face i) x y = true ∨ side (face i) y x = true :=
+by
+  refine ⟨faceIndex x y, ?_⟩
+  change (side (face (faceIndex x y)) x y || side (face (faceIndex x y)) y x) = true at h
+  cases left : side (face (faceIndex x y)) x y with
+  | false => exact Or.inr (by simpa [left] using h)
+  | true => exact Or.inl rfl
+
+/-- The children of a split test colours 0, 1 and 2. Each leaf names two
+already equally coloured labels occurring together in a required triangle. -/
+private def refutation : Tree 29 :=
+  SEARCH_TREE
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+private theorem checked : valid conflict (fun _ => none) refutation = true := by rfl
+
+theorem noThreeColoring :
+    ¬ ∃ f : Fin 29 → Fin 3, ∀ a b c, Triangle a b c →
+      f a ≠ f b ∧ f b ≠ f c ∧ f c ≠ f a := by
+  rintro ⟨f,fold⟩
+  apply sound conflict refutation _ checked f _ (by simp)
+  have forward (i : Fin 22) (x y) (h : side (face i) x y = true) : f x ≠ f y := by
+    have diff := fold _ _ _ ⟨i,rfl⟩
+    simp [side] at h
+    rcases h with ((⟨rfl,rfl⟩ | ⟨rfl,rfl⟩) | ⟨rfl,rfl⟩)
+    · exact diff.1
+    · exact diff.2.1
+    · exact diff.2.2
+  intro x y xy
+  obtain ⟨i,h | h⟩ := witnessed x y xy
+  · exact forward i x y h
+  · exact (forward i y x h).symm
+
+end W868.SmallestNonfold.Data
+
+#print axioms W868.SmallestNonfold.Data.adjacency_symm
+#print axioms W868.SmallestNonfold.Data.adjacency_diag
+#print axioms W868.SmallestNonfold.Data.noFour
+#print axioms W868.SmallestNonfold.Data.listedEdges
+#print axioms W868.SmallestNonfold.Data.triangleIncidences
+#print axioms W868.SmallestNonfold.Data.noThreeColoring
