@@ -95,9 +95,18 @@ if (!Number.isInteger(cutoff) || !Number.isInteger(length) || cutoff < 5 || leng
   throw new Error("give a prime cutoff and a positive even interval length");
 }
 const options = process.argv.slice(4);
-if (options.length > 1 || (options.length && options[0] !== "--odd-reflection")) {
-  throw new Error("the optional argument is --odd-reflection");
+const single = options.length === 3 && options[0] === "--profile";
+if (!single && !(options.length === 0 || (options.length === 1 && options[0] === "--odd-reflection"))) {
+  throw new Error("use --odd-reflection, --profile B C, or no option");
 }
+if (single) {
+  const b = Number(options[1]), c = Number(options[2]);
+  if (!Number.isInteger(b) || b < 0 || b >= 3 || !Number.isInteger(c) || c < 0 || c >= 5) {
+    throw new Error("profile indices must be residues modulo 3 and 5");
+  }
+  const row = makeProfiles(cutoff, length, [[b, c]], weightedLeaf);
+  console.log(JSON.stringify({cutoff, length, profiles: row}));
+} else {
 const pairs = Array.from({length: 15}, (_, i) => [Math.floor(i / 5), i % 5]);
 const useReflection = options.length === 1;
 if (useReflection && cutoff > length) throw new Error("the reflection table requires cutoff <= length");
@@ -114,3 +123,4 @@ if (useReflection) {
 const certificate = {cutoff, length, profiles};
 if (useReflection) certificate.odd_reflection = true;
 console.log(JSON.stringify(certificate));
+}

@@ -1,0 +1,50 @@
+name: W843 build and independently check the eight cutoff-109 profiles
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-generate109.yml'
+      - 'research/math-fleet/workers/w843/finite109/witness109.json'
+      - 'research/math-fleet/workers/w843/finite109/checkpoint-profile.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: ['00', '01', '03', '10', '11', '12', '13', '14']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            research/math-fleet/workers/w843/finite-next
+            research/math-fleet/workers/w843/finite109
+      - name: Search one representative and replay each integer branch
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/w843-profile-$PROFILE"
+          mkdir -p "$work"
+          scripts=research/math-fleet/workers/w843/finite-next
+          data=research/math-fleet/workers/w843/finite109
+          node "$scripts/make-dual-tree.mjs" 109 312 --profile "${PROFILE:0:1}" "${PROFILE:1:1}" > "$work/certificate.json"
+          node "$scripts/replay-pair.mjs" "$work/certificate.json" "$data/witness109.json" --single-profile > "$work/verified.json"
+          cat "$work/verified.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w843-109-profile-${{ matrix.profile }}-${{ github.sha }}
+          path: ${{ runner.temp }}/w843-profile-${{ matrix.profile }}/
+          if-no-files-found: error
+      - name: Checkpoint the verified representative on the current worker branch
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/w843-profile-$PROFILE"
+          python3 -I research/math-fleet/workers/w843/finite109/checkpoint-profile.py "$PROFILE" "$work/certificate.json" "$work/verified.json"
