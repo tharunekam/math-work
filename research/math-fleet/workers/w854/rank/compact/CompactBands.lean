@@ -226,227 +226,227 @@ theorem ok24301 : PrimeList 24300 p24301 := by
 set_option maxRecDepth 250000 in
 theorem ok1536 : PrimeList 1535 p1536 := by
   rw [show p1536 = filt 1536 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 1536) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok2048 : PrimeList 2047 p2048 := by
   rw [show p2048 = filt 2048 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 2048) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok2560 : PrimeList 2559 p2560 := by
   rw [show p2560 = filt 2560 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 2560) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok3072 : PrimeList 3071 p3072 := by
   rw [show p3072 = filt 3072 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 3072) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok3584 : PrimeList 3583 p3584 := by
   rw [show p3584 = filt 3584 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 3584) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok4096 : PrimeList 4095 p4096 := by
   rw [show p4096 = filt 4096 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 4096) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok4608 : PrimeList 4607 p4608 := by
   rw [show p4608 = filt 4608 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 4608) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok5120 : PrimeList 5119 p5120 := by
   rw [show p5120 = filt 5120 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 5120) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok5632 : PrimeList 5631 p5632 := by
   rw [show p5632 = filt 5632 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 5632) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok6144 : PrimeList 6143 p6144 := by
   rw [show p6144 = filt 6144 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 6144) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok6656 : PrimeList 6655 p6656 := by
   rw [show p6656 = filt 6656 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 6656) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok7168 : PrimeList 7167 p7168 := by
   rw [show p7168 = filt 7168 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 7168) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok7680 : PrimeList 7679 p7680 := by
   rw [show p7680 = filt 7680 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 7680) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok8192 : PrimeList 8191 p8192 := by
   rw [show p8192 = filt 8192 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 8192) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok8704 : PrimeList 8703 p8704 := by
   rw [show p8704 = filt 8704 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 8704) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok9216 : PrimeList 9215 p9216 := by
   rw [show p9216 = filt 9216 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 9216) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok9728 : PrimeList 9727 p9728 := by
   rw [show p9728 = filt 9728 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 9728) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok10240 : PrimeList 10239 p10240 := by
   rw [show p10240 = filt 10240 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 10240) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok10752 : PrimeList 10751 p10752 := by
   rw [show p10752 = filt 10752 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 10752) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok11264 : PrimeList 11263 p11264 := by
   rw [show p11264 = filt 11264 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 11264) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok11776 : PrimeList 11775 p11776 := by
   rw [show p11776 = filt 11776 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 11776) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok12288 : PrimeList 12287 p12288 := by
   rw [show p12288 = filt 12288 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 12288) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok12800 : PrimeList 12799 p12800 := by
   rw [show p12800 = filt 12800 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 12800) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok13312 : PrimeList 13311 p13312 := by
   rw [show p13312 = filt 13312 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 13312) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok13824 : PrimeList 13823 p13824 := by
   rw [show p13824 = filt 13824 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 13824) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok14336 : PrimeList 14335 p14336 := by
   rw [show p14336 = filt 14336 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 14336) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok14848 : PrimeList 14847 p14848 := by
   rw [show p14848 = filt 14848 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 14848) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok15360 : PrimeList 15359 p15360 := by
   rw [show p15360 = filt 15360 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 15360) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok15872 : PrimeList 15871 p15872 := by
   rw [show p15872 = filt 15872 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 15872) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok16384 : PrimeList 16383 p16384 := by
   rw [show p16384 = filt 16384 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 16384) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok16896 : PrimeList 16895 p16896 := by
   rw [show p16896 = filt 16896 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 16896) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok17408 : PrimeList 17407 p17408 := by
   rw [show p17408 = filt 17408 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 17408) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok17920 : PrimeList 17919 p17920 := by
   rw [show p17920 = filt 17920 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 17920) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok18432 : PrimeList 18431 p18432 := by
   rw [show p18432 = filt 18432 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 18432) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok18944 : PrimeList 18943 p18944 := by
   rw [show p18944 = filt 18944 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 18944) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok19456 : PrimeList 19455 p19456 := by
   rw [show p19456 = filt 19456 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 19456) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok19968 : PrimeList 19967 p19968 := by
   rw [show p19968 = filt 19968 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 19968) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok20480 : PrimeList 20479 p20480 := by
   rw [show p20480 = filt 20480 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 20480) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok20992 : PrimeList 20991 p20992 := by
   rw [show p20992 = filt 20992 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 20992) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok21504 : PrimeList 21503 p21504 := by
   rw [show p21504 = filt 21504 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 21504) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok22016 : PrimeList 22015 p22016 := by
   rw [show p22016 = filt 22016 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 22016) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok22528 : PrimeList 22527 p22528 := by
   rw [show p22528 = filt 22528 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 22528) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok23040 : PrimeList 23039 p23040 := by
   rw [show p23040 = filt 23040 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 23040) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok23552 : PrimeList 23551 p23552 := by
   rw [show p23552 = filt 23552 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 23552) ok24301 (by decide) (by decide)
 
 set_option maxRecDepth 250000 in
 theorem ok24064 : PrimeList 24063 p24064 := by
   rw [show p24064 = filt 24064 p24301 from by decide +kernel]
-  exact filt_ok ok24301 (by decide) (by decide)
+  exact filt_ok (k := 24064) ok24301 (by decide) (by decide)
 
 end ForwardRanks854.Bands
 

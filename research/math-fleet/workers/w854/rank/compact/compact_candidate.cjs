@@ -33,7 +33,7 @@ function compactCandidate(whole,intervals) {
     "  refine ⟨?_, ?_⟩", "  · simpa using h.nodup", "  · intro p", "    simpa using h.mem p","");
   for(const k of cuts.filter(k=>k!==top))lines.push(opt+"theorem ok"+k+" : PrimeList "+(k-1)+" p"+k+" := by",
     "  rw [show p"+k+" = filt "+k+" p"+top+" from by decide +kernel]",
-    "  exact filt_ok ok"+top+" (by decide) (by decide)","");
+    "  exact filt_ok (k := "+k+") ok"+top+" (by decide) (by decide)","");
   lines.push("end ForwardRanks854.Bands","");
   const band=lines.join("\n")+"\n";
   let tail=whole.slice(stop);
