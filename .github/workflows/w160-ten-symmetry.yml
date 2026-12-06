@@ -6,14 +6,14 @@ on:
       - research/math-fleet/workers/w160/vega16/ten/symmetry-real/**
       - .github/workflows/w160-ten-symmetry.yml
 concurrency:
-  group: w160-fifteen-symmetry-repair
+  group: w160-fifteen-symmetry-repair-${{ github.sha }}
   cancel-in-progress: false
 permissions:
   contents: read
   actions: read
 jobs:
   verify:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -39,6 +39,22 @@ jobs:
         run: tar --zstd -xf common/kernel-shared.tar.zst
       - name: Check exact Lean sources and audit all theorem dependencies
         run: python evidence/research/math-fleet/workers/w160/vega16/ten/symmetry-real/check.py
+      - name: Print the exact native diagnostics and runner recovery record
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("result")
+          root.mkdir(exist_ok=True)
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and (path.suffix in (".txt", ".log", ".stdout", ".stderr") or path.name in ("verification.json", "verdict.json", "checks.json", "kernel.json", "symmetry.json")):
+                  print("BEGIN RAW NATIVE FILE " + str(path), flush=True)
+                  print(path.read_text(errors="replace"), flush=True)
+                  print("END RAW NATIVE FILE " + str(path), flush=True)
+          recovery = Path("evidence/research/math-fleet/workers/w160/vega16/ten/symmetry-real/runner-recovery.json")
+          (root / "runner-recovery.json").write_bytes(recovery.read_bytes())
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
