@@ -92,9 +92,10 @@ private theorem log_ratio_lower (x : ℝ) (hx : 1 < x) :
   have eq : (1+1/x)/(1-1/x) = (x+1)/(x-1) := by
     field_simp
   rw [eq] at h
-  simp only [Finset.sum_range_one, Nat.mul_zero, Nat.zero_add, pow_one,
+  simp only [Finset.sum_range_one, pow_one,
     Nat.cast_zero, mul_zero, zero_add, div_one] at h
-  linarith
+  calc 2/x = 2*(1/x) := by ring
+       _ ≤ _ := by linarith
 
 /-- A one-sided midpoint rule improves the original harmonic upper sequence. -/
 theorem gamma_le_midpoint (n : ℕ) :
@@ -107,8 +108,9 @@ theorem gamma_le_midpoint (n : ℕ) :
     have hj : 1 < 2*(j:ℝ)+2 := by linarith
     have gap := log_ratio_lower (2*(j:ℝ)+2) hj
     have same : (2*(j:ℝ)+2+1)/(2*(j:ℝ)+2-1) = ((j:ℝ)+1+1/2)/(j+1/2) := by
-      field_simp
-      <;> ring
+      apply (div_eq_div_iff (by linarith : 2*(j:ℝ)+2-1 ≠ 0)
+        (by positivity : (j:ℝ)+1/2 ≠ 0)).2
+      ring
     rw [same, Real.log_div (by positivity) (by positivity)] at gap
     have frac : 2/(2*(j:ℝ)+2) = ((j:ℝ)+1)⁻¹ := by
       rw [← one_div]
