@@ -1,0 +1,27 @@
+name: Reconcile the live filings for three marked-ready Erdős 107 packets
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-ready-erdos107.yml'
+      - 'research/math-fleet/workers/w382/audit/released-erdos107-packets.json'
+      - 'research/math-fleet/workers/w382/audit/released_erdos107.py'
+permissions:
+  contents: read
+jobs:
+  priority:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/audit
+      - name: Read the signed queue and pending PRs for the exact twenty paths
+        run: python3 research/math-fleet/workers/w382/audit/released_erdos107.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: released-erdos107-filing-status
+          path: released-packets-receipt.json
+          if-no-files-found: error
+          retention-days: 30
