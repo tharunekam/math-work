@@ -1,0 +1,982 @@
+{
+  "mode": "helpers",
+  "upstream": "b4eeacb116ff0a966ecaf63ffd6bd90a6a7d5bb1",
+  "source_dir": "runs/w67-712-r47483022840",
+  "imports": [
+    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite"
+  ],
+  "expected_environment": {
+    "upstream": "b4eeacb116ff0a966ecaf63ffd6bd90a6a7d5bb1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "archive_oleans": true,
+  "purpose": "Verify complete directed-row coverage across all 1,461 supplied 13-colour E173 shapes, exact ordinary counts and tetrahedron checks, all 10,266 explicit 98-fork witnesses, and the equality of the ordered index list with range 1461. The inherited ordinary classification source is separately pinned by the native receipt.",
+  "helpers": [
+    {
+      "module": "FleetHelpers.DirectedRowCensus",
+      "git_blob": "0a4c0b8d4644acef3d9e81ef9c44a643c0f762c6",
+      "exports": [
+        "FleetHelpers.DirectedRowCensus.possible_complete",
+        "FleetHelpers.DirectedRowCensus.enumerate_complete",
+        "FleetHelpers.DirectedRowCensus.roster_covers",
+        "FleetHelpers.DirectedRowCensus.ordinary_covers",
+        "FleetHelpers.DirectedRowCensus.independentRows_complete",
+        "FleetHelpers.DirectedRowCensus.cap_at",
+        "FleetHelpers.DirectedRowCensus.certified_ordinary"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusData",
+      "git_blob": "cc5e0b58744b1597f8706cd57daeda69aee51ea7",
+      "exports": [
+        "FleetHelpers.DirectedCensusData.Case.covers",
+        "FleetHelpers.DirectedCensusData.Case.witness_valid",
+        "FleetHelpers.DirectedCensusData.combine"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage00",
+      "git_blob": "baf18a9f45e5792602c40bf8f1dbf01c8349ba73",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage00.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage01",
+      "git_blob": "f5f37646dbfe79d51b51e84053456d85242a513d",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage01.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage02",
+      "git_blob": "72b7d3f8f9a08c9b6e2afaf01779788a8fcabaef",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage02.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage03",
+      "git_blob": "96dd93069ce711ef8a1c9f08555b7c886b76fa4f",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage03.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage04",
+      "git_blob": "f22bc36b744b0030dd837659b565842315fe661a",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage04.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage05",
+      "git_blob": "92759530afe50b30cf75f90e7f03682ba81b2976",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage05.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage06",
+      "git_blob": "b3d943f73a81e9427c073f5f70c6acb60305e798",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage06.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage07",
+      "git_blob": "b59319185ddc2159c00a53aa0e8ac18ab037c455",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage07.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage08",
+      "git_blob": "2ce623abc3f6a804744f1a9757f0cb02cac6e021",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage08.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage09",
+      "git_blob": "6d69a2903d660316459a2c219704d47f76a056f7",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage09.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage10",
+      "git_blob": "3efd3550b29adbc5b2608087b171cd6bf26ccac0",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage10.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage11",
+      "git_blob": "9ccf1da77343818cf829b8dbb483d10044f33bc3",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage11.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage12",
+      "git_blob": "f0e9696acc3e67e2d7e431cafb626929cddcfa94",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage12.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage13",
+      "git_blob": "8e8f2b6c19b7c880ed6d18b01185a8d5a50559a8",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage13.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage14",
+      "git_blob": "a861b095f365e9d587d4566ca77652240af32169",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage14.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage15",
+      "git_blob": "7a148155f85bc696e760b58aeb4ea3dbdb863260",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage15.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage16",
+      "git_blob": "c32c315bb943dacc8621b7cfeed2f32a16a9fcd4",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage16.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage17",
+      "git_blob": "be1d9cc5cd9251610a7ef49b93aa7f6d23b1b33b",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage17.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage18",
+      "git_blob": "b8f06584ba27d175ecfdc1bb0b8ff71d6006838b",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage18.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage19",
+      "git_blob": "818e27c84c86e42daa02cb2cea27fd0f4c238059",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage19.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage20",
+      "git_blob": "7052bcf33f39b759782b251270dfc80986decfe5",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage20.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage21",
+      "git_blob": "1d4b98663bc450ea2fa2a28d3bfcad1cd9d634d7",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage21.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage22",
+      "git_blob": "002f6d789bc4e872f1530b959bbcf58d7e341469",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage22.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage23",
+      "git_blob": "55365a988f8641aa58c0491042afe53b9a4c57ce",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage23.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage24",
+      "git_blob": "b5ea5e39d6bb68fa29f07c898716467bf240625a",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage24.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage25",
+      "git_blob": "7ec132490fc5a07d70ed1ed526b397e9a28ede7a",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage25.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage26",
+      "git_blob": "d4a0fbd71f1f12be806a224d3ae9cbe1779e9494",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage26.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage27",
+      "git_blob": "3f9235ead5b4b755061ba3812020520a1099171d",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage27.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage28",
+      "git_blob": "240eefbd80262f2ecb850d098cd11c091ef877f9",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage28.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage29",
+      "git_blob": "c32548e38103741a89bec6377f67a56d03d25f1e",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage29.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage30",
+      "git_blob": "2d19e562e382fa9694aacd7b0ead4900061506f1",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage30.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage31",
+      "git_blob": "3760e3002f16bc68ec7102049affc8fc46ce0ab4",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage31.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage32",
+      "git_blob": "5bb6fa6ff11696454e68562a575c2c75d7a20387",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage32.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage33",
+      "git_blob": "6d4c24df7ba43e0fc1db6c67f44658eb8e0d8461",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage33.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage34",
+      "git_blob": "05bed77276373ff8bca9c32c288b132f42352b20",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage34.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage35",
+      "git_blob": "78bfc8b743c483b45440b5d9533bfad6757d0b2e",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage35.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage36",
+      "git_blob": "ccb63dec182f0ca41411bac8a9a85f0832171d7c",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage36.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage37",
+      "git_blob": "c9386dbd45c2c619c156380c1f12ef09851814ad",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage37.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage38",
+      "git_blob": "fc2d8cad9c3691cf6ddd1f01a28bd7706cd2822c",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage38.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage39",
+      "git_blob": "83286051ca82d801c2c72b4f935693a9acb4ca0a",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage39.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage40",
+      "git_blob": "569f8a2ae9f21212e1a94ef897be22038b890a11",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage40.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage41",
+      "git_blob": "ac52acfb10857b9ec21f758ba138807fbeb238dd",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage41.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage42",
+      "git_blob": "1c8fc4fc52e0e5047bbcb3b3a0a7e6bfa89b1ebc",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage42.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage43",
+      "git_blob": "b7bc093292821dd14bcf752117fe1b893cb3f52c",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage43.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage44",
+      "git_blob": "4b9c9c6f6ce1804f99307f07c375dd16651650da",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage44.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage45",
+      "git_blob": "1f5d699dda5f880bf1884dca280e3848afa49aaa",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage45.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage46",
+      "git_blob": "0b7991b73d295c305658e6a67ff35c2b9b8f4433",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage46.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage47",
+      "git_blob": "2064ef0c49d7c8a140b33fa358d8e69dc14cad97",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage47.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage48",
+      "git_blob": "d958fe372fecc9bb3e32075d55e829ed4f9f6e1d",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage48.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage49",
+      "git_blob": "a7d8ff4ef561507dccc909061ccb69a488bbc5d2",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage49.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage50",
+      "git_blob": "54b9fd458447a99a487bae80b374d70efaf37779",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage50.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage51",
+      "git_blob": "04486940e75e6f5d2800cdf32f6e07410607cb0e",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage51.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage52",
+      "git_blob": "13ee6f878efb789b84dc8eb8440944ff9a03227b",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage52.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage53",
+      "git_blob": "d9ef542765fe509fc1b007501d0be73a088c1ca1",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage53.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage54",
+      "git_blob": "cc96d678b4d45dfa44450efedf9f225882187e63",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage54.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage55",
+      "git_blob": "f62beab698bbb97ee079292265dfc1e58eb1e292",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage55.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage56",
+      "git_blob": "6c58f4618a221be9eda7ba2051140c8db2ec9242",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage56.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage57",
+      "git_blob": "b38e3e619ce9b80b2340dddcef8b0d30497d818e",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage57.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage58",
+      "git_blob": "ccc6267c0044b8f46a301c36c97675f1b53b0172",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage58.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage59",
+      "git_blob": "b79c41ffcd80c691863e38a0671b8417cec3639c",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage59.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage60",
+      "git_blob": "911f0a8d1c4fe0dc3d318704c689e85794212aec",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage60.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage61",
+      "git_blob": "da1281f04c4440540560e2bf510836ca1e919850",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage61.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage62",
+      "git_blob": "62dae34798e9eb9c1bae54d998f6edf12f7f5b72",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage62.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage63",
+      "git_blob": "4cea8b79ed74be074c67fa0bc6fe671ff3eaa965",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage63.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage64",
+      "git_blob": "c8543605438dc87a5533db4e326053755803cde4",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage64.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage65",
+      "git_blob": "379b0c995b04aa3a55f0f877523c3ca531ae73c0",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage65.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage66",
+      "git_blob": "5d53e0b661f4ba11b9e2bc78319787bfc5aa4ce7",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage66.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage67",
+      "git_blob": "6c9fa446ab97810109ddcc92b7587edfaaf917c3",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage67.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage68",
+      "git_blob": "0ea465655118d58af804fea176a8ab65fb3bc20b",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage68.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage69",
+      "git_blob": "4d4d426e0d026ecd728629de1c0d19b79b7ed02b",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage69.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage70",
+      "git_blob": "817f69c3ceb061af84b637f8a77e380144c7b99c",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage70.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage71",
+      "git_blob": "0770652db0ee38f26402db9a4864536bf774c976",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage71.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage72",
+      "git_blob": "cdba0bd12a3d8e1c7035b6fb432e6739fd8a01a7",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage72.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage73",
+      "git_blob": "cf75dbd26793b204989d26c8e7ce5295792a89c5",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage73.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage74",
+      "git_blob": "4e02348428d56b1d02d5efeff7d6fef2a198b506",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage74.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage75",
+      "git_blob": "0fefccd2f1cff75e8540181a0933ee56f33a64a6",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage75.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage76",
+      "git_blob": "1a0aafe4ab8231f6c61e46cf29f9fff498ba2f09",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage76.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage77",
+      "git_blob": "07518d1c3cade432b2be98a71a7db07995580662",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage77.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage78",
+      "git_blob": "e09556620b7505806f43db7826508f50107e5476",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage78.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage79",
+      "git_blob": "03e8feb1fd9f59fe1460d94144a2a8a3a5658b0d",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage79.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage80",
+      "git_blob": "ebf6004d1c490d43a1b0ea1b372d9ad22aee8844",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage80.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage81",
+      "git_blob": "418e19f753e3bee69414c1e0069747fa04cdc22b",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage81.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage82",
+      "git_blob": "4c9a1892ec632362390b1f43b3cc791259a8c96e",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage82.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage83",
+      "git_blob": "1e2c998979c02e5cb4ed5ff4dc9713700d9ab95b",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage83.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage84",
+      "git_blob": "a34d66a6d9ffdb3365b0e6531f70acb610170012",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage84.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage85",
+      "git_blob": "5222cba99a4058571d1871474acfa177aa449b68",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage85.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage86",
+      "git_blob": "c435b2468979fd7ab92883960960d07675d02038",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage86.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage87",
+      "git_blob": "23e4a342098fca9280f252b4e0f219a32a49bc8c",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage87.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage88",
+      "git_blob": "ec2712cde0b11465e11d0e500c5b4630b28fa69b",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage88.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage89",
+      "git_blob": "5468ff29cd953c6f6d0128fb22042e868bb1477e",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage89.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage90",
+      "git_blob": "0112054f8fc33e19c021362d663a4a929a89c29c",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage90.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage91",
+      "git_blob": "4edb4fbf951e3f8a29326ac8d18f4a5cf79842d1",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage91.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage92",
+      "git_blob": "a97eb1aecfc059a16f17fad86a3bb7ec4c6d10df",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage92.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage93",
+      "git_blob": "7d51af6590f8edb3987b126f5731193d48b55e9c",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage93.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage94",
+      "git_blob": "df83d6d5d633e0e5de2e1f89b9b99c05dadab8e5",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage94.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage95",
+      "git_blob": "a6fb74a4376092bb5d41eda3d57c0b4ebeb0116a",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage95.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage96",
+      "git_blob": "389bc75630cae166171588d1d62bbc0f55be2751",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage96.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage97",
+      "git_blob": "fbcaf8397296076ddcacbc8f7b79a8598fb2f8f1",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage97.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage98",
+      "git_blob": "8351acb24d10a3b8a5e0aa75f955284940dfd673",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage98.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage99",
+      "git_blob": "6e571f557a60abfedcf5cae5a22b642c0c8715dd",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage99.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage100",
+      "git_blob": "c0042cdb2e3e68adbe923888d30ba487f7a1c9ff",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage100.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage101",
+      "git_blob": "996ae5689854aa787bcf113f7334af710f53924c",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage101.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage102",
+      "git_blob": "5178b4808ec59f8b46cb9bc2f5b0349a14c51fae",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage102.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage103",
+      "git_blob": "8a69333faafaaa59213e091e4ef21a7888f499f9",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage103.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage104",
+      "git_blob": "fc2dc599871124b8714a1c7e3957017da2c3947d",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage104.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage105",
+      "git_blob": "32445c10e4eb68ae42a8c027d53dd09e5c2c4b3a",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage105.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage106",
+      "git_blob": "fe924a4c4fade15ed2d9231890210613145719a1",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage106.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage107",
+      "git_blob": "83d055b77ee9fdbc2f56f5d9086c5eee49bf66e8",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage107.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage108",
+      "git_blob": "872d337384665fe7f9fa4efe1253c0e44384438b",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage108.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage109",
+      "git_blob": "dfd3e08cfdb0ca1e1b1f48a8176643448479b11e",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage109.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage110",
+      "git_blob": "12dec58d92413f5fb948030dc9fac9a62f56f7a5",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage110.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage111",
+      "git_blob": "6e9035b4cbc0a097f5846f2ffdc5c97ac5edaef9",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage111.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage112",
+      "git_blob": "c419623f236beb331efc3cd8e4acb44d17ce54db",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage112.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage113",
+      "git_blob": "9dc2af105bc8a44e5f4486a879b4f030bdf9d018",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage113.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage114",
+      "git_blob": "21fb9481ec796ebae3e80a389722089a7fd9312d",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage114.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage115",
+      "git_blob": "fdb790b0bc3d155340305b1292989cd1c5576552",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage115.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage116",
+      "git_blob": "7f073f620c6b2face1eb95046116d3ed543b28d6",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage116.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage117",
+      "git_blob": "f4a6ebfac4399d02f529c7bb22c12a7a10ab93c1",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage117.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage118",
+      "git_blob": "900680d0b0ea30a4c7ccbc4232b6eba03e7c55fc",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage118.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage119",
+      "git_blob": "b42703107070d17db6cb755af6fd959b22cd2b21",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage119.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage120",
+      "git_blob": "db904983bd060de22db99aa408498efe5327f42c",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage120.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusPage121",
+      "git_blob": "fa342e13de3242097c3df88f49f421a41c46e6a0",
+      "exports": [
+        "FleetHelpers.DirectedCensusPage121.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusGroup00",
+      "git_blob": "2c063ccc83a703cb67233457272927cf4342cb59",
+      "exports": [
+        "FleetHelpers.DirectedCensusGroup00.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusGroup01",
+      "git_blob": "7fe6b111769657708111f6c4fe826583c7021c39",
+      "exports": [
+        "FleetHelpers.DirectedCensusGroup01.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusGroup02",
+      "git_blob": "c872be0918ba1233ea98ce878839969c1f67ef91",
+      "exports": [
+        "FleetHelpers.DirectedCensusGroup02.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusGroup03",
+      "git_blob": "44d5d9a5d749e41798fd35c8cabcf4248445c1de",
+      "exports": [
+        "FleetHelpers.DirectedCensusGroup03.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusGroup04",
+      "git_blob": "216ee90de39eb340a4f924f5e463ca71262d55e2",
+      "exports": [
+        "FleetHelpers.DirectedCensusGroup04.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusGroup05",
+      "git_blob": "1c7026a9aabd50ddbf61fc7c0c19895f2be871ab",
+      "exports": [
+        "FleetHelpers.DirectedCensusGroup05.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusGroup06",
+      "git_blob": "55452aa4af72b971227aeec6669035b7673c36c9",
+      "exports": [
+        "FleetHelpers.DirectedCensusGroup06.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusGroup07",
+      "git_blob": "b12f8d01a980a95f61e14cbce4a7eb3d02d951d2",
+      "exports": [
+        "FleetHelpers.DirectedCensusGroup07.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusGroup08",
+      "git_blob": "fdcc5ff7a8cc934412411dd882d629a04391b7bd",
+      "exports": [
+        "FleetHelpers.DirectedCensusGroup08.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusGroup09",
+      "git_blob": "67f1c4cf4b4a517e822476c9d538a71ca0a0c79f",
+      "exports": [
+        "FleetHelpers.DirectedCensusGroup09.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusGroup10",
+      "git_blob": "8afd12f27da5b6123b7136ab1b9a9893bebd273f",
+      "exports": [
+        "FleetHelpers.DirectedCensusGroup10.all_valid"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DirectedCensusAll",
+      "git_blob": "4b684a23e50a7adfe7a3210a05c7e308b0b789e4",
+      "exports": [
+        "FleetHelpers.DirectedCensusAll.all_valid",
+        "FleetHelpers.DirectedCensusAll.ordinary_indices",
+        "FleetHelpers.DirectedCensusAll.number_of_assignments",
+        "FleetHelpers.DirectedCensusAll.all_orientations",
+        "FleetHelpers.DirectedCensusAll.every_witness"
+      ]
+    }
+  ]
+}
