@@ -44,7 +44,7 @@ private theorem ext_chain {j : ℕ} {M : Type*} [AddCommMonoid M] [Module ℚ M]
 
 theorem boundary_subdivision (j : ℕ) (c : Chain (j+1) E) :
     boundary j (subdivision (j+1) c) = subdivision j (boundary j c) := by
-  have h : (boundary j).comp (subdivision (j+1)) = (subdivision j).comp (boundary j) := by
+  have h : (boundary j).comp (subdivision (E := E) (j+1)) = (subdivision j).comp (boundary j) := by
     apply ext_chain
     intro s
     change boundary j (subdivision (j+1) (Finsupp.single s 1)) =
@@ -55,7 +55,7 @@ theorem boundary_subdivision (j : ℕ) (c : Chain (j+1) E) :
 
 theorem boundary_correction_zero (c : Chain 0 E) :
     boundary 0 (correction 0 c) = c - subdivision 0 c := by
-  have h : (boundary 0).comp (correction 0) = LinearMap.id - subdivision 0 := by
+  have h : (boundary 0).comp (correction (E := E) 0) = LinearMap.id - subdivision 0 := by
     apply ext_chain
     intro s
     change boundary 0 (correction 0 (Finsupp.single s 1)) =
@@ -68,7 +68,7 @@ theorem boundary_correction_zero (c : Chain 0 E) :
 theorem boundary_correction_succ (j : ℕ) (c : Chain (j+1) E) :
     boundary (j+1) (correction (j+1) c) =
       c - subdivision (j+1) c - correction j (boundary j c) := by
-  have h : (boundary (j+1)).comp (correction (j+1)) =
+  have h : (boundary (j+1)).comp (correction (E := E) (j+1)) =
       (LinearMap.id - subdivision (j+1)) - (correction j).comp (boundary j) := by
     apply ext_chain
     intro s

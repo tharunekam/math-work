@@ -1,0 +1,56 @@
+{
+  "run": 47657338348,
+  "job": 146106695816,
+  "run_conclusion": "failure",
+  "worker": "bbea4a13bf7d2381c32ed411742205575d4c35cf",
+  "artifact": {
+    "id": 15999283085,
+    "name": "w863-hodge-bbea4a13bf7d2381c32ed411742205575d4c35cf-1",
+    "bytes": 4078,
+    "digest": "sha256:32c60bc8e44b096efff71ec62e460088523f9dbd6d3f2059e9eeb2effd4dbd81"
+  },
+  "receipt_payload_sha256": "93c4f6fa24264e1bd23fb1f74955005b0189db3bc77109168788b3f9b1074a9e",
+  "log_sha256": "77581bdc2f61620806412787db44ff83974ef2d8fd86e6ddfb786164c305a318",
+  "passed": [
+    {
+      "module": "W863Periods",
+      "count": 4,
+      "sha256": "dda82d1cf691412eadcaee4c83584b35b77bd7762780953fbafd36f84b082c35",
+      "declarations": [
+        "W863Periods.periodFunctional",
+        "W863Periods.periodFunctional_apply",
+        "W863Periods.diagonalPeriods",
+        "W863Periods.mem_diagonalPeriods_iff"
+      ]
+    },
+    {
+      "module": "W863SupportClasses",
+      "count": 11,
+      "sha256": "1cbd25b14b40e95ff177a57093bc2e4a7f0bde5ccd65a0e40c49917931c2e3f1",
+      "declarations": [
+        "W863SupportClasses.supportedChains",
+        "W863SupportClasses.mem_supportedChains",
+        "W863SupportClasses.cycles",
+        "W863SupportClasses.mem_cycles",
+        "W863SupportClasses.supportedCycles",
+        "W863SupportClasses.mem_supportedCycles",
+        "W863SupportClasses.supportedBoundaries",
+        "W863SupportClasses.mem_supportedBoundaries",
+        "W863SupportClasses.supportImage",
+        "W863SupportClasses.representative_iff",
+        "W863SupportClasses.target_conclusion_iff"
+      ]
+    }
+  ],
+  "failed": [
+    "W863SingularSimplex"
+  ],
+  "diagnostic": "W863SingularSimplex.lean:19:7: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'TopCat.toSSet', which is 'noncomputable'",
+  "current_fix": {
+    "module": "W863SingularSimplex",
+    "source_sha256": "4886680abbc20b530b1bb36d417b48d826f9a37d4633cd4945941a224c58bfa8",
+    "change": "noncomputable abbrev singularSet",
+    "kernel_rerun": "pending"
+  },
+  "upstream_registration_warning": "The imported problem registration contains its original placeholder. Each passed helper was audited individually; its reported axioms are confined to propext, Classical.choice, Quot.sound."
+}
