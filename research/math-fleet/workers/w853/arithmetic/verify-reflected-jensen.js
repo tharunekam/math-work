@@ -1,7 +1,7 @@
 "use strict";
 // Independent verifier. It uses a different calculation of every reference cofactor,
 // signed BigInt log bounds and a disjoint-prefix check; search heuristics are unused.
-function replayCert(pkt) {
+function replayCert(pkt,firstBand=null) {
  const n=pkt.n, full=(1<<n)-1, cap=full+1, rank=new Uint8Array(cap), ix=new Uint8Array(cap);
  if(!Number.isInteger(n)||n<4||n>21)throw Error("invalid n");
  for(let d=0;d<n;d++)ix[1<<d]=d;for(let m=1;m<cap;m++)rank[m]=1+rank[m&(m-1)];
@@ -33,7 +33,9 @@ function replayCert(pkt) {
  function get(g){const k=g.join(',');if(!cache.has(k))cache.set(k,weightData(g));return cache.get(k);}
  const base=get(id).p;if(String(base)!==pkt.identity)throw Error("wrong natural permanent");
  const trie={};let covered=0n,jensen=0,exact=0;const atOrBelow=[];
+ if(firstBand!==null&&(!Number.isInteger(firstBand)||firstBand<1||firstBand>=n))throw Error("invalid first band");
  for(const l of pkt.leaves){
+   if(firstBand!==null&&l.placed[0]!==firstBand)throw Error("certificate crosses first-band boundary");
    const f=Array(n).fill(0);let w=1,node=trie;
    for(const d of l.placed){
      if(!Number.isInteger(d)||d<=0||d>=n||f[d]||node.terminal)throw Error("invalid/overlapping prefix");
@@ -56,9 +58,11 @@ function replayCert(pkt) {
    }
    covered+=fac[n-1-l.placed.length];
  }
- if(covered!==fac[n-1])throw Error("incomplete factorial coverage");
- if(atOrBelow.length!==1||atOrBelow[0].bands.some((d,i)=>d!==i))throw Error("unique minimizer check failed");
- return {n,covered:String(covered),jensen,exact,referenceCount:pkt.references.length,computedMarginalProfiles:cache.size,
+ const expected=firstBand===null?fac[n-1]:fac[n-2];
+ if(covered!==expected)throw Error("incomplete factorial coverage");
+ const expectedMinima=firstBand===null||firstBand===1?1:0;
+ if(atOrBelow.length!==expectedMinima||atOrBelow.some(x=>x.bands.some((d,i)=>d!==i)))throw Error("unique minimizer check failed");
+ return {n,...(firstBand===null?{}:{firstBand}),covered:String(covered),jensen,exact,referenceCount:pkt.references.length,computedMarginalProfiles:cache.size,
    identity:String(base),atOrBelow,verified:true};
 }
-module.exports={replayCert};if(require.main===module){const pkt=JSON.parse(require("fs").readFileSync(process.argv[2],"utf8"));console.log(JSON.stringify(replayCert(pkt),null,2));}
+module.exports={replayCert};if(require.main===module){const pkt=JSON.parse(require("fs").readFileSync(process.argv[2],"utf8"));console.log(JSON.stringify(replayCert(pkt,process.argv[3]===undefined?null:Number(process.argv[3])),null,2));}
