@@ -5,7 +5,9 @@ import {joinRectangles} from "./guillotine_rectangle_subassemblies.mjs";
 import {subrectangles} from "./exchange_rectangular_subassemblies.mjs";
 
 export function windmillTargets(pool,targets,initial,options={}){
- const stride=1+Math.max(0,...pool.flatMap(b=>[b.w,b.h]),...targets.flatMap(t=>[t.W,t.H]));
+ let stride=1;
+ for(const b of pool)stride=Math.max(stride,b.w+1,b.h+1);
+ for(const t of targets)stride=Math.max(stride,t.W+1,t.H+1);
  const states=pool.map(b=>({...b,mask:BigInt("0x"+b.m)})),undirected=new Map(),dims=new Map(),byW=new Map(),byH=new Map(),out=new Map();
  function append(dic,k,val){let a=dic.get(k);if(!a)dic.set(k,a=[]);a.push(val);}
  for(let id=0;id<states.length;id++){const p=states[id];for(const [w,h] of p.w===p.h?[[p.w,p.h]]:[[p.w,p.h],[p.h,p.w]]){

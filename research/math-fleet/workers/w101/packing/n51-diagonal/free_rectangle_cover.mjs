@@ -2,7 +2,7 @@
 // A recovered tree includes coordinates at every leaf; acceptance is independently
 // validated cell by cell. A state exceeding either caller budget is reported partial.
 export function coverRectangle(target, targetWidth, targetHeight, donors,
-                               maxStates=200000, maxPairs=10000000, collectSquares=false, returnRecipes=false, tryPinwheel=false) {
+                               maxStates=200000, maxPairs=10000000, collectSquares=false, returnRecipes=false, tryPinwheel=false, visitRectangles=null) {
   const wanted = typeof target === "bigint" ? target : BigInt("0x" + target);
   const limit = Math.max(targetWidth, targetHeight), reduced = Math.min(targetWidth, targetHeight);
   const nodes = [], seen = Array.from({length:limit+1}, () => new Map());
@@ -75,6 +75,7 @@ export function coverRectangle(target, targetWidth, targetHeight, donors,
     const tiles = lower.concat(upper.map(([k,x,y,w,h]) => [k,x,y+dy,w,h]));
     return a.w === a.common ? tiles : transpose(tiles);
   }
+  if(visitRectangles)visitRectangles(nodes,reconstruct);
   let tiles = witness === null || returnRecipes ? null : reconstruct(witness);
   const witnessRecipe = witness !== null && returnRecipes ? recipe(witness) : undefined;
   if (tiles && targetWidth > targetHeight) tiles = tiles.map(([k,x,y,w,h])=>[k,y,x,h,w]);
