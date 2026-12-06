@@ -1,0 +1,5 @@
+# Pruning a verified integer proof tree
+
+At each split, the pruner tries to replace the entire subtree with a single positive weighted-site inequality. It solves the fractional covering relaxation with column generation. At a restricted optimum it prices all missing residue columns and adds up to three improving columns per prime. It proposes rounded integer weights at every restricted optimum. The original tree is retained whenever a verified replacement is unavailable. Only the actual integer inequalities enter the final certificate.
+
+From the cutoff directory, run `node compact/prune-profile.mjs rapid/profiles/00.json 109 312 > local-profile.json` to reproduce the compact profile. The independent BigInt replay checks every prime and site against the original problem, including columns the search never added. `receipts/` records each source profile, its certificate digest, original leaf count, pruning cost, and the resulting number of verified inequalities. Each profile is one case within the fifteen-case calculation.
