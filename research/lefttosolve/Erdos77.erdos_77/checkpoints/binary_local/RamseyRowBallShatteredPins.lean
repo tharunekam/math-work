@@ -13,7 +13,7 @@ def pinFiber (G : SimpleGraph V) [DecidableRel G.Adj] (S E P : Finset V) : Finse
 /-- Shattering T supplies one distinct row per residual pattern, even
 after an arbitrary prescription P is fixed on E. -/
 theorem shattered_fiber_card (G : SimpleGraph V) [DecidableRel G.Adj]
-    (S T E P : Finset V) (sh : (S.image G.neighborFinset).Shatters T)
+    (S T E P : Finset V) (sh : (S.image (fun v => (G.neighborFinset v : Finset _))).Shatters T)
     (eT : E⊆T) (pE : P⊆E) :
     2^(T.card-E.card)≤(pinFiber G S E P).card := by
   classical
@@ -63,7 +63,7 @@ theorem shattered_fiber_card (G : SimpleGraph V) [DecidableRel G.Adj]
 bound at the actual smaller off-diagonal Ramsey threshold. -/
 theorem red_clique_shattered_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     (S T E : Finset V) {s k : ℕ} (hsk : s≤k) (eT : E⊆T)
-    (sh : (S.image G.neighborFinset).Shatters T) (cl : G.IsNClique s E)
+    (sh : (S.image (fun v => (G.neighborFinset v : Finset _))).Shatters T) (cl : G.IsNClique s E)
     (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) :
     2^(T.card-s)≤SimpleGraph.classicalRamsey (k-s) k-1 := by
   have h:=shattered_fiber_card G S T E E sh eT (fun _ hx=>hx)
@@ -84,7 +84,7 @@ theorem red_clique_shattered_bound (G : SimpleGraph V) [DecidableRel G.Adj]
 of the pin clique itself, where the open-neighborhood diagonal differs. -/
 theorem blue_clique_shattered_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     (S T E : Finset V) {s k : ℕ} (hsk : s≤k) (eT : E⊆T)
-    (sh : (S.image G.neighborFinset).Shatters T) (cl : Gᶜ.IsNClique s E)
+    (sh : (S.image (fun v => (G.neighborFinset v : Finset _))).Shatters T) (cl : Gᶜ.IsNClique s E)
     (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) :
     2^(T.card-s)≤SimpleGraph.classicalRamsey (k-s) k-1+s := by
   have h:=shattered_fiber_card G S T E ∅ sh eT (Finset.empty_subset _)
@@ -113,7 +113,7 @@ theorem chooses the pin color, so the estimate is unconditional. -/
 theorem shattered_offdiag_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     (S T : Finset V) {s k : ℕ} (hsk : s≤k)
     (large : SimpleGraph.diagonalRamsey s≤T.card)
-    (sh : (S.image G.neighborFinset).Shatters T) (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) :
+    (sh : (S.image (fun v => (G.neighborFinset v : Finset _))).Shatters T) (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) :
     2^(T.card-s)≤SimpleGraph.classicalRamsey (k-s) k-1+s := by
   rcases Erdos77Bounds.clique_or_compl_of_classicalRamsey_le_card G s s T large with
     ⟨E,eT,cl⟩|⟨E,eT,cl⟩

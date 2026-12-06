@@ -8,9 +8,9 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 /-- Removing a small coordinate set from a shattered pool makes all
 remaining binary patterns realizable outside the original pool. -/
 theorem disjoint_shattering (G : SimpleGraph V) [DecidableRel G.Adj]
-    (S T E : Finset V) (sh : (S.image G.neighborFinset).Shatters T)
+    (S T E : Finset V) (sh : (S.image (fun v => (G.neighborFinset v : Finset _))).Shatters T)
     (eT : E⊆T) (more : T.card<2^E.card) :
-    ((S\T).image G.neighborFinset).Shatters (T\E) := by
+    ((S\T).image (fun v => (G.neighborFinset v : Finset _))).Shatters (T\E) := by
   classical
   let sig:=fun v : V=>E∩G.neighborFinset v
   have small : (T.image sig).card<E.powerset.card :=
@@ -55,7 +55,7 @@ color of the Ramsey pin clique. -/
 theorem shattered_offdiag_disjoint_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     (S T E : Finset V) {s k : ℕ} (hsk : s≤k) (eT : E⊆T) (more : T.card<2^E.card)
     (large : SimpleGraph.diagonalRamsey s≤(T\E).card)
-    (sh : (S.image G.neighborFinset).Shatters T) (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) :
+    (sh : (S.image (fun v => (G.neighborFinset v : Finset _))).Shatters T) (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) :
     2^((T\E).card-s)≤SimpleGraph.classicalRamsey (k-s) k-1 := by
   have rsh:=disjoint_shattering G S T E sh eT more
   have apart : Disjoint (S\T) (T\E) := by

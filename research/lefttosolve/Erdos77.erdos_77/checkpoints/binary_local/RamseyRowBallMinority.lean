@@ -29,7 +29,7 @@ theorem externalDistance_compl (G : SimpleGraph V) (v w : V) :
     simp
   have vx := Ne.symm xv
   have wx := Ne.symm xw
-  simp_all [SimpleGraph.compl_adj]
+  by_cases h : G.Adj v x <;> by_cases j : G.Adj w x <;> simp_all [SimpleGraph.compl_adj]
 
 private theorem cross_witness_count (R B : Finset V) (bad : V → Finset V) (D : ℕ)
     (redCost : ∀x∈R,(bad x).card≤D) (blueCost : ∀y∈B,(bad y).card≤D)
@@ -39,7 +39,9 @@ private theorem cross_witness_count (R B : Finset V) (bad : V → Finset V) (D :
   have restricted (T : Finset V) (x : V) : (∑z∈T,bit (z∈bad x))≤(bad x).card := calc
     _ ≤ ∑z : V,bit (z∈bad x) := Finset.sum_le_sum_of_subset_of_nonneg
       (Finset.subset_univ _) (fun _ _ _ => Nat.zero_le _)
-    _ = _ := by simp [bit]
+    _ = _ := by
+      have eqn : Finset.univ.filter (fun z : V=>z∈bad x)=bad x := by ext z;simp
+      exact (sum_bit_card Finset.univ (fun z : V=>z∈bad x)).trans (congrArg Finset.card eqn)
   have budget (T U : Finset V) (cost : ∀x∈T,(bad x).card≤D) :
       (∑x∈T,∑z∈U,bit (z∈bad x)) ≤ T.card*D := calc
     _ ≤ ∑_x∈T,D := Finset.sum_le_sum (fun x hx => (restricted U x).trans (cost x hx))
@@ -64,14 +66,14 @@ theorem near_color_product (G : SimpleGraph V) (v : V) (D : ℕ) :
   classical
   apply cross_witness_count _ _ (mismatches G v) D
   · intro x hx
-    exact (mismatch_count G v x).le.trans ((Finset.mem_filter.mp hx).2.2)
+    exact (mismatch_count G v x).le.trans ((nearNeighbors_mem G v x D).mp hx).2
   · intro y hy
-    have cost := (Finset.mem_filter.mp hy).2.2
+    have cost := ((nearNeighbors_mem Gᶜ v y D).mp hy).2
     rw [externalDistance_compl] at cost
     exact (mismatch_count G v y).le.trans cost
   · intro x hx y hy
-    have vr : G.Adj v x := (Finset.mem_filter.mp hx).2.1
-    have vb : Gᶜ.Adj v y := (Finset.mem_filter.mp hy).2.1
+    have vr : G.Adj v x := ((nearNeighbors_mem G v x D).mp hx).1
+    have vb : Gᶜ.Adj v y := ((nearNeighbors_mem Gᶜ v y D).mp hy).1
     have xv : x≠v := vr.ne.symm
     have yv : y≠v := vb.ne.symm
     have xy : x≠y := fun h => vb.2 (h ▸ vr)
@@ -126,7 +128,7 @@ theorem residual_punctured_ball_bound (G : SimpleGraph V) [DecidableRel G.Adj] (
     rcases near_degree_dichotomy A v scale r b with lo|hi
     · exact lo.trans ((Nat.mul_le_mul_right _ (Nat.le_succ s)).trans (Nat.le_add_right _ _))
     · have sub : nearNeighbors A v D⊆A.neighborFinset v :=
-        fun _ hx => (A.mem_neighborFinset _ _).mpr (Finset.mem_filter.mp hx).2.1
+        fun x hx => (A.mem_neighborFinset _ _).mpr ((nearNeighbors_mem A v x D).mp hx).1
       exact (Finset.card_le_card sub).trans (A.card_neighborFinset_eq_degree v ▸ hi)
   rw [←punctured_ball_partition]
   rcases near_minority_le G v D with R|B

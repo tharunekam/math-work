@@ -19,7 +19,7 @@ private theorem budget_row (b : ℤ) (i : V) :
   have h (j : V) : edgeBudget b i j = b - (if i = j then b else 0) := by
     by_cases e : i = j <;> simp [edgeBudget, e]
   simp_rw [h, Finset.sum_sub_distrib]
-  simp [nsmul_eq_mul, sub_mul]
+  simp [sub_mul]
 
 theorem edge_deficit_nonneg (G : SimpleGraph V) [DecidableRel G.Adj] {k B : ℕ}
     (hk : 2 ≤ k) (hB : 0 < B) (hb : B = SimpleGraph.classicalRamsey (k - 2) k)
@@ -28,7 +28,8 @@ theorem edge_deficit_nonneg (G : SimpleGraph V) [DecidableRel G.Adj] {k B : ℕ}
   · subst j
     simp [edgeDeficit, edgeBudget, completions]
   · apply sub_nonneg.mpr
-    rw [edgeBudget, if_neg e, ← Nat.cast_sub (by omega : 1 ≤ B)]
+    have cast : (B:ℤ)-1=((B-1:ℕ):ℤ):=by omega
+    rw [edgeBudget, if_neg e, cast]
     apply Int.ofNat_le.mpr
     rw [hb]
     by_cases h : G.Adj i j
@@ -106,6 +107,7 @@ private theorem common_card (G : SimpleGraph V) [DecidableRel G.Adj] (i j : V) :
     (commonFinset G {i, j}).card = Fintype.card (G.commonNeighbors i j) := by
   have hf : commonFinset G {i, j} = (G.commonNeighbors i j).toFinset := by
     ext z
+    rw [Set.mem_toFinset]
     simp [SimpleGraph.commonNeighbors]
   rw [hf, Set.toFinset_card]
 

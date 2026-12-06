@@ -23,6 +23,14 @@ theorem one_step_power_budget (N q : ℕ) (hq : q≤N) :
       _ ≤ N*N^(q+1) := Nat.mul_le_mul_left _ prior
       _ = _ := (Nat.mul_comm _ _).trans (pow_succ N (q+1)).symm
 
+private theorem index_le_binary (q : ℕ) : q≤2^q := by
+  induction q with
+  | zero => decide
+  | succ i ih =>
+    rw [pow_succ]
+    have positive : 0<(2:ℕ)^i:=Nat.pow_pos (by decide)
+    omega
+
 /-- At exact conference order N=4B+1 and 2·4^q≤N, the finite
 collision certificate strictly beats all projections missing a pattern. -/
 theorem conference_collision_room {B q : ℕ} (bp : 0<B) (room : 2*((2:ℕ)^q)^2≤4*B+1) :
@@ -32,14 +40,7 @@ theorem conference_collision_room {B q : ℕ} (bp : 0<B) (room : 2*((2:ℕ)^q)^2
   let A:=2*B+1
   have mp : 0<M:=Nat.pow_pos (by decide)
   have np : 0<N:=by dsimp [N];omega
-  have qm : q≤M:=by
-    change q≤2^q
-    induction q with
-    | zero => decide
-    | succ i ih =>
-      rw [pow_succ]
-      have positive : 0<(2:ℕ)^i:=Nat.pow_pos (by decide)
-      omega
+  have qm : q≤M:=index_le_binary q
   have big : 2*M^2≤N:=room
   have qlt : q<N:=by
     have ms : M≤M^2:=by nlinarith only [Nat.mul_le_mul_left M (show 1≤M from mp)]
@@ -77,7 +78,7 @@ theorem conference_collision_room {B q : ℕ} (bp : 0<B) (room : 2*((2:ℕ)^q)^2
     rw [pow_succ N q]
     nlinarith only [strict]
   have decoded:=Nat.lt_of_mul_lt_mul_left result
-  have off : N-1=4*B:=by dsimp [N];omega
+  have off : N-1=4*B:=by rfl
   rwa [off] at decoded
 
 end Erdos77RowBalls

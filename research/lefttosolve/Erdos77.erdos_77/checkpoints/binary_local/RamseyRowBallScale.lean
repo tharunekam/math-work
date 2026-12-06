@@ -11,7 +11,9 @@ theorem weighted_choose_term (q n r : ℕ) (fit : r≤n) :
   have inside : r∈Finset.range (n+1) := Finset.mem_range.mpr (by omega)
   have term := Finset.single_le_sum (f:=fun j => (1:ℕ)^j*q^(n-j)*n.choose j)
     (fun j _ => Nat.zero_le _) inside
-  rw [←add_pow (1:ℕ) q n] at term
+  have expansion : (∑i∈Finset.range (n+1),(1:ℕ)^i*q^(n-i)*n.choose i)=(1+q)^n := by
+    simpa only [Nat.cast_id] using (add_pow (1:ℕ) q n).symm
+  rw [expansion] at term
   simpa only [one_pow,one_mul] using term
 
 /-- The classical Pascal upper bound at a fixed rational aspect ratio.
@@ -29,7 +31,7 @@ theorem aspect_eleven_threshold (t : ℕ) :
   have cut : (12*t).choose t ≤ 32^t := by
     by_contra! bad
     exact (Nat.not_lt_of_ge (first.trans upper))
-      (Nat.mul_lt_mul_of_pos_left bad (Nat.pow_pos (by decide)))
+      (Nat.mul_lt_mul_of_pos_left bad (show 0<(11:ℕ)^(11*t) from Nat.pow_pos (by decide)))
   have bound := Erdos77Rules.classicalRamsey_choose t (11*t)
   rw [show t+11*t=12*t by omega] at bound
   exact (bound.trans cut).trans_eq (by change ((2:ℕ)^5)^t=2^(5*t);rw [pow_mul])
@@ -56,6 +58,9 @@ theorem majority_profile_bound {V : Type*} [Fintype V] (G : SimpleGraph V) [Deci
   · exact yes
   · rw [show 10*t-2+1=10*t-1 by omega,show 11*t+1-(10*t-2+2)=t+1 by omega] at no
     have small := aspect_eleven_threshold t
+    have positive : 0<(2:ℕ)^(5*t):=Nat.pow_pos (by decide)
+    have cut : SimpleGraph.classicalRamsey (t+1) (11*t+1)-1<2^(5*t):=by omega
+    have guard:=no.trans_lt (Nat.add_lt_add_left cut ((10*t-1)*(D+1)))
     have nonempty := G.degree_lt_card_verts v
     omega
 

@@ -53,7 +53,7 @@ theorem collision_vc_lower (G : SimpleGraph V) [DecidableRel G.Adj] (S : Finset 
     (sep : ∀u∈S,∀v∈S,u≠v → D≤externalDistance G u v)
     (room : (2^q-1)*((Fintype.card V)^q+(S.card-1)*(Fintype.card V-D)^q)<
       S.card*(Fintype.card V)^q) :
-    q≤(S.image G.neighborFinset).vcDim := by
+    q≤(S.image (fun v => (G.neighborFinset v : Finset _))).vcDim := by
   classical
   let N:=Fintype.card V
   have agree (u v : V) : (agreement G u v).card+ordinaryDistance G u v=N := by
@@ -97,7 +97,7 @@ theorem conference_vc_half_log (G : SimpleGraph V) [DecidableRel G.Adj]
     {k B q : ℕ} (hk : 2≤k) (bp : 0<B) (cap : B=SimpleGraph.classicalRamsey (k-2) k)
     (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) (order : Fintype.card V=4*B+1)
     (size : 2*((2:ℕ)^q)^2≤Fintype.card V) :
-    q≤(Finset.univ.image G.neighborFinset).vcDim := by
+    q≤(Finset.univ.image (fun v => (G.neighborFinset v : Finset _))).vcDim := by
   have pos : 0<(Finset.univ : Finset V).card := by rw [Finset.card_univ,order];omega
   apply collision_vc_lower G Finset.univ q (2*B) (Finset.card_pos.mp pos)
   · intro u _ v _ ne

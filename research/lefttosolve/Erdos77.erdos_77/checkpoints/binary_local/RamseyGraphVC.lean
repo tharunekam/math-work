@@ -9,8 +9,8 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 /-- Disjoint witness and coordinate sets make ordinary red and blue
 shattering equivalent despite both loopless graph conventions. -/
 theorem compl_shatters_of_disjoint (G : SimpleGraph V) [DecidableRel G.Adj]
-    {S T : Finset V} (apart : Disjoint S T) (sh : (S.image G.neighborFinset).Shatters T) :
-    (S.image Gᶜ.neighborFinset).Shatters T := by
+    {S T : Finset V} (apart : Disjoint S T) (sh : (S.image (fun v => (G.neighborFinset v : Finset _))).Shatters T) :
+    (S.image (fun v => (Gᶜ.neighborFinset v : Finset _))).Shatters T := by
   intro Q hQ
   obtain ⟨row,hrow,pattern⟩:=sh (show T\Q⊆T from Finset.sdiff_subset)
   obtain ⟨v,vS,rfl⟩:=Finset.mem_image.mp hrow
@@ -28,11 +28,11 @@ theorem compl_shatters_of_disjoint (G : SimpleGraph V) [DecidableRel G.Adj]
 /-- Losing a single coordinate always suffices to make the witness pool
 disjoint. The surviving ground set supports every pattern in either color. -/
 theorem delete_one_shatters_outside (G : SimpleGraph V) [DecidableRel G.Adj]
-    (S T : Finset V) (tn : T.Nonempty) (sh : (S.image G.neighborFinset).Shatters T) :
-    ∃a∈T,((S\T).image G.neighborFinset).Shatters (T.erase a) ∧
-      ((S\T).image Gᶜ.neighborFinset).Shatters (T.erase a) := by
+    (S T : Finset V) (tn : T.Nonempty) (sh : (S.image (fun v => (G.neighborFinset v : Finset _))).Shatters T) :
+    ∃a∈T,((S\T).image (fun v => (G.neighborFinset v : Finset _))).Shatters (T.erase a) ∧
+      ((S\T).image (fun v => (Gᶜ.neighborFinset v : Finset _))).Shatters (T.erase a) := by
   classical
-  obtain ⟨a,ha,absent⟩:=exists_missing_direction (T.image G.neighborFinset) T tn Finset.card_image_le
+  obtain ⟨a,ha,absent⟩:=exists_missing_direction (T.image (fun v => (G.neighborFinset v : Finset _))) T tn Finset.card_image_le
   have realize (U : Finset V) (sub : U⊆T) :
       ∃v∈S,∀x∈T,(G.Adj v x ↔ x∈U) := by
     obtain ⟨row,hrow,cut⟩:=sh sub
@@ -41,7 +41,7 @@ theorem delete_one_shatters_outside (G : SimpleGraph V) [DecidableRel G.Adj]
     intro x hx
     have eqn : x∈T∩G.neighborFinset v ↔ x∈U := by rw [cut]
     simpa only [Finset.mem_inter,hx,true_and,SimpleGraph.mem_neighborFinset] using eqn
-  have outside : ((S\T).image G.neighborFinset).Shatters (T.erase a) := by
+  have outside : ((S\T).image (fun v => (G.neighborFinset v : Finset _))).Shatters (T.erase a) := by
     intro Q sub
     have qt:=sub.trans (Finset.erase_subset a T)
     have aq : a∉Q:=fun h=>Finset.notMem_erase a T (sub h)
@@ -83,13 +83,13 @@ theorem delete_one_shatters_outside (G : SimpleGraph V) [DecidableRel G.Adj]
 VC dimension of the restricted ordinary neighborhood family by at most one. -/
 theorem neighborhood_vc_le_compl_succ (G : SimpleGraph V) [DecidableRel G.Adj]
     (S : Finset V) :
-    (S.image G.neighborFinset).vcDim≤(S.image Gᶜ.neighborFinset).vcDim+1 := by
-  change (S.image G.neighborFinset).shatterer.sup Finset.card≤_
+    (S.image (fun v => (G.neighborFinset v : Finset _))).vcDim≤(S.image (fun v => (Gᶜ.neighborFinset v : Finset _))).vcDim+1 := by
+  change (S.image (fun v => (G.neighborFinset v : Finset _))).shatterer.sup Finset.card≤_
   apply Finset.sup_le
   intro T ht
   by_cases nt : T.Nonempty
   · obtain ⟨a,ha,_,blue⟩:=delete_one_shatters_outside G S T nt (Finset.mem_shatterer.mp ht)
-    have sub : (S\T).image Gᶜ.neighborFinset⊆S.image Gᶜ.neighborFinset :=
+    have sub : (S\T).image (fun v => (Gᶜ.neighborFinset v : Finset _))⊆S.image (fun v => (Gᶜ.neighborFinset v : Finset _)) :=
       Finset.image_subset_image Finset.sdiff_subset
     have dim:=blue.card_le_vcDim.trans (Finset.vcDim_mono sub)
     rw [Finset.card_erase_of_mem ha] at dim
@@ -100,8 +100,8 @@ theorem neighborhood_vc_le_compl_succ (G : SimpleGraph V) [DecidableRel G.Adj]
 
 theorem neighborhood_vc_complement_gap (G : SimpleGraph V) [DecidableRel G.Adj]
     (S : Finset V) :
-    (S.image G.neighborFinset).vcDim≤(S.image Gᶜ.neighborFinset).vcDim+1 ∧
-    (S.image Gᶜ.neighborFinset).vcDim≤(S.image G.neighborFinset).vcDim+1 := by
+    (S.image (fun v => (G.neighborFinset v : Finset _))).vcDim≤(S.image (fun v => (Gᶜ.neighborFinset v : Finset _))).vcDim+1 ∧
+    (S.image (fun v => (Gᶜ.neighborFinset v : Finset _))).vcDim≤(S.image (fun v => (G.neighborFinset v : Finset _))).vcDim+1 := by
   exact ⟨neighborhood_vc_le_compl_succ G S,by
     simpa only [compl_compl] using neighborhood_vc_le_compl_succ Gᶜ S⟩
 

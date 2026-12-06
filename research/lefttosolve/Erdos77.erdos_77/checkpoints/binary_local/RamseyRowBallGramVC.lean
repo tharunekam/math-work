@@ -25,7 +25,7 @@ theorem twice_agreement_card (G : SimpleGraph V) [DecidableRel G.Adj] (u v : V) 
 
 private theorem vc_of_whole_collision {G : SimpleGraph V} [DecidableRel G.Adj] {q : ℕ}
     (room : (2^q-1)*(∑u : V,∑v : V,(agreement G u v).card^q)<(Fintype.card V)^(q+2)) :
-    q≤(Finset.univ.image G.neighborFinset).vcDim := by
+    q≤(Finset.univ.image (fun v => (G.neighborFinset v : Finset _))).vcDim := by
   classical
   have full : (Fintype.card (Finset (Fin q))-1)*
       (∑t : Fin q → V,projectedCollisions Finset.univ (traceAt G t))<
@@ -46,7 +46,7 @@ theorem vc_of_graph_gram_moments (G : SimpleGraph V) [DecidableRel G.Adj]
     (mean : (∑u : V,∑v : V,openGram G u v)≤(C₁:ℤ)*(Fintype.card V:ℤ)^2)
     (energy : (∑u : V,∑v : V,(openGram G u v)^2)≤(C₂:ℤ)*(Fintype.card V:ℤ)^3)
     (size : (C₁+C₂+1)*((2:ℕ)^q)^2≤Fintype.card V) :
-    q≤(Finset.univ.image G.neighborFinset).vcDim := by
+    q≤(Finset.univ.image (fun v => (G.neighborFinset v : Finset _))).vcDim := by
   classical
   let n:ℝ:=Fintype.card V
   let x:=fun p : V×V=>(openGram G p.1 p.2:ℝ)/n
@@ -113,7 +113,7 @@ theorem slack_gram_vc_lower (G : SimpleGraph V) [DecidableRel G.Adj]
     (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k)
     (gap : (s:ℤ)=4*(B:ℤ)+1-Fintype.card V)
     (size : 36*(s+1)*((2:ℕ)^q)^2≤Fintype.card V) :
-    q≤(Finset.univ.image G.neighborFinset).vcDim := by
+    q≤(Finset.univ.image (fun v => (G.neighborFinset v : Finset _))).vcDim := by
   have one : 1≤((2:ℕ)^q)^2:=Nat.pow_pos (Nat.pow_pos (by decide))
   have low:=Nat.mul_le_mul_left (36*(s+1)) one
   obtain ⟨m,e⟩:=avoider_gram_moments G hk bp cap red blue (by omega) (by omega) gap
@@ -128,7 +128,7 @@ theorem one_below_gram_vc_lower (G : SimpleGraph V) [DecidableRel G.Adj]
     {k B q : ℕ} (hk : 2≤k) (bp : 0<B) (cap : B=SimpleGraph.classicalRamsey (k-2) k)
     (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) (order : Fintype.card V=4*B)
     (size : 16*((2:ℕ)^q)^2≤Fintype.card V) :
-    q≤(Finset.univ.image G.neighborFinset).vcDim := by
+    q≤(Finset.univ.image (fun v => (G.neighborFinset v : Finset _))).vcDim := by
   obtain ⟨m,e⟩:=one_below_gram_moments G hk bp cap red blue order
   apply vc_of_graph_gram_moments G 2 12 q (by omega) m e
   exact (Nat.mul_le_mul_right _ (by decide : 2+12+1≤16)).trans size

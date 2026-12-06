@@ -12,7 +12,7 @@ theorem near_conference_vc_half_log (G : SimpleGraph V) [DecidableRel G.Adj]
     {k B q : ℕ} (hk : 2≤k) (bp : 0<B) (cap : B=SimpleGraph.classicalRamsey (k-2) k)
     (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) (order : Fintype.card V=4*B)
     (size : 2*(4*((2:ℕ)^q)*(q+1))^2≤Fintype.card V) :
-    ∃S : Finset V,2*Fintype.card V≤3*S.card ∧ q≤(S.image G.neighborFinset).vcDim := by
+    ∃S : Finset V,2*Fintype.card V≤3*S.card ∧ q≤(S.image (fun v => (G.neighborFinset v : Finset _))).vcDim := by
   let N:=Fintype.card V
   have np : 0<N:=by dsimp only [N];omega
   obtain ⟨L,window,budget,big⟩:=sqrt_window_for_rows size

@@ -77,9 +77,10 @@ theorem marked_clique_order {X : Type*} [Fintype X] [DecidableEq X] (A : SimpleG
     by_contra! big
     exact (free.mono big) (F i) ⟨clique,rfl⟩
   have partition : (∑i : Fin D,(F i).card)=Fintype.card X := by
-    have sw := Erdos77Moments.sum_card_filter_swap (Finset.univ : Finset (Fin D))
-      (Finset.univ : Finset X) (fun i x => c x=i)
-    simpa [F] using sw
+    have sw : (Finset.univ:Finset X).card=
+        ∑i∈(Finset.univ:Finset (Fin D)),((Finset.univ:Finset X).filter (fun x=>c x=i)).card :=
+      Finset.card_eq_sum_card_fiberwise (f:=c) (fun _ _=>Finset.mem_univ _)
+    simpa only [Finset.card_univ,F] using sw.symm
   have sumBound : (∑i : Fin D,(F i).card)≤∑_i : Fin D,m :=
     Finset.sum_le_sum (fun i _ => size i)
   rw [partition] at sumBound

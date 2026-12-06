@@ -10,7 +10,7 @@ theorem shatters_image_of_sample (G : SimpleGraph V) [DecidableRel G.Adj]
     (S : Finset V) {q : ℕ} (t : Fin q → V) {T : Finset (Fin q)}
     (sh : (S.image (traceAt G t)).Shatters T) :
     Set.InjOn t (T : Set (Fin q)) ∧
-      (S.image G.neighborFinset).Shatters (T.image t) := by
+      (S.image (fun v => (G.neighborFinset v : Finset _))).Shatters (T.image t) := by
   classical
   constructor
   · intro i hi j hj eqn
@@ -48,7 +48,7 @@ theorem shatters_image_of_sample (G : SimpleGraph V) [DecidableRel G.Adj]
 VC dimension, even if the same coordinate appears several times. -/
 theorem trace_vcDim_le (G : SimpleGraph V) [DecidableRel G.Adj]
     (S : Finset V) {q : ℕ} (t : Fin q → V) :
-    (S.image (traceAt G t)).vcDim≤(S.image G.neighborFinset).vcDim := by
+    (S.image (traceAt G t)).vcDim≤(S.image (fun v => (G.neighborFinset v : Finset _))).vcDim := by
   change (S.image (traceAt G t)).shatterer.sup Finset.card≤_
   apply Finset.sup_le
   intro T hT
@@ -63,7 +63,7 @@ theorem separated_card_le_sauer (G : SimpleGraph V) [DecidableRel G.Adj]
     (S : Finset V) (D q d : ℕ)
     (separated : ∀u∈S,∀v∈S,u≠v → D≤externalDistance G u v)
     (room : S.card^2*(Fintype.card V-D)^q<(Fintype.card V)^q)
-    (low : (S.image G.neighborFinset).vcDim≤d) :
+    (low : (S.image (fun v => (G.neighborFinset v : Finset _))).vcDim≤d) :
     S.card≤∑j∈Finset.Iic d,q.choose j := by
   obtain ⟨t,actual⟩:=separated_trace_growth G S D q separated room
   apply actual.trans

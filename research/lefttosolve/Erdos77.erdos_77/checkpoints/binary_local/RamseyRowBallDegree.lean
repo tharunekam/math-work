@@ -18,7 +18,7 @@ noncomputable def missingNeighbors (G : SimpleGraph V) (v u : V) : Finset V := b
   classical
   exact Finset.univ.filter (fun x => G.Adj v x ∧ ¬G.Adj u x)
 
-private theorem nearNeighbors_mem (G : SimpleGraph V) (v w : V) (D : ℕ) :
+theorem nearNeighbors_mem (G : SimpleGraph V) (v w : V) (D : ℕ) :
     w∈nearNeighbors G v D ↔ G.Adj v w ∧ externalDistance G v w≤D := by
   classical
   simp [nearNeighbors]

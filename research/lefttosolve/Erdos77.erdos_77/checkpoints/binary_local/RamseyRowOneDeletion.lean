@@ -8,7 +8,7 @@ variable {V : Type*} [Fintype V] [DecidableEq V]
 off-diagonal bound after losing just one coordinate. -/
 theorem shattered_one_loss_offdiag (G : SimpleGraph V) [DecidableRel G.Adj]
     (S T : Finset V) {s k : ℕ} (hsk : s≤k) (large : SimpleGraph.diagonalRamsey s<T.card)
-    (sh : (S.image G.neighborFinset).Shatters T) (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) :
+    (sh : (S.image (fun v => (G.neighborFinset v : Finset _))).Shatters T) (red : G.CliqueFree k) (blue : Gᶜ.CliqueFree k) :
     2^(T.card-1-s)≤SimpleGraph.classicalRamsey (k-s) k-1 := by
   obtain ⟨a,ha,rsh,bsh⟩:=delete_one_shatters_outside G S T (Finset.card_pos.mp (by omega)) sh
   have card:=Finset.card_erase_of_mem ha
