@@ -19,7 +19,7 @@ function divisors(primes) {
   for(const p of new Set(primes)) values=values.concat(values.map(d=>d*p));
   return values;
 }
-function localClasses(coefficients, extraLocalModuli) {
+function localClasses(coefficients, extraLocalModuli, valuationPrimes=[]) {
   const [a,b,c]=coefficients;
   const first=primeSupport(b-a),second=primeSupport(c-a),third=primeSupport(c-b);
   const finalSupport=new Set(divisors([...second,...third]));
@@ -38,6 +38,23 @@ function localClasses(coefficients, extraLocalModuli) {
     const good=admissible(t,m,1n,0n,m,coefficients);
     return good.some(Boolean);
   });
+  for (const p of valuationPrimes) {
+    if (p<=2 || p>200000 || !prime(p)) throw Error('Invalid valuation-test prime');
+    const P=BigInt(p);
+    for (const [i,j] of [[0,1],[0,2],[1,2]]) {
+      let gap=coefficients[j]-coefficients[i], order=0;
+      while (gap%P===0n) { gap/=P; order++; }
+      if (!order) continue;
+      twists=twists.filter(t=>{
+        const di=t[i]%P===0n?1:0, dj=t[j]%P===0n?1:0;
+        if (di!==dj || di===order%2) return true;
+        const strip=di?P:1n;
+        let a=Number((t[i]/strip)*(t[j]/strip)%P), z=1;
+        for(let n=(p-1)/2;n;n=Math.floor(n/2),a=a*a%p) if(n%2)z=z*a%p;
+        return z===1;
+      });
+    }
+  }
   return twists;
 }
 function admissible(t,m,slope,intercept,n,coefficients) {
@@ -137,8 +154,8 @@ function intRoot(n){
 }
 
 
-export function verifyChangingFiber({coefficients,expected,indexExponent,compactIndices=[],firstOnly=false,baseLimit=2500,maxRef=1,extraLocalModuli=[]},certificates) {
-  const classes=localClasses(coefficients,extraLocalModuli),[a,b,c]=coefficients, marks=new Map();
+export function verifyChangingFiber({coefficients,expected,indexExponent,compactIndices=[],firstOnly=false,baseLimit=2500,maxRef=1,extraLocalModuli=[],valuationPrimes=[]},certificates) {
+  const classes=localClasses(coefficients,extraLocalModuli,valuationPrimes),[a,b,c]=coefficients, marks=new Map();
   if(classes.length!==certificates.length)throw Error('Square-class coverage');
   const byTwist=new Map(certificates.map(cert=>[String(cert.twist),cert]));
   let orbits=0,lifted=0,tests=0,splits=0;
