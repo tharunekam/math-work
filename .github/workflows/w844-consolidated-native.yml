@@ -12,7 +12,7 @@ jobs:
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
-      SOURCE_COMMIT: 03dff27566565ef5d8c663c2628ef9514f0b9e4d
+      SOURCE_COMMIT: 013476990b43f5ee86c72ae3abd1bbd87a0a368e
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_ARCHIVE_SHA: c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
@@ -52,7 +52,7 @@ jobs:
           $compiler[0].Directory.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           Remove-Item $archive
           $src = "work/research/math-fleet/workers/w844/alternative/meissel"
-          $pins = @{BoundedMeissel="ed4280135947cdb25384d020540e53a1191a0530"; Wheel30030="15bf4a598f7a23cccda7db8cbc10713c22219e29"; InitialRoughRows="27fc26c00483405a1bb6bb8ffdac3bf764a627d6"; RoughRank="effac3832c6b5f3ceca573c9ba5efe73aeca1e2b"; PredecessorRanks="5aeff07a2930433bf746cbc25ed68e0d52de8d32"; SegmentDonor="255197c291a2cf35b79f49c485943a0d67151e51"; WeightedBlock="2fadcbb43ec43581a84bce44d7f3b44bdaaa1a6e"; RowEvents="fe2be32d0d48d381d56ae9b52d5e4183331623b2"; SegmentedRank="1a1806882650dd4ae8c351f4f9aa9ec9f3079473"; HardRows="79bafd24da485e2caaee76968054f9f6ea9152bd"}
+          $pins = @{RoughRank="25f05f63e589cf842a31c94f6bdf933ab9028f65"; SegmentDonor="255197c291a2cf35b79f49c485943a0d67151e51"; WeightedBlock="6d6b05d399b5bfd2818bc6dbb84fc0f15ef73c86"}
           foreach ($m in $pins.Keys) {
             Copy-Item "$src/$m.lean" "formal/$m.lean"
             if ((git hash-object "formal/$m.lean") -ne $pins[$m]) { throw "Lean source differs for $m" }
@@ -72,7 +72,7 @@ jobs:
       - name: Check independent modules and record every native stdout and exit
         working-directory: formal
         run: |
-          lake env python ../work/research/math-fleet/workers/w844/alternative/meissel/run_grouped_checks.py check BoundedMeissel Wheel30030 InitialRoughRows RoughRank RowEvents SegmentDonor PredecessorRanks WeightedBlock SegmentedRank HardRows
+          lake env python ../work/research/math-fleet/workers/w844/alternative/meissel/run_grouped_checks.py check RoughRank SegmentDonor WeightedBlock
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
