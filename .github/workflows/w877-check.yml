@@ -1,1 +1,200 @@
+name: Check W877 Erdős 159 research lemmas
+'on':
+  push:
+    branches: [research/math-fleet/w877]
+    paths:
+      - .github/workflows/w877-check.yml
+      - research/math-fleet/workers/w877/lean/PentagonCorona.lean
+      - research/math-fleet/workers/w877/lean/PackingLemmas.lean
+      - research/math-fleet/workers/w877/lean/Erdos159DegreeRescale.lean
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      SOURCE_DIR: research/math-fleet/workers/w877/lean
+      REGISTRY: 759dc04327bb6070792d5a507e4486d543b44071
+      REDUCTION_SHA256: 71faddbaa6ac6190a420efbac0b76c1413de786de76e1b38b00228f951769cae
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - name: Check out the worker and its exact helper source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w877/lean/
+      - name: Check out the pinned formal-conjectures environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean release and Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | sha256sum --check
+          jq -e --arg rev "$MATHLIB" '[.packages[] | select(.name == "mathlib") | .rev] == [$rev]' formal/lake-manifest.json
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          (cd formal && lake exe cache get)
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Build and audit the worker modules and their pinned prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import shutil
+          import subprocess
 
+          workspace = Path.cwd()
+          formal = workspace / "formal"
+          source_dir = workspace / "worker" / os.environ["SOURCE_DIR"]
+          receipt = workspace / "receipt"
+          lean_lib = formal / ".lake/build/lib/lean"
+          lean_lib.mkdir(parents=True, exist_ok=True)
+          outcomes = {}
+          modules = {
+              "PentagonCorona": "PentagonCorona",
+              "PackingLemmas": "PentagonCorona",
+              "Erdos159DegreeRescale": "Erdos159DegreeRescale",
+          }
+
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          def write_json(path, data):
+              path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+
+          def execute(label, args):
+              output = receipt / label
+              output.mkdir(exist_ok=True)
+              write_json(output / "command.json", {"cwd": str(formal), "argv": args})
+              with (output / "stdout.log").open("wb") as stdout, (output / "stderr.log").open("wb") as stderr:
+                  status = subprocess.run(args, cwd=formal, stdout=stdout, stderr=stderr).returncode
+              (output / "exit.txt").write_text(f"{status}\n")
+              print(f"{label}: exit {status}", flush=True)
+              if status:
+                  for name in ("stdout.log", "stderr.log"):
+                      print((output / name).read_text(errors="replace")[-5000:], flush=True)
+              return status
+
+          def audit(name, namespace, path, log):
+              source = path.read_text()
+              if re.search(r"(?m)^\s*(?:(?:private|protected|noncomputable)\s+)*axiom\b", source):
+                  raise ValueError("helper declares a custom axiom")
+              expected = re.findall(r"(?m)^\s*#print\s+axioms\s+([\w.']+)\s*$", source)
+              if not expected or len(set(expected)) != len(expected) or any(
+                  not n.startswith(namespace + ".") for n in expected
+              ):
+                  raise ValueError("missing, duplicate or wrongly qualified #print axioms directive")
+              allowed = {"propext", "Classical.choice", "Quot.sound"}
+              actual = {}
+              for n, raw in re.findall(
+                  r"(?m)^'(.+?)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$", log
+              ):
+                  axioms = {a.strip() for a in raw.split(",") if a.strip()}
+                  if n in actual or axioms - allowed:
+                      raise ValueError(f"unexpected axiom report: {n} {sorted(axioms)}")
+                  actual[n] = sorted(axioms)
+              if set(expected) != set(actual):
+                  raise ValueError(f"expected {sorted(expected)}, found {sorted(actual)}")
+              write_json(receipt / name / "axioms.json", actual)
+
+          def compile_helper(name):
+              original = source_dir / (name + ".lean")
+              check = receipt / name
+              check.mkdir(exist_ok=True)
+              try:
+                  target = formal / original.name
+                  shutil.copyfile(original, target)
+                  assert digest(original) == digest(target)
+                  (check / "source.sha256").write_text(f"{digest(target)}  {original.name}\n")
+                  args = ["lake", "env", "lean", "-DwarningAsError=true"]
+                  if name == "Erdos159DegreeRescale":
+                      args += ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+                  olean = lean_lib / (name + ".olean")
+                  args += ["-o", str(olean.relative_to(formal)), target.name]
+                  status = execute(name, args)
+                  if status or not olean.is_file():
+                      raise ValueError(f"the compiler returned {status}; olean exists={olean.is_file()}")
+                  log = (check / "stdout.log").read_text() + "\n" + (check / "stderr.log").read_text()
+                  audit(name, modules[name], target, log)
+                  (check / "olean.sha256").write_text(f"{digest(olean)}  {olean.name}\n")
+                  outcomes[name] = "passed"
+              except (OSError, ValueError, AssertionError) as error:
+                  outcomes[name] = f"failed: {error}"
+              print(name, outcomes[name], flush=True)
+
+          write_json(receipt / "environment.json", {
+              "worker": os.environ["GITHUB_SHA"], "formal_conjectures": os.environ["FORMAL"],
+              "mathlib": os.environ["MATHLIB"], "registry": os.environ["REGISTRY"],
+              "lean_toolchain": (formal / "lean-toolchain").read_text().strip(),
+              "lake_manifest_sha256": digest(formal / "lake-manifest.json"),
+          })
+          outcomes["lean-version"] = "passed" if execute("lean-version", ["lean", "--version"]) == 0 else "failed"
+          compile_helper("PentagonCorona")
+          compile_helper("PackingLemmas")
+
+          # The degree implication is independent of the two packing modules.
+          try:
+              reduction_dir = formal / "OMAReductions"
+              reduction_dir.mkdir(exist_ok=True)
+              reduction = reduction_dir / "R_Erdos159_erdos_159_R2.lean"
+              rel = "reductions/Erdos159.erdos_159.R2.lean"
+              url = f"https://raw.githubusercontent.com/lefttosolve2/open-math-agents/{os.environ['REGISTRY']}/{rel}"
+              status = execute("fetch-R2", ["curl", "-fsSL", "--retry", "3", "-o", str(reduction), url])
+              if status or digest(reduction) != os.environ["REDUCTION_SHA256"]:
+                  raise ValueError("pinned reduction download or digest failed")
+              shutil.copyfile(reduction, receipt / "fetch-R2" / reduction.name)
+              write_json(receipt / "fetch-R2" / "source.json", {"registry": os.environ["REGISTRY"], "path": rel, "sha256": digest(reduction)})
+              with (formal / "lakefile.toml").open("a") as lakefile:
+                  lakefile.write('\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\n'
+                                 'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+              if execute("build-R2", ["lake", "build", "OMAReductions.R_Erdos159_erdos_159_R2"]):
+                  raise ValueError("building the registered reduction and its formal-conjectures imports failed")
+              artifacts = [
+                  lean_lib / "FormalConjectures/ErdosProblems/159.olean",
+                  lean_lib / "OMAReductions/R_Erdos159_erdos_159_R2.olean",
+              ]
+              write_json(receipt / "build-R2" / "oleans.json", {str(p.relative_to(lean_lib)): digest(p) for p in artifacts})
+              outcomes["degree-prerequisites"] = "passed"
+          except (OSError, ValueError) as error:
+              outcomes["degree-prerequisites"] = f"failed: {error}"
+          compile_helper("Erdos159DegreeRescale")
+          write_json(receipt / "summary.json", outcomes)
+          print(json.dumps(outcomes, indent=2), flush=True)
+          if any(outcome != "passed" for outcome in outcomes.values()):
+              raise SystemExit(1)
+          PY
+      - name: Preserve the worker verification receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w877-erdos159-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+          if-no-files-found: warn
+          retention-days: 30
