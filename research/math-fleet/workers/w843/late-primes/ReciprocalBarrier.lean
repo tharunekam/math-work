@@ -48,7 +48,8 @@ theorem no_strict_leaf (free : List Nat) (period weight : Nat) (bins : Nat → L
   have products : period * weight ≤ period * (free.map cap).sum :=
     (Nat.mul_le_mul_right weight reciprocals).trans
       (sum_scaled_caps free period weight cap period_ok local_bound)
-  by_contra h
+  apply Classical.byContradiction
+  intro h
   have smaller : (free.map cap).sum < weight := by omega
   have contradiction := Nat.mul_lt_mul_of_pos_left smaller positive
   omega
