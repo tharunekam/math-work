@@ -1,4 +1,4 @@
-"""Exact optimal shifts for avoiding six or seven divisors in each input parity."""
+"""Exact optimal shifts for avoiding prescribed divisors in each input parity."""
 
 from functools import lru_cache
 from math import isqrt, prod
@@ -9,6 +9,12 @@ CERTIFICATES = [
     (6, 1, 182, [(7, 2), (3, 1), (5, 1), (11, 3), (13, 12), (19, 3)]),
     (7, 0, 449, [(3, 0), (79, 11), (5, 0), (13, 4), (127, 59), (7, 0), (47, 20)]),
     (7, 1, 258, [(3, 2), (5, 0), (17, 12), (7, 4), (19, 3), (29, 6), (103, 28)]),
+    (8, 0, 779, [(3, 0), (5, 0), (17, 7), (7, 0), (13, 4), (23, 13), (47, 20), (79, 11)]),
+    (8, 1, 546, [(3, 2), (5, 2), (7, 6), (17, 13), (23, 10), (31, 4), (43, 28), (199, 46)]),
+    (9, 0, 1177, [(3, 2), (5, 3), (7, 4), (17, 7), (11, 6), (19, 12), (71, 27), (89, 85), (233, 9)]),
+    (9, 1, 1428, [(3, 2), (5, 2), (7, 6), (13, 8), (11, 4), (17, 13), (37, 28), (157, 46), (191, 10)]),
+    (10, 0, 4245, [(3, 2), (5, 3), (7, 6), (17, 7), (11, 0), (13, 2), (19, 6), (23, 9), (89, 85), (137, 32)]),
+    (10, 1, 4012, [(3, 0), (5, 1), (7, 0), (13, 10), (11, 3), (17, 2), (89, 64), (37, 22), (73, 4), (487, 38)]),
 ]
 
 
@@ -59,23 +65,38 @@ def compatible_cover(points, budget):
     return result, search.cache_info().misses
 
 
+@lru_cache(None)
+def prime_factors(value):
+    factors = []
+    divisor = 2
+    while divisor * divisor <= value:
+        if value % divisor == 0:
+            factors.append(divisor)
+            while value % divisor == 0:
+                value //= divisor
+        divisor = 3 if divisor == 2 else divisor + 2
+    if value > 1:
+        factors.append(value)
+    return tuple(factors)
+
+
 def factor_cover(residuals, budget):
     """For a fixed input, enumerate each possible prime divisor of one uncovered residual."""
+    if sum(prime_factors(v) == (v,) for v in residuals) > budget:
+        return None
     @lru_cache(None)
     def search(rest, slots):
         if not rest:
             return ()
         if slots == 0:
             return None
-        item = min(rest, key=lambda v: len(factors[v]))
-        for p in factors[item]:
+        item = min(rest, key=lambda v: len(prime_factors(v)))
+        for p in prime_factors(item):
             answer = search(tuple(v for v in rest if v % p), slots - 1)
             if answer is not None:
                 return (p,) + answer
         return None
 
-    factors = {v: tuple(p for p in range(3, v + 1, 2) if v % p == 0 and is_prime(p))
-               for v in residuals}
     return search(tuple(residuals), budget)
 
 
