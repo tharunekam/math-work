@@ -41,6 +41,28 @@ export function fixedInventoryGraph(side,levels,edges,labels) {
   const slope=[0,...adj.map(row=>row.reduce((s,v,j)=>s+v*boundary[j],0)),det];
   const force=Array.from({length:V},(_,v)=>edges.map(([a,b])=>
     v===0||v===top?0:(a&&a!==top?adj[v-1][a-1]:0)-(b!==top?adj[v-1][b-1]:0)));
+  // The final current at the top equals the specified side. For fixed
+  // heights this is one signed subset sum in the edge orientations.
+  const topCoefficient=(incoming[top].length-1)*det-incoming[top].reduce((z,e)=>z+slope[edges[e][0]],0);
+  const demand=topCoefficient*side;
+  const weights=edges.map(([u,v],e)=>incoming[top].reduce((z,t)=>z+force[edges[t][0]][e],0)-(v===top?det:0));
+  const total=weights.reduce((z,k)=>z+Math.abs(k),0);
+  if(Math.abs(demand)>total)return fail("top-current interval");
+  function gcd(a,b){while(b){const r=a%b;a=b;b=r;}return a;}
+  const divisor=weights.reduce((z,k)=>gcd(z,Math.abs(k)),0);
+  if(divisor){
+    const target=(total-Math.abs(demand))/(2*divisor);
+    if(!Number.isInteger(target))return fail("top-current congruence");
+    if(target<=64000){
+      const cap=(1n<<BigInt(target+1))-1n;
+      let possible=1n;
+      for(const k of weights){
+        const v=Math.abs(k)/divisor;
+        if(v<=target)possible=(possible|(possible<<BigInt(v)))&cap;
+      }
+      if(!(possible&(1n<<BigInt(target))))return fail("top-current subset");
+    }
+  }
   const nodeRange=slope.map((m,j)=>{const delta=force[j].reduce((s,x)=>s+Math.abs(x),0);
     return [Math.ceil((m*side-delta)/det),Math.floor((m*side+delta)/det)];});
   const present=new Set(labels),maxK=Math.max(...labels),heightCapacity=new Int8Array(maxK+2);
