@@ -34,7 +34,9 @@ export function adjugate(matrix) {
  * The top equation then either selects a single S, contradicts, or permits
  * a one-parameter electrical family. Drawability is tested separately.
  */
-export function solveOblongGraph(levels,edges,maximumLabel,emit,stats,frameGap=0,maximumWidth=null,widthScale=1) {
+export function solveOblongGraph(levels,edges,maximumLabel,emit,stats,frameGap=0,maximumWidth=null,widthScale=1,freeAspect=false) {
+  if (freeAspect && (maximumWidth === null || maximumLabel === null || frameGap !== 0))
+    throw Error("Free aspect enumeration requires finite dimensions and labels");
   const count=edges.length,top=levels-1,h=top-1;
   const incoming=Array.from({length:levels},()=>[]),outgoing=Array.from({length:levels},()=>[]);
   const mat=Array.from({length:h},()=>Array(h).fill(0)),topEdges=Array(h).fill(0);
@@ -73,14 +75,14 @@ export function solveOblongGraph(levels,edges,maximumLabel,emit,stats,frameGap=0
     groups.push({edges:todo,choices:pinned?[pinned]:[-1,1]});
   }
   const areaBound=maximumLabel===null?Infinity:Math.floor((frameGap+Math.sqrt(frameGap**2+4*widthScale*count*maximumLabel*(maximumLabel+1)))/(2*widthScale));
-  const maxSide=Math.min(areaBound,maximumWidth===null?Infinity:Math.floor((maximumWidth+frameGap)/widthScale));
+  const maxSide=freeAspect ? maximumWidth : Math.min(areaBound,maximumWidth===null?Infinity:Math.floor((maximumWidth+frameGap)/widthScale));
   function solve(){
     stats.orientations++;
     const offset=force.map(row=>row.reduce((z,c,j)=>z+c*sign[j],0));
     const rhs=incoming[top].reduce((z,e)=>z+offset[edges[e][0]]-det*sign[e],-frameGap*det);
-    if(!topCoefficient&&rhs)return;
+    if(!freeAspect&&!topCoefficient&&rhs)return;
     let first,last;
-    if(!topCoefficient){
+    if(freeAspect||!topCoefficient){
       stats.affineOrientations++;
       let low=1+frameGap,high=Infinity;
       function atLeast(m,c,threshold){
@@ -93,9 +95,11 @@ export function solveOblongGraph(levels,edges,maximumLabel,emit,stats,frameGap=0
       for(let i=0;i<count;i++){
         const [u,v]=edges[i],m=slope[v]-slope[u],c=offset[v]-offset[u]+Math.min(0,sign[i])*det;
         atLeast(m,c,det);
+        if(freeAspect)atLeast(-m,-c,-det*maximumLabel);
         const key=m+"/"+c;if(signatures.has(key))return;signatures.add(key);
       }
       if(high<low)return;
+      if(freeAspect)high=Math.min(high,maxSide);
       if(high===Infinity){
         let residue=null;
         for(let r=0;r<det;r++)if(slope.every((m,j)=>(m*r+offset[j])%det===0)){residue=r;break;}
@@ -113,9 +117,11 @@ export function solveOblongGraph(levels,edges,maximumLabel,emit,stats,frameGap=0
       const strips=edges.map(([u,v],e)=>{const h=y[v]-y[u],w=h+sign[e];return [Math.min(h,w),y[u],w,h]});
       const labels=strips.map(s=>s[0]);
       if(labels.some(k=>k<1||(maximumLabel!==null&&k>maximumLabel))||new Set(labels).size!==count)continue;
-      if(strips.reduce((a,r)=>a+r[2]*r[3],0)!==side*(widthScale*side-frameGap))throw Error("KCL did not match area");
+      const width = freeAspect ? incoming[top].reduce((sum,e) => sum + strips[e][2], 0) : widthScale*side-frameGap;
+      if(freeAspect && (width > maximumWidth || width > side))continue;
+      if(strips.reduce((a,r)=>a+r[2]*r[3],0)!==side*width)throw Error("KCL did not match area");
       stats.distinctIntegral++;
-      emit({side:widthScale*side-frameGap,height:side,levels:y,strips,affine:!topCoefficient});
+      emit({side:width,height:side,levels:y,strips,affine:!topCoefficient});
     }
   }
   function choose(i){
