@@ -1,0 +1,379 @@
+﻿2026-12-06T07:51:19.5878400Z Current runner version: '2.338.2'
+2026-12-06T07:51:19.5902179Z ##[group]Runner Image Provisioner
+2026-12-06T07:51:19.5902917Z Hosted Compute Agent
+2026-12-06T07:51:19.5903683Z Version: 20261111.635
+2026-12-06T07:51:19.5904261Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T07:51:19.5904879Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T07:51:19.5905532Z Worker ID: {4d1dc8a5-39b8-4fea-ab2e-779991cc692d}
+2026-12-06T07:51:19.5906118Z Region: westus3
+2026-12-06T07:51:19.5906574Z Cloud: Azure
+2026-12-06T07:51:19.5907053Z ##[endgroup]
+2026-12-06T07:51:19.5908481Z ##[group]Operating System
+2026-12-06T07:51:19.5909020Z Ubuntu
+2026-12-06T07:51:19.5909524Z 26.04.1
+2026-12-06T07:51:19.5909957Z LTS
+2026-12-06T07:51:19.5910755Z ##[endgroup]
+2026-12-06T07:51:19.5911232Z ##[group]Runner Image
+2026-12-06T07:51:19.5911777Z Image: ubuntu-26.04
+2026-12-06T07:51:19.5912288Z Version: 20261129.15.1
+2026-12-06T07:51:19.5913508Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-06T07:51:19.5914758Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-06T07:51:19.5915596Z ##[endgroup]
+2026-12-06T07:51:19.5916542Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T07:51:19.5918415Z Contents: read
+2026-12-06T07:51:19.5918976Z Metadata: read
+2026-12-06T07:51:19.5919477Z ##[endgroup]
+2026-12-06T07:51:19.5921397Z Secret source: Actions
+2026-12-06T07:51:19.5922185Z Cache mode: write
+2026-12-06T07:51:19.5922807Z Prepare workflow directory
+2026-12-06T07:51:19.6215067Z Prepare all required actions
+2026-12-06T07:51:19.6280410Z Getting action download info
+2026-12-06T07:51:19.9615627Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T07:51:20.0333109Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T07:51:20.2866662Z Complete job name: verify
+2026-12-06T07:51:20.3612739Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T07:51:20.3614005Z with:
+2026-12-06T07:51:20.3614405Z   ref: 408dbfa89c58246cce0712ed48ad66323de35281
+2026-12-06T07:51:20.3614882Z   path: evidence
+2026-12-06T07:51:20.3615259Z   persist-credentials: false
+2026-12-06T07:51:20.3615682Z   sparse-checkout-cone-mode: false
+2026-12-06T07:51:20.3617017Z   sparse-checkout: /research/math-fleet/workers/w842/paired/affine-grid/lean/RefinedCellBound.lean
+/research/math-fleet/workers/w842/verification/refined-cell/
+/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+
+2026-12-06T07:51:20.3618382Z   repository: tharunekam/math-work
+2026-12-06T07:51:20.3621404Z   token: ***
+2026-12-06T07:51:20.3621765Z   ssh-strict: true
+2026-12-06T07:51:20.3622192Z   ssh-user: git
+2026-12-06T07:51:20.3622536Z   clean: true
+2026-12-06T07:51:20.3622877Z   fetch-depth: 1
+2026-12-06T07:51:20.3623231Z   fetch-tags: false
+2026-12-06T07:51:20.3623755Z   show-progress: true
+2026-12-06T07:51:20.3624134Z   lfs: false
+2026-12-06T07:51:20.3624467Z   submodules: false
+2026-12-06T07:51:20.3624832Z   set-safe-directory: true
+2026-12-06T07:51:20.3625236Z   allow-unsafe-pr-checkout: false
+2026-12-06T07:51:20.3625826Z ##[endgroup]
+2026-12-06T07:51:20.5860123Z Syncing repository: tharunekam/math-work
+2026-12-06T07:51:20.5862577Z ##[group]Getting Git version info
+2026-12-06T07:51:20.5863747Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-06T07:51:20.5865164Z [command]/usr/bin/git version
+2026-12-06T07:51:20.5868000Z git version 2.56.1
+2026-12-06T07:51:20.5884564Z ##[endgroup]
+2026-12-06T07:51:20.5897393Z Temporarily overriding HOME='/home/runner/work/_temp/2e627db6-c54f-4c33-a3c9-bcd340507f8e' before making global git config changes
+2026-12-06T07:51:20.5899142Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T07:51:20.5902272Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T07:51:20.5957877Z ##[group]Initializing the repository
+2026-12-06T07:51:20.5962179Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-06T07:51:20.6052945Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T07:51:20.6054234Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T07:51:20.6055029Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T07:51:20.6055616Z hint: call:
+2026-12-06T07:51:20.6056005Z hint:
+2026-12-06T07:51:20.6056523Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T07:51:20.6057031Z hint:
+2026-12-06T07:51:20.6057506Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T07:51:20.6058277Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T07:51:20.6058925Z hint:
+2026-12-06T07:51:20.6059273Z hint: 	git branch -m <name>
+2026-12-06T07:51:20.6059715Z hint:
+2026-12-06T07:51:20.6060214Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T07:51:20.6062782Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-06T07:51:20.6073254Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T07:51:20.6120573Z ##[endgroup]
+2026-12-06T07:51:20.6121216Z ##[group]Disabling automatic garbage collection
+2026-12-06T07:51:20.6124188Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T07:51:20.6155863Z ##[endgroup]
+2026-12-06T07:51:20.6156459Z ##[group]Setting up auth
+2026-12-06T07:51:20.6161574Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T07:51:20.6194463Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T07:51:20.6597277Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T07:51:20.6632493Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T07:51:20.6906666Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T07:51:20.6940265Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T07:51:20.7190612Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T07:51:20.7229355Z ##[endgroup]
+2026-12-06T07:51:20.7230372Z ##[group]Fetching the repository
+2026-12-06T07:51:20.7240347Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 408dbfa89c58246cce0712ed48ad66323de35281
+2026-12-06T07:51:21.3379277Z From https://github.com/tharunekam/math-work
+2026-12-06T07:51:21.3380747Z  * branch            408dbfa89c58246cce0712ed48ad66323de35281 -> FETCH_HEAD
+2026-12-06T07:51:21.3385764Z ##[endgroup]
+2026-12-06T07:51:21.3386710Z ##[group]Determining the checkout info
+2026-12-06T07:51:21.3388072Z ##[endgroup]
+2026-12-06T07:51:21.3389117Z ##[group]Setting up sparse checkout
+2026-12-06T07:51:21.3390929Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-06T07:51:21.3427158Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-06T07:51:21.3449944Z .git/info/sparse-checkout
+2026-12-06T07:51:21.3458216Z ##[endgroup]
+2026-12-06T07:51:21.3459149Z ##[group]Checking out the ref
+2026-12-06T07:51:21.3464109Z [command]/usr/bin/git checkout --progress --force 408dbfa89c58246cce0712ed48ad66323de35281
+2026-12-06T07:51:21.7968814Z Note: switching to '408dbfa89c58246cce0712ed48ad66323de35281'.
+2026-12-06T07:51:21.7972890Z 
+2026-12-06T07:51:21.7973842Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T07:51:21.7975713Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T07:51:21.7977052Z state without impacting any branches by switching back to a branch.
+2026-12-06T07:51:21.7977814Z 
+2026-12-06T07:51:21.7978355Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T07:51:21.7979712Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T07:51:21.7980554Z 
+2026-12-06T07:51:21.7980937Z   git switch -c <new-branch-name>
+2026-12-06T07:51:21.7981556Z 
+2026-12-06T07:51:21.7981994Z Or undo this operation with:
+2026-12-06T07:51:21.7982688Z 
+2026-12-06T07:51:21.7983052Z   git switch -
+2026-12-06T07:51:21.7983675Z 
+2026-12-06T07:51:21.7984377Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T07:51:21.7985382Z 
+2026-12-06T07:51:21.7986408Z HEAD is now at 408dbfa Check the corrected four bounded sums in the original 24-anchor affine-cell theorem
+2026-12-06T07:51:21.7990091Z ##[endgroup]
+2026-12-06T07:51:21.8025175Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T07:51:21.8049095Z 408dbfa89c58246cce0712ed48ad66323de35281
+2026-12-06T07:51:21.8058480Z ##[group]Removing auth
+2026-12-06T07:51:21.8062599Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T07:51:21.8092919Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T07:51:21.8346865Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T07:51:21.8368744Z http.https://github.com/.extraheader
+2026-12-06T07:51:21.8376136Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T07:51:21.8406759Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T07:51:21.8653418Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T07:51:21.8682429Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T07:51:21.8928718Z ##[endgroup]
+2026-12-06T07:51:21.9349350Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T07:51:21.9350537Z with:
+2026-12-06T07:51:21.9351344Z   repository: google-deepmind/formal-conjectures
+2026-12-06T07:51:21.9352423Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T07:51:21.9353481Z   path: formal
+2026-12-06T07:51:21.9354249Z   persist-credentials: false
+2026-12-06T07:51:21.9360761Z   token: ***
+2026-12-06T07:51:21.9361501Z   ssh-strict: true
+2026-12-06T07:51:21.9362252Z   ssh-user: git
+2026-12-06T07:51:21.9362976Z   clean: true
+2026-12-06T07:51:21.9364046Z   sparse-checkout-cone-mode: true
+2026-12-06T07:51:21.9364943Z   fetch-depth: 1
+2026-12-06T07:51:21.9365687Z   fetch-tags: false
+2026-12-06T07:51:21.9366450Z   show-progress: true
+2026-12-06T07:51:21.9367216Z   lfs: false
+2026-12-06T07:51:21.9367926Z   submodules: false
+2026-12-06T07:51:21.9368697Z   set-safe-directory: true
+2026-12-06T07:51:21.9369563Z   allow-unsafe-pr-checkout: false
+2026-12-06T07:51:21.9370509Z ##[endgroup]
+2026-12-06T07:51:22.0126256Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-06T07:51:22.0128915Z ##[group]Getting Git version info
+2026-12-06T07:51:22.0130760Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-06T07:51:22.0150885Z [command]/usr/bin/git version
+2026-12-06T07:51:22.0185525Z git version 2.56.1
+2026-12-06T07:51:22.0202561Z ##[endgroup]
+2026-12-06T07:51:22.0214419Z Temporarily overriding HOME='/home/runner/work/_temp/c9aaf663-7252-4aa7-bf4c-3765ff9bd74c' before making global git config changes
+2026-12-06T07:51:22.0218054Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T07:51:22.0220847Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T07:51:22.0252626Z ##[group]Initializing the repository
+2026-12-06T07:51:22.0257262Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-06T07:51:22.0307604Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-06T07:51:22.0310467Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T07:51:22.0313074Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T07:51:22.0315678Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T07:51:22.0317740Z hint: call:
+2026-12-06T07:51:22.0318923Z hint:
+2026-12-06T07:51:22.0320296Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T07:51:22.0321872Z hint:
+2026-12-06T07:51:22.0323822Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T07:51:22.0325751Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T07:51:22.0327207Z hint:
+2026-12-06T07:51:22.0328185Z hint: 	git branch -m <name>
+2026-12-06T07:51:22.0329250Z hint:
+2026-12-06T07:51:22.0330835Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T07:51:22.0334855Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-06T07:51:22.0353456Z ##[endgroup]
+2026-12-06T07:51:22.0355437Z ##[group]Disabling automatic garbage collection
+2026-12-06T07:51:22.0357264Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T07:51:22.0387576Z ##[endgroup]
+2026-12-06T07:51:22.0389414Z ##[group]Setting up auth
+2026-12-06T07:51:22.0393482Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T07:51:22.0423465Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T07:51:22.0674583Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T07:51:22.0706955Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T07:51:22.0954613Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T07:51:22.0986619Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T07:51:22.1240080Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T07:51:22.1277273Z ##[endgroup]
+2026-12-06T07:51:22.1278635Z ##[group]Fetching the repository
+2026-12-06T07:51:22.1285182Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T07:51:22.9959867Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-06T07:51:22.9960576Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-06T07:51:22.9964318Z ##[endgroup]
+2026-12-06T07:51:22.9964875Z ##[group]Determining the checkout info
+2026-12-06T07:51:22.9967145Z ##[endgroup]
+2026-12-06T07:51:22.9971677Z [command]/usr/bin/git sparse-checkout disable
+2026-12-06T07:51:23.0014141Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-06T07:51:23.0040859Z ##[group]Checking out the ref
+2026-12-06T07:51:23.0044494Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T07:51:23.1184597Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-06T07:51:23.1185007Z 
+2026-12-06T07:51:23.1185587Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T07:51:23.1185988Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T07:51:23.1186373Z state without impacting any branches by switching back to a branch.
+2026-12-06T07:51:23.1186601Z 
+2026-12-06T07:51:23.1186786Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T07:51:23.1187160Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T07:51:23.1187371Z 
+2026-12-06T07:51:23.1187466Z   git switch -c <new-branch-name>
+2026-12-06T07:51:23.1187622Z 
+2026-12-06T07:51:23.1187731Z Or undo this operation with:
+2026-12-06T07:51:23.1187873Z 
+2026-12-06T07:51:23.1187974Z   git switch -
+2026-12-06T07:51:23.1188096Z 
+2026-12-06T07:51:23.1188273Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T07:51:23.1188689Z 
+2026-12-06T07:51:23.1189080Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-06T07:51:23.1192744Z ##[endgroup]
+2026-12-06T07:51:23.1232601Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T07:51:23.1256049Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T07:51:23.1264390Z ##[group]Removing auth
+2026-12-06T07:51:23.1267441Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T07:51:23.1294979Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T07:51:23.1542256Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T07:51:23.1564050Z http.https://github.com/.extraheader
+2026-12-06T07:51:23.1570379Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T07:51:23.1598874Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T07:51:23.1842021Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T07:51:23.1869696Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T07:51:23.2109590Z ##[endgroup]
+2026-12-06T07:51:23.2246605Z ##[group]Run set -euo pipefail
+2026-12-06T07:51:23.2246990Z [36;1mset -euo pipefail[0m
+2026-12-06T07:51:23.2247378Z [36;1minstaller=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-06T07:51:23.2247998Z [36;1mprintf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check[0m
+2026-12-06T07:51:23.2248512Z [36;1msh "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-06T07:51:23.2248825Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-06T07:51:23.2283256Z shell: /usr/bin/bash -e {0}
+2026-12-06T07:51:23.2283706Z ##[endgroup]
+2026-12-06T07:51:23.2381902Z evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-06T07:51:23.2541274Z info: downloading installer
+2026-12-06T07:51:23.7086078Z ##[group]Run python3 -I evidence/research/math-fleet/workers/w842/verification/refined-cell/check.py "$PWD/evidence" "$PWD/formal" "$PWD/result"
+2026-12-06T07:51:23.7086894Z [36;1mpython3 -I evidence/research/math-fleet/workers/w842/verification/refined-cell/check.py "$PWD/evidence" "$PWD/formal" "$PWD/result"[0m
+2026-12-06T07:51:23.7119439Z shell: /usr/bin/bash -e {0}
+2026-12-06T07:51:23.7119684Z ##[endgroup]
+2026-12-06T07:51:23.7624457Z BEGIN COMMAND {"argv": ["elan", "toolchain", "install", "leanprover/lean4:v4.33.1"], "cwd": "/home/runner/work/math-work/math-work/formal", "label": "install-toolchain", "started_at": "2026-12-06T07:51:23+00:00"}
+2026-12-06T07:51:36.9082253Z BEGIN RAW install-toolchain stdout
+2026-12-06T07:51:36.9082860Z 
+2026-12-06T07:51:36.9083579Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T07:51:36.9084222Z 
+2026-12-06T07:51:36.9084227Z 
+2026-12-06T07:51:36.9084419Z END RAW install-toolchain stdout
+2026-12-06T07:51:36.9084770Z BEGIN RAW install-toolchain stderr
+2026-12-06T07:51:36.9085149Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-06T07:51:36.9085838Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-06T07:51:36.9086214Z 
+2026-12-06T07:51:36.9086322Z END RAW install-toolchain stderr
+2026-12-06T07:51:36.9087852Z END COMMAND {"argv": ["elan", "toolchain", "install", "leanprover/lean4:v4.33.1"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "finished_at": "2026-12-06T07:51:36+00:00", "label": "install-toolchain", "started_at": "2026-12-06T07:51:23+00:00", "stderr_sha256": "6c6fc371ee6865f188558ce4404169ab7c8097ab91217df69656f8a26ebdf538", "stdout_sha256": "1e07de01ef2044e51c598984987250ea5c6115041cac1ae721c6c5b6d34e98f3"}
+2026-12-06T07:51:36.9090151Z BEGIN COMMAND {"argv": ["lean", "--version"], "cwd": "/home/runner/work/math-work/math-work/formal", "label": "compiler-version", "started_at": "2026-12-06T07:51:36+00:00"}
+2026-12-06T07:51:37.0254123Z BEGIN RAW compiler-version stdout
+2026-12-06T07:51:37.0254799Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T07:51:37.0255165Z 
+2026-12-06T07:51:37.0255252Z END RAW compiler-version stdout
+2026-12-06T07:51:37.0255473Z BEGIN RAW compiler-version stderr
+2026-12-06T07:51:37.0255619Z 
+2026-12-06T07:51:37.0255698Z END RAW compiler-version stderr
+2026-12-06T07:51:37.0256742Z END COMMAND {"argv": ["lean", "--version"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "finished_at": "2026-12-06T07:51:37+00:00", "label": "compiler-version", "started_at": "2026-12-06T07:51:36+00:00", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"}
+2026-12-06T07:51:37.0258194Z BEGIN COMMAND {"argv": ["lake", "exe", "cache", "get"], "cwd": "/home/runner/work/math-work/math-work/formal", "label": "mathlib-cache-1", "started_at": "2026-12-06T07:51:37+00:00"}
+2026-12-06T07:53:09.0140493Z END COMMAND {"argv": ["lake", "exe", "cache", "get"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "finished_at": "2026-12-06T07:53:09+00:00", "label": "mathlib-cache-1", "started_at": "2026-12-06T07:51:37+00:00", "stderr_sha256": "8e88494b0a0470f60482dd0bdad455ba65fe509c647cd7a3a1a3c6659fd5e869", "stdout_sha256": "23360fe51dda249f7af8b31531e716ff6abcd02f5716d2e761f571bbc4bc4579"}
+2026-12-06T07:53:09.0258492Z BEGIN COMMAND {"argv": ["lake", "env", "printenv", "LEAN_PATH"], "cwd": "/home/runner/work/math-work/math-work/formal", "label": "lean-path", "started_at": "2026-12-06T07:53:09+00:00"}
+2026-12-06T07:53:09.8040589Z BEGIN RAW lean-path stdout
+2026-12-06T07:53:09.8044261Z /home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/lib/lean
+2026-12-06T07:53:09.8046850Z 
+2026-12-06T07:53:09.8046933Z END RAW lean-path stdout
+2026-12-06T07:53:09.8047140Z BEGIN RAW lean-path stderr
+2026-12-06T07:53:09.8047268Z 
+2026-12-06T07:53:09.8047339Z END RAW lean-path stderr
+2026-12-06T07:53:09.8048801Z END COMMAND {"argv": ["lake", "env", "printenv", "LEAN_PATH"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "finished_at": "2026-12-06T07:53:09+00:00", "label": "lean-path", "started_at": "2026-12-06T07:53:09+00:00", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "24005f31b85ec9517d184628b17b52c31e1b14f3deae825f8c9a3e38ff5b01a5"}
+2026-12-06T07:53:09.8051373Z BEGIN COMMAND {"argv": ["lean", "--root=/home/runner/work/math-work/math-work/result/sources", "--json", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-o", "/home/runner/work/math-work/math-work/result/objects/RefinedCellBound.olean", "/home/runner/work/math-work/math-work/result/sources/RefinedCellBound.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "label": "compile", "started_at": "2026-12-06T07:53:09+00:00"}
+2026-12-06T07:53:16.3932234Z BEGIN RAW compile stdout
+2026-12-06T07:53:16.3935263Z {"caption":"","data":"'Erickson.AffineGrid.cell_count_le_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":198},"fileName":"/home/runner/work/math-work/math-work/result/sources/RefinedCellBound.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":198},"severity":"information"}
+2026-12-06T07:53:16.3937884Z {"caption":"","data":"'Erickson.AffineGrid.excluded_small_palettes' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":199},"fileName":"/home/runner/work/math-work/math-work/result/sources/RefinedCellBound.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":199},"severity":"information"}
+2026-12-06T07:53:16.3945456Z {"caption":"","data":"'Erickson.AffineGrid.excluded_palettes' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":200},"fileName":"/home/runner/work/math-work/math-work/result/sources/RefinedCellBound.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":200},"severity":"information"}
+2026-12-06T07:53:16.3946993Z 
+2026-12-06T07:53:16.3947090Z END RAW compile stdout
+2026-12-06T07:53:16.3947292Z BEGIN RAW compile stderr
+2026-12-06T07:53:16.3947641Z 
+2026-12-06T07:53:16.3947943Z END RAW compile stderr
+2026-12-06T07:53:16.3950758Z END COMMAND {"argv": ["lean", "--root=/home/runner/work/math-work/math-work/result/sources", "--json", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-o", "/home/runner/work/math-work/math-work/result/objects/RefinedCellBound.olean", "/home/runner/work/math-work/math-work/result/sources/RefinedCellBound.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "finished_at": "2026-12-06T07:53:16+00:00", "label": "compile", "started_at": "2026-12-06T07:53:09+00:00", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "a8dc427ce16f8aaab2aa225d6da0bc33c8e85d418b20d8615764d05671d5719c"}
+2026-12-06T07:53:16.3955098Z BEGIN COMMAND {"argv": ["lean", "--root=/home/runner/work/math-work/math-work/result/sources", "--json", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "/home/runner/work/math-work/math-work/result/sources/FreshImport.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "label": "fresh-import", "started_at": "2026-12-06T07:53:16+00:00"}
+2026-12-06T07:53:20.2669832Z BEGIN RAW fresh-import stdout
+2026-12-06T07:53:20.2671224Z {"caption":"","data":"W842_REFINED_CELL_AUDIT_8ed79620db2880326f6b0db66ee7a41c","endPos":{"column":6,"line":3},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":3},"severity":"information"}
+2026-12-06T07:53:20.2676408Z {"caption":"","data":"Erickson.AffineGrid.cell_count_le_fourteen.{u_1} {ι : Type u_1} (layers : Finset ι) (labels : ℕ)\n  (left right cells : ι → ℕ) (labelBound : ∀ i ∈ layers, cells i ≤ labels)\n  (edgeBound : ∀ i ∈ layers, cells i ≤ left i * right i)\n  (anchorBound : 2 * labels + ∑ i ∈ layers, (left i + right i) ≤ 24)\n  (rectangleBound : labels = 4 → {i ∈ layers | left i = 2 ∧ right i = 2 ∧ cells i = 4}.card ≤ 2) :\n  ∑ i ∈ layers, cells i ≤ 14","endPos":{"column":6,"line":4},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":4},"severity":"information"}
+2026-12-06T07:53:20.2678839Z {"caption":"","data":"'Erickson.AffineGrid.cell_count_le_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":5},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":5},"severity":"information"}
+2026-12-06T07:53:20.2681084Z {"caption":"","data":"Erickson.AffineGrid.excluded_small_palettes {order cells colors : ℕ} (small : order ≤ 24)\n  (palette : colors + 2 * cells = Erickson.AffineGrid.triangular order) (lastOrder : order = 24 → cells ≤ 14) :\n  colors ≠ 244 ∧ colors ≠ 246","endPos":{"column":6,"line":6},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":6},"severity":"information"}
+2026-12-06T07:53:20.2683009Z {"caption":"","data":"'Erickson.AffineGrid.excluded_small_palettes' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":7},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":7},"severity":"information"}
+2026-12-06T07:53:20.2686731Z {"caption":"","data":"Erickson.AffineGrid.excluded_palettes.{u_1} {V : Type u_1} (palette : Finset V → ℕ)\n  (monotone : ∀ {A B : Finset V}, A ⊆ B → palette A ≤ palette B)\n  (smallShape :\n    ∀ (S : Finset V),\n      S.card ≤ 24 → ∃ cells, palette S + 2 * cells = Erickson.AffineGrid.triangular S.card ∧ (S.card = 24 → cells ≤ 14))\n  (S : Finset V) : palette S ≠ 244 ∧ palette S ≠ 246","endPos":{"column":6,"line":8},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":8},"severity":"information"}
+2026-12-06T07:53:20.2690054Z {"caption":"","data":"'Erickson.AffineGrid.excluded_palettes' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":9},"fileName":"/home/runner/work/math-work/math-work/result/sources/FreshImport.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":9},"severity":"information"}
+2026-12-06T07:53:20.2691543Z 
+2026-12-06T07:53:20.2691670Z END RAW fresh-import stdout
+2026-12-06T07:53:20.2691995Z BEGIN RAW fresh-import stderr
+2026-12-06T07:53:20.2692267Z 
+2026-12-06T07:53:20.2692396Z END RAW fresh-import stderr
+2026-12-06T07:53:20.2694709Z END COMMAND {"argv": ["lean", "--root=/home/runner/work/math-work/math-work/result/sources", "--json", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "/home/runner/work/math-work/math-work/result/sources/FreshImport.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "finished_at": "2026-12-06T07:53:20+00:00", "label": "fresh-import", "started_at": "2026-12-06T07:53:16+00:00", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stdout_sha256": "06f9add100f5039cd08b6e2f34efbc743fc0db514ace7f298c76a87e4e57ac65"}
+2026-12-06T07:53:20.2711658Z NATIVE REFINED CELL ACCEPTED {"audit_marker": "W842_REFINED_CELL_AUDIT_8ed79620db2880326f6b0db66ee7a41c", "checked_source_blob": "ec254b9663a78699a8a02ad1009379a22d3edb0e", "checked_source_sha256": "fd2ec532ee7e3a07f993e51fff6be7b7118e3d748cfa9f4a6bf9797cd6a4428f", "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "declarations": [{"actual_type": "Erickson.AffineGrid.cell_count_le_fourteen.{u_1} {\u03b9 : Type u_1} (layers : Finset \u03b9) (labels : \u2115)\n  (left right cells : \u03b9 \u2192 \u2115) (labelBound : \u2200 i \u2208 layers, cells i \u2264 labels)\n  (edgeBound : \u2200 i \u2208 layers, cells i \u2264 left i * right i)\n  (anchorBound : 2 * labels + \u2211 i \u2208 layers, (left i + right i) \u2264 24)\n  (rectangleBound : labels = 4 \u2192 {i \u2208 layers | left i = 2 \u2227 right i = 2 \u2227 cells i = 4}.card \u2264 2) :\n  \u2211 i \u2208 layers, cells i \u2264 14", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.AffineGrid.cell_count_le_fourteen", "raw_axiom_report": "'Erickson.AffineGrid.cell_count_le_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.AffineGrid.excluded_small_palettes {order cells colors : \u2115} (small : order \u2264 24)\n  (palette : colors + 2 * cells = Erickson.AffineGrid.triangular order) (lastOrder : order = 24 \u2192 cells \u2264 14) :\n  colors \u2260 244 \u2227 colors \u2260 246", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.AffineGrid.excluded_small_palettes", "raw_axiom_report": "'Erickson.AffineGrid.excluded_small_palettes' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.AffineGrid.excluded_palettes.{u_1} {V : Type u_1} (palette : Finset V \u2192 \u2115)\n  (monotone : \u2200 {A B : Finset V}, A \u2286 B \u2192 palette A \u2264 palette B)\n  (smallShape :\n    \u2200 (S : Finset V),\n      S.card \u2264 24 \u2192 \u2203 cells, palette S + 2 * cells = Erickson.AffineGrid.triangular S.card \u2227 (S.card = 24 \u2192 cells \u2264 14))\n  (S : Finset V) : palette S \u2260 244 \u2227 palette S \u2260 246", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.AffineGrid.excluded_palettes", "raw_axiom_report": "'Erickson.AffineGrid.excluded_palettes' depends on axioms: [propext, Classical.choice, Quot.sound]"}], "errors": [], "kind": "native research module", "object_sha256": {"RefinedCellBound.olean": "7cd1243e217aaf959de7ff9ca08abd37b7ce443858836c30b6675390fd7a1d00"}, "ok": true, "pins": {"attempt": 5, "declarations": ["Erickson.AffineGrid.cell_count_le_fourteen", "Erickson.AffineGrid.excluded_small_palettes", "Erickson.AffineGrid.excluded_palettes"], "driver_repair": {"change": "Pass the already staged sources directory as Lean's explicit package root for both module compilation and the fresh import. The Formal working directory still selects the exact pinned elan toolchain.", "option_source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Shell.lean", "original_artifact": 15964925848, "original_compile_stderr_sha256": "412fb97953924889447505f2fdfc5628121582ccf04da27538f059117b31417f", "original_zip_sha256": "35ddcb028e81500236a27f4dea59c8e416acc8b27721e2d758194115887964f2", "previous_head": "19952d1e62ae91828576a74df902f1c6978a33bc", "previous_job": 145877368749, "previous_run": 47584847417, "reason": "The original compile input was outside Lean's default package root. The compiler rejected the invocation before elaborating the theorem."}, "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53", "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6", "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474", "purpose": "Native check of the conditional affine-cell arithmetic lemmas", "review_blob": "49e874eb955c200b9218b46e292b01e99c9096a9", "review_path": "research/math-fleet/workers/w842/verification/refined-cell/summand-repair-review.json", "runner_recovery": {"concurrency_recovery": "The first Ubuntu 26.04 attempt was pending behind the original group's queued Ubuntu 24.04 job. This source revision uses a commit-specific group.", "original_queued_attempt": "Preserved. Any eventual repeated receipt will be matched to these exact source bytes.", "reason": "Observed Ubuntu 24.04 runner assignment backlog of more than four hours. A contemporaneous Ubuntu 26.04 job started within eight minutes and completed successfully.", "superseded_run": 47582954759, "superseded_runs": [47582954759, 47584741877], "superseded_source_commit": "6f4c26bb15f958bb86c0731fcd792b6a3d0cca3e"}, "schema_version": 1, "source_blob": "ec254b9663a78699a8a02ad1009379a22d3edb0e", "source_bytes": 8134, "source_commit": "23164fa6967a594a64c34435b0f54a1b438f82c9", "source_path": "research/math-fleet/workers/w842/paired/affine-grid/lean/RefinedCellBound.lean", "source_repair": {"original_artifact": 15968705713, "original_compile_stdout_sha256": "a6435065a8df5ba1341892656a7302a67309e8d4b33f7b759ba39c91d3234bfc", "prior_job": 145912931139, "prior_run": 47595977482, "scope": "Four explicit additive summand parentheses in the real affine-cell theorem."}, "source_sha256": "fd2ec532ee7e3a07f993e51fff6be7b7118e3d748cfa9f4a6bf9797cd6a4428f", "toolchain": "leanprover/lean4:v4.33.1"}, "run_commit": "408dbfa89c58246cce0712ed48ad66323de35281", "verdict": "accepted"}
+2026-12-06T07:53:20.2738286Z NATIVE REFINED CELL VERDICT {"audit_marker": "W842_REFINED_CELL_AUDIT_8ed79620db2880326f6b0db66ee7a41c", "checked_source_blob": "ec254b9663a78699a8a02ad1009379a22d3edb0e", "checked_source_sha256": "fd2ec532ee7e3a07f993e51fff6be7b7118e3d748cfa9f4a6bf9797cd6a4428f", "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "declarations": [{"actual_type": "Erickson.AffineGrid.cell_count_le_fourteen.{u_1} {\u03b9 : Type u_1} (layers : Finset \u03b9) (labels : \u2115)\n  (left right cells : \u03b9 \u2192 \u2115) (labelBound : \u2200 i \u2208 layers, cells i \u2264 labels)\n  (edgeBound : \u2200 i \u2208 layers, cells i \u2264 left i * right i)\n  (anchorBound : 2 * labels + \u2211 i \u2208 layers, (left i + right i) \u2264 24)\n  (rectangleBound : labels = 4 \u2192 {i \u2208 layers | left i = 2 \u2227 right i = 2 \u2227 cells i = 4}.card \u2264 2) :\n  \u2211 i \u2208 layers, cells i \u2264 14", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.AffineGrid.cell_count_le_fourteen", "raw_axiom_report": "'Erickson.AffineGrid.cell_count_le_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.AffineGrid.excluded_small_palettes {order cells colors : \u2115} (small : order \u2264 24)\n  (palette : colors + 2 * cells = Erickson.AffineGrid.triangular order) (lastOrder : order = 24 \u2192 cells \u2264 14) :\n  colors \u2260 244 \u2227 colors \u2260 246", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.AffineGrid.excluded_small_palettes", "raw_axiom_report": "'Erickson.AffineGrid.excluded_small_palettes' depends on axioms: [propext, Classical.choice, Quot.sound]"}, {"actual_type": "Erickson.AffineGrid.excluded_palettes.{u_1} {V : Type u_1} (palette : Finset V \u2192 \u2115)\n  (monotone : \u2200 {A B : Finset V}, A \u2286 B \u2192 palette A \u2264 palette B)\n  (smallShape :\n    \u2200 (S : Finset V),\n      S.card \u2264 24 \u2192 \u2203 cells, palette S + 2 * cells = Erickson.AffineGrid.triangular S.card \u2227 (S.card = 24 \u2192 cells \u2264 14))\n  (S : Finset V) : palette S \u2260 244 \u2227 palette S \u2260 246", "axioms": ["Classical.choice", "Quot.sound", "propext"], "declaration": "Erickson.AffineGrid.excluded_palettes", "raw_axiom_report": "'Erickson.AffineGrid.excluded_palettes' depends on axioms: [propext, Classical.choice, Quot.sound]"}], "errors": [], "kind": "native research module", "object_sha256": {"RefinedCellBound.olean": "7cd1243e217aaf959de7ff9ca08abd37b7ce443858836c30b6675390fd7a1d00"}, "ok": true, "pins": {"attempt": 5, "declarations": ["Erickson.AffineGrid.cell_count_le_fourteen", "Erickson.AffineGrid.excluded_small_palettes", "Erickson.AffineGrid.excluded_palettes"], "driver_repair": {"change": "Pass the already staged sources directory as Lean's explicit package root for both module compilation and the fresh import. The Formal working directory still selects the exact pinned elan toolchain.", "option_source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Shell.lean", "original_artifact": 15964925848, "original_compile_stderr_sha256": "412fb97953924889447505f2fdfc5628121582ccf04da27538f059117b31417f", "original_zip_sha256": "35ddcb028e81500236a27f4dea59c8e416acc8b27721e2d758194115887964f2", "previous_head": "19952d1e62ae91828576a74df902f1c6978a33bc", "previous_job": 145877368749, "previous_run": 47584847417, "reason": "The original compile input was outside Lean's default package root. The compiler rejected the invocation before elaborating the theorem."}, "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53", "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6", "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474", "purpose": "Native check of the conditional affine-cell arithmetic lemmas", "review_blob": "49e874eb955c200b9218b46e292b01e99c9096a9", "review_path": "research/math-fleet/workers/w842/verification/refined-cell/summand-repair-review.json", "runner_recovery": {"concurrency_recovery": "The first Ubuntu 26.04 attempt was pending behind the original group's queued Ubuntu 24.04 job. This source revision uses a commit-specific group.", "original_queued_attempt": "Preserved. Any eventual repeated receipt will be matched to these exact source bytes.", "reason": "Observed Ubuntu 24.04 runner assignment backlog of more than four hours. A contemporaneous Ubuntu 26.04 job started within eight minutes and completed successfully.", "superseded_run": 47582954759, "superseded_runs": [47582954759, 47584741877], "superseded_source_commit": "6f4c26bb15f958bb86c0731fcd792b6a3d0cca3e"}, "schema_version": 1, "source_blob": "ec254b9663a78699a8a02ad1009379a22d3edb0e", "source_bytes": 8134, "source_commit": "23164fa6967a594a64c34435b0f54a1b438f82c9", "source_path": "research/math-fleet/workers/w842/paired/affine-grid/lean/RefinedCellBound.lean", "source_repair": {"original_artifact": 15968705713, "original_compile_stdout_sha256": "a6435065a8df5ba1341892656a7302a67309e8d4b33f7b759ba39c91d3234bfc", "prior_job": 145912931139, "prior_run": 47595977482, "scope": "Four explicit additive summand parentheses in the real affine-cell theorem."}, "source_sha256": "fd2ec532ee7e3a07f993e51fff6be7b7118e3d748cfa9f4a6bf9797cd6a4428f", "toolchain": "leanprover/lean4:v4.33.1"}, "run_commit": "408dbfa89c58246cce0712ed48ad66323de35281", "verdict": "accepted"}
+2026-12-06T07:53:20.2830220Z ##[group]Run mkdir -p result
+2026-12-06T07:53:20.2830495Z [36;1mmkdir -p result[0m
+2026-12-06T07:53:20.2830879Z [36;1mcp -a evidence/research/math-fleet/workers/w842/verification/refined-cell result/checker-inputs[0m
+2026-12-06T07:53:20.2831417Z [36;1mprintf '%s\n' "408dbfa89c58246cce0712ed48ad66323de35281" > result/checker-source-commit.txt[0m
+2026-12-06T07:53:20.2832035Z [36;1mprintf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > result/run-url.txt[0m
+2026-12-06T07:53:20.2832537Z [36;1mpython3 - <<'PY'[0m
+2026-12-06T07:53:20.2832738Z [36;1mimport hashlib[0m
+2026-12-06T07:53:20.2832939Z [36;1mfrom pathlib import Path[0m
+2026-12-06T07:53:20.2833159Z [36;1mroot = Path("result")[0m
+2026-12-06T07:53:20.2833736Z [36;1mpaths = sorted(p for p in root.rglob("*") if p.is_file() and p != root / "SHA256SUMS")[0m
+2026-12-06T07:53:20.2834413Z [36;1m(root / "SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest() + "  " + str(p.relative_to(root)) + "\n" for p in paths))[0m
+2026-12-06T07:53:20.2834863Z [36;1mPY[0m
+2026-12-06T07:53:20.2865801Z shell: /usr/bin/bash -e {0}
+2026-12-06T07:53:20.2866029Z ##[endgroup]
+2026-12-06T07:53:20.3266278Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T07:53:20.3266608Z with:
+2026-12-06T07:53:20.3266879Z   name: refined-cell-bound-408dbfa89c58246cce0712ed48ad66323de35281-1
+2026-12-06T07:53:20.3267340Z   path: result/
+2026-12-06T07:53:20.3267516Z   retention-days: 30
+2026-12-06T07:53:20.3267703Z   if-no-files-found: error
+2026-12-06T07:53:20.3267896Z   compression-level: 6
+2026-12-06T07:53:20.3268075Z   overwrite: false
+2026-12-06T07:53:20.3268251Z   include-hidden-files: false
+2026-12-06T07:53:20.3268451Z ##[endgroup]
+2026-12-06T07:53:20.4678923Z (node:3062) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T07:53:20.4679602Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T07:53:20.4777551Z With the provided path, there will be 44 files uploaded
+2026-12-06T07:53:20.4781429Z Artifact name is valid!
+2026-12-06T07:53:20.4781986Z Root directory input is valid!
+2026-12-06T07:53:20.8551429Z Beginning upload of artifact content to blob storage
+2026-12-06T07:53:20.9475516Z (node:3062) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T07:53:21.5026451Z Uploaded bytes 561947
+2026-12-06T07:53:21.5735799Z Finished uploading artifact content to blob storage!
+2026-12-06T07:53:21.5736574Z SHA256 digest of uploaded artifact zip is dba55d238d02643b3d1e05e5c9f31ae3d2247c4aec78f048918421f24042a453
+2026-12-06T07:53:21.5737731Z Finalizing artifact upload
+2026-12-06T07:53:21.9833529Z Artifact refined-cell-bound-408dbfa89c58246cce0712ed48ad66323de35281-1.zip successfully finalized. Artifact ID 15976374396
+2026-12-06T07:53:21.9834989Z Artifact refined-cell-bound-408dbfa89c58246cce0712ed48ad66323de35281-1 has been successfully uploaded! Final size is 561947 bytes. Artifact ID is 15976374396
+2026-12-06T07:53:21.9839825Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47605509937/artifacts/15976374396
+2026-12-06T07:53:22.0022178Z Post job cleanup.
+2026-12-06T07:53:22.0707019Z [command]/usr/bin/git version
+2026-12-06T07:53:22.0740035Z git version 2.56.1
+2026-12-06T07:53:22.0769120Z Temporarily overriding HOME='/home/runner/work/_temp/e3004935-8d6d-4af3-8680-646505713b16' before making global git config changes
+2026-12-06T07:53:22.0770086Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T07:53:22.0773513Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-06T07:53:22.0809309Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T07:53:22.0840210Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T07:53:22.1088512Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T07:53:22.1118252Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T07:53:22.1364029Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T07:53:22.1426787Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T07:53:22.1810793Z Post job cleanup.
+2026-12-06T07:53:22.2547175Z [command]/usr/bin/git version
+2026-12-06T07:53:22.2585335Z git version 2.56.1
+2026-12-06T07:53:22.2616883Z Temporarily overriding HOME='/home/runner/work/_temp/a38cabd3-4c47-4a59-b5be-58d683b0df24' before making global git config changes
+2026-12-06T07:53:22.2617953Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T07:53:22.2621744Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-06T07:53:22.2661121Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T07:53:22.2695529Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T07:53:22.2965678Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T07:53:22.2999667Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T07:53:22.3281853Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T07:53:22.3317516Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T07:53:22.3727501Z Cleaning up orphan processes
+2026-12-06T07:53:22.4068652Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

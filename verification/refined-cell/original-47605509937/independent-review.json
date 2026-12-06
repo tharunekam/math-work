@@ -1,0 +1,80 @@
+{
+  "run": {
+    "id": 47605509937,
+    "repository_id": 1481102258,
+    "head_repository_id": 1481102258,
+    "head_branch": "verification/w842-refined-cell-bound",
+    "head_sha": "408dbfa89c58246cce0712ed48ad66323de35281"
+  },
+  "job": 145943077499,
+  "original_artifact": 15976374396,
+  "original_artifact_digest": "sha256:dba55d238d02643b3d1e05e5c9f31ae3d2247c4aec78f048918421f24042a453",
+  "original_byte_count": 561947,
+  "github_download": "The original completed artifact was successfully requested. Independent unzipping still requires a reachable execution host; the authenticated console records the full native verdict and uploaded ZIP digest.",
+  "raw_console": {
+    "bytes": 50646,
+    "git_blob": "d747739496127a489cf1987006f261ca3f7a79f5",
+    "sha256": "e6779343376a7ecaf7845dcaff2227708687494fb1b5df6127b4e873ce3d9c54"
+  },
+  "verdict_payload_plus_lf": {
+    "bytes": 5433,
+    "git_blob": "035cc0b3a426f70874392b93ec86c74d5606e68d",
+    "sha256": "9af5c6a140bacd076ab5c3ebf4812f81187a8319fccc4463722b98b68114de31"
+  },
+  "source_inputs": [
+    {
+      "ref": "408dbfa89c58246cce0712ed48ad66323de35281",
+      "path": "research/math-fleet/workers/w842/paired/affine-grid/lean/RefinedCellBound.lean",
+      "bytes": 8134,
+      "git_blob": "ec254b9663a78699a8a02ad1009379a22d3edb0e",
+      "sha256": "fd2ec532ee7e3a07f993e51fff6be7b7118e3d748cfa9f4a6bf9797cd6a4428f"
+    },
+    {
+      "ref": "23164fa6967a594a64c34435b0f54a1b438f82c9",
+      "path": "research/math-fleet/workers/w842/paired/affine-grid/lean/RefinedCellBound.lean",
+      "bytes": 8134,
+      "git_blob": "ec254b9663a78699a8a02ad1009379a22d3edb0e",
+      "sha256": "fd2ec532ee7e3a07f993e51fff6be7b7118e3d748cfa9f4a6bf9797cd6a4428f"
+    }
+  ],
+  "checked_declarations": [
+    {
+      "actual_type": "Erickson.AffineGrid.cell_count_le_fourteen.{u_1} {ι : Type u_1} (layers : Finset ι) (labels : ℕ)\n  (left right cells : ι → ℕ) (labelBound : ∀ i ∈ layers, cells i ≤ labels)\n  (edgeBound : ∀ i ∈ layers, cells i ≤ left i * right i)\n  (anchorBound : 2 * labels + ∑ i ∈ layers, (left i + right i) ≤ 24)\n  (rectangleBound : labels = 4 → {i ∈ layers | left i = 2 ∧ right i = 2 ∧ cells i = 4}.card ≤ 2) :\n  ∑ i ∈ layers, cells i ≤ 14",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "Erickson.AffineGrid.cell_count_le_fourteen",
+      "raw_axiom_report": "'Erickson.AffineGrid.cell_count_le_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "Erickson.AffineGrid.excluded_small_palettes {order cells colors : ℕ} (small : order ≤ 24)\n  (palette : colors + 2 * cells = Erickson.AffineGrid.triangular order) (lastOrder : order = 24 → cells ≤ 14) :\n  colors ≠ 244 ∧ colors ≠ 246",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "Erickson.AffineGrid.excluded_small_palettes",
+      "raw_axiom_report": "'Erickson.AffineGrid.excluded_small_palettes' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "actual_type": "Erickson.AffineGrid.excluded_palettes.{u_1} {V : Type u_1} (palette : Finset V → ℕ)\n  (monotone : ∀ {A B : Finset V}, A ⊆ B → palette A ≤ palette B)\n  (smallShape :\n    ∀ (S : Finset V),\n      S.card ≤ 24 → ∃ cells, palette S + 2 * cells = Erickson.AffineGrid.triangular S.card ∧ (S.card = 24 → cells ≤ 14))\n  (S : Finset V) : palette S ≠ 244 ∧ palette S ≠ 246",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration": "Erickson.AffineGrid.excluded_palettes",
+      "raw_axiom_report": "'Erickson.AffineGrid.excluded_palettes' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "success_commands": 6,
+  "streams_hash_matched": 10,
+  "streams_whose_content_was_not_echoed": [
+    "mathlib-cache-1 stdout",
+    "mathlib-cache-1 stderr"
+  ],
+  "compiler_warning_count": 0,
+  "scope": "Three graph-independent conditional arithmetic and palette implications. The incidence realization remains an input hypothesis."
+}
