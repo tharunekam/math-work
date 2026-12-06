@@ -73,13 +73,6 @@ private abbrev NormedCLM (E F : Type*)
     [NormedAddCommGroup E] [NormedAddCommGroup F]
     [NormedSpace ℝ E] [NormedSpace ℝ F] := E →L[ℝ] F
 
-private theorem normed_eq_of_map_sub_eq_zero
-    {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
-    [NormedSpace ℝ E] [NormedSpace ℝ F]
-    (J : NormedCLM E F) (v w : E) (h : J (v - w) = 0) : J v = J w := by
-  rw [map_sub] at h
-  exact sub_eq_zero.mp h
-
 private def normedContinuousLinearMap
     {E F : Type*} [NormedAddCommGroup E] [NormedAddCommGroup F]
     [NormedSpace ℝ E] [NormedSpace ℝ F] [FiniteDimensional ℝ E]
@@ -211,9 +204,13 @@ theorem stationary_of_constant_factor {p : (Space d)} {r : ℝ} (hr : 0< r) {C :
   have h := DFunLike.congr_fun hJ (P v)
   change restriction Dᗮ (J (I (P v)))=0 at h
   have hh : J (v-I (P v))=0 := (hD p hp _ (residual_mem D v)).1
-  have pull : J v=J (I (P v)) := normed_eq_of_map_sub_eq_zero J v (I (P v)) hh
-  change restriction Dᗮ (J v)=0
-  rwa [pull]
+  change restriction Dᗮ (J v) = 0
+  calc
+    restriction Dᗮ (J v) =
+        restriction Dᗮ (J ((v - I (P v)) + I (P v))) :=
+      congrArg (fun x : Space d ↦ restriction Dᗮ (J x)) (sub_add_cancel v (I (P v))).symm
+    _ = 0 := by
+      simpa only [map_add, hh, zero_add] using h
 
 private theorem smaller_complement {D : Submodule ℝ (Space d)} {z : (Space d)} (hz : z ∈ D) (hn : z≠0) : Module.finrank ℝ Dᗮ< d := by
   let : Nontrivial D := ⟨⟨⟨z,hz⟩,0,fun h ↦ hn (congrArg Subtype.val h)⟩⟩
