@@ -30,7 +30,7 @@ theorem of_check {tail k : Nat} {cs : List Certificate}
     · have off := Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le short
         (Nat.pow_le_pow_right Nat.zero_lt_two (show 45 ≤ i by omega)))
       exact False.elim (Bool.noConfusion (on.symm.trans off))
-  have result := complete rules free (valid s free) 45 45 (tail <<< 22)
+  have result := AvailabilityCatalogue.complete rules free (valid s free) 45 45 (tail <<< 22)
     (PrefixCatalogue.bans rules (tail <<< 22) 45) 0 k (by decide) past
     (PrefixCatalogue.bans_sound rules free past 45) size.symm checked
   simp only [Nat.zero_add, accepts, List.any_eq_true] at result

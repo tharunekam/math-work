@@ -1,0 +1,38 @@
+name: Prove the complete 13-point boundary classification and 39-point bound
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-thirteen-contacts*.yml'
+      - 'research/math-fleet/workers/w382/census/ThirteenContacts.lean'
+      - 'research/math-fleet/workers/w382/census/check_thirteen_contacts.py'
+      - 'research/math-fleet/workers/w382/census/thirteen-contact-lanes.json'
+      - 'research/math-fleet/workers/w382/census/thirteen-contact-work.tsv'
+      - 'research/math-fleet/workers/w382/census/right_continuation.mjs'
+      - 'research/math-fleet/workers/w382/census/replay_sharp_tail13.mjs'
+concurrency:
+  group: w382-thirteen-contacts
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    uses: ./.github/workflows/w382-thirteen-contacts-stage.yml
+    with:
+      stage: prepare
+  parts:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    uses: ./.github/workflows/w382-thirteen-contacts-stage.yml
+    with:
+      stage: part
+      lane: ${{ matrix.lane }}
+  join:
+    needs: parts
+    uses: ./.github/workflows/w382-thirteen-contacts-stage.yml
+    with:
+      stage: join
