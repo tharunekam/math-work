@@ -1,4 +1,4 @@
-import W51Triangle
+import W51PackedCone
 
 /-! A forbidden three-row pattern in arbitrary Rule 30 evolutions.
 Eight prescribed pixels on the first row and eight on the middle row
@@ -6,7 +6,7 @@ force a hidden middle pixel white. The same middle conditions and four
 prescribed pixels on the last row force that hidden pixel black. -/
 
 namespace W51.ForbiddenRelay
-open W51.SevenHistory W51.Triangle
+open W51.SevenHistory W51.Triangle W51.BitParallel W51.PackedCone
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -22,13 +22,42 @@ private theorem middle_code : ∀ w : Fin 1024, (w.val &&& 987)=520 →
 
 private theorem middle_top : ∀ i : Fin 4, (seedB i.val >>> 6)%16=8 := by decide +kernel
 
-private theorem to_white : ∀ i : Fin 8, ∀ hi : Fin 8192,
-    let y := cone (seedA i.val+2048*hi.val) 9
-    y%16=8 → y.testBit 5=false := by decide +kernel
+private theorem white_table : ∀ i : Fin 8,
+    (nibble 13 (plane 13 11 (seedA i.val) 9) 8 &&& plane 13 11 (seedA i.val) 9 5)=0 := by
+  decide +kernel
 
-private theorem to_black : ∀ i : Fin 4, ∀ hi : Fin 1024,
+private theorem black_table : ∀ i : Fin 4,
+    (nibble 10 (plane 10 10 (seedB i.val) 8) 10 &&& (mask 10 ^^^ seed 10 10 (seedB i.val) 11))=0 := by
+  decide +kernel
+
+private theorem seed_bounds : (∀ i : Fin 8, seedA i.val<2048) ∧
+    (∀ i : Fin 4, seedB i.val<1024) := by decide +kernel
+
+private theorem to_white (i : Fin 8) (hi : Fin 8192) :
+    let y := cone (seedA i.val+2048*hi.val) 9
+    y%16=8 → y.testBit 5=false := by
+  change cone (seedA i.val+2048*hi.val) 9%16=8 → (cone (seedA i.val+2048*hi.val) 9).testBit 5=false
+  intro same
+  have bit := congrArg (fun z : Nat => z.testBit hi.val) (white_table i)
+  have matched := nibble_value 13 _ hi.val _ 8 hi.isLt same
+    (plane_value 13 11 (seedA i.val) hi.val (seed_bounds.1 i) hi.isLt 9)
+  change (_ &&& _).testBit hi.val=(0 : Nat).testBit hi.val at bit
+  rw [Nat.testBit_and,matched,Bool.true_and,
+    plane_value 13 11 (seedA i.val) hi.val (seed_bounds.1 i) hi.isLt 9 5,Nat.zero_testBit] at bit
+  exact bit
+
+private theorem to_black (i : Fin 4) (hi : Fin 1024) :
     let w := seedB i.val+1024*hi.val
-    cone w 8%16=10 → w.testBit 11=true := by decide +kernel
+    cone w 8%16=10 → w.testBit 11=true := by
+  change cone (seedB i.val+1024*hi.val) 8%16=10 → (seedB i.val+1024*hi.val).testBit 11=true
+  intro same
+  have bit := congrArg (fun z : Nat => z.testBit hi.val) (black_table i)
+  have matched := nibble_value 10 _ hi.val _ 10 hi.isLt same
+    (plane_value 10 10 (seedB i.val) hi.val (seed_bounds.2 i) hi.isLt 8)
+  change (_ &&& _).testBit hi.val=(0 : Nat).testBit hi.val at bit
+  rw [Nat.testBit_and,matched,Bool.true_and,Nat.testBit_xor,mask_value 10 hi.val hi.isLt,
+    seed_value 10 10 (seedB i.val) hi.val 11 (seed_bounds.2 i) hi.isLt,Nat.zero_testBit] at bit
+  cases value : (seedB i.val + 1024*hi.val).testBit 11 <;> simp_all
 
 private theorem part (s : Nat → Int → Bool) (update : Evolves s) (A : Nat) (x : Int)
     (n offset width : Nat) (room : offset+width≤n) :
