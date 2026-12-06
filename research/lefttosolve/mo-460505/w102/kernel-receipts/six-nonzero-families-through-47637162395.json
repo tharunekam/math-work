@@ -1,0 +1,277 @@
+{
+  "scope": "Six concrete original-data signed exclusions for bare specimen 323. Each theorem takes exact incident signed rows, ternary pair completion, signed encoding, geometric plane uniqueness, triple cover and the 27-point plane bound. The full registered finite space existence theorem is open.",
+  "runs": [
+    {
+      "run": 47634894996,
+      "job": 146035634921,
+      "status": "success",
+      "source": "a03fac4d49f185db9861d393cf0770c66084ede9",
+      "trigger": "d04522be330f73bca4e04f90142522d905775b91",
+      "request": {
+        "scope": "short-domain",
+        "module": "NonzeroFirstHundred",
+        "sha256": "1d6d72eca8e844e91d13c3825b1a3c5b9a059b41e169fc68be4a41550457fb47",
+        "git_blob": "715823d8ffe6931fac2f5af241fa5a4327969b73",
+        "source_commit": "a03fac4d49f185db9861d393cf0770c66084ede9",
+        "dependencies": [
+          {
+            "scope": "short-domain",
+            "module": "TranslatedPlaneConflict",
+            "sha256": "b689f4b667505e66ab63eb7caecb8b60f92f88501c1e528b86f5cb92b6c21ad3",
+            "git_blob": "c5b138a6ad00e5b9a7531ca38dc7fbd77a3b0438"
+          },
+          {
+            "scope": "short-domain",
+            "module": "ConditionalIntersectionLines",
+            "sha256": "c1ef537bb7c3202f5ae5ecd4ad5895d024a7e9b188552af0831604b1c45e52d2",
+            "git_blob": "f1f09001e96c9edda597605fde06a44587692912"
+          },
+          {
+            "scope": "short-domain",
+            "module": "SignedThirdExclusion",
+            "sha256": "be8cbf32ac8d3c03e0a9a2f8e1cc6dbc7cf7a80fa5abdb405570974b613c024c",
+            "git_blob": "8e186340d1805e4a78ce5a76f866c27a37b2fc15"
+          }
+        ],
+        "lean_release": "v4.33.1",
+        "declarations": [
+          "W102.NonzeroFirstHundred.D30T405.specimen323_excludes_30_405",
+          "W102.NonzeroFirstHundred.D30T1408.specimen323_excludes_30_1408",
+          "W102.NonzeroFirstHundred.D30T1711.specimen323_excludes_30_1711",
+          "W102.NonzeroFirstHundred.D31T911.specimen323_excludes_31_911",
+          "W102.NonzeroFirstHundred.D31T1114.specimen323_excludes_31_1114"
+        ]
+      },
+      "compiler_and_audit_commands": [
+        "toolchain=leanprover/lean4:v4.33.1",
+        "elan toolchain install \"$toolchain\"",
+        "elan run \"$toolchain\" lean --version | tee receipts/toolchain.txt",
+        "elan run \"$toolchain\" lean --githash | tee -a receipts/toolchain.txt",
+        "test \"$(tail -n1 receipts/toolchain.txt)\" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "cd stage",
+        "export LEAN_PATH=\"$PWD\"",
+        "module=$(cat ../receipts/module)",
+        "record() {",
+        "  name=$1",
+        "  shift",
+        "  printf '%q ' \"$@\" >> ../receipts/commands.txt",
+        "  printf '\\n' >> ../receipts/commands.txt",
+        "  if \"$@\" > \"../receipts/$name.log\" 2>&1; then rc=0; else rc=$?; fi",
+        "  cat \"../receipts/$name.log\"",
+        "  printf '%s %d\\n' \"$name\" \"$rc\" | tee -a ../receipts/exit-status.txt",
+        "  return \"$rc\"",
+        "}",
+        "while IFS= read -r dependency; do",
+        "  record \"$dependency\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$dependency.olean\" \"$dependency.lean\"",
+        "done < ../receipts/dependencies",
+        "record \"$module\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$module.olean\" \"$module.lean\"",
+        "record audit elan run \"$toolchain\" lean -j2 -R \"$PWD\" Audit.lean",
+        "sha256sum *.olean | tee ../receipts/olean-sha256.txt",
+        "python3 - <<'PY'",
+        "import json,pathlib,re",
+        "dr=pathlib.Path(\"../receipts\")",
+        "names=json.loads((dr/\"request.json\").read_text())[\"declarations\"]",
+        "rows=re.findall(r\"'([^']+)' (?:does not depend on any axioms|depends on axioms:\\s*\\[([^\\]]*)\\])\",(dr/\"audit.log\").read_text())",
+        "axs={n:[x.strip() for x in vs.split(\",\") if x.strip()] for n,vs in rows}",
+        "assert len(rows)==len(names) and set(axs)==set(names), rows",
+        "assert all(set(v)<={\"Classical.choice\",\"propext\",\"Quot.sound\"} for v in axs.values()),axs",
+        "(dr/\"axioms.json\").write_text(json.dumps(axs,indent=2)+\"\\n\")",
+        "print(json.dumps(axs,sort_keys=True))",
+        "PY"
+      ],
+      "stdout": [
+        "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "'PlaneTranslateCertificate.translated_conflict' does not depend on any axioms",
+        "'PlaneTranslateCertificate.specimen323_signed1996' depends on axioms: [propext]",
+        "TranslatedPlaneConflict 0",
+        "'PlaneTranslateCertificate.line_of_separated_planes' does not depend on any axioms",
+        "'PlaneTranslateCertificate.short1322_of_plane99' depends on axioms: [propext]",
+        "'PlaneTranslateCertificate.sum850_of_planes2722_2400' depends on axioms: [propext]",
+        "ConditionalIntersectionLines 0",
+        "'PlaneTranslateCertificate.excluded_signed_third' does not depend on any axioms",
+        "'PlaneTranslateCertificate.specimen323_nonshort1223' depends on axioms: [propext]",
+        "SignedThirdExclusion 0",
+        "'W102.NonzeroFirstHundred.D30T405.specimen323_excludes_30_405' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "'W102.NonzeroFirstHundred.D30T1408.specimen323_excludes_30_1408' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "'W102.NonzeroFirstHundred.D30T1711.specimen323_excludes_30_1711' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "'W102.NonzeroFirstHundred.D31T911.specimen323_excludes_31_911' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "'W102.NonzeroFirstHundred.D31T1114.specimen323_excludes_31_1114' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "NonzeroFirstHundred 0",
+        "'W102.NonzeroFirstHundred.D30T405.specimen323_excludes_30_405' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "'W102.NonzeroFirstHundred.D30T1408.specimen323_excludes_30_1408' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "'W102.NonzeroFirstHundred.D30T1711.specimen323_excludes_30_1711' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "'W102.NonzeroFirstHundred.D31T911.specimen323_excludes_31_911' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "'W102.NonzeroFirstHundred.D31T1114.specimen323_excludes_31_1114' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "audit 0",
+        "4c615a9fc7931631f5b14d24e435286aa562f64c347632a795c57a7f1adc04a6  ConditionalIntersectionLines.olean",
+        "13f0f608ae5c9f5087d03271ee2a76beec2a6075dfb2df75c4093a0904496920  NonzeroFirstHundred.olean",
+        "f831705a802e640a56fc76de67194087d0f2e753d811f048b7b5c10a2f7d9db6  SignedThirdExclusion.olean",
+        "db85d30d96819aa95a83213bfa3140a47c5e8114647cbdf49199e880b19d9b9a  TranslatedPlaneConflict.olean",
+        "{\"W102.NonzeroFirstHundred.D30T1408.specimen323_excludes_30_1408\": [\"propext\", \"Classical.choice\", \"Quot.sound\"], \"W102.NonzeroFirstHundred.D30T1711.specimen323_excludes_30_1711\": [\"propext\", \"Classical.choice\", \"Quot.sound\"], \"W102.NonzeroFirstHundred.D30T405.specimen323_excludes_30_405\": [\"propext\", \"Classical.choice\", \"Quot.sound\"], \"W102.NonzeroFirstHundred.D31T1114.specimen323_excludes_31_1114\": [\"propext\", \"Classical.choice\", \"Quot.sound\"], \"W102.NonzeroFirstHundred.D31T911.specimen323_excludes_31_911\": [\"propext\", \"Classical.choice\", \"Quot.sound\"]}"
+      ],
+      "axioms": {
+        "W102.NonzeroFirstHundred.D30T1408.specimen323_excludes_30_1408": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W102.NonzeroFirstHundred.D30T1711.specimen323_excludes_30_1711": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W102.NonzeroFirstHundred.D30T405.specimen323_excludes_30_405": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W102.NonzeroFirstHundred.D31T1114.specimen323_excludes_31_1114": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W102.NonzeroFirstHundred.D31T911.specimen323_excludes_31_911": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "artifact": {
+        "id": 15988162159,
+        "sha256": "2df3f1055e0b74669eeb8fb7862bee93e91328a065111fcadbf814490f1d8801",
+        "bytes": 21270
+      }
+    },
+    {
+      "run": 47637162395,
+      "job": 146042910637,
+      "status": "success",
+      "source": "32cd11504d2a6ef249d7996ee60815087383ec3e",
+      "trigger": "a64cd235e505d8783286c04dff0b72c5507cee84",
+      "request": {
+        "scope": "short-domain",
+        "module": "SixthSignedFamily",
+        "sha256": "c20234bb06de6ba54cb3b26ac93d3b0d5bfd603c4e91a59f23530e6658a2d8d3",
+        "git_blob": "6e466005b104397e8c614ec4ccb03dc5358e3e18",
+        "source_commit": "32cd11504d2a6ef249d7996ee60815087383ec3e",
+        "dependencies": [
+          {
+            "scope": "short-domain",
+            "module": "TranslatedPlaneConflict",
+            "sha256": "b689f4b667505e66ab63eb7caecb8b60f92f88501c1e528b86f5cb92b6c21ad3",
+            "git_blob": "c5b138a6ad00e5b9a7531ca38dc7fbd77a3b0438"
+          },
+          {
+            "scope": "short-domain",
+            "module": "ConditionalIntersectionLines",
+            "sha256": "c1ef537bb7c3202f5ae5ecd4ad5895d024a7e9b188552af0831604b1c45e52d2",
+            "git_blob": "f1f09001e96c9edda597605fde06a44587692912"
+          },
+          {
+            "scope": "short-domain",
+            "module": "SignedThirdExclusion",
+            "sha256": "be8cbf32ac8d3c03e0a9a2f8e1cc6dbc7cf7a80fa5abdb405570974b613c024c",
+            "git_blob": "8e186340d1805e4a78ce5a76f866c27a37b2fc15"
+          }
+        ],
+        "lean_release": "v4.33.1",
+        "declarations": [
+          "W102.SixthSignedFamily.D31T646.specimen323_excludes_31_646"
+        ]
+      },
+      "compiler_and_audit_commands": [
+        "toolchain=leanprover/lean4:v4.33.1",
+        "elan toolchain install \"$toolchain\"",
+        "elan run \"$toolchain\" lean --version | tee receipts/toolchain.txt",
+        "elan run \"$toolchain\" lean --githash | tee -a receipts/toolchain.txt",
+        "test \"$(tail -n1 receipts/toolchain.txt)\" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "cd stage",
+        "export LEAN_PATH=\"$PWD\"",
+        "module=$(cat ../receipts/module)",
+        "record() {",
+        "  name=$1",
+        "  shift",
+        "  printf '%q ' \"$@\" >> ../receipts/commands.txt",
+        "  printf '\\n' >> ../receipts/commands.txt",
+        "  if \"$@\" > \"../receipts/$name.log\" 2>&1; then rc=0; else rc=$?; fi",
+        "  cat \"../receipts/$name.log\"",
+        "  printf '%s %d\\n' \"$name\" \"$rc\" | tee -a ../receipts/exit-status.txt",
+        "  return \"$rc\"",
+        "}",
+        "while IFS= read -r dependency; do",
+        "  record \"$dependency\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$dependency.olean\" \"$dependency.lean\"",
+        "done < ../receipts/dependencies",
+        "record \"$module\" elan run \"$toolchain\" lean -j2 -R \"$PWD\" -o \"$module.olean\" \"$module.lean\"",
+        "record audit elan run \"$toolchain\" lean -j2 -R \"$PWD\" Audit.lean",
+        "sha256sum *.olean | tee ../receipts/olean-sha256.txt",
+        "python3 - <<'PY'",
+        "import json,pathlib,re",
+        "dr=pathlib.Path(\"../receipts\")",
+        "names=json.loads((dr/\"request.json\").read_text())[\"declarations\"]",
+        "rows=re.findall(r\"'([^']+)' (?:does not depend on any axioms|depends on axioms:\\s*\\[([^\\]]*)\\])\",(dr/\"audit.log\").read_text())",
+        "axs={n:[x.strip() for x in vs.split(\",\") if x.strip()] for n,vs in rows}",
+        "assert len(rows)==len(names) and set(axs)==set(names), rows",
+        "assert all(set(v)<={\"Classical.choice\",\"propext\",\"Quot.sound\"} for v in axs.values()),axs",
+        "(dr/\"axioms.json\").write_text(json.dumps(axs,indent=2)+\"\\n\")",
+        "print(json.dumps(axs,sort_keys=True))",
+        "PY"
+      ],
+      "stdout": [
+        "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "'PlaneTranslateCertificate.translated_conflict' does not depend on any axioms",
+        "'PlaneTranslateCertificate.specimen323_signed1996' depends on axioms: [propext]",
+        "TranslatedPlaneConflict 0",
+        "'PlaneTranslateCertificate.line_of_separated_planes' does not depend on any axioms",
+        "'PlaneTranslateCertificate.short1322_of_plane99' depends on axioms: [propext]",
+        "'PlaneTranslateCertificate.sum850_of_planes2722_2400' depends on axioms: [propext]",
+        "ConditionalIntersectionLines 0",
+        "'PlaneTranslateCertificate.excluded_signed_third' does not depend on any axioms",
+        "'PlaneTranslateCertificate.specimen323_nonshort1223' depends on axioms: [propext]",
+        "SignedThirdExclusion 0",
+        "'W102.SixthSignedFamily.D31T646.specimen323_excludes_31_646' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "SixthSignedFamily 0",
+        "'W102.SixthSignedFamily.D31T646.specimen323_excludes_31_646' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "audit 0",
+        "4c615a9fc7931631f5b14d24e435286aa562f64c347632a795c57a7f1adc04a6  ConditionalIntersectionLines.olean",
+        "f831705a802e640a56fc76de67194087d0f2e753d811f048b7b5c10a2f7d9db6  SignedThirdExclusion.olean",
+        "d1c32dfd7af52f5dee8ca4908cac206b0715a30eeb7d0004be5bc98757e4d6a6  SixthSignedFamily.olean",
+        "db85d30d96819aa95a83213bfa3140a47c5e8114647cbdf49199e880b19d9b9a  TranslatedPlaneConflict.olean",
+        "{\"W102.SixthSignedFamily.D31T646.specimen323_excludes_31_646\": [\"propext\", \"Classical.choice\", \"Quot.sound\"]}"
+      ],
+      "axioms": {
+        "W102.SixthSignedFamily.D31T646.specimen323_excludes_31_646": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "artifact": {
+        "id": 15988233927,
+        "sha256": "ce7257052b936dbf8fd5352255d1569b22fa989b588164cc2263da6bbe82a0a0",
+        "bytes": 13146
+      }
+    }
+  ]
+}
