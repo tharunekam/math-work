@@ -1,0 +1,40 @@
+# Three exceptional characteristics force all exceptional periods to be 11-smooth
+
+Assume a finite family of odd prime characteristics with independent forbidden shift residues covers the admissible Fibonacci phases of either input parity. Suppose exactly three of its characteristics are exceptional in the sense of AT-LEAST-THREE-EXCEPTIONAL.md. Then **every prime divisor of each of their normalized Fibonacci periods is at most 11**. The regular background can contain any number of primes of forms d(p)=1, 2^j, q^j or 2q^j and may contain arbitrarily large coordinate primes. The present assertion only restricts the three exceptional rows.
+
+There is also an absolute finite set of possible exceptional characteristics in such a triple, even before restricting its prime support explicitly. In the normalized probability law of UNIFORM-TWO-EXTRA-PRIMES.md the other two characteristics leave an absolute fraction δ>0 of the regular survivors. A single additional characteristic with a primary ordinary order H has hit probability at most C/H, with C absolute. Thus every primary ordinary order of each of the three is at most C/δ. Its normalized period then belongs to a fixed finite set and its characteristic divides a fixed finite union of Fibonacci state gcds. This conclusion does not yet evaluate an exponent bound at 2,3,5,7,11.
+
+## Isolate one odd coordinate
+
+Fix an odd prime q occurring in at least one of the three exceptional orders. Omit the exceptional rows involving q temporarily. There are at most two remaining exceptions, so the preceding theorem gives compatible regular survivors and a suitable phase on all other coordinates. Their restrictions are unaffected by changing the q-primary coordinate pair within this phase. Every q-primary regular background has surviving fraction at least S_q in that phase. If the sum of the absolute q-fiber hit bounds for the omitted rows is strictly below S_q, one can escape all restrictions.
+
+On a q-primary fiber a fixed exceptional row with q dividing its order has the equation A u+B/u+C v+D/v=c, where A,B,C,D are nonzero, AB/(CD)=−5, and u,v range independently through the q-th roots of unity. For higher q-exponents partition into equal cosets of the order-q subgroup in each coordinate. Absorb the representatives into the coefficients, preserving AB and CD. Thus an upper bound on an order-q grid is an absolute mass bound on the entire primary fiber. The characteristic p is distinct from 2,3,5,q. For fixed v the ordinary equation has at most two roots, so 2/q always bounds a row.
+
+For q≥37, the established uniform S_q>0.18 exceeds 6/q. At q=23,29,31 the exact table doubled-prime-power-towers.json gives S_q>0.44 even if a further 1/500 tail is subtracted from the tabulated finite-layer lower bound. Hence none of these primes can appear.
+
+## The centered trace census
+
+Call the map u↦A u+B/u on an order-q coset centered if it takes a repeated value at two distinct indices. That equality forces their product to equal B/A. Since q is odd, the square map on its order-q subgroup is bijective. The coset can therefore be indexed so that its trace values have the form U(ζ^i+ζ^−i), U²=AB. The other coordinate satisfies the analogous identity with V²=CD. If either trace map is injective, a whole grid has at most q hits, since at most one of its coordinate entries can hit at a fixed value of the other. When both are centered, after scaling the sums have the form λ(ζ^i+ζ^−i)+(ζ^j+ζ^−j), with λ²=−5.
+
+For q=7,11,13,17,19 the verifier three-exception-centered-traces.mjs determines the maximum on these doubly centered grids in all eligible finite prime fields. In characteristic zero sums are distinct for different unordered-sign pairs of indices: their traces are real and λ is nonzero imaginary. Each pair has multiplicity at most four. A collision modulo characteristic p of two genuinely different trace pairs implies that p divides the norm of 5(τ_i−τ_i′)²+(τ_j−τ_j′)², where τ_i=ζ^i+ζ^−i. The norms are nonzero integers. A difference in only one trace coordinate cannot produce a collision away from p=q since the q-th roots remain distinct. The real cyclotomic defining polynomial is 1+Σ_{i=1}^{(q−1)/2}D_i(z), with D_0=2,D_1=z,D_(i+1)=zD_i−D_(i−1). The companion program computes the norms as exact multiplication determinants, factors them completely, and proves each prime factor recursively by the n−1 criterion with proved factors and complete valuations. Its probable-prime tests merely guide the decomposition. Every final factor has a deterministic certificate.
+
+For an actual Fibonacci characteristic the order q divides p−1 or p+1, so every τ_i belongs to the prime field. Moreover λ is in that field whenever both maps center: the original ordinary Fibonacci values and squared Fibonacci values each lie in the prime field, and their scaled differences between two distinct trace indices exhibit the two centered coefficients, up to their common prime-field scaling. Equivalently, using the even-index Binet formula, the ordinary centered coefficient in five times the shift is ±√(−5), and the squared coefficient is ±1. The verifier scans both signs and every possible target by exact field arithmetic. The doubly centered peaks are 8,14,10,14,10 for the five q in increasing order. At q=17 every row thus has at most 17 hits and at q=19 every row has at most 19. Their regular lower bounds exceed respectively 3/17 and 3/19. These two coordinates are excluded.
+
+## The single-center obstruction at 13
+
+When both coordinate maps are injective, q hits would make their respective q-element value sets equal after translation and sign change. Their sums are zero, forcing c=0 in characteristic p≠q. Equating the sums of squares then gives 2qAB=2qCD, contrary to AB/(CD)=−5 in characteristic at least seven. Consequently the maximum in this case is q−1.
+
+If exactly one map is centered, let its trace variable be z=ζ^i+ζ^−i, rescaling using the centered coefficient. The other-coordinate values are roots of E_q(X,k)−L with k=−5 or −1/5. Here E_0=2,E_1=X,E_(n+1)=X E_n−k E_(n−1), so E_q(Z+k/Z,k)=Z^q+(k/Z)^q. Up to the choice of sign of the common scaling, q hits imply that E_q(c−z,k) is constant for every centered trace value. This is a necessary algebraic condition, independent of the off-center coset representative and L.
+
+The polynomial of the distinct trace values is (z−2)(1+ΣD_i(z)). Divide E_q(c−z,k) by that monic polynomial in z. All nonconstant coefficients of its remainder must vanish at the same c in the residue field. Thus p divides the integer resultant of every pair of these coefficient polynomials in c. The exact Bareiss determinant calculation in three-exception-single-center.mjs gives the following gcd of all pairwise resultants at q=13.
+
+| Ratio k | gcd for the full trace set | gcd after also omitting z=2 |
+|---|---:|---:|
+| −5 | 2²·3²·13¹⁷ | 2⁴·3⁴·13²¹ |
+| −1/5 | 2²·3²·5⁶²·13¹⁷ | 2⁴·3⁴·5⁶⁸·13²¹ |
+
+All possible characteristics are excluded from these gcds. Omitting the singleton is an independent strengthening of the necessary condition for q−1 or more indexed hits when the other map is injective. For the present theorem the full trace set suffices. Each order-13 grid now has at most 12 hits in every centering case. The strict comparison 36/169 < 1−3701604206367523896571/4722366482869645213696−1/500 holds in rational arithmetic. Three such rows cannot exhaust the phase-specific regular 13-primary survivors. This completes the support restriction.
+
+## Replay files
+
+Run node three-exception-centered-traces.mjs and node three-exception-single-center.mjs in this directory. Their integer outputs are three-exception-centered-traces.json and three-exception-single-center.json. The first records the exact norm factorizations, recursive prime certificates and both finite-field sign maxima. The second includes the coefficient polynomials, exact pairwise resultants, gcds and factorizations for the two orientations and four values of q. These conclusions constrain covers of all admissible index pairs; they do not assert individual residual primality.
