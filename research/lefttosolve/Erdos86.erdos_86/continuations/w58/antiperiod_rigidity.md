@@ -1,0 +1,45 @@
+# A degree-three obstruction to exchange by complementing translations
+
+Call \(a\) an antiperiod of row \(f_i\) if \(f_i(x+a)=1-f_i(x)\) everywhere. The [quadratic exchange](quadratic_subface_descent.md) trades any collection of such rows between \(H\) and \(H+a\) for two complementary transverse parity rows, preserving each directional count and every physical multiplicity. We exhibit square-free graphs of degree at most three, with every directional density exactly \(1/2\) and limiting vacancy \(1/16\), on which every such trade leaves vacancy unchanged. We also give a deterministic construction preserving the limiting density and vacancy of an arbitrary square-free input.
+
+## Cubic example
+
+Take the paired quadratic construction on \(m=4t\) main coordinates with \(t\ge2\) even. Its sets \(X,Y\) each have \(2t\) axes. Put \(u_h=x_{2h}+x_{2h+1}\) for pairs in \(X\), \(b_{2h}=0,b_{2h+1}=1\), and
+\[
+ Q=\sum_{h<k}u_hu_k+\sum_{i\in X}b_i x_i.
+\]
+In the original rows \(f_i=\partial_i Q\) for \(i\in X\), while \(f_j=Q+\sum_{k\in Y\setminus\{j\}}x_k\) for \(j\in Y\). Their vacancy is \(m/[8(m-1)]\). Append four independent coordinates \(z,h,k,c\), with \(z\) selecting the layer. At \(z=0\) use the original rows. At \(z=1\) put
+\[
+ g_i=S_i+c+h R_i+k T_i,\qquad S_i=\sum_{j<i}x_j .
+\]
+Here \(R_i\) is the linear part of \(\partial_iQ\) for \(i\in X\), and is zero on \(Y\). For \(j\in Y\), put \(T_j=\sum_{a\in X} b_a x_a+\sum_{a\in Y\setminus\{j\}}x_a\). For \(i\in X\), put \(T_i=b_i\sum_{a\in Y}x_a\). Both row systems \(R,T\) are symmetric with zero diagonal. Give each of the four added directions full transverse parity.
+
+The Boolean interpolation \((1+z)f_i+zg_i\) has degree at most three. Every main row is balanced by the original balance and the new \(c\) bit. Every pair of distinct main directions at \(z=1\) has \(\partial_j g_i+\partial_i g_j=1\), so one parallel pair changes. Every face meeting an added direction has one occupied parallel side in that direction. Thus the new graph is square-free, has every directional density \(1/2\), and has exact vacancy
+\[
+ v'=\frac{\binom m2}{2\binom{m+4}2}\frac{m}{8(m-1)}\ \longrightarrow\ \frac1{16}.
+\]
+
+There is no antiperiod on any main row. A translation that changes \(z\) would identify a translated original row with the complement of the second layer. The original is independent of \(h,k\); the second layer has a nonzero gate-times-main quadratic coefficient (in \(hR_i\) for \(X\), in \(kT_i\) for \(Y\)). Translation preserves those coefficients. If a translation preserves \(z\), write \(a\) for its main component. Complementation on the second layer requires \(R_i(a)=T_i(a)=0\), by the coefficients of the free bits \(h,k\). For \(i\in X\) this contradicts complementation on the original layer. For \(j\in Y\) a constant first difference on the original layer requires that the vector of \(X\)-pair totals of \(a\) lie in the kernel of \(I+J\), the \(t\)-coordinate matrix with zeros on the diagonal and ones off the diagonal. For even \(t\) it is invertible over \(\mathbb F_2\), so all pair totals vanish. The first difference of \(f_j\) then equals \(T_j(a)=0\). All vacancies involve two main axes. Parity trades on the added axes preserve that vacancy exactly for every translation. This identifies a limitation of the exchange rule; other multiplicity-preserving trades are allowed.
+
+## Deterministic lifting for an arbitrary source
+
+For any square-free \(H\subseteq Q_n\), \(n\ge2\), choose a nonzero linear character \(\chi_i\) ignoring the \(i\)th bit and taking value one on every antiperiod of row \(i\). Such a character exists: the periods form a subspace containing \(e_i\); the antiperiods, when nonempty, form a single nonzero coset of that subspace. When they are absent choose any nonzero character ignoring \(i\). Set \(L=\lceil\log_2(n+1)\rceil\) and choose distinct nonzero labels \(b_i\in\mathbb F_2^L\). For each \(i<j\), choose \(c_{ij}=c_{ji}\in\mathbb F_2^L\) solving
+\[
+ b_i\cdot c_{ij}=\chi_i(e_j),\qquad b_j\cdot c_{ij}=\chi_j(e_i).
+\]
+Two distinct nonzero binary vectors are independent, so this is always solvable. Set \(c_{ii}=0\). Write \(M_i(x)=\sum_j c_{ij}x_j\), whence \(b_i\cdot M_i(x)=\chi_i(x)\).
+
+Use \(L\) new gate coordinates \(h\), one additional bit \(c\), and \(s\ge1\) selector coordinates. At the all-zero selector word use
+\[
+ g_i(x,h,c)=\sum_{j<i}x_j+c+h\cdot M_i(x);
+\]
+at all other selector words use \(f_i(x)\). All added rows are full transverse parities. By symmetry the repaired layer has opposite derivative sum one on every main direction pair. Thus, with \(N=n+L+1+s,\ \alpha=2^{-s}\), the resulting square-free graph has the exact law
+\[
+ p'=\frac nN\big((1-\alpha)p+\alpha/2\big)+\frac{N-n}{2N},
+ \qquad v'=(1-\alpha)\frac{n(n-1)}{N(N-1)}v.
+\]
+For \(s\to\infty,\ s=o(n)\), these differ by \(o(1)\) from the input values uniformly over all sources. The lift keeps an exact copy of \(H\) on every ordinary main-coordinate face.
+
+A translation changing the selector would have to identify the special layer with a translated ordinary layer, up to complementation. The special row has a nonzero mixed gate coefficient because \(\chi_i\ne0\), while every ordinary layer ignores all gates. If the selector is unchanged then the main shift \(a\) would have to complement the original row and simultaneously satisfy \(M_i(a)=0\) on the special layer. The latter gives \(\chi_i(a)=0\), contradicting the former. Consequently no empty square meets any axis having an antiperiod. Every trade that replaces complemented rows by full transverse parity in two translated copies preserves every directional vacancy count. The same conclusion persists after any number of these trades: the main rows of each child are an overall translate of its parent's main rows, and all added rows are full transverse parity or its complement.
+
+This construction incurs \(O(\log n+s)\) extra dimensions. It does not make a statement about general isometries, copy-specific row assignments, unrestricted exchanges or the value of the Erdős extremal density.
