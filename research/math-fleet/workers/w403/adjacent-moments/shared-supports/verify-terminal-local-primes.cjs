@@ -77,7 +77,27 @@ function checkPrimeCases(){
     }
   }
   const examples=residualRows.filter(row=>row.l===5).slice(0,4);
-  return {residuePolynomials:residualRows.length,nonconstantRootFree,examples,centeredOddRoots,quadraticCases,primes,byPrime,parameterRows:rows.length,checks:Object.values(byPrime).reduce((a,b)=>a+b,0),maximumGap:Math.max(...rows.map(r=>r[3])),includesCompositeRoots:rows.some(r=>!prime(r[1])),signedIntegerArguments:true}
+  const repeatedPrimeCases={}; let oddDivisorChecks=0;
+  for(const l of primes){
+    let count=0;
+    for(let a=2;a<=5;a++)for(let factor=1;factor<=3;factor++)for(let m=1;m<=4;m++){
+      const b=l**a*factor,k=(l-1)*m,g=b*k;
+      if(k%l===0||g%2||g>16000)continue;
+      for(const p of [-g,-1,0,1,101]){check(g,b,l,p);count++;}
+    }
+    repeatedPrimeCases[l]=count;
+  }
+  for(const l of [3,5,7,11,13,17,19]){
+    for(let b=2;b<=16;b++)for(let multiple=1;multiple<=5;multiple++){
+      const k=l*multiple,g=b*k;if(g%2)continue;
+      for(const p of [-g,-1,0,1,10]){
+        const num=scaledCoefficient(Array.from({length:g},(_,i)=>p+i+1),b,k);
+        if(num!==0n && ord(num,l)<=k*ord(BigInt(b),l)+factorialVal(k,l))throw Error('odd divisor failure');
+        oddDivisorChecks++;
+      }
+    }
+  }
+  return {repeatedPrimeCases,oddDivisorChecks,residuePolynomials:residualRows.length,nonconstantRootFree,examples,centeredOddRoots,quadraticCases,primes,byPrime,parameterRows:rows.length,checks:Object.values(byPrime).reduce((a,b)=>a+b,0),maximumGap:Math.max(...rows.map(r=>r[3])),includesCompositeRoots:rows.some(r=>!prime(r[1])),signedIntegerArguments:true}
 }
 
 console.log(JSON.stringify(checkPrimeCases(), null, 2));
