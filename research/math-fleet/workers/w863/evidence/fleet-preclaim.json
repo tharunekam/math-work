@@ -1,0 +1,1108 @@
+{
+  "schema": 1,
+  "targets": [
+    "wp-hodge-conjecture",
+    "wpc-yang-mills-existence-and-mass-gap"
+  ],
+  "source_repo": "tharunekam/math-work",
+  "ref_prefix": "refs/heads/research/math-fleet/",
+  "preceding": {
+    "claims_1122_git_blob": "b4dc5814d0454934b9192d7b7a83cfcdf6248b1e",
+    "worker_changes_1245_git_blob": "7d2654f889338ace1681b47dc844ea18a81e99f0",
+    "baseline_reconstructed_sha256": "0ecdd956fb5acd0c99fcf99558c29a63a0a8ce075283407cbd0d3eb371803478"
+  },
+  "full_path_corpus": {
+    "git_blob": "9d96b1001e51ef93eeb89ec68da54b28a2a6bef0",
+    "bytes": 75988,
+    "sha256": "84ea1f7e7628c5fa13a149745468230dcc6f85f35b517c42f9c7836238a7af0a"
+  },
+  "method": {
+    "roster": "Full matching-refs response. Baseline and both intervening snapshots verified by SHA256 of JSON.stringify of ref/OID pairs sorted using English localeCompare.",
+    "refs_frozen_at": "2026-12-06T13:40:51Z",
+    "changed_files": "All 47 uncapped compares (<300) returned ahead with merge base equal to given previous head. For the two capped comparisons (w101/w102), used recursively expanded changed Git tree pairs after checking each root and tree OID against raw Git SHA-1, with equal subtrees skipped. Complete old/new path names are in the companion blob.",
+    "control_selector": "(p)=>{const base=p.slice(p.lastIndexOf(\"/\")+1);return /(?:^|\\/)(?:claims?|reservations?|assignments?|leases?|handoffs?|operations?|control|locks?)(?:\\/|$)/i.test(p) || /(?:claim|reservat|assign|control|state|status|lease|handoff|checkpoint|ready.for.publish|verified.fork|current|operations|active|completion|publishing|problem[-_.]?id|run[-_.]?metadata|registry|ledger|priorit|coordination)/i.test(base) && /\\.(?:jsonl?|ya?ml|md|txt|tsv|csv|toml)$/i.test(base) || /(?:^|\\/)(?:PROBLEM|CLAIM|ASSIGNMENT|STATE|STATUS|LOCK|LEASE|TARGET)(?:\\.|$)/i.test(base)}",
+    "additional_selector": "task, desk, target, worker and agent-state filename conventions",
+    "alias_pattern": "(?:hodge|yang[\\s_./\\u2010-\\u2014-]*mills|(?:^|[^a-z])ym[\\s_.-]*(?:mass|gap)|mass[\\s_.-]*(?:gap|gaps))",
+    "control_bytes": "Changed controls read at frozen tip (previous tip if removed), each SHA1 checked against original UTF-8 bytes. Controls that mention an alias retain their JSON field locations / text excerpts."
+  },
+  "phases": [
+    {
+      "utc": "2026-12-06T13:37:44Z",
+      "refs": 267,
+      "refs_sha256": "3f8aeee4ec2ea655d90f406121d2a1a45f16800087b6558b8c251055e16cb954",
+      "added_refs": [],
+      "removed_refs": [],
+      "changed_branches": 36,
+      "changed_paths": 2137,
+      "deltas": {
+        "research/math-fleet/aux-w117-frontier6": {
+          "from": "d0f34a473c3ae11210e6e1fd4b3108121a0cabce",
+          "to": "8f98b07c176927d06e8cc84d24e6532408deca1a",
+          "method": "git_exact_ancestor_compare",
+          "rows": 4
+        },
+        "research/math-fleet/w101": {
+          "from": "6bb07cd0b0ef91f90928176ff1efec542a7baf1c",
+          "to": "43897002ee2800f65e6070e67d4b48af6354bbde",
+          "method": "git_raw_merkle",
+          "rows": 706,
+          "root_trees": [
+            "2b0376f8b26d49d9d4d835802cd68632fe3e153b",
+            "2677ca27359cc2d9ada509d8ef908afbdbf176a4"
+          ]
+        },
+        "research/math-fleet/w102": {
+          "from": "8193eed6f1d474647b0874252868ca2f25cb576b",
+          "to": "d1c545d8e2cbefc0f7ccdefd4d52446ac475df7c",
+          "method": "git_raw_merkle",
+          "rows": 469,
+          "root_trees": [
+            "c73ef665508f08da41b330ea0f142efb6937a1d9",
+            "3f57414519a09e57c633a37f6d60e1fd427d19a4"
+          ]
+        },
+        "research/math-fleet/w113": {
+          "from": "cece1ed095234a638870f738e5eb7733eea6dd59",
+          "to": "33c3bc5698bfcda58475c73994ed47af07289e6d",
+          "method": "git_exact_ancestor_compare",
+          "rows": 5
+        },
+        "research/math-fleet/w115": {
+          "from": "06a4e9c55238bb50b41d405846224786cf8dbc41",
+          "to": "ec9eed68008a8457984b3304f338ade383aec74a",
+          "method": "git_exact_ancestor_compare",
+          "rows": 1
+        },
+        "research/math-fleet/w117": {
+          "from": "50b0e9795b2919a8764a00efb9c41ae119c4b39a",
+          "to": "84514e79f33c6320aff5966e60b2c359c147111c",
+          "method": "git_exact_ancestor_compare",
+          "rows": 20
+        },
+        "research/math-fleet/w117-analytic": {
+          "from": "b00ac3082687a9c4c650a6ad10c171368a0ec4f4",
+          "to": "387f678732f9d133392cda675357079fc1ab509f",
+          "method": "git_exact_ancestor_compare",
+          "rows": 15
+        },
+        "research/math-fleet/w117-chunks": {
+          "from": "ed7d022485e6164ea937a89d16882083d291ee86",
+          "to": "8d297c65e3a3efba5b072c2ddc555af68643ba2d",
+          "method": "git_exact_ancestor_compare",
+          "rows": 59
+        },
+        "research/math-fleet/w121": {
+          "from": "39ff02746f66654570a8c3a92fa8853c1d228d51",
+          "to": "64b50abe7b1725a2cb8b71b75cf0133c1b18275d",
+          "method": "git_exact_ancestor_compare",
+          "rows": 18
+        },
+        "research/math-fleet/w122": {
+          "from": "8b61df514fe782abd6b521c206e8262cc11a991a",
+          "to": "b12b3c9961457c77a55c6fd0597fb3b4be27f93b",
+          "method": "git_exact_ancestor_compare",
+          "rows": 9
+        },
+        "research/math-fleet/w160": {
+          "from": "77f12b24c02d13d89f5f6234aa89d725d282869b",
+          "to": "5fea72e026cb2478884322aa310bc4f8d81a6fcd",
+          "method": "git_exact_ancestor_compare",
+          "rows": 248
+        },
+        "research/math-fleet/w160-half-stability": {
+          "from": "08d099b412fa115fe8cb3d63185506d96a33b0e2",
+          "to": "302d7d2e1d79baee01c0a286b6407fbbdefd8c0e",
+          "method": "git_exact_ancestor_compare",
+          "rows": 3
+        },
+        "research/math-fleet/w248": {
+          "from": "199ecbbb2658bfe438355c3f64cde36e2d2e4b32",
+          "to": "fbd3b73a79551e6854bc53884fb29cb2e4b8c9cb",
+          "method": "git_exact_ancestor_compare",
+          "rows": 3
+        },
+        "research/math-fleet/w28": {
+          "from": "02acf9ab5f3d0c49d69275ebe52974869a390b07",
+          "to": "5e4cf0a620a432655664682260376b02a1c3eda2",
+          "method": "git_exact_ancestor_compare",
+          "rows": 14
+        },
+        "research/math-fleet/w29": {
+          "from": "f3a1e0649d96aa50d81e7d6d774e64e019be5346",
+          "to": "71e115088da10d2fd7d10c32e767944c0f55c4e2",
+          "method": "git_exact_ancestor_compare",
+          "rows": 2
+        },
+        "research/math-fleet/w32": {
+          "from": "beab30c7d40a48cbf0796791949dd64356f2297f",
+          "to": "a9ce2f7de4392bb61059036941ba3d86b7dab332",
+          "method": "git_exact_ancestor_compare",
+          "rows": 18
+        },
+        "research/math-fleet/w382": {
+          "from": "ed2d6acf983ebe74592460e38707e09320e1d72f",
+          "to": "5690722d984b195d0559aa936b193952633715c8",
+          "method": "git_exact_ancestor_compare",
+          "rows": 114
+        },
+        "research/math-fleet/w383": {
+          "from": "5d21ec2969f5b3f964cf57cbab205d9e900be141",
+          "to": "7f7f54289e12e07dcde2737abfc1b1e36a4b82cc",
+          "method": "git_exact_ancestor_compare",
+          "rows": 9
+        },
+        "research/math-fleet/w388": {
+          "from": "3dd4094805f68bebe20529345ebc70a66beecc54",
+          "to": "94de99ded8a81456580c399fbe51b63b62c82eef",
+          "method": "git_exact_ancestor_compare",
+          "rows": 3
+        },
+        "research/math-fleet/w390": {
+          "from": "eb177909ff292873363ec6e83e74bade8b91f20e",
+          "to": "019adacc88660d2f5f8b8bc5c757d228b3051810",
+          "method": "git_exact_ancestor_compare",
+          "rows": 30
+        },
+        "research/math-fleet/w402": {
+          "from": "5d7762b693cae5d6eab65851eb26cc64f0524c87",
+          "to": "a56cedc1aa57a714721c7f44a4bc2cccbe35cab0",
+          "method": "git_exact_ancestor_compare",
+          "rows": 21
+        },
+        "research/math-fleet/w404": {
+          "from": "c74e68bec9605878a3f63013b51514b5885a226e",
+          "to": "20c3c1752f3e6dad1975105c44390d4545571835",
+          "method": "git_exact_ancestor_compare",
+          "rows": 1
+        },
+        "research/math-fleet/w406": {
+          "from": "8658e9a19667a7b999fd46bc59c9ca54acd27030",
+          "to": "f303dc04076619d88edcb7992009b3e350e6f32c",
+          "method": "git_exact_ancestor_compare",
+          "rows": 35
+        },
+        "research/math-fleet/w47": {
+          "from": "0ccf4aa176637d8d45098169bcb86f4c15371dc1",
+          "to": "7c59149acef4a54ed864973a877879d50a385e67",
+          "method": "git_exact_ancestor_compare",
+          "rows": 31
+        },
+        "research/math-fleet/w48": {
+          "from": "696a001b74809469f30132b184ab97100721e84f",
+          "to": "fb31bf976960fafa221e37b9b75e8020f2839b5d",
+          "method": "git_exact_ancestor_compare",
+          "rows": 16
+        },
+        "research/math-fleet/w50": {
+          "from": "f083bd572b61ca420093f65d7028baed48485866",
+          "to": "6e8fa2541f4853486857130c5bc82f5bd4694909",
+          "method": "git_exact_ancestor_compare",
+          "rows": 6
+        },
+        "research/math-fleet/w51": {
+          "from": "b9545cfca1d547a8b2fae4c0c5965f970456ef68",
+          "to": "fd1022b032a5faab5a9b5d91b7fa239a63bb2c86",
+          "method": "git_exact_ancestor_compare",
+          "rows": 81
+        },
+        "research/math-fleet/w58": {
+          "from": "19343a93104363f25cdaa6fd845ede0745b5fae6",
+          "to": "e449b70599e0cc9453068cec9d5ffd213a7ea50c",
+          "method": "git_exact_ancestor_compare",
+          "rows": 28
+        },
+        "research/math-fleet/w67": {
+          "from": "13d68241b6db11abce2768929b7284e5ee32e4cd",
+          "to": "b38ceeaaa450491c5b1128ad56f93ac88407c756",
+          "method": "git_exact_ancestor_compare",
+          "rows": 14
+        },
+        "research/math-fleet/w840": {
+          "from": "aa3dd795d435037a5653fc3a840a84d3e4ba5b65",
+          "to": "6164ed84aed1701341f9e09c5bf9d16d050099b9",
+          "method": "git_exact_ancestor_compare",
+          "rows": 4
+        },
+        "research/math-fleet/w843": {
+          "from": "31ca9569e6caa528d143b842e51604f973ccadbc",
+          "to": "d721a8c21633d553d4cec238e0550c8af00fb26e",
+          "method": "git_exact_ancestor_compare",
+          "rows": 43
+        },
+        "research/math-fleet/w844": {
+          "from": "e06d59096926ddb04cd949a10ad17a672f868454",
+          "to": "83ac06168b1d984594f93f7c5a353561fbae33af",
+          "method": "git_exact_ancestor_compare",
+          "rows": 31
+        },
+        "research/math-fleet/w845": {
+          "from": "40f40180f869712fd4a30d202128164db6893051",
+          "to": "4f36527763daa2fce8a860256a86eeedcb7f2052",
+          "method": "git_exact_ancestor_compare",
+          "rows": 6
+        },
+        "research/math-fleet/w852": {
+          "from": "26c7f387028f68b4703d9ec2495c4bcd0203e635",
+          "to": "bc3151e6a6f43e7b144b747faa6bf27cb229382f",
+          "method": "git_exact_ancestor_compare",
+          "rows": 7
+        },
+        "research/math-fleet/w853": {
+          "from": "90a736d924a1055eb4b2d6a147652e6f2d588772",
+          "to": "82a4e1b7c91747673e4f89cf957f98e8d6723062",
+          "method": "git_exact_ancestor_compare",
+          "rows": 36
+        },
+        "research/math-fleet/w854": {
+          "from": "2c123446cab390cd9c3bb8b71e7967275ee1ea8d",
+          "to": "303f8d0472c67801b76d578d4857ffa656103554",
+          "method": "git_exact_ancestor_compare",
+          "rows": 27
+        }
+      },
+      "controls": [
+        {
+          "branch": "research/math-fleet/w115",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w115/STATE.json",
+          "blob": "a01b8935a5aa36c4ddbdfb2991b981c98f2e227e",
+          "bytes": 8515,
+          "declared": [
+            [
+              "status",
+              "SUBMITTED"
+            ],
+            [
+              "problem_id",
+              "Erdos1052.erdos_1052.R49.H2.R1.H2"
+            ],
+            [
+              "worker",
+              "w115"
+            ],
+            [
+              "worker_branch",
+              "research/math-fleet/w115"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w121",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w121/STATE.json",
+          "blob": "4ecaf2392685977c05fdac2cc63e343b1c746486",
+          "bytes": 125908,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "problem_id",
+              "Erdos165.erdos_165"
+            ],
+            [
+              "worker",
+              "w121"
+            ],
+            [
+              "worker_branch",
+              "research/math-fleet/w121"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w122",
+          "status": "added",
+          "path": "research/math-fleet/workers/w122/mo-511399/common-pell-triples/arbitrary-fixed-height-controls.json",
+          "blob": "e72bda98f1fac1c31aab8aa500e92e3afe7dd523",
+          "bytes": 4290,
+          "declared": [],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w160",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w160/STATE.json",
+          "blob": "9fc7ef9e1139e6e3ce13785dcd4674c07edb45eb",
+          "bytes": 11482,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "problem_id",
+              "Erdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H2"
+            ],
+            [
+              "worker",
+              "w160"
+            ],
+            [
+              "canonical_target",
+              "OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H2_R1_H1_R1.H2"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w160",
+          "status": "added",
+          "path": "research/math-fleet/workers/w160/verification/owner-generation-2/checkpoint.json",
+          "blob": "ec7783762d9a4eeda319456858b15dfc41909da7",
+          "bytes": 6944,
+          "declared": [
+            [
+              "worker",
+              "w160"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w28",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w28/STATE.json",
+          "blob": "0fb37eb9efefc9aa4ffa02a76911d1d2b0afaa26",
+          "bytes": 107546,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "worker",
+              "w28"
+            ],
+            [
+              "worker_branch",
+              "research/math-fleet/w28"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w32",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w32/STATE.json",
+          "blob": "9510a12187d39900d5ae979238036602d2c4bb89",
+          "bytes": 28403,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "target",
+              "Erdos661.erdos_661"
+            ],
+            [
+              "worker",
+              "w32"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w382",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w382/STATE.json",
+          "blob": "181319f8e876c706f3688b1c37127ac2dda36a27",
+          "bytes": 60775,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "problem_id",
+              "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1"
+            ],
+            [
+              "worker",
+              "w382"
+            ],
+            [
+              "worker_branch",
+              "research/math-fleet/w382"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w382",
+          "status": "added",
+          "path": "research/math-fleet/workers/w382/audit/released-erdos107-packets.json",
+          "blob": "7c11bc113b376724860e59a9de2f355d2c250c30",
+          "bytes": 9008,
+          "declared": [],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w383",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w383/STATE.json",
+          "blob": "9401088c1acaa6554aa2e69b715077a5c4a24771",
+          "bytes": 25443,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "problem_id",
+              "Rule30.centerColumn_frequency_half"
+            ],
+            [
+              "worker",
+              "w383"
+            ],
+            [
+              "worker_branch",
+              "research/math-fleet/w383"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w388",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w388/STATE.json",
+          "blob": "9f1ca6712ce5114296d983398f78535fb7e8ef54",
+          "bytes": 62304,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "phase",
+              "research"
+            ],
+            [
+              "problem_id",
+              "Erdos687.erdos_687.parts.i"
+            ],
+            [
+              "target",
+              "proofs/Erdos687.erdos_687.parts.i.lean"
+            ],
+            [
+              "worker",
+              "w388"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w390",
+          "status": "added",
+          "path": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/delivery/READY_FOR_PUBLISH.json",
+          "blob": "d6fd721cedcf47463597b8c84ead3a6547fc3116",
+          "bytes": 7937,
+          "declared": [
+            [
+              "status",
+              "READY_FOR_PUBLISH"
+            ],
+            [
+              "problem",
+              "Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2"
+            ],
+            [
+              "target",
+              "OMA.R_Erdos500_erdos_500_variants_turan_conjecture_R1_H2_R1.H2"
+            ],
+            [
+              "worker",
+              "w390"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w390",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w390/STATE.json",
+          "blob": "9dfd302236ceda18a1a1bdbb78dbfa3436f229d8",
+          "bytes": 26527,
+          "declared": [
+            [
+              "status",
+              "READY_FOR_PUBLISH"
+            ],
+            [
+              "phase",
+              "cli_publication"
+            ],
+            [
+              "problem_id",
+              "Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2"
+            ],
+            [
+              "target",
+              "OMA.R_Erdos500_erdos_500_variants_turan_conjecture_R1_H2_R1.H2"
+            ],
+            [
+              "worker",
+              "w390"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w390",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w390/claims/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.json",
+          "blob": "d77cc46dd9175485ac7519199e7ff7eb964823ee",
+          "bytes": 3263,
+          "declared": [
+            [
+              "status",
+              "READY_FOR_PUBLISH"
+            ],
+            [
+              "phase",
+              "cli_publication"
+            ],
+            [
+              "problem_id",
+              "Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2"
+            ],
+            [
+              "target",
+              "OMA.R_Erdos500_erdos_500_variants_turan_conjecture_R1_H2_R1.H2"
+            ],
+            [
+              "worker",
+              "w390"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w390",
+          "status": "added",
+          "path": "research/math-fleet/workers/w390/evidence/selection-20261206T1251Z/worker-claim-changes.json",
+          "blob": "7d2654f889338ace1681b47dc844ea18a81e99f0",
+          "bytes": 57575,
+          "declared": [],
+          "matches": [
+            {
+              "field": "$.targets.0",
+              "value": "wp-hodge-conjecture"
+            },
+            {
+              "field": "$.targets.1",
+              "value": "wpc-yang-mills-existence-and-mass-gap"
+            },
+            {
+              "field": "$.method.reference_scope",
+              "value": "rgets and scanned the entirety of each selected control for exact IDs and plain Hodge/Yang-Mills aliases."
+            },
+            {
+              "field": "$.interpretation.new_other_owner_assignments.hodge",
+              "value": "object"
+            },
+            {
+              "field": "$.interpretation.new_other_owner_assignments.yang_mills",
+              "value": "object"
+            }
+          ]
+        },
+        {
+          "branch": "research/math-fleet/w402",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w402/STATE.json",
+          "blob": "24c2c47c52bd17ffec2b4e845a9b9c48e05407c8",
+          "bytes": 34921,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "problem_id",
+              "Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1"
+            ],
+            [
+              "worker",
+              "w402"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w402",
+          "status": "added",
+          "path": "research/math-fleet/workers/w402/checker/claim-1eb16ff9.json",
+          "blob": "0b016a53bc64cfb7b0ade13f179fe95d4ada1153",
+          "bytes": 525,
+          "declared": [],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w402",
+          "status": "added",
+          "path": "research/math-fleet/workers/w402/checker/claim-bf31327d.json",
+          "blob": "983ef73cd790ef4a18ab774a1be3f6831bfe20ba",
+          "bytes": 525,
+          "declared": [],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w404",
+          "status": "added",
+          "path": "research/math-fleet/workers/w404/publication/ordinary-pr207836-priority.json",
+          "blob": "e0a516e1e3dc6f07073e12343bc14e411c391b6a",
+          "bytes": 3594,
+          "declared": [],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w47",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w47/STATE.json",
+          "blob": "f77d481185bff847607902d6024cbaaa8bcb7d28",
+          "bytes": 103117,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "problem_id",
+              "oeis-a154258"
+            ],
+            [
+              "worker",
+              "w47"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w50",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-ten-checked-release.json",
+          "blob": "2ba7c3860f8283659c13ccee4779c8df86fb4964",
+          "bytes": 6074,
+          "declared": [
+            [
+              "status",
+              "ALL_PROVIDER_JOBS_SUCCESS_METADATA_PINNED_FINAL_KERNEL_PENDING"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w58",
+          "status": "modified",
+          "path": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/CHECKPOINT.md",
+          "blob": "bcd8339645615057566b62fd74d0833f6a6df2ec",
+          "bytes": 135651,
+          "declared": [],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w58",
+          "status": "added",
+          "path": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/receipts/20261206T1248Z-registry.json",
+          "blob": "fb277b92017c11edab1e390766da4f03428c044f",
+          "bytes": 711,
+          "declared": [],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w58",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w58/STATE.json",
+          "blob": "435779a537b6868d7caf0298b69cb7016c178574",
+          "bytes": 69205,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "problem_id",
+              "Erdos86.erdos_86"
+            ],
+            [
+              "worker",
+              "w58"
+            ],
+            [
+              "worker_branch",
+              "research/math-fleet/w58"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w67",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w67/STATE.json",
+          "blob": "0d18f9cadfeb01cd6bae58ff8e2e68c18f816f52",
+          "bytes": 58731,
+          "declared": [
+            [
+              "worker",
+              "w67"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w67",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/CLAIM.json",
+          "blob": "6cceced933251d94764ceaa7f792fdf76ddff8cc",
+          "bytes": 28407,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "problem_id",
+              "Erdos712.erdos_712"
+            ],
+            [
+              "worker",
+              "w67"
+            ],
+            [
+              "worker_branch",
+              "research/math-fleet/w67"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w843",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w843/STATE.json",
+          "blob": "33e676d8023d2ae8fc3e22a532cb647e2ee8d74d",
+          "bytes": 43255,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "problem_id",
+              "Erdos687.erdos_687.parts.iii"
+            ],
+            [
+              "worker",
+              "w843"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w843",
+          "status": "added",
+          "path": "research/math-fleet/workers/w843/operations/heartbeat-replay-1319.json",
+          "blob": "9cbf4d3bc58e54cdeb906727c1b2ef0a475ad34a",
+          "bytes": 20930,
+          "declared": [],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w843",
+          "status": "added",
+          "path": "research/math-fleet/workers/w843/operations/original-planner-47634967924.json",
+          "blob": "f6f8d4135fc3ec86b372c370adfe9296ac6f2721",
+          "bytes": 16469,
+          "declared": [],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w845",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w845/STATE.json",
+          "blob": "ee75ae7823fbea5e0f01ad6c88a344f934bf48a2",
+          "bytes": 39440,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "phase",
+              "work"
+            ],
+            [
+              "target",
+              "mo-151173"
+            ],
+            [
+              "worker",
+              "w845"
+            ],
+            [
+              "worker_branch",
+              "research/math-fleet/w845"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w852",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w852/STATE.json",
+          "blob": "631962890cad4873fdf24e93b3f51b94a1ff9732",
+          "bytes": 6073,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "phase",
+              "verify"
+            ],
+            [
+              "problem_id",
+              "Erdos601.erdos_601"
+            ],
+            [
+              "worker",
+              "w852"
+            ],
+            [
+              "worker_branch",
+              "research/math-fleet/w852"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w853",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w853/STATE.json",
+          "blob": "574659b24bcca15f424bdbf11b528cc784ee4562",
+          "bytes": 28229,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "phase",
+              "work"
+            ],
+            [
+              "target",
+              "oeis-a085807"
+            ],
+            [
+              "worker",
+              "w853"
+            ],
+            [
+              "worker_branch",
+              "research/math-fleet/w853"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w101",
+          "status": "added",
+          "path": "research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/strip-squares/conditioned/panel-controls.json",
+          "blob": "1c38c71f2d76fd96a0c2ea849d3e9d67fc64c9c4",
+          "bytes": 170,
+          "declared": [],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w101",
+          "status": "added",
+          "path": "research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/strip-squares/conditioned/skyline-with-panels-controls.json",
+          "blob": "0b159d4fbb751c68203320405b84bfcf142cd458",
+          "bytes": 169,
+          "declared": [],
+          "matches": []
+        }
+      ],
+      "path_alias_hits": []
+    },
+    {
+      "utc": "2026-12-06T13:40:51Z",
+      "refs": 267,
+      "refs_sha256": "e5a782d3a527b500f025852bf254c23ec71805c567ff1b64889c6a4403443d25",
+      "added_refs": [],
+      "removed_refs": [],
+      "changed_branches": 13,
+      "changed_paths": 65,
+      "deltas": {
+        "research/math-fleet/w101": {
+          "from": "43897002ee2800f65e6070e67d4b48af6354bbde",
+          "to": "d0926aa04423fd4689e9ff79480f6db04ec8bb18",
+          "method": "git_exact_ancestor_compare",
+          "rows": 19
+        },
+        "research/math-fleet/w113": {
+          "from": "33c3bc5698bfcda58475c73994ed47af07289e6d",
+          "to": "57a954f82ccb0d86c9402ebba2088d91703e2113",
+          "method": "git_exact_ancestor_compare",
+          "rows": 1
+        },
+        "research/math-fleet/w117": {
+          "from": "84514e79f33c6320aff5966e60b2c359c147111c",
+          "to": "01e2607ad97b52055ea6e521e31c2f9be8f191a3",
+          "method": "git_exact_ancestor_compare",
+          "rows": 9
+        },
+        "research/math-fleet/w117-chunks": {
+          "from": "8d297c65e3a3efba5b072c2ddc555af68643ba2d",
+          "to": "0630b3c60f6b0724511bcf5378f2cc70ee9ce230",
+          "method": "git_exact_ancestor_compare",
+          "rows": 2
+        },
+        "research/math-fleet/w121": {
+          "from": "64b50abe7b1725a2cb8b71b75cf0133c1b18275d",
+          "to": "3c04b0e5a10b5d96a2c8a5ee1ab4f9bfaeef0934",
+          "method": "git_exact_ancestor_compare",
+          "rows": 5
+        },
+        "research/math-fleet/w28": {
+          "from": "5e4cf0a620a432655664682260376b02a1c3eda2",
+          "to": "93f848ffded878d3e84a8bb33ee169b5436f9a8c",
+          "method": "git_exact_ancestor_compare",
+          "rows": 4
+        },
+        "research/math-fleet/w382": {
+          "from": "5690722d984b195d0559aa936b193952633715c8",
+          "to": "01f15edac24c6a702fdf3c4d42407df72e0a615b",
+          "method": "git_exact_ancestor_compare",
+          "rows": 3
+        },
+        "research/math-fleet/w406": {
+          "from": "f303dc04076619d88edcb7992009b3e350e6f32c",
+          "to": "943467b6fb8154a9f1f4cf6f5704605887cdb332",
+          "method": "git_exact_ancestor_compare",
+          "rows": 2
+        },
+        "research/math-fleet/w47": {
+          "from": "7c59149acef4a54ed864973a877879d50a385e67",
+          "to": "5104b4380dad54bf1a1523a7767562ff9417a8a9",
+          "method": "git_exact_ancestor_compare",
+          "rows": 3
+        },
+        "research/math-fleet/w51": {
+          "from": "fd1022b032a5faab5a9b5d91b7fa239a63bb2c86",
+          "to": "09dcbbd8619cca9ddc58b27a0346837234d76314",
+          "method": "git_exact_ancestor_compare",
+          "rows": 3
+        },
+        "research/math-fleet/w842-sieve-support-20261206": {
+          "from": "a25fae2280d0dff1d532cc843598d41e2af2950d",
+          "to": "45011a7299fc2d58291ca589f4e21712db3b392d",
+          "method": "git_exact_ancestor_compare",
+          "rows": 6
+        },
+        "research/math-fleet/w843": {
+          "from": "d721a8c21633d553d4cec238e0550c8af00fb26e",
+          "to": "bc05ee02b6a9aa609496a1dab8e245d0bd54c95c",
+          "method": "git_exact_ancestor_compare",
+          "rows": 7
+        },
+        "research/math-fleet/w844": {
+          "from": "83ac06168b1d984594f93f7c5a353561fbae33af",
+          "to": "330b8d2b592a84e374a46ee1d9adf53ee0566c6f",
+          "method": "git_exact_ancestor_compare",
+          "rows": 1
+        }
+      },
+      "controls": [
+        {
+          "branch": "research/math-fleet/w28",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w28/STATE.json",
+          "blob": "7765d132b1dee798bde58c61ae38af0e5833ad7b",
+          "bytes": 108150,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "worker",
+              "w28"
+            ],
+            [
+              "worker_branch",
+              "research/math-fleet/w28"
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w51",
+          "status": "added",
+          "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/short-black-release.json",
+          "blob": "0b130a07e5fda80c54b8b7b5e0b729e6ed228933",
+          "bytes": 10364,
+          "declared": [
+            [
+              "status",
+              "Worker research. Lean source is staged for ordinary-kernel checking."
+            ]
+          ],
+          "matches": []
+        },
+        {
+          "branch": "research/math-fleet/w843",
+          "status": "modified",
+          "path": "research/math-fleet/workers/w843/STATE.json",
+          "blob": "99212f254b6eb30b1d2324f86f95f5289e816169",
+          "bytes": 44232,
+          "declared": [
+            [
+              "status",
+              "IN_PROGRESS"
+            ],
+            [
+              "problem_id",
+              "Erdos687.erdos_687.parts.iii"
+            ],
+            [
+              "worker",
+              "w843"
+            ]
+          ],
+          "matches": []
+        }
+      ],
+      "path_alias_hits": []
+    }
+  ],
+  "summary": {
+    "before": 267,
+    "after": 267,
+    "distinct_changed_branches": 37,
+    "changed_branch_versions": 49,
+    "changed_path_rows": 2202,
+    "checked_controls": 37,
+    "unresolved": [],
+    "exact_root_assignments": [],
+    "descendant_assignments": [],
+    "reservation_alias_refs": [],
+    "matching_filenames": [],
+    "nonassignment_mentions": [
+      {
+        "worker": "w390",
+        "blob": "7d2654f889338ace1681b47dc844ea18a81e99f0",
+        "interpretation": "The previous selection screen records both prospective target IDs as its search inputs. It neither assigns nor reserves either problem."
+      }
+    ]
+  },
+  "scope": "Cumulative worker-branch and claim-control review through the final timestamp. This does not inventory external upstream or fork work, independently clear official site or central registry, inspect deleted intermediate states, or assert freshness after the freeze."
+}
