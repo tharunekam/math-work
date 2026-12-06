@@ -46,7 +46,7 @@ for (const [name,blob] of Object.entries(record.input_blobs)) {
   const hash=crypto.createHash("sha1").update("blob "+data.length+"\0").update(data).digest("hex");
   assert.equal(hash,blob);
 }
-const {Reader}=require(path.join(dir,"47-codec.cjs"));
+const {Reader}=require(path.join(dir,"47-replay.cjs"));
 const {check}=require(path.join(dir,"high47.cjs"));
 const packet=JSON.parse(fs.readFileSync(path.join(dir,"47-policy.json"),"utf8"));
 for (const entry of record.row_certificates) {
