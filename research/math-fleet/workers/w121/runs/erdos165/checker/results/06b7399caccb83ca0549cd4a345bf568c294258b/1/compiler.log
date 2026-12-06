@@ -1,0 +1,47 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (649ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (682ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (661ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (862ms)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyRectangularRankClassification.olean RamseyRectangularRankClassification.lean
+RamseyRectangularRankClassification.lean:133:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+RamseyRectangularRankClassification.lean:153:60: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  f ≥ 0
+  f - g ≥ 1
+  e ≥ 0
+  d ≥ 2
+  0 ≤ c ≤ 1
+  b ≥ 1
+  a ≥ 0
+  a - b ≥ 1
+  a - c ≥ 1
+where
+ a := ↑p
+ b := ↑q
+ c := ↑(if 0 ∈ S then 1 else 0)
+ d := ↑U.card
+ e := ↑((fun j => j + 2) j)
+ f := ↑j
+ g := ↑i
+RamseyRectangularRankClassification.lean:170:17: warning: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wide, h1, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Erdos165.RectangularRankClassification.singleton_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.RectangularRankClassification.narrow_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.RectangularRankClassification.diagonal_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.RectangularRankClassification.constant_pair_missing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos165.RectangularRankClassification.wide_safe' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Command '['lake', 'env', 'lean', '-o', '.lake/build/lib/lean/RamseyRectangularRankClassification.olean', 'RamseyRectangularRankClassification.lean']' returned non-zero exit status 1.
