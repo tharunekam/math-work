@@ -1,0 +1,104 @@
+name: Check W877 pentagon corona helpers
+'on':
+  push:
+    branches: [research/math-fleet/w877]
+    paths:
+      - .github/workflows/w877-check.yml
+      - research/math-fleet/workers/w877/lean/PentagonCorona.lean
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SOURCE: research/math-fleet/workers/w877/lean/PentagonCorona.lean
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - name: Check out the worker and its exact helper source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w877/lean/PentagonCorona.lean
+      - name: Check out the pinned formal-conjectures environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean release and Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | sha256sum --check
+          jq -e --arg rev "$MATHLIB" '[.packages[] | select(.name == "mathlib") | .rev] == [$rev]' formal/lake-manifest.json
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          (cd formal && lake exe cache get)
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile the helper and audit the printed declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "worker/$SOURCE" formal/PentagonCorona.lean
+          {
+            echo "worker=$GITHUB_SHA"
+            echo "formal_conjectures=$FORMAL"
+            echo "mathlib=$MATHLIB"
+            sha256sum "worker/$SOURCE"
+            lean --version
+            echo 'command=lake env lean -DwarningAsError=true PentagonCorona.lean'
+          } | tee receipt/environment.txt
+          status=0
+          (cd formal && lake env lean -DwarningAsError=true PentagonCorona.lean) > receipt/compiler.log 2>&1 || status=$?
+          cat receipt/compiler.log
+          echo "$status" > receipt/compiler-exit.txt
+          test "$status" -eq 0
+          python3 - <<'PY' | tee receipt/axioms.txt
+          import re
+          from pathlib import Path
+
+          source = Path("formal/PentagonCorona.lean").read_text()
+          log = Path("receipt/compiler.log").read_text()
+          if re.search(r"(?m)^\s*(?:(?:private|protected|noncomputable)\s+)*axiom\b", source):
+              raise SystemExit("The helper declares a custom axiom")
+          names = re.findall(r"(?m)^\s*#print\s+axioms\s+(PentagonCorona\.[\w.']+)\s*$", source)
+          if not names or len(names) != len(set(names)):
+              raise SystemExit("Expected distinct, explicit #print axioms PentagonCorona.* audits")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          reports = re.findall(r"(?m)^'(.+?)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$", log)
+          seen = set()
+          for name, raw in reports:
+              axioms = {item.strip() for item in raw.split(",") if item.strip()}
+              if axioms - allowed or name in seen:
+                  raise SystemExit(f"Invalid axiom report for {name}: {raw}")
+              seen.add(name)
+              print(name, sorted(axioms))
+          if set(names) != seen:
+              raise SystemExit(f"Declaration report mismatch: expected {sorted(names)}, found {sorted(seen)}")
+          PY
+      - name: Preserve the worker verification receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w877-pentagon-corona-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+          if-no-files-found: warn
+          retention-days: 30
