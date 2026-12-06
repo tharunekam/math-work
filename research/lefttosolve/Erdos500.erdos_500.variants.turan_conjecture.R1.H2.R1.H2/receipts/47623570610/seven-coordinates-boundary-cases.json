@@ -1,0 +1,132 @@
+{
+  "status": "two exact-source compiler corrections; verification of new Lean bytes awaits an actual native check",
+  "run": 47623570610,
+  "job": 146000392708,
+  "artifact": 15986292769,
+  "archive_sha256": "ffb7ded933bb6b5c150c61f41a24baec03ed08c1751baaea46750f906b2000bb",
+  "receipt_blob": "0da9ec339e6b00820a8d6f6726b8ae9729b61cf6",
+  "compiler_revision": "64cee04897d09993cd3440992ad51415d4ca40e9",
+  "current_source_read_at": "c2c82a4ccf02b75bd540b5c7438d3616b2dcdaf9",
+  "repairs": [
+    {
+      "name": "W390SevenCoordinates.lean",
+      "old": {
+        "bytes": 8971,
+        "sha256": "7e5b4c7483a3aed226796f4e7334ba198b055d0dba104ebe1708031e0e530187",
+        "git": "15d7271cc3b097de2d586660dc17b0582241e852"
+      },
+      "new": {
+        "bytes": 9101,
+        "sha256": "4f6315a38f30615eb7f6475ff448cc1913e98adacc7c314fbcd4311bbca58ff4",
+        "git": "72e8d246d432fceae2f1a700eee9e5937de3b181"
+      },
+      "reported": {
+        "command": [
+          "lake",
+          "env",
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "-c",
+          "\nimport os\nimport subprocess\nimport sys\n\nobjects = os.path.abspath(\"W390Objects\")\npaths = [objects, os.environ.get(\"LEAN_PATH\", \"\")]\nos.environ[\"LEAN_PATH\"] = os.pathsep.join(path for path in paths if path)\nraise SystemExit(subprocess.call([\"lean\", *sys.argv[1:]]))\n",
+          "-o",
+          "D:\\a\\math-work\\math-work\\formal\\W390Objects\\W390SevenCoordinates.olean",
+          "W390SevenCoordinates.lean"
+        ],
+        "exit": 1,
+        "output": "W390SevenCoordinates.lean:63:68: error: unsolved goals\nH : Finset (Finset (Fin 7))\ni : ℕ\nhi : i < triples.length\nhc : (faceAt i).card = 3\nhmem : faceAt i ∈ Finset.powersetCard 3 Finset.univ\n⊢ Finset.image Fin.castSucc (faceAt i) ∉ H ↔ innerFace i ∉ H\nW390SevenCoordinates.lean:66:6: error: Tactic `rewrite` failed: motive is not type correct:\n  fun _a => (1 - if _a then 1 else 0) = if innerFace i ∈ H then 1 else 0\nError: Application type mismatch: The argument\n  Finset.decidableMem (faceAt i) (complement (base H))\nhas type\n  Decidable (faceAt i ∈ complement (base H))\nbut is expected to have type\n  Decidable _a\nin the application\n  @ite ℕ _a (Finset.decidableMem (faceAt i) (complement (base H)))\n\nExplanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.\n\nPossible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).\n\nH : Finset (Finset (Fin 7))\ni : ℕ\nhi : i < triples.length\nhc : (faceAt i).card = 3\nhmem : faceAt i ∈ Finset.powersetCard 3 Finset.univ\niffMem : faceAt i ∈ complement (base H) ↔ innerFace i ∉ H\n⊢ (1 - if faceAt i ∈ complement (base H) then 1 else 0) = if innerFace i ∈ H then 1 else 0\nW390SevenCoordinates.lean:178:30: error: Application type mismatch: The argument\n  hij\nhas type\n  x✝¹.castSucc = x✝.castSucc\nbut is expected to have type\n  x✝¹ = x✝\nin the application\n  congrArg Fin.val hij\n"
+      },
+      "rationale": "Definitionally reduce the image membership iff, split the dependent Boolean membership with its explicit proof/negation instead of rewriting the type of Decidable, and project the equality in Fin 7 before applying extensionality in Fin 6."
+    },
+    {
+      "name": "W390BoundaryEquality.lean",
+      "old": {
+        "bytes": 4585,
+        "sha256": "4f57788e5560f94ecfdcc66d4474dbaa650e46a3017c6aa6cb6ab93425c0aa4e",
+        "git": "0bbb2f8c0c019da08c3837bb85ac59eebb7f15f7"
+      },
+      "new": {
+        "bytes": 4675,
+        "sha256": "02848b74fdbdb501e9d1265f0c5f400859b7502506566e04fce87afa6449c853",
+        "git": "04b3b77ea83ece7e0c2a64d16587d0fb1f29abe4"
+      },
+      "reported": {
+        "command": [
+          "lake",
+          "env",
+          "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe",
+          "-c",
+          "\nimport os\nimport subprocess\nimport sys\n\nobjects = os.path.abspath(\"W390Objects\")\npaths = [objects, os.environ.get(\"LEAN_PATH\", \"\")]\nos.environ[\"LEAN_PATH\"] = os.pathsep.join(path for path in paths if path)\nraise SystemExit(subprocess.call([\"lean\", *sys.argv[1:]]))\n",
+          "-o",
+          "D:\\a\\math-work\\math-work\\formal\\W390Objects\\W390BoundaryEquality.olean",
+          "W390BoundaryEquality.lean"
+        ],
+        "exit": 1,
+        "output": "W390BoundaryEquality.lean:45:61: error: failed to synthesize\n  Decidable\n    (∀ (i : Fin 7) (j : Fin 3) (k l : Fin 5),\n      122974560 ≤ fourCost (row0 i) (row1 j) (row2 k) (row3 l) →\n        fourCost (row0 i) (row1 j) (row2 k) (row3 l) < 124089408 →\n          fourCost (row0 i) (row1 j) (row2 k) (row3 l) = 122974560 ∧ EqualProfile (row0 i) (row1 j) (row2 k) (row3 l))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n"
+      },
+      "rationale": "Expose the four finite indices with fin_cases and kernel-decide the 525 closed implications, as in the adjacent accepted short_profile proof."
+    }
+  ],
+  "independent_finite_check": {
+    "arithmetic": "For each i=0,1,2,3 sum baseSize(i) times the weights of the bits differing from row baseline(i); sum the four costs. Use the row arrays, baseline and weights from the audited Lean sources.",
+    "weights_source": {
+      "bytes": 6270,
+      "sha256": "36655d10ec273f32348afef504d18aed07a7a7185ead1b07305236b746896c2b",
+      "git": "fdf7608b0f288110de92dd73b9d6d6f4c1b4efef"
+    },
+    "result": {
+      "all": 525,
+      "below": 12,
+      "equal": [
+        [
+          72,
+          658,
+          914,
+          121
+        ],
+        [
+          445,
+          658,
+          914,
+          121
+        ],
+        [
+          487,
+          658,
+          914,
+          121
+        ],
+        [
+          492,
+          658,
+          658,
+          121
+        ],
+        [
+          492,
+          658,
+          914,
+          72
+        ],
+        [
+          492,
+          658,
+          914,
+          126
+        ],
+        [
+          492,
+          694,
+          950,
+          121
+        ],
+        [
+          492,
+          914,
+          914,
+          121
+        ]
+      ],
+      "strictly_in_gap": 0,
+      "at_or_above_next": 505
+    }
+  }
+}

@@ -192,7 +192,7 @@
     "four_column_row_bound": "m <= q^3",
     "density_lower_bound": "exp(-C * eta^(-7) * log(2/eta)^7)",
     "host_threshold_upper_bound": "exp(C * eta^(-7) * log(2/eta)^7)",
-    "status": "parameter_conditional_and_all_orders_theorems_kernel_verified",
+    "status": "all_16_base_quantitative_roots_kernel_verified",
     "helper_modules": [
       "W390PackingDecay.lean",
       "W390SharpParameters.lean",
@@ -206,8 +206,8 @@
       "W390LandmarkDecay.lean"
     ],
     "remaining": [
-      "Check the revised label-cardinality and sharp landmark-parameter modules.",
-      "Obtain the native result for the separately patched explicit-modulus and density-gap modules."
+      "Obtain the native result for the separately patched explicit-modulus and density-gap modules.",
+      "Check the remaining research diagnostics and finite flag computations independently of the registered H2 proof."
     ],
     "verified_helpers": {
       "run_id": 47569132844,
@@ -229,10 +229,7 @@
       "receipt": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47569132844/result.json"
     },
     "additional_candidates": {
-      "source_reviewed_kernel_pending": [
-        "W390LabelCardinality.lean",
-        "W390SharpLandmarkParameters.lean"
-      ],
+      "source_reviewed_kernel_pending": [],
       "landmark_length": "ceil(256/epsilon) * clog(2, ceil(128/epsilon))",
       "label_count": "((m+1)*2^m)^(k+l) * 2^(k*l)",
       "balanced_denominator": "floor(8*(9*K+3)/eta)+1+K+1",
@@ -247,7 +244,9 @@
         "assumption": "A bounded-table approximation at K, N, and delta_0 with error eta/32.",
         "landmark_decay": "W390LandmarkDecay.sample_decay",
         "balanced_density": "W390BalancedParameters.density_lower_bound",
-        "pivot_count": "W390Packing.total_pivot_bound_cubic"
+        "pivot_count": "W390Packing.total_pivot_bound_cubic",
+        "landmark_parameters": "W390Packing.landmark_parameters_sharp",
+        "exact_label_cardinality": "W390LabelCardinality.lean"
       }
     },
     "explicit_finite_modulus": {
@@ -279,9 +278,11 @@
       "note": "FLAG_PENALTY.md"
     },
     "clean_repair_lower": {
-      "phase": "source_complete_native_pending",
+      "phase": "source_identical_native_verified",
       "source": "W390SharpEditLower.lean",
-      "description": "Sharp inequality |singleFour G| <= (n-3) editCost(G,H) for a uniform repair H with no one-edge quartets; a singleton edge attains equality."
+      "description": "Sharp inequality |singleFour G| <= (n-3) editCost(G,H) for a uniform repair H with no one-edge quartets; a singleton edge attains equality.",
+      "receipt": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47623570610/sharp-edit-lower.json",
+      "run": 47623570610
     },
     "native_closure_review": {
       "native_revision": "db22c6e51faa9dafc600391b88aa96e45173e64e",
@@ -295,6 +296,25 @@
       "distinct_modules": 48,
       "unchanged_clean_modules": 46,
       "registered_fork_unchanged": true
+    },
+    "native_windows_review": {
+      "run": 47623570610,
+      "job": 146000392708,
+      "commit": "64cee04897d09993cd3440992ad51415d4ca40e9",
+      "source_tree": "dbb5bf55077f9487e18535409015a998bbb52867",
+      "helpers_blob": "5eaed4f4f63644e5c7254064ed329b8ad5a9d806",
+      "receipt_blob": "0da9ec339e6b00820a8d6f6726b8ae9729b61cf6",
+      "artifact_id": 15986292769,
+      "artifact_size": 24580,
+      "artifact_digest": "sha256:ffb7ded933bb6b5c150c61f41a24baec03ed08c1751baaea46750f906b2000bb",
+      "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "checked_sources": "b0d6282f0e0bb324ec0211673f4821dbe6513b2a",
+      "receipt": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47623570610/quantitative-closure.json",
+      "clean_roots": 16,
+      "distinct_closure_modules": 48,
+      "audited_declarations": 280
     }
   },
   "verification_history": {

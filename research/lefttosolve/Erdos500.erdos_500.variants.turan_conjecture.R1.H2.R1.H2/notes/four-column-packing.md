@@ -1,6 +1,6 @@
 # Four-column obstruction and quantitative packing
 
-Lean 4.33.1 checked the four-column obstruction, the cubic Sauer bound and the link-cover theorem at revision `f099887`. At `db22c6e` the kernel also checked the pivot count, dyadic landmark decay, balanced denominator and parameter-conditional repair theorem. The registered H2 proof uses the original packing specialization. [Link-cover receipt](../receipts/47569132844/result.json) · [Quantitative module audit](../receipts/47596330639/quantitative-closure.json)
+Lean 4.33.1 checked the four-column obstruction, the cubic Sauer bound and the link-cover theorem at revision `f099887`. At `db22c6e` the kernel also checked the pivot count, dyadic landmark decay, balanced denominator and parameter-conditional repair theorem. The Windows run at `64cee04` also checked the exact label count and sharp landmark parameters. The registered H2 proof uses the original packing specialization. [Link-cover receipt](../receipts/47569132844/result.json) · [Windows module audit](../receipts/47623570610/quantitative-closure.json) · [Linux module audit](../receipts/47596330639/quantitative-closure.json)
 
 ## Shattering threshold
 
@@ -238,9 +238,9 @@ The balanced density cap gives \(b\le s^4/8\) for the number \(b\) of one-edge f
 
 Here \(N_{\mathrm{land}}=O(\varepsilon^{-2}\Lambda)\), while \(D\le99K/\eta\). It follows that \(\log N(\eta)=O(\eta^{-7}\log^7(2/\eta))\), establishing the displayed bound on the threshold as well.
 
-The displayed finite inequalities give the exponential estimates on paper. The kernel checked `W390LandmarkDecay.sample_decay` and `W390BalancedParameters.density_lower_bound`. The exact label-cardinality lemma and the final exponential estimates await native verification. [Landmark decay](../W390LandmarkDecay.lean) · [Label cardinality](../W390LabelCardinality.lean) · [Balanced denominator](../W390BalancedParameters.lean) · [Quantitative module audit](../receipts/47596330639/quantitative-closure.json)
+The displayed finite inequalities give the exponential estimates on paper. Lean checked the landmark decay, exact label cardinality and balanced denominator. The final estimates in exponential form await native verification. [Landmark decay](../W390LandmarkDecay.lean) · [Label cardinality](../W390LabelCardinality.lean) · [Balanced denominator](../W390BalancedParameters.lean) · [Windows module audit](../receipts/47623570610/quantitative-closure.json)
 
-The landmark theorem specifies the sample lengths, both rounded radii, the link-cover density and the host threshold. Its revised source awaits native verification. Given a finite bounded-table estimate, the kernel-checked `removal_with_explicit_parameters` returns the density minimum and the maximum of the three size thresholds displayed above. [Landmark parameters](../W390SharpLandmarkParameters.lean) · [Repair parameters](../W390QuantitativeRemoval.lean) · [Quantitative module audit](../receipts/47596330639/quantitative-closure.json)
+The landmark theorem specifies the sample lengths, both rounded radii, the link-cover density and the host threshold. Lean checked the revised landmark theorem at `64cee04`. Given a finite bounded-table estimate, the kernel-checked `removal_with_explicit_parameters` returns the density minimum and the maximum of the three size thresholds displayed above. [Landmark parameters](../W390SharpLandmarkParameters.lean) · [Repair parameters](../W390QuantitativeRemoval.lean) · [Quantitative module audit](../receipts/47623570610/quantitative-closure.json)
 
 ### Every finite host size
 
