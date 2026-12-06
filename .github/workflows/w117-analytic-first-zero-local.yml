@@ -1,0 +1,75 @@
+name: Prove the original 139-cell first-site clauses from local arithmetic witnesses
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/first-zero-local-selection.json']
+permissions:
+  contents: read
+jobs:
+  direct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        second: [1,16,17]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/build-cases.cjs
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional/translate.py
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional/connect.py
+      - name: Set up Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate and directly prove each source clause, each positive inference, and the terminal theorem
+        env:
+          SECOND: ${{ matrix.second }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups"
+          tools="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional"
+          cd work
+          export LEAN_PATH="$PWD"
+          cp "$code/DirectPhysical.lean" "$code/SharpIntervalRaw.lean" "$code"/../first-zero-lrat/{FirstZeroRaw,FirstWidthRaw}.lean .
+          prefix=Green17Corner${SECOND}Direct
+          inst=DirectCornerInput$SECOND
+          ns=Green17FirstZero.FirstZeroWS$SECOND
+          final=FirstZeroWS$SECOND
+          cp "$code/FirstZeroLocalRows.lean" .
+          node "$code/../first-zero-lrat/search.cjs" "$SECOND" true . 100000
+          mv "$final.cnf" input.cnf
+          mv "$final.lrat" strict.lrat
+          mv "$final.json" native.json
+          printf '%s\n' 'import FirstZeroRaw' "namespace $ns" "def input := Green17FirstZero.source $SECOND true" "end $ns" > "$inst.lean"
+          cp native.json "$root/results/"
+          python3 -I "$tools/translate.py" input.cnf strict.lrat . --size 64 --pages 10000
+          python3 -I "$tools/connect.py" strict.lrat .
+          python3 -I "$code/connect-direct-presentation.py" "$prefix" "$inst" "$ns" "$final"
+          python3 -I "$code/connect-first-zero-local.py" "$SECOND"
+          cp manifest.json compile-plan.json "$root/results/"
+          for m in DirectPhysical FirstZeroRaw FirstZeroLocalRows "$inst";do
+            lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" > "$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log"; exit 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log";then exit 1;fi
+          done
+          python3 -I "$code/build-direct-pages.py" "$root/results"
+          tar -c -I 'xz -1 -T2' -f "$root/results/full-physical-direct.tar.xz" *.lean *.olean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-direct-first-zero-local-${{ matrix.second }}
+          path: results
