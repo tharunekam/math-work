@@ -1,0 +1,110 @@
+name: Verify the Erdős 711 integer-core reduction
+on:
+  push:
+    branches: [research/math-fleet/w9061559]
+    paths:
+      - .github/workflows/w9061559-711-reduction.yml
+      - research/math-fleet/workers/w9061559/**/Erdos711.erdos_711.parts.i.R3.H2.R1.lean
+permissions:
+  contents: read
+jobs:
+  official:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      FILE: reductions/Erdos711.erdos_711.parts.i.R3.H2.R1.lean
+      TARGET: OMA.R_Erdos711_erdos_711_parts_i_R3.H2
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Read the worker's exact source commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          sparse-checkout: research/math-fleet/workers/w9061559
+          persist-credentials: false
+      - name: Read the public upstream checker and canonical parent
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos711.erdos_711.parts.i.R3.lean
+      - name: Read the formal project pinned by the upstream catalog
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Verify the prerequisite and lint the exact new reduction
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git -C checker rev-parse HEAD > evidence/canonical.txt
+          git -C checker rev-parse HEAD:reductions/Erdos711.erdos_711.parts.i.R3.lean > evidence/parent-blob.txt
+          test -z "$(git -C checker ls-tree HEAD -- "$FILE" proofs/Erdos711.erdos_711.parts.i.R3.H2.lean)"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          from shutil import copyfile
+          filename = Path(os.environ["FILE"]).name
+          candidates = list(Path("worker/research/math-fleet/workers/w9061559").rglob(filename))
+          assert len(candidates) == 1, candidates
+          assert json.loads(Path("checker/data/catalog.json").read_text())["meta"]["upstreamCommit"] == os.environ["FORMAL"]
+          pins = json.loads(Path("formal/lake-manifest.json").read_text())["packages"]
+          assert next(p["rev"] for p in pins if p["name"] == "mathlib") == os.environ["MATHLIB"]
+          copyfile(candidates[0], Path("checker") / os.environ["FILE"])
+          copyfile(candidates[0], Path("evidence") / filename)
+          PY
+          sha256sum "checker/$FILE" > evidence/source.sha256
+          git -C checker hash-object "$FILE" > evidence/source-blob.txt
+          (cd checker && python3 -I tools/lint.py "$FILE" data/catalog.json) | tee evidence/lint.json
+      - name: Install Lean and fetch the matching Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/install-elan.sh"
+          sh "$RUNNER_TEMP/install-elan.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          lean --version | tee ../evidence/toolchain.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile with the official checker and inspect the axiom report
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          (cd checker && bash tools/check.sh "$FILE" "$GITHUB_WORKSPACE/evidence/verdict.json") 2>&1 | tee evidence/check.log
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          v = json.loads(Path("evidence/verdict.json").read_text())
+          assert v.get("ok") is True and v.get("verdict") == "accepted", v
+          assert v.get("file") == os.environ["FILE"] and v.get("target") == os.environ["TARGET"], v
+          groups = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", v["log"])
+          assert groups or "does not depend on any axioms" in v["log"]
+          for group in groups:
+              assert {a.strip() for a in group.split(",") if a.strip()} <= {"propext", "Classical.choice", "Quot.sound"}
+          PY
+      - name: Preserve the exact submitted bytes and checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: official-erdos711-R3-H2-R1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
