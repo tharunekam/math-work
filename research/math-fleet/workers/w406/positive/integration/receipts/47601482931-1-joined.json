@@ -1,0 +1,996 @@
+{
+  "workflow_run": 47601482931,
+  "attempt": 1,
+  "source_commit": "5cf0035438f637d8d1203af80d869ba748acc720",
+  "development": {
+    "canonical": "ec29fba61b5d836a4e258fa08e5c201d185081fa",
+    "commands": [
+      {
+        "command": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/submission",
+        "elapsed_s": 0.001,
+        "exit": 0,
+        "stderr": "canonical-head.stderr",
+        "stdout": "canonical-head.stdout"
+      },
+      {
+        "command": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 0.001,
+        "exit": 0,
+        "stderr": "formal-head.stderr",
+        "stdout": "formal-head.stdout"
+      },
+      {
+        "command": [
+          "lean",
+          "--version"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 0.029,
+        "exit": 0,
+        "stderr": "lean.stderr",
+        "stdout": "lean.stdout"
+      },
+      {
+        "command": [
+          "lean",
+          "--run",
+          "/home/runner/work/math-work/math-work/submission/tools/oma_stage.lean",
+          "/home/runner/work/math-work/math-work/submission",
+          "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1",
+          "--git"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 4.157,
+        "exit": 0,
+        "stderr": "stage-0-0.stderr",
+        "stdout": "stage-0-0.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "build",
+          "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 473.815,
+        "exit": 0,
+        "stderr": "build-0-0.stderr",
+        "stdout": "build-0-0.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/LocalRule.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/LocalRule.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 4.835,
+        "exit": 0,
+        "stderr": "module-0.stderr",
+        "stdout": "module-0.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/ZeroThree.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/ZeroThree.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 1.611,
+        "exit": 0,
+        "stderr": "module-1.stderr",
+        "stdout": "module-1.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/PositiveArithmetic.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/PositiveArithmetic.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.636,
+        "exit": 0,
+        "stderr": "module-2.stderr",
+        "stdout": "module-2.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/ProofSort.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/ProofSort.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 0.934,
+        "exit": 0,
+        "stderr": "module-3.stderr",
+        "stdout": "module-3.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/OneStep.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/OneStep.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.774,
+        "exit": 0,
+        "stderr": "module-4.stderr",
+        "stdout": "module-4.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/PositiveSelections.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/PositiveSelections.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.639,
+        "exit": 0,
+        "stderr": "module-5.stderr",
+        "stdout": "module-5.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/PositiveNat.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/PositiveNat.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 1.048,
+        "exit": 0,
+        "stderr": "module-6.stderr",
+        "stdout": "module-6.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/SmallSubsets.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/SmallSubsets.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.844,
+        "exit": 0,
+        "stderr": "module-7.stderr",
+        "stdout": "module-7.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/WitnessDerives.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/WitnessDerives.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.683,
+        "exit": 0,
+        "stderr": "module-8.stderr",
+        "stdout": "module-8.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/ArchivedNat.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/ArchivedNat.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 1.123,
+        "exit": 0,
+        "stderr": "module-9.stderr",
+        "stdout": "module-9.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/Repaired43/ZeroThree.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/Repaired43/ZeroThree.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 9.173,
+        "exit": 0,
+        "stderr": "module-10.stderr",
+        "stdout": "module-10.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/CatalogueCore.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/CatalogueCore.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 1.224,
+        "exit": 0,
+        "stderr": "module-11.stderr",
+        "stdout": "module-11.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/Repaired43/ChunkProof.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/Repaired43/ChunkProof.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.64,
+        "exit": 0,
+        "stderr": "module-12.stderr",
+        "stdout": "module-12.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/Repaired43/PositiveCheck.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/Repaired43/PositiveCheck.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.841,
+        "exit": 0,
+        "stderr": "module-13.stderr",
+        "stdout": "module-13.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/OriginalZeroThree.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/OriginalZeroThree.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 11.331,
+        "exit": 0,
+        "stderr": "module-14.stderr",
+        "stdout": "module-14.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/math-work/math-work/formal/W114Axioms14.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.486,
+        "exit": 0,
+        "stderr": "axioms-14.stderr",
+        "stdout": "axioms-14.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/Repaired43/CompactCheck.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/Repaired43/CompactCheck.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.766,
+        "exit": 0,
+        "stderr": "module-15.stderr",
+        "stdout": "module-15.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/Repaired43/PositiveFast.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/Repaired43/PositiveFast.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.778,
+        "exit": 0,
+        "stderr": "module-16.stderr",
+        "stdout": "module-16.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/Repaired43/PositiveBudget.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/Repaired43/PositiveBudget.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.928,
+        "exit": 0,
+        "stderr": "module-17.stderr",
+        "stdout": "module-17.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/Repaired43/PositiveWeights.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/Repaired43/PositiveWeights.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.812,
+        "exit": 0,
+        "stderr": "module-18.stderr",
+        "stdout": "module-18.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/ZeroTransportCore.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/ZeroTransportCore.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.613,
+        "exit": 0,
+        "stderr": "module-19.stderr",
+        "stdout": "module-19.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/math-work/math-work/formal/W114Axioms19.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.506,
+        "exit": 0,
+        "stderr": "axioms-19.stderr",
+        "stdout": "axioms-19.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/Repaired43/CompactPrices.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/Repaired43/CompactPrices.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.638,
+        "exit": 0,
+        "stderr": "module-20.stderr",
+        "stdout": "module-20.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/Repaired43/PositiveGenerated.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/Repaired43/PositiveGenerated.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.713,
+        "exit": 0,
+        "stderr": "module-21.stderr",
+        "stdout": "module-21.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/ZeroTransport.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/ZeroTransport.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.67,
+        "exit": 0,
+        "stderr": "module-22.stderr",
+        "stdout": "module-22.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/math-work/math-work/formal/W114Axioms22.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.465,
+        "exit": 0,
+        "stderr": "axioms-22.stderr",
+        "stdout": "axioms-22.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/Repaired43/Branch61Compact.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/Repaired43/Branch61Compact.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 982.984,
+        "exit": 0,
+        "stderr": "module-23.stderr",
+        "stdout": "module-23.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/Repaired43/PositiveReflection.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/Repaired43/PositiveReflection.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 24.169,
+        "exit": 0,
+        "stderr": "module-24.stderr",
+        "stdout": "module-24.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/PositiveCheck.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/PositiveCheck.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.953,
+        "exit": 0,
+        "stderr": "module-25.stderr",
+        "stdout": "module-25.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/Repaired43/ReflectedOuter.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/Repaired43/ReflectedOuter.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 5.653,
+        "exit": 0,
+        "stderr": "module-26.stderr",
+        "stdout": "module-26.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/PositiveFast.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/PositiveFast.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.929,
+        "exit": 0,
+        "stderr": "module-27.stderr",
+        "stdout": "module-27.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/PositiveBudget.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/PositiveBudget.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 4.153,
+        "exit": 0,
+        "stderr": "module-28.stderr",
+        "stdout": "module-28.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/PositiveWeights.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/PositiveWeights.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.949,
+        "exit": 0,
+        "stderr": "module-29.stderr",
+        "stdout": "module-29.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/Repaired43/Transport.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/Repaired43/Transport.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.813,
+        "exit": 0,
+        "stderr": "module-30.stderr",
+        "stdout": "module-30.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/math-work/math-work/formal/W114Axioms30.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.643,
+        "exit": 0,
+        "stderr": "axioms-30.stderr",
+        "stdout": "axioms-30.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W114/PositiveGenerated.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W114/PositiveGenerated.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 4.068,
+        "exit": 0,
+        "stderr": "module-31.stderr",
+        "stdout": "module-31.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/PositiveReflection.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/PositiveReflection.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 4.262,
+        "exit": 0,
+        "stderr": "module-32.stderr",
+        "stdout": "module-32.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/MathFleet/W406/PositiveForest.olean",
+          "/home/runner/work/math-work/math-work/formal/MathFleet/W406/PositiveForest.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.857,
+        "exit": 0,
+        "stderr": "module-33.stderr",
+        "stdout": "module-33.stdout"
+      },
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "/home/runner/work/math-work/math-work/formal/W114Axioms33.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/formal",
+        "elapsed_s": 3.659,
+        "exit": 0,
+        "stderr": "axioms-33.stderr",
+        "stdout": "axioms-33.stdout"
+      }
+    ],
+    "exit": 0,
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mode": "development",
+    "modules": [
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.LocalRule",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_LocalRule.lean",
+        "sha256": "8c407142c7bd297304f358f15e5c0eb484038a4590035e721908a75ba4507063"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.ZeroThree",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_ZeroThree.lean",
+        "sha256": "59d41ff9bf19b873f8a0998ab4606da8292f94d90d104f2082ebb777a0e5887a"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.PositiveArithmetic",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_PositiveArithmetic.lean",
+        "sha256": "e7c1cde92fbcbcb792ee7b1ab10258ac049a1a946b92958f227fe9844b6388b3"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W406.ProofSort",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_ProofSort.lean",
+        "sha256": "81ae8d04c19768fc00ef03097fbf7857d5f65aba7a5f02aecf3baaca2b67fef6"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.OneStep",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_OneStep.lean",
+        "sha256": "13b4b8008ad7bb7f5581af10408ce0cce2358c5e5cf6a3c94d599783ec5e9873"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.PositiveSelections",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_PositiveSelections.lean",
+        "sha256": "7e70d29faa461b6e31846b42bce65034009d916dbc534056d639058b88cdb2b0"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W406.PositiveNat",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_PositiveNat.lean",
+        "sha256": "af98a373dd6b34b866255b53dacf324eafdd4fefc0a38fbfd7b55f651d69451e"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.SmallSubsets",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_SmallSubsets.lean",
+        "sha256": "cc284864ae054056f9eded97334e97cf46baf0e404afa642e07508357acd3100"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.WitnessDerives",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_WitnessDerives.lean",
+        "sha256": "2c3cdad8855d3d1c381eeab8f3405a4889343d195b786967315484f55359d990"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W406.ArchivedNat",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_ArchivedNat.lean",
+        "sha256": "c775ba560875b031fe7310f50894eb9610b21039dfd0f4ee9471d506ff04ea4c"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.Repaired43.ZeroThree",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_Repaired43_ZeroThree.lean",
+        "sha256": "c75268d7d99c5eb70c8435e92b2e92cf0dae073fb8161455012c331ecf5a7501"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W406.CatalogueCore",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_CatalogueCore.lean",
+        "sha256": "9f9b1cf0bc15e63320cec8646b64bd6b94f3d6dd79118ff0b9da51fb8e3b3e49"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.Repaired43.ChunkProof",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_Repaired43_ChunkProof.lean",
+        "sha256": "0ef8bc56039cbcb95dc33086b3c2badec1732924eac49cc92dca425d2c1000ae"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.Repaired43.PositiveCheck",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_Repaired43_PositiveCheck.lean",
+        "sha256": "0d437e097420f9b1fd8d729e737dbe32f9c42122ac8118ea1fdcb6a6121a0d7d"
+      },
+      {
+        "checked_declarations": [
+          "MathFleet.W114.OriginalZeroThree.derive_of_valid",
+          "ClassifierAgreement.sameClassifier",
+          "MathFleet.W406.PositiveNative.checkedCanonical"
+        ],
+        "name": "MathFleet.W114.OriginalZeroThree",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_OriginalZeroThree.lean",
+        "sha256": "f0fc1b97ced8f9de7daf9392aacd06c9351bc3d81d35ab0e4eece7fc7043c1f5"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.Repaired43.CompactCheck",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_Repaired43_CompactCheck.lean",
+        "sha256": "4fb7bdc3b8c47503797730d647ca9642b120a81ca110539ad2043e94d29152c4"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.Repaired43.PositiveFast",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_Repaired43_PositiveFast.lean",
+        "sha256": "6ef244ee6cacc8eb8fdc10c8b8ea41fc396239f6d9c7d8c64be85f6901ec7c67"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W406.Repaired43.PositiveBudget",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_Repaired43_PositiveBudget.lean",
+        "sha256": "094bbda68e936a36a2851c26f25f050c069096d65642b9d01d0d69c1a36edf8d"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W406.Repaired43.PositiveWeights",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_Repaired43_PositiveWeights.lean",
+        "sha256": "533ce987616b1b7e64ef5095d22d1635d88c4fe9efe9ebda99fe0575cd9c992c"
+      },
+      {
+        "checked_declarations": [
+          "MathFleet.W406.ZeroTransport.nodeTest_agrees",
+          "MathFleet.W406.ZeroTransport.successors_agree",
+          "MathFleet.W406.ZeroTransport.valid_to_original"
+        ],
+        "name": "MathFleet.W406.ZeroTransportCore",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_ZeroTransportCore.lean",
+        "sha256": "9d8ec530c4fa2a175e065f9d5286bdec60298e27966f296cff6ef3b96756d04b"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.Repaired43.CompactPrices",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_Repaired43_CompactPrices.lean",
+        "sha256": "9eabee69e7d456d7fc1cd0bec4ee76c019f8309ddee347c16fa53c107216a83c"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.Repaired43.PositiveGenerated",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_Repaired43_PositiveGenerated.lean",
+        "sha256": "eb315b75a13efd03630ddfd4580fb987bf3856c31f325b4c4417a121fbf53036"
+      },
+      {
+        "checked_declarations": [
+          "MathFleet.W114.ZeroThree.derive_of_valid"
+        ],
+        "name": "MathFleet.W406.ZeroTransport",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_ZeroTransport.lean",
+        "sha256": "22a8656af0fa089164ab3373d6face96175699a78a27b5b8acfd6bc607a3ce04"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.Repaired43.Branch61Compact",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_Repaired43_Branch61Compact.lean",
+        "sha256": "ebfa87c0cd63e53e12fef05ca01b13e89bc68df540015fc43cdfcab64a7274ff"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W406.Repaired43.PositiveReflection",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_Repaired43_PositiveReflection.lean",
+        "sha256": "0bf804172f2d6e84196b3aabbcc1884b8c3bf4f6b089c66b5f6629b059f95957"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.PositiveCheck",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_PositiveCheck.lean",
+        "sha256": "f57fba0c16f80b22a57e9aa4fb4358b75603924b3e0ae01c90258da9f28a63e6"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W406.Repaired43.ReflectedOuter",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_Repaired43_ReflectedOuter.lean",
+        "sha256": "927e9a826c2dccdcb49babb8c8afa851ca183d7b3d1ba79e19ed6bbc71d9bcac"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.PositiveFast",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_PositiveFast.lean",
+        "sha256": "6fa86ee67e5dceb1041173c3ad4b70573cf99f9f9667245b0280821fc97b9563"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W406.PositiveBudget",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_PositiveBudget.lean",
+        "sha256": "59ec9b880e663e34f17e91c84f5a3ac6076c1891eaf99b0110ca68c9336c8cc9"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W406.PositiveWeights",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_PositiveWeights.lean",
+        "sha256": "52e5ea817ccd912622d29ffef011b9955dc052ff2ed0133c19c1dd3617f6d66d"
+      },
+      {
+        "checked_declarations": [
+          "MathFleet.W406.Repaired43.ReflectedOuter.finish43",
+          "MathFleet.W406.Repaired43.witness_from_original47",
+          "MathFleet.W406.Repaired43.registered_from_original47"
+        ],
+        "name": "MathFleet.W406.Repaired43.Transport",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_Repaired43_Transport.lean",
+        "sha256": "e5ef4d5d3b62925e684c43ef0eec52d41e75b0765b63d401f1685a1813a3e21b"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W114.PositiveGenerated",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W114_PositiveGenerated.lean",
+        "sha256": "738e36957b8c7f97e9c34e569d28e176cb87fc67060bd5d891002895c0db6635"
+      },
+      {
+        "checked_declarations": [],
+        "name": "MathFleet.W406.PositiveReflection",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_PositiveReflection.lean",
+        "sha256": "3c5588d0f02e3694f5e9635cb6fb886aa7583266214ceaf98d28eaa1a175c496"
+      },
+      {
+        "checked_declarations": [
+          "MathFleet.W406.PositiveForest.step",
+          "MathFleet.W406.PositiveForest.terminal"
+        ],
+        "name": "MathFleet.W406.PositiveForest",
+        "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/JoinedW406/MathFleet_W406_PositiveForest.lean",
+        "sha256": "7d3645ca9a5ee77134157df35b81a240e6620d9e0e5ef0c3a0586987de893f38"
+      }
+    ],
+    "official_verdict": false,
+    "run_id": "47601482931",
+    "worker_commit": "5cf0035438f637d8d1203af80d869ba748acc720"
+  },
+  "source_request": {
+    "source_manifest_sha256": "8f99a9fa100f9b772cc502518ca7a989eb9e0f69a9ace8acbe8a8360bad04820",
+    "source_manifest_path": "native/registered-forest-source-manifest.json",
+    "target_modules": [
+      "MathFleet.W406.PositiveForest",
+      "MathFleet.W406.Repaired43.Transport"
+    ],
+    "selected_source_count": 34,
+    "source_only": true,
+    "canonical": "ec29fba61b5d836a4e258fa08e5c201d185081fa",
+    "original_w114": "65636a5254d440b7e5af90fe02a3531c0cb5b653",
+    "source_sha256": {
+      "MathFleet.W114.LocalRule": "8c407142c7bd297304f358f15e5c0eb484038a4590035e721908a75ba4507063",
+      "MathFleet.W114.ZeroThree": "59d41ff9bf19b873f8a0998ab4606da8292f94d90d104f2082ebb777a0e5887a",
+      "MathFleet.W114.PositiveArithmetic": "e7c1cde92fbcbcb792ee7b1ab10258ac049a1a946b92958f227fe9844b6388b3",
+      "MathFleet.W406.ProofSort": "81ae8d04c19768fc00ef03097fbf7857d5f65aba7a5f02aecf3baaca2b67fef6",
+      "MathFleet.W114.OneStep": "13b4b8008ad7bb7f5581af10408ce0cce2358c5e5cf6a3c94d599783ec5e9873",
+      "MathFleet.W114.PositiveSelections": "7e70d29faa461b6e31846b42bce65034009d916dbc534056d639058b88cdb2b0",
+      "MathFleet.W406.PositiveNat": "af98a373dd6b34b866255b53dacf324eafdd4fefc0a38fbfd7b55f651d69451e",
+      "MathFleet.W114.SmallSubsets": "cc284864ae054056f9eded97334e97cf46baf0e404afa642e07508357acd3100",
+      "MathFleet.W114.WitnessDerives": "2c3cdad8855d3d1c381eeab8f3405a4889343d195b786967315484f55359d990",
+      "MathFleet.W406.ArchivedNat": "c775ba560875b031fe7310f50894eb9610b21039dfd0f4ee9471d506ff04ea4c",
+      "MathFleet.W114.Repaired43.ZeroThree": "c75268d7d99c5eb70c8435e92b2e92cf0dae073fb8161455012c331ecf5a7501",
+      "MathFleet.W406.CatalogueCore": "9f9b1cf0bc15e63320cec8646b64bd6b94f3d6dd79118ff0b9da51fb8e3b3e49",
+      "MathFleet.W114.Repaired43.ChunkProof": "0ef8bc56039cbcb95dc33086b3c2badec1732924eac49cc92dca425d2c1000ae",
+      "MathFleet.W114.Repaired43.PositiveCheck": "0d437e097420f9b1fd8d729e737dbe32f9c42122ac8118ea1fdcb6a6121a0d7d",
+      "MathFleet.W114.OriginalZeroThree": "f0fc1b97ced8f9de7daf9392aacd06c9351bc3d81d35ab0e4eece7fc7043c1f5",
+      "MathFleet.W114.Repaired43.CompactCheck": "4fb7bdc3b8c47503797730d647ca9642b120a81ca110539ad2043e94d29152c4",
+      "MathFleet.W114.Repaired43.PositiveFast": "6ef244ee6cacc8eb8fdc10c8b8ea41fc396239f6d9c7d8c64be85f6901ec7c67",
+      "MathFleet.W406.Repaired43.PositiveBudget": "094bbda68e936a36a2851c26f25f050c069096d65642b9d01d0d69c1a36edf8d",
+      "MathFleet.W406.Repaired43.PositiveWeights": "533ce987616b1b7e64ef5095d22d1635d88c4fe9efe9ebda99fe0575cd9c992c",
+      "MathFleet.W406.ZeroTransportCore": "9d8ec530c4fa2a175e065f9d5286bdec60298e27966f296cff6ef3b96756d04b",
+      "MathFleet.W114.Repaired43.CompactPrices": "9eabee69e7d456d7fc1cd0bec4ee76c019f8309ddee347c16fa53c107216a83c",
+      "MathFleet.W114.Repaired43.PositiveGenerated": "eb315b75a13efd03630ddfd4580fb987bf3856c31f325b4c4417a121fbf53036",
+      "MathFleet.W406.ZeroTransport": "22a8656af0fa089164ab3373d6face96175699a78a27b5b8acfd6bc607a3ce04",
+      "MathFleet.W114.Repaired43.Branch61Compact": "ebfa87c0cd63e53e12fef05ca01b13e89bc68df540015fc43cdfcab64a7274ff",
+      "MathFleet.W406.Repaired43.PositiveReflection": "0bf804172f2d6e84196b3aabbcc1884b8c3bf4f6b089c66b5f6629b059f95957",
+      "MathFleet.W114.PositiveCheck": "f57fba0c16f80b22a57e9aa4fb4358b75603924b3e0ae01c90258da9f28a63e6",
+      "MathFleet.W406.Repaired43.ReflectedOuter": "927e9a826c2dccdcb49babb8c8afa851ca183d7b3d1ba79e19ed6bbc71d9bcac",
+      "MathFleet.W114.PositiveFast": "6fa86ee67e5dceb1041173c3ad4b70573cf99f9f9667245b0280821fc97b9563",
+      "MathFleet.W406.PositiveBudget": "59ec9b880e663e34f17e91c84f5a3ac6076c1891eaf99b0110ca68c9336c8cc9",
+      "MathFleet.W406.PositiveWeights": "52e5ea817ccd912622d29ffef011b9955dc052ff2ed0133c19c1dd3617f6d66d",
+      "MathFleet.W406.Repaired43.Transport": "e5ef4d5d3b62925e684c43ef0eec52d41e75b0765b63d401f1685a1813a3e21b",
+      "MathFleet.W114.PositiveGenerated": "738e36957b8c7f97e9c34e569d28e176cb87fc67060bd5d891002895c0db6635",
+      "MathFleet.W406.PositiveReflection": "3c5588d0f02e3694f5e9635cb6fb886aa7583266214ceaf98d28eaa1a175c496",
+      "MathFleet.W406.PositiveForest": "7d3645ca9a5ee77134157df35b81a240e6620d9e0e5ef0c3a0586987de893f38"
+    },
+    "requested_axioms": {
+      "MathFleet.W114.OriginalZeroThree": [
+        "MathFleet.W114.OriginalZeroThree.derive_of_valid",
+        "ClassifierAgreement.sameClassifier",
+        "MathFleet.W406.PositiveNative.checkedCanonical"
+      ],
+      "MathFleet.W406.ZeroTransportCore": [
+        "MathFleet.W406.ZeroTransport.nodeTest_agrees",
+        "MathFleet.W406.ZeroTransport.successors_agree",
+        "MathFleet.W406.ZeroTransport.valid_to_original"
+      ],
+      "MathFleet.W406.ZeroTransport": [
+        "MathFleet.W114.ZeroThree.derive_of_valid"
+      ],
+      "MathFleet.W406.Repaired43.Transport": [
+        "MathFleet.W406.Repaired43.ReflectedOuter.finish43",
+        "MathFleet.W406.Repaired43.witness_from_original47",
+        "MathFleet.W406.Repaired43.registered_from_original47"
+      ],
+      "MathFleet.W406.PositiveForest": [
+        "MathFleet.W406.PositiveForest.step",
+        "MathFleet.W406.PositiveForest.terminal"
+      ]
+    },
+    "request_sha256": "2cb6d7a682d0fb55d9f6ef1f034ed98fce73d5c60a79ee134e3854dce14c5cc4",
+    "native_exit": null
+  },
+  "nonempty_logs": {
+    "axioms-30.stdout": "'MathFleet.W406.Repaired43.ReflectedOuter.finish43' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W406.Repaired43.witness_from_original47' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W406.Repaired43.registered_from_original47' depends on axioms: [propext, Classical.choice, Quot.sound]\n/home/runner/work/math-work/math-work/formal/W114Axioms30.lean:5:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n",
+    "axioms-22.stdout": "'MathFleet.W114.ZeroThree.derive_of_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n/home/runner/work/math-work/math-work/formal/W114Axioms22.lean:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n",
+    "module-1.stdout": "'MathFleet.W114.ZeroThree.verifyCut' depends on axioms: [propext, Quot.sound]\n",
+    "module-9.stdout": "'MathFleet.W406.ArchivedNat.Agreement.check_eq' depends on axioms: [propext, Quot.sound]\n'MathFleet.W406.ArchivedNat.Agreement.children_eq' depends on axioms: [propext]\n",
+    "module-14.stdout": "'ClassifierAgreement.sameClassifier' depends on axioms: [propext]\n'MathFleet.W406.PositiveNative.checkedCanonical' depends on axioms: [propext, Quot.sound]\n",
+    "axioms-33.stdout": "'MathFleet.W406.PositiveForest.step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W406.PositiveForest.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]\n/home/runner/work/math-work/math-work/formal/W114Axioms33.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n",
+    "axioms-14.stdout": "'MathFleet.W114.OriginalZeroThree.derive_of_valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n/home/runner/work/math-work/math-work/formal/W114Axioms14.lean:2:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n'ClassifierAgreement.sameClassifier' depends on axioms: [propext]\n'MathFleet.W406.PositiveNative.checkedCanonical' depends on axioms: [propext, Quot.sound]\n",
+    "axioms-19.stdout": "'MathFleet.W406.ZeroTransport.nodeTest_agrees' depends on axioms: [propext]\n'MathFleet.W406.ZeroTransport.successors_agree' does not depend on any axioms\n'MathFleet.W406.ZeroTransport.valid_to_original' depends on axioms: [propext]\n/home/runner/work/math-work/math-work/formal/W114Axioms19.lean:5:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n"
+  },
+  "nonempty_errors": {}
+}
