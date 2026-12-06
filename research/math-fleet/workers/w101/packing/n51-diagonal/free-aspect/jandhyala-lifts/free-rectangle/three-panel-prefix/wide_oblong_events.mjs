@@ -92,8 +92,29 @@ export function wideEvents(side, labels, options = {}) {
       }
     }
   }
+  let bulkRows=0, bottomNodes=0;
+  // No unchosen first-row oblong can end before the next candidate's shorter
+  // side. At each already settled height the vacated width must be a sum of
+  // widths of some tiles outside the selected part of the bottom row.
+  function possibleInitialGaps(i0, remaining) {
+    if(i0===0) return true;
+    const until = i0===n ? side : ks[i0];
+    let width=0;
+    for(let y=1;y<until;y++) if(ends[y]) {
+      width+=ends[y];
+      if(!can(remaining,width)) return false;
+    }
+    return true;
+  }
   function firstRows(i0,gap,remaining) {
     if(ordinal>=first+span || solution || cutoff) return;
+    bottomNodes++;
+    if(options.batchFirst!==false && !possibleInitialGaps(i0,remaining)) {
+      const next=ordinal+counts[i0][gap];
+      const covered=Math.max(0,Math.min(next,first+span)-Math.max(ordinal,first));
+      rootsExhausted+=covered; bulkRows+=covered; ordinal=next;
+      return;
+    }
     if(!gap) {
       ordinal++;
       event(0,remaining);
@@ -117,7 +138,7 @@ export function wideEvents(side, labels, options = {}) {
   const total=counts[0][side];
   return {side,labels:n,first,total,rootsExhausted,next:first+rootsExhausted,
     status:solution?"witness":cutoff?"partial":"range exhausted",visits,
-    completeSchedules:complete,geometricNodes,solution};
+    bottomNodes,bulkRows,completeSchedules:complete,geometricNodes,solution};
 }
 
 /** Place the rectangles of a complete vertical schedule in the lowest
