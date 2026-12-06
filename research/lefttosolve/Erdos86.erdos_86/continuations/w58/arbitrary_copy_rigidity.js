@@ -170,7 +170,50 @@ function contextChecks(n) {
   return {dimension:n,partitions,transitions,maximalDifferentLabels:maximal};
 }
 
+
+function targetedContextChecks(n) {
+  const vertices=Array.from({length:1<<n},(_,v)=>v);
+  const even=vertices.filter(v=>!(popcount(v)%2));
+  const odd=vertices.filter(v=>popcount(v)%2);
+  const eid=new Map(even.map((v,i)=>[v,i]));
+  const oid=new Map(odd.map((v,i)=>[v,i]));
+  const scale=n===3?6:12; // divisible by every positive cell size
+  const linear=new Set();
+  for(let s=0;s<(1<<n);s++) {
+    let table=0;
+    for(let i=0;i<even.length;i++) table|=(popcount(s&even[i])%2)<<i;
+    linear.add(table); linear.add(table^((1<<even.length)-1));
+  }
+  let biasedRemote=0,largestNumerator=0,targetedPairs=0,flatCases=0;
+  for(let c=0;c<2**even.length;c++) {
+    const color=v=>(c>>eid.get(v))&1;
+    const near=Array(odd.length*n).fill(0), far=near.slice();
+    for(const z of odd) {
+      const cells=[[],[]];
+      for(let i=0;i<n;i++) cells[color(z^(1<<i))].push(i);
+      for(const axes of cells) for(const i of axes) for(const j of axes) {
+        const w=scale/axes.length;
+        check(color(z^(1<<i))===color(z^(1<<j)),'same even context');
+        near[oid.get(z)*n+i]+=w;
+        far[oid.get(z^(1<<i)^(1<<j))*n+i]+=w;
+        targetedPairs++;
+      }
+    }
+    check(near.every(v=>v===scale),'original incident edge marginals');
+    check(far.reduce((a,b)=>a+b,0)===near.length*scale,'remote marginal total');
+    if(far.some(v=>v!==scale)) biasedRemote++;
+    if(linear.has(c)) {
+      check(far.every(v=>v===scale),'exact linear-sketch remote marginal');
+      flatCases++;
+    }
+    largestNumerator=Math.max(largestNumerator,...far);
+  }
+  return {dimension:n,colorings:2**even.length,flatCases,targetedPairs,
+    biasedRemote,maxRemoteMarginalRatio:[largestNumerator,scale]};
+}
+
 console.log(JSON.stringify({format:'arbitrary-copy-rigidity-v1',
+  targetedContexts:[3,4].map(targetedContextChecks),
   spatialSelectors:[3,4,5].map(contextChecks),
   energy:[[2,3,5],[3,3,5],[3,2,3]].map(xs=>energyChecks(...xs)),
   duplication:[[2,3,5],[2,2,3],[3,3,5],[3,2,3]].map(xs=>mixedTests(...xs))
