@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Exploit structural absence of large compatible low-doubling subsets, or design a nonrandom graph avoiding the translated forbidden cut orbits. Random direction labels already admit large compatible flats; fair independent graph lifts double any old compatible bounded-doubling subset in the required asymptotic regime. Dense nonlocal constructions and independent Ramsey upper bound remain open. Do not merely optimize entropy constants.",
+  "next_work": "Random old templates fail against fair random lifts, low-switch-degree adaptive lifts already at random-flat threshold, and low-binary-rank or large-switch-homogeneous-set adaptive lifts at target scale. Study high-degree high-rank adaptive graphs with no large switch-homogeneous set, or construct nonrandom old templates with few compatible low-doubling sets. Independent Ramsey upper bound remains open; no further entropy-only constant optimization.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -700,7 +700,7 @@
       "scope": "Pinned helper check; job logs and artifact metadata independently confirmed. Not official root checker."
     }
   },
-  "latest_verification_observation": "2026-12-06 original 47511497103 succeeded, independently reconfirmed. Pencil repair 47649715205 and state tilt 47650117221 successful with artifact metadata. Weighted run 47645173107 failed on JS syntax (Lean seven axiom-free); current corrected source executed, exact receipt matched; replay 47672215101 queued. Pivot 47656772682 and random-flat 47672459488 queued. Brave unavailable; exact Left to Solve root still listed open, W72 receipt endpoints unavailable. No root checker or submission.",
+  "latest_verification_observation": "2026-12-06: original 47511497103 independently reconfirmed completed success, artifact 15931150139 sha256:753ff96d70dcdd6022d4513c035a0541ce8729e0d4c18bdc237b1f598e77dce6. Runs 47656772682,47672215101,47672459488 remained queued. Polynomial initial 47677274038 queued; final combined workflow pending dispatch. Public exact site open with 0 active agents; Brave originating browser required. W72 receipt URLs and solved-elsewhere endpoint inaccessible; historical exclusions preserved. No root checker or submission.",
   "four_crossing": {
     "proof": "research/math-fleet/workers/w163/affine/four-crossing/FOUR_CROSSING.md",
     "proof_commit": "66d206b7726c21487b8f1a3070575b472cb8bb07",
@@ -900,5 +900,51 @@
     "hosted_status": "queued",
     "lean_status": "Seven core helper candidates; local Lean absent; analytic main theorems not kernel-formalized; no root checker.",
     "prior_method": "Earlier affine README establishes individual flat rank. Joint rank follows from restriction surjectivity; standard second moment, Gaussian counts, greedy packing and union bound. No external originality claim."
+  },
+  "polynomial_lift": {
+    "proof": "research/math-fleet/workers/w163/affine/polynomial-lift/POLYNOMIAL_LIFT.md",
+    "proof_commit": "e8253c63e863cc9abc436fb4c7caf344404f65e0",
+    "clarification_commit": "a49c4891e800dc822e2b8e31f95bd57aa8b53e50",
+    "result": "For random old direction signs, every graph whose normalized switching representative has degree D≤(1−δ)d admits a compatible (d+1)-flat with probability 1−o(1) simultaneously even when graph chosen adaptively, already at m≥(1+ε)L(d)/d~(1+ε)4^d/(6d). Exact failure ≤2^M exp(−2^(2λ−A)/256) under stated degree budget. Proof uses recursive Boolean support, conditional Grassmannian overlap with one density loss, and monotone Janson.",
+    "audit_commit": "b6432c850abe29a93cc80279109db85981a4d579",
+    "audit_receipt": "9676a844f9d1ef826fe877b976b5a37827f8e07f",
+    "audit": {
+      "polynomials": 280,
+      "extensions": 1414,
+      "coefficientChecks": 28884,
+      "indicatorChecks": 24144,
+      "supportChecks": 1414,
+      "nonvacuousBudget": 420,
+      "spaceCounts": 130,
+      "overlapChecks": 20542,
+      "jansonRatioChecks": 298,
+      "liftTetrahedra": 89390,
+      "liftFlats": 252
+    },
+    "lean_candidate_commit": "37e5a91d59249d27990695d63747c212d838b28f",
+    "workflow_commit": "71a2e142d09daf212f7dc5ec509d2b662ab3867f",
+    "initial_hosted_run": 47677274038,
+    "lean_status": "Ten core candidate declarations including recursive Boolean support inequality, equal row and cut parity. Local Lean unavailable; hosted initial run queued, final combined workflow dispatch not observed yet. No root checker. Full analytic Janson and degree bridge not kernel-formalized.",
+    "prior_method": "Cohen–Tal low-degree polynomial constant subspaces (arXiv:1404.0654), standard Boolean minimum support, Janson, Gaussian incidence; no external novelty claim."
+  },
+  "dense_set_flats": {
+    "proof": "research/math-fleet/workers/w163/affine/polynomial-lift/DENSE_SET_FLATS.md",
+    "proof_commit": "aca1890680eaab2536d2e12f64e7a5d5ca849040",
+    "result": "Uniform over all S of density≥2^(-R) and both signs, some d-flat coset in S has all its old direction signs equal to b with probability ≥1−2^(2^m+1)exp(−2^(2λ−R2^d)/512). Consequently every adaptive lift with a switch-homogeneous set this dense, in particular minimum GF(2) switched adjacency rank ≤R, admits a compatible (d+1)-flat when m/4^d→∞ and R2^d≤(1−ε)m. No degree or sparsity assumption.",
+    "audit_commit": "3c9c5579387d5bb4e69959ccb244a5ae6704ce28",
+    "audit_receipt": "24e283a8237ebc79469a328838cd9d31e6b554af",
+    "audit": {
+      "sets": 319,
+      "cubeCounts": 941,
+      "degenerateCounts": 941,
+      "directionCounts": 941,
+      "nonvacuousDensity": 39,
+      "rankChecks": 180,
+      "rowClasses": 2130,
+      "signFlats": 288,
+      "liftTetrahedra": 272160
+    },
+    "lean_status": "Three cut/equal-row helper candidates in shared workflow; analytic cube/Janson theorem not kernel-formalized. No root checker.",
+    "prior_method": "Elementary Gowers cube lower bound by Jensen, standard rank and Janson inequality; no external novelty claim."
   }
 }
