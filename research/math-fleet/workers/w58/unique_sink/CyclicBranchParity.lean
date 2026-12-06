@@ -24,11 +24,13 @@ private theorem affine_matches (es : List Event) : List.Forall₂ Matches (es.ma
   | nil => exact .nil
   | cons e es ih =>
     refine .cons ⟨rfl, ?_⟩ ih
-    cases e.output <;> rfl
+    rcases e with ⟨w, b, f⟩
+    cases f <;> rfl
 
 private theorem affine_weights (es : List Event) :
     (es.map affineMove).map Move.weight = es.map Event.weight := by
-  rw [List.map_map] <;> rfl
+  rw [List.map_map]
+  rfl
 
 private theorem affine_difference (es : List Event) (x y : ℝ) :
     walk (es.map affineMove) x - walk (es.map affineMove) y =
@@ -41,7 +43,7 @@ private theorem affine_difference (es : List Event) (x y : ℝ) :
       if toggle (parity es) e.output then -(x-y) else x-y
     rw [ih]
     cases h₁ : e.output <;> cases parity es <;>
-      simp [affineMove, affineRule, Move.act, toggle, h₁] <;> ring
+      simp [affineMove, affineRule, Move.act, toggle, h₁]
 
 theorem finite_parity {es : List Event} {x : ℝ} (ht : FiniteTrace es x x)
     (hn : ¬ SignedSum (es.map Event.weight) 0) : parity es = true := by
@@ -81,7 +83,8 @@ theorem drift_signed (as : List FoldedDrift.Letter) :
     · change SignedSum (w :: _) (w + FoldedDrift.drift as)
       simpa only [add_comm] using SignedSum.plus w ih
     · change SignedSum (w :: _) (-w + FoldedDrift.drift as)
-      convert SignedSum.minus w ih using 1 <;> ring
+      convert SignedSum.minus w ih using 1
+      ring
 
 theorem drift_ne_zero (as : List FoldedDrift.Letter)
     (hn : ¬ SignedSum (as.map FoldedDrift.Letter.weight) 0) : FoldedDrift.drift as ≠ 0 := by

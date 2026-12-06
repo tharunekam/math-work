@@ -205,4 +205,42 @@ face configurations, shared axes and detours across different roots,
 and realization on the 1,024 distinct vertices of Q₁₀. There is no
 inference about existence of a global graph.
 
+
+### A stronger pointwise-identity control
+
+One can also retain all *integer neighbor counts at each individual star*
+before averaging. In a separate witness with the same six vertex types,
+each of 30 weighted atoms specifies its root type i and three lists of six
+nonnegative integers: the retained, omitted and empty-diagonal neighbor
+counts by type. Every atom separately satisfies its three degree counts,
+Ab=Bt, At=10+2b, both resulting parity conditions, and the required number
+of used missing axes going into S. An exhaustive constant-size assignment
+at the atom checks that its 10−d missing directions can be placed into
+the d retained detour-axis classes within the capacities d(neighbor)−1;
+for the two parts of its chosen complete bipartite link, the available
+class labels are disjoint. This checks a necessary grouping condition,
+not the existence of actual detour squares.
+
+The weighted endpoint counts of all three relations are symmetric. In
+contrast with the coarse marginal witness, the full identity
+\[
+                 \|Ab\|^2=10\|b\|^2+2b^{\mathsf T}Bb
+\]
+is checked exactly, on both sides equal to 1,261,707,632,640 in the
+chosen common integer scaling. The total weight is 801,478,848, of which
+541,900,800 belongs to S. The six populations, in the order of the table
+above, are (328260096,184829184,15264000,13547520,213059964,46518084).
+See the complete 30-atom table in the companion star checker.
+
+A genuine cube realization is still excluded for this particular witness.
+For u the indicator of the exterior type X6, Bu=0, so the operator
+identity would give ||Au||²=10||u||². The atom data instead give
+2,434,127,826 versus 2,130,599,640, a discrepancy of 303,528,186. Thus
+even these individually integral star assignments, the pointwise b- and
+degree-transport equations, and the full b-energy identity do not enforce
+the signed-square identity on an arbitrary vertex mark. Face consistency,
+component constraints, joint types of both diagonal pairs through each
+face and additional marked-operator identities remain outside this
+relaxation.
+
 A concrete partial consistency check is the axis-major six-cube mask `9737c86897c837689737c868677c7cccabbabaaa011c1ccc`. It has face counts 9, 104, 0, 127, 0 at totals zero through four, a root link K3,3 on the two consecutive triples of coordinate axes, and the required cyclic detours beyond each root empty edge. Its other corners do not obey ordinary saturation. This witness tests the local equality case alone.
