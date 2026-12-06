@@ -7,7 +7,8 @@ import {physicalWords} from '../census/physical_words.mjs';
 import {exactCap23} from './raw_split.mjs';
 import {matrixColumns} from './matrix_cover.mjs';
 
-function implicitMatrix(population,bank,capacity) {
+function implicitMatrix(population,bank,capacity,width=23) {
+  assert(width===20 || width===23);
   const limits=Array.from({length:46},(_,n)=>(1n<<BigInt(n))-1n);
   const lowerRules=Array.from({length:45},(_,j)=>{
     const rows=[];
@@ -25,8 +26,18 @@ function implicitMatrix(population,bank,capacity) {
     }
     const available=limits[j+1]&~bans;
     let room;
-    if(j<23)room=capacity[Number(available)];
-    else{const n=j+1-23;room=capacity[Number(available&limits[n])]+capacity[Number(available>>BigInt(n))];}
+    if(width===23){
+      if(j<23)room=capacity[Number(available)];
+      else{const n=j+1-23;room=capacity[Number(available&limits[n])]+capacity[Number(available>>BigInt(n))];}
+    }else{
+      function partition(start,len) {
+        if(!len)return 0;
+        const take=Math.min(20,len);
+        return capacity[Number((available>>BigInt(start))&limits[take])]+partition(start+take,len-take);
+      }
+      room=partition(0,j+1);
+      if(j>=20){const rem=(j+1)%20||20;room=Math.min(room,capacity[Number(available&limits[rem])]+partition(rem,j+1-rem));}
+    }
     if(room<need){closedRank++;histogram[44-j][1]++;return;}
     const bit=1n<<BigInt(j);
     search(j-1,mask,occupied,bans,need,candidates);
