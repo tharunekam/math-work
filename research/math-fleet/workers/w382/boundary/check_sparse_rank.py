@@ -25,6 +25,15 @@ def joined(items, operator):
     return f"({joined(items[:mid], operator)} {operator} {joined(items[mid:], operator)})"
 
 
+def joined_checks(items):
+    if not items:
+        return "rfl"
+    if len(items) == 1:
+        return items[0]
+    mid = len(items)//2
+    return f"(append_checks {joined_checks(items[:mid])} {joined_checks(items[mid:])})"
+
+
 def inputs():
     plan = json.loads((HERE / "rank22.json").read_bytes())
     table = bytes.fromhex((HERE / "rank22.hex").read_text())
@@ -63,6 +72,8 @@ def prepare(compile_source, plan, table):
               "    (left : accepted (mask s 0 45) = true)",
               "    (right : accepted (mask (reversed s) 0 45) = true) : False :=",
               "  Rank.exclude inside closed free left right"]
+    lines += ["theorem append_checks {a b : List Nat} (l : a.all accepted = true) (r : b.all accepted = true) :",
+              "    (a ++ b).all accepted = true := by rw [List.all_append, l, r]"]
     compile_source("Rank22Parameters", ["SparseBoundaryRank"], lines)
 
 
@@ -77,11 +88,7 @@ def check_key(key, words, compile_source):
                   f"theorem {label}_ok : {label}.all accepted = true := by decide +kernel"]
     lines += ["def words : List Nat := " + (joined(blocks, "++") if blocks else "[]"),
               "theorem checked : words.all accepted = true := by"]
-    if blocks:
-        lines += ["  unfold words", "  simp only [List.all_append, " +
-                  ", ".join(b+"_ok" for b in blocks) + ", Bool.and_self]"]
-    else:
-        lines += ["  rfl"]
+    lines.append("  exact " + joined_checks([b+"_ok" for b in blocks]))
     lines += [f"end Key{key:04}"]
     compile_source(name, ["Rank22Parameters"], lines)
     return name
@@ -139,8 +146,7 @@ def run(args):
         labels = [f"Range{i:02}" for i in range(8)]
         root = "Rank22All"
         lines = ["def words : List Nat := "+joined([x+".words" for x in labels], "++"),
-                 "theorem checked : words.all accepted = true := by", "  unfold words",
-                 "  simp only [List.all_append, "+", ".join(x+".checked" for x in labels)+", Bool.and_self]",
+                 "theorem checked : words.all accepted = true := " + joined_checks([x+".checked" for x in labels]),
                  "theorem no_matching_ends {s : Nat → Bool} (free : Free s 90)",
                  "    (left : mask s 0 45 ∈ words) (right : mask (reversed s) 0 45 ∈ words) : False :=",
                  "  no_pair free (List.all_eq_true.mp checked _ left) (List.all_eq_true.mp checked _ right)"]
@@ -164,8 +170,7 @@ def run(args):
         names = list(pool.map(lambda k: check_key(k, buckets[k], compile_source), keys))
     parts = [f"Key{i:04}.words" for i in keys]
     lines = ["namespace "+label, "def words : List Nat := "+joined(parts, "++"),
-             "theorem checked : words.all accepted = true := by", "  unfold words",
-             "  simp only [List.all_append, "+", ".join(f"Key{k:04}.checked" for k in keys)+", Bool.and_self]",
+             "theorem checked : words.all accepted = true := " + joined_checks([f"Key{k:04}.checked" for k in keys]),
              "theorem no_matching_ends {s : Nat → Bool} (free : Free s 90)",
              "    (left : mask s 0 45 ∈ words) (right : mask (reversed s) 0 45 ∈ words) : False :=",
              "  no_pair free (List.all_eq_true.mp checked _ left) (List.all_eq_true.mp checked _ right)",

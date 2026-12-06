@@ -14,6 +14,17 @@ theorem cardinal {tail m b : Nat} (bound : count m.testBit 0 22 ≤ b) : Bounded
   intro u _ _ included
   exact Nat.le_trans (MaskCapacity.count_le_on 0 22 (fun i _ hi => included i (by omega))) bound
 
+private theorem still_supported {u : Nat → Bool} {m i : Nat}
+    (off : u i = false) (included : ∀ j < 22, u j = true → m.testBit j = true) :
+    ∀ j < 22, u j = true → (m ^^^ 2^i).testBit j = true := by
+  intro j inside on
+  have distinct : i ≠ j := by
+    intro same
+    subst j
+    exact Bool.noConfusion (off.symm.trans on)
+  rw [Nat.testBit_xor, Nat.testBit_two_pow_of_ne distinct, included j inside on] <;> decide
+
+set_option maxHeartbeats 1400000 in
 theorem progression {tail m b a d : Nat} (positive : 0 < d) (room : a+3*d < 45)
     (s0 : Reason tail m b a) (s1 : Reason tail m b (a+d))
     (s2 : Reason tail m b (a+2*d)) (s3 : Reason tail m b (a+3*d)) : Bounded tail m b := by
@@ -26,18 +37,7 @@ theorem progression {tail m b a d : Nat} (positive : 0 < d) (room : a+3*d < 45)
     · have child : Bounded tail (m ^^^ 2^i) b := by simpa only [Reason,if_pos before] using why
       cases h : u i with
       | true => rfl
-      | false =>
-        exfalso
-        apply many
-        apply child u free origin
-        intro j hc on
-        have ne : i ≠ j := by
-          intro eq
-          subst j
-          rw [h] at on
-          contradiction
-        rw [Nat.testBit_xor,Nat.testBit_two_pow_of_ne ne,included j hc on]
-        decide
+      | false => exact False.elim (many (child u free origin (still_supported h included)))
     · have bit : tail.testBit (i-22) = true := by simpa only [Reason,if_neg before] using why
       have actual := mask_testBit (fun j => u (22+j)) 0 23 (i-22) (by omega)
       rw [origin] at actual
