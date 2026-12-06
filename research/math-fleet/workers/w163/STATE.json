@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Investigate genuinely high-degree switched graphs and partial suppression beyond diagonal 3+3; bounded switched graph degree is now obstructed even without affine-edge assumption. Check pinned helper CI; full root unresolved.",
+  "next_work": "Focus on high intrinsic associator degree (not raw graph degree) or partial suppression; Cayley gauge cannot improve compatible splits. Explore structural constraints of associator under full suppression or a dimension-raising recurrence. Check hosted correction and new helper receipts.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -134,7 +134,10 @@
       "run": 47578929152,
       "job": 145858666540,
       "error": "MinimalOddCircuit.lean:29 change target parsed as selectedParity ^^ decide (complementParity = totalParity) = true; two dependent declarations sorryAx. Four other declarations passed original job, but translatedAnchorPath grouping also repaired."
-    }
+    },
+    "repair_commit": "2b9e29606847814ace3e0e4aa188983cb22383d6",
+    "repair_run": 47610208391,
+    "repair_status": "queued"
   },
   "historical_priority": "Preserve W99 H1–H4 solved-elsewhere exclusions 1426878, 1427141, 1427223, 1427281 and prior H1 signed 36645; no new claims. W72 receipts 36121 and 36124 are unrelated; both were inaccessible on 2026-12-06. No change to W120.",
   "periodic_mixed_grid": {
@@ -392,5 +395,22 @@
     "proof_commit": "cf5533765eabc1058423e8111a6ab46740ce18c5",
     "hosted_run": 47610096837,
     "hosted_status": "queued"
+  },
+  "intrinsic_graph_degree": {
+    "proof": "research/math-fleet/workers/w163/affine/intrinsic-graph-degree/INTRINSIC_GRAPH_DEGREE.md",
+    "result": "Cayley gauge preserves all mixed splits. Minimum normalized switched degree modulo Cayley gauge equals degree of associator C; canonical representative removes distinguished disjoint coefficients. Cubic C implies m≤L²+3L under all-anchor suppression and old compatible k-cap, independent of arbitrarily high-degree Cayley terms.",
+    "audit": {
+      "graphs": 86,
+      "tripleDefects": 2321664,
+      "highDegreeReduced": 50,
+      "pureCayley": 36,
+      "cubicGraphs": 36,
+      "cubicExtensions": 2160,
+      "cubicDirectTriples": 619864,
+      "cubicStrictBudget": 15,
+      "gridEdgeGaugeChecks": 20640
+    },
+    "lean_status": "Eight core candidate declarations; local Lean unavailable; pinned verification queued; full root remains unresolved.",
+    "prior_method": "Elementary splitting of binary vector space extensions; Boolean support/zero counting as in prior worker note."
   }
 }
