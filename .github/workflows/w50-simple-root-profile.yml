@@ -35,13 +35,15 @@ jobs:
           packet="$PWD/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/"
           git -C evidence rev-parse HEAD | tee results/worker-head.txt
           git -C formal rev-parse HEAD | tee results/formal-head.txt
-          for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile IntegralProfileBridge ClearedProfileRealization; do
+          for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile IntegralProfileBridge ClearedProfileRealization ProfilePresentationTransport; do
             sha256sum "$packet/incidence/$m.lean" | tee -a results/source-sha256.txt
             cp "$packet/incidence/$m.lean" formal/
           done
           sha256sum "$packet/checks/replay_cleared_profile.py" | tee -a results/source-sha256.txt
           python -m pip install sympy==1.14.0
           python "$packet/checks/replay_cleared_profile.py" | tee results/replay.json
+          sha256sum "$packet/checks/replay_profile_transport.js" | tee -a results/source-sha256.txt
+          node "$packet/checks/replay_profile_transport.js" | tee results/transport-replay.json
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version | tee ../results/lean-version.txt
@@ -49,7 +51,7 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
           failed=0
-          for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile IntegralProfileBridge ClearedProfileRealization; do
+          for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile IntegralProfileBridge ClearedProfileRealization ProfilePresentationTransport; do
             if lean -j1 -o "$m.olean" "$m.lean" 2>&1 | tee "../results/$m.log"; then
               python "$packet/checks/audit_lean_log.py" "$m.lean" "../results/$m.log" || failed=1
               expected=$(grep -c '^#print axioms ' "$m.lean")
@@ -59,8 +61,8 @@ jobs:
               failed=1
             fi
           done
-          if [ -f ClearedProfileRealization.olean ]; then
-            printf 'import IntegralProfileBridge\nimport ClearedProfileRealization\n#check Erdos132.IntegralProfileBridge.lift_profile\n#print axioms Erdos132.IntegralProfileBridge.lift_profile\n#check Erdos132.ClearedProfileRealization.realize_multivariate\n#print axioms Erdos132.ClearedProfileRealization.realize_multivariate\n' > ProfileReimport.lean
+          if [ -f ProfilePresentationTransport.olean ]; then
+            printf 'import ProfilePresentationTransport\n#check Erdos132.ProfilePresentationTransport.realize_from_fraction_extension\n#print axioms Erdos132.ProfilePresentationTransport.realize_from_fraction_extension\n#check Erdos132.IntegralProfileBridge.lift_profile\n#print axioms Erdos132.IntegralProfileBridge.lift_profile\n#check Erdos132.ClearedProfileRealization.realize_multivariate\n#print axioms Erdos132.ClearedProfileRealization.realize_multivariate\n' > ProfileReimport.lean
             lean -j1 ProfileReimport.lean 2>&1 | tee ../results/reimport.log
             python "$packet/checks/audit_lean_log.py" ClearedProfileRealization.lean ../results/reimport.log
           fi
