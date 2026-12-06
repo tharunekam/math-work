@@ -11,7 +11,7 @@ theorem weighted_support_deficit {ι : Type*} (W : Finset ι)
       ∑ w ∈ W, max 0 (p-(k-r w+b w)) := by
   have hid : (∑ w ∈ W, (p-(k-r w+b w))) =
       (p-k)*(W.card : ℤ) + (∑ w ∈ W, r w) - (∑ w ∈ W, b w) := by
-    simp [Finset.sum_sub_distrib, Finset.sum_add_distrib] <;> ring
+    simp [Finset.sum_sub_distrib, Finset.sum_add_distrib]; ring
   have hmul : (p-k)*(W.card : ℤ) = -((k-p)*(W.card : ℤ)) := by ring
   calc
     _ ≤ ∑ w ∈ W, (p-(k-r w+b w)) := by rw [hid, hmul]; omega
