@@ -25,9 +25,22 @@ def git_api():
 def main():
     prior=json.loads((ARCH/'intake-123-at-23134bd9.json').read_text(encoding='utf8'))
     signed=json.loads((ARCH/'signed-intake-65-at-23134bd9.json').read_text(encoding='utf8'))
-    manifest={r['path']:r for r in prior['files']}
+    baseline={r['path']:r for r in prior['files']}
+    live_root=ROOT/'live-intake'
+    ready_file='verification/oma-publication/ready.json'
+    ready=json.loads((live_root/ready_file).read_text(encoding='utf8'))
+    manifest={}
+    for item in ready['files']:
+        path=item['path']
+        assert path not in manifest and re.fullmatch('[0-9a-f]{40}',item['blob'])
+        assert re.fullmatch('[0-9a-f]{64}',item['sha256'])
+        older=baseline.get(path,{})
+        manifest[path]={'source_blob':item['blob'],'source_sha256':item['sha256'],
+                        'canonical_blob':older.get('canonical_blob'),'earliest_signed':older.get('earliest_signed')}
+    ready_head=subprocess.check_output(['git','-C',str(live_root),'rev-parse','HEAD'],text=True).strip()
+    ready_blob=subprocess.check_output(['git','-C',str(live_root),'rev-parse','HEAD:'+ready_file],text=True).strip()
     submissions={r['seq']:r for batch in signed['public_submissions'].values() for r in batch['receipts']}
-    assert len(manifest)==123 and len(submissions)==67
+    assert len(baseline)==123 and len(submissions)==67 and manifest
     prs=json.loads((HERE/'open-contributor-prs.json').read_text(encoding='utf8'))
     assert len(prs)==27 and all(p['state']=='open' and p['changed']==len(p['paths']) for p in prs)
     cli,fetch,fill=git_api()
@@ -62,7 +75,7 @@ def main():
     changed=[]
     for path,row in manifest.items():
         actual=official.get(path)
-        if row['canonical_blob']!=actual:
+        if (path in baseline and row['canonical_blob']!=actual) or (path not in baseline and actual is not None):
             changed.append({'path':path,'source':row['source_blob'],'before':row['canonical_blob'],'now':actual,
                             'landed_exact':actual==row['source_blob'],'earliest_signed':row['earliest_signed']})
     signed_out=[]
@@ -88,7 +101,11 @@ def main():
             raw=cli('git','-C',str(repo),'cat-file','blob',official[p]);value=hashlib.sha256(raw).hexdigest()
             assert value==expected
             actual_hashes[p]=value
-    record={'as_of':dt.datetime.now(dt.timezone.utc).isoformat(),'canonical':revision,'previous_canonical':prior['canonical'],
+    new_intake=[{'path':p,'source':manifest[p]['source_blob'],'source_sha256':manifest[p]['source_sha256'],
+                 'canonical':official.get(p),'landed_exact':official.get(p)==manifest[p]['source_blob']}
+                for p in sorted(set(manifest)-set(baseline))]
+    record={'ready_head':ready_head,'ready_blob':ready_blob,'new_intake':new_intake,
+            'no_longer_in_ready_manifest':sorted(set(baseline)-set(manifest)),'as_of':dt.datetime.now(dt.timezone.utc).isoformat(),'canonical':revision,'previous_canonical':prior['canonical'],
             'owner_released_files':len(manifest),'new_manifest_changes':changed,'authenticated_rows':signed_out,
             'signed_changes_count':len([r for r in signed_out if r['landed_exact']]),'real_blob_sha256':actual_hashes,
             'exact_open_pr_heads':pr_out,'current_manifest':{p:official.get(p) for p in sorted(manifest)}}

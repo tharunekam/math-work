@@ -30,6 +30,13 @@ jobs:
           path: baseline
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w245/publication
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          path: live-intake
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/oma-publication/ready.json
       - name: Read exact Git identities and independently hash physical landings
         run: python -I -u "evidence/research/math-fleet/workers/w47/publication/landings/audit.py"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -3,6 +3,7 @@ import datetime
 import json
 from pathlib import Path
 import re
+import subprocess
 import time
 import urllib.parse
 import urllib.request
@@ -34,11 +35,15 @@ def run():
     prior = json.loads((SOURCE/'signed-intake-65-at-23134bd9.json').read_text())
     old = prior['public_submissions']
     prior_paths = {row['path'] for body in old.values() for row in body['receipts']}
-    manifest = json.loads((SOURCE/'intake-123-at-23134bd9.json').read_text())
+    ready_file='verification/oma-publication/ready.json'
+    live_root=ROOT/'live-intake'
+    manifest=json.loads((live_root/ready_file).read_text(encoding='utf8'))
+    ready_head=subprocess.check_output(['git','-C',str(live_root),'rev-parse','HEAD'],text=True).strip()
+    ready_blob=subprocess.check_output(['git','-C',str(live_root),'rev-parse','HEAD:'+ready_file],text=True).strip()
     five = list(json.loads(W116.read_text())['files'])
     paths = [FOCUS,*five,*sorted(({x['path'] for x in manifest['files']} | prior_paths) - {FOCUS,*five})]
     assert len(set(paths)) == len(paths)
-    output = {'read_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'focus':FOCUS,'queries':[],'submissions':{}}
+    output = {'ready_head':ready_head,'ready_blob':ready_blob,'ready_files':len(manifest['files']),'read_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'focus':FOCUS,'queries':[],'submissions':{}}
     receipts = ROOT/'fleet-signed-live.json'
     def checkpoint():
         receipts.write_text(json.dumps(output,indent=2)+'\n',encoding='utf8')

@@ -24,6 +24,13 @@ jobs:
           path: record
           persist-credentials: false
           sparse-checkout: verification/oma-publication/reconciliation/2026-12-05
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          path: live-intake
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/oma-publication/ready.json
       - name: Read the current public receipt and priority records
         run: python3 -I -u research/math-fleet/workers/w47/publication/landings/live-site.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
