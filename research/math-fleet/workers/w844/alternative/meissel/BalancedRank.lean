@@ -90,6 +90,82 @@ theorem sample_queries :
     sampleTree.read 0 18 = 0 ∧ sampleTree.read 16 18 = 10 ∧ sampleTree.read 6 0 = 0 := by
   decide +kernel
 
+def labels (cap size : ℕ) : List ℕ :=
+  (List.range size).map (fun i => label cap (i+1))
+
+theorem take_labels (cap n size : ℕ) :
+    (labels cap size).take n = labels cap (min n size) := by
+  unfold labels
+  rw [← List.map_take, List.take_range]
+
+theorem below_append_one (p v : ℕ) (xs : List ℕ) :
+    below p (xs ++ [v]) = below p xs + if v < p then 1 else 0 := by
+  by_cases h : v < p <;> simp [below, lower, h]
+
+theorem label_balance (cap p n : ℕ) :
+    ((Finset.Icc 1 n).filter (fun u => p < label cap u)).card +
+        below (p+1) (labels cap n) = n := by
+  induction n with
+  | zero => simp [labels, below, lower]
+  | succ n ih =>
+    have interval : Finset.Icc 1 (n+1) = insert (n+1) (Finset.Icc 1 n) := by
+      ext u
+      simp only [Finset.mem_Icc, Finset.mem_insert]
+      omega
+    have absent : n+1 ∉ (Finset.Icc 1 n).filter (fun u => p < label cap u) := by
+      simp [Finset.mem_filter]
+    have next : labels cap (n+1) = labels cap n ++ [label cap (n+1)] := by
+      simp [labels, List.range_succ]
+    rw [interval, Finset.filter_insert, next, below_append_one]
+    by_cases h : p < label cap (n+1)
+    · have hi : ¬ label cap (n+1) < p+1 := by omega
+      simp only [h, if_true, hi, if_false, Finset.card_insert_of_notMem absent]
+      omega
+    · have hi : label cap (n+1) < p+1 := by omega
+      simp only [h, if_false, hi, if_true]
+      omega
+
+theorem label_span (cap height size : ℕ) (bound : cap+1 < 2^height) :
+    ∀ v ∈ labels cap size, 0 ≤ v ∧ v < 0 + 2^height := by
+  intro v hv
+  obtain ⟨i, _, rfl⟩ := List.mem_map.mp hv
+  refine ⟨Nat.zero_le _, ?_⟩
+  simp only [label, Nat.zero_add]
+  split
+  · exact bound
+  · exact (min_le_left _ _).trans_lt bound
+
+def dictionary (cap height size : ℕ) (bound : cap+1 < 2^height) : Rank (labels cap size) :=
+  build height 0 (labels cap size) (label_span cap height size bound)
+
+theorem rough_query {cap height size p n : ℕ} (bound : cap+1 < 2^height)
+    (covered : n ≤ size) (threshold : p ≤ cap) :
+    ((Finset.Icc 1 n).filter (fun u => ∀ q ∈ Nat.primesLE p, ¬ q ∣ u)).card =
+      n - (dictionary cap height size bound).read (p+1) n := by
+  rw [rough_card threshold, (dictionary cap height size bound).correct, take_labels, min_eq_left covered]
+  have h := label_balance cap p n
+  omega
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 0
+private def dict2048 := dictionary 43 6 2048 (by decide)
+
+theorem three_ranges :
+    ((Finset.Icc 1 127).filter (fun u => ∀ q ∈ Nat.primesLE 13, ¬ q ∣ u)).card = 26 ∧
+    ((Finset.Icc 1 509).filter (fun u => ∀ q ∈ Nat.primesLE 23, ¬ q ∣ u)).card = 89 ∧
+    ((Finset.Icc 1 2048).filter (fun u => ∀ q ∈ Nat.primesLE 43, ¬ q ∣ u)).card = 296 := by
+  have run : 127 - dict2048.read 14 127 = 26 ∧ 509 - dict2048.read 24 509 = 89 ∧
+      2048 - dict2048.read 44 2048 = 296 := by decide +kernel
+  simpa only [rough_query (cap := 43) (height := 6) (size := 2048)
+      (by decide) (by decide : 127 ≤ 2048) (by decide : 13 ≤ 43),
+    rough_query (cap := 43) (height := 6) (size := 2048)
+      (by decide) (by decide : 509 ≤ 2048) (by decide : 23 ≤ 43),
+    rough_query (cap := 43) (height := 6) (size := 2048)
+      (by decide) (by decide : 2048 ≤ 2048) (by decide : 43 ≤ 43)] using run
+
+#print axioms label_balance
+#print axioms rough_query
+#print axioms three_ranges
 #print axioms cumulative_spec
 #print axioms prefix_spec
 #print axioms rank_spec

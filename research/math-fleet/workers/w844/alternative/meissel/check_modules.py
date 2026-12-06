@@ -25,7 +25,7 @@ TARGETS = {
     "SignedStages": ["W844.SignedStages." + name for name in
                      ("sift_step", "expand", "collect_correct", "differences_sift", "exact_count", "cached_correct", "concrete512", "concrete4096")],
     "BalancedRank": ["W844.BalancedRank." + name for name in
-                     ("cumulative_spec", "prefix_spec", "rank_spec", "sample_queries")],
+                     ("cumulative_spec", "prefix_spec", "rank_spec", "sample_queries", "label_balance", "rough_query", "three_ranges")],
     "SegmentDonor": [],
     "SegmentedRank": ["W844.SegmentedRank." + name for name in
                       ("roughRank", "endpoint1_bounded_leaf", "endpoint2_bounded_leaf")],
