@@ -82,6 +82,16 @@ def inspect(entry):
         audited=json.loads(review.read_bytes())
         assert audited["source_commit"]==sha and audited["run"]==run and audited["job"]==job
         assert all(module["passed"]==audited["modules"][name]["passed"] for name,module in receipt["files"].items())
+    if "expect" in entry:
+        expected=entry["expect"]
+        observed={name:{"passed":m["passed"],"reports":m["declarations"],"exit":m["exit"]}
+                  for name,m in audited["modules"].items()}
+        assert record["conclusion"]==expected["conclusion"], (run,record["conclusion"])
+        if observed!=expected["modules"]:
+            changed=sorted(name for name in set(observed)|set(expected["modules"])
+                if observed.get(name)!=expected["modules"].get(name))
+            raise ValueError(("original ZIP differs from original job output",run,changed))
+        print("ORIGINAL_JOB_EQ_ZIP",run,len(observed),flush=True)
     objects={v.name:oid(v.read_bytes()) for v in (zipped,review,report)}
     print("ORIGINAL_CHECK",json.dumps({"run":run,"job":job,"source":sha,"status":record["conclusion"],
           "passed":audited["passed"],"clean_modules":sum(m["passed"] for m in audited["modules"].values()),
