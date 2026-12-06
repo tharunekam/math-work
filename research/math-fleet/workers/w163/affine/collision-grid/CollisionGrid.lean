@@ -7,7 +7,8 @@ theorem forceContrast (p q r a b g : Bool)
     (h₁ : g = ((p ^^ r) ^^ a))
     (h₂ : g = ((r ^^ q) ^^ b)) :
     (p ^^ q) = (a ^^ b) := by
-  cases p <;> cases q <;> cases r <;> cases a <;> cases b <;> cases g <;> simp_all
+  revert h₁ h₂
+  cases p <;> cases q <;> cases r <;> cases a <;> cases b <;> cases g <;> decide
 
 set_option maxHeartbeats 4000000 in
 theorem triangleContrast (a b c d e f : Bool)
@@ -45,7 +46,9 @@ theorem descendedEdges (p₀ p₁ q₀ q₁ a b d₀ d₁ : Bool)
     (h : (a ^^ b) = (d₀ ^^ d₁)) :
     ((p₀ ^^ p₁) ^^ a) = ((q₀ ^^ q₁) ^^ b) := by
   rw [← h₀, ← h₁] at h
-  cases p₀ <;> cases p₁ <;> cases q₀ <;> cases q₁ <;> cases a <;> cases b <;> simp_all
+  clear h₀ h₁ d₀ d₁
+  revert h
+  cases p₀ <;> cases p₁ <;> cases q₀ <;> cases q₁ <;> cases a <;> cases b <;> decide
 
 -- Abstract occurrence descent, covering both orientations.
 theorem labelDescends {P S E : Type} (sigma : P → S)
