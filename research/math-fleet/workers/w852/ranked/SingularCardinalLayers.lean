@@ -16,7 +16,7 @@ theorem cofinal_cardinal_layers (c : Cardinal.{u}) :
       ∀ t < c, ∃ i, t ≤ d i := by
   obtain ⟨f, hf⟩ := Ordinal.exists_isFundamentalSeq (o := c.ord) rfl
   let d (i : c.ord.cof.ord.ToType) := (f i.toOrd).val.card
-  refine ⟨d, fun i => Ordinal.lt_ord.mp (f i.toOrd).property, ?_⟩
+  refine ⟨d, fun i => Cardinal.lt_ord.mp (f i.toOrd).property, ?_⟩
   intro t ht
   let a : Set.Iio c.ord := ⟨t.ord, Cardinal.ord_lt_ord.mpr ht⟩
   obtain ⟨_, ⟨j, rfl⟩, h⟩ := hf.isCofinal_range a

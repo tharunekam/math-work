@@ -18,7 +18,8 @@ groups = {
     "core": ["Ray", "FiniteNeighbors", "TransfiniteSelection", "IndependentSchedule"],
     "ordinal": ["InitialOrdinal"],
     "reservoir": ["RayReservoir", "ReservoirChoice", "PlaneStep", "PlaneRound", "PlaneLimit", "RankTree", "RankedRequests", "RankedSweep", "RankedLimit", "RegularCliqueSelection", "SingularCardinalLayers", "CofinalRequests", "TreeRequests", "MappedTree", "FinitePowers"],
-    "square": ["OrdinalCopyTransport", "OmegaSquared", "FinitePowerOrdinal", "OmegaToOmega", "OrdinalModels", "OrdinalProductModel", "CountableOrdinalPowers", "FiniteOrdinalPlan", "CountableLimitOrdinals"],
+    "cardinal_core": ["Ray", "RegularCliqueSelection", "SingularCardinalLayers", "CofinalPowers"],
+    "square": ["CofinalPowers", "OrdinalCopyTransport", "OmegaSquared", "FinitePowerOrdinal", "OmegaToOmega", "OrdinalModels", "OrdinalProductModel", "CountableOrdinalPowers", "FiniteOrdinalPlan", "CountableLimitOrdinals"],
     "finite": ["HomogeneousPairs", "LexColumns", "FiniteRayColumns", "FiniteOmegaOrdinal", "RegularStrip", "RegularOrdinalStrips"],
     "blocks": ["LocallyFiniteColumns", "OrdinalBlocks", "ThinGoodColumns"],
 }
