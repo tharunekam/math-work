@@ -50,7 +50,7 @@ private theorem decode_spec (d y : Nat) (k : Nat) :
         cases a : (burst d q).testBit k <;> cases b : (burst d (2^k+q)).testBit k <;>
           cases c : y.testBit k <;> simp_all
 
-private theorem same_mod (a b k : Nat) :
+theorem same_mod (a b k : Nat) :
     a%2^k=b%2^k ↔ ∀ i, i<k → a.testBit i=b.testBit i := by
   constructor
   · intro eq i inside
@@ -103,6 +103,7 @@ theorem unique_input (d y k : Nat) : ∃ q : Nat,
   have eq := (residue_iff d a q k).mp (ha'.trans out.symm)
   rwa [Nat.mod_eq_of_lt ha.1,Nat.mod_eq_of_lt spec.1] at eq
 
+#print axioms same_mod
 #print axioms residue_iff
 #print axioms unique_input
 end W51.ForcedRunInverse
