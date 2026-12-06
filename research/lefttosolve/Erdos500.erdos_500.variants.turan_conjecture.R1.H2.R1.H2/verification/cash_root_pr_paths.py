@@ -1,4 +1,4 @@
-"""Screen two exact root proof files at immutable upstream PR heads in one bounded walk."""
+"""Screen the prize roots and ordinary-support proof files at immutable upstream PR heads in one bounded walk."""
 import argparse
 from datetime import datetime, timedelta, timezone
 import gzip
@@ -14,6 +14,9 @@ HEAD = "5340cab5edcc7912b0e2605c426536adf7966d24"
 BASE = "2f2c4a5502cbd25aada872017c5c5df2e709dc1a"
 BLOB = "f0a656fca1fac385d3a55379097b06f532c0a804"
 FILES = {"hodge": "proofs/wp-hodge-conjecture.lean",
+         "hodgeOrdinary": "proofs/wp-hodge-conjecture.R2.H2.lean",
+         "hodgeSurface": "proofs/wp-hodge-conjecture.R2.H2.R1.H1.lean",
+         "hodgeHigher": "proofs/wp-hodge-conjecture.R2.H2.R1.H2.lean",
          "yangMills": "proofs/wpc-yang-mills-existence-and-mass-gap.lean"}
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 
@@ -133,7 +136,7 @@ class Reader:
         return self.wire.query(doc, {**variables, **FILES})
 
     def with_heads(self, nodes):
-        """Resolve both paths on each roster head, preserving each completed group."""
+        """Resolve all requested paths on each roster head, preserving each completed group."""
         for start in range(0, len(nodes), 20):
             group = nodes[start:start + 20]
             heads = list(dict.fromkeys(pr["headRefOid"] for pr in group))
@@ -156,8 +159,8 @@ class Reader:
         ys = entries(good, HEAD, {a: self.one.PROOF for a in FILES})
         ns = entries(bad, BASE, FILES)
         require(all(v == expected for v in ys.values()) and all(v is None for v in ns.values()),
-                "both positive aliases and both pinned cash-path negatives must pass")
-        return {"original": {"fork": fork, "parent": parent}, "both_positive_fork": good,
+                "all positive and negative path controls must pass")
+        return {"original": {"fork": fork, "parent": parent}, "all_positive_fork": good,
                 "cash_paths_absent_at_pinned_parent": bad}
 
 
@@ -267,26 +270,26 @@ def census(r, dest, budget, max_pages=1800):
     rows = [visited[k] for k in sorted(visited)]
     raw = b"".join((json.dumps(v, separators=(",", ":")) + "\n").encode() for v in rows)
     (dest / "versions.jsonl.gz").write_bytes(gzip.compress(raw, compresslevel=6, mtime=0))
-    hits = [{"kind": "exact_root_proof_path", "path": FILES[a], "entry": e,
+    hits = [{"kind": "exact_proof_path", "path": FILES[a], "entry": e,
              **{k: row[k] for k in ("number", "base_ref", "base", "head", "state_observed")}}
             for row in rows for a, e in row["entries"].items() if e is not None]
-    result = {"schema": 1, "shared_scanner_git_blob": SHARED, "targets": FILES,
+    result = {"schema": 2, "shared_scanner_git_blob": SHARED, "targets": FILES,
               "started": start, "finished": utc(), "recent_merged_since": recent,
               "controls": controls, "phases": phases, "partial_error": fatal,
               "scan_complete": bool(controls) and fatal is None and not gaps and len(phases) == 4
                                and all(p["finished"] for p in phases.values()),
-              "versions_with_both_paths": len(visited), "rows_sha256": hashlib.sha256(raw).hexdigest(),
+              "versions_with_all_paths": len(visited), "rows_sha256": hashlib.sha256(raw).hexdigest(),
               "hits": hits, "unresolved_versions": [gaps[k] for k in sorted(gaps)],
               "scope": "Observed open and recent merged PR head trees across all titles and base branches. "
-                       "Only the two exact proof paths are queried. An entry can be inherited or nonregular; "
+                       "Only the listed exact proof paths are queried. An entry can be inherited or nonregular; "
                        "verify its mode and changed files before attributing a proof. Reductions and deletions "
                        "are not audited. Pagination and tail sweeps do not create an atomic GitHub snapshot."}
     (dest / "report.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    print("CASH_ROOT_PR_PATHS_V1 " + json.dumps({k: result[k] for k in (
-        "scan_complete", "versions_with_both_paths", "rows_sha256", "partial_error", "phases")}
+    print("CASH_ROOT_PR_PATHS_V2 " + json.dumps({k: result[k] for k in (
+        "scan_complete", "versions_with_all_paths", "rows_sha256", "partial_error", "phases")}
         | {"hits": len(hits), "unresolved": len(gaps)}), flush=True)
     for hit in hits[:30]:
-        print("CASH_ROOT_PATH_HIT_V1 " + json.dumps(hit, separators=(",", ":")), flush=True)
+        print("CASH_ROOT_PATH_HIT_V2 " + json.dumps(hit, separators=(",", ":")), flush=True)
     return result
 
 

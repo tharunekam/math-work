@@ -1,4 +1,4 @@
-name: Inspect Hodge and Yang-Mills root proofs in upstream PR heads
+name: Inspect prize roots and Hodge ordinary support in upstream PR heads
 'on':
   push:
     branches: ['research/math-fleet/w390']
@@ -11,7 +11,7 @@ permissions:
   pull-requests: read
 concurrency:
   group: w390-cash-root-immutable-pr-heads
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   inspect:
     runs-on: ubuntu-22.04
@@ -28,7 +28,7 @@ jobs:
             /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/check_pr_head_paths.py
             /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/cash_root_pr_paths.py
             /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/check_cash_root_pr_paths.py
-      - name: Verify source identities and reproduce one-path and two-path error handling
+      - name: Verify source identities and reproduce single-path and multi-path error handling
         shell: bash
         run: |
           set -euo pipefail
@@ -40,11 +40,11 @@ jobs:
           done | tee results/source-blobs.txt
           test "$(git hash-object "$SOURCE/pr_head_paths.py")" = 6c5581274b616b0f85610ffb1176ed9c9d9ae045
           test "$(git hash-object "$SOURCE/check_pr_head_paths.py")" = d051bccf6acde0690b4493dc38e9e3940fd2dbbf
-          test "$(git hash-object "$SOURCE/cash_root_pr_paths.py")" = 1a41339dfd1cf1a07447b47a20842b208abfb950
-          test "$(git hash-object "$SOURCE/check_cash_root_pr_paths.py")" = e481873a6cf05f96f13385bcac369586bf3778a2
+          test "$(git hash-object "$SOURCE/cash_root_pr_paths.py")" = 0667902e14139ed1881afbdc8cef5ef45a84a8e8
+          test "$(git hash-object "$SOURCE/check_cash_root_pr_paths.py")" = 8d28f159cc127bf1ec885ade9b07a630392722de
           python3 -I "$SOURCE/check_pr_head_paths.py" "$SOURCE/pr_head_paths.py" | tee results/original-fixtures.log
           python3 -I "$SOURCE/check_cash_root_pr_paths.py" "$SOURCE/cash_root_pr_paths.py" "$SOURCE/pr_head_paths.py" 2>&1 | tee results/multi-fixtures.log
-      - name: Read both exact paths across all titles and record each immutable version
+      - name: Read all five exact paths across all titles and record each immutable version
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -I "$SOURCE/cash_root_pr_paths.py" "$SOURCE/pr_head_paths.py" results

@@ -1,4 +1,4 @@
-"""Offline regression suite. Arguments: new two-path checker, frozen one-path checker."""
+"""Offline regression suite. Arguments: multi-path checker, frozen one-path checker."""
 import copy
 import gzip
 import json
@@ -130,7 +130,7 @@ class Cases(unittest.TestCase):
                 patch.object(self.r, "get", side_effect=[page(*nodes), first, RuntimeError("batch two failed")]):
             ans = api["census"](self.r, Path(d), self.b)
             self.assertFalse(ans["scan_complete"])
-            self.assertEqual(ans["versions_with_both_paths"], 20)
+            self.assertEqual(ans["versions_with_all_paths"], 20)
             self.assertIn("batch two failed", ans["partial_error"]["message"])
             raw = gzip.decompress((Path(d) / "versions.jsonl.gz").read_bytes())
             self.assertEqual(ans["rows_sha256"], api["hashlib"].sha256(raw).hexdigest())
@@ -150,7 +150,7 @@ class Cases(unittest.TestCase):
         good = self.controls()
         for a in FILES:
             with self.subTest(alias=a):
-                yes = {**good["both_positive_fork"], a: None}
+                yes = {**good["all_positive_fork"], a: None}
                 no = {**good["cash_paths_absent_at_pinned_parent"], a: entry(a)}
                 with self.assertRaises(ValueError):
                     self.controls(y=yes)
@@ -166,29 +166,35 @@ class Cases(unittest.TestCase):
             self.assertEqual(ans, json.loads((Path(d) / "report.json").read_text()))
             rows = gzip.decompress((Path(d) / "versions.jsonl.gz").read_bytes())
             self.assertEqual(ans["rows_sha256"], api["hashlib"].sha256(rows).hexdigest())
-            self.assertEqual(ans["versions_with_both_paths"], len(rows.splitlines()))
+            self.assertEqual(ans["versions_with_all_paths"], len(rows.splitlines()))
             return ans
 
     def test_finished_and_real_hits(self):
         ans = self.replay([page(node(commit(hodge=entry("hodge")))), page(), page(), page()])
         self.assertTrue(ans["scan_complete"])
-        self.assertEqual([h["kind"] for h in ans["hits"]], ["exact_root_proof_path"])
+        self.assertEqual([h["kind"] for h in ans["hits"]], ["exact_proof_path"])
         self.assertEqual(ans["hits"][0]["path"], FILES["hodge"])
+
+    def test_child_hit_is_bound_to_specific_path(self):
+        child = "hodgeOrdinary"
+        ans = self.replay([page(node(commit(**{child: entry(child)}))), page(), page(), page()])
+        self.assertTrue(ans["scan_complete"])
+        self.assertEqual([h["path"] for h in ans["hits"]], [FILES[child]])
 
     def test_unavailable_head_is_not_an_empty_tree(self):
         ans = self.replay([page(node(commit(BASE))), {"repository": {"object": None}}, page(), page(), page()])
         self.assertFalse(ans["scan_complete"])
-        self.assertEqual((ans["versions_with_both_paths"], len(ans["unresolved_versions"])), (0, 1))
+        self.assertEqual((ans["versions_with_all_paths"], len(ans["unresolved_versions"])), (0, 1))
 
     def test_correct_fallback_is_counted(self):
         ans = self.replay([page(node(commit(BASE))), {"repository": {"object": commit()}}, page(), page(), page()])
         self.assertTrue(ans["scan_complete"])
-        self.assertEqual(ans["versions_with_both_paths"], 1)
+        self.assertEqual(ans["versions_with_all_paths"], 1)
 
     def test_service_failure_preserves_checked_rows(self):
         ans = self.replay([page(node(commit())), RuntimeError("service down")])
         self.assertFalse(ans["scan_complete"])
-        self.assertEqual(ans["versions_with_both_paths"], 1)
+        self.assertEqual(ans["versions_with_all_paths"], 1)
         self.assertIn("service down", ans["partial_error"]["message"])
 
     def test_changed_immutable_vector_is_not_accepted(self):
