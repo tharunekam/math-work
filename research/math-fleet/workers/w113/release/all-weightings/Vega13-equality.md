@@ -53,7 +53,7 @@ Indeed take the colour masses as the host weighting. Atomlessness allows a measu
 
 ## Verification boundaries and immutable sources
 
-The equality proof uses exact finite certificates and the indicated real-variable reductions. The source proofs, native kernel runs, signed checker receipts, and the independent certificate replay each have distinct records. The complete equality classification is presented here as a computer-assisted mathematical theorem. The weak pentagon-light host theorem has its complete original Lean kernel receipt in run 47513623053, job 145844706118, artifact 15969735350. This work concerns graphs admitting the stated homomorphism into V.
+The equality proof uses exact finite certificates and the indicated real-variable reductions. The source proofs, native kernel runs, signed checker receipts, and the independent certificate replay each have distinct records. The complete equality classification is a computer-assisted mathematical theorem. The independent standard-library readback in run 47631565112 reproduced the original sources and all 276,678 mandatory-support tests, all 128 exact candidates, and the final 144 physical interpolants. Run 47630315345, job 146021113816, separately accepted the native Lean theorems `Vega13Weighted.sparseHalf`, `Vega13Weighted.allWeights`, and `Vega13Weighted.sparseHalfForEveryMap` with only `Classical.choice`, `Quot.sound`, and `propext`. The weak pentagon-light host theorem has its complete original Lean kernel receipt in run 47513623053, job 145844706118, artifact 15969735350. This work concerns graphs admitting the stated homomorphism into V.
 
 | Evidence | Immutable identifier |
 | --- | --- |
