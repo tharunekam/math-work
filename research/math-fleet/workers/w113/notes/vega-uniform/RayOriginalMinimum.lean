@@ -45,14 +45,14 @@ private theorem pivot_scaled (p : V) (t : ℝ) :
   rcases capacity_cases p with h | h <;>
     simp [VegaRayEndpoint.ray_scaled,Semantics.pivotCap,h] <;> ring
 
-theorem flat_lower (t : ℝ) (h0 : 0≤t) (h1 : t≤1)
-    (s : V → ℝ) (hs : ∀ i,0≤s i ∧ s i≤ray t i) (hm : (∑ i,s i)=1/2) :
+theorem flat_lower (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1)
+    (s : V → ℝ) (hs : ∀ i,0 ≤ s i ∧ s i ≤ ray t i) (hm : (∑ i,s i)=1/2) :
     Semantics.minimumCost t ≤ energy FlatVega.graph s/2 := by
   obtain ⟨p,b,hp,he⟩ := VegaRayEndpoint.flat_half_to_policy t s hs hm
   let counts := statistics (VegaRayEndpoint.highFull b) (VegaRayEndpoint.lowFull b) p
   have scale : 130*VegaRayEndpoint.residual t b = Semantics.residual counts t :=
     VegaRayEndpoint.residual_scaled t p b
-  have r0 : 0≤Semantics.residual counts t := by
+  have r0 : 0 ≤ Semantics.residual counts t := by
     rw [← scale]
     exact mul_nonneg (by norm_num) hp.residual_nonneg
   have rc : Semantics.residual counts t ≤ Semantics.pivotCap p.val t := by
@@ -69,11 +69,11 @@ theorem flat_lower (t : ℝ) (h0 : 0≤t) (h1 : t≤1)
   rw [← value] at lower
   exact lower.trans (div_le_div_of_nonneg_right he (by norm_num))
 
-theorem original_lower (t : ℝ) (h0 : 0≤t) (h1 : t≤1)
-    (s : Vertex → ℝ) (hs : ∀ v,0≤s v ∧ s v≤ray t (FlatVega.flatten v)) (hm : (∑ v,s v)=1/2) :
+theorem original_lower (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1)
+    (s : Vertex → ℝ) (hs : ∀ v,0 ≤ s v ∧ s v ≤ ray t (FlatVega.flatten v)) (hm : (∑ v,s v)=1/2) :
     Semantics.minimumCost t ≤ energy Adj s/2 := by
   let x := fun i : V => s (FlatVega.flatten.symm i)
-  have fit (i : V) : 0≤x i ∧ x i≤ray t i := by
+  have fit (i : V) : 0 ≤ x i ∧ x i ≤ ray t i := by
     simpa only [x,Equiv.apply_symm_apply] using hs (FlatVega.flatten.symm i)
   have xm : (∑ i,x i)=1/2 := (FlatVega.flatten.symm.sum_comp s).trans hm
   have bound := flat_lower t h0 h1 x fit xm
@@ -86,9 +86,9 @@ theorem original_lower (t : ℝ) (h0 : 0≤t) (h1 : t≤1)
   exact bound
 
 /-- The actual least energy of every weighted half on the whole closed mask-481 ray. -/
-theorem original_exact_minimum (t : ℝ) (h0 : 0≤t) (h1 : t≤1) :
+theorem original_exact_minimum (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1) :
     IsLeast {c : ℝ | ∃ s : Vertex → ℝ,
-      (∀ v,0≤s v ∧ s v≤ray t (FlatVega.flatten v)) ∧ (∑ v,s v)=1/2 ∧ energy Adj s/2=c}
+      (∀ v,0 ≤ s v ∧ s v ≤ ray t (FlatVega.flatten v)) ∧ (∑ v,s v)=1/2 ∧ energy Adj s/2=c}
       (Semantics.minimumCost t) := by
   constructor
   · exact VegaRayUpper.original_ray_attains t h0 h1
