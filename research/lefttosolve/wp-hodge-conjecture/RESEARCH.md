@@ -15,3 +15,16 @@ The two canonical root reductions cover the zero and top degrees and separate th
 5. Prove the geometric implication from vanishing periods to an algebraic support for the general class. This is the unresolved part of the root. A finite family of period equations on a prescribed subspace does not construct that support.
 
 Proof development lives in this worker directory. A native check must bind each source and declaration before any helper is recorded as kernel-verified. The official checker must separately accept the exact root before upstream publication.
+
+## Current mathematical results
+
+The source at `43678cd543283c7062433a2a0a05def22b530a9d` contains two independent constructions.
+
+* `W863SegreCase.registered_case` proves smooth projectivity of each Segre product of two full projective spaces and gives the bounding-chain conclusion in every permitted degree. `W863StandardSegre.fixed_support` uses one explicitly prescribed support for every smooth cycle in a given degree. Zrix790 had already described the coordinate skeleton and its antidiagonal forms. This worker constructs the chain in the registered model, using generic flags and a continuous deformation. [Product construction and prior work](notes/product-projective-support.md)
+* `W863RegisteredStokes.boundary_stokes` identifies periods of smooth rational boundaries with periods of the exterior derivative in arbitrary degree. `W863TangentPeriods.tests_iff` proves invariance of every registered off-diagonal period test across a smooth filling contained in an arbitrary registered smooth projective variety. The proof factors the derivative of each parametrization through the actual chart tangent space. A continuous filling in the registration can require a separate smoothing argument. [Period argument and scope](notes/periods-and-smooth-boundaries.md)
+
+The source inventory covers 75 modules, 602 named public declarations, and 103 imports between worker modules. The Segre case depends on 39 modules. Ambient Stokes depends on 14 modules, and the tangential statement depends on 16. Native receipts determine elaboration and axiom status. [Source inventory](receipts/source-inventory-43678cd5.json) · [Dedicated Stokes run](https://github.com/tharunekam/math-work/actions/runs/47668814886)
+
+An independent arithmetic check expands the upper boundary by the multinomial theorem and integrates each monomial by its simplex moment. All 16,016 coordinate comparisons agreed in dimensions one through six, through total degree seven. These include 7,007 zero-derivative cancellations. [Reproducible check](examples/verify_simplex_ftc.mjs) · [Results](examples/simplex-ftc-exact.json)
+
+For the full conjecture, the unresolved geometric step is to construct an admissible algebraic support for every tested rational class. The general target remains `IN_PROGRESS`.
