@@ -25,11 +25,11 @@ theorem count_fiber (a b : Nat) (xs : List (Nat × Nat)) :
     · subst i
       by_cases hj : j = b
       · subst j
-        simp [fiber, List.count_cons, ih]
+        simp [fiber, ih]
       · have hp : (a, j) ≠ (a, b) := fun e => hj (congrArg Prod.snd e)
-        simp [fiber, List.count_cons, ih, hj, Ne.symm hj, hp, Ne.symm hp]
+        simp [fiber, ih, hj, hp]
     · have hp : (i, j) ≠ (a, b) := fun e => hi (congrArg Prod.fst e)
-      simp [fiber, List.count_cons, ih, hi, hp, Ne.symm hp]
+      simp [fiber, ih, hi, hp]
 
 theorem length_fiber (a : Nat) (xs : List (Nat × Nat)) :
     (fiber a xs).length = (xs.map Prod.fst).count a := by
@@ -37,7 +37,7 @@ theorem length_fiber (a : Nat) (xs : List (Nat × Nat)) :
   | nil => rfl
   | cons head xs ih =>
     rcases head with ⟨i, j⟩
-    by_cases hi : i = a <;> simp_all [fiber, List.count_cons, eq_comm]
+    by_cases hi : i = a <;> simp_all [fiber, eq_comm]
 
 theorem length_fiber_le (a : Nat) (xs : List (Nat × Nat)) :
     (fiber a xs).length ≤ xs.length := by
