@@ -1,3 +1,4 @@
+const {makeCornerFilter}=require("../n48-28-196/corner_repair_filter.cjs");
 const {prepareRepair,validate}=require("../n48-28-196/exact_local_repair.cjs");
 
 // Partition vertex covers of the overlap graph into disjoint families. The
@@ -32,19 +33,27 @@ function choose(n,k){
   return value;
 }
 
-function exhaust(side,base,radius){
+function exhaust(side,base,radius,options={}){
   const labels=base.map(p=>p.k),{pairs,families}=coverFamilies(base);
-  let checked=0,nodes=0,expected=0,best=null;
-  for(const family of families){
+  const first=options.firstFamily??0,after=options.afterFamily??families.length;
+  if(!Number.isInteger(first)||!Number.isInteger(after)||first<0||after>families.length||first>after)
+    throw Error("Invalid half-open family range");
+  let checked=0,geometries=0,nodes=0,expected=0,best=null;
+  for(const family of families.slice(first,after)){
     const {removed,fixed}=family,needed=radius-removed.size;
     const eligible=labels.filter(k=>!removed.has(k)&&!fixed.has(k));
     if(needed<0||needed>eligible.length)continue;
     expected+=choose(eligible.length,needed);
-    const solve=prepareRepair(side,labels,base.filter(p=>!removed.has(p.k)));
+    const pieces=base.filter(p=>!removed.has(p.k));
+    const solve=prepareRepair(side,labels,pieces);
+    const filter=options.corner===false?null:makeCornerFilter({side,tiles:labels,pieces});
     const extra=new Set();
     function visit(start,left){
       if(left===0){
-        const result=solve(extra);nodes+=result.nodes;checked++;
+        checked++;
+        if(filter&&!filter.permits(extra))return false;
+        geometries++;
+        const result=solve(extra);nodes+=result.nodes;
         if(result.witness){
           validate(side,labels,result.witness);
           best={removed:[...removed,...extra],witness:result.witness};
@@ -63,7 +72,8 @@ function exhaust(side,base,radius){
   if(!best&&expected!==checked)throw Error("Overlapping or incomplete family enumeration");
   return {side,radius,total_subsets:choose(labels.length,radius),overlap_edges:pairs,
     vertex_cover_families:families.length,expected_vertex_covers:expected,
-    exact_geometries:checked,geometry_nodes:nodes,exhausted:!best,best};
+    first_family:first,after_family:after,checked_covers:checked,corner_rejections:checked-geometries,
+    exact_geometries:geometries,geometry_nodes:nodes,exhausted:!best,best};
 }
 
 function readTable(text){
@@ -75,6 +85,9 @@ function readTable(text){
 module.exports={exhaust,coverFamilies,readTable};
 if(require.main===module){
   const {readFileSync}=require("node:fs");
-  const [file,side,radius]=process.argv.slice(2);
-  console.log(JSON.stringify(exhaust(Number(side),readTable(readFileSync(file,"utf8")),Number(radius))));
+  const [file,side,radius,first,after]=process.argv.slice(2);
+  const options={};
+  if(first!==undefined)options.firstFamily=Number(first);
+  if(after!==undefined)options.afterFamily=Number(after);
+  console.log(JSON.stringify(exhaust(Number(side),readTable(readFileSync(file,"utf8")),Number(radius),options)));
 }
