@@ -1,0 +1,97 @@
+name: W865 independent Lean lemma check
+on:
+  push:
+    branches: [research/math-fleet/w865]
+    paths:
+      - '.github/workflows/w865-lean-check.yml'
+      - 'research/math-fleet/workers/w865/lean/request.json'
+      - 'research/math-fleet/workers/w865/lean/verify_auxiliary.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      DRIVER: evidence/research/math-fleet/workers/w865/lean/verify_auxiliary.py
+    steps:
+      - name: Read the exact W865 candidate and independent proposition
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w865/lean
+      - name: Reuse the immutable standalone Lean guard
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 03105056671ca1766817c1d84efa40ffb3ee52e8
+          path: shared-guard
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w28/erdos50/verifier
+      - name: Read the exact registered statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 88c83838eae17c73a44a6a1f8939f909b13c0a5
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/oeis-a392775.lean
+      - name: Read the pinned Lean and Mathlib environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify all input identities
+        run: |
+          set -eu
+          mkdir -p results
+          printf '%s  %s\n' 4cb4a83787dc89284a825ddb0628386085f7e0a35a62541038c91c95cda25965 "$DRIVER" | sha256sum -c -
+          python3 -I "$DRIVER" prepare
+      - name: Install the pinned compiler on the disposable runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -B1 "$RUNNER_TEMP" >results/disk-before.txt
+          # Only clean unrelated preinstalled toolchains on this disposable standard runner.
+          if (( $(df --output=avail -B1 "$RUNNER_TEMP" | tail -1) < 24000000000 )); then
+            sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          fi
+          if ! command -v bwrap >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap
+          fi
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --show-error --silent --location --retry 2 --max-time 600 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          lean --version | tee results/compiler.txt
+          grep -F 'version 4.33.1,' results/compiler.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/compiler.txt
+      - name: Check the compiler isolation before dependency restore
+        run: python3 -I "$DRIVER" preflight
+      - name: Restore Mathlib and compile the pinned registered statement
+        run: |
+          set -eu
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lake exe cache get) >results/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mkdir -p formal/.lake/build/lib/lean/OMAStatements
+          (cd formal && lake env lean --root=. -o .lake/build/lib/lean/OMAStatements/S_oeis_a392775.olean OMAStatements/S_oeis_a392775.lean) >results/trusted-build.log 2>&1
+      - name: Compile the exact candidate and independent type and audit axioms
+        run: |
+          set -eu
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          python3 -I "$DRIVER" check
+      - name: Preserve complete checker receipts and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w865-lemma-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
