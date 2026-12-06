@@ -6,7 +6,7 @@ namespace Erdos132.ThirteenRegularExceptions
 open Finset
 open Erdos132.ThirteenCuts (Vertex)
 open Erdos132.RhombusPolarization (Plane Realizes key)
-open Erdos132.CircleChordProgressions (sq sq_pos sq_mul full_period punctured_thirteen)
+open Erdos132.CircleChordProgressions (sq_pos sq_mul full_period punctured_thirteen)
 open Erdos132.CyclicRimGeometry (complex complex_injective distance_coordinates measured barycentre equichord_segment)
 
 set_option maxRecDepth 20000
@@ -51,12 +51,12 @@ theorem orbit151 (f : Vertex ↪ Plane) (v : ℕ→ℝ) (real : Realizes word151
       ∀ k : Fin 12, complex (f (rim151 k.val))=C+z₀*u^k.val := by
   let C := complex (f 9)
   let z (k : ℕ) := complex (f (rim151 k))-C
-  have norms (k : ℕ) (hk : k≤12) : sq (z k)=v 4 :=
+  have norms (k : ℕ) (hk : k≤12) : Erdos132.CircleChordProgressions.sq (z k)=v 4 :=
     (distance_coordinates (f (rim151 k)) (f 9)).trans
       ((real (rim151 k) 9).trans (congrArg v (radial151 ⟨k,by omega⟩)))
   have z0 : z 0≠0 := sub_ne_zero.mpr (fun h => (by decide : rim151 0≠9) (f.injective (complex_injective h)))
   have positive : 0<v 4 := (sq_pos z0).trans_eq (norms 0 (by decide))
-  have edges (k : ℕ) (hk : k+1≤12) : sq (z k-z (k+1))=v 2 :=
+  have edges (k : ℕ) (hk : k+1≤12) : Erdos132.CircleChordProgressions.sq (z k-z (k+1))=v 2 :=
     (measured f v real C _ _).trans (congrArg v (adjacent151 ⟨k,by omega⟩))
   have back (k : ℕ) (hk : k+2≤12) : z k≠z (k+2) :=
     different f C (separated151 ⟨k,by omega⟩)
@@ -103,12 +103,12 @@ theorem orbit213 (f : Vertex ↪ Plane) (v : ℕ→ℝ) (real : Realizes word213
       ∀ k : Fin 12, complex (f (rim213 k.val))=C+z₀*u^k.val := by
   let C := complex (f 12)
   let z (k : ℕ) := complex (f (rim213 k))-C
-  have norms (k : ℕ) (hk : k≤11) : sq (z k)=v 6 :=
+  have norms (k : ℕ) (hk : k≤11) : Erdos132.CircleChordProgressions.sq (z k)=v 6 :=
     (distance_coordinates (f (rim213 k)) (f 12)).trans
       ((real (rim213 k) 12).trans (congrArg v (radial213 ⟨k,by omega⟩)))
   have z0 : z 0≠0 := sub_ne_zero.mpr (fun h => (by decide : rim213 0≠12) (f.injective (complex_injective h)))
   have positive : 0<v 6 := (sq_pos z0).trans_eq (norms 0 (by decide))
-  have edges (k : ℕ) (hk : k+1≤11) : sq (z k-z (k+1))=v 0 :=
+  have edges (k : ℕ) (hk : k+1≤11) : Erdos132.CircleChordProgressions.sq (z k-z (k+1))=v 0 :=
     (measured f v real C _ _).trans (congrArg v (adjacent213 ⟨k,by omega⟩))
   have back (k : ℕ) (hk : k+2≤11) : z k≠z (k+2) :=
     different f C (separated213 ⟨k,by omega⟩)
@@ -117,12 +117,12 @@ theorem orbit213 (f : Vertex ↪ Plane) (v : ℕ→ℝ) (real : Realizes word213
   have nz : u≠0 := by
     apply div_ne_zero _ z0
     exact sub_ne_zero.mpr (fun h => (by decide : rim213 1≠12) (f.injective (complex_injective h)))
-  have unit (k : ℕ) (hk : k≤11) : sq (u^k)=1 := by
+  have unit (k : ℕ) (hk : k≤11) : Erdos132.CircleChordProgressions.sq (u^k)=1 := by
     have r := (norms k hk).trans (norms 0 (by decide)).symm
     rw [form k hk,sq_mul] at r
     apply mul_left_cancel₀ (sq_pos z0).ne'
     exact r.trans (mul_one _).symm
-  have same : sq (z 11-z 0)=sq (z 2-z 0) :=
+  have same : Erdos132.CircleChordProgressions.sq (z 11-z 0)=Erdos132.CircleChordProgressions.sq (z 2-z 0) :=
     (measured f v real C _ _).trans ((congrArg v (by decide :
       key word213 (rim213 11) (rim213 0)=key word213 (rim213 2) (rim213 0))).trans
       (measured f v real C _ _).symm)
@@ -213,14 +213,14 @@ theorem orbit214 (f : Vertex ↪ Plane) (v : ℕ→ℝ) (real : Realizes word214
     ∃ C z₀ u : ℂ, z₀≠0 ∧ u^13=1 ∧ (∀ i, 0<i → i<13 → u^i≠1) ∧
       ∀ k : Fin 13, complex (f (rim214 k.val))=C+z₀*u^k.val := by
   let coordinates : Vertex ↪ ℂ := ⟨fun i=>complex (f i),fun _ _ h=>f.injective (complex_injective h)⟩
-  have mass (i : Vertex) : (∑ j : Vertex, sq (coordinates i-coordinates j))=
+  have mass (i : Vertex) : (∑ j : Vertex, Erdos132.CircleChordProgressions.sq (coordinates i-coordinates j))=
       v 8+2*(v 0+v 1+v 2+v 3+v 4+v 5) := by
     refine Eq.trans (Finset.sum_congr rfl (fun j _ => ?_)) (row_mass v i)
     exact (distance_coordinates (f i) (f j)).trans (real i j)
   obtain ⟨C,R,positive,radial⟩ := barycentre coordinates _ mass
   let z (k : ℕ) := complex (f (rim214 k))-C
-  have norms (k : ℕ) (_ : k≤13) : sq (z k)=R := radial (rim214 k)
-  have edges (k : ℕ) (hk : k+1≤13) : sq (z k-z (k+1))=v 0 :=
+  have norms (k : ℕ) (_ : k≤13) : Erdos132.CircleChordProgressions.sq (z k)=R := radial (rim214 k)
+  have edges (k : ℕ) (hk : k+1≤13) : Erdos132.CircleChordProgressions.sq (z k-z (k+1))=v 0 :=
     (measured f v real C _ _).trans (congrArg v (adjacent214 ⟨k,by omega⟩))
   have back (k : ℕ) (hk : k+2≤13) : z k≠z (k+2) :=
     different f C (separated214 ⟨k,by omega⟩)
@@ -230,7 +230,7 @@ theorem orbit214 (f : Vertex ↪ Plane) (v : ℕ→ℝ) (real : Realizes word214
     intro zero
     have q := norms 0 (by decide)
     rw [zero] at q
-    simp [sq] at q
+    simp [Erdos132.CircleChordProgressions.sq] at q
     linarith
   have separate : ∀ k, 0<k → k<13 → z k≠z 0 := by
     intro k positive under

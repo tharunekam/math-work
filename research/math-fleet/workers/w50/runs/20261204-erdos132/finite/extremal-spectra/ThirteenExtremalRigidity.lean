@@ -33,7 +33,14 @@ instance (r : ℕ × List ℕ) : Decidable (Admissible r) := by unfold Admissibl
 set_option maxRecDepth 25000
 set_option maxHeartbeats 4000000
 
-theorem table : profiles.length=69 ∧ profiles.all (fun r => decide (Admissible r))=true := by decide
+theorem table : profiles.length=69 ∧ profiles.all (fun r => decide (Admissible r))=true := by
+  have finite : profiles.length=69 ∧ profiles.all (fun r => decide
+      (0 < r.2.getD 0 0 ∧ (r.2.mergeSort=[1,3,4,7,9,12] ∨ r.2.mergeSort=[1,3,4,7,9,12,13]) ∧
+        key r.1 0 1 = 0)) = true := by decide +kernel
+  refine ⟨finite.1,List.all_eq_true.mpr ?_⟩
+  intro r hr
+  obtain ⟨pos,sorted,first⟩ := of_decide_eq_true (List.all_eq_true.mp finite.2 r hr)
+  exact decide_eq_true ⟨pos,sorted,0,1,by decide,first⟩
 
 theorem calibrated {r : ℕ × List ℕ} (mem : r∈profiles) (f : Vertex ↪ Plane) (v : ℕ→ℝ)
     (real : Realizes r.1 f v) : Agrees v r.2 := by
@@ -62,7 +69,9 @@ theorem scaled_palette {r : ℕ × List ℕ} (mem : r∈profiles) (f : Vertex �
     rw [←measured]
     exact sq_pos_of_pos (dist_pos.mpr (fun eq => ne (f.injective eq)))
   let denom : ℝ := r.2.getD 0 0
-  have denpos : 0<denom := by exact_mod_cast den
+  have denpos : 0<denom := by
+    dsimp [denom]
+    exact_mod_cast den
   refine ⟨signature,v 0/denom,div_pos positive denpos,?_⟩
   intro n
   have eq := calibrated mem f v real n

@@ -67,7 +67,7 @@ theorem recovered (i : Fin 325) : recover (fingerprint (representative i))=some 
   rw [actual]
   exact of_decide_eq_true (List.all_eq_true.mp inverses (i,value) mem)
 
-/-- The named roots admit no relabelling preserving all edge equalities unless their indices coincide. -/
+/-- A relabelling preserving every edge equality forces the two representative indices to coincide. -/
 theorem separates {i j : Fin 325} {σ : Equiv.Perm Vertex}
     (h : Preserves (representative i) (representative j) σ) : i=j := by
   have eq := congrArg recover (invariant h)

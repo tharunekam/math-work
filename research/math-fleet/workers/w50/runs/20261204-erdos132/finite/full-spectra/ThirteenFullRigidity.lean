@@ -77,7 +77,7 @@ def groups : List (List (ℕ × List ℕ)) := [
   Erdos132.ThirteenRigidSpectra25.profiles]
 def profiles : List (ℕ × List ℕ) := groups.flatten
 
-theorem table_size : profiles.length=321 ∧ (profiles.map Prod.fst).Nodup := by decide
+theorem table_size : profiles.length=321 ∧ (profiles.map Prod.fst).Nodup := by decide +kernel
 
 theorem calibrated {r : ℕ × List ℕ} (mem : r∈profiles) (f : Vertex ↪ Plane) (v : ℕ→ℝ)
     (real : Realizes r.1 f v) : Agrees v r.2 := by
@@ -121,7 +121,7 @@ theorem calibrated {r : ℕ × List ℕ} (mem : r∈profiles) (f : Vertex ↪ Pl
 private def Recorded (i : Fin 325) : Prop :=
   i=124 ∨ i=151 ∨ i=213 ∨ i=214 ∨ representative i ∈ profiles.map Prod.fst
 private instance (i : Fin 325) : Decidable (Recorded i) := by unfold Recorded; infer_instance
-private theorem complete : (List.finRange 325).all (fun i => decide (Recorded i))=true := by decide
+private theorem complete : (List.finRange 325).all (fun i => decide (Recorded i))=true := by decide +kernel
 
 theorem classified (i : Fin 325) (a : i≠124) (b : i≠151) (c : i≠213) (d : i≠214) :
     ∃ xs : List ℕ, (representative i,xs)∈profiles := by
@@ -147,7 +147,9 @@ theorem scaled {r : ℕ × List ℕ} (mem : r∈profiles) (f : Vertex ↪ Plane)
     rw [←dist0]
     exact sq_pos_of_pos (dist_pos.mpr (f.injective.ne (by decide)))
   let denominator : ℝ := r.2.getD 0 0
-  have positive : 0<denominator := by exact_mod_cast certificate.1
+  have positive : 0<denominator := by
+    dsimp [denominator]
+    exact_mod_cast certificate.1
   refine ⟨v 0/denominator,div_pos radius positive,?_⟩
   intro i
   have eq := calibrated mem f v real i
@@ -164,7 +166,7 @@ theorem scaled {r : ℕ × List ℕ} (mem : r∈profiles) (f : Vertex ↪ Plane)
 /-- Only three integer spectra occur across the 321 linearly rigid representatives. -/
 theorem multiplicities :
     ([([1,3,4,7,9,12] : List ℕ),[1,3,4,7,9,12,13],[1,3,4,7,9,12,16]].map
-      (fun s => (profiles.filter fun r => decide (r.2.mergeSort=s)).length)) = [1,319,1] := by decide
+      (fun s => (profiles.filter fun r => decide (r.2.mergeSort=s)).length)) = [1,319,1] := by decide +kernel
 
 end Erdos132.ThirteenFullRigidity
 #print axioms Erdos132.ThirteenFullRigidity.table_size
