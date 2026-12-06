@@ -24,9 +24,9 @@ theorem outside_finite_family {I V : Type u} (hinf : ℵ₀ ≤ #V) (hsize : #I 
     exact Set.mem_iUnion.2 ⟨j, hj⟩)
   have cardU : #U = #V := by simp [eqU]
   by_cases hf : #I < ℵ₀
-  · letI : Finite I := Cardinal.lt_aleph0_iff_finite.mp hf
+  · let : Finite I := Cardinal.lt_aleph0_iff_finite.mp hf
     have hfin : U.Finite := Set.finite_iUnion (fun i => (B i).finite_toSet)
-    letI : Finite U := hfin
+    let : Finite U := hfin
     exact (not_lt_of_ge hinf) (cardU ▸ Cardinal.lt_aleph0_of_finite U)
   · have unbound : (⨆ i : I, #((B i : Set V))) ≤ ℵ₀ :=
       ciSup_le' (fun i => (Cardinal.finset_card_lt_aleph0 (B i)).le)
@@ -49,8 +49,7 @@ theorem at_initial_ordinal (c : Cardinal.{u}) (hc : ℵ₀ ≤ c) :
   have hav : CanAvoidFiniteBlocks c.ord.ToType c.ord.ToType := by
     intro i B
     apply outside_finite_family (hsize.symm ▸ hc) _ B
-    rw [hsize]
-    exact Cardinal.mk_Iio_toType_ord_lt i
+    exact Cardinal.mk_Iio_lt i (by simp)
   obtain ⟨f, hinj, hfree⟩ := independent_family_of_avoidance G hr hav
   refine ⟨Set.range f, (isIndepSet_iff G).2 ?_, le_antisymm ?_ ?_⟩
   · rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ hne

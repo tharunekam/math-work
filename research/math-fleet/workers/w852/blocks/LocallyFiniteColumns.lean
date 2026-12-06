@@ -54,6 +54,7 @@ theorem component_countable {V : Type u} (G : SimpleGraph V)
     (SimpleGraph.ConnectedComponent.exact (((G.connectedComponentMk root).mem_supp_iff v).mp hv)).symm
   have rel := (G.reachable_iff_reflTransGen _ _).mp reach
   apply Set.mem_iUnion.mpr
+  clear hv reach
   induction rel with
   | refl => exact ⟨0, Set.mem_singleton _⟩
   | tail _ edge ih =>
@@ -86,8 +87,8 @@ theorem simultaneous_all_columns {J : Type u} (G : SimpleGraph (J × ℕ))
     (fun _ _ e => congrArg Prod.snd e)
   have localSets (c : Q.ConnectedComponent) :
       ∃ S : Set (J × ℕ), G.IsIndepSet S ∧ ∀ i ∈ c.supp, (S ∩ B i).Infinite := by
-    letI : Countable c.supp := component_countable Q (block_neighbors_countable G hfin) c
-    letI : Nonempty c.supp := c.nonempty_supp.to_subtype
+    let : Countable c.supp := component_countable Q (block_neighbors_countable G hfin) c
+    let : Nonempty c.supp := c.nonempty_supp.to_subtype
     obtain ⟨S, hi, hall⟩ := simultaneous_countable_thinning G
       (fun i : c.supp => B i.val) (fun i => hB i.val) hfin
     exact ⟨S,hi,fun i h => hall ⟨i,h⟩⟩
