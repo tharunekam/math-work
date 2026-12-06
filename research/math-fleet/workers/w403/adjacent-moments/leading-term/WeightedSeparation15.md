@@ -23,3 +23,5 @@ node verify_weighted_15.cjs --second-precision
 ```
 
 This establishes the stated finite cardinality range. The full catalog statement also quantifies over all larger odd cardinalities and over smaller minimum exponents.
+
+For arbitrary odd ordinary cardinality, one can instead bound the *sum* of exceptional exponents. Let \(E=\sum_{i\in T}i\), \(R=\min T\ge15\), \(3\le n\le13{,}333{,}333\) odd, and \(k=13{,}333{,}337\). If \(E\le kR+\binom{k}{2}\), then \(W_1(S)\ne W_3(T)\) for every finite odd ordinary support \(S\). At \(R=15\) this allows \(E\le88{,}889{,}131{,}111{,}171\). The theorem above covers \(|S|<k\). For \(|S|\ge k\), the \(k\) smallest ordinary exponents have sum at least \(kR+\binom{k}{2}\) in any collision. Their term is at least \(k!\,2^E\), whereas the entire exceptional moment is strictly below \((n+2)!\,2^E\). This applies the previously published [exponent-sum argument](ExponentSums.md) at the new threshold.
