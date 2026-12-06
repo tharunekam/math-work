@@ -1,4 +1,4 @@
-"""Refresh the live ownership and submission indices for eight accepted W844 components."""
+"""Refresh the live ownership and submission indices for the selected W844 components."""
 import concurrent.futures
 import contextlib
 import datetime
@@ -20,16 +20,25 @@ def read_git_utf8(repo, *args):
 
 helpers["git"] = read_git_utf8
 root = "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1"
+middle_partitions = os.environ.get("W844_PRIORITY_SCOPE") == "middle-partitions"
 problem_roots = [root + ".H3", root + ".H4"]
+children = (1, 2, 4)
+if middle_partitions:
+    problem_roots = [parent + ".R1.H3" for parent in problem_roots]
+    children = (1, 2, 3, 4)
 ids = [name for parent in problem_roots
-       for name in [parent, *(parent + ".R1.H" + str(n) for n in (1, 2, 4))]]
+       for name in [parent, *(parent + ".R1.H" + str(n) for n in children)]]
 paths = [path for parent in problem_roots
          for path in ["reductions/" + parent + ".R1.lean",
-                      *("proofs/" + parent + ".R1.H" + str(n) + ".lean" for n in (1, 2, 4))]]
+                      *("proofs/" + parent + ".R1.H" + str(n) + ".lean" for n in children)]]
+registered_middle_parents = {
+    "reductions/" + root + ".H3.R1.lean": "188f65983b96db3613317e80dfa6f26ff10e2e20",
+    "reductions/" + root + ".H4.R1.lean": "58259404c898148cc8ff9c4b7ca1b8c72705f553",
+} if middle_partitions else {}
 same_problem_proofs = ["proofs/" + name + ".lean" for name in problem_roots]
 prerequisite = "reductions/" + root + ".lean"
 first_three = [prerequisite, "proofs/" + root + ".H1.lean", "proofs/" + root + ".H2.lean"]
-observed_paths = sorted(set(paths + same_problem_proofs + first_three))
+observed_paths = sorted(set(paths + same_problem_proofs + first_three + list(registered_middle_parents)))
 helpers["IDS"] = ids
 helpers["names"] = {name.lower(): name for name in ids}
 helpers["pattern"] = re.compile(
@@ -74,6 +83,8 @@ def board():
     data["live"] = {"observed": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                     "views": views, "cards": cards,
                     "w404_batch": site("/api/submissions/719d13cd1d0c0900c95e3528")}
+    if middle_partitions:
+        helpers["write_receipt"]("middle-partitions-live", {"targets": paths, "observed_paths": observed_paths, **data["live"]})
 
 def canonical():
     refs = helpers["capture"]("canonical", "lefttosolve2/open-math-agents",
@@ -109,7 +120,7 @@ def actions():
                 errors[name] = str(error)
     return errors
 
-with tempfile.TemporaryDirectory() as temporary, contextlib.chdir(temporary):
+with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temporary, contextlib.chdir(temporary):
     errors = actions()
     own_ref = "refs/heads/workers/w844"
     worker = data.get("workers", {})
@@ -127,6 +138,7 @@ with tempfile.TemporaryDirectory() as temporary, contextlib.chdir(temporary):
         "paths": paths, "same_problem_proofs": same_problem_proofs,
         "first_three_prerequisite": prerequisite, "first_three_paths": first_three,
         "known_owner_branch": "research/math-fleet/w844",
+        "registered_middle_parent_blobs": registered_middle_parents,
         "errors": errors, "foreign_worker_paths": foreign_paths,
         "foreign_worker_mentions": foreign_mentions, "queue_hits": queue_hits,
         "all_author_batch_projection": {
@@ -135,7 +147,7 @@ with tempfile.TemporaryDirectory() as temporary, contextlib.chdir(temporary):
         },
         **data,
     }
-    helpers["write_receipt"]("eight-components", report)
+    helpers["write_receipt"]("middle-partitions" if middle_partitions else "eight-components", report)
     print(json.dumps({"errors": errors, "foreign_worker_paths": foreign_paths,
                       "foreign_worker_mentions": foreign_mentions, "queue_hits": queue_hits}), flush=True)
     if errors:
