@@ -89,4 +89,30 @@ for(const q of [2,3,5])for(const d of [1,2]){
   assert(hom*q**4*m===n**4*(m+q-1));designs.push({q,d,labels:n,hom});
 }
 result.frozenComparison={cases:frozenCases,fractional,exact,designs};
+
+function threeWise(n){
+  const size=1<<n,all=size-1,lab=[];
+  for(let coeff=0;coeff<2*size;coeff++)lab.push(Array.from({length:size},(_,x)=>{
+    let s=0,k=0;for(let i=0;i<n;i++){s^=((x&coeff)>>i)&1;k+=(x>>i)&1;}
+    return s^((k*(k-1)/2)&1)^(coeff>>n);
+  }));
+  let triples=0,squares=0,directions=0;
+  for(let x=0;x<size;x++)for(let y=0;y<x;y++)for(let z=0;z<y;z++){
+    const t=Array(8).fill(0);for(const bits of lab)t[bits[x]+2*bits[y]+4*bits[z]]++;
+    assert(t.every(c=>c===size/4));triples++;
+  }
+  for(const bits of lab)for(let i=0;i<n;i++){
+    let count=0;const I=1<<i;for(let x=0;x<size;x++)if(!(x&I)){
+      count+=bits[x]^bits[x^I];
+      for(let j=i+1;j<n;j++)if(!(x&(1<<j))){const J=1<<j;
+        assert((bits[x]^bits[x^I]^bits[x^J]^bits[x^I^J])===1);
+        assert((bits[x]^bits[x^I])+(bits[x^J]^bits[x^I^J])===1);
+        assert((bits[x]^bits[x^J])+(bits[x^I]^bits[x^I^J])===1);squares++;
+      }
+    }
+    assert(count===size/4);directions++;
+  }
+  return {n,triples,squares,directions};
+}
+result.threeWise=[2,3,4,5].map(threeWise);
 console.log(JSON.stringify(result,null,2));
