@@ -1,0 +1,3 @@
+# W104/W23 two further odd involution exclusions
+
+Two ordinary six-input certificates from the local archived continuation (113,78939089) and (117,80687881). All three existing remote direct witness files were checked for duplicates before staging. These are research lower bounds, not registered standalone filings. With the existing 97–127 census, 44 of 2,116 CRT patterns remain open; 26 direct certificates and 156 derivative inputs. The exact audit is copied from the prior successful window workflow. The canonical generator will check both witnesses in the original field and audit the reimports. No new complete odd anchor, no root proof, and no upstream filing or attribution claimed.
