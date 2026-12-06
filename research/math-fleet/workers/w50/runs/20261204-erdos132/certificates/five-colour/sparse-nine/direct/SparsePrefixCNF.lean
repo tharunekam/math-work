@@ -13,7 +13,7 @@ open Std.Sat
 
 /-- Lean's literal variables are zero-based. DIMACS prints these values plus one. -/
 @[expose] def atom (i c : Nat) : Nat := 5*i+c
-@[expose] def prefix (c i j : Nat) : Nat := 105+(22*c+i)*11+j
+@[expose] def thresholdVar (c i j : Nat) : Nat := 105+((22*c+i)*11+j)
 
 @[expose] def assignment (w : Nat → Nat) (v : Nat) : Bool :=
   if v < 105 then decide (w (v/5) = v%5)
@@ -28,14 +28,15 @@ theorem atom_value (w : Nat → Nat) {i c : Nat} (hi : i<21) (hc : c<5) :
   simp [assignment,atom,low,div,md]
 
 theorem prefix_value (w : Nat → Nat) {c i j : Nat} (hi : i<22) (hj : j<11) :
-    assignment w (prefix c i j) = decide (j ≤ count w c i) := by
+    assignment w (thresholdVar c i j) = decide (j ≤ count w c i) := by
   let a := (22*c+i)*11+j
   have div : a/11=22*c+i := by dsimp [a]; omega
   have md : a%11=j := by dsimp [a]; omega
   have dc : (22*c+i)/22=c := by omega
   have di : (22*c+i)%22=i := by omega
   change assignment w (105+a) = _
-  simp [assignment,div,md,dc,di]
+  have high : ¬ 105+a < 105 := by omega
+  simp [assignment,high,div,md,dc,di]
 
 theorem recurrence (w : Nat → Nat) (c i j : Nat) :
     decide (j+1 ≤ count w c (i+1)) =
@@ -59,7 +60,7 @@ theorem gate_sound {v : Nat → Bool} {s a x b : Nat}
     cases v a <;> cases v x <;> cases v b <;> rfl
 
 theorem physical_gate (w : Nat → Nat) {c i j : Nat} (hc : c<5) (hi : i<21) (hj : j<10) :
-    ∀ cl ∈ gate (prefix c (i+1) (j+1)) (prefix c i (j+1)) (atom i c) (prefix c i j),
+    ∀ cl ∈ gate (thresholdVar c (i+1) (j+1)) (thresholdVar c i (j+1)) (atom i c) (thresholdVar c i j),
       cl.eval (assignment w) = true := by
   apply gate_sound
   rw [prefix_value w (by omega) (by omega),prefix_value w (by omega) (by omega),
