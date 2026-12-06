@@ -61,45 +61,74 @@ private theorem vanishing_at {P : Set (Poly n)} {Y : Set (HSpace n)}
   obtain ⟨d, hd⟩ := hom f hf
   rw [same, W863SegreClosed.eval_smul hd, zero f hf, mul_zero]
 
-/-- The polynomial detecting family may have different degrees. It suffices
-that each vanishes at the vertex, so in particular positive homogeneous
-degrees suffice. -/
-theorem smallSupport_of_detectors {Y : Set (HSpace n)} (alg : ProjAlg n Y)
+/-- The exact homogeneous equations used to present a registered algebraic set. -/
+def Presents (P : Set (Poly n)) (Y : Set (HSpace n)) : Prop :=
+  (∀ f ∈ P, ∃ d : ℕ, f.IsHomogeneous d) ∧
+    ∀ x, x ∈ Y ↔ ∃ z : Coordinates n, z ≠ 0 ∧ projPt z = x ∧ ∀ f ∈ P, MvPolynomial.eval z f = 0
+
+private theorem origin_of_presentation {P : Set (Poly n)} {Y : Set (HSpace n)}
+    (pres : Presents P Y) (nonempty : Y.Nonempty) :
+    ∀ f ∈ Ideal.span P, MvPolynomial.eval 0 f = 0 := by
+  obtain ⟨x,hx⟩ := nonempty
+  obtain ⟨z,_,_,atPoint⟩ := (pres.2 x).mp hx
+  intro f hf
+  have value : restrictLine z f = 0 := span_on_line P pres.1 z atPoint hf
+  simpa only [zero_smul, value, Polynomial.eval_zero] using (eval_line z 0 f).symm
+
+theorem height_of_detectors {P : Set (Poly n)} {Y : Set (HSpace n)}
+    (pres : Presents P Y) (nonempty : Y.Nonempty)
     (Q : Fin (k+1) → Poly n) (originQ : ∀ i, MvPolynomial.eval 0 (Q i) = 0)
     (detect : ∀ z : Coordinates n, z ≠ 0 → projPt z ∈ Y → ∃ i, MvPolynomial.eval z (Q i) ≠ 0) :
-    SmallSupport n k Y := by
+    (W863ConeVertex.vertex (Ideal.span P)).height ≤ ((k+1 : ℕ) : ℕ∞) := by
+  apply W863ConeVertex.height_le (Ideal.span P) Q (origin_of_presentation pres nonempty) originQ
+  intro z pzero qzero
+  by_contra nz
+  have hy := (pres.2 (projPt z)).mpr ⟨z,nz,rfl,fun f hf => pzero f (Ideal.subset_span hf)⟩
+  obtain ⟨i,hi⟩ := detect z nz hy
+  exact hi (qzero i)
+
+/-- For every homogeneous presentation of a nonempty algebraic set, the
+registered hyperplane bound is exactly the corresponding affine cone
+vertex height bound. The statement also applies to nonradical equations. -/
+theorem smallSupport_iff_height {P : Set (Poly n)} {Y : Set (HSpace n)}
+    (pres : Presents P Y) (nonempty : Y.Nonempty) :
+    SmallSupport n k Y ↔ (W863ConeVertex.vertex (Ideal.span P)).height ≤ ((k+1 : ℕ) : ℕ∞) := by
   classical
-  refine ⟨alg, ?_⟩
-  by_cases nonempty : Y.Nonempty
-  · obtain ⟨P,hom,locus⟩ := alg
+  constructor
+  · rintro ⟨_,L,avoids⟩
+    apply height_of_detectors pres nonempty (fun i => linearForm (L i))
+    · intro i
+      simp [eval_linearForm]
+    · intro z nz hy
+      obtain ⟨i,hi⟩ := avoids z nz hy
+      exact ⟨i, by simpa only [eval_linearForm] using hi⟩
+  · intro height
     let I := Ideal.span P
-    obtain ⟨x,hx⟩ := nonempty
-    obtain ⟨z0,_,_,atPoint⟩ := (locus x).mp hx
-    have origin : ∀ f ∈ I, MvPolynomial.eval 0 f = 0 := by
-      intro f hf
-      have value : restrictLine z0 f = 0 := span_on_line P hom z0 atPoint hf
-      simpa only [zero_smul, value, Polynomial.eval_zero] using (eval_line z0 0 f).symm
-    have cuts (z : Coordinates n) (pzero : ∀ f ∈ I, MvPolynomial.eval z f = 0)
-        (qzero : ∀ i, MvPolynomial.eval z (Q i) = 0) : z = 0 := by
-      by_contra nz
-      have hy := (locus (projPt z)).mpr ⟨z,nz,rfl, fun f hf => pzero f (Ideal.subset_span hf)⟩
-      obtain ⟨i,hi⟩ := detect z nz hy
-      exact hi (qzero i)
     let m := W863ConeVertex.vertex I
+    have origin := origin_of_presentation pres nonempty
     obtain ⟨v, sections⟩ := W863LinearSections.exists_sections (quotientRows I) m
-      (W863ConeVertex.vertex_prime I origin) (span_rows I) (k+1)
-      (W863ConeVertex.height_le I Q origin originQ cuts)
-    refine ⟨v, ?_⟩
+      (W863ConeVertex.vertex_prime I origin) (span_rows I) (k+1) height
+    refine ⟨⟨P,pres.1,pres.2⟩,v,?_⟩
     intro z nz hy
     have along : I ≤ RingHom.ker (restrictLine z) :=
-      span_on_line P hom z (vanishing_at hom locus nz hy)
+      span_on_line P pres.1 z (vanishing_at pres.1 pres.2 nz hy)
     let p := linePrime I z along
     have below : p < m := linePrime_lt I z nz along m (W863ConeVertex.vertex_mk_mem_iff I origin)
     obtain ⟨i, hi⟩ := sections p (linePrime_isPrime I z along) below
     refine ⟨i, fun h => hi ?_⟩
     rw [quotientRows_apply]
     exact row_mem_linePrime I z along (v i) h
-  · exact ⟨0, fun z _ hz => (nonempty ⟨projPt z,hz⟩).elim⟩
+
+/-- The detecting polynomials need only vanish at the origin. -/
+theorem smallSupport_of_detectors {Y : Set (HSpace n)} (alg : ProjAlg n Y)
+    (Q : Fin (k+1) → Poly n) (originQ : ∀ i, MvPolynomial.eval 0 (Q i) = 0)
+    (detect : ∀ z : Coordinates n, z ≠ 0 → projPt z ∈ Y → ∃ i, MvPolynomial.eval z (Q i) ≠ 0) :
+    SmallSupport n k Y := by
+  by_cases nonempty : Y.Nonempty
+  · obtain ⟨P,hom,locus⟩ := alg
+    have pres : Presents P Y := ⟨hom,locus⟩
+    exact (smallSupport_iff_height pres nonempty).mpr (height_of_detectors pres nonempty Q originQ detect)
+  · exact ⟨alg,0,fun z _ hz => (nonempty ⟨projPt z,hz⟩).elim⟩
 
 theorem smallSupport_of_homogeneous {Y : Set (HSpace n)} (alg : ProjAlg n Y)
     (Q : Fin (k+1) → Poly n) (hQ : ∀ i, ∃ d : ℕ, (Q i).IsHomogeneous (d+1))
