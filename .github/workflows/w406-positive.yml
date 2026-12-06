@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/w406-positive.yml
       - research/math-fleet/workers/w406/positive/check_bounded.py
+      - research/math-fleet/workers/w406/positive/project_batch_priority.py
+      - research/math-fleet/workers/w406/positive/batch-projection-input.json
       - research/math-fleet/workers/w406/positive/prime61/reductions/**
       - research/math-fleet/workers/w406/positive/prime61/render.mjs
       - research/math-fleet/workers/w406/positive/prime61/render-input.json
@@ -445,14 +447,15 @@ jobs:
   priority:
     if: contains(github.event.head_commit.message, '[priority]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     runs-on: ubuntu-26.04
-    timeout-minutes: 150
+    timeout-minutes: ${{ contains(github.event.head_commit.message, '[projection]') && 15 || 150 }}
     permissions:
       contents: write
+      actions: read
       pull-requests: read
     strategy:
       fail-fast: false
       matrix:
-        mode: ${{ fromJSON(contains(github.event.head_commit.message, '[descendants]') && '["descendants"]' || contains(github.event.head_commit.message, '[exact-objects]') && '["sweep"]' || contains(github.event.head_commit.message, '[site-refresh]') && '["quick"]' || '["quick","sweep"]') }}
+        mode: ${{ fromJSON(contains(github.event.head_commit.message, '[projection]') && '["projection"]' || contains(github.event.head_commit.message, '[descendants]') && '["descendants"]' || contains(github.event.head_commit.message, '[exact-objects]') && '["sweep"]' || contains(github.event.head_commit.message, '[site-refresh]') && '["quick"]' || '["quick","sweep"]') }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -465,7 +468,9 @@ jobs:
         run: |
           set -euo pipefail
           src=research/math-fleet/workers/w406/positive
-          if [[ "$MODE" == descendants ]]; then
+          if [[ "$MODE" == projection ]]; then
+            python3 "$src/project_batch_priority.py" "$RUNNER_TEMP/priority/$MODE.json"
+          elif [[ "$MODE" == descendants ]]; then
             python3 "$src/audit_registered_children.py" "$RUNNER_TEMP/priority/$MODE.json"
           else
             python3 "$src/audit_submission_priority.py" "$MODE" "$RUNNER_TEMP/priority/$MODE.json"
@@ -475,7 +480,7 @@ jobs:
           name: w406-filing-priority-${{ matrix.mode }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/priority/${{ matrix.mode }}.json
           if-no-files-found: error
-      - name: Commit the verified immutable priority result
+      - name: Preserve the immutable priority result
         env:
           MODE: ${{ matrix.mode }}
         run: |
