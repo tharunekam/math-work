@@ -20,7 +20,9 @@ p.add_argument('artifact')
 p.add_argument('out',type=Path)
 p.add_argument('--partial',action='store_true')
 p.add_argument('--subdir',choices=['preflight/','complete/'],default='')
-p.add_argument('--strict-forest',action='store_true')
+forest=p.add_mutually_exclusive_group()
+forest.add_argument('--strict-forest',action='store_true')
+forest.add_argument('--refined-forest',action='store_true')
 args=p.parse_args()
 def git(*argv):
     return subprocess.check_output(['git','-C',str(args.repository),*argv])
@@ -41,17 +43,19 @@ for line in git('ls-tree','-r',args.commit,scope).decode().splitlines():
 # Each source in the original ZIP must also match the separately pinned manifest.
 generated = {}
 forest_stats = None
-if args.strict_forest:
+if args.strict_forest or args.refined_forest:
     assert args.subdir == 'complete/'
     research = scope.rsplit('/', 1)[0] + '/research/black-shield/'
-    names = ('make_strict_banks.mjs', 'strict-bank-manifest.json', 'check_strict_sources.py')
+    family = 'refined' if args.refined_forest else 'strict'
+    score = 'W51RefinedPairPotential.lean' if args.refined_forest else 'W51StrictPairPotential.lean'
+    names = (f'make_{family}_banks.mjs', f'{family}-bank-manifest.json', f'check_{family}_sources.py')
     with tempfile.TemporaryDirectory() as work:
         folder = Path(work)
         for name in names:
             (folder/name).write_bytes(git('show',args.commit+':'+research+name))
-        for name in ('W51StrictPairPotential.lean','W51BlackPairDelay.lean'):
+        for name in (score,'W51BlackPairDelay.lean'):
             (folder/name).write_bytes(git('show',args.commit+':'+scope+'/seven-history/'+name))
-        forest_bytes = subprocess.check_output(['node',folder/names[0],folder/'W51StrictPairPotential.lean',
+        forest_bytes = subprocess.check_output(['node',folder/names[0],folder/score,
                                                 folder/'W51BlackPairDelay.lean',folder])
         (folder/'forest-stats.json').write_bytes(forest_bytes)
         subprocess.run([sys.executable,'-I',folder/names[2],folder/names[1],folder,folder/'forest-stats.json'],check=True)
@@ -90,9 +94,9 @@ with zipfile.ZipFile(args.archive) as original:
                'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d':'x86_64-w64-windows-gnu'}
     assert r['release_sha256'] in platforms and platforms[r['release_sha256']] in r['lean']
     assert '4.33.1' in r['lean'] and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in r['lean']
-    if args.strict_forest:
+    if args.strict_forest or args.refined_forest:
         assert json.loads(original.read('forest-stats.json')) == forest_stats
-        assert set(generated) <= set(r['files']) and len(generated) == 34
+        assert set(generated) <= set(r['files']) and len(generated) == (51 if args.refined_forest else 34)
     results={}
     for name,v in r['files'].items():
         source=z.read(name+'.source.lean')
@@ -250,7 +254,7 @@ with zipfile.ZipFile(args.archive) as original:
 record={'run':int(args.run),'job':int(args.job),'artifact':int(args.artifact),'digest':args.digest,'bytes':args.archive.stat().st_size,
         'source_commit':args.commit,'source_tree':git('rev-parse',args.commit+'^{tree}').decode().strip(),
         'version':r['lean'],'modules':results,'passed':r['passed'],'root_proved':False,'independent_numerical':independent}
-if args.strict_forest:
+if args.strict_forest or args.refined_forest:
     record['independently_regenerated_sources']=generated
     record['finite_forest']={'families':len(forest_stats),'leaves':sum(f['leaves'] for f in forest_stats),
                              'fragments':sum(f['pieces'] for f in forest_stats)}
