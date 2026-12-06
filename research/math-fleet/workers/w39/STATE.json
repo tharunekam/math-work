@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261205t0653z",
+  "run_id": "w39-recovery-20261206t0355z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-05T07:09:00Z",
+  "updated_at": "2026-12-06T04:00:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 3,
-  "operations_claim_commit": "f481369cbc7a18ef5536ba2d3c455886f3652011",
+  "operations_generation": 4,
+  "operations_claim_commit": "480ca0c3e653f93f45f2ff4e8230d1e7d3b07b91",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Verify byte-identical CI archive of the fresh plateau witnesses. The full root remains open; pursue new obstruction methods and the remaining prescribed-minimum proof dependencies, not repeated closed searches.",
+  "next_action": "Continue only phases 4–11 using resume.py, and pursue full-target obstruction or proof. Four completed phases independently checked; no repeat except archive replay. Formal prescribed-minimum dependencies remain.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -218,12 +218,12 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
   "operations_last_heartbeat": {
-    "commit": "f481369cbc7a18ef5536ba2d3c455886f3652011",
-    "registry_blob": "108174fa3a2586012989a0e797ac7b53d6d18983",
-    "revision": 1717,
-    "generation": 3,
+    "commit": "480ca0c3e653f93f45f2ff4e8230d1e7d3b07b91",
+    "registry_blob": "a9ff962c43aab4cc289e8e28c5900b45e0f5c693",
+    "revision": 2964,
+    "generation": 4,
     "phase": "work",
-    "lease_expires_at": "2026-12-05T08:26:36.193934Z"
+    "lease_expires_at": "2026-12-06T05:25:26.187013Z"
   },
   "finite_progression_union": {
     "distinct_integers": 3149727524,
@@ -836,7 +836,7 @@
       "stdout_sha256": "0260cbf563998630065c7492a5e0971358eebb1812feb0fae7f32e423577547e",
       "audit_stdout_sha256": "89043a8928116ed5e1d73135ae0c39b59cde42a498bf3512d347533a1d0874eb",
       "evidence_class": "exact finite computational lower bounds using deterministic bounded Miller-Rabin; not Lean",
-      "ci_archive": "pending byte-identical replay"
+      "ci_archive": "completed independent byte-identical replay, job 145589461510 run 47492906886 artifact 15921088254 digest 618f911883425473be1103affe6b2e2cb903fda26e1f5b4ab04fe42dd470da52"
     }
   },
   "degree_one_reciprocal_sum": {
@@ -877,5 +877,29 @@
     "expected_blob": "1c4151c899196920757c409c71b582dd34643b9f",
     "legacy_head": "d4342ad829e1a15805934eddd60f30c19fc406ce",
     "proposal_blob": "108174fa3a2586012989a0e797ac7b53d6d18983"
+  },
+  "recovery_generation4": {
+    "claim": "480ca0c3e653f93f45f2ff4e8230d1e7d3b07b91",
+    "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "snapshot_plan_run": 47577302075,
+    "initial_plan_stale": true,
+    "fresh_input_head": "95ae48ed2852489d8e29676bf4fc833ce6480668",
+    "fresh_input_blob": "d7ae55d03185c0979564ef1d16c2ea61548da152",
+    "legacy_head": "7cdb65c6e54118a1323ff4d4db7c0d89684cd8fa",
+    "legacy_blob": "988f64d314c66c59aaa8a613773b89acb512a0d9",
+    "proposal_blob": "a9ff962c43aab4cc289e8e28c5900b45e0f5c693",
+    "method": "Artifact SHA-256 verified; exact fresh snapshots reconstructed using observed delta and checked against Git object IDs, original pinned Python planner executed locally; proposal byte identity checked by Git blob before CAS; remote claim read back."
+  },
+  "next_plateau": {
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/next-plateau-20261206/receipt.json",
+    "targets": 6786374,
+    "verified_witnesses": 27145496,
+    "completed_phases": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "root_proved": false
   }
 }

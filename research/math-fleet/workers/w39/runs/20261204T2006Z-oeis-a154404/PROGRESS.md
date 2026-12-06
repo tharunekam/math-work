@@ -341,3 +341,6 @@ Generation 3 recovery acquired through the unchanged planner (run 47491195106, j
 
 
 All five ordinary Lean compiler invocations in run 47491667446 exited zero. The unconditional `W39.DegreeOne.degree_one_prime_reciprocals_diverge` theorem depends only on propext, Classical.choice and Quot.sound. The exact downloaded 3,964-byte ZIP matches the CI SHA-256; its 12 member hashes and the raw job log are archived. This establishes the analytic helper, not the full registered positivity theorem or the entire prescribed-minimum density argument.
+
+
+Generation 4 recovered through original pinned planner and exact CAS at 480ca0c3e653f93f45f2ff4e8230d1e7d3b07b91. The previous queued planner succeeded but its snapshot had been superseded; its archived bytes plus the verified live delta enabled an exact fresh local plan without a network workaround. In a disjoint higher plateau four selected complete progressions of 6,786,374 targets each have at least four distinct prime summands. All 27,145,496 witnesses independently replayed. No zero, no claim for other phases or the universal target. See search/next-plateau-20261206/receipt.json.
