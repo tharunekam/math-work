@@ -1,4 +1,4 @@
-"""Compile the four source files in dependency order and audit their public theorems."""
+"""Compile the source files in dependency order and audit their public theorems."""
 
 import argparse
 import hashlib
@@ -18,6 +18,10 @@ MODULES = {
         "boolean_coloring_of_countable_edges", "large_free_class_of_enumerated_map",
     ],
     "ProjectedSlots": ["independent_of_projected_slots", "row_injective_of_slots"],
+    "SingularMappingBounds": [
+        "bound_countably_many_labels", "previous_hit_label_unique", "bound_hits_in_previous_rows",
+    ],
+    "SingularMappingDiagonal": ["separate_previous_rows", "diagonal_free_rows"],
 }
 VERSION = "4.33.1"
 REVISION = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
