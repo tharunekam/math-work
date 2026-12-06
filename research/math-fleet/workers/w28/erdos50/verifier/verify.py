@@ -279,8 +279,6 @@ def lemma(compiler, receipt):
     path = subprocess.check_output([str(compiler / 'bin/lake'), 'env', 'printenv', 'LEAN_PATH'], cwd=FC, text=True).strip()
     dependencies = ':'.join(str((FC / item).resolve()) for item in path.split(':') if item)
     mounts = [(False, FC), (False, INPUTS)]
-    original = sandbox(compiler, mounts, INPUTS, ['lean', 'W28Candidate.lean'], {'LEAN_PATH': dependencies})
-    require(run_logged(original, 'standalone_source', 1800) == 0, 'unmodified lemma source did not compile')
     output = BASE / 'goal-build'
     output.mkdir()
     goal = sandbox(compiler, mounts + [(True, output)], INPUTS,
@@ -293,6 +291,14 @@ def lemma(compiler, receipt):
             require(artifact.is_file() and not artifact.is_symlink() and artifact.stat().st_nlink == 1, 'invalid goal artifact')
             artifacts.append((False, artifact))
     require(artifacts and artifacts[0][1].suffix == '.olean', 'missing expected proposition module')
+    # A lemma may use the data definitions in its separately reviewed goal module.
+    # Only sources that import that module receive its compiled read-only files.
+    imports_goal = 'import W28Goal' in (line.strip() for line in raw.splitlines())
+    source_mounts = mounts + artifacts if imports_goal else mounts
+    source_path = str(output) + ':' + dependencies if imports_goal else dependencies
+    original = sandbox(compiler, source_mounts, INPUTS, ['lean', 'W28Candidate.lean'],
+                       {'LEAN_PATH': source_path})
+    require(run_logged(original, 'standalone_source', 1800) == 0, 'unmodified lemma source did not compile')
     # Mount only the generated goal module files. The candidate is elaborated from bytes
     # with the appended guard and audit, and cannot change the goal or dependencies.
     cmd = sandbox(compiler, mounts + artifacts, INPUTS, ['lean', '--json', 'W28Audit.lean'],
