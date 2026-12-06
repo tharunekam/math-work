@@ -68,7 +68,8 @@ theorem survivors {k base n : ℕ} {primes : List ℕ}
     change (2 ^ n - 1 : ℕ).testBit i = true
     rw [Nat.testBit_two_pow_sub_one]
     exact decide_eq_true hi
-  have criterion := surv_iff (n := 2*(base+i)+1) hk (by omega) (primePats_complete valid hk)
+  have criterion := surv_iff (n := 2*(base+i)+1) (L := primePats n primes) hk (by omega)
+    (primePats_complete (S := n) valid hk)
   exact ⟨fun both => criterion.mp both.2, fun h => ⟨fullMask, criterion.mpr h⟩⟩
 
 theorem segmentScore {k base n : ℕ} {primes : List ℕ} (valid : PrimeList (k-1) primes)

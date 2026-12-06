@@ -80,7 +80,8 @@ theorem split_count (pivot threshold : ℕ) (xs : List ℕ) :
     | nil => rfl
     | cons v xs ih =>
       by_cases hl : v < pivot <;> by_cases hv : v < threshold <;>
-        simp_all [below, lower] <;> omega
+        simp_all [below, lower]
+      all_goals omega
   · rw [if_neg ht]
     induction xs with
     | nil => rfl
