@@ -1,0 +1,3 @@
+# Disjoint witnesses for Ramsey graph shattering
+
+The exact finite source at verification commit ab823b1bd7b3226babded6558618f95704460f3d reserves E inside the shattered pool T with 2^|E|>|T|. At least one adjacency pattern on E is absent from all vertices of T. Pinning it leaves every trace on T minus E realized outside T. Complementing there realizes every blue trace as well. For R(s,s)≤|T minus E|, a monochromatic s-clique in that residual pool gives 2^(|T minus E|−s)≤R(k−s,k)−1 in an actual (k,k)-avoider. The ordered sampling and original off-diagonal bridge are in the adjacent source files. This new strict native check is pending. The Ramsey root-limit question remains open.
