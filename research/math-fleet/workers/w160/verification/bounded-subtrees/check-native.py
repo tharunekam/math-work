@@ -17,8 +17,12 @@ HERE = Path(__file__).resolve().parent
 P = json.loads((HERE / "request.json").read_text())
 HIST = CONTROL / P["original_input_dir"]
 assert P["roots"] and len(set(P["roots"])) == len(P["roots"])
-assert set(P["roots"]) == {int(k) for k in P["original_timeouts"]}
-print("TIMED-OUT ORIGINAL CASES", P["original_timeouts"], flush=True)
+assert set(P["roots"]) == {int(k) for k in P["prior_failures"]}
+assert sorted(P["roots"]) == sorted(n for group in P["groups"] for n in group)
+group_number = int(os.environ["W160_GROUP"])
+assert 0 <= group_number < len(P["groups"])
+P["roots"] = P["groups"][group_number]
+print("RECOVERY GROUP", group_number, P["roots"], flush=True)
 OUT.mkdir(exist_ok=True)
 SOURCES = OUT / "sources"
 OBJECTS = OUT / "objects"
@@ -75,14 +79,15 @@ def perform():
     orders = {}
     for n in P["roots"]:
         src=CONTROL/P["geometry"]
-        st,out=command("replay-"+str(n),["node",str(HIST/"replay-direct.mjs"),str(n)],CONTROL,timeout=300)
-        assert st==0 and json.loads(out)["root"]==n
-        st,out=command("emit-"+str(n),["node",str(src/"lean/emit.cjs"),str(HIST/("root-"+str(n)+".json")),str(n),str(SOURCES/("Root"+str(n)+".lean"))],CONTROL,timeout=300)
+        packet = CONTROL / P["packet_paths"][str(n)]
+        st,out=command("replay-"+str(n),["node",str(HERE/"replay-packet.cjs"),str(src),str(packet),str(n)],CONTROL,timeout=300)
+        assert st==0 and json.loads(out)==P["policy_replays"][str(n)]
+        st,out=command("emit-"+str(n),["node",str(src/"lean/emit.cjs"),str(packet),str(n),str(SOURCES/("Root"+str(n)+".lean"))],CONTROL,timeout=300)
         assert st==0 and json.loads(out)["simplex"]==n
         root_source = SOURCES/("Root"+str(n)+".lean")
         check_bytes(root_source, P["emitted"][str(n)])
         shutil.copyfile(root_source, OUT/("original-Root"+str(n)+".lean"))
-        code,output=command("partition-"+str(n),["node",str(HERE/"split.cjs"),str(src),str(HIST/("root-"+str(n)+".json")),str(n),str(SOURCES)],CONTROL,timeout=300)
+        code,output=command("partition-"+str(n),["node",str(HERE/"split.cjs"),str(src),str(packet),str(n),str(SOURCES)],CONTROL,timeout=300)
         assert code==0
         generated=json.loads(output)
         assert generated["audit"]==P["split"][str(n)]["audit"]

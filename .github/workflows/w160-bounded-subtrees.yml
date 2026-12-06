@@ -15,7 +15,7 @@
   },
   "jobs": {
     "check": {
-      "name": "Freshly compile the repaired timed-out simplex proofs",
+      "name": "Freshly compile the repaired timed-out simplex proofs (group ${{ matrix.group }})",
       "runs-on": "ubuntu-26.04",
       "timeout-minutes": 240,
       "steps": [
@@ -51,20 +51,35 @@
         {
           "name": "Retain commands, raw logs, actual sources, source bindings, manifests and individual verdicts",
           "if": "always()",
-          "run": "mkdir -p result/checker-inputs\ncp evidence/research/math-fleet/workers/w160/verification/bounded-subtrees/{request.json,check-native.py,original-emitter.cjs,split.cjs} result/checker-inputs/\ncp evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/{checked-roots.json,replay-direct.mjs} result/checker-inputs/\npython3 - <<'PY'\nimport hashlib,os\nfrom pathlib import Path\nr=Path('result')\n(r/'runner-event.txt').write_text(os.environ['GITHUB_SHA']+'\\n'+os.environ['GITHUB_RUN_ID']+'\\n')\nfs=sorted(p for p in r.rglob('*') if p.is_file() and p!=r/'SHA256SUMS')\n(r/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(r))+'\\n' for p in fs))\nPY"
+          "run": "mkdir -p result/checker-inputs\ncp evidence/research/math-fleet/workers/w160/verification/bounded-subtrees/{request.json,check-native.py,original-emitter.cjs,split.cjs,replay-packet.cjs} result/checker-inputs/\ncp evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/{checked-roots.json,replay-direct.mjs} result/checker-inputs/\npython3 - <<'PY'\nimport hashlib,os\nfrom pathlib import Path\nr=Path('result')\n(r/'runner-event.txt').write_text(os.environ['GITHUB_SHA']+'\\n'+os.environ['GITHUB_RUN_ID']+'\\n')\nfs=sorted(p for p in r.rglob('*') if p.is_file() and p!=r/'SHA256SUMS')\n(r/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(r))+'\\n' for p in fs))\nPY"
         },
         {
           "name": "Preserve the original job artifact",
           "if": "always()",
           "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
           "with": {
-            "name": "w160-bounded-subtrees-${{ github.sha }}-${{ github.run_attempt }}",
+            "name": "w160-bounded-subtrees-${{ matrix.group }}-${{ github.sha }}-${{ github.run_attempt }}",
             "path": "result/",
             "retention-days": 30,
             "if-no-files-found": "error"
           }
         }
-      ]
+      ],
+      "strategy": {
+        "fail-fast": false,
+        "max-parallel": 2,
+        "matrix": {
+          "group": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "env": {
+        "W160_GROUP": "${{ matrix.group }}"
+      }
     }
   }
 }
