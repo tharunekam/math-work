@@ -1,18 +1,20 @@
-name: Stock-check the complete seven-file expanding graph proof
+name: Stock-check the seven self-contained W402 graph proofs
 on:
   push:
     branches: [research/math-fleet/w402]
     paths:
       - '.github/workflows/w402-growth-stock.yml'
       - 'research/math-fleet/workers/w402/search/prepare_growth_packet.py'
-      - 'research/math-fleet/workers/w402/checker/growth-packet.json'
+      - 'research/math-fleet/workers/w402/checker/self-contained-packet.json'
+      - 'research/math-fleet/workers/w402/search/self_contained_growth.mjs'
+      - 'research/math-fleet/workers/w402/self-contained-packet/**'
 permissions:
   contents: read
 concurrency:
   group: w402-growth-stock
   cancel-in-progress: true
 env:
-  CANONICAL: 41234169654ed533e029aa43b68b3ca86db527ed
+  CANONICAL: b24e21a4dca74443a5736c4fcb8d93716ef5c5ec
   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
 jobs:
@@ -49,7 +51,7 @@ jobs:
       - name: Regenerate exact sources, run canonical lint, and independently replay all eight distances
         run: |
           New-Item -ItemType Directory -Force packet | Out-Null
-          python evidence/research/math-fleet/workers/w402/search/prepare_growth_packet.py evidence/research/math-fleet/workers/w402 canonical packet
+          python evidence/research/math-fleet/workers/w402/search/prepare_growth_packet.py evidence/research/math-fleet/workers/w402 canonical packet --registration checker/self-contained-packet.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Preserve exact sources and every static-check result
         if: always()
