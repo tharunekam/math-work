@@ -85,6 +85,15 @@ def main():
             want=PLAN[prefix+'_modules']
             if prefix=='weighted' and 'HomOriginalSharp' not in selected:want={'GeneralFibreLift':want['GeneralFibreLift']}
             for n,spec in want.items():keep(z,n,rows[n],spec)
+    if 'CycleHomLift' not in selected:
+        prior=marker['physical_basis']
+        run=json.loads(shared.get('/actions/runs/'+str(prior['run'])))
+        assert run['path']=='.github/workflows/w113-original-physical-hom.yml'
+        assert run['head_branch']=='research/math-fleet/w113' and run['head_sha']==prior['head']
+        with shared.valid(shared.packet(prior)) as z:
+            previous=json.loads(z.read('CycleHomLift-verdict.json'))
+            assert previous['verified'] and previous['source_commit']==PLAN['source_commit']
+            keep(z,'CycleHomLift',previous['native'],PLAN['modules']['CycleHomLift'])
     save('verified-inputs.json',{'objects':basis,'producer_sources':marker})
     for n in selected:
         row=PLAN['modules'][n];data=(PROOF/row['path']).read_bytes()
