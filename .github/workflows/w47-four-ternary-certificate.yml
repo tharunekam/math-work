@@ -1,0 +1,50 @@
+name: W47 infinite ternary conductor certificate
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-ternary-four/TernaryTailCertificate.lean
+      - research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-ternary-four/replay.mjs
+      - .github/workflows/w47-four-ternary-certificate.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Replay the integer certificate and the pinned Lean kernel
+        env:
+          PACKET: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/weight12-ternary-four
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/four-ternary"
+          cd "$PACKET"
+          test "$(git hash-object TernaryTailCertificate.lean)" = 4f14481aa1e889847144d3c1df35599f84024855
+          test "$(git hash-object replay.mjs)" = b01dde0a8186db2be0c277b650f212002553d0b6
+          test "$(git hash-object core-input.json)" = 71e6e9757e38cad3c9cbe4e708dec75d00d3bb95
+          test "$(git hash-object receipt.json)" = 8a87b3cdbde9b85a561810b111c877fc3046c95e
+          node replay.mjs > "$RUNNER_TEMP/four-ternary/receipt.json"
+          cmp receipt.json "$RUNNER_TEMP/four-ternary/receipt.json"
+          curl -fsS --retry 3 https://raw.githubusercontent.com/google-deepmind/formal-conjectures/9097e2f90e66d2f6244209cb1c07f7120d17ec53/lean-toolchain > "$RUNNER_TEMP/four-ternary/lean-toolchain"
+          test "$(cat "$RUNNER_TEMP/four-ternary/lean-toolchain")" = leanprover/lean4:v4.33.1
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          tc="$(cat "$RUNNER_TEMP/four-ternary/lean-toolchain")"
+          elan toolchain install "$tc"
+          {
+            echo "source_commit=$GITHUB_SHA"
+            elan run "$tc" lean --version
+            echo "elan run $tc lean -DautoImplicit=false -DwarningAsError=true TernaryTailCertificate.lean"
+            elan run "$tc" lean -DautoImplicit=false -DwarningAsError=true TernaryTailCertificate.lean
+            echo checker_exit=0
+          } | tee "$RUNNER_TEMP/four-ternary/lean.log"
+          if grep -E 'sorryAx|Lean\.ofReduceBool|warning:|error:' "$RUNNER_TEMP/four-ternary/lean.log"; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-ternary-certificate
+          path: ${{ runner.temp }}/four-ternary/
