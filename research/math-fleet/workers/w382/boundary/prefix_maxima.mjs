@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { maskCapacities } from '../census/catalogue_search.mjs';
@@ -118,38 +119,42 @@ function checkIndependent(maxima, samples) {
   return {suffix_populations:suffixes.map(a=>a.length),sample_records:answer,total_checked:answer.reduce((a,b)=>a+b[3],0)};
 }
 
-const reference = JSON.parse(readFileSync(new URL('prefix-maxima.json', import.meta.url)));
-const independent = JSON.parse(readFileSync(new URL('prefix-maxima-independent.json', import.meta.url)));
-const original = readFileSync(new URL('../census/population22.u64le',import.meta.url));
-assert.equal(createHash('sha256').update(original).digest('hex'),'cf25d3078d127dd9d089da067b4fa8ea7e65aacd9eed8bb18eb7717f230101f0');
-const words = Array.from({length:265779}, (_,j)=>Number(original.readBigUInt64LE(8*j)));
-const projections = new Set(words.map(w=>w%2**22));
-const caps = maskCapacities(20);
-const maxima = new Uint8Array(2**22);
-const solver = {free:0,nodes:0,counts:[0,0,0,0],parts:0};
-for (let start=0;start<maxima.length;start+=65536) {
-  const r = boundaryPrefixMax({start, stop:start+65536},caps);
-  maxima.set(r.maxima,start);
-  solver.free+=r.freePrefixes;
-  solver.nodes+=r.nodes;
-  solver.parts++;
-  for(let k=19;k<=22;k++)solver.counts[k-19]+=r.counts[k];
+export { boundaryPrefixMax, numericTriple, popcount, projectionSummary };
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const reference = JSON.parse(readFileSync(new URL('prefix-maxima.json', import.meta.url)));
+  const independent = JSON.parse(readFileSync(new URL('prefix-maxima-independent.json', import.meta.url)));
+  const original = readFileSync(new URL('../census/population22.u64le',import.meta.url));
+  assert.equal(createHash('sha256').update(original).digest('hex'),'cf25d3078d127dd9d089da067b4fa8ea7e65aacd9eed8bb18eb7717f230101f0');
+  const words = Array.from({length:265779}, (_,j)=>Number(original.readBigUInt64LE(8*j)));
+  const projections = new Set(words.map(w=>w%2**22));
+  const caps = maskCapacities(20);
+  const maxima = new Uint8Array(2**22);
+  const solver = {free:0,nodes:0,counts:[0,0,0,0],parts:0};
+  for (let start=0;start<maxima.length;start+=65536) {
+    const r = boundaryPrefixMax({start, stop:start+65536},caps);
+    maxima.set(r.maxima,start);
+    solver.free+=r.freePrefixes;
+    solver.nodes+=r.nodes;
+    solver.parts++;
+    for(let k=19;k<=22;k++)solver.counts[k-19]+=r.counts[k];
+  }
+  for(let p=0;p<maxima.length;p++)assert.equal(maxima[p]===22,projections.has(p));
+  const {bits,attainable,upward} = projectionSummary(maxima);
+  const numericBan = numericTriple(),survivors=[0,0,0,0];
+  for(const word of words){
+    const w=BigInt(word);
+    let expected=0n;
+    for(let d=1n;d<=22n;d++)expected|=(w<<d)&(w<<(2n*d))&(w<<(3n*d));
+    const b=numericBan(word);
+    assert.equal(b, Number(expected>>45n));
+    for(let k=0;k<4;k++)survivors[k]+=bits[k][(2**22-1)^b];
+  }
+  const report={k:[19,20,21,22],maxima_digest:createHash('sha256').update(maxima).digest('hex'),
+    exact_prefixes:attainable,upward_indices:upward,whole22_survivors:survivors,solver};
+  assert.deepEqual(report,reference);
+  const sampled=checkIndependent(maxima,independent.sample_records.map(row=>row[0]));
+  assert.deepEqual(sampled,independent);
+  console.log(JSON.stringify({report, sampled_prefixes:sampled.sample_records.length,
+    independent_suffixes_checked:sampled.total_checked}));
 }
-for(let p=0;p<maxima.length;p++)assert.equal(maxima[p]===22,projections.has(p));
-const {bits,attainable,upward} = projectionSummary(maxima);
-const numericBan = numericTriple(),survivors=[0,0,0,0];
-for(const word of words){
-  const w=BigInt(word);
-  let expected=0n;
-  for(let d=1n;d<=22n;d++)expected|=(w<<d)&(w<<(2n*d))&(w<<(3n*d));
-  const b=numericBan(word);
-  assert.equal(b, Number(expected>>45n));
-  for(let k=0;k<4;k++)survivors[k]+=bits[k][(2**22-1)^b];
-}
-const report={k:[19,20,21,22],maxima_digest:createHash('sha256').update(maxima).digest('hex'),
-  exact_prefixes:attainable,upward_indices:upward,whole22_survivors:survivors,solver};
-assert.deepEqual(report,reference);
-const sampled=checkIndependent(maxima,independent.sample_records.map(row=>row[0]));
-assert.deepEqual(sampled,independent);
-console.log(JSON.stringify({report, sampled_prefixes:sampled.sample_records.length,
-  independent_suffixes_checked:sampled.total_checked}));
