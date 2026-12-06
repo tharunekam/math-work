@@ -29,13 +29,13 @@ theorem cumulative_spec (p : ℕ) (xs : List ℕ) (a n : ℕ) :
       simp only [cumulative, List.getElem?_cons_succ, List.take_succ_cons, below_cons]
       simpa only [Nat.add_assoc] using ih (a := a + if v < p then 1 else 0) (n := n)
 
-def prefix (p : ℕ) (xs : List ℕ) : ℕ → ℕ :=
+def prefixRank (p : ℕ) (xs : List ℕ) : ℕ → ℕ :=
   let array := (cumulative p 0 xs).toArray
   let total := below p xs
   fun n => array[n]?.getD total
 
-theorem prefix_spec (p : ℕ) (xs : List ℕ) (n : ℕ) : prefix p xs n = below p (xs.take n) := by
-  simpa only [prefix, List.getElem?_toArray, Nat.zero_add] using cumulative_spec p xs 0 n
+theorem prefix_spec (p : ℕ) (xs : List ℕ) (n : ℕ) : prefixRank p xs n = below p (xs.take n) := by
+  simpa only [prefixRank, List.getElem?_toArray, Nat.zero_add] using cumulative_spec p xs 0 n
 
 theorem constant_below (p v : ℕ) (xs : List ℕ) (same : ∀ u ∈ xs, u = v) :
     below p xs = if v < p then xs.length else 0 := by
@@ -73,7 +73,7 @@ def build : (height low : ℕ) → (xs : List ℕ) →
       simp only [pow_succ] at range
       dsimp [pivot] at *
       omega)
-    branch pivot xs (prefix pivot xs) (prefix_spec pivot xs) left right
+    branch pivot xs (prefixRank pivot xs) (prefix_spec pivot xs) left right
 
 theorem rank_spec (height low : ℕ) (xs : List ℕ)
     (span : ∀ v ∈ xs, low ≤ v ∧ v < low + 2^height) (t n : ℕ) :
@@ -156,12 +156,13 @@ theorem three_ranges :
     ((Finset.Icc 1 2048).filter (fun u => ∀ q ∈ Nat.primesLE 43, ¬ q ∣ u)).card = 296 := by
   have run : 127 - dict2048.read 14 127 = 26 ∧ 509 - dict2048.read 24 509 = 89 ∧
       2048 - dict2048.read 44 2048 = 296 := by decide +kernel
-  simpa only [rough_query (cap := 43) (height := 6) (size := 2048)
-      (by decide) (by decide : 127 ≤ 2048) (by decide : 13 ≤ 43),
-    rough_query (cap := 43) (height := 6) (size := 2048)
-      (by decide) (by decide : 509 ≤ 2048) (by decide : 23 ≤ 43),
-    rough_query (cap := 43) (height := 6) (size := 2048)
-      (by decide) (by decide : 2048 ≤ 2048) (by decide : 43 ≤ 43)] using run
+  unfold dict2048 at run
+  exact ⟨(rough_query (cap := 43) (height := 6) (size := 2048)
+      (by decide) (by decide : 127 ≤ 2048) (by decide : 13 ≤ 43)).trans run.1,
+    (rough_query (cap := 43) (height := 6) (size := 2048)
+      (by decide) (by decide : 509 ≤ 2048) (by decide : 23 ≤ 43)).trans run.2.1,
+    (rough_query (cap := 43) (height := 6) (size := 2048)
+      (by decide) (by decide : 2048 ≤ 2048) (by decide : 43 ≤ 43)).trans run.2.2⟩
 
 #print axioms label_balance
 #print axioms rough_query

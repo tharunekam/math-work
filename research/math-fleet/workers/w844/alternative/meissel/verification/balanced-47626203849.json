@@ -1,0 +1,33 @@
+{
+  "run": "https://github.com/tharunekam/math-work/actions/runs/47626203849/job/146008103554",
+  "original_native_log_sha256": "4faa0db97ab0a67dd3d0360b158c64dc36ceb7a457baad02a768cbe29b817384",
+  "passed": {
+    "RoughRank": 0,
+    "SegmentDonor": 0,
+    "WeightedBlock": 0
+  },
+  "failed": {
+    "BalancedRank": 1
+  },
+  "original_source_sha256": "1b2562a06f67e7ba91266d1f90efe6445713f149350aea2286206a7f84ebc201",
+  "corrected_source_sha256": "824154e61407f3cff3314560e85521d0ba43bafbec2151603d6ca15624edef2d",
+  "original_diagnostics": "2026-12-06T11:32:54.6775974Z 'W844.RoughRank.label_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n2026-12-06T11:32:54.6777144Z 'W844.RoughRank.rough_card' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n2026-12-06T11:32:54.6778237Z 'W844.RoughRank.branch' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n2026-12-06T11:32:54.7048060Z W844_MODULE_EXIT RoughRank 0\r\n2026-12-06T11:33:17.9118145Z BalancedRank.lean:32:3: error: unexpected token 'prefix'; expected identifier\r\n2026-12-06T11:33:17.9119192Z BalancedRank.lean:37:51: error: unexpected token 'prefix'; expected term\r\n2026-12-06T11:33:17.9120398Z BalancedRank.lean:37:58: error: unexpected identifier; expected ':'\r\n2026-12-06T11:33:17.9121522Z BalancedRank.lean:38:20: error: unexpected token ','; expected ':'\r\n2026-12-06T11:33:17.9123456Z BalancedRank.lean:76:21: error: unexpected token 'prefix'; expected ')', '↑', '↥', '⇑' or term\r\n2026-12-06T11:33:17.9124568Z BalancedRank.lean:76:27: error: unexpected identifier; expected ':'\r\n2026-12-06T11:33:17.9125549Z BalancedRank.lean:91:2: error: Tactic `decide` failed for proposition\r\n2026-12-06T11:33:17.9132504Z BalancedRank.lean:158:47: error: Tactic `decide` failed for proposition\r\n2026-12-06T11:33:17.9138117Z BalancedRank.lean:159:2: error: Type mismatch: After simplification, term\r\n2026-12-06T11:33:17.9145743Z 'W844.BalancedRank.label_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n2026-12-06T11:33:17.9146916Z 'W844.BalancedRank.rough_query' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\r\n2026-12-06T11:33:17.9148136Z 'W844.BalancedRank.three_ranges' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\r\n2026-12-06T11:33:17.9149294Z 'W844.BalancedRank.cumulative_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n2026-12-06T11:33:17.9151260Z 'W844.BalancedRank.rank_spec' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\r\n2026-12-06T11:33:17.9152478Z 'W844.BalancedRank.sample_queries' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\r\n2026-12-06T11:33:17.9211185Z W844_MODULE_EXIT BalancedRank 1\r\n2026-12-06T11:33:51.7838096Z W844_MODULE_EXIT SegmentDonor 0\r\n2026-12-06T11:34:18.3646277Z W844_MODULE_EXIT WeightedBlock 0\r",
+  "checks": [
+    {
+      "n": 127,
+      "p": 13,
+      "count": 26
+    },
+    {
+      "n": 509,
+      "p": 23,
+      "count": 89
+    },
+    {
+      "n": 2048,
+      "p": 43,
+      "count": 296
+    }
+  ],
+  "correction": "Lean 4.33.1 reserves `prefix`. The executable rank lookup now has the identifier prefixRank. The three example equalities unfold the explicitly named dictionary and apply each proved rough_query directly."
+}
