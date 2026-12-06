@@ -1,0 +1,98 @@
+{
+  "computed_at": "2026-12-06 02:09:03 UTC",
+  "method": "Lehmer prime-counting recurrence with disjoint ordinary sieve and six-prime wheel for the partial sieve function.",
+  "source_git_blob": "3960d518f6acf9bf75dabe5772fd274bb3f9a174",
+  "source_sha256": "3684b9448bae1c5c93253ffad0a05006b2b31fd2b542b61f36b4a474a32e6315",
+  "reproduction_command": "node research/math-fleet/workers/w844/ranks/independent-lehmer.mjs",
+  "execution": "JavaScript V8 evaluation of the exact primeCounts function archived in the adjacent source, on the five inputs listed there.",
+  "independent_of": [
+    "the LMO-style special-leaf decomposition in the Lean source",
+    "recorded Cat I and middle sums",
+    "expected prime-count ranks"
+  ],
+  "result": {
+    "algorithm": "Lehmer prime counting",
+    "sieve_limit": 5487270,
+    "rows": [
+      {
+        "input": 28006150079,
+        "prime_count": 1217243858,
+        "milliseconds": 147
+      },
+      {
+        "input": 204778727327,
+        "prime_count": 8190661670,
+        "milliseconds": 1087
+      },
+      {
+        "input": 555157672301,
+        "prime_count": 21351698638,
+        "milliseconds": 2801
+      },
+      {
+        "input": 11092009835083,
+        "prime_count": 382482495196,
+        "milliseconds": 52291
+      },
+      {
+        "input": 30110134441897,
+        "prime_count": 1003670521508,
+        "milliseconds": 142274
+      }
+    ],
+    "cache_entries": 709179
+  },
+  "small_calibration": {
+    "algorithm": "Lehmer prime counting",
+    "sieve_limit": 167350,
+    "rows": [
+      {
+        "input": 32767,
+        "prime_count": 3512,
+        "milliseconds": 0
+      },
+      {
+        "input": 32768,
+        "prime_count": 3512,
+        "milliseconds": 0
+      },
+      {
+        "input": 32769,
+        "prime_count": 3512,
+        "milliseconds": 0
+      },
+      {
+        "input": 100000,
+        "prime_count": 9592,
+        "milliseconds": 0
+      },
+      {
+        "input": 1000000,
+        "prime_count": 78498,
+        "milliseconds": 0
+      },
+      {
+        "input": 10000000,
+        "prime_count": 664579,
+        "milliseconds": 1
+      },
+      {
+        "input": 100000000,
+        "prime_count": 5761455,
+        "milliseconds": 2
+      },
+      {
+        "input": 1000000000,
+        "prime_count": 50847534,
+        "milliseconds": 27
+      },
+      {
+        "input": 28006150079,
+        "prime_count": 1217243858,
+        "milliseconds": 697
+      }
+    ],
+    "cache_entries": 20584
+  },
+  "verification_scope": "These are independent numerical checks. The canonical submission still requires the stock Lean checker on the remaining middle-sum obligations."
+}
