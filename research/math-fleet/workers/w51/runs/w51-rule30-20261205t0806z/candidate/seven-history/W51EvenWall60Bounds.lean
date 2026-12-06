@@ -1,5 +1,5 @@
 import W51EvenWallCover
-import W51EvenWall60Calibration
+import W51EvenWall60Blocks
 
 /-! A certificate at chunk c stores the surviving lanes after time 112.
 Only chunk 1400 needs the additional check through time 114.  Keeping
@@ -7,25 +7,7 @@ the survivor mask also identifies all extremal initial conditions. -/
 namespace W51.EvenWall60Bounds
 
 open W51.EvenWallCheck W51.EvenWallSound W51.EvenWallCover W51.EvenWall60Calibration
-open W51.ForcedHalf
-
-def verified (c : Nat) : Bool :=
-  decide (last113 c=target c) && (if c=1400 then check 60 115 18 c else true)
-
-def Chunks (lo count : Nat) : Prop := ∀ c, lo≤c → c<lo+count → verified c=true
-
-theorem block_of_fin (lo count : Nat) (h : ∀ i : Fin count, verified (lo+i.val)=true) :
-    Chunks lo count := by
-  intro c lower upper
-  have eq : lo+(c-lo)=c := by omega
-  simpa only [eq] using h ⟨c-lo,by omega⟩
-
-theorem combine {lo a b : Nat} (first : Chunks lo a) (second : Chunks (lo+a) b) :
-    Chunks lo (a+b) := by
-  intro c low high
-  by_cases left : c<lo+a
-  · exact first c low left
-  · exact second c (by omega) (by omega)
+open W51.ForcedHalf W51.EvenWall60Blocks
 
 private theorem positive {X} (e : Evolves (fun _ => false) X) (K : Nat) (wk : 60≤K)
     (finite : ∀ j, 60≤j → X 0 j=false) (black : ∀ t, t<K → t%2=0 → X t 0=true) :
@@ -90,8 +72,6 @@ theorem deadline (all : Chunks 0 4096) {X} (e : Evolves (fun _ => false) X)
   rw [empty,Nat.zero_testBit] at impossible
   contradiction
 
-#print axioms block_of_fin
-#print axioms combine
 #print axioms surviving_code
 #print axioms deadline
 end W51.EvenWall60Bounds
