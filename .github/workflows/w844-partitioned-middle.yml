@@ -12,19 +12,23 @@ permissions:
   actions: write
 jobs:
   check:
-    runs-on: ubuntu-24.04-arm
+    runs-on: windows-latest
     timeout-minutes: 210
     strategy:
       fail-fast: false
       matrix:
         endpoint: [3, 4]
     env:
+      PYTHONUTF8: "1"
       BASE: 59d40954bce334e5dab6607ac79ec70648461fb2
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       WORKER: research/math-fleet/workers/w844/components-partitioned
       ENDPOINT: ${{ matrix.endpoint }}
     steps:
+      - name: Preserve exact checked source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
       - name: Preserve started verification and retire owned superseded queued runs
         id: capacity
         env:
@@ -51,16 +55,25 @@ jobs:
                   record.update(cancellation_exit=result.returncode, cancellation_stderr=result.stderr)
               records.append(record)
               return record
-          proceed = True
-          for run, expected in [[47573760240,"ab10b5c037f91eecb20b1a6cb0410573f83fcadb"],[47573316087,"872aef1beed15536e5c9533c897e11efdb701cde"],[47566550158,"d98ed893be00ba45908b1fb395809ca12df1f3fa"],[47559797629,"c8838f9bb739267fa964aa6bb41c7bf77e3a4b31"],[47559331803,"a510ebafa4de2534ab6c2aeb310d58dc36ed3e01"],[47558575725,"72ae653f3bb428e09bdb378ec00df9656fb3f206"],[47557741910,"41e0bf18ce3b2d1f49a0d6ef6b02f5d1d58bb6d4"],[47588188807,"29c37b28903e427f875ca46f3d78f51a01d094ec"],[47591787479,"21506c9c451e58289d18b66cf61886e8a5c814ed"],[47595185377,"55b2606bff3ea8ad849be1886f4c7aab72641a6e"]]:
-              retire(run, expected)
-          record = {"replacement_reason": "The partition reductions now apply arithmetic only to goals left open by rewriting. Earlier verification runs are retired only if still queued.",
+          previous = retire(47595984260, "d1d3ccc938885682a299a39161a5fe33e7d25202")
+          proceed = previous["observed_status"] != "in_progress" and previous["conclusion"] != "success"
+          if previous["observed_status"] == "queued" and previous.get("cancellation_exit") != 0:
+              refreshed = read(47595984260)
+              proceed = refreshed["status"] == "completed" and refreshed.get("conclusion") == "cancelled"
+          if proceed:
+              for run, expected in [[47573760240,"ab10b5c037f91eecb20b1a6cb0410573f83fcadb"],[47573316087,"872aef1beed15536e5c9533c897e11efdb701cde"],[47566550158,"d98ed893be00ba45908b1fb395809ca12df1f3fa"],[47559797629,"c8838f9bb739267fa964aa6bb41c7bf77e3a4b31"],[47559331803,"a510ebafa4de2534ab6c2aeb310d58dc36ed3e01"],[47558575725,"72ae653f3bb428e09bdb378ec00df9656fb3f206"],[47557741910,"41e0bf18ce3b2d1f49a0d6ef6b02f5d1d58bb6d4"],[47588188807,"29c37b28903e427f875ca46f3d78f51a01d094ec"],[47591787479,"21506c9c451e58289d18b66cf61886e8a5c814ed"],[47595185377,"55b2606bff3ea8ad849be1886f4c7aab72641a6e"]]:
+                  retire(run, expected)
+          record = {"replacement_reason": "A current ARM check with the same Lean sources has remained queued. The Windows setup reproduces the pinned canonical checker that reached an original Lean verdict in W100 run 47596551277.",
                     "proceed": proceed, "unchanged_checkpoint_files": 8, "runs": records}
           pathlib.Path("results/supersession.json").write_text(json.dumps(record, indent=2) + "\n")
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("proceed=" + str(proceed).lower() + "\n")
           print(json.dumps(record), flush=True)
           PY
+      - if: steps.capacity.outputs.proceed == 'true'
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
       - if: steps.capacity.outputs.proceed == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -114,28 +127,62 @@ jobs:
           git commit -qm 'Verify exact finite middle-sum partitions on the registered A247824 reduction'
           git rev-parse HEAD > ../results/clean-commit.txt
           git cat-file commit HEAD > ../results/clean.commit
-      - name: Install the pinned Lean and Mathlib toolchain
+      - name: Install the previously verified native Windows compiler
         if: steps.capacity.outputs.proceed == 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Install the catalog Mathlib cache
         shell: bash
+        if: steps.capacity.outputs.proceed == 'true'
         run: |
           set -euo pipefail
-          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
-          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
-          bash "$installer" -y --no-modify-path --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          export PATH="$HOME/.elan/bin:$PATH"
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
-          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
           lean --version | tee ../results/lean-version.txt
-          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
-          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
       - name: Run each stock check and preserve its original receipt immediately
         if: steps.capacity.outputs.proceed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
-        run: python3 work/"$WORKER"/check.py
+        run: |
+          set -euo pipefail
+          export PATH="/usr/bin:$PATH"
+          python3() { command python3 -X utf8 "$@"; }
+          pwd() { builtin pwd -W "$@"; }
+          export -f python3 pwd
+          export WORKER_BASH="$(cygpath -w "$(type -P bash)")"
+          export OMA_FC="$(pwd)/formal"
+          python3 work/"$WORKER"/check.py
       - name: Preserve complete diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

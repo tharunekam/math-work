@@ -21,7 +21,9 @@ target_id = (
 )
 targets = ["reductions/" + target_id + ".lean"]
 targets += ["proofs/" + target_id + ".H" + str(part) + ".lean" for part in range(1, 5)]
-environment = dict(os.environ, OMA_FC=str(workspace / "formal"))
+environment = dict(os.environ)
+environment.setdefault("OMA_FC", (workspace / "formal").as_posix())
+checker_shell = environment.get("WORKER_BASH", "bash")
 summary = []
 
 def save_record(record, path):
@@ -65,7 +67,8 @@ for index, target in enumerate(targets):
             ["python3", "-I", "tools/lint.py", target, "data/catalog.json"],
             cwd=canonical, stdout=output, stderr=error,
         )
-    command = ["bash", "tools/check.sh", target, str(directory / "verdict.json")]
+    verdict_argument = pathlib.Path(os.path.relpath(directory / "verdict.json", canonical)).as_posix()
+    command = [checker_shell, "tools/check.sh", target, verdict_argument]
     command_text = "OMA_FC=" + shlex.quote(environment["OMA_FC"]) + " " + shlex.join(command)
     (directory / "check-command.txt").write_text(command_text + "\n")
     print("Checking " + target, flush=True)
