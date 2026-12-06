@@ -21,6 +21,7 @@ jobs:
         persist-credentials: false
         sparse-checkout-cone-mode: false
         sparse-checkout: |
+          /research/math-fleet/workers/w113/checks/original-readback/recover_published_trees.py
           /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/sound-retry/
           /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/CycleControlSound.lean
           /research/math-fleet/workers/w113/checks/original-uniform-cycle-readback/15950227580-original.zip
@@ -46,6 +47,10 @@ jobs:
           /.github/actions/w113-modular-lean/
           /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
           /research/math-fleet/workers/w113/release/final/integrated.py
+    - name: Recover the exact already uploaded numerical and native originals
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 -I -u control/research/math-fleet/workers/w113/checks/original-readback/recover_published_trees.py uniform-cycle
     - uses: ./evidence/.github/actions/w113-modular-lean
     - name: Interpret the original numerical coefficients over the reals
       env:

@@ -35,6 +35,8 @@ def read_json(path):
 def check_objects(request, build):
     digest = '416b8fc769d6c94d15d392a9e8fa09866f27f9f75d00c954923a4d788cc177ec'
     packet = REC / '15950227580-original.zip'
+    if not packet.is_file():
+        packet=Path(os.environ['RUNNER_TEMP'])/'w113-sealed-recovery/uniform-cycle/15950227580-original.zip'
     assert len(packet.read_bytes()) == 995028 and sha(packet.read_bytes()) == digest
     accepted = {}
     old_entries = {m['module']:m for m in request['modules']}

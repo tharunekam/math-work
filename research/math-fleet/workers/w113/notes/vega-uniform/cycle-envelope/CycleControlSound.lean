@@ -58,7 +58,8 @@ private theorem poly_nonnegative (x : Row) (p q k : Nat) (hq : 1≤q)
   apply endpoint_nonnegative _ _ _ _ _ (k:ℝ) (by exact_mod_cast (show 0<_ from hq)) (Nat.cast_nonneg _)
   have cast : (x.a:ℝ)*(q*q)+x.b*(p*q)+x.c*(p*p)=
       (targetA x:ℝ)*(q*q)+targetB x*(p*q)+targetC x*(p*p)+k := by
-    unfold poly at h
+    change x.a*(q*q)+(x.b*(p*q)+x.c*(p*p)) =
+      (targetA x*(q*q)+(targetB x*(p*q)+targetC x*(p*p)))+k at h
     push_cast
     exact_mod_cast (by simpa only [Nat.add_assoc] using h :
       x.a*(q*q)+x.b*(p*q)+x.c*(p*p)=targetA x*(q*q)+targetB x*(p*q)+targetC x*(p*p)+k)
@@ -73,7 +74,8 @@ private theorem mixed_nonnegative (x : Row) (hq : 1≤x.q) (hs : 1≤x.s)
     (by exact_mod_cast (show 0<_ from hq)) (by exact_mod_cast (show 0<_ from hs)) (Nat.cast_nonneg _)
   have cast : 2*(x.a:ℝ)*(x.q*x.s)+x.b*(x.p*x.s+x.r*x.q)+2*x.c*(x.p*x.r)=
       2*(targetA x:ℝ)*(x.q*x.s)+targetB x*(x.p*x.s+x.r*x.q)+2*targetC x*(x.p*x.r)+x.middle := by
-    unfold twiceMixed at h
+    change 2*x.a*(x.q*x.s)+(x.b*(x.p*x.s+x.r*x.q)+2*x.c*(x.p*x.r)) =
+      (2*targetA x*(x.q*x.s)+(targetB x*(x.p*x.s+x.r*x.q)+2*targetC x*(x.p*x.r)))+x.middle at h
     push_cast
     exact_mod_cast (by simpa only [Nat.add_assoc] using h :
       2*x.a*(x.q*x.s)+x.b*(x.p*x.s+x.r*x.q)+2*x.c*(x.p*x.r)=
