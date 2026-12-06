@@ -135,7 +135,8 @@ groups = {
       "evidence",
       "finite",
       [
-        "ThirteenMetricRigidity"
+        "CircleChordProgressions", "CyclicRimGeometry", "ComplexMetricSimilarity",
+        "ThirteenMetricRigidity", "ThirteenMetricSimilarity"
       ]
     ]
   ]
