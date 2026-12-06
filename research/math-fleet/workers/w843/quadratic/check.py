@@ -37,6 +37,10 @@ def main():
             "Y_lt_139020_through_541",
             "Y_lt_2776620_through_997",
         ]),
+        "DyadicWheel": ("Fleet687.DyadicWheel", [
+            "dyadic_tail_card", "mass_le_card_div", "mass_four_fifths",
+            "Y_below_dyadic_window", "Y_subexponential_all_cutoffs",
+        ]),
         "PrimeCountBridge": ("Fleet687.PrimeCount", [
             "covered_lt_window", "prime_count_majorant", "eventually_log_square",
             "little_o_of_quadratic", "residual_of_quadratic",
