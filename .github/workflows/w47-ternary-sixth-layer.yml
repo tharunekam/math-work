@@ -1,0 +1,29 @@
+name: W47 ternary primitive discriminants
+on:
+  push:
+    branches: [verify/w47-ternary-sixth-layer]
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 190
+    strategy:
+      fail-fast: false
+      matrix:
+        period: [4374, 8748]
+        phase: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install integer polynomial arithmetic
+        run: sudo apt-get update -qq && sudo apt-get install -y libflint-dev
+      - name: Compile exact discriminant checker
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods
+        run: cc -O3 conditional-discriminant.c -lflint -lgmp -o /tmp/ternary-discriminant
+      - name: Check primitive cofactor
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods
+        run: python3 ternary-sixth-layer.py ${{ matrix.period }} ${{ matrix.phase }} /tmp/ternary-discriminant /tmp/ternary-${{ matrix.period }}-${{ matrix.phase }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ternary-${{ matrix.period }}-${{ matrix.phase }}
+          path: /tmp/ternary-${{ matrix.period }}-${{ matrix.phase }}.json
