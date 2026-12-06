@@ -16,7 +16,7 @@ objects.mkdir(parents=True, exist_ok=True)
 modules = []
 
 def checked_source(data):
-    content = (workspace / "work" / data["path"]).read_bytes()
+    content = (workspace / data.get("checkout", "work") / data["path"]).read_bytes()
     digest = hashlib.sha256(content).hexdigest()
     blob = hashlib.sha1(b"blob " + str(len(content)).encode("ascii") + b"\0" + content).hexdigest()
     assert (blob, digest, len(content)) == (data["blob"], data["sha256"], data["bytes"]), data["target"]
@@ -62,26 +62,33 @@ def check_assembly(module, file, declarations):
         require_axioms(report, declaration)
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--scope", required=True, choices=["first", "second", "whole"])
+parser.add_argument("--scope", required=True, choices=["first", "second", "whole", "exclusions"])
 scope = parser.parse_args().scope
 first = here.parent / "e3-closure"
 sources = json.loads((here / "sources.json").read_text(encoding="utf-8"))
-if scope in ("first", "whole"):
+if scope in ("first", "whole", "exclusions"):
     for data in json.loads((first / "sources.json").read_text(encoding="utf-8")):
         compile_proof("W844Input" + data["name"], data)
     compile_module("W844ExactEndpoint", (first / "ExactEndpoint.lean").read_bytes())
     check_assembly("W844ClosedCount", first / "ClosedCount.lean",
                    ["W844Closure.registered", "W844Closure.exact_count"])
-if scope in ("second", "whole"):
+if scope in ("second", "whole", "exclusions"):
     for data in sources["proofs"]:
         if data["module"].startswith("W844Second"):
             compile_proof(data["module"], data)
     compile_module("W844SecondExactEndpoint", (here / "ExactEndpoint.lean").read_bytes())
     check_assembly("W844SecondClosedCount", here / "ClosedCount.lean",
                    ["W844SecondClosure.registered", "W844SecondClosure.exact_count"])
-if scope == "whole":
+if scope in ("whole", "exclusions"):
     for data in sources["proofs"]:
         if data["module"].startswith("W844Small"):
             compile_proof(data["module"], data)
     check_assembly("W844ClosedAbsoluteBounds", here / "ClosedAbsoluteBounds.lean",
                    ["W844AbsoluteBounds.complete", "W844AbsoluteBounds.exact_counts"])
+if scope == "exclusions":
+    canonical = json.loads((here / "canonical-proofs.json").read_text(encoding="utf-8"))
+    for data in canonical["canonical_proofs"]:
+        compile_proof(data["module"], {**data, "checkout": "canonical", "path": data["target"]})
+    check_assembly("W844AllExclusions", here / "AllExclusions.lean",
+                   ["W844AbsoluteBounds.eight_counts", "W844AbsoluteBounds.all_bounds",
+                    "W844AbsoluteBounds.all_exclusions"])
