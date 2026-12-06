@@ -1,0 +1,28 @@
+name: Read official upstream checker records for existing ordinary PRs
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths: [.github/workflows/w844-official-pr-census.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9d62611267d9b0c4a1c71a960a38f0f64f243213
+          sparse-checkout: research/math-fleet/workers/w844/verification/upstream-open-prs
+          persist-credentials: false
+      - name: Read existing PR heads and compare exact signed archive digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w844/verification/upstream-open-prs/official_census.py results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: official-fleet-census-${{ github.run_id }}
+          path: results/
+          retention-days: 30
