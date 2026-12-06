@@ -1,0 +1,74 @@
+name: Verify all 8784 oriented residual crossings on 90 original sites
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-crossing-witness.yml'
+      - 'research/math-fleet/workers/w382/boundary/CrossingWitness.lean'
+      - 'research/math-fleet/workers/w382/joins/DenseHalfIndex.lean'
+      - 'research/math-fleet/workers/w382/boundary/check_crossing_witnesses.py'
+      - 'research/math-fleet/workers/w382/boundary/crossing-residuals*'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: w382-residual-crossings
+  cancel-in-progress: true
+jobs:
+  prove:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      PYTHONUTF8: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/joins
+            research/math-fleet/workers/w382/checker
+      - name: Verify the native compiler archive and pinned source heads
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git -C current rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'worker head mismatch' }
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          & $compiler --version
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+      - name: Check the physical progression in each reported pair
+        run: node current/research/math-fleet/workers/w382/boundary/check_crossing_residuals.mjs
+      - name: Compile the original-variable proofs and audit their dependencies
+        shell: pwsh
+        run: |
+          python current/research/math-fleet/workers/w382/boundary/check_crossing_witnesses.py build "$env:W382_LEAN"
+          if ($LASTEXITCODE -ne 0) { throw 'residual kernel failed' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: residual-crossings-${{ github.sha }}
+          path: |
+            build/OriginalPair*
+            build/AllOriginalCrossings*
+            build/CrossingWitness*
+            build/DenseHalfIndex*
+            build/AuditOriginalCrossings*
+            build/crossing-witnesses-receipt.json
+            build/*.log
+          retention-days: 30
