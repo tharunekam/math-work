@@ -1,6 +1,8 @@
 // Build a bounded integer rectangle packing using the order encoding.
 // The MiniSat instance uses one-based signed literals in its public JS API.
-export function packSquare(S, labels, fixed, library, options = {}) {
+export function packRectangles(S, inventory, fixed, library, options = {}) {
+  const dimensions = new Map(inventory.map(([id,u,v])=>[id,[Math.min(u,v),Math.max(u,v)]]));
+  const labels=inventory.map(p=>p[0]);
   const begin = Date.now();
   const solver = new library.MinisatSolver();
   const variable = () => solver.new_var() + 1;
@@ -20,32 +22,33 @@ export function packSquare(S, labels, fixed, library, options = {}) {
     for (let i=1; i<xs.length; i++) clause(-xs[i],xs[i-1]);
     return t => t <= lo ? one : t > hi ? -one : xs[t-lo-1];
   }
-  function axis(min, max, k, extra) {
+  function axis(min, max, k, delta, extra) {
     const start = chain(min,max);
-    const end = chain(min+k,Math.min(S,max+k+1));
-    for (let t=min+k+1;t<=max+k+1;t++) {
-      // end >= t iff start >= t-k or (extra and start >= t-k-1).
-      const y=end(t), a=start(t-k), b=start(t-k-1);
+    const end = chain(min+k,Math.min(S,max+k+delta));
+    for (let t=min+k+1;t<=max+k+delta;t++) {
+      // end >= t iff start >= t-k or (extra and start >= t-k-delta).
+      const y=end(t), a=start(t-k), b=start(t-k-delta);
       clause(-a,y); clause(-extra,-b,y);
       clause(-y,a,extra); clause(-y,a,b);
     }
     return {start,end};
   }
-  if (!Number.isInteger(S) || S<1 || labels.some(k=>!Number.isInteger(k)||k<1||k>=S) ||
+  if (!Number.isInteger(S) || S<1 || inventory.some(([id,u,v])=>![id,u,v].every(Number.isSafeInteger)||u<1||v<1||u>S||v>S) ||
       new Set(labels).size!==labels.length || new Set(fixed.map(p=>p[0])).size!==fixed.length ||
       fixed.some(p=>!labels.includes(p[0]))) throw Error('invalid inventory');
   const byK = new Map(fixed.map(p=>[p[0],p]));
-  const shapes = labels.map(k => {
-    const f = byK.get(k);
+  const shapes = labels.map(id => {
+    const [k,l]=dimensions.get(id),delta=l-k;
+    const f = byK.get(id);
     if (f) {
       const [,x,y,w,h]=f;
-      if (!((w===k&&h===k+1)||(w===k+1&&h===k)) || x<0 || y<0 || x+w>S || y+h>S)
+      if (!((w===k&&h===l)||(w===l&&h===k)) || x<0 || y<0 || x+w>S || y+h>S)
         throw Error('invalid fixed rectangle');
       const exact=(a,b)=>({start:t=>constant(a>=t),end:t=>constant(b>=t)});
-      return {k,wide:constant(w>h),x:exact(x,x+w),y:exact(y,y+h),fixed:f};
+      return {k:id,short:k,long:l,wide:constant(w>h),x:exact(x,x+w),y:exact(y,y+h),fixed:f};
     }
-    const wide=variable(), b=options.bounds?.[k]??[0,S-k,0,S-k];
-    return {k,wide,x:axis(b[0],b[1],k,wide),y:axis(b[2],b[3],k,-wide)};
+    const wide=delta?variable():-one, b=options.bounds?.[id]??[0,S-k,0,S-k];
+    return {k:id,short:k,long:l,wide,x:axis(b[0],b[1],k,delta,wide),y:axis(b[2],b[3],k,delta,-wide)};
   });
   function before(a,b) {
     const required=[];
@@ -83,7 +86,7 @@ export function packSquare(S, labels, fixed, library, options = {}) {
     return v;
   }
   if(options.cells?.length) {
-    if(labels.reduce((a,k)=>a+k*(k+1),0)!==S*S)throw Error('coverage requires exact area');
+    if(inventory.reduce((a,p)=>a+p[1]*p[2],0)!==S*S)throw Error('coverage requires exact area');
     const cachedX=new Map(),cachedY=new Map();
     const stripe=(map,c,axis)=> {
       if(!map.has(c))map.set(c,shapes.map(p=>conjunction([-p[axis].start(c+1),p[axis].end(c+1)])));
@@ -104,7 +107,7 @@ export function packSquare(S, labels, fixed, library, options = {}) {
     if(sat) {
       const model=solver.get_model(), value=l=>(model[Math.abs(l)-1]===1)===(l>0);
       const pos=a=>{let t=0;while(t<S&&value(a.start(t+1)))t++;return t;};
-      result.tiles=shapes.map(p=>[p.k,pos(p.x),pos(p.y),p.k+Number(value(p.wide)),p.k+Number(!value(p.wide))]);
+      result.tiles=shapes.map(p=>[p.k,pos(p.x),pos(p.y),value(p.wide)?p.long:p.short,value(p.wide)?p.short:p.long]);
     }
   }catch(e) {
     if(e?.message!=='solver time limit')throw e;
@@ -114,14 +117,24 @@ export function packSquare(S, labels, fixed, library, options = {}) {
   return result;
 }
 
-export function checkPacking(S,labels,tiles) {
+export function packSquare(S,labels,fixed,library,options={}) {
+  return packRectangles(S,labels.map(k=>[k,k,k+1]),fixed,library,options);
+}
+
+export function checkRectangles(S,inventory,tiles) {
+  const dims=new Map(inventory.map(([id,u,v])=>[id,[Math.min(u,v),Math.max(u,v)]]));
+  const labels=inventory.map(p=>p[0]);
   if (new Set(labels).size!==labels.length || tiles.length!==labels.length) return false;
   const seen=new Set(), rows=Array(S).fill(0n);
   for(const [k,x,y,w,h] of tiles) {
-    if(!labels.includes(k)||seen.has(k)||![k,x,y,w,h].every(Number.isInteger)||k<=0||
-       !((w===k&&h===k+1)||(w===k+1&&h===k))||x<0||y<0||x+w>S||y+h>S)return false;
+    if(!labels.includes(k)||seen.has(k)||![k,x,y,w,h].every(Number.isInteger)||w<=0||h<=0||
+       Math.min(w,h)!==dims.get(k)[0]||Math.max(w,h)!==dims.get(k)[1]||x<0||y<0||x+w>S||y+h>S)return false;
     seen.add(k);const v=((1n<<BigInt(w))-1n)<<BigInt(x);
     for(let r=y;r<y+h;r++){if(rows[r]&v)return false;rows[r]|=v;}
   }
   return rows.every(r=>r===(1n<<BigInt(S))-1n);
+}
+
+export function checkPacking(S,labels,tiles) {
+  return checkRectangles(S,labels.map(k=>[k,k,k+1]),tiles);
 }
