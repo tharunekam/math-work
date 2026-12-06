@@ -1,3 +1,5 @@
+import {reflectedProfile} from './odd-reflection.mjs';
+
 function weightedLeaf(sites,free) {
   const groups=free.map(p=>{
     const b=Array.from({length:p},()=>[]);
@@ -67,7 +69,7 @@ function weightedLeaf(sites,free) {
   return null;
 }
 
-function makeProfiles(cutoff,length,bs,weightedLeaf) {
+function makeProfiles(cutoff,length,pairs,weightedLeaf) {
   const primes=[];
   for(let p=2;p<=cutoff;p++){let prime=true;for(let q=2;q*q<=p;q++)if(p%q===0){prime=false;break;}if(prime)primes.push(p);}
   const all=Array.from({length},(_,i)=>i+1);
@@ -79,14 +81,36 @@ function makeProfiles(cutoff,length,bs,weightedLeaf) {
     return {prime:p,children:Array.from({length:p},(_,r)=>build(sites.filter(n=>n%p!==r),remaining))};
   }
   const profiles=[];
-  for(const b of bs) for(let c=0;c<5;c++){
+  for(const [b,c] of pairs){
     const sites=all.filter(n=>n%2!==0&&n%3!==b&&n%5!==c);
     profiles.push({profile:[0,b,c],tree:build(sites,primes.slice(3))});
   }
   return profiles;
 }
 
-const cutoff=Number(process.argv[2]),length=Number(process.argv[3]);
-if(!Number.isInteger(cutoff)||!Number.isInteger(length)||cutoff<5||length<=0||length%2) throw Error('please give a prime cutoff and a positive even interval length');
-const profiles=makeProfiles(cutoff,length,[0,1,2],weightedLeaf);
-console.log(JSON.stringify({cutoff,length,profiles}));
+
+
+const cutoff = Number(process.argv[2]), length = Number(process.argv[3]);
+if (!Number.isInteger(cutoff) || !Number.isInteger(length) || cutoff < 5 || length <= 0 || length % 2) {
+  throw new Error("give a prime cutoff and a positive even interval length");
+}
+const options = process.argv.slice(4);
+if (options.length > 1 || (options.length && options[0] !== "--odd-reflection")) {
+  throw new Error("the optional argument is --odd-reflection");
+}
+const pairs = Array.from({length: 15}, (_, i) => [Math.floor(i / 5), i % 5]);
+const useReflection = options.length === 1;
+if (useReflection && cutoff > length) throw new Error("the reflection table requires cutoff <= length");
+const representatives = useReflection ? pairs.filter(([b, c]) =>
+  5 * b + c <= 5 * ((length - b) % 3) + ((length - c) % 5)) : pairs;
+const profiles = makeProfiles(cutoff, length, representatives, weightedLeaf);
+if (useReflection) {
+  for (const row of [...profiles]) {
+    const [, b, c] = row.profile;
+    if (b !== (length - b) % 3 || c !== (length - c) % 5) profiles.push(reflectedProfile(row, length));
+  }
+  profiles.sort((a, b) => 5 * (a.profile[1] - b.profile[1]) + a.profile[2] - b.profile[2]);
+}
+const certificate = {cutoff, length, profiles};
+if (useReflection) certificate.odd_reflection = true;
+console.log(JSON.stringify(certificate));

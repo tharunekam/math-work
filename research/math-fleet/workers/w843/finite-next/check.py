@@ -25,6 +25,7 @@ def main():
     expected = {
         "WeightedCover": ["leafOK_of_bucketOK", "blockedFromPrimes_of_leaf", "blockedFromPrimes_of_all_residues"],
         "Reflection" + cutoff: ["coversFromPrimes_flip", "no_cover_of_even_profile"],
+        "OddReflection": ["coversFromPrimes_oddFlip", "blocked_of_oddFlip"],
         "Witness" + cutoff: ["integer_cover", "translated_residues", "period_eq_prime_product", "consecutive_units"],
         "Cases" + cutoff: ["no_cover_from_primes"],
         exact: ["cover_lower", "not_cover_upper", "cover_iff", "exact_on_interval"],
@@ -53,7 +54,7 @@ def main():
         if audit is not None and "warning:" in log:
             raise ValueError("compiler warning: " + module)
         for name in (audit if audit is not None else expected).get(module, []):
-            namespace = "Weighted" if module == "WeightedCover" else exact
+            namespace = "Weighted" if module in {"WeightedCover", "OddReflection"} else exact
             fullname = name if audit is not None else "Fleet687." + namespace + "." + name
             regex = "'" + re.escape(fullname) + r"' (?:does not depend on any axioms|depends on axioms: \[([^]]*)\])"
             rows = re.findall(regex, log)

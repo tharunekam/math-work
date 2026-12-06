@@ -65,13 +65,35 @@ def main():
 
     leaves, joins = [], []
     profiles = sorted(data["profiles"], key=lambda row: row["profile"])
+    odd_reflection = data.get("odd_reflection", False)
+    if odd_reflection:
+        assert length % 2 == 0 and cutoff <= length
+        assert [row["profile"] for row in profiles] == [[0, b, c] for b in range(3) for c in range(5)]
+        shutil.copyfile(ROOT / "OddReflection.lean", out / "OddReflection.lean")
+    mirrored_joins = []
+    leaves_represented_twice = 0
     for row in profiles:
+        _, b, c = row["profile"]
+        partner = ((length - b) % 3, (length - c) % 5)
+        if odd_reflection and (b, c) > partner:
+            fixed = [(2, 0), (3, b), (5, c)]
+            paired = [(2, 0), (3, partner[0]), (5, partner[1])]
+            mirrored_joins.append(f"theorem {exporter.name(fixed)} : BlockedFromPrimes {exporter.literal(reversed(fixed))} :=\n"
+                                  f"  Fleet687.Weighted.blocked_of_oddFlip (spec := spec) (by decide) (by decide) {b} {c} {exporter.name(paired)}")
+            continue
+        before = len(leaves)
         exporter.visit(row["tree"], list(zip(primes[:3], row["profile"], strict=True)), leaves, joins)
-    assert len(leaves) == cost["proof"]["leaves"]
+        if odd_reflection and (b, c) != partner:
+            leaves_represented_twice += len(leaves) - before
+    assert len(leaves) + leaves_represented_twice == cost["proof"]["leaves"]
+    assert not odd_reflection or len(mirrored_joins) == 7
+    joins.extend(mirrored_joins)
     for b in range(3):
         joins.append(exporter.branch([(2, 0), (3, b)], 5))
     joins.append(exporter.branch([(2, 0)], 3))
     dependencies = [f"Reflection{cutoff}", "Init.Data.Fin.Lemmas"]
+    if odd_reflection:
+        dependencies.append("OddReflection")
     leaf_modules = []
     for i in range(0, len(leaves), exporter.LEAVES_PER_MODULE):
         stem = f"Leaves{cutoff}_{i // exporter.LEAVES_PER_MODULE:02}"
@@ -169,6 +191,8 @@ end {ns}
 """
     (out / f"Exact{cutoff}.lean").write_text(adapter)
     modules = ["WeightedCover", spec, f"Reflection{cutoff}", witness, *leaf_modules, f"Cases{cutoff}", f"Exact{cutoff}"]
+    if odd_reflection:
+        modules.insert(1, "OddReflection")
     (out / "modules.txt").write_text("\n".join(modules) + "\n")
 
 
