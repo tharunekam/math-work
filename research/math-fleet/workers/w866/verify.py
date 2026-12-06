@@ -1,0 +1,65 @@
+"""Compile the worker sources and retain every command, log, hash and axiom report."""
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+worker, formal, original, dest = map(lambda p: Path(p).resolve(), sys.argv[1:])
+dest.mkdir(parents=True, exist_ok=True)
+out = dest / "oleans"
+out.mkdir(exist_ok=True)
+inputs = original / "research/math-fleet/workers/w91/runs/20261205-erdos30/lower"
+digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+
+def git(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
+
+pins = {"predecessor": git(original, "rev-parse", "HEAD"), "formal": git(formal, "rev-parse", "HEAD"),
+        "mathlib": git(formal / ".lake/packages/mathlib", "rev-parse", "HEAD")}
+assert pins == {"predecessor": "efc9ee8a0ed9a62b872e402a3a81a144dfc70920",
+                "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+                "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"}
+lean = subprocess.check_output(["which", "lean"], text=True).strip()
+version = subprocess.check_output([lean, "--version"], text=True).strip()
+assert "4.33.1" in version, version
+paths = [out, formal / ".lake/build/lib/lean"]
+paths.extend(p / ".lake/build/lib/lean" for p in sorted((formal / ".lake/packages").iterdir()) if p.is_dir())
+env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, paths)), LEAN_NUM_THREADS="1")
+steps = []
+record = {"source": os.environ["GITHUB_SHA"], "workflow_run": os.environ["GITHUB_RUN_ID"], "pins": pins,
+          "lean": version, "steps": steps, "scope": "Erdős 30 Sidon doubling-loss research theorem",
+          "full_prize_proved": False, "outcome": "running"}
+axiom_names = {"propext", "Classical.choice", "Quot.sound"}
+roots = ["HarmonicDoubling", "SingerBoundary", "CyclicBoundary", "BoseChowlaField", "CanonicalLindstrom",
+         "SidonDoublingLoss", "HarmonicGuard"]
+worker_modules = {"HarmonicDoubling", "SidonDoublingLoss", "HarmonicGuard"}
+for mod in roots:
+    path = (worker if mod in worker_modules else inputs) / (mod + ".lean")
+    cmd = [lean, "-j1", "-M6144", "--root=" + str(path.parent), "-o", str(out / (mod + ".olean")), str(path)]
+    print("+", *cmd, flush=True)
+    proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env)
+    print(proc.stdout, end="", flush=True)
+    (dest / (mod + ".log")).write_text(proc.stdout)
+    step = {"module": mod, "command": cmd, "source_sha256": digest(path), "git_blob": git(path.parent, "hash-object", str(path)),
+            "stdout": proc.stdout, "exit": proc.returncode}
+    steps.append(step)
+    ok = proc.returncode == 0 and not re.search(r"(?:warning|error):", proc.stdout, re.I)
+    if ok:
+        step["olean_sha256"] = digest(out / (mod + ".olean"))
+    if mod == "HarmonicGuard" and ok:
+        audits = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", proc.stdout)
+        required = {"W866.HarmonicDoubling." + x for x in
+                    ["telescope", "orbit_contribution", "not_summable_lossRate", "sidon_doubling_losses"]}
+        ok = {name for name, _ in audits} == required and all(
+            {x.strip() for x in ax.split(",")} <= axiom_names for _, ax in audits)
+        step["axioms"] = audits
+        record["outcome"] = "accepted" if ok else "rejected"
+    if not ok:
+        record["outcome"] = "rejected"
+    (dest / "receipt.json").write_text(json.dumps(record, indent=2) + "\n")
+    if not ok:
+        sys.exit(1)
+print(json.dumps(record, indent=2))
