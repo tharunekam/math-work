@@ -1,11 +1,13 @@
-function evaluateMinors({dimension, extra, realPart, family, entries}) {
+import {pathToFileURL} from 'node:url';
+
+export function evaluateMinors({dimension, extra, realPart, family, entries, characters, retainedMasks}) {
   const prime = 1009, d = dimension*(realPart ? 2 : 1), mod = value => (value%prime+prime)%prime;
   const array = (n, f) => Array.from({length:n}, (_,i) => f(i));
   let state = 812;
   function next() { state = state*48271%2147483647; return state%prime; }
   const signs = [1,0,-1,0], tensor = [];
   const coordinate = i => realPart ? Math.floor(i/2) : i;
-  const char = x => entries || coordinate(x) < 2 ? 0 : 1 << (coordinate(x)-2);
+  const char = x => characters ? characters[coordinate(x)] : (entries || coordinate(x) < 2 ? 0 : 1 << (coordinate(x)-2));
   for(let i=0;i<d;i++) for(let j=0;j<d;j++) for(let k=0;k<d;k++) {
     const [a,b,c] = [i,j,k].map(coordinate).sort((u,v) => u-v);
     let cubic = 0;
@@ -27,7 +29,7 @@ function evaluateMinors({dimension, extra, realPart, family, entries}) {
     return result;
   }
   const perms=(i,j,k) => [...new Map([[i,j,k],[i,k,j],[j,i,k],[j,k,i],[k,i,j],[k,j,i]].map(t => [t.join(','),t])).values()];
-  const masks=entries ? [0] : array(extra+1,i=>(1<<i)-1);
+  const masks=retainedMasks || (entries ? [0] : array(extra+1,i=>(1<<i)-1));
   const columns=masks.map(()=>[]);
   for(let i=0;i<d;i++)for(let j=i;j<d;j++)for(let k=j;k<d;k++)for(let l=0;l<d;l++) {
     const index=masks.indexOf(char(i)^char(j)^char(k)^char(l));
@@ -87,6 +89,7 @@ function evaluateMinors({dimension, extra, realPart, family, entries}) {
   return {family,realPart,extra,realDimension:d,sectors:receipts};
 }
 
+export function verifyCubicOrbitMinors() {
 const sections = [];
 for (const family of ['osculating', 'product']) {
   for (const realPart of [false,true]) {
@@ -116,4 +119,8 @@ const binary = singleDeterminants(2, false, {
   obliqueRepeated:{'0,0,0':1,'0,0,1':1}, diagonal:{'0,0,0':1,'1,1,1':1}
 });
 const receipt={prime:1009,seed:812,sections,ternary,binary};
-console.log(JSON.stringify(receipt, null, 2));
+return receipt;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  console.log(JSON.stringify(verifyCubicOrbitMinors(), null, 2));
