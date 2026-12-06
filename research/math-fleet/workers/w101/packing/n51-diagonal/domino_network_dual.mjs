@@ -141,7 +141,7 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
     edge.right = dualVertexAt(edge.x + edge.width, edge.y, edge.y + edge.height);
   }
 
-  function geometry(potential, conductance, requireSquare = squareOnly, applyLabelBound = true) {
+  function geometry(potential, conductance, requireSquare = squareOnly, applyLabelBound = true, requireDistinctLabels = true) {
     const signedHeights = edges.map(e => sub(potential[e.v], potential[e.u]));
     if (signedHeights.some(h => h[0] === 0n)) return { reason: "zero edge" };
     const signedWidths = signedHeights.map((height, i) =>
@@ -202,7 +202,7 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
     integerTiles = integerTiles.map(row => row.map(n => n / commonFactor));
     if (applyLabelBound && integerTiles.some(row => row[0] > BigInt(maxLabel))) return { reason: "label cutoff" };
     const labels = new Set(integerTiles.map(row => row[0].toString()));
-    if (labels.size !== edges.length) return { reason: "repeated labels" };
+    if (requireDistinctLabels && labels.size !== edges.length) return { reason: "repeated labels" };
     let area = 0n;
     for (let i = 0; i < integerTiles.length; i++) {
       const [k, x, y, w, h] = integerTiles[i];
@@ -226,7 +226,7 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
 
   const originalPotential = vertices.map(v => fraction(v.y));
   const originalConductance = edges.map(e => e.c);
-  const control = geometry(originalPotential, originalConductance, squareOnly && originalIsSquare, false);
+  const control = geometry(originalPotential, originalConductance, squareOnly && originalIsSquare, false, false);
   if (control.reason) throw new Error("Original graph reconstruction failed: " + control.reason);
   const divisor = board.tiles.map(t => BigInt(t[0])).reduce(gcd);
   const expected = board.tiles.map(row => row.map(n => Number(BigInt(n) / divisor)));
@@ -335,7 +335,7 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
     for (const i of selected) conductance[i] = 5 - conductance[i];
     const result = geometry(potential, conductance);
     if (result.reason) rejected[result.reason] = (rejected[result.reason] ?? 0) + 1;
-    else results.push({ flippedLabels: selected.map(i => edges[i].label), ...result });
+    else results.push({ flippedEdges: selected.slice(), flippedLabels: selected.map(i => edges[i].label), ...result });
   }
   function choose(start, remaining, selected) {
     if (!remaining) { testUpdate(selected); return; }
@@ -347,8 +347,8 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
   }
   let enumeration = null;
   if (completeMonotone) {
-    if (!squareOnly || maxFlips < edges.length || edges.some(edge => edge.c !== 1)) {
-      throw new Error("Complete monotone search requires all original conductances 1 and all flips allowed");
+    if (!squareOnly || maxFlips < edges.length) {
+      throw new Error("Complete monotone search requires square targets and all flips allowed");
     }
     if (edges.length > 50) throw new Error("Enumeration counter exceeds its exact integer range");
     // The interior Laplacian is positive definite for every choice of positive
@@ -359,7 +359,10 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
     const order = edges.map((_, i) => i).sort((i, j) => edges[j].height - edges[i].height);
     const lower = dirichlet.map(row => row.slice());
     const upper = dirichlet.map(row => row.slice());
-    for (const edge of edges) changeConductance(upper, edge, 3n);
+    for (const edge of edges) {
+      if (edge.c === 4) changeConductance(lower, edge, -3n);
+      else changeConductance(upper, edge, 3n);
+    }
     enumeration = { nodes: 0, lowerPrunes: 0, upperPrunes: 0, leaves: 0,
       modularPrunes: 0, determinantMod3: Number((determinant(lower) % 3n + 3n) % 3n), covered: 0 };
     function visit(depth, selected) {
@@ -384,12 +387,14 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
       const index = order[depth];
       const edge = edges[index];
       changeConductance(upper, edge, -3n);
+      if (edge.c === 4) selected.push(index);
       visit(depth + 1, selected);
+      if (edge.c === 4) selected.pop();
       changeConductance(upper, edge, 3n);
       changeConductance(lower, edge, 3n);
-      selected.push(index);
+      if (edge.c === 1) selected.push(index);
       visit(depth + 1, selected);
-      selected.pop();
+      if (edge.c === 1) selected.pop();
       changeConductance(lower, edge, -3n);
     }
     // Every allowed conductance is 1 modulo 3, so every completed grounded
