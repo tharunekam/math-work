@@ -449,7 +449,7 @@ jobs:
           exit 1
   priority:
     if: contains(github.event.head_commit.message, '[priority]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: ${{ contains(github.event.head_commit.message, '[projection]') && 15 || 150 }}
     permissions:
       contents: write

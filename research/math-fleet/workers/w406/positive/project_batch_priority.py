@@ -139,20 +139,30 @@ def work():
         "hits": [],
         "complete": False,
     }
-    predecessor = INPUT["predecessor"]
-    route = f"repos/tharunekam/math-work/actions/runs/{predecessor['run']}"
-    previous = request(route)
-    assert previous["head_sha"] == predecessor["head"]
-    assert previous["head_branch"] == predecessor["branch"]
-    result["predecessor"] = dict(predecessor, observed_status=previous["status"])
-    if previous["status"] == "queued":
-        try:
-            request(route + "/cancel", {})
-            result["predecessor"]["cancellation"] = "requested"
-        except Exception as error:
-            after = request(route)
-            result["predecessor"]["after_request"] = after["status"]
-            result["predecessor"]["request_error"] = type(error).__name__ + " " + str(error)
+    result["predecessors"] = []
+    for predecessor in INPUT.get("predecessors", [INPUT["predecessor"]]):
+        route = f"repos/tharunekam/math-work/actions/runs/{predecessor['run']}"
+        previous = request(route)
+        assert previous["head_sha"] == predecessor["head"]
+        assert previous["head_branch"] == predecessor["branch"]
+        observed = dict(predecessor, observed_status=previous["status"])
+        result["predecessors"].append(observed)
+        if previous["status"] == "queued":
+            try:
+                request(route + "/cancel", {})
+                observed["cancellation"] = "requested"
+            except Exception as error:
+                after = request(route)
+                observed["after_request"] = after["status"]
+                observed["request_error"] = type(error).__name__ + " " + str(error)
+                if after["status"] not in ("completed", "queued"):
+                    result.update(disposition="PREDECESSOR_ACTIVE", finished=now())
+                    OUTPUT.write_text(json.dumps(result, indent=2) + "\n")
+                    return
+        elif previous["status"] != "completed":
+            result.update(disposition="PREDECESSOR_ACTIVE", finished=now())
+            OUTPUT.write_text(json.dumps(result, indent=2) + "\n")
+            return
     seed = {}
     baseline = INPUT["baseline"]
     empty = {(row["pr"], row["head"]): row
