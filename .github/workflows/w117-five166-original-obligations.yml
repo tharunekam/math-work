@@ -1,0 +1,83 @@
+name: W117 prove twenty-eight exact source obligations for the third global five
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-five166-original-obligations.yml']
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6c8b9defd3317e126ccba8d9d8ab97b3589a66b8
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/compile_module.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/SignedReplay.lean
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/SignedOriginal.lean
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/exact87/generate.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/global-five-166-171/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/checked/1/213/witness.zip
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/checked/1/216/witness.zip
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/checked/1/222/witness.zip
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/checked/1/231/witness.zip
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/checked/1/207/witness.zip
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/checked/1/228/witness.zip
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/checked/1/240/witness.zip
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/checked/1/234/witness.zip
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/checked/1/237/witness.zip
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/checked/1/243/witness.zip
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards/repair-one/
+            /research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original/eight.zip
+            /research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original/signed.zip
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matching Lean and canonical Mathlib imports
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p ../derived
+          lean --version | tee ../derived/lean-version.txt
+          grep -F '4.33.1' ../derived/lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Compile source-authenticated numerical and original-model theorems
+        env:
+          LANE: "${{ matrix.lane }}"
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          test "$GITHUB_SHA" = "6c8b9defd3317e126ccba8d9d8ab97b3589a66b8"
+          cd formal
+          lake env python3 "$root/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/global-five-166-171/kernel-join/check_roots.py" "$root/source" "$root/verification" "$LANE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-five166-numerical-obligations-${{ matrix.lane }}
+          path: |
+            verification/archives/
+            verification/complete.json
+            verification/engine/*.json
+            verification/engine/*.log
+            verification/engine/*.olean
