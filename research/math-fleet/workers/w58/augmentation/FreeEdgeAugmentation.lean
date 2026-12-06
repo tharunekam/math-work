@@ -115,7 +115,7 @@ theorem weighted_extension {E F : Type*} [Fintype E] [Fintype F] [DecidableEq E]
     ∃ add ⊆ free, (∀ f, ¬ face f ⊆ old ∪ add) ∧
       (∑ e ∈ free, w e) ≤ (n : ℝ) * (∑ e ∈ add, w e) := by
   classical
-  letI : NeZero n := ⟨Nat.ne_of_gt hn⟩
+  let : NeZero n := ⟨Nat.ne_of_gt hn⟩
   obtain ⟨c, hc⟩ := color_free_edges hn face old free hdeg hbase hsingle
   let score : Fin n → ℝ := fun k => ∑ e ∈ free.filter (fun x => c x = k), w e
   obtain ⟨k, _, hk⟩ :=
