@@ -93,3 +93,14 @@ archive.unlink()
 with tarfile.open(results/'signed-module-evidence.tar.xz','w:xz') as archive:
     archive.add(receipt_dir,arcname='signed-module-evidence')
 shutil.rmtree(receipt_dir)
+
+# The originally signed aggregate predates the canonical module-docstring linter.
+# Keep the actual proof body intact and record both source digests before checking.
+final_source=root/'Final24.lean'
+original=final_source.read_bytes()
+marker=b'namespace Green17ParityCNF'
+assert original.count(marker)==1
+if b'/-!' not in original:
+    canonical=original.replace(marker,b'/-! Combine all original sparse-even clauses into the 24-red lower bound. -/\n\n'+marker,1)
+    final_source.write_bytes(canonical)
+(results/'final24-source-binding.json').write_text(json.dumps({'archived':hashlib.sha256(original).hexdigest(),'compiled':digest(final_source)},indent=2)+'\n')

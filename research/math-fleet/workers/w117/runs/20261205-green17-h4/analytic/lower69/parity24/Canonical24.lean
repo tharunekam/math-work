@@ -1,6 +1,7 @@
 import Canonical24FromEven
 import Final24
 
+/-! Exclude an original sparse parity and transfer its red-count floor to H4. -/
 namespace Green17Dyadic
 
 theorem even_refuted24 : Green17ParityBound.RefutesEvenBelow 12 :=
