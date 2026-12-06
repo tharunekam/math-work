@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-06T14:25:50Z",
+  "timestamp": "2026-12-06T15:26:00Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -254,7 +254,7 @@
         }
       }
     },
-    "status_note": "V11: 16 additional previously archived cases independently discharged to 2696 unconditional archive rows, 3126 standalone with original direct blockers and 71687 hints. All independently replayed; 3359 focused depth-one/two probes on 60 disjoint guards generated one original-only helper, compact 2-step Lean source, no new exact terminal exclusion. Candidate union 767, 1424 remain; no whole theorem or new kernel acceptance.",
+    "status_note": "V11: 16 additional previously archived cases independently discharged to 2696 unconditional archive rows, 3126 standalone with original direct blockers and 71687 hints. All independently replayed; 3359 focused depth-one/two probes on 60 disjoint guards generated one original-only helper, compact 2-step Lean source, no new exact terminal exclusion. Candidate union 767, 1424 remain; no whole theorem or new kernel acceptance. Terminal 1846 now kernel accepted, actual receipt at eaad5dad1e77fddebfae95517bfdacbff0fc0128. Candidate count unchanged. Archive shards 3 and 4 runner shutdown before verdict.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -509,7 +509,21 @@
         "exit_status": 143,
         "diagnostic": "2026-12-06T14:18:34.8548495Z Process completed with exit code 143; runner received shutdown signal. Lean printed exclude_verified_cube, unsat_of_residual_cover and CaseTree.excludes_of_leaves standard-only axioms for prerequisites; no ArchiveBeyond module acceptance observed. Not a proof error or a successful kernel verdict.",
         "url": "https://github.com/tharunekam/math-work/actions/runs/47628791248/job/146075836585"
-      }
+      },
+      "observed_additional_failures": [
+        {
+          "job": 146075836594,
+          "shard": 3,
+          "exit_status": 143,
+          "diagnostic": "runner shutdown at 15:11:34 UTC; no module verdict"
+        },
+        {
+          "job": 146075836608,
+          "shard": 4,
+          "exit_status": 143,
+          "diagnostic": "runner shutdown at 15:10:08 UTC; no module verdict"
+        }
+      ]
     },
     "historical_multipath_170": {
       "run": 47503304015,
@@ -524,7 +538,7 @@
       "generator_commit": "78dcca2e14abf6d02d9127b50b925b3e0046f086",
       "workflow_commit": "eefff8e2df204f4b5f926b901fef23391cb6e2b2",
       "workflow_run": 47641011660,
-      "workflow_status": "queued",
+      "workflow_status": "generation success, six prove jobs queued",
       "new_ids": [
         22,
         23,
@@ -601,12 +615,17 @@
         "kernel_runs": [
           {
             "id": 47650039118,
-            "status": "queued",
-            "conclusion": null,
-            "name": "W117 verify exact historical terminal 1846"
+            "status": "completed",
+            "conclusion": "success"
           }
         ],
-        "kernel_verdict": null
+        "kernel_verdict": "success: ordinary Lean 4.33.1, standard axioms only, exit 0, source and olean SHA256 in actual self-published receipt",
+        "kernel_receipt_commit": "eaad5dad1e77fddebfae95517bfdacbff0fc0128",
+        "kernel_receipt_blob": "dc3698ef0222086138c78aac6b19173b3ac84a43",
+        "kernel_receipt_path": "verification/v9-kernels/V9Terminal1846.receipt",
+        "kernel_job": 146083740321,
+        "source_sha256": "6772c60fa426dcd7ed6d3b45de50682e68d3fda3525399c5fcbae1f98f5a510a",
+        "olean_sha256": "b669cb2934265f07286db982d6a65d28e6109d4226372aa51caf11118f28af6f"
       },
       "candidate_union": 767,
       "remaining": 1424,
