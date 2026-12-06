@@ -28,7 +28,7 @@ function matrixColumns(words, rightWidth=45) {
     }
     if(bad)rules[a].push([lo,hi,bad]);
   }
-  return {all,rules};
+  return {all,rules,col:packed};
 }
 function matrixCover(words,bank,limit=45,offset=0) {
   const closed=[],remaining=[],depths=Array(46).fill(0);

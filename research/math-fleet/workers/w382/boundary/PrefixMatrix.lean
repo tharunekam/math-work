@@ -10,9 +10,9 @@ the other sites preserves the original left half and progression-freeness. -/
 theorem upper_of_contained {s : Nat → Bool} (free : Free s 90)
     (score : Nat → Nat → Nat → Nat) (valid : ValidScore 45 score)
     (internal : Nat → List (ForwardCapped.Rule 45)) (e : Encoding) (rows : Nat → List (Cut e))
-    (i : Nat) (live : e.universe.testBit i = true)
+    (i : Nat) (live : e.domain.testBit i = true)
     (sub : ∀ j < 45, (e.column j).testBit i = true → s (45+j) = true) (target : Nat)
-    (checked : possible score internal e rows 45 0 0 target e.universe = false) : count s 0 45 < target := by
+    (checked : possible score internal e rows 45 0 0 target e.domain = false) : count s 0 45 < target := by
   let t : Nat → Bool := fun j => if j < 45 then s j else decide (j < 90) && (e.column (j-45)).testBit i
   have included (j : Nat) (on : t j = true) : s j = true := by
     by_cases early : j < 45
@@ -24,7 +24,7 @@ theorem upper_of_contained {s : Nat → Bool} (free : Free s 90)
   have legal : Free t 90 := by
     intro a d pos room p0 p1 p2 p3
     exact free a d pos room (included _ p0) (included _ p1) (included _ p2) (included _ p3)
-  have represents : Represents e.universe e.column t := by
+  have represents : Represents e.domain e.column t := by
     refine ⟨i,live,?_⟩
     intro j hj
     simp [t,show ¬ 45+j < 45 by omega,show 45+j < 90 by omega]
@@ -54,7 +54,7 @@ theorem upper_of_prefix {s : Nat → Bool} (free : Free s 90)
     (score : Nat → Nat → Nat → Nat) (valid : ValidScore 45 score)
     (internal : Nat → List (ForwardCapped.Rule 45)) (e : Encoding) (rows : Nat → List (Cut e))
     (covered : e.Covers (mask s 45 23)) (target : Nat)
-    (checked : possible score internal e rows 45 0 0 target e.universe = false) : count s 0 45 < target := by
+    (checked : possible score internal e rows 45 0 0 target e.domain = false) : count s 0 45 < target := by
   obtain ⟨index,_,live,cols⟩ := covered
   apply upper_of_contained free score valid internal e rows index live _ target checked
   intro j hj hit

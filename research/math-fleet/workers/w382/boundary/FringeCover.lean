@@ -86,8 +86,8 @@ def Case.ok (b : Nat) (c : Case) :=
   availability 23 (append 0 c.word 23) c.allowed c.reason &&
     c.proof.check 23 (append 0 c.word 23) c.allowed b
 
-theorem family {s : Nat → Bool} (free : Free s 90) {cases : List Case} {b : Nat}
-    (checked : cases.all (Case.ok b) = true) (member : mask s 23 45 ∈ cases.map Case.word) :
+theorem family {s : Nat → Bool} (free : Free s 90) {entries : List Case} {b : Nat}
+    (checked : entries.all (Case.ok b) = true) (member : mask s 23 45 ∈ entries.map Case.word) :
     count s 0 23 ≤ b := by
   obtain ⟨c,mem,word⟩ := List.mem_map.mp member
   have cert := Bool.and_eq_true_iff.mp (List.all_eq_true.mp checked c mem)
@@ -118,8 +118,8 @@ def Extremum.check (top : Nat) (r : Extremum) :=
     decide (count r.witness.testBit 0 23 = r.maximum)
 
 /-- Each certified physical high word both attains and bounds its stated maximum. -/
-theorem exact_for {cases : List Extremum} {top : Nat} (checked : cases.all (Extremum.check top) = true)
-    {r : Extremum} (member : r ∈ cases) :
+theorem exact_for {entries : List Extremum} {top : Nat} (checked : entries.all (Extremum.check top) = true)
+    {r : Extremum} (member : r ∈ entries) :
     r.maximum ≤ top ∧
     (∀ s : Nat → Bool, Free s 90 → mask s 23 45 = r.input.word → count s 0 23 ≤ r.maximum) ∧
     ∃ s : Nat → Bool, Free s 90 ∧ mask s 23 45 = r.input.word ∧ count s 0 23 = r.maximum := by
@@ -128,7 +128,7 @@ theorem exact_for {cases : List Extremum} {top : Nat} (checked : cases.all (Extr
     simpa only [Extremum.check,Bool.and_eq_true,decide_eq_true_eq] using good
   refine ⟨cap, ?_, r.witness.testBit, PackedFree.sound 90 r.witness legal, word, size⟩
   intro s free same
-  apply family (cases := [r.input]) free
+  apply family (entries := [r.input]) free
   · simpa using boundOK
   · simp [same]
 

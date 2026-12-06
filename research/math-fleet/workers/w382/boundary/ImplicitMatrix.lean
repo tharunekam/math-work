@@ -36,7 +36,7 @@ structure Cut (e : Encoding) where
     (∀ j < 45, required.testBit j = true → s j = true) → blocked.testBit i = false
 
 def Row.cut (r : Row) (e : Encoding) (required blocked : Nat)
-    (covers : r.points.all (leftAt required) = true) (joined : r.rightBits e.universe e.column = blocked) :
+    (covers : r.points.all (leftAt required) = true) (joined : r.rightBits e.domain e.column = blocked) :
     Cut e where
   required := required
   blocked := blocked
@@ -44,7 +44,7 @@ def Row.cut (r : Row) (e : Encoding) (required blocked : Nat)
     intro s free i original retained
     apply Bool.eq_false_iff.mpr
     intro hit
-    have kept := r.preserves (universe := e.universe) free original retained hit
+    have kept := r.preserves (domain := e.domain) free original retained hit
     simp [Row.reduce,covers,joined,Nat.testBit_xor,Nat.testBit_and,hit] at kept
 
 def Cut.run {e : Encoding} (c : Cut e) (left candidates : Nat) :=
@@ -184,13 +184,13 @@ with any represented right-hand word. The left half is universally quantified. -
 theorem upper_of_matrix {s : Nat → Bool} (free : Free s 90)
     (score : Nat → Nat → Nat → Nat) (valid : ValidScore 45 score)
     (internal : Nat → List (ForwardCapped.Rule 45)) (e : Encoding) (rows : Nat → List (Cut e))
-    (represented : Represents e.universe e.column s) (target : Nat)
-    (checked : possible score internal e rows 45 0 0 target e.universe = false) :
+    (represented : Represents e.domain e.column s) (target : Nat)
+    (checked : possible score internal e rows 45 0 0 target e.domain = false) :
     count s 0 45 < target := by
   apply Nat.lt_of_not_ge
   intro enough
   obtain ⟨index,live,cols⟩ := represented
-  have found := possible_of_selection free score valid internal e rows index cols 45 0 0 target e.universe
+  have found := possible_of_selection free score valid internal e rows index cols 45 0 0 target e.domain
     (by decide) (by simp) (by simp) enough live
   exact Bool.noConfusion (checked.symm.trans found)
 

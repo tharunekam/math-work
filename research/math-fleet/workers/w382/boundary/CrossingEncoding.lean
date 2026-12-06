@@ -5,16 +5,16 @@ open FourTermInterval FourTermInterval.Extrema Erdos142Interval90.TruthColumns
 
 structure Encoding where
   size : Nat
-  universe : Nat
+  domain : Nat
   column : Nat → Nat
 
 def Encoding.Covers (e : Encoding) (word : Nat) : Prop :=
-  ∃ i, i < e.size ∧ e.universe.testBit i = true ∧
+  ∃ i, i < e.size ∧ e.domain.testBit i = true ∧
     ∀ j < 45, (e.column j).testBit i = word.testBit j
 
 def Encoding.join (a b : Encoding) : Encoding where
   size := a.size+b.size
-  universe := append a.universe b.universe a.size
+  domain := append a.domain b.domain a.size
   column := fun j => append (a.column j) (b.column j) a.size
 
 theorem Encoding.join_left {a b : Encoding} {w : Nat} (h : a.Covers w) : (a.join b).Covers w := by
@@ -34,7 +34,7 @@ theorem Encoding.join_right {a b : Encoding} {w : Nat} (h : b.Covers w) : (a.joi
     simpa only [Encoding.join,append_get,if_neg ge,idx] using cols j hj
 
 def Encoding.atIndex (e : Encoding) (i word : Nat) : Bool :=
-  decide (i < e.size) && e.universe.testBit i &&
+  decide (i < e.size) && e.domain.testBit i &&
     (List.range 45).all (fun j => decide ((e.column j).testBit i = word.testBit j))
 
 def Encoding.verify (e : Encoding) : Nat → List Nat → Bool
@@ -56,7 +56,7 @@ theorem Encoding.of_verified (e : Encoding) (ws : List Nat) (start : Nat)
     · exact ih (start+1) both.2 tail
 
 theorem Encoding.represents {e : Encoding} {s : Nat → Bool} (h : e.Covers (mask s 45 45)) :
-    Represents e.universe e.column s := by
+    Represents e.domain e.column s := by
   obtain ⟨i,_,alive,cols⟩ := h
   exact ⟨i,alive,fun j hj => (cols j hj).trans (mask_testBit s 45 45 j hj)⟩
 
