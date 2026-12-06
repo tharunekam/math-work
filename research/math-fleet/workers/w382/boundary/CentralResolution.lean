@@ -44,7 +44,8 @@ theorem bound {core : Nat} (edges : List Edge) (checked : edges.all (Edge.check 
   have localFree : Free s 45 := by
     intro a d positive room
     exact free a d positive (by omega)
-  by_contra high
+  apply Nat.le_of_not_lt
+  intro high
   obtain ⟨m, member, present⟩ := coverage localFree (by omega)
   obtain ⟨edge, he, same⟩ := List.mem_map.mp member
   rw [←same] at present

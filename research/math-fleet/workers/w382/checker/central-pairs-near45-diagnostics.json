@@ -1,0 +1,30 @@
+{
+  "fixes": [
+    {
+      "jobs": [
+        146115427850,
+        146121987662
+      ],
+      "shared": "boundary/CentralResolution.lean",
+      "diagnostic": "unknown tactic by_contra in the Std-only kernel",
+      "change": "Use Nat.le_of_not_lt and the existing arithmetic contradiction."
+    },
+    {
+      "jobs": [
+        146120424358
+      ],
+      "shared": "near45/Near45Core.lean",
+      "diagnostic": "unknown shift_mask; whnf exceeded the previous 200000-step elaboration budget",
+      "change": "Prove the translation identity by induction on the mask width, then specialize it directly."
+    },
+    {
+      "jobs": [
+        146120423982
+      ],
+      "shared": "joins/ContiguousPairs.lean",
+      "diagnostic": "count_append absent from both exact-population joins",
+      "change": "Import WindowBound90, the original module declaring FourTermInterval.count_append."
+    }
+  ],
+  "verification": "new original compiler runs pending"
+}

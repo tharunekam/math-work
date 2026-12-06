@@ -1,4 +1,5 @@
 import ExactPopulation
+import WindowBound90
 
 namespace Erdos142Interval90.ContiguousPairs
 open FourTermInterval Erdos142Interval90.ExactPopulation Erdos142Interval90.Orientation

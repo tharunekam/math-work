@@ -8,6 +8,13 @@ open FourTermInterval FourTermInterval.Extrema FourTermInterval.GroupedMask
 open Erdos142Interval90.CatalogueCNF Erdos142Interval90.ExtensionClosure Erdos142Interval90.PackedWindow
 open Erdos142Interval90.TruthColumns
 
+private theorem translated_mask (s : Nat → Bool) (m i length : Nat) :
+    mask (fun j => s (m+j)) i length = mask s (m+i) length := by
+  induction length generalizing i with
+  | zero => rfl
+  | succ n ih => simp only [mask, ih, Nat.add_assoc]
+
+set_option maxHeartbeats 2000000 in
 theorem upper {m low high high24 target : Nat} {s : Nat → Bool} (free : Free s (m+45))
     (smallOK : initial m low = true) (all23 : CatalogueOrder.sorted.all (capped m high) = true)
     (one : capped m high24 31804531573431 = true) (two : capped m high24 32608170874599 = true)
@@ -16,7 +23,7 @@ theorem upper {m low high high24 target : Nat} {s : Nat → Bool} (free : Free s
   let v := fun i => s (m+i)
   have tailFree : Free v 45 := free_translate free (Nat.le_refl (m+45))
   have size : count v 0 45 = count s m 45 := by simp only [v,count_translate,Nat.add_zero]
-  have physical : mask v 0 45 = mask s m 45 := by simp only [v,shift_mask,Nat.add_zero]
+  have physical : mask v 0 45 = mask s m 45 := translated_mask s m 0 45
   have total : count s 0 (m+45) = count s 0 m + count s m 45 := count_append s 0 m 45
   have asMask : count v 0 45 = count (mask v 0 45).testBit 0 45 := by
     apply count_agree
