@@ -1,0 +1,35 @@
+name: Read W390 filing order and the live prize board
+'on':
+  push:
+    branches: ['research/math-fleet/w390']
+    paths:
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/live_filing_order.py'
+      - '.github/workflows/w390-live-site.yml'
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/live_filing_order.py
+            /research/math-fleet/workers/w390/evidence/funded-open-paths-20261206T0747Z.json
+            /cleanup/w116-erdos107-publication/owner-f1ea29bd/observe-priority.py
+            /tools/oma_publish.py
+      - name: Read the public site and confirm the signed and legacy controls
+        run: |
+          set -euo pipefail
+          test "$(git hash-object 'cleanup/w116-erdos107-publication/owner-f1ea29bd/observe-priority.py')" = 7de3ca51e67d298f1267f20f0c899a72a2dde453
+          test "$(git hash-object 'tools/oma_publish.py')" = 7fc09483008572c4a4628764e93cfaf87868454a
+          python3 -IB 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/live_filing_order.py' results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w390-live-site-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
