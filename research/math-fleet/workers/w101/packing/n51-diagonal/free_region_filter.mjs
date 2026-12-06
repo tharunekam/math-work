@@ -38,15 +38,18 @@ export function makeFreeRegionFilter(side,source) {
     for(let i=0;i<source.length;i++){
       if(visited.has(i)||!freeSource.has(source[i][0]))continue;
       const stack=[i];visited.add(i);
-      let area=0,x0=side,y0=side,x1=0,y1=0;
+      let area=0,checkerboard=0,x0=side,y0=side,x1=0,y1=0;
       while(stack.length){
         const j=stack.pop(),[,x,y,w,h]=source[j];
-        area+=w*h;x0=Math.min(x,x0);x1=Math.max(x+w,x1);
+        area+=w*h;
+        if(w%2&&h%2)checkerboard+=(x+y)%2?-1:1;
+        x0=Math.min(x,x0);x1=Math.max(x+w,x1);
         y0=Math.min(y,y0);y1=Math.max(y+h,y1);
         for(const k of neighbors[j])if(!visited.has(k)&&freeSource.has(source[k][0])){
           visited.add(k);stack.push(k);
         }
       }
+      if(area%2||checkerboard!==0)return false;
       let sums=1n;const target=1n<<BigInt(area/2),cap=(target<<1n)-1n;
       for(const k of available){
         if(!((k<=x1-x0&&k+1<=y1-y0)||(k+1<=x1-x0&&k<=y1-y0)))continue;
@@ -57,4 +60,34 @@ export function makeFreeRegionFilter(side,source) {
     }
     return true;
   };
+}
+
+// Represent every initially unoccupied cell by a rectangle tagged 0, which
+// never becomes a fixed tile. Identical free runs in adjacent horizontal
+// bands are merged. No fabricated tile is admitted to the packing search.
+export function addFreeRegions(side,partial) {
+  const levels=[...new Set([0,side,...partial.flatMap(t=>[t[2],t[2]+t[4]])])].sort((a,b)=>a-b);
+  const result=partial.map(t=>t.slice());
+  let old=new Map(), gapArea=0;
+  for(let i=0;i+1<levels.length;i++){
+    const y=levels[i],dy=levels[i+1]-y;
+    const spans=partial.filter(t=>t[2]<=y&&y<t[2]+t[4]).map(t=>[t[1],t[1]+t[3]])
+      .sort((a,b)=>a[0]-b[0]);
+    spans.push([side,side]);
+    let position=0;const current=new Map();
+    for(const [left,right] of spans){
+      if(left<position||right>side)throw Error("invalid partial geometry");
+      if(left>position){
+        const key=position+"/"+left,w=left-position;
+        let rect=old.get(key);
+        if(rect)rect[4]+=dy;
+        else {rect=[0,position,y,w,dy];result.push(rect);}
+        current.set(key,rect);gapArea+=w*dy;
+      }
+      position=right;
+    }
+    old=current;
+  }
+  if(gapArea+partial.reduce((s,t)=>s+t[3]*t[4],0)!==side*side)throw Error("uncovered area mismatch");
+  return result;
 }
