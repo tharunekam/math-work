@@ -102,16 +102,18 @@ function newReduction(canonicalPath, originalDistance, patterns) {
 
 function newLeaf(original, clip, reduced, distance, index, item, patterns, intervals, kernel, target = reduced.ns+".H"+(index+1), growthBridge = null) {
   const growth = growthBridge !== null;
+  const direct = growth && original.includes("namespace Erdos64ShortCycles.DirectDistance"+distance+"\n");
   const shell = growth && original.includes("namespace Erdos64ShellCycles.ShellDistance"+distance+"\n");
-  const old = shell ? "Erdos64ShellCycles.ShellDistance"+distance :
+  const old = direct ? "Erdos64ShortCycles.DirectDistance"+distance : shell ? "Erdos64ShellCycles.ShellDistance"+distance :
     "Erdos64BoundedCycles."+(growth?"GrowthDistance":"LocalDistance")+distance;
-  const assumptions = growth && !shell ? "independent smaller " : "";
+  const assumptions = direct ? "independent " : growth && !shell ? "independent smaller " : "";
   const ns = old+"Region"+(index+1);
   const sourceStart = clip.indexOf("namespace "+old+"\n");
   if(sourceStart<0)throw Error("local certificate absent");
   const moduleBody=[kernel,growthBridge].filter(Boolean).map(text=>
     text.slice(text.indexOf("namespace Erdos64BoundedCycles"),text.indexOf("#print axioms")).trim()+"\n\n").join("");
-  let s = clip.slice(0,sourceStart).replace(/^import OMAReductions\.[^\n]+/, "import "+reduced.module) +
+  let s = direct ? "import "+reduced.module+"\n\n"+clip.slice(sourceStart) :
+    clip.slice(0,sourceStart).replace(/^import OMAReductions\.[^\n]+/, "import "+reduced.module) +
     (shell ? moduleBody.replaceAll("Erdos64BoundedCycles","Erdos64ShellCycles") : moduleBody) + clip.slice(sourceStart);
   const one=(from,to)=>{if(s.split(from).length!==2)throw Error("nonunique source anchor: "+from.slice(0,90));s=s.replace(from,()=>to);};
   const active = intervals.map(([lo,hi])=>lo===hi?"i = "+lo:lo===0?"i ≤ "+hi:"("+lo+" ≤ i ∧ i ≤ "+hi+")").join(" ∨ ");
@@ -160,18 +162,21 @@ function newLeaf(original, clip, reduced, distance, index, item, patterns, inter
   if(cut<0)throw Error("statement differs");
   const positive=patterns.find(p=>p.id===item.root);
   let header=oldTheorem.slice(0,cut);
+  if(direct)header=header.replace("(connected : G.Connected)", "(reachable : G.Reachable a b)")+
+    "\n    (independent : ∀ x y, G.Adj x y → 4 ≤ G.degree x → 4 ≤ G.degree y → False)";
   if(exc)header+="\n    "+exc;
   if(positive)header+="\n    (yes : "+markedPattern(positive).pred+")";
-  const unusedConn = positive ? header.replace("(connected : G.Connected)","(_connected : G.Connected)") : header;
-  const guardCall=shell ? /shellGrowthGuard matrixProgram growthWord (\d+) 21/ : /growthGuard programs growthWord (\d+) 21/;
+  const unusedConn = positive ? header.replace("(connected : G.Connected)","(_connected : G.Connected)")
+    .replace("(reachable : G.Reachable a b)","(_reachable : G.Reachable a b)") : header;
+  const guardCall=direct ? /directMatrixGrowthGuard matrixProgram growthWord (\d+) 21/ : shell ? /shellGrowthGuard matrixProgram growthWord (\d+) 21/ : /growthGuard programs growthWord (\d+) 21/;
   const growthFuel=growth ? Number(clip.slice(sourceStart).match(guardCall)[1]) : 0;
-  const theorem=shell ? "shell_search_from_marked_row" : growth ? "growth_search_from_marked_row" : "local_search_from_marked_row";
-  const advice=growth ? assumptions+(shell?"matrixProgram":"programs")+" growthWord "+growthFuel+" " : "";
+  const theorem=direct ? "direct_search_from_marked_row" : shell ? "shell_search_from_marked_row" : growth ? "growth_search_from_marked_row" : "local_search_from_marked_row";
+  const advice=growth ? assumptions+(shell||direct?"matrixProgram":"programs")+" growthWord "+growthFuel+" " : "";
   const finishProof=unusedConn+" : Dyadic G := by\n"+
     "  apply "+theorem+" (total := "+total+") (root := "+item.root+") G\n"+
     "    distance cap floor ordinary atA atB near "+advice+"db witness (by decide)\n"+
     (positive?"  · exact diagram"+positive.id+".mpr yes\n":
-     "  · exact marked_root_of_distance G connected (by decide : 0 < "+distance+") distance (db "+item.root+") ["+Array.from({length:distance+1},(_,j)=>j).join(",")+"] (by decide +kernel)\n")+
+      "  · exact "+(direct?"marked_root_of_reachability reachable":"marked_root_of_distance G connected")+" (by decide : 0 < "+distance+") distance (db "+item.root+") ["+Array.from({length:distance+1},(_,j)=>j).join(",")+"] (by decide +kernel)\n")+
     "  · exact allRows "+excluded.map((_,j)=>"no"+j).join(" ")+"\n\n";
   s=s.slice(0,signature)+finishProof+s.slice(finish);
   s=s.replaceAll(old,ns);
