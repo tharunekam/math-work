@@ -16,4 +16,5 @@ for(const [i,C] of cores.entries()){
  bases+=proof.base.length;steps+=proof.steps.length;
  if(output)writeFileSync(output+'/core-'+String(i).padStart(3,'0')+'.json',JSON.stringify({sites:C,...proof})+'\n');
 }
+assert.equal(bases,103787);assert.equal(steps,1052597);
 console.log(JSON.stringify({physicalRows:physical.length,cores:cores.length,allFourHolePlacements:every.length,baseRows:bases,resolutionSteps:steps}));
