@@ -33,7 +33,7 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PINNED = {
     "research/math-fleet/workers/w58/certificates/q5/CubeSatAxes.lean": "8279ea481b5c9816b6e7742ff9576cfcddf8fbbf",
     "research/math-fleet/workers/w58/certificates/no_two_disjoint/NoTwoIncidenceCNF.lean": "bc929cdd0939c4a149d31e5d13a674046002f00b",
-    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismCertificate.lean": "4091ff0b626df7fbe089ac9dd603c5be8a40eddc",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismCertificate.lean": "b1b5974026e01327a73c1c839a9f7753b8eb5863",
     "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismGraph.lean": "dc55491627fc6471c1a71e9b1633f9c50fa9b840",
     "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismMask.lean": "71d3a16ce2ee6c993e33dcfd151fb7cff2b63d11",
     "research/math-fleet/workers/w58/certificates/no_two_disjoint/DualPrismRelative.lean": "cd4e2f8a22ad1c88b4b722367aa32e68fd45d83e",
@@ -48,7 +48,11 @@ PINNED = {
     "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinateThree.lean": "25762b6115cc1beb1f9ef2acdc728f71b6c6fb25",
     "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinatePrisms.lean": "adc355836b893368ed206011ed808f910fc43deb",
     "research/math-fleet/workers/w58/certificates/no_two_disjoint/CoordinateFour.lean": "7e2d9f6f46c3d9f9011b2e27c7d7d50c2b5d25dc",
-    "research/math-fleet/workers/w58/certificates/no_two_disjoint/CommonEmptyDirection.lean": "a93d9bcd8ce31920604164d9f9aa1f50ab59e29f"
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/CommonEmptyDirection.lean": "a93d9bcd8ce31920604164d9f9aa1f50ab59e29f",
+    "research/math-fleet/workers/w58/local_degree/RootedDimensionAlignment.lean": "253c9909272560e43ddd508f0787c6263541c2ee",
+    "research/math-fleet/workers/w58/certificates/no_two_disjoint/FourFacetGraph.lean": "a40d05d78315f53517f46b82be8824cb8904f3ec",
+    "research/math-fleet/workers/w58/rank_transport/LinkRankTransport.lean": "7ab5bbf784b4b222a6382edd0817f294a8747a6c",
+    "research/math-fleet/workers/w58/rank_transport/TranslationQuotient.lean": "531215f8fb1ad674c546437e2bf647ec0cd85c2a"
 }
 
 BOOTSTRAP = {
