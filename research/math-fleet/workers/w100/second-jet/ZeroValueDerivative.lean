@@ -41,6 +41,7 @@ private theorem continuous_obstruction (v : Space d) :
   exact ((first.const_smul (2 : ℕ)).add (second.const_smul (5 : ℕ))).sub
     (third.const_smul (4 : ℕ))
 
+set_option maxHeartbeats 2400000 in
 /-- A continuously varying derivative field solving the quartic obstruction
 has zero derivative at every zero of the cubic field. -/
 theorem derivative_eq_zero_at_zero

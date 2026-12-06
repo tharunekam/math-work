@@ -31,6 +31,9 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean
             /research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean
+            /research/math-fleet/workers/w100/second-jet/SymmetricCubicElimination.lean
+            /research/math-fleet/workers/w100/second-jet/EikonalNormal.lean
+            /research/math-fleet/workers/w100/second-jet/audit-native-module.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -51,13 +54,19 @@ jobs:
           set -euo pipefail
           mkdir -p results formal/OMAStatements
           echo "1b45cb094e197a047415adc701eb1b3c1a6e6d914d30e83992290535f03871f8  work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" | sha256sum -c -
-          echo "20ee25a1d05e9c2de1c4fe1d7639cda60d33e27e42086675c228545f8fc747d8  work/research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean" | sha256sum -c -
+          echo "a08bf11977424d624b55d69ecd7d74314347bac647728aceb8af48400f17b656  work/research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean" | sha256sum -c -
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  canonical/statements/arxiv-2609.07551.lean" | sha256sum -c -
           cp "work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" formal/LinearFieldCore.lean
           cp canonical/statements/arxiv-2609.07551.lean formal/OMAStatements/S_arxiv_2609_07551.lean
           cp formal/LinearFieldCore.lean results/LinearFieldCore.lean
           cp "work/research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean" formal/ZeroValueDerivative.lean
           cp formal/ZeroValueDerivative.lean results/ZeroValueDerivative.lean
+          echo "ff94e5d7b11cb9c3acf564a4e363d2b217f770842c176aa80f235cce0eb050ef  work/research/math-fleet/workers/w100/second-jet/SymmetricCubicElimination.lean" | sha256sum -c -
+          cp "work/research/math-fleet/workers/w100/second-jet/SymmetricCubicElimination.lean" formal/SymmetricCubicElimination.lean
+          echo "92f151331fb1e1797dc2d5063232675cc3576ca69e534e1f367339e4b022d3ec  work/research/math-fleet/workers/w100/second-jet/EikonalNormal.lean" | sha256sum -c -
+          cp "work/research/math-fleet/workers/w100/second-jet/EikonalNormal.lean" formal/EikonalNormal.lean
+          echo "ff19ca5e0c308296ad237829d7e996e3bf773e82b2ea6c29953bedbba1248c64  work/research/math-fleet/workers/w100/second-jet/audit-native-module.py" | sha256sum -c -
+          cp "work/research/math-fleet/workers/w100/second-jet/audit-native-module.py" formal/audit-native-module.py
           for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
       - name: Install the previously verified native Windows compiler
         shell: pwsh
@@ -90,6 +99,7 @@ jobs:
           git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
           test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
       - name: Compile the exact catalog statement and native theorem
+        id: core
         run: |
           set -euo pipefail
           cd formal
@@ -168,8 +178,8 @@ jobs:
           from datetime import datetime, timezone
           results = pathlib.Path("../results")
           source = pathlib.Path("ZeroValueDerivative.lean").read_bytes()
-          assert len(source) == 4562
-          assert hashlib.sha256(source).hexdigest() == "20ee25a1d05e9c2de1c4fe1d7639cda60d33e27e42086675c228545f8fc747d8"
+          assert len(source) == 4598
+          assert hashlib.sha256(source).hexdigest() == "a08bf11977424d624b55d69ecd7d74314347bac647728aceb8af48400f17b656"
           log = (results / "zero-derivative-reimport.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           checked = {}
@@ -202,6 +212,24 @@ jobs:
               json.dumps(receipt, indent=2) + "\n")
           print(json.dumps(receipt))
           PY
+      - name: Compile and reimport SymmetricCubicElimination
+        if: ${{ !cancelled() && steps.core.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          cd formal
+          lake env lean -o .lake/build/lib/lean/SymmetricCubicElimination.olean SymmetricCubicElimination.lean 2>&1 | tee ../results/SymmetricCubicElimination-compile.log
+          printf '%s\n' 'import SymmetricCubicElimination' '#print axioms EuclideanMidpointRigidity.SymmetricCubicElimination.cubic_eq_zero_of_composed_square_eq_zero' '#print axioms EuclideanMidpointRigidity.SymmetricCubicElimination.cubic_eq_zero_of_normal_residual_eq_zero' > VerifySymmetricCubicElimination.lean
+          lake env lean VerifySymmetricCubicElimination.lean 2>&1 | tee ../results/SymmetricCubicElimination-reimport.log
+          python3 -X utf8 -I audit-native-module.py SymmetricCubicElimination ff94e5d7b11cb9c3acf564a4e363d2b217f770842c176aa80f235cce0eb050ef cubic_eq_zero_of_composed_square_eq_zero cubic_eq_zero_of_normal_residual_eq_zero
+      - name: Compile and reimport EikonalNormal
+        if: ${{ !cancelled() && steps.core.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          cd formal
+          lake env lean -o .lake/build/lib/lean/EikonalNormal.olean EikonalNormal.lean 2>&1 | tee ../results/EikonalNormal-compile.log
+          printf '%s\n' 'import EikonalNormal' '#print axioms EuclideanMidpointRigidity.EikonalNormal.skew_of_eikonal_scalar' > VerifyEikonalNormal.lean
+          lake env lean VerifyEikonalNormal.lean 2>&1 | tee ../results/EikonalNormal-reimport.log
+          python3 -X utf8 -I audit-native-module.py EikonalNormal 92f151331fb1e1797dc2d5063232675cc3576ca69e534e1f367339e4b022d3ec skew_of_eikonal_scalar
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
