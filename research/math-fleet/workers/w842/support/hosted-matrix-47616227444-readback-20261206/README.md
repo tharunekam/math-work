@@ -1,0 +1,3 @@
+# Original hosted matrix readback (47616227444)
+
+All three existing native jobs completed successfully. Independently downloaded the three original ZIPs and checked their GitHub archive digests, ZIP integrity, exact actual/expected equality, recorded SHA256 values, process exits and pinned source/expected Git blob IDs. The `actual.json` files below reuse the already existing expected Git blobs because the downloaded actual bytes are identical. Original ZIPs remain in the referenced Actions artifacts. See audit.json for timings and digests. This is a readback of an existing native computation, not another dispatch, a new mathematical result, a Lean verdict, or a signed publication receipt. Original authorship and construction attribution are unchanged.
