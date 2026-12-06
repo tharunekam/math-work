@@ -451,3 +451,7 @@ The axis-labelled data at a retained edge satisfy two exact Hall systems with co
 ## Pinned finite incidence run 47593689322
 
 The exact upstream baseline compiled. The existing CubeSatQ4 predecessor failed under strict warnings at lines 76, 79, 132, 159, 176, and 179; its stderr also reports an internal out-of-memory panic after 919.156 seconds. Neither downstream geometric module was compiled. The integral and independent RUP replays still stand, but neither normalized exclusion is certified by Lean. The exact command, output, original source, artifact digest, and raw complete job log are in the adjacent receipts. The next check separates shared definitions and generic soundness from the unrelated unary-counter computation.
+
+## Strict degree gap on every radius-two ball
+
+The exact one-neighborhood bound is no longer asymptotically attainable even locally at radius two. For n ≥ 100,000, every geometric radius-two ball in every square-free cube contains a vertex of degree < (2/3−1/100,000)n. The proof bounds bidirected singleton triangles by missing-edge slack, then counts the degree loss on transverse pair sites in two disjoint families. Ten exact rational checks verify the constants; the finite identities were independently evaluated at every root of every square-free cube through dimension three and six explicit four-cube examples. The proof concerns a prescribed ball, does not assert a sharp radius-two threshold, and does not settle the unrestricted half-density problem. See [the complete argument](radius_two_gap.md).
