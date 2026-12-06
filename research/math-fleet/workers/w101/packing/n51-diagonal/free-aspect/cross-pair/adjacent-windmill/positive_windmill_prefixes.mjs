@@ -25,7 +25,8 @@ export function positiveWindmillPrefixes({history,extras,rules,boards,minimum,ma
    const h=m.toString(16),r={anchor:h,positive:positive.length,full:exact};
    if(exact.status==="witness")r.recipes=exact.chosen.map(v=>family.recipe(BigInt("0x"+v)));
    stats[exact.status]=(stats[exact.status]??0)+1;
-   if(positive.length>6000){r.clique={skipped:"over 6000 compatible boards"};}
+   if(maximum>96){r.clique={skipped:"clique implementation supports labels through 96"};}
+   else if(positive.length>6000){r.clique={skipped:"over 6000 compatible boards"};}
    else{
      const available=new Set(positive);
      const result=cliqueSquareTails({lookup:b=>available.has(b)||undefined},
