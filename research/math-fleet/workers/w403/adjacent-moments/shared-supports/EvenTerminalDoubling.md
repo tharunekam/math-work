@@ -6,7 +6,7 @@ Let \(g=bk\) be the even terminal gap in the W403 comparison, with \(b>1\) divid
 \[
                          \nu_2(Q_{k,b}(p))=k-2 .
 \]
-Consequently the only integral power of two this value can equal is \(2^{k-2}\). For instance, all exceptional positive \(p\) are at most one plus the sum of the absolute nonleading coefficients of the monic polynomial \(Q_{k,b}(x)-2^{k-2}\). Thus the effective leading estimate \(2^R\le C_g p^{k-1}\) has an elementary computable comparison for every even \(b\), in every polynomial degree. For ordinary square roots this includes all even terminal gaps. The original equality of moments remains open in general. [Leading comparison](TerminalRootSeparation.md)
+Consequently the only integral power of two this value can equal is \(2^{k-2}\). This power cannot be the target power in the actual moment comparison. Indeed \(P/2<K=2^J\) with \(P=\prod_{i=1}^{g}(p+i)\) yields \(J/b>k\log_2(p+1)-1/b\ge k-1/b\). Since \(b\mid J\), the integer \(J/b\) is at least \(k\). Thus the rational comparison gap from \(2^{J/b}\) holds at every actual order \(p\ge1\). Thus the effective leading estimate \(2^R\le C_g p^{k-1}\) has an elementary computable comparison for every even \(b\), in every polynomial degree. For ordinary square roots this includes all even terminal gaps. The original equality of moments remains open in general. [Leading comparison](TerminalRootSeparation.md)
 
 ## A bound for negative Laurent coefficients
 
