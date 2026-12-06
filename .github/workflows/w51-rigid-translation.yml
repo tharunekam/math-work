@@ -52,7 +52,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results W51RigidFront
+          python -I "$FOLDER/gate-language/spatial-check/check.py" spatial-results W51BoundedClock W51RigidFront
       - name: Preserve original sources, kernel output and axiom audits
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -25,7 +25,9 @@ private theorem gate :
     ∀ a u b v c w x y z : Bool,
     Consistent a u x → Consistent b v y → Consistent c w z →
     Consistent ((a && (v && w)) || (u && (b || c)))
-      ((a && (b || c)) || (u && (v && w))) (xor x (y || z)) := by decide +kernel
+      ((a && (b || c)) || (u && (v && w))) (xor x (y || z)) := by
+  unfold Consistent
+  decide +kernel
 
 theorem advance_sound (b : Bounds) (word : Nat) (safe : Covers b word) :
     Covers (advance b) (word ^^^ ((word >>> 1) ||| (word >>> 2))) := by
@@ -49,9 +51,9 @@ def initial (word : Nat) : Bounds :=
 
 theorem initial_sound (word : Nat) : Covers (initial word) word := by
   intro i
-  by_cases inside : i<20 <;> cases h : word.testBit i <;>
-    simp [initial,Consistent,Nat.testBit_mod_two_pow,Nat.testBit_xor,
-      Nat.testBit_two_pow_sub_one,inside,h]
+  simp only [initial,Consistent,Nat.testBit_xor,Nat.testBit_mod_two_pow,
+    Nat.testBit_two_pow_sub_one]
+  by_cases inside : i<20 <;> cases word.testBit i <;> simp [inside]
 
 def specify (b : Bounds) (k : Nat) (bit : Bool) : Bounds :=
   if bit then ⟨b.black ||| 2^k,b.white⟩ else ⟨b.black,b.white ||| 2^k⟩
@@ -63,7 +65,7 @@ theorem specify_sound (b : Bounds) (word k : Nat) (safe : Covers b word) :
   by_cases eq : k=j
   · subst j
     cases h : word.testBit k <;>
-      simp_all [specify,Consistent,Nat.testBit_or,Nat.testBit_two_pow]
+      simp_all [specify,Consistent,Nat.testBit_or]
   · cases h : word.testBit k <;>
       simpa [specify,h,Nat.testBit_or,Nat.testBit_two_pow,eq] using old
 
@@ -78,6 +80,7 @@ def Agreement (word : Nat) : Prop :=
 
 private theorem no_clash : ∀ a u b v x y : Bool,
     Consistent a u x → Consistent b v y → x=y → ((a && v) || (u && b))=false := by
+  unfold Consistent
   decide +kernel
 
 private theorem clear (b : Bounds) (word : Nat) (safe : Covers b word)
@@ -91,7 +94,9 @@ private theorem clear (b : Bounds) (word : Nat) (safe : Covers b word)
         Nat.testBit_or,Nat.testBit_and,Nat.testBit_shiftRight]
       exact no_clash _ _ _ _ _ _ (iterate_sound b word 17 safe j) (safe (13+j)) (same j inside)
     · simp [inside]
-  simp only [rejects,zero,ne_self,decide_false]
+  unfold rejects
+  rw [zero]
+  decide
 
 def check (fuel depth : Nat) (b : Bounds) : Bool :=
   match fuel with
