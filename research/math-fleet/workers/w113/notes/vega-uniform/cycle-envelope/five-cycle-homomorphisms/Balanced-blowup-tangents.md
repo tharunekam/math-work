@@ -46,6 +46,32 @@ In particular, given such a c and an arbitrary positive probability weighting y,
 
 For a simplex with one corner c, checking d_i≤1/5 and d_i²≤8A_i at every other vertex suffices for the entire simplex, where d_i=‖v_i−c‖₁ and A_i=(3/20)(2/5−B(c,v_i)). This follows from convexity of the squared norm and affinity of A. If the inequality at a vertex is strict, any convex combination giving it positive coefficient is strictly sparse. These criteria require no assertion that all weights in a larger neighborhood have the same optimum selector.
 
+## Optimizing which outside vertices to fill
+
+For each template, fill an outside vertex v whenever its actual selected-neighbor mass d_v(s) is at most 1/5. This includes the previous padded choices, and the possible extra choices have nonpositive first variation. Define
+
+$
+g_v(c)=\frac1{10}\sum_{k=1}^{10}\max(0,1/5-d_v(s_k))-\frac3{50}.
+$
+
+For a vertex in the five classes this formula gives zero, as its adjacent classes carry the full complete-product neighborhoods. For an outside vertex the resulting mean first-order saving is exactly g_v(c), and the padded rule proves it is nonnegative. The feasibility and remainder arguments are unchanged. Consequently
+
+$
+m(w)\le\frac1{50}-\sum_v w_v g_v(c)+\frac18\lVert w-c\rVert_1^2.
+$
+
+The companion `verify_balanced_tangent_gains.mjs` computes the exact minimum of ∑g_v over every balanced capacity in each of the three original graphs. Within a fixed maximal product represent 5c on each class by nonnegative coordinates of sum one, eliminating one coordinate per class. There are at most three free coordinates. Each d_v(s_k) is affine. The sum of the positive parts is affine on each polytope cut by its sign hyperplanes. Its minimum on every such polytope is attained at a vertex. The checker enumerates every linearly independent intersection of the requisite number of distinct hyperplanes, including all class facets. It retains feasible points, evaluates every original term, and compares exact integer ratios. Every smaller product is contained in one of the maximal products. The zero coordinates at a product boundary give the same physical gain as computing it on the smaller positive support.
+
+| Ambient original mask | Maximal products | Feasible arrangement vertices, counted by product | Minimum ∑g_v | Guaranteed strict if |
+| --- | ---: | ---: | ---: | --- |
+| 8191, the full graph | 42 | 930 | 8/75 | ρ≤1/5 and ρ²<64δ/75 |
+| 2037 | 6 | 32 | 2/25 | ρ≤1/5 and ρ²<16δ/25 |
+| 2041 | 6 | 14 | 3/25 | ρ≤1/5 and ρ²<24δ/25 |
+
+Here δ is the minimum w-coordinate of the ambient graph. The exact per-product records include the facet and hyperplane counts and an attaining rational capacity for each minimum. The constants bound these ten first variations. The theorem gives upper bounds on the true optimum and makes no converse claim about the boundary of the displayed neighborhoods.
+
+The nearest product capacity and the linear deficit can also be found without an optimization routine. For fixed cyclic classes the exact L₁ distance is w(outside)+∑|w(C_j)−1/5|. Among nearest capacities, minimize B(c,w) by retaining the least w-degree vertices up to mass 1/5 in each heavy class. In a light class retain all w and place the missing mass on a vertex of minimum w-degree in the class. This optimizes the earlier bilinear-deficit bound among nearest points of that product.
+
 ## Reproduction
 
 Run `node verify_balanced_blowup_tangents.mjs` from this directory. The program authenticates the original Lean adjacency and the registered cyclic-fibre table, derives every induced five-cycle and every required coefficient, and checks two exact nonuniform rational perturbations of each of the 324 registered supports. At each perturbation it checks all ten original physical halves, their box and mass constraints, and the claimed estimates. The 6,480 numerical profiles supplement the general proof above. The JSON records every original missing-incidence census and the input digests.
