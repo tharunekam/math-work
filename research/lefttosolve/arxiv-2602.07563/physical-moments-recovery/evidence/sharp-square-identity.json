@@ -1,0 +1,71 @@
+{
+  "revision": "4c613cac6a69a3daa0956531c4b62e477e7d2942",
+  "verified_at": "2026-12-05T15:32:00Z",
+  "source_readback": [
+    {
+      "name": "check_square_stable.js",
+      "bytes": 5985,
+      "sha256": "03514709ea693b516adad34b93ed7f324d814f5d5d68c992e550eb7744120919",
+      "git_blob": "4b1bb419174944fbc63062948c9f2cb20ccb3b53"
+    },
+    {
+      "name": "SquareStrictIncrease.md",
+      "bytes": 4180,
+      "sha256": "919f8bd621f2186a42a7b40849ebdd81b012b8eca72840f51dd53f3e6b47cb2e",
+      "git_blob": "0fe6855179ed11f026668800157a1577c292dcc0"
+    },
+    {
+      "name": "StableSquareCumulants.md",
+      "bytes": 5054,
+      "sha256": "9a142c78b88dc9576f4b1a1893eefe08b14088319da0f33c5ea352e834a10270",
+      "git_blob": "7ea1246223b6be479029e9d42fb023ad9baa49cc"
+    },
+    {
+      "name": "evidence/square-strict-increase.json",
+      "bytes": 10104,
+      "sha256": "de11550fa1c8c444252371f3d08049d41617b34e62a2f9cbe6c158b405f33a03",
+      "git_blob": "376766fc3dcc3bc135682c6e7aba91dcce2a47b9"
+    },
+    {
+      "name": "evidence/square-stable.json",
+      "bytes": 6264,
+      "sha256": "6d34d3b8313c77c9a1aafb666024cc363f2bd6a23dc400a67b96b2651ff82348",
+      "git_blob": "b331f90084bbbed9c7e4460fc9b7c88b561b7843"
+    }
+  ],
+  "statement": {
+    "rank1": "H_p=1 for every p",
+    "rank2": "H_p=3−2^(−p) from the exact rational transform",
+    "numerical_boards": "integer square sides 3 through 20 inclusive",
+    "all_orders": "strict increase of H_p=k^p κ_p/(p−1)! from k sum_{j=1}^k 1/j² to the unattained supremum 2k−1"
+  },
+  "integer_certificates": {
+    "baseline_finite_orders": 46930,
+    "strict_successive_differences": 159315,
+    "upper_side": 20,
+    "side20_infinite_tail_from": 25954,
+    "side20_fixed_point_bits": 2007,
+    "finite_H_error": "<2^-143 in strict mode",
+    "finite_difference_error": "<2^-142 in strict mode",
+    "end_to_end": "The final standalone source was executed in both modes for all 18 numerical boards. Every field of both 18-row JSON records was compared against the immutable outputs.",
+    "independent_runtime": {
+      "name": "Node.js v24.22.3",
+      "method": "Executed each mode of the source from the frozen commit on each board, resuming by whole boards and comparing every field to the frozen array before accepting a record.",
+      "side3_through_20_each_mode": 18,
+      "strict_raw_jsonl_sha256": "42ddaa342d51cc213e7d947c2e5fd5603015610b349bc9295074c1fbff148f2b",
+      "baseline_raw_jsonl_sha256": "3f99999c7d4c46a412b0189aa510c5458922cef9fefcfa10b194e0c047718f56",
+      "strict_finite_checks": 159315,
+      "baseline_finite_checks": 46930
+    }
+  },
+  "assumptions": {
+    "physical_law": "Wästlund (2026), Proposition 9 and recurrence (41)",
+    "square_disk": "The previously certified finite-square single-zero disk through side 20, FINITE_SQUARE_ORIGIN.md",
+    "normalized_mean": "The square exponential matching mean equals the sum of reciprocal squares."
+  },
+  "verification_scope": {
+    "sharp_square_result": "Mathematical proof with rigorous, reproducible BigInt finite certificates and analytic infinite-order tails.",
+    "non_author_review": "Independent mathematical review checked Cauchy's bound for accumulated rounding, exact largest nonunit pole, counts of all remaining roots/poles, strict separation of the positive reciprocal zero, and the finite-to-infinite index join.",
+    "lean": "The rank-three integer power comparison passed its own Lean kernel check. The generic covariance proof has a separate Mathlib job. The all-orders square theorem is a mathematical proof with exact BigInt certificates."
+  }
+}
