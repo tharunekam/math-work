@@ -1,0 +1,191 @@
+name: Check W877 affine gadget bound
+'on':
+  push:
+    branches: [research/math-fleet/w877]
+    paths:
+      - .github/workflows/w877-affine.yml
+      - research/math-fleet/workers/w877/lean/AffineGadgetBound.lean
+
+permissions:
+  contents: write
+
+jobs:
+  affine:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w877'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE: research/math-fleet/workers/w877/lean/AffineGadgetBound.lean
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+      LEAN_ARCHIVE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      MANIFEST_SHA256: 1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03
+      LAKEFILE_SHA256: 9618b4491ba2a0ce2edde2cd29a6ff12974ccec5b331773ad0ae679cbebbc857
+    steps:
+      - name: Check out the exact worker source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w877/lean/AffineGadgetBound.lean
+      - name: Check out exact Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Compile the affine bound and verify its named axiom reports
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import shutil
+          import subprocess
+
+          workspace = Path.cwd()
+          receipt = workspace / "receipt"
+          receipt.mkdir()
+          mathlib = workspace / "mathlib"
+          worker = workspace / "worker"
+          temp = Path(os.environ["RUNNER_TEMP"])
+          archive = temp / "lean-4.33.1-linux.tar.zst"
+          source = Path(os.environ["SOURCE"])
+          url = "https://github.com/leanprover/lean4/releases/download/v4.33.1/" + archive.name
+          compiler = ["lake", "env", "lean", "-DwarningAsError=true", "-o",
+                      "AffineGadgetBound.olean", "AffineGadgetBound.lean"]
+          imports = ["Mathlib.Combinatorics.Enumerative.DoubleCounting",
+                     "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+                     "Mathlib.Data.Fintype.Powerset", "Mathlib.Tactic.Linarith"]
+          names = {"Erdos159AffineGadget.point_position_incidence_bound",
+                   "Erdos159AffineGadget.affine_gadget_independent_upper_bound"}
+          record = {
+              "source_path": str(source), "worker_commit": os.environ["GITHUB_SHA"],
+              "repository": os.environ["GITHUB_REPOSITORY"], "branch": os.environ["GITHUB_REF_NAME"],
+              "run_id": os.environ["GITHUB_RUN_ID"], "attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "run_url": "https://github.com/tharunekam/math-work/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+              "mathlib": os.environ["MATHLIB"], "toolchain": "leanprover/lean4:v4.33.1",
+              "config": {k: os.environ[k] for k in ("LEAN_ARCHIVE_SHA256", "MANIFEST_SHA256", "LAKEFILE_SHA256")},
+              "compiler_argv": compiler, "imports": imports, "required_axiom_reports": sorted(names),
+              "stages": {}, "compiler_status": "not run", "axiom_audit": "not run", "root_proved": False,
+          }
+
+          def digest(path):
+              with path.open("rb") as file:
+                  return hashlib.file_digest(file, "sha256").hexdigest()
+
+          def run(label, argv, cwd):
+              stage = record["stages"][label] = {"argv": argv, "cwd": str(cwd),
+                                                  "stdout": label + ".stdout", "stderr": label + ".stderr"}
+              with (receipt / stage["stdout"]).open("wb") as out, (receipt / stage["stderr"]).open("wb") as err:
+                  status = subprocess.run(argv, cwd=cwd, stdout=out, stderr=err).returncode
+              stage["exit"] = status
+              print(f"{label}: exit {status}", flush=True)
+              if label == "compiler":
+                  record["compiler_status"] = "passed" if status == 0 else "failed"
+                  for key in ("stdout", "stderr"):
+                      stage[key + "_text"] = (receipt / stage[key]).read_bytes().decode("utf-8")
+              if status:
+                  raise ValueError(f"{label} exited {status}")
+              return (receipt / stage["stdout"]).read_bytes()
+
+          try:
+              if run("worker-head", ["git", "rev-parse", "HEAD"], worker).decode().strip() != record["worker_commit"]:
+                  raise ValueError("worker revision mismatch")
+              if run("mathlib-head", ["git", "rev-parse", "HEAD"], mathlib).decode().strip() != record["mathlib"]:
+                  raise ValueError("mathlib revision mismatch")
+              if (mathlib / "lean-toolchain").read_text().strip() != record["toolchain"]:
+                  raise ValueError("Lean toolchain mismatch")
+              for path, pin in [("lake-manifest.json", "MANIFEST_SHA256"), ("lakefile.lean", "LAKEFILE_SHA256")]:
+                  if digest(mathlib / path) != record["config"][pin]:
+                      raise ValueError(f"{path} does not match its pin")
+              target = mathlib / source.name
+              shutil.copyfile(worker / source, target)
+              record["source_sha256"] = digest(target)
+              if hashlib.sha256(run("worker-source", ["git", "show", "HEAD:" + str(source)], worker)).hexdigest() != record["source_sha256"]:
+                  raise ValueError("source digest differs from worker commit")
+              text = target.read_text()
+              if re.findall(r"(?m)^import ([\w.]+)$", text) != imports:
+                  raise ValueError("declared imports differ from the cache inputs")
+              directives = re.findall(r"(?m)^\s*#print\s+axioms\s+([\w.']+)\s*$", text)
+              if len(directives) != len(names) or set(directives) != names:
+                  raise ValueError("the two named axiom audits must occur exactly once")
+              if re.search(r"\b(?:axiom|sorry|admit|sorryAx|native_decide)\b", text):
+                  raise ValueError("unexpected unchecked declaration or proof token")
+              run("download", ["curl", "-fsSL", "--retry", "3", "--output", str(archive), url], temp)
+              if digest(archive) != record["config"]["LEAN_ARCHIVE_SHA256"]:
+                  raise ValueError("Lean archive SHA-256 mismatch")
+              run("extract", ["tar", "--zstd", "-xf", str(archive), "-C", str(temp)], temp)
+              archive.unlink()
+              os.environ["PATH"] = str(temp / "lean-4.33.1-linux/bin") + os.pathsep + os.environ["PATH"]
+              record["lean_version"] = run("lean-version", ["lean", "--version"], mathlib).decode().strip()
+              run("cache", ["lake", "exe", "cache", "get", *imports], mathlib)
+              run("compiler", compiler, mathlib)
+              record["olean_sha256"] = digest(mathlib / "AffineGadgetBound.olean")
+              output = record["stages"]["compiler"]["stdout_text"] + "\n" + record["stages"]["compiler"]["stderr_text"]
+              pattern = r"(?m)^'([^'\n]+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$"
+              reports = {}
+              for name, raw in re.findall(pattern, output):
+                  axioms = {a.strip() for a in raw.split(",") if a.strip()}
+                  if name in reports or axioms - {"propext", "Quot.sound", "Classical.choice"}:
+                      raise ValueError(f"invalid axiom report for {name}: {raw}")
+                  reports[name] = sorted(axioms)
+              if set(reports) != names:
+                  raise ValueError(f"expected the named axiom reports, found {sorted(reports)}")
+              record.update(axiom_audit="passed", axioms=reports)
+          except (OSError, ValueError) as error:
+              record["diagnostic"] = str(error)
+              if record["compiler_status"] == "passed":
+                  record["axiom_audit"] = "failed"
+          finally:
+              (receipt / "result.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
+          if "diagnostic" in record:
+              raise SystemExit(record["diagnostic"])
+          PY
+      - name: Upload the complete command output
+        id: artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w877-affine-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Archive this attempt's receipt on the worker branch
+        if: ${{ !cancelled() && hashFiles('receipt/result.json') != '' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w877
+          path="research/math-fleet/workers/w877/verification/actions/affine-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json"
+          endpoint="repos/tharunekam/math-work/contents/$path"
+          jq --arg artifact "$ARTIFACT_URL" '. + {artifact_url: $artifact}' receipt/result.json > "$RUNNER_TEMP/affine.json"
+          wanted=$(git hash-object "$RUNNER_TEMP/affine.json")
+          base64 -w0 "$RUNNER_TEMP/affine.json" > "$RUNNER_TEMP/affine.b64"
+          jq -n --rawfile content "$RUNNER_TEMP/affine.b64" --arg branch "$branch" \
+            --arg message "W877: archive affine run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT" \
+            '{branch: $branch, message: $message, content: $content}' > "$RUNNER_TEMP/affine-request.json"
+          for delay in 1 2 4 8 16; do
+            existing=$(gh api "$endpoint?ref=$branch" --jq .sha 2>/dev/null || true)
+            if [[ -n "$existing" ]]; then
+              test "$existing" = "$wanted"
+              exit 0
+            fi
+            if written=$(gh api --method PUT "$endpoint" --input "$RUNNER_TEMP/affine-request.json" --jq .content.sha); then
+              test "$written" = "$wanted"
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          test "$(gh api "$endpoint?ref=$branch" --jq .sha)" = "$wanted"
