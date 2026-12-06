@@ -50,7 +50,7 @@ jobs:
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
           lean -j1 -o IntegralCoordinateProfile.olean IntegralCoordinateProfile.lean 2>&1 | tee ../results/kernel.log
           python "$packet/checks/audit_lean_log.py" IntegralCoordinateProfile.lean ../results/kernel.log
-          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/kernel.log)" = 5
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/kernel.log)" = "$(grep -c '^#print axioms ' IntegralCoordinateProfile.lean)"
           printf 'import IntegralCoordinateProfile\n#check Erdos132.IntegralCoordinateProfile.integral_profile\n#print axioms Erdos132.IntegralCoordinateProfile.integral_profile\n#check Erdos132.IntegralCoordinateProfile.integral_sq\n#print axioms Erdos132.IntegralCoordinateProfile.integral_sq\n' > Reimport.lean
           lean -j1 Reimport.lean 2>&1 | tee ../results/reimport.log
           python "$packet/checks/audit_lean_log.py" IntegralCoordinateProfile.lean ../results/reimport.log

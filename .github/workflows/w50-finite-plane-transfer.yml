@@ -1,0 +1,117 @@
+name: Verify arbitrary planar profiles at good-characteristic roots
+on:
+  push:
+    branches: [evidence/w50-integral-profile-20261206]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FinitePlaneTransfer.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_finite_plane_transfer.js'
+      - '.github/workflows/w50-finite-plane-transfer.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 3b4d521645c8e5e9285f3690fc003e233000d179
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: |
+            statements/erdos-132.lean
+          sparse-checkout-cone-mode: false
+      - name: Verify exact source, replay, type and permitted dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir results
+          packet="$PWD/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/"
+          git -C evidence rev-parse HEAD | tee results/worker-head.txt
+          git -C formal rev-parse HEAD | tee results/formal-head.txt
+          for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile IntegralProfileBridge ClearedProfileRealization ProfilePresentationTransport ArbitraryAlgebraicProfile IntegralCoordinateProfile AnchoredIntegralProfile AlgebraicRareTransfer MonogenicProfile FiniteFieldProfile FinitePlaneTransfer; do
+            sha256sum "$packet/incidence/$m.lean" | tee -a results/source-sha256.txt
+            cp "$packet/incidence/$m.lean" formal/
+          done
+          sha256sum "$packet/checks/replay_cleared_profile.py" | tee -a results/source-sha256.txt
+          python -m pip install sympy==1.14.0
+          python "$packet/checks/replay_cleared_profile.py" | tee results/replay.json
+          sha256sum "$packet/checks/replay_profile_transport.js" | tee -a results/source-sha256.txt
+          node "$packet/checks/replay_profile_transport.js" | tee results/transport-replay.json
+          sha256sum "$packet/checks/replay_algebraic_rare_transfer.js" | tee -a results/source-sha256.txt
+          node "$packet/checks/replay_algebraic_rare_transfer.js" | tee results/rare-transfer-replay.json
+          sha256sum "$packet/checks/replay_anchored_integral_profile.js" | tee -a results/source-sha256.txt
+          node "$packet/checks/replay_anchored_integral_profile.js" | tee results/anchored-replay.json
+          test "$(git -C canonical rev-parse HEAD)" = 3b4d521645c8e5e9285f3690fc003e233000d179
+          test "$(git -C canonical hash-object statements/erdos-132.lean)" = dbd51d6176978b2a6a89be618e5deb0843295f57
+          mkdir -p formal/OMAStatements
+          sed '/^theorem main /,$d' canonical/statements/erdos-132.lean > formal/OMAStatements/S_erdos_132.lean
+          printf '\nend OMA.S_erdos_132\n' >> formal/OMAStatements/S_erdos_132.lean
+          node "$packet/checks/replay_finite_plane_transfer.js" | tee results/finite-plane-replay.json
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean 2>&1 | tee ../results/canonical-definitions.log
+          failed=0
+          for m in SimpleRootProfile AlgebraicProfileReconstruction CoefficientProfile FiniteCoordinateBasis PrimitiveProfile IntegralProfileBridge ClearedProfileRealization ProfilePresentationTransport ArbitraryAlgebraicProfile IntegralCoordinateProfile AnchoredIntegralProfile AlgebraicRareTransfer MonogenicProfile FiniteFieldProfile FinitePlaneTransfer; do
+            if lean -j1 -o "$m.olean" "$m.lean" 2>&1 | tee "../results/$m.log"; then
+              python "$packet/checks/audit_lean_log.py" "$m.lean" "../results/$m.log" || failed=1
+              expected=$(grep -c '^#print axioms ' "$m.lean")
+              actual=$(grep -Ec "depends on axioms:|does not depend on any axioms" "../results/$m.log" || true)
+              test "$expected" = "$actual" || failed=1
+            else
+              failed=1
+            fi
+          done
+          if [ -f ArbitraryAlgebraicProfile.olean ]; then
+            printf 'import ArbitraryAlgebraicProfile\n#check Erdos132.ArbitraryAlgebraicProfile.realize\n#print axioms Erdos132.ArbitraryAlgebraicProfile.realize\n#check Erdos132.ProfilePresentationTransport.realize_from_fraction_extension\n#print axioms Erdos132.ProfilePresentationTransport.realize_from_fraction_extension\n#check Erdos132.IntegralProfileBridge.lift_profile\n#print axioms Erdos132.IntegralProfileBridge.lift_profile\n#check Erdos132.ClearedProfileRealization.realize_multivariate\n#print axioms Erdos132.ClearedProfileRealization.realize_multivariate\n' > ProfileReimport.lean
+            lean -j1 ProfileReimport.lean 2>&1 | tee ../results/reimport.log
+            python "$packet/checks/audit_lean_log.py" ClearedProfileRealization.lean ../results/reimport.log
+          fi
+          if [ -f AlgebraicRareTransfer.olean ]; then
+            printf 'import AlgebraicRareTransfer\n#check Erdos132.AlgebraicRareTransfer.realize_rare\n#print axioms Erdos132.AlgebraicRareTransfer.realize_rare\n#check Erdos132.AlgebraicRareTransfer.two_rare_iff\n#print axioms Erdos132.AlgebraicRareTransfer.two_rare_iff\n#check Erdos132.AlgebraicRareTransfer.minRareCount_eq\n#print axioms Erdos132.AlgebraicRareTransfer.minRareCount_eq\n' > RareTransferReimport.lean
+            lean -j1 RareTransferReimport.lean 2>&1 | tee ../results/rare-transfer-reimport.log
+            python "$packet/checks/audit_lean_log.py" AlgebraicRareTransfer.lean ../results/rare-transfer-reimport.log
+          fi
+          if [ -f AnchoredIntegralProfile.olean ]; then
+            printf 'import AnchoredIntegralProfile\n#check Erdos132.AnchoredIntegralProfile.realize_at_origin\n#print axioms Erdos132.AnchoredIntegralProfile.realize_at_origin\n' > AnchoredReimport.lean
+            lean -j1 AnchoredReimport.lean 2>&1 | tee ../results/anchored-reimport.log
+            python "$packet/checks/audit_lean_log.py" AnchoredIntegralProfile.lean ../results/anchored-reimport.log
+          else
+            failed=1
+          fi
+          if [ -f FinitePlaneTransfer.olean ]; then
+            printf '%s\n' 'import FinitePlaneTransfer' '#check Erdos132.FinitePlaneTransfer.eventual_planar_profile' '#print axioms Erdos132.FinitePlaneTransfer.eventual_planar_profile' > FinitePlaneReimport.lean
+            lean -j1 FinitePlaneReimport.lean 2>&1 | tee ../results/finite-plane-reimport.log
+            python "$packet/checks/audit_lean_log.py" FinitePlaneTransfer.lean ../results/finite-plane-reimport.log
+          else
+            failed=1
+          fi
+          test "$failed" = 0
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-finite-plane-transfer
+          path: results
