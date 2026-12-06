@@ -23,15 +23,15 @@ function max(...xs){return xs.map(x=>q(x)).reduce((a,b)=>le(a,b)?b:a);}
 function explow(x,k){let a=q(1),b=a;for(let i=1;i<=k;i++){a=div(mul(a,x),i);b=add(b,a);}return b;}
 function expup(x,k){const a=div(mul(power(x,k+1)),Array.from({length:k+1},(_,i)=>BigInt(i+1)).reduce((a,b)=>a*b,1n));return up(add(explow(x,k),div(a,sub(1,div(x,k+2)))));}
 
-function natLower(){
- const n=350,r=34,sig=q(31091,100000),L=q(562,1000),v=sqrtup(q(1,n)),h=sqrtup(sig),c=[q(1)],p=[q(1)];
+function natLower(n=350,r=34,traceUpper=31091,minimumHundredths=118){
+ const sig=q(traceUpper,100000),L=q(562,1000),v=sqrtup(q(1,n)),h=sqrtup(sig),c=[q(1)],p=[q(1)];
  let ad=q(0),fac=q(1);
  for(let k=1;k<=r;k++){let a=q(0);for(let j=2;j<=k;j++)a=add(a,mul(h,power(v,j-2),c[k-j]));
   c[k]=div(a,k);p[k]=k%2?q(0):div(mul(h,p[k-2]),k);fac=mul(fac,k,q(n,n-k+1));ad=add(ad,mul(fac,sub(power(c[k],2),power(p[k],2))));}
  const x=q(31087,100000),y=q(6519,100000),d=r+1;
  const lead=add(1,add(div(x,2),add(div(power(x,2),8),add(div(y,4),add(div(power(x,3),48),add(div(mul(x,y),8),div(power(y,2),mul(6,sig))))))));
  const tail=div(mul(q(272,100),q(219,100),sqrtup(d),power(L,d)),sub(1,mul(L,sqrtup(q(d+1,d)))));
- const lower=down(sub(sub(lead,ad),tail));check(le(q(118,100),lower),"natural lower");
+ const lower=down(sub(sub(lead,ad),tail));check(le(q(minimumHundredths,100),lower),"natural lower");
  return lower;
 }
 function cell(low,high){
@@ -115,5 +115,5 @@ function verify(){
  }
  return {orders:[350,374],displacement:[".000010",".013"],cells:rows,naturalStochasticLower:decimal(baseline),worstLowerEndpoint:worstLo/1e8,worst:detail};
 }
-module.exports={verify};
+module.exports={verify,natLower};
 if(require.main===module)console.log(JSON.stringify(verify(),null,2));

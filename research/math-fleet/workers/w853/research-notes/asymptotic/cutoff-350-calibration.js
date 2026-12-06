@@ -112,5 +112,5 @@ function verify(){
  weightedEntryDerivativeUpper:decimal(D1),weightedColumnDerivativeUpper:decimal(D2),maximumFourthScaleMoment:decimal(four),
  centeredSquaredRowsBounds:[".161",".391"],maximumCenteredSquaredRow:decimal(H)};
 }
-module.exports={verify};
+module.exports={verify,approximate,grams};
 if(require.main===module)console.log(JSON.stringify(verify(),null,2));
