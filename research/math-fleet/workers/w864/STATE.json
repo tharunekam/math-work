@@ -9,7 +9,7 @@
   "phase": "research",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T17:00:20.623Z",
+  "updated_at": "2026-12-06T17:02:10.914Z",
   "statement": "∃ k : ℕ, 0 < k ∧ ¬ (k ^ 4 + 1).Prime ∧ 3 ^ (k ^ 4) ≡ 1 [MOD k ^ 4 + 1]",
   "scope": "Resolve the full existence assertion (or its exact negation) for a composite k⁴+1 that is a base-3 Fermat pseudoprime.",
   "next_action": "Extend inverse divisor certificates and test structured constructions outside the excluded range.",
@@ -324,7 +324,21 @@
       "receipt": "research/perfect-power-orders/general-exponent.json",
       "all_composite_bases": true,
       "one_test": "odd k>1, or even k with odd part at most its two-power part and 3 not dividing k",
-      "original_witness": null
+      "original_witness": null,
+      "lean": {
+        "request": {
+          "mode": "lemma",
+          "target": "mse-3336724",
+          "source": "ShiftedFactorResidueBounds.lean",
+          "sha256": "87c14a4ddb97f450bf6c575bb28c5ef6b956048e394c9159447db2ff8911c83d",
+          "goal": "ShiftedFactorResidueBoundsExpected.lean",
+          "goal_sha256": "6d6db381eeed916e4fa91ef950e64d639be3cd4188ef6431245e8bf272be7a8d",
+          "declaration": "MathFleet.W864.shifted_factor_residue_bounds",
+          "universe_count": 0
+        },
+        "status": "native_requested",
+        "original_root_verdict": null
+      }
     }
   }
 }
