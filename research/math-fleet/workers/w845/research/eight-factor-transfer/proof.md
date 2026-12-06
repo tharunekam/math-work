@@ -1,0 +1,11 @@
+# An obstruction to sign-independent transfer from eight factors
+
+Newman's original question states that an all-degree flat signing exists with eight weights. Suppose C runs over every formal series with constant +1, coefficients in {−1,0,1}, and the same coefficient parities as the ordinary eight-weight product. There is no integer polynomial P and positive integer b for which every P(X)C(X^b) is ternary and has the nine-weight coefficient parities. In particular, any proof using a fixed kernel of this form must use some actual correlations of the eight-factor signs.
+
+Let p_k be the coefficient parity sequence of the product of (1−X^j)^{-1} for 1≤j≤k. The exact elementary recurrence in check.js gives p8 least period 3360 and 1680 ones per period. It also gives p8(1)=p8(1681)=1. The sequence p9 has period 10080 and 4860 ones per period. For completeness, the program verifies the denominator divides 1−X^T over the field of two elements by polynomial long division. Its quotient has degree below T, so the sequence is periodic from zero. For each prime divisor of T it checks that shifting by T/p changes a coefficient, verifying the least period.
+
+Write P=Σ a_i X^i and group nonzero coefficients by residue modulo b. For any coefficient of the result, choose the finitely many sampled signs of C to align its nonzero summands. Use sufficiently high indices to avoid the fixed constant sign. This forces each |a_i|=1 and disjointness of all translates of the p8 support belonging to the same residue. Two disjoint translates of a half-density periodic set must be complements. A complementary shift modulo the least period 3360 would double to a period and must therefore be 1680. Agreement of the two bits at 1 and 1681 excludes it. Thus every occupied residue has exactly one monomial.
+
+If M residues are occupied, their density of nonzero coefficients in the resulting word is M/(2b). Equating this to 4860/10080=27/56 gives M=27b/28, so 28 divides b. On each occupied residue, the eventual parity word p9(bn+r) is a translate of p8. It would have period 10080/gcd(b,10080)≤360, contrary to the least period 3360 of p8.
+
+Original problem: https://mathoverflow.net/questions/151173 . Run `node check.js` for every finite parity count.
