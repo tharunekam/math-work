@@ -27,6 +27,7 @@ const det=input=>{const a=input.map(row=>row.map(BigInt)),n=a.length;let sign=1n
   const gcd=(a,b)=>b?gcd(b,a%b):(a<0n?-a:a);
   const sumB=a=>a.reduce((s,x)=>s+x,0n);
   const dotB=(r,v)=>r.reduce((s,x,j)=>s+BigInt(x)*BigInt(v[j]),0n);
+  check(equal(Object.keys(witness).map(Number).sort((a,b)=>a-b),[1,2,3]),'all nonidentity automorphisms');
   const D=15360n,bound=D*D/25n,stats=[];
   for(const [idx,wit]of Object.entries(witness)){
     const sigma=group[Number(idx)], orbs=[...new Set(sigma.map((j,i)=>[...new Set([i,j])].sort((a,b)=>a-b).join(',')))].map(s=>s.split(',').map(Number));
