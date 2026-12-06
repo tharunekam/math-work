@@ -1,0 +1,20 @@
+W160HalfStability.transport_half.{u_1} {V : Type u_1} [Fintype V] (R : V → V → Prop) [DecidableRel R] (w v t : V → ℝ)
+  (hcap : ∀ (i : V), 0 ≤ t i ∧ t i ≤ w i) (hv : ∀ (i : V), 0 ≤ v i) (hw1 : ∑ i, w i = 1) (hv1 : ∑ i, v i = 1)
+  (ht1 : ∑ i, t i = 1 / 2) :
+  ∃ s,
+    (∀ (i : V), 0 ≤ s i ∧ s i ≤ v i) ∧
+      ∑ i, s i = 1 / 2 ∧
+        W160RobustHalf.energy R s ≤
+          W160RobustHalf.energy R t + min (1 / 2) (W160HalfStability.variation w v) -
+            min (1 / 2) (W160HalfStability.variation w v) ^ 2
+'W160HalfStability.transport_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+W160HalfStability.sparse_neighborhood.{u_1} {V : Type u_1} [Fintype V] (R : V → V → Prop) [DecidableRel R]
+  (w v t : V → ℝ) (hcap : ∀ (i : V), 0 ≤ t i ∧ t i ≤ w i) (hv : ∀ (i : V), 0 ≤ v i) (hw1 : ∑ i, w i = 1)
+  (hv1 : ∑ i, v i = 1) (ht1 : ∑ i, t i = 1 / 2)
+  (distance : ∑ i, |w i - v i| ≤ 2 * (1 / 25 - W160Interpolation.edge R t t)) :
+  ∃ s, (∀ (i : V), 0 ≤ s i ∧ s i ≤ v i) ∧ ∑ i, s i = 1 / 2 ∧ W160Interpolation.edge R s s ≤ 1 / 25
+'W160HalfStability.sparse_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+W160HalfStability.inf_lipschitz.{u_1} {V : Type u_1} [Fintype V] (R : V → V → Prop) [DecidableRel R] (w v : V → ℝ)
+  (hw : ∀ (i : V), 0 ≤ w i) (hv : ∀ (i : V), 0 ≤ v i) (hw1 : ∑ i, w i = 1) (hv1 : ∑ i, v i = 1) :
+  |sInf (W160HalfStability.halfCosts R w) - sInf (W160HalfStability.halfCosts R v)| ≤ (∑ i, |w i - v i|) / 2
+'W160HalfStability.inf_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
