@@ -5,6 +5,10 @@ on:
     paths:
       - .github/workflows/w50-progression-growth.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PrimeProgressionGrowth.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ProgressionBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PrimeProgressionGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_progression_geometry.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/order_proof_modules.py
 permissions:
   contents: read
 jobs:
@@ -17,6 +21,10 @@ jobs:
           path: evidence
           persist-credentials: false
           sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+            research/math-fleet/workers/w50/runs/20261204-erdos132/rings
             research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
             research/math-fleet/workers/w50/runs/20261204-erdos132/checks
             cleanup/issue84-divisor-density-proof-review/checker
@@ -26,6 +34,13 @@ jobs:
           ref: 55270df807213fc3584523d09e0311d7dc073ff5
           path: pnt
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: a6eb2199ef18bf373e38d636de586be2469d7b17
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: statements
       - name: Install canonical Lean
         run: |
           set -euo pipefail
@@ -48,11 +63,15 @@ jobs:
           git -C .lake/packages/mathlib rev-parse HEAD | tee "$out/mathlib-commit"
           grep -Fx 0df444a360eaa60ab8c11dca51a86af692955474 "$out/mathlib-commit"
           lake build PrimeNumberTheoremAnd.Consequences 2>&1 | tee "$out/pnt-build.log"
-          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PrimeProgressionGrowth.lean .
-          sha256sum PrimeProgressionGrowth.lean | tee "$out/source-sha256"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir -p OMAStatements
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          test "$(git hash-object OMAStatements/S_erdos_132.lean)" = dbd51d6176978b2a6a89be618e5deb0843295f57
+          git -C ../upstream rev-parse HEAD | tee "$out/statement-commit"
           set -x
-          lake env lean -j1 -o PrimeProgressionGrowth.olean PrimeProgressionGrowth.lean 2>&1 | tee "$out/kernel.log"
-          python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py PrimeProgressionGrowth.lean "$out/kernel.log"
+          lake env lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean 2>&1 | tee "$out/statement.log"
+          lake env python3 "$packet/checks/check_progression_geometry.py" "$packet" "$out"
+          grep -F "'Erdos132.PrimeProgressionGeometry.intrinsic_divergence' depends on axioms:" "$out/PrimeProgressionGeometry.log"
           echo 'Lean exit 0'
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
