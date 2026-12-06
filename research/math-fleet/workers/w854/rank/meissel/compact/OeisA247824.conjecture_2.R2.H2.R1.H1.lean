@@ -2924,8 +2924,9 @@ open CompactRank10425Wheel W854.IndexedPairs
 
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
-set_option maxRecDepth 100000
-set_option maxHeartbeats 6000000
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+section
 
 private def rankedFrom : ℕ → List ℕ → List (ℕ × ℕ)
   | _, [] => []
@@ -3069,6 +3070,8 @@ def prefix23 := prefix22 ++ b22
 theorem eprefix23 : encode table test (List.range' 0 23552) = prefix23 :=
   encode_interval_join table test 0 22528 1024 _ _ eprefix22 e22
 
+end
+
 end W854.IndexedTable
 
 end
@@ -3093,8 +3096,9 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000
-set_option maxHeartbeats 6000000
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+section
 
 namespace Anchor33629361
 private abbrev value := currentSum table 33629361 322 5799
@@ -3245,6 +3249,8 @@ end Anchor118537034
 
 theorem v118537034 : semiprimePart table test 118537034 491 0 (10887+1) = 3947681 := Anchor118537034.checked
 
+end
+
 end W854.IndexedGroup0
 
 end
@@ -3257,8 +3263,9 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000
-set_option maxHeartbeats 6000000
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+section
 
 namespace Anchor122010216
 private abbrev value := currentSum table 122010216 495 11045
@@ -3437,6 +3444,8 @@ end Anchor159591588
 
 theorem v159591588 : semiprimePart table test 159591588 542 0 (12632+1) = 5300397 := Anchor159591588.checked
 
+end
+
 end W854.IndexedGroup1
 
 end
@@ -3449,8 +3458,9 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000
-set_option maxHeartbeats 6000000
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+section
 
 namespace Anchor168357858
 private abbrev value := currentSum table 168357858 552 12975
@@ -3641,6 +3651,8 @@ end Anchor195537822
 
 theorem v195537822 : semiprimePart table test 195537822 580 0 (13983+1) = 6433865 := Anchor195537822.checked
 
+end
+
 end W854.IndexedGroup2
 
 end
@@ -3653,8 +3665,9 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000
-set_option maxHeartbeats 6000000
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+section
 
 namespace Anchor198152034
 private abbrev value := currentSum table 198152034 582 14076
@@ -3870,6 +3883,8 @@ end Anchor330342688
 
 theorem v330342688 : semiprimePart table test 330342688 691 0 (18175+1) = 10535412 := Anchor330342688.checked
 
+end
+
 end W854.IndexedGroup3
 
 end
@@ -3882,8 +3897,9 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000
-set_option maxHeartbeats 6000000
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+section
 
 namespace Anchor342505158
 private abbrev value := currentSum table 342505158 699 18506
@@ -4121,6 +4137,8 @@ end Anchor416426311
 
 theorem v416426311 : semiprimePart table test 416426311 746 0 (20406+1) = 13214315 := Anchor416426311.checked
 
+end
+
 end W854.IndexedGroup4
 
 end
@@ -4133,8 +4151,9 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000
-set_option maxHeartbeats 6000000
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+section
 
 namespace Anchor425382132
 private abbrev value := currentSum table 425382132 752 20624
@@ -4387,6 +4406,8 @@ end Anchor477756544
 
 theorem v477756544 : semiprimePart table test 477756544 781 0 (21857+1) = 15081155 := Anchor477756544.checked
 
+end
+
 end W854.IndexedGroup5
 
 end
@@ -4399,8 +4420,9 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000
-set_option maxHeartbeats 6000000
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+section
 
 namespace Anchor483887331
 private abbrev value := currentSum table 483887331 785 21997
@@ -4661,6 +4683,8 @@ end Anchor518919911
 
 theorem v518919911 : semiprimePart table test 518919911 803 0 (22779+1) = 16388436 := Anchor518919911.checked
 
+end
+
 end W854.IndexedGroup6
 
 end
@@ -4673,8 +4697,9 @@ open CompactRank10425Wheel W854.IndexedPairs
 private abbrev table := WheelTableA10425.fast
 private abbrev test := WheelTableA10425.prime
 open W854.IndexedTable
-set_option maxRecDepth 100000
-set_option maxHeartbeats 6000000
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 6000000 in
+section
 
 namespace Anchor522929443
 private abbrev value := currentSum table 522929443 805 22867
@@ -4939,6 +4964,8 @@ theorem checked : semiprimePart table test 545554662 817 0 (23357+1) = 17192402 
 end Anchor545554662
 
 theorem v545554662 : semiprimePart table test 545554662 817 0 (23357+1) = 17192402 := Anchor545554662.checked
+
+end
 
 end W854.IndexedGroup7
 

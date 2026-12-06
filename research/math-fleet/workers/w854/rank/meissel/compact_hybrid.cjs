@@ -5,7 +5,19 @@ function packHybrid(source, wide) {
   const prior = wide.slice(0,wide.indexOf("def r0 : List (ℕ × ℕ)"));
   const header = prior.split("\n").filter(line=>line.startsWith("import "));
   const sections=[];
-  function add(name,contents) { sections.push({name,contents:strip(contents)}); }
+  function add(name,contents) {
+    let result=strip(contents);
+    const unscoped="set_option maxRecDepth 100000\nset_option maxHeartbeats 6000000";
+    if(result.includes(unscoped)) {
+      const namespaces=[...result.matchAll(/^namespace (W854\.Indexed(?:Table|Group\d+))$/gm)];
+      if(namespaces.length!==1 || result.split(unscoped).length!==2) throw Error("Unexpected limit scope");
+      const close="end "+namespaces[0][1];
+      if(!result.endsWith(close))throw Error("Unexpected indexed group terminator");
+      result=result.slice(0,-close.length)+"end\n\n"+close;
+      result=result.replace(unscoped, "set_option maxRecDepth 100000 in\nset_option maxHeartbeats 6000000 in\nsection");
+    }
+    sections.push({name,contents:result});
+  }
   add("sieve", strip(prior)+"\n\nend ForwardRanks854.Table");
   for(const name of ["SmallWheel","W854ShortPeriod","W854MeisselBridge","IndexedPairs"]) add(name,source[name]);
   let table=source.IndexedTable;
