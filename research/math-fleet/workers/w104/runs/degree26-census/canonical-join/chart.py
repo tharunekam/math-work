@@ -4,12 +4,31 @@ from math import gcd
 import json,sys,hashlib
 receipt,packed,out=map(Path,sys.argv[1:])
 out.mkdir(parents=True,exist_ok=True)
-raw=packed.read_bytes()
-assert hashlib.sha256(raw).hexdigest()=="ae2ae9f3b7223d04ab429f54f686d891a699f9e20ff08a1a4bf8f122a3591d1f"
 rec=json.loads(receipt.read_bytes())
 seeds=rec["ground"]["survivors"]
 positive=rec["physical"]["positive_normalized"]
-negative=[int(r.split()[0]) for r in raw.decode().splitlines() if r.strip()]
+if str(packed)=="--reconstruct-keys":
+    # The chart needs only ordered keys, not the derivative witness bytes.
+    # This is a separate arithmetic certificate. The negative index must
+    # still establish each key's canonical six-input witness in Lean.
+    order=(1<<26)-1
+    def canon(x):
+        r=x
+        for _ in range(25):
+            x=2*x%order
+            r=min(r,x)
+        return r
+    singles={canon(s+8191*t) for s in seeds for t in range(8193)
+             if gcd(s+8191*t,order)==1}
+    reciprocal={min(d,canon(pow(d,-1,order))) for d in singles}
+    assert len(singles)==79170 and len(reciprocal)==39586
+    assert set(positive)<=singles
+    negative=sorted(reciprocal-set(positive))
+else:
+    raw=packed.read_bytes()
+    assert hashlib.sha256(raw).hexdigest()=="ae2ae9f3b7223d04ab429f54f686d891a699f9e20ff08a1a4bf8f122a3591d1f"
+    negative=[int(r.split()[0]) for r in raw.decode().splitlines() if r.strip()]
+assert hashlib.sha256(''.join(f'{d}\n' for d in negative).encode()).hexdigest()==rec["physical"]["negative_key_sha256"]
 assert len(seeds)==29 and len(negative)==39573 and len(set(negative))==39573 and len(positive)==25
 N=(1<<26)-1
 posset=set(positive)
