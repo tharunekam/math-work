@@ -40,7 +40,8 @@ theorem erase_persistence (B : Finset V → Finset Q)
   have hsub : U.erase u ⊆ U := Finset.erase_subset _ _
   have hne : U.erase u ≠ U := by
     intro he
-    exact (Finset.not_mem_erase u U) (he.symm ▸ hu)
+    have hm : u ∈ U.erase u := he.symm ▸ hu
+    exact (Finset.mem_erase.mp hm).1 rfl
   have hle := hmin.2 _ hsub hne
   have hcard := Finset.card_erase_of_mem hu
   have hbsub := hmono hsub
