@@ -38,7 +38,7 @@ private theorem weighted_prefix (z w : ℕ → ℝ) (n : ℕ) (hw : Antitone w)
     have hnew := mul_le_mul_of_nonneg_right (hw (Nat.le_succ n)) (hz (n+1) le_rfl)
     refine hnew.trans ?_
     rw [Finset.sum_range_succ, Finset.sum_range_succ, mul_add]
-    exact add_le_add_right hold _
+    exact add_le_add hold le_rfl
 
 private theorem log_product (u : ℕ → ℝ) (hu : ∀ i, 0 < u i) (n : ℕ) :
     Real.log (∏ i ∈ Finset.range n, u i) = ∑ i ∈ Finset.range n, Real.log (u i) := by
@@ -52,7 +52,7 @@ private theorem log_product (u : ℕ → ℝ) (hu : ∀ i, 0 < u i) (n : ℕ) :
 The reference bases can be arbitrary positive reals greater than one. -/
 theorem prefix_product_euler_comparison (n : ℕ) (p q : ℕ → ℝ)
     (hp : ∀ i, 1 < p i) (hq : ∀ i, 1 < q i) (hs : Monotone p)
-    (prefix : ∀ k ≤ n, (∏ i ∈ Finset.range k, q i) ≤ ∏ i ∈ Finset.range k, p i) :
+    (hprefix : ∀ k ≤ n, (∏ i ∈ Finset.range k, q i) ≤ ∏ i ∈ Finset.range k, p i) :
     (∏ i ∈ Finset.range n, ((q i - 1) / q i)) ≤
       ∏ i ∈ Finset.range n, ((p i - 1) / p i) := by
   let z (i : ℕ) := Real.log (p i) - Real.log (q i)
@@ -62,7 +62,7 @@ theorem prefix_product_euler_comparison (n : ℕ) (p q : ℕ → ℝ)
   have hz (k : ℕ) (hk : k ≤ n) : 0 ≤ ∑ i ∈ Finset.range k, z i := by
     dsimp only [z]
     rw [Finset.sum_sub_distrib, ← log_product p hpp, ← log_product q hqq]
-    exact sub_nonneg.mpr (Real.log_le_log (Finset.prod_pos fun i _ => hqq i) (prefix k hk))
+    exact sub_nonneg.mpr (Real.log_le_log (Finset.prod_pos fun i _ => hqq i) (hprefix k hk))
   have hw : Antitone w := fun i j h => one_div_le_one_div_of_le
     (sub_pos.mpr (hp i)) (sub_le_sub_right (hs h) 1)
   have pos : 0 ≤ ∑ i ∈ Finset.range n, w i * z i :=

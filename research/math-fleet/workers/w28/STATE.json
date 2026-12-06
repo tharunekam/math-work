@@ -3,7 +3,7 @@
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
   "run_id": "w28-interactive-20261205t1605z",
-  "updated_at": "2026-12-05T23:54:11Z",
+  "updated_at": "2026-12-06T00:08:54Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -427,10 +427,17 @@
     "scope": "Publicly surfaced PRs only; browser desk could not be refreshed."
   },
   "latest_lean_diagnostic": {
-    "run": 47461930525,
-    "receipt": "research/math-fleet/workers/w28/runs/20261205T0124Z-rank3/checked-47461930525.json",
-    "stage": "standalone_lemma_checked",
-    "official_root_verdict": null
+    "run": 47559214755,
+    "job": 145796320898,
+    "finished_at": "2026-12-06T00:03:47Z",
+    "status": "source_failure_repaired_pending_recheck",
+    "receipt": "runs/20261206T0003Z-ordered-diagnostics/receipt.json",
+    "fixes": [
+      "Mark the real-valued OrderedEuler factor noncomputable.",
+      "Use add_le_add hold le_rfl for the shared term on the correct side.",
+      "Rename reserved binder prefix to hprefix and its use."
+    ],
+    "independent_expected_goals_changed": false
   },
   "pending_quotient_exponent_count": null,
   "research_handoff": null,
@@ -533,12 +540,12 @@
         "run": 47559214755,
         "scope": "Nielsen ordered Euler-factor inequality for the sharp rational gap, exact type and axiom guard",
         "source_commit": "6cabc03dd9e538acc0aeeed4bd8b82065fcd47b8",
-        "status": "queued"
+        "status": "source_errors_repaired_pending_recheck"
       },
       {
         "run": 47560382449,
         "scope": "Sharp rational gap for all sorted finite Euler products, including the ordered-factor estimate and crossing proof",
-        "status": "queued",
+        "status": "contains_identical_helper_errors_repaired_pending_recheck",
         "source_commit": "604ad69b34df69db2a480db1cd2fedfbb2737927"
       }
     ],
@@ -888,7 +895,18 @@
         "RankCompanionLimitTilt.lean",
         "SharpSixReal.lean"
       ],
-      "root_verdict": null
+      "root_verdict": null,
+      "known_source_failures": [
+        "OrderedEuler.lean",
+        "SharpRationalRank.lean",
+        "SharpTotientRank.lean"
+      ],
+      "retained_coverage": [
+        "ReviewedPacket.lean",
+        "FiveSupportActual.lean",
+        "RankCompanionLimitTilt.lean",
+        "SharpSixReal.lean"
+      ]
     },
     "rank_linux_retry": {
       "run": 47578649809,
@@ -930,6 +948,28 @@
       "scope": "Necessary signed successor-shell constants and the matching many-prime continuum. The rational positive-derivative contradiction remains open.",
       "review": "Root reviewed the finite identities, leading constants, terminal-sector scope and stated remaining small-mark obstruction. The analytic argument depends on the archived paper tangent and smoothing lemmas.",
       "remaining": "Bound the conditional early-prime denominator sector, or control the aggregated short-interval prime excess."
+    },
+    "ordered_helper_repair": {
+      "sources": [
+        {
+          "name": "OrderedEuler",
+          "sha256": "cf48077ca4fd3fd05272ca1ad6132a865fc5677ac3f866af33ff6be1db8ff305",
+          "git_blob": "7feeafa302b32a59d7e48503d357cc8898f7d224"
+        },
+        {
+          "name": "SharpRationalRank",
+          "sha256": "63694dc48d85acaae77bfd841702bfef7731709de2e315ebc84bb68c10eb5a8c",
+          "git_blob": "ed71cce39d369538a4214a919b5d1478a04a1b52"
+        },
+        {
+          "name": "SharpTotientRank",
+          "sha256": "a6dcbec434ce4844b8501da1efd78ea065a4d6e91346eb32ea9a87be26e35bfd",
+          "git_blob": "5676e99a145418bcd072a0c89d7355850389c100"
+        }
+      ],
+      "review": "Root compared each repaired source with its historical blob. Every difference is exactly the three listed minimal edits, with noncomputable already present in the two larger candidates.",
+      "status": "pending_kernel_recheck",
+      "official_root_verdict": null
     }
   }
 }
