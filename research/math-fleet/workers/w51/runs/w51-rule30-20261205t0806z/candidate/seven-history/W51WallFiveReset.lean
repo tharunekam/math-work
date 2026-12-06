@@ -10,7 +10,7 @@ namespace W51.WallFiveReset
 open W51.WallCascade
 
 private def gate : Pair := (true,false)
-private def mark := [gate,gate,gate,gate,gate]
+def mark := [gate,gate,gate,gate,gate]
 def prefix := [false,true,false,true,false]
 private def suffix := [true,false,true,true,false,false,true,true,false,true,false,true,false,true]
 def block := prefix++suffix
@@ -62,7 +62,7 @@ theorem encode_length (ss : List Pair) (xs : List Bool) : (encode ss xs).length=
   | nil => rfl
   | cons s ss ih => rw [encode,wire_length,ih]
 
-private theorem sends_prefixed (xs : List Bool) :
+theorem sends_prefixed (xs : List Bool) :
     signal mark (encode mark (prefix++xs))=prefix++xs := by
   let y0 := prefix++xs
   let y1 := wire gate y0
@@ -89,7 +89,7 @@ private theorem sends (m : Nat) : signal mark (encode mark (word m))=word m := b
   | zero => rfl
   | succ m => exact sends_prefixed (suffix++encode mark (word m))
 
-private theorem five (a : List Pair) (size : a.length=5) : run block a=mark := by
+theorem five (a : List Pair) (size : a.length=5) : run block a=mark := by
   cases a with
   | nil => contradiction
   | cons a as =>
