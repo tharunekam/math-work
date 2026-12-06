@@ -19,6 +19,7 @@ p.add_argument('job')
 p.add_argument('artifact')
 p.add_argument('out',type=Path)
 p.add_argument('--partial',action='store_true')
+p.add_argument('--subdir',choices=['preflight/'],default='')
 args=p.parse_args()
 def git(*argv):
     return subprocess.check_output(['git','-C',str(args.repository),*argv])
@@ -35,9 +36,21 @@ for line in git('ls-tree','-r',args.commit,scope).decode().splitlines():
         if leaf.endswith('.lean'):
             assert leaf not in objects or objects[leaf][0]==header.split()[2]
             objects[leaf]=(header.split()[2],name)
-with zipfile.ZipFile(args.archive) as z:
-    assert z.testzip() is None
-    assert len(z.namelist())==len(set(z.namelist()))
+class ReceiptMembers:
+    def __init__(self, archive, prefix):
+        self.archive = archive
+        self.prefix = prefix
+
+    def read(self, name):
+        return self.archive.read(self.prefix + name)
+
+    def namelist(self):
+        return [name[len(self.prefix):] for name in self.archive.namelist() if name.startswith(self.prefix)]
+
+with zipfile.ZipFile(args.archive) as original:
+    assert original.testzip() is None
+    assert len(original.namelist())==len(set(original.namelist()))
+    z=ReceiptMembers(original,args.subdir)
     r=json.loads(z.read('partial-receipt.json' if args.partial else 'receipt.json'))
     if args.partial:
         assert 'receipt.json' not in z.namelist() and r.get('complete') is False and r['passed'] is False

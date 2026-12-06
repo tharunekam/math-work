@@ -44,11 +44,14 @@ def inspect(entry):
     zipped.write_bytes(raw)
     review=folder/"immutable-provenance.json"
     profile=entry.get("profile","scoped")
-    assert profile in {"scoped","scoped-partial","center","canonical","interrupted-three"}
+    assert profile in {"scoped","scoped-partial","center","canonical","interrupted-three","native-preparation","sparse-preflight"}
     report=folder/"diagnostics.json"
     if profile=="canonical":
         from canonical_replay import canonical
         audited=canonical(entry,zipped,folder)
+    elif profile=="native-preparation":
+        from native_preparation import inspect_preparation
+        audited=inspect_preparation(entry,zipped,folder,record)
     elif profile=="interrupted-three":
         from interrupted_three import interrupted
         audited=interrupted(entry,zipped,folder,api)
@@ -57,14 +60,15 @@ def inspect(entry):
         findings={}
         with zipfile.ZipFile(zipped) as file:
             receipt_name="partial-receipt.json" if profile=="scoped-partial" else "receipt.json"
-            receipt=json.loads(file.read(receipt_name))
+            prefix="preflight/" if profile=="sparse-preflight" else ""
+            receipt=json.loads(file.read(prefix+receipt_name))
             if profile=="scoped-partial":
                 assert "receipt.json" not in file.namelist() and receipt.get("complete") is False and receipt["passed"] is False
             for name,module in receipt["files"].items():
                 if module["passed"]:
                     continue
                 issues=[x for x in module["diagnostics"] if x.get("severity") in {"warning","error"}]
-                stderr=file.read(name+".stderr").decode()
+                stderr=file.read(prefix+name+".stderr").decode()
                 findings[name]={"exit":module["exit"],"diagnostics":issues,"stderr":stderr}
                 for item in issues:
                     print("ORIGINAL_DIAGNOSTIC",run,name,json.dumps(item,ensure_ascii=False),flush=True)
@@ -73,7 +77,7 @@ def inspect(entry):
         report=folder/"diagnostics.json"
         report.write_text(json.dumps(findings,indent=2)+"\n")
         subprocess.run([sys.executable,str(checker),str(zipped),str(ROOT),sha,entry["digest"],
-                        str(run),str(job),str(artifact),str(review)]+(["--partial"] if profile=="scoped-partial" else []),check=True)
+                        str(run),str(job),str(artifact),str(review)]+(["--partial"] if profile=="scoped-partial" else ["--subdir","preflight/"] if profile=="sparse-preflight" else []),check=True)
         audited=json.loads(review.read_bytes())
         assert audited["source_commit"]==sha and audited["run"]==run and audited["job"]==job
         assert all(module["passed"]==audited["modules"][name]["passed"] for name,module in receipt["files"].items())
