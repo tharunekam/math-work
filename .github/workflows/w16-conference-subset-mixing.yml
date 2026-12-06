@@ -1,0 +1,89 @@
+name: W16 independent conference subset mixing
+on:
+  push:
+    branches: [cleanup/w16-superadditive-pascal-countermodel-dec05]
+    paths:
+      - 'cleanup/w16-superadditive-pascal-countermodel-dec05/ConferenceSubsetMixing.lean'
+      - '.github/workflows/w16-conference-subset-mixing.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cleanup/w16-superadditive-pascal-countermodel-dec05/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate pinned dependencies and sources
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          sha256sum "evidence/cleanup/w16-superadditive-pascal-countermodel-dec05/ConferenceSubsetMixing.lean" > results/source.sha256
+          printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
+      - name: Compile candidate and audit exact axioms
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          cp "evidence/cleanup/w16-superadditive-pascal-countermodel-dec05/ConferenceSubsetMixing.lean" formal/ConferenceSubsetMixing.lean
+          rc=0
+          (cd formal && lake env lean -j1 -DwarningAsError=true --json ConferenceSubsetMixing.lean) > results/lean.jsonl 2>&1 || rc=$?
+          printf '%s\n' "$rc" > results/lean.exit
+          python3 - <<'PY'
+          import json, pathlib, re
+          root=pathlib.Path('results')
+          approved={'propext','Classical.choice','Quot.sound'}
+          audits=[]
+          errors=[]
+          for line in (root/'lean.jsonl').read_text().splitlines():
+              try: obj=json.loads(line)
+              except ValueError: continue
+              data=str(obj.get('data',''))
+              if obj.get('severity') in ('error','warning'): errors.append(data)
+              m=re.search(r'depends on axioms: \[([^\]]*)\]',data)
+              if m: audits.append(set(x.strip() for x in m.group(1).split(',') if x.strip()))
+              elif 'does not depend on any axioms' in data: audits.append(set())
+          code=int((root/'lean.exit').read_text())
+          result={'scope':'scalar subset discrepancy and relative retention; not full Ramsey theorem',
+                  'compiler_exit':code,'errors':errors,'axioms':[sorted(a) for a in audits],
+                  'expected_audits':2,'observed_audits':len(audits),
+                  'success':code==0 and not errors and len(audits)==2 and all(a<=approved for a in audits)}
+          (root/'receipt.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2))
+          if not result['success']: raise SystemExit(1)
+          PY
+      - name: Preserve exact evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w16-conference-subset-mixing-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
