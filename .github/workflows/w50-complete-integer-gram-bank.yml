@@ -1,0 +1,66 @@
+name: Exact separated-integer verification of all 405907 six-colour Gram identities
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-complete-integer-gram-bank.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/verify_integer_hitting_bank.py
+permissions:
+  contents: read
+concurrency:
+  group: w50-complete-integer-gram-bank
+  cancel-in-progress: false
+jobs:
+  exact:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: 2291ca086a40cbe91af37edcaaa608d5d0b4cab1
+          path: original
+          sparse-checkout: seven-distances/certificates
+          persist-credentials: false
+      - name: Verify the exact public source bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cp original/seven-distances/certificates/level5.jsonl .
+          base=https://github.com/alonamit1729/planar-distance-sets/releases/download/g7-certificates-v1
+          curl --retry 4 --fail --silent --show-error --location "$base/level6.jsonl.gz" -o level6.jsonl.gz
+          curl --retry 4 --fail --silent --show-error --location "$base/level7.jsonl.gz" -o level7.jsonl.gz
+          sha256sum -c original/seven-distances/certificates/SHA256SUMS
+      - name: Check the five-site and seven-site banks by exact integer arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          script=evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/verify_integer_hitting_bank.py
+          python "$script" level5.jsonl 5 6 results/level5.json | tee results/level5.log
+          python "$script" level7.jsonl.gz 7 6 results/level7.json | tee results/level7.log
+      - name: Check the full six-site bank and attest the input cardinalities
+        shell: bash
+        run: |
+          set -euo pipefail
+          script=evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/verify_integer_hitting_bank.py
+          python "$script" level6.jsonl.gz 6 6 results/level6.json | tee results/level6.log
+          python - <<'PY'
+          import json, os, pathlib
+          root=pathlib.Path("results")
+          levels=[json.loads((root/f"level{n}.json").read_text()) for n in (5,6,7)]
+          assert [x["exact_identities_checked"] for x in levels]==[5,395868,10034]
+          assert all(x["kernel_receipt"] is False for x in levels)
+          result={"source_commit":os.environ["GITHUB_SHA"],"public_dataset_commit":"2291ca086a40cbe91af37edcaaa608d5d0b4cab1","exact_six_identities":sum(x["exact_identities_checked"] for x in levels),"levels":levels}
+          (root/"complete.json").write_text(json.dumps(result,indent=2)+"\n")
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: entire-exact-six-integer-bank
+          path: results/
