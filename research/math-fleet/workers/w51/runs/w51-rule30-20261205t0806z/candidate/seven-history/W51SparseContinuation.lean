@@ -122,8 +122,8 @@ theorem iterated (k H : Nat) (seed : WindowBound k H) (r : Nat) :
   | zero => exact seed
   | succ r ih => exact extend (k+r) (grow H r) ih
 
-theorem six_from_five (seed : WindowBound 5 150) : WindowBound 6 418 := extend 5 150 seed
-theorem seven_from_five (seed : WindowBound 5 150) : WindowBound 7 1155 := extend 6 418 (six_from_five seed)
+theorem six_from_five (seed : WindowBound 5 141) : WindowBound 6 395 := extend 5 141 seed
+theorem seven_from_five (seed : WindowBound 5 141) : WindowBound 7 1090 := extend 6 395 (six_from_five seed)
 
 #print axioms of_one_pass
 #print axioms extend
