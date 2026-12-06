@@ -41,3 +41,13 @@ If \(s=t=1\), both \(c\) and \(d\) vanish. If \(s=t=0\), both \(u\) and \(v\) ar
 `W390SevenObstruction.absent_on_clean_set` states the obstruction for an arbitrary uniform host and a clean subset, using membership of actual triples. `W390DeletionWitnesses.every_deletion` gives a clean uniform host with the exact punctured link for each deletion. Both modules are included in the supplementary kernel audit. Their native compilation is pending.
 
 The theorem `W390ProperLinks.hasCleanHost_iff_ne_univ` combines both directions. For every proper subset $S$ the constructed host has vertex type `Option ↥S`, with `none` as pivot and one further vertex for each element of $S$. The full seven-vertex pattern is excluded. The finite replay checks all 127 proper subsets, 1,743 ordered pivot pairs and 770 host quartets.
+
+## The smallest possible test family
+
+Fix the pivot link and require every pivot quartet to be clean. Count only tests on the 35 quartets of the seven nonpivot vertices. Nine is the least number of tests that can exclude every three-uniform host satisfying the pivot conditions.
+
+For the lower bound, six hosts each violate just one nonpivot quartet. Any excluding family must contain all six of 0234, 0246, 0346, 1235, 1256 and 1356. Label four other quartets $A=0126$, $B=0136$, $C=0236$ and $D=1236$. Five more hosts have respective violation sets $\{A,B\}$, $\{A,C\}$, $\{B,C\}$, $\{A,D\}$ and $\{B,D\}$. Meeting all five sets with two tests forces the choice $A,B$. A twelfth host violates only 0145, $C$ and $D$, so those two tests still fail to detect it. The nine-quartet proof above attains the bound.
+
+The Lean theorem `W390QuartetOptimal.minimum_test_count` takes the minimum over all nonpivot four-set families. Its lower bound uses twelve actual three-uniform hosts on eight vertices. `W390QuartetTests.fails_exactly` specifies all of their nonpivot violations, and `W390QuartetTests.fits` specifies their exact pivot links and pivot quartet counts. Native verification is pending.
+
+An independent enumeration fills the ten free triples in all 1,024 possible ways. Twenty nonpivot quartets are legal on every filling. Among the remaining fifteen, four test families of size nine exclude every filling. Each consists of the six forced quartets above and three of $A,B,C,D$. One further inclusion-minimal family has size thirteen. Run `node verification/verify-quartet-optimum.js` from the problem directory to reproduce the classification and the twelve witness rows.

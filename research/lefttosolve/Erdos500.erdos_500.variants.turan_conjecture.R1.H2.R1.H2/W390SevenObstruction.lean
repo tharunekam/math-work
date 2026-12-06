@@ -37,10 +37,19 @@ private theorem incompatible : ∀ a b c d u v s t : Fin 2,
   unfold Legal
   decide +kernel
 
-/-- The prescribed clique on 0,1,2,3 and three independent vertices with
-clique neighborhoods {0}, {1} and {2,3} cannot occur in a clean link. -/
-theorem impossible {V : Type*} {e : V → V → V → Fin 2} (clean : CleanLaw e)
-    (p : V) (v : Fin 7 → V) :
+/-- Nine nonpivot quartets suffice to exclude the given pivot link. -/
+def coreQuartets : Finset (Finset (Fin 7)) :=
+  {{0,1,2,6}, {0,1,3,6}, {0,2,3,4}, {0,2,4,6}, {0,3,4,6},
+   {1,2,3,5}, {1,2,3,6}, {1,2,5,6}, {1,3,5,6}}
+
+/-- In addition to the pivot quartets, only the nine listed nonpivot tests are needed. -/
+theorem impossible_at {V : Type*} {e : V → V → V → Fin 2} (p : V) (v : Fin 7 → V)
+    (pivot : ∀ i j k : Fin 7, i < j → j < k → Legal
+      ((e p (v i) (v j) : ℕ) + e p (v i) (v k) + e p (v j) (v k) + e (v i) (v j) (v k)))
+    (core : ∀ i j k l : Fin 7, i < j → j < k → k < l →
+      ({i,j,k,l} : Finset (Fin 7)) ∈ coreQuartets → Legal
+        ((e (v i) (v j) (v k) : ℕ) + e (v i) (v j) (v l) +
+          e (v i) (v k) (v l) + e (v j) (v k) (v l))) :
     ¬ ∀ i j : Fin 7, i < j →
       (e p (v i) (v j) : ℕ) = if ({i,j} : Finset (Fin 7)) ∈ patternEdges then 1 else 0 := by
   intro trace
@@ -51,10 +60,11 @@ theorem impossible {V : Type*} {e : V → V → V → Fin 2} (clean : CleanLaw e
       (f i j k : ℕ) = if t = 1 then 1 else 0 := by
     apply forced_by_link _ _ ht
     simpa only [trace i j hij, trace i k (lt_trans hij hjk), trace j k hjk, count]
-      using clean p (v i) (v j) (v k)
-  have quartet (i j k l : Fin 7) :
+      using pivot i j k hij hjk
+  have quartet (i j k l : Fin 7) (hij : i < j) (hjk : j < k) (hkl : k < l)
+      (member : ({i,j,k,l} : Finset (Fin 7)) ∈ coreQuartets) :
       Legal ((f i j k : ℕ) + f i j l + f i k l + f j k l) :=
-    clean (v i) (v j) (v k) (v l)
+    core i j k l hij hjk hkl member
   have zero012 : (f 0 1 2 : ℕ) = 0 :=
     forced 0 1 2 3 (by decide) (by decide) (by decide) (by decide)
   have zero013 : (f 0 1 3 : ℕ) = 0 :=
@@ -85,15 +95,24 @@ theorem impossible {V : Type*} {e : V → V → V → Fin 2} (clean : CleanLaw e
     forced 3 5 6 1 (by decide) (by decide) (by decide) (by decide)
   apply incompatible (f 0 2 4) (f 0 3 4) (f 1 2 5) (f 1 3 5)
     (f 0 2 6) (f 0 3 6) (f 1 2 6) (f 1 3 6)
-  · simpa only [zero012, one016] using quartet 0 1 2 6
-  · simpa only [zero013, one016] using quartet 0 1 3 6
-  · simpa only [zero023, one234] using quartet 0 2 3 4
-  · simpa only [one046, one246] using quartet 0 2 4 6
-  · simpa only [one046, one346] using quartet 0 3 4 6
-  · simpa only [zero123, one235] using quartet 1 2 3 5
-  · simpa only [zero123, zero236] using quartet 1 2 3 6
-  · simpa only [one156, one256] using quartet 1 2 5 6
-  · simpa only [one156, one356] using quartet 1 3 5 6
+  · simpa only [zero012, one016] using quartet 0 1 2 6 (by decide) (by decide) (by decide) (by decide)
+  · simpa only [zero013, one016] using quartet 0 1 3 6 (by decide) (by decide) (by decide) (by decide)
+  · simpa only [zero023, one234] using quartet 0 2 3 4 (by decide) (by decide) (by decide) (by decide)
+  · simpa only [one046, one246] using quartet 0 2 4 6 (by decide) (by decide) (by decide) (by decide)
+  · simpa only [one046, one346] using quartet 0 3 4 6 (by decide) (by decide) (by decide) (by decide)
+  · simpa only [zero123, one235] using quartet 1 2 3 5 (by decide) (by decide) (by decide) (by decide)
+  · simpa only [zero123, zero236] using quartet 1 2 3 6 (by decide) (by decide) (by decide) (by decide)
+  · simpa only [one156, one256] using quartet 1 2 5 6 (by decide) (by decide) (by decide) (by decide)
+  · simpa only [one156, one356] using quartet 1 3 5 6 (by decide) (by decide) (by decide) (by decide)
+
+/-- The prescribed clique on 0,1,2,3 and three independent vertices with
+clique neighborhoods {0}, {1} and {2,3} cannot occur in a clean link. -/
+theorem impossible {V : Type*} {e : V → V → V → Fin 2} (clean : CleanLaw e)
+    (p : V) (v : Fin 7 → V) :
+    ¬ ∀ i j : Fin 7, i < j →
+      (e p (v i) (v j) : ℕ) = if ({i,j} : Finset (Fin 7)) ∈ patternEdges then 1 else 0 :=
+  impossible_at p v (fun i j k _ _ => clean p (v i) (v j) (v k))
+    (fun i j k l _ _ _ _ => clean (v i) (v j) (v k) (v l))
 
 /-- The obstruction in the hypergraph's own unordered edge-membership relation. -/
 theorem absent_on_clean_set {V : Type*} [Fintype V] [DecidableEq V]
