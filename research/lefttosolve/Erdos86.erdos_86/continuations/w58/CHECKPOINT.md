@@ -1,5 +1,15 @@
 ## Error tolerance for private square-parity measurements, 11:30 UTC
 
+## December 6, 2026, 22:00 UTC continuation
+
+The outstanding unrestricted assertion is `MathFleet.W58.EmptySquare.CofinalSparseWitnesses`. The root draft still has one `sorry`. Three results narrow that obligation.
+
+1. On a diffuse extremizing sequence a single bounded direction mark of positive mass, stable under a random transverse flip, suffices if the marked pairs avoid empty squares at the same vertex. It yields genuine growing coordinate faces with no empty squares and with density tending to the unrestricted extremal density. At the minimum possible extremal vacancy the same-root quadratic covariance is positive semidefinite in every finite family of stable marks. Independent endpoint labels are allowed. The signed comparison and both normalized cutoff exponents were checked on literal finite cube flags. See [stable_vacancy_colors.md](stable_vacancy_colors.md).
+2. There are saturated graphs with exactly half of every direction retained and limiting vacancy (1/8) whose directional vacancy tables are asymptotically constant on all random faces in any prescribed range of growing dimensions. On a slower growing scale the tables have a negative eigenvalue and zero triangle density. Their stable coloring supplies genuine covered subfaces. See [vacancy_scale_transition.md](vacancy_scale_transition.md).
+3. Write `y_i(x)` for the proportion of axial partners whose square at an edge is empty. A price excess `e = 2p + v₀ − 1 > 0` forces its mean absolute change under a transverse coordinate flip to be at least `2e(e²−a)/(1+2e)`, with `a` the probability of repeated iid axis labels. Individual face changes are within a factor of four of this averaged change. When that change vanishes in growing dimension the complete limiting region is `(1−2p)² ≤ v ≤ 1−2p`. The existence of an unrestricted near-maximizing sequence with vanishing change is still open. The proof, exact checks and constructions are in [vacancy_translation_influence.md](vacancy_translation_influence.md).
+
+The three notes above are mathematical proofs with independent finite replays. Compiler run status and the next official-planner renewal are recorded in the latest successor receipt. The worker stores each Lean verification separately from the analytic results.
+
 The [rank theorem](square_parity_private_measurements.md) now bounds the mean error even when the two endpoints use different candidate predictions. Its finite proof counts conditional errors over selected sets of directions; the companion replay includes 162,512 subset bounds and 65,536 conditional-majority comparisons. The [derivative criteria](three_coordinate_price.md) extend to odd arrays of parallel edges at every fixed order. The [independent-copy note](copy_aggregation_price.md) adds its five-copy certificate. The unrestricted root still requires cofinal sparse-vacancy witnesses.
 
 ## Complexity of square parities, 11:23 UTC

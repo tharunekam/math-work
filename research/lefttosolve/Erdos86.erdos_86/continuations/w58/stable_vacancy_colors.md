@@ -139,4 +139,15 @@ Normalize \(|g|\le1\) and apply (5) to \(h_i=(1\pm t g_i)/2\), for fixed \(0<t\l
 \]
 has its negative eigenvalues tending to zero and its row sums tending to zero. The trace bounds monochromatic vacancy from below by \(v_*\mathbb E\sum_a\alpha_a^2-o(1)\). The scale-transition example has a stable two-coloring with zero such vacancy, although across every prescribed range of larger face dimensions its independent-position pair tests tend to the constant \(1/8\) law. It fails the same-root conclusion exactly as a sequence with nonminimal positive vacancy can.
 
-The signed comparison was also checked on 102,255 oriented square configurations, including 1,552 nonzero equalities. Another 1,440 rooted weighted tests verify the mass, retained-edge and marked-square identities for both cutoff exponents and fractional marks.
+The signed comparison was also checked on 102,255 oriented square configurations, including 1,552 nonzero equalities. Another 3,840 rooted weighted tests verify the mass, retained-edge and marked-square identities for both cutoff exponents and fractional marks. The replay compares the normalized score directly with its uncut target in 9,600 exact checks, including 2,437 strictly positive cutoff losses.
+
+
+### Marks that depend on either endpoint
+
+The conclusions (5) and (6) also hold under the transverse change condition alone, with no requirement on the value of a mark at the other endpoint of its own edge. For \(0\le h_i\le1\), replace it in the selection argument by the edge mark \(u_i(x)=(h_i(x)+h_i(x^i))/2\). Its transverse variation is at most that of \(h\) by averaging. Since \(f_i\) is constant along its own edge, \(\mathbb E f_i u_i=\mathbb E f_i h_i\), and \(\mathbb E u_i=\mathbb E h_i\).
+
+For \(i\ne j\), use the two independent corners \(Z,U\) from (4). The expectation of \(u_i(Z)u_j(Z)\) is the expectation of \(h_i(Z_i)h_j(Z_j)\). Replacing this product by \(h_i(U)h_j(U)\) costs at most the sum of the two transverse changes because the factors are in \([0,1]\). Each replacement costs half of the corresponding mean absolute flip. The estimate remains valid after multiplication by the indicator that the face is empty, which is constant over its four corners. Repeated directions cost at most \(\sum_i\pi_i^2\). Thus both the unmarked second moment and the vacancy-weighted second moment change by \(o(1)\). Formula (6) follows again by applying (5) to \((1\pm tg)/2\).
+
+Consequently the cofinal sparse-vacancy witness condition is equivalent to the existence of a near-maximizing sequence, a diffuse law on its axes, and a transversely stable mark with positive limiting lower second moment and vanishing internal same-root vacancy. One implication uses the completely covered face selection following (5) and edge symmetrization above. For the reverse implication take ordinary uniform axes and the constant mark one on the sparse-vacancy witnesses. This characterization leaves open the existence of the required marks in unrestricted extremizers.
+
+The endpoint extension was tested on all 6,561 ternary-valued pairs of rooted directional marks on a square. Symmetrization changed 5,316 cross moments, each within the stated transverse bound. All 52,488 retained-edge score identities held exactly.

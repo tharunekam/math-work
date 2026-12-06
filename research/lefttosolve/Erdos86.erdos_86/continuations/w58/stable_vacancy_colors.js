@@ -138,11 +138,11 @@ function squareColorGram(){
 }
 function fractionalMarkTests(){
   const g=geometry(3),weights=[1,1,2],P=4,L=840;
-  let seed=42,tests=0,taggedEmpty=0;
+  let seed=42,tests=0,taggedEmpty=0,cutoffTests=0,positiveCutoff=0;
   for(let rep=0;rep<10;rep++){
     const H=g.valid[(389*rep+331)%g.valid.length][0];
     const T=Array.from({length:8},()=>Array.from({length:3},()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%3;}));
-    for(let m=2;m<=4;m++)for(let b=1;b<=2;b++)for(let cut=1;cut<=3;cut++)for(let x=0;x<8;x++){
+    for(let m=2;m<=4;m++)for(let b=1;b<=2;b++)for(let cut=1;cut<=8;cut++)for(let x=0;x<8;x++){
       const A=T[x].reduce((s,u,i)=>s+u*weights[i],0),F=(2*P*L/Math.max(cut,A))**(m-b);
       const q=i=>(H>>g.edge[x][i])&1;
       const emp=(i,j)=>i!==j&&g.squares[g.sq[x][i][j]].every(e=>!((H>>e)&1));
@@ -161,9 +161,46 @@ function fractionalMarkTests(){
       check(BigInt(Z)*scale===BigInt(A)**BigInt(m)*scale,'b-tilt root mass');
       check(BigInt(R)*scale===BigInt(R0)*BigInt(A)**BigInt(m-1)*scale,'b-tilt retained score');
       check(BigInt(V)*scale===BigInt(V0)*BigInt(A)**BigInt(m-2)*scale,'b-tilt rooted vacancy score');
+      const den=BigInt(2*P)**BigInt(m)*BigInt(L)**BigInt(m-b),uncutDen=BigInt(2*P)**BigInt(b);
+      const list=[[Z,A**b],[R,R0*A**(b-1)]];
+      if(b===2)list.push([V,V0]);
+      const cap=Q(BigInt(cut)**BigInt(b),uncutDen);
+      for(const [score,uncut] of list){
+        const loss=sub(Q(uncut,uncutDen),Q(BigInt(score)*scale,den));
+        check(le(Q(0),loss)&&le(loss,cap),'normalized b-specific cutoff error');
+        if(A>=cut)check(eq(loss,Q(0)),'no deficit above cutoff');
+        if(loss[0]>0n)positiveCutoff++;
+        cutoffTests++;
+      }
       tests++;if(V>0)taggedEmpty++;
     }
   }
-  return {fractionalRootTests:tests,positiveVacancyScores:taggedEmpty};
+  return {fractionalRootTests:tests,positiveVacancyScores:taggedEmpty,normalizedCutoffTests:cutoffTests,strictlyPositiveCutoffLoss:positiveCutoff};
 }
-console.log(JSON.stringify({...run(),endpointColors:endpointColors(),signedGram:squareColorGram(),fractionalMarks:fractionalMarkTests()},null,2));
+function endpointMarkProducts(){
+  let assignments=0, strict=0, edgeChecks=0;
+  for(let word=0;word<3**8;word++){
+    let code=word;
+    const h=Array.from({length:2},()=>Array.from({length:4},()=>{const z=code%3;code=Math.floor(code/3);return z;}));
+    let original=0,symmetric=0,variation=0;
+    for(let x=0;x<4;x++){
+      original+=4*h[0][x]*h[1][x];
+      symmetric+=(h[0][x]+h[0][x^1])*(h[1][x]+h[1][x^2]);
+      variation+=4*(Math.abs(h[0][x]-h[0][x^2])+Math.abs(h[1][x]-h[1][x^1]));
+    }
+    check(Math.abs(original-symmetric)<=variation,'fractional second-moment transport on a square');
+    if(original!==symmetric)strict++;
+    for(let i=0;i<2;i++)for(let row=0;row<4;row++){
+      let before=0,after=0;
+      for(let x=0;x<4;x++){
+        const retained=(row>>((x>>(1-i))&1))&1;
+        before+=2*retained*h[i][x];
+        after+=retained*(h[i][x]+h[i][x^(1<<i)]);
+      }
+      check(before===after,'retained edge is invariant under symmetrizing its mark');edgeChecks++;
+    }
+    assignments++;
+  }
+  return {assignments,changedSecondMoments:strict,edgeChecks};
+}
+console.log(JSON.stringify({...run(),endpointColors:endpointColors(),signedGram:squareColorGram(),fractionalMarks:fractionalMarkTests(),endpointMarkProducts:endpointMarkProducts()},null,2));
