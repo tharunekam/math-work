@@ -1,0 +1,141 @@
+name: W100 test the unchanged official checker platform on Windows
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-stock-windows-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  platform:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025
+    timeout-minutes: 8
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H3.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /statements/arxiv-2609.07551.lean
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Stage exact current candidates and verify the unchanged checker
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force results | Out-Null
+          @'
+          import hashlib, json, pathlib, subprocess
+          rows = [{"path":"proofs/arxiv-2609.07551.R1.H3.lean","parent":"reductions/arxiv-2609.07551.R1.lean","utf8_bytes":17297,"sha256":"dc1ae2dbffda2f07ed37867f0f989c4bd6b9ae17c31f247138000fa3101d153e","git_blob":"5b3de05bb2a58ec513780f313ff19028d0304fb8"},{"path":"reductions/arxiv-2609.07551.R1.H2.R1.lean","parent":"reductions/arxiv-2609.07551.R1.lean","utf8_bytes":3621,"sha256":"ef93662d5494b358051353b19773403ec5f11e1a094f9df0fa548f8a4d67f8df","git_blob":"c3cb7c45c37d50244c7482179b74dcf9e8eb192f"},{"path":"reductions/arxiv-2609.07551.R1.lean","parent":"statements/arxiv-2609.07551.lean","utf8_bytes":6160,"sha256":"c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c","git_blob":"c7114575700b36d39e1b266d6e91cbf154baa593"}]
+          source = pathlib.Path("work/research/math-fleet/workers/w100/midpoint-packaging/compact-f7")
+          for row in rows:
+              data = (source / pathlib.Path(row["path"]).name).read_bytes()
+              assert len(data) == row["utf8_bytes"]
+              assert hashlib.sha256(data).hexdigest() == row["sha256"]
+              assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == row["git_blob"]
+              target = pathlib.Path("canonical") / row["path"]
+              target.parent.mkdir(exist_ok=True)
+              target.write_bytes(data)
+          checker = pathlib.Path("canonical/tools/check.sh").read_bytes()
+          assert hashlib.sha256(checker).hexdigest() == "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf"
+          assert subprocess.check_output(["git", "-C", "canonical", "rev-parse", "HEAD"], text=True).strip() == "9def5c1001c7316a3b3df59f6ed1259c15b8e12a"
+          subprocess.run(["git", "-C", "canonical", "diff", "--exit-code", "--", "tools"], check=True)
+          pathlib.Path("results/source-manifest.json").write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
+          '@ | python -I -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Probe Git Bash paths and the exact stock setup sequence
+        shell: bash
+        run: |
+          set -uo pipefail
+          export PATH="/usr/bin:$PATH"
+          {
+            uname -a
+            command -v bash python3 timeout
+            python3 -I -c 'import os,sys; print(sys.version); print(os.name); print(os.getcwd())'
+            timeout --version
+          } > results/environment.log 2>&1
+          echo "$?" > results/environment.exit
+          checker_root="$(cd canonical && pwd)"
+          python3 -I -c 'import json;print(json.load(open("'"$checker_root"'/data/catalog.json"))["meta"]["upstreamCommit"])' > results/catalog-read.log 2>&1
+          echo "$?" > results/catalog-read.exit
+          printf '%s\0' "$checker_root"/reductions/*.lean | python3 -I -c 'import json,os,sys; paths=[os.fsdecode(p) for p in sys.stdin.buffer.read().split(b"\0") if p]; rows=[{"path":p,"exists":os.path.exists(p)} for p in paths]; print(json.dumps(rows)); assert rows and all(r["exists"] for r in rows)' > results/stdin-paths.log 2>&1
+          echo "$?" > results/stdin-paths.exit
+          probe_start=$SECONDS
+          timeout 1 python3 -I -c 'import time; time.sleep(5)' > results/timeout.log 2>&1
+          echo "$?" > results/timeout.exit
+          echo "$((SECONDS - probe_start))" > results/timeout.seconds
+          nonce="OMA_AUDIT_$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+          printf '%s\n' "$nonce" > results/nonce.log
+          export OMA_FC="$PWD/platform-project-uninstalled"
+          (
+            cd canonical
+            bash tools/check.sh reductions/arxiv-2609.07551.R1.H2.R1.lean ../results/stock-setup-verdict.json
+          ) > results/stock-setup.log 2>&1
+          echo "$?" > results/stock-setup.exit
+          cat results/environment.log results/catalog-read.log results/stdin-paths.log results/stock-setup.log
+      - name: Record platform compatibility before any toolchain download
+        shell: pwsh
+        run: |
+          @'
+          import json, pathlib, re
+          results = pathlib.Path("results")
+          def read(name):
+              return (results / name).read_text(encoding="utf-8", errors="replace")
+          checks = {
+              "native_python_catalog_literal": read("catalog-read.exit").strip() == "0" and "9097e2f90e66d2f6244209cb1c07f7120d17ec53" in read("catalog-read.log"),
+              "native_python_stdin_paths": read("stdin-paths.exit").strip() == "0",
+              "gnu_timeout_status": read("timeout.exit").strip() == "124" and "GNU coreutils" in read("environment.log"),
+              "gnu_timeout_duration": int(read("timeout.seconds")) < 5,
+              "random_audit_marker": bool(re.fullmatch(r"OMA_AUDIT_[0-9a-f]{32}\s*", read("nonce.log"))),
+          }
+          verdict_path = results / "stock-setup-verdict.json"
+          verdict = json.loads(verdict_path.read_text(encoding="utf-8")) if verdict_path.exists() else None
+          checks["unchanged_checker_reached_expected_project_check"] = bool(
+              verdict and verdict.get("verdict") == "fault"
+              and verdict.get("reason") == "formal-conjectures checkout is at none, expected 9097e2f90e66d2f6244209cb1c07f7120d17ec53 (run tools/oma.sh setup)")
+          report = {
+              "scope": "Windows and Git Bash platform preflight",
+              "kernel_started": False,
+              "compiler_downloaded": False,
+              "checker_commit": "9def5c1001c7316a3b3df59f6ed1259c15b8e12a",
+              "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+              "checks": checks,
+              "platform_preflight_passed": all(checks.values()),
+              "stock_setup_verdict": verdict,
+          }
+          (results / "platform-preflight.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, indent=2))
+          assert report["platform_preflight_passed"], checks
+          '@ | python -I -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w100-windows-platform-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
