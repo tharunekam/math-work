@@ -25,6 +25,6 @@ function fixedFrameSearch(tiles,side,frame,iterations,seed,packing) {
     if(v.area>best.area||(v.area===best.area&&v.pieces.length>best.pieces.length)){best=v;bestGenome=copy(g);last=it;}
   }
   packing.verify(tiles,side,best.pieces,best.area===full);
-  return {side,seed,iterations,covered,firstImprovementAt:last,missing:best.missing,area:best.area,pieces:best.pieces};
+  return {side,seed,iterations,covered,bestAt:last,missing:best.missing,area:best.area,pieces:best.pieces};
 }
 export {fixedFrameSearch};
