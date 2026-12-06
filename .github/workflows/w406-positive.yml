@@ -1044,7 +1044,7 @@ jobs:
       contents: write
       actions: write
     env:
-      SOURCE_COMMIT: 3017655a31ba18052e4e68d38e5fd7b7d788c149
+      SOURCE_COMMIT: 19509bbaac0d2413af396f80bb5349f8454e6694
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
     steps:
@@ -1128,7 +1128,7 @@ jobs:
           if ($compilers.Count -ne 1) { throw "Ambiguous Lean compiler" }
           "W406_LEAN_EXE=$($compilers[0].FullName)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           Remove-Item $archive
-      - name: Kernel-check the six modules and four explicit axiom reports
+      - name: Kernel-check the original root first, then the shared private declarations and four axiom reports
         if: steps.guard.outputs.run == 'true'
         run: |
           $native = Join-Path $env:RUNNER_TEMP "w406-priority-zero-native"
