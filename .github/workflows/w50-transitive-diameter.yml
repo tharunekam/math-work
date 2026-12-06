@@ -77,7 +77,7 @@ jobs:
           lean --version | tee ../results/kernel.txt
           cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
           lake env lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
-          lake env python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_research_closure.py ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/ ../results TransitiveDiameter
+          lake env python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_research_closure.py ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/ ../results TransitiveDiameter EisensteinDiameterMatching
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
