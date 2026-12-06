@@ -36,10 +36,7 @@ theorem exists_weighted_margin {C : Finset ℂ} {D : ℝ}
   have hcoef : 0 ≤ 1-‖c‖⁻¹ := sub_nonneg.mpr (inv_lt_one_of_one_lt₀ ha).le
   let x := (1-‖c‖⁻¹) • c
   have hx : dist x c = 1 := by
-    have he : x-c = (-‖c‖⁻¹) • c := by
-      change (1-‖c‖⁻¹) • c - c = (-‖c‖⁻¹) • c
-      rw [sub_smul,one_smul,neg_smul]
-      abel
+    have he : x-c = (-‖c‖⁻¹) • c := by dsimp only [x]; module
     rw [dist_eq_norm,he,norm_smul,Real.norm_eq_abs,abs_neg,abs_of_pos (inv_pos.mpr hpos),
       inv_mul_cancel₀ hpos.ne']
   obtain ⟨d,hd,hxd⟩ := exists_large_at_unit_boundary hgap hc hx
