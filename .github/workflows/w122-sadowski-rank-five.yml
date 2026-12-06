@@ -1,0 +1,26 @@
+name: Verify the Sadowski rank-five isogeny class
+on:
+  push:
+    branches: [verify/w122-sadowski-rank-five-20261206]
+    paths:
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/sadowski-rank-five/**'
+      - '.github/workflows/w122-sadowski-rank-five.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399/common-pell-triples/sadowski-rank-five
+      - name: Verify heights, real logarithms, descent, saturation and all charts
+        working-directory: research/math-fleet/workers/w122/mo-511399/common-pell-triples/sadowski-rank-five
+        run: |
+          set -euo pipefail
+          node verify-universal-height.mjs
+          node verify-real-logarithms.mjs
+          node verify-rank-five.mjs
