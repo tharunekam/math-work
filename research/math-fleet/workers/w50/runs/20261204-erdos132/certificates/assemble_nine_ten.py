@@ -155,7 +155,7 @@ def restore(record, dest, temp):
     return location
 
 
-def main(path, dest, packet, retained_join=False):
+def main(path, dest, packet, retained_join=False, eleven_deletion=False):
     release = json.loads(path.read_text())
     names = ["w50-realized-six-geometry", RETAINED_SLOT] if retained_join else NAMES
     records = {slot(r["name"]): r for r in release["artifacts"]}
@@ -186,9 +186,14 @@ def main(path, dest, packet, retained_join=False):
     public_modules = ("RetainedSixPublicClassification", "RetainedSixPublicIsolated")
     geometry = ("RetainedJoinedGeometry",) if retained_join else ("RetainedRootAssembly", "NineTenComplete")
     modules = public_modules + geometry
+    if eleven_deletion:
+        if retained_join:
+            raise ValueError("eleven-site deletion requires the unconditional nine/ten release")
+        modules += ("OddRareMass", "ElevenDeletion")
     for name in modules:
         source = dest/(name+".lean")
-        shutil.copyfile(packet/"certificates/integration"/source.name, source)
+        origin = packet/"finite" if name == "OddRareMass" else packet/"certificates/integration"
+        shutil.copyfile(origin/source.name, source)
         log = dest/(name+".log")
         cmd = ["lean", "-j1", "-o", name+".olean", source.name]
         print("+", *cmd, "\nsource SHA256", digest(source), flush=True)
@@ -209,5 +214,6 @@ if __name__ == "__main__":
     for name in ("release", "output", "packet"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--retained-join", action="store_true", help="compile the geometric specialization using exactly its two verified bundles")
+    parser.add_argument("--eleven-deletion", action="store_true", help="check the eleven-site necessary conditions using the unconditional ten-site theorem")
     options = parser.parse_args()
-    main(options.release, options.output, options.packet.resolve(), options.retained_join)
+    main(options.release, options.output, options.packet.resolve(), options.retained_join, options.eleven_deletion)

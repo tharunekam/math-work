@@ -1,0 +1,72 @@
+name: Verify deletion constraints on an eleven-site counterexample
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-eleven-deletion.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenDeletion.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/OddRareMass.lean
+permissions:
+  contents: read
+  actions: read
+jobs:
+  geometry:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Read certificate sources and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Restore the unconditional ten-site proof and check all eleven one-point deletions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          git -C ../evidence rev-parse HEAD
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+          lean --version
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          python "$packet/certificates/assemble_nine_ten.py" "$packet/certificates/nine-ten-checked-release.json" "$RUNNER_TEMP/nine-ten" "$packet" --eleven-deletion | tee "$GITHUB_WORKSPACE/assembly.log"
+          mkdir "$GITHUB_WORKSPACE/verified"
+          cp "$RUNNER_TEMP/nine-ten/ElevenDeletion."* "$RUNNER_TEMP/nine-ten/NineTenComplete."* "$GITHUB_WORKSPACE/verified/"
+          cp "$packet/certificates/nine-ten-checked-release.json" "$GITHUB_WORKSPACE/verified/"
+          cp "$GITHUB_WORKSPACE/assembly.log" "$GITHUB_WORKSPACE/verified/"
+          lean --version > "$GITHUB_WORKSPACE/verified/lean-version.txt"
+          git -C ../evidence rev-parse HEAD > "$GITHUB_WORKSPACE/verified/worker-source.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-eleven-deletion-constraints
+          path: verified
+          if-no-files-found: error
