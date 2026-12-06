@@ -239,3 +239,11 @@ The balanced density cap gives \(b\le s^4/8\) for the number \(b\) of one-edge f
 Here \(N_{\mathrm{land}}=O(\varepsilon^{-2}\Lambda)\), while \(D\le99K/\eta\). It follows that \(\log N(\eta)=O(\eta^{-7}\log^7(2/\eta))\), establishing the displayed bound on the threshold as well.
 
 The exponential estimates above are mathematical consequences of the displayed finite inequalities. The latest completed kernel run verified the sharp link covers. The dyadic landmark lemma, exact label cardinality, and explicit balanced denominator are formalized at worker revision `461c042` and await their kernel results. The full bound in exponential form has no Lean acceptance receipt. [Landmark source](../W390LandmarkDecay.lean) · [Label cardinality](../W390LabelCardinality.lean) · [Balanced denominator](../W390BalancedParameters.lean) · [Kernel receipt](../receipts/47569132844/result.json)
+
+### Every finite host size
+
+Suppose the eventual theorem supplies a density \(\delta_0>0\) and threshold \(N\). The same edit tolerance works at every order with
+\[
+\delta_{\mathrm{all}}=\min\!\left(\delta_0,\frac{1}{N^4+1}\right).
+\]
+For \(n<N\), the number of one-edge four-sets is at most \(\binom n4/(N^4+1)<1\). This integer is zero, so the input graph itself is a repair of cost zero. For \(n\ge N\), the original repair applies. In particular the exponential lower bound for the density retains the same order in \(\eta\), since \(\log(N^4+1)\le\log 2+4\log(\max(1,N))\). The supplementary Lean source states the finite-order conclusion for every positive real tolerance. Its native check is pending. [Finite-order corollary](../W390AllOrders.lean)
