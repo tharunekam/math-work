@@ -1,0 +1,84 @@
+{
+  "root": 133,
+  "original_root_git_blob": "991021da0001e46e2aaede911c3e6a83d727114e",
+  "polytope_git_blob": "147a8b576d5cbc480925b2a558ae83a712ed0213",
+  "triangulation_git_blob": "6d0564e4551d907108e911253a353e72c5e126cd",
+  "price_and_strict_replay_git_blob": "8fc41182795da10d1dfcb72b112a30393c3e791a",
+  "search_note": "Seven passes of tight-fiber pricing. Budgets 72 for passes 1–5 and 80 for passes 6–7. Passes 3–7 divide the initial remaining leaves by traversal index modulo three. Each group may reuse its own prior positive policies. The original complete integer verifier replays the merged tree.",
+  "complete_tree": {
+    "git_blob": "3a790046165d4c1a69ab84ced77821f523104fda",
+    "sha256": "4f95dd2f42823b6e7afb220a211998b2037e535c68f423eb3d59047a68a00a32",
+    "bytes": 153904
+  },
+  "standalone_checker": {
+    "git_blob": "63c9133296a6d44d3f756794e1e034d793e10d7c",
+    "sha256": "5a75d390997053faafa29ccaf6cc10b261867d64302b32869b045338eb9d793c",
+    "bytes": 4540
+  },
+  "replay_command": "node replay.mjs prior.json root-133.json polytope.json triangulation.json",
+  "passes": [
+    {
+      "pass": 1,
+      "queries": 24,
+      "positive": 0,
+      "remaining": 48
+    },
+    {
+      "pass": 2,
+      "queries": 48,
+      "positive": 27,
+      "remaining": 42
+    },
+    {
+      "pass": 3,
+      "queries": 42,
+      "positive": 24,
+      "remaining": 36
+    },
+    {
+      "pass": 4,
+      "queries": 36,
+      "positive": 32,
+      "remaining": 8
+    },
+    {
+      "pass": 5,
+      "queries": 8,
+      "positive": 0,
+      "remaining": 16
+    },
+    {
+      "pass": 6,
+      "queries": 16,
+      "positive": 7,
+      "remaining": 18
+    },
+    {
+      "pass": 7,
+      "queries": 18,
+      "positive": 18,
+      "remaining": 0
+    }
+  ],
+  "original_complete_replay": {
+    "root": 133,
+    "positive_leaves": 141,
+    "prior_leaves_revalidated": 33,
+    "new_leaves": 108,
+    "new_internal_splits": 84,
+    "policy_rows": 2458,
+    "weighted_cross_checks": 7755
+  },
+  "independent_replay": {
+    "positive": 141,
+    "pending": 0,
+    "priorPositive": 33,
+    "newPositive": 108,
+    "rows": 2458,
+    "checks": 7755,
+    "newSplits": 84,
+    "depth": 14,
+    "positiveVolume": "16384",
+    "volumeDenominator": "16384"
+  }
+}
