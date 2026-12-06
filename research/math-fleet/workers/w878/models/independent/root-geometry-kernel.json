@@ -1,0 +1,66 @@
+{
+  "status": "INDEPENDENT_MATHLIB_KERNEL_ACCEPTED",
+  "problem": "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H2",
+  "worker": "w878",
+  "recorded_at": "2026-12-06T23:18:19.335326+00:00",
+  "credit": "The normalized internal-edge saturation lemmas derive from Sean McLellan (@Oceanswave), upstream PR 216508. The order-35 reduction was contributed by @animeinc over the parent due to @lozeio. The generic point-line excess count uses the square-free incidence matrix identity.",
+  "service": "https://live.lean-lang.org/",
+  "project": "mathlib-stable",
+  "lean_version": "4.36.0",
+  "verified": [
+    {
+      "declaration": "Cage70.RootExcess.point_distant_iff",
+      "result": "For every normalized valid relation, x is distant from point 20 iff its label is at least 31.",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Cage70.RootExcess.line_distant_iff",
+      "result": "In the transposed incidence relation, l is distant from line 26 iff its label is at least 31.",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Cage70.Geometry.nonmatching_root_of_collision",
+      "result": "An incident line containing two distinct points distant from x yields a center line incident to x that is distant from the colliding line, with pointCount at least two.",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "proofs": {
+    "RootExcess.lean": "The fixed tree lies below every normalized relation. Adding all possible edges between active coordinates gives an upper bound by the internal saturation lemmas. Distance is antitone with respect to incidence inclusion; the fixed upper and lower bounds have the same radius-four neighborhoods at both centers.",
+    "RootCounts.lean": "Entrywise evaluation of the point-line matrix identity equates pointCount and lineCount. Two given distinct witnesses imply the lower bound on the cardinality, and positivity on the transposed side yields the incident rerooting edge."
+  },
+  "checked_source": {
+    "RootExcessLive.lean": {
+      "sha256": "f943712bfd9200eafd12ce7fe593be1819689689a926bce40835493bd5b97b2c",
+      "bytes": 9332
+    }
+  },
+  "dependency_sha256": {
+    "Normal35.lean": "42555892d970cef5c79c090b3c83536e578d574cf8630f1a3e067e33eddd4fd3",
+    "Excess.lean": "0bed43de091c92c1eed58833fc5e764b2b15c755e9f69a7620f988971797c281",
+    "Geometry.lean": "91e56be44d9e6338434a7556f304b82ad7d143792c2f44fa92ee674141e6976e"
+  },
+  "files": {
+    "RootExcess.lean": {
+      "sha256": "ea9ed72e40697f3bfe57df21021a192e336eeee78ea4c2f7ce3bdac093fb1cdc",
+      "bytes": 3076,
+      "content": "import Geometry\n\n/-!\nThe fixed internal vertices exhaust all three of their incident edges in\nOceanswave's normalized tree. Arbitrary extra edges can therefore be added\nonly between active coordinates. The two endpoint relations below bound every\nvalid normalized matrix. Their radius-four neighborhoods at the central edge\ngive exactly the coordinates 0 through 30 on each side.\n-/\nnamespace Cage70.RootExcess\n\nopen Erdos64Cage35 Cage70.Geometry\n\nabbrev Label := Fin 35\nabbrev Rel := Label → Label → Bool\n\nprivate def lower : Rel := fun x l => treeEdge x.val l.val\nprivate def active (x : Label) : Bool := decide (x.val < 16 ∨ 31 ≤ x.val)\nprivate def upper : Rel := fun x l => lower x l || (active x && active l)\n\nprivate lemma linked_mono {S R : Rel} (h : ∀ x l, S x l = true → R x l = true)\n    {x y : Label} (hs : linked S x y) : linked R x y := by\n  obtain ⟨ne, l, hxl, hyl⟩ := hs\n  exact ⟨ne, l, h x l hxl, h y l hyl⟩\n\nprivate lemma distant_anti {S R : Rel} (h : ∀ x l, S x l = true → R x l = true)\n    {x y : Label} (hr : distant R x y) : distant S x y := by\n  refine ⟨hr.1, fun near => hr.2.1 (linked_mono h near), ?_⟩\n  intro v hv\n  exact hr.2.2 v ⟨linked_mono h hv.1, linked_mono h hv.2⟩\n\nprivate lemma below_upper {R : Rel} (h : ValidInc 35 R) (ht : HasTree 35 R)\n    (x l : Label) (hx : R x l = true) : upper x l = true := by\n  by_cases xp : x.val < 16 ∨ 31 ≤ x.val\n  · by_cases lp : l.val < 16 ∨ 31 ≤ l.val\n    · simp [upper, active, xp, lp]\n    · have fixed := internal_line_full (by decide) h ht (show 16 ≤ l.val by omega)\n          (show l.val < 31 by omega) hx\n      simp [upper, lower, fixed]\n  · have fixed := internal_point_full (by decide) h ht (show 16 ≤ x.val by omega)\n        (show x.val < 31 by omega) hx\n    simp [upper, lower, fixed]\n\nset_option maxRecDepth 200000\nset_option maxHeartbeats 0\n\nprivate theorem fixed_point_bounds :\n    (∀ x : Label, distant lower 20 x → 31 ≤ x.val) ∧\n    (∀ x : Label, 31 ≤ x.val → distant upper 20 x) := by decide +kernel\n\nprivate theorem fixed_line_bounds :\n    (∀ l : Label, distant (fun x z => lower z x) 26 l → 31 ≤ l.val) ∧\n    (∀ l : Label, 31 ≤ l.val → distant (fun x z => upper z x) 26 l) := by decide +kernel\n\ntheorem point_distant_iff {R : Rel} (h : ValidInc 35 R) (ht : HasTree 35 R) (x : Label) :\n    distant R 20 x ↔ 31 ≤ x.val := by\n  constructor\n  · intro hd\n    exact fixed_point_bounds.1 x (distant_anti (S := lower) ht hd)\n  · intro hx\n    exact distant_anti (below_upper h ht) (fixed_point_bounds.2 x hx)\n\ntheorem line_distant_iff {R : Rel} (h : ValidInc 35 R) (ht : HasTree 35 R) (l : Label) :\n    distant (fun x z => R z x) 26 l ↔ 31 ≤ l.val := by\n  constructor\n  · intro hd\n    exact fixed_line_bounds.1 l (distant_anti (S := fun x z => lower z x)\n      (fun x z e => ht z x e) hd)\n  · intro hl\n    exact distant_anti (fun x z e => below_upper h ht z x e) (fixed_line_bounds.2 l hl)\n\nend Cage70.RootExcess\n#print axioms Cage70.RootExcess.point_distant_iff\n#print axioms Cage70.RootExcess.line_distant_iff\n"
+    },
+    "RootCounts.lean": {
+      "sha256": "5604d41a152905c159f2cbbb96da6d86788f30bc6d1d2c900bb7920e580eeeec",
+      "bytes": 2610,
+      "content": "import Geometry\n\nnamespace Cage70.Geometry\nopen Finset Matrix Erdos64Cage35 Cage70.Excess\n\ndef pointCount {n : ℕ} (R : Fin n → Fin n → Bool) (x z : Fin n) : ℕ :=\n  (univ.filter fun u => distant R x u ∧ R u z = true).card\n\ndef lineCount {n : ℕ} (R : Fin n → Fin n → Bool) (x z : Fin n) : ℕ :=\n  (univ.filter fun l => R x l = true ∧ distant (fun l u => R u l) l z).card\n\nprivate lemma pairSum {n : ℕ} (P Q : Fin n → Prop) [DecidablePred P] [DecidablePred Q] :\n    (∑ i, (if P i then (1 : ℤ) else 0) * (if Q i then 1 else 0)) =\n      ((univ.filter (fun i => P i ∧ Q i)).card : ℤ) := by\n  rw [Finset.card_filter, Nat.cast_sum]\n  apply Finset.sum_congr rfl\n  intro i _\n  by_cases hp : P i <;> by_cases hq : Q i <;> simp [hp, hq]\n\ntheorem counts_equal {n : ℕ} {R : Fin n → Fin n → Bool} (h : ValidInc n R) (x z : Fin n) :\n    pointCount R x z = lineCount R x z := by\n  have eq := congrArg (fun M : Square n => M x z) (distant_intertwines h)\n  simp only [Matrix.mul_apply, distantMatrix, incidence, Matrix.of_apply] at eq\n  rw [pairSum, pairSum] at eq\n  exact_mod_cast eq\n\ntheorem root_with_distant_line {n : ℕ} {R : Fin n → Fin n → Bool}\n    (h : ValidInc n R) {x z u : Fin n} (hu : distant R x u) (hz : R u z = true) :\n    ∃ l, R x l = true ∧ distant (fun l v => R v l) l z := by\n  have hp : 0 < pointCount R x z :=\n    card_pos.mpr ⟨u, mem_filter.mpr ⟨mem_univ u, hu, hz⟩⟩\n  rw [counts_equal h] at hp\n  rcases card_pos.mp hp with ⟨l, hl⟩\n  exact ⟨l, (mem_filter.mp hl).2⟩\n\n/-- Two points distant from x on one line prevent every root incident with x\nfrom having a matching between its four distant points and four distant lines. -/\ntheorem nonmatching_root_of_collision {n : ℕ} {R : Fin n → Fin n → Bool}\n    (h : ValidInc n R) {x z u v : Fin n} (huv : u ≠ v)\n    (hu : distant R x u) (hv : distant R x v) (huz : R u z = true) (hvz : R v z = true) :\n    ∃ l, R x l = true ∧ distant (fun l w => R w l) l z ∧ 2 ≤ pointCount R x z := by\n  obtain ⟨l, hx, hl⟩ := root_with_distant_line h hu huz\n  refine ⟨l, hx, hl, ?_⟩\n  let s := univ.filter fun w => distant R x w ∧ R w z = true\n  have sub : ({u,v} : Finset (Fin n)) ⊆ s := by\n    intro w hw\n    rcases Finset.mem_insert.mp hw with rfl | h'\n    · exact mem_filter.mpr ⟨mem_univ _, hu, huz⟩\n    · have hwv := Finset.mem_singleton.mp h'\n      subst w\n      exact mem_filter.mpr ⟨mem_univ _, hv, hvz⟩\n  simpa [Finset.card_insert_of_notMem,huv,s,pointCount] using Finset.card_le_card sub\n\nend Cage70.Geometry\n#print axioms Cage70.Geometry.nonmatching_root_of_collision\n"
+    }
+  }
+}
