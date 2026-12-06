@@ -96,10 +96,13 @@ def main():
                               SOURCE / "check.py", out, objects, RESULT], env, "proofs")
         accepted = json.loads((RESULT / "success.json").read_bytes())
         modules = (out / "modules.txt").read_text().splitlines()
-        if accepted != {"modules": len(modules), "exit": 0, "theorems": 16}:
-            raise ValueError("incomplete canonical theorem audit")
+        audit = import_file("named_assembled_audit", SOURCE / "review/windows/named_audit.py")
+        result = audit.verify(cutoff, modules, json.loads((RESULT / "commands.json").read_bytes()), accepted,
+                              lambda m: (out / (m + ".lean")).read_bytes(),
+                              lambda m: (RESULT / (m + ".log")).read_text(encoding="utf-8"))
+        boot.save(RESULT / "named-audit.json", result)
         report.update(complete=True, exit=0, exact_Y=first["Y"], leaves=leaves,
-                      modules=len(modules), axiom_reports=16, certificate_sha256=digest)
+                      modules=len(modules), axiom_reports=result["reports"], certificate_sha256=digest)
         print("ACCEPTED_EXACT_INTERVAL", json.dumps(report, sort_keys=True), flush=True)
     finally:
         boot.save(RESULT / "runtime.json", report)
