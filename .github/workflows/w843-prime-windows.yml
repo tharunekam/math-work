@@ -51,7 +51,7 @@ jobs:
             /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R1.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 83361f9eabf4069b0f220c0b4996863ae911ce79
+          ref: 5234899f6e8740759e2ac4dc6d7b559ba97edb8a
           path: graph-review
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w402/edge-minimal
@@ -91,25 +91,53 @@ jobs:
           cmp "$results/mass-model.json" "$src/mass-model.json"
           cd formal
           lake env python3 -I "$src/check.py" "$canonical" "$src" "$results"
-      - name: Compile the independently assigned W402 edge-minimal bridge
+      - name: Independently compile the pinned W402 edge-minimal and short-distance theorems
         if: ${{ !cancelled() }}
         continue-on-error: true
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          source="$PWD/graph-review/research/math-fleet/workers/w402/edge-minimal/EdgeMinimal.lean"
-          test "$(git hash-object "$source")" = 8ee81e8b4d6b40c706e370ea037be5b8b98603e4
+          graph="$PWD/graph-review/research/math-fleet/workers/w402/edge-minimal"
           report="$PWD/results"
+          test "$(git hash-object "$graph/EdgeMinimal.lean")" = 49ed1cebe1d24f212fc66e333bc1ee677c7f1820
+          test "$(git hash-object "$graph/ShortQuota.lean")" = fa8367e94314d68cd32f1a872129c97da0f58cbb
+          mkdir -p "$report/graph-objects"
           cd formal
-          lake env lean -j1 -DwarningAsError=true "$source" > "$report/w402.log" 2>&1
-          cat "$report/w402.log"
-          python3 - "$report/w402.log" <<'PY'
-          import re, sys
-          output = open(sys.argv[1], encoding="utf-8").read()
-          for name in ["exists_tight_spanning", "independent_high_vertices"]:
-              full = "W402.EdgeMinimal." + name
-              rows = re.findall("'" + re.escape(full) + r"' (?:does not depend on any axioms|depends on axioms: \[([^]]*)\])", output)
-              assert len(rows) == 1 and {a.strip() for a in rows[0].split(",") if a.strip()} <= {"propext", "Quot.sound", "Classical.choice"}
+          lake env python3 -I - "$graph" "$report" <<'PY'
+          from hashlib import sha256
+          import json, os, re, subprocess, sys
+          from pathlib import Path
+          graph, report = map(Path, sys.argv[1:])
+          objects = report / "graph-objects"
+          env = os.environ.copy()
+          env["LEAN_PATH"] = str(objects) + os.pathsep + env.get("LEAN_PATH", "")
+          declarations = {"EdgeMinimal": ["exists_tight_spanning", "independent_high_vertices"],
+                          "ShortQuota": ["short_dist_of_quotas", "independent_high_at_short_distance"]}
+          records = []
+          for module, names in declarations.items():
+              source = graph / (module + ".lean")
+              output = objects / (module + ".olean")
+              command = ["lean", "-j1", "-DwarningAsError=true", "--root=" + str(graph),
+                         "-o", str(output), str(source)]
+              job = subprocess.run(command, env=env, capture_output=True)
+              log = (job.stdout + job.stderr).decode()
+              print(module, job.returncode, log, flush=True)
+              (report / (module + ".log")).write_text(log)
+              row = {"module": module, "command": command, "exit": job.returncode,
+                     "source_sha256": sha256(source.read_bytes()).hexdigest(), "reports": {}}
+              records.append(row)
+              for name in names:
+                  full = "W402.EdgeMinimal." + name
+                  groups = re.findall("'" + re.escape(full) + r"' (?:does not depend on any axioms|depends on axioms: \[([^]]*)\])", log)
+                  if len(groups) == 1:
+                      row["reports"][full] = sorted(a.strip() for a in groups[0].split(",") if a.strip())
+              if output.exists():
+                  row["object_sha256"] = sha256(output.read_bytes()).hexdigest()
+              (report / "w402-independent.json").write_text(json.dumps(records, indent=2) + "\n")
+              if (job.returncode or "warning:" in log or "sorryAx" in log or
+                      len(row["reports"]) != len(names) or
+                      any(set(a) - {"propext", "Quot.sound", "Classical.choice"} for a in row["reports"].values())):
+                  raise SystemExit(job.returncode or 1)
           PY
       - name: Archive compiler evidence
         if: always()

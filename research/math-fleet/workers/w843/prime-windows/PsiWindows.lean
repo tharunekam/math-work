@@ -1,6 +1,8 @@
 import OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1_H1_R1
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
+/-! Chebyshev error bounds and von Mangoldt mass in natural prime windows. -/
+
 namespace Fleet687.PsiWindows
 
 open Filter
