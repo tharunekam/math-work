@@ -74,12 +74,15 @@ theorem every_subset_deficits {X : Type*} [Fintype X] (A : SimpleGraph X) (M : F
     omega
   have internal:=module_order_deficit_le G H touch D.card remaining_order r b
   have external:=outside_order_bound G H touch r b
-  rw [cw] at internal
-  rw [cv] at external
+  have internal_bound : SimpleGraph.classicalRamsey (H.cliqueNum+1) (Hᶜ.cliqueNum+1)≤M.card+D.card+1 :=
+    internal.trans_eq (congrArg (fun n : ℕ => n+D.card+1) cw)
+  have external_bound : T.card+2≤SimpleGraph.classicalRamsey (k-H.cliqueNum) l+
+      SimpleGraph.classicalRamsey (l-Hᶜ.cliqueNum) k :=
+    (congrArg (fun n : ℕ => n+2) cv).symm.le.trans external
   change SimpleGraph.classicalRamsey (H.cliqueNum+1) (Hᶜ.cliqueNum+1)≤M.card+D.card+1 ∧
     SimpleGraph.classicalRamsey k l+1≤M.card+D.card+
       SimpleGraph.classicalRamsey (k-H.cliqueNum) l+SimpleGraph.classicalRamsey (l-Hᶜ.cliqueNum) k
-  exact ⟨internal,by omega⟩
+  exact ⟨internal_bound,by omega⟩
 
 end Erdos77Modules
 
