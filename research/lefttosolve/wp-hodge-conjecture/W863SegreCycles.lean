@@ -1,4 +1,5 @@
 import W863ChainFlags
+import W863FramedCutoff
 import W863SegreSkeleton
 import W863ProductTransport
 
@@ -56,10 +57,8 @@ theorem chain_in_good {n m k : ℕ} (c : Chain (2*k) (HSpace (dim n m)))
   have ey : projPt w = x.2.val := ew
   apply (mem_ambientImage_iff (embedding A hA) (good n m k) M).mpr
   change productAction A hA x ∈ good n m k
-  apply (mem_good_iff k (productAction A hA x) (A.1.mulVec v) (A.2.mulVec w)
-    (frameAction_repr A.1 hA.1 x.1 v hv ex).symm
-    (frameAction_repr A.2 hA.2 x.2 w hw ey).symm).mpr
-  exact ⟨⟨(i,j), sum⟩, ⟨i, le_rfl, hi⟩, ⟨j, le_rfl, hj⟩⟩
+  exact (W863FramedCutoff.transformed_good_iff k A hA x v w hv hw ex ey).mpr
+    ⟨i, j, sum, hi, hj⟩
 
 /-- Unconditional geometric case of the registered Hodge support problem for
 the Segre embedding of a product of two full complex projective spaces. -/
