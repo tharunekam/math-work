@@ -1,0 +1,129 @@
+"use strict";
+
+// Exact integer replay on the even shore of Q3.
+function check(ok,label){if(!ok)throw Error(label);}
+function pop(x){let t=0;for(;x;x&=x-1)t++;return t;}
+const N=4,even=[0,3,5,6],index=new Map(even.map((x,i)=>[x,i]));
+const sign=(s,x)=>pop(s&x)%2?-1:1;
+
+function transform(a) {
+  return [0,1,2,3].map(s=>a.reduce((v,b,x)=>v+b*sign(s,x),0));
+}
+const raws=[];
+for(let mask=1;mask<16;mask++)raws.push([0,1,2,3].map(x=>(mask>>x)&1));
+raws.push([1,3,0,4],[3,2,1,1],[1,1,1,5]);
+const laws=raws.map(weights=>{
+  const size=weights.reduce((a,b)=>a+b,0),W=transform(weights),basis=[0];
+  for(let t=1;t<N;t++)if(2*Math.abs(W[t])>size&&!basis.includes(t)) {
+    const additional=basis.map(s=>s^t);
+    basis.push(...additional);
+  }
+  return {weights,size,W,mask:basis.reduce((m,t)=>m|(1<<t),0)};
+});
+const kernels=new Map();
+for(const i of laws) for(const j of laws) {
+  const C=i.mask&j.mask;
+  if(kernels.has(C))continue;
+  kernels.set(C,[0,1,2,3].filter(x=>[0,1,2,3].every(t=>!(C&(1<<t))||sign(t,x)===1)));
+}
+function row(mask,i) {
+  return even.map(x=>(mask>>(4*i+(x&((1<<i)-1))+((x>>>(i+1))<<i)))&1);
+}
+function smoothed(f,law) {
+  return [0,1,2,3].map(x=>law.weights.reduce((s,w,z)=>s+w*f[x^z],0));
+}
+const profiles=new Set(), minDefect=new Map();
+let immune=0,profileCount=0;
+let products=0,commonProducts=0,lower=0,entered=0,fullLaws=0;
+let rectangleDifference=0,exactSupportChoices=0,nonuniformLawTests=0;
+for(let graph=0;graph<4096;graph++) {
+  const F=[0,1,2].map(i=>row(graph,i));
+  const allImmune=F.every((row,i)=>F.every((other,j)=>{
+    if(i===j)return true;
+    const d=index.get((1<<i)^(1<<j));
+    return row.every((b,x)=>!b||!row[x^d]) || other.every((b,x)=>!b||!other[x^d]);
+  }));
+  if(allImmune){immune++;profiles.add(F.map(f=>f.reduce((s,x)=>s+x,0)).join(","));}
+  const counts=F.map(f=>f.reduce((s,b)=>s+b,0));
+  let fullUniform=0;
+  for(let i=0;i<3;i++)for(let j=i+1;j<3;j++) {
+    const d=index.get((1<<i)^(1<<j));
+    const mass=f=>f.reduce((s,b,x)=>s+b*f[x^d],0);
+    fullUniform+=mass(F[i])*mass(F[j]);
+  }
+  const key=counts.join(",");
+  minDefect.set(key,Math.min(minDefect.get(key)??Infinity,fullUniform));
+  const A=F.map(f=>laws.map(l=>smoothed(f,l)));
+  for(let i=0;i<3;i++) for(let j=i+1;j<3;j++) {
+    const d=index.get((1<<i)^(1<<j));
+    const g=F[i].map((w,x)=>w*F[i][x^d]),h=F[j].map((w,x)=>w*F[j][x^d]);
+    const u=transform(g),v=transform(h);
+    const G=laws.map(l=>smoothed(g,l)),H=laws.map(l=>smoothed(h,l));
+    for(let si=0;si<laws.length;si++)for(let sj=0;sj<laws.length;sj++) {
+      const li=laws[si],lj=laws[sj],C=li.mask&lj.mask,K=kernels.get(C);
+      let core=0,tail=0,total=0;
+      for(let z=0;z<N;z++) {
+        const t=li.W[z]*lj.W[z]*u[z]*v[z];
+        if(C&(1<<z))core+=t;else tail+=t;
+        total+=N*G[si][z]*H[sj][z];
+      }
+      const den=N**2*li.size*lj.size;
+      check(core+tail===total,"convolution/Parseval product readback");
+      check(8*Math.abs(tail)<=den,"different measures threshold one half");
+      products++;if(si>=15||sj>=15)nonuniformLawTests++;
+      if(si===sj){check(16*Math.abs(tail)<=den,"common measure squared threshold");commonProducts++;}
+      if(K.includes(d)) {
+        for(let x=0;x<N;x++) {
+          let ai=0,aj=0,hi=0,hj=0;
+          for(const z of K) {
+            ai+=G[si][x^z];aj+=H[sj][x^z];hi+=A[i][si][x^z];hj+=A[j][sj][x^z];
+          }
+          check(ai>=Math.max(0,2*hi-li.size*K.length),"first projected Frechet bound");
+          check(aj>=Math.max(0,2*hj-lj.size*K.length),"second projected Frechet bound");
+          lower+=2;
+        }
+        entered++;
+      }
+    }
+  }
+  // Independently build all translated graphs from several distributions.
+  if(graph%29===0 || graph===4095) {
+    for(const ids of [[14,14,14],[15,16,17],[0,3,8],[4,10,6]]) {
+      const ls=ids.map(i=>laws[i]),tot=ls.reduce((prod,l)=>prod*l.size,1);
+      let direct=0,formula=0,squareFreeChoices=0,supportChoices=0;
+      for(let x=0;x<4;x++)for(let y=0;y<4;y++)for(let z=0;z<4;z++) {
+        const w=ls[0].weights[x]*ls[1].weights[y]*ls[2].weights[z];
+        if(!w)continue;
+        const offsets=[x,y,z];let hits=0;
+        const shifted=F.map((f,i)=>f.map((_,a)=>f[a^offsets[i]]));
+        for(let i=0;i<3;i++)for(let j=i+1;j<3;j++) {
+          const d=index.get((1<<i)^(1<<j));
+          for(let a=0;a<N;a++)hits+=shifted[i][a]*shifted[i][a^d]*shifted[j][a]*shifted[j][a^d];
+        }
+        direct+=w*hits;supportChoices++;
+        if(!hits)squareFreeChoices++;
+      }
+      for(let i=0;i<3;i++)for(let j=i+1;j<3;j++) {
+        const d=index.get((1<<i)^(1<<j));
+        const gi=smoothed(F[i].map((w,x)=>w*F[i][x^d]),ls[i]);
+        const gj=smoothed(F[j].map((w,x)=>w*F[j][x^d]),ls[j]);
+        formula+=gi.reduce((s,v,x)=>s+v*gj[x],0)*(tot/(ls[i].size*ls[j].size));
+      }
+      check(formula===direct,"expected full squares in actual translated graphs");
+      check((formula===0)===(squareFreeChoices===supportChoices),"square-free support equivalence");
+      if(formula>0)rectangleDifference++;
+      fullLaws++;exactSupportChoices+=supportChoices;
+    }
+  }
+}
+for(let i=0;i<=4;i++)for(let j=0;j<=4;j++)for(let k=0;k<=4;k++) {
+  const legal=[i,j,k].filter(x=>x>2).length<=1;
+  check(profiles.has([i,j,k].join(","))===legal,"all full-translation count vectors");
+  const b=[i,j,k].map(m=>Math.max(0,2*m-4));
+  check(minDefect.get([i,j,k].join(","))===b[0]*b[1]+b[0]*b[2]+b[1]*b[2],
+    "sharp all-count full-translation defect");
+  if(legal)profileCount++;
+}
+console.log(JSON.stringify({dimension:3,immuneGraphs:immune,realizableProfiles:profileCount,sharpMinima:minDefect.size,graphs:4096,laws:laws.length,products,commonProducts,
+  nonuniformLawTests,compatibleCorePairs:entered,frechetBounds:lower,fullLawTests:fullLaws,
+  positiveDefects:rectangleDifference,literalIndependentChoices:exactSupportChoices},null,2));
