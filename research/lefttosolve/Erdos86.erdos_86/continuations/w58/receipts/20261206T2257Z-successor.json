@@ -1,0 +1,81 @@
+{
+  "observed_at": "2026-12-06T22:57:20Z",
+  "worker": "research/math-fleet/w58",
+  "owner_token": "w58-recovery-20261206t2241z-vacancy-influence",
+  "worker_checkpoint": "6784779e358dba8e0f03e7c23f1e9324a543ea5c",
+  "registry": {
+    "head": "2777d96304ade3722a8ba21ec2dacf8a7239bc9b",
+    "blob": "3e132b54da1eb3179880c9d8e4e221350bc1beef",
+    "expires_at": "2026-12-07T00:25:43Z",
+    "generation": 6,
+    "run_id": "w58-lts-20261205t0207z",
+    "checkpoint": {
+      "commit": "6784779e358dba8e0f03e7c23f1e9324a543ea5c",
+      "path": "research/math-fleet/workers/w58/STATE.json"
+    },
+    "expected_modern": "c385fe0afa68a52e47819c7e6d148d9ae0b679e8",
+    "legacy": "9769f8c2a1b03648f5447047f1a78becc7ee3139",
+    "now": "2026-12-06T22:55:43Z",
+    "method": "Original pinned Python planner, exact Brython fallback. Initial proposal rejected when modern head advanced; regenerated against fresh snapshots, verified resulting Git blob, CAS succeeded and read back."
+  },
+  "research": {
+    "commit": "b9e92f59557c795c9d9d86079d6e7d2b2795b8b6",
+    "formal_commit": "6784779e358dba8e0f03e7c23f1e9324a543ea5c",
+    "written_proof": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/vacancy_symmetric_walsh_budget.md",
+    "replay": "research/lefttosolve/Erdos86.erdos_86/continuations/w58/vacancy_symmetric_walsh_budget.json",
+    "replay_status": "executed exact integer checks: 4499 graphs, 47204 supports, 12794 projection identities, 17996 root-variance checks, 768 synthetic matrices",
+    "kernel_status": "new finite candidate queued; asymptotic result written proof, not kernel verified",
+    "root_verified": false
+  },
+  "jobs": [
+    {
+      "run_id": 47692785724,
+      "job_id": 146218857685,
+      "stage": "984382311af98d412febca8a5ec0b9a28aeda7ac",
+      "branch": "verify/w58-portable-kernel-20261206",
+      "status": "in_progress",
+      "conclusion": null,
+      "step": "Compile all 24 current modules and audit axioms"
+    },
+    {
+      "run_id": 47697718056,
+      "job_id": 146234429750,
+      "stage": "48f0053235f87dcf48630908ef33f7d93faaac14",
+      "branch": "verify/w58-portable-kernel-20261206",
+      "status": "queued",
+      "conclusion": null,
+      "step": null
+    },
+    {
+      "run_id": 47710818666,
+      "job_id": 146275810684,
+      "stage": "e84e9ea2c15484bd657450f7a822431d69ff0c49",
+      "branch": "verify/w58-portable-kernel-20261206",
+      "status": "queued",
+      "conclusion": null,
+      "step": null
+    },
+    {
+      "run_id": 47712777177,
+      "job_id": 146282086688,
+      "stage": "f6471aa1de608e9ec3bd1883eb4a6b4835996125",
+      "branch": "verify/w58-portable-kernel-20261206",
+      "status": "queued",
+      "conclusion": null,
+      "step": null,
+      "worker": "6784779e358dba8e0f03e7c23f1e9324a543ea5c",
+      "harness": "fb898024742ecdcb4f6a165079bfb1f2385a061e",
+      "pins": {
+        "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean": "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",
+        "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean": "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
+        "research/math-fleet/workers/w58/no_two/VacancySymmetricBudget.lean": "d9de645f576bdb4f14fa0874a2905425acb58be1",
+        "research/lefttosolve/Erdos86.erdos_86/continuations/w58/vacancy_symmetric_walsh_budget.js": "4a37e1f3d76400d338a444b804ed9e93d9e8bfe8",
+        "research/lefttosolve/Erdos86.erdos_86/continuations/w58/vacancy_symmetric_walsh_budget.json": "326e856e1df0325208307f33be73103c13a0181a"
+      },
+      "modules": 3,
+      "root_verified": false
+    }
+  ],
+  "next": "Capture actual full compiler receipts, archive and repair direct diagnostics; investigate exclusion of the joint intermediate edge-vacancy Walsh covariance in (8) or another unrestricted sparse-witness construction. Existing conditional half-threshold and symmetry are not root proofs. No new 683-edge witness.",
+  "handoff": "Explicit exclusive HANDOFF on worker expected head. Registry generation remains 6; resume the existing run rather than taking a new claim. Re-read both registries and branch, replace HANDOFF with RUNNING using fresh execution token and expected-head CAS. Renew original planner before expiry."
+}

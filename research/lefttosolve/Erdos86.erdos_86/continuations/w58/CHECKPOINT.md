@@ -1,3 +1,7 @@
+## 2026-12-06 22:57 UTC — focused verifier and exclusive handoff
+
+The [new pinned verification run](https://github.com/tharunekam/math-work/actions/runs/47712777177) checks the three Lean modules and independently replays the symmetric Walsh integer checks. It is queued; the earlier 24-module job is compiling and two further jobs are queued. No new kernel acceptance is claimed. The [handoff receipt](receipts/20261206T2257Z-successor.json) preserves source pins, actual run IDs and the original planner heartbeat. Generation six remains assigned to W58 through 2026-12-07 00:25:43 UTC. The explicit worker handoff permits the designated recovery to resume without a competing new claim. The next mathematical obstruction is the intermediate-support joint covariance in (8); excluding it along cofinal near-maximizers would suffice for the unrestricted sparse-witness assertion. No unrestricted proof or new Q8 extremal witness has been obtained.
+
 ### Canonical finite algebra candidate
 
 `VacancySymmetricBudget.lean` adds the symmetric zero-diagonal least-energy projection with explicit row potentials, and the physical covariance and Cauchy inequality for the actual cube `edge` and `face` definitions. Its kernel verdict is pending. The asymptotic spectral argument is still a written proof, not covered by this finite candidate.
