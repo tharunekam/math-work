@@ -43,7 +43,10 @@ def main():
     sys.path.insert(0,str(packet.parents[1]/"lean"/"exact87"))
     from verify_ordinal import source_verifier
     from github_checkpoint import publish
-    manifest=json.loads((packet/"remaining.json").read_bytes())
+    cohort = os.environ.get("W117_COHORT", "")
+    if cohort not in {"", "remaining-24"}:
+        raise ValueError("unknown original guard cohort")
+    manifest=json.loads((packet/cohort/"remaining.json").read_bytes())
     roster_body=roster_path.read_bytes()
     assert digest(roster_body)==manifest["canonical_roster_sha256"]
     roster=json.loads(roster_body)
@@ -80,6 +83,8 @@ def main():
                 rec["archive_sha256"]=digest(packed)
                 body=(json.dumps(rec,indent=2)+"\n").encode()
                 prefix="research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/ranked-previous-guards"
+                if cohort:
+                    prefix += "/" + cohort
                 rec["checkpoint"]=publish(prefix,f"checked/{key}/{value}",{"source.json":body,"witness.zip":packed},f"W117 replay original child {key}/{value}, {out['nodes']} AP words")
                 data.unlink()
             elif result["status"]=="model":
