@@ -1,7 +1,8 @@
 /** A width released before the shortest remaining rectangle can finish
  * must be supplied entirely by rectangles starting at that same event.
  * Distinct events in this window therefore require disjoint labels. */
-export function earlyWidths(ks, cap=64) {
+export function earlyWidths(ks, cap=64, directions=null) {
+  const widths=ks.map((k,i)=>directions?directions[i].map(d=>d[0]):[k,k+1]);
   const stats={single:0,disjoint:0,unknown:0,tested:0,nodes:0};
   function apply(y,remaining,end,can) {
     if(!remaining)return true;
@@ -23,9 +24,8 @@ export function earlyWidths(ks, cap=64) {
       if(start>=ks.length||!can(rem&(-1<<start),gap))return false;
       if(group===gaps.length-1)return true;
       for(let bits=rem&(-1<<start);bits;bits&=bits-1) {
-        const bit=bits&-bits,i=31-Math.clz32(bit),k=ks[i];
-        if(k<=gap&&allocate(group,gap-k,rem^bit,i+1))return true;
-        if(k+1<=gap&&allocate(group,gap-k-1,rem^bit,i+1))return true;
+        const bit=bits&-bits,i=31-Math.clz32(bit);
+        for(const w of widths[i])if(w<=gap&&allocate(group,gap-w,rem^bit,i+1))return true;
       }
       return false;
     }
