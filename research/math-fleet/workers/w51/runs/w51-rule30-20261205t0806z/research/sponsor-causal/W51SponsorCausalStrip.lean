@@ -83,7 +83,7 @@ theorem physical (V : Nat) (A B : Option Nat) (bit : Bool)
   rw [size] at cut
   have test := green ⟨encList row,cut⟩
   change link (V+1) A B bit (0+encList row)=true at test
-  rw [Nat.zero_add,link,show allow A (encList row)=true from old,if_true] at test
+  rw [Nat.zero_add,link,ite_eq_left (show allow A (encList row)=true from old)] at test
   let l := Rule30Ether.drv Rule30PeriodTwoCoupled.altCol R (2*j+1) (V+1+1)
   let r := Rule30Ether.drv Rule30PeriodTwoCoupled.altCol R (2*j+1) (V+1+2)
   have result := List.all_eq_true.mp (List.all_eq_true.mp test l (mem_bool l)) r (mem_bool r)
@@ -96,7 +96,8 @@ theorem physical (V : Nat) (A B : Option Nat) (bit : Bool)
     allow B (encList (dstep (decode (V+1) (encList row)) l r)) else true)=true at result
   rw [recovers,←next,winW_head] at result
   change (if u R (j+1)=bit then _ else true)=true at result
-  simpa only [out,if_true] using result
+  rw [ite_eq_left out] at result
+  exact result
 
 theorem excludes (V : Nat) (word : List Bool) (masks : Nat → Option Nat)
     (start : masks 0=none) (finish : masks word.length=some 0)
@@ -114,7 +115,7 @@ theorem excludes (V : Nat) (word : List Bool) (masks : Nat → Option Nat)
       simpa only [Nat.add_assoc] using e
   have last := alive word.length (Nat.le_refl _)
   rw [finish] at last
-  simpa [allow] using last
+  simp [allow] at last
 
 #print axioms decodes
 #print axioms join

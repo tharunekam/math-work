@@ -59,15 +59,11 @@ private theorem live (a : Nat → Bool) (t : Nat) :
         omega
       · rfl
     have first : (decide (t<36) && decide (t%36<35))=decide (t+1<36) := by
-      by_cases h : t<36 <;> by_cases r : t%36<35
-      · have late : t+1<36 := by omega
-        simp_all
-      · have late : ¬t+1<36 := by omega
-        simp_all
-      · have late : ¬t+1<36 := by omega
-        simp_all
-      · have late : ¬t+1<36 := by omega
-        simp_all
+      by_cases h : t<36
+      · by_cases r : t%36<35
+        · rw [decide_eq_true h,decide_eq_true r,decide_eq_true (show t+1<36 by omega)] <;> rfl
+        · rw [decide_eq_true h,decide_eq_false r,decide_eq_false (show ¬t+1<36 by omega)] <;> rfl
+      · rw [decide_eq_false h,decide_eq_false (show ¬t+1<36 by omega)] <;> rfl
     have phase : (t%36+1)%36=(t+1)%36 := by omega
     have parity : ((t+1)%36)%2=(t+1)%2 := by omega
     simpa only [wall,Bool.not_not,source,first,phase,parity] using table
@@ -82,9 +78,9 @@ theorem accepted (a : Nat → Bool) (m : Nat) : GE2 (wall a) m := by
   refine ⟨⟨fun _ => ?_,fun j _ => ?_,fun j _ => ?_⟩,fun t _ => ?_⟩
   · unfold wall kick
     rfl
-  · exact odd_table ⟨(2*j+1)%36,Nat.mod_lt _ (by decide)⟩ _ (by omega)
+  · exact odd_table ⟨(2*j+1)%36,Nat.mod_lt _ (by decide)⟩ _ (by change ((2*j+1)%36)%2=1; omega)
   · have h := even_table ⟨(2*j)%36,Nat.mod_lt _ (by decide)⟩
-      (a ((2*j)/36)) (a ((2*j+2)/36)) (by omega)
+      (a ((2*j)/36)) (a ((2*j+2)/36)) (by change ((2*j)%36)%2=0; omega)
     simpa only [wall,show ((2*j)%36+2)%36=(2*j+2)%36 by omega] using h
   · rw [live]
     rfl
@@ -94,7 +90,7 @@ private theorem repeat_shift (f : Nat → Bool) (T P : Nat)
   induction n with
   | zero => simp
   | succ k ih =>
-    rw [Nat.succ_mul,Nat.add_assoc.symm,h _ (by omega),ih]
+    rw [Nat.succ_mul,←Nat.add_assoc,h _ (by omega),ih]
 
 theorem periodicity_reflects (a : Nat → Bool) (T P : Nat)
     (clock : ∀ t, T≤t → wall a (t+P)=wall a t) :
@@ -107,15 +103,15 @@ theorem periodicity_reflects (a : Nat → Bool) (T P : Nat)
 private theorem xor_injective {u v : Bool} (z : Bool) (miss : u≠v) : xor u z≠xor v z := by
   cases u <;> cases v <;> cases z <;> simp_all
 
-private theorem tip (H Y Z : Nat) (prefix : ∀ i, i<H → Y.testBit i=Z.testBit i)
+private theorem tip (H Y Z : Nat) (sameLow : ∀ i, i<H → Y.testBit i=Z.testBit i)
     (miss : Y.testBit H≠Z.testBit H) : tr Y H≠tr Z H := by
   induction H generalizing Y Z with
   | zero => exact miss
   | succ h ih =>
     have earlier (i : Nat) (hi : i<h) : (F Y).testBit i=(F Z).testBit i :=
-      Rule30PeriodTwoWidth13.F_agree prefix i (by omega)
+      Rule30PeriodTwoWidth13.F_agree sameLow i (by omega)
     have edge : (F Y).testBit h≠(F Z).testBit h := by
-      rw [testBit_F,testBit_F,prefix h (by omega),prefix (h-1) (by omega)]
+      rw [testBit_F,testBit_F,sameLow h (by omega),sameLow (h-1) (by omega)]
       exact xor_injective _ miss
     have short := ih (F Y) (F Z) earlier edge
     unfold tr at short ⊢
@@ -170,7 +166,8 @@ theorem aperiodic (T P : Nat) (pos : 0<P) :
   unfold sparse at copies
   rw [l0,l1] at copies
   change decide (j+P=j)=decide (j=j) at copies
-  simp [show j+P≠j by omega] at copies
+  simp at copies
+  omega
 
 #print axioms wall
 #print axioms decode

@@ -62,19 +62,21 @@ theorem initial (codes : Array Nat) (data : Initial codes) (R : Nat → Bool) (t
     ∃ j h, j<829 ∧ h<256 ∧ packed codes j h=encList (winW 24 R t) := by
   let q := winW 24 R t
   have len : q.length=24 := length_seg _ _
-  have low : q.take 16=Rule30GateTrap.win R t := seg_take 16 8 _
+  have low : q.take 16=Rule30GateTrap.win R t := by
+    dsimp only [q,winW,Rule30GateTrap.win,Rule30Ether.rowOf]
+    exact seg_take 16 8 _
   let rest := q.drop 16
   have high : encList rest<256 := by
     have b := enc_bound rest
     simpa only [rest,List.length_drop,len] using b
-  obtain ⟨j,jb,matches⟩ := data _ trapped
+  obtain ⟨j,jb,matching⟩ := data _ trapped
   refine ⟨j,encList rest,jb,high,?_⟩
   have e := enc_append (q.take 16) rest
   have parts : q.take 16++rest=q := List.take_append_drop 16 q
   rw [parts,low] at e
   rw [Rule30GateTrap.win_length] at e
   change codes.getD j 0+65536*encList rest=encList q
-  rw [matches]
+  rw [matching]
   exact e.symm
 
 private theorem tick (codes indices : Array Nat) (A B : Nat → Nat) (bit : Bool)
@@ -86,7 +88,7 @@ private theorem tick (codes indices : Array Nat) (A B : Nat → Nat) (bit : Bool
   have current : gate codes indices A B bit j=true := by
     simpa only [Nat.zero_add] using checked ⟨j,jb⟩
   have nz : A j≠0 := by intro z; simp [z] at alive
-  rw [gate,if_neg (show ¬(A j=0 ∨ (codes.getD j 0).testBit 0≠bit) by simp [nz,low])] at current
+  rw [gate,ite_eq_right (show ¬(A j=0 ∨ (codes.getD j 0).testBit 0≠bit) from fun h => h.elim nz (fun ne => ne low))] at current
   have all := List.all_eq_true.mp current h (List.mem_range.mpr hb)
   simp only [alive,Bool.not_true,Bool.false_or] at all
   let l := Rule30Ether.drv Rule30PeriodTwoCoupled.altCol R (2*s+1) 25
@@ -142,7 +144,7 @@ theorem excludes (codes indices : Array Nat) (word : List Bool) (masks : Nat →
       simpa only [Nat.add_assoc] using n
   obtain ⟨j,h,_,_,_,bad⟩ := inv word.length (Nat.le_refl _)
   rw [stop] at bad
-  simpa using bad
+  simp at bad
 
 #print axioms initial
 #print axioms excludes
