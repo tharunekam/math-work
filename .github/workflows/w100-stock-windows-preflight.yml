@@ -74,6 +74,10 @@ jobs:
           set +e
           set -uo pipefail
           export PATH="/usr/bin:$PATH"
+          python3() { command python3 -X utf8 "$@"; }
+          export -f python3
+          bash -c 'python3 -I -c "import sys; print(sys.flags.utf8_mode); assert sys.flags.utf8_mode == 1"' > results/native-utf8.log 2>&1
+          echo "$?" > results/native-utf8.exit
           {
             uname -a
             command -v bash python3 timeout
@@ -85,19 +89,9 @@ jobs:
           python3 -I -c 'import json;print(json.load(open("'"$baseline_root"'/data/catalog.json"))["meta"]["upstreamCommit"])' > results/catalog-baseline.log 2>&1
           echo "$?" > results/catalog-baseline.exit
           builtin pwd -W > results/builtin-pwd-w.log 2>&1
-          native_pwd_status="$?"
-          echo "$native_pwd_status" > results/builtin-pwd-w.exit
-          if [ "$native_pwd_status" -eq 0 ]; then
-            pwd() { builtin pwd -W "$@"; }
-            printf '%s\n' builtin-pwd-w > results/native-pwd-mode.log
-          else
-            pwd() {
-              local task_working_directory
-              task_working_directory="$(builtin pwd "$@")" || return "$?"
-              cygpath -m "$task_working_directory"
-            }
-            printf '%s\n' cygpath-m > results/native-pwd-mode.log
-          fi
+          echo "$?" > results/builtin-pwd-w.exit
+          pwd() { builtin pwd -W "$@"; }
+          printf '%s\n' builtin-pwd-w > results/native-pwd-mode.log
           export -f pwd
           bash -c 'pwd' > results/child-pwd.log 2>&1
           echo "$?" > results/child-pwd.exit
@@ -120,7 +114,7 @@ jobs:
             bash tools/check.sh reductions/arxiv-2609.07551.R1.H2.R1.lean ../results/stock-setup-verdict.json
           ) > results/stock-setup.log 2>&1
           echo "$?" > results/stock-setup.exit
-          cat results/environment.log results/catalog-baseline.log results/builtin-pwd-w.log results/native-pwd-check.log results/catalog-read.log results/stdin-paths.log results/timeout.log results/stock-setup.log
+          cat results/native-utf8.log results/environment.log results/catalog-baseline.log results/builtin-pwd-w.log results/native-pwd-check.log results/catalog-read.log results/stdin-paths.log results/timeout.log results/stock-setup.log
       - name: Record platform compatibility before any toolchain download
         shell: pwsh
         run: |
@@ -130,6 +124,7 @@ jobs:
           def read(name):
               return (results / name).read_text(encoding="utf-8", errors="replace")
           checks = {
+              "native_utf8_mode": read("native-utf8.exit").strip() == "0" and read("native-utf8.log").strip() == "1",
               "native_pwd_export": read("child-pwd.exit").strip() == "0" and read("native-pwd-check.exit").strip() == "0",
               "unchanged_checker_sha256": hashlib.sha256(pathlib.Path("canonical/tools/check.sh").read_bytes()).hexdigest() == "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
               "native_python_catalog_literal": read("catalog-read.exit").strip() == "0" and "9097e2f90e66d2f6244209cb1c07f7120d17ec53" in read("catalog-read.log"),
@@ -139,7 +134,13 @@ jobs:
               "random_audit_marker": bool(re.fullmatch(r"OMA_AUDIT_[0-9a-f]{32}\s*", read("nonce.log"))),
           }
           verdict_path = results / "stock-setup-verdict.json"
-          verdict = json.loads(verdict_path.read_text(encoding="utf-8")) if verdict_path.exists() else None
+          verdict = None
+          verdict_parse_error = None
+          if verdict_path.exists():
+              try:
+                  verdict = json.loads(verdict_path.read_text(encoding="utf-8"))
+              except (OSError, ValueError) as error:
+                  verdict_parse_error = str(error)
           checks["unchanged_checker_reached_expected_project_check"] = bool(
               verdict and verdict.get("verdict") == "fault"
               and verdict.get("reason") == "formal-conjectures checkout is at none, expected 9097e2f90e66d2f6244209cb1c07f7120d17ec53 (run tools/oma.sh setup)")
@@ -154,6 +155,7 @@ jobs:
               "checks": checks,
               "platform_preflight_passed": all(checks.values()),
               "stock_setup_verdict": verdict,
+              "verdict_parse_error": verdict_parse_error,
           }
           (results / "platform-preflight.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
           print(json.dumps(report, indent=2))
