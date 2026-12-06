@@ -1,4 +1,4 @@
-name: W05 one-shot guarded positive-axis certificates
+name: W05 one-shot guarded unscreened rank-word continuation
 on:
   push:
     branches: [verification/w05-planner-snapshot-20261205]
@@ -21,7 +21,7 @@ jobs:
       - name: Guarded exact research and lease release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: /tmp/w05-exact/bin/python -B verification/w05-guarded-20261205/guarded_positive39.py
+        run: /tmp/w05-exact/bin/python -B verification/w05-guarded-20261205/guarded_unscreened40.py
       - name: Preserve actual execution receipts including failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
