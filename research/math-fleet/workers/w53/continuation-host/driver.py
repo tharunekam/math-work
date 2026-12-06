@@ -19,6 +19,7 @@ TARGET = "oeis-a087597"
 KEY = "lefttosolve:" + TARGET
 OPERATIONS = ("agent-operations", "research/agent-operations/CONTROL.json")
 LEGACY = ("math-fleet-control", "research/math-fleet/CONTROL.json")
+PLANNER_COMMIT = "047874c11b53f96af6dcd47ed2db78937985812c"
 PLANNER = "64238cfd456f6017c3e78dbf0747b44ac0cb435d"
 PLANNER_SHA256 = "9afc5a4da293ce4d7ab1b859d05991da5ae164ac2262a898f2a2242767d0d03c"
 MAX_BYTES = 4 * 1024 * 1024
@@ -166,7 +167,7 @@ def evaluate(reader, request, now):
                             or row["expires_at"] is None or dt.datetime.fromisoformat(row["expires_at"]) <= now):
         receipt["decision"] = "successor_does_not_hold_live_generation"
     else:
-        source = reader.file("tools/agent_claims.py", reader.head("main"))
+        source = reader.file("tools/agent_claims.py", PLANNER_COMMIT)
         action = {"op": op, "track": "lefttosolve", "task": TARGET,
                   "run_id": run_id, "now": utc(now)}
         if op != "claim":

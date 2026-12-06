@@ -44,6 +44,7 @@ class Fixture:
         self.planner = planner
 
     def head(self, name):
+        assert name != "main", "planner lookup must not depend on mutable main"
         self.reads.append(name)
         return ("9" if self.drift == name and self.reads.count(name) > 1 else
                 {"agent-operations": "1", "math-fleet-control": "2", "main": "3"}[name]) * 40
@@ -51,7 +52,7 @@ class Fixture:
     def file(self, path, head):
         keys = {"research/agent-operations/CONTROL.json": ("1" * 40, json.dumps(self.rows).encode()),
                 "research/math-fleet/CONTROL.json": ("2" * 40, json.dumps(self.legacy).encode()),
-                "tools/agent_claims.py": ("3" * 40, self.planner)}
+                "tools/agent_claims.py": (d.PLANNER_COMMIT, self.planner)}
         expect, data = keys[path]
         assert head == expect
         return data
