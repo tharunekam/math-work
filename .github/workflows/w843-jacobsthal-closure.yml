@@ -1,0 +1,40 @@
+name: Measure published Jacobsthal source closures against the pinned contribution format
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-jacobsthal-closure.yml'
+      - 'research/math-fleet/workers/w843/research/jacobsthal_closure.py'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/research
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: openai/math
+          ref: adc7f1241b42e322a6451854ab7e4b4c146bf78a
+          path: published
+          persist-credentials: false
+          sparse-checkout: |
+            lean/OAI
+            lean/lean-toolchain
+            lean/lake-manifest.json
+          sparse-checkout-cone-mode: false
+      - name: Inventory the original quadratic and iterated-log import closures
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I evidence/research/math-fleet/workers/w843/research/jacobsthal_closure.py published receipt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w843-published-jacobsthal-closures-${{ github.sha }}
+          path: receipt/
