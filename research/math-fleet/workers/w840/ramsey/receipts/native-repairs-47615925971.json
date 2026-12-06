@@ -1,0 +1,50 @@
+{
+  "run": 47615925971,
+  "job": 145975906654,
+  "source": "5bc905a635deafa8d444f14842aca214d0d210b2",
+  "accepted_modules": [
+    "Support exit 0 audits 4 accepted True",
+    "RamseyCellDensity exit 0 audits 3 accepted True",
+    "RamseyWeightedIncidence exit 0 audits 5 accepted True",
+    "RamseyGridRules exit 0 audits 5 accepted True",
+    "RamseyCriticalRows exit 0 audits 3 accepted True",
+    "BinaryFibers exit 0 audits 4 accepted True",
+    "RamseyCubeWalk exit 0 audits 2 accepted True",
+    "RamseyTripleEnergy exit 0 audits 3 accepted True",
+    "RamseyCycleGap exit 0 audits 1 accepted True",
+    "BinaryGraphCaps exit 0 audits 6 accepted True",
+    "BinaryBent exit 0 audits 5 accepted True",
+    "BinaryTripleException exit 0 audits 3 accepted True",
+    "RamseySwitchRigidity exit 0 audits 2 accepted True",
+    "RamseySwitchGraph exit 0 audits 4 accepted True",
+    "RamseySwitchKernel exit 0 audits 4 accepted True",
+    "RamseyCubeFamily exit 0 audits 1 accepted True",
+    "RamseyCriticalDensity exit 0 audits 4 accepted True",
+    "RamseyCriticalNative exit 0 audits 3 accepted True",
+    "RamseySpliceTools exit 0 audits 3 accepted True",
+    "RamseyPivotSplice exit 0 audits 3 accepted True",
+    "RamseyPivotThreshold exit 0 audits 3 accepted True",
+    "RamseyNativeThreshold exit 0 audits 3 accepted True",
+    "RamseyGridPacking exit 0 audits 6 accepted True",
+    "ErdosGridRulesNative exit 0 audits 5 accepted True",
+    "RamseyCellGraph exit 0 audits 4 accepted True",
+    "RamseyCellBooks exit 0 audits 4 accepted True",
+    "RamseyGridBinomial exit 0 audits 3 accepted True",
+    "RamseyDefectTuran exit 0 audits 3 accepted True"
+  ],
+  "compiler_diagnostics": {
+    "RamseyWeightedArithmetic": [
+      "RamseyWeightedArithmetic.lean:25:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ∑ m ∈ range (?n + 1), ?x ^ m * ?y ^ (?n - m) * ↑(Nat.choose ?n m)\nin the target expression\n  2 ^ (2 * l) * 41 ^ (n - 2 * l) * n.choose (2 * l) ≤ ∑ i ∈ range (n + 1), 2 ^ i * 41 ^ (n - i) * n.choose i\n\nl : ℕ\nn : ℕ := 43 * l\ninRange : 2 * l < n + 1\nterm : 2 ^ (2 * l) * 41 ^ (n - 2 * l) * n.choose (2 * l) ≤ ∑ i ∈ range (n + 1), 2 ^ i * 41 ^ (n - i) * n.choose i\n⊢ (43 * l).choose (2 * l) ≤ 3258 ^ l"
+    ],
+    "RamseyCellGrid": [
+      "RamseyCellGrid.lean:26:33: unknown tactic",
+      "RamseyCellGrid.lean:21:25: Type mismatch: After simplification, term\n  card_le_card (filter_subset (fun v => ¬L ≤ D v) univ)\n has type\n  #{x | D x < L} ≤ N\nbut is expected to have type\n  #Y ≤ N",
+      "RamseyCellGrid.lean:26:29: unsolved goals\nN q L : ℕ\npos : 0 < N\nqp : 0 < q\nsmall : 2 * q * L ≤ N\nD : Fin N → ℕ\ncap : ∀ (v : Fin N), D v ≤ N\nmass : N * N ≤ q * ∑ v, D v\nX : Finset (Fin N) := {v | L ≤ D v}\nY : Finset (Fin N) := {v | ¬L ≤ D v}\nsplit : ∑ v ∈ X, D v + ∑ v ∈ Y, D v = ∑ v, D v\nex : ∑ v ∈ X, D v ≤ #X * N\ney : ∑ v ∈ Y, D v ≤ #Y * L\ncy : #Y ≤ N\nh : #X < L\nless : #X * N < L * N\na : #Y * L ≤ N * L\n⊢ ∑ v, D v < 2 * L * N",
+      "RamseyCellGrid.lean:10:42: unsolved goals\nN q L : ℕ\npos : 0 < N\nqp : 0 < q\nsmall : 2 * q * L ≤ N\nD : Fin N → ℕ\ncap : ∀ (v : Fin N), D v ≤ N\nmass : N * N ≤ q * ∑ v, D v\nX : Finset (Fin N) := {v | L ≤ D v}\nY : Finset (Fin N) := {v | ¬L ≤ D v}\nsplit : ∑ v ∈ X, D v + ∑ v ∈ Y, D v = ∑ v, D v\nex : ∑ v ∈ X, D v ≤ #X * N\ney : ∑ v ∈ Y, D v ≤ #Y * L\ncy : #Y ≤ N\nh : #X < L\nless : #X * N < L * N\na : #Y * L ≤ N * L\ntot : ∑ v, D v < 2 * L * N\n⊢ False"
+    ]
+  },
+  "w16_cellgrid_fix": {
+    "sha": "7e4a158fbf4e09e84d2924ea0baaf4d61a95594f",
+    "commit": "69f996168f440ec0f239a2bacc1e30c5f979bcd9"
+  }
+}

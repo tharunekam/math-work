@@ -59,7 +59,7 @@ def stage():
         corrected = {"RamseyCellDensity": "129127d666d6f7cae9060a770e7873cc5e4e1a78",
                      "RamseyGridPacking": "88f90992f23fc0db394abacbb6e70aea0f91eb44",
                      "RamseyGridRules": "01e6c42bbe401a65b3f30d925696832bac2e1d54",
-                     "RamseyCellGrid": "e46c554497c57e6ca0d3d666b3b1e05e8145dfcb"}
+                     "RamseyCellGrid": "7e4a158fbf4e09e84d2924ea0baaf4d61a95594f"}
         corrected.update({"ErdosGridRulesNative": "cd3dd24cfb6bc48185e2be9215f101c5c303d3bf",
                           "RamseyCellGraph": "1ee0b3ae777a436aa5a48a404005f4d7a75034c7",
                           "RamseyCellExponent": "a3b2cd4bfead659ffb50af64733cb2963c9c69f4"})

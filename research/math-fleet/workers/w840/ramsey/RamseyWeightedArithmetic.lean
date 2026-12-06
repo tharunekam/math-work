@@ -22,7 +22,9 @@ theorem choose_forty_three (l : ℕ) : (43*l).choose (2*l) ≤ 3258^l := by
       ∑ i ∈ range (n+1), (2:ℕ)^i * 41^(n-i) * n.choose i :=
     Finset.single_le_sum (f:=fun i : ℕ => (2:ℕ)^i * 41^(n-i) * n.choose i)
       (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr inRange)
-  rw [← add_pow] at term
+  have total : (∑ i ∈ range (n+1), (2:ℕ)^i * 41^(n-i) * n.choose i) = (2+41)^n := by
+    simpa only [Nat.cast_id] using (add_pow (2:ℕ) 41 n).symm
+  rw [total] at term
   have cut : n-2*l = 41*l := by try dsimp only [n]; omega
   have weight : (2:ℕ)^(2*l)*41^(41*l) = (4*41^41)^l := by
     rw [pow_mul, pow_mul, mul_pow, show (2:ℕ)^2=4 by decide]
