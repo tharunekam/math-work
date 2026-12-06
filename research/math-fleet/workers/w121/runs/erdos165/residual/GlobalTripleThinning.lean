@@ -68,6 +68,7 @@ theorem good_of_two (arc : ι → ι → Prop)
     (hj : j ∈ H) (hk : k ∈ H)
     (hji : j ≠ i) (hki : k ≠ i) (hjk : j ≠ k) :
     Good arc H i := by
+  classical
   by_cases hb : ∃ z ∈ H, z ≠ i ∧ arc i z ∧ arc z i
   · exact Or.inl hb
   · have hbj : ¬ (arc i j ∧ arc j i) := by
@@ -280,7 +281,8 @@ theorem witness_of_not_good (arc : ι → ι → Prop) (S H : Finset ι)
     simp only [R,Finset.mem_insert,Finset.mem_erase]
     tauto
   have hRc : R.card = (H.erase i).card + 1 := by
-    rw [← hR',Finset.card_insert_of_notMem (by simp)]
+    rw [← hR']
+    exact Finset.card_insert_of_notMem (by simp)
   have hXc : X.card = X0.card + 1 := by
     exact Finset.card_insert_of_notMem (by simp [X0])
   have hYc : Y.card = Y0.card + 1 := by
@@ -330,10 +332,9 @@ theorem all_triple_rank_caps_iff_degree_one [Fintype ι]
 is at most the number of slots. -/
 theorem single_count_bound (arc : ι → ι → Prop) (S : Finset ι)
     [DecidableRel arc] (hd : DegreeOne arc) :
-    ∑ i ∈ S, (S.filter (fun j => j ≠ i ∧ Single arc i j)).card ≤ S.card := by
-  classical
+    ∑ i ∈ S, (S.filter (fun j => j ≠ i ∧ arc i j ∧ ¬ arc j i)).card ≤ S.card := by
   calc
-    ∑ i ∈ S, (S.filter (fun j => j ≠ i ∧ Single arc i j)).card
+    ∑ i ∈ S, (S.filter (fun j => j ≠ i ∧ arc i j ∧ ¬ arc j i)).card
         ≤ ∑ _i ∈ S, 1 := by
       apply Finset.sum_le_sum
       intro i hi
