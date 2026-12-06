@@ -1,0 +1,96 @@
+{
+  "source_commit": "8287fa1170929b8992d61e0aec0e520be78966b5",
+  "toolchain": "Lean 4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "core": {
+    "module": "RectangleArithmetic",
+    "sha256": "e2a18d658e426f4eb41965fa77e7b268f1d4a776f444deed1f842b814d573cbf",
+    "command": "lean -j1 -M 550 -o RectangleArithmetic.olean RectangleArithmetic.lean",
+    "stdout": "",
+    "exit": 0
+  },
+  "C0": {
+    "mode": "original monolithic source",
+    "sha256": "8df7b6b77a3f5bc1d6bdc9a2001d37536fe19871daacb0d729c0a050543e4bf6",
+    "command": "lean -j1 -M 610 -o C0.olean C0.lean",
+    "exit": 0
+  },
+  "C1": {
+    "mode": "eight-row deterministic partitions from split_rows.py, exposing tested row theorems across modules",
+    "commands": [
+      "python split_rows.py compact shards",
+      "lean -j1 -DautoImplicit=false -o <module>.olean <module>.lean"
+    ],
+    "checked": [
+      "C1Data",
+      "C1Rows0",
+      "C1Rows8",
+      "C1Rows16",
+      "C1Rows24",
+      "C1Rows32",
+      "C1Rows40",
+      "C1"
+    ],
+    "exit": 0
+  },
+  "stdout_by_module": [
+    "'SunA154258.HardRectangle.C0.repeated_squaring' does not depend on any axioms\n'SunA154258.HardRectangle.C0.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "'SunA154258.HardRectangle.C1.repeated_squaring' does not depend on any axioms\n'SunA154258.HardRectangle.C1.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "'SunA154258.HardRectangle.C2.repeated_squaring' does not depend on any axioms\n'SunA154258.HardRectangle.C2.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "'SunA154258.HardRectangle.C3.repeated_squaring' does not depend on any axioms\n'SunA154258.HardRectangle.C3.finite_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  ],
+  "scope": "All four finite covers, all 14,500 ordered pairs, all four repeated-squaring certificates, winning shifts, size and oddness bounds. The general Mathlib prime-transfer and exact-height assembly still require their own clean verdict.",
+  "modules": [
+    "C0",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "sha256": {
+    "C0": "8df7b6b77a3f5bc1d6bdc9a2001d37536fe19871daacb0d729c0a050543e4bf6",
+    "C1": "86fbeb83219683fc81fc50ea2385f74f98223f7245bcb5e55d898c85bafa2ff6",
+    "C2": "dfe9c5ea0791964d8631b6bfcbd9a3b70a8d9cd9f310f8e49ecaeab8fd3ebf45",
+    "C3": "dd9a3dada19de9679250ede943265c5155666c227040ccf9c039ba9e147567c2"
+  },
+  "C2": {
+    "mode": "eight-row deterministic partitions from split_rows.py, exposing tested row theorems across modules",
+    "commands": [
+      "python split_rows.py compact shards",
+      "lean -j1 -DautoImplicit=false -o <module>.olean <module>.lean"
+    ],
+    "checked": [
+      "C2Data",
+      "C2Rows0",
+      "C2Rows8",
+      "C2Rows16",
+      "C2Rows24",
+      "C2Rows32",
+      "C2Rows40",
+      "C2Rows48",
+      "C2Rows56",
+      "C2Rows64",
+      "C2"
+    ],
+    "exit": 0
+  },
+  "C3": {
+    "mode": "eight-row deterministic partitions from split_rows.py, exposing tested row theorems across modules",
+    "commands": [
+      "python split_rows.py compact shards",
+      "lean -j1 -DautoImplicit=false -o <module>.olean <module>.lean"
+    ],
+    "checked": [
+      "C3Data",
+      "C3Rows0",
+      "C3Rows8",
+      "C3Rows16",
+      "C3Rows24",
+      "C3Rows32",
+      "C3Rows40",
+      "C3Rows48",
+      "C3Rows56",
+      "C3Rows64",
+      "C3"
+    ],
+    "exit": 0
+  }
+}
