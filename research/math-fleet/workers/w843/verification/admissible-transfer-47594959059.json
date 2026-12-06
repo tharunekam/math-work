@@ -1,0 +1,82 @@
+{
+  "id": 47594959059,
+  "head": "32f1cd22b1c87ff75dc12f07e20ab5bd522b6c35",
+  "workflow": ".github/workflows/w843-admissible-transfer.yml",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 145909674872,
+      "name": "kernel",
+      "completed": "2026-12-06T06:05:24Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "success"
+        ],
+        [
+          "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "success"
+        ],
+        [
+          "Restore the pinned Lean and Mathlib environment",
+          "success"
+        ],
+        [
+          "Check the generic canonical transfer and exact specializations",
+          "failure"
+        ],
+        [
+          "Archive exact proof files, generated specializations and kernel receipts",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ]
+    }
+  ],
+  "art": [
+    {
+      "id": 15973013305,
+      "sha": "sha256:721374f4b4f0e5f1ee2163ae3ce23b28ed9df7159427b477aceb47108e514e66",
+      "bytes": 418011
+    }
+  ],
+  "rejected_module": "FourTimesPrime",
+  "accepted_modules": [
+    "TailMatching",
+    "ProgressionTail",
+    "LocalGap"
+  ],
+  "accepted_axiom_reports": [
+    "'Fleet687.Tail.cover_iff_rainbow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fleet687.Tail.maximum_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fleet687.Tail.three_span' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fleet687.Progression.Y_lt_of_noncover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fleet687.Progression.no_cover_iff_last_prime_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fleet687.Progression.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fleet687.Progression.covered_progression_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fleet687.Progression.no_cover_of_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fleet687.Progression.next_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fleet687.Progression.all_modEq_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fleet687.Progression.no_cover_iff_local_split' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fleet687.Progression.covered_iff_at_most_one_old_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Fleet687.Progression.next_prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "diagnostic": "An unused hp argument at FourTimesPrime:19:46 was fatal to this original run. Commit 2d2a637d230f13f3199f576b49eaae15ec7654ca already removed it. The dedicated job had omitted that source, its other five imported modules, and the finite data/generator inputs from its push filter. This update reruns the actual corrected dependency tree.",
+  "old_result": "FAILED",
+  "new_result": "PENDING"
+}
