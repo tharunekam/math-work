@@ -1,4 +1,4 @@
-name: Independently verify both exact ordinary-index-44 examples
+name: Independently verify both exact ordinary-index-44 examples (512 MiB GP stack)
 on:
   push:
     branches: [verification/w47-fibonacci-rectangle-kernel]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 75d470feda2bf3e0b6262e01e3acaf2d6eaa6ec5
+          ref: 6697b949264f9a4b2e230cb876a468948957a4a1
           path: source
           persist-credentials: false
           sparse-checkout: |
@@ -21,7 +21,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C source rev-parse HEAD)" = 75d470feda2bf3e0b6262e01e3acaf2d6eaa6ec5
+          test "$(git -C source rev-parse HEAD)" = 6697b949264f9a4b2e230cb876a468948957a4a1
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends pari-gp
           mkdir receipt
