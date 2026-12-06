@@ -25,7 +25,7 @@ const pins = {
 };
 const files = Object.fromEntries(Object.entries(pins).map(([k,id])=>['/'+k,checked(path.join(official,k),id)]));
 const file = '/proofs/wp-hodge-conjecture.R2.H2.lean';
-files[file] = checked(candidate, 'fb1932b611e5b308ffbc1963a2c749758768f098');
+files[file] = checked(candidate, '76ebccb4901a60d36f7344ab203a4d66a9c9f667');
 if (mode !== 'exact') files[file] = 'import OMAReductions.R_wp_hodge_conjecture_R2\n\ntheorem OMA.solution : OMA.R_wp_hodge_conjecture_R2.H2 := by\n  ' + (mode==='negative'?'sorry':'exact True.intro') + '\n';
 globalThis.readH2 = p => { if (!(p in files)) throw Error('Unexpected read '+p); return files[p]; };
 globalThis.existsH2 = p => p in files || p === '/data/extra3.json.gz';
