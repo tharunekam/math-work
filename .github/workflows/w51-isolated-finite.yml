@@ -1,0 +1,79 @@
+name: W51 finite canonical isolated-driver certificate
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - .github/workflows/w51-isolated-finite.yml
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/r2-atlas/**
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedHalf.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedTail.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedPacked.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51IsolatedDriver.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedCover.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedCoverage.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/prepare_atlas.py
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      PYTHONUTF8: '1'
+      FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+      LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p atlas-evidence
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$archive" | sha256sum --check --strict | tee atlas-evidence/release-check.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify the immutable source inventory and reproduce all progression masks
+        shell: bash
+        run: |
+          set -euo pipefail
+          helpers="$FOLDER/../research/forced-half"
+          python3 -I "$helpers/prepare_atlas.py" "$FOLDER/seven-history" atlas-evidence
+          python3 -I "$helpers/check_folded_cover.py" > atlas-evidence/folded-cover.json
+          cmp "$helpers/folded-cover.json" atlas-evidence/folded-cover.json
+      - name: Check the soundness theorem, two numerical extremizers and the canonical transfer
+        run: python3 -I "$FOLDER/gate-language/spatial-check/check.py" atlas-preflight W51ForcedCoverage
+      - name: Preserve the complete compiler preflight
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-isolated-preflight-${{ github.sha }}-${{ github.run_attempt }}
+          path: atlas-preflight/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Check the 256 kernel tiles and combine the entire finite theorem
+        run: python3 -I "$FOLDER/gate-language/spatial-check/check.py" atlas-complete W51ForcedCoverCatalogue
+      - name: Preserve every finite proof, original compiler output and axiom report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-isolated-complete-${{ github.sha }}-${{ github.run_attempt }}
+          path: atlas-complete/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Preserve exact source and numerical replay
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-isolated-sources-${{ github.sha }}-${{ github.run_attempt }}
+          path: atlas-evidence/
+          if-no-files-found: warn
+          retention-days: 30
