@@ -1,0 +1,29 @@
+name: Split every slow distance proof at verified positive marked graphs
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-geometric-budget.yml'
+      - 'research/math-fleet/workers/w402/search/partition_marked_budget.py'
+permissions:
+  contents: read
+jobs:
+  partition:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Compute and independently check every positive and negative graph case
+        run: |
+          set -euo pipefail
+          python3 research/math-fleet/workers/w402/search/partition_marked_budget.py \
+            research/math-fleet/workers/w402 partitions --budget 1800
+      - name: Retain all graph diagrams, row intervals, boundary calls and source hashes
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-marked-intervals-${{ github.run_id }}
+          path: partitions/
+          retention-days: 30
