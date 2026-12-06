@@ -110,6 +110,7 @@ export function auditLean(source, supplied = {}) {
   function verifyCopy(host,labels,child,limit,identity) {
     required(nat(child,0,limit),"reference must decrease");
     const target=rows[child];
+    if (limit < total) supplied.onReference?.(limit,child,host.length);
     if(identity) required(host.length===target.order,"identity order");
     required(labels.length===target.order&&labels[0]===0&&labels[1]===1,"marked image");
     required(new Set(labels).size===labels.length&&labels.every(v=>nat(v,0,host.length)),"injective image");
@@ -307,6 +308,7 @@ export function auditLean(source, supplied = {}) {
           else if(kind===3) {
             const len=small(5),path=recoverPath(host,0,1,len,gamma(),j);
             required(path.length-1<d&&validWalk(host,path),"shorter route");
+            supplied.onShorterPath?.(i,path.length);
             add("shorter_walk");continue;
           } else {
             const child=i-1-Number(gamma());
@@ -337,6 +339,7 @@ export function auditLean(source, supplied = {}) {
       add("cycle_"+ring.length);
     }
     required(word===0n,"trailing row data");
+    supplied.onState?.(i,n,graph);
     rows.push({order:n,edges,graphMask:supplied.checkMaskActions ? graph : null});
   }
   const path=[0,...Array.from({length:d-1},(_,i)=>i+2),1], start=Array(d+1).fill(0);
