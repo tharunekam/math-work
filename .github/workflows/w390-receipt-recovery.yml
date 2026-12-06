@@ -8,6 +8,11 @@ on:
       - .github/workflows/w390-receipt-recovery.yml
       - research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/recover_registered_receipt.py
       - research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/test_recover_registered_receipt.py
+      - research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/validate_stock.py
+      - research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/stock_platforms.py
+      - research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/test_stock_outputs.py
+      - research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/test_stock_windows.py
+      - research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/test_stock_macos.py
   workflow_dispatch:
 
 permissions:
@@ -37,11 +42,25 @@ jobs:
           python3 -I -X utf8 "$HELPERS/check_batch_cache.py" "$HELPERS/check_batch.py" 2>&1 | tee results/cache-fixtures.log
           python3 -I -X utf8 "$HELPERS/test_publish_receipt_blob.py" "$HELPERS/publish_receipt_blob.py" 2>&1 | tee results/publication-fixtures.log
           python3 -I -X utf8 "$HELPERS/test_recover_registered_receipt.py" "$HELPERS/recover_registered_receipt.py" 2>&1 | tee results/recovery-fixtures.log
+      - name: Test Linux, macOS and Windows stock receipt validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test_dir="$HELPERS/verification"
+          python3 -I -X utf8 "$test_dir/test_stock_outputs.py" "$test_dir/validate_stock.py" 2>&1 | tee results/stock-output-fixtures.log
+          python3 -I -X utf8 "$test_dir/test_stock_windows.py" "$test_dir/stock_platforms.py" 2>&1 | tee results/stock-windows-fixtures.log
+          python3 -I -X utf8 "$test_dir/test_stock_macos.py" "$test_dir/stock_platforms.py" 2>&1 | tee results/stock-macos-fixtures.log
       - name: Recover the source-bound registered report
         shell: bash
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 -I -X utf8 "$HELPERS/recover_registered_receipt.py" "$HELPERS/candidate-binding.json" results/helper-receipt.json
+        run: |
+          set -euo pipefail
+          source_commit=9a1e13c79d4c82254974428d3f56c621bd775559
+          git fetch --no-tags --depth=1 origin "$source_commit"
+          test "$(git rev-parse "$source_commit:$HELPERS/candidate-binding.json")" = 6bcde158b9c1eb27343e4e84ea771c69abda6ef7
+          git show "$source_commit:$HELPERS/candidate-binding.json" > results/source-binding.json
+          python3 -I -X utf8 "$HELPERS/recover_registered_receipt.py" results/source-binding.json results/helper-receipt.json
       - name: Publish the exact recovered receipt
         id: receipt
         shell: bash
