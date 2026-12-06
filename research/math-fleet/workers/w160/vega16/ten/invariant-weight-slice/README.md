@@ -6,6 +6,8 @@ Let A be the adjacency matrix of the W160 graph with key 735071281600. In its he
 
 Both orientations of an edge contribute to the energy. The original graph and all inequalities are bound in the reader by SHA-256. This calculation concerns a three-dimensional set of real weights. It contributes no complete simplex to the nine-dimensional coverage count.
 
+Bispo, Mendonça, Mota and Parente announced the sparse-half bound for graphs homomorphic to vertex-deleted Vega graphs in the LAWCG 2024 annals, printed page 42. The W160 representative maps to all sixteen deletions of the 16-vertex Vega graph. The present argument supplies an independent finite certificate and an explicit optimizing weight on the section. [LAWCG annals](https://www.lawcg.mat.br/lawcg24/LAWCG2024-annals.pdf#page=42) · [Exact maps](https://github.com/tharunekam/math-work/blob/adcd9e87d76f287b093839658dd4398226f7122b/research/math-fleet/workers/w160/vega16/ten/literature/both-representatives.json)
+
 ## Geometry
 
 Backtracking over adjacency-preserving vertex permutations yields four automorphisms. Their orbits in vertex order are {0,1}, {2,3,4,5}, {6,7}, {8,9}. Set their common weights equal to a,b,c,d respectively. The mass equation is 2a+4b+2c+2d=1. The heavy inequalities give nine distinct homogeneous halfspaces. The section is bounded by its nonnegative coordinates and mass. A vertex must meet three inequalities whose restrictions to this affine hyperplane are independent. The reader solves all 84 triples by cofactors, checks every halfspace, and obtains the following six vertices in units of 1/40.
