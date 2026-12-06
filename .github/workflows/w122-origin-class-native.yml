@@ -1,0 +1,119 @@
+name: W122 stock kernel and full rational-origin proofs
+on:
+  push:
+    branches: [verify/w122-origin-class-native-20261206]
+    paths:
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/**'
+      - '.github/workflows/w122-origin-class-native.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w122/mo-511399/common-pell-triples/SplitShapeBinary.lean
+            /research/math-fleet/workers/w122/mo-511399/common-pell-triples/AllOriginsArithmetic.lean
+            /research/math-fleet/workers/w122/mo-511399/common-pell-triples/verify-all-origins-21840f.mjs
+            /research/math-fleet/workers/w122/mo-511399/common-pell-triples/all-origins-21840f.json
+            /research/math-fleet/workers/w122/mo-511399/common-pell-triples/verify-all-origins-rank-three.mjs
+            /research/math-fleet/workers/w122/mo-511399/common-pell-triples/all-origins-rank-three.json
+            /research/math-fleet/workers/w122/mo-511399/common-pell-triples/verify-all-origins-four-rank-two.mjs
+            /research/math-fleet/workers/w122/mo-511399/common-pell-triples/all-origins-four-rank-two.json
+            /research/math-fleet/workers/w122/mo-511399/common-pell-triples/origin-class-tools.mjs
+            /research/math-fleet/workers/w122/mo-511399/cremona-origins/common-origin-gcd.cjs
+            /research/math-fleet/workers/w122/mo-511399/cremona-origins/cremona-origin-census.cjs
+            /research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/archimedean_tools.mjs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned stock compiler and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(uname -m)" = arm64
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-arm64.tar.zst"
+          curl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -
+          zstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$PATH"
+          printf '%s\n' "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1 || (cd formal && lake exe cache get) >> results/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+      - name: Kernel check both arithmetic modules and record each axiom set
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import hashlib, json, pathlib, re, subprocess
+          root = pathlib.Path("work/research/math-fleet/workers/w122/mo-511399/common-pell-triples/")
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          modules = {
+              "SplitShapeBinary": ("SplitShapeBinary", [
+                  "squareHeightNorm", "fixedGapNorm", "evenIndexFactor", "evenIndexQuartic", "exceptionalTraceGap"]),
+              "AllOriginsArithmetic": ("W122.OriginChart", [
+                  "shifted_minimal_model", "quotient_divisor", "dual_preimage", "duplication_numerator",
+                  "division_quartic_difference", "complete_class_ordinates", "rank_three_ordinates"])}
+          receipt = {}
+          for module, (namespace, leaves) in modules.items():
+              raw = (root / (module + ".lean")).read_bytes()
+              source = raw.decode()
+              assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide)\b", source)
+              names = [namespace + "." + n for n in leaves]
+              target = pathlib.Path("formal", module + ".lean")
+              target.write_text(source + "\n" + "".join("#print axioms " + n + "\n" for n in names))
+              compile = subprocess.run(["lake", "env", "lean", target.name], cwd="formal",
+                                       text=True, capture_output=True, timeout=600)
+              output = compile.stdout + compile.stderr
+              pathlib.Path("results", module + ".log").write_text(output)
+              print(output, flush=True)
+              assert compile.returncode == 0
+              for name in names:
+                  assert "'" + name + "'" in output, name
+              for dependencies in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", output):
+                  assert {n.strip() for n in dependencies.split(",")} <= allowed
+              receipt[module] = {"sha256": hashlib.sha256(raw).hexdigest(), "theorems": names, "kernel_exit": 0}
+          pathlib.Path("results/origin-class-kernel.json").write_text(json.dumps(receipt, indent=2))
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: JohnCremona/ecdata
+          ref: 6fedd3ab463a70e52061ebc0b04832ad19fd2e01
+          path: ecdata
+          persist-credentials: false
+          sparse-checkout: allgens
+      - name: Reproduce all 25 complete rational-origin proofs
+        working-directory: work/research/math-fleet/workers/w122/mo-511399/common-pell-triples/
+        shell: bash
+        run: |
+          set -euo pipefail
+          node verify-all-origins-21840f.mjs
+          node verify-all-origins-four-rank-two.mjs
+          node verify-all-origins-rank-three.mjs "$GITHUB_WORKSPACE/ecdata"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w122-origin-class-kernel-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
