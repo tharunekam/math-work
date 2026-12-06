@@ -4,7 +4,7 @@ For each m in {396,399} and every integer c>m, these constructions give an exact
 
 Both hand arguments have received independent review. The complete finite verifiers have passed in JavaScript V8. Native Node execution of these two new entrypoints and Lean formalization are pending.
 
-The construction uses the paired-edge identifications and homogeneous templates credited to @ordinarybob. The canonical finite-to-infinite transfer is credited to @i-qedaudit. The earlier records retain the surrounding results of Stacey, Weidl and Ranđelović. [Earlier construction and attribution](https://github.com/tharunekam/math-work/blob/dddceac7bb8170c05f754a9296960d5850fcf647/research/math-fleet/workers/w842/paired/affine-grid/single-copy/README.md)
+The construction uses the paired-edge identifications and homogeneous templates credited to @ordinarybob. The canonical finite-to-infinite transfer is credited to @Air-crypto. The earlier records retain the surrounding results of Stacey, Weidl and Ranđelović. [Earlier construction and attribution](https://github.com/tharunekam/math-work/blob/dddceac7bb8170c05f754a9296960d5850fcf647/research/math-fleet/workers/w842/paired/affine-grid/single-copy/README.md)
 
 ## Cell construction and exact palette identity
 

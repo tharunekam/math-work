@@ -13,7 +13,7 @@ certificates and the exact final exported verifier have been executed and
 checked in controller JavaScript V8. Native Node execution of the supplied entrypoint and Lean formalization are pending.
 
 This continues the existing W842 paired-edge and homogeneous-template work.
-The paired-edge and homogeneous framework is credited to @ordinarybob, and the canonical finite-to-infinite transfer is credited to @i-qedaudit.
+The paired-edge and homogeneous framework is credited to @ordinarybob, and the canonical finite-to-infinite transfer is credited to @Air-crypto.
 
 ## Files and commands
 

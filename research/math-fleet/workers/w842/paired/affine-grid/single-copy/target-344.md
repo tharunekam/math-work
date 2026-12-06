@@ -6,7 +6,7 @@ The proof uses the existing one-copy affine construction, a sharper 28-anchor bo
 
 This adds 344 to the earlier 2,129 distinct research targets. The resulting list contains 2,130 targets. Together with the credited triangular families it covers every m from 3 through 346. The next uncovered target is 347.
 
-The paired-edge and homogeneous constructions retain the attribution to @ordinarybob. The canonical infinite-coloring transfer is due to @i-qedaudit, and the earlier eventual avoidance results are due to Stacey, Weidl and Randjelovic. [Previous completed construction](https://github.com/tharunekam/math-work/tree/29ffa2962c85a9ac30a154dc9610eee551f9107d/research/math-fleet/workers/w842/paired/affine-grid/direction-cycle)
+The paired-edge and homogeneous constructions retain the attribution to @ordinarybob. The canonical infinite-coloring transfer is due to @Air-crypto, and the earlier eventual avoidance results are due to Stacey, Weidl and Randjelovic. [Previous completed construction](https://github.com/tharunekam/math-work/tree/29ffa2962c85a9ac30a154dc9610eee551f9107d/research/math-fleet/workers/w842/paired/affine-grid/direction-cycle)
 
 ## The 28-anchor estimate
 

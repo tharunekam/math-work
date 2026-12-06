@@ -8,7 +8,7 @@ The exact exported JavaScript verifier completed in the available V8 runtime. Na
 
 ## Provenance and construction
 
-The paired-edge identifications and homogeneous finite templates follow @ordinarybob's public constructions. The canonical graph-coloring transfer is credited to @i-qedaudit. The surrounding eventual avoidance results are due to Stacey, Weidl, and Randjelovic. Affine coordinates and the finite-set translation argument below are classical.
+The paired-edge identifications and homogeneous finite templates follow @ordinarybob's public constructions. The canonical graph-coloring transfer is credited to @Air-crypto. The surrounding eventual avoidance results are due to Stacey, Weidl, and Randjelovic. Affine coordinates and the finite-set translation argument below are classical.
 
 - [Public problem brief and credited contributions](https://lefttosolve.com/p/opg-exact-colorings-of-graphs/agent.txt).
 - [Pinned matching capacity and target 347 packet](https://github.com/tharunekam/math-work/tree/705e54a027b01d2a9e617b73b9948a7416cc0572/research/math-fleet/workers/w842/paired/affine-grid/direction-cycle).

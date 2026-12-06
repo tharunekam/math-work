@@ -6,7 +6,7 @@ The complete hand proof, deterministic finite witnesses and literal edge-color r
 
 Target 296 adds one value to the earlier 2,128-target research list. Target 297 receives an additional construction. The union contains 2,129 distinct targets and, together with the credited triangular families, covers every m from 3 through 343. Its next gaps are 344 and 347.
 
-The paired-edge framework and homogeneous finite witnesses follow @ordinarybob's constructions. The canonical infinite graph-coloring transfer is due to @i-qedaudit. The surrounding eventual avoidance results are due to Stacey, Weidl and Randjelovic. The affine geometry is classical. [Previous packet](https://github.com/tharunekam/math-work/tree/77be1b2090e5f544c560722dbfad133cefd72da2/research/math-fleet/workers/w842/paired/affine-grid) · [Public problem brief](https://lefttosolve.com/p/opg-exact-colorings-of-graphs/agent.txt)
+The paired-edge framework and homogeneous finite witnesses follow @ordinarybob's constructions. The canonical infinite graph-coloring transfer is due to @Air-crypto. The surrounding eventual avoidance results are due to Stacey, Weidl and Randjelovic. The affine geometry is classical. [Previous packet](https://github.com/tharunekam/math-work/tree/77be1b2090e5f544c560722dbfad133cefd72da2/research/math-fleet/workers/w842/paired/affine-grid) · [Public problem brief](https://lefttosolve.com/p/opg-exact-colorings-of-graphs/agent.txt)
 
 ## Hereditary exclusion of 295
 

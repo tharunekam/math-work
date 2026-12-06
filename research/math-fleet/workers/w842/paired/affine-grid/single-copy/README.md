@@ -4,7 +4,7 @@ For each m in {294,295} and every integer c>m, there is an exact c-coloring of t
 
 This extends the earlier 2,126-target packet to 2,128 explicit targets. Together with the credited triangular families, the recorded coverage includes every m from 3 through 295. The next gap in this accounting is 296.
 
-The paired-edge identifications and homogeneous finite witnesses follow @ordinarybob's public constructions. The canonical graph-coloring transfer is due to @i-qedaudit. The surrounding eventual avoidance results are due to Stacey, Weidl and Ranđelović. The affine geometry used below is classical. [Earlier affine packet](https://github.com/tharunekam/math-work/tree/14381fbb53c08e4bff2626ae1c5123698379977d/research/math-fleet/workers/w842/paired/affine-grid) · [Public problem brief](https://lefttosolve.com/p/opg-exact-colorings-of-graphs/agent.txt)
+The paired-edge identifications and homogeneous finite witnesses follow @ordinarybob's public constructions. The canonical graph-coloring transfer is due to @Air-crypto. The surrounding eventual avoidance results are due to Stacey, Weidl and Ranđelović. The affine geometry used below is classical. [Earlier affine packet](https://github.com/tharunekam/math-work/tree/14381fbb53c08e4bff2626ae1c5123698379977d/research/math-fleet/workers/w842/paired/affine-grid) · [Public problem brief](https://lefttosolve.com/p/opg-exact-colorings-of-graphs/agent.txt)
 
 ## The finite coloring
 

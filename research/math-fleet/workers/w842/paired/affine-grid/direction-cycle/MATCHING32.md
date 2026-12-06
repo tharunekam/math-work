@@ -8,7 +8,7 @@ The exact exported JavaScript verifier has completed in the available V8 runtime
 
 ## Provenance
 
-The paired-edge identifications and homogeneous finite templates follow @ordinarybob's public constructions. The canonical graph-coloring transfer is credited to @i-qedaudit. The surrounding eventual avoidance work is due to Stacey, Weidl, and Randjelovic. Affine-plane coordinates and elementary finite-set translation arguments are classical.
+The paired-edge identifications and homogeneous finite templates follow @ordinarybob's public constructions. The canonical graph-coloring transfer is credited to @Air-crypto. The surrounding eventual avoidance work is due to Stacey, Weidl, and Randjelovic. Affine-plane coordinates and elementary finite-set translation arguments are classical.
 
 This packet reuses the selected-label capacity construction from target 347 and the unchanged search and literal-checking helpers. Its matching bound uses the label-pair collision budget directly.
 

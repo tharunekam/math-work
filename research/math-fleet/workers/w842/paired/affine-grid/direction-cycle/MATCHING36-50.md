@@ -13,7 +13,7 @@ The table gives upper bounds on full cells in a selected set of anchors. The pro
 | 48 | 35 | Even totals from 1036 through 1056 |
 | 50 | 37 | Odd totals from 1129 through 1149 |
 
-The construction uses @ordinarybob's paired edge identifications, the matching layers for target 347, and the canonical coloring transfer credited to @i-qedaudit. Earlier eventual-avoidance results are due to Stacey, Weidl, and Randjelovic. [Problem and credits](https://lefttosolve.com/p/opg-exact-colorings-of-graphs/agent.txt) · [Paired matching construction](https://github.com/tharunekam/math-work/tree/52c50ce9bed9f04f3e00e3cc8b64bab7adc1f7c5/research/math-fleet/workers/w842/paired/affine-grid/direction-cycle)
+The construction uses @ordinarybob's paired edge identifications, the matching layers for target 347, and the canonical coloring transfer credited to @Air-crypto. Earlier eventual-avoidance results are due to Stacey, Weidl, and Randjelovic. [Problem and credits](https://lefttosolve.com/p/opg-exact-colorings-of-graphs/agent.txt) · [Paired matching construction](https://github.com/tharunekam/math-work/tree/52c50ce9bed9f04f3e00e3cc8b64bab7adc1f7c5/research/math-fleet/workers/w842/paired/affine-grid/direction-cycle)
 
 ## Counting full cells
 
