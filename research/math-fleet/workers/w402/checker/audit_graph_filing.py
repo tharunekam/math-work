@@ -1,6 +1,7 @@
 """Check graph publication priority and retire idle superseded runs with exact-source guards."""
 import argparse
 import base64
+import hashlib
 from datetime import datetime, timezone
 import json
 import os
@@ -70,6 +71,33 @@ def main(spec, directory):
     if result["canonical"][plan["parent"]["path"]]["blob"] != plan["parent"]["sha"]:
         raise ValueError("canonical theorem prerequisite changed")
     paths=[f["path"] for f in plan["files"]]
+    if "signed_intake" in plan:
+        intake = plan["signed_intake"]
+        url = "contents/verification/oma-publication/ready.json?ref=" + intake["commit"]
+        registered = api(repo, url)[1]
+        ready = json.loads(base64.b64decode(registered["content"]))
+        if intake["ordered"] not in ready["paired_submissions"]:
+            raise ValueError("the verified pair is absent from its signed intake")
+        preserved = {}
+        for path in intake["ordered"]:
+            row = next(item for item in ready["files"] if item["path"] == path)
+            expected = next(f for f in plan["files"] if f["path"] == path)
+            if row["blob"] != expected["blob"] or row["sha256"] != expected["sha256"]:
+                raise ValueError("signed intake disagrees with checked worker file: " + path)
+            receipt = api(repo, "contents/" + row["receipt"] + "?ref=" + intake["commit"])[1]
+            raw = base64.b64decode(receipt["content"])
+            verdict = json.loads(raw)
+            if (hashlib.sha256(raw).hexdigest() != row["receipt_sha256"] or verdict["ok"] is not True
+                    or verdict["file"] != path or verdict["verdict"] != "accepted" or verdict["errors"]):
+                raise ValueError("changed genuine clean checker receipt: " + path)
+            preserved[path] = {"git_blob":row["blob"], "sha256":row["sha256"],
+                               "receipt_sha256":row["receipt_sha256"], "job":row["checker_job"]}
+        result["signed_intake"] = {"commit":intake["commit"], "files":preserved}
+    queue_query = urllib.parse.urlencode({"view":"earliest","paths":",".join(paths)})
+    _, queue = request("https://www.lefttosolve.com/api/queue?"+queue_query)
+    if not isinstance(queue.get("earliest"),dict):
+        raise ValueError("invalid original signed-queue response")
+    result["signed_queue"] = queue
     query = urllib.parse.urlencode({"view":"earliest","paths":",".join(paths),"by":"tharunekam"})
     _, order = request("https://www.lefttosolve.com/api/pending?"+query)
     if not isinstance(order.get("earliest"), dict):
