@@ -17,6 +17,8 @@ target_root = "OeisA247824.conjecture_2.R2.H2.R1.H1"
 slope_pair = os.environ.get("W854_SLOPE_PAIR") == "1"
 targets = (["reductions/" + target_root + ".R2.lean", "proofs/" + target_root + ".R2.H1.lean"]
            if slope_pair else ["proofs/" + target_root + ".lean"])
+if slope_pair and os.environ.get("W854_LARGE_PAIR") == "1":
+    targets = ["proofs/" + target_root + ".R2.H2.lean"]
 environment = dict(os.environ)
 environment.setdefault("OMA_FC", (workspace / "formal").as_posix())
 checker_shell = environment.get("WORKER_BASH", "bash")

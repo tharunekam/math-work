@@ -1,4 +1,4 @@
-name: Stock-check the two exact slope pairs and the 16-17 prime trajectories
+name: Stock-check the remaining A247824 forward trajectories for slopes 18 and 19
 on:
   push:
     branches: [research/math-fleet/w854]
@@ -8,6 +8,7 @@ on:
       - research/math-fleet/workers/w854/rank/slope-pairs/proofs/**
 permissions:
   contents: write
+  actions: write
 jobs:
   check:
     runs-on: windows-2025
@@ -16,10 +17,25 @@ jobs:
       PYTHONUTF8: "1"
       WORKER: research/math-fleet/workers/w854
       W854_SLOPE_PAIR: "1"
-      BASE: 95b48576e02115942a4a824234977f27ad707ead
+      W854_LARGE_PAIR: "1"
+      BASE: 55696c077d65aa4c97e9077641eb4ef2299e8b4d
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
     steps:
+      - name: Retire any queued replay of the already accepted smaller child
+        shell: bash
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,subprocess
+          e="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/47693995106"
+          r=json.loads(subprocess.check_output(["gh","api",e]))
+          if (r["head_sha"]=="05c32c2fa82b775f14b870d05db8f82b12bb323e" and r["head_branch"]=="research/math-fleet/w854"
+              and r["path"]==".github/workflows/w854-slope-pair-stock.yml" and r["status"]=="queued"):
+              subprocess.run(["gh","api","--method","POST",e+"/cancel"],check=False)
+          PY
       - name: Preserve original Git line endings
         shell: pwsh
         run: git config --global core.autocrlf false
@@ -57,23 +73,27 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results canonical/proofs
-          node "work/$WORKER/rank/slope-pairs/assemble.cjs"
+          (
+            cd work
+            git fetch --no-tags --depth=1 origin a2fb49483b8c8f0af47dea80543a7c4aa3a288cb a33936b4333950a6dec8dd9bc82d524632f58ee5
+            node "$WORKER/rank/slope-pairs/assemble-large.cjs"
+          )
           t=OeisA247824.conjecture_2.R2.H2.R1.H1.R2
           red="reductions/$t.lean"
-          child="proofs/$t.H1.lean"
+          child="proofs/$t.H2.lean"
           test "$(git -C canonical rev-parse HEAD)" = "$BASE"
           test "$(git hash-object canonical/reductions/OeisA247824.conjecture_2.R2.H2.R1.lean)" = 3587af24ceed961c4b95d19f214bbf089f3fa1bb
           cp "work/$WORKER/rank/slope-pairs/$red" "canonical/$red"
           cp "work/$WORKER/rank/slope-pairs/$child" "canonical/$child"
           test "$(git hash-object "canonical/$red")" = ac1d08fd85aae888c3d94b7dd2608802e407f0dc
-          test "$(git hash-object "canonical/$child")" = 084f907c86b9c9457897b1eed9f4c2e2430018ed
+          test "$(git hash-object "canonical/$child")" = a8e238ad3894e6b084fdb61bf00afb860a99a461
           cd canonical
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add --sparse -- "$red" "$child"
           test "$(git diff --cached --name-only | wc -l)" -eq 2
           git diff --cached --check
-          git commit -qm 'Check the split for slopes 16–19 and exact proof of slopes 16 and 17'
+          git commit -qm 'Check the enrolled split and the exact proof for slopes 18 and 19'
           git rev-parse HEAD > ../results/clean-commit.txt
           git cat-file commit HEAD > ../results/clean.commit
           python3 -X utf8 tools/lint.py "$red" data/catalog.json | tee ../results/reduction-lint.json
