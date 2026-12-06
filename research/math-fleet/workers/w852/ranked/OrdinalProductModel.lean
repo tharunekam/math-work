@@ -58,7 +58,7 @@ noncomputable def timesOmega {α : Ordinal.{0}} (P : OrdinalModel α) : OrdinalM
     let f (p : ℕ × α.ToType) := (col p.1, (row p.1 p.2).val)
     have inj : Function.Injective f := by
       rintro ⟨i,x⟩ ⟨j,y⟩ eq
-      have ij := cm.injective (congrArg Prod.fst eq)
+      have ij : i = j := cm.injective (congrArg Prod.fst eq)
       subst j
       exact Prod.ext rfl ((row i).injective (Subtype.ext (congrArg Prod.snd eq)))
     let intoS : blockOrder α ↪r (fun x y : S => x < y) :=

@@ -23,7 +23,7 @@ def pack : (n : ℕ) → (shape n).Point ≃ board n
       invFun := fun x => ⟨x.1, (pack n).symm x.2⟩
       left_inv := by
         rintro ⟨i,x⟩
-        change (Sigma.mk i ((pack n).symm (pack n x))) = _
+        change (⟨i, (pack n).symm (pack n x)⟩ : (shape (n+1)).Point) = _
         rw [Equiv.symm_apply_apply]
       right_inv := by
         rintro ⟨i,x⟩
@@ -63,13 +63,14 @@ instance boardWellOrder (n : ℕ) : IsWellOrder (board n) (order n) := by
   induction n with
   | zero => exact inferInstanceAs (IsWellOrder ℕ (· < ·))
   | succ n ih =>
-    letI : IsWellOrder (board n) (order n) := ih
+    let : IsWellOrder (board n) (order n) := ih
     exact inferInstanceAs (IsWellOrder (ℕ × board n) (Prod.Lex (fun a b : ℕ => a < b) (order n)))
 
 theorem order_type (n : ℕ) : Ordinal.type (order n) = ω ^ (n+1) := by
   induction n with
   | zero =>
-    simpa only [pow_one] using (Ordinal.type_nat_lt : Ordinal.type (fun a b : ℕ => a < b) = ω)
+    change Ordinal.type (fun a b : ℕ => a < b) = ω ^ (1 : ℕ)
+    rw [pow_one, Ordinal.type_nat_lt]
   | succ n ih =>
     change Ordinal.type (Prod.Lex (fun a b : ℕ => a < b) (order n)) = _
     rw [Ordinal.type_prod_lex, Ordinal.type_nat_lt, ih, pow_succ _ (n+1)]
@@ -92,7 +93,7 @@ theorem full_copy (n : ℕ) (S : Set (board n)) (big : large n S) :
     let f (p : ℕ × board n) := (col p.1, row p.1 p.2)
     have inj : Function.Injective f := by
       rintro ⟨i,x⟩ ⟨j,y⟩ eq
-      have ij := cm.injective (congrArg Prod.fst eq)
+      have ij : i = j := cm.injective (congrArg Prod.fst eq)
       subst j
       exact Prod.ext rfl ((row i).injective (congrArg Prod.snd eq))
     let e : order (n+1) ↪r order (n+1) :=
