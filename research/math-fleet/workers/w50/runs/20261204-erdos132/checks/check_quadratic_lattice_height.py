@@ -23,6 +23,9 @@ if __name__ == "__main__":
         "finite/ImaginaryQuadraticPowers",
         "finite/RationalNormFrame",
         "incidence/QuadraticLatticeHeight",
-        "incidence/RationalQuadraticHeight"
+        "incidence/RationalQuadraticHeight",
+        "finite/PlanarGram",
+        "incidence/IntrinsicGramAnchors",
+        "incidence/IntrinsicPolynomialHeight"
     ]
     sys.exit(checker.main(Path(sys.argv[1]), Path(sys.argv[2])))
