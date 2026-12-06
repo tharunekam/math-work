@@ -1,0 +1,73 @@
+name: Check the sharp rare-distance bound for noncommensurate positive binary Gram shapes
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths: [.github/workflows/w50-affine-rare-half.yml]
+permissions:
+  contents: read
+concurrency:
+  group: w50-affine-rare-half
+  cancel-in-progress: true
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Read exact direction and rigidity sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: dfe8303f007a596137821dab3535bf01a4cfb6d7
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Read the parent physical geometry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bd2114a9527b27e4a950710d2a00e04ae5a3691a
+          path: fleet
+          sparse-checkout: research/math-fleet/workers/w50
+          persist-credentials: false
+      - name: Read the upstream statement byte for byte
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 59d40954bce334e5dab6607ac79ec70648461fb2
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+          persist-credentials: false
+      - name: Read the pinned theorem-proving project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned kernel and canonical Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | shasum -a 256 -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get Mathlib
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Verify the transitive proof and exact standard axioms
+        working-directory: formal
+        run: lake env python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_affine_rare_half.py"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: affine-rare-half-kernel
+          path: results/
+          if-no-files-found: warn
