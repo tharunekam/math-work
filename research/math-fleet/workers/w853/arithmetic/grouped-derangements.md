@@ -1,0 +1,11 @@
+# Bounds from conditional derangement counts
+
+Partition off-diagonal permutations by the images of a fixed list of rows. Once these images are chosen, write m for the number of remaining rows and a for the number of original diagonal pairs still available. The exact number of legal extensions is the rook inclusion-exclusion sum of (-1)^j binom(a,j)(m-j)! over j=0,...,a. Substituting each available nondiagonal edge gives its exact occurrence count by the same formula with one more row and column removed. Summing by distance gives counts c_d within each class, whose size is M. Their sum is nM.
+
+The sum of the positive band products in a class is at least M times the product of f(d) raised to c_d/M. If weights 1 through w-1 have been placed, assigning w through n-1 in opposite order to the outstanding c_d minimizes this lower bound. The assignment can be minimized independently in each class. The sum of these lower bounds applies to every common completion.
+
+The implementation uses floor(1024 log2 k), obtained by counting bits of k^1024. The 1024 mantissas in its exponential table are certified by integer powers. Its optional faster Boolean test rounds contributions down in units of the threshold divided by 2^30. All integer accumulations in the fast test must be below 2^52. A cut requires a strict inequality. The exact lower bound and the boolean test were compared to 440 full exact permanents and 440 partial assignments in dimensions 4 through 11.
+
+## Reflected cofactor recurrence
+
+For a symmetric distance profile let D(S) be the permanent of the first |S| rows on columns S, and let rev reverse the column indices. With h=floor(n/2), the permanent for even n is the sum, over |S|=h, of D(S)D(rev(S^c)). For odd n, sum also over the column selected by the middle row, remove it from the complement, and multiply by its band weight. The two blocks in either formula are interchanged by reversal. Consequently the reverse-DP weight at each middle-layer state is twice the derivative coming from its first occurrence. Differentiating the middle-row factor separately in odd dimensions gives every band derivative including the derivative in the zero diagonal. Euler's homogeneous-polynomial identity is checked on every call.
