@@ -1,0 +1,5 @@
+# Research checker repair (not an official root verdict)
+
+Run 47669561595, job 146145263019, failed at Lean compilation (compiler rc 1). Source SHA256 84b6a94601c751c180e6553c8fcb2f3120ddc63131c2bfe22a726802c9263746. The exact displayed receipt and all displayed JSON diagnostic lines are archived alongside this note; original artifact 16010372226, SHA256 a3db5b481ceef275c8f3f4cfdba6c54fc0fa880cbfc458b55bcf6742705f21f4. Two error diagnostics concern the same cancellation step (unknown identifier and consequent unsolved goal); one warning concerns unnecessary sequence focus.
+
+Repair: replace cancellation by contradiction using the already-used standard lemma mul_lt_mul_of_pos_left; if S<2E, positivity of nG gives nG*S<nG*(2E), contradicting h₂. Replace unnecessary sequence focus by the compiler-suggested semicolon. No other proof terms, declarations, pinned dependencies, checker script or workflow changed. Old digest verified against original manifest before replacing it. New candidate SHA256 8e2d8910e8662c06afb4a388ee3c1df0a2e17e11244aee0f24d5200f9015a28a; 486 declarations, not yet checked. Clean 468 baseline remains authoritative. No independent human review.

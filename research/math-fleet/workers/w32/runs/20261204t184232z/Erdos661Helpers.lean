@@ -8311,7 +8311,9 @@ theorem partial_cover_wedge_lower (E S n G : ℝ)
       _ ≤ E*E := mul_le_mul_of_nonneg_right hsize hE
   have h₂ : (n*G)*(2*E) ≤ (n*G)*S :=
     h₁.trans (by simpa only [pow_two] using hCS)
-  have h₃ := (mul_le_mul_left₀ (mul_pos hn hG)).mp h₂
+  have h₃ : 2*E ≤ S := by
+    by_contra! hbad
+    exact (not_lt_of_ge h₂) (mul_lt_mul_of_pos_left hbad (mul_pos hn hG))
   linarith
 
 /-- Scaling the incomplete cover bound into the cubic-density form. -/
@@ -8350,7 +8352,7 @@ theorem factored_block_local_sum {ι : Type*} [DecidableEq ι]
         intro q _
         by_cases he : q = p
         · subst q
-          simp <;> ring
+          simp; ring
         · have he' : p ≠ q := Ne.symm he
           simp [he, he']
       _ = _ := by
