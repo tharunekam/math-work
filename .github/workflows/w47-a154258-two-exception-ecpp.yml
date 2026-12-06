@@ -1,0 +1,41 @@
+name: W47 exact exceptional-period primality certificates
+on:
+  push:
+    branches: ['research/verification/w47-a154258-two-exception-ecpp-20261206']
+    paths:
+      - '.github/workflows/w47-a154258-two-exception-ecpp.yml'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods/primecert/candidates.json'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods/primecert/verify.py'
+permissions:
+  contents: write
+jobs:
+  certificates:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Install PARI GP
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          command -v gp || brew install pari
+          gp --version
+      - name: Generate and verify all pinned prime certificates
+        run: python3 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods/primecert/verify.py'
+      - name: Preserve verified certificates on the dedicated branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods/primecert/received'
+          if ! git diff --cached --quiet; then
+            git commit -m 'A154258 preserve independently reloaded PARI certificates for 13 residual candidates'
+            git push origin 'HEAD:refs/heads/research/verification/w47-a154258-two-exception-ecpp-20261206'
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w47-a154258-two-exception-ecpp
+          path: 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/consecutive-periods/primecert/received'
+          if-no-files-found: warn
