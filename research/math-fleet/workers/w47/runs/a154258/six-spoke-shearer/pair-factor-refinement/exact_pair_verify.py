@@ -1,4 +1,4 @@
-"""Verify all ten exact primitive Lucas pair quotient factorizations.
+"""Verify all twelve exact primitive Lucas pair quotient factorizations.
 No probable-prime predicates; only integer arithmetic.
 """
 from math import gcd,isqrt,prod
