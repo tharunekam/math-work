@@ -1,0 +1,46 @@
+{
+  "cutoff": 109,
+  "interval": [
+    109,
+    112
+  ],
+  "value": 311,
+  "theorem": "Fleet687.Exact109.exact_on_interval",
+  "scope": "An exact finite interval for the canonical Erdos687.Y function. The asymptotic registered problem still requires proof.",
+  "source_commit": "58868acd233679fdb5a7124eed279bcdd90e6ef9",
+  "canonical_base": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker_command": "lake env python3 -I \"$src/check.py\" \"$generated\" \"$RUNNER_TEMP/objects\" \"$report\" \"$report/contract.json\"",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "run": 47622105451,
+  "job": 145995280414,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47622105451",
+  "conclusion": "success",
+  "completed_by": "2026-12-06T11:09:51Z",
+  "artifact": {
+    "id": 15984497312,
+    "name": "exact-shared-109-58868acd233679fdb5a7124eed279bcdd90e6ef9-1",
+    "bytes": 3634774,
+    "digest": "sha256:75af2c6d8e9d4ecc85b6f9b3c5725d1203448b9aade2272b0f4f39daa5e20380"
+  },
+  "original_log_sha256": "273716d13a1c0be0144addd7bb4194ff80ea68824112d375cde1ec5ce466a0b1",
+  "zero_exit_module_count": 885,
+  "distinct_axiom_reports": 462,
+  "axiom_histogram": {
+    "propext": 2,
+    "propext, Quot.sound": 456,
+    "propext, Classical.choice, Quot.sound": 4
+  },
+  "witness_blob": "381095bc742cbe8f85a920e0fa97e16aa8dd6bc6",
+  "exporter_blob": "41daa22376650dfff1e0843699a96f13542084a3",
+  "exporter_interval_definition": [
+    "    end = next(p for p in range(cutoff + 1, 2 * cutoff + 1)",
+    "               if all(p % q != 0 for q in range(2, p))) - 1",
+    "    adapter = f\"\"\"import FormalConjectures.ErdosProblems.«687»"
+  ],
+  "original_exact_theorem": [
+    "theorem exact_on_interval {{x : ℕ}} (lo : {cutoff} ≤ x) (hi : x ≤ {end}) :",
+    "    Erdos687.Y x = {previous} := by"
+  ],
+  "record_format": "Original unedited Actions job stdout, generated module return statuses and distinct theorem axiom reports."
+}
