@@ -217,10 +217,31 @@ def check(workspace):
     raise SystemExit(0 if accepted else 1)
 
 
+def windows_receipt(workspace):
+    results = workspace / "results"
+    canonical = workspace / "canonical"
+    prepared = json.loads((results / "prepared.json").read_text(encoding="utf-8"))
+    if git(canonical, "rev-parse", "HEAD") != prepared["candidate_commit"]:
+        raise ValueError("Windows checker ran outside the exact one-file commit")
+    status = int((results / "stock.exit").read_text().strip())
+    path = results / "verdict.json"
+    verdict = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {
+        "verdict": "fault", "reason": "original checker did not emit a verdict"}
+    write_json(results / "outcomes.json", [{
+        "file": prepared["target"], "exit": status, "verdict": verdict,
+        "command": ["bash", "tools/check.sh", prepared["target"], path.as_posix()],
+        "cwd": canonical.as_posix(), "env": {"OMA_FC": (workspace / "formal").as_posix()},
+        "path_binding": "W100 checked Git Bash builtin pwd -W",
+        "checker": "unchanged canonical tools/check.sh", "platform": "Windows",
+    }])
+    print(json.dumps(verdict, ensure_ascii=False), flush=True)
+    raise SystemExit(0 if status == 0 and verdict.get("verdict") == "accepted" else 1)
+
+
 def save(workspace):
     results = workspace / "results"
     files = {
-        path.name: path.read_text()
+        path.name: path.read_text(encoding="utf-8-sig")
         for path in results.iterdir()
         if path.is_file() and path.name != "cache.log"
     }
@@ -228,6 +249,8 @@ def save(workspace):
     receipt = {
         "verified_at": datetime.now(timezone.utc).isoformat(),
         "worker_commit": os.environ["GITHUB_SHA"], "mode": mode,
+        "platform": os.environ.get("RUNNER_OS"),
+        "checker": "tools/check.sh" if os.environ.get("RUNNER_OS") == "Windows" else "tools/batch_check.sh",
         "base": os.environ["BASE"], "formal_conjectures": os.environ["FCPIN"],
         "mathlib": os.environ["MATHPIN"], "target": os.environ["PROOF"],
         "workflow_run": os.environ["GITHUB_RUN_ID"],
@@ -239,7 +262,7 @@ def save(workspace):
     endpoint = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/" + path
     body = {
         "branch": "research/math-fleet/w406",
-        "message": "Erdos1052: preserve official bounded " + mode + " checker evidence",
+        "message": "Erdos1052: preserve " + receipt["checker"] + " " + mode + " checker evidence",
         "content": base64.b64encode(data).decode(),
     }
     for attempt in range(4):
@@ -265,4 +288,4 @@ def save(workspace):
 
 if __name__ == "__main__":
     action, workspace = sys.argv[1:]
-    {"stage": stage, "check": check, "save": save}[action](Path(workspace).resolve())
+    {"stage": stage, "check": check, "save": save, "windows-receipt": windows_receipt}[action](Path(workspace).resolve())
