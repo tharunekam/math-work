@@ -121,7 +121,7 @@ function replay(endpoint, rows, first, after) {
   return result;
 }
 
-export { lowerBound, prepare };
+export { lowerBound, prepare, rankSlice, weighted };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const arrays = JSON.parse(readFileSync(new URL('./checkpoints.json', import.meta.url), 'utf8'));
