@@ -1,4 +1,4 @@
-name: W403 separated-support catalog reduction
+name: W403 strongest adjacent-support catalog reduction
 on:
   push:
     branches: [research/math-fleet/w403]
@@ -6,18 +6,30 @@ on:
       - '.github/workflows/w403-separated-catalog.yml'
       - 'research/math-fleet/workers/w403/adjacent-moments/run-separation/*.lean'
       - 'research/math-fleet/workers/w403/adjacent-moments/leading-term/LeadingMoment.lean'
-      - 'research/math-fleet/workers/w403/adjacent-moments/registered-reduction/**'
+      - 'research/math-fleet/workers/w403/adjacent-moments/run-separation-refinement/WeakRuns.lean'
+      - 'research/math-fleet/workers/w403/adjacent-moments/prefix-cardinality/PrefixBudget.lean'
+      - 'research/math-fleet/workers/w403/adjacent-moments/registered-reduction-budget/reductions/*.lean'
+      - 'research/math-fleet/workers/w403/adjacent-moments/registered-reduction-budget/package.json'
 permissions:
   contents: read
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: macos-15
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 100
     env:
       PACK: research/math-fleet/workers/w403/adjacent-moments
       TARGET: reductions/oeis-a359795.R1.H2.R3.H1.R1.lean
     steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
       - name: Read the exact worker revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -42,6 +54,7 @@ jobs:
             /data/extra2.json
             /data/extra3.json.gz
             /data/placeholders.json
+            /statements/oeis-a359795.lean
             /reductions/oeis-a359795.R1.lean
             /reductions/oeis-a359795.R1.H2.R3.lean
       - name: Read the pinned formal-conjectures checkout
@@ -56,12 +69,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results
-          python3 -I - <<'PY'
+          python3 -X utf8 -I - <<'PY'
           import hashlib, json, os, pathlib, subprocess
           pack = pathlib.Path("work") / os.environ["PACK"]
           canonical = pathlib.Path("canonical")
           target = os.environ["TARGET"]
-          manifest = json.loads((pack / "registered-reduction/package.json").read_text())
+          manifest = json.loads((pack / "registered-reduction-budget/package.json").read_text())
           entries = manifest["dependencies"] + [manifest["module"], manifest["candidate"]]
           for item in entries:
               data = (pack / item["path"]).read_bytes()
@@ -69,6 +82,12 @@ jobs:
               assert hashlib.sha256(data).hexdigest() == item["sha256"], item["path"]
               blob = subprocess.check_output(["git", "hash-object", str(pack / item["path"])], text=True).strip()
               assert blob == item["blob"], item["path"]
+          for entry in manifest["canonical_ancestors"]:
+              ancestor = (canonical / entry["path"]).read_bytes()
+              assert len(ancestor) == entry["bytes"], entry["path"]
+              assert hashlib.sha256(ancestor).hexdigest() == entry["sha256"], entry["path"]
+              header = b"blob " + str(len(ancestor)).encode() + b"\0"
+              assert hashlib.sha1(header + ancestor).hexdigest() == entry["blob"], entry["path"]
           parent = canonical / "reductions/oeis-a359795.R1.H2.R3.lean"
           actual_parent = subprocess.check_output(["git", "hash-object", str(parent)], text=True).strip()
           assert actual_parent == "f2f8423eb3aff616520f690661f1fadb44c21c0d", actual_parent
@@ -87,68 +106,94 @@ jobs:
               for name in ("tools/lint.py", "tools/check.sh", "tools/oma_audit.lean")
           }
           pathlib.Path("results/pins.json").write_text(json.dumps(pins, indent=2) + "\n")
-          check = subprocess.run(["python3", "-I", "tools/lint.py", target, "data/catalog.json"],
+          check = subprocess.run(["python3", "-X", "utf8", "-I", "tools/lint.py", target, "data/catalog.json"],
                                  cwd=canonical, capture_output=True, text=True)
           pathlib.Path("results/preflight.json").write_text(check.stdout)
           print(check.stdout)
           print(check.stderr)
           assert check.returncode == 0, check.returncode
           PY
-      - name: Restore the pinned compiler and Mathlib
-        shell: bash
+      - name: Install the previously verified native Windows compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Install the catalog Mathlib cache
         run: |
           set -euo pipefail
-          test "$(uname -m)" = arm64
-          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
-          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          tarball="$RUNNER_TEMP/lean-arm64.tar.zst"
-          curl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"
-          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -
-          zstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"
-          rm "$tarball"
-          if ! command -v timeout >/dev/null && ! command -v gtimeout >/dev/null; then
-            HOMEBREW_NO_AUTO_UPDATE=1 brew install coreutils
-          fi
-          gnu_path="$(brew --prefix coreutils)/libexec/gnubin"
-          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$gnu_path:$PATH"
-          command -v timeout
-          printf '%s\n' "$gnu_path" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
-          (cd formal && lean --version) | tee results/lean-version.txt
-          python3 -I - <<'PY'
-          from pathlib import Path
-          assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in Path("results/lean-version.txt").read_text()
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-          (cd formal && lake exe cache get) > results/cache.log 2>&1 || (cd formal && lake exe cache get) >> results/cache.log 2>&1
-          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > results/packages.tsv
-          while IFS=$'\t' read -r name rev; do
-            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
-          done < results/packages.tsv
-      - name: Compile every dependency and the complete Finset bridge
+      - name: Compile the exact finite-support modules and both stronger bridges
         id: modules
         continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
-          root=$PWD
-          cp "work/$PACK/leading-term/LeadingMoment.lean" formal/
+          packet="work/$PACK"
+          cp "$packet/leading-term/LeadingMoment.lean" formal/
           for module in RunMasks RangeMasks MaskSupport TwoExtraBits RunLeading SeparatedTheorem CatalogRuns; do
-            cp "work/$PACK/run-separation/$module.lean" formal/
+            cp "$packet/run-separation/$module.lean" formal/
           done
+          cp "$packet/run-separation-refinement/WeakRuns.lean" formal/
+          cp "$packet/prefix-cardinality/PrefixBudget.lean" formal/
           cd formal
-          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD:${LEAN_PATH:-}"; for module in LeadingMoment RunMasks RangeMasks MaskSupport TwoExtraBits RunLeading SeparatedTheorem CatalogRuns; do printf "Checking %s\n" "$module"; lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$module.olean" "$module.lean"; done' 2>&1 | tee "$root/results/modules.log"
+          mkdir -p .lake/build/lib/lean
+          status=0
+          for module in LeadingMoment RunMasks RangeMasks MaskSupport TwoExtraBits RunLeading SeparatedTheorem CatalogRuns WeakRuns PrefixBudget; do
+            printf 'Checking %s\n' "$module"
+            if lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o ".lake/build/lib/lean/$module.olean" "$module.lean" > "../results/module-$module.log" 2>&1; then
+              printf '%s\n' "$module passed"
+            else
+              status=1
+              printf '%s\n' "$module failed"
+            fi
+            cat "../results/module-$module.log"
+          done
+          exit "$status"
       - name: Run the unmodified official checker on the single source-only reduction
         id: stock
         continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
-          root=$PWD
+          export PATH="/usr/bin:$PATH"
+          python3() { command python3 -X utf8 "$@"; }
+          pwd() { builtin pwd -W "$@"; }
+          export -f python3 pwd
+          root="$(pwd)"
           export OMA_FC="$root/formal"
           cd canonical
           set +e
-          bash tools/check.sh "$TARGET" "$root/results/verdict.json" > "$root/results/check.log" 2>&1
+          bash tools/check.sh "$TARGET" ../results/verdict.json > ../results/check.log 2>&1
           rc=$?
           set -e
           printf '%s\n' "$rc" > "$root/results/check.exit"
@@ -161,13 +206,14 @@ jobs:
             cat "$root/results/check.log"
             cp "$TARGET" "$root/formal/CatalogRunsReduction.lean"
             (cd "$root/formal" && timeout 1800 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false CatalogRunsReduction.lean) > "$root/results/direct-diagnostics.log" 2>&1 || true
+            sed -n '1,240p' "$root/results/direct-diagnostics.log"
           fi
           test "$rc" -eq 0
       - name: Record public priority and ownership responses
         if: steps.stock.outcome == 'success'
         shell: bash
         run: |
-          python3 -I - <<'PY'
+          python3 -X utf8 -I - <<'PY'
           import datetime, json, pathlib, urllib.parse, urllib.request
           problem = "oeis-a359795.R1.H2.R3.H1"
           paths = ",".join([
@@ -205,18 +251,20 @@ jobs:
           MODULE_OUTCOME: ${{ steps.modules.outcome }}
           STOCK_OUTCOME: ${{ steps.stock.outcome }}
         run: |
-          python3 -I - <<'PY'
+          python3 -X utf8 -I - <<'PY'
           import json, os, pathlib
           assert os.environ["MODULE_OUTCOME"] == "success", os.environ["MODULE_OUTCOME"]
           assert os.environ["STOCK_OUTCOME"] == "success", os.environ["STOCK_OUTCOME"]
           verdict = json.loads(pathlib.Path("results/verdict.json").read_text())
           assert verdict["file"] == os.environ["TARGET"] and verdict["ok"], verdict
-          assert verdict["verdict"] == "accepted", verdict
+          assert verdict["verdict"] == "accepted" and verdict["type"] == "reduction", verdict
+          assert verdict["target"] == "OMA.R_oeis_a359795_R1_H2_R3.H1", verdict
+          assert verdict["theorem"] == "OMA.R_oeis_a359795_R1_H2_R3_H1_R1.main", verdict
           assert verdict["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", verdict
           PY
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w403-separated-catalog-${{ github.sha }}-${{ github.run_attempt }}
+          name: w403-strongest-prefix-catalog-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           retention-days: 14
