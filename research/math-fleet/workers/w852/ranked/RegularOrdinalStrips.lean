@@ -1,14 +1,14 @@
 import RegularStrip
 import OrdinalCopyTransport
 
-/-! Full order-type independent sets in finitely many blocks of an infinite regular cardinal. -/
+/-! Full order-type independent sets in finitely many blocks of any infinite cardinal. -/
 
 namespace OrdinalRay
 
 open Cardinal Ordinal SimpleGraph
 open scoped Cardinal
 
-theorem regular_column_copy (c : Cardinal.{0}) (hc : c.IsRegular) (k : ℕ)
+theorem cardinal_column_copy (c : Cardinal.{0}) (hc : ℵ₀ ≤ c) (k : ℕ)
     (G : SimpleGraph (Fin k × c.ord.ToType)) (hr : ¬ HasRay G) :
     ∃ S : Set (Fin k × c.ord.ToType), G.IsIndepSet S ∧
       ∃ f : Prod.Lex (fun a b : Fin k => a < b) (fun x y : c.ord.ToType => x < y) ↪r
@@ -17,11 +17,11 @@ theorem regular_column_copy (c : Cardinal.{0}) (hc : c.IsRegular) (k : ℕ)
   classical
   let K := c.ord.ToType
   have hK : #K = c := by simp [K]
-  obtain ⟨level, inj, apart⟩ := independent_levels_regular k G hr c hc hK.ge
+  obtain ⟨level, inj, apart⟩ := independent_levels_cardinal k G hr c hc hK.ge
   have fit : #(Fin k × K) ≤ #K := by
     rw [Cardinal.mk_prod, hK]
-    apply Cardinal.mul_le_of_le hc.aleph0_le _ le_rfl
-    exact (Cardinal.lt_aleph0_of_finite (Fin k)).le.trans hc.aleph0_le
+    apply Cardinal.mul_le_of_le hc _ le_rfl
+    exact (Cardinal.lt_aleph0_of_finite (Fin k)).le.trans hc
   obtain ⟨slot⟩ := (Cardinal.le_def _ _).mp fit
   let pick (x : Fin k × K) : Fin k × K := (x.1, level (slot x))
   let S := Set.range pick
@@ -63,15 +63,29 @@ theorem regular_column_copy (c : Cardinal.{0}) (hc : c.IsRegular) (k : ℕ)
         · simp [eq] }
   exact ⟨S, independent, e, fun x => (row x.1 x.2).property⟩
 
-theorem at_regular_initial_times_nat (c : Cardinal.{0}) (hc : c.IsRegular) (k : ℕ) :
+theorem at_infinite_initial_times_nat (c : Cardinal.{0}) (hc : ℵ₀ ≤ c) (k : ℕ) :
     Erdos601.HasPathOrIndepSetOfType.{0} (c.ord * k) := by
   let L := Prod.Lex (fun a b : Fin k => a < b) (fun x y : c.ord.ToType => x < y)
   have value : Ordinal.type L = c.ord * k := by
     change Ordinal.type (Prod.Lex (fun a b : Fin k => a < b) (fun x y : c.ord.ToType => x < y)) = _
     rw [Ordinal.type_prod_lex, Ordinal.type_toType, Ordinal.type_fin]
-  exact ordinal_of_full_copy L _ value (regular_column_copy c hc k)
+  exact ordinal_of_full_copy L _ value (cardinal_column_copy c hc k)
+
+theorem regular_column_copy (c : Cardinal.{0}) (hc : c.IsRegular) (k : ℕ)
+    (G : SimpleGraph (Fin k × c.ord.ToType)) (hr : ¬ HasRay G) :
+    ∃ S : Set (Fin k × c.ord.ToType), G.IsIndepSet S ∧
+      ∃ f : Prod.Lex (fun a b : Fin k => a < b) (fun x y : c.ord.ToType => x < y) ↪r
+        Prod.Lex (fun a b : Fin k => a < b) (fun x y : c.ord.ToType => x < y),
+        ∀ x, f x ∈ S :=
+  cardinal_column_copy c hc.aleph0_le k G hr
+
+theorem at_regular_initial_times_nat (c : Cardinal.{0}) (hc : c.IsRegular) (k : ℕ) :
+    Erdos601.HasPathOrIndepSetOfType.{0} (c.ord * k) :=
+  at_infinite_initial_times_nat c hc.aleph0_le k
 
 end OrdinalRay
 
+#print axioms OrdinalRay.cardinal_column_copy
+#print axioms OrdinalRay.at_infinite_initial_times_nat
 #print axioms OrdinalRay.regular_column_copy
 #print axioms OrdinalRay.at_regular_initial_times_nat

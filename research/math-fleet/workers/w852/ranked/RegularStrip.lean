@@ -1,4 +1,4 @@
-import RegularCliqueSelection
+import SingularCliqueSelection
 import FiniteRayColumns
 
 /-! A finite-column projection of any rayless graph has no countably infinite clique. -/
@@ -41,9 +41,9 @@ theorem ray_from_clique_levels {V : Type u} (k : ℕ) (G : SimpleGraph (Fin k ×
   exact ⟨fun n => liftPoint (walk n), liftPoint.injective.comp unique, steps⟩
 
 /-- On at least κ levels of a rayless graph in a finite strip, all edges between
-distinct levels disappear on a set of size κ, for any infinite regular κ. -/
-theorem independent_levels_regular {V : Type u} (k : ℕ) (G : SimpleGraph (Fin k × V))
-    (hr : ¬ HasRay G) (c : Cardinal.{u}) (hc : c.IsRegular) (size : c ≤ #V) :
+distinct levels disappear on a set of size κ, for any infinite κ. -/
+theorem independent_levels_cardinal {V : Type u} (k : ℕ) (G : SimpleGraph (Fin k × V))
+    (hr : ¬ HasRay G) (c : Cardinal.{u}) (hc : ℵ₀ ≤ c) (size : c ≤ #V) :
     ∃ f : c.ord.ToType → V, Function.Injective f ∧ ∀ x y, x ≠ y →
       ∀ i j : Fin k, ¬ G.Adj (i,f x) (j,f y) := by
   classical
@@ -51,7 +51,7 @@ theorem independent_levels_regular {V : Type u} (k : ℕ) (G : SimpleGraph (Fin 
       ∀ i j, i < j → (levelGraph k G).Adj (e i) (e j) := by
     rintro ⟨e,inject,h⟩
     exact hr (ray_from_clique_levels k G e inject h)
-  obtain ⟨f, inj, apart⟩ := regular_independent_or_clique (levelGraph k G) c hc size noClique
+  obtain ⟨f, inj, apart⟩ := cardinal_independent_or_clique (levelGraph k G) c hc size noClique
   refine ⟨f,inj,?_⟩
   intro x y ne i j edge
   rcases lt_trichotomy x y with lt | eq | gt
@@ -59,7 +59,14 @@ theorem independent_levels_regular {V : Type u} (k : ℕ) (G : SimpleGraph (Fin 
   · exact ne eq
   · exact apart y x gt ⟨inj.ne ne.symm,j,i,edge.symm⟩
 
+theorem independent_levels_regular {V : Type u} (k : ℕ) (G : SimpleGraph (Fin k × V))
+    (hr : ¬ HasRay G) (c : Cardinal.{u}) (hc : c.IsRegular) (size : c ≤ #V) :
+    ∃ f : c.ord.ToType → V, Function.Injective f ∧ ∀ x y, x ≠ y →
+      ∀ i j : Fin k, ¬ G.Adj (i,f x) (j,f y) :=
+  independent_levels_cardinal k G hr c hc.aleph0_le size
+
 end OrdinalRay
 
 #print axioms OrdinalRay.ray_from_clique_levels
+#print axioms OrdinalRay.independent_levels_cardinal
 #print axioms OrdinalRay.independent_levels_regular
