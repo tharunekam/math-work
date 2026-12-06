@@ -93,6 +93,31 @@ theorem reindex {α β γ : Type*} [Fintype α] [Fintype β] (u : α → γ) (v 
     exact ⟨a,mem_filter.mpr ⟨mem_univ _,by rw [eq]; exact (mem_filter.mp h).2⟩,
       hv ((agrees a).trans eq)⟩
 
+/-- Reindex prescribed finite subsets using their membership criteria. This also
+works when the two filters use different decidability witnesses for the same test. -/
+theorem reindex_membership {α β γ : Type*} [Fintype α] [Fintype β]
+    (u : α → γ) (v : β → γ) (hu : Function.Injective u) (hv : Function.Injective v)
+    (same : Set.range u = Set.range v) (test : γ → Prop) {S : Finset α} {T : Finset β}
+    (left : ∀ a, a ∈ S ↔ test (u a)) (right : ∀ b, b ∈ T ↔ test (v b)) :
+    S.card=T.card := by
+  classical
+  let f (a : α) := Classical.choose (show u a ∈ Set.range v by rw [←same]; exact ⟨a,rfl⟩)
+  have agrees (a : α) : v (f a)=u a := Classical.choose_spec
+    (show u a ∈ Set.range v by rw [←same]; exact ⟨a,rfl⟩)
+  apply card_bij (fun a _ => f a)
+  · intro a ha
+    apply (right (f a)).mpr
+    rw [agrees]
+    exact (left a).mp ha
+  · intro a _ b _ eq
+    exact hu ((agrees a).symm.trans ((congrArg v eq).trans (agrees b)))
+  · intro b hb
+    have member : v b ∈ Set.range u := by rw [same]; exact ⟨b,rfl⟩
+    obtain ⟨a,eq⟩ := member
+    refine ⟨a,(left a).mpr ?_,hv ((agrees a).trans eq)⟩
+    rw [eq]
+    exact (right b).mp hb
+
 end Erdos132.RingDirectionWeights
 #print axioms Erdos132.RingDirectionWeights.split
 #print axioms Erdos132.RingDirectionWeights.offset_val

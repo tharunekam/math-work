@@ -52,7 +52,17 @@ theorem punctured_thirteen (f : Vertex ↪ Plane) (v : ℕ → ℝ) (real : Real
   have un : u≠0 := by intro z; simpa [z] using period
   refine ⟨C,B*u^12,mul_ne_zero ne (pow_ne_zero 12 un),?_⟩
   rw [equality]
-  simp only [shape,if_true,Set.singleton_union,Set.image_insert,Set.image_image,mul_zero,add_zero,mul_assoc]
+  simp only [shape,if_true,Set.singleton_union]
+  ext x
+  constructor
+  · rintro ⟨z,hz,rfl⟩
+    rcases Set.mem_insert_iff.mp hz with rfl | ⟨y,hy,rfl⟩
+    · exact ⟨0,Set.mem_insert _ _,by simp⟩
+    · exact ⟨y,Set.mem_insert_of_mem _ hy,by ring⟩
+  · rintro ⟨z,hz,rfl⟩
+    rcases Set.mem_insert_iff.mp hz with rfl | hz
+    · exact ⟨0,Set.mem_insert _ _,by simp⟩
+    · exact ⟨u^12*z,Set.mem_insert_of_mem _ ⟨z,hz,rfl⟩,by ring⟩
 
 theorem tridecagon (f : Vertex ↪ Plane) (v : ℕ → ℝ) (real : Realizes word214 f v) :
     IsShape f (shape 13 false false) := by

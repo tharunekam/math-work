@@ -53,24 +53,22 @@ theorem internal_reindex (n : ℕ) [NeZero n] (a : ℂ) (w : ℝ) :
     Erdos132.RegularRootParameters.root_value_range hn
   have inj : Function.Injective v :=
     Erdos132.RegularRootParameters.direction_injective hn (p := 0) (by decide)
-  have left : ((univ : Finset (rootsOfUnity n ℂ)).erase 1).filter (fun u => internalSquare a u = w) =
-      univ.filter (fun u => pred (rootValue u)) := by
-    ext u
-    simp only [mem_filter,mem_erase,mem_univ,and_true,true_and]
+  unfold internalSectors
+  apply Erdos132.RingDirectionWeights.reindex_membership (rootValue (n := n)) v
+    (root_injective n) inj cover pred
+  · intro u
+    simp only [mem_filter,mem_erase,mem_univ,and_true]
     have one : rootValue u = 1 ↔ u=1 := ⟨fun h => root_injective n (show rootValue u=rootValue 1 from h),
       fun h => (congrArg (rootValue (n := n)) h).trans rfl⟩
     change (u ≠ 1 ∧ internalSquare a u=w) ↔ (rootValue u ≠ 1 ∧ internalSquare a u=w)
-    rw [one]
-  have right : (univ : Finset (Fin n)).filter (fun k => pred (v k)) =
-      univ.filter (fun k => k.val ≠ 0 ∧ sqChord n 0 ‖a‖ ‖a‖ k.val = w) := by
-    ext k
+    exact and_congr (not_congr one.symm) Iff.rfl
+  · intro k
     simp only [mem_filter,mem_univ,true_and]
-    change (phase n 0 k.val ≠ 1 ∧ (‖a‖*‖phase n 0 k.val-1‖)^2 = w) ↔ _
     have one : phase n 0 k.val = 1 ↔ k.val=0 := Erdos132.RegularRootParameters.direction_zero_eq_one hn k
-    rw [one,internal_formula]
-  unfold internalSectors
-  rw [left,←right]
-  exact Erdos132.RingDirectionWeights.reindex _ _ (root_injective n) inj cover pred
+    change (k.val ≠ 0 ∧ sqChord n 0 ‖a‖ ‖a‖ k.val = w) ↔
+      (phase n 0 k.val ≠ 1 ∧ (‖a‖*‖phase n 0 k.val-1‖)^2 = w)
+    rw [internal_formula]
+    exact and_congr (not_congr one.symm) Iff.rfl
 
 /-- With an aligned or half-step coset, every indexed cross sector has the
 corresponding explicit cosine-law value. -/

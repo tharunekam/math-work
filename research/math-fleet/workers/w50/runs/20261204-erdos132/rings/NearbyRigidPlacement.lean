@@ -35,7 +35,7 @@ theorem phase_injective : Function.Injective phase := by
   change 1*(-t)+s*1=1*(-s)+t*1 at imag
   linarith
 
-theorem phase_close {s : ℝ} (positive : 0≤s) : ‖phase s-1‖ ≤ 2*s := by
+theorem phase_close {s : ℝ} (positive : 0 ≤ s) : ‖phase s-1‖ ≤ 2*s := by
   have frac : phase s-1=(numerator s-conj (numerator s))/conj (numerator s) := by
     rw [sub_div,div_self (denominator_ne s)] <;> rfl
   have difference : numerator s-conj (numerator s)=((2*s:ℝ):ℂ)*Complex.I := by
