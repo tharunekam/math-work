@@ -1,4 +1,4 @@
-import Classifier
+import ClassifierSym
 
 namespace Cage70.Checker
 

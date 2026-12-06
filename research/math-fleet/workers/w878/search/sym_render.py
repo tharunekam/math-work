@@ -87,7 +87,7 @@ def read_tree(mask,path,classifier):
 
 def lean(mask,nodes,root):
     name=f'symMask{mask}'
-    lines=['import Classifier','','namespace Cage70.Checker','',f'def {name} : Cert :=']
+    lines=['import ClassifierSym','','namespace Cage70.Checker','',f'def {name} : Cert :=']
     for node,i in nodes.items():
         tag,*args=node
         if tag=='model':
