@@ -1,0 +1,118 @@
+name: Verify every remaining part of an accepted geometric Erdős 64 packet
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - 'research/math-fleet/workers/w402/publication/complete-geometry.json'
+permissions:
+  contents: read
+  actions: read
+env:
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  WORKER: research/math-fleet/workers/w402
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    outputs:
+      canonical: ${{ steps.verify.outputs.canonical }}
+      lanes: ${{ steps.verify.outputs.lanes }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - id: read
+        name: Select the exact original geometric pilot
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path("evidence", os.environ["WORKER"], "publication/complete-geometry.json").read_bytes())
+          names = {"marked": "w402-geometric-stock", "growth": "w402-growth-geometric"}
+          run = data["pilot_run"]
+          assert type(run) is int and run > 0
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("run="+str(run), "prefix="+names[data["family"]], sep="\n", file=out)
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.read.outputs.run }}
+          name: ${{ steps.read.outputs.prefix }}-files-${{ steps.read.outputs.run }}
+          path: packet
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.read.outputs.run }}
+          name: ${{ steps.read.outputs.prefix }}-pilot-${{ steps.read.outputs.run }}
+          path: pilot
+      - id: verify
+        name: Authenticate the stock verdict and give each remaining proof to one checker
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ORIGINAL: ${{ steps.read.outputs.run }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ORIGINAL" > original-run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$ORIGINAL/jobs?per_page=100" > original-jobs.json
+          python3 "evidence/$WORKER/checker/complete_geometric_packet.py" "evidence/$WORKER" "evidence/$WORKER/publication/complete-geometry.json" packet pilot original-run.json original-jobs.json
+          jq -er '"canonical="+.canonical' packet/checked-assignment.json >> "$GITHUB_OUTPUT"
+          jq -cer '"lanes="+([.lanes | keys[] | "part"+tostring] | tojson)' packet/checked-assignment.json >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-geometric-assignment-${{ github.run_id }}
+          path: packet/
+          retention-days: 30
+  stock:
+    needs: prepare
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: ${{ fromJSON(needs.prepare.outputs.lanes) }}
+    env:
+      CANONICAL: ${{ needs.prepare.outputs.canonical }}
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w402-geometric-assignment-${{ github.run_id }}
+          path: packet
+      - name: Run the original isolated checker on each assigned exact theorem
+        run: bash evidence/research/math-fleet/workers/w402/checker/check_public_packet.sh
+      - name: Preserve original verdicts, commands, compiler diagnostics and exit statuses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-complete-geometry-${{ env.LANE }}-${{ github.run_id }}
+          path: result/
+          retention-days: 30
