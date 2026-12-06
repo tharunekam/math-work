@@ -2,7 +2,7 @@
  * diagonal start count, the uncovered cells of that diagonal determine
  * all lower-left positions, while orientations and labels remain free.
  * The four signed events maintain the exact coverage of future diagonals. */
-function diagonalPacking(side,source,{nodeLimit=50000,first=0,last=Infinity,hints=[]}={}) {
+function diagonalPacking(side,source,{nodeLimit=50000,first=0,last=Infinity,hints=[],fixed=[]}={}) {
  const boxes=source.map(([id,w,h])=>({id,w,h,area:w*h})).sort((a,b)=>b.area-a.area||a.id-b.id);
  if(boxes.reduce((s,r)=>s+r.area,0)!==side*side||boxes.some(r=>r.w<1||r.h<1||r.w>side||r.h>side))throw Error('Invalid board');
  const end=2*side,need=new Int16Array(end+1),placed=[],used=boxes.map(()=>false);
@@ -28,7 +28,7 @@ function diagonalPacking(side,source,{nodeLimit=50000,first=0,last=Infinity,hint
      for(const [w,h]of dirs)if(fit(x,y,w,h))opts.push([i,w,h]);}
    if(!opts.length){geometryRejects++;return false;}
    if(hints.length)opts.sort((a,b)=>Number(hints.some(p=>p[0]===boxes[b[0]].id&&p[1]===x&&p[2]===y&&p[3]===b[1]))-Number(hints.some(p=>p[0]===boxes[a[0]].id&&p[1]===x&&p[2]===y&&p[3]===a[1])));
-   for(const [i,w,h]of opts){if(!placed.length){const rank=ordinal++;if(rank<first)continue;if(rank>=last)break;}
+   for(const [i,w,h]of opts){if(placed.length===fixed.length){const rank=ordinal++;if(rank<first)continue;if(rank>=last)break;}
      const r=boxes[i];used[i]=true;placed.push([r.id,x,y,w,h]);update(r,t,1);
      if(assign(t,xs,pidx+1,left-1,area-r.area,moment-2*r.area*t))return true;
      update(r,t,-1);placed.pop();used[i]=false;if(capped)return false;
@@ -43,7 +43,16 @@ function diagonalPacking(side,source,{nodeLimit=50000,first=0,last=Infinity,hint
    const cells=openCells(t);if(cells.length!==need[t])throw Error('Inconsistent second difference');
    return assign(t,cells,0,left,area,moment);
  }
- sweep(0,boxes.length,side*side,startMoment);
- return {status:solution?'witness':capped?'partial':'exhausted-range',nodes,geometryRejects,eventRejects,first,last:Number.isFinite(last)?last:null,next:ordinal-(capped||solution?1:0),areaBest,closest,solution};
+ let initialArea=side*side,initialMoment=startMoment;
+ for(const p of fixed) {
+   const [id,x,y,w,h]=p,index=boxes.findIndex(r=>r.id===id),r=boxes[index];
+   if(!r||used[index]||!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||
+     !((r.w===w&&r.h===h)||(r.w===h&&r.h===w))||!fit(x,y,w,h))
+     throw Error('Invalid prescribed rectangle placement');
+   placed.push(p.slice());used[index]=true;update(r,x+y,1);
+   initialArea-=r.area;initialMoment-=2*r.area*(x+y);
+ }
+ sweep(0,boxes.length-fixed.length,initialArea,initialMoment);
+ return {fixed:fixed.length,status:solution?'witness':capped?'partial':'exhausted-range',nodes,geometryRejects,eventRejects,first,last:Number.isFinite(last)?last:null,next:ordinal-(capped||solution?1:0),areaBest,closest,solution};
 }
 export {diagonalPacking};
