@@ -31,7 +31,7 @@ The right hand side may be rounded up to the next integer. The two bad counts ar
 
 ## Proof
 
-For c∈C,d∈D choose lifts a∈A,b∈B and put s=a+b. Consider U=(A+a)∪(B+b), the translated represented neighborhood including the center. Its size is a+b−r_s, independently of the chosen representation. Because a+h and b+h are in the projections, the image graph's translated closed neighborhood at s contains U∪(U+h). The number of extra vertices in that union over U is the number of singleton h-cosets of U. Consequently Δ_s is at least that singleton count.
+For c∈C,d∈D choose lifts a∈A,b∈B and put s=a+b. Consider U=(A+a)∪(B+b), the translated represented neighborhood including the center. Its size is |A|+|B|−r_s, independently of the chosen representation. Because a+h and b+h are in the projections, the image graph's translated closed neighborhood at s contains U∪(U+h). The number of extra vertices in that union over U is the number of singleton h-cosets of U. Consequently Δ_s is at least that singleton count.
 
 At the other lift s+h use (a,b+h). Its corresponding U' is (A+a)∪(B+b+h). The full-coset sets of the two summands are C+c and D+d, independent of the lift choices. Their singleton-coset sets are P+c and Q+d. Passing from U to U' flips the single occupied point of the second summand in each of its singleton cosets.
 
