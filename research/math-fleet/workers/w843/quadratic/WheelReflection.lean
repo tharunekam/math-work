@@ -14,7 +14,7 @@ def Gap (m a d : ℕ) : Prop :=
 private theorem gcd_dvd_at_opposite {m u v : ℕ} (h : m ∣ u + v) :
     u.gcd m ∣ v.gcd m := by
   refine Nat.dvd_gcd ?_ (Nat.gcd_dvd_right u m)
-  exact (Nat.dvd_add_iff_right (Nat.gcd_dvd_left u m)).mp
+  exact (Nat.dvd_add_iff_right (Nat.gcd_dvd_left u m)).mpr
     (dvd_trans (Nat.gcd_dvd_right u m) h)
 
 theorem coprime_iff_at_opposite {m u v : ℕ} (h : m ∣ u + v) :

@@ -50,10 +50,10 @@ theorem primorial_unit_is_center_step {x n : ℕ} (hx : 2 ≤ x)
       (c + primorial x / (primorial x).gcd c = n ∨
        c - primorial x / (primorial x).gcd c = n) := by
   obtain ⟨h, factor⟩ := Nat.prime_two.dvd_primorial_iff.mpr hx
-  have sf := squarefree_primorial x
-  rw [factor] at sf within unit ⊢
+  have squarefreeWheel := squarefree_primorial x
+  rw [factor] at squarefreeWheel within unit ⊢
   obtain ⟨c, cap, common, positions⟩ :=
-    unit_has_gcd_two_center (Nat.coprime_of_squarefree_mul sf) within unit
+    unit_has_gcd_two_center (Nat.coprime_of_squarefree_mul squarefreeWheel) within unit
   refine ⟨c, cap, common, ?_⟩
   rwa [common, show 2 * h / 2 = h by omega]
 

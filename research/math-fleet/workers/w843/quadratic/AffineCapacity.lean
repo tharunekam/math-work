@@ -114,7 +114,7 @@ theorem capacity_budget_of_inverse_sum (P : Finset ℕ)
   have each (p : ℕ) :
       (capacity (2 * P.card + 1) p : ℝ) ≤ A * (p : ℝ)⁻¹ + 1 := by
     simp only [capacity, Nat.add_sub_cancel, Nat.cast_add, Nat.cast_one]
-    apply add_le_add_right
+    refine add_le_add ?_ (le_refl (1 : ℝ))
     simpa only [A, div_eq_mul_inv] using
       (Nat.cast_div_le (α := ℝ) (m := 2 * P.card) (n := p))
   have tally : ((∑ p ∈ P, capacity (2 * P.card + 1) p : ℕ) : ℝ) ≤ A := by
@@ -125,9 +125,11 @@ theorem capacity_budget_of_inverse_sum (P : Finset ℕ)
         rw [sum_add_distrib, Finset.mul_sum]
         simp
       _ ≤ A * (1 / 2) + P.card :=
-        add_le_add_right (mul_le_mul_of_nonneg_left mass (Nat.cast_nonneg _)) _
+        add_le_add (mul_le_mul_of_nonneg_left mass (show 0 ≤ A from Nat.cast_nonneg _))
+          (le_refl (P.card : ℝ))
       _ = A := by dsimp [A]; push_cast; ring
   have natural : (∑ p ∈ P, capacity (2 * P.card + 1) p) ≤ 2 * P.card := by
+    dsimp only [A] at tally
     exact_mod_cast tally
   exact Nat.lt_succ_of_le natural
 
