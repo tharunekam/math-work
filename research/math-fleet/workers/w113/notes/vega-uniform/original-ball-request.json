@@ -54,7 +54,7 @@
     {
       "module": "BilinearTransfer",
       "source": "transport/convex/BilinearTransfer.lean",
-      "sha256": "9d881268ad51611ee1f8ee59394a118a5a7e31cc536697708223dc0d835ebb85",
+      "sha256": "ff6c50902f27f3f909d517af29462ed63239a105b44a4382a2f9019a4e4f6a4a",
       "theorems": [
         "VegaMixture.exists_mixed_row"
       ]
@@ -70,7 +70,7 @@
     {
       "module": "BallRealBounds",
       "source": "notes/vega-uniform/BallRealBounds.lean",
-      "sha256": "15763ab5d52cc5a26a88cbe35a017f4ee1c4f50721fa79e284f1cedf4b59ae4a",
+      "sha256": "08ad8242fceb9054438208ff0ea76d87dca1f7a2d7995a58a6b6f19d8ec237d4",
       "theorems": [
         "VegaFourBall.row_feasible",
         "VegaFourBall.row_mass",
@@ -102,5 +102,41 @@
         "VegaFourBall.original_uniform_ball"
       ]
     }
-  ]
+  ],
+  "native_inputs": [
+    {
+      "run": 47548175801,
+      "head": "24f1f76dd682a6d45218441122462e57680a317d",
+      "workflow": ".github/workflows/w113-original-uniform-ball.yml",
+      "conclusion": "failure",
+      "artifact": 15951869163,
+      "bytes": 1061191,
+      "sha256": "0ac052cfd7c53da428fc0c5d5be6153af3c63824e8bd58f9089e08c6b2729320",
+      "name": "w113-original-uniform-ball-24f1f76dd682a6d45218441122462e57680a317d",
+      "diagnostics": [
+        "BilinearTransfer",
+        "GraphBilinearTransfer",
+        "BallRealBounds",
+        "UniformBallWhole",
+        "UniformBallRegistered"
+      ],
+      "reuse": [
+        "ThreeColors",
+        "FourBallKernels",
+        "FourBallSelectors",
+        "Transport",
+        "AnchorRadius",
+        "TransferPolytope",
+        "BallTransport"
+      ]
+    }
+  ],
+  "original_diagnostics_readback": {
+    "run": 47581569673,
+    "job": 145866972723,
+    "verified": [
+      "BallRealBounds.lean:43:13",
+      "BilinearTransfer.lean:27:69"
+    ]
+  }
 }
