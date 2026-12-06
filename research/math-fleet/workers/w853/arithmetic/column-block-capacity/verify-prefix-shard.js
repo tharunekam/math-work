@@ -4,6 +4,7 @@ const {naturalCut}=require("./natural-cut");
 const natural=require("../natural-normalized-21-169.json");
 const occupancies=require("../natural-occupancy-21-36.json");
 const {makePermanent}=require("./half-permanent");
+const {makePermanentLower}=require("./scaled-half-permanent");
 function verifyShard(packet,options={}){
  let positiveOracle=null;
  const {n,first,groups}=packet;
@@ -30,6 +31,10 @@ function verifyShard(packet,options={}){
    if(c.natural){
      if(!occ||naturalCut(f,occ)!==c.natural)throw Error("natural plane");
      if(c.natural==="identity minimum"){equal++;strict+=count-1n;}else strict+=count;
+   }else if(c.certifiedLower){
+     if(f.slice(1).some(x=>x===0))throw Error("incomplete lower-bound leaf");
+     const value=makePermanentLower(n)(f);if(String(value)!==c.certifiedLower||value<=BigInt(row.permanent))throw Error("unverified lower-bound leaf");
+     strict+=count;
    }else if(c.exact){
      if(f.slice(1).some(x=>x===0))throw Error("incomplete exact leaf");
      if(!positiveOracle)positiveOracle=makePermanent(n);
