@@ -100,4 +100,22 @@ function squareTests() {
   return {chartPairs,orientedEvaluations,classChecks};
 }
 
-console.log(JSON.stringify({kernels:kernelTests(),oneBitRules:squareTests()},null,2));
+function sharpFiniteFloor() {
+  // Opposite i-edges give 2i = u+v+w+z = 2j when the other two are j-edges.
+  const cases = [];
+  for (let n=3;n<=15;n+=2) {
+    let fullMixed=0, orderedCharts=0;
+    for (let u=0;u<n;u++) for (let v=0;v<n;v++) {
+      for (let w=0;w<n;w++) for (let z=0;z<n;z++) {
+        const i=(u+w)%n, j=(v+w)%n;
+        if (i!==j && (v+z)%n===i && (u+z)%n===j) fullMixed++;
+        orderedCharts++;
+      }
+    }
+    check(fullMixed===0,"cyclic labels yield no mixed full square");
+    cases.push({n,orderedCharts,fullMixed});
+  }
+  return cases;
+}
+
+console.log(JSON.stringify({kernels:kernelTests(),oneBitRules:squareTests(),sharpFloor:sharpFiniteFloor()},null,2));
