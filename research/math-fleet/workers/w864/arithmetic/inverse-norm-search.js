@@ -139,5 +139,5 @@ function catalogue(limitOrder=80,limitCofactor=120,hints={}){
  const components=Object.fromEntries([...fac].map(([d,fs])=>[d,fs.map(String)]));
  return {base:3,limitOrder,limitCofactor,orders,cofactors,cyclotomicFactors:components,certificates:Object.fromEntries(prime.table)};
 }
-module.exports={gcd,power,root4,catalogue};
+module.exports={gcd,power,root4,catalogue,makePrimeTable};
 if(require.main===module)console.log(JSON.stringify(catalogue(Number(process.argv[2]||80),Number(process.argv[3]||120),process.argv[4]?JSON.parse(require("node:fs").readFileSync(process.argv[4],"utf8")):{}),null,2));
