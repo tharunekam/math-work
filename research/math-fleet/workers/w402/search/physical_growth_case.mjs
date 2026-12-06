@@ -208,7 +208,7 @@ function assertMatrixAddress(host,entry,address) {
   if(rest)throw Error("matrix contains phantom vertices");
 }
 
-function validateGrowth(bank,host,entry,fuel,counts,bound,address=null) {
+export function validateGrowth(bank,host,entry,fuel,counts,bound,address=null) {
   if(address!==null)assertMatrixAddress(host,entry,address);
   const next=(x,y,child)=>address===null?null:matrixAddress(child,insertMatrixEdge(address>>20n,x,y));
   const n=host.length;

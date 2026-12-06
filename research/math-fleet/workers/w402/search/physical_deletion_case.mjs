@@ -131,7 +131,7 @@ function checkHint(trace,row,neighbor,host) {
   return "proper_deletion";
 }
 
-function readPhysical(word,basis) {
+export function readPhysical(word,basis) {
   let [bits,width]=word;
   const take=k=>{if(k<0||k>width)throw Error("truncated physical word");const v=bits&mask(k);bits>>=BigInt(k);width-=k;return v;};
   const unary=()=>{let k=0;while(take(1)===0n)k++;return k;};
@@ -155,7 +155,7 @@ function readPhysical(word,basis) {
   return {n,pivot,graph,seen:[...seen].sort((a,b)=>a-b),remaining:bits};
 }
 
-function expandedEncoding(row) {
+export function expandedEncoding(row) {
   const {n,pivot,seen,graph,remaining}=row;
   let bits=BigInt(n | pivot<<5 | seen.length<<10);
   seen.forEach((v,i)=>bits|=BigInt(v)<<BigInt(12+5*i));
