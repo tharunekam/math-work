@@ -1,50 +1,60 @@
-"""Resume the four audited, source-identical predecessors of the corrected Apex module."""
+"""Restore the 28 source-identical accepted modules and compile the two anchored successors."""
 from hashlib import sha256
 from pathlib import Path
 import json
+import os
 import re
 import shutil
 import sys
 
-old_names = ["E107Geometry", "ChainPoints", "JoinedOrientation", "FourOutcomes"]
-new_names = ["AnchorParity", "SeventeenWitness"]
 mode = sys.argv[1]
-stage, old, out, result = [Path(arg) for arg in sys.argv[2:]]
-digest = lambda path: sha256(path.read_bytes()).hexdigest()
+stage, old, out, result = map(Path, sys.argv[2:])
+terminal = ["AnchorParity", "SeventeenWitness"]
+old_rows = json.loads((old / "integrated-receipt.json").read_bytes())["modules"]
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
 
 if mode == "prepare":
     manifest = json.loads((stage / "manifest.json").read_bytes())
-    previous = json.loads((old / "integrated-receipt.json").read_bytes())["modules"]
-    assert manifest["modules"][:4] == old_names and len(manifest["modules"]) == 28
-    assert not previous["Apex"]["accepted"]
-    for name in old_names:
-        row = previous[name]
-        assert row["accepted"] and not row["warnings"] and not row["errors"] and row["exit"] == 0
-        assert digest(old / (name + ".log")) == row["stdout_sha256"]
-        assert digest(stage / (name + ".lean")) == manifest["generated"][name] == row["source_sha256"]
-        assert (old / (name + ".olean")).stat().st_size > 0
-        for ext in [".olean", ".log"]:
-            shutil.copyfile(old / (name + ext), out / (name + ext))
-    for name in new_names:
-        src = stage / (name + ".lean")
-        assert re.findall(r"(?m)^#print axioms [\w.]+$", src.read_text())
-        manifest["generated"][name] = digest(src)
-    manifest["modules"].extend(new_names)
-    assert len(set(manifest["modules"])) == 30
+    base = manifest["modules"]
+    assert len(base) == len(set(base)) == 28
+    assert set(old_rows) == set(base) | {"AnchorParity"}
+    assert not old_rows["AnchorParity"]["accepted"]
+    for mod in base:
+        row = old_rows[mod]
+        source = stage / (mod.replace(".", "/") + ".lean")
+        log = Path(mod + ".log")
+        obj = Path(mod.replace(".", "/") + ".olean")
+        assert row["accepted"] and row["exit"] == 0 and not row["errors"]
+        assert mod in manifest["canonical_modules"] or not row["warnings"]
+        assert all(set(a) <= {"propext", "Classical.choice", "Quot.sound"} for a in row["axioms"].values())
+        assert digest(source) == row["source_sha256"]
+        assert digest(old / log) == row["stdout_sha256"]
+        assert (old / obj).stat().st_size > 0
+        (out / obj).parent.mkdir(parents=True, exist_ok=True)
+        for file in [log, obj]:
+            shutil.copyfile(old / file, out / file)
+    for mod in terminal:
+        source = stage / (mod + ".lean")
+        assert re.findall(r"(?m)^#print axioms [\w.]+$", source.read_text())
+        manifest["generated"][mod] = digest(source)
+    manifest["modules"] = base + terminal
     (result / "complete-staging.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    manifest["modules"] = manifest["modules"][4:]
+    manifest["modules"] = terminal
     (stage / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 elif mode == "merge":
-    old_result = json.loads((old / "integrated-receipt.json").read_bytes())["modules"]
-    current_path = out / "integrated-receipt.json"
-    current = json.loads(current_path.read_bytes()) if current_path.exists() else {"modules": {}}
-    assert set(old_names).isdisjoint(current["modules"])
-    combined = {**{name: old_result[name] for name in old_names}, **current["modules"]}
-    current["modules"] = combined
+    path = out / "integrated-receipt.json"
+    new = json.loads(path.read_bytes()) if path.is_file() else {"modules": {}}
     manifest = json.loads((result / "complete-staging.json").read_bytes())
-    current["all_accepted"] = set(combined) == set(manifest["modules"]) and all(row["accepted"] for row in combined.values())
-    current["resumed_artifact"] = 15959197044
-    current["source_commit"] = __import__("os").environ["GITHUB_SHA"]
-    current_path.write_text(json.dumps(current, indent=2) + "\n")
+    assert set(new["modules"]) <= set(terminal)
+    combined = {**{m: old_rows[m] for m in manifest["modules"] if m not in terminal}, **new["modules"]}
+    new["modules"] = combined
+    new["all_accepted"] = set(combined) == set(manifest["modules"]) and all(row["accepted"] for row in combined.values())
+    new["resumed_artifact"] = 15977622249
+    new["source_commit"] = os.environ["GITHUB_SHA"]
+    path.write_text(json.dumps(new, indent=2) + "\n")
 else:
     raise ValueError(mode)

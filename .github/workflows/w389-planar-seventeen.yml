@@ -161,15 +161,15 @@ jobs:
           fi
           (cd formal && lake build OMAReductions.R_Erdos107_erdos_107_R1) > result/import-build.log 2>&1
           if ! (cd formal && lake env printenv LEAN_PATH) > result/lean-path.txt; then exit 1; fi
-      - name: Restore four exact completed modules and add the two anchored tests
+      - name: Restore all 28 exact accepted predecessors and add the two corrected anchored modules
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api repos/tharunekam/math-work/actions/artifacts/15959197044/zip > "$RUNNER_TEMP/planar-first.zip"
-          echo "72bd469cb79ceebae080d639b21bd34f84b10c2fe15cb190eebb39b5cfc6fc6d  $RUNNER_TEMP/planar-first.zip" | shasum -a 256 -c -
+          gh api repos/tharunekam/math-work/actions/artifacts/15977622249/zip > "$RUNNER_TEMP/planar-first.zip"
+          echo "6d6f275de07281ead2c79c7c6374aee76400ccb81cf05c4b699d43ea435d97c1  $RUNNER_TEMP/planar-first.zip" | shasum -a 256 -c -
           unzip -p "$RUNNER_TEMP/planar-first.zip" native-output.tar.zst > "$RUNNER_TEMP/planar-input.tar.zst"
-          echo "cd2e37efa755f21ae94913015e1ea98dc44810bf1491567cd765a7c5b2764c47  $RUNNER_TEMP/planar-input.tar.zst" | shasum -a 256 -c -
+          echo "64cf0dd761af61cbd2672d1271ad664f34997e5d6c56b47579dacd6b68fc2958  $RUNNER_TEMP/planar-input.tar.zst" | shasum -a 256 -c -
           mkdir -p "$RUNNER_TEMP/planar-old" "$RUNNER_TEMP/w389-native-output"
           zstd -dc "$RUNNER_TEMP/planar-input.tar.zst" | tar -xf - -C "$RUNNER_TEMP/planar-old"
           cp extension/research/math-fleet/workers/w389/chains/{AnchorParity,SeventeenWitness}.lean stage/
