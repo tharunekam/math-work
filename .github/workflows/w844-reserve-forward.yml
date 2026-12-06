@@ -38,8 +38,9 @@ jobs:
               return prior
           old = retire(47589351314, "498cc89dab95b50f31153b7f25888044af60b45d")
           current = retire(47600869819, "f772493349960cdb57586d7c2602be40a04e84db")
+          pending = retire(47609087867, "ea037a9e52709b4a95c219be9b4ccc58dd9445e6")
           proceed = all(run["status"] != "in_progress" and run.get("conclusion") != "success"
-                        for run in (old, current))
+                        for run in (old, current, pending))
           for run, head in [[47573760240,"ab10b5c037f91eecb20b1a6cb0410573f83fcadb"],[47573316087,"872aef1beed15536e5c9533c897e11efdb701cde"],[47566550158,"d98ed893be00ba45908b1fb395809ca12df1f3fa"],[47559797629,"c8838f9bb739267fa964aa6bb41c7bf77e3a4b31"],[47559331803,"a510ebafa4de2534ab6c2aeb310d58dc36ed3e01"],[47558575725,"72ae653f3bb428e09bdb378ec00df9656fb3f206"],[47557741910,"41e0bf18ce3b2d1f49a0d6ef6b02f5d1d58bb6d4"]]:
               retire(run, head)
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
@@ -56,3 +57,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: python research/math-fleet/workers/w844/priority/reserve-forward.py
+      - name: Preserve the exact public desk evidence if ownership review was requested
+        if: always() && steps.previous.outputs.proceed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w844-forward-desk-${{ github.run_id }}-${{ github.run_attempt }}
+          path: forward-desk-observation.json
+          if-no-files-found: ignore

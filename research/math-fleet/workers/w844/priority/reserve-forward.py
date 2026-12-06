@@ -167,22 +167,69 @@ def worker_check():
     assert not w["path_hits"][target] and not w["content_hits"][target], "fresh worker claim exists"
     return {"refs":len(w["refs"]),"tracker_blobs":w["unique_tracker_blobs"]}
 
+def inspect_desk(card):
+    board = read_site("/api/desk/board", problem=target)
+    assert isinstance(board.get("notes"), list), "desk response lacks its note inventory"
+    reviewed = {str(item["id"]): item for item in approval.get("reviewed_desk_history", [])}
+    rows = []
+    unknown = []
+    for note in board["notes"]:
+        evidence = {key: note.get(key) for key in ("id", "at", "handle", "note")}
+        digest = hashlib.sha256(json.dumps(evidence, sort_keys=True, ensure_ascii=False,
+                                           separators=(",", ":")).encode("utf-8")).hexdigest()
+        prior = reviewed.get(str(evidence["id"]), {})
+        historical = (prior.get("sha256") == digest and prior.get("classification") == "mathematical_history"
+                      and bool(prior.get("reason")))
+        item = dict(evidence, sha256=digest, reviewed_as_history=historical)
+        rows.append(item)
+        if not historical:
+            unknown.append(item)
+    receipt = {"target": target, "observed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+               "team": board.get("team"), "live_agents": card["problem"]["liveAgents"], "notes": rows}
+    print("DESK_OWNERSHIP_EVIDENCE", json.dumps(receipt, ensure_ascii=False), flush=True)
+    # An ordinary note can be historical. Preserve its words for ownership or prior-completion review.
+    # The reviewer can retain an exact immutable note as history, and newer notes still receive review.
+    if unknown or receipt["team"] or receipt["live_agents"]:
+        output = repo / "forward-desk-observation.json"
+        output.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if receipt["team"] or receipt["live_agents"]:
+        raise RuntimeError("current public desk team or live agent requires ownership review")
+    if unknown:
+        raise RuntimeError("unreviewed desk evidence was preserved; note presence alone does not establish a claim")
+    return receipt
+
+
 def read_all():
     jobs = {"workers":worker_check,"site":helpers["public"],"canonical":helpers["canonical"],"recent_prs":fresh_changes,
             "fork":lambda:helpers["scan_fork"]("tharunekam"),"donor":lambda:helpers["scan_fork"]("Wrosoly")}
     with concurrent.futures.ThreadPoolExecutor(5) as pool:
         futures={k:pool.submit(fn) for k,fn in jobs.items()}
         evidence={k:v.result() for k,v in futures.items()}
+    previous_batch = data.get("w404_signed_batch")
+    if isinstance(previous_batch, dict):
+        observed = {key: previous_batch.get(key) for key in ("id", "files", "accepted", "state", "rejected")}
+        observed["receipts"] = [{key: row.get(key) for key in ("seq", "path", "gitBlob", "state", "reason")}
+                                for row in previous_batch.get("receipts", [])]
+        evidence["signed_batch_719d13cd1d0c0900c95e3528"] = observed
+        print("PRIOR_SIGNED_BATCH", json.dumps(observed), flush=True)
     assert not data["signed"]["earliest"] and not data["pending"]["earliest"]
     pending_all = helpers["site"]("/api/pending", view="earliest", paths=path, by="lefttosolve2")
     assert not pending_all["earliest"]
     evidence["second_pending_exclusion"] = pending_all
     card=data["cards"][target]
-    assert not card["desk_notes"] and not card["desk_team"] and not card["problem"]["liveAgents"]
+    desk_evidence = inspect_desk(card)
     assert not any(card["problem"][flag] for flag in ("solved","blocked","refuted","solution"))
     assert not data["fork_tharunekam"]["hits"][target] and not data["fork_Wrosoly"]["hits"][target]
     entry=data["canonical"]["paths"][target]
     assert not entry["target_tree_entry"] and approval["parent_blob"] in entry["prerequisite_entry"]
+    evidence["site"] = {"card": card["problem"], "signed": data["signed"], "pending": data["pending"],
+                        "desk": desk_evidence}
+    evidence["canonical"] = entry
+    for label, owner in (("fork", "tharunekam"), ("donor", "Wrosoly")):
+        fork = data["fork_" + owner]
+        evidence[label] = {"owner": owner, "heads": len(fork["refs"]),
+                           "unique_proof_and_reduction_trees": fork["unique_proof_and_reduction_trees"],
+                           "target_hits": fork["hits"][target]}
     evidence["upstream"]=data["canonical"]["head"]
     evidence["personal_pending"]=data["pending"]["asOf"]
     return evidence
