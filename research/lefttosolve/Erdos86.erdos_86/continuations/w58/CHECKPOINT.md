@@ -535,3 +535,7 @@ Parity in the eight three-facets makes the empty squares an even subgraph of the
 ## 2026-12-06 05:11 UTC — normalized five-cube theorem assembled
 
 FourFacetGeometry derives a common moving axis for every valid four-facet by a prefix search and a proof that every counterexample would survive each pruning step. The independent replay agrees with the cycle-space enumeration at all 254 terminal candidates. FourFacetGraph transfers this result to all ten four-facets and composes the actual incidence, boundary, bit encoding, and prism results. Its normalized_q5 statement assumes only the two original graph conditions and the two prescribed empty faces. The entire chain is awaiting Lean compilation and axiom audit. The unchanged geometric replay now checks 196,608 scatter bits, 87,360 horizontal readings and 14,560 star counts in addition to the existing chart checks.
+
+### Sharp localization of disjoint empty squares
+
+With vertex incidence cap B, two empty squares on disjoint axis pairs imply that some such pair spans at most B+2 directions. This is sharp for every B≥3. Holding one square fixed yields B+3, also sharp. Thus the global incidence-two classification needs only the four-cube exclusion. The proof, equality case and examples accompany three Lean sources, which await pinned checking. The replay covered 31,834 capped four-cube families, and the geometric facet replay checked all ten four-facets of Q5. Neither checkpoint changes the upstream root proof.
