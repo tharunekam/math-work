@@ -49,8 +49,8 @@ private theorem pairing_exchange
   have atE := pairing_cyclic C D vanish e a b c
   simp only [K_symm C b a, K_symm C c a, K_symm C e a,
     K_symm C c b, K_symm C e b, K_symm C e c] at atB atC atE
-  rw [real_inner_comm (K D a b) (K C c e)]
-  linarith only [atA, atB, atC, atE]
+  have comm := real_inner_comm (K D a b) (K C c e)
+  linarith only [atA, atB, atC, atE, comm]
 
 private def productTensor (C : Cubic d) :
     Space d ⊗[ℝ] Space d →ₗ[ℝ] Space d :=
@@ -194,7 +194,8 @@ theorem cubic_eq_zero_of_normal_residual_eq_zero
     simp only [inner_sub_left, real_inner_smul_left, inner_zero_left,
       K_selfAdjoint C x (K D x x) x, K_selfAdjoint D x (K C x x) x,
       real_inner_comm (K D x x) (K C x x)] at equation
-    linarith only [equation]
+    have comm := real_inner_comm (K D x x) (K C x x)
+    linarith only [equation, comm]
   have differentiated (x : Space d) :
       K C x (K D x x) + K D x (K C x x) = 0 := by
     apply ext_inner_right ℝ

@@ -41,7 +41,56 @@ private theorem continuous_obstruction (v : Space d) :
   exact ((first.const_smul (2 : ℕ)).add (second.const_smul (5 : ℕ))).sub
     (third.const_smul (4 : ℕ))
 
-set_option maxHeartbeats 2400000 in
+private theorem scaled_value_limit
+    {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (C : E → V) (A : E →L[ℝ] V) (p w : E)
+    (derivative : HasFDerivAt C A p) (zero : C p = 0) :
+    Tendsto (fun t : ℝ ↦ t⁻¹ • C (p + t • w)) (𝓝[≠] (0 : ℝ)) (𝓝 (A w)) := by
+  let γ : ℝ → E := fun t ↦ p + t • w
+  have atZero : γ 0 = p := by simp [γ]
+  have pathDerivative : HasDerivAt γ w 0 := by
+    simpa only [one_smul, id_eq] using
+      ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add p
+  have atPath : HasFDerivAt C A (γ 0) := by simpa only [atZero] using derivative
+  have alongPath : HasDerivAt (C ∘ γ) (A w) 0 :=
+    atPath.comp_hasDerivAt 0 pathDerivative
+  simpa only [zero_add, Function.comp_apply, atZero, zero, sub_zero] using
+    alongPath.tendsto_slope_zero
+
+private theorem homogeneous_constraint_at_limit
+    {E V J W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace J]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (C : E → V) (D : E → J) (A : E →L[ℝ] V) (Q : V × J → W)
+    (continuousQ : Continuous Q)
+    (scale : ∀ (r : ℝ) (c : V) (j : J), Q (r • c, j) = r • Q (c, j))
+    (p w : E) (derivative : HasFDerivAt C A p) (continuousD : ContinuousAt D p)
+    (zero : C p = 0) (valid : ∀ᶠ q in 𝓝 p, Q (C q, D q) = 0) :
+    Q (A w, D p) = 0 := by
+  let γ : ℝ → E := fun t ↦ p + t • w
+  have atZero : γ 0 = p := by simp [γ]
+  have pathContinuous : Continuous γ := continuous_const.add (continuous_id.smul continuous_const)
+  have pathAt : Tendsto γ (𝓝 (0 : ℝ)) (𝓝 (γ 0)) := pathContinuous.continuousAt.tendsto
+  have pathLimit : Tendsto γ (𝓝[≠] (0 : ℝ)) (𝓝 p) := by
+    rw [← atZero]
+    exact pathAt.mono_left nhdsWithin_le_nhds
+  have first : Tendsto (fun t : ℝ ↦ t⁻¹ • C (γ t)) (𝓝[≠] (0 : ℝ)) (𝓝 (A w)) :=
+    scaled_value_limit C A p w derivative zero
+  have second : Tendsto (fun t : ℝ ↦ D (γ t)) (𝓝[≠] (0 : ℝ)) (𝓝 (D p)) :=
+    continuousD.tendsto.comp pathLimit
+  have both := first.prodMk_nhds second
+  have limit : Tendsto (fun t : ℝ ↦ Q (t⁻¹ • C (γ t), D (γ t)))
+      (𝓝[≠] (0 : ℝ)) (𝓝 (Q (A w, D p))) :=
+    continuousQ.continuousAt.tendsto.comp both
+  have eventuallyZero : ∀ᶠ t in 𝓝[≠] (0 : ℝ), Q (t⁻¹ • C (γ t), D (γ t)) = 0 := by
+    filter_upwards [pathLimit.eventually valid] with t ht
+    rw [scale, ht, smul_zero]
+  have constLimit : Tendsto (fun _ : ℝ ↦ (0 : W)) (𝓝[≠] (0 : ℝ)) (𝓝 0) :=
+    tendsto_const_nhds
+  exact tendsto_nhds_unique limit
+    (constLimit.congr' (eventuallyZero.mono fun _ h ↦ h.symm))
+
 /-- A continuously varying derivative field solving the quartic obstruction
 has zero derivative at every zero of the cubic field. -/
 theorem derivative_eq_zero_at_zero
@@ -52,38 +101,9 @@ theorem derivative_eq_zero_at_zero
     D p = 0 := by
   apply linear_field_eq_zero (D p)
   intro w v
-  let γ : ℝ → Space d := fun t ↦ p + t • w
-  have atZero : γ 0 = p := by simp [γ]
-  have pathDerivative : HasDerivAt γ w 0 := by
-    simpa only [one_smul, id_eq] using
-      ((hasDerivAt_id (0 : ℝ)).smul_const w).const_add p
-  have pathLimit : Tendsto γ (𝓝 (0 : ℝ)) (𝓝 p) := by
-    simpa only [atZero] using pathDerivative.continuousAt.tendsto
-  have alongPath : HasDerivAt (C ∘ γ) (D p w) 0 := by
-    have atPath : HasFDerivAt C (D p) (γ 0) := by
-      simpa only [atZero] using derivative
-    exact atPath.comp_hasDerivAt 0 pathDerivative
-  have valueLimit :
-      Tendsto (fun t : ℝ ↦ t⁻¹ • C (γ t)) (𝓝[≠] (0 : ℝ)) (𝓝 (D p w)) := by
-    simpa only [zero_add, Function.comp_apply, atZero, zero, sub_zero]
-      using alongPath.tendsto_slope_zero
-  have derivativeLimit :
-      Tendsto (fun t : ℝ ↦ D (γ t)) (𝓝[≠] (0 : ℝ)) (𝓝 (D p)) :=
-    (continuousD.tendsto.comp pathLimit).mono_left nhdsWithin_le_nhds
-  have limit :
-      Tendsto
-        (fun t : ℝ ↦ obstruction (t⁻¹ • C (γ t)) (D (γ t)) v)
-        (𝓝[≠] (0 : ℝ)) (𝓝 (obstruction (D p w) (D p) v)) :=
-    (continuous_obstruction v).continuousAt.tendsto.comp
-      (valueLimit.prodMk_nhds derivativeLimit)
-  have eventuallyZero :
-      ∀ᶠ t in 𝓝[≠] (0 : ℝ),
-        obstruction (t⁻¹ • C (γ t)) (D (γ t)) v = 0 := by
-    have near := (pathLimit.eventually quartic).filter_mono nhdsWithin_le_nhds
-    filter_upwards [near] with t ht
-    rw [obstruction_smul_coefficient, ht v, smul_zero]
-  exact tendsto_nhds_unique limit
-    (tendsto_const_nhds.congr' (eventuallyZero.mono fun _ equation ↦ equation.symm))
+  exact homogeneous_constraint_at_limit C D (D p) (fun z ↦ obstruction z.1 z.2 v)
+    (continuous_obstruction v) (fun r c j ↦ obstruction_smul_coefficient r c j v)
+    p w derivative continuousD zero (quartic.mono fun _ h ↦ h v)
 
 /-- The first derivative vanishes at a zero of a differentiable quartic solution
 when its first derivative is continuous at that point. -/

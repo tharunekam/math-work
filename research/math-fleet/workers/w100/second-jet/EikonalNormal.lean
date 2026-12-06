@@ -36,11 +36,16 @@ private theorem radial_product (C : Cubic d)
   have transpose :
       ⟪K C x w, K C x x⟫_ℝ = ⟪K C x (K C x x), w⟫_ℝ :=
     (K_selfAdjoint C x w (K C x x)).trans (real_inner_comm _ _)
-  simp only [atZero, inner_add_left, inner_add_right,
-    real_inner_comm (K C x x) (K C x w), transpose,
-    real_inner_comm w x, real_inner_self_eq_norm_sq] at comparison
+  have reverseTranspose :
+      ⟪K C x x, K C x w⟫_ℝ = ⟪K C x (K C x x), w⟫_ℝ :=
+    (show ⟪K C x x, K C x w⟫_ℝ = ⟪K C x w, K C x x⟫_ℝ from
+      real_inner_comm _ _).trans transpose
+  have swap : ⟪w, x⟫_ℝ = ⟪x, w⟫_ℝ := real_inner_comm _ _
+  simp only [atZero, inner_add_left, inner_add_right, transpose,
+    reverseTranspose, real_inner_self_eq_norm_sq] at comparison
+  rw [swap] at comparison
   rw [real_inner_smul_left]
-  linarith only [comparison]
+  nlinarith only [comparison]
 
 private theorem unit_preimage (C : Cubic d)
     (normSquare : ∀ v : Space d, ‖K C v v‖ = ‖v‖ ^ 2)
@@ -72,9 +77,10 @@ private theorem unit_preimage (C : Cubic d)
   have hF : ‖K C x x‖ = 1 := by rw [normSquare, hx, one_pow]
   refine ⟨x, hx, sub_eq_zero.mp ?_⟩
   apply (inner_self_eq_zero (𝕜 := ℝ)).mp
-  simp only [inner_sub_left, inner_sub_right, real_inner_comm y (K C x x),
-    real_inner_self_eq_norm_sq, pairing, hF, hy, one_pow]
-  ring
+  have reversePairing : ⟪y, K C x x⟫_ℝ = 1 :=
+    (show ⟪y, K C x x⟫_ℝ = ⟪K C x x, y⟫_ℝ from real_inner_comm _ _).trans pairing
+  simp only [inner_sub_left, inner_sub_right, real_inner_self_eq_norm_sq,
+    pairing, reversePairing, hF, hy, one_pow] <;> ring
 
 /-- On a normalized eikonal cubic, the scalar normal quartic forces skew-adjointness. -/
 theorem skew_of_eikonal_scalar (C : Cubic d) (M : Space d →L[ℝ] Space d)
@@ -131,7 +137,9 @@ theorem skew_of_eikonal_scalar (C : Cubic d) (M : Space d →L[ℝ] Space d)
   have zu := diagonal u
   have zv := diagonal v
   dsimp only [q] at equation zu zv
-  simp only [map_add, inner_add_left, inner_add_right, real_inner_comm (M v) u] at equation
+  have swap : ⟪M v, u⟫_ℝ = ⟪u, M v⟫_ℝ := real_inner_comm _ _
+  simp only [map_add, inner_add_left, inner_add_right] at equation
+  rw [swap] at equation
   linarith only [equation, zu, zv]
 
 end EuclideanMidpointRigidity.EikonalNormal
