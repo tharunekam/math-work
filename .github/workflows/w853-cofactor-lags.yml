@@ -1,0 +1,43 @@
+name: W853 exact natural cofactor lag enclosures
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths: ['.github/workflows/w853-cofactor-lags.yml']
+permissions:
+  contents: read
+jobs:
+  lag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [61,69,77,85,93,101,109,117]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w853/arithmetic
+      - name: Compute signed first-cofactor lag bounds
+        env:
+          FIRST: ${{ matrix.first }}
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w853/arithmetic
+          mkdir -p "$RUNNER_TEMP/lag"
+          for ((n=FIRST; n<FIRST+8; n++)); do
+            node --max-old-space-size=5500 exact-cofactor-lags.js "$n" "$n" > "$RUNNER_TEMP/lag/$n.json"
+            node - "$n" "$RUNNER_TEMP/lag/$n.json" <<'JS'
+          const fs=require('node:fs'),n=Number(process.argv[2]),[row]=JSON.parse(fs.readFileSync(process.argv[3]));
+          const ref=require('./natural-normalized-21-169.json').rows.find(x=>x.order===n);
+          if(row.order!==n||row.naturalPermanent!==ref.permanent||row.lagRows.length!==n-2)throw Error('independent prefix permanent or row count mismatch');
+          console.log('Verified order',n,'minimum full lag sum',row.minimumLagSum,'in units',row.units);
+          JS
+          done
+      - name: Archive checked rows
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w853-signed-lags-${{ matrix.first }}
+          path: ${{ runner.temp }}/lag/*.json
+          if-no-files-found: error
