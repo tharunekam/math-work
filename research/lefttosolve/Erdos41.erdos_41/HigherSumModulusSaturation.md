@@ -14,7 +14,7 @@ More precisely, put \(\ell_*=\max_r\ell_r\). For \(M\ge n^k\) the fraction of di
 \]
 In particular every sequence of super-\(n^k\) moduli preserves \((1-o(1))\binom{n+k-1}{k}\) singleton unordered \(k\)-sum labels.
 
-The integer divisibility condition holds whenever \(k\ge\lceil 2h/3\rceil\). If \(r\ge h-k\), take \(\ell_r=1\). Otherwise choose the first multiple at least \(h-k\); it is \(<2(h-k)\le k\). Smaller \(k\) also qualify in particular cases. For \(h=5,k=3\), the interval \([2,3]\) contains a multiple of each of \(1,2,3\). For \(h=7,k=4\), \([3,4]\) contains a multiple of each of \(1,2,3,4\). The case \(h=3,k=2\) recovers the orders of the direct, sharper-constant estimate in *QuadraticPairResidueScale.md*.
+The divisibility condition is equivalent to the simple threshold \(k\ge\lfloor 2h/3\rfloor\) for \(h\ge2\). Indeed it is equivalent to \(h-k\le\lfloor k/2\rfloor+1\). Necessity follows by taking \(r=\lfloor k/2\rfloor+1\), whose second multiple exceeds \(k\). For sufficiency, when \(r\ge h-k\) take its first multiple. Otherwise \(r\le h-k-1\), and the smallest multiple at least \(h-k\) is at most \(h-k+r-1\le 2(h-k)-2\le k\). Checking \(h\bmod3\) gives the stated floor. In particular the threshold covers the quadratic label count for \(B_4\), cubic for \(B_5\), and quartic for \(B_7\). The case \(h=3,k=2\) recovers the orders of the direct, sharper-constant estimate in *QuadraticPairResidueScale.md*.
 
 ## Exact primitive counting inequality
 
