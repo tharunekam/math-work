@@ -1,0 +1,9 @@
+# A common finite seed for any finite collection of drivers
+
+Given finitely many nonwhite repeating drivers, one can construct a single finite initial western row on any prescribed arithmetic progression of seeds that gives a black-time witness for each driver. Write the progression as a+2^e m k, m odd. If there are N drivers and all periods are at most L, the constructed index satisfies k<2^(NL). Driver i has a witness in its own L-tick block starting at age e+iL.
+
+At age e+j the choice of bit j of k changes the starting seed by an odd multiple of 2^(e+j). Under any one chosen driver this flips exactly that boundary observation and preserves every earlier observation. The earlier observations can each have used a different driver. Choose the next index bit to prescribe one desired observation, then repeat. Use the ith driver throughout its own block and prescribe its next bit as the desired boundary value. A nonwhite periodic word contributes a black tick inside every full period.
+
+The quantifier order matters. The construction chooses a common seed for a given finite collection. Hee-San’s canonical hypotheses demand a witness for every individual finite seed and every allowed driver. The singleton-center claim remains open. This proof extends the finite first-discrepancy identity and the earlier arbitrary-seed count. [Exact translated interval theorem](arithmetic-lines.md) · [Sponsor and upstream sources](source-comparison.md)
+
+The independent replay constructed 15 seeds on three different progressions and re-evolved each from time zero at every requested tick. Its largest family contains all 57 nonzero binary period words of lengths one through five, with 285 prescribed observations for the same seed. The new Lean declarations await stock kernel verification. [Checked numeric seeds and counts](simultaneous-replay.json)
