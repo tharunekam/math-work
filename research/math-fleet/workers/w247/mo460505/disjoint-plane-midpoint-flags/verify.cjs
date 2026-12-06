@@ -72,7 +72,26 @@ function midpointFlags() {
       minimumLines[subset.size] = Math.min(minimumLines[subset.size], lineCount);
     }
     assert(Math.max(...Object.keys(threeCenterScores).map(Number)) === 5, 'third line transversal maximum');
-    return {counts, twoCenterScores, threeCenterScores, minimumLines};
+    const packings = [];
+    for (let i = 0; i < 26; i++) for (let j = 0; j < i; j++) {
+      for (let k = 0; k < j; k++) for (let h = 0; h < k; h++) {
+        const indices = [h, k, j, i];
+        if (new Set(indices.flatMap(index => blocks[index])).size === 12) packings.push(indices);
+      }
+    }
+    let packingCertificate;
+    if (packings.length === 13) {
+      const scarce = blocks.map((_, i) => i).filter(i => packings.filter(a => a.includes(i)).length === 1);
+      assert(scarce.length === 13, 'scarce line class');
+      assert(packings.every(a => a.filter(i => scarce.includes(i)).length === 1), 'one scarce line per full packing');
+      packingCertificate = {packings: 13, scarce: scarce.map(i => blocks[i]), edgeUpper: 95};
+    } else {
+      assert(packings.length === 8, 'noncyclic full packing count');
+      const hittingSet = [6, 10, 21, 23];
+      assert(packings.every(a => a.some(i => hittingSet.includes(i))), 'four-line hitting set');
+      packingCertificate = {packings: 8, hittingSet: hittingSet.map(i => blocks[i]), edgeUpper: 94};
+    }
+    return {counts, twoCenterScores, threeCenterScores, minimumLines, packingCertificate};
   }
 
   const models = [census(cyclic), census(changed)];
@@ -110,7 +129,33 @@ function midpointFlags() {
   const fixedPairUpper = Math.max(...maximaByLargest.map(x => x.triangles));
   const unorderedPairLower = Math.ceil(evenLower / (2 * fixedPairUpper));
   assert(fixedPairUpper === 1117 && unorderedPairLower === 1178, 'pair support bounds');
+  const maximumEdges = Math.max(...models.map(m => m.packingCertificate.edgeUpper));
+  const momentBudget = 3 * maximumEdges;
+  const refinedMaxima = [];
+  for (let t = 2; t <= 13; t++) {
+    const height = Math.min(t, 17 - t);
+    const remaining = 169 - t;
+    const budget = momentBudget - t * (t - 1) / 2;
+    // dp[n][b] bounds flags using n matches at pair-moment cost at most b.
+    const dp = Array.from({length: remaining + 1}, () => new Int16Array(budget + 1).fill(-1));
+    dp[0].fill(0);
+    for (let n = 1; n <= remaining; n++) {
+      for (let k = 1; k <= Math.min(height, n); k++) {
+        const cost = k * (k - 1) / 2;
+        for (let b = cost; b <= budget; b++) {
+          if (dp[n - k][b - cost] >= 0) {
+            dp[n][b] = Math.max(dp[n][b], dp[n - k][b - cost] + triangleCap[k]);
+          }
+        }
+      }
+    }
+    refinedMaxima.push({t, triangles: triangleCap[t] + dp[remaining][budget]});
+  }
+  const refinedPairUpper = Math.max(...refinedMaxima.map(v => v.triangles));
+  const refinedUnorderedLower = Math.ceil(evenLower / (2 * refinedPairUpper));
+  assert(refinedPairUpper === 528 && refinedUnorderedLower === 2491, 'two-budget bound');
   return {models, planes, disjointPerPlane, exteriorLines, sumDegree, sumSquares,
+    maximumEdges, momentBudget, refinedMaxima, refinedPairUpper, refinedUnorderedLower,
     triangleCap, maximaByLargest, fixedPairUpper, unorderedPairLower,
     lowerEdgesPerPlane, disjointExtensionsPerSide: [low, high],
     correction, threeTimesLower, evenLower, allFlags: planes * 120 * 260};
