@@ -120,7 +120,9 @@
       "windows_run": 47583100119,
       "windows_source": "dfdc921a884ab7074dc935ead1ff374359d4c340",
       "kernel_job": 145871845867,
-      "receipt": "verification/windows-finite-47583100119.json"
+      "receipt": "verification/windows-finite-47583100119.json",
+      "independent_linux_run": 47574186645,
+      "independent_linux_job": 145843657578
     },
     {
       "cutoff": 83,
@@ -132,7 +134,9 @@
       "windows_run": 47583100119,
       "windows_source": "dfdc921a884ab7074dc935ead1ff374359d4c340",
       "kernel_job": 145871845867,
-      "receipt": "verification/windows-finite-47583100119.json"
+      "receipt": "verification/windows-finite-47583100119.json",
+      "independent_linux_run": 47575186484,
+      "independent_linux_job": 145846772105
     },
     {
       "cutoff": 89,
@@ -144,7 +148,9 @@
       "windows_run": 47583100119,
       "windows_source": "dfdc921a884ab7074dc935ead1ff374359d4c340",
       "kernel_job": 145871845867,
-      "receipt": "verification/windows-finite-47583100119.json"
+      "receipt": "verification/windows-finite-47583100119.json",
+      "independent_linux_run": 47577092765,
+      "independent_linux_job": 145852805245
     },
     {
       "cutoff": 97,
@@ -156,7 +162,9 @@
       "windows_run": 47583100119,
       "windows_source": "dfdc921a884ab7074dc935ead1ff374359d4c340",
       "kernel_job": 145871845867,
-      "receipt": "verification/windows-finite-47583100119.json"
+      "receipt": "verification/windows-finite-47583100119.json",
+      "independent_linux_run": 47577092765,
+      "independent_linux_job": 145852805245
     }
   ],
   "admissible_tuple_bounds": {
@@ -269,7 +277,25 @@
     },
     "extended_runner": "windows-2022",
     "source_replay": "verification/seven-transfer-source-replay.json",
-    "seven_case_strict_run": 47594959083
+    "seven_case_strict_run": 47594959083,
+    "original_71_family": {
+      "source": "b8c1c7f4b76971c4c67dbc689f7924e97a03736c",
+      "run": 47569183030,
+      "job": 145827817425,
+      "axiom_reports": 45,
+      "verdict": "ACCEPTED_WITH_THREE_LINT_WARNINGS",
+      "accepted": [
+        "survivor_difference_dvd",
+        "next_prime_bound_four_times",
+        "next_prime_bound_six_times",
+        "translate_sieve_packet",
+        "next_prime_bound_of_packet",
+        "next_prime_bound_of_wheel",
+        "next_prime_bound_eight_times",
+        "next_prime_bound_ten_times"
+      ],
+      "repairs": "The unused TailMatching simp argument previously corrected; now remove the redundant private positivity argument and the unnecessary tactic combinator in WheelComponent."
+    }
   },
   "original_67_preservation": {
     "status": "ARCHIVED_AND_BYTE_VERIFIED",
@@ -350,5 +376,18 @@
     "corrected_source": "uniform/FactorialUniform.lean",
     "repair": "Identify the position by a separate integer equality, then apply dvd_add directly.",
     "status": "Original two runs failed; correction and integrated strict kernel pending."
+  },
+  "fractional_gap_83": {
+    "theorem": "Fleet687.Fractional83.strict_fractional_integrality_gap",
+    "run": 47575186484,
+    "job": 145846772105,
+    "verdict": "KERNEL_ACCEPTED_ZERO_DIAGNOSTICS",
+    "statement": "At length 216 the weight-120 fractional residue classes meet every site within each prime budget, while an integral cover at cutoff 83 is impossible."
+  },
+  "four_site_obstruction": {
+    "run": 47575186395,
+    "job": 145846771494,
+    "verdict": "KERNEL_ACCEPTED_WITH_THREE_UNUSED_SIMP_WARNINGS",
+    "repair": "Remove the three compiler-identified redundant Nat.add_mod arguments, and require fatal warnings for the replay."
   }
 }

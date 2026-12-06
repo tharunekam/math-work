@@ -44,7 +44,8 @@ theorem survivor_diameter_of_block {a : ℕ → ℕ} {z y step width diameter : 
     have mt := Nat.mul_le_mul_left step large
     have eq : step*(j-1)+step*(width+1) = step*(j+width) := by
       rw [← Nat.mul_add]
-      congr 1 <;> omega
+      congr 1
+      omega
     dsimp [offset] at near on_
     omega
   exact False.elim (wall t jt stop (et ▸ hn))

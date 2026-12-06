@@ -37,7 +37,7 @@ def main():
         source = dest / (name + ".lean")
         blob = source.read_bytes()
         assert not re.search(rb"\b(sorry|admit|axiom|native_decide|sorryAx)\b", blob)
-        args = ["lean", "-j1", "-o", name + ".olean", name + ".lean"]
+        args = ["lean", "-j1", "-DwarningAsError=true", "-o", name + ".olean", name + ".lean"]
         r = subprocess.run(args, cwd=dest, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         log = r.stdout.decode()
         (report / (name + ".log")).write_text(log)

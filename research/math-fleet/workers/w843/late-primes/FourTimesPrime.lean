@@ -16,7 +16,7 @@ theorem next_survivor_toward {a : ℕ → ℕ} {z y u v : ℕ}
   exact ⟨k, ⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩, free⟩,
     hk, by omega, by change k-u ≤ G; omega⟩
 
-private theorem only_double_step {p u v : ℕ} (hp : 0 < p) (uv : u < v)
+private theorem only_double_step {p u v : ℕ} (uv : u < v)
     (small : v-u < 4*p) (multiple : 2*p ∣ v-u) : v = u+2*p := by
   obtain ⟨m, eq⟩ := multiple
   by_cases zero : m = 0
@@ -83,11 +83,11 @@ theorem survivor_pair_at_four_times {x z p y : ℕ} (three : 3 ≤ z)
     rcases (Nat.dvd_prime prime).mp dv with h | h <;> omega
   intro u v hu hv uv
   obtain ⟨k, hk, uk, kv, short⟩ := next_survivor_toward hv uv
-  have kpos := only_double_step prime.pos uk (lt_of_le_of_lt short gap) (survivor_difference_dvd (by omega) zp prime only a cover hu hk uk)
+  have kpos := only_double_step uk (lt_of_le_of_lt short gap) (survivor_difference_dvd (by omega) zp prime only a cover hu hk uk)
   by_contra ne
   have before : k < v := by omega
   obtain ⟨l, hl, kl, _, short2⟩ := next_survivor_toward hv before
-  have lpos := only_double_step prime.pos kl (lt_of_le_of_lt short2 gap) (survivor_difference_dvd (by omega) zp prime only a cover hk hl kl)
+  have lpos := only_double_step kl (lt_of_le_of_lt short2 gap) (survivor_difference_dvd (by omega) zp prime only a cover hk hl kl)
   have left : survivesThrough a z y (u+2*p) := kpos ▸ hk
   have right : survivesThrough a z y (u+4*p) := by
     have eq : l = u+4*p := by omega

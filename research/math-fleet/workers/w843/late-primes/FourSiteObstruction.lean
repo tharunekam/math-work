@@ -17,7 +17,7 @@ theorem uncovered_in_four {p d : Nat} (hp : 0 < p) (hd : 0 < d) (rem : d % p ≠
   rintro ⟨a, b, all⟩
   have hdp : d < p+d := by omega
   have hpq : p < p+d := by omega
-  have residue : (p+d) % p = d % p := by simp [Nat.add_mod]
+  have residue : (p+d) % p = d % p := by simp
   have h0 : 0 = a % p ∨ 0 = b % (p+d) := by
     simpa only [Covered, Nat.zero_mod] using all 0 (by simp)
   have h1 : d % p = a % p ∨ d = b % (p+d) := by
@@ -34,7 +34,7 @@ theorem all_deletions_covered (p d : Nat) :
     (∀ n ∈ [0, p, p+d], Covered p (p+d) 0 0 n) ∧
     (∀ n ∈ [0, d, p+d], Covered p (p+d) d 0 n) ∧
     (∀ n ∈ [0, d, p], Covered p (p+d) 0 d n) := by
-  have residue : (p+d) % p = d % p := by simp [Nat.add_mod]
+  have residue : (p+d) % p = d % p := by simp
   refine ⟨?_, ?_, ?_, ?_⟩ <;> intro n hn <;>
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hn <;>
     rcases hn with rfl | rfl | rfl <;> simp [Covered, residue]
@@ -42,7 +42,7 @@ theorem all_deletions_covered (p d : Nat) :
 /-- Each color has a pair, while the two disjoint p-pairs cover all sites. -/
 theorem individual_pairs (p d : Nat) :
     0 % p = p % p ∧ d % p = (p+d) % p ∧ 0 % (p+d) = (p+d) % (p+d) := by
-  simp [Nat.add_mod]
+  simp
 
 #print axioms uncovered_in_four
 #print axioms all_deletions_covered
