@@ -37,17 +37,33 @@ def already_closed(neighbors, pivot, vertex):
                for x in neighbors[pivot] for y in neighbors[vertex])
 
 
+def encoded_column(source, name):
+    pattern = rf"^private def {name} \(i : ℕ\) : ℕ :=\n  \({name}Data >>> \((\d+)\*i\)\)"
+    width, = re.findall(pattern, source, re.M)
+    return table(source, name, int(width))
+
+
+def has_simple_route(neighbors, pivot, vertex, remaining, used):
+    if remaining == 0:
+        return pivot in neighbors[vertex]
+    return any(candidate != pivot and not used & (1 << candidate)
+               and has_simple_route(neighbors, pivot, candidate, remaining - 1, used | (1 << candidate))
+               for candidate in neighbors[vertex])
+
+
 def packed_rows(source):
-    block_length = table(source, "blockLength", 162)
-    block_start = table(source, "blockStart", 18)
-    basis = table(source, "base", 209)
-    group_presence = table(source, "groupPresence", 32)
-    guard_start = table(source, "firstGuardRow", 10)
-    guard_neighbors = table(source, "guardPresence", 21)
+    block_length = encoded_column(source, "blockLength")
+    block_start = encoded_column(source, "blockStart")
+    basis = encoded_column(source, "base")
+    group_presence = encoded_column(source, "groupPresence")
+    guard_start = encoded_column(source, "firstGuardRow")
+    guard_neighbors = encoded_column(source, "guardPresence")
+    total, = re.findall(r"private theorem allRows \(i : Fin (\d+)\)", source)
+    automatic = "sharedAutomaticActions i r.pivot" in source
     literal, = re.findall(r"^private def blockData : ℕ := (0x[0-9a-f]+)$", source, re.M)
     blocks = int(literal, 16)
     rows = []
-    for index in range(1049):
+    for index in range(int(total)):
         block, slot = divmod(index, 16)
         header = block_length(block)
         width, sizes = header % 16, header // 16
@@ -89,19 +105,31 @@ def packed_rows(source):
         for vertex in range(order + (order < 21)):
             child = None
             if vertex != pivot and vertex not in seen and not already_closed(neighbors, pivot, vertex):
-                if not tail & 1:
-                    tail >>= 1
-                else:
+                closed = (automatic and neighbors[vertex] and order >= 8
+                          and (has_simple_route(neighbors, pivot, vertex, 6, 1 << vertex)
+                               or order >= 16 and has_simple_route(neighbors, pivot, vertex, 14, 1 << vertex)))
+                if closed:
+                    # The kernel synthesizes this path from the graph and consumes zero payload bits.
+                    actions.append(None)
+                    continue
+                if automatic:
+                    if tail & 1 == 0:
+                        tag, tail = 5, tail >> 1
+                    else:
+                        tag, tail = (1 if tail & 3 == 1 else 7), tail >> 2
+                elif tail & 1:
                     tag, tail = tail & 7, tail >> 3
-                    if tag == 7:
-                        _, tail = variable(tail >> 5)
-                    elif tag != 3:
-                        distance, tail = variable(tail)
-                        child = max(0, index - 1 - distance)
-                        if tag == 1:
-                            count, tail = tail & 31, tail >> 5
-                            changed_names = field(tail, 0, count).bit_count()
-                            tail >>= count + 5 * changed_names
+                else:
+                    tag, tail = 3, tail >> 1
+                if tag == 7:
+                    _, tail = variable(tail >> 5)
+                elif tag != 3:
+                    distance, tail = variable(tail)
+                    child = max(0, index - 1 - distance)
+                    if tag == 1:
+                        count, tail = tail & 31, tail >> 5
+                        changed_names = field(tail, 0, count).bit_count()
+                        tail >>= count + 5 * changed_names
             actions.append(None if field(mask, vertex, 1) else child)
         if tail:
             raise ValueError(f"unconsumed row bits at {index}")

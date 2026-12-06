@@ -1,4 +1,4 @@
-"""Verify the six explicit marked-vertex reversals and all reachable dependencies in the distance-six proof."""
+"""Replay mark-reversing subgraph certificates and every reachable source dependency."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -7,11 +7,11 @@ import sys
 from geodesic_surplus import packed_rows
 
 
-def replay(worker):
-    plan = json.loads((worker / "checker/distance-six-reversed-copies.json").read_bytes())
+def replay(worker, plan_file="checker/distance-six-reversed-copies.json"):
+    plan = json.loads((worker / plan_file).read_bytes())
     raw = (worker / "corrected-packet" / plan["target"]).read_bytes()
     if sha256(raw).hexdigest() != plan["sha256"]:
-        raise ValueError("the registered distance-six source changed")
+        raise ValueError("the registered source changed")
     rows = packed_rows(raw.decode("utf-8"))
     witnesses = {}
     for item in plan["witnesses"]:
@@ -68,4 +68,8 @@ def replay(worker):
 
 
 if __name__ == "__main__":
-    print(json.dumps(replay(Path(sys.argv[1]).resolve()), indent=2))
+    worker = Path(sys.argv[1]).resolve()
+    if len(sys.argv) == 2:
+        print(json.dumps(replay(worker), indent=2))
+    else:
+        print(json.dumps({plan: replay(worker, plan) for plan in sys.argv[2:]}, indent=2))
