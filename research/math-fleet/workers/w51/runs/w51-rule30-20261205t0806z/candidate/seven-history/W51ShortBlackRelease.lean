@@ -44,7 +44,8 @@ private theorem observation (s : Nat → Int → Bool) (ev : Evolves s) (T : Nat
       change s ((T+t)+1) (c+1)=xor (s (T+t) (c+1-1)) (s (T+t) (c+1) || s (T+t) (c+1+1)) at rule
       rw [Nat.testBit_xor,Nat.testBit_or,mask_value w x inside,ih 0 (by omega) (by omega),
         ih 1 (by omega) (by omega),rule,show c+1-1=c by omega,black t (by omega)]
-      rw [show c+((1+1 : Nat) : Int)=c+1+1 by omega]
+      rw [show c+((0+1 : Nat) : Int)=c+1 by omega,
+        show c+((1+1 : Nat) : Int)=c+1+1 by omega]
     | succ j =>
       change (plane w t j ^^^ (plane w t (j+1) ||| plane w t (j+2))).testBit x=
         s ((T+t)+1) (c+((j+1+1 : Nat) : Int))
