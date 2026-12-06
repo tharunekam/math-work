@@ -1,0 +1,37 @@
+name: W102 coupled native and nonnative carrier geometry
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/joint-work/requests/first.json'
+permissions: {}
+jobs:
+  classify:
+    if: github.repository == 'tharunekam/math-work' && startsWith(github.event.head_commit.message, '[w102-joint-1170]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [0, 1, 2, 3]
+    concurrency:
+      group: w102-joint-1170-physical-${{ matrix.lane }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Rebuild the signed masks and balanced template catalogue
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/joint-carriers"
+          mkdir -p "$work/base" "$work/primary"
+          node 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/global-vector-hosts/export-inputs.mjs' "$work/base"
+          node 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/global-vector-hosts/signed-638103/export.mjs' "$work/base"
+          node 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/project-1170.mjs' 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/native-36-after-seven-fragment-obstructions.json' "$work/primary"
+      - name: Extend unfinished disjoint native-carrier cases
+        run: python3 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/joint-work/advance.py' '${{ matrix.lane }}' "$RUNNER_TEMP/joint-carriers"
