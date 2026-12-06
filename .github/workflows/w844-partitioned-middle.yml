@@ -40,7 +40,8 @@ jobs:
           base = "repos/tharunekam/math-work/actions/runs/"
           rows = []
           for number, sha in [(47599616129, "b916aaf52d64e33636d4f4ef623a4d2ea8df0fcd"),
-                              (47610853290, "13d746b5d736db6a046050d9a85618f81b865f98")]:
+                              (47610853290, "13d746b5d736db6a046050d9a85618f81b865f98"),
+                              (47619358930, "4903fd0aa423dd1c29f9db43ac7679731dc706d1")]:
               data = subprocess.run(["gh", "api", base + str(number)], capture_output=True, text=True)
               if data.returncode:
                   rows.append({"run": number, "read_error": data.stderr})
@@ -150,6 +151,9 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
+      - name: Build the exact enrolled parent library and retain its olean hash
+        shell: bash
+        run: python3 -X utf8 work/"$WORKER"/prewarm.py
       - name: Run each stock check and preserve its original receipt immediately
         env:
           GH_TOKEN: ${{ github.token }}

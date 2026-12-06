@@ -60,7 +60,7 @@ for index, target in enumerate(targets):
     blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
     (directory / "proof-blob.txt").write_text(blob + "\n")
     (directory / "proof.sha256").write_text(hashlib.sha256(source).hexdigest() + "  " + target + "\n")
-    for filename in ("lean-version.txt", "clean-commit.txt", "clean.commit"):
+    for filename in ("lean-version.txt", "clean-commit.txt", "clean.commit", "prewarm.json"):
         (directory / filename).write_bytes((results / filename).read_bytes())
     with (directory / "lint.json").open("w") as output, (directory / "lint.stderr").open("w") as error:
         lint = subprocess.run(
