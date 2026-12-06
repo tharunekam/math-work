@@ -25,7 +25,7 @@ function missing(a,L,I){
  let root=0;for(let s=L-1;s>=0;s--){
  // A vector can initially use the suffix only if its new first coordinate is zero.
  root=branch(2*s,branch(2*s+1,root,1),1);
- for(let j=0;j<10;j++){const n=a+s;if(j<9?n%(j+1)!==0:!I.p[n%10080])continue;
+ for(let j=0;j<10;j++){const n=a+s;if(I.omit&&I.omit.has(n*10+j))continue;if(j<9?n%(j+1)!==0:!I.p[n%10080])continue;
   let shifted=new Map,meet=new Map;
   function translate(v){if(v<2)return v;if(shifted.has(v))return shifted.get(v);
     let i=Math.floor(level[v]/2),k=2*i,b=I.cols[j][i-s],ch=[];
