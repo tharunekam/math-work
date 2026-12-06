@@ -40,21 +40,33 @@ def build(worker, package, artifact, metadata, run_file, job_file, output, indic
     allowed = ("success", "failure") if partial else ("success",)
     run = json.loads(run_file.read_bytes())
     jobs = json.loads(job_file.read_bytes())["jobs"]
+    job = next((candidate for candidate in jobs if candidate["id"] == registration["job"]), None)
+    matrix = "expected_job" in registration
     if (run["id"] != registration["run"] or run["path"] != registration["path"]
             or run["repository"]["full_name"] != "tharunekam/math-work" or run["head_sha"] != registration["worker"]
-            or run["head_branch"] != "research/math-fleet/w402" or run["conclusion"] not in allowed
-            or run["status"] != "completed" or len(jobs) != 1 or jobs[0]["id"] != registration["job"]
-            or jobs[0]["run_id"] != run["id"] or jobs[0]["conclusion"] != run["conclusion"]
-            or jobs[0]["status"] != "completed"):
-        raise ValueError("the registered clean stock run has no complete applicable verdict")
+            or run["head_branch"] != "research/math-fleet/w402" or job is None
+            or job["run_id"] != run["id"] or job["conclusion"] not in allowed or job["status"] != "completed"):
+        raise ValueError("the registered clean stock job has no complete applicable verdict")
+    if matrix:
+        if job["name"] != registration["expected_job"] or job["conclusion"] != "success":
+            raise ValueError("incorrect original matrix member")
+    elif (run["conclusion"] not in allowed or run["status"] != "completed"
+          or len(jobs) != 1 or job["conclusion"] != run["conclusion"]):
+        raise ValueError("aggregate verification status changed")
     zip_info = json.loads(metadata.read_bytes())
-    expected_name = ("w402-two-reductions-" if package == "pair" else "w402-far-steps-")+str(run["id"])
+    expected_name = registration.get("artifact")
+    if expected_name is None:
+        expected_name = ("w402-two-reductions-" if package == "pair" else "w402-far-steps-") + str(run["id"])
     if (zip_info["name"] != expected_name or zip_info["workflow_run"]["id"] != run["id"] or zip_info["workflow_run"]["head_sha"] != run["head_sha"]
             or zip_info["digest"] != "sha256:"+digest(artifact.read_bytes())
             or artifact.stat().st_size != zip_info["size_in_bytes"]):
         raise ValueError("artifact identity or original archive bytes changed")
     sources = spec["files"]
-    if package == "pair":
+    if "prerequisite_index" in registration:
+        parent = sources[registration["prerequisite_index"]]
+        prerequisites = {i:(parent["path"],parent["blob"]) for i in required}
+        selection = [sources[i]["path"] for i in required]
+    elif package == "pair":
         parent = spec["prerequisite"]
         prerequisites = {0:(parent["path"], parent["sha"]), 1:(sources[0]["path"], sources[0]["blob"])}
         selection = [sources[i]["path"] for i in required]
@@ -96,7 +108,7 @@ def build(worker, package, artifact, metadata, run_file, job_file, output, indic
                          "source_commit":registration["source"],"source_branch":"research/math-fleet/w402",
                          "source_path":"research/math-fleet/workers/w402/"+f["source"],"author_worker":"w402",
                          "checked_against":spec["base"],"prerequisite_path":pre,"prerequisite_blob":pre_blob,
-                         "checker_run":run["id"],"checker_job":jobs[0]["id"],"verified_clean_commit":spec["head"],
+                         "checker_run":run["id"],"checker_job":job["id"],"verified_clean_commit":spec["head"],
                          "formal_commit":FORMAL,"mathlib_commit":MATHLIB})
             payload[source_path] = raw
             payload[verdict_path] = receipt
@@ -116,7 +128,7 @@ def build(worker, package, artifact, metadata, run_file, job_file, output, indic
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("package",choices=["pair","far"])
+    parser.add_argument("package",help="entry in publication/stock-intakes.json")
     for arg in ["worker","artifact","metadata","run_file","job_file","output"]:
         parser.add_argument(arg,type=Path)
     parser.add_argument("--indices", type=int, nargs="+",
