@@ -73,7 +73,8 @@ def verify():
                 }, ensure_ascii=True, separators=(",", ":")), flush=True)
                 continue
             audit = Path("W863Audit.lean")
-            audit.write_text("import " + name + "\n" + "".join("#print axioms " + d + "\n" for d in decls),
+            audit.write_text("import " + name + "\nset_option pp.width 1000\n" + "".join(
+                "#print axioms " + d + "\n" for d in decls),
                              encoding="utf-8")
             reply = run(["lake", "env", "lean", str(audit)])
             row["audit"] = reply
