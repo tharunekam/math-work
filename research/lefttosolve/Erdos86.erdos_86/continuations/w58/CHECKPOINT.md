@@ -547,3 +547,7 @@ For any cube graph, a persistent density above one half requires exponential imb
 ### Actual face restrictions and a five-cube obstruction
 
 Coordinate injections now have formal source for exact empty-face and occupied-edge readback. A 23-edge five-cube graph has only 0-, 1- or 3-edge square faces and at most four empty faces through each vertex, yet its retained graph contains a cycle with negative Clifford sign. The 14-cycle, axis-major mask and exhaustive face/vertex counts are in no_two_incidence_four.js and its receipt. Thus incidence four permits a failure of switching balance. The universal positive-cone bound and incidence-three balance remain open.
+
+### Stability at the signed-fiber optimum
+
+A missed output incurs its entire price in the weighted deficit. At generic prices every exact maximizer in the unit signed-fiber class is globally bijective; in odd dimension at uniform prices there are at most four missing outputs per edge of deficit. Two-axis output moments exactly equal the empty fraction plus the full fraction minus the opposite-pair fraction. In the 0/1/3 class, generic-price maximizers therefore have every face covered. The replay passed 126,480 omitted-pattern bounds and 12,304 geometric moment identities. Native run 47614059154 checks the signed-fiber graph theorem, sharp localization and actual face restrictions at stage 5a09f85657df61007ad84722adb516b7fd6a00d6.

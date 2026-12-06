@@ -48,7 +48,7 @@ function audit(n,flags,out) {
   return {A,L};
 }
 const byDimension=[];
-let weightedOrderBounds=0, achievedWeightedMaxima=0, signedTailChecks=0;
+let weightedOrderBounds=0, achievedWeightedMaxima=0, signedTailChecks=0, missingScoreBounds=0, cornerMoments=0;
 for(let n=1;n<=3;n++) {
   const E=n*(1<<(n-1)),count=2**E;
   let balanced=0,free=0;
@@ -63,12 +63,37 @@ for(let n=1;n<=3;n++) {
       if(flags[x][i]&&flags[x][j]&&flags[x^(1<<i)][j]&&flags[x^(1<<j)][i])squareFree=false;
     }
     if(squareFree)free++;
+    const occupied = new Set(out);
+    const missing = (1 << n) - occupied.size;
+    const fiberSizes = Array(1 << n).fill(0);
+    for (const y of out) fiberSizes[y]++;
+    check(out.filter(y => fiberSizes[y] > 1).length <= 2*missing, "colliding inputs");
+    for (let i=0; i<n; i++) for (let j=i+1; j<n; j++) {
+      let geomMoment=0;
+      for (let x=0; x<(1<<n); x++) {
+        if ((x>>i&1) || (x>>j&1)) continue;
+        const a=flags[x][i], b=flags[x][j], c=flags[x^(1<<j)][i], d=flags[x^(1<<i)][j];
+        const count=a+b+c+d;
+        if (count===0 || count===4) geomMoment+=4;
+        else if (count===2 && (a*c+b*d)) geomMoment-=4;
+      }
+      const outputMoment=out.reduce((z,y)=>z+(2*(y>>i&1)-1)*(2*(y>>j&1)-1),0);
+      check(geomMoment===outputMoment && Math.abs(geomMoment)<=2*missing, "corner moment");
+      cornerMoments++;
+    }
     const rows=Array.from({length:n},(_,i)=>flags.reduce((s,v)=>s+2*v[i]-1,0));
     for(let j=0;j<prices.length;j++){
       const score=prices[j].reduce((s,w,i)=>s+w*rows[i],0);
       let mass=A,bound=0;
       for(const v of ordered[j]){const take=Math.min(mass,L);bound+=take*v;mass-=take;}
       check(mass===0 && score<=bound,"signed-mass ordered capacity");weightedOrderBounds++;
+      if (L<=1) {
+        const deficit=ordered[j].reduce((s,t)=>s+t,0)-score;
+        for (let t=1;t<=n+1;t++) {
+          check(t*(missing-ordered[j].filter(v=>v<t).length)<=deficit, "omitted score mass");
+          missingScoreBounds++;
+        }
+      }
       if(squareFree && L<=1)maxima[j]=Math.max(maxima[j],score);
     }
   }
@@ -98,4 +123,4 @@ for(const n of [3,6,9,12]){
   check([...counts.values()].every(c=>c===2**(n/3)) && [...signed.values()].every(t=>t===0),"block fibers");
   blockExamples.push({dimension:n,occupiedPatterns:counts.size,multiplicity:2**(n/3),signedImbalance:0});
 }
-console.log(JSON.stringify({byDimension,blockExamples,weightedOrderBounds,achievedWeightedMaxima,signedTailChecks,kernelChecked:false},null,2));
+console.log(JSON.stringify({byDimension,blockExamples,weightedOrderBounds,achievedWeightedMaxima,signedTailChecks,missingScoreBounds,cornerMoments,kernelChecked:false},null,2));

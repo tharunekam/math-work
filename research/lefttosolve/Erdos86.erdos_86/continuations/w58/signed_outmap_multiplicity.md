@@ -52,3 +52,18 @@ The tail term is at most \(2T\exp(-nh^2/2)\): for a uniform pattern the exponent
 For an example, partition \(n=3k\) directions into cyclic triples and set \(O_i(x)=x_i\mathbin{\rm xor}x_{i+1}\) with the successor in its own triple. These outputs reverse in their own direction and hence define an orientation. Each nonempty outmap fiber permits an independent simultaneous bit flip on each triple, so every occupied output has \(2^k\) preimages. Complementing one triple changes the input shore, giving \(L=0\). In the associated graph the signed retention in row \(i\) depends on every bit except \(i\) and its successor. For any two distinct axes at least one of the two row flags therefore flips when crossing the other axis. No square can be full. Every directional density is exactly one half.
 
 The replay also checks every ternary weight vector through dimension three, including attainment in the larger class \(L\le1\). It checks the exponentially scaled entropy inequality with exact integers for all 4,114 spanning graphs through dimension three and checks the cyclic-triple examples through dimension twelve. The separately formalized theorem for exact unique-sink maxima passed the pinned kernel in run 47607812101; the entropy inequality here is a mathematical argument with an independent finite replay.
+
+
+## Missing output patterns at the exact bound
+
+Let \(g(y)=\sum_i w_i(2y_i-1)\) and let \(D=\sum_y |g(y)|-\sum_y a_y g(y)\) be the unnormalized deficit. For \(L\le1\), every summand is nonnegative. An output omitted by the outmap contributes its full \(|g(y)|\). If \(M\) is the number of omitted patterns, then for every \(\tau>0\)
+\[
+ M\le \#\{y:|g(y)|<\tau\}+D/\tau.
+\]
+For generic weights (all \(g(y)\ne0\)), equality in the score bound therefore forces a bijective outmap, and \(a_y=\operatorname{sgn}g(y)\) for every output. More generally there are exactly \(M\) preimages beyond the first among occupied patterns, so at most \(2M\) input vertices have a repeated output. In odd dimension and at uniform prices, every \(|g(y)|\ge1\) and \(D=4(E_{\max}-|E(H)|)\). In particular each edge below this class's maximum costs room for at most four omitted outputs.
+
+This bijectivity also restricts actual two-axis faces. For any two axes, let \(v_{ij},o_{ij},f_{ij}\) be the fractions of their faces empty, occupied by two opposite edges, and full, respectively. At each corner the product of the two signed outmap bits equals the product of the two signed edge-retention flags. Averaging the four corner products gives \(+1\) for an empty or full square, \(-1\) for two opposite edges, and zero otherwise. It follows that \(v_{ij}-o_{ij}+f_{ij}\) equals the corresponding second moment of the output law. That law has total variation distance exactly \(M/2^n\) from uniform, by counting the omitted outputs. Hence
+\[
+ |v_{ij}-o_{ij}+f_{ij}|\le 2M/2^n.
+\]
+In particular, for graphs in which all faces have 0, 1 or 3 edges, a generic-price exact maximizer under \(L\le1\) has no empty face. A near-maximizer in that class has every directional vacancy at most \(2M/2^n\). These conclusions concern the global outmap. Bijectivity on individual proper faces is a separate condition.
