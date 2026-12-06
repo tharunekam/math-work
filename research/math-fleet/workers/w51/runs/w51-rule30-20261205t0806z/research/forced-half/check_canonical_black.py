@@ -14,8 +14,8 @@ module=sys.argv[1] if len(sys.argv)>1 else "W51SingletonBlackRun"
 targets={
     "W51SingletonBlackRun":("W51ForcedPhysicalBlackRun","canonical-black-run",
         ["W51.SingletonBlackRun.center_clock","W51.SingletonBlackRun.center_row_after_run"]),
-    "W51ReachableReduction":("W51WallControlledPairs","canonical-reachable",
-        ["W51.ReachableReduction."+n for n in ("physical_seed","no_white_tail","western_in_cover","root_of_reachable")]),
+    "W51ReachableReduction":("W51WallGridCertificate","canonical-reachable",
+        ["W51.ReachableReduction."+n for n in ("physical_seed","no_white_tail","western_in_cover","root_of_reachable","root_of_cover","western_in_grid","root_of_grid")]),
 }
 required,result_name,exports=targets[module]
 path=Path("research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/canonical-black-run")/(module+".lean")

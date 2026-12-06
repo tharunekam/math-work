@@ -1,6 +1,7 @@
 import FormalConjectures.Other.Rule30
 import W51ForcedWordReduction
 import W51WallControlledPairs
+import W51WallGridCertificate
 
 /-! Hee-San's R2 reduces the singleton center to all finitely supported
 western halves. Here the finite seeds are further restricted to the
@@ -92,13 +93,13 @@ theorem no_white_tail (T : Nat) (white : ∀ t, T≤t → centerColumn t=false) 
   change west (M+(0+d)) 0=west (M+1+(0+d)) 0
   rw [Nat.zero_add,show M+1+d=M+(d+1) by omega,edge,edge]
 
-/-- The number of starts is bounded by the cubic recurrence from
-WallControlledPairs. Quantification is over positive preperiods N+1.
-The unknown forcing prior to that time is otherwise unrestricted. -/
-def ReachableArithmetic : Prop :=
-  ∀ N x : Nat, x∈W51.WallControlledPairs.cover N (.black 1) →
-    ∀ p z : Nat, 0<p → 0<z → z<2^p →
-      ∃ t, rows (digit p z) x t ≠ W51.ForcedCompanion.companion (digit p z) x t
+/-- Arithmetic separation restricted to a prescribed finite list of
+possible western seeds at each strictly positive preperiod. -/
+def OnCover (L : Nat → List Nat) : Prop :=
+  ∀ N x : Nat, x∈L N → ∀ p z : Nat, 0<p → 0<z → z<2^p →
+    ∃ t, rows (digit p z) x t ≠ W51.ForcedCompanion.companion (digit p z) x t
+
+def ReachableArithmetic := OnCover (fun N => W51.WallControlledPairs.cover N (.black 1))
 
 theorem western_in_cover (N : Nat) :
     rows centerColumn 0 (N+1)∈W51.WallControlledPairs.cover N (.black 1) := by
@@ -108,7 +109,8 @@ theorem western_in_cover (N : Nat) :
 
 /-- It suffices to establish the arithmetic discrepancy on the reachable
 cover at every width and every nonzero periodic word. -/
-theorem root_of_reachable : ReachableArithmetic → type_of% @Rule30.centerColumn_not_eventually_periodic := by
+theorem root_of_cover (L : Nat → List Nat) (contain : ∀ N, rows centerColumn 0 (N+1)∈L N) :
+    OnCover L → type_of% @Rule30.centerColumn_not_eventually_periodic := by
   intro arithmetic
   rintro ⟨p,pos,N,period⟩
   let T := N+1
@@ -131,7 +133,7 @@ theorem root_of_reachable : ReachableArithmetic → type_of% @Rule30.centerColum
       change centerColumn (T+(a-T))=true
       rwa [show T+(a-T)=a by omega]
   obtain ⟨z,hz,size,zw⟩ := encoded_nonwhite w p pos clock black
-  have separated := arithmetic N x (western_in_cover N) p z pos hz size
+  have separated := arithmetic N x (contain N) p z pos hz size
   rw [zw] at separated
   obtain ⟨t,on,equal⟩ := (W51.ForcedCompanion.separation_iff w x).mp separated
   have init (j : Nat) : west (T+0) j=x.testBit j := physical_seed T j
@@ -140,8 +142,24 @@ theorem root_of_reachable : ReachableArithmetic → type_of% @Rule30.centerColum
   rw [on,real,equal] at update
   cases h : w (t+1) <;> simp [h] at update
 
+theorem root_of_reachable : ReachableArithmetic → type_of% @Rule30.centerColumn_not_eventually_periodic :=
+  root_of_cover _ western_in_cover
+
+theorem western_in_grid (N : Nat) :
+    rows centerColumn 0 (N+1)∈W51.WallGrid.cover N 0 2 ∧
+      (W51.WallGrid.cover N 0 2).length*16^N≤20*21^N := by
+  rw [W51.WallControlledRows.shift]
+  exact W51.WallGridCertificate.black_seed (fun t => centerColumn (t+1)) N
+
+theorem root_of_grid :
+    OnCover (fun N => W51.WallGrid.cover N 0 2) → type_of% @Rule30.centerColumn_not_eventually_periodic :=
+  root_of_cover _ (fun N => (western_in_grid N).1)
+
 #print axioms physical_seed
 #print axioms no_white_tail
 #print axioms western_in_cover
 #print axioms root_of_reachable
+#print axioms root_of_cover
+#print axioms western_in_grid
+#print axioms root_of_grid
 end W51.ReachableReduction
