@@ -65,9 +65,12 @@ receipt=json.loads((fleet/"receipts/all-1129-cuts-252-profiles.json").read_text(
 originals=(stage/"blocks.txt").read_text().splitlines()
 assert len(originals)==48
 for n in originals+["ThirteenAllCuts"]:
-    digest=hashlib.sha256((stage/(n+".lean")).read_bytes()).hexdigest()
-    if receipt["modules"][n]["sha256"]!=digest:
+    file = stage/(n+".lean")
+    canonical = file.read_bytes().replace(b"\r\n", b"\n")
+    digest = hashlib.sha256(canonical).hexdigest()
+    if receipt["modules"][n]["sha256"] != digest:
         raise ValueError("Generated cut terms changed: "+n)
+    file.write_bytes(canonical)
 for root in ["ThirteenWordOrbitCore","ThirteenOrbitRepresentatives","ThirteenNineOrbit"]:
     shutil.copyfile(source/"finite"/(root+".lean"),stage/(root+".lean"))
     grade(root)

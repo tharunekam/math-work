@@ -118,13 +118,6 @@ jobs:
           Write-Host "Verified nine-core archive SHA256 $digest"
           7z x -y "-onine" $archive | Select-Object -Last 4
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $archive = Join-Path $env:RUNNER_TEMP "physical-models.zip"
-          curl.exe --fail --location --retry 3 --silent --show-error --header "Authorization: Bearer $env:ARCHIVE_TOKEN" --header "Accept: application/vnd.github+json" "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/actions/artifacts/15992560593/zip" -o $archive
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
-          if ($digest -ne "a7976a0ad69ddf7170532a4de296a029fedf8b6d20a7bc39ba1a9a77bc80d9f2") { throw "Invalid physical certificate digest" }
-          7z x -y "-ophysicals" $archive | Select-Object -Last 4
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Restore the pinned imports
         working-directory: formal
         shell: pwsh
