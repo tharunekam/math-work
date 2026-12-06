@@ -1,12 +1,12 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="c82e3c890ad87a4585093aec4baa930094b86c8f"
+BASE="20efcc5c3698ecbb6a0f451ade115d79ff1e0f54"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261206t0403z/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261206t0850z/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261206t0850z-residual-enumeration"
+RUN="mo316208-cap-auto-20261206t1225z-hall-residual"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -76,7 +76,7 @@ def guard(ops,legacy,now,claim):
         if any(w["status"]!="completed" for w in runs):raise RuntimeError("Overlapping queued W09 continuation")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=10 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=11 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -156,13 +156,15 @@ with tempfile.TemporaryDirectory() as work:
     # Full source and receipt manifest from frozen Git bytes, not a mutable checkout.
     deps={}
     for p in sorted(root.rglob("*")):
-        if p.is_file() and (p.suffix in (".py",".cpp") or "receipt" in p.name or "results.json"==p.name or p.name=="large-row-attempts.json" or p.name.endswith(".md") or p.name.endswith(".json") and any(d in p.parts for d in ("allowed-upper","triage-upper","cap-prefix-review"))):
+        if p.is_file() and (p.suffix in (".py",".cpp") or "receipt" in p.name or "results.json"==p.name or p.name in ("large-row-attempts.json","residual-support.json","MANIFEST.json","PACKED.json","controls.json","frozen-inputs.json") or p.name.endswith(".selected.json") or p.name.endswith(".md") or p.name.endswith(".json") and any(d in p.parts for d in ("allowed-upper","triage-upper","cap-prefix-review"))):
             rel=str(p.relative_to(research));raw=p.read_bytes()
             assert git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw)
             deps[rel]=sha(raw)
             if p.name.endswith(".receipt.json") or p.name in ("results.json","large-row-attempts.json"):
                 v=json.loads(raw)
-                if isinstance(v,dict):assert not v.get("exact_upper_verified",False) and not v.get("cap_full_replay",False)
+                records=v if isinstance(v,list) else [v]
+                for rec in records:
+                    if isinstance(rec,dict):assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
     print("FROZEN_INPUTS="+str(len(deps)),flush=True)
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
@@ -171,7 +173,7 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261206t0850z"
+        out=root/"cap-search"/"successor-20261206t1225z"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -232,16 +234,119 @@ with tempfile.TemporaryDirectory() as work:
             row=tuple(sorted(map(tuple,partial[str(rid)])))
             allfixed.append((sum(row[0]),row))
         full,_=replay(allfixed);assert len(full)==55
-        # Prior three neighborhoods were exhausted only in a truncated global
-        # catalogue. Include the 110-slot partial and a smaller flexible
-        # neighborhood; choose smaller one by exact recorded support.
-        smaller=max((x for x in residual["all_subsets"] if not x["zero_support_slots"] and x["fixed_slots"]<=60),key=lambda x:(x["fixed_slots"],x["min_support"],-x["mask"]))
-        masks=[1023,767,447,755,smaller["mask"]]
-        assert len(set(masks))==5
-        results=[];begin=monotonic()
+        # Exact bipartite degree support, not just per-slot nonemptiness.
+        # A candidate edge belongs to a perfect matching iff, relative to
+        # one perfect matching M, its tail -> M^{-1}(head) arc is on a
+        # directed cycle (loops allowed). Symmetric difference of matchings
+        # proves necessity; flipping an alternating cycle proves sufficiency.
+        # This is a necessary degree condition only, not physical acyclicity
+        # or a new unrestricted exclusion. Alternate it with the frozen pole
+        # support filter, and then enumerate fresh rational neutral rows.
+        def hall_support(edges,rt,rh):
+            assert len(rt)==len(rh) and len(set(rt))==len(rt) and len(set(rh))==len(rh)
+            adj={a:[] for a in rt}
+            for a,b in edges:
+                adj[a].append(b)
+            match={}
+            def augment(a,seen):
+                for b in adj[a]:
+                    if b in seen:continue
+                    seen.add(b)
+                    if b not in match or augment(match[b],seen):
+                        match[b]=a
+                        return True
+                return False
+            for a in rt:
+                if not augment(a,set()):return [],False
+            assert set(match)==set(rh) and set(match.values())==set(rt)
+            reach={a:{a}|{match[b] for b in adj[a]} for a in rt}
+            for k in rt:
+                for a in rt:
+                    if k in reach[a]:reach[a].update(reach[k])
+            return [(a,b) for a,b in edges if a in reach[match[b]]],True
+        # Independent enumeration of all perfect matchings in each tiny
+        # graph tests the entire allowed-edge union, not just feasibility.
+        import itertools,random
+        control_count=0
+        removed_control=0
+        rng=random.Random(316208)
+        for size,bits_list in [(3,range(1<<9)),(4,[rng.randrange(1<<16) for _ in range(256)])]:
+            ts=list(range(size));hs=list(range(size,2*size))
+            pairs=list(itertools.product(ts,hs))
+            for bits in bits_list:
+                es=[e for i,e in enumerate(pairs) if bits>>i&1]
+                eset=set(es)
+                matches=[set(zip(ts,p)) for p in itertools.permutations(hs) if set(zip(ts,p))<=eset]
+                got,ok=hall_support(es,ts,hs)
+                expected=set().union(*matches) if matches else set()
+                assert ok==bool(matches) and set(got)==expected
+                removed_control+=len(es)-len(got);control_count+=1
+        (out/"hall-controls.json").write_text(json.dumps(dict(graphs=control_count,removed_edges=removed_control,method="all 3x3 graphs and 256 seeded 4x4 graphs; brute-force permutation union"),indent=2)+"\n")
+        latest=root/"cap-search/successor-20261206t0850z"
+        tested=json.loads((latest/"results.json").read_text())
+        assert len(tested)==5 and all(not x["exact_upper_verified"] for x in tested)
+        tried={x["mask"] for x in tested}
+        assert tried=={1023,767,447,755,689}
+        # Prior catalogue support is merely a heuristic for selecting new
+        # frozen-row domains. Do not repeat the five just tried, and diversify
+        # masks by Hamming distance. No other domains are excluded.
+        pools=[]
+        for lo,hi in ((32,50),(50,64),(64,74),(74,86)):
+            pool=[x for x in residual["all_subsets"] if not x["zero_support_slots"] and lo<=x["fixed_slots"]<hi and x["mask"] not in tried]
+            chosen=[]
+            while pool and len(chosen)<12:
+                x=max(pool,key=lambda r:(min((r["mask"]^m).bit_count() for m in tried|{y["mask"] for y in chosen}),r["min_support"],r["fixed_slots"],-r["mask"]))
+                pool.remove(x);chosen.append(x)
+            pools.append(chosen)
+        order=[pool[i] for i in range(12) for pool in pools if i<len(pool)]
+        assert len({x["mask"] for x in order})==len(order)
         class PoleBudget(Exception):pass
         def budget(signum,frame):raise PoleBudget()
         signal.signal(signal.SIGALRM,budget)
+        scan=[];prepared={};scan_start=monotonic()
+        for x in order:
+            renew_if_due()
+            if monotonic()-scan_start>100:break
+            mask=x["mask"]
+            fixed=[r for j,r in enumerate(allfixed) if mask>>j&1]
+            flat,contracted=replay(fixed)
+            rt=sorted(outs-{a for a,b in flat});rh=sorted(ins-{b for a,b in flat})
+            arcs=[(a,b) for a in rt for b in rh if a!=b and contracted[a]!=contracted[b]]
+            info=dict(mask=mask,fixed_ids=[rid for j,rid in enumerate(ids0) if mask>>j&1],fixed_slots=2*len(flat),raw_arcs=len(arcs),remaining_per_shore=len(rt),steps=[],status="UNPROCESSED")
+            t0=monotonic()
+            try:
+                signal.alarm(8)
+                rounds=0
+                while True:
+                    old=len(arcs)
+                    arcs,k=native.phys.propagate(arcs);rounds+=k
+                    before_hall=len(arcs)
+                    arcs,ok=hall_support(arcs,rt,rh)
+                    info["steps"].append(dict(before=old,after_poles=before_hall,after_hall=len(arcs),matching=ok))
+                    if not ok:
+                        info["status"]="NO_RESIDUAL_DEGREE_MATCHING"
+                        break
+                    if len(arcs)==before_hall:
+                        info["status"]="HALL_SUPPORTED"
+                        prepared[mask]=(arcs,rounds)
+                        break
+                info["supported_arcs"]=len(arcs)
+            except PoleBudget:
+                info["status"]="SUPPORT_BUDGET"
+            finally:signal.alarm(0)
+            info["seconds"]=monotonic()-t0
+            scan.append(info)
+        (out/"hall-scan.json").write_text(json.dumps(dict(prior_masks=sorted(tried),planned=[x["mask"] for x in order],scanned=scan),indent=2)+"\n")
+        (out/"hall-supported-arcs.json").write_text(json.dumps({m:a for m,(a,k) in prepared.items()},separators=(",",":"))+"\n")
+        # Prefer the most constrained still matching-supported residuals in
+        # each size band. This ranking makes no feasibility assertion.
+        masks=[]
+        for lo,hi in ((32,50),(50,64),(64,74),(74,86)):
+            possible=[x for x in scan if x["status"]=="HALL_SUPPORTED" and lo<=x["fixed_slots"]<hi]
+            possible.sort(key=lambda x:(fractions.Fraction(x["supported_arcs"],x["remaining_per_shore"]),-x["fixed_slots"],x["mask"]))
+            masks.extend(x["mask"] for x in possible[:3])
+        assert not tried.intersection(masks)
+        results=[];begin=monotonic()
         for mask in masks:
             renew_if_due()
             oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -255,14 +360,11 @@ with tempfile.TemporaryDirectory() as work:
             info=dict(C=C,shift=s,sink=z,core_id=core,mask=mask,fixed_ids=[rid for j,rid in enumerate(ids0) if mask>>j&1],fixed_slots=2*len(flat),raw_arcs=len(raw),all_poles_complete=False,exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,source_sha256=sha(adic_file.read_bytes()),binary_sha256=sha(binary.read_bytes()))
             (dest.with_suffix(".fixed.json")).write_text(json.dumps(fixed)+"\n")
             t0=monotonic()
-            try:
-                signal.alarm(40)
-                arcs,rounds=native.phys.propagate(raw)
-            except PoleBudget:
-                info["status"]="SUPPORT_BUDGET"
-                results.append(info);continue
-            finally:signal.alarm(0)
-            info.update(supported_arcs=len(arcs),propagation_rounds=rounds)
+            arcs,rounds=prepared[mask]
+            assert set(arcs)<=set(raw)
+            independently_matched,ok=hall_support(arcs,rt,rh)
+            assert ok and independently_matched==arcs
+            info.update(supported_arcs=len(arcs),propagation_rounds=rounds,hall_support=True)
             (dest.with_suffix(".arcs.json")).write_text(json.dumps(arcs)+"\n")
             missing_t=sorted(set(rt)-{a for a,b in arcs});missing_h=sorted(set(rh)-{b for a,b in arcs})
             info.update(missing_tails=missing_t,missing_heads=missing_h)
@@ -314,7 +416,7 @@ with tempfile.TemporaryDirectory() as work:
             seed=316220+len(results)
             with dest.with_suffix(".stdout").open("w") as so,dest.with_suffix(".stderr").open("w") as se:
                 try:
-                    p=subprocess.run([str(binary),str(packet),"45","0",str(seed)],env=env,stdout=so,stderr=se,timeout=65)
+                    p=subprocess.run([str(binary),str(packet),"30","0",str(seed)],env=env,stdout=so,stderr=se,timeout=45)
                     info["exit_code"]=p.returncode
                 except subprocess.TimeoutExpired:
                     info["exit_code"]=None
@@ -343,11 +445,11 @@ with tempfile.TemporaryDirectory() as work:
                 break
             if info["exact_upper_verified"]:break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_residual_enumeration_results"]="cap-search/successor-20261206t0850z/results.json"
+        state["latest_hall_residual_results"]="cap-search/successor-20261206t1225z/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Review exact residual-pole support and any new rows; if no full cap, change the frozen neutral rows or direct-pole domain rather than repeat identical repair. Full 48 paths, Q orbits and official checker remain required."
+        state["next"]="Review Hall-supported residual domains and exact row receipts. If no full cap, target a different frozen-row domain or core/width with exact pole equations. Full 48 paths, Q orbits and official checker remain required."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# C106 targeted residual pole enumeration\n\nPinned input "+BASE+". Freeze neutral rows of the verified partial and rebuild the complete remaining arc domain, contracting the fixed chains and applying exact pole support before MITM enumeration. This is not a replay of the old truncated catalogue. All output is candidate evidence, not a formal exclusion.\n\n"+json.dumps({"masks":masks,"results":[{k:v for k,v in r.items() if k!="pole_stats"} for r in results]},indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# C106 Hall-supported residual construction\n\nPinned input "+BASE+". Fresh frozen-row domains; alternate exact pole support with matching-supported arc filtering. For a perfect matching M, an edge is usable in some matching exactly when its tail to inverse-matched head arc lies on a directed cycle, by alternating cycles and symmetric differences. Brute-force tiny matching unions check the implementation. Enumerate fresh exact rational neutral rows only in the matched residual domains. No solver status is a formal exclusion.\n\nScanned "+str(len(scan))+" domains, "+str(len(prepared))+" matching-supported; see hall-scan.json and hall-controls.json.\n\n"+json.dumps({"masks":masks,"results":[{k:v for k,v in r.items() if k!="pole_stats"} for r in results]},indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -369,7 +471,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Enumerate fresh C106 neutral pole rows in frozen residual domains")
+        git(research,"commit","-q","-m","Filter fresh C106 residual domains by exact Hall and pole support")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
