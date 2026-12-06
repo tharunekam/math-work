@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Use degree barrier and partial-suppression dichotomy to bound large compatible mixed splits; full suppression with polynomial degree O(k) cannot produce an unbounded m/k². Pursue genuinely non-affine-edge assignments or partial suppression, and recheck queued verification. Full prize root unresolved.",
+  "next_work": "Investigate genuinely high-degree switched graphs and partial suppression beyond diagonal 3+3; bounded switched graph degree is now obstructed even without affine-edge assumption. Check pinned helper CI; full root unresolved.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -368,5 +368,21 @@
       "latest_workflow_run": 47605159957,
       "latest_workflow_status": "queued"
     }
+  },
+  "general_graph_degree": {
+    "proof": "research/math-fleet/workers/w163/affine/general-graph-degree/GENERAL_GRAPH_DEGREE.md",
+    "result": "Arbitrary symmetric graph of switched total Boolean degree D with full overlap suppression and no old compatible k-set requires m≤L+B_D(L), L=floor(log2(k−1)); B_D is an explicit coefficient budget. For fixed D the bound is O_D((log k)^(D−1)); for D≤(1−ε)L, m/k²→0. Quantified zero-square extensions and surviving diagonal planes under partial suppression.",
+    "audit": {
+      "graphs": 377,
+      "coefficientChecks": 16840,
+      "pointChecks": 38020,
+      "strictBudgetCases": 155,
+      "extensionPoints": 19268,
+      "positiveSupportChecks": 215,
+      "nonlinearGraphs": 231,
+      "exhaustiveBilinear": 74
+    },
+    "lean_status": "Seven candidate declarations; local Lean absent; pinned CI pending; full geometric coefficient proof analytic only.",
+    "prior_method": "Cohen–Tal arXiv:1404.0654; common-diagonal coefficient specialization; no external originality claim"
   }
 }
