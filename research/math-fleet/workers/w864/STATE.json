@@ -9,7 +9,7 @@
   "phase": "research",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T15:59:15.882Z",
+  "updated_at": "2026-12-06T16:27:32.433Z",
   "statement": "∃ k : ℕ, 0 < k ∧ ¬ (k ^ 4 + 1).Prime ∧ 3 ^ (k ^ 4) ≡ 1 [MOD k ^ 4 + 1]",
   "scope": "Resolve the full existence assertion (or its exact negation) for a composite k⁴+1 that is a base-3 Fermat pseudoprime.",
   "next_action": "Extend inverse divisor certificates and test structured constructions outside the excluded range.",
@@ -303,6 +303,20 @@
       "proof": "research/perfect-power-orders/third-exponent.md",
       "test": "For even M≥2 the reduced test 3^(2^floor(M/3)) ≡ 1 mod 2^M+1 is equivalent to composite base-three pseudoprimality.",
       "prior_work": "Paolo Starni, arXiv:2604.25973v2, for the Pépin criterion."
+    },
+    "cube_bound_lean": {
+      "request": {
+        "mode": "lemma",
+        "target": "mse-3336724",
+        "source": "CommonDivisorCubeBound.lean",
+        "sha256": "98608ed0d96e66206f6f84863f1fdce2ce6ccc8f1fb66582965edad89ae1c404",
+        "goal": "CommonDivisorCubeBoundExpected.lean",
+        "goal_sha256": "2b73af13b4bde3c4f74d7278a76045df0d70179979e5fe59ac2b743578b4e445",
+        "declaration": "MathFleet.W864.common_divisor_cube_bound",
+        "universe_count": 0
+      },
+      "status": "native_requested",
+      "original_verdict": null
     }
   }
 }
