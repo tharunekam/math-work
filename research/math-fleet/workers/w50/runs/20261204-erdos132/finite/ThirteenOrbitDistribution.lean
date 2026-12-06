@@ -40,13 +40,19 @@ theorem exact_class_count (i : Fin 325) {word : ℕ} (σ : Equiv.Perm Vertex)
     (matched : Erdos132.ReindexedPattern.Matches (representative i) word σ)
     (f : Vertex ↪ Plane) (physical : ∀ e g : Edge, code word e=code word g ↔ radius f e=radius f g) :
     (rareDistances (univ.map f)).card = count i := by
-  have eq := Erdos132.ExactCensusFrequency.exact_pattern (σ.toEmbedding.trans f)
-    (Erdos132.ReindexedPattern.reindexed σ matched f physical) (bounded i)
-  rw [Erdos132.ReindexedPattern.same_sites] at eq
-  have mem : (representative i,count i) ∈ Erdos132.ThirteenRepresentativeProfiles.profiles := by
-    rw [←table]
-    exact List.mem_map.mpr ⟨i,List.mem_finRange i,rfl⟩
-  exact eq.trans (Erdos132.ThirteenRepresentativeProfiles.exact_profile mem)
+  have eq := Erdos132.ExactCensusFrequency.exact_pattern (word := representative i) (k := 7)
+    (σ.toEmbedding.trans f)
+    (Erdos132.ReindexedPattern.reindexed (representative := representative i)
+      (measured := word) σ matched f physical) (bounded i)
+  let row (j : Fin 325) : ℕ × ℕ := (representative j,count j)
+  have before : row i ∈ (List.finRange 325).map row :=
+    List.mem_map.mpr ⟨i,List.mem_finRange i,rfl⟩
+  have mem : row i ∈ Erdos132.ThirteenRepresentativeProfiles.profiles :=
+    Eq.mp (congrArg (fun l : List (ℕ × ℕ) => row i ∈ l) table) before
+  have profile := Erdos132.ThirteenRepresentativeProfiles.exact_profile (record := row i) mem
+  have same := congrArg (fun s : Finset Plane => (rareDistances s).card)
+    (Erdos132.ReindexedPattern.same_sites σ f)
+  exact same.symm.trans (eq.trans profile)
 
 theorem histogram : ([3,4,5,6,7].map fun r : ℕ =>
     ((List.finRange 325).filter fun i => count i == r).length)=[69,214,40,1,1] := by decide

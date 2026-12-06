@@ -27,6 +27,10 @@ theorem fast_eq (w : Nat) : fastOctal w=rareCount 13 8 w := by
   exact congrArg (fun l : List Nat => l.length) filtered
 
 
+theorem map_fast (words : List Nat) :
+    words.map (rareCount 13 8) = words.map fastOctal :=
+  congrArg (fun f : Nat → Nat => words.map f) (funext fast_eq).symm
+
 def hits (r : Nat) (words : List Nat) : Nat := (words.map (rareCount 13 8)).count r
 
 theorem hits_append (r : Nat) (xs ys : List Nat) :

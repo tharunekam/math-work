@@ -6,7 +6,7 @@ open Erdos132.ThirteenCuts (Vertex)
 open Erdos132.PackedTriangle (Edge)
 open Erdos132.ExtensionCensus (Plane)
 open Erdos132.EqualityPattern (code radius)
-open Erdos132.ReindexedPattern (edge Matches measure)
+open Erdos132.ReindexedPattern (edge Matches)
 open Erdos132.ThirteenWordOrbit (Checked Covered representative)
 
 /-- Every equality and inequality among the 78 distances agrees with the
@@ -30,7 +30,7 @@ theorem models_iff {r w : ℕ} (σ : Equiv.Perm Vertex) (h : Matches r w σ) :
     intro e g
     have eq := h (edge σ.symm e) (edge σ.symm g)
     rw [inverse_edge,inverse_edge] at eq
-    rw [measure,measure]
+    rw [Erdos132.ReindexedPattern.measure,Erdos132.ReindexedPattern.measure]
     exact eq.symm.trans (physical _ _)
   · rintro ⟨f,physical⟩
     exact ⟨σ.toEmbedding.trans f,Erdos132.ReindexedPattern.reindexed σ h f physical⟩

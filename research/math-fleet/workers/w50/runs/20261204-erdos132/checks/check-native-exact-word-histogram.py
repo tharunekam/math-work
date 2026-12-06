@@ -89,7 +89,7 @@ for start in range(0,len(expected),32):
              "set_option maxRecDepth 60000",
              "theorem literal_counts : "+original+".words.map (rareCount 13 8)="+lean_list(values)+" := by",
              "  have exactCounts : "+original+".words.map fastOctal="+lean_list(values)+" := by decide +kernel",
-             "  simpa only [fast_eq] using exactCounts"]
+             "  exact (map_fast "+original+".words).trans exactCounts"]
     for r,value in enumerate(bins,3):
         lines += [f"theorem r{r} : hits {r} {original}.words={value} := by",
                   "  unfold hits", "  rw [literal_counts]", "  decide"]
