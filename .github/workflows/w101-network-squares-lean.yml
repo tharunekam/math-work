@@ -1,4 +1,4 @@
-name: W101 sixteen N55 anchor squares and the N98 scale-49 raw square
+name: W101 N55 anchors, N98 scale-49 square and its arithmetic obstruction
 on:
   push:
     branches: [research/math-fleet/w101]
@@ -6,14 +6,25 @@ on:
       - '.github/workflows/w101-network-squares-lean.yml'
 permissions:
   contents: read
+  actions: write
 jobs:
   kernel:
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
+      - name: Retire the superseded seventeen-declaration run only while queued
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/47627397647"
+          state=$(gh api "$endpoint" --jq .status)
+          if [[ "$state" == queued ]]; then
+            gh api --method POST "$endpoint/cancel" || gh api "$endpoint" --jq .status
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: c7824e7ebb12b9a3b8e10c8ae351de6e94d443be
+          ref: 7dc2f6253a6d6fc467f662d0f5c3786e471d6448
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -21,6 +32,7 @@ jobs:
             /research/math-fleet/workers/w101/packing/certificate/Bridge.lean
             /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/high-anchors/nearby-n55/N55Anchors.lean
             /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/physical-macros/target49/Scale49Square.lean
+            /research/math-fleet/workers/w101/packing/n98-residual/Scale49Residual.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -46,8 +58,9 @@ jobs:
           top="$PWD"
           mkdir results
           git -C work rev-parse HEAD | tee results/work.sha
-          test "$(git -C work rev-parse HEAD)" = c7824e7ebb12b9a3b8e10c8ae351de6e94d443be
+          test "$(git -C work rev-parse HEAD)" = 7dc2f6253a6d6fc467f662d0f5c3786e471d6448
           sha256sum "$src/Bridge.lean" "$src/../n51-diagonal/free-aspect/high-anchors/nearby-n55/N55Anchors.lean" "$src/../n51-diagonal/free-aspect/physical-macros/target49/Scale49Square.lean" "$top/upstream/proofs/mo-314229.R1.H1.lean" "$top/upstream/statements/mo-314229.lean" "$top/upstream/reductions/mo-314229.R1.lean" | tee results/source.sha256
+          sha256sum "$top/work/research/math-fleet/workers/w101/packing/n98-residual/Scale49Residual.lean" | tee -a results/source.sha256
           test "$(git -C upstream rev-parse HEAD)" = 8828456d7b93b32ab7a277bc46a7f58009acc619
           test "$(jq -r '.meta.upstreamCommit' upstream/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -79,17 +92,35 @@ jobs:
           cat ../results/stdout
           echo "$rc" | tee ../results/exit
           test "$rc" = 0
+          cp "$top/work/research/math-fleet/workers/w101/packing/n98-residual/Scale49Residual.lean" "$mods/Scale49Residual.lean"
+          cp "$mods/Scale49Residual.lean" ../results/Scale49Residual.lean
+          printf 'lean --root=%s %s/Scale49Residual.lean\n' "$mods" "$mods" | tee -a ../results/command.txt
+          rc=0
+          lean --root="$mods" "$mods/Scale49Residual.lean" > ../results/arithmetic.stdout 2>&1 || rc=$?
+          cat ../results/arithmetic.stdout
+          echo "$rc" | tee ../results/arithmetic.exit
+          test "$rc" = 0
           python3 - <<'PY'
           from pathlib import Path
           names = ["W101N55Anchors.I40001c000d1060.tiles","W101N55Anchors.I3c33021100c911.tiles","W101N55Anchors.I3c4b021100c90b.tiles","W101N55Anchors.I59c88083041215.tiles","W101N55Anchors.I20003010c04c40.tiles","W101N55Anchors.I20003020a04c20.tiles","W101N55Anchors.I59d08043041113.tiles","W101N55Anchors.I5a91880442304e.tiles","W101N55Anchors.I71618209009902.tiles","W101N55Anchors.I8006010a12420.tiles","W101N55Anchors.I71918209009901.tiles","W101N55Anchors.I7ae00102848523.tiles","W101N55Anchors.I101858d4.tiles","W101N55Anchors.I7ae001030444a3.tiles","W101N55Anchors.I4509910.tiles","W101N55Anchors.I8189958.tiles","W101Scale49Square.tiles"]
           expected = {f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in names}
           output = Path("../results/stdout").read_text().splitlines()
           assert len(output) == len(expected) == 17 and set(output) == expected, output
+          import re
+          arithmetic = Path("../results/arithmetic.stdout").read_text().splitlines()
+          names = {"W101.Scale49Residual.no_two_squares", "W101.Scale49Residual.complement_needs_three"}
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = set()
+          for line in arithmetic:
+              row = re.fullmatch(r"\x27([^\x27]+)\x27 depends on axioms: \[([^\]]*)\]", line)
+              assert row and row[1] in names and set(row[2].split(", ")) <= allowed, line
+              found.add(row[1])
+          assert len(arithmetic) == len(found) == 2, arithmetic
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w101-n55-and-n98-positive-squares-${{ github.sha }}
+          name: w101-n55-n98-squares-and-arithmetic-${{ github.sha }}
           path: results/
           if-no-files-found: error
           retention-days: 30
