@@ -6,6 +6,8 @@ on:
       - '.github/workflows/w843-reduced-centers.yml'
       - 'research/math-fleet/workers/w843/quadratic/Dyadic*.lean'
       - 'research/math-fleet/workers/w843/quadratic/Quasipolynomial.lean'
+      - 'research/math-fleet/workers/w843/quadratic/BlockProduct.lean'
+      - 'research/math-fleet/workers/w843/quadratic/block-sieve.mjs'
       - 'research/math-fleet/workers/w843/quadratic/AffineCapacity*.lean'
       - 'research/math-fleet/workers/w843/quadratic/ReducedCenters.lean'
       - 'research/math-fleet/workers/w843/quadratic/WheelReflection.lean'
@@ -68,6 +70,8 @@ jobs:
           src="$PWD/evidence/$WORKER/quadratic"
           node "$src/center-replay.mjs" > results/center-replay.json
           cmp "$src/center-replay.json" results/center-replay.json
+          node "$src/block-sieve.mjs" > results/block-sieve.json
+          cmp "$src/block-sieve.json" results/block-sieve.json
       - name: Compile independent theorem groups with the ordinary pinned kernel
         run: |
           set -euo pipefail
@@ -76,13 +80,14 @@ jobs:
           out="$PWD/results"
           cd formal
           failed=0
-          for group in transport wheel centers; do
+          for group in transport wheel centers block; do
             tree="$out/$group/sources"
             mkdir -p "$tree"
             case "$group" in
               transport) modules=(WeightedCover Transport Alignment109 Alignment137); origin="$src/finite-next" ;;
               wheel) modules=(WheelReflection); origin="$src/quadratic" ;;
               centers) modules=(ReducedCenters); origin="$src/quadratic" ;;
+              block) modules=(BlockProduct); origin="$src/quadratic" ;;
             esac
             printf '%s\n' "${modules[@]}" > "$tree/modules.txt"
             for module in "${modules[@]}"; do cp "$origin/$module.lean" "$tree/"; done
