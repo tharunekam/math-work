@@ -1,0 +1,88 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-M",
+    "5200",
+    "--json",
+    "-o",
+    "D:\\a\\math-work\\math-work\\formal\\.lake\\build\\lib\\lean\\IndexedPairs.olean",
+    "IndexedPairs.lean"
+  ],
+  "exit": 1,
+  "seconds": 32.265,
+  "accepted": false,
+  "verified": {
+    "W854.IndexedPairs.to_semiprime": false
+  },
+  "reports": [
+    "'W854.IndexedPairs.to_semiprime' depends on axioms: [propext, sorryAx, Quot.sound]"
+  ],
+  "errors": [
+    {
+      "caption": "",
+      "data": "unsolved goals\ncase neg\ntable : \u2115 \u2192 \u2115\ntest : \u2115 \u2192 Bool\nx y z p : \u2115\nps : List \u2115\nih :\n  (List.map (rowValue table x y z \u2218 fun p => (p, table (p - 1))) (List.filter test ps)).sum =\n    (List.map\n        (fun p => if p \u2264 z then if y < p then if test p = true then table (x / p) - table (p - 1) else 0 else 0 else 0)\n        ps).sum\nh : test p = true\nhy : p \u2264 y\nhz : z < p\n\u22a2 (if y < p \u2227 p \u2264 z then table (x / p) - table (p - 1) else 0) =\n    if p \u2264 z then if y < p then table (x / p) - table (p - 1) else 0 else 0",
+      "endPos": {
+        "column": 52,
+        "line": 28
+      },
+      "fileName": "IndexedPairs.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 17,
+        "line": 26
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\ntable : \u2115 \u2192 \u2115\ntest : \u2115 \u2192 Bool\nlo a b : \u2115\nleft right : List (\u2115 \u00d7 \u2115)\nh : encode table test (List.range' lo a) = left\nk : encode table test (List.range' (lo + a) b) = right\n\u22a2 List.map (fun p => (p, table (p - 1))) (List.filter test (List.range' lo (a + b))) =\n    List.map (fun p => (p, table (p - 1))) (List.filter test (List.range' lo a)) ++\n      List.map (fun p => (p, table (p - 1))) (List.filter test (List.range' (lo + a) b))",
+      "endPos": {
+        "column": 15,
+        "line": 57
+      },
+      "fileName": "IndexedPairs.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 64,
+        "line": 55
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Type mismatch: After simplification, term\n  congrArg\u2082 Nat.add u v\n has type\n  @Eq \u2115 ((List.map (rowValue table x y z) left).sum.add (List.map (rowValue table x y z) right).sum) (a.add b)\nbut is expected to have type\n  @Eq \u2115 ((List.map (rowValue table x y z) left).sum + (List.map (rowValue table x y z) right).sum) (a + b)",
+      "endPos": {
+        "column": 87,
+        "line": 63
+      },
+      "fileName": "IndexedPairs.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 2,
+        "line": 63
+      },
+      "severity": "error"
+    }
+  ],
+  "stderr": "",
+  "stdout_sha256": "cd679446d33d91c645d8a7c8dc657518da4e7286a3946fcd743cbfe7c0d6d782",
+  "lean_version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": "9c4a5627ebd4812ab59b7aed9c159b4477b404db92b3c07e750534cfe9bcbd6b",
+  "diagnostic_tail": "{\"caption\":\"\",\"data\":\"unsolved goals\\ncase neg\\ntable : \u2115 \u2192 \u2115\\ntest : \u2115 \u2192 Bool\\nx y z p : \u2115\\nps : List \u2115\\nih :\\n  (List.map (rowValue table x y z \u2218 fun p => (p, table (p - 1))) (List.filter test ps)).sum =\\n    (List.map\\n        (fun p => if p \u2264 z then if y < p then if test p = true then table (x / p) - table (p - 1) else 0 else 0 else 0)\\n        ps).sum\\nh : test p = true\\nhy : p \u2264 y\\nhz : z < p\\n\u22a2 (if y < p \u2227 p \u2264 z then table (x / p) - table (p - 1) else 0) =\\n    if p \u2264 z then if y < p then table (x / p) - table (p - 1) else 0 else 0\",\"endPos\":{\"column\":52,\"line\":28},\"fileName\":\"IndexedPairs.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"Tactic.unsolvedGoals\",\"pos\":{\"column\":17,\"line\":26},\"severity\":\"error\"}\n{\"caption\":\"\",\"data\":\"unsolved goals\\ntable : \u2115 \u2192 \u2115\\ntest : \u2115 \u2192 Bool\\nlo a b : \u2115\\nleft right : List (\u2115 \u00d7 \u2115)\\nh : encode table test (List.range' lo a) = left\\nk : encode table test (List.range' (lo + a) b) = right\\n\u22a2 List.map (fun p => (p, table (p - 1))) (List.filter test (List.range' lo (a + b))) =\\n    List.map (fun p => (p, table (p - 1))) (List.filter test (List.range' lo a)) ++\\n      List.map (fun p => (p, table (p - 1))) (List.filter test (List.range' (lo + a) b))\",\"endPos\":{\"column\":15,\"line\":57},\"fileName\":\"IndexedPairs.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"Tactic.unsolvedGoals\",\"pos\":{\"column\":64,\"line\":55},\"severity\":\"error\"}\n{\"caption\":\"\",\"data\":\"Type mismatch: After simplification, term\\n  congrArg\u2082 Nat.add u v\\n has type\\n  @Eq \u2115 ((List.map (rowValue table x y z) left).sum.add (List.map (rowValue table x y z) right).sum) (a.add b)\\nbut is expected to have type\\n  @Eq \u2115 ((List.map (rowValue table x y z) left).sum + (List.map (rowValue table x y z) right).sum) (a + b)\",\"endPos\":{\"column\":87,\"line\":63},\"fileName\":\"IndexedPairs.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":2,\"line\":63},\"severity\":\"error\"}\n{\"caption\":\"\",\"data\":\"'W854.IndexedPairs.to_semiprime' depends on axioms: [propext, sorryAx, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":74},\"fileName\":\"IndexedPairs.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":74},\"severity\":\"information\"}\n",
+  "stdout": "{\"caption\":\"\",\"data\":\"unsolved goals\\ncase neg\\ntable : \u2115 \u2192 \u2115\\ntest : \u2115 \u2192 Bool\\nx y z p : \u2115\\nps : List \u2115\\nih :\\n  (List.map (rowValue table x y z \u2218 fun p => (p, table (p - 1))) (List.filter test ps)).sum =\\n    (List.map\\n        (fun p => if p \u2264 z then if y < p then if test p = true then table (x / p) - table (p - 1) else 0 else 0 else 0)\\n        ps).sum\\nh : test p = true\\nhy : p \u2264 y\\nhz : z < p\\n\u22a2 (if y < p \u2227 p \u2264 z then table (x / p) - table (p - 1) else 0) =\\n    if p \u2264 z then if y < p then table (x / p) - table (p - 1) else 0 else 0\",\"endPos\":{\"column\":52,\"line\":28},\"fileName\":\"IndexedPairs.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"Tactic.unsolvedGoals\",\"pos\":{\"column\":17,\"line\":26},\"severity\":\"error\"}\n{\"caption\":\"\",\"data\":\"unsolved goals\\ntable : \u2115 \u2192 \u2115\\ntest : \u2115 \u2192 Bool\\nlo a b : \u2115\\nleft right : List (\u2115 \u00d7 \u2115)\\nh : encode table test (List.range' lo a) = left\\nk : encode table test (List.range' (lo + a) b) = right\\n\u22a2 List.map (fun p => (p, table (p - 1))) (List.filter test (List.range' lo (a + b))) =\\n    List.map (fun p => (p, table (p - 1))) (List.filter test (List.range' lo a)) ++\\n      List.map (fun p => (p, table (p - 1))) (List.filter test (List.range' (lo + a) b))\",\"endPos\":{\"column\":15,\"line\":57},\"fileName\":\"IndexedPairs.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"Tactic.unsolvedGoals\",\"pos\":{\"column\":64,\"line\":55},\"severity\":\"error\"}\n{\"caption\":\"\",\"data\":\"Type mismatch: After simplification, term\\n  congrArg\u2082 Nat.add u v\\n has type\\n  @Eq \u2115 ((List.map (rowValue table x y z) left).sum.add (List.map (rowValue table x y z) right).sum) (a.add b)\\nbut is expected to have type\\n  @Eq \u2115 ((List.map (rowValue table x y z) left).sum + (List.map (rowValue table x y z) right).sum) (a + b)\",\"endPos\":{\"column\":87,\"line\":63},\"fileName\":\"IndexedPairs.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":2,\"line\":63},\"severity\":\"error\"}\n{\"caption\":\"\",\"data\":\"'W854.IndexedPairs.to_semiprime' depends on axioms: [propext, sorryAx, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":74},\"fileName\":\"IndexedPairs.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":74},\"severity\":\"information\"}\n",
+  "run": "47661408430",
+  "attempt": "1",
+  "worker": "db816fe8f901368578c2b9dd18e080114637d6dc",
+  "base": "bf2b082acf718a496e3a802d73eb02451dc88f84",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+}
