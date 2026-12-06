@@ -14,3 +14,11 @@ To bound the discarded density, for each nonzero binary coefficient vector u of 
 Thus the eligible subset has density greater than 2048/2049. Exactly 1/2048 of that subset has all eleven signs positive. Smith's corank theorem discards only density zero across the eleven families, so the claimed density of simultaneously empty classes exceeds 1/2049. This last deduction uses the unconditional inequality between the Mordell–Weil rank and the 2-primary Selmer corank, along with the absence of nonbranch torsion proved for these shapes. [Smith, Theorem 1.1](https://arxiv.org/html/2503.17619v1) · [Torsion and isogeny verification](TwistSigns.md)
 
 Run `node verify-squarefree-density.mjs` after `node verify-twist-signs.mjs` to recompute all 2047 terms and the rational comparisons.
+
+## Exact density of the full-rank prime patterns
+
+Group together primes having identical incidence columns. The 33 primes give 21 distinct columns. For a group of primes with weight W=∏(p+1), the column disappears with relative probability 1/W and survives with relative probability (W−1)/W. Distinct groups are independent in the positive squarefree population. Insert each surviving column into a binary basis and track its rank. Once eleven independent columns have appeared, all remaining choices preserve surjectivity. If fewer remaining columns than the rank deficit are available, the branch contributes zero. When a column is already dependent, both outcomes have the same span and their weights add. This exact recursion visits 622030 states and gives the natural relative density of eligible d as
+
+    59249245343638250439463387619065370462491252053870248988444150726187286314 / 59275785350888056352196967682183194557697875064368163203317760000000000000.
+
+This is approximately 99.9552262%. Exactly one 2048th of that subfamily has simultaneous positive signs, giving an unconditional lower density of about 0.04880626% for eleven empty classes. Run `node exact-full-rank-density.mjs` to recover the exact fraction.
