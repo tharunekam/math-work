@@ -40,7 +40,9 @@ jobs:
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /data/catalog.json
+          sparse-checkout: |
+            /data/catalog.json
+            /reductions/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.R1.lean
       - name: Check out the pinned Formal Conjectures library
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -87,6 +89,10 @@ jobs:
         run: |
           set -euo pipefail
           (cd formal && lake build +FormalConjecturesUtil && mkdir -p .lake/build/lib/lean/FormalConjectures/ErdosProblems && lake env lean -o .lake/build/lib/lean/FormalConjectures/ErdosProblems/601.olean FormalConjectures/ErdosProblems/601.lean) >result/formal-import.log 2>&1 || { tail -c 8000 result/formal-import.log; exit 1; }
+          cp canonical/reductions/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.R1.lean stage/CanonicalFiniteOrientation.lean
+          echo "cb520916b01dce4a132a0330464947074cd4fba1e74e65824b2f72076c3ff861  stage/CanonicalFiniteOrientation.lean" | sha256sum --check
+          cp stage/CanonicalFiniteOrientation.lean formal/CanonicalFiniteOrientation.lean
+          (cd formal && lake env lean -DwarningAsError=true -o ../stage/CanonicalFiniteOrientation.olean CanonicalFiniteOrientation.lean) >result/finite-orientation.log 2>&1 || { cat result/finite-orientation.log; exit 1; }
           status=0
           for group in square finite ordinal blocks; do
             python -I -u evidence/"$WORKER"/verify.py "$group" || status=1

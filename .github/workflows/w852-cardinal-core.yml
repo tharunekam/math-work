@@ -8,6 +8,15 @@ on:
       - research/math-fleet/workers/w852/ranked/CofinalPowers.lean
       - research/math-fleet/workers/w852/ranked/SingularIndependentPiece.lean
       - research/math-fleet/workers/w852/ranked/SingularCliqueSelection.lean
+      - research/math-fleet/workers/w852/ranked/WellFoundedColoring.lean
+      - research/math-fleet/workers/w852/ranked/CountableForwardHull.lean
+      - research/math-fleet/workers/w852/ranked/CountableMapColoring.lean
+      - research/math-fleet/workers/w852/ranked/CountableMapFreeSet.lean
+      - research/math-fleet/workers/w852/ranked/CountableNormalForm.lean
+      - research/math-fleet/workers/w852/ranked/EnumeratedMapColoring.lean
+      - research/math-fleet/workers/w852/ranked/EnumeratedFreeClass.lean
+      - research/math-fleet/workers/w852/ranked/ProjectedSlots.lean
+      - research/math-fleet/workers/w852/ranked/CountableColumnSelection.lean
       - .github/workflows/w852-cardinal-core.yml
 permissions:
   contents: read
@@ -63,7 +72,7 @@ jobs:
           elan toolchain install leanprover/lean4:v4.33.1
           (cd formal && lean --version) | tee result/lean-version.txt
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
-          (cd formal && lake exe cache get Mathlib.Combinatorics.SimpleGraph.Basic Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.SetTheory.Cardinal.Regular Mathlib.SetTheory.Ordinal.FundamentalSequence Mathlib.SetTheory.Ordinal.Exponential Mathlib.SetTheory.Cardinal.Aleph) > result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          (cd formal && lake exe cache get Mathlib.Combinatorics.SimpleGraph.Basic Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.SetTheory.Cardinal.Regular Mathlib.SetTheory.Ordinal.FundamentalSequence Mathlib.SetTheory.Ordinal.Exponential Mathlib.SetTheory.Cardinal.Aleph Mathlib.SetTheory.Ordinal.CantorNormalForm Mathlib.SetTheory.Cardinal.Pigeonhole Mathlib.Data.Set.Countable Mathlib.Order.WellFounded) > result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
           (cd formal && lake env printenv LEAN_PATH) >result/lean-path.txt
           (cd formal && elan which lean) >result/lean-exe.txt
@@ -84,4 +93,13 @@ jobs:
             stage/SingularIndependentPiece.lean
             stage/SingularCliqueSelection.lean
             stage/CofinalPowers.lean
+            stage/WellFoundedColoring.lean
+            stage/CountableForwardHull.lean
+            stage/CountableMapColoring.lean
+            stage/CountableMapFreeSet.lean
+            stage/CountableNormalForm.lean
+            stage/EnumeratedMapColoring.lean
+            stage/EnumeratedFreeClass.lean
+            stage/ProjectedSlots.lean
+            stage/CountableColumnSelection.lean
           retention-days: 30

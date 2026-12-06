@@ -22,7 +22,7 @@ jobs:
     env:
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
-      CANONICAL: cf472618b14dee3ed459c3421924c73fc4228b7e
+      CANONICAL: 0cfacbd48fc0d90d3236ffe53f4e83323110389d
       WORKER: research/math-fleet/workers/w852
     steps:
       - name: Check out the proof and the original pinned installer
@@ -42,7 +42,9 @@ jobs:
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /data/catalog.json
+          sparse-checkout: |
+            /data/catalog.json
+            /reductions/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.R1.lean
       - name: Check out the pinned Formal Conjectures library
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -89,6 +91,10 @@ jobs:
             lake env lean -o .lake/build/lib/lean/FormalConjectures/ErdosProblems/601.olean FormalConjectures/ErdosProblems/601.lean
             test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/601.olean
           ) >result/formal-import.log 2>&1 || { tail -80 result/formal-import.log; exit 1; }
+          cp canonical/reductions/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.R1.lean stage/CanonicalFiniteOrientation.lean
+          echo "cb520916b01dce4a132a0330464947074cd4fba1e74e65824b2f72076c3ff861  stage/CanonicalFiniteOrientation.lean" | sha256sum --check
+          cp stage/CanonicalFiniteOrientation.lean formal/CanonicalFiniteOrientation.lean
+          (cd formal && lake env lean -DwarningAsError=true -o ../stage/CanonicalFiniteOrientation.olean CanonicalFiniteOrientation.lean) >result/finite-orientation.log 2>&1 || { cat result/finite-orientation.log; exit 1; }
           status=0
           python3 -I -u evidence/"$WORKER"/verify.py square || status=1
           python3 -I -u evidence/"$WORKER"/verify.py finite || status=1
