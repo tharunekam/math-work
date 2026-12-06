@@ -150,7 +150,12 @@ def main():
     native.OUT = OUT
     assert native.sha(Path(it.__file__)) == '125a4ff753a89f49087c1fa50262edbce35f639986269f57b659abc3b5f904fc'
     assert it.FORMAL_REV == req['formal'] and it.MATHLIB == rt.MATHLIB == req['mathlib']
-    env = native.restore_runtime(it)
+    runtime_source = rt.SOURCE / req['preserved_runtime']['helper']
+    assert native.sha(runtime_source) == req['preserved_runtime']['helper_sha256']
+    helper = rt.module('preserved_original_runtime', runtime_source)
+    env = helper.restore_verified_runtime(native, it)
+    runtime = read(OUT / 'runtime.json')
+    assert (runtime['zip'], runtime['sha256']) == (req['preserved_runtime']['artifact'], req['preserved_runtime']['sha256'])
     assert native.sha(rt.FORMAL / 'H1Bridge.lean') == req['registered_source_sha256']
     assert native.sha(rt.FORMAL / 'H1Bridge.olean') == req['registered_object_sha256']
     donors = original_inputs(it,native,req)
