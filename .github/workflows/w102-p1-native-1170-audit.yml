@@ -1,0 +1,64 @@
+name: W102 kernel-independent D41 native geometry replay
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/native-geometric-replay-request.json']
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message,'W102 geometric replay')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/constructions
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323
+      - name: Verify the sparse 64-root geometry request
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff-tree --no-commit-id --name-only --diff-filter=A -r HEAD | grep -Fx 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/native-geometric-replay-request.json'
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          a=pathlib.Path('research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41')
+          q=json.loads((a/'native-geometric-replay-request.json').read_bytes())
+          assert q['pencil']==[41,1170] and q['roots']==64 and q['nodes']==3665
+          for file,digest in q['sha256'].items():
+              assert '/' not in file and hashlib.sha256((a/file).read_bytes()).hexdigest()==digest
+          PY
+      - name: Reconstruct all conditional signed and plane flags
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/physical-1170"
+          node 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/project-1170.mjs' 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/native-36-after-seven-fragment-obstructions.json' "$RUNNER_TEMP/physical-1170"
+      - name: Check every permitted branch, geometric endpoint and signed join
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          first=$((16 * ${{ matrix.lane }}))
+          last=$((first + 16))
+          node --expose-gc --max-old-space-size=4800 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/audit-native-evidence-direct.mjs' "$RUNNER_TEMP/physical-1170/forbidden.bin" "receipts/geometry-${{ matrix.lane }}.json" "$first" "$last"
+          python3 - <<'PY'
+          import json,pathlib
+          path=next(pathlib.Path('receipts').glob('*.json'));q=json.loads(path.read_bytes())
+          assert len(q['rows'])==q['to']-q['from']==16
+          print('verified',sum(r['nodes'] for r in q['rows']),'exact nodes')
+          PY
+      - name: Preserve raw geometric receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w102-1170-native-replay-${{ matrix.lane }}-${{ github.run_id }}
+          path: receipts
+          retention-days: 90
