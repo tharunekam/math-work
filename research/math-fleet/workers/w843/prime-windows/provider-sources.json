@@ -1,0 +1,61 @@
+{
+  "type": "EXTERNAL_SOURCE_AND_PUBLISHED_RECEIPT_REVIEW",
+  "observed": "2026-12-06T04:33Z",
+  "canonical": "760aa4bcaf5a3474977164f379677510335336bd",
+  "stock_linter_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+  "target_kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "providers": [
+    {
+      "repository": "leanprover-community/riemann-hypothesis",
+      "commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "main_path": "src/Main.lean",
+      "main_blob": "dbd5db70bc11b35f18fa5751216ab335321e7bfc",
+      "statements_blob": "1cd1bce93344065936b2b392b23306254e0785ef",
+      "declaration": "riemannHypothesis : RiemannHypothesis",
+      "imports": [
+        "Statements",
+        "Supplements.Kernels.MainTheoremsAll"
+      ],
+      "third_party_original_audit": "https://math.mit.edu/~drew/grh/audit.log",
+      "external_audit_reports": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "independent_worker_kernel_replay": false
+    },
+    {
+      "repository": "AIOvernight/rh-prime-error",
+      "commit": "c55887da891944dc9f9cc42de53b2216744e746b",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "RHPrimeError/Epsilon.lean",
+      "blob": "b37ae3fd9d32ed1fe38729361427b70a25fd1aa0",
+      "declaration": "exists_prime_mem_Ioc_of_riemannHypothesis",
+      "exact_premise": "Mathlib RiemannHypothesis",
+      "conclusion": "For every real epsilon > 0, eventually every real x has a prime p in (x, x+x^(1/2+epsilon)].",
+      "independent_worker_kernel_replay": false
+    },
+    {
+      "repository": "lsernau/grh-lean",
+      "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "grh-compact/src/Main.lean",
+      "blob": "a5d8389131c985a0b54ce5b0e778ee5c8126a997",
+      "declaration": "riemannHypothesis : RiemannHypothesis",
+      "third_party_revision_audit": "https://math.mit.edu/~drew/shortgrh/compact-axioms.log",
+      "independent_worker_kernel_replay": false
+    }
+  ],
+  "external_evidence_separation": {
+    "original_export_unpacked_bytes": 61570595788,
+    "original_export_sha256": "5ea74b912147c5c93cc2b6d70cc727cf908df2f62ac6a20480a3fa02f6be244e",
+    "original_verification_instructions": "https://math.mit.edu/~drew/grh/",
+    "compact_edition": "https://math.mit.edu/~drew/shortgrh/",
+    "stock_check": "The upstream proof checker admits its required target import and optional Mathlib modules. The extra RH and prime-window provider modules are outside the target dependency set. No external proof or axiom was imported into this worker's submitted-source checks."
+  },
+  "worker_declarations": "Five conditional arithmetic lemmas. Kernel verification uses only actual pinned Mathlib and the three canonical reduction ancestors. The real epsilon-window hypothesis remains explicit; no unconditional registered step is claimed."
+}
