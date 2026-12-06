@@ -2,11 +2,11 @@
 
 // Rebuild the necessary witness from proposed cutoff and prime lists only.
 // This module does not import or inspect W114's decoder, accepted prices or cutoffs.
-function verifyForcedTree(primeLimit = 2147483647, external = null) {
+function verifyForcedTree(primeLimit = 2147483647, external = null, root = {level:45, b:47n, c:1, D:268435456n, X:[13n,19n,31n,43n,47n]}) {
   const primeCache = new Map();
   const distinct = new Set();
   const S = 1n << 100n;
-  const stack = [{level:45, b:47n, c:1, D:268435456n, X:[13n,19n,31n,43n,47n]}];
+  const stack = [root];
   const counts = {states:0,edges:0,priced:0,terminal:0,branching_certificates:0,depth:{}};
   const demand = (v, s) => { if (!v) throw Error(s); };
   function isPrime(q) {
@@ -32,7 +32,7 @@ function verifyForcedTree(primeLimit = 2147483647, external = null) {
   }
   function consume(row) {
     demand(stack.length>0,"Unexpected extra preorder row");
-    const s=stack.pop(), depth=45-s.level;
+    const s=stack.pop(), depth=root.level-s.level;
     counts.states++; counts.depth[depth]=(counts.depth[depth]||0)+1;
     const twoK=2n*3n**BigInt(s.c+1)*s.X.reduce((a,f)=>a*f,1n);
     // Distinct products are sufficient to establish distinct complete states.

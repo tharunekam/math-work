@@ -1,0 +1,7 @@
+# Support of the registered finite prime-43 target
+
+The registered state has six necessary first children. The lower certificate at the root uses the two available copies of the common factor-of-three price. Both copies pay the charge at prime 191. The paid primes 151, 991 and 1117 use three disjoint sets of original factors. Together with the Mersenne obstruction at 127 these costs already contradict the registered strict budget for a cutoff at most 127. This forces the six children at 47, 61, 71, 103, 113 and 127.
+
+The prime-47 arm is checked by the adjoining width verifier. The remaining arms have 2,943, 4, 3, 1 and 1 states respectively. For prime 61 the program reconstructs four original zero subtrees with W406’s adaptive-price checker and applies W114’s 17 explicit positive rows. A separate array of weighted cutoff certificates forces each edge of that same 2,943-state tree. The two smaller multi-state arms use the previously archived least positive-price witnesses. For the last two siblings and the parent it checks the exact prices of the stock-accepted finite-prime-43 reduction.
+
+Run `node research/math-fleet/workers/w406/positive/forced-forest/optimal-width/check.cjs . --registered-parent` from this worker checkout. The checker threads all arms through one necessity verifier, enforces distinct values of `2*K*D` across the full tree, and compares every forced child with the corresponding constructive witness. The optional JSON Lines output writes the changed prime-47 rows. The complete test is an exact arithmetic certificate replay.

@@ -76,7 +76,10 @@ const reader = makeReader(), stack = [[expected.substate, null, true]];
 const digest = crypto.createHash("sha256");
 let rows, visited = 0, edges = 0, changed = 0, extraUsed = 0;
 reader.observe = observed => { rows = observed };
-const output = process.argv[3] ? fs.openSync(process.argv[3], "wx") : null;
+const parent = process.argv.includes("--registered-parent") ? require("./registered-parent.cjs").parentCheck(
+  {worker, forest, math, check, arithmetic:arith, priceAt, coverPrices, hints, cap}) : null;
+const destination = process.argv.slice(3).find(s => s !== "--registered-parent");
+const output = destination ? fs.openSync(destination, "wx") : null;
 try {
   while (stack.length) {
     const [s, parentCutoff, active] = stack.pop();
@@ -98,6 +101,7 @@ try {
       const lower = cert ? [cert.q, cert.mersenne, cert.charges.map(c => [c.q, c.shares ?? 1]),
         children.map(c => String(c.b)), cert.weight_den ?? 1] : null;
       independent.consume(lower);
+      if (parent) parent.consume47(lower);
       const replace = degree !== original.children.length;
       const witness = replace ? constructRow(pre, s, original, children) : original;
       if (!witness || !check(s, witness) || JSON.stringify(witness.children) !== JSON.stringify(children))
@@ -123,5 +127,6 @@ if (visited !== v.preorder_reference_rows || edges !== v.forced_edges || lower.s
     extraUsed !== v.additional_branch_certificates || changed !== v.changed_constructive_rows ||
     sha256 !== v.changed_constructive_rows_jsonl_sha256)
   throw Error("Complete replay differs from archived receipt");
-console.log(JSON.stringify({visited, lower, constructive_edges: edges,
+const registered_parent = parent?.finish();
+console.log(JSON.stringify({visited, lower, registered_parent, constructive_edges: edges,
   changed_constructive_prices: changed, changed_rows_sha256: sha256}, null, 2));
