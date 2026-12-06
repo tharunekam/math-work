@@ -1,0 +1,30 @@
+name: Prove the full 3-to-21-vertex dyadic cycle theorem
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-capacity-complete.yml'
+      - '.github/workflows/w402-capacity-native-job.yml'
+      - 'research/math-fleet/workers/w402/search/check_capacity_cohort.py'
+      - 'research/math-fleet/workers/w402/checker/capacity-kernel-full.json'
+permissions:
+  contents: read
+jobs:
+  common:
+    uses: ./.github/workflows/w402-capacity-native-job.yml
+    with:
+      phase: common
+  distance:
+    needs: common
+    strategy:
+      fail-fast: false
+      matrix:
+        distance: [2,3,4,5,6,7,8,9]
+    uses: ./.github/workflows/w402-capacity-native-job.yml
+    with:
+      phase: ${{ format('{0}', matrix.distance) }}
+  complete:
+    needs: distance
+    uses: ./.github/workflows/w402-capacity-native-job.yml
+    with:
+      phase: final
