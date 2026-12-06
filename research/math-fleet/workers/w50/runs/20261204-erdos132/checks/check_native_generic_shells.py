@@ -29,7 +29,7 @@ entries=[
   "placement:rings/TemplateCrossRarity",
   "evidence:rings/TranslationParabola",
   "translation:rings/GenericTranslation",
-  "translation:rings/TranslationParameterBudget",
+  "evidence:rings/TranslationParameterBudget",
   "evidence:incidence/PhysicalRotationSpectrum",
   "evidence:incidence/GenericRigidPlacement",
   "evidence:incidence/RotationRadialPalettes",
