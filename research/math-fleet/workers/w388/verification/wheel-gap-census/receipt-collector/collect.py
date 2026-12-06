@@ -74,6 +74,37 @@ def core_only(row, raw, entries):
                      command=" ".join(command), exit_code=0, olean_sha256=outputs[module + ".olean"],
                      proofs=proofs, verdict="ACCEPTED")
 
+def numerical_reference(row, raw, entries):
+    name, spec = next(iter(row["modules"].items()))
+    assert list(row["modules"]) == ["ReferenceRational"]
+    assert entries["mathlib.txt"].decode().strip() == "d13f23b723b8a846827a245b89c10fc7d3f11612"
+    assert "version 4.34.1," in entries["toolchain.txt"].decode()
+    assert entries["exit.txt"].strip() == b"0"
+    cmd = entries["command.txt"].decode().strip()
+    assert cmd == "lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o ../result/ReferenceRational.olean ReferenceRational.lean"
+    source = entries[name+".lean"]
+    blob = hashlib.sha1(f"blob {len(source)}\0".encode()+source).hexdigest()
+    digest = hashlib.sha256(source).hexdigest()
+    assert blob == spec["blob"] and entries["source.sha256"].decode().split() == [digest, name+".lean"]
+    want = json.loads(entries["accepted.json"])
+    got = {}
+    for line in entries[name+".log"].decode().splitlines():
+        d = json.loads(line)
+        assert d["severity"] == "information" and d["fileName"] == name+".lean"
+        m = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]", d["data"])
+        assert m
+        decl, ax = m.groups()
+        axs = sorted(x.strip() for x in ax.split(",") if x.strip())
+        assert decl not in got and set(axs) <= ALLOWED
+        got[decl] = axs
+    assert got == want and set(got) == set(spec["declarations"])
+    return raw, dict(run=row["run"], job=row["job"], artifact=row["artifact"],
+                     source_commit=row["source_commit"], source_blob=blob, source_sha256=digest,
+                     command=cmd, exit_code=0, proofs=got, archive_sha256=row["sha256"],
+                     olean_sha256=hashlib.sha256(entries[name+".olean"]).hexdigest(),
+                     archive_git_blob=hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest(),
+                     archive_members=sorted(entries), verdict="ACCEPTED")
+
 def signed_donor(row, raw, entries):
     pins = json.loads(entries["pins.json"])
     assert pins["worker"] == row["source_commit"] and pins["formal"] == FORMAL
@@ -137,6 +168,8 @@ def authenticated_result(row):
         names = [i.filename for i in z.infolist() if not i.is_dir()]
         assert len(names) == len(set(names))
         entries = {name: z.read(name) for name in names}
+    if row["kind"] == "reference-rational":
+        return numerical_reference(row, raw, entries)
     if row["kind"] == "sharp-signed":
         return signed_donor(row, raw, entries)
     if row["kind"] == "thirty-profile":
@@ -190,7 +223,7 @@ def authenticated_result(row):
 config = json.loads(Path(sys.argv[1]).read_text())
 paths = []
 for row in config["rows"]:
-    assert row["kind"] in {"canonical-symmetric", "centered-window", "finite-prime-marks", "thirty-profile", "increment-closure", "periodic-increments", "reflected-subsets", "sharp-signed"}
+    assert row["kind"] in {"canonical-symmetric", "centered-window", "finite-prime-marks", "thirty-profile", "increment-closure", "periodic-increments", "reflected-subsets", "sharp-signed", "near-linear-equivalence", "packed-compression", "reference-rational"}
     out = TARGET / row["kind"] / str(int(row["run"]))
     raw, summary = authenticated_result(row)
     items = {out / "original.zip": raw,
