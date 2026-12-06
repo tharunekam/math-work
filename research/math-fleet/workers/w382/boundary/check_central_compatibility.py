@@ -58,7 +58,8 @@ def verify(build, prior, exe, width):
     def page(a):
         data=picks[a:a+page_size]
         key=f"leftAt{a}"
-        lines=[f"private def {key} (i : Nat) : Nat := "+lookup("i",list(map(str,data))),
+        binder="_i" if len(set(data))==1 else "i"
+        lines=[f"private def {key} ({binder} : Nat) : Nat := "+lookup(binder,list(map(str,data))),
                f"theorem p{a} : Page {width} exceptions {a} {a+len(data)} :=",
                f"  of_page (a:={a}) (n:={len(data)}) {key} (by decide +kernel)"]
         return module(stem+"P"+str(a),[base],lines),f"p{a}",a,a+len(data)

@@ -95,7 +95,7 @@ at = tree([f"bank{i:02}" for i in range(len(banks))],
 kernel("BoundaryData", banks, ["def pages : Pages := " + at, "def exceptions : List Nat := " + list_literal(exceptions),
     "theorem checked_append {α : Type} {a b : List α} {f : α → Bool}",
     "    (left : a.all f = true) (right : b.all f = true) : (a ++ b).all f = true := by",
-    "  rw [List.all_append, left, right]"])
+    "  simp only [List.all_append, left, right, Bool.true_and]"])
 
 def close_bit(j):
     name = f"BoundaryClosed{j:02}"
