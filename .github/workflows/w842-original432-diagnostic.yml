@@ -1,0 +1,54 @@
+name: Read the original 432-palette native failure
+on:
+  push:
+    branches: [verification/original-receipts-ubuntu26-20261205]
+    paths:
+      - 'research/math-fleet/receipt-tools/originals-ubuntu26-20261205/original432/request.json'
+permissions:
+  contents: read
+jobs:
+  extract:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - name: Read the pinned original diagnostic source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/receipt-tools/originals-ubuntu26-20261205/original432
+      - name: Restore exact Git bytes and extract the original archive
+        shell: pwsh
+        run: |
+          @'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          root = Path(os.environ["RUNNER_TEMP"]) / "w842-original432-diagnostic"
+          root.mkdir(parents=True, exist_ok=True)
+          expected = {"diagnose.py":"4b2209e1a7715d3a469d1ab30d7da43266d7f1d7","request.json":"19a584cc5c7e74ed47b54253424e79e462a37639"}
+          for name, oid in expected.items():
+              raw = subprocess.check_output(["git", "show", "HEAD:research/math-fleet/receipt-tools/originals-ubuntu26-20261205/original432/" + name])
+              actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              assert actual == oid, name
+              (root / name).write_bytes(raw)
+          result = root / "result"
+          result.mkdir(exist_ok=True)
+          (result / "recovery-commit.txt").write_text(os.environ["GITHUB_SHA"] + "\n", encoding="utf-8")
+          (result / "recovery-run.txt").write_text("https://github.com/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"] + "\n", encoding="utf-8")
+          (result / "git-source-bytes.json").write_text(json.dumps(expected, indent=2) + "\n", encoding="utf-8")
+          '@ | python -X utf8 -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -X utf8 -I "$env:RUNNER_TEMP/w842-original432-diagnostic/diagnose.py" "$env:RUNNER_TEMP/w842-original432-diagnostic/request.json" "$env:RUNNER_TEMP/w842-original432-diagnostic/result"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve original ZIP and every module diagnostic
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w842-original432-diagnostics-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w842-original432-diagnostic/result/
+          retention-days: 30
+          if-no-files-found: error
