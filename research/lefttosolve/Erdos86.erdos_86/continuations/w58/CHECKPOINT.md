@@ -599,3 +599,7 @@ Pinned run 47599692533 passed the free-edge color separation and weighted extens
 The quartet count for independently sampled affine maps has sharp coefficient 1/16 at fixed total row mass, with equality on two equal positive masses. The resulting density lower bound for tuple rigidity has coefficient 64 before taking the fourth root. All 11,430 tested integer tuples passed, including all 224 positive equality cases.
 
 In any square-free cube graph, the number of directions with signed bias at least gamma and approximation error at most gamma²/32 from r private parities is bounded independently of dimension. In particular a cofinal positive-surplus family has mean individual row Fourier entropy at least a positive constant times log log n; for every c below sqrt(2), all but o(n) high-bias rows resist c sqrt(log₂ n) arbitrary linear measurements. This necessary condition applies to every graph.
+
+### Verified generation-six handoff, 07:38 UTC
+
+The W58 worker and verifier are released to the designated successor. The successor receipt preserves two successful kernel checks, the exact coverage and repairs for four other checks, all six pending jobs, and the new cofinal rigidity and private-parity reductions. Generation six is active through 08:33:15 UTC. The original theorem still has one proof obligation.
