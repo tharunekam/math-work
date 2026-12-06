@@ -4,7 +4,8 @@ import HalflineSupport
 /-! An infinite periodic right output ray allows periodic continuation of its
 preimage up to the exact left endpoint dictated by the light cone. -/
 namespace Rule30Ray
-open Rule30VacuumParser Rule30PairSeparation
+open Rule30VacuumParser
+open Rule30PairSeparation (RuleLaw)
 
 def Ray (row : Int→Bool) (L : Int) (p : Nat) :=
   ∀i, L≤i → row (i+(p:Int))=row i
@@ -90,12 +91,14 @@ theorem predecessor_ray (x y : Int→Bool)
   let pos:=fun j : Nat=>i+((j*p:Nat):Int)
   have pos0 : pos 0=i := by simp [pos]
   have succ (j : Nat) : pos (j+1)=pos j+(p:Int) := by
-    simp [pos,Nat.succ_mul,Int.ofNat_add,Int.add_assoc]
+    dsimp [pos]
+    rw [Nat.succ_mul]
+    omega
   have eq (j : Nat) : backWord y p (pos j)=backWord y p i := by
     induction j with
     | zero => rw [pos0]
     | succ j ih =>
-      rw [succ,blocks y per p (pos j) (by dsimp [pos]; omega),ih]
+      rw [succ,blocks y per p (pos j) (by dsimp [pos]; have h : 0≤((j*p:Nat):Int) := by omega; omega),ih]
   let v:=fun j=>boundary x (pos j)
   have step (j : Nat) : backWord y p i (v (j+1))=v j := by
     change backWord y p i (boundary x (pos (j+1)))=boundary x (pos j)

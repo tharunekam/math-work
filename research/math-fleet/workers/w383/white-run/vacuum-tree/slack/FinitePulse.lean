@@ -98,7 +98,7 @@ theorem beyond_log (x : Nat→Int→Bool) (seed : leftSeed x) (law : RuleLaw x)
     _ ≤ 128*(M*M) := Nat.mul_le_mul_right (M*M) (by decide)
   apply beyond_clock x seed law a (5*s)
   change 8*P*(5*s+8*P+8)≤a
-  exact product.trans (eq ▸ age)
+  exact Nat.le_trans product (eq ▸ age)
 
 end Rule30VacuumGap
 #print axioms Rule30VacuumGap.beyond_clock
