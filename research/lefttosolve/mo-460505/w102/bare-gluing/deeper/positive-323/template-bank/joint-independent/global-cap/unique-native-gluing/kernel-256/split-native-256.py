@@ -22,4 +22,4 @@ main=(f'import NativeSigned256Part{len(chunks)-1}\n\n'
      'namespace W102.NativeSigned256\n'
      'open W102.NativeSigned256.Data PlaneTranslateCertificate PlaneTranslateCertificate.SignedJoinTrace\n'
      'set_option maxRecDepth 8192\n\n/-- The 109 original'+main)
-(p/'NativeSigned256Modular.lean').write_text(main)
+(p/'NativeSigned256NoChoice.lean').write_text(main)
