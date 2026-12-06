@@ -1,0 +1,41 @@
+name: Read official filing priority for the five accepted intake files
+on:
+  push:
+    branches: [research/math-fleet/w854]
+    paths:
+      - .github/workflows/w854-publisher-read.yml
+permissions:
+  contents: write
+jobs:
+  read:
+    runs-on: ubuntu-slim
+    timeout-minutes: 8
+    env:
+      PUBLISHER: 86627030d3efa4d6397e26bfdfbb8aa1373411ec
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w854/publication/read_five.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: publisher
+          ref: ${{ env.PUBLISHER }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/oma_publish.py
+      - name: Read the public receipt and ordinary PR indices
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w854/publication/read_five.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: intakes-372-374-public-read
+          path: five-path-public-read.json
+          if-no-files-found: warn
