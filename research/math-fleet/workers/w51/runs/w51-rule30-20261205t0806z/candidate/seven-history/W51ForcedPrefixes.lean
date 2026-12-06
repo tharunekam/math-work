@@ -69,6 +69,7 @@ theorem encode_injective (w : Nat → Bool) (K : Nat) (a b : Fin K → Bool)
     d 0 early).2
   have eq := congrFun same ⟨d,hd⟩
   apply diff
+  change simulate w (pad a) d 0=simulate w (pad b) d 0 at eq
   simpa only [Nat.zero_add] using eq
 
 theorem decode_encode (w : Nat → Bool) (K : Nat) (initial : Fin K → Bool) :

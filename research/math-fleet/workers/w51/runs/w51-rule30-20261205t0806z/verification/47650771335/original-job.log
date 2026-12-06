@@ -1,0 +1,491 @@
+﻿2026-12-06T14:52:14.0845100Z Current runner version: '2.338.2'
+2026-12-06T14:52:14.0886168Z ##[group]Runner Image Provisioner
+2026-12-06T14:52:14.0887035Z Hosted Compute Agent
+2026-12-06T14:52:14.0887605Z Version: 20261111.635
+2026-12-06T14:52:14.0888274Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T14:52:14.0901893Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T14:52:14.0902730Z Worker ID: {42d1cf8f-5f53-41a4-adb2-e7d0ef239ee2}
+2026-12-06T14:52:14.0903466Z Region: eastus
+2026-12-06T14:52:14.0904018Z Cloud: Azure
+2026-12-06T14:52:14.0904526Z ##[endgroup]
+2026-12-06T14:52:14.0906257Z ##[group]VM Image
+2026-12-06T14:52:14.0906957Z - OS: Linux (x64)
+2026-12-06T14:52:14.0907508Z - Source: Docker
+2026-12-06T14:52:14.0908352Z - Name: ubuntu:24.04
+2026-12-06T14:52:14.0908943Z - Version: 20261129.67.1
+2026-12-06T14:52:14.0909509Z ##[endgroup]
+2026-12-06T14:52:14.0910610Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T14:52:14.0923299Z Contents: read
+2026-12-06T14:52:14.0923933Z Metadata: read
+2026-12-06T14:52:14.0924687Z ##[endgroup]
+2026-12-06T14:52:14.0927035Z Secret source: Actions
+2026-12-06T14:52:14.0928047Z Cache mode: write
+2026-12-06T14:52:14.0928880Z Prepare workflow directory
+2026-12-06T14:52:14.2162680Z Prepare all required actions
+2026-12-06T14:52:14.2490974Z Getting action download info
+2026-12-06T14:52:14.5704919Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T14:52:14.8882199Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T14:52:15.2916787Z Complete job name: check
+2026-12-06T14:52:15.3849763Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T14:52:15.3850883Z with:
+2026-12-06T14:52:15.3851746Z   persist-credentials: false
+2026-12-06T14:52:15.3852259Z   fetch-depth: 2
+2026-12-06T14:52:15.3852989Z   sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T14:52:15.3853870Z   repository: tharunekam/math-work
+2026-12-06T14:52:15.3857804Z   token: ***
+2026-12-06T14:52:15.3858229Z   ssh-strict: true
+2026-12-06T14:52:15.3858667Z   ssh-user: git
+2026-12-06T14:52:15.3859083Z   clean: true
+2026-12-06T14:52:15.3859518Z   sparse-checkout-cone-mode: true
+2026-12-06T14:52:15.3860032Z   fetch-tags: false
+2026-12-06T14:52:15.3860466Z   show-progress: true
+2026-12-06T14:52:15.3860906Z   lfs: false
+2026-12-06T14:52:15.3861559Z   submodules: false
+2026-12-06T14:52:15.3862010Z   set-safe-directory: true
+2026-12-06T14:52:15.3862547Z   allow-unsafe-pr-checkout: false
+2026-12-06T14:52:15.3863360Z env:
+2026-12-06T14:52:15.3864045Z   FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T14:52:15.3864818Z   W51_SCOPED_CHANGES: 1
+2026-12-06T14:52:15.3865525Z   LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-06T14:52:15.3866316Z ##[endgroup]
+2026-12-06T14:52:15.7258501Z Syncing repository: tharunekam/math-work
+2026-12-06T14:52:15.7260387Z ##[group]Getting Git version info
+2026-12-06T14:52:15.7261535Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-06T14:52:15.7313465Z [command]/usr/bin/git version
+2026-12-06T14:52:15.7456799Z git version 2.56.1
+2026-12-06T14:52:16.4835190Z ##[endgroup]
+2026-12-06T14:52:16.4856183Z Temporarily overriding HOME='/home/runner/work/_temp/bb429f32-b901-438b-977c-947d159b51a9' before making global git config changes
+2026-12-06T14:52:16.4857637Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T14:52:16.4858782Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T14:52:16.4860423Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-06T14:52:16.4861868Z ##[group]Initializing the repository
+2026-12-06T14:52:16.4862737Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-06T14:52:16.4863621Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T14:52:16.4864863Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T14:52:16.4865777Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T14:52:16.4866501Z hint: call:
+2026-12-06T14:52:16.4866885Z hint:
+2026-12-06T14:52:16.4867383Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T14:52:16.4867983Z hint:
+2026-12-06T14:52:16.4868548Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T14:52:16.4869463Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T14:52:16.4870183Z hint:
+2026-12-06T14:52:16.4870584Z hint: 	git branch -m <name>
+2026-12-06T14:52:16.4871253Z hint:
+2026-12-06T14:52:16.4871889Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T14:52:16.4872863Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-06T14:52:16.4874436Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T14:52:16.4875955Z ##[endgroup]
+2026-12-06T14:52:16.4876676Z ##[group]Disabling automatic garbage collection
+2026-12-06T14:52:16.4877474Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T14:52:16.4878821Z ##[endgroup]
+2026-12-06T14:52:16.4879494Z ##[group]Setting up auth
+2026-12-06T14:52:16.4880174Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T14:52:16.4882669Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T14:52:16.4884865Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T14:52:16.4887238Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T14:52:16.4889494Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T14:52:16.4921640Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T14:52:16.4923774Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T14:52:16.4926320Z ##[endgroup]
+2026-12-06T14:52:16.4927035Z ##[group]Fetching the repository
+2026-12-06T14:52:16.4928584Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=2 origin +8f30085b0610488af18e1b1008175112f534d5eb:refs/remotes/origin/research/math-fleet/w51
+2026-12-06T14:52:16.4930290Z From https://github.com/tharunekam/math-work
+2026-12-06T14:52:16.4949568Z  * [new ref]         8f30085b0610488af18e1b1008175112f534d5eb -> origin/research/math-fleet/w51
+2026-12-06T14:52:16.4951671Z ##[endgroup]
+2026-12-06T14:52:16.4952410Z ##[group]Determining the checkout info
+2026-12-06T14:52:16.4953210Z ##[endgroup]
+2026-12-06T14:52:16.4953906Z ##[group]Setting up sparse checkout
+2026-12-06T14:52:16.4954889Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T14:52:16.4956610Z ##[endgroup]
+2026-12-06T14:52:16.4957293Z ##[group]Checking out the ref
+2026-12-06T14:52:16.4958256Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w51 refs/remotes/origin/research/math-fleet/w51
+2026-12-06T14:52:16.7958467Z Switched to a new branch 'research/math-fleet/w51'
+2026-12-06T14:52:16.7959412Z branch 'research/math-fleet/w51' set up to track 'origin/research/math-fleet/w51'.
+2026-12-06T14:52:16.7961556Z ##[endgroup]
+2026-12-06T14:52:16.7962623Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T14:52:16.7963199Z 8f30085b0610488af18e1b1008175112f534d5eb
+2026-12-06T14:52:16.7964523Z ##[group]Removing auth
+2026-12-06T14:52:16.7966382Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T14:52:16.7968595Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T14:52:16.7978067Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T14:52:16.7979146Z http.https://github.com/.extraheader
+2026-12-06T14:52:16.7980617Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T14:52:16.7983359Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T14:52:16.7985674Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T14:52:16.7988804Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T14:52:16.7990729Z ##[endgroup]
+2026-12-06T14:52:16.8203020Z ##[group]Run set -euo pipefail
+2026-12-06T14:52:16.8203735Z [36;1mset -euo pipefail[0m
+2026-12-06T14:52:16.8204272Z [36;1mmkdir -p spatial-results[0m
+2026-12-06T14:52:16.8205276Z [36;1mpython3 "$FOLDER/dense-periods/check_game.py" --verify "$FOLDER/dense-periods" | tee spatial-results/minimax.json[0m
+2026-12-06T14:52:16.8206841Z [36;1mpython3 "$FOLDER/dense-periods/check_reset.py" --verify "$FOLDER/dense-periods/W51DenseReset.lean" | tee spatial-results/reset.json[0m
+2026-12-06T14:52:16.8208393Z [36;1mpython3 "$FOLDER/dense-periods/check_trigger.py" --verify "$FOLDER/dense-periods" | tee spatial-results/trigger.json[0m
+2026-12-06T14:52:16.8209877Z [36;1mpython3 "$FOLDER/seven-history/check_history.py" --verify "$FOLDER/seven-history" | tee spatial-results/seven-history.json[0m
+2026-12-06T14:52:16.8243260Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T14:52:16.8243944Z env:
+2026-12-06T14:52:16.8244653Z   FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T14:52:16.8245439Z   W51_SCOPED_CHANGES: 1
+2026-12-06T14:52:16.8246142Z   LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-06T14:52:16.8246923Z ##[endgroup]
+2026-12-06T14:52:17.4819406Z {
+2026-12-06T14:52:17.4820630Z   "states": 960,
+2026-12-06T14:52:17.4821649Z   "checked_control_transitions": 7680,
+2026-12-06T14:52:17.4885278Z   "fixed_point_round": 31,
+2026-12-06T14:52:17.4885869Z   "worst_optimal_initial_cost": 4,
+2026-12-06T14:52:17.4886410Z   "one_switch_readout_budget": 3,
+2026-12-06T14:52:17.4886948Z   "capped_monotone_round": 22,
+2026-12-06T14:52:17.4887486Z   "max_cost_for_prescribed_initial_mode": 5,
+2026-12-06T14:52:17.4888053Z   "sharp_eastern_row": 19,
+2026-12-06T14:52:17.4888530Z   "sharp_phase": 4,
+2026-12-06T14:52:17.4889010Z   "horizon": 30,
+2026-12-06T14:52:17.4889426Z   "values_at_29": [
+2026-12-06T14:52:17.4889834Z     4,
+2026-12-06T14:52:17.4890207Z     3
+2026-12-06T14:52:17.4890575Z   ],
+2026-12-06T14:52:17.4890961Z   "values_at_30": [
+2026-12-06T14:52:17.4891763Z     5,
+2026-12-06T14:52:17.4892135Z     4
+2026-12-06T14:52:17.4892500Z   ],
+2026-12-06T14:52:17.4893419Z   "sharp_certificate_nodes": 148,
+2026-12-06T14:52:17.4893972Z   "beginning_of_block": {
+2026-12-06T14:52:17.4894431Z     "phase": 0,
+2026-12-06T14:52:17.4894850Z     "row": 5,
+2026-12-06T14:52:17.4895262Z     "combined_budget": 2,
+2026-12-06T14:52:17.4895727Z     "wrong_budget": 1,
+2026-12-06T14:52:17.4896165Z     "horizon": 21,
+2026-12-06T14:52:17.4896588Z     "values_at_20": [
+2026-12-06T14:52:17.4897011Z       2,
+2026-12-06T14:52:17.4897449Z       1
+2026-12-06T14:52:17.4897824Z     ],
+2026-12-06T14:52:17.4898210Z     "values_at_21": [
+2026-12-06T14:52:17.4898636Z       3,
+2026-12-06T14:52:17.4899013Z       2
+2026-12-06T14:52:17.4899377Z     ],
+2026-12-06T14:52:17.4900122Z     "sharp_certificate_nodes": 64
+2026-12-06T14:52:17.4900618Z   },
+2026-12-06T14:52:17.4901227Z   "root_proved": false
+2026-12-06T14:52:17.4901679Z }
+2026-12-06T14:52:18.4820254Z {
+2026-12-06T14:52:18.4834109Z   "states": 960,
+2026-12-06T14:52:18.4834660Z   "mask_state_pairs": 1920,
+2026-12-06T14:52:18.4835228Z   "verified_transitions": 7680,
+2026-12-06T14:52:18.4835808Z   "minimum_mismatch_time_histograms": [
+2026-12-06T14:52:18.4836385Z     {
+2026-12-06T14:52:18.4836846Z       "permanent": 493,
+2026-12-06T14:52:18.4837364Z       "8": 7,
+2026-12-06T14:52:18.4837824Z       "7": 6,
+2026-12-06T14:52:18.4838263Z       "6": 20,
+2026-12-06T14:52:18.4838700Z       "5": 14,
+2026-12-06T14:52:18.4839154Z       "4": 36,
+2026-12-06T14:52:18.4839621Z       "3": 24,
+2026-12-06T14:52:18.4840263Z       "2": 48,
+2026-12-06T14:52:18.4840765Z       "1": 48,
+2026-12-06T14:52:18.4841523Z       "0": 224,
+2026-12-06T14:52:18.4841974Z       "12": 8,
+2026-12-06T14:52:18.4842410Z       "13": 4,
+2026-12-06T14:52:18.4843048Z       "11": 13,
+2026-12-06T14:52:18.4843875Z       "10": 7,
+2026-12-06T14:52:18.4844351Z       "9": 8
+2026-12-06T14:52:18.4844785Z     },
+2026-12-06T14:52:18.4845524Z     {
+2026-12-06T14:52:18.4845962Z       "8": 61,
+2026-12-06T14:52:18.4846422Z       "7": 57,
+2026-12-06T14:52:18.4846879Z       "6": 73,
+2026-12-06T14:52:18.4847357Z       "5": 59,
+2026-12-06T14:52:18.4847802Z       "4": 82,
+2026-12-06T14:52:18.4848358Z       "3": 76,
+2026-12-06T14:52:18.4848865Z       "2": 120,
+2026-12-06T14:52:18.4849353Z       "1": 160,
+2026-12-06T14:52:18.4849790Z       "0": 224,
+2026-12-06T14:52:18.4850232Z       "10": 16,
+2026-12-06T14:52:18.4850666Z       "9": 32
+2026-12-06T14:52:18.4851340Z     }
+2026-12-06T14:52:18.4851779Z   ],
+2026-12-06T14:52:18.4852205Z   "block_start": {
+2026-12-06T14:52:18.4852691Z     "permanent_rows": 57,
+2026-12-06T14:52:18.4853222Z     "earliest_mismatch_by_row": {
+2026-12-06T14:52:18.4853762Z       "5": 8,
+2026-12-06T14:52:18.4854201Z       "19": 8,
+2026-12-06T14:52:18.4854639Z       "28": 7,
+2026-12-06T14:52:18.4855087Z       "37": 8,
+2026-12-06T14:52:18.4855526Z       "44": 7,
+2026-12-06T14:52:18.4855961Z       "51": 8,
+2026-12-06T14:52:18.4856408Z       "60": 7
+2026-12-06T14:52:18.4856839Z     }
+2026-12-06T14:52:18.4858404Z   },
+2026-12-06T14:52:18.4858868Z   "root_proved": false
+2026-12-06T14:52:18.4859366Z }
+2026-12-06T14:52:18.4859777Z {
+2026-12-06T14:52:18.4860301Z   "observation": "eight consecutive black center ticks",
+2026-12-06T14:52:18.4861183Z   "starting_states": 960,
+2026-12-06T14:52:18.4861724Z   "stages": [
+2026-12-06T14:52:18.4862172Z     {
+2026-12-06T14:52:18.4862587Z       "ticks": 0,
+2026-12-06T14:52:18.4863043Z       "states": 960,
+2026-12-06T14:52:18.4863531Z       "nonpermanent": 467
+2026-12-06T14:52:18.4864023Z     },
+2026-12-06T14:52:18.4864430Z     {
+2026-12-06T14:52:18.4864843Z       "ticks": 1,
+2026-12-06T14:52:18.4865300Z       "states": 376,
+2026-12-06T14:52:18.4865788Z       "nonpermanent": 148
+2026-12-06T14:52:18.4866283Z     },
+2026-12-06T14:52:18.4866700Z     {
+2026-12-06T14:52:18.4867126Z       "ticks": 2,
+2026-12-06T14:52:18.4867585Z       "states": 252,
+2026-12-06T14:52:18.4868063Z       "nonpermanent": 94
+2026-12-06T14:52:18.4868555Z     },
+2026-12-06T14:52:18.4868965Z     {
+2026-12-06T14:52:18.4869382Z       "ticks": 3,
+2026-12-06T14:52:18.4869848Z       "states": 200,
+2026-12-06T14:52:18.4870328Z       "nonpermanent": 79
+2026-12-06T14:52:18.4870807Z     },
+2026-12-06T14:52:18.4871433Z     {
+2026-12-06T14:52:18.4871860Z       "ticks": 4,
+2026-12-06T14:52:18.4872314Z       "states": 148,
+2026-12-06T14:52:18.4872795Z       "nonpermanent": 60
+2026-12-06T14:52:18.4873271Z     },
+2026-12-06T14:52:18.4873675Z     {
+2026-12-06T14:52:18.4874104Z       "ticks": 5,
+2026-12-06T14:52:18.4874559Z       "states": 99,
+2026-12-06T14:52:18.5049205Z       "nonpermanent": 40
+2026-12-06T14:52:18.5049850Z     },
+2026-12-06T14:52:18.5050286Z     {
+2026-12-06T14:52:18.5050719Z       "ticks": 6,
+2026-12-06T14:52:18.5051561Z       "states": 58,
+2026-12-06T14:52:18.5052496Z       "nonpermanent": 23
+2026-12-06T14:52:18.5052990Z     },
+2026-12-06T14:52:18.5053400Z     {
+2026-12-06T14:52:18.5053812Z       "ticks": 7,
+2026-12-06T14:52:18.5054265Z       "states": 48,
+2026-12-06T14:52:18.5054735Z       "nonpermanent": 13
+2026-12-06T14:52:18.5055220Z     },
+2026-12-06T14:52:18.5055628Z     {
+2026-12-06T14:52:18.5056051Z       "ticks": 8,
+2026-12-06T14:52:18.5056501Z       "states": 40,
+2026-12-06T14:52:18.5056972Z       "nonpermanent": 5
+2026-12-06T14:52:18.5057456Z     }
+2026-12-06T14:52:18.5057859Z   ],
+2026-12-06T14:52:18.5058287Z   "states_at_tick_nine": 45,
+2026-12-06T14:52:18.5058848Z   "nonpermanent_at_tick_nine": 0,
+2026-12-06T14:52:18.5059422Z   "delay_witness_at_tick_eight": [
+2026-12-06T14:52:18.5059970Z     7,
+2026-12-06T14:52:18.5060384Z     1
+2026-12-06T14:52:18.5060787Z   ],
+2026-12-06T14:52:18.5113259Z   "seven_black_cycle_row": 37,
+2026-12-06T14:52:18.5113914Z   "arbitrary_white_hold_row": 0,
+2026-12-06T14:52:18.5114493Z   "root_proved": false
+2026-12-06T14:52:18.5115017Z }
+2026-12-06T14:52:19.0743315Z {
+2026-12-06T14:52:19.0744563Z   "allowed_pairs": 254,
+2026-12-06T14:52:19.0762433Z   "seven_tick_forced": [
+2026-12-06T14:52:19.0763556Z     {
+2026-12-06T14:52:19.0764630Z       "chronological": "0110000",
+2026-12-06T14:52:19.0765358Z       "east": 1
+2026-12-06T14:52:19.0765877Z     },
+2026-12-06T14:52:19.0766353Z     {
+2026-12-06T14:52:19.0766856Z       "chronological": "0110001",
+2026-12-06T14:52:19.0767467Z       "east": 0
+2026-12-06T14:52:19.0806695Z     }
+2026-12-06T14:52:19.0807225Z   ],
+2026-12-06T14:52:19.0807680Z   "shorter_forcing_words": 0,
+2026-12-06T14:52:19.0808270Z   "singleton_within_twelve_columns": {
+2026-12-06T14:52:19.0808874Z     "tested_words": 128,
+2026-12-06T14:52:19.0809399Z     "largest_ending_age": 580,
+2026-12-06T14:52:19.0809949Z     "checked_witnesses": 254
+2026-12-06T14:52:19.0810460Z   },
+2026-12-06T14:52:19.0810873Z   "center_only": {
+2026-12-06T14:52:19.0821824Z     "first_complete_age": 101070,
+2026-12-06T14:52:19.0823091Z     "next_largest_first_occurrence": 71645,
+2026-12-06T14:52:19.0823869Z     "new_pair_at_completion": {
+2026-12-06T14:52:19.0824428Z       "seven_bits": "0000000",
+2026-12-06T14:52:19.0824970Z       "eastern_bit": 0
+2026-12-06T14:52:19.0825444Z     }
+2026-12-06T14:52:19.0825852Z   },
+2026-12-06T14:52:19.0826277Z   "root_proved": false
+2026-12-06T14:52:19.0826757Z }
+2026-12-06T14:52:19.1067321Z ##[group]Run set -euo pipefail
+2026-12-06T14:52:19.1068017Z [36;1mset -euo pipefail[0m
+2026-12-06T14:52:19.1068629Z [36;1mtest "$(git rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-06T14:52:19.1069328Z [36;1marchive="$RUNNER_TEMP/lean.tar.zst"[0m
+2026-12-06T14:52:19.1070771Z [36;1mcurl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst[0m
+2026-12-06T14:52:19.1072803Z [36;1mprintf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$archive" | sha256sum --check --strict[0m
+2026-12-06T14:52:19.1074117Z [36;1mtar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"[0m
+2026-12-06T14:52:19.1075183Z [36;1mrm "$archive"[0m
+2026-12-06T14:52:19.1075835Z [36;1mecho "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"[0m
+2026-12-06T14:52:19.1081689Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T14:52:19.1082444Z env:
+2026-12-06T14:52:19.1083131Z   FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T14:52:19.1084075Z   W51_SCOPED_CHANGES: 1
+2026-12-06T14:52:19.1084846Z   LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-06T14:52:19.1085704Z ##[endgroup]
+2026-12-06T14:52:21.7279538Z /home/runner/work/_temp/lean.tar.zst: OK
+2026-12-06T14:52:53.0912010Z ##[group]Run python3 "$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/spatial-results"
+2026-12-06T14:52:53.0912933Z [36;1mpython3 "$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/spatial-results"[0m
+2026-12-06T14:52:53.0923837Z shell: /usr/bin/bash -e {0}
+2026-12-06T14:52:53.0924155Z env:
+2026-12-06T14:52:53.0924586Z   FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T14:52:53.0925082Z   W51_SCOPED_CHANGES: 1
+2026-12-06T14:52:53.0925561Z   LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-06T14:52:53.0926044Z ##[endgroup]
+2026-12-06T14:52:56.4713348Z W51ForcedHalf: 6/6 exports, exit 0, passed True
+2026-12-06T14:52:57.9316345Z W51SevenHistory: 6/6 exports, exit 0, passed True
+2026-12-06T14:52:59.3078194Z W51ForcedPacked: 4/4 exports, exit 1, passed False
+2026-12-06T14:52:59.3119917Z W51ForcedPacked {"caption": "", "data": "unsolved goals\ncase left\nw : Nat → Bool\nx t : Nat\nr : Nat := rows w x t\n⊢ (r.testBit (1 + 0) ^^ (r.testBit 0 || w t)) = (cells w x t 1 ^^ (cells w x t 0 || w t))", "endPos": {"column": 66, "line": 44}, "fileName": "W51ForcedPacked.lean", "isSilent": false, "keepFullRange": false, "kind": "Tactic.unsolvedGoals", "pos": {"column": 2, "line": 41}, "severity": "error"}
+2026-12-06T14:52:59.3123576Z W51ForcedPacked {"caption": "", "data": "unsolved goals\ncase right\nw : Nat → Bool\nx t j : Nat\nr : Nat := rows w x t\n⊢ (r.testBit (j + 2) ^^ (r.testBit (j + 1) || r.testBit j)) =\n    (cells w x t (j + 2) ^^ (cells w x t (j + 1) || cells w x t j))", "endPos": {"column": 95, "line": 48}, "fileName": "W51ForcedPacked.lean", "isSilent": false, "keepFullRange": false, "kind": "Tactic.unsolvedGoals", "pos": {"column": 2, "line": 45}, "severity": "error"}
+2026-12-06T14:52:59.4673225Z W51ForcedBlocks: 0/1 exports, exit 1, passed False
+2026-12-06T14:52:59.4676916Z W51ForcedBlocks {"caption": "", "data": "unknown module prefix 'W51ForcedPacked'\n\nNo directory 'W51ForcedPacked' or file 'W51ForcedPacked.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedBlocks.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:52:59.6420206Z W51ForcedEight0: 0/1 exports, exit 1, passed False
+2026-12-06T14:52:59.6422886Z W51ForcedEight0 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight0.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:52:59.8165234Z W51ForcedEight1: 0/1 exports, exit 1, passed False
+2026-12-06T14:52:59.8167467Z W51ForcedEight1 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight1.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:52:59.9265798Z W51ForcedEight2: 0/1 exports, exit 1, passed False
+2026-12-06T14:52:59.9277252Z W51ForcedEight2 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight2.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:00.0708166Z W51ForcedEight3: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:00.0710678Z W51ForcedEight3 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight3.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:00.1918130Z W51ForcedEight4: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:00.1923506Z W51ForcedEight4 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight4.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:00.3045838Z W51ForcedEight5: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:00.3058719Z W51ForcedEight5 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight5.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:00.4140720Z W51ForcedEight6: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:00.4153739Z W51ForcedEight6 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight6.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:00.5220329Z W51ForcedEight7: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:00.5233443Z W51ForcedEight7 {"caption": "", "data": "unknown module prefix 'W51ForcedBlocks'\n\nNo directory 'W51ForcedBlocks' or file 'W51ForcedBlocks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight7.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:00.6394675Z W51ForcedEight: 0/2 exports, exit 1, passed False
+2026-12-06T14:53:00.6408453Z W51ForcedEight {"caption": "", "data": "unknown module prefix 'W51ForcedEight0'\n\nNo directory 'W51ForcedEight0' or file 'W51ForcedEight0.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEight.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:01.4948076Z W51DriverExtension: 5/5 exports, exit 0, passed True
+2026-12-06T14:53:02.1680634Z W51ForcedPrefixes: 9/9 exports, exit 1, passed False
+2026-12-06T14:53:02.1703585Z W51ForcedPrefixes {"caption": "", "data": "Type mismatch: After simplification, term\n  eq\n has type\n  @Eq Bool (encode w K a ⟨d, hd⟩) (encode w K b ⟨d, hd⟩)\nbut is expected to have type\n  @Eq Bool (simulate w (pad a) d 0) (simulate w (pad b) d 0)", "endPos": {"column": 36, "line": 72}, "fileName": "W51ForcedPrefixes.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 2, "line": 72}, "severity": "error"}
+2026-12-06T14:53:02.2897893Z W51ForcedRanks: 0/4 exports, exit 1, passed False
+2026-12-06T14:53:02.2911641Z W51ForcedRanks {"caption": "", "data": "unknown module prefix 'W51ForcedPrefixes'\n\nNo directory 'W51ForcedPrefixes' or file 'W51ForcedPrefixes.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedRanks.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:02.4046991Z W51ForcedDensity: 0/6 exports, exit 1, passed False
+2026-12-06T14:53:02.4056296Z W51ForcedDensity {"caption": "", "data": "unknown module prefix 'W51ForcedRanks'\n\nNo directory 'W51ForcedRanks' or file 'W51ForcedRanks.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedDensity.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:03.2696805Z W51ForcedTail: 4/4 exports, exit 1, passed False
+2026-12-06T14:53:03.2709793Z W51ForcedTail {"caption": "", "data": "Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information", "endPos": {"column": 34, "line": 54}, "fileName": "W51ForcedTail.lean", "isSilent": false, "keepFullRange": false, "kind": "nested.runtime.maxRecDepth", "pos": {"column": 26, "line": 54}, "severity": "error"}
+2026-12-06T14:53:03.2722392Z W51ForcedTail {"caption": "", "data": "try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`", "endPos": {"column": 52, "line": 94}, "fileName": "W51ForcedTail.lean", "isSilent": false, "keepFullRange": false, "kind": "linter.unnecessarySimpa", "pos": {"column": 14, "line": 94}, "severity": "warning"}
+2026-12-06T14:53:03.3787856Z W51IsolatedDriver: 0/3 exports, exit 1, passed False
+2026-12-06T14:53:03.3796955Z W51IsolatedDriver {"caption": "", "data": "unknown module prefix 'W51ForcedTail'\n\nNo directory 'W51ForcedTail' or file 'W51ForcedTail.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51IsolatedDriver.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:03.4867274Z W51WhiteWallInteger: 0/3 exports, exit 1, passed False
+2026-12-06T14:53:03.4877058Z W51WhiteWallInteger {"caption": "", "data": "unknown module prefix 'W51IsolatedDriver'\n\nNo directory 'W51IsolatedDriver' or file 'W51IsolatedDriver.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51WhiteWallInteger.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:03.6050252Z W51InitialValuation: 0/3 exports, exit 1, passed False
+2026-12-06T14:53:03.6055379Z W51InitialValuation {"caption": "", "data": "unknown module prefix 'W51WhiteWallInteger'\n\nNo directory 'W51WhiteWallInteger' or file 'W51WhiteWallInteger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51InitialValuation.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:03.7130573Z W51WhiteWallBlocks: 0/3 exports, exit 1, passed False
+2026-12-06T14:53:03.7135679Z W51WhiteWallBlocks {"caption": "", "data": "unknown module prefix 'W51WhiteWallInteger'\n\nNo directory 'W51WhiteWallInteger' or file 'W51WhiteWallInteger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51WhiteWallBlocks.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:03.8330724Z W51ForcedEcho: 0/10 exports, exit 1, passed False
+2026-12-06T14:53:03.8340701Z W51ForcedEcho {"caption": "", "data": "unknown module prefix 'W51WhiteWallInteger'\n\nNo directory 'W51WhiteWallInteger' or file 'W51WhiteWallInteger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedEcho.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:04.9249520Z W51ForcedGaps: 4/4 exports, exit 1, passed False
+2026-12-06T14:53:04.9257923Z W51ForcedGaps {"caption": "", "data": "Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information", "endPos": {"column": 31, "line": 45}, "fileName": "W51ForcedGaps.lean", "isSilent": false, "keepFullRange": false, "kind": "nested.runtime.maxRecDepth", "pos": {"column": 23, "line": 45}, "severity": "error"}
+2026-12-06T14:53:04.9263548Z W51ForcedGaps {"caption": "", "data": "Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information", "endPos": {"column": 33, "line": 51}, "fileName": "W51ForcedGaps.lean", "isSilent": false, "keepFullRange": false, "kind": "nested.runtime.maxRecDepth", "pos": {"column": 25, "line": 51}, "severity": "error"}
+2026-12-06T14:53:05.0328763Z W51MovingWhiteGap: 0/4 exports, exit 1, passed False
+2026-12-06T14:53:05.0339520Z W51MovingWhiteGap {"caption": "", "data": "unknown module prefix 'W51ForcedGaps'\n\nNo directory 'W51ForcedGaps' or file 'W51ForcedGaps.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51MovingWhiteGap.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:05.1485518Z W51ForcedCover: 0/2 exports, exit 1, passed False
+2026-12-06T14:53:05.1490057Z W51ForcedCover {"caption": "", "data": "unknown module prefix 'W51ForcedPacked'\n\nNo directory 'W51ForcedPacked' or file 'W51ForcedPacked.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedCover.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:05.2749866Z W51ForcedCoverage: 0/2 exports, exit 1, passed False
+2026-12-06T14:53:05.2763573Z W51ForcedCoverage {"caption": "", "data": "unknown module prefix 'W51ForcedCover'\n\nNo directory 'W51ForcedCover' or file 'W51ForcedCover.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedCoverage.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:05.3946222Z W51ForcedPulseExtremes: 0/3 exports, exit 1, passed False
+2026-12-06T14:53:05.3973310Z W51ForcedPulseExtremes {"caption": "", "data": "unknown module prefix 'W51ForcedPacked'\n\nNo directory 'W51ForcedPacked' or file 'W51ForcedPacked.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedPulseExtremes.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:05.5311702Z W51ForcedArithmeticLines: 0/6 exports, exit 1, passed False
+2026-12-06T14:53:05.5318976Z W51ForcedArithmeticLines {"caption": "", "data": "unknown module prefix 'W51ForcedPacked'\n\nNo directory 'W51ForcedPacked' or file 'W51ForcedPacked.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedArithmeticLines.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:05.6490301Z W51ForcedCompanion: 0/4 exports, exit 1, passed False
+2026-12-06T14:53:05.6499327Z W51ForcedCompanion {"caption": "", "data": "unknown module prefix 'W51WhiteWallInteger'\n\nNo directory 'W51WhiteWallInteger' or file 'W51WhiteWallInteger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedCompanion.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:05.7848916Z W51ForcedWordReduction: 0/4 exports, exit 1, passed False
+2026-12-06T14:53:05.7853700Z W51ForcedWordReduction {"caption": "", "data": "unknown module prefix 'W51ForcedCompanion'\n\nNo directory 'W51ForcedCompanion' or file 'W51ForcedCompanion.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordReduction.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:05.9136143Z W51ForcedWordCensus: 0/3 exports, exit 1, passed False
+2026-12-06T14:53:05.9140521Z W51ForcedWordCensus {"caption": "", "data": "unknown module prefix 'W51ForcedArithmeticLines'\n\nNo directory 'W51ForcedArithmeticLines' or file 'W51ForcedArithmeticLines.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordCensus.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:06.0240888Z W51ForcedUniversalWord: 0/8 exports, exit 1, passed False
+2026-12-06T14:53:06.0252196Z W51ForcedUniversalWord {"caption": "", "data": "unknown module prefix 'W51ForcedWordCensus'\n\nNo directory 'W51ForcedWordCensus' or file 'W51ForcedWordCensus.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedUniversalWord.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:06.1406732Z W51ForcedRunClock: 0/6 exports, exit 1, passed False
+2026-12-06T14:53:06.1411522Z W51ForcedRunClock {"caption": "", "data": "unknown module prefix 'W51InitialValuation'\n\nNo directory 'W51InitialValuation' or file 'W51InitialValuation.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedRunClock.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:06.2709098Z W51ForcedRunResidue: 0/4 exports, exit 1, passed False
+2026-12-06T14:53:06.2719543Z W51ForcedRunResidue {"caption": "", "data": "unknown module prefix 'W51ForcedRunClock'\n\nNo directory 'W51ForcedRunClock' or file 'W51ForcedRunClock.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedRunResidue.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:06.3895826Z W51ForcedRunJump: 0/6 exports, exit 1, passed False
+2026-12-06T14:53:06.3902576Z W51ForcedRunJump {"caption": "", "data": "unknown module prefix 'W51ForcedRunResidue'\n\nNo directory 'W51ForcedRunResidue' or file 'W51ForcedRunResidue.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedRunJump.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:06.5706857Z W51ForcedRunInverse: 0/2 exports, exit 1, passed False
+2026-12-06T14:53:06.5718357Z W51ForcedRunInverse {"caption": "", "data": "unknown module prefix 'W51ForcedRunJump'\n\nNo directory 'W51ForcedRunJump' or file 'W51ForcedRunJump.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedRunInverse.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:06.6968711Z W51ForcedRunReturn: 0/2 exports, exit 1, passed False
+2026-12-06T14:53:06.6973401Z W51ForcedRunReturn {"caption": "", "data": "unknown module prefix 'W51ForcedRunJump'\n\nNo directory 'W51ForcedRunJump' or file 'W51ForcedRunJump.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedRunReturn.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:06.8249206Z W51ForcedRunWidth: 0/4 exports, exit 1, passed False
+2026-12-06T14:53:06.8253891Z W51ForcedRunWidth {"caption": "", "data": "unknown module prefix 'W51ForcedRunJump'\n\nNo directory 'W51ForcedRunJump' or file 'W51ForcedRunJump.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedRunWidth.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:06.9392418Z W51ForcedWordTree: 0/4 exports, exit 1, passed False
+2026-12-06T14:53:06.9398715Z W51ForcedWordTree {"caption": "", "data": "unknown module prefix 'W51ForcedWordReduction'\n\nNo directory 'W51ForcedWordReduction' or file 'W51ForcedWordReduction.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordTree.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:07.0855733Z W51ForcedWordLedger: 0/3 exports, exit 1, passed False
+2026-12-06T14:53:07.0860142Z W51ForcedWordLedger {"caption": "", "data": "unknown module prefix 'W51ForcedWordTree'\n\nNo directory 'W51ForcedWordTree' or file 'W51ForcedWordTree.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordLedger.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:07.1948715Z W51ForcedWordBank00: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:07.1953663Z W51ForcedWordBank00 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank00.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:07.3038200Z W51ForcedWordBank01: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:07.3043266Z W51ForcedWordBank01 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank01.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:07.4287462Z W51ForcedWordBank02: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:07.4292290Z W51ForcedWordBank02 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank02.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:07.6322793Z W51ForcedWordBank03: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:07.6328572Z W51ForcedWordBank03 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank03.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:07.8815375Z W51ForcedWordBank04: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:07.8819724Z W51ForcedWordBank04 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank04.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:08.0345702Z W51ForcedWordBank05: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:08.0367321Z W51ForcedWordBank05 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank05.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:08.2092164Z W51ForcedWordBank06: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:08.2096475Z W51ForcedWordBank06 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank06.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:08.3257887Z W51ForcedWordBank07: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:08.3262725Z W51ForcedWordBank07 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank07.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:08.5356385Z W51ForcedWordBank08: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:08.5494245Z W51ForcedWordBank08 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank08.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:08.7027842Z W51ForcedWordBank09: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:08.7032702Z W51ForcedWordBank09 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank09.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:08.8378495Z W51ForcedWordBank10: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:08.8383358Z W51ForcedWordBank10 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank10.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:08.9495523Z W51ForcedWordBank11: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:08.9500935Z W51ForcedWordBank11 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank11.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:09.2004270Z W51ForcedWordBank12: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:09.2012160Z W51ForcedWordBank12 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank12.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:09.4139544Z W51ForcedWordBank13: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:09.4145370Z W51ForcedWordBank13 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank13.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:09.5890578Z W51ForcedWordBank14: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:09.5899265Z W51ForcedWordBank14 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank14.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:09.7285584Z W51ForcedWordBank15: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:09.7290046Z W51ForcedWordBank15 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank15.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:09.8777705Z W51ForcedWordBank16: 0/1 exports, exit 1, passed False
+2026-12-06T14:53:09.8783156Z W51ForcedWordBank16 {"caption": "", "data": "unknown module prefix 'W51ForcedWordLedger'\n\nNo directory 'W51ForcedWordLedger' or file 'W51ForcedWordLedger.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordBank16.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:10.0145697Z W51ForcedWordRange: 0/3 exports, exit 1, passed False
+2026-12-06T14:53:10.0151970Z W51ForcedWordRange {"caption": "", "data": "unknown module prefix 'W51ForcedWordBank00'\n\nNo directory 'W51ForcedWordBank00' or file 'W51ForcedWordBank00.olean' in the search path entries:\n/home/runner/work/math-work/math-work/spatial-results/compiled\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean", "endPos": null, "fileName": "W51ForcedWordRange.lean", "isSilent": false, "keepFullRange": false, "kind": "[anonymous]", "pos": {"column": 0, "line": 1}, "severity": "error"}
+2026-12-06T14:53:10.0355359Z ##[error]Process completed with exit code 1.
+2026-12-06T14:53:10.0826494Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T14:53:10.0827124Z with:
+2026-12-06T14:53:10.0827426Z   name: w51-spatial-8f30085b0610488af18e1b1008175112f534d5eb-1
+2026-12-06T14:53:10.0827770Z   path: spatial-results/
+2026-12-06T14:53:10.0828016Z   if-no-files-found: error
+2026-12-06T14:53:10.0828247Z   retention-days: 30
+2026-12-06T14:53:10.0828461Z   compression-level: 6
+2026-12-06T14:53:10.0828676Z   overwrite: false
+2026-12-06T14:53:10.0828890Z   include-hidden-files: false
+2026-12-06T14:53:10.0829125Z env:
+2026-12-06T14:53:10.0829463Z   FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+2026-12-06T14:53:10.0829876Z   W51_SCOPED_CHANGES: 1
+2026-12-06T14:53:10.0830245Z   LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+2026-12-06T14:53:10.0830676Z ##[endgroup]
+2026-12-06T14:53:10.3822712Z (node:618) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T14:53:10.3823616Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T14:53:10.5120493Z With the provided path, there will be 245 files uploaded
+2026-12-06T14:53:10.5121203Z Artifact name is valid!
+2026-12-06T14:53:10.5121463Z Root directory input is valid!
+2026-12-06T14:53:10.7506223Z Beginning upload of artifact content to blob storage
+2026-12-06T14:53:11.3051885Z (node:618) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T14:53:11.3952113Z Uploaded bytes 543670
+2026-12-06T14:53:11.4137109Z Finished uploading artifact content to blob storage!
+2026-12-06T14:53:11.4142027Z SHA256 digest of uploaded artifact zip is fb0bfea16e0cf0f93a19b0a1903b0f7319846a759724ec5ce0bfde2858fd5494
+2026-12-06T14:53:11.4147328Z Finalizing artifact upload
+2026-12-06T14:53:11.7278798Z Artifact w51-spatial-8f30085b0610488af18e1b1008175112f534d5eb-1.zip successfully finalized. Artifact ID 15993477921
+2026-12-06T14:53:11.7282899Z Artifact w51-spatial-8f30085b0610488af18e1b1008175112f534d5eb-1 has been successfully uploaded! Final size is 543670 bytes. Artifact ID is 15993477921
+2026-12-06T14:53:11.7293427Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47650771335/artifacts/15993477921
+2026-12-06T14:53:11.7497287Z Post job cleanup.
+2026-12-06T14:53:11.8763365Z [command]/usr/bin/git version
+2026-12-06T14:53:11.8812301Z git version 2.56.1
+2026-12-06T14:53:11.8866473Z Temporarily overriding HOME='/home/runner/work/_temp/f22941d4-ae13-4b2a-be99-337ab88292f6' before making global git config changes
+2026-12-06T14:53:11.8869796Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T14:53:11.8879916Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T14:53:11.8986388Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T14:53:11.9029943Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T14:53:11.9234921Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T14:53:11.9278456Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T14:53:11.9691966Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T14:53:11.9734128Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T14:53:12.0039998Z Cleaning up orphan processes
+2026-12-06T14:53:12.0150299Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

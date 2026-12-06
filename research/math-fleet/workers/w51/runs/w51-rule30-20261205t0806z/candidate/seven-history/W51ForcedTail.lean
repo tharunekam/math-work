@@ -51,7 +51,9 @@ private theorem fixed_west {w X} (ex : Evolves w X) (b : Nat)
       have update := ex.2 t b
       rw [empty (t+1) (b+1) (by omega),empty t (b+2) (by omega),
         empty t (b+1) (by omega)] at update
-      cases e : X t b <;> simp_all
+      cases e : X t b with
+      | false => rfl
+      | true => rw [e] at update; exact Bool.noConfusion update
 
 /-- A black phase precludes a return to the complete initial western row. -/
 theorem rows_differ {w X} (ex : Evolves w X) (K p : Nat)
@@ -91,7 +93,7 @@ private theorem black_after {w : Nat → Bool} {p : Nat} (pos : 0<p)
   obtain ⟨a,atBlack⟩ := black
   have many (m : Nat) : w (a+m*p)=w a := by
     induction m with
-    | zero => simpa only [Nat.zero_mul,Nat.add_zero]
+    | zero => simp only [Nat.zero_mul,Nat.add_zero]
     | succ m ih => simpa only [Nat.succ_mul,←Nat.add_assoc,period] using ih
   have wide : T≤T*p := by
     simpa only [Nat.mul_one] using Nat.mul_le_mul_left T pos

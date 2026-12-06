@@ -41,11 +41,11 @@ theorem physical (w : Nat → Bool) (x : Nat) : Evolves w (cells w x) := by
   · intro t
     let r := rows w x t
     change ((r >>> 1) ^^^ (r ||| push r (w t))).testBit 0=_
-    rw [Nat.testBit_xor,Nat.testBit_or,Nat.testBit_shiftRight,low]
+    rw [Nat.testBit_xor,Nat.testBit_or,Nat.testBit_shiftRight,low] <;> rfl
   · intro t j
     let r := rows w x t
     change ((r >>> 1) ^^^ (r ||| push r (w t))).testBit (j+1)=_
-    rw [Nat.testBit_xor,Nat.testBit_or,Nat.testBit_shiftRight,higher,show 1+(j+1)=j+2 by omega]
+    rw [Nat.testBit_xor,Nat.testBit_or,Nat.testBit_shiftRight,higher,show 1+(j+1)=j+2 by omega] <;> rfl
 
 def scan (w : Nat → Bool) : Nat → Nat → Nat → Nat
   | 0,_,_ => 0

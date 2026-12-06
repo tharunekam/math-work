@@ -42,13 +42,17 @@ private theorem pair_implies_white {w X} (ex : Evolves w X) (T j : Nat)
     intro t late
     have e := ex.1 t
     rw [left (t+1) (by omega),right t late,left t late] at e
-    cases hb : w t <;> simp_all
+    cases hb : w t with
+    | false => rfl
+    | true => rw [hb] at e; exact Bool.noConfusion e
   | succ j ih =>
     apply ih _ left
     intro t late
     have e := ex.2 t j
     rw [left (t+1) (by omega),right t late,left t late] at e
-    cases hb : X t j <;> simp_all
+    cases hb : X t j with
+    | false => rfl
+    | true => rw [hb] at e; exact Bool.noConfusion e
 
 theorem erodes {w X} (ex : Evolves w X) (a n : Nat)
     (white : ∀ j, a≤j → j<a+n → X 0 j=false) (t j : Nat)
