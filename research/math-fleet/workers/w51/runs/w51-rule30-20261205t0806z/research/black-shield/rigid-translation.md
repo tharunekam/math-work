@@ -1,0 +1,9 @@
+# Finite obstruction to a rigid 4-cell shift in 17 ticks
+
+Consider a physical Rule 30 row at time A, with its initial 20 cells beginning at x encoded west to east, least significant bit first. When that 20-bit prefix is one of the 48 states in the recorded critical component for the 17/2 pair-reset inequality, at least one offset j in 0 through 23 has different values at (A+17,x+17+j) and (A,x+13+j). This finite obstruction uses no prescribed boundary or initial seed.
+
+The shifted Rule 30 update on packed words is T(w) = w XOR ((w >> 1) OR (w >> 2)). It preserves a change to the least significant bit when all other bits are fixed. Thus for every 34-bit window v to its east, exactly one preceding bit makes the first comparison agree. The resulting preceding 34-bit window is F(v). If a prefix allows k consecutive comparisons, its eastern terminal window belongs to the kth inverse image under F of the initial windows. All 786,432 starting windows have empty 24th inverse image. An independent implementation treats unassigned cells as unknown and branches on the next eastern bit until two known values disagree. All branches close after 113,042 nodes, including 56,545 terminal branches. The deepest certificate fixes 32 more cells after its 20-bit prefix.
+
+The bound of 24 comparisons is sharp. The 57-bit row 143996307246151724 begins with 1046572, matches the first 23 comparisons, and differs on the 24th for both choices of the last bit. Direct packed evaluation gives mismatch mask 8388608 in both cases.
+
+Reproduce the JSON using `node rigid-translation.mjs` in this directory. The 48 states come from the archived critical equality graph. This rules out a spatially rigid displacement at that speed for those prefixes. An eventual center period does not currently imply this displacement.
