@@ -1,3 +1,7 @@
+## Sharp vacancy price for arbitrary bounded private parity sketches, 09:53 UTC
+
+The [private parity theorem](private_parity_vacancy_price.md) gives $2p+v\le1+o(1)$ for every fixed number of linear parity probes per direction, allowing different probes in all rows. The same price holds for diffuse anisotropic directional weights and has $O(1/n)$ error at rank two. Rank-one examples attain all points on the boundary. The [exact replay](private_parity_vacancy_price.json) checked 567,110 conditional products and 283,555 conditional price estimates. A hypothetical unrestricted positive excess would still need its own structural reduction.
+
 ## Opposite-pair laws verified by Lean, 09:45 UTC
 
 The [complete pinned receipt](receipts/47619136718.json) records 14 approved axiom declarations across three passing modules. The five OppositePairResidual theorems include the cube fiber product and its difference-energy identity. WeightedParallelRows failed on a finite sum transposition and an unreachable tactic. The two edits are preserved for the next pinned compilation. The graph-wide variance theorem still awaits that compilation. The [full job log](receipts/47619136718-job.log) and all 52 checksum-verified artifact members are retained.
