@@ -61,3 +61,41 @@ Consider a finite sum \(C(x)=\sum_{\gamma\in S}e^{\gamma\cdot x}P_\gamma(x)\) wi
 If \(d=\deg P_\mu\) and \(P_d\) is its leading homogeneous part, the degree \(2d\) coefficient is \(Q_{P_d(x)}(\mu\otimes P_d(x))=0\). The derivative term has degree at most \(2d-1\). Some real \(x\) has \(P_d(x)\ne0\), contradicting the self-symbol bound. Therefore the field is an ordinary polynomial. The W100 theorem for polynomial fields satisfying both fourth and sixth equations then gives constancy. [Polynomial theorem](../PolynomialFields.md)
 
 The companion replay calculates the leading, first lower, and second lower frequencies directly from the original quartic. It includes examples where the first lower frequency survives because it lies entirely in a radical, and the second lower equation is the first one to detect it. The theorem and its extensions have written proofs. Their full Lean formalization is pending.
+
+
+## Rational phases and rational coefficient functions
+
+Let the finitely many phases be real rational functions \(P_i(x)\) on a real Euclidean space. Identify phases differing by a real constant by absorbing the constant exponential in the coefficient. Distinct phases modulo constants have exponentials linearly independent over \(\mathbb R(x)\). To prove this, restrict a hypothetical relation to a generic real line which preserves nonconstancy of all phase differences and nonvanishing of its nonzero coefficients. In one variable take a relation of minimal length, normalize one term to one, and differentiate. Minimality forces each remaining coefficient \(a(t)\) and phase difference \(p(t)\) to satisfy \(a'/a=-p'\). The derivative of a rational function has residue zero at every complex pole, while the logarithmic derivative of a rational function has its zero and pole multiplicities as residues. Thus \(a\) is constant and then \(p\) is constant, a contradiction.
+
+It follows that **every rational function of exponentials of real rational phases, with constant real tensor coefficients, is constant if it solves the fourth equation on a nonempty regular open set**. Choose an ordered additive group of phases modulo constants and expand the rational expression as a group series over real coefficients. Rational dependence causes no ambiguity by the independence just proved. Formally differentiate each monomial as \(e^P dP\), with coefficients of the derivative in \(\mathbb R(x)\). At a nonzero least exponent the doubled coefficient would give the real self-symbol with covector \(dP(x)\) at every regular point; it is nonzero at a generic point. If the least exponent is zero, the constant-background proof above works with \(dP(x)\) in place of a constant frequency, taking a point where this covector is nonzero. The same single variable \(x\) is used in the two coefficient equations.
+
+There is a variable-coefficient extension for **polynomial phases**. Let \(C\) be rational in \(x\) and the finitely many \(e^{P_i(x)}\), with real rational-function tensor coefficients. Use any translation-invariant group order and the associated rational series expansion over \(\mathbb R(x)\). A nonzero quartic solution has least group exponent zero. Denote that coefficient by \(B(x)\), and write \(B_b\) for its top rational homogeneous term at infinity. If the generic flattening ranks of \(B\) and \(B_b\) agree, then \(C=B(x)\) identically. In particular a constant zero-frequency coefficient suffices regardless of its rank.
+
+Indeed, a least nonzero exponent \(\mu\) with rational coefficient \(A\) would give
+\[
+ Q_A(dP_\mu\otimes A+DA)=0 .
+\]
+Let \(a\) be the generic rational degree of \(A\) and \(m\ge1\) the polynomial degree of \(P_\mu\). Degree denotes ordinary growth along generic real rays and can be negative for rational tensors. The two terms have degrees at most \(2a+m-1\) and \(2a-1\); the first leading part is the self-symbol of the top rational cubic \(A_a\) and covector \(d(P_\mu)_m\). Both are nonzero at a generic real point, so the equality is impossible. A finite sum with arbitrary rational prefactors and polynomial phases already reduces to its rational part with no rank condition, by choosing a nonzero exposed vertex of the finite phase support and using this same doubled-coefficient argument.
+
+For a series whose least group exponent is zero, the coefficient \(B\ne0\) obeys \(Q_B(DB)=0\). Suppose \(\lambda>0\) is the first subsequent exponent, with coefficient \(A\ne0\). Its equation is
+\[
+ Q_B(dP_\lambda\otimes A+DA)+Q_A(DB)=0.
+\]
+If \(b,a,m\) are the degrees of \(B,A,P_\lambda\), the leading term of degree \(b+a+m-1\) yields
+\[
+ Q_{B_b}(d(P_\lambda)_m\otimes A_a)=0 .
+\]
+Both derivative-only terms have degree at most \(b+a-1\). At a generic real \(x\), the rank-one symbol theorem puts the vector associated to \(d(P_\lambda)_m(x)\) and all three slots of \(A_a(x)\) in \(N_\infty=\operatorname{rad} B_b(x)\).
+
+At exponent \(2\lambda\) let \(D\) be its coefficient, possibly zero. The terms coming from \(D\) are \(Q_B(dP_{2\lambda}\otimes D+DD)+Q_D(DB)\), where \(DD\) denotes the spatial derivative of \(D\). Restrict the quartic input to \(v\in\operatorname{rad}B\) on the open locus of maximal rank of \(B\). The first term vanishes identically. The second vanishes by the constant-rank background identities
+\((DB_w)(v,v)=0\) for every \(w\), and \((DB_v)(v,z)=0\) for every \(z\), proved in RegularityAndComparison.md. Thus
+\[
+ Q_A(dP_\lambda\otimes A+DA)(v)=0 \qquad (v\in\operatorname{rad}B).
+\]
+Along a generic ray \(t x\), the normalized flattenings \(t^{-b}B(tx)\) converge to \(B_b(x)\). By the rank assumption their kernels converge to \(N_\infty\). Approximate each \(v\in N_\infty\) by vectors in \(\operatorname{rad}B(tx)\), divide the last identity by \(t^{2a+m-1}\), and take \(t\to+\infty\). This gives the zero self-symbol of \(A_a(x),d(P_\lambda)_m(x)\) on \(N_\infty\). Since both are entirely supported there and nonzero, its Euclidean self-symbol is nonzero, a contradiction.
+
+Finally an ordinary rational quartic field with constant leading value \(B\ne0\) at infinity and generic rank equal to the rank of \(B\) must equal \(B\). If it differed, its first lower term would be a homogeneous rational field \(H\) of degree \(-j<0\), and its first equation would give \(Q_B(DH)=0\) on a generic cone. The frozen classification makes the part of \(H\) outside the three radical slots a polynomial on each connected regular neighborhood. Rational identity then makes that part a polynomial everywhere it is defined; its negative homogeneity makes it zero. The other part is zero as well: the curve \(t\mapsto C(x/t)\) is rational and regular near \(t=0\) on a fixed generic ray with value \(B\). The first nonzero coefficient \(H(x)\) of the curve is tangent to the smooth exact-rank manifold at \(B\), by any local defining functions for that manifold. Tangent cubics at \(B\) vanish on \((\operatorname{rad} B)^3\). This contradicts \(H\ne0\).
+
+[Frozen finite-type classification](FrozenQuartic.md) · [Background normal-slot identities](RegularityAndComparison.md) · [Real rank-one symbol](RankOneSymbol.md)
+
+These extensions have written proofs. The W403 worker independently reviewed the doubled-frequency and kernel-limit arguments, including the use of the mixed normal derivative of the background. New Lean formalization is pending.
