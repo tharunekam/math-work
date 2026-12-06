@@ -1,0 +1,67 @@
+name: W403 adjacent-triple high-word core proof
+on:
+  push:
+    branches: [research/math-fleet/w403]
+    paths:
+      - '.github/workflows/w403-high-word-core.yml'
+      - 'research/math-fleet/workers/w403/adjacent-moments/adjacent-pair-high-word/HighNine.lean'
+      - 'research/math-fleet/workers/w403/adjacent-moments/adjacent-pair-high-word/AdjacentPairPrefix.lean'
+      - 'research/math-fleet/workers/w403/adjacent-moments/adjacent-pair-high-word/AdjacentHighBounds.lean'
+      - 'research/math-fleet/workers/w403/adjacent-moments/adjacent-pair-high-word/check_core.py'
+      - 'research/math-fleet/workers/w403/adjacent-moments/adjacent-pair-high-word/manifest.json'
+permissions:
+  contents: read
+jobs:
+  core:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: current
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w403/adjacent-moments/adjacent-pair-high-word
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 41e2cad6bc43d0543101fbe41270da1d102c63f0
+          path: prior
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w403/adjacent-moments
+      - name: Verify and unpack the native pinned Lean compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git -C current rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'worker head mismatch' }
+          if ((git -C prior rev-parse HEAD).Trim() -ne '41e2cad6bc43d0543101fbe41270da1d102c63f0') { throw 'dependency head mismatch' }
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          "W403_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          & $compiler --version
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+      - name: Compile the exact core dependency closure and audit all eight new theorems
+        shell: pwsh
+        run: |
+          python -X utf8 current/research/math-fleet/workers/w403/adjacent-moments/adjacent-pair-high-word/check_core.py current prior "$env:W403_LEAN" build
+          if ($LASTEXITCODE -ne 0) { throw 'ordinary kernel check failed' }
+      - name: Preserve exact sources, commands, logs and receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w403-high-word-core-${{ github.sha }}
+          path: |
+            build/*.lean
+            build/*.log
+            build/*.txt
+            build/*.json
+          retention-days: 30
