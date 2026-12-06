@@ -2,7 +2,11 @@
 function specialize(text, helper) {
   const marker = "private def intervalDivisors (limit : Nat) : List Nat :=\n  smallDivisors.filter";
   if (text.split(marker).length !== 2) throw Error("Missing unique canonical divisor filter");
-  const result = text.replace(marker, helper + marker.replace("smallDivisors.filter", "(divisorsFor limit).filter"))
+  const start = text.indexOf("private def eligibleDivisors");
+  const end = text.indexOf("private def properMask", start);
+  if (start < 0 || end < start) throw Error("Missing original coprimality table");
+  const result = (text.slice(0,start) + text.slice(end))
+    .replace(marker, helper + marker.replace("smallDivisors.filter", "(divisorsFor limit).filter"))
     .replace("p ∈ intervalDivisors limit ↔ p ∈ smallDivisors ∧", "p ∈ intervalDivisors limit ↔ p ∈ divisorsFor limit ∧")
     .replace("⟨prime_mem_smallDivisors hp hmin, hs.trans_lt hn⟩", "⟨prime_mem_divisorsFor hp hmin (hs.trans_lt hn), hs.trans_lt hn⟩")
     .replace("obtain ⟨hbound,hp,_⟩ := mem_smallDivisors.mp (mem_intervalDivisors.mp hp).1", "have hp := divisorsFor_two (mem_intervalDivisors.mp hp).1")
@@ -52,6 +56,36 @@ function comparePrimes(tableSource, fullDivisors, shortDivisors, digest) {
     short_progressions:packets.reduce((s,p)=>s+p.short_divisors,0),total_primes:packets.reduce((s,p)=>s+p.prime_count,0)};
 }
 
+function checkFullDomain(original, specialized, hash) {
+  const intervals = [[1,1],[1,7680],[815,65],[714100,140],[715715,1],[715715,2],[715716,1],
+    [715701,32],[715713,43],[727600,1024],[999900,512],[1500000,127],[2000023,63],
+    [3226801,512],[4194240,192],[5458811,769],[6711029,257],[7999999,513],[8999500,1000],
+    [10000001,1024],[10238976,1024],[10239937,63]];
+  const limits = new Uint8Array(10240001).fill(1); limits[0]=limits[1]=0;
+  for (let p=2;p*p<limits.length;p++) if(limits[p]) for(let k=p*p;k<limits.length;k+=p) limits[k]=0;
+  const fallback=Array.from({length:3199},(_,i)=>2+i);
+  function mask(lo,len,list) {
+    if (lo===1) return len ? mask(2,len-1,list)<<1n : 0n;
+    let rejected=0n;
+    for(const p of list) if(p*p<lo+len) {
+      const step=BigInt(p), num=BigInt(Math.floor(len/p)+1), phase=BigInt((p-lo%p)%p);
+      const progression=(((1n<<(step*num))-1n)/((1n<<step)-1n))<<phase;
+      rejected |= progression ^ (lo<=p && p<lo+len ? 1n<<BigInt(p-lo):0n);
+    }
+    const box=(1n<<BigInt(len))-1n;
+    return box^(box&rejected);
+  }
+  return intervals.map(([lo,len])=>{
+    let expected=0n;
+    for(let i=0;i<len;i++) if(limits[lo+i]) expected |= 1n<<BigInt(i);
+    const before=mask(lo,len,original);
+    const after=mask(lo,len,lo+len<=715716 ? specialized : fallback);
+    if(before!==expected || after!==expected) throw Error("Full-domain mismatch at " + lo);
+    return {lo,len,exclusive_limit:lo+len,route:lo+len<=715716?"shortPrimes":"allIntegers",
+            mask_hex_sha256:hash(expected.toString(16))};
+  });
+}
+
 const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
 const here = __dirname, load = n => fs.readFileSync(path.join(here,n),"utf8");
 const sha = s => crypto.createHash("sha256").update(s,"utf8").digest("hex");
@@ -63,6 +97,8 @@ const numbers = s => s.match(/\d+/g).map(Number);
 const old = numbers(original.split("private def smallDivisors : List Nat := [",2)[1].split("]",1)[0]);
 const short = numbers(optimized.split("private def shortDivisors : List Nat :=",2)[1].split("]",1)[0]);
 const replay = comparePrimes(original, old, short, sha);
+const full = checkFullDomain(old, short, sha);
+if (JSON.stringify(full) !== JSON.stringify(spec.full_domain.controls)) throw Error('Full-domain mask mismatch');
 for(const key of Object.keys(replay)) {
   if(JSON.stringify(replay[key])!==JSON.stringify(spec[key])) throw Error("Replay mismatch: " + key);
 }

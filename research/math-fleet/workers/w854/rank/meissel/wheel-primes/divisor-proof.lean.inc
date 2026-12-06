@@ -6,13 +6,13 @@ private theorem shortSpec {p : Nat} : p ∈ shortDivisors ↔ p < 846 ∧ Nat.Pr
   rw [table, List.mem_filter, List.mem_range, decide_eq_true_eq]
 
 private def divisorsFor (limit : Nat) : List Nat :=
-  if limit ≤ 715716 then shortDivisors else smallDivisors
+  if limit ≤ 715716 then shortDivisors else List.range' 2 3199
 
 private theorem divisorsFor_two {p limit : Nat} (h : p ∈ divisorsFor limit) : 2 ≤ p := by
   unfold divisorsFor at h
   split_ifs at h
   · exact (shortSpec.mp h).2.two_le
-  · exact (mem_smallDivisors.mp h).2.1
+  · exact (List.mem_range'_1.mp h).1
 
 private theorem prime_mem_divisorsFor {p limit : Nat} (hp : Nat.Prime p) (hb : p < 3201)
     (hs : p ^ 2 < limit) : p ∈ divisorsFor limit := by
@@ -23,5 +23,5 @@ private theorem prime_mem_divisorsFor {p limit : Nat} (hp : Nat.Prime p) (hb : p
     have hh := Nat.pow_le_pow_left large 2
     norm_num at hh
     omega
-  · exact prime_mem_smallDivisors hp hb
+  · exact List.mem_range'_1.mpr ⟨hp.two_le, by omega⟩
 
