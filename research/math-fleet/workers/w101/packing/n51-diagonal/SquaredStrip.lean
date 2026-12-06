@@ -32,7 +32,17 @@ theorem dimensions (p : Square) (g : Nat) (hq : 2 ≤ p.side*g) (b : Bool) :
     let r := piece p g b
     r.label > 0 ∧ ((r.w = r.label ∧ r.h = r.label+1) ∨
                     (r.h = r.label ∧ r.w = r.label+1)) := by
-  cases b <;> simp only [piece] <;> omega
+  cases b with
+  | false =>
+    refine ⟨?_, Or.inr ⟨rfl, ?_⟩⟩
+    · change 0 < p.side*g - 1
+      omega
+    · change p.side*g = (p.side*g - 1) + 1
+      omega
+  | true =>
+    refine ⟨?_, Or.inl ⟨rfl, rfl⟩⟩
+    change 0 < p.side*g
+    omega
 
 theorem split_cover (p : Square) (g : Nat) (hg : 0 < g) (hq : 2 ≤ p.side*g)
     (i j : Nat) :
