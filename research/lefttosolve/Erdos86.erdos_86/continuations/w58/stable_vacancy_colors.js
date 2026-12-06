@@ -1,0 +1,121 @@
+"use strict";
+function check(b,s){if(!b)throw Error(s);}
+function Q(a,b=1){return [BigInt(a),BigInt(b)];}
+function add(x,y){return [x[0]*y[1]+y[0]*x[1],x[1]*y[1]];}
+function sub(x,y){return [x[0]*y[1]-y[0]*x[1],x[1]*y[1]];}
+function mul(x,y){return [x[0]*y[0],x[1]*y[1]];}
+function le(x,y){return x[0]*y[1]<=x[1]*y[0];}
+function eq(x,y){return x[0]*y[1]===x[1]*y[0];}
+
+function geometry(n){
+  const N=2**n,edge=Array.from({length:N},()=>Array(n)),sq=Array.from({length:N},()=>Array.from({length:n},()=>Array(n)));
+  const edgeAxis=[],squares=[];
+  for(let i=0;i<n;i++)for(let x=0;x<N;x++)if(!((x>>i)&1)){let a=edgeAxis.length;edgeAxis.push(i);edge[x][i]=edge[x^(1<<i)][i]=a;}
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let x=0;x<N;x++)if(!(x&((1<<i)|(1<<j)))){
+    const a=squares.length;squares.push([edge[x][i],edge[x][j],edge[x^(1<<i)][j],edge[x^(1<<j)][i]]);
+    for(const v of [x,x^(1<<i),x^(1<<j),x^(1<<i)^(1<<j)])sq[v][i][j]=sq[v][j][i]=a;
+  }
+  const valid=[];
+  for(let H=0;H<2**edgeAxis.length;H++){
+    const flags=squares.map(s=>s.reduce((z,e)=>z+((H>>e)&1),0));if(flags.includes(4))continue;
+    valid.push([H,flags]);
+  }
+  return {n,N,edge,sq,squares,edgeAxis,valid};
+}
+
+function fixture(G,colors,r,aw,m,cut){
+  const {n,N,edge,sq,squares,edgeAxis,valid}=G,P=aw.reduce((a,b)=>a+b,0),K=cut;
+  // P is 2, 3, or 4. The scale makes all cutoff weights integral.
+  const L=12,D=L**(m-1),Psum=m*(m-1)/2;
+  const alpha=Array.from({length:N},(_,x)=>{
+    const a=Array(r).fill(0);for(let i=0;i<n;i++)a[colors[edge[x][i]]]+=aw[i];return a;
+  });
+  const mono=Array(squares.length).fill(0),newEdgeMass=Array(edgeAxis.length).fill(0),
+    allRootMass=Array(edgeAxis.length).fill(0),faceMass=Array(squares.length).fill(0);
+  let bad=0,Z=0,distinctMass=0,diff=0,faceTests=0;
+  for(let x=0;x<N;x++)for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    const b=colors[edge[x][i]],z=aw[i]*aw[j];
+    if(b!==colors[edge[x^(1<<j)][i]])bad+=z;
+    if(i!==j&&b===colors[edge[x][j]])mono[sq[x][i][j]]+=z;
+  }
+  for(let id=0;id<n**m;id++){
+    let t=id,prob=1;const I=[];
+    for(let j=0;j<m;j++){const u=t%n;t=Math.floor(t/n);I.push(u);prob*=aw[u];}
+    const distinct=new Set(I).size===m,sc=[];
+    for(let x=0;x<N;x++){
+      const b=colors[edge[x][I[0]]];
+      sc[x]=I.every(i=>colors[edge[x][i]]===b)?(P*L/Math.max(K,alpha[x][b]))**(m-1):0;
+      check(Number.isInteger(sc[x]),'integral change of measure');
+    }
+    for(let x=0;x<N;x++)for(let z=0;z<2**m;z++){
+      let y=x;for(let u=0;u<m;u++)if((z>>u)&1)y^=1<<I[u];
+      const mass=prob*sc[x];Z+=mass;diff+=prob*Math.abs(sc[x]-sc[y]);
+      for(const i of I)allRootMass[edge[x][i]]+=mass;
+      if(!distinct)continue;distinctMass+=mass;
+      for(const i of I)newEdgeMass[edge[y][i]]+=mass;
+      for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){faceMass[sq[y][I[i]][I[j]]]+=mass;faceTests++;}
+    }
+  }
+  const den=N*P**m*2**m*D,ZW=Q(Z,den),Dd=Q(distinctMass,den),actualTransport=Q(diff,den),eps=Q(bad,N*P**2),
+    M=Q(P**(m-1),K**(m-1)),E=mul(Q(m*(m-1)*P**(m-1)*(K+2*P),2*K**m),eps),
+    rare=Q(r*K,P),repeat=sub(ZW,Dd);
+  check(le(sub(Q(1),rare),ZW)&&le(ZW,Q(1)),'cutoff total mass');
+  check(le(actualTransport,E),'derived influence transport');
+  const collision=mul(M,Q(Psum*Math.max(...aw),P));
+  check(le(repeat,collision),'weighted repeat bound');
+  let graphs=0,positive=0,positiveCovered=0;
+  for(const [H,flags]of valid){
+    let old=0,rw=0,nw=0,vac=0,mon=0;
+    for(let a=0;a<edgeAxis.length;a++)if((H>>a)&1){old+=2*aw[edgeAxis[a]];rw+=allRootMass[a];nw+=newEdgeMass[a];}
+    for(let a=0;a<flags.length;a++)if(!flags[a]){vac+=faceMass[a];mon+=mono[a];}
+    const p=Q(old,N*P),rp=Q(rw,den*m),pf=Q(nw,den*m),vf=Q(vac,den*Psum),delta=Q(mon,N*P**2);
+    check(le(sub(p,rare),rp),'root marginal');
+    check(le(sub(sub(rp,repeat),actualTransport),pf),'whole face density');
+    check(le(vf,add(mul(M,delta),actualTransport)),'whole face vacancy');
+    const excess=sub(mul(Q(2),pf),Dd);
+    if(excess[0]>0n){check(le(mul(excess,excess),mul(Dd,add(Q(distinctMass,den*m),vf))),'weighted signed Gram');positive++;}
+    const keep=sub(pf,mul(Q(Psum*2**(m-2)),vf));
+    if(keep[0]>0n){
+      const best=m===2?Q(Math.max(...flags),4):flags.every(x=>x>0)?Q(edgeAxis.reduce((z,_,i)=>z+((H>>i)&1),0),edgeAxis.length):Q(0);
+      check(le(keep,mul(Dd,best)),'actual best covered restriction');positiveCovered++;
+    }
+    graphs++;
+  }
+  return {graphs,positive,positiveCovered,faceTests,zeroTransport:eq(actualTransport,Q(0))?1:0};
+}
+function run(){
+  let seed=91823,fixtures=0,comparisons=0,positiveGram=0,positiveCovered=0,rootedPairs=0,zeroTransport=0;
+  for(const n of [2,3]){
+    const G=geometry(n),palettes=[];
+    if(n===2){for(let b=0;b<16;b++)palettes.push(Array.from({length:4},(_,j)=>(b>>j)&1));}
+    else{
+      palettes.push(G.edgeAxis.map(()=>0),G.edgeAxis.map(i=>i%2),G.edgeAxis.slice());
+      for(let k=0;k<12;k++)palettes.push(G.edgeAxis.map(()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%3;}));
+    }
+    for(const palette of palettes)for(const w of (n===2?[[1,1],[1,2]]:[[1,1,1],[1,1,2]]))
+    for(let m=2;m<=n;m++)for(const cutoff of [1,2]){
+      const v=fixture(G,palette,1+Math.max(...palette),w,m,cutoff);
+      fixtures++;comparisons+=v.graphs;positiveGram+=v.positive;positiveCovered+=v.positiveCovered;rootedPairs+=v.faceTests;zeroTransport+=v.zeroTransport;
+    }
+  }
+  return {fixtures,graphInequalityCases:comparisons,positiveSignedExcessChecks:positiveGram,positiveCoveredRestrictionChecks:positiveCovered,rootedTuplePairReads:rootedPairs,zeroTransportFixtures:zeroTransport};
+}
+function endpointColors(){
+  let configurations=0,stable=0;
+  for(const r of [2,3])for(let k=0;k<r**8;k++){
+    let a=k;const A=Array.from({length:4},()=>[]);for(let x=0;x<4;x++)for(let i=0;i<2;i++){A[x][i]=a%r;a=Math.floor(a/r);}
+    const flag=A.map((p,x)=>[Math.min(p[0],A[x^1][0]),Math.min(p[1],A[x^2][1])]);
+    let raw=0,smooth=0,bad=0,newBad=0;
+    for(let x=0;x<4;x++){
+      raw+=+(A[x][0]!==A[x^2][0])+ +(A[x][1]!==A[x^1][1]);
+      smooth+=+(flag[x][0]!==flag[x^2][0])+ +(flag[x][1]!==flag[x^1][1]);
+      bad+=+(A[x][0]===A[x][1]);newBad+=+(flag[x][0]===flag[x][1]);
+    }
+    check(smooth<=2*raw,'endpoint color transverse cost');
+    check(newBad<=4*bad+2*raw,'endpoint colors on a fully empty square');
+    if(raw===0){stable++;check(newBad===0||bad>0,'stable minimum equality yields a common root');}
+    configurations++;
+  }
+  return {configurations,stable};
+}
+console.log(JSON.stringify({...run(),endpointColors:endpointColors()},null,2));
