@@ -27,7 +27,7 @@ theorem count_low_vertices {V : Type*} [Fintype V] (G : SimpleGraph V)
 /-- Sum over the vertices retained after deleting one vertex. -/
 private theorem sum_without {V : Type*} [Fintype V] [DecidableEq V] (z : V) (f : V → ℕ) :
     (∑ u : {v : V // v ≠ z}, f u.val) + f z = ∑ v, f v := by
-  have restricted := Finset.sum_subtype (p := fun v : V => v ≠ z) (Finset.univ.erase z)
+  have restricted := Finset.sum_subtype (p := fun v : V => v ≠ z) (F := inferInstance) (Finset.univ.erase z)
     (fun v => by simp) f
   rw [← restricted]
   exact Finset.sum_erase_add Finset.univ f (Finset.mem_univ z)
@@ -68,7 +68,7 @@ theorem delete_low_vertex {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGra
       _ = (G.neighborFinset z).card := by simp [eq]
       _ = G.degree z := G.card_neighborFinset_eq_degree z
   rw [totalNeighbors] at incident
-  simp only [G.loopless z, if_false, Nat.add_zero] at incident
+  simp only [G.loopless.irrefl z, if_false, Nat.add_zero] at incident
   change (∑ u : s, (3 - H.degree u)) + 1 ≤ ∑ v, (3 - G.degree v)
   omega
 
@@ -92,12 +92,13 @@ theorem exists_core (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.A
     classical
     by_cases floor : ∀ x, 2 ≤ J.degree x
     · exact ⟨X, inferInstance, J, inferInstance, enough, le_rfl, .refl J, floor, le_rfl⟩
-    push_neg at floor
+    push Not at floor
     obtain ⟨z, low⟩ := floor
     let s : Set X := {x | x ≠ z}
     let K := J.induce s
     have count : Fintype.card s + 1 = Fintype.card X := by
-      simpa [s] using sum_without z (fun _ => 1)
+      change Fintype.card {x : X // x ≠ z} + 1 = Fintype.card X
+      simpa using sum_without z (fun _ => 1)
     have improve : deficit K + 1 ≤ deficit J := delete_low_vertex J z (by omega)
     have remain : 3 ≤ Fintype.card s := by
       by_contra short

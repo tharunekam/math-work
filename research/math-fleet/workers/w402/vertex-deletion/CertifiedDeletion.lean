@@ -52,7 +52,8 @@ theorem delete_certified_pattern {A V : Type} [Fintype A] [Fintype V]
         change (G.neighborFinset z.val \ s.toFinset).card = _
         rw [complement, ← hy, lost_neighbors_of_image F G f edges removed saturated y, Finset.card_map]
       have bound := (numeric y yr).trans (max_le (floor y) (degree_of_embedding F G f edges y))
-      simpa only [inMarks, actualCost, hy] using bound
+      rw [inMarks, actualCost, ← hy]
+      exact bound
     · have fresh : ∀ y, f y ≠ z.val := fun y eq => named ⟨y, eq⟩
       have zero : cost z = 0 := by
         change (G.neighborFinset z.val \ s.toFinset).card = 0
