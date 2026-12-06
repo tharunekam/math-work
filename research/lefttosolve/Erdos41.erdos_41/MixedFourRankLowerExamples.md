@@ -1,0 +1,17 @@
+# Independent exceptional vertices and the price dependence of mixed four-sum rigidity
+
+For every r≥1 and arbitrarily large n there are ordinary B₃ rows with two comparable colored blocks of size comparable to n, diameter O(r² n³), and balanced 2+2 universal rational rank at least r+3. The additional r independent directions have support on r individual black vertices. In particular a uniform bound on rank at cubic price D must sometimes grow at least on the order of sqrt(D). The construction also works for infinite rows of positive lower critical density, conditionally on the existence of any such row.
+
+## Residues which remember up to two exceptional sites
+
+Choose an odd prime p with r≤p≤max(3,2r). For 0≤i<r set t_i=2pi+(i² mod p). The low parts of a pair sum have total <2p. Therefore equality of two pair sums implies equality of i+j and equality modulo p of i²+j², which in odd characteristic determines the product ij modulo p. The two unordered index pairs are the same since the indices lie in [0,p). Thus the t_i form a Sidon set.
+
+Set H=1+max t_i, ρ_i=3H+t_i and M=9H=O(r²). The zero-term sum, one-term sums, and two-term sums of the ρ_i are all disjoint by their numerical ranges, and all two-term sums are unique as unordered pairs. They lie in [0,M), so the whole statement holds modulo M.
+
+Take the finitely many black exceptional sites F_i=4M·5^i+ρ_i. They form an ordinary B₃ row because the residue sums in a triple have total <4M, and the high parts are powers of five. Let A be any large finite or infinite ordinary B₃ row in the nonnegative integers. Add a tail M(T+A), choosing fixed T large enough that its first vertex exceeds three times the largest F_i. Every triple with at least one tail site has at most two exceptional vertices. Equal such triples have identical exceptional multisets modulo M, and then the remaining tail multisets agree by B₃ (pad to size three if necessary). An all-exceptional triple is too small to equal a triple meeting the tail. Hence the entire new row is B₃.
+
+Color the tail in both colors with comparable rank densities. A balanced four-sum has at most two exceptional sites because all exceptions are black. Therefore two equal balanced four-sums contain the same multiset of exceptions by the residue construction. Each single-vertex indicator of an exception is an independent deformation. Together with physical slope and the two color constants these give r+3 independent directions as soon as the tail has both colors and two distinct vertices in one of them.
+
+For unconditional finite examples, take arbitrarily large prime powers q and a primitive θ∈F_(q³). The q exponents 0≤s<q³−1 with θ^s∈θ+F_q form a B₃ row: equal three-term sums give equal products of the three linear factors at θ. The difference of the two monic cubic products has degree at most two and must vanish identically. The scaled tail then has diameter ≤M(q³+T)=O(r²q³) for sufficiently large q with r fixed. Color it by rank parity. For an infinite cubic-price input the eventual price is multiplied by M, and positive lower critical density is preserved. The fixed initial segment can be very far out at a price depending on r; the finite lower bound and infinite limsup-price conclusion use arbitrarily late ranks.
+
+These examples show why the bounded offset term in InfiniteMixedFourDeformations.md is necessary. They do not furnish an infinite row with positive lower critical density without such an input.
