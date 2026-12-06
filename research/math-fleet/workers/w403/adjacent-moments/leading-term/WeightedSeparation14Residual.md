@@ -1,4 +1,6 @@
-# Two cardinality pairs remain at minimum exponent 14
+# Minimum exponent 14 after 6,069 exclusions
+
+Both residual pairs have since closed in the [full minimum-14 proof](WeightedSeparation14.md). The checkpoint below records the preceding 6,069 exclusions.
 
 Among the 6,071 possible pairs of odd cardinalities in the minimum-exponent-14 grid, 6,069 are now excluded for arbitrary support heights and gaps. Within the range `c ≤ 13,333,335` and `3 ≤ n ≤ 13,333,333`, the remaining ordered pairs `(ordinary c, exceptional n)` are
 

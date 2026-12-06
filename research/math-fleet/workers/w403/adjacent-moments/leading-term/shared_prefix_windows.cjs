@@ -3,7 +3,7 @@
 // All integer values representing factorials, dyadic anchor values, masks and
 // complete block carries use BigInt. Small subblocks admit the 47-bit bound
 // proved in WeightedSeparation16.md.
-function replayLinearWindows(p, q, R, heads, maxHeight, guardBits=24, extraBits=115) {
+function replayWindowSegment(p, q, R, heads, maxHeight, guardBits, extraBits, start, frontier, adaptive) {
   function check(value, message) { if (!value) throw Error(message); }
   function upShift(x, shift) { return -((-x) >> BigInt(shift)); }
   function ceilDiv(x, y) { return (x+y-1n)/y; }
@@ -66,10 +66,12 @@ function replayLinearWindows(p, q, R, heads, maxHeight, guardBits=24, extraBits=
     return {base,upper:base+error,slopeLo,slopeHi,nonlinear,count,low,
       increment:co&((1n<<BigInt(end-h))-1n)};
   }
-  let frontier=[[1n<<BigInt(R),1n<<BigInt(R)]], totalNodes=0, maxWidth=1;
+  let totalNodes=0, maxWidth=1, height=start;
   const stages=[];
-  for(let h=R;h<maxHeight && frontier.length;) {
-    const end=Math.min(maxHeight,2*h+1,h+Math.max(4,h-guardBits),h+16384);
+  for(let h=start;h<maxHeight && frontier.length;) {
+    const ordinaryEnd=Math.min(maxHeight,2*h+1,h+Math.max(4,h-guardBits),h+16384);
+    const end=adaptive ? sharedAnchorEnd(h,ordinaryEnd,frontier) : ordinaryEnd;
+    check(h<end && end<=ordinaryEnd,"invalid window endpoint");
     const sharedHeight=Math.min(h,Math.ceil((end+64)/2));
     check(2*sharedHeight+1>=end,"shared-prefix degree");
     const Sparam=windowParameters(p,p,1,end),Tparam=windowParameters(q,q-2,3,end);
@@ -188,8 +190,58 @@ function replayLinearWindows(p, q, R, heads, maxHeight, guardBits=24, extraBits=
       sharedHeight,ordinaryAnchors:leftAnchors.size,exceptionalAnchors:rightAnchors.size});
     frontier=result;
     h=end;
+    height=end;
   }
-  return {ordinary:p,exceptional:q-2,R,maxHeight,guardBits,extraBits,nodes:totalNodes,
+  const summary={ordinary:p,exceptional:q-2,R,maxHeight,guardBits,extraBits,nodes:totalNodes,
     peak:maxWidth,remaining:frontier.length,stages};
+  return {summary,height,frontier};
 }
-module.exports={replayLinearWindows};
+
+
+function sharedAnchorEnd(start, ordinaryEnd, frontier) {
+  if (frontier.length < 64 || start < 256) return ordinaryEnd;
+  const limit=Math.min(2048,Math.floor(start/8));
+  const desired=Math.max(16,Math.ceil(frontier.length/8));
+  let margin=0;
+  for (;;) {
+    const end=margin ? Math.min(ordinaryEnd,2*(start-margin)-64) : ordinaryEnd;
+    const height=Math.min(start,Math.ceil((end+64)/2));
+    const mask=(1n<<BigInt(height+1))-1n;
+    const distinct=new Set();
+    for(const [ordinary] of frontier) {
+      distinct.add(ordinary&mask);
+      if(distinct.size>desired) break;
+    }
+    if(distinct.size<=desired || margin>=limit) return end;
+    margin=margin===0 ? 32 : Math.min(limit,2*margin);
+  }
+}
+
+function initialFrontier(R) {
+  const minimum=1n<<BigInt(R);
+  return [[minimum,minimum]];
+}
+
+function replayLinearWindows(p,q,R,heads,maxHeight,guardBits=24,extraBits=115) {
+  return replayWindowSegment(p,q,R,heads,maxHeight,guardBits,extraBits,
+    R,initialFrontier(R),false).summary;
+}
+
+// Each segment starts with every prefix carried from the preceding segment.
+// Only the initial minimum bit can be supplied as a starting condition.
+function replayWindowSegments(p,q,R,segments) {
+  const summaries=[];
+  let height=R, frontier=initialFrontier(R);
+  for(const options of segments) {
+    if(!frontier.length) break;
+    if(options.maxHeight<=height) throw Error("segments must increase in height");
+    const state=replayWindowSegment(p,q,R,options.heads,options.maxHeight,
+      options.guardBits,options.extraBits,height,frontier,options.adaptive===true);
+    summaries.push(state.summary);
+    height=state.height;
+    frontier=state.frontier;
+  }
+  return summaries;
+}
+
+module.exports={replayLinearWindows,replayWindowSegments};
