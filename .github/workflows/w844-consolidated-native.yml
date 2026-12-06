@@ -32,6 +32,7 @@ jobs:
           expected = [
               (47610072196,"30515b0522f8f255cb7e480483ad13b027374089",".github/workflows/w844-balanced-rank.yml"),
               (47625736745,"b492d753c25837f9efababdce27311a9faff502c",".github/workflows/w844-consolidated-native.yml"),
+              (47625925071,"aebdd13d29dd65aadce4d8fdf377427a53a20304",".github/workflows/w844-consolidated-native.yml"),
           ]
           records = []
           for number, head, workflow in expected:
@@ -94,7 +95,7 @@ jobs:
             if ((git hash-object "formal/$m.lean") -ne $pins[$m]) { throw "Lean source differs for $m" }
           }
           if ((git hash-object "$src/run_grouped_checks.py") -ne "2461cf90851ea33d4d0a5121fb235258ec4454f1") { throw "Grouped dependency checker differs" }
-          if ((git hash-object "$src/check_modules.py") -ne "868544abade44f1c5eeae86c7e257fb77180229e") { throw "Checker source differs" }
+          if ((git hash-object "$src/check_modules.py") -ne "267cff8c8fe77ee3f8df25d1b6697e1e6dbfd939") { throw "Checker source differs" }
           if ((Get-Content -Raw formal/lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Lean pin mismatch" }
           $mpin = ((Get-Content -Raw formal/lake-manifest.json | ConvertFrom-Json).packages | Where-Object name -eq mathlib).rev
           if ($mpin -ne $env:MATHPIN) { throw "Mathlib pin mismatch" }
