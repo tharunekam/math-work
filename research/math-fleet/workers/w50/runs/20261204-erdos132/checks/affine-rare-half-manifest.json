@@ -1,0 +1,350 @@
+{
+  "problem": "erdos-132",
+  "target": "Erdos132.AffineRareHalf.incommensurate",
+  "statement": "A.card / 2 ≤ (OMA.S_erdos_132.rareDistances A).card",
+  "scope": "Finite plane configurations satisfying the noncommensurate positive definite integral binary Gram-chart hypotheses of AffineDirectionRigidity.incommensurate.",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "canonical": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "59d40954bce334e5dab6607ac79ec70648461fb2",
+    "path": "statements/erdos-132.lean",
+    "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+    "local_path": "OMAStatements/S_erdos_132.lean"
+  },
+  "modules": [
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/LatticeDirections.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "e0a30627fdbaf4b42d3bb11ce951e6c00efaa57f",
+      "module": "LatticeDirections",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FoldedVector.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "bd17dd3d81dc891e10d63cde724f7a23167101c6",
+      "module": "FoldedVector",
+      "internal_prerequisites": [
+        "LatticeDirections"
+      ]
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DirectionIncidence.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "46ad9aeb98d16d8cbfdb22505d31e888d22f8aee",
+      "module": "DirectionIncidence",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DirectionCardinality.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "c3ee42932ded3eaac07486999516dc1f94504757",
+      "module": "DirectionCardinality",
+      "internal_prerequisites": [
+        "DirectionIncidence"
+      ]
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/LatticeDirectionFold.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "b32282e024c68daeba5fc5cb397d6b0ceb2ed698",
+      "module": "LatticeDirectionFold",
+      "internal_prerequisites": [
+        "LatticeDirections"
+      ]
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/LatticeDirectionCardinality.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "f135eff3d61a143a29fe5ba55697aed16dfedce4",
+      "module": "LatticeDirectionCardinality",
+      "internal_prerequisites": [
+        "LatticeDirections",
+        "DirectionCardinality"
+      ]
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/LatticeDirectionOccupancy.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "73d5754f3dacd39154e48b0461aac85aac2cff1b",
+      "module": "LatticeDirectionOccupancy",
+      "internal_prerequisites": [
+        "LatticeDirectionCardinality",
+        "LatticeDirectionFold"
+      ]
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "module": "CollinearRare",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/LongestFoldedSlope.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "505012d437155f7fd893c0aabe84b85d48dd2d77",
+      "module": "LongestFoldedSlope",
+      "internal_prerequisites": [
+        "FoldedVector",
+        "CollinearRare"
+      ]
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectedDirectionBound.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "d8df1aea4ccec7d6cef23f9a3cda8b869b8bd7b6",
+      "module": "ReflectedDirectionBound",
+      "internal_prerequisites": [
+        "LongestFoldedSlope",
+        "LatticeDirectionFold",
+        "LatticeDirectionCardinality"
+      ]
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "c325bd25c4885c1a89353f405b9630ff71045c8f",
+      "module": "PlanarGram",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/GaussianDyadic.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "508965ec7c5bc2317f85734f11ac69c5ebfbe80c",
+      "module": "GaussianDyadic",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IrrationalAspect.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "3cf7062194caaf9f4fc46081e9497383c3ac22a4",
+      "module": "IrrationalAspect",
+      "internal_prerequisites": [
+        "GaussianDyadic"
+      ]
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineGramTransfer.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "a0356c171937ddf447d0d2d8b409cefdd83eb6e2",
+      "module": "AffineGramTransfer",
+      "internal_prerequisites": [
+        "IrrationalAspect"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionSweepMass.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "03d69868cdf0f47a0795f4136f802086248cace9",
+      "module": "ProjectionSweepMass",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionSweepSchedule.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "58830b354c2456fe310705003aebbcd5116dcbe4",
+      "module": "ProjectionSweepSchedule",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionSweepCut.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "d6551319f5e1b618a96f3f9d0ab9fff7168f3dba",
+      "module": "ProjectionSweepCut",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionSweepRanks.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "0a48c6927cca8f3b1f26f1f53ed16aafc0c3dd7c",
+      "module": "ProjectionSweepRanks",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionSweepPacking.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "32e4f97393082c1d8b4e33c206cbb85cc702448f",
+      "module": "ProjectionSweepPacking",
+      "internal_prerequisites": [
+        "ProjectionSweepMass"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionCyclicPacking.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "ff17338ce0623d9757c5071aa3ba4d8e4a197f91",
+      "module": "ProjectionCyclicPacking",
+      "internal_prerequisites": [
+        "ProjectionSweepMass"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionLevelTurn.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "de2e78d4e1fd9dad21dc1917ea35970814417f72",
+      "module": "ProjectionLevelTurn",
+      "internal_prerequisites": [
+        "ProjectionSweepCut"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionSweepTraceMass.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "5a8a627939c5fa8c093de46fa39096b7215e9955",
+      "module": "ProjectionSweepTraceMass",
+      "internal_prerequisites": [
+        "ProjectionSweepCut",
+        "ProjectionSweepPacking"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionRankBarrier.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "b6f6b446fb9f2d596ab0a45ec6777ef8195e1937",
+      "module": "ProjectionRankBarrier",
+      "internal_prerequisites": [
+        "ProjectionSweepRanks"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionCutGaps.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "188f677d24f3519d03f4d4f11a23da21bb4d4c30",
+      "module": "ProjectionCutGaps",
+      "internal_prerequisites": [
+        "ProjectionRankBarrier",
+        "ProjectionSweepTraceMass"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionSweepCoordinates.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "a5370a023571b51a96b8689913af15c02c7c625a",
+      "module": "ProjectionSweepCoordinates",
+      "internal_prerequisites": [
+        "LatticeDirectionCardinality"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionSweepOrder.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "8624b4f16cec861f4a37ba568dea82620a0ff742",
+      "module": "ProjectionSweepOrder",
+      "internal_prerequisites": [
+        "ProjectionSweepCoordinates"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionSweepLines.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "abb6d2d4d64eecc1b546fb500b7ec41a414d2b51",
+      "module": "ProjectionSweepLines",
+      "internal_prerequisites": [
+        "ProjectionSweepCoordinates",
+        "LatticeDirectionOccupancy"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionSweepTrace.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "dd0be0c09e5519cba08d455a08ac83ee3645ba28",
+      "module": "ProjectionSweepTrace",
+      "internal_prerequisites": [
+        "ProjectionSweepOrder",
+        "ProjectionSweepSchedule",
+        "ProjectionSweepCut"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionPeriodicTrace.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "1bc3221ae97ffbb5306c8035c0558b61cd895cef",
+      "module": "ProjectionPeriodicTrace",
+      "internal_prerequisites": [
+        "ProjectionCutGaps",
+        "ProjectionSweepTrace"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionUngar.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "ccd0d8a133d26c4935df85f4a78505d4dfe7bbca",
+      "module": "ProjectionUngar",
+      "internal_prerequisites": [
+        "ProjectionSweepLines",
+        "ProjectionPeriodicTrace",
+        "ProjectionCyclicPacking",
+        "ProjectionLevelTurn"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineDirectionRigidity.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "9d0955539792d8cc4b0539fe7cafc0917cb0064d",
+      "module": "AffineDirectionRigidity",
+      "internal_prerequisites": [
+        "LongestFoldedSlope",
+        "AffineGramTransfer",
+        "PlanarGram"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineDirectionCount.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "8aaa10a6a1796fe7a10989d7fc8d53dc0748439c",
+      "module": "AffineDirectionCount",
+      "internal_prerequisites": [
+        "ReflectedDirectionBound",
+        "AffineDirectionRigidity"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineRareHalf.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "3475bb4d0a81056681e0170fa0afb672b8f16908",
+      "module": "AffineRareHalf",
+      "internal_prerequisites": [
+        "ProjectionUngar",
+        "ReflectedDirectionBound",
+        "AffineDirectionRigidity"
+      ]
+    }
+  ],
+  "status": "Source-pinned candidate. Each downstream module is accepted only by a direct exit-zero audit."
+}
