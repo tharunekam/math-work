@@ -6,17 +6,7 @@ on:
 permissions:
   contents: write
 jobs:
-  claim:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition
-      - name: Reacquire generation 4 with original planner
-        run: python3 research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/reacquire_composed.py
   compose:
-    needs: claim
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
@@ -59,7 +49,7 @@ jobs:
           cp "$math/verification/lookahead-kernels/"Lookahead*.lean "$math/verification/multichoice-kernels/"MultiChoice*.lean "$math/verification/twolevel-kernels/"TwoLevel*.lean formal/
           cp "$math/verification/composition/HistoricalComposedV2.lean" formal/
           cd formal
-          export LEAN_PATH="$PWD:$LEAN_PATH"
+          export LEAN_PATH="$PWD:${LEAN_PATH:-}"
           for module in KernelBridge ResidualCases CaseTree SparseCore HistoricalCover HistoricalUnitCore HistoricalMultiCore HistoricalPart{00..17} HistoricalRemaining HistoricalMulti0{0,1,2} LookaheadPart{00..10} LookaheadAssembly MultiChoicePart{00..04} MultiChoiceAssembly TwoLevelPart{00..05} TwoLevelAssembly; do
             lake env lean -DwarningAsError=true -o "$module.olean" "$module.lean"
           done

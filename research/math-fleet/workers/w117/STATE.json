@@ -253,7 +253,7 @@
         }
       }
     },
-    "status_note": "V6 numeric candidate union 672, residual 1519. Thirteen additional original and compact RUP certificates independently replayed from exact published source; no new solver. First Lean module and reproducible generator archived. V5 and earlier compositions pending, no root proof.",
+    "status_note": "V6 numeric candidate union 672, residual 1519. Thirteen additional original and compact RUP certificates independently replayed from exact published source; no new solver. First Lean module and reproducible generator archived. V5 and earlier compositions pending, no root proof. V2 actual run failed before Lean because LEAN_PATH unset; corrected retry only, original planner recovery remains separate.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -263,8 +263,17 @@
       "maximal_closed_prefixes": 444,
       "nontrivial_closed_prefixes": 34,
       "kernel_run": 47565797718,
-      "kernel_verdict": null,
-      "scope": "Seven accepted component groups; not entire global inventory."
+      "kernel_verdict": "run 47565797718 compose job failed before invoking Lean: unset LEAN_PATH under set -u. Numeric reconciliation of 529 leaves passed. Corrected retry uses default empty LEAN_PATH and omits duplicate claim.",
+      "scope": "Seven accepted component groups; not entire global inventory.",
+      "failure": {
+        "run": 47565797718,
+        "job": 145902764315,
+        "at": "2026-12-06T06:16:05.4881327Z",
+        "error": "LEAN_PATH: unbound variable",
+        "exit_status": 1,
+        "numeric_replay": "529 distinct; 1662 remaining; 444 maximal closed prefixes",
+        "artifact": 15973359472
+      }
     },
     "parent_prefix_composition": {
       "emitter_commit": "73a9307983abbb6d2cf3a86415774b73fc7c085e",
