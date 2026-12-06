@@ -19,8 +19,9 @@ def verify(worker, folder):
         distance = row["distance"]
         graph = json.loads((folder / f"distance-{distance}.json").read_bytes())
         actual = partition(graph, 1200)
-        digest = hashlib.sha256(canonical_bytes(actual)).hexdigest()
-        if actual != plans[str(distance)] or digest != row["plan_sha256"]:
+        encoded = canonical_bytes(actual)
+        digest = hashlib.sha256(encoded).hexdigest()
+        if encoded != canonical_bytes(plans[str(distance)]) or digest != row["plan_sha256"]:
             raise ValueError(f"two geometric partitions disagree at distance {distance}")
         if (actual["rows"] != row["rows"] or actual["maximum"] != row["maximum"] or
                 sum(leaf["active"] for leaf in actual["leaves"]) != row["occurrences"]):
