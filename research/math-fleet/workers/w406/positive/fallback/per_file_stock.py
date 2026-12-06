@@ -1,0 +1,100 @@
+"""Run the four registered W406 stock checks and publish each original verdict as it arrives."""
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+from check_fallback import FILES, git, stage
+
+EXPECTED = {
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean": "844b85566167c42210b1b83607170018fe100976",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.lean": "d620f6c5f6aa14065800775b01926ca192dea989",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.lean": "86f514ab96f0426afb1faad30eeda58820537073",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.lean": "66a841f3abaedd6563aa8b94884cfcca37f4f9aa"
+}
+BRANCH = "research/math-fleet/w406"
+
+
+def publish(relative, payload):
+    raw = (json.dumps(payload, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    endpoint = f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{relative}"
+    request = {"branch": BRANCH, "message": "Erdos1052 prime-43: record exact "
+               + payload["verdict"].get("verdict", "fault") + " stock verdict for "
+               + payload["file"].split("/")[-1] + " (0 sorry)",
+               "content": base64.b64encode(raw).decode("ascii")}
+    for attempt in range(5):
+        result = subprocess.run(["gh", "api", "--method", "PUT", endpoint, "--input", "-"],
+                                input=json.dumps(request), text=True, capture_output=True)
+        if result.returncode == 0:
+            return
+        lookup = subprocess.run(["gh", "api", endpoint + "?ref=" + BRANCH],
+                                text=True, capture_output=True)
+        if lookup.returncode == 0:
+            existing = json.loads(lookup.stdout)
+            if existing["sha"] == hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest():
+                return
+            raise RuntimeError("conflicting receipt already exists at " + relative)
+        if attempt == 4:
+            raise RuntimeError(result.stderr)
+        time.sleep(2 ** attempt)
+
+
+def check(workspace):
+    results = workspace / "results"
+    canonical = workspace / "canonical"
+    source = workspace / "work"
+    worker = os.environ["WORKER"]
+    env = dict(os.environ, OMA_FC=(workspace / "formal").as_posix())
+    env.pop("GH_TOKEN", None)
+    env.pop("GITHUB_TOKEN", None)
+    outcomes = []
+    for index, name in enumerate(FILES):
+        pinned_blob = EXPECTED[name]
+        if git(source, "rev-parse", "HEAD:" + worker + "/" + name) != pinned_blob:
+            raise ValueError("worker source changed for " + name)
+        if git(canonical, "rev-parse", "HEAD:" + name) != pinned_blob:
+            raise ValueError("staged source changed for " + name)
+        verdict_path = results / ("verdict-" + str(index) + ".json")
+        args = [os.environ["GIT_BASH"], "tools/check.sh", name, verdict_path.as_posix()]
+        proc = subprocess.run(args, cwd=canonical, env=env, capture_output=True)
+        stdout = proc.stdout.decode("utf-8", errors="backslashreplace")
+        stderr = proc.stderr.decode("utf-8", errors="backslashreplace")
+        verdict = json.loads(verdict_path.read_text(encoding="utf-8")) if verdict_path.is_file() else {
+            "verdict": "fault", "reason": "stock checker produced no verdict"}
+        payload = {"file": name, "source_blob": pinned_blob, "argv": args,
+                   "base": os.environ["BASE"], "formal_conjectures": os.environ["FCPIN"],
+                   "mathlib": os.environ["MATHPIN"], "worker_commit": os.environ["GITHUB_SHA"],
+                   "clean_commit": git(canonical, "rev-parse", "HEAD"),
+                   "clean_tree": git(canonical, "rev-parse", "HEAD^{tree}"),
+                   "clean_diff": git(canonical, "diff", "--name-status", "HEAD^", "HEAD"),
+                   "ancestors": (results / "ancestor-blobs.txt").read_text().splitlines(),
+                   "candidate_files": EXPECTED, "run_id": int(os.environ["GITHUB_RUN_ID"]),
+                   "job": os.environ["GITHUB_JOB"], "runner_os": os.environ["RUNNER_OS"],
+                   "compiler": (results / "lean-version.txt").read_text(encoding="utf-8-sig").strip(),
+                   "lean_archive_sha256": (results / "lean-archive.sha256").read_text(encoding="utf-8-sig").strip(),
+                   "exit_code": proc.returncode, "verdict": verdict, "stdout": stdout, "stderr": stderr,
+                   "stdout_sha256": hashlib.sha256(proc.stdout).hexdigest(),
+                   "stderr_sha256": hashlib.sha256(proc.stderr).hexdigest()}
+        filename = f"{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}-{index}.json"
+        (results / filename).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        publish(worker + "/verification/" + filename, payload)
+        print(name, proc.returncode, verdict, flush=True)
+        accepted = proc.returncode == 0 and verdict.get("verdict") == "accepted"
+        outcomes.append(accepted)
+        if index == 0 and not accepted:
+            break
+    return 0 if len(outcomes) == len(FILES) and all(outcomes) else 1
+
+
+if __name__ == "__main__":
+    root = Path(sys.argv[2]).resolve()
+    if sys.argv[1] == "stage":
+        stage(root)
+    elif sys.argv[1] == "check":
+        sys.exit(check(root))
+    else:
+        raise ValueError(sys.argv[1])
