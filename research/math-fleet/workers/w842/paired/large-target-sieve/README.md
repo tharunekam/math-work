@@ -7,10 +7,11 @@ Let m be the number of colors to avoid on an infinite induced clique and c>m the
 | Every c>m when 3≤m≤1,564 | [Fixed targets, finite witnesses and credited families](../affine-grid/direction-cycle/balanced-range-1564.md) |
 | Every c>m when m≥11,999,743 | [Finite-field intervals and gap verification](affine-strip/PARTIAL-INTERVALS.md) |
 | Every m<c≤20m | [Near-total constructions](affine-strip/TWENTY.md) |
+| For ratios 25, 40, 60, 100, 200 and 400, every m<c≤Km from the corresponding target threshold | [Six thresholds and the divisor certificates](affine-strip/RATIO-ENVELOPE.md) |
 | Every c≥626m | [Uniform occupied-label construction](../affine-grid/direction-cycle/uniform-626.md) |
 | Every c>m with c and m incongruent modulo three | [Cyclic construction and small finite cases](../modulo-three/README.md) |
 
-The [coverage index](../affine-grid/symbolic-coverage.json) also records individual targets outside the consecutive range and infinite families near triangular numbers. These results bound the possible remaining cases by 1,565≤m≤11,999,742 and 20m<c<626m, with c congruent to m modulo three. Many pairs inside that region have separate constructions. Native Lean verification of the combined range theorem is pending.
+The [coverage index](../affine-grid/symbolic-coverage.json) also records individual targets outside the consecutive range and infinite families near triangular numbers. These results bound the possible remaining cases by 1,565≤m≤11,999,742 and 20m<c<626m, with c congruent to m modulo three. The six ratio thresholds raise the lower bound on c further as m increases. For example, when m≥4,499,059 the only pairs remaining in this region have c>400m. Native Lean verification of the combined range theorem is pending.
 
 ## The original explicit large-target sieve
 
