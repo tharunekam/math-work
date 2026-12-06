@@ -1,0 +1,96 @@
+name: W388 admissible quotient packing for canonical bounded and general Jacobsthal covers
+on:
+  push:
+    branches: [verification/w388-wheel-residue-gaps-20261205]
+    paths:
+      - '.github/workflows/w388-packed-compression.yml'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/packing/*.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/packing/check_kernel_audits.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: sources
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w388/verification/wheel-gap-census/admissible-increment
+            research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression
+            research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/centered
+            research/math-fleet/workers/w388/verification/wheel-gap-census/clipped-diameter
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Bind exact inputs
+        run: |
+          set -euo pipefail
+          mkdir result
+          git -C formal rev-parse HEAD | tee result/formal-commit.txt
+          test "$(cat result/formal-commit.txt)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git -C sources rev-parse HEAD >result/source-commit.txt
+          test "$(cat result/source-commit.txt)" = "$GITHUB_SHA"
+          jq -r '.packages[] | [.name, .rev] | @tsv' formal/lake-manifest.json >result/package-pins.tsv
+          cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/admissible-increment/AdmissibleIncrement.lean formal/
+          cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/PrimeCompression.lean formal/
+          cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/centered/CanonicalEndpoints.lean formal/
+          cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/clipped-diameter/ClippedDiameter.lean formal/
+          cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/packing/PackedCompression.lean formal/
+          cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/packing/check_kernel_audits.py result/
+          cp formal/{PrimeCompression,AdmissibleIncrement,CanonicalEndpoints,ClippedDiameter,PackedCompression}.lean result/
+          (cd formal && sha256sum PrimeCompression.lean AdmissibleIncrement.lean CanonicalEndpoints.lean ClippedDiameter.lean PackedCompression.lean FormalConjectures/ErdosProblems/{687,970}.lean) >result/sources.sha256
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lean --version) | tee result/lean-version.txt
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile both canonical dependencies and audit the prime compression
+        run: |
+          set -euo pipefail
+          cd formal
+          lake build 'FormalConjectures.ErdosProblems.«687»' 'FormalConjectures.ErdosProblems.«970»' >../result/prerequisite-build.log 2>&1
+          lib="$PWD/.lake/build/lib/lean"
+          status=0
+          for m in AdmissibleIncrement PrimeCompression CanonicalEndpoints ClippedDiameter PackedCompression; do
+            echo "lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o $lib/$m.olean $m.lean" >"../result/$m.command"
+            rc=0
+            lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o "$lib/$m.olean" "$m.lean" >"../result/$m.log" 2>&1 || rc=$?
+            echo "$rc" >"../result/$m.exit"
+            cat "../result/$m.log"
+            if [[ "$rc" != 0 ]]; then status=1; else sha256sum "$lib/$m.olean" >> ../result/outputs.sha256; fi
+          done
+          if [[ "$status" = 0 ]]; then python3 ../result/check_kernel_audits.py ../result; fi
+          exit "$status"
+      - name: Archive checks and dependencies
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w388-packed-compression-${{ github.sha }}
+          path: result/
+          retention-days: 30
