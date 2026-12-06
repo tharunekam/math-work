@@ -30,9 +30,9 @@ theorem normalized_of_minimum {G : Type*} [CommGroup G] (X : Finset G) {u : G} (
   have within : T ⊆ quotients X := by
     intro x hx
     obtain ⟨v,hv,rfl⟩ := mem_image.mp hx
-    exact mem_image_of_mem _ (mem_product.mpr ⟨hv,member⟩)
+    exact mem_image.mpr ⟨(v,u),mem_product.mpr ⟨hv,member⟩,rfl⟩
   have same : T=quotients X := eq_of_subset_of_card_le within (minimal.trans size.symm.le)
-  have one : (1:G)∈T := mem_image.mpr ⟨u,member,div_self _⟩
+  have one : (1:G)∈T := mem_image.mpr ⟨u,member,by simp⟩
   have div_closed {a b : G} (ha : a∈T) (hb : b∈T) : a/b∈T := by
     obtain ⟨v,hv,rfl⟩ := mem_image.mp ha
     obtain ⟨w,hw,rfl⟩ := mem_image.mp hb

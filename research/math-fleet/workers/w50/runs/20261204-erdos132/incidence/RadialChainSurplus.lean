@@ -49,6 +49,7 @@ theorem remaining_chain {α : Type*} [LinearOrder α] (V marked : Finset α)
   · have partition : C.card+U.card=V.card := card_sdiff_add_card_eq_card blocked
     have bound : U.card ≤ marked.card+E.card :=
       (card_union_le _ _).trans (Nat.add_le_add_left card_image_le _)
+    change V.card ≤ C.card+marked.card+E.card
     omega
 
 end Erdos132.RadialChainSurplus
