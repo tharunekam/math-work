@@ -1,0 +1,52 @@
+name: Certify 125 early-red catalogue pairs on the original Green17 analytic branch
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/front-pairs-native-selection.json']
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/uniform-7258/part-000
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/build-cases.cjs
+      - name: Create results directory
+        run: mkdir -p results
+      - name: Build the exact upstream positive LRAT producer
+        run: |
+          set -euo pipefail
+          mkdir solver
+          git -C solver init -q
+          git -C solver fetch --depth=1 https://github.com/arminbiere/cadical.git f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          git -C solver checkout -q --detach FETCH_HEAD
+          test "$(git -C solver rev-parse HEAD)" = f13d74439a5b5c963ac5b02d05ce93a8098018b8
+          cd solver
+          ./configure
+          make -j2
+          build/cadical --version | tee ../results/solver-version.txt
+      - name: Derive each physical region from its hash-pinned original CNF
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          python3 -I "research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/projected-groups/front-driver.py" solver/build/cadical "$SHARD" results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-early-nine-positive-${{ matrix.shard }}
+          path: |
+            results
+            !results/**/work-*/**
