@@ -37,8 +37,8 @@ private theorem prime_factor {n : ℕ} (three : n % 4 = 3) :
 
 /-- A prime outside an arbitrary finite set, congruent to three modulo four,
 at which d has a nonzero square root. -/
-theorem fresh (d : ℕ) (hd : 0 < d) (P : Finset ℕ) :
-    ∃ p : ℕ, p ∉ P ∧ p.Prime ∧ p % 4 = 3 ∧
+theorem fresh_bounded (d : ℕ) (hd : 0 < d) (P : Finset ℕ) :
+    ∃ p : ℕ, p ∉ P ∧ p ≤ 4*d*(∏ q ∈ P, max 1 q)^2 ∧ p.Prime ∧ p % 4 = 3 ∧
       ∃ r : ℤ, (p : ℤ) ∣ r^2-(d : ℤ) ∧ ¬(p : ℤ) ∣ r := by
   classical
   let s := ∏ q ∈ P, max 1 q
@@ -70,7 +70,11 @@ theorem fresh (d : ℕ) (hd : 0 < d) (P : Finset ℕ) :
         Finset.dvd_prod_of_mem (fun q : ℕ => max 1 q) member
     have castS : (p : ℤ) ∣ (s : ℤ) := by exact_mod_cast divS
     exact unit (dvd_mul_of_dvd_right castS (2*(d : ℤ)))
-  refine ⟨p,outside,hp,threeP,r,?_,unit⟩
+  have size : p ≤ 4*d*s^2 := calc
+    p ≤ N := Nat.le_of_dvd (by omega : 0 < N) divN
+    _ ≤ 4*(d*s^2) := by omega
+    _ = 4*d*s^2 := by ring
+  refine ⟨p,outside,size,hp,threeP,r,?_,unit⟩
   have N_eq : (N : ℤ) = 4*((d : ℤ)*(s : ℤ)^2)-1 := by omega
   have square : r^2-(d : ℤ) = (d : ℤ)*(N : ℤ) := by
     rw [N_eq]
@@ -78,6 +82,13 @@ theorem fresh (d : ℕ) (hd : 0 < d) (P : Finset ℕ) :
     ring
   rw [square]
   exact dvd_mul_of_dvd_right divInt _
+
+/-- The qualitative avoidance form of the bounded construction. -/
+theorem fresh (d : ℕ) (hd : 0 < d) (P : Finset ℕ) :
+    ∃ p : ℕ, p ∉ P ∧ p.Prime ∧ p % 4 = 3 ∧
+      ∃ r : ℤ, (p : ℤ) ∣ r^2-(d : ℤ) ∧ ¬(p : ℤ) ∣ r := by
+  obtain ⟨p,avoid,_,prime,three,witness⟩ := fresh_bounded d hd P
+  exact ⟨p,avoid,prime,three,witness⟩
 
 /-- Arbitrarily large finite sets of primes in the required inert class with
 a nonzero square root of the positive parameter d. -/
@@ -98,5 +109,6 @@ theorem inert_list (d k : ℕ) (hd : 0 < d) :
       · exact property q old
 
 end Erdos132.ImaginaryQuadraticInert
+#print axioms Erdos132.ImaginaryQuadraticInert.fresh_bounded
 #print axioms Erdos132.ImaginaryQuadraticInert.fresh
 #print axioms Erdos132.ImaginaryQuadraticInert.inert_list

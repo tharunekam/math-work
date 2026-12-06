@@ -26,6 +26,8 @@ if __name__ == "__main__":
         "incidence/RationalQuadraticHeight",
         "finite/PlanarGram",
         "incidence/IntrinsicGramAnchors",
-        "incidence/IntrinsicPolynomialHeight"
+        "incidence/IntrinsicPolynomialHeight",
+        "finite/QuadraticPrimeBudget",
+        "incidence/VariableQuadraticHeight"
     ]
     sys.exit(checker.main(Path(sys.argv[1]), Path(sys.argv[2])))
