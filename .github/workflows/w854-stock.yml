@@ -1,21 +1,27 @@
-name: Stock check the exact A247824 four-slope forward proof
+name: Check the exact four forward slopes in the canonical 6G resource scope
 on:
   push:
     branches: [research/math-fleet/w854]
     paths:
       - .github/workflows/w854-stock.yml
       - research/math-fleet/workers/w854/proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
-      - research/math-fleet/workers/w854/tools/stock.py
+      - research/math-fleet/workers/w854/tools/bounded_stock.py
       - research/math-fleet/workers/w854/tools/prewarm.py
 permissions:
   contents: write
   actions: write
 jobs:
   check:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 95
     env:
       WORKER: research/math-fleet/workers/w854
+      PROOF: proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
+      OMA_FC: ${{ github.workspace }}/formal
+      ELAN_HOME: ${{ github.workspace }}/elan
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      CHECK_MEM: '6G'
       PYTHONUTF8: "1"
       BASE: 1f3de6581aad174c5a4a61ad2a747cef736f5e57
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -65,6 +71,9 @@ jobs:
           test "$(git hash-object canonical/reductions/OeisA247824.conjecture_2.R2.H2.R1.lean)" = 3587af24ceed961c4b95d19f214bbf089f3fa1bb
           python3 -X utf8 work/"$WORKER"/tools/assemble.py
           git -C work diff --exit-code -- "$WORKER"/proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
+          git -C canonical sparse-checkout add "/$PROOF"
+          test ! -e "canonical/$PROOF"
+          mkdir -p canonical/proofs
           cp work/"$WORKER"/proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.lean canonical/proofs/
           cd canonical
           git config user.name 'github-actions[bot]'
@@ -75,39 +84,29 @@ jobs:
           git commit -qm 'Certify the four forward slopes for OEIS A247824'
           git rev-parse HEAD > ../results/clean-commit.txt
           git cat-file commit HEAD > ../results/clean.commit
-          cd ..
-          python3 -X utf8 - <<'PY'
-          import json, subprocess
-          from pathlib import Path
-          path = "repos/tharunekam/math-work/actions/runs/47615285885"
-          got = subprocess.run(["gh","api",path],capture_output=True,text=True)
-          result = {"read_exit":got.returncode}
-          if not got.returncode:
-              row=json.loads(got.stdout)
-              result.update(head=row["head_sha"],status=row["status"],branch=row["head_branch"])
-              if (row["head_sha"]=="8daabb92e5d67cc6748ae788b96726900e14af57"
-                  and row["head_branch"]=="research/math-fleet/w844"
-                  and row["path"]==".github/workflows/w844-reserve-forward.yml"
-                  and row["status"]=="queued"):
-                  done = subprocess.run(["gh","api","--method","POST",path+"/cancel"],capture_output=True,text=True)
-                  result.update(cancel_exit=done.returncode,cancel_stderr=done.stderr)
-          Path("results/obsolete-reservation.json").write_text(json.dumps(result,indent=2))
-          predecessor="repos/tharunekam/math-work/actions/runs/47623504145"
-          old=subprocess.run(["gh","api",predecessor],capture_output=True,text=True)
-          if not old.returncode:
-              o=json.loads(old.stdout)
-              if(o["head_branch"]=="research/math-fleet/w854" and o["head_sha"]=="5e55d3c6123c68e4abaf2516ef00dc46e3f50dc5"
-                 and o["path"]==".github/workflows/w854-stock.yml" and o["status"]=="queued"):
-                  subprocess.run(["gh","api","--method","POST",predecessor+"/cancel"],check=False)
-          PY
-      - name: Install the authenticated Elan launcher for Ubuntu 22
+          git checkout --quiet --detach "$BASE"
+          test ! -e "$PROOF"
+          git diff --exit-code
+          mkdir -p statements
+      - name: Reuse the canonical bubblewrap setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v bwrap > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap > /dev/null; }
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --unshare-all --die-with-parent --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \
+            --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp /usr/bin/true
+          mkdir -p "$BC"
+          free -m > results/memory-before.txt
+          df -h > results/disk-before.txt
+      - name: Install the authenticated Elan launcher for Ubuntu
         shell: bash
         run: |
           set -euo pipefail
           installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
           bash "$installer" -y --no-modify-path --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
       - name: Install the catalog Mathlib cache
         shell: bash
         run: |
@@ -128,21 +127,32 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
+          lake build FormalConjectures/OEIS/247824.lean 2>&1 | tee ../results/formal-build.log
+          test -s .lake/build/lib/lean/FormalConjectures/OEIS/247824.olean
       - name: Build the exact enrolled parent library and retain its olean hash
         shell: bash
         run: python3 -X utf8 work/"$WORKER"/tools/prewarm.py
-      - name: Run each stock check and preserve its original receipt immediately
+      - name: Preserve the exact source and warmed prerequisites before stock
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
+        run: python3 -I work/"$WORKER"/tools/bounded_stock.py precheck
+      - name: Check the clean commit under the unmodified canonical memory scope
         run: |
-          set -euo pipefail
-          export OMA_FC="$GITHUB_WORKSPACE/formal"
-          python3 work/"$WORKER"/tools/stock.py
-      - name: Preserve complete diagnostics
-        if: always()
+          date -u +'%Y-%m-%d %H:%M:%S UTC' > results/stock-start.txt
+          python3 -I work/"$WORKER"/tools/bounded_stock.py check
+      - name: Preserve the scope journal and any original checker verdict
+        if: always() && hashFiles('results/stock-start.txt') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo journalctl -b --since "$(cat results/stock-start.txt)" --no-pager \
+            --grep='oom-kill|OOM kill|Out of memory|Killed process|Memory cgroup out of memory|memory limit|peak memory' \
+            > results/stock-memory-journal.txt || true
+          free -m > results/memory-after.txt
+          python3 -I work/"$WORKER"/tools/bounded_stock.py finish
+      - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w854-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          name: w854-bounded-direct-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: warn
