@@ -6,10 +6,10 @@ on:
       - .github/workflows/w854-compact-hybrid-stock.yml
       - research/math-fleet/workers/w854/rank/meissel/compact/size-and-scope.json
 permissions:
-  contents: write
+  contents: read
 jobs:
   stock:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 115
     env:
       WORKER: research/math-fleet/workers/w854
@@ -20,6 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          ref: a096aa28d1303ae2328cfdc543aa240b35f3df4b
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -47,33 +48,6 @@ jobs:
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
-      - name: Reconcile registered Erdos1052 ancestors from the existing immutable checkout
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          mkdir -p results
-          python3 "work/$WORKER/tools/erdos1052_tree_nonclosure.py" canonical results/erdos1052-nonclosure.json results/erdos1052-index.json
-          python3 -I - <<'PY'
-          import base64, gzip, hashlib, json, os, pathlib, subprocess, time
-          out = pathlib.Path("results")
-          for fname in ["erdos1052-nonclosure.json", "erdos1052-index.json"]:
-              body = (out/fname).read_bytes()
-              if fname.endswith("index.json"):
-                  data = gzip.compress(body, mtime=0)
-                  body = (json.dumps({"encoding":"base64+gzip","sha256_uncompressed":hashlib.sha256(body).hexdigest(),"data":base64.b64encode(data).decode()})+"\n").encode()
-              dest = "repos/tharunekam/math-work/contents/research/math-fleet/workers/w406/positive/priority/"+os.environ["GITHUB_RUN_ID"]+"-"+fname
-              payload = {"branch":"research/math-fleet/w406","message":"Erdos1052: reconcile physical canonical paths for the accepted R1 [skip ci]","content":base64.b64encode(body).decode()}
-              for attempt in range(3):
-                  r=subprocess.run(["gh","api","-X","PUT",dest,"--input","-"],input=json.dumps(payload),capture_output=True,text=True)
-                  if r.returncode==0: break
-                  rr=subprocess.run(["gh","api",dest+"?ref=research/math-fleet/w406"],capture_output=True,text=True)
-                  blob=hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()
-                  if rr.returncode==0 and json.loads(rr.stdout).get("sha")==blob: break
-                  time.sleep(2**attempt)
-              else: raise RuntimeError(r.stderr)
-          PY
       - name: Stage the bounded-size indexed certificate on its clean canonical base
         run: |
           set -euo pipefail
@@ -117,12 +91,24 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
       - name: Build the two unmodified canonical imports
         run: python3 "work/$WORKER/tools/prewarm.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compact-indexed-precheck-${{ github.run_id }}
+          path: results/
+          if-no-files-found: error
       - name: Check the registered theorem with the unmodified upstream checker
         run: |
           set -euo pipefail
           cd canonical
           export OMA_FC="$GITHUB_WORKSPACE/formal"
           printf 'OMA_FC=%q bash tools/check.sh %q ../results/verdict.json\n' "$OMA_FC" "$PROOF" > ../results/command.txt
+          # Log only compiler resource use so runner shutdowns leave an observable last phase.
+          (while sleep 30; do
+            date -u +%FT%TZ
+            ps -eo comm,rss,etimes --sort=-rss | awk 'NR == 1 || $1 == "lean" || $1 == "lake"' | head -12
+          done) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
           rc=0
           bash tools/check.sh "$PROOF" ../results/verdict.json > ../results/check.stdout 2> ../results/check.stderr || rc=$?
           echo "$rc" > ../results/check.exit
