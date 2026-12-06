@@ -58,5 +58,5 @@ function verifyOptionalGate(boards, optionalPairedGate, exactAdditionalCount) {
 }
 import fs from "node:fs";
 import {optionalPairedGate,exactAdditionalCount} from "./optional_paired_diagonal_gate.mjs";
-const boards=[0,250,500,750].flatMap(i=>JSON.parse(fs.readFileSync(new URL("../siss21/coordinates-"+i+".json",import.meta.url),"utf8")));
+const boards=[0,250,500,750].flatMap(i=>JSON.parse(fs.readFileSync(new URL("./siss21/coordinates-"+i+".json",import.meta.url),"utf8")));
 console.log(JSON.stringify(verifyOptionalGate(boards,optionalPairedGate,exactAdditionalCount),null,2));
