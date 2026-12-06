@@ -45,7 +45,8 @@ theorem eq_slope_of_intercept {x y : ℤ × ℤ} (ne : x≠y) {k : Option ℚ}
     change (b:ℚ)-k*(a:ℚ)=(d:ℚ)-k*(c:ℚ) at same
     by_cases ac : a=c
     · subst c
-      have bd : b=d := by exact_mod_cast (sub_right_cancel same)
+      have bdQ : (b:ℚ)=(d:ℚ) := by linarith only [same]
+      have bd : b=d := by exact_mod_cast bdQ
       exact (ne (Prod.ext rfl bd)).elim
     · rw [if_neg ac]
       apply congrArg some
@@ -75,7 +76,6 @@ private noncomputable def model {α : Type} {A : Finset α} {site : α → ℤ �
     exact Subtype.ext ((eq_slope_of_intercept different hx).trans (eq_slope_of_intercept different hy).symm)
   incident := by
     intro x y
-    change intercept (between base x y).val (site x.val)=intercept (between base x y).val (site y.val)
     by_cases ne : x.val≠y.val
     · simpa only [between,dif_pos ne] using intercept_slope (site x.val) (site y.val)
     · have same : x.val=y.val := not_ne_iff.mp ne

@@ -22,8 +22,9 @@ def exclude (F : FieldData) (c h d v : Expr) : Bool :=
       ((certifiedZero F d || certifiedZero F (.sub d v)) || certifiedZero F (.add d v)))
 
 private theorem certifiedZero_sound (F : FieldData) {z : ℂ} (root : evalCoeffs z F.relation=0)
-    (x : Expr) (test : certifiedZero F x = true) : x.value z = 0 :=
-  x.zeroCheck_sound z F.relation root (Bool.and_eq_true.mp test).2
+    (x : Expr) (test : certifiedZero F x = true) : x.value z = 0 := by
+  simp only [certifiedZero,Bool.and_eq_true] at test
+  exact x.zeroCheck_sound z F.relation root test.2
 
 theorem exclude_sound (F : FieldData) (verified : valid F = true) (pos : 0 < F.order)
     {z : ℂ} (primitive : IsPrimitiveRoot z F.order) (c h d v : Expr)
@@ -68,9 +69,9 @@ def crossSector (n m phase j : ℕ) : Sector :=
 /-- The two internal blocks followed by the cross block, using the order of
 the larger polygon as the common exponent denominator. -/
 def sectors (n m phase fixed : ℕ) : List Sector :=
-  let variable := if fixed=n then m else n
+  let movingOrder := if fixed=n then m else n
   (List.range (fixed/2)).map (fun i => fixedSector n fixed (i+1)) ++
-    (List.range (variable/2)).map (fun i => variableSector n variable (i+1)) ++
+    (List.range (movingOrder/2)).map (fun i => variableSector n movingOrder (i+1)) ++
     (List.range ((n+2-phase)/2)).map (crossSector n m phase)
 
 def Sector.magnitude (s : Sector) (z r : ℂ) : ℂ :=
@@ -92,7 +93,12 @@ theorem pairExcluded_sound (F : FieldData) (verified : valid F = true) (pos : 0 
       (a.linear.value z) (a.constant.value z) radius
   rw [eq s,eq t]
   apply no_meeting (f s) (f t) radius r0 r1 rm
-  exact exclude_sound F verified pos primitive c h _ _ code
+  have certified := exclude_sound F verified pos primitive c h
+    (.sub (t.intercept h) (s.intercept h)) (.sub (s.slope c) (t.slope c)) code
+  change Excluded (c.value z) (h.value z)
+    ((t.intercept h).value z-(s.intercept h).value z)
+    ((s.slope c).value z-(t.slope c).value z)
+  exact certified
 
 /-- Most rows only need a resultant modulo the finite prime. The remaining
 rows additionally check that a meeting would force 0, 1 or -1 as the radius. -/
@@ -104,7 +110,10 @@ def checkPair (precise : Bool) (F : FieldData) (c h : Expr) (s t : Sector) : Boo
 private theorem checkPair_implies (precise : Bool) (F : FieldData) (c h : Expr) (s t : Sector)
     (check : checkPair precise F c h s t = true) : pairExcluded F c h s t = true := by
   cases precise with
-  | false => exact Bool.or_eq_true.mpr (Or.inl check)
+  | false =>
+    unfold pairExcluded exclude
+    simp only [Bool.or_eq_true]
+    exact Or.inl check
   | true => exact check
 
 /-- A weight upper bound that holds at every allowed radius satisfying one
@@ -166,7 +175,8 @@ theorem certified_rows (F : FieldData) (verified : valid F = true) (pos : 0 < F.
   let c := firstCos n phase w
   let h := firstConstant n w
   have chosen : ∃ precise : Bool, verifiesWith precise F n m phase w = true := by
-    rcases Bool.or_eq_true.mp check with cheap|full
+    simp only [verifies,Bool.or_eq_true] at check
+    rcases check with cheap|full
     · exact ⟨false,cheap⟩
     · exact ⟨true,full⟩
   obtain ⟨mode,good⟩ := chosen
