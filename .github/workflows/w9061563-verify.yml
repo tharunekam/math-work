@@ -1,0 +1,58 @@
+name: Erdős 13 upper-half proof verification
+on:
+  push:
+    branches: [research/math-fleet/w9061563]
+    paths:
+      - '.github/workflows/w9061563-verify.yml'
+      - 'research/math-fleet/workers/w9061563/lean/**'
+      - 'research/math-fleet/workers/w9061563/proofs/**'
+permissions:
+  contents: read
+concurrency:
+  group: w9061563-lean
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061563
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        working-directory: formal
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Fetch dependencies and compiled Mathlib
+        working-directory: formal
+        run: |
+          lake exe cache get
+      - name: Check available research modules
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          shopt -s nullglob
+          for file in "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w9061563/lean/"*.lean; do
+            name=$(basename "$file")
+            lake env lean "$file" 2>&1 | tee "$GITHUB_WORKSPACE/results/$name.log"
+          done
+      - name: Save checker logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos13-lean-${{ github.sha }}
+          path: results/
+          if-no-files-found: ignore
