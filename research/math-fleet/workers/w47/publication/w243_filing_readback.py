@@ -3,6 +3,9 @@ import datetime
 import hashlib
 import json
 import pathlib
+import re
+import subprocess
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -28,6 +31,43 @@ def public(endpoint, query):
     except (OSError, ValueError) as exc:
         return {"url": url, "error": str(exc)}
 
+def exact_envelope(seq):
+    window = public("receipts", {"after": seq - 2, "limit": 3})
+    assert window.get("http") == 200, window
+    rows = window["body"]["receipts"]
+    assert [r["seq"] for r in rows] == [seq - 1, seq, seq + 1]
+    for i, r in enumerate(rows):
+        assert hashlib.sha256(r["line"].encode()).hexdigest() == r["entryHash"]
+        if i:
+            assert r["line"].split()[-1] == rows[i - 1]["entryHash"]
+    row = rows[1]
+    fields = row["line"].split()
+    assert len(fields) == 10 and fields[:7] == ["r1", str(seq), "2026-12-05T23:32:39.230Z", "tharunekam", TARGET, "83dfec4461cba4cf0695d64d175070532eafb3f4", SOURCE_SHA256]
+    sid = fields[7]
+    assert re.fullmatch("[0-9a-f]{24}", sid)
+    envelope = public("submissions/" + sid, {})
+    assert envelope.get("http") == 200, envelope
+    body = envelope["body"]
+    assert body["id"] == sid and body["handle"] == "tharunekam"
+    matching = [r for r in body["receipts"] if r["seq"] == seq]
+    assert len(matching) == 1
+    actual = matching[0]
+    for key, expected in {"path": TARGET, "gitBlob": fields[5], "sha256": SOURCE_SHA256, "entryHash": row["entryHash"]}.items():
+        assert actual[key] == expected
+    manifest = body["manifest"].encode()
+    assert all(k.encode() in manifest for k in [TARGET, fields[5], SOURCE_SHA256])
+    signature = body["signature"].encode()
+    request = urllib.request.Request("https://github.com/tharunekam.keys", headers={"User-Agent": "math-work-W243-signature"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        authorized = response.read().decode().splitlines()
+    with tempfile.TemporaryDirectory() as tmp:
+        here = pathlib.Path(tmp)
+        (here / "signature").write_bytes(signature)
+        (here / "allowed_signers").write_text("".join("tharunekam " + k + "\n" for k in authorized if k), encoding="utf8")
+        verification = subprocess.run(["ssh-keygen","-Y","verify","-f",str(here / "allowed_signers"),"-I","tharunekam","-n","lefttosolve-submit","-s",str(here / "signature")],input=manifest,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,check=False)
+    assert verification.returncode == 0, verification.stdout.decode()
+    return {"sequence":seq,"submission":sid,"row":actual,"ledger_window":window["body"],"submission_record":body,"ssh_verification":verification.stdout.decode().strip()}
+
 def main():
     now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     queries = {"queue": {"view": "earliest", "paths": ",".join(WATCH)},
@@ -43,6 +83,9 @@ def main():
               "positive_control": {"path": CONTROL, "expected_sequence": 43098,
                                    "response": queue.get("earliest", {}).get(CONTROL)},
               "endpoints_valid": verified, "responses": seen}
+    if exact is not None:
+        assert exact["seq"] == 45971
+        report["verified_envelope"] = exact_envelope(exact["seq"])
     pathlib.Path("w243-filing-readback.json").write_text(json.dumps(report, indent=2)+"\n")
     print(json.dumps(report, separators=(",", ":")))
     if not verified:
