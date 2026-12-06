@@ -55,10 +55,16 @@ jobs:
           set -euo pipefail
           python -I - <<'PY'
           from pathlib import Path
-          import os, subprocess, sys
+          import hashlib, json, os, subprocess, sys
           base=Path(os.environ['FOLDER'])
           targets=(base/'strip-signals/targets.txt').read_text().splitlines()
           assert targets and all(t.isidentifier() and t.startswith('W51') for t in targets)
+          request=json.loads((base/'strip-signals/request.json').read_bytes())
+          assert [item[0] for item in request['targets']]==targets
+          for name, expected_blob, expected_hash in request['targets']+request.get('repaired_prerequisites', []):
+              raw=(base/'seven-history'/(name+'.lean')).read_bytes()
+              git_id=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+              assert (git_id,hashlib.sha256(raw).hexdigest())==(expected_blob,expected_hash), name
           subprocess.run([sys.executable,str(base/'gate-language/spatial-check/check.py'),'spatial-results',*targets],check=True)
           PY
       - name: Preserve original sources, kernel output and axiom audits
