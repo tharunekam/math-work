@@ -45,7 +45,10 @@ function compactCandidate(whole,intervals) {
   tail=replaceOne(tail,"open ForwardRanks854 H2SegT H2WheelF","open ForwardRanks854 H2SegT H2Masks ForwardRanks854.Bands");
   tail=replaceOne(tail,"(rows : List (ℕ × ℕ))\n    (bounds : 3 ≤ k", "(rows : List (ℕ × ℕ)) {PL : List ℕ}\n    (primes : PrimeList (k-1) PL)\n    (bounds : 3 ≤ k");
   tail=replaceOne(tail,"(segTab A S (filt k H2FL.FL))","(segTab A S PL)");
-  tail=replaceOne(tail,"verify_correct (H2FL.okF (by omega) bounds.2.1)","verify_correct primes");
+  const originalTransfer = "  verify_correct (H2FL.okF (by omega) bounds.2.1) bounds.1 bounds.2.2.2\n    bounds.2.2.1 rows start ok";
+  const explicitTransfer = "  verify_correct (k := k) (o := 0) (c := c)\n    (H2FL.okF (k := k) (by omega) bounds.2.1) bounds.1 bounds.2.2.2\n    bounds.2.2.1 rows (by simpa only [Nat.add_zero] using start) ok";
+  const compactTransfer = "  verify_correct (o := 0) (c := c) primes bounds.1 bounds.2.2.2\n    bounds.2.2.1 rows (by simpa only [Nat.add_zero] using start) ok";
+  tail=replaceOne(tail,tail.includes(explicitTransfer)?explicitTransfer:originalTransfer,compactTransfer);
   tail=replaceOne(tail,"(H2TargetRank.primeCount_list (H2FL.okF (k := 24301) (by decide) (by decide)))",
     "(H2TargetRank.primeCount_list ok"+top+")");
   let blocks=0;
