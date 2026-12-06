@@ -1,0 +1,73 @@
+{
+  "run": 47608114388,
+  "outcome": "success",
+  "witnesses": 1025000,
+  "kind": "Independent native deterministic PARI primality and exact Fibonacci identity checks",
+  "source": "a834169f6c39521518ab60adac83462f6482c560",
+  "workflow_commit": "50ed44e8fad0e53c70d72a2859acecd902966acd",
+  "workflow": "name: Prove all prime witnesses in the 1,025,000-input four-row progression sweep\non:\n  push:\n    branches: [verification/w47-fibonacci-rectangle-kernel]\n    paths: ['.github/workflows/w47-large-odd-direct.yml']\npermissions:\n  contents: read\njobs:\n  verify:\n    runs-on: ubuntu-26.04\n    timeout-minutes: 120\n    strategy:\n      fail-fast: false\n      matrix:\n        first: [0,205000,410000,615000,820000]\n    steps:\n      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262\n        with:\n          ref: a834169f6c39521518ab60adac83462f6482c560\n          persist-credentials: false\n          sparse-checkout: |\n            research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep\n      - name: Install the deterministic PARI primality checker\n        run: |\n          sudo apt-get update -qq\n          sudo apt-get install -y libpari-dev\n      - name: Check each original witness and save the complete certificate\n        shell: bash\n        run: |\n          set -euo pipefail\n          test \"$(git rev-parse HEAD)\" = a834169f6c39521518ab60adac83462f6482c560\n          mkdir results\n          dir=research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows/original-input-sweep\n          node \"$dir/verify-least-28.mjs\" | tee results/deep-indices.log\n          cc -O3 -Wall -Wextra -Werror \"$dir/verify-primes.c\" -lpari -o check-primes\n          cc --version > results/compiler\n          dpkg-query -W libpari-dev > results/pari-version\n          node \"$dir/search.mjs\" ${{ matrix.first }} 205000 results/witnesses.txt | tee results/search.json\n          python3 \"$dir/verify-identities.py\" ${{ matrix.first }} 205000 results/witnesses.txt | tee results/identities.log\n          ./check-primes results/witnesses.txt 205000 | tee results/primality.log\n          sha256sum results/witnesses.txt > results/witnesses.sha256\n          gzip -9 results/witnesses.txt\n          git rev-parse HEAD > results/source\n      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        if: always()\n        with:\n          name: w47-large-original-odd-${{ matrix.first }}\n          path: results\n",
+  "jobs": [
+    {
+      "job": 145951297423,
+      "name": "verify (205000)",
+      "exit": 0,
+      "stdout": "2026-12-06T08:26:31.7269562Z Complete job name: verify (205000)\n2026-12-06T08:26:32.7336171Z HEAD is now at a834169 A154258: screen 1,025,000 original large inputs and certify two exact least-index-28 witnesses; 0 sorry\n2026-12-06T08:26:38.2217098Z   libpari-gmp-tls9\n2026-12-06T08:26:38.2224269Z   libpari-gmp-tls9-dbgsym pari-gp2c\n2026-12-06T08:26:38.2486395Z   libpari-dev libpari-gmp-tls9\n2026-12-06T08:27:46.7365700Z {\"a\":\"3109993802059079597369987\",\"M\":\"5246726770511988169187010\",\"first\":205000,\"count\":205000,\"catalog\":1258,\"records\":[{\"index\":205000,\"n\":\"1075582097948759633762934419987\",\"s\":8,\"t\":43,\"p\":\"1075582097948571716336024472997\",\"trials\":9},{\"index\":205009,\"n\":\"1075629318489694241656457103077\",\"s\":11,\"t\":37,\"p\":\"1075629318489693658056334897499\",\"trials\":28},{\"index\":205034,\"n\":\"1075760486658957041360686778327\",\"s\":16,\"t\":19,\"p\":\"1075760486658957041360669296579\",\"trials\":70},{\"index\":210228,\"n\":\"1103011985504996307911444108267\",\"s\":20,\"t\":68,\"p\":\"1097723283834533363674150145621\",\"trials\":137},{\"index\":242497,\"n\":\"1272318611662647654142939733957\",\"s\":23,\"t\":44,\"p\":\"1272318611662155679932211040011\",\"trials\":161}],\"tie\":{\"index\":220615,\"n\":\"1157509736470304329024789581137\",\"s\":20,\"t\":49,\"p\":\"1157509736409795501159908855971\",\"trials\":129},\"no_probable_witness\":[]}\n2026-12-06T08:27:47.1081338Z verified 205000 original input and index identities, first k=205000; sha256=d6781cb9947aeffbbaaef44931632f880064ac7049c37038864f886c73d75619\n2026-12-06T08:30:50.6214976Z PARI isprime certified all 205000 prime residuals\n2026-12-06T08:30:52.7148104Z   name: w47-large-original-odd-205000\n2026-12-06T08:30:54.1497690Z Artifact w47-large-original-odd-205000.zip successfully finalized. Artifact ID 15979125337\n2026-12-06T08:30:54.1498976Z Artifact w47-large-original-odd-205000 has been successfully uploaded! Final size is 5732244 bytes. Artifact ID is 15979125337"
+    },
+    {
+      "job": 145951297644,
+      "name": "verify (0)",
+      "exit": 0,
+      "stdout": "2026-12-06T08:20:53.5161355Z HEAD is now at a834169 A154258: screen 1,025,000 original large inputs and certify two exact least-index-28 witnesses; 0 sorry\n2026-12-06T08:21:07.4318303Z   libpari-gmp-tls9\n2026-12-06T08:21:07.4326110Z   libpari-gmp-tls9-dbgsym pari-gp2c\n2026-12-06T08:21:07.4495421Z   libpari-dev libpari-gmp-tls9\n2026-12-06T08:22:13.8730055Z {\"a\":\"3109993802059079597369987\",\"M\":\"5246726770511988169187010\",\"first\":0,\"count\":205000,\"catalog\":1215,\"records\":[{\"index\":0,\"n\":\"3109993802059079597369987\",\"s\":8,\"t\":23,\"p\":\"3109993802059078776146317\",\"trials\":5},{\"index\":1,\"n\":\"8356720572571067766556997\",\"s\":11,\"t\":29,\"p\":\"8356720572570803335092467\",\"trials\":26},{\"index\":10,\"n\":\"55577261507178961289240087\",\"s\":14,\"t\":17,\"p\":\"55577261507178961286689301\",\"trials\":51},{\"index\":78,\"n\":\"412354681901994156793956767\",\"s\":16,\"t\":23,\"p\":\"412354681901994155972732131\",\"trials\":70},{\"index\":328,\"n\":\"1724036374529991199090709267\",\"s\":17,\"t\":16,\"p\":\"1724036374529991199089733501\",\"trials\":92},{\"index\":7352,\"n\":\"38577045210606196099460267507\",\"s\":19,\"t\":23,\"p\":\"38577045210606196098639039677\",\"trials\":102},{\"index\":17398,\"n\":\"91285662347169629247112969967\",\"s\":20,\"t\":2,\"p\":\"91285662347169629247112963201\",\"trials\":108},{\"index\":47810,\"n\":\"250849116891980213448428318087\",\"s\":28,\"t\":7,\"p\":\"250849116891980213448428000107\",\"trials\":163}],\"tie\":{\"index\":34107,\"n\":\"178953219955654439566058720057\",\"s\":20,\"t\":50,\"p\":\"178953219797240271596384262667\",\"trials\":127},\"no_probable_witness\":[]}\n2026-12-06T08:22:14.1171301Z verified 205000 original input and index identities, first k=0; sha256=d22e34e2ce8709cb097465ebd52b5e9429e5fef3c5f6eeb8c8b281a556f18aae\n2026-12-06T08:24:07.8445346Z PARI isprime certified all 205000 prime residuals"
+    },
+    {
+      "job": 145951297749,
+      "name": "verify (615000)",
+      "exit": 0,
+      "stdout": "2026-12-06T08:26:39.6316220Z HEAD is now at a834169 A154258: screen 1,025,000 original large inputs and certify two exact least-index-28 witnesses; 0 sorry\n2026-12-06T08:26:44.6487806Z   libpari-gmp-tls9\n2026-12-06T08:26:44.6496653Z   libpari-gmp-tls9-dbgsym pari-gp2c\n2026-12-06T08:26:44.6687378Z   libpari-dev libpari-gmp-tls9\n2026-12-06T08:27:54.7579904Z {\"a\":\"3109993802059079597369987\",\"M\":\"5246726770511988169187010\",\"first\":615000,\"count\":205000,\"catalog\":1276,\"records\":[{\"index\":615000,\"n\":\"3226740073858674783129608519987\",\"s\":14,\"t\":26,\"p\":\"3226740073858674783114872259161\",\"trials\":54},{\"index\":615235,\"n\":\"3227973054649745100349367467337\",\"s\":16,\"t\":43,\"p\":\"3227973054649557182922457519381\",\"trials\":80},{\"index\":617430,\"n\":\"3239489619911018914380732954287\",\"s\":17,\"t\":52,\"p\":\"3239489618825232054217979502889\",\"trials\":99},{\"index\":619159,\"n\":\"3248561210497234141925257294577\",\"s\":19,\"t\":73,\"p\":\"2598093905447287609479879621947\",\"trials\":110},{\"index\":631601,\"n\":\"3313840984975944298726282072997\",\"s\":20,\"t\":31,\"p\":\"3313840984975944296913841845871\",\"trials\":122},{\"index\":632550,\"n\":\"3318820128681160175498840545487\",\"s\":22,\"t\":17,\"p\":\"3318820128681160175498837977367\",\"trials\":145}],\"tie\":{\"index\":636183,\"n\":\"3337881487038430228517496952817\",\"s\":22,\"t\":46,\"p\":\"3337881487035058187112397453697\",\"trials\":151},\"no_probable_witness\":[]}\n2026-12-06T08:27:55.1412416Z verified 205000 original input and index identities, first k=615000; sha256=880626f98b44cdecfa67243b602d5fe56f20a3ee306b0f645139e9ffacbae3ee\n2026-12-06T08:31:02.5324860Z PARI isprime certified all 205000 prime residuals"
+    },
+    {
+      "job": 145951298175,
+      "name": "verify (410000)",
+      "exit": 0,
+      "stdout": "2026-12-06T08:26:47.3819745Z HEAD is now at a834169 A154258: screen 1,025,000 original large inputs and certify two exact least-index-28 witnesses; 0 sorry\n2026-12-06T08:26:52.0783219Z   libpari-gmp-tls9\n2026-12-06T08:26:52.0791031Z   libpari-gmp-tls9-dbgsym pari-gp2c\n2026-12-06T08:26:52.1002325Z   libpari-dev libpari-gmp-tls9\n2026-12-06T08:27:51.1934122Z {\"a\":\"3109993802059079597369987\",\"M\":\"5246726770511988169187010\",\"first\":410000,\"count\":205000,\"catalog\":1258,\"records\":[{\"index\":410000,\"n\":\"2151161085903717208446271469987\",\"s\":8,\"t\":5,\"p\":\"2151161085903717208446271469941\",\"trials\":1},{\"index\":410002,\"n\":\"2151171579357258232422609844007\",\"s\":14,\"t\":14,\"p\":\"2151171579357258232422609701501\",\"trials\":51},{\"index\":410030,\"n\":\"2151318487706832568091347080287\",\"s\":16,\"t\":58,\"p\":\"2151318138086835637089835724659\",\"trials\":86},{\"index\":410230,\"n\":\"2152367833060934965725184482287\",\"s\":19,\"t\":17,\"p\":\"2152367833060934965725181927697\",\"trials\":104},{\"index\":415685,\"n\":\"2180988727594077861188099621837\",\"s\":20,\"t\":41,\"p\":\"2180988727594050444405006035191\",\"trials\":126},{\"index\":428985,\"n\":\"2250770193641887303838286854837\",\"s\":22,\"t\":10,\"p\":\"2250770193641887303838286834101\",\"trials\":142},{\"index\":486665,\"n\":\"2553401393765018781436993591637\",\"s\":28,\"t\":23,\"p\":\"2553401393765018781436172050177\",\"trials\":173}],\"tie\":{\"index\":460720,\"n\":\"2417275067704085248387436617187\",\"s\":22,\"t\":47,\"p\":\"2417275067695257129377414204147\",\"trials\":152},\"no_probable_witness\":[]}\n2026-12-06T08:27:51.4887254Z verified 205000 original input and index identities, first k=410000; sha256=9531579e2f5a0b6c0c82041297ec6cf3e5e1f39171da856ce9ac808c64a69b1c\n2026-12-06T08:30:17.7740293Z PARI isprime certified all 205000 prime residuals"
+    },
+    {
+      "job": 145951298176,
+      "name": "verify (820000)",
+      "exit": 0,
+      "stdout": "2026-12-06T08:39:41.9321010Z HEAD is now at a834169 A154258: screen 1,025,000 original large inputs and certify two exact least-index-28 witnesses; 0 sorry\n2026-12-06T08:39:47.5157013Z   libpari-gmp-tls9\n2026-12-06T08:39:47.5171031Z   libpari-gmp-tls9-dbgsym pari-gp2c\n2026-12-06T08:39:47.5398917Z   libpari-dev libpari-gmp-tls9\n2026-12-06T08:40:58.4519146Z {\"a\":\"3109993802059079597369987\",\"M\":\"5246726770511988169187010\",\"first\":820000,\"count\":205000,\"catalog\":1276,\"records\":[{\"index\":820000,\"n\":\"4302319061813632357812945569987\",\"s\":10,\"t\":20,\"p\":\"4302319061813632357812899804707\",\"trials\":19},{\"index\":820009,\"n\":\"4302366282354566965706468253077\",\"s\":11,\"t\":19,\"p\":\"4302366282354566965706450772227\",\"trials\":26},{\"index\":820017,\"n\":\"4302408256168731061611821749157\",\"s\":13,\"t\":38,\"p\":\"4302408256168729533726865976363\",\"trials\":39},{\"index\":820072,\"n\":\"4302696826141109220961127034707\",\"s\":14,\"t\":73,\"p\":\"3652229521091162688515749365881\",\"trials\":62},{\"index\":820130,\"n\":\"4303001136293798916274939881287\",\"s\":16,\"t\":17,\"p\":\"4303001136293798916274937329891\",\"trials\":69},{\"index\":820528,\"n\":\"4305089333548462687566276311267\",\"s\":20,\"t\":14,\"p\":\"4305089333548462687566276162373\",\"trials\":114},{\"index\":835525,\"n\":\"4383774494925830974139573900237\",\"s\":22,\"t\":50,\"p\":\"4383774494767416806169899431901\",\"trials\":153},{\"index\":924526,\"n\":\"4850738424228168433185386977247\",\"s\":23,\"t\":52,\"p\":\"4850738423142381573022633498789\",\"trials\":162},{\"index\":956578,\"n\":\"5018906510676618677984169021767\",\"s\":26,\"t\":20,\"p\":\"5018906510676618677984123135149\",\"trials\":164}],\"tie\":{\"index\":820359,\"n\":\"4304202636724246161565683706577\",\"s\":16,\"t\":31,\"p\":\"4304202636724246159753243485229\",\"trials\":75},\"no_probable_witness\":[]}\n2026-12-06T08:40:58.8273118Z verified 205000 original input and index identities, first k=820000; sha256=be11662eef35540c3fc505e7c03afc67a5ed4b831f459078eabe0b06d22c2d57\n2026-12-06T08:44:10.5333838Z PARI isprime certified all 205000 prime residuals"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "w47-large-original-odd-205000",
+      "id": 15979125337,
+      "bytes": 5732244,
+      "sha256": "sha256:668dcb48b9e6498deff2bdc254bdf3aba339c9689de6efad1f978fdf78289e1f"
+    },
+    {
+      "name": "w47-large-original-odd-0",
+      "id": 15978630272,
+      "bytes": 5656851,
+      "sha256": "sha256:be245acbf033b4c4efd0e76097e917d8fda56d7da6afad953056b64b8c85098c"
+    },
+    {
+      "name": "w47-large-original-odd-410000",
+      "id": 15978596928,
+      "bytes": 5745726,
+      "sha256": "sha256:c9399c7c3d02ca74949f1d09db35135f326e9013f676c56fcd46fa1b37794de3"
+    },
+    {
+      "name": "w47-large-original-odd-820000",
+      "id": 15978443343,
+      "bytes": 5749605,
+      "sha256": "sha256:5f26808217c8263450b82285dbc484e5113fd1a3f1e4d2d5ada09d98c1a8c7e4"
+    },
+    {
+      "name": "w47-large-original-odd-615000",
+      "id": 15978348934,
+      "bytes": 5745744,
+      "sha256": "sha256:6418981b290ddf7fcade0bf5f15411efbf4377f13b937f7e269ca1c0f9f37a57"
+    }
+  ]
+}
