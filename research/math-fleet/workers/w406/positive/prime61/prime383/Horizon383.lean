@@ -36,9 +36,12 @@ theorem lower_bound {z H e : ℕ} {cost : ℕ → ℚ} {rate : ℚ}
     · omega
     · exact composite (by decide +kernel)
     · exact (by decide : 8191 ∉ ({23,137,547} : Finset ℕ)) excluded
-  have powerMin : (2:ℚ)^2 ≤ 2^e := pow_le_pow_right₀ (by norm_num) he
-  have powerMax : (2:ℚ)^e ≤ 2^13 := pow_le_pow_right₀ (by norm_num) heMax
-  norm_num at powerMin powerMax
+  have powerMin : (4:ℚ) ≤ 2^e := calc
+    (4:ℚ) = 2^2 := by norm_num
+    _ ≤ 2^e := pow_le_pow_right₀ (by norm_num) he
+  have powerMax : (2:ℚ)^e ≤ 8192 := calc
+    (2:ℚ)^e ≤ 2^13 := pow_le_pow_right₀ (by norm_num) heMax
+    _ = 8192 := by norm_num
   have ePos : 0 < 3*((2:ℚ)^e-2) := by linarith only [powerMin]
   have exponentCharge : (8:ℚ)/24570 ≤ 8/(3*((2:ℚ)^e-2)) := by
     apply (le_div_iff₀ ePos).2
