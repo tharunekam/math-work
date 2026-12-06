@@ -58,7 +58,7 @@ theorem propagation_sound {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableR
     | high x y => exact highEdgeOK_impossible G p independent ok
     | ring x y path => exact noCycle (closed_sound p path ok)
   | cons first tail ih =>
-    obtain ⟨forced, rest⟩ := Bool.and_eq_true.mp ok
+    obtain ⟨forced, rest⟩ := Bool.and_eq_true_iff.mp ok
     have expanded := forced_named_placement G p first.first first.last floor ordinary atA atB near independent
       cap first.why (of_decide_eq_true forced) noCycle
     exact ih expanded rest

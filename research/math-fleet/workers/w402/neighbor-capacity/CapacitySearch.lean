@@ -86,7 +86,7 @@ theorem capacity_search_conclude {V : Type} [Fintype V] (G : SimpleGraph V) [Dec
   by_contra none
   apply guarded_row_sound G floor ordinary cap db _ total _ verified none root within ys ready
   intro i j k E zs state pass
-  rcases Bool.or_eq_true.mp pass with removed | pass
+  rcases Bool.or_eq_true_iff.mp pass with removed | pass
   · exact none (capacityGuard_sound G state floor ordinary atA atB near independent cap smaller program removed)
   · cases thing : advice i j with
     | full m c u v w z =>

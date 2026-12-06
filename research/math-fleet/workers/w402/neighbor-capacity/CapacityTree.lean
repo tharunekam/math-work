@@ -44,14 +44,14 @@ theorem capacity_tree_sound {V : Type} [Fintype V] (G : SimpleGraph V) [Decidabl
       exact propagation_sound G p floor ordinary atA atB near independent cap smaller [] leaf term
     | addEdge step child =>
       rw [capacityTreeOK,item] at ok
-      obtain ⟨needed,checked⟩ := Bool.and_eq_true.mp ok
+      obtain ⟨needed,checked⟩ := Bool.and_eq_true_iff.mp ok
       by_contra noCycle
       have extended := forced_named_placement G p step.first step.last floor ordinary atA atB near independent
         cap step.why (of_decide_eq_true needed) noCycle
       exact noCycle (ih (p := extended) (idx := child) checked)
     | chooseNeighbor x why child =>
       rw [capacityTreeOK,item] at ok
-      obtain ⟨few,checked⟩ := Bool.and_eq_true.mp ok
+      obtain ⟨few,checked⟩ := Bool.and_eq_true_iff.mp ok
       have every : ∀ y ∈ possibleNeighbors n E x why, ¬ (patternGraph n E).Adj x y →
           capacityTreeOK n bound db fuel (child y) ((x.val,y.val)::E) = true := of_decide_eq_true checked
       apply exhaust_named_neighbors G p x floor ordinary atA atB near independent cap why (of_decide_eq_true few)

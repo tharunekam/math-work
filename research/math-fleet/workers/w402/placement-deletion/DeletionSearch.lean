@@ -34,7 +34,7 @@ theorem deletion_search_conclude {V : Type} [Fintype V] (G : SimpleGraph V) [Dec
   by_contra none
   apply guarded_row_sound G floor ordinary cap db _ total _ verified none root within ys ready
   intro i j k E zs state pass
-  rcases Bool.or_eq_true.mp pass with removed | pass
+  rcases Bool.or_eq_true_iff.mp pass with removed | pass
   · let p : W402.Placement G a b zs k E :=
       ⟨state.size,state.distinct,state.pair,state.edges_hold⟩
     let code := deletions i j
