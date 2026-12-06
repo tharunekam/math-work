@@ -63,7 +63,7 @@ theorem positive_infinite (t : RankTree) : ∀ A : Set t.Point, t.Positive A →
 
 theorem positive_univ (t : RankTree) : t.Positive Set.univ := by
   induction t with
-  | leaf => exact Set.infinite_univ
+  | leaf => exact (Set.infinite_univ : (Set.univ : Set ℕ).Infinite)
   | node f ih =>
     apply (Set.infinite_univ : (Set.univ : Set ℕ).Infinite).mono
     exact fun n _ => ih n
