@@ -70,7 +70,7 @@
     {
       "module": "BallRealBounds",
       "source": "notes/vega-uniform/BallRealBounds.lean",
-      "sha256": "08ad8242fceb9054438208ff0ea76d87dca1f7a2d7995a58a6b6f19d8ec237d4",
+      "sha256": "4d022c4bbd6577b9a6014d56bf52a9049f44a3235bfd2c0274c847865524e044",
       "theorems": [
         "VegaFourBall.row_feasible",
         "VegaFourBall.row_mass",
@@ -101,6 +101,34 @@
       "theorems": [
         "VegaFourBall.original_uniform_ball"
       ]
+    },
+    {
+      "module": "SingleTransferKernel",
+      "source": "notes/vega-uniform/coordinate-transfers/SingleTransferKernel.lean",
+      "sha256": "6947be4064646644ca66af7e0048c5e9234a43b8fc45346a2d5a570d22bd6f32",
+      "theorems": [
+        "VegaSingleTransfer.all_transfers"
+      ]
+    },
+    {
+      "module": "TubeInterpolation",
+      "source": "uniform/cycle-tubes/TubeInterpolation.lean",
+      "sha256": "b69905f6bb20312d32b7949be7b76f75a6cd315b9a5fcc8c5f8d16d302976870",
+      "theorems": [
+        "VegaTube.mix_energy",
+        "VegaTube.sparse_half_in_tube",
+        "VegaTube.mix_subsegment",
+        "VegaTube.bernstein_quadratic_subsegment"
+      ]
+    },
+    {
+      "module": "SingleTransferReal",
+      "source": "notes/vega-uniform/coordinate-transfers/SingleTransferReal.lean",
+      "sha256": "c41cd73a5968c248493145e85fad7ad13ff4df0ec77584a280c6c718576571c2",
+      "theorems": [
+        "VegaSingleTransfer.original_elementary_half",
+        "VegaSingleTransfer.original_elementary_tube"
+      ]
     }
   ],
   "native_inputs": [
@@ -129,6 +157,32 @@
         "TransferPolytope",
         "BallTransport"
       ]
+    },
+    {
+      "run": 47548861831,
+      "head": "6fb7b80d09b27c856d66d95b8a9e56ec60416a20",
+      "workflow": ".github/workflows/w113-elementary-transfer-rays.yml",
+      "conclusion": "failure",
+      "artifact": 15951571150,
+      "bytes": 91785,
+      "sha256": "67e30062b757b201da446299bc2239c5626a4d3e48cd665b9538090aef0fd9d1",
+      "name": "w113-elementary-transfer-rays-6fb7b80d09b27c856d66d95b8a9e56ec60416a20",
+      "reuse": [
+        "SingleTransferKernel"
+      ]
+    },
+    {
+      "run": 47553974196,
+      "head": "c2922224e754bd73df169ef4f448fc157c1af2c7",
+      "workflow": ".github/workflows/w113-original-cycle-tubes.yml",
+      "conclusion": "failure",
+      "artifact": 15956450070,
+      "bytes": 2107792,
+      "sha256": "0ccafb70a157cc69b6532f4fce45fc078ede5da1c46330a3cdc001b0e785d8a5",
+      "name": "w113-original-cycle-tubes-c2922224e754bd73df169ef4f448fc157c1af2c7",
+      "reuse": [
+        "TubeInterpolation"
+      ]
     }
   ],
   "original_diagnostics_readback": {
@@ -138,5 +192,12 @@
       "BallRealBounds.lean:43:13",
       "BilinearTransfer.lean:27:69"
     ]
+  },
+  "elementary_diagnostic": {
+    "run": 47566161746,
+    "head": "598218591899a76177d27b1cea7ce396035fabd7",
+    "artifact": 15963633773,
+    "sha256": "94e32586d1ef610f7ced6c1bab766c42fdc4d207bfa7c3138d55163e01d6f9ce",
+    "root": "BallRealBounds.lean:49:6: dependent Bool generalization is not type correct; case split on the equality proposition instead."
   }
 }
