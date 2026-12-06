@@ -60,7 +60,7 @@ jobs:
                   m=re.search(r"depends on axioms: \[([^\]]*)\]$",line)
                   assert m and set(m.group(1).split(", "))<=allowed,line
                   seen.append(line)
-          assert len(seen)==6,seen
+          assert len(seen)==8,seen
           assert json.loads((p/"audit.stdout").read_text())==json.loads((root/"audit-receipt.json").read_text())
           print("Exact audit receipt matches.")
           PY
