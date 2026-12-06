@@ -1,0 +1,45 @@
+name: W843 canonical modulo-seven alignment for cutoff 139
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-seven139.yml'
+      - 'research/math-fleet/workers/w843/finite139/export-seven.mjs'
+      - 'research/math-fleet/workers/w843/finite139/alignment-seven.json'
+      - 'research/math-fleet/workers/w843/finite139/seven-source-sha256.json'
+      - 'research/math-fleet/workers/w843/finite139/verify-seven.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 75
+    steps:
+      - shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/finite-next
+            research/math-fleet/workers/w843/finite139
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+      - name: Check all 87 pullbacks and the complete 105-to-18 obstruction theorem
+        shell: pwsh
+        run: |
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/finite139/verify-seven.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-seven139-${{ github.sha }}
+          path: transport-results/
+          if-no-files-found: warn
