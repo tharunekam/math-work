@@ -1,12 +1,12 @@
 # Eight balanced cuts near the minimum-density weights
 
-For the original 16-vertex Vega graph, every probability vector at total variation distance at most $1/12$ from
+For the original 16-vertex Vega graph, every probability vector at total variation distance at most $3/35$ from
 
 $$p=(2,3,2,2,3,2,3,3,0,0,1,0,0,1,4,4)/30$$
 
 has complementary halves with combined ordered edge energy strictly below $2/25$. This holds for all nonnegative normalized capacities in the stated ball. With the registered strict independent-set condition it gives
 
-$$Q(w)>37/150+1/15552$$
+$Q(w)>37/150+1/14700$
 
 for every weight satisfying the registered strict paired-energy premise. The second inequality also uses the $1/27$ stability inequality. The vertex order, graph, ordered edge convention and extremal rounding follow the original W160 Vega16 work. [Stability proof](STABILITY-27.md)
 
@@ -50,6 +50,14 @@ $$dL+d^2B=(1-s)^2\cdot0+2s(1-s)(d_0L/2)+s^2(d_0L+d_0^2B).$$
 
 All three values in this convex combination are strictly below $19/450$, since $d_0L/2\le1/48$. Consequently one cut has combined energy below $34/900+19/450=2/25$. At $D=0$ an original cut suffices. The original W160 two-coordinate rounding reaches an admissible filled set plus a pivot with no higher paired energy.
 
-A weight satisfying the strict registered pair condition must have $D>1/12$. Cauchy–Schwarz on 16 coordinates gives $D\le2\|w-p\|_2$. The sharp density certificate gives $Q(w)\ge37/150+\|w-p\|_2^2/27$. Combining the two proves the stated strict density bound.
+## The sharper radius from the same four draws
+
+For each compatible quadruple record $(H,L')$, the sum of its six $H_{ab}$ values and the sum of its four $L_a$ values. Across the same enumeration the upper-right undominated pairs are
+
+$$(40,192),(36,256),(32,312),(24,360),(20,408),(16,424),(12,448),(8,456),(4,464),(-8,480).$$
+
+At any fixed $d\ge0$ the expected value of $dL'/960+d^2H/48$ under four independent draws is $dL+d^2 B$. At $d_1=3/35$ the maximum of this expression on the ten profiles is attained at $(4,464)$ and is $29/700+3/4900$. Its slack below $19/450$ is $2/11025$. The same interpolation argument applies on $[0,d_1]$ because $d_1L/2\le3/140<19/450$. Thus every target at TV distance at most $3/35$ admits a complementary pair with combined cost strictly below $2/25$.
+
+A weight satisfying the strict registered pair condition must have $D>3/35$. Cauchy–Schwarz on 16 coordinates gives $D\le2\|w-p\|_2$. The sharp density certificate gives $Q(w)\ge37/150+\|w-p\|_2^2/27$. Combining the two proves the stated strict density bound, since $(3/35)^2/108=1/14700$.
 
 Run the accompanying Node.js checker to recompute the eight full cut energies, the entire pair coefficient table, and the minimum four-arc score from the original adjacency rule. An independent computation derived the coefficients by first and second differences of ordered energy, counted all 22,213,710 allowed quadruples, and obtained the same minimum, attained 32 times. The transport argument and integer calculations have been independently reviewed. Lean verification of this strengthened radius remains open. [Exact checker](check-eight-cuts.mjs)

@@ -39,7 +39,8 @@ function verifyEight() {
     M[a][b]=1216-5*(L+K)-25*H;
     compatibleOrdered++;
   }
-  let compatibleFour=0, minimum=Infinity, witness=[];
+  const bestForH=new Map();
+  let compatibleFour=0, minimum=Infinity, minimizers=0, witness=[];
   for(let a=0;a<n;a++) for(let b=0;b<=a;b++){
     if(M[a][b]===forbidden) continue;
     for(let c=0;c<=b;c++){
@@ -49,14 +50,26 @@ function verifyEight() {
         if(M[a][d]===forbidden||M[b][d]===forbidden||M[c][d]===forbidden) continue;
         const score=partial+M[a][d]+M[b][d]+M[c][d];
         compatibleFour++;
-        if(score<minimum){ minimum=score; witness=[a,b,c,d].map(s=>[arcs[s].i,arcs[s].j]); }
+        const L=arcs[a].L+arcs[b].L+arcs[c].L+arcs[d].L;
+        const H=(6*1216-15*L-score)/25;
+        if(!Number.isInteger(H))throw Error("exact four-profile");
+        if(L>(bestForH.get(H)??-Infinity))bestForH.set(H,L);
+        if(score===minimum)minimizers++;
+        if(score<minimum){ minimum=score; minimizers=1; witness=[a,b,c,d].map(s=>[arcs[s].i,arcs[s].j]); }
       }
     }
   }
   if(compatibleOrdered!==28572 || minimum!==236 || Math.max(...arcs.map(a=>a.L))!==120)throw Error("four-arc bounds");
+  const frontier=[];
+  for(const [H,L] of [...bestForH].sort((a,b)=>b[0]-a[0]))
+    if(!frontier.length || L>frontier.at(-1)[1])frontier.push([H,L]);
+  // At radius 3/35 the increase is 3L/(35*960)+9H/(35*35*48).
+  // The common denominator 3528000 yields scores 315L+540H.
+  const cap=Math.max(...frontier.map(([H,L])=>315*L+540*H));
+  if(cap!==148320 || minimizers!==32 || (3528000*19/450-cap)!==640)throw Error("exact envelope");
   return {source_cuts:cuts.length,source_ordered_pair_ticks:34,normalizing_ticks:30,arcs:n,
     compatible_ordered_pairs:compatibleOrdered,pair_table:[...buckets].sort((a,b)=>a[0]-b[0]),
     compatible_four_multisets:compatibleFour,minimum_four_score:minimum,minimizing_arcs:witness,
-    transport_radius:"1/12",registered_density_gap:"1/15552"};
+    number_of_minimizers:minimizers,pareto_H_L:frontier,transport_radius:"3/35",registered_density_gap:"1/14700"};
 }
 console.log(JSON.stringify(verifyEight(),null,2));
