@@ -1,0 +1,46 @@
+{
+  "deletion": {
+    "run": 47645498618,
+    "job": 146069369930,
+    "diagnostic": "ValueError: invalid graph source EdgeMinimal",
+    "archive": [
+      {
+        "id": 15991986866,
+        "name": "w402-tight-reduction-47645498618",
+        "run": 47645498618,
+        "worker": "8eae01de070b63aa458682a99f1ccce854fcb6f8",
+        "bytes": 671,
+        "sha256": "sha256:6ee8ade0e0f8d02c1ae97d18a11ecccd8da4660b3b6f7f7176ade7f18519b7cf"
+      }
+    ],
+    "corrected": [
+      {
+        "module": "EdgeMinimal",
+        "old": "ee46c7a597997bf257a8e9baad51f8b29042eb9e68228d5c628e47a44026deef",
+        "sha256": "03c0d32cc9fc33a861c7e72a68372bea07681ff37e4a71e6e13375fbbc975bc5"
+      },
+      {
+        "module": "CertifiedDeletion",
+        "old": "846b4ac7ddfaca042220d6f031055293dbbb188680851ef008c577ed3260b525",
+        "sha256": "1affa2799460146104f7b0acf90e3f22ef2e7fb7eca4b6df2d5a197065490b09"
+      }
+    ]
+  },
+  "native_darwin": {
+    "run": 47645498653,
+    "job": 146069372797,
+    "archive": [
+      {
+        "id": 15991748348,
+        "name": "w402-self-contained-stock-darwin-47645498653",
+        "run": 47645498653,
+        "worker": "8eae01de070b63aa458682a99f1ccce854fcb6f8",
+        "bytes": 852600,
+        "sha256": "sha256:1c422802a4b2820b7f1f44be7d9482f4f565803174ac0ceaa729bffee7ffd8e5"
+      }
+    ],
+    "diagnostic": "lint: unknown reduction target Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1",
+    "cause": "The official linter resolves prior reductions from the invocation directory. The runner invoked it one level above the canonical checkout.",
+    "repair": "Run the unchanged checker with the canonical repository as its working directory. Both the original source-digest and mathlib-revision checks stay in place."
+  }
+}

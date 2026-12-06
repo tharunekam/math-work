@@ -32,10 +32,14 @@ while IFS= read -r file; do
 import json
 import sys
 print(json.dumps({"arguments": ["bash", *sys.argv[1:4]], "OMA_FC": sys.argv[4],
+                  "working_directory": str(__import__("pathlib").Path(sys.argv[1]).parent.parent),
                   "platform": "native Darwin aarch64", "inner_checker": "canonical tools/check.sh"}, indent=2))
 PY
   rc=0
-  OMA_FC="$PWD/formal" timeout -k 20 6800 bash "$PWD/canonical/tools/check.sh" "$file" "$verdict" >"$log" 2>&1 || rc=$?
+  (
+    cd canonical
+    OMA_FC="$PWD/../formal" timeout -k 20 6800 bash tools/check.sh "$file" "$verdict"
+  ) >"$log" 2>&1 || rc=$?
   cat "$log"
   printf '%s\n' "$rc" > "result/$tag-checker.exit"
   if test -f "$verdict"; then cat "$verdict"; fi
