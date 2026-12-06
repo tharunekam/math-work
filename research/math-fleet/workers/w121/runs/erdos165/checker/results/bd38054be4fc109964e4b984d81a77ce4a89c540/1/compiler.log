@@ -1,0 +1,17 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (827ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (872ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (867ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.2s)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyPortCompression.olean RamseyPortCompression.lean
+RamseyPortCompression.lean:109:37: error: unexpected token ')'; expected term
+'Erdos165.PortCompression.graft_triangleFree' does not depend on any axioms
+'Erdos165.PortCompression.compatible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.PortCompression.exact_port_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.PortCompression.overshoot_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.PortCompression.path_pair_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+RamseyPortCompression.lean:119:14: error(lean.unknownIdentifier): Unknown constant `Erdos165.PortCompression.recovered_port_budget`
+Command '['lake', 'env', 'lean', '-o', '.lake/build/lib/lean/RamseyPortCompression.olean', 'RamseyPortCompression.lean']' returned non-zero exit status 1.

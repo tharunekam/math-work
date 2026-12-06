@@ -1,0 +1,41 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "bd38054be4fc109964e4b984d81a77ce4a89c540",
+  "source_commit": "29f76bf9efaaa75782acdb35254c257f9f639c00",
+  "run_id": "47669118618",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyPortCompression",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/PortCompression.lean",
+      "sha256": "f2dfc3a5994289f372d445ce87dd7a10158c090fe6da2117d319304843ec90d3",
+      "bytes": 4728
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyPortCompression.olean",
+        "RamseyPortCompression.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 1,
+  "compiler_log_sha256": "3ec889d5ab14a485bea918a24068b2869325d98a30e3732eae70e1990eec578a"
+}
