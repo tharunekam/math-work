@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T11:10:19Z",
+  "updated_at": "2026-12-06T11:15:25.598Z",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -211,7 +211,20 @@
       "proofs/global-permanent-mean-square-restriction.md"
     ],
     "inequality": "per(A_f)/per(D) ≥ 20^(−20/19) exp(3Σ(f(d)−d)²/(64n²)) for n ≥ 8",
-    "verification": "paper proofs; general minimum remains unresolved"
+    "verification": "paper proofs; general minimum remains unresolved",
+    "natural_radial_majorant": {
+      "thresholds": [
+        {
+          "n": 700,
+          "ratio_upper": "1.29"
+        },
+        {
+          "n": 1000,
+          "ratio_upper": "1.27"
+        }
+      ],
+      "source": "research-notes/asymptotic/natural-profile/natural-radial-strata.md"
+    }
   },
   "lean": {
     "request": "lean/request.json",
@@ -502,6 +515,8 @@
       20
     ],
     "discovery_shards_archived": [
+      6,
+      7,
       8,
       9,
       10,
@@ -527,5 +542,10 @@
     "rational_checker": "proofs/adjacent-exchanges/scaled-1000.js",
     "receipt": "proofs/adjacent-exchanges/scaled-1000.json",
     "official_root_verdict": null
+  },
+  "analytic_permutation_families": {
+    "proportional_displacement": "research-notes/asymptotic/natural-profile/proportional-displacement.md",
+    "independent_adjacent_swaps_minimum_order": 1000,
+    "arbitrary_transposition_minimum_order": 1150
   }
 }
