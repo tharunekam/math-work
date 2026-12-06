@@ -184,7 +184,7 @@ function stack(g){
 const result={cubeGraphs,smallRowChecks,smallPriceChecks,smallGaps,examples:examples.map(g=>g.report),
   stacks:examples.filter(g=>g.n>=8).map(stack)};
 
-function saturatedExample(r,h,t,sharp=false){
+function saturatedExample(r,h,t,sharp=false,fill=false){
   const s=2**r-2,T=s+h,d=T+1+t,L=2**d,m=d+1,N=2**m,n=m+1,nAll=n+2;
   const route=(1<<h)-1,b=(1<<r)-1,part=new Uint8Array(L),synd=new Uint8Array(L);
   for(let z=0;z<L;z++){
@@ -287,6 +287,44 @@ function saturatedExample(r,h,t,sharp=false){
     edges(dim,(x,i)=>{if(!get(x,i)){assert(detour(x,i),"saturation certificate");locked++;}});
     return {get,added,locked};
   }
+  if(fill){
+    const j=bt+2,edge=1<<j,num=1<<nAll,mask=(1<<nAll)-1;
+    const extra=new Uint8Array(num);
+    const fillRead=(x,k)=>k===j && extra[x&~edge]?1:read(x,k);
+    let filled=0;
+    edges(nAll,(x,k,y)=>{
+      if(k!==j||(x&1)||part[(x&((1<<n)-1))>>2]||part[(y&((1<<n)-1))>>2]||read(x,j))return;
+      for(let q=0;q<nAll;q++)if(q!==j&&fillRead(x,q)&&fillRead(y,q)&&fillRead(x^(1<<q),j))return;
+      extra[x]=1;filled++;
+    });
+    const whole=saturate(nAll,fillRead);
+    const hr=rowData(nAll,0,whole.get),jr=rowData(nAll,j,whole.get);
+    const swap=x=>((x&1)===((x>>j)&1))?x:x^(edge|1);
+    function folded(x,k){
+      const u=x&mask;
+      if(k===nAll)return parity(u);
+      return !(x>>nAll)?whole.get(u,k):whole.get(swap(u),k===0?j:k===j?0:k);
+    }
+    const done=saturate(nAll+1,folded,true),stats=graphStats(nAll+1,done.get);
+    function choices(k,partner){
+      const d0=rowData(nAll+1,k,done.get),N0=d0.N,paxis=partner-(partner>k);
+      const insert=u=>u%2**k+Math.floor(u/2**k)*2**(k+1);
+      let target=0;const zz=d0.Z.filter(([u,v])=>{
+        const was=done.get(insert(u),k)||done.get(insert(v),k);
+        if((u^v)===(1<<paxis)&&!was)target++;
+        return was||(u^v)===(1<<paxis);
+      });
+      const covered=N0-minimumCut(N0,d0.K.map(([u,v])=>[u,v,N0+1]).concat(zz.map(([u,v])=>[v,u,N0+1])));
+      assert(target===2&&covered>=N0/2,"two specified empty squares, parity feasible");
+      return {rowSize:d0.retained,free:d0.best(0),withTargets:covered,loss:d0.retained-covered,target};
+    }
+    const c0=choices(0,j),c1=choices(j,0);
+    assert(hr.vacancies===1&&hr.best(0)===hr.retained,"filling leaves marked optimum");
+    const hardLoss=hr.retained-hr.best(hr.N+1);
+    for(const c of [c0,c1])assert(c.loss>=hardLoss-(3*hr.N/2-hr.retained-jr.retained),"compensation bound in other slice");
+    return {n:nAll+1,partner:j,filled,hard:hr.retained,medium:jr.retained,hardLoss,sourceLocked:whole.locked,
+      foldedLocked:done.locked,after:stats,first:c0,second:c1};
+  }
   const initial=graphStats(nAll,read),first=rowData(nAll,0,read);
   assert(first.vacancies===1&&first.best(0)===first.retained,"one original vacancy and maximum");
   const sat=saturate(nAll,read),after=graphStats(nAll,sat.get),second=rowData(nAll,0,sat.get);
@@ -319,4 +357,5 @@ function saturatedExample(r,h,t,sharp=false){
 
 result.saturated=[[2,4,0],[2,4,2],[3,4,0]].map(a=>saturatedExample(...a));
 result.saturatedSharp=[[2,4,0],[2,4,2],[3,4,0]].map(a=>saturatedExample(...a,true));
+result.twoTargets=[[2,4,0],[2,4,2],[3,4,0]].map(a=>saturatedExample(...a,true,true));
 console.log(JSON.stringify(result,null,2));
