@@ -54,11 +54,14 @@ const [Q,R]=pdiv(f.n,f.d);if(!R.length)return {polynomial:Q.map(fmt)};const lcm=
 function symbolicWords(d,R,start=0,end=100000){const g=symbolicFiber(d),P=g.mark([0]),A=g.mark(d.marks[0]),B=g.mark(d.marks[1]),hs=g.half(g.plus(P,d.name==='Sadowski'?B:A)),H=hs[d.name==='Sadowski'?3:0],G=[H,A,B],mult=G.map(z=>{let l=[null];for(let i=1;i<=R;i++)l.push(g.plus(l.at(-1),z));return l;});const out=[];let count=0;for(let a=-R;a<=R;a++)for(let b=-R;b<=R;b++)for(let c=-R;c<=R;c++){const v=[a,b,c];if(Math.abs(a)+Math.abs(b)+Math.abs(c)>R||!(v.find(z=>z)>0))continue;const ix=count++;if(ix<start||ix>=end)continue;let p=null;for(let j=0;j<3;j++)if(v[j]){const q=mult[j][Math.abs(v[j])];p=g.plus(p,v[j]<0?[q[0],negF(q[1])]:q);}if(!p)continue;for(let t=-1;t<3;t++){const x=g.tx(p,t);if(!x)continue;const r=integralSpecializations(x);out.push({v,t,deg:[x.n.length-1,x.d.length-1],...r});}}return {name:d.name,radius:R,count,out};}
 
 import fs from "node:fs";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+export {rat, add, sub, mul, div, zero, one, fmt, sqrtRat, pdiv, minus, symbolicFiber, subF, negF};
 const receipt = JSON.parse(fs.readFileSync(new URL("./regular-group-receipt.json", import.meta.url), "utf8"));
 const mode = process.argv[2] || "fifth";
 const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
 function check(ok, label) { if (!ok) throw Error(label); }
-for (const curve of receipt.families) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) for (const curve of receipt.families) {
   if (mode === "fifth") {
     if (curve.name !== "Andrasek") continue;
     const E = symbolicFiber(curve);
@@ -74,8 +77,8 @@ for (const curve of receipt.families) {
     const result = integralSpecializations(x);
     check(result.upper === 44 && same(result.hits, [[3, "4870844"]]), "all-k integrality");
     console.log(curve.name, JSON.stringify(result));
-  } else if (mode === "four") {
-    const z = symbolicWords(curve, 4);
+  } else if (mode === "four" || mode === "five") {
+    const z = symbolicWords(curve, mode === "four" ? 4 : 5);
     const got = {
       name: z.name,
       vectors: z.count,
@@ -85,7 +88,13 @@ for (const curve of receipt.families) {
       maxThreshold: Math.max(...z.out.map(s => s.upper || 0)),
       hits: z.out.flatMap(s => s.hits || [])
     };
-    check(same(got, receipt.radiusFour.find(s => s.name === curve.name)), "radius four");
+    const rows = mode === "four" ? receipt.radiusFour : receipt.radiusFive;
+    check(same(got, rows.find(s => s.name === curve.name)), "all-parameter vector enumeration");
+    if (mode === "five") {
+      const hits = z.out.filter(t => t.hits?.length).map(t => [t.v,t.t,t.hits]);
+      const expected = curve.name === "Sadowski" ? [] : [[[2,-1,2],2,[[3,"4870844"]]]];
+      check(same(hits, expected), "exceptional vector");
+    }
     console.log(JSON.stringify(got));
   } else if (mode === "finite" || mode === "origins") {
     const original = mode === "finite";
@@ -103,7 +112,12 @@ for (const curve of receipt.families) {
       check(z.sources === prior.sources && z.points === prior.points && z.possible === prior.origins, "origin counts");
     }
     console.log(JSON.stringify(z));
+  } else if (mode === "rational") {
+    const z = rationalPublishedCharts(curve, 160, 24, 6, 2, 24);
+    const got = {name: z.name, sources: z.sources, points: z.points, possible: z.possible, max: z.max, good: z.good};
+    check(same(got, receipt.rationalOrigins.find(t => t.name === curve.name)), "rational-parameter origins");
+    console.log(JSON.stringify(got));
   } else {
-    throw Error("Choose fifth, four, finite, or origins");
+    throw Error("Choose fifth, four, five, finite, origins, or rational");
   }
 }
