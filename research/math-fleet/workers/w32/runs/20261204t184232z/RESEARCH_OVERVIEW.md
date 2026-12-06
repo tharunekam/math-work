@@ -395,3 +395,7 @@ The anchored shell equivalence, translation lemma and finite witness are staged 
 ## Generation 24: all-real-pole collision energy and positive finite search
 
 [Proof and reproducible experiment](research/continuations/lts-w32-20261206t005522z/APOLLONIUS-ENERGY.md) identifies the total equal-distance pair count at both colors' pins with weighted Apollonius-circle incidence. The exact all-real maximum follows from single-curve weights, infinity, and rational or quadratic intersection points. Twelve scopes, 403760 curve pairs, separately written center-projection arithmetic reproduces all maxima. Nine separated-prime masks have maximum 3, hence K>=n for every Möbius transform. Exact positive search over 21120 rational poles (1248364 ordered cross pairs) improves 7 scopes but no grid reference; all winning complete spectra recounted. Five elementary standalone Lean lemmas remain uncompiled; 450-declaration checker 47562996794 remains queued, clean 442 baseline authoritative. No full root proof or submission.
+
+## Clean 450-declaration receipt
+
+[Run 47562996794](checks/run-47562996794/README.md) completed success, 450 audited research declarations, zero Lean errors or warnings. Not a root checker verdict.
