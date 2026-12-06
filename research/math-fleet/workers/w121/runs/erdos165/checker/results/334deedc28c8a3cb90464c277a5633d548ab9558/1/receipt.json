@@ -1,0 +1,68 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "334deedc28c8a3cb90464c277a5633d548ab9558",
+  "source_commit": "ce48078b1fa01bb9f6acdacd1a67aedca047c618",
+  "run_id": "47662648345",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyWeightedQuotientCompression",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/WeightedQuotientCompression.lean",
+      "sha256": "d2cb9f0536001cb24fd549f91f7722d86db2fdd7cbbc02fdf275b77152819fb4",
+      "bytes": 2545,
+      "axiom_audit": {
+        "Erdos165.WeightedQuotientCompression.cap_iff_loss": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.WeightedQuotientCompression.single_fiber_cap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.WeightedQuotientCompression.positive_support": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.WeightedQuotientCompression.indicator_meets_unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.WeightedQuotientCompression.indicator_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyWeightedQuotientCompression.olean",
+        "RamseyWeightedQuotientCompression.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 0,
+  "compiler_log_sha256": "d654833b60eb060d35d6692fb35a9b06d8efa3a8b374c1002b47ef9b7fac476e"
+}
