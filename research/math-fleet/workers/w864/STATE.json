@@ -9,7 +9,7 @@
   "phase": "research",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-06T20:46:17.597Z",
+  "updated_at": "2026-12-06T20:52:57.648Z",
   "statement": "∃ k : ℕ, 0 < k ∧ ¬ (k ^ 4 + 1).Prime ∧ 3 ^ (k ^ 4) ≡ 1 [MOD k ^ 4 + 1]",
   "scope": "Resolve the full existence assertion (or its exact negation) for a composite k⁴+1 that is a base-3 Fermat pseudoprime.",
   "next_action": "Extend certified inverse orders and the odd-multiplier reduction; original unrestricted k remains open.",
@@ -76,7 +76,13 @@
       "universe_count": 0
     },
     "status": "submitted for independent Lean verification",
-    "root_verdict": null
+    "root_verdict": null,
+    "common_divisor_cube": {
+      "status": "standalone_lemma_checked",
+      "run": 47673154464,
+      "receipt": "lean/receipts/47673154464/receipt.json",
+      "root_verdict": null
+    }
   },
   "structured": {
     "receipt": "arithmetic/structured/README.md",
@@ -293,7 +299,23 @@
       11
     ],
     "status": "native_requested",
-    "original_verdict": null
+    "original_verdict": null,
+    "native_repair": {
+      "prior": 47668827373,
+      "status": "resubmitted",
+      "binary_steps": 14,
+      "residue_61681": 42288,
+      "request": {
+        "mode": "lemma",
+        "target": "mse-3336724",
+        "source": "DyadicExponentObstructions.lean",
+        "sha256": "fe3f193d4dbd63c64bbca36d79496bd4dd30e3ddf4474cc68105cc0afec1e778",
+        "goal": "DyadicExponentObstructionsExpected.lean",
+        "goal_sha256": "ff5c5488049dbdfa43477cf6fe7a7d2152362014618046cad47735b57feb2553",
+        "declaration": "MathFleet.W864.three_dyadic_exponent_obstructions",
+        "universe_count": 0
+      }
+    }
   },
   "perfect_power_orders": {
     "proof": "research/perfect-power-orders/powers-of-two.md",
