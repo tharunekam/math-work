@@ -63,7 +63,7 @@ export function repeatRange(width, suffixes, low, high, maxCycles, diagram) {
   return records;
 }
 
-export function recurrentGraph(width, gaps, diagram) {
+export function phaseComponents(width, gaps, diagram) {
   const period = gaps.reduce((sum, gap) => sum + gap, gaps.length);
   const word = gapDriver(gaps);
   const size = 2 ** width;
@@ -147,6 +147,11 @@ export function recurrentGraph(width, gaps, diagram) {
       sizes.push(count);
     }
   }
+  return {period, word, phases, vertices, offsets, edges, sizes, component};
+}
+
+export function recurrentGraph(width, gaps, diagram) {
+  const {period, word, phases, vertices, offsets, edges, sizes, component} = phaseComponents(width, gaps, diagram);
   // The proof needs a decreasing rank and fixed labels on rank-preserving
   // edges, not a particular SCC algorithm. Validate those two properties
   // directly on every stored physical transition.

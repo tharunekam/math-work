@@ -3,9 +3,13 @@ export function productRecords(diagram, width, transitions) {
   const layers = Array.from({length: width}, () => []);
   const indices = Array.from({length: width}, () => new Map());
   const roots = [];
+  const nodeCount = diagram.nodes();
+  if (!Number.isSafeInteger(4 * nodeCount * nodeCount)) {
+    throw new RangeError('Product node pairs exceed the exact integer range');
+  }
   function visit(depth, src, dst, left, current) {
     if (src === 0) return 0;
-    const key = [src, dst, left, current].join(',');
+    const key = 4 * (src * nodeCount + dst) + 2 * left + current;
     if (indices[depth].has(key)) return indices[depth].get(key);
     const links = [];
     for (const right of [0, 1]) {
