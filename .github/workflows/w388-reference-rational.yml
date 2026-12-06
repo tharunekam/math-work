@@ -1,4 +1,4 @@
-name: W388 kernel proof of the reference exponent exceeding 157 per thousand
+name: W388 kernel proof of the reference exponent exceeding 15744 per hundred thousand
 on:
   push:
     branches: [verification/w388-wheel-residue-gaps-20261205]
@@ -58,7 +58,9 @@ jobs:
               values = set(ax.split(', '))
               assert values <= {'propext', 'Classical.choice', 'Quot.sound'}
               proofs[name] = sorted(values)
-          assert set(proofs) == {'W388ReferenceRational.exp_gamma_upper', 'W388ReferenceRational.reference_lower'}
+          assert set(proofs) == {'W388ReferenceRational.exp_gamma_upper', 'W388ReferenceRational.reference_lower',
+              'W388ReferenceRational.gamma_le_midpoint', 'W388ReferenceRational.exp_gamma_upper_midpoint',
+              'W388ReferenceRational.reference_lower_midpoint'}
           Path('../result/accepted.json').write_text(json.dumps(proofs, indent=2)+'\n')
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
