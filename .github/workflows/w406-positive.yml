@@ -753,14 +753,14 @@ jobs:
   bounded_compact:
     permissions:
       contents: write
-    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[compact]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    if: contains(github.event.head_commit.message, '[bounded]') && (contains(github.event.head_commit.message, '[compact]') || contains(github.event.head_commit.message, '[compact-cuts]')) && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     concurrency:
       group: math-fleet-w406-bounded-compact
       cancel-in-progress: true
-    runs-on: ubuntu-26.04
+    runs-on: ${{ contains(github.event.head_commit.message, '[compact-cuts]') && 'ubuntu-22.04' || 'ubuntu-26.04' }}
     timeout-minutes: 90
     env:
-      MODE: compact
+      MODE: ${{ contains(github.event.head_commit.message, '[compact-cuts]') && 'compact-cuts' || 'compact' }}
       BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -802,6 +802,14 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w406/positive/
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the bounded prime-61 partition from its verified source commit
+        if: env.MODE == 'compact-cuts'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: cohort-source
+          ref: a7633a2269997fb1ff9652b8ab34e186732f0b13
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w406/positive/compact-release/cohorts
       - name: Read the unchanged complete candidate from its original commit
         if: env.MODE == 'compact' || env.MODE == 'prime61-h1' || env.MODE == 'prime61-h3'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

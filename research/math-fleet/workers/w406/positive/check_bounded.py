@@ -41,6 +41,8 @@ def write_json(path, value):
 
 
 def selected_sources(workspace, mode):
+    if mode == "compact-cuts":
+        return [(workspace / "cohort-source", "compact-release/cohorts", "proofs/" + ROOT_ID + ".lean")]
     if mode == "compact":
         return [(workspace / "candidate", "compact-release", "proofs/" + ROOT_ID + ".lean")]
     if mode == "finite47":
@@ -64,7 +66,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "finite47", "prime61", *ARM_BLOBS}:
+    if mode not in {"compact", "compact-cuts", "finite47", "prime61", *ARM_BLOBS}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -84,7 +86,7 @@ def stage(workspace):
         raise ValueError("wrong canonical prerequisite inventory")
     write_json(results / "ancestor-blobs.json", ancestors)
     boundary_plan = workspace / "work" / SOURCE_ROOT / "integration/final-assembly-input.json"
-    if mode == "compact" and boundary_plan.is_file():
+    if mode in {"compact", "compact-cuts"} and boundary_plan.is_file():
         data = boundary_plan.read_bytes()
         verified = json.loads(data)
         write_json(results / "registered-boundary-context.json", {
@@ -102,7 +104,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode not in {"compact", "finite47"}:
+    if mode not in {"compact", "compact-cuts", "finite47"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
         receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
@@ -134,6 +136,12 @@ def stage(workspace):
                 COMPACT_REVISION, COMPACT_BLOB, COMPACT_SHA256, 522161
             ):
                 raise ValueError("the original complete candidate bytes differ")
+        if mode == "compact-cuts":
+            if (revision, blob, digest, len(data)) != (
+                "a7633a2269997fb1ff9652b8ab34e186732f0b13", "68f2f9199a49587174ed38ae721f5efa01f39a06",
+                "0c7c9806cb945a6875f629b50a3c06dfa3e1576048760f73ed72a8f9e2b5a3b5", 523817,
+            ):
+                raise ValueError("the 171 verified numeric packet groups differ from their source")
         if mode == "finite47" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != (
                 "753f1d4c1769da80f90be679dff6c87f8c133cd5",
