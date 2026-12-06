@@ -144,6 +144,8 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
             targets.append('W51PeriodicDriverWitness' if 'W51PeriodicDriverWitness' in seven else 'W51CommonDriverWitness')
         if seven & {'W51ShieldWitnessPhysical','W51FiniteWaveWitness'}:
             targets.append('W51FiniteWaveWitness')
+        if 'W51ShieldLaw' in seven:
+            targets.append('W51ShieldLaw')
         if 'W51ShieldArithmetic' in seven:
             targets.append('W51ShieldArithmetic')
         wave_sharp={'W51ShieldLightRay','W51ShieldBlackHalf','W51WaveSharp','W51WaveSharpResult'}
