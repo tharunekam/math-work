@@ -114,7 +114,7 @@ def H3 : Prop :=
     (∀ q ∈ W, amp q = a ∧ ‖e q‖ = 1 ∧ B q (e q) (e q) = a • e q) →
     ∀ p ∈ W, fderiv ℝ B p (e p) = 0 ∧ ∀ l, (fderiv ℝ B p l) (e p) (e p) = 0) →
    ∀ U a, IsOpen U → U.Nonempty → U ⊆ Ω → 0 < a →
-   (∀ q ∈ U, amp q = a) → ∃ V (e : E → E),
+   (∀ q ∈ U, amp q = a) → ∃ (V : Set E) (e : E → E),
    IsOpen V ∧ V.Nonempty ∧ V ⊆ U ∧ ContDiffOn ℝ ∞ e V ∧
    (∀ q ∈ V, let v := e q
     ‖v‖ = 1 ∧ B q v v = a • v ∧
