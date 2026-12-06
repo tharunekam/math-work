@@ -24,8 +24,8 @@ for input in "${inputs[@]}"; do
   module="${file%.lean}"
   if grep -nE '\b(sorry|admit|axiom|native_decide|sorryAx)\b' "$input"; then exit 1; fi
   sha256sum "$input" >> "$results/source-sha256.txt"
-  printf 'lean -j1 --root=%q -o %q %q\n' "${input%/*}" "$objects/$module.olean" "$input" >> "$results/commands.txt"
-  lean -j1 --root="${input%/*}" -o "$objects/$module.olean" "$input" 2>&1 | tee "$results/$module.log"
+  printf 'lean -j1 -DwarningAsError=true --root=%q -o %q %q\n' "${input%/*}" "$objects/$module.olean" "$input" >> "$results/commands.txt"
+  lean -j1 -DwarningAsError=true --root="${input%/*}" -o "$objects/$module.olean" "$input" 2>&1 | tee "$results/$module.log"
   sha256sum "$objects/$module.olean" >> "$results/olean-sha256.txt"
 done
 python3 - "$results" <<'PY'

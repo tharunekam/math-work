@@ -1,6 +1,8 @@
 import Cases61
 import Lower61
 
+/-! The canonical covering function equals 131 throughout prime cutoffs 61 through 66. -/
+
 namespace Fleet687.Exact61
 
 private theorem small_primes_complete :

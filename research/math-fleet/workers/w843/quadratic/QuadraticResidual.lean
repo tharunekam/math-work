@@ -83,8 +83,8 @@ private theorem attained (x : ℕ) : Green46.IsCoveredByResidues x (Erdos687.Y x
 private theorem at_most_Y {x y : ℕ} (h : Green46.IsCoveredByResidues x y) :
     y ≤ Erdos687.Y x := by
   change y ≤ sSup {k : ℕ | Green46.IsCoveredByResidues x k}
-  apply le_csSup _ h
-  exact ⟨primorial x, fun _ hy => (Erdos687.lt_primorial_of_isCoveredByResidues hy).le⟩
+  exact le_csSup (s := {k : ℕ | Green46.IsCoveredByResidues x k})
+    ⟨primorial x, fun _ hy => (Erdos687.lt_primorial_of_isCoveredByResidues hy).le⟩ h
 
 theorem residual_iff_eventual : H1 ↔ ∀ᶠ x : ℕ in atTop, Erdos687.Y x ≤ x ^ 2 := by
   constructor
@@ -117,8 +117,10 @@ theorem residual_of_little_o
   apply residual_iff_eventual.mpr
   filter_upwards [h.bound (by norm_num : (0 : ℝ) < 1)] with x hx
   have bound : (Erdos687.Y x : ℝ) ≤ (x : ℝ) ^ 2 := by
-    simpa only [Real.norm_eq_abs, abs_of_nonneg (Nat.cast_nonneg _),
-      abs_of_nonneg (sq_nonneg _), one_mul] using hx
+    have nonnegY : (0 : ℝ) ≤ (Erdos687.Y x : ℝ) := Nat.cast_nonneg _
+    have nonnegSquare : (0 : ℝ) ≤ (x : ℝ) ^ 2 := sq_nonneg _
+    simpa only [Real.norm_eq_abs, abs_of_nonneg nonnegY,
+      abs_of_nonneg nonnegSquare, one_mul] using hx
   exact_mod_cast bound
 
 #print axioms residual_iff_eventual

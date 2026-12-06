@@ -1,6 +1,8 @@
 import FormalConjectures.ErdosProblems.«687»
 import IntegerWitness61
 
+/-! A residue assignment covers every integer from 1 through 131 at prime cutoff 61. -/
+
 namespace Fleet687.Exact61
 
 private theorem listed_primes : ∀ p ∈ listedPrimes, p ≤ 61 ∧ p.Prime := by decide +kernel

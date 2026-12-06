@@ -20,7 +20,7 @@ def main():
     if re.search(rb"\b(sorry|admit|axiom|sorryAx|native_decide)\b", data):
         raise ValueError(f"invalid declaration in {source.name}")
     obj = report / (module + ".olean")
-    args = ["lean", "-j1", "--root=" + str(source.parent), "-o", str(obj), str(source)]
+    args = ["lean", "-j1", "-DwarningAsError=true", "--root=" + str(source.parent), "-o", str(obj), str(source)]
     result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     output = result.stdout.decode()
     (report / (module + ".log")).write_text(output)
