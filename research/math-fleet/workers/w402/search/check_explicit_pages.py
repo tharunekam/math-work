@@ -54,9 +54,11 @@ def stage(worker, work, distance, manifest):
     return source, target
 
 
-def split_pages(source, distance, target):
-    namespace = f"Erdos64BoundedCycles.LocalDistance{distance}"
-    prefix = f"ExplicitD{distance}"
+def split_pages(source, distance, target, *, namespace=None, prefix=None):
+    if namespace is None:
+        namespace = f"Erdos64BoundedCycles.LocalDistance{distance}"
+    if prefix is None:
+        prefix = f"ExplicitD{distance}"
     header = "\nnamespace " + namespace + "\n\nopen SimpleGraph\n\n"
     end = "\nend " + namespace + "\n"
     marker = ("set_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\n"

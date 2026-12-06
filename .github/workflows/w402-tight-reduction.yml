@@ -1,4 +1,4 @@
-name: Prove the degree-quota, component and partial graph deletion reductions
+name: Prove the two deletion-pruned graph cases and their structural reductions
 on:
   push:
     branches: [research/math-fleet/w402]
@@ -6,14 +6,16 @@ on:
       - '.github/workflows/w402-tight-reduction.yml'
       - 'research/math-fleet/workers/w402/edge-minimal/**'
       - 'research/math-fleet/workers/w402/vertex-deletion/**'
-      - 'research/math-fleet/workers/w402/search/check_tight_reduction.py'
-      - 'research/math-fleet/workers/w402/checker/tight-reduction.json'
+      - 'research/math-fleet/workers/w402/placement-deletion/**'
+      - 'research/math-fleet/workers/w402/search/check_deletion_cases.py'
+      - 'research/math-fleet/workers/w402/search/render_deletion_case.mjs'
+      - 'research/math-fleet/workers/w402/checker/deletion-kernel.json'
 permissions:
   contents: read
 jobs:
   kernel:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 200
     permissions:
       contents: read
       actions: write
@@ -49,13 +51,13 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, subprocess
-          old = 47605539397
+          old = 47606589737
           repo = "tharunekam/math-work"
           def read(run, tail=""):
               return json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run}"+tail], timeout=30))
           earlier, current = read(old), read(os.environ["GITHUB_RUN_ID"])
           expected = ".github/workflows/w402-tight-reduction.yml"
-          if not (earlier["head_sha"] == "93979f6c72bfffb543ec8fad9a994c19cf883d41" and
+          if not (earlier["head_sha"] == "dcd97c75235029acd1b2045303d85b67425c0227" and
                   current["head_sha"] == os.environ["GITHUB_SHA"] and
                   earlier["head_branch"] == current["head_branch"] == "research/math-fleet/w402" and
                   earlier["path"] == current["path"] == expected):
@@ -67,9 +69,9 @@ jobs:
       - name: Reproduce the guarded ownership checkpoint with the pinned source planner
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 evidence/research/math-fleet/workers/w402/checker/replay_claim.py evidence/research/math-fleet/workers/w402/checker/claim-0a9a8913.json tight/claim
-      - name: Prove and audit the spanning, vertex-induction and concrete graph-completion reductions
-        run: python3 evidence/research/math-fleet/workers/w402/search/check_tight_reduction.py evidence/research/math-fleet/workers/w402 mathlib tight
+        run: python3 evidence/research/math-fleet/workers/w402/checker/replay_claim.py evidence/research/math-fleet/workers/w402/checker/claim-dd10abf2.json tight/claim
+      - name: Verify 35 examples, the structural reduction and both full distance cases
+        run: python3 evidence/research/math-fleet/workers/w402/search/check_deletion_cases.py evidence/research/math-fleet/workers/w402 mathlib tight
       - name: Preserve the complete original verification record
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
