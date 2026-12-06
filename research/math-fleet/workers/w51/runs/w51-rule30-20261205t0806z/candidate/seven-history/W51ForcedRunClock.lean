@@ -30,7 +30,7 @@ theorem exact_order_exists (y : Nat) (positive : 0<y) : ∃ d, Exact y d := by
         exact high
     · exact ⟨0,Nat.one_dvd _,by simpa using even⟩
 
-private theorem follows_black (w : Nat → Bool) (seed A j : Nat)
+theorem follows_black (w : Nat → Bool) (seed A j : Nat)
     (black : ∀ i, i<j → w (A+i)=true) :
     rows w seed (A+j)=rows (fun _ => true) (rows w seed A) j := by
   induction j with
@@ -156,6 +156,7 @@ theorem both_iff_duration_failure : H1 ∧ W51.IsolatedDriver.H2 ↔
     have safe : ∀ t, ¬Hit (digit p z) seed t := fun t hit => no ⟨t,hit⟩
     exact bad ((no_hit_iff _ _).mp safe A d on valuation)
 
+#print axioms follows_black
 #print axioms exact_order_exists
 #print axioms first_in_run
 #print axioms forced_duration
