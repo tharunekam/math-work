@@ -108,8 +108,9 @@ theorem cross_tiles {A B : Finset ℕ} {u v : ℕ}
   let top : RectPacking (A ∪ {v}) (u+(v+1)) v := beside p (singleton v false) topDis
   let bottom : RectPacking ({u} ∪ B) (u+(v+1)) (u+1) := beside (singleton u true) q.transpose bottomDis
   have equalSides : v+(u+1) = u+(v+1) := by omega
+  let rectangle := stack top bottom halves
   let board : RectPacking ((A ∪ {v}) ∪ ({u} ∪ B)) (u+(v+1)) (u+(v+1)) :=
-    equalSides ▸ stack top bottom halves
+    by simpa only [equalSides] using rectangle
   exact Oblongs314229.tiles_of_packing (by omega) _ board.x board.y board.rot board.fit board.sep board.area
 
 end W101.CrossSquares
