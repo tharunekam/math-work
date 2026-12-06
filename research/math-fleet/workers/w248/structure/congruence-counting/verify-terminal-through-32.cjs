@@ -67,9 +67,12 @@ function enumerateCandidates(K,collect=false,mode={}){
  }
  const localB=[I];let prev=[I],had=new Set([key(I)]);for(let i=1;i<=3;i++){let nx=[];for(let x of prev)for(let t of letters){let y=mul(x,t);if(!had.has(key(y))){had.add(key(y));nx.push(y);}}localB.push(...nx);prev=nx;}
  const far=prev,near=localB.slice(0,localB.length-far.length);
- let ma=0,mtr=0,mc=0,mp=0,both=0,comparisons=0;const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);const seen=new Set,bad=[],owned=[];let count=0,exp=0,valid=0,least=2*K;
+ let ma=0,mtr=0,mc=0,mp=0,both=0,comparisons=0;const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);const seen=new Set,bad=[],owned=[];let count=0,included=0,exp=0,valid=0,least=2*K;
  for(let [s,kk,c,n]of Q.roots(K))for(let X of cases(s,kk,c,1)){
- count++;let ck=chartkey(X);if(seen.has(ck))continue;seen.add(ck);let A=X,invA=A.map(inv),N=neigh(A),Nk=new Set(N.map(key));if(A.length!==K||N.length!==c+Q.states[s][0]+Q.states[s][1])throw Error('unexpected geometry');let A2=new Set(A.flatMap(x=>near.map(h=>key(mul(x,h)))));if(!A.every(x=>far.some(z=>!A2.has(key(mul(x,z))))))continue;exp++;if(mode.shapesOnly){owned.push(A);continue;}for(let a of N)ma=Math.max(ma,...a.map(Math.abs));
+ count++;
+ if(mode.shards){let a=0,b=0,c=0;for(const [i,j,k,l] of X){a=(a+i*i+j*j)%1009;b=(b+i*k+j*l)%1009;c=(c+k*k+l*l)%1009;}
+  const bucket=(((a*c-b*b)%1009)+1009)%1009%mode.shards;if(bucket!==mode.shard)continue;}
+ included++;let ck=chartkey(X);if(seen.has(ck))continue;seen.add(ck);let A=X,invA=A.map(inv),N=neigh(A),Nk=new Set(N.map(key));if(A.length!==K||N.length!==c+Q.states[s][0]+Q.states[s][1])throw Error('unexpected geometry');let A2=new Set(A.flatMap(x=>near.map(h=>key(mul(x,h)))));if(!A.every(x=>far.some(z=>!A2.has(key(mul(x,z))))))continue;exp++;if(mode.shapesOnly){owned.push(A);continue;}for(let a of N)ma=Math.max(ma,...a.map(Math.abs));
  let U=new Map,W=new Map;for(let b of N)for(let ai of invA){let x=mul(b,ai),tr=x[0]+x[3];mtr=Math.max(mtr,Math.abs(tr));if(!tr)U.set(key(x),x);else if(Math.abs(tr)===2&&key(x)!==key(I))W.set(key(x),x);}
  function extra(hs){let ext=new Set;for(let x of A)for(let h of hs){let a=mul(h,x);const height=Math.max(...a.map(Math.abs));mc=Math.max(mc,height);
  if(height+ma>=1025)for(const b of N)for(const sg of [-1,1]){
@@ -81,7 +84,7 @@ function enumerateCandidates(K,collect=false,mode={}){
  let us=[...U.values()].map(u=>[u,extra([u])]).filter(([,a])=>a),vs=[...W.values()].map(v=>[v,extra([v])]).filter(([,a])=>a);
  both+=us.length*vs.length;for(let [u,e]of us)for(let [v,d]of vs){let uv=mul(u,v);mp=Math.max(mp,Math.abs(uv[0]+uv[3]));if(Math.abs(uv[0]+uv[3])!==1)continue;let sz=new Set([...e,...d]).size+N.length;if(sz<2*K){valid++;least=Math.min(least,sz);if(collect)bad.push({A,u,v,sz});}}
  }
- return {owned,comparisons,both,ma,mtr,mc,mp,K,count,unique:seen.size,exposed:exp,valid,least,bad};
+ return {owned,included,comparisons,both,ma,mtr,mc,mp,K,count,unique:seen.size,exposed:exp,valid,least,bad};
 }
 function shearLength(A,cap=100000){
  const [a,b,c,d]=A,opts=[A,[b,-a,d,-c],[-c,-d,a,b],[-d,c,b,-a]];

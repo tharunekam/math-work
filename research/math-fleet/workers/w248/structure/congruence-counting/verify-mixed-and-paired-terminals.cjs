@@ -19,7 +19,7 @@ function bottomRows(limit){
  }
  return records;
 }
-function verify(maxPaired=20) {
+function verify(maxPaired=21) {
  const table=solveModel(3,21,4).profile;
  const rows=bottomRows(21);
  if(rows[21][1]!==35422||rows[21][2]!==469)throw Error('row-height certificate');
@@ -38,13 +38,19 @@ function verify(maxPaired=20) {
  const {exceptionalPair}=require('./near-component-pairs.cjs');
  for(let q=17;q<=maxPaired;q++){
   function split(remaining,largest,sum,parts=[]){
-   if(!remaining){if(sum<2*q){const e=q===19?[13,6]:q===20?[14,6]:null;if(!e||parts.join()!==e.join()||sum!==2*q-1)throw Error('unclassified disconnected obstruction');exceptional.push(exceptionalPair(...e));}return;}
+   if(!remaining){if(sum<2*q){const exceptions=['13,6','14,6','13,8','15,6','16,5'];if(!exceptions.includes(parts.join())||sum!==2*q-1)throw Error('unclassified disconnected obstruction');exceptional.push(exceptionalPair(...parts));}return;}
    for(let v=1;v<=Math.min(remaining,largest);v++)split(remaining-v,v,sum+table[v][0]/2,[...parts,v]);
   }
   split(q,q-1,0);
-  const cert=enumerateCandidates(q);
-  if(cert.both||cert.mtr+2>=1025||!cert.exposed)throw Error('potential left conjugates');
-  delete cert.bad;classes.push(cert);
+  const shards=q===21?5:1;
+  let enumerated=0,expected=0;
+  for(let shard=0;shard<shards;shard++){
+   const cert=enumerateCandidates(q,false,{shards,shard});
+   if(cert.both||cert.mtr+2>=1025||!cert.exposed)throw Error('potential left conjugates');
+   delete cert.bad;delete cert.owned;classes.push({shard,...cert});
+   enumerated+=cert.included;expected=cert.count;
+  }
+  if(enumerated!==expected)throw Error('incomplete deterministic shape partition');
  }
  const archive=fs.readFileSync(path.resolve(__dirname,'../../enumeration/signed-sphere-polynomials-2-1024.csv'),'utf8');
  const hist=archive.trim().split('\n').slice(1).map(line=>line.split(',').map(Number));

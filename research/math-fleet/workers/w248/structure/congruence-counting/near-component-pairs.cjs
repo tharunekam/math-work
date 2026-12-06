@@ -32,9 +32,13 @@ function nearPair(Ashapes,Bshapes,numA,numB,threshold=1025){
  }}
  return {numA,numB,arrangements,disjoint,both,upper,unresolved};
 }
+function embeds(A,B,N0=1025){const canon=a=>a.find(x=>x)<0?a.map(t=>-t):a,mul=(a,b)=>canon([a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3]]),iv=a=>canon([a[3],-a[1],-a[2],a[0]]),M=[[1,0,0,1],[0,1,-1,0],[1,1,0,1],[1,-1,0,1]],gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),ref=a=>canon([a[0],-a[1],-a[2],a[3]]);let fits=0,checked=0;for(let a of A)for(let b0 of B)for(let b of [b0,b0.map(ref)]){let N=Array.from(new Map(b.flatMap(v=>M.map(t=>{let z=mul(v,t);return [z.join(),z]}))).values());let fit=N.some(z=>{let h=mul(z,iv(a[0]));return a.every(v=>{let w=mul(h,v);return N.some(y=>[-1,1].some(s=>{let g=0;for(let j=0;j<4;j++)g=gcd(g,Math.abs(w[j]-s*y[j]));return g===0||g>=N0;}));});});if(fit)fits++;checked++;}return {fits,checked};}
 function exceptionalPair(a,b){
  const shapes=k=>enumerateCandidates(k,false,{slack:k===5?2:k<=8?1:0,shapesOnly:true}).owned;
- const result=nearPair(shapes(a),shapes(b),a,b);
+ const large=shapes(a),small=shapes(b);
+ const result=nearPair(large,small,a,b);
+ const far=embeds(large,small);if(far.fits)throw Error('far image can enter smaller neighborhood');
+ result.farTests=far.checked;
  if(result.both||!result.disjoint)throw Error('potential close-component obstruction');
  delete result.unresolved;return result;
 }
