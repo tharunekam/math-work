@@ -1,0 +1,40 @@
+{
+  "run_id": 47573927066,
+  "job_id": 145842823753,
+  "source_commit": "005b5b091ff3cfaf07289bd3f198f85f9f723be2",
+  "platform": "macos-15",
+  "lean_version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "toolchain_archive_sha256": "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d",
+  "source_sha256": "abfb81f56399e46606d0836981a9f3ac8ce961f1d9a7c0b4ee84df6eee931649  MaskedCore.lean\n18f13c2ddf035dddb0c04a250f864fc8e44fe4db3e462c9d8cbd422ab3ef6c31  MaskedSeven.lean\n",
+  "independent_source_regeneration_exit": 0,
+  "command": "timeout 1800 lean -j1 -o MaskedCore.olean MaskedCore.lean",
+  "working_directory": "replay within the GitHub Actions workspace",
+  "exit": 1,
+  "diagnostic": "MaskedCore.lean:1153:34: error: Application type mismatch: The argument\n2026-12-05T23:54:44.0544980Z   checked\n2026-12-05T23:54:44.0545270Z has type\n2026-12-05T23:54:44.0545790Z   maskedRow db masks witness distance bound idx = true\n2026-12-05T23:54:44.0546150Z but is expected to have type\n2026-12-05T23:54:44.0546520Z   rowSatisfied (db idx) bound ?m.22 = true\n2026-12-05T23:54:44.0546860Z in the application\n2026-12-05T23:54:44.0547280Z   rowSatisfied_mono (db idx) bound ?m.24 checked\n2026-12-05T23:54:44.0547650Z MaskedCore.lean:1149:95: error: unsolved goals\n2026-12-05T23:54:44.0552030Z db : ℕ → SearchRow\n2026-12-05T23:54:44.0552320Z masks : ℕ → ℕ\n2026-12-05T23:54:44.0552690Z witness : ℕ → ℕ → LocalWitness\n2026-12-05T23:54:44.0553080Z encoded : ∀ (i : ℕ), (db i).edges = unpackEdges (masks i) (db i).order\n2026-12-05T23:54:44.0553500Z distance bound idx : ℕ\n2026-12-05T23:54:44.0553940Z checked : maskedRow db masks witness distance bound idx = true\n2026-12-05T23:54:44.0554360Z ⊢ (rowSatisfied (db idx) bound fun j k =>\n2026-12-05T23:54:44.0570960Z       localOK distance k (((db idx).pivot, j) :: (db idx).edges) (witness idx j) ||\n2026-12-05T23:54:44.0571740Z         actionValid db idx k (((db idx).pivot, j) :: (db idx).edges) ((db idx).action j)) =\n2026-12-05T23:54:44.0572180Z     true\n2026-12-05T23:54:44.0598360Z ",
+  "repair_commit": "9719bfced2e5ecea7368422d0d8d6781480724f2",
+  "repair": "Expose maskedRow in the checked hypothesis before applying the monotonicity lemma",
+  "artifact": {
+    "id": 15959654742,
+    "name": "w402-masked-seven-47573927066",
+    "size_in_bytes": 3891,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15959654742",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15959654742/zip",
+    "expired": false,
+    "created_at": "2026-12-05T23:54:45Z",
+    "expires_at": "2027-01-04T23:54:44Z",
+    "updated_at": "2026-12-05T23:54:45Z",
+    "digest": "sha256:7bd0ec0354e4237702a07075ced5c1d59a09bc2e8391e52e1172f36693d6eb78",
+    "workflow_run": {
+      "id": 47573927066,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w402",
+      "head_sha": "005b5b091ff3cfaf07289bd3f198f85f9f723be2"
+    }
+  },
+  "raw_zip_in_worker": false,
+  "decoded_job_log": "checker/masked-seven-macos-47573927066.log",
+  "decoded_job_log_sha256": "094a85532fefd703367586c79edb2be5f04d83d45ff56e998a67eb552f6221df",
+  "whole_distance_seven_kernel_checked": false
+}
