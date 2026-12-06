@@ -63,7 +63,13 @@ def main():
         case = next(row for row in manifest["cases"] if row["gap"] == gap)
         outputs = {entry["name"][:-5]: entry["sha256"] for entry in case["files"]}
         required = {"Component", "Case5Data", "Case5Part000", "Case5", "Case" + str(gap) + "Data"}
-        required.update(part["module"] for part in case["parts"])
+        parts = {part["module"]: part for part in case["parts"]}
+        unfinished = spec.get("unfinished_original_modules", [])
+        order = list(parts)
+        if unfinished and (unfinished != order[-len(unfinished):] or len(set(unfinished)) != len(unfinished)):
+            raise ValueError("restart requires an exact suffix of the original partition")
+        required.update(name for name in parts if name not in unfinished)
+        report["unfinished_original_modules"] = unfinished
         with ZipFile(BytesIO(packet)) as z:
             if z.testzip() is not None:
                 raise ValueError("original CRC mismatch")
@@ -81,6 +87,8 @@ def main():
                     raise ValueError("manifest/source mismatch " + module)
                 if any(set(aa) - ALLOWED for aa in checked["axioms"].values()) or "sorryAx" in checked["stdout"] or BAN.search(source):
                     raise ValueError("nonstandard original proof " + module)
+                if module in parts and set(checked["axioms"]) != set(parts[module]["declarations"]):
+                    raise ValueError("incomplete original frontier declarations in " + module)
                 if module + ".olean" not in checked["objects"]:
                     raise ValueError("original object missing " + module)
                 for name, expected in checked["objects"].items():
@@ -108,7 +116,17 @@ def main():
         if modules != (HERE / ("case" + str(gap) + "-modules.json")).read_bytes():
             raise ValueError("independent join reconstruction differs")
         (result / "modules.json").write_bytes(modules)
-        for part in json.loads(modules):
+        resumed = []
+        for module in unfinished:
+            source = GENERATED / ("case" + str(gap)) / (module + ".lean")
+            raw = source.read_bytes()
+            if digest(raw) != outputs[module] or BAN.search(raw):
+                raise ValueError("unverified continuation source " + module)
+            imports = re.findall(r"^import\s+(\S+)\s*$", raw.decode("utf-8"), re.MULTILINE)
+            shutil.copyfile(source, build / source.name)
+            resumed.append({"module": module, "sha256": outputs[module],
+                            "imports": imports, "declarations": parts[module]["declarations"]})
+        for part in resumed + json.loads(modules):
             module = part["module"]
             source = build / (module + ".lean")
             raw = source.read_bytes()
@@ -137,6 +155,13 @@ def main():
             if module + ".olean" not in row["objects"]:
                 raise ValueError("join did not produce an object")
             save("kernel.json", report)
+        expected_modules = set(parts)
+        actual_frontier = {name for name in report["reused_objects"] if name in parts}
+        actual_frontier.update(name for name in report["modules"] if name in parts)
+        if actual_frontier != expected_modules:
+            raise ValueError("canonical component lacks a frontier module")
+        report["accepted_frontier_modules"] = len(actual_frontier)
+        report["accepted_frontier_declarations"] = sum(len(part["declarations"]) for part in parts.values())
         report["complete"] = True
         report["exit"] = 0
     except Exception as error:

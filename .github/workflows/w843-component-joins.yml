@@ -11,6 +11,10 @@ permissions:
   actions: read
 jobs:
   kernel:
+    strategy:
+      fail-fast: false
+      matrix:
+        gap: [9, 10]
     runs-on: windows-2022
     timeout-minutes: 330
     steps:
@@ -29,16 +33,16 @@ jobs:
           path: native-loader
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
-      - name: Restore the official checked leaves and compile every internal join
+      - name: Restore accepted leaves, compile the remaining original parts and check every internal join
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python -X utf8 -I evidence/research/math-fleet/workers/w843/late-primes/admissible-components/joins/check.py 9
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/late-primes/admissible-components/joins/check.py ${{ matrix.gap }}
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w843-joined-case9-${{ github.sha }}
+          name: w843-joined-case${{ matrix.gap }}-${{ github.sha }}
           path: joined-results/
           retention-days: 60
