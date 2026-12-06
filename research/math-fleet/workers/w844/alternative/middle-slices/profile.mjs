@@ -49,7 +49,12 @@ function profile(endpoint, checkpoints) {
     full_count_queries: 0, partial_count_queries: 0, old_prefix_bits: 0,
     old_bits_after_guarding_zero_weight: 0, monotone_slice_bits: 0,
     strict_partial_prefix_jumps: 0, unordered_fallbacks: 0, largest_partial_list: 0,
+    joint_signed_slice_bits: 0, both_full_weights_nonzero: 0, equal_nonzero_full_weights: 0,
+    distinct_segment_prime_patterns: 0, distinct_rough_masks: 0,
+    segment_pattern_input_bits: 0, distinct_segment_pattern_input_bits: 0,
   };
+  const segmentPatterns = new Set();
+  const roughMasks = new Set();
   let firstOffset = 0;
   for (const { end, length, blocks } of checkpoints) {
     for (let block = 0; block < blocks; ++block) {
@@ -59,13 +64,24 @@ function profile(endpoint, checkpoints) {
         if (Math.floor(w / (2 * offset + 1)) <= r) break;
         ++results.number_of_prime_steps;
         const cut = t => Math.max(a, Math.min(y + 1, Math.floor(w / (2 * t + 1)) + 1));
+        const patternKey = length + '/' + r;
+        roughMasks.add(r);
+        results.segment_pattern_input_bits += length + r;
+        if (!segmentPatterns.has(patternKey)) {
+          segmentPatterns.add(patternKey);
+          results.distinct_segment_pattern_input_bits += length + r;
+        }
+        let furthestPartial = 0;
+        const fullWeights = [];
         const lower = cut(offset + length);
         const upper = cut(offset);
         for (const values of indicesBySign) {
           ++results.positive_and_negative_pieces;
           const begin = lowerBound(values, lower);
           const stop = lowerBound(values, upper);
-          const full = begin > lowerBound(values, a);
+          const weight = begin - lowerBound(values, a);
+          fullWeights.push(weight);
+          const full = weight > 0;
           results.old_prefix_bits += length;
           if (full) {
             ++results.full_count_queries;
@@ -85,12 +101,21 @@ function profile(endpoint, checkpoints) {
             ++results.partial_count_queries;
           }
           if (full) results.monotone_slice_bits += length - previous;
+          furthestPartial = Math.max(furthestPartial, previous);
         }
+        const [positive, negative] = fullWeights;
+        if (positive > 0 && negative > 0) {
+          ++results.both_full_weights_nonzero;
+          if (positive === negative) ++results.equal_nonzero_full_weights;
+        }
+        results.joint_signed_slice_bits += positive === negative ? furthestPartial : length;
       }
     }
     if (firstOffset + length * blocks !== end) throw Error('noncontiguous checkpoints');
     firstOffset = end;
   }
+  results.distinct_segment_prime_patterns = segmentPatterns.size;
+  results.distinct_rough_masks = roughMasks.size;
   return results;
 }
 
