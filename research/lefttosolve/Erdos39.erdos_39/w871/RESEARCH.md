@@ -21,3 +21,12 @@ The family in `Finite113.lean` meets all four block conditions on scales 0 throu
 For a strictly increasing positive Sidon sequence, allocate consecutive index runs to the prescribed block sizes. If the cumulative number of source marks through each dyadic endpoint covers all quotas assigned so far, translating each run into its own interval preserves its positive differences. Distinct runs therefore give blocks with disjoint positive differences. The conditional result is `Erdos39.RankTransfer.transfer_of_countThrough` in `RankTransfer.lean`. Its kernel replay is pending.
 
 Applying the argument to Cilleruelo’s published infinite Sidon sequence gives block exponent `sqrt(2) - 1` in the asymptotic sense. The accompanying note supplies the quota choice and limiting argument. The registered block condition requires exponent one half with the specified polynomial factor, and the original Erdős 39 theorem remains open. [Rank-transfer argument](rank-transfer.md)
+
+
+## One finite Sidon set
+
+The bounded code maps the 114 explicit blocks into a single Sidon set. It contains 27,506,351,319,845 positive integers and its largest element is 4,683,451,957,576,667,716,005,519,575,971,422,135. The finite verifier computes every block cardinality and endpoint from its defining formula. It also checks all 459,361 unordered sums on a 958-point sample. [Finite coding argument](coded-horizon.md)
+
+A single code for unbounded inputs has a scale expansion of $j^{1+o(1)}$. Applied to blocks meeting the fixed polynomial envelope at every scale, it gives an infinite Sidon set with at least $\sqrt N/(\log N)^{5/2+o(1)}$ marks through $N$. The all-scale block premise remains open. The arbitrary-envelope parent is equivalent on paper to the original conjecture. [Code and bounds](polynomial-code.md) · [Both implications](block-equivalence.md)
+
+For a nested family of input spaces over one finite base field, infinitely many quadratic product spans have dimension at least $3n/2$ when the input dimension is $n$. This restricts the density attainable by reserving full independent coordinate boxes for the input and its square. [Finite-field analysis](quadratic-field-blocks.md)
