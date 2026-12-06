@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Verify all three disjoint sets and all prime/cofactor models
         run: |
           python3 verify-weight11-manifest.py
@@ -29,7 +29,7 @@ jobs:
         parity: [0, 1]
         check: [compact, extended]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Verify the original arithmetic, unit differences, and searches
         env:
           PARITY: ${{ matrix.parity }}
@@ -67,7 +67,7 @@ jobs:
           - {p: 0, m: 29160}
           - {p: 1, m: 29160}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Rebuild the integer leaf weights and verify each exact missed-mass inequality
         env:
           PARITY: ${{ matrix.p }}

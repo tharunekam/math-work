@@ -43,7 +43,7 @@ jobs:
             echo checker_exit=0
           } | tee "$RUNNER_TEMP/four-ternary/lean.log"
           if grep -E 'sorryAx|Lean\.ofReduceBool|warning:|error:' "$RUNNER_TEMP/four-ternary/lean.log"; then exit 1; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: four-ternary-certificate
