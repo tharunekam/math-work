@@ -1,0 +1,49 @@
+{
+  "status": "STOCK_KERNEL_VERIFIED",
+  "kernel_verified_budgets": [
+    {
+      "maximum_population": 12,
+      "first_empty_pair_horizon": 22,
+      "minimum_black_sites": 13,
+      "prefix_width": 44,
+      "witness_at_horizon_21": "5918572822"
+    },
+    {
+      "maximum_population": 16,
+      "first_empty_pair_horizon": 28,
+      "minimum_black_sites": 17,
+      "prefix_width": 56,
+      "witness_at_horizon_27": "189121918550294"
+    }
+  ],
+  "meaning": "At every later pair horizon m, any finite seed satisfying GE2 has strictly more than the population budget in its first 2m bits. The witness at the preceding horizon proves sharpness. Seed locations are unrestricted.",
+  "physical": "Under a period-two singleton center these bounds recur at arbitrarily late physical white times of the western neighbour. The bounds and every future verified budget share one eventual threshold from lang_GE2.",
+  "method": "The pruned breadth-first search extends an admitted seed by each of its four next bit pairs. frontier_spec proves exact membership at every horizon, frontier_eq proves refinement by one packed trace and one final automaton-state read. The kernels above establish the empty levels and the witnesses.",
+  "published_comparison": {
+    "repository": "WolframInstitute/Rule30PrizeKit",
+    "commit": "86e18fa1a764f0b208cb6de174422dfcc345dfdd",
+    "base_module": "Rule30PeriodTwoWidth13.lean",
+    "previous_explicit_bound": "At 12 pairs GE2 forces at least 9 occupied bits among the first 24.",
+    "prior_equivalence": "Rule30ZeroCoastBridge.noSeed_GE2_iff_exists_massBoundFun_and_horizon_bound; ge2Seeds_weight_schedule_iff_noSeedGE2_and_not_period_one_two; ge2Seeds filters the entire length-2m range."
+  },
+  "additional_direct_numerical_horizons": [
+    [
+      20,
+      34
+    ],
+    [
+      24,
+      41
+    ],
+    [
+      28,
+      49
+    ],
+    [
+      32,
+      56
+    ]
+  ],
+  "status_additional": "These rows have exact finite integer replays. Their Lean status is tracked by separate per-budget receipts.",
+  "root_status": "open"
+}
