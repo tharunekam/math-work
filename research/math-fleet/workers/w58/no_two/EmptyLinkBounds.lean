@@ -49,15 +49,18 @@ theorem min_three (L : SimpleGraph V) (O : DetourOrientation L)
   obtain ⟨r, hr, hrj, _, hjr⟩ := O.step i j hj
   obtain ⟨s, hs, hsr, _, hrs⟩ := O.step i r hr
   have hsj : s ≠ j := by
-    rintro rfl
-    exact O.asymmetric i j r hjr hrs
+    intro he
+    exact O.asymmetric i j r hjr (he ▸ hrs)
   have hsub : ({j, r, s} : Finset V) ⊆ L.neighborFinset i := by
     intro t ht
     simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl
-    · exact (L.mem_neighborFinset i j).mpr hj
-    · exact (L.mem_neighborFinset i r).mpr hr
-    · exact (L.mem_neighborFinset i s).mpr hs
+    rcases ht with h | h | h
+    · subst t
+      exact (L.mem_neighborFinset i j).mpr hj
+    · subst t
+      exact (L.mem_neighborFinset i r).mpr hr
+    · subst t
+      exact (L.mem_neighborFinset i s).mpr hs
   simpa only [card_triple hrj.symm hsj.symm hsr.symm,
     L.card_neighborFinset_eq_degree i] using Finset.card_le_card hsub
 
@@ -71,10 +74,13 @@ theorem independent_three (L : SimpleGraph V) (O : DetourOrientation L) :
     apply Finset.eq_of_subset_of_card_le
     · intro t ht
       simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl | rfl
-      · exact (L.mem_neighborFinset i a).mpr ha
-      · exact (L.mem_neighborFinset i b).mpr hb
-      · exact (L.mem_neighborFinset i r).mpr hr
+      rcases ht with h | h | h
+      · subst t
+        exact (L.mem_neighborFinset i a).mpr ha
+      · subst t
+        exact (L.mem_neighborFinset i b).mpr hb
+      · subst t
+        exact (L.mem_neighborFinset i r).mpr hr
     · rw [L.card_neighborFinset_eq_degree i, hi, card_triple hne hra.symm hrb.symm]
   have casesN (t : V) (ht : L.Adj i t) : t = a ∨ t = b ∨ t = r := by
     have hm := (L.mem_neighborFinset i t).mpr ht
@@ -168,27 +174,35 @@ theorem exists_degree_add_three_le (L : SimpleGraph V) (O : DetourOrientation L)
   obtain ⟨j, hj⟩ := (L.degree_pos_iff_exists_adj i).mp hi
   obtain ⟨r, hr, hrj, hjr, ha⟩ := O.step i j hj
   obtain ⟨s, hs, hsr, hrs, hb⟩ := O.step i r hr
-  have hsj : s ≠ j := by rintro rfl; exact O.asymmetric i j r ha hb
+  have hsj : s ≠ j := by
+    intro he
+    exact O.asymmetric i j r ha (he ▸ hb)
   let X : Finset V := {j, r, s}
   have hcard : X.card = 3 := card_triple hrj.symm hsj.symm hsr.symm
   have hactive : X ⊆ active L := by
     intro t ht
     change t ∈ ({j, r, s} : Finset V) at ht
     simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl
-    · exact (mem_active L j).mpr hj.degree_pos_right
-    · exact (mem_active L r).mpr hr.degree_pos_right
-    · exact (mem_active L s).mpr hs.degree_pos_right
+    rcases ht with h | h | h
+    · subst t
+      exact (mem_active L j).mpr hj.degree_pos_right
+    · subst t
+      exact (mem_active L r).mpr hr.degree_pos_right
+    · subst t
+      exact (mem_active L s).mpr hs.degree_pos_right
   have hdis : Disjoint (L.neighborFinset r) X := by
     apply Finset.disjoint_left.mpr
     intro t ht hx
     have hadj := (L.mem_neighborFinset r t).mp ht
     change t ∈ ({j, r, s} : Finset V) at hx
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-    rcases hx with rfl | rfl | rfl
-    · exact hjr hadj.symm
-    · exact L.loopless.irrefl r hadj
-    · exact hrs hadj
+    rcases hx with h | h | h
+    · subst t
+      exact hjr hadj.symm
+    · subst t
+      exact L.loopless.irrefl r hadj
+    · subst t
+      exact hrs hadj
   have hsub : L.neighborFinset r ∪ X ⊆ active L :=
     Finset.union_subset (neighbors_active L r) hactive
   refine ⟨r, hr.degree_pos_right, ?_⟩

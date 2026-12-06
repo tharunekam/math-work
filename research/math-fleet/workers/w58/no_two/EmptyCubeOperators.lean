@@ -1,4 +1,4 @@
-import SaturatedEmptyLink
+import CubeFaceCondition
 
 /-! The square of signed cube adjacency. Empty faces are counted once per
 unordered direction pair using the ordinary order on Fin n. -/

@@ -479,3 +479,7 @@ Under the zero/one/three square and at-most-two incident empty-face hypotheses, 
 ## The radius-two optimization problem has a limiting constant
 
 An exact parametrization by singleton arcs and independent choices at triples gives a finite linear program once the arcs are fixed. Its loss on rounding is bounded. Cloning coordinate labels proves existence of the asymptotic optimum for a radius-two ball; random restrictions give a computable error of order sqrt(log n / n) in the other direction. From all Q3 source masks the executable constructed 5,804 actual lifts and checked every one of 2,646,624 squares, plus all ball degrees. This identifies a local extremal problem with a controlled finite approximation; it does not determine its constant or prove Erdős 86.
+
+## Actual graph-level degree proof verified; harmonic and link repairs
+
+Canonical Windows run 47601056914 certified EmptySquareRungs and NoTwoDegree with nine approved-axiom reports, including the four-corner degree bound on actual cube graph vertices. It diagnosed two distinct source failures; both have targeted repairs. Cube signed-adjacency now imports only common face conditions and no longer depends on finite saturation-link proofs. Each sibling verifier also has a distinct entry script so replacing one check cannot change the other's source pins. All three prior job receipts and complete raw logs are archived. The Q9 and harmonic endpoint claims remain pending, and the root remains open.
