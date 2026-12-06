@@ -11,7 +11,7 @@ try{
  const opts=process.argv.slice(2);if(opts.length)check(opts.length===1&&[58,59,60].includes(+opts[0]),"optional order must be 58, 59 or 60");
  const orders=opts.length?[+opts[0]]:[58,59,60],pairs=new Set(orders.map(n=>n===60?"60-60":"58-59"));
  for(const pair of pairs){const a=pair.split("-");run("prepare-lower.js",a);run("make-medium.js",a);}
- const calibration=JSON.parse(run("calibrate-58.js")),staticInfo=run("run-static58.js"),extra=JSON.parse(run("extra-reflection-build.js"));
+ const rangeKernels=JSON.parse(run("range-kernels.js")),calibration=JSON.parse(run("calibrate-58.js")),staticInfo=run("run-static58.js"),extra=JSON.parse(run("extra-reflection-build.js"));
  const capacity=read("high-capacity-58.json"),reflection=read("high-cut-58.json");check(capacity.staticFrom===".126"&&reflection.interval.join(",")===".054,.126"&&extra.interval.join(",")===".049,.054","static coverage");
  const result=[];
  for(const n of orders){
@@ -23,5 +23,5 @@ try{
  check(next===last+2&&1000*next>=(n===58?49:54)*n*n,"direct-to-reflection handoff "+n);
  result.push({n,normalizedNaturalUpper:nu.toString(),smallMinimumSlack:Math.min(...small.map(v=>v[2])),smallUnit:1000000,small,directMinimum:min,directUnit:10000000,direct});
  }
- console.log(JSON.stringify({orders,calibration,capacity,reflection,order58Extra:extra,result},null,2));
+ console.log(JSON.stringify({orders,calibration,rangeKernels,capacity,reflection,order58Extra:extra,result},null,2));
 }finally{fs.rmSync(cwd,{force:true,recursive:true});}
