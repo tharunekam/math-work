@@ -31,3 +31,13 @@ and $8X+1=2(48b+10)^2+25$. Start with $(y,z)=(15,10)$ and multiply $y+z\sqrt2$ r
 Each such $b$ supplies the three known inputs $3,6,m=72b^2+54b+13$ and the further input $X$. Its square root for the full three-factor product is $3y(4b+1)^2(12b+1)(24b+5)$. They are distinct because $m>6$ and $X-m=504b^2+186b+15>0$. The first values of $b$ exceed 8 and make the three coefficients $8,b,c$ distinct. Dividing the coefficients by their gcd and multiplying all four inputs by the gcd gives primitive models. This construction proves four positive inputs for infinitely many models.
 
 Reflecting the two roots of the displayed conic equation in $x$ and $n$ gives additional polynomial inputs for the two-factor square. The first three seeds are $x=0,3,6$. The finite polynomial orbit contains nine distinct abscissas, including $X$, $108q^3-36q^2-21q+4$ and $216q^4-72q^3-90q^2+12q+12$. A two-factor square contributes a full three-factor square whenever $8x+1$ is square.
+
+## Every parameter at the quadratic input
+
+The Pell construction gives the entire positive parameter set at $X$. If $s^2-2z^2=25$ with $z=48b+10$, reducing modulo 5 shows $5\mid s,z$, since 2 is a quadratic nonresidue modulo 5. Put $s=5u$ and $z=5v$, choosing $s>0$. Then $u^2-2v^2=1$ and $v\equiv2\pmod{48}$. Every positive solution is $u+v\sqrt2=(3+2\sqrt2)^n$. For a direct descent, $v$ is even and at least 2. The inverse step $(3u-4v,3v-2u)$ has a positive first coordinate smaller than $u$ and a nonnegative second coordinate. It preserves the norm and ends at $(1,0)$.
+
+For exponents 0 through 7 the residues of $v$ modulo 48 are $0,2,12,22,24,26,36,46$. The eighth unit power is $665857+470832\sqrt2\equiv1\pmod{48}$. Thus $n\equiv1\pmod8$ and only $n=1$ gives $b=0$. Precisely the exponents $n=8k+1$, $k\ge1$, produce all positive parameters.
+
+Writing $s_1^2=8(24b+10)+1$ for the earlier linear endpoint and $s_2^2=8X+1$ for the new quadratic input, simultaneous occurrence requires
+$$8s_2^2=(s_1^2-41)^2+200.$$
+The finite parameter searches test both endpoint conditions directly. This quartic reduction leaves the unrestricted simultaneous occurrence open.
