@@ -1,5 +1,11 @@
 import ExactNextWeight
 
+/-
+Independent reproof of the c=a+3 subcase of @YizhiJiao's earlier
+Triples.tripleRange, merged in upstream PR141573 on 2026-12-03.
+The prior theorem covers a+2 ≤ c ≤ 5*a+11 for every ordinary support.
+-/
+
 namespace AdjacentMoments
 
 def gapTripleTarget (R : Nat) : Nat :=
