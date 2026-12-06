@@ -132,12 +132,87 @@ function coveredFacetCompletion(c,H) {
   return {axis,side,added:M.reduce((a,v,e)=>a+v-H[e],0)};
 }
 
+
+function signedDegreeAudit(c,H) {
+  const n=c.n,N=c.size,degree=c.incident.map(row=>row.reduce((sum,[,e])=>sum+H[e],0));
+  const t=degree.map(d=>2*d-n),B=Array.from({length:N},()=>[]),empty=[];
+  for(const f of c.faces)if(f.every(e=>H[e]===0)){
+    const [x,,i]=c.edges[f[0]],j=c.edges[f[1]][2],xi=x^(1<<i),xj=x^(1<<j),xij=xi^(1<<j);
+    const corners=[x,xi,xj,xij];empty.push(corners);
+    B[x].push(xij);B[xij].push(x);B[xi].push(xj);B[xj].push(xi);
+    verify(corners.reduce((sum,v)=>sum+degree[v],0)<=2*n-4,'exact empty-corner degree bound');
+  }
+  const b=B.map(row=>row.length),applyA=u=>c.incident.map(row=>row.reduce((sum,[y,e])=>sum+(2*H[e]-1)*u[y],0));
+  for(let x=0;x<N;x++){
+    const row=new Int16Array(N);
+    for(const [y,e] of c.incident[x])for(const [z,f] of c.incident[y])
+      row[z]+=(2*H[e]-1)*(2*H[f]-1);
+    const expected=new Int16Array(N);expected[x]=n;
+    for(const y of B[x])expected[y]+=2;
+    verify(row.every((value,y)=>value===expected[y]),'full signed adjacency square identity');
+  }
+  const Ab=applyA(b),Bt=B.map(row=>row.reduce((sum,y)=>sum+t[y],0));
+  verify(Ab.every((value,x)=>value===Bt[x]),'signed adjacency commutes on the degree vector');
+  const Bb=B.map(row=>row.reduce((sum,y)=>sum+b[y],0));
+  const norm=b.reduce((sum,value)=>sum+value*value,0),
+    energy=b.reduce((sum,value,x)=>sum+value*Bb[x],0),
+    AbNorm=Ab.reduce((sum,value)=>sum+value*value,0);
+  verify(energy>=norm,'integer empty-degree energy improvement');
+  verify((energy===norm)===b.every(value=>value<=1),'equality characterizes a matching empty graph');
+  verify(AbNorm===n*norm+2*energy,'exact signed degree energy identity');
+  if(!empty.length)return {empty:false,matching:false};
+  const a=-Math.min(...t),M=Math.max(a,3*a-8);
+  verify(a>=2,'empty face forces a signed degree at most negative two');
+  verify(t.every((value,x)=>b[x]===0||(value>=-a&&value<=3*a-8)),'empty-incidence signed degree interval');
+  verify(Bt.every((value,x)=>Math.abs(value)<=M*b[x]),'pointwise empty-degree transport');
+  verify(AbNorm<=M*M*norm,'transport energy cap');
+  verify(M*M>=n+2,'non-strict improved irrational degree bound');
+  if(n>=3)verify(M*M>n+2,'strict improved irrational degree bound');
+  if(b.every(value=>value<=1))verify((a-2)*(a-2)>=n-2,'single-incidence lower bound');
+  if(n<=24)verify(a*a>n,'uniform-weight cone test cannot be feasible through dimension 24');
+  return {empty:true,matching:b.every(value=>value<=1)};
+}
+function emptyRungEqualityReplay(){
+  const allowed=value=>value===0||value===1||value===3;
+  const pairs=[[0,1],[0,2],[1,3],[2,3]];
+  const report={assignments:256,allowed:0,twoRungs:0,adjacentPair:0,diagonalPair:0};
+  for(let mask=0;mask<256;mask++){
+    const rung=Array.from({length:4},(_,i)=>(mask>>i)&1),
+      top=Array.from({length:4},(_,i)=>(mask>>(i+4))&1);
+    if(!pairs.every(([i,j],e)=>allowed(rung[i]+rung[j]+top[e]))||
+      !allowed(top.reduce((a,b)=>a+b,0)))continue;
+    ++report.allowed;
+    const count=rung.reduce((a,b)=>a+b,0);
+    verify(count<=2,'empty-base rung cap');
+    if(count!==2)continue;
+    ++report.twoRungs;
+    const edge=pairs.findIndex(([i,j])=>rung[i]&&rung[j]);
+    if(edge>=0){
+      ++report.adjacentPair;
+      verify(top.every((value,e)=>value===Number(e===edge)),'adjacent-rung equality has exactly one translated edge');
+      const absent=pairs.findIndex(([i,j])=>!rung[i]&&!rung[j]);
+      verify(absent>=0&&top[absent]===0,'opposite side face is empty');
+      verify(top.every((value,e)=>e===edge||value===0),'all transverse rungs of that side face vanish');
+    }else{
+      ++report.diagonalPair;
+      verify(top.every(value=>value===0),'diagonal-rung equality translates the empty face');
+    }
+  }
+  verify(report.allowed===27&&report.twoRungs===6&&report.adjacentPair===4&&report.diagonalPair===2,
+    'complete eight-bit equality census');
+  return report;
+}
+
 function catalogue(n,masks) {
   const c=cube(n),report={n,count:masks.length,byEdges:{},balanced:0,saturated:0,saturatedWithEmpty:0,singleEmptyIncidence:0,
-    facetCompletion:{eligible:0,strict:0,maxAdded:0}};
+    facetCompletion:{eligible:0,strict:0,maxAdded:0},
+    signedDegreeAudit:{matrices:0,emptyGraphs:0,matchingEmptyGraphs:0,nonmatchingEmptyGraphs:0}};
   for(const h of masks) {
     const H=bits(c,h),s=stats(c,H);
     verify(s.histogram[2]===0&&s.histogram[4]===0,'catalogue face condition');
+    const audit=signedDegreeAudit(c,H);++report.signedDegreeAudit.matrices;
+    if(audit.empty){++report.signedDegreeAudit.emptyGraphs;
+      ++report.signedDegreeAudit[audit.matching?'matchingEmptyGraphs':'nonmatchingEmptyGraphs'];}
     if(singleEmptyIncidence(c,H))++report.singleEmptyIncidence;
     const completed=coveredFacetCompletion(c,H);
     if(completed){++report.facetCompletion.eligible;if(completed.added)++report.facetCompletion.strict;
@@ -321,6 +396,7 @@ const result={catalogues:lists.map((m,i)=>catalogue(i+1,m)),fiveCube:witness(),
   emptyAxisCycles:[directedEmptyAxes(4,'300c3068'),directedEmptyAxes(5,'30030000c00300168')],
   arbitraryLengthEmptyAxisCycles:Array.from({length:6},(_,i)=>[longEmptyAxisCycle(i+3),longEmptyAxisCycle(i+3,true)]).flat(),
   isolateFreeEmpty:isolateFreeEmptyExample(),
-  unrestrictedCone:coneDomainExample()};
+  unrestrictedCone:coneDomainExample(),
+  emptyRungEquality:emptyRungEqualityReplay()};
 verify(result.saturatedEmpty.every(r=>!r.limitReached&&!r.feasible),'complete saturation search');
 console.log(JSON.stringify(result,null,2));

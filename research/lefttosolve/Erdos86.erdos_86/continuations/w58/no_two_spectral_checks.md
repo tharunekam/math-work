@@ -200,3 +200,72 @@ $$
  \|(Kb)_-\|_2^2\ge2b^\mathsf{T}Bb\qquad(b\ge0).
 $$
 The identity alone does not establish that inequality. It isolates the required comparison between empty-diagonal correlations and the negative part of the row sums.
+
+## A quantitative minimum-degree obstruction from empty-square energy
+
+This result applies to every graph in the no-two class, without a saturation or connectivity assumption. Here $B$ denotes the **full** empty-diagonal graph on all $2^n$ vertices, including both parity classes. Write
+$$
+ A^2=nI+2B,\qquad t=A\mathbf1=2d-n,\qquad b=B\mathbf1.
+$$
+Thus $b(x)$ is the number of empty squares containing $x$. Assume an empty square exists, and put
+$$
+ a=-\min_x t(x),\qquad M=\max(a,3a-8).
+$$
+The four-corner degree bound gives $\sum_{x\in F}t(x)\le-8$ for every empty face $F$. In particular $a\ge2$. At any vertex incident with an empty face, the other three corner values are at least $-a$, so
+$$
+ -a\le t(x)\le3a-8.
+$$
+Every neighbor in $B$ is such a vertex. Therefore $|(Bt)(x)|\le M b(x)$.
+
+Because $B=(A^2-nI)/2$, the matrices commute, and
+$$
+ Ab=AB\mathbf1=BA\mathbf1=Bt.
+$$
+Consequently
+$$
+ M^2\|b\|_2^2
+ \ \ge\ \|Bt\|_2^2
+ \ =\ \|Ab\|_2^2
+ \ =\ n\|b\|_2^2+2\,b^\mathsf{T}Bb.                 \tag{1}
+$$
+There is an integer improvement in the last term. On each edge $xy$ of the simple graph $B$, its endpoint degrees are positive integers, and
+$$
+ 2b(x)b(y)\ge b(x)+b(y).
+$$
+Summing over its unordered edges gives
+$$
+ b^\mathsf{T}Bb\ge\sum_x b(x)^2.
+$$
+Equality holds precisely when every nontrivial component of $B$ is one edge. Hence (1) implies $M^2\ge n+2$, strictly if $B$ is not a matching.
+
+The matching case is already classified by the single-incidence theorem above. All empty faces form one complete parallel family, and the four remaining fibers are $K,K^c,K^c,K$ in dimension $m=n-2$, with all their squares odd. If $C$ is the signed adjacency of $K$, then $C^2=mI$. The signed degrees of the full graph are $-2+C\mathbf1$ and $-2-C\mathbf1$, so
+$$
+ a=2+\|C\mathbf1\|_\infty\ge2+\sqrt{n-2}.
+$$
+For $n\ge3$ this is strictly larger than $\sqrt{n+2}$. Combining the two cases proves the exact finite obstruction
+$$
+ \boxed{\quad
+ \max(a,3a-8)^2>n+2,\qquad
+ \min_x d(x)<
+ \frac{n-\min\{\sqrt{n+2},(\sqrt{n+2}+8)/3\}}2
+ \quad}                                                    \tag{2}
+$$
+for every no-two graph with an empty face in dimension $n\ge3$. The empty graph on $Q_2$ attains equality with $a=M=2$ and $M^2=n+2$.
+
+There is also a geometric check of the simpler implication $\min d<(n-2)/2$. If the opposite inequality held, every empty square would meet exactly two retained rungs in each transverse direction. An adjacent rung pair forces the translated face to contain just the edge joining the selected corners. The opposite side face is then empty and has four absent rungs in the remaining original direction, contradicting its own equality budget. Hence every rung pair is diagonal and the parallel translated face is empty. Propagation gives the complete parallel family and the four fibers $K,K^c,K^c,K$. The minimum-degree hypothesis makes $K$ exactly half-regular, whereas $C^2=(n-2)I$ and $C\mathbf1=0$ are incompatible for $n\ge3$. This argument independently checks the equality case used to rule out empty faces in $Q_6$ with minimum degree two and in $Q_8$ with minimum degree three.
+
+### Consequence for a targeted cone test
+
+For $c=\sqrt n$, any $u\ge0$ with $v=(A+cI)u\ge0$ satisfies the exact identity
+$$
+ v^\mathsf{T}(A-cI)v=2u^\mathsf{T}Bv.
+$$
+Thus $u^\mathsf{T}Bv>0$ would give an explicit counterexample to the cone bound, without numerical eigenvalue inference. This criterion is sufficient; no converse is asserted.
+
+For the particular choice $u=\mathbf1$, feasibility means $a\le\sqrt n$. If $n\le24$, integrality gives $a\le4$, so $M=a$ and $M^2\le n$, contradicting (1). The same reasoning applies to every even $n\le34$, because $a\equiv n\pmod2$ and the largest even integer below $\sqrt n$ is still at most four. These exclusions concern this uniform-vector test only; they do not settle the general cone conjecture.
+
+### Exact finite replay of the identities
+
+The added **signedDegreeAudit** fields cover all 89,287 graphs in the existing complete $Q_1$--$Q_4$ catalogues. For every graph, the replay multiplies the signed adjacency matrix directly, independently constructs the empty-diagonal graph, and checks $A^2=nI+2B$, $Ab=Bt$, the four-corner bound, the exact energy identity, and $b^\mathsf{T}Bb\ge\|b\|_2^2$ with its matching equality condition. For every graph with an empty face, it checks (2) by the squared integer inequality, treating $Q_2$ separately.
+
+The added **emptyRungEquality** field exhausts all 256 assignments of four rung bits and four translated perimeter bits above an empty base. Exactly 27 satisfy all five permitted-face conditions. Among the six assignments with two rungs, the four adjacent patterns each force a single translated edge, and the two diagonal patterns each force an empty translated face. All earlier receipt fields remain unchanged. These are finite executable checks alongside the proof; no new Lean-verification claim is made.

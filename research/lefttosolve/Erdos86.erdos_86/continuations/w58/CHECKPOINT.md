@@ -323,3 +323,12 @@ The current 24 modules are staged at `033710c2d389a74d97268056e7fe2e162a2a722b` 
 The checker preserves Git blob bytes, verifies the exact formal-conjectures and Mathlib revisions, compiles worker modules with warnings as errors, records every command and exit status incrementally, and checks each printed axiom list against the approved three-axiom set. Native CPython 3.12.16 compiled the checker and validated all 24 source pins, all 82 axiom-print requests and the placeholder lexer tests. Actual Lean compilation remains pending. The root has one `sorry` and remains unverified.
 
 The complete staging and native-preflight receipt is `receipts/20261206T0032Z-portable-kernel.json`. Official generation 6 remains live through 02:00:59 UTC under heartbeat `4e741c045eaba5ded67ea61e87f04d74c63bbe3f`.
+
+
+## 2026-12-06 00:35 UTC · Empty-square degree energy
+
+The no-two spectral note now proves an unconditional minimum-degree obstruction within its stated square class. For any empty face in dimension n≥3, put a=n−2 min degree. Then max(a,3a−8)²>n+2. The argument combines the four-corner degree bound, A²=nI+2B, Ab=Bt, and the integer inequality bᵀBb≥||b||². The matching case follows from the complete parallel-family classification. A separate local propagation argument corroborates the simpler threshold min degree<(n−2)/2.
+
+An independent V8 execution of the exact updated JavaScript passed in 46.211 seconds. The entire stdout matched the stored JSON receipt, and every prior receipt field was preserved. It checks 89,287 graphs through Q4, including 56,381 with empties, as well as all 256 local rung assignments. These are mathematical and executable finite results. Pinned Lean verification of the earlier no-two modules remains pending, and Root.lean retains one sorry.
+
+The exact audit is `receipts/20261206T0035Z-no-two-degree-audit.json`. Native Windows run47588222413/job145888199139 is queued.
