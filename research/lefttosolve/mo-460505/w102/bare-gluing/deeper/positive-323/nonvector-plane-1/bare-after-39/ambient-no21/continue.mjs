@@ -23,10 +23,10 @@ const rootspec={signs:[],points:h.rows[2]},start=node.options.slice().reverse().
 let pending=start,previousHash=null,wave=1;
 if(previous!=='-'){
  const raw=readFileSync(previous),prior=JSON.parse(raw);
- if(JSON.stringify(prior.root)!==JSON.stringify(prefix)||!prior.pending.length||prior.nodes.some(q=>q.end?.[0]==='complete-internal-pair-table'))throw Error('Wrong or terminal predecessor');
+ if(JSON.stringify(prior.root)!==JSON.stringify(prefix)||!prior.pending.length||prior.nodes.some(q=>q.end==='complete-internal-pair-table'||q.end?.[0]==='complete-internal-pair-table'))throw Error('Wrong or terminal predecessor');
  pending=prior.pending;previousHash=hash(raw);wave=prior.wave+1;
 }else if(t===1267){throw Error('The 1267 subtree has an existing 1024-node pilot, which must be resumed');}
 if(pending.some(path=>path.length<3||JSON.stringify(path.slice(0,2))!==JSON.stringify(prefix)))throw Error('Nonlocal pending path');
 const next=signedPlaneFrontier(context,rootspec,pending,budget);
 writeFileSync(out,JSON.stringify({condition:'21 outside canonical P1',absolute_signed_cells:638103,conditional_physical:true,root:prefix,wave,previous_sha256:previousHash,...next})+'\n');
-console.log(JSON.stringify({t,wave,nodes:next.nodes.length,remaining:next.pending.length,internal_tables:next.nodes.filter(q=>q.end?.[0]==='complete-internal-pair-table').length}));
+console.log(JSON.stringify({t,wave,nodes:next.nodes.length,remaining:next.pending.length,internal_tables:next.nodes.filter(q=>q.end==='complete-internal-pair-table'||q.end?.[0]==='complete-internal-pair-table').length}));
