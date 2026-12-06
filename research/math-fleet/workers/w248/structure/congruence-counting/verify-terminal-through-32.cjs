@@ -2,7 +2,7 @@
 // Root a connected shape at an outer occupied s-edge of the hexagon tree.
 // The exterior t-neighbors are unselected. Empty separator edges may only
 // transmit a distance-two connection through a selected neighbor on each side.
-function sparseShapes(K){
+function sparseShapes(K,slack=0){
  const states=Array.from({length:16},(_,s)=>[s>>3,s>>2&1,s>>1&1,s&1]),id=(a,b,x,y)=>8*a+4*b+2*x+y;
  const opts=states.map(([a,b,x,y])=>states.map(([c,d,e,f],mask)=>({l:id(c,d,b,e),r:id(e,f,d,a),cost:Number(!!(a||b||x||f))+Number(!!(a||b||y||c)),seat:a+b,mask,bridge:a||b||x&&f||y&&c,legal:!(a&&b&&((x&&f)||(y&&c)))}))).map(cs=>cs.filter(q=>q.legal));
  let lb=states.map(([a,b,x,y])=>Array.from({length:K+1},(_,i)=>!a&&!b&&!i?x+y:999));
@@ -15,13 +15,13 @@ function sparseShapes(K){
   }}return out;
  }
  function count(s,k,c){if(c<lb[s][k])return 0;if(!k)return c===lb[s][0]?1:0;let key=[s,k,c].join();if(memo.has(key))return memo.get(key);let sum=0;for(let[q,l,i,t,r,j,u]of options(s,k,c))sum+=count(l,i,t)*count(r,j,u);memo.set(key,sum);return sum;}
- function roots(k){let out=[];for(let s of [4,8,12]){let [a,b]=states[s];for(let c=lb[s][k];c+a+b<2*k;c++){let n=count(s,k,c);if(n)out.push([s,k,c,n]);}}return out;}
+ function roots(k){let out=[];for(let s of [4,8,12]){let [a,b]=states[s];for(let c=lb[s][k];c+a+b<2*k+slack;c++){let n=count(s,k,c);if(n)out.push([s,k,c,n]);}}return out;}
  return {count,options,roots,states};
 }
 // Reconstruct the actual integral matrices, require three predecessors, then
 // examine first-column maps induced by the modular conjugates of S and T.
-function enumerateCandidates(K,collect=false){
- const Q=sparseShapes(K),canonical=a=>{let s=a.find(x=>x!==0);return s<0?a.map(x=>-x):a;},I=[1,0,0,1],S=[0,-1,1,0],T=[1,1,0,1],V=[1,-1,0,1];
+function enumerateCandidates(K,collect=false,mode={}){
+ const Q=sparseShapes(K,mode.slack||0),canonical=a=>{let s=a.find(x=>x!==0);return s<0?a.map(x=>-x):a;},I=[1,0,0,1],S=[0,-1,1,0],T=[1,1,0,1],V=[1,-1,0,1];
  const mul=(a,b)=>canonical([a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3]]);
  const inv=a=>canonical([a[3],-a[1],-a[2],a[0]]),letters=[S,T,V],key=a=>a.join(),delta=a=>canonical([a[0],-a[1],-a[2],a[3]]);
  function neigh(A){let map=new Map;for(let x of A){map.set(key(x),x);for(let t of letters){let y=mul(x,t);map.set(key(y),y);}}return [...map.values()];}
@@ -67,9 +67,9 @@ function enumerateCandidates(K,collect=false){
  }
  const localB=[I];let prev=[I],had=new Set([key(I)]);for(let i=1;i<=3;i++){let nx=[];for(let x of prev)for(let t of letters){let y=mul(x,t);if(!had.has(key(y))){had.add(key(y));nx.push(y);}}localB.push(...nx);prev=nx;}
  const far=prev,near=localB.slice(0,localB.length-far.length);
- let ma=0,mtr=0,mc=0,mp=0,both=0,comparisons=0;const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);const seen=new Set,bad=[];let count=0,exp=0,valid=0,least=2*K;
+ let ma=0,mtr=0,mc=0,mp=0,both=0,comparisons=0;const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);const seen=new Set,bad=[],owned=[];let count=0,exp=0,valid=0,least=2*K;
  for(let [s,kk,c,n]of Q.roots(K))for(let X of cases(s,kk,c,1)){
- count++;let ck=chartkey(X);if(seen.has(ck))continue;seen.add(ck);let A=X,invA=A.map(inv),N=neigh(A),Nk=new Set(N.map(key));if(A.length!==K||N.length!==c+Q.states[s][0]+Q.states[s][1])throw Error('unexpected geometry');let A2=new Set(A.flatMap(x=>near.map(h=>key(mul(x,h)))));if(!A.every(x=>far.some(z=>!A2.has(key(mul(x,z))))))continue;exp++;for(let a of N)ma=Math.max(ma,...a.map(Math.abs));
+ count++;let ck=chartkey(X);if(seen.has(ck))continue;seen.add(ck);let A=X,invA=A.map(inv),N=neigh(A),Nk=new Set(N.map(key));if(A.length!==K||N.length!==c+Q.states[s][0]+Q.states[s][1])throw Error('unexpected geometry');let A2=new Set(A.flatMap(x=>near.map(h=>key(mul(x,h)))));if(!A.every(x=>far.some(z=>!A2.has(key(mul(x,z))))))continue;exp++;if(mode.shapesOnly){owned.push(A);continue;}for(let a of N)ma=Math.max(ma,...a.map(Math.abs));
  let U=new Map,W=new Map;for(let b of N)for(let ai of invA){let x=mul(b,ai),tr=x[0]+x[3];mtr=Math.max(mtr,Math.abs(tr));if(!tr)U.set(key(x),x);else if(Math.abs(tr)===2&&key(x)!==key(I))W.set(key(x),x);}
  function extra(hs){let ext=new Set;for(let x of A)for(let h of hs){let a=mul(h,x);const height=Math.max(...a.map(Math.abs));mc=Math.max(mc,height);
  if(height+ma>=1025)for(const b of N)for(const sg of [-1,1]){
@@ -81,7 +81,7 @@ function enumerateCandidates(K,collect=false){
  let us=[...U.values()].map(u=>[u,extra([u])]).filter(([,a])=>a),vs=[...W.values()].map(v=>[v,extra([v])]).filter(([,a])=>a);
  both+=us.length*vs.length;for(let [u,e]of us)for(let [v,d]of vs){let uv=mul(u,v);mp=Math.max(mp,Math.abs(uv[0]+uv[3]));if(Math.abs(uv[0]+uv[3])!==1)continue;let sz=new Set([...e,...d]).size+N.length;if(sz<2*K){valid++;least=Math.min(least,sz);if(collect)bad.push({A,u,v,sz});}}
  }
- return {comparisons,both,ma,mtr,mc,mp,K,count,unique:seen.size,exposed:exp,valid,least,bad};
+ return {owned,comparisons,both,ma,mtr,mc,mp,K,count,unique:seen.size,exposed:exp,valid,least,bad};
 }
 function shearLength(A,cap=100000){
  const [a,b,c,d]=A,opts=[A,[b,-a,d,-c],[-c,-d,a,b],[-d,c,b,-a]];

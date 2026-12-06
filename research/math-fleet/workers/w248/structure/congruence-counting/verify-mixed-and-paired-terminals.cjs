@@ -19,7 +19,7 @@ function bottomRows(limit){
  }
  return records;
 }
-function verify(maxPaired=19) {
+function verify(maxPaired=20) {
  const table=solveModel(3,21,4).profile;
  const rows=bottomRows(21);
  if(rows[21][1]!==35422||rows[21][2]!==469)throw Error('row-height certificate');
@@ -34,11 +34,12 @@ function verify(maxPaired=19) {
    tight.push([m,s,j,2*m-bound]);
   }
  }
- const classes=[];
+ const classes=[],exceptional=[];
+ const {exceptionalPair}=require('./near-component-pairs.cjs');
  for(let q=17;q<=maxPaired;q++){
-  function split(remaining,largest,sum){
-   if(!remaining){if(sum<2*q)throw Error('disconnected obstruction');return;}
-   for(let v=1;v<=Math.min(remaining,largest);v++)split(remaining-v,v,sum+table[v][0]/2);
+  function split(remaining,largest,sum,parts=[]){
+   if(!remaining){if(sum<2*q){const e=q===19?[13,6]:q===20?[14,6]:null;if(!e||parts.join()!==e.join()||sum!==2*q-1)throw Error('unclassified disconnected obstruction');exceptional.push(exceptionalPair(...e));}return;}
+   for(let v=1;v<=Math.min(remaining,largest);v++)split(remaining-v,v,sum+table[v][0]/2,[...parts,v]);
   }
   split(q,q-1,0);
   const cert=enumerateCandidates(q);
@@ -49,7 +50,7 @@ function verify(maxPaired=19) {
  const hist=archive.trim().split('\n').slice(1).map(line=>line.split(',').map(Number));
  if(hist.length!==1023||hist.some((a,i)=>a[0]!==i+2))throw Error('incomplete census');
  if(hist.some(a=>a[0]>=4&&a.at(-1)<=42&&a.at(-1)>a.at(-2)))throw Error('finite counterexample');
- return {rows:rows.at(-1),tight,classes,baseUnderCutoff:hist.filter(a=>a[0]>=4&&a.at(-1)<=2*maxPaired).length};
+ return {rows:rows.at(-1),tight,classes,exceptional,baseUnderCutoff:hist.filter(a=>a[0]>=4&&a.at(-1)<=2*maxPaired).length};
 }
 if(require.main===module)console.log(JSON.stringify(verify()));
 module.exports={bottomRows,verify};
