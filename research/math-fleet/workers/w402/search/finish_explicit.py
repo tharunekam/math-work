@@ -76,12 +76,14 @@ def install_distance_objects(packets, work, worker_commit, positions, manifest):
     return {"rows": total_rows, "modules": receipts, "objects": installed}
 
 
-def main(worker, canonical, mathlib, packets, work, lean_bin):
+def main(worker, canonical, mathlib, packets, work, lean_bin, clustered=False):
     work.mkdir(parents=True, exist_ok=True)
     logs = work / "receipts"
     logs.mkdir(exist_ok=True)
     manifest = json.loads((worker / "checker/explicit-final.json").read_bytes())
     positions = json.loads((worker / "checker/explicit-positions.json").read_bytes())
+    if clustered:
+        positions["targets"] = json.loads((worker / "checker/clustered-positions.json").read_bytes())["targets"]
     worker_commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=worker).decode().strip()
     canonical_commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=canonical).decode().strip()
     if canonical_commit != manifest["canonical"]:
@@ -104,7 +106,8 @@ def main(worker, canonical, mathlib, packets, work, lean_bin):
     for d in manifest["short_cases"]:
         target = next(r for r in positions["targets"] if r["distance"] == d)
         name = "ExplicitDistance" + str(d)
-        stages.append((name, worker / "explicit" / (name+".lean"), target["sha256"], [target["full_target"]]))
+        stages.append((name, worker / ("clustered" if clustered else "explicit") / (name+".lean"),
+                       target["sha256"], [target["full_target"]]))
     for item in manifest["structure"]:
         name = item["module"]
         stages.append((name, worker / "lean" / (name+".lean"), item["sha256"], []))
@@ -163,6 +166,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("worker","canonical","mathlib","packets","work","lean_bin"):
         p.add_argument(name,type=Path)
+    p.add_argument('--clustered',action='store_true')
     a=p.parse_args()
     raise SystemExit(main(a.worker.resolve(),a.canonical.resolve(),a.mathlib.resolve(),a.packets.resolve(),
-                          a.work.resolve(),a.lean_bin.resolve()))
+                          a.work.resolve(),a.lean_bin.resolve(),a.clustered))

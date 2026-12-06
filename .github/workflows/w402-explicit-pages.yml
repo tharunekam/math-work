@@ -1,4 +1,4 @@
-name: Verify and join all remaining bounded graph distance cases
+name: Prove the four remaining graph distances with bounded lookup pages and join the exact statement
 on:
   push:
     branches: [research/math-fleet/w402]
@@ -8,13 +8,15 @@ on:
       - 'research/math-fleet/workers/w402/search/finish_explicit.py'
       - 'research/math-fleet/workers/w402/explicit-final/**'
       - 'research/math-fleet/workers/w402/checker/explicit-final.json'
+      - 'research/math-fleet/workers/w402/checker/clustered-positions.json'
+      - 'research/math-fleet/workers/w402/search/clustered_tables.mjs'
 permissions:
   contents: read
   actions: read
 jobs:
   kernel:
-    runs-on: windows-latest
-    timeout-minutes: 210
+    runs-on: windows-2025
+    timeout-minutes: 345
     strategy:
       fail-fast: false
       matrix:
@@ -32,12 +34,6 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w402
-      - name: Preserve the successful three-distance archive
-        if: matrix.distance == 6
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python -c "import sys; from pathlib import Path; sys.path.insert(0,'research/math-fleet/workers/w402/search'); import archive_checked_results as c; c.ARCHIVES=((15967101201,'5ee51f190fa430a99823118c6e1688cde8e352db17a7ce6f770882d5035ad7da'),); c.main(Path('replay/receipts'))"
       - name: Verify and unpack the pinned native Windows compiler
         run: |
           $archive = Join-Path $env:RUNNER_TEMP "w402-lean-4.33.1-windows.zip"
@@ -68,7 +64,7 @@ jobs:
           persist-credentials: false
       - name: Check every contiguous row page before joining the complete distance theorem
         run: |
-          python research/math-fleet/workers/w402/search/check_explicit_pages.py research/math-fleet/workers/w402 replay mathlib "$env:W402_LEAN_BIN" ${{ matrix.distance }}
+          python research/math-fleet/workers/w402/search/check_explicit_pages.py research/math-fleet/workers/w402 replay mathlib "$env:W402_LEAN_BIN" ${{ matrix.distance }} --clustered
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Preserve original receipts, sources, numerical audits and timings
         if: always()
@@ -144,7 +140,7 @@ jobs:
           path: distance-packets
       - name: Check the exact bounded graph conclusion and all imported objects
         run: |
-          python research/math-fleet/workers/w402/search/finish_explicit.py research/math-fleet/workers/w402 canonical mathlib distance-packets finished "$env:W402_LEAN_BIN"
+          python research/math-fleet/workers/w402/search/finish_explicit.py research/math-fleet/workers/w402 canonical mathlib distance-packets finished "$env:W402_LEAN_BIN" --clustered
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Retain the complete graph receipts and original structural inputs
         if: always()

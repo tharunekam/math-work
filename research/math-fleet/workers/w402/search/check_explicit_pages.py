@@ -97,12 +97,25 @@ def split_pages(source, distance, target, *, namespace=None, prefix=None):
     return modules, imports
 
 
-def main(worker, work, mathlib, lean_bin, distance):
+def main(worker, work, mathlib, lean_bin, distance, clustered=False):
     work.mkdir(parents=True, exist_ok=True)
     receipts = work / "receipts"
     receipts.mkdir(exist_ok=True)
     manifest = json.loads((worker / "checker/explicit-positions.json").read_bytes())
     source, target = stage(worker, work, distance, manifest)
+    if clustered:
+        original = work / f"ExplicitDistance{distance}.lean"
+        rendered = work / f"ClusteredDistance{distance}.lean"
+        pins = worker / "checker/clustered-positions.json"
+        audit = subprocess.run(["node", worker / "search/clustered_tables.mjs", original, rendered, pins, str(distance)],
+                               check=True, capture_output=True, timeout=300)
+        (receipts / "clustered-lookup.json").write_bytes(audit.stdout)
+        target = next(row for row in json.loads(pins.read_bytes())["targets"] if row["distance"] == distance)
+        new = rendered.read_bytes()
+        if digest(original.read_bytes()) != target["original_sha256"] or digest(new) != target["sha256"]:
+            raise ValueError("clustered graph checksum changed")
+        original.write_bytes(new)
+        source = new.decode("utf-8")
     modules, pages = split_pages(source, distance, target)
     for name, text in modules.items():
         (work / (name + ".lean")).write_bytes(text.encode())
@@ -173,6 +186,7 @@ if __name__ == "__main__":
     for name in ("worker", "work", "mathlib", "lean_bin"):
         parser.add_argument(name, type=Path)
     parser.add_argument("distance", type=int, choices=(2, 3, 4, 5, 6))
+    parser.add_argument("--clustered", action="store_true")
     args = parser.parse_args()
     raise SystemExit(main(args.worker.resolve(), args.work.resolve(), args.mathlib.resolve(),
-                         args.lean_bin.resolve(), args.distance))
+                         args.lean_bin.resolve(), args.distance, args.clustered))
