@@ -1,0 +1,5 @@
+# Six-block extension
+
+For block length L=6 the same argument in four/five-block paper ac58b47d90420b6ce977d3aabd7abc44996253c7 applies, with every one of the eight independent block polarities included, without an historical comparison. Every one of the 9 possible choices for the unrestricted host was tested. First empty unshifted degree and count of visited finite histories by host: h=1 (72,46256824), h=2 (33,369375), h=3 (26,95708), h=4,...,9 (26,91705) each. All rows except the host may independently have arbitrary sign words of length 6, followed by either the same block or its negative. This includes independently mixing signed block lengths 1,2,3,6, since each refines to a block of length 6. The host may be completely aperiodic.
+
+The rational recurrence and the direct Cauchy-product implementation have each been executed on all nine cases. The original standalone direct run exactly reproduced every per-degree count for the h=1 case, as well as both first-empty degree and total counts for all remaining hosts. These are restricted exclusions. None supply a root solution or disproof.

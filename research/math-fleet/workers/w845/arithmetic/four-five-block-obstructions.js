@@ -78,10 +78,11 @@ const expected={
   4:[
     [69,3740054],[33,95974],[23,26752],[23,17328],
     [23,16645],[23,16645],[23,16645],[23,16645],[23,16645]],
+  6:[[72,46256824],[33,369375],[26,95708],...Array.from({length:6},()=>[26,91705])],
   5:[
     [69,7642005],[39,146406],[23,32211],[23,27073],
     [23,27073],[23,27073],[23,27073],[23,27073],[23,27073]]};
-if (!expected[length]) throw new Error("choose block length 4 or 5");
+if (!expected[length]) throw new Error("choose block length 4, 5 or 6");
 for (let h=1;h<=9;++h) {
   const [degree,nodes]=expected[length][h-1];
   const r=solve(length,h,degree,direct);

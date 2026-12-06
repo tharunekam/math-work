@@ -3,7 +3,7 @@
   "worker": "w845",
   "worker_branch": "research/math-fleet/w845",
   "run_id": "w845-mo151173-20261205t2230z",
-  "updated_at": "2026-12-06T00:00:06Z",
+  "updated_at": "2026-12-06T00:38:59Z",
   "target": "mo-151173",
   "target_url": "https://lefttosolve.com/p/mo-151173",
   "status": "IN_PROGRESS",
@@ -17,9 +17,9 @@
     "git_blob": "4120093c94b67a5bb0c7ab248672352a2db5190b"
   },
   "scope": "Entire existence or nonexistence statement for nine signed partition factors, for all coefficients.",
-  "proof_progress": "All nine original sign rows now give a flat product through unshifted degree 121, or official shifted degree 130. An independent arbitrary-precision convolution verified all 122 coefficients. The infinite root remains open.",
+  "proof_progress": "A genuine nine-row signing is independently verified through unshifted degree 131, or degree 140 after the registered X^9 shift. The deterministic 123-to-129-to-131 search reproduces the exact signs in 1183 and 20 nodes. The infinite root remains open.",
   "claim_reason": "The user expressly requested new full problems in parallel after checking and handing off existing results. All 56 prize families have an existing family filing or fleet owner. W28 continues its already-owned Erdős 50 prize investigation and tracks its accepted MO 259626 handoff.",
-  "next_action": "Extend the unrestricted projective search and exact four-even-factor lifting, inspect the queued full SMT search, and repair any diagnostics from the auxiliary Lean parity check.",
+  "next_action": "Inspect the fresh unrestricted and affine degree137 solver results, continue exact projective-state continuation from earlier stems, and repair any pending Lean parity diagnostics.",
   "operations_claim": {
     "commit": "a9f356a5309da78f26a827ac5102b316d7915402",
     "generation": 1,
@@ -52,10 +52,10 @@
   },
   "operations_heartbeat": {
     "checkpoint": {
-      "commit": "1f51546c144f6ed9d07b05985a9f5d3bd0e0a630",
+      "commit": "2f3b689ddac7c1140437ef663b8f697dd69d9b1b",
       "path": "research/math-fleet/workers/w845/STATE.json"
     },
-    "expires_at": "2026-12-06T00:34:25Z",
+    "expires_at": "2026-12-06T02:00:42Z",
     "generation": 1,
     "opened_at": "2026-12-05T22:35:16Z",
     "phase": "work",
@@ -67,7 +67,11 @@
       106,
       112,
       119,
-      121
+      121,
+      123,
+      124,
+      129,
+      131
     ],
     "independent_exhaustive_prefix_tests": 88,
     "original_root_solved": false,
@@ -84,13 +88,13 @@
     },
     "hosted_solver_run": 47580204963,
     "new_finite_construction": {
-      "unshifted_through": 121,
-      "official_shifted_through": 130,
-      "source": "arithmetic/seed121-signs.json",
-      "independent_receipt": "arithmetic/seed121-verification.json",
-      "reproducer": "arithmetic/lift.js",
-      "reproducer_receipt": "arithmetic/seed121-search-replay.json",
-      "source_attribution": "The projective guide comes from @grigiq's public degree-112 construction. W845 found the new all-nine degree-121 construction.",
+      "unshifted_through": 131,
+      "official_shifted_through": 140,
+      "source": "arithmetic/seed131-signs.json",
+      "independent_receipt": "arithmetic/seed131-verification.json",
+      "reproducer": "arithmetic/search-to131.js",
+      "standalone_verifier": "arithmetic/verify-signs.js",
+      "source_attribution": "The initial public degree-112 signs are @grigiq's. W845 found alternate projective stems, a degree-123 signing and the two exact affine extensions to degree131.",
       "full_root_proved": false
     },
     "projective_solver": {
@@ -105,7 +109,52 @@
       "reproducer": "arithmetic/four-five-block-obstructions.js",
       "transcript": "arithmetic/four-five-block-obstructions.json",
       "scope": "One arbitrary row and eight signed block-periodic rows, block lengths four and five. All ordinary length-four rows at host one use the separately attributed published exhaustive result.",
-      "lean_checked": false
+      "lean_checked": false,
+      "six_block_paper": "arithmetic/six-block-obstructions.md"
+    },
+    "solver_regression": {
+      "unique_small_prefix_cases": 88,
+      "traversals": [
+        {
+          "random_seed": null
+        },
+        {
+          "random_seed": 0
+        },
+        {
+          "random_seed": 2
+        },
+        {
+          "random_seed": 17
+        }
+      ],
+      "all_passed": true,
+      "receipt": "arithmetic/seeded-reference-results.json"
+    },
+    "full_prefix_counts": {
+      "researcher_enumerated_through": 21,
+      "root_independent_raw_enumeration_through": 15,
+      "root_projective_join_replay_through": 15,
+      "normalized_first_sign": 1,
+      "full_count_at_15": 1203389,
+      "feasible_projective_count_at_15": 12128,
+      "direct_code": "arithmetic/direct-full-count.js",
+      "join_code": "arithmetic/full-checkpoint.js",
+      "root_receipt": "arithmetic/full-checkpoint-root15.json"
+    },
+    "frozen121_experiment": {
+      "result": "26 actual complete prefixes were found in the selected lift sample, and each failed the next even-degree extension.",
+      "scope": "Public guide through99, raw filter31, cap4096 lifts per terminal; 22 terminal caps reached.",
+      "result_file": "arithmetic/next-even-results.json",
+      "full_root_proved": false
+    },
+    "next_hosted_search": {
+      "status": "queued_by_this_push",
+      "calibration_horizon": 131,
+      "affine_fixed_through": 74,
+      "affine_horizon": 137,
+      "unrestricted_horizon": 137,
+      "scope": "Finite arithmetic search with exact replay of every positive result."
     }
   },
   "public_desk_claim": {

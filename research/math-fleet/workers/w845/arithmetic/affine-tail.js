@@ -42,6 +42,21 @@ function extend(seed, first, horizon, options = {}) {
     truncatedProduct(k + 1, horizon - first));
   const layers = Array.from({ length: horizon + 1 }, (_, d) =>
     Array.from({ length: count }, (_, k) => k + 1).filter(k => d % k === 0));
+  // An explicit seed selects reproducible degree-wise mask order.
+  // With no seed, the existing capacity-based heuristic remains in use.
+  const masksByDegree = layers.map(fresh =>
+    Array.from({ length: 2 ** fresh.length }, (_, bits) => bits));
+  let randomState = options.randomSeed >>> 0;
+  if (options.randomSeed !== undefined && options.randomSeed !== 0) {
+    for (let d = horizon; d >= first; d--) {
+      const masks = masksByDegree[d];
+      for (let j = masks.length - 1; j > 0; j--) {
+        randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0;
+        const index = Math.floor(randomState / 4294967296 * (j + 1));
+        [masks[j], masks[index]] = [masks[index], masks[j]];
+      }
+    }
+  }
   const capacity = Array.from({ length: horizon + 2 }, () => Array(horizon + 1).fill(0));
   for (let d = horizon; d >= first; d--) {
     capacity[d] = capacity[d + 1].slice();
@@ -71,7 +86,7 @@ function extend(seed, first, horizon, options = {}) {
     }
     const fresh = layers[d];
     const choices = [];
-    for (let bits = 0; bits < 2 ** fresh.length; bits++) {
+    for (const bits of masksByDegree[d]) {
       const signs = fresh.map((_, i) => (bits & (1 << i)) ? -1 : 1);
       const value = residual[d] + signs.reduce((a, b) => a + b, 0);
       if (Math.abs(value) > 1) continue;
@@ -95,7 +110,7 @@ function extend(seed, first, horizon, options = {}) {
         choices.push({ signs, delta, score: score + (options.preferSeed ? 1000 * changes : 0) });
       }
     }
-    choices.sort((a, b) => a.score - b.score);
+    if (options.randomSeed === undefined) choices.sort((a, b) => a.score - b.score);
     for (const choice of choices) {
       for (let i = 0; i < fresh.length; i++) rows[fresh[i] - 1][d / fresh[i]] = choice.signs[i];
       for (let m = d; m <= horizon; m++) residual[m] += choice.delta[m - d];
