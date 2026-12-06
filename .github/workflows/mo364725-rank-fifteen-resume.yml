@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 6139f8e270575035c7a1fdae433c4ee84b250761
+          ref: ddd0c765b3baa472be4c59cde942cbaedc907b6f
           path: worker
           persist-credentials: false
           sparse-checkout: /research/lefttosolve/mo-364725/order-fifteen-resume/
@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
           mkdir -p results
           cd worker/research/lefttosolve/mo-364725/order-fifteen-resume
-          test "$(git hash-object RankFifteenCubic.lean)" = 0d31f2cfc6a591db4e4c2c12faacbc557049fce9
+          test "$(git hash-object RankFifteenCubic.lean)" = aca2358fe3db9c21e1c4c4761ec98118cf7840cb
           test "$(git hash-object check15.js)" = 9980a985bec7f3a3f71b8a59e93d85bdebbf1332
           sha256sum RankFifteenCubic.lean check15.js ORDER-FIFTEEN-CUBIC.md CHECK.json > ../../../../../results/SHA256SUMS
           node check15.js | tee ../../../../../results/local-check.txt
@@ -48,7 +48,7 @@ jobs:
           cp worker/research/lefttosolve/mo-364725/order-fifteen-resume/RankFifteenCubic.lean formal/
           git -C worker rev-parse HEAD > results/source-commit.txt
           git -C formal rev-parse HEAD > results/formal-commit.txt
-          test "$(cat results/source-commit.txt)" = 6139f8e270575035c7a1fdae433c4ee84b250761
+          test "$(cat results/source-commit.txt)" = ddd0c765b3baa472be4c59cde942cbaedc907b6f
           test "$(cat results/formal-commit.txt)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum -c
       - name: Install pinned Lean and Mathlib cache
