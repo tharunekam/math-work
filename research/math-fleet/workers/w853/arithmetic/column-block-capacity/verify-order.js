@@ -4,7 +4,15 @@ function verifyOrder(n){
   if(!Number.isInteger(n)||n<4||n>69)throw Error("order");
   const ix=require("./order"+n+"/receipt.json");let copies=0n,strict=0n,identity=0n;
   for(let first=1;first<n;first++){
-    const value=verifyShard(require("./order"+n+"/first-"+first+".json"));
+    const key="./order"+n+"/first-"+first+".json";
+    let packet;
+    if(ix.storage==="gzip"){
+      const bytes=require("node:zlib").gunzipSync(require("node:fs").readFileSync(require("node:path").join(__dirname,key+".gz")));
+      const hash=require("node:crypto").createHash("sha256").update(bytes).digest("hex");
+      if(hash!==ix.packetSHA256[first-1])throw Error("packet digest "+first);
+      packet=JSON.parse(bytes.toString("utf8"));
+    }else packet=require(key);
+    const value=verifyShard(packet);
     if(value.first!==first||value.n!==n||value.open!=="0"||JSON.stringify(value)!==JSON.stringify(ix.shards[first-1]))throw Error("shard "+first);
     strict+=BigInt(value.strict);identity+=BigInt(value.identity);
   }
