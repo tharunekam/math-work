@@ -1119,11 +1119,11 @@ theorem small_boundary_surplus {f p : Nat} (shape : Realized 0 f p)
   have h₁ : f < lower 0 f := by simpa [hn] using hl
   exact Nat.lt_of_lt_of_le h₁ (lower_bound shape (by omega))
 
-theorem shortlex_signed_count (prefix rotation endingTranslation endingRotation extra : Nat)
-    (hT : endingTranslation ≤ prefix)
+theorem shortlex_signed_count (prefixCount rotation endingTranslation endingRotation extra : Nat)
+    (hT : endingTranslation ≤ prefixCount)
     (hR : endingRotation ≤ 2*rotation)
-    (hDel : endingRotation + rotation ≤ prefix + extra) :
-    3*(endingTranslation + endingRotation) ≤ 5*prefix+2*extra := by omega
+    (hDel : endingRotation + rotation ≤ prefixCount + extra) :
+    3*(endingTranslation + endingRotation) ≤ 5*prefixCount+2*extra := by omega
 
 end CayleyGrowth.TerminalContour
 
