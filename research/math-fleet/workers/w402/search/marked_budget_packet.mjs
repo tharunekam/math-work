@@ -2,6 +2,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { clipBlocks, markedPattern, newLeaf } from "./marked_packet.mjs";
 
 function graphTarget(path) {
@@ -19,23 +20,23 @@ function graphPremises(distance) {
     "    (∀ c, G.Adj a c ∨ G.Adj b c → G.degree c = 3) →\n";
 }
 
-function caseReduction(path, d, fullRoot, currentRoot, excluded, chosen, diagrams) {
+function caseReduction(path, d, fullRoot, currentRoot, excluded, chosen, diagrams, stronger = null) {
   const {stem, parent, last} = graphTarget(path);
   const ns = "OMA.R_"+stem.replaceAll(".","_")+"_R1";
-  const context = "V G a b conn distance cap floor ordinary atA atB near";
+  const context = "V G a b conn distance cap floor ordinary atA atB near"+(stronger?" independent smaller":"");
   const negativeNames = excluded.map((_, i) => "absent"+i);
   const negative = excluded.map(id => "(¬ "+markedPattern(diagrams.get(id)).pred+")");
   const position = currentRoot === fullRoot ? [] : [markedPattern(diagrams.get(currentRoot)).pred];
   const child = markedPattern(diagrams.get(chosen)).pred;
   function proposition(name, conditions, description) {
-    return "/-- "+description+" -/\ndef "+name+" : Prop :=\n  "+graphPremises(d)+
+    return "/-- "+description+" -/\ndef "+name+" : Prop :=\n  "+(stronger || graphPremises(d))+
       conditions.map(p=>"    "+p+" →\n").join("")+"    ∃ k : ℕ, 2 ≤ k ∧ cycleGraph (2^k) ⊑ G\n\n";
   }
   const header = "import "+parent.replace("OMA.","OMAReductions.")+"\n\nnamespace "+ns+"\n\nopen SimpleGraph\n\n";
   const present = proposition("H1", [...negative, child], "The specified marked subgraph occurs.");
   const absent = proposition("H2", [...negative, "(¬ "+child+")", ...position], "The specified marked subgraph is absent in the current case.");
   const inherited = position.length ? ["current"] : [];
-  const params = ["V","_","G","_","a","b","conn","distance","cap","floor","ordinary","atA","atB","near",...negativeNames,...inherited];
+  const params = ["V","_","G","_","a","b","conn","distance","cap","floor","ordinary","atA","atB","near",...(stronger?["independent","smaller"]:[]),...negativeNames,...inherited];
   const proof = "theorem main : H1 → H2 → "+parent+"."+last+" := by\n"+
     "  intro present absent "+params.join(" ")+"\n  by_cases found : "+child+"\n"+
     "  · exact present "+context+" "+[...negativeNames,"found"].join(" ")+"\n"+
@@ -90,7 +91,7 @@ function proveActiveIntervals(source, intervals) {
   return out;
 }
 
-function emitDistance(source, sourcePath, plan, kernel, write, digest) {
+function emitDistance(source, sourcePath, plan, kernel, write, digest, growth=null) {
   const patterns = new Map(plan.diagrams.map(p=>[p.id,p]));
   const all = [...patterns.values()];
   let physical=0, diagrams=0;
@@ -103,14 +104,14 @@ function emitDistance(source, sourcePath, plan, kernel, write, digest) {
       const clipped=clipBlocks(source,leaf.intervals,excluded,plan.rows,digest);
       const group={ns:parent,module:parent.replace("OMA.","OMAReductions.")};
       const item={root,excluded_patterns:excluded};
-      const leafSource=newLeaf(source,clipped.source,group,plan.distance,node.leaf,item,all,leaf.intervals,kernel,parent+"."+last);
+      const leafSource=newLeaf(source,clipped.source,group,plan.distance,node.leaf,item,all,leaf.intervals,kernel,parent+"."+last,growth?.bridge);
       write(path,proveActiveIntervals(leafSource,leaf.intervals),{role:"marked graph proof",distance:plan.distance,
         root,removed:excluded,rows:leaf.active,closed_ids_sha256:leaf.ids_sha256,clipped:clipped.receipt});
       physical+=leaf.active;
       return;
     }
     if (!patterns.has(node.diagram)) throw Error("unknown graph diagram");
-    const part=caseReduction(path,plan.distance,plan.root,root,excluded,node.diagram,patterns);
+    const part=caseReduction(path,plan.distance,plan.root,root,excluded,node.diagram,patterns,growth?.premises);
     write(part.path,part.text,{role:"marked graph reduction",distance:plan.distance,root,excluded,child:node.diagram});
     diagrams++;
     visit(node.present, part.children[0], node.diagram, excluded);
@@ -220,6 +221,10 @@ function generate(worker,plans,output) {
     largest_source:Math.max(...files.map(f=>f.bytes)),pilot:measured.path,pilot_rows:measured.rows}));
 }
 
-const args=process.argv.slice(2);
-if(args.length!==3)throw Error("usage: marked_budget_packet.mjs WORKER PLANS OUTPUT");
-generate(...args);
+export {emitDistance,graphTarget};
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const args=process.argv.slice(2);
+  if(args.length!==3)throw Error("usage: marked_budget_packet.mjs WORKER PLANS OUTPUT");
+  generate(...args);
+}

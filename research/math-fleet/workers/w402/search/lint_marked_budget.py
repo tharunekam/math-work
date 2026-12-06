@@ -7,11 +7,13 @@ import subprocess
 import sys
 
 
-def main(worker, canonical, packet):
+def main(worker, canonical, packet, growth=False):
     manifest = json.loads((packet/"manifest.json").read_bytes())
-    original = json.loads((worker/"checker/verified-stock-packet.json").read_bytes())
-    if (manifest["canonical"] != original["canonical"] or manifest["rows"] != 71134
-            or manifest["maximum"] > 1800 or not manifest["files"]):
+    name = "self-contained-packet.json" if growth else "verified-stock-packet.json"
+    original = json.loads((worker/"checker"/name).read_bytes())
+    rows, limit, cases = (12272, 1200, 33) if growth else (71134, 1800, 161)
+    if (manifest["canonical"] != original["canonical"] or manifest["rows"] != rows
+            or manifest["maximum"] > limit or len(manifest["files"]) != cases):
         raise ValueError("wrong theorem or graph row budget")
     def oid(name):
         return subprocess.check_output(["git","rev-parse","--verify",name],cwd=canonical).decode().strip()
@@ -53,4 +55,5 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("worker","canonical","packet"):
         parser.add_argument(name,type=lambda p: Path(p).resolve())
+    parser.add_argument("--growth", action="store_true")
     main(**vars(parser.parse_args()))

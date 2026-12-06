@@ -100,12 +100,15 @@ function newReduction(canonicalPath, originalDistance, patterns) {
     leaves:supp.map((_,j)=>"proofs/"+p+".R1.H"+(j+1)+".lean")};
 }
 
-function newLeaf(original, clip, reduced, distance, index, item, patterns, intervals, kernel, target = reduced.ns+".H"+(index+1)) {
-  const old = "Erdos64BoundedCycles.LocalDistance"+distance;
+function newLeaf(original, clip, reduced, distance, index, item, patterns, intervals, kernel, target = reduced.ns+".H"+(index+1), growthBridge = null) {
+  const growth = growthBridge !== null;
+  const old = "Erdos64BoundedCycles."+(growth?"GrowthDistance":"LocalDistance")+distance;
+  const assumptions = growth ? "independent smaller " : "";
   const ns = old+"Region"+(index+1);
   const sourceStart = clip.indexOf("namespace "+old+"\n");
   if(sourceStart<0)throw Error("local certificate absent");
-  const moduleBody=kernel.slice(kernel.indexOf("namespace Erdos64BoundedCycles"),kernel.indexOf("#print axioms")).trim()+"\n\n";
+  const moduleBody=[kernel,growthBridge].filter(Boolean).map(text=>
+    text.slice(text.indexOf("namespace Erdos64BoundedCycles"),text.indexOf("#print axioms")).trim()+"\n\n").join("");
   let s = clip.slice(0,sourceStart).replace(/^import OMAReductions\.[^\n]+/, "import "+reduced.module) +
     moduleBody + clip.slice(sourceStart);
   const one=(from,to)=>{if(s.split(from).length!==2)throw Error("nonunique source anchor: "+from.slice(0,90));s=s.replace(from,()=>to);};
@@ -127,18 +130,21 @@ function newLeaf(original, clip, reduced, distance, index, item, patterns, inter
       "  simp only [List.mem_cons, List.not_mem_nil, or_false] at he\n"+
       "  rcases he with "+edges.map(()=>"rfl").join(" | ")+" <;> decide\n";
   }).join("\n");
-  const oldGood="private abbrev Good (i : ℕ) := pairedRow db mask "+distance+" 21 i (rowActions i) = true";
-  one(oldGood,remarks+"\nprivate abbrev Good (i : ℕ) := (if active i then pairedRow db mask "+distance+" 21 i (rowActions i) else true) = true");
-  const all=s.indexOf("private theorem allRows "), later=s.indexOf("set_option maxRecDepth",all);
+  const localStart=s.indexOf("namespace "+old+"\n");
+  const localGood=s.slice(localStart).match(/^private abbrev Good \(i : ℕ\) := (.+) = true$/m);
+  if(!localGood)throw Error("local checked-row predicate missing");
+  one(localGood[0],remarks+"\nprivate abbrev Good (i : ℕ) := (if active i then "+localGood[1]+" else true) = true");
+  const all=s.indexOf("private theorem allRows ",localStart), later=s.indexOf("set_option maxRecDepth",all);
   const extract=s.slice(all,later), total=Number(extract.match(/\(i : Fin (\d+)\)/)[1]);
   const witness=extract.match(/simpa using ([^\n]+)/)[1];
+  const sound=extract.slice(extract.indexOf("  apply "),extract.indexOf("  simpa using "));
+  if(!sound.startsWith("  apply ") || sound.trim().split("\n").length!==2)throw Error("local row soundness derivation differs");
   const exc=excluded.map((id,j)=>"(no"+j+" : ¬ "+markedPattern(patterns.find(z=>z.id===id)).pred+")").join("\n    ");
   const allThm="private theorem allRows {V : Type*} {G : SimpleGraph V} {a b : V}\n    "+
     (exc?exc+"\n    ":"")+"(i : Fin "+total+") (present : ∃ xs, Placement G a b xs (db i).order (db i).edges) :\n"+
     "    guardedRowValid db guard 21 i = true := by\n"+
     "  by_cases live : active i = true\n"+
-    "  · apply maskedRow_sound db mask witness encoded "+distance+" 21 i\n"+
-    "    apply pairedRow_sound db mask witness "+distance+" 21 i (rowActions i) rfl (fun _ => rfl)\n"+
+    "  · "+sound.trim().replace("\n  apply ","\n    apply ")+"\n"+
     "    have ok : Good i := by simpa using "+witness+"\n"+
     "    simpa [Good, live] using ok\n"+
     "  · have dead : active i = false := by cases h : active i <;> simp_all\n"+
@@ -146,7 +152,7 @@ function newLeaf(original, clip, reduced, distance, index, item, patterns, inter
     "    obtain ⟨xs, placed⟩ := present\n"+
     "    exact (marked_order_zero_impossible placed (by simp [db, rowOrder, kept, dead"+excluded.map((_,j)=>", hit"+j).join("")+"])).elim\n\n";
   s=s.slice(0,all)+allThm+s.slice(later);
-  const signature=s.indexOf("theorem complete {V : Type*}"),finish=s.indexOf("end "+old,signature);
+  const signature=s.indexOf("theorem complete {V : Type",all),finish=s.indexOf("end "+old,signature);
   if(signature<0||finish<signature)throw Error("missing completion shape");
   const oldTheorem=s.slice(signature,finish), cut=oldTheorem.indexOf(" : Dyadic G :=");
   if(cut<0)throw Error("statement differs");
@@ -155,9 +161,12 @@ function newLeaf(original, clip, reduced, distance, index, item, patterns, inter
   if(exc)header+="\n    "+exc;
   if(positive)header+="\n    (yes : "+markedPattern(positive).pred+")";
   const unusedConn = positive ? header.replace("(connected : G.Connected)","(_connected : G.Connected)") : header;
+  const growthFuel=growth ? Number(clip.slice(sourceStart).match(/growthGuard programs growthWord (\d+) 21/)[1]) : 0;
+  const theorem=growth ? "growth_search_from_marked_row" : "local_search_from_marked_row";
+  const advice=growth ? assumptions+"programs growthWord "+growthFuel+" " : "";
   const finishProof=unusedConn+" : Dyadic G := by\n"+
-    "  apply local_search_from_marked_row (total := "+total+") (root := "+item.root+") G\n"+
-    "    distance cap floor ordinary atA atB near db witness (by decide)\n"+
+    "  apply "+theorem+" (total := "+total+") (root := "+item.root+") G\n"+
+    "    distance cap floor ordinary atA atB near "+advice+"db witness (by decide)\n"+
     (positive?"  · exact diagram"+positive.id+".mpr yes\n":
      "  · exact marked_root_of_distance G connected (by decide : 0 < "+distance+") distance (db "+item.root+") ["+Array.from({length:distance+1},(_,j)=>j).join(",")+"] (by decide +kernel)\n")+
     "  · exact allRows "+excluded.map((_,j)=>"no"+j).join(" ")+"\n\n";
@@ -166,8 +175,8 @@ function newLeaf(original, clip, reduced, distance, index, item, patterns, inter
   const last=s.indexOf("theorem OMA.solution :");
   const names=excluded.map((_,j)=>"no"+j).concat(positive?["yes"]:[]);
   s=s.slice(0,last)+"theorem OMA.solution : "+target+" := by\n"+
-    "  intro V _ G _ a b conn distance cap floor ordinary atA atB near "+names.join(" ")+"\n"+
-    "  exact "+ns+".complete G conn distance cap floor ordinary atA atB near "+names.join(" ")+"\n";
+    "  intro V _ G _ a b conn distance cap floor ordinary atA atB near "+assumptions+names.join(" ")+"\n"+
+    "  exact "+ns+".complete G conn distance cap floor ordinary atA atB near "+assumptions+names.join(" ")+"\n";
   if(s.includes("#print axioms")||s.includes("import ExplicitGraphCore")||s.includes("\nsorry"))throw Error("research-only instruction reached submission");
   return s;
 }
