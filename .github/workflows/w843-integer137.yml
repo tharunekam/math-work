@@ -1,0 +1,41 @@
+name: W843 independent exact integer certificate at cutoff 137
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-integer137.yml'
+      - 'research/math-fleet/workers/w843/finite-next/checkpoint-coverage.py'
+      - 'research/math-fleet/workers/w843/finite137/witness137.json'
+      - 'research/math-fleet/workers/w843/finite137/alignment.json'
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      WORKER: research/math-fleet/workers/w843
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/finite109/rapid/generate-profile.mjs
+            /research/math-fleet/workers/w843/finite-next/
+            /research/math-fleet/workers/w843/finite137/
+            /research/math-fleet/workers/w843/operations/archive_worker_receipt.py
+      - name: Generate, verify and commit each phase on its declared worker path
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I "$WORKER/finite-next/checkpoint-coverage.py" 137 results --publish
+      - name: Preserve the complete integer reconstruction
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w843-integer137-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
