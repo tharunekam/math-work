@@ -46,7 +46,7 @@
     "notes_at_claim": 0
   },
   "remaining": [
-    "Reconcile filing order, post the verified one-file submission and track the upstream verdict."
+    "Finish the all-author PR-head check, submit the verified fork and track its upstream verdict."
   ],
   "direct_argument": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/DIRECT-REMOVAL.md",
   "last_research_checkpoint_utc": "2026-12-06T07:07:30Z",
@@ -192,7 +192,7 @@
     "four_column_row_bound": "m <= q^3",
     "density_lower_bound": "exp(-C * eta^(-7) * log(2/eta)^7)",
     "host_threshold_upper_bound": "exp(C * eta^(-7) * log(2/eta)^7)",
-    "status": "source_reviewed_kernel_pending",
+    "status": "parameter_conditional_and_all_orders_theorems_kernel_verified",
     "helper_modules": [
       "W390PackingDecay.lean",
       "W390SharpParameters.lean",
@@ -206,8 +206,8 @@
       "W390LandmarkDecay.lean"
     ],
     "remaining": [
-      "Obtain native receipts for the parameterized bounded approximation, explicit removal candidate and downstream density results.",
-      "Resolve any checker diagnostics on the affected research modules."
+      "Check the revised label-cardinality and sharp landmark-parameter modules.",
+      "Obtain the native result for the separately patched explicit-modulus and density-gap modules."
     ],
     "verified_helpers": {
       "run_id": 47569132844,
@@ -230,18 +230,25 @@
     },
     "additional_candidates": {
       "source_reviewed_kernel_pending": [
-        "W390BalancedParameters.lean",
         "W390LabelCardinality.lean",
-        "W390LandmarkDecay.lean",
-        "W390SharpLandmarkParameters.lean",
-        "W390QuantitativeRemoval.lean"
+        "W390SharpLandmarkParameters.lean"
       ],
       "landmark_length": "ceil(256/epsilon) * clog(2, ceil(128/epsilon))",
       "label_count": "((m+1)*2^m)^(k+l) * 2^(k*l)",
       "balanced_denominator": "floor(8*(9*K+3)/eta)+1+K+1",
       "landmark_parameter_theorem": "W390Packing.landmark_parameters_sharp",
       "small_order_theorem": "W390Canonical.simultaneous_induced_removal_all_orders",
-      "finite_removal_theorem": "W390QuantitativeRemoval.removal_with_explicit_parameters"
+      "finite_removal_theorem": "W390QuantitativeRemoval.removal_with_explicit_parameters",
+      "native_verified": {
+        "all_orders_qualitative": "W390Canonical.simultaneous_induced_removal_all_orders",
+        "all_orders_closure": 33,
+        "finite_parameter_conditional": "W390QuantitativeRemoval.removal_with_explicit_parameters",
+        "finite_parameter_closure": 30,
+        "assumption": "A bounded-table approximation at K, N, and delta_0 with error eta/32.",
+        "landmark_decay": "W390LandmarkDecay.sample_decay",
+        "balanced_density": "W390BalancedParameters.density_lower_bound",
+        "pivot_count": "W390Packing.total_pivot_bound_cubic"
+      }
     },
     "explicit_finite_modulus": {
       "theorem": "W390ExplicitRemoval.all_positive_tolerances",
@@ -275,6 +282,19 @@
       "phase": "source_complete_native_pending",
       "source": "W390SharpEditLower.lean",
       "description": "Sharp inequality |singleFour G| <= (n-3) editCost(G,H) for a uniform repair H with no one-edge quartets; a singleton edge attains equality."
+    },
+    "native_closure_review": {
+      "native_revision": "db22c6e51faa9dafc600391b88aa96e45173e64e",
+      "current_sources_at": "e6b4c08631baa878526dcf99df0c3d5e0e8742d2",
+      "run": 47596330639,
+      "job": 145921730578,
+      "artifact": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/receipts/47596330639/quantitative-closure.json",
+      "artifact_blob": "a45f6519a2f95835d42ea285285c5190969ef7cd",
+      "complete_clean_root_closures": 14,
+      "examined_roots": 16,
+      "distinct_modules": 48,
+      "unchanged_clean_modules": 46,
+      "registered_fork_unchanged": true
     }
   },
   "verification_history": {
@@ -412,5 +432,15 @@
       "verdict": "accepted",
       "exit_code": 0
     }
-  ]
+  ],
+  "publication_checks": {
+    "site_observed_utc": "2026-12-06T11:12:27Z",
+    "site_receipt": "research/math-fleet/workers/w390/evidence/live-filing-20261206T111227Z/result.json",
+    "recent_batch_observations": 766,
+    "batch_receipt": "research/math-fleet/workers/w390/evidence/batch-filing-changes-20261206T114758Z.json",
+    "all_title_native_run": 47645958025,
+    "all_title_job": 146070826347,
+    "fork_commit": "5340cab5edcc7912b0e2605c426536adf7966d24",
+    "exact_file_last_verified_vacant": "b83b5f498f329683a1f5af2e18de1694052d1fcb"
+  }
 }

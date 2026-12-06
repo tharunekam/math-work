@@ -1,0 +1,1205 @@
+{
+  "schema": 1,
+  "repository": "tharunekam/math-work",
+  "source_dir": "research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2",
+  "worker": {
+    "commit": "e6b4c08631baa878526dcf99df0c3d5e0e8742d2",
+    "source_tree": "29e9501ebd422f9e01fc5c5a29a60b88dafab594",
+    "helpers_blob": "dc8f321adf6a81b65e38d0faebc43feb2f57b7a5"
+  },
+  "native": {
+    "commit": "db22c6e51faa9dafc600391b88aa96e45173e64e",
+    "source_tree": "550ea9d46d4c06e572347eaad5c3a5975a76dcba",
+    "helpers_blob": "85c763bae327695b88e5d7fbaec0900a5c33ec29",
+    "run": 47596330639,
+    "job": 145921730578,
+    "repair_pass": 3,
+    "summary_blob": "3616c90e2541aa4fc1c1638e0703afc984fad768",
+    "log_blob": "c5c3a16f8df1ec5f48fc76daae0165a880ae9fce",
+    "log_sha256": "cc79cae346338e3e321a610c6bfa2f748d227c28acfb948cbb3a19f15810abba",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "quiet_passes": 115,
+    "direct_diagnostics": 15,
+    "skipped": 33
+  },
+  "method": "Both complete source directory trees and their helper manifests were compared. Every current source Git blob below was read and its Git OID recomputed from its actual UTF-8 bytes. Local edges follow the checker import rule. The two source changes were read at both revisions and have the same local import lists. For all 48 rows the native/current declaration audit lists match exactly. The original pass allows only propext, Classical.choice and Quot.sound and requires a quiet compiler. Dependency counts include the root itself.",
+  "source_modules": {
+    "W390AggregateError.lean": {
+      "worker_blob": "bfa41665251bbffc90850b1500096c3b3b64460f",
+      "native_blob": "bfa41665251bbffc90850b1500096c3b3b64460f",
+      "imports": [
+        "W390LabelCounts.lean"
+      ],
+      "audit": [
+        "W390Representatives.atTriple",
+        "W390Representatives.representativeValue",
+        "W390Representatives.originalTableError",
+        "W390Representatives.orderedError",
+        "W390Representatives.populationWeight",
+        "W390Representatives.orderedError_bound",
+        "W390Representatives.sum_over_labelCells",
+        "W390Representatives.originalTableError_eq",
+        "W390Representatives.mean_orderedError_bound"
+      ],
+      "db22": "passed"
+    },
+    "W390AllOrders.lean": {
+      "worker_blob": "03372ac370237d8f31ecb7a8bc61cf9bd34f8e89",
+      "native_blob": "03372ac370237d8f31ecb7a8bc61cf9bd34f8e89",
+      "imports": [
+        "W390Canonical.lean"
+      ],
+      "audit": [
+        "W390Canonical.count_eq_zero_of_small_order",
+        "W390Canonical.RepairAt",
+        "W390Canonical.repair_all_orders_of_threshold",
+        "W390Canonical.simultaneous_induced_removal_all_orders"
+      ],
+      "db22": "passed"
+    },
+    "W390AnchorBlocks.lean": {
+      "worker_blob": "934f379844274b65eb2d756c2c8b0769492db703",
+      "native_blob": "934f379844274b65eb2d756c2c8b0769492db703",
+      "imports": [
+        "W390Landmark.lean",
+        "W390PackingDensity.lean"
+      ],
+      "audit": [
+        "W390AnchorBlocks.disagreement",
+        "W390AnchorBlocks.pairError",
+        "W390AnchorBlocks.RowLabel",
+        "W390AnchorBlocks.readRow",
+        "W390AnchorBlocks.block_of_centers",
+        "W390AnchorBlocks.table",
+        "W390AnchorBlocks.predict_eq_table",
+        "W390AnchorBlocks.AnchorLabel",
+        "W390AnchorBlocks.vertexRule",
+        "W390AnchorBlocks.graphPredict",
+        "W390AnchorBlocks.predict_edges",
+        "W390AnchorBlocks.tripleError",
+        "W390AnchorBlocks.triple_triangle",
+        "W390AnchorBlocks.graphPredict_coupling",
+        "W390AnchorBlocks.bounded_vertex_predictor",
+        "W390AnchorBlocks.pivotSum",
+        "W390AnchorBlocks.sampledRule",
+        "W390AnchorBlocks.badOrdered",
+        "W390AnchorBlocks.expected_graphPredict_error"
+      ],
+      "db22": "passed"
+    },
+    "W390ApproximateLinks.lean": {
+      "worker_blob": "b2bd4aaf067194f430699f70a2c2a1429c70b4b5",
+      "native_blob": "b2bd4aaf067194f430699f70a2c2a1429c70b4b5",
+      "imports": [
+        "W390PivotCount.lean"
+      ],
+      "audit": [
+        "W390Packing.normalize_pivot_count",
+        "W390Packing.badLinkPivots",
+        "W390Packing.approximate_link_covers"
+      ],
+      "db22": "passed"
+    },
+    "W390Approximation.lean": {
+      "worker_blob": "025ef647cb736c372202fcc5f5a8e55784489bc2",
+      "native_blob": "025ef647cb736c372202fcc5f5a8e55784489bc2",
+      "imports": [
+        "W390Quartets.lean",
+        "W390AnchorBlocks.lean"
+      ],
+      "audit": [
+        "W390Approximation.BoundedApproximation",
+        "W390Approximation.reindex"
+      ],
+      "db22": "passed"
+    },
+    "W390BalancedParameters.lean": {
+      "worker_blob": "c2bd28f30a4d54225d5f0d7e71623aa41421fa5d",
+      "native_blob": "c2bd28f30a4d54225d5f0d7e71623aa41421fa5d",
+      "imports": [],
+      "audit": [
+        "W390BalancedParameters.blockDenominator",
+        "W390BalancedParameters.label_count_lt",
+        "W390BalancedParameters.denominator_bounds",
+        "W390BalancedParameters.balancedDensity",
+        "W390BalancedParameters.density_lower_bound"
+      ],
+      "db22": "passed"
+    },
+    "W390BinaryDecay.lean": {
+      "worker_blob": "0192df97a386aa06165f4585eb929356050743f6",
+      "native_blob": "0192df97a386aa06165f4585eb929356050743f6",
+      "imports": [],
+      "audit": [
+        "W390BinaryDecay.half_decay",
+        "W390BinaryDecay.sixteen_blocks_decay"
+      ],
+      "db22": "passed"
+    },
+    "W390Blocks.lean": {
+      "worker_blob": "23ea65892aa4a387ebbeabe9c4171f5a1025e282",
+      "native_blob": "23ea65892aa4a387ebbeabe9c4171f5a1025e282",
+      "imports": [
+        "W390Representatives.lean"
+      ],
+      "audit": [
+        "W390Blocks.Valid",
+        "W390Blocks.remainder",
+        "W390Blocks.mem_remainder",
+        "W390Blocks.exists_maximal",
+        "W390Blocks.remainder_color_lt",
+        "W390Blocks.remainder_card_le",
+        "W390Blocks.label",
+        "W390Blocks.fiber_bounds",
+        "W390Blocks.original_color",
+        "W390Blocks.balanced_refinement"
+      ],
+      "db22": "passed"
+    },
+    "W390Bounded.lean": {
+      "worker_blob": "9f12e3acfbec228f2687b8bc2d532200baf31ff3",
+      "native_blob": "9f12e3acfbec228f2687b8bc2d532200baf31ff3",
+      "imports": [
+        "W390Approximation.lean",
+        "W390LandmarkParameters.lean"
+      ],
+      "audit": [
+        "W390Approximation.choose_good_samples",
+        "W390Approximation.finite_approximation",
+        "W390Approximation.bounded_approximation"
+      ],
+      "db22": "passed"
+    },
+    "W390Canonical.lean": {
+      "worker_blob": "e4aa97ad7a5e26de7e03e660b5a296fa6eb27cc1",
+      "native_blob": "e4aa97ad7a5e26de7e03e660b5a296fa6eb27cc1",
+      "imports": [
+        "W390Bounded.lean",
+        "W390RemovalProof.lean"
+      ],
+      "audit": [
+        "W390Canonical.simultaneous_induced_removal"
+      ],
+      "db22": "passed"
+    },
+    "W390CleanFacts.lean": {
+      "worker_blob": "1683254afe1bd415f5c01775cd1232e22b2de888",
+      "native_blob": "1683254afe1bd415f5c01775cd1232e22b2de888",
+      "imports": [
+        "W390PullClean.lean",
+        "W390LocalStructure.lean"
+      ],
+      "audit": [
+        "W390Clone.cleanOn_univ_iff",
+        "W390Clone.violations",
+        "W390Clone.mem_violations"
+      ],
+      "db22": "passed"
+    },
+    "W390CleanRepair.lean": {
+      "worker_blob": "6d280a49c210f791cf863c6a8c911cb5229ac327",
+      "native_blob": "6d280a49c210f791cf863c6a8c911cb5229ac327",
+      "imports": [
+        "W390OrderedEdits.lean",
+        "W390Selection.lean",
+        "W390PivotCount.lean"
+      ],
+      "audit": [
+        "W390CleanRepair.repair_of_balanced_table"
+      ],
+      "db22": "passed"
+    },
+    "W390CubicSauer.lean": {
+      "worker_blob": "cd0efffb72f825a455a9c21ebfe94d2ee04f6e2e",
+      "native_blob": "cd0efffb72f825a455a9c21ebfe94d2ee04f6e2e",
+      "imports": [],
+      "audit": [
+        "W390CubicSauer.rowCount",
+        "W390CubicSauer.six_mul_sum_choose_four",
+        "W390CubicSauer.rowCount_pos",
+        "W390CubicSauer.sum_lt_rowCount",
+        "W390CubicSauer.rowCount_le_cube"
+      ],
+      "db22": "passed"
+    },
+    "W390FaceLaw.lean": {
+      "worker_blob": "fa2691be6e91eb7440662622ba3c9ceae93c767d",
+      "native_blob": "fa2691be6e91eb7440662622ba3c9ceae93c767d",
+      "imports": [
+        "W390LinkVC.lean",
+        "W390PullClean.lean"
+      ],
+      "audit": [
+        "W390FaceLaw.bit",
+        "W390FaceLaw.bit_swap",
+        "W390FaceLaw.pull_four_count",
+        "W390FaceLaw.law_of_clean_samples",
+        "W390FaceLaw.clean_samples_unshattered"
+      ],
+      "db22": "passed"
+    },
+    "W390FourTrace.lean": {
+      "worker_blob": "bd466856dc69a6c65136dc10d95787a651e0a6d5",
+      "native_blob": "bd466856dc69a6c65136dc10d95787a651e0a6d5",
+      "imports": [
+        "W390PartitionLink.lean"
+      ],
+      "audit": [
+        "W390FourTrace.four_traces_forbidden",
+        "W390FourTrace.four_columns_forbidden",
+        "W390FourTrace.clean_unshattered_four"
+      ],
+      "db22": "passed"
+    },
+    "W390LabelCardinality.lean": {
+      "worker_blob": "0b76a26e8f125e29a47126e3aa9c24954e4507e4",
+      "native_blob": "583157aea9180e49676eb03b6d3e9e640b9a6d91",
+      "imports": [
+        "W390AnchorBlocks.lean"
+      ],
+      "audit": [
+        "W390LabelCardinality.rowLabel_card",
+        "W390LabelCardinality.anchorLabel_card",
+        "W390LabelCardinality.anchorLabel_card_le"
+      ],
+      "db22": "diagnostic"
+    },
+    "W390LabelCounts.lean": {
+      "worker_blob": "6eb9da517ba24448ece66967cd2c2196df9b3c86",
+      "native_blob": "6eb9da517ba24448ece66967cd2c2196df9b3c86",
+      "imports": [
+        "W390RepresentativeCost.lean"
+      ],
+      "audit": [
+        "W390Representatives.labels",
+        "W390Representatives.distinctCells",
+        "W390Representatives.labelCell",
+        "W390Representatives.labelCellEquiv",
+        "W390Representatives.labelCell_card",
+        "W390Representatives.sum_cell_constants",
+        "W390Representatives.repeatedChoices",
+        "W390Representatives.repeatedChoices_bound"
+      ],
+      "db22": "passed"
+    },
+    "W390Landmark.lean": {
+      "worker_blob": "6ac318c1db7beab92fd80d4ce6bed79a52d50dc9",
+      "native_blob": "6ac318c1db7beab92fd80d4ce6bed79a52d50dc9",
+      "imports": [
+        "W390LocalStructure.lean"
+      ],
+      "audit": [
+        "W390Landmark.force",
+        "W390Landmark.force_correct",
+        "W390Landmark.firstForce",
+        "W390Landmark.firstForce_none_iff",
+        "W390Landmark.wrong_firstForce",
+        "W390Landmark.firstColor",
+        "W390Landmark.loss",
+        "W390Landmark.errorSum",
+        "W390Landmark.errorSum_succ",
+        "W390Landmark.fallback_count",
+        "W390Landmark.fallback_count_uniform",
+        "W390Landmark.forceSet",
+        "W390Landmark.unresolved",
+        "W390Landmark.missedHigh",
+        "W390Landmark.unresolved_disjoint",
+        "W390Landmark.unresolved_minority",
+        "W390Landmark.sum_missedHigh_le",
+        "W390Landmark.badPivots",
+        "W390Landmark.forcedWrong",
+        "W390Landmark.half_avoids",
+        "W390Landmark.sum_forcedWrong_le",
+        "W390Landmark.fallback",
+        "W390Landmark.predict",
+        "W390Landmark.mistakes",
+        "W390Landmark.landmark_error_count"
+      ],
+      "db22": "passed"
+    },
+    "W390LandmarkDecay.lean": {
+      "worker_blob": "a3bb291ad3ce26b2813b7980f9429dbc9eb4344f",
+      "native_blob": "a3bb291ad3ce26b2813b7980f9429dbc9eb4344f",
+      "imports": [
+        "W390SharpParameters.lean"
+      ],
+      "audit": [
+        "W390LandmarkDecay.repetitions",
+        "W390LandmarkDecay.sampleSize",
+        "W390LandmarkDecay.half_pow_repetitions",
+        "W390LandmarkDecay.repetitions_pos",
+        "W390LandmarkDecay.sample_decay",
+        "W390LandmarkDecay.sampleSize_le"
+      ],
+      "db22": "passed"
+    },
+    "W390LandmarkParameters.lean": {
+      "worker_blob": "795a3d2f5ee00795261ff9beac66f7bb94447269",
+      "native_blob": "795a3d2f5ee00795261ff9beac66f7bb94447269",
+      "imports": [
+        "W390ApproximateLinks.lean"
+      ],
+      "audit": [
+        "W390Packing.landmark_parameters"
+      ],
+      "db22": "passed"
+    },
+    "W390LinkVC.lean": {
+      "worker_blob": "395306049c4dd9d42f7935c1faa3ec2000daf12a",
+      "native_blob": "395306049c4dd9d42f7935c1faa3ec2000daf12a",
+      "imports": [
+        "W390SplitLink.lean"
+      ],
+      "audit": [
+        "W390LinkVC.MatchingAt",
+        "W390LinkVC.SplitAt",
+        "W390LinkVC.AvoidsMatching",
+        "W390LinkVC.AvoidsSplit",
+        "W390LinkVC.HomSix",
+        "W390LinkVC.HasPairTraces",
+        "W390LinkVC.homogeneous_six_forbids_traces",
+        "W390LinkVC.HomSet",
+        "W390LinkVC.HasHomSet",
+        "W390LinkVC.ramsey_binomial",
+        "W390LinkVC.Shattered",
+        "W390LinkVC.vc_bound",
+        "W390LinkVC.CleanLaw",
+        "W390LinkVC.link",
+        "W390LinkVC.clean_avoidsMatching",
+        "W390LinkVC.clean_avoidsSplit",
+        "W390LinkVC.clean_unshattered"
+      ],
+      "db22": "passed"
+    },
+    "W390LocalStructure.lean": {
+      "worker_blob": "7fa806e2d7236357c56405745c6f0d6a94d556c5",
+      "native_blob": "7fa806e2d7236357c56405745c6f0d6a94d556c5",
+      "imports": [],
+      "audit": [
+        "W390Structure.Clean",
+        "W390Structure.minority_from_charges",
+        "W390Structure.flexible_extension_minority"
+      ],
+      "db22": "passed"
+    },
+    "W390OrderedEdits.lean": {
+      "worker_blob": "615fa8d645a0f69c08fcf69ddbb0874e550f28ef",
+      "native_blob": "615fa8d645a0f69c08fcf69ddbb0874e550f28ef",
+      "imports": [
+        "W390AggregateError.lean",
+        "W390PullInjective.lean"
+      ],
+      "audit": [
+        "W390Representatives.edgeValue",
+        "W390Representatives.edgeValue_interval",
+        "W390Representatives.six_times_edits",
+        "W390Representatives.edgeValue_pull",
+        "W390Representatives.orderedError_eq_edits",
+        "W390Representatives.mean_edit_bound"
+      ],
+      "db22": "passed"
+    },
+    "W390Packing.lean": {
+      "worker_blob": "151fe1045d0d5cb4a9900b4aa16643f8331397e5",
+      "native_blob": "151fe1045d0d5cb4a9900b4aa16643f8331397e5",
+      "imports": [],
+      "audit": [
+        "W390Packing.trace",
+        "W390Packing.mem_trace",
+        "W390Packing.agreements",
+        "W390Packing.hamming",
+        "W390Packing.card_agreements",
+        "W390Packing.collisions",
+        "W390Packing.card_collisions",
+        "W390Packing.separatingSamples",
+        "W390Packing.column_sample_density",
+        "W390Packing.exists_separating_sample",
+        "W390Packing.exists_shattered_of_card",
+        "W390Packing.shatters_image",
+        "W390Packing.packing_forces_shattering"
+      ],
+      "db22": "passed"
+    },
+    "W390PackingBridge.lean": {
+      "worker_blob": "ebdf1c2552ad03eb43d23d252502a7b0a80a001a",
+      "native_blob": "ebdf1c2552ad03eb43d23d252502a7b0a80a001a",
+      "imports": [
+        "W390PackingDensity.lean",
+        "W390FaceLaw.lean",
+        "W390CleanFacts.lean"
+      ],
+      "audit": [
+        "W390Packing.shattered_slots",
+        "W390Packing.pivotRows",
+        "W390Packing.bad_four_of_separating_slots"
+      ],
+      "db22": "passed"
+    },
+    "W390PackingDecay.lean": {
+      "worker_blob": "37df3cfdc83bde1bbeeddec7c0d51b9bafa2a404",
+      "native_blob": "37df3cfdc83bde1bbeeddec7c0d51b9bafa2a404",
+      "imports": [
+        "W390BinaryDecay.lean"
+      ],
+      "audit": [
+        "W390PackingDecay.square_le_two_pow",
+        "W390PackingDecay.sixth_power_le"
+      ],
+      "db22": "passed"
+    },
+    "W390PackingDensity.lean": {
+      "worker_blob": "a7bc8d8ded0e58113036f676cf1bbc0e1d562047",
+      "native_blob": "a7bc8d8ded0e58113036f676cf1bbc0e1d562047",
+      "imports": [
+        "W390Packing.lean"
+      ],
+      "audit": [
+        "W390Packing.hamming_comm",
+        "W390Packing.Separated",
+        "W390Packing.rowSamples",
+        "W390Packing.uncovered",
+        "W390Packing.separated_cons",
+        "W390Packing.row_count_succ",
+        "W390Packing.row_sample_density",
+        "W390Packing.witnessPairs",
+        "W390Packing.joint_sample_density"
+      ],
+      "db22": "passed"
+    },
+    "W390PackingParameters.lean": {
+      "worker_blob": "10b6c673e5e1ddeb9bb1f68825ba21007f8a8ff9",
+      "native_blob": "10b6c673e5e1ddeb9bb1f68825ba21007f8a8ff9",
+      "imports": [
+        "W390PackingDensity.lean"
+      ],
+      "audit": [
+        "W390Packing.uniform_parameters",
+        "W390Packing.uniform_half_parameters",
+        "W390Packing.joint_half_density"
+      ],
+      "db22": "passed"
+    },
+    "W390PartitionLink.lean": {
+      "worker_blob": "44aac58a00acd6744c9666b195394d35fc9587d1",
+      "native_blob": "44aac58a00acd6744c9666b195394d35fc9587d1",
+      "imports": [
+        "W390LinkVC.lean"
+      ],
+      "audit": [
+        "W390PartitionLink.PartitionAt",
+        "W390PartitionLink.AvoidsPartition",
+        "W390PartitionLink.clean_avoidsPartition"
+      ],
+      "db22": "passed"
+    },
+    "W390PivotCount.lean": {
+      "worker_blob": "1f107ac0b29a97cec3b167499c0c449d38808c06",
+      "native_blob": "1f107ac0b29a97cec3b167499c0c449d38808c06",
+      "imports": [
+        "W390PackingParameters.lean",
+        "W390TupleCover.lean",
+        "W390SingleFour.lean"
+      ],
+      "audit": [
+        "W390Packing.PivotSlots",
+        "W390Packing.PivotChoice",
+        "W390Packing.assign",
+        "W390Packing.assign_injective",
+        "W390Packing.columnSlots",
+        "W390Packing.pivotWitnesses",
+        "W390Packing.witness_has_ordered_bad_four",
+        "W390Packing.total_pivot_bound",
+        "W390Packing.violations_eq_singleFour"
+      ],
+      "db22": "passed"
+    },
+    "W390PullClean.lean": {
+      "worker_blob": "45f64ae173bc942ce923514baf72bbfa170c6800",
+      "native_blob": "45f64ae173bc942ce923514baf72bbfa170c6800",
+      "imports": [
+        "W390PullInjective.lean"
+      ],
+      "audit": [
+        "W390Clone.CleanOn",
+        "W390Clone.induced_card_of_collision",
+        "W390Clone.pull_clean"
+      ],
+      "db22": "passed"
+    },
+    "W390PullInjective.lean": {
+      "worker_blob": "db9811792f908c193ecd8ef5b6e9c8fcc790bb2f",
+      "native_blob": "db9811792f908c193ecd8ef5b6e9c8fcc790bb2f",
+      "imports": [],
+      "audit": [
+        "W390Clone.pull",
+        "W390Clone.mem_pull",
+        "W390Clone.pull_uniform",
+        "W390Clone.mem_induced_pull",
+        "W390Clone.induced_card_of_injOn"
+      ],
+      "db22": "passed"
+    },
+    "W390QuantitativeRemoval.lean": {
+      "worker_blob": "ea3c2b9300f5410762a88b650cb3bf355fcd3e0c",
+      "native_blob": "ea3c2b9300f5410762a88b650cb3bf355fcd3e0c",
+      "imports": [
+        "W390RemovalProof.lean",
+        "W390BalancedParameters.lean"
+      ],
+      "audit": [
+        "W390QuantitativeRemoval.four_count_at_balanced_density",
+        "W390QuantitativeRemoval.removal_with_explicit_parameters"
+      ],
+      "db22": "passed"
+    },
+    "W390Quartets.lean": {
+      "worker_blob": "c18120cecfc89f9484742ffd1246260f586587ac",
+      "native_blob": "c18120cecfc89f9484742ffd1246260f586587ac",
+      "imports": [
+        "W390PivotCount.lean",
+        "W390Landmark.lean",
+        "W390SingleFour.lean"
+      ],
+      "audit": [
+        "W390Quartets.color",
+        "W390Quartets.weight",
+        "W390Quartets.color_bit",
+        "W390Quartets.weight_le_three",
+        "W390Quartets.shared_symmetric",
+        "W390Quartets.bad_pivot_witness",
+        "W390Quartets.sum_bad_pivots_le"
+      ],
+      "db22": "passed"
+    },
+    "W390RefinedTable.lean": {
+      "worker_blob": "3e31ad15e2be35054a61a471bb1380b10c94d8b4",
+      "native_blob": "3e31ad15e2be35054a61a471bb1380b10c94d8b4",
+      "imports": [
+        "W390Blocks.lean",
+        "W390OrderedEdits.lean",
+        "W390Approximation.lean"
+      ],
+      "audit": [
+        "W390RefinedTable.prediction_change",
+        "W390RefinedTable.tableError_le_tripleError",
+        "W390RefinedTable.refined_error"
+      ],
+      "db22": "passed"
+    },
+    "W390RemovalProof.lean": {
+      "worker_blob": "005365509613d2ca827f13fcd839aec521f916f6",
+      "native_blob": "005365509613d2ca827f13fcd839aec521f916f6",
+      "imports": [
+        "W390CleanRepair.lean",
+        "W390RefinedTable.lean"
+      ],
+      "audit": [
+        "W390RemovalProof.block_scale",
+        "W390RemovalProof.removal_of_boundedApproximation"
+      ],
+      "db22": "passed"
+    },
+    "W390RepresentativeCost.lean": {
+      "worker_blob": "d186176b085a597b72e7aa1211b1e051adde9cbe",
+      "native_blob": "d186176b085a597b72e7aa1211b1e051adde9cbe",
+      "imports": [
+        "W390Representatives.lean"
+      ],
+      "audit": [
+        "W390Representatives.Cell",
+        "W390Representatives.cellPopulation",
+        "W390Representatives.card_fix_three",
+        "W390Representatives.three_marginal",
+        "W390Representatives.LabelTriple",
+        "W390Representatives.distinctLabels",
+        "W390Representatives.cellDiscrepancy",
+        "W390Representatives.sampleDiscrepancy",
+        "W390Representatives.weighted_discrepancy_mean"
+      ],
+      "db22": "passed"
+    },
+    "W390Representatives.lean": {
+      "worker_blob": "1f4d9851118b40aacf98ce4d382b874bebf24e7b",
+      "native_blob": "1f4d9851118b40aacf98ce4d382b874bebf24e7b",
+      "imports": [],
+      "audit": [
+        "W390Representatives.Fiber",
+        "W390Representatives.Choice",
+        "W390Representatives.value",
+        "W390Representatives.selected",
+        "W390Representatives.mem_selected",
+        "W390Representatives.allowed",
+        "W390Representatives.mem_allowed",
+        "W390Representatives.containing",
+        "W390Representatives.containing_iff_coordinates",
+        "W390Representatives.mem_containing",
+        "W390Representatives.card_containing",
+        "W390Representatives.card_containing_mul_fibers",
+        "W390Representatives.card_containing_of_collision",
+        "W390Representatives.card_containing_bound",
+        "W390Representatives.badChoices",
+        "W390Representatives.mem_badChoices",
+        "W390Representatives.badChoices_bound",
+        "W390Representatives.card_choice_pos",
+        "W390Representatives.containing_probability",
+        "W390Representatives.badChoices_probability_le",
+        "W390Representatives.Active",
+        "W390Representatives.activeLabel",
+        "W390Representatives.active_fiber_pos"
+      ],
+      "db22": "passed"
+    },
+    "W390Selection.lean": {
+      "worker_blob": "3bbb5c86a000415d155e5915ecac9379c0ee1099",
+      "native_blob": "3bbb5c86a000415d155e5915ecac9379c0ee1099",
+      "imports": [
+        "W390Representatives.lean",
+        "W390CleanFacts.lean"
+      ],
+      "audit": [
+        "W390Selection.exists_outside_with_cost_lt",
+        "W390Selection.clean_sample_iff",
+        "W390Selection.select_clean_pullback",
+        "W390Selection.ordered_error_to_edits"
+      ],
+      "db22": "passed"
+    },
+    "W390SharpApproximateLinks.lean": {
+      "worker_blob": "f927d8c2466bf1a68c761c5091baa6d7c9e1454f",
+      "native_blob": "f927d8c2466bf1a68c761c5091baa6d7c9e1454f",
+      "imports": [
+        "W390ApproximateLinks.lean",
+        "W390SharpPivotCount.lean",
+        "W390SharpHalfParameters.lean"
+      ],
+      "audit": [
+        "W390Packing.approximate_link_covers_sharp"
+      ],
+      "db22": "passed"
+    },
+    "W390SharpHalfParameters.lean": {
+      "worker_blob": "eb0a8a86ea4864960d60318ed247e3d124d581de",
+      "native_blob": "eb0a8a86ea4864960d60318ed247e3d124d581de",
+      "imports": [
+        "W390PackingDecay.lean",
+        "W390SharpParameters.lean",
+        "W390CubicSauer.lean"
+      ],
+      "audit": [
+        "W390SharpParameters.real_half_bound",
+        "W390SharpParameters.uniform_half_parameters"
+      ],
+      "db22": "passed"
+    },
+    "W390SharpLandmarkParameters.lean": {
+      "worker_blob": "0eea3c2d0c78954c3df2fff38672f4ce1e78d9a4",
+      "native_blob": "65a43543c63361be9d450034ff352843d4458d20",
+      "imports": [
+        "W390LandmarkDecay.lean",
+        "W390SharpApproximateLinks.lean"
+      ],
+      "audit": [
+        "W390Packing.landmark_parameters_sharp"
+      ],
+      "db22": "diagnostic"
+    },
+    "W390SharpPackingBridge.lean": {
+      "worker_blob": "ba9a1685ec1961ed1f330e270d96d6a5d630b246",
+      "native_blob": "ba9a1685ec1961ed1f330e270d96d6a5d630b246",
+      "imports": [
+        "W390PackingBridge.lean",
+        "W390FourTrace.lean",
+        "W390CubicSauer.lean"
+      ],
+      "audit": [
+        "W390FaceLaw.clean_samples_unshattered_four",
+        "W390Packing.bad_four_of_separating_slots_four",
+        "W390Packing.clean_separating_slots_bound_four",
+        "W390Packing.bad_four_of_cubic_separating_slots"
+      ],
+      "db22": "passed"
+    },
+    "W390SharpParameters.lean": {
+      "worker_blob": "432d2f133f3a4a9cce698c16e0ad37dad363e314",
+      "native_blob": "432d2f133f3a4a9cce698c16e0ad37dad363e314",
+      "imports": [
+        "W390BinaryDecay.lean"
+      ],
+      "audit": [
+        "W390SharpParameters.blockWidth",
+        "W390SharpParameters.logarithm",
+        "W390SharpParameters.columnCount",
+        "W390SharpParameters.blockWidth_pos",
+        "W390SharpParameters.blockWidth_mul",
+        "W390SharpParameters.blockWidth_le",
+        "W390SharpParameters.logarithm_ge_four",
+        "W390SharpParameters.blockWidth_le_pow",
+        "W390SharpParameters.columnCount_ge",
+        "W390SharpParameters.column_decay"
+      ],
+      "db22": "passed"
+    },
+    "W390SharpPivotCount.lean": {
+      "worker_blob": "64603390b3e5d3913eb7cc297a98e0e2698f6ca7",
+      "native_blob": "64603390b3e5d3913eb7cc297a98e0e2698f6ca7",
+      "imports": [
+        "W390PivotCount.lean",
+        "W390SharpPackingBridge.lean"
+      ],
+      "audit": [
+        "W390Packing.witness_has_ordered_bad_four_sharp",
+        "W390Packing.total_pivot_bound_of_ordered_bad_four",
+        "W390Packing.total_pivot_bound_sharp",
+        "W390Packing.total_pivot_bound_cubic"
+      ],
+      "db22": "passed"
+    },
+    "W390SingleFour.lean": {
+      "worker_blob": "6a2d9f733854064fb0657090ebd643203e54ded6",
+      "native_blob": "6a2d9f733854064fb0657090ebd643203e54ded6",
+      "imports": [],
+      "audit": [
+        "W390.singleFour",
+        "W390.mem_singleFour"
+      ],
+      "db22": "passed"
+    },
+    "W390SplitLink.lean": {
+      "worker_blob": "e3d722db716ad0d91f9801e8c8896b3378006c2b",
+      "native_blob": "e3d722db716ad0d91f9801e8c8896b3378006c2b",
+      "imports": [],
+      "audit": [
+        "W390SplitLink.Faces",
+        "W390SplitLink.sumFour",
+        "W390SplitLink.Legal",
+        "W390SplitLink.LocallyClean",
+        "W390SplitLink.splitBit",
+        "W390SplitLink.HasSplitLink",
+        "W390SplitLink.split_link_forbidden"
+      ],
+      "db22": "passed"
+    },
+    "W390TupleCover.lean": {
+      "worker_blob": "6de3f5a1075118c82ab33ad72a4037e67f87100a",
+      "native_blob": "6de3f5a1075118c82ab33ad72a4037e67f87100a",
+      "imports": [
+        "W390PackingBridge.lean"
+      ],
+      "audit": [
+        "W390Packing.exists_slot_lift",
+        "W390Packing.ordered_four_lift",
+        "W390Packing.coveringMaps",
+        "W390Packing.card_coveringMaps_le",
+        "W390Packing.four_set_union_bound"
+      ],
+      "db22": "passed"
+    }
+  },
+  "root_results": [
+    {
+      "module": "W390PackingDecay.lean",
+      "native_passes_in_closure": 2,
+      "closure": [
+        "W390BinaryDecay.lean",
+        "W390PackingDecay.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390SharpParameters.lean",
+      "native_passes_in_closure": 2,
+      "closure": [
+        "W390BinaryDecay.lean",
+        "W390SharpParameters.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390CubicSauer.lean",
+      "native_passes_in_closure": 1,
+      "closure": [
+        "W390CubicSauer.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390SharpPackingBridge.lean",
+      "native_passes_in_closure": 14,
+      "closure": [
+        "W390CleanFacts.lean",
+        "W390CubicSauer.lean",
+        "W390FaceLaw.lean",
+        "W390FourTrace.lean",
+        "W390LinkVC.lean",
+        "W390LocalStructure.lean",
+        "W390Packing.lean",
+        "W390PackingBridge.lean",
+        "W390PackingDensity.lean",
+        "W390PartitionLink.lean",
+        "W390PullClean.lean",
+        "W390PullInjective.lean",
+        "W390SharpPackingBridge.lean",
+        "W390SplitLink.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390SharpHalfParameters.lean",
+      "native_passes_in_closure": 5,
+      "closure": [
+        "W390BinaryDecay.lean",
+        "W390CubicSauer.lean",
+        "W390PackingDecay.lean",
+        "W390SharpHalfParameters.lean",
+        "W390SharpParameters.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390SharpPivotCount.lean",
+      "native_passes_in_closure": 19,
+      "closure": [
+        "W390CleanFacts.lean",
+        "W390CubicSauer.lean",
+        "W390FaceLaw.lean",
+        "W390FourTrace.lean",
+        "W390LinkVC.lean",
+        "W390LocalStructure.lean",
+        "W390Packing.lean",
+        "W390PackingBridge.lean",
+        "W390PackingDensity.lean",
+        "W390PackingParameters.lean",
+        "W390PartitionLink.lean",
+        "W390PivotCount.lean",
+        "W390PullClean.lean",
+        "W390PullInjective.lean",
+        "W390SharpPackingBridge.lean",
+        "W390SharpPivotCount.lean",
+        "W390SingleFour.lean",
+        "W390SplitLink.lean",
+        "W390TupleCover.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390SharpApproximateLinks.lean",
+      "native_passes_in_closure": 25,
+      "closure": [
+        "W390ApproximateLinks.lean",
+        "W390BinaryDecay.lean",
+        "W390CleanFacts.lean",
+        "W390CubicSauer.lean",
+        "W390FaceLaw.lean",
+        "W390FourTrace.lean",
+        "W390LinkVC.lean",
+        "W390LocalStructure.lean",
+        "W390Packing.lean",
+        "W390PackingBridge.lean",
+        "W390PackingDecay.lean",
+        "W390PackingDensity.lean",
+        "W390PackingParameters.lean",
+        "W390PartitionLink.lean",
+        "W390PivotCount.lean",
+        "W390PullClean.lean",
+        "W390PullInjective.lean",
+        "W390SharpApproximateLinks.lean",
+        "W390SharpHalfParameters.lean",
+        "W390SharpPackingBridge.lean",
+        "W390SharpParameters.lean",
+        "W390SharpPivotCount.lean",
+        "W390SingleFour.lean",
+        "W390SplitLink.lean",
+        "W390TupleCover.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390BalancedParameters.lean",
+      "native_passes_in_closure": 1,
+      "closure": [
+        "W390BalancedParameters.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390LabelCardinality.lean",
+      "native_passes_in_closure": 5,
+      "closure": [
+        "W390AnchorBlocks.lean",
+        "W390LabelCardinality.lean",
+        "W390Landmark.lean",
+        "W390LocalStructure.lean",
+        "W390Packing.lean",
+        "W390PackingDensity.lean"
+      ],
+      "source_identical": false,
+      "audits_identical": true,
+      "verdict": "corrected_source_native_check_pending"
+    },
+    {
+      "module": "W390LandmarkDecay.lean",
+      "native_passes_in_closure": 3,
+      "closure": [
+        "W390BinaryDecay.lean",
+        "W390LandmarkDecay.lean",
+        "W390SharpParameters.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390BinaryDecay.lean",
+      "native_passes_in_closure": 1,
+      "closure": [
+        "W390BinaryDecay.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390PartitionLink.lean",
+      "native_passes_in_closure": 3,
+      "closure": [
+        "W390LinkVC.lean",
+        "W390PartitionLink.lean",
+        "W390SplitLink.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390FourTrace.lean",
+      "native_passes_in_closure": 4,
+      "closure": [
+        "W390FourTrace.lean",
+        "W390LinkVC.lean",
+        "W390PartitionLink.lean",
+        "W390SplitLink.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390SharpLandmarkParameters.lean",
+      "native_passes_in_closure": 26,
+      "closure": [
+        "W390ApproximateLinks.lean",
+        "W390BinaryDecay.lean",
+        "W390CleanFacts.lean",
+        "W390CubicSauer.lean",
+        "W390FaceLaw.lean",
+        "W390FourTrace.lean",
+        "W390LandmarkDecay.lean",
+        "W390LinkVC.lean",
+        "W390LocalStructure.lean",
+        "W390Packing.lean",
+        "W390PackingBridge.lean",
+        "W390PackingDecay.lean",
+        "W390PackingDensity.lean",
+        "W390PackingParameters.lean",
+        "W390PartitionLink.lean",
+        "W390PivotCount.lean",
+        "W390PullClean.lean",
+        "W390PullInjective.lean",
+        "W390SharpApproximateLinks.lean",
+        "W390SharpHalfParameters.lean",
+        "W390SharpLandmarkParameters.lean",
+        "W390SharpPackingBridge.lean",
+        "W390SharpParameters.lean",
+        "W390SharpPivotCount.lean",
+        "W390SingleFour.lean",
+        "W390SplitLink.lean",
+        "W390TupleCover.lean"
+      ],
+      "source_identical": false,
+      "audits_identical": true,
+      "verdict": "corrected_source_native_check_pending"
+    },
+    {
+      "module": "W390QuantitativeRemoval.lean",
+      "native_passes_in_closure": 30,
+      "closure": [
+        "W390AggregateError.lean",
+        "W390AnchorBlocks.lean",
+        "W390Approximation.lean",
+        "W390BalancedParameters.lean",
+        "W390Blocks.lean",
+        "W390CleanFacts.lean",
+        "W390CleanRepair.lean",
+        "W390FaceLaw.lean",
+        "W390LabelCounts.lean",
+        "W390Landmark.lean",
+        "W390LinkVC.lean",
+        "W390LocalStructure.lean",
+        "W390OrderedEdits.lean",
+        "W390Packing.lean",
+        "W390PackingBridge.lean",
+        "W390PackingDensity.lean",
+        "W390PackingParameters.lean",
+        "W390PivotCount.lean",
+        "W390PullClean.lean",
+        "W390PullInjective.lean",
+        "W390QuantitativeRemoval.lean",
+        "W390Quartets.lean",
+        "W390RefinedTable.lean",
+        "W390RemovalProof.lean",
+        "W390RepresentativeCost.lean",
+        "W390Representatives.lean",
+        "W390Selection.lean",
+        "W390SingleFour.lean",
+        "W390SplitLink.lean",
+        "W390TupleCover.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    },
+    {
+      "module": "W390AllOrders.lean",
+      "native_passes_in_closure": 33,
+      "closure": [
+        "W390AggregateError.lean",
+        "W390AllOrders.lean",
+        "W390AnchorBlocks.lean",
+        "W390ApproximateLinks.lean",
+        "W390Approximation.lean",
+        "W390Blocks.lean",
+        "W390Bounded.lean",
+        "W390Canonical.lean",
+        "W390CleanFacts.lean",
+        "W390CleanRepair.lean",
+        "W390FaceLaw.lean",
+        "W390LabelCounts.lean",
+        "W390Landmark.lean",
+        "W390LandmarkParameters.lean",
+        "W390LinkVC.lean",
+        "W390LocalStructure.lean",
+        "W390OrderedEdits.lean",
+        "W390Packing.lean",
+        "W390PackingBridge.lean",
+        "W390PackingDensity.lean",
+        "W390PackingParameters.lean",
+        "W390PivotCount.lean",
+        "W390PullClean.lean",
+        "W390PullInjective.lean",
+        "W390Quartets.lean",
+        "W390RefinedTable.lean",
+        "W390RemovalProof.lean",
+        "W390RepresentativeCost.lean",
+        "W390Representatives.lean",
+        "W390Selection.lean",
+        "W390SingleFour.lean",
+        "W390SplitLink.lean",
+        "W390TupleCover.lean"
+      ],
+      "source_identical": true,
+      "audits_identical": true,
+      "verdict": "verified_by_native_source_identity"
+    }
+  ],
+  "counts": {
+    "roots": 16,
+    "unchanged_quietly_verified_roots": 14,
+    "pending_roots": 2,
+    "distinct_source_modules": 48,
+    "unchanged_passed_closure_modules": 46,
+    "distinct_declarations": 280
+  },
+  "quantitative_scope": {
+    "verified": "For arbitrary natural K,N and positive δ₀,η, removal_with_explicit_parameters assumes the finite K-label approximation above N with triple error at most (η/32)n³ under the δ₀ hypothesis. It gives density min(δ₀,balancedDensity K η) and threshold max(N,2·blockDenominator K η,6). The all-orders qualitative corollary also has a native proof.",
+    "open": "The explicit selection of all parameters giving a quantitative modulus solely in η, the overlay density gap and the stated exponential parameter-rate presentation are outside this native audit.",
+    "overlay_audits_blob": "ae0e5336558448611234d712cf0fb2267c5345ff",
+    "overlay_patch_blob": "2095821b4c479d9686f3a57254c206e10a5e2509",
+    "overlay_audits": {
+      "W390Bounded.lean": [
+        "W390Approximation.choose_good_samples",
+        "W390Approximation.finite_approximation",
+        "W390Approximation.approximation_of_landmark_parameters",
+        "W390Approximation.bounded_approximation"
+      ],
+      "W390ExplicitApproximation.lean": [
+        "W390ExplicitApproximation.Parameters",
+        "W390ExplicitApproximation.Parameters.mk",
+        "W390ExplicitApproximation.Parameters.labels",
+        "W390ExplicitApproximation.Parameters.density",
+        "W390ExplicitApproximation.Parameters.threshold",
+        "W390ExplicitApproximation.parameters",
+        "W390ExplicitApproximation.valid"
+      ],
+      "W390ExplicitRemoval.lean": [
+        "W390ExplicitRemoval.density",
+        "W390ExplicitRemoval.threshold",
+        "W390ExplicitRemoval.from_threshold",
+        "W390ExplicitRemoval.allOrdersDensity",
+        "W390ExplicitRemoval.all_orders",
+        "W390ExplicitRemoval.all_positive_tolerances"
+      ],
+      "W390DensityGap.lean": [
+        "W390DensityGap.restricted_finite",
+        "W390DensityGap.deleted_mass",
+        "W390DensityGap.finite_transfer",
+        "W390DensityGap.dense_forces_single"
+      ]
+    },
+    "downstream_db22": {
+      "W390Supersaturation.lean": {
+        "result": "skipped",
+        "dependencies": [
+          "W390FlagPenalty.lean",
+          "W390RobustStability.lean",
+          "W390RobustTransport.lean"
+        ]
+      },
+      "W390SevenDensity.lean": {
+        "result": "skipped",
+        "dependencies": [
+          "W390SevenCoordinates.lean",
+          "W390SevenNegative.lean",
+          "W390SixCharts.lean",
+          "W390HighDefect.lean",
+          "W390SubsetMarginal.lean"
+        ]
+      },
+      "W390UnorderedThreshold.lean": {
+        "result": "skipped",
+        "dependencies": [
+          "W390SevenDensity.lean"
+        ]
+      },
+      "W390DefectWindow.lean": {
+        "result": "skipped",
+        "dependencies": [
+          "W390Supersaturation.lean",
+          "W390UnorderedThreshold.lean"
+        ]
+      },
+      "W390SharpEditLower.lean": {
+        "result": "diagnostic",
+        "first": "W390SharpEditLower.lean:107:72: error: unsolved goals",
+        "resolution_blob": "ad87c27d74a86d2844e84df0a3124c1db3bb2819"
+      }
+    }
+  }
+}

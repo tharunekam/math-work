@@ -1,6 +1,6 @@
 # Four-column obstruction and quantitative packing
 
-Lean 4.33.1 checked the four-column obstruction, cubic Sauer bound, explicit half-probability parameters and the resulting link-cover theorem at revision `f099887`. The registered H2 proof uses the original packing specialization. The explicit landmark, label-count and balanced-repair extensions are candidates for a quantitative refinement. [Linux kernel receipt](../receipts/47569132844/result.json)
+Lean 4.33.1 checked the four-column obstruction, the cubic Sauer bound and the link-cover theorem at revision `f099887`. At `db22c6e` the kernel also checked the pivot count, dyadic landmark decay, balanced denominator and parameter-conditional repair theorem. The registered H2 proof uses the original packing specialization. [Link-cover receipt](../receipts/47569132844/result.json) · [Quantitative module audit](../receipts/47596330639/quantitative-closure.json)
 
 ## Shattering threshold
 
@@ -114,7 +114,7 @@ T=\lceil\log_2(128/\varepsilon)\rceil,\qquad
 k\le\frac{257}{\varepsilon}\bigl(1+\log_2(128/\varepsilon)\bigr),\qquad
 l\le 34/\varepsilon .
 \]
-The bounds on \(k\) and \(l\) use \(B_\gamma\le256/\varepsilon+1\) and \(0<\varepsilon\le1\). The Lean candidate `W390LandmarkDecay.sample_decay` expresses the same choice using `Nat.clog`. [Landmark source](../W390LandmarkDecay.lean)
+The bounds on \(k\) and \(l\) use \(B_\gamma\le256/\varepsilon+1\) and \(0<\varepsilon\le1\). The checked lemma `W390LandmarkDecay.sample_decay` expresses the same choice using `Nat.clog`. [Landmark source](../W390LandmarkDecay.lean)
 Set
 \[
 \rho=\frac{\varepsilon}{32(3k+l+1)},\qquad
@@ -238,9 +238,9 @@ The balanced density cap gives \(b\le s^4/8\) for the number \(b\) of one-edge f
 
 Here \(N_{\mathrm{land}}=O(\varepsilon^{-2}\Lambda)\), while \(D\le99K/\eta\). It follows that \(\log N(\eta)=O(\eta^{-7}\log^7(2/\eta))\), establishing the displayed bound on the threshold as well.
 
-The exponential estimates above are mathematical consequences of the displayed finite inequalities. The latest completed kernel run verified the sharp link covers. The dyadic landmark lemma, exact label cardinality, and explicit balanced denominator are formalized at worker revision `461c042` and await their kernel results. The full bound in exponential form has no Lean acceptance receipt. [Landmark source](../W390LandmarkDecay.lean) · [Label cardinality](../W390LabelCardinality.lean) · [Balanced denominator](../W390BalancedParameters.lean) · [Kernel receipt](../receipts/47569132844/result.json)
+The displayed finite inequalities give the exponential estimates on paper. The kernel checked `W390LandmarkDecay.sample_decay` and `W390BalancedParameters.density_lower_bound`. The exact label-cardinality lemma and the final exponential estimates await native verification. [Landmark decay](../W390LandmarkDecay.lean) · [Label cardinality](../W390LabelCardinality.lean) · [Balanced denominator](../W390BalancedParameters.lean) · [Quantitative module audit](../receipts/47596330639/quantitative-closure.json)
 
-Two further Lean candidates expose the witnesses in this estimate. The landmark theorem specifies the sample lengths, both rounded radii, the link-cover density and the host threshold. The repair theorem takes a finite bounded-table estimate and returns the density minimum and the maximum of the three size thresholds displayed above. Both await native checking. [Explicit landmark parameters](../W390SharpLandmarkParameters.lean) · [Explicit repair parameters](../W390QuantitativeRemoval.lean)
+The landmark theorem specifies the sample lengths, both rounded radii, the link-cover density and the host threshold. Its revised source awaits native verification. Given a finite bounded-table estimate, the kernel-checked `removal_with_explicit_parameters` returns the density minimum and the maximum of the three size thresholds displayed above. [Landmark parameters](../W390SharpLandmarkParameters.lean) · [Repair parameters](../W390QuantitativeRemoval.lean) · [Quantitative module audit](../receipts/47596330639/quantitative-closure.json)
 
 ### Every finite host size
 
@@ -248,6 +248,6 @@ Suppose the eventual theorem supplies a density \(\delta_0>0\) and threshold \(N
 \[
 \delta_{\mathrm{all}}=\min\!\left(\delta_0,\frac{1}{N^4+1}\right).
 \]
-For \(n<N\), the number of one-edge four-sets is at most \(\binom n4/(N^4+1)<1\). This integer is zero, so the input graph itself is a repair of cost zero. For \(n\ge N\), the original repair applies. In particular the exponential lower bound for the density retains the same order in \(\eta\), since \(\log(N^4+1)\le\log 2+4\log(\max(1,N))\). The supplementary Lean source states the finite-order conclusion for every positive real tolerance. Its native check is pending. [Finite-order corollary](../W390AllOrders.lean)
+For \(n<N\), the number of one-edge four-sets is at most \(\binom n4/(N^4+1)<1\). This integer is zero, so the input graph itself is a repair of cost zero. For \(n\ge N\), the original repair applies. In particular the exponential lower bound for the density retains the same order in \(\eta\), since \(\log(N^4+1)\le\log 2+4\log(\max(1,N))\). Lean checked `simultaneous_induced_removal_all_orders` for every positive real tolerance and every finite order. [Finite-order corollary](../W390AllOrders.lean) · [Quantitative module audit](../receipts/47596330639/quantitative-closure.json)
 
 The quantitative variant combines the explicit table size, density, and threshold with the finite-order argument in `W390ExplicitRemoval.all_orders` for \(0<\eta\le1\). For arbitrary \(\eta>0\), `all_positive_tolerances` uses the density for \(\min(\eta,1)\) and retains the same repair. Its native job applies the parameterized `W390Bounded` patch to a temporary copy and audits the 50 reachable modules. The canonical submission uses the original 32-module assembly. A kernel receipt for the variant is pending. [Closed finite-order theorem](../quantitative/W390ExplicitRemoval.lean) · [Table parameters](../quantitative/W390ExplicitApproximation.lean)
