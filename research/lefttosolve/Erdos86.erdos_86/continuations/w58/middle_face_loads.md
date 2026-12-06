@@ -114,3 +114,64 @@ The description (3)–(4) also counts all middle arrays. For arbitrary \(K\), su
                       \frac12\sum_{r\ge3}\frac{(2z)^r}{r}\right).
 \]
 For \(E_n\) retain only the even \(r\) in the final cycle sum. An isolated vertex has three constant choices. A double edge carries two alternative signs. A path on \(r\ge2\) vertices has \(r!/2\) label orders, \(2^{r-1}\) edge signs, and four endpoint-constant choices. A simple cycle has \(r!/(2r)\) orders and \(2^r\) edge signings. Odd cycles are exactly the unmatched two-edge-colouring obstructions. These counts distinguish literal physical arrays on a labelled cube; they do not quotient by its isometries. For example \(A_3=173\) and \(E_3=165\), as in the independent physical-edge census.
+
+## A sharp modulus uniform in the number of copies
+
+Normalize physical edit cost to \(\operatorname{dist}(c,c')=\mathbb E_e|c_e-c'_e|/K\), and put
+\[
+                         \epsilon=n\,\mathbb E_F(D_F/K)^2.
+\]
+Whenever \(\epsilon\) is sufficiently small, there is an integer middle profile with the **same** slot count \(K\) and
+\[
+             \operatorname{dist}(c,c')\le
+                      \frac{C}{\sqrt{\log(1/\epsilon)}}.         \tag{7}
+\]
+The constant is absolute over all \(K,n\). For \(\epsilon=0\) the array is already middle. Conversely, for every sufficiently small tolerance \(\eta>0\) there are arrays with \(\epsilon\le\eta\) at distance at least \(c/\sqrt{\log(1/\eta)}\) from every bounded real middle profile. They can be selected ensembles of distinct translates of a single directionally half-dense, square-free input with vacancy tending to \(1/16\). Thus the slowly vanishing bound in (7) is needed even for actual isometric inputs. This estimate concerns approximation by exact middle profiles. The witness arrays themselves also admit covered decompositions.
+
+### Truncating the interaction matrix
+
+Apply (5) in normalized signed units, giving after transverse-parity multiplication rows \(g_i\) valued in \([-1,1]\) and projected affine rows \(\ell_i=A_i+\sum_j B_{ij}\chi_j\), with \(B\) skew. Write \(e_i=\mathbb E|\ell_i-g_i|^2\); their mean is at most \(\epsilon/2\). Call a row good when \(e_i\le\sqrt\epsilon\), and set \(m=\lfloor\log(1/\epsilon)/(16\log 48)\rfloor\), assuming the tolerance small enough that \(m\ge2\). On every good row retain initially its \(m\) largest interactions in magnitude (or all, if fewer). Aligning their signs with the constant and taking the remaining symmetric sum to have the favourable sign has probability at least \(2^{-m-1}\). It follows that
+\[
+ |A_i|+\sum_{\rm top\ }|B_{ij}|\le1+\beta,\qquad
+                  \beta=(2^{m+1}\sqrt\epsilon)^{1/2}.
+\]
+
+The omitted squared interaction norm \(V\) of that row is at most \(128/m\). Otherwise every omitted coefficient has squared size at most \(4/m^2<V/(32m)\), by the top-\(m\) bound and \(\beta\le1\). Greedily form \(m\) disjoint blocks of omitted terms by stopping when each block's variance first reaches \(V/(2m)\). The overshoot per block is at most \(V/(32m)\), so all \(m\) blocks exist. For any such signed Rademacher sum \(S\) of standard deviation \(\sigma\), its fourth moment is at most \(3\sigma^4\); the second moment lower-tail inequality and symmetry give \(\Pr[S\ge\sigma/2]\ge3/32>1/24\). With probability at least \(24^{-m}/2\) all blocks have that favourable sign and the remaining terms, including the constant (choose the sign of the row first), contribute nonnegatively. Then \(\ell_i\ge\sqrt{mV/8}>4\). This contradicts \(e_i\le\sqrt\epsilon\) for the indicated \(m\).
+
+Keep an interaction only when **both** rows are good and select it among their top terms. At good ends the sum of squares charged to unselected terms is at most \(128n/m\). The sum of all squared interactions at bad ends is at most \(2\sum_{i\ {\rm bad}}(1+e_i)=O(n\sqrt\epsilon)\) because \(\|\ell_i\|_2\le1+\sqrt{e_i}\). Skew symmetry lets one charge the other ends of every discarded interaction at the same cost. Drop bad constants as well, and divide all surviving coefficients and good constants by \(1+\beta\). The result is a skew interaction field with row \(\ell^1\) capacities at most one, at most \(m\) interactions per row, and mean squared error \(O(1/m+\beta^2+\sqrt\epsilon)\) from \(g_i\), by orthogonality and the scaling bound.
+
+Multiply the resulting interactions by \(K\) and round each magnitude down, preserving sign and skew symmetry. Round each scaled constant to the nearest integer of the required row-capacity parity within its remaining interval, with error at most one. By orthogonality the extra normalized mean squared cost is at most \((m+1)/K^2\). If \(K\ge m\) this proves (7) by Cauchy and (3)–(4). If \(K<m\), (6) with its \(O(K2^K)\) coefficient instead bounds the normalized physical edit cost by \(O(K^3 2^K\epsilon)=o(1/\sqrt m)\). This proves the asserted uniformity.
+
+### Clipped skew signs and physical realization
+
+Take dyadic \(K\ge16\), odd main dimension \(d\), and \(q=K/2\) (an even integer). For every pair choose \(b_{ij}\in\{-1,1\}\) with \(b_{ij}=-b_{ji}\). Define \(S_i=\sum_{j\ne i}b_{ij}\chi_j\) and \(h(u)=\max(-q,\min(u,q))\). On the \(d\) main axes prescribe the normalized \(K\)-slot counts through
+\[
+                    2c_i-K=\chi_{[d]\setminus\{i\}}h(S_i).     \tag{8}
+\]
+They are integral because \(d-1\) and \(q\) are even. Across \(j\), put \(T_i=S_i-b_{ij}\chi_j\). The difference \(h(T_i+1)-h(T_i-1)\) is two when \(|T_i|<q\), zero otherwise, since \(T_i\) is odd. In each \(ij\) face the two untruncated contributions cancel by skew symmetry. Clipping switches them independently between their original value and zero; therefore \(D_F\in\{-1,0,1\}\), and it vanishes unless at least one \(|T|\ge q\). The elementary binomial tail bound gives
+\[
+              \Pr[D_F\ne0]\le 4\exp[-q^2/(2(d-2))].             \tag{9}
+\]
+For the lower distance bound, any bounded real middle candidate has transformed \(i\)-row \(A_i+\sum_j B_{ij}\chi_j\) in unnormalized signed units with \(\sum|B_{ij}|\le K\). Before clipping, symmetry and the fourth moment give
+\[
+ \mathbb E|S_i-A_i-\sum B_{ij}\chi_j|
+ \ \ge\ \frac1{\sqrt3}\bigg(\sum_{j\ne i}(b_{ij}-B_{ij})^2\bigg)^{1/2}
+ \ \ge\ \sqrt{(d-1-2K)/3}.
+\]
+Clipping costs at most \(\sqrt{2(d-1)}\exp[-q^2/(4(d-1))]\) by Cauchy and the binomial tail. Thus when \(d\gg K\) and \(K/\sqrt d\to\infty\), the normalized edit distance is \(\Omega(\sqrt d/K)\).
+
+First realize (8) as a sum of \(K\) square-free main graphs. For \(q=K/2\) reserved slots take repetitions of an eight-translate ensemble of a half-density, positive-vacancy graph with all physical counts exactly four. For instance take \(d-1=8b\), split old coordinates into \(4b\) paired \(X\) and \(4b\) \(Y\) axes, and use the paired quadratic construction (the six guards may also be used when \(b\ge2\)). All old physical counts are two under the four flips generated by all \(Y\) and one bit of each \(X\)-pair. Adjoin the last main axis with its full transverse parity row and extend the translation group by a single old bit whose singleton is outside that four-group. This flips the added row, hence centres every main physical count among the eight translates. In this main bank each row is balanced, every graph is square-free, and the vacancy tends to \(1/8\).
+
+For the remaining \(q\) slots use counts \(r_i=(q+\chi_{\bar i}h(S_i))/2\) on the same \(d\) axes. They are between zero and \(q\) and their face discrepancies from \(2q\) are also only \(0,\pm1\). Here is a direct covered realization. Mark edges by their full transverse parity, so exactly two of each mark occur on each square. For positive edges occupy the first \(r_i\) slots; for negative edges the last \(r_i\). On a given face write \(r_1,r_2\) for the positive counts and \(r_3,r_4\) for the negative. Coverage of every slot requires \(\max(r_1,r_2)+\max(r_3,r_4)\ge q\), and nonfullness requires \(\min(r_1,r_2)+\min(r_3,r_4)\le q\). Both follow from
+\[
+ |\textstyle\sum r_i-2q|\le |r_1-r_2|+|r_3-r_4|.
+\]
+The two sides in this inequality have the same parity, and the left side is at most one. Thus this bank is covered and square-free. Together the two banks produce exactly (8).
+
+Finally make all these slots actual translates of a **single** source. Index the \(K\) main graphs \(G_s\) by \(\log_2 K\) selector bits. In selector layer \(s\) use \(G_s\) translated on its main coordinates by \(\mathbf1\cdot\operatorname{parity}(s)\), and take every selector row to be full transverse parity of all other coordinates. Every mixed square is covered and nonfull, so the resulting graph \(H\) is square-free. The \(K\) distinct translations indexed by \(t\) send
+\[
+       (x,s)\longmapsto(x+\mathbf1\cdot\operatorname{parity}(t),s+t).
+\]
+Their physical counts in each main layer are precisely (8), translated by \(\mathbf1\cdot\operatorname{parity}(s)\). Flipping all \(d\) main bits complements the signed field in (8), since \(d\) is odd and \(h\) is odd. Each selector row is centred over the tuple: the parity change across all coordinates except selector axis \(j\) is \(t_j\). Thus every mixed face has exactly \(2K\) total. The graph has exactly half of each direction (use the global complementing translation for the main averages), and if \(\log K=o(d)\) its vacancy tends to \(1/16\) since exactly half the layers came from the positive-vacancy bank. Each bounded real middle profile restricts to such a profile on every main layer, so the edit lower bound survives up to the multiplier \(d/(d+\log_2 K)\).
+
+In ambient dimension \(N=d+\log_2K\), the normalized defect is at most \(4d K^{-2}\exp[-K^2/(8(d-2))]\), by counting just the main-main faces in (9). Given \(\eta\downarrow0\), put \(L=\log(1/\eta)\), choose dyadic \(K\) between \(L^2\) and \(2L^2\), and take \(d\equiv1\bmod8\) within eight of \(K^2/(16L)\). Then \(d\gg K,\ \log K=o(d)\), the defect is at most \(\eta\) for sufficiently large \(L\), and the normalized distance from the nearest middle profile is at least \(c/\sqrt L\). This proves sharpness in the claimed actual-input class.
