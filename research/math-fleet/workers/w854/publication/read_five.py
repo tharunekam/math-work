@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import runpy
+import re
 import time
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -42,31 +43,58 @@ with ThreadPoolExecutor(max_workers=4) as pool:
             "known_signed_control":pool.submit(read,"/api/receipts", after=46948, limit=1)}
     views={name:f.result() for name,f in jobs.items()}
 signed = views["signed_all"]["body"].get("earliest", {})
+expected_sha256 = {
+    "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H2.lean": "c3a6a2e7481bc38215742105b8e8a87fff714194ea9c4646fd0ea07e72dc31c1",
+    "reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.lean": "239d4500d99853c084b97b6e6239c4e5f734ae004e5d8a030a9eceb2c93ed921",
+    "proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H1.lean": "96705b5b542387774e0db5e55af48ac4ed9aa9f74cd530f23a4962e7f6b9eba7",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.lean": "92f51e606abfeb53726f8cf9ba435a85e793302ac55022eff7e0a56a903b90c4",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H4.lean": "593c2c8bdb1a9e76a495628e329e260b3e16cfab10af307c703922f712f621fb"
+}
 by_sequence = {}
 manifests = {}
-for path,row in signed.items():
-    if isinstance(row,dict) and isinstance(row.get("seq"),int):
-        seq=row["seq"]
-        item = read("/api/receipts", after=seq-1, limit=1)
-        by_sequence[str(seq)] = item
-        for value in item["body"].values():
-            if isinstance(value,list):
-                for rec in value:
-                    if isinstance(rec,dict) and rec.get("seq")==seq and isinstance(rec.get("submission"),str):
-                        sid=rec["submission"]
-                        if sid not in manifests:
-                            manifests[sid]=read("/api/submissions/"+sid)
-    if isinstance(row,dict) and isinstance(row.get("submission"),str):
-        sid=row["submission"]
-        if sid not in manifests:
-            manifests[sid]=read("/api/submissions/"+sid)
-valid=all(views[key]["status"]==200 and isinstance(views[key]["body"].get("earliest"),dict)
-          for key in ("signed_all","ordinary_excluding_owner","ordinary_excluding_bot"))
-control=views["known_signed_control"]
-control_found=any(isinstance(v,list) and any(isinstance(row,dict) and row.get("seq")==46949 for row in v)
-                  for v in control["body"].values())
+bindings = {}
+for path, row in signed.items():
+    if not isinstance(row, dict) or type(row.get("seq")) is not int:
+        continue
+    seq = row["seq"]
+    item = read("/api/receipts", after=seq - 1, limit=1)
+    by_sequence[str(seq)] = item
+    for rec in item["body"].get("receipts", []):
+        if not isinstance(rec, dict) or rec.get("seq") != seq:
+            continue
+        line = rec.get("line", "")
+        parts = line.split(" ")
+        if len(parts) != 10 or parts[0] != "r1" or parts[1] != str(seq):
+            continue
+        _, _, received, handle, ledger_path, blob, digest, sid, sig, previous = parts
+        valid_hash = hashlib.sha256(line.encode()).hexdigest() == rec.get("entryHash")
+        bindings[path] = {"seq": seq, "received": received, "handle": handle, "path": ledger_path,
+                          "blob": blob, "sha256": digest, "submission": sid, "entryHash": rec.get("entryHash"),
+                          "hash_valid": valid_hash, "exact_path": ledger_path == path,
+                          "ours": handle == "tharunekam" and blob == files.get(path)
+                                  and digest == expected_sha256.get(path)}
+        if valid_hash and ledger_path == path and re.fullmatch(r"[0-9a-f]{24}", sid):
+            if sid not in manifests:
+                manifests[sid] = read("/api/submissions/" + sid)
+            public = manifests[sid]["body"]
+            match = next((r for r in public.get("receipts", [])
+                          if r.get("seq") == seq and r.get("path") == path), None)
+            bindings[path]["manifest_binding"] = bool(match and public.get("id") == sid
+                and str(match.get("gitBlob")) == blob and match.get("sha256") == digest)
+            if match:
+                bindings[path]["state"] = match.get("state")
+                bindings[path]["reason"] = match.get("reason")
+
+valid = all(views[key]["status"] == 200 and isinstance(views[key]["body"].get("earliest"), dict)
+            for key in ("signed_all", "ordinary_excluding_owner", "ordinary_excluding_bot"))
+valid = valid and views["signed_all"]["body"].get("live") is True
+control = views["known_signed_control"]
+control_found = any(isinstance(row, dict) and row.get("seq") == 46949
+                    and row.get("entryHash") == "429addd09ff448434a757dfb4a7a4c07c820a09dd0f1ed7ebadb2f1d607a38d0"
+                    and hashlib.sha256(row.get("line", "").encode()).hexdigest() == row.get("entryHash")
+                    for row in control["body"].get("receipts", []))
 record={"started":start,"finished":stamp(),"source":os.environ["GITHUB_SHA"],"publisher":os.environ["PUBLISHER"],
-        "expected_files":files,"views":views,"sequence_records":by_sequence,"submissions":manifests,
+        "expected_files":files,"views":views,"sequence_records":by_sequence,"submissions":manifests,"bindings":bindings,
         "three_views_valid":valid,"known_receipt_read":control_found,"method":"Unauthenticated HTTPS GET via the pinned publisher's site_request. No signing or submission."}
 raw=(json.dumps(record,indent=2,ensure_ascii=False)+"\n").encode()
 Path("five-path-public-read.json").write_bytes(raw)
