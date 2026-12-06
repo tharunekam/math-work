@@ -31,37 +31,22 @@ private theorem prime_membership (X p : ℕ) (h : p ∈ (Nat.primesLE X).erase 2
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 16000 in
-theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
+private theorem multiplicity_in_abstract_prime_box (K B N : ℕ) (P : Finset ℕ)
+    (hN : 200*(K+1)<N ∧ B<N) (hP : 0<P.card)
+    (primeBound : 2^(9*N+2) ≤ 5*(9*N+2)*P.card)
+    (members : ∀ p ∈ P, p≠2 ∧ p≤2^(9*N+2) ∧ p.Prime) :
     ∃ n > B, ∃ W : Finset Triple, K < W.card ∧
       (∀ w ∈ W, Witness n w ∧ B < w.2.1 ∧ B < w.2.2) ∧
       Set.InjOn (fun w : Triple => w.1) (W : Set Triple) := by
-  let N := B + 200*(K+1) + 1
   let m := 9*N+2
   let X := 2^m
-  let P := (Nat.primesLE X).erase 2
   let S := P ×ˢ (linearIndices N ×ˢ squareIndices N)
-  have hN : 200*(K+1) < N ∧ B < N := by dsimp [N]; omega
-  have hm : 1 ≤ m := by dsimp [m]; omega
-  have hX : 3 ≤ X := by
-    have h := Nat.pow_le_pow_right (by decide : 0 < 2) (show 2 ≤ m by dsimp [m]; omega)
-    exact le_trans (by decide : 3 ≤ 2^2) h
-  have h2 : 2 ∈ Nat.primesLE X := Nat.mem_primesLE.mpr ⟨by omega, Nat.prime_two⟩
-  have h3 : 3 ∈ P := Finset.mem_erase.mpr ⟨by decide,Nat.mem_primesLE.mpr ⟨hX,Nat.prime_three⟩⟩
-  have hP : 0 < P.card := Finset.card_pos.mpr ⟨3,h3⟩
-  have hcount : Nat.primeCounting X = P.card + 1 := by
-    rw [← Nat.primesLE_card_eq_primeCounting]
-    exact (Finset.card_erase_add_one h2).symm
-  have primeBound : X ≤ 5*m*P.card := by
-    have h := prime_scale m hm
-    change X ≤ (Nat.primeCounting X+2)*m+1 at h
-    rw [hcount] at h
-    exact prime_box_size hm hP (by simpa only [Nat.add_assoc] using h)
   have point {w : Triple} (hw : w ∈ S) :
       Witness (total w) w ∧ B < w.2.1 ∧ B < w.2.2 ∧
       B < total w ∧ total w ≤ 3*X := by
     change w ∈ P ×ˢ (linearIndices N ×ˢ squareIndices N) at hw
     obtain ⟨hp,hs,ht⟩ := triple_membership P (linearIndices N) (squareIndices N) w hw
-    obtain ⟨hn2,hpX,hpp⟩ := prime_membership X w.1 hp
+    obtain ⟨hn2,hpX,hpp⟩ := members w.1 hp
     obtain ⟨hslo,hshi,hodd⟩ := linear_bounds hs
     obtain ⟨htlo,hthi⟩ := square_bounds ht
     have hs1 : Nat.fib w.2.1 ≤ X := (fib_le_two_pow _).trans
@@ -117,6 +102,35 @@ theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
       (square_double_below_linear (by omega) hu hv) (linear_separated hs hu)
       (by omega) (by omega) hsum
     rfl
+
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 16000 in
+theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
+    ∃ n > B, ∃ W : Finset Triple, K < W.card ∧
+      (∀ w ∈ W, Witness n w ∧ B < w.2.1 ∧ B < w.2.2) ∧
+      Set.InjOn (fun w : Triple => w.1) (W : Set Triple) := by
+  let N := B + 200*(K+1) + 1
+  let m := 9*N+2
+  let X := 2^m
+  let P := (Nat.primesLE X).erase 2
+  have hN : 200*(K+1) < N ∧ B < N := by dsimp [N]; omega
+  have hm : 1 ≤ m := by dsimp [m]; omega
+  have hX : 3 ≤ X := by
+    have h := Nat.pow_le_pow_right (by decide : 0 < 2) (show 2 ≤ m by dsimp [m]; omega)
+    exact le_trans (by decide : 3 ≤ 2^2) h
+  have h2 : 2 ∈ Nat.primesLE X := Nat.mem_primesLE.mpr ⟨by omega, Nat.prime_two⟩
+  have h3 : 3 ∈ P := Finset.mem_erase.mpr ⟨by decide,Nat.mem_primesLE.mpr ⟨hX,Nat.prime_three⟩⟩
+  have hP : 0 < P.card := Finset.card_pos.mpr ⟨3,h3⟩
+  have hcount : Nat.primeCounting X = P.card + 1 := by
+    rw [← Nat.primesLE_card_eq_primeCounting]
+    exact (Finset.card_erase_add_one h2).symm
+  have primeBound : X ≤ 5*m*P.card := by
+    have h := prime_scale m hm
+    change X ≤ (Nat.primeCounting X+2)*m+1 at h
+    rw [hcount] at h
+    exact prime_box_size hm hP (by simpa only [Nat.add_assoc] using h)
+  exact multiplicity_in_abstract_prime_box K B N P hN hP primeBound
+    (fun p h => prime_membership X p h)
 
 theorem unbounded_multiplicity (K B : ℕ) :
     ∃ n > B, ∃ W : Finset Triple, K < W.card ∧

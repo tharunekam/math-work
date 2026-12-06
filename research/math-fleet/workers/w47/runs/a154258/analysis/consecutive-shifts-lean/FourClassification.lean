@@ -14,18 +14,18 @@ private theorem odd_square_sum {a b : ℕ} (h : (a+b^2)%2=1) : Odd a ∨ Odd b :
   by_contra bad
   have za : a%2=0 := by omega
   have zb : b%2=0 := by omega
-  simp only [Nat.add_mod,pow_two,Nat.mul_mod,za,zb] at h
-  omega
+  rw [Nat.add_mod a (b^2) 2,pow_two,Nat.mul_mod b b 2,za,zb] at h <;> omega
 
 private theorem square_base {t : ℕ} (ht : 4≤t) (ho : Odd (fib t)) : Eligible (fib t^2) := by
   obtain ⟨u,rfl⟩ : ∃ u : ℕ, t=u+2 := ⟨t-2,by omega⟩
-  have rec : fib (u+2)=fib u+fib (u+1) := Nat.fib_add_two
+  have recurrence : fib (u+2)=fib u+fib (u+1) := Nat.fib_add_two
   have e : 2*fib (u+2)-fib (u+1)=fib (u+2)+fib u := by omega
   have identity : fib (2*(u+1))+fib u^2=fib (u+2)^2 := by
-    rw [Nat.fib_two_mul,e,rec]
+    rw [Nat.fib_two_mul,e,recurrence]
     ring
   have p : fib (u+2)%2=1 := by obtain ⟨k,hk⟩ := ho; omega
-  have p2 : fib (u+2)^2%2=1 := by simp only [pow_two,Nat.mul_mod,p]; decide
+  have p2 : fib (u+2)^2%2=1 := by
+    rw [pow_two,Nat.mul_mod (fib (u+2)) (fib (u+2)) 2,p]
   refine ⟨2*(u+1),u,by omega,by omega,odd_square_sum ?_,identity⟩
   rwa [identity]
 
