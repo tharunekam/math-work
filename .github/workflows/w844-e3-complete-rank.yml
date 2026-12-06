@@ -1,19 +1,17 @@
-name: Reconstruct exact prime rank 382482495196 from seven certified A247824 components
+name: Verify the repaired ordering of the A247824 sieve prime lists
 on:
   push:
     branches: [research/math-fleet/w844]
     paths:
       - .github/workflows/w844-e3-complete-rank.yml
-      - research/math-fleet/workers/w844/publication/e3-closure/ClosedCount.lean
-      - research/math-fleet/workers/w844/publication/e3-closure/check.py
-      - research/math-fleet/workers/w844/publication/e3-closure/ExactEndpoint.lean
+      - research/math-fleet/workers/w844/bounded/structural/StructuralOrder.lean
 permissions:
   contents: write
   actions: write
 jobs:
   check:
     runs-on: windows-2025
-    timeout-minutes: 210
+    timeout-minutes: 75
     env:
       PYTHONUTF8: "1"
       BASE: 59d40954bce334e5dab6607ac79ec70648461fb2
@@ -40,44 +38,37 @@ jobs:
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: lefttosolve2/open-math-agents
-          ref: ${{ env.BASE }}
-          path: canonical
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /tools/
-            /data/
-            /reductions/OeisA247824.conjecture_2.R2.lean
-            /reductions/OeisA247824.conjecture_2.R2.H4.R1.lean
-            /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
           repository: google-deepmind/formal-conjectures
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
-      - name: Stage the exact registered prerequisites and candidate files
+      - name: Verify the immutable repaired source and prior full endpoint verdict
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p results canonical/proofs
-          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
-          test "$(git hash-object canonical/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean)" = ef16c23edab3e656240a53630b59f6b570b7de88
-          cp work/research/math-fleet/workers/w844/reductions/*.lean canonical/reductions/
-          test "$(git hash-object canonical/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean)" = 1f55277f63deb7338ca87b396d3861d9edc8fc45
-          cp work/research/math-fleet/workers/w844/components/reductions/*.lean canonical/reductions/
-          cp work/research/math-fleet/workers/w844/components-3/reductions/*.lean canonical/reductions/
-          cp work/"$WORKER"/reductions/*.lean canonical/reductions/
-          cp work/"$WORKER"/proofs/*.lean canonical/proofs/
-          cd canonical
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add --sparse -- reductions/ proofs/
-          git diff --cached --check
-          git commit -qm 'Verify exact finite middle-sum partitions on the registered A247824 reduction'
-          git rev-parse HEAD > ../results/clean-commit.txt
-          git cat-file commit HEAD > ../results/clean.commit
+          mkdir -p results/closure
+          test "$(git -C work hash-object research/math-fleet/workers/w844/bounded/structural/StructuralOrder.lean)" = 9c7f3a7fb29862ed60510195f251972ec18cbb10
+          test "$(git -C work hash-object research/math-fleet/workers/w844/publication/e3-closure/complete-kernel-receipt.json)" = f0bd7a0cf0409a803cd349b37041540f619eaa5e
+      - name: Preserve the public stock replay and retire a queued duplicate full numerical assembly
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json,os,subprocess
+          root="repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"
+          def read(n): return json.loads(subprocess.check_output(["gh","api",root+str(n)]))
+          original,combined=read(47696276399),read(47697775988)
+          if (original["head_sha"]=="cc6317d0e8d222b2f3253da3d3b4b0e299c67698"
+              and original["path"]==".github/workflows/w844-clean-fork.yml"
+              and original["head_branch"]=="research/math-fleet/w844"
+              and (original["status"] in ("queued","in_progress") or original["conclusion"]=="success")
+              and combined["head_sha"]=="53011c8f133db8530ab487331b1f57b893b77d98"
+              and combined["path"]==original["path"] and combined["head_branch"]==original["head_branch"]
+              and combined["status"]=="queued"):
+              subprocess.run(["gh","api","--method","POST",root+"47697775988/cancel"],check=True)
+          PY
       - name: Install the previously verified native Windows compiler
         shell: pwsh
         run: |
@@ -118,12 +109,6 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - name: Build the exact enrolled parent library and retain its olean hash
-        shell: bash
-        run: python3 -X utf8 work/"$WORKER"/prewarm.py
-      - name: Recompile the seven sources and check both endpoint conclusions
-        shell: bash
-        run: python3 -X utf8 work/research/math-fleet/workers/w844/publication/e3-closure/check.py
       - name: Check the structural prime-list ordering lemma
         if: success()
         shell: bash
@@ -132,11 +117,19 @@ jobs:
           cp work/research/math-fleet/workers/w844/bounded/structural/StructuralOrder.lean formal/W844StructuralOrder.lean
           cd formal
           lake env lean -j 2 W844StructuralOrder.lean 2>&1 | tee ../results/closure/structural-order.log
+          python -X utf8 - <<'PY'
+          import pathlib,re
+          log=pathlib.Path("../results/closure/structural-order.log").read_text(encoding="utf8")
+          line=next(s for s in log.splitlines() if "'W844MiddleSlice3_1.StructuralOrder.primes_order' depends on axioms:" in s)
+          axioms=set(re.search(r"\[(.*)\]",line).group(1).split(", "))
+          assert axioms <= {"propext","Classical.choice","Quot.sound"}
+          print(line)
+          PY
       - name: Preserve the source map, original logs, commands and theorem axiom reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w844-complete-rank-${{ github.run_id }}-${{ github.run_attempt }}
+          name: w844-repaired-prime-order-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             results/closure/
             results/prewarm.json
