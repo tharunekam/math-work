@@ -1,5 +1,4 @@
-import ThirteenOrbitCoverage
-import ThirteenOrbitIdentification
+import ThirteenUniqueOrbitCensus
 import ThirteenOrbitSpectrum
 
 namespace Erdos132.ThirteenClassifiedCensus
@@ -14,10 +13,6 @@ open Erdos132.WordFrequency (census)
 open Erdos132.ThirteenWordOrbit (representative)
 open Erdos132.ThirteenOrbitSpectrum (squaredSpectrum)
 open OMA.S_erdos_132 (rareDistances)
-
-theorem exactly_one_class {w : ℕ} (mem : ∃ b ∈ census, ∃ p ∈ b, w ∈ p) :
-    ∃! i : Fin 325, ∃ σ : Equiv.Perm Vertex, Matches (representative i) w σ :=
-  Erdos132.ThirteenOrbitIdentification.unique_representative (Erdos132.ThirteenWordOrbit.complete mem)
 
 theorem exact_extremal_spectrum {w : ℕ} (mem : ∃ b ∈ census, ∃ p ∈ b, w ∈ p)
     (f : Vertex ↪ Plane)
