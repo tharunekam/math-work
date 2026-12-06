@@ -122,22 +122,30 @@ def benchmark(endpoint, mode, problem):
     dependency = f"W844Prepared{endpoint}" if mode == "Prepared" else module(problem)
     source = f"""import OMAReductions.{dependency}
 
+/-!
+# Exact W844 endpoint {endpoint} checkpoint
+
+The {mode} evaluator computes the same signed special-leaf segment delta as the other two modes.
+-/
+
 namespace {name}
 open {namespace} {namespace}.W844Large{endpoint}
 """
     if mode == "Original":
         source += f"""
+/-- Evaluate one block with the original segmented sieve. -/
 noncomputable def originalBlock (A S : ℕ) : ℤ :=
   W844MiddleExact.fastSweepExact {x} {22301 if endpoint == 3 else 31110} A S PLm NLm MLm
     (Nat.sub (Nat.pow 2 S) 1) RLm
+/-- Accumulate the original signed deltas on the same consecutive blocks. -/
 noncomputable def originalRun (S n A : ℕ) : ℤ :=
   Nat.rec (motive := fun _ => ℕ → ℤ) (fun _ => 0)
     (fun _ ih a => Int.add (originalBlock a S) (ih (Nat.add a S))) n A
 """
     oracle = {"Original": "originalRun", "Sliced": "runL", "Prepared": f"{namespace}.Prepared.run"}[mode]
     source += f"""
-/-- The kernel evaluates this complete checkpoint, including every aligned prime in the sieve. -/
 set_option maxRecDepth 200000 in
+/-- The kernel evaluates this complete checkpoint, including every aligned prime in the sieve. -/
 theorem checkpoint : {oracle} {width} {blocks} {start} = ({delta} : ℤ) := by decide +kernel
 
 end {name}

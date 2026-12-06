@@ -75,13 +75,14 @@ jobs:
       - name: Make receipt directory
         shell: bash
         run: mkdir -p results
-      - name: Retrieve the original full compiler diagnostics before replay
+      - name: Reuse the byte-verified original compiler diagnostics from the worker archive
         id: original
-        continue-on-error: true
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 -X utf8 work/research/math-fleet/workers/w844/alternative/middle-slices/diagnostics.py
+        run: |
+          set -euo pipefail
+          cp work/research/math-fleet/workers/w844/alternative/middle-slices/verification/47606330413-full-diagnostics.json results/original-diagnostics.json
+          test "$(git hash-object results/original-diagnostics.json)" = b22ef8a6b62f8653a763eaba6ccc77b1067c7914
+          python -c 'import json; assert json.load(open("results/original-diagnostics.json", encoding="utf-8"))["archive_sha256"] == "537cbab5c7192591137b991d78db855f51884ffb6ad02fb6a22e525e4c80dd50"'
       - name: Retire superseded queued private checks after the original error archive is saved
         if: steps.original.outcome == 'success'
         env:
@@ -92,7 +93,7 @@ jobs:
           import json, pathlib, subprocess
           base = "repos/tharunekam/math-work/actions/runs/"
           records = []
-          for run, expected in [[47611838603,"65c786b3fc38c4553b88bf80ba1c55a61c555efc"],[47609562359,"68e3b78912720fcc6a5fca70d8e4bda373261818"]]:
+          for run, expected in [[47614449797,"d3907fc288bd77d7d707ab9d803fb0177622bde9"],[47611838603,"65c786b3fc38c4553b88bf80ba1c55a61c555efc"],[47609562359,"68e3b78912720fcc6a5fca70d8e4bda373261818"]]:
               response = subprocess.run(["gh", "api", base + str(run)], capture_output=True, text=True)
               if response.returncode:
                   records.append({"run": run, "error": response.stderr})
