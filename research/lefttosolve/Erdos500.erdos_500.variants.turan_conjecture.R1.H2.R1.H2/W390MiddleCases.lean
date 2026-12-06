@@ -5,6 +5,7 @@ namespace W390WeightedBoundary
 
 set_option maxRecDepth 16384
 set_option maxHeartbeats 12000000
+set_option synthInstance.maxSize 4096
 
 private def choices_72_658 : Fin 3 → Fin 32 := ![11,20,31]
 private theorem cover_72_658 : ∀ m : Fin 32, PairCompatible 72 658 m →

@@ -52,7 +52,12 @@ theorem valid {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     (parameters ε).threshold (parameters ε).density hε hk hδ (fun n hn => by
       obtain ⟨hnpos, hr, hd, scalar, block, covers⟩ := estimates n hn
       exact ⟨hnpos, ⌈γ * (n : ℝ)⌉₊, ⌈ρ * (n : ℝ)⌉₊, hr, hd, scalar, block, covers⟩)
-  simp only [W390LabelCardinality.anchorLabel_card] at model
-  exact model
+  have labels : Fintype.card (W390AnchorBlocks.AnchorLabel k l m) = (parameters ε).labels :=
+    W390LabelCardinality.anchorLabel_card k l m
+  intro n hn G hG hfree hfew
+  obtain ⟨c, T, hc⟩ := model n hn G hG hfree hfew
+  let e := finCongr labels
+  refine ⟨fun a => e (c a), fun a b d => T (e.symm a) (e.symm b) (e.symm d), ?_⟩
+  simpa only [Equiv.symm_apply_apply] using hc
 
 end W390ExplicitApproximation
