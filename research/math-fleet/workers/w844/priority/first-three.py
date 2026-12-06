@@ -23,12 +23,16 @@ paths = [path for parent in problem_roots
                       *("proofs/" + parent + ".R1.H" + str(n) + ".lean" for n in (1, 2, 4))]]
 same_problem_proofs = ["proofs/" + name + ".lean" for name in problem_roots]
 prerequisite = "reductions/" + root + ".lean"
-observed_paths = sorted(set(paths + same_problem_proofs + [prerequisite]))
+first_three = [prerequisite, "proofs/" + root + ".H1.lean", "proofs/" + root + ".H2.lean"]
+observed_paths = sorted(set(paths + same_problem_proofs + first_three))
 helpers["IDS"] = ids
 helpers["names"] = {name.lower(): name for name in ids}
 helpers["pattern"] = re.compile(
     r"(?<![A-Za-z0-9_])(?:" + "|".join(map(re.escape, sorted(ids, key=len, reverse=True))) +
-    r")(?![A-Za-z0-9_]|\.(?:R\d|H\d|variants\b))", re.I)
+    r")(?:(?=\.R[0-9]+\.lean\b)|(?![A-Za-z0-9_]|\.(?:R\d|H\d|variants\b)))", re.I)
+for name in ids:
+    for sample in ("proofs/" + name + ".lean", "reductions/" + name + ".R1.lean"):
+        assert any(match.group().lower() == name.lower() for match in helpers["pattern"].finditer(sample))
 data = helpers["result"]
 
 def site(endpoint, **params):
@@ -78,6 +82,7 @@ def canonical():
         "head": head, "entries": entries, "catalog_meta": catalog.get("meta"),
         "original_prerequisite": {"path": old_parent, "expected_blob": "ef16c23edab3e656240a53630b59f6b570b7de88"},
         "first_three_prerequisite": {"path": prerequisite, "expected_blob": "1f55277f63deb7338ca87b396d3861d9edc8fc45"},
+        "first_three_expected_blobs": dict(zip(first_three, ["1f55277f63deb7338ca87b396d3861d9edc8fc45", "2c4de6b2cb83b77c64fec70c00aa6b6fcd5816a2", "bca9ef57e60fd7911f68e57ba0b506f2b015fbaa"])),
     }
 
 def actions():
@@ -116,7 +121,7 @@ with tempfile.TemporaryDirectory() as temporary:
     report = {
         "at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "paths": paths, "same_problem_proofs": same_problem_proofs,
-        "first_three_prerequisite": prerequisite,
+        "first_three_prerequisite": prerequisite, "first_three_paths": first_three,
         "known_owner_branch": "research/math-fleet/w844",
         "errors": errors, "foreign_worker_paths": foreign_paths,
         "foreign_worker_mentions": foreign_mentions, "queue_hits": queue_hits,

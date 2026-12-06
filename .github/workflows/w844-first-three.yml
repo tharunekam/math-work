@@ -9,25 +9,25 @@ permissions:
   actions: write
 jobs:
   lookup:
-    runs-on: ubuntu-26.04
+    runs-on: windows-2025
     timeout-minutes: 25
     steps:
-      - name: Retire the completed-purpose first-three preflight after this replacement starts
+      - name: Retire superseded queued preflights after the complete path audit starts
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          python3 - <<'PY'
+          python - <<'PY'
           import json, subprocess
-          endpoint = "repos/tharunekam/math-work/actions/runs/47571330844"
-          prior = json.loads(subprocess.check_output(["gh", "api", endpoint]))
-          assert prior["head_branch"] == "research/math-fleet/w844"
-          assert prior["head_sha"] == "b548a778c0c3fb0bc66455fd7426801ea1ec8405"
-          if prior["status"] == "queued":
-              result = subprocess.run(["gh", "api", "--method", "POST", endpoint + "/cancel"],
-                                      capture_output=True, text=True)
-              print(json.dumps({"run": prior["id"], "status": prior["status"],
-                                "cancellation_exit": result.returncode}), flush=True)
+          for run, source in [["47571330844","b548a778c0c3fb0bc66455fd7426801ea1ec8405"],["47594025774","134942fcfe2755c421a36cee49fbdc8232debce0"]]:
+              endpoint = "repos/tharunekam/math-work/actions/runs/" + run
+              prior = json.loads(subprocess.check_output(["gh", "api", endpoint]))
+              assert prior["head_branch"] == "research/math-fleet/w844" and prior["head_sha"] == source
+              if prior["status"] == "queued":
+                  result = subprocess.run(["gh", "api", "--method", "POST", endpoint + "/cancel"],
+                                          capture_output=True, text=True)
+                  print(json.dumps({"run": prior["id"], "status": prior["status"],
+                                    "cancellation_exit": result.returncode}), flush=True)
           PY
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -38,4 +38,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
-        run: python3 -u research/math-fleet/workers/w844/priority/first-three.py
+        run: python -u research/math-fleet/workers/w844/priority/first-three.py
