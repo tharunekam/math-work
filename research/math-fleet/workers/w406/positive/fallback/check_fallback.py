@@ -22,7 +22,7 @@ def aggregate(results, accepted, reason):
              "reason":reason,"purpose":"four-file fallback stock validation"}
     (results/"verdict.json").write_text(json.dumps(value)+"\n")
 
-def stage(workspace):
+def stage(workspace, replacements=None):
     canonical = workspace/"canonical"
     source = workspace/"work"/os.environ["WORKER"]
     results = workspace/"results"
@@ -46,7 +46,7 @@ def stage(workspace):
     (results/"ancestor-blobs.txt").write_text("\n".join(ancestors)+"\n")
     blobs = []
     for name in FILES:
-        data = (source/name).read_bytes()
+        data = (source / (replacements or {}).get(name, name)).read_bytes()
         if len(data)>524288:
             raise ValueError("oversized "+name)
         target = canonical/name

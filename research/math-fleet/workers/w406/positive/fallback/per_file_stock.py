@@ -12,10 +12,11 @@ from check_fallback import FILES, git, stage
 
 EXPECTED = {
     "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean": "844b85566167c42210b1b83607170018fe100976",
-    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.lean": "d620f6c5f6aa14065800775b01926ca192dea989",
-    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.lean": "86f514ab96f0426afb1faad30eeda58820537073",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.lean": "220a96a606f039dca75e05f816f7f874e1e76139",
+    "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.lean": "106eecbb8e03746d283527d2ea0cb49168fabe61",
     "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.lean": "66a841f3abaedd6563aa8b94884cfcca37f4f9aa"
 }
+SHORT = {name: "short/" + name for name in FILES if name.endswith((".H3.lean", ".H4.lean"))}
 BRANCH = "research/math-fleet/w406"
 
 
@@ -54,12 +55,15 @@ def check(workspace):
     outcomes = []
     for index, name in enumerate(FILES):
         pinned_blob = EXPECTED[name]
-        if git(source, "rev-parse", "HEAD:" + worker + "/" + name) != pinned_blob:
+        if git(source, "rev-parse", "HEAD:" + worker + "/" + SHORT.get(name, name)) != pinned_blob:
             raise ValueError("worker source changed for " + name)
         if git(canonical, "rev-parse", "HEAD:" + name) != pinned_blob:
             raise ValueError("staged source changed for " + name)
         verdict_path = results / ("verdict-" + str(index) + ".json")
-        args = [os.environ["GIT_BASH"], "tools/check.sh", name, verdict_path.as_posix()]
+        # Windows normalizes environment keys to uppercase when Python rebuilds an environment.
+        # Declare the Git Bash path conversion in the invoking shell itself.
+        bridge = 'pwd() { builtin pwd -W "$@"; }; export -f pwd; exec "$BASH" tools/check.sh "$@"'
+        args = [os.environ["GIT_BASH"], "-c", bridge, "w406-stock", name, verdict_path.as_posix()]
         proc = subprocess.run(args, cwd=canonical, env=env, capture_output=True)
         stdout = proc.stdout.decode("utf-8", errors="backslashreplace")
         stderr = proc.stderr.decode("utf-8", errors="backslashreplace")
@@ -93,7 +97,7 @@ def check(workspace):
 if __name__ == "__main__":
     root = Path(sys.argv[2]).resolve()
     if sys.argv[1] == "stage":
-        stage(root)
+        stage(root, SHORT)
     elif sys.argv[1] == "check":
         sys.exit(check(root))
     else:

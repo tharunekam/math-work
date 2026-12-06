@@ -1536,12 +1536,12 @@ jobs:
   early_stock:
     if: contains(github.event.head_commit.message, '[early-stock]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     permissions:
-      actions: read
+      actions: write
       contents: write
     runs-on: windows-2025
     timeout-minutes: 160
     concurrency:
-      group: math-fleet-w406-early-stock
+      group: math-fleet-w406-early-stock-native-path
       cancel-in-progress: false
     env:
       BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
@@ -1558,6 +1558,13 @@ jobs:
         run: |
           set -euo pipefail
           state="$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/145929628728" --jq 'select(.run_id == 47601218301 and .head_sha == "d65accc03db0c4f65c07cf3ec1224e7b832df7b9" and .name == "fallback") | .status')"
+          previous="repos/$GITHUB_REPOSITORY/actions/runs/47609846896"
+          gh api "$previous" | jq -e '.head_sha == "73ddc7c8a410eaf89c3987d876c76ac136331a8a" and .head_branch == "research/math-fleet/w406"' >/dev/null
+          gh api "$previous/jobs?per_page=100" > older-jobs.json
+          if jq -e '[.jobs[] | select(.name == "early_stock" and .status == "queued")] | length == 1' older-jobs.json >/dev/null &&
+             jq -e '[.jobs[] | select((.runner_id // 0) != 0 or .status == "in_progress")] | length == 0' older-jobs.json >/dev/null; then
+            gh api --method POST "$previous/cancel" --silent
+          fi
           case "$state" in
             queued|waiting) echo 'proceed=true' >> "$GITHUB_OUTPUT" ;;
             in_progress|completed) echo "Original finite-43 job is $state"; echo 'proceed=false' >> "$GITHUB_OUTPUT" ;;
@@ -1658,8 +1665,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          pwd() { builtin pwd -W "$@"; }
-          export -f pwd
           export GIT_BASH="$(cygpath -aw "$(command -v bash)")"
           python3 "work/$WORKER/per_file_stock.py" check "$GITHUB_WORKSPACE"
       - name: Retain the full native checker output
