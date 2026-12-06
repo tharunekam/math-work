@@ -6,7 +6,7 @@ namespace Fleet687.Bonferroni
 
 open Finset Nat
 
-def survivalDensity (x : ℕ) : ℝ := ∏ p ∈ primesLE x, (1 - (p : ℝ)⁻¹)
+noncomputable def survivalDensity (x : ℕ) : ℝ := ∏ p ∈ primesLE x, (1 - (p : ℝ)⁻¹)
 
 theorem survivalDensity_nonneg (x : ℕ) : 0 ≤ survivalDensity x := by
   apply prod_nonneg

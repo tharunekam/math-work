@@ -9,7 +9,7 @@ open Finset Nat Fleet687.AffineCapacity
 
 def tail (z x : ℕ) : Finset ℕ := (primesLE x).filter (fun p => z < p)
 
-def mass (z x : ℕ) : ℝ := ∑ p ∈ tail z x, (p : ℝ)⁻¹
+noncomputable def mass (z x : ℕ) : ℝ := ∑ p ∈ tail z x, (p : ℝ)⁻¹
 
 private theorem mass_self (z : ℕ) : mass z z = 0 := by
   have empty : tail z z = ∅ := by

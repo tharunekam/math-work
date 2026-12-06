@@ -50,7 +50,7 @@ theorem two_euler_products (x : ℕ) (hx : 1 ≤ x) :
     · push_cast
       exact ⟨(one_div_le_one_div_of_le xp (by linarith)).trans ih.1, ih.2.trans (by nlinarith)⟩
 
-def subsetWeight (T : Finset ℕ) : ℝ := ∏ p ∈ T, (p : ℝ)⁻¹
+noncomputable def subsetWeight (T : Finset ℕ) : ℝ := ∏ p ∈ T, (p : ℝ)⁻¹
 
 private theorem weight_nonneg (T : Finset ℕ) : 0 ≤ subsetWeight T :=
   Finset.prod_nonneg fun _ _ => by positivity
