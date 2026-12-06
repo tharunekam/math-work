@@ -5,6 +5,8 @@ import { gunzipSync, inflateRawSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { contactGraph, inverseInteger } from "../resta34/contact_lifts.mjs";
 import { singularTargets } from "./singular_targets.mjs";
+import { oblongExpansions } from "./oblong_expansions.mjs";
+import { projectSquares } from "./project_squares.mjs";
 import { verifySweptBox } from "./verify_swept_box.mjs";
 import { indexSeedClosure } from "../siss/index_high_prefix_seeds.mjs";
 import { anyPrefixPartition } from "../siss/any_high_prefix.mjs";
@@ -62,41 +64,73 @@ for (const path of readdirSync(home)) {
 }
 json("extra-low52-cover.json").fresh.forEach(row => add(row[0]));
 const knownCount = known.size;
+const cap = 64, maxSide = Math.floor(Math.sqrt(cap*(cap+1)*(cap+2)/3));
 const refs = json("../../jandhyala-oblong-donors-248.json").raw_files;
-const fresh = [];
+const books = new Map();
+const addRule = ([k,h]) => { if (k<=maxSide) books.set(k+"/"+h,[k,h]); };
+json("../cpss/catalogue-27/all-10555-parent-masks.json").rows.forEach(addRule);
+addRule([199,"f39e365db56b5c"]);
+for (const name of readdirSync(home)) {
+  if (/^census-\d+\.json$/.test(name)) json(name).newOblongs.forEach(row=>addRule(row.record));
+}
 for (const i of [12,33,34,71,72]) {
   const g = contactGraph(refs[i][4]), matrix = g.rows.map(row=>row.slice());
-  matrix.at(-1).fill(0); matrix.at(-1)[g.endx] = 1;
-  const result = singularTargets(g,inverseInteger(matrix),512);
+  matrix.at(-1).fill(0);
+  matrix.at(-1)[g.endx] = 1;
+  const result = singularTargets(g,inverseInteger(matrix),maxSide);
+  for (const candidate of result.oblongs) {
+    const [k,h] = candidate.record;
+    if (books.has(k+"/"+h)) continue;
+    verifySweptBox(...candidate.geometry,h);
+    addRule([k,h]);
+  }
   for (const candidate of result.squares) {
-    const [side,hex] = candidate.record,mask = BigInt("0x"+hex);
-    if (known.has(mask) || mask >= (1n<<126n)) continue;
-    const [W,H,tiles] = candidate.geometry;
-    if (W!==side || H!==side) throw new Error("Nonsquare witness");
-    verifySweptBox(W,H,tiles,hex);
+    const h = candidate.record[1], mask = BigInt("0x"+h);
+    if (known.has(mask)) continue;
+    verifySweptBox(...candidate.geometry,h);
     known.add(mask);
-    fresh.push({idx:i,record:candidate.record});
   }
 }
-save("inventory.json",{knownCount,withNew:known.size,fresh});
-const rows = fresh.map(row=>row.record[1]);
-console.log(JSON.stringify({mode,knownCount,eligibleNewSquares:rows.length}));
+const ex = oblongExpansions([...books.values()],cap,maxSide);
+save("expanded-oblong-counts.json",{cap,maxSide,ruleCount:books.size,measure:ex.measure});
+const fresh = new Map();
+let chunk=[], inputs=0;
+function projectChunk() {
+  if (!chunk.length) return;
+  const result = projectSquares(chunk,ex.alternatives,maxSide);
+  for (const [h,parent] of result.masks) {
+    if (!known.has(BigInt("0x"+h)) && !fresh.has(h)) fresh.set(h,parent);
+  }
+  inputs += chunk.length;
+  console.log(JSON.stringify({inputs,eligible:result.eligible,tests:result.tests,distinctNew:fresh.size}));
+  chunk=[];
+}
+for (const mask of known) {
+  chunk.push(mask.toString(16));
+  if (chunk.length===15000) projectChunk();
+}
+projectChunk();
+const rows = [...fresh.keys()];
+save("inventory.json",{knownCount,knownAfterSingular:known.size,cap,maxSide,generated:[...fresh]});
+for (const h of rows) known.add(BigInt("0x"+h));
 if (mode === "cover") {
   const ix = indexSeedClosure(known,[],[]);
-  for (let at=0; at<rows.length; at+=128) {
-    const batch = rows.slice(at,at+128);
-    const result = rawAnchorSweep(null,null,batch,1,126,null,anyPrefixPartition,null,ix);
+  for (let at=0; at<rows.length; at+=64) {
+    const batch = rows.slice(at,at+64);
+    const result = rawAnchorSweep(null,null,batch,1,cap,null,anyPrefixPartition,null,ix);
     save("cover-"+at+".json",{at,batch,result});
     if (result.found.length) { console.log(JSON.stringify(result.found)); break; }
   }
 } else {
   const cases = [];
-  for (const row of fresh) {
-    const [side,h] = row.record,mask = BigInt("0x"+h), labels = mask.toString(2).replaceAll("0","").length;
-    for (let n=mask.toString(2).length; n<=126 && n-labels<=24; ++n) {
-      const k = Math.sqrt(n*(n+1)*(n+2)/3-side**2),left=((1n<<BigInt(n))-1n)^mask;
+  for (const [h,parent] of fresh) {
+    const mask = BigInt("0x"+h), labels=mask.toString(2).replaceAll("0","").length;
+    let squareArea=0;
+    for(let v=mask;v;v&=v-1n){const k=(v&-v).toString(2).length;squareArea+=k*(k+1);}
+    for (let n=mask.toString(2).length; n<=126 && n-labels<=26; ++n) {
+      const k=Math.sqrt(n*(n+1)*(n+2)/3-squareArea),left=((1n<<BigInt(n))-1n)^mask;
       if (!Number.isInteger(k)||k<=0||k%2||left.toString(2).length>k||!left) continue;
-      cases.push({idx:row.idx,record:row.record,n,k,left:left.toString(16),size:n-labels});
+      cases.push({inventory:h,parent,n,k,left:left.toString(16),size:n-labels});
     }
   }
   cases.sort((a,b)=>a.size-b.size);
