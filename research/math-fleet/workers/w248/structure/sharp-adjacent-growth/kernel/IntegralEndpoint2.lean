@@ -24,7 +24,7 @@ private theorem checked : valid 6 192 arcs=true := by decide
 private theorem balanced : ∀ i : Fin 6, load arcs i.val=320 := by decide
 
 theorem sharp (p : Nat → Nat) (selected : Arc → Nat)
-    (h : ∀ e ∈ arcs, selected e ≤ p e.source ∧ selected e ≤ p e.target) :
+    (h : ∀ e, e ∈ arcs → selected e ≤ p e.source ∧ selected e ≤ p e.target) :
     3*tally selected arcs ≤ 5*mass p 6 := by
   have bound := density 6 192 320 arcs checked balanced p selected h
   omega

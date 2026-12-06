@@ -2,6 +2,8 @@ import Lean
 open Lean Grind
 set_option maxHeartbeats 1000000
 
+universe u
+
 namespace MO515077.RationalTargets
 
 theorem integral_target_det
@@ -42,7 +44,7 @@ theorem rational_trace_divisible
     _ = -((n*e)*(n*h)-(n*f)*(n*g)) := by grind
     _ = _ := by rw [hd] <;> grind
 
-theorem cayley_coordinates {R : Type*} [CommRing R] (a b c d : R)
+theorem cayley_coordinates {R : Type u} [CommRing R] (a b c d : R)
     (hdet : a*d-b*c=1) :
     a*a+b*c+1=(a+d)*a ∧ a*b+b*d=(a+d)*b ∧
     c*a+d*c=(a+d)*c ∧ c*b+d*d+1=(a+d)*d := by
@@ -54,7 +56,7 @@ theorem cayley_coordinates {R : Type*} [CommRing R] (a b c d : R)
       _ = (a+d)*d+(1-(a*d-b*c)) := by grind
       _ = _ := by rw [hdet] <;> grind
 
-theorem trace_zero_square {R : Type*} [CommRing R] (a b c d : R)
+theorem trace_zero_square {R : Type u} [CommRing R] (a b c d : R)
     (hdet : a*d-b*c=1) (ht : a+d=0) :
     a*a+b*c = -1 ∧ a*b+b*d=0 ∧ c*a+d*c=0 ∧ c*b+d*d= -1 := by
   obtain ⟨h₁,h₂,h₃,h₄⟩ := cayley_coordinates a b c d hdet

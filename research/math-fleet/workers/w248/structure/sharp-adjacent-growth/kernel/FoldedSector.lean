@@ -41,7 +41,7 @@ def sumBy (f : Incoming → Nat) : List Incoming → Nat
   | [] => 0
   | b :: bs => f b + sumBy f bs
 
-theorem all_incoming (bs : List Incoming) (ok : ∀ b ∈ bs, Paid b) :
+theorem all_incoming (bs : List Incoming) (ok : ∀ b, b ∈ bs → Paid b) :
     sumBy needed bs ≤ sumBy available bs := by
   induction bs with
   | nil => exact Nat.le_refl 0
@@ -52,7 +52,7 @@ theorem all_incoming (bs : List Incoming) (ok : ∀ b ∈ bs, Paid b) :
 /-- The horizontal term permits ordinary suffixes outside an odd strict sector. -/
 theorem weighted_sector_bound {sourceNeed sourceBudget edgeUnit children
     capacity parents horizontal : Nat} (bs : List Incoming)
-    (ok : ∀ b ∈ bs, Paid b) (prefix : sourceNeed ≤ sourceBudget)
+    (ok : ∀ b, b ∈ bs → Paid b) (hbudget : sourceNeed ≤ sourceBudget)
     (split : edgeUnit * children ≤ sourceNeed + sumBy needed bs + edgeUnit * horizontal)
     (balanced : sourceBudget + sumBy available bs = capacity * parents) :
     edgeUnit * children ≤ capacity * parents + edgeUnit * horizontal := by

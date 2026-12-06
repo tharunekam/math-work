@@ -93,7 +93,7 @@ def tally (selected : Arc → Nat) : List Arc → Nat
 
 theorem charge_bounds (m u : Nat) (p : Nat → Nat) (selected : Arc → Nat)
     (es : List Arc) (ok : valid m u es=true)
-    (h : ∀ e ∈ es, selected e ≤ p e.source ∧ selected e ≤ p e.target) :
+    (h : ∀ e, e ∈ es → selected e ≤ p e.source ∧ selected e ≤ p e.target) :
     u*tally selected es≤charge p es := by
   induction es with
   | nil => simp [tally,charge]
@@ -110,7 +110,7 @@ theorem charge_bounds (m u : Nat) (p : Nat → Nat) (selected : Arc → Nat)
 theorem density (m u v : Nat) (es : List Arc) (ok : valid m u es=true)
     (balanced : ∀ i : Fin m, load es i.val=v)
     (p : Nat → Nat) (selected : Arc → Nat)
-    (h : ∀ e ∈ es, selected e ≤ p e.source ∧ selected e ≤ p e.target) :
+    (h : ∀ e, e ∈ es → selected e ≤ p e.source ∧ selected e ≤ p e.target) :
     u*tally selected es ≤ v*mass p m := by
   calc
     _ ≤ charge p es := charge_bounds m u p selected es ok h
