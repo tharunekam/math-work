@@ -53,7 +53,7 @@ function q3() {
     for (const field of options) predictors.add(field);
   }
   const partitions = [[7],[1,6],[2,5],[4,3],[1,2,4]];
-  let legal = 0, rankOne = 0, legalRankOne = 0, robust = 0, blockChecks = 0;
+  let legal = 0, rankOne = 0, legalRankOne = 0, robust = 0, blockChecks = 0, subsetErrorChecks = 0;
   let bianchi = 0, maxLegalRank = 0;
   for (let mask=0; mask<4096; mask++) {
     const bits=seq(Q.count).map(e => (mask>>e)&1);
@@ -76,6 +76,20 @@ function q3() {
     }
     if (faces.some(f=>f.patterns.includes(4))) continue;
     legal++; legalRankOne+=+(rank<=1); maxLegalRank=Math.max(maxLegalRank,rank);
+    for (let selected=1;selected<8;selected++) {
+      const biasNumerator=Q.axes.filter(i=>(selected>>i)&1).reduce((s,i)=>
+        s+Math.max(0,V.reduce((sum,x)=>sum+2*row(i,x)-1,0)),0);
+      for(const constPattern of seq(8)){
+        let errorSum=0;
+        faces.forEach((f,p)=>{
+          if((selected>>f.i&1)&&(selected>>f.j&1))
+            errorSum+=pop(((field>>(2*p))&3)^(((constPattern>>p)&1)*3));
+        });
+        // For this subset root average Gram error is its ordered-pair error sum.
+        assert.ok(biasNumerator**2 <= V.length**2*(pop(selected)+errorSum));
+        subsetErrorChecks++;
+      }
+    }
     const totalBias=2*bits.reduce((s,x)=>s+x,0)/Q.count-1;
     for (const partition of partitions) {
       const ambiguity=(f,J)=>{
@@ -104,7 +118,7 @@ function q3() {
   assert.equal(rankOne,2**(2**3-1+3));
   assert.equal(predictors.size,32);
   return {graphs:4096,legal,rankOne,legalRankOne,maxLegalRank,predictors:predictors.size,
-          bianchi,rankOneErrorBounds:robust,partitionBounds:blockChecks};
+          bianchi,rankOneErrorBounds:robust,partitionBounds:blockChecks,subsetErrorChecks};
 }
 function example(n) {
   const Q=cube(n), cut=Math.floor(n/3), cut2=Math.floor(2*n/3);
@@ -126,4 +140,30 @@ function example(n) {
   assert.equal(Math.max(...ranks),2);
   return {n,ranks,changes:flips,tests:faces.length*(n-2)*Q.vertices.length};
 }
-console.log(JSON.stringify({q3:q3(),examples:[4,5,6,7,8].map(example)},null,2));
+function commonProjection() {
+  const all = new Map();
+  for(let generatorSet=0;generatorSet<256;generatorSet++){
+    const points=[...span(seq(8).filter(v=>generatorSet>>v&1))].sort((a,b)=>a-b);
+    all.set(points.reduce((m,v)=>m|(1<<v),0),points);
+  }
+  const spaces=[...all.keys()];
+  const bayes=(mask,space)=>{
+    const buckets=new Map();
+    for(const x of seq(8)){
+      const tag=all.get(space).reduce((s,w,j)=>s|((pop(w&x)%2)<<j),0);
+      if(!buckets.has(tag))buckets.set(tag,[0,0]);
+      buckets.get(tag)[(mask>>x)&1]++;
+    }
+    return [...buckets.values()].reduce((s,[z,o])=>s+Math.min(z,o),0);
+  };
+  let checks=0;
+  for(const mask of seq(256)){
+    const errors=new Map(spaces.map(s=>[s,bayes(mask,s)]));
+    for(const u of spaces)for(const v of spaces){
+      assert.ok(errors.get(u&v)<=2*(errors.get(u)+errors.get(v)));
+      checks++;
+    }
+  }
+  return {spaces:spaces.length,checks};
+}
+console.log(JSON.stringify({q3:q3(),examples:[4,5,6,7,8].map(example),commonProjection:commonProjection()},null,2));

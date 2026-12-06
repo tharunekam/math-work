@@ -1,3 +1,7 @@
+## Error tolerance for private square-parity measurements, 11:30 UTC
+
+The [rank theorem](square_parity_private_measurements.md) now bounds the mean error even when the two endpoints use different candidate predictions. Its finite proof counts conditional errors over selected sets of directions; the companion replay includes 162,512 subset bounds and 65,536 conditional-majority comparisons. The [derivative criteria](three_coordinate_price.md) extend to odd arrays of parallel edges at every fixed order. The [independent-copy note](copy_aggregation_price.md) adds its five-copy certificate. The unrestricted root still requires cofinal sparse-vacancy witnesses.
+
 ## Complexity of square parities, 11:23 UTC
 
 The [private parity theorem](square_parity_private_measurements.md) forces a positive proportion of directions to require many binary linear measurements of their incident square parities whenever twice the edge density plus the empty fraction exceeds one. Rank one forces every pair parity to be constant. The conclusion survives any common switching of vertex signs that leaves the graph square-free. The updated [aggregation note](copy_aggregation_price.md) treats small graph-specific repairs under its stated conditions. The corrected [common-direction and signed-fiber proof chain](receipts/20261206T1115Z-current-common-fiber-rerun.json) has been submitted for pinned checking.

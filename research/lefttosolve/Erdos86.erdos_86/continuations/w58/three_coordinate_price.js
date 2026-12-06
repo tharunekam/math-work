@@ -79,4 +79,24 @@ function main(){
   }
   return {graphs,affineApproximants:affine.length,robust,taylor,paddingChecks:restriction,zeroCurlVariation:curlFlat};
 }
-process.stdout.write(JSON.stringify(main(),null,2)+'\n');
+function derivativeTaylor(){
+  const bits=3, points=seq(1<<bits);
+  let tests=0;
+  for(const mask of seq(1<<points.length)){
+    const value=x=>(mask>>x)&1;
+    const derivative=(x,S)=>points.reduce((v,a)=>(a&~S)?v:(v^value(x^a)),0);
+    for(const base of points)for(const flips of points)for(const k of [1,2,3]){
+      let low=0,high=0;
+      for(const S of points)if(!(S&~flips)){
+        if(pop(S)<k)low^=derivative(base,S);
+        if(pop(S)===k){
+          const least=S&-S;
+          high^=derivative(base^(flips&(least-1)),S);
+        }
+      }
+      assert.equal(low^high,value(base^flips));tests++;
+    }
+  }
+  return tests;
+}
+process.stdout.write(JSON.stringify({...main(),higherTaylorChecks:derivativeTaylor()},null,2)+'\n');

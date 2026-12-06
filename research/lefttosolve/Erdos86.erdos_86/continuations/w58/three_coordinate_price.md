@@ -83,6 +83,17 @@ bounds the expected Hamming error by that coefficient times \(\Delta\).
 Averaging (3) proves (1). Set \(m=\lceil2/\epsilon\rceil\) and
 use \(\binom{m-1}{2}\le2/\epsilon^2\) for its explicit consequence.
 
+## Higher derivatives and positive degree deviations
+
+For \(k\ge1\), let \(\Delta_k\) be the probability that the \(2^k\) parallel \(i\)-edges indexed by a uniform transverse \(k\)-face have odd total. Put \(s(x)=\deg_H(x)/n\). For every \(k+1\le m\le n\) and \(\eta>0\), the constants for degree \(k-1\) in [the marked algebraic degree theorem](marked_algebraic_degree.md) give
+\[
+ \mathbb E(s-1/2)_+\le\eta+\frac{K(k-1,\eta)}{2m}
+     + L(k-1,\eta)\,2^{-k}\binom{m-1}{k}\Delta_k.                 \tag{4}
+\]
+In the preceding Taylor expansion retain all terms of degree less than \(k\); the marked edge's own coordinate is unused. Group the remaining terms by their largest \(k\) transverse indices. The expected number of such groups is \(2^{-k}\binom{m-1}{k}\), and each group evaluates one \(k\)-th derivative at a uniform root. Apply the marked theorem to these Taylor approximants on the actual random face, then average. At a fixed vertex the normalized restricted degree has expectation \(s(x)\) over the random direction set, giving the claimed inequality by Jensen.
+
+Thus in any cofinal sequence with a fixed positive fraction of vertices of degree at least \((1/2+\epsilon)n\), **every fixed** \(k\) occurs with \(\liminf\Delta_k>0\). Choose \(\eta\) below the degree deviation and then \(m\) large enough for the middle term in (4). In particular this condition is necessary for a superhalf edge density, and also for a fixed positive surplus in \(2p+v-o\), where \(o\) counts faces with two parallel edges. For the latter, put \(u=2s-1\); the identity \(\mathbb E u^2=n^{-1}+(1-n^{-1})(v-o)\) and \(u^2+u\le2u_+\) give the assertion. For every fixed \(k\), the existence of cofinal near-maximizers with \(\Delta_k\to0\) would therefore imply the unrestricted half bound. Conversely when the half bound holds, constant-density \(1/2\) examples with linear edge indicators have \(\Delta_k=0\) for all \(k\ge2\). At order one, in contrast, \(\Delta_1\ge p(np-1)/(n-1)\). At a corner having both selected edges, one of the far edges must be absent. For a uniform ordered pair the probability that the \(i\)-edge at the sampled end is present and its opposite is absent is \(\Delta_1/2\), by translation symmetry. The same applies to \(j\). Jensen for \(\deg(x)(\deg(x)-1)\) gives the claimed lower bound. Thus the near-maximizer equivalence here starts at order two.
+
 ## Square parity and the positive rows
 
 On a fixed coordinate \(m\)-face put \(b_i=2p_i-1\),

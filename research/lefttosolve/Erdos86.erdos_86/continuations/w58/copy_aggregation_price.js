@@ -256,10 +256,74 @@ function compressionChecks(k, allowedSizes) {
   return {copies:k, allowedSizes, compatiblePairShifts:shifts, gainChecks:gains};
 }
 
+
+// Directed proof of the five-copy interval inequality. Each split assigns one
+// truth-table entry. An action that would complete a forbidden set is forced out.
+function fiveCopyIntervalTree() {
+  const k = 5, words = 2 ** k;
+  const bits = Array.from({length:words}, (_,i) => 1n << BigInt(i));
+  const byBit = new Map(bits.map((b,i) => [b,i]));
+  const all = (1n << BigInt(words)) - 1n;
+  const stars = Array.from({length:k}, (_,j) =>
+    bits.reduce((s,b,i) => s | (((i >> j) & 1) ? b : 0n), 0n));
+  const tuples = patternsFrom([0,7,11,13,14], k);
+  const raw = [...new Set(tuples.map(t => t.reduce((m,x) => m | bits[x], 0n)))];
+  const minimal = raw.filter(a => !raw.some(b => a !== b && (a & b) === b));
+  const hyperedges = minimal.filter(m => m !== 1n);
+  check(minimal.includes(1n), 'empty word is forced out');
+  const weights = bits.map((_,i) => polyProduct(polyPower([1,2],popcount(i)),
+    polyPower([1,1], k-popcount(i))));
+  const bound = polyProduct([1,2], polyPower([2,3], k-1));
+  let nodes = 0, rejected = 0, starBounds = 0, polynomialBounds = 0, splits = 0;
+  function verify(yes,no) {
+    nodes++;
+    let forced = 0n;
+    for (const e of hyperedges) {
+      if (e & no) continue;
+      const r = e & ~yes;
+      if (!r) { rejected++; return; }
+      if (!(r & (r-1n))) forced |= r;
+    }
+    no |= forced;
+    const alive = all ^ no;
+    if (stars.some(s => (s & alive) === alive)) { starBounds++; return; }
+    let upper = Array(k+1).fill(0);
+    for (let u = alive; u; u &= u-1n) {
+      const w = weights[byBit.get(u & -u)];
+      for (let d = 0; d <= k; d++) upper[d] += w[d];
+    }
+    if (upper.every((v,i) => v <= bound[i]) && upper[k] < bound[k]) {
+      polynomialBounds++; return;
+    }
+    const scores = Array(words).fill(0);
+    for (const e of hyperedges) {
+      if (e & no) continue;
+      const r = e & ~yes;
+      let size = 0;
+      for (let u = r; u; u &= u-1n) size++;
+      for (let u = r; u; u &= u-1n) {
+        scores[byBit.get(u & -u)] += size === 2 ? 8 : size === 3 ? 3 : 1;
+      }
+    }
+    let best = 0;
+    for (let i = 1; i < words; i++) if (scores[i] > scores[best]) best = i;
+    check(scores[best] > 0 && !(bits[best] & (yes|no)), 'unresolved leaf or nonfresh split');
+    splits++;
+    verify(yes | bits[best], no);
+    verify(yes, no | bits[best]);
+  }
+  verify(0n,1n);
+  check(nodes === 2*splits + 1 && splits+1 === starBounds+polynomialBounds+rejected,
+    'exhaustive binary tree');
+  return {copies:k, physicalTuples:tuples.length, minimalForbiddenMasks:minimal.length,
+    nodes, splits, rejected, starBounds, polynomialBounds};
+}
+
 const receipt = {
   format: 'copy-aggregation-price-v1',
   pairAndFourDirectionTests: [1,2,3].map(replay),
   oddsTests: [1,2,3,4].map(logitChecks),
+  fiveCopyIntervalTree: fiveCopyIntervalTree(),
   fivePatternTests: [1,2,3,4].map(fivePatternCheck),
   pairCompressionTests: [1,2,3].flatMap(k => [[0,1,3],[0,2,3]].map(s => compressionChecks(k,s)))
 };

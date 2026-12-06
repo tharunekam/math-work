@@ -73,6 +73,35 @@ Bounded private rank need not make the opposite-square test \(\Gamma\) small. Di
 \]
 For \(i<j\), the \(j\) row flips across \(i\) even when both belong to \(A\). Thus every square has at least one edge and at most three. The \(AB\) pair parities are \(1+c\), the \(AC\) parities \(1+b\), and all others one. Each axis uses at most two probes yet \(\Gamma=(2/3)|A||B||C|/\binom n3\to4/27\) for three equal blocks. Thus the private-rank conclusion also covers a regime in which the earlier small-\(\Gamma\) estimate alone gives a constant loss.
 
-For fixed \(r\) the conclusion is stable under a vanishing mean pair error from the stated compatible private readouts, irrespective of their global compatibility with an underlying graph. Fix an integer \(m\). On a uniform coordinate \(m\)-face the expected number of incorrect pair predictions is \(\binom m2 2^{m-2}\delta\), since the predictions are invariant in their own two directions. On faces with no prediction errors the actual square parities satisfy the exact theorem with private rank at most \(r\). Average the price, bounded by \(3/2\), over these faces and the others. First send \(\delta\to0\) and then \(m\to\infty\).
+## Mean Hamming error
+
+The approximate theorem permits pair predictions computable in \(V_i\cap V_j\) with \(V_i\subseteq e_i^\perp\). They need not be the actual face parities of another graph. Write \(\delta\) for their mean Hamming error over all pairs. Put \(B_r=\sum_d{r\brack d}_2\), \(K'_0=1\) and \(K'_s=2(s+1)2^{(s+1)/4}\) for \(s\ge1\). For \(0<\gamma<1\) define
+\[
+ M'_s=(2K'_s/\gamma)^{2s+2},\qquad A_r=\sum_d {r\brack d}_2 M'_{r-d}.
+\]
+For every \(2\le m\le n\),
+\[
+ 2p+v-1\le\gamma+\delta+\frac{A_r}{m-1}
+                          +\frac{4m B_r}{\gamma^2}\delta .          \tag{6}
+\]
+
+Here are details of the error accounting. For a subset of \(h\) directions write \(E\) for the **sum**, over its ordered distinct pairs, of the individual Hamming errors. Uniformly on an \(h\)-cube of residual rank \(s\),
+\[
+ \sum_i b_i^+\le K'_s h^{1-1/(2s+2)}+\sqrt{hE}.                  \tag{7}
+\]
+For \(s=0\) the prediction of each pair is constant. In (1) the actual ambiguity is bounded by its prediction error. Thus Jensen gives \(\sqrt{h+E}\), which suffices. For \(s\ge1\) repeat the disjoint-group argument for (3), now with \(L=2^{-(s+1)/2}h^{s/(s+1)}\). If \(L<1\) the trivial bound suffices. In each removed block \(J\), condition on its face, invoke the induction bound and average. The error term is at most \(\sqrt{|J|E_J}\) by Jensen, with \(E_J\) summing the unconditional errors of its internal pairs. In the final group \(R\), every pair with zero intersection has constant prediction, so (1) bounds its positive-pair Gram entry by its error. Jensen and \(\sqrt{x+y}\le\sqrt x+\sqrt y\) add at most \(\sqrt{|R|E_R}\). Cauchy--Schwarz over the partition bounds all error costs by \(\sqrt{hE}\). The deterministic terms obey the same optimized recurrence as (3) with the index shifted up by one: the multiplier on the previous constant is \(2^{(s+1)/(4s)}\), the added term is at most \(2^{(s+1)/4}\). The stated \(K'_s\) dominate the recurrence by the same Bernoulli estimate.
+
+Formula (7) also bounds the positive biases on **any prescribed subset** by its own size and internal error: freeze the other coordinates, apply (7) and average. Apply this to the \(h\) axes whose **original** means exceed \(\gamma\) on a specified face. If \(h>M'_s\), the deterministic term is less than \(\gamma h/2\), whence \(h\le4E/\gamma^2\). Thus the high-bias count is at most \(M'_s+4E/\gamma^2\).
+
+On each \(U_W\)-face the prediction for the charged pair is constant, so its ambiguity costs at most its prediction error. The high-bias count there is bounded using (7) at rank \(r-d\). Averaging over outside bits, its internal error sum is at most \(m(m-1)\delta\) on the current \(m\)-cube. For each receiving \(j\) there are at most \(B_r\) different intersections. Applying the clipped charging proof gives (6) with \(m=n\); averaging on random \(m\)-faces gives the general result, because the mean error and price survive restriction. This argument controls the conditional high-bias count even when its set of directions depends on the outside bits.
+
+The two endpoint predictions may also be specified independently. Let \(P_U\) denote conditional mean on the character space \(U\). For each Boolean target \(c_{ij}\), the squared residual of \(P_{V_i\cap V_j}\) is at most the sum of the two residuals of \(P_{V_i},P_{V_j}\), since these are coordinate projections in the Walsh basis. Their residuals are at most the respective Hamming errors of any two endpoint predictions. Rounding a Bernoulli conditional mean to its majority value makes at most twice its conditional variance in errors. Hence (6) and (8) also apply with \(\delta\) at most four times the mean error of independent endpoint readouts. If a supplied space uses the axis's own bit, intersect it with the annihilator of that bit first. The Fourier coefficients of the true square parity already vanish on all characters depending on that bit, so this leaves its conditional mean unchanged.
+
+For fixed \(\epsilon>0\), take \(\gamma=\epsilon/4\) and \(m=1+\lceil4A_r/\epsilon\rceil\) when \(n\ge m\). If the global gap is at least \(\epsilon\), (6) gives
+\[
+ \delta\ \ge\frac{\epsilon/2}{1+4mB_r/\gamma^2}
+       \ \ge\ 2^{-3r^2/4-O_\epsilon((r+1)\log(r+2))}.            \tag{8}
+\]
+The required \(m\) is \(2^{r^2/2+O_\epsilon((r+1)\log(r+2))}\). These follow from the same Gaussian subspace count, \(d(r-d)+(r-d)^2/2\le r^2/2\) and \(d(r-d)\le r^2/4\). In particular every fixed private rank has a strictly positive mean-error obstruction. More generally if \(\delta\le n^{-\beta}\) for fixed \(\beta>0\), every \(r\le c\sqrt{\log_2 n}\) with \(c<\min(\sqrt2,\sqrt{4\beta/3})\) still forces \(2p+v\le1+o(1)\).
 
 The tests accompanying this proof count the actual parities and restrictions of finite cube graphs. The general bounds concern this class of square-free graphs and leave the unrestricted Erdős problem open.
