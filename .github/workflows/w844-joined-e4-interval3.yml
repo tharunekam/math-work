@@ -1,10 +1,10 @@
-name: Check the joined exact A247824 middle interval under the stock limit
+name: Check one exact A247824 middle interval under the stock limit
 on:
   push:
     branches: [research/math-fleet/w844]
     paths:
       - .github/workflows/w844-joined-e4-interval3.yml
-      - research/math-fleet/workers/w844/alternative/middle-slices/stock/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H3.lean
+      - research/math-fleet/workers/w844/alternative/middle-slices/stock/request.json
 permissions:
   contents: write
 jobs:
@@ -18,8 +18,7 @@ jobs:
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       WORKER: research/math-fleet/workers/w844/components-partitioned
       ENDPOINT: "4"
-      W844_SINGLE_TARGET: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H3.lean
-      W844_SOURCE_PATH: research/math-fleet/workers/w844/alternative/middle-slices/stock/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H3.lean
+      W844_REQUEST: research/math-fleet/workers/w844/alternative/middle-slices/stock/request.json
     steps:
       - name: Preserve exact checked source bytes
         shell: pwsh
@@ -55,6 +54,22 @@ jobs:
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
+      - name: Verify the immutable requested candidate
+        shell: bash
+        run: |
+          python -X utf8 -I - <<'PY'
+          import hashlib, json, os, pathlib
+          req = json.loads((pathlib.Path("work") / os.environ["W844_REQUEST"]).read_text(encoding="utf-8"))
+          root = "OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1."
+          allowed = {"proofs/" + root + "H" + str(index) + ".lean" for index in (1, 2, 3, 4)}
+          assert req["target"] in allowed
+          expected = str(pathlib.PurePosixPath(os.environ["W844_REQUEST"]).parent / pathlib.PurePosixPath(req["target"]).name)
+          assert req["source"] == expected
+          assert hashlib.sha256((pathlib.Path("work") / expected).read_bytes()).hexdigest() == req["sha256"]
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as out:
+              print("W844_SINGLE_TARGET=" + req["target"], file=out)
+              print("W844_SOURCE_PATH=" + expected, file=out)
+          PY
       - name: Stage the exact registered prerequisites and candidate files
         shell: bash
         run: |
@@ -78,7 +93,7 @@ jobs:
           git add --sparse -- "$W844_SINGLE_TARGET"
           test "$(git diff --cached --name-only)" = "$W844_SINGLE_TARGET"
           git diff --cached --check
-          git commit -qm 'Check the exact signed-rank proof of the third middle window'
+          git commit -qm 'Check the requested exact middle window'
           git rev-parse HEAD > ../results/clean-commit.txt
           git cat-file commit HEAD > ../results/clean.commit
       - name: Install the previously verified native Windows compiler
@@ -141,6 +156,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w844-joined-third-${{ github.run_id }}-${{ github.run_attempt }}
+          name: w844-exact-interval-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: warn
