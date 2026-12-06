@@ -1,0 +1,68 @@
+{
+  "target": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H1",
+  "status": "NUMERIC_CERTIFICATE_VERIFIED",
+  "canonical_target_source": "https://github.com/lefttosolve2/open-math-agents/pull/166922",
+  "required_lean_target": "OMA.solution",
+  "variables": 1040,
+  "base_clauses": 35752,
+  "first_unit_clause": 35745,
+  "signed_units": [
+    441,
+    477,
+    -396,
+    -505,
+    -197,
+    -551,
+    343,
+    490
+  ],
+  "canonical_dimacs_sha256": "d101b55843e479b460a32d5a8f7994fbeb051b3b9d75103e7f5f2f402ca885db",
+  "cadical": {
+    "commit": "14593f819cb242082b127396218bd60889409737",
+    "version": "2.2.0",
+    "configure": "CXXFLAGS=\"-O2 -g0\" ./configure --quiet",
+    "executable_sha256": "15e9c636d2da842dd85b19a2acc8bb60d7bcb60ea5ea59fa4001822168836818",
+    "options": [
+      "--plain",
+      "--stabilizeonly",
+      "--no-chrono",
+      "--lrat",
+      "--no-binary"
+    ],
+    "exit_status": 20,
+    "variable_shuffle_seed": 13
+  },
+  "independent_checker": {
+    "repository": "https://github.com/marijnheule/drat-trim",
+    "commit": "2e3b2dc0ecf938addbd779d42877b6ed69d9a985",
+    "compile": "gcc -O2 -o lrat-check lrat-check.c",
+    "exit_status": 0,
+    "stdout": "c parsed a formula with 1040 variables and 35752 clauses\nc VERIFIED\nc allocated 1024 241326 10400\nc Added clauses = 37447.  Deleted clauses = 0.  Max live clauses = 37447\nc verification time = 0.12 secs"
+  },
+  "trimmed_certificate": {
+    "encoding": "gzip-compressed textual LRAT with canonical variable and clause IDs",
+    "file": "case.lrat.gz",
+    "gzip_sha256": "3327d41946e19fb85642e52d3dd3caa7927dc2b21041e755dfcb7478ee66d426",
+    "lrat_sha256": "1e3d079e5ad91dae8d8ba37603b0428029a83eaf2b14d745446a3d50771417f4",
+    "used_base": 3095,
+    "derived": 1695,
+    "positive_hints": 34484,
+    "terminal_clause": []
+  },
+  "verification_command": "python generate.py --cadical ./cadical/build/cadical --lrat-check ./lrat-check --w93-replay replay.py --output case.lrat.gz",
+  "dependencies": {
+    "checker_encoding_blob": "58727a0856b667f26011c2dd51f5e250d494b55a",
+    "checker_encoding_lane": "W245 / W140 / W93 / W40Rules",
+    "w93_replay_commit": "76b66dfd258c8629c4673b3772450c8239c3bfbd",
+    "w93_replay_path": "research/math-fleet/workers/w93/cert/replay.py",
+    "w93_replay_blob": "38b149206632a22524dd533b358ddc0a67d6b18f",
+    "w93_replay_sha256": "756ed254224fdd70b6ec2bfb5967ce71c94b4779fab5221b53d8e01427c6b4da"
+  },
+  "independent_second_solver_run": {
+    "seed": 19,
+    "derived": 2587,
+    "positive_hints": 63180,
+    "lrat_sha256": "a37977df63ae2f4b8a17fc244090299dac14940e692b2701813d7a0163d3f7c2",
+    "lrat_check": "c VERIFIED"
+  }
+}
