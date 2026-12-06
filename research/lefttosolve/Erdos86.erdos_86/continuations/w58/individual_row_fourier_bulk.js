@@ -45,7 +45,7 @@ const byDimension = [];
 for (let n = 1; n <= 3; n++) {
   const cube = vertices(n), N = cube.length, full = N-1, all = axes(n, full);
   const edgeCount = n*N/2, graphCount = 2**edgeCount;
-  const rcpt = {n, graphs:graphCount, squareFree:0, eligibleSubsets:0,
+  const rcpt = {n, graphs:graphCount, squareFree:0, resamplingIdentities:0, eligibleSubsets:0,
     squareFreeSubsets:0, vertexBounds:0, walshIdentities:0, weightedVertexBounds:0, weightedGlobalBounds:0};
   for (let mask = 0; mask < graphCount; mask++) {
     const rows = all.map(() => Array(N).fill(0));
@@ -76,6 +76,13 @@ for (let n = 1; n <= 3; n++) {
       const mu = T.reduce((sum,i)=>sum+surplus[i],0);
       for (let a=0; a<m; a++) {
         const i=T[a], rest=subset^(1<<i);
+        for(const x of cube) {
+          let diff=0;
+          for(const j of T) if(j!==i) for(const l of T) if(l!==i)
+            diff+=(rows[i][x^(1<<j)]-rows[i][x^(1<<l)])**2;
+          check(diff===2*h[a][x]*(k-h[a][x]),"two independent parallel samples");
+          rcpt.resamplingIdentities++;
+        }
         const spatial = h[a].reduce((sum,c)=>sum+c*(k-c),0);
         const spectral = cube.reduce((sum,S)=>{
           const t=popcount(S&rest);
