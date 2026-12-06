@@ -13,17 +13,19 @@ open scoped Classical
 of one nondegenerate anchor triangle give a positive Gram discriminant in
 the fixed rational square class c. All measured squared lengths use the
 same integral normalization. -/
-def Model (A : Finset Plane) (c D : ℕ) : Prop :=
+def ModelAtHeight (A : Finset Plane) (c H : ℕ) : Prop :=
   ∃ (s : ℝ) (label : ℝ → ℤ), 0<s ∧
     (∀ x∈A, ∀ y∈A, s*(label (dist x y):ℝ)=sqDist x y) ∧
-    (∀ d∈rareDistances A, 0<label d ∧ label d≤(A.card^D:ℕ)) ∧
+    (∀ d∈rareDistances A, 0<label d ∧ label d≤(H:ℤ)) ∧
     ∃ o∈A, ∃ u∈A, ∃ v∈A, u≠o ∧ ∃ t : ℚ, t≠0 ∧
       discriminant (label (dist u o)) (label (dist v o)) (label (dist u v))=(c:ℚ)*t^2
 
-theorem rational_model (A : Finset Plane) (c D : ℕ) (hc : 0<c) (model : Model A c D) :
+abbrev Model (A : Finset Plane) (c D : ℕ) : Prop := ModelAtHeight A c (A.card^D)
+
+theorem rational_model_at_height (A : Finset Plane) (c H : ℕ) (hc : 0<c) (model : ModelAtHeight A c H) :
     ∃ (f : Plane → RationalNormFrame.Point) (t : ℚ) (label : ℝ → ℤ),
       (∀ x∈A, ∀ y∈A, (label (dist x y):ℚ)=t*RationalNormFrame.norm c (f x) (f y)) ∧
-      ∀ d∈rareDistances A, 0<label d ∧ label d≤(A.card^D:ℕ) := by
+      ∀ d∈rareDistances A, 0<label d ∧ label d≤(H:ℤ) := by
   obtain ⟨s,label,positive,table,height,o,ho,u,hu,v,hv,distinct,t,tn,disc⟩ := model
   let q (x y : Plane) : ℚ := label (dist x y)
   let g := discriminant (q u o) (q v o) (q u v)
@@ -61,6 +63,12 @@ theorem rational_model (A : Finset Plane) (c D : ℕ) (hc : 0<c) (model : Model 
   rw [shape] at rat
   linear_combination -rat
 
+theorem rational_model (A : Finset Plane) (c D : ℕ) (hc : 0<c) (model : Model A c D) :
+    ∃ (f : Plane → RationalNormFrame.Point) (t : ℚ) (label : ℝ → ℤ),
+      (∀ x∈A, ∀ y∈A, (label (dist x y):ℚ)=t*RationalNormFrame.norm c (f x) (f y)) ∧
+      ∀ d∈rareDistances A, 0<label d ∧ label d≤(A.card^D:ℕ) :=
+  rational_model_at_height A c (A.card^D) hc model
+
 theorem eventually_many (c : ℕ) (hc : 0<c) (D m : ℕ) :
     ∃ N : ℕ, ∀ A : Finset Plane, N≤A.card → Model A c D → m≤(rareDistances A).card := by
   obtain ⟨N,applyN⟩ := RationalQuadraticHeight.eventually_many c hc D m
@@ -87,3 +95,5 @@ end Erdos132.IntrinsicPolynomialHeight
 #print axioms Erdos132.IntrinsicPolynomialHeight.eventually_many
 #print axioms Erdos132.IntrinsicPolynomialHeight.finite_squareclasses
 #print axioms Erdos132.IntrinsicPolynomialHeight.rational_model
+
+#print axioms Erdos132.IntrinsicPolynomialHeight.rational_model_at_height

@@ -29,6 +29,7 @@ if __name__ == "__main__":
         "finite/PlanarGram",
         "incidence/IntrinsicGramAnchors",
         "incidence/IntrinsicPolynomialHeight",
+        "incidence/IntrinsicPrimeSample",
         "finite/QuadraticPrimeBudget",
         "incidence/VariableQuadraticHeight",
         "incidence/DoubleLogHeight"
