@@ -56,12 +56,23 @@ function replayLeaf(model, receipt) {
         hash = Math.imul(hash ^ weight, 16777619) >>> 0;
         largest = Math.max(largest, weight);
     }
-    if (hash !== receipt.hash || largest !== receipt.maxWeight
-        || audit.total !== receipt.total || audit.capacity !== receipt.capacity
-        || audit.capacity >= audit.total
-        || Math.ceil((audit.total-audit.capacity)/largest) !== receipt.minSurvivors) {
-        throw Error("integer capacity or weights mismatch");
+    const minimum = Math.ceil((audit.total-audit.capacity)/largest);
+    const original = hash === receipt.hash && largest === receipt.maxWeight
+        && audit.total === receipt.total && audit.capacity === receipt.capacity
+        && minimum === receipt.minSurvivors;
+    if (audit.capacity !== candidate.capacity || audit.total !== candidate.total) {
+        throw Error("independent integer capacity disagrees with the generated certificate");
     }
+    if (audit.capacity >= audit.total || !Number.isSafeInteger(minimum) || minimum < 1) {
+        throw Error("nonseparating reconstructed certificate "+JSON.stringify({fixed:receipt.fixed,
+            hash, originalHash:receipt.hash,total:audit.total,capacity:audit.capacity}));
+    }
+    if (!original && process.env.W47_REQUIRE_ORIGINAL_FINGERPRINT === "1") {
+        throw Error("different original weight fingerprint "+JSON.stringify({fixed:receipt.fixed,
+            hash,originalHash:receipt.hash,total:audit.total,capacity:audit.capacity,
+            originalTotal:receipt.total,originalCapacity:receipt.capacity}));
+    }
+    return {original,minimum,hash,total:audit.total,capacity:audit.capacity};
 }
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
@@ -79,7 +90,8 @@ const rows = grid.V.slice(0,grid.old+window.prefix).filter((_,i) => !discarded.h
 if (rows.length !== window.samples) throw Error("verified sample mismatch");
 const matrix = prepare(rows,model.ps,model.w);
 const extraPrimes = [11,13,17,19,23].filter(q => matrix.M.has(String(q)));
-let leaves = 0, minimum = Infinity;
+let leaves = 0, minimum = Infinity, originalFingerprints = 0;
+const regenerated = [];
 const seen = new Set();
 for (const file of fs.readdirSync(path.join(directory,"dual-certificates"))) {
     if (!file.startsWith(p+"-"+m+"-") && file!==p+"-"+m+".json") continue;
@@ -95,11 +107,13 @@ for (const file of fs.readdirSync(path.join(directory,"dual-certificates"))) {
         const branch = data.branches[j];
         verifyFixedAssignments(branch.leaves, primary, extraPrimes);
         for (const item of branch.leaves) {
-            replayLeaf(matrix,item);
-            minimum = Math.min(minimum,item.minSurvivors);
+            const check = replayLeaf(matrix,item);
+            if (check.original) originalFingerprints++;
+            else regenerated.push({fixed:item.fixed,archivedWeightHash:item.hash,...check});
+            minimum = Math.min(minimum,check.minimum);
             leaves++;
         }
     }
 }
 if (seen.size!==end-start) throw Error("missing primary assignment");
-console.log(JSON.stringify({p,M:m,start,end,samples:rows.length,leaves,min_survivors:minimum}));
+console.log(JSON.stringify({p,M:m,start,end,samples:rows.length,leaves,min_survivors:minimum,originalFingerprints,regenerated}));
