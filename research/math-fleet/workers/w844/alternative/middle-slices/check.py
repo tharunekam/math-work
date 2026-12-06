@@ -163,12 +163,9 @@ def check():
                 positions.append({"file":name, "line":int(location[1]), "column":int(location[2])})
             else:
                 other.append(header)
-    # Only the generic prefix theorems changed since that archived failure.
-    # The next complete replay is justified only if each failed source location
-    # was inside that exact corrected fragment, which has just passed its own audit.
-    if not positions or other or any(not 14 <= loc["line"] <= 108 for loc in positions):
-        record("remaining-diagnostics.json", {"positions":positions,"unlocated":other})
-        raise SystemExit("Remaining native source diagnostics need a correction before replay")
+    # A diagnostic in a later caller can disappear when its imported theorem is repaired.
+    # Preserve the original locations and let the complete kernel build resolve that case.
+    record("original-source-locations.json", {"positions":positions, "unlocated":other})
     built = []
     for endpoint in (3, 4):
         problem = PARENT + f".H{endpoint}.R1.H3.R1"
