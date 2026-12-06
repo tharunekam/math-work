@@ -1,0 +1,20 @@
+{
+  "status": "REPAIR_CANDIDATE_NOT_KERNEL_ACCEPTED",
+  "prior_head": "0b8a2b5f617fd648c9287dcbd8c0e895fc003e1c",
+  "prior_source_blob": "df17a8a108c6dbaca95bcdc20a9b9a484252d75a",
+  "observations": [
+    {
+      "run": 47662033436,
+      "job": 146121515695,
+      "conclusion": "failure",
+      "detail": "All six declarations elaborated and passed allowed-axiom audit, but hard-coded report count was five. Current workflow uses dynamic count; independent reimport was not reached."
+    },
+    {
+      "run": 47662033365,
+      "job": 146121515656,
+      "conclusion": "failure",
+      "detail": "Three aeval coercion rewrite failures, local let M invalid rewrite argument, and tower algebraMap cast normalization goal; sorryAx in dependent declarations is diagnostic only."
+    }
+  ],
+  "repair": "Explicit E.val evaluation transport; change local let M to comp; explicit tower algebraMap identity. Re-run existing pinned workflow; no official root proof claim."
+}

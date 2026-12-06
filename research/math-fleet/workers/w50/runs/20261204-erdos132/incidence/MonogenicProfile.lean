@@ -28,15 +28,18 @@ theorem rational_polynomial_tuple {I : Type*} [Fintype I]
   obtain ⟨z,H,N,_,hr,_,hn,hN⟩ := PrimitiveProfile.primitive_tuple (F := ℚ) X
   have hzi : IsIntegral ℚ z := by
     first | exact Algebra.IsIntegral.isIntegral z | exact?
+  have hev (p : Polynomial ℚ) :
+      aeval (z : ℝ) p = E.val (aeval z p) := by
+    change aeval (E.val z) p = E.val (aeval z p)
+    rw [Polynomial.aeval_algHom_apply E.val]
   have hz : IsAlgebraic ℚ (z : ℝ) := by
     refine ⟨minpoly ℚ z,minpoly.ne_zero hzi,?_⟩
-    rw [Polynomial.aeval_algHom_apply E.val,hr,map_zero]
+    rw [hev,hr,map_zero]
   refine ⟨(z : ℝ),hz,(aeval (z : ℝ) H),?_,N,?_⟩
-  · rw [Polynomial.aeval_algHom_apply E.val]
+  · rw [hev]
     exact fun h => hn (E.val.injective (h.trans (map_zero E.val).symm))
   · intro i
-    rw [Polynomial.aeval_algHom_apply E.val, hN i, map_mul,
-      ← Polynomial.aeval_algHom_apply E.val]
+    rw [hev, hN i, map_mul, ← hev]
     rfl
 
 /-- Rescaling a rational generator by a nonzero integer can be compensated
@@ -60,7 +63,8 @@ theorem integral_generator_tuple {I : Type*} [Fintype I]
     rw [← mul_assoc, inv_mul_cancel₀ hmR, one_mul]
   let M (i : I) := (N i).comp S
   have hM (i : I) : aeval θ (M i) = c * x i := by
-    rw [M,Polynomial.aeval_comp,hS,hN]
+    change aeval θ ((N i).comp S) = c * x i
+    rw [Polynomial.aeval_comp,hS,hN]
   obtain ⟨d,L,hd,hL⟩ := CoefficientProfile.lift_family (R := ℤ) M
   have hdR : (d : ℝ) ≠ 0 := by
     have hdZ : d ≠ 0 := fun h => hd (by simp [h])
@@ -70,7 +74,9 @@ theorem integral_generator_tuple {I : Type*} [Fintype I]
   have hmap : aeval θ (L i) = aeval θ ((L i).map (algebraMap ℤ ℚ)) :=
     Polynomial.aeval_eq_aeval_map (IsScalarTower.algebraMap_eq ℤ ℚ ℝ).symm (L i) θ
   rw [hmap,hL,map_mul,Polynomial.aeval_C,hM]
-  push_cast
+  have hdc : algebraMap ℚ ℝ (algebraMap ℤ ℚ d) = (d : ℝ) := by
+    rw [← IsScalarTower.algebraMap_apply ℤ ℚ ℝ] <;> rfl
+  rw [hdc]
   ring
 
 /-- The common real multiplier is squared by every distance. This realizes
