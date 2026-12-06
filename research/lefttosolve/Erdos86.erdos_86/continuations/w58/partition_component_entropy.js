@@ -176,8 +176,8 @@ function componentChecks(P,n){
  return {components,modules,joins,weighted};
 }
 
-function factorPrice(p){
- const d=p.map(([m])=>m.toString(2).replace(/0/g,'').length),v=d.map(k=>128>>k);
+function factorPrice(p,dimension=7){
+ const d=p.map(([m])=>m.toString(2).replace(/0/g,'').length),v=d.map(k=>(1<<dimension)>>k);
  const n=p.length,bits=Array.from({length:n},(_,i)=>1n<<BigInt(i)),id=new Map(bits.map((x,i)=>[x,i])),neighbors=Array(n).fill(0n),cliques=[];
  for(let i=0;i<n;i++)for(let j=0;j<i;j++){let k=p[i][0]&p[j][0]&(p[i][1]^p[j][1]);if(k&&!(k&(k-1))){neighbors[i]|=bits[j];neighbors[j]|=bits[i];}}
  function search(chosen,P,X){
@@ -192,7 +192,7 @@ function factorPrice(p){
    const w=cliques.map(c=>1n<<BigInt(exponent*c.length)),L=w.reduce((s,x)=>s+x,0n);
    const A=p.map((_,i)=>cliques.reduce((s,c,j)=>s+(c.includes(i)?w[j]:0n),0n));
    let product=1n<<BigInt(totalDegree);for(let i=0;i<n;i++)product*=A[i]**BigInt(3*v[i]);
-   const cost=L**384n;if(product>=cost)return {exponent,cliques:cliques.length,equality:product===cost};
+   const cost=L**BigInt(3*(1<<dimension));if(product>=cost){if(product!==cost && product**245n < cost**245n*(1n<<BigInt(3*totalDegree)))throw Error('strict entropy margin');return {exponent,cliques:cliques.length,equality:product===cost};}
  }throw Error('factor price fails');
 }
 const prices={uniform:0,weighted:0,equalities:[],cliques:0};
@@ -214,5 +214,66 @@ for(const {p,aut}of code.values()){
 if(labelled!==638971462)throw Error('independent full labelled Q7 checksum');
 const small={cases:0,components:0,modules:0,joins:0};
 for(let n=1;n<=5;n++){const {boxes,labels}=census(n);for(const q of labels){const p=q.ids.map(k=>[boxes[k].axes,boxes[k].v]),r=componentChecks(p,n);small.cases++;for(let k of ['components','modules','joins'])small[k]+=r[k];}}
+function eightIrreducibleExtensions(width,seeds,from,to,threshold,maxUpper,nodeLimit,collect,handler){
+ const N=1<<width,L=3**width,pc=v=>{let a=0;for(;v;v&=v-1)a++;return a;};
+ const tile=[],key=new Int32Array(N*N).fill(-1),by=Array.from({length:N},()=>0n),I=[],position=new Map(),ptI=[];
+ for(let x=0;x<N;x++){ptI[x]=1n<<BigInt(x);position.set(ptI[x],x);}
+ const idByBit=new Map();for(let m=0;m<N;m++)for(let v=0;v<N;v++)if(!(v&~m)){
+   let q=0n,id=tile.length,w=1<<(width-pc(m));const bit=1n<<BigInt(id);I.push(bit);idByBit.set(bit,id);key[m*N+v]=id;
+   for(let x=0;x<N;x++)if((x&m)===v){q|=ptI[x];by[x]|=bit;}tile.push({m,v,q,w,d:pc(m)});
+ }
+ const conflict=[];for(let i=0;i<L;i++){let a=tile[i],words=new Uint32Array(Math.ceil(L/32));for(let j=0;j<L;j++){let b=tile[j],d=pc(a.m&b.m&(a.v^b.v));if(d===0||d===2)words[j>>5]|=1<<(j&31);}
+ let hex='';for(let j=words.length-1;j>=0;j--)hex+=words[j].toString(16).padStart(8,'0');conflict.push(BigInt('0x'+hex));}
+ const all=(1n<<BigInt(L))-1n,allPoints=(1n<<BigInt(N))-1n,result=[];
+ for(let z=from;z<to;z++){
+ const seed=seeds[z],P=seed.map(([m,v])=>key[m*N+v]),base=P.reduce((s,i)=>s+tile[i].w*tile[i].d,0)/2;
+ const Pbit=P.map((_,j)=>1n<<BigInt(j)),Pidx=new Map(P.map((v,i)=>[v,i])),needs=[],canNot=[],combined=[],rmPoints=[],req=[],pbitMap=new Map(Pbit.map((b,i)=>[b,i]));
+ for(let i=0;i<L;i++){const a=tile[i],ids=[];let forbid=0n,force=0n,conf=conflict[i],pts=a.q;
+  for(let j=0;j<P.length;j++){let b=tile[P[j]],d=pc(a.m&b.m&(a.v^b.v));if(d===1){ids.push(j);force|=Pbit[j];conf|=conflict[P[j]];pts|=b.q;}else if(d===0||d===2)forbid|=Pbit[j];}
+  needs.push(force);canNot.push(forbid);combined.push(conf);rmPoints.push(pts);req.push(ids);}
+ const must=P.map(()=>0n);for(let i=0;i<L;i++)for(let j of req[i])must[j]|=I[i];const reversed=canNot.map((bits,i)=>{let ss=0n;for(let t=bits;t;){let b=t&-t;t^=b;ss|=must[pbitMap.get(b)];}return ss;});
+ const pAt=new Int32Array(N);for(let j of P){let b=tile[j];for(let x=0;x<N;x++)if((x&b.m)===b.v)pAt[x]=j;}
+ let nodes=0,leaves=0,best=0,tally={},winners=[],path=[];
+ function rec(available,left,blocked,spanned,rawScore,rem,spvol,nonBan){
+ const horizontal=rawScore/2-(N-rem-spvol);
+ if(horizontal+rem/2>base||width*(base+rawScore/2+rem/2)>2*(width+1)*base)return;
+  nodes++;if(nodes>nodeLimit)throw Error('limit '+z+' '+nodes);
+  if(base+(rawScore+(width+2)*rem)/2<threshold||base+maxUpper+N-spvol<threshold)return;
+  if(left===0n){let edges=base+rawScore/2;tally[edges]=(tally[edges]||0)+1;leaves++;best=Math.max(best,edges);
+   if(collect||handler){const cells=P.map((id,j)=>{const b=tile[id];return [b.m+((spanned&Pbit[j])?0:N),b.v];});
+    for(const id of path){const b=tile[id];cells.push([b.m+N,b.v+N]);}
+    if(handler)handler(cells,z,edges);if(collect)winners.push(cells);}
+   return;}
+  const x=position.get(left&-left);let choices=available&by[x];const local=pAt[x];choices&=(~nonBan|I[local]);
+  while(choices){const bit=choices&-choices;choices^=bit;const id=idByBit.get(bit),b=tile[id],k=Pidx.get(id);
+   if(k!==undefined)rec(available&~conflict[id],left&~b.q,blocked,spanned|Pbit[k],rawScore+b.w*b.d,rem-b.w,spvol+b.w,nonBan);
+   if(k!==undefined||(nonBan&bit)||(needs[id]&blocked))continue;
+   let add=0,delta=0;for(let newBits=needs[id]&~spanned;newBits;){const a=newBits&-newBits;newBits^=a;const q=tile[P[pbitMap.get(a)]];add+=q.w;delta+=q.d*q.w;}
+   path.push(id);rec(available&~combined[id],left&~rmPoints[id],blocked|canNot[id],spanned|needs[id],rawScore+(b.d+2)*b.w+delta,rem-b.w-add,spvol+add,nonBan|reversed[id]);path.pop();
+  }
+ }
+ rec(all,allPoints,0n,0n,0,N,0,0n);result.push({z,base,nodes,leaves,best,tally,winners});
+ }
+ return result;
+}
+function geometry(p,n){const N=2**n,L=Array(N).fill(-1),h=Array(n+1).fill(0),C=Array(n).fill(0),F=Array.from({length:n},()=>[0,0]),types=[0,0,0,0,0],d=new Uint8Array(N),k=z=>z?1+k(z&(z-1)):0;for(const [j,[m,v]]of p.entries()){h[k(m)]+=1<<(n-k(m));for(let x=0;x<N;x++)if((x&m)===v){if(L[x]!==-1)throw Error("overlap");L[x]=j;d[x]=k(m)}}if(L.includes(-1))throw Error("cover");for(let x=0;x<N;x++)for(let i=0;i<n;i++)if(!(x&(1<<i))){const a=+(L[x]!==L[x^(1<<i)]);C[i]+=a;for(let j=0;j<n;j++)if(j!==i)F[j][(x>>j)&1]+=a;for(let j=i+1;j<n;j++)if(!(x&(1<<j))){let u=x^(1<<i),v=x^(1<<j),w=u^(1<<j),b=+(L[v]!==L[w]),c=+(L[x]!==L[v]),d=+(L[u]!==L[w]),z=a+b+c+d;if(z===1||z===4||z===2&&a!=b&&c!=d)throw Error("forbidden");types[z]++}}return {tileCount:p.length,degreeHistogram:h,axisEdges:C,facets:F,faceCounts:types,edges:C.reduce((s,v)=>s+v,0)}}
+const q8Reps=new Map(), sevenSeeds=[...code.values()].map(x=>x.p);
+let nodes=0, candidates=0, irreducibleCandidates=0;
+for(let start=1; start<sevenSeeds.length; start+=300){
+ const chunks=eightIrreducibleExtensions(7,sevenSeeds,start,Math.min(start+300,sevenSeeds.length),255,280,40000000,false,(p,z,e)=>{
+  candidates++; if(!irreducible(p,8))return; irreducibleCandidates++;
+  const g=geometry(p,8); if(g.edges!==e)throw Error('physical edge mismatch');
+  if(g.axisEdges.includes(0))return;
+  const sym=partitionSymmetry(p,8);
+  if(!q8Reps.has(sym.canonical))q8Reps.set(sym.canonical,{p,e,aut:sym.stabilizer});
+ });
+ nodes+=chunks.reduce((total,x)=>total+x.nodes,0);
+}
+const eightTight=[...q8Reps].sort((a,b)=>a[1].e-b[1].e||a[0].localeCompare(b[0])).map(([key,{p,e,aut}])=>{
+ const g=geometry(p,8);const f=factorPrice(p,8);
+ return {edges:e,tileCount:p.length,stabilizer:aut,labelled:(256*40320)/aut,degreeHistogram:g.degreeHistogram,faceCounts:g.faceCounts,cliques:f.cliques,weightExponent:f.exponent,equality:f.equality,canonical:key};
+});
+const eightIrreducibleCensus={nodes,candidates,irreducibleCandidates,tightOrbits:eightTight.length,
+ labelled:eightTight.reduce((sum,x)=>sum+x.labelled,0),representatives:eightTight};
 console.log(JSON.stringify({sevenIsometryClasses:code.size,sevenLabelled:labelled,sevenIrreducibleIncludingPadding:irreducibles,
- factorPrice:prices,sevenTightIrreducible:tightPrime.sort((a,b)=>a.edges-b.edges||a.tileCount-b.tileCount),small,q7Controls},null,2));
+ factorPrice:prices,sevenTightIrreducible:tightPrime.sort((a,b)=>a.edges-b.edges||a.tileCount-b.tileCount),small,q7Controls,eightIrreducibleCensus},null,2));

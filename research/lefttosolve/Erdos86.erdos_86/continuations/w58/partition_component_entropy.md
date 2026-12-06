@@ -61,3 +61,26 @@ The exhaustive seven-cube census gives 26 irreducible isometry classes including
   2^{\sum_i v_i d_i}\prod_i A_i^{3v_i}\ \ge\ L^{384}.
 \]
 All factors on at most seven active axes occur in this list after padding. This proof covers substitutions in any dimension and at any depth.
+
+## The full eight-axis irreducible census
+
+The logarithmic bound with coefficient \(3/2\) above holds if every irreducible factor uses at most **eight** active axes. There are exactly twelve irreducible isometry classes with eight active axes. Their edge counts are 381, 402, 408, 411, 425, 429, 430, 436, 436, 445, 462 and 480. Each satisfies the strict factor inequality using the uniform distribution on its maximal contact cliques.
+
+Here is the completeness argument for the additional enumeration. Normalize an eight-cube partition by making a largest seven-facet its lower facet, and range over all 3,751 lower-facet classes from the preceding calculation. The trivial lower facet cannot be a largest facet of an everywhere-active partition. A tight partition has a connected retained graph, so it has at least \(2^8-1=255\) edges. The seven-facet upper bound is 280. A tight irreducible candidate has no identical lower/upper nonspanning tile: the two tiles would unite to form a proper flat. Nor may the upper facet consist of just one tile. A spanning full-facet tile is the trivial partition, and a nonspanning full-facet tile leaves a proper lower-facet union unless the partition has just two tiles, using one active axis. Consequently every upper-facet vertex has horizontal tile codimension at least one.
+
+Enumerate upper tiles at the first uncovered point. A new nonspanning tile must turn every lower tile at literal distance one into a spanning tile: otherwise those two full-dimensional tiles oppose in exactly two coordinates. All forced tiles must be disjoint from the proposed upper tile and compatible with all chosen upper tiles. Distances zero and two within an upper facet are forbidden between distinct tiles. The reverse incidence lists anticipate which nonspanning choices would force an already prohibited spanning tile. At any node let \(b\) be the lower-facet edge count, \(r\) the number of unassigned upper vertices, and \(s\) the running contribution to twice the edge count beyond \(b\) from assigned vertices. Let \(t\) be the number of assigned vertices in spanning tiles. The assigned horizontal upper-edge contribution is \(s/2-(128-r-t)\); completing the residual upper tiles contributes at least \(r/2\) more horizontal edges. The lower facet is largest, so prune if the resulting lower bound on the upper-facet size exceeds \(b\). Each physical edge belongs to seven of sixteen seven-facets, hence prune also when \(7(b+s/2+r/2)>16b\). Upper bounds from the unassigned vertices and the maximum seven-facet edge count discard branches that cannot reach 255 edges.
+
+For each emitted partition, close every pair of tiles under the operation of adjoining all tiles met by their affine coordinate hull, rejecting proper closed unions. Check active axes and all physical square types before deduplicating via cube isometries. The JSON includes a canonical encoded representative, its stabilizer, actual edge and square counts, and its clique certificate for each orbit. A canonical tile integer is its axis mask times 256 plus its fixed literal values. In the exact clique test the denominator exponent is now \(3\cdot256\). No assumption on irreducible factors of larger dimension is used.
+
+## Stability of the sharp coefficient
+
+In the same finite class let \(D_*\) be the expected sum of the local tile codimensions along the factorization at a uniform vertex, counting only factors other than the tight four-cube partition into eight one-dimensional tiles. Write \(D\) for the full mean retained degree. Then
+\[
+ \log_2(n+1)\ \ge\ \tfrac23 D+\tfrac1{245}D_*.
+\]
+For every strict finite certificate, the code verifies the stronger integer comparison
+\[
+ \bigl(2^{\sum v_i d_i}\prod_i A_i^{3v_i}\bigr)^{245}
+ \ \ge\ \bigl(L^{3\cdot2^s}\bigr)^{245}\,2^{3\sum v_i d_i},
+\]
+where \(s\) is the dimension used for the replay. Among all 38 padded and tight factors the only equalities in the original bound are the trivial partition and the regular four-cube orbit. The trivial partition contributes zero to \(D_*\). Thus if \(D\ge(3/2-o(1))\log_2(n+1)\), the total expected degree contributed by every other type together is \(o(\log n)\). This is a statement about the actual factorization, with arbitrary coordinate reuse and arbitrary choices of geometric factors.
