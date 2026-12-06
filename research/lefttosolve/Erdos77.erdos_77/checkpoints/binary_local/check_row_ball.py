@@ -48,6 +48,7 @@ MODULES = {
     "ConferenceSaturation": 5,
     "RamseyRowGramGraph": 5,
     "RamseyConferenceBorder": 5,
+    "RamseyConferenceOrder": 4,
     "RamseyRowGramEnergy": 2,
     "RamseyRowGramMoments": 2,
     "RamseyRowBallConferenceNative": 3,
