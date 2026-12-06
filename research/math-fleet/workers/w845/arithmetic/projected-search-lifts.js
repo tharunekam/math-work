@@ -109,8 +109,13 @@ function projectedSearch(N, shard=0, parts=1, anchor=15, limit=0, control={}) {
   function visit(m) {
     if (m>N) {
       if (control.onTerminal) {
-        const lifts=[...rows,output].map((node,i)=>node.history.map(mask=>
-          signs({...node,history:[mask]},i===5,i===5?N:Math.floor(N/weights[i]))));
+        const lifts = [...rows, output].map((node, i) => {
+          const last = i === 5 ? N : Math.floor(N / weights[i]);
+          const histories = node.history.map(mask =>
+            signs({ ...node, history: [mask] }, i === 5, last));
+          if (last === 0 || last % 2 === 1) return histories;
+          return histories.flatMap(row => [row, [...row.slice(0, -1), -1]]);
+        });
         if (control.onTerminal(lifts)) stopped=true;
       } else if (!example) example=witness();
       return;
