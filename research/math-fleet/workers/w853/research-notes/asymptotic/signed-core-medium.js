@@ -115,12 +115,12 @@ function cell(low,high){
  const tail=up(div(mul(q(272,100),sqrtup(first),wb,power(eta,first),expup(max(0,sub(div(traceC,eta),beta)),24)),sub(1,geometric)));
  const sp=down(mul(power(vmin,2),div(sub(q(759,100000),div(mul(q(69,100),high),N)),q(154,10000))));
  check(le(0,sp),"positive odd spectral witness");
- const dd=[q(1)];let lead=q(1),fall=q(1);
+ const dd=[q(1)];let lead=q(1);
  for(let j=1;2*j<=r;j++){
    let acc=mul(max(crossLow,power(sp,2)),dd[j-1]);
    for(let t=2;t<=j;t++)acc=add(acc,mul(power(sp,2*t),dd[j-t]));
-   dd[j]=div(acc,2*j);fall=mul(fall,q(N*N,(N-2*j+1)*(N-2*j+2)));
-   lead=add(lead,mul(fall,dd[j]));
+   dd[j]=div(acc,2*j);
+   lead=add(lead,dd[j]);
  }
  const normalized=down(sub(sub(lead,adverse),tail));
  check(le(0,normalized),"positive stochastic permanent");

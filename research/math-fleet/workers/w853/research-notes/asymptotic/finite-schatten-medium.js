@@ -125,7 +125,7 @@ function cell(N,r,rawFloor,low,high){
  const tail=up(div(mul(q(272,100),sqrtup(first),wb,power(eta,first),expup(max(0,sub(div(traceC,eta),beta)),24)),sub(1,geometric)));
  const sp=down(mul(power(vmin,2),div(sub(q(758,100000),div(mul(q(69,100),high),N)),q(1541,100000))));
  check(le(0,sp),"positive odd spectral witness");
- const dd=[q(1)];let lead=q(1),fall=q(1);
+ const dd=[q(1)];let lead=q(1);const maximumOrder=699;let lowerFalling=q(1);
  for(let j=1;2*j<=r;j++){
    let acc=mul(max(crossLow,power(sp,2),mul(power(vmin,4),sub(q(31087,100000),div(mul(q(4811,100),high),N)))),dd[j-1]);
    for(let t=2;t<=j;t++){
@@ -134,8 +134,8 @@ function cell(N,r,rawFloor,low,high){
      const low=mul(power(vmin,4*t),sub(base,loss));
      acc=add(acc,mul(max(power(sp,2*t),low),dd[j-t]));
    }
-   dd[j]=div(acc,2*j);fall=mul(fall,q(N*N,(N-2*j+1)*(N-2*j+2)));
-   lead=add(lead,mul(fall,dd[j]));
+   dd[j]=div(acc,2*j);lowerFalling=mul(lowerFalling,q(maximumOrder*maximumOrder,(maximumOrder-2*j+1)*(maximumOrder-2*j+2)));
+   lead=add(lead,mul(lowerFalling,dd[j]));
  }
  const normalized=down(sub(sub(lead,adverse),tail));
  check(le(0,normalized),"positive stochastic permanent");
