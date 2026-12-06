@@ -1,0 +1,291 @@
+2026-12-06T06:12:18.2123138Z 'W844.BoundedMeissel.bounded_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:12:18.2123908Z 'W844.BoundedMeissel.rough_count_eq_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:12:18.2124714Z 'W844.BoundedMeissel.prime_count_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:12:18.2125392Z 
+2026-12-06T06:12:18.2250298Z W844_MODULE_EXIT BoundedMeissel 0
+2026-12-06T06:12:34.8299914Z 
+2026-12-06T06:12:34.8300985Z RoughRank.lean:26:6: error: Type mismatch: After simplification, term
+2026-12-06T06:12:34.8301486Z   hc
+2026-12-06T06:12:34.8301766Z  has type
+2026-12-06T06:12:34.8302987Z   @LT.lt ℕ instLTNat p (cap + 1)
+2026-12-06T06:12:34.8304222Z but is expected to have type
+2026-12-06T06:12:34.8305289Z   @LT.lt ℕ instLTNat p (if True then cap + 1 else min (cap + 1) (Nat.minFac 1))
+2026-12-06T06:12:34.8305845Z RoughRank.lean:80:41: error: omega could not prove the goal:
+2026-12-06T06:12:34.8306325Z a possible counterexample may satisfy the constraints
+2026-12-06T06:12:34.8306781Z   f ≥ 0
+2026-12-06T06:12:34.8307081Z   e ≥ 0
+2026-12-06T06:12:34.8307334Z   d ≥ 0
+2026-12-06T06:12:34.8307591Z   d - e ≥ 1
+2026-12-06T06:12:34.8307887Z   c ≥ 0
+2026-12-06T06:12:34.8308167Z   c - d ≥ 1
+2026-12-06T06:12:34.8308474Z   c - e ≥ 1
+2026-12-06T06:12:34.8308763Z   b ≥ 0
+2026-12-06T06:12:34.8309121Z   a ≥ 0
+2026-12-06T06:12:34.8309516Z   a + b ≥ 0
+2026-12-06T06:12:34.8314724Z   a + b - f ≤ -2
+2026-12-06T06:12:34.8315074Z where
+2026-12-06T06:12:34.8315530Z  a := ↑(List.filter (fun v => decide (v < pivot)) xs).length
+2026-12-06T06:12:34.8316245Z  b := ↑(List.filter (fun a => decide (a < threshold) && !decide (a < pivot)) xs).length
+2026-12-06T06:12:34.8316671Z  c := ↑threshold
+2026-12-06T06:12:34.8316907Z  d := ↑pivot
+2026-12-06T06:12:34.8317112Z  e := ↑v
+2026-12-06T06:12:34.8317570Z  f := ↑(if threshold ≤ pivot then (List.filter (fun a => decide (a < threshold) && decide (a < pivot)) xs).length + 1
+2026-12-06T06:12:34.8317961Z   else
+2026-12-06T06:12:34.8318213Z     (List.filter (fun v => decide (v < pivot)) xs).length + 1 +
+2026-12-06T06:12:34.8318591Z       (List.filter (fun a => decide (a < threshold) && !decide (a < pivot)) xs).length)
+2026-12-06T06:12:34.8319219Z RoughRank.lean:80:41: error: omega could not prove the goal:
+2026-12-06T06:12:34.8319570Z a possible counterexample may satisfy the constraints
+2026-12-06T06:12:34.8319903Z   f ≥ 0
+2026-12-06T06:12:34.8320108Z   e ≥ 0
+2026-12-06T06:12:34.8320316Z   d ≥ 0
+2026-12-06T06:12:34.8320513Z   d - e ≤ 0
+2026-12-06T06:12:34.8320743Z   c ≥ 0
+2026-12-06T06:12:34.8320941Z   c - d ≥ 1
+2026-12-06T06:12:34.8321133Z   c - e ≥ 1
+2026-12-06T06:12:34.8321348Z   b ≥ 0
+2026-12-06T06:12:34.8321551Z   a ≥ 0
+2026-12-06T06:12:34.8321761Z   a + b ≥ 0
+2026-12-06T06:12:34.8321978Z   a + b - f ≤ -2
+2026-12-06T06:12:34.8322208Z where
+2026-12-06T06:12:34.8322495Z  a := ↑(List.filter (fun v => decide (v < pivot)) xs).length
+2026-12-06T06:12:34.8325133Z  b := ↑(List.filter (fun a => decide (a < threshold) && !decide (a < pivot)) xs).length
+2026-12-06T06:12:34.8325641Z  c := ↑threshold
+2026-12-06T06:12:34.8325867Z  d := ↑pivot
+2026-12-06T06:12:34.8326077Z  e := ↑v
+2026-12-06T06:12:34.8326497Z  f := ↑(if threshold ≤ pivot then (List.filter (fun a => decide (a < threshold) && decide (a < pivot)) xs).length
+2026-12-06T06:12:34.8326882Z   else
+2026-12-06T06:12:34.8327114Z     (List.filter (fun v => decide (v < pivot)) xs).length +
+2026-12-06T06:12:34.8327541Z       ((List.filter (fun a => decide (a < threshold) && !decide (a < pivot)) xs).length + 1))
+2026-12-06T06:12:34.8327965Z RoughRank.lean:87:38: error: unexpected token 'prefix'; expected '_' or identifier
+2026-12-06T06:12:34.8328417Z RoughRank.lean:87:46: error: unexpected token 'ℕ'; expected prec
+2026-12-06T06:12:34.8328778Z RoughRank.lean:88:28: error: unexpected identifier; expected ':'
+2026-12-06T06:12:34.8329129Z RoughRank.lean:91:20: error: unexpected identifier; expected ':'
+2026-12-06T06:12:34.8329503Z RoughRank.lean:103:65: error: unexpected identifier; expected ':'
+2026-12-06T06:12:34.8329850Z RoughRank.lean:104:17: error: unexpected identifier; expected ':'
+2026-12-06T06:12:34.8330210Z RoughRank.lean:104:68: error: unexpected identifier; expected ':'
+2026-12-06T06:12:34.8330674Z 'W844.RoughRank.label_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T06:12:34.8331162Z 'W844.RoughRank.rough_card' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T06:12:34.8331730Z RoughRank.lean:114:14: error(lean.unknownIdentifier): Unknown constant `branch`
+2026-12-06T06:12:34.8331998Z 
+2026-12-06T06:12:34.8386089Z W844_MODULE_EXIT RoughRank 1
+2026-12-06T06:13:04.2058060Z 
+2026-12-06T06:13:04.2058956Z 'W844.RowEvents.sweep_correct' depends on axioms: [propext, Quot.sound]
+2026-12-06T06:13:04.2059869Z 'W844.RowEvents.from_zero' depends on axioms: [propext, Quot.sound]
+2026-12-06T06:13:04.2060556Z 'W844.RowEvents.two_factors_below_cut' depends on axioms: [propext]
+2026-12-06T06:13:04.2061127Z 'W844.RowEvents.endpoint1_singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:13:04.2061846Z 'W844.RowEvents.endpoint1_products' depends on axioms: [propext]
+2026-12-06T06:13:04.2062618Z 'W844.RowEvents.endpoint2_singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:13:04.2063224Z 'W844.RowEvents.endpoint2_products' depends on axioms: [propext]
+2026-12-06T06:13:04.2063504Z 
+2026-12-06T06:13:04.2155073Z W844_MODULE_EXIT RowEvents 0
+2026-12-06T06:13:25.3736590Z 
+2026-12-06T06:13:25.3737510Z 'W844.SignedStages.cached_correct' depends on axioms: [propext, Quot.sound]
+2026-12-06T06:13:25.3738350Z 'W844.SignedStages.concrete512' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:13:25.3738870Z 'W844.SignedStages.concrete4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:13:25.3741508Z 'W844.SignedStages.sift_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:13:25.3742002Z 'W844.SignedStages.expand' depends on axioms: [propext, Quot.sound]
+2026-12-06T06:13:25.3742381Z 'W844.SignedStages.collect_correct' depends on axioms: [propext, Quot.sound]
+2026-12-06T06:13:25.3743156Z 'W844.SignedStages.differences_sift' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:13:25.3743638Z 'W844.SignedStages.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:13:25.3743908Z 
+2026-12-06T06:13:25.3830555Z W844_MODULE_EXIT SignedStages 0
+2026-12-06T06:13:49.0788866Z 
+2026-12-06T06:13:49.0789568Z SegmentDonor.lean:342:8: warning: This simp argument is unused:
+2026-12-06T06:13:49.0790571Z   show r ≤ i + r by omega
+2026-12-06T06:13:49.0790818Z 
+2026-12-06T06:13:49.0791001Z Hint: Omit it from the simp argument list.
+2026-12-06T06:13:49.0791486Z   [apply] simp
+2026-12-06T06:13:49.0791686Z 
+2026-12-06T06:13:49.0793179Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T06:13:49.0793986Z SegmentDonor.lean:406:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T06:13:49.0794471Z 
+2026-12-06T06:13:49.0794771Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T06:13:49.0795527Z SegmentDonor.lean:430:47: warning: Variable name `hk` is not explicitly referenced.
+2026-12-06T06:13:49.0796026Z 
+2026-12-06T06:13:49.0796621Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-06T06:13:49.0797407Z   [apply] _hk
+2026-12-06T06:13:49.0797546Z 
+2026-12-06T06:13:49.0797904Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-06T06:13:49.0798631Z SegmentDonor.lean:920:15: warning: Variable name `w` is not explicitly referenced.
+2026-12-06T06:13:49.0799084Z 
+2026-12-06T06:13:49.0799579Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-06T06:13:49.0800386Z   [apply] _w
+2026-12-06T06:13:49.0800587Z 
+2026-12-06T06:13:49.0800862Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-06T06:13:49.0801636Z SegmentDonor.lean:944:31: warning: Variable name `k` is not explicitly referenced.
+2026-12-06T06:13:49.0802038Z 
+2026-12-06T06:13:49.0802954Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-06T06:13:49.0803732Z   [apply] _k
+2026-12-06T06:13:49.0803954Z 
+2026-12-06T06:13:49.0804226Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-06T06:13:49.0804888Z SegmentDonor.lean:1024:63: warning: This simp argument is unused:
+2026-12-06T06:13:49.0805367Z   ge_iff_le
+2026-12-06T06:13:49.0805583Z 
+2026-12-06T06:13:49.0805742Z Hint: Omit it from the simp argument list.
+2026-12-06T06:13:49.0806253Z   [apply] simp only [zero_mul, zero_le, true_and, if_true]
+2026-12-06T06:13:49.0806553Z 
+2026-12-06T06:13:49.0806890Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T06:13:49.0807603Z SegmentDonor.lean:1066:25: warning: This simp argument is unused:
+2026-12-06T06:13:49.0808078Z   ih
+2026-12-06T06:13:49.0808278Z 
+2026-12-06T06:13:49.0808425Z Hint: Omit it from the simp argument list.
+2026-12-06T06:13:49.0808836Z   [apply] simp
+2026-12-06T06:13:49.0809033Z 
+2026-12-06T06:13:49.0809365Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T06:13:49.0810189Z SegmentDonor.lean:1107:0: warning: Definition `size2399` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0810688Z 
+2026-12-06T06:13:49.0810969Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0811782Z SegmentDonor.lean:1112:0: warning: Definition `size22301` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0812335Z 
+2026-12-06T06:13:49.0812580Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0813297Z SegmentDonor.lean:1119:27: warning: Variable name `hd` is not explicitly referenced.
+2026-12-06T06:13:49.0813964Z 
+2026-12-06T06:13:49.0814527Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-06T06:13:49.0815308Z   [apply] _hd
+2026-12-06T06:13:49.0815477Z 
+2026-12-06T06:13:49.0815794Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-06T06:13:49.0816614Z SegmentDonor.lean:1133:0: warning: Definition `seg131072` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0817148Z 
+2026-12-06T06:13:49.0817404Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0818310Z SegmentDonor.lean:1138:0: warning: Definition `seg262144` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0818861Z 
+2026-12-06T06:13:49.0819136Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0819934Z SegmentDonor.lean:1143:0: warning: Definition `seg393216` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0820434Z 
+2026-12-06T06:13:49.0820709Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0821495Z SegmentDonor.lean:1148:0: warning: Definition `seg524288` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0822040Z 
+2026-12-06T06:13:49.0822277Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0823312Z SegmentDonor.lean:1153:0: warning: Definition `seg655360` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0823886Z 
+2026-12-06T06:13:49.0824175Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0824966Z SegmentDonor.lean:1158:0: warning: Definition `seg786432` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0825436Z 
+2026-12-06T06:13:49.0825751Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0826530Z SegmentDonor.lean:1163:0: warning: Definition `seg917504` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0827072Z 
+2026-12-06T06:13:49.0827297Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0828111Z SegmentDonor.lean:1168:0: warning: Definition `seg1048576` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0828664Z 
+2026-12-06T06:13:49.0828945Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0829734Z SegmentDonor.lean:1173:0: warning: Definition `seg1179648` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0830238Z 
+2026-12-06T06:13:49.0830525Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0831348Z SegmentDonor.lean:1178:0: warning: Definition `seg1310720` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0831941Z 
+2026-12-06T06:13:49.0832200Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0833031Z SegmentDonor.lean:1183:0: warning: Definition `seg1441792` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0833581Z 
+2026-12-06T06:13:49.0833921Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0834746Z SegmentDonor.lean:1188:0: warning: Definition `seg1572864` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0835261Z 
+2026-12-06T06:13:49.0835557Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0836376Z SegmentDonor.lean:1193:0: warning: Definition `seg1665233` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:13:49.0836948Z 
+2026-12-06T06:13:49.0837210Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:13:49.0837618Z 
+2026-12-06T06:13:49.0883899Z W844_MODULE_EXIT SegmentDonor 0
+2026-12-06T06:14:07.7139743Z 
+2026-12-06T06:14:07.7141295Z PredecessorRanks.lean:18:0: error: Definition `size31110` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:14:07.7142555Z 
+2026-12-06T06:14:07.7143073Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:14:07.7143767Z PredecessorRanks.lean:23:0: error: Definition `seg1703936` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:14:07.7144132Z 
+2026-12-06T06:14:07.7144343Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:14:07.7144941Z PredecessorRanks.lean:28:0: error: Definition `seg1835008` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:14:07.7145335Z 
+2026-12-06T06:14:07.7145792Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:14:07.7146408Z PredecessorRanks.lean:33:0: error: Definition `seg1966080` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:14:07.7146858Z 
+2026-12-06T06:14:07.7147094Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:14:07.7147720Z PredecessorRanks.lean:38:0: error: Definition `seg2097152` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:14:07.7148500Z 
+2026-12-06T06:14:07.7148885Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:14:07.7149917Z PredecessorRanks.lean:43:0: error: Definition `seg2228224` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:14:07.7150574Z 
+2026-12-06T06:14:07.7150749Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:14:07.7151361Z PredecessorRanks.lean:48:0: error: Definition `seg2359296` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:14:07.7151765Z 
+2026-12-06T06:14:07.7151995Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:14:07.7152632Z PredecessorRanks.lean:53:0: error: Definition `seg2490368` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:14:07.7152989Z 
+2026-12-06T06:14:07.7153211Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:14:07.7153782Z PredecessorRanks.lean:58:0: error: Definition `seg2621440` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:14:07.7154203Z 
+2026-12-06T06:14:07.7154393Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:14:07.7154959Z PredecessorRanks.lean:63:0: error: Definition `seg2743635` is a proposition; use `theorem` instead of `def`
+2026-12-06T06:14:07.7155347Z 
+2026-12-06T06:14:07.7155587Z Note: This linter can be disabled with `set_option linter.defProp false`
+2026-12-06T06:14:07.7156153Z PredecessorRanks.lean:69:8: error: `H2TargetRank.pi_from_fc` has already been declared
+2026-12-06T06:14:07.7156649Z PredecessorRanks.lean:129:2: error: No goals to be solved
+2026-12-06T06:14:07.7157115Z PredecessorRanks.lean:148:2: error: No goals to be solved
+2026-12-06T06:14:07.7157705Z 'W844.PredecessorRanks.predecessorSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:14:07.7158476Z 'W844.PredecessorRanks.endpoint1_predecessors' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:14:07.7159311Z 'W844.PredecessorRanks.endpoint2_predecessors' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:14:07.7160146Z 'W844.PredecessorRanks.endpoint1_of_rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:14:07.7161778Z 'W844.PredecessorRanks.endpoint2_of_rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:14:07.7162343Z 
+2026-12-06T06:14:07.7225717Z W844_MODULE_EXIT PredecessorRanks 1
+2026-12-06T06:14:25.5675672Z 
+2026-12-06T06:14:25.5676377Z WeightedBlock.lean:35:8: error: This simp argument is unused:
+2026-12-06T06:14:25.5677000Z   nsmul_eq_mul
+2026-12-06T06:14:25.5677138Z 
+2026-12-06T06:14:25.5677309Z Hint: Omit it from the simp argument list.
+2026-12-06T06:14:25.5677637Z   [apply] simp [mul_comm]
+2026-12-06T06:14:25.5678144Z 
+2026-12-06T06:14:25.5678427Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T06:14:25.5678930Z WeightedBlock.lean:45:17: error: This simp argument is unused:
+2026-12-06T06:14:25.5679281Z   nsmul_eq_mul
+2026-12-06T06:14:25.5679474Z 
+2026-12-06T06:14:25.5679586Z Hint: Omit it from the simp argument list.
+2026-12-06T06:14:25.5679903Z   [apply] simp [cntBits, mul_comm]
+2026-12-06T06:14:25.5680122Z 
+2026-12-06T06:14:25.5681062Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T06:14:25.5681763Z WeightedBlock.lean:66:47: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-06T06:14:25.5683376Z   (2 ^ ?n - 1).testBit ?i
+2026-12-06T06:14:25.5683715Z in the target expression
+2026-12-06T06:14:25.5684664Z   (((Nat.pow 2 n).sub 1).testBit i = true ∧ ∀ e ∈ primePats n primes, ¬e.1 ∣ 2 * (base + i) + 1) ↔
+2026-12-06T06:14:25.5685345Z     Surv k (2 * (base + i) + 1)
+2026-12-06T06:14:25.5685580Z 
+2026-12-06T06:14:25.5685698Z k base n : ℕ
+2026-12-06T06:14:25.5686081Z primes : List ℕ
+2026-12-06T06:14:25.5686368Z valid : PrimeList (k - 1) primes
+2026-12-06T06:14:25.5686642Z hk : 3 ≤ k
+2026-12-06T06:14:25.5686847Z i : ℕ
+2026-12-06T06:14:25.5687037Z hi : i < n
+2026-12-06T06:14:25.5687449Z ⊢ (((Nat.pow 2 n).sub 1).testBit i = true ∧ ∀ e ∈ primePats n primes, ¬e.1 ∣ 2 * (base + i) + 1) ↔
+2026-12-06T06:14:25.5687819Z     Surv k (2 * (base + i) + 1)
+2026-12-06T06:14:25.5688202Z 'W844.WeightedBlock.transposePrefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:14:25.5688737Z 'W844.WeightedBlock.onePlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:14:25.5689274Z 'W844.WeightedBlock.score_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:14:25.5689804Z 'W844.WeightedBlock.segmentScore' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T06:14:25.5690295Z 'W844.WeightedBlock.Endpoint1.read_matches' depends on axioms: [propext]
+2026-12-06T06:14:25.5690788Z 'W844.WeightedBlock.Endpoint1.signed_block' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T06:14:25.5691295Z 'W844.WeightedBlock.Endpoint2.read_matches' depends on axioms: [propext]
+2026-12-06T06:14:25.5691791Z 'W844.WeightedBlock.Endpoint2.signed_block' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T06:14:25.5692121Z 
+2026-12-06T06:14:25.5754490Z W844_MODULE_EXIT WeightedBlock 1
+2026-12-06T06:14:55.5921777Z 
+2026-12-06T06:14:55.5921803Z 
+2026-12-06T06:14:55.6004375Z W844_MODULE_EXIT Wheel30030 0
+2026-12-06T06:16:38.9367271Z 
+2026-12-06T06:16:38.9368156Z 'W844.BoundedMeissel.InitialRows.Endpoint1.rough89' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:16:38.9368882Z InitialRoughRows.lean:224:8: error: Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:
+2026-12-06T06:16:38.9369308Z 
+2026-12-06T06:16:38.9369405Z   (kernel) excessive memory consumption detected
+2026-12-06T06:16:38.9369907Z 'W844.BoundedMeissel.InitialRows.Endpoint2.rough89' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T06:16:38.9370290Z 
+2026-12-06T06:16:38.9446443Z W844_MODULE_EXIT InitialRoughRows 1
+2026-12-06T06:16:48.4678673Z 
+2026-12-06T06:16:48.4679380Z SegmentedRank.lean:40:4: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T06:16:48.4679800Z 
+2026-12-06T06:16:48.4680118Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T06:16:48.4680745Z SegmentedRank.lean:81:6: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T06:16:48.4681061Z 
+2026-12-06T06:16:48.4681323Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T06:16:48.4681964Z 'W844.SegmentedRank.roughRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:16:48.4682932Z 'W844.SegmentedRank.endpoint1_bounded_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:16:48.4683599Z 'W844.SegmentedRank.endpoint2_bounded_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T06:16:48.4684020Z 
+2026-12-06T06:16:48.4753750Z W844_MODULE_EXIT SegmentedRank 1
+2026-12-06T06:16:48.4754125Z W844_DEPENDENCY HardRows ['SegmentedRank']
