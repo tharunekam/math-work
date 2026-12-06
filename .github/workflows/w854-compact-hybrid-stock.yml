@@ -4,7 +4,7 @@ on:
     branches: [research/math-fleet/w854]
     paths:
       - .github/workflows/w854-compact-hybrid-stock.yml
-      - research/math-fleet/workers/w854/rank/meissel/compact/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
+      - research/math-fleet/workers/w854/rank/meissel/compact/size-and-scope.json
 permissions:
   contents: write
 jobs:
@@ -27,6 +27,7 @@ jobs:
             /research/math-fleet/workers/w854/tools/prewarm.py
             /research/math-fleet/workers/w854/tools/erdos1052_tree_nonclosure.py
             /research/math-fleet/workers/w854/rank/meissel/compact/OeisA247824.conjecture_2.R2.H2.R1.H1.lean
+            /research/math-fleet/workers/w854/rank/meissel/compact/size-and-scope.json
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -86,7 +87,12 @@ jobs:
           cp "work/$WORKER/rank/meissel/compact/$(basename "$PROOF")" "canonical/$PROOF"
           cd canonical
           sha256sum "$PROOF" | tee ../results/source.sha256
-          echo "49f5836a809091a0e50b321d2aaf12f3d2801cefacb20249beaecf311240141f  $PROOF" | sha256sum --check
+          manifest="../work/$WORKER/rank/meissel/compact/size-and-scope.json"
+          expected=$(jq -er '.source_sha256' "$manifest")
+          test "$(jq -er '.target' "$manifest")" = "$PROOF"
+          test "$(wc -c < "$PROOF")" -eq "$(jq -er '.utf8_bytes' "$manifest")"
+          test "$(wc -c < "$PROOF")" -le 524288
+          echo "$expected  $PROOF" | sha256sum --check
           git add --sparse -- "$PROOF"
           git diff --cached --check
           test "$(git diff --cached --name-only)" = "$PROOF"
