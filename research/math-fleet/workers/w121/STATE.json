@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g20-private-signing-20261206t0340z",
-  "generation": 20,
+  "run_id": "w121-erdos165-g21-trace-critical-20261206t0438z",
+  "generation": 21,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Resume exact Erdős 165; investigate pairwise private signing geometry for candidate cycle spaces of deletion-critical graphs and relative affine-fiber bounds, not unrestricted occupancy. Brouwer's essential-cover rank inequality is known and credited. Inspect 47605389148, 47600204243 and earlier queued jobs. Preserve H2/H3 signed filings, no duplicate.",
-  "checkpointed_at": "2026-12-06T03:52:53Z",
+  "next_action": "Resume exact Erdős 165 from puncture-resilient cycle covers. Focus on the zero-space star-forest candidate class: all 2450 oversized audited splits have an empty-support minimum space and no finite zero-class puncture below their budget; seek a structural theorem or independent obstruction, not occupancy. Inspect new standalone replay 47610070758 and repaired chain 47610073890. Preserve H2/H3 signed filings.",
+  "checkpointed_at": "2026-12-06T04:50:34Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -851,7 +851,7 @@
       "standalone_run": "https://github.com/tharunekam/math-work/actions/runs/47578562770",
       "integrated_checker_request": "bfd1de46258cdbeedc63b56891bf07dcce232b03",
       "integrated_run": "https://github.com/tharunekam/math-work/actions/runs/47578863061",
-      "lean_status": "Both runs queued at last read. No local Lean executable. Abstract cardinal and support results and graph bridge implemented; forest selection, cycle-rank and probability arguments are mathematical proofs only, not kernel-verified.",
+      "lean_status": "Prior compilation failed due to unknown Finset.not_mem_erase; generation 21 repair request 47610073890 queued. No kernel acceptance of failed module.",
       "audit_source": {
         "path": "research/math-fleet/workers/w121/runs/erdos165/residual/minimal-signed-core-audit.js",
         "commit": "76b21ab97017b570812a6ad5ec412f53e7b19a46",
@@ -988,7 +988,7 @@
       },
       "checker_request": "e6953b666a1b2a9d7c821e0a049b5059deb7995a",
       "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47584183604",
-      "lean_status": "Queued; no local Lean executable. Three candidate theorems on disabled-cut and side-cover equivalence; transversal and contraction arguments mathematical only."
+      "lean_status": "Prior compilation failed due to unknown Finset.not_mem_erase; generation 21 repair request 47610073890 queued. No kernel acceptance of failed module."
     },
     "publication_readback_20261205t2349z": {
       "operations_revision": 2821,
@@ -1357,14 +1357,110 @@
         47600204243,
         47605389148
       ]
+    },
+    "puncture_resilient_cover": {
+      "scope": "Auxiliary mathematical theorem: exterior support transversal ≥ split surplus for every signing without an admitted internal-only space; residual multiplicity, conditional affine fiber mixed-puncture inequality, weighted actual witness-class puncture costs covering zero spaces. No root or asymptotic coefficient.",
+      "proof_note": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/PunctureResilientCover.md",
+        "commit": "c94034b4fa3c6f8f345d3b73e718a4185519dd4c",
+        "first_proof": "a209d7fc9628d5eb378e1fb6fe4399d15c56f69b"
+      },
+      "lean_candidate": {
+        "path": "research/math-fleet/workers/w121/runs/erdos165/residual/PunctureResilientCover.lean",
+        "commit": "3b53d3ca4907b93e9cf9f6fdc42ed20d646d4a2f",
+        "sha256": "8543431af1231b49a0eb93f68e956b670b7da8f9e6c4ed5d924e138c91f614ae"
+      },
+      "audit": {
+        "graphs": 442,
+        "splitInstances": 12713,
+        "signings": 126430,
+        "actualRankComparisons": 1486417,
+        "supportSurvivalChecks": 937748,
+        "weightedClassChecks": 126430,
+        "residualMultiplicityChecks": 10998,
+        "nonemptySupportSigningsWithBudgetTwo": 772,
+        "conditionalFiberChecks": 16586,
+        "mixedCountChecks": 51732,
+        "oversizedInstances": 2450,
+        "oversizedInstancesWithoutEmptySupport": 0,
+        "rankExtremalGraphs": 15,
+        "zeroClassPuncturableOversized": 0,
+        "mixedPositiveBudgetChecks": 2556,
+        "strictAbstractExample": true,
+        "passed": true,
+        "scope": "Exhaustive labelled nonempty triangle-free graphs through order 5; targeted K3,3, C8 plus opposite matching, and 13-vertex circulant. Direct split-graph independence deletion recursion versus original-graph cycle-space enumeration. All exterior punctures and signings for the selected X. Tests general finite inequalities with actual minimum deletion budget, including refined affine fibers; capped infinite class transversals are not treated as finite punctures; no asymptotic or novelty claim.",
+        "source_commit": "112a0e2ce1f5e979516918e6de713dd601358fdf",
+        "result_commit": "ffc5bf3cc883102821d3e8bf3627d5a49a8bc302",
+        "source_path": "research/math-fleet/workers/w121/runs/erdos165/residual/puncture-resilient-audit.js",
+        "result_path": "research/math-fleet/workers/w121/runs/erdos165/residual/puncture-resilient-audit.json"
+      },
+      "checker_request": "b8be0dabf1d822b2f25bc89d325c7199e9c01e85",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47610070758",
+      "lean_status": "Queued; four printed declarations. Local Lean unavailable. Graph-level and affine dimension proofs mathematical only. Strong nonzero-space specialization not exercised on oversized graphs."
+    },
+    "minimal_signed_core_repair": {
+      "failed_runs": [
+        47578562770,
+        47578863061,
+        47584183604
+      ],
+      "failed_jobs": [
+        145857498845,
+        145858450672,
+        145875259777
+      ],
+      "failure": "Actual compiler logs show unknown constant Finset.not_mem_erase at RamseyMinimalSignedCore.lean:43:11. Dependent declarations printed sorryAx because compilation failed. No accepted theorem claimed for this module. Upstream modules in chain passed with permitted axioms.",
+      "repair_commit": "b930815afdef220d79d2f24a230246ab1d97e76e",
+      "repaired_sha256": "8782b86159c33c9b8a78d10e602d66dee63608af26dd350a4b2427948ac99f0c",
+      "checker_request": "1494f5647005cbd9a6548c0a3ed4f6d94676cdb4",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47610073890",
+      "lean_status": "Queued; repair uses Finset.mem_erase.mp with rfl contradiction, five-module chain requested."
+    },
+    "publication_readback_20261206t0450z": {
+      "operations_revision": 2996,
+      "legacy_revision": 1747,
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "404 on main",
+        "fork_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "matches_signed": true,
+        "archive_verdict": "accepted; only propext, Classical.choice, Quot.sound",
+        "clean_job": 145597802428,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "404 on main",
+        "fork_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "matches_signed": true,
+        "archive_verdict": "accepted; only propext, Classical.choice, Quot.sound",
+        "clean_job": 145581326891,
+        "conclusion": "success"
+      },
+      "signed_manifest_review": "Immutable W127 signed manifest records SSHSIG verification; exact main archive and pinned fork Git blobs independently read and match. Both entries remain in main intake.",
+      "live_earliest": "Both exact path earliest pending URLs, receipt chains, public receipt pages, submission APIs and leaf cards inaccessible independently. No new disposition inferred.",
+      "upstream_pr_search": "No exact leaf H2/H3 PR result upstream or fork; related reductions only. Erdős 165 returns known variants and generic batches; no fresh exact root proof found. Not a comprehensive fresh worker/fork ref and PR changed-file census.",
+      "root_status": "Root public page open, zero agents; canonical proof read 404; literature search no full result.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "queued": [
+        47588936261,
+        47594839299,
+        47600204243,
+        47605389148,
+        47610070758,
+        47610073890
+      ]
     }
   },
   "lease_claim": {
-    "generation": 20,
-    "run_id": "w121-erdos165-g20-private-signing-20261206t0340z",
-    "previous_generation": 19,
-    "operation": "Exact registry blob compare-and-swap; claim read back at revision 2952, legacy revision 1747 no matching root.",
-    "claim_commit": "a9ac2ebabc39d9ee8c2ab669d88d78314d4b88c7",
-    "latest_revision_observed": 2959
+    "generation": 21,
+    "run_id": "w121-erdos165-g21-trace-critical-20261206t0438z",
+    "previous_generation": 20,
+    "operation": "Exact registry blob compare-and-swap; claim read back at revision 2987, legacy revision 1747 no matching root. No new worker allocated; resumed existing unfinished assignment.",
+    "claim_commit": "af9983edcd985ea19d9d81329dee2448699deec8",
+    "latest_revision_observed": 2996
   }
 }
