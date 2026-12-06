@@ -1,3 +1,4 @@
+import W863RealEquations
 import W863PlanePresentation
 import W863SegreCalculus
 import W863SegreClosed
@@ -18,9 +19,8 @@ abbrev AmbientPoly (n : ℕ) := MvPolynomial (Bool × Index n) ℂ
 
 variable {n : ℕ}
 
-def doubled (A : HSpace n) : Bool × Index n → ℂ
-  | (false, ij) => A ij
-  | (true, ij) => star (A ij)
+noncomputable abbrev doubled (A : HSpace n) : Bool × Index n → ℂ :=
+  W863RealEquations.conjugateCoordinates A
 
 noncomputable def traceEquation (n : ℕ) : AmbientPoly n :=
   (∑ i : Fin (n+1), MvPolynomial.X (false, (i,i))) - 1
@@ -37,12 +37,12 @@ noncomputable def onColumn (j : Fin (n+1)) (f : MvPolynomial (Fin (n+1)) ℂ) :
 
 theorem eval_trace (A : HSpace n) :
     MvPolynomial.eval (doubled A) (traceEquation n) = trace A - 1 := by
-  simp only [traceEquation, map_sub, map_sum, map_one, MvPolynomial.eval_X, doubled, trace]
+  simp only [traceEquation, map_sub, map_sum, map_one, MvPolynomial.eval_X, doubled, W863RealEquations.conjugateCoordinates, trace]
 
 theorem eval_column (A : HSpace n) (i l j : Fin (n+1)) :
     MvPolynomial.eval (doubled A) (columnIdentity i l j) =
       A (i,l) * (∑ t, A (t,j) * star (A (t,j))) - A (i,j) * star (A (l,j)) := by
-  simp only [columnIdentity, columnNorm, map_sub, map_mul, map_sum, MvPolynomial.eval_X, doubled]
+  simp only [columnIdentity, columnNorm, map_sub, map_mul, map_sum, MvPolynomial.eval_X, doubled, W863RealEquations.conjugateCoordinates]
 
 theorem eval_onColumn (A : HSpace n) (j : Fin (n+1)) (f : MvPolynomial (Fin (n+1)) ℂ) :
     MvPolynomial.eval (doubled A) (onColumn j f) = MvPolynomial.eval (column A j) f :=
@@ -119,5 +119,25 @@ theorem finite_equations {X : Set (HSpace n)} (alg : ProjAlg n X) :
     _ ↔ Ideal.span U ≤ K := eqn U
     _ ↔ Ideal.span (S : Set (AmbientPoly n)) ≤ K := by rw [spans]
     _ ↔ ∀ q ∈ S, MvPolynomial.eval (doubled A) q = 0 := (eqn (S : Set (AmbientPoly n))).symm
+
+/-- Every registered projective algebraic set is an affine real algebraic
+set in the real and imaginary parts of its projector matrix entries. -/
+theorem finite_real_equations {X : Set (HSpace n)} (alg : ProjAlg n X) :
+    ∃ equations : Finset (MvPolynomial (Bool × Index n) ℝ),
+      ∀ A : HSpace n, A ∈ X ↔
+        ∀ f ∈ equations, MvPolynomial.eval (W863RealEquations.realCoordinates A) f = 0 := by
+  classical
+  obtain ⟨S, hS⟩ := finite_equations alg
+  obtain ⟨Q, hQ⟩ := W863RealEquations.conjugate_zeros (fun p : ↥S => p.val)
+  refine ⟨Finset.univ.image Q, fun A => ?_⟩
+  have complexZero : A ∈ X ↔ ∀ p : ↥S, MvPolynomial.eval (doubled A) p.val = 0 := by
+    rw [hS A]
+    exact ⟨fun h p => h p.val p.property, fun h p hp => h ⟨p,hp⟩⟩
+  refine (complexZero.trans (hQ A)).trans ⟨?_, ?_⟩
+  · intro h f hf
+    obtain ⟨p, _, rfl⟩ := Finset.mem_image.mp hf
+    exact h p
+  · intro h p
+    exact h _ (Finset.mem_image.mpr ⟨p, Finset.mem_univ p, rfl⟩)
 
 end W863MatrixEquations
