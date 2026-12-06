@@ -1,0 +1,9 @@
+# A bipartite graph of prescribed part size with separated attachment vertices
+
+Fix $h\ge2$ and an odd prime $p\ge h$. Put $W=2p^2$. For each $j=0,\ldots,h-1$, take the least nonnegative residue $t_j$ of $j(j-1)$ modulo $p$ and set $s_j=j+2p t_j$. These integers lie in $[0,W)$. In particular $s_0=0$ and $s_1=1$.
+
+All ordered differences $s_i-s_j$, for $i\ne j$, are distinct. An equality gives $i-j=k-l$ by reduction modulo $2p$, since both differences of indices lie strictly between $-p$ and $p$. It then gives $t_i-t_j=t_k-t_l$. Reduce that equality modulo $p$ and cancel the nonzero $i-j$ to obtain $i+j-1=k+l-1$ in the field. Together with the difference this recovers both index residues, since $p$ is odd. All indices lie between zero and $p-1$.
+
+For any integer $m>2W$, take two copies $U,V$ of the cyclic group of order $m$ and join $U_i$ to $V_{i+s_j}$ for every shift. Distinct ordered differences stay distinct modulo $m$, since their absolute values are strictly less than $W$. A four-cycle would give two equal nonzero ordered differences. The graph is bipartite, $h$-regular and has independence number exactly $m$. The zero shift is a perfect matching and one entire part is independent. The zero and one shifts form a single spanning cycle, so deleting any one vertex preserves connectedness.
+
+Two different vertices of $U$ whose circular index separation is at least $W$ have no common neighbor, since every shift difference has magnitude less than $W$. They have graph distance at least four. In particular, for $m>2u+2W+2$ we can reserve $u$ positions starting at index zero and another $u$ starting at index $u+W+1$; every pair in opposite intervals has distance at least four. Inside an interval, distinct positions are at distance at least two. These two groups of attachment positions allow a graph containing adjacent attachment vertices to be joined to the backbone while preserving the classification of its pentagons.
