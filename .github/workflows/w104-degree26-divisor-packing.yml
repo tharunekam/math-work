@@ -1,0 +1,81 @@
+name: W104 degree26 divisor packing transfer
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-degree26-divisor-packing.yml'
+      - 'research/math-fleet/workers/w104/runs/degree26-census/divisor-packing/**'
+concurrency:
+  group: w104-degree26-divisor-packing
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out exact candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/degree26-census/divisor-packing
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - name: Check out pinned Lean project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned toolchain and Mathlib
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/pack-evidence"
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install leanprover/lean4:v4.33.1
+          lake exe cache get >"$GITHUB_WORKSPACE/pack-evidence/cache.log" 2>&1
+      - name: Compile and freshly reimport exact candidate
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/pack-evidence"
+          cd formal
+          cp "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/degree26-census/divisor-packing/PackedTransfer.lean" .
+          cp PackedTransfer.lean "$out/"
+          sha256sum PackedTransfer.lean >"$out/source.sha256"
+          lake env lean --version | tee "$out/lean-version.txt"
+          lake env lean -o PackedTransfer.olean PackedTransfer.lean 2>&1 | tee "$out/compile.log"
+          printf '%s\n' 'import PackedTransfer' '#print axioms MathFleet.W104.DivisorPacking.divisor_degree_le' '#print axioms MathFleet.W104.DivisorPacking.tracePoly_comp' '#print axioms MathFleet.W104.DivisorPacking.packed_degree_bound' >PackedTransferAudit.lean
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean PackedTransferAudit.lean' 2>&1 | tee "$out/reimport.log"
+          cp PackedTransferAudit.lean "$out/"
+          python3 - "$out/reimport.log" <<'PY'
+          import re,sys
+          s=open(sys.argv[1]).read()
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for suffix in ['divisor_degree_le','tracePoly_comp','packed_degree_bound']:
+              name='MathFleet.W104.DivisorPacking.'+suffix
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",s,re.S)
+              if m:
+                  deps={x.strip() for x in m.group(1).split(',') if x.strip()}
+                  assert deps <= allowed,(name,deps)
+              else:
+                  assert "'"+name+"' does not depend on any axioms" in s,name
+          assert 'sorryAx' not in s
+          print('All three exact fresh imports passed the axiom audit')
+          PY
+      - name: Preserve raw evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-degree26-divisor-packing-${{ github.sha }}
+          path: pack-evidence/
+          if-no-files-found: error
