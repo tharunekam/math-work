@@ -43,7 +43,7 @@ private theorem primesE_order (S k a b d : ℕ) :
 independently of the numerical prime mask or the requested cutoff. -/
 theorem primes_order {y : ℕ} (low : 177 ≤ y+1) (high : y ≤ 31110) :
     (primes y).Pairwise (· < ·) := by
-  have prefix : ∀ p ∈ ([2,3,5,7,11,13] : List ℕ), p < 14 := by decide
+  have small_bounds : ∀ p ∈ ([2,3,5,7,11,13] : List ℕ), p < 14 := by decide
   have first := @primesE_spec 128 14 14 177 7 (by decide) (by decide) (by decide)
     (by decide) (by decide)
   have second := @primesE_spec 16384 177 177 (y+1) 14 (by decide) (by decide)
@@ -54,10 +54,10 @@ theorem primes_order {y : ℕ} (low : 177 ≤ y+1) (high : y ≤ 31110) :
   refine ⟨List.pairwise_append.mpr ⟨by decide, primesE_order _ _ _ _ _, ?_⟩,
     primesE_order _ _ _ _ _, ?_⟩
   · intro p hp q hq
-    exact (prefix p hp).trans_le (((first.2 q).mp hq).2.1)
+    exact (small_bounds p hp).trans_le (((first.2 q).mp hq).2.1)
   · intro p hp q hq
     have lo := ((second.2 q).mp hq).2.1
     rcases List.mem_append.mp hp with hp | hp
-    · have h := prefix p hp
+    · have h := small_bounds p hp
       omega
     · exact (((first.2 p).mp hp).2.2).trans_le lo
