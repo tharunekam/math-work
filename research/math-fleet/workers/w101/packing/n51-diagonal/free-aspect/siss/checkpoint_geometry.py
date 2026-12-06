@@ -23,7 +23,7 @@ branch = "research/math-fleet/w101"
 base = "research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/"
 headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json",
            "User-Agent": "w101-geometric-archive", "X-GitHub-Api-Version": "2022-11-28"}
-sent = set()
+sent = {p.name for p in root.glob("*.json")}
 def checkpoint():
     for p in sorted(root.glob("*.json")):
         if p.name in sent or not re.fullmatch(pattern, p.name):
