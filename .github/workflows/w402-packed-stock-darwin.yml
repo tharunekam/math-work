@@ -1,19 +1,23 @@
-name: Run the original W402 stock checker on native Darwin
+name: Check the self-contained W402 reductions and far-distance proof on native Darwin
 on:
   push:
     branches: [research/math-fleet/w402]
     paths:
       - '.github/workflows/w402-packed-stock-darwin.yml'
       - 'research/math-fleet/workers/w402/checker/check_packed_native.sh'
+      - 'research/math-fleet/workers/w402/checker/self-contained-packet.json'
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: w402-self-contained-native-stock
+  cancel-in-progress: true
 jobs:
   stock:
     runs-on: macos-15
     timeout-minutes: 240
     env:
-      CANONICAL: 5b1f05b021c5d1925f03d8b7913fded0fb896cb2
+      CANONICAL: b24e21a4dca74443a5736c4fcb8d93716ef5c5ec
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       HOMEBREW_NO_AUTO_UPDATE: 1
@@ -24,12 +28,6 @@ jobs:
           path: evidence
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w402
-      - name: Read the original signed submission status and preserve accepted archives
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 evidence/research/math-fleet/workers/w402/search/archive_checked_results.py result/original-receipts
-          python3 evidence/research/math-fleet/workers/w402/search/observe_signed_receipts.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
@@ -56,7 +54,7 @@ jobs:
           printf '%s\n' "$GITHUB_SHA" "$CANONICAL" "$FORMAL" "$MATHLIB" > packet/revisions.txt
           test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
-          python3 "$worker/checker/stage_packed.py" "$worker" canonical packet 2>&1 | tee packet/prepare.log
+          python3 "$worker/search/prepare_growth_packet.py" "$worker" canonical packet --registration checker/self-contained-packet.json 2>&1 | tee packet/prepare.log
       - name: Verify the exact Darwin Lean release and install the checker utilities
         run: |
           set -euo pipefail
@@ -77,9 +75,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w402-packed-stock-darwin-${{ github.run_id }}
+          name: w402-self-contained-stock-darwin-${{ github.run_id }}
           path: |
             packet/
             result/
-            replay/receipts
           retention-days: 30
