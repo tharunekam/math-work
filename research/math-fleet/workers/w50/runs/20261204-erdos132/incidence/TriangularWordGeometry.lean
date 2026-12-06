@@ -14,9 +14,10 @@ def reflect (p : Point) : EisensteinTernary.Site := (p.1,-p.2)
 
 private theorem reflect_injective : Function.Injective reflect := by
   intro p q h
-  have fst : p.1=q.1 := congrArg Prod.fst h
-  have snd : -p.2 = -q.2 := congrArg Prod.snd h
-  exact Prod.ext fst (neg_injective snd)
+  have twice (x : Point) : reflect (reflect x) = x := by
+    obtain ⟨a,b⟩ := x
+    simp [reflect]
+  exact (twice p).symm.trans ((congrArg reflect h).trans (twice q))
 
 noncomputable def embed (p : Point) : Plane := EisensteinPlanarFamily.embed (reflect p)
 

@@ -1,4 +1,6 @@
 import ThirteenDegreeMoments
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Tactic.Ring
 
 namespace Erdos132.ThirteenFingerprint
@@ -64,7 +66,10 @@ theorem invariant {v w : ℕ} {σ : Equiv.Perm Vertex} (h : Preserves v w σ) :
       by_cases ab : a=b
       · simp [mark,ab]
       · simp only [mark,if_neg ab,if_neg (σ.injective.ne ab)]
-        rw [h a b i j ab ij]
+        have eq := h a b i j ab ij
+        by_cases same : digit v a b = digit v i j
+        · simp only [if_pos same,if_pos (eq.mp same)]
+        · simp only [if_neg same,if_neg (fun x => same (eq.mpr x))]
     have locals (a : Vertex) :
         degree v (digit v i j) a = degree w (digit w (σ i) (σ j)) (σ a) :=
       Fintype.sum_equiv σ _ _ (one a)

@@ -47,9 +47,12 @@ theorem consecutive {a b c : ℂ} (middle : b≠0) (ends : a≠c)
     intro z
     apply middle
     apply Complex.ext
-    · exact congrArg Complex.re z
+    · have real := congrArg Complex.re z
+      change b.re = 0 at real
+      exact real
     · have imag := congrArg Complex.im z
-      change -b.im=0 at imag
+      change -b.im = 0 at imag
+      change b.im = 0
       linarith
   exact sub_eq_zero.mp ((mul_eq_zero.mp ((mul_eq_zero.mp product).resolve_right nonzero)).resolve_left (sub_ne_zero.mpr ends))
 
@@ -93,8 +96,8 @@ theorem segment (z : ℕ→ℂ) (top : ℕ) (nonzero : ∀ i≤top, z i≠0)
 the elementary form of a returning nth power and no earlier return. -/
 theorem full_period {z : ℕ→ℂ} {n : ℕ} (positive : 0<n) (u : ℂ)
     (z0 : z 0≠0) (form : ∀ i≤n,z i=z 0*u^i) (closed : z n=z 0)
-    (separate : ∀ i, 0<i → i<n → z i≠z 0) :
-    u^n=1 ∧ ∀ i, 0<i → i<n → u^i≠1 := by
+    (separate : ∀ i, 0 < i → i < n → z i≠z 0) :
+    u^n=1 ∧ ∀ i, 0 < i → i < n → u^i≠1 := by
   constructor
   · apply mul_left_cancel₀ z0
     rw [←form n (Nat.le_refl n),closed,mul_one]

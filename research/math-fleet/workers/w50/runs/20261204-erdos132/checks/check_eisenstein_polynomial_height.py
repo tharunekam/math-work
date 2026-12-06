@@ -21,6 +21,7 @@ if __name__ == "__main__":
         "incidence/CongruenceDiameter",
         "incidence/EisensteinTernary",
         "finite/EisensteinInert",
+        "incidence/EisensteinCrossDiameter",
         "incidence/EisensteinPolynomialHeight"
     ]
     sys.exit(checker.main(Path(sys.argv[1]), Path(sys.argv[2])))

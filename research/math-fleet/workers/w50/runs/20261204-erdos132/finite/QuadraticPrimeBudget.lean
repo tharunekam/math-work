@@ -46,7 +46,7 @@ theorem effective_squared_list (c k : ℕ) (positive : 0<c) :
       ∀ p∈P,p.Prime ∧ p%4=3 ∧ ∃ r : ℤ,(p:ℤ) ∣ r^2-(c:ℤ) ∧ ¬(p:ℤ) ∣ r := by
   obtain ⟨P,count,h,primes⟩ := effective_list c k positive
   refine ⟨P,count,?_,primes⟩
-  rw [←prod_pow,Nat.mul_comm 2 (exponent k),pow_mul]
+  rw [prod_pow,Nat.mul_comm 2 (exponent k),pow_mul]
   exact Nat.pow_le_pow_left h 2
 
 end Erdos132.QuadraticPrimeBudget

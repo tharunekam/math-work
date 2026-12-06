@@ -27,19 +27,19 @@ private theorem orbit323 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (12:ℝ)*v 0=(12:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 0=((12:ℕ):ℝ)*v 0
     rfl
-  · change (12:ℝ)*v 1=(9:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 1=((9:ℕ):ℝ)*v 0
     linear_combination (9:ℝ)*h0 + (21:ℝ)*h1 + (6:ℝ)*h2 + (-6:ℝ)*h4 + (-3:ℝ)*h5
-  · change (12:ℝ)*v 2=(3:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 2=((3:ℕ):ℝ)*v 0
     linear_combination (3:ℝ)*h0 + (3:ℝ)*h1 + (6:ℝ)*h2 + (-3:ℝ)*h5
-  · change (12:ℝ)*v 3=(4:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 3=((4:ℕ):ℝ)*v 0
     linear_combination (4:ℝ)*h0
-  · change (12:ℝ)*v 4=(1:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 4=((1:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h0 + (-3:ℝ)*h1 + (6:ℝ)*h2 + (3:ℝ)*h5
-  · change (12:ℝ)*v 5=(7:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 5=((7:ℕ):ℝ)*v 0
     linear_combination (7:ℝ)*h0 + (15:ℝ)*h1 + (6:ℝ)*h2 + (-3:ℝ)*h5
-  · change (12:ℝ)*v 6=(13:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 6=((13:ℕ):ℝ)*v 0
     linear_combination (13:ℝ)*h0 + (33:ℝ)*h1 + (6:ℝ)*h2 + (-12:ℝ)*h3 + (-9:ℝ)*h5
 
 private theorem orbit324 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
@@ -62,19 +62,19 @@ private theorem orbit324 (f : Vertex ↪ Plane) (v : ℕ → ℝ)
   intro i
   change Fin 7 at i
   fin_cases i
-  · change (12:ℝ)*v 0=(12:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 0=((12:ℕ):ℝ)*v 0
     rfl
-  · change (12:ℝ)*v 1=(3:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 1=((3:ℕ):ℝ)*v 0
     linear_combination (3:ℝ)*h0 + (3:ℝ)*h3
-  · change (12:ℝ)*v 2=(9:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 2=((9:ℕ):ℝ)*v 0
     linear_combination (-3:ℝ)*h0 + (9:ℝ)*h3
-  · change (12:ℝ)*v 3=(1:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 3=((1:ℕ):ℝ)*v 0
     linear_combination (1:ℝ)*h0 + (4:ℝ)*h1 + (1:ℝ)*h3
-  · change (12:ℝ)*v 4=(7:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 4=((7:ℕ):ℝ)*v 0
     linear_combination (7:ℝ)*h0 + (4:ℝ)*h1 + (-12:ℝ)*h2 + (7:ℝ)*h3 + (12:ℝ)*h4
-  · change (12:ℝ)*v 5=(4:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 5=((4:ℕ):ℝ)*v 0
     linear_combination (4:ℝ)*h0 + (4:ℝ)*h1 + (-12:ℝ)*h2 + (4:ℝ)*h3
-  · change (12:ℝ)*v 6=(13:ℝ)*v 0
+  · change ((12:ℕ):ℝ)*v 6=((13:ℕ):ℝ)*v 0
     linear_combination (13:ℝ)*h0 + (4:ℝ)*h1 + (-24:ℝ)*h2 + (13:ℝ)*h3 + (24:ℝ)*h4 + (12:ℝ)*h5
 
 def profiles : List (ℕ × List ℕ) := [
