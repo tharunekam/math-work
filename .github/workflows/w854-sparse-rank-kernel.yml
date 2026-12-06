@@ -1,4 +1,4 @@
-name: Verify sieve propagation between sparse strict prime ranks
+name: Verify sixteen concrete sparse prime-rank results and their sieve propagation lemmas
 on:
   push:
     branches: [research/math-fleet/w854]
@@ -8,17 +8,20 @@ permissions:
 jobs:
   proof:
     runs-on: ubuntu-22.04
-    timeout-minutes: 44
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: work
-          ref: dd151ae3f57350a2f741dc495fe69cbddf6e4dd4
+          ref: ff8edbe22115ca60e4e26aed6d85a58b3748c1bd
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w854/rank/compact/CompactDonor.lean
             /research/math-fleet/workers/w854/rank/sparse/PrimeRankInterval.lean
+            /research/math-fleet/workers/w854/rank/sparse/RelativeWindows.lean
+            /research/math-fleet/workers/w854/rank/sparse/SparseWindowCore.lean
+            /research/math-fleet/workers/w854/rank/sparse/SparseWindowPilot.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -38,10 +41,10 @@ jobs:
           set -euo pipefail
           top="$PWD"
           mkdir results
-          test "$(git -C work rev-parse HEAD)" = dd151ae3f57350a2f741dc495fe69cbddf6e4dd4
+          test "$(git -C work rev-parse HEAD)" = ff8edbe22115ca60e4e26aed6d85a58b3748c1bd
           test "$(git -C up rev-parse HEAD)" = bf2b082acf718a496e3a802d73eb02451dc88f84
           test "$(jq -r '.meta.upstreamCommit' up/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          printf '%s\n' dd151ae3f57350a2f741dc495fe69cbddf6e4dd4 bf2b082acf718a496e3a802d73eb02451dc88f84 9097e2f90e66d2f6244209cb1c07f7120d17ec53 > results/revisions.txt
+          printf '%s\n' ff8edbe22115ca60e4e26aed6d85a58b3748c1bd bf2b082acf718a496e3a802d73eb02451dc88f84 9097e2f90e66d2f6244209cb1c07f7120d17ec53 > results/revisions.txt
           sha256sum work/research/math-fleet/workers/w854/rank/compact/CompactDonor.lean work/research/math-fleet/workers/w854/rank/sparse/PrimeRankInterval.lean > results/sources.sha256
           archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
           curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
@@ -57,22 +60,50 @@ jobs:
           mkdir "$mods"
           cp "$top/work/research/math-fleet/workers/w854/rank/compact/CompactDonor.lean" "$mods/"
           cp "$top/work/research/math-fleet/workers/w854/rank/sparse/PrimeRankInterval.lean" "$mods/"
+          cp "$top/work/research/math-fleet/workers/w854/rank/sparse/RelativeWindows.lean" "$mods/"
+          cp "$top/work/research/math-fleet/workers/w854/rank/sparse/SparseWindowCore.lean" "$mods/"
+          cp "$top/work/research/math-fleet/workers/w854/rank/sparse/SparseWindowPilot.lean" "$mods/"
+          sha256sum "$mods"/*.lean >> ../results/sources.sha256
           export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
-          for name in CompactDonor PrimeRankInterval; do
+          for name in CompactDonor PrimeRankInterval RelativeWindows SparseWindowCore SparseWindowPilot; do
             printf 'lean -j1 -DwarningAsError=true --root=%s -o %s/%s.olean %s/%s.lean\n' "$mods" "$mods" "$name" "$mods" "$name" >> ../results/commands.txt
             lean -j1 -DwarningAsError=true --root="$mods" -o "$mods/$name.olean" "$mods/$name.lean" 2>&1 | tee "../results/$name.stdout"
             printf '%s 0\n' "$name" >> ../results/exits.txt
           done
           cat > "$mods/Audit.lean" <<'LEAN'
-          import PrimeRankInterval
+          import SparseWindowPilot
           #print axioms W854.SparseRanks.interval_le_sieve
           #print axioms W854.SparseRanks.lower_from_anchor
+          #print axioms W854.SparseRanks.lower_from_difference
+          #print axioms W854.SparseRanks.lower_from_relative
+          #print axioms W854.SparseRanks.relative_rows
+          #print axioms W854.SparseWindows.smallPrimes_spec
+          #print axioms W854.SparseWindows.primeCut
+          #print axioms W854.SparseWindows.prefix_correct
+          #print axioms W854.SparseWindows.segment
+          #print axioms W854.SparseWindows.bootstrap
+          #print axioms W854.SparseWindowPilot.prime_1173174
+          #print axioms W854.SparseWindowPilot.prime_1608331
+          #print axioms W854.SparseWindowPilot.prime_1742022
+          #print axioms W854.SparseWindowPilot.endpoint_increment
+          #print axioms W854.SparseWindowPilot.lower_94085050
+          #print axioms W854.SparseWindowPilot.lower_94085067
+          #print axioms W854.SparseWindowPilot.lower_94085101
+          #print axioms W854.SparseWindowPilot.lower_94085152
+          #print axioms W854.SparseWindowPilot.lower_94085220
+          #print axioms W854.SparseWindowPilot.lower_94085271
+          #print axioms W854.SparseWindowPilot.lower_94085288
+          #print axioms W854.SparseWindowPilot.lower_94085305
+          #print axioms W854.SparseWindowPilot.lower_94085339
+          #print axioms W854.SparseWindowPilot.lower_94085390
+          #print axioms W854.SparseWindowPilot.lower_94085407
+          #print axioms W854.SparseWindowPilot.lower_94085424
           LEAN
           lean --root="$mods" "$mods/Audit.lean" | tee ../results/axioms.txt
           python3 - <<'PY'
           import pathlib, re
           text = pathlib.Path("../results/axioms.txt").read_text()
-          expected = {"W854.SparseRanks.interval_le_sieve", "W854.SparseRanks.lower_from_anchor"}
+          expected = set(["W854.SparseRanks.interval_le_sieve","W854.SparseRanks.lower_from_anchor","W854.SparseRanks.lower_from_difference","W854.SparseRanks.lower_from_relative","W854.SparseRanks.relative_rows","W854.SparseWindows.smallPrimes_spec","W854.SparseWindows.primeCut","W854.SparseWindows.prefix_correct","W854.SparseWindows.segment","W854.SparseWindows.bootstrap","W854.SparseWindowPilot.prime_1173174","W854.SparseWindowPilot.prime_1608331","W854.SparseWindowPilot.prime_1742022","W854.SparseWindowPilot.endpoint_increment","W854.SparseWindowPilot.lower_94085050","W854.SparseWindowPilot.lower_94085067","W854.SparseWindowPilot.lower_94085101","W854.SparseWindowPilot.lower_94085152","W854.SparseWindowPilot.lower_94085220","W854.SparseWindowPilot.lower_94085271","W854.SparseWindowPilot.lower_94085288","W854.SparseWindowPilot.lower_94085305","W854.SparseWindowPilot.lower_94085339","W854.SparseWindowPilot.lower_94085390","W854.SparseWindowPilot.lower_94085407","W854.SparseWindowPilot.lower_94085424"])
           matches = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", text)
           assert set(n for n, _ in matches) == expected, text
           assert all(set(x.strip() for x in ax.split(",")) <= {"propext","Classical.choice","Quot.sound"} for _, ax in matches), text
