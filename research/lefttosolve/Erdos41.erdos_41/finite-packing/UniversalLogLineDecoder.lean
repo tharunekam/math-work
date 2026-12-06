@@ -33,7 +33,7 @@ def decoded : Poly :=
         (add (mul (geometric 54) (compose parameter weight3))
           (mul (mul (geometric 14) (geometric 14)) (compose parameter weight4)))))
 
-/-- The five integer polynomials reconstruct X in Z[X]. -/
+/- The five integer polynomials reconstruct X in Z[X]. -/
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 theorem decoder_identity : normalize decoded = [0,1] := by decide +kernel
