@@ -48,16 +48,29 @@ def main():
     # A rolling Linux repair already owns the pinned toolchain. Keep its official
     # one-file verdict inside the same uploaded artifact as the module reports.
     stock = None
+    stage = args.source / "receipts" / "fork-stage.json"
+    fork = json.loads(stage.read_bytes()) if stage.is_file() else None
+    marker = args.result.parent / ("accepted-fork-" + fork["head"] + ".json") if fork else None
+    warm_repair = args.result.name.startswith("repair-") and not args.registered_only
+    clean_fork = bool(fork and (args.registered_only or warm_repair)
+                      and not marker.exists()
+                      and not (args.source / "receipts" / "clean-fork-accepted.json").exists())
     if (os.environ.get("GITHUB_REPOSITORY") == "tharunekam/math-work"
             and os.environ.get("GITHUB_ACTIONS") == "true" and platform.system() == "Linux"
-            and args.result.name.startswith("repair-") and not args.registered_only):
+            and (clean_fork or (warm_repair and not fork))):
         stock_dir = args.result / "stock"
         stock_script = args.source / "verification" / "warm_stock.py"
-        status = subprocess.run([sys.executable, "-I", str(stock_script), str(args.source),
-                                 str(Path.cwd()), args.revision, str(stock_dir)]).returncode
+        command_line = [sys.executable, "-I", str(stock_script), str(args.source),
+                        str(Path.cwd()), args.revision, str(stock_dir)]
+        if clean_fork:
+            command_line.extend(["--fork-stage", str(stage)])
+        status = subprocess.run(command_line).returncode
         record = stock_dir / "stock-receipt.json"
         stock = (json.loads(record.read_bytes()) if status == 0 and record.is_file()
                  else {"status": "infrastructure_error", "script_exit": status})
+        if (clean_fork and stock.get("submission_commit") == fork["head"]
+                and stock.get("exit_code") == 0 and stock.get("verdict", {}).get("verdict") == "accepted"):
+            marker.write_text(json.dumps({"worker": args.revision, "receipt": str(record)}), encoding="utf-8")
         partial = {"commit": args.revision, "scope": "all_partial", "passed": False,
                    "files": {}, "stock_check": stock}
         (args.result / "helper-receipt.json").write_text(
