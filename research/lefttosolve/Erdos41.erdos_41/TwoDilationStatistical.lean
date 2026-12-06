@@ -8,7 +8,7 @@ namespace Erdos41.TwoDilationStatistical
 open Set Filter CubicLimitBins CubicDilationObstruction CubicSlowVariation TwoDilationFrequency
 open scoped Topology
 
-private theorem count_mono (A : Set ℕ) {u v : ℕ} (le : u≤v) : count A u≤count A v := by
+theorem count_mono (A : Set ℕ) {u v : ℕ} (le : u≤v) : count A u≤count A v := by
   apply Finset.card_le_card
   intro x hx
   obtain ⟨a,b,c⟩ := member_prefix.mp hx

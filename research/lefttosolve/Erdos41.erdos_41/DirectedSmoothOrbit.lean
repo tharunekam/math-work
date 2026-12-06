@@ -59,7 +59,7 @@ theorem endpoints (P : ℕ) (pp : 0<P) :
       intro q hq
       obtain ⟨ix,jy⟩ := corner q hq
       apply (dense_iff A (2*P) _ (vpos _ _)).mpr
-      rw [Nat.cast_mul,Nat.cast_ofNat]
+      push_cast
       exact inherit _ _ start (reverse_path F n δ δp.le small 0 0 _ _
         (Nat.zero_le _) (Nat.zero_le _) ix jy)
     have bound := (all A B3 v M vp limit corners).2
@@ -73,7 +73,7 @@ theorem endpoints (P : ℕ) (pp : 0<P) :
       intro q hq
       obtain ⟨ix,jy⟩ := corner q hq
       apply (dense_iff A (2*P) _ (vpos _ _)).mpr
-      rw [Nat.cast_mul,Nat.cast_ofNat]
+      push_cast
       exact inherit _ _ finish (path F n δ δp.le small _ _ n n ix jy (Nat.le_refl _) (Nat.le_refl _))
     have bound := (all A B3 v M vp limit corners).1
     exact (not_le_of_gt escape) (bound.trans (small_rise F n δ δp.le small))

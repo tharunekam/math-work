@@ -19,7 +19,7 @@ noncomputable def activeBases (A : Set ℕ) (t a b : ℕ) : Finset ℕ := by
   classical
   exact (Finset.Icc a b).filter (Active A t)
 
-private theorem multiple_count (X Y : Finset ℕ) (K : ℕ)
+theorem multiple_count (X Y : Finset ℕ) (K : ℕ)
     (hit : ∀v∈X,∃m : ℕ,0<m ∧ m≤K ∧ m*v∈Y) : X.card≤K*Y.card := by
   classical
   let m (v : ℕ) := if h : v∈X then (hit v h).choose else 0
