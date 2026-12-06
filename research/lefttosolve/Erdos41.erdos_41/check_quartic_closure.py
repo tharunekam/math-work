@@ -13,7 +13,7 @@ from depth16_global_optimize import push_file
 from depth15_hosted import PROBLEM, RECEIPTS
 
 TARGETS = ('EndpointTripleMomentNumerics', 'PairKernelSeries', 'UnitCubicSeparation',
-           'FiniteUnitCubicHorizon')
+           'FiniteUnitCubicHorizon', 'QuarterCubicPrice', 'RmsCubicPrice')
 IMPORT = re.compile(r'^\s*(?:(?:public|meta)\s+)*import\s+([A-Za-z0-9_.]+)', re.M)
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
@@ -34,7 +34,7 @@ def dependencies():
         if source is None:
             raise FileNotFoundError(f'missing local module {module}')
         names = [name for name in IMPORT.findall(source.read_text())
-                 if name != 'Init' and not name.startswith('Init.')]
+                 if name.split('.')[0] not in {'Init', 'Lean', 'Std'}]
         for name in names:
             add(name)
         visiting.remove(module)
