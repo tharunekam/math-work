@@ -9,9 +9,6 @@ function makeSparseSubmission(input, packet) {
   modules.CompactBands=modules.CompactBands.split('\ntheorem step {')[0]+'\nend ForwardRanks854\n';
   modules.WideRanks=modules.WideRanks.split('\nnamespace ForwardRanks854.Table')[0];
   modules.FixedAbsoluteAnchors=modules.FixedAbsoluteAnchors.split('\ndef anchors :')[0]+'\nend W854.FixedAnchors\n';
-  for(const name of ['FixedRoughAnchors','FixedAbsoluteAnchors','IndexedTable']) {
-    modules[name]='set_option maxRecDepth 100000\nset_option maxHeartbeats 6000000\n'+modules[name].replace(/^set_option (maxRecDepth 100000|maxHeartbeats 6000000) in\n/gm,'');
-  }
   const bridge=modules.W854MeisselBridge;
   const head=bridge.slice(0,bridge.indexOf('def advance ('));
   const sums=bridge.slice(bridge.indexOf('private def contribution ('),bridge.indexOf('private theorem right_from_blocks'));
@@ -47,6 +44,39 @@ function makeSparseSubmission(input, packet) {
      .replace(/early \(x := (\d+)\) \(c := (\d+)\) \(by decide\) \(by decide\)/g,'early $1 $2')
      .replace(/(w\d+) \(q := (\d+)\) \(l := (\d+)\) \(by decide\) \(by decide\)/g,'$1 $2 $3');
   modules.SparseAllTrajectories=simplifyRows(t);
+  const isolated = 'set_option maxRecDepth 100000 in\nset_option maxHeartbeats 6000000 in\n';
+  const deep = 'set_option maxRecDepth 250000 in\nset_option maxHeartbeats 0 in\n';
+  const clearGlobal = src => src.replace(/^set_option (?:maxRecDepth 250000|maxHeartbeats 0)\n/gm,'');
+  modules.SparseAllWindows=clearGlobal(modules.SparseAllWindows)
+    .replace('theorem readRow',`private theorem seal {origin start : ℕ} (len initial : ℕ) (rows : List (ℕ × ℕ))
+    (prev : Fc 8192 start = Fc 8192 origin + initial)
+    (ok : checkRows (segTab start len smallPrimes) len initial rows = true := by decide +kernel)
+    (cap : len ≤ 524286 := by decide) : Valid origin start rows :=
+  segment rows cap prev ok
+
+theorem readRow`)
+    .replace(/theorem c(?=\d+ : Valid)/g,isolated+'theorem c')
+    .replace(/segment \(S := (\d+)\) \(initial := (\d+)\) (r\d+) \(by decide\) ([^\n]+) \(by decide \+kernel\)/g,(_,len,initial,rows,prev)=>`seal ${len} ${initial} ${rows} ${prev}`);
+  const relative = `private theorem fromUpper {b rank origin ending : ℕ}
+    (anchor : Nat.primeCounting b = rank)
+    (right : Fc 8192 ((b+1)/2) = Fc 8192 origin + ending)
+    (q left : ℕ) (h : Fc 8192 (q/2) = Fc 8192 origin + left)
+    (cut : 8192 ≤ q := by decide) (order : q ≤ b+1 := by decide) :
+    rank - (ending-left) ≤ Nat.primeCounting' q :=
+  lower_from_relative (k := 8192) (a := q) (b := b+1) (start := Fc 8192 origin)
+    (by decide) cut order anchor.ge h right
+
+`;
+  const trajectory=clearGlobal(modules.SparseAllTrajectories);
+  const begin=trajectory.indexOf('private theorem w1 '), finish=trajectory.indexOf('private def values16');
+  if(begin<0 || finish<begin)throw Error('Missing window transfer declarations');
+  const declarations=trajectory.slice(begin,finish);
+  const transfers=[];
+  const windows=[...declarations.matchAll(/private theorem (w\d+) [\s\S]*? (rank\d+)\.ge h (\(readRow c\d+ \d+\))/g)];
+  if(windows.length!==83)throw Error('Relative window count: '+windows.length);
+  for(const [,name,anchor,row] of windows)transfers.push(`private abbrev ${name} := fromUpper ${anchor} ${row}`);
+  modules.SparseAllTrajectories=(trajectory.slice(0,begin)+relative+transfers.join('\n')+'\n\n'+trajectory.slice(finish))
+    .replace(/^(private (?:def values|theorem counts)|theorem slope)(?=\d+)/gm,deep+'$1');
   const imports=new Set(['OMAReductions.R_OeisA247824_conjecture_2_R2_H2_R1','Mathlib']);
   const sections=order.map(n=>{
     const body=modules[n].replace(/^import (\S+)\n/gm,(_,i)=>{if(!Object.hasOwn(modules,i))imports.add(i);return ''}).replace(/^#print axioms .*\n?/gm,'').trim();
