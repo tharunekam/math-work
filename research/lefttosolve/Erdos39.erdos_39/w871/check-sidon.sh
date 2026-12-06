@@ -13,7 +13,7 @@ git -C .lake/packages/mathlib rev-parse HEAD
 lean --version
 export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
 failed=0
-modules=(DifferenceAvoidance SeparatedUnion GreedyExtension WindowPacking PrimeBlocks RulerBlocks SeedBlocks BandNumbers Finite113 RankTransfer)
+modules=(DifferenceAvoidance SeparatedUnion GreedyExtension WindowPacking PrimeBlocks HalfPrimeBlocks RulerBlocks SeedBlocks BandNumbers Finite113 RankTransfer FiniteCodec CodedFinite113 CodecLowerBound)
 for module in "${modules[@]}"; do
   cp "$src/$module.lean" "$module.lean"
   sha256sum "$module.lean" >> "$receipts/sources.sha256"
@@ -37,12 +37,20 @@ import GreedyExtension
 import WindowPacking
 import Finite113
 import RankTransfer
+import CodedFinite113
+import CodecLowerBound
+import HalfPrimeBlocks
 #print axioms Erdos39.avoid_finite_differences
 #print axioms Erdos39.isSidon_separated_union
 #print axioms Erdos39.greedy_extension_card
 #print axioms SidonWindow.eightImpossible
 #print axioms Erdos39.Finite113.finite_polynomial_envelope
 #print axioms Erdos39.RankTransfer.transfer_of_countThrough
+#print axioms Erdos39.FiniteCodec.decode_signed
+#print axioms Erdos39.CodedFinite113.witness_isSidon
+#print axioms Erdos39.CodedFinite113.witness_scale_count
+#print axioms Erdos39.CodecLowerBound.integer_envelope_lower_bound
+#print axioms SidonHalfPrimeBlocks.positiveDifference
 LEAN
 echo 'lean -DwarningAsError=true W871Axioms.lean'
 lean -DwarningAsError=true W871Axioms.lean | tee "$receipts/axioms.txt"
@@ -57,6 +65,9 @@ targets = (
     "Erdos39.greedy_extension_card", "SidonWindow.eightImpossible",
     "Erdos39.Finite113.finite_polynomial_envelope",
     "Erdos39.RankTransfer.transfer_of_countThrough",
+    "Erdos39.FiniteCodec.decode_signed", "Erdos39.CodedFinite113.witness_isSidon",
+    "Erdos39.CodedFinite113.witness_scale_count",
+    "Erdos39.CodecLowerBound.integer_envelope_lower_bound", "SidonHalfPrimeBlocks.positiveDifference",
 )
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 for target in targets:

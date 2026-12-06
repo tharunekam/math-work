@@ -41,6 +41,8 @@ jobs:
           src=research/research/lefttosolve/Erdos39.erdos_39/w871
           python3 "$src/review_bands.py" > receipts/band-review.json
           cmp "$src/band-review.json" receipts/band-review.json
+          python3 "$src/cyclic_horizon.py" --json > receipts/cyclic-120.json
+          python3 "$src/codec_lower_bound.py" > receipts/codec-count.txt
       - name: Install the pinned toolchain and obtain Mathlib objects
         shell: bash
         run: |

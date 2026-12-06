@@ -30,3 +30,18 @@ The bounded code maps the 114 explicit blocks into a single Sidon set. It contai
 A single code for unbounded inputs has a scale expansion of $j^{1+o(1)}$. Applied to blocks meeting the fixed polynomial envelope at every scale, it gives an infinite Sidon set with at least $\sqrt N/(\log N)^{5/2+o(1)}$ marks through $N$. The all-scale block premise remains open. The arbitrary-envelope parent is equivalent on paper to the original conjecture. [Code and bounds](polynomial-code.md) · [Both implications](block-equivalence.md)
 
 For a nested family of input spaces over one finite base field, infinitely many quadratic product spans have dimension at least $3n/2$ when the input dimension is $n$. This restricts the density attainable by reserving full independent coordinate boxes for the input and its square. [Finite-field analysis](quadratic-field-blocks.md)
+
+
+The formal statements in `CodedFinite113.lean` give a single positive Sidon witness and a lower bound on its number of points in each of the 114 scaled intervals. For natural-number arithmetic this witness translates the centered code used in the finite endpoint calculation by 113. The cardinalities are identical. Kernel replay is pending.
+
+For any uniform encoder on positive inputs below $2^L$, the pair consisting of the uncoded sum and the smaller dyadic label has exactly $L(2^L-1)$ possible values. In particular an integer, nondecreasing expansion envelope obeys $h(L-1)\ge L$ for $L\ge 2$. Together with the global construction, this pins down its optimal polynomial exponent. [Exact count and hypotheses](codec-lower-bound.md)
+
+## Residue-restricted finite rulers
+
+Using one prime ruler and restricting each block to indices whose quadratic residues fall in a common half gives the prescribed compatible blocks through scale 115. This extends the explicit 114-scale construction as an existence result. The count certificate is independent of a Lean kernel run. [Half-residue construction](half-ruler.md)
+
+Restricting residues to thirds gives compatible blocks through scale 116. A parity split in the later blocks and a direct spacing estimate for earlier ranks gives them through scale 118. [Residue thirds](third-ruler.md) · [Parity construction](parity-horizon.md)
+
+## Cyclic construction through scale 119
+
+A cyclic Sidon ruler and an independent-set estimate extend the existence certificate to 120 scales. The blocks contain 198,303,818,030,881 marks in total. A bounded label code combines them into one finite Sidon set of that size. This proof chooses suitable cyclic intervals by averaging. The companion Python replay verifies all 48 window inequalities and primality. Its smallest margin is 410,456 marks at scale 72. The Lean finite-assembly statements in this branch cover scales through 113. [Construction and certificate](cyclic-horizon.md)

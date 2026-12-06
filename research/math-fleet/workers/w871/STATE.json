@@ -15,7 +15,7 @@
   },
   "uniform_partial": "The generic rank-transfer theorem constructs an infinite family from any positive increasing Sidon sequence whose cumulative counts cover the quotas. The mathematical corollary applies the published Cilleruelo exponent sqrt(2) - 1. Its source theorem and asymptotic specialization have not been formalized here.",
   "lean_verification": "Hosted checks pending. Root proof is open.",
-  "next": "Verify the finite theorem and rank-transfer theorem. The registered density approaches exponent 1/2; closing this gap at every scale remains open.",
+  "next": "Obtain the pinned Lean receipts; develop compatible blocks at arbitrarily large scales. The 120-scale cyclic certificate is finite.",
   "finite_lean_declaration": "Erdos39.Finite113.finite_polynomial_envelope",
   "finite_lean_source": "Finite113.lean",
   "verification_command": "cd formal && lake env bash \"$GITHUB_WORKSPACE/research/research/lefttosolve/Erdos39.erdos_39/w871/check-sidon.sh\"",
@@ -33,7 +33,9 @@
     "cardinality": 27506351319845,
     "maximum": 4683451957576667716005519575971422135,
     "certificate": "coded-horizon.md",
-    "numeric_replay": "coded_horizon.py"
+    "numeric_replay": "coded_horizon.py",
+    "lean_source": "CodedFinite113.lean",
+    "lean_convention": "Natural-number witness translates the centered code by 113. Kernel replay pending."
   },
   "global_code": {
     "scale_expansion": "j^(1+o(1))",
@@ -41,5 +43,20 @@
     "conditional_density": "sqrt(N)/(log N)^(5/2+o(1)) when the fixed polynomial block hypothesis holds at every scale",
     "kernel_verification": "not formalized"
   },
-  "pinned_check": "https://github.com/tharunekam/math-work/actions/runs/47712070291"
+  "pinned_check": "https://github.com/tharunekam/math-work/actions/runs/47712070291",
+  "finite_existence": {
+    "last_index": 119,
+    "block_count": 120,
+    "last_block_size": 55681894275207,
+    "total_marks": 198303818030881,
+    "paper": "cyclic-horizon.md",
+    "replay": "cyclic_horizon.py --json",
+    "verified": "Exact integer replay, smallest slack 410456; full construction proved on paper; no kernel verdict."
+  },
+  "finite_coded_existence": {
+    "cardinality": 198303818030881,
+    "last_scale": 119,
+    "multiplier": 475,
+    "basis": "Finite cyclic existence argument and bounded decoder; theorem does not assert an infinite Sidon set."
+  }
 }
