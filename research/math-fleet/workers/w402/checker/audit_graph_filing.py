@@ -119,7 +119,8 @@ def main(spec, directory):
             raise ValueError("the proposed PR differs from the six accepted original files")
         query = urllib.parse.urlencode({"state":"all","base":"main","head":"tharunekam:"+batch["branch"],"per_page":100})
         previous = api(upstream,"pulls?"+query)[1]
-        unsigned_query = urllib.parse.urlencode({"view":"earliest","paths":",".join(batch["files"])})
+        # The PR endpoint requires by=. Its canonical no-author sentinel matches no GitHub login.
+        unsigned_query = urllib.parse.urlencode({"view":"earliest","paths":",".join(batch["files"]),"by":"no-author-"})
         unsigned = request("https://www.lefttosolve.com/api/pending?"+unsigned_query)[1]
         if not isinstance(unsigned.get("earliest"),dict):
             raise ValueError("invalid unfiltered PR filing-order response")
