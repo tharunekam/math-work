@@ -63,7 +63,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -1034,4 +1034,135 @@ jobs:
         with:
           name: w406-joined-conditional-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
+          if-no-files-found: warn
+
+  priority_zero_windows:
+    if: contains(github.event.head_commit.message, '[priority-kernel]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: windows-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+      actions: write
+    env:
+      SOURCE_COMMIT: 3017655a31ba18052e4e68d38e5fd7b7d788c149
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve immutable source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+          path: work
+          sparse-checkout: |
+            research/math-fleet/workers/w406/positive/integration
+            research/math-fleet/workers/w406/zero
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+      - name: Preserve started work and retire exact queued predecessors
+        id: guard
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"}
+          predecessors = [(47595505687, "a6a2cd4ae9f0b7b51d44017bd4270cf3edb344aa", True),
+                          (47594419346, "b98912bb0d3f1f9afe89589f5ac1aff7f1af1f93", False)]
+          run = True
+          records = []
+          def send(url, method="GET"):
+              with urllib.request.urlopen(urllib.request.Request(url, headers=headers, method=method), timeout=30) as result:
+                  data = result.read()
+                  return json.loads(data) if data else {}
+          for number, head, complete_scope in predecessors:
+              route = f"https://api.github.com/repos/tharunekam/math-work/actions/runs/{number}"
+              old = send(route)
+              assert old["head_sha"] == head and old["head_branch"] == "research/math-fleet/w406"
+              record = {"run": number, "head": head, "status": old["status"], "conclusion": old["conclusion"]}
+              records.append(record)
+              if old["status"] == "queued":
+                  try:
+                      send(route + "/cancel", "POST")
+                      record["queued_cancellation"] = True
+                  except Exception as error:
+                      old = send(route)
+                      record["cancellation_error"] = str(error)
+                      if complete_scope and old["status"] not in ("queued", "completed"):
+                          run = False
+              elif complete_scope and (old["status"] != "completed" or old["conclusion"] == "success"):
+                  run = False
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("run=" + ("true" if run else "false") + "\n")
+          print(json.dumps(records))
+          PY
+      - name: Reproduce the original 677-state root, checker and transport
+        if: steps.guard.outputs.run == 'true'
+        run: |
+          $ErrorActionPreference = "Stop"
+          $native = Join-Path $env:RUNNER_TEMP "w406-priority-zero-native"
+          $results = Join-Path $env:RUNNER_TEMP "w406-priority-zero-results"
+          New-Item -ItemType Directory -Force $results | Out-Null
+          git -C work rev-parse HEAD | Set-Content -Encoding utf8 "$results/source-commit"
+          $worker = "work/research/math-fleet/workers/w406"
+          python "$worker/positive/integration/make_zero_transport.py" work $native --pilot
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node "$worker/zero/frontier/render_reflected.cjs" work $native 4922 128 8 | Set-Content -Encoding utf8 "$results/trees.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify and unpack the exact native Windows release
+        if: steps.guard.outputs.run == 'true'
+        run: |
+          $ErrorActionPreference = "Stop"
+          $archive = Join-Path $env:RUNNER_TEMP "w406-lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --output $archive https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($digest -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Wrong native archive" }
+          $folder = Join-Path $env:RUNNER_TEMP "w406-lean-windows"
+          New-Item -ItemType Directory -Force $folder | Out-Null
+          tar.exe -xf $archive -C $folder
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $compilers = @(Get-ChildItem -Path $folder -Filter lean.exe -File -Recurse)
+          if ($compilers.Count -ne 1) { throw "Ambiguous Lean compiler" }
+          "W406_LEAN_EXE=$($compilers[0].FullName)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          Remove-Item $archive
+      - name: Kernel-check the six modules and four explicit axiom reports
+        if: steps.guard.outputs.run == 'true'
+        run: |
+          $native = Join-Path $env:RUNNER_TEMP "w406-priority-zero-native"
+          $results = Join-Path $env:RUNNER_TEMP "w406-priority-zero-results"
+          python work/research/math-fleet/workers/w406/positive/integration/check_priority_zero.py $native $results $env:W406_LEAN_EXE "$results/trees.json"
+          $verdict = $LASTEXITCODE
+          tar.exe -C $native -czf "$results/verified-modules.tar.gz" MathFleet
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          exit $verdict
+      - name: Preserve the exact native receipt
+        if: always() && steps.guard.outputs.run == 'true'
+        working-directory: work
+        shell: bash
+        run: |
+          set -euo pipefail
+          receipt="$(cygpath -u "$RUNNER_TEMP")/w406-priority-zero-results/receipt.json"
+          test -f "$receipt" || exit 0
+          dest="research/math-fleet/workers/w406/positive/integration/receipts/priority-zero-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.json"
+          git config user.name 'math-fleet Lean priority check'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w406
+            git checkout --quiet --detach FETCH_HEAD
+            if test -f "$dest"; then cmp "$receipt" "$dest"; exit 0; fi
+            mkdir -p "$(dirname "$dest")"
+            cp "$receipt" "$dest"
+            git add -- "$dest"
+            git commit -m "Erdos1052 preserve native boundary 4922 and original transport verdict $GITHUB_RUN_ID"
+            if git push origin HEAD:refs/heads/research/math-fleet/w406; then exit 0; fi
+          done
+          exit 1
+      - if: always() && steps.guard.outputs.run == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-priority-zero-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w406-priority-zero-results/
           if-no-files-found: warn
