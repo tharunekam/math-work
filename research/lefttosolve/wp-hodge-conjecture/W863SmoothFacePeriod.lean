@@ -31,10 +31,10 @@ theorem convex_domain (j : ℕ) : Convex ℝ (Δᵃ j) := by
 
 /-- Once the simplex is smooth, any globally defined agreeing parametrization
 has the same values and derivatives almost everywhere on the integration domain. -/
-theorem eval_extension {n j : ℕ} (ω : AmbientForm (HSpace n) j)
+theorem eval_extension {n j : ℕ} (form : AmbientForm (HSpace n) j)
     (s : Simplex j (HSpace n)) (hs : IsSmoothSimplex s) (g : Param j → HSpace n)
     (agrees : ∀ t, g (affine t) = s t) :
-    simplexPeriod ω s = ∫ u in Δᵃ j, ω (g u) (fun i => fderiv ℝ g u (axis i)) := by
+    simplexPeriod form s = ∫ u in Δᵃ j, form (g u) (fun i => fderiv ℝ g u (axis i)) := by
   unfold simplexPeriod
   have ae : interior (Δᵃ j) =ᵐ[volume] Δᵃ j :=
     interior_ae_eq_of_null_frontier ((convex_domain j).addHaar_frontier volume)
@@ -60,14 +60,14 @@ theorem smooth_face {j : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace �
 
 /-- Evaluate a face with the derivative of the original extension on the
 increasing tuple of tangent axes of that face. -/
-theorem eval_face {n j : ℕ} (ω : AmbientForm (HSpace n) j)
+theorem eval_face {n j : ℕ} (form : AmbientForm (HSpace n) j)
     (s : Simplex (j+1) (HSpace n)) (d : Fin (j+2)) (g : Param (j+1) → HSpace n)
     (hg : ∀ r : ℕ, ContDiff ℝ r g) (agree : ∀ t, g (affine t) = s t) :
-    simplexPeriod ω (simplexFace s d) =
-      ∫ u in Δᵃ j, ω (g (faceAffine d u))
+    simplexPeriod form (simplexFace s d) =
+      ∫ u in Δᵃ j, form (g (faceAffine d u))
         (fun a => fderiv ℝ g (faceAffine d u) (fderiv ℝ (faceAffine d) u (axis a))) := by
   have hs : IsSmoothSimplex s := ⟨g, hg, agree⟩
-  rw [eval_extension ω _ (smooth_face s hs d) (g ∘ faceAffine d) (extension_on_face s g agree d)]
+  rw [eval_extension form _ (smooth_face s hs d) (g ∘ faceAffine d) (extension_on_face s g agree d)]
   apply setIntegral_congr_fun (W863SimplexSlice.closed_domain j).measurableSet
   intro u _
   have dg := (hg 1).differentiable one_ne_zero (faceAffine d u)

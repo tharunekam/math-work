@@ -112,15 +112,17 @@ def verify():
                 report_module(output, result, worker, name, row)
                 continue
             audit = Path("W863Audit.lean")
-            audit.write_text("import " + name + "\nset_option pp.width 1000\n" + "".join(
+            audit.write_text("import " + name + "\n" + "".join(
                 "#print axioms " + d + "\n" for d in decls),
                              encoding="utf-8")
             reply = run(["lake", "env", "lean", str(audit)])
             row["audit"] = reply
-            for line in reply["stdout"].splitlines():
-                match = re.fullmatch(r"'(.+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line.strip())
-                if match:
-                    row["axioms"][match[1]] = [a.strip() for a in (match[2] or "").split(",") if a.strip()]
+            # Lean may wrap a long axiom list. Only complete, anchored reports count.
+            reports = re.finditer(
+                r"^'([^\r\n]+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)[ \t]*$",
+                reply["stdout"], re.MULTILINE)
+            for match in reports:
+                row["axioms"][match[1]] = [a.strip() for a in (match[2] or "").split(",") if a.strip()]
             allowed = {"propext", "Classical.choice", "Quot.sound"}
             row["passed"] = (reply["exit_code"] == 0 and set(row["axioms"]) == set(decls)
                              and all(set(a) <= allowed for a in row["axioms"].values()))

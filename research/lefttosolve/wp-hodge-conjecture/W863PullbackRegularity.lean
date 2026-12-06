@@ -54,13 +54,13 @@ theorem contDiff_alternating_apply {D F G : Type*}
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {j : ℕ}
 
-noncomputable def pullback (g : Param (j+1) → E) (ω : AmbientForm E j) :
+noncomputable def pullback (g : Param (j+1) → E) (form : AmbientForm E j) :
     AmbientForm (Param (j+1)) j :=
-  fun x => (ω (g x)).compContinuousLinearMap (fderiv ℝ g x)
+  fun x => (form (g x)).compContinuousLinearMap (fderiv ℝ g x)
 
-theorem differentiable_pullback (g : Param (j+1) → E) (ω : AmbientForm E j)
-    (hω : ContDiff ℝ 1 ω) (hg : ContDiff ℝ 2 g) : Differentiable ℝ (pullback g ω) := by
-  have hA : Differentiable ℝ (ω ∘ g) :=
+theorem differentiable_pullback (g : Param (j+1) → E) (form : AmbientForm E j)
+    (hω : ContDiff ℝ 1 form) (hg : ContDiff ℝ 2 g) : Differentiable ℝ (pullback g form) := by
+  have hA : Differentiable ℝ (form ∘ g) :=
     (hω.differentiable one_ne_zero).comp (hg.differentiable (by norm_num))
   have hd : ContDiff ℝ 1 (fderiv ℝ g) := hg.fderiv_right (by norm_num)
   intro x
@@ -68,12 +68,12 @@ theorem differentiable_pullback (g : Param (j+1) → E) (ω : AmbientForm E j)
 
 /-- Each coordinate coefficient of the pullback is C¹, as required in the
 scalar fundamental theorem on an affine simplex. -/
-theorem contDiff_coefficient_pullback (g : Param (j+1) → E) (ω : AmbientForm E j)
-    (hω : ContDiff ℝ 1 ω) (hg : ContDiff ℝ 2 g) (i : Fin (j+1)) :
-    ContDiff ℝ 1 (coefficient (pullback g ω) i) := by
-  have hA : ContDiff ℝ 1 (ω ∘ g) := hω.comp (hg.of_le (by norm_num))
+theorem contDiff_coefficient_pullback (g : Param (j+1) → E) (form : AmbientForm E j)
+    (hω : ContDiff ℝ 1 form) (hg : ContDiff ℝ 2 g) (i : Fin (j+1)) :
+    ContDiff ℝ 1 (coefficient (pullback g form) i) := by
+  have hA : ContDiff ℝ 1 (form ∘ g) := hω.comp (hg.of_le (by norm_num))
   have hd : ContDiff ℝ 1 (fderiv ℝ g) := hg.fderiv_right (by norm_num)
-  exact contDiff_alternating_apply (ω ∘ g)
+  exact contDiff_alternating_apply (form ∘ g)
     (fun k x => fderiv ℝ g x (axis (i.succAbove k))) hA
     (fun _ => hd.clm_apply contDiff_const)
 

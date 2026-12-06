@@ -1,0 +1,401 @@
+{
+  "scope": "research helpers for wp-hodge-conjecture",
+  "worker": "7c70c64cac2d3ddfd536c65b93db58782ab40612",
+  "upstream": "1ad9f72985a34a31eeafcfe81c668e81f76f6c14",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": ""
+  },
+  "statement_sha256": "6954a057e3d9887865477bcf824615de844795b7ee87f69b761aa3e11f847ced",
+  "modules": {
+    "W863SimplexSlice": {
+      "sha256": "2fcbfa8f3cb2c15e1f229ac9ee7ffb6b9b959c0eb3d88c23d06dfe43ad39a33e",
+      "declarations": [
+        "W863SimplexSlice.height",
+        "W863SimplexSlice.closed_domain",
+        "W863SimplexSlice.compact_domain",
+        "W863SimplexSlice.height_nonneg",
+        "W863SimplexSlice.insert_mem_iff",
+        "W863SimplexSlice.integral_slice"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863SimplexSlice.olean",
+          "W863SimplexSlice.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863SimplexSlice.lean:40:34: error: Application type mismatch: The argument\n  u\nhas type\n  Param n\nbut is expected to have type\n  (j : Fin n) → ?m.45 r (i.succAbove j)\nin the application\n  i.insertNth ?m.38 u\n",
+        "stderr": ""
+      }
+    },
+    "W863CoordinateExterior": {
+      "sha256": "c348cfe2885029eb3bb45c347e0b9f827ed0b037b36883e5d3ecb8304369a0e8",
+      "declarations": [
+        "W863CoordinateExterior.axis",
+        "W863CoordinateExterior.coefficient",
+        "W863CoordinateExterior.partialDerivative",
+        "W863CoordinateExterior.contDiff_coefficient",
+        "W863CoordinateExterior.extDeriv_coordinate",
+        "W863CoordinateExterior.extDeriv_coordinate_mul",
+        "W863CoordinateExterior.hasDerivAt_insertNth",
+        "W863CoordinateExterior.deriv_slice",
+        "W863CoordinateExterior.pullback_extDeriv"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863CoordinateExterior.olean",
+          "W863CoordinateExterior.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863CoordinateExterior.lean:18:39: error: unexpected token 'ω'; expected '_' or identifier\nW863CoordinateExterior.lean:25:48: error: unexpected token 'ω'; expected '_' or identifier\nW863CoordinateExterior.lean:31:37: error: unexpected token 'ω'; expected '_' or identifier\nW863CoordinateExterior.lean:38:41: error: unexpected token 'ω'; expected '_' or identifier\nW863CoordinateExterior.lean:61:13: error: unexpected token 'ω'; expected '_' or identifier\n",
+        "stderr": ""
+      }
+    },
+    "W863SimplexFTC": {
+      "sha256": "72cc34047637054925e7465cc7937be2f34916c47821ce3fa0453b448c108843",
+      "declarations": [
+        "W863SimplexFTC.continuous_coordinate_derivative",
+        "W863SimplexFTC.fiber_FTC",
+        "W863SimplexFTC.integral_coordinate_derivative"
+      ],
+      "imports": [
+        "W863SimplexSlice",
+        "W863CoordinateExterior"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexSlice",
+        "W863CoordinateExterior"
+      ]
+    },
+    "W863SimplexInterior": {
+      "sha256": "8bb6cb97f83fd6615168f2f654b71624ac3750f9081f2b8b7dfc9af4b4544599",
+      "declarations": [
+        "W863SimplexInterior.affine",
+        "W863SimplexInterior.affine_mem",
+        "W863SimplexInterior.bary",
+        "W863SimplexInterior.affine_bary",
+        "W863SimplexInterior.bary_affine",
+        "W863SimplexInterior.extensions_eqOn",
+        "W863SimplexInterior.extensions_germ",
+        "W863SimplexInterior.extension_derivative"
+      ],
+      "imports": [],
+      "axioms": {},
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863SimplexInterior.olean",
+          "W863SimplexInterior.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863SimplexInterior.lean:27:21: error(lean.invalidField): Invalid field notation: Type of\n  i\nis not known; cannot resolve field `succ`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `ChainClosure.succ`\n  • `Fin.succ`\n  • `Int.succ`\n  • `IsChain.succ`\n  • `Nat.succ`\n  • `Order.succ`\n  • `SuccOrder.succ`\n  • `UnivLE.succ`\n  • `WithBot.succ`\n  • `Aesop.GoalId.succ`\n  • `Aesop.Iteration.succ`\n  • `Aesop.RappId.succ`\n  • `ChainClosure.below.succ`\n  • `Lean.Level.succ`\n  • `Nat.Subtype.succ`\n  • `Ordinal.IsFundamentalSequence.succ`\n  • `Std.PRange.succ`\n  • `Lean.Level.PP.Result.succ`\n  • `Mathlib.Meta.Nat.UnifyZeroOrSuccResult.succ`\n  • `Std.Time.Internal.Bounded.LE.succ`\nW863SimplexInterior.lean:42:2: error: Type mismatch\n  Fin.cons_succ ?m.17 ?m.18 ?m.19\nhas type\n  Fin.cons ?m.17 ?m.18 (Fin.succ ?m.19) = ?m.18 ?m.19\nbut is expected to have type\n  affine (bary u hu) i = u i\nW863SimplexInterior.lean:48:27: error(lean.invalidField): Invalid field notation: Type of\n  b\nis not known; cannot resolve field `succ`\n\nHint: Consider replacing the field projection with a call to one of the following:\n  • `ChainClosure.succ`\n  • `Fin.succ`\n  • `Int.succ`\n  • `IsChain.succ`\n  • `Nat.succ`\n  • `Order.succ`\n  • `SuccOrder.succ`\n  • `UnivLE.succ`\n  • `WithBot.succ`\n  • `Aesop.GoalId.succ`\n  • `Aesop.Iteration.succ`\n  • `Aesop.RappId.succ`\n  • `ChainClosure.below.succ`\n  • `Lean.Level.succ`\n  • `Nat.Subtype.succ`\n  • `Ordinal.IsFundamentalSequence.succ`\n  • `Std.PRange.succ`\n  • `Lean.Level.PP.Result.succ`\n  • `Mathlib.Meta.Nat.UnifyZeroOrSuccResult.succ`\n  • `Std.Time.Internal.Bounded.LE.succ`\nW863SimplexInterior.lean:65:9: warning: Variable name `v` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _v\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n",
+        "stderr": ""
+      }
+    },
+    "W863SimplexFaces": {
+      "sha256": "bb7c0fd6357dfbbb7fd33cd196f8c22f85bb2166053caef7015409fbf992efd4",
+      "declarations": [
+        "W863SimplexFaces.at_omitted",
+        "W863SimplexFaces.at_retained",
+        "W863SimplexFaces.faceAffine",
+        "W863SimplexFaces.affine_face_zero",
+        "W863SimplexFaces.affine_face_succ",
+        "W863SimplexFaces.affine_face",
+        "W863SimplexFaces.extension_on_face"
+      ],
+      "imports": [
+        "W863SimplexInterior"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexInterior"
+      ]
+    },
+    "W863SimplexReindex": {
+      "sha256": "79626aa2203b1dc79e18df88f89c88c866981ce57345b719516af30dce39e18c",
+      "declarations": [
+        "W863SimplexReindex.lift",
+        "W863SimplexReindex.sum_lift",
+        "W863SimplexReindex.lift_tail",
+        "W863SimplexReindex.act",
+        "W863SimplexReindex.lift_act",
+        "W863SimplexReindex.act_one",
+        "W863SimplexReindex.act_mul",
+        "W863SimplexReindex.lift_add",
+        "W863SimplexReindex.lift_smul",
+        "W863SimplexReindex.representation",
+        "W863SimplexReindex.affine_split",
+        "W863SimplexReindex.abs_det",
+        "W863SimplexReindex.continuous_act",
+        "W863SimplexReindex.preserves_volume",
+        "W863SimplexReindex.domain_iff",
+        "W863SimplexReindex.preimage_domain",
+        "W863SimplexReindex.homeomorph",
+        "W863SimplexReindex.integral_act",
+        "W863SimplexReindex.place",
+        "W863SimplexReindex.lift_place",
+        "W863SimplexReindex.integral_upper"
+      ],
+      "imports": [
+        "W863SimplexFaces"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexFaces"
+      ]
+    },
+    "W863FacetOrientation": {
+      "sha256": "cf0c012af9fd7edbe2c984042c5a67982cb9c33d5c94306ce23d89e9e6dd022b",
+      "declarations": [
+        "W863FacetOrientation.outward",
+        "W863FacetOrientation.edgeFrame",
+        "W863FacetOrientation.determinant"
+      ],
+      "imports": [
+        "W863SimplexFaces"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexFaces"
+      ]
+    },
+    "W863FacetDerivative": {
+      "sha256": "27b9ea2bc0e71d290c2f6994111242f7d473467fe7d00b7f27668a891dc55eb5",
+      "declarations": [
+        "W863FacetDerivative.coord",
+        "W863FacetDerivative.linearPart",
+        "W863FacetDerivative.displacement",
+        "W863FacetDerivative.face_hasFDerivAt",
+        "W863FacetDerivative.derivative_axis",
+        "W863FacetDerivative.derivativeFrame",
+        "W863FacetDerivative.derivativeFrame_eq",
+        "W863FacetDerivative.determinant_derivativeFrame"
+      ],
+      "imports": [
+        "W863FacetOrientation"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863FacetOrientation"
+      ]
+    },
+    "W863FacetEvaluation": {
+      "sha256": "19d16fcb1eadad759b26676b5a2c5f608c3e7de86dfdd2ffc86ab38550f12d50",
+      "declarations": [
+        "W863FacetEvaluation.lower",
+        "W863FacetEvaluation.upper"
+      ],
+      "imports": [
+        "W863CoordinateExterior",
+        "W863FacetDerivative"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863CoordinateExterior",
+        "W863FacetDerivative"
+      ]
+    },
+    "W863AffineStokes": {
+      "sha256": "c4995a1e838664aed13af21d5ae49a09146ee38d71f94f8e2659f2812669f2f1",
+      "declarations": [
+        "W863AffineStokes.faceIntegral",
+        "W863AffineStokes.affine_stokes_of_coefficients",
+        "W863AffineStokes.affine_stokes"
+      ],
+      "imports": [
+        "W863SimplexFTC",
+        "W863SimplexReindex",
+        "W863FacetEvaluation"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexFTC",
+        "W863SimplexReindex",
+        "W863FacetEvaluation"
+      ]
+    },
+    "W863SmoothFacePeriod": {
+      "sha256": "e0065599e0cc939980d57e90c542abf4f3286b43f94390370739a8e6f8230965",
+      "declarations": [
+        "W863SmoothFacePeriod.convex_domain",
+        "W863SmoothFacePeriod.eval_extension",
+        "W863SmoothFacePeriod.smooth_face_map",
+        "W863SmoothFacePeriod.smooth_face",
+        "W863SmoothFacePeriod.eval_face"
+      ],
+      "imports": [
+        "W863SimplexFaces",
+        "W863FacetDerivative",
+        "W863SimplexSlice",
+        "W863CoordinateExterior"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863SimplexFaces",
+        "W863FacetDerivative",
+        "W863SimplexSlice",
+        "W863CoordinateExterior"
+      ]
+    },
+    "W863PullbackRegularity": {
+      "sha256": "4367c17abfc8340485dc2209ca929352ce1b40489712a9e41d37f3986e1ac54e",
+      "declarations": [
+        "W863PullbackRegularity.contDiff_multilinear_apply",
+        "W863PullbackRegularity.contDiff_alternating_apply",
+        "W863PullbackRegularity.pullback",
+        "W863PullbackRegularity.differentiable_pullback",
+        "W863PullbackRegularity.contDiff_coefficient_pullback"
+      ],
+      "imports": [
+        "W863CoordinateExterior"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863CoordinateExterior"
+      ]
+    },
+    "W863Periods": {
+      "sha256": "dda82d1cf691412eadcaee4c83584b35b77bd7762780953fbafd36f84b082c35",
+      "declarations": [
+        "W863Periods.periodFunctional",
+        "W863Periods.periodFunctional_apply",
+        "W863Periods.diagonalPeriods",
+        "W863Periods.mem_diagonalPeriods_iff"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863Periods.periodFunctional": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863Periods.periodFunctional_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863Periods.diagonalPeriods": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863Periods.mem_diagonalPeriods_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863Periods.olean",
+          "W863Periods.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863Audit.lean:2:0: error: Unknown option `pp.width`\n'W863Periods.periodFunctional' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863Periods.periodFunctional_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863Periods.diagonalPeriods' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863Periods.mem_diagonalPeriods_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863RegisteredStokes": {
+      "sha256": "20732009d03bcfbc5153db850beec43b88da74b0169c6807bd066aab16e40538",
+      "declarations": [
+        "W863RegisteredStokes.simplex_stokes",
+        "W863RegisteredStokes.boundary_stokes",
+        "W863RegisteredStokes.boundary_period_zero",
+        "W863RegisteredStokes.equal_period_of_smooth_filling"
+      ],
+      "imports": [
+        "W863AffineStokes",
+        "W863SmoothFacePeriod",
+        "W863PullbackRegularity",
+        "W863Periods"
+      ],
+      "axioms": {},
+      "passed": false,
+      "blocked_by": [
+        "W863AffineStokes",
+        "W863SmoothFacePeriod",
+        "W863PullbackRegularity",
+        "W863Periods"
+      ]
+    }
+  },
+  "registration": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-o",
+      ".lake/build/lib/lean/OMAStatements/S_wp_hodge_conjecture.olean",
+      "OMAStatements/S_wp_hodge_conjecture.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "OMAStatements/S_wp_hodge_conjecture.lean:162:8: warning: declaration uses `sorry`\n",
+    "stderr": ""
+  },
+  "root_reduction_sha256": "d943b5a12d364701744cd963ee8e93a22e2beb9cd5761640a8384222dc0cd55f",
+  "root_reduction": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-o",
+      ".lake/build/lib/lean/OMAReductions/R_wp_hodge_conjecture_R1.olean",
+      "OMAReductions/R_wp_hodge_conjecture_R1.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "passed": false
+}

@@ -44,15 +44,15 @@ theorem contDiff_of_coordinates {j : ℕ} {r : ℕ∞ω} (A : D → E [⋀^Fin j
   rw [← same]
   exact R.contDiff.comp smooth
 
-noncomputable def pull (S : E → F) {j : ℕ} (ω : AmbientForm F j) : AmbientForm E j :=
-  fun x => (ω (S x)).compContinuousLinearMap (fderiv ℝ S x)
+noncomputable def pull (S : E → F) {j : ℕ} (form : AmbientForm F j) : AmbientForm E j :=
+  fun x => (form (S x)).compContinuousLinearMap (fderiv ℝ S x)
 
-theorem contDiff_pull {j : ℕ} {r : ℕ∞ω} (S : E → F) (ω : AmbientForm F j)
-    (hω : ContDiff ℝ r ω) (hS : ContDiff ℝ r S) (hdS : ContDiff ℝ r (fderiv ℝ S)) :
-    ContDiff ℝ r (pull S ω) := by
+theorem contDiff_pull {j : ℕ} {r : ℕ∞ω} (S : E → F) (form : AmbientForm F j)
+    (hω : ContDiff ℝ r form) (hS : ContDiff ℝ r S) (hdS : ContDiff ℝ r (fderiv ℝ S)) :
+    ContDiff ℝ r (pull S form) := by
   apply contDiff_of_coordinates
   intro v
-  exact W863PullbackRegularity.contDiff_alternating_apply (ω ∘ S)
+  exact W863PullbackRegularity.contDiff_alternating_apply (form ∘ S)
     (fun i x => fderiv ℝ S x (Module.finBasis ℝ E (v i))) (hω.comp hS)
     (fun _ => hdS.clm_apply contDiff_const)
 

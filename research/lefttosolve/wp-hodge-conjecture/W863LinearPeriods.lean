@@ -16,17 +16,17 @@ open scoped ContDiff
 
 variable {m n j : ℕ}
 
-noncomputable def pull (L : HSpace m →L[ℝ] HSpace n) (ω : AmbientForm (HSpace n) j) :
+noncomputable def pull (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpace n) j) :
     AmbientForm (HSpace m) j :=
-  fun x => (ω (L x)).compContinuousLinearMap L
+  fun x => (form (L x)).compContinuousLinearMap L
 
-theorem smooth_pull (L : HSpace m →L[ℝ] HSpace n) (ω : AmbientForm (HSpace n) j)
-    {r : ℕ∞ω} (hω : ContDiff ℝ r ω) : ContDiff ℝ r (pull L ω) :=
+theorem smooth_pull (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpace n) j)
+    {r : ℕ∞ω} (hω : ContDiff ℝ r form) : ContDiff ℝ r (pull L form) :=
   (ContinuousAlternatingMap.compContinuousLinearMapCLM L).contDiff.comp (hω.comp L.contDiff)
 
-theorem exterior_pull (L : HSpace m →L[ℝ] HSpace n) (ω : AmbientForm (HSpace n) j)
-    (x : HSpace m) (hω : DifferentiableAt ℝ ω (L x)) :
-    extDeriv (pull L ω) x = (extDeriv ω (L x)).compContinuousLinearMap L := by
+theorem exterior_pull (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpace n) j)
+    (x : HSpace m) (hω : DifferentiableAt ℝ form (L x)) :
+    extDeriv (pull L form) x = (extDeriv form (L x)).compContinuousLinearMap L := by
   have smooth : ContDiffAt ℝ (minSmoothness ℝ 2) L x := L.contDiff.contDiffAt
   simpa only [pull, L.fderiv] using (extDeriv_pullback hω smooth le_rfl)
 
@@ -36,28 +36,28 @@ theorem smooth_simplex (L : HSpace m →L[ℝ] HSpace n)
   obtain ⟨g, hg, agree⟩ := hs
   exact ⟨L ∘ g, fun r => L.contDiff.comp (hg r), fun t => congrArg L (agree t)⟩
 
-theorem simplex_period (L : HSpace m →L[ℝ] HSpace n) (ω : AmbientForm (HSpace n) j)
+theorem simplex_period (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpace n) j)
     (s : Simplex j (HSpace m)) (hs : IsSmoothSimplex s) :
-    simplexPeriod ω (L.toContinuousMap.comp s) = simplexPeriod (pull L ω) s := by
+    simplexPeriod form (L.toContinuousMap.comp s) = simplexPeriod (pull L form) s := by
   obtain ⟨g, hg, agree⟩ := hs
   have old : IsSmoothSimplex s := ⟨g, hg, agree⟩
-  rw [eval_extension ω _ (smooth_simplex L s old) (L ∘ g) (fun t => congrArg L (agree t)),
-    eval_extension (pull L ω) s old g agree]
+  rw [eval_extension form _ (smooth_simplex L s old) (L ∘ g) (fun t => congrArg L (agree t)),
+    eval_extension (pull L form) s old g agree]
   apply setIntegral_congr_fun (W863SimplexSlice.closed_domain j).measurableSet
   intro x _
   have dg := (hg 1).differentiable one_ne_zero x
   rw [fderiv_comp x L.differentiableAt dg, L.fderiv]
   rfl
 
-theorem period_push (L : HSpace m →L[ℝ] HSpace n) (ω : AmbientForm (HSpace n) j)
+theorem period_push (L : HSpace m →L[ℝ] HSpace n) (form : AmbientForm (HSpace n) j)
     (c : Chain j (HSpace m)) (hc : IsSmoothChain c) :
-    period ω (push j L.toContinuousMap c) = period (pull L ω) c := by
+    period form (push j L.toContinuousMap c) = period (pull L form) c := by
   rw [← periodFunctional_apply, ← periodFunctional_apply]
-  change ((periodFunctional ω).comp (push j L.toContinuousMap)) c = periodFunctional (pull L ω) c
+  change ((periodFunctional form).comp (push j L.toContinuousMap)) c = periodFunctional (pull L form) c
   apply W863PrismSupport.agree_on_support
   intro s hs
   rw [LinearMap.comp_apply, push_single]
   simp only [periodFunctional, Finsupp.linearCombination_single,
-    simplex_period L ω s (hc s (Finsupp.mem_support_iff.mp hs))]
+    simplex_period L form s (hc s (Finsupp.mem_support_iff.mp hs))]
 
 end W863LinearPeriods

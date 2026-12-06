@@ -20,19 +20,19 @@ theorem contDiff_square (n : ℕ) (r : ℕ∞ω) : ContDiff ℝ r (square n) := 
   let j := (index n n).symm q.2
   exact (contDiff_apply (𝕜 := ℝ) (i.1,j.1)).mul (contDiff_apply (𝕜 := ℝ) (i.2,j.2))
 
-noncomputable abbrev pull {n j : ℕ} (ω : AmbientForm (HSpace (dim n n)) j) :
-    AmbientForm (HSpace n) j := W863FormCoordinates.pull (square n) ω
+noncomputable abbrev pull {n j : ℕ} (form : AmbientForm (HSpace (dim n n)) j) :
+    AmbientForm (HSpace n) j := W863FormCoordinates.pull (square n) form
 
-theorem contDiff_pull {n j : ℕ} {r : ℕ∞ω} (ω : AmbientForm (HSpace (dim n n)) j)
-    (hω : ContDiff ℝ r ω) : ContDiff ℝ r (pull ω) :=
-  W863FormCoordinates.contDiff_pull (square n) ω hω (contDiff_square n r)
+theorem contDiff_pull {n j : ℕ} {r : ℕ∞ω} (form : AmbientForm (HSpace (dim n n)) j)
+    (hω : ContDiff ℝ r form) : ContDiff ℝ r (pull form) :=
+  W863FormCoordinates.contDiff_pull (square n) form hω (contDiff_square n r)
     ((contDiff_square n (r+1)).fderiv_right le_rfl)
 
-theorem test {n d k : ℕ} {X : Set (HSpace n)} {ω : AmbientForm (HSpace (dim n n)) (2*k)}
-    (ht : OffDiagonalTest (W863Veronese.image X) d k ω) :
-    OffDiagonalTest X d k (pull ω) := by
+theorem test {n d k : ℕ} {X : Set (HSpace n)} {form : AmbientForm (HSpace (dim n n)) (2*k)}
+    (ht : OffDiagonalTest (W863Veronese.image X) d k form) :
+    OffDiagonalTest X d k (pull form) := by
   obtain ⟨smooth,a,b,deg,off,law⟩ := ht
-  refine ⟨fun r => contDiff_pull ω (smooth r),a,b,deg,off,?_⟩
+  refine ⟨fun r => contDiff_pull form (smooth r),a,b,deg,off,?_⟩
   intro U g lift u hu
   let S := square n
   let f : HChartSpace d → HSpace n := fun t => projPt (g t)
@@ -62,18 +62,18 @@ theorem test {n d k : ℕ} {X : Set (HSpace n)} {ω : AmbientForm (HSpace (dim n
   constructor
   · intro v
     have atTarget := closed v
-    change extDeriv ω (projPt (G u)) (fun i => B (v i)) = 0 at atTarget
-    have ext : extDeriv (pull ω) (f u) = (extDeriv ω (S (f u))).compContinuousLinearMap L :=
+    change extDeriv form (projPt (G u)) (fun i => B (v i)) = 0 at atTarget
+    have ext : extDeriv (pull form) (f u) = (extDeriv form (S (f u))).compContinuousLinearMap L :=
       extDeriv_pullback ((smooth 1).differentiable one_ne_zero _) (contDiff_square n 2).contDiffAt (by simp)
-    change extDeriv (pull ω) (f u) (fun i => D (v i)) = 0
+    change extDeriv (pull form) (f u) (fun i => D (v i)) = 0
     rw [ext]
     simpa only [point, factor] using atTarget
   · intro z hz v
     have atTarget := weight z hz v
-    change ω (projPt (G u)) (fun i => B (z • v i)) =
-      (z^a * (star z)^b) * ω (projPt (G u)) (fun i => B (v i)) at atTarget
-    change ω (S (f u)) (fun i => L (D (z • v i))) =
-      (z^a * (star z)^b) * ω (S (f u)) (fun i => L (D (v i)))
+    change form (projPt (G u)) (fun i => B (z • v i)) =
+      (z^a * (star z)^b) * form (projPt (G u)) (fun i => B (v i)) at atTarget
+    change form (S (f u)) (fun i => L (D (z • v i))) =
+      (z^a * (star z)^b) * form (S (f u)) (fun i => L (D (v i)))
     simpa only [point, factor] using atTarget
 
 end W863VeronesePullback
