@@ -91,4 +91,20 @@ theorem translated {width board start word : Nat} {cap reason : Nat → Nat}
     (free_translate free inside) supported
   simpa only [count_translate, Nat.add_zero] using direct
 
+
+theorem checked_block {predicate : Nat → Bool} {start length : Nat}
+    (checked : (List.range' start length).all predicate = true) :
+    ∀ word, start ≤ word → word < start+length → predicate word = true := by
+  intro word lower upper
+  exact List.all_eq_true.mp checked word (List.mem_range'_1.mpr ⟨lower, upper⟩)
+
+theorem combine {predicate : Nat → Bool} {lower middle upper : Nat}
+    (left : ∀ word, lower ≤ word → word < middle → predicate word = true)
+    (right : ∀ word, middle ≤ word → word < upper → predicate word = true) :
+    ∀ word, lower ≤ word → word < upper → predicate word = true := by
+  intro word below above
+  by_cases earlier : word < middle
+  · exact left word below earlier
+  · exact right word (by omega) above
+
 end FourTermInterval.MaskCapacity
