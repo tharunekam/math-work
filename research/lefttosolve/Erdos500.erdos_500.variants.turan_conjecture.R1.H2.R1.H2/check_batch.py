@@ -64,6 +64,26 @@ def clean_audit(names, result):
     return True
 
 
+def select_roots(source, manifest, roots):
+    """Keep the complete local import closure of the requested research modules."""
+    selected = set()
+    pending = list(roots)
+    while pending:
+        module = pending.pop()
+        filename = module + ".lean"
+        if filename in selected:
+            continue
+        if not re.fullmatch(r"W390[A-Za-z0-9]+", module) or filename not in manifest:
+            raise ValueError(f"Unknown local research module: {module}")
+        selected.add(filename)
+        for line in (source / filename).read_text(encoding="utf-8").splitlines():
+            if line.startswith("import "):
+                imported = line[7:].strip()
+                if imported.startswith("W390"):
+                    pending.append(imported)
+    return {file: names for file, names in manifest.items() if file in selected}
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
@@ -71,8 +91,11 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("result", type=Path)
     parser.add_argument("revision")
-    parser.add_argument("--registered-only", action="store_true",
-                        help="Check the exact module set bound to the registered theorem.")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--registered-only", action="store_true",
+                       help="Check the exact module set bound to the registered theorem.")
+    scope.add_argument("--roots", nargs="+", metavar="MODULE",
+                       help="Check a research module and its full local import closure.")
     args = parser.parse_args()
     args.result.mkdir(parents=True, exist_ok=True)
     # A rolling repair or registered check already owns the pinned toolchain. Keep its official
@@ -81,7 +104,7 @@ def main():
     stage = args.source / "receipts" / "fork-stage.json"
     fork = json.loads(stage.read_bytes()) if stage.is_file() else None
     marker = args.result.parent / ("accepted-fork-" + fork["head"] + ".json") if fork else None
-    warm_repair = args.result.name.startswith("repair-") and not args.registered_only
+    warm_repair = args.result.name.startswith("repair-") and not args.registered_only and not args.roots
     clean_fork = bool(fork and (args.registered_only or warm_repair)
                       and not marker.exists()
                       and not (args.source / "receipts" / "clean-fork-accepted.json").exists())
@@ -129,6 +152,10 @@ def main():
         if not registered or not registered.keys() <= manifest.keys():
             raise ValueError("Registered theorem references modules missing from helpers.json")
         manifest = {file: names for file, names in manifest.items() if file in registered}
+    elif args.roots:
+        manifest = select_roots(args.source, manifest, args.roots)
+        print("Selected research roots:", ", ".join(args.roots), flush=True)
+        print("Selected local modules:", ", ".join(manifest), flush=True)
     for file, names in manifest.items():
         if not re.fullmatch(r"W390[A-Za-z0-9]+\.lean", file):
             raise ValueError(f"Invalid module filename {file}")
@@ -208,11 +235,14 @@ raise SystemExit(subprocess.call(["lean", *sys.argv[1:]]))
     cache_tmp = cache_path.with_name(cache_path.name + ".tmp")
     cache_tmp.write_text(json.dumps(cache), encoding="utf-8")
     cache_tmp.replace(cache_path)
-    report = {"commit": args.revision, "scope": "registered" if registered else "all",
+    scope_name = "registered" if registered else ("selected" if args.roots else "all")
+    report = {"commit": args.revision, "scope": scope_name,
               "lean": command(["lean", "--version"]),
               "platform": {"system": platform.system(), "machine": platform.machine()},
               "formal_conjectures": os.environ["FORMAL"], "mathlib": os.environ["MATHLIB"],
               "files": {f: records[f] for f in manifest}, "passed": all(v["passed"] for v in records.values())}
+    if args.roots:
+        report["roots"] = args.roots
     if overlay is not None:
         report["quantitative_overlay"] = overlay
     if stock is not None:

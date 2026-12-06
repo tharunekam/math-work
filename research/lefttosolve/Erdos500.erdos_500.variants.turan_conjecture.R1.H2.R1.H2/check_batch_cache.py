@@ -77,7 +77,7 @@ class CacheTests(unittest.TestCase):
             raise AssertionError(f"unexpected command {argv!r}")
         return result
 
-    def run_pass(self, source=OLD, mode="pass"):
+    def run_pass(self, source=OLD, mode="pass", selected=False):
         self.serial += 1
         self.source_bytes, self.mode = source, mode
         (self.source / FILE).write_bytes(source)
@@ -88,8 +88,8 @@ class CacheTests(unittest.TestCase):
             encoding="utf-8")
         destination = self.root / f"pass-{self.serial}"
         self.last_result = destination / "helper-receipt.json"
-        argv = ["check_batch.py", str(self.source), str(destination), "1" * 40,
-                "--registered-only"]
+        flags = ["--roots", "W390Canonical"] if selected else ["--registered-only"]
+        argv = ["check_batch.py", str(self.source), str(destination), "1" * 40, *flags]
         with patch.object(MODULE, "command", side_effect=self.fake_command), \
                 patch.object(sys, "argv", argv), \
                 patch.dict(os.environ, {"FORMAL": "2" * 40, "MATHLIB": "3" * 40}), \
@@ -103,6 +103,29 @@ class CacheTests(unittest.TestCase):
         cached = json.loads(self.cache_path.read_text(encoding="utf-8"))[FILE]
         self.assertEqual(cached["object_sha256"],
                          hashlib.sha256(self.object_path.read_bytes()).hexdigest())
+
+    def test_selected_closure_keeps_dependencies_and_excludes_other_roots(self):
+        files = {"W390Leaf.lean": ["leaf"], "W390Mid.lean": ["mid"],
+                 "W390Root.lean": ["root"], "W390Other.lean": ["other"]}
+        imports = {"W390Leaf.lean": "import Mathlib\n", "W390Mid.lean": "import W390Leaf\n",
+                   "W390Root.lean": "import W390Mid\nimport W390Leaf\n"}
+        for name, content in imports.items():
+            (self.source / name).write_text(content, encoding="utf-8")
+        selected = MODULE.select_roots(self.source, files, ["W390Root", "W390Mid"])
+        self.assertEqual(list(selected), ["W390Leaf.lean", "W390Mid.lean", "W390Root.lean"])
+        self.assertEqual(selected["W390Mid.lean"], ["mid"])
+        (self.source / "W390Mid.lean").write_text("import W390Missing\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "W390Missing"):
+            MODULE.select_roots(self.source, files, ["W390Root"])
+        with self.assertRaises(ValueError):
+            MODULE.select_roots(self.source, files, ["../W390Root"])
+
+    def test_selected_receipt_binds_roots_and_has_its_own_scope(self):
+        report = self.run_pass(selected=True)
+        self.assertEqual(report["scope"], "selected")
+        self.assertEqual(report["roots"], ["W390Canonical"])
+        self.assertTrue(report["passed"])
+        self.assertEqual(list(report["files"]), [FILE])
 
     def test_unchanged_success_reuses_authenticated_object(self):
         self.assertTrue(self.run_pass()["passed"])

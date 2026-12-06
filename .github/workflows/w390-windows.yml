@@ -128,6 +128,33 @@ jobs:
             results/packages.tsv
           if-no-files-found: error
           retention-days: 14
+      - name: Check the linear repair theorems and their dependency closure
+        id: linear
+        continue-on-error: true
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          python -I -X utf8 "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/linear "$GITHUB_SHA" \
+            --roots W390LinearStability W390ParitySix W390LinearDensity
+          jq -e '.scope == "selected" and .passed == true' ../results/linear/helper-receipt.json
+      - name: Preserve the linear repair receipt before the larger finite computations
+        id: linear_receipt
+        if: always() && hashFiles('results/linear/helper-receipt.json') != ''
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -I -X utf8 "evidence/$HELPERS/publish_receipt_blob.py" "results/linear/helper-receipt.json"
+      - name: Archive native linear repair checks
+        if: always() && hashFiles('results/linear/helper-receipt.json') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-windows-linear-repair-${{ github.sha }}-${{ github.run_attempt }}-${{ steps.linear_receipt.outputs.blob_oid || 'unpublished' }}
+          path: |
+            results/linear/helper-receipt.json
+            results/lean-version.txt
+            results/packages.tsv
+          if-no-files-found: error
+          retention-days: 14
       - name: Compile all research modules and inspect their axioms
         id: original
         continue-on-error: true
@@ -135,7 +162,7 @@ jobs:
         run: |
           set -euo pipefail
           python -I -X utf8 "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/check "$GITHUB_SHA"
-          jq -e '.passed == true' ../results/check/helper-receipt.json
+          jq -e '.scope == "all" and .passed == true' ../results/check/helper-receipt.json
       - name: Publish the complete checker receipt as a Git blob
         id: all_receipt
         if: always()

@@ -40,7 +40,9 @@ def main():
     subprocess.run([sys.executable, "-I", str(project / "check_batch.py"), str(project),
                     str(dest), current], check=True)
     receipt = json.loads((dest / "helper-receipt.json").read_text())
-    assert receipt["commit"] == current and isinstance(receipt["passed"], bool)
+    expected_files = json.loads((project / "helpers.json").read_bytes())
+    assert receipt["commit"] == current and receipt["scope"] == "all"
+    assert isinstance(receipt["passed"], bool) and set(receipt["files"]) == expected_files.keys()
     output("checked", "true")
     output("revision", current)
     output("passed", str(receipt["passed"]).lower())
