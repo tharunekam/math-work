@@ -85,10 +85,11 @@ def solve(parity,u,free,k):
  local=min(max(Fraction(table[x][1],table[x][0]) for x in scenario) for scenario in scenarios)
  return dict(parity=parity,U=u,free=free,k=k,minimum=str(local),rows=[dict(loss=x,N=n,survive=v) for x,(n,v) in table.items()])
 if __name__=='__main__':
- targets=[(1,(7,11,13,17,23,31)),(1,(7,11,13,17,23,29)),(0,(7,11,13,19,23,29)),(0,(7,11,13,19,23,31))]
- records=[solve(p,u,(11,),19+p) for p,u in targets]
- expected=['5483952/239692775','4845753/220208072','397091/115995969','415994/255827593']
- assert [r['minimum'] for r in records]==expected
- assert [len(r['rows']) for r in records]==[4,14,146,46]
- Path('hybrid_next_0_4.json').write_text(json.dumps(records,sort_keys=True,separators=(',',':'))+'\n')
- print('positive',expected)
+ # Exact previously failed fixed-digit tuples, using one free squared digit.
+ targets=[[1,[7,11,13,17,23,31]],[1,[7,11,13,17,23,29]],[0,[7,11,13,19,23,29]],[0,[7,11,13,19,23,31]],[0,[7,11,13,19,29,31]],[0,[7,11,13,23,29,31]],[1,[7,11,13,19,23,29]],[1,[7,11,13,19,29,31]]]
+ records=[solve(p,tuple(u),(11,),19+p) for p,u in targets]
+ assert [r['minimum'] for r in records]==["5483952/239692775","4845753/220208072","397091/115995969","415994/255827593","1094317/46278133","2403453/196511294","48945/246114904","3023359/331720088"]
+ assert [len(r['rows']) for r in records]==[4,14,146,46,65,46,14,14]
+ for rows,name in [(records[:4],'hybrid_next_0_4.json'),(records[4:],'hybrid_next_4_9.json')]:
+  Path(name).write_text(json.dumps(rows,sort_keys=True,separators=(',',':'))+'\n')
+ print('positive',len(records))
