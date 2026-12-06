@@ -24,8 +24,10 @@ export function genericCover(abc) {
     const center=split?0:[2,1,0][omitted];
     const order=[center,...[0,1,2].filter(i=>i!==center)];
     const A=order.map(i=>abc[i]), D=order.map(i=>row.ds[i]);
+    const [a,b,c]=A.map(BigInt);
+    const harmonic=2n*b*c===a*(b+c);
     let paired=split;
-    if(!paired&&[...row.per].sort((a,b)=>a-b)[1]<=2500) {
+    if(!paired&&!harmonic&&[...row.per].sort((a,b)=>a-b)[1]<=2500) {
       const pairs=[[0,1],[0,2],[1,2]];
       let orbitPairs=1;
       for(let i=0;i<3;i++) {
