@@ -13,9 +13,17 @@ from forward_tables import lookup
 from native_project import configure
 
 
-def run(build, prior, exe, right):
+def run(build, prior, exe, right, class_key=None):
     assert right in (14,21,22)
-    if right==14:
+    use_twenty = class_key is not None
+    if use_twenty:
+        assert right == 21 and class_key == 1461
+        from rank20_kernel import restore_twenty, score_twenty, word_pages
+        case = json.loads((HERE/f"matrix/rank20-class{class_key}.json").read_bytes())
+        assert len(case["words"]) == len(set(case["words"])) == 8446
+        assert all(w % 4096 == class_key for w in case["words"])
+        records = [case]
+    elif right==14:
         tails=sorted(map(int,json.loads((CENSUS/"tail14-full-fibres.json").read_bytes())))
         report=json.loads((HERE/"matrix/extremal14-twelve.json").read_bytes())
         records=[dict(right=14,words=tails,demand=19,report=report)]
@@ -37,6 +45,10 @@ def run(build, prior, exe, right):
     dependency="PrefixMatrix" if right==14 else "ImplicitMatrix"
     copy(dependency)
     restore(dependency)
+    if use_twenty:
+        cap20 = restore_twenty(build, version)
+        shutil.copyfile(HERE/"TwentyScore.lean", build/"TwentyScore.lean")
+        stock.kernel(build, "TwentyScore")
     if right==14:
         shutil.copyfile(HERE/"TwelveScore.lean",build/"TwelveScore.lean")
         stock.kernel(build,"TwelveScore")
@@ -58,7 +70,8 @@ def run(build, prior, exe, right):
         stock.kernel(build,name)
         return name
     results=[]
-    for size in ([12] if right==14 else [1,8,32,128]):
+    sizes = [len(records[0]["words"])] if use_twenty else ([12] if right==14 else [1,8,32,128])
+    for size in sizes:
         example=next(v for v in records if v["right"]==right and len(v["words"])==size)
         words=example["words"]
         assert all(w<2**45 and w.bit_count()==right and
@@ -66,14 +79,19 @@ def run(build, prior, exe, right):
         target=19 if right==14 else 41-right
         assert target==example["demand"]
         stem=f"PhysicalR{right}N{size}"
+        if use_twenty:
+            stem += f"Class{class_key}"
         space="Erdos142Interval90.CrossingMatrix."+stem
         table=[sum(((w>>j)&1)<<i for i,w in enumerate(words)) for j in range(45)]
         universe=2**size-1
         columns=lookup("j",[hex(v) for v in table])
-        lines=[f"def enc : Encoding := ⟨{size},{hex(universe)},fun j => {columns}⟩",
-               "def originalWords : List Nat := "+str(words),
-               "theorem verified : enc.verify 0 originalWords = true := by decide +kernel",
-               f"theorem populations : originalWords.all (fun w => decide (count w.testBit 0 45 = {right})) = true := by decide +kernel"]
+        lines=[f"def enc : Encoding := ⟨{size},{hex(universe)},fun j => {columns}⟩"]
+        if use_twenty:
+            lines.extend(word_pages(words, right))
+        else:
+            lines.extend(["def originalWords : List Nat := "+str(words),
+                "theorem verified : enc.verify 0 originalWords = true := by decide +kernel",
+                f"theorem populations : originalWords.all (fun w => decide (count w.testBit 0 45 = {right})) = true := by decide +kernel"])
         reverse=[[] for _ in range(45)]
         crossing=[[] for _ in range(45)]
         rterms=[[] for _ in range(45)]
@@ -111,8 +129,14 @@ def run(build, prior, exe, right):
             lines += ["theorem completeTail : Erdos142Interval90.TruthColumns.validMasks 23 14 = "
                       "Erdos142Interval90.TwoBlockCensus.listed originalWords := by decide +kernel"]
         deps=[dependency]+(["TwelveScore"] if right==14 else [])
+        if use_twenty:
+            deps.append("TwentyScore")
         base=kernel(stem+"Base",deps,space,lines)
         score="Erdos142Interval90.TwelveScore.weight" if right==14 else "availableCount"
+        valid_score = "availableCount_valid"
+        if use_twenty:
+            score = "Erdos142Interval90.TwentyScore.weight"
+            valid_score = "Erdos142Interval90.TwentyScore.valid"
         visited=0
         def visit(state):
             nonlocal visited
@@ -123,6 +147,8 @@ def run(build, prior, exe, right):
             assert need>0
             available=((1<<n)-1) & ~banned
             room=(sum(small[(available>>j)&4095] for j in range(0,n,12)) if right==14 else available.bit_count())
+            if use_twenty:
+                room = score_twenty(n,available,cap20)
             if room<need:
                 return 1,None
             j=n-1
@@ -188,7 +214,7 @@ def run(build, prior, exe, right):
             endpoint=[
             "theorem upper {s : Nat → Bool} (free : Free s 90) (member : mask s 45 45 ∈ originalWords) : count s 0 90 ≤ 40 := by",
             "  have represented := Encoding.represents (enc.of_verified originalWords 0 verified member)",
-            f"  have left := upper_of_matrix free availableCount availableCount_valid rev enc cross represented {target} {final}",
+            f"  have left := upper_of_matrix free {score} {valid_score} rev enc cross represented {target} {final}",
             "  have size := of_decide_eq_true (List.all_eq_true.mp populations _ member)",
             "  rw [← right_population s] at size",
             "  have whole : count s 0 90 = count s 0 45 + count s 45 45 := count_append s 0 45 45",
@@ -197,10 +223,13 @@ def run(build, prior, exe, right):
         ax=stock.audit(build,stem+"Audit",[(end,space+".upper"),("ImplicitMatrix","Erdos142Interval90.CrossingMatrix.upper_of_matrix")]+([(end,space+".whole")] if right==14 else []))
         result=dict(right=right,count=size,states=nodes,ground=len(leaves),branches=len(joins),axioms=ax,
                     first=words[0],last=words[-1],source=os.environ["GITHUB_SHA"],compiler=version,exit_status=0)
+        if use_twenty:
+            result.update(central_width=12, central_prefix=class_key, capacity_width=20)
         results.append(result)
         (build/(stem+"-receipt.json")).write_text(json.dumps(result,indent=2)+"\n")
         print(json.dumps(result),flush=True)
 
 
 if __name__=="__main__":
-    run(*(Path(p).resolve() for p in sys.argv[1:4]),int(sys.argv[4]))
+    run(*(Path(p).resolve() for p in sys.argv[1:4]),int(sys.argv[4]),
+        int(sys.argv[5]) if len(sys.argv)>5 else None)
