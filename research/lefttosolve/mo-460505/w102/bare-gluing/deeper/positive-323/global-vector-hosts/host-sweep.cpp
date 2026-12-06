@@ -21,8 +21,71 @@ static int line_id(int x,int y){array<int,4> p{rep3[x],rep3[y],rep3[add(x,y)],re
 static bool test(const unsigned char*bits,int d,int s){int k=n*d+s;return (bits[k>>3]>>(k%8))&1;}
 static void set_cell(unsigned char*bits,int d,int s){int k=n*d+s;bits[k>>3]|=1<<(k%8);}
 static int combine(int old,int s){return old==-1||old==s?s:-2;}
+// Additional constraints for a signed vector host on thirteen projective axes.
+// A signed source carried by its table can force another local signed line. A
+// nonzero forced family meeting a candidate host must lie wholly in that host:
+// all four support directions are nonshort and such a direction has a unique host.
+struct ExtraRules {
+ struct Imp {int from,to;}; vector<Imp> implies[n];
+ vector<vector<int>> forbiddenTogether[n];
+ array<array<unsigned char,13>,m> rows{};
+ long long changed=0, removed=0, scalarRows=0;
+ void load(const string& path){
+   ifstream in(path); if(!in)throw runtime_error("no signed rule input");
+   char kind; size_t ni=0,nc=0;
+   while(in>>kind){
+     if(kind=='I'){int x,y;if(!(in>>x>>y)||x<0||x>=n*n||y<0||y>=n*n)throw runtime_error("bad signed consequence");
+       implies[x/n].push_back({x,y});++ni;}
+     else if(kind=='C'){int k;if(!(in>>k)||k<2||k>7)throw runtime_error("bad forbidden combination length");
+       vector<int> cells(k);for(auto&v:cells)if(!(in>>v)||v<0||v>=n*n)throw runtime_error("bad forbidden literal");
+       forbiddenTogether[cells[0]/n].push_back(move(cells));++nc;}
+     else throw runtime_error("unknown signed rule tag");
+   }
+   if(!in.eof()||ni<390||nc!=8453)throw runtime_error("incomplete signed rule bank");
+ }
+ void filter(Bits& allow,const array<int,13>&axes,const int*marker,const int*local,const int*axisIndex,const int tag){
+   struct Test {vector<int> lhs;int rhs;}; vector<Test> tests;
+   auto inside=[&](int x){return marker[x]==tag;};
+   auto encoded=[&](int v){return 27*axisIndex[v/n]+local[v%n];};
+   auto fits=[&](int v){return inside(v/n)&&inside(v%n);};
+   for(int d:axes){
+     for(const auto& rule:implies[d]){
+       if(!fits(rule.from))continue;
+       int e=rule.to/n,t=rule.to%n;
+       bool meets=inside(e)||(t!=0&&(inside(t)||inside(add(e,t))||inside(sub(e,t))));
+       if(meets)tests.push_back({{encoded(rule.from)},fits(rule.to)?encoded(rule.to):-1});
+     }
+     for(const auto& clause:forbiddenTogether[d]){
+       vector<int> hit;for(int v:clause){if(!fits(v))break;hit.push_back(encoded(v));}
+       if(hit.size()==clause.size())tests.push_back({move(hit),-1});
+     }
+   }
+   if(tests.empty())return;
+   Bits initial=allow;
+   for(const auto& test:tests){
+     for(int j=0;j<words;j++){
+       uint64_t prohibited=allow[j];
+       for(int cell:test.lhs)prohibited&=incidence[cell/27][cell%27][j];
+       if(test.rhs>=0)prohibited&=~incidence[test.rhs/27][test.rhs%27][j];
+       allow[j]&=~prohibited;
+     }
+   }
+   long long drop=0;for(int j=0;j<words;j++)drop+=__builtin_popcountll(initial[j]&~allow[j]);
+   if(drop){changed++;}removed+=drop;
+   if(tag%83==0){
+     for(int i=0;i<m;i++)if(initial[i/64]&(uint64_t(1)<<(i%64))){
+       bool good=true;auto carries=[&](int cell){return rows[i][cell/27]==cell%27;};
+       for(const auto& test:tests){
+         if(all_of(test.lhs.begin(),test.lhs.end(),carries)&&(test.rhs<0||!carries(test.rhs))){good=false;break;}
+       }
+       if(good!=bool(allow[i/64]&(uint64_t(1)<<(i%64))))throw runtime_error("scalar-template crosscheck disagrees");
+       scalarRows++;
+     }
+   }
+ }
+};
 int main(int argc,char**argv){
- if(argc!=5&&argc!=6){cerr<<"usage: host-sweep directory begin end output-prefix [canonical-labels.bin]\n";return 2;}
+ if(argc<5||argc>7){cerr<<"usage: host-sweep directory begin end output-prefix [canonical-labels.bin]\n";return 2;}
  string dir=argv[1],out=argv[4];int begin=stoi(argv[2]),end=stoi(argv[3]);if(begin<0||end>925771||begin>=end)return 2;
  for(int x=0;x<n;x++)for(int y=0;y<n;y++)plus3[x][y]=(x+y)%3+3*plus3[x/3][y/3];
  vector<int> localAxes;for(int x=0;x<n;x++){neg3[x]=add(x,x);rep3[x]=min(x,int(neg3[x]));if(x>0&&x<27&&x==rep3[x])localAxes.push_back(x);}
@@ -33,10 +96,11 @@ int main(int argc,char**argv){
  ifstream non(dir+"/nonshort.txt");while(non>>d)nonshort[d]=true;
  ifstream ng(dir+"/native.txt");int ns=0;while(ng>>d){native[d]=true;++ns;}if(ns!=144)throw runtime_error("native support count");
  ifstream mask(dir+"/forbidden.bin",ios::binary);mask.read(reinterpret_cast<char*>(forbidden),sizeof(forbidden));if(mask.gcount()!=sizeof(forbidden)||mask.peek()!=EOF)throw runtime_error("bad signed mask");
- ifstream tmpl(dir+"/templates.txt");for(int i=0;i<m;i++)for(int a=0;a<13;a++){if(!(tmpl>>s)||s<0||s>=27)throw runtime_error("bad intrinsic template");incidence[a][s][i/64]|=1ULL<<(i%64);}
+ ExtraRules rules;if(argc==7)rules.load(argv[6]);
+ ifstream tmpl(dir+"/templates.txt");for(int i=0;i<m;i++)for(int a=0;a<13;a++){if(!(tmpl>>s)||s<0||s>=27)throw runtime_error("bad intrinsic template");incidence[a][s][i/64]|=1ULL<<(i%64);rules.rows[i][a]=s;}
  if(tmpl>>s)throw runtime_error("too many templates");
  vector<uint32_t> labels;vector<uint32_t> seen;vector<uint16_t> firstCell;
- if(argc==6){
+ if(argc>=6){
   const size_t count=3481ULL*n;labels.resize(count);seen.assign(count,0);firstCell.resize(count);
   ifstream lb(argv[5],ios::binary);lb.read(reinterpret_cast<char*>(labels.data()),count*4);
   if(lb.gcount()!=static_cast<streamsize>(count*4)||lb.peek()!=EOF||*max_element(labels.begin(),labels.end())>=count)throw runtime_error("invalid membership labels");
@@ -95,6 +159,7 @@ int main(int argc,char**argv){
      for(int j=0;j<words;j++)allow[j]&=~(a[j]^b[j]);}
     nvalid=0;for(auto v:allow)nvalid+=__builtin_popcountll(v);if(!nvalid)continue;
    }
+   if(argc==7){rules.filter(allow,axes,marker,local,axisIndex,tag);nvalid=0;for(auto v:allow)nvalid+=__builtin_popcountll(v);if(!nvalid)continue;}
    legal++;tables+=nvalid;
    for(int a=0;a<13;a++)for(int v=0;v<27;v++){int dd=axes[a],ss=pts[v];if(test(possible,dd,ss))continue;
     const auto& b=incidence[a][v];for(int j=0;j<words;j++)if(allow[j]&b[j]){set_cell(possible,dd,ss);break;}}
@@ -103,6 +168,6 @@ int main(int argc,char**argv){
  if(idx!=925771||visited!=end-begin)throw runtime_error("incomplete reduced-echelon traversal");
  ofstream raw(out+".bin",ios::binary);raw.write(reinterpret_cast<char*>(possible),sizeof(possible));raw.close();
  long long cells=0;for(auto b:possible)cells+=__builtin_popcount(b);
- ofstream stats(out+".json");stats<<"{\"begin\":"<<begin<<",\"end\":"<<end<<",\"visited\":"<<visited<<",\"disjoint\":"<<disjoint<<",\"consistent_prescriptions\":"<<prescribed<<",\"supports\":"<<legal<<",\"templates\":"<<tables<<",\"possible_cells\":"<<cells<<"}\n";
+ ofstream stats(out+".json");stats<<"{\"begin\":"<<begin<<",\"end\":"<<end<<",\"visited\":"<<visited<<",\"disjoint\":"<<disjoint<<",\"consistent_prescriptions\":"<<prescribed<<",\"supports\":"<<legal<<",\"templates\":"<<tables<<",\"possible_cells\":"<<cells<<",\"hosts_tightened_by_rules\":"<<rules.changed<<",\"templates_removed_by_rules\":"<<rules.removed<<",\"scalar_rows_checked\":"<<rules.scalarRows<<"}\n";
  cout<<"range "<<begin<<' '<<end<<" disjoint "<<disjoint<<" host geometries "<<legal<<" signed models "<<tables<<" distinct signed cells "<<cells<<"\n";
 }
