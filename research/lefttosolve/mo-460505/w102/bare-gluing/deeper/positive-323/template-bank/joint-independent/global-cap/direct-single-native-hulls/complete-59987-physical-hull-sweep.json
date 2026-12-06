@@ -1,0 +1,162 @@
+{
+  "specimen": 323,
+  "native_science_base": "3e2e78794a1f73f8afeca9500101a240efed14b8",
+  "scope": "Every three-point seed under original signed rows plus any one of the 59,987 individually permitted native models, using signed pair joins alone.",
+  "ranges": [
+    [
+      0,
+      300
+    ],
+    [
+      300,
+      2000
+    ],
+    [
+      2000,
+      4000
+    ],
+    [
+      4000,
+      6000
+    ],
+    [
+      6000,
+      8000
+    ],
+    [
+      8000,
+      10000
+    ],
+    [
+      10000,
+      12000
+    ],
+    [
+      12000,
+      14000
+    ],
+    [
+      14000,
+      16000
+    ],
+    [
+      16000,
+      18000
+    ],
+    [
+      18000,
+      20000
+    ],
+    [
+      20000,
+      22000
+    ],
+    [
+      22000,
+      24000
+    ],
+    [
+      24000,
+      26000
+    ],
+    [
+      26000,
+      28000
+    ],
+    [
+      28000,
+      30000
+    ],
+    [
+      30000,
+      32000
+    ],
+    [
+      32000,
+      34000
+    ],
+    [
+      34000,
+      36000
+    ],
+    [
+      36000,
+      38000
+    ],
+    [
+      38000,
+      40000
+    ],
+    [
+      40000,
+      42000
+    ],
+    [
+      42000,
+      44000
+    ],
+    [
+      44000,
+      46000
+    ],
+    [
+      46000,
+      48000
+    ],
+    [
+      48000,
+      50000
+    ],
+    [
+      50000,
+      52000
+    ],
+    [
+      52000,
+      54000
+    ],
+    [
+      54000,
+      56000
+    ],
+    [
+      56000,
+      58000
+    ],
+    [
+      58000,
+      59987
+    ]
+  ],
+  "total": 59987,
+  "sweep_input_sha256": "b7b6b312739d4c40f1e7e056fb90aa1c580d7533470833aab3c36ba89216ba05",
+  "source_sha256": "fb5af24f28b6871b5fa1eec83a76d26aad160a9709c16eaf5255947f29b16e89",
+  "test_control_seed": [
+    "0",
+    "2",
+    "4",
+    "0",
+    "48",
+    "28",
+    "0",
+    "1",
+    "106108"
+  ],
+  "original_known_signed_projective_axes": 109,
+  "normalized_base_intersecting_line_closures": 3529,
+  "excluded_by_pair_joins_only": 0,
+  "closed_noncollinear_hulls_strictly_smaller_than_27": 0,
+  "range_convention": "zero-based, half-open in concatenated support/ordinal order",
+  "input_exporter": "a9031fdb9caaa7222d6f65d79d312ecffea69e7d",
+  "source": "dd61586aef4063adaf098afe5a9b205874b20754",
+  "compiler": "g++ -std=c++17 -O3 -Wall -Wextra native-physical-hulls.cpp -o native-physical-hulls",
+  "generator": "node export-native-hull-sweep.mjs cfg.json native-36-after-seven-fragment-obstructions.json host.mjs rebuild.mjs sweep.txt",
+  "run": "./native-physical-hulls sweep.txt BEGIN END evidence.txt",
+  "completeness": [
+    "A three-point set growing to at least four by known pair joins contains a known completed three-point line L plus its third seed point z. For growth past four a known line joining z to a point of L is required. Replacing the seed by the intersection of these two known lines and one other point on each generates the same partial signed hull. A closed noncollinear four-point result would already have every cross pair available and is covered by this same test.",
+    "Translate the intersection to zero. All pairs of raw signed direction representatives of the two intersecting known lines are enumerated. If both are original, the complete bare hull is one of 3,529 point sets up to translation. It can change only if one of the body's presently unassigned differences acquires a signed value from the model. Each such bare hull is examined by the differing-axis index. If neither its size nor its previously unknown pair data can change it was already classified on the original data. If either line is supplied by the native candidate, both orientations of each raw axis are enumerated directly.",
+    "Each candidate is tested for reaching 28 distinct points or stabilization below 27 with all pair sums assigned, starting with a noncollinear seed verified by obtaining more than three points."
+  ],
+  "positive_control": "The synthetic fixture with the original 109 labels and only D48=1132 yields 28 from [4,0,48]. Its one-literal witness is 48*2187+1132=106108; the original-label-only control is clear.",
+  "qualification": "Every input passes this necessary test. A common-line constraint from two distinct planes can still refute such a model, as demonstrated by independently archived proofs."
+}
