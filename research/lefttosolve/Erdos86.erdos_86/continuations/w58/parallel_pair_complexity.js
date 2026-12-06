@@ -1,0 +1,71 @@
+"use strict";
+
+function pop(x) {
+  let count=0;
+  for(;x;x&=x-1)count++;
+  return count;
+}
+function check(ok,message){if(!ok)throw Error(message);}
+function span(generators) {
+  let group=[0];
+  for(const v of generators)if(!group.includes(v)){
+    group=group.concat(group.map(x=>x^v));
+  }
+  return group;
+}
+function cosetMask(group,x){
+  let mask=0;
+  for(const u of group)mask|=1<<(x^u);
+  return mask;
+}
+function faces(n) {
+  const rows=1<<(n-1),v=(i,j)=>((1<<i)^(1<<j))>>1;
+  const tables=1<<rows,dir=[0,1];
+  const flags=dir.map(i=>Array.from({length:tables},(_,f)=>Array.from({length:n},(_,j)=>{
+    let flag=0;for(let x=0;x<rows;x++)if(((f>>x)&1)&&((f>>(x^v(i,j)))&1))flag|=1<<x;
+    return flag;
+  })));
+  let pairBounds=0,assignments=0,projections=0,zeroDefects=0;
+  const best={num:0,den:1,witness:null};
+  for(let subset=0;subset<(1<<(n-2));subset++){
+    const ks=Array.from({length:n-2},(_,a)=>a+2).filter(k=>(subset>>(k-2))&1);
+    const Q=span([v(0,1),...ks.map(k=>v(0,k))]),b=Q.length;
+    const cosets=[...new Set(Array.from({length:rows},(_,x)=>cosetMask(Q,x)))];
+    const charts=[];
+    for(let partition=0;partition<(1<<ks.length);partition++){
+      const U=span([v(0,1),...ks.filter((_,a)=>(partition>>a)&1).map(k=>v(0,k))]);
+      const V=span([v(0,1),...ks.filter((_,a)=>!((partition>>a)&1)).map(k=>v(1,k))]);
+      check(new Set(U.flatMap(u=>V.map(w=>u^w))).size===b,"tree generators span the face");
+      const sums=group=>Array.from({length:tables},(_,f)=>Array.from({length:rows},(_,x)=>pop(f&cosetMask(group,x))));
+      charts.push({left:sums(U),right:sums(V),size:U.length*V.length});
+    }
+    const getSums=(flag,i)=>flag.map((arr,f)=>cosets.map(c=>[Math.max(0,2*pop(f&c)-b),pop(arr[1-i]&c)]));
+    const sums=flags.map(getSums);
+    for(let f=0;f<tables;f++)for(let g=0;g<tables;g++){
+      const F=flags[0][f],G=flags[1][g],u=F[1],w=G[0];
+      const full=pop(u&w);
+      const dataI=sums[0][f],dataJ=sums[1][g];
+      let penalty=0,conditional=0,surplus=0;
+      for(let c=0;c<cosets.length;c++){
+        surplus+=dataI[c][0]*dataJ[c][0];conditional+=dataI[c][1]*dataJ[c][1];
+      }
+      for(const k of ks)penalty+=Math.min(pop(u^F[k]),pop(w^G[k]));
+      check(2*Math.abs(conditional-b*full)<=b*penalty,"two-sided product projection bound");
+      check(2*surplus<=b*(2*full+penalty),"directional surplus bound");
+      pairBounds++;
+      if(full===0)zeroDefects++;
+      if(penalty>0 && (surplus-b*full)*best.den>best.num*b*penalty){
+        best.num=surplus-b*full;best.den=b*penalty;best.witness={n,subset,f,g,full};
+      }
+      for(const c of charts) {
+        let total=0;
+        for(let x=0;x<rows;x++)total+=c.left[u][x]*c.right[w][x];
+        check(b*total===c.size*conditional,"conditional subgroup independence, all partitions");
+        projections++;
+      }
+      assignments++;
+    }
+  }
+  return {n,assignments,pairBounds,projections,zeroDefects,best};
+}
+console.log(JSON.stringify([2,3,4].map(faces),null,2));
