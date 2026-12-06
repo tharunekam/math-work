@@ -48,6 +48,8 @@ function atomicPairFilter(v) {
  }
  return true;
 }
+module.exports={allFourSpeedCandidates,atomicPairFilter};
+if(require.main===module){
 const all=allFourSpeedCandidates();
 const spectra=all.result.filter(atomicPairFilter);
 if(process.argv.includes("--list")) {
@@ -56,4 +58,5 @@ if(process.argv.includes("--list")) {
   console.log(JSON.stringify({allSubsets:635376,primitiveSubsets:all.bySize.reduce((a,b)=>a+b,0)+all.result.length,
     rejected:all.bySize.slice(1),afterSubsets:all.result.length,afterDistinctAtoms:spectra.length,
     byMinimum:Array.from({length:64},(_,i)=>spectra.filter(v=>v[0]===i+1).length)},null,2));
+}
 }
