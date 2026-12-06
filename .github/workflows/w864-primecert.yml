@@ -1,0 +1,35 @@
+name: W864 independent number-theory certificates
+on:
+  push:
+    branches: [research/math-fleet/w864]
+    paths:
+      - 'research/math-fleet/workers/w864/arithmetic/primecert.gp'
+      - '.github/workflows/w864-primecert.yml'
+permissions:
+  contents: read
+jobs:
+  primecert:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w864/arithmetic
+      - name: Install PARI and record the package version
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp
+          dpkg-query -W pari-gp
+      - name: Produce certificates with independently verifiable elliptic-curve points
+        shell: bash
+        run: |
+          set -euo pipefail
+          gp -q -f research/math-fleet/workers/w864/arithmetic/primecert.gp | tee primecert.log
+          grep -q '^CERTIFICATE_RUN_COMPLETE ' primecert.log
+          ! grep -q '^COMPOSITE ' primecert.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w864-ecpp-${{ github.run_id }}
+          path: primecert.log
