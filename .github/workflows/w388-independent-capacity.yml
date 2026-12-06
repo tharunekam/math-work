@@ -1,0 +1,69 @@
+name: W388 exact monotonicity of independent prime-row capacity certificates
+on:
+  push:
+    branches: [verification/w388-wheel-residue-gaps-20261205]
+    paths:
+      - '.github/workflows/w388-independent-capacity.yml'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/independent-capacity/IndependentCapacity.lean'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          sparse-checkout: research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/independent-capacity
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Restore the exact catalog Mathlib pin and check finite certificate comparisons
+        run: |
+          set -euo pipefail
+          mkdir result
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cp "worker/research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/independent-capacity/IndependentCapacity.lean" result/IndependentCapacity.lean
+          cp result/IndependentCapacity.lean mathlib/
+          cd mathlib
+          git rev-parse HEAD > ../result/mathlib.txt
+          lean --version > ../result/toolchain.txt
+          sha256sum IndependentCapacity.lean > ../result/source.sha256
+          lake exe cache get Mathlib.lean
+          echo 'lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o ../result/IndependentCapacity.olean IndependentCapacity.lean' > ../result/command.txt
+          rc=0
+          lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o ../result/IndependentCapacity.olean IndependentCapacity.lean > ../result/IndependentCapacity.log 2>&1 || rc=$?
+          echo "$rc" > ../result/exit.txt
+          cat ../result/IndependentCapacity.log
+          test "$rc" = 0
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          proofs = {}
+          for row in Path('../result/IndependentCapacity.log').read_text().splitlines():
+              obj = json.loads(row)
+              assert obj['severity'] == 'information'
+              name, ax = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]", obj['data']).groups()
+              values = set(ax.split(', '))
+              assert values <= {'propext', 'Classical.choice', 'Quot.sound'}
+              proofs[name] = sorted(values)
+          assert set(proofs) == {'WheelIndependentCapacity.'+name for name in ('capacity_antitone', 'stock_restriction', 'certificate_monotone', 'certificate_le_stock', 'cutoff_certificate_monotone')}
+          Path('../result/accepted.json').write_text(json.dumps(proofs, indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w388-independent-capacity-${{ github.sha }}
+          path: result/
+          retention-days: 30
