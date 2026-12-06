@@ -35,13 +35,15 @@ private theorem movingStars_hit {xs : List ℕ} {start i x edge : ℕ}
       have same := Option.some.inj atIndex
       subst x
       simp only [Nat.add_zero] at moved incident
-      simp [movingStars,moved,Nat.testBit_or,incident]
+      simp only [movingStars,if_neg moved,Nat.testBit_or,incident,Bool.true_or]
     | succ i =>
       change tail[i]? = some x at atIndex
       have shift : start+(i+1) = start+1+i := by omega
       rw [shift] at moved incident
       have tailHit := ih (start := start+1) atIndex moved incident
-      by_cases same : head = start <;> simp [movingStars,same,Nat.testBit_or,tailHit]
+      by_cases same : head = start
+      · simpa only [movingStars,if_pos same] using tailHit
+      · simp only [movingStars,if_neg same,Nat.testBit_or,tailHit,Bool.or_true]
 
 private theorem unmoved_name {xs : List ℕ} {i edge : ℕ} (inside : i < xs.length)
     (clear : (movingStars 0 xs).testBit edge = false) (incident : (vertexStar i).testBit edge = true) :
