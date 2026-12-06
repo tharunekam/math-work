@@ -92,12 +92,13 @@ theorem Frame.flip {J I : Type*} [DecidableEq J] [DecidableEq I]
     subst i
     by_cases h : k = j
     · subst k
-      simp [flip]
+      simp only [Frame.point_axis, CoordinateFaceGraph.flip, Function.update_self]
     · have hne : p.axis k ≠ p.axis j := fun hh => h (p.axis.injective hh)
-      simp [flip,Function.update_of_ne h,Function.update_of_ne hne]
+      simp only [Frame.point_axis, CoordinateFaceGraph.flip,
+        Function.update_of_ne h, Function.update_of_ne hne]
   · have hne : i ≠ p.axis j := fun he => hi ⟨j,he.symm⟩
     rw [p.point_fixed _ hi]
-    simp [flip,Function.update_of_ne hne,p.point_fixed v hi]
+    rw [CoordinateFaceGraph.flip, Function.update_of_ne hne, p.point_fixed v hi]
 
 theorem Frame.moving {J I : Type*} [Fintype J] [Fintype I] (p : Frame J I) (f : Face J) :
     (moving f).map p.axis = moving (p.cell f) := by
@@ -141,7 +142,7 @@ theorem Frame.empty_iff {J I : Type*} [DecidableEq J] [DecidableEq I]
     have hthrough : Through f w := (p.through f w).mp (hw.symm ▸ hv)
     have hn := h w hthrough j ((p.cell_axis f j).symm.trans hi)
     apply hn
-    change H.Adj (p.point w) (p.point (flip w j))
+    change H.Adj (p.point w) (p.point (CoordinateFaceGraph.flip w j))
     rwa [p.flip,hw]
   · intro h v hv j hj he
     have hn := h (p.point v) ((p.through f v).mpr hv) (p.axis j) ((p.cell_axis f j).trans hj)

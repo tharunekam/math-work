@@ -64,7 +64,11 @@ private theorem align (E : Finset (Face I)) (hp : HasPartners E)
     (S : Finset I) (hn : ∀ s ∈ S, ∀ q ∈ E, q s ≠ none) (f : Face I) (hf : f ∈ E) :
     clamp S f ∈ E := by
   induction S using Finset.induction_on with
-  | empty => simpa only [clamp, Finset.notMem_empty, if_false] using hf
+  | empty =>
+    have he : clamp (∅ : Finset I) f = f := by
+      funext i
+      simp [clamp]
+    exact he.symm ▸ hf
   | @insert a S ha ih =>
     have hS : ∀ s ∈ S, ∀ q ∈ E, q s ≠ none :=
       fun s hs => hn s (Finset.mem_insert_of_mem hs)
@@ -74,7 +78,7 @@ private theorem align (E : Finset (Face I)) (hp : HasPartners E)
       by_cases h : i = a
       · subst i
         simp [clamp]
-      · simp [clamp,h,Function.update_of_ne h]
+      · simp [clamp,h]
     rwa [heq] at he
 
 private theorem option_at (t : Option Bool) :
@@ -121,11 +125,11 @@ private theorem triangle_corner (E : Finset (Face I)) (hp : HasPartners E)
   have ga : g a ≠ none := by
     intro he
     have hv := (mem_moving g a).mpr he
-    simpa [hbcg,hab,hac] using hv
+    simp [hbcg,hab,hac] at hv
   have hb : h b ≠ none := by
     intro he
     have hv := (mem_moving h b).mpr he
-    simpa [hach,hab.symm,hbc] using hv
+    simp [hach,hab.symm,hbc] at hv
   have hF : Through (clamp S f) x := point f (Or.inl fa) (Or.inl fb)
     (by simpa [x,hac.symm,hbc.symm] using option_at (f c))
   have hG : Through (clamp S g) x := point g (by simpa [x] using option_at (g a))
@@ -167,7 +171,7 @@ theorem common_of_intersects (E : Finset (Face I)) (hne : E.Nonempty) (hp : HasP
     ∃ i, ∀ q ∈ E, i ∈ moving q := by
   classical
   by_contra hn
-  push_neg at hn
+  push Not at hn
   have hit (q r : Face I) (hq : q ∈ E) (hr : r ∈ E) (x y : I)
       (hm : moving r = {x,y}) : x ∈ moving q ∨ y ∈ moving q := by
     have h := meet q hq r hr

@@ -36,12 +36,14 @@ theorem upper (F : X → Y) (s : X → ℝ) (w : Y → ℝ)
     _ ≤ 1 * |w y| := mul_le_mul_of_nonneg_right (h y) (abs_nonneg _)
     _ = _ := one_mul _
 
+omit [Fintype Y] in
 theorem fiberMass_of_bijective (F : X → Y) (hF : Function.Bijective F)
     (s : X → ℝ) (x : X) : fiberMass F s (F x) = s x := by
   classical
   have eqx (z : X) : (F z = F x) ↔ z = x := ⟨fun h => hF.1 h, congrArg F⟩
   simp [fiberMass, eqx]
 
+omit [Fintype Y] in
 theorem unit_bound_of_bijective (F : X → Y) (hF : Function.Bijective F)
     (s : X → ℝ) (hs : ∀ x, |s x| ≤ 1) : ∀ y, |fiberMass F s y| ≤ 1 := by
   intro y
