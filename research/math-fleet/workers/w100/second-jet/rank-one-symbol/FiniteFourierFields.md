@@ -2,7 +2,7 @@
 
 Let \(E\) be a finite-dimensional real Euclidean space and \(C(x)=\sum_{k\in S}e^{i k\cdot x}B_k\) a finite real Fourier sum of symmetric cubic tensors, with \(B_{-k}=\overline{B_k}\). The frequencies may be arbitrary real covectors. Suppose that JD Jones's fourth midpoint equation \(Q_C(DC)=0\) holds on a nonempty open set.
 
-**Theorem.** For \(\dim E\le3\), the field is constant. In dimensions four and five there are strong restrictions on any potential example. Every exposed coefficient has totally isotropic complex image orthogonal to the entire real frequency span. In dimension four, a nonconstant example would require exactly two independent frequency directions, and each extreme tensor would be a pure null cube in their common normal plane.
+**Theorem.** For \(\dim E\le3\), the field is constant. In dimensions four through seven there are strong restrictions on any potential example. Every exposed coefficient has totally isotropic complex image orthogonal to the entire real frequency span. In dimension four, a nonconstant example would require exactly two independent frequency directions, and each extreme tensor would be a pure null cube in their common normal plane.
 
 The coefficient argument is a W100 addition. The W403 worker independently reviewed the mixed coefficients, the cubic symmetry step and the selection of adjacent occupied frequencies. No sixth-order identity is needed here.
 
@@ -48,17 +48,34 @@ It follows that \(W\) annihilates \(k\) and the directions of all incident edges
 
 ## Low-dimensional null algebras
 
-On \(k^\perp_{\mathbb C}\) write \(L_x y=B(x,y)\). The identity \(x(x^2)=0\) implies \(L_{x^2}=-2L_x^2\) and \(L_x^3=0\), as derived in *CharacterFields.md*. If \(\dim k^\perp\le4\), any operator \(L_x\) with \(L_x^2\ne0\) has one Jordan block of size three and only size-one blocks besides it. Choose a chain \(L_x e_3=e_2,L_x e_2=e_1,L_x e_1=0\). We have \(L_x^2 x=0\), so \(x^2=L_x x=b e_1\), with \(b\ne0\) since \(L_{x^2}\ne0\). Then
-\[
- L_{e_3}e_1=L_{e_1}e_3=-2e_1/b ,
-\]
-contradicting nilpotence of \(L_{e_3}\). Thus \(L_x^2=0\) for every \(x\), and \(L_{x^2}=0\) shows by polarization that every product lies in the radical. The extremal image \(W\) is therefore totally isotropic.
+For a nondegenerate symmetric bilinear form over \(\mathbb C\), the smallest dimension of a commutative metrized algebra satisfying \(x(x^2)=0\) but having a nonzero product of three elements is seven. Here “metrized” means \(\langle xy,z\rangle=\langle x,yz\rangle\); no associativity is assumed.
 
-For ambient dimensions four and five there must be room for a nonzero isotropic line in the complexification of the common frequency orthogonal complement, so the frequency span has codimension at least two. A one-dimensional span already forces a constant field. In dimension four only a two-dimensional frequency span could remain, and its normal two-plane contains only one-dimensional totally isotropic subspaces. This proves the stated necessary restrictions.
+Write \(L_xy=xy\). Polarization gives \(L_{x^2}=-2L_x^2\) and \(L_x^3=0\), as in *CharacterFields.md*. If some triple product is nonzero then some \(L_x^2\ne0\), by polarization of \(L_{x^2}\). As \(L_x^2\) is self-adjoint, there is \(y\) with \(h=\langle xy,xy\rangle\ne0\). Set
+\[
+ a=x^2,\quad b=y^2,\quad c=xy,\quad t=xc,\quad s=yc,\quad d=ab .
+\]
+The polarized identities give \(xb=-2s,\ ya=-2t,\ xt=ys=0,\ xs=yt=d/4,\ c^2=-d/2,\ ac=bc=0\). For instance \(ab=-2x(xb)=4xs\), and \(c^2=-x(yc)-y(xc)\) follows from the full polarization.
+
+The Gram form on \(D=\operatorname{span}(a,b,c)\) has only \(\langle a,b\rangle=-2h,\ \langle c,c\rangle=h\) and their transposes nonzero. Thus \(D\) is nondegenerate of dimension three. Also \(d\) is perpendicular to \(x,y,c\), by moving \(a\) or \(b\) onto that argument. Consequently
+\[
+ t,s\in D^\perp,\qquad
+ \langle t,t\rangle=\langle s,s\rangle=\langle t,s\rangle=0,\qquad
+ \langle t,y\rangle=\langle s,x\rangle=h,\quad
+ \langle t,x\rangle=\langle s,y\rangle=0.
+\]
+For example \(\langle t,b\rangle=-2\langle c,s\rangle=\langle d,y\rangle\) and \(\langle t,s\rangle=\langle c,d\rangle/4\). The projections of \(x,y\) to \(D^\perp\) therefore pair nondegenerately with the totally isotropic plane spanned by \(s,t\), giving \(\dim D^\perp\ge4\).
+
+Equality is attained on the seven vectors \(x,y,a,b,c,t,s\). Take the products \(x^2=a,\ y^2=b,\ xy=c,\ xc=t,\ yc=s,\ xb=-2s,\ ya=-2t\), their symmetric counterparts and zero elsewhere. Set the symmetric form by \(\langle a,b\rangle=-2,\ \langle c,c\rangle=\langle x,s\rangle=\langle y,t\rangle=1\), with all other entries zero. The table has nondegenerate invariant form, satisfies the polarized identity on every basis triple, and \(x(xy)=t\ne0\). This proves sharpness of the algebraic bound. It supplies no Fourier field counterexample.
+
+For a Fourier vertex, the real frequency \(k\ne0\) is perpendicular to the image and lies in the radical. The nondegenerate space \(k^\perp_{\mathbb C}\) thus carries the entire product. If its dimension is at most six, the argument proves \(L_x^2=0\) for every \(x\), hence every product lies in the radical. The vertex image is totally isotropic.
+
+[Exact seven-dimensional multiplication and Gram replay](verify-null-algebra.mjs)
+
+For ambient dimensions four through seven there must be room for a nonzero isotropic line in the complexification of the common frequency orthogonal complement, so the frequency span has codimension at least two. A one-dimensional span already forces a constant field. In dimension four only a two-dimensional frequency span could remain, and its normal two-plane contains only one-dimensional totally isotropic subspaces. This proves the stated necessary restrictions.
 
 ## A transport constraint in the common frequency complement
 
-Write \(U=\operatorname{span}_{\mathbb R} S\) and \(N=U^\perp\). Suppose that the quadratic vector map \(n\mapsto B_k(n,n)\) on \(N\) is nonzero for each exposed vertex \(k\). This holds in particular in dimensions four and five after the preceding extremal-image result. Then on the whole domain
+Write \(U=\operatorname{span}_{\mathbb R} S\) and \(N=U^\perp\). Suppose that the quadratic vector map \(n\mapsto B_k(n,n)\) on \(N\) is nonzero for each exposed vertex \(k\). This holds in particular in dimensions four through seven after the preceding extremal-image result. Then on the whole domain
 \[
  C(x)(u,n,n')=0 \qquad(u\in U,\ n,n'\in N).
 \]
