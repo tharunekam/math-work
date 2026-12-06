@@ -26,7 +26,7 @@ theorem selected_pair_cap (a p q : ℕ)
   rcases ha with rfl | rfl <;> norm_num at * <;> omega
 
 theorem surplus_profile (a c s : ℕ)
-    (hs : 0 < s) (ha : 2*s ≤ a) (hc : 2*s ≤ c)
+    (_hs : 0 < s) (ha : 2*s ≤ a) (hc : 2*s ≤ c)
     (hn : a+s+c = 15) :
     s ≤ 3 ∧ (s = 3 → a = 6 ∧ c = 6) := by omega
 
