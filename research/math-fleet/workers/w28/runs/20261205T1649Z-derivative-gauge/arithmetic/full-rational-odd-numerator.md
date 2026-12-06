@@ -1,0 +1,23 @@
+# A full-window mean estimate for small odd part of the reduced numerator
+
+Fix a nonattained rational x in (0,1), constants C,A>0, and H→∞. Use the entire ordinary Euler prefix through H. For each squarefree label m with P⁺(m)≤H and |R_m−x|≤C/H, let g=gcd(m,φ(m)) and c/d=φ(m)/m in lowest terms, so φ(m)=gc and m=gd. A label's normalized mass is w=HV(H)/φ(m). Write u=odd(c), the odd part of c, and L=log log H. For any real 1≤U≤(log H)^A,
+
+    Σ_{u≤U} w ≤ O_{x,C,A}(U/log H) + o_{x,C,A}(U L²/log H) + o(1),   (1)
+
+where all little-o bounds are uniform in U in the displayed range. In particular u≤K log H/L² contributes o(1) for any fixed K. At a finite positive ordinary derivative, u L²/log H consequently tends to infinity in conditional probability in every fixed nondegenerate rescaled full-law interval about x, using the uniform post-H tail transfer. There is no restriction on the size of g, on the denominator layers, or on marked primes close to √H. This does not control contributions with larger odd part.
+
+## Two counts
+
+For large H the parent ratio c/d is in a compact subinterval of (0,1). Nonattainment and integral separation give d≫H and c≫H whenever the window is hit. At a given c the possible integers d are in one interval with length O(c/H). Each reduced c/d belongs to at most one squarefree m: after cancelling any common support, the largest prime in two different supports would divide only one denominator and none of the numerators. Since c/H is bounded below by a positive constant, the total normalized mass at c is O(1/log H), and its portion with g≥G is O(1/(G log H)). Here we used V(H)≪1/log H.
+
+Further, every possible denominator is cyclic: a prime retained in the reduced denominator d cannot divide φ(m), and φ(d)|φ(m). The cyclic integers have density tending to zero uniformly on all intervals whose length tends to infinity, independently of their location. Indeed for ε>0 choose finitely many odd primes ℓ with ∏(1−1/ℓ)<ε; for each ℓ choose finitely many primes q≡1 modulo ℓ with ∏(1−1/q)<ε/(number of chosen ℓ). A cyclic d either avoids all ℓ or contains one ℓ and avoids all its test q. These cases occupy at most 2ε of classes modulo their fixed product of distinct test primes by the Chinese remainder theorem and a union bound. Counting complete periods proves the uniform statement. For c/H→∞ the weight bound per c thus improves to o(1/log H) uniformly, even for one-sided bounded windows by enlargement to the symmetric window.
+
+Take N=exp(4(log H)²/L). The Rankin bound of b75e98aa090a459be313f3f7b4db1d7f59d6cc1b gives Σ_{m>N,P⁺(m)≤H}1/φ(m)≤H^(−3+o(1)), so these labels contribute o(1). For m≤N, each u≤U yields O(log N) possible numerators c=2^a u. The first counting bound with G=(log H)^(A+4) makes all g≥G negligible uniformly in U.
+
+Now g<G and odd(φ(m))=odd(g)u≤(log H)^(2A+4). There are at most O_A(L) odd non-Fermat primes dividing any m: each contributes an odd factor ≥3 to φ(m). If p is one of them, p−1=2^e b with b an odd divisor of odd(φ(m)) greater than 1, and e≤log₂N. Hence at a fixed pair c,g there are no more than (log H)^O_A(1) candidate non-Fermat primes (even counting every odd b in the allowed range). The number of subsets with O_A(L) factors is at most exp(O_A(L²)). For Fermat prime factors 2^(2^i)+1, their contributions 2^i to v₂(φ(m)) have unique binary subset sums. Thus at most 1+v₂(φ(m))≤1+log₂N Fermat subsets are possible. A factor 2 of m gives at most two choices. Consequently the total number of squarefree labels at a fixed c,g is at most exp(O_A(L²)). This is an upper bound, requiring no primality information about unknown Fermat numbers. The count of possible pairs c,g in this stage is also a fixed power of log H.
+
+Choose a sufficiently large constant B_A. Each label with c>H exp(B_A L²) costs at most O(H/[c log H]); summing the preceding label count and the polylogarithmically many pairs yields o(1). In the remaining shell
+
+    c_x H ≤ c ≤ H exp(B_A L²)
+
+each u leaves O_A(L²) exponents a. For fixed R>1, the range c≤RH has O_{R,x}(1) exponents per u. The per-c mass there gives O_{R,x}(U/log H). On c>RH the cyclic residue test makes the per-c bound ≤ε_R/log H with ε_R→0, uniformly once R is large. Thus for every R the mass, apart from the previously discarded o(1), is bounded by O_{R,x}(U/log H)+O_A(ε_R U L²/log H). One may absorb the O_{R,x}(U/log H) term into o(U L²/log H) by choosing R fixed, taking H→∞ first and then R→∞. This proves (1). The conditional assertion follows by normalizing by the putative derivative's positive limiting window mass and applying the tail transfer of 55e615e74b9ff8948a991a66d874e21dd58aac12.
