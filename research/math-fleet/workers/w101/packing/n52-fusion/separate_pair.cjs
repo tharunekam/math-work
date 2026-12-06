@@ -4,25 +4,29 @@
 // with two movable rectangles under the sole extra condition that the two
 // rectangles avoid one another. Every feasible pair is separated along at
 // least one axis. Prefix and suffix minima on that axis give an exact minimum.
-function bestSeparatePair(side, board, i, j, random=()=>0.5) {
+function bestSeparatePair(side, board, i, j, random=()=>0.5, penalties=null) {
   const stride=side+1;
-  const prefix=new Int32Array(stride*stride);
-  for(let l=0;l<board.length;l++)if(l!==i&&l!==j){
-    const {x,y,width,height}=board[l],x1=x+width,y1=y+height;
-    prefix[y*stride+x]++;prefix[y*stride+x1]--;
-    prefix[y1*stride+x]--;prefix[y1*stride+x1]++;
+  function integral(weights){
+    const prefix=new Int32Array(stride*stride);
+    for(let l=0;l<board.length;l++)if(l!==i&&l!==j){
+      const {x,y,width,height}=board[l],x1=x+width,y1=y+height;
+      const weight=weights?weights[l]:1;
+      prefix[y*stride+x]+=weight;prefix[y*stride+x1]-=weight;
+      prefix[y1*stride+x]-=weight;prefix[y1*stride+x1]+=weight;
+    }
+    for(let y=0;y<side;y++){
+      let row=0;
+      for(let x=0;x<side;x++){const p=y*stride+x;row+=prefix[p];prefix[p]=row+(y?prefix[p-stride]:0);}
+    }
+    // Convert cell multiplicities to a summed-area table with a zero border.
+    const sum=new Int32Array(stride*stride);
+    for(let y=0;y<side;y++){
+      let row=0;
+      for(let x=0;x<side;x++){row+=prefix[y*stride+x];sum[(y+1)*stride+x+1]=row+sum[y*stride+x+1];}
+    }
+    return sum;
   }
-  for(let y=0;y<side;y++){
-    let row=0;
-    for(let x=0;x<side;x++){const p=y*stride+x;row+=prefix[p];prefix[p]=row+(y?prefix[p-stride]:0);}
-  }
-  // Convert cell multiplicities to a summed-area table with a zero border.
-  const sum=new Int32Array(stride*stride);
-  for(let y=0;y<side;y++){
-    let row=0;
-    for(let x=0;x<side;x++){row+=prefix[y*stride+x];sum[(y+1)*stride+x+1]=row+sum[y*stride+x+1];}
-  }
-  function profiles(k) {
+  function profiles(k,sum) {
     const axes=[[],[]];
     for(let rot=0;rot<=1;rot++){
       const width=k+rot,height=k+1-rot;
@@ -41,7 +45,8 @@ function bestSeparatePair(side, board, i, j, random=()=>0.5) {
     }
     return axes;
   }
-  const p=profiles(board[i].k),q=profiles(board[j].k);
+  const leftSum=integral(penalties?.[i]),rightSum=penalties?integral(penalties[j]):leftSum;
+  const p=profiles(board[i].k,leftSum),q=profiles(board[j].k,rightSum);
   let best=null;
   for(let rev=0;rev<=1;rev++)for(let axis=0;axis<=1;axis++){
     const [a,b]=rev?[q,p]:[p,q];
