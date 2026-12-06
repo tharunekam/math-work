@@ -74,8 +74,13 @@ theorem mask_neighbors {m : Fin 8192} {F : Finset V} (h : encodes m F) (i : V) :
   apply Finset.sum_congr rfl
   intro j _
   rw [h j]
-  cases e : edge i.val j.val <;> by_cases hj : j ∈ F <;>
-    simp [A,selected,both,choose,e,hj]
+  by_cases adjacent : edge i.val j.val = true
+  · by_cases member : j ∈ F <;>
+      simp [A, selected, both, choose, adjacent, member]
+  · have absent : edge i.val j.val = false := by
+      cases value : edge i.val j.val <;> simp_all
+    by_cases member : j ∈ F <;>
+      simp [A, selected, both, choose, absent, member]
 
 theorem mask_crossing {m : Fin 8192} {F : Finset V} (h : encodes m F) :
     cutValue m.val = crossing F := by
@@ -106,7 +111,10 @@ theorem listed_information {m : Nat} (hm : m ∈ cutMasks) :
       simpa [allRestoring,h] using hr
     intro i out
     have z := of_every all i
-    exact Nat.le_of_ble_eq_true (by simpa only [out,either] using z)
+    have cmp : Nat.ble 16 (Nat.mul 2 (neighborhoodMass m i.val)) = true := by
+      simpa only [out, either] using z
+    change 16 ≤ Nat.mul 2 (neighborhoodMass m i.val)
+    exact Nat.le_of_ble_eq_true cmp
   | false =>
     right
     have v : both (Nat.beq (mass capacity m) 18)
@@ -118,7 +126,10 @@ theorem listed_information {m : Nat} (hm : m ∈ cutMasks) :
     refine ⟨Nat.eq_of_beq_eq_true a,?_⟩
     intro i inside
     have z := of_every b i
-    exact Nat.le_of_ble_eq_true (by simpa only [inside,no,either] using z)
+    have cmp : Nat.ble (Nat.mul 2 (neighborhoodMass m i.val)) 8 = true := by
+      simpa only [inside, no, either] using z
+    change Nat.mul 2 (neighborhoodMass m i.val) ≤ 8
+    exact Nat.le_of_ble_eq_true cmp
 
 theorem cut_cases (F : Finset V) :
     crossing F ≤ 166 ∨
