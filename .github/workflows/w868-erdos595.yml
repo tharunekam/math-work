@@ -6,8 +6,11 @@ on:
       - research/math-fleet/workers/w868/experiments/*.lean
       - research/math-fleet/workers/w868/proofs/Erdos595.erdos_595*.lean
       - research/math-fleet/workers/w868/reductions/Erdos595.erdos_595*.lean
-      - research/math-fleet/workers/w868/ci/verify.sh
+      - research/math-fleet/workers/w868/ci/**
       - .github/workflows/w868-erdos595.yml
+concurrency:
+  group: w868-erdos595-proof-replay
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
