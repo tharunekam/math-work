@@ -35,6 +35,17 @@ jobs:
       BC: ${{ github.workspace }}/batch
       CHECK_MEM: "6G"
     steps:
+      - name: Retire the prior queued version with the rejected Lean identifier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -eu
+          endpoint=repos/tharunekam/math-work/actions/runs/47664419174
+          current=$(gh api "$endpoint" --jq '[.status,.head_sha,.head_branch,.path] | join(" ")')
+          if [ "$current" = 'queued fd35b51e8dd7c0ea1c00758afaa4580751f59527 research/math-fleet/w844 .github/workflows/w844-bounded-middle.yml' ]; then
+            gh api --method POST "$endpoint/cancel"
+          fi
       - name: Read the claimed checker and exact private continuation sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:

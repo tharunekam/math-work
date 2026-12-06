@@ -41,7 +41,7 @@ if PART is not None:
         proof = "94acc7f9979fe93622672aa6cabc4aa1afc5e7b7"
         PROOF_FOLDER = "bounded/serial"
     if (ENDPOINT, PART) == (4, 2) and os.environ.get("W844_STRUCTURAL_ORDER") == "1":
-        proof = "6690ea13ef9148e612ee9f611205c6b510a6cff2"
+        proof = "696768bc8dcd25a9e36d520ab84133b67042f592"
         PROOF_FOLDER = "bounded/structural"
     EXPECTED_BLOBS["reductions/" + SECOND + ".H3.R1.lean"] = interval
     EXPECTED_BLOBS["proofs/" + SECOND + f".H3.R1.H{PART}.lean"] = proof
