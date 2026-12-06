@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 UPSTREAM = "https://github.com/lefttosolve2/open-math-agents.git"
 FORK = "https://github.com/tharunekam/open-math-agents.git"
-ROOTS = ("mo-151173", "mo-259626", "Erdos50.erdos_50", "mo-146359", "opg-dividing-up-the-unrestricted-partitions", "oeis-a065026", "oeis-a085807", "oeis-a392775", "mo-207565", "oeis-a234308", "oeis-a237016", "oeis-a253176", "mo-376777", "arxiv-2208.02623", "mo-111827", "mo-319167", "mse-3336724", "oeis-a124161", "oeis-a151413", "mo-353694", "mo-435681", "mo-369917", "mo-500554", "mo-373013", "mo-70379")
+ROOTS = ("mo-151173", "mo-259626", "Erdos50.erdos_50", "mo-146359", "opg-dividing-up-the-unrestricted-partitions", "oeis-a065026", "oeis-a085807", "oeis-a392775", "mo-207565", "oeis-a234308", "oeis-a237016", "oeis-a253176", "mo-376777", "arxiv-2208.02623", "mo-111827", "mo-319167", "mse-3336724", "oeis-a124161", "oeis-a151413", "mo-353694", "mo-435681", "mo-369917", "mo-500554", "mo-373013", "mo-70379", "mse-3099983", "mse-4564628", "mo-479419", "mo-348005", "mse-3450481", "mo-516909", "mo-429053", "oeis-a060394")
 
 
 def git(repo, *args, seconds=180):
