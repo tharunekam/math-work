@@ -13,7 +13,7 @@ root = Path(os.environ["GITHUB_WORKSPACE"])
 prefix = "research/math-fleet/workers/w50/runs/20261204-erdos132"
 base = root / "evidence" / prefix
 groups = [
-    ("evidence", "finite", ["LatticeDirections"]),
+    ("evidence", "finite", ["LatticeDirections", "ProjectionSweepRanks"]),
     ("evidence", "incidence", ["DirectionIncidence", "DirectionCardinality"]),
     ("evidence", "finite", ["LatticeDirectionCardinality", "ProjectionSweepCoordinates"])
 ]
