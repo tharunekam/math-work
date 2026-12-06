@@ -1,3 +1,7 @@
+## Rank-three formal proof batch, 08:52 UTC
+
+Two new Lean sources give the eight-cube construction as an actual subgraph of the hypercube, and the covered-square conclusion on two private three-probe rows with uniform marginals. Both await the pinned kernel check. The exact unrestricted theorem still has one open proof obligation. The Q9 boundary theorem has passed its separate checker.
+
 ## 2026-12-06. Private parity sketches and shifted squares
 
 The unrestricted target remains `type_of% @Erdos86.erdos_86`. Its equivalence to `MathFleet.W58.EmptySquare.CofinalSparseWitnesses` was checked earlier. The root draft still has one unfinished proof. The new results below are finite arguments and reproducible exact computations unless a pinned Lean receipt is explicitly cited.
