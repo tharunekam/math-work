@@ -206,7 +206,14 @@ jobs:
             cat "$root/results/check.log"
             cp "$TARGET" "$root/formal/CatalogRunsReduction.lean"
             (cd "$root/formal" && timeout 1800 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false CatalogRunsReduction.lean) > "$root/results/direct-diagnostics.log" 2>&1 || true
-            sed -n '1,240p' "$root/results/direct-diagnostics.log"
+            python3 -X utf8 -I - "$root/results/direct-diagnostics.log" <<'PY'
+          import pathlib, re, sys
+          lines = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines()
+          for line in lines:
+              if re.search(r"\.lean:\d+:\d+: (?:error|warning):", line):
+                  print(line)
+          print("\n".join(lines[:300]))
+          PY
           fi
           test "$rc" -eq 0
       - name: Record public priority and ownership responses

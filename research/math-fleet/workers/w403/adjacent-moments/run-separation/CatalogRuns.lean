@@ -205,7 +205,8 @@ theorem separated_three_no_collision (rs : List (Nat × Nat)) (S : List Nat) (R 
       (by simpa [weights] using three) (by simpa [weights] using large) h1 h4 product
     omega
   · have sameSize : S.length = 3 := by omega
-    have expandedSmall : (expanded rs).length ≤ 3 := by omega
+    have expandedSmall : (expanded rs).length ≤ 3 := by
+      simpa only [sameSize] using sublist.length_le
     obtain ⟨c, rfl⟩ := three_runs_single rs positive three expandedSmall
     have exactSupport : expanded [(c, 3)] = S :=
       sublist_eq_of_equal_length sublist (by omega)

@@ -15,7 +15,7 @@ The source below gives a short independent narrow-window proof so its only
 registered import is the required parent. The insertion identity also appears
 in @jknollm's earlier cardinality reduction.
 
-The unresolved cases are supports outside every window [r,2r], r≥1, and
+The unresolved cases are supports outside every window [r,2r], r ≥1, and
 supports inside such a window with cardinality at least five that contain
 i,i+1,i+3 while omitting i+2. Both residuals also require a strict
 factorial-product comparison from all low binary digits forced by the
@@ -74,11 +74,17 @@ theorem collision_restrictions (s t : Finset ℕ)
       Odd t.card → 3 ≤ t.card →
       ((∀ i, i ∈ t → i+1 ∈ t → i+3 ∈ t → i+2 ∈ t) ∨ t.card = 3) → False) := by
   classical
-  let rec elementary : List Nat → Nat → Nat
-    | [], 0 => 1
-    | [], _+1 => 0
-    | _::xs, 0 => elementary xs 0
-    | x::xs, k+1 => elementary xs (k+1) + x * elementary xs k
+  let elementary (xs : List Nat) (k : Nat) : Nat :=
+    List.rec (motive := fun _ => Nat → Nat)
+      (fun j => match j with | 0 => 1 | _+1 => 0)
+      (fun x _ prev j => match j with
+        | 0 => prev 0
+        | k+1 => prev (k+1) + x * prev k) xs k
+  have elmNilZero : elementary [] 0 = 1 := rfl
+  have elmNilSucc (k : Nat) : elementary [] (k+1) = 0 := rfl
+  have elmConsZero (x : Nat) (xs : List Nat) : elementary (x::xs) 0 = elementary xs 0 := rfl
+  have elmConsSucc (x : Nat) (xs : List Nat) (k : Nat) :
+      elementary (x::xs) (k+1) = elementary xs (k+1) + x * elementary xs k := rfl
   
   have constant (xs : List Nat) : elementary xs 0=1 := by
     induction xs with
@@ -93,23 +99,23 @@ theorem collision_restrictions (s t : Finset ℕ)
       | zero => simp at h
       | succ k =>
         have hk : xs.length<k := by simp at h;omega
-        simp [elementary,ih k hk,ih (k+1) (by omega)]
+        simp [elmNilZero, elmNilSucc, elmConsZero, elmConsSucc,ih k hk,ih (k+1) (by omega)]
   
   have top (xs : List Nat) : elementary xs xs.length=xs.prod := by
     induction xs with
     | nil => rfl
-    | cons x xs ih => simp [elementary,past xs (xs.length+1) (by omega),ih]
+    | cons x xs ih => simp [elmNilZero, elmNilSucc, elmConsZero, elmConsSucc,past xs (xs.length+1) (by omega),ih]
   
-  have adjacent (M : Nat) (xs : List Nat) (bound : ∀ a ∈ xs, M≤a) (k : Nat)
+  have adjacent (M : Nat) (xs : List Nat) (bound : ∀ a ∈ xs, M ≤ a) (k : Nat)
       (room : k<xs.length) : M*elementary xs k ≤ (k+1)*elementary xs (k+1) := by
     induction xs generalizing k with
     | nil => simp at room
     | cons x xs ih =>
       have hx := bound x (by simp)
-      have tail : ∀ a ∈ xs,M≤a := fun a h => bound a (List.mem_cons_of_mem _ h)
+      have tail : ∀ a ∈ xs,M ≤ a := fun a h => bound a (List.mem_cons_of_mem _ h)
       cases k with
       | zero =>
-        simp [constant,elementary]
+        simp [constant,elmNilZero, elmNilSucc, elmConsZero, elmConsSucc]
         omega
       | succ k =>
         have prev := ih tail k (by simp at room;omega)
@@ -118,26 +124,27 @@ theorem collision_restrictions (s t : Finset ℕ)
         have pair := Nat.add_le_add first second
         calc
           M*elementary (x::xs) (k+1) ≤ (k+1+1)*(x*elementary xs (k+1)) := by
-            simpa only [elementary,Nat.mul_add,Nat.add_mul,Nat.one_mul,Nat.mul_one,
+            simpa only [elmNilZero, elmNilSucc, elmConsZero, elmConsSucc,Nat.mul_add,Nat.add_mul,Nat.one_mul,Nat.mul_one,
               Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc,Nat.add_comm,Nat.add_left_comm,Nat.add_assoc] using pair
           _ ≤ _ := Nat.mul_le_mul_left _ (Nat.le_add_left _ _)
   
-  let rec rising (d : Nat) : Nat → Nat
-    | 0 => 1
-    | k+1 => rising d k * (d+k)
+  let rising (d k : Nat) : Nat := Nat.rec 1 (fun j prev => prev * (d+j)) k
+  have risingZero (d : Nat) : rising d 0 = 1 := rfl
+  have risingSucc (d k : Nat) : rising d (k+1) = rising d k * (d+k) := rfl
   
   let term (d : Nat) (xs : List Nat) (k : Nat) := rising d k * elementary xs k
   
-  have nextTerm (d M : Nat) (hd : 0<d) (xs : List Nat) (h : ∀ a ∈ xs,M≤a) (k : Nat)
+  have nextTerm (d M : Nat) (hd : 0<d) (xs : List Nat) (h : ∀ a ∈ xs,M ≤ a) (k : Nat)
       (hk : k<xs.length) : M*term d xs k ≤ term d xs (k+1) := by
     have a := adjacent M xs h k hk
-    have b := Nat.mul_le_mul_right (elementary xs (k+1)) (show k+1≤d+k by omega)
+    have b := Nat.mul_le_mul_right (elementary xs (k+1)) (show k+1 ≤ d+k by omega)
     have c := Nat.mul_le_mul_left (rising d k) (Nat.le_trans a b)
-    simpa only [term,rising,Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc] using c
+    simpa only [term,risingZero, risingSucc,Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc] using c
   
-  let rec prefixSum (f : Nat → Nat) : Nat → Nat
-    | 0 => f 0
-    | k+1 => prefixSum f k + f (k+1)
+  let prefixSum (f : Nat → Nat) (n : Nat) : Nat :=
+    Nat.rec (f 0) (fun j prev => prev + f (j+1)) n
+  have prefixZero (f : Nat → Nat) : prefixSum f 0 = f 0 := rfl
+  have prefixSucc (f : Nat → Nat) (j : Nat) : prefixSum f (j+1) = prefixSum f j + f (j+1) := rfl
   
   have geometric (f : Nat → Nat) (M : Nat) (hM : 0<M) (h0 : 0<f 0) (s : Nat)
       (h : ∀ k,s>k → M*f k ≤ f (k+1)) : (M-1)*prefixSum f s < M*f s := by
@@ -152,17 +159,17 @@ theorem collision_restrictions (s t : Finset ℕ)
         rw [Nat.one_mul,show 1+(M-1)=M by omega] at eq
         exact eq.symm
       rw [eq] at strict
-      simpa only [prefixSum,Nat.mul_add] using strict
+      simpa only [prefixZero, prefixSucc,Nat.mul_add] using strict
   
   have leadingBound (d M : Nat) (hd : 0<d) (hM : 0<M) (xs : List Nat)
-      (h : ∀ a ∈ xs,M≤a) :
+      (h : ∀ a ∈ xs,M ≤ a) :
       (M-1)*prefixSum (term d xs) xs.length < M*(rising d xs.length * xs.prod) := by
-    have g := geometric (term d xs) M hM (by simp [term,rising,constant]) xs.length (nextTerm d M hd xs h)
+    have g := geometric (term d xs) M hM (by simp [term,risingZero, risingSucc,constant]) xs.length (nextTerm d M hd xs h)
     simpa only [term,top] using g
   
   have rising_shift (d k : Nat) : rising d (k+1) = d*rising (d+1) k := by
     induction k with
-    | zero => simp [rising]
+    | zero => simp [risingZero, risingSucc]
     | succ k ih =>
       change rising d (k+1)*(d+(k+1))=d*(rising (d+1) k*(d+1+k))
       rw [ih,show d+(k+1)=d+1+k by omega,Nat.mul_assoc]
@@ -170,7 +177,7 @@ theorem collision_restrictions (s t : Finset ℕ)
   have insertTerm (d x k : Nat) (xs : List Nat) : term d (x::xs) (k+1) =
       term d xs (k+1) + (d*x)*term (d+1) xs k := by
     unfold term
-    rw [elementary,Nat.mul_add,rising_shift]
+    rw [elmConsSucc,Nat.mul_add,rising_shift]
     ac_rfl
   
   have insertPrefix (d x : Nat) (xs : List Nat) (n : Nat) :
@@ -181,29 +188,32 @@ theorem collision_restrictions (s t : Finset ℕ)
       change term d (x::xs) 0 + term d (x::xs) (0+1) =
         (term d xs 0 + term d xs (0+1)) + d*x*term (d+1) xs 0
       rw [insertTerm]
-      simp only [term,rising,constant,Nat.mul_one,Nat.add_assoc]
+      simp only [term,risingZero, risingSucc,constant,Nat.mul_one,Nat.add_assoc]
     | succ n ih =>
       change prefixSum (term d (x::xs)) (n+1) + term d (x::xs) (n+1+1) = _
       rw [ih,insertTerm]
-      simp only [prefixSum,Nat.mul_add,Nat.add_comm,Nat.add_left_comm,Nat.add_assoc]
+      simp only [prefixZero, prefixSucc,Nat.mul_add,Nat.add_comm,Nat.add_left_comm,Nat.add_assoc]
   
   /- Each element is omitted or included, with the ascending factorial accounting
   for its possible positions among the chosen elements. -/
-  let rec moment (d : Nat) : List Nat → Nat
-    | [] => 1
-    | x::xs => moment d xs + d*x*moment (d+1) xs
+  let moment (d : Nat) (xs : List Nat) : Nat :=
+    List.rec (motive := fun _ => Nat → Nat) (fun _ => 1)
+      (fun x _ prev j => prev j + j*x*prev (j+1)) xs d
+  have momentNil (d : Nat) : moment d [] = 1 := rfl
+  have momentCons (d x : Nat) (xs : List Nat) :
+      moment d (x::xs) = moment d xs + d*x*moment (d+1) xs := rfl
   
   have moment_eq (xs : List Nat) (d : Nat) :
       moment d xs = prefixSum (term d xs) xs.length := by
     induction xs generalizing d with
     | nil => rfl
     | cons x xs ih =>
-      rw [moment,ih d,ih (d+1)]
+      rw [momentCons,ih d,ih (d+1)]
       rw [List.length_cons,insertPrefix]
-      simp only [prefixSum,term,past xs (xs.length+1) (by omega),Nat.mul_zero,Nat.add_zero]
+      simp only [prefixZero, prefixSucc,term,past xs (xs.length+1) (by omega),Nat.mul_zero,Nat.add_zero]
   
   have twoSided (d M : Nat) (hd : 0<d) (hM : 0<M) (xs : List Nat)
-      (h : ∀ a ∈ xs,M≤a) :
+      (h : ∀ a ∈ xs,M ≤ a) :
       rising d xs.length * xs.prod ≤ moment d xs ∧
       (M-1)*moment d xs < M*(rising d xs.length * xs.prod) := by
     rw [moment_eq]
@@ -214,14 +224,20 @@ theorem collision_restrictions (s t : Finset ℕ)
         | succ k => exact Nat.le_add_left _ _
       simpa only [term,top] using bound (term d xs) xs.length
     · exact leadingBound d M hd hM xs h
-  let rec run (s : Nat) : Nat → List Nat
-    | 0 => []
-    | n+1 => s :: run (s+1) n
+  let run (s n : Nat) : List Nat :=
+    Nat.rec (motive := fun _ => Nat → List Nat) (fun _ => [])
+      (fun _ prev j => j :: prev (j+1)) n s
+  have runZero (s : Nat) : run s 0 = [] := rfl
+  have runSucc (s n : Nat) : run s (n+1) = s :: run (s+1) n := rfl
   
-  let rec image (s : Nat) : Nat → List Nat
+  let image (s n : Nat) : List Nat :=
+    match n with
     | 0 => []
     | 1 => [s,s+1]
     | n+2 => s :: (run (s+2) n ++ [s+n+3])
+  have imageZero (s : Nat) : image s 0 = [] := rfl
+  have imageOne (s : Nat) : image s 1 = [s,s+1] := rfl
+  have imageTwo (s n : Nat) : image s (n+2) = s :: (run (s+2) n ++ [s+n+3]) := rfl
   
   let mask (xs : List Nat) := (xs.map (fun e => 2^e)).sum
   
@@ -233,11 +249,11 @@ theorem collision_restrictions (s t : Finset ℕ)
   
   have mask_interval (s n : Nat) : mask (run s n) + 2^s = 2^(s+n) := by
     induction n generalizing s with
-    | zero => simp [run]
+    | zero => simp [runZero, runSucc]
     | succ n ih =>
       have h := ih (s+1)
       rw [show s+1+n=s+(n+1) by omega, Nat.pow_succ 2 s] at h
-      rw [run, mask_cons]
+      rw [runSucc, mask_cons]
       omega
   
   have triple_mask (s n : Nat) : mask (image s n) = 3*mask (run s n) := by
@@ -245,31 +261,31 @@ theorem collision_restrictions (s t : Finset ℕ)
     | zero => rfl
     | succ n =>
       cases n with
-      | zero => simp [image,run,mask,Nat.pow_succ]; omega
+      | zero => simp [imageZero, imageOne, imageTwo,runZero, runSucc,mask,Nat.pow_succ]; omega
       | succ n =>
         have h := mask_interval (s+2) n
         rw [show s+2+n=s+n+2 by omega] at h
         have hs : 2^(s+2)=4*2^s := by rw [Nat.pow_succ,Nat.pow_succ];omega
         rw [hs] at h
         have he : 2^(s+n+3)=2*2^(s+n+2) := by rw [Nat.pow_succ];omega
-        simp only [image,run,mask_cons,mask_append,mask_nil,Nat.add_zero]
+        simp only [imageZero, imageOne, imageTwo,runZero, runSucc,mask_cons,mask_append,mask_nil,Nat.add_zero]
         rw [show s+1+1=s+2 by omega,he,Nat.pow_succ 2 s]
         omega
   
   have run_length (s n : Nat) : (run s n).length=n := by
     induction n generalizing s with
     | zero => rfl
-    | succ n ih => simp [run,ih]
+    | succ n ih => simp [runZero, runSucc,ih]
   
   have image_factors (s n : Nat) :
       n ≤ (image s n).length ∧ (run s n).sum+n ≤ (image s n).sum := by
     cases n with
-    | zero => simp [image,run]
+    | zero => simp [imageZero, imageOne, imageTwo,runZero, runSucc]
     | succ n =>
       cases n with
-      | zero => simp [run,image,run_length]
+      | zero => simp [runZero, runSucc,imageZero, imageOne, imageTwo,run_length]
       | succ n =>
-        simp [run,image,List.sum_append, show s+1+1=s+2 by omega]
+        simp [runZero, runSucc,imageZero, imageOne, imageTwo,List.sum_append, show s+1+1=s+2 by omega]
         omega
   
   let source (rs : List (Nat × Nat)) := rs.flatMap (fun p => run p.1 p.2)
@@ -289,10 +305,10 @@ theorem collision_restrictions (s t : Finset ℕ)
       simp only [expanded,source,List.flatMap_cons,mask_append,List.length_append,List.sum_append] at *
       simp only [run_length] at *
       omega
-  have mem_run (s n j : Nat) : j ∈ run s n ↔ s≤j ∧ j<s+n := by
+  have mem_run (s n j : Nat) : j ∈ run s n ↔ s ≤ j ∧ j<s+n := by
     induction n generalizing s with
-    | zero => simp [run]
-    | succ n ih => simp only [run,List.mem_cons,ih]; omega
+    | zero => simp [runZero, runSucc]
+    | succ n ih => simp only [runZero, runSucc,List.mem_cons,ih]; omega
   
   have increasing_run (s n : Nat) : (run s n).Pairwise (· < ·) := by
     induction n generalizing s with
@@ -302,14 +318,14 @@ theorem collision_restrictions (s t : Finset ℕ)
       exact ⟨fun j hj => ((mem_run _ _ _).mp hj).1, ih _⟩
   
   have image_range (s n j : Nat) (h : j∈image s n) :
-      0<n ∧ s≤j ∧ j<s+n+2 := by
+      0<n ∧ s ≤ j ∧ j<s+n+2 := by
     cases n with
-    | zero => simp [image] at h
+    | zero => simp [imageZero, imageOne, imageTwo] at h
     | succ n =>
       cases n with
-      | zero => simp [image] at h; omega
+      | zero => simp [imageZero, imageOne, imageTwo] at h; omega
       | succ n =>
-        simp only [image,List.mem_cons,List.mem_append,List.not_mem_nil,or_false] at h
+        simp only [imageZero, imageOne, imageTwo,List.mem_cons,List.mem_append,List.not_mem_nil,or_false] at h
         rw [mem_run] at h
         omega
   
@@ -318,7 +334,7 @@ theorem collision_restrictions (s t : Finset ℕ)
     | zero => exact .nil
     | succ n =>
       cases n with
-      | zero => simp [image]
+      | zero => simp [imageZero, imageOne, imageTwo]
       | succ n =>
         apply List.pairwise_cons.mpr
         constructor
@@ -343,7 +359,7 @@ theorem collision_restrictions (s t : Finset ℕ)
       exact ⟨(s,n),hp,(mem_run _ _ _).mpr (by omega)⟩
     have := hi _ hx
     omega
-  have modulus_dvd_mask (S : List Nat) (k : Nat) (h : ∀ j ∈ S, k≤j) :
+  have modulus_dvd_mask (S : List Nat) (k : Nat) (h : ∀ j ∈ S, k ≤ j) :
       2^k ∣ mask S := by
     induction S with
     | nil => simp [mask]
@@ -419,7 +435,7 @@ theorem collision_restrictions (s t : Finset ℕ)
                 omega
           · exact h
   
-  have sublist_sum {P S : List Nat} (h : P.Sublist S) : P.sum≤S.sum := by
+  have sublist_sum {P S : List Nat} (h : P.Sublist S) : P.sum ≤ S.sum := by
     induction h with
     | slnil => exact Nat.le_refl _
     | cons x _ ih => simp only [List.sum_cons];omega
@@ -428,12 +444,12 @@ theorem collision_restrictions (s t : Finset ℕ)
   have first_order (d M : Nat) (xs : List Nat) (h : ∀ x ∈ xs, M ∣ x) :
       ∃ n, moment d xs = 1 + d*M*n := by
     induction xs with
-    | nil => exact ⟨0,by simp [moment]⟩
+    | nil => exact ⟨0,by simp [momentNil, momentCons]⟩
     | cons x xs ih =>
       obtain ⟨a,rfl⟩ := h x (by simp)
       obtain ⟨v,hv⟩ := ih (fun y hy => h y (by simp [hy]))
       refine ⟨v+a*moment (d+1) xs,?_⟩
-      rw [moment,hv]
+      rw [momentCons,hv]
       grind
   
   /- Distinct powers of two have at most one weight outside the doubled common divisor.
@@ -444,45 +460,45 @@ theorem collision_restrictions (s t : Finset ℕ)
       (hp : xs.Pairwise (fun _ y => 2*M ∣ y)) :
       ∃ n, moment d xs = 1+d*xs.sum+(4*M*M)*n := by
     induction xs with
-    | nil => exact ⟨0,by simp [moment]⟩
+    | nil => exact ⟨0,by simp [momentNil, momentCons]⟩
     | cons x xs ih =>
       obtain ⟨a,rfl⟩ := h x (by simp)
       obtain ⟨v,hv⟩ := ih (fun y hy => h y (by simp [hy])) (List.pairwise_cons.mp hp).2
       obtain ⟨w,hw⟩ := first_order (d+1) (2*M) xs (List.pairwise_cons.mp hp).1
       obtain ⟨b,hb⟩ := he
       refine ⟨v+d*a*b*w,?_⟩
-      rw [moment,hv,hw,hb,List.sum_cons]
+      rw [momentCons,hv,hw,hb,List.sum_cons]
       grind
   have rising3 (m : Nat) : 2*rising 3 m = (m+1)*(m+2)*rising 1 m := by
     induction m with
     | zero => rfl
     | succ m ih =>
-      simp only [rising]
+      simp only [risingZero, risingSucc]
       rw [← Nat.mul_assoc,ih]
       have ha : 3+m=m+1+2 := by omega
       have hb : 1+m=m+1 := by omega
       rw [ha,hb]
       ac_rfl
   
-  have factorial_le {m n : Nat} (h : m≤n) : rising 1 m ≤ rising 1 n := by
+  have factorial_le {m n : Nat} (h : m ≤ n) : rising 1 m ≤ rising 1 n := by
     induction h with
     | refl => exact Nat.le_refl _
     | step h ih =>
       apply Nat.le_trans ih
-      simpa only [rising,Nat.mul_one] using Nat.mul_le_mul_left (rising 1 _) (show 1≤1+_ by omega)
+      simpa only [risingZero, risingSucc,Nat.mul_one] using Nat.mul_le_mul_left (rising 1 _) (show 1 ≤1+_ by omega)
   
-  have exponential_gap (m : Nat) (hm : 5≤m) : 2*(m+1)*(m+2)≤3*2^m := by
+  have exponential_gap (m : Nat) (hm : 5 ≤ m) : 2*(m+1)*(m+2) ≤3*2^m := by
     induction m using Nat.strongRecOn with
     | ind m ih =>
       by_cases he : m=5
       · subst m; decide
-      · have hs : 5≤m-1 := by omega
+      · have hs : 5 ≤ m-1 := by omega
         have ha := ih (m-1) (by omega) hs
         have h₁ : (m-1)+1=m := by omega
         have h₂ : (m-1)+2=m+1 := by omega
         rw [h₁,h₂] at ha
         have h₃ := Nat.mul_le_mul_right 2 ha
-        have h₄ := Nat.mul_le_mul_left (2*(m+1)) (show m+2≤m*2 by omega)
+        have h₄ := Nat.mul_le_mul_left (2*(m+1)) (show m+2 ≤ m*2 by omega)
         have he : 2*(m+1)*(m*2) = 2*m*(m+1)*2 := by ac_rfl
         rw [he] at h₄
         have hp : 2^m=2^(m-1)*2 := by
@@ -492,8 +508,8 @@ theorem collision_restrictions (s t : Finset ℕ)
   
   /- Comparison for arbitrary supports whose dyadic mask forces at least the indicated product. -/
   have no_equal_moments (S T : List Nat)
-      (h4 : ∀ x ∈ T, 4≤x) (hm : 5≤T.length) (hc : T.length≤S.length)
-      (hp : 2^T.length*T.prod≤S.prod) :
+      (h4 : ∀ x ∈ T, 4 ≤ x) (hm : 5 ≤ T.length) (hc : T.length ≤ S.length)
+      (hp : 2^T.length*T.prod ≤ S.prod) :
       moment 3 T < moment 1 S := by
     obtain ⟨_,higher⟩ := twoSided 3 4 (by decide) (by decide) T h4
     have lower : rising 1 S.length*S.prod ≤ moment 1 S := by
@@ -525,14 +541,14 @@ theorem collision_restrictions (s t : Finset ℕ)
     | nil => rfl
     | cons x xs ih => simpa [weights,List.sum_cons,Nat.pow_add] using congrArg (fun a => 2^x*a) ih
   
-  have div_weights (S : List Nat) (R : Nat) (hr : ∀ i∈S,R≤i) :
+  have div_weights (S : List Nat) (R : Nat) (hr : ∀ i∈S,R ≤ i) :
       ∀ x∈weights S,2^R ∣ x := by
     intro x hx
     obtain ⟨i,hi,rfl⟩ := List.mem_map.mp hx
     exact Nat.pow_dvd_pow 2 (hr i hi)
   
   have pair_weights (S : List Nat) (R : Nat) (hs : S.Pairwise (· < ·))
-      (hr : ∀ i∈S,R≤i) : (weights S).Pairwise (fun _ y => 2*2^R ∣ y) := by
+      (hr : ∀ i∈S,R ≤ i) : (weights S).Pairwise (fun _ y => 2*2^R ∣ y) := by
     apply List.pairwise_map.mpr
     induction S with
     | nil => exact .nil
@@ -543,12 +559,12 @@ theorem collision_restrictions (s t : Finset ℕ)
       · intro j hj
         have := first j hj
         have := hr e (by simp)
-        have hp := Nat.pow_dvd_pow 2 (show R+1≤j by omega)
+        have hp := Nat.pow_dvd_pow 2 (show R+1 ≤ j by omega)
         simpa only [Nat.pow_succ,Nat.mul_comm] using hp
       · exact ih more (fun j hj => hr j (by simp [hj]))
   
   have precision (d R : Nat) (S : List Nat) (he : ∃ b,d+1=2*b)
-      (hs : S.Pairwise (· < ·)) (hr : ∀ i∈S,R≤i) :
+      (hs : S.Pairwise (· < ·)) (hr : ∀ i∈S,R ≤ i) :
       ∃ a, moment d (weights S) = 1+d*mask S+2^(2*R+2)*a := by
     have e : 4*2^R*2^R=2^(2*R+2) := by
       rw [show 2*R+2=2+R+R by omega,Nat.pow_add,Nat.pow_add]
@@ -556,16 +572,16 @@ theorem collision_restrictions (s t : Finset ℕ)
       (pair_weights S R hs hr)
   
   have ordinary_in_range (S T : List Nat) (R : Nat) (hs : S.Pairwise (· < ·))
-      (hr : ∀ i∈T,R≤i) (equal : moment 1 (weights S) = moment 3 (weights T)) :
-      ∀ i∈S,R≤i := by
+      (hr : ∀ i∈T,R ≤ i) (equal : moment 1 (weights S) = moment 3 (weights T)) :
+      ∀ i∈S,R ≤ i := by
     cases S with
     | nil => simp [mask]
     | cons e tail =>
       obtain ⟨up, _⟩ := List.pairwise_cons.mp hs
-      have low : R≤e := by
+      have low : R ≤ e := by
         apply Nat.le_of_not_gt
         intro he
-        have hr' : ∀ i∈T,e+1≤i := fun i hi => Nat.le_trans he (hr i hi)
+        have hr' : ∀ i∈T,e+1 ≤ i := fun i hi => Nat.le_trans he (hr i hi)
         obtain ⟨a,ha⟩ := first_order 3 (2^(e+1)) (weights T) (div_weights T (e+1) hr')
         obtain ⟨b,hb⟩ := first_order 1 (2^(e+1)) (weights tail) (div_weights tail (e+1) up)
         obtain ⟨c,hc⟩ := first_order 2 1 (weights tail) (by simp)
@@ -599,8 +615,8 @@ theorem collision_restrictions (s t : Finset ℕ)
     | zero => omega
     | succ n =>
       cases n with
-      | zero => simp [image]
-      | succ n => simp [image, run_length]
+      | zero => simp [imageZero, imageOne, imageTwo]
+      | succ n => simp [imageZero, imageOne, imageTwo, run_length]
   
   /- Three source bits and at most three expanded bits force one length-three run. -/
   have three_runs_single (rs : List (Nat × Nat))
@@ -642,7 +658,7 @@ theorem collision_restrictions (s t : Finset ℕ)
   have three_run_difference (a : Nat) :
       moment 1 (weights (expanded [(a, 3)])) + 96 * (2^a)^3 =
         moment 3 (weights (source [(a, 3)])) := by
-    simp [expanded, source, weights, image, run, moment, Nat.pow_add]
+    simp [expanded, source, weights, imageZero, imageOne, imageTwo, runZero, runSucc, momentNil, momentCons, Nat.pow_add]
     ring
   
   have three_larger_support (S T : List Nat) (three : T.length = 3)
@@ -652,10 +668,10 @@ theorem collision_restrictions (s t : Finset ℕ)
     have lower := (twoSided 1 1 (by decide) (by decide) S ordinaryPositive).1
     have upper := (twoSided 3 4 (by decide) (by decide) T exceptionalLarge).2
     have factorial : 24 ≤ rising 1 S.length := by
-      simpa [rising] using
+      simpa [risingZero, risingSucc] using
         (factorial_le atLeastFour : rising 1 4 ≤ _)
     have scaled := Nat.le_trans (Nat.mul_le_mul factorial product) lower
-    simp only [three, rising] at upper
+    simp only [three, risingZero, risingSucc] at upper
     omega
   
   /- The three-element case admits every possible ordinary support. -/
@@ -696,7 +712,7 @@ theorem collision_restrictions (s t : Finset ℕ)
       (∑ I ∈ xs.toFinset.powerset, b.ascFactorial I.card * ∏ i ∈ I, 2^(i+1)) =
         moment b (weights (xs.map (fun i => i+1))) := by
     induction xs generalizing b with
-    | nil => simp [weights, moment]
+    | nil => simp [weights, momentNil, momentCons]
     | cons a xs ih =>
       obtain ⟨absent, distinctTail⟩ := List.nodup_cons.mp distinct
       have ha : a ∉ xs.toFinset := by simpa using absent
@@ -715,7 +731,7 @@ theorem collision_restrictions (s t : Finset ℕ)
       s ≤ j ∧ j < s+n+(if n = 1 then 1 else 2) := by
     by_cases singleton : n = 1
     · subst n
-      simp only [image, List.mem_cons, List.mem_singleton] at h
+      simp only [imageZero, imageOne, imageTwo, List.mem_cons, List.mem_singleton] at h
       simp only [if_pos rfl]
       omega
     · simpa only [if_neg singleton] using (image_range s n j h).2
@@ -818,7 +834,7 @@ theorem collision_restrictions (s t : Finset ℕ)
                   rcases List.mem_cons.mp middle with eq | middle
                   · omega
                   · rw [← sourceEq'] at middle
-                    simp only [run, List.nil_append, List.mem_cons] at middle
+                    simp only [runZero, runSucc, List.nil_append, List.mem_cons] at middle
                     rcases middle with eq | middle
                     · omega
                     · obtain ⟨p, hp, member⟩ := List.mem_flatMap.mp middle
@@ -897,7 +913,8 @@ theorem collision_restrictions (s t : Finset ℕ)
         (by simpa [weights] using three) (by simpa [weights] using large) h1 h4 product
       omega
     · have sameSize : S.length = 3 := by omega
-      have expandedSmall : (expanded rs).length ≤ 3 := by omega
+      have expandedSmall : (expanded rs).length ≤ 3 := by
+        simpa only [sameSize] using sublist.length_le
       obtain ⟨c, rfl⟩ := three_runs_single rs positive three expandedSmall
       have exactSupport : expanded [(c, 3)] = S :=
         sublist_eq_of_equal_length sublist (by omega)
@@ -907,8 +924,8 @@ theorem collision_restrictions (s t : Finset ℕ)
       omega
   
   have weak_no_collision (rs : List (Nat × Nat)) (S : List Nat) (R : Nat)
-      (sep : WeakSeparated rs) (hs : S.Pairwise (· < ·)) (hr2 : 2≤R)
-      (hr : ∀ j∈source rs,R≤j ∧ j<2*R) (hm : 5≤(source rs).length) :
+      (sep : WeakSeparated rs) (hs : S.Pairwise (· < ·)) (hr2 : 2 ≤ R)
+      (hr : ∀ j∈source rs,R ≤ j ∧ j<2*R) (hm : 5 ≤(source rs).length) :
       moment 1 (weights S) ≠ moment 3 (weights (source rs)) := by
     intro equal
     have ht := weak_source_sorted sep
@@ -929,7 +946,7 @@ theorem collision_restrictions (s t : Finset ℕ)
     have product : 2^(weights (source rs)).length*(weights (source rs)).prod ≤ (weights S).prod := by
       rw [weights_prod,weights_prod,←Nat.pow_add]
       simpa [weights,Nat.add_comm] using Nat.pow_le_pow_right (by decide : 0<2) sum
-    have h4 : ∀ x∈weights (source rs),4≤x := by
+    have h4 : ∀ x∈weights (source rs),4 ≤ x := by
       intro x hx
       obtain ⟨j,hj,rfl⟩ := List.mem_map.mp hx
       exact Nat.pow_le_pow_right (by decide : 0<2) (Nat.le_trans hr2 (hT j hj))
@@ -973,11 +990,11 @@ theorem collision_restrictions (s t : Finset ℕ)
     let M := 2^R
     have positive : 0 < M := Nat.two_pow_pos R
     have pValue : moment 1 (weights P) = 1+33*M+64*M*M := by
-      simp [P, weights, moment, Nat.pow_add, M]
+      simp [P, weights, momentNil, momentCons, Nat.pow_add, M]
       ring
     have tValue : moment 3 (weights T) =
         1+33*M+312*M*M+960*M*M*M := by
-      simp [T, weights, moment, Nat.pow_add, M]
+      simp [T, weights, momentNil, momentCons, Nat.pow_add, M]
       ring
     have different : S ≠ P := by
       intro same
@@ -1041,11 +1058,11 @@ theorem collision_restrictions (s t : Finset ℕ)
     have upper := (twoSided 3 4 (by decide) (by decide)
       (weights T) exceptionalLarge).2
     have factorial : 6 ≤ rising 1 (weights S).length := by
-      simpa [rising] using
+      simpa [risingZero, risingSucc] using
         (factorial_le cardinal : rising 1 3 ≤ _)
     have scaled := Nat.le_trans (Nat.mul_le_mul factorial product) lower
     have three : (weights T).length = 3 := by simp [weights, T]
-    simp only [three, rising] at upper
+    simp only [three, risingZero, risingSucc] at upper
     omega
   
   /- The same product bound applies when singleton runs have only one missing
@@ -1147,24 +1164,24 @@ theorem collision_restrictions (s t : Finset ℕ)
   
   have filter_partition_totals (xs : List Nat) (k : Nat) :
       (xs.filter (fun i => decide (i<k))).sum +
-        (xs.filter (fun i => decide (k≤i))).sum = xs.sum ∧
+        (xs.filter (fun i => decide (k ≤ i))).sum = xs.sum ∧
       (xs.filter (fun i => decide (i<k))).length +
-        (xs.filter (fun i => decide (k≤i))).length = xs.length := by
+        (xs.filter (fun i => decide (k ≤ i))).length = xs.length := by
     induction xs with
     | nil => simp
     | cons x xs ih =>
       obtain ⟨sum, count⟩ := ih
       by_cases small : x<k
-      · have large : ¬ k≤x := by omega
+      · have large : ¬ k ≤ x := by omega
         simp [List.filter_cons, small, large] <;> omega
-      · have large : k≤x := by omega
+      · have large : k ≤ x := by omega
         simp [List.filter_cons, small, large] <;> omega
   
   have rising_eq_ascFactorial (d n : Nat) :
       rising d n = d.ascFactorial n := by
     induction n with
     | zero => rfl
-    | succ n ih => rw [rising, Nat.ascFactorial_succ, ih, Nat.mul_comm]
+    | succ n ih => rw [risingSucc, Nat.ascFactorial_succ, ih, Nat.mul_comm]
   
   /- Only the exceptional support and the ordinary cardinality enter this necessary
   condition. Every dyadic precision deriving from a common lower bound is valid. -/
@@ -1183,7 +1200,7 @@ theorem collision_restrictions (s t : Finset ℕ)
     let k := 2*R+2
     let P := (List.range k).filter (fun j => (3*mask T).testBit j)
     let low := S.filter (fun i => decide (i<k))
-    let high := S.filter (fun i => decide (k≤i))
+    let high := S.filter (fun i => decide (k ≤ i))
     have lowerS := ordinary_in_range S T R orderedS lowerT equal
     obtain ⟨a, ha⟩ := precision 1 R S ⟨1,rfl⟩ orderedS lowerS
     obtain ⟨b, hb⟩ := precision 3 R T ⟨2,rfl⟩ orderedT lowerT
