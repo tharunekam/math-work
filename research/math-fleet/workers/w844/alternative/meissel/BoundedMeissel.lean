@@ -320,7 +320,7 @@ theorem bounded_correct (bound : ℕ) (table : ℕ → ℕ) (cache : ℕ → ℕ
   | zero =>
     intro t
     have empty : primeList 0 = [] := by decide +kernel
-    rw [empty]
+    simp only [empty, List.foldr_nil, evalBounded, id_eq]
   | succ n ih =>
     by_cases hp : (n + 1).Prime
     · have row : primeList (n + 1) = (n + 1) :: primeList n := by

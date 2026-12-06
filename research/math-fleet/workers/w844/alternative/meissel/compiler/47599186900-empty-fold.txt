@@ -1,0 +1,18 @@
+Original Windows Lean 4.33.1 job 145923220304, run 47599186900
+https://github.com/tharunekam/math-work/actions/runs/47599186900/job/145923220304
+
+2026-12-06T03:25:12.1770828Z 
+2026-12-06T03:25:12.1771586Z BoundedMeissel.lean:320:9: error: unsolved goals
+2026-12-06T03:25:12.1772298Z case zero
+2026-12-06T03:25:12.1773723Z bound : ℕ
+2026-12-06T03:25:12.1774322Z table : ℕ → ℕ
+2026-12-06T03:25:12.1774831Z cache : ℕ → ℕ → Option ℕ
+2026-12-06T03:25:12.1775546Z rank_ok : ∀ t ≤ bound, table t = t.primeCounting
+2026-12-06T03:25:12.1778296Z cache_ok : ∀ (p t v : ℕ), cache p t = some v → List.foldr advance id (primeList p) t = v
+2026-12-06T03:25:12.1778882Z t : ℕ
+2026-12-06T03:25:12.1779097Z empty : primeList 0 = []
+2026-12-06T03:25:12.1779503Z ⊢ List.foldr advance id [] t = evalBounded bound table cache [] t
+2026-12-06T03:25:12.1779996Z 'W844.BoundedMeissel.bounded_correct' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T03:25:12.1780616Z 'W844.BoundedMeissel.rough_count_eq_eval' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-06T03:25:12.1781182Z 'W844.BoundedMeissel.prime_count_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T03:25:12.1781502Z 
