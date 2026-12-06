@@ -64,11 +64,12 @@ theorem normalized_equal {P Q : Nat → Prop}
   obtain ⟨c,embedQ⟩ := translated_subset hP q0 qinf (fun d => (same d).mpr)
   have twice (x : Nat) (hx : P x) : P (c+(b+x)) := embedQ _ (embedP _ hx)
   have zero : b+c=0 := by
-    by_contra bad
-    obtain ⟨u,hu,pu⟩ := pinf 0
-    have locked := PositiveGapGeometry.gap_unique hP (twice 0 p0) p0
-      (twice u pu) pu (by omega) (by omega)
-    omega
+    by_cases bad : b+c=0
+    · exact bad
+    · obtain ⟨u,hu,pu⟩ := pinf 0
+      have locked := PositiveGapGeometry.gap_unique hP (twice 0 p0) p0
+        (twice u pu) pu (by omega) (by omega)
+      omega
   have bz : b=0 := by omega
   have cz : c=0 := by omega
   intro x
