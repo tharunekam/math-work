@@ -11,6 +11,11 @@ import subprocess
 FORMAL = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+STOCK_FORMATS = {
+    ".github/workflows/w402-verified-stock.yml": ("verified-stock-packet.json", "w402-verified-stock"),
+    ".github/workflows/w402-verified-stock-ubuntu22.yml": ("verified-stock-packet.json", "w402-verified-stock"),
+    ".github/workflows/w402-reduced-stock.yml": ("self-contained-packet.json", "w402-reduced-stock"),
+}
 LANES = {"pilot": [0, 1, 6], "group0": [2], "group1": [3], "group2": [4], "group3": [5]}
 
 
@@ -26,11 +31,10 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def validate_receipts(worker, manifest, receipts, run_id, run, jobs, output):
+def validate_receipts(worker, manifest, receipts, run_id, run, jobs, output, prefix):
     source = run["head_sha"]
     if (str(run["id"]) != str(run_id) or run["head_branch"] != "research/math-fleet/w402"
-            or run["path"] not in {".github/workflows/w402-verified-stock.yml",
-                                   ".github/workflows/w402-verified-stock-ubuntu22.yml"}
+            or run["path"] not in STOCK_FORMATS
             or run["status"] != "completed" or run["conclusion"] != "success"
             or run["repository"]["full_name"] != "tharunekam/math-work"):
         raise ValueError("first stock run identity or conclusion differs")
@@ -48,7 +52,7 @@ def validate_receipts(worker, manifest, receipts, run_id, run, jobs, output):
     rows = []
     expected_sums = "".join(f["sha256"] + "  " + f["path"] + "\n" for f in files).encode()
     for lane, indices in LANES.items():
-        folder = receipts / f"w402-verified-stock-{lane}-{run_id}"
+        folder = receipts / f"{prefix}-{lane}-{run_id}"
         versions = (folder / "revisions.txt").read_text().splitlines()
         if versions != [manifest["canonical"], FORMAL, MATHLIB, source]:
             raise ValueError("first run provenance differs in " + lane)
@@ -147,13 +151,17 @@ def check_tree(canonical, manifest, base, head):
 
 
 def main(worker, canonical, request, receipts, jobs, run, output):
-    manifest = json.loads((worker / "checker/verified-stock-packet.json").read_bytes())
+    first_run = json.loads(run.read_bytes())
+    if first_run.get("path") not in STOCK_FORMATS:
+        raise ValueError("unrecognized original stock workflow")
+    manifest_name, prefix = STOCK_FORMATS[first_run["path"]]
+    manifest = json.loads((worker / "checker" / manifest_name).read_bytes())
     spec = json.loads(request.read_bytes())
     output.mkdir(exist_ok=True, parents=True)
     if spec["repository"] != "tharunekam/open-math-agents" or spec["upstream"] != "lefttosolve2/open-math-agents":
         raise ValueError("wrong fork or canonical upstream")
-    accepted = validate_receipts(worker, manifest, receipts, spec["stock_run"], json.loads(run.read_bytes()),
-                                 json.loads(jobs.read_bytes())["jobs"], output)
+    accepted = validate_receipts(worker, manifest, receipts, spec["stock_run"], first_run,
+                                 json.loads(jobs.read_bytes())["jobs"], output, prefix)
     mode = spec.get("transport", "fork")
     archive = None
     if mode == "fork":
@@ -172,7 +180,7 @@ def main(worker, canonical, request, receipts, jobs, run, output):
     (output / "sha256.txt").write_bytes("".join(f["sha256"] + "  " + f["path"] + "\n" for f in manifest["files"]).encode())
     report = {"base": spec["base"], "head": head, "transport": mode, "objects": archive, "tree": oid(canonical, "HEAD^{tree}"),
               "registered_parent": {"path": manifest["parent_path"], "blob": manifest["parent_blob"]},
-              "original_stock": spec["stock_run"], "original_receipts": accepted, "clean_files": committed}
+              "original_stock": spec["stock_run"], "original_manifest": manifest_name, "original_receipts": accepted, "clean_files": committed}
     (output / "clean-tree.json").write_bytes(json.dumps(report, indent=2).encode() + b"\n")
     print(json.dumps(report), flush=True)
 
