@@ -1,0 +1,18 @@
+name: Read the three signed A247824 manifests and verify their original bytes
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths: [.github/workflows/w844-signed-receipts.yml]
+permissions:
+  contents: read
+jobs:
+  signed-receipts:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w844/publication
+          persist-credentials: false
+      - name: Read the official receipt pages and verify the signed source manifest
+        run: python3 research/math-fleet/workers/w844/publication/check_signed_receipts.py
