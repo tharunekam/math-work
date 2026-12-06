@@ -64,7 +64,8 @@ theorem wideSeal (A S k c : ℕ) (rows : List (ℕ × ℕ)) {PL : List ℕ}
       (k = 24301 ∨ k ≤ 24301 ∧ 24301 ≤ 2*A+1 ∧ 2*(A+S) < k^2))
     (start : F A = c)
     (ok : Wide.verify (segTab A S PL) S 0 c rows = true) : Good A rows :=
-  Wide.verify_correct primes bounds.1 bounds.2 rows start ok
+  Wide.verify_correct (A := A) (S := S) (k := k) (Y := 24301) (o := 0) (c := c)
+    primes bounds.1 bounds.2 rows (by simpa only [Nat.add_zero] using start) ok
 
 end ForwardRanks854.Table
 
