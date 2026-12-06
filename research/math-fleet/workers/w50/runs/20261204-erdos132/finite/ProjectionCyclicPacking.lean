@@ -18,18 +18,18 @@ theorem cyclic_packing (D : Nat) (d : Nat → Nat)
     | succ k ih =>
       have past := ih (by omega)
       by_cases hz : d k=0
-      · have same : prefixMass d (k+1)=prefixMass d k := by simp [prefixMass_zero,prefixMass_succ,hz]
+      · have same : prefixMass d (k+1)=prefixMass d k := by simp [prefixMass_succ,hz]
         rcases past with h|⟨a,b,ab,bk,pa,pb,cost⟩
         · exact Or.inl (same.trans h)
         · exact Or.inr ⟨a,b,ab,by omega,pa,pb,same.symm ▸ cost⟩
       · have pk : 0<d k := by omega
         rcases past with h|⟨a,b,ab,bk,pa,pb,cost⟩
         · refine Or.inr ⟨k,k,by omega,by omega,pk,pk,?_⟩
-          simp only [prefixMass_zero,prefixMass_succ,h]
+          simp only [prefixMass_succ,h]
           omega
         · have sep := forward b k bk (by omega) pb pk
           refine Or.inr ⟨a,k,by omega,by omega,pa,pk,?_⟩
-          simp only [prefixMass_zero,prefixMass_succ]
+          simp only [prefixMass_succ]
           omega
   rcases scan D (by omega) with no|⟨a,b,ab,bD,pa,pb,cost⟩
   · omega
