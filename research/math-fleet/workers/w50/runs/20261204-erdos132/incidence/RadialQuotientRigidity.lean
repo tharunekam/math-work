@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.Group.Subgroup.Defs
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Finset.Card
@@ -37,7 +38,7 @@ theorem normalized_of_minimum {G : Type*} [CommGroup G] (X : Finset G) {u : G} (
     obtain ⟨v,hv,rfl⟩ := mem_image.mp ha
     obtain ⟨w,hw,rfl⟩ := mem_image.mp hb
     rw [same]
-    exact mem_image.mpr ⟨(v,w),mem_product.mpr ⟨hv,hw⟩,by change v/w=(v/u)/(w/u); group⟩
+    exact mem_image.mpr ⟨(v,w),mem_product.mpr ⟨hv,hw⟩,(div_div_div_cancel_right v w u).symm⟩
   have inv_closed {v : G} (hv : v∈T) : v⁻¹∈T := by simpa using div_closed one hv
   let H : Subgroup G := {
     carrier := (T : Set G)
