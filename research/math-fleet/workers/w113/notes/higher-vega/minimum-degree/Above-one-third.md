@@ -79,3 +79,7 @@ The order packet contains four short integer lists. The original verifier output
 
 - [Brandt–Thomassé structural theorem in Łuczak, Polcyn and Reiher, Theorem 5.1](https://epub.sub.uni-hamburg.de/epub/volltexte/2020/111861/pdf/840.pdf).
 - [Bedenknecht, Mota, Reiher and Schacht, *On the local density problem for graphs of given odd-girth*, Theorem 1.2 and Corollary 1.3](https://www.math.uni-hamburg.de/personen/schacht/2019/Andrasfai.pdf).
+
+## Independent replay
+
+A separate implementation starts with the original labelled graph and constructs its inverse matrix and rays directly. It uses binary grids of sizes 262,144 and 4,194,304, derives the quadratic coefficients from indices 20, 21 and 23, and checks the formulas again at index 29. Across 207,546 mixed controls it gives the uniform higher-host bound \(9059099/452984832<1/50\). A second geometry check verifies 20,486,700 literal sparse–sparse comparisons and 3,912,300 dense–sparse interpolations. [Independent certificate](independent-projective-degree-replay.json) · [All-index geometry proof](Degree-compact-geometry.md).

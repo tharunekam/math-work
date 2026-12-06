@@ -1,0 +1,34 @@
+name: W113 original degree-one-third sparse-half certificates
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/higher-vega/minimum-degree/original-global-degree-request.json
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w113/notes/higher-vega/minimum-degree
+      - name: Verify the original integer geometry and both projective certificates
+        working-directory: research/math-fleet/workers/w113/notes/higher-vega/minimum-degree
+        run: |
+          python3 -m venv "$RUNNER_TEMP/w113-degree"
+          "$RUNNER_TEMP/w113-degree/bin/pip" install --only-binary=:all: numpy==2.3.5
+          "$RUNNER_TEMP/w113-degree/bin/python" replay_original_degree.py "$GITHUB_WORKSPACE/degree-verdict"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-original-global-degree-${{ github.sha }}
+          path: degree-verdict/
+          if-no-files-found: warn
+          retention-days: 45
