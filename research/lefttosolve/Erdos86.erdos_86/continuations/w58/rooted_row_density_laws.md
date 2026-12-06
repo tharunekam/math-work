@@ -66,4 +66,37 @@ The omitted \(j\)-direction changes the overall density by at most \(1/n\). Aver
 
 At \(p=1/2\) the maximal common-singleton signal is precisely \(p_*-1/2\), and the maximal sublinear Fourier mass is \((p_*-1/2)/2\). Either quantity vanishes exactly when the unrestricted Erdős 86 conjecture holds. The results characterize two ways a half-density sequence could witness a counterexample. They leave the existence of such a sequence open.
 
+## Adaptive queries of the marked row
+
+The same extremal constant determines the information about one edge available from a sublinear number of vertex-bit queries. Sample a uniform marked direction \(i\) and its uniform edge. An algorithm knows \(H,i\), has unlimited preprocessing, and may choose its next vertex bit adaptively from its randomness and earlier answers. Work with the canonical endpoint \(x_i=0\), so at most \(n-1\) useful bit positions are available. Let \(T\) consist of the direction, randomness and resulting transcript, \(B=f_i(x)\), and \(\bar d\) be the expected number of distinct other bits queried. Then for every \(1\le k\le m\le n\), \(n\ge2\),
+\[
+ \mathbb E\big(\Pr(B=1\mid T)-P_k\big)_+
+ \le (1-P_k)(k-1)/m+(m-1)\bar d/(n-1).                              \tag{4}
+\]
+
+For any \([0,1]\)-valued test \(Z\) of the transcript, choose \(m-1\) other directions uniformly and independently of the transcript. Resample all these bits uniformly to obtain \(y\), keeping \(i\) fixed. Rerunning the algorithm with the same randomness leaves the full transcript unchanged unless one of the originally queried coordinates is in the sample. The probability of this exception is at most \((m-1)\bar d/(n-1)\), by conditioning on the entire original query path. Therefore \(\mathbb E[BZ]\) differs from \(\mathbb E[f_i(y)Z(T(x))]=\mathbb E[Q_m Z(T(x))]\) by at most this cost; here \(Q_m\) is the conditional mean on the marked face through \(x\) with the chosen directions. Bound \(Q_m Z\le P_k Z+(1-P_k)\mathbf1_{\{Q_m>P_k\}}\), apply (1), and take \(Z=\mathbf1_{\{\Pr(B=1\mid T)>P_k\}}\).
+
+For \(\bar d=o(n)\) choose \(m,k\to\infty\) with \(k=o(m)\) and \(m\bar d/n\to0\). At input density tending to \(p\), every subsequential limiting posterior law is supported on \([0,p_*]\) with mean \(p\). Conversely every such law is achievable, even under any prescribed diverging sublinear query budget. Use at most that many selector bits in the preceding construction and query all of them. For a data direction, the original extremizing graph's whole-axis mean tends in mean square to \(p_*\), by (1) with \(m=N\). After independent thinning, its whole-axis mean has conditional variance at most \(1/(4\cdot2^{N-1})\). Hence the posterior given the selector and the marked direction converges to the specified selector law, after deterministic choice of a thinning with small mean error. The selector directions themselves have vanishing mass.
+
+In particular the best limiting prediction accuracy, over square-free graphs of density \(p\) and all such algorithms, is
+\[
+                  1-\frac{1-p_*}{p_*}p.
+\]
+Indeed the convex function \(q\mapsto\max(q,1-q)\) lies below its chord joining \(0\) and \(p_*\) on this interval, and the two-endpoint posterior law attains the chord. More generally the sharp maximum mutual information between \(B\) and \(T\), with logarithms to base two, is
+\[
+                 h_2(p)-(p/p_*)h_2(p_*).
+\]
+Use the lower chord for the concave binary entropy \(h_2\). On *every* density-extremizing sequence the posterior tends to \(p_*\), so the mutual information vanishes. Any fixed improvement over the a priori success rate of the more probable answer requires a positive linear expected number of vertex-bit queries along that sequence. For all square-free input sequences, the assertion that sublinear vertex-bit queries cannot beat always guessing absence is equivalent to \(p_*=1/2\): if \(p_*>1/2\), the strictly better two-endpoint construction works even on the half-density slice.
+
+There is also a finite soft-test bound for any collection \(0\le Z_i(x)\le1\) of real Walsh degree at most \(d\), without a query algorithm. For the same resampling, orthogonality yields
+\[
+ \mathbb E(Z_i(x)-Z_i(y))^2
+ \le 2\frac{(m-1)d}{n-1}\,\mathbb E_i\operatorname{Var}(Z_i)
+ \le \frac{(m-1)d}{2(n-1)}.
+\]
+Cauchy--Schwarz in the proof of (4) gives
+\(\mathbb E[BZ]\le P_k\mathbb E Z+(1-P_k)(k-1)/m+
+\sqrt{(m-1)d/(2(n-1))}\).
+Thus bounded predictors of sublinear real polynomial degree, even with separate polynomials for all rows, satisfy the same asymptotic restriction on true positives. This last estimate is for a specified soft output and makes no claim that arbitrary postprocessing of a polynomial preserves its degree.
+
 The exact replay constructs every square-free graph through \(Q_3\), compares the conditional second moment with its full Walsh expansion, checks both finite estimates, and verifies the selector formula directly.

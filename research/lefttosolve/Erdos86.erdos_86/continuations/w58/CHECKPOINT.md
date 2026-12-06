@@ -705,3 +705,7 @@ For square-free inputs with density separated above one half, a rule based on co
 ## 2026-12-06 12:39 UTC — exact limits of local row densities and mesoscopic noise
 
 At input density p, the limiting law of a marked directional density on growing sublinear faces can be any probability measure on [0,p*] of mean p, and only such measures occur. The sharp upper envelope of sublinear nonconstant Walsh mass is p(p*−p). The exact range of the two-edge occupation on mesoscopic Bernoulli shifts is [p²,p p*]. At half density, a nonzero limiting noise covariance w would construct growing coordinate subfaces proving p*≥1/2+2w. The [proof](rooted_row_density_laws.md) and [exact replay](rooted_row_density_laws.json) include 52,377 finite tail and second-moment checks and 17,459 explicit subface extractions. The unrestricted root remains open.
+
+## 2026-12-06 12:43 UTC — adaptive edge prediction at extremal density
+
+On every square-free density-extremizing sequence, any adaptive predictor making a sublinear expected number of ordinary vertex-bit queries receives vanishing mutual information about the marked edge. At limiting density p the precise largest attainable success probability is 1−p(1−p*)/p*, and the full attainable posterior law is characterized. The [finite inequality and proof](rooted_row_density_laws.md) are checked on 104,796 adaptive experiments.
