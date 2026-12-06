@@ -10,8 +10,8 @@ noncomputable section
 namespace WheelResidueThinning
 
 def unitResidues (m : ℕ) [NeZero m] : Finset (ZMod m) :=
-  (Finset.univ : Finset (ZMod m)ˣ).map
-    ⟨fun u => (u : ZMod m), Units.val_injective⟩
+  (Finset.univ : Finset ((ZMod m)ˣ)).map
+    (⟨fun u : (ZMod m)ˣ => u.val, Units.val_injective⟩ : (ZMod m)ˣ ↪ ZMod m)
 
 theorem mem_unitResidues (m : ℕ) [NeZero m] (r : ZMod m) :
     r ∈ unitResidues m ↔ IsUnit r := by
@@ -27,7 +27,7 @@ theorem card_unitResidues (m : ℕ) [NeZero m] :
   rw [unitResidues, Finset.card_map, Finset.card_univ, ZMod.card_units_eq_totient]
 
 def survivors (m : ℕ) [NeZero m] (S : Finset ℕ) (t : ZMod m) : ℕ :=
-  (S.filter fun x => (x : ZMod m) - t ∈ unitResidues m).card
+  (S.filter fun (x : ℕ) => (x : ZMod m) - t ∈ unitResidues m).card
 
 theorem single_site (m : ℕ) [NeZero m] (x : ℕ) :
     (∑ t : ZMod m, if (x : ZMod m) - t ∈ unitResidues m then 1 else 0 : ℕ) =
