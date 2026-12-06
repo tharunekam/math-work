@@ -1,0 +1,195 @@
+name: Stock-check the seven explicit-position graph files
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-explicit-stock.yml'
+      - 'research/math-fleet/workers/w402/search/explicit_packet.py'
+      - 'research/math-fleet/workers/w402/search/recover_explicit.mjs'
+      - 'research/math-fleet/workers/w402/checker/check_explicit_windows.sh'
+permissions:
+  contents: read
+concurrency:
+  group: w402-explicit-stock
+  cancel-in-progress: false
+env:
+  CANONICAL: 0c0c863a1520f7a0110a212b3285ecce70b0f372
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+jobs:
+  prepare:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    timeout-minutes: 45
+    steps:
+      - name: Preserve the exact checkout bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - name: Regenerate exact sources, run canonical lint, and independently replay all eight distances
+        run: |
+          New-Item -ItemType Directory -Force packet | Out-Null
+          python evidence/research/math-fleet/workers/w402/search/explicit_packet.py evidence/research/math-fleet/workers/w402 canonical packet
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve exact sources and every static-check result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-explicit-stock-files-${{ github.run_id }}
+          path: packet/
+          retention-days: 30
+  stock:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [pilot, group0, group1, group2, group3]
+    env:
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w402-explicit-stock-files-${{ github.run_id }}
+          path: packet
+      - name: Run the original isolated checker on each assigned exact theorem
+        run: bash evidence/research/math-fleet/workers/w402/checker/check_public_packet.sh
+      - name: Preserve original verdicts, commands, compiler diagnostics and exit statuses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-explicit-stock-${{ env.LANE }}-${{ github.run_id }}
+          path: result/
+          retention-days: 30
+  windows-pilot:
+    needs: prepare
+    runs-on: windows-latest
+    timeout-minutes: 240
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve the exact checkout bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w402-explicit-stock-files-${{ github.run_id }}
+          path: packet
+      - name: Verify and unpack the pinned native Windows compiler
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "w402-lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --output $archive https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip
+          if ($LASTEXITCODE -ne 0) { throw "Lean archive download failed" }
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          if ($digest -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") {
+            throw "Native toolchain archive digest mismatch"
+          }
+          New-Item -ItemType Directory -Force "replay/receipts" | Out-Null
+          @{sha256=$digest; filename="lean-4.33.1-windows.zip"} | ConvertTo-Json | Set-Content -Encoding utf8 "replay/receipts/toolchain-archive.json"
+          $nativeRoot = Join-Path $env:RUNNER_TEMP "w402-pinned-lean"
+          New-Item -ItemType Directory -Force $nativeRoot | Out-Null
+          tar -xf $archive -C $nativeRoot
+          if ($LASTEXITCODE -ne 0) { throw "Native toolchain extraction failed" }
+          $compilers = @(Get-ChildItem -Path $nativeRoot -Filter lean.exe -File -Recurse)
+          if ($compilers.Count -ne 1) { throw "Native Lean compiler location is ambiguous" }
+          $leanBin = $compilers[0].Directory.FullName
+          "W402_LEAN_BIN=$leanBin" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $leanBin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          Remove-Item $archive
+      - name: Prepare the original checker's POSIX runtime
+        run: |
+          $msys = "C:\msys64\usr\bin\bash.exe"
+          if (-not (Test-Path $msys)) { throw "MSYS2 Bash missing" }
+          $env:MSYSTEM = "MSYS"
+          $env:CHERE_INVOKING = "1"
+          & $msys --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run the unchanged canonical checker on the two reductions and far-distance proof
+        run: |
+          $env:MSYSTEM = "MSYS"
+          $env:CHERE_INVOKING = "1"
+          & "C:\msys64\usr\bin\bash.exe" --noprofile --norc evidence/research/math-fleet/workers/w402/checker/check_explicit_windows.sh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Preserve original native stock verdicts and toolchain records
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-explicit-windows-stock-${{ github.run_id }}
+          path: |
+            result/
+            replay/receipts
+          retention-days: 30
