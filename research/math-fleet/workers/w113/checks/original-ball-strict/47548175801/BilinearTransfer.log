@@ -1,0 +1,16 @@
+BilinearTransfer.lean:20:0: warning: automatically included section variable(s) unused in theorem `VegaMixture.mix_apply`:
+  [Fintype V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+BilinearTransfer.lean:27:69: error: unsolved goals
+V : Type u_1
+G : Type u_2
+inst✝¹ : Fintype V
+inst✝ : Fintype G
+B : (V → ℝ) →ₗ[ℝ] (V → ℝ) →ₗ[ℝ] ℝ
+p : G → ℝ
+u v : G → V → ℝ
+⊢ ∑ x, ∑ i, p x * (p i * (B (u i)) (v x)) = ∑ x, ∑ x_1, p x * (p x_1 * (B (u x)) (v x_1))
+'VegaMixture.exists_mixed_row' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,48 @@
+RayRationalDomain.lean:93:18: error: Expected type must not contain free variables
+  0 < { lo := zero, hi := { num := a - b, den := a - b + (d - c) } }.lo.den
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+RayRationalDomain.lean:94:23: error: 'change' tactic failed, pattern
+  0 / 1 ≤ ?m.296
+is not definitionally equal to target
+  value { lo := zero, hi := { num := a - b, den := a - b + (d - c) } }.lo ≤ (↑a - ↑b) / (↑a - ↑b + (↑d - ↑c))
+RayRationalDomain.lean:113:22: error: Expected type must not contain free variables
+  0 < { lo := { num := b - a, den := b - a + (c - d) }, hi := one }.hi.den
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+RayRationalDomain.lean:114:23: error: 'change' tactic failed, pattern
+  ?m.528 ≤ 1 / 1
+is not definitionally equal to target
+  (↑b - ↑a) / (↑b - ↑a + (↑c - ↑d)) ≤ value { lo := { num := b - a, den := b - a + (c - d) }, hi := one }.hi
+RayRationalDomain.lean:240:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (65 - ↑a) * (1 - t) + (65 - ↑b) * t
+in the target expression
+  (0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ (↑65 - ↑a) * (1 - t) + (↑65 - ↑b) * t) ∧
+      0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ (↑(a + c) - ↑65) * (1 - t) + (↑(b + 10) - ↑65) * t ↔
+    0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ residual s t ∧ residual s t ≤ pivotCap p t
+
+s : Counts
+p : ℕ
+a : ℕ := 26 * s.inside
+b : ℕ := 10 * (s.inside + s.outside)
+c : ℕ := 26 * VegaC00Primitive.capacity0 p
+L :
+  well (halfspace 65 a 65 b) ∧
+    ∀ (t : ℝ), contains (halfspace 65 a 65 b) t ↔ 0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ (↑65 - ↑a) * (1 - t) + (↑65 - ↑b) * t
+U :
+  well (halfspace (a + c) 65 (b + 10) 65) ∧
+    ∀ (t : ℝ),
+      contains (halfspace (a + c) 65 (b + 10) 65) t ↔
+        0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ (↑(a + c) - ↑65) * (1 - t) + (↑(b + 10) - ↑65) * t
+M :
+  well (meet (halfspace 65 a 65 b) (halfspace (a + c) 65 (b + 10) 65)) ∧
+    ∀ (t : ℝ),
+      contains (meet (halfspace 65 a 65 b) (halfspace (a + c) 65 (b + 10) 65)) t ↔
+        contains (halfspace 65 a 65 b) t ∧ contains (halfspace (a + c) 65 (b + 10) 65) t
+t : ℝ
+low : (65 - ↑a) * (1 - t) + (65 - ↑b) * t = residual s t
+high : (↑(a + c) - 65) * (1 - t) + (↑(b + 10) - 65) * t = pivotCap p t - residual s t
+⊢ (0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ (↑65 - ↑a) * (1 - t) + (↑65 - ↑b) * t) ∧
+      0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ (↑(a + c) - ↑65) * (1 - t) + (↑(b + 10) - ↑65) * t ↔
+    0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ residual s t ∧ residual s t ≤ pivotCap p t
+'VegaRayPolicies.Semantics.feasible_spec' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

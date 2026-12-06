@@ -1,0 +1,26 @@
+C00RayAdmissible.lean:5:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+C00RayAdmissible.lean:42:71: warning: This simp argument is unused:
+  Nat.cast_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cN, ← Finset.sum_filter, Finset.sum_const, smul_eq_mul, mul_one, J]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C00RayAdmissible.lean:64:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+C00RayAdmissible.lean:95:2: error: linarith failed to find a contradiction
+e : ℝ
+he : 0 < e
+he1 : e ≤ 1
+i : Fin 5
+hcount : ∑ z ∈ crownI (cellTemplate i), cN z ≤ 1
+hcard : (crownI (cellTemplate i)).card = 2
+hc : ↑(∑ z ∈ crownI (cellTemplate i), cN z) ≤ 1
+a✝ : 11 / 50 ≤ (1 - e) / 5 * ∑ x ∈ crownI (cellTemplate i), ↑(cN x) + 2 * (e / 13)
+⊢ False
+failed
+'VegaPhysicalRay.full_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VegaPhysicalRay.complete_admission' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,118 @@
+C00BoundaryLower.lean:33:4: error: linarith failed to find a contradiction
+case h1
+s : V → ℝ
+hs : ∀ (i : V), 0 ≤ s i ∧ s i ≤ boundary i
+off : ∀ i ∉ cycleSupport, s i = 0
+cap : ∀ (i : V), 0 ≤ s i ∧ s i ≤ 1 / 5
+hm : ∑ i ∈ {0, 5, 6, 7, 8}, s i = 1 / 2
+a✝ : s 0 + s 5 + s 6 + s 7 + s 8 < 1 / 2
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+C00BoundaryLower.lean:48:15: error: unsolved goals
+s : V → ℝ
+hs : ∀ (i : V), 0 ≤ s i ∧ s i ≤ boundary i
+hm : ∑ i, s i = 1 / 2
+off : ∀ i ∉ cycleSupport, s i = 0
+cap : ∀ (i : V), 0 ≤ s i ∧ s i ≤ 1 / 5
+mass : s 0 + s 5 + s 6 + s 7 + s 8 = 1 / 2
+⊢ (∑ x ∈ {0, 5, 6, 7, 8},
+      ∑ x_1 ∈ {0, 5, 6, 7, 8},
+        if
+            if ↑x < 5 then
+              if ↑x_1 < 5 then 2 ≤ (5 + ↑x_1 - ↑x) % 5 ∧ (5 + ↑x_1 - ↑x) % 5 ≤ 3
+              else
+                (↑x_1 - 5 = 0 ∨ ↑x_1 - 5 = 3) ∧ ↑x < 2 ∨
+                  (↑x_1 - 5 = 4 ∨ ↑x_1 - 5 = 1) ∧ 2 ≤ ↑x ∧ ↑x < 4 ∨ (↑x_1 - 5 = 2 ∨ ↑x_1 - 5 = 5) ∧ 4 ≤ ↑x
+            else
+              if ↑x_1 < 5 then
+                (↑x - 5 = 0 ∨ ↑x - 5 = 3) ∧ ↑x_1 < 2 ∨
+                  (↑x - 5 = 4 ∨ ↑x - 5 = 1) ∧ 2 ≤ ↑x_1 ∧ ↑x_1 < 4 ∨ (↑x - 5 = 2 ∨ ↑x - 5 = 5) ∧ 4 ≤ ↑x_1
+              else
+                ↑x - 5 < 6 ∧ ↑x_1 - 5 < 6 ∧ ((1 + (↑x - 5)) % 6 = ↑x_1 - 5 ∨ (1 + (↑x_1 - 5)) % 6 = ↑x - 5) ∨
+                  ↑x - 5 = 6 ∧ (↑x_1 - 5 = 0 ∨ ↑x_1 - 5 = 4 ∨ ↑x_1 - 5 = 2 ∨ ↑x_1 - 5 = 7) ∨
+                    ↑x_1 - 5 = 6 ∧ (↑x - 5 = 0 ∨ ↑x - 5 = 4 ∨ ↑x - 5 = 2 ∨ ↑x - 5 = 7) ∨
+                      ↑x - 5 = 7 ∧ (↑x_1 - 5 = 3 ∨ ↑x_1 - 5 = 1 ∨ ↑x_1 - 5 = 5 ∨ ↑x_1 - 5 = 6) ∨
+                        ↑x_1 - 5 = 7 ∧ (↑x - 5 = 3 ∨ ↑x - 5 = 1 ∨ ↑x - 5 = 5 ∨ ↑x - 5 = 6) then
+          s x * s x_1
+        else 0) =
+    s 0 * s 5 * 2 + s 0 * s 8 * 2 + s 5 * s 6 * 2 + s 6 * s 7 * 2 + s 7 * s 8 * 2
+C00BoundaryLower.lean:55:59: error: unsolved goals
+⊢ (∑ x ∈ {0, 5, 6, 7, 8}, if x = 0 ∨ x = 5 ∨ x = 6 ∨ x = 7 ∨ x = 8 then 1 / 5 else 0) = 1
+C00BoundaryLower.lean:59:72: error: unsolved goals
+⊢ 8 / 65 +
+      (|1 / 13 - if 1 = 5 ∨ 1 = 6 ∨ 1 = 7 ∨ 1 = 8 then 1 / 5 else 0| +
+        (|1 / 13 - if 2 = 5 ∨ 2 = 6 ∨ 2 = 7 ∨ 2 = 8 then 1 / 5 else 0| +
+          (|1 / 13 - if Fin.succ 2 = 5 ∨ Fin.succ 2 = 6 ∨ Fin.succ 2 = 7 ∨ Fin.succ 2 = 8 then 1 / 5 else 0| +
+            (|1 / 13 -
+                  if (Fin.succ 2).succ = 5 ∨ (Fin.succ 2).succ = 6 ∨ (Fin.succ 2).succ = 7 ∨ (Fin.succ 2).succ = 8 then
+                    1 / 5
+                  else 0| +
+              (|1 / 13 -
+                    if
+                        (Fin.succ 2).succ.succ = 5 ∨
+                          (Fin.succ 2).succ.succ = 6 ∨ (Fin.succ 2).succ.succ = 7 ∨ (Fin.succ 2).succ.succ = 8 then
+                      1 / 5
+                    else 0| +
+                (|1 / 13 -
+                      if
+                          (Fin.succ 2).succ.succ.succ = 5 ∨
+                            (Fin.succ 2).succ.succ.succ = 6 ∨
+                              (Fin.succ 2).succ.succ.succ = 7 ∨ (Fin.succ 2).succ.succ.succ = 8 then
+                        1 / 5
+                      else 0| +
+                  (|1 / 13 -
+                        if
+                            (Fin.succ 2).succ.succ.succ.succ = 5 ∨
+                              (Fin.succ 2).succ.succ.succ.succ = 6 ∨
+                                (Fin.succ 2).succ.succ.succ.succ = 7 ∨ (Fin.succ 2).succ.succ.succ.succ = 8 then
+                          1 / 5
+                        else 0| +
+                    (|1 / 13 -
+                          if
+                              (Fin.succ 2).succ.succ.succ.succ.succ = 5 ∨
+                                (Fin.succ 2).succ.succ.succ.succ.succ = 6 ∨
+                                  (Fin.succ 2).succ.succ.succ.succ.succ = 7 ∨
+                                    (Fin.succ 2).succ.succ.succ.succ.succ = 8 then
+                            1 / 5
+                          else 0| +
+                      (|1 / 13 -
+                            if
+                                (Fin.succ 2).succ.succ.succ.succ.succ.succ = 5 ∨
+                                  (Fin.succ 2).succ.succ.succ.succ.succ.succ = 6 ∨
+                                    (Fin.succ 2).succ.succ.succ.succ.succ.succ = 7 ∨
+                                      (Fin.succ 2).succ.succ.succ.succ.succ.succ = 8 then
+                              1 / 5
+                            else 0| +
+                        (|1 / 13 -
+                              if
+                                  (Fin.succ 2).succ.succ.succ.succ.succ.succ.succ = 5 ∨
+                                    (Fin.succ 2).succ.succ.succ.succ.succ.succ.succ = 6 ∨
+                                      (Fin.succ 2).succ.succ.succ.succ.succ.succ.succ = 7 ∨
+                                        (Fin.succ 2).succ.succ.succ.succ.succ.succ.succ = 8 then
+                                1 / 5
+                              else 0| +
+                          (|1 / 13 -
+                                if
+                                    (Fin.succ 2).succ.succ.succ.succ.succ.succ.succ.succ = 5 ∨
+                                      (Fin.succ 2).succ.succ.succ.succ.succ.succ.succ.succ = 6 ∨
+                                        (Fin.succ 2).succ.succ.succ.succ.succ.succ.succ.succ = 7 ∨
+                                          (Fin.succ 2).succ.succ.succ.succ.succ.succ.succ.succ = 8 then
+                                  1 / 5
+                                else 0| +
+                            |1 / 13 -
+                                if
+                                    (Fin.succ 2).succ.succ.succ.succ.succ.succ.succ.succ.succ = 5 ∨
+                                      (Fin.succ 2).succ.succ.succ.succ.succ.succ.succ.succ.succ = 6 ∨
+                                        (Fin.succ 2).succ.succ.succ.succ.succ.succ.succ.succ.succ = 7 ∨
+                                          (Fin.succ 2).succ.succ.succ.succ.succ.succ.succ.succ.succ = 8 then
+                                  1 / 5
+                                else 0|))))))))))) =
+    16 / 13
+'VegaC00Sharp.original_boundary_lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'VegaC00Sharp.original_ray_lower' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

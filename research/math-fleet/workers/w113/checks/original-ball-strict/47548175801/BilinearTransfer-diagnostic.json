@@ -1,0 +1,19 @@
+{
+  "diagnostic": {
+    "error": "BilinearTransfer failed: BilinearTransfer.lean:20:0: warning: automatically included section variable(s) unused in theorem `VegaMixture.mix_apply`:\n  [Fintype V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nBilinearTransfer.lean:27:69: error: unsolved goals\nV : Type u_1\nG : Type u_2\ninst\u271d\u00b9 : Fintype V\ninst\u271d : Fintype G\nB : (V \u2192 \u211d) \u2192\u2097[\u211d] (V \u2192 \u211d) \u2192\u2097[\u211d] \u211d\np : G \u2192 \u211d\nu v : G \u2192 V \u2192 \u211d\n\u22a2 \u2211 x, \u2211 i, p x * (p i * (B (u i)) (v x)) = \u2211 x, \u2211 x_1, p x * (p x_1 * (B (u x)) (v x_1))\n'VegaMixture.exists_mixed_row' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n"
+  },
+  "original": {
+    "axioms": {},
+    "command": [
+      "lean",
+      "-j1",
+      "-DautoImplicit=false",
+      "-o",
+      "BilinearTransfer.olean",
+      "BilinearTransfer.lean"
+    ],
+    "exit": 1,
+    "source_sha256": "9d881268ad51611ee1f8ee59394a118a5a7e31cc536697708223dc0d835ebb85",
+    "stdout_sha256": "4b10cc7fc50f94ad3b515c96c3c9399c3d6fe8870d37c42a5c56842b58ff77c6"
+  }
+}
