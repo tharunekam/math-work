@@ -1,0 +1,70 @@
+{
+  "name": "Check sparse-half certificates in bounded subtrees",
+  "on": {
+    "push": {
+      "branches": [
+        "verification/w160-consolidated-direct-roots-20261206"
+      ],
+      "paths": [
+        "research/math-fleet/workers/w160/verification/bounded-subtrees/request.json"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "check": {
+      "name": "Freshly compile the repaired timed-out simplex proofs",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 240,
+      "steps": [
+        {
+          "name": "Read hash-bound finite certificates and exact generated-source verifier",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "path": "evidence",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/vega16/nine/Interpolation.lean\n/research/math-fleet/workers/w160/vega16/nine/Midpoint.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenPacket.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenMeaning.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenCover.lean\n/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/\n/research/math-fleet/workers/w160/vega16/ten/polytope.json\n/research/math-fleet/workers/w160/vega16/ten/triangulation.json\n/research/math-fleet/workers/w160/vega16/ten/lean/emit.cjs\n/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh\n/research/math-fleet/workers/w160/vega16/ten/hosted-regions/\n/research/math-fleet/workers/w160/verification/bounded-subtrees/"
+          }
+        },
+        {
+          "name": "Read the exact pinned Formal Conjectures environment",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "repository": "google-deepmind/formal-conjectures",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "path": "formal",
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Install the hash-bound Lean manager",
+          "run": "set -euo pipefail\ninstaller=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh\nprintf '%s  %s\\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 \"$installer\" | sha256sum --check\nsh \"$installer\" -y --no-modify-path --default-toolchain none\necho \"$HOME/.elan/bin\" >> \"$GITHUB_PATH\""
+        },
+        {
+          "name": "Check original proof inputs, compile each subtree, and fresh-import the original target",
+          "run": "python3 -I evidence/research/math-fleet/workers/w160/verification/bounded-subtrees/check-native.py"
+        },
+        {
+          "name": "Retain commands, raw logs, actual sources, source bindings, manifests and individual verdicts",
+          "if": "always()",
+          "run": "mkdir -p result/checker-inputs\ncp evidence/research/math-fleet/workers/w160/verification/bounded-subtrees/{request.json,check-native.py,original-emitter.cjs,split.cjs} result/checker-inputs/\ncp evidence/research/math-fleet/workers/w160/vega16/ten/proper-leaf-direct/{checked-roots.json,replay-direct.mjs} result/checker-inputs/\npython3 - <<'PY'\nimport hashlib,os\nfrom pathlib import Path\nr=Path('result')\n(r/'runner-event.txt').write_text(os.environ['GITHUB_SHA']+'\\n'+os.environ['GITHUB_RUN_ID']+'\\n')\nfs=sorted(p for p in r.rglob('*') if p.is_file() and p!=r/'SHA256SUMS')\n(r/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p.relative_to(r))+'\\n' for p in fs))\nPY"
+        },
+        {
+          "name": "Preserve the original job artifact",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "w160-bounded-subtrees-${{ github.sha }}-${{ github.run_attempt }}",
+            "path": "result/",
+            "retention-days": 30,
+            "if-no-files-found": "error"
+          }
+        }
+      ]
+    }
+  }
+}
