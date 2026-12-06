@@ -92,4 +92,17 @@ function assemble(sources,parsed,classified,standalone=false){
  return output;
 }
 
-export { parseInputs, classify, assemble };
+function shareShort(source,parent){
+const parse=s=>[...s.matchAll(/^namespace ([\w.]+)\n([\s\S]*?)^end \1[ \t]*$/gm)].flatMap(b=>{const ins=b.index+b[0].indexOf("\n")+1,entries=[...b[2].matchAll(/^(?:(?:private|noncomputable|protected|partial) +)*(def|abbrev|structure|inductive|theorem|lemma) +([\w.']+)/gm)];return entries.map((m,i)=>({ns:b[1],n:m[2],kind:m[1],start:ins+m.index,end:ins+(entries[i+1]?.index??b[2].length),body:b[2].slice(m.index,entries[i+1]?.index??b[2].length)}))});
+const strip=s=>s.replace(/\/-[\s\S]*?-\//g," ").replace(/--[^\n]*/g," ").replace(/\s+/g," ").trim();
+const nodes=parse(source),srcNodes=new Map(nodes.map(p=>[p.ns+"."+p.n,p])),original=new Map(parse(parent).map(p=>[p.ns+"."+p.n,p]));
+const groups={},edits=[];const modules=["W402Short","Erdos64ShortCycles"];
+for(const p of nodes){if(!modules.includes(p.ns))continue;const canonical=p.ns==="W402Short"?"W402":"Erdos64BoundedCycles",extern=original.get(canonical+"."+p.n),first=srcNodes.get("W402Short."+p.n);let from=null;
+if(extern&&extern.kind==="theorem"&&!extern.body.startsWith("private ")&&p.kind==="theorem"&&strip(extern.body).split(":=")[0]===strip(p.body).split(":=")[0])from=canonical;
+else if(p.ns==="Erdos64ShortCycles"&&first&&first.start<p.start&&!first.body.startsWith("private ")&&strip(first.body)===strip(p.body))from="W402Short";
+if(!from)continue;groups[from]??=[];groups[from].push(p.n);edits.push({...p,from});}
+let out=source;for(const e of edits.reverse())out=out.slice(0,e.start)+"export "+e.from+" ("+e.n+")\n\n"+out.slice(e.end);
+out=out.replace(/(export ([\w.]+) \([^\n()]+\))(?:\n\nexport \2 \([^\n()]+\))+/g,(s,first,ns)=>"export "+ns+" ("+[...s.matchAll(/\(([^()]+)\)/g)].map(x=>x[1]).join(" ")+")");
+return {source:out,groups,bytes:Buffer.byteLength(out)};}
+
+export { parseInputs, classify, assemble, shareShort };
