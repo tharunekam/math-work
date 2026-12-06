@@ -1,0 +1,100 @@
+name: W843 exact registered five-eighths prime gap from the classical exponent pairs
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-five-eighths.yml'
+      - 'research/math-fleet/workers/w843/research/critical-line/**'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      WORKER: research/math-fleet/workers/w843/research/exponent-pairs
+      CRITICAL: research/math-fleet/workers/w843/research/critical-line
+      PROJECT: formal
+      PIN_NAME: target
+      KERNEL: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LOCK_SHA: c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/research/exponent-pairs
+            research/math-fleet/workers/w843/research/critical-line
+            research/math-fleet/workers/w843/density-windows
+            research/lefttosolve/oeis-a353709/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: teorth/expdb
+          ref: b6152785cc500eb1cb893d6799883d1f5aaff41b
+          path: provider
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 61e934b0741523526a9391dd513c9c6f645735f1
+          path: canonical
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos687.erdos_687.parts.iii.R3.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R4.H1.lean
+          persist-credentials: false
+      - name: Restore the exact kernel and all locked packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git -C provider rev-parse HEAD)" = b6152785cc500eb1cb893d6799883d1f5aaff41b
+          if test "$PIN_NAME" = target; then test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53; fi
+          installer=evidence/research/lefttosolve/oeis-a353709/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          printf '%s  %s\n' "$LOCK_SHA" "$PROJECT/lake-manifest.json" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$PROJECT"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/version.txt
+          grep -F "commit $KERNEL," ../results/version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../results/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee ../results/import-build.log
+      - name: Check the original dependencies and all seven new modules through the exact registered type
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          source_root="$PWD/provider"
+          evidence_root="$PWD/evidence/$WORKER"
+          output_root="$PWD/results"
+          canonical_root="$PWD/canonical"
+          critical_root="$PWD/evidence/$CRITICAL"
+          cd "$PROJECT"
+          lake env python3 -I "$critical_root/check_full.py" "$source_root" "$evidence_root" "$output_root" "$canonical_root" "$critical_root"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-exact-5-8-${{ github.sha }}
+          path: |
+            results/*.txt
+            results/*.tsv
+            results/*.json
+            results/*.log
+            results/sources/
+          if-no-files-found: error
+          retention-days: 30

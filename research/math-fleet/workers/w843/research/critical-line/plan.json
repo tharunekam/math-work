@@ -1,0 +1,91 @@
+{
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "canonical": "61e934b0741523526a9391dd513c9c6f645735f1",
+  "target": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1",
+  "registered_type": "OMA.R_Erdos687_erdos_687_parts_iii_R3_H1_R1.H1",
+  "source": {
+    "canonical": "1ed0f3d4a093f1457941130b286ca4496f2b0c12",
+    "registered_parent": "3ad861c296e3426a8c942e8afb679f5a3dd6c247",
+    "registered_grandparent": "f4a910c71de93d91c9e57afcedd98fec9236aa67",
+    "expdb": "b6152785cc500eb1cb893d6799883d1f5aaff41b"
+  },
+  "modules": {
+    "ExponentPairs": {
+      "hash": "4fdd3f8bd98e666ab8c9f6d0a1854909231165d4a7dc085f18c3640a6cdcb92a",
+      "proofs": [
+        "Fleet687.ExponentPairs.small_scale",
+        "Fleet687.ExponentPairs.large_scale",
+        "Fleet687.ExponentPairs.inverse_frequency",
+        "Fleet687.ExponentPairs.dyadic_bound",
+        "Fleet687.ExponentPairs.registered_exponent_slack"
+      ],
+      "deps": []
+    },
+    "CanonicalPhases": {
+      "hash": "4ce013d575e20f790900bf5fe46006182250e035838b2f2bb05bb6d81911df07",
+      "proofs": [
+        "É.w843_transition",
+        "É.w843_low_frequency",
+        "É.w843_large_dyadic"
+      ],
+      "deps": []
+    },
+    "Normalized": {
+      "hash": "1d6d41b0d778dda80082bd6d2ecd5cfc85d3244125a3dbe23e6b4e114a8b944e",
+      "proofs": [
+        "Fleet687.ClassicalPairs.normalized_log_sum"
+      ],
+      "deps": [
+        "PairFacts",
+        "ExponentPairs"
+      ]
+    },
+    "AllScales": {
+      "hash": "a9a450eb23526c15906aa29fa0819942d655bb6debd9406af2f18336158b0d0d",
+      "proofs": [
+        "Fleet687.ClassicalPairs.phase_norm",
+        "Fleet687.ClassicalPairs.all_scales"
+      ],
+      "deps": [
+        "Normalized",
+        "CanonicalPhases"
+      ]
+    },
+    "CriticalLine": {
+      "hash": "4254b53a342badb9bd1bb2d3e077c8308ad9d1fa4d728fe6b7d3d8901982c796",
+      "proofs": [
+        "É.w843_dyadic_exists",
+        "É.w843_dirichlet",
+        "É.w843_truncated_zeta",
+        "É.w843_zeta_log_bound",
+        "É.w843_critical_33_200"
+      ],
+      "deps": [
+        "AllScales"
+      ]
+    },
+    "DensityTail": {
+      "hash": "4c2f3c26e60d8d37ca2e2111fde28a0c686d3687b0db3d0ec34b1bb9205e4a6f",
+      "proofs": [
+        "É.w843_density_exact",
+        "È.w843_window",
+        "Ì.ao5",
+        "Â.ar6"
+      ],
+      "deps": [
+        "CriticalLine"
+      ]
+    },
+    "ClassicalGap": {
+      "hash": "03f0de49703d7bb2a3700ee91464dad28113064780ef405033836b8ddaa00df3",
+      "proofs": [
+        "Fleet687.ClassicalGap.positive_mass_and_prime",
+        "Fleet687.ClassicalGap.registered_gap"
+      ],
+      "deps": [
+        "DensityTail",
+        "OMAReductions.R_Erdos687_erdos_687_parts_iii_R3_H1_R1"
+      ]
+    }
+  }
+}
