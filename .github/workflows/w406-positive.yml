@@ -1557,7 +1557,7 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 160
     concurrency:
-      group: ${{ contains(github.event.head_commit.message, '[warm-imports]') && 'math-fleet-w406-prebuilt-merged-successor-rule' || contains(github.event.head_commit.message, '[merged-rule]') && 'math-fleet-w406-merged-successor-rule' || 'math-fleet-w406-early-stock-native-path' }}
+      group: ${{ contains(github.event.head_commit.message, '[verified-parent]') && 'math-fleet-w406-accepted-parent-siblings' || contains(github.event.head_commit.message, '[warm-imports]') && 'math-fleet-w406-prebuilt-merged-successor-rule' || contains(github.event.head_commit.message, '[merged-rule]') && 'math-fleet-w406-merged-successor-rule' || 'math-fleet-w406-early-stock-native-path' }}
       cancel-in-progress: ${{ contains(github.event.head_commit.message, '[finite-product]') }}
     env:
       BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
@@ -1565,6 +1565,7 @@ jobs:
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       WORKER: research/math-fleet/workers/w406/positive/fallback
       PYTHONUTF8: '1'
+      VERIFIED_PARENT: ${{ contains(github.event.head_commit.message, '[verified-parent]') && 'yes' || 'no' }}
       WARM_FULL: ${{ contains(github.event.head_commit.message, '[warm-imports]') && 'yes' || 'no' }}
       MERGED_RULE: ${{ contains(github.event.head_commit.message, '[merged-rule]') && 'yes' || 'no' }}
       SHORT_SIBLINGS: ${{ contains(github.event.head_commit.message, '[short-siblings]') && 'yes' || 'no' }}
@@ -1576,6 +1577,23 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [[ "$VERIFIED_PARENT" == yes ]]; then
+            receipt="repos/$GITHUB_REPOSITORY/contents/$WORKER/verification/47618053519-1-product-R1.json?ref=c91b124ca970857ca4c0bbb22b8a103b7b75f98a"
+            gh api "$receipt" --jq '.content' | base64 -d > accepted-parent.json
+            jq -e '.worker_blob == "a85f570615805b4f734d39b1c2969d3d8f81d114" and .stock_output.exit == 0 and .stock_output.verdict.verdict == "accepted" and .job_id == 145982621567' accepted-parent.json >/dev/null
+            for entry in '47625545992 0f35cb1cda9985380248f29e39a60067631370ec 146006096498' '47629072548 2fea1823b3ec7927bbc39f6e04141a5e760d979b 146017172366'; do
+              read -r id sha job <<< "$entry"
+              old="repos/$GITHUB_REPOSITORY/actions/runs/$id"
+              gh api "$old" | jq -e --arg sha "$sha" '.head_sha == $sha and .head_branch == "research/math-fleet/w406"' >/dev/null
+              gh api "$old/jobs?per_page=100" > old-jobs.json
+              if jq -e --argjson job "$job" '([.jobs[] | select(.id == $job and .name == "early_stock" and .status == "queued" and (.runner_id // 0) == 0)] | length == 1) and ([.jobs[] | select(.status == "in_progress" or (.runner_id // 0) != 0)] | length == 0)' old-jobs.json >/dev/null; then
+                gh api --method POST "$old/cancel" --silent
+              fi
+            done
+            echo 'Check three siblings of the exact accepted registered reduction.'
+            echo 'proceed=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if [[ "$WARM_FULL" == yes ]]; then
             previous="repos/$GITHUB_REPOSITORY/actions/runs/47625545992"
             gh api "$previous" | jq -e '.head_sha == "0f35cb1cda9985380248f29e39a60067631370ec" and .head_branch == "research/math-fleet/w406"' >/dev/null
