@@ -1,3 +1,4 @@
+import { verifyCyclicUnitClasses } from './cyclic-unit-classes.mjs';
 // A signed relation among convergents of sqrt(D) produces a norm-one unit.
 function gcd(a,b) {
   while (b) [a,b] = [b,a%b];
@@ -77,7 +78,11 @@ export function verifyRamifiedUnitExclusion(field,twist,certificate) {
     throw Error('Undetermined trace at a ramified prime');
   });
   const constant=v=>v.every(x=>x===v[0]);
-  if (constant(unit) || constant(wanted) || constant(unit.map((x,i)=>x*wanted[i])))
-    throw Error('Compatible signatures');
+  if (constant(unit) || constant(wanted)) throw Error('A sign vector is constant');
+  const quotient=unit.map((x,i)=>x*wanted[i]);
+  if (constant(quotient)) {
+    if (!certificate.tests) throw Error('Compatible signatures');
+    verifyCyclicUnitClasses(field,twist,certificate,quotient[0]===-1);
+  }
   return {convergents:certificate.steps.length,last:largest,unit,wanted};
 }

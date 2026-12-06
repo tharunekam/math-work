@@ -1,4 +1,4 @@
-import { root, mod, inv, factor, modroots } from './complete-three-fibers.mjs';
+import { root, mod, inv, modroots } from './complete-three-fibers.mjs';
 
 const units=new Map, orbits=new Map;
 const identity=()=>[1n,0n,0n,1n];
@@ -53,10 +53,22 @@ function normOneUnit(d) {
   }
 }
 
+function normFactors(value) {
+  const factors=[];
+  for (let p=2n; p*p<=value; p+=p===2n?1n:2n) {
+    if (value%p!==0n) continue;
+    let exponent=0;
+    do { value/=p; exponent++; } while (value%p===0n);
+    factors.push([p,exponent]);
+  }
+  if (value>1n) factors.push([value,1]);
+  return factors;
+}
+
 function congruenceLines(d,k) {
   let lines=[[1n,0n]];
-  for(const [prime,e] of factor(Number(k))) {
-    const p=BigInt(prime), choices=[[1n,[0n]]];
+  for(const [p,e] of normFactors(k)) {
+    const choices=[[1n,[0n]]];
     for(let j=1;j<=e;j++) {
       const m=p**BigInt(2*j), roots=modroots(d,p,2*j);
       if(roots.length) choices.push([m,roots]);
@@ -72,7 +84,7 @@ function congruenceLines(d,k) {
 }
 
 export function balancedOrbits(d,k) {
-  if(k>BigInt(Number.MAX_SAFE_INTEGER)) throw Error('The factored difference is outside the exact range');
+  if(k<=0n) throw Error('Positive norm parameter required');
   const cacheKey=d+','+k;
   if(orbits.has(cacheKey)) return orbits.get(cacheKey);
   const [P,Q]=normOneUnit(d),s=root(d),limit=k*P;
