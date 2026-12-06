@@ -1,0 +1,124 @@
+{
+  "scope": "Unmodified upstream Python linter executed on the full candidate inside a browserless Brython 3.13.2 V8 runtime; this is not a native CPython or Lean-kernel result.",
+  "recorded_utc": "2026-12-06 20:27:37 UTC",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "upstream_commit": "0281fef4f7e05d7174d6a5e12872b1117cc1d402",
+  "replay_source": "7f84613597cfdb59f9b5f18b3dd1c0217855cee7",
+  "replay_node_cli": "node lint_hodge_brython.cjs UPSTREAM_CHECKOUT CANDIDATE_LEAN BRYTHON_CHECKOUT exact",
+  "inputs": {
+    "core": {
+      "sha": "83d453b22a7836ca0a6456a517ca84d424c9ef604cf49b7954c6802f4e1959b3",
+      "n": 1223651,
+      "blob": "daa15f2f5a5da90b43776c3b5d5885af2b9feba0"
+    },
+    "lib": {
+      "sha": "7219bcdb78dca0908ee9ffa306ad0fc7480983f7b0a9f3477c18a3951818aad8",
+      "n": 4469159,
+      "blob": "b288631e00a20fe32cec95f6c14eb9c8099c9f08"
+    },
+    "wrapper": {
+      "sha": "abdffa8451782d6f9fe0b504fd91032a785cff6c0f8ec48c4601911b7a75bac9",
+      "n": 1918,
+      "blob": "dc1899e7dbf9ad8169dbff0ca6c9cb9dbf6863b8"
+    },
+    "candidate": {
+      "sha": "be1fb9cdc1e542b430a18a42b12f82d317a95a9dfaf2462ab9f4335b57aae752",
+      "n": 448212,
+      "blob": "fb1932b611e5b308ffbc1963a2c749758768f098"
+    },
+    "lint": {
+      "sha": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+      "n": 36509,
+      "blob": "1de1860775096b64aa201a05483e73a5b8309d61"
+    },
+    "r2": {
+      "sha": "717133331f4f73d3f34f15bb877cfcd1098f8f18aeccf99904e486603ba42d5c",
+      "n": 23539,
+      "blob": "7b0280e074290122934c65030e3b17cc2b8d0f0d"
+    },
+    "r1": {
+      "sha": "d943b5a12d364701744cd963ee8e93a22e2beb9cd5761640a8384222dc0cd55f",
+      "n": 25668,
+      "blob": "cb32d038145b3bdac3941eebfd41887b6c2a8c2d"
+    },
+    "root": {
+      "sha": "6954a057e3d9887865477bcf824615de844795b7ee87f69b761aa3e11f847ced",
+      "n": 8428,
+      "blob": "3a83d9fa72d8630839eee225f00391912cac7dac"
+    },
+    "catalog": {
+      "sha": "c7302b2a3c6110f884b380a4d9b26743a9e88dd47e6b8e3829fd575f4083e015",
+      "n": 3585891,
+      "blob": "9c9b1d20803851094031450fef9edfa7c1ff393a"
+    },
+    "extra": {
+      "sha": "e48871bb7f1b00596561f85b02328f17b5991562b57fbbd0fe9cc932d7a56a0a",
+      "n": 444626,
+      "blob": "59b2553869490d189666e27e2829ef474745ade8"
+    },
+    "placeholders": {
+      "sha": "98184f51c141da93a807c219b9a73241229e1c4ef1ec610260dbd4278b18be50",
+      "n": 16891,
+      "blob": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a"
+    },
+    "extra2": {
+      "n": 12262324,
+      "blob": "f1023327246b38c6ee483d1b18d4270071dc0b2d",
+      "sha": "3cc27dfb3b289d7e5c9134dc07587d192578e73e7d4818effad85d75d97a1923",
+      "decoded_and_git_object_hash_verified": true,
+      "source_rows": 22661,
+      "full_rows_supplied": true
+    }
+  },
+  "excluded_reads": {
+    "extra3_compressed": "Sparse entry 7668ef6da2e272c866a4a99fba4a81da7de9c635 present to stat. The target IDs do not begin with mo-, so no bytes were read; the adapter rejects unanticipated reads.",
+    "proposals": "The stock workflow's sparse checkout does not materialize content/proposals."
+  },
+  "runtime_notes": [
+    "Only virtual filesystem reads and explicit sys.exit argument/print capture are supplied. There was no native OS process; recorded exit codes are the exact integer arguments requested by the unchanged script.",
+    "Brython 3.13.2's re.fullmatch matches the whole input but loses nonzero capture groups. A compatibility wrapper calls ordinary re.match on (?:pattern)\\Z for the stock linter's unflagged whole-match patterns. All other regex operations delegate to the Brython engine unchanged. Search progress instrumentation preserves the original matches.",
+    "Each Python file read returned complete immutable UTF-8 bytes/text, not a target-specific catalogue projection. ReadText bypasses Brython StringIO's bug on large non-BMP input. Captured stdout includes its final newline."
+  ],
+  "main": {
+    "exit_code": 0,
+    "stdout": "{\"file\": \"proofs/wp-hodge-conjecture.R2.H2.lean\", \"type\": \"step\", \"problem\": \"wp-hodge-conjecture.R2.H2\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_wp_hodge_conjecture_R2\", \"errors\": [], \"target\": \"OMA.R_wp_hodge_conjecture_R2.H2\", \"prerequisite\": \"reductions/wp-hodge-conjecture.R2.lean\", \"needsReduction\": \"wp-hodge-conjecture.R2\"}\n",
+    "reads": [
+      "/data/catalog.json",
+      "/data/extra.json",
+      "/data/extra2.json",
+      "/reductions/wp-hodge-conjecture.R2.lean",
+      "/proofs/wp-hodge-conjecture.R2.H2.lean",
+      "/data/placeholders.json"
+    ],
+    "search_calls": 114
+  },
+  "controls": {
+    "syntax_only_positive": {
+      "exit_code": 0,
+      "stdout": "{\"file\": \"proofs/wp-hodge-conjecture.R2.H2.lean\", \"type\": \"step\", \"problem\": \"wp-hodge-conjecture.R2.H2\", \"ok\": true, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_wp_hodge_conjecture_R2\", \"errors\": [], \"target\": \"OMA.R_wp_hodge_conjecture_R2.H2\", \"prerequisite\": \"reductions/wp-hodge-conjecture.R2.lean\", \"needsReduction\": \"wp-hodge-conjecture.R2\"}\n",
+      "reads": [
+        "/data/catalog.json",
+        "/data/extra.json",
+        "/data/extra2.json",
+        "/reductions/wp-hodge-conjecture.R2.lean",
+        "/proofs/wp-hodge-conjecture.R2.H2.lean",
+        "/data/placeholders.json"
+      ],
+      "search_calls": 114
+    },
+    "forbidden_sorry_negative": {
+      "exit_code": 1,
+      "stdout": "{\"file\": \"proofs/wp-hodge-conjecture.R2.H2.lean\", \"type\": \"step\", \"problem\": \"wp-hodge-conjecture.R2.H2\", \"ok\": false, \"kind\": \"open\", \"polarity\": \"proof\", \"theorem\": \"OMA.solution\", \"imports\": \"OMAReductions.R_wp_hodge_conjecture_R2\", \"errors\": [\"forbidden: 'sorry'\"], \"target\": \"OMA.R_wp_hodge_conjecture_R2.H2\", \"prerequisite\": \"reductions/wp-hodge-conjecture.R2.lean\", \"needsReduction\": \"wp-hodge-conjecture.R2\"}\n",
+      "reads": [
+        "/data/catalog.json",
+        "/data/extra.json",
+        "/data/extra2.json",
+        "/reductions/wp-hodge-conjecture.R2.lean",
+        "/proofs/wp-hodge-conjecture.R2.H2.lean",
+        "/data/placeholders.json"
+      ],
+      "search_calls": 114
+    }
+  },
+  "native_lean": "pending independently"
+}
