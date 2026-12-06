@@ -53,7 +53,10 @@ theorem exists_schedule (E : Finset ℚ) : Nonempty (Schedule E) := by
   have leftmost : b 0=l := by
     obtain ⟨i,iv,eq⟩ := find l (by simp [F])
     by_contra wrong
-    have pos : 0 < i := by by_contra! zero; have : i=0 := by omega; exact wrong (this ▸ eq)
+    have pos : 0 < i := by
+      apply Nat.pos_of_ne_zero
+      rintro rfl
+      exact wrong eq
     have bad := mono 0 i pos iv
     rw [eq] at bad
     have mem := contains 0 (by omega)
