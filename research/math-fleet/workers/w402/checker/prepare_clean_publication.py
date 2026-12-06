@@ -2,6 +2,8 @@
 import argparse
 import hashlib
 import json
+import os
+from datetime import datetime
 from pathlib import Path
 import subprocess
 
@@ -80,6 +82,43 @@ def validate_receipts(worker, manifest, receipts, run_id, run, jobs, output):
     return sorted(rows, key=lambda row: row["index"])
 
 
+def reconstruct_tree(canonical, worker, manifest, spec, output):
+    """Create the seven-file commit from its registered base using only verified source bytes."""
+    base = spec["base"]
+    if oid(canonical, "HEAD") != base or git(canonical, "status", "--porcelain"):
+        raise ValueError("reconstruction must start at the exact clean canonical base")
+    stamp = datetime.strptime(spec["created_at"], "%Y-%m-%dT%H:%M:%SZ").strftime("%Y-%m-%dT%H:%M:%SZ")
+    files = manifest["files"]
+    paths = [item["path"] for item in files]
+    for item in files:
+        path = canonical / item["path"]
+        if path.exists() or git(canonical, "ls-tree", base, "--", item["path"]):
+            raise ValueError("submission path already present at the canonical base: " + item["path"])
+        content = (worker / item["source"]).read_bytes()
+        if len(content) != item["bytes"] or sha(content) != item["sha256"]:
+            raise ValueError("source changed before clean commit: " + item["path"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+    git(canonical, "add", "--", *paths)
+    tree = git(canonical, "write-tree").decode().strip()
+    identity = dict(os.environ)
+    for role in ["AUTHOR", "COMMITTER"]:
+        identity["GIT_" + role + "_NAME"] = "Math fleet W402"
+        identity["GIT_" + role + "_EMAIL"] = "w402@math-fleet.invalid"
+        identity["GIT_" + role + "_DATE"] = stamp
+    head = subprocess.check_output(
+        ["git", "-C", str(canonical), "commit-tree", tree, "-p", base],
+        input=b"Prove the bounded two-defect Erdos 64 graph theorem\n", env=identity,
+    ).decode().strip()
+    git(canonical, "checkout", "--detach", head)
+    pack = git(canonical, "pack-objects", "--stdout", "--revs", data=(head+"\n^"+base+"\n").encode())
+    if pack[:4] != b"PACK":
+        raise ValueError("invalid Git object archive")
+    (output / "objects.pack").write_bytes(pack)
+    return head, {"path": "objects.pack", "bytes": len(pack), "sha256": sha(pack),
+                  "base": base, "head": head, "tree": tree, "timestamp": stamp}
+
+
 def check_tree(canonical, manifest, base, head):
     if oid(canonical, "HEAD") != head:
         raise ValueError("clean checkout does not match the publication request")
@@ -115,7 +154,15 @@ def main(worker, canonical, request, receipts, jobs, run, output):
         raise ValueError("wrong fork or canonical upstream")
     accepted = validate_receipts(worker, manifest, receipts, spec["stock_run"], json.loads(run.read_bytes()),
                                  json.loads(jobs.read_bytes())["jobs"], output)
-    committed = check_tree(canonical, manifest, spec["base"], spec["head"])
+    mode = spec.get("transport", "fork")
+    archive = None
+    if mode == "fork":
+        head = spec["head"]
+    elif mode == "reconstruct":
+        head, archive = reconstruct_tree(canonical, worker, manifest, spec, output)
+    else:
+        raise ValueError("unknown source of clean commit")
+    committed = check_tree(canonical, manifest, spec["base"], head)
     for f in manifest["files"]:
         dest = output / "files" / f["path"]
         dest.parent.mkdir(exist_ok=True, parents=True)
@@ -123,7 +170,7 @@ def main(worker, canonical, request, receipts, jobs, run, output):
     for lane, indices in LANES.items():
         (output / (lane + ".txt")).write_bytes("".join(manifest["files"][i]["path"] + "\n" for i in indices).encode())
     (output / "sha256.txt").write_bytes("".join(f["sha256"] + "  " + f["path"] + "\n" for f in manifest["files"]).encode())
-    report = {"base": spec["base"], "head": spec["head"], "tree": oid(canonical, "HEAD^{tree}"),
+    report = {"base": spec["base"], "head": head, "transport": mode, "objects": archive, "tree": oid(canonical, "HEAD^{tree}"),
               "registered_parent": {"path": manifest["parent_path"], "blob": manifest["parent_blob"]},
               "original_stock": spec["stock_run"], "original_receipts": accepted, "clean_files": committed}
     (output / "clean-tree.json").write_bytes(json.dumps(report, indent=2).encode() + b"\n")

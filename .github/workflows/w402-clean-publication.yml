@@ -15,11 +15,13 @@ env:
   WORKER: research/math-fleet/workers/w402
 jobs:
   validate:
-    runs-on: windows-2025
+    runs-on: ubuntu-22.04
     timeout-minutes: 20
     outputs:
       requested: ${{ steps.request.outputs.requested }}
-      head: ${{ steps.request.outputs.head }}
+      checkout_ref: ${{ steps.request.outputs.checkout_ref }}
+      checkout_repository: ${{ steps.request.outputs.checkout_repository }}
+      transport: ${{ steps.request.outputs.transport }}
       first: ${{ steps.request.outputs.first }}
     env:
       PYTHONUTF8: "1"
@@ -49,22 +51,70 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m py_compile "evidence/$WORKER/checker/prepare_clean_publication.py"
-          python "evidence/$WORKER/search/prepare_verified_packet.py" "evidence/$WORKER" canonical packet
+          python3 -m py_compile "evidence/$WORKER/checker/prepare_clean_publication.py"
+          python3 "evidence/$WORKER/search/prepare_verified_packet.py" "evidence/$WORKER" canonical packet
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 0ec33fa095066a575ed14d320eb9e77b4e89e93e
+          path: assembly
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - name: Verify the complete clean Git object pack on the refreshed canonical base
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import importlib.util, json, os, pathlib, subprocess
+          worker = pathlib.Path("evidence", os.environ["WORKER"]).resolve()
+          canonical = pathlib.Path("assembly").resolve()
+          output = pathlib.Path("object-pack").resolve()
+          output.mkdir()
+          loader = importlib.util.spec_from_file_location("publisher", worker / "checker/prepare_clean_publication.py")
+          publisher = importlib.util.module_from_spec(loader)
+          loader.loader.exec_module(publisher)
+          data = json.loads((worker / "checker/verified-stock-packet.json").read_bytes())
+          spec = json.loads((worker / "publication/reconstruction-base.json").read_bytes())
+          assert spec["base"] == "0ec33fa095066a575ed14d320eb9e77b4e89e93e"
+          head, pack = publisher.reconstruct_tree(canonical, worker, data, spec, output)
+          rows = publisher.check_tree(canonical, data, spec["base"], head)
+          clean = {"status": "CLEAN_TREE_VERIFIED", "kernel_source": spec["exact_theorem_receipt"],
+                   "head": head, "base": spec["base"], "objects": pack, "files":rows}
+          (output / "clean-tree.json").write_text(json.dumps(clean, indent=2)+"\n", encoding="utf-8")
+          print("W402_CLEAN_OBJECTS " + json.dumps(clean), flush=True)
+          PY
+      - name: Retain the exact seven-file commit and all its new Git objects
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-clean-objects-${{ github.run_id }}
+          path: object-pack
+          retention-days: 30
       - id: request
         name: Read the real first-stock and clean-tree references when available
         shell: bash
         run: |
           set -euo pipefail
-          python - <<'PY'
+          python3 - <<'PY'
           import json, os, pathlib, re
           request = pathlib.Path("evidence", os.environ["WORKER"], "publication/check-request.json")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               if request.is_file():
                   data = json.loads(request.read_bytes())
-                  assert re.fullmatch("[a-f0-9]{40}", data["base"]) and re.fullmatch("[a-f0-9]{40}", data["head"])
+                  mode = data.get("transport", "fork")
+                  assert mode in {"fork", "reconstruct"}
+                  assert data["repository"] == "tharunekam/open-math-agents" and data["upstream"] == "lefttosolve2/open-math-agents"
+                  assert re.fullmatch("[a-f0-9]{40}", data["base"])
+                  ref = data["head"] if mode == "fork" else data["base"]
+                  repository = data["repository"] if mode == "fork" else data["upstream"]
+                  assert re.fullmatch("[a-f0-9]{40}", ref)
                   assert type(data["stock_run"]) is int and data["stock_run"] > 0
-                  print("head="+data["head"], "first="+str(data["stock_run"]), "requested=true", sep="\n", file=out)
+                  print("checkout_ref="+ref, "checkout_repository="+repository, "transport="+mode,
+                        "first="+str(data["stock_run"]), "requested=true", sep="\n", file=out)
               else:
                   print("requested=false", file=out)
           PY
@@ -78,8 +128,10 @@ jobs:
   prepare:
     needs: validate
     if: needs.validate.outputs.requested == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 20
+    outputs:
+      head: ${{ steps.packet.outputs.head }}
     env:
       FIRST: ${{ needs.validate.outputs.first }}
     steps:
@@ -90,8 +142,8 @@ jobs:
           sparse-checkout: research/math-fleet/workers/w402
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: tharunekam/open-math-agents
-          ref: ${{ needs.validate.outputs.head }}
+          repository: ${{ needs.validate.outputs.checkout_repository }}
+          ref: ${{ needs.validate.outputs.checkout_ref }}
           path: canonical
           fetch-depth: 2
           persist-credentials: false
@@ -107,7 +159,8 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ needs.validate.outputs.first }}
           path: originals
-      - name: Validate the actual first-run verdicts and the fresh, seven-file-only Git commit
+      - id: packet
+        name: Validate the actual first-run verdicts and the fresh, seven-file-only Git commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -117,6 +170,7 @@ jobs:
           python3 "evidence/$WORKER/checker/prepare_clean_publication.py" \
             "evidence/$WORKER" canonical "evidence/$WORKER/publication/check-request.json" \
             originals first-jobs.json first-run.json packet
+          printf 'head=%s\n' "$(jq -er '.head' packet/clean-tree.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w402-clean-tree-${{ github.run_id }}
@@ -124,14 +178,14 @@ jobs:
           retention-days: 30
   stock:
     needs: [validate, prepare]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
         lane: [pilot, group0, group1, group2, group3]
     env:
-      CANONICAL: ${{ needs.validate.outputs.head }}
+      CANONICAL: ${{ needs.prepare.outputs.head }}
       LANE: ${{ matrix.lane }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -143,8 +197,8 @@ jobs:
             research/lefttosolve/oeis-a271648/checker
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          repository: tharunekam/open-math-agents
-          ref: ${{ env.CANONICAL }}
+          repository: ${{ needs.validate.outputs.checkout_repository }}
+          ref: ${{ needs.validate.outputs.checkout_ref }}
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -163,7 +217,17 @@ jobs:
         with:
           name: w402-clean-tree-${{ github.run_id }}
           path: packet
-      - name: Check only the original files in the clean fork commit
+      - name: Import the verified clean commit when the fork transport is unavailable
+        if: needs.validate.outputs.transport == 'reconstruct'
+        run: |
+          set -euo pipefail
+          actual=$(sha256sum packet/objects.pack | cut -d' ' -f1)
+          test "$actual" = "$(jq -er '.objects.sha256' packet/clean-tree.json)"
+          test "$(git -C canonical rev-parse HEAD)" = "$(jq -er '.base' packet/clean-tree.json)"
+          git -C canonical index-pack --stdin < packet/objects.pack
+          git -C canonical checkout --detach "$CANONICAL"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = "$(jq -er '.tree' packet/clean-tree.json)"
+      - name: Check only the original files in the clean commit
         run: |
           set -euo pipefail
           git -C canonical diff --exit-code HEAD
