@@ -1,0 +1,3 @@
+# Bounded native occupancy coefficient replay
+
+Continuation of 45011a7299fc2d58291ca589f4e21712db3b392d. Native Node v22.16.0 executed both unchanged coefficient functions from the original W842 source (blob f526f37ba8d95aebf36e93d655fdc78100956fad), with only in-memory exports added by the wrapper. All 256 cases S=1281..1536 agreed exactly; tail assertions and original probability inequalities passed. Run `node replay.mjs` in this directory. See receipt.json for original timing, exit code and exact digests. This is a support replay of existing research, not a new threshold or Lean theorem. Preserve the original construction attribution in the W842 worker notes, including Stacey–Weidl and Ranđelović.
