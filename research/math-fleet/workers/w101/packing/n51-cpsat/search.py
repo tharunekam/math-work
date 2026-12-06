@@ -27,7 +27,7 @@ def on_edge(model, presence, coordinate, endpoint, name):
     return flag
 
 
-def make_model(tiles, sides, stripes):
+def make_model(tiles, sides, stripes, *, allow_partial=False):
     if sum(k * (k + 1) for k in tiles) != sum(s * s for s in sides):
         raise ValueError("The total tile area differs from the total board area")
     model = cp_model.CpModel()
@@ -52,7 +52,10 @@ def make_model(tiles, sides, stripes):
                 choices.append(active)
                 options[k, board, width, height] = active
                 board_options[board].append((k, width, height, active, x, y, xint, yint))
-        model.add_exactly_one(choices)
+        if allow_partial:
+            model.add_at_most_one(choices)
+        else:
+            model.add_exactly_one(choices)
 
     parity = {}
     if stripes:
@@ -64,7 +67,11 @@ def make_model(tiles, sides, stripes):
 
     for board, side in enumerate(sides):
         rows = board_options[board]
-        model.add(sum(k * (k + 1) * active for k, _, _, active, *_ in rows) == side * side)
+        occupied = sum(k * (k + 1) * active for k, _, _, active, *_ in rows)
+        if allow_partial:
+            model.add(occupied <= side * side)
+        else:
+            model.add(occupied == side * side)
         model.add_no_overlap_2d([row[6] for row in rows], [row[7] for row in rows])
         model.add_cumulative([row[6] for row in rows], [row[2] for row in rows], side)
         model.add_cumulative([row[7] for row in rows], [row[1] for row in rows], side)
@@ -92,19 +99,38 @@ def make_model(tiles, sides, stripes):
                         odd_start = conjunction(model, active, parity[k, axis], f"s{axis}_" + name)
                         stripe_sums[axis].append(cross * (active - 2 * odd_start))
         for boundary in lengths:
-            model.add(sum(boundary) == side)
+            if allow_partial:
+                model.add(sum(boundary) <= side)
+            else:
+                model.add(sum(boundary) == side)
         # Independent square isometries can move its largest corner tile to (0,0).
         # Transposition there preserves the corner and makes its width the shorter side.
         corner_indices = []
         for entries in corners:
-            model.add_exactly_one([flag for _, flag in entries])
+            flags = [flag for _, flag in entries]
+            if allow_partial:
+                model.add_at_most_one(flags)
+            else:
+                model.add_exactly_one(flags)
             corner_indices.append(sum(k * flag for k, flag in entries))
         for other in corner_indices[1:]:
             model.add(corner_indices[0] >= other)
         if stripes:
             # A board's even-indexed columns minus its odd-indexed columns, and similarly rows.
             for terms in stripe_sums:
-                model.add(sum(terms) == side * (side % 2))
+                charge = sum(terms)
+                board_charge = side * (side % 2)
+                if allow_partial:
+                    # Each uncovered unit cell contributes either +1 or -1.
+                    uncovered = side * side - occupied
+                    model.add(charge >= board_charge - uncovered)
+                    model.add(charge <= board_charge + uncovered)
+                else:
+                    model.add(charge == board_charge)
+    if allow_partial:
+        # Prioritize occupied area, then the number of placed tiles.
+        model.maximize(sum((k * (k + 1) * (len(tiles) + 1) + 1) * active
+                           for (k, _, _, _), active in options.items()))
     error = model.validate()
     if error:
         raise ValueError(error)
