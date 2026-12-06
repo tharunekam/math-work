@@ -10,6 +10,7 @@ if __name__ == "__main__":
     os.environ["LEAN_PATH"] = str(Path.cwd()) + os.pathsep + os.environ.get("LEAN_PATH", "")
     checker.MODULES = [
         "finite/PrimePowerHeight",
+        "finite/FullPrimeSample",
         "finite/DiameterArc",
         "finite/HullDiameterIncidence",
         "finite/DiameterChart",
@@ -23,6 +24,7 @@ if __name__ == "__main__":
         "finite/ImaginaryQuadraticPowers",
         "finite/RationalNormFrame",
         "incidence/QuadraticLatticeHeight",
+        "incidence/QuadraticPrimeSample",
         "incidence/RationalQuadraticHeight",
         "finite/PlanarGram",
         "incidence/IntrinsicGramAnchors",
