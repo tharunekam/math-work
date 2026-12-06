@@ -24,7 +24,7 @@ theorem affine_mem {j : ℕ} (t : BarySimplex j) :
   refine ⟨fun i => t.property.1 i.succ, ?_⟩
   have total := t.property.2
   rw [Fin.sum_univ_succ] at total
-  change (∑ i, t.val i.succ) ≤ 1
+  change (∑ i : Fin j, t.val i.succ) ≤ 1
   linarith [t.property.1 0]
 
 /-- Restore the omitted zeroth barycentric coordinate as one minus the other
@@ -39,13 +39,14 @@ noncomputable def bary {j : ℕ} (u : Param j)
 theorem affine_bary {j : ℕ} (u : Param j) (hu : u ∈ OMA.S_wp_hodge_conjecture.stdSimplex j) :
     affine (bary u hu) = u := by
   funext i
-  exact Fin.cons_succ _ _ _
+  change Fin.cons (α := fun _ : Fin (j+1) => ℝ) (1 - ∑ b, u b) u i.succ = u i
+  exact Fin.cons_succ (α := fun _ : Fin (j+1) => ℝ) (1 - ∑ b, u b) u i
 
 theorem bary_affine {j : ℕ} (t : BarySimplex j) : bary (affine t) (affine_mem t) = t := by
   apply Subtype.ext
   funext i
   refine Fin.cases ?_ (fun b => ?_) i
-  · change 1 - (∑ b, t.val b.succ) = t.val 0
+  · change 1 - (∑ b : Fin j, t.val b.succ) = t.val 0
     have total := t.property.2
     rw [Fin.sum_univ_succ] at total
     linarith
@@ -62,7 +63,7 @@ theorem extensions_germ {j : ℕ} {E : Type*} [TopologicalSpace E] (s : Simplex 
     {u : Param j} (hu : u ∈ interior (OMA.S_wp_hodge_conjecture.stdSimplex j)) :
     g =ᶠ[𝓝 u] h :=
   Filter.mem_of_superset (isOpen_interior.mem_nhds hu)
-    (fun v hv => extensions_eqOn s g h hg hh (interior_subset hv))
+    (fun _ hv => extensions_eqOn s g h hg hh (interior_subset hv))
 
 theorem extension_derivative {j : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (s : Simplex j E) (hs : IsSmoothSimplex s) (g : Param j → E)

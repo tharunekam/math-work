@@ -1,0 +1,196 @@
+name: Check the ordinary Hodge support candidate with the upstream checker
+'on':
+  push:
+    branches: ['research/math-fleet/w863']
+    paths:
+      - '.github/workflows/w863-ordinary-stock.yml'
+      - 'research/lefttosolve/wp-hodge-conjecture/verification/assemble_hodge_r2h2.py'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863*.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w863-ordinary-stock
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    env:
+      BASE: '0281fef4f7e05d7174d6a5e12872b1117cc1d402'
+      FORMAL: '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+      MATHLIB: '0df444a360eaa60ab8c11dca51a86af692955474'
+      ITEM: 'proofs/wp-hodge-conjecture.R2.H2.lean'
+      SOURCE: 'research/lefttosolve/wp-hodge-conjecture'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: worker
+          sparse-checkout: research/lefttosolve/wp-hodge-conjecture
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          persist-credentials: false
+          path: checker
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/wp-hodge-conjecture.R1.lean
+            /reductions/wp-hodge-conjecture.R2.lean
+            /statements/wp-hodge-conjecture.lean
+            /proofs/wp-hodge-conjecture.R2.H2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Assemble and lint the exact registered candidate
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          mkdir ../results
+          test "$(git -C ../worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$BASE"
+          test -z "$(git ls-tree "$BASE" -- "$ITEM")"
+          while read -r sha path; do
+            test "$(git rev-parse "$BASE:$path")" = "$sha"
+          done <<'INPUTS'
+          6098833f653126b3398d5827a352e3c171291b22 tools/check.sh
+          6b81caa744f8df65222a8262aace22bb90e7dd09 tools/large_proofs.txt
+          1de1860775096b64aa201a05483e73a5b8309d61 tools/lint.py
+          9015b86e89b0de2725b18088f46a3bdc330b3a7b tools/oma_audit.lean
+          e0e6064c6c70e6e184a9186571a4a4131bfc128b tools/oma_stage.lean
+          a13369755aaf056681e56e446673c55d7fbd145d tools/proof_checkout.py
+          9c9b1d20803851094031450fef9edfa7c1ff393a data/catalog.json
+          59b2553869490d189666e27e2829ef474745ade8 data/extra.json
+          f1023327246b38c6ee483d1b18d4270071dc0b2d data/extra2.json
+          7668ef6da2e272c866a4a99fba4a81da7de9c635 data/extra3.json.gz
+          c7e3a90b0b2fa2534c58799709dbd2416c98ab3a data/placeholders.json
+          cb32d038145b3bdac3941eebfd41887b6c2a8c2d reductions/wp-hodge-conjecture.R1.lean
+          7b0280e074290122934c65030e3b17cc2b8d0f0d reductions/wp-hodge-conjecture.R2.lean
+          3a83d9fa72d8630839eee225f00391912cac7dac statements/wp-hodge-conjecture.lean
+          INPUTS
+          set +e
+          python3 -I "../worker/$SOURCE/verification/assemble_hodge_r2h2.py" ../worker "$GITHUB_SHA" . "$BASE" "$ITEM" --receipt ../results/assembly.json --stock-lint
+          assembly_status=$?
+          set -e
+          if [[ -f ../results/assembly.json ]]; then jq -c '{target,bytes,git_blob,sha256,stock_lint}' ../results/assembly.json; fi
+          test "$assembly_status" -eq 0
+          git add --sparse -- "$ITEM"
+          git -c user.name="Math fleet verifier" -c user.email="verifier@users.noreply.github.com" commit -qm "Check the W863 ordinary support proof"
+          test "$(git show -s --format=%P HEAD)" = "$BASE"
+          test "$(git rev-parse "HEAD:$ITEM")" = "$(jq -r .git_blob ../results/assembly.json)"
+          git diff --no-renames --name-status "$BASE" HEAD > ../results/source-diff.tsv
+          printf 'A\t%s\n' "$ITEM" | cmp - ../results/source-diff.tsv
+          git diff --check "$BASE" HEAD
+          test "$(jq -r .meta.upstreamCommit data/catalog.json)" = "$FORMAL"
+          git rev-parse HEAD > ../results/checked-commit.txt
+          git rev-parse 'HEAD^{tree}' > ../results/checked-tree.txt
+      - name: Restore pinned Lean and Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          mkdir -p ../results
+          lean --version | tee ../results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name revision; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
+          done < ../results/packages.tsv
+      - name: Run the upstream checker and preserve its unedited output
+        id: stock
+        working-directory: checker
+        env:
+          OMA_FC: ${{ github.workspace }}/formal
+        run: |
+          set -euo pipefail
+          set +e
+          LEAN_NUM_THREADS=2 bash tools/check.sh "$ITEM" "$GITHUB_WORKSPACE/results/verdict.json" > ../results/check.stdout 2> ../results/check.stderr
+          status=$?
+          set -e
+          echo "$status" > ../results/exit-code.txt
+          cat ../results/check.stdout
+          cat ../results/check.stderr >&2
+          git diff --exit-code HEAD --
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          out = Path("../results")
+          result_path = out / "verdict.json"
+          verdict = json.loads(result_path.read_text()) if result_path.is_file() else {}
+          item = os.environ["ITEM"]
+          result = {
+              "event_commit": os.environ["GITHUB_SHA"], "upstream_base": os.environ["BASE"],
+              "proof_path": item,
+              "proof_git_blob": json.loads((out / "assembly.json").read_text())["git_blob"], "proof_sha256": hashlib.sha256(Path(item).read_bytes()).hexdigest(),
+              "checked_commit": (out / "checked-commit.txt").read_text().strip(),
+              "checked_tree": (out / "checked-tree.txt").read_text().strip(),
+              "formal_conjectures": os.environ["FORMAL"], "mathlib": os.environ["MATHLIB"],
+              "lean": (out / "lean-version.txt").read_text().strip(),
+              "package_revisions": (out / "packages.tsv").read_text().splitlines(),
+              "command": ["bash","tools/check.sh",item,os.environ["GITHUB_WORKSPACE"]+"/results/verdict.json"],
+              "exit_code": int((out / "exit-code.txt").read_text()),
+              "stdout": (out / "check.stdout").read_text(), "stderr": (out / "check.stderr").read_text(),
+              "verdict": verdict, "run": os.environ["GITHUB_RUN_ID"],
+          }
+          (out / "receipt.json").write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
+          print("W863_ORDINARY_STOCK "+json.dumps(result, ensure_ascii=True, separators=(",",":")))
+          assert result["exit_code"] == 0 and result["proof_sha256"] == json.loads((out / "assembly.json").read_text())["sha256"]
+          assert verdict.get("ok") and verdict.get("verdict") == "accepted" and verdict.get("errors") == []
+          assert verdict.get("target") == "OMA.R_wp_hodge_conjecture_R2.H2"
+          assert verdict.get("theorem") == "OMA.solution"
+          ax = re.search(r"'OMA\.solution' depends on axioms: \[([^\]]*)\]", verdict.get("log", ""))
+          assert ax and set(a.strip() for a in ax[1].split(",")) <= {"propext","Classical.choice","Quot.sound"}
+          assert "warning:" not in (result["stdout"]+result["stderr"]+verdict.get("log","")).lower()
+          PY
+      - name: Preserve complete Lean diagnostics on rejection
+        if: failure() && steps.stock.outcome == 'failure' && hashFiles('results/verdict.json') != ''
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          if jq -e '.verdict == "rejected"' ../results/verdict.json >/dev/null; then
+            set +e
+            LEAN_NUM_THREADS=2 timeout 1800 lake env lean --json "../checker/$ITEM" > ../results/diagnostics.jsonl 2> ../results/diagnostics.stderr
+            status=$?
+            set -e
+            echo "$status" > ../results/diagnostics-exit.txt
+            python3 -I - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          path = Path("../results/diagnostics.jsonl")
+          print("DIAGNOSTICS_SHA256", hashlib.sha256(path.read_bytes()).hexdigest())
+          for line in path.read_text().splitlines():
+              try:
+                  record = json.loads(line)
+              except ValueError:
+                  continue
+              if record.get("severity") == "error":
+                  print("W863_DIAGNOSTIC", json.dumps(record, ensure_ascii=True, separators=(",", ":")), flush=True)
+          PY
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w863-ordinary-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14

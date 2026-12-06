@@ -37,8 +37,10 @@ theorem height_nonneg {n : ℕ} {u : Param n} (hu : u ∈ Δᵃ n) : 0 ≤ heigh
 
 theorem insert_mem_iff {n : ℕ} (i : Fin (n + 1)) (t : ℝ) (u : Param n) :
     i.insertNth t u ∈ Δᵃ (n + 1) ↔ u ∈ Δᵃ n ∧ t ∈ Icc 0 (height u) := by
-  change ((∀ r, 0 ≤ i.insertNth t u r) ∧ (∑ r, i.insertNth t u r) ≤ 1) ↔
+  let w : Param (n+1) := Fin.insertNth (α := fun _ : Fin (n+1) => ℝ) i t u
+  change ((∀ r, 0 ≤ w r) ∧ (∑ r, w r) ≤ 1) ↔
     ((∀ j, 0 ≤ u j) ∧ (∑ j, u j) ≤ 1) ∧ 0 ≤ t ∧ t ≤ 1 - ∑ j, u j
+  dsimp only [w]
   rw [Fin.forall_iff_succAbove i, Fin.sum_univ_succAbove _ i]
   simp only [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove]
   constructor
