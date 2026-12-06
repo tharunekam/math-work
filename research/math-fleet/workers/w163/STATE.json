@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Random old direction templates exclude graphs with arbitrary nonlinear alternating-bilinear feature functions, r binom(d,2)<(1-delta)m, with explicit adaptive edit resilience; even single-feature examples can be >=1/8 from every switched Cayley graph. Independent-literal decoupling extends Janson to inconsistent direction-specific targets. Next use this for arbitrary graph covers, derive unconditional quantitative density of locally switched-Cayley directions or pursue an exceptional old template; arbitrary high-complexity graphs remain unresolved.",
+  "next_work": "Unconditional good-direction density at the random-old threshold is impossible even for fair random graphs (new graph-only threshold). Independent graph lifts in superquadratic regime m/q²→∞ still admit compatible lifted affine flats. Seek structured non-affine mixed witnesses and exceptional templates, or deterministic dimension raising; do not pursue the false unconditional positive-density route at the lower threshold.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -1084,5 +1084,31 @@
         }
       ]
     }
+  },
+  "independent_lift_threshold": {
+    "proof": "research/math-fleet/workers/w163/affine/independent-lift-threshold/INDEPENDENT_LIFT_THRESHOLD.md",
+    "proof_commit": "aee199362156b6f9e91964a084c0ededd954a9f5",
+    "audit_commit": "7d0c351c3e154f21731bae043aab65793dfa6a58",
+    "receipt_commit": "020be744ae60029b05d9fb54eab308cdee750963",
+    "lean_candidate_commit": "e08362455041cc473978d3019fad1bf7713468a3",
+    "workflow_commit": "48f4a3e9641d1f634dd2b5fea276328181870f34",
+    "result": "Exact graph-only switched-Cayley affine-flat codimension C_d=binom(2^d,2)-2^(d+1)+2+d; joint random old and graph lift codimension D_d+K_d=L_d+C_d. Two overlapping affine-flat events have exact normalized joint factor 2^(D_h+I_meet K_h), including nonindependent disjoint parallel cosets. First/second moments give sharp leading thresholds m~4^d/(2(d+1)) graph-only, m~2*4^d/(3(d+1)) jointly. Near old-flat threshold m~4^d/(6d), random graph has no locally switched-Cayley d-flat with high probability: unconditional positive good-direction-density approach cannot work at that scale.",
+    "audit": {
+      "single": 806,
+      "pairs": 32698,
+      "parallel": 545,
+      "nonempty": 25099,
+      "disjoint": 7599,
+      "independent": 5040
+    },
+    "lean_status": "Seven helper candidates; local Lean and Git transport unavailable, analytic thresholds not kernel-formalized; workflow pending.",
+    "hosted_runs": [
+      {
+        "id": 47696983557,
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "prior_method": "Gaussian incidence and first/second moments, previous exact old compatibility rank; internal deduction, no external novelty claim."
   }
 }
