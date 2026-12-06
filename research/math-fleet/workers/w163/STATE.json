@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Quantify strict degree slack in aperiodic collision pairs with neither projection in a coset of the other's stabilizer; count compatible pairs by additive structure or choose graph switching orbits non-uniformly. Exact mixed-grid probability and sharp degree equality classification established analytically. Recheck pending pinned helpers. Original endpoint unresolved.",
+  "next_work": "Use the exact rank, extremizer classification and quantitative partial-fiber slack bound to analyze counts of internally compatible additive-structured pairs; seek nonuniform graph orbit selections or independent asymptotic proof. Recheck queued pinned helper verification. Original endpoint unresolved.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -147,7 +147,32 @@
         "spanBStabilizesA": 3384,
         "equalityAperiodicCollision": 1110,
         "strict": 60829
+      },
+      "proof_commit": "4ea154d70a53eecb655e2070d2bc92cefc03ecef"
+    },
+    "quantitative_slack": {
+      "proof": "research/math-fleet/workers/w163/affine/collision-grid/PARTIAL_FIBER_SLACK.md",
+      "result": "For each common direction, sum of exact degree slacks over the two lifts of each quotient sum is bounded below by a local singleton-coset mismatch maximum. Summed slack at least max(bad_A,bad_B)/min(|C|,|D|).",
+      "audit": {
+        "cases": 13500,
+        "commonDirections": 57408,
+        "nonzeroBound": 54410,
+        "exactSlack": 18379,
+        "strictPositiveBound": 54410,
+        "quotientPairs": 509960
       }
-    }
+    },
+    "lean_runs": [
+      {
+        "id": 47593319619,
+        "status": "queued",
+        "head": "2c1d1a9b43db2351b81f7dfbcaf3c12b0172b727"
+      },
+      {
+        "id": 47593552893,
+        "status": "queued",
+        "head": "4ea154d70a53eecb655e2070d2bc92cefc03ecef"
+      }
+    ]
   }
 }
