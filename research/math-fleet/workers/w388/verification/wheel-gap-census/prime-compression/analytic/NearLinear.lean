@@ -31,7 +31,7 @@ theorem power_grid_of_near_linear {f : ℕ → ℕ} (h : NearLinear f) (m : ℕ)
     _ = t^1 := (pow_one t).symm
     _ ≤ t^m := Nat.pow_le_pow_right tp hmOne
   have b : (f (t^m):ℝ) ≤ C * (((t^m : ℕ):ℝ)^(1+δ)) := by
-    simpa only [Real.norm_eq_abs,abs_of_nonneg (Nat.cast_nonneg _),
+    simpa only [Real.norm_eq_abs,abs_of_nonneg (show (0:ℝ) ≤ f (t^m) by positivity),
       abs_of_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _)] using hK (t^m) kt
   have prod : (m:ℝ)*(1+δ) = (m:ℝ)+(1/2:ℝ) := by
     dsimp [δ]
@@ -104,7 +104,7 @@ theorem near_linear_jacobsthal_of_near_linear_Y (hyp : NearLinear Erdos687.Y) :
     _ ≤ (2:ℝ)^(r+7)*((k:ℝ)^(1+ε))+(k:ℝ)^(1+ε) :=
       add_le_add (mul_le_mul_of_nonneg_left hpow (by positivity)) geOne
     _ = _ := by ring
-  simpa only [Real.norm_eq_abs,abs_of_nonneg (Nat.cast_nonneg _),
+  simpa only [Real.norm_eq_abs,abs_of_nonneg (show (0:ℝ) ≤ Erdos970.jacobsthalFunction k by positivity),
     abs_of_nonneg (Real.rpow_nonneg posK _)] using main
 
 #print axioms power_grid_of_near_linear
