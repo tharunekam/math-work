@@ -19,6 +19,16 @@ def Witness (n : ℕ) (w : Triple) : Prop :=
   w.1.Prime ∧ Odd w.1 ∧ 1 < w.2.1 ∧ 1 < w.2.2 ∧
   (Odd (Nat.fib w.2.1) ∨ Odd (Nat.fib w.2.2)) ∧ total w = n
 
+private theorem triple_membership (A B C : Finset ℕ) (w : Triple)
+    (h : w ∈ A ×ˢ (B ×ˢ C)) : w.1 ∈ A ∧ w.2.1 ∈ B ∧ w.2.2 ∈ C := by
+  obtain ⟨a, b, c⟩ := w
+  exact ⟨(Finset.mem_product.mp h).1, Finset.mem_product.mp (Finset.mem_product.mp h).2⟩
+
+private theorem prime_membership (X p : ℕ) (h : p ∈ (Nat.primesLE X).erase 2) :
+    p ≠ 2 ∧ p ≤ X ∧ p.Prime := by
+  obtain ⟨h₂,hp⟩ := Finset.mem_erase.mp h
+  exact ⟨h₂,Nat.mem_primesLE.mp hp⟩
+
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 16000 in
 theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
@@ -50,10 +60,8 @@ theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
       Witness (total w) w ∧ B < w.2.1 ∧ B < w.2.2 ∧
       B < total w ∧ total w ≤ 3*X := by
     change w ∈ P ×ˢ (linearIndices N ×ˢ squareIndices N) at hw
-    obtain ⟨hp,hst⟩ := Finset.mem_product.mp hw
-    obtain ⟨hs,ht⟩ := Finset.mem_product.mp hst
-    obtain ⟨hn2,hpr⟩ := Finset.mem_erase.mp hp
-    obtain ⟨hpX,hpp⟩ := Nat.mem_primesLE.mp hpr
+    obtain ⟨hp,hs,ht⟩ := triple_membership P (linearIndices N) (squareIndices N) w hw
+    obtain ⟨hn2,hpX,hpp⟩ := prime_membership X w.1 hp
     obtain ⟨hslo,hshi,hodd⟩ := linear_bounds hs
     obtain ⟨htlo,hthi⟩ := square_bounds ht
     have hs1 : Nat.fib w.2.1 ≤ X := (fib_le_two_pow _).trans
@@ -96,10 +104,8 @@ theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
     obtain ⟨hz,hnz⟩ := Finset.mem_filter.mp hz
     change (p,s,t) ∈ P ×ˢ (linearIndices N ×ˢ squareIndices N) at hw
     change (p,u,v) ∈ P ×ˢ (linearIndices N ×ˢ squareIndices N) at hz
-    obtain ⟨_,hst⟩ := Finset.mem_product.mp hw
-    obtain ⟨_,huv⟩ := Finset.mem_product.mp hz
-    obtain ⟨hs,ht⟩ := Finset.mem_product.mp hst
-    obtain ⟨hu,hv⟩ := Finset.mem_product.mp huv
+    obtain ⟨_,hs,ht⟩ := triple_membership P (linearIndices N) (squareIndices N) (p,s,t) hw
+    obtain ⟨_,hu,hv⟩ := triple_membership P (linearIndices N) (squareIndices N) (p,u,v) hz
     have ht1 := (square_bounds ht).1
     have hv1 := (square_bounds hv).1
     have hsum : Nat.fib s+Nat.fib t^2 = Nat.fib u+Nat.fib v^2 := by

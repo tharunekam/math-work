@@ -78,6 +78,7 @@ private theorem repeat_coefficient_shift (x : Nat × Nat) (L n j : Nat)
   | zero => simp [coefficientPower,actPair]
   | succ j ih =>
     rw [Nat.succ_mul,←Nat.add_assoc n (j*L) L,step,ih,actPair_compose]
+    rfl
 
 /-- An odd block period with linear part (a,b) lifts through every
 odd power, preserving that same first-order part modulo the base. -/

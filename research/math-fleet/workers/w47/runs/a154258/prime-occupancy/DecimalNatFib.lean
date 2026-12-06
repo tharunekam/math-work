@@ -47,7 +47,7 @@ theorem fibonacci_independent_residues_in_window (a b v w start : ℕ) (hv : v%2
     obtain ⟨n,lo,up,h⟩ := binary_residue_in_window a v start hv
     rw [fibPair_eq_nat_fib] at h
     have h₂ : Nat.ModEq (4*2^a) (Nat.fib n) v := h
-    exact ⟨n,lo,by simpa using up,h₂.of_dvd (dvd_mul_left _ _),by simp [Nat.ModEq]⟩
+    exact ⟨n,lo,by simpa using up,h₂.of_dvd (dvd_mul_left _ _),by simp [Nat.ModEq,Nat.mod_one]⟩
   | succ k =>
     have power : 5^(k+1)=5*5^k := by rw [Nat.pow_succ,Nat.mul_comm]
     have hb (j e : Nat) (d : 2^e ∣ 4*2^j) (hl : 60*2^j*5^k≤6*(2^e*5^(k+1))) :
@@ -63,7 +63,7 @@ theorem fibonacci_independent_residues_in_window (a b v w start : ℕ) (hv : v%2
       obtain ⟨n,lo,up,h⟩ := quinary_residue_in_window k w start
       rw [fibPair_eq_nat_fib] at h
       have h5 : Nat.ModEq (5*5^k) (Nat.fib n) w := h
-      refine ⟨n,lo,?_,by simp [Nat.ModEq],by simpa only [power] using h5⟩
+      refine ⟨n,lo,?_,by simp [Nat.ModEq,Nat.mod_one],by simpa only [power] using h5⟩
       rw [power]
       simp only [Nat.pow_zero,Nat.one_mul]
       omega

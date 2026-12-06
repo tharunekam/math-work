@@ -79,7 +79,7 @@ theorem twelve_avoidance {l : ℕ}
   classical
   let bad (q : ℕ) := twelveFiber q a m ((r:ZMod q) - (fib t:ZMod q)^2)
   have hb (q : ℕ) (hq : q ∈ primes) : (bad q).card ≤ 2 := by
-    letI : Fact q.Prime := ⟨hp q hq⟩
+    let _ : Fact q.Prime := ⟨hp q hq⟩
     exact twelve_fiber_card_le_two hl hsix (rank q hq) a m hml _
   obtain ⟨j,hj,avoid⟩ := avoid_finite_two_point_fibers primes bad m hb hm
   refine ⟨j,hj,?_⟩
