@@ -15,6 +15,7 @@ private theorem generator_atom (a : Atom) (k : V) :
   by_cases h : k=a.1 <;> by_cases h' : k=a.2 <;>
     simp [capReal,generator,hit,VegaTransfers.transferAtom,VegaTransfers.unitCoord,
       uniform,h,h',eq_comm] <;> norm_num
+  all_goals by_cases equal : a.1 = a.2 <;> simp [equal, eq_comm] <;> norm_num <;> ring
 
 theorem inner_uniform_ball (w : V → ℝ) (hw : ∑ i,w i = 1)
     (hd : (∑ i, |w i-uniform i|) ≤ 1/13) :
