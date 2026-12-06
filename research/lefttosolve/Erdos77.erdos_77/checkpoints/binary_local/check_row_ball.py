@@ -14,6 +14,7 @@ MODULES = {
     "RamseyGridBinomial": 3,
     "RamseyRowUnitDirections": 3,
     "RamseyConferenceTwoSquares": 4,
+    "RamseyRationalFrames": 5,
     "RamseyGraphVC": 4,
     "RamseyRowTraceEntropy": 3,
     "RamseyRowCollisionRate": 2,
