@@ -32,7 +32,7 @@ private theorem interpret (ps : List ℕ) (y x : ℕ)
     exact (legendre_range 13 t).trans (ShortPeriod30030.count_rough t)
   rw [← legendre_range]
   change (primeList y).foldr advance id x = wheelRow ps x
-  simpa only [cover, List.foldr_append, wheel, wheelRow]
+  simp only [cover, List.foldr_append, wheel, wheelRow]
 
 private def ps6 : List ℕ := []
 private def ps7 : List ℕ := 17 :: ps6

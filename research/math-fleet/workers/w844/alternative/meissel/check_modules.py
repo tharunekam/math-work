@@ -1,0 +1,57 @@
+"""Verify the general identities, exact wheel, and both endpoint prefixes on the pinned Lean toolchain."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+BASIC = {"propext", "Classical.choice", "Quot.sound"}
+TARGETS = {
+    "BoundedMeissel": ["W844.BoundedMeissel." + name for name in
+                       ("bounded_correct", "rough_count_eq_eval", "prime_count_balance")],
+    "Wheel30030": [],
+    "InitialRoughRows": [f"W844.BoundedMeissel.InitialRows.Endpoint{i}.rough89" for i in (1, 2)],
+}
+
+
+def main():
+    output = Path(sys.argv[1]).resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ)
+    env["LEAN_PATH"] = os.pathsep.join([str(Path.cwd()), env.get("LEAN_PATH", "")])
+    summary = {"source_commit": os.environ["SOURCE_COMMIT"], "formal_conjectures": os.environ["FCPIN"],
+               "mathlib": os.environ["MATHPIN"], "toolchain_sha256": os.environ["LEAN_ARCHIVE_SHA"],
+               "lean": subprocess.check_output(["lean", "--version"], text=True).strip(), "modules": []}
+    for module, declarations in TARGETS.items():
+        source = Path(module + ".lean")
+        cmd = ["lean", "-j1", "-M", "5200", "-DwarningAsError=true", "-o", module + ".olean", str(source)]
+        start = time.monotonic()
+        with (output / (module + ".stdout")).open("wb") as out, (output / (module + ".stderr")).open("wb") as err:
+            rc = subprocess.run(cmd, env=env, stdout=out, stderr=err, check=False).returncode
+        stdout = (output / (module + ".stdout")).read_text(encoding="utf-8", errors="replace")
+        stderr = (output / (module + ".stderr")).read_text(encoding="utf-8", errors="replace")
+        print(stdout, flush=True)
+        print(stderr, file=sys.stderr, flush=True)
+        record = {"module": module, "command": cmd, "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+                  "exit": rc, "seconds": round(time.monotonic() - start, 2), "axioms": {}}
+        summary["modules"].append(record)
+        (output / "receipt.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        if rc:
+            return rc
+        for name in declarations:
+            match = re.search(re.escape("'" + name + "'") + r" depends on axioms:\s*\[([^]]*)\]", stdout)
+            if not match:
+                raise ValueError(f"missing axiom report for {name}")
+            axioms = {i.strip() for i in match[1].split(",") if i.strip()}
+            if not axioms <= BASIC:
+                raise ValueError(f"unexpected axioms for {name}: {sorted(axioms - BASIC)}")
+            record["axioms"][name] = sorted(axioms)
+        (output / "receipt.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
