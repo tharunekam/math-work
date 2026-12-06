@@ -1,6 +1,6 @@
 import W863ChainFlags
 import W863FramedCutoff
-import W863SegreSkeleton
+import W863SegreAntidiagonal
 import W863ProductTransport
 
 /-!
@@ -16,7 +16,7 @@ namespace W863SegreCycles
 
 open OMA.S_wp_hodge_conjecture W863LinearPlanes W863SegreCalculus W863FlagData
 open W863FlagGeometry W863FrameAction W863ProductDeformation W863ProductTransport
-open W863SegreSkeleton W863ChainFlags
+open W863SegreAntidiagonal W863ChainFlags
 
 abbrev variety (n m : ℕ) := W863SegreProduct.image (Full n) (Full m)
 
@@ -27,7 +27,7 @@ noncomputable def embedding {n m : ℕ} (A : Frames n m) (hA : A ∈ openFrames 
     (⊤ : Submodule ℂ (Coordinates n)) (⊤ : Submodule ℂ (Coordinates m)))
 
 theorem endpoints_carried {n m : ℕ} (k : ℕ) (A : Frames n m) (hA : A ∈ openFrames n m) :
-    ambientImage (embedding A hA) (skeleton n m k) ⊆ imageSkeleton k A hA := by
+    ambientImage (embedding A hA) (skeleton n m k) ⊆ locus k A := by
   rintro M ⟨q, ⟨p, hx, hy⟩, rfl⟩
   let x := (productAction A hA).symm q
   have back : productAction A hA x = q := (productAction A hA).apply_symm_apply q
@@ -37,7 +37,7 @@ theorem endpoints_carried {n m : ℕ} (k : ℕ) (A : Frames n m) (hA : A ∈ ope
   have right : (frameAction A.2 hA.2 x.2).val ∈ projectivize (flagPlane p.val.2) := by
     change (productAction A hA x).2.val ∈ _
     rwa [back]
-  exact mem_image_skeleton A hA x p left right
+  exact mem_locus_of_face A hA x p left right
 
 /-- The full smooth chain lies in the ambient image of the good locus in a
 single frame. The local homogeneous representatives can be chosen pointwise. -/
@@ -71,7 +71,7 @@ theorem smooth_cycle_support (n m k : ℕ) (c : Chain (2*k) (HSpace (dim n m)))
   obtain ⟨A, hA, hgood⟩ := chain_in_good c hs smooth
   obtain ⟨a, ha, acyclic, b, hb, eq⟩ :=
     product_representative k (2*k) (embedding A hA) c hgood cyclic
-  exact ⟨imageSkeleton k A hA, image_skeleton_subset k A hA, image_skeleton_small k A hA,
+  exact ⟨locus k A, locus_subset k A, locus_small k A hA,
     a, fun s h t => endpoints_carried k A hA (ha s h t), acyclic, b, hb, eq⟩
 
 end W863SegreCycles

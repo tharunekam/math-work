@@ -1,4 +1,4 @@
-import W863SegreAvoidance
+import W863SegreAntidiagonal
 import W863CertifiedSupports
 import W863ProductCutoff
 import W863FrameAction
@@ -74,5 +74,10 @@ theorem mem_image_skeleton {n m k : ℕ} (A : Frames n m) (h : A ∈ openFrames 
     matrixTensor x.1.val x.2.val ∈ imageSkeleton k A h :=
   Set.mem_iUnion.mpr ⟨p, x.1.val, (mem_inverseFlag_projectivize _ _ _ _).mpr hx,
     x.2.val, (mem_inverseFlag_projectivize _ _ _ _).mpr hy, rfl⟩
+
+/-- The explicit linear-section description gives the same union of inverse-frame faces. -/
+theorem locus_eq_imageSkeleton {n m : ℕ} (k : ℕ) (A : Frames n m) (h : A ∈ openFrames n m) :
+    W863SegreAntidiagonal.locus k A = imageSkeleton k A h :=
+  W863SegreAntidiagonal.locus_eq_faces k A h
 
 end W863SegreSkeleton
