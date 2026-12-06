@@ -4,8 +4,8 @@ name: Inspect Hodge and Yang-Mills root proofs in upstream PR heads
     branches: ['research/math-fleet/w390']
     paths:
       - '.github/workflows/w390-cash-root-pr-paths.yml'
-      - 'research/math-fleet/workers/w390/cash-root-census/cash_root_pr_paths.py'
-      - 'research/math-fleet/workers/w390/cash-root-census/check_cash_root_pr_paths.py'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/cash_root_pr_paths.py'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/check_cash_root_pr_paths.py'
 permissions:
   contents: read
   pull-requests: read
@@ -17,8 +17,7 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 115
     env:
-      OLD: 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification'
-      CASH: 'research/math-fleet/workers/w390/cash-root-census'
+      SOURCE: 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -27,26 +26,28 @@ jobs:
           sparse-checkout: |
             /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/pr_head_paths.py
             /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/check_pr_head_paths.py
-            /research/math-fleet/workers/w390/cash-root-census/cash_root_pr_paths.py
-            /research/math-fleet/workers/w390/cash-root-census/check_cash_root_pr_paths.py
+            /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/cash_root_pr_paths.py
+            /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/check_cash_root_pr_paths.py
       - name: Verify source identities and reproduce one-path and two-path error handling
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir -p results
-          for p in "$OLD/pr_head_paths.py" "$OLD/check_pr_head_paths.py" "$CASH/cash_root_pr_paths.py" "$CASH/check_cash_root_pr_paths.py"; do
+          for p in "$SOURCE/pr_head_paths.py" "$SOURCE/check_pr_head_paths.py" "$SOURCE/cash_root_pr_paths.py" "$SOURCE/check_cash_root_pr_paths.py"; do
             test "$(git hash-object "$p")" = "$(git rev-parse "HEAD:$p")"
             printf '%s %s\n' "$(git hash-object "$p")" "$p"
           done | tee results/source-blobs.txt
-          test "$(git hash-object "$OLD/pr_head_paths.py")" = 6c5581274b616b0f85610ffb1176ed9c9d9ae045
-          test "$(git hash-object "$OLD/check_pr_head_paths.py")" = d051bccf6acde0690b4493dc38e9e3940fd2dbbf
-          python3 -I "$OLD/check_pr_head_paths.py" "$OLD/pr_head_paths.py" | tee results/original-fixtures.log
-          python3 -I "$CASH/check_cash_root_pr_paths.py" "$CASH/cash_root_pr_paths.py" "$OLD/pr_head_paths.py" 2>&1 | tee results/multi-fixtures.log
+          test "$(git hash-object "$SOURCE/pr_head_paths.py")" = 6c5581274b616b0f85610ffb1176ed9c9d9ae045
+          test "$(git hash-object "$SOURCE/check_pr_head_paths.py")" = d051bccf6acde0690b4493dc38e9e3940fd2dbbf
+          test "$(git hash-object "$SOURCE/cash_root_pr_paths.py")" = 1a41339dfd1cf1a07447b47a20842b208abfb950
+          test "$(git hash-object "$SOURCE/check_cash_root_pr_paths.py")" = e481873a6cf05f96f13385bcac369586bf3778a2
+          python3 -I "$SOURCE/check_pr_head_paths.py" "$SOURCE/pr_head_paths.py" | tee results/original-fixtures.log
+          python3 -I "$SOURCE/check_cash_root_pr_paths.py" "$SOURCE/cash_root_pr_paths.py" "$SOURCE/pr_head_paths.py" 2>&1 | tee results/multi-fixtures.log
       - name: Read both exact paths across all titles and record each immutable version
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -I "$CASH/cash_root_pr_paths.py" "$OLD/pr_head_paths.py" results
+        run: python3 -I "$SOURCE/cash_root_pr_paths.py" "$SOURCE/pr_head_paths.py" results
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
