@@ -7,6 +7,7 @@ name: Check Hodge nearest-point and real polynomial lemmas on macOS
       - 'research/lefttosolve/wp-hodge-conjecture/check_helpers.py'
       - 'research/lefttosolve/wp-hodge-conjecture/W863PolynomialPullback.lean'
       - 'research/lefttosolve/wp-hodge-conjecture/W863PolynomialProjection.lean'
+      - 'research/lefttosolve/wp-hodge-conjecture/W863PolynomialClosure.lean'
       - 'research/lefttosolve/wp-hodge-conjecture/W863ThinPolynomial.lean'
       - 'research/lefttosolve/wp-hodge-conjecture/W863RCF.lean'
       - 'research/lefttosolve/wp-hodge-conjecture/W863LipschitzImages.lean'
@@ -92,7 +93,7 @@ jobs:
           from pathlib import Path
           source = Path("worker") / os.environ["SOURCE"]
           manifest = json.loads((source / "modules.json").read_text())
-          endpoints = ["W863PolynomialProjection","W863ThinPolynomial","W863LipschitzImages","W863RealEquations","W863NearestPoints","W863TubeExtension","W863SignGraph","W863SampleTails","W863TarskiSigns"]
+          endpoints = ["W863PolynomialClosure","W863ThinPolynomial","W863LipschitzImages","W863RealEquations","W863NearestPoints","W863TubeExtension","W863SignGraph","W863SampleTails","W863TarskiSigns"]
           pending = list(endpoints)
           selected = set()
           while pending:
