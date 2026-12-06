@@ -15,6 +15,7 @@ MODULES = {
     "RamseyModuleDistinguish": 1,
     "RamseyModuleAnchors": 1,
     "RamseyModuleRowDistance": 2,
+    "RamseyModuleAverage": 3,
     "RamseyCriticalRows": 3,
     "BinaryFibers": 4,
     "RamseyCubeWalk": 2,
