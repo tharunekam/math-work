@@ -12,7 +12,7 @@ def addDigits (p : Nat) : Nat → Nat → Nat → Nat
   | 0,_,_ => 0
   | n+1,x,y => ((x%p+y%p)%p)+p*addDigits p n (x/p) (y/p)
 
-private def shiftDigits (p top : Nat) : List Nat → Nat → Nat → Nat
+def shiftDigits (p top : Nat) : List Nat → Nat → Nat → Nat
   | [],_,_ => 0
   | c::cs,v,carry => ((carry+p-(top*c)%p)%p)+p*shiftDigits p top cs (v/p) (v%p)
 
