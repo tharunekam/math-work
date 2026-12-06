@@ -1503,7 +1503,7 @@ open ForwardRanks854 H2SegT H2Masks ForwardRanks854.Bands
 abbrev F := Fc 24301
 abbrev Good (A : ℕ) (rows : List (ℕ × ℕ)) := ∀ p ∈ rows, F (A+p.1) = p.2
 set_option maxRecDepth 250000 in
-theorem seal (A S k c : ℕ) (rows : List (ℕ × ℕ)) {PL : List ℕ}
+theorem certifyBlock (A S k c : ℕ) (rows : List (ℕ × ℕ)) {PL : List ℕ}
     (primes : PrimeList (k-1) PL)
     (bounds : 3 ≤ k ∧
       (k = 24301 ∨ k ≤ 24301 ∧ 24301 ≤ 2*A+1 ∧ 2*(A+S) < k^2))
@@ -5100,448 +5100,448 @@ theorem a63 (anchors : AnchorCounts) : F 272777331 = 28621503 :=
 def r0 : List (ℕ × ℕ) := [(143083,22232),(342531,52739),(524286,79325)]
 set_option maxRecDepth 250000 in
 theorem b0 (anchors : AnchorCounts) : Good 0 r0 :=
-  ForwardRanks854.Table.seal 0 524286 24301 0 r0 ok24301 (by decide) initial (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 0 524286 24301 0 r0 ok24301 (by decide) initial (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e0 (anchors : AnchorCounts) : F 524286 = 79325 := b0 anchors (524286,79325) (by decide)
 
 def r1 : List (ℕ × ℕ) := [(62301,88292),(279880,119034),(346725,128340),(524286,152912)]
 set_option maxRecDepth 250000 in
 theorem b1 (anchors : AnchorCounts) : Good 524286 r1 :=
-  ForwardRanks854.Table.seal 524286 524286 1536 79325 r1 ok1536 (by decide) (e0 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 524286 524286 1536 79325 r1 ok1536 (by decide) (e0 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e1 (anchors : AnchorCounts) : F 1048572 = 152912 := b1 anchors (524286,152912) (by decide)
 
 def r2 : List (ℕ × ℕ) := [(142823,172422),(416676,209459),(495479,220005),(524286,223849),(790324,259214),(876143,270587),(1048572,293247)]
 set_option maxRecDepth 250000 in
 theorem b2 (anchors : AnchorCounts) : Good 1048572 r2 :=
-  ForwardRanks854.Table.seal 1048572 1048572 2048 152912 r2 ok2048 (by decide) (e1 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 1048572 1048572 2048 152912 r2 ok2048 (by decide) (e1 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e2 (anchors : AnchorCounts) : F 2097144 = 293247 := b2 anchors (1048572,293247) (by decide)
 
 def r3 : List (ℕ × ℕ) := [(29187,297063),(232227,323547),(524286,361495),(655907,378497),(933282,414051),(1048572,428801)]
 set_option maxRecDepth 250000 in
 theorem b3 (anchors : AnchorCounts) : Good 2097144 r3 :=
-  ForwardRanks854.Table.seal 2097144 1048572 2560 293247 r3 ok2560 (by decide) (e2 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 2097144 1048572 2560 293247 r3 ok2560 (by decide) (e2 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e3 (anchors : AnchorCounts) : F 3145716 = 428801 := b3 anchors (1048572,428801) (by decide)
 
 def r4 : List (ℕ × ℕ) := [(46935,434779),(228954,457971),(497191,492060),(524286,495477),(955439,549761),(1048572,561461),(1200825,580583),(1417047,607542),(1572858,626984)]
 set_option maxRecDepth 250000 in
 theorem b4 (anchors : AnchorCounts) : Good 3145716 r4 :=
-  ForwardRanks854.Table.seal 3145716 1572858 3072 428801 r4 ok3072 (by decide) (e3 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 3145716 1572858 3072 428801 r4 ok3072 (by decide) (e3 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e4 (anchors : AnchorCounts) : F 4718574 = 626984 := b4 anchors (1572858,626984) (by decide)
 
 def r5 : List (ℕ × ℕ) := [(255496,658710),(306437,665012),(524286,692014),(766197,721957),(892704,737558),(1043489,756056),(1048572,756700),(1221757,778032),(1572858,821049)]
 set_option maxRecDepth 250000 in
 theorem b5 (anchors : AnchorCounts) : Good 4718574 r5 :=
-  ForwardRanks854.Table.seal 4718574 1572858 3584 626984 r5 ok3584 (by decide) (e4 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 4718574 1572858 3584 626984 r5 ok3584 (by decide) (e4 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e5 (anchors : AnchorCounts) : F 6291432 = 821049 := b5 anchors (1572858,821049) (by decide)
 
 def r6 : List (ℕ × ℕ) := [(97499,833041),(524286,884941),(537571,886567),(962151,938197),(965779,938634),(1048572,948650),(1382315,989022),(1572858,1012032),(1785419,1037655),(1836129,1043763),(2097144,1075168)]
 set_option maxRecDepth 250000 in
 theorem b6 (anchors : AnchorCounts) : Good 6291432 r6 :=
-  ForwardRanks854.Table.seal 6291432 2097144 4096 821049 r6 ok4096 (by decide) (e5 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 6291432 2097144 4096 821049 r6 ok4096 (by decide) (e5 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e6 (anchors : AnchorCounts) : F 8388576 = 1075168 := b6 anchors (2097144,1075168) (by decide)
 
 def r7 : List (ℕ × ℕ) := [(21140,1077750),(77339,1084455),(413206,1124903),(451739,1129492),(524286,1138175),(812035,1172591),(1048572,1200863),(1156827,1213752),(1486115,1252941),(1572858,1263309),(1799627,1290264),(2000207,1314108),(2097144,1325528)]
 set_option maxRecDepth 250000 in
 theorem b7 (anchors : AnchorCounts) : Good 8388576 r7 :=
-  ForwardRanks854.Table.seal 8388576 2097144 4608 1075168 r7 ok4608 (by decide) (e6 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 8388576 2097144 4608 1075168 r7 ok4608 (by decide) (e6 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e7 (anchors : AnchorCounts) : F 10485720 = 1325528 := b7 anchors (2097144,1325528) (by decide)
 
 def r8 : List (ℕ × ℕ) := [(1067,1325659),(284227,1359240),(397686,1372714),(524286,1387735),(552875,1391148),(808139,1421189),(1048467,1449598),(1048572,1449611),(1275739,1476358),(1489819,1501549),(1511305,1504069),(1572858,1511319),(1691347,1525314),(1881467,1547708),(1904876,1550468),(2060619,1568682),(2097144,1572957)]
 set_option maxRecDepth 250000 in
 theorem b8 (anchors : AnchorCounts) : Good 10485720 r8 :=
-  ForwardRanks854.Table.seal 10485720 2097144 5120 1325528 r8 ok5120 (by decide) (e7 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 10485720 2097144 5120 1325528 r8 ok5120 (by decide) (e7 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e8 (anchors : AnchorCounts) : F 12582864 = 1572957 := b8 anchors (2097144,1572957) (by decide)
 
 def r9 : List (ℕ × ℕ) := [(131267,1588241),(287739,1606610),(434691,1623869),(524286,1634349)]
 set_option maxRecDepth 250000 in
 theorem b9 (anchors : AnchorCounts) : Good 12582864 r9 :=
-  ForwardRanks854.Table.seal 12582864 524286 5120 1572957 r9 ok5120 (by decide) (e8 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 12582864 524286 5120 1572957 r9 ok5120 (by decide) (e8 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e9 (anchors : AnchorCounts) : F 13107150 = 1634349 := b9 anchors (524286,1634349) (by decide)
 
 def r10 : List (ℕ × ℕ) := [(48477,1640000),(177525,1655191),(299053,1669347),(412301,1682622),(504544,1693425),(518501,1695048),(524286,1695715),(617909,1706648),(710709,1717509),(736815,1720515),(797597,1727637),(878621,1737100),(954325,1745897),(1024701,1754116),(1048572,1756945),(1090453,1761794),(1151877,1768975),(1209325,1775674),(1262917,1781902),(1312741,1787641),(1358653,1793021),(1401693,1798005),(1441565,1802624),(1478517,1806890),(1512645,1810823),(1544109,1814541),(1572858,1817940),(1573853,1818058),(1601989,1821287),(1627821,1824240),(1651445,1826994),(1673477,1829558),(1693989,1831957),(1713181,1834178),(1730949,1836260),(1747605,1838208),(1763189,1840060),(1778005,1841709),(1791197,1843230),(1803365,1844631),(1814573,1845937),(1825021,1847196),(1835093,1848384),(1844597,1849502),(1853541,1850535),(1861805,1851509),(1869597,1852452),(1877141,1853313),(1884029,1854111),(1890413,1854874),(1896517,1855594),(1902277,1856283),(1907789,1856921),(1912893,1857512),(1917621,1858065),(1922045,1858572),(1926101,1859051),(1929933,1859495),(1933485,1859923),(1936909,1860346),(1940293,1860734),(1943397,1861084),(1946197,1861397),(1948701,1861685),(1951005,1861938),(1953029,1862192),(1955061,1862413),(1956829,1862629),(1958557,1862841),(1960253,1863044),(1961877,1863233),(1963389,1863400),(1964725,1863575),(1966125,1863745),(1967485,1863910),(1968805,1864054),(1969957,1864183),(1970989,1864299),(1971917,1864418),(1972869,1864521),(1973693,1864607),(1974381,1864683),(1974989,1864750),(1975525,1864806),(1975973,1864854),(1976357,1864901),(1976733,1864946),(1977093,1864985),(1977405,1865012),(1977621,1865044),(1977877,1865077),(1978141,1865108),(1978389,1865135),(1978605,1865162),(1978821,1865187),(1979021,1865215),(1979245,1865245),(1979485,1865262),(1979621,1865277),(1979741,1865295),(1979885,1865315),(1980045,1865334),(1980197,1865353),(1980349,1865367),(1980461,1865380),(1980565,1865392),(1980661,1865400),(1980725,1865408),(1980789,1865416),(1980853,1865425),(1980925,1865436),(1981013,1865443),(1981069,1865453),(1981149,1865465),(1981245,1865477),(1981341,1865484),(1981397,1865491),(1981453,1865496),(1981493,1865502),(1981541,1865506),(1981573,1865510),(1981605,1865518),(1981669,1865528),(1981749,1865537),(1981821,1865545),(1981885,1865553),(1981949,1865556),(1981973,1865558),(1981989,1865560),(1982005,1865562),(1982021,1865564),(1982037,1865566),(1982053,1865568),(1982069,1865571),(1982093,1865576),(1982133,1865581),(1982173,1865586),(1982213,1865592),(1982261,1865599),(1982317,1865605),(1982365,1865609),(1982397,1865611),(1982413,1865613),(1982429,1865616),(1982453,1865619),(1982477,1865620),(1982485,1865621),(1982493,1865622),(2097144,1879012)]
 set_option maxRecDepth 250000 in
 theorem b10 (anchors : AnchorCounts) : Good 13107150 r10 :=
-  ForwardRanks854.Table.seal 13107150 2097144 5632 1634349 r10 ok5632 (by decide) (e9 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 13107150 2097144 5632 1634349 r10 ok5632 (by decide) (e9 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e10 (anchors : AnchorCounts) : F 15204294 = 1879012 := b10 anchors (2097144,1879012) (by decide)
 
 def r11 : List (ℕ × ℕ) := [(16926,1880891)]
 set_option maxRecDepth 250000 in
 theorem b11 (anchors : AnchorCounts) : Good 15204294 r11 :=
-  ForwardRanks854.Table.seal 15204294 16926 5632 1879012 r11 ok5632 (by decide) (e10 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 15204294 16926 5632 1879012 r11 ok5632 (by decide) (e10 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e11 (anchors : AnchorCounts) : F 15221220 = 1880891 := b11 anchors (16926,1880891) (by decide)
 
 def r12 : List (ℕ × ℕ) := [(66736,2073026),(159493,2083732)]
 set_option maxRecDepth 250000 in
 theorem b12 (anchors : AnchorCounts) : Good 16814681 r12 :=
-  ForwardRanks854.Table.seal 16814681 159493 6144 2065290 r12 ok6144 (by decide) (a0 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 16814681 159493 6144 2065290 r12 ok6144 (by decide) (a0 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e12 (anchors : AnchorCounts) : F 16974174 = 2083732 := b12 anchors (159493,2083732) (by decide)
 
 def r13 : List (ℕ × ℕ) := [(9376,2422195),(329635,2458763),(533662,2482062),(1057948,2541694)]
 set_option maxRecDepth 250000 in
 theorem b13 (anchors : AnchorCounts) : Good 19913492 r13 :=
-  ForwardRanks854.Table.seal 19913492 1057948 6656 2421123 r13 ok6656 (by decide) (a2 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 19913492 1057948 6656 2421123 r13 ok6656 (by decide) (a2 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e13 (anchors : AnchorCounts) : F 20971440 = 2541694 := b13 anchors (1057948,2541694) (by decide)
 
 def r14 : List (ℕ × ℕ) := [(435213,2591310),(524286,2601343),(874278,2641125),(1048572,2660947)]
 set_option maxRecDepth 250000 in
 theorem b14 (anchors : AnchorCounts) : Good 20971440 r14 :=
-  ForwardRanks854.Table.seal 20971440 1048572 6656 2541694 r14 ok6656 (by decide) (e13 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 20971440 1048572 6656 2541694 r14 ok6656 (by decide) (e13 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e14 (anchors : AnchorCounts) : F 22020012 = 2660947 := b14 anchors (1048572,2660947) (by decide)
 
 def r15 : List (ℕ × ℕ) := [(524286,2720557),(833230,2755710),(1048572,2780095),(1572858,2839484),(1598394,2842361),(2097144,2898602)]
 set_option maxRecDepth 250000 in
 theorem b15 (anchors : AnchorCounts) : Good 22020012 r15 :=
-  ForwardRanks854.Table.seal 22020012 2097144 7168 2660947 r15 ok7168 (by decide) (e14 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 22020012 2097144 7168 2660947 r15 ok7168 (by decide) (e14 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e15 (anchors : AnchorCounts) : F 24117156 = 2898602 := b15 anchors (2097144,2898602) (by decide)
 
 def r16 : List (ℕ × ℕ) := [(133486,2913717)]
 set_option maxRecDepth 250000 in
 theorem b16 (anchors : AnchorCounts) : Good 24117156 r16 :=
-  ForwardRanks854.Table.seal 24117156 133486 7168 2898602 r16 ok7168 (by decide) (e15 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 24117156 133486 7168 2898602 r16 ok7168 (by decide) (e15 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e16 (anchors : AnchorCounts) : F 24250642 = 2913717 := b16 anchors (133486,2913717) (by decide)
 
 def r17 : List (ℕ × ℕ) := [(96312,3076191)]
 set_option maxRecDepth 250000 in
 theorem b17 (anchors : AnchorCounts) : Good 25593702 r17 :=
-  ForwardRanks854.Table.seal 25593702 96312 7168 3065309 r17 ok7168 (by decide) (a3 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 25593702 96312 7168 3065309 r17 ok7168 (by decide) (a3 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e17 (anchors : AnchorCounts) : F 25690014 = 3076191 := b17 anchors (96312,3076191) (by decide)
 
 def r18 : List (ℕ × ℕ) := [(524286,3135202),(1048572,3194166),(1192220,3210262),(1380774,3231448),(1552645,3250630),(1572858,3252896),(2097144,3311699)]
 set_option maxRecDepth 250000 in
 theorem b18 (anchors : AnchorCounts) : Good 25690014 r18 :=
-  ForwardRanks854.Table.seal 25690014 2097144 7680 3076191 r18 ok7680 (by decide) (e17 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 25690014 2097144 7680 3076191 r18 ok7680 (by decide) (e17 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e18 (anchors : AnchorCounts) : F 27787158 = 3311699 := b18 anchors (2097144,3311699) (by decide)
 
 def r19 : List (ℕ × ℕ) := [(327176,3348545),(524286,3370533),(1048572,3429368),(1502582,3480088),(1572858,3487941)]
 set_option maxRecDepth 250000 in
 theorem b19 (anchors : AnchorCounts) : Good 27787158 r19 :=
-  ForwardRanks854.Table.seal 27787158 1572858 7680 3311699 r19 ok7680 (by decide) (e18 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 27787158 1572858 7680 3311699 r19 ok7680 (by decide) (e18 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e19 (anchors : AnchorCounts) : F 29360016 = 3487941 := b19 anchors (1572858,3487941) (by decide)
 
 def r20 : List (ℕ × ℕ) := [(524286,3546473),(1047839,3604998),(1048572,3605076),(1212555,3623389),(1572858,3663427),(2097144,3721869)]
 set_option maxRecDepth 250000 in
 theorem b20 (anchors : AnchorCounts) : Good 29360016 r20 :=
-  ForwardRanks854.Table.seal 29360016 2097144 8192 3487941 r20 ok8192 (by decide) (e19 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 29360016 2097144 8192 3487941 r20 ok8192 (by decide) (e19 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e20 (anchors : AnchorCounts) : F 31457160 = 3721869 := b20 anchors (2097144,3721869) (by decide)
 
 def r21 : List (ℕ × ℕ) := [(12430,3723234),(524286,3780329),(1017436,3835033),(1048572,3838484),(1572858,3896796),(1575796,3897142),(1967728,3940713),(2097144,3955092)]
 set_option maxRecDepth 250000 in
 theorem b21 (anchors : AnchorCounts) : Good 31457160 r21 :=
-  ForwardRanks854.Table.seal 31457160 2097144 8192 3721869 r21 ok8192 (by decide) (e20 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 31457160 2097144 8192 3721869 r21 ok8192 (by decide) (e20 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e21 (anchors : AnchorCounts) : F 33554304 = 3955092 := b21 anchors (2097144,3955092) (by decide)
 
 def r22 : List (ℕ × ℕ) := [(524286,4013328),(545736,4015700),(768864,4040390),(1048572,4071329),(1572858,4129445),(1616118,4134242),(2097144,4187438)]
 set_option maxRecDepth 250000 in
 theorem b22 (anchors : AnchorCounts) : Good 33554304 r22 :=
-  ForwardRanks854.Table.seal 33554304 2097144 8704 3955092 r22 ok8704 (by decide) (e21 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 33554304 2097144 8704 3955092 r22 ok8704 (by decide) (e21 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e22 (anchors : AnchorCounts) : F 35651448 = 4187438 := b22 anchors (2097144,4187438) (by decide)
 
 def r23 : List (ℕ × ℕ) := [(316716,4222496),(524286,4245556),(1048572,4303427),(1066875,4305404),(1572858,4361229),(1771593,4383125),(1979391,4406072),(2097144,4419102)]
 set_option maxRecDepth 250000 in
 theorem b23 (anchors : AnchorCounts) : Good 35651448 r23 :=
-  ForwardRanks854.Table.seal 35651448 2097144 8704 4187438 r23 ok8704 (by decide) (e22 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 35651448 2097144 8704 4187438 r23 ok8704 (by decide) (e22 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e23 (anchors : AnchorCounts) : F 37748592 = 4419102 := b23 anchors (2097144,4419102) (by decide)
 
 def r24 : List (ℕ × ℕ) := [(335078,4456111),(524286,4476865),(955459,4524314),(1048572,4534562),(1426228,4576011),(1535184,4587988),(1572858,4592117),(2076413,4647520),(2097144,4649771)]
 set_option maxRecDepth 250000 in
 theorem b24 (anchors : AnchorCounts) : Good 37748592 r24 :=
-  ForwardRanks854.Table.seal 37748592 2097144 9216 4419102 r24 ok9216 (by decide) (e23 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 37748592 2097144 9216 4419102 r24 ok9216 (by decide) (e23 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e24 (anchors : AnchorCounts) : F 39845736 = 4649771 := b24 anchors (2097144,4649771) (by decide)
 
 def r25 : List (ℕ × ℕ) := [(485291,4703080),(524286,4707349),(957551,4755110),(1048572,4765088),(1298451,4792474),(1399806,4803602),(1572858,4822660),(1811988,4848793),(2097144,4880089)]
 set_option maxRecDepth 250000 in
 theorem b25 (anchors : AnchorCounts) : Good 39845736 r25 :=
-  ForwardRanks854.Table.seal 39845736 2097144 9216 4649771 r25 ok9216 (by decide) (e24 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 39845736 2097144 9216 4649771 r25 ok9216 (by decide) (e24 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e25 (anchors : AnchorCounts) : F 41942880 = 4880089 := b25 anchors (2097144,4880089) (by decide)
 
 def r26 : List (ℕ × ℕ) := [(98968,4890949),(457294,4930147),(524286,4937398)]
 set_option maxRecDepth 250000 in
 theorem b26 (anchors : AnchorCounts) : Good 41942880 r26 :=
-  ForwardRanks854.Table.seal 41942880 524286 9216 4880089 r26 ok9216 (by decide) (e25 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 41942880 524286 9216 4880089 r26 ok9216 (by decide) (e25 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e26 (anchors : AnchorCounts) : F 42467166 = 4937398 := b26 anchors (524286,4937398) (by decide)
 
 def r27 : List (ℕ × ℕ) := [(266191,4966595),(524286,4994851),(575999,5000558),(864684,5032102),(1048572,5052244),(1132808,5061419),(1382003,5088618),(1572858,5109559),(1613194,5113938),(1828414,5137403),(2027867,5159323),(2097144,5166863)]
 set_option maxRecDepth 250000 in
 theorem b27 (anchors : AnchorCounts) : Good 42467166 r27 :=
-  ForwardRanks854.Table.seal 42467166 2097144 9728 4937398 r27 ok9728 (by decide) (e26 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 42467166 2097144 9728 4937398 r27 ok9728 (by decide) (e26 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e27 (anchors : AnchorCounts) : F 44564310 = 5166863 := b27 anchors (2097144,5166863) (by decide)
 
 def r28 : List (ℕ × ℕ) := [(57495,5173194),(117043,5179684),(290111,5198433),(449478,5215792),(524286,5224021),(597029,5231992),(734729,5247020),(862467,5260950),(980872,5273893),(1048572,5281322),(1059766,5282543),(1090888,5286005),(1193840,5297154),(1288606,5307546),(1376938,5317100),(1458147,5325971),(1533551,5334206),(1572858,5338482),(1603548,5341800),(1668097,5348845),(1727980,5355368),(1783425,5361437),(1835012,5367061),(1882816,5372301),(1927356,5377109),(1968224,5381494),(2005496,5385526),(2039768,5389323),(2072043,5392820),(2097144,5395526)]
 set_option maxRecDepth 250000 in
 theorem b28 (anchors : AnchorCounts) : Good 44564310 r28 :=
-  ForwardRanks854.Table.seal 44564310 2097144 9728 5166863 r28 ok9728 (by decide) (e27 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 44564310 2097144 9728 5166863 r28 ok9728 (by decide) (e27 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e28 (anchors : AnchorCounts) : F 46661454 = 5395526 := b28 anchors (2097144,5395526) (by decide)
 
 def r29 : List (ℕ × ℕ) := [(4623,5396054),(32112,5399087),(57893,5401860),(81463,5404474),(103682,5406883),(124159,5409098),(142986,5411117),(160148,5413001),(176162,5414740),(190943,5416312),(204305,5417771),(216707,5419133),(228284,5420373),(238824,5421493),(248344,5422577),(257558,5423570),(265998,5424487),(273793,5425333),(280984,5426131),(287767,5426889),(294210,5427596),(300219,5428267),(305923,5428894),(311252,5429459),(316055,5429963),(320339,5430453),(324504,5430896),(328269,5431301),(331712,5431668),(334831,5432013),(337764,5432322),(340390,5432622),(342940,5432898),(345286,5433138),(347326,5433369),(349290,5433588),(351151,5433819),(353115,5434045),(355036,5434256),(356829,5434460),(358563,5434647),(360153,5434813),(361564,5434965),(362856,5435111),(364097,5435232),(365125,5435352),(366145,5435466),(367114,5435576),(368049,5435680),(368933,5435789),(369860,5435898),(370786,5435997),(371628,5436083),(372359,5436164),(373047,5436245),(373736,5436326),(374424,5436398),(375036,5436456),(375529,5436518),(376056,5436577),(376558,5436622),(376940,5436664),(377297,5436713),(377714,5436762),(378130,5436803),(378479,5436837),(378768,5436869),(379040,5436906),(379354,5436943),(379669,5436972),(379915,5436997),(380128,5437020),(380323,5437034),(380442,5437047),(380553,5437058),(380646,5437067),(380723,5437078),(380816,5437085),(380876,5437089),(380910,5437092),(380935,5437094),(380952,5437096),(380969,5437097),(380978,5437099),(380995,5437102),(381020,5437106),(381054,5437108),(381071,5437110),(381088,5437115),(381131,5437119),(381165,5437122),(381190,5437123),(381199,5437125),(381216,5437128),(381241,5437129),(381250,5437130),(381258,5437131),(524286,5452661)]
 set_option maxRecDepth 250000 in
 theorem b29 (anchors : AnchorCounts) : Good 46661454 r29 :=
-  ForwardRanks854.Table.seal 46661454 524286 9728 5395526 r29 ok9728 (by decide) (e28 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 46661454 524286 9728 5395526 r29 ok9728 (by decide) (e28 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e29 (anchors : AnchorCounts) : F 47185740 = 5452661 := b29 anchors (524286,5452661) (by decide)
 
 def r30 : List (ℕ × ℕ) := [(524286,5509882),(862545,5546699)]
 set_option maxRecDepth 250000 in
 theorem b30 (anchors : AnchorCounts) : Good 47185740 r30 :=
-  ForwardRanks854.Table.seal 47185740 862545 10240 5452661 r30 ok10240 (by decide) (e29 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 47185740 862545 10240 5452661 r30 ok10240 (by decide) (e29 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e30 (anchors : AnchorCounts) : F 48048285 = 5546699 := b30 anchors (862545,5546699) (by decide)
 
 def r31 : List (ℕ × ℕ) := [(494484,5965377),(926300,6012268)]
 set_option maxRecDepth 250000 in
 theorem b31 (anchors : AnchorCounts) : Good 51409830 r31 :=
-  ForwardRanks854.Table.seal 51409830 926300 10240 5911813 r31 ok10240 (by decide) (a4 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 51409830 926300 10240 5911813 r31 ok10240 (by decide) (a4 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e31 (anchors : AnchorCounts) : F 52336130 = 6012268 := b31 anchors (926300,6012268) (by decide)
 
 def r32 : List (ℕ × ℕ) := [(208256,7544974),(539729,7580265)]
 set_option maxRecDepth 250000 in
 theorem b32 (anchors : AnchorCounts) : Good 66376066 r32 :=
-  ForwardRanks854.Table.seal 66376066 539729 11776 7522641 r32 ok11776 (by decide) (a10 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 66376066 539729 11776 7522641 r32 ok11776 (by decide) (a10 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e32 (anchors : AnchorCounts) : F 66915795 = 7580265 := b32 anchors (539729,7580265) (by decide)
 
 def r33 : List (ℕ × ℕ) := [(477726,8215860),(1002012,8271700)]
 set_option maxRecDepth 250000 in
 theorem b33 (anchors : AnchorCounts) : Good 72398028 r33 :=
-  ForwardRanks854.Table.seal 72398028 1002012 12288 8165104 r33 ok12288 (by decide) (a12 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 72398028 1002012 12288 8165104 r33 ok12288 (by decide) (a12 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e33 (anchors : AnchorCounts) : F 73400040 = 8271700 := b33 anchors (1002012,8271700) (by decide)
 
 def r34 : List (ℕ × ℕ) := [(217021,8294860)]
 set_option maxRecDepth 250000 in
 theorem b34 (anchors : AnchorCounts) : Good 73400040 r34 :=
-  ForwardRanks854.Table.seal 73400040 217021 12288 8271700 r34 ok12288 (by decide) (e33 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 73400040 217021 12288 8271700 r34 ok12288 (by decide) (e33 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e34 (anchors : AnchorCounts) : F 73617061 = 8294860 := b34 anchors (217021,8294860) (by decide)
 
 def r35 : List (ℕ × ℕ) := [(419964,8994588),(944250,9050065),(1157347,9072581),(1468536,9105494),(1992822,9161089)]
 set_option maxRecDepth 250000 in
 theorem b35 (anchors : AnchorCounts) : Good 79795794 r35 :=
-  ForwardRanks854.Table.seal 79795794 1992822 12800 8950090 r35 ok12800 (by decide) (a15 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 79795794 1992822 12800 8950090 r35 ok12800 (by decide) (a15 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e35 (anchors : AnchorCounts) : F 81788616 = 9161089 := b35 anchors (1992822,9161089) (by decide)
 
 def r36 : List (ℕ × ℕ) := [(251733,9187710)]
 set_option maxRecDepth 250000 in
 theorem b36 (anchors : AnchorCounts) : Good 81788616 r36 :=
-  ForwardRanks854.Table.seal 81788616 251733 13312 9161089 r36 ok13312 (by decide) (e35 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 81788616 251733 13312 9161089 r36 ok13312 (by decide) (e35 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e36 (anchors : AnchorCounts) : F 82040349 = 9187710 := b36 anchors (251733,9187710) (by decide)
 
 def r37 : List (ℕ × ℕ) := [(196541,9852785)]
 set_option maxRecDepth 250000 in
 theorem b37 (anchors : AnchorCounts) : Good 88144950 r37 :=
-  ForwardRanks854.Table.seal 88144950 196541 13312 9832119 r37 ok13312 (by decide) (a18 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 88144950 196541 13312 9832119 r37 ok13312 (by decide) (a18 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e37 (anchors : AnchorCounts) : F 88341491 = 9852785 := b37 anchors (196541,9852785) (by decide)
 
 def r38 : List (ℕ × ℕ) := [(504330,10596785)]
 set_option maxRecDepth 250000 in
 theorem b38 (anchors : AnchorCounts) : Good 94915722 r38 :=
-  ForwardRanks854.Table.seal 94915722 504330 13824 10543867 r38 ok13824 (by decide) (a22 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 94915722 504330 13824 10543867 r38 ok13824 (by decide) (a22 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e38 (anchors : AnchorCounts) : F 95420052 = 10596785 := b38 anchors (504330,10596785) (by decide)
 
 def r39 : List (ℕ × ℕ) := [(333377,10631614),(524286,10651494),(964290,10697708)]
 set_option maxRecDepth 250000 in
 theorem b39 (anchors : AnchorCounts) : Good 95420052 r39 :=
-  ForwardRanks854.Table.seal 95420052 964290 14336 10596785 r39 ok14336 (by decide) (e38 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 95420052 964290 14336 10596785 r39 ok14336 (by decide) (e38 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e39 (anchors : AnchorCounts) : F 96384342 = 10697708 := b39 anchors (964290,10697708) (by decide)
 
 def r40 : List (ℕ × ℕ) := [(14037,10980895),(538323,11035806)]
 set_option maxRecDepth 250000 in
 theorem b40 (anchors : AnchorCounts) : Good 99076017 r40 :=
-  ForwardRanks854.Table.seal 99076017 538323 14336 10979465 r40 ok14336 (by decide) (a24 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 99076017 538323 14336 10979465 r40 ok14336 (by decide) (a24 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e40 (anchors : AnchorCounts) : F 99614340 = 11035806 := b40 anchors (538323,11035806) (by decide)
 
 def r41 : List (ℕ × ℕ) := [(524286,11090891),(690384,11108192),(1048572,11145640),(1572858,11200488),(1848927,11229265),(2097144,11255319)]
 set_option maxRecDepth 250000 in
 theorem b41 (anchors : AnchorCounts) : Good 99614340 r41 :=
-  ForwardRanks854.Table.seal 99614340 2097144 14336 11035806 r41 ok14336 (by decide) (e40 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 99614340 2097144 14336 11035806 r41 ok14336 (by decide) (e40 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e41 (anchors : AnchorCounts) : F 101711484 = 11255319 := b41 anchors (2097144,11255319) (by decide)
 
 def r42 : List (ℕ × ℕ) := [(524286,11310080),(841440,11343268),(1048572,11364911)]
 set_option maxRecDepth 250000 in
 theorem b42 (anchors : AnchorCounts) : Good 101711484 r42 :=
-  ForwardRanks854.Table.seal 101711484 1048572 14336 11255319 r42 ok14336 (by decide) (e41 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 101711484 1048572 14336 11255319 r42 ok14336 (by decide) (e41 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e42 (anchors : AnchorCounts) : F 102760056 = 11364911 := b42 anchors (1048572,11364911) (by decide)
 
 def r43 : List (ℕ × ℕ) := [(392248,11405867),(524286,11419643),(818895,11450429),(1048572,11474493),(1572858,11529141),(1783344,11551059),(2097144,11584003)]
 set_option maxRecDepth 250000 in
 theorem b43 (anchors : AnchorCounts) : Good 102760056 r43 :=
-  ForwardRanks854.Table.seal 102760056 2097144 14848 11364911 r43 ok14848 (by decide) (e42 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 102760056 2097144 14848 11364911 r43 ok14848 (by decide) (e42 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e43 (anchors : AnchorCounts) : F 104857200 = 11584003 := b43 anchors (2097144,11584003) (by decide)
 
 def r44 : List (ℕ × ℕ) := [(524286,11638597),(591870,11645656),(1048572,11693363),(1443243,11734473),(1572858,11747921),(2097144,11802524)]
 set_option maxRecDepth 250000 in
 theorem b44 (anchors : AnchorCounts) : Good 104857200 r44 :=
-  ForwardRanks854.Table.seal 104857200 2097144 14848 11584003 r44 ok14848 (by decide) (e43 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 104857200 2097144 14848 11584003 r44 ok14848 (by decide) (e43 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e44 (anchors : AnchorCounts) : F 106954344 = 11802524 := b44 anchors (2097144,11802524) (by decide)
 
 def r45 : List (ℕ × ℕ) := [(145452,11817720),(524286,11857351),(894675,11895976),(1048572,11912001),(1572858,11966522),(1598979,11969229),(2097144,12021153)]
 set_option maxRecDepth 250000 in
 theorem b45 (anchors : AnchorCounts) : Good 106954344 r45 :=
-  ForwardRanks854.Table.seal 106954344 2097144 14848 11802524 r45 ok14848 (by decide) (e44 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 106954344 2097144 14848 11802524 r45 ok14848 (by decide) (e44 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e45 (anchors : AnchorCounts) : F 109051488 = 12021153 := b45 anchors (2097144,12021153) (by decide)
 
 def r46 : List (ℕ × ℕ) := [(161112,12037912),(524286,12075739),(779259,12102240),(1048572,12130252)]
 set_option maxRecDepth 250000 in
 theorem b46 (anchors : AnchorCounts) : Good 109051488 r46 :=
-  ForwardRanks854.Table.seal 109051488 1048572 14848 12021153 r46 ok14848 (by decide) (e45 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 109051488 1048572 14848 12021153 r46 ok14848 (by decide) (e45 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e46 (anchors : AnchorCounts) : F 110100060 = 12130252 := b46 anchors (1048572,12130252) (by decide)
 
 def r47 : List (ℕ × ℕ) := [(309639,12162341),(407648,12172628),(524286,12184778),(850548,12218713),(1048572,12239455),(1357896,12271577),(1572858,12294098),(1833672,12321251),(2097144,12348746)]
 set_option maxRecDepth 250000 in
 theorem b47 (anchors : AnchorCounts) : Good 110100060 r47 :=
-  ForwardRanks854.Table.seal 110100060 2097144 15360 12130252 r47 ok15360 (by decide) (e46 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 110100060 2097144 15360 12130252 r47 ok15360 (by decide) (e46 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e47 (anchors : AnchorCounts) : F 112197204 = 12348746 := b47 anchors (2097144,12348746) (by decide)
 
 def r48 : List (ℕ × ℕ) := [(183594,12367753),(524286,12403090),(602112,12411160),(992775,12451815),(1048572,12457634),(1358670,12489902),(1572858,12512144),(1701453,12525394),(2020881,12558576),(2097144,12566488)]
 set_option maxRecDepth 250000 in
 theorem b48 (anchors : AnchorCounts) : Good 112197204 r48 :=
-  ForwardRanks854.Table.seal 112197204 2097144 15360 12348746 r48 ok15360 (by decide) (e47 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 112197204 2097144 15360 12348746 r48 ok15360 (by decide) (e47 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e48 (anchors : AnchorCounts) : F 114294348 = 12566488 := b48 anchors (2097144,12566488) (by decide)
 
 def r49 : List (ℕ × ℕ) := [(222375,12589712),(502599,12618707),(524286,12620901),(763554,12645916),(1008435,12671346),(1048572,12675567),(1237305,12695173),(1451748,12717528),(1572858,12730070),(1652943,12738372),(1840539,12757818),(2015553,12775908),(2097144,12784420)]
 set_option maxRecDepth 250000 in
 theorem b49 (anchors : AnchorCounts) : Good 114294348 r49 :=
-  ForwardRanks854.Table.seal 114294348 2097144 15360 12566488 r49 ok15360 (by decide) (e48 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 114294348 2097144 15360 12566488 r49 ok15360 (by decide) (e48 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e49 (anchors : AnchorCounts) : F 116391492 = 12784420 := b49 anchors (2097144,12784420) (by decide)
 
 def r50 : List (ℕ × ℕ) := [(81219,12792900),(234147,12808652),(375915,12823288),(507639,12836950),(524286,12838636),(630597,12849594),(744393,12861441),(851016,12872459),(950178,12882748),(1042779,12892531),(1048572,12893111),(1130826,12901647),(1212870,12910144),(1289343,12918171),(1361586,12925629),(1400445,12929712),(1428708,12932640),(1491807,12939105),(1549992,12945127),(1572858,12947500)]
 set_option maxRecDepth 250000 in
 theorem b50 (anchors : AnchorCounts) : Good 116391492 r50 :=
-  ForwardRanks854.Table.seal 116391492 1572858 15360 12784420 r50 ok15360 (by decide) (e49 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 116391492 1572858 15360 12784420 r50 ok15360 (by decide) (e49 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e50 (anchors : AnchorCounts) : F 117964350 = 12947500 := b50 anchors (1572858,12947500) (by decide)
 
 def r51 : List (ℕ × ℕ) := [(31332,12950743),(81876,12956017),(129342,12960997),(174162,12965640),(215949,12969986),(255063,12974005),(291234,12977712),(324597,12981233),(356286,12984525),(385914,12987561),(413238,12990385),(438654,12993045),(462594,12995564),(485265,12997910),(506379,13000114),(524286,13002029),(526215,13002228),(545241,13004187),(562872,13006038),(579531,13007743),(594876,13009324),(609105,13010826),(622623,13012229),(635250,13013550),(647139,13014794),(658335,13015973),(668946,13017052),(678657,13018055),(687684,13018986),(696063,13019852),(703857,13020660),(711129,13021426),(718023,13022157),(724602,13022798),(730371,13023405),(735834,13023981),(741018,13024540),(746049,13025054),(750675,13025530),(754959,13025983),(759036,13026387),(762672,13026755),(765984,13027102),(769107,13027418),(771951,13027717),(774642,13027996),(777153,13028239),(779340,13028475),(781464,13028711),(783588,13028928),(785541,13029120),(787269,13029301),(788898,13029470),(790419,13029635),(791904,13029785),(793254,13029936),(794613,13030083),(795936,13030227),(797232,13030361),(798438,13030480),(799509,13030590),(800499,13030694),(801435,13030799),(802380,13030897),(803262,13030995),(804144,13031086),(804963,13031172),(805737,13031263),(806556,13031351),(807348,13031437),(808122,13031518),(808851,13031585),(809454,13031655),(810084,13031721),(810678,13031783),(811236,13031844),(811785,13031900),(812289,13031958),(812811,13032012),(813297,13032058),(813711,13032100),(814089,13032127),(814332,13032152),(814557,13032182),(814827,13032204),(815025,13032220),(815169,13032234),(815295,13032248),(815421,13032260),(815529,13032270),(815619,13032276),(815673,13032280),(815709,13032283),(815736,13032288),(815781,13032291),(815808,13032294),(815835,13032298),(815871,13032301),(815898,13032303),(815916,13032305),(815934,13032307),(815952,13032310),(815979,13032314),(816015,13032316),(816033,13032318),(816051,13032321),(816078,13032324),(816105,13032330),(816159,13032333),(816186,13032337),(816222,13032342),(816267,13032351),(816348,13032361),(816438,13032372),(816537,13032383),(816636,13032390),(816699,13032397),(816762,13032405),(816834,13032415),(816924,13032426),(817023,13032439),(817140,13032453),(817266,13032464),(817365,13032482),(817527,13032504),(817725,13032521),(817878,13032536),(818013,13032554),(818175,13032572),(818337,13032588),(818481,13032609),(818670,13032633),(818886,13032664),(819165,13032690),(819399,13032714),(819615,13032731),(819768,13032746),(819903,13032758),(820011,13032774),(820155,13032784),(820245,13032799),(820380,13032818),(820551,13032833),(820686,13032847),(820812,13032867),(820992,13032884),(821145,13032897),(821262,13032908),(821361,13032915),(821424,13032917)]
 set_option maxRecDepth 250000 in
 theorem b51 (anchors : AnchorCounts) : Good 117964350 r51 :=
-  ForwardRanks854.Table.seal 117964350 821424 15872 12947500 r51 ok15872 (by decide) (e50 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 117964350 821424 15872 12947500 r51 ok15872 (by decide) (e50 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e51 (anchors : AnchorCounts) : F 118785774 = 13032917 := b51 anchors (821424,13032917) (by decide)
 
 def r52 : List (ℕ × ℕ) := [(375675,28658896),(899961,28711089)]
 set_option maxRecDepth 250000 in
 theorem b52 (anchors : AnchorCounts) : Good 272777331 r52 :=
-  ForwardRanks854.Table.seal 272777331 899961 23552 28621503 r52 ok23552 (by decide) (a63 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 272777331 899961 23552 28621503 r52 ok23552 (by decide) (a63 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e52 (anchors : AnchorCounts) : F 273677292 = 28711089 := b52 anchors (899961,28711089) (by decide)
 
 def r53 : List (ℕ × ℕ) := [(378958,28748793),(524286,28763244),(1048572,28815351),(1572858,28867608),(1588213,28869152),(2097144,28919775)]
 set_option maxRecDepth 250000 in
 theorem b53 (anchors : AnchorCounts) : Good 273677292 r53 :=
-  ForwardRanks854.Table.seal 273677292 2097144 23552 28711089 r53 ok23552 (by decide) (e52 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 273677292 2097144 23552 28711089 r53 ok23552 (by decide) (e52 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e53 (anchors : AnchorCounts) : F 275774436 = 28919775 := b53 anchors (2097144,28919775) (by decide)
 
 def r54 : List (ℕ × ℕ) := [(524286,28971961),(634479,28982951),(1048572,29024185),(1572858,29076087)]
 set_option maxRecDepth 250000 in
 theorem b54 (anchors : AnchorCounts) : Good 275774436 r54 :=
-  ForwardRanks854.Table.seal 275774436 1572858 23552 28919775 r54 ok23552 (by decide) (e53 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 275774436 1572858 23552 28919775 r54 ok23552 (by decide) (e53 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e54 (anchors : AnchorCounts) : F 277347294 = 29076087 := b54 anchors (1572858,29076087) (by decide)
 
 def r55 : List (ℕ × ℕ) := [(142712,29090274),(524286,29128223),(1048572,29180250),(1162280,29191500),(1572858,29232250),(2097144,29284427)]
 set_option maxRecDepth 250000 in
 theorem b55 (anchors : AnchorCounts) : Good 277347294 r55 :=
-  ForwardRanks854.Table.seal 277347294 2097144 24064 29076087 r55 ok24064 (by decide) (e54 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 277347294 2097144 24064 29076087 r55 ok24064 (by decide) (e54 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e55 (anchors : AnchorCounts) : F 279444438 = 29284427 := b55 anchors (2097144,29284427) (by decide)
 
 def r56 : List (ℕ × ℕ) := [(26783,29287090),(524286,29336371),(934888,29377179),(1048572,29388415),(1572858,29440482),(1790734,29462189),(2097144,29492599)]
 set_option maxRecDepth 250000 in
 theorem b56 (anchors : AnchorCounts) : Good 279444438 r56 :=
-  ForwardRanks854.Table.seal 279444438 2097144 24064 29284427 r56 ok24064 (by decide) (e55 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 279444438 2097144 24064 29284427 r56 ok24064 (by decide) (e55 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e56 (anchors : AnchorCounts) : F 281541582 = 29492599 := b56 anchors (2097144,29492599) (by decide)
 
 def r57 : List (ℕ × ℕ) := [(501185,29542326),(524286,29544608),(1048572,29596603),(1262486,29617767),(1572858,29648573),(1979176,29688920),(2097144,29700569)]
 set_option maxRecDepth 250000 in
 theorem b57 (anchors : AnchorCounts) : Good 281541582 r57 :=
-  ForwardRanks854.Table.seal 281541582 2097144 24064 29492599 r57 ok24064 (by decide) (e56 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 281541582 2097144 24064 29492599 r57 ok24064 (by decide) (e56 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e57 (anchors : AnchorCounts) : F 283638726 = 29700569 := b57 anchors (2097144,29700569) (by decide)
 
 def r58 : List (ℕ × ℕ) := [(524286,29752695),(557985,29755993),(1048572,29804652),(1195179,29819218),(1572858,29856593),(1795816,29878629),(2097144,29908507)]
 set_option maxRecDepth 250000 in
 theorem b58 (anchors : AnchorCounts) : Good 283638726 r58 :=
-  ForwardRanks854.Table.seal 283638726 2097144 24064 29700569 r58 ok24064 (by decide) (e57 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 283638726 2097144 24064 29700569 r58 ok24064 (by decide) (e57 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e58 (anchors : AnchorCounts) : F 285735870 = 29908507 := b58 anchors (2097144,29908507) (by decide)
 
 def r59 : List (ℕ × ℕ) := [(263077,29934603),(524286,29960594),(794830,29987462),(1048572,30012683),(1296990,30037296),(1572858,30064507),(1770413,30084238),(2097144,30116570)]
 set_option maxRecDepth 250000 in
 theorem b59 (anchors : AnchorCounts) : Good 285735870 r59 :=
-  ForwardRanks854.Table.seal 285735870 2097144 24064 29908507 r59 ok24064 (by decide) (e58 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 285735870 2097144 24064 29908507 r59 ok24064 (by decide) (e58 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e59 (anchors : AnchorCounts) : F 287833014 = 30116570 := b59 anchors (2097144,30116570) (by decide)
 
 def r60 : List (ℕ × ℕ) := [(119218,30128383),(524286,30168588),(538596,30170060),(934527,30209289),(1048572,30220607),(1307203,30246151),(1572858,30272457)]
 set_option maxRecDepth 250000 in
 theorem b60 (anchors : AnchorCounts) : Good 287833014 r60 :=
-  ForwardRanks854.Table.seal 287833014 1572858 24064 30116570 r60 ok24064 (by decide) (e59 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 287833014 1572858 24064 30116570 r60 ok24064 (by decide) (e59 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e60 (anchors : AnchorCounts) : F 289405872 = 30272457 := b60 anchors (1572858,30272457) (by decide)
 
 def r61 : List (ℕ × ℕ) := [(84534,30280850),(414174,30313651),(524286,30324533),(725784,30344458),(1018450,30373577),(1048572,30376530),(1295081,30400808),(1553775,30426533),(1572858,30428397),(1798163,30450764),(2028357,30473651),(2097144,30480538)]
 set_option maxRecDepth 250000 in
 theorem b61 (anchors : AnchorCounts) : Good 289405872 r61 :=
-  ForwardRanks854.Table.seal 289405872 2097144 24301 30272457 r61 ok24301 (by decide) (e60 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 289405872 2097144 24301 30272457 r61 ok24301 (by decide) (e60 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e61 (anchors : AnchorCounts) : F 291503016 = 30480538 := b61 anchors (2097144,30480538) (by decide)
 
 def r62 : List (ℕ × ℕ) := [(148640,30495204),(353393,30515645),(524286,30532532),(547583,30534789),(729451,30552692),(899529,30569641),(1048572,30584309),(1060545,30585472),(1210939,30600338),(1352166,30614459),(1486316,30627635),(1572858,30636080),(1611488,30639952),(1728499,30651541),(1838595,30662563),(1943304,30672916),(2041657,30682621),(2097144,30688095)]
 set_option maxRecDepth 250000 in
 theorem b62 (anchors : AnchorCounts) : Good 291503016 r62 :=
-  ForwardRanks854.Table.seal 291503016 2097144 24301 30480538 r62 ok24301 (by decide) (e61 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 291503016 2097144 24301 30480538 r62 ok24301 (by decide) (e61 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e62 (anchors : AnchorCounts) : F 293600160 = 30688095 := b62 anchors (2097144,30688095) (by decide)
 
 def r63 : List (ℕ × ℕ) := [(36711,30691698),(122942,30700292),(204585,30708417),(281773,30716000),(353811,30723159),(421822,30729790),(484816,30736042),(524286,30739869),(544210,30741905),(599909,30747435),(652444,30752648),(701967,30757459),(747672,30761943),(790270,30766158),(830312,30770146),(868198,30773949),(904327,30777576),(938783,30780985),(971169,30784213),(1001835,30787306),(1031218,30790232),(1048572,30791925),(1059015,30792989),(1085207,30795543),(1109470,30797979),(1132612,30800282),(1154490,30802430),(1174896,30804443),(1194020,30806373),(1212355,30808150),(1229236,30809827),(1245168,30811413),(1260235,30812913),(1274485,30814314),(1287794,30815656),(1300543,30816904),(1312399,30818117),(1323923,30819267),(1334848,30820373),(1345355,30821418),(1355282,30822405),(1364659,30823330),(1373446,30824219),(1381892,30825029),(1389587,30825819),(1397092,30826565),(1404179,30827305),(1411209,30827977),(1417593,30828604),(1423549,30829180),(1429021,30829727),(1434218,30830248),(1439167,30830743),(1443870,30831214),(1448344,30831663),(1452610,30832052),(1456305,30832414),(1459744,30832777),(1463193,30833101),(1466271,30833411),(1469216,30833703),(1471990,30833979),(1474612,30834225),(1476949,30834460),(1479181,30834682),(1481290,30834903),(1483390,30835115),(1485404,30835311),(1487266,30835503),(1489090,30835675),(1490724,30835832),(1492215,30835981),(1493631,30836122),(1494970,30836263),(1496310,30836393),(1497545,30836511),(1498666,30836613),(1499635,30836705),(1500509,30836797),(1501383,30836891),(1502276,30836982),(1503140,30837074),(1504014,30837164),(1504869,30837253),(1505715,30837339),(1506532,30837416),(1507263,30837490),(1507966,30837569),(1508717,30837645),(1509439,30837718),(1510132,30837789),(1510807,30837847),(1511358,30837908),(1511937,30837959),(1512422,30838002),(1512830,30838046),(1513248,30838092),(1513685,30838130),(1514046,30838168),(1514407,30838202),(1514730,30838231),(1515006,30838254),(1515224,30838277),(1515443,30838300),(1515661,30838319),(1515842,30838342),(1516060,30838361),(1516241,30838375),(1516374,30838390),(1516516,30838408),(1516687,30838422),(1516820,30838439),(1516982,30838453),(1517115,30838470),(1517276,30838485),(1517419,30838503),(1517590,30838522),(1517770,30838535),(1517894,30838544),(1517979,30838552),(1518055,30838559),(1518122,30838567),(1518198,30838580),(1518321,30838589),(1518407,30838598),(1518492,30838602),(1518530,30838605),(1518559,30838608),(1518587,30838610),(1518606,30838611)]
 set_option maxRecDepth 250000 in
 theorem b63 (anchors : AnchorCounts) : Good 293600160 r63 :=
-  ForwardRanks854.Table.seal 293600160 1518606 24301 30688095 r63 ok24301 (by decide) (e62 anchors) (by decide +kernel)
+  ForwardRanks854.Table.certifyBlock 293600160 1518606 24301 30688095 r63 ok24301 (by decide) (e62 anchors) (by decide +kernel)
 set_option maxRecDepth 250000 in
 theorem e63 (anchors : AnchorCounts) : F 295118766 = 30838611 := b63 anchors (1518606,30838611) (by decide)
 
