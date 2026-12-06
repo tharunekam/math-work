@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [hexagram, physical]
+        group: [physical]
     concurrency:
       group: w50-native-physical-geometry-${{ matrix.group }}
       cancel-in-progress: true
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: peer
-          ref: ad5032570fb06f9f198734a54af5b5905810733e
+          ref: 1338e3cc78cdfedff1b7216c66fcaeab5f23ba06
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

@@ -45,7 +45,10 @@ theorem exists_polygon_model (n m : ℕ) [NeZero n] [NeZero m]
   refine ⟨P,?_,rfl⟩
   have eq : (⟨P.outerScale,P.outer_ne⟩ : {z : ℂ // z ≠ 0}) = ⟨a,ha⟩ :=
     Subtype.ext (fromScales_outerScale c a b ha hb diff)
-  exact congrArg (fun z : {z : ℂ // z ≠ 0} => polygon n c z.val z.property) eq
+  change polygon n c P.outerScale P.outer_ne = polygon n c a ha
+  let polys (z : {z : ℂ // z ≠ 0}) := polygon n c z.val z.property
+  change polys ⟨P.outerScale,P.outer_ne⟩ = polys ⟨a,ha⟩
+  exact congrArg polys eq
 
 end Erdos132.RegularRingCross
 #print axioms Erdos132.RegularRingCross.fromScales_outerScale

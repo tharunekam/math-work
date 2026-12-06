@@ -18,13 +18,15 @@ theorem cross_to_order (P : Model) (n m p : ℕ) [NeZero n] [NeZero m]
     squares (Erdos132.TwoRingGeometry.crossSpectrum (P.outer n) (P.inner m)) =
       Erdos132.RegularChordOrder.crossSpectrum n p ‖P.outerScale‖ ‖P.base‖ := by
   simp only [physical_cross,phases,Finset.image_image,Function.comp_def,
-    Erdos132.RegularChordOrder.crossSpectrum,Erdos132.RegularChordOrder.sqChord,cosineLaw]
+    Erdos132.RegularChordOrder.crossSpectrum,cosineLaw]
+  rfl
 
 theorem internal_to_order (n : ℕ) [NeZero n] (c a : ℂ) (ha : a ≠ 0)
     (phases : internalRealParts n = ((range n).erase 0).image (fun k => Real.cos (angle n 0 k))) :
     squares (spectrum (polygon n c a ha)) = Erdos132.RegularChordOrder.internalSpectrum n ‖a‖ := by
   simp only [physical_internal,phases,Finset.image_image,Function.comp_def,
-    Erdos132.RegularChordOrder.internalSpectrum,Erdos132.RegularChordOrder.sqChord,cosineLaw]
+    Erdos132.RegularChordOrder.internalSpectrum,cosineLaw]
+  rfl
 
 theorem cross_list_physical (P : Model) (n m p : ℕ) [NeZero n] [NeZero m] (hn : 2 ≤ n) (hp : p ≤ 1)
     (phases : crossRealParts n m P.phase = (range n).image (fun k => Real.cos (angle n p k))) :

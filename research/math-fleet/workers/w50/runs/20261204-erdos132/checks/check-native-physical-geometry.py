@@ -48,10 +48,7 @@ groups = {
         "ThirteenCutCore",
         "ExtensionCensusGeometry",
         "HorizontalRuler",
-        "RingPhase",
-        "RingCrossCount",
-        "RingChordSpectrum",
-        "RingRarityBudget"
+        "RingPhase"
       ]
     ],
     [
@@ -132,6 +129,15 @@ groups = {
         "RotationRationalParameters",
         "DistinctDisplacements",
         "GenericRigidPlacement"
+      ]
+    ],
+    [
+      "peer",
+      "finite",
+      [
+        "RingCrossCount",
+        "RingRarityBudget",
+        "RingChordSpectrum"
       ]
     ]
   ]

@@ -18,7 +18,8 @@ noncomputable def law (v : Plane) : ℝ[X] :=
 
 theorem eval_law (v : Plane) (t : ℝ) :
     (law v).eval t = (t+v 0)^2+(t^2+v 1)^2 := by
-  simp [law] <;> ring
+  simp [law]
+  ring
 
 theorem measured (a b : Plane) (t : ℝ) :
     (dist a (shift t+b))^2 = (law (b-a)).eval t := by
@@ -35,8 +36,8 @@ theorem law_injective : Function.Injective law := by
   norm_num at x y
   ext i
   fin_cases i
-  · linarith only [x]
-  · linarith only [y]
+  · exact x
+  · exact y
 
 theorem law_ne_constant (v : Plane) (c : ℝ) : law v ≠ C c := by
   intro eq
