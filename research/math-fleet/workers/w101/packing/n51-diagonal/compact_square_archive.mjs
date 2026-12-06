@@ -52,5 +52,9 @@ export function buildWordArchive(bytes,extras,expected) {
     }
     return searchCompatibleWords(words,rows,prefix,lookup,value,probeCount,roots);
   }
-  return {count,cover};
+  function columns(prefix){
+    if(!Number.isSafeInteger(prefix)||prefix<1||prefix>126)throw Error("invalid prefix");
+    return {words,size:lowerBound(1n<<BigInt(prefix)),value};
+  }
+  return {count,cover,columns};
 }
