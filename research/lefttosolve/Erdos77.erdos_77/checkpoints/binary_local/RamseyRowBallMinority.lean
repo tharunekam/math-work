@@ -12,7 +12,7 @@ noncomputable def mismatches (G : SimpleGraph V) (v w : V) : Finset V := by
 theorem mismatch_count (G : SimpleGraph V) (v w : V) :
     (mismatches G v w).card=externalDistance G v w := by
   classical
-  simp only [mismatches,externalDistance,bit,Finset.sum_boole,Nat.cast_id]
+  exact (sum_bit_card Finset.univ (fun x => x≠v ∧ x≠w ∧ ¬(G.Adj w x ↔ G.Adj v x))).symm
 
 theorem externalDistance_compl (G : SimpleGraph V) (v w : V) :
     externalDistance Gᶜ v w=externalDistance G v w := by

@@ -8,6 +8,17 @@ noncomputable def bit (p : Prop) : ℕ:=by
   classical
   exact if p then 1 else 0
 
+/-- Count indicator bits using the requested decidable predicate, even
+when the classical decision procedure used by bit is a different instance. -/
+theorem sum_bit_card {X : Type*} (s : Finset X) (p : X → Prop) [DecidablePred p] :
+    (∑x∈s,bit (p x))=(s.filter p).card := by
+  calc
+    _ = ∑x∈s,if p x then 1 else 0 := by
+      apply Finset.sum_congr rfl
+      intro x _
+      by_cases h : p x <;> simp [bit,h]
+    _ = _ := (Finset.card_filter p s).symm
+
 def total {U V : Type*} [Fintype U] [Fintype V] (c : U→V→ℕ) : ℕ:=∑x,∑y,c x y
 
 private theorem total_one (U V : Type*) [Fintype U] [Fintype V] :
@@ -25,7 +36,7 @@ private theorem total_adj {U : Type*} [Fintype U] (G : SimpleGraph U) [Decidable
       apply Finset.sum_congr rfl
       intro x _
       rw [←G.card_neighborFinset_eq_degree,G.neighborFinset_eq_filter]
-      simp only [bit,Finset.sum_boole,Nat.cast_id]
+      exact sum_bit_card Finset.univ (G.Adj x)
     _ = _:=G.sum_degrees_eq_twice_card_edges
 
 private theorem diagonal_balance {U : Type*} [Fintype U] (G : SimpleGraph U) [DecidableRel G.Adj]

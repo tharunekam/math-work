@@ -19,12 +19,12 @@ theorem distance_degree_identity (G : SimpleGraph V) [DecidableRel G.Adj] [Decid
       ∑x : V,(bit (G.Adj u x)+bit (G.Adj v x)) := Finset.sum_congr rfl (fun x _ => term x)
   have deg (w : V) : (∑x,bit (G.Adj w x))=G.degree w := by
     rw [←G.card_neighborFinset_eq_degree,G.neighborFinset_eq_filter]
-    simp only [bit,Finset.sum_boole,Nat.cast_id]
+    exact sum_bit_card Finset.univ (G.Adj w)
   have inter : (∑x : V,bit (G.Adj u x ∧ G.Adj v x))=(G.neighborFinset u∩G.neighborFinset v).card := by
     have eqn : Finset.univ.filter (fun x => G.Adj u x ∧ G.Adj v x)=G.neighborFinset u∩G.neighborFinset v := by
       ext x
       simp
-    simp only [bit,Finset.sum_boole,Nat.cast_id,eqn]
+    exact (sum_bit_card Finset.univ (fun x => G.Adj u x ∧ G.Adj v x)).trans (congrArg Finset.card eqn)
   rw [Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.mul_sum,deg,deg,inter] at all
   change ordinaryDistance G u v+_= _ at all
   rwa [ordinary_eq_external] at all
