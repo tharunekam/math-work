@@ -360,7 +360,8 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
     const lower = dirichlet.map(row => row.slice());
     const upper = dirichlet.map(row => row.slice());
     for (const edge of edges) changeConductance(upper, edge, 3n);
-    enumeration = { nodes: 0, lowerPrunes: 0, upperPrunes: 0, leaves: 0, covered: 0 };
+    enumeration = { nodes: 0, lowerPrunes: 0, upperPrunes: 0, leaves: 0,
+      modularPrunes: 0, determinantMod3: Number((determinant(lower) % 3n + 3n) % 3n), covered: 0 };
     function visit(depth, selected) {
       enumeration.nodes++;
       const lowerSign = determinant(lower);
@@ -391,7 +392,14 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
       selected.pop();
       changeConductance(lower, edge, -3n);
     }
-    visit(0, []);
+    // Every allowed conductance is 1 modulo 3, so every completed grounded
+    // matrix has the same determinant modulo 3.
+    if (enumeration.determinantMod3 !== 0) {
+      enumeration.modularPrunes++;
+      enumeration.covered = 2 ** edges.length;
+    } else {
+      visit(0, []);
+    }
     if (enumeration.covered !== 2 ** edges.length) throw new Error("Incomplete orientation partition");
   } else {
     for (let size = squareOnly && originalIsSquare ? 2 : 1; size <= maxFlips; size++) choose(0, size, []);

@@ -2,10 +2,11 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 /** Decode one flattened Bouwkamp row using the lowest unfilled horizontal interval. */
-export function rectangleFromCode(numbers) {
+export function rectangleFromCode(numbers, expectedAspect = 2) {
   const [order, width, height, ...scales] = numbers;
-  if (order !== scales.length || width !== 2 * height) {
-    throw new Error("Invalid 2:1 rectangle header");
+  if (order !== scales.length || !Number.isSafeInteger(width) || !Number.isSafeInteger(height) ||
+      width <= 0 || height <= 0 || (expectedAspect !== null && width !== expectedAspect * height)) {
+    throw new Error("Invalid rectangle header");
   }
   if (new Set(scales).size !== order || scales.some(k => !Number.isSafeInteger(k) || k <= 0)) {
     throw new Error("Scales must be distinct positive integers");
