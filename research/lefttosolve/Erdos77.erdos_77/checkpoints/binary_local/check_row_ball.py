@@ -28,7 +28,8 @@ MODULES = {
     "RamseyRowBallBalanced": 1,
     "RamseyRowBallCriticalStrict": 3,
     "RamseyRowBallMarked": 3,
-    "RamseyRowBallCriticalLoss": 2
+    "RamseyRowBallGreedy": 3,
+    "RamseyRowBallCriticalLoss": 4
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):

@@ -1,4 +1,4 @@
-import RamseyRowBallMarked
+import RamseyRowBallGreedy
 import RamseyRowBallMinority
 import RamseyRowBallEquality
 import Support
@@ -10,12 +10,12 @@ variable {V : Type*} [Fintype V]
 /-- The vertices which agree with v on a fixed opposite-color maximum
 clique form a clique in the selected color. The complement degree on the
 near neighbors therefore loses one unit at all but m vertices. -/
-theorem square_bound_of_opposite_cover (G : SimpleGraph V) [DecidableRel G.Adj]
+theorem bounds_of_opposite_cover (G : SimpleGraph V) [DecidableRel G.Adj]
     (v : V) (D : ℕ) {m : ℕ} (mp : 0<m)
     (red : G.CliqueFree (m+2)) (blue : Gᶜ.CliqueFree (m+2))
     (Q : Finset V) (vQ : v∈Q) (hitQ : Gᶜ.IsNClique (m+1) Q) :
     let u := (nearNeighbors G v D).card
-    u^2≤m*(D*u+m) := by
+    u^2≤m*(D*u+m) ∧ (0<D → u≤m*D) := by
   classical
   let C := nearNeighbors G v D
   let X := ↥C
@@ -93,7 +93,42 @@ theorem square_bound_of_opposite_cover (G : SimpleGraph V) [DecidableRel G.Adj]
   have square := turan_with_marked_vertices A E mp free charges
   have n : Fintype.card X=C.card := Fintype.card_of_finset' C (fun _ => Iff.rfl)
   rw [n] at square
-  exact square.trans (Nat.mul_le_mul_left m (Nat.add_le_add_left ecap _))
+  refine ⟨square.trans (Nat.mul_le_mul_left m (Nat.add_le_add_left ecap _)),?_⟩
+  intro dp
+  have greedy := marked_clique_order A E dp free ecl charges
+  rwa [n] at greedy
+
+/-- Recover the numerical square inequality separately from the stronger
+positive-radius greedy bound. -/
+theorem square_bound_of_opposite_cover (G : SimpleGraph V) [DecidableRel G.Adj] (v : V) (D : ℕ)
+    {m : ℕ} (mp : 0<m) (red : G.CliqueFree (m+2)) (blue : Gᶜ.CliqueFree (m+2))
+    (Q : Finset V) (vQ : v∈Q) (hitQ : Gᶜ.IsNClique (m+1) Q) :
+    let u := (nearNeighbors G v D).card
+    u^2≤m*(D*u+m) :=
+  (bounds_of_opposite_cover G v D mp red blue Q vQ hitQ).1
+
+/-- Every positive radius loses m−1 vertices from the unconditioned sharp
+ball cap in every actual Ramsey-critical graph. -/
+theorem critical_ball_linear_loss {V : Type*} [Fintype V] (G : SimpleGraph V)
+    (v : V) (D : ℕ) {m : ℕ} (large : 3≤m) (dp : 0<D)
+    (critical : SimpleGraph.diagonalRamsey (m+2)≤Fintype.card V+1)
+    (red : G.CliqueFree (m+2)) (blue : Gᶜ.CliqueFree (m+2)) :
+    (puncturedBall G v D).card≤m*D+1 := by
+  classical
+  have ext : ∀H : SimpleGraph (Option V),¬(H.CliqueFree (m+2) ∧ Hᶜ.CliqueFree (m+2)) := by
+    intro H
+    exact Erdos77Bounds.diagonalRamsey_property_of_card (m+2)
+      (by simpa only [Fintype.card_option] using critical) H
+  obtain ⟨⟨P,vP,p⟩,⟨Q,vQ,q⟩⟩ := Erdos77Research.both_colors_cover_of_no_extension (n:=m+1) red blue ext v
+  have r := (bounds_of_opposite_cover G v D (by omega) red blue Q vQ q).2 dp
+  have b := (bounds_of_opposite_cover Gᶜ v D (by omega) blue
+    (by simpa only [compl_compl] using red) P vP (by simpa only [compl_compl] using p)).2 dp
+  have parts := punctured_ball_partition G v D
+  have cert := actual_profile_data G v D (a:=m) (b:=m)
+    (by simpa only [max_self] using (show 0<m by omega)) red blue
+  rw [max_self,←near_eq_redPart,←near_compl_eq_bluePart] at cert
+  have mixed := cert.sharp_marked_cap large dp r b
+  omega
 
 /-- At a radius at least half the clique cap, every ball in every critical
 graph has at most mD+2 other vertices. For k=m+2 this saves m−2 vertices
@@ -127,3 +162,6 @@ end Erdos77RowBalls
 
 #print axioms Erdos77RowBalls.square_bound_of_opposite_cover
 #print axioms Erdos77RowBalls.critical_ball_half_radius
+
+#print axioms Erdos77RowBalls.bounds_of_opposite_cover
+#print axioms Erdos77RowBalls.critical_ball_linear_loss
