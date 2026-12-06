@@ -4,7 +4,7 @@ namespace W402.MarkedSaturation
 
 open SimpleGraph
 
-variable {V : Type} [Fintype V]
+variable {V : Type}
 
 private theorem even_walk_iff_same_color {G : SimpleGraph V} (color : V → Bool)
     (proper : ∀ {a b : V}, G.Adj a b → color a ≠ color b) {a b : V} (p : G.Walk a b) :
@@ -16,6 +16,8 @@ private theorem even_walk_iff_same_color {G : SimpleGraph V} (color : V → Bool
     rw [Walk.length_cons]
     cases cx : color x <;> cases cy : color y <;> cases cz : color z <;>
       simp_all <;> omega
+
+variable [Fintype V]
 
 /-- A bound for two possible degree-two vertices implies the corresponding bipartite
 bound for four. Joining two marks of one color creates no new even cycle. -/
