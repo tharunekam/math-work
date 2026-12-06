@@ -27,18 +27,18 @@ theorem cast_span (f : Int → Nat) (a : Int) (n : Nat) :
     (spanN f a n:Int)=spanI (fun z=>(f z:Int)) a n := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [spanN,spanI,Int.ofNat_add,ih]
+  | succ n ih => simp only [spanN,spanI,Nat.cast_add,ih]
 
 theorem cast_cone (f : Int → Nat) (t : Nat) :
     (coneN f t:Int)=coneI (fun z=>(f z:Int)) t := cast_span _ _ _
 
 private theorem span_bounds (f : Int → Int) (a : Int) (n : Nat) (c : Int)
-    (range : ∀z, 0≤f z ∧ f z≤c) : 0≤spanI f a n ∧ spanI f a n≤c*(n:Int) := by
+    (range : ∀z, 0≤f z ∧ f z≤c) : 0≤ spanI f a n ∧ spanI f a n≤c*(n:Int) := by
   induction n with
   | zero => simp [spanI]
   | succ n ih =>
     have one:=range (a+(n:Int))
-    change 0≤spanI f a n+f (a+(n:Int)) ∧ spanI f a n+f (a+(n:Int))≤c*((n+1:Nat):Int)
+    change 0≤ spanI f a n+f (a+(n:Int)) ∧ spanI f a n+f (a+(n:Int))≤c*((n+1:Nat):Int)
     rw [show c*((n+1:Nat):Int)=c*(n:Int)+c by push_cast; ring]
     omega
 
@@ -76,7 +76,7 @@ theorem nat_split (f : Int → Nat) (a : Int) (k n : Nat) :
     omega
 
 private theorem shift_budget (f : Int → Nat) (bound : ∀z,f z≤1) (a : Int) (n j : Nat) :
-    spanN f (a+(j:Int)) n≤spanN f a n+j := by
+    spanN f (a+(j:Int)) n≤ spanN f a n+j := by
   have cap : ∀k,spanN f (a+(n:Int)) k≤k := by
     intro k
     induction k with
@@ -122,10 +122,10 @@ def slackRow (x : Nat → Int → Bool) (t : Nat) := coneI (rowSlack (x t)) t
 def potentialRow (x : Nat → Int → Bool) (t : Nat) := coneN (rowPotential (x t)) t
 
 private theorem slack_row_range (x : Nat → Int → Bool) (t : Nat) :
-    0≤slackRow x t ∧ slackRow x t≤9*(2*(t:Int)+1) := by
+    0≤ slackRow x t ∧ slackRow x t≤9*(2*(t:Int)+1) := by
   have b:=span_bounds (rowSlack (x t)) (-(t:Int)) (2*t+1) 9
     (fun z=>slack_range _ _ _ _ _)
-  change 0≤slackRow x t ∧ slackRow x t≤9*((2*t+1:Nat):Int) at b
+  change 0≤ slackRow x t ∧ slackRow x t≤9*((2*t+1:Nat):Int) at b
   omega
 
 private theorem pot_cap (x : Nat → Int → Bool) (t : Nat) :
@@ -150,7 +150,7 @@ private theorem span_slack (x : Nat → Int → Bool)
   | zero => simp [spanI,spanN]
   | succ n ih =>
     have e:=rowSlack_coboundary x law t (a+(n:Int))
-    simp only [spanI,spanN,Int.ofNat_add]
+    simp only [spanI,spanN,Nat.cast_add]
     omega
 
 theorem slack_row_le (x : Nat → Int → Bool)
@@ -176,7 +176,7 @@ private theorem span_charge (x : Nat → Int → Bool)
   | zero => simp [spanN,spanI]
   | succ n ih =>
     have e:=row_charge x law t (a+(n:Int))
-    simp only [spanN,spanI,Int.ofNat_add]
+    simp only [spanN,spanI,Nat.cast_add]
     rw [show a+((n+1:Nat):Int)=a+(n:Int)+1 by omega]
     omega
 
@@ -187,7 +187,7 @@ theorem bad_row_le (x : Nat → Int → Bool)
   change 4*(badRow x t:Int)+(rowRank (x t) (-(t:Int)):Int)≤
     5*(slackRow x t+coneI (rowSlack (x (t+1))) t)+_ at z
   have expand:=cone_expand (rowSlack (x (t+1))) (fun _=>(slack_range _ _ _ _ _).1) t
-  change coneI (rowSlack (x (t+1))) t≤slackRow x (t+1) at expand
+  change coneI (rowSlack (x (t+1))) t≤ slackRow x (t+1) at expand
   have cap : rowRank (x t) (-(t:Int)+((2*t+1:Nat):Int))≤14:=rank_cap _ _ _ _ _ _
   omega
 
@@ -203,7 +203,7 @@ theorem slack_total (x : Nat → Int → Bool)
       have eq : (n.succ:Int)^2=(n:Int)^2+2*(n:Int)+1 := by push_cast; ring
       change totalI (slackRow x) n+slackRow x n ≤ (potentialRow x (n+1):Int)+
         15*((mass x n+massRow x n:Nat):Int)-6*(n.succ:Int)^2+24*(n.succ:Int)
-      rw [Int.ofNat_add,eq]
+      rw [Nat.cast_add,eq]
       omega
   have a:=aux N
   have p:=pot_cap x N
@@ -221,7 +221,7 @@ theorem triangle_charge (x : Nat → Int → Bool)
       have z:=bad_row_le x law n
       change 4*((defects x n+badRow x n:Nat):Int)+5*slackRow x 0≤
         10*(totalI (slackRow x) n+slackRow x n)+5*slackRow x (n+1)+14*(n.succ:Int)
-      rw [Int.ofNat_add]
+      rw [Nat.cast_add]
       omega
   have a:=aux N
   have b:=slack_total x law N
