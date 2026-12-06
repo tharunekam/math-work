@@ -8,6 +8,8 @@ on:
       - 'research/math-fleet/workers/w248/structure/congruence-counting/product-doubling.cjs'
       - 'research/math-fleet/workers/w248/structure/congruence-counting/terminal-product-charts.cjs'
       - 'research/math-fleet/workers/w248/structure/congruence-counting/cyclic-folds.cjs'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/ExposedTerminal.lean'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/exposed-terminal-profile.cjs'
       - '.github/workflows/w248-bilateral-isoperimetry.yml'
 permissions:
   contents: read
@@ -29,8 +31,8 @@ jobs:
           set -euo pipefail
           src=research/math-fleet/workers/w248/structure/congruence-counting
           mkdir -p receipt
-          cp "$src/BilateralProfile.lean" receipt/
-          for test in modular-hexagons product-doubling cyclic-folds terminal-product-charts; do
+          cp "$src/BilateralProfile.lean" "$src/ExposedTerminal.lean" receipt/
+          for test in modular-hexagons product-doubling cyclic-folds terminal-product-charts exposed-terminal-profile; do
             node "$src/$test.cjs" | tee "receipt/$test.log"
           done
       - name: Compile every-split theorem with the pinned stock kernel
@@ -47,7 +49,11 @@ jobs:
           test -s receipt/BilateralProfile.olean
           grep -E 'depends on axioms|does not depend on any axioms' receipt/lean.log
           if grep -F sorryAx receipt/lean.log; then exit 1; fi
-          sha256sum receipt/BilateralProfile.lean receipt/BilateralProfile.olean > receipt/hashes.txt
+          "$leanbin" -j1 -R receipt -o receipt/ExposedTerminal.olean receipt/ExposedTerminal.lean 2>&1 | tee receipt/exposed-terminal-lean.log
+          test -s receipt/ExposedTerminal.olean
+          grep -E 'depends on axioms|does not depend on any axioms' receipt/exposed-terminal-lean.log
+          if grep -F sorryAx receipt/exposed-terminal-lean.log; then exit 1; fi
+          sha256sum receipt/*.lean receipt/*.olean > receipt/hashes.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
