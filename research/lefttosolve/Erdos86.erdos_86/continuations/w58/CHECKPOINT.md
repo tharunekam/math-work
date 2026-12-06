@@ -350,3 +350,12 @@ The prescribed-empty connected search fully exhausted 52,159 nodes in Q5, just b
 Thus every spanning connected no-two graph through Q5 is covered. The main replay includes the complete searches, and its entire stdout matched the updated JSON after a 64.170-second execution. Actual Lean verification remains pending. The exact audit is `receipts/20261206T0059Z-connected-q5.json`.
 
 The leaf-normalized Q6 search is currently incomplete and has no theorem outcome. All existing pinned checks continue. Root.lean retains one sorry. Official generation6 heartbeat ba0b1ccb912173efe9e68fef7f619962e7b3fdab remains valid through02:20:43 UTC.
+
+
+## 2026-12-06 01:09 UTC · All-dimensional two-incidence cone theorem
+
+If each vertex of a no-two graph belongs to at most two empty squares, every empty square has one common coordinate direction. Both perpendicular facets are empty-free, so the explicit fully frustrated completion proves the positive-cone bound sqrt(n) throughout this class.
+
+The all-dimensional argument reduces disjoint empty direction pairs to two finite cases by minimizing the Hamming distance between their faces. The pairwise-intersecting triangle alternative collapses by parallel translations. The independent finite core exhausts 97 Q4 nodes and 16,661 Q5 nodes under 20,000-node caps. Its complete source and exact stdout are `no_two_disjoint_incidence.js` and `.json`. The audit is `receipts/20261206T0109Z-common-axis.json`. These are mathematical and executable finite proofs, with kernel verification pending.
+
+The incomplete connected Q6 search has been saved after 150,000 nodes with its full continuation source and frontier in `receipts/20261206T0109Z-connected-q6-frontier.json`. Its outcome is UNKNOWN. The root still contains one sorry, and the native Windows24 job remains queued.
