@@ -66,12 +66,12 @@ noncomputable def PaletteRim.next {k : ℕ} (R : PaletteRim k) {U : Type}
     C, ?_, ?_, ?_⟩
   · intro p q
     by_cases eq : p.1 = q.1
-    · simp only [C, if_pos eq, if_pos eq.symm, R.label_symm p.2 q.2]
-    · simp only [C, if_neg eq, if_neg (Ne.symm eq)]
+    · simp [C, eq, R.label_symm p.2 q.2]
+    · simp [C, eq, Ne.symm eq]
   · intro p q edge
     rcases edge with ⟨hu, _⟩ | ⟨hv, eq⟩
     · simp [C, hu.ne]
-    · simpa only [C, if_pos eq] using Nat.lt_succ_of_lt (R.label_lt _ _ hv)
+    · simpa [C, eq] using Nat.lt_succ_of_lt (R.label_lt _ _ hv)
   · intro d hb
     by_contra h
     have occurs (u : U) : ∃ x : R.V, d (u, x) = k := by
@@ -106,7 +106,7 @@ theorem finite_palette_obstructions
   | succ k ih =>
     obtain ⟨R⟩ := ih
     obtain ⟨U, hU, H, hf, hc⟩ := host (@Fintype.card R.V R.finite)
-    letI : Fintype U := hU
+    let : Fintype U := hU
     exact ⟨R.next H hf hc⟩
 
 end W868
