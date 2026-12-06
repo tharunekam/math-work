@@ -165,4 +165,45 @@ for(let n=1;n<=4;++n) {
   for(let x=0;x<Q.N;++x)check(decode(Q,E,x).join(",")==="3,3,3",{x,p:decode(Q,E,x)});
   report.thresholdCounterexample={n:4,mask:"e7dbe77e",threshold:3,left:3,right:2,vertices:16};
 }
+// Tubes: arbitrary square-free core and exactly equal degree throughout its geometric one-neighborhood.
+function verifyTube(k,m,baseEdges) {
+  const core=cube(k),trans=cube(m),host=cube(k+m),D=Math.floor((2*m+1)/3),E=new Set(),coreDeg=[];
+  for(let x=0;x<core.N;++x){
+    let deg=0;
+    for(let i=0;i<k;++i)if(baseEdges.has(core.edge(x,i))){E.add(host.edge(x,i));++deg;}
+    if(deg>D)return null;
+    coreDeg.push(deg);
+  }
+  for(let x=0;x<core.N;++x){
+    const d=D-coreDeg[x],F=realize(trans,Array(d).fill(D));
+    check(F!==null,{k,m,x,d,D});
+    for(let j=d;j<m;++j){
+      let used=0;
+      for(let a=0;a<m&&used<D;++a) if(a!==j){F.add(trans.edge(1<<j,a)); ++used;}
+      check(used===D,{k,m,j,D});
+    }
+    for(const e of F){const y=Math.floor(e/m),i=e%m;E.add(host.edge(x+(y<<k),k+i));}
+  }
+  for(const face of host.faces)check(!face.every(e=>E.has(e)),{k,m,D,face});
+  let controlled=0;
+  for(let x=0;x<host.N;++x){
+    const transverse=x>>k;if(transverse&&(transverse&(transverse-1)))continue;
+    let deg=0;for(let i=0;i<k+m;++i)deg+=+E.has(host.edge(x,i));
+    check(deg===D,{k,m,x,D,deg});++controlled;
+  }
+  return [host.faces.length,controlled];
+}
+report.coreTubes=[];
+for(let k=0;k<=3;++k){
+  const Q=cube(k);
+  for(let m=2;m<=(k===3?4:6);++m){
+    let tested=0,faces=0,controlled=0;
+    for(let mask=0;mask<2**Q.edges.length;++mask){
+      const E=new Set(Q.edges.filter((_,i)=>(mask>>i)&1));
+      if(Q.faces.some(face=>face.every(e=>E.has(e))))continue;
+      const v=verifyTube(k,m,E);if(v!==null){++tested;faces+=v[0];controlled+=v[1];}
+    }
+    report.coreTubes.push({core:k,transverse:m,degree:Math.floor((2*m+1)/3),tested,faces,controlled});
+  }
+}
 console.log(JSON.stringify(report,null,2));

@@ -443,3 +443,7 @@ At an arbitrary cube vertex, the possible degrees of its retained neighbors are 
 ## Lean source for the local neighbor-degree bound
 
 `NeighborDegreeProfiles.lean` works on a square-free subgraph of the actual Boolean cube. It counts each selected pair of retained directions, bounds it by the two possible opposite omissions, and sums the inequalities to prove the capacity, majorization, and high-degree-neighbor bounds. This source does not formalize the Hall realization or its competing-star converse. Pinned elaboration remains pending; the unrestricted theorem has one remaining proof.
+
+## Adjacent-root profiles and prescribed faces
+
+The axis-labelled data at a retained edge satisfy two exact Hall systems with compulsory omissions on overlapping rung labels. Unlabelled profiles admit a common realization whenever their separate rooted constraints hold; the permitted overlap sizes form an explicit interval. The largest possible minimum degree throughout the geometric neighborhood of the retained edge is floor((2n+1)/3). The prescribed-face extension criterion handles all first-layer degrees, including omitted rung sites; for a core of sublinear dimension, every vertex in its one-neighborhood can simultaneously have normalized degree 2/3+o(1), despite any fixed square-free restriction on that core. Both exact integer replays were independently rerun. See [the theorem and its scope](adjacent_root_profiles.md). This is local information and does not determine the global extremal edge density. The unrestricted root remains open.
