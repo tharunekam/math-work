@@ -1,4 +1,5 @@
 import Init
+import Init.ByCases
 import Init.Data.List.Perm
 import Lean.Elab.Tactic.Omega
 

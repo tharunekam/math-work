@@ -1,4 +1,5 @@
 import Init
+import Init.ByCases
 import Init.Data.List.Nat.Sum
 import Init.Data.Nat.Bitwise.Lemmas
 import Lean.Elab.Tactic.Omega

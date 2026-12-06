@@ -1,4 +1,5 @@
 import PatternFiberUniqueness
+import Init.ByCases
 
 namespace Erdos41.PatternFiberEncoding
 
