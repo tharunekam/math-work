@@ -146,13 +146,15 @@ def run(group):
     tests=WORKSPACE/"separate-import"
     tests.mkdir()
     probe=tests/"SeparateProviderImport.lean"
-    probe.write_text("module\npublic import "+root+"\npublic section\n#check "+symbol+"\n#print axioms "+symbol+"\n",encoding="utf-8")
+    probe.write_text("import "+root+"\n#check "+symbol+"\n#print axioms "+symbol+"\n",encoding="utf-8")
     env["LEAN_PATH"]=os.pathsep.join([str(work),env["LEAN_PATH"]])
     verify=["lean","-j1","-o","SeparateProviderImport.olean",probe.name]
-    raw=subprocess.check_output(verify,cwd=tests,env=env,stderr=subprocess.STDOUT)
+    result=subprocess.run(verify,cwd=tests,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    raw=result.stdout
     logfile=tests/"SeparateProviderImport.log"
     logfile.write_bytes(raw)
     print(raw.decode(),end="",flush=True)
+    result.check_returncode()
     subprocess.run(["python",str(packet/"checks/audit_lean_log.py"),str(probe),str(logfile)],check=True)
     if ("'"+symbol+"' depends on axioms:") not in raw.decode():
         raise ValueError("ordinary consumer did not print the root axiom report")
