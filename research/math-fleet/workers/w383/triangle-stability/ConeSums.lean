@@ -111,9 +111,9 @@ private theorem strip_budget (f : Int → Bool) (a : Int) (n : Nat) :
   have s1:=shift_budget w bnd a n 1
   have s2:=shift_budget w bnd a n 2
   have s3:=shift_budget w bnd a n 3
-  change spanN w (a+1) n≤spanN w a n+1 at s1
-  change spanN w (a+2) n≤spanN w a n+2 at s2
-  change spanN w (a+3) n≤spanN w a n+3 at s3
+  change spanN w (a+1) n≤ spanN w a n+1 at s1
+  change spanN w (a+2) n≤ spanN w a n+2 at s2
+  change spanN w (a+3) n≤ spanN w a n+3 at s3
   change spanN (FourStrip.stripe f) a n≤4*spanN w a n+6
   omega
 
