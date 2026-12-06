@@ -1,0 +1,11 @@
+# All fifteen geometric cells reduce to the other 991
+
+One involution suffices. It interchanges coordinates 0 and 1, 2 and 3, 4 and 5, and 6 and 7, and fixes coordinates 8 and 9. It preserves the 17-edge graph and the heavy-weight polytope. The fifteen exceptional simplex IDs are 204, 205, 281, 289, 313, 332, 516, 531, 542, 547, 604, 642, 644, 648 and 685.
+
+For each ordered pair of exceptional simplices \(S,D\), the certificate selects one of twelve integral linear functionals. Its value is nonpositive on all ten transformed vertices of \(S\) and strictly negative on at least one. Its value is nonnegative on every vertex of \(D\). Hence the image of any positive barycentric point of \(S\) lies outside every closed exceptional simplex. The original mesh covers the heavy polytope, so at least one of the 991 ordinary simplices contains the image.
+
+A simplex is the continuous image of a compact standard simplex. The finite union of the ordinary simplices is therefore closed. Positive barycentric weights are dense in each full simplex. Consequently the transformed image of every exceptional simplex, including its boundary, lies in this union. A sparse half on the transformed weight pulls back along the involution with the same total and edge cost.
+
+The file `verify.mjs` checks the embedded Lean literals against the original vertex and triangulation objects, tests all 225 separation choices using exact integers, and verifies all 576 transformed vertex constraints. Run it with Node in a checkout containing this directory and the original two JSON files. The source theorem `W160FifteenAssembly.sparse_of_991` takes the 991 ordinary sparse-half declarations and derives the normalized ten-class heavy-weight result from the real-point mesh. It is submitted for pinned kernel verification together with the independent mesh construction. The integer tests have passed; their success and the eventual native theorem verdict are separate evidence.
+
+The original sparse-half graph, subdivision and donor files are the W160 research packet. The source-level construction builds on the finite face-fan and signed transport proofs in this repository. Bispo, Mendonça, Mota and Parente's 2024 result already covers this ten-class graph through a Vega-deletion homomorphism. The registered sixteen-vertex theorem remains open.
