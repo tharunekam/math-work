@@ -12,6 +12,7 @@ import Mathlib.Data.List.Chain
 import Mathlib.Data.List.Nodup
 import Mathlib.Data.List.OfFn
 import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Set.Card
 import Mathlib.Order.Minimal
 import Mathlib.Tactic
 import Mathlib.Tactic.Push
@@ -1282,7 +1283,7 @@ theorem exists_tight_spanning {V : Type*} [Fintype V] (G : SimpleGraph V)
   classical
   let admissible (K : SimpleGraph V) := K ≤ G ∧ ∀ v, quota v ≤ Nat.card (K.neighborSet v)
   obtain ⟨H, small⟩ := exists_minimalFor_of_wellFoundedLT admissible
-    (fun K : SimpleGraph V => K.edgeFinset.card) ⟨G, le_rfl, good⟩
+    (fun K : SimpleGraph V => K.edgeSet.ncard) ⟨G, le_rfl, good⟩
   have hH : H ≤ G ∧ ∀ v, quota v ≤ Nat.card (H.neighborSet v) := small.prop
   refine ⟨H, hH.1, hH.2, ?_⟩
   intro a b hab
@@ -1293,13 +1294,11 @@ theorem exists_tight_spanning {V : Type*} [Fintype V] (G : SimpleGraph V)
   have sub : J ≤ H := H.deleteEdges_le _
   have gone : ¬ J.Adj a b := by simp [J]
   have less : J < H := lt_of_le_not_ge sub (fun reverse => gone (reverse hab))
-  have cardEq (K : SimpleGraph V) (v : V) :
-      Nat.card (K.neighborSet v) = (K.neighborFinset v).card := by
-    simp only [Nat.card_eq_fintype_card, card_neighborSet_eq_degree, card_neighborFinset_eq_degree]
   have lostOne (v x : V) (edge : H.Adj v x)
-      (eq : J.neighborFinset v = (H.neighborFinset v).erase x) :
+      (eq : J.neighborSet v = H.neighborSet v \ {x}) :
       Nat.card (J.neighborSet v) = Nat.card (H.neighborSet v) - 1 := by
-    rw [cardEq J v, cardEq H v, eq, Finset.card_erase_of_mem ((H.mem_neighborFinset v x).mpr edge)]
+    change (J.neighborSet v).ncard = (H.neighborSet v).ncard - 1
+    rw [eq, Set.ncard_sdiff_singleton_of_mem ((H.mem_neighborSet v x).mpr edge)]
   have feasible : admissible J := by
     refine ⟨sub.trans hH.1, ?_⟩
     intro v
@@ -1311,11 +1310,11 @@ theorem exists_tight_spanning {V : Type*} [Fintype V] (G : SimpleGraph V)
     · subst v
       have right := lostOne b a hab.symm (by ext z; simp [J, hab.ne.symm, and_comm])
       omega
-    have eq : J.neighborFinset v = H.neighborFinset v := by
+    have eq : J.neighborSet v = H.neighborSet v := by
       ext z
       simp [J, va, vb]
-    exact (hH.2 v).trans_eq (by rw [cardEq H v, cardEq J v, eq])
-  exact small.not_lt feasible (Finset.card_lt_card (SimpleGraph.edgeFinset_strict_mono less))
+    exact (hH.2 v).trans_eq (by rw [eq])
+  exact small.not_lt feasible (Set.ncard_lt_ncard (SimpleGraph.edgeSet_strict_mono less))
 
 /-- For quotas at most three, vertices of degree at least four form an
 independent set in a suitable spanning subgraph with the same quotas. -/
