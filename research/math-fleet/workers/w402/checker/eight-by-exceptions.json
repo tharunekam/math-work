@@ -1,0 +1,110 @@
+{
+  "DegreeGrowth": {
+    "source": "lean/DegreeGrowth.lean",
+    "sha256": "cc2c011ae24d1ff6f6ea1ceac6c086de4dcf6750a7e32a139fd28a48b2bdb6c2",
+    "imports": []
+  },
+  "NamedSearch": {
+    "source": "lean/NamedSearch.lean",
+    "sha256": "5b533c04efa8f707e5b77df779409b1266f0a9e73d7e21b2b9a061e4c571237c",
+    "imports": [
+      "DegreeGrowth"
+    ]
+  },
+  "MarkedCopy": {
+    "source": "lean/MarkedCopy.lean",
+    "sha256": "a4b51a1bf696f926847dcdec6c6c8641165fb592c97872ff55690a422cb386d8",
+    "imports": [
+      "NamedSearch"
+    ]
+  },
+  "SquareCounting": {
+    "source": "lean/SquareCounting.lean",
+    "sha256": "afdfdc4c25c2ea2083e57617d52a47992b8e1b0263d6efe6ae8a0716ce93afa2",
+    "imports": []
+  },
+  "CycleWitness": {
+    "source": "lean/CycleWitness.lean",
+    "sha256": "13435b292b6c43d8b116eb2b8549bf24b209e80b320a50c8d4142db1c2981679",
+    "imports": [
+      "SquareCounting"
+    ]
+  },
+  "RowCertificate": {
+    "source": "lean/RowCertificate.lean",
+    "sha256": "c85723f030cb69f8ae51144ef54ef259b16025a3af9eb2a92107a3531f0532b8",
+    "imports": [
+      "MarkedCopy",
+      "CycleWitness"
+    ]
+  },
+  "CycleEnumeration": {
+    "source": "exact-witnesses/CycleEnumeration.lean",
+    "sha256": "dcd55226d19367abffdaa2107a903c3070f8cd40c43768005d357632b77c8a5c",
+    "imports": [
+      "RowCertificate"
+    ]
+  },
+  "SimpleCycleSearch": {
+    "source": "exact-witnesses/SimpleCycleSearch.lean",
+    "sha256": "c4c8bc06dc78f2020ea2e05b09b9c2e4a0f476f2bb75f7f0176395a4c31df07c",
+    "imports": []
+  },
+  "SmallWitnesses": {
+    "source": "exact-witnesses/SmallWitnesses.lean",
+    "sha256": "f8e24cea61fdf76cf352dc8d3e7bd2eded1227fc613cd0fc2b9e8f00bfe27086",
+    "imports": [
+      "SimpleCycleSearch"
+    ]
+  },
+  "MathlibWitnesses": {
+    "source": "exact-witnesses/MathlibWitnesses.lean",
+    "sha256": "b45fb064e8244dbbd735ef175a2f78766bfaf7adf237f3b4623dd312b36d19fe",
+    "imports": [
+      "SmallWitnesses"
+    ]
+  },
+  "RequiredLengths": {
+    "source": "exact-witnesses/RequiredLengths.lean",
+    "sha256": "4c36daf51aec5f6371d187b62888c80457a7475f5e7868d3fd0394e2ac8a8279",
+    "imports": [
+      "MathlibWitnesses"
+    ]
+  },
+  "FirstEight": {
+    "source": "exact-witnesses/FirstEight.lean",
+    "sha256": "e4f914563715780b4072cdcf6616377c42a8a793c2b1a8cb615d9f0b5a051b22",
+    "imports": [
+      "RequiredLengths"
+    ]
+  },
+  "SmallSquareKernel": {
+    "source": "exact-witnesses/SmallSquareKernel.lean",
+    "sha256": "f9a383247b995f659e7a6529fef83a6e6276d45954d86dd124b040c9341abdf3",
+    "imports": [
+      "CycleEnumeration"
+    ]
+  },
+  "SmallSquareTables": {
+    "source": "exact-witnesses/SmallSquareTables.lean",
+    "sha256": "b44c54ab6b56bd19c89052b3a4f4058aa3e81ee68c9e9d5223708b3091deaa34",
+    "imports": [
+      "SmallSquareKernel"
+    ]
+  },
+  "SmallSquareOrders": {
+    "source": "exact-witnesses/SmallSquareOrders.lean",
+    "sha256": "0008c88c65630edc3e2689ef1209c68def24e6d1ab74afbc918cdb2cb3580abd",
+    "imports": [
+      "SmallSquareTables",
+      "FirstEight"
+    ]
+  },
+  "EightByException": {
+    "source": "exact-witnesses/EightByException.lean",
+    "sha256": "44b6be8aaa229a7720d091ea083051e6867a1ae1869df8544b8cc64c60390e22",
+    "imports": [
+      "SmallSquareOrders"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+name: Prove the exact smallest square-free eight-cycle graph for each exception count
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-eight-by-exceptions.yml'
+      - 'research/math-fleet/workers/w402/checker/check_eight_by_exceptions.py'
+      - 'research/math-fleet/workers/w402/checker/eight-by-exceptions.json'
+      - 'research/math-fleet/workers/w402/exact-witnesses/SmallSquare*.lean'
+      - 'research/math-fleet/workers/w402/exact-witnesses/EightByException.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      PYTHONUTF8: "1"
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Verify the exact Darwin Lean release and install the checker utilities
+        run: |
+          set -euo pipefail
+          brew install zstd coreutils bash
+          mkdir -p result
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$archive" | shasum -a 256 -c | tee result/toolchain-archive.log
+          mkdir -p "$RUNNER_TEMP/w402-pinned-lean"
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP/w402-pinned-lean"
+          lean_bin="$RUNNER_TEMP/w402-pinned-lean/lean-4.33.1-darwin_aarch64/bin"
+          test -x "$lean_bin/lean"
+          printf '%s\n' "$(brew --prefix coreutils)/libexec/gnubin" "$(brew --prefix bash)/bin" "$lean_bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check nine obstructions, three extremizers, and the common order theorem
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake exe cache get > ../mathlib-cache.log
+          worker=../evidence/research/math-fleet/workers/w402
+          lake env python3 "$worker/checker/check_eight_by_exceptions.py" "$worker" ../verified
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-eight-by-exceptions-${{ github.run_id }}
+          path: |
+            verified/
+            mathlib-cache.log
+            result/toolchain-archive.log
+          retention-days: 30
