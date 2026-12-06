@@ -29,10 +29,11 @@ const theoremText = text => {
 };
 const fixed = readFileSync(join(worker, repair.file), "utf8");
 assert.equal(digest(fixed), repair.current);
-const archived = fixed.replace("have omittedVertex :", "have omit :")
-  .replace("G s remains omittedVertex marked", "G s remains omit marked");
-assert.equal(digest(archived), repair.prior);
-const originalTheorem = theoremText(archived);
+const begin = sources[0].indexOf("theorem delete_certified_pattern");
+const end = sources[0].indexOf("\n\nend W402.EdgeMinimal", begin);
+if (begin < 0 || end <= begin) throw Error("original deletion theorem is missing");
+const originalTheorem = sources[0].slice(begin, end).trimEnd();
+assert.equal(digest(originalTheorem), repair.prior_theorem_sha256);
 assert.equal(sources[0].split(originalTheorem).length, 2);
 sources[0] = sources[0].replace(originalTheorem, () => theoremText(fixed));
 const parsed = parseInputs(sources);
