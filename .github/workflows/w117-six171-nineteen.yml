@@ -1,0 +1,44 @@
+name: W117 replay nineteen open signed obligations of the original six-red cover
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-six171-nineteen.yml']
+permissions:
+  contents: read
+jobs:
+  original:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4bdb88f4b0e3d001ca0e93d3bd742b9bcd41f850
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/global-six-171-192/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/hit_original.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/verify_ordinal.py
+
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/exact87/github_checkpoint.py
+      - name: Verify each surviving signed source root against the entire original formula
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          packet="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/global-six-171-192"
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          python3 "$packet/check_remaining.py" "$packet" "$PWD/evidence" "$SHARD" 4700000
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-six171-remaining-${{ matrix.shard }}
+          path: evidence/*.json
