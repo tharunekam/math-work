@@ -1,0 +1,62 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "147074f71a10b6931006d7e06ad0876599a2e0b7",
+  "source_commit": "213ca681a961214a5d920a2c02407b6043788ad1",
+  "run_id": "47588936261",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyMaximalTightBlocks",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/MaximalTightBlocks.lean",
+      "sha256": "a0d1482e5e257bff0e4657329c9fcfe911c7b592411542b3331d7846a9f7677a",
+      "bytes": 4743,
+      "axiom_audit": {
+        "Erdos165.MaximalTightBlocks.internal_supermodular": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.MaximalTightBlocks.tight_union_inter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.MaximalTightBlocks.maximal_tight_disjoint": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.MaximalTightBlocks.crossing_extra_surplus": [
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyMaximalTightBlocks.olean",
+        "RamseyMaximalTightBlocks.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 0,
+  "compiler_log_sha256": "96f4019785c7ab27f12e4c098c81ae8d90e53213328a47771206243e500dd714"
+}
