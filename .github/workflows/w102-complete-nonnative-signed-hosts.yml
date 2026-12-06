@@ -1,0 +1,47 @@
+name: W102 complete nonnative host census at 638103
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths: ['research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/global-vector-hosts/signed-638103/requests/first-638103.json']
+permissions:
+  contents: read
+jobs:
+  classify:
+    if: github.repository == 'tharunekam/math-work' && startsWith(github.event.head_commit.message, '[w102-host-638103]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3]
+    concurrency:
+      group: w102-nonnative-638103-${{ matrix.lane }}
+      cancel-in-progress: false
+    env:
+      STUDY: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/global-vector-hosts
+      SHORT: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Rebuild incidence labels, signed geometry and finite host tables
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/geometry"
+          mkdir -p "$work"
+          node "$STUDY/export-inputs.mjs" "$work/data"
+          (
+            cd "$SHORT"
+            python prepare-global-incidence.py --input "$work/physical.txt"
+            python audit-incidence-input.py --input "$work/physical.txt" --audit-input "$work/independent.txt"
+            python export-verified-groups.py --work "$work" --bin-dir "$work/bin"
+            python export-shared-pair-groups.py --original-groups "$work/export.groups" --output "$work/augmented.groups"
+          )
+          echo "af04632b58ff3bc9ce6e3101ae1f445db1650ce525e68c55a691f0c1f53760dc  $work/augmented.groups" | sha256sum -c -
+          node "$STUDY/signed-638103/export.mjs" "$work/data"
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror "$STUDY/host-sweep.cpp" -o "$work/solver"
+      - name: Screen the disjoint lane and preserve every real range
+        run: python3 "$STUDY/signed-638103/advance.py" ${{ matrix.lane }} "$RUNNER_TEMP/geometry"
