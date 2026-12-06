@@ -3,6 +3,7 @@ on:
   push:
     branches: [research/math-fleet/w382]
     paths:
+      - 'research/math-fleet/workers/w382/checker/full90-original-inputs.json'
       - 'research/math-fleet/workers/w382/checker/thinning42-original-inputs.json'
       - 'research/math-fleet/workers/w382/joins/ThinDenseHalf.lean'
 permissions:
@@ -11,7 +12,7 @@ permissions:
 jobs:
   join:
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 360
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -53,6 +54,46 @@ jobs:
       - name: Check every membership range, geometric range, and the global theorem
         run: |
           python3 current/research/math-fleet/workers/w382/joins/check_thinning42.py checked prior/research/math-fleet/workers/w128 "$W382_LEAN"
+      - name: Restore the registered statement and its six original reduction files
+        if: ${{ hashFiles('current/research/math-fleet/workers/w382/checker/full90-original-inputs.json') != '' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          path: registry
+          ref: 2f8d19d612268f1ba8a6de49edd63615d4d4b822
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1.lean
+      - name: Restore the pinned Formal Conjectures checkout
+        if: ${{ hashFiles('current/research/math-fleet/workers/w382/checker/full90-original-inputs.json') != '' }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Build the original registered import and check the exact sharp interval theorem
+        if: ${{ hashFiles('current/research/math-fleet/workers/w382/checker/full90-original-inputs.json') != '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$(dirname "$W382_LEAN"):$PATH"
+          script="$PWD/current/research/math-fleet/workers/w382/joins/registered_exact90.py"
+          build="$PWD/checked/build"
+          registry="$PWD/registry"
+          prior="$PWD/prior/research/math-fleet/workers/w128"
+          cd formal
+          python3 -I "$script" stage "$PWD" "$registry" "$build" "$prior"
+          lake exe cache get > "$build/registered-cache.log" 2>&1
+          lake build 'OMAReductions.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1' | tee "$build/registered-reduction.log"
+          lake env python3 -I "$script" certify "$PWD" "$registry" "$build" "$prior"
       - name: Preserve the complete composition and its original axiom output
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -66,5 +107,12 @@ jobs:
             checked/build/thinning-upper42.json
             checked/build/AuditThinningReduction.*
             checked/build/thinning42-reduction.json
+            checked/build/physical-upper40.json
+            checked/build/Exact90*
+            checked/build/AuditExact90*
+            checked/build/registered-*
+            checked/build/IntervalBridge.log
+            checked/build/CountTransfer.log
+            checked/build/SharpWitness90*.log
           if-no-files-found: error
           retention-days: 30

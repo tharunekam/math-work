@@ -120,6 +120,9 @@ def main():
     output.mkdir(parents=True,exist_ok=True)
     stock,version=configure(exe)
     gate_path=WORKER/"checker/thinning42-original-inputs.json"
+    final_path=WORKER/"checker/full90-original-inputs.json"
+    if final_path.is_file() and not gate_path.is_file():
+        raise ValueError("The full interval requires the original 22-point routing archive")
     if not gate_path.is_file():
         build=output/"build"
         build.mkdir()
@@ -155,6 +158,10 @@ def main():
     assert previous==265779 and geometry.hexdigest()==plan["catalogue_sha256"]
     compose(stock,build,version,plan,dict(geometry_base=base["id"],geometry_run=original["run"],
             geometry_sha256=geometry.hexdigest(),membership=census,routing=routing))
+
+    if final_path.is_file():
+        from join_verified40 import finish
+        finish(stock,version,build,prior,json.loads(final_path.read_bytes()))
 
 
 if __name__=="__main__":
