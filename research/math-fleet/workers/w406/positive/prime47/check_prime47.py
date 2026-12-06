@@ -52,6 +52,8 @@ def stage(workspace):
         origin = source/name
         if name == PREREQUISITE:
             origin = source.parent/"fallback"/name
+        elif os.environ.get("SHORT_CHILDREN") == "yes" and name.startswith("proofs/"):
+            origin = source / "short" / name
         data = origin.read_bytes()
         if len(data)>524288:
             raise ValueError("oversized "+name)
@@ -116,7 +118,7 @@ def check(workspace):
         outcomes.append({"file":name,"exit":proc.returncode,"verdict":data})
         payload = {
             "file": name, "source_blob": git(canonical, "rev-parse", "HEAD:" + name),
-            "source_commit": os.environ["GITHUB_SHA"], "source_path": os.environ["WORKER"] + "/" + name,
+            "source_commit": os.environ["GITHUB_SHA"], "source_path": os.environ["WORKER"] + "/" +\n                ("short/" if os.environ.get("SHORT_CHILDREN") == "yes" and name.startswith("proofs/") else "") + name,
             "candidate_commit": git(canonical, "rev-parse", "HEAD"),
             "candidate_tree": git(canonical, "rev-parse", "HEAD^{tree}"),
             "canonical": os.environ["BASE"], "formal": os.environ["FCPIN"], "mathlib": os.environ["MATHPIN"],
