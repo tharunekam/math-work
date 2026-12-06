@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 import time
@@ -88,8 +89,7 @@ def main():
         return log
 
     adapters = json.loads((critical / "provider-adapters.json").read_bytes())
-    if len(adapters) != 4:
-        raise ValueError("unexpected number of target-version proofs")
+    apply_adapter = runpy.run_path(str(critical / "provider_adapters.py"))["adapted_source"]
     ledger["target_proof_sources"] = {}
     for entry in manifest["order"]:
         name = entry["module"]
@@ -105,22 +105,9 @@ def main():
             save()
             continue
         if name in adapters:
-            spec = adapters[name]
-            old, new = spec["old"].encode(), spec["new"].encode()
-            if (raw.count(old) != 1 or entry["sha256"] != spec["original_sha256"] or
-                    entry["blob"] != spec["original_blob"]):
-                raise ValueError("unexpected input to target-version proof: " + name)
-            adapted = raw.replace(old, new)
-            if sha256(adapted).hexdigest() != spec["adapted_sha256"]:
-                raise ValueError("target-version proof differs: " + name)
             adapted_root = results / "adapted-provider"
-            adapted_file = adapted_root / entry["path"]
-            adapted_file.parent.mkdir(parents=True, exist_ok=True)
-            adapted_file.write_bytes(adapted)
-            ledger["target_proof_sources"][name] = {
-                "provider_blob": entry["blob"], "provider_sha256": entry["sha256"],
-                "checked_sha256": spec["adapted_sha256"],
-            }
+            adapted_file, row = apply_adapter(name, entry, raw, adapters[name], adapted_root)
+            ledger["target_proof_sources"][name] = row
             compile_source(name, adapted_file, adapted_root)
         else:
             compile_source(name, provider / entry["path"], provider)

@@ -1,5 +1,7 @@
 # Exponent-pair proofs on Mathlib 0df444a3
 
-The registered theorem retains the same four analytic hypotheses. This build uses the shorter exponent-pair files and the shared zero-density file. Two calculations use the norm-one theorem for the circle character. The third transports a sum along the natural-to-integer embedding using the finite-sum map theorem and the cast into the reals. The original statements and mathematical hypotheses are unchanged.
+The registered reduction uses four analytical estimates. The two shorter exponent-pair files in this directory use the pinned target library’s explicit circle norm, the compatibility of finite sums with embeddings, and the natural-to-integer cast into the reals. The candidate also uses the shared zero-density proof. The original uncompressed, shorter and public target file digests are recorded in the manifests.
 
-The original Linux compiler produced all three errors against the target toolchain. The adapter table records each original and revised proof term and its SHA-256 digest. Run `python3 reconstruct.py RESEARCH_DIRECTORY OUTPUT_DIRECTORY` to recreate and verify all five source files. The stock checker runs on the two affected children. The parent, remainder and zero-density sources are bound to the existing checks at identical hashes on the same upstream base.
+Two original native standalone runs exposed the circle-norm failures even in modules unreachable in the failed modular build. Seven analytical modules have exact proof adaptations. Two other modules replace the deprecated lemma spelling for membership in a set defined by a predicate. Every edit is pinned to the original provider blob, and each standalone occurrence has a source position.
+
+Run `python3 reconstruct.py RESEARCH_DIRECTORY OUTPUT_DIRECTORY` to recreate all five files. The stock checker verifies both changed children. The three other members use the exact source hashes of their original stock runs on the same base.

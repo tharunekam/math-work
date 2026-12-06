@@ -1400,13 +1400,13 @@ theorem norm_logPhaseMainTerm_bounds
     simp [denom, τ] at hre
   have hnumLower : 1 ≤ ‖(2 : ℂ) * 𝐞 (T * Real.log 2) - 1‖ := by
     calc
-      1 = ‖(2 : ℂ) * 𝐞 (T * Real.log 2)‖ - ‖(1 : ℂ)‖ := by norm_num
+      1 = ‖(2 : ℂ) * 𝐞 (T * Real.log 2)‖ - ‖(1 : ℂ)‖ := by norm_num [norm_mul, Circle.norm_coe]
       _ ≤ ‖(2 : ℂ) * 𝐞 (T * Real.log 2) - 1‖ := norm_sub_norm_le _ _
   have hnumUpper : ‖(2 : ℂ) * 𝐞 (T * Real.log 2) - 1‖ ≤ 3 := by
     calc
       ‖(2 : ℂ) * 𝐞 (T * Real.log 2) - 1‖ ≤
           ‖(2 : ℂ) * 𝐞 (T * Real.log 2)‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _
-      _ = 3 := by norm_num
+      _ = 3 := by norm_num [norm_mul, Circle.norm_coe]
   have hdenUpper : ‖denom‖ ≤ (1 + 2 * Real.pi) * T := by
     calc
       ‖denom‖ ≤ ‖(1 : ℂ)‖ + ‖τ * T‖ := by
@@ -1464,7 +1464,7 @@ def oscillatory (F : ℝ → ℝ) (T N : ℝ) (x : ℝ) : ℂ :=
   𝐞 (T * F (x / N))
 @[simp] theorem norm_oscillatory (F : ℝ → ℝ) (T N x : ℝ) :
     ‖oscillatory F T N x‖ = 1 := by
-  simp [oscillatory]
+  exact Circle.norm_coe _
 def exponentialSumAt (F : ℝ → ℝ) (T N : ℝ) (a b : ℕ) : ℂ :=
   ∑ n ∈ Finset.Icc a b, oscillatory F T N n
 theorem norm_exponentialSumAt_le_card (F : ℝ → ℝ) (T N : ℝ) (a b : ℕ) :
@@ -2351,7 +2351,7 @@ theorem iteratedDeriv_fourierChar (n : ℕ) (x : ℝ) :
 @[simp] theorem norm_iteratedDeriv_fourierChar (n : ℕ) (x : ℝ) :
     ‖iteratedDeriv n (𝐞 · : ℝ → ℂ) x‖ = (2 * Real.pi) ^ n := by
   rw [iteratedDeriv_fourierChar, norm_mul, norm_pow]
-  simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg Real.pi_pos.le]
+  simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg Real.pi_pos.le, Circle.norm_coe]
 private theorem norm_iteratedDeriv_fourierChar_le
     {n k : ℕ} (hk : k ≤ n) (x : ℝ) :
     ‖iteratedDeriv k (𝐞 · : ℝ → ℂ) x‖ ≤ (2 * Real.pi + 1) ^ n := by
@@ -2613,7 +2613,7 @@ theorem norm_integral_oscillatory_le
         _ ≤ (‖u B * v B‖ + ‖u A * v A‖) + ‖∫ x in A..B, up x * v x‖ := by
           gcongr
           exact norm_sub_le _ _
-        _ = _ := by simp [v]
+        _ = _ := by simp [v, Circle.norm_coe]
     _ ≤ 2 / (T * c) + (B - A) * (K / (T * c ^ 2)) := by
       have hA : A ∈ Set.Icc A B := ⟨le_rfl, hAB⟩
       have hB : B ∈ Set.Icc A B := ⟨hAB, le_rfl⟩
@@ -2623,7 +2623,7 @@ theorem norm_integral_oscillatory_le
             rw [Set.uIoc_of_le hAB] at hx
             exact ⟨hx.1.le, hx.2⟩
           calc
-            ‖up x * v x‖ = ‖up x‖ := by simp [v]
+            ‖up x * v x‖ = ‖up x‖ := by simp [v, Circle.norm_coe]
             _ ≤ K / (T * c ^ 2) := hupBound x hx')
       rw [abs_of_nonneg (sub_nonneg.mpr hAB)] at hint
       calc
@@ -3544,7 +3544,7 @@ private theorem smoothing_kernel_decay :
     have hsubset : (Set.Icc uLower uUpper)ᶜ ⊆ {u : ℝ | d ≤ |u|} := by
       intro u hu
       simp only [Set.mem_compl_iff, Set.mem_Icc, not_and_or, not_le] at hu
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       rcases hu with hu | hu
       · rw [abs_of_nonpos (hu.le.trans huLower_nonpos)]
         exact (min_le_right |uUpper| |uLower|).trans (by
@@ -3580,7 +3580,7 @@ private theorem smoothing_kernel_decay :
     have hsubset : Set.Icc uLower uUpper ⊆ {u : ℝ | d ≤ |u|} := by
       intro u hu
       rcases hu with ⟨hu1, hu2⟩
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       have hzero' : 0 < uLower ∨ uUpper < 0 := by
         simpa only [Set.mem_Icc, not_and_or, not_le] using hzero
       rcases hzero' with hLowerPos | hUpperNeg

@@ -1137,7 +1137,7 @@ def oscillatory (F : ℝ → ℝ) (T N : ℝ) (x : ℝ) : ℂ :=
   𝐞 (T * F (x / N))
 @[simp] theorem norm_oscillatory (F : ℝ → ℝ) (T N x : ℝ) :
     ‖oscillatory F T N x‖ = 1 := by
-  simp [oscillatory]
+  exact Circle.norm_coe _
 def exponentialSumAt (F : ℝ → ℝ) (T N : ℝ) (a b : ℕ) : ℂ :=
   ∑ n ∈ Finset.Icc a b, oscillatory F T N n
 theorem norm_exponentialSumAt_le_card (F : ℝ → ℝ) (T N : ℝ) (a b : ℕ) :
@@ -1477,7 +1477,7 @@ theorem iteratedDeriv_fourierChar (n : ℕ) (x : ℝ) :
 @[simp] theorem norm_iteratedDeriv_fourierChar (n : ℕ) (x : ℝ) :
     ‖iteratedDeriv n (𝐞 · : ℝ → ℂ) x‖ = (2 * Real.pi) ^ n := by
   rw [iteratedDeriv_fourierChar, norm_mul, norm_pow]
-  simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg Real.pi_pos.le]
+  simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg Real.pi_pos.le, Circle.norm_coe]
 private def oscillatoryErrorConstant (s : ℕ) : ℝ :=
   1 +
     (∑ m ∈ Finset.range s, |EulerMaclaurin.saw (m + 2) 0| *
@@ -2189,7 +2189,7 @@ private theorem smoothing_kernel_decay :
     have hsubset : (Set.Icc uLower uUpper)ᶜ ⊆ {u : ℝ | d ≤ |u|} := by
       intro u hu
       simp only [Set.mem_compl_iff, Set.mem_Icc, not_and_or, not_le] at hu
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       rcases hu with hu | hu
       · rw [abs_of_nonpos (hu.le.trans huLower_nonpos)]
         exact (min_le_right |uUpper| |uLower|).trans (by
@@ -2225,7 +2225,7 @@ private theorem smoothing_kernel_decay :
     have hsubset : Set.Icc uLower uUpper ⊆ {u : ℝ | d ≤ |u|} := by
       intro u hu
       rcases hu with ⟨hu1, hu2⟩
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       have hzero' : 0 < uLower ∨ uUpper < 0 := by
         simpa only [Set.mem_Icc, not_and_or, not_le] using hzero
       rcases hzero' with hLowerPos | hUpperNeg

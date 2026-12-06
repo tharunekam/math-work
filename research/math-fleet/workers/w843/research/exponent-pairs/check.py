@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import runpy
 import subprocess
 import sys
 import time
@@ -73,13 +74,22 @@ def main():
         ledger["modules"].append(record)
         save()
         print(name, job.returncode, round(time.monotonic()-start, 1), flush=True)
-        for line in log.splitlines():
-            if "error:" in line or "depends on axioms:" in line:
-                print(line, flush=True)
+        if job.returncode:
+            print(log, flush=True)
+        else:
+            for line in log.splitlines():
+                if "depends on axioms:" in line:
+                    print(line, flush=True)
         if job.returncode == 0 and output.exists() and "uses 'sorry'" not in log:
             ok.add(name)
         return log
 
+    adapters = {}
+    if platform == "target":
+        critical = worker.parent / "critical-line"
+        adapters = json.loads((critical / "provider-adapters.json").read_bytes())
+        apply_adapter = runpy.run_path(str(critical / "provider_adapters.py"))["adapted_source"]
+        ledger["target_proof_sources"] = {}
     for entry in manifest["order"]:
         name = entry["module"]
         raw = (provider / entry["path"]).read_bytes()
@@ -93,7 +103,13 @@ def main():
             ledger["modules"].append({"name": name, "blocked_by": blocked})
             save()
             continue
-        compile_source(name, provider / entry["path"], provider)
+        if name in adapters:
+            adapted_root = results / "adapted-provider"
+            adapted_file, row = apply_adapter(name, entry, raw, adapters[name], adapted_root)
+            ledger["target_proof_sources"][name] = row
+            compile_source(name, adapted_file, adapted_root)
+        else:
+            compile_source(name, provider / entry["path"], provider)
     if len(ok) != len(manifest["order"]):
         raise RuntimeError("source compatibility incomplete")
     source = worker / "PairFacts.lean"

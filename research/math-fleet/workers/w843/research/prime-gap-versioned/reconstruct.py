@@ -17,11 +17,21 @@ for member in source_map["files"]:
     name = member["member"]+".lean"
     raw = (source/name).read_bytes()
     assert len(raw)==member["input_bytes"] and sha256(raw).hexdigest()==member["input_sha256"]
+    source_text = raw.decode("utf-8")
+    lines = source_text.splitlines(keepends=True)
+    starts = [0]
+    for line in lines:
+        starts.append(starts[-1]+len(line))
+    previous = len(source_text)
     for point in member["sites"]:
-        edit = changes[point["module"]]
-        old,new = edit["old"].encode(),edit["new"].encode()
-        assert raw.count(old)==1 and raw[:raw.index(old)].count(b"\n")+1==point["line"]
-        raw = raw.replace(old,new)
+        edit = changes[point["module"]]["edits"][point["edit"]]
+        offset = starts[point["line"]-1]+point["column"]
+        end = offset+len(edit["old"])
+        if end > previous or source_text[offset:end] != edit["old"]:
+            raise ValueError("positional source mismatch in "+name)
+        source_text = source_text[:offset]+edit["new"]+source_text[end:]
+        previous = offset
+    raw = source_text.encode("utf-8")
     assert len(raw)==member["output_bytes"] and sha256(raw).hexdigest()==member["output_sha256"]
     if member["source_tree"]=="shorter":
         assert raw==(here/name).read_bytes()
