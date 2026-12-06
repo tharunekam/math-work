@@ -73,6 +73,8 @@ In fact there is an operator-norm statement for unrestricted extremizers. Let \(
  \limsup\mathbb E_F\lambda_-^3\le v-v_{\min}.                             \tag{5}
 \]
 
+The constant in (5) can be improved to \(L_0^2\) multiplying its right hand side. Apply the same eigenvector argument to the truncated table used in (1). Its entries belong to \([0,L]\), so \(\|\lambda_- b\|_\infty\le L\); use the test \(t=\lambda_- b/L\) to obtain a decrement \(\lambda_-^3/L^2\). The normalized Hilbert–Schmidt distance between the two centered tables tends to zero in mean because clipping changes bounded entries by \(o(1)\) in mean absolute value. It bounds their operator distance, so it also bounds the difference of the least eigenvalues. Restoring the actual entries costs \(o(1)\) under the bounded test weights. Now send \(L\downarrow L_0\).
+
 At \(v=v_{\min}\) this gives a constraint on triples of independent axis labels:
 \[
  \liminf\mathbb E_{F,i,j,k}V_{ij}V_{jk}V_{ki}\ \ge\ v_{\min}^3.

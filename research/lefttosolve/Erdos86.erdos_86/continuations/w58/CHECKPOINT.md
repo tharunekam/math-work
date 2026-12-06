@@ -721,3 +721,7 @@ The [marked vacancy descent](marked_vacancy_descent.md) chooses a coordinate sub
 ## 2026-12-06 13:19 UTC — verified pair-vacancy and three-cube inequalities
 
 All five modules passed the [pinned check](receipts/47639211821.json), with 17 approved declarations. Its 57 archived member hashes and the artifact transport digest were independently checked. These include the actual cube fiber price, both the three-cube defect and its averaging identity, and the opposite-pair residual. The [marked descent](marked_vacancy_descent.md) additionally bounds every shared spatial Fourier character by a directional triangle excess. The [finite source](../../../../math-fleet/workers/w58/no_two/MarkedVacancyTilt.lean) for the reweighting algebra awaits its own compilation.
+
+## 2026-12-06 13:24 UTC — sparse quadratic subfaces in half the dimension
+
+The [sharp restriction theorem](quadratic_subface_descent.md) gives an actual half-dimensional subcube with limiting density one half and vanishing vacancy in every near-half quadratic-row graph. For a retained dimension fraction θ above one half, vacancy is at most its initial value times (2θ−1)/θ². The paired quadratic graphs attain this entire curve under arbitrary assignments to the frozen bits. The [replay](quadratic_subface_descent.json) checks 416,907 actual squares and 19,500 sampling identities. This dimensional guarantee uses the quadratic hypothesis. The [finite MarkedVacancyTilt checker](receipts/20261206T1319Z-marked-vacancy-tilt-stage.json) is queued.
