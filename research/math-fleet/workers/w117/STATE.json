@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-06T11:19:28Z",
+  "timestamp": "2026-12-06T12:24:23Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -254,7 +254,7 @@
         }
       }
     },
-    "status_note": "V8 candidate union remains 680. New standalone unconditional initial-case proof extension committed (1258 lifted plus one propagation step), independently replayed twice; four final assumption supports reduced. No whole H4 proof or kernel verdict.",
+    "status_note": "V9 corrected candidate union 767, including 86 newly reconciled hosted archive certificates and one new exact original-only refutation (1846). An unshifted intermediate guard-index bug was discovered and corrected; 1069 is explicitly withdrawn. Ordinary kernel verification and original-planner renewal outstanding. No full H4 proof.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -489,7 +489,18 @@
       "reproducible_generator_commit": "b9654368fc7e8a3d07f38a3d1444952ed4a1eb44",
       "workflow_commit": "b82a9ef1fb508820a2a767d3d988143b90d391e7",
       "workflow_run": 47628791248,
-      "workflow_status": "queued; generator scans existing depth9/12 archives only, excludes exact V6 ids, groups remaining sources into six disjoint ordinary Lean shards; no solver or new claim"
+      "workflow_status": "Observed generation job 146016267065 success in 47628791248; 88 exact disjoint IDs outside V6 replayed, 13442 steps and 483908 hints, 29 modules persisted at a7588bed3366563c678bdb69d42ba89f13fd1123. Six prove jobs queued. Includes two already counted in V7; no ordinary Lean verdict yet.",
+      "full_archive_reconciliation": {
+        "source_commit": "a7588bed3366563c678bdb69d42ba89f13fd1123",
+        "manifest_blob": "26e8ec6fc8c2b1bc24ab4fa133d17bd0599acab9",
+        "new_relative_v6": 88,
+        "steps": 13442,
+        "hints": 483908,
+        "modules": 29,
+        "candidate_v6_plus_archive": 760,
+        "remaining": 1431,
+        "kernel_verdict": null
+      }
     },
     "historical_multipath_170": {
       "run": 47503304015,
@@ -552,6 +563,45 @@
       "all_rows_replayed_twice": true,
       "kernel_verdict": null,
       "scope": "Dependency-specific discharge of all six previously replayed initial case assumptions. New unconditional RUP tape independently replayed against the exact original CNF, with explicit hints and source blobs. All seven new standalone closures already belong to V8; no increase in candidate union. Full cross-tape computation hit execution timeout without a result or commit. Existing recovery and verification jobs remain queued at latest observed check."
+    },
+    "v9_exact_composition": {
+      "prior_v8": 680,
+      "new_from_hosted_archive_relative_v8": 86,
+      "exact_union_before_new_search": 766,
+      "source_pin": "a7588bed3366563c678bdb69d42ba89f13fd1123",
+      "corrected_union_audit": "c9469cde35b20718411cefd1a95a287707751152",
+      "guard_offset": "DIMACS variable = Lean Nat + 1, confirmed directly against original verify.py, HistoricalPart00 and ArchiveBeyond00 guard membership, five archive guards and all 2191 distinct signed sets.",
+      "invalid_initial_coverage": "Initial e5c68d99e4f009e7ecb8f336a9de5be59f55c809 and 66201db5648a825705e5c159c14a7ec1f3d7afc8 used unshifted variable indices, hence the apparent 1069 coverage is INVALID and withdrawn. Both reports explicitly superseded in ca17a2c2fd6703fa42601209c69c0576ad8c92ca and 19dec24a3a717d8b21ca2a851e1ef68e930fdc10. Their 303 RUP clauses are independently checked original-formula helper clauses only, not historical exclusions. Corrected propagation tested all 1425 residual and added none.",
+      "new_failed_literal_proof": "cb7e6a525e31f8d8e13acc028740237f14b5207a",
+      "probed_guards": 240,
+      "probes": 1440,
+      "partial_rows": 30,
+      "complete_new_ids": [
+        1846
+      ],
+      "exact_original_only_certificate": {
+        "source": "0e38ae332a8d2250b13a6a5b3521591a298d0a9d",
+        "source_blob": "3121c9308122e2fd5f3ca28062e79082946285dd",
+        "receipt": "4d1881ce88d04ea6e2fbf4749648611bf49130ae",
+        "steps": 5,
+        "hints": 410,
+        "base_origins": 229,
+        "original_and_sparse_replay": true,
+        "conditional_dependencies": [],
+        "kernel_workflow_commit": "144936c47af7174b3558ddb12719392651593ef4",
+        "kernel_runs": [
+          {
+            "id": 47650039118,
+            "status": "queued",
+            "conclusion": null,
+            "name": "W117 verify exact historical terminal 1846"
+          }
+        ],
+        "kernel_verdict": null
+      },
+      "candidate_union": 767,
+      "remaining": 1424,
+      "scope": "Numerical union only, 87 more distinct exact candidates relative to V8; not global inventory and not accepted combined Lean proof."
     }
   },
   "last_verified_canonical_reduction": {
