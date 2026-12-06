@@ -5,6 +5,7 @@ import json
 import os
 import pathlib
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -136,6 +137,61 @@ def accepted_targets(url, specification, record):
     return accepted
 
 
+def permit_pool_replacement(specification):
+    url, run = read_run(specification)
+
+    def get_job():
+        response = read_json(url + "/jobs?filter=latest&per_page=100")
+        assert response["total_count"] == 1 and len(response["jobs"]) == 1
+        job = response["jobs"][0]
+        assert job["id"] == specification["job_id"] and job["run_id"] == specification["run_id"]
+        return job
+
+    assert run["id"] == specification["run_id"] and run["run_attempt"] == 1
+    assert run["repository"]["full_name"] == package["repository"]
+    assert all(same_closure(path, specification) for path in specification["targets"])
+    job = get_job()
+    record = {
+        "run": run["id"], "job": job["id"], "head": run["head_sha"],
+        "initial_status": run["status"], "initial_conclusion": run["conclusion"],
+        "cancel_requested": False, "proceed": False,
+    }
+    if run["status"] == "completed" and run["conclusion"] == "cancelled":
+        record["proceed"] = True
+    elif run["status"] == "queued" and job["status"] == "queued" and not job.get("runner_name"):
+        _, run = read_run(specification)
+        job = get_job()
+        if run["status"] == "queued" and job["status"] == "queued" and not job.get("runner_name"):
+            try:
+                request = urllib.request.Request(url + "/cancel", data=b"", headers=headers, method="POST")
+                with opener.open(request, timeout=30) as response:
+                    assert response.status == 202
+                record["cancel_requested"] = True
+            except urllib.error.HTTPError as error:
+                if error.code != 409:
+                    raise
+            for _ in range(30):
+                _, run = read_run(specification)
+                if run["status"] == "completed":
+                    record["proceed"] = run["conclusion"] == "cancelled"
+                    break
+                if not record["cancel_requested"]:
+                    break
+                time.sleep(1)
+    record["final_status"] = run["status"]
+    record["final_conclusion"] = run["conclusion"]
+    (results / "pool-guard.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(record), flush=True)
+    return record["proceed"]
+
+
+current_pool = package.get("pool_predecessor")
+if current_pool is not None and not permit_pool_replacement(current_pool):
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+        output.write("replay=false\n")
+    sys.exit(0)
+
+
 snapshots = []
 for specification in package["superseded_runs"]:
     url, run = read_run(specification)
@@ -197,7 +253,7 @@ finally:
     }
     (results / "superseded-checks.json").write_text(json.dumps(report, indent=2) + "\n")
 selected = [path for path in targets if path not in accepted and path not in held]
-(results / "selected-targets.txt").write_text("".join(path + "\n" for path in selected))
+(results / "selected-targets.txt").write_bytes("".join(path + "\n" for path in selected).encode("utf-8"))
 (results / "registered-proof-tree.json").write_bytes(manifest_bytes)
 print(json.dumps({"selected_targets": selected}), flush=True)
 with open(os.environ["GITHUB_OUTPUT"], "a") as output:

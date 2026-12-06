@@ -20,6 +20,7 @@ paths = [
     "reductions/arxiv-2609.07551.R1.lean",
     "reductions/arxiv-2609.07551.R1.H1.R1.lean",
     "proofs/arxiv-2609.07551.R1.H3.lean",
+    "reductions/arxiv-2609.07551.R1.H2.R1.lean",
 ]
 handle = "tharunekam"
 base = "https://lefttosolve.com/api/queue?"
@@ -72,12 +73,24 @@ def priority(response, path):
     return {"state": "filed", "first": first[path]} if path in first else {"state": "clear"}
 
 
+def open_pr(response, path):
+    value = viewed_json(response)
+    if not isinstance(value, dict) or not isinstance(value.get("earliest"), dict):
+        return {"state": "unreadable"}
+    entries = value["earliest"]
+    key = path.split("/", 1)[1].removesuffix(".lean")
+    earlier = entries.get(path, entries.get(key))
+    return {"state": "clear"} if earlier is None else {"state": "filed", "first": earlier}
+
+
 for path in paths:
     data = (root / pathlib.PurePosixPath(path).name).read_bytes()
     assert hashlib.sha256(data).hexdigest() == registered[path]["sha256"]
 responses = run_batch([
     ("all", base + urllib.parse.urlencode(query)),
     ("own", base + urllib.parse.urlencode({**query, "by": handle})),
+    ("open-pr-all", "https://lefttosolve.com/api/pending?" + urllib.parse.urlencode(query)),
+    ("open-pr-others", "https://lefttosolve.com/api/pending?" + urllib.parse.urlencode({**query, "by": handle})),
     ("original-receipt", "https://www.lefttosolve.com/r/44532"),
     ("canonical-head", "https://api.github.com/repos/" + repo + "/git/ref/heads/main"),
 ])
@@ -97,6 +110,8 @@ for i, path in enumerate(paths):
     rows[path] = {
         "local_sha256": source["sha256"], "bytes": source["utf8_bytes"], "parent": source["parent"],
         "signed_all": priority(responses["all"], path), "signed_own": priority(responses["own"], path),
+        "open_pull_requests": open_pr(responses["open-pr-all"], path),
+        "other_open_pull_requests": open_pr(responses["open-pr-others"], path),
         "canonical": "absent" if status == 404 else "present" if status == 200 else "unreadable",
         "canonical_sha256": record.get("sha256") if status == 200 else None,
     }
