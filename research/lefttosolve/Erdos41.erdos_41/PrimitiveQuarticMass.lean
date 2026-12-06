@@ -44,7 +44,7 @@ private theorem pays (sites : List Nat) (x : Nat) (c : Int) (hc : 0≤c) :
   | nil => simp [total]
   | cons y ys ih =>
     rcases ih with ⟨one,zero⟩
-    by_cases eq : x=y
+    rcases Decidable.em (x=y) with eq|eq
     · simp only [total,if_pos eq]
       constructor
       · intro _
@@ -59,9 +59,15 @@ private theorem count_mass {α : Type} (rows : List α) (coord : α → Nat) (x 
   induction rows with
   | nil => simp [total]
   | cons r rs ih =>
-    by_cases eq : coord r=x
+    rcases Decidable.em (coord r=x) with eq|eq
     · simp [total,List.filter_cons,eq,ih,Int.add_mul,Int.mul_add,Int.add_comm]
     · simp [total,List.filter_cons,eq,ih]
+
+private theorem total_double (w : Nat → Int) (sites : List Nat) :
+    total (fun x => 2*w x) sites=2*total w sites := by
+  induction sites with
+  | nil => simp [total]
+  | cons x xs ih => simp only [total,ih]; omega
 
 /-- Bound a finite weighted marginal by the maximum multiplicity two. Site
 lists may contain duplicates, and the bound is for arbitrary nonnegative
@@ -78,8 +84,9 @@ theorem marginal {α : Type} (rows : List α) (sites : List Nat)
     have step := (pays sites (coord r) (w (coord r)) (nonneg _)).1 (inside r hr)
     have same : (fun x => if coord r=x then w (coord r) else 0) = f r := by
       funext x
-      by_cases eq : coord r=x <;> simp [f,eq]
-    rwa [same] at step
+      rcases Decidable.em (coord r=x) with eq|eq <;> simp [f,eq]
+    rw [same] at step
+    exact step
   rw [total_flip] at low
   have upper : total (fun x => total (fun r => f r x) rows) sites ≤
       total (fun x => 2*w x) sites := by
@@ -91,11 +98,7 @@ theorem marginal {α : Type} (rows : List α) (sites : List Nat)
       have := degree x hx
       omega
     exact Int.mul_le_mul_of_nonneg_right h (nonneg x)
-  have scale : total (fun x => 2*w x) sites=2*total w sites := by
-    induction sites with
-    | nil => simp [total]
-    | cons x xs ih => simp only [total,ih]; omega
-  rw [scale] at upper
+  rw [total_double] at upper
   exact Int.le_trans low upper
 
 private theorem fourth_nonnegative (x : Int) : 0≤x^4 := by

@@ -23,7 +23,7 @@ def canonical (r : Completion) : CubicWindowPacking.Row :=
 private theorem canonical_valid (P : Nat → Prop) (r : Completion) (ok : Admissible P r) :
     PairWindowBudget.Valid P (canonical r) := by
   obtain ⟨hb,hc,he,hbc,hbe⟩ := ok
-  by_cases h : r.left≤r.right
+  rcases Decidable.em (r.left≤r.right) with h|h
   · simpa [canonical,h,PairWindowBudget.Valid] using
       (show P r.left ∧ P r.right ∧ P r.partner ∧ r.left≤r.right ∧
         r.partner≠r.left ∧ r.partner≠r.right from ⟨hc,he,hb,h,hbc,hbe⟩)
@@ -34,7 +34,7 @@ private theorem canonical_valid (P : Nat → Prop) (r : Completion) (ok : Admiss
 
 private theorem canonical_value (r : Completion) :
     (canonical r).signedValue=(r.left:Int)+r.right-r.partner := by
-  by_cases h : r.left≤r.right <;>
+  rcases Decidable.em (r.left≤r.right) with h|h <;>
     simp [canonical,h,CubicWindowPacking.Row.signedValue,Int.add_comm]
 
 private theorem recover (r s : Completion) (same : canonical r=canonical s)
@@ -43,7 +43,7 @@ private theorem recover (r s : Completion) (same : canonical r=canonical s)
   | mk b c e =>
     cases s with
     | mk b' c' e' =>
-      by_cases h : c≤e <;> by_cases h' : c'≤e' <;>
+      rcases Decidable.em (c≤e) with h|h <;> rcases Decidable.em (c'≤e') with h'|h' <;>
         simp_all [side,canonical,h,h']
 
 /-- There are at most two ordered completions of a primitive signed quadruple
@@ -68,7 +68,10 @@ theorem two_completions (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
   have cover : rows.map side ⊆ [false,true] := by
     intro b _
     cases b <;> simp
-  simpa only [List.length_map] using codes.length_le_of_subset cover
+  have result := codes.length_le_of_subset cover
+  have two : [false,true].length=2 := by decide
+  rw [List.length_map,two] at result
+  exact result
 
 end Erdos41.PrimitiveQuadDegree
 #print axioms Erdos41.PrimitiveQuadDegree.two_completions
