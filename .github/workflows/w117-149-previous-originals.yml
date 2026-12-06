@@ -1,0 +1,51 @@
+name: W117 source-check 149 distinct remaining W02 historical cases
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-149-previous-originals.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 280
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 65433c23b6ac683ec74b2a148263991260707269
+          path: input
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/allocations.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/ranked_original.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/verify_source.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/edge_order.cjs
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/plans.cjs
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/verify_ordinal.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/broad_driver.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/collect.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted_original.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0e7a7e9533adba39912e029481cc1165fa9cf616
+          path: historical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json
+      - name: Replay every complete certificate against all original signed clauses
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 "$PWD/input/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted_original.py" "$PWD/historical/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/regional-first-four/canonical-roster.json" "$PWD/evidence" "$LANE" 8
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-149-original-historical-${{ matrix.lane }}
+          path: evidence/checked/
+          if-no-files-found: warn
