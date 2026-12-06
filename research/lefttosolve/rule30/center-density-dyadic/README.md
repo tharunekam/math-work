@@ -1,10 +1,10 @@
 # Two reductions of Rule 30 center discrepancy
 
-Let $c$t$$ be the center bit at time $t$ in the single-black-seed Rule 30 orbit and let $S(N)$ count black bits minus white bits for $t<N$. The registered hypothesis `OMA.R_Rule30_centerColumn_frequency_half_R1.H2` asks for $|S(N)|=o(N)$.
+Let $c(t)$ be the center bit at time $t$ in the single-black-seed Rule 30 orbit and let $S(N)$ count black bits minus white bits for $t<N$. The registered hypothesis `OMA.R_Rule30_centerColumn_frequency_half_R1.H2` asks for $|S(N)|=o(N)$.
 
 `Rule30DyadicAnd.registered_H2_iff` proves that this exact hypothesis is equivalent to uniform signed cancellation in the recursively defined adjacent-black-pair blocks. In a block at scale $2^k$, each original center sign flips exactly when its recursively computed nonlinear correction is true. For every positive precision parameter $q$, the equivalent condition requires all sufficiently large scales to satisfy $q|A_k(r)|≤2^k$ simultaneously for every prefix length $r≤2^k$.
 
-`Rule30Cube.registered_H2_of_degree_control` gives a second sufficient condition. For any bit sequence $f$, let (d_k$t$) count how many of the lowest $k$ binary-digit flips of $t$ change (f$t$). Cancellation on complete pairs proves the following bound for every $D≥0$.
+`Rule30Cube.registered_H2_of_degree_control` gives a second sufficient condition. For any bit sequence $f$, let $d_k(t)$ count how many of the lowest $k$ binary-digit flips of $t$ change $f(t)$. Cancellation on complete pairs proves the following bound for every $D≥0$.
 
 $$D\,|S_f(N)|\ \le\ \sum_{t<N}|D-d_k$t$|+2^k-1.$$
 
