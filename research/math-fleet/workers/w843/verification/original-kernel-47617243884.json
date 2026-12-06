@@ -1,0 +1,29 @@
+{
+  "source_commit": "2ae4d62833e47e3ab0afabe7690e9954f038d390",
+  "run": 47617243884,
+  "job": 145980074517,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47617243884",
+  "conclusion": "success",
+  "completed": "2026-12-06T09:05:54Z",
+  "lean": null,
+  "commands": [
+    "python3 -I \"$src/assemble-transport.py\" \"$data/manifest.json\" \"$data/alignment.json\" results/expanded.json > results/digest.txt",
+    "node \"$src/replay-pair.mjs\" results/expanded.json \"$data/witness$CUTOFF.json\" > results/bigint.json",
+    "python3 -I \"$src/replay-pair.py\" results/expanded.json \"$data/witness$CUTOFF.json\" > results/integers.json"
+  ],
+  "original_log_sha256": "f5d6eeb426755d1f5db41cb76b0af388b72a46e95e0553774c86955b7498b3f4",
+  "axioms": [],
+  "successful_modules": [],
+  "stdout": [
+    "print(\"COMPLETE_INTEGER_REPLAY\", a[\"Y\"], a[\"proof\"])",
+    "COMPLETE_INTEGER_REPLAY 353 {'splits': 3478, 'leaves': 55415, 'arms': 58878, 'total_mass': 35770404, 'least_margin': 1, 'max_weight': 1508, 'deepest_split': 10}"
+  ],
+  "archive": [
+    {
+      "id": 15979847214,
+      "digest": "sha256:e0251ae2dde2b19b3afbac10cc75321f90d6b4f65cb4ca72d759650b4f5cdc39",
+      "bytes": 1320,
+      "name": "w843-integer-127-2ae4d62833e47e3ab0afabe7690e9954f038d390"
+    }
+  ]
+}

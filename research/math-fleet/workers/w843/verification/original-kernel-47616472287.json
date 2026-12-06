@@ -1,0 +1,42 @@
+{
+  "source_commit": "8d0eb5d1175dba1e5f488ada626be8a464cebcbe",
+  "run": 47616472287,
+  "job": 145977632739,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47616472287",
+  "conclusion": "failure",
+  "completed": "2026-12-06T09:03:17Z",
+  "lean": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "commands": [
+    "node \"$src/replay-aligned.mjs\" \"$data/compact\" \"$data/alignment.json\" \"$report/expanded.json\"",
+    "node \"$src/replay-pair.mjs\" \"$report/expanded.json\" \"$data/witness$CUTOFF.json\" > \"$report/bigint.json\"",
+    "python3 -I \"$src/replay-pair.py\" \"$report/expanded.json\" \"$data/witness$CUTOFF.json\" > \"$report/integers.json\"",
+    "python3 -I \"$src/export.py\" \"$report/expanded.json\" \"$report/integers.json\" \"$baseline\"",
+    "python3 -I \"$src/export-aligned.py\" \"$baseline\" \"$data/compact\" \"$generated\"",
+    "python3 -I \"$src/export-aligned.py\" \"$baseline\" \"$data/compact\" \"$generated-repeat\"",
+    "python3 -I \"$src/aligned-contract.py\" \"$data/alignment.json\" \"$report/contract.json\"",
+    "lake env python3 -I \"$src/check.py\" \"$generated\" \"$RUNNER_TEMP/objects\" \"$report\" \"$report/contract.json\""
+  ],
+  "original_log_sha256": "ff9a00380f8d5379e7e6807fa260572b869b87911048d20a34b585c69101dd4f",
+  "axioms": [
+    "WeightedCover 0 'Fleet687.Weighted.leafOK_of_bucketOK' depends on axioms: [propext]",
+    "'Fleet687.Weighted.blockedFromPrimes_of_leaf' depends on axioms: [propext, Quot.sound]",
+    "'Fleet687.Weighted.blockedFromPrimes_of_all_residues' depends on axioms: [propext]",
+    "'Fleet687.Weighted.blocked_of_transport' depends on axioms: [sorryAx]"
+  ],
+  "successful_modules": [
+    "WeightedCover"
+  ],
+  "stdout": [
+    "/home/runner/work/_temp/exact109-aligned/Transport.lean:26:47: error: Application type mismatch: The argument",
+    "/home/runner/work/_temp/exact109-aligned/Transport.lean:26:9: error: Tactic `rcases` failed: `x✝ : ?m.3` is not an inductive datatype"
+  ],
+  "archive": [
+    {
+      "id": 15979702325,
+      "digest": "sha256:82b0343ed61904067eadd6d51d22f38c123aad64eeb3df9282d5d40f7c6acf00",
+      "bytes": 4400277,
+      "name": "exact-aligned-109-8d0eb5d1175dba1e5f488ada626be8a464cebcbe-1"
+    }
+  ],
+  "action": "This older job used of_decide_eq_true on the old TransportOK. The current explicitly computable Boolean relation and matching eliminator are on the worker and await fresh kernel checks."
+}
