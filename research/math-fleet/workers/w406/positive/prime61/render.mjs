@@ -22,8 +22,12 @@ function renderPrime61(input) {
     return inject(index + 1, 4, ["ha", "hb", "hc"][index]);
   }
   const lines = [
-    header.trimEnd().replace(/^(namespace OMA\.[^\n]+)$/m, "$1\n\nset_option maxRecDepth 32768\nset_option maxHeartbeats 10000000"),
+    header.trimEnd(),
     "",
+    "section",
+    "",
+    "set_option maxRecDepth 32768 in",
+    "set_option maxHeartbeats 10000000 in",
     `theorem main : H1 → H2 → H3 → ${parentNamespace}.H1 := by`,
     "    have fromFinset {α : Type} (s : Finset α) (p : α → Prop)",
     "        (h : ∀ x : s, p x) : ∀ x ∈ s, p x := fun x hx => h ⟨x, hx⟩",
@@ -126,7 +130,7 @@ function renderPrime61(input) {
     const proof = inject(index + 1, 4, "h");
     lines.push(`      · exact liftStep ${family} (fun _ _ _ _ _ h => ${proof}) _ _ _ _ _ (${["sa", "sb", "sc"][index]} _ _ _ _ _ h)`);
   }
-  lines.push("", `end ${namespace}`, "");
+  lines.push("", "end", "", `end ${namespace}`, "");
   return lines.join("\n");
 }
 

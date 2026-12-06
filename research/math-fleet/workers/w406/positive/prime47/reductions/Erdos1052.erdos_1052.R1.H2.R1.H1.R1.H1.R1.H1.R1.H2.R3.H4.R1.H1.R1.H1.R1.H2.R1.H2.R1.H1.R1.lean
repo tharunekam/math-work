@@ -12,9 +12,6 @@ their levels, scales, factor sets and full witness formulas.
 open Finset
 namespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1
 
-set_option maxRecDepth 32768
-set_option maxHeartbeats 10000000
-
 /-- The exact level-44 witness at 61. -/
 def H1 : Prop :=
   let v (k j : ℕ) (U : Finset ℕ) := 2^k*3^j*(∏f∈U,f)-1
@@ -99,6 +96,10 @@ def H4 : Prop :=
    1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →
    W l y (c-j.val) (D*2^k.val) (insert y (X \ U))
 
+section
+
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 10000000 in
 theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1.H1 := by
     have fromFinset {α : Type} (s : Finset α) (p : α → Prop)
         (h : ∀ x : s, p x) : ∀ x ∈ s, p x := fun x hx => h ⟨x, hx⟩
@@ -209,5 +210,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H
       · exact liftStep B (fun _ _ _ _ _ h => Or.inr (Or.inr (Or.inl h))) _ _ _ _ _ (sb _ _ _ _ _ h)
       · exact liftStep C (fun _ _ _ _ _ h => Or.inr (Or.inr (Or.inr (Or.inl h)))) _ _ _ _ _ (sc _ _ _ _ _ h)
       · exact liftStep E (fun _ _ _ _ _ h => Or.inr (Or.inr (Or.inr (Or.inr h)))) _ _ _ _ _ (se _ _ _ _ _ h)
+
+end
 
 end OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1_H2_R1_H1_R1
