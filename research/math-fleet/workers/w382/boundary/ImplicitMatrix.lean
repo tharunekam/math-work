@@ -97,6 +97,30 @@ def possible (score : Nat → Nat → Nat → Nat) (internal : Nat → List (For
           possible score internal e rows n next (ForwardCapped.propagate next (internal n) banned) need
             (cuts next candidates (rows n))))
 
+theorem no_split {score : Nat → Nat → Nat → Nat} {internal : Nat → List (ForwardCapped.Rule 45)}
+    {e : Encoding} {rows : Nat → List (Cut e)} {n prior banned k candidates : Nat}
+    (off : possible score internal e rows n prior banned (k+1) candidates = false)
+    (on : possible score internal e rows n (prior ||| 2^n)
+      (ForwardCapped.propagate (prior ||| 2^n) (internal n) banned) k
+      (cuts (prior ||| 2^n) candidates (rows n)) = false) :
+    possible score internal e rows (n+1) prior banned (k+1) candidates = false := by
+  simp only [possible,off,on,Bool.and_false,Bool.or_false]
+
+theorem no_blocked {score : Nat → Nat → Nat → Nat} {internal : Nat → List (ForwardCapped.Rule 45)}
+    {e : Encoding} {rows : Nat → List (Cut e)} {n prior banned k candidates : Nat}
+    (blocked : banned.testBit n = true)
+    (off : possible score internal e rows n prior banned (k+1) candidates = false) :
+    possible score internal e rows (n+1) prior banned (k+1) candidates = false := by
+  simp [possible,off,blocked]
+
+theorem right_population (s : Nat → Bool) : count s 45 45 = count (mask s 45 45).testBit 0 45 := by
+  calc
+    count s 45 45 = count (fun i => s (45+i)) 0 45 := by simp only [count_translate,Nat.add_zero]
+    _ = count (mask s 45 45).testBit 0 45 := by
+      apply GroupedMask.count_agree
+      intro i _ hi
+      exact (mask_testBit s 45 45 i (by omega)).symm
+
 theorem possible_of_selection {s : Nat → Bool} (free : Free s 90)
     (score : Nat → Nat → Nat → Nat) (valid : ValidScore 45 score)
     (internal : Nat → List (ForwardCapped.Rule 45)) (e : Encoding) (rows : Nat → List (Cut e))
