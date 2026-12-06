@@ -18,7 +18,7 @@ def Holds (f : Nat → Bool) (c : Clause) : Prop :=
 private theorem rows_iff (f : Nat → Bool) :
     counterexampleCNF.eval f = true ↔ ∀ c ∈ Rows, Holds f c := by
   change Rows.toArray.all (fun c => c.any (fun l => f l.1 == l.2)) = true ↔ _
-  simp [Holds, Array.all_eq_true, List.any_eq_true]
+  simp [Holds, List.any_eq_true]
 
 def AP (f : Nat → Bool) (n m : Nat) (pol : Bool) : Prop :=
   ∀ a d, 0 < d → a + m*d < n → ∃ t, t ≤ m ∧ f (a+t*d) = pol
