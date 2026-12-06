@@ -124,6 +124,40 @@ for(let i=0;i<=4;i++)for(let j=0;j<=4;j++)for(let k=0;k<=4;k++) {
     "sharp all-count full-translation defect");
   if(legal)profileCount++;
 }
+
+// Compare every rowwise parity sketch with its optimal predictor.
+const subspaces=[[0],[0,1],[0,2],[0,3],[0,1,2,3]];
+const sketch=[];
+let spectralTailTests=0,approxPairTests=0,approxGraphs=0;
+for(let mask=0;mask<16;mask++) {
+  const f=Array.from({length:N},(_,x)=>(mask>>x)&1);
+  const spectrum=transform(f.map(b=>2*b-1));
+  sketch[mask]=subspaces.map(K=>{
+    const h=f.map((_,x)=>K.reduce((s,k)=>s+f[x^k],0));
+    const majorityMiss=h.reduce((s,a)=>s+Math.min(a,K.length-a),0);
+    const W=[0,1,2,3].filter(s=>K.every(k=>sign(s,k)===1));
+    const tail=spectrum.reduce((s,w,t)=>s+(W.includes(t)?0:w*w),0);
+    check(tail*K.length>=2*N*majorityMiss,"twice sketch error <= signed Walsh tail");
+    spectralTailTests++;
+    return {K,majorityMiss};
+  });
+}
+for(let mask=0;mask<4096;mask++){
+  const f=[0,1,2].map(i=>row(mask,i));
+  const ff=f.map(a=>a.reduce((s,b,x)=>s+(b<<x),0));
+  const pairs=[[0,1],[0,2],[1,2]].map(([i,j])=>{
+    const d=index.get((1<<i)^(1<<j));
+    return {i,j,g:f[i].map((w,x)=>w*f[i][x^d]),h:f[j].map((w,x)=>w*f[j][x^d])};
+  });
+  if(pairs.some(({g,h})=>g.some((b,x)=>b&&h[x]))) continue;
+  approxGraphs++;
+  for(const {i,j,g,h} of pairs)for(const a of sketch[ff[i]])for(const b of sketch[ff[j]]){
+    let e=0;
+    for(const u of a.K)for(const v of b.K)for(let x=0;x<N;x++)e+=g[x^u]*h[x^v];
+    check(e<=4*(a.majorityMiss*b.K.length+b.majorityMiss*a.K.length),"individual-pair sketch edit bound");
+    approxPairTests++;
+  }
+}
 console.log(JSON.stringify({dimension:3,immuneGraphs:immune,realizableProfiles:profileCount,sharpMinima:minDefect.size,graphs:4096,laws:laws.length,products,commonProducts,
   nonuniformLawTests,compatibleCorePairs:entered,frechetBounds:lower,fullLawTests:fullLaws,
-  positiveDefects:rectangleDifference,literalIndependentChoices:exactSupportChoices},null,2));
+  positiveDefects:rectangleDifference,literalIndependentChoices:exactSupportChoices,spectralTailTests,approxPairTests,approxGraphs},null,2));
