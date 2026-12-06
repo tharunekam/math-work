@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 
-export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squareOnly = true, completeMonotone = false) {
+export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squareOnly = true, completeMonotone = false, contractZeroEdges = false) {
   const outerWidth = board.side ?? board.w;
   const outerHeight = board.side ?? board.h;
   const originalIsSquare = outerWidth === outerHeight;
@@ -143,7 +143,7 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
 
   function geometry(potential, conductance, requireSquare = squareOnly, applyLabelBound = true, requireDistinctLabels = true) {
     const signedHeights = edges.map(e => sub(potential[e.v], potential[e.u]));
-    if (signedHeights.some(h => h[0] === 0n)) return { reason: "zero edge" };
+    if (!contractZeroEdges && signedHeights.some(h => h[0] === 0n)) return { reason: "zero edge" };
     const signedWidths = signedHeights.map((height, i) =>
       scale(div(height, fraction(2)), conductance[i]));
     const dualPotential = Array(dualVertices.length).fill(null);
@@ -187,7 +187,7 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
         minimum(potential[edge.u], potential[edge.v]),
         width, height
       ];
-    });
+    }).filter(row => row[0][0] !== 0n);
     let commonDenominator = outerWidth[1];
     for (const row of rationalTiles) for (const [, denominator] of row) {
       commonDenominator = commonDenominator / gcd(commonDenominator, denominator) * denominator;
@@ -202,7 +202,7 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
     integerTiles = integerTiles.map(row => row.map(n => n / commonFactor));
     if (applyLabelBound && integerTiles.some(row => row[0] > BigInt(maxLabel))) return { reason: "label cutoff" };
     const labels = new Set(integerTiles.map(row => row[0].toString()));
-    if (requireDistinctLabels && labels.size !== edges.length) return { reason: "repeated labels" };
+    if (requireDistinctLabels && labels.size !== integerTiles.length) return { reason: "repeated labels" };
     let area = 0n;
     for (let i = 0; i < integerTiles.length; i++) {
       const [k, x, y, w, h] = integerTiles[i];
@@ -220,8 +220,9 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
       return Number(n);
     }));
     const mask = integerTiles.reduce((m, row) => m | (1n << (row[0] - 1n)), 0n).toString(16);
-    return requireSquare ? { side: Number(side), mask, tiles }
-      : { w: Number(normalizedWidth), h: Number(side), mask, tiles };
+    const contractedEdges = signedHeights.flatMap((h, i) => h[0] === 0n ? [i] : []);
+    return requireSquare ? { side: Number(side), mask, tiles, contractedEdges }
+      : { w: Number(normalizedWidth), h: Number(side), mask, tiles, contractedEdges };
   }
 
   const originalPotential = vertices.map(v => fraction(v.y));
@@ -418,5 +419,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [file, maxLabel, maxFlips, mode] = process.argv.slice(2);
   const data = JSON.parse(fs.readFileSync(file, "utf8"));
   const boards = data.seeds ?? data.result?.boards ?? data;
-  console.log(JSON.stringify(boards.map(board => orientationNeighbours(board, Number(maxLabel ?? 126), Number(maxFlips ?? 2), mode !== 'rectangles', mode === 'monotone'))));
+  console.log(JSON.stringify(boards.map(board => orientationNeighbours(board, Number(maxLabel ?? 126), Number(maxFlips ?? 2), mode !== 'rectangles', mode?.startsWith('monotone'), mode === 'monotone-contract'))));
 }
