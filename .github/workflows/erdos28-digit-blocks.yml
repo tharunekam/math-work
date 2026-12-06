@@ -1,0 +1,43 @@
+name: Erdős 28 digit-block lemmas
+on:
+  push:
+    branches: [research/math-fleet/w9061566]
+    paths:
+      - 'research/math-fleet/workers/w9061566/lean/*.lean'
+      - '.github/workflows/erdos28-digit-blocks.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.33.1
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Kernel-check every digit-block helper
+        run: |
+          set -euo pipefail
+          tool="$HOME/.elan/bin/lean"
+          pin=+leanprover/lean4:v4.33.1
+          mkdir -p receipt
+          {
+            git rev-parse HEAD
+            "$tool" "$pin" --version
+            for src in research/math-fleet/workers/w9061566/lean/*.lean; do
+              sha256sum "$src"
+              echo "lean $pin -DwarningAsError=true $src"
+              "$tool" "$pin" -DwarningAsError=true "$src" || exit "$?"
+            done
+          } 2>&1 | tee receipt/kernel.log
+      - name: Save the kernel transcript
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos28-digit-blocks
+          path: receipt/kernel.log
