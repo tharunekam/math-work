@@ -26,8 +26,8 @@ theorem switch_word (a : Nat → Bool) (k : Nat) (pre : 1≤k)
   have pick : a ((18*k-5+i)/18)=choice (a (k-1)) (13+i) := by
     unfold choice
     by_cases before : 13+i<18
-    · rw [if_pos before,show (18*k-5+i)/18=k-1 by omega]
-    · rw [if_neg before]
+    · rw [ite_eq_left before,show (18*k-5+i)/18=k-1 by omega]
+    · rw [ite_eq_right before]
       by_cases middle : 13+i<36
       · rw [decide_eq_true middle,show (18*k-5+i)/18=k by omega,on]
       · rw [decide_eq_false middle,show (18*k-5+i)/18=k+1 by omega,off]
@@ -54,7 +54,7 @@ theorem constant_tail (R a : Nat → Bool) (S : Nat) (fits : Fits R a S) :
     obtain ⟨d,rfl⟩ := Nat.exists_eq_add_of_le large
     induction d with
     | zero => exact start
-    | succ d ih => exact no_switch R a S (k+d) fits (by omega) ih
+    | succ d ih => exact no_switch R a S (k+d) fits (by omega) (ih (by omega))
   · refine ⟨1,false,fun j positive => ?_⟩
     cases value : a j with
     | false => rfl
