@@ -1,7 +1,7 @@
 /** Recover exact, non-overlapping boundary chains close to an integral seed.
  * Boundary order is taken from the seed separately on each of the four sides.
  * The result contains explicit placements covering every boundary unit. */
-function outerPerimeters(seed,side,near,cornerChoices=2,chainCap=6,keepCap=32,minimumCornerLabel=0,maxValid=Infinity,{edgeFilter=null,frameFilter=null}={}) {
+function outerPerimeters(seed,side,near,cornerChoices=2,chainCap=6,keepCap=32,minimumCornerLabel=0,maxValid=Infinity,{edgeFilter=null,frameFilter=null,maxCombined=Infinity}={}) {
   const labels=seed.map(x=>x[0]),index=new Map(labels.map((k,i)=>[k,i]));
   const bits=labels.map((_,i)=>1n<<BigInt(i)),corners=[];
   const boxArea=(a,b)=>Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]))*
@@ -56,7 +56,7 @@ function outerPerimeters(seed,side,near,cornerChoices=2,chainCap=6,keepCap=32,mi
     if(edges.some(x=>!x.length))return;
     edges.sort((a,b)=>a.length-b.length);
     function go(i,mask,tiles,cost){
-      if(stats.valid>=maxValid)return;
+      if(stats.valid>=maxValid||stats.combined>=maxCombined)return;
       if(i<4){
         for(const e of edges[i])if(!(e.mask&mask)&&!tiles.some(p=>e.tiles.some(q=>boxArea(p,q))))go(i+1,mask|e.mask,[...tiles,...e.tiles],cost+e.cost);
         return;
@@ -75,7 +75,7 @@ function outerPerimeters(seed,side,near,cornerChoices=2,chainCap=6,keepCap=32,mi
     }
     go(0,base,ct,c.reduce((n,x)=>n+x.score,0));
   }
-  function assign(i,c,mask){if(stats.valid>=maxValid)return;if(i===4){combine(c);return;}
+  function assign(i,c,mask){if(stats.valid>=maxValid||stats.combined>=maxCombined)return;if(i===4){combine(c);return;}
     for(const o of corners[i]){const b=bits[index.get(o.k)];if(!(mask&b))assign(i+1,[...c,o],mask|b);}
   }
   assign(0,[],0n);
