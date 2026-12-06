@@ -10,6 +10,8 @@ open Finset
 namespace MathFleet.W406.Optimal383
 open MathFleet.W114
 
+set_option maxRecDepth 32768
+
 private abbrev X : Finset ℕ := {13,43,47,61,127,151,383}
 private abbrev D : ℕ := 70368744177664
 private abbrev s487 : State := ⟨487,0,562949953421312,{13,43,47,127,151,383,487}⟩
@@ -59,6 +61,7 @@ private theorem fromFinset {α : Type} (s : Finset α) (P : α→Prop)
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 10000000 in
+set_option synthInstance.maxSize 8192 in
 private theorem original_edges : Edges (fun b c d fs => (⟨b,c,d,fs⟩ : State)∈successors) 383 0 D X 1532 := by
   intro k j
   apply fromFinset
@@ -75,14 +78,14 @@ theorem all_four_iff {l : ℕ} :
     have cutoff := cutoff_minimal row
     have idx (k : ℕ) (bound : 2^k≤z+1) : k<(z+1).log2+1 :=
       Nat.lt_succ_of_le ((Nat.le_log2 (Nat.succ_ne_zero z)).2 bound)
-    have e487 := edges ⟨3,idx 3 (by omega)⟩ ⟨0,by decide⟩ {61}
-      (by decide) (by decide) (by decide) (show 487<z by omega) (by decide) (by decide)
-    have e751 := edges ⟨4,idx 4 (by omega)⟩ ⟨0,by decide⟩ {47}
-      (by decide) (by decide) (by decide) (show 751<z by omega) (by decide) (by decide)
-    have e1117 := edges ⟨1,idx 1 (by omega)⟩ ⟨0,by decide⟩ {13,43}
-      (by decide) (by decide) (by decide) (show 1117<z by omega) (by decide) (by decide)
-    have e1531 := edges ⟨2,idx 2 (by omega)⟩ ⟨0,by decide⟩ {383}
-      (by decide) (by decide) (by decide) cutoff (by decide) (by decide)
+    have e487 := edges ⟨3,idx 3 (by omega)⟩ ⟨0, by decide⟩ {61} (by decide) (by exact (show 1 ≤ (3 : ℕ) by decide +kernel))
+      (by exact (show (383 : ℕ) < 487 by decide +kernel)) (show 487<z by omega) (by exact (show Nat.Prime 487 by decide +kernel)) (by exact (show 487 ∉ ({23,137,547} : Finset ℕ) by decide +kernel))
+    have e751 := edges ⟨4,idx 4 (by omega)⟩ ⟨0, by decide⟩ {47} (by decide) (by exact (show 1 ≤ (4 : ℕ) by decide +kernel))
+      (by exact (show (383 : ℕ) < 751 by decide +kernel)) (show 751<z by omega) (by exact (show Nat.Prime 751 by decide +kernel)) (by exact (show 751 ∉ ({23,137,547} : Finset ℕ) by decide +kernel))
+    have e1117 := edges ⟨1,idx 1 (by omega)⟩ ⟨0, by decide⟩ {13,43} (by decide) (by exact (show 1 ≤ (1 : ℕ) by decide +kernel))
+      (by exact (show (383 : ℕ) < 1117 by decide +kernel)) (show 1117<z by omega) (by exact (show Nat.Prime 1117 by decide +kernel)) (by exact (show 1117 ∉ ({23,137,547} : Finset ℕ) by decide +kernel))
+    have e1531 := edges ⟨2,idx 2 (by omega)⟩ ⟨0, by decide⟩ {383} (by decide) (by exact (show 1 ≤ (2 : ℕ) by decide +kernel))
+      (by exact (show (383 : ℕ) < 1531 by decide +kernel)) cutoff (by exact (show Nat.Prime 1531 by decide +kernel)) (by exact (show 1531 ∉ ({23,137,547} : Finset ℕ) by decide +kernel))
     refine ⟨?_,?_,?_,?_⟩
     · change Derives l 487 0 562949953421312 s487.factors
       rw [show s487.factors = insert 487 (X \ {61}) by decide]

@@ -7,6 +7,8 @@ open Finset
 namespace MathFleet.W406.ForcedPath
 open MathFleet.W114
 
+set_option maxRecDepth 32768
+
 private abbrev X43 : Finset ℕ := {13,19,31,43}
 private abbrev X47 : Finset ℕ := {13,19,31,43,47}
 private abbrev X61 : Finset ℕ := {13,19,43,47,61}
@@ -61,14 +63,14 @@ theorem state43_forces47 {l : ℕ} (h : Derives (l+1) 43 2 16777216 X43) :
   have z47 : 47 < z := by
     by_contra! small
     let k : Fin ((H+1).log2+1) := ⟨4,indexBound 4 H (by omega)⟩
-    have p := prices k ⟨1,by decide⟩ ∅ (by decide) (by decide) small H47
-      (by decide) (Or.inl (by decide))
+    have p := prices k ⟨1, by decide⟩ ∅ (by decide) (by exact (show 1 ≤ (4 : ℕ) by decide +kernel))
+      small H47 (by exact (show Nat.Prime 47 by decide +kernel)) (Or.inl (by exact (show (1 : ℕ) ≠ 0 by decide)))
     have charge : (1:ℚ)/23 ≤ rate := by
       norm_num [candidate,k] at p ⊢ <;> exact p
     linarith only [tight,charge]
   let k : Fin ((z+1).log2+1) := ⟨4,indexBound 4 z (by omega)⟩
-  have next := edges k ⟨1,by decide⟩ ∅ (by decide) (by decide) (by decide)
-    z47 (by decide) (by decide)
+  have next := edges k ⟨1, by decide⟩ ∅ (by decide) (by exact (show 1 ≤ (4 : ℕ) by decide +kernel))
+      (by exact (show (43 : ℕ) < 47 by decide +kernel)) z47 (by exact (show Nat.Prime 47 by decide +kernel)) (by exact (show 47 ∉ ({23,137,547} : Finset ℕ) by decide +kernel))
   have same : insert 47 (X43 \ ∅) = X47 := by decide
   rw [← same]
   exact next
@@ -100,16 +102,16 @@ theorem state47_forces61 {l : ℕ} (h : Derives (l+1) 47 1 268435456 X47) :
     by_contra! small
     let k1 : Fin ((H+1).log2+1) := ⟨1,indexBound 1 H (by omega)⟩
     let k3 : Fin ((H+1).log2+1) := ⟨3,indexBound 3 H (by omega)⟩
-    have a := prices k1 ⟨0,by decide⟩ {31} (by decide) (by decide) small
-      (show 61≤H by omega) (by decide) (Or.inr ⟨31,by decide⟩)
-    have d := prices k3 ⟨0,by decide⟩ {13} (by decide) (by decide)
-      (show z≤103 by omega) H103 (by decide) (Or.inr ⟨13,by decide⟩)
+    have a := prices k1 ⟨0, by decide⟩ {31} (by decide) (by exact (show 1 ≤ (1 : ℕ) by decide +kernel))
+      small (show 61 ≤ H by omega) (by exact (show Nat.Prime 61 by decide +kernel)) (Or.inr ⟨31, by decide⟩)
+    have d := prices k3 ⟨0, by decide⟩ {13} (by decide) (by exact (show 1 ≤ (3 : ℕ) by decide +kernel))
+      (show z ≤ 103 by omega) H103 (by exact (show Nat.Prime 103 by decide +kernel)) (Or.inr ⟨13, by decide⟩)
     have p61 : (1:ℚ)/30 ≤ cost 31 := by norm_num [candidate,k1] at a ⊢ <;> exact a
     have p103 : (1:ℚ)/51 ≤ cost 13 := by norm_num [candidate,k3] at d ⊢ <;> exact d
     linarith only [tight,hr,floorNonneg,p61,p103]
   let k : Fin ((z+1).log2+1) := ⟨1,indexBound 1 z (by omega)⟩
-  have next := edges k ⟨0,by decide⟩ {31} (by decide) (by decide) (by decide)
-    z61 (by decide) (by decide)
+  have next := edges k ⟨0, by decide⟩ {31} (by decide) (by exact (show 1 ≤ (1 : ℕ) by decide +kernel))
+      (by exact (show (47 : ℕ) < 61 by decide +kernel)) z61 (by exact (show Nat.Prime 61 by decide +kernel)) (by exact (show 61 ∉ ({23,137,547} : Finset ℕ) by decide +kernel))
   have same : insert 61 (X47 \ {31}) = X61 := by decide
   rw [← same]
   exact next
@@ -135,25 +137,25 @@ theorem state61_forces_three {l : ℕ} (h : Derives (l+1) 61 1 536870912 X61) :
   have z127 : 127 < z := by
     rcases mers ⟨7,by omega⟩ with hz | hn | hx
     · exact hz
-    · exact False.elim (hn (by decide))
+    · exact False.elim (hn (by exact (show Nat.Prime 127 by decide +kernel)))
     · exact False.elim ((by decide : 127∉({23,137,547}:Finset ℕ)) hx)
   constructor
   · let k : Fin ((z+1).log2+1) := ⟨3,indexBound 3 z (by omega)⟩
-    have next := edges k ⟨0,by decide⟩ {13} (by decide) (by decide) (by decide)
-      (show 103<z by omega) (by decide) (by decide)
+    have next := edges k ⟨0, by decide⟩ {13} (by decide) (by exact (show 1 ≤ (3 : ℕ) by decide +kernel))
+      (by exact (show (61 : ℕ) < 103 by decide +kernel)) (show 103<z by omega) (by exact (show Nat.Prime 103 by decide +kernel)) (by exact (show 103 ∉ ({23,137,547} : Finset ℕ) by decide +kernel))
     have same : insert 103 (X61 \ {13}) = ({19,43,47,61,103}:Finset ℕ) := by decide
     rw [← same]
     exact next
   constructor
   · let k : Fin ((z+1).log2+1) := ⟨1,indexBound 1 z (by omega)⟩
-    have next := edges k ⟨1,by decide⟩ {19} (by decide) (by decide) (by decide)
-      (show 113<z by omega) (by decide) (by decide)
+    have next := edges k ⟨1, by decide⟩ {19} (by decide) (by exact (show 1 ≤ (1 : ℕ) by decide +kernel))
+      (by exact (show (61 : ℕ) < 113 by decide +kernel)) (show 113<z by omega) (by exact (show Nat.Prime 113 by decide +kernel)) (by exact (show 113 ∉ ({23,137,547} : Finset ℕ) by decide +kernel))
     have same : insert 113 (X61 \ {19}) = ({13,43,47,61,113}:Finset ℕ) := by decide
     rw [← same]
     exact next
   · let k : Fin ((z+1).log2+1) := ⟨7,indexBound 7 z (by omega)⟩
-    have next := edges k ⟨0,by decide⟩ ∅ (by decide) (by decide) (by decide)
-      z127 (by decide) (by decide)
+    have next := edges k ⟨0, by decide⟩ ∅ (by decide) (by exact (show 1 ≤ (7 : ℕ) by decide +kernel))
+      (by exact (show (61 : ℕ) < 127 by decide +kernel)) z127 (by exact (show Nat.Prime 127 by decide +kernel)) (by exact (show 127 ∉ ({23,137,547} : Finset ℕ) by decide +kernel))
     have same : insert 127 (X61 \ ∅) = ({13,19,43,47,61,127}:Finset ℕ) := by decide
     rw [← same]
     exact next
