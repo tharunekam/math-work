@@ -43,13 +43,20 @@ theorem prime_block_partition (x m : ℕ) (hx : 2 ≤ x) :
   | succ m ih =>
     have step : (range (m+1)).biUnion (scaleBlock x) =
         (range m).biUnion (scaleBlock x) ∪ scaleBlock x m := by
-      rw [range_succ, biUnion_insert, union_comm]
+      rw [Finset.range_add_one, biUnion_insert, union_comm]
     rw [step, ← union_assoc, ih]
     ext p
-    have mono := scale_mono (Nat.le_succ m)
+    have mono : blockScale m ≤ blockScale (m+1) := scale_mono (Nat.le_succ m)
     by_cases prime : p.Prime
     · simp only [mem_union, mem_filter, mem_primesLE, mem_scaleBlock, prime, and_true, true_and]
-      omega
+      constructor
+      · rintro (⟨cutoff, old⟩ | ⟨_, bound, cutoff⟩)
+        · exact ⟨cutoff, old.trans mono⟩
+        · exact ⟨cutoff, bound⟩
+      · rintro ⟨cutoff, bound⟩
+        rcases le_or_gt p (blockScale m) with old | above
+        · exact Or.inl ⟨cutoff, old⟩
+        · exact Or.inr ⟨above, bound, cutoff⟩
     · simp [mem_scaleBlock, mem_primesLE, prime]
 
 /-- No prime belongs to two different blocks. -/

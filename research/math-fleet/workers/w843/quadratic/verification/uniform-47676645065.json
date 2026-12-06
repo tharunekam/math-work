@@ -1,0 +1,76 @@
+{
+  "run": 47676645065,
+  "job": 146167874127,
+  "head": "1d4829068ead833d6dabb249e7d2d83a1d77d4ff",
+  "original_archive": [
+    {
+      "id": 16008231452,
+      "size": 1881865,
+      "digest": "sha256:6602778cf68e63d3bfda20f70b08bccb6dcf46266ad1f249bcedb753bfcd3639"
+    }
+  ],
+  "conclusion": "failure",
+  "accepted_modules": [
+    "QuadraticResidual",
+    "AffineCapacity",
+    "DyadicWheel",
+    "Bonferroni",
+    "IntersectionCounts",
+    "EulerBounds",
+    "Quasipolynomial",
+    "BlockProduct",
+    "BlockMoments",
+    "BlockShell",
+    "BlockSupport",
+    "BlockRounding",
+    "BlockEnvelope",
+    "BlockConvolution",
+    "BlockExtension",
+    "BlockFactorial",
+    "SieveDensity"
+  ],
+  "accepted_declarations": 59,
+  "remaining_root_errors": [
+    "BlockPartition",
+    "BlockState",
+    "BlockOrders"
+  ],
+  "corrections": [
+    {
+      "module": "BlockPartition",
+      "change": "Use the pinned range_add_one identity, and prove both prime-block membership implications directly."
+    },
+    {
+      "module": "BlockState",
+      "change": "Apply the product expansion on the singleton and invoke the two field tactics sequentially."
+    },
+    {
+      "module": "BlockOrders",
+      "change": "Use the proven exponential simplification and sequence field simplification and ring normalization."
+    },
+    {
+      "module": "BlockModulus",
+      "change": "Use the same pinned range_add_one identity at the next induction."
+    }
+  ],
+  "prior_repaired": [
+    "BlockMoments",
+    "BlockExtension",
+    "BlockFactorial"
+  ],
+  "mathlib_basis": [
+    {
+      "name": "Finset.range_add_one",
+      "source": "ef9326b0cd34eecf474bebc005fa2dfbbe3bccca"
+    },
+    {
+      "name": "Finset.biUnion_insert",
+      "source": "00913b1f297c024a7bacc610f11b8d24be260ded"
+    },
+    {
+      "name": "Finset.prod_one_add",
+      "source": "cdd6f7f559520a37ac4bb25734ca70c2a8bddf8c"
+    }
+  ],
+  "stock_status": "Research. The universal polynomial bound has not yet passed its complete original kernel audit."
+}

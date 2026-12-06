@@ -26,7 +26,7 @@ theorem triple_tilt {ι : Type*} (P : Finset ι) (v : ι → ℝ) (nonneg : ∀ 
     _ ≤ Real.exp (∑ i ∈ P, 3*v i) :=
       Real.prod_one_add_le_exp_sum P (fun i => mul_nonneg (by norm_num) (nonneg i))
     _ ≤ Real.exp 6 := Real.exp_le_exp.mpr (by rw [← Finset.mul_sum]; linarith)
-    _ = (Real.exp 1)^6 := by simpa using Real.exp_nat_mul 1 6
+    _ = (Real.exp 1)^6 := by simp
     _ ≤ (3 : ℝ)^6 := pow_le_pow_left₀ (Real.exp_nonneg _) Real.exp_one_lt_three.le 6
     _ = 729 := by norm_num
 
@@ -49,7 +49,10 @@ theorem smaller_block_budget (m : ℕ) (u l : ℕ → ℝ)
       _ ≤ (729/(177147*9^j))/(1/81) :=
         (div_le_div_of_nonneg_right cap up.le).trans
           (div_le_div_of_nonneg_left (by positivity) (by norm_num) (base j hj))
-      _ = _ := by rw [div_pow, one_pow]; field_simp [nine.ne'] <;> ring
+      _ = _ := by
+        rw [div_pow, one_pow]
+        field_simp [nine.ne']
+        ring
   have series (n : ℕ) :
       (∑ j ∈ range n, (1/9 : ℝ)^j) + (9/8)*(1/9 : ℝ)^n = 9/8 := by
     induction n with

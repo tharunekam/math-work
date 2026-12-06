@@ -76,14 +76,18 @@ theorem sieve_step_relative (C E u e lost : ℝ) (positive : 0 < u)
     C*u+(E*u-C*e) = (C*u)*(1-(lost+e/u)) := by
   have exactE : E = -C*lost := by linarith only [model]
   rw [exactE]
-  field_simp [positive.ne'] <;> ring
+  field_simp [positive.ne']
+  ring
 
 /-- Evaluation of the seed and of one squarefree sieve iteration. -/
 theorem sieve_seed_evaluation {ι : Type*} (p : ι) (v : ι → ℝ) :
     familySum (SieveState.seed p).core v = 1-v p ∧
     familySum (SieveState.seed p).extra v = 0 := by
   classical
-  simp [familySum, SieveState.seed, sub_eq_add_neg, add_comm]
+  constructor
+  · exact (Finset.prod_one_add (f := fun i => -v i) ({p} : Finset ι)).symm.trans
+      (by simp [sub_eq_add_neg])
+  · simp [familySum, SieveState.seed]
 
 theorem sieve_next_evaluation {ι : Type*} [DecidableEq ι] (s : SieveState ι)
     (Q : Finset ι) (k : ℕ) (v : ι → ℝ) (valid : s.Valid) (sep : Disjoint s.carrier Q) :

@@ -14,7 +14,7 @@ theorem accumulated_carrier {ι : Type*} [DecidableEq ι] (p : ι) (Q : ℕ → 
   | zero => simp [accumulated, SieveState.seed]
   | succ n ih =>
     change (accumulated p Q k n).carrier ∪ Q n = _
-    rw [ih, range_succ, biUnion_insert]
+    rw [ih, Finset.range_add_one, biUnion_insert]
     ac_rfl
 
 /-- Each support modulus is bounded by the product of the permitted single-block
