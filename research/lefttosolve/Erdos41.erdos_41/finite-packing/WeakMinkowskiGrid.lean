@@ -27,6 +27,7 @@ def Shape (u v s t : Nat) : Prop :=
   (s = 2*u ∧ u = v ∧ v = t) ∨
   (t = 2*u ∧ u = v ∧ v = s)
 
+set_option maxHeartbeats 2000000 in
 /-- Three pairs of disjoint permutation diagonals classify every weak three-by-three sumset. -/
 theorem gap_shape {A : Nat → Prop} (weak : Weak A) {o u v s t : Nat}
     (hu : 0 < u) (hv : 0 < v) (hs : 0 < s) (ht : 0 < t)
@@ -42,7 +43,14 @@ theorem gap_shape {A : Nat → Prop} (weak : Weak A) {o u v s t : Nat}
     have col := weak _ _ _ _ _ _ g00 g11 g22 g01 g12 g20 (by omega)
     omega
   unfold Shape
-  omega
+  rcases first with f | f <;> rcases second with g | g | g <;> rcases third with h | h | h <;>
+    first
+    | exact False.elim (by omega)
+    | exact Or.inl ⟨by omega, by omega, by omega⟩
+    | exact Or.inr (Or.inl ⟨by omega, by omega, by omega⟩)
+    | exact Or.inr (Or.inr (Or.inl ⟨by omega, by omega, by omega⟩))
+    | exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by omega, by omega, by omega⟩)))
+    | exact Or.inr (Or.inr (Or.inr (Or.inr ⟨by omega, by omega, by omega⟩)))
 
 /-- Five distinct shifts of a three-term pattern cannot lie in a weak row. -/
 theorem middle_blocked {A : Nat → Prop} (weak : Weak A) {x y z a b c : Nat}
