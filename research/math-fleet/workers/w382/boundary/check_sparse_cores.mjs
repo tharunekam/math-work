@@ -4,15 +4,21 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {exactCap23} from './raw_split.mjs';
 
-function makeCoreOracle(small, demand = 20) {
+function makeCoreOracle(small, demand = 20, layout = 'halves') {
   assert(Number.isInteger(demand) && demand >= 1 && demand <= 45);
+  assert(layout === 'halves' || layout === 'parity');
+  const variable = layout === 'halves' ? p => p < 45 : p => p % 2 === 1;
+  const variableIndex = layout === 'halves' ? p => p : p => (p-1)/2;
+  const fixedIndex = layout === 'halves' ? p => p-45 : p => p/2;
   const geometry = [];
-  for (let a=0; a<45; a++) for(let d=1; a+3*d<90; d++) {
+  for (let a=0; a<90; a++) for(let d=1; a+3*d<90; d++) {
     const points=[a,a+d,a+2*d,a+3*d];
-    const left=points.filter(p=>p<45), right=points.filter(p=>p>=45).reduce((m,p)=>m+2**(p-45),0);
+    const left=points.filter(variable).map(variableIndex);
+    if (left.length === 0) continue;
+    const right=points.filter(p=>!variable(p)).reduce((m,p)=>m+2**fixedIndex(p),0);
     const extras=left.slice(2).reduce((m,p)=>m+2**p,0);
     geometry.push({a,d,trigger:left[1]??-1, low:extras|0,high:Math.floor(extras/2**32),
-      ban: 2**a, rl:right|0,rh:Math.floor(right/2**32)});
+      ban: 2**left[0], rl:right|0,rh:Math.floor(right/2**32)});
   }
   const mask=Array.from({length:46},(_,n)=>(1n<<BigInt(n))-1n), cache=new Map();
   function capacity(word,n){
@@ -46,7 +52,14 @@ function makeCoreOracle(small, demand = 20) {
     }
     go(45,0,initial,demand);
     if(left!==null){
-      const full=BigInt(left)|(BigInt(core)<<45n);
+      let full=BigInt(left)|(BigInt(core)<<45n);
+      if (layout === 'parity') {
+        full=0n;
+        for(let j=0;j<45;j++) {
+          if(Math.floor(core/2**j)%2) full |= 1n<<BigInt(2*j);
+          if(Math.floor(left/2**j)%2) full |= 1n<<BigInt(2*j+1);
+        }
+      }
       if(BigInt(left).toString(2).replaceAll('0','').length!==demand)throw Error('population');
       for(let d=1n;3n*d<90n;d++)if(full&(full>>d)&(full>>(2n*d))&(full>>(3n*d)))throw Error('invalid survivor');
     }
