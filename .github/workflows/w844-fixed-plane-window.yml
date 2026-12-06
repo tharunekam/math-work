@@ -1,0 +1,156 @@
+name: Check the 31 E4 second-window prime-rank changes with fixed residue masks
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths:
+      - .github/workflows/w844-fixed-plane-window.yml
+      - research/math-fleet/workers/w844/alternative/middle-slices/fixed-planes/check.py
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        endpoint: [4]
+    permissions:
+      contents: write
+      actions: write
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w844'
+    concurrency:
+      group: math-fleet-w844-fixed-planes-e4-second-window
+      cancel-in-progress: false
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    env:
+      MODE: exact-middle-${{ matrix.endpoint }}-H2
+      ENDPOINT: ${{ matrix.endpoint }}
+      W844_PREWARM_INTERVAL: '1'
+      BASE: 6a6f65e8ee6aeaf588db508453df670cd7a30fc9
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H${{ matrix.endpoint }}.R1.H3.R1.H2.lean
+      ELAN_HOME: ${{ github.workspace }}/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      CHECK_MEM: "6G"
+    steps:
+      - name: Check whether the registered interval is still outstanding
+        id: needed
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/tharunekam/math-work/contents/verification/oma-publication/ready.json?ref=main' > current-intake.json
+          if jq -e --arg t "$PROOF" '.files | any(.path == $t)' current-intake.json >/dev/null; then
+            echo 'work=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'work=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Read the claimed checker and exact private continuation sources
+        if: steps.needed.outputs.work == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w844/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the exact canonical checker and original prerequisite chain
+        if: steps.needed.outputs.work == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/OeisA247824.conjecture_2.R2.lean
+            /reductions/OeisA247824.conjecture_2.R2.H4.R1.lean
+            /reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.lean
+      - name: Read the pinned Formal Conjectures project
+        if: steps.needed.outputs.work == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Construct exact single-file commits and return the worktree to the target parent
+        if: steps.needed.outputs.work == 'true'
+        run: python3 work/research/math-fleet/workers/w844/alternative/middle-slices/fixed-planes/check.py stage "$GITHUB_WORKSPACE"
+      - name: Reuse the canonical bubblewrap setup
+        if: steps.needed.outputs.work == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v bwrap > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap > /dev/null; }
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --unshare-all --die-with-parent --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \
+            --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp /usr/bin/true
+          mkdir -p "$BC"
+          free -m > results/memory-before.txt
+          df -h > results/disk-before.txt
+      - name: Install the exact Lean and Mathlib toolchain
+        if: steps.needed.outputs.work == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+          lake build FormalConjectures/OEIS/247824.lean 2>&1 | tee ../results/formal-build.log
+          test -s .lake/build/lib/lean/FormalConjectures/OEIS/247824.olean
+          sha256sum .lake/build/lib/lean/FormalConjectures/OEIS/247824.olean > ../results/formal-olean.sha256
+      - name: Prebuild every exact enrolled ancestor, including the accepted interval reduction
+        if: steps.needed.outputs.work == 'true'
+        run: python3 work/research/math-fleet/workers/w844/components-partitioned/prewarm.py
+      - name: Checkpoint exact source, clean commit, ancestor oleans and checker inputs before Lean
+        if: steps.needed.outputs.work == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w844/alternative/middle-slices/fixed-planes/check.py precheck "$GITHUB_WORKSPACE"
+      - name: Run the unchanged official commit-mode sandbox
+        if: steps.needed.outputs.work == 'true'
+        shell: bash
+        run: |
+          date -u +'%Y-%m-%d %H:%M:%S UTC' > results/stock-start.txt
+          python3 work/research/math-fleet/workers/w844/alternative/middle-slices/fixed-planes/check.py check "$GITHUB_WORKSPACE"
+      - name: Preserve final resource observations
+        if: always() && steps.needed.outputs.work == 'true'
+        shell: bash
+        run: |
+          mkdir -p results
+          if test -s results/stock-start.txt; then
+            sudo journalctl -b --since "$(cat results/stock-start.txt)" --no-pager \
+              --grep='oom-kill|OOM kill|Out of memory|Killed process|Memory cgroup out of memory|memory limit|peak memory' \
+              > results/stock-memory-journal.txt || true
+          fi
+          free -m > results/memory-after.txt
+          df -h > results/disk-after.txt
+      - name: Commit the complete native receipt
+        if: always() && steps.needed.outputs.work == 'true' && hashFiles('results/ancestor-blobs.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w844/alternative/middle-slices/fixed-planes/check.py save "$GITHUB_WORKSPACE"
+      - name: Retain source hashes and every checker diagnostic
+        if: always() && steps.needed.outputs.work == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w844-bounded-${{ env.MODE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+
