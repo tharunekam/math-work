@@ -9,9 +9,9 @@ import time
 ROUTES = json.loads('''{"47603454369":{"sha":"59bdfc5a4026f040d75d8f6dea8fea8ea4a2a706","path":".github/workflows/w844-signed-receipts.yml","modules":[]},"47603357135":{"sha":"bf600f24d52e405189288fd686ae9a8832125d3f","path":".github/workflows/w844-meissel-rows.yml","modules":["BoundedMeissel","Wheel30030","InitialRoughRows"]},"47600355534":{"sha":"395a5bfac50fefd690988de7e89ce84405e90876","path":".github/workflows/w844-rough-rank.yml","modules":["RoughRank"]},"47604532762":{"sha":"bb0110ad2774c9b60be8d4a192cd020380c88656","path":".github/workflows/w844-segment-rank.yml","modules":["SegmentDonor","SegmentedRank"]},"47605127084":{"sha":"d0f7e1449a7977f29e82ba5c86bba028156563fd","path":".github/workflows/w844-predecessor-ranks.yml","modules":["BoundedMeissel","SegmentDonor","PredecessorRanks"]},"47606479710":{"sha":"86bff43260e17a5ae2c01ffc1097135fcac8108f","path":".github/workflows/w844-weighted-blocks.yml","modules":["SegmentDonor","WeightedBlock"]},"47607680531":{"sha":"116583749305e2a7962759fc9470691b2c0ff143","path":".github/workflows/w844-first-rough-rows.yml","modules":["RowEvents","SegmentDonor","SegmentedRank","HardRows"]},"47608019163":{"sha":"aeafa36e0a65e05145cfb382c71cc0e7ee1cf30c","path":".github/workflows/w844-signed-stages.yml","modules":["SignedStages"]}}''')
 ROOT = Path(__file__).resolve().parent
 RESULT = Path(os.environ["GITHUB_WORKSPACE"]) / "results"
-ORDER = ["BoundedMeissel", "RoughRank", "RowEvents", "SignedStages", "SegmentDonor",
+ORDER = ["BoundedMeissel", "RoughRank", "BalancedRank", "RowEvents", "SignedStages", "SegmentDonor",
          "PredecessorRanks", "WeightedBlock", "Wheel30030", "InitialRoughRows", "SegmentedRank", "HardRows"]
-NEEDS = {"InitialRoughRows": ["Wheel30030", "BoundedMeissel"], "PredecessorRanks": ["BoundedMeissel", "SegmentDonor"],
+NEEDS = {"BalancedRank": ["RoughRank"], "InitialRoughRows": ["Wheel30030", "BoundedMeissel"], "PredecessorRanks": ["BoundedMeissel", "SegmentDonor"],
          "WeightedBlock": ["SegmentDonor"], "SegmentedRank": ["SegmentDonor"], "HardRows": ["SegmentedRank", "RowEvents"]}
 
 
