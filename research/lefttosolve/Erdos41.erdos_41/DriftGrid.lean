@@ -103,7 +103,41 @@ theorem signed_bound (F : ℕ→ℕ→ℝ) (C : ℝ) (bound : ∀i j,0≤F i j �
   obtain ⟨c,d⟩ := y
   constructor <;> linarith
 
+def rise (F : ℕ→ℕ→ℝ) (q : ℕ×ℕ) := max (dx F q) 0+max (dy F q) 0
+def fall (F : ℕ→ℕ→ℝ) (q : ℕ×ℕ) := max (-(dx F q)) 0+max (-(dy F q)) 0
+
+private theorem scalar (x : ℝ) : 2*max x 0=|x|+x := by
+  by_cases h : 0≤x
+  · rw [max_eq_left h,abs_of_nonneg h]; ring
+  · have neg := le_of_not_ge h
+    rw [max_eq_right neg,abs_of_nonpos neg]; ring
+
+theorem directional (F : ℕ→ℕ→ℝ) (C : ℝ) (cap : ∀i j,0≤F i j ∧ F i j≤C)
+    (n : ℕ) (X : ℝ) (large : X≤∑q∈square n,energy F q) :
+    X-2*(n:ℝ)*C≤2*∑q∈square n,rise F q ∧
+      X-2*(n:ℝ)*C≤2*∑q∈square n,fall F q := by
+  have up (q : ℕ×ℕ) : 2*rise F q=energy F q+signed F q := by
+    unfold rise energy signed
+    linarith [scalar (dx F q),scalar (dy F q)]
+  have down (q : ℕ×ℕ) : 2*fall F q=energy F q-signed F q := by
+    have x := scalar (-(dx F q))
+    have y := scalar (-(dy F q))
+    rw [abs_neg] at x y
+    unfold fall energy signed
+    linarith
+  have s₁ : 2*∑q∈square n,rise F q=
+      (∑q∈square n,energy F q)+(∑q∈square n,signed F q) := by
+    rw [mul_sum,←sum_add_distrib]
+    exact sum_congr rfl (fun q _ => up q)
+  have s₂ : 2*∑q∈square n,fall F q=
+      (∑q∈square n,energy F q)-(∑q∈square n,signed F q) := by
+    rw [mul_sum,←sum_sub_distrib]
+    exact sum_congr rfl (fun q _ => down q)
+  obtain ⟨l,h⟩ := signed_bound F C cap n
+  constructor <;> linarith
+
 end Erdos41.DriftGrid
 #print axioms Erdos41.DriftGrid.tiled_sum
 #print axioms Erdos41.DriftGrid.boundary
 #print axioms Erdos41.DriftGrid.signed_bound
+#print axioms Erdos41.DriftGrid.directional
