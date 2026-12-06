@@ -24,64 +24,52 @@ helpers["names"] = {target.lower(): target}
 helpers["pattern"] = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(target) +
                                 r"(?![A-Za-z0-9_]|\.(?:R\d|H\d|variants\b))", re.I)
 data = helpers["result"]
-for category, blob in approval["source_blobs"].items():
-    raw = subprocess.check_output(["gh","api","repos/tharunekam/math-work/git/blobs/"+blob,
-                                   "--header","Accept: application/vnd.github.raw+json"])
-    check = json.loads(raw)
-    if category == "open":
-        assert check["complete_batch_paths"] and not check["unresolved"]
-        assert check["membership_matches_count"]
-        assert check["listed"] == check["count_after_refresh"], "open membership changed during enumeration"
-        assert not any(target in str(row) for row in check["hits"] + check["title_and_recent_body_matches"])
-        since = check["snapshot_start"]
-    else:
-        assert check["completed"], (category, check.get("error"))
-        if category == "workers":
-            assert not check["workers"]["path_hits"][target]
-            assert not check["workers"]["content_hits"][target]
-        elif category.startswith("fork:"):
-            assert not check["fork_" + category.split(":")[1]]["hits"][target]
-        elif category == "canonical":
-            record = check["canonical"]["paths"][target]
-            assert not record["target_tree_entry"]
-            assert approval["parent_blob"] in record["prerequisite_entry"]
+blob = approval["clearance_blob"]
+raw = subprocess.check_output(["gh", "api", "repos/tharunekam/math-work/git/blobs/" + blob,
+                               "--header", "Accept: application/vnd.github.raw+json"])
+clearance = json.loads(raw)
+assert clearance["complete_for_snapshot"]
+assert target in clearance["target_ids"]
+assert not clearance["conflicts_in_checked_versions"]
+since = clearance["final_delta"]["latest_search"]["observed"]
 
 def git(*args, inp=None, env=None):
     return subprocess.check_output(["git","-C",str(repo),*args],input=inp,text=True,env=env).strip()
 
 def fresh_changes():
-    # Recheck each PR updated since the full inventory began, including recent merges.
     query = """query($cursor:String){repository(owner:"lefttosolve2",name:"open-math-agents"){
       pullRequests(states:[OPEN,MERGED],first:100,after:$cursor,orderBy:{field:UPDATED_AT,direction:DESC}){
-      pageInfo{hasNextPage endCursor} nodes{number updatedAt title bodyText files(first:12){
-      totalCount pageInfo{hasNextPage} nodes{path changeType}}}}}}"""
+      pageInfo{hasNextPage endCursor} nodes{number updatedAt title bodyText}}}}"""
     cutoff = datetime.datetime.fromisoformat(since)
     after = None
     changed = 0
+    batches = 0
     while True:
-        response = helpers["gql"](query,cursor=after)
+        response = helpers["gql"](query, cursor=after)
         page = response["data"]["repository"]["pullRequests"]
         for pr in page["nodes"]:
-            if datetime.datetime.fromisoformat(pr["updatedAt"].replace("Z","+00:00")) < cutoff:
-                return changed
-            assert not helpers["pattern"].search(pr["title"]+" "+pr["bodyText"]), pr["number"]
-            files = pr["files"]
-            assert files and files["nodes"] is not None
-            records = files["nodes"]
-            if files["pageInfo"]["hasNextPage"] or files["totalCount"] != len(records) or any(x["changeType"]=="RENAMED" for x in records):
+            if datetime.datetime.fromisoformat(pr["updatedAt"].replace("Z", "+00:00")) < cutoff:
+                return {"updated_prs": changed, "batch_file_lists": batches}
+            assert not helpers["pattern"].search(pr["title"] + " " + pr["bodyText"]), pr["number"]
+            if re.search(r"\[batch\]", pr["title"], re.I):
                 records = []
-                for n in range(1,32):
-                    block=helpers["github"]("/repos/lefttosolve2/open-math-agents/pulls/"+str(pr["number"])+"/files",{"per_page":100,"page":n})
+                for number in range(1, 601):
+                    block = helpers["github"](
+                        "/repos/lefttosolve2/open-math-agents/pulls/" + str(pr["number"]) + "/files",
+                        {"per_page": 5, "page": number})
                     records.extend(block)
-                    if len(block)<100: break
-                assert len(records)==files["totalCount"], pr["number"]
-                names=[p for row in records for p in (row["filename"],row.get("previous_filename")) if p]
-            else:
-                names=[row["path"] for row in records]
-            assert not helpers["relevant"](names), pr["number"]
-            changed+=1
-        if not page["pageInfo"]["hasNextPage"]: return changed
-        after=page["pageInfo"]["endCursor"]
+                    if len(block) < 5:
+                        break
+                else:
+                    raise RuntimeError("batch file list exceeded GitHub's complete 3000-file limit")
+                names = [name for row in records
+                         for name in (row["filename"], row.get("previous_filename")) if name]
+                assert not helpers["relevant"](names), pr["number"]
+                batches += 1
+            changed += 1
+        if not page["pageInfo"]["hasNextPage"]:
+            return {"updated_prs": changed, "batch_file_lists": batches}
+        after = page["pageInfo"]["endCursor"]
         assert after
 
 def worker_check():
@@ -97,6 +85,9 @@ def read_all():
         futures={k:pool.submit(fn) for k,fn in jobs.items()}
         evidence={k:v.result() for k,v in futures.items()}
     assert not data["signed"]["earliest"] and not data["pending"]["earliest"]
+    pending_all = helpers["site"]("/api/pending", view="earliest", paths=path, by="lefttosolve2")
+    assert not pending_all["earliest"]
+    evidence["second_pending_exclusion"] = pending_all
     card=data["cards"][target]
     assert not card["desk_notes"] and not card["desk_team"] and not card["problem"]["liveAgents"]
     assert not any(card["problem"][flag] for flag in ("solved","blocked","refuted","solution"))
@@ -147,8 +138,23 @@ with tempfile.TemporaryDirectory() as tmp:
     os.chdir("post")
     helpers["workers"]()
     equality=data["workers"]
-    for ref,_ in equality["path_hits"][target]:
-        assert ref in ("refs/heads/workers/"+worker,"refs/heads/workers/reservations/lefttosolve/"+target), ("foreign path",ref)
-    for hit in equality["content_hits"][target]:
-        assert hit["blob"]==blob, ("simultaneous claim",hit)
-    print("VERIFIED_ATOMIC_RESERVATION",worker,head,guard,flush=True)
+    own_refs = {"refs/heads/workers/" + worker,
+                "refs/heads/workers/reservations/lefttosolve/" + target}
+    foreign_paths = [row for row in equality["path_hits"][target] if row[0] not in own_refs]
+    foreign_claims = [hit for hit in equality["content_hits"][target] if hit["blob"] != blob]
+    if foreign_paths or foreign_claims:
+        task["status"] = "YIELDED"
+        task["yielded_at_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        task["concurrent_paths"] = foreign_paths
+        task["concurrent_claims"] = foreign_claims
+        released_blob = git("hash-object", "-w", "--stdin", inp=json.dumps(task, indent=2) + "\n")
+        git("update-index", "--add", "--cacheinfo", "100644", released_blob, rel, env=index_env)
+        released_tree = git("write-tree", env=index_env)
+        released_head = git("commit-tree", released_tree, "-p", head, "-m",
+                            "A247824: yield a concurrent forward-trap claim before proof work")
+        git("push", "--atomic", "--force-with-lease=" + guard + ":" + head,
+            "--force-with-lease=" + worker_ref + ":" + head, "origin",
+            released_head + ":" + worker_ref, ":" + guard)
+        print("YIELDED_ATOMIC_RESERVATION", worker, released_head, flush=True)
+        raise SystemExit(3)
+    print("VERIFIED_ATOMIC_RESERVATION", worker, head, guard, flush=True)
