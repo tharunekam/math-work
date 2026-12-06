@@ -1,6 +1,8 @@
 import CubeFaceBridge
 import EmptySquareRungs
 
+/-! Empty square rungs and corner-degree bounds for square-free Boolean cube graphs. -/
+
 open SimpleGraph Finset
 open scoped Classical BigOperators
 

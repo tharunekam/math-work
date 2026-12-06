@@ -29,7 +29,7 @@ SATURATION_PINS = {
     "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean":
         "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",
     "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean":
-        "3530523299e194bc9f303c4e19abdbdd87ff3b9b",
+        "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
     "research/math-fleet/workers/w58/no_two/EmptyLinkBounds.lean":
         "486336452048554508bc305deb1d7c0a07286f88",
     "research/math-fleet/workers/w58/no_two/SaturatedEmptyLink.lean":

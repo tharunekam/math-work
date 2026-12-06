@@ -72,8 +72,8 @@ theorem face_unique_target {F : Cube ι → Cube ι} (h : Separates F)
   obtain ⟨u,hu⟩ := hs target
   exact ⟨u, hu, fun v hv => hi (hv.trans hu.symm)⟩
 
-/-- A separating outmap gives every face exactly one sink. -/
 omit [Fintype ι] in
+/-- A separating outmap gives every face exactly one sink. -/
 theorem face_unique_sink {F : Cube ι → Cube ι} (h : Separates F)
     (S : Finset ι) (base : Cube ι) :
     ∃! u, faceOut F S base u = fun _ => false :=
