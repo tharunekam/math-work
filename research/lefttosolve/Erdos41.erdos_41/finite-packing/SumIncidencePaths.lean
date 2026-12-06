@@ -1,6 +1,7 @@
 module
 prelude
 public import PairWindowBudget
+import Lean.Elab.Tactic.Omega
 
 @[expose] public section
 namespace Erdos41.SumIncidencePaths
