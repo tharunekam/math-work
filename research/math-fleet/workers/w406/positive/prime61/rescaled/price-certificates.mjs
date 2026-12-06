@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import verifier from '../../../zero/direct/verify_847.cjs';
+import {renderCuts} from './typed-cuts.mjs';
 
 // W114's existing checker accepts a vector of nonnegative offsets above the
 // mandatory price floor. Raising each price to the next multiple of 2^-j
@@ -83,32 +84,10 @@ export const rescale = (source,ar,maxNodes)=>{
     if(at!==tokens.length)throw Error("Trailing original certificate tokens");
   }
   if(original.length!==7||metrics.states!==677||metrics.edges!==676||metrics.priced!==534||metrics.old_cut_references!==6)throw Error("Wrong native root graph");
-  const blocks=[];
-  const close=s=>{const id=blocks.length;blocks.push(s);return id};
-  function split(node){
-    if(!node.cert)return {st:node.st,count:1,cuts:[],tree:".base"};
-    if(!node.children.length)return {st:node.st,count:1,cuts:[],tree:node.cert};
-    let branches=node.children.map(split);
-    while(1+branches.reduce((a,t)=>a+t.count,0)>maxNodes){
-      const sorted=branches.map((q,i)=>({i,size:q.count})).filter(x=>x.size>0).sort((a,b)=>b.size-a.size);
-      if(!sorted.length)throw Error("Split cannot progress");
-      const idx=sorted[0].i,branch=branches[idx],num=close(branch);
-      branches[idx]={st:branch.st,count:0,cuts:[num],tree:"@"+num+"@"};
-    }
-    const cuts=[...new Set(branches.flatMap(t=>t.cuts))];
-    return {st:node.st,count:1+branches.reduce((a,t)=>a+t.count,0),cuts,tree:node.cert+" ["+branches.map(t=>t.tree).join(",\n  ")+"]"};
-  }
-  close(split(original.at(-1)));
-  if(blocks.reduce((v,x)=>v+x.count,0)!==677||blocks.some(x=>x.count>maxNodes))throw Error("Incomplete partition");
-  const blockName=i=>"Boundary4922Chunk"+String(i).padStart(5,"0");
-  function render(b,i){
-    const st=b.st,name=blockName(i);
-    const cert=b.tree.replace(/@(\d+)@/g,(_,n)=>{const j=b.cuts.indexOf(Number(n));if(j<0||Number(n)>=i)throw Error("Invalid new cut");return ".cut "+j});
-    return ["namespace "+name,"private def start : State := ("+[st.level,st.b,st.D,"["+st.xs.join(",")+"]"].join(", ")+")","private def cuts : List VerifiedCut := ["+b.cuts.map(j=>blockName(j)+".checked").join(",")+"]","set_option maxRecDepth 131072 in","private def tree : Cert := "+cert,"set_option maxRecDepth 131072 in","set_option maxHeartbeats 120000000 in","private theorem accepts : checkTree (cuts.map VerifiedCut.state) start.1 start.2.1 start.2.2.1 start.2.2.2 tree = true := by","  decide +kernel","def checked : VerifiedCut := verifyCut start cuts tree accepts","end "+name].join("\n");
-  }
+  const {blocks, blockName, rendered} = renderCuts(original.at(-1),677,maxNodes,"Boundary4922Chunk");
   const start=source.indexOf("namespace Boundary4922Chunk00000\n");
   const end=source.indexOf("end Boundary4922Chunk00006\n",start)+"end Boundary4922Chunk00006".length;
-  const rewritten=source.slice(0,start)+blocks.map(render).join("\n\n")+source.slice(end).replace("Boundary4922Chunk00006.checked.proof",blockName(blocks.length-1)+".checked.proof");
+  const rewritten=source.slice(0,start)+rendered+source.slice(end).replace("Boundary4922Chunk00006.checked.proof",blockName(blocks.length-1)+".checked.proof");
   return {source:rewritten,stats:{...metrics,chunk_count:blocks.length,max_chunk:Math.max(...blocks.map(b=>b.count)),new_cut_references:blocks.reduce((z,b)=>z+b.cuts.length,0),sizes:blocks.map(b=>b.count),arithmetic:ar.metrics}};
 };
 
