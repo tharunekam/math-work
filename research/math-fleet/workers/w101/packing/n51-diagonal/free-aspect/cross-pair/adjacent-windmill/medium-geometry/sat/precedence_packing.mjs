@@ -44,8 +44,8 @@ export function precedencePacking(side,inventory,library,options={}) {
   const through=options.throughAnchors??[],lineWork=[];
   let seeded=null;
   if(options.seedOrder){
-    const {tiles,margin=0,mode='any',fixOrientations=false}=options.seedOrder;
-    if(!Number.isInteger(margin)||margin<0||!['all','any'].includes(mode))throw Error('invalid seed relation mode');
+    const {tiles,margin=0,mode='any',fixOrientations=false,maxBroken=0}=options.seedOrder;
+    if(!Number.isInteger(margin)||margin<0||!Number.isInteger(maxBroken)||maxBroken<0||!['all','any'].includes(mode))throw Error('invalid seed relation mode');
     const byId=new Map(tiles.map(p=>[p[0],p]));
     if(tiles.length!==n||byId.size!==n)throw Error('seed inventory mismatch');
     const poses=inventory.map(([id,a,b])=>{
@@ -54,7 +54,7 @@ export function precedencePacking(side,inventory,library,options={}) {
         p.slice(1).some(v=>!Number.isInteger(v))||p[1]<0||p[2]<0||p[1]+p[3]>side||p[2]+p[4]>side)throw Error('invalid seed pose');
       return p;
     });
-    let directed=0,pairClauses=0;
+    let directed=0,pairClauses=0;const exceptions=[];
     for(let i=0;i<n;i++){
       if(fixOrientations)clause(poses[i][3]===inventory[i][1]?-wide[i]:wide[i]);
       for(let j=0;j<i;j++){
@@ -65,10 +65,27 @@ export function precedencePacking(side,inventory,library,options={}) {
           if(p[start]-q[start]-q[dim]>=margin)candidates.push(rel[a][j][i]);
         }
         if(!candidates.length)continue;directed+=candidates.length;pairClauses++;
-        if(mode==='all')for(const lit of candidates)clause(lit);else clause(...candidates);
+        const exception=maxBroken?variable():-one;
+        if(maxBroken)exceptions.push(exception);
+        if(mode==='all')for(const lit of candidates)clause(exception,lit);else clause(exception,...candidates);
       }
     }
-    seeded={margin,mode,fixOrientations,directed,pairClauses};
+    if(maxBroken>0&&maxBroken<exceptions.length){
+      // Sequential cardinality: threshold j means at least j exception
+      // variables from the processed prefix. Forbid threshold K+1.
+      let thresholds=[one];
+      for(const ex of exceptions){
+        if(thresholds.length>maxBroken)clause(-ex,-thresholds[maxBroken]);
+        const next=[one];
+        for(let j=1;j<=Math.min(maxBroken,thresholds.length);j++){
+          const q=variable();next.push(q);
+          if(j<thresholds.length)clause(-thresholds[j],q);
+          clause(-ex,-thresholds[j-1],q);
+        }
+        thresholds=next;
+      }
+    }
+    seeded={margin,mode,fixOrientations,maxBroken,directed,pairClauses};
   }
   if(through.length){
     if(inventory.reduce((s,p)=>s+p[1]*p[2],0)!==side*side)throw Error('through-lines require exact area');
