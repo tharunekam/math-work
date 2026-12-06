@@ -38,9 +38,9 @@ theorem weighted_cost {V : Type*} [Fintype V] (c : V → Vertex) (q M : ℕ)
   · have other : (e \ heavy).card = 3 := by omega
     simp [z, other]
   · have other : (e \ heavy).card = 2 := by omega
-    simp [z, other] <;> ring
+    simp [z, other, Nat.mul_comm M (q ^ 2)]
   · have other : (e \ heavy).card = 1 := by omega
-    simp [z, other] <;> ring
+    simp [z, other, Nat.mul_comm (M ^ 2) q]
   · have other : (e \ heavy).card = 0 := by omega
     simp [z, other]
 

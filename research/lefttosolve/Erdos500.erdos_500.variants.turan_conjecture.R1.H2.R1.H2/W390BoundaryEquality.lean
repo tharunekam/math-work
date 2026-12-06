@@ -42,7 +42,10 @@ private theorem screened_costs : ∀ (i : Fin 7) (j : Fin 3) (k l : Fin 5),
     122974560 ≤ fourCost (row0 i) (row1 j) (row2 k) (row3 l) →
     fourCost (row0 i) (row1 j) (row2 k) (row3 l) < 124089408 →
     fourCost (row0 i) (row1 j) (row2 k) (row3 l) = 122974560 ∧
-      EqualProfile (row0 i) (row1 j) (row2 k) (row3 l) := by decide +kernel
+      EqualProfile (row0 i) (row1 j) (row2 k) (row3 l) := by
+  intro i j k l
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l
+  all_goals decide +kernel
 
 private theorem classify_below_next (H : Graph) (hH : H ⊆ Finset.univ.powersetCard 3)
     (hc : W390Structure.Clean H) (fixed : HeavyFixed H)

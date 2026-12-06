@@ -63,8 +63,12 @@ private theorem inner_bit (H : Finset (Finset (Fin 7))) (i : ℕ)
   have iffMem : faceAt i ∈ complement (base H) ↔ innerFace i ∉ H := by
     change faceAt i ∈ Finset.univ.powersetCard 3 \ base H ↔ _
     rw [Finset.mem_sdiff, and_iff_right hmem, base, W390Clone.mem_pull, and_iff_right hc]
-  rw [propext iffMem]
-  by_cases he : innerFace i ∈ H <;> simp [he]
+    rfl
+  by_cases he : innerFace i ∈ H
+  · have hn : faceAt i ∉ complement (base H) := fun h => iffMem.mp h he
+    simp [hn, he]
+  · have hm := iffMem.mpr he
+    simp [hm, he]
 
 private theorem newGuards : quartetCoordinates.all (fun (i,j,k,l) => decide
     (i < triples.length ∧ (faceAt i).card = 3 ∧ j < pairs.length ∧ k < pairs.length ∧
@@ -175,7 +179,7 @@ theorem seven_weight (H : Finset (Finset (Fin 7))) (hH : H ⊆ Finset.univ.power
     W390WeightedQuartets.all weight H = sevenWeight (baseMask H) (linkMask H) := by
   let F := fun S : Finset (Fin 7) => weight (H.hypergraphInduce S).card
   have hinj : Function.Injective (Fin.castSucc : Fin 6 → Fin 7) := fun _ _ hij =>
-    Fin.ext (congrArg Fin.val hij)
+    Fin.ext (congrArg (fun j : Fin 7 => j.val) hij)
   have hbase : base H ⊆ Finset.univ.powersetCard 3 := W390Clone.pull_uniform _ _
   have old : ((quadrupleIndices.map oldSlot).map F).sum = sixWeight (baseMask H) := by
     unfold sixWeight

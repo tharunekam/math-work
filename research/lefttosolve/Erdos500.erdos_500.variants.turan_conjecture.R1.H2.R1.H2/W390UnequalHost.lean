@@ -52,7 +52,13 @@ private theorem base_lower {V : Type*} [Fintype V] (c : V → Vertex) (q M : ℕ
       intro e _ sub
       have absent : e ∉ edits witness H := fun he => changed ⟨e, he, sub⟩
       simp only [edits, Finset.mem_union, Finset.mem_sdiff] at absent
-      tauto
+      constructor
+      · intro memH
+        by_contra missing
+        exact absent (Or.inr ⟨memH, missing⟩)
+      · intro memW
+        by_contra missing
+        exact absent (Or.inl ⟨memW, missing⟩)
     have sub : boundaryEdits H ⊆ edits witness H := Finset.filter_subset _ _
     calc
       122974560*(q*M^2) ≤ (∑ e ∈ boundaryEdits H, coefficient baseSize e)*(q*M^2) :=

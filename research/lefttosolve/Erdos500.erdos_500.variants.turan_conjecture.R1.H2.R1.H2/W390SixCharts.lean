@@ -21,8 +21,8 @@ theorem extend_chart (f : Fin 6 ↪ Fin 7) :
   have inj : Function.Injective g := Fin.snoc_injective_of_injective f.injective hx
   let π := Equiv.ofBijective g ⟨inj, Finite.surjective_of_injective inj⟩
   refine ⟨π, fun i => ?_⟩
-  change Fin.snoc (f : Fin 6 → Fin 7) x i.castSucc = f i
-  exact Fin.snoc_castSucc x f i
+  change g i.castSucc = f i
+  exact Fin.snoc_castSucc (α := fun _ : Fin 7 => Fin 7) x (f : Fin 6 → Fin 7) i
 
 theorem pull_twice {A B C : Type*} [Fintype A] [Fintype B] [DecidableEq A]
     [DecidableEq B] [DecidableEq C] (f : A → B) (hf : Function.Injective f) (g : B → C)
@@ -40,8 +40,7 @@ theorem all_perm {V : Type*} [Fintype V] [DecidableEq V] (w : ℕ → ℤ)
     intro v
     exact Finset.mem_image.mpr ⟨π.symm v, Finset.mem_univ _, π.apply_symm_apply v⟩
   unfold all
-  rw [onSet_pull w G hG π.toEmbedding Finset.univ]
-  rw [show Finset.univ.image π.toEmbedding = Finset.univ from full]
+  simpa only [Equiv.coe_toEmbedding, full] using onSet_pull w G hG π.toEmbedding Finset.univ
 
 theorem least_order (X : Finset (Finset (Fin 6))) :
     ∃ σ : Equiv.Perm (Fin 6), ∀ p : List ℕ, p.Perm (List.range 6) →
