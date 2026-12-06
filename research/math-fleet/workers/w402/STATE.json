@@ -493,7 +493,8 @@
           "files": 7,
           "fully_checked": false,
           "canonical": "41234169654ed533e029aa43b68b3ca86db527ed",
-          "comparison": "The original seven-file canonical check remains independently pending."
+          "comparison": "The original seven-file canonical check remains independently pending.",
+          "structural_repair": "03c0d32cc9fc33a861c7e72a68372bea07681ff37e4a71e6e13375fbbc975bc5"
         },
         "lower_orders": "checker/partial-order-growth.json"
       }
@@ -517,9 +518,42 @@
     "verified": false
   },
   "growth_stock": {
-    "source_commit": "93540be7676f757a9ad01f6a5fe79a37b36a7cc5",
-    "run_id": 47616498836,
+    "source_commit": "1557f47459f234e6510cf8275f99bcb6ce280d4f",
+    "structural_source_sha256": "03c0d32cc9fc33a861c7e72a68372bea07681ff37e4a71e6e13375fbbc975bc5",
     "registered_files": 7,
-    "stock_verified": false
+    "stock_verified": false,
+    "previous_generation_failure": {
+      "run": 47614200782,
+      "job": 145970497897,
+      "stage": "EdgeMinimal.lean",
+      "exit": 1,
+      "receipt": "checker/edge-minimal-47614200782.json"
+    },
+    "replacement_native_runs": [
+      {
+        "id": 47618476935,
+        "workflow": ".github/workflows/w402-tight-reduction.yml"
+      },
+      {
+        "id": 47618476848,
+        "workflow": ".github/workflows/w402-physical-deletions.yml"
+      },
+      {
+        "id": 47618476861,
+        "workflow": ".github/workflows/w402-matrix-growth-kernel.yml"
+      },
+      {
+        "id": 47618476898,
+        "workflow": ".github/workflows/w402-partial-order-kernel.yml"
+      },
+      {
+        "id": 47618476888,
+        "workflow": ".github/workflows/w402-capacity-complete.yml"
+      },
+      {
+        "id": 47618476913,
+        "workflow": ".github/workflows/w402-growth-kernel.yml"
+      }
+    ]
   }
 }

@@ -43,6 +43,13 @@ def main(worker, canonical, packet):
             if target.exists():
                 raise ValueError("target is already present: " + str(target))
             target.write_bytes(source)
+    structural = (worker / "edge-minimal/EdgeMinimal.lean").read_bytes()
+    if digest(structural) != registered["structural_repair"]["source"]:
+        raise ValueError("structural reduction source differs from the repaired kernel input")
+    embedded = structural.decode("utf-8").split("namespace W402.EdgeMinimal", 1)[1].split("#print axioms", 1)[0].strip()
+    root_source = (packet / "files" / files[0]["path"]).read_text(encoding="utf-8")
+    if root_source.count(embedded) != 1:
+        raise ValueError("registered parent must contain the exact repaired edge-minimal reduction")
     with TemporaryDirectory() as tmp:
         scratch = Path(tmp)
         build_paired(worker, scratch)
