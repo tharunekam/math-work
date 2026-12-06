@@ -1,0 +1,5 @@
+# Every order-22 band assignment
+
+The permanent of the natural matrix is 3815893619692797317446618299481440649216. It is the unique minimum among the 21! = 51090942171709440000 positive band assignments. The location of label one partitions them into 21 disjoint cases. The block variational tangent or exact natural tangent treats every branch except eight individual permutations. Their permanents were recovered by an integer subset recurrence for the top rows and the reversed complementary columns for the bottom rows. The included implementation stores each integer in two binary limbs, checks conservative bounds below the exact-integer limit, and performs the final products and sum in arbitrary precision. In odd orders the middle row is included in the top group. In even orders reversal pairs of complementary subsets are combined once with the correct multiplicity. All eight exceptional permutations are strictly above the natural permanent.
+
+Run `node verify-order.js 22` from the parent directory to replay every certificate, recompute the individual permanents, and check complete factorial coverage. The original all-dimensional Lean theorem remains open.

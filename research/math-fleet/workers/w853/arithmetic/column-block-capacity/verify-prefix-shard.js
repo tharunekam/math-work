@@ -3,7 +3,9 @@ const {makeTangent}=require("./tangent");
 const {naturalCut}=require("./natural-cut");
 const natural=require("../natural-normalized-21-169.json");
 const occupancies=require("../natural-occupancy-21-36.json");
+const {makePermanent}=require("./half-permanent");
 function verifyShard(packet,options={}){
+ let positiveOracle=null;
  const {n,first,groups}=packet;
  if(!Number.isInteger(n)||n<4||n>69||!Number.isInteger(first)||first<1||first>=n)throw Error("shard");
  const row=natural.rows.find(r=>r.order===n),occ=occupancies.find(r=>r.n===n);
@@ -29,7 +31,9 @@ function verifyShard(packet,options={}){
      if(!occ||naturalCut(f,occ)!==c.natural)throw Error("natural plane");
      if(c.natural==="identity minimum"){equal++;strict+=count-1n;}else strict+=count;
    }else if(c.exact){
-     if(!options.exact||!options.exact(f,c.exact,row))throw Error("unverified full permutation");
+     if(f.slice(1).some(x=>x===0))throw Error("incomplete exact leaf");
+     if(!positiveOracle)positiveOracle=makePermanent(n);
+     const value=positiveOracle(f);if(String(value)!==c.exact||value<=BigInt(row.permanent))throw Error("unverified full permutation");
      strict+=count;
    }else{
      if(!Number.isInteger(c.index)||!planes[c.index])throw Error("unknown plane");
