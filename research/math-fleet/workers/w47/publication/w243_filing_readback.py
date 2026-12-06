@@ -20,6 +20,9 @@ WATCH = [TARGET, CONTROL] + [
     ("Erdos64.erdos_64", "Erdos64.erdos_64.R2.H2", "Erdos64.erdos_64.R2.H2.R1.H2")
 ] + ["proofs/" + stem + ".H" + str(i) + ".lean" for stem in [W241, W22] for i in [3, 4]]
 
+W245 = ["reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H1.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H2.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H3.lean","proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H4.lean"]
+WATCH.extend(W245)
+
 def public(endpoint, query):
     url = "https://lefttosolve.com/api/" + endpoint + "?" + urllib.parse.urlencode(query)
     req = urllib.request.Request(url, headers={"User-Agent": "tharunekam-math-work-filing-readback/1.0", "Accept": "application/json"})
@@ -83,6 +86,7 @@ def main():
               "positive_control": {"path": CONTROL, "expected_sequence": 43098,
                                    "response": queue.get("earliest", {}).get(CONTROL)},
               "endpoints_valid": verified, "responses": seen}
+    report["w245_group"] = {path: {"signed":queue.get("earliest",{}).get(path),"pending":pending.get("earliest",{}).get(path)} for path in W245}
     if exact is not None:
         assert exact["seq"] == 45971
         report["verified_envelope"] = exact_envelope(exact["seq"])
