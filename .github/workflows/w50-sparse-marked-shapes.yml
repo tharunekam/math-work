@@ -1,0 +1,61 @@
+name: Certify sparse marked graph shape coverage
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-shapes/**'
+      - '.github/workflows/w50-sparse-marked-shapes.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w50-sparse-marked-shape-finite-kernel
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [9, 10]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-shapes/
+      - name: Install stock Lean 4.33.1
+        shell: bash
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 4 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check every one-edge extension and bind the global exhaustive atlas
+        shell: bash
+        env:
+          N: ${{ matrix.n }}
+        run: |
+          set -euo pipefail
+          src="$PWD/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/sparse-shapes/"
+          mkdir grade
+          cp "$src"/SparseMarked*.lean grade/
+          python "$src/emit_marked_atlas.py" "$src/ten-marked-atlas.tsv" grade "$N"
+          cd grade
+          export LEAN_PATH="$PWD"
+          lean --version | tee report.log
+          for mod in SparseMarkedAtlas SparseMarkedCheck $(python -c 'import json,sys;print(*json.load(open("atlas"+sys.argv[1]+".json"))["check_order"])' "$N"); do
+            sha256sum "$mod.lean" | tee -a report.log
+            lean -j1 -o "$mod.olean" "$mod.lean" 2>&1 | tee -a report.log
+          done
+          grep -F "SparseMarkedAtlas.N$N.classification" report.log
+          if grep -Ei 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler|declaration uses .sorry.|error:' report.log; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sparse-marked-graph-atlas-${{ matrix.n }}
+          path: grade/
+          if-no-files-found: ignore
+          retention-days: 45
