@@ -15,13 +15,31 @@ def GoodMatrix (m : ℕ) (c : Fin m → Fin m → Bool) : Prop :=
   (∃ j : Fin m, ∀ i k : Fin m, c i j = c k j ∨
     ∃ t : Fin m, c i t = !(c i j) ∧ c k t = !(c k j))
 
-/-- Closed finite Boolean statement; use kernel reduction, not native_decide.
-The accompanying proof note proves this by the inclusion-pair count. -/
+private def matrix3 (a00 a01 a02 a10 a11 a12 a20 a21 a22 : Bool)
+    (i j : Fin 3) : Bool :=
+  if i = 0 then (if j = 0 then a00 else if j = 1 then a01 else a02)
+  else if i = 1 then (if j = 0 then a10 else if j = 1 then a11 else a12)
+  else (if j = 0 then a20 else if j = 1 then a21 else a22)
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-theorem goodMatrix_three : ∀ c : Fin 3 → Fin 3 → Bool, GoodMatrix 3 c := by
-  unfold GoodMatrix
+private theorem matrix3_good :
+    ∀ a00 a01 a02 a10 a11 a12 a20 a21 a22 : Bool,
+      GoodMatrix 3 (matrix3 a00 a01 a02 a10 a11 a12 a20 a21 a22) := by
+  unfold GoodMatrix matrix3
   decide
+
+/-- Closed finite Boolean statement; use kernel reduction, not native_decide.
+The accompanying proof note proves this by the inclusion-pair count.
+Explicit scalar enumeration avoids relying on a finite-function instance. -/
+theorem goodMatrix_three (c : Fin 3 → Fin 3 → Bool) : GoodMatrix 3 c := by
+  have h : matrix3 (c 0 0) (c 0 1) (c 0 2) (c 1 0) (c 1 1) (c 1 2)
+      (c 2 0) (c 2 1) (c 2 2) = c := by
+    funext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  simpa only [h] using
+    matrix3_good (c 0 0) (c 0 1) (c 0 2) (c 1 0) (c 1 1) (c 1 2)
+      (c 2 0) (c 2 1) (c 2 2)
 
 private theorem not_label (b : Bool) : (!b) ≠ b := by
   cases b <;> decide
@@ -72,6 +90,7 @@ theorem rectangle_witness (E : V → V → Prop) (W X Y : Finset V)
     intro i j hij
     let k : Fin m := ⟨0,hm⟩
     exact hE.noTriangle _ _ _ (he k i) hij (hE.symm _ _ (he k j))
+  unfold GoodMatrix at hgood
   rcases hgood with ⟨i,b,hb⟩ | ⟨j,hj⟩
   · let T : Finset (V × Bool) := Finset.univ.image (fun j : Fin m => (u j,false))
     let p : V × Bool := (x i,!b)
@@ -83,8 +102,7 @@ theorem rectangle_witness (E : V → V → Prop) (W X Y : Finset V)
       split_copy_mem W X Y (hx i) (hxX i) (!b)
     have hTcard : T.card = m := by
       unfold T
-      rw [Finset.card_image_of_injective _ (fun s t h => hui (congrArg Prod.fst h))]
-      simp
+      rw [Finset.card_image_of_injective _ (fun s t h => hui (congrArg Prod.fst h))] <;> simp
     have hpT : p ∉ T := by
       intro h
       obtain ⟨j,_,hj⟩ := Finset.mem_image.mp h
@@ -123,8 +141,7 @@ theorem rectangle_witness (E : V → V → Prop) (W X Y : Finset V)
     have hp : p ∈ splitVertices W X Y := outside_copy_mem W X Y (hu j)
     have hTcard : T.card = m := by
       unfold T
-      rw [Finset.card_image_of_injective _ (fun s t h => hxi (congrArg Prod.fst h))]
-      simp
+      rw [Finset.card_image_of_injective _ (fun s t h => hxi (congrArg Prod.fst h))] <;> simp
     have hpT : p ∉ T := by
       intro h
       obtain ⟨i,_,hi⟩ := Finset.mem_image.mp h
@@ -199,8 +216,10 @@ theorem rectangle_three_lock (E : V → V → Prop) (W X Y Z : Finset V)
   have hNZ : ∀ p ∈ D, ∀ v ∈ W, E p.1 v → v ∈ Z := by
     intro p hp v hv h
     rcases hsupport p hp with ⟨i,hi⟩ | ⟨j,hj⟩
-    · exact hclose v hv ⟨i,Or.inr (Or.inr (Or.inl (hi ▸ h)))⟩
-    · exact hclose v hv ⟨j,Or.inr (Or.inr (Or.inr (hj ▸ h)))⟩
+    · rw [hi] at h
+      exact hclose v hv ⟨i,Or.inr (Or.inr (Or.inl h))⟩
+    · rw [hj] at h
+      exact hclose v hv ⟨j,Or.inr (Or.inr (Or.inr h))⟩
   have hb := mixed_capacity_all_split_in_pool E W X Y Z c a 3 cost D
     hE hc hZ hY hX hD hDi hDZ hNZ ha hsmall hsafe
   omega
