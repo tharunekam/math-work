@@ -2,7 +2,7 @@
 
 Fix disjoint planes $P,R$ and let $s_z$ count the pairs $(a,b)$ in $P\times R$ with third point $z$. The weights on the two planes are zero and the weights on the 107 exterior points sum to 169.
 
-**Any two distinct exterior centers have combined weight at most 17.** If their joining line meets either plane, the upper bound is 15. Moreover, the sum on every line disjoint from both planes is at most 21. The triangle flags counted in the companion note occur on at least **1,178 different unordered pairs of disjoint planes**.
+**Any two distinct exterior centers have combined weight at most 17.** If their joining line meets either plane, the upper bound is 15. Moreover, the sum on every line disjoint from both planes is at most 21. The triangle flags counted in the companion note occur on at least **2,491 different unordered pairs of disjoint planes**.
 
 ## Two-center inequality
 
@@ -29,5 +29,15 @@ Let $t$ be the largest weight. It is at least two since 169 exceeds 107. All rem
 `F_h(n) = max over 1 ≤ k ≤ min(h,n) of f(k) + F_h(n-k).`
 
 This allows arbitrarily many remaining centers and therefore supplies an upper bound. The maximum of $f(t)+F_h(169-t)$ is **1,117**, reached by the relaxed weights 9 and twenty 8s. Consequently an unordered plane pair accounts for at most 2,234 ordered triangle flags. The lower bound of 2,629,500 flags gives at least 1,178 different unordered plane pairs. The relaxation makes no assertion that the maximizing weights can occur on an actual pair.
+
+## A 95-edge bound sharpens the number of required plane pairs
+
+The 26 lines of $P$ and the 26 lines of $R$ form a bipartite graph, with an edge for each coplanar pair. Neighbors of a line are pairwise disjoint because its incident planes partition the opposite plane into sections. Every degree is at most four.
+
+In the cyclic STS(13), exactly thirteen lines belong to just one four-line packing. Every one of the thirteen four-line packings has one such scarce line and three others. Thus a neighborhood with $s$ scarce and $d$ other lines satisfies $3s+2d\le9$ (also immediate for a neighborhood of size at most three). Summing over rows gives $2E+E_s\le234$, where $E_s$ counts edges to scarce columns. The 13 remaining columns have at most 52 incidences, so $E_s\ge E-52$ and $E\le95$.
+
+In the labeled noncyclic model, the four lines (4,6,11), (0,6,8), (1,6,12) and (2,7,9) form a hitting set for the eight four-line packings. Each full packing includes one of these four lines. The other 22 columns can therefore occur at most three times per row, and the marked columns contribute at most 16 edges. This proves $E\le94$ whenever either side is noncyclic. The verifier enumerates every four-line packing and checks both certificates.
+
+Each local midpoint profile contributes at most three pair collisions. Thus $J=\sum_z\binom{s_z}{2}\le3E\le285$. Let $F_h(n,b)$ bound the triangle count with total weight $n$, maximum weight $h$ and collision budget $b$. Start from $F_h(0,b)=0$ for $b\ge0$. A step adding a positive weight $k\le h$ costs $\binom{k}{2}$ and yields $f(k)$ triangles. Fixing the largest $t$ leaves $n=169-t$, $h=\min(t,17-t)$ and $b=285-\binom{t}{2}$. For $t=2,3,\ldots,13$, the twelve upper bounds are 0, 56, 168, 281, 380, 452, 521, 528, 490, 451, 415 and 397. Therefore one ordered pair supports at most **528** flags, and an unordered pair at most 1,056 after including the reverse. At least **2,491 unordered disjoint plane pairs** support the 2,629,500 required flags.
 
 [Main flag count](README.md) · [Reproducer](verify.cjs) · [Complete numeric output](receipt.json)
