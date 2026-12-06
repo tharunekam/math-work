@@ -7,6 +7,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenTriangleCards.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenTriangleGluing.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenReplacementBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenTwoMatchedEdges.lean
 permissions:
   contents: read
   actions: read
@@ -63,9 +64,9 @@ jobs:
           export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
           lean --version
           export LEAN_PATH="$(lake env printenv LEAN_PATH)"
-          python "$packet/certificates/assemble_nine_ten.py" "$packet/certificates/nine-ten-checked-release.json" "$RUNNER_TEMP/nine-ten" "$packet" --target ElevenTriangleGluing --target ElevenReplacementBudget | tee "$GITHUB_WORKSPACE/assembly.log"
+          python "$packet/certificates/assemble_nine_ten.py" "$packet/certificates/nine-ten-checked-release.json" "$RUNNER_TEMP/nine-ten" "$packet" --target ElevenTwoMatchedEdges | tee "$GITHUB_WORKSPACE/assembly.log"
           mkdir "$GITHUB_WORKSPACE/verified"
-          cp "$RUNNER_TEMP/nine-ten/ElevenReplacementBudget."* "$RUNNER_TEMP/nine-ten/ElevenTriangleGluing."* "$RUNNER_TEMP/nine-ten/ElevenTriangleCards."* "$RUNNER_TEMP/nine-ten/NineTenComplete."* "$GITHUB_WORKSPACE/verified/"
+          cp "$RUNNER_TEMP/nine-ten/ElevenTwoMatchedEdges."* "$RUNNER_TEMP/nine-ten/ElevenReplacementBudget."* "$RUNNER_TEMP/nine-ten/ElevenTriangleGluing."* "$RUNNER_TEMP/nine-ten/ElevenTriangleCards."* "$RUNNER_TEMP/nine-ten/NineTenComplete."* "$GITHUB_WORKSPACE/verified/"
           cp "$packet/certificates/nine-ten-checked-release.json" "$GITHUB_WORKSPACE/verified/"
           cp "$GITHUB_WORKSPACE/assembly.log" "$GITHUB_WORKSPACE/verified/"
           lean --version > "$GITHUB_WORKSPACE/verified/lean-version.txt"
