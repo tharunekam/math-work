@@ -1,0 +1,7 @@
+# Fixed-input search on the regular double family
+
+For all 1≤x≤10000 and all integral 8≤B≤10^160 divisible by four, the only nonstandard square inputs on (1,B,(B−1)²) in this rectangle were (B,x)=(36,4) and (148,13). The two standard marks B−3 and B/4−1 come from the earlier integral-doubling and generic-elliptic-surface packets. In particular this is a bounded projection of an established family.
+
+Write d=sf(1+x(B−1)²). Every prime of d divides (1+x)(x²+3x+1). Indeed a prime from 1+Bx gives −1≡Bx, and x[1+x(B−1)²]≡x+(x+1)². Write x=e h² with e squarefree. The two displayed factors controlling d are coprime to x. For every possible d all candidates satisfy dU²−eV²=1 with V=h(B−1). The reduced rational U/V lies within 1/[V(dU+√(de)V)] of √(de)/d, strictly below 1/(2V²) when de>1. Thus ordinary continued-fraction convergents give all V≤h(10^160−1). The degenerate case d=e=1 cannot give positive V. Every admitted model was checked in the original square condition. The calculation visited 344788 squarefree classes, 101268161 convergents and 284028 candidate parameter/input pairs after norm and congruence filtering. The JSON includes all forty shards and the two surviving positive models.
+
+A separate all-coefficient inverse-secant search used the twelve fixed coefficient pairs in the JSON and every seed x≤5000. Each pair uses the complete method of InverseSecants.md with no ceiling on the third coefficient or its secant partner. The exact search totals and all four- and five-mark pools are included.
