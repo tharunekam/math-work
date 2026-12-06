@@ -1,0 +1,100 @@
+name: Project two frozen PR path archives for W390
+
+'on':
+  push:
+    branches: ['research/math-fleet/w390']
+    paths:
+      - '.github/workflows/w390-frozen-archive-paths.yml'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/archived-pr-paths/verify_first_continuation.py'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/archived-pr-paths/verify_second_continuation.py'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/archived-pr-paths/project_first_targets.py'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/archived-pr-paths/report_targets.py'
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: w390-frozen-pr-path-projection
+  cancel-in-progress: false
+
+jobs:
+  project:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    env:
+      HELPERS: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/archived-pr-paths
+      FUNDED: research/math-fleet/workers/w390/evidence/funded-open-paths-20261206T0747Z.json
+    steps:
+      - name: Check out only the bound reader and archived roster of funded forms
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification/archived-pr-paths/
+            /research/math-fleet/workers/w390/evidence/funded-open-paths-20261206T0747Z.json
+      - name: Bind reader bytes and record runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s\n' "$GITHUB_SHA" > evidence/worker.txt
+          bind() {
+            test "$(git rev-parse "HEAD:$2")" = "$1"
+            test "$(git hash-object "$2")" = "$1"
+            printf '%s\t%s\t%s\n' "$1" "$(sha256sum "$2" | cut -d' ' -f1)" "$2" >> evidence/source-bindings.tsv
+          }
+          bind 2d6a3ce3606eff4f41f239d9333f7ac4917cb1eb "$HELPERS/verify_first_continuation.py"
+          bind f34500d3bd16500527c7bd6b5c61bc938e323794 "$HELPERS/verify_second_continuation.py"
+          bind 3e3c8c9fb397373577fc9e82e4c04abe58c24c35 "$HELPERS/project_first_targets.py"
+          bind 4b7b2bebf39c177fc8d013c330a48ed58e8ad1c6 "$HELPERS/report_targets.py"
+          bind c57038b06a254b5ea0e444d9253852c93d97b44e "$FUNDED"
+          python3 -IB -X utf8 -c 'import hashlib,sqlite3,sys; assert hasattr(hashlib,"file_digest"); print(sys.version); print(sqlite3.sqlite_version)' > evidence/runtime.txt
+          gh --version >> evidence/runtime.txt
+      - name: Read the fixed archive identities and both successful native attempts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root='repos/tharunekam/math-work/actions'
+          meta() {
+            local label="$1" aid="$2" runid="$3" job="$4" head="$5" size="$6" digest="$7"
+            gh api "$root/artifacts/$aid" > "evidence/$label-api.json"
+            jq -e --argjson aid "$aid" --argjson rid "$runid" --arg head "$head" --argjson size "$size" --arg digest "sha256:$digest" \
+              '.id==$aid and .expired==false and .size_in_bytes==$size and .digest==$digest and .workflow_run.id==$rid and .workflow_run.head_sha==$head and .workflow_run.head_branch=="research/math-fleet/w251"' \
+              "evidence/$label-api.json" >/dev/null
+            gh api "$root/runs/$runid/attempts/1" > "$RUNNER_TEMP/$label-run.json"
+            gh api "$root/runs/$runid/attempts/1/jobs?per_page=100" > "$RUNNER_TEMP/$label-jobs.json"
+            jq -e --argjson id "$runid" --arg h "$head" '.id==$id and .run_attempt==1 and .head_sha==$h and .head_branch=="research/math-fleet/w251" and .status=="completed" and .conclusion=="success"' "$RUNNER_TEMP/$label-run.json" >/dev/null
+            jq -ce --argjson id "$job" --argjson rid "$runid" --arg h "$head" '[.jobs[]|select(.id==$id and .run_id==$rid and .run_attempt==1 and .head_sha==$h and .status=="completed" and .conclusion=="success")]|if length==1 then .[0]|{id,run_id,run_attempt,head_sha,status,conclusion,started_at,completed_at} else error("bound job did not pass") end' "$RUNNER_TEMP/$label-jobs.json" > "evidence/$label-source-job.json"
+            gh api "$root/artifacts/$aid/zip" > "$RUNNER_TEMP/$label.zip"
+          }
+          meta first 15968810616 47583802151 145874063024 250a124a1ca9dc727cea2aebf8f4bc1328c39f30 204232518 092652ac1ecad754f386f27499cee7c6e1720b39a32c54b9e9ab2d749bd28898
+          meta second 15982595636 47604898435 145941178790 8de18c03d51f85a2cfa458f9e67b18ee1c29d863 348934121 ffe3ba39884538ac1072650f5cabcadb97a37b3fe88f25a6aa9abe5102cdc90d
+      - name: Replay both archives and project original and funded target paths
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -IB -X utf8 "$HELPERS/verify_first_continuation.py" "$RUNNER_TEMP/original.zip" "$RUNNER_TEMP/first.zip" evidence/first-api.json --download-source --output evidence/first-replay.json > "$RUNNER_TEMP/first-replay.stdout"
+          python3 -IB -X utf8 "$HELPERS/verify_second_continuation.py" "$RUNNER_TEMP/first.zip" "$RUNNER_TEMP/second.zip" evidence/second-api.json --output evidence/second-replay.json > "$RUNNER_TEMP/second-replay.stdout"
+          unset GH_TOKEN
+          python3 -IB -X utf8 "$HELPERS/project_first_targets.py" "$RUNNER_TEMP/first.zip" > evidence/first-target-paths.json
+          python3 -IB -X utf8 "$HELPERS/report_targets.py" "$HELPERS" "$RUNNER_TEMP/second.zip" evidence "$FUNDED"
+          test -s evidence/projection-summary.json
+          test -s evidence/second-funded-paths.json
+          (cd evidence && sha256sum ./* > "$RUNNER_TEMP/evidence.sha256")
+          mv "$RUNNER_TEMP/evidence.sha256" evidence/evidence.sha256
+      - name: Retain the compact checked path evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w390-frozen-target-paths-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 30
+          if-no-files-found: warn
