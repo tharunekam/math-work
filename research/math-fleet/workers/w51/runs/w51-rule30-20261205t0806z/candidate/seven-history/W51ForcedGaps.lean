@@ -50,7 +50,7 @@ private theorem pair_implies_white {w X} (ex : Evolves w X) (T j : Nat)
     rw [left (t+1) (by omega),right t late,left t late] at e
     cases hb : X t j <;> simp_all
 
-private theorem erodes {w X} (ex : Evolves w X) (a n : Nat)
+theorem erodes {w X} (ex : Evolves w X) (a n : Nat)
     (white : ∀ j, a≤j → j<a+n → X 0 j=false) (t j : Nat)
     (lo : a+t≤j) (hi : j+t<a+n) : X t j=false := by
   induction t generalizing j with
@@ -161,6 +161,7 @@ theorem nonperiodic_boundary {w X} (ex : Evolves w X)
   contradiction
 
 #print axioms nonperiodic_boundary
+#print axioms erodes
 #print axioms column_clocks
 #print axioms no_long_initial_gap
 end W51.ForcedGaps
