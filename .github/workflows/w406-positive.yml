@@ -11,6 +11,7 @@ on:
       - research/math-fleet/workers/w406/positive/integration/check_zero_transport.py
       - research/math-fleet/workers/w406/positive/integration/ZeroTransportCore.lean
       - research/math-fleet/workers/w406/positive/project_batch_priority.py
+      - research/math-fleet/workers/w406/positive/check_canonical_closure.py
       - research/math-fleet/workers/w406/positive/batch-projection-input.json
       - research/math-fleet/workers/w406/positive/prime61/reductions/**
       - research/math-fleet/workers/w406/positive/prime61/render.mjs
@@ -73,7 +74,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && !contains(github.event.head_commit.message, '[private-optimal]') && !contains(github.event.head_commit.message, '[early-stock]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && !contains(github.event.head_commit.message, '[zero-transport]') && !contains(github.event.head_commit.message, '[joined-native]') && !contains(github.event.head_commit.message, '[priority-kernel]') && !contains(github.event.head_commit.message, '[canonical-closure]') && !contains(github.event.head_commit.message, '[private-optimal]') && !contains(github.event.head_commit.message, '[early-stock]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -1727,3 +1728,62 @@ jobs:
           name: w406-fallback-stock-per-file-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: warn
+  canonical_closure:
+    if: contains(github.event.head_commit.message, '[canonical-closure]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact canonical file bytes
+        shell: bash
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w406/positive/check_canonical_closure.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/lint.py
+            /proofs/Erdos1052.erdos_1052*.lean
+            /reductions/Erdos1052.erdos_1052*.lean
+      - name: Resolve all physical Erdos1052 alternatives and the worker's ancestor chain
+        shell: bash
+        run: python -X utf8 work/research/math-fleet/workers/w406/positive/check_canonical_closure.py canonical closure.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-canonical-closure-${{ github.run_id }}
+          path: closure.json
+          if-no-files-found: error
+      - name: Preserve the immutable full canonical graph and closure verdict
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -X utf8 - <<'PY'
+          import base64, gzip, json, os, subprocess
+          from pathlib import Path
+          raw = Path("closure.json").read_bytes()
+          result = json.loads(raw)
+          summary = {key: result[key] for key in ("canonical", "observed_utc", "target", "directory_trees", "root_prefix_counts", "worker_ancestors", "settled_worker_ancestors", "refuted_siblings_blocking_worker_route", "canonical_route_open")}
+          summary["run"] = os.environ["GITHUB_RUN_ID"]
+          summary["raw_graph"] = "canonical-recursive-" + summary["run"] + ".json.gz"
+          directory = "research/math-fleet/workers/w406/positive/priority/"
+          for filename, data in ((summary["raw_graph"], gzip.compress(raw, mtime=0)), ("canonical-recursive-" + summary["run"] + ".json", (json.dumps(summary, indent=2) + "\n").encode())):
+              body = {"message": "Erdos1052: preserve canonical recursive proof status at " + result["canonical"][:12], "branch": "research/math-fleet/w406", "content": base64.b64encode(data).decode()}
+              endpoint = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/" + directory + filename
+              subprocess.run(["gh", "api", "--method", "PUT", endpoint, "--input", "-", "--silent"], input=json.dumps(body), text=True, check=True)
+          PY
