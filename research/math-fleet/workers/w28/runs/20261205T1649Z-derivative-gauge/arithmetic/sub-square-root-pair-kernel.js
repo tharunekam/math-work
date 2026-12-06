@@ -58,4 +58,4 @@ function run(){
  return {unit:'1000000000000000',previous:[enclose(lo,true),enclose(hi,false)],extended:[enclose(L,true),enclose(U,false)],extraExactPairProbability:[enclose(massLo,true),enclose(massHi,false)],additionalGain:[enclose(jl0,true),enclose(jl1,false)],additionalRestart:[enclose(rr0,true),enclose(rr1,false)],contractionUpper:enclose(capExt,false),panels:panels.map(row=>row.map(v=>v.join('/'))),jiaOrderWeight:'1/200',originalLeanVerdict:null};
 
 }
-module.exports={run};if(require.main===module)console.log(JSON.stringify(run(),null,2));
+module.exports={run,rational:{Q,add,sub,mul,div,scale,sq,logBounds,enclose}};if(require.main===module)console.log(JSON.stringify(run(),null,2));
