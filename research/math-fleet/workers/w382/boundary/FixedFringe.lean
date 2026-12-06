@@ -25,7 +25,7 @@ theorem supported {s : Nat → Bool} (free : Free s 90) {fixed available : Nat} 
     ∀ j < 22, s j = true → available.testBit j = true := by
   intro j inside on
   have either := List.all_eq_true.mp checked j (List.mem_range.mpr inside)
-  rcases Bool.or_eq_true.mp either with yes | forced
+  rcases Bool.or_eq_true_iff.mp either with yes | forced
   · exact yes
   · exact False.elim (Bool.noConfusion (on.symm.trans (omitted free present forced)))
 
@@ -46,7 +46,7 @@ theorem early_bound {s : Nat → Bool} (free : Free s 90) (fixed available b a d
     (availableOK : supportCheck fixed available reason = true)
     (checked : boundCheck fixed available b a d = true) : count s 0 22 ≤ b := by
   have sub := supported free reason present availableOK
-  rcases Bool.or_eq_true.mp checked with simple | useRow
+  rcases Bool.or_eq_true_iff.mp checked with simple | useRow
   · exact Nat.le_trans (count_le_on 0 22 (fun j _ hj on => sub j (by omega) on)) (of_decide_eq_true simple)
   · apply Nat.le_of_not_lt
     intro high

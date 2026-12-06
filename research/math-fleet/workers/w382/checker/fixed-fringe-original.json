@@ -1,0 +1,17 @@
+{
+  "source": "85bbdc09f7302b1c277990b0e5ef213308f4059a",
+  "run": 47635223093,
+  "job": 146036693640,
+  "conclusion": "failure",
+  "diagnostic": [
+    "2026-12-06T10:53:19.5504207Z FixedFringe.lean:28:9: error(lean.unknownIdentifier): Unknown constant `Bool.or_eq_true.mp`",
+    "2026-12-06T10:53:19.5505493Z FixedFringe.lean:28:40: error: Tactic `rcases` failed: `x✝ : ?m.43` is not an inductive datatype",
+    "2026-12-06T10:53:19.5506112Z FixedFringe.lean:49:9: error(lean.unknownIdentifier): Unknown constant `Bool.or_eq_true.mp`",
+    "2026-12-06T10:53:19.5506820Z FixedFringe.lean:49:41: error: Tactic `rcases` failed: `x✝ : ?m.28` is not an inductive datatype"
+  ],
+  "original_archive": {
+    "id": 15984460001,
+    "sha256": "d91f8a0cd0bffee3901423f09a4ffaaa3f7ffae5002a0e5b1b40ce91f2e6ca17"
+  },
+  "repair": "Use Bool.or_eq_true_iff.mp for logical elimination under Lean 4.33.1. All 111 direct handwritten Lean sources in the dependency directories were checked for the same projection."
+}

@@ -44,7 +44,7 @@ theorem apply_cap {s : Nat → Bool} {m bound w : Nat} (free : Free s (m+45))
   change mask s 0 (m+45) = mask s 0 m + 2^m * mask s m 45 at same
   have allowed := passes free
   rw [same,high] at allowed
-  rcases Bool.or_eq_true.mp test with within | impossible
+  rcases Bool.or_eq_true_iff.mp test with within | impossible
   · have boundOn := of_decide_eq_true within
     have equal : count s 0 m = count (mask s 0 m).testBit 0 m := by
       apply count_agree
@@ -59,7 +59,7 @@ def initial (m b : Nat) := (List.range (2^m)).all (fun u =>
 theorem initial_upper {s : Nat → Bool} {m b : Nat} (free : Free s m) (ok : initial m b = true) :
     count s 0 m ≤ b := by
   have test := List.all_eq_true.mp ok (mask s 0 m) (List.mem_range.mpr (mask_bounded s 0 m))
-  rcases Bool.or_eq_true.mp test with within | impossible
+  rcases Bool.or_eq_true_iff.mp test with within | impossible
   · have bound := of_decide_eq_true within
     have equal : count s 0 m = count (mask s 0 m).testBit 0 m := by
       apply count_agree

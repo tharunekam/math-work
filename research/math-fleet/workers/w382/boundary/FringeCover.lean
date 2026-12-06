@@ -68,7 +68,7 @@ theorem bound {s : Nat → Bool} (free : Free s 90) (width fixed available b : N
     (checked : tree.check width fixed available b = true) : count s 0 width ≤ b := by
   apply tree.sound free width fixed b present available _ checked
   intro j inside on
-  rcases Bool.or_eq_true.mp (List.all_eq_true.mp support j (List.mem_range.mpr inside)) with hit | forced
+  rcases Bool.or_eq_true_iff.mp (List.all_eq_true.mp support j (List.mem_range.mpr inside)) with hit | forced
   · exact hit
   · exact False.elim (Bool.noConfusion (on.symm.trans (FixedFringe.omitted free present forced)))
 

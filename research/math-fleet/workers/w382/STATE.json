@@ -48,8 +48,8 @@
     "lease_received": false
   },
   "research_checkpoint": {
-    "timestamp": "2026-12-06T09:59:36Z",
-    "scope": "The one-based canonical bound is 40 through 44 (original Lean run 47609214320). Native exhaustive certificates attain and bound 33 for width 68, with separate stock jobs for all 2,894 dense fringes and all three central populations. The full bound 40 at width 90 remains open in Lean."
+    "timestamp": "2026-12-06T10:59:51Z",
+    "scope": "The original kernel proves 40 through width 80 and the canonical bounds 40 through 44 at width 90. Width 82 has 19,193 independently checked integer certificates, all with one leaf, and a complete independent 41-site census. The one-based 90-site upper bound of 40 remains open in Lean."
   },
   "verified_parity_core": {
     "compiler": "4.33.1",
@@ -376,8 +376,8 @@
       "scope": "All265779 exact listed prefixes, with independently replayed geometric certificates, kernel-checked ranges, and a balanced final composition.",
       "catalogue_completeness_kernel_verified": false,
       "ordinary_kernel_replay": "pending",
-      "run": 47638005150,
-      "source": "6d8d095051326a99fabce9696d7271a9ecfffc73",
+      "run": 47640793698,
+      "source": "90c1125afdcd7e8f3b1c4a9347c358ba22483bbf",
       "original_checked_geometry_artifact": 15981873252,
       "original_checked_geometry_sha256": "0d07fce21b9fcb6039c8f606d9f403599d00001577ae76b5ade7f91f4ae957cb"
     },
@@ -546,8 +546,9 @@
       "independent_census_nodes": 1762907,
       "profiles_uint64le_sha256": "a9e8fcfab21aa189488ba5df3247dc429f618416c1588a3d41ebce2a5a59a64b",
       "original_provider_pages": 76,
-      "source": "wide/width82",
-      "stock_status": "pending"
+      "source": "cba70fc4c41e377a6e5949a6e60ab12877d32a58",
+      "stock_status": "pending",
+      "run": 47639928505
     }
   },
   "positive_witness_stability": {
@@ -665,28 +666,10 @@
     }
   },
   "current_upstream_check": {
-    "base": "d6f03651bd795383ed5eb6669b52fef1220ece0d",
-    "at": "2026-12-06 09:02:51 UTC",
-    "target": "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.lean",
-    "prerequisite": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
-    "blob": "ffe387a2847c98ca4565cea7325f28a89b393824",
-    "target_status": 404,
-    "prerequisite_same": true,
-    "latest_dec6_0958": {
-      "base": "bce7151c4149f0ea6432a7f84aa74e80772ce51b",
-      "files": [
-        [
-          "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.lean",
-          null,
-          "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
-        ],
-        [
-          "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.lean",
-          "ffe387a2847c98ca4565cea7325f28a89b393824",
-          null
-        ]
-      ]
-    }
+    "at": "2026-12-06T10:58:20Z",
+    "head": "36e56d8c9af22c4d22b6e3d8a1d191407c2dd7d7",
+    "target_exists": false,
+    "prerequisite_blob": "ffe387a2847c98ca4565cea7325f28a89b393824"
   },
   "independent_complete_native_proof": {
     "source": "9bd8355bc9c68d4f957da533658ad211f16e1467",
@@ -903,6 +886,14 @@
       "repair": "3e6c2c3558391900b98757383ae32ce579e67bbd",
       "run": 47617173263,
       "reason": "The original shared geometry completed its kernel audit before the runner received HTTP 403 advancing the worker ref. The repaired workflow retains the compiled objects and SHA-256 publication manifest."
+    },
+    "small_weight_replay": {
+      "source": "forest/small-weights21.json",
+      "original_weight": 2053890,
+      "new_weight": 76730,
+      "unique_templates": 1011,
+      "integer_leaves": 1094,
+      "ordinary_kernel_replay_of_reduced_bytes": false
     }
   },
   "inductive_capacities": {
@@ -1667,6 +1658,23 @@
       "split_and_applications": 47635223093,
       "central_cases": 47634721821,
       "fringes": 47633954050
+    },
+    "core_diagnostics": {
+      "source": "85bbdc09f7302b1c277990b0e5ef213308f4059a",
+      "run": 47635223093,
+      "job": 146036693640,
+      "conclusion": "failure",
+      "diagnostic": [
+        "2026-12-06T10:53:19.5504207Z FixedFringe.lean:28:9: error(lean.unknownIdentifier): Unknown constant `Bool.or_eq_true.mp`",
+        "2026-12-06T10:53:19.5505493Z FixedFringe.lean:28:40: error: Tactic `rcases` failed: `x✝ : ?m.43` is not an inductive datatype",
+        "2026-12-06T10:53:19.5506112Z FixedFringe.lean:49:9: error(lean.unknownIdentifier): Unknown constant `Bool.or_eq_true.mp`",
+        "2026-12-06T10:53:19.5506820Z FixedFringe.lean:49:41: error: Tactic `rcases` failed: `x✝ : ?m.28` is not an inductive datatype"
+      ],
+      "original_archive": {
+        "id": 15984460001,
+        "sha256": "d91f8a0cd0bffee3901423f09a4ffaaa3f7ffae5002a0e5b1b40ce91f2e6ca17"
+      },
+      "repair": "Use Bool.or_eq_true_iff.mp for logical elimination under Lean 4.33.1. All 111 direct handwritten Lean sources in the dependency directories were checked for the same projection."
     }
   },
   "boundary_root_scores": {
