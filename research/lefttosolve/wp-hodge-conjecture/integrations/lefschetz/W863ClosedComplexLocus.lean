@@ -1,7 +1,5 @@
 import HodgeConjecture.Lemmas.AlgebraicGeometry.ComplexPoint.ClosedImmersion
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Mathlib.AlgebraicGeometry.Properties
-import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
+import HodgeConjecture.Definitions.AlgebraicGeometry.Stratification.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
 
 /-! Analytic complex points of the reduced induced subscheme on a closed set.
@@ -18,25 +16,16 @@ variable (B : Over (Spec (CommRingCat.of ℂ))) (Z : Closeds B.left)
 noncomputable def scheme : Over (Spec (CommRingCat.of ℂ)) :=
   Over.mk ((Scheme.IdealSheafData.vanishingIdeal Z).subschemeι ≫ B.hom)
 
-/-- The subscheme is reduced because each affine chart is a quotient by a
-vanishing ideal, and such an ideal is radical. -/
-instance scheme_isReduced : IsReduced (scheme B Z).left := by
-  let I := Scheme.IdealSheafData.vanishingIdeal Z
-  change IsReduced I.subscheme
-  apply (IsReduced.iff_of_openCover (X := I.subscheme) I.subschemeCover.openCover).mpr
-  intro U
-  change IsReduced (Spec (CommRingCat.of (Γ(B.left, U) ⧸ I.ideal U)))
-  apply (affine_isReduced_iff _).mpr
-  apply (Ideal.isRadical_iff_quotient_reduced (I.ideal U)).mp
-  exact PrimeSpectrum.isRadical_vanishingIdeal (U.2.fromSpec ⁻¹' (Z : Set B.left))
+/-- The induced closed subscheme carries the donor's reduced structure. -/
+instance scheme_isReduced : IsReduced (scheme B Z).left :=
+  AlgebraicGeometry.reducedClosedSubscheme_isReduced Z
 
 /-- Inclusion of the corresponding closed subscheme over the complex base. -/
 noncomputable def inclusion : scheme B Z ⟶ B :=
   Over.homMk (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι rfl
 
-instance inclusion_isClosedImmersion : IsClosedImmersion (inclusion B Z).left := by
-  change IsClosedImmersion (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι
-  infer_instance
+instance inclusion_isClosedImmersion : IsClosedImmersion (inclusion B Z).left :=
+  AlgebraicGeometry.reducedClosedSubschemeι_isClosedImmersion Z
 
 /-- Ambient complex points whose underlying scheme point belongs to the closed set. -/
 def locus : Set (ComplexPoint B) := {y | y.underlying ∈ Z}

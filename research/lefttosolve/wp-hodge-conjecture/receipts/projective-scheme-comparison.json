@@ -16,8 +16,8 @@
       ]
     },
     "W863ClosedComplexLocus": {
-      "blob": "803dd7baa55dd45bbd4e09bcca325c50133890c9",
-      "bytes": 3155,
+      "blob": "376c5f4289ebb3c37fc3b52c4a706dd659cec84b",
+      "bytes": 2607,
       "declarations": [
         "AlgebraicGeometry.ClosedComplexLocus.scheme",
         "AlgebraicGeometry.ClosedComplexLocus.scheme_isReduced",
@@ -126,6 +126,18 @@
         "W863RegisteredSchemePairs.matrixPoint_natural",
         "W863RegisteredSchemePairs.exists_closed_immersion"
       ]
+    },
+    "W863RegisteredSchemeHomology": {
+      "blob": "f2457d21219db1119584f29aa4e7dd604c8032f7",
+      "bytes": 4781,
+      "declarations": [
+        "W863RegisteredSchemeHomology.transport",
+        "W863RegisteredSchemeHomology.schemeMap",
+        "W863RegisteredSchemeHomology.schemeMap_hom",
+        "W863RegisteredSchemeHomology.square",
+        "W863RegisteredSchemeHomology.image_iff",
+        "W863RegisteredSchemeHomology.registered_support_image"
+      ]
     }
   },
   "endpoint": "W863RegisteredScheme.exists_projective_scheme",
@@ -140,5 +152,61 @@
   "connected_endpoint": "W863ConnectedScheme.exists_connected_projective_scheme",
   "pair_endpoint": "W863RegisteredSchemePairs.exists_closed_immersion",
   "pair_conclusion": "For Y subset X with separately chosen homogeneous presentations, a closed immersion of two reduced projective schemes identifies the matrix map on analytic points with the actual subset inclusion. The proof combines the two sets of equations on Y.",
-  "connected_conclusion": "Analytic connectedness implies scheme connectedness by continuity of the underlying point map and the density of complex closed points."
+  "connected_conclusion": "Analytic connectedness implies scheme connectedness by continuity of the underlying point map and the density of complex closed points.",
+  "worker_dependencies": [
+    {
+      "module": "W863LinearPlanes",
+      "blob": "a89875c822b3dd6a586eb0b0efec631ce6f6a536"
+    },
+    {
+      "module": "W863PlanePresentation",
+      "blob": "7e7507d62659bb5797d8ea1a2ce49ba6082f1d7f"
+    },
+    {
+      "module": "W863PlaneTopology",
+      "blob": "5d84fb8316b9d289c8a9386e8c8e180d592ab917"
+    },
+    {
+      "module": "W863SingularSimplex",
+      "blob": "fde784c5db361bd798332a669116e0358260b2a4"
+    },
+    {
+      "module": "W863SingularChains",
+      "blob": "4f01471c1f3c0abdccb38b840ff69450f4fa8746"
+    },
+    {
+      "module": "W863SingularHomology",
+      "blob": "a342da6618017fe127e82e0251a21b5a972684b5"
+    },
+    {
+      "module": "W863SubtypeChains",
+      "blob": "237f962d172657a4bf4ca9c8d8dd0e7bf4380d9f"
+    },
+    {
+      "module": "W863SupportClasses",
+      "blob": "470d94491fd24e20c09b341bb2f704a7655b273d"
+    },
+    {
+      "module": "W863IntrinsicSupport",
+      "blob": "30538a6d955debd6cc7e201fddd63b2e7bd5304b"
+    },
+    {
+      "module": "W863SingularInclusion",
+      "blob": "645674394f40e2b9fdfb784518f58507c7b117fe"
+    },
+    {
+      "module": "W863ModuleClasses",
+      "blob": "00d3912c3a608da040a00577d5b628ae598e1795"
+    },
+    {
+      "module": "W863SingularClasses",
+      "blob": "ed7f620f0c49c7908cce473244119a9f5af3c8fa"
+    },
+    {
+      "module": "W863HomologyImage",
+      "blob": "faa6b7dc10e64d5213a1e0aed224acdc169ad1c7"
+    }
+  ],
+  "homology_endpoint": "W863RegisteredSchemeHomology.registered_support_image",
+  "homology_conclusion": "The fixed-support representative and registered filling are equivalent in every degree to membership in the range of AlgebraicTopology.Singular.homologyMap over the rationals for the realized closed immersion. This uses the donor's literal singular homology functor."
 }

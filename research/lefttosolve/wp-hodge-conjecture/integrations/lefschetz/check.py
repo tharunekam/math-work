@@ -67,13 +67,30 @@ sources = {
     "OMAReductions.R_wp_hodge_conjecture_R1": (
         registered / "reductions/wp-hodge-conjecture.R1.lean", [], "cb32d038145b3bdac3941eebfd41887b6c2a8c2d"),
 }
-for name in ["W863LinearPlanes", "W863PlanePresentation", "W863PlaneTopology", *extra]:
+visiting = set()
+
+
+def register(name):
+    if name in sources:
+        return
+    if name in visiting:
+        raise ValueError(f"Cyclic worker import at {name}")
+    if name not in extra and name not in ordinary:
+        raise ValueError(f"Unknown worker module {name}")
+    visiting.add(name)
     path = (integration if name in extra else research) / f"{name}.lean"
+    for dep in re.findall(r"^import (W863[A-Za-z0-9_]+)\s*$", path.read_text(), re.M):
+        register(dep)
     source_oid = blob_at(worker, receipt["worker"], path.relative_to(worker))
     names = extra[name] if name in extra else ordinary[name]
     if not names or len(names) != len(set(names)):
         raise ValueError(f"Invalid public declarations for {name}")
     sources[name] = (path, names, source_oid)
+    visiting.remove(name)
+
+
+for module in extra:
+    register(module)
 
 built = set()
 for name, (source, decls, expected) in sources.items():
@@ -103,8 +120,10 @@ for name, (source, decls, expected) in sources.items():
     olean = lib / relative.with_suffix(".olean")
     olean.parent.mkdir(exist_ok=True, parents=True)
     args = ["lake", "env", "lean"]
+    if name in extra:
+        args.append("-DautoImplicit=false")
     if decls:
-        args += ["-DautoImplicit=false", "-DwarningAsError=true"]
+        args.append("-DwarningAsError=true")
     if not run([*args, "-o", str(olean.relative_to(root)), str(lean)], name):
         continue
     if decls:
