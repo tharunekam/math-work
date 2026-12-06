@@ -20,6 +20,10 @@ def main():
         "PrimeGrowth": ("Fleet687.PrimeGrowth", [
             "extend_by_two", "growth_at_prime", "growth_between", "maximum_is_odd",
         ]),
+        "WheelReflection": ("Fleet687.WheelReflection", [
+            "coprime_iff_at_opposite", "reflect_gap", "unit_near_half_multiple",
+            "long_gap_not_centered", "long_gap_has_distinct_reflection",
+        ]),
         "PrimeCountBridge": ("Fleet687.PrimeCount", [
             "covered_lt_window", "prime_count_majorant", "eventually_log_square",
             "little_o_of_quadratic", "residual_of_quadratic",

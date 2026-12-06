@@ -7,6 +7,9 @@ on:
       - 'research/math-fleet/workers/w843/late-primes/TailMatching.lean'
       - 'research/math-fleet/workers/w843/quadratic/QuadraticResidual.lean'
       - 'research/math-fleet/workers/w843/quadratic/PrimeCountBridge.lean'
+      - 'research/math-fleet/workers/w843/quadratic/WheelReflection.lean'
+      - 'research/math-fleet/workers/w843/quadratic/replay-wheel-gaps.mjs'
+      - 'research/math-fleet/workers/w843/quadratic/wheel-gaps.json'
       - 'research/math-fleet/workers/w843/quadratic/PrimeGrowth.lean'
       - 'research/math-fleet/workers/w843/quadratic/ParityQuotient.lean'
       - 'research/math-fleet/workers/w843/quadratic/check.py'
@@ -110,6 +113,17 @@ jobs:
           test -s "$results/QuadraticResidual.olean"
           cd formal
           lake env python3 -I "$src/quadratic/check.py" "$src/quadratic/ParityQuotient.lean" "$results"
+      - name: Check periodic reflection of complete coprime gaps
+        if: success() || failure()
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          src="$PWD/evidence/$WORKER"
+          results="$PWD/results"
+          node "$src/quadratic/replay-wheel-gaps.mjs" > "$results/wheel-gaps.json"
+          cmp "$src/quadratic/wheel-gaps.json" "$results/wheel-gaps.json"
+          cd formal
+          lake env python3 -I "$src/quadratic/check.py" "$src/quadratic/WheelReflection.lean" "$results"
       - name: Archive compiler output and source digests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
