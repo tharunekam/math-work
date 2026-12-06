@@ -31,8 +31,8 @@ theorem same_initial_west (c : Int) (west : c≤64) : observe false 0 c=observe 
   simp only [observe,rows,Int.natCast_zero,Int.add_zero]
   by_cases negative : c<0
   · simp only [pixel,if_pos negative]
-  · have prefix : seed false % 2^65=seed true % 2^65 := by decide +kernel
-    have bit := congrArg (fun n : Nat => n.testBit c.toNat) prefix
+  · have observations : seed false % 2^65=seed true % 2^65 := by decide +kernel
+    have bit := congrArg (fun n : Nat => n.testBit c.toNat) observations
     simp only [Nat.testBit_mod_two_pow,decide_eq_true (show c.toNat<65 by omega),Bool.true_and] at bit
     simpa only [pixel,if_neg negative] using bit
 

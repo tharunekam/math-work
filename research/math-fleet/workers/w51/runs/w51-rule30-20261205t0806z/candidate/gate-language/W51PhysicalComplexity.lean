@@ -41,8 +41,8 @@ private theorem has_extension (s : Nat → Int → Bool) (N p d w : Nat) (h : re
     have hi := Nat.le_trans (Nat.le_max_left T cut) late
     cases z : s (N+t) ((d+1 : Nat) : Int) with
     | false =>
-      exact False.elim (absent ⟨t,lo,by rw [stamp,word,z]⟩)
-    | true => exact ⟨t,hi,by rw [stamp,word,z]⟩
+      exact False.elim (absent ⟨t,lo,by rw [stamp,word,z]; rfl⟩)
+    | true => exact ⟨t,hi,by rw [stamp,word,z]; rfl⟩
 
 private theorem split_at (s : Nat → Int → Bool)
     (start : ∀ i, s 0 i=decide (i=0)) (update : W51.Word13.Evolves s)
@@ -55,8 +55,8 @@ private theorem split_at (s : Nat → Int → Bool)
         recurrent s N p (d+1) (2*v+1) := by
     refine ⟨w,small,?_,?_,?_⟩
     · intro T; obtain ⟨t,h,a,_⟩ := both false T; exact ⟨t,h,a⟩
-    · intro T; obtain ⟨t,h,a,b⟩ := both false T; exact ⟨t,h,by rw [stamp,a,b]⟩
-    · intro T; obtain ⟨t,h,a,b⟩ := both true T; exact ⟨t,h,by rw [stamp,a,b]⟩
+    · intro T; obtain ⟨t,h,a,b⟩ := both false T; exact ⟨t,h,by rw [stamp,a,b]; rfl⟩
+    · intro T; obtain ⟨t,h,a,b⟩ := both true T; exact ⟨t,h,by rw [stamp,a,b]; rfl⟩
   cases d with
   | zero =>
     obtain ⟨r,hr,_,non⟩ := aperiodic_white_phase s start update N p hp center

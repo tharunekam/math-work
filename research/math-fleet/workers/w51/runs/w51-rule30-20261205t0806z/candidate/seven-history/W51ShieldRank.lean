@@ -25,8 +25,9 @@ def allIn (f : Nat → Bool) : Nat → Nat → Bool
   | d+1,a => allIn f d a && allIn f d (a+2^d)
 
 theorem allIn_merge {f : Nat → Bool} {d a : Nat} (left : allIn f d a = true)
-    (right : allIn f d (a+2^d) = true) : allIn f (d+1) a = true :=
-  Bool.and_eq_true.mpr ⟨left,right⟩
+    (right : allIn f d (a+2^d) = true) : allIn f (d+1) a = true := by
+  change (allIn f d a && allIn f d (a+2^d))=true
+  rw [left,right]
 
 theorem allIn_elim (f : Nat → Bool) (d a n : Nat) (ok : allIn f d a = true)
     (lo : a ≤ n) (hi : n < a+2^d) : f n = true := by
@@ -35,7 +36,9 @@ theorem allIn_elim (f : Nat → Bool) (d a n : Nat) (ok : allIn f d a = true)
     have eq : n=a := by simp only [Nat.pow_zero] at hi; omega
     simpa only [eq, allIn] using ok
   | succ d ih =>
-    have halves := Bool.and_eq_true.mp ok
+    change (allIn f d a && allIn f d (a+2^d))=true at ok
+    have halves : allIn f d a=true ∧ allIn f d (a+2^d)=true := by
+      cases first : allIn f d a <;> cases second : allIn f d (a+2^d) <;> simp_all
     rw [Nat.pow_succ] at hi
     by_cases left : n<a+2^d
     · exact ih a halves.1 lo left

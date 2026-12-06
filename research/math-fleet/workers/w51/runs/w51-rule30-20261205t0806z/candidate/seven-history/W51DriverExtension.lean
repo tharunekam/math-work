@@ -17,7 +17,9 @@ def full (u : Nat → Nat → Bool) (t : Nat) (i : Int) : Bool :=
   if i<0 then west u (-i).toNat t else u t i.toNat
 
 theorem east_value (u : Nat → Nat → Bool) (t p : Nat) :
-    full u t (p : Int)=u t p := by simp [full]
+    full u t (p : Int)=u t p := by
+  have nonnegative : ¬(p : Int)<0 := by omega
+  simp only [full,if_neg nonnegative,Int.toNat_natCast]
 
 theorem west_value (u : Nat → Nat → Bool) (t p : Nat) :
     full u t (-(p : Int))=west u p t := by
@@ -37,7 +39,8 @@ theorem evolves (u : Nat → Nat → Bool)
   by_cases zero : i=0
   · subst i
     rw [show (0 : Int)-1=-(1 : Int) by omega,
-      show (0 : Int)+1=1 by omega,west_value,east_value,east_value,east_value]
+      show (0 : Int)+1=1 by omega,west_value u t 1,
+      east_value u (t+1) 0,east_value u t 0,east_value u t 1]
     change u (t+1) 0=xor (xor (u (t+1) 0) (u t 0 || u t 1)) (u t 0 || u t 1)
     exact inverse _ _
   by_cases positive : 0<i

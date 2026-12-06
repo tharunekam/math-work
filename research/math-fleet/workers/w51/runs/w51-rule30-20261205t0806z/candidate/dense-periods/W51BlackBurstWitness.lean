@@ -127,6 +127,8 @@ private theorem occurs (s : Nat → Int → Bool) (start : ∀ c, s 0 c=decide (
   let J := index i b
   let c := (J : Int)-(A : Int)
   obtain ⟨len,jb,_,top,l,r,h,last⟩ := table ⟨i,hi⟩ b
+  change badLength i≤6 at len
+  change whiteTick i<badLength i at jb
   change A+9+badLength i≤724 at top
   change A≤J+470 at l
   change J≤A+470 at r
@@ -159,6 +161,8 @@ theorem exact_bursts (s : Nat → Int → Bool) (start : ∀ c, s 0 c=decide (c=
     · exact ok
     · obtain ⟨i,len,word⟩ := bad
       obtain ⟨_,jb,white,_,_,_,_,_⟩ := table i false
+      change badLength i.val=l at len
+      change badWord i.val=w at word
       rw [←len,←word] at unique
       obtain ⟨z,h⟩ := unique (whiteTick i.val) jb white
       have forced (b : Bool) : b=z := by

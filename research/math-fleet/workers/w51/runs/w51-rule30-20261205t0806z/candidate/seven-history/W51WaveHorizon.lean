@@ -111,7 +111,7 @@ theorem physical (s v : Nat → Int → Bool) (hs : Evolves s) (hv : Evolves v)
     (t : Nat) (ht : t<4*j) : s (A+r+t) (c+1)=v (B+r+t) (d+1) := by
   exact agreement (window s (A+r) c) (window v (B+r) d)
     (window_step s hs _ _) (window_step v hv _ _) (fun n => by simpa only [window,Int.natCast_zero,Int.add_zero] using common n)
-    j (fun k hk => pulse_at s hs A r c j k long hk) (fun k hk => pulse_at v hv B r d j k long hk) t ht
+    j (fun k hk => pulse_at s hs A r c rs j k long hk) (fun k hk => pulse_at v hv B r d rv j k long hk) t ht
 
 #print axioms window_step
 #print axioms pulse_at

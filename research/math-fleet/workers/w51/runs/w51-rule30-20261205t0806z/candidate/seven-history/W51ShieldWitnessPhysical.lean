@@ -18,7 +18,7 @@ private theorem pixel_next (w : Nat) (i : Int) :
   · simp [pixel,negative,show i-1<0 by omega,show i-2<0 by omega]
   by_cases zero : i=0
   · subst i
-    simp [pixel,next,Nat.testBit_xor,Nat.testBit_or,Nat.testBit_shiftLeft]
+    simp [pixel,next]
   by_cases one : i=1
   · subst i
     simp [pixel,next,Nat.testBit_xor,Nat.testBit_or,Nat.testBit_shiftLeft]
