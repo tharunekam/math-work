@@ -1,0 +1,64 @@
+name: Check all 18,937 distance-four graph states with packed adjacency rows
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-packed-graph.yml'
+      - 'research/math-fleet/workers/w402/checker/packed-graph-actions.json'
+      - 'research/math-fleet/workers/w402/search/check_packed_graph.py'
+      - 'research/math-fleet/workers/w402/search/packed_graph_actions.mjs'
+      - 'research/math-fleet/workers/w402/explicit/PackedGraphLookup.lean'
+permissions:
+  contents: read
+jobs:
+  distance-four:
+    runs-on: macos-15
+    timeout-minutes: 345
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - name: Read the exact worker source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Read the pinned upstream Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Verify and unpack native Darwin Lean
+        if: runner.os == 'macOS'
+        run: |
+          set -euo pipefail
+          brew install zstd
+          mkdir -p replay/receipts
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$archive" | shasum -a 256 -c | tee replay/receipts/toolchain-archive.log
+          mkdir -p "$RUNNER_TEMP/w402-pinned-lean"
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP/w402-pinned-lean"
+          lean_bin="$RUNNER_TEMP/w402-pinned-lean/lean-4.33.1-darwin_aarch64/bin"
+          test -x "$lean_bin/lean"
+          printf 'W402_LEAN_BIN=%s\n' "$lean_bin" >> "$GITHUB_ENV"
+          printf '%s\n' "$lean_bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check the packed degree and cycle witnesses for every distance-four state
+        run: |
+          python3 research/math-fleet/workers/w402/search/check_packed_graph.py research/math-fleet/workers/w402 mathlib replay "$W402_LEAN_BIN" 4
+      - name: Preserve original compiler output, page sources and checked Lean objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-packed-adjacency-distance4-${{ github.run_id }}
+          path: |
+            replay/receipts
+            replay/kernel/*.lean
+            replay/kernel/*.olean*
+            replay/kernel/*.ir
+            replay/kernel/*.ilean
+          retention-days: 30
