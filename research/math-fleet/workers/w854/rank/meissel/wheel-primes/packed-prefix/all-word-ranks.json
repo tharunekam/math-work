@@ -1,0 +1,36 @@
+{
+  "generic_parent": {
+    "worker": "research/math-fleet/w844",
+    "commit": "67bc22339242e67f1415b91579541d245355fdc7",
+    "module": "OMAReductions.W844PackedCount",
+    "source_blob": "67c5764449f5fd109188735c2022c16b5e4e0f06",
+    "kernel_run": 47673325400
+  },
+  "source_word_table": {
+    "commit": "1cfc527b6273d13b82348f9ed8f52cae0c44006f",
+    "blob": "0af7d22c2ebf8c4dac85ad316e3c854ec5d9772e",
+    "packets": 93,
+    "words": 1488
+  },
+  "comparison": {
+    "lengths": [
+      0,
+      128
+    ],
+    "distinct_word_length_pairs": 191952,
+    "all_equal": true,
+    "rank_sum": "3717923",
+    "controls": [
+      "original finite 256-entry byte lookup and byte recursion",
+      "independent sum of individual bit values",
+      "three masked additions, reduction modulo 255"
+    ],
+    "v8_ms_initial_unspecialized": [
+      706,
+      152
+    ]
+  },
+  "theorem": "W854.Prefix128.rank_eq word len (small : len ≤ 128)",
+  "status": "Lean proof candidate awaiting native compilation. The programmed equality checks pass. No publication or replacement of the current full target has been made.",
+  "credit": "The packed digit arithmetic is the W844 packed count development. W854 specializes it to 128-bit prime-rank prefixes and uses the existing certified Colton/Mathlib wheel data."
+}
