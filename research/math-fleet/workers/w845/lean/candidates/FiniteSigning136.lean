@@ -57,7 +57,16 @@ theorem of_certificate (n : ℕ) (masks : Array ℕ) (history : Array (Array ℤ
   have step (i : Fin 9) : c (9-i.val) (row history i.val) = row history (i.val+1) := hsteps i
   have result : parts.foldr c (unitRow (n+1)) = row history 9 := by
     change c 1 (c 2 (c 3 (c 4 (c 5 (c 6 (c 7 (c 8 (c 9 (unitRow (n+1)))))))))) = _
-    rw [hbase, step 0, step 1, step 2, step 3, step 4, step 5, step 6, step 7, step 8]
+    have e0 : c 9 (row history 0) = row history 1 := step (0 : Fin 9)
+    have e1 : c 8 (row history 1) = row history 2 := step (1 : Fin 9)
+    have e2 : c 7 (row history 2) = row history 3 := step (2 : Fin 9)
+    have e3 : c 6 (row history 3) = row history 4 := step (3 : Fin 9)
+    have e4 : c 5 (row history 4) = row history 5 := step (4 : Fin 9)
+    have e5 : c 4 (row history 5) = row history 6 := step (5 : Fin 9)
+    have e6 : c 3 (row history 6) = row history 7 := step (6 : Fin 9)
+    have e7 : c 2 (row history 7) = row history 8 := step (7 : Fin 9)
+    have e8 : c 1 (row history 8) = row history 9 := step (8 : Fin 9)
+    rw [hbase, e0, e1, e2, e3, e4, e5, e6, e7, e8]
   have bounded (i : ℕ) (hi : i < n+1) :
       |coeff i (∏ k ∈ Finset.Icc 1 9, signedFactor k (choice masks k))| ≤ 1 := by
     have h := hflat ⟨i,hi⟩

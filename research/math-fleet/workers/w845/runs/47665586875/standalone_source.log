@@ -1,0 +1,15 @@
+W28Candidate.lean:60:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  c (9 - ↑0) (row history ↑0)
+in the target expression
+  c 1 (c 2 (c 3 (c 4 (c 5 (c 6 (c 7 (c 8 (c 9 (row history 0))))))))) = row history 9
+
+n : ℕ
+masks : Array ℕ
+history : Array (Array ℤ)
+hbase : unitRow (n + 1) = row history 0
+hsteps : ∀ (i : Fin 9), convolve (n + 1) masks (9 - ↑i) (row history ↑i) = row history (↑i + 1)
+hflat : ∀ (i : Fin (n + 1)), |(row history 9)[↑i]?.getD 0| ≤ 1
+parts : List ℕ := [1, 2, 3, 4, 5, 6, 7, 8, 9]
+c : ℕ → Array ℤ → Array ℤ := convolve (n + 1) masks
+step : ∀ (i : Fin 9), c (9 - ↑i) (row history ↑i) = row history (↑i + 1)
+⊢ c 1 (c 2 (c 3 (c 4 (c 5 (c 6 (c 7 (c 8 (c 9 (row history 0))))))))) = row history 9
