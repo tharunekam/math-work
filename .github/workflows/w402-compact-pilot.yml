@@ -1,0 +1,83 @@
+name: Verify the smallest and largest finite marked-shell subcases of Erdos 64
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-compact-pilot.yml'
+      - 'research/math-fleet/workers/w402/search/build_compact_shell_parts.mjs'
+      - 'research/math-fleet/workers/w402/checker/prepare_compact_pilot.py'
+permissions:
+  contents: read
+env:
+  CANONICAL: ccc8ffbd9790cc00f9122cd4a36d819fb4c13e36
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  WORKER: evidence/research/math-fleet/workers/w402
+jobs:
+  stock:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - region: smallest
+            runner: ubuntu-22.04
+          - region: largest
+            runner: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 100
+    env:
+      LANE: ${{ matrix.region }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Regenerate all ten finite subcases and verify them with canonical lint
+        run: |
+          node "$WORKER/search/build_compact_shell_parts.mjs" "$WORKER" packet/files
+          python3 "$WORKER/checker/prepare_compact_pilot.py" "$WORKER" canonical packet
+      - name: Run the unmodified canonical checker on the selected marked-diagram theorem
+        run: bash "$WORKER/checker/check_public_packet.sh"
+      - name: Record the diagnostic stock verdict on the finite subcase
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os
+          from pathlib import Path
+          for name in (Path("packet")/(os.environ["LANE"]+".txt")).read_text().splitlines():
+              stem=Path(name).stem
+              raw=(Path("result")/(stem+"-verdict.json")).read_bytes()
+              r=json.loads(raw)
+              assert r["file"] == name and r["verdict"] == "accepted" and r["ok"] is True and not r["errors"]
+              print("W402_MARKED_SHELL_PILOT "+json.dumps({"path":name,"sha256":hashlib.sha256(raw).hexdigest(),"base64":base64.b64encode(raw).decode()}))
+          PY
+      - name: Archive exact source bytes, canonical lint and raw checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-compact-pilot-${{ matrix.region }}-${{ github.run_id }}
+          path: |
+            packet/
+            result/
+          retention-days: 30
