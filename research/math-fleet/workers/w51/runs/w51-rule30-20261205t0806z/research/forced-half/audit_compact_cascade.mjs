@@ -17,3 +17,4 @@ function auditCascade(){
     let p=tower(0);for(let j=0;j<H;j++){p=step(p,k,Number(history[k]>>BigInt(j)&1n));if(p!==tower(j+1))throw Error("physical mismatch");physical++;}}
   return {all_initial_states_through:8,checks:tested,independent_physical_column_checks:physical,small:data};
 }
+console.log(JSON.stringify(auditCascade(),null,2));
