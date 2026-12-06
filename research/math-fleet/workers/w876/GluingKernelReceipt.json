@@ -1,6 +1,6 @@
 {
-  "verification_scope": "Seven auxiliary theorems for the Sidon gluing construction; standalone Lean modules importing Init.",
-  "worker_commit": "bc6839e7bc323c39db279d33782d48a2d61c6b38",
+  "verification_scope": "Eight auxiliary theorems for the Sidon gluing construction, checked in four Lean modules using Init and the recorded local dependencies.",
+  "worker_commit": "01c8d2da8019fffb4ccc9d1024d0e78a220e919f",
   "worker_directory": "research/math-fleet/workers/w876",
   "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "distribution": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
@@ -102,6 +102,46 @@
         "review_source": "import ResidueWindow\n#print axioms SidonGluing.residue_window_excludes\n#print axioms SidonGluing.residue_after_cut\n#print axioms SidonGluing.arc_after_cut\n",
         "exit_status": 0,
         "stdout": "'SidonGluing.residue_window_excludes' depends on axioms: [propext, Quot.sound]\n'SidonGluing.residue_after_cut' depends on axioms: [propext, Quot.sound]\n'SidonGluing.arc_after_cut' depends on axioms: [propext, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    {
+      "source": "WindowGluing.lean",
+      "source_sha256": "a92c17ab99c75c6525c27d4864700812ee2a1e35cb9c575a5cc5d96f192fb3ae",
+      "olean_sha256": "1136f1087b052a1140428be46d7b5f259ed954b99552f01b3a8d7ec79dde775f",
+      "dependencies": {
+        "SeparatedGluing.lean": "102169f93613d18b0edcdd27fde647974240ba718d59102658ea08d7eb0a1e03",
+        "ResidueWindow.lean": "9da3c35106b9229993fe8b71d30b95d46142efb19485d7155aa2b5adca159021"
+      },
+      "compile": {
+        "argv": [
+          "pinned/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "core-check/WindowGluing.olean",
+          "WindowGluing.lean"
+        ],
+        "env": {
+          "LEAN_PATH": "core-check"
+        },
+        "exit_status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "argv": [
+          "pinned/lean-4.33.1-linux/bin/lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "core-check/ReviewCombined.lean"
+        ],
+        "env": {
+          "LEAN_PATH": "core-check"
+        },
+        "review_source": "import WindowGluing\n#print axioms SidonGluing.sidon_union_of_residue_window\n",
+        "exit_status": 0,
+        "stdout": "'SidonGluing.sidon_union_of_residue_window' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
         "stderr": ""
       }
     }
