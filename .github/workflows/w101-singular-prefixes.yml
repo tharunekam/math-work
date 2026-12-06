@@ -1,0 +1,57 @@
+name: W101 exact prefix covers from singular contact diagrams
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-singular-prefixes.yml']
+permissions:
+  contents: read
+jobs:
+  construct:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [cover, geometry]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 43200225e28897e1912d9c64649192ad0e0e48d4
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-diagonal-results/47542798706/joined-catalogue.zip
+            /research/math-fleet/workers/w101/packing/n51-diagonal/jandhyala-oblong-donors-248.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/resta34/contact_lifts.mjs
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/*.mjs
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/census-*.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/low52-*.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/extra-low52-cover.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/siss/index_high_prefix_seeds.mjs
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/siss/any_high_prefix.mjs
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/siss22-high/pinned-catalog-62136/*
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/raw_anchor_sweep.mjs
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/complete-square-index.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/raw-new-*.deflate.b64
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/one-single-global/all-41290-low-square-masks.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/strip-squares/index.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/strip-squares/squares-*.json
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/strip-squares/low52/event_projection.mjs
+      - name: Check pinned inputs and search disjoint physical constructions
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 43200225e28897e1912d9c64649192ad0e0e48d4
+          mkdir -p results
+          git rev-parse HEAD > results/commit
+          node --version > results/node-version
+          node --check research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/search_singular_prefixes.mjs
+          node --max-old-space-size=4900 research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/jandhyala-lifts/search_singular_prefixes.mjs "$MODE" | tee results/search.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-jandhyala-${{ matrix.mode }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
