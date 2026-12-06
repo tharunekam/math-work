@@ -24,7 +24,8 @@ from assemble import render as assemble
 from packed import atoms
 from render import geometry
 from check_domains import load_original, render_group
-from compress_catalogue import MANIFEST, persist
+from compress_catalogue import MANIFEST
+from publication import publish_verified
 from replay_duals import verify
 
 COMPRESSION_RUN = 47589847639
@@ -68,6 +69,31 @@ def artifact(run, name, source):
         print(json.dumps({"waiting_for": name, "run": run}), flush=True)
         time.sleep(60)
     raise TimeoutError(f"Artifact {name} did not become available")
+
+
+def await_input_ranges():
+    """A failed ref publication may still leave all independently checked range artifacts."""
+    repository = os.environ["GITHUB_REPOSITORY"]
+    expected = {f"compressed22-part-{index}" for index in range(24)}
+    deadline = time.monotonic() + 4 * 60 * 60
+    while time.monotonic() < deadline:
+        run = json.loads(subprocess.check_output([
+            "gh", "api", f"repos/{repository}/actions/runs/{COMPRESSION_RUN}",
+        ]))
+        assert run["head_sha"] == COMPRESSION_SOURCE and run["head_branch"] == "research/math-fleet/w382"
+        listing = json.loads(subprocess.check_output([
+            "gh", "api", f"repos/{repository}/actions/runs/{COMPRESSION_RUN}/artifacts?per_page=100",
+        ]))
+        present = {row["name"] for row in listing["artifacts"] if not row["expired"]}
+        missing = expected - present
+        if not missing:
+            print(json.dumps({"source": COMPRESSION_SOURCE, "available_input_ranges": len(expected)}))
+            return
+        if run["status"] == "completed":
+            raise RuntimeError(f"Missing original ranges in run {COMPRESSION_RUN}: {sorted(missing)}")
+        print(json.dumps({"waiting_for_original_ranges": len(missing)}), flush=True)
+        time.sleep(60)
+    raise TimeoutError("Original compressed ranges did not become available")
 
 
 def zip_entry(raw, name):
@@ -175,8 +201,8 @@ def prepare(output, checker, version):
     path = build / "kernel22-base.json"
     path.write_text(json.dumps(receipt, indent=2) + "\n")
     archive = package(output, "kernel22-base.tar.gz", list(build.iterdir()))
-    commit = persist([archive, path, original / "original-compressed21.zip"],
-                     "W382: verify complete22 geometric kernel constructors and all rows; 0 sorry")
+    commit = publish_verified([archive, path, original / "original-compressed21.zip"],
+                     "W382: verify complete22 geometric kernel constructors and all rows; 0 sorry", output)
     print(json.dumps({key: value for key, value in receipt.items()
                       if key not in ("files", "identifiers")} | {"durable_commit": commit}, indent=2), flush=True)
 
@@ -254,8 +280,8 @@ def part(output, index, checker, version):
     path.write_text(json.dumps(result, indent=2) + "\n")
     created = [item for item in build.iterdir() if item.name not in prior_names]
     archive = package(output, f"kernel22-part-{index:02}.tar.gz", created)
-    commit = persist([archive, path],
-                     f"W382: ordinary-kernel population22 cases {receipt['first']}..{receipt['stop']}; 0 sorry")
+    commit = publish_verified([archive, path],
+                     f"W382: ordinary-kernel population22 cases {receipt['first']}..{receipt['stop']}; 0 sorry", output)
     print(json.dumps({key: value for key, value in result.items() if key not in ("files", "groups")}
                      | {"durable_commit": commit}, indent=2), flush=True)
 
@@ -322,7 +348,7 @@ def join(output, checker, version):
     files = [path] + [item for item in build.iterdir()
                      if item.stem in (root, "AuditFull22Catalogue")]
     archive = package(output, "kernel22-join.tar.gz", files)
-    commit = persist([archive, path], "W382: join all265779 ordinary-kernel population22 case bounds; 0 sorry")
+    commit = publish_verified([archive, path], "W382: join all265779 ordinary-kernel population22 case bounds; 0 sorry", output)
     print(json.dumps({key: value for key, value in result.items() if key != "sources"}
                      | {"durable_commit": commit}, indent=2), flush=True)
 

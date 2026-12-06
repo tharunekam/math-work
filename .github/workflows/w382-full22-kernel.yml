@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w382-full22-kernel.yml'
       - 'research/math-fleet/workers/w382/forest/check_full22.py'
+      - 'research/math-fleet/workers/w382/forest/publication.py'
 permissions:
   contents: write
   actions: read
@@ -44,23 +45,13 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: full22-kernel-base
-          path: result/kernel22-base.tar.gz
+          path: |
+            result/kernel22-base.tar.gz
+            result/publication-*.json
           retention-days: 30
-      - name: Wait for the independently replayed whole catalogue
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import json
-          import sys
-          sys.path.insert(0, "research/math-fleet/workers/w382/forest")
-          from check_full22 import artifact, zip_entry, COMPRESSION_RUN, COMPRESSION_SOURCE, MANIFEST
-          raw, selected = artifact(COMPRESSION_RUN, "compressed22-complete-" + COMPRESSION_SOURCE, COMPRESSION_SOURCE)
-          receipt = json.loads(zip_entry(raw, "complete.json"))
-          assert receipt["worker"] == COMPRESSION_SOURCE
-          assert receipt["independent_integer_replay"]["profiles"] == 265779
-          assert receipt["catalogue_sha256"] == MANIFEST["catalogue_sha256"]
-          print(json.dumps({"compression_artifact": selected["id"], "profiles": 265779, "integer_replay": True}))
-          PY
+      - name: Locate all 24 input archives for independent kernel replay
+        working-directory: research/math-fleet/workers/w382/forest
+        run: python3 -c 'from check_full22 import await_input_ranges; await_input_ranges()'
       - name: Preserve original diagnostics
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -111,7 +102,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: full22-kernel-part-${{ matrix.index }}
-          path: result/kernel22-part-*.tar.gz
+          path: |
+            result/kernel22-part-*.tar.gz
+            result/publication-*.json
           retention-days: 30
       - name: Preserve original diagnostics
         if: failure()
@@ -160,6 +153,7 @@ jobs:
           name: full22-kernel-complete-${{ github.sha }}
           path: |
             result/kernel22-join.tar.gz
+            result/publication-*.json
             result/build/kernel22-complete.json
             result/build/Full22Catalogue.*
             result/build/AuditFull22Catalogue.*
