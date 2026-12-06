@@ -308,6 +308,37 @@ private theorem first_unique (s : Nat → Int → Bool) (T : Nat) (c : Int) (i j
       contradiction
     · omega
 
+/-- The necessary distance bounds hold in any two-sided trajectory. -/
+theorem physical_distance (s : Nat → Int → Bool) (ev : Evolves s) (r d : Nat) (positive : 0<r)
+    (short : r≤8) (nonzero : 0<d) (run : W51.BlackWave.EndRun s 0 r 0)
+    (actual : W51.ShortBlackRelease.FirstEast s r 0 (d-1)) : DistanceSet r d := by
+  by_cases small : r≤3
+  · exact Or.inl small
+  · by_cases middle : r≤5
+    · refine Or.inr (Or.inl ⟨middle,?_⟩)
+      intro bad
+      have forbids := W51.ShortBlackRelease.four s ev (r-4) 0
+        (fun t lt => run.1 (r-4+t) (Nat.zero_le _) (by omega))
+      rw [show r-4+4=r by omega] at forbids
+      subst d
+      exact forbids actual
+    · by_cases under : r≤7
+      · obtain ⟨j,mem,one⟩ := W51.ShortBlackRelease.six s ev (r-6) 0
+          (fun t lt => run.1 (r-6+t) (Nat.zero_le _) (by omega))
+        rw [show r-6+6=r by omega] at one
+        have same := first_unique s r 0 j (d-1) one actual
+        simp at mem
+        unfold DistanceSet
+        omega
+      · have eq : r=8 := by omega
+        subst r
+        obtain ⟨j,mem,one⟩ := W51.ShortBlackRelease.eight s ev 0 0
+          (fun t lt => by simpa only [Nat.zero_add] using run.1 t (Nat.zero_le _) (by omega))
+        have same := first_unique s 8 0 j (d-1) one actual
+        simp at mem
+        unfold DistanceSet
+        omega
+
 /-- Complete first-eastern-black distance spectrum for all black
 stretches shorter than the sponsor's rigid nine-tick reset. The
 existential uses a finite two-sided initial configuration throughout. -/
@@ -318,32 +349,7 @@ theorem spectrum (r d : Nat) (positive : 0<r) (short : r≤8) (nonzero : 0<d) :
         DistanceSet r d := by
   constructor
   · rintro ⟨s,B,ev,_,run,actual⟩
-    by_cases small : r≤3
-    · exact Or.inl small
-    · by_cases middle : r≤5
-      · refine Or.inr (Or.inl ⟨middle,?_⟩)
-        intro bad
-        have forbids := W51.ShortBlackRelease.four s ev (r-4) 0
-          (fun t lt => run.1 (r-4+t) (Nat.zero_le _) (by omega))
-        rw [show r-4+4=r by omega] at forbids
-        subst d
-        exact forbids actual
-      · by_cases under : r≤7
-        · obtain ⟨j,mem,one⟩ := W51.ShortBlackRelease.six s ev (r-6) 0
-            (fun t lt => run.1 (r-6+t) (Nat.zero_le _) (by omega))
-          rw [show r-6+6=r by omega] at one
-          have same := first_unique s r 0 j (d-1) one actual
-          simp at mem
-          unfold DistanceSet
-          omega
-        · have eq : r=8 := by omega
-          subst r
-          obtain ⟨j,mem,one⟩ := W51.ShortBlackRelease.eight s ev 0 0
-            (fun t lt => by simpa only [Nat.zero_add] using run.1 t (Nat.zero_le _) (by omega))
-          have same := first_unique s 8 0 j (d-1) one actual
-          simp at mem
-          unfold DistanceSet
-          omega
+    exact physical_distance s ev r d positive short nonzero run actual
   · intro allowed
     by_cases early : r≤5
     · have yes : r≤3 ∨ d≠4 := by unfold DistanceSet at allowed; omega
@@ -356,6 +362,7 @@ theorem spectrum (r d : Nat) (positive : 0<r) (short : r≤8) (nonzero : 0<d) :
       obtain ⟨s,ev,empty,black,white,first⟩ := W51.ShortBlackRelease.attained r (d-1) yes
       exact ⟨s,14,ev,empty,⟨fun t _ ht => black t (by omega),by simpa only [Nat.zero_add] using white⟩,first⟩
 
+#print axioms physical_distance
 #print axioms spectrum
 
 #print axioms all_distances
