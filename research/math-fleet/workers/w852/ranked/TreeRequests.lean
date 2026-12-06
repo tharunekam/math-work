@@ -61,7 +61,9 @@ private theorem image_preimage_large {X : Type} (e : X ↪ V) (A : Set V) :
 for the recursively defined ideal on its shape. -/
 def requests (V : Type u) : RankedRequests V (Task V) where
   positive i A := i.shape.Positive (i.embed ⁻¹' A)
-  mono i sub := i.shape.positive_mono (fun _ h => sub h)
+  mono := by
+    intro i A B sub pos
+    exact i.shape.positive_mono (fun _ h => sub h) pos
   union i A B := i.shape.positive_union (i.embed ⁻¹' A) (i.embed ⁻¹' B)
   infinite i A pos := by
     intro fin

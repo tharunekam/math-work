@@ -10,6 +10,9 @@ on:
       - research/math-fleet/workers/w852/ranked/*.lean
       - research/math-fleet/workers/w852/verify.py
       - .github/workflows/w852-ordinal.yml
+concurrency:
+  group: w852-ordinal-source-verification
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
