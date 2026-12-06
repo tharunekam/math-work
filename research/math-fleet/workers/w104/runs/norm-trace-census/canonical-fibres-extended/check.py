@@ -1,5 +1,5 @@
 """Compile and reimport the original-field derivative certificates with pinned dependencies."""
-import hashlib,json,os,shutil,subprocess,zipfile
+import hashlib,json,os,shutil,subprocess,zipfile,re
 from pathlib import Path
 
 root=Path(os.environ['GITHUB_WORKSPACE'])
@@ -33,11 +33,14 @@ for name in names:
     src=obj/(name+'.lean');target=src.with_suffix('.olean')
     result=subprocess.run(['lean','-j1','-o',str(target),str(src)],cwd=obj,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     output=result.stdout;(out/(name+'.log')).write_text(output)
-    audits=[l for l in output.splitlines() if 'depends on axioms:' in l or 'does not depend on any axioms' in l]
+    # Lean pretty-prints long axiom lists across several lines. Parse the whole declaration.
+    audits=[m.group(0).strip() for m in re.finditer(r"^'[^'\n]+' (?:depends on axioms:\s*\[[^\]]*\]|does not depend on any axioms)\s*$",output,re.M)]
     ok=result.returncode==0 and target.is_file() and target.stat().st_size>0 and all(t not in output for t in ['warning:','error:','sorryAx'])
     ok=ok and len(audits)==(len(ids) if name=='Reimport' else 2 if name.endswith('Anchor') else 1)
     for l in audits:
-        if 'depends on axioms:' in l:ok=ok and set(l.rsplit('[',1)[1].rstrip(']').split(', '))<={'propext','Quot.sound','Classical.choice'}
+        if 'depends on axioms:' in l:
+            names_in_audit={a.strip() for a in l.rsplit('[',1)[1].rstrip(']').split(',') if a.strip()}
+            ok=ok and names_in_audit<={'propext','Quot.sound','Classical.choice'}
     records.append(dict(module=name,source_sha256=sha(src.read_bytes()),accepted=bool(ok),axioms=audits))
     (out/'result.json').write_text(json.dumps(dict(accepted=bool(ok and name=='Reimport'),commit=os.environ['GITHUB_SHA'],lean=version,records=records),indent=2)+'\n')
     print(name,ok,flush=True)
