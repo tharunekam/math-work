@@ -1,0 +1,167 @@
+{
+  "family": "N100, first board 274, residual board 518",
+  "source": "event_packing_wide.cpp",
+  "commands": [
+    "c++ -std=c++20 -O3 event_packing_wide.cpp -o side518",
+    "c++ -std=c++20 -O3 -DBOARD_SIDE=274 event_packing_wide.cpp -o side274",
+    "./side518 --prefix 3000000 < twelve-prefixes.in",
+    "./side274 --prefix 3000000 < positive-prefixes.in"
+  ],
+  "scope": "Lower vertical starts and orientations of named panels fixed. Their horizontal starts vary freely. Remaining tiles may take any permitted integer placement and orientation under the stated global first-tile dihedral normalization.",
+  "negative": {
+    "inventories": [
+      {
+        "id": 41000,
+        "fixed": 21,
+        "free": 39,
+        "lastStart": 69,
+        "verdict": "exhausted",
+        "prefixNodes": 128856,
+        "unassignedNodes": 5760
+      },
+      {
+        "id": 41001,
+        "fixed": 27,
+        "free": 30,
+        "lastStart": 77,
+        "verdict": "exhausted",
+        "prefixNodes": 481319,
+        "unassignedNodes": 46080
+      },
+      {
+        "id": 41002,
+        "fixed": 27,
+        "free": 23,
+        "lastStart": 190,
+        "verdict": "exhausted",
+        "prefixNodes": 8285,
+        "unassignedNodes": 768
+      },
+      {
+        "id": 41003,
+        "fixed": 29,
+        "free": 26,
+        "lastStart": 154,
+        "verdict": "exhausted",
+        "prefixNodes": 15436,
+        "unassignedNodes": 768
+      },
+      {
+        "id": 41004,
+        "fixed": 26,
+        "free": 34,
+        "lastStart": 109,
+        "verdict": "exhausted",
+        "prefixNodes": 82611,
+        "unassignedNodes": 6784
+      },
+      {
+        "id": 41005,
+        "fixed": 19,
+        "free": 38,
+        "lastStart": 126,
+        "verdict": "exhausted",
+        "prefixNodes": 2074,
+        "unassignedNodes": 48
+      },
+      {
+        "id": 41006,
+        "fixed": 33,
+        "free": 22,
+        "lastStart": 230,
+        "verdict": "exhausted",
+        "prefixNodes": 23552,
+        "unassignedNodes": 192
+      },
+      {
+        "id": 41007,
+        "fixed": 31,
+        "free": 19,
+        "lastStart": 233,
+        "verdict": "exhausted",
+        "prefixNodes": 26403,
+        "unassignedNodes": 384
+      },
+      {
+        "id": 41008,
+        "fixed": 31,
+        "free": 26,
+        "lastStart": 186,
+        "verdict": "exhausted",
+        "prefixNodes": 5893,
+        "unassignedNodes": 768
+      },
+      {
+        "id": 41009,
+        "fixed": 35,
+        "free": 25,
+        "lastStart": 190,
+        "verdict": "exhausted",
+        "prefixNodes": 62057,
+        "unassignedNodes": 1152
+      },
+      {
+        "id": 41010,
+        "fixed": 36,
+        "free": 19,
+        "lastStart": 224,
+        "verdict": "exhausted",
+        "prefixNodes": 13345,
+        "unassignedNodes": 512
+      },
+      {
+        "id": 41011,
+        "fixed": 29,
+        "free": 21,
+        "lastStart": 237,
+        "verdict": "exhausted",
+        "prefixNodes": 2612,
+        "unassignedNodes": 64
+      }
+    ],
+    "stateCount": 915723
+  },
+  "positive": {
+    "inventories": [
+      {
+        "id": 40223,
+        "fixed": 43,
+        "free": 7,
+        "lastStart": 213,
+        "verdict": "witness",
+        "prefixNodes": 305,
+        "unassignedNodes": 18
+      },
+      {
+        "id": 40207,
+        "fixed": 36,
+        "free": 14,
+        "lastStart": 196,
+        "verdict": "witness",
+        "prefixNodes": 312,
+        "unassignedNodes": 568
+      },
+      {
+        "id": 40196,
+        "fixed": 33,
+        "free": 17,
+        "lastStart": 192,
+        "verdict": "witness",
+        "prefixNodes": 463,
+        "unassignedNodes": 2516
+      },
+      {
+        "id": 40192,
+        "fixed": 29,
+        "free": 21,
+        "lastStart": 186,
+        "verdict": "witness",
+        "prefixNodes": 291,
+        "unassignedNodes": 214614
+      }
+    ],
+    "stateCount": 219087
+  },
+  "result": "Every one of the twelve fixed prefixes exhausts. The four known positive controls each recover all 50 tiles of the side-274 square.",
+  "controls": "Positive controls use the same compiler and options at BOARD_SIDE=274; each source tiling already passed independent 75,076-cell coverage."
+}

@@ -40,6 +40,8 @@ struct EventPacking {
   unsigned maxPlaced=0;
   int bestEventHeight=-1,bestPhysicalArea=0;
   std::vector<Pose> bestPhysical;
+  bool prefixCapped=false;
+  std::uint64_t prefixNodes=0;
   bool probePartials=false,hybridGeometry=false,finishCapped=false;
   std::uint64_t finishNodes=0,finishAttempts=0,finishCutoffs=0;
   std::uint64_t probeLimit=~std::uint64_t{0},probeCalls=0,probeNodes=0;
@@ -184,6 +186,56 @@ struct EventPacking {
     }
     return false;
   }
+  bool completePrefix(Mask remainingSlots,Mask freeRaw,int cut,std::uint64_t budget){
+    if(prefixNodes+finishNodes>=budget){prefixCapped=true;return false;}
+    prefixNodes++;
+    if(!remainingSlots){
+      if(*std::min_element(columns.begin(),columns.end())<=cut)return false;
+      finishCapped=false;const bool solved=finishSkyline(freeRaw,budget-prefixNodes);
+      if(finishCapped)prefixCapped=true;
+      return solved;
+    }
+    int bx=-1,by=-1,optionCount=10000;
+    Mask bestChoices=0;
+    for(int x=0;x<side;){
+      const int y=columns[x];int end=x+1;
+      while(end<side&&columns[end]==y)end++;
+      if(y<=cut&&(x==0||columns[x-1]>y)&&(end==side||columns[end]>y)){
+        const int gap=end-x;
+        Mask same=0;Sums widths;widths.set(0);
+        for(Mask m=remainingSlots;m;m&=m-1){
+          const unsigned j=std::countr_zero(m);const auto& p=trace[j];
+          if(p.y==y){same|=Mask{1}<<j;widths|=widths<<p.width;}
+        }
+        if(!widths[gap])return false;
+        Mask choices=0;
+        for(Mask m=same;m;m&=m-1){
+          const unsigned j=std::countr_zero(m);const auto& p=trace[j];
+          if(p.width>gap||(p.index==0&&2*x+p.width>side))continue;
+          if(p.width<gap){
+            Sums left;left.set(0);
+            for(Mask other=same^(Mask{1}<<j);other;other&=other-1)left|=left<<trace[std::countr_zero(other)].width;
+            if(!left[gap-p.width])continue;
+          }
+          choices|=Mask{1}<<j;
+        }
+        const int count=std::popcount(choices);
+        if(!count)return false;
+        if(count<optionCount){bx=x;by=y;bestChoices=choices;optionCount=count;}
+      }
+      x=end;
+    }
+    if(bx<0)return false;
+    for(Mask m=bestChoices;m&&!prefixCapped;m&=m-1){
+      const unsigned j=std::countr_zero(m);const auto& p=trace[j];
+      std::fill(columns.begin()+bx,columns.begin()+bx+p.width,by+p.height);
+      layout.push_back({p.index,bx,by,p.width,p.height});
+      if(completePrefix(remainingSlots^(Mask{1}<<j),freeRaw,cut,budget))return true;
+      layout.pop_back();std::fill(columns.begin()+bx,columns.begin()+bx+p.width,by);
+    }
+    return false;
+  }
+
   void probe(int y,Mask rem){
     const bool newHeight=y>bestEventHeight;
     bestEventHeight=std::max(y,bestEventHeight);
@@ -451,13 +503,37 @@ int replayBoard(){
   return 0;
 }
 
+void readFixedPrefix(EventPacking& s,int id,std::uint64_t budget){
+  const unsigned n=s.panels.size();int g;std::cin>>g;
+  if(!std::cin||g<1||g>int(n))throw std::runtime_error("prefix size");
+  Mask freeRaw=(Mask{1}<<n)-1;int cut=-1;std::array<int,side+1> covered{};
+  for(int j=0;j<g;j++){
+    Mask label;int y,w;std::cin>>std::hex>>label>>std::dec>>y>>w;
+    const auto it=std::find_if(s.panels.begin(),s.panels.end(),[&](auto p){return p.id==label;});
+    if(it==s.panels.end())throw std::runtime_error("unknown panel in prefix");
+    const unsigned i=it-s.panels.begin();
+    if(!(freeRaw&(Mask{1}<<i))||!std::cin||(w!=it->shortSide&&w!=it->longSide))throw std::runtime_error("repeated panel or illegal width");
+    const int h=it->shortSide+it->longSide-w;
+    if(y<0||y+h>side||(i==0&&(w!=it->shortSide||2*y+h>side)))throw std::runtime_error("out-of-bounds prefix");
+    freeRaw^=Mask{1}<<i;s.trace.push_back({int(i),y,w,h});cut=std::max(cut,y);
+    for(int r=y;r<y+h;r++)covered[r]+=w;
+  }
+  if(!std::all_of(covered.begin(),covered.begin()+cut+1,[](int value){return value==side;}))throw std::runtime_error("incomplete vertical projection of the lower strip");
+  bool witness=s.completePrefix((Mask{1}<<g)-1,freeRaw,cut,budget);
+  std::cout<<"prefix "<<id<<" fixedStarts="<<g<<" free="<<(n-g)<<" lastStart="<<cut
+           <<" result="<<(witness?"witness":s.prefixCapped?"partial":"exhausted")
+           <<" prefixNodes="<<s.prefixNodes<<" freeNodes="<<s.finishNodes;
+  if(witness)for(auto p:s.layout)std::cout<<" "<<std::hex<<s.panels[p.index].id<<std::dec<<","<<p.x<<","<<p.y<<","<<p.width<<","<<p.height;
+  std::cout<<"\n";
+}
 int main(int argc,char**argv){
   if(argc==2&&std::string(argv[1])=="--replay")return replayBoard();
   if(argc==2&&std::string(argv[1])=="--check-widths")return checkWidthOracle();
+  const bool fixed=argc==3&&std::string(argv[1])=="--prefix";
   const bool hybrid=argc>=2&&std::string(argv[1])=="--hybrid";
   const bool sample=hybrid||(argc>=2&&std::string(argv[1])=="--sample");
   if(sample?(argc!=6):(argc<2||argc>4))return 2;
-  const auto limit=sample?1ULL:std::stoull(argv[1]),begin=!sample&&argc>=3?std::stoull(argv[2]):0ULL,end=!sample&&argc>=4?std::stoull(argv[3]):~0ULL;
+  const auto limit=sample||fixed?1ULL:std::stoull(argv[1]),begin=!sample&&!fixed&&argc>=3?std::stoull(argv[2]):0ULL,end=!sample&&!fixed&&argc>=4?std::stoull(argv[3]):~0ULL;
   int id,n;while(std::cin>>id>>n){
     if(n<1||n>60||begin>end)return 2;
     std::vector<Panel> pieces;std::uint64_t used=0;int area=0;
@@ -469,6 +545,7 @@ int main(int argc,char**argv){
     }
     if(area!=side*side)return 2;
     EventPacking s(pieces,limit,begin,end);
+    if(fixed){readFixedPrefix(s,id,std::stoull(argv[2]));continue;}
     if(sample){s.hybridGeometry=hybrid;sampledEvents(s,id,std::stoull(argv[2]),std::stoull(argv[3]),std::stoull(argv[4]),std::stoull(argv[5]));continue;}
     s.fill(0,side,(Mask{1}<<n)-1,0);
     std::cout<<id<<" "<<s.nodes<<" "<<(s.found?"witness":s.capped?"partial":s.rangeEnd||begin?"range-exhausted":"exhausted");
