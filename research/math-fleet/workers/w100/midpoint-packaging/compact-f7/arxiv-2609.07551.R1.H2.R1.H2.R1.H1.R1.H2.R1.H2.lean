@@ -81,27 +81,47 @@ def sixthTensor {d : ℕ}
     (p h : OMA.S_arxiv_2609_07551.Space d) : OMA.S_arxiv_2609_07551.Space d :=
   sixthValue (fun dirs u v ↦ symmetricJet B p dirs u v) h
 
+private def registeredRows {d : ℕ} (X : List (Space d) → ConnectionTensor d) (h : Space d) : Space d :=
+  let K := X []
+  let J a := X [a]
+  let H a b := X [a,b]
+  let T a b c := X [a,b,c]
+  let k := K h h
+  let l := K h k
+  let m := K h l
+  let n := K k k
+  let L := K h
+  let U := J h k h
+  let V := J k h h
+  let t := J h h h
+  let v := H h h h h
+  let w := T h h h h h
+  let sum (r : List (ℚ × Space d)) := (r.map fun i ↦ (i.1 : ℝ) • i.2).sum
+  ((1/180 : ℚ) : ℝ) • sum [(-12,L (L (L t))),(16,L (L U)),(-26,L (L V)),
+    (2,L (K k t)),(4,L (J h l h)),(12,L (J h k k)),(-18,L (J k k h)),(-6,L (J l h h)),
+    (12,K k (L t)),(-16,K k U),(26,K k V),(-12,K l t),(24,J h m h),(-8,J h n h),
+    (-4,J h l k),(-32,J k l h),(9,J k k k),(12,J l k h),(-22,J m h h),(14,J n h h)] +
+  sum [(1/90,K h w),(-1/45,J h h v),(7/180,J v h h),(-1/180,H h h h t),(1/60,H h t h h),
+    (-1/45,T h h h h k),(1/40,T h h k h h)]
+
+private theorem registeredRows_eq {d : ℕ} (X : List (Space d) → ConnectionTensor d) (h : Space d) :
+    registeredRows X h = sixthValue (fun s v w ↦ X s v w) h := rfl
+
+private def registeredJet {d : ℕ} (B : Space d → ConnectionTensor d) (p : Space d)
+    (s : List (Space d)) : ConnectionTensor d :=
+  (Fintype.card (Equiv.Perm (Fin s.length)) : ℝ)⁻¹ •
+    ∑ π : Equiv.Perm (Fin s.length), iteratedFDeriv ℝ s.length B p (s.get ∘ π)
+
+private theorem registeredSixth_eq {d : ℕ} (B : Space d → ConnectionTensor d) (p h : Space d) :
+    registeredRows (registeredJet B p) h = sixthTensor B p h :=
+  registeredRows_eq (registeredJet B p) h
+
 def quarticTensor {d : ℕ} (B : Space d → ConnectionTensor d) (p h : Space d) : Space d :=
   2 • B p h ((fderiv ℝ B p h) h h) + 5 • (fderiv ℝ B p (B p h h)) h h -
     4 • (fderiv ℝ B p h) h (B p h h)
 
 end MidpointCatalogJets
 
-namespace OMA.R_arxiv_2609_07551_R1_H2_R1_H2_R1_H1_R1_H2_R1
-open MidpointCatalogJets
-
-/-- Each point of a polynomial tensor path has a neighborhood on which the path
-is the restriction of a smooth symmetric field satisfying the two midpoint jet identities. -/
-def HasJetNeighborhoods {d : ℕ} (p w : Space d) (P : ℝ → ConnectionTensor d) : Prop :=
-  ∀ t : ℝ, ∃ (U : Set (Space d)) (G : Space d → ConnectionTensor d),
-    IsOpen U ∧ IsPreconnected U ∧ ContDiffOn ℝ ∞ G U ∧
-    (∀ y ∈ U, CubicSymmetric (G y)) ∧
-    (∀ y ∈ U, ∀ h : Space d, quarticTensor G y h = 0) ∧
-    (∀ y ∈ U, ∀ h : Space d, sixthTensor G y h = 0) ∧
-    ∀ᶠ s in 𝓝 t, p+s • w ∈ U ∧ G (p+s • w) = P s
-
-
-end OMA.R_arxiv_2609_07551_R1_H2_R1_H2_R1_H1_R1_H2_R1
 end
 
 section
@@ -10445,6 +10465,51 @@ theorem native_catalog_node_eq
       congrArg (fun c : W ↦ readW c u v)
         (MidpointCatalogJets.symmetricJet_map L smooth ds).symm
 
+private def checkedNativeNode (F : Space d → Cubic d) (p : Space d) :
+    List (Space d) → Space d → Space d → Space d :=
+  fun ds u v ↦ K (listForm (fieldDerivatives F p) ds) u v
+
+private def checkedCatalogNode
+    (G : Space d → OMA.S_arxiv_2609_07551.ConnectionTensor d) (p : Space d) :
+    List (Space d) → Space d → Space d → Space d :=
+  fun ds u v ↦ MidpointCatalogJets.symmetricJet G p ds u v
+
+set_option maxHeartbeats 1600000 in
+private theorem checkedNativeNode_map
+    (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (evaluate : ∀ c u v, L c u v = K c u v)
+    (F : Space d → Cubic d) (p : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
+    checkedNativeNode F p = checkedCatalogNode (L ∘ F) p := by
+  unfold checkedNativeNode checkedCatalogNode
+  exact native_catalog_node_eq (E := Space d) (V := Cubic d)
+    (W := OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (fun (c : Cubic d) (u v : Space d) ↦ K c u v)
+    (fun (c : OMA.S_arxiv_2609_07551.ConnectionTensor d) (u v : Space d) ↦ c u v)
+    L evaluate F p smooth
+    (fun ds : List (Space d) ↦ listForm (fieldDerivatives F p) ds)
+    (listForm_eq_symmetricJet F p)
+
+private theorem checkedNativeEndpoint (F : Space d → Cubic d) (p h : Space d) :
+    value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
+      value higherSixth (Tree.realize (fieldDerivatives F p) h) 0 =
+        MidpointCatalogJets.sixthValue (checkedNativeNode F p) h := by
+  unfold checkedNativeNode
+  exact sixth_value_as_tensor_table (fieldDerivatives F p) h
+
+private theorem checkedSixthEndpoint
+    (G : Space d → OMA.S_arxiv_2609_07551.ConnectionTensor d) (p h : Space d) :
+    MidpointCatalogJets.sixthValue (checkedCatalogNode G p) h =
+      MidpointCatalogJets.sixthTensor G p h := by
+  unfold MidpointCatalogJets.sixthTensor checkedCatalogNode
+  rfl
+
+private theorem transportSixthNode {A N : Type*} (x y : A) (f : N → A) (n m : N)
+    (hx : x = f n) (hn : n = m) (hy : f m = y) : x = y :=
+  hx.trans ((congrArg f hn).trans hy)
+
+section
+attribute [local irreducible] MidpointCatalogJets.sixthValue
+
 set_option maxHeartbeats 1600000 in
 theorem sixth_value_as_catalog_tensor
     (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
@@ -10453,14 +10518,16 @@ theorem sixth_value_as_catalog_tensor
     value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
       value higherSixth (Tree.realize (fieldDerivatives F p) h) 0 =
         MidpointCatalogJets.sixthTensor (L ∘ F) p h :=
-  (sixth_value_as_tensor_table (fieldDerivatives F p) h).trans
-    (congrArg (fun node : List (Space d) → Space d → Space d → Space d ↦
-      MidpointCatalogJets.sixthValue node h) (native_catalog_node_eq
-        (fun (c : Cubic d) (u v : Space d) ↦ K c u v)
-        (fun (c : OMA.S_arxiv_2609_07551.ConnectionTensor d) (u v : Space d) ↦ c u v)
-        L evaluate F p smooth
-        (fun ds : List (Space d) ↦ listForm (fieldDerivatives F p) ds)
-        (listForm_eq_symmetricJet F p)))
+  transportSixthNode (A := Space d) (N := List (Space d) → Space d → Space d → Space d)
+    (value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
+      value higherSixth (Tree.realize (fieldDerivatives F p) h) 0)
+    (MidpointCatalogJets.sixthTensor (L ∘ F) p h)
+    (fun op ↦ MidpointCatalogJets.sixthValue op h)
+    (checkedNativeNode F p) (checkedCatalogNode (L ∘ F) p)
+    (checkedNativeEndpoint F p h)
+    (checkedNativeNode_map L evaluate F p smooth)
+    (checkedSixthEndpoint (L ∘ F) p h)
+end
 
 end EuclideanMidpointRigidity.Jet
 end
@@ -10578,10 +10645,7 @@ open EuclideanMidpointRigidity (Cubic K amplitude amplitude_eq_zero_iff
 open MidpointCatalogJets
 
 theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H2_R1_H1_R1_H2_R1.H2 := by
-  change ∀ (d : ℕ) (p w : Space d) (P : ℝ → ConnectionTensor d),
-    (∀ z : Space d, ∃ f : ℝ[X], ∀ t, f.eval t = inner ℝ (P t z z) z) →
-    OMA.R_arxiv_2609_07551_R1_H2_R1_H2_R1_H1_R1_H2_R1.HasJetNeighborhoods p w P → ∀ t, P t = P 0
-  intro d p w P polynomial neighborhoods
+  intro d E T rawLaw germ p w P polynomial neighborhoods
   have symmetric (t : ℝ) : CubicSymmetric (P t) := by
     obtain ⟨U,G,_,_,_,sym,_,_,near⟩ := neighborhoods t
     obtain ⟨member, value⟩ := near.self_of_nhds
@@ -10594,7 +10658,7 @@ theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H2_R1_H1_R1_H2_R1.H2 := b
       simpa only [quarticTensor] using fourth p hp h
     have rawSixth : ∀ p ∈ U, ∀ h : Space d, sixthTensor G p h = 0 := by
       intro p hp h
-      simpa only [sixthTensor, sixthValue, symmetricJet] using sixth p hp h
+      exact (registeredSixth_eq G p h).symm.trans (sixth p hp h)
     obtain ⟨a, height⟩ := raw_scalar_amplitude_of_midpoint_jets d U G openU
       connected smooth sym rawFourth rawSixth
     have level (s : ℝ) (hs : p+s • w ∈ U) (matchG : G (p+s • w) = P s) : amplitude (C s) = a := by
