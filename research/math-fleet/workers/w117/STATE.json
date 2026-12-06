@@ -489,7 +489,7 @@
       "reproducible_generator_commit": "b9654368fc7e8a3d07f38a3d1444952ed4a1eb44",
       "workflow_commit": "b82a9ef1fb508820a2a767d3d988143b90d391e7",
       "workflow_run": 47628791248,
-      "workflow_status": "Generation job accepted numerical output; shard 1 failure exit 143 runner shutdown before an archive module verdict, other jobs latest observed queued.",
+      "workflow_status": "All six prove shards failed; logs of shards 0,2,5 show exit 143 runner shutdown before archive module verdict, consistent with previously observed shards 1,3,4.",
       "full_archive_reconciliation": {
         "source_commit": "a7588bed3366563c678bdb69d42ba89f13fd1123",
         "manifest_blob": "26e8ec6fc8c2b1bc24ab4fa133d17bd0599acab9",
@@ -522,6 +522,24 @@
           "shard": 4,
           "exit_status": 143,
           "diagnostic": "runner shutdown at 15:10:08 UTC; no module verdict"
+        },
+        {
+          "job": 146075836632,
+          "shard": 2,
+          "exit_status": 143,
+          "diagnostic": "runner shutdown before archive module verdict"
+        },
+        {
+          "job": 146075836648,
+          "shard": 0,
+          "exit_status": 143,
+          "diagnostic": "runner shutdown before archive module verdict"
+        },
+        {
+          "job": 146075836669,
+          "shard": 5,
+          "exit_status": 143,
+          "diagnostic": "runner shutdown before archive module verdict"
         }
       ]
     },
@@ -796,6 +814,33 @@
       "remaining": 1424,
       "kernel_verdict": null,
       "scope": "Exact original formula and guards verified; local and lifted ordered RUP replay, second standalone strict replay, complete residual propagation (no new exclusions). Ten tape chunks durable; generator reuses V11 source with disjoint paths and second replay."
+    },
+    "v13_archive_discharge": {
+      "commit": "a3505d31c04c9784e01332ba685d3ef0ec547a1d",
+      "manifest": "verification/composition/v13-archive-discharge.json",
+      "modules": "13–18",
+      "cases": 16,
+      "direct_unique": 430,
+      "archive_rows": 2594,
+      "total_rows": 3024,
+      "hints": 69447,
+      "reduced_guard_ids": [
+        330,
+        489
+      ],
+      "new_ids": [],
+      "candidate_union": 767,
+      "remaining": 1424,
+      "kernel_verdict": null,
+      "scope": "Two separate foreground strict replay executions agree; atomic non-force branch update succeeded. No new terminal closure."
+    },
+    "v14_uncommitted": {
+      "modules": "19–28",
+      "cases": 27,
+      "total_rows": 5063,
+      "hints": 132907,
+      "new_ids": [],
+      "status": "Foreground replay succeeded but connector tool-call cap prevented persistence; regenerate from V13 generator before counting durable evidence."
     }
   },
   "last_verified_canonical_reduction": {
