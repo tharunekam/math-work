@@ -18,9 +18,7 @@ def constFaces (ab ac ad bc bd cd t : Bool) : Prop :=
 theorem one_block_cannot_repair (e : Bool)
     (h : ¬ constFaces e true true true true true true) :
     constFaces false true true true true e false := by
-  cases e with
-  | false => decide
-  | true => exact False.elim (h (by decide))
+  cases e <;> simp [constFaces, tri, bx] at *
 
 -- Canonical local model: F_2^3 numbered 0..7 by binary coordinates.
 -- Edges grouped by the seven direction planes, lexicographic within each.
