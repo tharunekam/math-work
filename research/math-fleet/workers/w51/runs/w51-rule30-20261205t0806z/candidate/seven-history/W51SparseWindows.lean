@@ -102,7 +102,7 @@ theorem prefix_known (u v : List Bool) (known : Known v) : Known (u++v) := by
   obtain ⟨bit,force⟩ := known
   exact ⟨bit,extend u v bit force⟩
 
-private theorem split_black (m n : Nat) :
+theorem split_black (m n : Nat) :
     List.replicate (m+n) true=List.replicate m true++List.replicate n true := by
   induction m with
   | zero => simp
@@ -155,6 +155,7 @@ theorem uncovered_cycle (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide 
 #print axioms gap_count
 #print axioms white_window
 #print axioms forced_agreement
+#print axioms split_black
 #print axioms longer
 #print axioms uncovered_cycle
 end W51.SparseWindows

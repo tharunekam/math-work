@@ -6,7 +6,7 @@ black ticks here use the two-cell reset of Rule30PrizeKit. -/
 namespace W51.SparseGapRules
 open W51.SevenHistory W51.StripTemplates W51.SparseWindows
 
-private theorem black_at (s : Nat → Int → Bool) (t n : Nat)
+theorem black_at (s : Nat → Int → Bool) (t n : Nat)
     (drive : follows s t (List.replicate n true)) (i : Nat) (inside : i<n) :
     s (t+i) 0=true := by
   induction n generalizing t i with
@@ -71,6 +71,7 @@ theorem three_gaps (xs : List Nat) (eq : xs.length=3) : ∃ a b c, xs=[a,b,c] :=
         | nil => exact ⟨a,b,c,rfl⟩
         | cons d xs => simp at eq
 
+#print axioms black_at
 #print axioms last_nine
 #print axioms from_run
 #print axioms prepend_gap
