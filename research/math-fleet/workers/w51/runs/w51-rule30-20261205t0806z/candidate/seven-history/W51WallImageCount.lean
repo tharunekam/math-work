@@ -121,14 +121,38 @@ private theorem bounded (f : State → Nat) (hf : ∀ v, f v≤1) (r : Nat) (s :
     rw [count,Nat.pow_succ]
     omega
 
+/-- The exceptional singleton fibres satisfy the same exact
+third-order recurrence for either wall and every automaton state. -/
+theorem singleton_recurrence (b : Bool) (n : Nat) (s : State) :
+    count (single b) (n+3) s=count (single b) (n+2) s+2*count (single b) n s := by
+  induction n generalizing s with
+  | zero =>
+    have h : ∀ (w : Bool) (q : State),
+        count (single w) 3 q=count (single w) 2 q+2*count (single w) 0 q := by decide +kernel
+    exact h b s
+  | succ n ih =>
+    change count (single b) (n+3) (trans s false)+count (single b) (n+3) (trans s true)=
+      (count (single b) (n+2) (trans s false)+count (single b) (n+2) (trans s true))+
+      2*(count (single b) n (trans s false)+count (single b) n (trans s true))
+    rw [ih,ih]
+    omega
+
+/-- These three initial values and the recurrence determine every
+one-step image count exactly. -/
+theorem singleton_initial : ∀ b : Bool, count (single b) 0 1=(!b).toNat ∧
+    count (single b) 1 1=1 ∧ count (single b) 2 1=2 := by decide +kernel
+
+theorem exact_count (b : Bool) (n : Nat) :
+    2*count (present b) (n+1) 1=2^n+count (single b) (n+1) 1 := by
+  rw [identity,mult_count,show mass 1=1 by decide,Nat.mul_one]
+
 /-- For n+1 output bits, twice the distinct finite outputs minus the
 total number of finite input rows is exactly the number of singleton
 fibres. Splitting n+1=3m+r bounds this excess by 6^m 2^r. -/
 theorem quarter (b : Bool) (n m r : Nat) (partition : n+1=3*m+r) :
     2^n≤2*count (present b) (n+1) 1 ∧
     2*count (present b) (n+1) 1≤2^n+6^m*2^r := by
-  have total := identity b (n+1) 1
-  rw [mult_count,show mass 1=1 by decide,Nat.mul_one] at total
+  have total := exact_count b n
   have cap : count (single b) (n+1) 1≤6^m*2^r := by
     calc
       count (single b) (n+1) 1 ≤ count unknown (n+1) 1 :=
@@ -141,5 +165,8 @@ theorem quarter (b : Bool) (n m r : Nat) (partition : n+1=3*m+r) :
 
 #print axioms counts_words
 #print axioms word_state
+#print axioms singleton_recurrence
+#print axioms singleton_initial
+#print axioms exact_count
 #print axioms quarter
 end W51.WallImageCount
