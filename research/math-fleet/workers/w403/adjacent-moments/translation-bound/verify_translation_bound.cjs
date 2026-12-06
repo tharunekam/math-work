@@ -33,7 +33,7 @@ function enclosure(head, evaluate) {
   return {lo,hi};
 }
 function cover(evaluate) {
-  const counts = [0,0,0], largest = [null,null,null], fourth = [];
+  const counts = [0,0,0], largest = [null,null,null], fourth = [], magnitudes = [0n,0n,0n];
   for(let S=256n;S<512n;++S) {
     const a=enclosure(S,evaluate);
     for(let j=0;j<3;++j) {
@@ -42,6 +42,12 @@ function cover(evaluate) {
       const Eu=60n*a.hi[3]-6n*p.lo[3]-6n*S*Dl;
       const El=positive(60n*a.lo[3]-6n*p.hi[3]-6n*(S+1n)*Du);
       const Fu=360n*a.hi[4]-24n*p.lo[4]-6n*p.lo[2]*Dl-6n*S*El;
+      const upperNegative = [
+        2n*p.hi[2]-12n*a.lo[2],
+        Du>=0n ? 6n*p.hi[3]+6n*(S+1n)*Du-60n*a.lo[3] : 0n,
+        Du>=0n && Eu>=0n ? 24n*p.hi[4]+6n*p.hi[2]*Du+Du*Du+6n*(S+1n)*Eu-360n*a.lo[4] : 0n
+      ];
+      for(let i=0;i<3;++i) if(upperNegative[i]>magnitudes[i]) magnitudes[i]=upperNegative[i];
       const bounds=[Du,Eu,Fu], k=bounds.findIndex(v=>v<0n);
       assert(k>=0);
       ++counts[k];
@@ -49,7 +55,8 @@ function cover(evaluate) {
       if(k===2) fourth.push([Number(S),j,Fu.toString()]);
     }
   }
-  return {counts,largestAcceptedUpper:largest.map(String),fourthCases:fourth};
+  assert(magnitudes[0]<2n*512n**2n && magnitudes[1]<8n*512n**3n && magnitudes[2]<2n*512n**4n);
+  return {counts,largestAcceptedUpper:largest.map(String),upperNegativeMagnitudes:magnitudes.map(String),fourthCases:fourth};
 }
 function coefficients(A) {
   const a=elementary(bits(A),4), p=elementary(bits(3n*A),4);
@@ -75,7 +82,7 @@ function lowMoment(d, weights, mod) {
   return out%mod;
 }
 function testActual(A, useFull) {
-  const T=bits(A),w=A.toString(2).length,n=T.length,R=4*w+9+Math.ceil(n/3),M=1n<<BigInt(R);
+  const T=bits(A),w=A.toString(2).length,n=T.length,R=4*w+1+Math.min(Math.ceil(5*n/16),Math.ceil(5*w/32)),M=1n<<BigInt(R);
   const mod=M**5n, ws=T.map(v=>M*v);
   const exceptional = useFull ? moment(3,ws) : lowMoment(3,ws,mod);
   const coeff=coefficients(A),ordinary=[];
@@ -91,13 +98,30 @@ function testActual(A, useFull) {
       ordinary.push(...bits(digit).map(z=>z*scale));
     } else {
       const j=i+1,q=bits(digit).length;
-      assert(q>=R-j*w-[0,0,4,6,9][j]);
-      if(j===4) assert(q>=Math.ceil(n/3));
-      else assert(q>=n+2);
-      if(useFull) assert(bits(digit).reduce((prod,v)=>prod*v*scale,1n)>exceptional);
+      assert(q>=R-j*w-[0,0,1,3,1][j]);
+      if(j===4) assert(4*bits(3n*A).length+16*q>=5*n);
+      else if(j===2) assert(q>=n+2); else assert(q>=w-1);
+      if(useFull) {
+        const highProduct=bits(digit).reduce((prod,v)=>prod*v*scale,1n);
+        const lowProduct=bits(3n*A).reduce((prod,v)=>prod*v*M,1n);
+        assert(highProduct*(j===4?lowProduct:1n)>exceptional);
+      }
     }
   }
   return coeff.length;
+}
+function testRemote(A) {
+  const t=bits(A), w=A.toString(2).length, R=8*w+8, M=1n<<BigInt(R);
+  const a=Math.floor((4*R*R-3)/6), h=[a,a+1];
+  assert(a>=5*R && 3*(2*a+1)<=4*R*R);
+  const coeff=coefficients(A), i=coeff.length, rs=coeff[i-1], digit=(rs+M)%M;
+  const forced=bits(digit).map(v=>i*R+v.toString(2).length-1);
+  const T=t.map(v=>R+v.toString(2).length-1).concat(h);
+  assert(forced.length>=T.length+2 && forced.reduce((x,y)=>x+y,0)>T.reduce((x,y)=>x+y,0));
+  const exceptional=moment(3,T.map(v=>1n<<BigInt(v)));
+  const lower=t.map(v=>v*M);
+  assert(exceptional%(M**5n)===lowMoment(3,lower,M**5n));
+  return i;
 }
 function verify() {
   const primary=cover(x=>elementary(bits(x),4));
@@ -112,8 +136,14 @@ function verify() {
     const scale=1n<<BigInt(w);
     for(const A of [scale-1n,7n*scale/8n-1n,223n*scale/256n+1n,(2n*scale/3n)|1n]) ++modular[testActual(A,false)-2];
   }
+  for (const w of [31,97,257,509,1021]) {
+    const scale=1n<<BigInt(w), A=(23n*scale/32n)|1n;
+    ++modular[testActual(A,false)-2];
+  }
+  const remote=[0,0,0];
+  for(let A=1n;A<512n;A+=2n) ++remote[testRemote(A)-2];
   return {topBits:9,prefixPairs:768,cover:primary,negativeDegreesOnOddMasksBelow65536:signs,
-    fullIntegerMomentChecks:full,modularMomentChecks:modular,largestModularSourceWidth:193,
-    translationRule:"R >= 4*w + 9 + ceil(n/3)",requiredParity:"none"};
+    fullIntegerMomentChecks:full,modularMomentChecks:modular,remoteFullIntegerChecks:remote,largestModularSourceWidth:1021,
+    translationRule:"R >= 4*w + 1 + min(ceil(5*n/16),ceil(5*w/32))",requiredParity:"none"};
 }
 if(typeof module!=="undefined" && !module.parent) process.stdout.write(JSON.stringify(verify(),null,2)+"\n");
