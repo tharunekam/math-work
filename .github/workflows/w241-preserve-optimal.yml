@@ -1,0 +1,37 @@
+name: Preserve the original strict W241 H2 geometry acceptance
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths: ['.github/workflows/w241-preserve-optimal.yml']
+permissions: {}
+jobs:
+  preserve:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Preserve the source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w241/operations
+      - name: Verify every original source digest and strict compiler receipt
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -I research/math-fleet/workers/w241/operations/archive_optimal.py > archive-receipt.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Content archive-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-strict-optimal-preservation-${{ github.sha }}
+          path: archive-receipt.json
+          if-no-files-found: warn
+          retention-days: 30
