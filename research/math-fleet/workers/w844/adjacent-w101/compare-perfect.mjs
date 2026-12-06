@@ -5,7 +5,9 @@ import path from "node:path";
 import {execFileSync} from "node:child_process";
 import {fileURLToPath, pathToFileURL} from "node:url";
 const here=path.dirname(fileURLToPath(import.meta.url));
-const audit=JSON.parse(fs.readFileSync(path.join(here,"moews-order15-1054-1153","results.json"),"utf8"));
+const ranges=[1054,1154,1254,1354,1454];
+const audits=ranges.map(n=>JSON.parse(fs.readFileSync(path.join(here,`moews-order15-${n}-${n+99}`,"results.json"),"utf8")));
+const audit=audits[0];
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),"w101-rectangle-audit-"));
 try {
   for (const file of Object.values(audit.input_files)) {
@@ -26,10 +28,10 @@ try {
   };
   const c=run(audit.control.source);
   if(!c.positive.some(([u,v,hex])=>u===149&&v===244&&hex===audit.control.hex))throw Error("Control failed");
-  for(const row of audit.rows) {
+  for(const group of audits) for(const row of group.rows) {
     const actual=run(row.order_dimensions_sizes);
     if(JSON.stringify(actual.stats)!==JSON.stringify(row.stats) ||
        JSON.stringify(actual.positive)!==JSON.stringify(row.positives))throw Error("Mismatch on line "+row.line);
   }
-  console.log(JSON.stringify({range:audit.source_numbers,rows:audit.rows.length,totals:audit.totals}));
+  console.log(JSON.stringify({ranges:audits.map(a=>a.source_numbers),rows:audits.reduce((n,a)=>n+a.rows.length,0)}));
 } finally {fs.rmSync(temp,{force:true,recursive:true});}

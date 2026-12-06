@@ -22,17 +22,44 @@ function scanPerfectInventory(columns,rows,tiles,permitted,cap,geometry){
     });
     if(new Set(spans.map(q=>q.side)).size!==T)throw Error("Expected a perfect rectangle");
     spans.sort((p,q)=>q.side-p.side);
-    const sums=rhs.map(r=>-r.reduce((a,b)=>a+b,0));
+    // Precompute each linear form as a sum on two disjoint bit sets. For an
+    // n-bit mask, sums[m] = sums[m without its lowest set bit] + 2*a[bit].
+    // The model bounds every absolute row sum by 2^47, so these are exact
+    // Float64 integers, including all intermediates and congruence checks.
+    if(T>20)throw Error("This two-half enumerator supports at most 20 tiles");
+    const lowBits=Math.floor(T/2),lowCount=2**lowBits,lowMask=lowCount-1;
+    function half(coefficients) {
+      const tab=new Float64Array(2**coefficients.length);
+      tab[0]=-coefficients.reduce((a,b)=>a+b,0);
+      for(let i=1;i<tab.length;i++){
+        const bit=i&-i,index=31-Math.clz32(bit);
+        tab[i]=tab[i-bit]+2*coefficients[index];
+      }
+      return tab;
+    }
+    const lo=rhs.map(r=>half(r.slice(0,lowBits)));
+    const hi=rhs.map(r=>half(r.slice(lowBits)));
+    // If every coefficient is a multiple of the denominator, every signed
+    // sum is integral. A zero equation with zero coefficients is automatic.
+    const checks=[];
+    for(let j=0;j<rhs.length;j++) {
+      if(rhs[j].some(a=>den[j]?a%den[j]!==0:a!==0))checks.push(j);
+    }
     const used=new Float64Array(maxLabel+1);
-    let stamp=0;
-    const offset=z=>sums[z]/den[z];
+    let stamp=0,il=0,ih=0;
+    const numerator=j=>lo[j][il]+hi[j][ih];
+    const offset=j=>numerator(j)/den[j];
     const value=s=>Math.min(offset(s.r)-offset(s.l),offset(s.t)-offset(s.b));
     const first=spans[0];
     for(let i=0;i<2**T;i++){
-      const gray=i^(i>>1);if(i){const bit=i&-i,j=31-Math.clz32(bit),step=(gray&bit)?2:-2;
-        for(let r=0;r<sums.length;r++)sums[r]+=step*rhs[r][j];}
+      const gray=i^(i>>1);il=gray&lowMask;ih=gray>>>lowBits;
       stats.signs++;
-      if(sums.some((s,j)=>den[j]?s%den[j]!==0:s!==0))continue;
+      let ok=true;
+      for(const j of checks) {
+        const n=numerator(j);
+        if(den[j]?n%den[j]!==0:n!==0){ok=false;break;}
+      }
+      if(!ok)continue;
       stats.lattice++;
       stats.distinctOffsets++;
       const d=value(first);
