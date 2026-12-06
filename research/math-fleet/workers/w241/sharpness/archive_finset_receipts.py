@@ -75,7 +75,7 @@ def collect():
     return result
 
 def publish(files, *, prefix=PREFIX, message="Erdos107 H2: preserve both byte-verified official Finset receipts and their source-bound audits; 0 sorry"):
-    if prefix not in (PREFIX, ROOT + "/next-census/evidence/"):raise ValueError("disallowed worker archive directory")
+    if prefix not in (PREFIX, ROOT + "/next-census/evidence/", ROOT + "/verification/"):raise ValueError("disallowed worker archive directory")
     if os.environ.get("GITHUB_REPOSITORY")!=REPO or os.environ.get("GITHUB_REF_NAME")!=BRANCH:raise ValueError("unexpected branch")
     blobs={path:git("hash-object","-w","--stdin",input=data).decode().strip() for path,data in files.items()}
     for attempt in range(3):

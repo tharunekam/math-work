@@ -1,5 +1,8 @@
 """Preserve the byte-exact strict H2 geometry receipt after checking all original source bytes."""
 import base64
+from contextlib import redirect_stdout
+import importlib.util
+from pathlib import Path
 from hashlib import sha1, sha256
 from io import BytesIO
 import json
@@ -26,6 +29,15 @@ PACKETS = {
         "bytes": 1426848,
         "sha256": "d6ab3c06d48d37fe8eadc04895c1f6528833bd6544d5ee842826036e48c72313",
         "path": "research/math-fleet/workers/w241/verification/strict-optimal-complete-original.zip",
+        "includes_sources_and_objects": True,
+    },
+    "windows2022": {
+        "source": "f0c628ba2a87b245b01bb32012dedd39b5be25b0",
+        "artifact": 15964149140,
+        "run": 47584688819,
+        "bytes": 1426845,
+        "sha256": "8f08e8ae0088072c856e7248ca20e942c033c6a56ab4315e920237260bc2b01f",
+        "path": "research/math-fleet/workers/w241/verification/strict-optimal-windows2022-original.zip",
         "includes_sources_and_objects": True,
     },
 }
@@ -139,42 +151,22 @@ def archive_original(packet, reviewed):
     created_blob = api("git/blobs", {"encoding": "base64", "content": base64.b64encode(packet).decode()})["sha"]
     if created_blob != expected_blob:
         raise ValueError("Git archive blob differs")
-    for attempt in range(4):
-        head = api("git/ref/heads/" + BRANCH)["object"]["sha"]
-        present = subprocess.run(
-            ["gh", "api", "repos/" + REPO + "/contents/" + ARCHIVE_PATH + "?ref=" + head],
-            capture_output=True,
+    print("Validated exact Git archive object", expected_blob, "artifact", ARTIFACT, "sha256", DIGEST,
+          file=sys.stderr, flush=True)
+    helper_path = Path(__file__).resolve().parents[1] / "sharpness/archive_finset_receipts.py"
+    spec = importlib.util.spec_from_file_location("w241_receipt_publisher", helper_path)
+    publisher = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(publisher)
+    with redirect_stdout(sys.stderr):
+        publisher.publish(
+            {ARCHIVE_PATH: packet}, prefix="research/math-fleet/workers/w241/verification/",
+            message="W241: preserve the verified original geometry ZIP for run " + str(RUN),
         )
-        if present.returncode == 0:
-            if json.loads(present.stdout)["sha"] != expected_blob:
-                raise ValueError("existing archive differs")
-            return {"status": "already archived", "head": head, "git_blob": expected_blob,
-                    "artifact": ARTIFACT, "reviewed": reviewed}
-        if "404" not in present.stderr.decode():
-            raise RuntimeError("cannot establish that the archive path is unused")
-        tree = api("git/commits/" + head)["tree"]["sha"]
-        next_tree = api("git/trees", {
-            "base_tree": tree,
-            "tree": [{"path": ARCHIVE_PATH, "type": "blob", "mode": "100644", "sha": expected_blob}],
-        })["sha"]
-        commit = api("git/commits", {
-            "parents": [head], "tree": next_tree,
-            "message": "Archive byte-exact strict acceptance of all 17 H2 geometry modules; 0 sorry",
-        })["sha"]
-        update = subprocess.run(
-            ["gh", "api", "--method", "PATCH", "repos/" + REPO + "/git/refs/heads/" + BRANCH, "--input", "-"],
-            input=json.dumps({"sha": commit, "force": False}).encode(), capture_output=True,
-        )
-        if update.returncode != 0:
-            if api("git/ref/heads/" + BRANCH)["object"]["sha"] != head:
-                continue
-            raise RuntimeError("guarded non-force update failed")
-        visible = api("git/ref/heads/" + BRANCH)["object"]["sha"]
-        if api("contents/" + ARCHIVE_PATH + "?ref=" + visible)["sha"] != expected_blob:
-            raise ValueError("exact archive readback differs")
-        return {"status": "archived", "head": visible, "commit": commit, "git_blob": expected_blob,
-                "artifact": ARTIFACT, "reviewed": reviewed}
-    raise RuntimeError("concurrent worker writes prevented the archive append")
+    visible = api("git/ref/heads/" + BRANCH)["object"]["sha"]
+    if api("contents/" + ARCHIVE_PATH + "?ref=" + visible)["sha"] != expected_blob:
+        raise ValueError("exact archive branch readback differs")
+    return {"status": "verified on worker", "head": visible, "git_blob": expected_blob,
+            "artifact": ARTIFACT, "source": SOURCE, "source_sha256": DIGEST, "reviewed": reviewed}
 
 
 def main():

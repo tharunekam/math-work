@@ -1,16 +1,22 @@
-name: Preserve both strict W241 geometry checks and exact compiled sources
+name: Preserve three strict W241 geometry checks and their original source objects
 on:
   push:
     branches: [research/math-fleet/w241]
-    paths: ['.github/workflows/w241-preserve-optimal.yml']
+    paths:
+      - '.github/workflows/w241-preserve-optimal.yml'
+      - 'research/math-fleet/workers/w241/operations/archive_optimal.py'
 permissions: {}
 jobs:
   preserve:
     runs-on: windows-2025
-    timeout-minutes: 15
+    timeout-minutes: 18
     permissions:
       actions: read
       contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        packet: [original, complete, windows2022]
     steps:
       - name: Preserve the source bytes
         shell: pwsh
@@ -18,23 +24,21 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
-          persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w241/operations
-      - name: Verify every original source digest and strict compiler receipt
+          sparse-checkout: |
+            research/math-fleet/workers/w241/operations
+            research/math-fleet/workers/w241/sharpness/archive_finset_receipts.py
+          sparse-checkout-cone-mode: false
+      - name: Validate exact original ZIP and append by guarded native Git
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python -I research/math-fleet/workers/w241/operations/archive_optimal.py original > original-receipt.json
+          python -X utf8 -I research/math-fleet/workers/w241/operations/archive_optimal.py ${{ matrix.packet }} > archive-receipt.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-Content original-receipt.json
-          python -I research/math-fleet/workers/w241/operations/archive_optimal.py complete > complete-receipt.json
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-Content complete-receipt.json
+          Get-Content archive-receipt.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w241-strict-optimal-preservation-${{ github.sha }}
-          path: '*-receipt.json'
-          if-no-files-found: warn
+          name: w241-strict-archive-${{ matrix.packet }}-${{ github.sha }}
+          path: archive-receipt.json
           retention-days: 30
