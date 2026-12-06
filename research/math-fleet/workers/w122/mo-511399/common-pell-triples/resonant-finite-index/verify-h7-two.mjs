@@ -294,3 +294,10 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
  }
  console.log('Both h=7 full-height certificates matched.');
 }
+
+export function useCertifiedFactorSupport(support, certificates = {}) {
+  Object.assign(primeCertificates, certificates);
+  known=support.map(BigInt);
+  known.forEach(certify);
+}
+export {primesOf as factorWithCertifiedSupport, gcd, root, localSelmer, lower3, resonantParameters, smallGoodOrder, projectedSearch, realCertificate};
