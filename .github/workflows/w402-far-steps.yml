@@ -1,0 +1,72 @@
+name: Prove the bounded marked-vertex graph cases at distances seven, eight and above
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-far-steps.yml'
+      - 'research/math-fleet/workers/w402/publication/far-steps.json'
+      - 'research/math-fleet/workers/w402/checker/prepare_far_steps.py'
+permissions:
+  contents: read
+env:
+  CANONICAL: b493a5e6bb35719a878521484f25dbf71b1ff904
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  WORKER: evidence/research/math-fleet/workers/w402
+  LANE: far
+jobs:
+  stock:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Compare all six source blobs against the clean commit and run canonical lint
+        run: python3 "$WORKER/checker/prepare_far_steps.py" "$WORKER" canonical packet
+      - name: Run the unchanged checker on the reduction and every final distance proof
+        run: bash "$WORKER/checker/check_public_packet.sh"
+      - name: Expose the original successful clean verdict bytes for signed intake
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          for name in Path("packet/far.txt").read_text().splitlines():
+              stem=Path(name).stem
+              raw=(Path("result")/(stem+"-verdict.json")).read_bytes()
+              r=json.loads(raw)
+              assert r["file"] == name and r["verdict"] == "accepted" and r["ok"] is True and not r["errors"]
+              print("W402_CLEAN_FAR_STEP "+json.dumps({"path":name,"sha256":hashlib.sha256(raw).hexdigest(),"base64":base64.b64encode(raw).decode()}))
+          PY
+      - name: Archive all original checker verdicts and the exact six canonical sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-far-steps-${{ github.run_id }}
+          path: |
+            packet/
+            result/
+          retention-days: 30
