@@ -2218,7 +2218,7 @@ jobs:
           if-no-files-found: warn
 
   forced_depth:
-    if: contains(github.event.head_commit.message, '[private-depth]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    if: (contains(github.event.head_commit.message, '[terminal-bridge]') || contains(github.event.head_commit.message, '[private-depth]')) && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     runs-on: ubuntu-26.04
     timeout-minutes: 130
     permissions:
@@ -2229,7 +2229,25 @@ jobs:
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       PYTHONUTF8: '1'
     steps:
+      - name: Preserve an allocated independent depth check and reuse its work
+        id: prior
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prior=47696945880
+          state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$prior" --jq '[.head_branch,.head_sha,.status]|join("/")')
+          if [[ "$state" == "research/math-fleet/w406/2f2874634cd9e6294c153f5f1e16eb0e079aa501/queued" ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$prior/jobs?per_page=100" > depth-jobs.json
+            if jq -e 'any(.jobs[]; .name == "forced_depth" and .status == "queued" and (.runner_id // 0) == 0) and all(.jobs[]; (.runner_id // 0) == 0 and .status != "in_progress")' depth-jobs.json >/dev/null; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$prior/cancel" --silent
+              echo 'depth=true' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo 'depth=false' >> "$GITHUB_OUTPUT"
       - name: Retire the exact subset run if it remains queued
+        if: steps.prior.outputs.depth == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -2244,7 +2262,7 @@ jobs:
       - name: Read the worker's exact mathematical statements and certificates
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 074eee3b46793400f84ce060ab64b97d53cf0c37
+          ref: a9175bddc92cf8ef0a461724bec2f99828a5249f
           path: work
           persist-credentials: false
           sparse-checkout: |
@@ -2254,8 +2272,13 @@ jobs:
             research/math-fleet/workers/w406/positive/fallback/direct-rows
             research/math-fleet/workers/w406/positive/fallback/smallest
             research/math-fleet/workers/w406/positive/compact-release/proofs
+            research/math-fleet/workers/w406/positive/compact-release/predict-cutoffs/terminal-threshold
+            research/math-fleet/workers/w406/positive/evaluator
             research/math-fleet/workers/w406/zero/direct
             research/math-fleet/workers/w406/zero/frontier
+      - name: Read the official current priority for the accepted W406 and W854 children
+        continue-on-error: true
+        run: python3 work/research/math-fleet/workers/w406/positive/evaluator/read_signed_priority.py
       - name: Read the original witness family and its historical numerical verifier
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -2266,6 +2289,7 @@ jobs:
             research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
             research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
       - name: Replay the complete registered numerical cardinality certificates
+        if: steps.prior.outputs.depth == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -2335,13 +2359,18 @@ jobs:
           module="$(cat ../results/last-canonical-import.txt)"
           lake build "$module" > ../results/imports.log 2>&1 || { tail -80 ../results/imports.log; exit 1; }
           tail -15 ../results/imports.log
+      - name: Check the complete terminal-pruned zero rule and both chunk soundness theorems
+        id: bridge
+        continue-on-error: true
+        run: python3 work/research/math-fleet/workers/w406/positive/compact-release/predict-cutoffs/terminal-threshold/check-bridge.py "$GITHUB_WORKSPACE"
       - name: Compile the height obstructions and all six forced children of the registered parent
+        if: steps.prior.outputs.depth == 'true'
         run: python3 work/research/math-fleet/workers/w406/positive/forced-forest/check-depth.py "$GITHUB_WORKSPACE"
       - name: Preserve commands, unabridged Lean output and kernel axiom dependencies
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w406-depth42-${{ github.run_id }}-${{ github.run_attempt }}
+          name: w406-terminal-bridge-and-depth-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: warn
       - name: Commit original mathematical verdict to the owning worker
@@ -2356,3 +2385,21 @@ jobs:
           body = {"branch": "research/math-fleet/w406", "message": "Erdos1052: archive immutable native forty-three-level proof result", "content": base64.b64encode(data).decode()}
           subprocess.run(["gh","api","--method","PUT","repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+path,"--silent","--input","-"], input=json.dumps(body), text=True, check=True)
           PY
+      - name: Preserve the complete generic proof verdict in the owning worker
+        if: always() && hashFiles('results/terminal-bridge.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, pathlib, subprocess
+          for name in ("terminal-bridge","signed-priority"):
+              item = pathlib.Path("results") / (name+".json")
+              if not item.is_file():
+                  continue
+              target = "research/math-fleet/workers/w406/positive/forced-forest/verification/"+os.environ["GITHUB_RUN_ID"]+"-"+os.environ["GITHUB_RUN_ATTEMPT"]+"-"+name+".json"
+              body = {"branch":"research/math-fleet/w406","message":"Erdos1052: archive terminal bridge verification "+name,"content":base64.b64encode(item.read_bytes()).decode()}
+              subprocess.run(["gh","api","--method","PUT","repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+target,"--input","-","--silent"],input=json.dumps(body),text=True,check=True)
+          PY
+      - name: Require a successful terminal witness proof
+        if: always()
+        run: test "${{ steps.bridge.outcome }}" = success
