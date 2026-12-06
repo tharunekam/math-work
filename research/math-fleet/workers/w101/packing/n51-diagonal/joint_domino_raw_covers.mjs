@@ -101,3 +101,47 @@ export function twoTemplateCases(primitive, upperN = 280, upperDomino = 280) {
   }
   return cases;
 }
+
+// If a square template completes a previously covered first-board inventory,
+// its target must lie in the union of the eligible fillings. Every label common
+// to all options in a given region is compulsory there and cannot occur in a
+// second region. This prefilter leaves the complete joint assignment as a
+// separate, exact test for surviving targets.
+export function eligibleMixedShapes(primitive, domains, maximumN=280, maximumH=280) {
+  const templates=[];
+  for (const [index,source] of primitive.entries()) {
+    const size=Math.sqrt(2*source.ks.reduce((sum,k)=>sum+k*k,0));
+    if(!Number.isInteger(size))throw Error("nonintegral source");
+    for(let factor=1;factor*Math.max(...source.ks)<=maximumH;factor++){
+      const heights=source.ks.map(k=>factor*k);
+      templates.push({index,factor,side:size*factor,heights});
+    }
+  }
+  const conditions=[];
+  for(let n=1;n<=maximumN;n++) {
+    const full=(1n<<BigInt(n))-1n, area=n*(n+1)*(n+2)/3;
+    if(area%4)continue;
+    const local=new Map();
+    for(const template of templates){
+      const leftArea=area-template.side**2;
+      const firstSide=Math.sqrt(leftArea);
+      if(!Number.isInteger(firstSide)||firstSide<16||firstSide%2)continue;
+      let forced=0n, possible=0n, leastCount=0, fail=false;
+      for(const h of template.heights){
+        leastCount+=h===1?1:2;
+        if(!local.has(h)){
+          let union=0n,common=full;
+          for(const mask of domains.get(h)??[]) if(mask<=full){union|=mask;common&=mask;}
+          local.set(h,{union,common});
+        }
+        const {union,common}=local.get(h);
+        if(!union || (forced&common)){fail=true;break;}
+        forced|=common; possible|=union;
+      }
+      if(fail || leastCount+7>n)continue;
+      conditions.push({n,firstSide,template,requiredFirst:(full^possible).toString(16),
+        forbiddenFirst:forced.toString(16)});
+    }
+  }
+  return conditions;
+}
