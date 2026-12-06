@@ -133,10 +133,10 @@ for (const n of [3,4]) {
         full+=f(i,x)*f(i,x^(1<<j))*f(j,x)*f(j,x^(1<<i));
       total+=full;if(full===0)zero++;translatedGraphs++;
     }
-    const den=4*N*pairCount, power=BigInt(Math.floor(n/2));
+    const den=4*N*pairCount, power=BigInt(n);
     check(4*total===N*independent,"independent shifts and rooted face count");
-    check(BigInt(zero)*BigInt(den)**power<=BigInt(N)*BigInt(den-independent)**power,
-      "matching entropy bound for square-free shifts");
+    check(BigInt(zero)**2n*BigInt(den)**power<=BigInt(N)**2n*BigInt(den-independent)**power,
+      "fractional entropy bound for square-free shifts");
     entropyZeroBounds++;translationModels++;
   }
 }
