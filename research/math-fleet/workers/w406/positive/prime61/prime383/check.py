@@ -83,10 +83,12 @@ for stem in ("LocalRule", "OneStep"):
         raise RuntimeError(stem)
 if not source("MathFleet/W406/HorizonFreePrice", (SOURCE / "HorizonFreePrice.lean").read_bytes()):
     raise RuntimeError("HorizonFreePrice")
-horizon = source("MathFleet/W406/Horizon383", (SOURCE / "prime383/Horizon383.lean").read_bytes())
+lower = source("MathFleet/W406/Horizon383Lower", (SOURCE / "prime383/Horizon383Lower.lean").read_bytes())
+if lower:
+    audit("MathFleet/W406/Horizon383Lower", ["MathFleet.W406.Prime383Horizon.lower_bound"])
+horizon = lower and source("MathFleet/W406/Horizon383", (SOURCE / "prime383/Horizon383.lean").read_bytes())
 if horizon:
-    audit("MathFleet/W406/Horizon383", ["MathFleet.W406.Prime383Horizon.attainable",
-                                        "MathFleet.W406.Prime383Horizon.lower_bound"])
+    audit("MathFleet/W406/Horizon383", ["MathFleet.W406.Prime383Horizon.attainable"])
 minima = source("MathFleet/W406/ChildCutoffMinima", (SOURCE / "prime383/ChildCutoffMinima.lean").read_bytes())
 if minima:
     audit("MathFleet/W406/ChildCutoffMinima",
@@ -117,7 +119,7 @@ if good:
         if ok:
             audit(module, ["OMA.solution"])
         arms.append(ok)
-REPORT["results"] = {"sharp_horizon": horizon, "child_cutoff_minima": minima, "reduction": good, "H3_H4": arms}
+REPORT["results"] = {"sharp_horizon": horizon, "lower_bound": lower, "child_cutoff_minima": minima, "reduction": good, "H3_H4": arms}
 save()
 if not horizon or not minima or not good or arms != [True, True]:
     raise SystemExit(1)

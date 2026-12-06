@@ -54,13 +54,13 @@ theorem cutoff_487 {z H e : ℕ} {cost : ℕ → ℚ} {rate : ℚ}
       (8:ℚ)/24570 + 2/(3301-1) + 2/(4831-1) + 2/(5503-1) := by decide +kernel
   have tight := lt_trans (lt_of_le_of_lt (add_le_add (le_refl (8/24570 : ℚ)) selected) bound) strict
   have p3301 := MathFleet.W406.ForcedPrice.horizonFree (k:=1) (j:=0) (q:=3301) (U:={13,127})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨13,by decide⟩)
   have p4831 := MathFleet.W406.ForcedPrice.horizonFree (k:=5) (j:=0) (q:=4831) (U:={151})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨151,by decide⟩)
   have p5503 := MathFleet.W406.ForcedPrice.horizonFree (k:=7) (j:=0) (q:=5503) (U:={43})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨43,by decide⟩)
   norm_num [Finset.sum_insert] at tight p3301 p4831 p5503
   linarith only [tight, p3301, p4831, p5503]
@@ -78,13 +78,13 @@ theorem cutoff_751 {z H e : ℕ} {cost : ℕ → ℚ} {rate : ℚ}
       (8:ℚ)/24570 + 2/(1951-1) + 2/(3301-1) + 2/(4831-1) := by decide +kernel
   have tight := lt_trans (lt_of_le_of_lt (add_le_add (le_refl (8/24570 : ℚ)) selected) bound) strict
   have p1951 := MathFleet.W406.ForcedPrice.horizonFree (k:=5) (j:=0) (q:=1951) (U:={61})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨61,by decide⟩)
   have p3301 := MathFleet.W406.ForcedPrice.horizonFree (k:=1) (j:=0) (q:=3301) (U:={13,127})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨13,by decide⟩)
   have p4831 := MathFleet.W406.ForcedPrice.horizonFree (k:=5) (j:=0) (q:=4831) (U:={151})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨151,by decide⟩)
   norm_num [Finset.sum_insert] at tight p1951 p3301 p4831
   linarith only [tight, p1951, p3301, p4831]
@@ -102,13 +102,13 @@ theorem cutoff_1117 {z H e : ℕ} {cost : ℕ → ℚ} {rate : ℚ}
       (8:ℚ)/24570 + 2/(1531-1) + 2/(1951-1) + 2/(4831-1) := by decide +kernel
   have tight := lt_trans (lt_of_le_of_lt (add_le_add (le_refl (8/24570 : ℚ)) selected) bound) strict
   have p1531 := MathFleet.W406.ForcedPrice.horizonFree (k:=2) (j:=0) (q:=1531) (U:={383})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨383,by decide⟩)
   have p1951 := MathFleet.W406.ForcedPrice.horizonFree (k:=5) (j:=0) (q:=1951) (U:={61})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨61,by decide⟩)
   have p4831 := MathFleet.W406.ForcedPrice.horizonFree (k:=5) (j:=0) (q:=4831) (U:={151})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨151,by decide⟩)
   norm_num [Finset.sum_insert] at tight p1531 p1951 p4831
   linarith only [tight, p1531, p1951, p4831]
@@ -126,16 +126,16 @@ theorem cutoff_1531 {z H e : ℕ} {cost : ℕ → ℚ} {rate : ℚ}
       (8:ℚ)/24570 + 2/(1951-1) + 2/(3061-1) + 2/(3301-1) + 2/(4831-1) := by decide +kernel
   have tight := lt_trans (lt_of_le_of_lt (add_le_add (le_refl (8/24570 : ℚ)) selected) bound) strict
   have p1951 := MathFleet.W406.ForcedPrice.horizonFree (k:=5) (j:=0) (q:=1951) (U:={61})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨61,by decide⟩)
   have p3061 := MathFleet.W406.ForcedPrice.horizonFree (k:=1) (j:=0) (q:=3061) (U:={1531})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨1531,by decide⟩)
   have p3301 := MathFleet.W406.ForcedPrice.horizonFree (k:=1) (j:=0) (q:=3301) (U:={13,127})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨13,by decide⟩)
   have p4831 := MathFleet.W406.ForcedPrice.horizonFree (k:=5) (j:=0) (q:=4831) (U:={151})
-    row (by decide) (by decide) (by decide) (by decide) (by omega) (by decide +kernel)
+    row (by decide) (by decide) (by decide) (by decide) (by omega) (by norm_num)
     (Or.inr ⟨151,by decide⟩)
   norm_num [Finset.sum_insert] at tight p1951 p3061 p3301 p4831
   linarith only [tight, p1951, p3061, p3301, p4831]
