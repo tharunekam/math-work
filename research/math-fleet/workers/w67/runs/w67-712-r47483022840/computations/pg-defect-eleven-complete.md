@@ -1,0 +1,17 @@
+# Complete native eleven-defect exclusion
+
+Assume a 14-point five-cover of size at most 69 retains exactly 41 of the 52 projective-plane triples on the old 13 points. The previous joint-cap exclusions give the extra budget |E| <= 16; writing P for the selected link pairs, |E|+|P| <= 28. The budget-sixteen hereditary orbit classification through eleven defects (including every unknown) and exact old-row screens reduce the possibilities to seeds 2900343, 19677303, 1112669228045, with orbit sizes 1404, 1404, 156.
+
+For each representative enumerate subsets F of hypothetical extras E by branching on an uncovered residual old five-row and every actual noncollinear triple in it. Such a choice exists in any hypothetical cover and strictly enlarges F. The 192-bit old-row oracle is a necessary relaxation; only exact impossibility prunes, and any unknown continues. The three stabilizers have orders 4, 4, 36, computed from the enumerated projective permutations of points and triples. Canonicalize selected prefixes under the stabilizer, discarding a repeated canonical set only after its equivalent depth-first visit (equal cardinality means it cannot be an ancestor). The residual row sets and budgets are determined by the prefix and invariant under this action.
+
+At a terminal F every residual old four-row must contain a link pair from P or an unused old extra t in E minus F. Replace each such extra by an arbitrary pair contained in it; every four-row hit by that extra is still hit. Thus the residual four-rows admit a pair transversal of size at most |P|+|E minus F| <= 28-|F|. In particular a size-15 terminal uses a relaxed pair budget 13, not 12; size-16 terminals use budget 12. The complete pair DFS branches on the six pairs of an uncovered four-row and safely uses projection dominance, top-gain and disjoint-support row bounds and exact-failure memoization. A resource stop or pair solution would be reported and would not prove exclusion.
+
+Actual output:
+```
+missing=2900343 rows=136 stabilizer=4 enum=388 duplicate=29 oracle=412638 unknown=0 leaves=1 minLeaf=16 maxLeaf=16 linkNodes=451 linkSolutions=0 stopped=0
+missing=19677303 rows=134 stabilizer=4 enum=189 duplicate=12 oracle=294848 unknown=0 leaves=2 minLeaf=16 maxLeaf=16 linkNodes=1292 linkSolutions=0 stopped=0
+missing=1112669228045 rows=144 stabilizer=36 enum=10675 duplicate=641 oracle=587219 unknown=0 leaves=20 minLeaf=15 maxLeaf=16 linkNodes=24008 linkSolutions=0 stopped=0
+```
+All three cases completed: 11252 prefix calls, 682 equivalent repeats, 1294705 old-row oracle calls, 23 terminal classes, 25751 residual-link calls, no unknown oracle results, no resource stops, no link solutions. Thus conditional on the preceding finite native geometric results, every fourteen-point five-cover retaining at least 41 projective-plane triples has at least 70 triples. This is a restricted finite covering result, not a kernel-registered geometric theorem, an unrestricted bound, a non-circular limiting density, or the Erdos712 root.
+
+Compiler g++ (Debian 14.2.0-19) 14.2.0. Command g++ -O3 -march=native -std=c++17 eleven-prefix.cpp -o eleven-prefix; timeout 110 ./eleven-prefix 100000 500000 10000000 0 >eleven-prefix.stdout 2>eleven-prefix.stderr. Both exits 0, stderr empty. Source blob fad5e5cdce2592a637319b852c5e6dc2f68fd0eb SHA256 6349ae986ea4d6eab5d1b1d10c9d5f2583c2698c6e99e09e34937253e9e2ef46. Full stdout blob b8bc8086a892417c9fde0ed56f9cb4c03456e6f8 SHA256 ff72631dede97c6088d718a7aad8aec058efcb9c89327be701dd3f7fbcd1eeb1.
