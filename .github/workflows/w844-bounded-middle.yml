@@ -10,25 +10,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        endpoint: [3]
+        endpoint: [4]
     permissions:
       contents: write
       actions: write
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w844'
     concurrency:
-      group: math-fleet-w844-bounded-interval-${{ matrix.endpoint }}-1-serial
+      group: math-fleet-w844-bounded-interval-${{ matrix.endpoint }}-2-structural
       cancel-in-progress: false
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      MODE: exact-middle-${{ matrix.endpoint }}-H1
-      W844_SERIAL_CHECKPOINTS: "1"
+      MODE: exact-middle-${{ matrix.endpoint }}-H2
+      W844_STRUCTURAL_ORDER: "1"
       ENDPOINT: ${{ matrix.endpoint }}
       W844_PREWARM_INTERVAL: '1'
       BASE: 59d40954bce334e5dab6607ac79ec70648461fb2
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
-      PROOF: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H${{ matrix.endpoint }}.R1.H3.R1.H1.lean
+      PROOF: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H${{ matrix.endpoint }}.R1.H3.R1.H2.lean
       ELAN_HOME: ${{ github.workspace }}/elan
       OMA_FC: ${{ github.workspace }}/formal
       WS: ${{ github.workspace }}/canonical

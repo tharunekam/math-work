@@ -31,6 +31,7 @@ EXPECTED_BLOBS = {
         4: "4a4c110af0a01f667965ae6282a950bb2f5c53e2",
     }[ENDPOINT],
 }
+PROOF_FOLDER = "components-partitioned"
 if PART is not None:
     interval, proof = {
         (3, 1): ("9783c7f920508377af265119ab185438868ffa79", "54ea07e2545f8ebc9077897b7e20d2e944647327"),
@@ -38,6 +39,10 @@ if PART is not None:
     }[(ENDPOINT, PART)]
     if (ENDPOINT, PART) == (3, 1) and os.environ.get("W844_SERIAL_CHECKPOINTS") == "1":
         proof = "94acc7f9979fe93622672aa6cabc4aa1afc5e7b7"
+        PROOF_FOLDER = "bounded/serial"
+    if (ENDPOINT, PART) == (4, 2) and os.environ.get("W844_STRUCTURAL_ORDER") == "1":
+        proof = "6690ea13ef9148e612ee9f611205c6b510a6cff2"
+        PROOF_FOLDER = "bounded/structural"
     EXPECTED_BLOBS["reductions/" + SECOND + ".H3.R1.lean"] = interval
     EXPECTED_BLOBS["proofs/" + SECOND + f".H3.R1.H{PART}.lean"] = proof
 
@@ -63,7 +68,7 @@ def selected_sources(workspace):
         return prerequisites + [(work, "components-exact", "proofs/" + SECOND + ".H3.lean")]
     return prerequisites + [
         (work, "components-partitioned", "reductions/" + SECOND + ".H3.R1.lean"),
-        (work, "bounded/serial" if (ENDPOINT, PART) == (3, 1) and os.environ.get("W844_SERIAL_CHECKPOINTS") == "1" else "components-partitioned", "proofs/" + SECOND + f".H3.R1.H{PART}.lean"),
+        (work, PROOF_FOLDER, "proofs/" + SECOND + f".H3.R1.H{PART}.lean"),
     ]
 
 
