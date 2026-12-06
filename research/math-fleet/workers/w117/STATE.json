@@ -2,7 +2,7 @@
   "schema_version": 1,
   "problem_id": "Green14.W_3_17.R1.H1.R1.H4",
   "url": "https://www.lefttosolve.com/p/Green14.W_3_17.R1.H1.R1.H4",
-  "timestamp": "2026-12-05T20:30:25Z",
+  "timestamp": "2026-12-06T03:24:00Z",
   "status": "IN_PROGRESS",
   "worker": "w117",
   "worker_branch": "research/math-fleet/w117",
@@ -199,7 +199,7 @@
   },
   "original_solver_state": "Prior W02 checkpoint has 352 outstanding outer-276 obligations and two open outer cubes in one frozen cover, plus 53 pending cubes in the independent search frontier.",
   "canonical_ownership": {
-    "registry_commit": "a96f4772a02241e643111580cf5c223197e521e7",
+    "registry_commit": "2af02433f216fc736475cb557ca44b99db62791c",
     "generation": 4,
     "expires_at": "2026-12-06T02:52:47.779217Z",
     "run_id": "green17-h4-cont-3a5d",
@@ -207,7 +207,7 @@
       "commit": "7a29825ba8ff9bd09f5fc758f1dfb40c4b0f4160",
       "path": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/twolevel-kernels/TwoLevelAssembly.receipt"
     },
-    "status_note": "Observed original planner generation 4; renewal bound to parent-prefix emitter queued in 47598249527."
+    "status_note": "Generation 4 expired at 2026-12-06T02:52:47.779217Z in read-back CONTROL.json. Original-planner claim in 47598249527 remains queued. No duplicate claim or solver work initiated."
   },
   "current_scope": "Finish the concrete 2,191-terminal historical partition, reuse the 488 frozen cases inside that partition, and close the exact canonical H4 target.",
   "subtasks": {
@@ -253,7 +253,7 @@
         }
       }
     },
-    "status_note": "V2 529 accepted-component composition still queued; 34 maximal parent-prefix proof slices independently replayed and exact signed-literal crosswalk gives 97 additional relative to V2 (626 candidate union, 1565 residual). V3 is conditional pending ordinary Lean. No root proof or global exact count.",
+    "status_note": "V2 and V3 kernel workflows remain queued; five disjoint deeper exact certificates independently replayed and lifted (900 new original-CNF steps), four additional parent RUP joins, candidate union 631. Exact partition kernel success independently archived. Generation 4 expired; original-planner recovery queued. No root proof.",
     "composition_v2": {
       "source_commit": "c0ce1aafbad8fca367763601530ed53171bf565f",
       "source": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/composition/HistoricalComposedV2.lean",
@@ -289,6 +289,47 @@
         }
       ],
       "scope": "Numerical replay of original-CNF certificates and exact signed guard coverage. Neither ParentAssembly nor ComposedV3 has ordinary Lean acceptance yet; no global inventory claim."
+    },
+    "historical_direct_432_kernel": {
+      "run": 47501434515,
+      "job": 145616130741,
+      "status": "observed success; 18 groups plus HistoricalRemaining; standard axioms; existing receipt",
+      "receipt": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/frontier/historical-cover/kernel/HistoricalRemaining.receipt"
+    },
+    "exact_partition_kernel": {
+      "run": 47503778393,
+      "job": 145623392932,
+      "receipt_commit": "aeb0820abaffaa05c8382dcc381fef869909d6ba",
+      "receipt": "research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/verification/exact-partition-kernel-observed.json",
+      "source_sha256": "1187638b14070da6df372847c50a3fb4a1c2787b77c92e2a463d3818c01e9507",
+      "status": "ordinary Lean acceptance of exact count and exactly-one coverage; no root UNSAT"
+    },
+    "deeper_five": {
+      "source_pin": "6c49e7ba6e2fe6017d308b1825b5b0469fd182aa",
+      "reproducible_commit": "c08c024d6ad5274d57a456f400fc1b695d126f0f",
+      "proof_commit": "605002d5ce99d32d8de70f10260dd7748d1f0349",
+      "proof_blob": "cc83bb8b04a353160d271217ad3c8739610acfeb",
+      "kernel_source_commit": "9a5a807a5f0d653aaa498a411bdb8ba8c8255d1d",
+      "kernel_source": "verification/deeper-kernels/DeeperFive.lean",
+      "kernel_source_sha256": "c4586acedac5551144e67e13f2260e87669b72815fbb2d418a5e0edfae24b58a",
+      "kernel_verdict": null,
+      "original_steps": 909,
+      "original_hints": 31964,
+      "new_original_cnf_RUP_steps": 900,
+      "new_exact_terminal_ids": [
+        82,
+        83,
+        147,
+        149,
+        154
+      ],
+      "candidate_v3_plus_five": 631,
+      "remaining_outside_this_composition": 1560,
+      "numerical_propagation_set": 648,
+      "parent_join_commit": "0b81210570db4ab4f13f98b7a1513b436ab618fc",
+      "additional_parent_joins": 4,
+      "additional_leaves_from_joins": 0,
+      "scope": "Exact signed guards outside V3, independent original RUP replay and new Lean source candidate; neither new global total nor accepted combined proof."
     }
   },
   "last_verified_canonical_reduction": {
