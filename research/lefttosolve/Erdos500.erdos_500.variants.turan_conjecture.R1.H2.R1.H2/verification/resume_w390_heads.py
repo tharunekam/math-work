@@ -204,7 +204,7 @@ def resolve(nodes,cache,lookup):
         v=(p["number"],p["baseRefOid"],p["headRefOid"])
         if not oid(v[1]) or not oid(v[2]):
             missing.append(list(v))
-        elif v not in cache:
+        elif v not in cache and v[2] not in cache.by_head:
             need.append(v[2])
     unique=list(dict.fromkeys(need))
     found={}
@@ -214,11 +214,11 @@ def resolve(nodes,cache,lookup):
         v=(p["number"],p["baseRefOid"],p["headRefOid"])
         if not oid(v[1]) or not oid(v[2]):
             continue
-        if v not in cache and v[2] not in found:
+        if v not in cache and v[2] not in cache.by_head and v[2] not in found:
             missing.append(list(v))
             continue
         row=[v[0],p["baseRefName"],v[1],v[2],p["state"],p["updatedAt"],
-             cache[v] if v in cache else found[v[2]]]
+             cache[v] if v in cache else (cache.by_head[v[2]] if v[2] in cache.by_head else found[v[2]])]
         checked_row(row)
         checked.append(row)
     return checked,missing,len(unique)
@@ -373,15 +373,18 @@ def main():
         state=fresh
     def status(why):
         complete=state["stage"]=="complete" and not missing
+        archived={checked_row(row):row for row in seed["stored_hits"]}
+        combined=archived | hits
         value={"status":"complete" if complete else "partial","reason":why,"seed":seed,
                "stage":state,"journal_pages":index,"checked_per_phase":counts,
                "distinct_cached_versions":len(cache),"unresolved":[list(t) for t in sorted(missing,key=str)],
-               "observed_hits":list(hits.values()),"at":utc(),
+               "observed_hits":list(hits.values()),"archived_hit_versions":len(archived),
+               "fresh_hit_versions":len(hits),"combined_hit_versions":len(combined),"at":utc(),
                "scope":"Immutable versions observed in the archived suffix, fresh open roster, recent merged roster and open updates since original launch. Later head changes require a fresh check."}
         dump(out/"summary.json",value)
         print("W390_RESUME "+json.dumps({k:v for k,v in value.items() if k not in ("seed","unresolved","observed_hits")}|{
               "seed_rows":seed["stored_rows"],"seed_cursor":seed["last_complete_page"]["next"]["endCursor"],
-              "hits":len(hits),"unresolved":len(missing)}),flush=True)
+              "hits":len(combined),"unresolved":len(missing)}),flush=True)
         return complete
     if args.minutes==0:
         status("native seed authenticated")

@@ -59,10 +59,12 @@ def run(c):
         calls.append(tuple(heads))
         return {hh:(a if hh==j else None) for hh in heads if hh!=k}
     checked,missing,queries=c.resolve([node(1),node(1,h,a),node(1,j),node(2,j),node(3,k),
-                                       node(4,None),node(8,a)],cache,lookup)
-    assert calls==[(h,j,k)] and queries==3 and missing==[[4,b,None],[3,b,k]]
-    assert [x[-1] for x in checked]==[None,None,a,a,k]
-    ok("same version reuse; changed base, changed head, deduped shared head, unresolved and genuine hit")
+                                       node(4,None),node(8,a),node(77,a,b)],cache,lookup)
+    assert calls==[(j,k)] and queries==2 and missing==[[4,b,None],[3,b,k]]
+    assert [x[-1] for x in checked]==[None,None,a,a,k,k]
+    ok("same version, cached absent and present heads across new PR/base, new head, unresolved and genuine hit")
+    assert checked[1][:4]==[1,"main",a,h] and checked[-1][:4]==[77,"main",b,a]
+    ok("fresh PR/base tuple metadata is retained independently of immutable-head reuse")
     class Fake:
         def __init__(self, pages):
             self.pages=list(pages)
@@ -78,7 +80,7 @@ def run(c):
     st=c.first_state(seed)
     f=Fake([page([node(102,j)]),page([node(1),node(102,j),node(5,k)]),
             page([node(14,j,state="MERGED"),node(16,h,state="MERGED",stamp="2026-12-01T00:00:00Z")],"irrelevant"),
-            page([node(1,j,stamp=later)]),page([node(1,k,stamp=later)])])
+            page([node(1,"f"*40,stamp=later)]),page([node(1,k,stamp=later)])])
     history=[]
     while st["stage"]!="complete":
         rec=c.scan_page(st,seed,f,cache,later)
@@ -86,7 +88,7 @@ def run(c):
     assert [x["from"]["stage"] for x in history]==list(c.STAGES)
     assert f.calls[0][-1]=="archived" and f.calls[1][-1] is None
     assert history[1]["lookup_distinct_heads"]==1 and history[2]["selected"]==1
-    assert history[3]["lookup_distinct_heads"]==1 and history[4]["lookup_distinct_heads"]==1
+    assert history[3]["lookup_distinct_heads"]==1 and history[4]["lookup_distinct_heads"]==0
     assert history[4]["from"]["since"]==later
     ok("original cursor suffix, reopened older PR, old merged cutoff, two fresh immutable open deltas")
     fake=Fake([page([node(1)],"archived")])
