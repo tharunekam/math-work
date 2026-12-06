@@ -1,13 +1,20 @@
-import Mathlib
+prelude
+import Init.Data.List.Lemmas
+import Init.Data.List.Nat.Range
+import Init.Data.List.Impl
+import Init.Data.List.ControlImpl
+import Init.Data.Prod
+import Init.Omega
+import Init.TacticsExtra
 
 namespace W868.SatProfiles
 
-abbrev Four := ℕ × ℕ × ℕ × ℕ
+abbrev Four := Nat × Nat × Nat × Nat
 abbrev Profile := Four × Four
 
 /-- Sizes, and then numbers of neighbors of the distinguished vertex, in the
 four independent color classes of the critical graph with its center removed. -/
-def Fits (n : ℕ) (p : Profile) : Prop :=
+def Fits (n : Nat) (p : Profile) : Prop :=
   let (a,b,c,d) := p.1
   let (i,j,k,l) := p.2
   1 ≤ i ∧ i ≤ a ∧ 1 ≤ j ∧ j ≤ b ∧ 1 ≤ k ∧ k ≤ c ∧ 1 ≤ l ∧ l ≤ d ∧
@@ -15,7 +22,7 @@ def Fits (n : ℕ) (p : Profile) : Prop :=
   (a < b ∨ a = b ∧ i ≤ j) ∧ (b < c ∨ b = c ∧ j ≤ k) ∧
   (c < d ∨ c = d ∧ k ≤ l)
 
-instance (n : ℕ) (p : Profile) : Decidable (Fits n p) := by
+instance (n : Nat) (p : Profile) : Decidable (Fits n p) := by
   rcases p with ⟨⟨a,b,c,d⟩,i,j,k,l⟩
   unfold Fits
   infer_instance
@@ -23,13 +30,13 @@ instance (n : ℕ) (p : Profile) : Decidable (Fits n p) := by
 private def marks : List Four :=
   [(1,1,1,1), (1,1,1,2), (1,1,2,1), (1,2,1,1), (2,1,1,1)]
 
-private def candidates (n : ℕ) : List Profile :=
+private def candidates (n : Nat) : List Profile :=
   (List.range 4).flatMap fun a => (List.range 4).flatMap fun b =>
   (List.range 6).flatMap fun c => marks.map fun m => ((a,b,c,n-(1+a+b+c)),m)
 
-def profiles (n : ℕ) : List Profile := (candidates n).filter fun p => decide (Fits n p)
+def profiles (n : Nat) : List Profile := (candidates n).filter fun p => decide (Fits n p)
 
-theorem mem_profiles {n : ℕ} (order : n = 11 ∨ n = 12 ∨ n = 13) (p : Profile) :
+theorem mem_profiles {n : Nat} (order : n = 11 ∨ n = 12 ∨ n = 13) (p : Profile) :
     p ∈ profiles n ↔ Fits n p := by
   constructor
   · intro h
@@ -52,7 +59,7 @@ theorem mem_profiles {n : ℕ} (order : n = 11 ∨ n = 12 ∨ n = 13) (p : Profi
     exact ⟨c,List.mem_range.mpr h₃,List.mem_map.mpr ⟨_,m,by simp [hd]⟩⟩
 
 /-- The size and neighbor-count vectors of the 51 structured DIMACS files. -/
-def registry : ℕ → List Profile
+def registry : Nat → List Profile
   | 11 => [((1,1,1,7),(1,1,1,1)),
       ((1,1,1,7),(1,1,1,2)),
       ((1,1,2,6),(1,1,1,1)),
@@ -116,7 +123,7 @@ theorem registry_sizes :
     (registry 11).length = 25 ∧ (registry 12).length = 11 ∧ (registry 13).length = 15 := by
   decide
 
-theorem mem_registry {n : ℕ} (order : n = 11 ∨ n = 12 ∨ n = 13) (p : Profile) :
+theorem mem_registry {n : Nat} (order : n = 11 ∨ n = 12 ∨ n = 13) (p : Profile) :
     p ∈ registry n ↔ Fits n p := by
   rw [← mem_profiles order]
   rcases order with rfl | rfl | rfl
