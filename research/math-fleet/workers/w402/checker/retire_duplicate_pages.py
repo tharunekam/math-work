@@ -21,11 +21,19 @@ def main():
             for run in (original, duplicate)]
     expected_path = ".github/workflows/w402-explicit-pages.yml"
     heads = ["3b4f4d458dbc5034926863068fc7f13f451d1324", "4555bee14b791e9d6fb483f555747b8db1c7d2bb"]
-    for (_, run, jobs), head in zip(data, heads):
+    for (_, run, _jobs), head in zip(data, heads):
         if (run["head_sha"] != head or run["path"] != expected_path or
-                run["head_branch"] != "research/math-fleet/w402" or len(jobs) != 5):
-            raise ValueError("unexpected five-distance run")
-    if data[1][1]["status"] != "queued" or any(j["status"] != "queued" for j in data[1][2]):
+                run["head_branch"] != "research/math-fleet/w402"):
+            raise ValueError("unexpected graph run identity")
+    if data[1][1]["status"] != "queued":
+        return
+    expected_jobs = {f"kernel ({distance})" for distance in range(2, 7)}
+    for _, _, jobs in data:
+        names = [job["name"] for job in jobs]
+        if (len(names) != len(set(names)) or set(names) not in
+                (expected_jobs, expected_jobs | {"finish"})):
+            raise ValueError("unexpected distance or final-import jobs")
+    if any(j["status"] != "queued" for j in data[1][2]):
         return
     if any(j["status"] == "completed" and j["conclusion"] != "success" for j in data[0][2]):
         return
@@ -37,7 +45,8 @@ def main():
     if old.count(signature) != 1 or old.replace(signature, optional) != new:
         raise ValueError("the original default case program has changed")
     recent = api("actions/runs/" + str(duplicate) + "/jobs")["jobs"]
-    if len(recent) == 5 and all(j["status"] == "queued" for j in recent):
+    if ({j["name"] for j in recent} == {j["name"] for j in data[1][2]}
+            and all(j["status"] == "queued" for j in recent)):
         subprocess.run(["gh","api","--method","POST",f"repos/tharunekam/math-work/actions/runs/{duplicate}/cancel"],
                        timeout=45, check=False)
 
