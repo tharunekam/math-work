@@ -1,0 +1,31 @@
+{
+  "original_run": "47633770519",
+  "original_worker": "cbd816dad118dc419e70a5b72f2f239c7ca4bae1",
+  "original_outcome": {
+    "rank_of_computed": false
+  },
+  "original_sole_error": [
+    {
+      "caption": "",
+      "data": "unsolved goals\ncase zero\nbound : ℕ\ntable : ℕ → ℕ\nok : ∀ t ≤ bound, table t = t.primeCounting\ncap : (0 + 1) ^ 2 ≤ bound + 1\n⊢ ∀ (t : ℕ),\n    List.foldl (fun x y => advance y x) id (List.filter (fun p => decide (Nat.Prime p)) [0]) t =\n      evalPhi table (List.filter (fun p => decide (Nat.Prime p)) [0]).reverse t",
+      "endPos": {
+        "column": 42,
+        "line": 327
+      },
+      "fileName": "W854MeisselBridge.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 9,
+        "line": 327
+      },
+      "severity": "error"
+    }
+  ],
+  "original_source_sha256": "a8f5250f06f0a1a9a906988e9ec641ae47e9f8616afe71f8c3d2e2d64d7c5ceb",
+  "previous_text": "  | zero => simp [List.range_succ,evalPhi]",
+  "replacement": "  | zero =>\n    have no_primes : (List.range (0+1)).filter (fun p : ℕ => decide p.Prime) = [] := by decide\n    intro t\n    rw [no_primes] <;> rfl",
+  "new_source_sha256": "433fc7b024c7b809e32c0380b67da51f2306572f449b300353a74dd688fdabfb",
+  "scope": "The agree_range induction base has a closed empty filtered range. Kernel verification of the repaired variant is pending; the compiled SmallWheel and W854ShortPeriod are retained from the original run."
+}
