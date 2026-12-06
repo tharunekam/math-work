@@ -45,7 +45,7 @@ def main():
                         help="Check the exact module set bound to the registered theorem.")
     args = parser.parse_args()
     args.result.mkdir(parents=True, exist_ok=True)
-    # A rolling Linux repair already owns the pinned toolchain. Keep its official
+    # A rolling repair or registered check already owns the pinned toolchain. Keep its official
     # one-file verdict inside the same uploaded artifact as the module reports.
     stock = None
     stage = args.source / "receipts" / "fork-stage.json"
@@ -56,11 +56,12 @@ def main():
                       and not marker.exists()
                       and not (args.source / "receipts" / "clean-fork-accepted.json").exists())
     if (os.environ.get("GITHUB_REPOSITORY") == "tharunekam/math-work"
-            and os.environ.get("GITHUB_ACTIONS") == "true" and platform.system() == "Linux"
+            and os.environ.get("GITHUB_ACTIONS") == "true"
+            and (platform.system() == "Linux" or (platform.system() == "Windows" and clean_fork))
             and (clean_fork or (warm_repair and not fork))):
         stock_dir = args.result / "stock"
         stock_script = args.source / "verification" / "warm_stock.py"
-        command_line = [sys.executable, "-I", str(stock_script), str(args.source),
+        command_line = [sys.executable, "-I", "-X", "utf8", str(stock_script), str(args.source),
                         str(Path.cwd()), args.revision, str(stock_dir)]
         if clean_fork:
             command_line.extend(["--fork-stage", str(stage)])

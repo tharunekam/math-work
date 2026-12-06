@@ -85,7 +85,9 @@ theorem induced_restriction {m k n : ℕ} (G : Finset (Finset (Fin n)))
       rw [show Finset.univ.image j = Q from image_enum Q e]
     _ = ((W390Clone.pull j (W390Clone.pull s G)).hypergraphInduce Finset.univ).card :=
       (W390Clone.induced_card_of_injOn j _ (W390Clone.pull_uniform s G) _ hj.injOn).symm
-    _ = _ := by simp only [hu, hcomp, Function.comp_def, j]
+    _ = _ := by
+      rw [hu, hcomp]
+      simp only [Function.comp_def, j]
 
 /-- The same one-subset identity in induced-edge-count notation. -/
 theorem mean_induced {m k n : ℕ} (hn : 0 < n) (G : Finset (Finset (Fin n)))

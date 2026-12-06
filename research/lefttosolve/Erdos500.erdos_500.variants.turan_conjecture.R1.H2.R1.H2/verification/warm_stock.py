@@ -1,4 +1,4 @@
-"""Run the unchanged H2 stock checker from an already pinned Linux Lean checkout.
+"""Run the unchanged H2 stock checker from a pinned native Lean checkout.
 
 The worker supplies the registered source. Upstream supplies the checker and
 prerequisites. The formal-conjectures worktree and its build outputs are private
@@ -8,6 +8,8 @@ import argparse
 import hashlib
 import json
 import os
+import importlib.util
+import shutil
 from pathlib import Path
 import platform
 import subprocess
@@ -36,7 +38,20 @@ def run(args, cwd=None):
     return subprocess.check_output(args, cwd=cwd, text=True, encoding="utf-8").strip()
 
 
+def windows_support():
+    path = Path(__file__).resolve().with_name("stock_platform.py")
+    if hashlib.sha256(path.read_bytes()).hexdigest() != "4e0faab09dc91536d0344bd4ebff7868582fc2932d1582d014e372ba188f2171":
+        raise ValueError("wrong Windows stock support source")
+    spec = importlib.util.spec_from_file_location("w390_win_stock_platform", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main():
+    if os.name == "nt":
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+        sys.stderr.reconfigure(encoding="utf-8", newline="\n")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("formal", type=Path)
@@ -68,10 +83,16 @@ def main():
                  or fork["proof_sha256"] != binding["sha256"]):
         raise ValueError("unexpected fork branch or proof digest")
 
-    with tempfile.TemporaryDirectory(prefix="w390-stock-") as scratch:
+    windows = windows_support() if os.name == "nt" else None
+    if windows:
+        windows.same_drive(source, warm, out)
+    with tempfile.TemporaryDirectory(prefix="w390-stock-", dir=out.parent if windows else None) as scratch:
         scratch = Path(scratch)
         checker, project = scratch / "checker", scratch / "formal"
         run(["git", "init", "--quiet", str(checker)])
+        if windows:
+            run(["git", "config", "--local", "core.autocrlf", "false"], checker)
+            run(["git", "config", "--local", "core.longpaths", "true"], checker)
         run(["git", "remote", "add", "origin", checkout_url], checker)
         run(["git", "config", "remote.origin.promisor", "true"], checker)
         run(["git", "config", "remote.origin.partialclonefilter", "blob:none"], checker)
@@ -126,24 +147,42 @@ def main():
             checked_commit = run(["git", "rev-parse", "HEAD"], checker)
             if run(["git", "rev-parse", "HEAD^"], checker) != parent:
                 raise ValueError("unexpected submission parent")
-        run(["git", "worktree", "add", "--quiet", "--detach", str(project), FORMAL], warm)
+        gitopts = windows.GIT_OPTIONS if windows else []
+        run(["git", *gitopts, "worktree", "add", "--quiet", "--detach", str(project), FORMAL], warm)
+        linked = False
         try:
             private_lake = project / ".lake"
             private_lake.mkdir(exist_ok=True)
-            (private_lake / "packages").symlink_to(warm / ".lake/packages", target_is_directory=True)
+            if windows:
+                windows.link_packages(warm / ".lake/packages", private_lake / "packages")
+                linked = True
+            else:
+                (private_lake / "packages").symlink_to(warm / ".lake/packages", target_is_directory=True)
             build = warm / ".lake/build"
             if build.exists() and not any(build.rglob("W390*.olean")) and not any(build.rglob("OMA*.olean")):
-                run(["cp", "-a", "--reflink=auto", str(build), str(private_lake / "build")])
+                if windows:
+                    shutil.copytree(build, private_lake / "build")
+                else:
+                    run(["cp", "-a", "--reflink=auto", str(build), str(private_lake / "build")])
             env = dict(os.environ)
             for name in ("LEAN_PATH", "LEAN_SRC_PATH", "BASH_ENV", "OMA_FC_TEMPLATE",
                          "OMA_FC_SHARED_SOURCES", "OMA_CHECK_GIT_SOURCE"):
                 env.pop(name, None)
             env.update(OMA_FC=str(project), LEAN_NUM_THREADS="2")
             command = ["bash", "tools/check.sh", binding["proof"], str(out / "verdict.json")]
-            capture = subprocess.run(command, cwd=checker, env=env, stdout=subprocess.PIPE,
-                                     stderr=subprocess.PIPE, encoding="utf-8", timeout=3300)
-            (out / "stdout.log").write_text(capture.stdout, encoding="utf-8")
-            (out / "stderr.log").write_text(capture.stderr, encoding="utf-8")
+            if windows:
+                capture, platform_record = windows.windows_stock(
+                    checker, project, Path(__file__).resolve().parent, out, binding["proof"], env)
+                command = capture.args
+            else:
+                capture = subprocess.run(command, cwd=checker, env=env, stdout=subprocess.PIPE,
+                                         stderr=subprocess.PIPE, encoding="utf-8", timeout=3300)
+            if windows:
+                (out / "stdout.log").write_bytes(capture.stdout.encode("utf-8"))
+                (out / "stderr.log").write_bytes(capture.stderr.encode("utf-8"))
+            else:
+                (out / "stdout.log").write_text(capture.stdout, encoding="utf-8")
+                (out / "stderr.log").write_text(capture.stderr, encoding="utf-8")
             verdict = json.loads((out / "verdict.json").read_bytes())
             record = dict(worker_commit=args.revision, checked_commit=checked_commit, canonical_base=parent,
                           proof_path=binding["proof"], proof_sha256=binding["sha256"], proof_bytes=len(data),
@@ -152,6 +191,8 @@ def main():
                           command=command, exit_code=capture.returncode, stdout=capture.stdout, stderr=capture.stderr,
                           verdict=verdict, run="https://github.com/" + os.environ["GITHUB_REPOSITORY"]
                           + "/actions/runs/" + os.environ["GITHUB_RUN_ID"])
+            if windows:
+                record["windows_stock_platform"] = platform_record
             if fork:
                 if run(["git", "status", "--porcelain"], checker):
                     raise ValueError("stock checker changed the fork checkout")
@@ -163,7 +204,9 @@ def main():
             print(json.dumps(record, ensure_ascii=False), flush=True)
             print("END W390 WARM STOCK RECEIPT", flush=True)
         finally:
-            run(["git", "worktree", "remove", "--force", str(project)], warm)
+            if linked:
+                windows.unlink_packages(private_lake / "packages", warm / ".lake/packages")
+            run(["git", *gitopts, "worktree", "remove", "--force", str(project)], warm)
 
 
 if __name__ == "__main__":
