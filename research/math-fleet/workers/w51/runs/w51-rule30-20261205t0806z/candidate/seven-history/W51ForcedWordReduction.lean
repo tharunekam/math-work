@@ -37,6 +37,23 @@ private theorem word_recovers (w : Nat → Bool) (p : Nat) (positive : 0<p)
   rw [show t%p+(t/p)*p=t by rw [Nat.mul_comm (t/p) p]; exact Nat.mod_add_div t p] at back
   exact back.symm
 
+/-- Every nonwhite periodic driver has a nonzero word code below 2^p. -/
+theorem encoded_nonwhite (w : Nat → Bool) (p : Nat) (positive : 0<p)
+    (period : ∀ t, w (t+p)=w t) (black : ∃ t, w t=true) :
+    ∃ z, 0<z ∧ z<2^p ∧ digit p z=w := by
+  let z := W51.SevenHistory.pack w p 0
+  have size : z<2^p := W51.SevenHistory.packed_bound _ _ _
+  have recovery : digit p z=w := word_recovers w p positive period
+  have nonzero : 0<z := by
+    apply Nat.pos_of_ne_zero
+    intro empty
+    obtain ⟨t,on⟩ := black
+    have bit := (congrFun recovery t).trans on
+    change z.testBit (t%p)=true at bit
+    rw [empty,Nat.zero_testBit] at bit
+    contradiction
+  exact ⟨z,nonzero,size,recovery⟩
+
 private theorem finite_model (w : Nat → Bool) (n : Nat) : FiniteRow (cells w n) := by
   refine ⟨n,?_⟩
   intro j high
@@ -96,17 +113,7 @@ theorem both_iff_arithmetic : H1 ∧ H2 ↔ Arithmetic := by
         (period : ∀ t, w (t+p)=w t) (black : ∃ t, w t=true) (finite : FiniteRow X)
         (ex : Evolves w X) : Witness w X := by
       obtain ⟨n,same⟩ := represents w X finite ex
-      let z := W51.SevenHistory.pack w p 0
-      have size : z<2^p := W51.SevenHistory.packed_bound _ _ _
-      have recovery : digit p z=w := word_recovers w p positive period
-      have nonzero : 0<z := by
-        apply Nat.pos_of_ne_zero
-        intro empty
-        obtain ⟨t,on⟩ := black
-        have bit := (congrFun recovery t).trans on
-        change z.testBit (t%p)=true at bit
-        rw [empty,Nat.zero_testBit] at bit
-        contradiction
+      obtain ⟨z,nonzero,size,recovery⟩ := encoded_nonwhite w p positive period black
       have separated := arithmetic p z n positive nonzero size
       rw [recovery] at separated
       obtain ⟨t,on,hit⟩ := (separation_iff w n).mp separated
@@ -118,6 +125,7 @@ theorem both_iff_arithmetic : H1 ∧ H2 ↔ Arithmetic := by
     · intro w X p pos per black _ finite boundary interior
       exact all w X p pos per black finite ⟨boundary,interior⟩
 
+#print axioms encoded_nonwhite
 #print axioms represents
 #print axioms both_iff_arithmetic
 end W51.ForcedWordReduction
