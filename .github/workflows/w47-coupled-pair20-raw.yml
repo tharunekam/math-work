@@ -1,0 +1,94 @@
+name: W47 coupled Pair20 raw recovery and independent replay
+on:
+  push:
+    branches: [verification/w47-coupled-pair20-raw]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0a404d49a70ca33a8cee97e0f9121aea0f93e522
+      - name: Verify original artifact and reproduce both exact replays
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work=/tmp/w47-coupled-latest
+          root=research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer
+          mkdir -p "$work/prior"
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15987062197/zip -o "$work/source.zip"
+          printf '%s  %s\n' 4b2f0bd4b18639d843c0ea652c9b8d3d0aabb3303c8934c404fef1157996f76c "$work/source.zip" | sha256sum -c -
+          unzip -q "$work/source.zip" -d "$work"
+          (cd "$work" && sha256sum -c SHA256SUMS)
+          cp "$root"/sixteen-refinement/{rank15.py,rank_inputs.py,rank_inputs.json,complete_pair_certs.json} "$work/prior/"
+          cp "$root"/sixteen-refinement/complete_pair_certs.json "$work/"
+          cp "$root"/coupled-orientation/orientation-counts.txt "$work/"
+          cp "$root"/coupled-latest/{coupled_latest.py,coupled_expanded.py} "$work/"
+          cp "$root"/sixteen-refinement/screen_rank_4_5.cpp "$work/"
+          cd "$work"
+          printf '%s  %s\n' c8eee2fc2dcc5c0d9fea4b8e1930fb2c651ffde43346ee40f0b8c386a38ebc0b coupled_latest.py 187667a0a3a3894bc82afcc6bc37017f39655b71b720b9b6282e4e13af6f38e6 coupled_expanded.py | sha256sum -c -
+          python3 -m venv /tmp/w47-venv
+          source /tmp/w47-venv/bin/activate
+          pip install numpy
+          g++ -O3 -std=c++17 screen_rank_4_5.cpp -o screen_rank_4_5
+          ./screen_rank_4_5 > screen_rank_4_5.txt
+          OPENBLAS_NUM_THREADS=1 python coupled_latest.py | tee coupled_latest.log
+          OPENBLAS_NUM_THREADS=1 python coupled_expanded.py | tee coupled_expanded.log
+          printf '%s  %s\n' a647ad7abc6dd44d49648b26fcf5ea9f40e242d578d4c5b3d8f3cecb4b010ff0 coupled_latest_receipt.json f5cd782af6c07d1408941608753a737af29ab89353389e04225836e1bab0b7e7 coupled_latest.log 479c9f01a1a5f0ec0f8696d3a7cd26c22337e0d16b12991371484fdd9b18a01e coupled_expanded.log | sha256sum -c -
+          mkdir /tmp/w47-coupled-results
+          cp pair20_caps.json triple_caps.json complement17_receipt.json combined_pair20.py independent_pair20.py primary.log independent.log SHA256SUMS coupled_latest_receipt.json coupled_latest.log coupled_expanded.log screen_rank_4_5.txt /tmp/w47-coupled-results/
+          (cd /tmp/w47-coupled-results && sha256sum *.json *.log *.py *.txt SHA256SUMS > RAW-SHA256SUMS)
+      - name: Guarded publication to existing W47 branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w47
+          path=research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/coupled-latest/raw
+          git fetch origin "$branch" agent-operations math-fleet-control
+          old=$(git rev-parse "origin/$branch")
+          ops=$(git rev-parse origin/agent-operations)
+          legacy=$(git rev-parse origin/math-fleet-control)
+          git show "$ops:research/agent-operations/CONTROL.json" >/tmp/w47-control.json
+          git show "$legacy:research/math-fleet/CONTROL.json" >/tmp/w47-legacy.json
+          python3 - <<'PY'
+          import datetime,json
+          e=json.load(open('/tmp/w47-control.json'))['tasks']['lefttosolve:oeis-a154258']
+          w=json.load(open('/tmp/w47-legacy.json'))['targets']['oeis-a154258']
+          assert e['run_id']=='w47-a154258-20261204' and e['generation']==4 and e['phase']=='work'
+          assert datetime.datetime.fromisoformat(e['expires_at'])>datetime.datetime.now(datetime.timezone.utc)
+          assert w['record']['owner']=='w09' and w['lease'] is None and w['publish_intent'] is None
+          PY
+          git merge-base --is-ancestor 0a404d49a70ca33a8cee97e0f9121aea0f93e522 "$old"
+          git checkout --detach "$old"
+          mkdir -p "$path"
+          for f in /tmp/w47-coupled-results/*; do
+            dst="$path/$(basename "$f")"
+            if test -f "$dst"; then cmp "$f" "$dst"; else cp "$f" "$dst"; fi
+          done
+          (cd "$path" && sha256sum -c RAW-SHA256SUMS)
+          git add -- "$path"
+          if ! git diff --cached --quiet; then
+            git config user.name github-actions[bot]
+            git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git commit -m "Restore exact coupled Pair20 artifacts and independent raw replay"
+            test "$(git ls-remote origin refs/heads/agent-operations | cut -f1)" = "$ops"
+            test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$legacy"
+            test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$old"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          git fetch origin "$branch"
+          for f in /tmp/w47-coupled-results/*; do
+            git show "origin/$branch:$path/$(basename "$f")" | cmp - "$f"
+          done
+          git rev-parse "origin/$branch"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w47-coupled-pair20-raw
+          path: /tmp/w47-coupled-results/
