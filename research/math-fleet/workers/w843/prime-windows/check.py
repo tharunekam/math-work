@@ -21,6 +21,7 @@ def main():
         original: "f4a910c71de93d91c9e57afcedd98fec9236aa67",
         original + ".H1.R1": "3ad861c296e3426a8c942e8afb679f5a3dd6c247",
         original + ".H2.R1": "8a84063a278e0b8bc9a8d6c1efc01648f8804186",
+        original + ".H1.R1.H1.R1": "e03c5951a50b1d51cefebcd3b7601c3d36341341",
     }
     receipt = {"source_commit": os.environ["GITHUB_SHA"], "canonical_commit": os.environ["CANONICAL"], "modules": []}
     receipt["lean_version"] = subprocess.check_output(["lean", "--version"], env=env, text=True).strip()
@@ -35,6 +36,7 @@ def main():
     modules = {
         "PrimeWindows": ("Fleet687.PrimeWindows", ("natural_gap_of_window", "natural_gap_of_epsilon", "primorial_window_of_gap")),
         "CanonicalWindows": ("Fleet687.PrimeWindows", ("gap_21_40_of_epsilon", "gap_5_8_of_epsilon")),
+        "PsiWindows": ("Fleet687.PsiWindows", ("eventual_error_of_schoenfeld", "canonical_mass_of_error", "canonical_mass_of_schoenfeld")),
     }
     reports = {}
     for module, (namespace, declarations) in modules.items():

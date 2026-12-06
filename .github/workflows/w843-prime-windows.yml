@@ -48,6 +48,7 @@ jobs:
             /reductions/Erdos687.erdos_687.parts.iii.R3.lean
             /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean
             /reductions/Erdos687.erdos_687.parts.iii.R3.H2.R1.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R1.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 83361f9eabf4069b0f220c0b4996863ae911ce79
@@ -78,7 +79,7 @@ jobs:
           lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee ../results/import-build.log
           test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/687.olean
 
-      - name: Replay the three canonical ancestors and check all five conditional mathematical statements
+      - name: Replay the four canonical ancestors and check all eight conditional mathematical statements
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
@@ -86,6 +87,8 @@ jobs:
           results="$PWD/results"
           canonical="$PWD/canonical"
           test "$(git -C "$canonical" rev-parse HEAD)" = "$CANONICAL"
+          node "$src/check-psi-mass.mjs" | tee "$results/mass-model.json"
+          cmp "$results/mass-model.json" "$src/mass-model.json"
           cd formal
           lake env python3 -I "$src/check.py" "$canonical" "$src" "$results"
       - name: Compile the independently assigned W402 edge-minimal bridge
