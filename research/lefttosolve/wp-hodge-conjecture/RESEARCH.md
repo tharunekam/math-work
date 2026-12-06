@@ -12,7 +12,7 @@ The first Linux run accepted all 15 public declarations in `W863Periods` and `W8
 
 ## Geometric argument in the worker source
 
-The following constructions are recorded at `b2c43dd60f911f96d80e7a5766dc6004ef065d21`. The remaining modules await native Lean verification. [Source inventory](receipts/source-inventory-b2c43dd6.json)
+The source at `a109df0b6779b86eda305e661d30aaf8989248c1` contains 171 modules and 1,288 named public declarations. The inventory checks Git contents, import order, all 328 explicitly qualified local references, and source-level proof placeholders. The native result above covers 15 declarations. [Source inventory](receipts/source-inventory-a109df0b.json)
 
 | Construction | Mathematical endpoint |
 | --- | --- |
@@ -21,6 +21,9 @@ The following constructions are recorded at `b2c43dd60f911f96d80e7a5766dc6004ef0
 | Smooth and continuous chains | A smooth neighborhood retraction, natural Bernstein approximation, and a supported prism give the comparison isomorphism in every degree. It makes each off-diagonal period a well-defined rational linear functional on ordinary homology. [Comparison](W863GlobalSmoothing.lean) · [Period evaluation](W863OrdinaryPeriods.lean) |
 | Finite-dimensional homology | Barycentric subdivision makes a given finite cycle small. Rounding its vertices to one finite net replaces it by a homologous cycle on a prescribed finite list. With \(m\) centers there are at most \(m^{j+1}\) templates in degree \(j\). [Betti bound](W863ProjectiveBetti.lean) |
 | Algebraic and period subspaces | Finite unions give one admissible support carrying the whole algebraically carried subspace. Finitely many registered forms cut out the diagonal subspace. For a smooth projective support of complex dimension at most \(k\), its degree-\(2k\) image lies in both subspaces. [Algebraic supports](W863UniformAlgebraicSupport.lean) · [Finite tests](W863FinitePeriodTests.lean) · [Smooth supports](W863SmoothSupportPeriods.lean) |
+| Homogeneous equations and the dimension bound | For a nonempty projective algebraic set, the source identifies the registered bound with height at most \(k+1\) at the vertex of its affine cone. The proof works for each homogeneous presentation. It chooses linear forms by avoiding the minimal primes at each intersection, then uses the line through a surviving nonzero point to contradict the height bound. [Dimension argument](W863HomogeneousDetectors.lean) |
+| Quadratic Veronese embeddings | Partial trace takes the squared projector back to the original point. Local tensor columns transport holomorphic charts and the period tests. Pulling a small support back gives quadratic equations and detecting forms, which the cone argument converts to linear detectors. This proves embedding invariance in the source. On the quadratic image of projective space, one prescribed coordinate plane image carries every class in the specified degree. [Invariance](W863VeroneseInvariance.lean) · [Prescribed support](W863VeroneseCase.lean) |
+| Changes of Segre coordinates | An arbitrary invertible linear transformation of the full ambient homogeneous coordinate space transports the standard support, including transformations that mix tensor coordinates. [Transformed Segre varieties](W863TransformedSegre.lean) |
 
 The registered Hodge conjecture requires the diagonal subspace to lie in the algebraically carried subspace for every permitted variety and degree. Constructing a support for an arbitrary class in that subspace remains the unresolved step. [Exact equivalence](W863OrdinaryHodge.lean)
 
