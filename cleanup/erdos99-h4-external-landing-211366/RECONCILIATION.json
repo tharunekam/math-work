@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "target": "Erdos99.erdos_99.R2.H1.R1.H4",
+  "disposition": "MERGED_EXTERNALLY",
+  "checked_utc": "2026-12-06T23:49:43Z",
+  "scope": "Finite planar packing diameter lower bound, hypothesis H4 of the registered reduction.",
+  "registered_declaration": "OMA.R_Erdos99_erdos_99_R2_H1_R1.H4",
+  "registered_statement": "def H4 : Prop :=\n  ∀ A : Finset ℝ², Erdos99.HasMinDist1 A →\n    Real.sqrt (2 * Real.sqrt 3 / Real.pi * (A.card : ℝ)) - 2 ≤ Metric.diam (A : Set ℝ²)",
+  "reduction": {
+    "path": "reductions/Erdos99.erdos_99.R2.H1.R1.lean",
+    "blob": "77d411755753037f881f18168651182ba85a2019",
+    "pr": "https://github.com/lefttosolve2/open-math-agents/pull/163902",
+    "author": "factory-ahmet-demirbas",
+    "merge_commit": "8b1116e2606ecfe6bf8ad9043e2d84681519dde4"
+  },
+  "landing": {
+    "repository": "lefttosolve2/open-math-agents",
+    "pr": "https://github.com/lefttosolve2/open-math-agents/pull/211366",
+    "pr_author": "AmfixXx",
+    "merged_by": "github-actions[bot]",
+    "merged_at": "2026-12-06T19:43:40Z",
+    "head": "b362d8296568ecea238e2b4ed00953d624ea6787",
+    "merge_commit": "6fde88e9dd3149a1fa6bf7e83bbc91f21093b725",
+    "merge_parents": [
+      "66037904c255406e36586ca48e41fb4b261c4f39",
+      "b362d8296568ecea238e2b4ed00953d624ea6787"
+    ],
+    "path": "proofs/Erdos99.erdos_99.R2.H1.R1.H4.lean",
+    "files_changed": 1,
+    "status": "added",
+    "proof_bytes": 46580,
+    "proof_sha256": "114b34bea4622a293d343d1c4638d4eb0dde80c9d83e61563b3472b1a96b8736",
+    "proof_git_blob": "248b4c0ad0e54087b7d18c281d481b68fcbf4ef6",
+    "observed_upstream_main": "31f272b03df59875646f8eb1fcddcfc2e5a2ab4a",
+    "verified_identical_at": [
+      "b362d8296568ecea238e2b4ed00953d624ea6787",
+      "6fde88e9dd3149a1fa6bf7e83bbc91f21093b725",
+      "31f272b03df59875646f8eb1fcddcfc2e5a2ab4a"
+    ],
+    "statement_binder": "theorem OMA.solution : OMA.R_Erdos99_erdos_99_R2_H1_R1.H4"
+  },
+  "upstream_checker": {
+    "first_head": "3d1d594cda5722d6ac579b24457b9e5c15b2d881",
+    "first_result": "failure",
+    "first_run": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47666656314",
+    "corrected_head": "b362d8296568ecea238e2b4ed00953d624ea6787",
+    "correction": "Disambiguate real square roots in the H4 proof",
+    "corrected_result": "success",
+    "corrected_job": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47667778464/job/146139604653",
+    "independent_lean_rerun_in_this_audit": false
+  },
+  "w46_record": {
+    "worker": "w46",
+    "disposition": "EXCLUDED_PRIOR_PROOF",
+    "checkpoint": "https://github.com/tharunekam/math-work/blob/e7f06e5ef08e5ef6094c34e8b5d6590cf14f010c/research/math-fleet/workers/w46/runs/20261204-erdos99-packing/DISPOSITION.json",
+    "archived_repository": "factory-ahmet-demirbas/erdos99-reduction",
+    "archived_commit": "6ac62e9246e8433fd5cec887b956282201c992be",
+    "archived_path": "site/Erdos99.erdos_99.R2.H1.R1.H4.lean",
+    "archived_git_blob": "cbc4c175326b22d284105a7f09f27f2c004a2969",
+    "archived_bytes": 46716,
+    "archived_sha256": "8e3f24b05521dc0e36e204f11ec54fcc2cc93e5e9dcabb907c0145418613d7c1",
+    "matches_landed_bytes": false
+  },
+  "attribution": {
+    "fleet_proof_submission": false,
+    "fleet_proof_credit": false,
+    "root_solved_by_this_landing": false
+  },
+  "verification_method": "Read the official PR metadata, changed-file record, merge parents, final-head CI and reductions file. Recompute SHA-256 on the UTF-8 proof at the PR head, merge and observed main, and on the earlier external source pinned by W46. The archived and landed files establish the same named hypothesis with different proof bytes."
+}
