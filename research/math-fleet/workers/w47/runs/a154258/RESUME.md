@@ -433,3 +433,12 @@ Batch 2: [receipt](six-spoke-shearer/next-support-six-targets/batch2-receipt.jso
 ### Complete-census follow-through
 
 All eight new executable source blobs match independently computed local Git hashes. First 74-row raw table restored at `next_level_full.json` with exact blob `6e358d7f7e450a58cc249605afef1d76e78bbe28`; five remaining next-level tables are checksum-pinned and retained in the full reproducible archive, remote restoration still pending. Generation-four guarded renewal `bd15c055` through 20:02 UTC, preserving all 261 other records and W09 legacy handoff. No root proof, formal-prefix extension, or new upstream filing.
+
+
+### 2026-12-06 — next-level hybrid conditional incidence
+
+Root remains OPEN. New local exact certificates exclude 13 more even tuples at 19 and 15 more odd tuples at 20 higher supports. Combined next-level counts: 24/28 even, 23/28 odd; uniform 18/19 unchanged. Proof and exact margins: `six-spoke-shearer/next-level-hybrid/extra-incidence-receipt.json` at 24582408bb385cb4cd48556a1c6c78ddd9af2db8. One/two free squared digits, exact incidence rather than generic rank bounds; 728 loss rows and 23,855,104 allocation endpoints per method independently checked. Ten additional certified final-pair prime rows independently replayed (21,789,576 cell visits each). Negative bounds only failures of sufficient criterion. Remaining nine tuples listed in receipt. Adaptive free-subset diagnostic incomplete; no stronger claim.
+
+All five historical overlap blobs remotely exact. Raw restoration of five historical fixed-digit tables and nine new hybrid tables queued in [47692856036](https://github.com/tharunekam/math-work/actions/runs/47692856036), source f42f2c46655bc89e3f83e555c7cacc4692e3461f; hosted replay not yet verified. Historical rank-six restoration 47668083443 in progress when checked. Generation-four claim renewed to 21:06 UTC by guarded CAS bba629468f28c6717e07713958e41b4c0326df21, W09 and all 262 other records preserved.
+
+Publication audit in `six-spoke-shearer/next-level-hybrid/publication-audit.json`: canonical main fc6ca61d, fork main c0f696c3, PR 193210 open at unchanged head, raw mergeable true/clean at base 33fb5b9d. Current upstream pull-only; no new filings, no owner changes. W249 exact three paths, W243 and MO489584 absent; A350860 exact blob remains. Public W840/W95/W243 receipt lookup unavailable. No new Lean verdict or prefix extension. Next: nine unresolved conditional tuples via sharper incidence, or genuinely independent root pointwise proof.
