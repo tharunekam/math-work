@@ -1,0 +1,61 @@
+name: Prove the 19-vertex minimum-degree-three short cycle theorem
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-fixed19-zero.yml'
+      - 'research/math-fleet/workers/w402/checker/check_fixed19.py'
+      - 'research/math-fleet/workers/w402/checker/fixed19-modules.json'
+      - 'research/math-fleet/workers/w402/exact-witnesses/FixedRing*.lean'
+      - 'research/math-fleet/workers/w402/search/render_fixed_rings.mjs'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 230
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the exact original Lean kernel
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reconstruct the 1,630-row certificate and its 31 Lean modules
+        run: |
+          set -euo pipefail
+          worker=evidence/research/math-fleet/workers/w402
+          node "$worker/search/single_defect_rings.mjs" numeric 19
+          node "$worker/search/render_fixed_rings.mjs" "$worker" numeric/19.json verified
+      - name: Prove the fixed-order theorem from all 26,083 missing-neighbor cases
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake exe cache get > ../mathlib-cache.log
+          worker=../evidence/research/math-fleet/workers/w402
+          lake env python3 "$worker/checker/check_fixed19.py" "$worker" ../verified
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-fixed19-zero-${{ github.run_id }}
+          path: |
+            verified/
+            numeric/19.json
+            mathlib-cache.log
+          retention-days: 30

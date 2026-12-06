@@ -149,6 +149,18 @@ theorem checked_rows {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G
     · intro e he
       exact bit_of_holds holds (copied e he)
 
+/-- Join two consecutive intervals of pointwise checks without reducing their contents again. -/
+theorem append_checks {P : ℕ → Prop} {a l r : ℕ}
+    (left : ∀ j : Fin l, P (a + j.val)) (right : ∀ j : Fin r, P ((a+l) + j.val)) :
+    ∀ j : Fin (l+r), P (a + j.val) := by
+  intro j
+  by_cases low : j.val < l
+  · exact left ⟨j.val,low⟩
+  · have room : j.val-l < r := by have := j.isLt; omega
+    have step := right ⟨j.val-l,room⟩
+    change P ((a+l) + (j.val-l)) at step
+    rwa [show (a+l) + (j.val-l) = a+j.val by omega] at step
+
 end W402.FixedRing
 
 #print axioms W402.FixedRing.checked_rows
