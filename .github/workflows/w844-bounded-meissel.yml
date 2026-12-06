@@ -1,0 +1,85 @@
+name: Check the bounded-table Meissel identities for A247824
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths: [.github/workflows/w844-bounded-meissel.yml]
+permissions:
+  contents: read
+jobs:
+  identities:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    env:
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      SOURCE_COMMIT: 5a6278b5ad9e0924924bf3af2c0fa8ebcacf76a3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_COMMIT }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w844/alternative/meissel/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Stage the exact bounded-table source
+        run: |
+          set -euo pipefail
+          mkdir results
+          cp work/research/math-fleet/workers/w844/alternative/meissel/BoundedMeissel.lean formal/BoundedMeissel.lean
+          test "$(git hash-object formal/BoundedMeissel.lean)" = 3f30dbbc29c21359d394c71f9a645a0e00070c6c
+          git -C work rev-parse HEAD > results/source-commit
+          sha256sum formal/BoundedMeissel.lean > results/source.sha256
+      - name: Reproduce the upstream toolchain
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Compile the general identities and audit all three axiom reports
+        working-directory: formal
+        run: |
+          set -uo pipefail
+          echo 'lake env lean -j1 -M 5200 -DwarningAsError=true BoundedMeissel.lean' > ../results/command.txt
+          lake env lean -j1 -M 5200 -DwarningAsError=true BoundedMeissel.lean > ../results/check.stdout 2> ../results/check.stderr
+          code=$?
+          echo "$code" > ../results/check.exit
+          cat ../results/check.stdout
+          cat ../results/check.stderr >&2
+          test "$code" = 0 || exit "$code"
+          python3 - <<'PY'
+          import json, pathlib, re
+          text = pathlib.Path('../results/check.stdout').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          reports = {}
+          for name in ('bounded_correct', 'rough_count_eq_eval', 'prime_count_balance'):
+              theorem = 'W844.BoundedMeissel.' + name
+              match = re.search(re.escape("'" + theorem + "'") + r" depends on axioms:\s*\[([^]]*)\]", text)
+              assert match, theorem
+              axioms = {x.strip() for x in match[1].split(',') if x.strip()}
+              assert axioms <= allowed, (theorem, axioms)
+              reports[theorem] = sorted(axioms)
+          pathlib.Path('../results/axioms.json').write_text(json.dumps(reports, indent=2) + '\n')
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w844-bounded-meissel-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            formal/BoundedMeissel.lean
+            results/
