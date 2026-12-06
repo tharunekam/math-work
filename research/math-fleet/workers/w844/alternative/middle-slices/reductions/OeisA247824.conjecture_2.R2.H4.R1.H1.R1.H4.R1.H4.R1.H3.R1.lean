@@ -36,6 +36,7 @@ def advance (mask previous next count : ℕ) : ℕ :=
 
 variable (spec : ∀ mask length, length ≤ limit → chunk mask length = rank mask length)
 
+include spec in
 theorem advance_correct (mask previous next count : ℕ) (hc : count = chunk mask previous) :
     advance chunk limit mask previous next count = chunk mask next := by
   unfold advance
@@ -60,6 +61,7 @@ def sweep (mask : ℕ) (lengthOf : ℕ → ℕ) : List ℕ → State → State
     let count := advance chunk limit mask state.length length state.count
     sweep mask lengthOf rest ⟨length, count, state.total + count⟩
 
+include spec in
 theorem sweep_correct (mask : ℕ) (lengthOf : ℕ → ℕ) (terms : List ℕ) (state : State)
     (hc : state.count = chunk mask state.length) :
     let result := sweep chunk limit mask lengthOf terms state
@@ -87,6 +89,7 @@ def weighted (mask width weight : ℕ) (lengthOf : ℕ → ℕ) (terms : List �
   if weight = 0 then state.total
   else state.total + weight * advance chunk limit mask state.length width state.count
 
+include spec in
 theorem weighted_correct (mask width weight : ℕ) (lengthOf : ℕ → ℕ) (terms : List ℕ) :
     weighted chunk limit mask width weight lengthOf terms =
       weight * chunk mask width + (terms.map (fun n => chunk mask (lengthOf n))).sum := by
