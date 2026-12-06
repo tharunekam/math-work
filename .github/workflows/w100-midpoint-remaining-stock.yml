@@ -6,7 +6,6 @@ on:
       - '.github/workflows/w100-midpoint-remaining-stock.yml'
 permissions:
   contents: read
-  actions: write
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
@@ -37,18 +36,9 @@ jobs:
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.*.lean
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/remaining-stock-package.json
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/registered-proof-tree.json
-            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/retire_superseded_checks.py
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/stock-receipts/accepted-stationary-range-reductions.json
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/audit_verified_children.py
-      - name: Select current sources and retire exact superseded queued checks
-        id: supersede
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -X utf8 -I "work/$PACK/retire_superseded_checks.py" "work/$PACK/remaining-stock-package.json"
-      - if: steps.supersede.outputs.replay == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
           ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
@@ -63,15 +53,13 @@ jobs:
             /data/extra3.json.gz
             /data/placeholders.json
             /statements/arxiv-2609.07551.lean
-      - if: steps.supersede.outputs.replay == 'true'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - if: steps.supersede.outputs.replay == 'true'
-        name: Stage and verify the research prerequisites and each separate candidate
+      - name: Stage and verify the research prerequisites and each separate candidate
         run: |
           set -euo pipefail
           mkdir -p results canonical/{proofs,reductions}
@@ -81,6 +69,19 @@ jobs:
           source = pathlib.Path("work") / os.environ["PACK"]
           canonical, results = pathlib.Path("canonical"), pathlib.Path("results")
           package = json.loads((source / "remaining-stock-package.json").read_text())
+          manifest_body = (source / "registered-proof-tree.json").read_bytes()
+          assert hashlib.sha256(manifest_body).hexdigest() == package["registered_manifest_sha256"]
+          assert json.loads(manifest_body)["registered_source_commit"] == package["source_commit"]
+          receipt_body = (source / package["accepted_reductions_receipt"]).read_bytes()
+          assert hashlib.sha256(receipt_body).hexdigest() == package["accepted_reductions_receipt_sha256"]
+          receipt = json.loads(receipt_body)
+          verified = {item["path"]: item for item in receipt["accepted"]}
+          assert len(verified) == 3
+          required = {item["path"]: item for item in package["prerequisites"]}
+          for path, verdict in verified.items():
+              assert verdict["verdict"] == "accepted" and verdict["sha256"] == required[path]["sha256"]
+              assert verdict["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+          assert len(package["targets"]) == 2 and all(item["parent"] in verified for item in package["targets"])
           for entry in package["prerequisites"] + package["targets"]:
               rel = pathlib.Path(entry["path"])
               data = (source / rel.name).read_bytes()
@@ -95,15 +96,14 @@ jobs:
                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=canonical)
               (results / (pathlib.Path(rel).name + "-lint.json")).write_bytes(check.stdout)
               print(check.stdout.decode())
-          (results / "targets.txt").write_bytes((results / "selected-targets.txt").read_bytes())
+          (results / "targets.txt").write_bytes("".join(item["path"] + "\n" for item in package["targets"]).encode())
           PY
           cd canonical
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
           test -z "$(git diff --name-only -- tools)"
           echo "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf  tools/check.sh" | sha256sum -c -
           python3 -X utf8 -I -c 'import json; assert json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"] == "9097e2f90e66d2f6244209cb1c07f7120d17ec53"'
-      - if: steps.supersede.outputs.replay == 'true'
-        name: Record the canonical linter verdict for every registered midpoint source
+      - name: Record the canonical linter verdict for every registered midpoint source
         run: |
           set -euo pipefail
           python3 -X utf8 -I - <<'PY'
@@ -141,8 +141,7 @@ jobs:
           failures = [e["path"] for e in entries if e["returncode"] or not e["verdict"].get("ok")]
           assert not failures, failures
           PY
-      - if: steps.supersede.outputs.replay == 'true'
-        name: Install the previously verified native Windows compiler
+      - name: Install the previously verified native Windows compiler
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -162,8 +161,7 @@ jobs:
           $version | Set-Content results/lean-version.txt -Encoding utf8
           $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
           Remove-Item lean.zip
-      - if: steps.supersede.outputs.replay == 'true'
-        name: Install the catalog Mathlib cache
+      - name: Install the catalog Mathlib cache
         run: |
           set -euo pipefail
           cd formal
@@ -182,8 +180,7 @@ jobs:
               head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
-      - if: steps.supersede.outputs.replay == 'true'
-        name: Check each selected registered reduction and proof file
+      - name: Check each selected registered reduction and proof file
         run: |
           set -euo pipefail
           export PATH="/usr/bin:$PATH"
@@ -192,33 +189,11 @@ jobs:
           export -f python3 pwd
           export OMA_FC="$(pwd)/formal"
           cd canonical
-          shared="reductions/$PROBLEM.R1.H2.R1.lean"
-          shared_passed=false
-          if python3 -I - "$shared" ../results/superseded-checks.json <<'PY'
-          import json, pathlib, sys
-          path, report_path = sys.argv[1:]
-          report = json.loads(pathlib.Path(report_path).read_bytes())
-          sys.exit(0 if path in report["accepted_identical_targets"] else 1)
-          PY
-          then
-            shared_passed=true
-          fi
           errors=0
-          failed_reductions=()
+          checked=0
           while IFS= read -r rel; do
             kind="${rel##*/}"
-            if [[ "$rel" != "$shared" && "$shared_passed" != true ]]; then
-              printf '%s\n' "$rel" >> ../results/blocked-by-shared-ancestor.txt
-              continue
-            fi
-            skip=false
-            for failed in ${failed_reductions[@]+"${failed_reductions[@]}"}; do
-              if [[ "$kind" == "$failed".H* ]]; then skip=true; break; fi
-            done
-            if "$skip"; then
-              printf '%s\n' "$rel" >> ../results/blocked-by-failed-reduction.txt
-              continue
-            fi
+            checked=$((checked + 1))
             set +e
             bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
             rc=$?
@@ -234,7 +209,6 @@ jobs:
               sed -n '1,180p' "../results/$kind-check.log"
               tail -100 "../results/$kind-check.log"
               errors=$((errors + 1))
-              if [[ "$rel" == reductions/* ]]; then failed_reductions+=("${kind%.lean}"); fi
             else
               python3 -X utf8 -I - "$rel" "../results/$kind-verdict.json" <<'PY'
           import json, pathlib, sys
@@ -243,12 +217,9 @@ jobs:
           assert verdict["file"] == rel and verdict["ok"] and verdict["verdict"] == "accepted", verdict
           assert verdict["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", verdict
           PY
-              if [[ "$rel" == "$shared" ]]; then
-                shared_passed=true
-                printf '%s\n' "$rel" > ../results/shared-ancestor-accepted.txt
-              fi
             fi
           done < ../results/targets.txt
+          test "$checked" -eq 2
           test "$errors" -eq 0
       - if: always()
         name: Read signed and open pull-request priority for the current midpoint entries
@@ -256,6 +227,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: midpoint-remaining-five-${{ github.sha }}-${{ github.run_attempt }}
+          name: midpoint-stationary-two-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           retention-days: 14
