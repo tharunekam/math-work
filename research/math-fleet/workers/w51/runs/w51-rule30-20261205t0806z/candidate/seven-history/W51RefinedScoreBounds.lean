@@ -700,10 +700,10 @@ private theorem range_aux (word fuel n : Nat) (inside : n<10577) (large : depth 
     · have h := (table ⟨n,inside⟩).2
       change (if n<83 then lower n=n ∧ upper n=n else Edge n (low n) ∧ Edge n (high n)) at h
       rw [if_pos leaf] at h
-      have l := h.1
-      have r := h.2
-      simp only [read,if_pos leaf]
-      omega
+      change lower n≤(if n<83 then n else read word fuel (child n (word.testBit (bitIndex n)))) ∧
+        (if n<83 then n else read word fuel (child n (word.testBit (bitIndex n))))≤upper n
+      simp only [if_pos leaf]
+      exact ⟨Nat.le_of_eq h.1,Nat.le_of_eq h.2.symm⟩
     · let c := child n (word.testBit (bitIndex n))
       have h : Edge n c := child_ok n inside leaf _
       have next := ih c h.1 (by have := h.2.1; omega)
@@ -722,18 +722,20 @@ private theorem stable (word first other n : Nat) (inside : n<10577)
     | zero => omega
     | succ other =>
       by_cases leaf : n<83
-      · simp only [read,if_pos leaf]
+      · change (if n<83 then n else read word first (child n (word.testBit (bitIndex n))))=
+          (if n<83 then n else read word other (child n (word.testBit (bitIndex n))))
+        simp only [if_pos leaf]
       · let c := child n (word.testBit (bitIndex n))
         have h : Edge n c := child_ok n inside leaf _
         change (if n<83 then n else read word first c)=(if n<83 then n else read word other c)
-        rw [if_neg leaf]
+        simp only [if_neg leaf]
         exact ih other c h.1 (by have := h.2.1; omega) (by have := h.2.1; omega)
 
 def value (word n : Nat) : Nat := read word 30 n
 
 theorem value_range (word n : Nat) (inside : n<10577) :
     lower n≤value word n ∧ value word n≤upper n :=
-  range_aux word 30 n inside (by have := (table ⟨n,inside⟩).1; omega)
+  range_aux word 30 n inside (by have bound : depth n≤29 := (table ⟨n,inside⟩).1; omega)
 
 def advance (n bit : Nat) (b : Bool) : Nat :=
   if n<83 then n else if bitIndex n=bit then child n b else n
@@ -754,7 +756,7 @@ theorem advance_value (word n bit : Nat) (inside : n<10577) :
     · subst bit
       let c := child n (word.testBit (bitIndex n))
       have edge : Edge n c := child_ok n inside leaf _
-      have maxDepth := (table ⟨n,inside⟩).1
+      have maxDepth : depth n≤29 := (table ⟨n,inside⟩).1
       have smaller := edge.2.1
       have stableHere := stable word 30 29 c edge.1 (by omega) (by omega)
       change read word 30 (advance n (bitIndex n) (word.testBit (bitIndex n)))=
