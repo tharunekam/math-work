@@ -3,7 +3,7 @@
   "upstream": "b4eeacb116ff0a966ecaf63ffd6bd90a6a7d5bb1",
   "source_dir": "runs/w67-712-r47483022840",
   "imports": [
-    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite"
+    "Mathlib"
   ],
   "expected_environment": {
     "upstream": "b4eeacb116ff0a966ecaf63ffd6bd90a6a7d5bb1",
@@ -12,131 +12,18 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Verify the additive 3m ordered words from a functional orientation, and the resulting exact improvement of 3/m² in the finite-construction lower bound on the registered tetrahedron density.",
+  "purpose": "Verify only the new disjoint two-budget weighted cover lemma and the exact 21-row seven-defect integer dual pilot. PG geometry registration and full eleven-defect classification remain outstanding. Reuse all prior successful OLeans; do not rebuild prior modules.",
   "helpers": [
     {
-      "module": "FleetHelpers.SaturatedTemplate",
-      "git_blob": "c3f518a827d297da627c331e3049b30d52214409",
+      "module": "FleetHelpers.FiveCoverPGMixedDual",
+      "git_blob": "941748385ca99c9ee51a570ab6d2874adbc20638",
       "exports": [
-        "FleetHelpers.SaturatedTemplate.no_blocker",
-        "FleetHelpers.SaturatedTemplate.column_equivalences",
-        "FleetHelpers.SaturatedTemplate.identical_outgoing"
-      ]
-    },
-    {
-      "module": "FleetHelpers.MaximalColourWords",
-      "git_blob": "9ea6ece51f344ef875bb5f4c090514fa97dd4593",
-      "exports": [
-        "FleetHelpers.SaturatedTemplate.saturated_of_maximal",
-        "FleetHelpers.SaturatedTemplate.maximal_rows"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Density",
-      "git_blob": "2a08c05d09c145378f0e3f19d3bac10740c77ae4",
-      "exports": [
-        "FleetHelpers.Erdos712.density_unique",
-        "FleetHelpers.Erdos712.tetrahedron_of_answer",
-        "FleetHelpers.Erdos712.density_le_of_finite_counts",
-        "FleetHelpers.Erdos712.le_density_of_finite_counts"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Blowup",
-      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
-      "exports": [
-        "FleetHelpers.Blowup.injOn_clique_of_injOn_edges",
-        "FleetHelpers.Blowup.clique_projects",
-        "FleetHelpers.Blowup.liftFamily_clique_free"
-      ]
-    },
-    {
-      "module": "FleetHelpers.BlowupCount",
-      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
-      "exports": [
-        "FleetHelpers.Blowup.mem_sectionEdge",
-        "FleetHelpers.Blowup.card_sectionEdge",
-        "FleetHelpers.Blowup.image_sectionEdge",
-        "FleetHelpers.Blowup.sectionEdge_mem_liftFamily",
-        "FleetHelpers.Blowup.card_mul_pow_le_liftFamily",
-        "FleetHelpers.Blowup.card_le_extremal_of_equiv",
-        "FleetHelpers.Blowup.balanced_count_le_extremal"
-      ]
-    },
-    {
-      "module": "FleetHelpers.TemplateSampling",
-      "git_blob": "399d73bf4306965063e4b3ca736b6c4d5fea4ff3",
-      "exports": [
-        "FleetHelpers.TemplateSampling.triple_mem",
-        "FleetHelpers.TemplateSampling.uniform",
-        "FleetHelpers.TemplateSampling.averaged",
-        "FleetHelpers.TemplateSampling.density",
-        "FleetHelpers.TemplateSampling.clone_density"
-      ]
-    },
-    {
-      "module": "FleetHelpers.ColourExtension",
-      "git_blob": "2241fb9de38c83d96a888987dce264cca932ed0b",
-      "exports": [
-        "FleetHelpers.ColourExtension.valid_iff"
-      ]
-    },
-    {
-      "module": "FleetHelpers.ColourExtensionWords",
-      "git_blob": "72c1913ae2e834212371738126550509bcda5227",
-      "exports": [
-        "FleetHelpers.ColourExtension.valid_iff_free"
-      ]
-    },
-    {
-      "module": "FleetHelpers.OrderedTripleCount",
-      "git_blob": "0f93d96a09053e7ec75510b7c47d21096e3a2893",
-      "exports": [
-        "FleetHelpers.OrderedTripleCount.card_records",
-        "FleetHelpers.OrderedTripleCount.recover",
-        "FleetHelpers.OrderedTripleCount.injective_on",
-        "FleetHelpers.OrderedTripleCount.bound"
-      ]
-    },
-    {
-      "module": "FleetHelpers.RepeatedWords",
-      "git_blob": "c01ce9b6e754a56db18de2c26b5c5ca7379748d8",
-      "exports": [
-        "FleetHelpers.RepeatedWords.decode_word",
-        "FleetHelpers.RepeatedWords.distinct_record",
-        "FleetHelpers.RepeatedWords.word_not_distinct",
-        "FleetHelpers.RepeatedWords.augmented"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Codegree",
-      "git_blob": "c63ab0f3c0986131f72e1246d782209bcde6c7bb",
-      "exports": [
-        "FleetHelpers.Codegree.complete_of_four_triples",
-        "FleetHelpers.Codegree.pairHit_le_one",
-        "FleetHelpers.Codegree.edge_codegree_sum_add_three_le",
-        "FleetHelpers.Codegree.edge_codegree_sum_fin"
-      ]
-    },
-    {
-      "module": "FleetHelpers.BlowupDensity",
-      "git_blob": "9079ee9ac01a3ad26e885c056d013de6f05cf077",
-      "exports": [
-        "FleetHelpers.exists_cliqueExtremalNumber_family",
-        "FleetHelpers.extremal_mul_pow_le_extremal_mul",
-        "FleetHelpers.family_factorial_mul_choose_le_extremal",
-        "FleetHelpers.blowupDensity_le_of_tendsto",
-        "FleetHelpers.extremalDensity_le_of_tendsto"
-      ]
-    },
-    {
-      "module": "FleetHelpers.TemplateAugmentation",
-      "git_blob": "5ffb4f674240f1fedc6c15f56d2a9076fb502b1e",
-      "exports": [
-        "FleetHelpers.TemplateAugmentation.free",
-        "FleetHelpers.TemplateAugmentation.word_count",
-        "FleetHelpers.TemplateAugmentation.finite",
-        "FleetHelpers.TemplateAugmentation.density_lower"
+        "FleetHelpers.FiveCoverPGMixedDual.mixed_cover",
+        "FleetHelpers.FiveCoverPGMixedDual.mixed_impossible",
+        "FleetHelpers.FiveCoverPGMixedDual.pilot_residual",
+        "FleetHelpers.FiveCoverPGMixedDual.pilot_valid",
+        "FleetHelpers.FiveCoverPGMixedDual.pilot_weight",
+        "FleetHelpers.FiveCoverPGMixedDual.pilot_impossible"
       ]
     }
   ]
