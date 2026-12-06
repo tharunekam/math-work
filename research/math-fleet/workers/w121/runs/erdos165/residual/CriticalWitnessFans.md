@@ -89,3 +89,52 @@ bound. The graph-level equivalences and edge-critical witnesses above
 are direct mathematical proofs, not claimed as kernel-checked until
 the corresponding exact formalization is compiled. Independent finite
 audits test graph ranks and every edge deletion separately.
+
+## Exact arbitrary-conflict rank and near-maximum block packing
+
+The semicomplete criterion is a specialization of the full rank formula.
+For a loopless digraph A let B be its simple undirected conflict graph,
+with ij an edge precisely when at least one of i->j,j->i is present.
+Then
+
+    alpha(F(A)) = r + max(1, alpha(B)).
+
+An independent set without endpoints has at most one vertex per slot
+plus one per full double slot; the full double slots are independent
+in B. Conversely, any independent D in B lifts to both x_i,y_i for
+i in D and t_i for i outside D, of size r+|D|. The endpoint-containing
+sets have size at most r+1, attained by all t_i together with u.
+This also handles the empty conflict graph on zero slots. Thus even
+nonsymmetric choices of arcs realizing a given B have the same rank.
+
+In an ambient triangle-free graph of rank a, let T be an independent
+set of size a-s, with s>=0, not necessarily a critical-edge witness.
+For pairwise disjoint blocks B_i in T and pairwise disjoint independent
+sets X_i outside T, assume every T-neighbor of X_i lies in B_i. Put
+g_i=|X_i|-|B_i|>=1. Define a conflict graph H on the indices with edge
+ij iff some edge joins X_i and X_j in G. Every independent set J of H
+lifts to (T minus union_{i in J} B_i) union union_{i in J} X_i, of size
+|T|+sum_{i in J}g_i. Hence the weighted independence rank of H is at
+most s, without any assumptions on triangles of H. In particular,
+alpha(H)<=s and, when r>0 and s>0, by the elementary Caro-Wei bound
+
+    e(H) >= r(r-s)/(2s).
+
+For completeness, a random ordering of H selects all vertices preceding
+their neighbors; these vertices are independent and the expected count
+is sum_i 1/(deg_H(i)+1). Cauchy-Schwarz bounds this expectation below by
+r^2/(2e(H)+r); comparison with s gives the displayed result. Distinct
+conflict edges require distinct edges between the disjoint X_i, so at
+least this many original edges lie between the blocks. More exactly
+one may use the Turan bound on the complement of H. The weighted
+constraint contains more information than the unweighted count.
+
+In the special paired-slot construction, the full formula shows that
+arbitrary conflict graphs H of rank at most s can occur, even when the
+ambient graph is triangle-free: orient each edge of H once to form A,
+then alpha(F(A))=r+max(1,alpha(H)). Thus triangle-freeness alone cannot
+impose triangle-freeness on the conflict graph or force a stronger
+universal rank budget. This is a precise obstruction to repeating
+a Ramsey bound directly on the gain-one conflict graph. The new
+inequalities concern auxiliary rank and do not determine the original
+asymptotic equivalent.
