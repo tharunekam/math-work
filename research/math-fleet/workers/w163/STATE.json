@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "New anchored 3-flat entropy barrier holds for arbitrary graph families, beyond degree and adjacency rank. Next: exploit overlap of constrained 3-flats to reduce entropy further or construct low-entropy high-rank lifts; analyze whether incompatibility of 3-space syndromes forces a surviving plane at larger scale. Independently follow the collision repair and all pending pinned checks. No root proof.",
+  "next_work": "Exact pencil relaxation is always nonempty; its 7-state quotient-line partition function separates across four-block groups. Simultaneous-pencil deviation penalty raises universal normalized entropy loss to >=0.1551709757 bits/edge asymptotically. Nonzero 3-space syndrome forces at least two complement-block deviations. Next: examine coupling of multiple pencils by a higher-dimensional quotient H, and use the exact local profiles or the necessary deviation covering condition to derive a new structural obstruction/construction. Follow pending Lean checks and repair real failures. No root proof.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -273,7 +273,7 @@
       "status": "candidate repair, pending pinned replay"
     }
   },
-  "public_observation": "2026-12-06 UTC: exact target remains open, zero site agents on public page. Brave originating context unavailable. W72 signed receipts 36121/36124 inaccessible; no duplicate delivery. Historical exclusions unchanged.",
+  "public_observation": "2026-12-06 UTC: public exact root still open. Brave originating context unavailable; W72 historical receipts 36121/36124 inaccessible, no duplicate delivery. All W99 exclusions unchanged.",
   "anchor_suppression": {
     "proof": "research/math-fleet/workers/w163/affine/anchor-suppression/ANCHOR_SUPPRESSION.md",
     "result": "For any H, deterministic lift makes every affine plane meeting H but not contained in H nonconstant in graph triangle parity. For compatible H every mixed split has r_s≤2 on H and sum of common-fiber products ≤2|H|; arbitrary H has single-fiber overlap rigidity.",
@@ -391,7 +391,40 @@
             }
           ]
         }
-      ]
+      ],
+      "latest_combined_receipt": {
+        "run": 47601160300,
+        "job": 145929443848,
+        "head_sha": "1c4769cd27585ca1335f98faacea3e4431023bc9",
+        "conclusion": "success",
+        "lean": "4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+        "artifact_id": 15977003917,
+        "artifact_digest": "sha256:e8dcc7ec8be4dae1fd38078a7a8c2212aeb3b092fb010b2286b02968cb3f818a",
+        "declarations": {
+          "inside_anchor_edge": [
+            "propext"
+          ],
+          "inside_anchor_triangle": [
+            "propext"
+          ],
+          "two_anchor_obstruction": [
+            "propext"
+          ],
+          "one_anchor_triangle": [
+            "propext"
+          ],
+          "cross_cancel": [],
+          "opposite_triangles": [],
+          "complement_three": [],
+          "zero_star": [],
+          "three_faces_force_four": [],
+          "affine_edge_triangle": [],
+          "constant_faces_iff": [],
+          "quadratic_cube_parity": [],
+          "no_anisotropic_three_cube": []
+        },
+        "scope": "Pinned research helper verification; not official root checker."
+      }
     },
     "limitation": "If H is internally compatible and s lies outside H, the quotient construction necessarily preserves the shifted diagonal A=H, B=H+s, giving an (h+1)-dimensional compatible affine flat in the lift. It moves rather than eliminates all collisions; this motivates the all-anchor affine-edge rank obstruction.",
     "limitation_proof": "research/math-fleet/workers/w163/affine/ANCHOR_LIMITATION.md",
@@ -504,5 +537,30 @@
     },
     "lean_status": "Six candidate declarations (parity identities and signed-histogram arithmetic only); full enumeration and entropy theorem analytic/executable, not kernel-formalized; pinned CI queued.",
     "prior_method": "Shearer's counting inequality; DOI 10.1109/TIT.2010.2046253"
+  },
+  "pencil_entropy": {
+    "proof": "research/math-fleet/workers/w163/affine/pencil-entropy/PENCIL_ENTROPY.md",
+    "proof_commit": "18e1f84d2675665888e258c69c593bb4ab56c5f1",
+    "audit_commit": "cdf2c402a2107e5d710b8376e2c627986664ab59",
+    "conditional_receipt_commit": "a64b7ae27d4b5605c3cc12a88eca571c639eea0c",
+    "joint_audit_commit": "e92c89eb2ce4cb4d49b334419877b29228104fb0",
+    "stability_audit_commit": "7d0dc27e1ce059859b180afba17e689624fa8d40",
+    "stability_receipt_commit": "57fd86dc9860198384e11d8bc89a8cb88dee5786",
+    "lean_candidate_commit": "4179349f2400b54fdea0537dc40160de9d5d210f",
+    "workflow_commit": "b7a9619b09302aa8700a5900580702d749d48ca2",
+    "result": "For any fixed pencil direction l, nonpencil blocks partition into unique four-block groups indexed by 3-spaces containing l; the exact relaxed count is a 7-state quotient-line partition function, all admissible pencil keys extend. Conditional maxima 1257,1150,1059. Joint seven-pencil maxima J0=1257^7 and J1=1379233437259898448000, strict conflict for nonzero syndrome. For r complement-block deviations and e nonzero syndrome, J*6^r*28^e <=1257^7*5^r*27^e. Nonzero syndrome requires r>=2 by direct geometric proof. Universal asymptotic entropy loss >=0.1551709757 bits/normalized edge.",
+    "audit": {
+      "normalizedGraphs": 2097152,
+      "templateCases": 128,
+      "conditionalProfiles": 65536,
+      "independentSubsets": 49152,
+      "residualChecks": 20258816,
+      "groupChecks": 93639,
+      "blockChecks": 374556,
+      "jointProductChecks": 646929,
+      "rationalChecks": 646929
+    },
+    "lean_status": "Seven Lean candidate declarations; pinned workflow pushed; no local Lean or official root checker. Enumeration and entropy argument not fully kernel formalized.",
+    "prior_method": "Entropy chain rule and subadditivity; prior 3-flat enumeration and standard finite geometry. No external originality claim."
   }
 }
