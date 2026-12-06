@@ -366,7 +366,7 @@ private theorem sets_independent : ∀ k : Fin 30, ∀ u ∈ chosenSet (16+k.val
     ∀ v ∈ chosenSet (16+k.val), ¬adj u v := by decide +kernel
 
 
-private def evalRow (w : V → ℝ) (s : Bool) (r : Nat) : ℝ := ∑ i, (row s r i : ℝ) * w i
+private noncomputable def evalRow (w : V → ℝ) (s : Bool) (r : Nat) : ℝ := ∑ i, (row s r i : ℝ) * w i
 
 private theorem guard_flip (w : V → ℝ) : evalRow w true 46 = -evalRow w false 46 := by
   unfold evalRow
@@ -615,7 +615,7 @@ theorem attaining_weights (w : V → ℝ) (hw : ∀ i, 0 ≤ w i)
 
 
 /-- The unique minimizer, with the normalization used by the reduction. -/
-def extremal (i : V) : ℝ := (numerator i : ℝ) / 30
+noncomputable def extremal (i : V) : ℝ := (numerator i : ℝ) / 30
 
 private def supportSet : Finset V := Finset.univ.filter fun i => 0 < numerator i
 private def tightSet : Finset V := Finset.univ.filter fun i =>

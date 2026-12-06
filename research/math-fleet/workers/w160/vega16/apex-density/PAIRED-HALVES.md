@@ -20,9 +20,11 @@ Four coordinate inequalities and sixteen maximal independent-set inequalities ar
 
 Take $S=\{3,4,5,6,13,14\}$. Its mass is always $1/2$ on the segment. Only the edges $\{3,6\}$ and $\{6,13\}$ can carry weight within $S$; the complement has only $\{2,7\}$ and $\{7,10\}$. The two ordered energies are each $18/900=1/50$, for every $s$.
 
+All entries of the registered graph agree on positive coordinates with the mixed cut already used in W160’s two-weight work. The reference capacities here vary along the face of the density minimizer.
+
 ## Moving complementary halves
 
-Consider any normalized weight $v$ and two complementary halves $h_1,h_2$. Let $w$ be another normalized weight and $D=\frac12\|v-w\|_1$. At each vertex retain the common mass $\min(v_i,w_i)$, split between the two halves in their original proportions when $v_i>0$. Write the deficits of the resulting halves as $d_1,d_2$. Their sum is $D$. Refill each with the fraction $d_j/D$ of the new surplus at each vertex, omitting this operation if $D=0$.
+The following simultaneous transfer and its quadratic correction were already established in W160’s [CutTransport.lean](https://github.com/tharunekam/math-work/blob/960e5345d8fdb1bd7d7ca50cd8c80d73c1876caa/research/math-fleet/workers/w160/vega16/two_weight/CutTransport.lean). Consider any normalized weight $v$ and two complementary halves $h_1,h_2$. Let $w$ be another normalized weight and $D=\frac12\|v-w\|_1$. At each vertex retain the common mass $\min(v_i,w_i)$, split between the two halves in their original proportions when $v_i>0$. Write the deficits of the resulting halves as $d_1,d_2$. Their sum is $D$. Refill each with the fraction $d_j/D$ of the new surplus at each vertex, omitting this operation if $D=0$.
 
 The retained part of half $j$ has mass $1/2-d_j$, and the added part has mass $d_j$. Its energy increase above the original half is at most $2(1/2-d_j)d_j+d_j^2=d_j-d_j^2$. Thus the combined increase is at most $D-D^2/2$. Starting from the face, any $D\le1/25$ gives combined energy strictly below $2/25$.
 
@@ -31,8 +33,10 @@ $X=(0,3,2,2,3,0,0,0,0,0,1,0,0,0,0,4)$ and $Y=u-X$. Both have mass 15. Their comb
 
 By the independently checked stability estimate, $\|w-p\|_2^2\le210(Q(w)-37/150)$. In dimension sixteen, total variation is at most $2\|w-p\|_2$. The displayed energy threshold therefore places $w$ in the radius-$1/20$ ball.
 
+Triangle-freeness gives a further bound throughout the admissible independence domain. The total mass of every vertex neighborhood at the target $w$ is at most $2/5$. If $f_j$ is the retained part and $h_j$ the refilled part, symmetry gives $Q(h_j)-Q(f_j)=B(h_j-f_j,h_j+f_j)$. Both $h_j$ and $f_j$ are bounded by $w$, so this increase is at most $(4/5)d_j$. The paired increase is at most $4D/5$. Thus the radius $1/20$ applies around the entire segment when the independence bound holds, including points away from its minimizing center. The candidate modules PairTransportTV.lean and DensityFace.lean give the general transport and its concrete registered extreme-half form.
+
 ## Rounding to a registered extreme half
 
-Given a feasible fractional half with two partially occupied vertices $i,j$, move mass between them, keeping its total fixed. The resulting combined energy of this half and its complement is quadratic in the amount moved, with quadratic coefficient $-4A_{ij}\le0$. At least one feasible endpoint has combined energy no larger. There one more vertex is empty or full. Iteration leaves at most one partially occupied vertex, giving exactly the registered filled-set and pivot representation. If there is no partial vertex, any positive unfilled vertex may serve as the zero residual pivot.
+This step follows W160’s [PairedRounding.lean](https://github.com/tharunekam/math-work/blob/960e5345d8fdb1bd7d7ca50cd8c80d73c1876caa/research/math-fleet/workers/w160/vega16/two_weight/PairedRounding.lean). Given a feasible fractional half with two partially occupied vertices $i,j$, move mass between them, keeping its total fixed. The resulting combined energy of this half and its complement is quadratic in the amount moved, with quadratic coefficient $-4A_{ij}\le0$. At least one feasible endpoint has combined energy no larger. There one more vertex is empty or full. Iteration leaves at most one partially occupied vertex, giving exactly the registered filled-set and pivot representation. If there is no partial vertex, any positive unfilled vertex may serve as the zero residual pivot.
 
 This proves the asserted exclusion for the registered paired-half hypothesis. The certificate for the sharp density estimate and its stability estimate are in the same directory.
