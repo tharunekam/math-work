@@ -10,7 +10,7 @@ function recover(width,height,sched){const col=new Uint16Array(width),out=[],dea
  const L=table(ks.slice(0,mid),false),R=table(ks.slice(mid),true);function can(m,x){return !!(L[m&lowMask]&(R[m>>>mid]>>sh[x]));}
  function fill(y,gap,rem,start){if(!gap){if(!y)roots++;return event(y,rem);}if(start>=ks.length||!can(rem&(-1<<start),gap))return false;
  let b,low=0,hi=0;for(let i=start;i<ks.length;i++){if(rem&(1<<i)&&ks[i]<=gap&&ks[i]<=height-y){hi+=ks[i]+1;low=ks[i];}}if(hi<gap||low===0||low>gap)return false;
- for(let i=start;i<ks.length;i++){b=1<<i;if(!(rem&b))continue;const k=ks[i];for(const w of[k,k+1]){if(w>gap||i===0&&w===k+1)continue;let h=2*k+1-w;if(y+h>height)continue;
+ for(let i=start;i<ks.length;i++){b=1<<i;if(!(rem&b))continue;const k=ks[i];for(const w of[k,k+1]){if(w>gap||width===height&&i===0&&w===k+1)continue;let h=2*k+1-w;if(y+h>height)continue;
   const charge = h % 2 ? (y % 2 ? -w : w) / 2 : 0;
   if (stripe) { if (h % 2) fixedY += charge; else fixedX |= b; }
   end[y+h]+=w;trace.push([k,y,w,h]);if(fill(y,gap-w,rem^b,i+1))return true;trace.pop();end[y+h]-=w;
