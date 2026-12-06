@@ -46,14 +46,19 @@ theorem countList_eq (s len : ℕ) (ls : List Level) : countList s len ls = ecnt
   induction ls with
   | nil => rfl
   | cons v rest ih =>
-    by_cases h : len ≤ v.1
-    · have b : Nat.ble len v.1 = true := Nat.ble_eq.mpr h
-      simp only [countList, if_pos h, ecntL, b, Bool.rec_true, accumulated_eq]
-    · have b : Nat.ble len v.1 = false := by
-        cases hble : Nat.ble len v.1 with
-        | false => rfl
-        | true => exact False.elim (h (Nat.ble_eq.mp hble))
-      simp only [countList, if_neg h, ecntL, b, Bool.rec_false, ih]
+    change (if len ≤ v.1 then accumulated s (periodic v.2.1 v.2.2.1) v.2.1 % v.2.2.2
+      else countList s len rest) =
+      Bool.rec (motive := fun _ => ℕ) (ecntL s len rest)
+        (classSum s v.2.1 v.2.2.1 v.2.1 % v.2.2.2) (Nat.ble len v.1)
+    cases hb : Nat.ble len v.1 with
+    | true =>
+      rw [if_pos (Nat.ble_eq.mp hb), accumulated_eq]
+    | false =>
+      have hn : ¬ len ≤ v.1 := fun h => by
+        rw [Nat.ble_eq_true_of_le h] at hb
+        exact absurd hb (by decide)
+      rw [if_neg hn]
+      exact ih
 
 def count (s len : ℕ) : ℕ := countList s len levels
 

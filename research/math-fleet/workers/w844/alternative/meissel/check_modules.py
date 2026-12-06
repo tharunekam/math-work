@@ -30,6 +30,8 @@ TARGETS = {
                       "joined_weighted", "mixed_window", "unsorted_window")],
     "BalancedRank": ["W844.BalancedRank." + name for name in
                      ("cumulative_spec", "prefix_spec", "rank_spec", "sample_queries", "label_balance", "rough_query", "three_ranges")],
+    "ShiftedCount": ["W844.ShiftedCount." + name for name in
+                     ("align", "accumulated_eq", "countList_eq", "specification", "mixed_64")],
     "SegmentDonor": [],
     "SegmentedRank": ["W844.SegmentedRank." + name for name in
                       ("roughRank", "endpoint1_bounded_leaf", "endpoint2_bounded_leaf")],
