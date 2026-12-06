@@ -91,7 +91,8 @@ private def separated (x y : Nat) : Prop :=
 private theorem value_in_window {d H : Nat} (h : Attained d) (pos : 0<d) (bd : d≤H) :
     d∈attainedUpTo H := by
   classical
-  exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega),pos,h⟩
+  simp only [attainedUpTo, Finset.mem_filter, Finset.mem_range, Nat.lt_succ_iff]
+  exact ⟨bd,pos,h⟩
 
 private theorem outside_separated {A : Finset Nat} {H x y : Nat}
     (out : x∉forbidden A H) (hx : x≤H) (hy : y≤H) (old : y∈A) :
@@ -124,6 +125,7 @@ private theorem augmentation {i : Nat} (S : Stage i) :
   have f := forbidden_card S.points H
   rw [S.count] at f
   have c := Nat.mul_le_mul_left i (distance_cap i)
+  change i * (attainedUpTo H).card ≤ i * (225 * (scale i)^4) at c
   have sp : 0<(scale i)^4 := Nat.pow_pos (by dsimp [scale]; omega)
   have budget : i+2*(i*(225*(scale i)^4)) < H+1 := by
     dsimp [H,horizon]

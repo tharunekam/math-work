@@ -11,7 +11,7 @@ private theorem sixth_le_pow_two (k : Nat) : (64+k)^6 ≤ 2^(64+k) := by
   | zero => decide
   | succ k ih =>
     calc
-      (64+(k+1))^6 ≤ 2*(64+k)^6 := by ring_nf <;> omega
+      (64+(k+1))^6 ≤ 2*(64+k)^6 := by ring_nf; omega
       _ ≤ 2*2^(64+k) := Nat.mul_le_mul_left _ ih
       _ = 2^(64+(k+1)) := by rw [show 64+(k+1)=(64+k)+1 by omega,Nat.pow_succ,Nat.mul_comm]
 
@@ -51,7 +51,7 @@ theorem good_step_at_scale (L j : Nat) (hj : 64≤j)
   have pos : 0<j^4 := Nat.pow_pos (by omega)
   have strict : L*((5*j)*(3*j))^2 < H := by
     dsimp [H]
-    ring_nf <;> omega
+    ring_nf; omega
   exact Nat.lt_of_le_of_lt cap strict
 
 /-- An absolute explicit search interval for a step that excludes all shared
@@ -64,7 +64,7 @@ theorem exists_universally_disjoint_step (L : Nat) :
   have hj : 64≤j := by dsimp [j]; omega
   have small : L*(226*(L+1)*j^4)<j^6 := by
     dsimp [j]
-    ring_nf <;> omega
+    ring_nf; omega
   obtain ⟨d,hd,bd,good⟩ := good_step_at_scale L j hj
     (Nat.lt_of_lt_of_le small (pow_two_envelope j hj))
   exact ⟨d,hd,bd,fun hij hjl hs hb low high =>
@@ -93,7 +93,7 @@ theorem exists_disjoint_step_dyadic (L k : Nat) (hk : 136≤k) (hL : L+1≤2^k) 
     L*(226*(L+1)*(3*k)^4) = (L*(L+1))*(226*(3*k)^4) := by ring
     _ ≤ (2^k*2^k)*(226*(3*k)^4) := Nat.mul_le_mul_right _ LL
     _ < (2^k*2^k)*2^k := Nat.mul_lt_mul_of_pos_left coeff powpos
-    _ = 2^(3*k) := by rw [←Nat.pow_add,←Nat.pow_add]; congr 1 <;> omega
+    _ = 2^(3*k) := by rw [←Nat.pow_add,←Nat.pow_add]; congr 1; omega
   obtain ⟨d,hd,bd,good⟩ := good_step_at_scale L (3*k) (by omega) bound
   exact ⟨d,hd,bd,fun hij hjl hs hb low high =>
     no_shared_progression hd bd good hij hjl hs hb low high⟩
