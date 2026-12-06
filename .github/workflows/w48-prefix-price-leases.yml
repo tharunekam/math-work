@@ -1,0 +1,30 @@
+name: W48 prescribed-prefix search leases
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-prefix-price-leases.yml
+      - research/lefttosolve/Erdos41.erdos_41/PrefixPriceRun.json
+permissions:
+  contents: write
+env:
+  GIT_AUTHOR_NAME: w48 extremal enumeration
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: w48 extremal enumeration
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        case: [rank17, rank19]
+    concurrency:
+      group: w48-prefix-price-${{ matrix.case }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Resume the disjoint prescribed-prefix search from its verified cursor
+        run: python research/lefttosolve/Erdos41.erdos_41/prefix_price_lease.py ${{ matrix.case }} --seconds 7200
