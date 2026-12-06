@@ -1,0 +1,55 @@
+name: W843 join four original cutoff-137 kernel archives and verify the canonical interval
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - 'research/math-fleet/workers/w843/finite137/join/accepted-archives.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  canonical:
+    runs-on: windows-2025
+    timeout-minutes: 180
+    steps:
+      - name: Preserve the exact original source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/exact61/
+            /research/math-fleet/workers/w843/finite-next/
+            /research/math-fleet/workers/w843/finite137/
+            /research/math-fleet/workers/w843/quadratic/
+            /research/math-fleet/workers/w843/late-primes/review/windows/canonical.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+      - name: Regenerate both inputs, validate original phase objects and check all remaining Lean declarations
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/finite137/join/native.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-137-canonical-four-phase-join-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
