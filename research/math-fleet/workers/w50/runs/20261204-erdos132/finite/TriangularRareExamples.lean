@@ -40,6 +40,7 @@ private theorem inj_sites {n : ℕ} (a : Fin n → Point)
   intro i j eq
   by_contra ne
   have s := square (a i) (a j)
+  change loc (a i) = loc (a j) at eq
   rw [eq,dist_self] at s
   exact distinct i j ne (by exact_mod_cast (show (distSq (a i) (a j):ℝ) = 0 by linarith))
 
