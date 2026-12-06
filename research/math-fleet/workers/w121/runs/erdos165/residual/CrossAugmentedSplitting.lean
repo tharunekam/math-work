@@ -50,7 +50,7 @@ theorem aug_triangleFree (E : V → V → Prop) (X : Finset V) (c : V → V → 
       have h2 := hqr.1
       have h3 := hrp.1
       have hbool : ∀ a b d : Bool, a ≠ b → b ≠ d → d ≠ a → False := by decide
-    exact hbool p.2 q.2 r.2 h1 h2 h3
+      exact hbool p.2 q.2 r.2 h1 h2 h3
     · exact hpq.2 ⟨r.1,hr,hrp.1,hqr.1,hrp.2,hqr.2⟩
     · exact hrp.2 ⟨q.1,hq,hqr.1,hpq.1,hqr.2,hpq.2⟩
     · exact hE.noTriangle _ _ _ hpq.1 hqr (hE.symm _ _ hrp.1)
