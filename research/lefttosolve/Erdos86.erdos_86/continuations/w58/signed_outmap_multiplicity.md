@@ -67,3 +67,25 @@ This bijectivity also restricts actual two-axis faces. For any two axes, let \(v
  |v_{ij}-o_{ij}+f_{ij}|\le 2M/2^n.
 \]
 In particular, for graphs in which all faces have 0, 1 or 3 edges, a generic-price exact maximizer under \(L\le1\) has no empty face. A near-maximizer in that class has every directional vacancy at most \(2M/2^n\). These conclusions concern the global outmap. Bijectivity on individual proper faces is a separate condition.
+
+
+## Joint law of retained directions on the two shores
+
+Write \(Y(x)=2O(x)-1\), \(\sigma(x)=(-1)^{|x|}\) and \(R(x)=\sigma(x)Y(x)\). Here \(R_i=+1\) precisely when the incident \(i\)-edge is retained. Take \(g(y)=w\cdot y\) on sign vectors and choose \(\eta(y)=\operatorname{sgn}g(y)\), with any prescribed sign at ties. The reference law is the law of
+\[
+ \bigl(\eta(y),\,\eta(y)y\bigr)
+\]
+for uniform \(y\in\{-1,1\}^n\). If \(P\) is the actual law of \((\sigma(x),R(x))\) for uniform \(x\), and \(P_w\) is this reference, then for \(L\le1\) and every \(\tau>0\),
+\[
+ d_{\rm TV}(P,P_w)
+ \le 2^{-n}\left(\#\{y:|g(y)|<\tau\}+D/\tau\right).
+\]
+Indeed the reference has one copy of a distinct joint outcome for each \(y\), since \((s,r)\) recovers \(y=sr\). The actual law shares that copy exactly when the fiber of \(y\) has at least one input with the prescribed sign. Thus \(2^n d_{\rm TV}\) equals the number of unrepresented prescribed outcomes. At each such \(y\), one has \(a_y g(y)\le0\). The deficit there is at least \(|g(y)|\); all other deficits are nonnegative by the unit-fiber bound. This proves the estimate for all real weights, including ties.
+
+Suppose all \(g(y)\ne0\) and equality is attained in the weighted score. Every output is represented exactly once and has its prescribed input shore. Antipodal signs \(y,-y\) therefore give the same retained pattern \(r\), with \(w\cdot r>0\), on opposite input shores. **Each retained pattern in the positive halfspace occurs at exactly one vertex of each shore; no other pattern occurs.** This determines the entire law of the incident retained directions on each shore. In particular,
+\[
+ m_i=2^{-n}\sum_y \operatorname{sgn}(w\cdot y)y_i
+\]
+for every maximizing graph and every axis \(i\).
+
+At uniform prices in odd dimension \(n=2k+1\), the positive patterns are exactly the subsets with more than \(n/2\) retained directions. Each shore thus has exactly \(\binom nd\) vertices of degree \(d\) when \(d>n/2\), and none at smaller degrees. Across both shores the degree law is that of \(\max(Z,n-Z)\) for \(Z\sim{\rm Bin}(n,1/2)\). The difference between the two conditional sums with \(y_i=1,-1\) is nonzero exactly when the other \(2k\) signs sum to zero. Consequently every directional signed retention is \(\binom{2k}k/2^{2k}\). At an integer edge deficit \(e\) from the maximum, the joint law is within \(4e/2^n\) in total variation, by taking \(\tau=1\) and using \(D=4e\). This identifies the direction and degree statistics of the unit signed-fiber class's maximizers without requiring their proper-face outmaps to be bijections.

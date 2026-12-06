@@ -49,6 +49,7 @@ function audit(n,flags,out) {
 }
 const byDimension=[];
 let weightedOrderBounds=0, achievedWeightedMaxima=0, signedTailChecks=0, missingScoreBounds=0, cornerMoments=0;
+let jointLawBounds=0, jointLawEqualities=0, oddUniformGraphMaxima=0;
 for(let n=1;n<=3;n++) {
   const E=n*(1<<(n-1)),count=2**E;
   let balanced=0,free=0;
@@ -88,10 +89,44 @@ for(let n=1;n<=3;n++) {
       for(const v of ordered[j]){const take=Math.min(mass,L);bound+=take*v;mass-=take;}
       check(mass===0 && score<=bound,"signed-mass ordered capacity");weightedOrderBounds++;
       if (L<=1) {
+        const N=1<<n;
+        // Encode (negative shore, retained-axis mask) by shore*N + mask.
+        const observed=Array(2*N).fill(0), reference=Array(2*N).fill(0);
+        const value=Array.from({length:N},(_,y)=>prices[j].reduce(
+          (v,w,i)=>v+w*(2*(y>>i&1)-1),0));
+        let unrepresented=0;
+        for (let x=0;x<N;x++) {
+          const shore=pop(x)%2;
+          const retained=flags[x].reduce((bits,bit,i)=>bits|(bit<<i),0);
+          observed[shore*N+retained]++;
+        }
+        for (let y=0;y<N;y++) {
+          const shore=value[y]<0?1:0;
+          const key=shore*N+(y^(shore?N-1:0));
+          check(reference[key]===0,"injectivity of prescribed joint outcome");
+          reference[key]=1;
+          if (!observed[key]) unrepresented++;
+        }
+        const variation2=observed.reduce((v,k,i)=>v+Math.abs(k-reference[i]),0);
+        check(variation2===2*unrepresented,"counting joint total variation");
         const deficit=ordered[j].reduce((s,t)=>s+t,0)-score;
         for (let t=1;t<=n+1;t++) {
           check(t*(missing-ordered[j].filter(v=>v<t).length)<=deficit, "omitted score mass");
           missingScoreBounds++;
+          check(t*(unrepresented-ordered[j].filter(v=>v<t).length)<=deficit,"joint-law stability");
+          jointLawBounds++;
+        }
+        if (!deficit && value.every(t=>t!==0)) {
+          for (let y=0;y<N;y++) {
+            const target=value[y]>0?1:0;
+            check(observed[y]===target && observed[N+y]===target, "both shores realize the positive halfspace");
+          }
+          jointLawEqualities++;
+          if (squareFree && n%2===1 && prices[j].every(w=>w===1)) {
+            const central=Array.from({length:1<<(n-1)},(_,x)=>pop(x)===(n-1)/2?1:0).reduce((a,b)=>a+b,0);
+            check(rows.every(total=>total===2*central),"uniform odd maximizing direction counts");
+            oddUniformGraphMaxima++;
+          }
         }
       }
       if(squareFree && L<=1)maxima[j]=Math.max(maxima[j],score);
@@ -123,4 +158,4 @@ for(const n of [3,6,9,12]){
   check([...counts.values()].every(c=>c===2**(n/3)) && [...signed.values()].every(t=>t===0),"block fibers");
   blockExamples.push({dimension:n,occupiedPatterns:counts.size,multiplicity:2**(n/3),signedImbalance:0});
 }
-console.log(JSON.stringify({byDimension,blockExamples,weightedOrderBounds,achievedWeightedMaxima,signedTailChecks,missingScoreBounds,cornerMoments,kernelChecked:false},null,2));
+console.log(JSON.stringify({byDimension,blockExamples,weightedOrderBounds,achievedWeightedMaxima,signedTailChecks,missingScoreBounds,cornerMoments,jointLawBounds,jointLawEqualities,oddUniformGraphMaxima,kernelChecked:false},null,2));
