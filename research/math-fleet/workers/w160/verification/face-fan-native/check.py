@@ -77,7 +77,7 @@ def main():
 
     def check(name, object_file=True):
         target = formal / (name + ".lean")
-        cmd = ["lean", "-j1", "-M5000"]
+        cmd = ["lean", "-j1"]
         obj = formal / (name + ".olean")
         if object_file:
             obj.unlink(missing_ok=True)

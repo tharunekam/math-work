@@ -1,0 +1,34 @@
+{
+  "original_run": 47636239300,
+  "original_job": 146039956837,
+  "original_head": "42612ff9ce57c7b85a9327e2dfe86a6769097642",
+  "verdict": "failed four independent module checks; remaining primary modules blocked",
+  "observed": [
+    "2026-12-06T12:51:45.3617844Z Interpolation FAIL libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)",
+    "2026-12-06T12:52:03.0003331Z Midpoint FAIL libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)",
+    "2026-12-06T12:52:19.3357925Z TenPacket FAIL libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)",
+    "2026-12-06T12:52:35.9400495Z ClosedMesh FAIL libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)"
+  ],
+  "artifact": {
+    "id": 15988772028,
+    "node_id": "MDg6QXJ0aWZhY3QxNTk4ODc3MjAyOA==",
+    "name": "w160-full-face-fan-42612ff9ce57c7b85a9327e2dfe86a6769097642-1",
+    "size_in_bytes": 282775,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15988772028",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15988772028/zip",
+    "expired": false,
+    "digest": "sha256:a32ea3f7ddf24d311b712405e5a36cf5b02e2520568c431296d7e565b9760ddb",
+    "created_at": "2026-12-06T12:52:40Z",
+    "updated_at": "2026-12-06T12:52:40Z",
+    "expires_at": "2027-03-06T10:01:58Z",
+    "workflow_run": {
+      "id": 47636239300,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "verification/w160-full-face-fan",
+      "head_sha": "42612ff9ce57c7b85a9327e2dfe86a6769097642"
+    }
+  },
+  "original_geometric_sources_unchanged": true,
+  "correction": "Remove only the explicit 5000 MiB Lean interpreter memory threshold in the primary and extension subprocesses. All imports, checks and time limits remain in place. Already-verified original historical modules compiled using direct single-thread Lean with default memory limits on concurrent same-pin jobs."
+}

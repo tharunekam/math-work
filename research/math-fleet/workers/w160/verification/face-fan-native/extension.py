@@ -27,7 +27,7 @@ def write():
 def run(module, emit):
     path = formal / (module + ".lean")
     obj = formal / (module + ".olean")
-    cmd = ["lean","-j1","-M5000"]
+    cmd = ["lean","-j1"]
     if emit:
         obj.unlink(missing_ok=True)
         cmd += ["-o",obj.name]
