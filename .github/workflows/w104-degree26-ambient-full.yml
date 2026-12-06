@@ -1,0 +1,184 @@
+name: W104 degree26 complete ambient negative kernel
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-degree26-ambient-full.yml'
+concurrency:
+  group: w104-degree26-ambient-full
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out exact candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/degree26-census/radix-window
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+            research/math-fleet/workers/w23/runs/20261204-a401119/staged/115
+      - name: Check out pinned Lean project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned toolchain and Mathlib
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/pack-evidence"
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install leanprover/lean4:v4.33.1
+          lake exe cache get >"$GITHUB_WORKSPACE/pack-evidence/cache.log" 2>&1
+      - name: Check out exact canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 154458a988e0dbc4c27c0f28eb020da0e9624429
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            statements/oeis-a401119.lean
+          sparse-checkout-cone-mode: false
+
+      - name: Recover eight immutable physical witness archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/pack-evidence"
+          ids=(15948775739 15951262277 15948764817 15950153118 15950171879 15950441606 15951029083 15949062782)
+          hashes=(21ec76223b11d917e71a1c5ed8b2d5e7e8a89e19577a1b869706ed16005fe1f1 2f74dfe49e45f1e29355d083b469f79388737431b92754d234f151ad26286901 9b83b65664ed78a20d5e9cf0ea36858c450986a70926840d737274ac3da64699 754660b0127838b1fcbf268cec08b8795c2ee56ee30cb444e7d038edbd12afbd c2fd35f0d394d9ac52942ae230c4a01ecce9b0fee767d8bb6d7809629eaa65f3 ff735722b49e8b6c7fa779cff5a478327aae55faf1a95db0aac84876cc7d8b6f 7ddb1fc9e9dba141dd7aa7f63ee2c24a27bd7cec13294d8aa71c81ac3dabd985 9cd817fc4677d5adbe7b2a96788ae6c10c5c69b8a26508471bb62f84442decc5)
+          for i in {0..7}; do
+            curl --fail --silent --show-error --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/${ids[i]}/zip" -o "physical-$i.zip"
+            printf '%s  %s\n' "${hashes[i]}" "physical-$i.zip" | sha256sum --check
+          done
+          python3 - <<'PY'
+          import csv,io,zipfile
+          rows=[]
+          for i in range(8):
+              with zipfile.ZipFile(f'physical-{i}.zip') as z:
+                  rows.extend(tuple(map(int,r)) for r in list(csv.reader(io.StringIO(z.read(f'witnesses-{i}.csv').decode())))[1:])
+          assert len(rows)==39573 and len({r[0] for r in rows})==39573
+          with open('all.tsv','w') as f:
+              for r in sorted(rows): f.write('\t'.join(map(str,r))+'\n')
+          PY
+          printf '%s  %s\n' 7444cf1137ba7b683f72fe3c56070b39e07497179a02fc23cc969d17843e6131 all.tsv | sha256sum --check
+          rm physical-*.zip
+      - name: Reconstruct exact packed logarithm rows
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/pack-evidence"
+          cat > pack.cpp <<'CPP'
+          #include <cstdint>
+          #include <fstream>
+          #include <vector>
+          #include <cassert>
+          #include <iostream>
+          using U=uint32_t; using W=uint64_t;
+          constexpr U Q=1u<<26,M=Q-1,P=67108935;
+          U mul(U a,U b){W r=0;for(unsigned k=0;k<26;++k)if((b>>k)&1)r^=W(a)<<k;for(int k=50;k>=26;--k)if((r>>k)&1)r^=W(P)<<(k-26);return U(r);}
+          U power(U a,U d){U r=1;while(d){if(d&1)r=mul(r,a);d>>=1;if(d)a=mul(a,a);}return r;}
+          int main(){
+            std::vector<U> logs(Q,Q); U v=1;
+            for(U e=0;e<M;++e){assert(v&&logs[v]==Q);logs[v]=e;v=(v<<1)^((v&(Q>>1))?P:0);}
+            assert(v==1);logs[0]=M;
+            std::ifstream in("all.tsv");std::ofstream out("packed.tsv");
+            U d,y,x0,x1,x2,k,n=0;
+            while(in>>d>>y>>x0>>x1>>x2>>k){
+              assert(d>0&&d<M&&x0<x1&&x1<x2&&x2<Q&&!((x0|x1|x2)&1));
+              out<<d<<'\t'<<y;
+              for(U x:{x0,x1,x2}){
+                U a=logs[x],b=logs[x^1];assert(a<Q&&b<Q);
+                assert((power(x,d)^power(x^1,d))==y);
+                out<<'\t'<<x<<'\t'<<a<<'\t'<<b;
+              }
+              out<<'\n';++n;
+            }
+            assert(n==39573);std::cout<<"replayed "<<n<<" rows\n";
+          }
+          CPP
+          g++ -O3 -std=c++17 pack.cpp -o pack
+          ./pack | tee pack.log
+          printf '%s  %s\n' ae2ae9f3b7223d04ab429f54f686d891a699f9e20ff08a1a4bf8f122a3591d1f packed.tsv | sha256sum --check
+          rm pack
+      - name: Compile exact ambient batch and audit every fresh import
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/pack-evidence"
+          inputs="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/degree26-census/radix-window"
+          templates="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-a401119/staged/115"
+          mkdir -p "$out/objects/OMAStatements"
+          cp "$GITHUB_WORKSPACE/checker/statements/oeis-a401119.lean" "$out/objects/OMAStatements/S_oeis_a401119.lean"
+          printf '%s  %s\n' dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737 "$out/objects/OMAStatements/S_oeis_a401119.lean" | sha256sum --check
+          python3 "$inputs/generate.py" "$templates" "$out/packed.tsv" "$out/objects" | tee "$out/generate.log"
+          cd "$out/objects"
+          printf '%s  %s\n' a4e5f3a784144613b3dcf2b06e6246fc4ff70b60e16f6ecf0c5893eadd5f195b Degree26Foundation.lean 2bd9f5e712d55f70edfc517fa4c159ce3499554c3ea483a8462468d8642c1458 Degree26Window.lean | sha256sum --check
+          stem=$(printf 'Degree26Batch%02d' "$BATCH")
+          for file in Degree26Batch*.lean; do
+            if [ "$file" != "$stem.lean" ]; then rm "$file"; fi
+          done
+          python3 - "$BATCH" "$stem" <<'PY'
+          import sys
+          batch=int(sys.argv[1]); stem=sys.argv[2]
+          with open('Reimport.lean','w') as f:
+              f.write('import '+stem+'\n')
+              for j in range(batch*39,min((batch+1)*39,619)):
+                  f.write(f'#print axioms MathFleet.W104.Degree26.negative{j:03d}_sound\n')
+          PY
+          cd "$GITHUB_WORKSPACE/formal"
+          export OUT="$out" STEM="$stem"
+          lake env lean --version | tee "$out/lean-version.txt"
+          lake env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$OUT/objects:$LEAN_PATH"
+            cd "$OUT/objects"
+            for m in OMAStatements/S_oeis_a401119 Degree26Foundation Degree26Window "$STEM"; do
+              lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$m.olean" "$m.lean" 2>&1 | tee "$OUT/$(basename "$m").log"
+            done
+            lean -DautoImplicit=false -DrelaxedAutoImplicit=false Reimport.lean 2>&1 | tee "$OUT/reimport.log"
+          '
+          python3 - "$out/reimport.log" "$BATCH" <<'PY'
+          import re,sys
+          s=open(sys.argv[1]).read()
+          batch=int(sys.argv[2]); allowed={'propext','Classical.choice','Quot.sound'}
+          for j in range(batch*39,min((batch+1)*39,619)):
+              name=f'MathFleet.W104.Degree26.negative{j:03d}_sound'
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",s,re.S)
+              if m: assert {x.strip() for x in m.group(1).split(',') if x.strip()} <= allowed
+              else: assert "'"+name+"' does not depend on any axioms" in s,name
+          assert 'sorryAx' not in s
+          print('All batch fresh imports passed allowed-axiom audit')
+          PY
+          cd "$out"
+          find objects -type f -print0 | sort -z | xargs -0 sha256sum > objects.sha256
+          sha256sum all.tsv packed.tsv > inputs.sha256
+          rm all.tsv packed.tsv
+      - name: Preserve raw evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-degree26-ambient-full-${{ matrix.batch }}-${{ github.sha }}
+          path: pack-evidence/
+          if-no-files-found: error
