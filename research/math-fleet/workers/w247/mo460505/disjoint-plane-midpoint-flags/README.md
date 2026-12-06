@@ -2,7 +2,7 @@
 
 In a 133-point Steiner triple system in which every noncollinear triple generates a 13-point plane, there are at least **2,629,500** ordered flags $(P,R,z,S)$ of the following kind. The planes $P,R$ are disjoint, the center $z$ is outside both, $S$ is an unordered noncollinear triple in $P$, and all three points of its image under the Steiner involution $t_z(x)=zx$ belong to $R$. Their images are also noncollinear. Otherwise their line and $z$ generate a plane containing $S$ and $z$, contradicting $z\notin P$.
 
-This accounts for at least 5.76% of the 45,645,600 choices of $P,z,S$ before requiring their image plane to be disjoint from $P$. At least **2,524 distinct unordered disjoint plane pairs** support these flags. Each fixed ordered pair supports at most 521, and some center admits at least 19,771. [Center and line-packing bounds](several-centers.md) · [Equality obstruction and final count](saturated-centers.md). The count applies without transitivity or a restriction on the mixture of the two local plane types. Existence of the full system remains open.
+This accounts for at least 5.76% of the 45,645,600 choices of $P,z,S$ before requiring their image plane to be disjoint from $P$. At least **2,529 distinct unordered disjoint plane pairs** support these flags. Each fixed ordered pair supports at most 520, and some center admits at least 19,771. [Center and line-packing bounds](several-centers.md) · [Nine-match equality obstruction](saturated-centers.md) · [Excluding 95 coplanar cross-line pairs](packing-extremum.md). The count applies without transitivity or a restriction on the mixture of the two local plane types. Existence of the full system remains open.
 
 ## The nine products of two disjoint coplanar lines
 
