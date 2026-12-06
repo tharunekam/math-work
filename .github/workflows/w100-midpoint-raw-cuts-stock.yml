@@ -6,7 +6,6 @@ on:
       - '.github/workflows/w100-midpoint-raw-cuts-stock.yml'
 permissions:
   contents: read
-  actions: write
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
@@ -26,74 +25,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - name: Retire only the matching unassigned Mac run for these exact sources
-        id: prior
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          mkdir -p results
-          python3 -X utf8 -I - <<'PY'
-          import json, os, pathlib, time, urllib.error, urllib.request
-          repo = "tharunekam/math-work"
-          run_id = 47636316564
-          job_id = 146040206628
-          path = ".github/workflows/w100-midpoint-raw-cuts-stock.yml"
-          head = "8a443e6bc0931781210ab7b5f941665ac4794551"
-          root = "https://api.github.com/repos/" + repo
-          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
-                     "Accept": "application/vnd.github+json",
-                     "X-GitHub-Api-Version": "2022-11-28"}
-          def request(route, method="GET"):
-              req = urllib.request.Request(root + route, method=method, headers=headers)
-              with urllib.request.urlopen(req, timeout=25) as res:
-                  data = res.read()
-                  return json.loads(data) if data.strip() else {}
-          def snapshot():
-              run = request("/actions/runs/" + str(run_id))
-              assert (run["id"], run["head_sha"], run["path"], run["head_branch"],
-                      run["run_attempt"]) == (run_id, head, path, "research/math-fleet/w100", 1)
-              jobs = request("/actions/runs/" + str(run_id) + "/jobs?per_page=2")["jobs"]
-              assert len(jobs) == 1 and jobs[0]["id"] == job_id
-              return run, jobs[0]
-          run, job = snapshot()
-          before = [run["status"], job["status"], job.get("runner_id"), run["conclusion"]]
-          cancelled = False
-          if run["status"] == "queued" and job["status"] == "queued" and not job.get("runner_id"):
-              current, current_job = snapshot()
-              if current["status"] == "queued" and current_job["status"] == "queued" and not current_job.get("runner_id"):
-                  try:
-                      request("/actions/runs/" + str(run_id) + "/cancel", "POST")
-                      cancelled = True
-                  except urllib.error.HTTPError as error:
-                      if error.code != 409:
-                          raise
-                      run, job = snapshot()
-                      if run["status"] == "queued" and job["status"] == "queued":
-                          raise
-                  if cancelled:
-                      for _ in range(30):
-                          time.sleep(2)
-                          run, job = snapshot()
-                          if run["status"] == "completed":
-                              break
-                      assert run["status"] == "completed", "superseded queue cancellation still pending"
-              else:
-                  run, job = current, current_job
-          verify = cancelled and run["status"] == "completed" and run["conclusion"] == "cancelled"
-          receipt = {"previous_run": run_id, "previous_job": job_id, "previous_head": head,
-                     "before": before, "after": [run["status"], job["status"], run["conclusion"]],
-                     "cancelled_while_queued": cancelled, "verify_here": verify}
-          pathlib.Path("results/predecessor.json").write_text(json.dumps(receipt, indent=2))
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              print("verify=" + str(verify).lower(), file=output)
-          print(json.dumps(receipt))
-          PY
       - name: Read the exact midpoint sources and immutable verification manifest
-        if: steps.prior.outputs.verify == 'true'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 8a443e6bc0931781210ab7b5f941665ac4794551
+          ref: d32b878888633d750e26a5ed21e73214ac183521
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -104,7 +39,6 @@ jobs:
 
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        if: steps.prior.outputs.verify == 'true'
         with:
           repository: lefttosolve2/open-math-agents
           ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
@@ -120,27 +54,25 @@ jobs:
             /data/placeholders.json
             /statements/arxiv-2609.07551.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        if: steps.prior.outputs.verify == 'true'
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
       - name: Stage and verify the research prerequisites and each separate candidate
-        if: steps.prior.outputs.verify == 'true'
         run: |
           set -euo pipefail
           mkdir -p results canonical/{proofs,reductions}
           for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
-          test "$(cat results/work.sha)" = 8a443e6bc0931781210ab7b5f941665ac4794551
+          test "$(cat results/work.sha)" = d32b878888633d750e26a5ed21e73214ac183521
           python3 -X utf8 -I - <<'PY'
           import hashlib, json, os, pathlib, subprocess, sys
           source = pathlib.Path("work") / os.environ["PACK"]
           canonical, results = pathlib.Path("canonical"), pathlib.Path("results")
           package = json.loads((source / "raw-cuts-stock-package.json").read_text())
           manifest_body = (source / "registered-proof-tree.json").read_bytes()
-          assert hashlib.sha256(manifest_body).hexdigest() == package["registered_manifest_sha256"] == "9a3ad203fc953b520ba62f69dd42cb3affff41ef6d15c221f31cf03627d52325"
-          assert json.loads(manifest_body)["registered_source_commit"] == package["source_commit"] == "4b6e78046f8aca7aa751406dd683c5994dcde853"
+          assert hashlib.sha256(manifest_body).hexdigest() == package["registered_manifest_sha256"] == "accbe5de6249bb4b5cf11b74c6db66cda72a700eef08f9bad3d452203a822c2c"
+          assert json.loads(manifest_body)["registered_source_commit"] == package["source_commit"] == "963dde00ce59a339f1768adeced788e849df212f"
           assert len(package["targets"]) == 4 and all(entry["path"].startswith("proofs/") for entry in package["targets"])
           for entry in package["prerequisites"] + package["targets"]:
               rel = pathlib.Path(entry["path"])
@@ -164,7 +96,6 @@ jobs:
           echo "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf  tools/check.sh" | sha256sum -c -
           python3 -X utf8 -I -c 'import json; assert json.load(open("data/catalog.json", encoding="utf-8"))["meta"]["upstreamCommit"] == "9097e2f90e66d2f6244209cb1c07f7120d17ec53"'
       - name: Record the canonical linter verdict for every registered midpoint source
-        if: steps.prior.outputs.verify == 'true'
         run: |
           set -euo pipefail
           python3 -X utf8 -I - <<'PY'
@@ -203,7 +134,6 @@ jobs:
           assert not failures, failures
           PY
       - name: Install the previously verified native Windows compiler
-        if: steps.prior.outputs.verify == 'true'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -224,7 +154,6 @@ jobs:
           $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
           Remove-Item lean.zip
       - name: Install the catalog Mathlib cache
-        if: steps.prior.outputs.verify == 'true'
         run: |
           set -euo pipefail
           cd formal
@@ -244,7 +173,6 @@ jobs:
               assert head == entry["rev"], (entry["name"], head, entry["rev"])
           PY
       - name: Check all four raw tensor proof files with the stock checker
-        if: steps.prior.outputs.verify == 'true'
         run: |
           set -euo pipefail
           export PATH="/usr/bin:$PATH"
