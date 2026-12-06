@@ -37,7 +37,7 @@ jobs:
           grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/lean-version.txt
           node --version > results/node-version.txt
           sha256sum "$root/"* > results/sources.sha256
-          printf '%s\n' "elan run leanprover/lean4:v4.33.1 lean -j1 $root/PolynomialLift.lean" "node $root/audit.cjs" > results/commands.txt
+          printf '%s\n' "elan run leanprover/lean4:v4.33.1 lean -j1 $root/PolynomialLift.lean" "node $root/audit.cjs" "node $root/dense-audit.cjs" > results/commands.txt
           rc=0
           elan run leanprover/lean4:v4.33.1 lean -j1 "$root/PolynomialLift.lean" > results/lean.stdout 2> results/lean.stderr || rc=$?
           echo "$rc" > results/lean.exit
@@ -46,12 +46,16 @@ jobs:
           node "$root/audit.cjs" > results/audit.stdout 2> results/audit.stderr || rc=$?
           echo "$rc" > results/audit.exit
           cat results/audit.stdout results/audit.stderr
+          rc=0
+          node "$root/dense-audit.cjs" > results/dense.stdout 2> results/dense.stderr || rc=$?
+          echo "$rc" > results/dense.exit
+          cat results/dense.stdout results/dense.stderr
           python3 - <<'PY'
           import json, re
           from pathlib import Path
           p=Path("results")
           root=Path("research/math-fleet/workers/w163/affine/polynomial-lift")
-          for n in ("lean","audit"):
+          for n in ("lean","audit","dense"):
               assert (p/(n+".exit")).read_text().strip()=="0",n
           allowed={"propext","Classical.choice","Quot.sound"}
           seen=[]
@@ -61,9 +65,10 @@ jobs:
                   m=re.search(r"depends on axioms: \[([^\]]*)\]$",line)
                   assert m and set(m.group(1).split(", "))<=allowed,line
                   seen.append(line)
-          assert len(seen)==7,seen
+          assert len(seen)==10,seen
           assert json.loads((p/"audit.stdout").read_text())==json.loads((root/"audit-receipt.json").read_text())["result"]
-          print("Exact audit receipt matches.")
+          assert json.loads((p/"dense.stdout").read_text())==json.loads((root/"dense-audit-receipt.json").read_text())["result"]
+          print("Both exact audit receipts match.")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
