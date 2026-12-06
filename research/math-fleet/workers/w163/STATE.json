@@ -7,8 +7,8 @@
   "full_root_proved": false,
   "official_root_checker_run": false,
   "upstream_submission": null,
-  "modern_claim": "d70d3aa0507d11e6a6f03e26265e9c73fca5aa3a",
-  "generation": 4,
+  "modern_claim": "729200583fc50bd7a2bd185b553f97bc2a7d2cdf",
+  "generation": 5,
   "run_id": "w163-erdos161-triple-constraints",
   "previous_worker": "e74594051bad132c077575bc3afb0889a58db6ee",
   "prior_verified_classification": "t=1,2 all density pairs; t>=4 same zero status; t=3 positive density pairs. Mixed t=3 requires deciding whether log R3(k,k) / k^2 is bounded.",
@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Investigate slope alignment and anchor path transfer without full W-cosets; alternatively use an independent asymptotic nonlinear lift or upper bound. Do not confuse the sharp auxiliary Freiman theorem or the full-anchor separator with a resolution of the mixed triple Ramsey endpoint.",
+  "next_work": "Use the periodic quotient theorem to restrict the repeated-sum regime to pairs with trivial common stabilizer; analyze genuinely aperiodic collision systems or construct a nonlinear lift. Recheck new pinned Lean helper and fifteen-point timeout repair. Original mixed triple Ramsey endpoint unresolved.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -66,7 +66,10 @@
     },
     "fifteen_ci": {
       "run": 47555802164,
-      "conclusion": "queued at last observation"
+      "conclusion": "failure; actual job 145785618839 timed out at classify33 whnf heartbeat limit",
+      "repair_commit": "394dcec94a9c4d78f594ba9801c826c5428081fd",
+      "repair_run": 47592177322,
+      "repair_status": "queued"
     }
   },
   "minimal_odd_circuit_research": {
@@ -97,5 +100,24 @@
     "hosted_run": 47578929152,
     "status": "queued; analytic proof only; no stock root checker"
   },
-  "historical_priority": "Retain W99 H1–H4 solved-elsewhere exclusions 1426878, 1427141, 1427223, 1427281, H1 signed 36645; no new claims. W72 receipts 36121 and 36124 are unrelated and were inaccessible via public web on this run."
+  "historical_priority": "Preserve W99 H1–H4 solved-elsewhere exclusions 1426878, 1427141, 1427223, 1427281 and prior H1 signed 36645; no new claims. W72 receipts 36121 and 36124 are unrelated; both were inaccessible on 2026-12-06. No change to W120.",
+  "periodic_mixed_grid": {
+    "analytic_proof": "research/math-fleet/workers/w163/affine/periodic-grid/PERIODIC_REDUCTION.md",
+    "proof_commit": "f1969756ac02a6d9dde36a6a5cb3d448d2ef3959",
+    "result": "Exact full-period quotient factorization PH=P0*2^(-(h²−1)d−n(h−1)(h−2)/2) for any common stabilizer H, including arbitrary extra quotient collisions; reduces common-period cases to quotient with trivial common stabilizer.",
+    "audit": {
+      "injective_quotient_compatible": 320,
+      "deliberate_inconsistent": 70,
+      "injective_equations": 1356520,
+      "quotient_tests": 360,
+      "quotient_consistent": 322,
+      "quotient_inconsistent": 38,
+      "quotient_collision_cases": 174,
+      "profile_mismatch": 30,
+      "quotient_equations": 1455185
+    },
+    "lean_candidate_commit": "12a0ef749cf987ccd6753da4f7c63fdc736f4738",
+    "workflow_commit": "da6441089f3c971d90f4638ff2b1d7fb6a6547d0",
+    "lean_status": "Candidate only; hosted pinned verification not yet observed; no root checker."
+  }
 }
