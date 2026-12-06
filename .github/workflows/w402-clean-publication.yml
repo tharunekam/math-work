@@ -1,0 +1,178 @@
+name: Verify the clean seven-file Erdos 64 publication tree
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-clean-publication.yml'
+      - 'research/math-fleet/workers/w402/checker/prepare_clean_publication.py'
+      - 'research/math-fleet/workers/w402/publication/check-request.json'
+permissions:
+  contents: read
+  actions: read
+env:
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  WORKER: research/math-fleet/workers/w402
+jobs:
+  validate:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    outputs:
+      requested: ${{ steps.request.outputs.requested }}
+      head: ${{ steps.request.outputs.head }}
+      first: ${{ steps.request.outputs.first }}
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: d7bfe5037537ad5a46e15ac0d975837d2374953c
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - name: Run the original canonical linter and reconstruct every verified input
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile "evidence/$WORKER/checker/prepare_clean_publication.py"
+          python "evidence/$WORKER/search/prepare_verified_packet.py" "evidence/$WORKER" canonical packet
+      - id: request
+        name: Read the real first-stock and clean-tree references when available
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, pathlib, re
+          request = pathlib.Path("evidence", os.environ["WORKER"], "publication/check-request.json")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              if request.is_file():
+                  data = json.loads(request.read_bytes())
+                  assert re.fullmatch("[a-f0-9]{40}", data["base"]) and re.fullmatch("[a-f0-9]{40}", data["head"])
+                  assert type(data["stock_run"]) is int and data["stock_run"] > 0
+                  print("head="+data["head"], "first="+str(data["stock_run"]), "requested=true", sep="\n", file=out)
+              else:
+                  print("requested=false", file=out)
+          PY
+      - name: Archive the seven original lint reports and exact reconstructed sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-publication-preflight-${{ github.run_id }}
+          path: packet/
+          retention-days: 30
+  prepare:
+    needs: validate
+    if: needs.validate.outputs.requested == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      FIRST: ${{ needs.validate.outputs.first }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ needs.validate.outputs.head }}
+          path: canonical
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w402-verified-stock-*-${{ needs.validate.outputs.first }}
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.validate.outputs.first }}
+          path: originals
+      - name: Validate the actual first-run verdicts and the fresh, seven-file-only Git commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$FIRST" > first-run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$FIRST/jobs?per_page=100" > first-jobs.json
+          python3 "evidence/$WORKER/checker/prepare_clean_publication.py" \
+            "evidence/$WORKER" canonical "evidence/$WORKER/publication/check-request.json" \
+            originals first-jobs.json first-run.json packet
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-clean-tree-${{ github.run_id }}
+          path: packet/
+          retention-days: 30
+  stock:
+    needs: [validate, prepare]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [pilot, group0, group1, group2, group3]
+    env:
+      CANONICAL: ${{ needs.validate.outputs.head }}
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w402-clean-tree-${{ github.run_id }}
+          path: packet
+      - name: Check only the original files in the clean fork commit
+        run: |
+          set -euo pipefail
+          git -C canonical diff --exit-code HEAD
+          bash "evidence/$WORKER/checker/check_public_packet.sh"
+          git -C canonical diff --exit-code HEAD
+      - name: Archive exact fresh-tree verdicts, streams, commands and compiler versions
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-clean-stock-${{ env.LANE }}-${{ github.run_id }}
+          path: result/
+          retention-days: 30
