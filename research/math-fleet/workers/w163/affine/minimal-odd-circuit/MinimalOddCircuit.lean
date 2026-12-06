@@ -15,20 +15,20 @@ def totalParity : List (Bool × Bool) → Bool
   | (_,v)::xs => v ^^ totalParity xs
 
 private theorem parityStep (b v s c : Bool) :
-    ((if b then v else false) ^^ s) ^^
-      ((if b then false else v) ^^ c) = v ^^ (s ^^ c) := by
+    (((if b then v else false) ^^ s) ^^
+      ((if b then false else v) ^^ c)) = (v ^^ (s ^^ c)) := by
   cases b <;> cases v <;> cases s <;> cases c <;> decide
 
 -- Splitting a finite circuit into a coefficient support and its complement.
 theorem paritySplit (xs : List (Bool × Bool)) :
-    selectedParity xs ^^ complementParity xs = totalParity xs := by
+    (selectedParity xs ^^ complementParity xs) = totalParity xs := by
   induction xs with
   | nil => rfl
   | cons p xs ih =>
     rcases p with ⟨b,v⟩
-    change ((if b then v else false) ^^ selectedParity xs) ^^
-      ((if b then false else v) ^^ complementParity xs) =
-      v ^^ totalParity xs
+    change (((if b then v else false) ^^ selectedParity xs) ^^
+      ((if b then false else v) ^^ complementParity xs)) =
+      (v ^^ totalParity xs)
     rw [parityStep, ih]
 
 -- An odd total sign reverses the selected sign on complementation.
@@ -61,9 +61,9 @@ theorem fullFibersMajority (q f total : Nat)
 -- The derivative edge graph is a cut on translated triangles:
 -- cancel the common diagonal and transfer a cross edge along an anchor path.
 theorem translatedAnchorPath (xy xz zw wy yz : Bool)
-    (h1 : (xy ^^ xz) ^^ yz = false)
-    (h2 : (yz ^^ zw) ^^ wy = false) :
-    xy = (xz ^^ zw) ^^ wy := by
+    (h1 : ((xy ^^ xz) ^^ yz) = false)
+    (h2 : ((yz ^^ zw) ^^ wy) = false) :
+    xy = ((xz ^^ zw) ^^ wy) := by
   cases xy <;> cases xz <;> cases zw <;> cases wy <;> cases yz <;>
     simp_all
 
