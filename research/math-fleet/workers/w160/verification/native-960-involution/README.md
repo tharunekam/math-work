@@ -19,3 +19,7 @@ Any selection that rules out simultaneous unproved source and destination interi
 ## Reproduction
 
 Run `node verify.mjs PATH_TO_MATH_WORK` from this directory. The checker reads the exact original polytope and triangulation at `33334d0964312d7150f69a3bd18124ceb5e2d5ef` and the native-960 ledger at the commit given above. Each input is Git-blob authenticated. It rechecks graph adjacency, ranks, every signed inequality, both barycentric expressions in all intersections, all sufficient selections, and the two minimum-size certificates using integer arithmetic. The verification function was executed on the actual Git-returned payloads; the recorded result is in `replay.json`. The earlier 991-source materializer remains the independent construction for every ordinary theorem.
+
+## Lean source candidates
+
+The `lean/` subdirectory contains two independent source variants based on the same geometric proof used by `W160FifteenAssembly`. `W160Assembly978.good_of_978` and `W160Assembly971.good_of_971` take the respective 978 or 971 named-cell obligations. Their `sparse_of_978` and `sparse_of_971` corollaries give the actual weighted energy conclusion. The immutable files in `lean-inputs.json` were generated from the original `2529be58` proof bodies. Parsing the emitted tables back out of the Lean bytes verified 784 and 1,225 pair signs and 1,612 and 2,800 table values, respectively. Neither variant has been kernel-checked. Run `node emit-variants.mjs PATH_TO_MATH_WORK OUTPUT_DIRECTORY` to reproduce the four files.
