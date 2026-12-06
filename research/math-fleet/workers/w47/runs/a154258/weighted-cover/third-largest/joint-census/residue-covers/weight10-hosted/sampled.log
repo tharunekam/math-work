@@ -1,0 +1,354 @@
+﻿2026-12-06T00:49:20.4358631Z Current runner version: '2.338.2'
+2026-12-06T00:49:20.4383788Z ##[group]Runner Image Provisioner
+2026-12-06T00:49:20.4384723Z Hosted Compute Agent
+2026-12-06T00:49:20.4385319Z Version: 20261111.635
+2026-12-06T00:49:20.4386254Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T00:49:20.4387034Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T00:49:20.4387737Z Worker ID: {151c1c0b-8840-4f8c-ae22-823fbf58c14c}
+2026-12-06T00:49:20.4388613Z Region: us-east-1
+2026-12-06T00:49:20.4389198Z Cloud: AWS
+2026-12-06T00:49:20.4389698Z ##[endgroup]
+2026-12-06T00:49:20.4391432Z ##[group]Operating System
+2026-12-06T00:49:20.4392109Z Ubuntu
+2026-12-06T00:49:20.4392667Z 24.04.5
+2026-12-06T00:49:20.4393207Z LTS
+2026-12-06T00:49:20.4393722Z ##[endgroup]
+2026-12-06T00:49:20.4394304Z ##[group]Runner Image
+2026-12-06T00:49:20.4394907Z Image: ubuntu-24.04
+2026-12-06T00:49:20.4395482Z Version: 20261129.29.1
+2026-12-06T00:49:20.4397120Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-06T00:49:20.4399110Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-06T00:49:20.4400126Z ##[endgroup]
+2026-12-06T00:49:20.4401270Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T00:49:20.4403408Z Contents: read
+2026-12-06T00:49:20.4404040Z Metadata: read
+2026-12-06T00:49:20.4404550Z ##[endgroup]
+2026-12-06T00:49:20.4406938Z Secret source: Actions
+2026-12-06T00:49:20.4407920Z Cache mode: write
+2026-12-06T00:49:20.4408786Z Prepare workflow directory
+2026-12-06T00:49:20.4736090Z Prepare all required actions
+2026-12-06T00:49:20.4810359Z Getting action download info
+2026-12-06T00:49:20.6269697Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T00:49:21.6938509Z Complete job name: replay (sampled)
+2026-12-06T00:49:21.7662389Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T00:49:21.7663800Z with:
+2026-12-06T00:49:21.7664615Z   ref: 23ef97a27faaaf399dee0fb996383240f5365696
+2026-12-06T00:49:21.7665656Z   persist-credentials: false
+2026-12-06T00:49:21.7667596Z   sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers
+2026-12-06T00:49:21.7669568Z   repository: tharunekam/math-work
+2026-12-06T00:49:21.7676344Z   token: ***
+2026-12-06T00:49:21.7677117Z   ssh-strict: true
+2026-12-06T00:49:21.7677882Z   ssh-user: git
+2026-12-06T00:49:21.7678629Z   clean: true
+2026-12-06T00:49:21.7679397Z   sparse-checkout-cone-mode: true
+2026-12-06T00:49:21.7680315Z   fetch-depth: 1
+2026-12-06T00:49:21.7681073Z   fetch-tags: false
+2026-12-06T00:49:21.7681878Z   show-progress: true
+2026-12-06T00:49:21.7682678Z   lfs: false
+2026-12-06T00:49:21.7683379Z   submodules: false
+2026-12-06T00:49:21.7684168Z   set-safe-directory: true
+2026-12-06T00:49:21.7685138Z   allow-unsafe-pr-checkout: false
+2026-12-06T00:49:21.7686439Z ##[endgroup]
+2026-12-06T00:49:23.6722879Z Syncing repository: tharunekam/math-work
+2026-12-06T00:49:23.6724330Z ##[group]Getting Git version info
+2026-12-06T00:49:23.6724762Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-06T00:49:23.6725377Z [command]/usr/bin/git version
+2026-12-06T00:49:23.7093207Z git version 2.56.1
+2026-12-06T00:49:23.7107201Z ##[endgroup]
+2026-12-06T00:49:23.7119292Z Temporarily overriding HOME='/home/runner/work/_temp/4ec64779-e4f1-419c-95cb-89fbdb84529f' before making global git config changes
+2026-12-06T00:49:23.7120591Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T00:49:23.7123668Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T00:49:23.7174407Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-06T00:49:23.7177421Z ##[group]Initializing the repository
+2026-12-06T00:49:23.7180726Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-06T00:49:23.7993591Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T00:49:23.7995029Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T00:49:23.7995569Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T00:49:23.7996265Z hint: call:
+2026-12-06T00:49:23.7996574Z hint:
+2026-12-06T00:49:23.7997005Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T00:49:23.7997342Z hint:
+2026-12-06T00:49:23.7997712Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T00:49:23.7998183Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T00:49:23.7998561Z hint:
+2026-12-06T00:49:23.7998821Z hint: 	git branch -m <name>
+2026-12-06T00:49:23.7999092Z hint:
+2026-12-06T00:49:23.7999508Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T00:49:23.8002159Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-06T00:49:23.8011623Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T00:49:23.8062569Z ##[endgroup]
+2026-12-06T00:49:23.8063052Z ##[group]Disabling automatic garbage collection
+2026-12-06T00:49:23.8065399Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T00:49:23.8088353Z ##[endgroup]
+2026-12-06T00:49:23.8089494Z ##[group]Setting up auth
+2026-12-06T00:49:23.8093581Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T00:49:23.8119001Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T00:49:23.9140681Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T00:49:23.9165437Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T00:49:23.9313380Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T00:49:23.9334791Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T00:49:23.9479644Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T00:49:23.9504573Z ##[endgroup]
+2026-12-06T00:49:23.9505334Z ##[group]Fetching the repository
+2026-12-06T00:49:23.9512614Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 23ef97a27faaaf399dee0fb996383240f5365696
+2026-12-06T00:49:24.2030484Z From https://github.com/tharunekam/math-work
+2026-12-06T00:49:24.2031324Z  * branch            23ef97a27faaaf399dee0fb996383240f5365696 -> FETCH_HEAD
+2026-12-06T00:49:24.2034938Z ##[endgroup]
+2026-12-06T00:49:24.2035557Z ##[group]Determining the checkout info
+2026-12-06T00:49:24.2036658Z ##[endgroup]
+2026-12-06T00:49:24.2037251Z ##[group]Setting up sparse checkout
+2026-12-06T00:49:24.2041305Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers
+2026-12-06T00:49:24.2097493Z ##[endgroup]
+2026-12-06T00:49:24.2098032Z ##[group]Checking out the ref
+2026-12-06T00:49:24.2100110Z [command]/usr/bin/git checkout --progress --force 23ef97a27faaaf399dee0fb996383240f5365696
+2026-12-06T00:49:24.4354361Z Note: switching to '23ef97a27faaaf399dee0fb996383240f5365696'.
+2026-12-06T00:49:24.4354703Z 
+2026-12-06T00:49:24.4354898Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T00:49:24.4355290Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T00:49:24.4355953Z state without impacting any branches by switching back to a branch.
+2026-12-06T00:49:24.4356181Z 
+2026-12-06T00:49:24.4356802Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T00:49:24.4357414Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T00:49:24.4357753Z 
+2026-12-06T00:49:24.4357889Z   git switch -c <new-branch-name>
+2026-12-06T00:49:24.4358140Z 
+2026-12-06T00:49:24.4358254Z Or undo this operation with:
+2026-12-06T00:49:24.4358505Z 
+2026-12-06T00:49:24.4358618Z   git switch -
+2026-12-06T00:49:24.4358795Z 
+2026-12-06T00:49:24.4359079Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T00:49:24.4359374Z 
+2026-12-06T00:49:24.4359812Z HEAD is now at 23ef97a A154258: exclude all 148 weight-ten conductor sectors and prove weight at least eleven (0 sorry)
+2026-12-06T00:49:24.4366134Z ##[endgroup]
+2026-12-06T00:49:24.4439623Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T00:49:24.4457196Z 23ef97a27faaaf399dee0fb996383240f5365696
+2026-12-06T00:49:24.4466557Z ##[group]Removing auth
+2026-12-06T00:49:24.4468123Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T00:49:24.4489210Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T00:49:24.4649706Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T00:49:24.4669265Z http.https://github.com/.extraheader
+2026-12-06T00:49:24.4674481Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T00:49:24.4694843Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T00:49:24.4844892Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T00:49:24.4863966Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T00:49:24.5010869Z ##[endgroup]
+2026-12-06T00:49:24.5188333Z ##[group]Run set -euxo pipefail
+2026-12-06T00:49:24.5188688Z [36;1mset -euxo pipefail[0m
+2026-12-06T00:49:24.5189125Z [36;1mtest "$(git rev-parse HEAD)" = 23ef97a27faaaf399dee0fb996383240f5365696[0m
+2026-12-06T00:49:24.5189469Z [36;1mpython --version[0m
+2026-12-06T00:49:24.5189705Z [36;1mnode --version[0m
+2026-12-06T00:49:24.5189961Z [36;1mc++ --version[0m
+2026-12-06T00:49:24.5190184Z [36;1msudo apt-get -qq update[0m
+2026-12-06T00:49:24.5190496Z [36;1msudo apt-get -qq install -y libgmp-dev[0m
+2026-12-06T00:49:24.5190898Z [36;1mc++ -O3 -std=c++17 verify-unit-pairs.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/weight10-units"[0m
+2026-12-06T00:49:24.5191294Z [36;1mif test "$METHOD" = sampled; then[0m
+2026-12-06T00:49:24.5191642Z [36;1m  c++ -O3 -std=c++17 wildcard-cover.cpp -o "$RUNNER_TEMP/weight10-cover"[0m
+2026-12-06T00:49:24.5192347Z [36;1m  python -u verify-conductor-window.py weight10-expanded-checkpoint.json "$RUNNER_TEMP/weight10-units" "$RUNNER_TEMP/weight10-cover"[0m
+2026-12-06T00:49:24.5192853Z [36;1melse[0m
+2026-12-06T00:49:24.5193456Z [36;1m  python -u verify-conductor-partitions.py weight10-residue-partitions.json "$RUNNER_TEMP/weight10-units" --covers weight10-basis-covers.json --cover-checker "$PWD/sparse-column-cover.mjs"[0m
+2026-12-06T00:49:24.5194118Z [36;1mfi[0m
+2026-12-06T00:49:24.5194331Z [36;1mecho checker_exit=0[0m
+2026-12-06T00:49:25.0135125Z shell: /usr/bin/bash -e {0}
+2026-12-06T00:49:25.0135593Z env:
+2026-12-06T00:49:25.0136083Z   METHOD: sampled
+2026-12-06T00:49:25.0136298Z ##[endgroup]
+2026-12-06T00:49:25.0211092Z ++ git rev-parse HEAD
+2026-12-06T00:49:25.0223313Z + test 23ef97a27faaaf399dee0fb996383240f5365696 = 23ef97a27faaaf399dee0fb996383240f5365696
+2026-12-06T00:49:25.0223877Z + python --version
+2026-12-06T00:49:25.0231655Z Python 3.12.3
+2026-12-06T00:49:25.0232082Z + node --version
+2026-12-06T00:49:26.1499575Z v22.23.5
+2026-12-06T00:49:26.1522184Z + c++ --version
+2026-12-06T00:49:26.2286228Z c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-06T00:49:26.2287252Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-12-06T00:49:26.2287718Z + sudo apt-get -qq update
+2026-12-06T00:49:26.2288285Z This is free software; see the source for copying conditions.  There is NO
+2026-12-06T00:49:26.2288979Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-06T00:49:26.2289378Z 
+2026-12-06T00:49:38.4428363Z + sudo apt-get -qq install -y libgmp-dev
+2026-12-06T00:49:38.9205118Z + c++ -O3 -std=c++17 verify-unit-pairs.cpp -lgmpxx -lgmp -o /home/runner/work/_temp/weight10-units
+2026-12-06T00:49:40.6966927Z + test sampled = sampled
+2026-12-06T00:49:41.3493768Z + c++ -O3 -std=c++17 wildcard-cover.cpp -o /home/runner/work/_temp/weight10-cover
+2026-12-06T00:49:41.3494481Z + python -u verify-conductor-window.py weight10-expanded-checkpoint.json /home/runner/work/_temp/weight10-units /home/runner/work/_temp/weight10-cover
+2026-12-06T00:51:15.7223801Z units narrow 0 0 points 3590 unit_pairs 6442255
+2026-12-06T00:51:15.7324574Z excluded 0 38 3590 1 1
+2026-12-06T00:51:15.7443188Z excluded 0 68 3590 1 1
+2026-12-06T00:51:15.7535132Z excluded 0 102 3590 1 1
+2026-12-06T00:51:15.7666775Z excluded 0 182 3590 1 1
+2026-12-06T00:51:15.7878189Z excluded 0 208 3590 1 1
+2026-12-06T00:51:15.8134796Z excluded 0 260 3590 1 1
+2026-12-06T00:51:15.8394909Z excluded 0 308 3590 1 1
+2026-12-06T00:51:15.8625332Z excluded 0 312 3590 1 1
+2026-12-06T00:51:15.8871542Z excluded 0 352 3590 1 1
+2026-12-06T00:51:15.9176937Z excluded 0 390 3590 1 1
+2026-12-06T00:51:15.9636636Z excluded 0 440 3590 4 3
+2026-12-06T00:51:15.9934140Z excluded 0 462 3590 1 1
+2026-12-06T00:51:16.0157634Z excluded 0 468 3590 1 1
+2026-12-06T00:51:16.0522656Z excluded 0 528 3590 1 1
+2026-12-06T00:51:16.0822881Z excluded 0 550 3590 1 1
+2026-12-06T00:51:16.1324106Z excluded 0 660 3590 4 3
+2026-12-06T00:51:16.1522056Z excluded 0 686 3590 1 1
+2026-12-06T00:51:16.1726502Z excluded 0 702 3590 1 1
+2026-12-06T00:51:16.2033313Z excluded 0 784 3590 1 1
+2026-12-06T00:51:16.2442986Z excluded 0 792 3590 1 1
+2026-12-06T00:51:16.2815104Z excluded 0 896 3590 1 1
+2026-12-06T00:51:16.3338473Z excluded 0 980 3590 4 3
+2026-12-06T00:51:16.3783667Z excluded 0 990 3590 1 1
+2026-12-06T00:51:16.4050704Z excluded 0 1024 3590 1 1
+2026-12-06T00:51:16.4534196Z excluded 0 1176 3590 4 3
+2026-12-06T00:51:16.4874986Z excluded 0 1188 3590 1 1
+2026-12-06T00:51:16.5329359Z excluded 0 1280 3590 4 3
+2026-12-06T00:51:16.5803439Z excluded 0 1344 3590 4 3
+2026-12-06T00:51:16.6257280Z excluded 0 1470 3590 1 1
+2026-12-06T00:51:16.6627345Z excluded 0 1536 3590 1 1
+2026-12-06T00:51:16.7200910Z excluded 0 1600 3590 4 3
+2026-12-06T00:51:16.7673377Z excluded 0 1750 3590 1 1
+2026-12-06T00:51:16.8211458Z excluded 0 1764 3590 1 1
+2026-12-06T00:51:16.8503426Z excluded 0 1782 3590 1 1
+2026-12-06T00:51:16.9076675Z excluded 0 2000 3590 4 3
+2026-12-06T00:51:17.0048523Z excluded 0 2016 3590 22 18
+2026-12-06T00:51:17.0530932Z excluded 0 2304 3590 1 1
+2026-12-06T00:51:17.0843362Z excluded 0 2500 3590 1 1
+2026-12-06T00:51:17.1405314Z excluded 0 2646 3590 1 1
+2026-12-06T00:51:17.2553185Z excluded 0 3150 3590 6 5
+2026-12-06T00:51:17.3216794Z excluded 0 3456 3590 4 3
+2026-12-06T00:51:17.3593193Z excluded 0 3750 3590 1 1
+2026-12-06T00:51:17.4224626Z excluded 0 5184 3590 4 3
+2026-12-06T00:51:17.5030970Z excluded 0 6750 3590 6 5
+2026-12-06T00:51:17.5707773Z excluded 0 6804 3590 4 3
+2026-12-06T00:51:17.6192514Z excluded 0 10206 3590 1 1
+2026-12-06T00:51:23.4433374Z units narrow 0 1120 points 4386 unit_pairs 9616305
+2026-12-06T00:51:23.5771725Z excluded 0 1120 4386 20 15
+2026-12-06T00:51:31.0744320Z units narrow 0 1400 points 5190 unit_pairs 13465455
+2026-12-06T00:51:31.2382120Z excluded 0 1400 5190 19 15
+2026-12-06T00:51:41.1655386Z units narrow 0 3024 points 5207 unit_pairs 13553821
+2026-12-06T00:51:41.3209015Z excluded 0 3024 5207 14 11
+2026-12-06T00:51:54.0429918Z units narrow 0 4500 points 5055 unit_pairs 12773985
+2026-12-06T00:51:54.1847254Z excluded 0 4500 5055 19 15
+2026-12-06T00:52:07.0945322Z units narrow 0 4536 points 5192 unit_pairs 13475836
+2026-12-06T00:52:07.2427247Z excluded 0 4536 5192 21 17
+2026-12-06T00:52:22.3002369Z units narrow 0 5670 points 5077 unit_pairs 12885426
+2026-12-06T00:52:22.4491953Z excluded 0 5670 5077 6 5
+2026-12-06T00:52:40.3434934Z units narrow 0 7776 points 5193 unit_pairs 13481028
+2026-12-06T00:52:40.4349807Z excluded 0 7776 5193 4 3
+2026-12-06T00:52:59.8829375Z units narrow 0 11664 points 5216 unit_pairs 13600720
+2026-12-06T00:53:00.0622779Z excluded 0 11664 5216 42 31
+2026-12-06T00:53:19.0826564Z units narrow 0 12150 points 5099 unit_pairs 12997351
+2026-12-06T00:53:19.1947704Z excluded 0 12150 5099 6 5
+2026-12-06T00:53:40.5372000Z units narrow 0 17496 points 5216 unit_pairs 13600720
+2026-12-06T00:53:40.6156358Z excluded 0 17496 5216 4 3
+2026-12-06T00:54:02.6448624Z units narrow 0 21870 points 5100 unit_pairs 13002450
+2026-12-06T00:54:02.7298132Z excluded 0 21870 5100 6 5
+2026-12-06T00:54:26.4668909Z units narrow 0 26244 points 5214 unit_pairs 13590291
+2026-12-06T00:54:26.5214083Z excluded 0 26244 5214 1 1
+2026-12-06T00:54:53.9071499Z units narrow 0 39366 points 5214 unit_pairs 13590291
+2026-12-06T00:54:53.9467505Z excluded 0 39366 5214 1 1
+2026-12-06T00:55:27.3777887Z units narrow 1 0 points 3403 unit_pairs 5788503
+2026-12-06T00:55:27.3875991Z excluded 1 38 3403 1 1
+2026-12-06T00:55:27.3995197Z excluded 1 68 3403 1 1
+2026-12-06T00:55:27.4085570Z excluded 1 102 3403 1 1
+2026-12-06T00:55:27.4213780Z excluded 1 182 3403 1 1
+2026-12-06T00:55:27.4420699Z excluded 1 208 3403 1 1
+2026-12-06T00:55:27.4668438Z excluded 1 260 3403 1 1
+2026-12-06T00:55:27.4920567Z excluded 1 308 3403 1 1
+2026-12-06T00:55:27.5146438Z excluded 1 312 3403 1 1
+2026-12-06T00:55:27.5382081Z excluded 1 352 3403 1 1
+2026-12-06T00:55:27.5674773Z excluded 1 390 3403 1 1
+2026-12-06T00:55:27.6104194Z excluded 1 440 3403 4 3
+2026-12-06T00:55:27.6392107Z excluded 1 462 3403 1 1
+2026-12-06T00:55:27.6598988Z excluded 1 468 3403 1 1
+2026-12-06T00:55:27.6947869Z excluded 1 528 3403 1 1
+2026-12-06T00:55:27.7236322Z excluded 1 550 3403 1 1
+2026-12-06T00:55:27.7713959Z excluded 1 660 3403 4 3
+2026-12-06T00:55:27.7905001Z excluded 1 686 3403 1 1
+2026-12-06T00:55:27.8101556Z excluded 1 702 3403 1 1
+2026-12-06T00:55:27.8394794Z excluded 1 784 3403 1 1
+2026-12-06T00:55:27.8788602Z excluded 1 792 3403 1 1
+2026-12-06T00:55:27.9150949Z excluded 1 896 3403 1 1
+2026-12-06T00:55:27.9646841Z excluded 1 980 3403 4 3
+2026-12-06T00:55:28.0066909Z excluded 1 990 3403 1 1
+2026-12-06T00:55:28.0319814Z excluded 1 1024 3403 1 1
+2026-12-06T00:55:28.0783821Z excluded 1 1176 3403 4 3
+2026-12-06T00:55:28.1114323Z excluded 1 1188 3403 1 1
+2026-12-06T00:55:28.1550357Z excluded 1 1280 3403 4 3
+2026-12-06T00:55:28.2005574Z excluded 1 1344 3403 4 3
+2026-12-06T00:55:28.2441075Z excluded 1 1470 3403 1 1
+2026-12-06T00:55:28.2794217Z excluded 1 1536 3403 1 1
+2026-12-06T00:55:28.3372026Z excluded 1 1600 3403 4 3
+2026-12-06T00:55:28.3823852Z excluded 1 1750 3403 1 1
+2026-12-06T00:55:28.4336321Z excluded 1 1764 3403 1 1
+2026-12-06T00:55:28.4616317Z excluded 1 1782 3403 1 1
+2026-12-06T00:55:28.5199842Z excluded 1 2000 3403 5 3
+2026-12-06T00:55:28.6104084Z excluded 1 2016 3403 22 18
+2026-12-06T00:55:28.6564034Z excluded 1 2304 3403 1 1
+2026-12-06T00:55:28.6870002Z excluded 1 2500 3403 1 1
+2026-12-06T00:55:28.7402445Z excluded 1 2646 3403 1 1
+2026-12-06T00:55:28.8640783Z excluded 1 3024 3403 28 23
+2026-12-06T00:55:28.9672861Z excluded 1 3150 3403 6 5
+2026-12-06T00:55:29.0307437Z excluded 1 3456 3403 4 3
+2026-12-06T00:55:29.0668678Z excluded 1 3750 3403 1 1
+2026-12-06T00:55:29.1250791Z excluded 1 5184 3403 4 3
+2026-12-06T00:55:29.2022941Z excluded 1 6750 3403 6 5
+2026-12-06T00:55:29.2664279Z excluded 1 6804 3403 4 3
+2026-12-06T00:55:29.3132160Z excluded 1 10206 3403 1 1
+2026-12-06T00:55:34.7044470Z units narrow 1 1120 points 4196 unit_pairs 8801110
+2026-12-06T00:55:34.8646521Z excluded 1 1120 4196 57 44
+2026-12-06T00:55:42.2313528Z units narrow 1 1400 points 5268 unit_pairs 13873278
+2026-12-06T00:55:42.4073810Z excluded 1 1400 5268 19 15
+2026-12-06T00:55:55.5903983Z units narrow 1 4500 points 5155 unit_pairs 13284435
+2026-12-06T00:55:55.7254296Z excluded 1 4500 5155 18 14
+2026-12-06T00:56:08.7651433Z units narrow 1 4536 points 5282 unit_pairs 13947121
+2026-12-06T00:56:08.9095131Z excluded 1 4536 5282 10 7
+2026-12-06T00:56:24.1053250Z units narrow 1 5670 points 5198 unit_pairs 13507003
+2026-12-06T00:56:24.2396171Z excluded 1 5670 5198 6 5
+2026-12-06T00:56:42.5780800Z units narrow 1 7776 points 5274 unit_pairs 13904901
+2026-12-06T00:56:42.6683510Z excluded 1 7776 5274 4 3
+2026-12-06T00:57:02.6681304Z units narrow 1 11664 points 5288 unit_pairs 13978828
+2026-12-06T00:57:02.7882945Z excluded 1 11664 5288 18 14
+2026-12-06T00:57:22.3470945Z units narrow 1 12150 points 5208 unit_pairs 13559028
+2026-12-06T00:57:22.4497633Z excluded 1 12150 5208 6 5
+2026-12-06T00:57:44.4029680Z units narrow 1 17496 points 5289 unit_pairs 13984116
+2026-12-06T00:57:44.4809551Z excluded 1 17496 5289 4 3
+2026-12-06T00:58:07.0984594Z units narrow 1 21870 points 5207 unit_pairs 13553821
+2026-12-06T00:58:07.1837861Z excluded 1 21870 5207 6 5
+2026-12-06T00:58:31.7382562Z units narrow 1 26244 points 5289 unit_pairs 13984116
+2026-12-06T00:58:31.7906464Z excluded 1 26244 5289 1 1
+2026-12-06T00:58:59.7039694Z units narrow 1 39366 points 5288 unit_pairs 13978828
+2026-12-06T00:58:59.7444170Z excluded 1 39366 5288 1 1
+2026-12-06T00:59:15.0476927Z units wide 0 1920 points 5239 unit_pairs 13720941
+2026-12-06T00:59:15.1889545Z excluded 0 1920 5239 19 15
+2026-12-06T00:59:42.0980452Z units wide 0 2100 points 8328 unit_pairs 34673628
+2026-12-06T00:59:42.3516665Z excluded 0 2100 8328 19 15
+2026-12-06T01:00:13.0349764Z units wide 0 3000 points 8074 unit_pairs 32590701
+2026-12-06T01:00:13.2539830Z excluded 0 3000 8074 19 15
+2026-12-06T01:01:02.9599430Z units wide 0 8100 points 7543 unit_pairs 28444653
+2026-12-06T01:01:03.1774525Z excluded 0 8100 7543 9 7
+2026-12-06T01:01:17.1797806Z units wide 1 1920 points 4990 unit_pairs 12447555
+2026-12-06T01:01:17.3120402Z excluded 1 1920 4990 19 15
+2026-12-06T01:01:42.9567443Z units wide 1 2100 points 8172 unit_pairs 33386706
+2026-12-06T01:01:43.2011353Z excluded 1 2100 8172 19 15
+2026-12-06T01:02:02.8277453Z units wide 1 2400 points 5768 unit_pairs 16632028
+2026-12-06T01:02:03.0908631Z excluded 1 2400 5768 39 31
+2026-12-06T01:02:31.3652683Z units wide 1 3000 points 7845 unit_pairs 30768090
+2026-12-06T01:02:31.5720728Z excluded 1 3000 7845 19 15
+2026-12-06T01:03:18.4042090Z units wide 1 8100 points 7497 unit_pairs 28098756
+2026-12-06T01:03:18.6011535Z excluded 1 8100 7497 4 3
+2026-12-06T01:04:12.6852475Z units wide 1 14580 points 7726 unit_pairs 29841675
+2026-12-06T01:04:12.8917052Z excluded 1 14580 7726 18 14
+2026-12-06T01:04:12.8917525Z complete PARTIAL 128 both 0 1
+2026-12-06T01:04:12.9042006Z + echo checker_exit=0
+2026-12-06T01:04:12.9042423Z checker_exit=0
+2026-12-06T01:04:12.9139139Z Post job cleanup.
+2026-12-06T01:04:12.9774376Z [command]/usr/bin/git version
+2026-12-06T01:04:12.9836702Z git version 2.56.1
+2026-12-06T01:04:12.9861749Z Temporarily overriding HOME='/home/runner/work/_temp/6041ecff-6b8f-4ad5-b9e0-c8fe45846abc' before making global git config changes
+2026-12-06T01:04:12.9862587Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T01:04:12.9865956Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T01:04:12.9896677Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T01:04:12.9921812Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T01:04:13.0080119Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T01:04:13.0104665Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T01:04:13.0255449Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T01:04:13.0278876Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T01:04:13.0536910Z Cleaning up orphan processes
+2026-12-06T01:04:13.0771500Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
