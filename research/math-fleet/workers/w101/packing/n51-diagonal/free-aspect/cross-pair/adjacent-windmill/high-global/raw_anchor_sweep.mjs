@@ -2,8 +2,8 @@
  * Compatible raw inventories are indexed on the low sixteen labels. The
  * mandatory-prefix union is a sound early rejection. Partial search states
  * and all successful disjoint decompositions retain their per-anchor mask. */
-export function rawAnchorSweep(history,extras,anchors,minimum,maximum,indexSeedClosure,anyPrefixPartition,cliqueSquareTails=null) {
- const full=(1n<<BigInt(maximum))-1n,index=indexSeedClosure(history,extras,[]);
+export function rawAnchorSweep(history,extras,anchors,minimum,maximum,indexSeedClosure,anyPrefixPartition,cliqueSquareTails=null,existingIndex=null) {
+ const full=(1n<<BigInt(maximum))-1n,index=existingIndex??indexSeedClosure(history,extras,[]);
  const prefix=Array.from({length:maximum+1},(_,k)=>(1n<<BigInt(k))-1n);
  const stats={anchors:0,missing:0,excluded:0,partial:0,witness:0,inspected:0,survivingPartners:0,nodes:0,comparisons:0};
  const open=[],found=[],missingLabels=new Map(),tails=new Map();
