@@ -17,6 +17,13 @@ function replacementPool(heights, original, bound, modules, companions) {
    const d=field(kernel(Number(pair[0])),kernel(Number(pair[1]))),s=root(n/d);
    if(s*s*d!==n)throw Error('Complementary square class');return d;
  });
+ return classPool(heights,D,bound,modules);
+}
+
+function classPool(heights, D, bound, modules) {
+ const {root, factor}=modules('complete-three-fibers.mjs'), {field}=modules('nine-unrestricted-fibers.mjs');
+ const {congruenceLines}=modules('balanced-pell-orbits.mjs');
+ const kernel=n=>factor(n).reduce((s,[p,e])=>e%2?s*BigInt(p):s,1n);
  const [a,b]=heights.map(BigInt),k=b-a,den=2n*a*b,limit=den*bound+a+b;
  const rad=field(field(kernel(Number(a)),kernel(Number(b))),field(...D)),values=new Set();
  function accept(H){const n=H-a-b;if(n<=0n||n%den)return;const v=n/den;
@@ -143,7 +150,7 @@ function runPoolSearch(sources,extra,modules) {
  const lens=r=>r.pool.reduce((n,v)=>n*v.length,1);
  return {sourceCount:sources.length,pairCount:rows.length,coefficientBound:String(bound),rawOrdered:sum(rows,lens),distinctCoefficientChoices:sum(shards,v=>v.choices),normalizedGroups:normalized.length,normalizedCartesian:sum(normalized,lens),sourceHeights:[...new Set(extra)].length,testedHeightUnion:setups.X.length,rawPairTests:sum(scan,r=>r.pairs),rawSurvivors:sum(scan,r=>r.survivors),rawSquares:sum(scan,r=>r.exact),normalizedPairTests:sum(norm,r=>r.pairs),normalizedSurvivors:sum(norm,r=>r.survivors),normalizedSquares:sum(norm,r=>r.exact),primitive:sum(shards,r=>r.count),counts,positive};
 }
-export {runPoolSearch};
+export {runPoolSearch, replacementPool, classPool, normalizedPools, jointSetup, jointScan, inheritedBucket};
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const modules=name=>({'complete-three-fibers.mjs':three,'nine-unrestricted-fibers.mjs':{field},'balanced-pell-orbits.mjs':{congruenceLines}}[name]);
  const read=async p=>JSON.parse(await readFile(new URL(p,import.meta.url),'utf8'));
