@@ -4,7 +4,6 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path, PurePosixPath
-import shutil
 import subprocess
 import sys
 from zipfile import ZipFile
@@ -16,7 +15,7 @@ population = int(sys.argv[4])
 assert population in (21,22)
 cap = 40-population
 space = f"Erdos142Interval90.Boundary.CrossingSplit.P{population}"
-stock,version,_,_,_ = prepare(build,prior,exe,"MaskedTemplate",space)
+stock,version,_,_,_ = prepare(build,prior,exe,"TemplateCuts",space)
 published = json.loads((HERE.parent/"checker/maximal-masked-partitions-original.json").read_bytes())
 delivery = published["populations"][str(population)]
 assert delivery["exit_status"] == 0 and delivery["compiler"] == version
@@ -59,8 +58,6 @@ def emit(name, deps, body):
     stock.kernel(build,name)
 
 
-shutil.copyfile(HERE/"CrossingSplit.lean",build/"CrossingSplit.lean")
-stock.kernel(build,"CrossingSplit")
 for section in range(8):
     archive = next(v for v in report["artifacts"] if v["name"]==f"pruned-projections-{section}-{producer}")
     packet = subprocess.check_output(["gh","api",f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/artifacts/{archive['id']}/zip"])
@@ -130,11 +127,14 @@ for i,record in enumerate(fixtures):
         f"  exact_left known free origin (by decide : {p} < 22) vote{i:02} (by decide +kernel)"]
 fixture_module=root+"Examples"
 emit(fixture_module,[root],examples)
+from check_template_cuts import emit_trees
+tree_facts, tree_counts = emit_trees(HERE, population, raw, masked, root, emit)
 axioms=stock.audit(build,"Audit"+root,[(root,space+"."+n) for n in ("known","bound")]
-    + [(fixture_module,space+f".case{i:02}") for i in range(len(fixtures))])
+    + [(fixture_module,space+f".case{i:02}") for i in range(len(fixtures))]
+    + [(module,space+"."+decl) for module,decl in tree_facts])
 receipt=dict(worker=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],compiler=version,
     command=sys.argv,population=population,cap=cap,projected=256,masked=current["maximal_masks"],
-    exact_physical_fixtures=len(fixtures),native_outcomes=summary["histogram"],
+    one_pivot_fixtures=len(fixtures),multi_crossing=tree_counts,native_outcomes=summary["histogram"],
     native_full_population_verified_in_kernel=False,axioms=axioms,exit_status=0)
 (build/"crossing-split-receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
 print(json.dumps(receipt),flush=True)
