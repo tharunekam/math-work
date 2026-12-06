@@ -126,7 +126,8 @@ theorem module_is_critical {V W : Type*} [Fintype V] [Fintype W]
   have left:=order_lt_of_avoids H
     (free_of_num_lt H (Nat.lt_succ_self _)) (free_of_num_lt Hᶜ (Nat.lt_succ_self _))
   have upper:=module_order_deficit_le G H touch 0 (by simpa only [Nat.add_zero] using critical) red blue
-  omega
+  change Fintype.card W<SimpleGraph.classicalRamsey (H.cliqueNum+1) (Hᶜ.cliqueNum+1) at left
+  exact Nat.le_antisymm (by simpa only [Nat.add_zero] using upper) (Nat.succ_le_of_lt left)
 
 end Erdos77Modules
 
