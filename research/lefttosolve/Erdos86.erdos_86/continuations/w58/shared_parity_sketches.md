@@ -34,4 +34,57 @@ On these translates the two \(i\)-predictors are functions of the same uniform \
 
 The last step only needs a linear number of distinct high displacements and a vanishing fraction of private spaces with nonzero pairwise intersection on them. When those two properties are supplied directly, the private dimensions can be unbounded. Bounded private dimension supplies them via the two previous arguments.
 
-Run `node shared_parity_sketches.js` and compare stdout with `shared_parity_sketches.json`. The checks cover all pairs of subspaces in \(\mathbb F_2^4\), the simultaneous acceptance bound with two two-dimensional private spaces, and all affine maps \(\mathbb F_2^3\to\mathbb F_2^4\) and candidate image sets. This is a mathematical reduction with finite checks; the unrestricted graph and an unbounded number of arbitrary private probes remain outside its conclusion.
+Run `node shared_parity_sketches.js` and compare stdout with `shared_parity_sketches.json`. The checks cover all pairs of subspaces in \(\mathbb F_2^4\), the simultaneous acceptance bound with two two-dimensional private spaces, and all affine maps \(\mathbb F_2^3\to\mathbb F_2^4\) and candidate image sets. This is a mathematical reduction with finite checks; the sketch bound assumes bounded private dimension. The next result applies to every square-free graph.
+
+## An unconditional obstruction from opposite edge pairs
+
+Let \(n=2^r\) and identify the axes with \(V=\mathbb F_2^r\) by any bijection. Write \(E\) for the even shore of the cube. The map \(\sigma:E\to V\) sums the labels of the nonzero coordinates. It is onto because the sums of two distinct labels give every nonzero element of \(V\). Every fiber is a coset of \(K=\ker\sigma\). Let \(f_i(x)\) indicate the edge in direction \(i\) at the even vertex \(x\), and let \(p\) be the mean over \(i,x\). For \(i\ne j\) put
+\[
+ g_{ij}(x)=f_i(x) f_i(x+e_i+e_j),\qquad
+ A_{ij}(u)=\mathbb E[g_{ij}(x)\mid \sigma(x)=u],\qquad
+ R=\mathbb E_{i\ne j,u} A_{ij}(u)A_{ji}(u).
+\]
+Here \(i,j\) are ordered and distinct, and all finite averages are uniform. The two functions \(g_{ij},g_{ji}\) indicate the two possible fully retained parallel pairs on the same square. Their pointwise product vanishes in every square-free graph.
+
+**Finite lower bound.** Let \(h_i(u)=\mathbb E[f_i\mid\sigma=u]\). For \(0<\theta<1/2\), let \(\delta\) be the density of the table
+\[
+ S_\theta=\{(u,v)\in V^2:h_{u+v}(u)>1/2+\theta\}.
+\]
+For any \(1\le s\le r\), put \(k=2^s\) and let \(\beta_s\) be the maximum density of a subset of \((\mathbb F_2^s)^2\) with no four points \((a,b),(a+d,b),(a,b+d),(a+d,b+d)\) for \(d\ne0\). Then
+\[
+ \delta\ge\frac{p-1/2-\theta}{1/2-\theta},
+ \qquad R\ge\frac{16\theta^2}{k^2(k-1)}
+                 \frac{(\delta-\beta_s)_+}{1-\beta_s}.
+\]
+The first bound follows by bounding the mean on \(S_\theta\) by one and on its complement by \(1/2+\theta\). For the second, take a uniform injective linear map \(L:\mathbb F_2^s\to V\) and independent uniform shifts \(u_0,v_0\). The restriction along \((a,b)\mapsto(u_0+La,v_0+Lb)\) has expected density \(\delta\). With probability at least \((\delta-\beta_s)_+/(1-\beta_s)\) it contains a rectangle of the stated kind. Each such rectangle gives four distinct ordered triples by choosing its starting corner. Each of the \(k^2(k-1)\) triples in the small table maps to a uniform triple \((u,v,d)\) with \(d\ne0\). On a full rectangle in \(S_\theta\), the four entries give both \(h_i(u),h_i(u+d)>1/2+\theta\) and \(h_j(u),h_j(u+d)>1/2+\theta\), for \(i=u+v,\ j=i+d\). Translation by \(e_i+e_j\) exchanges the two fibers, so the union bound gives \(A_{ij}(u),A_{ji}(u)>2\theta\). The map from triples to \((i,j,u)\) is bijective. Multiplying the bounds proves the claim.
+
+In normalized Walsh coordinates on \(E\), orthogonal projection onto the \(\sigma\)-measurable functions retains precisely \(K^\perp\). Parseval and \(g_{ij}g_{ji}=0\) therefore give the exact identity
+\[
+ R=-\mathbb E_{i\ne j}\sum_{\chi\notin K^\perp}
+                       \widehat g_{ij}(\chi)\widehat g_{ji}(\chi).
+\]
+In particular the mean squared variation of the distinction between the two parallel pairs inside the fibers,
+\(\mathbb E_{i\ne j}\sum_{\chi\notin K^\perp}(\widehat g_{ij}(\chi)-\widehat g_{ji}(\chi))^2\),
+is at least \(4R\). This follows term by term from \((a-b)^2+4ab=(a+b)^2\).
+
+The density Hales–Jewett consequence \(\beta_s\to0\) is proved in the companion translation-quotient note. Thus any fixed positive excess \(p-1/2\ge\varepsilon\) forces \(R\ge c(\varepsilon)>0\) for every axis labelling when \(r\) is sufficiently large. In particular Erdős 86 is equivalent to the existence, in a cofinal sequence of power-of-two dimensions, of square-free graphs with densities within \(o(1)\) of the unrestricted optimum and labellings with \(R=o(1)\). For one implication use the bound and monotonicity of the optimal density under coordinate restriction. For the converse use the parity rows \(f_i(x)=\bigoplus_{j\ne i} x_j\), which have density \(1/2\) for \(n\ge2\) and satisfy \(g_{ij}=0\) for every pair. The existence of such near-optimal graphs is the remaining condition.
+
+**Random labellings.** There is a more explicit lower bound for most labellings of a fixed graph. Put \(m_{ij}=\mathbb E_E g_{ij}\) and \(R_0=\mathbb E_{i\ne j}m_{ij}m_{ji}\). If \(p_i=\mathbb E_E f_i\), then \(m_{ij}\ge b_i=(2p_i-1)_+\). Consequently
+\[
+ R_0\ge (\mathbb E_i b_i)^2-\frac{\operatorname{Var}_i b_i}{n-1}
+      \ge (2p-1)_+^2-\frac1{4(n-1)}.
+\]
+For a uniformly random bijective labelling and \(n\ge2\),
+\[
+ \mathbb E_{\mathrm{labelling}}|R-R_0|
+       \le \frac{1}{4}\frac{2(n-1)}{\binom n{n/2}}.
+\]
+Indeed the \(n-1\) nontrivial syndrome characters are balanced coordinate masks. On the even shore a mask and its complement define the same character, giving \(\binom n{n/2}/2\) balanced characters. Permutations of the axes act transitively on them. A particular balanced character enters \(K^\perp\) with probability \(2(n-1)/\binom n{n/2}\), while every other nonconstant character has probability zero. The absolute change from \(m_{ij}m_{ji}\) is at most half the sum of the projected nonconstant Walsh energies of \(g_{ij}\) and \(g_{ji}\). Each indicator has variance at most \(1/4\). Averaging proves the bound. The arbitrary-labelling estimate above also covers the exceptional labellings.
+
+**Dependence on the transverse direction.** Let \(a_{ij}=g_{ij}-\mathbb E[g_{ij}\mid\sigma]\), regarded as a vector in \(L^2(E)\), and \(\bar a_i=\mathbb E_{j\ne i}a_{ij}\). Put \(D=\mathbb E_{i\ne j}\|a_{ij}-\bar a_i\|^2\). Then
+\[
+ D\ge\left(R-\frac1{4(n-1)}\right)_+^2 .
+\]
+Indeed \(e=\mathbb E\|a_{ij}\|^2\le1/4\), \(\mathbb E\|\bar a_i\|^2\le e\), and the sum-of-vectors identity gives \(\mathbb E_{i\ne j}\langle\bar a_i,\bar a_j\rangle\ge-e/(n-1)\). The difference between this last inner product average and \(\mathbb E\langle a_{ij},a_{ji}\rangle=-R\) has magnitude at most \(2\sqrt{eD}\) by inserting \(\bar a_i,\bar a_j\) one at a time and applying Cauchy–Schwarz. It follows that for any fixed excess and every labelling, a common profile depending on \(i\) alone has a positive mean-square error in predicting the residual \(a_{ij}\). For comparison, dropping the projection gives the explicit upper bound \(D\le\mathbb E_{i,x} f_i(x)h_i'(x)(1-h_i'(x))\), where \(h_i'(x)=\mathbb E_{j\ne i}f_i(x+e_i+e_j)\). This is the variance of a binary random variable conditional on \(i,x\).
+
+The replay checks the covariance, difference-energy, partner-variation and random-labelling bounds on 18 graphs of dimension eight. It enumerates all 40,320 labellings per graph, groups equal annihilators, and verifies 30,240 ordered-pair identities. There are 3,032 high rectangles at threshold \(9/16\) among the tested ordered triples.
