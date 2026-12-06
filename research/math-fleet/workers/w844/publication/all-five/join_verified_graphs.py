@@ -8,6 +8,7 @@ import subprocess
 
 parser = argparse.ArgumentParser()
 parser.add_argument("formal", type=Path)
+parser.add_argument("public_fork", type=Path)
 parser.add_argument("first_four", type=Path)
 parser.add_argument("fifth", type=Path)
 parser.add_argument("results", type=Path)
@@ -51,13 +52,31 @@ if subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=formal, text=True).
 compiler = subprocess.check_output(["lake","env","lean","--version"],cwd=formal,text=True).strip()
 if "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" not in compiler: raise ValueError("Final compiler mismatch")
 
+fork = args.public_fork.resolve()
+if subprocess.check_output(["git","rev-parse","HEAD"],cwd=fork,text=True).strip() != "f23406421331edab8d05630a459c149eb145769e":
+    raise ValueError("The canonical 20-file public staging tree changed")
+
+def checked_wrapper(row, module):
+    raw=(fork/row["target"]).read_bytes()
+    sha=hashlib.sha256(raw).hexdigest()
+    blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+    if sha != row["sha256"] or blob != row["blob"] or len(raw) != row["bytes"]:
+        raise ValueError("Public source binding mismatch for "+row["target"])
+    lines=raw.decode("utf-8").splitlines(keepends=True)
+    boundary=max(i for i,l in enumerate(lines) if l.startswith("import "))+1
+    body="".join(lines[boundary:])
+    if body.count("theorem OMA.solution :") != 1 or "_root_." in body:
+        raise ValueError("Unexpected source namespace in "+row["target"])
+    wrapped="".join(lines[:boundary])+"\nnamespace "+module+"\n"+body.replace("theorem OMA.solution :","theorem result :",1)+"\nend "+module+"\n"
+    return hashlib.sha256(wrapped.encode()).hexdigest()
+
 prefix_inputs=json.loads((here/"sources.json").read_bytes())
-small={row["name"]: None for row in prefix_inputs}
+small={row["name"]: checked_wrapper(row,row["name"]) for row in prefix_inputs}
 small.update({"W844FourthArithmetic":digest(here/"FourthArithmetic.lean"),
               "W844FourthClosed":digest(here/"FourthClosed.lean"), "W844AllPrefix":digest(here/"AllPrefix.lean")})
 restore(args.first_four/"prefix/modules.json", args.first_four/"prefix-objects", small)
 fifth_dir=here.parent/"e4-closure"
-large={"W844Input"+row["name"]:None for row in json.loads((fifth_dir/"sources.json").read_bytes())}
+large={"W844Input"+row["name"]:checked_wrapper(row,"W844Input"+row["name"]) for row in json.loads((fifth_dir/"sources.json").read_bytes())}
 large.update({"W844FifthArithmetic":digest(fifth_dir/"Arithmetic.lean"),
               "W844FifthBinding":digest(fifth_dir/"Binding.lean"),"W844FifthClosed":digest(fifth_dir/"ClosedCount.lean")})
 restore(args.fifth/"fifth/modules.json", args.fifth/"fifth-objects", large)
