@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib
 p=Path(__file__).resolve().parent
-source=p.parent/'w101-contact/first-distinct-518.json';g=json.loads(source.read_bytes());tiles=sorted(g['tiles']);side=g['side']
+source=p/'first-distinct-518.json';g=json.loads(source.read_bytes());tiles=sorted(g['tiles']);side=g['side']
 assert side==518 and len(tiles)==19
 cells=bytearray(side*side)
 for k,x,y,w,h in tiles:
