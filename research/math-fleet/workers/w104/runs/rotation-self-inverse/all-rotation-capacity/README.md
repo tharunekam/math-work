@@ -1,0 +1,21 @@
+# All-rotation order-sensitive capacity obstruction
+
+Continuation of W104/W23's fixed/reciprocal subgroup and Frobenius orbit-capacity arguments; ordinary auxiliary theorem, no registered slot or literature-priority claim.
+
+Let F=GF(2^n), M=2^n−1, d a unit modulo M, and for 0≤j<n write a_j=gcd(d−2^j,M), b_j=gcd(d+2^j,M). Their gcd is one, since it divides the power of two 2^(j+1) and M is odd. The direction-one unordered pair associated to t∈F* without 1 is {1/(1+t), t/(1+t)}. Its output y=(1+t^d)/(1+t)^d is nonzero; the pair depends exactly on t modulo inversion. The one extra pair {0,1} has output 1.
+
+If t has multiplicative order e>1 dividing a_j, its d-power equals its 2^j-power, so y=(1+t)^(2^j−d), whence y^(M/a_j)=1. If e divides b_j, then t^d=t^(−2^j) and y=t^(−2^j)(1+t)^(2^j−d). Both factors have order dividing M/a_j because b_j divides M/a_j. Therefore the actual output order f divides
+
+    L_e = gcd(M, { M/a_j : e | a_j or e | b_j }).
+
+An empty collection imposes no additional condition. The bound is simultaneous for every rotation, not merely a separate fixed/reciprocal test for one rotation.
+
+Let P_e=min{k>0 : 2^k≡±1 mod e}; this is the exact squaring orbit length of the unordered pair. Let Q_f=ord_f(2), with Q_1=1, the exact squaring period of the output. Both divide n. Equivariance gives Q_f | P_e and each source orbit contributes P_e/Q_f distinct unordered pairs to each target point. Consequently uniformity at most four implies P_e=Q_f or P_e=2Q_f. Also f | gcd(L_e,2^P_e−1).
+
+**Necessary simultaneous transportation test.** For each divisor e>1 of M there are φ(e)/2 source pairs; add the special pair with period one and allowed target order one. Group sources by (P_e,gcd(L_e,2^P_e−1)). Targets of order f|M have capacity 2φ(f). Connect a source group (p,L) to target order f exactly when f|L and p∈{Q_f,2Q_f}. If a max flow cannot transport all (M+1)/2 source pairs, at least six original inputs have an equal derivative. Proof: the actual map would induce an integral flow by counting its pairs on each edge, and a fibre of at most two pairs bounds each target capacity. All orders, periods and capacities are exact integer functions; this proof applies to arbitrary unit d.
+
+For odd n, p=2Q_f is impossible; the network decomposes by common period p. Divide all capacities in its component by p. Each source mass and target capacity is divisible by p because the points partition into p-cycles. A full flow in point units exists iff one exists in orbit units (scale capacities, use integral max flow). At the orbit level each target can hold two source orbits of the same length. By assigning these orbits and choosing an equivariant phase, one obtains an abstract equivariant map satisfying the order restrictions. Thus the test is necessary and sufficient for this abstract order-constrained model when n is odd. For even n the point-flow relaxation is only necessary; splitting a double-length orbit among multiple target orbits is not licensed. Neither abstract condition is sufficient for the actual derivative map.
+
+Exact integer audit: every 48,793 Frobenius rotation orbit of unit exponents for n=2..19, of which 7,073 are rejected by the prior all-rotation subfield mass or individual orbit capacity test. The new network was tested on the remaining 41,720 orbits and gave no additional rejection. The 44 open patterns in the archived odd 97..127 checkpoint also pass (one is already resolved in the later live state). No large-degree exclusion is claimed.
+
+Independent finite-field direction-one replay over complete primitive-element cycles for n=2..10: 1,368 unit exponents, 442,596 non-special unordered pairs. Every actual output order divides the simultaneous bound; every output period divides its source period. All 416 exponents with uniformity at most four pass the network test. The audit checks actual outputs, not just the gcd profiles. This is a negative-result screen: do not spend scarce kernel resources on a full formalization ahead of the existing degree26 final join unless later evidence shows useful new exclusions. The ordinary proof and exact arithmetic are preserved for follow-up. No universal H4, new complete dimension, signed filing or canonical landing is claimed.
