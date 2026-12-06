@@ -105,7 +105,7 @@ function trial(d,H,small){
 }
 
 
-export {smallPrimes, maximalConductors, directCases, allParts, trial};
+export {smallPrimes, maximalConductors, directCases, allParts, trial, fibonacciOrderGCD, gcd};
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const directory=path.dirname(fileURLToPath(import.meta.url));
