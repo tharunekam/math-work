@@ -66,8 +66,17 @@ def acquire(ledger):
     return 0
 
 
-def check():
-    acquired = json.loads((RESULT / "takeover-modules.json").read_text())["modules"]
+def check(selected=None):
+    if selected:
+        unknown = set(selected) - set(ORDER)
+        if unknown:
+            raise ValueError(f"Unknown modules: {sorted(unknown)}")
+        acquired = [module for module in ORDER if module in selected]
+        for module in acquired:
+            if not set(NEEDS.get(module, [])) <= set(acquired):
+                raise ValueError("Missing requested dependency for " + module)
+    else:
+        acquired = json.loads((RESULT / "takeover-modules.json").read_text())["modules"]
     statuses = {}
     for name in acquired:
         blocked = [d for d in NEEDS.get(name, []) if statuses.get(d) != 0]
@@ -84,4 +93,4 @@ def check():
 
 if __name__ == "__main__":
     mode = sys.argv[1]
-    sys.exit(check() if mode == "check" else acquire(mode == "ledger"))
+    sys.exit(check(sys.argv[2:]) if mode == "check" else acquire(mode == "ledger"))
