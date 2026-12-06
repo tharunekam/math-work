@@ -1,4 +1,4 @@
-import FrontNineTwentyFive
+import Catalogue26
 
 /-! The two boundary progressions choose opposite parities when neither half can hit both. -/
 namespace Green17Projected.Registry
