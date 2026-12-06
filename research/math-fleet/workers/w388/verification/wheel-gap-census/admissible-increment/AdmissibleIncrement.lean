@@ -58,6 +58,7 @@ theorem at_most_residual {a : ℕ → ℕ} {x N m : ℕ} (old : m + 1 ≤ x) :
   classical
   let L := minDiameter (m+1)
   by_contra! many
+  change m < (residual a x N L).card at many
   obtain ⟨S, hs, card⟩ := Finset.exists_subset_card_eq (show m+1 ≤ (residual a x N L).card by omega)
   have size : S.card ≤ x := by omega
   have admiss := admissible_of_residual hs size

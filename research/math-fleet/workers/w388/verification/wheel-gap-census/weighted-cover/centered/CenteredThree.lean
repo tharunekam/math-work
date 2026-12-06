@@ -130,7 +130,7 @@ theorem two_fresh_necessary_three {y L x : ℕ} (hy : 3 ≤ y) (yl : y ≤ L) (s
       (by have := Nat.le_of_dvd (by decide : 0<2) e; omega)
     apply pos_inj hy yl hs ht
     by_cases side : f s ≤ L
-    · have h₃ : pos L s ≡ pos L t [MOD 3] := by simpa only [if_pos side] using same_tag
+    · have h₃ : pos L s ≡ pos L t [MOD 3] := by simpa only [Nat.ModEq, if_pos side] using same_tag
       have cop3 : (f s).Coprime 3 := prime.coprime_iff_not_dvd.mpr fun e =>
         (by have := Nat.le_of_dvd (by decide : 0<3) e; omega)
       have h₆ := combine (by decide : Nat.Coprime 2 3) h₂ h₃
@@ -147,6 +147,7 @@ theorem two_fresh_necessary_three {y L x : ℕ} (hy : 3 ≤ y) (yl : y ≤ L) (s
     omega
   simp only [marked,ds,Finset.card_product,Finset.card_univ,Fintype.card_bool,
     Finset.card_insert_of_notMem n1] at count
+  simp only [small,large] at count
   simp only [small,large,Finset.card_product,lab,Finset.card_singleton,Nat.mul_one] at su
   obtain ⟨q,hq,r,hr,ne⟩ := Finset.one_lt_card.mp (by omega : 1 < (primesBetween L x).card)
   obtain ⟨lq,qx,pq⟩ := mem_between.mp hq
