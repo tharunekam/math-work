@@ -1,0 +1,5 @@
+# Independent replay of the continuous selection result
+
+A second reviewer reconstructed the eight blow-up projections by equality of their full adjacency rows. On the initial pentagon the return map is the vertex cycle (4 6 8 7 5), which fixes no oriented edge. The interiors of the eight weight segments have different supports, four of size six and four of size seven, whereas every polygon vertex has support five. This independently verifies simplicity.
+
+On dividing capacities by six a half has mass five. Among the 900 polarized costs the numbers of ordered pairs at costs 4 through 16 are 10, 20, 40, 60, 140, 100, 160, 100, 140, 60, 40, 20, 10 respectively. The ten cost-4 pairs are the optimal diagonals. The cost-5 edges on the ten optimal vectors form a cycle of length ten. The independent proof review also confirmed intrinsicness and local constancy of the dominant state below energy 162 on scale 60, and the continuous proportional lifts of paths realizing the upper bound. This supports the geometric minimax statement in CONTINUOUS-SELECTION.md; the original pointwise problem is a separate question.
