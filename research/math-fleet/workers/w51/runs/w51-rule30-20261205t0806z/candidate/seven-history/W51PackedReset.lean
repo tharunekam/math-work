@@ -25,8 +25,8 @@ def plane (pattern block : Nat) : Nat → Nat → Nat
 theorem seed_value (pattern block index bit : Nat) (low : pattern<128)
     (inside : index<32768) : (seed pattern block bit).testBit index=
       (word pattern block index).testBit bit := by
-  have prefix : pattern+128*index<2^22 := by omega
-  have splitHigh := Nat.testBit_two_pow_mul_add block prefix bit
+  have lowPartBound : pattern+128*index<2^22 := by omega
+  have splitHigh := Nat.testBit_two_pow_mul_add block lowPartBound bit
   have splitLow := Nat.testBit_two_pow_mul_add index (show pattern<2^7 by exact low) bit
   have rearrange : word pattern block index=2^22*block+(pattern+128*index) := by
     unfold word
