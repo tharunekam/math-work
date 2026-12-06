@@ -1,6 +1,7 @@
 /** Propagate any crossing whose right-hand positions occur in every word
  * of the physical class. Each remaining crossing still acts on its exact columns. */
 import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
 import {readFileSync} from 'node:fs';
 import {physicalWords} from '../census/physical_words.mjs';
 import {exactCap23} from './raw_split.mjs';
@@ -54,6 +55,9 @@ function anchoredSearch(words,demand,small,long,rank,twentyOnly=false){
  return {words:words.length,demand,fixed,fixed_rows:seeded,root_units:constant,initial_banned:Number(initial),remaining_column_rows:cuts.reduce((a,x)=>a+x.length,0),...stats,extra_tiling_masks:checked.size};
 }
 
+export {anchoredSearch};
+
+if(process.argv[1]===fileURLToPath(import.meta.url)){
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8');
 const summary=JSON.parse(read('matrix/fixed-right-classes.json'));
 const ranks=JSON.parse(read('../census/maxima-through-45.json')).caps;
@@ -72,4 +76,5 @@ for(const entry of source){
     assert.deepEqual(onlyTwenty,JSON.parse(read('matrix/fixed-right-class1461-twenty.json')));
   }
   console.log(JSON.stringify(result));
+}
 }
