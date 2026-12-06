@@ -274,11 +274,11 @@ function verifyPhases() {
  return{examples,entries,derivativeEntries};
 }
 
-function report() {
+function report(fourTimes=false) {
  const direct=verifyPhases(), candidates=scan(), cases=[];
  let totalSystems=0, maximumInput=0, maximumPrecision=0, phaseCount=0;
  for (const speeds of candidates) {
-   const degree=Math.max(48,4*speeds[2]);
+   const degree=fourTimes?4*speeds[2]:Math.max(48,4*speeds[2]);
    const result=testPhases(speeds,degree,10000);
    if(!result.closed)throw Error("unfinished triple "+speeds);
    const details=[];
@@ -297,4 +297,4 @@ function report() {
  return {direct,primitiveTriples:cases.length,phaseCount,totalSystems,maximumInput,maximumPrecision,
    columns:["phaseNumerator","phaseDenominator","closingPrecision","systemsTested","largestFrontier"],cases};
 }
-console.log(JSON.stringify(report()));
+console.log(JSON.stringify(report(process.argv.includes("--four-times"))));
