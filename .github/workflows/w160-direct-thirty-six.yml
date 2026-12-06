@@ -1,0 +1,105 @@
+{
+  "name": "Check thirty-six direct W160 real simplex theorems",
+  "on": {
+    "push": {
+      "branches": [
+        "verification/w160-thirty-six-direct-roots"
+      ],
+      "paths": [
+        ".github/workflows/w160-direct-thirty-six.yml",
+        "research/math-fleet/workers/w160/verification/direct-thirty-six/**"
+      ]
+    }
+  },
+  "permissions": {
+    "actions": "read",
+    "contents": "read"
+  },
+  "jobs": {
+    "native": {
+      "name": "Native direct simplex group ${{ matrix.group }}",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 350,
+      "strategy": {
+        "fail-fast": false,
+        "max-parallel": 2,
+        "matrix": {
+          "group": [
+            0,
+            1
+          ]
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/direct-thirty-six"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "33334d0964312d7150f69a3bd18124ceb5e2d5ef",
+            "path": "evidence",
+            "persist-credentials": false,
+            "sparse-checkout": "research/math-fleet/workers/w160/vega16"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "path": "runtime",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "name": "Check driver syntax and exact shared kernel descriptor",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 -m py_compile control/research/math-fleet/workers/w160/verification/direct-thirty-six/check.py\npython3 - <<'PY'\nimport json\nimport os\nimport subprocess\nfrom pathlib import Path\np = json.loads(Path(\"control/research/math-fleet/workers/w160/verification/direct-thirty-six/bindings.json\").read_text())\nexpected = p[\"runtime_artifact\"]\nraw = subprocess.check_output([\"gh\", \"api\", \"repos/\"+os.environ[\"GITHUB_REPOSITORY\"]+\"/actions/runs/\"+str(expected[\"run_id\"])+\"/artifacts\"])\nrows = [x for x in json.loads(raw)[\"artifacts\"] if x[\"id\"] == expected[\"id\"]]\nif len(rows) != 1:\n    raise ValueError(\"pinned shared native artifact is unavailable\")\nr = rows[0]\nassert not r[\"expired\"] and r[\"name\"] == expected[\"name\"]\nassert r[\"size_in_bytes\"] == expected[\"bytes\"] and r[\"digest\"] == \"sha256:\"+expected[\"sha256\"]\nprint(\"Matched immutable shared native artifact\",r[\"id\"],r[\"digest\"])\nPY"
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "uses": "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "with": {
+            "name": "w113-kernel-shared",
+            "path": "common",
+            "run-id": 47496871673,
+            "github-token": "${{ github.token }}"
+          }
+        },
+        {
+          "name": "Restore the checked native runtime",
+          "run": "tar --zstd -xf common/kernel-shared.tar.zst"
+        },
+        {
+          "name": "Regenerate exact sources, compile serially, and fresh-import the actual root theorems",
+          "run": "python3 control/research/math-fleet/workers/w160/verification/direct-thirty-six/check.py ${{ matrix.group }}"
+        },
+        {
+          "name": "Preserve all original Lean compiler and audit output",
+          "if": "always()",
+          "run": "python3 - <<'PY'\nimport hashlib\nfrom pathlib import Path\nroot = Path(\"result\")\nroot.mkdir(exist_ok=True)\nfor path in sorted(root.rglob(\"*\")):\n    if not path.is_file():\n        continue\n    if path.suffix == \".log\" or path.name in {\"check.json\", \"verification.json\", \"emission.json\"}:\n        data = path.read_bytes()\n        print(\"BEGIN NATIVE FILE\",path.relative_to(root),len(data),hashlib.sha256(data).hexdigest(),flush=True)\n        print(data.decode(\"utf-8\",errors=\"replace\"),end=\"\",flush=True)\n        print(\"\\nEND NATIVE FILE\",path.relative_to(root),flush=True)\nmanifest = []\nfor path in sorted(root.rglob(\"*\")):\n    if path.is_file() and path.name != \"SHA256SUMS\":\n        manifest.append(hashlib.sha256(path.read_bytes()).hexdigest()+\"  \"+str(path.relative_to(root)))\n(root / \"SHA256SUMS\").write_text(\"\\n\".join(manifest)+\"\\n\")\nPY"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "w160-direct-36-${{ matrix.group }}-${{ github.sha }}-${{ github.run_attempt }}",
+            "path": "result",
+            "if-no-files-found": "error"
+          }
+        }
+      ]
+    }
+  }
+}
