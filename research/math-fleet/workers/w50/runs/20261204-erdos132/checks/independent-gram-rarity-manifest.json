@@ -1,0 +1,144 @@
+{
+  "problem": "erdos-132",
+  "target": "Erdos132.IndependentGramRarity.rank_three",
+  "statement": "Every plane distance in an integer chart with three rationally independent real Gram coefficients occurs in at most n−1 unordered pairs. All realized distances are rare and at least n−1 are realized.",
+  "scope": "Finite Euclidean configurations admitting the rank-three Gram chart in the theorem.",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "canonical": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "59d40954bce334e5dab6607ac79ec70648461fb2",
+    "path": "statements/erdos-132.lean",
+    "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+    "local_path": "OMAStatements/S_erdos_132.lean"
+  },
+  "modules": [
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/LatticeDirections.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "e0a30627fdbaf4b42d3bb11ce951e6c00efaa57f",
+      "module": "LatticeDirections",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FoldedVector.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "bd17dd3d81dc891e10d63cde724f7a23167101c6",
+      "module": "FoldedVector",
+      "internal_prerequisites": [
+        "LatticeDirections"
+      ]
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DirectionIncidence.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "46ad9aeb98d16d8cbfdb22505d31e888d22f8aee",
+      "module": "DirectionIncidence",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DirectionCardinality.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "c3ee42932ded3eaac07486999516dc1f94504757",
+      "module": "DirectionCardinality",
+      "internal_prerequisites": [
+        "DirectionIncidence"
+      ]
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/LatticeDirectionCardinality.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "f135eff3d61a143a29fe5ba55697aed16dfedce4",
+      "module": "LatticeDirectionCardinality",
+      "internal_prerequisites": [
+        "LatticeDirections",
+        "DirectionCardinality"
+      ]
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "module": "CollinearRare",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/GaussianDyadic.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "508965ec7c5bc2317f85734f11ac69c5ebfbe80c",
+      "module": "GaussianDyadic",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IrrationalAspect.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "3cf7062194caaf9f4fc46081e9497383c3ac22a4",
+      "module": "IrrationalAspect",
+      "internal_prerequisites": [
+        "GaussianDyadic"
+      ]
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/AffineGramTransfer.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "a0356c171937ddf447d0d2d8b409cefdd83eb6e2",
+      "module": "AffineGramTransfer",
+      "internal_prerequisites": [
+        "IrrationalAspect"
+      ]
+    },
+    {
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectionSweepCoordinates.lean",
+      "commit": "fca8e70d711f2a18e809f888283571d2f01ccd5f",
+      "blob": "a5370a023571b51a96b8689913af15c02c7c625a",
+      "module": "ProjectionSweepCoordinates",
+      "internal_prerequisites": [
+        "LatticeDirectionCardinality"
+      ]
+    },
+    {
+      "module": "ProjectedGapBound",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ProjectedGapBound.lean",
+      "checkout": "evidence",
+      "commit": "25893a82fa276d4ac8407e3331f3430bc82733cf",
+      "blob": "797238cc7f4eab24b88eb8975d8bbe287587146d",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "ProjectedGapRarity",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ProjectedGapRarity.lean",
+      "checkout": "evidence",
+      "commit": "940392d4205ab26e2593734780bfe750a911e2f3",
+      "blob": "bca768c9f8a8cbbb0c499aae9d08884fd24b2e04",
+      "internal_prerequisites": [
+        "ProjectedGapBound",
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "IndependentGramRarity",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IndependentGramRarity.lean",
+      "checkout": "evidence",
+      "commit": "940392d4205ab26e2593734780bfe750a911e2f3",
+      "blob": "e40fd64e2f27e76517725113039cb916013af696",
+      "internal_prerequisites": [
+        "ProjectedGapRarity",
+        "ProjectionSweepCoordinates",
+        "AffineGramTransfer",
+        "FoldedVector"
+      ]
+    }
+  ],
+  "status": "Awaiting direct native kernel verdict."
+}
