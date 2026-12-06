@@ -1,0 +1,282 @@
+﻿2026-12-06T02:17:41.0356420Z Current runner version: '2.338.2'
+2026-12-06T02:17:41.0438038Z ##[group]Runner Image Provisioner
+2026-12-06T02:17:41.0438962Z Hosted Compute Agent
+2026-12-06T02:17:41.0439567Z Version: 20261111.635
+2026-12-06T02:17:41.0440198Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T02:17:41.0445144Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T02:17:41.0446563Z Worker ID: {54fe9ffd-6394-4cfe-8b96-78651bf6ce1d}
+2026-12-06T02:17:41.0447337Z Region: westus3
+2026-12-06T02:17:41.0447880Z Cloud: Azure
+2026-12-06T02:17:41.0448393Z ##[endgroup]
+2026-12-06T02:17:41.0450013Z ##[group]VM Image
+2026-12-06T02:17:41.0450949Z - OS: Linux (x64)
+2026-12-06T02:17:41.0451522Z - Source: Docker
+2026-12-06T02:17:41.0452259Z - Name: ubuntu:24.04
+2026-12-06T02:17:41.0452832Z - Version: 20261129.67.1
+2026-12-06T02:17:41.0454712Z ##[endgroup]
+2026-12-06T02:17:41.0455847Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T02:17:41.0676746Z Contents: read
+2026-12-06T02:17:41.0677435Z Metadata: read
+2026-12-06T02:17:41.0678250Z ##[endgroup]
+2026-12-06T02:17:41.0681271Z Secret source: Actions
+2026-12-06T02:17:41.0682331Z Cache mode: write
+2026-12-06T02:17:41.0683221Z Prepare workflow directory
+2026-12-06T02:17:41.3002552Z Prepare all required actions
+2026-12-06T02:17:41.3229423Z Getting action download info
+2026-12-06T02:17:41.9123569Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T02:17:42.4674751Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-06T02:17:42.6766199Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-06T02:17:43.4028674Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T02:17:44.3788773Z Complete job name: certificates (1)
+2026-12-06T02:17:44.6071806Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T02:17:44.6073054Z with:
+2026-12-06T02:17:44.6073627Z   sparse-checkout: research/math-fleet/workers/w382/affine
+2026-12-06T02:17:44.6076037Z   repository: tharunekam/math-work
+2026-12-06T02:17:44.6094477Z   token: ***
+2026-12-06T02:17:44.6095053Z   ssh-strict: true
+2026-12-06T02:17:44.6099406Z   ssh-user: git
+2026-12-06T02:17:44.6099919Z   persist-credentials: true
+2026-12-06T02:17:44.6100428Z   clean: true
+2026-12-06T02:17:44.6101243Z   sparse-checkout-cone-mode: true
+2026-12-06T02:17:44.6101791Z   fetch-depth: 1
+2026-12-06T02:17:44.6102234Z   fetch-tags: false
+2026-12-06T02:17:44.6102681Z   show-progress: true
+2026-12-06T02:17:44.6103135Z   lfs: false
+2026-12-06T02:17:44.6104148Z   submodules: false
+2026-12-06T02:17:44.6104646Z   set-safe-directory: true
+2026-12-06T02:17:44.6105164Z   allow-unsafe-pr-checkout: false
+2026-12-06T02:17:44.6107043Z env:
+2026-12-06T02:17:44.6107631Z   WORKER: research/math-fleet/workers/w382
+2026-12-06T02:17:44.6108236Z   OPENBLAS_NUM_THREADS: 1
+2026-12-06T02:17:44.6108720Z   OMP_NUM_THREADS: 1
+2026-12-06T02:17:44.6109174Z ##[endgroup]
+2026-12-06T02:17:46.3872661Z Syncing repository: tharunekam/math-work
+2026-12-06T02:17:46.3994915Z ##[group]Getting Git version info
+2026-12-06T02:17:46.3995835Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-06T02:17:46.3996909Z [command]/usr/bin/git version
+2026-12-06T02:17:46.4003890Z git version 2.56.1
+2026-12-06T02:17:46.4010450Z ##[endgroup]
+2026-12-06T02:17:46.4040802Z Temporarily overriding HOME='/home/runner/work/_temp/8af9bc2c-9292-4d3d-b5de-9b893c0e6f4c' before making global git config changes
+2026-12-06T02:17:46.4042214Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:17:46.4044848Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T02:17:46.4053174Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-06T02:17:46.4058811Z ##[group]Initializing the repository
+2026-12-06T02:17:46.4069985Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-06T02:17:46.4074973Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-06T02:17:46.4087817Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-06T02:17:46.4089584Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-06T02:17:46.4090359Z hint: call:
+2026-12-06T02:17:46.4091090Z hint:
+2026-12-06T02:17:46.4091633Z hint: 	git config --global init.defaultBranch <name>
+2026-12-06T02:17:46.4113065Z hint:
+2026-12-06T02:17:46.4117781Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-06T02:17:46.4118861Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-06T02:17:46.4119626Z hint:
+2026-12-06T02:17:46.4120051Z hint: 	git branch -m <name>
+2026-12-06T02:17:46.4120837Z hint:
+2026-12-06T02:17:46.4121627Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-06T02:17:46.4123859Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-06T02:17:46.4127222Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-06T02:17:46.4143153Z ##[endgroup]
+2026-12-06T02:17:46.4144912Z ##[group]Disabling automatic garbage collection
+2026-12-06T02:17:46.4145678Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-06T02:17:46.4147922Z ##[endgroup]
+2026-12-06T02:17:46.4152133Z ##[group]Setting up auth
+2026-12-06T02:17:46.4153279Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:17:46.4157359Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:17:46.4164646Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:17:46.4173754Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:17:46.4188594Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:17:46.4194968Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:17:46.4198166Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-06T02:17:46.4199910Z ##[endgroup]
+2026-12-06T02:17:46.4200911Z ##[group]Fetching the repository
+2026-12-06T02:17:46.4203570Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +847bc29969b87a7da8c236b1f480fda0324b60d5:refs/remotes/origin/research/math-fleet/w382
+2026-12-06T02:17:47.8864710Z From https://github.com/tharunekam/math-work
+2026-12-06T02:17:47.8867525Z  * [new ref]         847bc29969b87a7da8c236b1f480fda0324b60d5 -> origin/research/math-fleet/w382
+2026-12-06T02:17:47.8871815Z ##[endgroup]
+2026-12-06T02:17:47.8872661Z ##[group]Determining the checkout info
+2026-12-06T02:17:47.8873562Z ##[endgroup]
+2026-12-06T02:17:47.8874316Z ##[group]Setting up sparse checkout
+2026-12-06T02:17:47.8875168Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w382/affine
+2026-12-06T02:17:47.8877247Z ##[endgroup]
+2026-12-06T02:17:47.8877926Z ##[group]Checking out the ref
+2026-12-06T02:17:47.8878928Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w382 refs/remotes/origin/research/math-fleet/w382
+2026-12-06T02:17:48.0750142Z Switched to a new branch 'research/math-fleet/w382'
+2026-12-06T02:17:48.0817776Z branch 'research/math-fleet/w382' set up to track 'origin/research/math-fleet/w382'.
+2026-12-06T02:17:48.0859234Z ##[endgroup]
+2026-12-06T02:17:48.1236253Z [command]/usr/bin/git log -1 --format=%H
+2026-12-06T02:17:48.1403298Z 847bc29969b87a7da8c236b1f480fda0324b60d5
+2026-12-06T02:17:48.2789714Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-06T02:17:48.2791448Z with:
+2026-12-06T02:17:48.2792421Z   python-version: 3.12
+2026-12-06T02:17:48.2793033Z   check-latest: false
+2026-12-06T02:17:48.2816238Z   token: ***
+2026-12-06T02:17:48.2817637Z   update-environment: true
+2026-12-06T02:17:48.2818317Z   allow-prereleases: false
+2026-12-06T02:17:48.2818977Z   freethreaded: false
+2026-12-06T02:17:48.2819537Z env:
+2026-12-06T02:17:48.2820039Z   WORKER: research/math-fleet/workers/w382
+2026-12-06T02:17:48.2821117Z   OPENBLAS_NUM_THREADS: 1
+2026-12-06T02:17:48.2821736Z   OMP_NUM_THREADS: 1
+2026-12-06T02:17:48.2822270Z ##[endgroup]
+2026-12-06T02:17:48.6104140Z ##[group]Installed versions
+2026-12-06T02:17:48.6367596Z Version 3.12 was not found in the local cache
+2026-12-06T02:17:48.7495694Z (node:262) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:17:48.7498482Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:17:49.9425090Z Version 3.12 is available for downloading
+2026-12-06T02:17:49.9429640Z Download from "https://github.com/actions/python-versions/releases/download/3.12.16-40260402378/python-3.12.16-linux-24.04-x64.tar.gz"
+2026-12-06T02:17:51.5006572Z Extract downloaded archive
+2026-12-06T02:17:51.5172396Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/ea66b9c6-e891-46c2-a33b-725a43e820e7 -f /home/runner/work/_temp/b3278afe-c44a-4aec-8b09-126c8bdde78c
+2026-12-06T02:17:55.5714917Z Execute installation script
+2026-12-06T02:17:55.6013513Z Check if Python hostedtoolcache folder exist...
+2026-12-06T02:17:55.6029298Z Creating Python hostedtoolcache folder...
+2026-12-06T02:17:55.6099600Z Create Python 3.12.16 folder
+2026-12-06T02:17:55.6136167Z Copy Python binaries to hostedtoolcache folder
+2026-12-06T02:17:56.3594314Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-06T02:17:56.4002211Z Upgrading pip...
+2026-12-06T02:18:02.7008312Z Collecting pip
+2026-12-06T02:18:02.8081746Z Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+2026-12-06T02:18:02.8842990Z Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+2026-12-06T02:18:03.1123585Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 9.1 MB/s eta 0:00:00
+2026-12-06T02:18:03.1130074Z 
+2026-12-06T02:18:03.1409559Z Installing collected packages: pip
+2026-12-06T02:18:03.1414180Z Attempting uninstall: pip
+2026-12-06T02:18:03.1438606Z Found existing installation: pip 25.0.1
+2026-12-06T02:18:03.1882568Z Uninstalling pip-25.0.1:
+2026-12-06T02:18:03.1946805Z Successfully uninstalled pip-25.0.1
+2026-12-06T02:18:05.1454725Z Successfully installed pip-26.3
+2026-12-06T02:18:05.3269023Z Create complete file
+2026-12-06T02:18:05.3389371Z Successfully set up CPython (3.12.16)
+2026-12-06T02:18:05.3389912Z ##[endgroup]
+2026-12-06T02:18:05.3812424Z ##[group]Run python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+2026-12-06T02:18:05.3813142Z [36;1mpython -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0[0m
+2026-12-06T02:18:05.3829743Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:18:05.3830023Z env:
+2026-12-06T02:18:05.3831851Z   WORKER: research/math-fleet/workers/w382
+2026-12-06T02:18:05.3832179Z   OPENBLAS_NUM_THREADS: 1
+2026-12-06T02:18:05.3832429Z   OMP_NUM_THREADS: 1
+2026-12-06T02:18:05.3832708Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:18:05.3833168Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-06T02:18:05.3833608Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:18:05.3833997Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:18:05.3834381Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:18:05.3835114Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-06T02:18:05.3835442Z ##[endgroup]
+2026-12-06T02:18:06.5794482Z Collecting numpy==2.3.5
+2026-12-06T02:18:06.6515702Z   Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-06T02:18:07.3299864Z Collecting scipy==1.17.0
+2026-12-06T02:18:07.3369576Z   Downloading scipy-1.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-06T02:18:07.6699697Z Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2026-12-06T02:18:08.3154802Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 25.7 MB/s  0:00:00
+2026-12-06T02:18:08.3274764Z Downloading scipy-1.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.0 MB)
+2026-12-06T02:18:09.2497571Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.0/35.0 MB 37.9 MB/s  0:00:00
+2026-12-06T02:18:09.5239294Z Installing collected packages: numpy, scipy
+2026-12-06T02:18:21.1026404Z 
+2026-12-06T02:18:21.1041167Z Successfully installed numpy-2.3.5 scipy-1.17.0
+2026-12-06T02:18:21.3100001Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-06T02:18:21.3100450Z with:
+2026-12-06T02:18:21.3101042Z   name: suffix22-inputs
+2026-12-06T02:18:21.3101288Z   merge-multiple: false
+2026-12-06T02:18:21.3101535Z   repository: tharunekam/math-work
+2026-12-06T02:18:21.3101801Z   run-id: 47552406752
+2026-12-06T02:18:21.3102015Z env:
+2026-12-06T02:18:21.3102233Z   WORKER: research/math-fleet/workers/w382
+2026-12-06T02:18:21.3102526Z   OPENBLAS_NUM_THREADS: 1
+2026-12-06T02:18:21.3102762Z   OMP_NUM_THREADS: 1
+2026-12-06T02:18:21.3103064Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:18:21.3103507Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-06T02:18:21.3103950Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:18:21.3104347Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:18:21.3104815Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:18:21.3105232Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-06T02:18:21.3105571Z ##[endgroup]
+2026-12-06T02:18:21.6772368Z Downloading single artifact
+2026-12-06T02:18:21.7322648Z (node:342) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:18:21.7324668Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:18:21.9828803Z Preparing to download the following artifacts:
+2026-12-06T02:18:21.9832551Z - suffix22-inputs (ID: 15955640586, Size: 735303, Expected Digest: sha256:a32f8a0212591ee49ec8b53a37dbcef8b3ecd3e96a7cfdabde30d3152a7052e0)
+2026-12-06T02:18:22.2314178Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/edfc6e83-adbf-83e9-92b7-4e34067b5d7f/workflow-job-run-39279923-c7cb-50f4-8fb1-268de450a746/artifacts/31bac87b08a9571beb7726bf13fc3831db1f2ab62ff24a0028bc31cadd93ad59.zip
+2026-12-06T02:18:22.2316514Z Starting download of artifact to: /home/runner/work/math-work/math-work
+2026-12-06T02:18:22.4952167Z (node:342) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-06T02:18:22.9137721Z SHA256 digest of downloaded artifact is a32f8a0212591ee49ec8b53a37dbcef8b3ecd3e96a7cfdabde30d3152a7052e0
+2026-12-06T02:18:22.9143282Z Artifact download completed successfully.
+2026-12-06T02:18:22.9148235Z Total of 1 artifact(s) downloaded
+2026-12-06T02:18:22.9155835Z Download artifact has finished successfully
+2026-12-06T02:18:23.1007406Z ##[group]Run gzip -dc words.bin.gz > words.bin
+2026-12-06T02:18:23.1007911Z [36;1mgzip -dc words.bin.gz > words.bin[0m
+2026-12-06T02:18:23.1008459Z [36;1mpython "$WORKER/affine/complete22.py" lane words.bin certified --index "1" --lanes "7"[0m
+2026-12-06T02:18:23.1022204Z shell: /usr/bin/bash -e {0}
+2026-12-06T02:18:23.1022497Z env:
+2026-12-06T02:18:23.1022751Z   WORKER: research/math-fleet/workers/w382
+2026-12-06T02:18:23.1023074Z   OPENBLAS_NUM_THREADS: 1
+2026-12-06T02:18:23.1023334Z   OMP_NUM_THREADS: 1
+2026-12-06T02:18:23.1023654Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:18:23.1024131Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-06T02:18:23.1024594Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:18:23.1025008Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:18:23.1025415Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:18:23.1025877Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-06T02:18:23.1026224Z ##[endgroup]
+2026-12-06T02:19:30.0056034Z blocks 8 of 74 trees 3168
+2026-12-06T02:20:29.2194146Z blocks 16 of 74 trees 6112
+2026-12-06T02:21:52.8302163Z blocks 24 of 74 trees 9220
+2026-12-06T02:23:11.7253197Z blocks 32 of 74 trees 12715
+2026-12-06T02:24:28.1865196Z blocks 40 of 74 trees 16121
+2026-12-06T02:25:31.5651092Z blocks 48 of 74 trees 19488
+2026-12-06T02:26:22.9296091Z blocks 56 of 74 trees 22514
+2026-12-06T02:27:40.7387426Z blocks 64 of 74 trees 25728
+2026-12-06T02:28:36.6686536Z blocks 72 of 74 trees 28642
+2026-12-06T02:29:00.6030971Z domain 37888 covered 37888 seconds 634.87
+2026-12-06T02:29:00.7170000Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T02:29:00.7170428Z with:
+2026-12-06T02:29:00.7172409Z   name: suffix22-certified-1
+2026-12-06T02:29:00.7172679Z   path: certified/
+2026-12-06T02:29:00.7172905Z   if-no-files-found: error
+2026-12-06T02:29:00.7173139Z   compression-level: 6
+2026-12-06T02:29:00.7173352Z   overwrite: false
+2026-12-06T02:29:00.7173561Z   include-hidden-files: false
+2026-12-06T02:29:00.7173788Z env:
+2026-12-06T02:29:00.7173999Z   WORKER: research/math-fleet/workers/w382
+2026-12-06T02:29:00.7174276Z   OPENBLAS_NUM_THREADS: 1
+2026-12-06T02:29:00.7174515Z   OMP_NUM_THREADS: 1
+2026-12-06T02:29:00.7174792Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:29:00.7175221Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-06T02:29:00.7175637Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:29:00.7176056Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:29:00.7176434Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-06T02:29:00.7176808Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-06T02:29:00.7177132Z ##[endgroup]
+2026-12-06T02:29:01.1097806Z (node:586) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:29:01.1098957Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:29:01.1311930Z With the provided path, there will be 2 files uploaded
+2026-12-06T02:29:01.1332092Z Artifact name is valid!
+2026-12-06T02:29:01.1343395Z Root directory input is valid!
+2026-12-06T02:29:01.5707001Z Beginning upload of artifact content to blob storage
+2026-12-06T02:29:01.8039909Z (node:586) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T02:29:02.5532125Z Uploaded bytes 3492416
+2026-12-06T02:29:02.6275441Z Finished uploading artifact content to blob storage!
+2026-12-06T02:29:02.6281152Z SHA256 digest of uploaded artifact zip is 7490e257525fad95bf64f986840df2771eda1bc52730b7afbeb15b4743c2507a
+2026-12-06T02:29:02.6286355Z Finalizing artifact upload
+2026-12-06T02:29:03.0045410Z Artifact suffix22-certified-1.zip successfully finalized. Artifact ID 15965264913
+2026-12-06T02:29:03.0057906Z Artifact suffix22-certified-1 has been successfully uploaded! Final size is 3492416 bytes. Artifact ID is 15965264913
+2026-12-06T02:29:03.0066796Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47552406752/artifacts/15965264913
+2026-12-06T02:29:03.0331332Z Post job cleanup.
+2026-12-06T02:29:03.2323727Z (node:599) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T02:29:03.2324896Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T02:29:03.2680102Z Post job cleanup.
+2026-12-06T02:29:03.4279715Z [command]/usr/bin/git version
+2026-12-06T02:29:03.4335364Z git version 2.56.1
+2026-12-06T02:29:03.4411796Z Temporarily overriding HOME='/home/runner/work/_temp/74ec5288-11ca-48df-b83b-710ac7c173f7' before making global git config changes
+2026-12-06T02:29:03.4416256Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T02:29:03.4439401Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-06T02:29:03.4678613Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T02:29:03.4768143Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T02:29:03.5108454Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T02:29:03.5148095Z http.https://github.com/.extraheader
+2026-12-06T02:29:03.5182908Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T02:29:03.5222071Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T02:29:03.5645731Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T02:29:03.5686001Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-06T02:29:03.6122157Z Cleaning up orphan processes
+2026-12-06T02:29:03.6279796Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
