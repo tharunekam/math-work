@@ -1,0 +1,64 @@
+name: Audit the exact upstream children and nine/ten replay interface
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - .github/workflows/w50-audit-nine-ten-portability.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine_ten_replay.py
+permissions:
+  contents: read
+jobs:
+  source-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Read the portability checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine_ten_replay.py
+      - name: Read the immutable upstream tree
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 784f2aa9bce649550c37332609676b17e003383e
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: README.md
+      - name: Enumerate all merged reductions and exercise the source inventory
+        env:
+          SCRIPT: driver/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine_ten_replay.py
+        run: |
+          set -euo pipefail
+          python -m py_compile "$SCRIPT"
+          python "$SCRIPT" targets upstream > target-obligations.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("target-obligations.json").read_bytes())
+          assert data["upstream_commit"] == "784f2aa9bce649550c37332609676b17e003383e"
+          assert len(data["children"]) >= 25
+          for name, entry in data["children"].items():
+              assert entry["target"] and entry["reduction"].endswith(".lean"), name
+          print("Inspected", data["reductions_checked"], "reductions and", len(data["children"]), "exact target bodies")
+          PY
+          mkdir fixture
+          printf 'import Basis\n/- nested /- import Fake -/ -/\n' > fixture/NineTenComplete.lean
+          printf 'public import Mathlib\n' > fixture/Basis.lean
+          python "$SCRIPT" sources fixture > fixture.json
+          python - <<'PY'
+          import json
+          case = json.load(open("fixture.json"))
+          assert case["module_count"] == 2 and case["unresolved_source_imports"] == []
+          assert case["external"] == ["Mathlib"]
+          PY
+          printf 'import MissingModule\n' >> fixture/Basis.lean
+          if python "$SCRIPT" sources fixture > missing.json; then exit 1; fi
+          python -c 'import json; assert json.load(open("missing.json"))["unresolved_source_imports"] == ["MissingModule"]'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-nine-ten-exact-upstream-targets
+          path: target-obligations.json
+          if-no-files-found: error
