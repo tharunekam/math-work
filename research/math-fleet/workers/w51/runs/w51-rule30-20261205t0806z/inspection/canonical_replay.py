@@ -24,12 +24,15 @@ def canonical(entry,zipped,folder):
     old=target/"w51-rule30-20261204t2218z"/"lean"
     new=target/"w51-rule30-20261205t0202z"/"lean"
     current=target/"w51-rule30-20261205t0806z"
+    companion=current/"candidate"/"rowland"
+    native_subset=entry.get("profile")=="canonical-native-companion"
     rows={}
     for line in git("ls-tree","-r",sha,old.as_posix(),new.as_posix(),current.as_posix()).decode().splitlines():
         meta,name=line.split("\t")
         p=Path(name)
         if ((p.parent in {old,new} and p.suffix in {".lean",".json"}) or
             (p.parent==current and p.suffix in {".py",".lean",".json"}) or
+            (native_subset and p.parent==companion and p.suffix in {".lean",".json"}) or
             (p.parent==current/"verification" and p.suffix==".json")):
             assert meta.startswith("100644 blob ")
             rows[name]=meta.split()[2]
@@ -73,7 +76,8 @@ def canonical(entry,zipped,folder):
                 baseline=json.load(response)
             baseline_bytes=base64.b64decode(baseline["content"])
             assert oid(baseline_bytes)==baseline["sha"] and z.read("CanonicalRule30.lean")==baseline_bytes
-            assert not receipt["root_proved"] and receipt["scope"]=="research helper declarations"
+            scope="changed companion modules and their complete canonical dependency closure" if native_subset else "research helper declarations"
+            assert not receipt["root_proved"] and receipt["scope"]==scope
             manifest=json.loads((mirror/new/"declarations.json").read_text())
             base={
                 "ForcedEastCone":("W51.ForcedEast","east_zero east_succ canonical_restart shrinking_cone first_inward_iff fastest_inward_iff"),
@@ -87,7 +91,24 @@ def canonical(entry,zipped,folder):
                 "Rule30DecoderEndpoints":("W51.WestInverse","decoder_endpoint_xor"),
                 "Rule30RootCriterion":("W51.RootCriterion","all_depths_iff clock_iff_samples root_iff_inverse_mismatch"),
             }
-            assert set(receipt["files"])==set(base)|set(manifest), "canonical module inventory"
+            companion_exports={}
+            if native_subset:
+                companion_exports=json.loads((mirror/companion/"declarations.json").read_text())
+                selected=set(entry["roots"])
+                assert selected and selected<=set(companion_exports)
+                all_names=set(base)|set(manifest)|set(companion_exports)
+                frontier=list(selected)
+                while frontier:
+                    name=frontier.pop()
+                    parent=companion if name in companion_exports else new if name in manifest else old
+                    imports={w for line in (mirror/parent/(name+".lean")).read_text(encoding="utf-8").splitlines()
+                             if line.startswith("import ") for w in line.split()[1:]}
+                    next_names=(imports & all_names)-selected
+                    selected.update(next_names)
+                    frontier.extend(sorted(next_names))
+                assert set(receipt["files"])==selected, "native companion dependency closure"
+            else:
+                assert set(receipt["files"])==set(base)|set(manifest), "canonical module inventory"
             print("CANONICAL_BUNDLE",run,len(receipt["files"]),flush=True)
             replay_dir=tmp/"original"
             replay_dir.mkdir()
@@ -98,13 +119,13 @@ def canonical(entry,zipped,folder):
             modules={}
             errors={}
             for name,info in receipt["files"].items():
-                path=(new if name in manifest else old)/(name+".lean")
+                path=(companion if name in companion_exports else new if name in manifest else old)/(name+".lean")
                 raw=z.read(name+".lean")
                 expected=rows[path.as_posix()]
                 assert returned[name]==oid(raw)==expected and (mirror/path).read_bytes()==raw
                 if info["passed"]: assert z.read(name+".stderr")==b""
                 marked=[l.removeprefix("#print axioms _root_.") for l in z.read(name+".audit.lean")[len(raw)+1:].decode().splitlines()]
-                expected_names=manifest.get(name)
+                expected_names=companion_exports.get(name,manifest.get(name))
                 if expected_names is None:
                     namespace,names=base[name]
                     expected_names=[namespace+'.'+d for d in names.split()]

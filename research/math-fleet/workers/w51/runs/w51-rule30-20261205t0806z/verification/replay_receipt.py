@@ -87,7 +87,14 @@ def prepare(run, directory):
             assert (errors, warnings, reports) == (x['errors'], x['warnings'], x['axioms']), name
             if x['passed']:
                 assert set(exported) == set(x['axioms']), name
-            assert x['argv']==['lake','env','lean','--json','-o','.lake/build/lib/lean/'+name+'.olean',name+'.lean']
+            olean_path='.lake/build/lib/lean/'+name+'.olean'
+            if output.get('platform')=='win32':
+                assert 'x86_64-w64-windows-gnu' in output['lean_version']
+                expected_release='c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d'
+                assert output['release_sha256']==expected_release
+                assert z.read('lean-archive.sha256').decode('ascii').strip()==expected_release
+                olean_path=olean_path.replace('/',chr(92))
+            assert x['argv']==['lake','env','lean','--json','-o',olean_path,name+'.lean']
             allowed = {'Classical.choice','propext','Quot.sound'}
             assert x['passed'] == (x['exit']==0 and not errors and (not output.get('require_warning_free') or not warnings)
                                     and set(reports)==set(exported)

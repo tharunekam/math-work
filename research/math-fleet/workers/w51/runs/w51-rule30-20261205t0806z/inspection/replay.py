@@ -45,9 +45,9 @@ def inspect(entry):
     zipped.write_bytes(raw)
     review=folder/"immutable-provenance.json"
     profile=entry.get("profile","scoped")
-    assert profile in {"scoped","scoped-partial","center","canonical","interrupted-three","native-preparation","sparse-preflight"}
+    assert profile in {"scoped","scoped-partial","center","canonical","canonical-native-companion","interrupted-three","native-preparation","sparse-preflight"}
     report=folder/"diagnostics.json"
-    if profile=="canonical":
+    if profile in {"canonical","canonical-native-companion"}:
         from canonical_replay import canonical
         audited=canonical(entry,zipped,folder)
     elif profile=="native-preparation":
