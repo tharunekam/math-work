@@ -88,7 +88,7 @@
     {
       "module": "UniformBallWhole",
       "source": "notes/vega-uniform/UniformBallWhole.lean",
-      "sha256": "a9d67197024ad0b488739a6c8c02127ac4493db347f3b463d5a4e2982ada58d7",
+      "sha256": "6c3db031d84dc11a146167fa84adb5924fd609bf7dc1f540bd87cbf424a7030f",
       "theorems": [
         "VegaFourBall.inner_uniform_ball",
         "VegaFourBall.outer_uniform_ball"
@@ -124,7 +124,7 @@
     {
       "module": "SingleTransferReal",
       "source": "notes/vega-uniform/coordinate-transfers/SingleTransferReal.lean",
-      "sha256": "c41cd73a5968c248493145e85fad7ad13ff4df0ec77584a280c6c718576571c2",
+      "sha256": "9803b46ea31ed2e0e0c6adcd65eef240fe1e2a7782e6d7037ffbc079af0396e3",
       "theorems": [
         "VegaSingleTransfer.original_elementary_half",
         "VegaSingleTransfer.original_elementary_tube"
@@ -133,16 +133,15 @@
   ],
   "native_inputs": [
     {
-      "run": 47646311657,
-      "head": "2052e653ed5fc36b284065c11d1e28a1486a9bd9",
+      "run": 47665202851,
+      "head": "da7b7013d342066f8aa46c9c48b3710b517f2a51",
       "workflow": ".github/workflows/w113-original-uniform-ball.yml",
       "conclusion": "failure",
-      "artifact": 15991769289,
-      "bytes": 6156512,
-      "sha256": "86518fbcee061d3e5e9ca3ff2332c708c9baf1250ceb3e9a4d8cdd754ca8ff2a",
-      "name": "w113-original-uniform-ball-2052e653ed5fc36b284065c11d1e28a1486a9bd9",
+      "artifact": 16007640435,
+      "bytes": 7707880,
+      "sha256": "fed0f5a135089f776595df591ae6f70290f50cebb8e05ba5fe3aae37459a7472",
+      "name": "w113-original-uniform-ball-da7b7013d342066f8aa46c9c48b3710b517f2a51",
       "diagnostics": [
-        "BallRealBounds",
         "UniformBallWhole",
         "UniformBallRegistered",
         "SingleTransferReal"
@@ -156,6 +155,7 @@
         "TransferPolytope",
         "BilinearTransfer",
         "GraphBilinearTransfer",
+        "BallRealBounds",
         "BallTransport",
         "SingleTransferKernel",
         "TubeInterpolation"
@@ -178,16 +178,24 @@
     "root": "BallRealBounds.lean:49:6: dependent Bool generalization is not type correct; case split on the equality proposition instead."
   },
   "latest_direct_diagnostic": {
-    "run": 47646311657,
-    "job": 146071958923,
-    "source": "ed46a69b9044bdd54cdaac4ec9dd437b2da61d74",
-    "source_sha256": "bb095cd65c7ac228fa46eb9bd0ae341181a83abad72274301ef16a747096067a",
-    "lines": [
-      51,
-      53
-    ],
-    "new_source": "143c46fa6355e79cdf65ea0d822a15e59c3c505f",
-    "proof": "Prove the equality of @ite for arbitrary Decidable instances by their subsingleton equality. The finite fallback checks the original two functions at all 169 vertex pairs."
+    "run": 47665202851,
+    "job": 146131490603,
+    "BallRealBounds": "positive on all three named real declarations",
+    "corrected": {
+      "UniformBallWhole.lean": [
+        "ff3a2dabfe3535a3ae575ce903a8ef14f24af65c",
+        "6c3db031d84dc11a146167fa84adb5924fd609bf7dc1f540bd87cbf424a7030f"
+      ],
+      "coordinate-transfers/SingleTransferReal.lean": [
+        "1bad48ee596eda40a0eb60ee80b34271a5adccbe",
+        "9803b46ea31ed2e0e0c6adcd65eef240fe1e2a7782e6d7037ffbc079af0396e3"
+      ]
+    },
+    "affected": [
+      "UniformBallWhole.lean:14:73",
+      "SingleTransferReal.lean:21:87",
+      "SingleTransferReal.lean:56:58"
+    ]
   },
   "runtime_control": {
     "commit": "4a6c698411f8262fcab64ee1010ab12a24c1266e",
