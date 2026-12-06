@@ -83,6 +83,8 @@ def r1_support(upstream):
 
 
 def assemble(worker, upstream):
+    if git(upstream.repo, "ls-tree", "--name-only", upstream.revision, "--", PROOF).strip():
+        raise ValueError(f"{PROOF} already exists on the selected upstream revision")
     r2 = upstream.read("reductions/wp-hodge-conjecture.R2.lean")
     if not re.search(r"^def H2 : Prop :=", r2, re.M):
         raise ValueError("the registered parent has no H2 declaration")
@@ -123,12 +125,14 @@ def assemble(worker, upstream):
             raise ValueError(f"invalid block-comment delimiter in {name}")
         parts.extend([f"-- Third-party {name}", f"/-\n{donor}-/"])
     proof = ("\n\n".join(parts) + "\n").encode("utf-8")
-    caps = upstream.read("tools/large_proofs.txt")
-    cap_kib = 512
-    for row in caps.splitlines():
-        fields = row.partition("#")[0].split()
-        if len(fields) == 2 and fields[0] == TARGET and fields[1].isdigit():
-            cap_kib = max(cap_kib, min(4096, int(fields[1])))
+    # This ID is a reduction step. Stock applies the exception list to
+    # catalogue-root proof files only, so the default applies even if the
+    # step is mentioned in large_proofs.txt.
+    stock_lint = upstream.read("tools/lint.py")
+    limit = re.search(r"^cap_kib = ([0-9]+)$", stock_lint, re.M)
+    if limit is None:
+        raise ValueError("read the revised stock size rules before assembling")
+    cap_kib = int(limit.group(1))
     if len(proof) > cap_kib * 1024:
         raise ValueError(f"{len(proof)} bytes exceed the stock {cap_kib} KiB limit")
     return proof, {"target": TARGET, "destination": PROOF,
