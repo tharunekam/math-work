@@ -43,6 +43,8 @@ def write_json(path, value):
 
 
 def selected_sources(workspace, mode):
+    if mode == "ranked-cuts":
+        return [(workspace / "work", "compact-release/predict-cutoffs/bounded", "proofs/" + ROOT_ID + ".lean")]
     if mode == "compact-cuts":
         return [(workspace / "cohort-source", "compact-release/cohorts", "proofs/" + ROOT_ID + ".lean")]
     if mode == "compact":
@@ -74,7 +76,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "finite47", "prime61", "prime383", *ARM_BLOBS}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", *ARM_BLOBS}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -94,7 +96,7 @@ def stage(workspace):
         raise ValueError("wrong canonical prerequisite inventory")
     write_json(results / "ancestor-blobs.json", ancestors)
     boundary_plan = workspace / "work" / SOURCE_ROOT / "integration/final-assembly-input.json"
-    if mode in {"compact", "compact-cuts"} and boundary_plan.is_file():
+    if mode in {"compact", "compact-cuts", "ranked-cuts"} and boundary_plan.is_file():
         data = boundary_plan.read_bytes()
         verified = json.loads(data)
         write_json(results / "registered-boundary-context.json", {
@@ -112,7 +114,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode not in {"compact", "compact-cuts", "finite47"}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
         receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
@@ -145,6 +147,9 @@ def stage(workspace):
             raise ValueError("The registered prerequisite differs from the finite product certificate: " + name)
         if len(data) > 524288:
             raise ValueError("oversized candidate")
+        if mode == "ranked-cuts":
+            if (blob, len(data)) != ("4a345a47a8aa14f45aec44739146421dbad9847a", 514242):
+                raise ValueError("the complete finite43 source does not match its 2060 checked numerical groups")
         if mode == "compact":
             if (revision, blob, digest, len(data)) != (
                 COMPACT_REVISION, COMPACT_BLOB, COMPACT_SHA256, 522161

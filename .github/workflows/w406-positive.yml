@@ -1069,6 +1069,28 @@ jobs:
           path: results/
           if-no-files-found: warn
 
+  bounded_ranked_cuts:
+    permissions:
+      contents: write
+    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[ranked-cuts]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    concurrency:
+      group: math-fleet-w406-bounded-ranked-cuts
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      MODE: ranked-cuts
+      BASE: a7f2d3ce5935098e82d102cd50183c05ee1f2ee3
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.lean
+      ELAN_HOME: ${{ github.workspace }}/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      CHECK_MEM: "6G"
+    steps: *w406_bounded_steps
+
   bounded_prime383:
     permissions:
       contents: write
