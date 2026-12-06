@@ -413,9 +413,54 @@ function exteriorPathControls() {
   }
 }
 
+
+function sparseVacancyChecks() {
+  {const n=3,{edges,faces}=makeCube(n),ref=edges.map(({x,i})=>pop(x&((1<<i)-1))%2);
+    const squareMasks=faces.map(f=>f.es.reduce((v,e)=>v|(1<<e),0));
+    const coveredMasks=[];for(let g=0;g<256;++g) {
+      const G=edges.reduce((m,{x,y},e)=>m|((ref[e]^((g>>x)&1)^((g>>y)&1))<<e),0);
+      if(!coveredMasks.includes(G)) coveredMasks.push(G);
+    }
+    for(const G of coveredMasks) {
+      const detours=edges.map((_,e)=>!(G&(1<<e))?squareMasks.filter(
+        f=>(f&(1<<e))&&pop(f&G)===3).length:0);
+      for(let H=0;H<2**edges.length;++H) if(squareMasks.every(m=>(m&H)!==m)) {
+        const removed=pop(G&~H),added=edges.reduce((tot,_,i)=>tot+((H>>i)&1)*detours[i],0);
+        assert(added<=(n-1)*removed,'detour_charging_all_comparisons_Q3');
+      }
+    }
+  }
+  for(let n=2;n<=6;++n) {
+    const {edges,faces}=makeCube(n),N=2**n;
+    for(let u=0;u<N;++u) for(let i=0;i<n;++i) for(let k=0;k<n;++k) if(k!==i) {
+      const v=u^(1<<i),x=u^(1<<k),y=v^(1<<k);
+      assert(new Set([u,v,x,y]).size===4,'active_pair_distinct_label_sites');
+      // The reciprocal choice at v is uniquely determined by the proposed mate and return.
+      let compatible=0;
+      for(let j=0;j<n;++j) for(let l=0;l<n;++l) if(l!==j&&((v^(1<<j))===u)&&((v^(1<<l))===y)) ++compatible;
+      assert(compatible===1,'active_pair_unique_reciprocal');
+    }
+  }
+  for(let M=5;M<=80;++M) for(let v=1;v<=Math.floor(M/3);++v)
+    for(let a=0;2*a+3*v<=M;++a) {
+      const hist=[v,a,M-3*v-2*a,a+2*v],m=BigInt(M),v0=BigInt(v);
+      let poly=[1n];
+      for(let q=1;q<=6;++q) {
+        const next=Array(poly.length+3).fill(0n);
+        for(let x=0;x<poly.length;++x) for(let i=0;i<4;++i) next[x+i]+=poly[x]*BigInt(hist[i]);
+        poly=next;
+        if(q===2&&v===1)assert(poly[0]+poly[1]<m,'two_copy_one_vacancy');
+        if(M<=4*q*q*v) continue;
+        const z=BigInt(q), lhs=poly.slice(0,q).reduce((s,w)=>s+w,0n)*
+          2n**(z-1n)*(m-4n*z*z*v0)**2n;
+        assert(lhs<=z*v0*m**(z+1n),'rare_deficit_binomial_bound');
+      }
+    }
+}
+
 function main() {
   sampleProjection();faceSeparation();forestTests();faceWitnesses();
-  const ordered=orderedGaugeControls(); momentBoundControls(); relativeDeficitChecks(); saturationControls(); exteriorPathControls();
+  const ordered=orderedGaugeControls(); momentBoundControls(); relativeDeficitChecks(); saturationControls(); exteriorPathControls(); sparseVacancyChecks();
   return {scope:'finite controls; asymptotic statements have separate proofs',degree:degreeChecks(),checks,ordered};
 }
 console.log(JSON.stringify(main(),null,2));

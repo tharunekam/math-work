@@ -153,3 +153,38 @@ For the polynomial choice the same total-load threshold is sharp to an additive 
  E x^{Z-1}\le v/x+(3-4p-3v)/2+(4p-1+v)x^2/2.
 \]
 This follows by writing \(\Pr(Z=3)=4p-2+2v+\Pr(Z=1)\), then maximizing the nonnegative coefficient \((1-x)^2\) of \(\Pr(Z=1)\). Take \(x=1/n\) to get \(E x^{Z-1}\le1/2+O(n^{-2})\), so \(n+2\log_2 n+O(1)\) copies pass every square-load test. This sufficiency is for total occupancies, whereas the lower applies to arbitrary covered outputs.
+
+### The vacancy scale and the common-empty threshold under saturation
+
+There is a choice of ordinarily saturated \(H_n\) at each prescribed sequence of scales
+\(\log n\ll\Lambda_n\ll n\) with the following properties:
+\[
+ \log_2(1/v_{H_n})=(2+o(1))\Lambda_n,\qquad
+  q_{\rm union}=(1+o(1))\,\frac n{2\Lambda_n},\qquad
+  n-O(\Lambda_n)\le q_{\rm load}\le n-2\Lambda_n+O(\log n).
+\]
+Here \(q_{\rm union}\) is the least number of isometric copies with no common empty square, and \(q_{\rm load}\) is the least number giving each square total occupancy at least the number of copies. Any actual exact physical reassignment into covered children needs at least \(q_{\rm load}\). Every directional density tends to \(1/2\). The difference between the last two thresholds can therefore be prescribed over a whole growing range.
+
+Set \(t=2^{-\Lambda_n}\). Use the preceding internal-pair construction with one change: prelabel with probabilities \(t,1-t\), but treat a prelabelled internal vertex as internal in the graph *only when it belongs to a completed matching pair whose return endpoints are both prelabelled outside*. All other sites retain their ordinary external status. Endpoints of a matched path cannot be active internals of another path because those endpoints were prelabelled outside. Thus the suppressed-direct-side proof of square-freeness applies unchanged. Each site has probability at most \(t^2/[n(n-1)]\) of becoming an active internal: after its own label and selector are fixed, its proposed mate must be prelabelled and must have exactly the reciprocal selector. The expected normalized number of deleted original edges (including the suppressed direct sides) is \(O(t^2/n^2)\).
+
+Original missing edges in the fair switched odd graph have independently available detours in their \(n-1\) transverse directions at probability \(1/4\) conditional on the two endpoint gauges. The expected fraction having fewer than \(n/8\) such detours is at most \(e^{-c n}\) for an absolute constant \(c>0\) and all large \(n\). A final square-free extension containing an originally missing edge must have lost *all* its original detours already in the initial path construction. One deleted original edge can destroy at most \(n-1\) of those length-three detours (a square with three original edges has a unique omitted side). Hence simultaneously for every extension the number of newly present edges of original detour count at least \(n/8\) is at most eight times the number of original deletions. The removed and reinserted original sides cost at most the original deletion count. By Markov, with some fixed positive probability all completions lie within normalized distance \(O(t^2/n^2+e^{-c n})\) from the fair odd source. The fair graph's directional densities are uniformly \(1/2+O(2^{-n/4})\) by the independent matching calculation for each direction. The vacancy of any such completion is \(O(t^2/n^2)\).
+
+All preceding loading witnesses continue to work in the modified model: requiring every other label in the fixed radius-three neighborhood to be prelabelled outside rules out unintended suppressions there. Their probability is at least \(2^{-q-O(\Lambda_n+\log n)}\). Taking \(q\le n-C\Lambda_n\) for a sufficiently large constant \(C\) leaves enough fresh natural detour axes, and the packing and tuple union prove the load lower bound.
+
+For the common-empty obstruction let \(q=o(n)\). A \(1-o(1)\) fraction of test faces have no bad pair. Require the clean singleton event in the fair original graph. Suppress *every* one of the at most \(q\) different retained sides, counting coincident occurrences just once. At each step at least \(n-5q-O(1)\ge n/2\) transverse directions are available for private internal sites: the transversal budget excludes at most \(q+2\) directions, and at most \(4q\) more may conflict with previously selected internal vertices. Summing over the admissible choices is legitimate. Given a successful assignment of all labels and selectors in the fixed radius-three neighborhood, each internal pair identifies its own near side and return direction; all other sites in the neighborhood were required prelabelled outside. Thus the prescribed assignments for different choices are disjoint. At a cost bounded below by
+\[
+ (1-t)^{O(qn^3)}\,2^{-q}\left(\frac{t^2}{2n^3}\right)^q
+\]
+all formerly retained sides are suppressed; the exponent \(q\) is safe if fewer distinct sides need replacement. The natural outside detours on every originally missing side survive at additional joint probability at least \(1/2\) as before. This locks every pulled-back face empty. Therefore, for any sufficiently large absolute \(C'\),
+\[
+ q\le\frac{n-C'\log_2 n}{2\Lambda_n+3\log_2 n+2}
+\]
+still permits the disjoint packing and union over tuples. All these high-probability properties coexist with the positive-probability completion distance bound. For \(q=1\), the same test expectation and the polynomial dependency coloring also show that the normalized fraction of permanently empty squares is at least \(c' t^2/n^3\) with probability tending to one. This and the upper vacancy bound give the displayed logarithmic scale. Independently uniform copies have expected common-empty count \(\binom n2 2^{n-2}v_H^q\), which proves the matching upper asymptotic.
+
+To see the refined load upper bound, let \(k_0=\binom n2 2^{n-2}v_H\) be the absolute number of empty squares. Write \(a=1/2+O(|p-1/2|)\ge\Pr(Z=1)\) for the single-source square size \(Z\), using the earlier face-law identity; take \(a\ge1/2\). A sum of \(q\) iid sizes below \(q\) must have \(j\ge1\) zeros, and at most \(j-1\) entries in \(\{2,3\}\). Summing those choices and bounding all remaining singleton probabilities by \(a\) gives
+\[
+ \Pr\!\left[\sum_{h=1}^q Z_h<q\right]
+ \le \sum_{j\ge1} jq^{2j-1}v_H^j a^{q-2j+1}
+ = \frac{qv_Ha^{q-1}}{(1-q^2v_H/a^2)^2}
+\]
+when \(q^2v_H<a^2\). The bound remains valid when \(q-2j+1\) is negative, since then the indicated power of \(0<a<1\) is an upper bound for one. On the current inputs \(n^2v_H=o(1)\), \(a=1/2+o(1/n)\), and every \(q\le2n\) therefore has expected number of deficient faces \(O(qk_0 2^{-q})\). Since \(k_0=O(2^{n-2\Lambda_n})\), \(q=n-2\Lambda_n+O(\log n)\) with a sufficiently large **positive** logarithmic allowance works. This suffices only for the load condition. As a small exact special case, in any density-half square-free graph with exactly one empty square, two isometric copies already suffice for the load condition: the one-face failure probability is \(2v\Pr(Z=1)+v^2\le v-2v^2\), so the expected number of deficient squares is strictly below one.
