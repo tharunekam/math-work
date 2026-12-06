@@ -1,0 +1,15 @@
+name: W866 Sidon positive-surplus bands
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w866]
+    paths:
+      - '.github/workflows/w866-bands.yml'
+      - 'research/math-fleet/workers/w866/bands/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/w866-harmonic.yml
+    with:
+      scope: bands
