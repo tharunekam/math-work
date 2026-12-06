@@ -1,4 +1,4 @@
-name: W100 check the corrected common-axis existential and its proof subtree
+name: W100 check seven repaired common-axis and axial proof leaves
 on:
   push:
     branches: [research/math-fleet/w100]
@@ -24,6 +24,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.*.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/audit_verified_children.py
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/common-vector-package.json
             /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/registered-proof-tree.json
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -57,6 +58,10 @@ jobs:
           source = pathlib.Path("work") / os.environ["PACK"]
           canonical, results = pathlib.Path("canonical"), pathlib.Path("results")
           package = json.loads((source / "common-vector-package.json").read_text())
+          assert len(package["targets"]) == 7 and all(e["path"].startswith("proofs/") for e in package["targets"])
+          manifest = (source / "registered-proof-tree.json").read_bytes()
+          assert hashlib.sha256(manifest).hexdigest() == package["registered_manifest_sha256"]
+          assert json.loads(manifest)["registered_source_commit"] == package["source_commit"]
           for entry in package["prerequisites"] + package["targets"]:
               rel = pathlib.Path(entry["path"])
               data = (source / rel.name).read_bytes()
@@ -114,6 +119,14 @@ jobs:
           failures = [e["path"] for e in entries if e["returncode"] or not e["verdict"].get("ok")]
           assert not failures, failures
           PY
+      - name: Check signed priority, open pull requests and upstream ancestry of the two accepted reductions
+        run: |
+          set -euo pipefail
+          python3 -I "work/$PACK/audit_verified_children.py" \
+            "reductions/$PROBLEM.R1.lean" \
+            "reductions/$PROBLEM.R1.H2.R1.lean" \
+            "reductions/$PROBLEM.R1.H2.R1.H1.R1.lean" \
+            "reductions/$PROBLEM.R1.H2.R1.H1.R1.H4.R1.lean"
       - name: Restore the pinned arm64 compiler and Mathlib
         shell: bash
         run: |
