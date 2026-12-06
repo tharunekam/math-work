@@ -77,7 +77,8 @@ theorem physical_classification (s : Nat → Int → Bool) (update : Evolves s)
       exact driver_last b
   have seed (j : Nat) (inside : j≤10) :
       initial.testBit j=s A (c+((j+1 : Nat) : Int)) := by
-    simpa only [Nat.zero_add] using packed_value observations 11 0 j (by omega)
+    simpa only [initial,initialWord,observations,Nat.zero_add] using
+      packed_value observations 11 0 j (by omega)
   have left := transfer s update A c 10 word initial wall seed t 0 (by omega)
   have right := transfer s update A c 10 word initial wall seed t 1 (by omega)
   change (east word initial t).testBit 0=s (A+t) (c+1) at left

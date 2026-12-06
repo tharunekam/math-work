@@ -28,10 +28,10 @@ theorem variable_bound (width bit : Nat) : inputPlane width bit<2^(2^width) := b
         decide_eq_false (show ¬index-2^width<2^width by omega),Bool.and_false]
     · have first : (inputPlane width bit).testBit index=false :=
         Nat.testBit_lt_two_pow
-          (ih.trans_le (Nat.pow_le_pow_right Nat.zero_lt_two (by omega)))
+          (Nat.lt_of_lt_of_le ih (Nat.pow_le_pow_right Nat.zero_lt_two (by omega)))
       have second : (inputPlane width bit).testBit (index-2^width)=false :=
         Nat.testBit_lt_two_pow
-          (ih.trans_le (Nat.pow_le_pow_right Nat.zero_lt_two (by omega)))
+          (Nat.lt_of_lt_of_le ih (Nat.pow_le_pow_right Nat.zero_lt_two (by omega)))
       rw [Nat.testBit_or,Nat.testBit_shiftLeft,first,second,Bool.and_false,Bool.false_or]
 
 /-- Position index simultaneously carries the corresponding bit of
@@ -65,7 +65,7 @@ theorem variable_value (width bit index : Nat) (inside : index<2^width) :
           Bool.or_false,ih index early]
       · have first : (inputPlane width bit).testBit index=false :=
           Nat.testBit_lt_two_pow
-            ((variable_bound width bit).trans_le
+            (Nat.lt_of_lt_of_le (variable_bound width bit)
               (Nat.pow_le_pow_right Nat.zero_lt_two (by omega)))
         rw [first,decide_eq_true (show 2^width≤index by omega),Bool.true_and,
           Bool.false_or,ih (index-2^width) (by omega)]
@@ -74,7 +74,7 @@ theorem variable_value (width bit index : Nat) (inside : index<2^width) :
           rw [show 2^width+(index-2^width)=index by omega] at same
           exact same.symm
         · have bound : index<2^bit :=
-            inside.trans_le (Nat.pow_le_pow_right Nat.zero_lt_two (by omega))
+            Nat.lt_of_lt_of_le inside (Nat.pow_le_pow_right Nat.zero_lt_two (by omega))
           rw [Nat.testBit_lt_two_pow (show index-2^width<2^bit by omega),
             Nat.testBit_lt_two_pow bound]
 

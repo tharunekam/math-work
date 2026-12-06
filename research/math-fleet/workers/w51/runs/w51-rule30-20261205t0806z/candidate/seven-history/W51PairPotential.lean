@@ -22,7 +22,7 @@ private def read (word : Nat) : Nat → Nat → Nat
 
 private theorem read_bound (word fuel node : Nat) : read word fuel node<5 := by
   induction fuel generalizing node with
-  | zero => decide
+  | zero => change 0<5; decide
   | succ fuel ih =>
     change (if node<5 then node else
       read word fuel (if word.testBit (bitIndex node) then high node else low node))<5
