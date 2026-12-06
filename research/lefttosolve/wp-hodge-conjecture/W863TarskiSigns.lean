@@ -61,7 +61,8 @@ private theorem delta [Fintype ι] [DecidableEq ι] (σ τ : ι → SignType) :
     _ = ∑ e : ι → Fin 3, ∏ i, coefficient (σ i) (e i) * ((τ i : ℤ) : ℚ) ^ (e i).val := by
       simp only [moment, Int.cast_prod, Int.cast_pow, Finset.prod_mul_distrib]
     _ = ∏ i, ∑ e : Fin 3, coefficient (σ i) e * ((τ i : ℤ) : ℚ) ^ e.val :=
-      (Fintype.prod_sum _).symm
+      (Fintype.prod_sum (κ := fun _ : ι => Fin 3)
+        (fun (i : ι) (e : Fin 3) => coefficient (σ i) e * ((τ i : ℤ) : ℚ) ^ e.val)).symm
     _ = ∏ i, (if τ i = σ i then (1 : ℚ) else 0) := by simp_rw [one_test]
     _ = _ := by
       by_cases equal : τ = σ

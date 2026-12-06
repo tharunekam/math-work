@@ -28,7 +28,7 @@ theorem at_retained {j : ℕ} (i : Fin (j+2)) (t : BarySimplex j) (a : Fin (j+1)
   rw [FunOnFinite.linearMap_apply_apply]
   have one : Finset.univ.filter (fun b : Fin (j+1) => i.succAbove b = i.succAbove a) = {a} := by
     ext b
-    simp [Fin.succAbove_right_inj]
+    simp
   rw [one, Finset.sum_singleton]
 
 /-- Face zero restores the skipped coordinate as the first affine coordinate.
