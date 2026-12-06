@@ -603,7 +603,7 @@ theorem linear_field_eq_zero
         first
         | rfl
         | (funext t; rfl)
-        | (try simp only [Ψ, δ, Function.comp_apply, atZero, real_inner_comm w v]) <;> ring
+        | (try simp only [δ, Pi.sub_apply, Function.comp_apply, atZero, real_inner_comm w v]) <;> ring
     have dSquared : HasDerivAt (fun t : ℝ ↦ Ψ (γ t) ^ 2)
         (2 * Ψ v * δ) 0 := by
       convert dΨ.mul dΨ using 1

@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results formal/OMAStatements
-          echo "543d12cbbab45ec496c1590d7c5fa39084579435e9da1eaf0271fe26b73992f3  work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" | sha256sum -c -
+          echo "1b45cb094e197a047415adc701eb1b3c1a6e6d914d30e83992290535f03871f8  work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" | sha256sum -c -
           echo "20ee25a1d05e9c2de1c4fe1d7639cda60d33e27e42086675c228545f8fc747d8  work/research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean" | sha256sum -c -
           echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  canonical/statements/arxiv-2609.07551.lean" | sha256sum -c -
           cp "work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" formal/LinearFieldCore.lean
@@ -113,8 +113,8 @@ jobs:
           from datetime import datetime, timezone
           results = pathlib.Path("../results")
           source = pathlib.Path("LinearFieldCore.lean").read_bytes()
-          assert len(source) == 25926
-          assert hashlib.sha256(source).hexdigest() == "543d12cbbab45ec496c1590d7c5fa39084579435e9da1eaf0271fe26b73992f3"
+          assert len(source) == 25936
+          assert hashlib.sha256(source).hexdigest() == "1b45cb094e197a047415adc701eb1b3c1a6e6d914d30e83992290535f03871f8"
           log = (results / "kernel-reimport.log").read_text()
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           checked = {}
@@ -192,7 +192,7 @@ jobs:
               "source_path": "research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean",
               "source_bytes": len(source),
               "source_sha256": hashlib.sha256(source).hexdigest(),
-              "linear_field_source_sha256": "543d12cbbab45ec496c1590d7c5fa39084579435e9da1eaf0271fe26b73992f3",
+              "linear_field_source_sha256": "1b45cb094e197a047415adc701eb1b3c1a6e6d914d30e83992290535f03871f8",
               "catalog_statement_sha256": "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a",
               "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
               "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
