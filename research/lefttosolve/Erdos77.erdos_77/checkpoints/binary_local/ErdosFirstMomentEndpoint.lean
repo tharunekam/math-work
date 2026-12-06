@@ -33,23 +33,23 @@ theorem prefactor_diverges_of_strict_endpoint
   have big := eventually_lt_of_lt_liminf upper lb
   apply tendsto_atTop.mpr
   intro C
-  have cp : 0<|C|+1 := by linarith [abs_nonneg C]
-  have small : ∀ᶠ k : ℕ in atTop,(k:ℝ)*(q/b)^k<1/(|C|+1) := by
+  have cp : 0<(abs C)+1 := by linarith [abs_nonneg C]
+  have small : ∀ᶠ k : ℕ in atTop,(k:ℝ)*(q/b)^k<1/((abs C)+1) := by
     simpa only [pow_one] using
       (tendsto_pow_const_mul_const_pow_of_lt_one 1 geom0 geom1).eventually
         (eventually_lt_nhds (div_pos one_pos cp))
   filter_upwards [small,big,eventually_ge_atTop 1] with k hk root kpos
-  have kp : 0<(k:ℝ) := by exact_mod_cast kpos
+  have kp : 0<(k:ℝ) := by exact_mod_cast (show 0<k by omega)
   have rising : b^k≤(SimpleGraph.diagonalRamsey k:ℝ) :=
     (pow_le_pow_left₀ bp.le root.le _).trans_eq (root_power kpos)
-  have key : (|C|+1)*((k:ℝ)*q^k)/b^k<1 := calc
-    _ = ((k:ℝ)*(q/b)^k)*(|C|+1) := by rw [div_pow];ring
+  have key : ((abs C)+1)*((k:ℝ)*q^k)/b^k<1 := calc
+    _ = ((k:ℝ)*(q/b)^k)*((abs C)+1) := by rw [div_pow];ring
     _ < _ := (lt_div_iff₀ cp).mp hk
-  have cut : (|C|+1)*((k:ℝ)*q^k)<b^k := by
+  have cut : ((abs C)+1)*((k:ℝ)*q^k)<b^k := by
     simpa only [one_mul] using (div_lt_iff₀ (pow_pos bp k)).mp key
   change C≤(SimpleGraph.diagonalRamsey k:ℝ)/((k:ℝ)*q^k)
   apply (le_div_iff₀ (mul_pos kp (pow_pos qpos k))).mpr
-  exact (mul_le_mul_of_nonneg_right (show C≤|C|+1 by linarith [le_abs_self C])
+  exact (mul_le_mul_of_nonneg_right (show C≤(abs C)+1 by linarith [le_abs_self C])
     (mul_pos kp (pow_pos qpos k)).le).trans (cut.le.trans rising)
 
 /-- A finite upper prefactor recurring at arbitrarily large indices forces
