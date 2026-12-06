@@ -53,7 +53,7 @@ theorem conference_of_saturated_edges (B : ℕ) (hB : 0 < B)
   have hc := Fintype.card_congr (Equiv.setCongr hsame)
   omega
 
-#print axioms opposite_common_count
-#print axioms conference_of_saturated_edges
+#print axioms Erdos77Conference.opposite_common_count
+#print axioms Erdos77Conference.conference_of_saturated_edges
 
 end Erdos77Conference
