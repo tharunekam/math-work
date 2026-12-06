@@ -1,0 +1,55 @@
+name: Verify W868 Erdős 595
+on:
+  push:
+    branches: [research/math-fleet/w868]
+    paths:
+      - research/math-fleet/workers/w868/experiments/*.lean
+      - research/math-fleet/workers/w868/proofs/Erdos595.erdos_595*.lean
+      - research/math-fleet/workers/w868/reductions/Erdos595.erdos_595*.lean
+      - research/math-fleet/workers/w868/ci/verify.sh
+      - .github/workflows/w868-erdos595.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      UPSTREAM_BASE: 1a2df0ad7cafa9b1c04c903310e3f1a9ddf0e6c1
+      FORMAL_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w868
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM_BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos595.erdos_595*.lean
+            /proofs/Erdos595.erdos_595*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL_PIN }}
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and check sources
+        run: bash evidence/research/math-fleet/workers/w868/ci/verify.sh
+      - name: Preserve digests, commands, stdout and verdicts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-erdos595-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipts/
+          if-no-files-found: error
