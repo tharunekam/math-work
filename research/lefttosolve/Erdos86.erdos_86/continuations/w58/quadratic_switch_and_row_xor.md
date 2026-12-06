@@ -55,3 +55,45 @@ the construction costs $o(1)$ of the host edges. In particular one may take $S_n
 The independent program enumerates all 15 square-free local patterns and all 240 corner/phase choices and checks the four-cube loss example. In a deterministic 14-cube instance, 375 protected faces test all pairs of affine additions on two control bits that ignore their own axis, along a seven-pair axis cover. After planting, it greedily saturates the actual graph, checks every remaining missing edge has a detour and every one of the 372,736 squares is square-free. All 375 planted patterns persist. The 393 nonzero test-code pairs have 1,167 explicit full-square witnesses. The asymptotic circuit-size result uses the sampling argument above.
 
 The unrestricted existential replacement question remains equivalent to the cofinal sparse-witness problem. On its compact limiting maximum-density face vacancy attains a minimum. A strict vacancy decrease that preserves that density at each positive-vacancy minimizer would already prove vanishing minimum, even without a uniform contraction factor. The switching obstruction above concerns proposed operations on a given graph and leaves unrelated replacements open.
+
+## Sharp row noise bounds from the switched Gram matrix
+
+The following estimates permit all edge patterns, including a full square. For each unordered axis pair let $a_{ij}$ be the fraction of its squares with two adjacent edges, and let $c_{ij}$ be the fraction with either zero, four, or two parallel edges. Let $a,c$ be the corresponding averages. Put $\sigma_i=2f_i-1$. Let $B$ be any symmetric binary matrix on the axes, with zero diagonal, and put $\tau_i=\sigma_i\chi_{B_i}$, where $\chi_{B_i}$ denotes the Walsh character on row $i$ of $B$. These signs result from the vertex quadratic having Hessian $B$. The Gram matrix $G_{ij}=\mathbb E(\tau_i\tau_j)$ has diagonal one and obeys
+$$
+ |G_{ij}|\le M_{ij},\qquad
+ M_{ij}=\begin{cases}a_{ij}& B_{ij}=1,\\ c_{ij}& B_{ij}=0,\end{cases}
+ \quad M_{ii}=0.
+$$
+Indeed on a fixed $ij$-square the two incident signs are functions of opposite bits, so their four-corner product average vanishes unless both parallel pairs are constant. The quadratic switch toggles their agreement statuses simultaneously when $B_{ij}=1$. The magnitude of the surviving corner average is one.
+
+Consequently, for any real vertex function $g$ of uniform $L^2$ norm one,
+$$
+ \sum_i|\mathbb E(g\tau_i)|^2\le1+\|M\|_{\rm op}.
+ \tag{1}
+$$
+To see this apply Cauchy--Schwarz to $\langle g,\sum u_i\tau_i\rangle$ for unit $u$, and use $u^\mathsf T G u\le1+|u|^\mathsf TM|u|$. In particular if $a=0$ the transverse-parity-switched rows are orthonormal.
+
+Draw an axis $i$ uniformly, then a set $S$ with probabilities $\widehat{\sigma_i}(S)^2$. This is a probability distribution by Parseval and $i\notin S$. Let $K=|S|$. For $0\le l\le n-1$, and $n\ge2$,
+$$
+ \mathbb E\frac{\binom K l}{\binom{n-1}l}
+ \le\frac1{l+1}+\min\{\sqrt a,\,la/2\}.                            \tag{2}
+$$
+On a uniformly random $(l+1)$-face apply (1) to $g=1$, with $B$ having all off-diagonal entries one. Write $m=l+1$ and $a_F$ for the adjacent-two fraction on the face. The sum of squared transverse coefficients is at most $1+\sqrt{m(m-1)a_F}$ by the Frobenius norm, since $a_{ij,F}^2\le a_{ij,F}$. It is also at most $1+\binom m2 a_F$: decompose $M$ into its individual symmetric pair matrices, each of norm $a_{ij,F}$. Average over the face and divide by $m$, using $\mathbb E a_F=a$ and concavity for the square root. For $m=1$ the trivial bound is equality. To identify the left side, fix the free axes $J$ and $i\in J$. Averaging the squared restricted coefficient for $J\setminus\{i\}$ over the exterior bits gives precisely $\sum_{S\supseteq J\setminus\{i\}}\widehat\sigma_i(S)^2$, by orthogonality of the exterior characters. Averaging $J$ proves (2). With $B=0$ the same argument bounds $\mathbb E\binom{n-1-K}l/\binom{n-1}l$ with $c$ in place of $a$.
+
+Let $y$ be a $\rho$-correlated copy of the uniform root $x$, so each bit is independently kept with probability $\rho$ and otherwise resampled fairly. For the transverse switch $\tau_i=\sigma_i\chi_{\neg i}$,
+$$
+ \frac1n\sum_i\mathbb E[\tau_i(x)\tau_i(y)]
+ \le\frac{1-\rho^n}{n(1-\rho)}
+       +\min\{\sqrt a,\,(n-1)(1-\rho)a/2\},\qquad 0\le\rho<1.      \tag{3}
+$$
+The left side is $\mathbb E\rho^{n-1-K}$. Expand $\rho^{n-1-K}=\sum_l\binom Kl (1-\rho)^l\rho^{n-1-l}$ and apply (2), equivalently averaging over $l\sim\mathrm{Bin}(n-1,1-\rho)$. The uniform benchmark arises from $\mathbb E[1/(l+1)]$. The bound also holds for the original rows $\sigma_i$ after replacing $a$ by $c$. These statements concern autocorrelation of the individual rows; the directions may have unrelated means and Walsh supports.
+
+All the bounds $1/(l+1)$ for $a=0$ are attained simultaneously by the triangular signing $\sigma_i=\chi_{\{1,\ldots,i-1\}}$. For each axis pair exactly one parallel pair changes, so every square has odd size. The degree $K$ is uniform on $0,\ldots,n-1$. Whenever $a=0$, equality in (3) at a single $0<\rho<1$ forces equality of every factorial moment in (2), as the binomial coefficients in the mixture have positive weights. Factorial moments determine the distribution of $K$, so it must then be this uniform distribution. The first degree moment moreover satisfies the exact identity
+$$
+ \mathbb E[K/(n-1)]=(1+a-c)/2.                                    \tag{4}
+$$
+Indeed the normalized first Walsh moment is the mean probability that a row changes across another axis. The two per-face change indicators total zero on the three types comprising $c$, one on an odd face, and two on an adjacent-two face. Thus finite equality for $a=0$ forces $c=0$ as well.
+
+There is an analogous cofinal rigidity statement. If $a_n\to0$, take any fixed $u>0$ and $\rho_n=1-u/n$ in sufficiently large dimensions. Saturation of (3) in the limit, meaning that the left side tends to $(1-e^{-u})/u$, is equivalent to $K/(n-1)$ converging in law to the uniform distribution on $[0,1]$. Indeed every subsequential limit has its $l$th moment bounded by $1/(l+1)$ for fixed $l$, using (2) and the elementary approximation of normalized falling powers by ordinary powers. Its transverse noise is $\int e^{-u(1-t)}d\mu(t)$. All coefficients of this exponential series in $t$ are strictly positive, so equality with the uniform integral forces all moments to coincide with the uniform moments. Polynomial approximation on $[0,1]$ determines the measure. The converse follows by continuity. In particular the empty, opposite-two and full frequencies all tend to zero by (4). This supplies a sufficient vacancy criterion under the specified adjacent-face and noise hypotheses. It does not show that an unrestricted extremizer satisfies them.
+
+The spectral replay covers every Boolean edge assignment in dimensions two and three. On the three-cube it checks 98,304 Hessian pair entries, 98,304 exact face/global Fourier projection identities, and 24,576 finite factorial-moment inequalities. All 96 three-cube equality tests at noise correlation $1/2$ have uniform row-level mass and only odd faces.

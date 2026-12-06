@@ -143,5 +143,86 @@ function lockedCodeExample(){
   return {dimension:n,protectedFaces:tests.length,sites:forbid.reduce((a,b)=>a+b,0),
     before,added,after,nonzeroCodewordPairs:pairs,fullWitnesses:witnesses};
 }
-process.stdout.write(JSON.stringify({local:checkLocalSwitch(),covered:coveredFour(),
+
+// Check the two extreme symmetric phases (zero and all off-diagonal
+// entries), their restriction identities, and all Hessians on Q2/Q3.
+function testSpectral(n){
+  const N=2**n,E=n*N/2,axes=[...Array(n).keys()];
+  const pairs=[];
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pairs.push([i,j]);
+  const choose=(a,b)=>b<0||b>a?0:b===0?1:b===1?a:a*(a-1)/2;
+  const pop=x=>{let h=0;while(x){x&=x-1;h++;}return h;};
+  let gramPairs=0,projected=0,finiteMoments=0,sharpNoise=0,unconditioned=0;
+  for(let graph=0;graph<2**E;graph++){
+    const sig=axes.map(i=>Array.from({length:N},(_,x)=>2*((graph>>edgeId(n,x,i))&1)-1));
+    const walsh=sig.map(w=>Array.from({length:N},(_,S)=>
+      w.reduce((z,s,x)=>z+s*(1-2*parity(x&S)),0)));
+    const af=Array.from({length:n},()=>Array(n).fill(0)),cf=af.map(r=>r.slice());
+    for(const [i,j] of pairs)for(let x=0;x<N;x++){
+      const di=sig[i][x]!==sig[i][x^(1<<j)],dj=sig[j][x]!==sig[j][x^(1<<i)];
+      if(di&&dj)af[i][j]++;
+      if(!di&&!dj)cf[i][j]++;
+    }
+    for(let mask=0;mask<2**pairs.length;mask++){
+      const B=axes.map(()=>0);
+      for(let k=0;k<pairs.length;k++)if((mask>>k)&1){
+        const [i,j]=pairs[k];B[i]|=1<<j;B[j]|=1<<i;
+      }
+      for(const [i,j] of pairs){
+        const value=sig[i].reduce((z,a,x)=>z+a*sig[j][x]*(1-2*parity(x&(B[i]^B[j]))),0);
+        assert.ok(Math.abs(value)<=(((B[i]>>j)&1)?af:cf)[i][j]);
+        gramPairs++;
+      }
+    }
+    const counts=Array(n).fill(0);
+    for(const i of axes)for(let S=0;S<N;S++)if(!((S>>i)&1))
+      counts[pop(S)]+=walsh[i][S]**2;
+    const faceDen=N*pairs.length;
+    const adj=pairs.reduce((z,[i,j])=>z+af[i][j],0);
+    const con=pairs.reduce((z,[i,j])=>z+cf[i][j],0);
+    assert.equal(2*faceDen*counts.reduce((z,t,k)=>z+k*t,0),
+      (n-1)*n*N*N*(faceDen+adj-con));unconditioned++;
+    for(const far of [false,true]){
+      const d=far?adj:con;
+      for(let l=0;l<n;l++){
+        const num=counts.reduce((z,t,k)=>z+choose(far?k:n-1-k,l)*t,0);
+        const den=n*N*N*choose(n-1,l);
+        const diff=Math.max(0,(l+1)*num-den);
+        assert.ok(diff*2*faceDen<=den*(l+1)*l*d);
+        assert.ok(diff**2*faceDen<=den**2*(l+1)**2*d);
+        finiteMoments++;
+      }
+      // At rho=1/2 all terms have an integer common denominator.
+      const num=counts.reduce((z,t,k)=>z+t*(2**(far?k:n-1-k)),0);
+      const benchmark=(N-1)*N*N,den=n*N*N*(N/2);
+      const gap=Math.max(0,num-benchmark);
+      assert.ok(4*faceDen*gap<=den*(n-1)*d);
+      assert.ok(gap**2*faceDen<=den**2*d);
+      if(d===0&&num===benchmark){
+        assert.ok(counts.every(z=>z===N*N));
+        assert.equal(adj+con,0);sharpNoise++;
+      }
+      for(let J=1;J<N;J++){
+        const m=pop(J);
+        for(const i of axes)if((J>>i)&1){
+          let sum=0;
+          for(let z=0;z<N;z++)if(!(z&J)){
+            let coef=0;
+            for(let x=J;;x=(x-1)&J){
+              coef+=sig[i][x|z]*(1-2*parity(x&(far?(J^(1<<i)):0)));
+              if(!x)break;
+            }
+            sum+=coef**2;
+          }
+          const global=walsh[i].reduce((v,h,S)=>v+
+            ((S&J)===(far?(J^(1<<i)):0)?h*h:0),0);
+          assert.equal(sum*2**(n-m),global);projected++;
+        }
+      }
+    }
+  }
+  return {n,graphs:2**E,gramPairs,projected,finiteMoments,sharpNoise,firstInfluence:unconditioned};
+}
+
+process.stdout.write(JSON.stringify({spectral:[2,3].map(testSpectral),local:checkLocalSwitch(),covered:coveredFour(),
   locked:lockedCodeExample()},null,2)+"\n");

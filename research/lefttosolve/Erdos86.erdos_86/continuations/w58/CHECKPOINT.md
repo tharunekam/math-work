@@ -1,3 +1,7 @@
+## Three-coordinate criteria for the unrestricted problem, 11:09 UTC
+
+A surplus in twice the edge density plus the fraction of empty squares forces two measurable patterns in three-dimensional faces. One compares the parities of opposite square faces and survives arbitrary vertex switching. The other compares four parallel edges. Each yields an equivalent cofinal extremal criterion. The existence of the needed near-maximizers remains open. The proof and exact finite replay are in [three_coordinate_price.md](three_coordinate_price.md). The [switching note](quadratic_switch_and_row_xor.md) now includes sharp Fourier and noise bounds.
+
 ## Root degree, signed vacancy and exact row modifications, 10:53 UTC
 
 A [marked row theorem](marked_algebraic_degree.md) shows that a positive fraction of vertices with normalized degree above one half forces positive mean Hamming distance from every fixed-degree family of binary polynomials. The theorem allows an arbitrary common vertex weight. It gives a signed-vacancy bound for this class. A [protected-square construction](quadratic_switch_and_row_xor.md) precludes every exact simple row addition on suitable saturated near-maximizers, while leaving global replacements and changes followed by repairs open.
