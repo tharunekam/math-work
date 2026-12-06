@@ -38,7 +38,7 @@ def main():
             "Y_lt_2776620_through_997",
         ]),
         "DyadicWheel": ("Fleet687.DyadicWheel", [
-            "dyadic_tail_card", "mass_le_card_div", "mass_four_fifths",
+            "dyadic_tail_card", "mass_le_card_div", "shell_mass", "doubling_shell_mass", "mass_four_fifths",
             "Y_below_dyadic_window", "Y_subexponential_all_cutoffs",
         ]),
         "DyadicReal": ("Fleet687.DyadicWheel", ["log_Y_add_one_le", "Y_add_one_le_exp"]),
@@ -46,6 +46,9 @@ def main():
         "IntersectionCounts": ("Fleet687.Bonferroni", ["moment_eq_intersections","intersection_is_class","class_count_bounds","assignment_intersection_bounds","moment_bounds","Y_lt_of_prime_products"]),
         "EulerBounds": ("Fleet687.Bonferroni", ["two_euler_products","omitted_mass","signed_subset_sum","lower_truncated_density","half_density"]),
         "Quasipolynomial": ("Fleet687.Bonferroni", ["sum_by_card","Y_lt_by_truncated_sieve","term_count","Y_quasipolynomial"]),
+        "BlockProduct": ("Fleet687.Bonferroni", ["product_lower_of_factor_bounds"]),
+        "BlockMoments": ("Fleet687.Bonferroni", ["block_weight_bounds", "retain_half", "geometric_error_budget"]),
+        "BlockShell": ("Fleet687.Bonferroni", ["dyadic_block_estimates"]),
         "PrimeCountBridge": ("Fleet687.PrimeCount", [
             "covered_lt_window", "prime_count_majorant", "eventually_log_square",
             "little_o_of_quadratic", "residual_of_quadratic",

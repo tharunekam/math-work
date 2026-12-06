@@ -17,6 +17,7 @@ on:
       - 'research/math-fleet/workers/w843/quadratic/IntersectionCounts.lean'
       - 'research/math-fleet/workers/w843/quadratic/EulerBounds.lean'
       - 'research/math-fleet/workers/w843/quadratic/Quasipolynomial.lean'
+      - 'research/math-fleet/workers/w843/quadratic/Block*.lean'
       - 'research/math-fleet/workers/w843/quadratic/quasipolynomial.*'
       - 'research/math-fleet/workers/w843/quadratic/euler.*'
       - 'research/math-fleet/workers/w843/quadratic/intersections.*'
@@ -163,6 +164,9 @@ jobs:
           cd formal
           lake env python3 -I "$src/check.py" "$src/DyadicWheel.lean" "$results"
           lake env python3 -I "$src/check.py" "$src/DyadicReal.lean" "$results"
+          for module in BlockProduct BlockMoments BlockShell; do
+            lake env python3 -I "$src/check.py" "$src/$module.lean" "$results"
+          done
       - name: Verify the odd-order sieve truncation and its canonical covering consequence
         if: success() || failure()
         run: |

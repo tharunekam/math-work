@@ -7,6 +7,8 @@ on:
       - 'research/math-fleet/workers/w843/quadratic/Dyadic*.lean'
       - 'research/math-fleet/workers/w843/quadratic/Quasipolynomial.lean'
       - 'research/math-fleet/workers/w843/quadratic/BlockProduct.lean'
+      - 'research/math-fleet/workers/w843/quadratic/BlockMoments.lean'
+      - 'research/math-fleet/workers/w843/quadratic/BlockShell.lean'
       - 'research/math-fleet/workers/w843/quadratic/block-sieve.mjs'
       - 'research/math-fleet/workers/w843/quadratic/AffineCapacity*.lean'
       - 'research/math-fleet/workers/w843/quadratic/ReducedCenters.lean'
@@ -87,7 +89,7 @@ jobs:
               transport) modules=(WeightedCover Transport Alignment109 Alignment137); origin="$src/finite-next" ;;
               wheel) modules=(WheelReflection); origin="$src/quadratic" ;;
               centers) modules=(ReducedCenters); origin="$src/quadratic" ;;
-              block) modules=(BlockProduct); origin="$src/quadratic" ;;
+              block) modules=(BlockProduct BlockMoments); origin="$src/quadratic" ;;
             esac
             printf '%s\n' "${modules[@]}" > "$tree/modules.txt"
             for module in "${modules[@]}"; do cp "$origin/$module.lean" "$tree/"; done
@@ -111,7 +113,7 @@ jobs:
           cd formal
           lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee "$out/import-build.log"
           test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/687.olean
-          for module in QuadraticResidual AffineCapacity AffineCapacityExamples DyadicWheel DyadicReal; do
+          for module in QuadraticResidual AffineCapacity AffineCapacityExamples DyadicWheel DyadicReal BlockProduct BlockMoments BlockShell; do
             lake env python3 -I "$src/check.py" "$src/$module.lean" "$out"
           done
       - name: Compile the four-module quasipolynomial sieve against the original canonical covering length

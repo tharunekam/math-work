@@ -35,6 +35,8 @@ The first inequality counts the $s!$ permutations of each squarefree product in 
 $$
 \sum_j (u_j-l_j)/u_j \le 81\sum_{j\ge0}2^{-11-2j}<1/2.
 $$
+The finite Euler-product expansion also avoids the factorial estimate. It gives $2^s(u_j-l_j)\\le \\prod_{p\\in P_j}(1+2/p)\\le e^4<81$. Together with $u_j\\ge1/81$, the total relative error is at most $6561(4/3)/2^{15}<1/2$. This is the estimate in the Lean block-moment source.
+
 Consequently the mean lower polynomial, including the prime 2, is at least half the ordinary full-period survival density. That density is at least $1/x$, by comparison with the telescoping product of $1-1/n$ over **all** $2\le n\le x$.
 
 ## Rounding on the actual finite interval

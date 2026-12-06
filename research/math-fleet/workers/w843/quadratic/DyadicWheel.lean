@@ -75,6 +75,41 @@ theorem mass_le_card_div {z x : ℕ} (pos : 0 < z) :
       simpa only [one_div] using reciprocal
     _ = _ := by simp [div_eq_mul_inv, nsmul_eq_mul]
 
+/-- Reciprocal prime mass in one dyadic shell is at most 2/m. -/
+theorem shell_mass (m : ℕ) (positive : 0 < m) :
+    mass (2^m) (2^(m+1)) ≤ 2 / (m : ℝ) := by
+  let K := (tail (2^m) (2^(m+1))).card
+  have mp : 0 < (m : ℝ) := by exact_mod_cast positive
+  calc
+    _ ≤ (K : ℝ) / ((2^m : ℕ) : ℝ) := mass_le_card_div (by positivity)
+    _ ≤ _ := by
+      apply (div_le_div_iff₀ (by positivity) mp).mpr
+      have scaled : (m : ℝ) * (K : ℝ) ≤ 2 * ((2^m : ℕ) : ℝ) := by exact_mod_cast dyadic_tail_card m
+      nlinarith only [scaled]
+
+/-- The primes between 2^a and 2^(2a) have total reciprocal weight at most two. -/
+theorem doubling_shell_mass (a : ℕ) (positive : 0 < a) :
+    mass (2^a) (2^(2*a)) ≤ 2 := by
+  have ap : 0 < (a : ℝ) := by exact_mod_cast positive
+  have one (i : ℕ) : mass (2^(a+i)) (2^(a+i+1)) ≤ 2 / (a : ℝ) := by
+    apply (shell_mass (a+i) (by omega)).trans
+    apply div_le_div_of_nonneg_left (by norm_num) ap
+    exact_mod_cast (Nat.le_add_right a i)
+  have partial_sum (k : ℕ) : mass (2^a) (2^(a+k)) ≤ (k : ℝ) * (2 / (a : ℝ)) := by
+    induction k with
+    | zero => simp [mass_self]
+    | succ k ih =>
+      have low : (2 : ℕ)^a ≤ 2^(a+k) := Nat.pow_le_pow_right (by decide) (by omega)
+      have high : (2 : ℕ)^(a+k) ≤ 2^(a+k+1) := Nat.pow_le_pow_right (by decide) (by omega)
+      rw [show a+(k+1)=a+k+1 by omega, mass_add low high]
+      calc
+        _ ≤ (k : ℝ) * (2 / (a : ℝ)) + 2 / (a : ℝ) := add_le_add ih (one k)
+        _ = _ := by push_cast; ring
+  rw [two_mul]
+  calc
+    _ ≤ (a : ℝ) * (2 / (a : ℝ)) := partial_sum a
+    _ = 2 := by field_simp
+
 /-- Summing j successive dyadic blocks after 2^(4j) costs at most one half. -/
 theorem mass_four_fifths (j : ℕ) (positive : 0 < j) :
     mass (2 ^ (4 * j)) (2 ^ (5 * j)) ≤ 1 / 2 := by
@@ -174,3 +209,6 @@ end Fleet687.DyadicWheel
 #print axioms Fleet687.DyadicWheel.mass_four_fifths
 #print axioms Fleet687.DyadicWheel.Y_below_dyadic_window
 #print axioms Fleet687.DyadicWheel.Y_subexponential_all_cutoffs
+
+#print axioms Fleet687.DyadicWheel.shell_mass
+#print axioms Fleet687.DyadicWheel.doubling_shell_mass
