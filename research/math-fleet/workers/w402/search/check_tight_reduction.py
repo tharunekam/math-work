@@ -4,13 +4,14 @@ import json
 from pathlib import Path
 import re
 
+from check_physical_cases import native_environment
 from run_native_nine import write_json
 from run_packed_benchmark import axiom_audit
 from unrestricted_kernel import compile_stages, environment, sha
 
 
-def main(worker, mathlib, work, manifest_name='tight-reduction.json'):
-    if manifest_name not in ('tight-reduction.json', 'growth-kernel-pilot.json', 'partial-order-kernel.json'):
+def main(worker, mathlib, work, manifest_name='tight-reduction.json', native_bin=None):
+    if manifest_name not in ('tight-reduction.json', 'growth-kernel-pilot.json', 'partial-order-kernel.json', 'matrix-growth-kernel.json'):
         raise ValueError('unknown graph kernel manifest')
     data, out = work / "kernel", work / "receipts"
     data.mkdir(parents=True, exist_ok=True)
@@ -26,7 +27,10 @@ def main(worker, mathlib, work, manifest_name='tight-reduction.json'):
             raise ValueError("invalid structural theorem source " + name)
         (data / (name + ".lean")).write_bytes(source)
     context = dict(manifest, rows=0)
-    env = environment(worker, mathlib, work, data, out, context, {"base": names})
+    if native_bin is None:
+        env = environment(worker, mathlib, work, data, out, context, {"base": names})
+    else:
+        env = native_environment(worker, data, out, mathlib, native_bin, context, names)
     for stage in manifest["stages"]:
         records = compile_stages([stage], data, out, env)
         for record in records:
@@ -46,4 +50,5 @@ if __name__ == "__main__":
     for label in ["worker", "mathlib", "work"]:
         parser.add_argument(label, type=lambda raw: Path(raw).resolve())
     parser.add_argument("--manifest-name", default="tight-reduction.json")
+    parser.add_argument("--native-bin", type=lambda raw: Path(raw).resolve())
     raise SystemExit(main(**vars(parser.parse_args())))

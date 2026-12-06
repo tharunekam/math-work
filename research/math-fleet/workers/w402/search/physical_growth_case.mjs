@@ -181,7 +181,36 @@ export function traceGrowth(original,distance,depth=3,width=4,bound=21) {
     fuel:Math.max(...heights),extensions:rows.reduce((v,i)=>v+branches[i],0)};
 }
 
-function validateGrowth(bank,host,entry,fuel,counts,bound) {
+function insertMatrixEdge(matrix,x,y) {
+  return matrix | (1n << BigInt(22*x+y)) | (1n << BigInt(22*y+x));
+}
+
+function triangleMatrix(triangle,n) {
+  let matrix=0n;
+  for(let x=1;x<n;x++)for(let y=0;y<x;y++)if((triangle>>BigInt(x*(x-1)/2+y))&1n) {
+    matrix=insertMatrixEdge(matrix,x,y);
+  }
+  return matrix;
+}
+
+function matrixAddress(instruction,matrix) {
+  if(instruction<0||instruction>=1048576)throw Error("instruction outside the twenty-bit address field");
+  return (matrix<<20n)|BigInt(instruction);
+}
+
+function assertMatrixAddress(host,entry,address) {
+  if(Number(address&1048575n)!==entry)throw Error("matrix address changed the instruction");
+  let rest=address>>20n;
+  for(const row of host){
+    if(Number(rest&4194303n)!==row)throw Error("incremental matrix differs from the independently rebuilt graph");
+    rest>>=22n;
+  }
+  if(rest)throw Error("matrix contains phantom vertices");
+}
+
+function validateGrowth(bank,host,entry,fuel,counts,bound,address=null) {
+  if(address!==null)assertMatrixAddress(host,entry,address);
+  const next=(x,y,child)=>address===null?null:matrixAddress(child,insertMatrixEdge(address>>20n,x,y));
   const n=host.length;
   if(fuel<=0||!entry||entry>=bank.length)throw Error("unresolved advice");
   const word=bank[entry],tag=Number(word&7n),r=word>>3n;
@@ -194,10 +223,10 @@ function validateGrowth(bank,host,entry,fuel,counts,bound) {
   if(tag===2){if(named+fresh>=required)throw Error("unproven capacity shortage");}
   else if(tag===3){
     if(y>=n||cardinal(possible&~(1<<y))+fresh>=required)throw Error("unproven forced neighbor");
-    validateGrowth(bank,addNamedEdge(host,x,y),Number(r>>10n),fuel-1,counts,bound);
+    validateGrowth(bank,addNamedEdge(host,x,y),Number(r>>10n),fuel-1,counts,bound,next(x,y,Number(r>>10n)));
   }else if(tag===4){
     if(!fresh||named>=required)throw Error("unproven fresh neighbor");
-    validateGrowth(bank,addNamedEdge(host,x,n),Number(r>>5n),fuel-1,counts,bound);
+    validateGrowth(bank,addNamedEdge(host,x,n),Number(r>>5n),fuel-1,counts,bound,next(x,n,Number(r>>5n)));
   }else if(tag===5||tag===6){
     const needFresh=tag===6 && fresh>0;
     if(cardinal(host[x])+(tag===5?fresh:0)>=required)throw Error("false partition premise");
@@ -206,7 +235,7 @@ function validateGrowth(bank,host,entry,fuel,counts,bound) {
     if(missing!==presence)throw Error("branch omits an admissible neighbor");
     let refs=r>>27n;
     for(let m=missing;m;m&=m-1){const y=31-Math.clz32(m&-m);
-      validateGrowth(bank,addNamedEdge(host,x,y),Number(refs&1048575n),fuel-1,counts,bound);refs>>=20n;}
+      validateGrowth(bank,addNamedEdge(host,x,y),Number(refs&1048575n),fuel-1,counts,bound,next(x,y,Number(refs&1048575n)));refs>>=20n;}
     if(refs)throw Error("trailing child address");
   }else throw Error("invalid opcode");
   return "degree_propagation";
@@ -294,10 +323,16 @@ function growthTable(trace) {
     .replace("let word := guardWord (firstGuard row + before neighbors j)\n      (word % 4194304,word / 4194304)","guardWord (firstGuard row + before neighbors j)");
 }
 
-export function materializeGrowth(original,explicit,distance,depth=3,width=4,bound=21) {
+export function materializeGrowth(original,explicit,distance,depth=3,width=4,bound=21,auditMatrices=false) {
   const trace=groupGrowthBank(traceGrowth(original,distance,depth,width,bound)),counts=Array(7).fill(0);
-  const exclusionCheck=(i,j,host)=>{const m=trace.masks[i];return ((m>>>j)&1)?
-    validateGrowth(trace.bank,host,trace.words[trace.starts[i]+cardinal(m&((1<<j)-1))],trace.fuel,counts,bound):null;};
+  const exclusionCheck=(i,j,host,source)=>{
+    const m=trace.masks[i];
+    if(!((m>>>j)&1))return null;
+    const entry=trace.words[trace.starts[i]+cardinal(m&((1<<j)-1))];
+    const address=auditMatrices?
+      matrixAddress(entry,insertMatrixEdge(triangleMatrix(source.graph,source.n),source.pivot,j)):null;
+    return validateGrowth(trace.bank,host,entry,trace.fuel,counts,bound,address);
+  };
   const output=materialize(original,explicit,distance,trace,{exclusionCheck,guardTable:growthTable(trace)});
   const advice="growthGuard programs growthWord "+trace.fuel+" "+bound;
   output.source=output.source.replace("import DeletionSearch","import GrowthSearch")

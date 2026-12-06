@@ -185,7 +185,8 @@ export function auditPhysical(original,distance,trace,physical,exclusionCheck) {
     "local_search_conclude (total := "+total+") (root := "+(total-1)+")\n"+
     "near db witness ["+Array.from({length:distance+1},(_,v)=>v).join(",")+"]\n";
   const result=auditLean(probe,{banks,ambientCap:trace.bound??21,rankless:true,automatic:distance===4,sharedLayers:true,
-    checkDeletionHint:exclusionCheck ?? ((i,j,host)=>checkHint(trace,i,j,host))});
+    checkDeletionHint:exclusionCheck ? ((i,j,host)=>exclusionCheck(i,j,host,old[trace.rows[i]])) :
+      ((i,j,host)=>checkHint(trace,i,j,host))});
   if(result.rows!==total || result.branch_witnesses!==trace.extensions ||
     (result.witnesses.adjacent_high??0)!==trace.kinds.high ||
     (result.witnesses.proper_deletion??0)!==trace.kinds.deletion ||
