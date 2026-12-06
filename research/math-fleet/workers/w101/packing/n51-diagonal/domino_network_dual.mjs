@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 
-export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squareOnly = true) {
+export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squareOnly = true, completeMonotone = false) {
   const outerWidth = board.side ?? board.w;
   const outerHeight = board.side ?? board.h;
   const originalIsSquare = outerWidth === outerHeight;
@@ -345,8 +345,58 @@ export function orientationNeighbours(board, maxLabel = 126, maxFlips = 2, squar
       selected.pop();
     }
   }
-  for (let size = squareOnly && originalIsSquare ? 2 : 1; size <= maxFlips; size++) choose(0, size, []);
-  return { sourceMask: board.mask, vertices: vertices.length,
+  let enumeration = null;
+  if (completeMonotone) {
+    if (!squareOnly || maxFlips < edges.length || edges.some(edge => edge.c !== 1)) {
+      throw new Error("Complete monotone search requires all original conductances 1 and all flips allowed");
+    }
+    if (edges.length > 50) throw new Error("Enumeration counter exceeds its exact integer range");
+    // The interior Laplacian is positive definite for every choice of positive
+    // conductances. Its Schur complement is the effective doubled conductance
+    // minus 2, so the full determinant has exactly that difference's sign.
+    // Rayleigh monotonicity bounds every unfinished orientation assignment
+    // between the all-1 lower completion and the all-4 upper completion.
+    const order = edges.map((_, i) => i).sort((i, j) => edges[j].height - edges[i].height);
+    const lower = dirichlet.map(row => row.slice());
+    const upper = dirichlet.map(row => row.slice());
+    for (const edge of edges) changeConductance(upper, edge, 3n);
+    enumeration = { nodes: 0, lowerPrunes: 0, upperPrunes: 0, leaves: 0, covered: 0 };
+    function visit(depth, selected) {
+      enumeration.nodes++;
+      const lowerSign = determinant(lower);
+      if (lowerSign > 0n) {
+        enumeration.lowerPrunes++;
+        enumeration.covered += 2 ** (edges.length - depth);
+        return;
+      }
+      if (depth === edges.length) {
+        enumeration.leaves++;
+        enumeration.covered++;
+        if (lowerSign === 0n) testUpdate(selected);
+        return;
+      }
+      if (determinant(upper) < 0n) {
+        enumeration.upperPrunes++;
+        enumeration.covered += 2 ** (edges.length - depth);
+        return;
+      }
+      const index = order[depth];
+      const edge = edges[index];
+      changeConductance(upper, edge, -3n);
+      visit(depth + 1, selected);
+      changeConductance(upper, edge, 3n);
+      changeConductance(lower, edge, 3n);
+      selected.push(index);
+      visit(depth + 1, selected);
+      selected.pop();
+      changeConductance(lower, edge, -3n);
+    }
+    visit(0, []);
+    if (enumeration.covered !== 2 ** edges.length) throw new Error("Incomplete orientation partition");
+  } else {
+    for (let size = squareOnly && originalIsSquare ? 2 : 1; size <= maxFlips; size++) choose(0, size, []);
+  }
+  return { sourceMask: board.mask, vertices: vertices.length, enumeration,
     pairs: tests[2] ?? 0, balancedPairs: balanced[2] ?? 0,
     tests, balanced, rejected, control, results };
 }
@@ -355,5 +405,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [file, maxLabel, maxFlips, mode] = process.argv.slice(2);
   const data = JSON.parse(fs.readFileSync(file, "utf8"));
   const boards = data.seeds ?? data.result?.boards ?? data;
-  console.log(JSON.stringify(boards.map(board => orientationNeighbours(board, Number(maxLabel ?? 126), Number(maxFlips ?? 2), mode !== 'rectangles'))));
+  console.log(JSON.stringify(boards.map(board => orientationNeighbours(board, Number(maxLabel ?? 126), Number(maxFlips ?? 2), mode !== 'rectangles', mode === 'monotone'))));
 }
