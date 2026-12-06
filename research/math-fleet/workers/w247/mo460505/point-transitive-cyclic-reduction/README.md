@@ -1,6 +1,6 @@
 # Every point-transitive (133,3,13) geometry has regular cyclic full automorphism group
 
-Assume a Steiner triple system on 133 points in which each noncollinear triple generates a plane of order 13. If its full automorphism group is point transitive, then this group is **cyclic of order exactly 133**. Thus a search for point-transitive examples needs only cyclic Steiner systems with trivial point stabilizer. The argument leaves both regular cyclic examples and point-intransitive examples open.
+Assume a Steiner triple system on 133 points in which each noncollinear triple generates a plane of order 13. If its full automorphism group is point transitive, then this group is **cyclic of order exactly 133**. Thus a search for point-transitive examples needs only cyclic Steiner systems with trivial point stabilizer. The [complete marked-plane census](cyclic-plane-structure/marked-plane-search/README.md) subsequently excluded the regular cyclic case. Consequently every geometry satisfying the hypothesis is point-intransitive. The argument below provides the reduction used by that census.
 
 The proof uses the preceding intrinsic physical-line parity, the classification of primitive permutation groups at degree 133, the classical prime-degree group classification at degrees 7 and 19, and a finite elementary census on two families of cyclic Steiner systems. It does not assume transitivity on lines or planes.
 
