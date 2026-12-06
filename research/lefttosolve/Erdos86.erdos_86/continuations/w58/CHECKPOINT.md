@@ -1,3 +1,7 @@
+## An unrestricted Fourier-entropy lower bound for the vacancy price, 10:00 UTC
+
+A fixed gap above $2p+v=1$ forces mean directional-row Fourier entropy of order at least $\log\log n$, even when edge density tends to one half. The [proof](private_parity_vacancy_price.md) gives a fixed Hamming separation from private parity sketches of rank $c(\log_2 n)^{1/3}$ for each $c<\sqrt[3]{3}$. It also allows unequal direction weights of vanishing maximum mass. The [replay](private_parity_vacancy_price.json) adds 12,968 weighted selections of pairs sharing a character. The official planner renewed the same W58 assignment through 11:28:07 UTC.
+
 ## Sharp vacancy price for arbitrary bounded private parity sketches, 09:53 UTC
 
 The [private parity theorem](private_parity_vacancy_price.md) gives $2p+v\le1+o(1)$ for every fixed number of linear parity probes per direction, allowing different probes in all rows. The same price holds for diffuse anisotropic directional weights and has $O(1/n)$ error at rank two. Rank-one examples attain all points on the boundary. The [exact replay](private_parity_vacancy_price.json) checked 567,110 conditional products and 283,555 conditional price estimates. A hypothetical unrestricted positive excess would still need its own structural reduction.

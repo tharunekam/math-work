@@ -88,4 +88,34 @@ for(const mi of [0,1,2,3,4])for(const mj of [0,1,2,3,4])for(const oi of [0,1,2])
     assert.ok(2*(mi+mj)+2*zi*zj-8<=2*Math.max(0,mi-2)+2*Math.max(0,mj-2));
     result.binaryRowChecks++;
   }
+result.approximatePairChecks=0;
+for(let den=1;den<=8;den++)for(let ai=0;ai<=den;ai++)for(let zi=0;zi+ai<=den;zi++)
+for(let aj=0;aj<=den;aj++)for(let zj=0;aj+zj<=den;zj++){
+  if(ai>aj)continue;
+  const mi=den+ai-zi,mj=den+aj-zj;
+  assert.ok((mi+mj-2*den)*den+2*zi*zj<=den*(Math.max(mj-den,0)+2*ai));
+  result.approximatePairChecks++;
+}
+result.expensivePairSelections=0;
+const small=spaces(2);
+for(let code=0;code<small.length**4;code++){
+  let rest=code;
+  const V=Array.from({length:4},()=>{const v=small[rest%small.length];rest=Math.floor(rest/small.length);return v;});
+  const B=Math.max(...V.map(v=>v.length-1));
+  if(!B)continue;
+  const pairs=[];
+  for(let i=0;i<4;i++)for(let j=0;j<i;j++)if(V[i].some(a=>a&&V[j].includes(a)))pairs.push([i,j]);
+  for(const w of [[1,1,1,1],[1,2,3,4]])for(let e=1;e<2**pairs.length;e++){
+    const total=w.reduce((a,b)=>a+b,0);
+    const sel=pairs.filter((_,j)=>e&(1<<j));
+    const mass=sel.reduce((a,[i,j])=>a+2*w[i]*w[j],0);
+    let found=false;
+    for(let h=1;h<4;h++){
+      const side=w.reduce((a,p,i)=>a+(V[i].includes(h)?p:0),0);
+      const inside=sel.reduce((a,[i,j])=>a+(V[i].includes(h)&&V[j].includes(h)?2*w[i]*w[j]:0),0);
+      if(side && 8*B*side*total>=mass && 4*B*inside*total*total>=mass*side*side)found=true;
+    }
+    assert.ok(found);result.expensivePairSelections++;
+  }
+}
 process.stdout.write(JSON.stringify(result,null,2)+"\n");
