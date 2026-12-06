@@ -31,7 +31,7 @@ spec.loader.exec_module(module)
 module.TEMP.mkdir(parents=True)
 lean = module.toolchain()
 lake = lean.parent / "lake.exe"
-env = {**os.environ,"PATH":str(lean.parent)+os.pathsep+os.environ["PATH"],"GITHUB_SHA":version,"PYTHONUTF8":"1"}
+env = {**os.environ,"PATH":str(lean.parent)+os.pathsep+os.environ["PATH"],"GITHUB_SHA":os.environ["GITHUB_SHA"],"PYTHONUTF8":"1"}
 def run(argv,name):
     with (results/(name+".log")).open("wb") as out:
         p=subprocess.run([str(x) for x in argv],cwd=formal,env=env,stdout=out,stderr=subprocess.STDOUT)
@@ -50,15 +50,18 @@ for package in manifest["packages"]:
 assert head(formal/".lake/packages/mathlib")=="0df444a360eaa60ab8c11dca51a86af692955474"
 run([lake,"build","FormalConjectures/ErdosProblems/687.lean"],"import-build")
 original = (critical/"check_full.py").read_bytes()
+compatible = (root/"harness/research/math-fleet/workers/w843/research/critical-line/check_full.py").read_bytes()
+assert sha256(compatible).hexdigest() == "bfb8a94510c0708f64eb1669690b3ba71cc389b3817ac5a21656b65b7ac71c8a"
 assert sha256(original).hexdigest() == "d556d4a8e2f6ee0caf58690aeb51594eb9b7a874fb8b7877f0768e5ac863412f"
 old = b'[sys.executable, "-I", str(critical / "build_phases.py")'
 new = b'[sys.executable, "-X", "utf8", "-I", str(critical / "build_phases.py")'
-assert original.count(old)==1
+assert original.count(old)==compatible.count(old)==1
 driver = results/"windows_driver.py"
-driver.write_bytes(original.replace(old,new))
+driver.write_bytes(compatible.replace(old,new))
 provenance = {"asset":module.ASSET,"kernel":actual,"worker":version,"workflow_head":os.environ["GITHUB_SHA"],
               "original_driver_sha256":sha256(original).hexdigest(),"effective_driver_sha256":sha256(driver.read_bytes()).hexdigest(),
-              "only_driver_change":"Explicit UTF-8 mode for the isolated nested Python source generator on Windows.",
+              "compatible_driver_sha256":sha256(compatible).hexdigest(),
+              "driver_changes":["Exact Mathlib finite-sum adapter in the checked 38-module graph.","Explicit UTF-8 for the nested generator on Windows."],
               "source_digests":json.loads((critical/"plan.json").read_bytes())["modules"]}
 (results/"windows-provenance.json").write_text(json.dumps(provenance,indent=2)+"\n",encoding="utf-8")
 command = [lake,"env",sys.executable,"-X","utf8","-I",driver,provider,worker,results,canonical,critical]

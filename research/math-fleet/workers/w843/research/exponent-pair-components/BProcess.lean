@@ -5,9 +5,9 @@ import Mathlib
 
 Copyright (c) 2026 Expdb contributors. Released under the Apache License, Version 2.0.
 The 29 original modules are from teorth/expdb at b6152785cc500eb1cb893d6799883d1f5aaff41b.
-Each numbered section retains every mathematical declaration in its source module.
-Only module imports, module visibility and comment presentation are changed for
-this standalone mathematical check. The manifest records original Git objects.
+Each section retains the original mathematical declarations.
+The finite Big-O sum uses the lambda-shaped theorem provided by the target
+Mathlib release. The manifest records the original Git objects.
 -/
 
 /-! ## Expdb.Basic.Definitions -/
@@ -184,7 +184,7 @@ theorem IsBounded.sum {ι E : Type*} [SeminormedAddCommGroup E] (s : Finset ι)
     {X : ι → VariableObject E} (hX : ∀ j ∈ s, (X j).IsBounded) :
     IsBounded (fun i ↦ ∑ j ∈ s, X j i) := by
   rw [isBounded_iff_isBigO_one]
-  exact Asymptotics.IsBigO.sum fun j hj ↦ (isBounded_iff_isBigO_one _).1 (hX j hj)
+  exact Asymptotics.IsBigO.fun_sum fun j hj ↦ (isBounded_iff_isBigO_one _).1 (hX j hj)
 theorem isBounded_inv_of_norm_ge {X : VariableObject ℝ} {c : ℝ} (hc : 0 < c)
     (hX : ∀ᶠ i in atTop, c ≤ ‖X i‖) : IsBounded (fun i ↦ (X i)⁻¹) := by
   refine ⟨c⁻¹, hX.mono fun i hi ↦ ?_⟩

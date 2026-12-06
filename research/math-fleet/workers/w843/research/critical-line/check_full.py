@@ -97,7 +97,24 @@ def main():
             ledger["modules"].append({"name": name, "blocked_by": blocked})
             save()
             continue
-        compile_source(name, provider / entry["path"], provider)
+        if name == "Expdb.Basic.Asymptotics":
+            old = "  exact Asymptotics.IsBigO.sum fun j hj ↦".encode()
+            new = "  exact Asymptotics.IsBigO.fun_sum fun j hj ↦".encode()
+            if raw.count(old) != 1 or sha256(raw).hexdigest() != "2a615455de5b916251431a16a97737051659169d79aebeb07535e50a3b115b6f":
+                raise ValueError("unexpected finite-sum source")
+            adapted = raw.replace(old, new)
+            if sha256(adapted).hexdigest() != "fbea19cb8a1fc74e81da499aa41cb51d38e7b11e2943079021f3d5aa173d6d27":
+                raise ValueError("unexpected finite-sum adapter")
+            adapted_root = results / "adapted-provider"
+            adapted_file = adapted_root / entry["path"]
+            adapted_file.parent.mkdir(parents=True, exist_ok=True)
+            adapted_file.write_bytes(adapted)
+            ledger["mathlib_version_adapter"] = {"module": name, "original_blob": entry["blob"],
+                "original_sha256": entry["sha256"], "checked_sha256": sha256(adapted).hexdigest(),
+                "from": "Asymptotics.IsBigO.sum", "to": "Asymptotics.IsBigO.fun_sum"}
+            compile_source(name, adapted_file, adapted_root)
+        else:
+            compile_source(name, provider / entry["path"], provider)
 
     def inspect_axioms(name, log, exports):
         for declaration in exports:

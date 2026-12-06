@@ -1,13 +1,12 @@
 {
-  "source_commit": "c19471866150694075daf786566a6225318a15ac",
   "status": "The unchanged upstream checker must accept both shorter proofs before they may replace their complete-source counterparts.",
   "members": {
     "H2": {
-      "source_sha256": "88d5cc71347dffd5e28eec7cbb719c93fad51c85f1268fddfdecf06f39c5a86b",
-      "source_bytes": 486702,
+      "source_sha256": "d3bb42ef21d02ec7fd5491c52be86ac1fb051a86bc578c389912593634d3a54c",
+      "source_bytes": 486675,
       "header_update": [
-        "Each numbered section retains every mathematical declaration in its source module.\nOnly module imports, module visibility and comment presentation are changed for\nthis standalone mathematical check. The manifest records original Git objects.",
-        "The sections retain the definitions and lemmas used in this proof. The two local\ncomparison notations are written as their ordinary definitions. Continuity of\nthe squared norm uses the original continuity lemma directly."
+        "Each section retains the original mathematical declarations.\nThe local comparison notations are expanded, continuity is proved directly,\nand finite Big-O sums use the lambda form supplied by the pinned Mathlib.",
+        "The sections retain the definitions and lemmas used in this proof. The two local\ncomparison notations are written as their ordinary definitions. Continuity of\nthe squared norm uses the original continuity lemma directly.\nFinite Big-O sums use the lambda-shaped lemma in the target Mathlib."
       ],
       "removals": [
         {
@@ -473,14 +472,14 @@
           "last": 4855
         }
       ],
-      "sha256": "d555195b1e205a1d856821c8546a2acd2892cd7b6ce461623c3d19507414570e",
-      "bytes": 386841
+      "sha256": "66bfc31dbd3c63278945de0b5ca45c0a6da068273adcff6cfe7d149a08a2c3a8",
+      "bytes": 386914
     },
     "H3": {
-      "source_sha256": "0b145c846038c1f71b80d637193fdab7b6ad2ceca571a1f67512bd83c73a5098",
-      "source_bytes": 492193,
+      "source_sha256": "fef25ef2e76203b7ce27707c3051c38a8b9fc690ee87a01edfcc5e42313a0116",
+      "source_bytes": 492186,
       "header_update": [
-        "single explicit mathematical argument. Its unconditional proof is the companion\nfile BProcess.lean. This file derives both concrete exponent pairs and the\nnormalized power 27/164 with an arbitrarily small loss. The original theorem\nnames are retained. One private lemma is renamed to preserve module scope.",
+        "single explicit mathematical argument. Its unconditional proof is the companion\nstep H2. This file derives both concrete exponent pairs and the\nnormalized power 27/164 with an arbitrarily small loss. The original theorem\nnames are retained. One private lemma is renamed to preserve module scope.",
         "single explicit hypothesis. Its unconditional proof is the companion step H2.\nThis file derives both concrete exponent pairs and the normalized power 27/164\nwith an arbitrarily small loss. It retains the required definitions and lemmas.\nOne private lemma is renamed to preserve module scope. The two comparison\nnotations are expanded to their original definitions."
       ],
       "removals": [
@@ -986,5 +985,13 @@
       "sha256": "537eb00fdb1601e988a166d408616d072f5e300c88d7e7aa8cfeb37c08c4cde4",
       "bytes": 409917
     }
+  },
+  "source_base_commit": "c19471866150694075daf786566a6225318a15ac",
+  "source_directory": "../prime-gap-packet",
+  "target_version_adaptation": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "module": "Expdb.Basic.Asymptotics",
+    "old": "Asymptotics.IsBigO.sum",
+    "current": "Asymptotics.IsBigO.fun_sum"
   }
 }

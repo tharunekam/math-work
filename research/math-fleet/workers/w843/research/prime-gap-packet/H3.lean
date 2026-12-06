@@ -10,7 +10,7 @@ Copyright (c) 2026 Expdb contributors. Original source released under the Apache
 License, Version 2.0. The 25 source modules come from teorth/expdb at
 b6152785cc500eb1cb893d6799883d1f5aaff41b. The B-process is displayed as a
 single explicit mathematical argument. Its unconditional proof is the companion
-file BProcess.lean. This file derives both concrete exponent pairs and the
+step H2. This file derives both concrete exponent pairs and the
 normalized power 27/164 with an arbitrarily small loss. The original theorem
 names are retained. One private lemma is renamed to preserve module scope.
 -/
@@ -187,7 +187,7 @@ theorem IsBounded.sum {ι E : Type*} [SeminormedAddCommGroup E] (s : Finset ι)
     {X : ι → VariableObject E} (hX : ∀ j ∈ s, (X j).IsBounded) :
     IsBounded (fun i ↦ ∑ j ∈ s, X j i) := by
   rw [isBounded_iff_isBigO_one]
-  exact Asymptotics.IsBigO.sum fun j hj ↦ (isBounded_iff_isBigO_one _).1 (hX j hj)
+  exact Asymptotics.IsBigO.fun_sum fun j hj ↦ (isBounded_iff_isBigO_one _).1 (hX j hj)
 theorem isBounded_inv_of_norm_ge {X : VariableObject ℝ} {c : ℝ} (hc : 0 < c)
     (hX : ∀ᶠ i in atTop, c ≤ ‖X i‖) : IsBounded (fun i ↦ (X i)⁻¹) := by
   refine ⟨c⁻¹, hX.mono fun i hi ↦ ?_⟩

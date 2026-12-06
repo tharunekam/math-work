@@ -18,7 +18,9 @@ jobs:
         with:
           path: harness
           ref: ${{ github.sha }}
-          sparse-checkout: research/math-fleet/workers/w843/research/windows-five-eighths
+          sparse-checkout: |
+            research/math-fleet/workers/w843/research/windows-five-eighths
+            research/math-fleet/workers/w843/research/critical-line
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -65,11 +67,12 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w843-five-eighths-windows-2d9c4252e5d787d4d58cae7aa9d43c8167a24e51
+          name: w843-five-eighths-windows-${{ github.sha }}
           path: |
             results/*.log
             results/*.json
             results/*.txt
             results/sources/
+            results/adapted-provider/
           if-no-files-found: error
           retention-days: 30
