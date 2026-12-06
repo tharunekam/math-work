@@ -77,8 +77,16 @@ theorem only_31 (p t : Nat) (hp : p.Prime) :
     rw [replaceP] at H
     have rem : p%83886=residue r := by unfold residue; omega
     have dp : factor r ∣ p := by
-      rw [← Nat.mod_add_div p 83886]
-      exact Nat.dvd_add (rem.symm ▸ dr) (Nat.dvd_mul_right_of_dvd dm _)
+      obtain ⟨a,ha⟩ := dr
+      obtain ⟨b,hb⟩ := dm
+      refine ⟨a+b*(p/83886),?_⟩
+      calc
+        p = p%83886 + 83886*(p/83886) := (Nat.mod_add_div p 83886).symm
+        _ = residue r + 83886*(p/83886) := by rw [rem]
+        _ = factor r*a + (factor r*b)*(p/83886) := by
+          rw [ha]
+          exact congrArg (fun x : Nat => factor r*a + x*(p/83886)) hb
+        _ = factor r*(a+b*(p/83886)) := by rw [Nat.mul_add,Nat.mul_assoc]
     have eq : factor r=p := (Nat.dvd_prime hp).mp dp |>.resolve_left (by omega)
     have same : residue r=factor r := by
       have pm : p%83886=p := Nat.mod_eq_of_lt (by omega)
