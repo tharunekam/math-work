@@ -1,0 +1,7 @@
+# Order-625 conditional loss at the fifteen identified characteristics
+
+For each first-digit cell with indices s=2a+60i, t=2b+60j, at most **36 of its 15,625** lifts meet the fifteen forbidden residues in the identified order-625 fields. The bound holds for every independent choice of residues at those fields and every a,b in {0,…,29}. The exact sum of individual maxima ranges from 17 to 36 across the 900 cells. In 72 cells the bound is 17; only 36 cells incur the upper bound 36.
+
+The script checks the full Fibonacci period in each field by testing the return state and its maximal proper divisors. Adding 125 to i or j changes its index by 7500, a common period. It stores each of the 125 Fibonacci residues with multiplicity, and similarly stores the squares. Equal multisets may be shared across cells. Exact weighted convolution in the given field yields the maximum over all possible forbidden residues. Summing this quantity over the fifteen fields yields the stated bound. The JSON preserves all per-field peak matrices and both index maps. The two unclassified cofactors of periods 3750 and 7500 require separate estimates for their prime divisors.
+
+Combined with the 234/625 minimum in the preceding conditional lower bound, an available cell retains at least (25×234−36)/15625 = 5814/15625 through these fifteen identified fields, before the two remaining cofactors and all higher orders. The lower bounds and per-cell loss may also be combined at their actual common phase.
