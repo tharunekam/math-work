@@ -1,0 +1,41 @@
+name: W853 order 20 permanent certificate
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths:
+      - '.github/workflows/w853-order20.yml'
+      - 'research/math-fleet/workers/w853/arithmetic/order20-request.json'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 280
+    defaults:
+      run:
+        working-directory: research/math-fleet/workers/w853/arithmetic
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record runtime and precise source
+        run: |
+          git rev-parse HEAD
+          node --version
+          sha256sum deep-jensen-shard.js certify-deep-band-order.js verify-reflected-jensen.js symmetric-moments.js
+      - name: Discover certificate
+        run: node certify-deep-band-order.js 20 jensen-20-certificate.json
+      - name: Retain discovered certificate
+        uses: actions/upload-artifact@v4
+        with:
+          name: w853-order20-discovered
+          path: research/math-fleet/workers/w853/arithmetic/jensen-20-certificate.json
+      - name: Independently replay coverage and lower bounds in exact arithmetic
+        run: |
+          set -o pipefail
+          node verify-reflected-jensen.js jensen-20-certificate.json | tee jensen-20-replay.json
+          sha256sum jensen-20-certificate.json jensen-20-replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w853-order20-replayed
+          path: |
+            research/math-fleet/workers/w853/arithmetic/jensen-20-certificate.json
+            research/math-fleet/workers/w853/arithmetic/jensen-20-replay.json

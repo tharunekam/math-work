@@ -2,11 +2,12 @@
 const {makeOracle}=require("./band-permanent");
 const {reference,makeBank}=require("./band-tangent-proposals");
 function fullShard(n,first,options={}) {
-  if(!Number.isInteger(n)||n<4||n>19||!Number.isInteger(first)||first<1||first>=n)throw Error("invalid order or first band");
+  if(!Number.isInteger(n)||n<4||n>20||!Number.isInteger(first)||first<1||first>=n)throw Error("invalid order or first band");
   const bank=options.bank||makeBank(n), p=BigInt(bank.p), exact=makeOracle(n);
   const id=Array.from({length:n},(_,d)=>d);
   if(exact.value(id,true)!==p)throw Error("natural calibration");
-  const fac=[1];for(let i=1;i<n;i++)fac[i]=fac[i-1]*i;
+  const fac=[1];for(let i=1;i<=n-2;i++)fac[i]=fac[i-1]*i;
+  if(!Number.isSafeInteger(fac[n-2]))throw Error("first-band shard exceeds exact integer coverage");
   const pos=new Uint8Array(n);pos[first]=1;
   const counts=Array.from({length:n},()=>({visited:0,certified:0,newReferences:0,exactLeaves:0}));
   const answers=[];let covered=0,smallestPositive=null; const certificates=[];
