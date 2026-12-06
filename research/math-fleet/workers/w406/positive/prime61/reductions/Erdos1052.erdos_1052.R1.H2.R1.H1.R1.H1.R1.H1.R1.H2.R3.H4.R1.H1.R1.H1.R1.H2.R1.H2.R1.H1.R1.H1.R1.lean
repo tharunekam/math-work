@@ -139,7 +139,8 @@ theorem main : H1 → H2 → H3 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1
           (536870912*2^k.val)=34359738368 ∧
           insert (2^k.val*3^j.val*(∏f∈U,f)-1) ({13,19,43,47,61} \ U)={13,19,43,47,61,191}) := by
         revert k j U hU hk hlo hhi hy hn
-        decide +kernel
+        intro k j U hU
+        fin_cases k <;> fin_cases j <;> fin_cases hU <;> decide +kernel
       rcases hmem with ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩
       · rw [hX,hy,hc,hD]
         exact h0
@@ -187,7 +188,8 @@ theorem main : H1 → H2 → H3 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1
           (4294967296*2^k.val)=549755813888 ∧
           insert (2^k.val*3^j.val*(∏f∈U,f)-1) ({13,43,47,61,151} \ U)={13,43,47,61,151,383}) := by
         revert k j U hU hk hlo hhi hy hn
-        decide +kernel
+        intro k j U hU
+        fin_cases k <;> fin_cases j <;> fin_cases hU <;> decide +kernel
       rcases hmem with ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩
       · rw [hX,hy,hc,hD]
         exact h0
@@ -220,7 +222,8 @@ theorem main : H1 → H2 → H3 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1
           (274877906944*2^k.val)=2199023255552 ∧
           insert (2^k.val*3^j.val*(∏f∈U,f)-1) ({13,43,47,61,151,191} \ U)={13,43,47,151,191,487}) := by
         revert k j U hU hk hlo hhi hy hn
-        decide +kernel
+        intro k j U hU
+        fin_cases k <;> fin_cases j <;> fin_cases hU <;> decide +kernel
       rcases hmem with ⟨hy,hc,hD,hX⟩
       · rw [hX,hy,hc,hD]
         exact h0

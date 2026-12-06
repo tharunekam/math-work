@@ -75,7 +75,8 @@ function renderPrime61(input) {
     lines.push(
       "      have hmem : " + equations.join(" ∨\n        ") + " := by",
       "        revert k j U hU hk hlo hhi hy hn",
-      "        decide +kernel",
+      "        intro k j U hU",
+      "        fin_cases k <;> fin_cases j <;> fin_cases hU <;> decide +kernel",
       "      rcases hmem with " + children.map(() => "⟨hy,hc,hD,hX⟩").join(" | "),
     );
     for (const index of children.keys()) {

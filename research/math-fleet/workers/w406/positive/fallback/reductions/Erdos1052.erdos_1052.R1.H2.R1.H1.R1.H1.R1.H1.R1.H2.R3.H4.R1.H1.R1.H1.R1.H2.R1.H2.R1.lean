@@ -154,7 +154,8 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H
         (2^k.val*3^j.val*(∏f∈U,f)-1=127 ∧ (2-j.val)=2 ∧ (16777216*2^k.val)=2147483648 ∧
           insert (2^k.val*3^j.val*(∏f∈U,f)-1) ({13,19,31,43} \ U)={13,19,31,43,127}) := by
         revert k j U hU hk hlo hhi hy hn
-        decide +kernel
+        intro k j U hU
+        fin_cases k <;> fin_cases j <;> fin_cases hU <;> decide +kernel
       rcases hmem with ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩ | ⟨hy,hc,hD,hX⟩
       · rw [hX,hy,hc,hD]
         exact h47

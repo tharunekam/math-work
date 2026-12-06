@@ -4,6 +4,10 @@ on:
     branches: [research/math-fleet/w406]
     paths:
       - .github/workflows/w406-positive.yml
+      - research/math-fleet/workers/w406/positive/check_bounded.py
+      - research/math-fleet/workers/w406/positive/prime61/reductions/**
+      - research/math-fleet/workers/w406/positive/prime61/render.mjs
+      - research/math-fleet/workers/w406/positive/prime61/render-input.json
       - research/math-fleet/workers/w406/positive/ProofSort.lean
       - research/math-fleet/workers/w406/positive/PositiveOneStep.lean
       - research/math-fleet/workers/w406/positive/prepare.py
@@ -54,7 +58,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && !contains(github.event.head_commit.message, '[prime47]') && !contains(github.event.head_commit.message, '[bounded]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -691,3 +695,143 @@ jobs:
           name: w406-prime47-stock-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: warn
+
+  bounded_compact:
+    permissions:
+      contents: write
+    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[compact]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    concurrency:
+      group: math-fleet-w406-bounded-compact
+      cancel-in-progress: true
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    env:
+      MODE: compact
+      BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.lean
+      ELAN_HOME: ${{ github.workspace }}/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      CHECK_MEM: "6G"
+    steps: &w406_bounded_steps
+      - name: Read the claimed checker and exact private continuation sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w406/positive/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the unchanged complete candidate from its original commit
+        if: env.MODE == 'compact'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          ref: f8aa34975f03fffdb9411f5b91f659a4d8f4f58e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w406/positive/compact-release/proofs/
+      - name: Read the exact canonical checker and original prerequisite chain
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean
+      - name: Read the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Construct exact single-file commits and return the worktree to the target parent
+        run: python3 work/research/math-fleet/workers/w406/positive/check_bounded.py stage "$GITHUB_WORKSPACE"
+      - name: Reuse the canonical bubblewrap setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v bwrap > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap > /dev/null; }
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --unshare-all --die-with-parent --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \
+            --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp /usr/bin/true
+          mkdir -p "$BC"
+          free -m > results/memory-before.txt
+          df -h > results/disk-before.txt
+      - name: Install the exact Lean and Mathlib toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Run the unchanged official commit-mode sandbox
+        run: python3 work/research/math-fleet/workers/w406/positive/check_bounded.py check "$GITHUB_WORKSPACE"
+      - name: Preserve final resource observations
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results
+          free -m > results/memory-after.txt
+          df -h > results/disk-after.txt
+      - name: Commit the complete native receipt
+        if: always() && hashFiles('results/ancestor-blobs.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w406/positive/check_bounded.py save "$GITHUB_WORKSPACE"
+      - name: Retain source hashes and every checker diagnostic
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-bounded-${{ env.MODE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+
+  bounded_prime61:
+    permissions:
+      contents: write
+    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[prime61]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    concurrency:
+      group: math-fleet-w406-bounded-prime61
+      cancel-in-progress: true
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    env:
+      MODE: prime61
+      BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+      ELAN_HOME: ${{ github.workspace }}/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      CHECK_MEM: "6G"
+    steps: *w406_bounded_steps
