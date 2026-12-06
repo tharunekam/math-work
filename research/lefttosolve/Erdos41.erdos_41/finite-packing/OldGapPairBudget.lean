@@ -1,6 +1,7 @@
 module
 prelude
 public import PairRowCharges
+public import Init.ByCases
 
 @[expose] public section
 namespace Erdos41.OldGapPairBudget
@@ -170,6 +171,7 @@ theorem old_gap_row_norm {P : Nat → Prop} (unique : ListTripleBridge.Unique P)
     (nx : total (fun z => (v x z)^2) sites ≤ R)
     (ny : total (fun z => (v y z)^2) sites ≤ R) :
     total (fun r : Quad => v r.a r.b * v r.c r.e) rows ≤ 4*R := by
+  classical
   have included := rows_in_orientations unique hx hy different rows sites valid covered fixed
   have mass := cover_total rows (sites.flatMap (orientations x y)) nd included
     (pairCost v) (fun r => Int.mul_nonneg (pos r.a r.b) (pos r.c r.e))
