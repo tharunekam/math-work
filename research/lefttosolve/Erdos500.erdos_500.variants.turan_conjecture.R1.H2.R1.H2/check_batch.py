@@ -108,8 +108,10 @@ raise SystemExit(subprocess.call(["lean", *sys.argv[1:]]))
         blocked = [d for d in dependencies[file] if not records[d].get("importable", records[d]["passed"])]
         if blocked:
             return {"sha256": hashes[file], "passed": False, "importable": False, "skipped_dependencies": blocked}
-        if cache.get(file, {}).get("key") == key and obj.exists():
-            return cache[file]["record"]
+        cached = cache.get(file, {})
+        if (cached.get("key") == key and obj.is_file()
+                and cached.get("object_sha256") == digest(obj.read_bytes())):
+            return cached["record"]
         obj.unlink(missing_ok=True)
         cmp = command(env_cmd + ["-o", str(obj), file])
         record = {"sha256": hashes[file], "compile": cmp, "passed": False}
@@ -121,7 +123,7 @@ raise SystemExit(subprocess.call(["lean", *sys.argv[1:]]))
             audited = clean_audit(manifest[file], audit)
             record.update(audit=audit, importable=audited, passed=audited and not cmp["output"].strip())
         if record.get("importable", False):
-            cache[file] = {"key": key, "record": record}
+            cache[file] = {"key": key, "object_sha256": digest(obj.read_bytes()), "record": record}
         return record
 
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -133,7 +135,9 @@ raise SystemExit(subprocess.call(["lean", *sys.argv[1:]]))
                 records[file] = result
                 print(file, "passed" if result["passed"] else result.get("compile", {}).get("output",
                       "waiting for " + ", ".join(result.get("skipped_dependencies", []))), flush=True)
-    cache_path.write_text(json.dumps(cache), encoding="utf-8")
+    cache_tmp = cache_path.with_name(cache_path.name + ".tmp")
+    cache_tmp.write_text(json.dumps(cache), encoding="utf-8")
+    cache_tmp.replace(cache_path)
     report = {"commit": args.revision, "scope": "registered" if registered else "all",
               "lean": command(["lean", "--version"]),
               "platform": {"system": platform.system(), "machine": platform.machine()},

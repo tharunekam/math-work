@@ -6,6 +6,9 @@ name: Verify W390 registered proof and research lemmas on native Windows
     paths:
       - '.github/workflows/w390-windows.yml'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/check_batch.py'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/check_batch_cache.py'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/publish_receipt_blob.py'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/test_publish_receipt_blob.py'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/helpers.json'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/candidate-binding.json'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/W390*.lean'
@@ -20,6 +23,8 @@ concurrency:
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
+    permissions:
+      contents: write
     runs-on: windows-2022
     timeout-minutes: 150
     defaults:
@@ -49,6 +54,11 @@ jobs:
           ref: ${{ env.FORMAL }}
           path: formal
           persist-credentials: false
+      - name: Test source-bound module cache reuse
+        working-directory: formal
+        run: python -I -X utf8 "../evidence/$HELPERS/check_batch_cache.py" "../evidence/$HELPERS/check_batch.py"
+      - name: Test receipt byte identity and transport failures
+        run: python -I -X utf8 "evidence/$HELPERS/test_publish_receipt_blob.py" "evidence/$HELPERS/publish_receipt_blob.py"
       - name: Verify and install the official native Lean release
         shell: pwsh
         run: |
@@ -100,11 +110,18 @@ jobs:
           set -euo pipefail
           python -I -X utf8 "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/registered "$GITHUB_SHA" --registered-only
           jq -e '.scope == "registered" and .passed == true' ../results/registered/helper-receipt.json
+      - name: Publish the registered receipt as an authenticated Git blob
+        id: registered_receipt
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -I -X utf8 "evidence/$HELPERS/publish_receipt_blob.py" "results/registered/helper-receipt.json"
       - name: Upload the registered proof diagnostics before research checks
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w390-windows-registered-${{ github.sha }}-${{ github.run_attempt }}
+          name: w390-windows-registered-${{ github.sha }}-${{ github.run_attempt }}-${{ steps.registered_receipt.outputs.blob_oid || 'unpublished' }}
           path: |
             results/registered/helper-receipt.json
             results/lean-version.txt
@@ -119,11 +136,18 @@ jobs:
           set -euo pipefail
           python -I -X utf8 "../evidence/$HELPERS/check_batch.py" "../evidence/$HELPERS" ../results/check "$GITHUB_SHA"
           jq -e '.passed == true' ../results/check/helper-receipt.json
+      - name: Publish the complete checker receipt as a Git blob
+        id: all_receipt
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -I -X utf8 "evidence/$HELPERS/publish_receipt_blob.py" "results/check/helper-receipt.json"
       - name: Upload exact per-module receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w390-windows-modules-${{ github.sha }}-${{ github.run_attempt }}
+          name: w390-windows-modules-${{ github.sha }}-${{ github.run_attempt }}-${{ steps.all_receipt.outputs.blob_oid || 'unpublished' }}
           path: |
             results/check/helper-receipt.json
             results/lean-version.txt
@@ -137,11 +161,18 @@ jobs:
         env:
           PREVIOUS_REVISION: ${{ github.sha }}
         run: python -I -X utf8 "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-1
+      - name: Publish the first repair receipt as a Git blob
+        id: repair1_receipt
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -I -X utf8 "evidence/$HELPERS/publish_receipt_blob.py" "results/repair-1/helper-receipt.json"
       - name: Upload the revision-specific kernel report
-        if: steps.repair1.outputs.checked == 'true'
+        if: always() && (steps.repair1.outputs.checked == 'true' || steps.repair1_receipt.outputs.blob_oid != '')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w390-windows-repair-${{ steps.repair1.outputs.revision }}-1-${{ github.run_attempt }}
+          name: w390-windows-repair-${{ steps.repair1.outputs.revision }}-1-${{ github.run_attempt }}-${{ steps.repair1_receipt.outputs.blob_oid || 'unpublished' }}
           path: |
             results/repair-1/helper-receipt.json
             results/lean-version.txt
@@ -155,11 +186,18 @@ jobs:
         env:
           PREVIOUS_REVISION: ${{ steps.repair1.outputs.revision }}
         run: python -I -X utf8 "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-2
+      - name: Publish the second repair receipt as a Git blob
+        id: repair2_receipt
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -I -X utf8 "evidence/$HELPERS/publish_receipt_blob.py" "results/repair-2/helper-receipt.json"
       - name: Upload the revision-specific kernel report
-        if: steps.repair2.outputs.checked == 'true'
+        if: always() && (steps.repair2.outputs.checked == 'true' || steps.repair2_receipt.outputs.blob_oid != '')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w390-windows-repair-${{ steps.repair2.outputs.revision }}-2-${{ github.run_attempt }}
+          name: w390-windows-repair-${{ steps.repair2.outputs.revision }}-2-${{ github.run_attempt }}-${{ steps.repair2_receipt.outputs.blob_oid || 'unpublished' }}
           path: |
             results/repair-2/helper-receipt.json
             results/lean-version.txt
@@ -173,11 +211,18 @@ jobs:
         env:
           PREVIOUS_REVISION: ${{ steps.repair2.outputs.revision }}
         run: python -I -X utf8 "../evidence/$HELPERS/recheck.py" "$PREVIOUS_REVISION" repair-3
+      - name: Publish the third repair receipt as a Git blob
+        id: repair3_receipt
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -I -X utf8 "evidence/$HELPERS/publish_receipt_blob.py" "results/repair-3/helper-receipt.json"
       - name: Upload the revision-specific kernel report
-        if: steps.repair3.outputs.checked == 'true'
+        if: always() && (steps.repair3.outputs.checked == 'true' || steps.repair3_receipt.outputs.blob_oid != '')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w390-windows-repair-${{ steps.repair3.outputs.revision }}-3-${{ github.run_attempt }}
+          name: w390-windows-repair-${{ steps.repair3.outputs.revision }}-3-${{ github.run_attempt }}-${{ steps.repair3_receipt.outputs.blob_oid || 'unpublished' }}
           path: |
             results/repair-3/helper-receipt.json
             results/lean-version.txt
