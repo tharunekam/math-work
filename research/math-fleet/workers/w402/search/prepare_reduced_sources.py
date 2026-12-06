@@ -1,4 +1,4 @@
-"""Build the seven reduced graph proofs from their registered inputs and run upstream lint."""
+"""Reconstruct a seven-file graph proof and run the unchanged upstream linter."""
 import argparse
 import hashlib
 import json
@@ -10,12 +10,18 @@ from tempfile import TemporaryDirectory
 LANES = {"pilot": [0, 1, 6], "group0": [2], "group1": [3], "group2": [4], "group3": [5]}
 
 
-def main(worker, canonical, packet):
+def main(worker, canonical, packet, layout):
     packet.mkdir(parents=True, exist_ok=True)
-    manifest = json.loads((worker / "checker/self-contained-packet.json").read_bytes())
-    previous = json.loads((worker / "checker/growth-packet.json").read_bytes())
-    if manifest["rows"] != 12272 or manifest["positive_extensions"] != 194270:
-        raise ValueError("the reduced search census changed")
+    if layout == "paged":
+        manifest = json.loads((worker / "checker/paged-stock-packet.json").read_bytes())
+        previous = json.loads((worker / "checker/verified-stock-packet.json").read_bytes())
+        if manifest["rows"] != 71134 or [f["path"] for f in manifest["files"]] != [f["path"] for f in previous["files"]]:
+            raise ValueError("the full paged search or canonical file set changed")
+    else:
+        manifest = json.loads((worker / "checker/self-contained-packet.json").read_bytes())
+        previous = json.loads((worker / "checker/growth-packet.json").read_bytes())
+        if manifest["rows"] != 12272 or manifest["positive_extensions"] != 194270:
+            raise ValueError("the reduced search census changed")
     if manifest["parent_path"] != previous["parent_path"] or manifest["parent_blob"] != previous["parent_blob"]:
         raise ValueError("the registered graph target changed")
     def git_object(name):
@@ -62,11 +68,12 @@ def main(worker, canonical, packet):
     (packet/"sha256.txt").write_bytes("".join(f["sha256"]+"  "+f["path"]+"\n" for f in files).encode())
     (packet/"manifest.json").write_bytes(json.dumps(manifest, indent=2).encode()+b"\n")
     print("W402_REDUCED_SOURCES " + json.dumps({"registered_rows":manifest["rows"],
-          "registered_extensions":manifest["positive_extensions"], "files":files}), flush=True)
+          "layout":layout, "files":files}), flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ["worker","canonical","packet"]:
         parser.add_argument(name, type=lambda path: Path(path).resolve())
+    parser.add_argument("--layout", choices=["reduced","paged"], default="reduced")
     main(**vars(parser.parse_args()))

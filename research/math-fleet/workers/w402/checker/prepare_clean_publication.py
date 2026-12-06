@@ -12,6 +12,7 @@ FORMAL = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 MATHLIB = "0df444a360eaa60ab8c11dca51a86af692955474"
 LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 STOCK_FORMATS = {
+    ".github/workflows/w402-paged-stock.yml": ("paged-stock-packet.json", "w402-paged-stock"),
     ".github/workflows/w402-verified-stock.yml": ("verified-stock-packet.json", "w402-verified-stock"),
     ".github/workflows/w402-verified-stock-ubuntu22.yml": ("verified-stock-packet.json", "w402-verified-stock"),
     ".github/workflows/w402-reduced-stock.yml": ("self-contained-packet.json", "w402-reduced-stock"),
