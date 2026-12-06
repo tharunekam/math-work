@@ -1,7 +1,7 @@
 // Cover every label above a threshold with genuine, disjoint whole squares.
 // Enumerate the remaining low-label inventory only when its exact area is a
 // square. The fixed choice of a pivot high label avoids duplicate orderings.
-export function highAnchoredSquares(archive,n,threshold,maxNodes,maxCandidates=10000,lowCount=12,highCount=26,beginRoot=0,endRoot=Infinity) {
+export function highAnchoredSquares(archive,n,threshold,maxNodes,maxCandidates=10000,lowCount=12,highCount=26,beginRoot=0,endRoot=Infinity,keepComplements=false) {
   if(n<=threshold||threshold<1||threshold>63||n>126)throw Error("Unsupported prefix range");
   const {words,size,value}=archive.columns(n), [a,b,c,d]=words;
   const target=(1n<<BigInt(n))-1n, low=(1n<<BigInt(threshold))-1n;
@@ -11,7 +11,7 @@ export function highAnchoredSquares(archive,n,threshold,maxNodes,maxCandidates=1
     if(words[j>>>5][i]&(1<<(j%32)))col.get(j).push(i);
   }
   const rank=[...col.keys()].sort((x,y)=>col.get(x).length-col.get(y).length);
-  const roots=col.get(rank[0]), candidates=new Map(),path=[],full=[];
+  const roots=col.get(rank[0]), candidates=new Map(), complements=new Map(),path=[],full=[];
   let nodes=0,highCovers=0,checks=0,capped=false,lastComplete=beginRoot-1;
   const limbArea=Array.from({length:4},()=>new Uint32Array(65536)), pop=new Uint8Array(65536);
   for(let i=1;i<65536;i++){
@@ -20,6 +20,7 @@ export function highAnchoredSquares(archive,n,threshold,maxNodes,maxCandidates=1
   }
   function consider(remaining) {
     highCovers++;
+    if(keepComplements&&!complements.has(remaining))complements.set(remaining,path.map(i=>value(i).toString(16)));
     if(!remaining){if(path.length>=2)full.push(path.map(i=>value(i).toString(16)));return;}
     let count=0,area=0,bits=remaining,l=0;
     while(bits){const part=Number(bits&65535n);count+=pop[part];area+=limbArea[l++][part];bits>>=16n;}
@@ -58,5 +59,5 @@ export function highAnchoredSquares(archive,n,threshold,maxNodes,maxCandidates=1
     lastComplete=root;
   }
   return {n,threshold,beginRoot,endRoot:limit,roots:roots.length,lastComplete,nodes,highCovers,checks,
-    status:full.length?"WITNESS":capped?"PARTIAL":"EXHAUSTED_RANGE",full,candidates:[...candidates.values()]};
+    status:full.length?"WITNESS":capped?"PARTIAL":"EXHAUSTED_RANGE",full,candidates:[...candidates.values()],...(keepComplements?{complements:[...complements].map(([m,known])=>[m.toString(16),known])}:{})};
 }
