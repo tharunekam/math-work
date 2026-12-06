@@ -99,16 +99,13 @@
     let dOk (i : ℕ) : Decidable (ok i) := by
       dsimp only [ok,scalar,mersenne,finite]
       infer_instance
-    have more {a n : ℕ} (first : ∀ i<a, ok i)
-        (window : (List.range n).all (fun k => @decide (ok (a+k)) (dOk (a+k))) = true) :
-        ∀ i<a+n, ok i := by
+    have row {a : ℕ} (old : ∀ i<a, ok i)
+        (checked : @decide (ok a) (dOk a) = true) : ∀ i<a+1, ok i := by
       intro i hi
-      by_cases old : i<a
-      · exact first i old
-      · have off : i-a<n := by omega
-        have yes := List.all_eq_true.mp window (i-a) (List.mem_range.mpr off)
-        obtain equal : a+(i-a)=i := by omega
-        exact equal ▸ @of_decide_eq_true (ok _) (dOk _) yes
+      by_cases early : i<a
+      · exact old i early
+      · have same : i=a := by omega
+        exact same.symm ▸ @of_decide_eq_true (ok a) (dOk a) checked
     have beginRows : ∀ i<0, ok i := by intro i hi; omega
     WINDOWS
     let attained (i : ℕ) := has (level i) (lower i) 0 (scale i) (primes i)
@@ -123,9 +120,9 @@
         change has (level i) (lower i) 0 (scale i) (primes i)
         rw [←lv]
         by_cases terminal : cutoff i=0
-        · simp only [terminal,if_pos] at cert
+        · rw [if_pos terminal] at cert
           exact extend (Or.inl cert)
-        · simp only [terminal,if_neg] at cert
+        · rw [if_neg terminal] at cert
           obtain ⟨sc,me,sp,pr,ed⟩ := cert
           apply checked l (lower i) 0 (scale i) (primes i) (cutoff i) (horizon i) (exponent i)
             (cost i) (rate i) (ds i) (successors i) sc me

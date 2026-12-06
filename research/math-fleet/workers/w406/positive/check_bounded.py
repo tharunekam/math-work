@@ -44,6 +44,14 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
 
 
+TWO_POSITIVE_MODES = {'prime103-two-h2', 'prime103-two-h1', 'prime103-two'}
+TWO_POSITIVE_SOURCES = {
+    "reductions/" + PRIME103 + ".lean": ("5a75794528c7f4360d3334240f3cd6e61bbc1514", "c6d09293ee6787abb8338c87f718e028396f199c001b6031262176aa7e78a16d", 483929),
+    "proofs/" + PRIME103 + ".H1.lean": ("025cb031cc146c7dd2373f79ddc833ad606d7dd7", "b853dca096571568e4dac32c315837964861ee62e330a3cb090aaf07058574bb", 464472),
+    "proofs/" + PRIME103 + ".H2.lean": ("5941ccc642965ce417d3d7dcfede0f685565920b", "eed0067d749ae6098101c608312eab572be9bf62f33f02b23673e1c1a0b37a4b", 220203),
+}
+
+
 def selected_sources(workspace, mode):
     if mode == "ranked-cuts":
         return [(workspace / "work", "compact-release/deferred-checkpoints", "proofs/" + ROOT_ID + ".lean")]
@@ -66,6 +74,12 @@ def selected_sources(workspace, mode):
     ]
     if mode == "tail103":
         return [*chain[:2], (workspace / "work", "prime47/isolated", "proofs/" + SECOND + ".H2.lean")]
+    if mode in TWO_POSITIVE_MODES:
+        chain.append((workspace / "work", "prime61/two-positive", "reductions/" + PRIME103 + ".lean"))
+        if mode != "prime103-two":
+            child = "H" + mode[-1]
+            chain.append((workspace / "work", "prime61/two-positive", "proofs/" + PRIME103 + "." + child + ".lean"))
+        return chain
     if mode in {"prime103-h3", "prime103-h4"}:
         child = "H" + mode[-1]
         return [*chain, (workspace / "work", "prime61/next-frontiers", "reductions/" + PRIME103 + ".lean"),
@@ -91,7 +105,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "outer61-deferred", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime103-h3", "prime103-h4", *ARM_BLOBS}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "outer61-deferred", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -145,7 +159,7 @@ def stage(workspace):
             "node", str(generator / "render.mjs"),
             str(prices), str(generated)
         ], check=True)
-    if mode in ARM_BLOBS or mode in {"prime103-h3", "prime103-h4", "prime383", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4"}:
+    if mode in TWO_POSITIVE_MODES or mode in ARM_BLOBS or mode in {"prime103-h3", "prime103-h4", "prime383", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4"}:
         parent_receipt = generator / "verification/original-47654748999" / (THIRD + ".json")
         original_verdict = parent_receipt.read_bytes()
         if hashlib.sha256(original_verdict).hexdigest() != "bcbfffb758b304dcebc3d719fce68cd52d818d733c2e8e350816f0edb4f8f04c":
@@ -158,7 +172,10 @@ def stage(workspace):
         digest = hashlib.sha256(data).hexdigest()
         blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
         revision = git(repo, "rev-parse", "HEAD")
-        if name in REDUCTION_BLOBS and blob != REDUCTION_BLOBS[name]:
+        if mode in TWO_POSITIVE_MODES and name in TWO_POSITIVE_SOURCES:
+            if (blob, digest, len(data)) != TWO_POSITIVE_SOURCES[name]:
+                raise ValueError("The checked two-hypothesis source or its complete child was altered: " + name)
+        elif name in REDUCTION_BLOBS and blob != REDUCTION_BLOBS[name]:
             raise ValueError("The registered prerequisite differs from the finite product certificate: " + name)
         if len(data) > 524288:
             raise ValueError("oversized candidate")

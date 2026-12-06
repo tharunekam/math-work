@@ -54,7 +54,6 @@ def H2 : Prop :=
    1 ≤ k.val → b<y → y<z → y.Prime → y∉({23,137,547}:Finset ℕ) →
    W l y (c-j.val) (D*2^k.val) (insert y (X \ U))
 
-/-- The exact level-42 witness at 113. -/
 
 section
 
@@ -69,7 +68,7 @@ theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_
             (fun t => @decide (P t.1.1 t.1.2 t.2) (d t.1.1 t.1.2 t.2) = false)).card = 0) :
         ∀ k j U, U ∈ S → P k j U := by
       intro k j U member
-      haveI : Decidable (P k j U) := d k j U
+      letI : Decidable (P k j U) := d k j U
       by_cases good : P k j U
       · exact good
       · have failed : @decide (P k j U) (d k j U) = false := by simp [good]
@@ -500,244 +499,453 @@ theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_
     let dOk (i : ℕ) : Decidable (ok i) := by
       dsimp only [ok,scalar,mersenne,finite]
       infer_instance
-    have more {a n : ℕ} (first : ∀ i<a, ok i)
-        (window : (List.range n).all (fun k => @decide (ok (a+k)) (dOk (a+k))) = true) :
-        ∀ i<a+n, ok i := by
+    have row {a : ℕ} (old : ∀ i<a, ok i)
+        (checked : @decide (ok a) (dOk a) = true) : ∀ i<a+1, ok i := by
       intro i hi
-      by_cases old : i<a
-      · exact first i old
-      · have off : i-a<n := by omega
-        have yes := List.all_eq_true.mp window (i-a) (List.mem_range.mpr off)
-        obtain equal : a+(i-a)=i := by omega
-        exact equal ▸ @of_decide_eq_true (ok _) (dOk _) yes
+      by_cases early : i<a
+      · exact old i early
+      · have same : i=a := by omega
+        exact same.symm ▸ @of_decide_eq_true (ok a) (dOk a) checked
     have beginRows : ∀ i<0, ok i := by intro i hi; omega
-    have window1 := more (a:=0) (n:=12) beginRows (by decide +kernel)
-    have window2 := more (a:=12) (n:=12) window1 (by decide +kernel)
-    have window3 := more (a:=24) (n:=12) window2 (by decide +kernel)
-    have window4 := more (a:=36) (n:=12) window3 (by decide +kernel)
-    have window5 := more (a:=48) (n:=12) window4 (by decide +kernel)
-    have window6 := more (a:=60) (n:=12) window5 (by decide +kernel)
-    have window7 := more (a:=72) (n:=12) window6 (by decide +kernel)
-    have window8 := more (a:=84) (n:=12) window7 (by decide +kernel)
-    have window9 := more (a:=96) (n:=12) window8 (by decide +kernel)
-    have window10 := more (a:=108) (n:=12) window9 (by decide +kernel)
-    have window11 := more (a:=120) (n:=12) window10 (by decide +kernel)
-    have window12 := more (a:=132) (n:=12) window11 (by decide +kernel)
-    have window13 := more (a:=144) (n:=12) window12 (by decide +kernel)
-    have window14 := more (a:=156) (n:=12) window13 (by decide +kernel)
-    have window15 := more (a:=168) (n:=12) window14 (by decide +kernel)
-    have window16 := more (a:=180) (n:=12) window15 (by decide +kernel)
-    have window17 := more (a:=192) (n:=12) window16 (by decide +kernel)
-    have window18 := more (a:=204) (n:=12) window17 (by decide +kernel)
-    have window19 := more (a:=216) (n:=12) window18 (by decide +kernel)
-    have window20 := more (a:=228) (n:=12) window19 (by decide +kernel)
-    have window21 := more (a:=240) (n:=12) window20 (by decide +kernel)
-    have window22 := more (a:=252) (n:=12) window21 (by decide +kernel)
-    have window23 := more (a:=264) (n:=12) window22 (by decide +kernel)
-    have window24 := more (a:=276) (n:=12) window23 (by decide +kernel)
-    have window25 := more (a:=288) (n:=12) window24 (by decide +kernel)
-    have window26 := more (a:=300) (n:=12) window25 (by decide +kernel)
-    have window27 := more (a:=312) (n:=12) window26 (by decide +kernel)
-    have window28 := more (a:=324) (n:=12) window27 (by decide +kernel)
-    have window29 := more (a:=336) (n:=12) window28 (by decide +kernel)
-    have window30 := more (a:=348) (n:=12) window29 (by decide +kernel)
-    have window31 := more (a:=360) (n:=12) window30 (by decide +kernel)
-    have window32 := more (a:=372) (n:=12) window31 (by decide +kernel)
-    have window33 := more (a:=384) (n:=12) window32 (by decide +kernel)
-    have window34 := more (a:=396) (n:=12) window33 (by decide +kernel)
-    have window35 := more (a:=408) (n:=12) window34 (by decide +kernel)
-    have window36 := more (a:=420) (n:=12) window35 (by decide +kernel)
-    have window37 := more (a:=432) (n:=12) window36 (by decide +kernel)
-    have window38 := more (a:=444) (n:=12) window37 (by decide +kernel)
-    have window39 := more (a:=456) (n:=12) window38 (by decide +kernel)
-    have window40 := more (a:=468) (n:=12) window39 (by decide +kernel)
-    have window41 := more (a:=480) (n:=12) window40 (by decide +kernel)
-    have window42 := more (a:=492) (n:=12) window41 (by decide +kernel)
-    have window43 := more (a:=504) (n:=12) window42 (by decide +kernel)
-    have window44 := more (a:=516) (n:=12) window43 (by decide +kernel)
-    have window45 := more (a:=528) (n:=12) window44 (by decide +kernel)
-    have window46 := more (a:=540) (n:=12) window45 (by decide +kernel)
-    have window47 := more (a:=552) (n:=12) window46 (by decide +kernel)
-    have window48 := more (a:=564) (n:=12) window47 (by decide +kernel)
-    have window49 := more (a:=576) (n:=12) window48 (by decide +kernel)
-    have window50 := more (a:=588) (n:=12) window49 (by decide +kernel)
-    have window51 := more (a:=600) (n:=12) window50 (by decide +kernel)
-    have window52 := more (a:=612) (n:=12) window51 (by decide +kernel)
-    have window53 := more (a:=624) (n:=12) window52 (by decide +kernel)
-    have window54 := more (a:=636) (n:=12) window53 (by decide +kernel)
-    have window55 := more (a:=648) (n:=12) window54 (by decide +kernel)
-    have window56 := more (a:=660) (n:=12) window55 (by decide +kernel)
-    have window57 := more (a:=672) (n:=12) window56 (by decide +kernel)
-    have window58 := more (a:=684) (n:=12) window57 (by decide +kernel)
-    have window59 := more (a:=696) (n:=12) window58 (by decide +kernel)
-    have window60 := more (a:=708) (n:=12) window59 (by decide +kernel)
-    have window61 := more (a:=720) (n:=12) window60 (by decide +kernel)
-    have window62 := more (a:=732) (n:=12) window61 (by decide +kernel)
-    have window63 := more (a:=744) (n:=12) window62 (by decide +kernel)
-    have window64 := more (a:=756) (n:=12) window63 (by decide +kernel)
-    have window65 := more (a:=768) (n:=12) window64 (by decide +kernel)
-    have window66 := more (a:=780) (n:=12) window65 (by decide +kernel)
-    have window67 := more (a:=792) (n:=12) window66 (by decide +kernel)
-    have window68 := more (a:=804) (n:=12) window67 (by decide +kernel)
-    have window69 := more (a:=816) (n:=12) window68 (by decide +kernel)
-    have window70 := more (a:=828) (n:=12) window69 (by decide +kernel)
-    have window71 := more (a:=840) (n:=12) window70 (by decide +kernel)
-    have window72 := more (a:=852) (n:=12) window71 (by decide +kernel)
-    have window73 := more (a:=864) (n:=12) window72 (by decide +kernel)
-    have window74 := more (a:=876) (n:=12) window73 (by decide +kernel)
-    have window75 := more (a:=888) (n:=12) window74 (by decide +kernel)
-    have window76 := more (a:=900) (n:=12) window75 (by decide +kernel)
-    have window77 := more (a:=912) (n:=12) window76 (by decide +kernel)
-    have window78 := more (a:=924) (n:=12) window77 (by decide +kernel)
-    have window79 := more (a:=936) (n:=12) window78 (by decide +kernel)
-    have window80 := more (a:=948) (n:=12) window79 (by decide +kernel)
-    have window81 := more (a:=960) (n:=12) window80 (by decide +kernel)
-    have window82 := more (a:=972) (n:=12) window81 (by decide +kernel)
-    have window83 := more (a:=984) (n:=12) window82 (by decide +kernel)
-    have window84 := more (a:=996) (n:=12) window83 (by decide +kernel)
-    have window85 := more (a:=1008) (n:=12) window84 (by decide +kernel)
-    have window86 := more (a:=1020) (n:=12) window85 (by decide +kernel)
-    have window87 := more (a:=1032) (n:=12) window86 (by decide +kernel)
-    have window88 := more (a:=1044) (n:=12) window87 (by decide +kernel)
-    have window89 := more (a:=1056) (n:=12) window88 (by decide +kernel)
-    have window90 := more (a:=1068) (n:=12) window89 (by decide +kernel)
-    have window91 := more (a:=1080) (n:=12) window90 (by decide +kernel)
-    have window92 := more (a:=1092) (n:=12) window91 (by decide +kernel)
-    have window93 := more (a:=1104) (n:=12) window92 (by decide +kernel)
-    have window94 := more (a:=1116) (n:=12) window93 (by decide +kernel)
-    have window95 := more (a:=1128) (n:=12) window94 (by decide +kernel)
-    have window96 := more (a:=1140) (n:=12) window95 (by decide +kernel)
-    have window97 := more (a:=1152) (n:=12) window96 (by decide +kernel)
-    have window98 := more (a:=1164) (n:=12) window97 (by decide +kernel)
-    have window99 := more (a:=1176) (n:=12) window98 (by decide +kernel)
-    have window100 := more (a:=1188) (n:=12) window99 (by decide +kernel)
-    have window101 := more (a:=1200) (n:=12) window100 (by decide +kernel)
-    have window102 := more (a:=1212) (n:=12) window101 (by decide +kernel)
-    have window103 := more (a:=1224) (n:=12) window102 (by decide +kernel)
-    have window104 := more (a:=1236) (n:=12) window103 (by decide +kernel)
-    have window105 := more (a:=1248) (n:=12) window104 (by decide +kernel)
-    have window106 := more (a:=1260) (n:=12) window105 (by decide +kernel)
-    have window107 := more (a:=1272) (n:=12) window106 (by decide +kernel)
-    have window108 := more (a:=1284) (n:=12) window107 (by decide +kernel)
-    have window109 := more (a:=1296) (n:=12) window108 (by decide +kernel)
-    have window110 := more (a:=1308) (n:=12) window109 (by decide +kernel)
-    have window111 := more (a:=1320) (n:=12) window110 (by decide +kernel)
-    have window112 := more (a:=1332) (n:=12) window111 (by decide +kernel)
-    have window113 := more (a:=1344) (n:=12) window112 (by decide +kernel)
-    have window114 := more (a:=1356) (n:=12) window113 (by decide +kernel)
-    have window115 := more (a:=1368) (n:=12) window114 (by decide +kernel)
-    have window116 := more (a:=1380) (n:=12) window115 (by decide +kernel)
-    have window117 := more (a:=1392) (n:=12) window116 (by decide +kernel)
-    have window118 := more (a:=1404) (n:=12) window117 (by decide +kernel)
-    have window119 := more (a:=1416) (n:=12) window118 (by decide +kernel)
-    have window120 := more (a:=1428) (n:=12) window119 (by decide +kernel)
-    have window121 := more (a:=1440) (n:=12) window120 (by decide +kernel)
-    have window122 := more (a:=1452) (n:=12) window121 (by decide +kernel)
-    have window123 := more (a:=1464) (n:=12) window122 (by decide +kernel)
-    have window124 := more (a:=1476) (n:=12) window123 (by decide +kernel)
-    have window125 := more (a:=1488) (n:=12) window124 (by decide +kernel)
-    have window126 := more (a:=1500) (n:=12) window125 (by decide +kernel)
-    have window127 := more (a:=1512) (n:=12) window126 (by decide +kernel)
-    have window128 := more (a:=1524) (n:=12) window127 (by decide +kernel)
-    have window129 := more (a:=1536) (n:=12) window128 (by decide +kernel)
-    have window130 := more (a:=1548) (n:=12) window129 (by decide +kernel)
-    have window131 := more (a:=1560) (n:=12) window130 (by decide +kernel)
-    have window132 := more (a:=1572) (n:=12) window131 (by decide +kernel)
-    have window133 := more (a:=1584) (n:=12) window132 (by decide +kernel)
-    have window134 := more (a:=1596) (n:=12) window133 (by decide +kernel)
-    have window135 := more (a:=1608) (n:=12) window134 (by decide +kernel)
-    have window136 := more (a:=1620) (n:=12) window135 (by decide +kernel)
-    have window137 := more (a:=1632) (n:=12) window136 (by decide +kernel)
-    have window138 := more (a:=1644) (n:=12) window137 (by decide +kernel)
-    have window139 := more (a:=1656) (n:=12) window138 (by decide +kernel)
-    have window140 := more (a:=1668) (n:=12) window139 (by decide +kernel)
-    have window141 := more (a:=1680) (n:=12) window140 (by decide +kernel)
-    have window142 := more (a:=1692) (n:=12) window141 (by decide +kernel)
-    have window143 := more (a:=1704) (n:=12) window142 (by decide +kernel)
-    have window144 := more (a:=1716) (n:=12) window143 (by decide +kernel)
-    have window145 := more (a:=1728) (n:=12) window144 (by decide +kernel)
-    have window146 := more (a:=1740) (n:=12) window145 (by decide +kernel)
-    have window147 := more (a:=1752) (n:=12) window146 (by decide +kernel)
-    have window148 := more (a:=1764) (n:=12) window147 (by decide +kernel)
-    have window149 := more (a:=1776) (n:=12) window148 (by decide +kernel)
-    have window150 := more (a:=1788) (n:=12) window149 (by decide +kernel)
-    have window151 := more (a:=1800) (n:=12) window150 (by decide +kernel)
-    have window152 := more (a:=1812) (n:=12) window151 (by decide +kernel)
-    have window153 := more (a:=1824) (n:=12) window152 (by decide +kernel)
-    have window154 := more (a:=1836) (n:=12) window153 (by decide +kernel)
-    have window155 := more (a:=1848) (n:=12) window154 (by decide +kernel)
-    have window156 := more (a:=1860) (n:=12) window155 (by decide +kernel)
-    have window157 := more (a:=1872) (n:=12) window156 (by decide +kernel)
-    have window158 := more (a:=1884) (n:=12) window157 (by decide +kernel)
-    have window159 := more (a:=1896) (n:=12) window158 (by decide +kernel)
-    have window160 := more (a:=1908) (n:=12) window159 (by decide +kernel)
-    have window161 := more (a:=1920) (n:=12) window160 (by decide +kernel)
-    have window162 := more (a:=1932) (n:=12) window161 (by decide +kernel)
-    have window163 := more (a:=1944) (n:=12) window162 (by decide +kernel)
-    have window164 := more (a:=1956) (n:=12) window163 (by decide +kernel)
-    have window165 := more (a:=1968) (n:=12) window164 (by decide +kernel)
-    have window166 := more (a:=1980) (n:=12) window165 (by decide +kernel)
-    have window167 := more (a:=1992) (n:=12) window166 (by decide +kernel)
-    have window168 := more (a:=2004) (n:=12) window167 (by decide +kernel)
-    have window169 := more (a:=2016) (n:=12) window168 (by decide +kernel)
-    have window170 := more (a:=2028) (n:=12) window169 (by decide +kernel)
-    have window171 := more (a:=2040) (n:=12) window170 (by decide +kernel)
-    have window172 := more (a:=2052) (n:=12) window171 (by decide +kernel)
-    have window173 := more (a:=2064) (n:=12) window172 (by decide +kernel)
-    have window174 := more (a:=2076) (n:=12) window173 (by decide +kernel)
-    have window175 := more (a:=2088) (n:=12) window174 (by decide +kernel)
-    have window176 := more (a:=2100) (n:=12) window175 (by decide +kernel)
-    have window177 := more (a:=2112) (n:=12) window176 (by decide +kernel)
-    have window178 := more (a:=2124) (n:=12) window177 (by decide +kernel)
-    have window179 := more (a:=2136) (n:=12) window178 (by decide +kernel)
-    have window180 := more (a:=2148) (n:=12) window179 (by decide +kernel)
-    have window181 := more (a:=2160) (n:=12) window180 (by decide +kernel)
-    have window182 := more (a:=2172) (n:=12) window181 (by decide +kernel)
-    have window183 := more (a:=2184) (n:=12) window182 (by decide +kernel)
-    have window184 := more (a:=2196) (n:=12) window183 (by decide +kernel)
-    have window185 := more (a:=2208) (n:=12) window184 (by decide +kernel)
-    have window186 := more (a:=2220) (n:=12) window185 (by decide +kernel)
-    have window187 := more (a:=2232) (n:=12) window186 (by decide +kernel)
-    have window188 := more (a:=2244) (n:=12) window187 (by decide +kernel)
-    have window189 := more (a:=2256) (n:=12) window188 (by decide +kernel)
-    have window190 := more (a:=2268) (n:=12) window189 (by decide +kernel)
-    have window191 := more (a:=2280) (n:=12) window190 (by decide +kernel)
-    have window192 := more (a:=2292) (n:=12) window191 (by decide +kernel)
-    have window193 := more (a:=2304) (n:=12) window192 (by decide +kernel)
-    have window194 := more (a:=2316) (n:=12) window193 (by decide +kernel)
-    have window195 := more (a:=2328) (n:=12) window194 (by decide +kernel)
-    have window196 := more (a:=2340) (n:=12) window195 (by decide +kernel)
-    have window197 := more (a:=2352) (n:=12) window196 (by decide +kernel)
-    have window198 := more (a:=2364) (n:=12) window197 (by decide +kernel)
-    have window199 := more (a:=2376) (n:=12) window198 (by decide +kernel)
-    have window200 := more (a:=2388) (n:=12) window199 (by decide +kernel)
-    have window201 := more (a:=2400) (n:=12) window200 (by decide +kernel)
-    have window202 := more (a:=2412) (n:=12) window201 (by decide +kernel)
-    have window203 := more (a:=2424) (n:=12) window202 (by decide +kernel)
-    have window204 := more (a:=2436) (n:=12) window203 (by decide +kernel)
-    have window205 := more (a:=2448) (n:=12) window204 (by decide +kernel)
-    have window206 := more (a:=2460) (n:=12) window205 (by decide +kernel)
-    have window207 := more (a:=2472) (n:=12) window206 (by decide +kernel)
-    have window208 := more (a:=2484) (n:=12) window207 (by decide +kernel)
-    have window209 := more (a:=2496) (n:=12) window208 (by decide +kernel)
-    have window210 := more (a:=2508) (n:=12) window209 (by decide +kernel)
-    have window211 := more (a:=2520) (n:=12) window210 (by decide +kernel)
-    have window212 := more (a:=2532) (n:=8) window211 (by decide +kernel)
+    have rows12 : ∀ i<12, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (beginRows) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows24 : ∀ i<24, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows12) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows36 : ∀ i<36, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows24) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows48 : ∀ i<48, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows36) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows60 : ∀ i<60, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows48) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows72 : ∀ i<72, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows60) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows84 : ∀ i<84, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows72) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows96 : ∀ i<96, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows84) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows108 : ∀ i<108, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows96) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows120 : ∀ i<120, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows108) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows132 : ∀ i<132, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows120) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows144 : ∀ i<144, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows132) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows156 : ∀ i<156, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows144) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows168 : ∀ i<168, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows156) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows180 : ∀ i<180, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows168) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows192 : ∀ i<192, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows180) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows204 : ∀ i<204, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows192) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows216 : ∀ i<216, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows204) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows228 : ∀ i<228, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows216) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows240 : ∀ i<240, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows228) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows252 : ∀ i<252, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows240) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows264 : ∀ i<264, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows252) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows276 : ∀ i<276, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows264) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows288 : ∀ i<288, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows276) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows300 : ∀ i<300, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows288) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows312 : ∀ i<312, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows300) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows324 : ∀ i<324, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows312) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows336 : ∀ i<336, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows324) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows348 : ∀ i<348, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows336) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows360 : ∀ i<360, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows348) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows372 : ∀ i<372, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows360) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows384 : ∀ i<384, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows372) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows396 : ∀ i<396, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows384) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows408 : ∀ i<408, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows396) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows420 : ∀ i<420, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows408) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows432 : ∀ i<432, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows420) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows444 : ∀ i<444, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows432) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows456 : ∀ i<456, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows444) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows468 : ∀ i<468, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows456) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows480 : ∀ i<480, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows468) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows492 : ∀ i<492, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows480) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows504 : ∀ i<504, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows492) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows516 : ∀ i<516, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows504) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows528 : ∀ i<528, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows516) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows540 : ∀ i<540, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows528) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows552 : ∀ i<552, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows540) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows564 : ∀ i<564, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows552) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows576 : ∀ i<576, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows564) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows588 : ∀ i<588, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows576) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows600 : ∀ i<600, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows588) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows612 : ∀ i<612, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows600) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows624 : ∀ i<624, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows612) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows636 : ∀ i<636, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows624) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows648 : ∀ i<648, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows636) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows660 : ∀ i<660, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows648) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows672 : ∀ i<672, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows660) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows684 : ∀ i<684, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows672) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows696 : ∀ i<696, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows684) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows708 : ∀ i<708, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows696) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows720 : ∀ i<720, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows708) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows732 : ∀ i<732, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows720) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows744 : ∀ i<744, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows732) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows756 : ∀ i<756, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows744) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows768 : ∀ i<768, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows756) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows780 : ∀ i<780, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows768) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows792 : ∀ i<792, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows780) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows804 : ∀ i<804, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows792) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows816 : ∀ i<816, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows804) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows828 : ∀ i<828, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows816) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows840 : ∀ i<840, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows828) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows852 : ∀ i<852, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows840) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows864 : ∀ i<864, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows852) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows876 : ∀ i<876, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows864) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows888 : ∀ i<888, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows876) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows900 : ∀ i<900, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows888) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows912 : ∀ i<912, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows900) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows924 : ∀ i<924, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows912) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows936 : ∀ i<936, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows924) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows948 : ∀ i<948, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows936) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows960 : ∀ i<960, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows948) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows972 : ∀ i<972, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows960) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows984 : ∀ i<984, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows972) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows996 : ∀ i<996, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows984) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1008 : ∀ i<1008, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows996) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1020 : ∀ i<1020, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1008) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1032 : ∀ i<1032, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1020) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1044 : ∀ i<1044, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1032) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1056 : ∀ i<1056, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1044) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1068 : ∀ i<1068, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1056) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1080 : ∀ i<1080, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1068) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1092 : ∀ i<1092, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1080) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1104 : ∀ i<1104, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1092) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1116 : ∀ i<1116, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1104) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1128 : ∀ i<1128, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1116) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1140 : ∀ i<1140, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1128) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1152 : ∀ i<1152, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1140) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1164 : ∀ i<1164, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1152) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1176 : ∀ i<1176, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1164) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1188 : ∀ i<1188, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1176) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1200 : ∀ i<1200, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1188) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1212 : ∀ i<1212, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1200) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1224 : ∀ i<1224, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1212) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1236 : ∀ i<1236, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1224) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1248 : ∀ i<1248, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1236) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1260 : ∀ i<1260, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1248) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1272 : ∀ i<1272, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1260) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1284 : ∀ i<1284, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1272) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1296 : ∀ i<1296, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1284) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1308 : ∀ i<1308, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1296) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1320 : ∀ i<1320, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1308) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1332 : ∀ i<1332, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1320) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1344 : ∀ i<1344, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1332) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1356 : ∀ i<1356, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1344) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1368 : ∀ i<1368, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1356) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1380 : ∀ i<1380, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1368) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1392 : ∀ i<1392, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1380) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1404 : ∀ i<1404, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1392) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1416 : ∀ i<1416, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1404) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1428 : ∀ i<1428, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1416) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1440 : ∀ i<1440, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1428) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1452 : ∀ i<1452, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1440) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1464 : ∀ i<1464, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1452) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1476 : ∀ i<1476, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1464) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1488 : ∀ i<1488, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1476) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1500 : ∀ i<1500, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1488) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1512 : ∀ i<1512, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1500) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1524 : ∀ i<1524, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1512) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1536 : ∀ i<1536, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1524) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1548 : ∀ i<1548, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1536) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1560 : ∀ i<1560, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1548) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1572 : ∀ i<1572, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1560) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1584 : ∀ i<1584, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1572) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1596 : ∀ i<1596, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1584) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1608 : ∀ i<1608, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1596) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1620 : ∀ i<1620, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1608) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1632 : ∀ i<1632, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1620) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1644 : ∀ i<1644, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1632) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1656 : ∀ i<1656, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1644) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1668 : ∀ i<1668, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1656) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1680 : ∀ i<1680, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1668) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1692 : ∀ i<1692, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1680) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1704 : ∀ i<1704, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1692) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1716 : ∀ i<1716, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1704) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1728 : ∀ i<1728, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1716) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1740 : ∀ i<1740, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1728) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1752 : ∀ i<1752, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1740) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1764 : ∀ i<1764, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1752) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1776 : ∀ i<1776, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1764) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1788 : ∀ i<1788, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1776) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1800 : ∀ i<1800, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1788) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1812 : ∀ i<1812, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1800) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1824 : ∀ i<1824, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1812) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1836 : ∀ i<1836, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1824) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1848 : ∀ i<1848, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1836) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1860 : ∀ i<1860, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1848) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1872 : ∀ i<1872, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1860) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1884 : ∀ i<1884, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1872) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1896 : ∀ i<1896, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1884) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1908 : ∀ i<1908, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1896) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1920 : ∀ i<1920, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1908) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1932 : ∀ i<1932, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1920) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1944 : ∀ i<1944, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1932) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1956 : ∀ i<1956, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1944) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1968 : ∀ i<1968, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1956) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1980 : ∀ i<1980, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1968) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows1992 : ∀ i<1992, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1980) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2004 : ∀ i<2004, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows1992) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2016 : ∀ i<2016, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2004) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2028 : ∀ i<2028, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2016) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2040 : ∀ i<2040, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2028) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2052 : ∀ i<2052, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2040) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2064 : ∀ i<2064, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2052) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2076 : ∀ i<2076, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2064) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2088 : ∀ i<2088, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2076) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2100 : ∀ i<2100, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2088) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2112 : ∀ i<2112, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2100) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2124 : ∀ i<2124, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2112) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2136 : ∀ i<2136, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2124) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2148 : ∀ i<2148, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2136) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2160 : ∀ i<2160, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2148) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2172 : ∀ i<2172, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2160) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2184 : ∀ i<2184, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2172) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2196 : ∀ i<2196, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2184) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2208 : ∀ i<2208, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2196) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2220 : ∀ i<2220, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2208) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2232 : ∀ i<2232, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2220) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2244 : ∀ i<2244, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2232) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2256 : ∀ i<2256, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2244) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2268 : ∀ i<2268, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2256) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2280 : ∀ i<2280, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2268) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2292 : ∀ i<2292, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2280) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2304 : ∀ i<2304, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2292) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2316 : ∀ i<2316, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2304) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2328 : ∀ i<2328, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2316) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2340 : ∀ i<2340, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2328) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2352 : ∀ i<2352, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2340) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2364 : ∀ i<2364, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2352) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2376 : ∀ i<2376, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2364) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2388 : ∀ i<2388, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2376) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2400 : ∀ i<2400, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2388) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2412 : ∀ i<2412, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2400) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2424 : ∀ i<2424, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2412) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2436 : ∀ i<2436, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2424) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2448 : ∀ i<2448, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2436) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2460 : ∀ i<2460, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2448) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2472 : ∀ i<2472, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2460) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2484 : ∀ i<2484, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2472) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2496 : ∀ i<2496, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2484) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2508 : ∀ i<2508, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2496) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2520 : ∀ i<2520, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2508) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2532 : ∀ i<2532, ok i :=
+      row (row (row (row (row (row (row (row (row (row (row (row (rows2520) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
+    have rows2540 : ∀ i<2540, ok i :=
+      row (row (row (row (row (row (row (row (rows2532) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)) (by decide +kernel)
     let attained (i : ℕ) := has (level i) (lower i) 0 (scale i) (primes i)
     have allRows : ∀ i, i<2540 → attained i := by
       intro i
       induction i using Nat.strong_induction_on with
       | h i IH =>
         intro hi
-        obtain ⟨positive,smaller,cert⟩ := window212 i hi
+        obtain ⟨positive,smaller,cert⟩ := rows2540 i hi
         let l := level i-1
         have lv : l+1=level i := by dsimp only [l]; omega
         change has (level i) (lower i) 0 (scale i) (primes i)
         rw [←lv]
         by_cases terminal : cutoff i=0
-        · simp only [terminal,if_pos] at cert
+        · rw [if_pos terminal] at cert
           exact extend (Or.inl cert)
-        · simp only [terminal,if_neg] at cert
+        · rw [if_neg terminal] at cert
           obtain ⟨sc,me,sp,pr,ed⟩ := cert
           apply checked l (lower i) 0 (scale i) (primes i) (cutoff i) (horizon i) (exponent i)
             (cost i) (rate i) (ds i) (successors i) sc me
