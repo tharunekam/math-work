@@ -31,8 +31,10 @@ TOOLCHAIN = "leanprover/lean4:v4.33.1"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 PINNED = {
-    "research/math-fleet/workers/w58/low_rank/RankThreeSyndrome.lean": "eee909c6cdc7e73c31ba5fe7928e3f19d6e5c08f",
-    "research/math-fleet/workers/w58/low_rank/PrivateRankThreeCover.lean": "a5ff055ffc09dc6ebcbca3bcaf984ad76fcf1b3e",
+    "research/math-fleet/workers/w58/no_two/EmptySquareRungs.lean": "31ab4b639ce00b250dad24bb0f9fc69551ffe11f",
+    "research/math-fleet/workers/w58/no_two/NoTwoDegree.lean": "9c956d0e2250912a4fda0681ba1532b42c75f1e0",
+    "research/math-fleet/workers/w58/no_two/WeightedParallelRows.lean": "fe87d152a519f15c86ed4b4db49cc1c2d8ff96bb",
+    "research/math-fleet/workers/w58/no_two/ParallelRowVariance.lean": "daa40e0bd596abaf123442179533a2d6740ebe31"
 }
 
 BOOTSTRAP = {
@@ -41,7 +43,10 @@ BOOTSTRAP = {
     "research/math-fleet/workers/w58/verification_inputs/CubeFaceBridge.lean":
         ("a6d1d1ed5ead2f66f7dc0d11310a0a0c587d3ede", "CubeFaceBridge.lean"),
 }
-PRIOR_ARTIFACTS = []
+PRIOR_ARTIFACTS = [
+    (47619136718, 15980668260, "2b3fe642c1356da0fb375398104d44f361676258",
+     "3ff873b426643cccdd22e089908988daf532da387ed4c87e978b972898727b96"),
+]
 
 
 def save_json(name, value):

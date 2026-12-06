@@ -85,6 +85,7 @@ theorem weighted_budget {n : ℕ} (H : SimpleGraph (Cube n)) (x : Cube n)
     Finset.sum_le_sum (s := T) (fun j hj => hp i hi j hj))
   have hprod : (∑ i ∈ T, w i)^2 = ∑ i ∈ T, ∑ j ∈ T, w i * w j := by
     simp only [pow_two,Finset.sum_mul,Finset.mul_sum]
+    exact Finset.sum_comm
   have hdiag : (∑ i ∈ T, ∑ j ∈ T, if i = j then (w i)^2 else 0) =
       ∑ i ∈ T, (w i)^2 := by
     apply Finset.sum_congr rfl
@@ -176,7 +177,7 @@ theorem vertex_budget {n : ℕ} (H : SimpleGraph (Cube n)) (x : Cube n)
     rw [hw]
     split
     · ring
-    · field_simp [ne_of_gt hk] <;> ring
+    · field_simp [ne_of_gt hk]
   have hsum : k*(∑ i ∈ T, (w i)^2) =
       k*(∑ i ∈ T, w i) - ∑ i ∈ T, w i*missing H x T i := by
     simp only [Finset.mul_sum,← Finset.sum_sub_distrib]
