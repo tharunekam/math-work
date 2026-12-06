@@ -3,7 +3,7 @@
 // signed BigInt log bounds and a disjoint-prefix check; search heuristics are unused.
 function replayCert(pkt,firstBand=null) {
  const n=pkt.n, full=(1<<n)-1, cap=full+1, rank=new Uint8Array(cap), ix=new Uint8Array(cap);
- if(!Number.isInteger(n)||n<4||n>21)throw Error("invalid n");
+ if(!Number.isInteger(n)||n<4||n>22)throw Error("invalid n");
  for(let d=0;d<n;d++)ix[1<<d]=d;for(let m=1;m<cap;m++)rank[m]=1+rank[m&(m-1)];
  const fac=[1n];for(let j=1;j<=n;j++)fac[j]=fac[j-1]*BigInt(j);
  const logs=new Map(),scale=1n<<72n;

@@ -2,9 +2,9 @@
 const {makeOracle}=require("./band-permanent");
 
 function fullShard(n,first,options={}) {
-  if(!Number.isInteger(n)||n<4||n>21||!Number.isInteger(first)||first<1||first>=n)throw Error("invalid order or first band");
-  const {reference,makeBank}=n===21?require("./band-tangent-reflected"):require("./band-tangent-proposals");
-  const bank=options.bank||makeBank(n), p=BigInt(bank.p), exact=makeOracle(n);
+  if(!Number.isInteger(n)||n<4||n>22||!Number.isInteger(first)||first<1||first>=n)throw Error("invalid order or first band");
+  const {reference,makeBank}=n>=21?require("./band-tangent-reflected"):require("./band-tangent-proposals");
+  const bank=options.bank||(n>=21?makeBank(n,first):makeBank(n)), p=BigInt(bank.p), exact=makeOracle(n);
   const id=Array.from({length:n},(_,d)=>d);
   if(exact.value(id,true)!==p)throw Error("natural calibration");
   const fac=[1n];for(let i=1;i<=n-2;i++)fac[i]=fac[i-1]*BigInt(i);

@@ -1,0 +1,65 @@
+name: W853 exact order 22 first-band certificates
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths: ['.github/workflows/w853-order22.yml']
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w853/arithmetic
+      - name: Generate the certificate for the assigned first band
+        env:
+          FIRST: ${{ matrix.first }}
+        run: |
+          set -eu
+          cd research/math-fleet/workers/w853/arithmetic
+          node <<'JS'
+          const fs = require("fs");
+          const first = Number(process.env.FIRST);
+          const { fullShard } = require("./deep-jensen-shard");
+          const { pack } = require("./certify-deep-band-order");
+          const raw = fullShard(22, first, { trace: true });
+          fs.writeFileSync(process.env.RUNNER_TEMP + "/certificate.json", JSON.stringify(pack([raw])) + "\n");
+          JS
+      - name: Replay with independent integer permanent and log bounds
+        env:
+          FIRST: ${{ matrix.first }}
+        run: |
+          set -euo pipefail
+          node research/math-fleet/workers/w853/arithmetic/verify-reflected-jensen.js "$RUNNER_TEMP/certificate.json" "$FIRST" | tee "$RUNNER_TEMP/replay.json"
+          jq -e --argjson first "$FIRST" '.verified and .firstBand == $first and .covered == "2432902008176640000"' "$RUNNER_TEMP/replay.json"
+      - name: Preserve verified Git objects for the owning worker
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIRST: ${{ matrix.first }}
+        run: |
+          set -euo pipefail
+          for name in certificate replay; do
+            jq -n --rawfile bytes "$RUNNER_TEMP/$name.json" '{content: $bytes, encoding: "utf-8"}' > "$RUNNER_TEMP/body.json"
+            oid=$(gh api --method POST "repos/$GITHUB_REPOSITORY/git/blobs" --input "$RUNNER_TEMP/body.json" --jq .sha)
+            test "$oid" = "$(git hash-object "$RUNNER_TEMP/$name.json")"
+            echo "Order 22 first=$FIRST $name git blob $oid"
+          done
+      - name: Archive certificate and independent receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w853-order22-first-${{ matrix.first }}
+          path: |
+            ${{ runner.temp }}/certificate.json
+            ${{ runner.temp }}/replay.json
+          if-no-files-found: ignore

@@ -59,12 +59,12 @@ function reference(g,natural) {
   const order=Array.from({length:n-1},(_,i)=>i+1).sort((a,b)=>slope[b]-slope[a]||a-b);
   return {c,slope,order,profile:g.slice()};
 }
-function makeBank(n){
+function makeBank(n,onlyFirst=null){
   const id=Array.from({length:n},(_,i)=>i),p=makeOracle(n).value(id,true);
   const raw=[reference(id,p),reference(id.map(v=>v?1:0),p)];
   for(let j=1;j<=7;j++)raw.push(reference(id.map(d=>d?Math.round(100*d**(j/8)):0),p));
   const first=[];
-  for(let d=1;d<n;d++){let w=2;first[d]=reference(id.map(i=>!i?0:i===d?1:w++),p);}
+  for(let d=1;d<n;d++){if(onlyFirst!==null&&d!==onlyFirst)continue;let w=2;first[d]=reference(id.map(i=>!i?0:i===d?1:w++),p);}
   return{n,p:String(p),raw,first,log:id.map(d=>d?Math.floor(Math.log(d)*LOG):0)};
 }
 module.exports={reference,makeBank};
