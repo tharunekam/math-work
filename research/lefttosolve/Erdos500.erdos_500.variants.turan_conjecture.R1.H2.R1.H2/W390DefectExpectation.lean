@@ -8,7 +8,7 @@ namespace W390DefectExpectation
 open scoped BigOperators
 
 /-- Each host four-set has four factorial orderings, also when the ambient host is small. -/
-private theorem sum_four_images {n : ℕ} (B : Finset (Finset (Fin n)))
+theorem sum_four_images {n : ℕ} (B : Finset (Finset (Fin n)))
     (hB : ∀ T ∈ B, T.card = 4) :
     (∑ r : Fin 4 → Fin n, if Finset.univ.image r ∈ B then 1 else 0) = 24 * B.card := by
   classical
@@ -26,6 +26,43 @@ private theorem sum_four_images {n : ℕ} (B : Finset (Finset (Fin n)))
       rw [← Finset.sum_filter]
       simp [hc, Nat.factorial]
     _ = _ := by simp [Nat.mul_comm]
+
+/-- Repeated host labels cannot create a one-edge quartet on four distinct slots. -/
+theorem four_pull_one {n : ℕ} (s : Fin 4 → Fin n) (G : Finset (Finset (Fin n)))
+    (hG : G ⊆ Finset.univ.powersetCard 3) :
+    (W390Clone.pull s G).card = 1 ↔ Finset.univ.image s ∈ W390.singleFour G := by
+  let U : Finset (Fin 4) := Finset.univ
+  have hU : U.card = 4 := by simp [U]
+  have whole : (W390Clone.pull s G).hypergraphInduce U = W390Clone.pull s G := by
+    ext e
+    simp [U, Finset.hypergraphInduce]
+  have zone : U ∈ W390.singleFour (W390Clone.pull s G) ↔ (W390Clone.pull s G).card = 1 := by
+    rw [W390.mem_singleFour, whole, and_iff_right hU]
+  rw [← zone, W390BlowupCounts.mem_single_pull s G hG U]
+  constructor
+  · exact And.right
+  · intro h
+    have four := (W390.mem_singleFour.mp h).1
+    exact ⟨Finset.card_image_iff.mp (four.trans hU.symm), h⟩
+
+/-- The one-edge probability among four iid slots equals the normalized count
+of actual four-subsets, also for hosts of order below four. -/
+theorem four_slot_single_mean {n : ℕ} (G : Finset (Finset (Fin n)))
+    (hG : G ⊆ Finset.univ.powersetCard 3) :
+    W251Sampling.extensionAverage 4 n
+      (fun s => if (W390Clone.pull s G).card = 1 then (1 : ℝ) else 0) =
+        24 * ((W390.singleFour G).card : ℝ) / (n : ℝ)^4 := by
+  have natural := sum_four_images (W390.singleFour G) (fun T hT => (W390.mem_singleFour.mp hT).1)
+  have eq : (∑ s : Fin 4 → Fin n, if (W390Clone.pull s G).card = 1 then (1 : ℝ) else 0) =
+      24 * ((W390.singleFour G).card : ℝ) := by
+    calc
+      _ = ∑ s : Fin 4 → Fin n, ((if Finset.univ.image s ∈ W390.singleFour G then 1 else 0 : ℕ) : ℝ) := by
+        apply Finset.sum_congr rfl
+        intro s _
+        rw [four_pull_one s G hG]
+        split <;> norm_num
+      _ = _ := by exact_mod_cast natural
+  rw [W251Sampling.extensionAverage, eq]
 
 /-- Read four specified slots in an arbitrary order and retain the two unused slots. -/
 private def splitSlots {n : ℕ} (Q : Finset (Fin 6)) (e : ↥Q ≃ Fin 4) :
