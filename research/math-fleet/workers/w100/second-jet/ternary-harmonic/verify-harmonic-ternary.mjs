@@ -1,6 +1,7 @@
 // Exact first-jet certificate for a trace-free ternary cubic in a maximal frame.
 // Run with Node.js 20 or later. Only integer identities are used in the final verification.
 import assert from "node:assert/strict";
+import {pathToFileURL} from "node:url";
 
 function compositions(degree, variables) {
   if (variables === 1) return [[degree]];
@@ -16,7 +17,7 @@ function tensor(coefficients) {
     Array.from({length:3},(_,k)=>coefficients[triples.findIndex(t=>t.join() === [i,j,k].sort().join())])));
 }
 function normal(c,a,u,v) { return tensor([u,v,a,-u,0,0,-v,-c-a,0,c]); }
-function coefficientMatrices() {
+function coefficientMatrices(forms=[normal(1,0,0,0),normal(0,1,0,0),normal(0,0,1,0),normal(0,0,0,1)], fullJet=false) {
   const monomials=[];
   for(let x=0;x<=4;x++) for(let y=0;y<=4-x;y++) monomials.push([x,y,4-x-y]);
   const slot=(i,j,k,l)=>{
@@ -24,13 +25,13 @@ function coefficientMatrices() {
     return monomials.findIndex(x=>x.join()===m.join())*3;
   };
   const jets=[];
-  for(const h of [0,1,2,3,4,6,7]) {
+  for(const h of (fullJet ? [0,1,2,3,4,5,6,7,8,9] : [0,1,2,3,4,6,7])) {
     const v=Array(10).fill(0); v[h]=1;
-    v[5]=-v[0]-v[3]; v[8]=-v[1]-v[6]; v[9]=-v[2]-v[7];
+    if(!fullJet){v[5]=-v[0]-v[3]; v[8]=-v[1]-v[6]; v[9]=-v[2]-v[7];}
     jets.push(tensor(v));
   }
   const matrices=[];
-  for(const C of [normal(1,0,0,0),normal(0,1,0,0),normal(0,0,1,0),normal(0,0,0,1)]) {
+  for(const C of forms) {
     const columns=[];
     for(let r=0;r<3;r++) for(const B of jets) {
       const column=Array(45).fill(0);
@@ -46,29 +47,29 @@ function coefficientMatrices() {
   function gcd(a,b){return b?gcd(b,a%b):Math.abs(a);}
   for(let s=0;s<45;s++) {
     const factor=matrices.reduce((g,B)=>B.reduce((g,c)=>gcd(g,c[s]),g),0);
-    assert(factor>0); for(const B of matrices) for(const col of B) col[s]/=factor;
+    if(factor>1) for(const B of matrices) for(const col of B) col[s]/=factor;
   }
   return matrices;
 }
-function homogeneousRows(base) {
-  const mon=compositions(4,4), previous=compositions(3,4);
+function homogeneousRows(base,degree=4,targetMonomials=null) {
+  const mon=compositions(degree,base.length), previous=compositions(degree-1,base.length);
   const index=new Map(mon.map((m,i)=>[m.join(),i]));
   const rows=[];
   for(const degree3 of previous) {
     const slots=base.map((_,k)=>{const m=degree3.slice();++m[k];return 21*index.get(m.join());});
     for(let i=0;i<45;i++){
       const row=[];
-      for(let k=0;k<4;k++) for(let j=0;j<21;j++)
+      for(let k=0;k<base.length;k++) for(let j=0;j<21;j++)
         if(base[k][j][i]) row.push([slots[k]+j,base[k][j][i]]);
       rows.push(row);
     }
   }
   const goals=[];
-  for(let k=0;k<3;k++) for(let j=0;j<21;j++) {
-    const terms=k===0?[[3,0,1,0]]:k===1?[[3,0,0,1]]:[[2,2,0,0],[3,1,0,0]];
+  const polys=targetMonomials??[[[3,0,1,0]],[[3,0,0,1]],[[2,2,0,0],[3,1,0,0]]];
+  for(const terms of polys) for(let j=0;j<21;j++) {
     goals.push(terms.map(m=>21*index.get(m.join())+j));
   }
-  return {N:21*mon.length,rows,goals};
+  return {N:21*mon.length,rows,goals,degree};
 }
 function selectRows(rows,N) {
   const p=1009, inv=Array(p).fill(0), known=[], pivots=[];
@@ -153,7 +154,7 @@ function verify(data) {
     for(const c of goals[h])full[c]-=den;
     assert(full.every(x=>x===0n));assert(den>0n);
   }
-  return {linear_equations:45,jet_coordinates:21,degree:4,coordinates:N,selected_rows:rows.length,
+  return {linear_equations:45,jet_coordinates:21,degree:data.degree,coordinates:N,selected_rows:rows.length,
     blocks:blocks.map(b=>b.chosen.length),determinants,verified_integer_identities:goals.length};
 }
 function binaryKernel(base,a) {
@@ -178,7 +179,10 @@ function binaryKernel(base,a) {
     }
   }throw Error("An integer kernel witness was expected.");
 }
-const base=coefficientMatrices();
-const result=verify(homogeneousRows(base));
-result.binary_kernels=[binaryKernel(base,0),binaryKernel(base,-1)];
-console.log(JSON.stringify(result,null,2));
+export {tensor,coefficientMatrices,homogeneousRows,verify};
+if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
+  const base=coefficientMatrices();
+  const result=verify(homogeneousRows(base));
+  result.binary_kernels=[binaryKernel(base,0),binaryKernel(base,-1)];
+  console.log(JSON.stringify(result,null,2));
+}
