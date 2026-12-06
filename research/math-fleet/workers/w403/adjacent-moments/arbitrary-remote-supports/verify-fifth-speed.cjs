@@ -238,10 +238,21 @@ function tangentOK(state,h,options,U,V,turns,s){
   const ps=consistent(eq,h);if(!ps||!ps.some(p=>p!==0))return false;
  }return true;
 }
-function hybridBonus(speeds,D,[a,b],cap=256,maxH=8,separateClauses=false,fixedMasks=null) {
+function hybridBonus(speeds,D,[a,b],cap=256,maxH=8,separateClauses=false,fixedMasks=null,bounds=null,initialZ=null) {
+ function fits(row,n){
+  if(!bounds)return true;
+  function pc(x){let count=0;while(x){x&=x-1;count++;}return count;}
+  for(let side=0;side<2;side++){
+   const start=side*n; let other=0;
+   for(let i=2;i<n;i++)other+=pc(row[start+i]);
+   if(other>bounds[side][1]||other+pc(row[start+1])>bounds[side][0])return false;
+  }
+  return true;
+ }
  const s=[0,...speeds],n=s.length,padded=[...s];while(padded.length<6)padded.push(D+1);const F=Array.from({length:D+2},(_,g)=>Math.ceil(a*g/b));
  const options=possibleHoles(speeds,D),clauses=inequalities(speeds,separateClauses?Math.min(D,14*speeds[0]):D), tc=new Map();let front=[],ledger=[];
  for(let z=1;z<2**speeds.length;z++){
+   if(initialZ!==null && z!==initialZ)continue;
    const left=[0,...speeds.map((v,i)=>(z>>i)&1)];
    if(speeds.some((v,i)=>a*v%b===0&&left[i+1]))front.push([...left,...left]);
  }
@@ -275,7 +286,7 @@ function hybridBonus(speeds,D,[a,b],cap=256,maxH=8,separateClauses=false,fixedMa
     }
    }
    const lifts=consistent(equations,h+1);
-   if(lifts){viable++;for(const flag of lifts)next.push(row.map((v,i)=>v+(((flag>>i)&1)*2**h)));}
+   if(lifts){viable++;for(const flag of lifts){const lifted=row.map((v,i)=>v+(((flag>>i)&1)*2**h));if(fits(lifted,n))next.push(lifted); }}
   }
   ledger.push([h,front.length,viable,next.length]);
   if(!next.length)return{a,b,ledger,closed:true};
