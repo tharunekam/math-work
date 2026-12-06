@@ -1,0 +1,7 @@
+# Exact routes for the registered Sun discriminator conjecture
+
+The statement quantifies over all signed integer bases congruent to ±3 modulo 8. With T_k=k(k−1)/2, write D_c(n) for the smallest modulus separating the integers 2c^T_k, 1≤k≤n. Its first assertion requires D_c(n) prime when n≥|c|. A single genuine finite exception suffices to refute the full conjunction. The limiting assertion can also be refuted by an infinite sequence of parameters n for a fixed admissible c.
+
+For each exact modulus m calculate the largest separated prefix L_m(c), ending immediately before the first repeated residue. Starting at 2 and c modulo m, replace (v,t) by (v t,t c). This enumerates the triangular powers with exact reduction at every step. When L_m exceeds all previous values, the least modulus on the integer interval from one above the old record to L_m is exactly m. This handles negative bases, including the signs of the odd triangular powers. Examine every record crossing the required n≥|c| threshold. For any counterexample, provide a pair of colliding indices for every smaller modulus and independently prove that the stated modulus separates all n residues.
+
+For a positive proof, show that the least admissible odd modulus for each n≥|c| is prime, then establish both limiting inequalities. The direct finite algorithm in arithmetic/modulus-records.js supplies a discovery route and independent sanity checks. A bounded search alone cannot establish the two universal claims.
