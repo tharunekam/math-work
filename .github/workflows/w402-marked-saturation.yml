@@ -1,0 +1,75 @@
+name: Verify simple paths forced by missing edges of an extremal graph
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-marked-saturation.yml'
+      - 'research/math-fleet/workers/w402/saturation/MarkedSaturation.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/saturation
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: mathlib
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          persist-credentials: false
+      - name: Install the original pinned Linux compiler
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit all three graph declarations
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          git -C evidence rev-parse HEAD > receipts/worker-commit.txt
+          git -C mathlib rev-parse HEAD > receipts/mathlib-commit.txt
+          cp evidence/research/math-fleet/workers/w402/saturation/MarkedSaturation.lean mathlib/
+          cd mathlib
+          lean --version | tee ../receipts/lean-version.txt
+          grep -F '819816b2' ../receipts/lean-version.txt
+          sha256sum MarkedSaturation.lean > ../receipts/source.sha256
+          mapfile -t deps < <(sed -n 's/^import //p' MarkedSaturation.lean)
+          lake exe cache get "${deps[@]}" > ../receipts/cache.log 2>&1
+          printf '%s\n' 'lake env lean -DwarningAsError=true -j1 -o MarkedSaturation.olean MarkedSaturation.lean' > ../receipts/command.txt
+          set +e
+          lake env lean -DwarningAsError=true -j1 -o MarkedSaturation.olean MarkedSaturation.lean > ../receipts/lean.log 2>&1
+          code=$?
+          set -e
+          cat ../receipts/lean.log
+          echo "$code" > ../receipts/exit
+          test "$code" -eq 0
+          python3 - <<'PY'
+          import pathlib, re
+          log = pathlib.Path("../receipts/lean.log").read_text()
+          rows = re.findall(r"'W402\.MarkedSaturation\.([^']+)' depends on axioms: \[([^\]]*)\]", log)
+          expected = {"cycle_or_path_of_one_new_edge", "missing_neighbor_has_path", "exists_saturated_supergraph"}
+          assert len(rows) == len(expected) and {k for k, _ in rows} == expected, log
+          assert all(set(s.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"} for _, s in rows), rows
+          PY
+          sha256sum MarkedSaturation.olean > ../receipts/olean.sha256
+      - name: Preserve the source and original compiler outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-marked-saturation-${{ github.run_id }}
+          path: |
+            receipts
+            mathlib/MarkedSaturation.lean
+            mathlib/MarkedSaturation.olean
+          retention-days: 30
