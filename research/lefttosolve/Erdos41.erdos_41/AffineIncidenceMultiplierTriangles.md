@@ -90,3 +90,41 @@ The separate exact BigInt script verify_affine_incidence.js (commit ee8f540fc2d5
 Read worker STATE blob a63f392559a1a0179a3b09c12f09fafef78ee595; compared 15 intervening commits since 8468e773700ae4dde1df4162807f705b58a96ccb. The concurrent changes are primitive quartic mass, weak Minkowski grid/primitive quad degree and additional hosted finite receipts; no overwrite of those files. Read the existing MarkedShellRecurrence, RankLossPrefixGraft, GapOverlapThreshold, IntegerGapQuotientDefect and InfiniteGapReconstruction sources. The official desk's current brief still reports the root open, zero agents, and its checked constant upper bound, not a proof of vanishing. No desk note states these affine-incidence or multiplier-triangle bounds; this is scoped novelty, not a literature priority claim.
 
 The original four depth-15 range receipts were re-read. Their contiguous ranges [80,9732), [9732,19385), [19385,29037), [29037,38690) and visits 1420726015+1520066998+952479364+1508493540, together with local opening 33608892, give 5435374809 visits and 38690 seeds; source and binary SHA256 pins agree. All jobs in hosted runs 47496292885 and 47499924933, and the positive witness job in 47510630714, report completed success. The positive witness is kernel verified, the exhaustive global optimum is computational. No composed numeric lower-bound certificate or new root proof is claimed. The unrestricted critical case remains open.
+
+## 5. Tolerant affine incidence: absolute errors below the two-fifths scale
+
+The preceding exact result can tolerate much more than a union bound over possible intercept errors. Let X,Y be finite ordinary integer B3 sets of sizes u,v, T any ordinary integer B3 target, |a|,|b|>=1 real, c real, and W>=0. Join x,y if there is t in T such that
+
+    |a*x+b*y+c-t| <= W.
+
+Choose one such integer t as the edge label. Let L=ceil((36W+6)^(1/3)), the uniform bound on the number of B3 vertices in an interval of length 2W. Indeed r vertices in such an interval yield binom(r+2,3) distinct sums in an interval of length 6W. For each fixed vertex and label, at most L incident edges have that label: the other vertex lies in an interval of length at most 2W because the corresponding coefficient has magnitude at least one.
+
+The edge count e now satisfies
+
+    e <= 8L max(u,v)   or   e^3 <= 256 (floor(6W)+1)L^2 (uv)^2.   (6)
+
+To prove this, count only length-three paths whose middle label differs from both outer labels. Their signed labels t1-t2+t3 lie within 3W of the same affine combination of the endpoints. For every possible integer signed value, there is at most one reduced signed representation up to interchanging the two positive labels: comparing two records gives equality of three-term multisets, forces their middle labels equal, and cancels them. There are at most floor(6W)+1 possible integer values and two orientations. For fixed endpoints and ordered labels, the first and last edges determine at most L possibilities each for their inner vertices, hence at most L^2 paths. Consequently there are at most 2(floor(6W)+1)L^2 paths per endpoint pair.
+
+If e>8L max(u,v), perform the same degree pruning as in section 1. Each surviving central edge has at least e/(8u) and e/(8v) choices of adjacent edges of different label at its two endpoints: the degrees are at least e/(4u), e/(4v), and at most L incident edges are excluded. This counts at least e^3/(128uv) paths. The upper bound proves (6).
+
+For u,v<=m, (6) gives
+
+    e = O((W+1)^(1/3)m + (W+1)^(5/9)m^(4/3)),              (7)
+
+with an absolute constant independent of coefficient magnitudes and of T. In particular e=o(m^2) whenever W=o(m^(6/5)). This is an absolute near-incidence theorem, not an approximation of the B3 hypothesis; the target still has exact uniqueness.
+
+It extends section 4: given a pair of marked slots x,y and any three nonzero integer coefficients lambda1,lambda2,lambda3, a fixed intercept c0, and an arbitrary vertex z' in the infinite row A, exclude the relation
+
+    |lambda1*x+lambda2*y+lambda3*z'-c0| <= W.
+
+Apply (7) to the target -lambda3*A, still an integer B3 set, and multiply by at most m completions for each projected pair. The bad translation count after discarding shared vertices is
+
+    O((W+1)^(1/3)m^2 + (W+1)^(5/9)m^(7/3)).
+
+For any fixed finite list of such tests this is o(m^3) at W=o(m^(6/5)), or W=o(N^(2/5)) in critical shells where m is comparable to N^(1/3). For K tests growing with m the explicit bound permits K(W+1)^(5/9)=o(m^(2/3)) and K(W+1)^(1/3)=o(m). For three marked slots in at most two rows, the four-variable relation with nonzero integer coefficients is excluded for W=o(m): apply the exact weighted bound (2) separately to the at most floor(2W)+1 integer error shifts. These results can be imposed on the positive-density marked recurrence prescriptions simultaneously, with no assumption that the continuum limiting marks avoid exact or near-affine relations on a macroscopic scale.
+
+Regression script verify_near_affine_incidence.js (commit 1ee24e0064d6270a165760c6fb7e4b390a6f2208) independently checked 420 near-incidence graphs, 8,437 edges, 9,868 local label multiplicities, 106,814 reduced-color paths and signed interval identities, 64,614 endpoint bounds and 40,765 repeated signed-label checks. The marked-row check on 23 finite B3 sets (including the depth-15 witness) covered 114,860 row pairs, 55,840 nonsharing pairs and 1,116,800 exact three-slot projection checks. No enumeration of optimal rows was performed.
+
+## Subsequent CI and overlap audit
+
+The later concurrently committed bose-field-stages-hosted.json receipt at source 8b483d22612053a0a6a1b3970e3779da630b6da0 exposed an existing natural-number path lemma in finite-packing/SumIncidencePaths.lean. Thus the at-most-two additive-path observation in section 1 is shared with existing independent branch work, not a wholly new observation. The uniform incidence count, weighted three-input theorem, multiplier application, marked avoidance and tolerant signed-color path bound are the extensions developed in this note. The receipt for the additive path module was a failure (unknown omega tactic and sorryAx from failed goals), not kernel verification. The missing Omega import was repaired at e4ada41355ea0b31c12e2a6d5991b423ff16db29. The separate ProjectiveChartTraces failure referring to a private shiftDigits in its public definition was addressed at 01db16ee698004efd49ccbd1b855f4a389dd35a0. Both source edits used the current file blob SHA, preserving independent work. Hosted runs for the latter commit were pending when inspected; neither repair is promoted to a successful verification before a passing receipt. Other concurrent modules have unresolved or superseded failures; no root or numeric certificate claim is based on them. The new affine results remain written proofs with regression checks.
