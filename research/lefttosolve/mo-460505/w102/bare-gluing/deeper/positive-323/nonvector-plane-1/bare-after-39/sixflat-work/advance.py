@@ -59,6 +59,28 @@ def publish(pub, path, contents, total, rec):
     raise RuntimeError(f"Could not append {path} with a current W102 lease")
 
 
+def witnessed_tail(root, initial, expected):
+    """Identify the exact pinned tail and verify every durable successor in this run."""
+    prior = initial
+    inside = json.loads(prior)
+    count = 0
+    while inside["wave"] < expected["wave"]:
+        digest = sha(prior)
+        path = WORK_AREA / "checkpoints" / str(root) / (digest + ".json")
+        after = path.read_bytes()
+        q = json.loads(after)
+        if (q["previous_sha256"] != digest or q["root_total"] != root
+                or q["initial_pending"] != inside["pending"] or q["wave"] != inside["wave"] + 1
+                or not q["nodes"]):
+            raise RuntimeError(f"Invalid saved tree at {path}")
+        if any(n.get("end") and n["end"][0] == "complete-internal-table" for n in q["nodes"]):
+            raise RuntimeError(f"Internal table already saved at {path}; census must not label it exhausted")
+        count += len(q["nodes"])
+        prior, inside = after, q
+    if len(inside["pending"]) != expected["pending"] or count != expected["nodes"]:
+        raise RuntimeError("Initial six-flat wave differs from the independently read job log")
+    return prior
+
 def main():
     if os.environ.get("GITHUB_REPOSITORY") != "tharunekam/math-work" or os.environ.get("GITHUB_REF") != f"refs/heads/{BRANCH}":
         raise RuntimeError("Wrong repository or branch")
@@ -70,7 +92,7 @@ def main():
     if len(requests) != 1:
         raise RuntimeError("Exactly one new scientific request must be named")
     req = json.loads(Path(requests[0]).read_text())
-    if req["schema"] != 1 or req["lanes"] != 4 or not 0 <= lane < 4 or not 1 <= req["budget"] <= 1024 or not 1 <= req["waves"] <= 8:
+    if req["schema"] not in (1, 2) or req["lanes"] != 4 or not 0 <= lane < 4 or not 1 <= req["budget"] <= 1024 or not 1 <= req["waves"] <= 8:
         raise RuntimeError("Invalid research limits")
     frozen = FROZEN.read_bytes()
     if sha(frozen) != req["frontier_sha256"]:
@@ -78,6 +100,11 @@ def main():
     roots = sorted((r for r in json.loads(frozen)["root_states"] if r["pending"]), key=lambda r: r["t"])
     if [r["t"] for r in roots] != req["roots"] or len(roots) != 36:
         raise RuntimeError("Root scope mismatch")
+    if req["schema"] == 2:
+        if req["previous_run"] != 47588548329 or set(req["previous"]) != {str(r["t"]) for r in roots}:
+            raise RuntimeError("Expected exactly the 36 roots of the completed earlier calculation")
+        if sum(v["nodes"] for v in req["previous"].values()) != 68705 or sum(v["pending"] for v in req["previous"].values()) != 381:
+            raise RuntimeError("Prior complete census mismatch")
     repo = Path.cwd()
     with tempfile.TemporaryDirectory() as td:
         parent = Path(td)
@@ -91,7 +118,9 @@ def main():
                 prior = (STUDY / r["path"]).read_bytes()
                 if sha(prior) != r["src_sha256"]:
                     raise RuntimeError(f"Incorrect frozen D314={total} predecessor")
-                until = r["wave"] + req["waves"]
+                if req["schema"] == 2:
+                    prior = witnessed_tail(total, prior, req["previous"][str(total)])
+                until = json.loads(prior)["wave"] + req["waves"]
                 while True:
                     old = json.loads(prior)
                     if not old["pending"] or old["wave"] >= until or any(n.get("end", [None])[0] == "complete-internal-table" for n in old.get("nodes", []) if n.get("end")):
@@ -104,7 +133,10 @@ def main():
                         source = parent / "predecessor.json"
                         output = parent / "result.json"
                         source.write_bytes(prior)
-                        call(["node",str(STUDY / "resume-sixflat-with-global-clauses.mjs"),str(STUDY),str(source),str(req["budget"]),str(output)],cwd=repo)
+                        args = ["node",str(STUDY / "resume-sixflat-with-global-clauses.mjs"),str(STUDY),str(source),str(req["budget"]),str(output)]
+                        if req["schema"] == 2:
+                            args.append("signed-636174")
+                        call(args,cwd=repo)
                         existing = output.read_bytes()
                     nxt = json.loads(existing)
                     if (nxt["previous_sha256"] != previous_digest or nxt["wave"] != old["wave"] + 1 or nxt["root_total"] != total or nxt["initial_pending"] != old["pending"] or not nxt["nodes"]):
