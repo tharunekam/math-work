@@ -19,9 +19,9 @@ driver.MODULE = "OMAStatements.S_oeis_a392775"
 driver.WORKER_ROOT = "research/math-fleet/workers/w865"
 driver.WORKER = driver.WORKER_ROOT + "/lean"
 driver.REQUEST = driver.WORKER + "/request.json"
-driver.UPSTREAM = "88c83838eae17c73a44a6a1f8939f909b13c0a5"
+driver.UPSTREAM = "f30b72dbd83af17534d56b3c95361a1e9fbe3f60"
 STATEMENT = "statements/oeis-a392775.lean"
-STATEMENT_BLOB = "9bcf0a07a6eb1865ac2f9550da83eb650743bfbe"
+STATEMENT_BLOB = "77e7938596768aaeee6097867e572fadfe822d9c"
 MODULE_PATH = "OMAStatements/S_oeis_a392775.lean"
 
 

@@ -33,7 +33,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 88c83838eae17c73a44a6a1f8939f909b13c0a5
+          ref: f30b72dbd83af17534d56b3c95361a1e9fbe3f60
           path: checker
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -49,7 +49,7 @@ jobs:
         run: |
           set -eu
           mkdir -p results
-          printf '%s  %s\n' 4cb4a83787dc89284a825ddb0628386085f7e0a35a62541038c91c95cda25965 "$DRIVER" | sha256sum -c -
+          printf '%s  %s\n' 99fb4da19b776c106b39e1c23e0ad8f8ea425407549d8fb91860f9e4c9980c60 "$DRIVER" | sha256sum -c -
           python3 -I "$DRIVER" prepare
       - name: Install the pinned compiler on the disposable runner
         shell: bash
