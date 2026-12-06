@@ -145,3 +145,78 @@ export function eligibleMixedShapes(primitive, domains, maximumN=280, maximumH=2
   }
   return conditions;
 }
+/** Search three geometric squares simultaneously. A distinguished frame
+ * contains the highest raw label n. The other two frame sides are determined
+ * by the remaining area up to one enumerated integer side.
+ */
+export function searchThreeFrames(primitive, domains, lo, hi, upperH=280) {
+  const proto=[];
+  for(const [index,b] of primitive.entries()){
+    const side=Math.sqrt(2*b.ks.reduce((s,k)=>s+k*k,0));
+    for(let g=1;g*Math.max(...b.ks)<=upperH;g++)
+      proto.push({index, g, side:g*side, sizes:b.ks.map(k=>g*k)});
+  }
+  const indexed=new Map();
+  for(const [h,options] of domains){
+    const masks=[...options].sort((a,b)=>a<b?-1:a>b?1:0);
+    indexed.set(h,{masks,upto:0,possible:0n,required:null,min:Infinity});
+  }
+  const rows=[],winners=[];
+  for(let n=lo;n<=hi;n++){
+    const area=n*(n+1)*(n+2)/3;
+    if(area%4)continue;
+    const full=(1n<<BigInt(n))-1n, top=1n<<BigInt(n-1);
+    for(const e of indexed.values()){
+      while(e.upto<e.masks.length&&e.masks[e.upto]<=full){
+        const m=e.masks[e.upto++];
+        e.possible|=m;e.required=e.required===null?m:e.required&m;
+        let v=m,c=0;while(v){v&=v-1n;c++;}
+        e.min=Math.min(e.min,c);
+      }
+    }
+    const frames=[],bySide=new Map();
+    for(const p of proto){
+      const a=p.side*p.side;
+      if(a+2*16**2>area)continue;
+      let required=0n,possible=0n,min=0,ok=true;
+      for(const s of p.sizes){
+        const e=indexed.get(s);
+        if(!e||!e.possible||(required&e.required)){ok=false;break;}
+        required|=e.required;possible|=e.possible;min+=e.min;
+      }
+      if(!ok||min+14>n)continue;
+      const frame={...p,id:frames.length,required,possible,min};
+      frames.push(frame);
+      if(!bySide.has(p.side))bySide.set(p.side,[]);
+      bySide.get(p.side).push(frame);
+    }
+    const sides=[...bySide.keys()].sort((a,b)=>a-b);
+    let arithmetic=0, permissible=0, nodes=0;
+    const seen=new Set();
+    for(const a of frames){
+      if(!(a.possible&top))continue;
+      const rest=area-a.side*a.side;
+      for(const side of sides){
+        if(2*side*side>rest)break;
+        const other=Math.sqrt(rest-side*side);
+        if(!Number.isInteger(other)||!bySide.has(other))continue;
+        for(const b of bySide.get(side))for(const c of bySide.get(other)){
+          if(side===other&&b.id>c.id)continue;
+          const key=[a.id,b.id,c.id].sort((x,y)=>x-y).join(",");
+          if(seen.has(key))continue;seen.add(key);arithmetic++;
+          if(a.min+b.min+c.min>n||(a.required&b.required)||(a.required&c.required)||
+             (b.required&c.required)||(a.possible|b.possible|c.possible)!==full)continue;
+          permissible++;
+          const sizes=a.sizes.concat(b.sizes,c.sizes);
+          const result=assignDominoRegions(sizes,full,domains);
+          nodes+=result.stats.nodes;
+          if(result.choices.length)winners.push({n,frames:[a,b,c].map(x=>[x.index,x.g,x.side,x.sizes]),
+            choices:result.choices});
+        }
+      }
+    }
+    rows.push({n,active:frames.length,arithmetic,permissible,nodes});
+    if(winners.length)break;
+  }
+  return {rows,winners};
+}
