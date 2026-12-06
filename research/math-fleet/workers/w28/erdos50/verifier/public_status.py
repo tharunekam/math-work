@@ -13,7 +13,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 SITE = "https://lefttosolve.com"
-TARGETS = ("mo-151173", "oeis-a065026", "mo-259626")
+TARGETS = ("mo-151173", "oeis-a065026", "mo-259626", "Erdos50.erdos_50")
 PATHS = tuple(f"proofs/{target}.lean" for target in TARGETS)
 VISIBLE = {
     "id", "number", "path", "problem", "problemId", "handle", "by", "pr", "status",
@@ -78,6 +78,22 @@ def observe(item):
                           cache_age=response.headers.get("Age"), sha256=sha256(raw).hexdigest())
         if name in ("signed_queue", "pr_priority"):
             record.update(filing_rows(json.loads(raw)))
+        elif name.startswith("submission_"):
+            data = json.loads(raw)
+            if not isinstance(data, dict):
+                raise ValueError("unexpected public submission response")
+            record["keys"] = sorted(data)
+            record["public_status"] = {
+                key: value for key, value in data.items()
+                if key in VISIBLE and isinstance(value, (str, int, bool, type(None)))
+            }
+            for key in ("submission", "result", "receipt"):
+                detail = data.get(key)
+                if isinstance(detail, dict):
+                    record[key] = {
+                        k: v for k, v in detail.items()
+                        if k in VISIBLE and isinstance(v, (str, int, bool, type(None)))
+                    }
         else:
             page = PublicText()
             page.feed(raw.decode("utf-8"))
@@ -105,6 +121,11 @@ def main():
               ("pr_priority", "/api/pending?" + urlencode(dict(query, by="tharunekam")))]
     inputs.extend((f"card_{target}", f"/p/{target}") for target in TARGETS)
     inputs.extend((f"receipt_{number}", f"/r/{number}") for number in (25004, 25618))
+    # Public status URLs returned by the two original signed receipts.
+    inputs.extend([
+        ("submission_25004", "/api/submissions/3341e448fcb7deb1da85ef8f"),
+        ("submission_25618", "/api/submissions/fd34d1862d74e57243c657be"),
+    ])
     with ThreadPoolExecutor(max_workers=3) as pool:
         observations = dict(pool.map(observe, inputs))
     out = Path("site-results")
