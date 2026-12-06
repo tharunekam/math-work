@@ -1,0 +1,50 @@
+{
+  "run_id": 47604051220,
+  "job_id": 145938522676,
+  "finished": "2026-12-06T08:08:57Z",
+  "source_git_blob": "1a6abbe4baa01d46a8af94e57ac0fed5841ecec8",
+  "source_sha256": "05961c60de539c9f7bc3e6b78023b53db0f55a8ab1d6271a3ef5115cde123211",
+  "goal_sha256": "d51592be7b618cd0fef7e7eaebf72c296bdcf88251eca48b7a767988600b43b8",
+  "artifact_id": 15977857065,
+  "artifact_bytes": 12510,
+  "artifact_zip_sha256": "1e16e481435539c74b87cbd833492bfc398e4bc02663011f31b15352570ab3e8",
+  "raw_quantity": "full decoded Actions job log",
+  "log_sha256": "77c2e62be9446bad1fa9f86273646a7b3ba5371d4fe9730a312080cb76015a8f",
+  "reported_audit_messages": [
+    {
+      "caption": "",
+      "data": "Type mismatch\n  MathFleet.W28.rank_gap_companion_limit_and_tilt\nhas type\n  (((∀ (p : ℕ → ℕ),\n          (∀ (i : ℕ), 2 ≤ p i) →\n            Monotone p →\n              ∀ (a : ℤ) (b r : ℕ),\n                0 < b →\n                  0 < r →\n                    (∀ i ≤ r,\n                        ↑b * ↑(W28.QuantitativeRankGap.numerator p i) ≠\n                          a * ↑(W28.QuantitativeRankGap.denominator p i)) →\n                      1 ≤ |W28.QuantitativeRankGap.ratio p r - ↑a / ↑b| * ↑(2 * b) * ↑((2 * b * r) ^ (2 ^ r - 1))) ∧\n        (∀ (n : ℕ), n.totient ∣ n + 1 → n.Coprime n.totient ∧ Squarefree n) ∧\n          (∀ (n : ℕ), 2 < n → n.totient ∣ n + 1 → n % 2 = 1) ∧\n            (∀ (n p : ℕ), n.totient ∣ n + 1 → Nat.Prime p → p ∣ n → p - 1 ∣ n + 1) ∧\n              (∀ n < 25, n.totient ∣ n + 1 ↔ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 15) ∧\n                (∀ (n : ℕ), 2 < n → n.totient ∣ n + 1 → 25 * n ≤ 72 * n.totient → 2 * n.totient = n + 1) ∧\n                  (∀ (m : ℕ), 2 * (3 * m).totient = 3 * m + 1 ↔ 4 * m.totient = 3 * m + 1) ∧\n                    ∀ (n : ℕ), 3 ∣ n ∧ 2 * n.totient = n + 1 ↔ ∃! m, n = 3 * m ∧ 4 * m.totient = 3 * m + 1) ∧\n      ∀ (D R e : ℝ → ℝ) (B k r : ℝ),\n        0 < r →\n          0 ≤ k →\n            k < 1 →\n              (∀ (h : ℝ), 0 < h → 0 ≤ D h ∧ D h ≤ B) →\n                (∀ (ε : ℝ), 0 < ε → ∃ η, 0 < η ∧ ∀ (h : ℝ), 0 < h → h < η → |R h| < ε) →\n                  (∀ (ε : ℝ), 0 < ε → ∃ η, 0 < η ∧ ∀ (h : ℝ), 0 < h → h < η → |e h| < ε) →\n                    (∀ (h : ℝ),\n                        0 < h → h < r → 2 * h ≤ R h ∧ D h ≤ e h + k * sSup {v | ∃ t, 2 * h ≤ t ∧ t ≤ R h ∧ v = D t}) →\n                      ∀ (ε : ℝ), 0 < ε → ∃ η, 0 < η ∧ ∀ (h : ℝ), 0 < h → h < η → D h ≤ ε) ∧\n    ∀ (P D : Finset ℕ),\n      D ⊆ P →\n        (∀ p ∈ P, 2 ≤ p) →\n          ∀ (s : ℝ),\n            0 < s →\n              (∏ p ∈ P, if p ∈ D then s / (↑p - 1 + s) else 1 - s / (↑p - 1 + s)) * ∏ p ∈ P, (1 + (s - 1) / ↑p) =\n                s ^ D.card * ∏ p ∈ P, if p ∈ D then 1 / ↑p else 1 - 1 / ↑p\nbut is expected to have type\n  W28Expected",
+      "endPos": {
+        "column": 87,
+        "line": 473
+      },
+      "fileName": "W28Audit.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 32,
+        "line": 473
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "'MathFleet.W28.rank_gap_companion_limit_and_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 475
+      },
+      "fileName": "W28Audit.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 475
+      },
+      "severity": "information"
+    }
+  ],
+  "reported_result": "Original source and expected type compiled, the guarded module failed with a type mismatch on its appended example."
+}

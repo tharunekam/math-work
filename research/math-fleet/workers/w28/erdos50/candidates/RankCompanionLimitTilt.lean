@@ -1,4 +1,5 @@
 import Mathlib
+import W28Goal
 
 namespace W28.QuantitativeRankGap
 
@@ -462,9 +463,36 @@ end MathFleet.W28
 
 namespace MathFleet.W28
 
-theorem rank_gap_companion_limit_and_tilt :
-    (type_of% @MathFleet.W28.rank_gap_companion_and_localized_limit) ∧
-    (type_of% @MathFleet.W28.prime_odds_tilt) :=
-  ⟨MathFleet.W28.rank_gap_companion_and_localized_limit, MathFleet.W28.prime_odds_tilt⟩
+private theorem rank_numerator_agrees (p : ℕ → ℕ) (i : ℕ) :
+    _root_.W28.QuantitativeRankGap.numerator p i = _root_.W28ReferenceGap.factorsMinusOne p i := by
+  induction i with
+  | zero => rfl
+  | succ i ih =>
+    change _root_.W28.QuantitativeRankGap.numerator p i * (p i - 1) =
+      _root_.W28ReferenceGap.factorsMinusOne p i * (p i - 1)
+    exact congrArg (fun t : ℕ => t * (p i - 1)) ih
+
+private theorem rank_denominator_agrees (p : ℕ → ℕ) (i : ℕ) :
+    _root_.W28.QuantitativeRankGap.denominator p i = _root_.W28ReferenceGap.bases p i := by
+  induction i with
+  | zero => rfl
+  | succ i ih =>
+    change _root_.W28.QuantitativeRankGap.denominator p i * p i =
+      _root_.W28ReferenceGap.bases p i * p i
+    exact congrArg (fun t : ℕ => t * p i) ih
+
+/-- Export the four statements in the independent specification, using the
+specified rank products in both the prefix hypothesis and the real conclusion. -/
+theorem rank_gap_companion_limit_and_tilt : _root_.W28Expected := by
+  refine ⟨⟨⟨?_, MathFleet.W28.CompanionQuotient.companion_quotient_packet⟩,
+    MathFleet.W28.LocalizedRecurrence.localized_sup_vanishes⟩,
+    MathFleet.W28.prime_odds_tilt⟩
+  intro p hp hs a b r hb hr hne
+  have hprefix : ∀ i ≤ r, (b : ℤ) * _root_.W28.QuantitativeRankGap.numerator p i ≠
+      a * _root_.W28.QuantitativeRankGap.denominator p i := by
+    intro i hi
+    simpa only [rank_numerator_agrees, rank_denominator_agrees] using hne i hi
+  have h := _root_.W28.QuantitativeRankGap.gap_of_nonzero_prefixes p hp hs a b r hb hr hprefix
+  simpa only [_root_.W28.QuantitativeRankGap.ratio, rank_numerator_agrees, rank_denominator_agrees] using h
 
 end MathFleet.W28
