@@ -39,12 +39,11 @@ function coverage(files, best) {
     visitsInSelectedReceipts:closed.reduce((s,a)=>s+a.nodes,0),unresolvedTwelfths:unresolved,closedTwelfths:closed};
 }
 
-const source=process.argv[2]??'43f75959fe3dd134f8e81dcc8940fb35e55fc146';
-const witnessFile=process.argv[3]??'twentythree-1590-independent.json';
+const defaultReport = 'rank23-eleven-6050-coverage.json';
 const path='research/lefttosolve/Erdos41.erdos_41/';
 const cwd=fileURLToPath(new URL('.',import.meta.url));
 const git=(args)=>execFileSync('git',args,{cwd,encoding:'utf8',maxBuffer:16*1024*1024});
-const names=[
+const legacySources=[
   "rank23-eleven-shard-0.json",
   "rank23-eleven-shard-1.json",
   "rank23-eleven-shard-2.json",
@@ -62,7 +61,21 @@ const names=[
   "twentythree-1645-independent.json",
   "twentythree-1647-complete.json"
 ];
-const load=(name)=>JSON.parse(git(['show',source+':'+path+name]));
-const files=Object.fromEntries(names.map(n=>[n,load(n)]));
-const report=coverage(files,load(witnessFile).witness);
-console.log(JSON.stringify({source,witnessFile,...report},null,2));
+const readAt = (revision, file) =>
+  JSON.parse(git(['show', revision + ':' + path + file]));
+const argument = process.argv[2] ?? defaultReport;
+const snapshot = argument.endsWith('.json') ? readAt('HEAD', argument) : null;
+const source = snapshot?.source ?? argument;
+const witnessFile = process.argv[3] ?? snapshot?.witnessFile ?? 'twentythree-1590-independent.json';
+const sources = snapshot?.sources ?? legacySources;
+const files = Object.fromEntries(sources.map(file => [file, readAt(source, file)]));
+const witnessReceipt = readAt(source, witnessFile);
+const result = coverage(files, witnessReceipt.witness ?? witnessReceipt.best);
+if (snapshot) {
+  for (const key of Object.keys(result)) {
+    if (JSON.stringify(result[key]) !== JSON.stringify(snapshot[key])) {
+      throw Error('snapshot mismatch in ' + key);
+    }
+  }
+}
+console.log(JSON.stringify({source, witnessFile, sources, ...result}, null, 2));
