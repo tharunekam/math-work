@@ -1,0 +1,171 @@
+name: Recheck the released five-file W245 fork on its exact canonical parent
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - 'research/math-fleet/workers/w382/audit/w245-clean-fork.json'
+permissions:
+  contents: read
+env:
+  TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2
+  PARENT_BLOB: fed3527ea7c3182327813dc1d80cbc78b6fcfbeb
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  WORKER: research/math-fleet/workers/w245
+jobs:
+  verify:
+    name: Stock checker for ${{ matrix.role }}
+    strategy:
+      fail-fast: false
+      matrix:
+        role: [reduction, H1, H2, H3, H4]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 125
+    env:
+      ROLE: ${{ matrix.role }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/audit
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 0cfe6a06381c2792bc99c03136fde984c56ae2f6
+          path: canonical
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /proofs/Erdos107.erdos_107*.lean
+            /reductions/Erdos107.erdos_107*.lean
+      - name: Bind exactly five unmodified proof files to their canonical prerequisites
+        shell: python
+        run: |
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          def git(*args):
+              return subprocess.check_output(["git","-C","canonical",*args],text=True).strip()
+          plan=json.loads(Path("evidence/research/math-fleet/workers/w382/audit/w245-clean-fork.json").read_bytes())
+          assert git("rev-parse","HEAD")==plan["head"] and git("show","-s","--format=%P","HEAD")==plan["base"]
+          assert git("rev-parse","HEAD^{tree}")==plan["tree"]
+          assert git("diff","--name-status",plan["base"],"HEAD").splitlines()==sorted("A\t"+r["path"] for r in plan["files"])
+          for p,sha in plan["prerequisites"].items():
+              assert git("rev-parse","HEAD:"+p)==sha and git("rev-parse",plan["base"]+":"+p)==sha
+          for item in plan["files"]:
+              data=(Path("canonical")/item["path"]).read_bytes()
+              assert len(data)==item["bytes"] and hashlib.sha256(data).hexdigest()==item["sha256"]
+              assert git("rev-parse","HEAD:"+item["path"])==item["sha"]
+          row=next(x for x in plan["files"] if x["role"]==os.environ["ROLE"])
+          with open(os.environ["GITHUB_ENV"],"a") as out:
+              for k,v in {"ITEM":row["path"],"EXPECTED":row["expected"],"KIND":row["kind"],"THEOREM":row["theorem"]}.items():
+                  print(k+"="+v,file=out)
+          assert json.loads(Path("canonical/data/catalog.json").read_bytes())["meta"]["upstreamCommit"]==os.environ["FORMAL"]
+          Path("result").mkdir()
+          Path("result/clean-tree.json").write_text(json.dumps(plan,indent=2)+"\n")
+      - name: Run the original syntax checker on the registered target
+        run: |
+          set -euo pipefail
+          code=0
+          (cd canonical && python3 -I tools/lint.py "$ITEM" data/catalog.json) >result/lint.json 2>result/lint.stderr || code=$?
+          printf '%s\n' "$code" >result/lint.exit
+          cat result/lint.json
+          test "$code" = 0
+          jq -e --arg file "$ITEM" --arg target "$EXPECTED" --arg kind "$KIND" --arg theorem "$THEOREM" '.ok and .errors == [] and .file == $file and .target == $target and .type == $kind and .theorem == $theorem' result/lint.json >/dev/null
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Install pinned Lean and restore upstream Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F "$LEAN_COMMIT" result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Run unmodified official kernel checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$bin")")
+          rootfs="$RUNNER_TEMP/w245-rootfs"
+          out="$RUNNER_TEMP/w245-out"
+          mkdir -p "$rootfs"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done
+          tar -C "$rootfs" -cf - . | docker import - w245-geometry-partition:local >/dev/null
+          cmd=(bash /repo/tools/check.sh "$ITEM" /out/verdict.json)
+          printf '%s ' "${cmd[@]}" >result/command.txt
+          printf '\n' >>result/command.txt
+          rc=0
+          timeout -k 20 6800 docker run --rm --network none --read-only --memory=6g --memory-swap=6g --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w245-geometry-partition:local "${cmd[@]}" >result/checker.stdout 2>result/checker.stderr || rc=$?
+          printf '%s\n' "$rc" >result/checker.exit
+          if [[ -f "$out/verdict.json" ]]; then cp "$out/verdict.json" result/verdict.json; fi
+          cat result/checker.stdout
+          cat result/checker.stderr >&2
+          test "$rc" = 0
+          jq -e --arg file "$ITEM" --arg target "$EXPECTED" --arg kind "$KIND" --arg theorem "$THEOREM" \
+            '.verdict == "accepted" and .ok and .errors == [] and .file == $file and  .type == $kind and .theorem == $theorem and .target == $target' \
+            result/verdict.json >/dev/null
+          cat result/verdict.json
+
+      - name: Require a complete warning-free Lean diagnostic log
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import json, pathlib, re
+          verdict = json.loads(pathlib.Path("result/verdict.json").read_bytes())
+          log = verdict["log"]
+          # tools/check.sh retains at most the final 6000 characters of the
+          # compile diagnostics. A full log at the cap cannot certify cleanliness.
+          if len(log) >= 6000:
+              raise SystemExit("The official Lean diagnostic log reached its truncation limit")
+          if re.search(r"(?m)^.*:\d+:\d+: (?:warning|error):", log):
+              raise SystemExit("The accepted proof has compiler warnings or errors; see verdict.json")
+          print("Complete Lean diagnostic log has zero warnings and zero errors")
+          PYTHON
+
+      - name: Hash receipt files
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          (cd result && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum) > result/SHA256SUMS
+
+      - name: Archive original checker outputs
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w245-current-catalog-${{ matrix.role }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
