@@ -332,3 +332,12 @@ The no-two spectral note now proves an unconditional minimum-degree obstruction 
 An independent V8 execution of the exact updated JavaScript passed in 46.211 seconds. The entire stdout matched the stored JSON receipt, and every prior receipt field was preserved. It checks 89,287 graphs through Q4, including 56,381 with empties, as well as all 256 local rung assignments. These are mathematical and executable finite results. Pinned Lean verification of the earlier no-two modules remains pending, and Root.lean retains one sorry.
 
 The exact audit is `receipts/20261206T0035Z-no-two-degree-audit.json`. Native Windows run47588222413/job145888199139 is queued.
+
+
+## 2026-12-06 00:47 UTC · Localized energy and saturation through Q7
+
+The degree parameter can be restricted to vertices incident with empty faces. Positivity of (I+B)^k and commutation with A give max(a,3a−8)²≥n+2ρ(B), hence ≥n+n(n−1)v for empty-face fraction v.
+
+Every empty-incident vertex of degree at most one has an incident missing edge with no three-edge detour. Combining this with the strict localized degree inequality proves that every ordinarily saturated no-two graph through dimension seven is covered. The earlier bounded Q7 search remains UNKNOWN in its historical receipt. The new conclusion follows from the mathematical argument.
+
+The complete updated replay ran independently in47.488 seconds and stdout matched the immutable receipt. All prior fields were preserved. It additionally audited4,440,631952 low-degree empty-incident vertices inQ2,Q3,Q4 respectively. Pinned Lean verification remains pending and the root retains one sorry. The audit is `receipts/20261206T0047Z-localized-empty-energy.json`.

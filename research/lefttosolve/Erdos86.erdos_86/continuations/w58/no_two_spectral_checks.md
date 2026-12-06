@@ -209,9 +209,9 @@ $$
 $$
 Thus $b(x)$ is the number of empty squares containing $x$. Assume an empty square exists, and put
 $$
- a=-\min_x t(x),\qquad M=\max(a,3a-8).
+ a=-\min_{x:\,b(x)>0}t(x),\qquad M=\max(a,3a-8).
 $$
-The four-corner degree bound gives $\sum_{x\in F}t(x)\le-8$ for every empty face $F$. In particular $a\ge2$. At any vertex incident with an empty face, the other three corner values are at least $-a$, so
+The four-corner degree bound gives $\sum_{x\in F}t(x)\le-8$ for every empty face $F$. In particular $a\ge2$. At any vertex incident with an empty face, the other three corner values are at least $-a$, because they too lie on that empty face, so
 $$
  -a\le t(x)\le3a-8.
 $$
@@ -238,7 +238,7 @@ $$
 $$
 Equality holds precisely when every nontrivial component of $B$ is one edge. Hence (1) implies $M^2\ge n+2$, strictly if $B$ is not a matching.
 
-The matching case is already classified by the single-incidence theorem above. All empty faces form one complete parallel family, and the four remaining fibers are $K,K^c,K^c,K$ in dimension $m=n-2$, with all their squares odd. If $C$ is the signed adjacency of $K$, then $C^2=mI$. The signed degrees of the full graph are $-2+C\mathbf1$ and $-2-C\mathbf1$, so
+The matching case is already classified by the single-incidence theorem above. All empty faces form one complete parallel family meeting every vertex, and the four remaining fibers are $K,K^c,K^c,K$ in dimension $m=n-2$, with all their squares odd. If $C$ is the signed adjacency of $K$, then $C^2=mI$. The signed degrees of the full graph are $-2+C\mathbf1$ and $-2-C\mathbf1$, so
 $$
  a=2+\|C\mathbf1\|_\infty\ge2+\sqrt{n-2}.
 $$
@@ -246,13 +246,13 @@ For $n\ge3$ this is strictly larger than $\sqrt{n+2}$. Combining the two cases p
 $$
  \boxed{\quad
  \max(a,3a-8)^2>n+2,\qquad
- \min_x d(x)<
+ \min_{x:\,b(x)>0}d(x)<
  \frac{n-\min\{\sqrt{n+2},(\sqrt{n+2}+8)/3\}}2
  \quad}                                                    \tag{2}
 $$
 for every no-two graph with an empty face in dimension $n\ge3$. The empty graph on $Q_2$ attains equality with $a=M=2$ and $M^2=n+2$.
 
-There is also a geometric check of the simpler implication $\min d<(n-2)/2$. If the opposite inequality held, every empty square would meet exactly two retained rungs in each transverse direction. An adjacent rung pair forces the translated face to contain just the edge joining the selected corners. The opposite side face is then empty and has four absent rungs in the remaining original direction, contradicting its own equality budget. Hence every rung pair is diagonal and the parallel translated face is empty. Propagation gives the complete parallel family and the four fibers $K,K^c,K^c,K$. The minimum-degree hypothesis makes $K$ exactly half-regular, whereas $C^2=(n-2)I$ and $C\mathbf1=0$ are incompatible for $n\ge3$. This argument independently checks the equality case used to rule out empty faces in $Q_6$ with minimum degree two and in $Q_8$ with minimum degree three.
+There is also a geometric check of the simpler implication $\min_{b>0}d<(n-2)/2$. If the opposite inequality held, every empty square would meet exactly two retained rungs in each transverse direction. An adjacent rung pair forces the translated face to contain just the edge joining the selected corners. The opposite side face is then empty and has four absent rungs in the remaining original direction, contradicting its own equality budget. Hence every rung pair is diagonal and the parallel translated face is empty. Propagation gives the complete parallel family and the four fibers $K,K^c,K^c,K$. The minimum-degree hypothesis makes $K$ exactly half-regular, whereas $C^2=(n-2)I$ and $C\mathbf1=0$ are incompatible for $n\ge3$. This argument independently checks the equality case used to rule out empty faces in $Q_6$ with minimum degree two and in $Q_8$ with minimum degree three.
 
 ### Consequence for a targeted cone test
 
@@ -262,10 +262,40 @@ $$
 $$
 Thus $u^\mathsf{T}Bv>0$ would give an explicit counterexample to the cone bound, without numerical eigenvalue inference. This criterion is sufficient; no converse is asserted.
 
-For the particular choice $u=\mathbf1$, feasibility means $a\le\sqrt n$. If $n\le24$, integrality gives $a\le4$, so $M=a$ and $M^2\le n$, contradicting (1). The same reasoning applies to every even $n\le34$, because $a\equiv n\pmod2$ and the largest even integer below $\sqrt n$ is still at most four. These exclusions concern this uniform-vector test only; they do not settle the general cone conjecture.
+For the particular choice $u=\mathbf1$, feasibility implies $a\le\sqrt n$. If $n\le24$, integrality gives $a\le4$, so $M=a$ and $M^2\le n$, contradicting (1). The same reasoning applies to every even $n\le34$, because $a\equiv n\pmod2$ and the largest even integer below $\sqrt n$ is still at most four. These exclusions concern this uniform-vector test only; they do not settle the general cone conjecture.
+
+### Spectral refinement and empty-face density
+
+The same localized transport bound also yields
+$
+ M^2\ge n+2\rho(B),
+$
+where $\rho(B)$ is the spectral radius of the full empty-diagonal graph. Put $u_k=(I+B)^k b$. Positivity and commutation give
+$
+ |Au_k|=|(I+B)^kBt|\le M(I+B)^k b=M u_k
+$
+coordinatewise. Since $B\ne0$, its top eigenvalue $\rho>0$ has a nonnegative eigenvector whose inner product with $b$ is positive. Thus $(1+\rho)^{-k}u_k$ converges to a nonzero vector $w$ in its top eigenspace. All other eigenvalue ratios have modulus less than one. Adding $I$ also handles bipartite components. Passing to the limit gives $\|Aw\|_2^2\le M^2\|w\|_2^2$, whereas $A^2=nI+2B$ gives $\|Aw\|_2^2=(n+2\rho)\|w\|_2^2$.
+
+Let $v$ be the fraction of geometric squares that are empty. The Rayleigh quotient of the all-one vector gives $\rho(B)\ge\sum_x b(x)/2^n=\binom n2 v$. Therefore
+$
+ \boxed{\ M^2\ge n+n(n-1)v\ }.
+$
+The replay checks its integer form $M^2 2^n\ge n2^n+8E_0$ on every existing catalogue graph with an empty face. This necessary condition applies throughout the no-two class.
+
+### Coverage of ordinarily saturated graphs through dimension seven
+
+In an ordinarily saturated cube graph, every missing edge belongs to a square whose other three edges are retained. In the no-two class, every vertex incident with an empty square must consequently have degree at least two. Degree zero cannot begin such a detour. If that vertex has only one retained direction $i$, both missing sides $j,k$ of its empty square must have their detours through $i$. This supplies retained $i$-rungs at the vertex, its $j$-translate and its $k$-translate, contradicting the two-rung bound over an empty square.
+
+Suppose now that an ordinarily saturated no-two graph has an empty square. The localized parameter therefore satisfies
+$
+ 2\le a\le n-4.
+$
+This is already impossible for $n\le5$. It gives $M\le2$ for $n=6$ and $M\le3$ for $n=7$. Both contradict the strict bound $M^2>n+2$. Hence every ordinarily saturated no-two graph in dimension at most seven has one or three retained edges in every square.
+
+This proof resolves the dimension-seven existence question independently of computation. The historical bounded Q7 constraint-solver field remains **UNKNOWN**, since that capped run did not exhaust its search. No claim about ordinary saturation in higher dimensions follows from this argument.
 
 ### Exact finite replay of the identities
 
-The added **signedDegreeAudit** fields cover all 89,287 graphs in the existing complete $Q_1$--$Q_4$ catalogues. For every graph, the replay multiplies the signed adjacency matrix directly, independently constructs the empty-diagonal graph, and checks $A^2=nI+2B$, $Ab=Bt$, the four-corner bound, the exact energy identity, and $b^\mathsf{T}Bb\ge\|b\|_2^2$ with its matching equality condition. For every graph with an empty face, it checks (2) by the squared integer inequality, treating $Q_2$ separately.
+The added **signedDegreeAudit** fields cover all 89,287 graphs in the existing complete $Q_1$--$Q_4$ catalogues. For every graph, the replay multiplies the signed adjacency matrix directly, independently constructs the empty-diagonal graph, and checks $A^2=nI+2B$, $Ab=Bt$, the four-corner bound, the exact energy identity, and $b^\mathsf{T}Bb\ge\|b\|_2^2$ with its matching equality condition. For every graph with an empty face, it uses the minimum signed degree on the empty-incident vertices and checks (2) by the squared integer inequality, treating $Q_2$ separately. It also verifies the density inequality directly.
 
-The added **emptyRungEquality** field exhausts all 256 assignments of four rung bits and four translated perimeter bits above an empty base. Exactly 27 satisfy all five permitted-face conditions. Among the six assignments with two rungs, the four adjacent patterns each force a single translated edge, and the two diagonal patterns each force an empty translated face. All earlier receipt fields remain unchanged. These are finite executable checks alongside the proof; no new Lean-verification claim is made.
+The added **emptyRungEquality** field exhausts all 256 assignments of four rung bits and four translated perimeter bits above an empty base. Exactly 27 satisfy all five permitted-face conditions. Among the six assignments with two rungs, the four adjacent patterns each force a single translated edge, and the two diagonal patterns each force an empty translated face. The **emptyLowDegreeVertices** entries additionally record 4, 440 and 631,952 checked vertices in dimensions two, three and four respectively. At each checked vertex of degree at most one on an empty face, the replay exhibits an incident missing edge with no three-edge detour. All earlier receipt fields remain unchanged. Pinned Lean verification remains pending.

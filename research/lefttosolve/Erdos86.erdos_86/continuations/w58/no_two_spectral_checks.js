@@ -160,17 +160,26 @@ function signedDegreeAudit(c,H) {
   verify(energy>=norm,'integer empty-degree energy improvement');
   verify((energy===norm)===b.every(value=>value<=1),'equality characterizes a matching empty graph');
   verify(AbNorm===n*norm+2*energy,'exact signed degree energy identity');
-  if(!empty.length)return {empty:false,matching:false};
-  const a=-Math.min(...t),M=Math.max(a,3*a-8);
+  if(!empty.length)return {empty:false,matching:false,lowDegreeEmptyVertices:0};
+  const a=-Math.min(...t.filter((_,x)=>b[x]>0)),M=Math.max(a,3*a-8);
   verify(a>=2,'empty face forces a signed degree at most negative two');
   verify(t.every((value,x)=>b[x]===0||(value>=-a&&value<=3*a-8)),'empty-incidence signed degree interval');
   verify(Bt.every((value,x)=>Math.abs(value)<=M*b[x]),'pointwise empty-degree transport');
   verify(AbNorm<=M*M*norm,'transport energy cap');
   verify(M*M>=n+2,'non-strict improved irrational degree bound');
+  verify(M*M*N>=n*N+2*b.reduce((sum,value)=>sum+value,0),'spectral empty-face density bound');
   if(n>=3)verify(M*M>n+2,'strict improved irrational degree bound');
   if(b.every(value=>value<=1))verify((a-2)*(a-2)>=n-2,'single-incidence lower bound');
   if(n<=24)verify(a*a>n,'uniform-weight cone test cannot be feasible through dimension 24');
-  return {empty:true,matching:b.every(value=>value<=1)};
+  let lowDegreeEmptyVertices=0;
+  for(let x=0;x<N;x++)if(b[x]>0&&degree[x]<=1){
+    ++lowDegreeEmptyVertices;
+    verify(c.incident[x].some(([,e])=>H[e]===0&&
+      !c.edgeFaces[e].some(k=>c.faces[k].every(f=>f===e||H[f]===1))),
+      'empty-incident degree at most one forces an unsaturated incident edge');
+  }
+  if(n<=7)verify(lowDegreeEmptyVertices>0,'localized obstruction to saturation through dimension seven');
+  return {empty:true,matching:b.every(value=>value<=1),lowDegreeEmptyVertices};
 }
 function emptyRungEqualityReplay(){
   const allowed=value=>value===0||value===1||value===3;
@@ -206,11 +215,12 @@ function emptyRungEqualityReplay(){
 function catalogue(n,masks) {
   const c=cube(n),report={n,count:masks.length,byEdges:{},balanced:0,saturated:0,saturatedWithEmpty:0,singleEmptyIncidence:0,
     facetCompletion:{eligible:0,strict:0,maxAdded:0},
-    signedDegreeAudit:{matrices:0,emptyGraphs:0,matchingEmptyGraphs:0,nonmatchingEmptyGraphs:0}};
+    signedDegreeAudit:{matrices:0,emptyGraphs:0,matchingEmptyGraphs:0,nonmatchingEmptyGraphs:0,emptyLowDegreeVertices:0}};
   for(const h of masks) {
     const H=bits(c,h),s=stats(c,H);
     verify(s.histogram[2]===0&&s.histogram[4]===0,'catalogue face condition');
     const audit=signedDegreeAudit(c,H);++report.signedDegreeAudit.matrices;
+    report.signedDegreeAudit.emptyLowDegreeVertices+=audit.lowDegreeEmptyVertices;
     if(audit.empty){++report.signedDegreeAudit.emptyGraphs;
       ++report.signedDegreeAudit[audit.matching?'matchingEmptyGraphs':'nonmatchingEmptyGraphs'];}
     if(singleEmptyIncidence(c,H))++report.singleEmptyIncidence;
