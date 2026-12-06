@@ -13,7 +13,7 @@ private def four (x : Nat) : Bool :=
     finiteEligible.contains (x+2) && finiteEligible.contains (x+3)
 
 theorem eligible_four_table :
-    (finiteEligible.filter four).eraseDups.mergeSort = [2,3,4,9,25,169,441] := by decide
+    finiteEligible.filter four = [2,3,4,9,9,25,169,441] := by decide
 
 private theorem eligible_member {n : ℕ} (h : Eligible n) (hn : n≤1502) : n ∈ finiteEligible := by
   obtain ⟨s,t,hs,ht,hodd,eq⟩ := h
@@ -46,9 +46,10 @@ theorem bounded_four {x : ℕ} (hx : x<1500) (h : ∀ i, i<4 → Eligible (x+i))
   have h2 := hit 2 (by decide)
   have h3 := hit 3 (by decide)
   have hfour : four x = true := by simp [four,h0,h1,h2,h3]
-  have classify : ∀ y ∈ finiteEligible.filter four,
-      y=2 ∨ y=3 ∨ y=4 ∨ y=9 ∨ y=25 ∨ y=169 ∨ y=441 := by decide
-  exact classify x (List.mem_filter.mpr ⟨h0,hfour⟩)
+  have mem : x ∈ finiteEligible.filter four := List.mem_filter.mpr ⟨h0,hfour⟩
+  rw [eligible_four_table] at mem
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at mem
+  omega
 
 #print axioms eligible_four_table
 #print axioms bounded_four
