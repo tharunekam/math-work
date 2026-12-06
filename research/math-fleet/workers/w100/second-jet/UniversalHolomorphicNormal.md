@@ -81,6 +81,10 @@ The first summand is symmetric under transpose. The second is skew under transpo
 The identity \(dP[Mz]=0\) in (3) implies \(P(e^{tM}x)=P(x)\) for every real \(t\). Hence \(\|F(e^{tM}x)\|\) is constant in \(t\) for each \(x\). Polarization with \(x+y\) and \(x-y\) now bounds \(C(e^{tM}x,e^{tM}y)\) for every fixed pair \(x,y\) and all \(t\in\mathbb R\). In an orthonormal real eigenbasis \(e_i\) of \(M\), this vector is \(e^{t(\lambda_i+\lambda_j)}C(e_i,e_j)\). Thus whenever
 \(\langle C(e_i,e_j),e_k\rangle\ne0\), the sum \(\lambda_i+\lambda_j\) vanishes. The same statement for the other two index pairs follows from cubic symmetry. All three eigenvalues vanish. Every index occurs in a nonzero coefficient by full support. Consequently \(M=0\) on the antilinear component and (5) gives \(U=0\). The complex-linear classification completes the proof.
 
+## An intrinsic order-three criterion
+
+The classification also applies directly to a real cubic with a fixed-point-free orthogonal symmetry \(R\) of order three. Since \(R^2+R+I=0\), the operator \(J=(R-R^{-1})/\sqrt3\) satisfies \(J^2=-I\) and is orthogonal. In its complex structure, \(R\) acts by the scalar \(e^{2\pi i/3}\). Cubic invariance under \(R\) removes both mixed bidegrees and leaves a real part of a holomorphic cubic.
+
 ## Verification and attribution
 
 The accompanying [exact coefficient replay](verify-universal-holomorphic-normal.mjs) tests the three-frequency decomposition, the mixed polarization, the coefficient \(17A-A^t\), the symmetric derivative and the conjugate scalar identity. It uses 95 reproducible tensors in dimensions one through five over the quadratic extension of \(\mathbb F_{1019}\). The [recorded output](universal-holomorphic-normal-verification.json) contains 475 equalities. The mathematical proof above establishes the arbitrary-dimensional conclusion. A Lean formalization of this classification is pending.
