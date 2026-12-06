@@ -91,7 +91,7 @@ theorem sound {n m : ℕ} (A : Fin m → Fin n → ℤ) (b : Fin m → ℤ)
 theorem nine_high_profile (a b c z : ℕ)
     (hsize : a + b + c + z = 39)
     (hlow : b + 2*c + 3*z = 27)
-    (hpair : 72 ≤ 3*a + b) (hz : z ≤ 1) :
+    (hpair : 72 ≤ 3*a + b) (_hz : z ≤ 1) :
     9 ≤ c + 3*z ∧ 2*c + 3*z ≤ 27 ∧ a = 12 + c + 2*z := by
   omega
 
