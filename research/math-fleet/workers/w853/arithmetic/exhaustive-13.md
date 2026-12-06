@@ -1,0 +1,9 @@
+# All dimension-13 band orders
+
+The identity is the unique minimum among all 479,001,600 permutations of the twelve positive band labels. Its exact permanent is 613,680,867,638,476,800. The counting tree places weights in ascending order and records the factorial number of completions whenever a branch closes. Across all twelve initial choices it visited 148,017 nodes.
+
+Two lower bounds certify pruning. The first is the published derangement AM–GM bound from the canonical reduction R2. Every fixed off-diagonal position occurs in !n/(n−1) derangements. Therefore per(A)^(n−1) ≥ (!n)^(n−1) times the product of the powers f(d)^(2(n−d)). For an incomplete placement the smallest possible such product uses the smallest available weight at the smallest available distance. The comparison with the natural permanent uses only integer powers, products and division.
+
+The second bound uses the entrywise lower matrix obtained by filling every unplaced band with the next available weight. For a minor with j rows, set q_j=max(0,bitlength(j!(n−1)^j)−40), and store an integer lower bound on the minor divided by 2^q_j. The subset recurrence adds products from the preceding row, divides by 2^(q_j−q_{j−1}), and rounds down. All entries are nonnegative, so the stored value times 2^q_j is always a valid lower bound. No estimated value is used to accept a surviving complete order. At those leaves, an independent unrounded BigInt recurrence computes the actual permanent.
+
+The stored scaled integers are below 2^40. At n≤21 each unscaled intermediate sum in the recurrence is below 21·20·2^40<2^53, so every arithmetic operation before the downward binary scaling is integral and exact. The check tests the lower scaled bound against the exact floor of the natural permanent divided by that same power of two. Run `node exhaustive-scaled.js 13 k` for k from 1 through 12. The full JSON records each subtree separately.
