@@ -1,3 +1,9 @@
+## Coordinate-face pattern laws and verification, 09:09 UTC
+
+The [soft-cell construction](smooth_coordinate_cells.md) preserves the global law of each tagged pattern on every coordinate face with at least L²(log L)^6 free coordinates, even with m/64 additional affine equations on its root. A sequence with persistent vacancy can retain that vacancy on all such faces. The [finite replay](smooth_coordinate_cells.json) includes 19,200 prototype changes in a square-free six-cube example.
+
+A [registry and checker receipt](receipts/20261206T0909Z-heartbeat-rank3.json) records the generation-six renewal through 10:35 UTC and the separate pending rank-three graph verifier. The cofinal sparse-vacancy theorem remains open.
+
 ## Rank-three formal proof batch, 08:52 UTC
 
 Two new Lean sources give the eight-cube construction as an actual subgraph of the hypercube, and the covered-square conclusion on two private three-probe rows with uniform marginals. Both await the pinned kernel check. The exact unrestricted theorem still has one open proof obligation. The Q9 boundary theorem has passed its separate checker.
