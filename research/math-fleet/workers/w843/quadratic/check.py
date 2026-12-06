@@ -47,6 +47,8 @@ def main():
         "EulerBounds": ("Fleet687.Bonferroni", ["two_euler_products","omitted_mass","signed_subset_sum","lower_truncated_density","half_density"]),
         "Quasipolynomial": ("Fleet687.Bonferroni", ["sum_by_card","Y_lt_by_truncated_sieve","term_count","Y_quasipolynomial"]),
         "BlockProduct": ("Fleet687.Bonferroni", ["product_lower_of_factor_bounds"]),
+        "BlockSupport": ("Fleet687.Bonferroni", ["recover_prime_subset", "prime_support_card_le", "block_exponent_sum", "block_product_size"]),
+        "BlockRounding": ("Fleet687.Bonferroni", ["intersection_discrepancy", "signed_support_rounding", "Y_lt_of_signed_support"]),
         "BlockMoments": ("Fleet687.Bonferroni", ["block_weight_bounds", "retain_half", "geometric_error_budget"]),
         "BlockShell": ("Fleet687.Bonferroni", ["dyadic_block_estimates"]),
         "PrimeCountBridge": ("Fleet687.PrimeCount", [

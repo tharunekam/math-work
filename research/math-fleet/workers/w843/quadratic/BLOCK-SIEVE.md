@@ -35,7 +35,7 @@ The first inequality counts the $s!$ permutations of each squarefree product in 
 $$
 \sum_j (u_j-l_j)/u_j \le 81\sum_{j\ge0}2^{-11-2j}<1/2.
 $$
-The finite Euler-product expansion also avoids the factorial estimate. It gives $2^s(u_j-l_j)\\le \\prod_{p\\in P_j}(1+2/p)\\le e^4<81$. Together with $u_j\\ge1/81$, the total relative error is at most $6561(4/3)/2^{15}<1/2$. This is the estimate in the Lean block-moment source.
+The finite Euler-product expansion also avoids the factorial estimate. It gives $2^s(u_j-l_j)\le \prod_{p\in P_j}(1+2/p)\le e^4<81$. Together with $u_j\ge1/81$, the total relative error is at most $6561(4/3)/2^{15}<1/2$. This is the estimate in the Lean block-moment source.
 
 Consequently the mean lower polynomial, including the prime 2, is at least half the ordinary full-period survival density. That density is at least $1/x$, by comparison with the telescoping product of $1-1/n$ over **all** $2\le n\le x$.
 
@@ -47,7 +47,7 @@ Every subset product is at most
 $$
 2B^{\sum_{j\ge0}(15+2j)2^{-j}}=2B^{34},
 $$
-because the largest prime in block $j$ is at most $B^{2^{-j}}$. Different squarefree subsets have different integer products, so the number of monomials is at most $2B^{34}$. For each such product $D$, the simultaneous hits specify one residue modulo $D$. In an interval of $H$ consecutive integers, its count differs from $H/D$ by at most one. This includes the empty subset, whose count is exactly $H$.
+because the largest prime in block $j$ is at most $B^{2^{-j}}$. The finite exponent sum through $j<m$ is exactly $34\cdot 2^m-4m-34$ when every exponent is multiplied by $2^m$. Its positive remainder gives the same uniform bound without an infinite series. Different squarefree subsets have different integer products, so the number of monomials is at most $2B^{34}$. For each such product $D$, the simultaneous hits specify one residue modulo $D$. In an interval of $H$ consecutive integers, its count differs from $H/D$ by at most one. This includes the empty subset, whose count is exactly $H$.
 
 The number of uncovered sites is at least $H/(2x)-2B^{34}$. At $H=4xB^{34}+1$ this is positive for every original residue assignment, so $Y(x)<H$. Substitution of $B\le(2x)^2$ gives the stated integral bound.
 

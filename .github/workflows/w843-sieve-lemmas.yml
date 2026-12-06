@@ -188,6 +188,9 @@ jobs:
           node "$src/quasipolynomial.mjs" > "$results/quasipolynomial.json"
           cmp "$src/quasipolynomial.json" "$results/quasipolynomial.json"
           lake env python3 -I "$src/check.py" "$src/Quasipolynomial.lean" "$results"
+          for module in BlockSupport BlockRounding; do
+            lake env python3 -I "$src/check.py" "$src/$module.lean" "$results"
+          done
       - name: Archive compiler output and source digests
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
