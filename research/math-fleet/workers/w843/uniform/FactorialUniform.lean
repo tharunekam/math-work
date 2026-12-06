@@ -34,8 +34,12 @@ theorem uniform_of_period {k D : ℕ} (Dpos : 0 < D)
       _ = (j.val+1)*D := by rw [Nat.add_mul, Nat.one_mul]
       _ ≤ (k+1)*D := Nat.mul_le_mul_right D (Nat.succ_le_of_lt j.isLt)
   have residue (j : Fin (k+1)) : (D : ℤ) ∣ site j-1 := by
-    have h := dvd_add base (dvd_mul_left (D : ℤ) (j.val : ℤ))
-    convert h using 1 <;> dsimp [site,index] <;> push_cast <;> ring
+    have position : site j - 1 = (a + (t : ℤ) - 1) + (j.val : ℤ) * (D : ℤ) := by
+      dsimp [site, index]
+      push_cast
+      ring
+    rw [position]
+    exact dvd_add base (dvd_mul_left (D : ℤ) (j.val : ℤ))
   by_contra no
   have factors (j : Fin (k+1)) :
       ∃ p : ℕ, p.Prime ∧ p ∣ (site j).natAbs ∧ p ∣ n := by

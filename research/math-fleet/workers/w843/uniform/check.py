@@ -14,11 +14,13 @@ env["LEAN_PATH"]=os.pathsep.join((str(out),env.get("LEAN_PATH","")))
 targets=[
     ("uniform/FactorialUniform","Fleet687.Uniform",["uniform_of_period","primorial_uniform",
         "jacobsthal_le_primorial_period","factorial_uniform","least_is_admissible"]),
+    ("quadratic/QuadraticResidual","Fleet687.Quadratic",["residual_iff_eventual","residual_of_little_o"]),
+    ("quadratic/PrimeCountBridge","Fleet687.PrimeCount",["covered_lt_window","prime_count_majorant",
+        "eventually_log_square","little_o_of_quadratic","residual_of_quadratic"]),
     ("uniform/UniformTransfer","Fleet687.Uniform",["Y_lt_jacobsthalFunction","part_ii_of_970",
         "cover_lt_uniform","Y_lt_uniform","log_square_saving","little_o_of_uniform"]),
     ("uniform/ReleaseModel","OAI",[]),
     ("uniform/ReleaseContract","Fleet687.Uniform",["release_model_iff","canonical_part_ii_of_release"]),
-    ("quadratic/QuadraticResidual","Fleet687.Quadratic",["residual_iff_eventual","residual_of_little_o"]),
     ("uniform/ResidualFrom970","Fleet687.Uniform",["registered_residual_of_970"]),
 ]
 for stem,namespace,theorems in targets:
@@ -26,7 +28,7 @@ for stem,namespace,theorems in targets:
     data=src.read_bytes()
     if re.search(rb"\b(sorry|admit|axiom|sorryAx|native_decide)\b",data):raise ValueError(stem)
     obj=out/(src.stem+".olean")
-    cmd=["lean","-j1","--root="+str(src.parent),"-o",str(obj),str(src)]
+    cmd=["lean","-j1","-DwarningAsError=true","--root="+str(src.parent),"-o",str(obj),str(src)]
     proc=subprocess.run(cmd,env=env,text=True,capture_output=True)
     print(src.stem,proc.returncode,proc.stdout,proc.stderr,flush=True)
     rec={"source":sha256(data).hexdigest(),"cmd":cmd,"exit":proc.returncode,

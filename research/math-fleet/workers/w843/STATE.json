@@ -322,7 +322,8 @@
       "Y(x) <= C' (x / log x)^2 eventually.",
       "Little-o of x^2 for canonical Y, and the registered quadratic residual, from the same explicit premise."
     ],
-    "provider_compatibility_run": 47596538449
+    "provider_compatibility_run": 47596538449,
+    "reuse": "The existing uniform/UniformTransfer public declarations now use the common logarithmic-square and little-o proof. The pointwise strict majorant is separately named, and the individual-modulus CRT statement does not require an all-moduli hypothesis."
   },
   "published_lower_witnesses": {
     "source": "finite-published/witnesses.json",
@@ -339,5 +340,15 @@
     "strict_interiors": 15741,
     "unit_endpoints": 58,
     "verdict": "Independent exact integer verification passed; pinned canonical Lean compilation pending."
+  },
+  "uniform_transfer": {
+    "original_runs": [
+      47562851184,
+      47564430421
+    ],
+    "diagnostic": "FactorialUniform.lean:38:26: dsimp made no progress",
+    "corrected_source": "uniform/FactorialUniform.lean",
+    "repair": "Identify the position by a separate integer equality, then apply dvd_add directly.",
+    "status": "Original two runs failed; correction and integrated strict kernel pending."
   }
 }
