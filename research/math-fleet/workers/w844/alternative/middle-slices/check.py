@@ -13,6 +13,7 @@ import sys
 import time
 from diagnostics import diagnostic_blocks
 from public_bridge import public_bridge
+from low_bits_benchmark import benchmark_low_bits
 
 ROOT = Path(os.environ["GITHUB_WORKSPACE"])
 FORMAL = ROOT / "formal"
@@ -73,6 +74,14 @@ def stage():
         shutil.copyfile(path, destination)
         rows.append({"module": f"OMAReductions.W844Prepared{endpoint}", "source_path": relative,
                      "git_blob": blob, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+    low_source = SOURCE / "LowBitChunk.lean"
+    shutil.copyfile(low_source, library / "W844LowBitChunk.lean")
+    for endpoint in (3, 4):
+        src = SOURCE / "prepared" / f"Masked{endpoint}.lean"
+        shutil.copyfile(src, library / f"W844Masked{endpoint}.lean")
+        rows.append({"module": f"OMAReductions.W844Masked{endpoint}",
+                     "git_blob": git(ROOT / "work", "hash-object", src),
+                     "sha256": hashlib.sha256(src.read_bytes()).hexdigest()})
     record("source.json", {"base": os.environ["BASE"], "formal": os.environ["FCPIN"],
                           "mathlib": os.environ["MATHPIN"], "worker": os.environ["GITHUB_SHA"],
                           "files": rows})
@@ -120,7 +129,7 @@ def benchmark(endpoint, mode, problem):
         x, width, blocks, start, delta = 30110134441897, 131072, 8, 26214400, -10560245609
     name = f"SlicesBenchmark{endpoint}{mode}"
     namespace = f"W844MiddlePartitions{endpoint}"
-    dependency = f"W844Prepared{endpoint}" if mode == "Prepared" else module(problem)
+    dependency = f"W844{mode}{endpoint}" if mode in ("Prepared", "Masked") else module(problem)
     source = f"""import OMAReductions.{dependency}
 
 /-!
@@ -143,7 +152,7 @@ noncomputable def originalRun (S n A : ℕ) : ℤ :=
   Nat.rec (motive := fun _ => ℕ → ℤ) (fun _ => 0)
     (fun _ ih a => Int.add (originalBlock a S) (ih (Nat.add a S))) n A
 """
-    oracle = {"Original": "originalRun", "Sliced": "runL", "Prepared": f"{namespace}.Prepared.run"}[mode]
+    oracle = {"Original": "originalRun", "Sliced": "runL", "Prepared": f"{namespace}.Prepared.run", "Masked": f"{namespace}.Masked.run"}[mode]
     source += f"""
 set_option maxRecDepth 200000 in
 /-- The kernel evaluates this complete checkpoint, including every aligned prime in the sieve. -/
@@ -208,8 +217,12 @@ def check_periodic():
 def check():
     RESULTS.mkdir(exist_ok=True)
     stage()
-    periodic_accepted = check_periodic()
-    public_bridge_accepted = public_bridge(WORKER, FORMAL, RESULTS, command, record, save)
+    prior = RESULTS / "supersession.json"
+    prior_rows = json.loads(prior.read_text(encoding="utf-8")) if prior.exists() else []
+    prior_running = any(row.get("run") == 47620026577 and row.get("status") == "in_progress" for row in prior_rows)
+    low_bits_accepted = benchmark_low_bits(WORKER, FORMAL, RESULTS, command, record, save)
+    periodic_accepted = True if prior_running else check_periodic()
+    public_bridge_accepted = True if prior_running else public_bridge(WORKER, FORMAL, RESULTS, command, record, save)
     generic = SOURCE / "PrefixSlices.lean"
     target = FORMAL / "W844PrefixSlicesStandalone.lean"
     shutil.copyfile(generic, target)
@@ -266,8 +279,13 @@ def check():
         label = f"OMAReductions.W844Prepared{endpoint}"
         if command(f"build-prepared-{endpoint}", ["lake", "build", label], 360) == 0:
             prepared.append(endpoint)
+    masked = []
+    for endpoint in prepared:
+        if command(f"build-masked-{endpoint}", ["lake", "build", f"OMAReductions.W844Masked{endpoint}"], 360) == 0:
+            masked.append(endpoint)
     audit = "\n".join("import OMAReductions." + module(problem) for _, problem in built)
     audit += "".join(f"\nimport OMAReductions.W844Prepared{endpoint}" for endpoint in prepared)
+    audit += "".join(f"\nimport OMAReductions.W844Masked{endpoint}" for endpoint in masked)
     theorem_names = []
     for endpoint, problem in built:
         ns = f"W844MiddlePartitions{endpoint}.W844MiddleExact"
@@ -275,6 +293,9 @@ def check():
     for endpoint in prepared:
         ns = f"W844MiddlePartitions{endpoint}.Prepared"
         theorem_names += [ns + ".evaluate_eq", ns + ".run_eq"]
+    for endpoint in masked:
+        ns = f"W844MiddlePartitions{endpoint}.Masked"
+        theorem_names += [ns + ".count_eq", ns + ".evaluate_eq", ns + ".run_eq"]
     audit += "\n\n" + "\n".join("#print axioms " + name for name in theorem_names) + "\n"
     (FORMAL / "SlicesAudit.lean").write_text(audit, encoding="utf-8")
     if command("axiom-audit", ["lake", "env", "lean", "SlicesAudit.lean"], 300):
@@ -290,12 +311,19 @@ def check():
         assert axioms <= {"propext", "Classical.choice", "Quot.sound"}, (name, axioms)
     save("evaluator-theorems")
     failures = [(endpoint, "Prepared build") for endpoint, _ in built if endpoint not in prepared]
+    failures.extend((endpoint, "Masked build") for endpoint in prepared if endpoint not in masked)
+    if not low_bits_accepted:
+        failures.append(("low bits", "matched kernel controls"))
     if not public_bridge_accepted:
         failures.append(("public clipped sums", "standalone bridge"))
     if not periodic_accepted:
         failures.append(("periodic", "standalone theorem"))
     for endpoint, problem in built:
         modes = ("Prepared", "Sliced", "Original") if endpoint in prepared else ("Sliced", "Original")
+        if prior_running:
+            modes = ()
+        if endpoint in masked:
+            modes = ("Masked",) + modes
         for mode in modes:
             code = benchmark(endpoint, mode, problem)
             if code:

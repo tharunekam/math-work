@@ -1,5 +1,5 @@
-import LowBitChunk
-import Prepared3
+import OMAReductions.W844LowBitChunk
+import OMAReductions.W844Prepared3
 
 /-!
 # Prepared endpoint 3 evaluation with low-bit truncation
