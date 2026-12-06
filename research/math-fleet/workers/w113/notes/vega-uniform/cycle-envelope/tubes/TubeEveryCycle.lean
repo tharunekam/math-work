@@ -12,20 +12,28 @@ sequence 0, 13/38, 13/28, 13/18, 1. -/
 def parameterCut (t : ℝ) : Fin 5 :=
   if t ≤ 0 then 0 else if t ≤ 13/38 then 1 else if t ≤ 13/28 then 2 else if t ≤ 13/18 then 3 else 4
 
+private theorem numerator_past_last (j : Nat) (h : 5 ≤ j) : numerator j = 13 := by
+  unfold numerator
+  split <;> omega
+
+private theorem denominator_past_last (j : Nat) (h : 5 ≤ j) : denominator j = 1 := by
+  unfold denominator
+  split <;> omega
+
 private theorem cut_compare (t : ℝ) (ht : t ≤ 1) (j : Nat) :
     t ≤ slotValue j ↔ (parameterCut t).val ≤ j := by
-  rcases j with _ | (_ | (_ | (_ | (_ | j))))
-  all_goals first
-    | (constructor
-       · intro _
-         have h := (parameterCut t).isLt
-         omega
-       · intro _
-         change t ≤ (13 : ℝ) / 1
-         rw [div_one]
-         linarith only [ht])
-    | (unfold parameterCut
-       split_ifs <;> norm_num [slotValue, numerator, denominator] at * <;> linarith)
+  by_cases high : 5 ≤ j
+  · constructor
+    · intro _
+      have bound := (parameterCut t).isLt
+      omega
+    · intro _
+      rw [slotValue, numerator_past_last j high, denominator_past_last j high]
+      norm_num <;> linarith only [ht]
+  · have cases5 : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 := by omega
+    rcases cases5 with h | h | h | h | h <;> subst j <;>
+      unfold parameterCut <;> split_ifs <;>
+      norm_num [slotValue, numerator, denominator] at * <;> linarith
 
 private theorem target_at_cut (t : ℝ) (ht : t ≤ 1) (xs : List Span) :
     selectedTarget slotValue t xs =

@@ -41,10 +41,15 @@ theorem B_symm (x y : V → ℝ) : B x y = B y x := by
   intro i _
   apply Finset.sum_congr rfl
   intro j _
-  by_cases a : A i j
-  · simp [a,symmetric a,mul_comm]
-  · have b : ¬ A j i := fun v => a (symmetric v)
-    simp [a,b]
+  by_cases h : A j i
+  · calc
+      (if A j i then x j * y i else 0) = x j * y i := if_pos h
+      _ = y i * x j := mul_comm _ _
+      _ = (if A i j then y i * x j else 0) := (if_pos (symmetric h)).symm
+  · have other : ¬ A i j := fun v => h (symmetric v)
+    calc
+      (if A j i then x j * y i else 0) = 0 := if_neg h
+      _ = (if A i j then y i * x j else 0) := (if_neg other).symm
 
 theorem B_rows (x y : V → ℝ) : B x y = ∑ i : V, x i * degree i y := by
   unfold B VegaTransport.form degree
@@ -73,7 +78,11 @@ theorem degree_point (p : V) (a : ℝ) : degree p (point p a) = 0 := by
 theorem energy_update (F : Finset V) (p : V) (a : ℝ) :
     B (fullR F + point p a) (fullR F + point p a) =
       B (fullR F) (fullR F) + 2*a*(neighbors F p : ℝ) := by
-  rw [VegaTransport.form_expand, B_symm (fullR F) (point p a)]
+  have expansion : B (fullR F + point p a) (fullR F + point p a) =
+      B (fullR F) (fullR F) + B (fullR F) (point p a) +
+      B (point p a) (fullR F) + B (point p a) (point p a) :=
+    VegaTransport.form_expand A (fullR F) (point p a)
+  rw [expansion, B_symm (fullR F) (point p a)]
   simp only [B_point,degree_point,degree_full]
   ring
 
