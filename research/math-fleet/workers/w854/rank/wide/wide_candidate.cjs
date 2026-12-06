@@ -49,8 +49,9 @@ function widen(whole, intervalData, maximumSegments) {
   generic = replaceOne(generic, "⟨⟨hot, ht, hc⟩, tail⟩", "⟨⟨hot, ht, cap, hc⟩, tail⟩");
   let certifyBlock = whole.slice(firstSeal, afterSeal);
   certifyBlock = replaceOne(certifyBlock, "3 ≤ k ∧ k ≤ 31111 ∧ S ≤ 524286 ∧", "3 ≤ k ∧");
-  certifyBlock = replaceOne(certifyBlock, "verify_correct primes bounds.1 bounds.2.2.2\n    bounds.2.2.1 rows",
-    "verify_correct primes bounds.1 bounds.2 rows");
+  certifyBlock = replaceOne(certifyBlock,
+    "verify_correct (o := 0) (c := c) primes bounds.1 bounds.2.2.2\n    bounds.2.2.1 rows (by simpa only [Nat.add_zero] using start) ok",
+    "verify_correct (A := A) (S := S) (k := k) (Y := 24301) (o := 0) (c := c)\n    primes bounds.1 bounds.2 rows (by simpa only [Nat.add_zero] using start) ok");
   const opt = "set_option maxRecDepth 250000 in\n", blocks = [];
   for (const g of groups) {
     const i = g.index, prev = i ? "e" + (i-1) : "initial";
@@ -83,7 +84,7 @@ function widen(whole, intervalData, maximumSegments) {
     + "namespace ForwardRanks854.Wide\nopen H2Masks H2SegT H1P2E\n\n" + generic
     + "end ForwardRanks854.Wide\n\nnamespace ForwardRanks854.Table\nopen H2Masks H2SegT\n\n"
     + certifyBlock.replace("theorem certifyBlock ", "theorem wideSeal ").replace("(ok : verify ", "(ok : Wide.verify ")
-      .replace("  verify_correct primes", "  Wide.verify_correct primes")
+      .replace("  verify_correct (A := A)", "  Wide.verify_correct (A := A)")
     + "end ForwardRanks854.Table\n\n#print axioms ForwardRanks854.Wide.step\n"
     + "#print axioms ForwardRanks854.Wide.verify_correct\n#print axioms ForwardRanks854.Table.wideSeal\n";
   return {groups, source, privateModule: privateModule.replace("The Common sieve", "The common sieve")};
