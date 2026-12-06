@@ -16,7 +16,7 @@ theorem integral_coefficients {a b c : ℝ} (comm : ¬noncommensurate a b c) :
     ∃ (s : ℝ) (A B C : ℤ),0 < s ∧ (A:ℝ)=s*a ∧ (B:ℝ)=s*b ∧ (C:ℝ)=s*c := by
   classical
   unfold noncommensurate at comm
-  push_neg at comm
+  push Not at comm
   obtain ⟨s,sp,labels⟩ := comm
   obtain ⟨x,hx⟩ := labels (1,0)
   obtain ⟨z,hz⟩ := labels (0,1)
@@ -34,7 +34,7 @@ theorem integral_coefficients {a b c : ℝ} (comm : ¬noncommensurate a b c) :
     rw [Rat.cast_def, hv]
     push_cast
     have nz : (r.den:ℝ)≠0 := Nat.cast_ne_zero.mpr r.den_ne_zero
-    field_simp [nz] <;> ring
+    field_simp [nz]
   obtain ⟨i,hi⟩ := lift x (by simp [S])
   obtain ⟨j,hj⟩ := lift y (by simp [S])
   obtain ⟨k,hk⟩ := lift z (by simp [S])
