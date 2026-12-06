@@ -7,6 +7,7 @@ on:
       - '.github/workflows/w47-prime-power-ternary.yml'
       - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/PrimePowerTable.lean'
       - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/check-47.mjs'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/check-17.mjs'
 permissions:
   contents: read
 jobs:
@@ -36,6 +37,22 @@ jobs:
         if: matrix.part == 0
         working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary
         run: node check-43.mjs
+      - name: Independently check the denser two-prime conductors
+        if: matrix.part < 3
+        env:
+          PART: ${{ matrix.part }}
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary
+        run: |
+          primes=(17 19 23)
+          node check-17.mjs "${primes[$PART]}"
+      - name: Independently check the intermediate four conductors
+        if: matrix.part < 4
+        env:
+          PART: ${{ matrix.part }}
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary
+        run: |
+          primes=(29 31 37 43)
+          node check-29.mjs "${primes[$PART]}"
   stock:
     name: Kernel-check both parity margins and finite prime coverage
     runs-on: ubuntu-26.04
