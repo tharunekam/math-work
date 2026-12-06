@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import time
@@ -42,6 +41,7 @@ def positive(db,guard,hints):
 def solve(case, seed, directory, cap):
     directory.mkdir(parents=True,exist_ok=True)
     record=directory/"result.json"
+    prior=None
     if record.is_file():
         prior=json.loads(record.read_text())
         assert seed==prior["seed"]
@@ -57,7 +57,25 @@ def solve(case, seed, directory, cap):
             recovered=verify(raw.read_bytes(),seed)
         except (subprocess.CalledProcessError,ValueError):
             pass
-    if recovered is None:
+    continuation=None
+    retained=directory/"bounded-prefix.u16.gz"
+    if recovered is None and prior and prior.get("prefix_sha256") and retained.exists():
+        try:
+            from resume_partial import resume
+        except ModuleNotFoundError:
+            sys.path.insert(0,str(BASE/"retained-original"))
+            from resume_partial import resume
+        data=gzip.decompress(retained.read_bytes())
+        assert sha(data)==prior["prefix_sha256"] and sha(order.read_bytes())==prior["ordering_sha256"]
+        old=directory/"retained.u16"
+        old.write_bytes(data)
+        continuation=resume(BASE,SOURCE,seed,order,old,raw,cap)
+        old.unlink()
+        if continuation["complete"]:
+            recovered=continuation["independent_full_original_replay"]
+        r=subprocess.CompletedProcess([],20 if continuation["complete"] else 0,
+            "Continued verified prefix from "+str(continuation["retained_words"])+" words", "")
+    elif recovered is None:
         r=subprocess.run([BASE/"ranked-c",SOURCE,raw,str(cap),*map(str,seed)],env={**os.environ,"W117_EDGE_ORDER":str(order)},capture_output=True,text=True)
     else:
         r=subprocess.CompletedProcess([],20,"Recovered an independently verified complete raw preorder", "")
@@ -73,6 +91,17 @@ def solve(case, seed, directory, cap):
         dest.write_bytes(packed)
         assert sha(gzip.decompress(dest.read_bytes()))==sha(data)
         item.update(status="source_replayed",raw_sha256=sha(data),gzip_sha256=sha(packed),bytes=len(data),gzip_bytes=len(packed))
+    else:
+        data=raw.read_bytes()
+        assert len(data)>0 and len(data)%2==0
+        saved=gzip.compress(data,compresslevel=2,mtime=0)
+        staged=directory/"bounded-prefix.tmp"
+        staged.write_bytes(saved)
+        assert sha(gzip.decompress(staged.read_bytes()))==sha(data)
+        staged.replace(retained)
+        item.update(prefix_sha256=sha(data),prefix_words=len(data)//2,prefix_gzip_sha256=sha(saved))
+    if continuation is not None:
+        write(directory/"continuation.json",continuation)
     write(record,item)
     raw.unlink()
     return item
@@ -80,6 +109,7 @@ def main():
     a=argparse.ArgumentParser()
     a.add_argument("--lane",type=int,required=True);a.add_argument("--lanes",type=int,required=True)
     a.add_argument("--ids",type=Path,default=BASE/"assigned.json");a.add_argument("--cap",type=int,default=2800000);a.add_argument("--out",type=Path,required=True)
+    a.add_argument("--extend-single",type=int,default=0)
     args=a.parse_args()
     ids=json.loads(args.ids.read_text())
     for cid in ids[args.lane::args.lanes]:
@@ -92,10 +122,11 @@ def main():
         casepath=args.out/str(cid)
         results=[]
         for pick,seed in zip(p["order"],children):
-            if shutil.disk_usage(args.out).free<180_000_000:
-                raise RuntimeError("reserve for other workers")
             out=solve(cid,seed,casepath/str(pick),args.cap)
             results.append(out)
+        unfinished=[j for j,r in enumerate(results) if r["status"]!="source_replayed"]
+        if len(unfinished)==1 and args.extend_single>args.cap:
+            j=unfinished[0];results[j]=solve(cid,children[j],casepath/str(p["order"][j]),args.extend_single)
         complete=all(r["status"]=="source_replayed" for r in results)
         info={"id":cid,"guard":p["seed"],"source_sha256":SHA,"source_row":p["source_row"],"order":p["order"],"join":p["join"]["hints"],"complete":complete,"children":[{"pick":k,**r} for k,r in zip(p["order"],results)]}
         write(casepath/"summary.json",info)

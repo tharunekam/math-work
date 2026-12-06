@@ -16,7 +16,10 @@ def audit_frontier(engine,source,guard,gfile,tape,target):
         result=json.loads(run.stdout)
         result["open"]=json.loads(target.read_text())
         return result
-    subprocess.run(["node",engine/"retained_audit.cjs",source,gfile,tape,target],check=True)
+    js=engine/"retained_audit.cjs"
+    if not js.is_file():
+        js=engine/"retained-original"/"retained_audit.cjs"
+    subprocess.run(["node",js,source,gfile,tape,target],check=True)
     return json.loads(target.read_text())
 def resume(engine,source,guard,order,old,output,total):
     source,order,old,output=(p.resolve() for p in (source,order,old,output))
