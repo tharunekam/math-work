@@ -12,7 +12,7 @@ function popcount(word) {
 }
 
 
-function boundaryPrefixMax({start=0,stop=2**22, ceiling=22, floor=19}, capTable) {
+function boundaryPrefixMax({start=0,stop=2**22, ceiling=22, floor=19, recordWitness=false}, capTable) {
   const depth=22, width=45, rest=width-depth, full=2**rest-1;
   const byThird=Array.from({length:rest},()=>[]), initial=[];
   for(let d=1;3*d<width;d++)for(let a=0;a+3*d<width;a++){
@@ -25,6 +25,7 @@ function boundaryPrefixMax({start=0,stop=2**22, ceiling=22, floor=19}, capTable)
   }
   const valid=(p)=>{for(let d=1;3*d<depth;d++)if(p&(p>>>d)&(p>>>(2*d))&(p>>>(3*d)))return false;return true};
   const out=new Uint8Array(stop-start), counts=Array(ceiling+1).fill(0);
+  const tails=recordWitness ? new Uint32Array(stop-start) : null;
   let nodes=0,freePrefixes=0;
   for(let pre=start;pre<stop;pre++){
     if(!valid(pre))continue;
@@ -34,10 +35,10 @@ function boundaryPrefixMax({start=0,stop=2**22, ceiling=22, floor=19}, capTable)
     let bans=0;
     for(const [need,,last] of initial)if((pre&need)===need)bans|=last;
     const rules=byThird.map(rs=>rs.filter(([need])=>(pre&need)===need));
-    let best=floor-1;
+    let best=floor-1,bestTail=0;
     function visit(rem,chosen,count) {
       nodes++;
-      if(count>best)best=count;
+      if(count>best){best=count;bestTail=chosen;}
       if(best===ceiling||count+popcount(rem)<=best)return;
       if(count+capTable[rem&0xfffff]+popcount(rem>>>20)<=best ||
          count+capTable[rem>>>3]+popcount(rem&7)<=best)return;
@@ -49,9 +50,10 @@ function boundaryPrefixMax({start=0,stop=2**22, ceiling=22, floor=19}, capTable)
       if(best<ceiling)visit(rem^bit,chosen,count);
     }
     visit(full&~bans,0,base);
-    if(best>=floor){out[pre-start]=best;counts[best]++;}
+    if(best>=floor){out[pre-start]=best;counts[best]++;if(tails)tails[pre-start]=bestTail;}
   }
-  return {maxima:out, counts, nodes, freePrefixes};
+  const result={maxima:out,counts,nodes,freePrefixes};
+  return tails ? {...result,tails} : result;
 }
 
 function projectionSummary(maxima) {
