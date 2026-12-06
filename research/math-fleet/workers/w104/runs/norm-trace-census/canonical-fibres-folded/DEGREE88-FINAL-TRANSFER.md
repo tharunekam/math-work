@@ -1,0 +1,3 @@
+# Degree 88 remaining original lower bounds
+
+Independent source receipt: df2b777fc999c52aa5be7f96ffa2870158b22778. The first inverse-ground pair is already in packet 14; no duplicate was added. The four remaining inverse pairs have been converted from the verified degree-88 tower to a full polynomial basis using alpha = 17592186044418 in the packed tower. The minimal polynomial is 0x168687b1547464444869683. All 48 binary-basis derivative evaluations were independently replayed. The manifest includes eight new original lower bounds, not a canonical upper-bound theorem. The shared checker now parses complete multiline axiom lists without weakening its axiom gate (15dd428163585f44b7ec05d73091c4e3baf44022). Await actual accepted reimports.
