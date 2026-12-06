@@ -18,7 +18,7 @@ def extensionSum (A U : Finset ι) (f : Finset ι → ℝ) : ℝ :=
 
 /-- Average over axes absent from A. The averaging statements below suppose
 there is at least one such axis. -/
-def extensionMean (A U : Finset ι) (f : Finset ι → ℝ) : ℝ :=
+noncomputable def extensionMean (A U : Finset ι) (f : Finset ι → ℝ) : ℝ :=
   extensionSum A U f / ((Fintype.card ι : ℝ) - A.card)
 
 theorem completed_sum (A U : Finset ι) (f : Finset ι → ℝ) (h : A ⊆ U) :

@@ -107,10 +107,10 @@ private def encodingRows : List (Nat × List Nat) :=
    (0, [1, 4, 5, 6, 7, 10, 11, 14, 15, 18, 19]),
    (0, [1, 2, 3, 6, 7, 8, 9, 12, 13, 16, 17])]
 
-private def encodingBase (mark omit : Nat) : Nat × List Nat :=
+private def encodingBase (mark omittedAxis : Nat) : Nat × List Nat :=
   (mark, (List.range dualPairs.length).filter fun k =>
     let t := dualPairs[k]!
-    k != mark && (t.1/2 != omit) && (t.2/2 != omit))
+    k != mark && (t.1/2 != omittedAxis) && (t.2/2 != omittedAxis))
 
 theorem encoding_rows_geometry :
     encodingRows = [encodingBase 20 0, encodingBase 20 1,
@@ -118,8 +118,8 @@ theorem encoding_rows_geometry :
     dualPairs[20]! = (4,6) ∧ dualPairs[0]! = (0,2) := by
   decide +kernel
 
-def decode (lower omit : Bool) (raw : Nat) : Nat :=
-  let k : Nat := (if lower then 0 else 2) + (if omit then 1 else 0)
+def decode (lower omittedAxis : Bool) (raw : Nat) : Nat :=
+  let k : Nat := (if lower then 0 else 2) + (if omittedAxis then 1 else 0)
   let t := encodingRows[k]!
   t.2.zipIdx.foldl (fun m e => if raw.testBit e.2 then m ||| (1 <<< e.1) else m) (1 <<< t.1)
 
@@ -172,8 +172,8 @@ private def high : List Profile := [⟨195, 4294954188, 223170412⟩, ⟨325, 42
 
 private def catalogue (lower : Bool) : List Profile := if lower then low else high
 
-private def enclosed (lower omit : Bool) (raw : Nat) : Bool :=
-  let a := decode lower omit raw
+private def enclosed (lower omittedAxis : Bool) (raw : Nat) : Bool :=
+  let a := decode lower omittedAxis raw
   !(admissible a) || (catalogue lower).any (fun t => decide (t = profile a))
 
 /-- The two side constraints and the one-prism parity test, combined. -/
@@ -187,9 +187,9 @@ def compatible (a b : Profile) : Bool :=
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
-private theorem complete_table (lower omit : Bool) :
-    (List.range 2048).all (enclosed lower omit) = true := by
-  cases lower <;> cases omit <;> decide +kernel
+private theorem complete_table (lower omittedAxis : Bool) :
+    (List.range 2048).all (enclosed lower omittedAxis) = true := by
+  cases lower <;> cases omittedAxis <;> decide +kernel
 
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 0 in
@@ -197,13 +197,13 @@ private theorem pairs_checked :
     low.all (fun a => high.all (fun b => !(compatible a b))) = true := by
   decide +kernel
 
-private theorem in_catalogue (lower omit : Bool) (raw : Fin 2048)
-    (h : admissible (decode lower omit raw.val) = true) :
-    profile (decode lower omit raw.val) ∈ catalogue lower := by
-  have he := List.all_eq_true.mp (complete_table lower omit) raw.val
+private theorem in_catalogue (lower omittedAxis : Bool) (raw : Fin 2048)
+    (h : admissible (decode lower omittedAxis raw.val) = true) :
+    profile (decode lower omittedAxis raw.val) ∈ catalogue lower := by
+  have he := List.all_eq_true.mp (complete_table lower omittedAxis) raw.val
     (List.mem_range.mpr raw.isLt)
   have hyes : (catalogue lower).any
-      (fun t => decide (t = profile (decode lower omit raw.val))) = true := by
+      (fun t => decide (t = profile (decode lower omittedAxis raw.val))) = true := by
     simpa only [enclosed, h, Bool.not_true, Bool.false_or] using he
   obtain ⟨t, ht, heq⟩ := List.any_eq_true.mp hyes
   exact (of_decide_eq_true heq) ▸ ht
