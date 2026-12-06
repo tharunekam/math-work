@@ -96,6 +96,26 @@ for(let j=0,mask=0; j<2**basis.length; j++){
   const s=popcount(mask);
   counts.byEmptyFaceCount[s]=(counts.byEmptyFaceCount[s]||0)+ways;
 }
+// Independent replay of the prefix pruning used in the Lean source.
+let prefixes=[0];const prefixCounts=[];
+for(let length=1;length<=24;length++){
+  const visited=(1<<length)-1, next=[];
+  for(const old of prefixes) for(const word of [old,old|(1<<(length-1))]){
+    if(corners.some(bits=>popcount(bits&word)>2)) continue;
+    if(stars.some(bits=>(bits&~visited)===0 && popcount(bits&word)%2!==0)) continue;
+    next.push(word);
+  }
+  prefixes=next;prefixCounts.push(next.length);
+}
+let excludedByClosure=0;
+for(const word of prefixes){
+  const common=faces.reduce((s,face,i)=>word>>i&1?s&face.moving:s,15);
+  if(common!==0) continue;
+  const forbidden=faces.reduce((s,face,i)=>word>>i&1?s|face.boundary:s,0);
+  verify(faces.some((face,i)=>!(word>>i&1) && !(face.boundary & ~forbidden)),"terminal prefix");
+  excludedByClosure++;
+}
+verify(prefixes.length===counts.cornerBound && excludedByClosure===exceptional.size,"DFS agrees with cycle space");
 const actions=[];
 for(const p of permutations([0,1,2,3])) for(let z=0;z<16;z++){
   const mapFacet=u=>2*p[u>>1]+((u&1)^(z>>p[u>>1]&1));
@@ -119,4 +139,4 @@ while(exceptional.size){
   orbits.push({representativeHex:mask.toString(16),size:orbit.size,emptyFaces:popcount(mask),forciblyAdded});
 }
 verify(counts.graphsWithEmptyFaces===2448,"labelled count agrees with independent Q4 census");
-console.log(JSON.stringify({counts,noCommonFamilyCount,orbits,kernelChecked:false},null,2));
+console.log(JSON.stringify({counts,noCommonFamilyCount,orbits,prefixCounts,excludedByClosure,kernelChecked:false},null,2));

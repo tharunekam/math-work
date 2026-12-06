@@ -59,6 +59,43 @@ function relocate(H,p){
   return out;
 }
 const f3=allFaces(3),f5=allFaces(5);
+const rawBit=(w,i)=>Boolean((w>>i)&1);
+let encodedRows=0, scatterBits=0, actualEncodedRows=0, actualStarChecks=0, chartFaceReads=0, threeCubeRuleChecks=0;
+const localEdges=[[0,1],[0,2],[1,3],[2,3],[4,5],[4,6],[5,7],[6,7],[0,4],[1,5],[2,6],[3,7]];
+const localRows=[[0,1,2,3],[4,5,6,7],[0,8,9,4],[1,8,10,5],[2,9,11,6],[3,10,11,7]];
+const fixedSigns=[4,5,2,0,1,3];
+const locals=[[0,1,2,3],[4,5,6,7],[0,1,4,5],[0,2,4,6],[1,3,5,7],[2,3,6,7]];
+function slotIndices(mark,omit){return seq(24).filter(c=>c!==mark&&moves(omit,dual[c]));}
+function scatter(mark,indices,raw){
+  return indices.reduce((m,c,j)=>rawBit(raw,j)?m|(1n<<BigInt(c)):m,1n<<BigInt(mark));
+}
+for(const [mark,axes] of [[20,[0,1]],[0,[2,3]]])for(const omit of axes){
+  const idx=slotIndices(mark,omit);assert(idx.length===11,"relative encoding width");
+  for(let raw=0;raw<2048;raw++){
+    const mask=scatter(mark,idx,raw);++encodedRows;
+    assert(raw===idx.reduce((w,c,j)=>w|(Number(has(mask,c))<<j),0),"reverse gather");
+    for(let j=0;j<24;j++){
+      const pos=idx.indexOf(j);
+      assert(has(mask,j)===(j===mark||(pos!==-1&&rawBit(raw,pos))),"scatter formula");++scatterBits;
+    }
+  }
+}
+for(let m=0;m<4096;m++){
+  const counts=localRows.map(row=>row.reduce((c,i)=>c+Number(rawBit(m,i)),0));
+  const holes=seq(6).filter(j=>counts[j]===0);
+  if(counts.some(c=>c===2||c===4))continue;
+  if(seq(8).some(v=>holes.filter(j=>locals[j].includes(v)).length>2))continue;
+  assert(holes.length===0||holes.length===2,"three-cube rule");++threeCubeRuleChecks;
+}
+const chart=seq(8).flatMap(u=>[0,1].map(upper=>{
+  const free=seq(4).filter(i=>i!==(u>>1));
+  const lift=v=>upper*16+((u&1)<<(u>>1))+free.reduce((x,i,j)=>x+(((v>>j)&1)<<i),0);
+  const edgeIDs=localEdges.map(([v,w])=>{const x=lift(v),y=lift(w);return edgeID(5,x,Math.log2(x^y));});
+  const faces=fixedSigns.map(s=>{const v=2*free[s>>1]+(s&1);
+    const idx=dual.findIndex(t=>t[0]===Math.min(v,u)&&t[1]===Math.max(v,u));assert(idx!==-1,"facet dual ID");return idx;});
+  assert(new Set(faces).size===6 && dual.every((t,i)=>faces.includes(i)===t.includes(u)),"whole dual star");
+  return {u,upper,edgeIDs,faces};
+}));
 let seeds=0,examples=0,unequal=0,certifiedEmpty=0,capacityChecks=0,sideAxisChecks=0;
 const seen=new Set();
 for(let h=0;h<4096;h++){
@@ -79,6 +116,22 @@ for(let h=0;h<4096;h++){
     for(let v=0;v<32;v++)assert(holes.filter(([i,j,x])=>(v&~((1<<i)|(1<<j)))===x).length<=2,"lift incidence");
     const flags=[0,16].map(shift=>labels.map(({i,j,x})=>face(H,5,x+shift,i,j)===0));
     const [A,B]=flags.map(f=>profile(bits(f)));
+    for(const {u,upper,edgeIDs,faces} of chart){
+      const word=edgeIDs.reduce((m,id,j)=>m|(Number(has(H,id))<<j),0);
+      const hole=localRows.map(row=>!row.some(e=>rawBit(word,e)));
+      for(let j=0;j<6;j++){assert(hole[j]===flags[upper][faces[j]],"actual star readback");++chartFaceReads;}
+      assert([0,2].includes(hole.filter(Boolean).length),"actual graph star count");++actualStarChecks;
+    }
+    for(const [upper,f] of flags.entries()){
+      const mark=upper?0:20, axes=upper?[2,3]:[0,1];
+      if(!f[mark])continue;
+      const allowed=axes.filter(i=>f.every((v,c)=>!v||moves(i,dual[c])));
+      assert(allowed.length>0,"lift common axis");
+      for(const omit of allowed){
+        const idx=slotIndices(mark,omit),raw=idx.reduce((s,c,j)=>s|(Number(f[c])<<j),0);
+        assert(scatter(mark,idx,raw)===bits(f),"graph relative encoding");++actualEncodedRows;
+      }
+    }
     assert(compatible(A,B),"incompatible graph");
     const sideCommon=seq(8).map(u=>{
       const incident=holes.filter(([i,j,x])=>i!==(u>>1)&&j!==(u>>1)&&fixed(x,u));
@@ -104,4 +157,4 @@ for(let h=0;h<4096;h++){
     }
   }
 }
-console.log(JSON.stringify({threeCubeSeeds:seeds,distinctFiveCubeGraphs:examples,sideAxisChecks,capacityChecks,unequalHorizontalFlags:unequal,actualEligibleWallWitnesses:certifiedEmpty},null,2));
+console.log(JSON.stringify({threeCubeSeeds:seeds,distinctFiveCubeGraphs:examples,sideAxisChecks,capacityChecks,unequalHorizontalFlags:unequal,actualEligibleWallWitnesses:certifiedEmpty,encodedRows,scatterBits,actualEncodedRows,actualStarChecks,chartFaceReads,threeCubeRuleChecks},null,2));
