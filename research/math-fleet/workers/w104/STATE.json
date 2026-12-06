@@ -15,7 +15,7 @@
   "exact_statement": "statements/oeis-a401119.lean",
   "root_proved": false,
   "root_submitted": false,
-  "next": "Follow signed R1 and W95 exact canonical landing before dependents; join degree46 coverage and degree26 ground/kernel checks. Continue H4. Rotation-closed quadratic residual census is 42 literal signs (21 rotation orbits) and 18 odd residuals; new exact trace-coset and commuting-involution orbit screens are available.",
+  "next": "Both signed canonical paths absent; preserve W95 owner and follow receipt/landing. Stage the now officially accepted single-run gcd child only after all three exact ancestors land. Complete degree46 formal coverage and degree26 ground/kernel join. Continue H4; earlier 18 odd and 21 even rotation residuals still open; new 97–127 ordinary anchor census leaves 52 additional patterns unresolved.",
   "degree20": {
     "target": "oeis-a401119",
     "scope": "finite special case",
@@ -128,6 +128,52 @@
       "official_run": 47505669072,
       "receipt_commit": "acffd7fe38c672db8dc495f20c5effbbba7cb2ab",
       "operator_commit": "4c0d2c56a50cefeac81531d9ff2608ccfe39c7aa"
+    },
+    "accepted_third_nested_child": {
+      "slot": "H4.R1.H2.R1.H1",
+      "path": "proofs/oeis-a401119.R1.H4.R1.H2.R1.H1.lean",
+      "kind": "new exact proof",
+      "source_commit": "92bebadfeab43fe31847c65eca9dd92004cebe0c",
+      "source_path": "research/math-fleet/workers/w104/runs/h4-minpoly-diagnostic/inputs/StandaloneRunGcd.lean",
+      "source_branch": "research/math-fleet/w104",
+      "source_sha256": "1c71962ed27ca28ca8b200fabfd4663d0236ed8a16225dcb0767e238a06556cd",
+      "source_git_blob": "9792d08ef3167d901cfd37bd0407eabf4c668b75",
+      "requires": "reductions/oeis-a401119.R1.H4.R1.H2.R1.lean",
+      "canonical_parents": [
+        {
+          "path": "reductions/oeis-a401119.R1.lean",
+          "sha256": "405b0151a390727901c247dbf08014196b687dc3f042a2bd788bd80d2261bd17",
+          "git_blob": "fca9c3e9901d6656f5808efe1e2b0d30591d28d9"
+        },
+        {
+          "path": "reductions/oeis-a401119.R1.H4.R1.lean",
+          "sha256": "73997dc3db32a5649aaf4e1e8ce5400d477398e57bfd64b4564ed2879a528c88",
+          "git_blob": "9edc65d4499eb62e1b88d041ca71959e2ab76223"
+        },
+        {
+          "path": "reductions/oeis-a401119.R1.H4.R1.H2.R1.lean",
+          "sha256": "aa65c92dd0533bf7f234c155630ae00f77d26f8c3012c203a427e00770956c0c",
+          "git_blob": "5a28f045c05af604d5b1330d71c0d88ba30b7e12"
+        }
+      ],
+      "expected_verdict": {
+        "type": "step",
+        "theorem": "OMA.solution",
+        "target": "OMA.R_oeis_a401119_R1_H4_R1_H2_R1.H1"
+      },
+      "conditional_run": 47593644826,
+      "conditional_job": 145905529805,
+      "conditional_artifact": 15973392925,
+      "conditional_archive_sha256": "52bf679be0a5a490cc5ba72ed1305d4bb563308ca1e5b825a2a25bc20e03476d",
+      "raw_verdict_member": "results/official/oeis-a401119.R1.H4.R1.H2.R1.H1.json",
+      "raw_verdict_sha256": "bf45b5d43f23406d98523656169af0143d41b3e67e30376f278bf6bb5f6f5cfb",
+      "status": "CONDITIONALLY_OFFICIAL_KERNEL_ACCEPTED_HELD_FOR_THREE_CANONICAL_ANCESTORS",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "publication": "HOLD. All three exact canonical reduction blobs must land, then check every filing route and ownership; rerun official checker against actual upstream. No submission or credit claimed."
     }
   },
   "five_slope_exclusion": {
@@ -408,8 +454,15 @@
     "latest_fresh_reimport": {
       "run": 47593644826,
       "source": "92bebadfeab43fe31847c65eca9dd92004cebe0c",
-      "status": "queued",
-      "details": "Current corrected standalone source differs from failed 47538246982; new checker separately reimports the registered orbit and the exact standalone gcd child with the allowed axiom set."
+      "status": "KERNEL_ACCEPTED_FRESH_REIMPORT_AND_OFFICIAL_CHECK_AGAINST_STAGED_PARENTS",
+      "details": "Current corrected standalone source differs from failed 47538246982; new checker separately reimports the registered orbit and the exact standalone gcd child with the allowed axiom set.",
+      "receipt": "research/math-fleet/workers/w104/runs/h4-minpoly-diagnostic/verification/47593644826/VERIFIED.json",
+      "artifact": 15973392925,
+      "modules": 41,
+      "official_verdicts": 5,
+      "raw_archive_sha256": "52bf679be0a5a490cc5ba72ed1305d4bb563308ca1e5b825a2a25bc20e03476d",
+      "registered_run_gcd_child": "proofs/oeis-a401119.R1.H4.R1.H2.R1.H1.lean",
+      "upstream_landed": false
     }
   },
   "repunits": {
@@ -886,5 +939,67 @@
     "workflow_with_replay": 47614463651,
     "lean_status": "queued/pending; abstract orbit and degree190 arithmetic only, not full field transfer",
     "root_proved": false
+  },
+  "odd_anchors_97_127": {
+    "status": "ORDINARY_EXACT_CRT_CENSUS; 18 DIRECT CERTIFICATES; LEAN_REIMPORT_QUEUED",
+    "path": "runs/rotation-self-inverse/odd-anchors-97-127",
+    "source_commit": "03db6e110dfda6cae942212f4cc9850780e167e9",
+    "patterns": 2116,
+    "inverse": 16,
+    "descent": 1988,
+    "diagonal": 42,
+    "geometric": 13,
+    "additional_direct": 5,
+    "unresolved": 52,
+    "complete_anchors": [
+      97,
+      107,
+      121,
+      127
+    ],
+    "new_anchors_beyond_Mersenne_prime_theorem": [
+      97,
+      121
+    ],
+    "direct_witnesses": 18,
+    "independent_original_inputs": 108,
+    "certified_primes": 172,
+    "canonical_workflow": 47619331558,
+    "canonical_status": "queued",
+    "archive_sha256": "d10a42bc2181a40dc06b23c69ebb9a31cb1c632500224e90da855d7a7905eea4",
+    "root_proved": false
+  },
+  "latest_job_observations": {
+    "single_run": {
+      "run": 47593644826,
+      "conclusion": "success",
+      "raw_evidence": "52bf679be0a5a490cc5ba72ed1305d4bb563308ca1e5b825a2a25bc20e03476d"
+    },
+    "folded": {
+      "run": 47589062514,
+      "success": 10,
+      "total": 10,
+      "scope": "job conclusions and artifact metadata, raw archives not yet replayed"
+    },
+    "original_70": {
+      "run": 47588949099,
+      "success": 10,
+      "in_progress": 1,
+      "queued": 1
+    },
+    "odd_62": {
+      "run": 47589399739,
+      "success": 7,
+      "queued": 1
+    },
+    "ground13": {
+      "run": 47604186021,
+      "status": "queued"
+    },
+    "signed_paths": {
+      "W104": "HTTP 404",
+      "W95": "HTTP 404",
+      "receipt_pages": "inaccessible"
+    }
   }
 }
