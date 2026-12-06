@@ -58,7 +58,7 @@ def main():
     sys.stderr.reconfigure(encoding="utf-8")
     RESULT.mkdir(exist_ok=True)
     family = os.environ.get("W843_CHECK_FAMILY", "recurrences")
-    if family not in {"recurrences", "finite", "affine"}:
+    if family not in {"recurrences", "finite", "affine", "polynomial"}:
         raise ValueError("unknown canonical proof family")
     runtime = {
         "family": family,
@@ -133,6 +133,9 @@ def main():
                     print("Integer replay matched", script, sha256(replay).hexdigest(), flush=True)
                 driver = LATE / "review/windows/proofs.py"
                 sources = LATE
+            elif family == "polynomial":
+                sources = WORKER / "quadratic"
+                driver = sources / "windows/polynomial.py"
             else:
                 sources = WORKER / "finite-next"
                 driver = sources / "review/windows/finite.py"

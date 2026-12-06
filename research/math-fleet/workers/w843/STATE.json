@@ -13,13 +13,13 @@
     "path": "research/math-fleet/workers/w106/STATE.json"
   },
   "protected_claim": {
-    "commit": "3e3fbb4ecbe6c9702042890d6666251ec98e43e8",
+    "commit": "a466afe6c7f3e481bbf8b5538d2da13997135750",
     "generation": 5,
     "run_id": "w843-erdos687-jacobsthal",
     "phase": "work",
-    "expires_at": "2026-12-06T10:03:03Z",
-    "method": "Modern generation-5 owner and expected-head guards with byte-for-byte predecessor replay. The unchanged official Python planner independently reproduced the first twelve transactions.",
-    "receipt": "operations/heartbeat-replay-0833.json",
+    "expires_at": "2026-12-06T11:57:16Z",
+    "method": "Generation-5 owner and predecessor-byte guards. Original Python replay verified the first twelve transactions. The thirteenth has a recorded preexisting key-order difference with identical decoded state. Further transactions are independently checked and queued for original Python replay.",
+    "receipt": "operations/heartbeat-replay-1027.json",
     "original_planner_replay": {
       "run": 47581144682,
       "job": 145865625280,
@@ -28,7 +28,7 @@
       "byte_identical": true,
       "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
       "receipt": "operations/original-planner-47581144682.json",
-      "later_transactions": "Thirteen through fifteen pending independent unchanged-Python replay.",
+      "later_transactions": "Transaction thirteen has a reported key-order difference with equal decoded state. Transactions fourteen through seventeen await the original Python replay; predecessor-byte comparison passed on the newest renewal.",
       "seven_transaction_run": 47595454178,
       "latest_completed": {
         "run": 47614391836,
@@ -44,8 +44,8 @@
       "commit": "ba83188759de87637f8890685070635eee5c036a",
       "receipt": "operations/heartbeat-official-47561225063.json"
     },
-    "latest_control": "3e3fbb4ecbe6c9702042890d6666251ec98e43e8",
-    "expires": "2026-12-06T10:03:03Z"
+    "latest_control": "a466afe6c7f3e481bbf8b5538d2da13997135750",
+    "expires": "2026-12-06T11:57:16Z"
   },
   "root_proved": false,
   "upstream_pr": null,
@@ -393,7 +393,17 @@
       "expanded_sha256": "162216b67d7035f9cc5c5fd4eb57adb9c05ac753888856327eaa3985527c488f",
       "expanded_bytes": 146423312,
       "integer_receipt": "finite137/verified137-bigint.json",
-      "python_integer_replay": "PENDING"
+      "python_integer_replay": "PENDING",
+      "compact": {
+        "status": "Complete all-row integer replay, canonical Lean replay queued",
+        "commit": "7467ee73da942d7baa437b1fc8343b3ceaeab10b",
+        "run": 47638275470,
+        "representative_leaves": 29576,
+        "expanded_leaves": 113947,
+        "bytes": 61852357,
+        "sha256": "1d6b8377b68f3b936de3117751019140de72ff0106b3f3646e3ecbe030d9e8c3",
+        "manifest": "finite137/compact/aligned-manifest.json"
+      }
     }
   ],
   "admissible_tuple_bounds": {
@@ -895,6 +905,13 @@
     "latest_source_commit": "017156e2237cd1036714d829d5708716a0fe61f4",
     "latest_source": "quadratic/BlockThirty.lean",
     "latest_statement": "Erdos687.Y x ≤ 2^25*x^30 for 2 ≤ x",
-    "latest_status": "full original kernel check pending"
+    "latest_status": "full original kernel check pending",
+    "frozen_windows": {
+      "modules": 27,
+      "expected_axiom_reports": 86,
+      "source": "017156e2237cd1036714d829d5708716a0fe61f4",
+      "contract": "quadratic/windows/polynomial-pin.json",
+      "status": "original Lean replay pending"
+    }
   }
 }
