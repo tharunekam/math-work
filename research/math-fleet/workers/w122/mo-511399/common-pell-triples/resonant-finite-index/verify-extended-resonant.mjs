@@ -243,9 +243,9 @@ function resonant(config){
  const [a,b,c]=config.abc.map(BigInt), p=(b-a)*c,q=b*(c-a),roots=[0n,p,q],abc=a*b*c;
  const U=(1n+p*q)**2n+4n*(p+1n)*(q+1n), delta=16n*(p*q*(q-p))**2n;
  const gens=config.x.map(BigInt).map(x=>{const z=abc*x+b*c,y=isqrt(z*(z-p)*(z-q));check(y*y===z*(z-p)*(z-q),'marked generator');return[z,y,1n]});
- check(delta<10n**155n&&U<10n**104n&&gens.every(P=>P[0]<10n**82n),'height bounds');
+ check(delta<10n**(config.extended?180n:155n)&&U<10n**(config.extended?118n:104n)&&gens.every(P=>P[0]<10n**82n),'height bounds');
  let bad;for(const ell of [2n,3n,5n,7n,11n,13n,17n,19n,23n]){let v=delta,n=0;while(v%ell===0n){n++;v/=ell;}if(n%12){bad=[ell.toString(),n];break;}}check(bad,'bad prime');
- const M={roots,gens,op:jacobian(roots)},angles=logs(M,2310),scale=10n**2310n,per=10n**13n;
+ const M={roots,gens,op:jacobian(roots)},angles=logs(M,2310),scale=10n**2310n,per=10n**(config.extended?16n:13n);
  check(per*angles.period[0]>scale,'real period');
  const tiers=[];
  for(const [digits,heightDigits] of [[2225,550],[510,123]]){
@@ -263,9 +263,21 @@ return resonant(config);
 }
 
 const serialize = value => JSON.stringify(value, (_, v) => typeof v === "bigint" ? v.toString() : v, 2);
-function computeStudy() {
+function smallGoodOrder(roots,prime) {
+  const P=BigInt(prime), [p,q]=roots;
+  if(p*q*(q-p)%P===0n)throw Error('bad reduction at '+prime);
+  const residues=Array.from({length:prime},()=>0);
+  for(let y=0;y<prime;y++)residues[y*y%prime]++;
+  let order=1;
+  for(let x=0;x<prime;x++){
+    const n=BigInt(x), value=Number(((n*(n-p)*(n-q))%P+P)%P);
+    order+=residues[value];
+  }
+  return {p:prime,order};
+}
+function computeStudy(extended = false) {
   const ranks = [], bounds = [], logarithms = [];
-  for (let T = 468; T <= 2050; T++) {
+  for (let T = extended ? 2045 : 468; T <= (extended ? 5100 : 2050); T++) {
     if ((16 * (T % 81) ** 2 - 25) % 81 !== 0) continue;
     const v = BigInt(T), z = 64n * v * v - 208n;
     const a = (v*v-1n)/9n, b = (16n*a-1n)/9n;
@@ -279,14 +291,29 @@ function computeStudy() {
     bounds.push(bound);
     if (rank.rankUpper !== 3) continue;
     if (!independent || independent.points.length !== 3) throw Error("rank lower at "+T);
-    const l = independent.witnesses[0], r = independent.no3Torsion;
+    const candidates=[...independent.witnesses,independent.no3Torsion];
+    if(T===4393)candidates.push(smallGoodOrder([c*(b-a),b*(c-a)],41));
+    const pair=candidates.flatMap(l=>candidates.map(r=>[l,r])).find(([l,r])=>l.p!==r.p && gcd(BigInt(l.order),BigInt(r.order))===4n && l.order % r.p && r.order % l.p);
+    if(!pair)throw Error("torsion not certified for "+T);
+    const [l,r]=pair;
     if (gcd(BigInt(l.order),BigInt(r.order)) !== 4n || l.order % r.p === 0 || r.order % l.p === 0)
       throw Error("torsion reduction at "+T);
     if (serialize(bound.marks) !== serialize(marks.map(String))) throw Error("bounded points at "+T);
-    if (b*(c-a) >= 10n**26n || b*(c-a) >= 2n*a*(c-b)) throw Error("period ratio at "+T);
-    logarithms.push(realCertificate({T,abc,x:independent.points}));
+    if (b*(c-a) >= 10n**(extended?32n:26n) || b*(c-a) >= 2n*a*(c-b)) throw Error("period ratio at "+T);
+    logarithms.push(realCertificate({T,abc,x:independent.points,extended}));
   }
-  if (ranks.length !== 39 || logarithms.length !== 10) throw Error("coverage");
+  if (ranks.length !== (extended?75:39) || logarithms.length !== (extended?17:10)) throw Error("coverage");
   return {ranks,bounds,logarithms};
 }
-console.log(serialize(computeStudy()));
+
+if (process.argv.includes('--through-5100')) {
+  const {readFileSync}=await import('node:fs');
+  const read = filename => JSON.parse(readFileSync(new URL(filename,import.meta.url),'utf8'));
+  const {ranks,bounds,logarithms}=computeStudy(true);
+  if(serialize({ranks,bounds})!==serialize(read('further-ranks-and-bounds.json')) ||
+     serialize(logarithms)!==serialize(read('further-logarithms.json'))) throw Error('Receipt mismatch');
+  console.log(serialize({specializations:ranks.length,complete:logarithms.length,
+    continuedFractionSteps:bounds.reduce((n,r)=>n+r.continuedFractionSteps,0)}));
+} else {
+  console.log(serialize(computeStudy()));
+}
