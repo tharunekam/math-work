@@ -14,7 +14,8 @@ def ListedCover (a : Nat → Nat) : Prop :=
 theorem two_required : TwoRequired := by
   classical
   intro a r
-  by_contra denied
+  apply Classical.byContradiction
+  intro denied
   apply Fleet687.Joker73.no_cover_from_primes
   refine ⟨fun p => if p = 191 then r else a p, ?_⟩
   intro n lo hi
@@ -28,14 +29,16 @@ theorem two_required : TwoRequired := by
     · simpa [small p hp] using eq
   · have old : OldSite a n := ⟨lo, hi, fun p hp e => hit ⟨p, hp, e⟩⟩
     have must : n % 191 = r % 191 := by
-      by_contra miss
+      apply Classical.byContradiction
+      intro miss
       exact denied ⟨n, old, miss⟩
     exact ⟨191, by decide, by simpa using must⟩
 
 theorem required_final_residue (a : Nat → Nat) (cover : ListedCover a) :
     a 73 % 73 = 10 ∨ a 73 % 73 = 34 := by
   classical
-  by_contra excluded
+  apply Classical.byContradiction
+  intro excluded
   have allowed : Fleet687.Restricted73.Admissible a := by
     intro p
     by_cases e : p = 73
