@@ -1855,12 +1855,13 @@ jobs:
           PY
   ready_priority:
     if: contains(github.event.head_commit.message, '[publish-priority]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
-    runs-on: ubuntu-24.04-arm
+    runs-on: ${{ contains(github.event.head_commit.message, '[receipt-50488]') && 'windows-latest' || 'ubuntu-24.04-arm' }}
     timeout-minutes: 25
     permissions:
       contents: write
     env:
       PYTHONUTF8: '1'
+      SIGNED_ONLY: ${{ contains(github.event.head_commit.message, '[receipt-50488]') && 'yes' || 'no' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -1870,14 +1871,21 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w406/positive/check_ready_priority.py
             /research/math-fleet/workers/w406/positive/audit_submission_priority.py
+            /research/math-fleet/workers/w406/positive/verify_signed_50488.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: env.SIGNED_ONLY != 'yes'
         with:
           path: w844
           ref: d9bec1feed9b758a4862a584de51118402167e66
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w844/priority/audit.py
+      - name: Read the issued receipt and verify its public SSH signature and canonical blob
+        if: env.SIGNED_ONLY == 'yes'
+        shell: bash
+        run: python3 work/research/math-fleet/workers/w406/positive/verify_signed_50488.py publish-priority.json
       - name: Check both official pending views, every worker and fork head, the desk and generation two
+        if: env.SIGNED_ONLY != 'yes'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -1891,7 +1899,8 @@ jobs:
           python3 - <<'PY'
           import base64, json, os, subprocess
           from pathlib import Path
-          target = "research/math-fleet/workers/w406/positive/priority/live-four-file-" + os.environ["GITHUB_RUN_ID"] + ".json"
+          prefix = "signed-50488-" if os.environ["SIGNED_ONLY"] == "yes" else "live-four-file-"
+          target = "research/math-fleet/workers/w406/positive/priority/" + prefix + os.environ["GITHUB_RUN_ID"] + ".json"
           data = Path("publish-priority.json").read_bytes()
           body = {"branch": "research/math-fleet/w406", "message": "Erdos1052: preserve signed priority and current worker and submission fork ownership", "content": base64.b64encode(data).decode()}
           subprocess.run(["gh", "api", "--method", "PUT", "repos/" + os.environ["GITHUB_REPOSITORY"] + "/contents/" + target, "--input", "-", "--silent"], input=json.dumps(body), text=True, check=True)
