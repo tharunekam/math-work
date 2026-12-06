@@ -1,6 +1,7 @@
 import { balancedOrbits } from '../projective-grids/balanced-pell-orbits.mjs';
 import { compactOrbits } from './compact-pell-residues.mjs';
 import { normResidues } from './norm-seed-residues.mjs';
+import { verifyRamifiedUnitExclusion } from './ramified-unit-exclusion.mjs';
 
 function primeSupport(n) {
   const primes=[];
@@ -18,7 +19,7 @@ function divisors(primes) {
   for(const p of new Set(primes)) values=values.concat(values.map(d=>d*p));
   return values;
 }
-function localClasses(coefficients) {
+function localClasses(coefficients, extraLocalModuli) {
   const [a,b,c]=coefficients;
   const first=primeSupport(b-a),second=primeSupport(c-a),third=primeSupport(c-b);
   const finalSupport=new Set(divisors([...second,...third]));
@@ -28,6 +29,10 @@ function localClasses(coefficients) {
     if(finalSupport.has(f)) twists.push([d,e,f]);
   }
   const tests=[64,81,125,49,121,169,289,361,529,841,961,1369];
+  for (const m of extraLocalModuli) {
+    if (!Number.isInteger(m) || m<2 || m>20000) throw Error('Invalid extra local modulus');
+    tests.push(m);
+  }
   for (const p of new Set([...first,...second,...third])) if(p<20000n)tests.push(Number(p));
   for(const m of tests) twists=twists.filter(t=>{
     const good=admissible(t,m,1n,0n,m,coefficients);
@@ -132,8 +137,8 @@ function intRoot(n){
 }
 
 
-export function verifyChangingFiber({coefficients,expected,indexExponent,compactIndices=[],firstOnly=false,baseLimit=2500,maxRef=1},certificates) {
-  const classes=localClasses(coefficients),[a,b,c]=coefficients, marks=new Map();
+export function verifyChangingFiber({coefficients,expected,indexExponent,compactIndices=[],firstOnly=false,baseLimit=2500,maxRef=1,extraLocalModuli=[]},certificates) {
+  const classes=localClasses(coefficients,extraLocalModuli),[a,b,c]=coefficients, marks=new Map();
   if(classes.length!==certificates.length)throw Error('Square-class coverage');
   const byTwist=new Map(certificates.map(cert=>[String(cert.twist),cert]));
   let orbits=0,lifted=0,tests=0,splits=0;
@@ -145,6 +150,11 @@ export function verifyChangingFiber({coefficients,expected,indexExponent,compact
     const field=useFirst? {D:a*b*twist[2],slope:2n*a*b/factor,intercept:(a+b)/factor,k:(b-a)/factor}
                         : {D:b*c*twist[0],slope:2n*b*c/factor,intercept:(b+c)/factor,k:(c-b)/factor};
     field.coefficients=coefficients;field.baseLimit=baseLimit;field.maxRef=maxRef;
+    if (cert.unitObstruction) {
+      if (cert.orbits.length) throw Error('Unexpected orbits on an excluded class');
+      verifyRamifiedUnitExclusion(field,twist,cert.unitObstruction);
+      continue;
+    }
     function record(U){
       if((U-field.intercept)%field.slope)return;
       const x=(U-field.intercept)/field.slope;if(x<0n)return;
