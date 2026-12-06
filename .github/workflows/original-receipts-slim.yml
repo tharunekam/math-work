@@ -1,0 +1,78 @@
+name: Recover original proof archives on the single-CPU Ubuntu pool
+on:
+  push:
+    branches: [verification/original-receipts-ubuntu26-20261205]
+    paths:
+      - 'research/math-fleet/receipt-tools/originals-slim-20261206/request.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    steps:
+      - name: Read the exact original-archive recovery sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/receipt-tools/originals-ubuntu26-20261205
+            research/math-fleet/receipt-tools/originals-slim-20261206
+      - name: Materialize exact Git bytes and recover the six original results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          expected = {"research/math-fleet/receipt-tools/originals-slim-20261206/run.py":"31ef99a15b70bff645f36505a7cb81933319e4b4","research/math-fleet/receipt-tools/originals-slim-20261206/request.json":"1f425b2a3ddaf2940245ef296e885a4a39d67e57"}
+          def restore(path, oid):
+              raw = subprocess.check_output(["git", "show", os.environ["GITHUB_SHA"] + ":" + path])
+              actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              assert actual == oid, path
+              target = Path(path)
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(raw)
+          for path, oid in expected.items():
+              restore(path, oid)
+          request = json.loads(Path("research/math-fleet/receipt-tools/originals-slim-20261206/request.json").read_bytes())
+          for path, pin in request["source_files"].items():
+              restore(path, pin["git_blob"])
+          PY
+          set +e
+          python3 -X utf8 -I research/math-fleet/receipt-tools/originals-slim-20261206/run.py "$RUNNER_TEMP/original-recovery-slim"
+          audit_exit_code=$?
+          printf '%s\n' "$audit_exit_code" > "$RUNNER_TEMP/original-recovery-slim/driver.exit"
+          exit "$audit_exit_code"
+      - name: Record the exact recovery source and all output hashes
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          import subprocess
+          root = Path(os.environ["RUNNER_TEMP"]) / "original-recovery-slim"
+          root.mkdir(parents=True, exist_ok=True)
+          (root / "recovery-source-commit.txt").write_text(os.environ["GITHUB_SHA"] + "\n")
+          url = os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"] + "/attempts/" + os.environ["GITHUB_RUN_ATTEMPT"]
+          (root / "recovery-run-url.txt").write_text(url + "\n")
+          path = ".github/workflows/original-receipts-slim.yml"
+          (root / "workflow.yml").write_bytes(subprocess.check_output(["git", "show", os.environ["GITHUB_SHA"] + ":" + path]))
+          files = sorted(p for p in root.rglob("*") if p.is_file() and p != root / "SHA256SUMS")
+          (root / "SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.relative_to(root).as_posix() + "\n" for p in files))
+          PY
+      - name: Preserve the original ZIPs, every original member and full diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-receipts-slim-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/original-recovery-slim/
+          retention-days: 30
+          if-no-files-found: error
