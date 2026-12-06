@@ -48,7 +48,7 @@ function subtree(seed,cutoff=initial) {
     nodes++;
     levels[row.length]++;
     const next=row.length+1;
-    attempts+=admissible(row,old,next,price,x=>{
+    const localAttempts=admissible(row,old,next,price,x=>{
       row.push(x);
       if (next===19) {
         levels[19]++;
@@ -60,6 +60,7 @@ function subtree(seed,cutoff=initial) {
       }
       row.pop();
     });
+    attempts+=localAttempts;
   }
   dfs(state(row));
   return {seed,cutoff,price,best,nodes,attempts,levels};
