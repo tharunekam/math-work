@@ -17,9 +17,11 @@ open Finset
 
 theorem choose_forty_three (l : ℕ) : (43*l).choose (2*l) ≤ 3258^l := by
   let n := 43*l
+  have inRange : 2*l<n+1 := by dsimp only [n];omega
   have term : (2:ℕ)^(2*l)*41^(n-2*l)*(n.choose (2*l)) ≤
       ∑ i ∈ range (n+1), (2:ℕ)^i * 41^(n-i) * n.choose i :=
-    single_le_sum (fun _ _ => Nat.zero_le _) (mem_range.mpr (by try dsimp only [n]; omega))
+    Finset.single_le_sum (f:=fun i : ℕ => (2:ℕ)^i * 41^(n-i) * n.choose i)
+      (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr inRange)
   rw [← add_pow] at term
   have cut : n-2*l = 41*l := by try dsimp only [n]; omega
   have weight : (2:ℕ)^(2*l)*41^(41*l) = (4*41^41)^l := by
@@ -109,14 +111,16 @@ theorem weighted_exponential_certificate_26 {k q : ℕ} (big : 2^26 ≤ k) (few 
     calc
       _ = 3258^l+rest := by try dsimp only [rest]; omega
       _ ≤ 3258^l+3258^l*rest := Nat.add_le_add_left grow _
-      _ = 3258^l*(1+rest) := by rw [mul_add,mul_one]
+      _ = 3258^l*(1+rest) :=
+        (congrArg (fun x : ℕ => x+3258^l*rest) (Nat.mul_one (3258^l))).symm.trans
+          (Nat.mul_add (3258^l) 1 rest).symm
       _ ≤ _ := Nat.mul_le_mul_left _ (by simpa only [rest,Nat.add_assoc] using additive)
   have cap : (4*q)^41*(A.choose 41)*(3258^l+40*(2*l)+A+82) ≤ (4*q)^41*3258^l*P^1681 := by
     calc
       _ ≤ (4*q)^41*P^1640*(3258^l*P^41) :=
         Nat.mul_le_mul (Nat.mul_le_mul_left _ pc) allF
-      _ = (4*q)^41*3258^l*(P^1640*P^41) := by ac_rfl
-      _ = _ := by rw [←pow_add]
+      _ = (4*q)^41*3258^l*(P^1640*P^41) := mul_mul_mul_comm _ _ _ _
+      _ = _ := congrArg (fun x : ℕ => (4*q)^41*3258^l*x) (pow_add P 1640 41).symm
   have labels : (4*q)^41 ≤ 2^(82+41*(k/191)) := by
     calc
       _ ≤ (4*2^(k/191))^41 := Nat.pow_le_pow_left (Nat.mul_le_mul_left _ few) _

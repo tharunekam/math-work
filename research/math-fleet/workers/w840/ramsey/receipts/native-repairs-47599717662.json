@@ -1,0 +1,24 @@
+{
+  "run": 47599717662,
+  "job": 145924897534,
+  "source": "18a09bfadb5f36fca3b80b5407ed22ae1807df5f",
+  "original_console_diagnostics": {
+    "RamseyWeightedArithmetic": [
+      "RamseyWeightedArithmetic.lean:22:61: unsolved goals\nl : ℕ\nn : ℕ := 43 * l\n⊢ ?m.123 < ?m.122",
+      "RamseyWeightedArithmetic.lean:112:44: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a * 1\nin the target expression\n  3258 ^ l + (3258 ^ l * (40 * (2 * l) + A) + 3258 ^ l * 82) = 3258 ^ l * (1 + rest)\n\nk q : ℕ\nbig : 2 ^ 26 ≤ k\nfew : q ≤ 2 ^ (k / 191)\nl : ℕ := (k + 40) / 41\nA : ℕ := (k + 39).choose 40\nP : ℕ := k + 100\npp : 100 ≤ P\nppos : 0 < P\nlp : l ≤ k\nab : A ≤ P ^ 40\npc : A.choose 41 ≤ P ^ 1640\nextra : 40 * (2 * l) + 83 ≤ P ^ 2\nsq : P ^ 2 ≤ P ^ 40\ntwo : 2 * P ^ 40 ≤ P ^ 41\nadditive : 1 + 40 * (2 * l) + A + 82 ≤ P ^ 41\npositive : 0 < 3258 ^ l\nrest : ℕ := 40 * (2 * l) + A + 82\ngrow : rest ≤ 3258 ^ l * rest\n⊢ 3258 ^ l + (3258 ^ l * (40 * (2 * l) + A) + 3258 ^ l * 82) = 3258 ^ l * (1 + rest)",
+      "RamseyWeightedArithmetic.lean:118:46: Tactic `simp` failed with a nested error:\n(deterministic) timeout at `whnf`, maximum number of heartbeats (4000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+      "RamseyWeightedArithmetic.lean:119:15: (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (4000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+      "RamseyWeightedArithmetic.lean:71:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (4000000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command."
+    ],
+    "RamseyCellGraph": [
+      "RamseyCellGraph.lean:99:29: Application type mismatch: The argument\n  Fin.elim0\nhas type\n  Fin 0 → ?m.50\nbut is expected to have type\n  ∀ (i : Fin 0), i.elim0 ⊆ U i ∧ G.IsNClique s i.elim0\nin the application\n  And.intro Fin.elim0",
+      "RamseyCellGraph.lean:111:28: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  m - 1 + 1\nin the target expression\n  m * s = (m - 1).succ * s\n\nV : Type u_1\ninst✝ : DecidableEq V\nG : SimpleGraph V\ns k : ℕ\nother : Gᶜ.CliqueFree k\nm : ℕ\nih :\n  ∀ (U : Fin m → Finset V),\n    (∀ (i : Fin m), SimpleGraph.classicalRamsey s k + (m - 1) * s ≤ #(U i)) →\n      ∃ F, (∀ (i : Fin m), F i ⊆ U i ∧ G.IsNClique s (F i)) ∧ Pairwise fun i j => Disjoint (F i) (F j)\nU : Fin (m + 1) → Finset V\nroom : ∀ (i : Fin (m + 1)), SimpleGraph.classicalRamsey s k + (m + 1 - 1) * s ≤ #(U i)\nbase : SimpleGraph.classicalRamsey s k ≤ #(U 0)\nE : Finset V\nsub : E ⊆ U 0\ngood : G.IsNClique s E\ntail : Fin m → Finset V := fun i => U i.succ \\ E\ni : Fin m\nr : SimpleGraph.classicalRamsey s k + (m + 1 - 1) * s ≤ #(U i.succ)\nfree : #(U i.succ) ≤ #(U i.succ \\ E) + s\nmpos : ↑i < m\n⊢ m * s = (m - 1).succ * s"
+    ]
+  },
+  "accepted_turan_console": "2026-12-06T04:57:10.9005684Z RamseyDefectTuran exit 0 audits 3 accepted True",
+  "replacement_w16_revision": "3a83e795a63b072fb8a7286bc731a8ad2440b622",
+  "exact_replacements": {
+    "RamseyCellGraph": "1ee0b3ae777a436aa5a48a404005f4d7a75034c7",
+    "RamseyCellExponent": "a3b2cd4bfead659ffb50af64733cb2963c9c69f4"
+  }
+}
