@@ -51,7 +51,7 @@ theorem realize {n k : Nat} (h : Layout n k) : Indexed.Realized Layout n k := by
   have r : Supports (Indexed.Realized Layout) 6 11 := ⟨4,six,rfl⟩
   exact combine_layout empty single (Indexed.join_realized layout_join) p q r cap eq
 
-theorem avoids {c m h : Nat} (hc : 4≤c) (hm : 3≤m) (mc : m<c) (sh : h=1 ∨ h=2)
+theorem avoids {c m h : Nat} (hc : 4≤c) (hm : 3 ≤ m) (mc : m<c) (sh : h=1 ∨ h=2)
     (full : c-h ∉ gaps) (gap : m-h ∈ gaps) :
     ¬OMA.S_opg_exact_colorings_of_graphs.P c m := by
   obtain ⟨n,hn⟩ := (classification (c-h)).mpr full

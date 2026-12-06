@@ -547,7 +547,7 @@ private theorem failed_shift {c m h : Nat} (no : ¬(m-h∈gaps ∧ c-h∉gaps)) 
     simp [full]
   · simp [gap]
 
-private theorem target_lower {m : Nat} (hm : m∈targets) : 3≤m := by
+private theorem target_lower {m : Nat} (hm : m∈targets) : 3 ≤ m := by
   have lower : targets.all (fun j => decide (3≤j)) = true := by decide +kernel
   exact of_decide_eq_true (List.all_eq_true.mp lower m hm)
 

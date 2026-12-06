@@ -1,7 +1,7 @@
 name: Check 21 additional uniform Erickson palette exclusions
 on:
   push:
-    branches: [research/math-fleet/w842]
+    branches: [verification/w842-21-canonical-import-repair]
     paths:
       - 'research/math-fleet/workers/w842/extensions/verification/request.json'
 permissions:
@@ -9,7 +9,7 @@ permissions:
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 165
     env:
       TARGET: EricksonFamily.avoid_extension_targets
@@ -102,6 +102,23 @@ jobs:
           printf '%s\n' "${{ job.status }}" > result/job-state.txt
           printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
           (cd result && find . -path './objects' -prune -o -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Print original Lean diagnostics and source bindings
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('result')
+          for path in sorted(root.rglob('*')):
+              if not path.is_file() or 'sources' in path.parts or 'objects' in path.parts or path.name == 'cache.log':
+                  continue
+              if path.suffix not in ('.json', '.jsonl', '.stderr', '.txt', '.log') and path.name != 'SHA256SUMS':
+                  continue
+              data = path.read_bytes()
+              if data:
+                  print('BEGIN NATIVE FILE',path.relative_to(root),flush=True)
+                  print(data.decode(errors='replace'),end='',flush=True)
+                  print('\nEND NATIVE FILE',path.relative_to(root),flush=True)
+          PY
       - name: Archive the private theorem check
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

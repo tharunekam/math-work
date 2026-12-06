@@ -46,7 +46,7 @@ theorem realize {n k : Nat} (h : Layout n k) : Indexed.Realized Layout n k := by
   · simpa using cap
   · simpa using eq
 
-theorem avoids {c m h : Nat} (hc : 4≤c) (hm : 3≤m) (mc : m<c) (sh : h=1 ∨ h=2)
+theorem avoids {c m h : Nat} (hc : 4≤c) (hm : 3 ≤ m) (mc : m<c) (sh : h=1 ∨ h=2)
     (full : c-h ∉ gaps) (gap : m-h ∈ gaps) :
     ¬OMA.S_opg_exact_colorings_of_graphs.P c m := by
   obtain ⟨n,hn⟩ := (classification (c-h)).mpr full
