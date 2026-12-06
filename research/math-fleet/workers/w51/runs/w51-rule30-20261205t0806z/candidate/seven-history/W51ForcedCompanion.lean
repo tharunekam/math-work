@@ -73,12 +73,12 @@ theorem first_separation (w : Nat → Bool) (n h : Nat)
     (before : ∀ t, t<h → w t=true → cells w n t 0≠w (t+1))
     (on : w h=true) (hit : cells w n h 0=w (h+1)) :
     (∀ t, t≤h → rows w n t=companion w n t) ∧ rows w n (h+1)≠companion w n (h+1) := by
-  have prefix := (through w n h).mpr before
-  refine ⟨prefix,?_⟩
+  have agreement := (through w n h).mpr before
+  refine ⟨agreement,?_⟩
   intro later
   have extended (t : Nat) (early : t≤h+1) : rows w n t=companion w n t := by
     by_cases inside : t≤h
-    · exact prefix t inside
+    · exact agreement t inside
     · have last : t=h+1 := by omega
       rw [last]
       exact later
@@ -91,14 +91,14 @@ theorem separation_iff (w : Nat → Bool) (n : Nat) :
   · rintro ⟨h,diff⟩
     apply Classical.byContradiction
     intro no
-    have prefix := (through w n h).mpr (fun t _ on eq => no ⟨t,on,eq⟩)
-    exact diff (prefix h (Nat.le_refl _))
+    have agreement := (through w n h).mpr (fun t _ on eq => no ⟨t,on,eq⟩)
+    exact diff (agreement h (Nat.le_refl _))
   · rintro ⟨h,on,hit⟩
     apply Classical.byContradiction
     intro no
-    have prefix (t : Nat) (_ : t≤h+1) : rows w n t=companion w n t :=
+    have agreement (t : Nat) (_ : t≤h+1) : rows w n t=companion w n t :=
       Classical.byContradiction (fun bad => no ⟨t,bad⟩)
-    exact (through w n (h+1)).mp prefix h (by omega) on hit
+    exact (through w n (h+1)).mp agreement h (by omega) on hit
 
 #print axioms same_step
 #print axioms through

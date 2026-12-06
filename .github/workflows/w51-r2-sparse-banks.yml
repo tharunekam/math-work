@@ -1,0 +1,67 @@
+name: W51 bounded-period R2 witness certificates
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - .github/workflows/w51-r2-sparse-banks.yml
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedHalf.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedPacked.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedTail.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51IsolatedDriver.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedCompanion.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedWordReduction.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedWordTree.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedWordLedger.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedWordBank*.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedWordRange.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedPrefixes.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedSparseSeed.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedSparseLedger.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedSparseBank*.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51ForcedSparseRange.lean
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [W51ForcedWordRange, W51ForcedSparseRange]
+    env:
+      FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+      LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify the finite proof's full dependency closure and exported physical statement
+        shell: bash
+        env:
+          ENTRY: ${{ matrix.root }}
+        run: |
+          set -euo pipefail
+          python3 -I "$FOLDER/gate-language/spatial-check/check.py" "$GITHUB_WORKSPACE/results" "$ENTRY"
+      - name: Preserve original source, compiler streams and per-module axiom receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-r2-${{ matrix.root }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30

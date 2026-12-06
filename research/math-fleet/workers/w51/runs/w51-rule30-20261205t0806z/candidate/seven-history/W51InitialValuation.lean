@@ -118,14 +118,14 @@ theorem first_change (b : Bool) (n d : Nat) (divides : 2^d ∣ 3*n+offset b)
     (last : ¬2^(d+1) ∣ 3*n+offset b) :
     (∀ t, t<d → W51.ForcedPacked.cells (fun _ => !b) n t 0=b) ∧
       W51.ForcedPacked.cells (fun _ => !b) n d 0≠b := by
-  have prefix := (monochrome_iff b n d).mpr divides
-  refine ⟨prefix,?_⟩
+  have initialSegment := (monochrome_iff b n d).mpr divides
+  refine ⟨initialSegment,?_⟩
   intro same
   apply last
   apply (monochrome_iff b n (d+1)).mp
   intro t ht
   by_cases small : t<d
-  · exact prefix t small
+  · exact initialSegment t small
   · have eq : t=d := by omega
     rw [eq]
     exact same
