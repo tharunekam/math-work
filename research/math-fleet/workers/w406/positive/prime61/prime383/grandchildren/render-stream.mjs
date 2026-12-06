@@ -210,12 +210,22 @@ const {chunks}=JSON.parse(checked(join(numerical,"47-global-cuts.json"),"1b9fa24
 const endpoints=new Map(meta.cut_start_end.map(([id,before,after])=>[id,{before,after}]));
 const reader=new DegreeReader(src,meta);
 const windows=locateWindows(reader,chunks,endpoints,verifier.arithmetic(full),family.retained_hypotheses);
-const out=process.argv[2]||join(dir,"proofs");mkdirSync(out,{recursive:true});
-for(const child of [2,4]){
-  const w=windows.found[child-1],chunks=splitRun(reader,verifier.arithmetic(full),w,64);
-  const proof=renderStream(full,reader,meta,chunks,w,target,child);
-  const codec=verifyEncoding(proof,w,chunks,reader),bytes=Buffer.byteLength(proof);
+const isRoot=process.argv[2]==="--root";
+const outputArgument=process.argv[isRoot?3:2];
+const out=outputArgument||join(dir,isRoot?"../direct/proofs":"proofs");
+mkdirSync(out,{recursive:true});
+const jobs=isRoot?[]:[2,4].map(child=>({w:windows.found[child-1],limit:64,parent:target,child}));
+if(isRoot){
+  const g=chunks.find(x=>x.preorder===217267);
+  if(!g||g.subtree_rows!==152084||!target.endsWith(".H1.R1"))throw Error("Wrong prime-383 root");
+  const {before,after}=endpoints.get(g.id);
+  jobs.push({w:{state:g.state,preorder:g.preorder,rows:g.subtree_rows,native_xs:g.native_xs.map(String),prior:g.parentZ,before,after},limit:80,parent:target.slice(0,-".H1.R1".length),child:1});
+}
+for(const {w,limit,parent,child} of jobs){
+  const partition=splitRun(reader,verifier.arithmetic(full),w,limit);
+  const proof=renderStream(full,reader,meta,partition,w,parent,child);
+  const codec=verifyEncoding(proof,w,partition,reader),bytes=Buffer.byteLength(proof);
   if(bytes>524288)throw Error("Canonical source limit exceeded");
-  writeFileSync(join(out,target+".H"+child+".lean"),proof);
-  console.log(JSON.stringify({child,bytes,sha256:createHash("sha256").update(proof).digest("hex"),codec,stats:chunks.stats}));
+  writeFileSync(join(out,parent+".H"+child+".lean"),proof);
+  console.log(JSON.stringify({parent,child,bytes,sha256:createHash("sha256").update(proof).digest("hex"),codec,stats:partition.stats}));
 }
