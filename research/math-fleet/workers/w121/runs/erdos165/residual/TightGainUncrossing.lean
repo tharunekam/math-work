@@ -212,8 +212,7 @@ theorem ambient_exact (arc : ι → ι → Prop) (S : Finset ι)
     exact ambient_upper arc S T X Y Z P Q u v hsemi h
   · refine ⟨1,0,S,∅,∅,S,∅,∅,?_,?_⟩
     · simp [Admissible]
-    · simp
-      omega
+    · simp <;> omega
 
 /-- Every directed arc of the doubled core is critical in the ambient
 rank model: deleting x_i y_j admits a set of size 2|S|+2.
@@ -229,7 +228,8 @@ theorem core_arc_witness (arc : ι → ι → Prop) (S : Finset ι)
   refine ⟨0,0,(S.erase i).erase j,{i},{i,j},S.erase j,{j},{j},?_,?_⟩
   · refine ⟨by omega,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,
       by simp,by simp,by simp,?_,?_⟩
-    · exact Finset.Subset.trans Finset.erase_subset Finset.erase_subset
+    · intro a ha
+      exact (Finset.mem_erase.mp (Finset.mem_erase.mp ha).2).2
     · simpa using hi
     · intro a ha
       simp only [Finset.mem_insert, Finset.mem_singleton] at ha
@@ -239,12 +239,38 @@ theorem core_arc_witness (arc : ι → ι → Prop) (S : Finset ι)
     · exact Finset.erase_subset
     · simpa using hj
     · simpa using hj
-    · simp [Finset.disjoint_left, Finset.mem_erase]
-    · simp [Finset.disjoint_left, Finset.mem_erase]
-    · simp [Finset.disjoint_left, Finset.mem_erase]
-    · simp [Finset.disjoint_left, Finset.mem_erase]
-    · simp [Finset.disjoint_left, Finset.mem_erase]
-    · simp [Finset.disjoint_left, hij]
+    · rw [Finset.disjoint_left]
+      intro a ha hb
+      have he := Finset.mem_singleton.mp hb
+      subst a
+      exact (Finset.mem_erase.mp (Finset.mem_erase.mp ha).2).1 rfl
+    · rw [Finset.disjoint_left]
+      intro a ha hb
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hb
+      rcases hb with hb | hb
+      · subst a
+        exact (Finset.mem_erase.mp (Finset.mem_erase.mp ha).2).1 rfl
+      · subst a
+        exact (Finset.mem_erase.mp ha).1 rfl
+    · rw [Finset.disjoint_left]
+      intro a ha hb
+      have he := Finset.mem_singleton.mp hb
+      subst a
+      exact (Finset.mem_erase.mp ha).1 rfl
+    · rw [Finset.disjoint_left]
+      intro a ha hb
+      have he := Finset.mem_singleton.mp hb
+      subst a
+      exact (Finset.mem_erase.mp ha).1 rfl
+    · rw [Finset.disjoint_left]
+      intro a ha hb
+      have he := Finset.mem_singleton.mp hb
+      subst a
+      exact (Finset.mem_erase.mp ha).1 rfl
+    · rw [Finset.disjoint_left]
+      intro a ha hb
+      exact hij ((Finset.mem_singleton.mp ha).symm.trans
+        (Finset.mem_singleton.mp hb))
     · intro a ha b hb
       simp only [Finset.mem_singleton] at ha
       simp only [Finset.mem_insert, Finset.mem_singleton] at hb
