@@ -76,6 +76,17 @@ for (let bit=1; bit<65536; bit*=2) {
     for (let k=0; k<16; k++) cap[k][m]+=cap[k][m^bit];
   }
 }
+const independentSets=[];
+for (let a=1; a<65536; a++) {
+  let neighbors=0;
+  for (const [u,v] of graph.edges) {
+    if (a>>u&1) neighbors|=1<<v;
+    if (a>>v&1) neighbors|=1<<u;
+  }
+  if (!(a&neighbors)) independentSets.push([a,neighbors]);
+}
+let expansionTests=0;
+const nonexpanding=[];
 const total=Array.from({length:5},()=>({coarse:0,closed:0,strict:0,strict_by_size:{}}));
 const postWagnerFailures=[], hardApex=[];
 for (let m=0; m<65536; m++) {
@@ -96,10 +107,18 @@ for (let m=0; m<65536; m++) {
   group.strict++;
   const size=w.filter(x=>x>0).length;
   group.strict_by_size[size]=(group.strict_by_size[size]??0)+1;
+  if(idx===4) {
+    for (const [a,nb] of independentSets) if ((a&m)===a) {
+      expansionTests++;
+      if (3*weight(a)>=2*weight(nb)) nonexpanding.push([m,a,nb&m]);
+    }
+  }
   if(idx===4 && (m&54783)===m) { assert.ok(nonfolding.has(m)); hardApex.push(m); }
 }
 assert.deepEqual(total, receipt.linear_support_strata);
 assert.deepEqual(new Set(postWagnerFailures),rejected);
 assert.deepEqual(hardApex,receipt.feasible_residuals_under_54783);
+assert.deepEqual(nonexpanding,[[22015,16384,5376],[54783,16384,38144]]);
+assert.equal(expansionTests,116384);
 console.log(JSON.stringify({vertices:n,pairs:n*(n+1)/2,strict_pairs:strict,tight_pairs:tight.length,
-  diagonal_equal:diagTight,strict_supports:total.reduce((s,g)=>s+g.strict,0),post_four:total[4].strict,hardApex},null,2));
+  diagonal_equal:diagTight,strict_supports:total.reduce((s,g)=>s+g.strict,0),post_four:total[4].strict,hardApex,expansionTests,nonexpanding},null,2));
