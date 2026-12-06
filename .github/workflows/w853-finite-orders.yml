@@ -1,0 +1,44 @@
+name: W853 finite-order permutation certificates
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths: ['.github/workflows/w853-finite-orders.yml']
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        order: [26, 27, 28, 29]
+        group: [first, second, third, outer]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w853/arithmetic
+      - name: Generate and independently replay each assigned packet
+        env:
+          N: ${{ matrix.order }}
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          case "$GROUP" in
+            first) lo=1; hi=1 ;;
+            second) lo=2; hi=2 ;;
+            third) lo=3; hi=3 ;;
+            outer) lo=4; hi=$((N-1)); if [ "$N" = 26 ]; then hi=15; fi ;;
+          esac
+          node research/math-fleet/workers/w853/arithmetic/column-block-capacity/finite-order-packets.js generate "$N" "$lo" "$hi" "$RUNNER_TEMP/packets"
+      - name: Preserve replays and certificates, including finished packets after interruption
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w853-order-${{ matrix.order }}-${{ matrix.group }}
+          path: ${{ runner.temp }}/packets/
+          if-no-files-found: ignore
+          retention-days: 60
