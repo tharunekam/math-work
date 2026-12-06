@@ -1,7 +1,9 @@
 import OMAReductions.R_OeisA247824_conjecture_2_R2_H4_R1_H1_R1_H4_R1_H4_R1
 
--- @tushargupta-hy developed the special-leaf sieve. @tharunekam computed the four
--- exact intervals, for @VestigeClub's reduction of Khai-Hoan Nguyen-Dang's counterexample.
+/-!
+@tushargupta-hy developed the special-leaf sieve. @tharunekam computed the four
+exact intervals, for @VestigeClub's reduction of Khai-Hoan Nguyen-Dang's counterexample.
+-/
 
 open Finset ArithmeticFunction
 
@@ -15,7 +17,7 @@ def H1 : Prop :=
           (fun j => (Squarefree j ∧ moebius j = z) ∧ ∀ q ∈ j.primeFactors, p < q),
         ((range (min ((30110134441897 / p / j + 1) / 2) a)).filter
           (fun i => ∀ m < p, 2 ≤ m → ¬ m ∣ (2 * i + 1))).card
-    ∑ p ∈ (Ico 17 2343).filter Nat.Prime, (signed p 1 : ℤ) - signed p (-1)
+    ∑ p ∈ (Ico 17 2343).filter Nat.Prime, ((signed p 1 : ℤ) - signed p (-1))
   part 4718592 = (-385654186178 : ℤ)
 
 /-- Change of the clipped special-leaf sum across the next interval. -/
@@ -26,7 +28,7 @@ def H2 : Prop :=
           (fun j => (Squarefree j ∧ moebius j = z) ∧ ∀ q ∈ j.primeFactors, p < q),
         ((range (min ((30110134441897 / p / j + 1) / 2) a)).filter
           (fun i => ∀ m < p, 2 ≤ m → ¬ m ∣ (2 * i + 1))).card
-    ∑ p ∈ (Ico 17 2343).filter Nat.Prime, (signed p 1 : ℤ) - signed p (-1)
+    ∑ p ∈ (Ico 17 2343).filter Nat.Prime, ((signed p 1 : ℤ) - signed p (-1))
   part 26214400 = part 4718592 + (-407963511100 : ℤ)
 
 /-- Change of the clipped special-leaf sum across the next interval. -/
@@ -37,7 +39,7 @@ def H3 : Prop :=
           (fun j => (Squarefree j ∧ moebius j = z) ∧ ∀ q ∈ j.primeFactors, p < q),
         ((range (min ((30110134441897 / p / j + 1) / 2) a)).filter
           (fun i => ∀ m < p, 2 ≤ m → ¬ m ∣ (2 * i + 1))).card
-    ∑ p ∈ (Ico 17 2343).filter Nat.Prime, (signed p 1 : ℤ) - signed p (-1)
+    ∑ p ∈ (Ico 17 2343).filter Nat.Prime, ((signed p 1 : ℤ) - signed p (-1))
   part 226492416 = part 26214400 + (-541386292571 : ℤ)
 
 /-- Contribution from the third clipping point through the full special-leaf sum. -/
@@ -48,7 +50,7 @@ def H4 : Prop :=
           (fun j => (Squarefree j ∧ moebius j = z) ∧ ∀ q ∈ j.primeFactors, p < q),
         ((range (min ((30110134441897 / p / j + 1) / 2) a)).filter
           (fun i => ∀ m < p, 2 ≤ m → ¬ m ∣ (2 * i + 1))).card
-    ∑ p ∈ (Ico 17 2343).filter Nat.Prime, (signed p 1 : ℤ) - signed p (-1)
+    ∑ p ∈ (Ico 17 2343).filter Nat.Prime, ((signed p 1 : ℤ) - signed p (-1))
   let inner : ℕ → ℤ := fun p =>
     ∑ j ∈ (Icc 1 31110).filter
         (fun j => Squarefree j ∧ ∀ q ∈ j.primeFactors, p < q ∧ q < 31110 + 1),
@@ -66,7 +68,7 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_OeisA247824_conjecture_2_R2_H4_
           (fun j => (Squarefree j ∧ moebius j = z) ∧ ∀ q ∈ j.primeFactors, p < q),
         ((range (min ((30110134441897 / p / j + 1) / 2) a)).filter
           (fun i => ∀ m < p, 2 ≤ m → ¬ m ∣ (2 * i + 1))).card
-    ∑ p ∈ (Ico 17 2343).filter Nat.Prime, (signed p 1 : ℤ) - signed p (-1)
+    ∑ p ∈ (Ico 17 2343).filter Nat.Prime, ((signed p 1 : ℤ) - signed p (-1))
   let inner : ℕ → ℤ := fun p =>
     ∑ j ∈ (Icc 1 31110).filter
         (fun j => Squarefree j ∧ ∀ q ∈ j.primeFactors, p < q ∧ q < 31110 + 1),

@@ -6,10 +6,12 @@ import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Tactic
 
--- Credit: @tharunekam computed the absolute prime-count certificates.
--- The segmented sieve and modular identities are due to @tushargupta-hy
--- (#167887, #168753, #188865). @VestigeClub supplied the endpoint reduction
--- for the counterexample found by Khai-Hoan Nguyen-Dang.
+/-!
+Credit: @tharunekam computed the absolute prime-count certificates.
+The segmented sieve and modular identities are due to @tushargupta-hy
+(#167887, #168753, #188865). @VestigeClub supplied the endpoint reduction
+for the counterexample found by Khai-Hoan Nguyen-Dang.
+-/
 
 namespace W844MiddleSlice3_4
 
@@ -1864,7 +1866,7 @@ noncomputable def signed (x y r A : ℕ) (z : ℤ) : ℕ :=
     (fun i => ∀ m < r, 2 ≤ m → ¬ m ∣ (2 * i + 1))).card
 
 noncomputable def part (x y Re A : ℕ) : ℤ :=
-  ∑ p ∈ (Ico 17 Re).filter Nat.Prime, (signed x y p A 1 : ℤ) - signed x y p A (-1)
+  ∑ p ∈ (Ico 17 Re).filter Nat.Prime, ((signed x y p A 1 : ℤ) - signed x y p A (-1))
 
 theorem rough_iff {y r n : ℕ} {PL : List ℕ} (hPL : PrimeList y PL) (h1 : 1 ≤ n) (hn : n ≤ y) :
     (rough y r PL).testBit n = true ↔ ∀ q ∈ n.primeFactors, r < q := by
