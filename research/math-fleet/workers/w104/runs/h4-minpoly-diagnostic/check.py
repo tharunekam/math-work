@@ -1,6 +1,6 @@
 """Check every H4 research module under the exact Mathlib and canonical statement."""
 from hashlib import sha256
-import json, os, shutil, subprocess
+import json, os, shutil, subprocess, re
 from pathlib import Path
 
 base=Path(os.environ['GITHUB_WORKSPACE'])
@@ -35,6 +35,13 @@ paths.append(audit)
 standalone_audit=sources/'StandaloneAudit.lean'
 standalone_audit.write_text("import StandalonePositive\n#print axioms OMA.solution\n#print axioms OMA.R_oeis_a401119_R1_H4_R1.main\n")
 paths.append(standalone_audit)
+# Fresh, separate imports: each standalone file declares OMA.solution.
+run_audit=sources/'StandaloneRunAudit.lean'
+run_audit.write_text("import StandaloneRunGcd\n#print axioms OMA.solution\n")
+paths.append(run_audit)
+canonical_run_audit=sources/'CanonicalRunAudit.lean'
+canonical_run_audit.write_text("import CanonicalRegisteredRunOrbit\n#print axioms MathFleet.W104.Mersenne.canonical_orbit_of_registered_run\n")
+paths.append(canonical_run_audit)
 env=os.environ.copy()
 lookup=[str(Path(s).resolve()) for s in env.get('LEAN_PATH','').split(os.pathsep) if s]
 env['LEAN_PATH']=os.pathsep.join([str(sources), *lookup])
@@ -44,6 +51,9 @@ for p in paths:
         stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     (results/(p.stem+'.log')).write_text(proc.stdout)
     ok=proc.returncode==0 and 'sorryAx' not in proc.stdout
+    if p in (run_audit,canonical_run_audit):
+        hits=re.findall(r"^'[^'\n]+' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)\s*$",proc.stdout,re.M)
+        ok=ok and len(hits)==1 and all(x.strip() in {'propext','Classical.choice','Quot.sound'} for x in hits[0].split(',') if x.strip()) if hits else False
     print(f'{p.stem}: '+('accepted' if ok else 'FAILED'),flush=True)
     if not ok:
         print(proc.stdout,flush=True)
