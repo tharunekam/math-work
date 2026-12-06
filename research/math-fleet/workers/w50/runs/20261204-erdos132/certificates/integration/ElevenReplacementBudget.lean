@@ -1,4 +1,4 @@
-import ElevenTriangleCards
+import ElevenTriangleGluing
 import ExtensionAnchors
 
 namespace Erdos132.ElevenReplacementBudget
@@ -96,6 +96,33 @@ theorem equilateral_pins {a b c x y : Plane} (ab : a≠b)
     _ = ExtensionAnchors.reconstruct a b c (sqDist y a) (sqDist y b) (sqDist y c) := by rw [atA,atB,atC]
     _ = y := (ExtensionAnchors.reconstruct_actual y a b c nz).symm
 
+/-- Two 2-regular four-distance completions of the same eight physical sites
+have the same ninth point. Each old vertex has one uniquely missing colour,
+and a retained equilateral triple determines the physical location. -/
+theorem unique_regular_completion (d e : Table) (z : V) (rd : Realizable d)
+    (first second : V → Plane) (inj : Function.Injective first)
+    (radius : C → ℝ) (rinj : Function.Injective radius)
+    (common : ∀ x, x≠z → first x=second x)
+    (metric₁ : ∀ x y, x≠y → sqDist (first x) (first y)=radius (label d x y))
+    (metric₂ : ∀ x y, x≠y → sqDist (second x) (second y)=radius (label e x y))
+    (reg₁ : ∀ v c, degree d v c=2) (reg₂ : ∀ v c, degree e v c=2) :
+    first z=second z := by
+  have old (x y : V) (ne : x≠y) (xz : x≠z) (yz : y≠z) : label d x y=label e x y := by
+    apply rinj
+    rw [←metric₁ x y ne,←metric₂ x y ne,common x xz,common y yz]
+  have pinned (x : V) (xz : x≠z) : sqDist (first z) (first x)=sqDist (second z) (first x) := by
+    have lbl := ElevenTriangleGluing.spoke_eq d e x z xz
+      (fun y yx yz => old x y yx.symm xz yz)
+      (fun c => (reg₁ x c).trans (reg₂ x c).symm)
+    have eq := (metric₁ x z xz).trans ((congrArg radius lbl).trans (metric₂ x z xz).symm)
+    rw [←common x xz] at eq
+    simpa only [sqDist,dist_comm (first z) (first x),dist_comm (second z) (first x)] using eq
+  obtain ⟨a,b,c,az,bz,cz,ab,ac,bc,l,r⟩ := triangle d rd z reg₁
+  exact equilateral_pins (inj.ne ab)
+    ((metric₁ a b ab).trans ((congrArg radius l).trans (metric₁ a c ac).symm))
+    ((metric₁ a b ab).trans ((congrArg radius r).trans (metric₁ b c bc).symm))
+    (pinned a az) (pinned b bz) (pinned c cz)
+
 end Erdos132.ElevenReplacementBudget
 
 #print axioms Erdos132.ElevenReplacementBudget.model_spokes
@@ -104,3 +131,4 @@ end Erdos132.ElevenReplacementBudget
 #print axioms Erdos132.ElevenReplacementBudget.physical
 #print axioms Erdos132.ElevenReplacementBudget.triangle
 #print axioms Erdos132.ElevenReplacementBudget.equilateral_pins
+#print axioms Erdos132.ElevenReplacementBudget.unique_regular_completion
