@@ -1,3 +1,4 @@
+import InertProgression
 import IntrinsicPolynomialHeight
 import QuadraticPrimeSample
 
@@ -58,6 +59,17 @@ theorem at_least (A : Finset Plane) (c H m : ℕ) (hc : 0 < c) (two : 2 ≤ A.ca
   have upper := Nat.pow_le_pow_right (by positivity : 0 < 4*c*H^2) expBound
   exact (not_lt_of_ge (h.trans upper)) enough
 
+/-- The quantitative estimate for the single reduced residue class −1 (mod 4c).
+The root witnesses are provided by quadratic reciprocity uniformly in p. -/
+theorem progression_product (A : Finset Plane) (c H : ℕ) (hc : 0 < c) (two : 2 ≤ A.card)
+    (model : IntrinsicPolynomialHeight.ModelAtHeight A c H) (P : Finset ℕ)
+    (primes : ∀ p ∈ P, p.Prime ∧ p % (4*c) = 4*c-1) (small : ∀ p ∈ P, p^2 < A.card) :
+    A.card^P.card ≤ (4*c*H^2)^(2*(rareDistances A).card) :=
+  product A c H hc two model P
+    (fun p hp => InertProgression.eligible c p hc (primes p hp).1 (primes p hp).2) small
+
 end Erdos132.IntrinsicPrimeSample
 #print axioms Erdos132.IntrinsicPrimeSample.product
 #print axioms Erdos132.IntrinsicPrimeSample.at_least
+
+#print axioms Erdos132.IntrinsicPrimeSample.progression_product

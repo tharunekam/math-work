@@ -21,6 +21,7 @@ if __name__ == "__main__":
         "lines/CollinearRare",
         "incidence/CongruenceDiameter",
         "finite/ImaginaryQuadraticInert",
+        "finite/InertProgression",
         "finite/ImaginaryQuadraticPowers",
         "finite/RationalNormFrame",
         "incidence/QuadraticLatticeHeight",
