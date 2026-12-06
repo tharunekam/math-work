@@ -72,7 +72,7 @@ export function alignedBound(width,limit,small) {
 }
 
 // Independent direct count in a single window, in relative coordinates.
-function checkWindow(start,width,limit,small) {
+export function checkWindow(start,width,limit,small) {
   const survivors = [];
   for (let j=0; j<width; j++) {
     if (small.every(p=>(start+j)%p!==0)) survivors.push(j);

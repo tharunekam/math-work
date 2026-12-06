@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {pathToFileURL} from "node:url";
 
-function isPrime(n) {
+export function isPrime(n) {
   if (!Number.isSafeInteger(n) || n<2) return false;
   for (let d=2; d*d<=n; d++) if (n%d===0) return false;
   return true;
