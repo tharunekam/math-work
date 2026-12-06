@@ -69,7 +69,7 @@ theorem bipartite_four_of_two
     exact outside (Finset.mem_erase.mpr ⟨vb, Finset.mem_erase.mpr ⟨va, member⟩⟩)
   obtain ⟨k, hk, cycle⟩ := two H D count floorH ordinaryH
   obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hk
-  have power : 2^(2+t) = 4*(2^t) := by rw [pow_add]; norm_num
+  have power : 2^(2+t) = 4*(2^t) := by norm_num [pow_add]
   have positive : 0 < 2^t := pow_pos (by decide : 0 < (2 : ℕ)) t
   have old (e : Sym2 V) (member : e ∈ H.edgeSet) (other : e ≠ s(a,b)) : e ∈ G.edgeSet := by
     change e ∈ (G ⊔ fromEdgeSet {s(a,b)}).edgeSet at member

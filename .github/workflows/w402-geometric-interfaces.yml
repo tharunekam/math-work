@@ -1,0 +1,88 @@
+name: Verify the marked proof interfaces and four-defect bipartite corollary
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-geometric-interfaces.yml'
+      - 'research/math-fleet/workers/w402/checker/compile_geometric_interfaces.py'
+      - 'research/math-fleet/workers/w402/checker/geometric-interface-inputs.json'
+      - 'research/math-fleet/workers/w402/saturation/BipartiteFour.lean'
+      - 'research/math-fleet/workers/w402/explicit-final/BipartiteFourFinal.lean'
+      - 'research/math-fleet/workers/w402/conditional/GrowthMarkedRows.lean'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  finish:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    env:
+      WORKER: research/math-fleet/workers/w402
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: receipt-index
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3b4f4d458dbc5034926863068fc7f13f451d1324
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: e98e2cebef237e8c15e25dcb7941d65ce0a4a9ac
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean
+      - name: Reproduce all five official job IDs, ZIP digests and proof bundles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 "receipt-index/$WORKER/search/fetch_final_objects.py" \
+            "receipt-index/$WORKER/checker/object-retaining-47602631475/all-inputs.json" distance-packets
+      - name: Install the original pinned Linux compiler
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Rebuild the remaining graph modules and audit the exact final theorem
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = 3b4f4d458dbc5034926863068fc7f13f451d1324
+          native=$(cd mathlib && elan which lean)
+          python3 "evidence/$WORKER/search/finish_explicit.py" "evidence/$WORKER" \
+            canonical mathlib distance-packets finished "$(dirname "$native")"
+      - name: Check the real geometric proof interfaces and compose the stronger corollary
+        run: |
+          set -euo pipefail
+          python3 "receipt-index/$WORKER/checker/compile_geometric_interfaces.py" "receipt-index/$WORKER" mathlib finished
+      - name: Preserve all original compiler receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-geometric-interfaces-${{ github.run_id }}
+          path: |
+            finished/receipts
+            finished/interface-receipts
+            finished/ConditionalRows.lean
+            finished/GrowthMarkedRows.lean
+            finished/BipartiteFour.lean
+            finished/BipartiteFourFinal.lean
+            finished/BipartiteFourFinal.olean*
+          retention-days: 30
