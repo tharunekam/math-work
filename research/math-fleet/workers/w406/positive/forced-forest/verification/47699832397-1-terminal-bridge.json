@@ -1,0 +1,28 @@
+{
+  "verification_time": "2026-12-06T23:58:08.143336+00:00",
+  "target": "The complete source prefix through the ordered zero-price chunk soundness theorem",
+  "candidate_source_commit": "e3d8dde6addb4e0d7e5d03aeba0820e7278fe89b",
+  "candidate_sha256": "43d25dc40512784b5f990dc18a794d13f4ee84d768dc499b7015a2e5dfab2310",
+  "prefix_sha256": "ce8ed2649ce7e2cf38dd918f137db1924ffa7b96eac4c2eb10fa4d53095b923e",
+  "prefix_bytes": 155611,
+  "actual_file_sha256": "e6fb4d0ce221ff43a83db79718165b39a5263e2ccf5ec75bc2c4d44510c6edfd",
+  "canonical_base": "88c83838eae17c73a44a6a1f8939f909b13c0a5b",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "run": "47699832397",
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "TerminalThresholdBridge.lean"
+      ],
+      "exit": 1,
+      "stdout": "TerminalThresholdBridge.lean:1802:77: error: unsolved goals\nl✝ b✝ D✝ : ℕ\nxs✝ : List ℕ\nhn✝ : xs✝.Nodup\nhb✝ : ∀ x ∈ xs✝, 1 < x ∧ x ≤ b✝\nhroot : Valid l✝ b✝ D✝ xs✝\nb D : ℕ\nxs : List ℕ\nhn : xs.Nodup\nhb : ∀ x ∈ xs, 1 < x ∧ x ≤ b\nhp : ∏ f ∈ xs.toFinset, f = xs.prod\nhgt : ∀ x ∈ xs, 1 < x\nhprod_pos : 0 < xs.prod\nz H M : ℕ\na : List ℕ\nhz44 : 44 ≤ z\nhz72 : z < BOUND128\nhH2 : 2 ≤ H\nhMpos : 0 < M\nhlen : xs.length = a.length\nhDK : D < 6 * xs.prod\nhfloor : checkFloor (2 * M) (H - 1) a = true\nhbud :\n  (eDen z * M * (6 * xs.prod) +\n          (8 * max 2097153 (min H (6 * z - 1)) * M * (6 * xs.prod) +\n            a.sum * max 2097153 (min H (6 * z - 1)) * eDen z * (6 * xs.prod))) *\n        P100 +\n      max 2097153 (min H (6 * z - 1)) * eDen z * M * (6 * xs.prod) <\n    (6 * xs.prod - D) * max 2097153 (min H (6 * z - 1)) * eDen z * M * P100\nhcong : checkCong b z H xs = true\nhcharge : checkChargesRec z H (2 * M) xs a 1 0 = true\ncost : ℕ → ℚ := fun f => ↑(lookupNat xs a f) / ↑M\nk : Fin ((z + 1).log2 + 1)\nj : Fin (0 + 1)\nU : Finset ℕ\nhU : U ∈ xs.toFinset.powerset\nhk : 1 ≤ ↑k\nhj0 : ↑j = 0\ny : ℕ := 2 ^ ↑k * ∏ f ∈ U, f - 1\nhlo : b < y\nhhi : y < z\nhq : Nat.Prime y\nhex : y ∉ {23, 137, 547}\nhdisj : ∀ x ∈ xs, x ∉ []\nhy1 : y = 2 ^ ↑k * (1 * ∏ f ∈ U, f) - 1\nhhi1 : 2 ^ ↑k * (1 * ∏ f ∈ U, f) - 1 < z\nhq1 : Nat.Prime (2 ^ ↑k * (1 * ∏ f ∈ U, f) - 1)\nhex1 : 2 ^ ↑k * (1 * ∏ f ∈ U, f) - 1 ∉ {23, 137, 547}\nvs' : List ℕ\nhset : vs'.toFinset = [].toFinset ∪ xs.toFinset \\ U\nhnv : vs'.Nodup\nhset' : vs'.toFinset = xs.toFinset \\ U\nhvb : ∀ f ∈ vs', 1 < f ∧ f ≤ b\nhnodup : (y :: vs').Nodup\nseteq : (y :: vs').toFinset = insert y (xs.toFinset \\ U)\nl : ℕ\nhch : ∀ s ∈ activeChildren (l + 1) b D xs z, Valid (l + 1) s.1 s.2.1 s.2.2\nlower : ℕ := activeLower (l + 1) b D xs\nsearch : ℕ := if lower < y then lower else b\nsearch_lt : search < y\nhlo1 : search < 2 ^ ↑k * (1 * ∏ f ∈ U, f) - 1\nhmem : (y, D * 2 ^ ↑k, y :: vs') ∈ genChildrenRec search D z xs 1 [] []\nhigh : ¬lower < y\nlimit : y ≤ D / (6 * xs.prod - D)\ntest : (6 * xs.prod - D) * y ≤ D\nfresh : y ∉ xs.toFinset \\ U\nfactor : 2 ^ ↑k * ∏ f ∈ U, f = y + 1\norig : 6 * xs.prod * y ≤ D * (y + 1)\ntest' : 2 * (3 ^ (0 + 1) * ∏ f ∈ xs.toFinset, f) * y ≤ D * (y + 1)\nchild : 2 * (3 ^ (0 - 0 + 1) * ∏ f ∈ insert y (xs.toFinset \\ U), f) ≤ D * 2 ^ ↑k\n⊢ ∏ x ∈ insert y vs'.toFinset, x = y * vs'.prod\nTerminalThresholdBridge.lean:1804:20: warning: This simp argument is unused:\n  List.prod_toFinset _ hnodup\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'MathFleet.W114.ZeroThree.derive_of_valid' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'MathFleet.W114.ZeroThree.checkPolicyWith_sound' depends on axioms: [propext, Quot.sound]\n'MathFleet.W114.ZeroThree.verifyOrderedChunk' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {}
+}
