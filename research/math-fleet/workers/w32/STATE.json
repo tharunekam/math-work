@@ -4,7 +4,7 @@
   "branch": "research/math-fleet/w32",
   "target": "Erdos661.erdos_661",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-06T22:00:22Z",
+  "updated_at": "2026-12-06T22:53:29Z",
   "run_id": "lts-w32-20261206t215252z",
   "packet": "research/math-fleet/workers/w32/runs/20261204t184232z",
   "pr": null,
@@ -15,7 +15,7 @@
   "candidate_helper": "486 research declarations (468 verified plus 18 elementary extensions)",
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
-  "next_step": "Collect repaired digest-bound 486-declaration checker receipt; repair actual diagnostics before integrating staged extensions. Exact two-sided pure-erasure completion polynomial gives linear K>=n/6 even without a unit pin for single-global-erasure masks, and linear bounds for any fixed erased-block budgets. Seek genuinely growing erasure counts, partial valuations or non-ray constructions. No root proof.",
+  "next_step": "Collect the existing repaired 486-declaration checker result before integration. Partial-valuation tag recovery rules out one-positive-slot-per-triple pins even with growing blocks and arbitrary opposite partial valuations; explicit cross-tag collisions with two positive slots show the recovery hypothesis is sharp. Seek actual larger pinned fibers with multiple distinct pins and primitive balanced palettes, or non-ray constructions. Root open.",
   "submission_eligible": false,
   "helper_workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47706828475",
   "helper_source_sha256": "8e2d8910e8662c06afb4a388ee3c1df0a2e17e11244aee0f24d5200f9015a28a",
@@ -249,31 +249,34 @@
     "compact_translation_window_scan": "EXACT_4727812_SYMMETRY_REDUCED_SHIFT_SCOPE_DECISIONS_THREE_PRIMITIVE_SIX_PLUS_SIX_MASKS_108_FULL_MIXED_PAIRS_NO_GRID_GAIN",
     "circle_determinant_sharpness": "EXACT_7800100_BIGINT_TRIPLES_16512_SHARP_PARITY_CASES_INCLUDING_THREE_BLOCKS",
     "valuation_averaged_triple_budget": "ORDINARY_PROOF_AND_EXACT_ARITHMETIC_AUDIT_NOT_LEAN_VERIFIED",
-    "powered_orientation_ray_support": "ORDINARY_PROOF_AND_EXACT_ARITHMETIC_AUDIT_NOT_LEAN_VERIFIED"
+    "powered_orientation_ray_support": "ORDINARY_PROOF_AND_EXACT_ARITHMETIC_AUDIT_NOT_LEAN_VERIFIED",
+    "partial_valuation_recovery": "ORDINARY_PROOF_ACTUAL_LINEAR_N_OVER_2_FOR_ONE_POSITIVE_SLOT_PER_PIN_TRIPLE_ARBITRARY_PARTIAL_OPPOSITE_VALUATIONS_NOT_KERNEL_VERIFIED",
+    "partial_valuation_balanced_masks": "EXACT_27_SCOPES_18_PRIMITIVE_275184_MIXED_PAIRS_2422224_SLOT_TESTS_NO_GRID_GAIN",
+    "partial_cross_tag_collision": "ORDINARY_GENERAL_CONSTRUCTION_EXPONENT_TWO_81_ACTUAL_WITNESSES_666_PRIME_CHECKS_NOT_BALANCED_NOT_PRIMITIVE"
   },
   "last_rejected_run": "https://github.com/tharunekam/math-work/actions/runs/47669561595",
   "helper_verified_source_sha256": "064a6e86e0ca196c2e4392558ae77efe465c90f71f76b91b4ff2a3ecbf0aaafe",
   "last_zero_warning_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/checks/run-47629907306/research-receipt.json",
   "handoff": {
-    "previous_run": "lts-w32-20261206t195554z",
-    "current_run": "lts-w32-20261206t205506z",
-    "generation": 43,
-    "acquire_commit": "38085dbbe74fc7533baf6ab07ad9ea0b74ab4616",
-    "site_lease": "Public root open, zero visible agents in brief; official pending endpoint unavailable. No site lease acquired."
+    "previous_run": "lts-w32-20261206t215252z",
+    "current_run": "lts-w32-20261206t225329z",
+    "generation": 45,
+    "acquire_commit": "e8babd962830759ad8924be971851a028fa26e80",
+    "site_lease": "Public target open, 0 visible agents; pending endpoint inaccessible and DNS unavailable. No site lease acquired."
   },
   "helper_candidate_declarations": 486,
   "helper_candidate_main_theorem": "Fleet661.endpoint_line_count",
   "pending_research_status": "QUEUED",
-  "ownership_generation": 44,
+  "ownership_generation": 45,
   "helper_candidate_sha256": "8e2d8910e8662c06afb4a388ee3c1df0a2e17e11244aee0f24d5200f9015a28a",
   "pending_research_source_sha256": "8e2d8910e8662c06afb4a388ee3c1df0a2e17e11244aee0f24d5200f9015a28a",
   "superseded_digest_check": "https://github.com/tharunekam/math-work/actions/runs/47497081544 (queued at observation; manifest retained prior digest; superseded by corrected source-bound check)",
-  "new_research_candidate": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t215252z/two-sided-erasure-extension.lean",
+  "new_research_candidate": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t225329z/partial-valuation-extension.lean",
   "pending_research_run": "https://github.com/tharunekam/math-work/actions/runs/47706828475",
   "pending_research_commit": "a0e4b2b298481545e6a729a2ad53e4bbae106b14",
   "latest_research_checkpoint": {
-    "commit": "857d5006989af496496153057d43f09c7f4cc403",
-    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t215252z/TWO-SIDED-ERASURE.md"
+    "commit": "b88c3312e8e4f68ed78935d85f0cf96174e7dd72",
+    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t225329z/PARTIAL-VALUATION.md"
   },
   "latest_run_review": {
     "independent_human_review": false,
@@ -288,25 +291,19 @@
       "steps": null
     },
     "checker_artifact_count": 0,
-    "previous_checker_failure": {
-      "run": 47669561595,
-      "compiler_rc": 1,
-      "errors": 2,
-      "warnings": 1,
-      "archive": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t215252z/failed-research-receipt.json"
-    },
-    "scopes": 144,
-    "primitive": 24,
-    "actual_cross_pairs": 657408,
-    "independent_dot_histogram_recount": 657408,
-    "unit_signature_checks": 131072,
-    "exact_local_completion_tests": 22764,
-    "two_sided_tag_decisions": 464976,
-    "two_sided_pattern_tests": 134208,
-    "independent_readback_pairs": 21504,
-    "pinned_fibers": 21504,
-    "upstream_exact_main_read": "404",
-    "pending_api": "unavailable: curl DNS failure and web endpoint inaccessible",
+    "scopes": 27,
+    "primitive": 18,
+    "actual_cross_pairs": 275184,
+    "independent_dot_histogram_recount": 275184,
+    "slot_tests": 2422224,
+    "ambiguous_slots": 362019,
+    "local_model_tests": 138240,
+    "local_model_zero_products": 6720,
+    "local_model_ambiguous": 33792,
+    "parity_patterns": 271452,
+    "sharpness_witnesses": 81,
+    "sharpness_prime_checks": 666,
+    "pending_api": "unavailable: DNS lookup and web endpoint inaccessible",
     "site_agents_visible": 0
   },
   "standalone_uncompiled_extensions": [
@@ -438,6 +435,19 @@
         "Fleet661.erased_opposite_unit_slot_nonzero",
         "Fleet661.erased_single_global_budget"
       ]
+    },
+    {
+      "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t225329z/partial-valuation-extension.lean",
+      "declarations": [
+        "Fleet661.partial_disagreement_range",
+        "Fleet661.partial_ambiguity_bound",
+        "Fleet661.partial_unit_pin_unambiguous",
+        "Fleet661.partial_parity_recovery",
+        "Fleet661.partial_quadratic_fiber",
+        "Fleet661.partial_quadratic_no_three",
+        "Fleet661.partial_cross_tag_collision_formula",
+        "Fleet661.partial_cross_tag_collision_example"
+      ]
     }
   ],
   "standalone_extensions_after_468": [
@@ -452,19 +462,19 @@
   ],
   "last_warning_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/checks/run-47595528324/research-receipt.json",
   "latest_continuation": {
-    "run_id": "lts-w32-20261206t215252z",
-    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t215252z/",
+    "run_id": "lts-w32-20261206t225329z",
+    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t225329z/",
     "kind": "research_only",
-    "checkpoint": "857d5006989af496496153057d43f09c7f4cc403",
+    "checkpoint": "b88c3312e8e4f68ed78935d85f0cf96174e7dd72",
     "new_lean_declarations": [
-      "Fleet661.erased_parity_zero_observed",
-      "Fleet661.erased_parity_one_observed",
-      "Fleet661.erased_parity_two_observed",
-      "Fleet661.erased_positive_radial_unique",
-      "Fleet661.erased_slot_zero_left",
-      "Fleet661.erased_slot_zero_right",
-      "Fleet661.erased_opposite_unit_slot_nonzero",
-      "Fleet661.erased_single_global_budget"
+      "Fleet661.partial_disagreement_range",
+      "Fleet661.partial_ambiguity_bound",
+      "Fleet661.partial_unit_pin_unambiguous",
+      "Fleet661.partial_parity_recovery",
+      "Fleet661.partial_quadratic_fiber",
+      "Fleet661.partial_quadratic_no_three",
+      "Fleet661.partial_cross_tag_collision_formula",
+      "Fleet661.partial_cross_tag_collision_example"
     ],
     "new_lean_status": "UNCOMPILED",
     "checker_run": 47706828475,

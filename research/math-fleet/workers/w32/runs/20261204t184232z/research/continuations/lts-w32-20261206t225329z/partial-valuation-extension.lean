@@ -33,4 +33,14 @@ theorem partial_quadratic_no_three (P c d x y z : ℤ)
   have h₅ : P*(y-z) = 0 := by linear_combination hy - hz
   exact sub_eq_zero.mp ((mul_eq_zero.mp h₅).resolve_left hP)
 
+theorem partial_cross_tag_collision_formula (P a b c d : ℤ)
+    (h : P*(b*b-c*c) = 2*a*(P*b-d*c)) :
+    P*(a-b)*(a-b) = P*a*a+P*c*c-2*a*d*c := by
+  linear_combination h
+
+theorem partial_cross_tag_collision_example :
+    (61295-(-943 : ℤ))^2+(-37440-576)^2 = 5318784900 ∧
+    (61295-(-3055 : ℤ))^2+(-37440-(-71760))^2 = 5318784900 := by
+  norm_num
+
 end Fleet661
