@@ -1,0 +1,7 @@
+# All positive band permutations at order 64
+
+For D_ij=|i−j| on 64 sites and every permutation f of the positive distances, write A_ij=f(|i−j|) with f(0)=0, and q=Σ(f(d)−d)²/64². Then log(per A/per D)≥q/256. The identity has q=0. Every other permutation has q≥2/4096>.0004.
+
+The signed local method and the multiple-interface contraction estimate from the order-65 packet cover all displacements through q=.022. Its eight coupled shells have worst remaining slope .056442. The direct signed graph method uses the new tangent bounds for tr B^4 through tr B^14 from natural-schatten-tangents.md. Separate exact intervals for the natural traces, centered diagonal deviations, raw lag differences and gradients appear in the receipt. Its middle interval contains exactly 53 possible even energy numerators, 92,94,…,196. Each is checked against the actual normalized natural permanent at order 64, which is below 1.192754906197 after outward rounding to the next trillionth (the receipt uses the conservative ceiling 1.192755). The smallest adjusted lower is 1.1928424. At q≥.048 the even-order weighted projection gives at least 1.1932091 on the first interval, then the same capacity chain covers q≥.126.
+
+Run `node cutoff-64.js natural-profile/profile.json` from the W853 asymptotic source directory with the preceding order-65 and order-67 prerequisites. The unrestricted interval after this packet is 22–63.
