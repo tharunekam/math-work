@@ -49,7 +49,21 @@ function cubic() {
     return deg;
   });
   check(Math.max(...degrees)===3,'actual Boolean degree');
-  return {mainAntiperiodCounts:anti,degrees,...result};
+  let changedMultiplicityChecks=0,coveredChildFaces=0;
+  const shift=ymask,children=[0,1].map(c=>makeRows(N,(i,x)=>{
+    if(!(x&256)&&i>=X&&i<m)return parity(x&((1<<m)-1)&~(1<<i))^c;
+    return rows[i][x^(c?shift:0)];
+  }));
+  for(let i=0;i<N;i++)for(let x=0;x<2**N;x++)if(!(x&(1<<i))) {
+    check(children[0][i][x]+children[1][i][x]===rows[i][x]+rows[i][x^shift],'selector trade multiplicity');
+    changedMultiplicityChecks++;
+  }
+  for(const child of children) {
+    const measured=measure(child);check(measured.counts[0]===0&&measured.counts[4]===0,'covered child');
+    check(measured.weights.every((v,i)=>v===result.weights[i]),'selector trade directional counts');
+    coveredChildFaces+=measured.counts.reduce((a,b)=>a+b,0);
+  }
+  return {mainAntiperiodCounts:anti,degrees,...result,changedMultiplicityChecks,coveredChildFaces};
 }
 function exhaustiveLift(){
   let examined=0,faces=0,mainShifts=0;
@@ -88,4 +102,21 @@ function exhaustiveLift(){
   }
   return {sources:examined,geometricFaces:faces,nonzeroMainRowShiftTests:mainShifts};
 }
-console.log(JSON.stringify({cubic:cubic(),general:exhaustiveLift()},null,2));
+
+function cubicConditional(t) {
+  const word=1<<t,mask=word-1,counts=Array(word).fill(0);
+  for(let x=0;x<word;x++)for(let y=0;y<word;y++)for(let u=0;u<word;u++) {
+    counts[x]+=1-2*parity(x&y);
+    counts[x]+=1-2*(1^parity(y&u));
+  }
+  check(counts.reduce((a,b)=>a+b,0)===0,'cubic marked row is balanced');
+  for(let x=0;x<word;x++)check(counts[x]===(x===0?word*word:0)-word,'conditional sign');
+  for(let v=1;v<word;v++) {
+    const coefficient=counts.reduce((s,b,x)=>s+(1-2*parity(x&v))*b,0);
+    check(coefficient===word*word,'nonzero marginal spectrum');
+  }
+  return {blockLength:t,inputAssignments:2*word**3,requiredDivisor:word,
+    conditionalSignAtZero:counts[0],conditionalSignAway:counts[mask]};
+}
+
+console.log(JSON.stringify({cubic:cubic(),general:exhaustiveLift(),exactAveraging:[1,2,3,4,5,6].map(cubicConditional)},null,2));

@@ -43,3 +43,29 @@ For \(s\to\infty,\ s=o(n)\), these differ by \(o(1)\) from the input values unif
 A translation changing the selector would have to identify the special layer with a translated ordinary layer, up to complementation. The special row has a nonzero mixed gate coefficient because \(\chi_i\ne0\), while every ordinary layer ignores all gates. If the selector is unchanged then the main shift \(a\) would have to complement the original row and simultaneously satisfy \(M_i(a)=0\) on the special layer. The latter gives \(\chi_i(a)=0\), contradicting the former. Consequently no empty square meets any axis having an antiperiod. Every trade that replaces complemented rows by full transverse parity in two translated copies preserves every directional vacancy count. The same conclusion persists after any number of these trades: the main rows of each child are an overall translate of its parent's main rows, and all added rows are full transverse parity or its complement.
 
 This construction incurs \(O(\log n+s)\) extra dimensions. It does not make a statement about general isometries, copy-specific row assignments, unrestricted exchanges or the value of the Erdős extremal density.
+
+## An exact exchange after conditioning on the selector
+
+For the cubic example, translate the original by the sum of the \(Y\)-coordinate vectors. In its \(z=0\) layer the two parents have complementary \(Y\)-rows. Exchange just these \(Y\)-rows in that layer for complementary transverse parities on the main coordinates. Keep the entire \(z=1\) layers and all auxiliary-direction rows from their own parents. Every physical edge has the same two-parent multiplicity; both children retain their original directional counts. Faces involving an auxiliary direction have one occupied side parallel to it, independent of the edited rows, since each auxiliary row is a full transverse parity or the translate of one. Within \(z=0\), the \(Y\)-rows cover all mixed and \(Y\)-faces and the \(X\)-faces were already covered. Within \(z=1\) all main faces were covered. Both resulting graphs are square-free with exactly zero vacancies. This exchange distinguishes the absence of a global antiperiod from the presence of antiperiods on actual selector layers.
+
+More generally, in the deterministic lift above, take any collection of main-coordinate isometries of the original source and extend them while fixing the added coordinates. On each ordinary selector layer any physical-multiplicity-preserving trade among the original copies lifts verbatim, separately at every assignment to the gates. Keep the covered special layers and all auxiliary rows. A main-coordinate isometry takes each auxiliary transverse parity to a transverse parity or its complement, so it keeps all mixed faces protected. Children preserve all physical multiplicities. If the original trade preserved each child's total size, the extended trade does too. A completely covered output from every child of that original trade gives completely covered children in the lift.
+
+## Exponential cost of exact translation averaging for one balanced cubic row
+
+Uniformizing every edge multiplicity to one half in a multiset of translated originals is a stronger requirement than producing covered children. In degree three its cost for translations alone can already be exponential, even though the source graph itself is covered.
+
+Take a marked direction \(i\), three \(t\)-bit blocks \(X,Y,U\) and one further bit \(Z\). On row \(i\) take the cubic
+\[
+ f=(1+Z)\,X\cdot Y+Z(1+Y\cdot U)
+\]
+over \(\mathbb F_2\). Assign every other direction full transverse parity. This square-free graph on \(3t+2\) coordinates is covered and all its rows are balanced. For the sign \(s=(-1)^f\),
+\[
+ \mathbb E[s\mid X=x]=\tfrac12\big(\mathbf1_{x=0}-2^{-t}\big).
+\]
+The two terms follow by averaging the character of \(Y\) in the ordinary and the \(Z=1\) layers. Thus for every multiset of \(q\) translations \(a_1,\ldots,a_q\), an edgewise half-occupancy identity on this marked row would imply
+\[
+ 0=\sum_{j=1}^q\mathbb E[s(\cdot+a_j)\mid X=x]
+   =\tfrac12\big(\#\{j:(a_j)_X=x\}-q2^{-t}\big)
+ \quad\text{for every }x.
+\]
+In particular \(2^t\) divides \(q\). The divisibility concerns exact translation averaging into half-occupied physical edges. The covered-child construction in the quadratic theorem only needs this averaging on chosen directions, and coordinate permutations are outside this lower bound.
