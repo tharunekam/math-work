@@ -1894,7 +1894,7 @@ theorem sign_eq {x y r A mask : ℕ} {z : ℤ} {PL : List ℕ} (hPL : PrimeList 
     ext j
     by_cases hb : j ∈ Ico (y / r + 1) (y + 1)
     · obtain ⟨hlo, hhi⟩ := mem_Ico.mp hb
-      have h1 : 1 ≤ j := by omega
+      have h1 : 1 ≤ j := (Nat.succ_le_succ (Nat.zero_le (y / r))).trans hlo
       have h2 : j ≤ y := by omega
       simp only [bits, entries, mem_filter, hb, true_and, Nat.testBit_and, Bool.and_eq_true,
         hsign j h2, rough_iff (r := r) hPL h1 h2, h1, true_and]
@@ -1941,66 +1941,246 @@ abbrev At (A : ℕ) (v : ℤ) : Prop := W844MiddleSlice4_3.H2MiddleChain.state 3
 
 theorem initialState : At 26214400 0 := by simp [At]
 
+private theorem delta27262976 : W844MiddleSlice4_3.W844Large4.runL 131072 8 26214400 = (-10560245609 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m27262976 : At 27262976 (-10560245609) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 131072 8 (-10560245609) initialState (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 26214400) 131072 8 (-10560245609) initialState
+    (he := delta27262976) (hadd := by omega)
+private theorem delta28311552 : W844MiddleSlice4_3.W844Large4.runL 131072 8 27262976 = (-10183252582 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m28311552 : At 28311552 (-20743498191) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 131072 8 (-10183252582) m27262976 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 27262976) 131072 8 (-10183252582) m27262976
+    (he := delta28311552) (hadd := by omega)
+private theorem delta29360128 : W844MiddleSlice4_3.W844Large4.runL 131072 8 28311552 = (-9830733087 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m29360128 : At 29360128 (-30574231278) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 131072 8 (-9830733087) m28311552 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 28311552) 131072 8 (-9830733087) m28311552
+    (he := delta29360128) (hadd := by omega)
+private theorem delta30408704 : W844MiddleSlice4_3.W844Large4.runL 131072 8 29360128 = (-9500411805 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m30408704 : At 30408704 (-40074643083) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 131072 8 (-9500411805) m29360128 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 29360128) 131072 8 (-9500411805) m29360128
+    (he := delta30408704) (hadd := by omega)
+private theorem delta31457280 : W844MiddleSlice4_3.W844Large4.runL 131072 8 30408704 = (-9186171469 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m31457280 : At 31457280 (-49260814552) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 131072 8 (-9186171469) m30408704 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 30408704) 131072 8 (-9186171469) m30408704
+    (he := delta31457280) (hadd := by omega)
+private theorem delta32505856 : W844MiddleSlice4_3.W844Large4.runL 131072 8 31457280 = (-8898405087 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m32505856 : At 32505856 (-58159219639) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 131072 8 (-8898405087) m31457280 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 31457280) 131072 8 (-8898405087) m31457280
+    (he := delta32505856) (hadd := by omega)
+private theorem delta33554432 : W844MiddleSlice4_3.W844Large4.runL 131072 8 32505856 = (-8624357882 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m33554432 : At 33554432 (-66783577521) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 131072 8 (-8624357882) m32505856 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 32505856) 131072 8 (-8624357882) m32505856
+    (he := delta33554432) (hadd := by omega)
+private theorem delta41943040 : W844MiddleSlice4_3.W844Large4.runL 262144 32 33554432 = (-60702816131 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m41943040 : At 41943040 (-127486393652) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-60702816131) m33554432 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 33554432) 262144 32 (-60702816131) m33554432
+    (he := delta41943040) (hadd := by omega)
+private theorem delta50331648 : W844MiddleSlice4_3.W844Large4.runL 262144 32 41943040 = (-49554791380 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m50331648 : At 50331648 (-177041185032) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-49554791380) m41943040 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 41943040) 262144 32 (-49554791380) m41943040
+    (he := delta50331648) (hadd := by omega)
+private theorem delta58720256 : W844MiddleSlice4_3.W844Large4.runL 262144 32 50331648 = (-41719134777 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m58720256 : At 58720256 (-218760319809) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-41719134777) m50331648 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 50331648) 262144 32 (-41719134777) m50331648
+    (he := delta58720256) (hadd := by omega)
+private theorem delta67108864 : W844MiddleSlice4_3.W844Large4.runL 262144 32 58720256 = (-35856862705 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m67108864 : At 67108864 (-254617182514) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-35856862705) m58720256 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 58720256) 262144 32 (-35856862705) m58720256
+    (he := delta67108864) (hadd := by omega)
+private theorem delta75497472 : W844MiddleSlice4_3.W844Large4.runL 262144 32 67108864 = (-31308930296 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m75497472 : At 75497472 (-285926112810) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-31308930296) m67108864 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 67108864) 262144 32 (-31308930296) m67108864
+    (he := delta75497472) (hadd := by omega)
+private theorem delta83886080 : W844MiddleSlice4_3.W844Large4.runL 262144 32 75497472 = (-27691539419 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m83886080 : At 83886080 (-313617652229) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-27691539419) m75497472 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 75497472) 262144 32 (-27691539419) m75497472
+    (he := delta83886080) (hadd := by omega)
+private theorem delta92274688 : W844MiddleSlice4_3.W844Large4.runL 262144 32 83886080 = (-24746735807 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m92274688 : At 92274688 (-338364388036) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-24746735807) m83886080 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 83886080) 262144 32 (-24746735807) m83886080
+    (he := delta92274688) (hadd := by omega)
+private theorem delta100663296 : W844MiddleSlice4_3.W844Large4.runL 262144 32 92274688 = (-22219083175 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m100663296 : At 100663296 (-360583471211) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-22219083175) m92274688 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 92274688) 262144 32 (-22219083175) m92274688
+    (he := delta100663296) (hadd := by omega)
+private theorem delta109051904 : W844MiddleSlice4_3.W844Large4.runL 262144 32 100663296 = (-20108453310 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m109051904 : At 109051904 (-380691924521) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-20108453310) m100663296 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 100663296) 262144 32 (-20108453310) m100663296
+    (he := delta109051904) (hadd := by omega)
+private theorem delta117440512 : W844MiddleSlice4_3.W844Large4.runL 262144 32 109051904 = (-18330376050 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m117440512 : At 117440512 (-399022300571) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-18330376050) m109051904 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 109051904) 262144 32 (-18330376050) m109051904
+    (he := delta117440512) (hadd := by omega)
+private theorem delta125829120 : W844MiddleSlice4_3.W844Large4.runL 262144 32 117440512 = (-16763060667 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m125829120 : At 125829120 (-415785361238) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-16763060667) m117440512 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 117440512) 262144 32 (-16763060667) m117440512
+    (he := delta125829120) (hadd := by omega)
+private theorem delta134217728 : W844MiddleSlice4_3.W844Large4.runL 262144 32 125829120 = (-15400703430 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m134217728 : At 134217728 (-431186064668) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-15400703430) m125829120 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 125829120) 262144 32 (-15400703430) m125829120
+    (he := delta134217728) (hadd := by omega)
+private theorem delta142606336 : W844MiddleSlice4_3.W844Large4.runL 262144 32 134217728 = (-14167479288 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m142606336 : At 142606336 (-445353543956) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-14167479288) m134217728 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 134217728) 262144 32 (-14167479288) m134217728
+    (he := delta142606336) (hadd := by omega)
+private theorem delta150994944 : W844MiddleSlice4_3.W844Large4.runL 262144 32 142606336 = (-13061108519 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m150994944 : At 150994944 (-458414652475) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-13061108519) m142606336 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 142606336) 262144 32 (-13061108519) m142606336
+    (he := delta150994944) (hadd := by omega)
+private theorem delta159383552 : W844MiddleSlice4_3.W844Large4.runL 262144 32 150994944 = (-12088967815 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m159383552 : At 159383552 (-470503620290) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-12088967815) m150994944 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 150994944) 262144 32 (-12088967815) m150994944
+    (he := delta159383552) (hadd := by omega)
+private theorem delta167772160 : W844MiddleSlice4_3.W844Large4.runL 262144 32 159383552 = (-11210550450 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m167772160 : At 167772160 (-481714170740) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-11210550450) m159383552 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 159383552) 262144 32 (-11210550450) m159383552
+    (he := delta167772160) (hadd := by omega)
+private theorem delta176160768 : W844MiddleSlice4_3.W844Large4.runL 262144 32 167772160 = (-10443383548 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m176160768 : At 176160768 (-492157554288) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-10443383548) m167772160 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 167772160) 262144 32 (-10443383548) m167772160
+    (he := delta176160768) (hadd := by omega)
+private theorem delta184549376 : W844MiddleSlice4_3.W844Large4.runL 262144 32 176160768 = (-9681142140 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m184549376 : At 184549376 (-501838696428) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-9681142140) m176160768 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 176160768) 262144 32 (-9681142140) m176160768
+    (he := delta184549376) (hadd := by omega)
+private theorem delta192937984 : W844MiddleSlice4_3.W844Large4.runL 262144 32 184549376 = (-9026997219 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m192937984 : At 192937984 (-510865693647) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-9026997219) m184549376 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 184549376) 262144 32 (-9026997219) m184549376
+    (he := delta192937984) (hadd := by omega)
+private theorem delta201326592 : W844MiddleSlice4_3.W844Large4.runL 262144 32 192937984 = (-8414746252 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m201326592 : At 201326592 (-519280439899) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-8414746252) m192937984 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 192937984) 262144 32 (-8414746252) m192937984
+    (he := delta201326592) (hadd := by omega)
+private theorem delta209715200 : W844MiddleSlice4_3.W844Large4.runL 262144 32 201326592 = (-7861021352 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m209715200 : At 209715200 (-527141461251) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-7861021352) m201326592 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 201326592) 262144 32 (-7861021352) m201326592
+    (he := delta209715200) (hadd := by omega)
+private theorem delta218103808 : W844MiddleSlice4_3.W844Large4.runL 262144 32 209715200 = (-7373930605 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m218103808 : At 218103808 (-534515391856) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-7373930605) m209715200 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 209715200) 262144 32 (-7373930605) m209715200
+    (he := delta218103808) (hadd := by omega)
+private theorem delta226492416 : W844MiddleSlice4_3.W844Large4.runL 262144 32 218103808 = (-6870900715 : ℤ) := by
+  set_option maxRecDepth 200000 in
+    set_option maxHeartbeats 4000000 in
+      decide +kernel
+
 theorem m226492416 : At 226492416 (-541386292571) :=
-  W844MiddleSlice4_3.W844Large4.midAdvance 262144 32 (-6870900715) m218103808 (hadd := by omega)
+  W844MiddleSlice4_3.W844Large4.midAdvance (A := 218103808) 262144 32 (-6870900715) m218103808
+    (he := delta226492416) (hadd := by omega)
 
 end W844Interval4_3
 
