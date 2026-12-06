@@ -11,10 +11,10 @@ permissions:
   pull-requests: read
 concurrency:
   group: w390-cash-root-immutable-pr-heads
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   inspect:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 115
     env:
       OLD: 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/verification'
