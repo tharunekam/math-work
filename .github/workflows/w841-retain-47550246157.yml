@@ -1,67 +1,96 @@
-name: Retain original accepted W841 stock artifact
+name: Retain original accepted W841 stock artifact on Windows
 on:
   push:
     branches: [research/math-fleet/w841]
     paths: ['.github/workflows/w841-retain-47550246157.yml']
 permissions:
   actions: read
-  contents: write
+  contents: read
 jobs:
   retain:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    runs-on: windows-2022
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: pwsh
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Read the immutable recovery source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: research/math-fleet/w841
-          sparse-checkout: research/math-fleet/workers/w841
-      - name: Copy and verify original archive and exact receipt
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w841/verification/original-windows-47550246157/
+            /.github/workflows/w841-retain-47550246157.yml
+      - name: Materialize exact Git object bytes and bind the recovery inputs
+        run: |
+          @'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          output = Path(os.environ["RUNNER_TEMP"]) / "w841-original-47550246157"
+          output.mkdir(parents=True, exist_ok=True)
+          paths = {
+              "research/math-fleet/workers/w841/verification/original-windows-47550246157/audit.py": "0b844823b2533ed220556335d971b98d960e57e9",
+              "research/math-fleet/workers/w841/verification/original-windows-47550246157/pins.json": "1bde058be79a07926410984a687fe012725a2527",
+              "research/math-fleet/workers/w841/verification/original-windows-47550246157/extra/copy.py": "44c364e80023a3d4339a7a53c61e4e62631731c0",
+              "research/math-fleet/workers/w841/verification/original-windows-47550246157/extra/inputs.json": "9d4c41940b1bc4c757a9ab18b541dc539e3dd8ce",
+              ".github/workflows/w841-retain-47550246157.yml": None,
+          }
+          rows = []
+          for path, expected in paths.items():
+              raw = subprocess.check_output(["git", "show", os.environ["GITHUB_SHA"] + ":" + path])
+              oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              if expected is not None:
+                  assert oid == expected
+              Path(path).write_bytes(raw)
+              retained = output / "recovery-source" / path
+              retained.parent.mkdir(parents=True, exist_ok=True)
+              retained.write_bytes(raw)
+              rows.append({"path": path, "git_blob": oid, "bytes": len(raw),
+                           "sha256": hashlib.sha256(raw).hexdigest()})
+          binding = {
+              "source_commit": os.environ["GITHUB_SHA"],
+              "runner": "windows-2022",
+              "native_proof_invocations": 0,
+              "reason": "The Ubuntu 24 and Ubuntu 26 original-archive recovery attempts remained queued. A prior Windows 2022 read-only job received a runner within 92 seconds.",
+              "preserved_attempts": [47572159540, 47585214336],
+              "files": rows,
+          }
+          (output / "recovery-inputs.json").write_text(json.dumps(binding, indent=2) + "\n", encoding="utf-8")
+          '@ | python -X utf8 -
+      - name: Audit and print the original ZIP, raw verdict and exact-source bindings
         env:
           GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 -I research/math-fleet/workers/w841/verification/original-windows-47550246157/audit.py "$env:RUNNER_TEMP/w841-original-47550246157" research/math-fleet/workers/w841/verification/original-windows-47550246157/pins.json
+      - name: Retain four additional pinned original archives
+        if: always()
+        continue-on-error: true
+        run: python -X utf8 -I research/math-fleet/workers/w841/verification/original-windows-47550246157/extra/copy.py research/math-fleet/workers/w841/verification/original-windows-47550246157/extra/inputs.json "$env:RUNNER_TEMP/w841-original-47550246157/extra-originals"
+      - name: Bind all retained bytes to this recovery run
+        if: always()
         run: |
-          set -euo pipefail
-          work=research/math-fleet/workers/w841/verification/stock-47550246157
-          mkdir -p "$work"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47550246157" > "$RUNNER_TEMP/run.json"
-          jq -e '.head_sha=="d8a04d6bfa89e2217c116155e538f762bcc389a8" and .conclusion=="success" and .run_attempt==1' "$RUNNER_TEMP/run.json"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47550246157/artifacts" > "$RUNNER_TEMP/artifacts.json"
-          jq -e '.artifacts[] | select(.id==15954253541 and .size_in_bytes==28645 and .digest=="sha256:55e59c9e0b10344ac5993aaa5b618c97d5e849ddf37e4a9bc0fff0f9666f333c")' "$RUNNER_TEMP/artifacts.json" > "$work/artifact.json"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15954253541/zip" > "$work/original.zip"
-          printf '%s  %s\n' 55e59c9e0b10344ac5993aaa5b618c97d5e849ddf37e4a9bc0fff0f9666f333c "$work/original.zip" | sha256sum -c -
-          python3 - "$work" <<'PY'
-          import hashlib, json, sys, zipfile
+          @'
+          import hashlib
+          import os
           from pathlib import Path
-
-          folder = Path(sys.argv[1])
-          target = "opg-exact-colorings-of-graphs.R2.H1.R1.H1"
-          official_path = "proofs/" + target + ".lean"
-          actual = (folder.parent.parent / official_path).read_bytes()
-          assert hashlib.sha256(actual).hexdigest() == "715ece0144aeab7bda0f5b57dad59ce1b80809d5f48e5070b035731f66c6c977"
-          with zipfile.ZipFile(folder / "original.zip") as archive:
-              entries = {i.filename.removeprefix("./"): i for i in archive.infolist() if not i.is_dir()}
-              def read(name):
-                  return archive.read(entries[name])
-              assert read("sources/Solution.lean") == actual
-              assert read("checker.exit").strip() == b"0"
-              verdict = json.loads(read("verdict.json"))
-              assert verdict["verdict"] == "accepted" and verdict["ok"] and verdict["errors"] == []
-              assert verdict["file"] == official_path
-              assert verdict["target"] == "OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1.H1"
-              assert verdict["theorem"] == "OMA.solution"
-              checks = {p.removeprefix("./"): h for h, p in
-                        (line.split(maxsplit=1) for line in read("SHA256SUMS").decode().splitlines())}
-              for name in ("verdict.json", "lint.json", "checker.exit", "checker.log", "sources/Solution.lean"):
-                  assert hashlib.sha256(read(name)).hexdigest() == checks[name], name
-              for name in ("verdict.json", "lint.json", "checker.exit", "checker.log",
-                           "SHA256SUMS", "run-url.txt", "lean-version.txt"):
-                  (folder / name).write_bytes(read(name))
-              print(read("verdict.json").decode())
-              print("checker.log bytes", len(read("checker.log")))
-          PY
-          git add -- "$work"
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Erickson boundary: retain the original accepted stock verdict, logs and verified ZIP'
-          git push origin HEAD:refs/heads/research/math-fleet/w841
+          output = Path(os.environ["RUNNER_TEMP"]) / "w841-original-47550246157"
+          output.mkdir(parents=True, exist_ok=True)
+          url = os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"] + "/attempts/" + os.environ["GITHUB_RUN_ATTEMPT"]
+          (output / "recovery-run-url.txt").write_bytes((url + "\n").encode())
+          paths = sorted(path for path in output.rglob("*") if path.is_file() and path != output / "SHA256SUMS")
+          manifest = "".join(hashlib.sha256(path.read_bytes()).hexdigest() + "  " + path.relative_to(output).as_posix() + "\n" for path in paths)
+          (output / "SHA256SUMS").write_bytes(manifest.encode())
+          '@ | python -X utf8 -
+      - name: Retain the original accepted evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w841-original-windows-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w841-original-47550246157/
+          retention-days: 30
+          if-no-files-found: error
