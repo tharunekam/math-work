@@ -17,7 +17,7 @@ function recover(width,height,sched){const col=new Uint16Array(width),out=[],dea
   if (stripe) { if (h % 2) fixedY -= charge; else fixedX ^= b; }
   if(cut)return false;}}
  return false;}
- function event(y,rem){if(++visits>cap){cut=true;return false;}if(trace.length>maxLevel)maxLevel=trace.length;if(stripe && !stripe(rem,fixedX,fixedY)){stripeRejected++;return false;}let yy=y+1;while(yy<height&&!end[yy])yy++;if(yy===height){if(rem||end[height]!==width)return false;complete++;const [w,n]=recover(width,height,trace);geoNodes+=n;if(w){solution=w;return true;}return false;}
+ function event(y,rem){if(++visits>cap){cut=true;return false;}if(trace.length>maxLevel)maxLevel=trace.length;if(stripe && !stripe(rem,fixedX,fixedY,y,trace)){stripeRejected++;return false;}let yy=y+1;while(yy<height&&!end[yy])yy++;if(yy===height){if(rem||end[height]!==width)return false;complete++;const [w,n]=recover(width,height,trace);geoNodes+=n;if(w){solution=w;return true;}return false;}
  if(!rem)return false;const k=ks[31-Math.clz32(rem&-rem)];if(k>height-yy){pruned++;return false;}
  let sum=0;for(let i=yy;i<height;i++){sum+=end[i];if(end[i]&&!can(rem,sum)){pruned++;return false;}}
  return fill(yy,end[yy],rem,0);}
