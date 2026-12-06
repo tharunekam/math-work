@@ -1,0 +1,25 @@
+name: Verify three complete rational isogeny classes
+on:
+  push:
+    branches: [verify/w122-known-five-class-replay-20261206]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399/common-pell-triples
+      - name: Verify all curve and real-logarithm certificates
+        working-directory: research/math-fleet/workers/w122/mo-511399/common-pell-triples
+        run: |
+          set -euo pipefail
+          node five-mark-1-2-53/verify-logarithms-53-104.mjs
+          node five-mark-1-2-53/verify-class.mjs
+          node five-mark-1-24-97/verify-logarithms-2231-2304.mjs
+          node two-more-five-mark-classes/verify-logarithms-14904-15125.mjs
+          node two-more-five-mark-classes/verify-classes.mjs
