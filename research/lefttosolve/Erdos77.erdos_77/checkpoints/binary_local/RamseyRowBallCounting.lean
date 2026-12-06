@@ -4,7 +4,9 @@ import Mathlib.Data.Fintype.BigOperators
 
 namespace Erdos77RowBalls
 
-noncomputable def bit (p : Prop) : ℕ:=by classical;exact if p then 1 else 0
+noncomputable def bit (p : Prop) : ℕ:=by
+  classical
+  exact if p then 1 else 0
 
 def total {U V : Type*} [Fintype U] [Fintype V] (c : U→V→ℕ) : ℕ:=∑x,∑y,c x y
 
@@ -68,7 +70,9 @@ theorem disagreement_budget {U V : Type*} [Fintype U] [Fintype V]
   have z:=cross_balance rb br cross
   have cap : total rr+total rb+(total br+total bb)≤(Fintype.card U+Fintype.card V)*D:=by
     calc
-      _ = total c:=by simp only [total,rr,rb,br,bb,Fintype.sum_sum_type,Finset.sum_add_distrib]
+      _ = total c:=by
+        simp only [total,rr,rb,br,bb,Fintype.sum_sum_type,Finset.sum_add_distrib]
+        ac_rfl
       _ ≤ ∑_i : U⊕V,D:=Finset.sum_le_sum (fun i _=>radius i)
       _ = _:=by simp
   dsimp only
