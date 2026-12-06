@@ -1,4 +1,5 @@
 import {readFileSync} from "node:fs";
+import {pathToFileURL} from "node:url";
 import {edgeSystem,allLifts} from "../../signed_squared_square_lifts.mjs";
 
 function decode(row) {
@@ -72,15 +73,19 @@ function scan(row, limit, excess, mode) {
   return {id:row.id,corners,systems};
 }
 
-const [mode="parity", first="24", last="27", height="0", cap="256", start="0", end="1000000"] = process.argv.slice(2);
-const args = [first,last,height,cap,start,end].map(Number);
-if (!["parity","lifts"].includes(mode) || args.some(v => !Number.isSafeInteger(v) || v<0) ||
-    ![0,1,2].includes(args[2]) || args[3]<1 || args[0]>args[1] || args[4]>args[5]) {
-  throw Error("Usage: node scan_isomers.mjs [parity|lifts] [firstOrder] [lastOrder] [excess] [labelLimit] [startRow] [endRowExclusive]");
-}
-const data = JSON.parse(readFileSync(new URL("./published-isomers-24-27.json",import.meta.url),"utf8"));
-for (let order=args[0];order<=args[1];++order) {
-  const group=data.orders[order];
-  if (!group || group.expected !== group.records.length) throw Error("Missing order: "+order);
-  for (const row of group.records.slice(args[4],args[5])) console.log(JSON.stringify(scan(row,args[3],args[2],mode)));
+export {decode, fourCorners, parityCircuit, scan};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [mode="parity", first="24", last="27", height="0", cap="256", start="0", end="1000000"] = process.argv.slice(2);
+  const args = [first,last,height,cap,start,end].map(Number);
+  if (!["parity","lifts"].includes(mode) || args.some(v => !Number.isSafeInteger(v) || v<0) ||
+      ![0,1,2].includes(args[2]) || args[3]<1 || args[0]>args[1] || args[4]>args[5]) {
+    throw Error("Usage: node scan_isomers.mjs [parity|lifts] [firstOrder] [lastOrder] [excess] [labelLimit] [startRow] [endRowExclusive]");
+  }
+  const data = JSON.parse(readFileSync(new URL("./published-isomers-24-27.json",import.meta.url),"utf8"));
+  for (let order=args[0];order<=args[1];++order) {
+    const group=data.orders[order];
+    if (!group || group.expected !== group.records.length) throw Error("Missing order: "+order);
+    for (const row of group.records.slice(args[4],args[5])) console.log(JSON.stringify(scan(row,args[3],args[2],mode)));
+  }
 }
