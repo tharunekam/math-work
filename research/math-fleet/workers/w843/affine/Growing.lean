@@ -7,11 +7,11 @@ namespace Fleet687.AffineGrowing
 
 open Nat Finset Filter Real Fleet687.AffineCenter Fleet687.AffineBudget Fleet687.AffineAsymptotic
 
-private theorem eventual_log_square : ∀ᶠ x : ℝ in atTop, 8*(log x)^2 ≤ x := by
-  have small := (Real.isLittleO_log_rpow_rpow_atTop 2 (by norm_num : (0:ℝ) < 1)).bound
+private theorem eventual_log_square : ∀ᶠ x : ℝ in atTop, 8*(Real.log x)^2 ≤ x := by
+  have small := (isLittleO_log_rpow_rpow_atTop 2 (by norm_num : (0:ℝ) < 1)).bound
     (by norm_num : (0:ℝ) < 1/8)
   filter_upwards [small, eventually_ge_atTop (0:ℝ)] with x gain hx
-  change ‖log x ^ (2:ℝ)‖ ≤ (1/8:ℝ)*‖x ^ (1:ℝ)‖ at gain
+  change ‖Real.log x ^ (2:ℝ)‖ ≤ (1/8:ℝ)*‖x ^ (1:ℝ)‖ at gain
   rw [Real.rpow_two, Real.rpow_one, Real.norm_of_nonneg (sq_nonneg _),
     Real.norm_of_nonneg hx] at gain
   linarith

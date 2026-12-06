@@ -20,12 +20,12 @@ theorem pi_log_lower {n : ℕ} (hn : 64≤n) : (n:ℝ)≤4*(n.primeCounting:ℝ)
   nlinarith [mul_le_mul_of_nonneg_left l2 (Nat.cast_nonneg n)]
 
 theorem threshold_budget {k x T : ℕ} (x64 : 64 ≤ x) (hT : 0 < T)
-    (many : 2*k ≤ x.primeCounting) (cover : 8*(k:ℝ)*log x ≤ T) :
+    (many : 2*k ≤ x.primeCounting) (cover : 8*(k:ℝ)*Real.log x ≤ T) :
     k*(x/T+1) ≤ x.primeCounting := by
   have raw : (2:ℝ)*k*x ≤ (T:ℝ)*x.primeCounting := calc
-    _ ≤ (2:ℝ)*k*(4*(x.primeCounting:ℝ)*log x) :=
+    _ ≤ (2:ℝ)*k*(4*(x.primeCounting:ℝ)*Real.log x) :=
          mul_le_mul_of_nonneg_left (pi_log_lower x64) (by positivity)
-    _ = (8*(k:ℝ)*log x)*x.primeCounting := by ring
+    _ = (8*(k:ℝ)*Real.log x)*x.primeCounting := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right cover (by positivity)
   have step : 2*k*x ≤ T*x.primeCounting := by exact_mod_cast raw
   have mul : T*(2*(k*(x/T))) ≤ T*x.primeCounting := calc
@@ -45,7 +45,7 @@ theorem near_linear_bounded_exceptions (M k : ℕ) (hM : 1 ≤ M) (ε : ℝ) (h�
   let C : ℝ := 8*(k:ℝ)+W+2
   have cpos : 0 < C := by dsimp [C]; positivity
   have Kpos : 0 < (W:ℝ)*C^k := mul_pos (by exact_mod_cast hW) (pow_pos cpos k)
-  have small := (Real.isLittleO_log_rpow_rpow_atTop (k:ℝ) hε).bound (one_div_pos.mpr Kpos)
+  have small := (isLittleO_log_rpow_rpow_atTop (k:ℝ) hε).bound (one_div_pos.mpr Kpos)
   have cofinal : Tendsto (fun n : ℕ => (n:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
   filter_upwards [eventually_ge_atTop (max 64 (M*W)),
     Nat.tendsto_primeCounting.eventually_ge_atTop (2*k),
@@ -67,7 +67,7 @@ theorem near_linear_bounded_exceptions (M k : ℕ) (hM : 1 ≤ M) (ε : ℝ) (h�
   let T := ⌈8*(k:ℝ)*log (x:ℝ)⌉₊ + W + 1
   have WT : W ≤ T := by dsimp [T]; omega
   have hT : 0 < T := hW.trans_le WT
-  have cover : 8*(k:ℝ)*log x ≤ (T:ℝ) := by
+  have cover : 8*(k:ℝ)*Real.log x ≤ (T:ℝ) := by
     apply (Nat.le_ceil _).trans
     exact_mod_cast (show ⌈8*(k:ℝ)*log (x:ℝ)⌉₊ ≤ T by dsimp [T]; omega)
   have Tbound : (T:ℝ) ≤ C*log (x:ℝ) := by

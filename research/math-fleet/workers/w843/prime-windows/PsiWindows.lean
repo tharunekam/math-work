@@ -13,7 +13,7 @@ def SchoenfeldBound : Prop :=
 
 theorem eventual_error_of_schoenfeld (bound : SchoenfeldBound) :
     ∀ᶠ x : ℝ in atTop, |Chebyshev.psi x - x| ≤ x ^ (9 / 16 : ℝ) := by
-  have small := (Real.isLittleO_log_rpow_rpow_atTop 2 (by norm_num : (0 : ℝ) < 1 / 16)).bound
+  have small := (isLittleO_log_rpow_rpow_atTop 2 (by norm_num : (0 : ℝ) < 1 / 16)).bound
     (by norm_num : (0 : ℝ) < 1)
   filter_upwards [eventually_ge_atTop (73.2 : ℝ), small] with x hx gain
   have xpos : 0 < x := by linarith
