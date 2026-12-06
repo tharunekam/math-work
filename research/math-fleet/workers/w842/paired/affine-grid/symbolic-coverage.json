@@ -111,14 +111,19 @@
       "verifier": "../large-target-sieve/affine-strip/screen-bands.mjs",
       "finitePairs": 122271573,
       "sourceCommit": "0e20745725cd570eabc80020b622357d8ca85d2a"
+    },
+    {
+      "condition": "m >= 8378372 and c >= 800*m",
+      "source": "direction-cycle/occupancy-800.md",
+      "verifier": "direction-cycle/occupancy-800.mjs"
     }
   ],
   "largeTargets": {
-    "minimum": 32188945707,
+    "minimum": 6310712125,
     "condition": "every integer c > m",
     "nearBand": "m < c <= 1500*m",
     "farBand": "c >= 1500*m",
-    "source": "../large-target-sieve/reduced-band.md",
+    "source": "../large-target-sieve/occupancy-field-bound.md",
     "quantitativeFarProof": "direction-cycle/quantitative-1500.md",
     "priorWork": [
       "Stacey–Weidl (1999)",
@@ -127,6 +132,8 @@
     "nativeLean": "pending",
     "largeBandSource": "../large-target-sieve/README.md",
     "directionConstruction": "../large-target-sieve/field-directions.md",
-    "restrictedFarRatio": 1300
+    "restrictedFarRatio": 800,
+    "restrictedFarMinimum": 8378372,
+    "occupancySource": "direction-cycle/occupancy-800.md"
   }
 }
