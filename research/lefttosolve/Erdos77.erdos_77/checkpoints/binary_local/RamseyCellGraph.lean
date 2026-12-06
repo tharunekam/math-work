@@ -96,7 +96,7 @@ theorem disjoint_from_fibers {V : Type*} [DecidableEq V] (G : SimpleGraph V) (s 
       Pairwise (fun i j=>Disjoint (F i) (F j)) :=by
   classical
   induction m with
-  | zero => exact ⟨Fin.elim0,Fin.elim0,fun i=>Fin.elim0 i⟩
+  | zero => exact ⟨Fin.elim0,(fun i => Fin.elim0 i),fun i=>Fin.elim0 i⟩
   | succ m ih =>
     have base : SimpleGraph.classicalRamsey s k≤(U 0).card:=by have z:=room 0;omega
     obtain ⟨E,sub,good⟩|⟨E,_,bad⟩:=Erdos77Bounds.clique_or_compl_of_classicalRamsey_le_card G s k (U 0) base
@@ -108,7 +108,7 @@ theorem disjoint_from_fibers {V : Type*} [DecidableEq V] (G : SimpleGraph V) (s 
         rw [good.card_eq] at free
         have mpos:=i.isLt
         have decomp : m*s=(m-1)*s+s:=by
-          rw [←Nat.succ_mul,show (m-1)+1=m by omega]
+          rw [←Nat.succ_mul,show (m-1).succ=m by omega]
         change SimpleGraph.classicalRamsey s k+(m-1)*s≤(U i.succ \ E).card
         simp only [Nat.add_sub_cancel] at r
         omega)
