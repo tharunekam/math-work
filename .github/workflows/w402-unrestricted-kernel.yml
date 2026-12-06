@@ -1,0 +1,180 @@
+name: Prove the unrestricted 121,348-row bounded graph classification
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-unrestricted-kernel.yml'
+      - 'research/math-fleet/workers/w402/unrestricted/**'
+      - 'research/math-fleet/workers/w402/search/unrestricted_kernel.py'
+      - 'research/math-fleet/workers/w402/checker/unrestricted-kernel.json'
+permissions:
+  contents: read
+  actions: read
+env:
+  ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Read immutable worker sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - name: Read the upstream Mathlib revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the original pinned Linux compiler
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Read the immutable upstream statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: e98e2cebef237e8c15e25dcb7941d65ce0a4a9ac
+          path: canonical
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean
+          persist-credentials: false
+      - name: Retire the superseded object-free distance jobs if every lane is still queued
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 evidence/research/math-fleet/workers/w402/search/retire_unstarted_pages.py
+      - name: Preserve earlier accepted kernel archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -c "import sys; from pathlib import Path; sys.path.insert(0,'evidence/research/math-fleet/workers/w402/search'); import archive_checked_results as c; c.ARCHIVES=((15963683754,'4ed875023d07ee26bf73db19e3d132bd69ed7f66389b29c16278fa711649f56d'),(15967770565,'15d0cddf7a1b88c149c047b235d9d655eed28cf25ed7be7eb902fa8f348cd324')); c.main(Path('work/receipts'))"
+      - name: Generate and compile the complete unrestricted graph database
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 evidence/research/math-fleet/workers/w402/search/unrestricted_kernel.py evidence/research/math-fleet/workers/w402 canonical mathlib work prepare
+      - name: Retain checked module objects
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-unrestricted-input-${{ github.run_id }}
+          path: work/inputs.tar.gz
+          retention-days: 30
+      - name: Retain original diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-unrestricted-prepare-receipts-${{ github.run_id }}
+          path: work/receipts
+          retention-days: 30
+  rows:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - name: Read immutable worker sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - name: Read the upstream Mathlib revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the original pinned Linux compiler
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load generated source and checked graph row objects
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w402-unrestricted-input-${{ github.run_id }}
+          path: work
+      - name: Check every positive extension in the assigned row groups
+        run: python3 evidence/research/math-fleet/workers/w402/search/unrestricted_kernel.py evidence/research/math-fleet/workers/w402 canonical mathlib work lane --lane ${{ matrix.lane }}
+      - name: Retain checked module objects
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-unrestricted-lane-${{ matrix.lane }}-${{ github.run_id }}
+          path: work/lane-${{ matrix.lane }}.tar.gz
+          retention-days: 30
+      - name: Retain original diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-unrestricted-receipts-${{ matrix.lane }}-${{ github.run_id }}
+          path: work/receipts
+          retention-days: 30
+  finish:
+    needs: rows
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - name: Read immutable worker sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - name: Read the upstream Mathlib revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the original pinned Linux compiler
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load generated source and checked graph row objects
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w402-unrestricted-input-${{ github.run_id }}
+          path: work
+      - name: Load all eight checked proof partitions
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w402-unrestricted-lane-*-${{ github.run_id }}
+          merge-multiple: true
+          path: work
+      - name: Verify every source and kernel object and prove the exact upstream statement
+        run: python3 evidence/research/math-fleet/workers/w402/search/unrestricted_kernel.py evidence/research/math-fleet/workers/w402 canonical mathlib work finish
+      - name: Retain original diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-unrestricted-final-receipts-${{ github.run_id }}
+          path: work/receipts
+          retention-days: 30
