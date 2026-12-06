@@ -1,0 +1,128 @@
+name: W104 degree26 exact final join
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - 'research/math-fleet/workers/w104/runs/degree26-census/canonical-join/FINAL-INPUTS.json'
+concurrency:
+  group: w104-degree26-final-join
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/degree26-census/canonical-join
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate complete pinned artifacts and assemble
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          inputs="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/degree26-census/canonical-join"
+          out="$GITHUB_WORKSPACE/final-evidence"
+          mkdir -p "$out/downloads"
+          cp "$inputs/FINAL-INPUTS.json" "$out/downloads/manifest.json"
+          cd "$out/downloads"
+          python3 - <<'PY'
+          import json, subprocess, pathlib, hashlib, os
+          cfg=json.loads(pathlib.Path('manifest.json').read_text())
+          repo=os.environ['GITHUB_REPOSITORY']
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/actions/{path}']))
+          assert sorted(r['batch'] for r in cfg['ambient'])==list(range(16))
+          assert cfg['chart']['id']==16006674875
+          assert cfg['interface']['id']==16008130139
+          assert cfg['chart']['sha256']=='36d889d52d356fb941820b7f95ca937edc8c7e47c6d13758b40ef32e1b02fd44'
+          assert cfg['interface']['sha256']=='ce97397f21865681c35d4af7d1990d2852759eb18651b46918372de1e179a335'
+          records=[(47660919009,'ea4f0dba61e08e208417034d86a8353b3fb5e83b',r,f"w104-degree26-ambient-full-{r['batch']}-ea4f0dba61e08e208417034d86a8353b3fb5e83b") for r in cfg['ambient']]
+          records += [(47666937454,'d2c3421e4f634e234cb1436437b2cc16001dca17',cfg['chart'],'w104-degree26-canonical-chart-full-d2c3421e4f634e234cb1436437b2cc16001dca17-1'),(47667634780,'b5269c00e775eed7a20bb7b7eb16bd4a3669d48f',cfg['interface'],'w104-degree26-join-interface-b5269c00e775eed7a20bb7b7eb16bd4a3669d48f-1')]
+          ids=set()
+          runs={}
+          for run,head,r,name in records:
+              assert r['id'] not in ids;ids.add(r['id'])
+              if run not in runs:
+                  info=api(f'runs/{run}')
+                  assert info['head_sha']==head and info['status']=='completed' and info['conclusion']=='success',run
+                  runs[run]=api(f'runs/{run}/artifacts?per_page=100')['artifacts']
+              matches=[a for a in runs[run] if a['id']==r['id']]
+              assert len(matches)==1
+              a=matches[0]
+              assert a['name']==name and not a['expired'] and a['digest']=='sha256:'+r['sha256']
+              target=pathlib.Path(r['file'])
+              assert target.name==r['file'] and target.suffix=='.zip' and not target.exists()
+              with target.open('wb') as f:
+                  subprocess.run(['gh','api',f"repos/{repo}/actions/artifacts/{r['id']}/zip"],stdout=f,check=True)
+              assert hashlib.sha256(target.read_bytes()).hexdigest()==r['sha256']
+          PY
+          python3 "$inputs/assemble_checked.py" manifest.json "$out/objects" | tee "$out/assembly.log"
+          python3 "$inputs/index.py" "$out/objects"
+          cp "$inputs/Degree26ExactCheckedInterfaces.lean" "$out/objects/"
+          cp manifest.json "$out/manifest.json"
+          cd "$out"
+          rm -rf downloads
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install leanprover/lean4:v4.33.1
+          lake exe cache get >"$GITHUB_WORKSPACE/final-evidence/cache.log" 2>&1
+      - name: Compile exact index and unconditional theorem then fresh reimport
+        run: |
+          set -euo pipefail
+          export OUT="$GITHUB_WORKSPACE/final-evidence"
+          cd "$GITHUB_WORKSPACE/formal"
+          lake env lean --version | tee "$OUT/lean-version.txt"
+          lake env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$OUT/objects:$LEAN_PATH"
+            cd "$OUT/objects"
+            mods=(Degree26IndexGlue)
+            for i in $(seq -w 0 15); do mods+=("Degree26IndexBatch$i"); done
+            mods+=(Degree26NegativeIndex Degree26ExactCheckedInterfaces)
+            for m in "${mods[@]}"; do
+              lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$m.olean" "$m.lean" 2>&1 | tee "$OUT/$m.log"
+            done
+            printf "%s\n" "import Degree26ExactCheckedInterfaces" "example : OMA.S_oeis_a401119.a 26 = 25 := MathFleet.W104.Degree26.dimension_twenty_six_exact_checked_interfaces" "#print axioms MathFleet.W104.Degree26.negativeKey_sound" "#print axioms MathFleet.W104.Degree26.dimension_twenty_six_exact_checked_interfaces" > ReimportFinal.lean
+            lean -DautoImplicit=false -DrelaxedAutoImplicit=false ReimportFinal.lean 2>&1 | tee "$OUT/reimport.log"
+          '
+          python3 - "$OUT/reimport.log" <<'PY'
+          import re,sys
+          s=open(sys.argv[1]).read()
+          assert not any(t in s for t in ['sorryAx','error:','warning:'])
+          for name in ['MathFleet.W104.Degree26.negativeKey_sound','MathFleet.W104.Degree26.dimension_twenty_six_exact_checked_interfaces']:
+              m=re.search(r"'"+re.escape(name)+r"' depends on axioms:\s*\[([^\]]*)\]",s,re.S)
+              if m: assert {a.strip() for a in m[1].split(',') if a.strip()} <= {'propext','Classical.choice','Quot.sound'}
+              else: assert "'"+name+"' does not depend on any axioms" in s
+          PY
+          cd "$OUT"
+          find objects -type f -print0 | sort -z | xargs -0 sha256sum > objects.sha256
+          printf '%s\n' '{"accepted":true,"theorem":"MathFleet.W104.Degree26.dimension_twenty_six_exact_checked_interfaces","conclusion":"OMA.S_oeis_a401119.a 26 = 25","root_proved":false}' > verdict.json
+      - name: Preserve final join evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-degree26-final-join-${{ github.sha }}-${{ github.run_attempt }}
+          path: final-evidence/
+          if-no-files-found: error
