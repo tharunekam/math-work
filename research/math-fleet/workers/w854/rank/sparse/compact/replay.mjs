@@ -2,8 +2,9 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 
-function makeSparseSubmission(input, packet) {
+export function makeSparseSubmission(input, packet) {
   const modules=Object.fromEntries(Object.entries(input).map(([name,file])=>[name,file.s]));
   const order=['CompactDonor','CompactBands','WideRanks','SmallWheel','W854MeisselBridge','IndexedPairs','IndexedTable','SharedRanks','FixedRoughAnchors','FixedAbsoluteAnchors','PrimeRankInterval','RelativeWindows','SparseWindowCore','SparseAllWindows','Forward','Trajectory','SparseAllTrajectories'];
   modules.CompactBands=modules.CompactBands.split('\ntheorem step {')[0]+'\nend ForwardRanks854\n';
@@ -73,7 +74,7 @@ theorem readRow`)
   const declarations=trajectory.slice(begin,finish);
   const transfers=[];
   const windows=[...declarations.matchAll(/private theorem (w\d+) [\s\S]*? (rank\d+)\.ge h (\(readRow c\d+ \d+\))/g)];
-  if(windows.length!==83)throw Error('Relative window count: '+windows.length);
+  if(windows.length!==packet.windows.filter(w=>w.anchor!==null).length)throw Error('Relative window count: '+windows.length);
   for(const [,name,anchor,row] of windows)transfers.push(`private abbrev ${name} := fromUpper ${anchor} ${row}`);
   modules.SparseAllTrajectories=(trajectory.slice(0,begin)+relative+transfers.join('\n')+'\n\n'+trajectory.slice(finish))
     .replace(/^(private (?:def values|theorem counts)|theorem slope)(?=\d+)/gm,deep+'$1');
@@ -90,6 +91,7 @@ fixed-anchor count uses the Meissel identities credited below. -/`;
   return {source:[Array.from(imports).map(i=>'import '+i).join('\n'),credit,...sections].join('\n\n')+'\n',sizes:Object.fromEntries(order.map(n=>[n,modules[n].length]))};
 }
 
+export function loadModules() {
 const root=execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim();
 const inputs={
   "FixedAbsoluteAnchors": [
@@ -171,6 +173,11 @@ for(const [name,[path,blob]] of Object.entries(inputs)) {
   if(execFileSync('git',['hash-object',full],{encoding:'utf8'}).trim()!==blob) throw Error('Source blob mismatch at '+path);
   modules[name]={s:readFileSync(full,'utf8')};
 }
+return modules;
+}
+
+if(process.argv[1]===fileURLToPath(import.meta.url)) {
+const modules=loadModules();
 const packet=JSON.parse(readFileSync(new URL('../8191-relative-windows.json',import.meta.url),'utf8'));
 const expected=JSON.parse(readFileSync(new URL('size-and-scope.json',import.meta.url),'utf8'));
 const {source}=makeSparseSubmission(modules,packet);
@@ -178,3 +185,4 @@ const physical=readFileSync(new URL('OeisA247824.conjecture_2.R2.H2.R1.H1.lean',
 const digest=createHash('sha256').update(source).digest('hex');
 if(source!==physical || digest!==expected.source_sha256 || Buffer.byteLength(source)!==expected.utf8_bytes) throw Error('Submission replay mismatch');
 console.log(JSON.stringify({sha256:digest,bytes:Buffer.byteLength(source),target:expected.target}));
+}
