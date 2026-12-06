@@ -132,10 +132,11 @@ open A154258.ResidueCertificate
     def validNode (i : Nat) : Bool := verifyNode node (fun a => conflicts (rowId a)) i
 """)
     checks, segments = [], []
-    for lo in range(0, len(states), width):
-        hi = min(lo + width, len(states))
-        unit = ns + f"Checks{lo // width:03d}"
-        proofs, root_proof = range_certificate("steps", "validNode", hi - lo, 12, lo)
+    leaf_width = 16
+    for lo in range(0, len(states), leaf_width):
+        hi = min(lo + leaf_width, len(states))
+        unit = ns + f"Nodes{lo:04d}"
+        proofs, root_proof = range_certificate("steps", "validNode", hi - lo, leaf_width, lo)
         write(unit, [indexed], proofs)
         checks.append(unit)
         segments.append((lo, hi, root_proof))

@@ -1,0 +1,46 @@
+name: W47 exact seven and eight coprime Fibonacci residuals
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-exact-core-residuals.yml
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/exact-core-request.txt
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {k: 7, runner: ubuntu-24.04-arm}
+          - {k: 8, runner: ubuntu-24.04}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 300
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      CATALOG: research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals
+          persist-credentials: false
+      - name: Install stock compiler
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          lean --version | tee "$RUNNER_TEMP/lean-version.txt"
+          grep -F 819816b2e0a3 "$RUNNER_TEMP/lean-version.txt"
+      - name: Check the exact profile
+        run: |
+          set -euo pipefail
+          bash "$CATALOG/check-core-coprime.sh" "$CATALOG" "${{ matrix.k }}" | tee "$RUNNER_TEMP/kernel.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verified-k${{ matrix.k }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/lean-version.txt
+            ${{ runner.temp }}/kernel.log
