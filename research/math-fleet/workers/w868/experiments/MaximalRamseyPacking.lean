@@ -23,7 +23,7 @@ private theorem anticomplete_swap {V : Type*} {G : SimpleGraph V} {b d : Finset 
   obtain ⟨ne, nonedge⟩ := h x hx y hy
   exact ⟨ne.symm, fun edge => nonedge edge.symm⟩
 
-private def sigmaPairEmbedding {I A B : Type*} {S : I → Type*}
+def sigmaPairEmbedding {I A B : Type*} {S : I → Type*}
     (tag : I ↪ A) (item : ∀ i, S i ↪ B) : (Σ i, S i) ↪ A × B where
   toFun z := (tag z.1, item z.1 z.2)
   inj' := by
@@ -34,7 +34,7 @@ private def sigmaPairEmbedding {I A B : Type*} {S : I → Type*}
     cases xy
     rfl
 
-private def cantorNatEmbedding : ((ℕ → Bool) × ℕ) ↪ (ℕ → Bool) where
+def cantorNatEmbedding : ((ℕ → Bool) × ℕ) ↪ (ℕ → Bool) where
   toFun p t := if t.unpair.1 = 0 then p.1 t.unpair.2 else decide (t.unpair.2 = p.2)
   inj' := by
     rintro ⟨a,i⟩ ⟨b,j⟩ h
