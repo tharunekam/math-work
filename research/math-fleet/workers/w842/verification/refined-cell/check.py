@@ -111,7 +111,7 @@ def perform():
     objects.mkdir()
     env = {**BASE_ENV, "LEAN_PATH": os.pathsep.join([str(objects), *[str((FORMAL / p).resolve()) for p in paths if p]])}
     save_json(OUTPUT / "lean-import-paths.json", env["LEAN_PATH"].split(os.pathsep))
-    lean_options = ["--json", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
+    lean_options = ["--root=" + str(input_dir), "--json", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false"]
     command("compile", ["lean", *lean_options, "-o", str(objects / "RefinedCellBound.olean"), str(source_path)],
             FORMAL, env, timeout=1800)
 

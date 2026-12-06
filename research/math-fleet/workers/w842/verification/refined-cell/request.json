@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Native check of the conditional affine-cell arithmetic lemmas",
-  "attempt": 3,
+  "attempt": 4,
   "source_commit": "ff80930a5cfbe1aa095a3992a03e580441f58784",
   "source_path": "research/math-fleet/workers/w842/paired/affine-grid/lean/RefinedCellBound.lean",
   "source_blob": "49772eeb45768f06e4cfc26f1e393b0fdf11fcbe",
@@ -28,5 +28,16 @@
       47584741877
     ],
     "concurrency_recovery": "The first Ubuntu 26.04 attempt was pending behind the original group's queued Ubuntu 24.04 job. This source revision uses a commit-specific group."
+  },
+  "driver_repair": {
+    "previous_run": 47584847417,
+    "previous_job": 145877368749,
+    "previous_head": "19952d1e62ae91828576a74df902f1c6978a33bc",
+    "original_artifact": 15964925848,
+    "original_zip_sha256": "35ddcb028e81500236a27f4dea59c8e416acc8b27721e2d758194115887964f2",
+    "original_compile_stderr_sha256": "412fb97953924889447505f2fdfc5628121582ccf04da27538f059117b31417f",
+    "reason": "The original compile input was outside Lean's default package root. The compiler rejected the invocation before elaborating the theorem.",
+    "change": "Pass the already staged sources directory as Lean's explicit package root for both module compilation and the fresh import. The Formal working directory still selects the exact pinned elan toolchain.",
+    "option_source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Shell.lean"
   }
 }
