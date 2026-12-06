@@ -1,0 +1,222 @@
+name: W403 separated-support catalog reduction
+on:
+  push:
+    branches: [research/math-fleet/w403]
+    paths:
+      - '.github/workflows/w403-separated-catalog.yml'
+      - 'research/math-fleet/workers/w403/adjacent-moments/run-separation/*.lean'
+      - 'research/math-fleet/workers/w403/adjacent-moments/leading-term/LeadingMoment.lean'
+      - 'research/math-fleet/workers/w403/adjacent-moments/registered-reduction/**'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 100
+    env:
+      PACK: research/math-fleet/workers/w403/adjacent-moments
+      TARGET: reductions/oeis-a359795.R1.H2.R3.H1.R1.lean
+    steps:
+      - name: Read the exact worker revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w403/adjacent-moments/
+      - name: Read the current canonical checker and exact ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/oeis-a359795.R1.lean
+            /reductions/oeis-a359795.R1.H2.R3.lean
+      - name: Read the pinned formal-conjectures checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify source bytes and run the official preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          pack = pathlib.Path("work") / os.environ["PACK"]
+          canonical = pathlib.Path("canonical")
+          target = os.environ["TARGET"]
+          manifest = json.loads((pack / "registered-reduction/package.json").read_text())
+          entries = manifest["dependencies"] + [manifest["module"], manifest["candidate"]]
+          for item in entries:
+              data = (pack / item["path"]).read_bytes()
+              assert len(data) == item["bytes"], item["path"]
+              assert hashlib.sha256(data).hexdigest() == item["sha256"], item["path"]
+              blob = subprocess.check_output(["git", "hash-object", str(pack / item["path"])], text=True).strip()
+              assert blob == item["blob"], item["path"]
+          parent = canonical / "reductions/oeis-a359795.R1.H2.R3.lean"
+          actual_parent = subprocess.check_output(["git", "hash-object", str(parent)], text=True).strip()
+          assert actual_parent == "f2f8423eb3aff616520f690661f1fadb44c21c0d", actual_parent
+          present = subprocess.check_output(["git", "-C", "canonical", "ls-tree", "HEAD", "--", target], text=True)
+          assert not present.strip(), "The exact reduction path already exists upstream"
+          candidate = (pack / manifest["candidate"]["path"]).read_bytes()
+          assert len(candidate) <= 512 * 1024
+          (canonical / target).write_bytes(candidate)
+          pathlib.Path("results/candidate.lean").write_bytes(candidate)
+          pathlib.Path("results/package.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          pins = {name: subprocess.check_output(["git", "-C", name, "rev-parse", "HEAD"], text=True).strip()
+                  for name in ("work", "canonical", "formal")}
+          pins["canonical_parent_blob"] = actual_parent
+          pins["checker_sha256"] = {
+              name: hashlib.sha256((canonical / name).read_bytes()).hexdigest()
+              for name in ("tools/lint.py", "tools/check.sh", "tools/oma_audit.lean")
+          }
+          pathlib.Path("results/pins.json").write_text(json.dumps(pins, indent=2) + "\n")
+          check = subprocess.run(["python3", "-I", "tools/lint.py", target, "data/catalog.json"],
+                                 cwd=canonical, capture_output=True, text=True)
+          pathlib.Path("results/preflight.json").write_text(check.stdout)
+          print(check.stdout)
+          print(check.stderr)
+          assert check.returncode == 0, check.returncode
+          PY
+      - name: Restore the pinned compiler and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          tarball="$RUNNER_TEMP/lean-arm64.tar.zst"
+          curl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -
+          zstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$tarball"
+          if ! command -v timeout >/dev/null && ! command -v gtimeout >/dev/null; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install coreutils
+          fi
+          gnu_path="$(brew --prefix coreutils)/libexec/gnubin"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$gnu_path:$PATH"
+          command -v timeout
+          printf '%s\n' "$gnu_path" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          python3 -I - <<'PY'
+          from pathlib import Path
+          assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in Path("results/lean-version.txt").read_text()
+          PY
+          (cd formal && lake exe cache get) > results/cache.log 2>&1 || (cd formal && lake exe cache get) >> results/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+      - name: Compile every dependency and the complete Finset bridge
+        id: modules
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=$PWD
+          cp "work/$PACK/leading-term/LeadingMoment.lean" formal/
+          for module in RunMasks RangeMasks MaskSupport TwoExtraBits RunLeading SeparatedTheorem CatalogRuns; do
+            cp "work/$PACK/run-separation/$module.lean" formal/
+          done
+          cd formal
+          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD:${LEAN_PATH:-}"; for module in LeadingMoment RunMasks RangeMasks MaskSupport TwoExtraBits RunLeading SeparatedTheorem CatalogRuns; do printf "Checking %s\n" "$module"; lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$module.olean" "$module.lean"; done' 2>&1 | tee "$root/results/modules.log"
+      - name: Run the unmodified official checker on the single source-only reduction
+        id: stock
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=$PWD
+          export OMA_FC="$root/formal"
+          cd canonical
+          set +e
+          bash tools/check.sh "$TARGET" "$root/results/verdict.json" > "$root/results/check.log" 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > "$root/results/check.exit"
+          if test -f "$root/results/verdict.json"; then
+            cat "$root/results/verdict.json"
+          else
+            cat "$root/results/check.log"
+          fi
+          if test "$rc" -ne 0; then
+            cat "$root/results/check.log"
+            cp "$TARGET" "$root/formal/CatalogRunsReduction.lean"
+            (cd "$root/formal" && timeout 1800 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false CatalogRunsReduction.lean) > "$root/results/direct-diagnostics.log" 2>&1 || true
+          fi
+          test "$rc" -eq 0
+      - name: Record public priority and ownership responses
+        if: steps.stock.outcome == 'success'
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import datetime, json, pathlib, urllib.parse, urllib.request
+          problem = "oeis-a359795.R1.H2.R3.H1"
+          paths = ",".join([
+              "proofs/oeis-a359795.lean",
+              "proofs/oeis-a359795.R1.H2.lean",
+              "proofs/" + problem + ".lean",
+              "reductions/" + problem + ".R1.lean"
+          ])
+          base = "https://www.lefttosolve.com"
+          query = {"view": "earliest", "paths": paths}
+          urls = {
+              "problem": base + "/api/problems/" + problem,
+              "board": base + "/api/desk/board?" + urllib.parse.urlencode({"problem": problem}),
+              "all_author_queue": base + "/api/queue?" + urllib.parse.urlencode(query),
+              "own_pending": base + "/api/pending?" + urllib.parse.urlencode(dict(query, by="tharunekam"))
+          }
+          results = []
+          for kind, url in urls.items():
+              entry = {"kind": kind, "url": url,
+                       "requested_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+              try:
+                  request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      entry["http_status"] = response.status
+                      entry["body"] = json.loads(response.read().decode())
+              except Exception as error:
+                  entry["error"] = type(error).__name__ + ": " + str(error)
+              results.append(entry)
+              print(kind, entry.get("http_status"), entry.get("error", "response archived"))
+          pathlib.Path("results/public-priority.json").write_text(json.dumps(results, indent=2) + "\n")
+          PY
+      - name: Require both kernel checks to succeed
+        if: always()
+        env:
+          MODULE_OUTCOME: ${{ steps.modules.outcome }}
+          STOCK_OUTCOME: ${{ steps.stock.outcome }}
+        run: |
+          python3 -I - <<'PY'
+          import json, os, pathlib
+          assert os.environ["MODULE_OUTCOME"] == "success", os.environ["MODULE_OUTCOME"]
+          assert os.environ["STOCK_OUTCOME"] == "success", os.environ["STOCK_OUTCOME"]
+          verdict = json.loads(pathlib.Path("results/verdict.json").read_text())
+          assert verdict["file"] == os.environ["TARGET"] and verdict["ok"], verdict
+          assert verdict["verdict"] == "accepted", verdict
+          assert verdict["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", verdict
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w403-separated-catalog-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
