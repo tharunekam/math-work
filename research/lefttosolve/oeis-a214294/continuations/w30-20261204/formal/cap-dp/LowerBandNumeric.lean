@@ -34,7 +34,7 @@ theorem output_numeric {F : Family} (h : IsPacking 33 F) (rev : Bool) (j w r : N
   change ((encode (inputCells F rev j w r) ||| encode (padCells F rev j w r) |||
       encode (BandChart.state (rotatedValid h rev) j w r).now |||
       encode (BandChart.grp (rotatedValid h rev) j w r).first) / 2^w) % 4=v.val
-  rw [encoded_row]
+  rw [encoded_row h rev j w r]
   have both := output_horizontal h rev j w r limit
   calc
     (encode (rowCells h rev j w r) / 2^w) % 4 = v.val % 2^2 := by
@@ -67,7 +67,7 @@ theorem row_holes {F : Family} (h : IsPacking 33 F) (rev : Bool) (j w r : Nat)
   change ((List.range w).filter (fun x => !(encode (inputCells F rev j w r) ||| encode (padCells F rev j w r) |||
       encode (BandChart.state (rotatedValid h rev) j w r).now |||
       encode (BandChart.grp (rotatedValid h rev) j w r).first).testBit x)).length=_
-  rw [encoded_row,count_sum]
+  rw [encoded_row h rev j w r,count_sum]
   apply Finset.sum_congr rfl
   intro x member
   have atCell := finalized_missing h rev j w r x within row (Finset.mem_range.mp member)
