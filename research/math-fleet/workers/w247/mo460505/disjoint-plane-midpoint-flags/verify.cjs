@@ -34,6 +34,11 @@ function midpointFlags() {
     }
     assert(product.every(row => row.every(x => x >= 0)), 'uncovered pair');
     const counts = {'1111122': 0, '0111222': 0, '1111113': 0};
+    const twoCenterScores = {crossing: {}, disjoint: {}};
+    const threeCenterScores = {};
+    function addScore(histogram, score) {
+      histogram[score] = (histogram[score] || 0) + 1;
+    }
     for (let i = 0; i < blocks.length; i++) for (let j = 0; j < i; j++) {
       const first = blocks[i], second = blocks[j];
       if (first.some(a => second.includes(a))) continue;
@@ -43,13 +48,35 @@ function midpointFlags() {
         .sort((a, b) => a - b).join('');
       assert(Object.hasOwn(counts, profile), 'unrecognized midpoint profile');
       counts[profile]++;
+      const external = Array.from({length: 13}, (_, x) => x)
+        .filter(x => !first.includes(x) && !second.includes(x));
+      for (let h = 0; h < external.length; h++) for (let k = 0; k < h; k++) {
+        const z = external[h], w = external[k], third = product[z][w];
+        const crossing = first.includes(third) || second.includes(third);
+        addScore(crossing ? twoCenterScores.crossing : twoCenterScores.disjoint,
+          buckets[z] + buckets[w]);
+      }
+      for (const thirdLine of blocks) {
+        if (thirdLine.every(x => external.includes(x))) {
+          addScore(threeCenterScores, thirdLine.reduce((total, x) => total + buckets[x], 0));
+        }
+      }
     }
     assert(Object.values(counts).reduce((a, b) => a + b, 0) === 130, 'line pairs');
-    return counts;
+    assert(Math.max(...Object.keys(twoCenterScores.crossing).map(Number)) === 3, 'joined centers meet a line');
+    assert(Math.max(...Object.keys(twoCenterScores.disjoint).map(Number)) === 4, 'joined centers avoid both lines');
+    const minimumLines = new Array(14).fill(Infinity);
+    for (let mask = 0; mask < 2 ** 13; mask++) {
+      const subset = new Set(Array.from({length: 13}, (_, x) => x).filter(x => mask & (1 << x)));
+      const lineCount = blocks.filter(line => line.every(x => subset.has(x))).length;
+      minimumLines[subset.size] = Math.min(minimumLines[subset.size], lineCount);
+    }
+    assert(Math.max(...Object.keys(threeCenterScores).map(Number)) === 5, 'third line transversal maximum');
+    return {counts, twoCenterScores, threeCenterScores, minimumLines};
   }
 
   const models = [census(cyclic), census(changed)];
-  assert(models[0]['1111113'] === 0 && models[1]['1111113'] === 10, 'two nonisomorphic designs');
+  assert(models[0].counts['1111113'] === 0 && models[1].counts['1111113'] === 10, 'two nonisomorphic designs');
   const planes = 1463, disjointPerPlane = 240;
   const exteriorLines = 2120, sumDegree = 3120;
   const meanFloor = Math.floor(sumDegree / exteriorLines);
@@ -58,14 +85,33 @@ function midpointFlags() {
     + remainder * (meanFloor + 1) ** 2;
   const lowerEdgesPerPlane = 2 * sumSquares;
   const low = 24, high = 24 + 2 * 12 * Math.floor(10 / 3);
-  const correction = models.map(w => 4 * low * w['0111222'] - 2 * high * w['1111113']);
+  const correction = models.map(w => 4 * low * w.counts['0111222'] - 2 * high * w.counts['1111113']);
   const threeTimesLower = planes * (4 * lowerEdgesPerPlane + Math.min(...correction) - 169 * disjointPerPlane);
   const evenLower = 2 * Math.ceil(threeTimesLower / 6);
   assert(evenLower === 2629500, 'ordered flag bound');
   for (let s = 0; s <= 13; s++) {
     assert(s * (s - 2) * (s - 3) >= 0, 'pointwise third moment');
   }
+  const triangleCap = Array.from({length: 14}, (_, s) =>
+    s * (s - 1) * (s - 2) / 6 - Math.min(...models.map(m => m.minimumLines[s])));
+  const maximaByLargest = [];
+  for (let t = 2; t <= 13; t++) {
+    const cap = Math.min(t, 17 - t);
+    const remaining = 169 - t;
+    const dp = new Array(remaining + 1).fill(-Infinity);
+    dp[0] = 0;
+    for (let total = 1; total <= remaining; total++) {
+      for (let k = 1; k <= Math.min(cap, total); k++) {
+        dp[total] = Math.max(dp[total], triangleCap[k] + dp[total - k]);
+      }
+    }
+    maximaByLargest.push({t, cap, triangles: triangleCap[t] + dp[remaining]});
+  }
+  const fixedPairUpper = Math.max(...maximaByLargest.map(x => x.triangles));
+  const unorderedPairLower = Math.ceil(evenLower / (2 * fixedPairUpper));
+  assert(fixedPairUpper === 1117 && unorderedPairLower === 1178, 'pair support bounds');
   return {models, planes, disjointPerPlane, exteriorLines, sumDegree, sumSquares,
+    triangleCap, maximaByLargest, fixedPairUpper, unorderedPairLower,
     lowerEdgesPerPlane, disjointExtensionsPerSide: [low, high],
     correction, threeTimesLower, evenLower, allFlags: planes * 120 * 260};
 }
