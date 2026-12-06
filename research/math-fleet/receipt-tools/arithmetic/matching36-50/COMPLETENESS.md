@@ -32,7 +32,7 @@ The exact maximum of \(\sum_i e_i\) in this arithmetic model, after optimizing o
 | 48 | 35 | 13 | 22 | 78 |
 | 50 | 37 | 13 | 24 | 78 |
 
-The report includes every per-label maximum, including \(t=0\). There are 180 vector entries and 172 profiles for positive \(t\).
+For \(t=0\), positive layers are impossible and the empty list gives zero. The report includes every per-label maximum, including \(t=0\). There are 180 vector entries and 172 profiles for positive \(t\).
 
 ## Why the collision cost has this form
 
@@ -91,7 +91,7 @@ A separate replay checks all 172 reconstructed profiles and their 690 layers. It
 
 then checks positivity, \(e\le t\), \(e\le bc\), the endpoint budget, the collision budget, and the claimed cell total.
 
-The full computational body completed in the controller's JavaScript runtime. Native Node and native Lean checks remain pending. All arithmetic used here is on small exact integers.
+The full computational body completed in a JavaScript V8 runtime. Native Node and native Lean checks remain pending. All arithmetic used here is on small exact integers.
 
 ## Reproduction and provenance
 
@@ -101,6 +101,6 @@ Run the standalone source with
 
 The output should equal the report's result object. The report binds the source by byte count, SHA256, and Git blob ID.
 
-The generic label, endpoint, and collision-budget model comes from the parent's matching32.mjs work at commit 52c50ce9bed9f04f3e00e3cc8b64bab7adc1f7c5. The independent audit reproduces all corrected reference vectors. The \(N=50\) vector has 26 entries for \(t=0,\ldots,25\), including the second consecutive value 33 at \(t=10\).
+The generic label, endpoint, and collision-budget model comes from matching32.mjs in tharunekam/math-work at commit 52c50ce9bed9f04f3e00e3cc8b64bab7adc1f7c5. The independent audit reproduces all corrected reference vectors. The \(N=50\) vector has 26 entries for \(t=0,\ldots,25\), including the second consecutive value 33 at \(t=10\).
 
 These are exact maxima for the stated arithmetic model. Geometric realization and the larger finite certificate packets retain their own verification records.
