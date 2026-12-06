@@ -37,6 +37,7 @@ private theorem family (f : Nat → Bool) {m : Nat} (hm : 0 < m) (p : Bool) :
   constructor
   · intro h a d hd fit
     obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hd)
+    change a + m * (j + 1) < 278 at fit
     apply (holds_ap f m p a (j+1)).mp
     apply h
     apply List.mem_flatMap.mpr
