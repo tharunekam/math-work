@@ -77,6 +77,44 @@ def fixed_profile():
     return counts, cost, capacity, all_pairs
 
 
+def check_band(m, p):
+    assert 2**m < p < 2**(m + 1)
+    assert all(p % d for d in range(2, isqrt(p) + 1))
+    exponents = range(2*m - 4*(m.bit_length() - 1) + 6, 2*m + 1)
+    smallest = None
+    for j in exponents:
+        length = 2**j
+        lo = (length + 2*p - 1) // (2*p)
+        hi = (2*length - p) // (2*p)
+        count = hi - lo + 1
+        assert 0 <= lo <= hi < p
+        assert length <= 2*p*lo + (lo*lo % p)
+        assert 2*p*hi + (hi*hi % p) < 2*length
+        assert count >= 2**(j-m-3)
+        assert length <= count**2 * (j+2)**4
+        if smallest is None:
+            smallest = count
+    return len(exponents), smallest
+
+
+def first_impossible_separated_switch():
+    def required(j):
+        return isqrt((2**j - 1) // (j + 2)**4) + 1
+
+    for j in range(1, 82):
+        a, b = required(j - 1), required(j)
+        minimum_span = (comb(a, 2) + 1) * (b - 1)
+        if minimum_span >= 2**j:
+            assert (j, a, b, minimum_span) == (
+                81, 163520469, 225714075, 3017677949289396997359278)
+            assert 6561 * 2**j > 160000 * (j+1)**8 * (j+2)**4
+            assert 2 * 82**12 > 83**12
+            return j, minimum_span
+    raise AssertionError("expected a failed separated switch")
+
+
 if __name__ == "__main__":
     print("Family/step/window cases:", exhaustive_check())
     print("Counts, minimum window pairs, capacity, total unweighted pairs:", fixed_profile())
+    print("Certified scales and first block's lower count:", check_band(16, 65537))
+    print("First impossible diameter-separated switch:", first_impossible_separated_switch())

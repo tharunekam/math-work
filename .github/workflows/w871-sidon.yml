@@ -4,6 +4,9 @@ on:
     branches: [research/math-fleet/w871]
     paths:
       - 'research/lefttosolve/Erdos39.erdos_39/w871/*.lean'
+      - 'research/lefttosolve/Erdos39.erdos_39/w871/check-sidon.sh'
+      - 'research/lefttosolve/Erdos39.erdos_39/w871/review_bands.py'
+      - 'research/lefttosolve/Erdos39.erdos_39/w871/band-review.json'
       - '.github/workflows/w871-sidon.yml'
 
 permissions:
@@ -30,6 +33,14 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - name: Replay the finite integer certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          src=research/research/lefttosolve/Erdos39.erdos_39/w871
+          python3 "$src/review_bands.py" > receipts/band-review.json
+          cmp "$src/band-review.json" receipts/band-review.json
       - name: Install the pinned toolchain and obtain Mathlib objects
         shell: bash
         run: |
@@ -48,31 +59,12 @@ jobs:
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           lake build FormalConjecturesForMathlib.Combinatorics.Basic
-      - name: Compile lemmas and inspect their axioms
+      - name: Compile finite and all-scale results and inspect their axioms
         shell: bash
         run: |
           set -euo pipefail
-          receipts="$GITHUB_WORKSPACE/receipts"
           cd formal
-          exec > >(tee "$receipts/check.log") 2>&1
-          trap 'echo "$?" > "$receipts/exit-status.txt"' EXIT
-          git -C ../research rev-parse HEAD
-          git rev-parse HEAD
-          git -C .lake/packages/mathlib rev-parse HEAD
-          lake env lean --version
-          for source in ../research/research/lefttosolve/Erdos39.erdos_39/w871/*.lean; do
-            sha256sum "$source"
-            cp "$source" WorkerCheck.lean
-            if grep -En '(^|[^[:alnum:]_])(sorry|admit|axiom|native_decide)([^[:alnum:]_]|$)' WorkerCheck.lean; then exit 1; fi
-            if [[ "$(basename "$source")" = DifferenceAvoidance.lean ]]; then
-              echo '#print axioms Erdos39.positiveDifference_unique' >> WorkerCheck.lean
-              echo '#print axioms Erdos39.avoid_finite_differences' >> WorkerCheck.lean
-            elif [[ "$(basename "$source")" = SeparatedUnion.lean ]]; then
-              echo '#print axioms Erdos39.isSidon_separated_union' >> WorkerCheck.lean
-            fi
-            echo 'lake env lean -DwarningAsError=true WorkerCheck.lean'
-            lake env lean -DwarningAsError=true WorkerCheck.lean
-          done
+          lake env bash "$GITHUB_WORKSPACE/research/research/lefttosolve/Erdos39.erdos_39/w871/check-sidon.sh"
       - name: Save verification receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -11,3 +11,13 @@ The sufficient hypothesis `Erdos39.erdos_39.R2.H1.R1.H1` asks for finite Sidon b
 Fix a finite set of forbidden positive differences from earlier blocks. In a single Sidon block each such difference occurs in at most one ordered pair. Remove the upper endpoint of each conflicting pair. The surviving set is Sidon and avoids all forbidden differences, at a cost of at most one point per realized forbidden difference. `DifferenceAvoidance.lean` formalizes the argument using the same `IsSidon` predicate as the catalog statement.
 
 The remaining question is quantitative. When earlier blocks are close in scale, the union of their difference sets can be much larger than the number of candidate points. The deletion bound alone cannot supply blocks of the required size for arbitrarily large indices. The next estimates count realized collisions under modular dilation and test the size restrictions across several scales.
+
+## Exact finite result
+
+The family in `Finite113.lean` meets all four block conditions on scales 0 through 113. Its final block has 7,705,468,942,187 points. The independent integer replay checks the seed on its small relative coordinates and verifies the spacings, index capacities and prime certificates for the four subsequent bands. Run `python3 review_bands.py` and compare its JSON output with `band-review.json`. The finite Lean theorem and its axiom check await a pinned kernel replay. The explicit union already has the mixed-sum collision `1 + 131073 = 2 + 131072`. [Finite construction](band-rulers.md)
+
+## All-scale rank transfer
+
+For a strictly increasing positive Sidon sequence, allocate consecutive index runs to the prescribed block sizes. If the cumulative number of source marks through each dyadic endpoint covers all quotas assigned so far, translating each run into its own interval preserves its positive differences. Distinct runs therefore give blocks with disjoint positive differences. The conditional result is `Erdos39.RankTransfer.transfer_of_countThrough` in `RankTransfer.lean`. Its kernel replay is pending.
+
+Applying the argument to Cilleruelo’s published infinite Sidon sequence gives block exponent `sqrt(2) - 1` in the asymptotic sense. The accompanying note supplies the quota choice and limiting argument. The registered block condition requires exponent one half with the specified polynomial factor, and the original Erdős 39 theorem remains open. [Rank-transfer argument](rank-transfer.md)
