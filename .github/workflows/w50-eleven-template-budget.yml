@@ -7,6 +7,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenTemplateBudget.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenAssignments.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenWordExtension.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/NineCardReplacement.lean
 permissions:
   contents: read
 jobs:
@@ -40,9 +41,12 @@ jobs:
           cp research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenTemplateBudget.lean verified/
           cp research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenAssignments.lean verified/
           cp research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenWordExtension.lean verified/
+          cp research/math-fleet/workers/w50/runs/20261204-erdos132/finite/NineCardReplacement.lean verified/
           cd verified
           sha256sum ElevenTemplateBudget.lean
           set -x
+          lean -j1 -s 65536 -o NineCardReplacement.olean NineCardReplacement.lean 2>&1 | tee nine-card.log
+          python3 ../research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py NineCardReplacement.lean nine-card.log
           lean -j1 -s 65536 -o ElevenTemplateBudget.olean ElevenTemplateBudget.lean 2>&1 | tee kernel.log
           python3 ../research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py ElevenTemplateBudget.lean kernel.log
           grep -F "'Erdos132.ElevenTemplateBudget.two_rare'" kernel.log

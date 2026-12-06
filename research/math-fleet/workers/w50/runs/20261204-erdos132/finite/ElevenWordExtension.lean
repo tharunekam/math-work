@@ -6,12 +6,13 @@ def words : List (List Nat) := [word6,word19,word23,word24,word48,word62,word63,
   word116,word131,word133,word139,word145,word146,word147,word157,word189,word191]
 
 theorem templates : words.map fromWord = models := by
-  simp [words, models, fromWord6,fromWord19,fromWord23,fromWord24,fromWord48,fromWord62,
+  simp only [words, models, List.map_cons, List.map_nil, fromWord6,fromWord19,fromWord23,fromWord24,fromWord48,fromWord62,
     fromWord63,fromWord77,fromWord108,fromWord116,fromWord131,fromWord133,fromWord139,
     fromWord145,fromWord146,fromWord147,fromWord157,fromWord189,fromWord191]
 
-theorem listed {w : List Nat} (hw : w ∈ words) : fromWord w ∈ models :=
-  templates ▸ List.mem_map.mpr ⟨w,hw,rfl⟩
+theorem listed {w : List Nat} (hw : w ∈ words) : fromWord w ∈ models := by
+  rw [← templates]
+  exact List.mem_map.mpr ⟨w,hw,rfl⟩
 
 private theorem receiving_eq (xs : Assignment) (k : Nat) :
     receiving xs k = (xs.map Prod.snd).count k := by
