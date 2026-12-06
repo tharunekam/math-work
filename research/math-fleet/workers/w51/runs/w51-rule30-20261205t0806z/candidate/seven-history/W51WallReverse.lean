@@ -50,7 +50,7 @@ theorem settles (y : Nat → Bool) (w b : Bool) (W : Nat)
   dsimp only
   have step (j : Nat) (hj : W≤j) : recover y w b (j+1)=
       ((recover y w b j).2,(recover y w b j).2 || (recover y w b j).1) := by
-    rw [recover,white j hj] <;> rfl
+    simp only [recover,white j hj,Bool.false_xor]
   induction k with
   | zero =>
     change recover y w b ((W+1)+1)=_
