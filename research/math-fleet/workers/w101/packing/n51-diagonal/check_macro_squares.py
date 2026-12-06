@@ -17,6 +17,7 @@ def git(*args):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", type=Path, required=True)
+    parser.add_argument("--column-flow", action="store_true")
     args = parser.parse_args()
     top = args.workspace.resolve()
     work, upstream = top / "work", top / "upstream"
@@ -47,6 +48,8 @@ def main():
         lean.parent.mkdir(parents=True, exist_ok=True)
         lean.write_text(source_text, encoding="utf-8", newline="\n")
         command = ["lean", "-j1", "--root=" + str(root), "-o", str(lean.with_suffix(".olean")), str(lean)]
+        if args.column_flow and report_names:
+            command.insert(1, "-DwarningAsError=true")
         log_name = name.replace("/", "_")
         shutil.copyfile(lean, results / (log_name + ".lean"))
         with (results / (log_name + ".log")).open("wb") as output:
@@ -67,6 +70,14 @@ def main():
         (results / "kernel.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
         print("W101_GEOMETRY_KERNEL " + json.dumps(row), flush=True)
         return passed
+
+    if args.column_flow:
+        canonical = copy_input(upstream / "statements/mo-314229.lean")
+        if not check("OMAStatements/S_mo_314229", canonical):
+            return 1
+        body = copy_input(source / "n52-fusion/ColumnFlow.lean")
+        reports = ["OblongColumnFlow.column_load", "OblongColumnFlow.interior_balance"]
+        return 0 if check("ColumnFlow", body, reports) else 1
 
     for module, filename in [
         ("OMAStatements/S_mo_314229", "statements/mo-314229.lean"),
