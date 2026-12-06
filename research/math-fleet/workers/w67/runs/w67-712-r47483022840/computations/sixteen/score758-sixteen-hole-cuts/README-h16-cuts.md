@@ -1,0 +1,9 @@
+# Necessary deletion sizes at 334 ordinary triples and 90 directions
+
+At sixteen colours, 334 ordinary triples and 90 directed pairs give at most sixteen nonfork missing triples. There are 226 missing triples. The outdegree sequence minimizing the forks has ten sixes and six fives, giving 210 forks. An induced subset preserves every exceptional missing triple on its own vertices.
+
+The complete ordinary rosters show that none of the 34,744 fourteen-point types with at least 219 triples admits at most sixteen holes. The 24,000 fifteen-point types at 273, 274 and 275 triples all fail this bound as well. Thus a largest single deletion of a candidate has 272 triples. In such a fifteen-set a largest deletion has 218 triples. The corresponding thirteen-set has 172 or 173 triples.
+
+On thirteen vertices the 13,577 size-173 and 138 size-174 types all require at least fifteen holes. Exactly 1,461 pass the fifteen-hole test. The sixteen-hole test accepts exactly the same types, all at ordinary size 173. If a sixteen-point candidate contains a size-173 thirteen-set, the three removed points collectively meet at most one of the final holes. In this case the global number h of exceptional triples is 15 or 16. Writing u_i=d_i−6 gives sum u_i=−6 and sum u_i²=38−2h. At h=16 exactly six deviations are minus one. At h=15 the nonzero deviations consist either of seven minus ones and one plus one, or four minus ones and one minus two.
+
+Run `python3 h16-cuts.py`. It authenticates the packed input for the largest 13-point roster, rebuilds the hole-search solver, checks all thresholds and compares the common selected list by its SHA-256. The larger order rosters were independently generated in the corresponding ordinary census packets. These are necessary conditions for score 758 and leave its existence on this layer undecided.
