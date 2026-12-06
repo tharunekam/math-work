@@ -1,0 +1,823 @@
+﻿2026-12-06T03:14:06.0134249Z Current runner version: '2.338.2'
+2026-12-06T03:14:06.0168894Z ##[group]Runner Image Provisioner
+2026-12-06T03:14:06.0169752Z Hosted Compute Agent
+2026-12-06T03:14:06.0170634Z Version: 20261111.635
+2026-12-06T03:14:06.0171243Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-06T03:14:06.0171919Z Build Date: 2026-11-11T01:49:01Z
+2026-12-06T03:14:06.0172548Z Worker ID: {aa63e0da-5624-4d37-b387-c93735c950b7}
+2026-12-06T03:14:06.0173196Z Region: eastus
+2026-12-06T03:14:06.0174002Z Cloud: Azure
+2026-12-06T03:14:06.0174922Z ##[endgroup]
+2026-12-06T03:14:06.0176748Z ##[group]Operating System
+2026-12-06T03:14:06.0177444Z Microsoft Windows Server 2025
+2026-12-06T03:14:06.0178008Z 10.0.26100
+2026-12-06T03:14:06.0178458Z Datacenter
+2026-12-06T03:14:06.0178949Z ##[endgroup]
+2026-12-06T03:14:06.0179439Z ##[group]Runner Image
+2026-12-06T03:14:06.0179978Z Image: windows-2025-vs2026
+2026-12-06T03:14:06.0180555Z Version: 20261129.326.1
+2026-12-06T03:14:06.0182098Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-06T03:14:06.0183773Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-06T03:14:06.0184710Z ##[endgroup]
+2026-12-06T03:14:06.0186053Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T03:14:06.0187924Z Contents: read
+2026-12-06T03:14:06.0188488Z Metadata: read
+2026-12-06T03:14:06.0188970Z ##[endgroup]
+2026-12-06T03:14:06.0191299Z Secret source: Actions
+2026-12-06T03:14:06.0192211Z Cache mode: write
+2026-12-06T03:14:06.0192923Z Prepare workflow directory
+2026-12-06T03:14:06.0595110Z Prepare all required actions
+2026-12-06T03:14:06.0666177Z Getting action download info
+2026-12-06T03:14:06.2100744Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-06T03:14:06.4084844Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-06T03:14:06.5327470Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-06T03:14:06.9004978Z Complete job name: verify
+2026-12-06T03:14:07.0765599Z ##[group]Run git config --global core.autocrlf false
+2026-12-06T03:14:07.0766773Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-06T03:14:07.1552237Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T03:14:07.1553535Z ##[endgroup]
+2026-12-06T03:14:08.1095767Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-06T03:14:08.1097597Z with:
+2026-12-06T03:14:08.1098498Z   python-version: 3.12
+2026-12-06T03:14:08.1099518Z   check-latest: false
+2026-12-06T03:14:08.1108676Z   token: ***
+2026-12-06T03:14:08.1109621Z   update-environment: true
+2026-12-06T03:14:08.1110672Z   allow-prereleases: false
+2026-12-06T03:14:08.1111671Z   freethreaded: false
+2026-12-06T03:14:08.1112602Z ##[endgroup]
+2026-12-06T03:14:08.2981892Z ##[group]Installed versions
+2026-12-06T03:14:08.3210347Z (node:9124) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T03:14:08.3214896Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T03:14:08.3217479Z Successfully set up CPython (3.12.10)
+2026-12-06T03:14:08.3220231Z ##[endgroup]
+2026-12-06T03:14:08.3748020Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T03:14:08.3750020Z with:
+2026-12-06T03:14:08.3751236Z   ref: df5179c46b850cd732baafad2f10aee700680f65
+2026-12-06T03:14:08.3752720Z   path: work
+2026-12-06T03:14:08.3753775Z   persist-credentials: false
+2026-12-06T03:14:08.3754799Z   sparse-checkout-cone-mode: false
+2026-12-06T03:14:08.3759849Z   sparse-checkout: /research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean
+/research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean
+/research/math-fleet/workers/w100/second-jet/SymmetricCubicElimination.lean
+/research/math-fleet/workers/w100/second-jet/EikonalNormal.lean
+/research/math-fleet/workers/w100/second-jet/audit-native-module.py
+
+2026-12-06T03:14:08.3767030Z   repository: tharunekam/math-work
+2026-12-06T03:14:08.3774606Z   token: ***
+2026-12-06T03:14:08.3775442Z   ssh-strict: true
+2026-12-06T03:14:08.3776280Z   ssh-user: git
+2026-12-06T03:14:08.3777111Z   clean: true
+2026-12-06T03:14:08.3777934Z   fetch-depth: 1
+2026-12-06T03:14:08.3778760Z   fetch-tags: false
+2026-12-06T03:14:08.3779608Z   show-progress: true
+2026-12-06T03:14:08.3780480Z   lfs: false
+2026-12-06T03:14:08.3781273Z   submodules: false
+2026-12-06T03:14:08.3782126Z   set-safe-directory: true
+2026-12-06T03:14:08.3783094Z   allow-unsafe-pr-checkout: false
+2026-12-06T03:14:08.3784070Z env:
+2026-12-06T03:14:08.3785297Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:08.3787182Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T03:14:08.3788941Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:08.3790487Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:08.3792047Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:08.3793338Z ##[endgroup]
+2026-12-06T03:14:08.4990313Z Syncing repository: tharunekam/math-work
+2026-12-06T03:14:08.4992414Z ##[group]Getting Git version info
+2026-12-06T03:14:08.4993751Z Working directory is 'D:\a\math-work\math-work\work'
+2026-12-06T03:14:08.5964716Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T03:14:08.6332839Z git version 2.56.1.windows.1
+2026-12-06T03:14:08.6380520Z ##[endgroup]
+2026-12-06T03:14:08.6393798Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\cb55e518-b930-471d-9d3b-d4174c8944a9\.gitconfig'
+2026-12-06T03:14:08.6415391Z Temporarily overriding HOME='D:\a\_temp\cb55e518-b930-471d-9d3b-d4174c8944a9' before making global git config changes
+2026-12-06T03:14:08.6417949Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:14:08.6427748Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\work
+2026-12-06T03:14:08.6811530Z ##[group]Initializing the repository
+2026-12-06T03:14:08.6820731Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\work
+2026-12-06T03:14:08.7755435Z Initialized empty Git repository in D:/a/math-work/math-work/work/.git/
+2026-12-06T03:14:08.7804310Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-06T03:14:08.8500960Z ##[endgroup]
+2026-12-06T03:14:08.8501772Z ##[group]Disabling automatic garbage collection
+2026-12-06T03:14:08.8511003Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T03:14:08.8981194Z ##[endgroup]
+2026-12-06T03:14:08.8981844Z ##[group]Setting up auth
+2026-12-06T03:14:08.8994708Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:14:08.9579704Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T03:14:10.5149088Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:14:10.5529950Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T03:14:11.1041839Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:14:11.1416438Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T03:14:11.6970152Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T03:14:11.7486403Z ##[endgroup]
+2026-12-06T03:14:11.7487662Z ##[group]Fetching the repository
+2026-12-06T03:14:11.7502803Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin df5179c46b850cd732baafad2f10aee700680f65
+2026-12-06T03:14:12.6024908Z From https://github.com/tharunekam/math-work
+2026-12-06T03:14:12.6025713Z  * branch            df5179c46b850cd732baafad2f10aee700680f65 -> FETCH_HEAD
+2026-12-06T03:14:12.6061269Z ##[endgroup]
+2026-12-06T03:14:12.6061906Z ##[group]Determining the checkout info
+2026-12-06T03:14:12.6064411Z ##[endgroup]
+2026-12-06T03:14:12.6065265Z ##[group]Setting up sparse checkout
+2026-12-06T03:14:12.6075435Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-06T03:14:12.6463448Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-06T03:14:12.6846885Z .git/info/sparse-checkout
+2026-12-06T03:14:12.6889498Z ##[endgroup]
+2026-12-06T03:14:12.6890402Z ##[group]Checking out the ref
+2026-12-06T03:14:12.6898780Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force df5179c46b850cd732baafad2f10aee700680f65
+2026-12-06T03:14:13.0007643Z Note: switching to 'df5179c46b850cd732baafad2f10aee700680f65'.
+2026-12-06T03:14:13.0007980Z 
+2026-12-06T03:14:13.0008212Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T03:14:13.0008685Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T03:14:13.0009283Z state without impacting any branches by switching back to a branch.
+2026-12-06T03:14:13.0009805Z 
+2026-12-06T03:14:13.0010142Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T03:14:13.0011009Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T03:14:13.0012287Z 
+2026-12-06T03:14:13.0012552Z   git switch -c <new-branch-name>
+2026-12-06T03:14:13.0012933Z 
+2026-12-06T03:14:13.0013481Z Or undo this operation with:
+2026-12-06T03:14:13.0013807Z 
+2026-12-06T03:14:13.0013926Z   git switch -
+2026-12-06T03:14:13.0014195Z 
+2026-12-06T03:14:13.0015411Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T03:14:13.0016148Z 
+2026-12-06T03:14:13.0018165Z HEAD is now at df5179c Isolate derivative limits on abstract normed spaces and fix three pairing orientations in native auxiliary proofs
+2026-12-06T03:14:13.0081590Z ##[endgroup]
+2026-12-06T03:14:13.0552655Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T03:14:13.0922110Z df5179c46b850cd732baafad2f10aee700680f65
+2026-12-06T03:14:13.0976544Z ##[group]Removing auth
+2026-12-06T03:14:13.0987077Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:14:13.1376134Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T03:14:13.7084857Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:14:13.7413291Z http.https://github.com/.extraheader
+2026-12-06T03:14:13.7452883Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T03:14:13.7825731Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T03:14:14.3539518Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:14:14.3913388Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T03:14:14.9447945Z ##[endgroup]
+2026-12-06T03:14:14.9804457Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T03:14:14.9804882Z with:
+2026-12-06T03:14:14.9805109Z   repository: google-deepmind/formal-conjectures
+2026-12-06T03:14:14.9805419Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T03:14:14.9805676Z   path: formal
+2026-12-06T03:14:14.9805864Z   persist-credentials: false
+2026-12-06T03:14:14.9808328Z   token: ***
+2026-12-06T03:14:14.9808513Z   ssh-strict: true
+2026-12-06T03:14:14.9808692Z   ssh-user: git
+2026-12-06T03:14:14.9808858Z   clean: true
+2026-12-06T03:14:14.9809044Z   sparse-checkout-cone-mode: true
+2026-12-06T03:14:14.9809277Z   fetch-depth: 1
+2026-12-06T03:14:14.9809479Z   fetch-tags: false
+2026-12-06T03:14:14.9809663Z   show-progress: true
+2026-12-06T03:14:14.9809843Z   lfs: false
+2026-12-06T03:14:14.9810007Z   submodules: false
+2026-12-06T03:14:14.9810188Z   set-safe-directory: true
+2026-12-06T03:14:14.9810408Z   allow-unsafe-pr-checkout: false
+2026-12-06T03:14:14.9810658Z env:
+2026-12-06T03:14:14.9810903Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:14.9811345Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T03:14:14.9811776Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:14.9812157Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:14.9812534Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:14.9812836Z ##[endgroup]
+2026-12-06T03:14:15.0917095Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-06T03:14:15.0925293Z ##[group]Getting Git version info
+2026-12-06T03:14:15.0926261Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-06T03:14:15.1777105Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T03:14:15.2130262Z git version 2.56.1.windows.1
+2026-12-06T03:14:15.2174044Z ##[endgroup]
+2026-12-06T03:14:15.2186042Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\30cd7848-8c08-48ec-8a78-655bb5a13720\.gitconfig'
+2026-12-06T03:14:15.2207173Z Temporarily overriding HOME='D:\a\_temp\30cd7848-8c08-48ec-8a78-655bb5a13720' before making global git config changes
+2026-12-06T03:14:15.2207908Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:14:15.2217643Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-06T03:14:15.2671260Z ##[group]Initializing the repository
+2026-12-06T03:14:15.2686036Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-06T03:14:15.3216374Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-06T03:14:15.3264997Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-06T03:14:15.3707474Z ##[endgroup]
+2026-12-06T03:14:15.3708132Z ##[group]Disabling automatic garbage collection
+2026-12-06T03:14:15.3720182Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T03:14:15.4133068Z ##[endgroup]
+2026-12-06T03:14:15.4157666Z ##[group]Setting up auth
+2026-12-06T03:14:15.4158485Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:14:15.4556713Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T03:14:16.0503584Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:14:16.0919379Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T03:14:16.6882059Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:14:16.7323280Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T03:14:17.3176854Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T03:14:17.3583103Z ##[endgroup]
+2026-12-06T03:14:17.3583836Z ##[group]Fetching the repository
+2026-12-06T03:14:17.3600358Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T03:14:17.7683266Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-06T03:14:17.7684746Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-06T03:14:17.7734759Z ##[endgroup]
+2026-12-06T03:14:17.7744666Z ##[group]Determining the checkout info
+2026-12-06T03:14:17.7745606Z ##[endgroup]
+2026-12-06T03:14:17.7753332Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-06T03:14:17.8360150Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-06T03:14:17.8744964Z ##[group]Checking out the ref
+2026-12-06T03:14:17.8755185Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T03:14:18.5510475Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-06T03:14:18.5511040Z 
+2026-12-06T03:14:18.5511428Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T03:14:18.5512373Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T03:14:18.5513242Z state without impacting any branches by switching back to a branch.
+2026-12-06T03:14:18.5514140Z 
+2026-12-06T03:14:18.5514489Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T03:14:18.5515305Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T03:14:18.5515768Z 
+2026-12-06T03:14:18.5515946Z   git switch -c <new-branch-name>
+2026-12-06T03:14:18.5516251Z 
+2026-12-06T03:14:18.5516420Z Or undo this operation with:
+2026-12-06T03:14:18.5516691Z 
+2026-12-06T03:14:18.5516832Z   git switch -
+2026-12-06T03:14:18.5517038Z 
+2026-12-06T03:14:18.5517384Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T03:14:18.5517965Z 
+2026-12-06T03:14:18.5518571Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-06T03:14:18.5582710Z ##[endgroup]
+2026-12-06T03:14:18.6014520Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T03:14:18.6359568Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-06T03:14:18.6403451Z ##[group]Removing auth
+2026-12-06T03:14:18.6412323Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:14:18.6798190Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T03:14:19.2863342Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:14:19.3203778Z http.https://github.com/.extraheader
+2026-12-06T03:14:19.3247267Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T03:14:19.3629116Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T03:14:19.9268286Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:14:19.9652382Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T03:14:20.5393822Z ##[endgroup]
+2026-12-06T03:14:20.5724913Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-06T03:14:20.5725345Z with:
+2026-12-06T03:14:20.5725563Z   repository: lefttosolve2/open-math-agents
+2026-12-06T03:14:20.5725869Z   ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
+2026-12-06T03:14:20.5726140Z   path: canonical
+2026-12-06T03:14:20.5726348Z   persist-credentials: false
+2026-12-06T03:14:20.5726606Z   sparse-checkout-cone-mode: false
+2026-12-06T03:14:20.5726901Z   sparse-checkout: /statements/arxiv-2609.07551.lean
+
+2026-12-06T03:14:20.5729451Z   token: ***
+2026-12-06T03:14:20.5729633Z   ssh-strict: true
+2026-12-06T03:14:20.5729810Z   ssh-user: git
+2026-12-06T03:14:20.5729977Z   clean: true
+2026-12-06T03:14:20.5730146Z   fetch-depth: 1
+2026-12-06T03:14:20.5730314Z   fetch-tags: false
+2026-12-06T03:14:20.5730496Z   show-progress: true
+2026-12-06T03:14:20.5730682Z   lfs: false
+2026-12-06T03:14:20.5730850Z   submodules: false
+2026-12-06T03:14:20.5731072Z   set-safe-directory: true
+2026-12-06T03:14:20.5731303Z   allow-unsafe-pr-checkout: false
+2026-12-06T03:14:20.5731537Z env:
+2026-12-06T03:14:20.5731780Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:20.5732227Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T03:14:20.5732660Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:20.5733058Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:20.5733444Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:20.5733746Z ##[endgroup]
+2026-12-06T03:14:20.6859921Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-06T03:14:20.6867440Z ##[group]Getting Git version info
+2026-12-06T03:14:20.6867921Z Working directory is 'D:\a\math-work\math-work\canonical'
+2026-12-06T03:14:20.7712199Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T03:14:20.8082258Z git version 2.56.1.windows.1
+2026-12-06T03:14:20.8132013Z ##[endgroup]
+2026-12-06T03:14:20.8146207Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\bbb723ef-f669-4e94-b069-2463675cdf4a\.gitconfig'
+2026-12-06T03:14:20.8169499Z Temporarily overriding HOME='D:\a\_temp\bbb723ef-f669-4e94-b069-2463675cdf4a' before making global git config changes
+2026-12-06T03:14:20.8170345Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:14:20.8180904Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\canonical
+2026-12-06T03:14:20.8549139Z ##[group]Initializing the repository
+2026-12-06T03:14:20.8558657Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\canonical
+2026-12-06T03:14:20.8980138Z Initialized empty Git repository in D:/a/math-work/math-work/canonical/.git/
+2026-12-06T03:14:20.9030569Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-06T03:14:20.9434911Z ##[endgroup]
+2026-12-06T03:14:20.9435557Z ##[group]Disabling automatic garbage collection
+2026-12-06T03:14:20.9445221Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-06T03:14:20.9841202Z ##[endgroup]
+2026-12-06T03:14:20.9841792Z ##[group]Setting up auth
+2026-12-06T03:14:20.9855866Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:14:21.0260689Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T03:14:21.5860848Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:14:21.6232039Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T03:14:22.1457830Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:14:22.1827558Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T03:14:22.7438191Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-06T03:14:22.7816929Z ##[endgroup]
+2026-12-06T03:14:22.7817317Z ##[group]Fetching the repository
+2026-12-06T03:14:22.7829405Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
+2026-12-06T03:14:23.5930982Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-06T03:14:23.5931556Z  * branch            9def5c1001c7316a3b3df59f6ed1259c15b8e12a -> FETCH_HEAD
+2026-12-06T03:14:23.5968436Z ##[endgroup]
+2026-12-06T03:14:23.5969052Z ##[group]Determining the checkout info
+2026-12-06T03:14:23.5971469Z ##[endgroup]
+2026-12-06T03:14:23.5971907Z ##[group]Setting up sparse checkout
+2026-12-06T03:14:23.5982250Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-06T03:14:23.6367956Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-06T03:14:23.6700765Z .git/info/sparse-checkout
+2026-12-06T03:14:23.6740432Z ##[endgroup]
+2026-12-06T03:14:23.6740825Z ##[group]Checking out the ref
+2026-12-06T03:14:23.6748630Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
+2026-12-06T03:14:24.3204572Z Note: switching to '9def5c1001c7316a3b3df59f6ed1259c15b8e12a'.
+2026-12-06T03:14:24.3205125Z 
+2026-12-06T03:14:24.3205481Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-06T03:14:24.3206388Z changes and commit them, and you can discard any commits you make in this
+2026-12-06T03:14:24.3207276Z state without impacting any branches by switching back to a branch.
+2026-12-06T03:14:24.3207781Z 
+2026-12-06T03:14:24.3208113Z If you want to create a new branch to retain commits you create, you may
+2026-12-06T03:14:24.3208912Z do so (now or later) by using -c with the switch command. Example:
+2026-12-06T03:14:24.3209412Z 
+2026-12-06T03:14:24.3209567Z   git switch -c <new-branch-name>
+2026-12-06T03:14:24.3209855Z 
+2026-12-06T03:14:24.3210001Z Or undo this operation with:
+2026-12-06T03:14:24.3210277Z 
+2026-12-06T03:14:24.3210403Z   git switch -
+2026-12-06T03:14:24.3210610Z 
+2026-12-06T03:14:24.3210988Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-06T03:14:24.3211558Z 
+2026-12-06T03:14:24.3211740Z HEAD is now at 9def5c1 mo-378439 (#200393)
+2026-12-06T03:14:24.3272366Z ##[endgroup]
+2026-12-06T03:14:24.3672436Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-06T03:14:24.4013403Z 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
+2026-12-06T03:14:24.4054519Z ##[group]Removing auth
+2026-12-06T03:14:24.4063065Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:14:24.4434274Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T03:14:24.9902738Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:14:25.0241417Z http.https://github.com/.extraheader
+2026-12-06T03:14:25.0283665Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-06T03:14:25.0673214Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T03:14:25.6274514Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:14:25.6657012Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T03:14:26.2310611Z ##[endgroup]
+2026-12-06T03:14:26.2596435Z ##[group]Run set -euo pipefail
+2026-12-06T03:14:26.2596827Z [36;1mset -euo pipefail[0m
+2026-12-06T03:14:26.2597095Z [36;1mmkdir -p results formal/OMAStatements[0m
+2026-12-06T03:14:26.2597869Z [36;1mecho "1b45cb094e197a047415adc701eb1b3c1a6e6d914d30e83992290535f03871f8  work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" | sha256sum -c -[0m
+2026-12-06T03:14:26.2599078Z [36;1mecho "e274b23e7728d99c9aac97a62b5e9e2e0de2b086820489b3c5a20d7c803a9ca0  work/research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean" | sha256sum -c -[0m
+2026-12-06T03:14:26.2600160Z [36;1mecho "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  canonical/statements/arxiv-2609.07551.lean" | sha256sum -c -[0m
+2026-12-06T03:14:26.2601011Z [36;1mcp "work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" formal/LinearFieldCore.lean[0m
+2026-12-06T03:14:26.2601746Z [36;1mcp canonical/statements/arxiv-2609.07551.lean formal/OMAStatements/S_arxiv_2609_07551.lean[0m
+2026-12-06T03:14:26.2602315Z [36;1mcp formal/LinearFieldCore.lean results/LinearFieldCore.lean[0m
+2026-12-06T03:14:26.2602948Z [36;1mcp "work/research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean" formal/ZeroValueDerivative.lean[0m
+2026-12-06T03:14:26.2603619Z [36;1mcp formal/ZeroValueDerivative.lean results/ZeroValueDerivative.lean[0m
+2026-12-06T03:14:26.2604499Z [36;1mecho "01801a874b22c60eba0e007fd8a2031c26e093d5d6fba11df36a22c800aa5fa1  work/research/math-fleet/workers/w100/second-jet/SymmetricCubicElimination.lean" | sha256sum -c -[0m
+2026-12-06T03:14:26.2605593Z [36;1mcp "work/research/math-fleet/workers/w100/second-jet/SymmetricCubicElimination.lean" formal/SymmetricCubicElimination.lean[0m
+2026-12-06T03:14:26.2606625Z [36;1mecho "dac0e19de90134c12406c4b16fae1fd3848515bc23d3bc1d857ef79629cdc3c9  work/research/math-fleet/workers/w100/second-jet/EikonalNormal.lean" | sha256sum -c -[0m
+2026-12-06T03:14:26.2608156Z [36;1mcp "work/research/math-fleet/workers/w100/second-jet/EikonalNormal.lean" formal/EikonalNormal.lean[0m
+2026-12-06T03:14:26.2609127Z [36;1mecho "ff19ca5e0c308296ad237829d7e996e3bf773e82b2ea6c29953bedbba1248c64  work/research/math-fleet/workers/w100/second-jet/audit-native-module.py" | sha256sum -c -[0m
+2026-12-06T03:14:26.2610106Z [36;1mcp "work/research/math-fleet/workers/w100/second-jet/audit-native-module.py" formal/audit-native-module.py[0m
+2026-12-06T03:14:26.2610822Z [36;1mfor tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done[0m
+2026-12-06T03:14:26.2629519Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-06T03:14:26.2629910Z env:
+2026-12-06T03:14:26.2630183Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:26.2630658Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T03:14:26.2631295Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:26.2631697Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:26.2632089Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:26.2632394Z ##[endgroup]
+2026-12-06T03:14:26.5105671Z work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean: OK
+2026-12-06T03:14:26.5433439Z work/research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean: OK
+2026-12-06T03:14:26.5762037Z canonical/statements/arxiv-2609.07551.lean: OK
+2026-12-06T03:14:26.7139860Z work/research/math-fleet/workers/w100/second-jet/SymmetricCubicElimination.lean: OK
+2026-12-06T03:14:26.7663910Z work/research/math-fleet/workers/w100/second-jet/EikonalNormal.lean: OK
+2026-12-06T03:14:26.8131862Z work/research/math-fleet/workers/w100/second-jet/audit-native-module.py: OK
+2026-12-06T03:14:26.9864504Z ##[group]Run $ErrorActionPreference = 'Stop'
+2026-12-06T03:14:26.9864957Z [36;1m$ErrorActionPreference = 'Stop'[0m
+2026-12-06T03:14:26.9865680Z [36;1mcurl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip[0m
+2026-12-06T03:14:26.9866413Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }[0m
+2026-12-06T03:14:26.9866897Z [36;1m$digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()[0m
+2026-12-06T03:14:26.9867592Z [36;1mif ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }[0m
+2026-12-06T03:14:26.9868207Z [36;1m7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'[0m
+2026-12-06T03:14:26.9868612Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }[0m
+2026-12-06T03:14:26.9869223Z [36;1m$compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName[0m
+2026-12-06T03:14:26.9869774Z [36;1mif (-not $compiler) { throw 'missing native compiler' }[0m
+2026-12-06T03:14:26.9870132Z [36;1m$compilerDirectory = Split-Path $compiler[0m
+2026-12-06T03:14:26.9870565Z [36;1m$compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append[0m
+2026-12-06T03:14:26.9871013Z [36;1m$version = (& $compiler --version | Out-String)[0m
+2026-12-06T03:14:26.9871392Z [36;1mif ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }[0m
+2026-12-06T03:14:26.9871989Z [36;1mif (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }[0m
+2026-12-06T03:14:26.9872607Z [36;1m$version | Set-Content results/lean-version.txt -Encoding utf8[0m
+2026-12-06T03:14:26.9873057Z [36;1m$digest | Set-Content results/lean-archive.sha256 -Encoding utf8[0m
+2026-12-06T03:14:26.9873406Z [36;1mRemove-Item lean.zip[0m
+2026-12-06T03:14:26.9947269Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-06T03:14:26.9947606Z env:
+2026-12-06T03:14:26.9947864Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:26.9948318Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T03:14:26.9948762Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:26.9949157Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:26.9949550Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:26.9949856Z ##[endgroup]
+2026-12-06T03:14:27.3811126Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-06T03:14:27.3812468Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-06T03:14:27.3812900Z 
+2026-12-06T03:14:27.4617278Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T03:14:27.4619125Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T03:14:27.4619788Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T03:14:27.5570681Z 
+2026-12-06T03:14:28.5563973Z   0      0   0      0   0      0      0      0                              0
+2026-12-06T03:14:29.5556623Z  21 803.4M  21 169.1M   0      0 140.9M      0   00:05   00:01   00:04 169.2M
+2026-12-06T03:14:30.5553057Z  44 803.4M  44 360.2M   0      0 163.7M      0   00:04   00:02   00:02 180.2M
+2026-12-06T03:14:31.5544619Z  61 803.4M  61 495.8M   0      0 155.0M      0   00:05   00:03   00:02 165.3M
+2026-12-06T03:14:32.3768180Z  86 803.4M  86 695.6M   0      0 165.7M      0   00:04   00:04         174.0M
+2026-12-06T03:14:32.3769013Z 100 803.4M 100 803.4M   0      0 160.0M      0   00:05   00:05         174.0M
+2026-12-06T03:14:32.3771067Z 100 803.4M 100 803.4M   0      0 160.0M      0   00:05   00:05         174.0M
+2026-12-06T03:14:32.3772413Z 100 803.4M 100 803.4M   0      0 160.0M      0   00:05   00:05         174.0M
+2026-12-06T03:14:59.7399665Z ##[group]Run set -euo pipefail
+2026-12-06T03:14:59.7400076Z [36;1mset -euo pipefail[0m
+2026-12-06T03:14:59.7400315Z [36;1mcd formal[0m
+2026-12-06T03:14:59.7400596Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-06T03:14:59.7400999Z [36;1mlean --version | tee ../results/lean-version.txt[0m
+2026-12-06T03:14:59.7401465Z [36;1mgrep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt[0m
+2026-12-06T03:14:59.7402074Z [36;1mlake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }[0m
+2026-12-06T03:14:59.7402649Z [36;1mgit -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha[0m
+2026-12-06T03:14:59.7403187Z [36;1mtest "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-06T03:14:59.7420811Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-06T03:14:59.7421214Z env:
+2026-12-06T03:14:59.7421736Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:59.7422235Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T03:14:59.7422677Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:59.7423084Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:59.7423483Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:14:59.7423801Z ##[endgroup]
+2026-12-06T03:14:59.9098206Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-06T03:17:14.1710030Z 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-06T03:17:14.2404393Z ##[group]Run set -euo pipefail
+2026-12-06T03:17:14.2404895Z [36;1mset -euo pipefail[0m
+2026-12-06T03:17:14.2405195Z [36;1mcd formal[0m
+2026-12-06T03:17:14.2405545Z [36;1mmkdir -p .lake/build/lib/lean/OMAStatements[0m
+2026-12-06T03:17:14.2406325Z [36;1mlake env lean -o .lake/build/lib/lean/OMAStatements/S_arxiv_2609_07551.olean OMAStatements/S_arxiv_2609_07551.lean 2>&1 | tee ../results/catalog-import.log[0m
+2026-12-06T03:17:14.2407359Z [36;1mlake env lean -o .lake/build/lib/lean/LinearFieldCore.olean LinearFieldCore.lean 2>&1 | tee ../results/native-compile.log[0m
+2026-12-06T03:17:14.2449171Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-06T03:17:14.2451130Z env:
+2026-12-06T03:17:14.2451780Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:17:14.2452743Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T03:17:14.2454494Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:17:14.2455003Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:17:14.2455481Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:17:14.2456603Z ##[endgroup]
+2026-12-06T03:17:42.1355269Z OMAStatements/S_arxiv_2609_07551.lean:42:8: warning: declaration uses `sorry`
+2026-12-06T03:18:35.4454855Z 'EuclideanMidpointRigidity.LinearField.critical_quartic_value_eq_zero' depends on axioms: [propext,
+2026-12-06T03:18:35.4456052Z  Classical.choice,
+2026-12-06T03:18:35.4456566Z  Quot.sound]
+2026-12-06T03:18:35.4457540Z 'EuclideanMidpointRigidity.LinearField.vectors_eq_zero_of_gradient_eq_zero' depends on axioms: [propext,
+2026-12-06T03:18:35.4458609Z  Classical.choice,
+2026-12-06T03:18:35.4459016Z  Quot.sound]
+2026-12-06T03:18:35.4459616Z LinearFieldCore.lean:261:17: warning: this tactic is never executed
+2026-12-06T03:18:35.4460188Z 
+2026-12-06T03:18:35.4460668Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-06T03:18:35.4462309Z LinearFieldCore.lean:263:39: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T03:18:35.4463170Z 
+2026-12-06T03:18:35.4463485Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T03:18:35.4464267Z LinearFieldCore.lean:261:7: warning: Unused tactic linter: `funext t` does nothing
+2026-12-06T03:18:35.4464703Z 
+2026-12-06T03:18:35.4465025Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-06T03:18:35.4465710Z LinearFieldCore.lean:261:17: warning: Unused tactic linter: `rfl` does nothing
+2026-12-06T03:18:35.4466139Z 
+2026-12-06T03:18:35.4466395Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-06T03:18:35.4467198Z 'EuclideanMidpointRigidity.LinearField.cubic_eq_zero_of_diagonal_zero' depends on axioms: [propext,
+2026-12-06T03:18:35.4467862Z  Classical.choice,
+2026-12-06T03:18:35.4468160Z  Quot.sound]
+2026-12-06T03:18:35.4468822Z 'EuclideanMidpointRigidity.LinearField.linear_field_eq_zero_of_quartic_diagonal_zero' depends on axioms: [propext,
+2026-12-06T03:18:35.4469559Z  Classical.choice,
+2026-12-06T03:18:35.4469849Z  Quot.sound]
+2026-12-06T03:18:35.4470466Z 'EuclideanMidpointRigidity.OperatorRigidity.symmetric_skew_family_eq_zero' depends on axioms: [propext,
+2026-12-06T03:18:35.4471574Z  Classical.choice,
+2026-12-06T03:18:35.4471864Z  Quot.sound]
+2026-12-06T03:18:35.4472507Z 'EuclideanMidpointRigidity.OperatorRigidity.skew_map_eq_zero_of_skew_negative_square' depends on axioms: [propext,
+2026-12-06T03:18:35.4473241Z  Classical.choice,
+2026-12-06T03:18:35.4473523Z  Quot.sound]
+2026-12-06T03:18:35.4474047Z 'EuclideanMidpointRigidity.LinearField.universal_quartic_pairings_eq_zero' depends on axioms: [propext,
+2026-12-06T03:18:35.4474617Z  Classical.choice,
+2026-12-06T03:18:35.4474860Z  Quot.sound]
+2026-12-06T03:18:35.4478138Z 'EuclideanMidpointRigidity.LinearField.diagonal_eq_zero_of_weighted_stationarity' depends on axioms: [propext,
+2026-12-06T03:18:35.4478999Z  Classical.choice,
+2026-12-06T03:18:35.4479268Z  Quot.sound]
+2026-12-06T03:18:35.4479628Z LinearFieldCore.lean:614:50: warning: This simp argument is unused:
+2026-12-06T03:18:35.4480043Z   pow_two
+2026-12-06T03:18:35.4480187Z 
+2026-12-06T03:18:35.4480315Z Hint: Omit it from the simp argument list.
+2026-12-06T03:18:35.4480714Z   [apply] simp [Function.comp_apply, atZero]
+2026-12-06T03:18:35.4480926Z 
+2026-12-06T03:18:35.4481183Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T03:18:35.4481720Z LinearFieldCore.lean:605:21: warning: this tactic is never executed
+2026-12-06T03:18:35.4482010Z 
+2026-12-06T03:18:35.4482274Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-06T03:18:35.4482885Z LinearFieldCore.lean:606:94: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T03:18:35.4483277Z 
+2026-12-06T03:18:35.4483517Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T03:18:35.4484128Z LinearFieldCore.lean:614:60: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T03:18:35.4484514Z 
+2026-12-06T03:18:35.4484775Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T03:18:35.4485378Z LinearFieldCore.lean:605:11: warning: Unused tactic linter: `funext t` does nothing
+2026-12-06T03:18:35.4485919Z 
+2026-12-06T03:18:35.4486173Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-06T03:18:35.4486724Z LinearFieldCore.lean:605:21: warning: Unused tactic linter: `rfl` does nothing
+2026-12-06T03:18:35.4487066Z 
+2026-12-06T03:18:35.4487272Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-06T03:18:35.4487999Z 'EuclideanMidpointRigidity.LinearField.linear_field_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T03:18:36.1789522Z ##[group]Run set -euo pipefail
+2026-12-06T03:18:36.1790058Z [36;1mset -euo pipefail[0m
+2026-12-06T03:18:36.1790348Z [36;1mcd formal[0m
+2026-12-06T03:18:36.1790616Z [36;1mpython3 -X utf8 -I - <<'PY'[0m
+2026-12-06T03:18:36.1790925Z [36;1mimport json, pathlib[0m
+2026-12-06T03:18:36.1794822Z [36;1mnames = ["EuclideanMidpointRigidity.LinearField.pairings_eq_zero","EuclideanMidpointRigidity.LinearField.critical_quartic_value_eq_zero","EuclideanMidpointRigidity.LinearField.vectors_eq_zero_of_gradient_eq_zero","EuclideanMidpointRigidity.LinearField.cubic_eq_zero_of_diagonal_zero","EuclideanMidpointRigidity.LinearField.quartic_diagonal_hasDerivAt","EuclideanMidpointRigidity.LinearField.linear_field_eq_zero_of_quartic_diagonal_zero","EuclideanMidpointRigidity.LinearField.universal_quartic_pairings_eq_zero","EuclideanMidpointRigidity.LinearField.diagonal_eq_zero_of_weighted_stationarity","EuclideanMidpointRigidity.LinearField.critical_diagonal_eq_zero","EuclideanMidpointRigidity.LinearField.linear_field_eq_zero","EuclideanMidpointRigidity.OperatorRigidity.symmetric_skew_family_eq_zero","EuclideanMidpointRigidity.OperatorRigidity.skew_map_eq_zero_of_skew_square","EuclideanMidpointRigidity.OperatorRigidity.skew_map_eq_zero_of_skew_negative_square"][0m
+2026-12-06T03:18:36.1799536Z [36;1mpathlib.Path("VerifyLinearFieldCore.lean").write_text([0m
+2026-12-06T03:18:36.1800119Z [36;1m    "import LinearFieldCore\n" + "".join("#print axioms " + name + "\n" for name in names))[0m
+2026-12-06T03:18:36.1800863Z [36;1mpathlib.Path("../results/expected-theorems.json").write_text(json.dumps(names, indent=2) + "\n")[0m
+2026-12-06T03:18:36.1801394Z [36;1mPY[0m
+2026-12-06T03:18:36.1801807Z [36;1mlake env lean VerifyLinearFieldCore.lean 2>&1 | tee ../results/kernel-reimport.log[0m
+2026-12-06T03:18:36.1802302Z [36;1mpython3 -X utf8 -I - <<'PY'[0m
+2026-12-06T03:18:36.1802688Z [36;1mimport hashlib, json, os, pathlib, re[0m
+2026-12-06T03:18:36.1803058Z [36;1mfrom datetime import datetime, timezone[0m
+2026-12-06T03:18:36.1803422Z [36;1mresults = pathlib.Path("../results")[0m
+2026-12-06T03:18:36.1803892Z [36;1msource = pathlib.Path("LinearFieldCore.lean").read_bytes()[0m
+2026-12-06T03:18:36.1804306Z [36;1massert len(source) == 25936[0m
+2026-12-06T03:18:36.1804885Z [36;1massert hashlib.sha256(source).hexdigest() == "1b45cb094e197a047415adc701eb1b3c1a6e6d914d30e83992290535f03871f8"[0m
+2026-12-06T03:18:36.1805545Z [36;1mlog = (results / "kernel-reimport.log").read_text()[0m
+2026-12-06T03:18:36.1805991Z [36;1mallowed = {"propext", "Classical.choice", "Quot.sound"}[0m
+2026-12-06T03:18:36.1806374Z [36;1mchecked = {}[0m
+2026-12-06T03:18:36.1806772Z [36;1mfor name in json.loads((results / "expected-theorems.json").read_text()):[0m
+2026-12-06T03:18:36.1807253Z [36;1m    prefix = re.escape(name) + r"['`]?\s+"[0m
+2026-12-06T03:18:36.1807728Z [36;1m    match = re.search(prefix + r"depends on axioms:\s*\[([^\]]*)\]", log)[0m
+2026-12-06T03:18:36.1808146Z [36;1m    if match:[0m
+2026-12-06T03:18:36.1808590Z [36;1m        axioms = {item.strip() for item in match.group(1).split(",") if item.strip()}[0m
+2026-12-06T03:18:36.1809029Z [36;1m    else:[0m
+2026-12-06T03:18:36.1809393Z [36;1m        assert re.search(prefix + r"does not depend on any axioms", log), name[0m
+2026-12-06T03:18:36.1809827Z [36;1m        axioms = set()[0m
+2026-12-06T03:18:36.1810169Z [36;1m    assert axioms <= allowed, (name, sorted(axioms))[0m
+2026-12-06T03:18:36.1810779Z [36;1m    checked[name] = sorted(axioms)[0m
+2026-12-06T03:18:36.1811116Z [36;1mreceipt = {[0m
+2026-12-06T03:18:36.1811426Z [36;1m    "status": "kernel accepted and reimported",[0m
+2026-12-06T03:18:36.1811811Z [36;1m    "scope": "native research theorem",[0m
+2026-12-06T03:18:36.1812227Z [36;1m    "verified_at": datetime.now(timezone.utc).isoformat(),[0m
+2026-12-06T03:18:36.1812654Z [36;1m    "source_commit": os.environ["GITHUB_SHA"],[0m
+2026-12-06T03:18:36.1814610Z [36;1m    "workflow_run": os.environ["GITHUB_RUN_ID"],[0m
+2026-12-06T03:18:36.1815232Z [36;1m    "source_path": "research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean",[0m
+2026-12-06T03:18:36.1815745Z [36;1m    "source_bytes": len(source),[0m
+2026-12-06T03:18:36.1816166Z [36;1m    "source_sha256": hashlib.sha256(source).hexdigest(),[0m
+2026-12-06T03:18:36.1816763Z [36;1m    "catalog_statement_sha256": "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a",[0m
+2026-12-06T03:18:36.1817386Z [36;1m    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",[0m
+2026-12-06T03:18:36.1818291Z [36;1m    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",[0m
+2026-12-06T03:18:36.1818720Z [36;1m    "theorem_axioms": checked,[0m
+2026-12-06T03:18:36.1819012Z [36;1m}[0m
+2026-12-06T03:18:36.1819394Z [36;1m(results / "verification.json").write_text(json.dumps(receipt, indent=2) + "\n")[0m
+2026-12-06T03:18:36.1819899Z [36;1mprint(json.dumps(receipt))[0m
+2026-12-06T03:18:36.1820187Z [36;1mPY[0m
+2026-12-06T03:18:36.1837688Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-06T03:18:36.1838606Z env:
+2026-12-06T03:18:36.1838939Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:18:36.1839461Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T03:18:36.1839958Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:18:36.1840416Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:18:36.1840875Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:18:36.1841247Z ##[endgroup]
+2026-12-06T03:19:00.1649352Z 'EuclideanMidpointRigidity.LinearField.pairings_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T03:19:00.1650909Z 'EuclideanMidpointRigidity.LinearField.critical_quartic_value_eq_zero' depends on axioms: [propext,
+2026-12-06T03:19:00.1652163Z  Classical.choice,
+2026-12-06T03:19:00.1652539Z  Quot.sound]
+2026-12-06T03:19:00.1653189Z 'EuclideanMidpointRigidity.LinearField.vectors_eq_zero_of_gradient_eq_zero' depends on axioms: [propext,
+2026-12-06T03:19:00.1653926Z  Classical.choice,
+2026-12-06T03:19:00.1654231Z  Quot.sound]
+2026-12-06T03:19:00.1654819Z 'EuclideanMidpointRigidity.LinearField.cubic_eq_zero_of_diagonal_zero' depends on axioms: [propext,
+2026-12-06T03:19:00.1655529Z  Classical.choice,
+2026-12-06T03:19:00.1655840Z  Quot.sound]
+2026-12-06T03:19:00.1656411Z 'EuclideanMidpointRigidity.LinearField.quartic_diagonal_hasDerivAt' depends on axioms: [propext,
+2026-12-06T03:19:00.1657062Z  Classical.choice,
+2026-12-06T03:19:00.1657356Z  Quot.sound]
+2026-12-06T03:19:00.1657996Z 'EuclideanMidpointRigidity.LinearField.linear_field_eq_zero_of_quartic_diagonal_zero' depends on axioms: [propext,
+2026-12-06T03:19:00.1658722Z  Classical.choice,
+2026-12-06T03:19:00.1659013Z  Quot.sound]
+2026-12-06T03:19:00.1659620Z 'EuclideanMidpointRigidity.LinearField.universal_quartic_pairings_eq_zero' depends on axioms: [propext,
+2026-12-06T03:19:00.1660344Z  Classical.choice,
+2026-12-06T03:19:00.1660628Z  Quot.sound]
+2026-12-06T03:19:00.1661262Z 'EuclideanMidpointRigidity.LinearField.diagonal_eq_zero_of_weighted_stationarity' depends on axioms: [propext,
+2026-12-06T03:19:00.1661980Z  Classical.choice,
+2026-12-06T03:19:00.1662298Z  Quot.sound]
+2026-12-06T03:19:00.1662803Z 'EuclideanMidpointRigidity.LinearField.critical_diagonal_eq_zero' depends on axioms: [propext,
+2026-12-06T03:19:00.1663654Z  Classical.choice,
+2026-12-06T03:19:00.1663920Z  Quot.sound]
+2026-12-06T03:19:00.1664554Z 'EuclideanMidpointRigidity.LinearField.linear_field_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-06T03:19:00.1665604Z 'EuclideanMidpointRigidity.OperatorRigidity.symmetric_skew_family_eq_zero' depends on axioms: [propext,
+2026-12-06T03:19:00.1666850Z  Classical.choice,
+2026-12-06T03:19:00.1667141Z  Quot.sound]
+2026-12-06T03:19:00.1668535Z 'EuclideanMidpointRigidity.OperatorRigidity.skew_map_eq_zero_of_skew_square' depends on axioms: [propext,
+2026-12-06T03:19:00.1669238Z  Classical.choice,
+2026-12-06T03:19:00.1669488Z  Quot.sound]
+2026-12-06T03:19:00.1670022Z 'EuclideanMidpointRigidity.OperatorRigidity.skew_map_eq_zero_of_skew_negative_square' depends on axioms: [propext,
+2026-12-06T03:19:00.1670633Z  Classical.choice,
+2026-12-06T03:19:00.1670886Z  Quot.sound]
+2026-12-06T03:19:01.3125398Z {"status": "kernel accepted and reimported", "scope": "native research theorem", "verified_at": "2026-12-06T03:19:01.310639+00:00", "source_commit": "df5179c46b850cd732baafad2f10aee700680f65", "workflow_run": "47599750946", "source_path": "research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean", "source_bytes": 25936, "source_sha256": "1b45cb094e197a047415adc701eb1b3c1a6e6d914d30e83992290535f03871f8", "catalog_statement_sha256": "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a", "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53", "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474", "theorem_axioms": {"EuclideanMidpointRigidity.LinearField.pairings_eq_zero": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.LinearField.critical_quartic_value_eq_zero": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.LinearField.vectors_eq_zero_of_gradient_eq_zero": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.LinearField.cubic_eq_zero_of_diagonal_zero": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.LinearField.quartic_diagonal_hasDerivAt": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.LinearField.linear_field_eq_zero_of_quartic_diagonal_zero": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.LinearField.universal_quartic_pairings_eq_zero": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.LinearField.diagonal_eq_zero_of_weighted_stationarity": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.LinearField.critical_diagonal_eq_zero": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.LinearField.linear_field_eq_zero": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.OperatorRigidity.symmetric_skew_family_eq_zero": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.OperatorRigidity.skew_map_eq_zero_of_skew_square": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.OperatorRigidity.skew_map_eq_zero_of_skew_negative_square": ["Classical.choice", "Quot.sound", "propext"]}}
+2026-12-06T03:19:01.3399957Z ##[group]Run set -euo pipefail
+2026-12-06T03:19:01.3418105Z [36;1mset -euo pipefail[0m
+2026-12-06T03:19:01.3418658Z [36;1mcd formal[0m
+2026-12-06T03:19:01.3419866Z [36;1mlake env lean -o .lake/build/lib/lean/ZeroValueDerivative.olean ZeroValueDerivative.lean 2>&1 | tee ../results/zero-derivative-compile.log[0m
+2026-12-06T03:19:01.3421291Z [36;1mpython3 -X utf8 -I - <<'PY'[0m
+2026-12-06T03:19:01.3421828Z [36;1mimport json, pathlib[0m
+2026-12-06T03:19:01.3422273Z [36;1mnames = [[0m
+2026-12-06T03:19:01.3422944Z [36;1m    "EuclideanMidpointRigidity.LinearField.derivative_eq_zero_at_zero",[0m
+2026-12-06T03:19:01.3423960Z [36;1m    "EuclideanMidpointRigidity.LinearField.fderiv_eq_zero_at_zero",[0m
+2026-12-06T03:19:01.3424700Z [36;1m][0m
+2026-12-06T03:19:01.3425266Z [36;1mpathlib.Path("VerifyZeroValueDerivative.lean").write_text([0m
+2026-12-06T03:19:01.3426341Z [36;1m    "import ZeroValueDerivative\n" +[0m
+2026-12-06T03:19:01.3427074Z [36;1m    "".join("#print axioms " + name + "\n" for name in names))[0m
+2026-12-06T03:19:01.3428483Z [36;1mpathlib.Path("../results/zero-derivative-theorems.json").write_text([0m
+2026-12-06T03:19:01.3429465Z [36;1m    json.dumps(names, indent=2) + "\n")[0m
+2026-12-06T03:19:01.3430489Z [36;1mPY[0m
+2026-12-06T03:19:01.3431290Z [36;1mlake env lean VerifyZeroValueDerivative.lean 2>&1 | tee ../results/zero-derivative-reimport.log[0m
+2026-12-06T03:19:01.3432294Z [36;1mpython3 -X utf8 -I - <<'PY'[0m
+2026-12-06T03:19:01.3432583Z [36;1mimport hashlib, json, os, pathlib, re[0m
+2026-12-06T03:19:01.3432899Z [36;1mfrom datetime import datetime, timezone[0m
+2026-12-06T03:19:01.3433252Z [36;1mresults = pathlib.Path("../results")[0m
+2026-12-06T03:19:01.3433694Z [36;1msource = pathlib.Path("ZeroValueDerivative.lean").read_bytes()[0m
+2026-12-06T03:19:01.3434106Z [36;1massert len(source) == 5890[0m
+2026-12-06T03:19:01.3434686Z [36;1massert hashlib.sha256(source).hexdigest() == "e274b23e7728d99c9aac97a62b5e9e2e0de2b086820489b3c5a20d7c803a9ca0"[0m
+2026-12-06T03:19:01.3435368Z [36;1mlog = (results / "zero-derivative-reimport.log").read_text()[0m
+2026-12-06T03:19:01.3435843Z [36;1mallowed = {"propext", "Classical.choice", "Quot.sound"}[0m
+2026-12-06T03:19:01.3436225Z [36;1mchecked = {}[0m
+2026-12-06T03:19:01.3436642Z [36;1mfor name in json.loads((results / "zero-derivative-theorems.json").read_text()):[0m
+2026-12-06T03:19:01.3437183Z [36;1m    prefix = re.escape(name) + r"['`]?\s+"[0m
+2026-12-06T03:19:01.3437626Z [36;1m    match = re.search(prefix + r"depends on axioms:\s*\[([^\]]*)\]", log)[0m
+2026-12-06T03:19:01.3438038Z [36;1m    if match:[0m
+2026-12-06T03:19:01.3438459Z [36;1m        axioms = {item.strip() for item in match.group(1).split(",") if item.strip()}[0m
+2026-12-06T03:19:01.3438896Z [36;1m    else:[0m
+2026-12-06T03:19:01.3439287Z [36;1m        assert re.search(prefix + r"does not depend on any axioms", log), name[0m
+2026-12-06T03:19:01.3439736Z [36;1m        axioms = set()[0m
+2026-12-06T03:19:01.3440082Z [36;1m    assert axioms <= allowed, (name, sorted(axioms))[0m
+2026-12-06T03:19:01.3440480Z [36;1m    checked[name] = sorted(axioms)[0m
+2026-12-06T03:19:01.3440798Z [36;1mreceipt = {[0m
+2026-12-06T03:19:01.3441104Z [36;1m    "status": "kernel accepted and reimported",[0m
+2026-12-06T03:19:01.3441535Z [36;1m    "scope": "native C1 zero-value derivative corollaries",[0m
+2026-12-06T03:19:01.3442001Z [36;1m    "verified_at": datetime.now(timezone.utc).isoformat(),[0m
+2026-12-06T03:19:01.3442418Z [36;1m    "source_commit": os.environ["GITHUB_SHA"],[0m
+2026-12-06T03:19:01.3442793Z [36;1m    "workflow_run": os.environ["GITHUB_RUN_ID"],[0m
+2026-12-06T03:19:01.3443329Z [36;1m    "source_path": "research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean",[0m
+2026-12-06T03:19:01.3443865Z [36;1m    "source_bytes": len(source),[0m
+2026-12-06T03:19:01.3444237Z [36;1m    "source_sha256": hashlib.sha256(source).hexdigest(),[0m
+2026-12-06T03:19:01.3446453Z [36;1m    "linear_field_source_sha256": "1b45cb094e197a047415adc701eb1b3c1a6e6d914d30e83992290535f03871f8",[0m
+2026-12-06T03:19:01.3447288Z [36;1m    "catalog_statement_sha256": "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a",[0m
+2026-12-06T03:19:01.3447903Z [36;1m    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",[0m
+2026-12-06T03:19:01.3448414Z [36;1m    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",[0m
+2026-12-06T03:19:01.3448835Z [36;1m    "theorem_axioms": checked,[0m
+2026-12-06T03:19:01.3449152Z [36;1m}[0m
+2026-12-06T03:19:01.3449478Z [36;1m(results / "zero-derivative-verification.json").write_text([0m
+2026-12-06T03:19:01.3449927Z [36;1m    json.dumps(receipt, indent=2) + "\n")[0m
+2026-12-06T03:19:01.3450268Z [36;1mprint(json.dumps(receipt))[0m
+2026-12-06T03:19:01.3450676Z [36;1mPY[0m
+2026-12-06T03:19:01.3468661Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-06T03:19:01.3469128Z env:
+2026-12-06T03:19:01.3469451Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:19:01.3469993Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T03:19:01.3470503Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:19:01.3470966Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:19:01.3471378Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:19:01.3471766Z ##[endgroup]
+2026-12-06T03:19:56.7003040Z 'EuclideanMidpointRigidity.LinearField.derivative_eq_zero_at_zero' depends on axioms: [propext,
+2026-12-06T03:19:56.7004030Z  Classical.choice,
+2026-12-06T03:19:56.7004423Z  Quot.sound]
+2026-12-06T03:19:56.7005188Z 'EuclideanMidpointRigidity.LinearField.fderiv_eq_zero_at_zero' depends on axioms: [propext,
+2026-12-06T03:19:56.7006103Z  Classical.choice,
+2026-12-06T03:19:56.7006492Z  Quot.sound]
+2026-12-06T03:19:57.4368458Z {"status": "kernel accepted and reimported", "scope": "native C1 zero-value derivative corollaries", "verified_at": "2026-12-06T03:19:57.434384+00:00", "source_commit": "df5179c46b850cd732baafad2f10aee700680f65", "workflow_run": "47599750946", "source_path": "research/math-fleet/workers/w100/second-jet/ZeroValueDerivative.lean", "source_bytes": 5890, "source_sha256": "e274b23e7728d99c9aac97a62b5e9e2e0de2b086820489b3c5a20d7c803a9ca0", "linear_field_source_sha256": "1b45cb094e197a047415adc701eb1b3c1a6e6d914d30e83992290535f03871f8", "catalog_statement_sha256": "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a", "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53", "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474", "theorem_axioms": {"EuclideanMidpointRigidity.LinearField.derivative_eq_zero_at_zero": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.LinearField.fderiv_eq_zero_at_zero": ["Classical.choice", "Quot.sound", "propext"]}}
+2026-12-06T03:19:57.4641482Z ##[group]Run set -euo pipefail
+2026-12-06T03:19:57.4641834Z [36;1mset -euo pipefail[0m
+2026-12-06T03:19:57.4642064Z [36;1mcd formal[0m
+2026-12-06T03:19:57.4642762Z [36;1mlake env lean -o .lake/build/lib/lean/SymmetricCubicElimination.olean SymmetricCubicElimination.lean 2>&1 | tee ../results/SymmetricCubicElimination-compile.log[0m
+2026-12-06T03:19:57.4644950Z [36;1mprintf '%s\n' 'import SymmetricCubicElimination' '#print axioms EuclideanMidpointRigidity.SymmetricCubicElimination.cubic_eq_zero_of_composed_square_eq_zero' '#print axioms EuclideanMidpointRigidity.SymmetricCubicElimination.cubic_eq_zero_of_normal_residual_eq_zero' > VerifySymmetricCubicElimination.lean[0m
+2026-12-06T03:19:57.4646564Z [36;1mlake env lean VerifySymmetricCubicElimination.lean 2>&1 | tee ../results/SymmetricCubicElimination-reimport.log[0m
+2026-12-06T03:19:57.4647818Z [36;1mpython3 -X utf8 -I audit-native-module.py SymmetricCubicElimination 01801a874b22c60eba0e007fd8a2031c26e093d5d6fba11df36a22c800aa5fa1 cubic_eq_zero_of_composed_square_eq_zero cubic_eq_zero_of_normal_residual_eq_zero[0m
+2026-12-06T03:19:57.4665950Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-06T03:19:57.4666338Z env:
+2026-12-06T03:19:57.4666595Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:19:57.4667046Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T03:19:57.4667498Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:19:57.4667916Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:19:57.4668334Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:19:57.4668655Z ##[endgroup]
+2026-12-06T03:20:47.7340507Z 'EuclideanMidpointRigidity.SymmetricCubicElimination.cubic_eq_zero_of_composed_square_eq_zero' depends on axioms: [propext,
+2026-12-06T03:20:47.7342073Z  Classical.choice,
+2026-12-06T03:20:47.7342570Z  Quot.sound]
+2026-12-06T03:20:47.7343600Z 'EuclideanMidpointRigidity.SymmetricCubicElimination.cubic_eq_zero_of_normal_residual_eq_zero' depends on axioms: [propext,
+2026-12-06T03:20:47.7344724Z  Classical.choice,
+2026-12-06T03:20:47.7345146Z  Quot.sound]
+2026-12-06T03:20:48.4565753Z {"module": "SymmetricCubicElimination", "source_sha256": "01801a874b22c60eba0e007fd8a2031c26e093d5d6fba11df36a22c800aa5fa1", "source_bytes": 10246, "commit": "df5179c46b850cd732baafad2f10aee700680f65", "run": "47599750946", "theorem_axioms": {"EuclideanMidpointRigidity.SymmetricCubicElimination.cubic_eq_zero_of_composed_square_eq_zero": ["Classical.choice", "Quot.sound", "propext"], "EuclideanMidpointRigidity.SymmetricCubicElimination.cubic_eq_zero_of_normal_residual_eq_zero": ["Classical.choice", "Quot.sound", "propext"]}, "status": "kernel accepted and reimported"}
+2026-12-06T03:20:48.4826702Z ##[group]Run set -euo pipefail
+2026-12-06T03:20:48.4827130Z [36;1mset -euo pipefail[0m
+2026-12-06T03:20:48.4827412Z [36;1mcd formal[0m
+2026-12-06T03:20:48.4827974Z [36;1mlake env lean -o .lake/build/lib/lean/EikonalNormal.olean EikonalNormal.lean 2>&1 | tee ../results/EikonalNormal-compile.log[0m
+2026-12-06T03:20:48.4829041Z [36;1mprintf '%s\n' 'import EikonalNormal' '#print axioms EuclideanMidpointRigidity.EikonalNormal.skew_of_eikonal_scalar' > VerifyEikonalNormal.lean[0m
+2026-12-06T03:20:48.4829944Z [36;1mlake env lean VerifyEikonalNormal.lean 2>&1 | tee ../results/EikonalNormal-reimport.log[0m
+2026-12-06T03:20:48.4831099Z [36;1mpython3 -X utf8 -I audit-native-module.py EikonalNormal dac0e19de90134c12406c4b16fae1fd3848515bc23d3bc1d857ef79629cdc3c9 skew_of_eikonal_scalar[0m
+2026-12-06T03:20:48.4849637Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-06T03:20:48.4850089Z env:
+2026-12-06T03:20:48.4850760Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:20:48.4851274Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T03:20:48.4851773Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:20:48.4852223Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:20:48.4852687Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:20:48.4853059Z ##[endgroup]
+2026-12-06T03:21:14.0920750Z EikonalNormal.lean:65:24: warning: This simp argument is unused:
+2026-12-06T03:21:14.0921414Z   Real.norm_eq_abs
+2026-12-06T03:21:14.0921612Z 
+2026-12-06T03:21:14.0921790Z Hint: Omit it from the simp argument list.
+2026-12-06T03:21:14.0922451Z   [apply] simp [x, norm_smul, abs_of_pos (inv_pos.mpr positive), positive.ne']
+2026-12-06T03:21:14.0922974Z 
+2026-12-06T03:21:14.0923339Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T03:21:14.0924204Z EikonalNormal.lean:65:42: warning: This simp argument is unused:
+2026-12-06T03:21:14.0924841Z   abs_of_pos (inv_pos.mpr positive)
+2026-12-06T03:21:14.0925137Z 
+2026-12-06T03:21:14.0925313Z Hint: Omit it from the simp argument list.
+2026-12-06T03:21:14.0925844Z   [apply] simp [x, norm_smul, Real.norm_eq_abs, positive.ne']
+2026-12-06T03:21:14.0926238Z 
+2026-12-06T03:21:14.0926594Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T03:21:14.0927475Z EikonalNormal.lean:83:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-06T03:21:14.0928028Z 
+2026-12-06T03:21:14.0928406Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-06T03:21:14.0929244Z EikonalNormal.lean:130:23: warning: This simp argument is unused:
+2026-12-06T03:21:14.0929790Z   Real.norm_eq_abs
+2026-12-06T03:21:14.0929987Z 
+2026-12-06T03:21:14.0930156Z Hint: Omit it from the simp argument list.
+2026-12-06T03:21:14.0930780Z   [apply] simp [norm_smul, abs_of_pos (inv_pos.mpr positive), positive.ne']
+2026-12-06T03:21:14.0932484Z 
+2026-12-06T03:21:14.0932861Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T03:21:14.0933679Z EikonalNormal.lean:130:41: warning: This simp argument is unused:
+2026-12-06T03:21:14.0934284Z   abs_of_pos (inv_pos.mpr positive)
+2026-12-06T03:21:14.0934584Z 
+2026-12-06T03:21:14.0934752Z Hint: Omit it from the simp argument list.
+2026-12-06T03:21:14.0935298Z   [apply] simp [norm_smul, Real.norm_eq_abs, positive.ne']
+2026-12-06T03:21:14.0935692Z 
+2026-12-06T03:21:14.0936045Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-06T03:21:37.9799351Z 'EuclideanMidpointRigidity.EikonalNormal.skew_of_eikonal_scalar' depends on axioms: [propext,
+2026-12-06T03:21:37.9799960Z  Classical.choice,
+2026-12-06T03:21:37.9800162Z  Quot.sound]
+2026-12-06T03:21:38.7205501Z {"module": "EikonalNormal", "source_sha256": "dac0e19de90134c12406c4b16fae1fd3848515bc23d3bc1d857ef79629cdc3c9", "source_bytes": 6701, "commit": "df5179c46b850cd732baafad2f10aee700680f65", "run": "47599750946", "theorem_axioms": {"EuclideanMidpointRigidity.EikonalNormal.skew_of_eikonal_scalar": ["Classical.choice", "Quot.sound", "propext"]}, "status": "kernel accepted and reimported"}
+2026-12-06T03:21:38.7542150Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-06T03:21:38.7542719Z with:
+2026-12-06T03:21:38.7543112Z   name: midpoint-linear-field-df5179c46b850cd732baafad2f10aee700680f65-1
+2026-12-06T03:21:38.7543584Z   path: results/
+2026-12-06T03:21:38.7543838Z   retention-days: 14
+2026-12-06T03:21:38.7544832Z   if-no-files-found: warn
+2026-12-06T03:21:38.7545242Z   compression-level: 6
+2026-12-06T03:21:38.7545515Z   overwrite: false
+2026-12-06T03:21:38.7545775Z   include-hidden-files: false
+2026-12-06T03:21:38.7546055Z env:
+2026-12-06T03:21:38.7546402Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:21:38.7546915Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.12.10\x64/lib/pkgconfig
+2026-12-06T03:21:38.7547442Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:21:38.7547905Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:21:38.7548434Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.12.10\x64
+2026-12-06T03:21:38.7548801Z ##[endgroup]
+2026-12-06T03:21:40.1577800Z (node:1732) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T03:21:40.1579218Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T03:21:40.1824967Z With the provided path, there will be 24 files uploaded
+2026-12-06T03:21:40.1831899Z Artifact name is valid!
+2026-12-06T03:21:40.1833665Z Root directory input is valid!
+2026-12-06T03:21:40.5390350Z Beginning upload of artifact content to blob storage
+2026-12-06T03:21:40.7056329Z (node:1732) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-06T03:21:40.7724289Z Uploaded bytes 19067
+2026-12-06T03:21:40.7894024Z Finished uploading artifact content to blob storage!
+2026-12-06T03:21:40.7895382Z SHA256 digest of uploaded artifact zip is 4ed67def7302b17c238427fbc1abad91637ca3e599de6100da7dd4ee3a6397b7
+2026-12-06T03:21:40.7897934Z Finalizing artifact upload
+2026-12-06T03:21:41.1072670Z Artifact midpoint-linear-field-df5179c46b850cd732baafad2f10aee700680f65-1.zip successfully finalized. Artifact ID 15967931357
+2026-12-06T03:21:41.1074460Z Artifact midpoint-linear-field-df5179c46b850cd732baafad2f10aee700680f65-1 has been successfully uploaded! Final size is 19067 bytes. Artifact ID is 15967931357
+2026-12-06T03:21:41.1090673Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47599750946/artifacts/15967931357
+2026-12-06T03:21:41.1615592Z Post job cleanup.
+2026-12-06T03:21:41.4060599Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T03:21:41.4551808Z git version 2.56.1.windows.1
+2026-12-06T03:21:41.4624978Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\44288317-0592-419c-aed9-a37ac99b6b86\.gitconfig'
+2026-12-06T03:21:41.4653867Z Temporarily overriding HOME='D:\a\_temp\44288317-0592-419c-aed9-a37ac99b6b86' before making global git config changes
+2026-12-06T03:21:41.4655368Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:21:41.4669837Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\canonical
+2026-12-06T03:21:41.5193057Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:21:41.5683080Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T03:21:42.9362496Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:21:42.9781808Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T03:21:43.6217679Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:21:43.6637160Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T03:21:44.3675651Z Post job cleanup.
+2026-12-06T03:21:44.6323469Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T03:21:44.6731011Z git version 2.56.1.windows.1
+2026-12-06T03:21:44.6808873Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\702a22c8-ef8a-47e5-a1b9-607dbfdc72e0\.gitconfig'
+2026-12-06T03:21:44.6838292Z Temporarily overriding HOME='D:\a\_temp\702a22c8-ef8a-47e5-a1b9-607dbfdc72e0' before making global git config changes
+2026-12-06T03:21:44.6840001Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:21:44.6850118Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-06T03:21:44.7258430Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:21:44.7655930Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T03:21:45.8335136Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:21:45.8720175Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T03:21:46.5002650Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:21:46.5387696Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T03:21:47.6665418Z Post job cleanup.
+2026-12-06T03:21:47.8639586Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-06T03:21:47.9005113Z git version 2.56.1.windows.1
+2026-12-06T03:21:47.9063937Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\32fa5a15-0722-45c5-bea3-706f3c69fe70\.gitconfig'
+2026-12-06T03:21:47.9084826Z Temporarily overriding HOME='D:\a\_temp\32fa5a15-0722-45c5-bea3-706f3c69fe70' before making global git config changes
+2026-12-06T03:21:47.9086326Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T03:21:47.9096720Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\work
+2026-12-06T03:21:47.9516116Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T03:21:47.9918265Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-06T03:21:48.6906267Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T03:21:48.7306811Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-06T03:21:49.3995736Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T03:21:49.4402639Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-06T03:21:50.0740787Z Post job cleanup.
+2026-12-06T03:21:50.2400690Z (node:3612) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-06T03:21:50.2401778Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-06T03:21:50.2602127Z Cleaning up orphan processes
+2026-12-06T03:21:50.4377515Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
