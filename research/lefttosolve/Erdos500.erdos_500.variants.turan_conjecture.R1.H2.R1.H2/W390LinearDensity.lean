@@ -32,7 +32,8 @@ theorem edge_pair_bound {n : ℕ} (G : Finset (Finset (Fin n)))
       intro e he
       have three := (Finset.mem_powersetCard.mp (hG he)).2
       change 3 = (e.powersetCard 2).card
-      rw [Finset.card_powersetCard, three] <;> decide
+      rw [Finset.card_powersetCard, three]
+      decide
     _ = (G.biUnion pairs).card := (Finset.card_biUnion disj).symm
     _ ≤ _ := Finset.card_le_card sub
     _ = n.choose 2 := by rw [Finset.card_powersetCard, Finset.card_univ, Fintype.card_fin]

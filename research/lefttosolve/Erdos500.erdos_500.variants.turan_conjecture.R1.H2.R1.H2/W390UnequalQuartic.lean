@@ -15,17 +15,18 @@ private theorem reciprocal_profile (m : ℕ) (hm : 19 ≤ m) (η δ : ℝ)
   have hmR : (0 : ℝ) < m := by exact_mod_cast (show 0 < m by omega)
   have den : 0 < 3416+1277*(m : ℝ) := by positivity
   have split : 1277+3416*(m : ℝ)⁻¹ = (3416+1277*(m : ℝ))/(m : ℝ) := by
-    field_simp [hmR.ne'] <;> ring
+    field_simp [hmR.ne']
+    ring
   have edit_eq : edit 122974560 1277 3416 (m : ℝ)⁻¹ =
       6*(122974560*(m : ℝ)^2)/(3416+1277*(m : ℝ))^3 := by
     unfold edit
     rw [split]
-    field_simp [hmR.ne', den.ne'] <;> ring
+    field_simp [hmR.ne', den.ne']
   have bad_eq : bad 1277 3416 454757198760 (m : ℝ)⁻¹ =
       24*454757198760/(3416+1277*(m : ℝ))^4 := by
     unfold bad
     rw [split]
-    field_simp [hmR.ne', den.ne'] <;> ring
+    field_simp [hmR.ne', den.ne']
   have family : ScaledWitness (3416+1277*m) 454757198760 (122974560*m^2) := by
     simpa only [mul_one, one_mul, one_pow] using W390UnequalHost.scaled 1 m (by decide) (by omega)
   rw [edit_eq] at above

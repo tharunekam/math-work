@@ -8,6 +8,7 @@ open W390Clone W390FaceLaw
 
 variable {V I : Type*} [Fintype V] [DecidableEq V] [DecidableEq I]
 
+omit [DecidableEq I] in
 /-- Replacing one vertex with another of its color preserves an existing edge.
 If the vertices differ, both faces containing both vertices are noncrossing. -/
 theorem replace_vertex (c : V → I) (H : Finset (Finset V))

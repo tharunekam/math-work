@@ -34,6 +34,7 @@ theorem seven_nonneg (H : Finset (Finset (Fin 7))) (hH : H ⊆ Finset.univ.power
     exact bad
   have selected := least_negative (encode_lt (complement X)) nonempty least badMask
   have good := extension_nonneg selected (linkMask_lt Y) (eligible Y hy fy)
+  change 0 ≤ sevenWeight (baseMask Y) (linkMask Y) at good
   rw [← seven_weight Y hy] at good
   have preserved : all weight Y = all weight H := all_perm weight H hH π
   omega
