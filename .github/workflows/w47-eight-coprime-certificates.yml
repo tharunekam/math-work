@@ -6,6 +6,8 @@ on:
       - .github/workflows/w47-eight-coprime-certificates.yml
       - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/seven-eight-cover.json
       - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/verify-seven-eight.py
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/descending-residue-trees.json
+      - research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/verify-descending-trees.py
 permissions:
   contents: read
 jobs:
@@ -18,4 +20,6 @@ jobs:
           sparse-checkout: research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/
           persist-credentials: false
       - name: Rebuild every prime conflict and exhaust finite positive and negative inputs
-        run: python3 -I -u "research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/verify-seven-eight.py"
+        run: |
+          python3 -I -u "research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/verify-descending-trees.py"
+          python3 -I -u "research/math-fleet/workers/w47/runs/a154258/analysis/simultaneous-coprime-residuals/verify-seven-eight.py"
